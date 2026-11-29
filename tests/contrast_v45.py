@@ -62,7 +62,7 @@ BORDER_JS = r"""
     if (!stack.length) stack.push({r:11,g:20,b:36,a:1});
     return stack[0];
   };
-  const sels = ['input:not([type=hidden])','select','textarea','.card','.btn-outline','.segmented','.chip','.mp-row','.status','.tag','.sheet','.list-item','.quick-tile','.settle-cell'];
+  const sels = ['input:not([type=hidden])','select','textarea','.card','.btn-outline','.segmented','.chip','.mp-row','.status','.tag','.sheet','.list-item','.quick-tile','.settle-cell','.form-alert li button'];
   const out = [];
   const seen = new Set();
   for (const sel of sels) {

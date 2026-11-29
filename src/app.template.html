@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v52">
+<meta name="app-version" content="v53">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3515,6 +3515,47 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
 .sheet-scroll > .sheet-head-row.is-stuck{border-bottom-color:var(--line)}
 .wstep-title[tabindex="-1"]:focus,.sheet-title[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion: reduce){.sheet-mini{transition:none}}
+
+/* ============================================================
+   21. v53 · 글자가 아주 클 때의 좁은 자리 + 여러 칸이 비었을 때의 안내
+   ─ 선생님 카드: 이름 칸(div)에 최소 폭이 없어, 320px·'아주 크게'에서 평점이 폭을
+     다 가져가 이름 칸이 64px로 눌렸다(카드 471px·한 줄에 한 단어). 이름 칸에
+     flex-basis를 주고, 자리가 모자라면 평점이 다음 줄 오른쪽으로 내려앉게 한다.
+   ─ 알림함 머리말: 제목과 '모두 읽음'이 한 줄에 안 들어가면 버튼이 왼쪽 아래로
+     떨어져 깨져 보였다 — 줄이 바뀌면 오른쪽에 붙인다.
+   ─ 이름 띠(.sheet-mini): 닫기 버튼(44px) 자리를 비워 두어 긴 이름·면허가 버튼 밑으로
+     들어가지 않게 한다.
+   ─ 폼 안내(.form-alert): 여러 칸이 비었을 때 토스트 한 줄로는 몇 곳인지 알 수 없었다.
+   ============================================================ */
+.teacher .t-head{min-width:0;flex:1 1 0}
+.teacher .t-top .rating{flex:0 0 auto;margin-left:auto;text-align:right}
+/* 글자를 키웠을 때(폰·태블릿 2단·작은 데스크톱)와 아주 좁은 화면(≤374)에서는 평점을 다음 줄
+   오른쪽으로 내린다. 이름 칸이 60~70px로 눌려 한 줄에 한 단어씩 세로로 서던 자리다. */
+@media (max-width:1099px){
+  html[data-textsize] .teacher .t-top{flex-wrap:wrap}
+  html[data-textsize] .teacher .t-top .rating{flex:0 0 100%}
+}
+@media (max-width:374px){
+  .teacher .t-top{flex-wrap:wrap}
+  .teacher .t-top .rating{flex:0 0 100%}
+}
+.sheet-mini{padding-right:calc(var(--pad-x) + 44px)}
+html[data-textsize] .sheet-head-row{row-gap:2px}html[data-textsize] .sheet-head-row .sheet-title{min-width:0}
+html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
+.form-alert{display:none;margin:0 0 14px;padding:12px 14px 10px;border-radius:16px;scroll-margin-top:78px;
+  background:var(--tint-rose);border:1px solid var(--line-tint-rose-2);color:var(--ink-rose-7)}
+.form-alert.is-on{display:block}
+.form-alert b{display:block;font-size:var(--fs-14);font-weight:800;letter-spacing:-.02em}
+.form-alert ul{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.form-alert li[hidden]{display:none}
+.form-alert li button{min-height:44px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--ink-rose);
+  background:var(--surface);color:var(--ink-rose-7);font-size:var(--fs-12h);font-weight:800;letter-spacing:-.02em}
+/* v53 · 머리글: 글자를 키우면 브랜드 아래 설명이 세 줄로 늘어나 머리가 108px이 됐다
+   ("전국 17개 시·도 · 검증 재활 쌤" — 마지막 한 글자만 남는 줄). 폰 폭에서는 접는다. */
+@media (max-width:420px){
+  html[data-textsize] .brand-sub{display:none}
+  .brand-name{white-space:nowrap}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -12637,7 +12678,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<button class="t-open" type="button" data-teacher-open="' + t.id + '" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기"></button>' +
         '<div class="t-top">' +
           '<div class="t-avatar" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
-          '<div style="min-width:0">' +
+          '<div class="t-head">' +
             '<p class="t-name">' + esc(t.name) + teacherBadgeHtml(t) + '</p>' +
             '<p class="t-meta">' + dotText(t.meta) + '</p>' +
             '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span></p>' +
@@ -13495,6 +13536,122 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return true;
   }
 
+  /* ===================================================================
+     v53 · 여러 칸이 비었을 때 — 몇 곳인지 한눈에
+     ─ v52까지는 첫 오류 칸으로 초점을 옮기고 토스트에 그 칸의 문구 한 줄만 보였다.
+       결제처럼 네 곳이 동시에 비면 사용자는 첫 칸을 고친 뒤 다시 눌러야 나머지를 알았다.
+     ─ 단계(.wstep) 맨 위에 안내 상자를 두고, 비어 있는 칸의 이름을 버튼으로 세운다.
+       버튼을 누르면 그 칸으로 초점이 간다. 칸을 고치면 그 항목만 빠지고, 다 고치면 상자가 사라진다.
+     ─ role=alert · aria-live=assertive — 초점은 v52대로 첫 칸에 그대로 둔다(읽어 준다).
+     =================================================================== */
+  var TtFormAlert = (function () {
+    var last = null;
+    var noScrollOnce = false;
+    function boxIn(step) {
+      if (!step) return null;
+      var kids = step.children || [], i;
+      for (i = 0; i < kids.length; i++) {
+        if (kids[i].classList && kids[i].classList.contains('form-alert')) return kids[i];
+      }
+      return null;
+    }
+    function ensure(step) {
+      var box = boxIn(step);
+      if (box) return box;
+      box = document.createElement('div');
+      box.className = 'form-alert';
+      box.setAttribute('role', 'alert');
+      box.setAttribute('aria-live', 'assertive');
+      step.insertBefore(box, step.firstChild);
+      return box;
+    }
+    function summaryText(items) {
+      return '필수 ' + items.length + '곳을 확인해 주세요';
+    }
+    /* items: [{ id, label, sel? }] — id는 #f-… 칸, sel은 칩 묶음(날짜·시간)의 첫 항목 */
+    function show(step, items) {
+      if (!step || !items || items.length < 2) { hide(step); return ''; }
+      var box = ensure(step);
+      box.innerHTML = '<b>' + items.length + '곳을 확인해 주세요</b><ul>' + items.map(function (it) {
+        return '<li><button type="button" data-alert-jump="' + esc(it.id || '') + '"' +
+          (it.sel ? ' data-alert-sel="' + esc(it.sel) + '"' : '') + '>' + esc(it.label) + '</button></li>';
+      }).join('') + '</ul>';
+      box.classList.add('is-on');
+      box.setAttribute('data-open', '1');
+      last = step;
+      /* 첫 칸으로 초점은 옮기되, 그 칸을 화면 가운데로 끌어오는 스크롤은 하지 않는다.
+         (안내 상자가 같이 보여야 '몇 곳인지'가 한눈에 들어온다) */
+      noScrollOnce = true;
+      return summaryText(items);
+    }
+    /* 안내 상자가 화면 밖(위)으로 밀렸으면 보이는 자리로 당긴다 — 초점은 첫 칸에 두고
+       눈은 "몇 곳인지"와 그 칸을 함께 보게 한다. */
+    /* 초점 이동(focusField)이 부드럽게 스크롤하는 동안에는 안내 상자가 아직 화면 안에 있어
+       '이미 보인다'로 판정된다. 초점 스크롤이 끝난 뒤(180ms) 한 번 더 자리를 잡는다. */
+    function revealLater(step) {
+      setTimeout(function () { reveal(step); }, 260);
+    }
+    function reveal(step) {
+      var box = boxIn(step);
+      if (!box || !box.classList.contains('is-on')) return;
+      /* 칸에 초점을 주면 브라우저(특히 select)가 그 칸을 화면으로 끌어온다 — 그 뒤에 한 번 더
+         안내 상자 자리로 맞춘다. 부드러운 이동은 그 스크롤에 밀리므로 즉시 이동한다. */
+      try { box.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) {}
+    }
+    function hide(step) {
+      var box = boxIn(step);
+      if (!box) return;
+      box.classList.remove('is-on');
+      box.removeAttribute('data-open');
+      box.innerHTML = '';
+      if (last === step) last = null;
+    }
+    function syncFor(el) {
+      var step = (el && el.closest) ? el.closest('.wstep') : null;
+      if (!step) step = last;
+      var box = boxIn(step);
+      if (!box || !box.classList.contains('is-on')) return;
+      var lis = box.querySelectorAll('li'), left = 0, i;
+      for (i = 0; i < lis.length; i++) {
+        var btn = lis[i].querySelector('[data-alert-jump]');
+        var id = btn ? btn.getAttribute('data-alert-jump') : '';
+        var f = id ? document.getElementById(id) : null;
+        var marks = !!(f && f.classList && (f.classList.contains('field') || f.classList.contains('gate-phone') || f.hasAttribute('data-alert-mark')));
+        var on = marks ? f.classList.contains('is-error') : true;
+        lis[i].hidden = !on;
+        if (on) left++;
+      }
+      /* 한 곳만 남으면 상자는 접는다 — 그 한 곳은 다음에 누를 때 그 칸의 문구로 알려 준다 */
+      if (left < 2) { hide(step); return; }
+      var head = box.querySelector('b');
+      if (head) head.textContent = left + '곳을 확인해 주세요';
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-alert-jump]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      var sel = btn.getAttribute('data-alert-sel');
+      if (sel) { focusPicker(sel); return; }
+      focusField(btn.getAttribute('data-alert-jump'));
+    });
+    return {
+      version: 'v53', show: show, hide: hide, syncFor: syncFor, boxIn: boxIn, reveal: reveal, revealLater: revealLater,
+      takeNoScroll: function () { if (!noScrollOnce) return false; noScrollOnce = false; return true; },
+      state: function () {
+        var step = last || document.querySelector('.wstep.is-active');
+        var box = boxIn(step);
+        var labels = [];
+        if (box && box.classList.contains('is-on')) {
+          var lis = box.querySelectorAll('li');
+          for (var i = 0; i < lis.length; i++) if (!lis[i].hidden) labels.push(lis[i].textContent.trim());
+        }
+        return { open: !!(box && box.classList.contains('is-on')), step: step ? (step.id || '') : '',
+          title: box && box.querySelector('b') ? box.querySelector('b').textContent.trim() : '', items: labels };
+      }
+    };
+  })();
+  try { window.__ttokttokFormAlert53 = TtFormAlert; } catch (e) {}
+
   function focusField(id) {
     var f = typeof id === 'string' ? document.getElementById(id) : id;
     if (!f) return false;
@@ -13504,6 +13661,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (!ctl) { try { f.setAttribute('tabindex', '-1'); } catch (e) {} ctl = f; }
     try { ctl.focus({ preventScroll: true }); } catch (e) { try { ctl.focus(); } catch (e2) { return false; } }
+    if (TtFormAlert.takeNoScroll()) return true;   /* v53 · 안내 상자를 함께 보이게 — 스크롤은 안내 상자가 맡는다 */
     try {
       var r = ctl.getBoundingClientRect();
       var off = (r.top < 90 || r.bottom > (window.innerHeight || 0) - 80);
@@ -13523,6 +13681,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ctl.setAttribute('aria-invalid', 'true');
       if (err && err.id) ctl.setAttribute('aria-describedby', err.id);
     }
+    try { TtFormAlert.syncFor(f); } catch (e) {}
   }
   function clearFieldError(id) {
     var f = document.getElementById(id);
@@ -13530,6 +13689,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     f.classList.remove('is-error');
     var ctl = fieldControlOf(f);
     if (ctl) clearFieldAria(ctl);
+    try { TtFormAlert.syncFor(f); } catch (e) {}
   }
   function clearFieldAria(ctl) {
     if (!ctl) return;
@@ -13631,6 +13791,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     bk.time = '';
     renderDates();
     renderSlots();
+    clearPickerError('bookDates');
   });
 
   $('#bookSlots').addEventListener('click', function (e) {
@@ -13638,6 +13799,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!btn || btn.disabled) return;
     bk.time = btn.getAttribute('data-time');
     renderSlots();
+    clearPickerError('bookSlots');
   });
 
   /* ----- 회차권 ----- */
@@ -13813,6 +13975,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
     var cur = document.getElementById('wstep-' + n);
     if (cur) cur.classList.add('is-active');
+    /* v53 · 단계를 옴기면 지난 단계의 안내 상자는 절는다(다시 누를 때 새로 쓴다) */
+    try {
+      $$('.wstep').forEach(function (s) { if (s !== cur) TtFormAlert.hide(s); });
+    } catch (e) {}
     syncStepMeta(n);
     /* v52 · 단계가 바뀌면 낭독기로 알리고 초점을 새 단계 제목에 둔다.
        (초점이 사라지던 버튼은 display:none이 되어 초점이 BODY로 떨어졌다) */
@@ -13838,9 +14004,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     bk.phone = bookPhone.value;
   }
 
+  /* v53 · 날짜·시간 묶음도 '비어 있음' 표시를 달아, 고르는 순간 안내 목록에서 빠지게 한다 */
+  function markPickerError(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('is-error');
+    el.setAttribute('data-alert-mark', '1');
+  }
+  function clearPickerError(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-error');
+    try { TtFormAlert.syncFor(el); } catch (e) {}
+  }
+
   function validStep(n) {
     syncForm();
     if (n === 1) {
+      var map1 = {
+        'f-bookProvince': { label: '시·도', msg: '방문할 시·도를 선택해 주세요.' },
+        'f-bookDistrict': { label: '시·군·구', msg: '방문할 시·군·구를 선택해 주세요.' },
+        'f-bookAddress': { label: '방문 주소', msg: '방문 주소를 입력해 주세요. (동·호수 포함)' },
+        'f-bookSyms': { label: '불편한 부위', msg: '불편한 부위를 하나 이상 선택해 주세요.' }
+      };
       var errs = [];
       if (!bk.province) errs.push('f-bookProvince');
       if (!bk.district) errs.push('f-bookDistrict');
@@ -13848,29 +14034,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!bk.syms.length) errs.push('f-bookSyms');
       if (errs.length) {
         errs.forEach(function (id) { setFieldError(id); });
-        var map = {
-          'f-bookProvince': '방문할 시·도를 선택해 주세요.',
-          'f-bookDistrict': '방문할 시·군·구를 선택해 주세요.',
-          'f-bookAddress': '방문 주소를 입력해 주세요. (동·호수 포함)',
-          'f-bookSyms': '불편한 부위를 하나 이상 선택해 주세요.'
-        };
-        toast(map[errs[0]]);
+        /* v53 · 두 곳 이상이면 "필수 3곳을 확인해 주세요 · 시·도 · 주소 …"로 몇 곳인지 먼저 말한다 */
+        var line = TtFormAlert.show(document.getElementById('wstep-1'), errs.map(function (id) {
+          return { id: id, label: map1[id].label };
+        }));
+        toast(line || map1[errs[0]].msg);
         focusField(errs[0]);
+        TtFormAlert.revealLater(document.getElementById('wstep-1'));
         return false;
       }
+      TtFormAlert.hide(document.getElementById('wstep-1'));
       return true;
     }
     if (n === 2) {
-      if (!bk.dateIso) {
-        toast('방문 날짜를 선택해 주세요.');
-        focusPicker('#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])');
+      var miss2 = [];
+      var dateSel = '#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])';
+      var slotSel = '#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])';
+      if (!bk.dateIso) miss2.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel });
+      if (!bk.time) miss2.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel });
+      if (miss2.length) {
+        if (!bk.dateIso) markPickerError('bookDates');
+        if (!bk.time) markPickerError('bookSlots');
+        var line2 = TtFormAlert.show(document.getElementById('wstep-2'), miss2);
+        toast(line2 || (bk.dateIso ? '방문 시간을 선택해 주세요.' : '방문 날짜를 선택해 주세요.'));
+        focusPicker(miss2[0].sel);
+        TtFormAlert.revealLater(document.getElementById('wstep-2'));
         return false;
       }
-      if (!bk.time) {
-        toast('방문 시간을 선택해 주세요.');
-        focusPicker('#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])');
-        return false;
-      }
+      TtFormAlert.hide(document.getElementById('wstep-2'));
       return true;
     }
     if (n === 3) {
@@ -13947,10 +14138,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         'f-pays': '결제 수단을 선택해 주세요.',
         'f-bookAgree': '필수 약관에 동의해 주세요.'
       };
-      toast(msgs[errs[0]]);
+      var payLabels = { 'f-bookName': '예약자 이름', 'f-bookPhone': '연락처', 'f-pays': '결제 수단', 'f-bookAgree': '약관 동의' };
+      var payLine = TtFormAlert.show(document.getElementById('wstep-4'), errs.map(function (id) {
+        return { id: id, label: payLabels[id] || id };
+      }));
+      toast(payLine || msgs[errs[0]]);
       focusField(errs[0]);
+      TtFormAlert.revealLater(document.getElementById('wstep-4'));
       return;
     }
+    TtFormAlert.hide(document.getElementById('wstep-4'));
 
     paying = true;
     var btn = this;
@@ -17263,6 +17460,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
     var cur = document.getElementById('pstep-' + n);
     if (cur) cur.classList.add('is-active');
+    try {
+      $$('.wstep').forEach(function (s) { if (s !== cur) TtFormAlert.hide(s); });
+    } catch (e) {}
     try { partnerAnnounceStep(n, cur); } catch (e) {}
     $$('#partnerStepper .step-dot').forEach(function (d) {
       var s = parseInt(d.getAttribute('data-pstep'), 10);
@@ -17316,8 +17516,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $$('#partnerWizard .field').forEach(function (f) { f.classList.remove('is-error'); });
     if (errs.length) {
       errs.forEach(function (id) { setFieldError(id); });
-      var msgs = {
-        'f-pName': '이름을 2자 이상 입력해 주세요.',
+      var msgs = {        'f-pName': '이름을 2자 이상 입력해 주세요.',
         'f-pPhone': '연락 가능한 번호를 정확히 입력해 주세요.',
         'f-pProvince': '활동할 시·도를 선택해 주세요.',
         'f-pDistricts': '활동할 시·군·구를 하나 이상 선택해 주세요.',
@@ -17330,10 +17529,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         'f-pDocs': '필수 서류 4종을 모두 확인해 주세요.',
         'f-pAgree': '필수 약관에 동의해 주세요.'
       };
-      toast(msgs[errs[0]]);
+      /* v53 · 여러 칸이 비었으면 몇 곳인지 먼저 말하고, 단계 맨 위에 항목 버튼을 띄운다 */
+      var pLabels = {
+        'f-pName': '이름', 'f-pPhone': '연락처', 'f-pProvince': '시·도', 'f-pDistricts': '시·군·구',
+        'f-pDays': '가능 요일', 'f-pLicense': '면허 종류', 'f-pLicenseNo': '면허번호', 'f-pYears': '경력',
+        'f-pFields': '주요 분야', 'f-pRate': '희망 단가', 'f-pDocs': '서류 4종', 'f-pAgree': '약관 동의'
+      };
+      var pLine = TtFormAlert.show(document.getElementById('pstep-' + n), errs.map(function (id) {
+        return { id: id, label: pLabels[id] || id };
+      }));
+      toast(pLine || msgs[errs[0]]);
       focusField(errs[0]);
+      TtFormAlert.revealLater(document.getElementById('pstep-' + n));
       return false;
     }
+    TtFormAlert.hide(document.getElementById('pstep-' + n));
     return true;
   }
 

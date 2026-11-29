@@ -76,7 +76,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V52_AT = STYLE.indexOf('20. v52');
   const V52 = V52_AT > 0 ? STYLE.slice(V52_AT) : '';
-  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v52', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v53', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v52 CSS 절이 v51 다음에 있다', V52_AT > 0 && V52_AT > STYLE.indexOf('19. v51'), V52_AT);
   ok('A4 이름 띠는 붙박이(sticky)', /\.sheet-mini\{[^}]*position:sticky/.test(V52.replace(/\s+/g, ' ')));
@@ -98,7 +98,8 @@ async function run() {
   ok('B2 시·도 aria-invalid', $('#bookProvince').getAttribute('aria-invalid') === 'true');
   ok('B3 오류 문구 연결', ($('#bookProvince').getAttribute('aria-describedby') || '').indexOf('bookProvinceErr') !== -1,
     $('#bookProvince').getAttribute('aria-describedby'));
-  ok('B4 토스트도 같은 말', /시·도를 선택/.test($('#toast').textContent), $('#toast').textContent);
+  /* v53: 여러 칸이 비면 토스트는 '몇 곳'을 먼저 말한다(항목 목록은 단계 위 안내 상자) */
+  ok('B4 토스트는 몇 곳인지 먼저 말한다', /필수 4곳을 확인해 주세요/.test($('#toast').textContent), $('#toast').textContent);
 
   /* 시·도만 고르고 다시 → 시·군·구로 */
   const prov = $('#bookProvince');

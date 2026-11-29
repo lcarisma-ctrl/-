@@ -224,6 +224,8 @@ STATES = [
     ("partner-journal", "() => { document.querySelector('#rolePill').click(); setTimeout(() => { document.querySelector('[data-role-switch=therapist]').click(); setTimeout(() => { const t = document.querySelector('.tabbar[data-mode=therapist] .tabbtn[data-tab=tp-journal]'); if (t) t.click(); }, 240); }, 180); }"),
     ("partner-settle", "() => { document.querySelector('#rolePill').click(); setTimeout(() => { document.querySelector('[data-role-switch=therapist]').click(); setTimeout(() => { const t = document.querySelector('.tabbar[data-mode=therapist] .tabbtn[data-tab=tp-settle]'); if (t) t.click(); }, 240); }, 180); }"),
     ("admin-console", "() => { document.querySelector('#rolePill').click(); setTimeout(() => { const b = document.querySelector('[data-admin-open]'); if (b) b.click(); }, 180); }"),
+    # v53 · 예약 1단계에서 빈 채로 '다음' — 여러 칸 안내 상자(.form-alert)와 항목 버튼의 색
+    ("booking-error", "() => { const t = document.querySelector('.tabbar[data-mode=customer] .tabbtn[data-tab=booking]'); if (t) t.click(); setTimeout(() => { const n = document.querySelector('[data-next=\"1\"]'); if (n) n.click(); }, 200); }"),
 ]
 
 
