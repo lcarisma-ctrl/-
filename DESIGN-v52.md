@@ -63,7 +63,8 @@ Chromium E2E(42): 390·320에서 같은 결과, 저장 차단(localStorage 예�
 머리를 통째로 붙잡으면 작은 화면에서 90px를 먹으므로 **지나간 뒤에만** 한 줄 띠를 띄운다.
 
 - `.sheet-mini` — 선생님 시트(이름·면허·경력)와 지원서 시트(이름·면허·연혁). `position:sticky; top:0`,
-  `margin:0 calc(var(--pad-x)*-1)`로 시트 폭까지, 배경은 `--surface-glass-strong` + blur 14px, 아래 1px 선.
+  `.sheet-scroll` 안에서만 `margin:0 calc(var(--pad-x)*-1)`로 시트 폭까지(1280 상세 열은 여백 없이), 배경은 `--surface`, 아래 1px 선.
+  위로 12px `box-shadow:0 -12px 0 var(--surface)` — 스크롤 컨테이너 위로 6px쯤 새어 보이던 윗줄 글자를 덮는다(띠가 없을 때는 함께 사라져 손잡이는 그대로).
 - `aria-hidden="true"` — 같은 이름이 머리와 띠에서 두 번 읽히지 않게.
 - 판정은 `scroll` 이벤트 하나: `scrollTop > 4 && head.bottom <= scroll.top + 4`일 때만 `.is-on`.
 - 알림함은 제목 줄(`.sheet-head-row`)만 sticky. `scrollTop > 2`면 `.is-stuck`으로 구분선.
@@ -93,7 +94,7 @@ Chromium E2E(42): 390·320에서 같은 결과, 저장 차단(localStorage 예�
 | 인쇄 줄 맞춤·PDF (`print`) | 0 실패 |
 | 표기 전수 스캔 (`format_scan_v51 --gate`) | 위반 0 |
 
-CSS `<style>` 244,981자(상한 246,500으로 조정 — v52 sticky 절 추가). 단가·수수료·정산·시드 예약은 그대로.
+CSS `<style>` 244,967자(상한 246,500으로 조정 — v52 sticky 절 추가). 단가·수수료·정산·시드 예약은 그대로.
 
 ---
 
