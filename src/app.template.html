@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v51">
+<meta name="app-version" content="v52">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3493,6 +3493,28 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
     -webkit-mask-image:none!important;mask-image:none!important}
 }
+
+/* ============================================================
+   20. v52 · 긴 시트의 머리, 단계 제목 초점
+   ─ 긴 시트는 스크롤을 내리면 이름이 사라져 누구의 시트인지 알 수 없었다. 머리를 통째로
+     붙잡으면 작은 화면에서 90px를 먹으므로, 머리가 지나간 뒤에만 한 줄 이름 띠
+     (.sheet-mini)가 내려앉는다. 알림함은 제목 줄만 붙잡는다.
+   ============================================================ */
+.sheet-mini{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:7px;
+  margin:0;padding:9px var(--pad-x);
+  background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 -12px 0 var(--surface);
+  opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity var(--dur-ui) var(--ease),transform var(--dur-ui) var(--ease)}
+.sheet-mini.is-on{opacity:1;transform:none}
+.sheet-scroll > .sheet-mini{margin:0 calc(var(--pad-x) * -1)}
+.sheet-mini b{font-size:var(--fs-14);font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.sheet-mini span{font-size:var(--fs-12);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-scroll > .sheet-head-row{position:sticky;top:0;z-index:3;margin:0 calc(var(--pad-x) * -1);padding:6px calc(var(--pad-x) + 44px) 8px var(--pad-x);
+  background:var(--surface);border-bottom:1px solid transparent;box-shadow:0 -12px 0 var(--surface);
+  transition:border-color var(--dur-ui) var(--ease)}
+.sheet-scroll > .sheet-head-row.is-stuck{border-bottom-color:var(--line)}
+.wstep-title[tabindex="-1"]:focus,.sheet-title[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion: reduce){.sheet-mini{transition:none}}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -3899,6 +3921,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
 
+      <!-- v52 · 단계가 바뀌면 화면 낭독기에 "2단계 · 언제 갈까요?"를 알린다 -->
+      <p class="sr-only" id="bookLive" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="bookingWizard">
         <!-- v32 · 입력값 보존: 저장된 예약 초안이 있으면 이어서 쓸지 물어본다 -->
         <div id="bookResume" class="card mb-10" hidden style="padding:14px">
@@ -4678,6 +4702,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p>면허·경력·서류 심사를 통과한 선생님만 활동할 수 있어요.<br>접수 후 2~3영업일 내에 결과를 알려드려요.</p>
       </div>
 
+      <!-- v52 · 지원서 단계 변경도 같은 방식으로 알린다 -->
+      <p class="sr-only" id="partnerLive" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="partnerWizard">
         <div class="stepper" id="partnerStepper" aria-label="지원 단계">
           <button class="step-dot is-on" type="button" data-pstep="1" aria-label="1단계 기본 정보"><b>1</b><span>기본 정보</span></button>
@@ -12980,6 +13006,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</div>';
 
     var sheetHtml =
+      '<div class="sheet-mini" id="teacherMini" aria-hidden="true"><b>' + esc(t.name) + '</b><span>' + esc(t.license) + ' · 경력 ' + t.years + '년</span></div>' +
       '<div class="sheet-head">' +
         '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
         '<div style="flex:1;min-width:0">' +
@@ -13451,6 +13478,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!f) return null;
     return f.querySelector('input:not([type="hidden"]), select, textarea') || null;
   }
+  /* v52 · 오류가 난 첫 칸으로 초점을 옮긴다.
+     v51까지는 빨간 테두리·토스트만 있고 초점은 누른 버튼(BODY)에 남아,
+     키보드·스크린리더 사용자는 어느 칸이 문제인지 듣지 못하고 그대로 지나쳤다(실측).
+     입력란이 없는 선택 묶음(불편한 부위·요일·서류)은 그 안의 첫 버튼으로 간다. */
+  /* 선택 묶음(날짜·시간·회차권)의 첫 항목으로 — 입력란이 없는 자리용 */
+  function focusPicker(sel) {
+    var el = null;
+    try { el = document.querySelector(sel); } catch (e) { el = null; }
+    if (!el) return false;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { return false; } }
+    try {
+      var r = el.getBoundingClientRect();
+      if (el.scrollIntoView && (r.top < 90 || r.bottom > (window.innerHeight || 0) - 80)) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {}
+    return true;
+  }
+
+  function focusField(id) {
+    var f = typeof id === 'string' ? document.getElementById(id) : id;
+    if (!f) return false;
+    var ctl = fieldControlOf(f);
+    if (!ctl) {
+      ctl = f.querySelector('button:not([disabled]), [role="radio"]:not([aria-disabled="true"]), [tabindex]:not([tabindex="-1"])') || null;
+    }
+    if (!ctl) { try { f.setAttribute('tabindex', '-1'); } catch (e) {} ctl = f; }
+    try { ctl.focus({ preventScroll: true }); } catch (e) { try { ctl.focus(); } catch (e2) { return false; } }
+    try {
+      var r = ctl.getBoundingClientRect();
+      var off = (r.top < 90 || r.bottom > (window.innerHeight || 0) - 80);
+      if (ctl.scrollIntoView && off) ctl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {}
+    return true;
+  }
   function setFieldError(id, msg) {
     var f = document.getElementById(id);
     if (!f) return;
@@ -13723,6 +13783,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '결제 전 마지막 확인'
   ];
 
+  function bookAnnounceStep(n, cur) {
+    var live = $('#bookLive');
+    var title = cur ? cur.querySelector('.wstep-title') : null;
+    var name = title ? title.textContent.trim() : '';
+    if (live) {
+      live.textContent = '';
+      setTimeout(function () { live.textContent = n + '단계 · ' + (name || BOOK_STEPS[n - 1] || ''); }, 40);
+    }
+    if (title) {
+      title.setAttribute('tabindex', '-1');
+      try { title.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   function syncStepMeta(n) {
     var hint = $('#bookStepHint');
     if (hint) hint.textContent = BOOK_STEPS[n - 1] || BOOK_STEPS[0];
@@ -13740,6 +13814,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var cur = document.getElementById('wstep-' + n);
     if (cur) cur.classList.add('is-active');
     syncStepMeta(n);
+    /* v52 · 단계가 바뀌면 낭독기로 알리고 초점을 새 단계 제목에 둔다.
+       (초점이 사라지던 버튼은 display:none이 되어 초점이 BODY로 떨어졌다) */
+    try { bookAnnounceStep(n, cur); } catch (e) {}
     if (n === 3) { renderPasses(); renderCouponChips(); }
     if (n === 4) renderSummary();
     if (n === 2) { renderDates(); renderSlots(); }
@@ -13778,21 +13855,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           'f-bookSyms': '불편한 부위를 하나 이상 선택해 주세요.'
         };
         toast(map[errs[0]]);
-        var el = document.getElementById(errs[0]);
-        if (el) {
-          try { if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { if (el.scrollIntoView) el.scrollIntoView(); }
-        }
+        focusField(errs[0]);
         return false;
       }
       return true;
     }
     if (n === 2) {
-      if (!bk.dateIso) { toast('방문 날짜를 선택해 주세요.'); return false; }
-      if (!bk.time) { toast('방문 시간을 선택해 주세요.'); return false; }
+      if (!bk.dateIso) {
+        toast('방문 날짜를 선택해 주세요.');
+        focusPicker('#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])');
+        return false;
+      }
+      if (!bk.time) {
+        toast('방문 시간을 선택해 주세요.');
+        focusPicker('#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])');
+        return false;
+      }
       return true;
     }
     if (n === 3) {
-      if (!bk.passId) { toast('회차권을 선택해 주세요.'); return false; }
+      if (!bk.passId) {
+        toast('회차권을 선택해 주세요.');
+        focusPicker('#passList .pass, #passList button');
+        return false;
+      }
       return true;
     }
     return true;
@@ -13862,8 +13948,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         'f-bookAgree': '필수 약관에 동의해 주세요.'
       };
       toast(msgs[errs[0]]);
-      var el = document.getElementById(errs[0]);
-      if (el) { try { if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { if (el.scrollIntoView) el.scrollIntoView(); } }
+      focusField(errs[0]);
       return;
     }
 
@@ -17157,6 +17242,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
   }
 
+  function partnerAnnounceStep(n, cur) {
+    var live = $('#partnerLive');
+    var title = cur ? cur.querySelector('.wstep-title') : null;
+    var name = title ? title.textContent.trim() : '';
+    if (live) {
+      live.textContent = '';
+      setTimeout(function () { live.textContent = n + '단계 · ' + name; }, 40);
+    }
+    if (title) {
+      title.setAttribute('tabindex', '-1');
+      try { title.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   function pstep(n) {
     p.step = n;
     $$('.wstep').forEach(function (s) {
@@ -17164,6 +17263,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
     var cur = document.getElementById('pstep-' + n);
     if (cur) cur.classList.add('is-active');
+    try { partnerAnnounceStep(n, cur); } catch (e) {}
     $$('#partnerStepper .step-dot').forEach(function (d) {
       var s = parseInt(d.getAttribute('data-pstep'), 10);
       d.classList.toggle('is-on', s === n);
@@ -17231,8 +17331,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         'f-pAgree': '필수 약관에 동의해 주세요.'
       };
       toast(msgs[errs[0]]);
-      var el = document.getElementById(errs[0]);
-      if (el) { try { if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { if (el.scrollIntoView) el.scrollIntoView(); } }
+      focusField(errs[0]);
       return false;
     }
     return true;
@@ -18401,6 +18500,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }) || {};
     var previewBadges = (preview.badges || []).length ? preview.badgeText : '표시할 배지 없음';
     $('#appSheetBody').innerHTML =
+      '<div class="sheet-mini" id="appMini" aria-hidden="true"><b>' + esc(app.name) + '</b><span>' + esc(app.license) + ' · ' + esc(app.years) + '</span></div>' +
       '<div class="sheet-head">' +
         '<div class="sheet-av" style="background:linear-gradient(140deg,var(--teal-slate),var(--navy-600))" aria-hidden="true">' + esc(String(app.name || '신').charAt(0)) + '</div>' +
         '<div style="flex:1;min-width:0">' +
@@ -18760,6 +18860,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function loginAs(kind) {
     var input = $('#gatePhone');
+    /* v52 · 번호가 맞지 않은 채 역할을 고르면 틀린 번호가 그대로 저장되고 들어가졌다.
+       역할을 고르는 순간 확인해 그 칸으로 초점을 돌린다. '둘러보기'는 번호를 받지 않는다. */
+    if (kind !== 'demo' && input) {
+      var pres = TtModel.validateInput('phone', input.value);
+      if (!pres.ok) {
+        var pbox = input.closest('.gate-phone') || input;
+        if (pbox.classList) pbox.classList.add('is-error');
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', 'gatePhoneErr');
+        var perr = $('#gatePhoneErr');
+        if (perr && pres.message) perr.textContent = pres.message;
+        toast(pres.message || '연락처를 정확히 입력해 주세요.');
+        focusField(pbox);
+        return false;
+      }
+    }
     if (input) { try { SafeStorage.setItem(PHONE_KEY, input.value); } catch (e) {} }
     closeGate();
     if (kind === 'admin') {
@@ -20615,7 +20731,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   function submitReview() {
-    if (!reviewCtx.stars) { toast('별점을 먼저 골라주세요.'); return { ok: false, code: 'no_stars' }; }
+    if (!reviewCtx.stars) {
+      toast('별점을 먼저 골라주세요.');
+      /* v52 · 등록 버튼에 머문 초점을 별점으로 옮긴다(무엇을 먼저 할지 바로 이어지게) */
+      var star = document.querySelector('#starPick [data-star]');
+      if (star) { try { star.focus({ preventScroll: true }); } catch (e) { try { star.focus(); } catch (e2) {} } }
+      return { ok: false, code: 'no_stars' };
+    }
     var teacherId = reviewCtx.teacherId || '';
     var bookingNo = reviewCtx.reservationNo || '';
     var s = null;
@@ -22710,6 +22832,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       mdSlashOf: function (iso) { return TtModel.mdSlashOf(iso); },
       /* v51 · 표기 한 곳 */
       fmt: TtModel.fmt,
+      /* v52 · 정책 값이 바뀌지 않았는지 검증할 수 있게 그대로 내보낸다 */
+      pricing: TtModel.pricing,
+      settlementRule: TtModel.settlementRule,
       slots: function (teacherId, dateIso) { return TtModel.slotRows(teacherId, dateIso, times, account.bookings || []); },
       export: function () {
         return TtModel.exportBundle({
@@ -24395,6 +24520,69 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     apply: applyRoving
   };
   W.__ttokttokPrint = { version: 'v50', mark: markPrintTarget, runner: paintRunner, frame: printFrame, target: function () { var e = D.querySelector('.sheet-backdrop.is-print'); return e ? e.id : ''; } };
+})();
+</script>
+
+<script>
+/* ============================================================
+   v52 · 긴 시트의 머리 — 스크롤을 내려도 누구의 시트인지 남긴다
+   ─ 선생님·지원서 시트는 머리(.sheet-head)가 위로 사라지면 이름도 같이 사라졌다.
+     머리를 통째로 붙잡으면 작은 화면에서 90px를 먹으므로, 머리가 지나간 뒤에만
+     한 줄짜리 이름 띠(.sheet-mini)를 내려앉힌다. 알림함은 제목 줄만 붙잡는다.
+   ─ 계산은 scroll 이벤트 하나로 끝낸다(시트 22종마다 감시자를 두지 않는다).
+   ============================================================ */
+(function () {
+  var D = document, W = window;
+  function stuckOf(sc) {
+    var head = sc.querySelector('.sheet-head');
+    var mini = sc.querySelector('.sheet-mini');
+    if (head && mini) {
+      var top = sc.getBoundingClientRect().top;
+      var on = sc.scrollTop > 4 && head.getBoundingClientRect().bottom <= top + 4;
+      mini.classList.toggle('is-on', on);
+    }
+    var row = sc.querySelector('.sheet-head-row');
+    if (row) {
+      /* 제목 줄 자체가 sticky — 자기 위로 내용이 지나갔는지로 선을 켠다 */
+      row.classList.toggle('is-stuck', sc.scrollTop > 2);
+    }
+  }
+  function syncAll() {
+    var list = D.querySelectorAll('.sheet-backdrop.is-open .sheet-scroll');
+    for (var i = 0; i < list.length; i++) stuckOf(list[i]);
+  }
+  D.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('sheet-scroll')) stuckOf(t);
+  }, true);
+  /* 시트를 열 때·닫을 때 한 번 다시 계산한다(이전에 내렸던 위치가 남지 않게) */
+  var queued = false;
+  function later() {
+    if (queued) return;
+    queued = true;
+    var run = function () { queued = false; syncAll(); };
+    try { if (W.requestAnimationFrame) W.requestAnimationFrame(run); else W.setTimeout(run, 30); }
+    catch (e) { W.setTimeout(run, 30); }
+  }
+  try {
+    var mo = new MutationObserver(later);
+    mo.observe(D.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+  } catch (e) {}
+  W.__ttokttokSticky52 = {
+    version: 'v52',
+    sync: syncAll,
+    state: function () {
+      var open = D.querySelector('.sheet-backdrop.is-open .sheet-scroll');
+      var mini = open ? open.querySelector('.sheet-mini') : null;
+      var row = open ? open.querySelector('.sheet-head-row') : null;
+      return {
+        sheet: open ? (open.closest('.sheet-backdrop').id || '') : '',
+        mini: !!(mini && mini.classList.contains('is-on')),
+        headBottom: open && open.querySelector('.sheet-head') ? Math.round(open.querySelector('.sheet-head').getBoundingClientRect().bottom - open.getBoundingClientRect().top) : null,
+        stuck: !!(row && row.classList.contains('is-stuck'))
+      };
+    }
+  };
 })();
 </script>
 </body>
