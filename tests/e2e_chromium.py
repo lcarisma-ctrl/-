@@ -7096,6 +7096,9 @@ def run_v54_flow(p, storage_blocked=False):
           const last = tags[tags.length - 1].getBoundingClientRect(); const rr = row.getBoundingClientRect();
           return { lastRight: Math.round(last.right), rowRight: Math.round(rr.right), scrollLeft: Math.round(row.scrollLeft) }; }""")
         ok(tag + "끝까지 밀면 마지막 태그가 다 보인다", tg2["lastRight"] <= tg2["rowRight"] + 1 and tg2["scrollLeft"] > 0, tg2)
+        # 대표 스크린샷은 카드를 화면 가운데로 올리고 토스트가 사라진 뒤에 남긴다
+        page.evaluate("() => { const c = document.querySelector('#teacherList .teacher'); if (c) c.scrollIntoView({block: 'center'}); }")
+        page.wait_for_timeout(3400)
         shot(page, "v54_320_xl_card_tags")
         ctx.close()
 
