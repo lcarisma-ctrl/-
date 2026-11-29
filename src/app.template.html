@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v53">
+<meta name="app-version" content="v54">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3555,6 +3555,31 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 @media (max-width:420px){
   html[data-textsize] .brand-sub{display:none}
   .brand-name{white-space:nowrap}
+}
+
+/* ============================================================
+   22. v54 · 안내 상자를 첫 문제 칸 곁으로 + 좁은 화면의 태그 한 줄
+   ─ v53은 안내 상자를 단계(.wstep) 맨 위에 두고 그 자리로 스크롤했다. 그래서
+     결제처럼 요약 카드가 끼어 첫 칸이 400~500px 아래에 있는 화면에서는
+     상자만 보이고 고칠 칸은 화면 밖이었다(320px에서 첫 칸 top 752px · 화면 568px).
+     이제 상자를 '첫 문제 칸 바로 위'에 두어 둘 사이가 12px — 한 화면에 같이 온다.
+   ─ 항목이 3~4개일 때 좁은 화면에서 들쭉날쭉 접히던 줄을 2열 격자로 고르게.
+   ─ 320px·'아주 크게' 선생님 카드 태그 3개가 2줄(71px)로 접혀 카드가 425px가 됐다.
+     좁은 화면에서는 태그 줄을 한 줄 가로 스크롤로 두어 38px 낮춘다(태그는 3개 그대로).
+   ============================================================ */
+.form-alert{scroll-margin-top:12px;margin:0 0 12px}
+@media (max-width:420px){
+  .form-alert ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .form-alert li button{width:100%;padding:0 8px}
+  .form-alert li:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-width:374px){
+  html[data-textsize] .teacher .t-tags{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
+  html[data-textsize] .teacher .t-tags::-webkit-scrollbar{display:none}
+  html[data-textsize] .teacher .t-tags .tag{flex:0 0 auto}
 }
 </style>
 <body>
@@ -13549,11 +13574,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var noScrollOnce = false;
     function boxIn(step) {
       if (!step) return null;
-      var kids = step.children || [], i;
-      for (i = 0; i < kids.length; i++) {
-        if (kids[i].classList && kids[i].classList.contains('form-alert')) return kids[i];
-      }
-      return null;
+      return step.querySelector ? step.querySelector('.form-alert') : null;
     }
     function ensure(step) {
       var box = boxIn(step);
@@ -13564,6 +13585,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       box.setAttribute('aria-live', 'assertive');
       step.insertBefore(box, step.firstChild);
       return box;
+    }
+    /* v54 · 상자를 둘 자리 — 첫 문제 칸(또는 날짜·시간 같은 칩 묶음) 바로 위.
+       칸이 바깥 카드 안에 있으면 카드 밖에 두어 흰 카드 안에 상자가 끼지 않게 한다. */
+    function anchorFor(el) {
+      if (!el) return null;
+      var f = el.closest && el.closest('.field');
+      if (f) return f;
+      var c = el.closest && el.closest('.card');
+      if (c) return c;
+      return el;
+    }
+    function place(step, box, items) {
+      var anchor = null, i, el;
+      for (i = 0; i < items.length && !anchor; i++) {
+        el = items[i] && items[i].id ? document.getElementById(items[i].id) : null;
+        anchor = anchorFor(el);
+      }
+      if (!anchor || !anchor.parentNode) return;
+      try {
+        if (box.parentNode === anchor.parentNode && box.nextSibling === anchor) return;
+        anchor.parentNode.insertBefore(box, anchor);
+      } catch (e) {}
     }
     function summaryText(items) {
       return '필수 ' + items.length + '곳을 확인해 주세요';
@@ -13576,6 +13619,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return '<li><button type="button" data-alert-jump="' + esc(it.id || '') + '"' +
           (it.sel ? ' data-alert-sel="' + esc(it.sel) + '"' : '') + '>' + esc(it.label) + '</button></li>';
       }).join('') + '</ul>';
+      place(step, box, items);
       box.classList.add('is-on');
       box.setAttribute('data-open', '1');
       last = step;
@@ -13594,8 +13638,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function reveal(step) {
       var box = boxIn(step);
       if (!box || !box.classList.contains('is-on')) return;
-      /* 칸에 초점을 주면 브라우저(특히 select)가 그 칸을 화면으로 끌어온다 — 그 뒤에 한 번 더
-         안내 상자 자리로 맞춘다. 부드러운 이동은 그 스크롤에 밀리므로 즉시 이동한다. */
+      /* v54 · 상자는 첫 문제 칸 바로 위에 있다. 상자를 화면 위(12px)로 당기면
+         칸은 그 아래 12px에서 시작해 둘이 한 화면에 온다(320px 포함). */
       try { box.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) {}
     }
     function hide(step) {
@@ -13635,7 +13679,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       focusField(btn.getAttribute('data-alert-jump'));
     });
     return {
-      version: 'v53', show: show, hide: hide, syncFor: syncFor, boxIn: boxIn, reveal: reveal, revealLater: revealLater,
+      version: 'v54', show: show, hide: hide, syncFor: syncFor, boxIn: boxIn, place: place, reveal: reveal, revealLater: revealLater,
       takeNoScroll: function () { if (!noScrollOnce) return false; noScrollOnce = false; return true; },
       state: function () {
         var step = last || document.querySelector('.wstep.is-active');

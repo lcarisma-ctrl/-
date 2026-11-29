@@ -77,7 +77,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V53_AT = STYLE.indexOf('21. v53');
   const V53 = V53_AT > 0 ? STYLE.slice(V53_AT) : '';
-  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v53', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v54', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v53 CSS 절이 v52 다음에 있다', V53_AT > 0 && V53_AT > STYLE.indexOf('20. v52'), V53_AT);
   ok('A4 카드 글자 칸 .t-head 는 눌리지 않는다', /\.teacher \.t-head\{[^}]*min-width:0/.test(V53), (V53.match(/\.teacher \.t-head[^}]*\}/) || [])[0]);
@@ -110,8 +110,12 @@ async function run() {
   ok('C3 항목 이름 네 가지', st1.items.join(',') === '시·도,시·군·구,방문 주소,불편한 부위', st1.items);
   ok('C4 토스트도 같은 수', $('#toast').textContent === '필수 4곳을 확인해 주세요', $('#toast').textContent);
   ok('C5 초점은 v52대로 첫 칸', doc.activeElement && doc.activeElement.id === 'bookProvince', doc.activeElement && doc.activeElement.id);
-  const box = $('#wstep-1 > .form-alert');
-  ok('C6 안내 상자는 단계 맨 위', !!box && box.parentElement.id === 'wstep-1' && box === $('#wstep-1').firstElementChild);
+  /* v54 · 상자는 단계 맨 위가 아니라 '첫 문제 칸 바로 위'로 옮겼다(결제처럼 요약 카드가
+     끼어 첫 칸이 멀리 있는 화면에서 상자와 칸이 한 화면에 오게). v53이 고정하던
+     "단계 맨 위" 대신 "첫 문제 칸 바로 앞"을 본다. */
+  const box = $('#wstep-1 .form-alert');
+  ok('C6 안내 상자는 첫 문제 칸 바로 앞(v54)', !!box && box.nextElementSibling && box.nextElementSibling.id === 'f-bookProvince',
+    box && box.nextElementSibling && box.nextElementSibling.id);
   ok('C7 role=alert · aria-live=assertive', box.getAttribute('role') === 'alert' && box.getAttribute('aria-live') === 'assertive',
     [box.getAttribute('role'), box.getAttribute('aria-live')]);
   ok('C8 항목은 44px 버튼', $$('.form-alert li button').every((b) => b.tagName === 'BUTTON'));
@@ -181,7 +185,8 @@ async function run() {
   ok('E1 결제 네 곳 안내', st4.open === true && st4.title === '4곳을 확인해 주세요', st4);
   ok('E2 결제 항목 이름', st4.items.join(',') === '예약자 이름,연락처,결제 수단,약관 동의', st4.items);
   ok('E3 결제도 첫 칸 초점', doc.activeElement && doc.activeElement.id === 'bookName', doc.activeElement && doc.activeElement.id);
-  ok('E4 결제 안내는 4단계 안', $('#wstep-4 > .form-alert') && $('#wstep-4 > .form-alert').classList.contains('is-on'));
+  ok('E4 결제 안내는 4단계 안 · 예약자 이름 바로 앞', $('#wstep-4 .form-alert') && $('#wstep-4 .form-alert').classList.contains('is-on') &&
+    $('#wstep-4 .form-alert').nextElementSibling && $('#wstep-4 .form-alert').nextElementSibling.id === 'f-bookName');
 
   /* 이름을 채우면 목록이 줄어든다 */
   const bn = $('#bookName');
@@ -217,7 +222,7 @@ async function run() {
   await sleep(160);
   const st6 = FA().state();
   ok('F5 2단계 세 곳 안내', st6.open === true && st6.title === '3곳을 확인해 주세요' && st6.items.join(',') === '시·도,시·군·구,가능 요일', st6);
-  ok('F6 1단계 안내는 접혔다', !$('#pstep-1 > .form-alert') || !$('#pstep-1 > .form-alert').classList.contains('is-on'));
+  ok('F6 1단계 안내는 접혔다', !$('#pstep-1 .form-alert') || !$('#pstep-1 .form-alert').classList.contains('is-on'));
 
   /* ── 7) 정책 값 불변 ─────────────────────────────────────────── */
   const M = w.__ttokttokModel;

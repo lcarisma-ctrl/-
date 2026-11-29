@@ -87,7 +87,7 @@ def main():
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(1200)
         st = page.evaluate("""() => { const s = window.__ttokttokFormAlert53.state();
-          const b = document.querySelector('#wstep-1 > .form-alert'); const r = b.getBoundingClientRect();
+          const b = document.querySelector('#wstep-1 .form-alert'); const r = b.getBoundingClientRect();
           return {s, toast: document.getElementById('toast').textContent, focus: document.activeElement.id,
                   top: Math.round(r.top), chips: [...b.querySelectorAll('li button')].map((x) => x.textContent)}; }""")
         ok("안내 상자 4항목", st["s"]["open"] and st["chips"] == ["시·도", "시·군·구", "방문 주소", "불편한 부위"], st["chips"])
