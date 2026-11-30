@@ -73,6 +73,8 @@ function makeDom(seedStorage) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* CI처럼 느린 환경에서 __ttokttokModel이 아직 없을 때를 대비한다(고정 60ms 대기 대신 부팅 완료를 기다린다) */
+async function bootWait(w) { const until = Date.now() + 20000; while (w && !w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!(w && w.__ttokttokBooted); }
 
 async function run() {
   /* v34 · 한 프로세스에 DOM 52개를 다 올리면 환경 힙 한도(약 1.9GB)를 넘겨 프로세스가 죽는다.
@@ -2910,6 +2912,7 @@ function helpers(win, doc) {
   const D21 = makeDom();
   const h21 = helpers(D21.window, D21.doc);
   await sleep(40);
+  await bootWait(D21.window);
   const M21 = D21.window.__ttokttokModel;
 
   ok('T1 v31 meta·정산 규칙 노출',
@@ -2988,6 +2991,7 @@ function helpers(win, doc) {
   const D22 = makeDom();
   const h22 = helpers(D22.window, D22.doc);
   await sleep(60);
+  await bootWait(D22.window);
   const M22 = D22.window.__ttokttokModel;
   const PNG_1PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
@@ -3118,6 +3122,7 @@ function helpers(win, doc) {
   const D22b = makeDom();
   const h22b = helpers(D22b.window, D22b.doc);
   await sleep(50);
+  await bootWait(D22b.window);
   const M22b = D22b.window.__ttokttokModel;
   h22b.click(h22b.$('[data-login="therapist"]'));
   await sleep(40);
@@ -3164,6 +3169,7 @@ function helpers(win, doc) {
   const D23 = makeDom();
   const h23 = helpers(D23.window, D23.doc);
   await sleep(60);
+  await bootWait(D23.window);
   const M23 = D23.window.__ttokttokModel;
   const T23 = D23.window;
 
@@ -3362,6 +3368,7 @@ function helpers(win, doc) {
   });
   const D23b = makeDom(seeded23);
   await sleep(60);
+  await bootWait(D23b.window);
   const M23b = D23b.window.__ttokttokModel;
   ok('V40 새로 열어도 복원한 예약·일지·알림이 유지', !!M23b &&
     M23b.reservations().length === snap23.counts.reservations &&
@@ -3406,6 +3413,7 @@ function helpers(win, doc) {
   const D24 = makeDom();
   const h24 = helpers(D24.window, D24.doc);
   await sleep(60);
+  await bootWait(D24.window);
   const M24 = D24.window.__ttokttokModel;
   const doc24 = D24.doc;
   const escKey = () => doc24.dispatchEvent(new D24.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
@@ -3569,6 +3577,7 @@ function helpers(win, doc) {
   const D25 = makeDom();
   const h25 = helpers(D25.window, D25.doc);
   await sleep(60);
+  await bootWait(D25.window);
   const M25 = D25.window.__ttokttokModel;
   const doc25 = D25.doc;
 
@@ -3759,6 +3768,7 @@ function helpers(win, doc) {
   const D26 = makeDom();
   const h26 = helpers(D26.window, D26.doc);
   await sleep(60);
+  await bootWait(D26.window);
   const M26 = D26.window.__ttokttokModel;
   const doc26 = D26.doc;
 
@@ -3959,6 +3969,7 @@ function helpers(win, doc) {
   const D27 = makeDom();
   const h27 = helpers(D27.window, D27.doc);
   await sleep(60);
+  await bootWait(D27.window);
   const M27 = D27.window.__ttokttokModel;
   const doc27 = D27.doc;
 
@@ -4151,6 +4162,7 @@ function helpers(win, doc) {
   });
   const h27b = helpers(D27b.window, D27b.doc);
   await sleep(60);
+  await bootWait(D27b.window);
   const M27b = D27b.window.__ttokttokModel;
   ok('Z35 운영자 리마인드 보드 렌더(건수·카드)', (function () {
     h27b.click(h27b.$('[data-login="admin"]'));
@@ -4210,6 +4222,7 @@ function helpers(win, doc) {
   const D28 = makeDom();
   const h28 = helpers(D28.window, D28.doc);
   await sleep(60);
+  await bootWait(D28.window);
   const M28 = D28.window.__ttokttokModel;
   const doc28 = D28.doc;
 
@@ -4484,6 +4497,7 @@ function helpers(win, doc) {
   const D29 = { window: D25.window, doc: doc25, errors: D25.errors };
   const h29 = helpers(D29.window, D29.doc);
   await sleep(30);
+  await bootWait(D29.window);
   const M29 = D29.window.__ttokttokModel;
   const doc29 = D29.doc;
 

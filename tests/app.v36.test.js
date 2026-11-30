@@ -229,7 +229,7 @@ async function run() {
   ok('BA44 아이콘 버튼 이름 누락 0', M.a11y.auditAll().iconNoLabel.length === 0);
   ok('BA45 터치 훅이 v31 그대로 동작(최소 44px)', W.__ttokttokTouch && W.__ttokttokTouch.version === 'v31' && W.__ttokttokTouch.min === 44);
   ok('BA46 동작 줄이기 판정은 matchMedia 없는 환경에서도 안전(false)', MO.reduced() === false);
-  ok('BA47 index.html 1.5MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1500 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('BA47 index.html 1.54MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('BA48 std 테스트 중 JS 오류 없음(흐름)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

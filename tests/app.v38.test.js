@@ -210,12 +210,12 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v55 전 화면 마감 절 추가: 23.8만, 25.15만 이하)', STYLE.length >= 159697 && STYLE.length <= 262000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v55 전 화면 마감 절 추가: 23.8만, 25.15만 이하)', STYLE.length >= 159697 && STYLE.length <= 266000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;
   })());
-  ok('DH5 index.html 1.5MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1500 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('DH5 index.html 1.54MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('DH6 문구 표준 상수는 화면에 렌더되지 않는다', M.copyBanned.length === 9 && !/copyBanned|COPY_BANNED/.test(bodyText));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

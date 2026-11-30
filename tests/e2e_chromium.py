@@ -7366,6 +7366,117 @@ def run_v55_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v56_flow(p, storage_blocked=False):
+    """v56 · 최초 로그인 1회 안내(튜토리얼) — 한 번만, 설정에서 다시 보기."""
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v56 blocked] " if storage_blocked else "[v56] "
+
+    def make(w, h, mob=True):
+        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                                  is_mobile=mob, has_touch=mob, locale="ko-KR")
+        if storage_blocked:
+            ctx.add_init_script("""
+              Object.defineProperty(window, 'localStorage', {
+                configurable: true,
+                get() { throw new DOMException('SecurityError', 'SecurityError'); }
+              });
+            """)
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append(str(e)))
+        return ctx, page, errs
+
+    def enter(page, url):
+        page.goto(url)
+        page.wait_for_function("window.__ttokttokBooted === true", timeout=15000)
+        page.wait_for_timeout(350)
+        page.eval_on_selector('[data-login="demo"]', "el => el.click()")
+        page.wait_for_timeout(1100)
+
+    # 1) 자동화 브라우저: 자동으로 뜨지 않는다(기존 E2E 흐름 보호)
+    ctx, page, errs = make(390, 844)
+    enter(page, URL + "?intro=0")
+    ok(tag + "자동화 브라우저에서는 자동으로 뜨지 않는다",
+       page.evaluate("() => !document.getElementById('tutorial').classList.contains('is-open')"))
+    ctx.close()
+
+    # 2) ?tutorial=1 — 로그인 직후 1단계
+    ctx, page, errs = make(390, 844)
+    enter(page, URL + "?intro=0&tutorial=1")
+    st = page.evaluate("() => window.__ttokttokGuide56.tutorial()")
+    ok(tag + "로그인 직후 튜토리얼이 열린다(1/3)", st["open"] and st["step"] == 1 and st["total"] == 3, st)
+    ok(tag + "1단계 = 이용·예약 흐름 3가지",
+       page.eval_on_selector_all("#tutTrack [data-tut-step='1'] .tut-flow li", "els => els.length") == 3)
+    ok(tag + "점 3개·건너뛰기·다음 버튼",
+       page.eval_on_selector_all("#tutDots i", "els => els.length") == 3 and
+       page.is_visible("[data-tut-skip]") and page.is_visible("[data-tut-next]"))
+    shot(page, "v56_tutorial_step1")
+
+    # 3) 2단계: 글자 크기 즉시 적용
+    page.eval_on_selector("[data-tut-next]", "el => el.click()")
+    page.wait_for_timeout(420)
+    ok(tag + "다음 → 2단계(글자 크기)", page.evaluate("() => window.__ttokttokGuide56.tutorial().step") == 2)
+    page.eval_on_selector("#tutTextSize [data-tut-size='xl']", "el => el.click()")
+    page.wait_for_timeout(420)
+    ok(tag + "글자 크기 즉시 적용(xl)",
+       page.evaluate("() => document.documentElement.getAttribute('data-textsize')") == "xl")
+    ok(tag + "튜토리얼 버튼도 선택 상태",
+       page.evaluate("() => document.querySelector(\"#tutTextSize [data-tut-size='xl']\").classList.contains('is-on')"))
+    ok(tag + "설정 화면 값도 함께 바뀐다",
+       page.evaluate("() => document.querySelector(\"#mpTextSize [data-textsize='xl']\").getAttribute('aria-checked')") == "true")
+    shot(page, "v56_tutorial_step2")
+
+    # 4) 3단계: 화면 테마
+    page.eval_on_selector("[data-tut-next]", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#tutTheme [data-tut-theme='dark']", "el => el.click()")
+    page.wait_for_timeout(520)
+    ok(tag + "다음 → 3단계(테마)", page.evaluate("() => window.__ttokttokGuide56.tutorial().step") == 3)
+    ok(tag + "테마 즉시 적용(dark)",
+       page.evaluate("() => document.documentElement.getAttribute('data-theme')") == "dark")
+    ok(tag + "설정 버튼도 같은 값",
+       page.evaluate("() => document.querySelector(\"#mpTheme [data-theme-opt='dark']\").getAttribute('aria-checked')") == "true")
+    shot(page, "v56_tutorial_step3")
+
+    # 5) 시작하기 → 닫힘 + 한 번 본 기록
+    page.eval_on_selector("[data-tut-done]", "el => el.click()")
+    page.wait_for_timeout(420)
+    end = page.evaluate("() => window.__ttokttokGuide56.tutorial()")
+    ok(tag + "시작하기 → 닫힌다", not end["open"])
+    ok(tag + "한 번 본 것으로 기록(다시 자동으로 안 뜬다)", end["seen"] and end["auto"] is False, end)
+    if not storage_blocked:
+        ok(tag + "기기에 완료 플래그 저장",
+           page.evaluate("() => localStorage.getItem('ttokttok_tutorial_v1')") == "1")
+
+    # 6) 설정 > 처음 안내 다시 보기
+    page.eval_on_selector(".tabbar[data-mode=customer] .tabbtn[data-tab=mypage]", "el => el.click()")
+    page.wait_for_timeout(400)
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(400)
+    ok(tag + "설정에 '처음 안내 다시 보기' 줄", page.is_visible("[data-tut-open]"))
+    page.eval_on_selector("[data-tut-open]", "el => el.click()")
+    page.wait_for_timeout(450)
+    again = page.evaluate("() => window.__ttokttokGuide56.tutorial()")
+    ok(tag + "다시 보기 → 1단계부터 열린다", again["open"] and again["step"] == 1 and
+       not page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')"), again)
+    page.eval_on_selector("[data-tut-skip]", "el => el.click()")
+    page.wait_for_timeout(300)
+    ok(tag + "건너뛰기 → 닫힌다", not page.evaluate("() => window.__ttokttokGuide56.tutorial().open"))
+    ok(tag + "튜토리얼 흐름 오류 0", not errs, errs[:2])
+    ctx.close()
+
+    # 7) 320 작은 화면 — 넘침 없이 한 화면
+    ctx, page, errs = make(320, 568)
+    enter(page, URL + "?intro=0&tutorial=1")
+    m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+        next: (() => { const b = document.querySelector('[data-tut-next]').getBoundingClientRect(); return b.bottom <= innerHeight + 1; })()})""")
+    ok(tag + "320 튜토리얼 가로 넘침 없음", m["sw"] <= m["cw"] + 1, m)
+    ok(tag + "320 다음 버튼이 화면 안", m["next"], m)
+    shot(page, "v56_tutorial_320")
+    ctx.close()
+    browser.close()
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -7381,7 +7492,7 @@ def main():
         ("v40", run_v40_flow), ("v42", run_v42_flow), ("v43", run_v43_flow), ("v45", run_v45_flow),
         ("v46", run_v46_flow), ("v47", run_v47_flow), ("v48", run_v48_flow), ("v49", run_v49_flow),
         ("v50", run_v50_flow), ("v51", run_v51_flow), ("v52", run_v52_flow), ("v53", run_v53_flow),
-        ("v54", run_v54_flow), ("v55", run_v55_flow),
+        ("v54", run_v54_flow), ("v55", run_v55_flow), ("v56", run_v56_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

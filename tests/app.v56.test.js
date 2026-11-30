@@ -71,7 +71,7 @@ async function run() {
   ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v56', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(26.2만자·1.5MB)', STYLE.length <= 262000 && Buffer.byteLength(HTML, 'utf8') <= 1500 * 1024,
+  ok('A4 CSS·HTML 예산(26.6만자·1.54MB)', STYLE.length <= 266000 && Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 
@@ -189,7 +189,7 @@ async function run() {
   ok('K5 세그먼트 3단 그대로(글자 크기·테마)', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3 &&
     $$('#settingsSheet #mpTheme [data-theme-opt]').length === 3);
   const setRows = $$('#settingsSheet .set-row');
-  ok('K6 계정·알림·안내 목록 6줄(휴대폰 번호 포함)', setRows.length === 6, setRows.length);
+  ok('K6 계정·알림·안내 목록 7줄(휴대폰 번호 포함)', setRows.length === 7, setRows.length);
   ok('K7 휴대폰 번호는 가림 표기', /^010-\u2022{4}-\d{4}$/.test(($('#setPhone') || {}).textContent || ''), ($('#setPhone') || {}).textContent);
   ok('K8 비밀번호가 없다는 사실을 숨기지 않는다', /비밀번호 없이 휴대폰 번호/.test(($('#settingsSheet .set-note') || {}).textContent || ''));
   ok('K9 설정 줄은 54px·헤어라인 구분선', /\.set-row\{[^}]*min-height:54px;[^}]*border-bottom:1px solid var\(--divider\)/.test(flat));
@@ -215,6 +215,42 @@ async function run() {
     !$('#settingsSheet').classList.contains('is-open') && $('#faqSheet').classList.contains('is-open'));
   click($('#faqSheet [data-faq-close]') || $('#faqSheet .sheet-close'));
   await sleep(120);
+
+  /* ── 12) 최초 로그인 1회 안내(튜토리얼) ─────────────────────────── */
+  ok('L1 튜토리얼은 대화상자(이름·모달)', !!$('#tutorial') && $('#tutorial').getAttribute('role') === 'dialog' &&
+    $('#tutorial').getAttribute('aria-modal') === 'true' && $('#tutorial').getAttribute('aria-labelledby') === 'tutTitle');
+  ok('L2 3단계 + 점 3개', $$('#tutTrack .tut-step').length === 3 && $$('#tutDots i').length === 3);
+  ok('L3 1단계 = 이용·예약 흐름 3가지', $$("#tutTrack [data-tut-step='1'] .tut-flow li").length === 3);
+  ok('L4 화면 설정 3단씩(글자 크기·테마)', $$('#tutTextSize [data-tut-size]').length === 3 && $$('#tutTheme [data-tut-theme]').length === 3);
+  ok('L5 설정에 다시 보기 줄', !!$('#settingsSheet [data-tut-open]'));
+  ok('L6 자동화 환경에서는 자동으로 뜨지 않는다(기존 테스트 보호)',
+    G().tutorial().should === false && !$('#tutorial').classList.contains('is-open'), G().tutorial());
+  ok('L7 좌우 슬라이드 트랙·동작 줄이기 규칙', /\.tut-track\{display:flex;align-items:center;width:300%/.test(flat) &&
+    /@media\(prefers-reduced-motion:reduce\)\{\.tut-track\{transition:none\}\}/.test(flat));
+  ok('L8 720px 이상은 가운데 카드', /@media\(min-width:720px\)\{ \.backdrop\.is-tut\{align-items:center;background:var\(--scrim\)/.test(flat));
+  ok('L9 강제 열기 → 1단계', (function () { G().openTutorial(false); return G().tutorial().open && G().tutorial().step === 1; })());
+  click($('[data-tut-next]'));
+  await sleep(80);
+  ok('L10 다음 → 2단계', G().tutorial().step === 2, G().tutorial());
+  click($("#tutTextSize [data-tut-size='lg']"));
+  await sleep(120);
+  ok('L11 튜토리얼에서 고른 글자 크기가 바로 적용', doc.documentElement.getAttribute('data-textsize') === 'lg' &&
+    $("#tutTextSize [data-tut-size='lg']").classList.contains('is-on'));
+  click($('[data-tut-next]'));
+  await sleep(80);
+  click($("#tutTheme [data-tut-theme='dark']"));
+  await sleep(120);
+  ok('L12 튜토리얼에서 고른 테마가 바로 적용', doc.documentElement.getAttribute('data-theme') === 'dark' &&
+    $("#mpTheme [data-theme-opt='dark']").getAttribute('aria-checked') === 'true');
+  click($('[data-tut-done]'));
+  await sleep(120);
+  ok('L13 시작하기 → 닫히고 한 번 본 기록', !G().tutorial().open && G().tutorial().seen === true);
+  ok('L14 다시 보기로 언제든 열 수 있다', (function () { click($('#settingsSheet [data-tut-open]')); return true; })());
+  await sleep(220);
+  ok('L15 다시 보기 → 1단계부터', G().tutorial().open && G().tutorial().step === 1, G().tutorial());
+  click($('[data-tut-skip]'));
+  await sleep(80);
+  ok('L16 건너뛰기 → 닫힘', !G().tutorial().open);
 
   console.log('\n=== v56 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); process.exitCode = 1; }

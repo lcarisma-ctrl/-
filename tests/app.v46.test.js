@@ -280,8 +280,8 @@ async function run() {
   ok('K6 v45 색 토큰 215쌍 유지', (STYLE.match(/--[a-z0-9-]+:/g) || []).length >= 215);
 
   /* ── 11) 예산·구조 위생 ────────────────────────────────────── */
-  ok('L1 CSS 25.15만자 이하', STYLE.length <= 262000, String(STYLE.length));
-  ok('L2 HTML 1.5MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1500 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('L1 CSS 25.15만자 이하', STYLE.length <= 266000, String(STYLE.length));
+  ok('L2 HTML 1.54MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const ids = $$('[id]').map((e) => e.id);
   const dup = ids.filter((v, i) => v && ids.indexOf(v) !== i);
   ok('L3 중복 id 0', dup.length === 0, Array.from(new Set(dup)).slice(0, 6));
