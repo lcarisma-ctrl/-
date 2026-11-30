@@ -66,7 +66,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V54_AT = STYLE.indexOf('22. v54');
   const V54 = V54_AT > 0 ? STYLE.slice(V54_AT) : '';
-  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v54', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v55', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v54 CSS 절이 v53 다음에 있다', V54_AT > 0 && V54_AT > STYLE.indexOf('21. v53'), V54_AT);
   ok('A4 안내 상자 여백·스크롤 자리', /\.form-alert\{scroll-margin-top:12px;margin:0 0 12px\}/.test(V54.replace(/\s+/g, ' ')));
@@ -76,7 +76,7 @@ async function run() {
   ok('A8 320·아주 크게 카드 태그는 한 줄 가로 스크롤', /max-width:374px\)\{[\s\S]{0,160}html\[data-textsize\] \.teacher \.t-tags\{flex-wrap:nowrap;overflow-x:auto/.test(V54.replace(/\s+/g, ' ')));
   ok('A9 가로 스크롤 끝은 부드럽게 사라진다(마스크)', /\.teacher \.t-tags\{[^}]*-webkit-mask-image:linear-gradient/.test(V54.replace(/\s+/g, ' ')));
   ok('A10 태그는 줄지 않고 스스로 폭을 지킨다', /html\[data-textsize\] \.teacher \.t-tags \.tag\{flex:0 0 auto\}/.test(V54.replace(/\s+/g, ' ')));
-  ok('A11 훅 버전 v54 · place 노출', FA() && FA().version === 'v54' && typeof FA().place === 'function', FA() && FA().version);
+  ok('A11 훅 버전 v54 · place 노출', FA() && FA().version === 'v55' && typeof FA().place === 'function', FA() && FA().version);
   ok('A12 v53 규칙은 그대로(상자 색·44px 버튼)', /\.form-alert li button\{min-height:44px/.test(STYLE));
 
   /* ── 2) 예약 1단계: 상자는 첫 문제 칸 바로 위 ────────────────── */

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v54">
+<meta name="app-version" content="v55">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -844,12 +844,14 @@ select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http
 
 /* lists */
 .list{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow-card);border:1px solid var(--line);overflow:hidden}
-.list-item{display:flex;align-items:center;gap:12px;padding:14px 15px;border-bottom:1px solid var(--line-tint);width:100%;text-align:left;background:none}
+.list-item{display:flex;align-items:center;gap:12px;padding:14px 15px;border-bottom:1px solid var(--line-tint);width:100%;text-align:left;background:none;text-decoration:none}
 .list-item:last-child{border-bottom:0}
 .list-item:active{background:var(--surface-2)}
 .li-main{flex:1;min-width:0}
 .li-main b{display:block;font-size:var(--fs-14h);color:var(--ink);letter-spacing:-.02em;line-height:1.4}
 .li-main span{display:block;font-size:var(--fs-13);color:var(--text-muted);margin-top:2px;line-height:1.4}
+/* v55 · 안전 연락 행의 전화번호가 "031- / 919-8577"로 끊기지 않게 감싼 .nw — 행 안에서는 인라인으로 */
+.li-main b .nw{display:inline;white-space:nowrap}
 .li-right{text-align:right;flex:0 0 auto}
 .li-right b{font-size:var(--fs-14);color:var(--ink);font-weight:800}
 .li-right span{display:block;font-size:var(--fs-12);color:var(--text-caption);margin-top:2px}
@@ -871,8 +873,8 @@ select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http
 .p-bar{height:6px;border-radius:var(--r-pill);background:var(--veil-3);overflow:hidden}
 .p-bar span{display:block;height:100%;width:42%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--blue-bright),var(--mint-2))}
 .schedule{margin-top:10px}
-.schedule-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
-.daychip{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12h);font-weight:700;color:var(--ink-link);background:var(--blue-50);border-radius:8px;padding:4px 8px}
+.schedule-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.daychip{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-12h);font-weight:700;color:var(--ink-link);background:var(--blue-50);border-radius:8px;padding:4px 8px;white-space:nowrap}
 .status{font-size:var(--fs-12);font-weight:700;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .status.is-on{color:var(--ink-teal);background:var(--teal-50);border-color:var(--line-teal)}
 .sched-time{font-size:var(--fs-30);font-weight:800;letter-spacing:-.045em;color:var(--ink);line-height:1.15}
@@ -990,7 +992,8 @@ input[type="range"]{width:100%;margin:10px 0 2px;accent-color:var(--teal-ink);he
 .sheet-foot .btn{min-height:52px}
 .sheet-av{width:64px;height:64px;border-radius:20px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:var(--on-dark);font-size:var(--fs-26);font-weight:800;box-shadow:inset 0 1px 0 var(--shade-white-1),0 14px 24px -14px var(--shade-navy-3)}
 .sheet-name{font-size:var(--fs-22);font-weight:800;letter-spacing:-.035em;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sheet-sub{font-size:var(--fs-13h);color:var(--text-muted);margin-top:4px;line-height:1.5}
+.sheet-sub{font-size:var(--fs-13h);color:var(--text-muted);margin-top:4px;line-height:1.5;
+  word-break:keep-all;overflow-wrap:anywhere}
 .sheet-rating{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:var(--fs-13);color:var(--text-muted)}
 .sheet-rating b{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-14);color:var(--ink);font-weight:800}
 .sheet-rating b .ic{width:12px;height:12px}
@@ -1060,6 +1063,7 @@ input[type="range"]{width:100%;margin:10px 0 2px;accent-color:var(--teal-ink);he
 .gate-bottom{margin-top:auto;padding-top:26px}
 .gate-tip{
   position:relative;margin:0 auto 13px;width:max-content;max-width:100%;
+  word-break:keep-all;overflow-wrap:anywhere;
   background:var(--slate-800);color:var(--on-dark);font-size:var(--fs-14);font-weight:700;letter-spacing:-.025em;
   padding:10px 15px;border-radius:12px;text-align:center;line-height:1.35;
   box-shadow:0 14px 26px -18px var(--shade-navy-4);
@@ -1209,9 +1213,12 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .settle-amt{font-size:var(--fs-30);font-weight:800;color:var(--ink);letter-spacing:-.04em;margin:7px 0 2px}
 .settle-amt small{font-size:var(--fs-13h);font-weight:700;color:var(--text-caption);margin-left:3px}
 .settle-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}
+/* v55 · 관리자 지표 KPI 6장 — 320px에서 칸 폭이 77px로 눌려 "24시간 초과 미배정"이 세 줄로 접히고
+   1280 왼쪽 열에서는 4칸이 카드 밖으로 넘쳤다. 칸이 최소 112px을 지키며 스스로 줄을 바꾼다. */
+#adminMetricsSec .settle-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
 .settle-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
 .settle-cell b{display:block;font-size:var(--fs-14);color:var(--ink);letter-spacing:-.02em}
-.settle-cell span{display:block;font-size:var(--fs-11h);color:var(--text-caption);margin-top:3px}
+.settle-cell span{display:block;font-size:var(--fs-11h);color:var(--text-caption);margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
 .settle-chart{margin:14px -2px 0}
 .settle-chart svg{width:100%;height:auto;display:block}
 .settle-chart .bar-lab{display:flex;justify-content:space-between;font-size:var(--fs-11h);color:var(--text-caption);margin-top:3px;padding:0 2px}
@@ -1259,6 +1266,8 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .jr-item .jr-vals span{font-size:var(--fs-12);font-weight:700;color:var(--ink-navy-2);background:var(--surface-3);border-radius:6px;padding:3.5px 7px}
 .tp-detail{display:flex;flex-direction:column;gap:0}
 .tp-detail .row{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-13h);color:var(--text-muted);padding:9px 0;border-bottom:1px solid var(--line-tint)}
+.tp-detail .row > span{flex:0 0 auto;word-break:keep-all}
+.tp-detail .row > b{min-width:0;word-break:keep-all;overflow-wrap:anywhere;text-align:right}
 .tp-detail .row:first-child{padding-top:0}
 .tp-detail .row:last-child{border-bottom:0;padding-bottom:0}
 .tp-detail .row b{color:var(--ink);text-align:right;font-weight:700;line-height:1.45}
@@ -1311,7 +1320,8 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .reject-reason.is-on{background:var(--rose-50);border-color:var(--line-rose-2);color:var(--ink-rose)}
 .reject-memo{width:100%;margin-top:10px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 12px;font-size:var(--fs-13h);outline:none;resize:none}
 .sheet-title{font-size:var(--fs-20);font-weight:800;letter-spacing:-.035em;color:var(--ink);text-align:center;margin-top:4px}
-.sheet-desc{font-size:var(--fs-13);color:var(--text-muted);text-align:center;line-height:1.55;margin-top:5px}
+.sheet-desc{font-size:var(--fs-13);color:var(--text-muted);text-align:center;line-height:1.55;margin-top:5px;
+  word-break:keep-all;overflow-wrap:anywhere}
 .reject-foot{display:flex;gap:8px;margin-top:16px}
 .reject-foot .btn{flex:1;min-width:0}
 /* v41: 두 버튼이 나란히 서는 시트 바닥 — 주 버튼이 더 넓게(320px에서도 한 줄) */
@@ -1368,7 +1378,7 @@ button,.btn,.chip,.tabbtn,.teacher,.list-item,.quick-tile,.sym-tile,.price-row,.
 }
 .trust-strip > div{background:var(--surface);padding:11px 6px;text-align:center}
 .trust-strip b{display:block;font-size:var(--fs-18);font-weight:800;color:var(--ink-title);letter-spacing:-.04em}
-.trust-strip span{display:block;font-size:var(--fs-12);font-weight:600;color:var(--text-caption);margin-top:2px}
+.trust-strip span{display:block;font-size:var(--fs-12);font-weight:600;color:var(--text-caption);margin-top:2px;white-space:nowrap}
 
 /* 예약 화면 하단 고정 합계 (스크롤 없이 총액·회차 확인) */
 .book-total{
@@ -3581,6 +3591,25 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
   html[data-textsize] .teacher .t-tags::-webkit-scrollbar{display:none}
   html[data-textsize] .teacher .t-tags .tag{flex:0 0 auto}
 }
+
+/* ============================================================
+   23. v55 · 전 화면 실사용 마감
+   ─ 관리자 예약 큐의 버튼 4개(일정 변경·방문 완료·취소·노쇼 처리)가 '아주 크게'에서
+     한 줄에 밀려 글자가 옆 버튼 밑으로 들어가고 카드 밖으로 잘렸다(320·360·375px).
+     글자가 커지면 두 줄(2×2)로 세운다 — 버튼 폭은 같고 라벨은 온전히 보인다.
+   ─ 안내 상자가 문서 끝에 걸려 화면 위로 9px 잘리던 자리(지원서 4단계·320 보통)를
+     단계 아래 임시 여백(.form-alert-tail)으로 풀어 상자 위끝을 12px에 맞춘다.
+   ============================================================ */
+@media (max-width:430px){
+  html[data-textsize="xl"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:7px}
+}
+@media (max-width:344px){
+  html[data-textsize="lg"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:7px}
+}
+.form-alert-tail{display:block;height:0;pointer-events:none}
+/* v55 · 시트 제목이 오른쪽 닫기 버튼 밑으로 들어가 글자가 잘렸다(320·375 '아주 크게',
+   예: "자주 묻는 질문 · 약…"). 닫기 버튼 자리만큼 폭을 비우고 가운데 정렬을 유지한다. */
+.sheet-scroll > .sheet-title{padding-right:44px}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -12687,9 +12716,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     TtSkeleton.renderToggle();
   })();
 
-  /* v47 · 가운뎃점(·)이 줄 끝에 홀로 남지 않게 — 점 뒤를 붙여 다음 어절과 함께 내려간다 */
+  /* v47 · 가운뎃점(·)이 줄 끝에 홀로 남지 않게 — 점 뒤를 붙여 다음 어절과 함께 내려간다
+     v55 · 그 규칙이 좁은 화면·큰 글자에서 점을 '줄 맨 앞'으로 떼어 놓아 목록 기호처럼 보였다
+            ("물리치료사 11년 / · 근골격 재활"). 이제 점은 앞 어절에 붙어 줄 끝에 남고,
+            점 하나만 홀로 줄을 차지하지도, 줄을 열지도 않는다. */
   function dotText(v) {
-    return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, ' \u00B7\u00A0');
+    return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0\u00B7 ');
   }
 
   function teacherCardHtml(t) {
@@ -13635,19 +13667,46 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function revealLater(step) {
       setTimeout(function () { reveal(step); }, 260);
     }
+    /* v55 · 문서 끝의 9px — 지원서 4단계처럼 단계가 문서의 끝이면 더 스크롤할 자리가 없어
+       상자 위끝이 화면 위로 살짝(−9px) 잘렸다. 상자를 12px에 맞추려면 모자라는 만큼
+       단계 끝에 보이지 않는 여백(.form-alert-tail)을 두었다가 상자를 닫을 때 걷어 낸다. */
+    function tailOf(step) {
+      var t = step && step.querySelector ? step.querySelector(':scope > .form-alert-tail') : null;
+      if (t) return t;
+      if (!step) return null;
+      t = document.createElement('div');
+      t.className = 'form-alert-tail';
+      t.setAttribute('aria-hidden', 'true');
+      step.appendChild(t);
+      return t;
+    }
+    function dropTail(step) {
+      var t = step && step.querySelector ? step.querySelector(':scope > .form-alert-tail') : null;
+      if (t && t.parentNode) t.parentNode.removeChild(t);
+    }
     function reveal(step) {
       var box = boxIn(step);
       if (!box || !box.classList.contains('is-on')) return;
       /* v54 · 상자는 첫 문제 칸 바로 위에 있다. 상자를 화면 위(12px)로 당기면
          칸은 그 아래 12px에서 시작해 둘이 한 화면에 온다(320px 포함). */
       try { box.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e) {}
+      var top = box.getBoundingClientRect().top;
+      if (top < 8) {
+        var tail = tailOf(step);
+        if (tail) {
+          var have = parseFloat(tail.style.height || '0') || 0;
+          tail.style.height = Math.ceil(have + (12 - top) + 2) + 'px';
+          try { box.scrollIntoView({ behavior: 'auto', block: 'start' }); } catch (e2) {}
+        }
+      }
     }
     function hide(step) {
       var box = boxIn(step);
-      if (!box) return;
+      if (!box) { dropTail(step); return; }
       box.classList.remove('is-on');
       box.removeAttribute('data-open');
       box.innerHTML = '';
+      dropTail(step);
       if (last === step) last = null;
     }
     function syncFor(el) {
@@ -13679,7 +13738,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       focusField(btn.getAttribute('data-alert-jump'));
     });
     return {
-      version: 'v54', show: show, hide: hide, syncFor: syncFor, boxIn: boxIn, place: place, reveal: reveal, revealLater: revealLater,
+      version: 'v55', show: show, hide: hide, syncFor: syncFor, boxIn: boxIn, place: place, reveal: reveal, revealLater: revealLater,
+      tailOf: tailOf, dropTail: dropTail,
       takeNoScroll: function () { if (!noScrollOnce) return false; noScrollOnce = false; return true; },
       state: function () {
         var step = last || document.querySelector('.wstep.is-active');
@@ -16402,7 +16462,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       c.innerHTML = TtModel.safetyContacts.map(function (x) {
         return '<a class="list-item" href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, '')) + '" data-safety-tel="' + esc(x.code) + '">' +
           '<span class="li-ico ' + (x.code === 'emergency' ? 'is-teal' : 'is-gray') + '" aria-hidden="true">' + icon(x.code === 'emergency' ? 'shield-check' : 'phone') + '</span>' +
-          '<span class="li-main"><b>' + esc(x.label) + ' · ' + esc(x.display) + '</b><span>' + esc(x.note || '') + '</span></span>' +
+          '<span class="li-main"><b><span class="nw">' + esc(x.label) + '</span>\u00A0· <span class="nw">' + esc(x.display) + '</span></b><span>' + esc(x.note || '') + '</span></span>' +
           '<span class="chev" aria-hidden="true">' + icon('chev-r') + '</span></a>';
       }).join('');
     }
@@ -17552,8 +17612,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!p.fields.length) errs.push('f-pFields');
     }
     if (n === 4) {
-      var rate = parseInt(p.rate, 10);
-      if (!rate || rate < 40000 || rate > 150000) errs.push('f-pRate');
+      /* v55 · 희망 단가는 라벨도 '참고', 안내도 "지급은 플랫폼 확정 단가"다. 비워도 지원을 막지 않고,
+         적었을 때만 40,000~150,000원 사이인지 본다(예전에는 비우면 신청이 막혔다). */
+      var rateRaw = String(p.rate == null ? '' : p.rate).trim();
+      var rate = parseInt(rateRaw, 10);
+      if (rateRaw && (!isFinite(rate) || rate < 40000 || rate > 150000)) errs.push('f-pRate');
       if (p.docs.length < 4) errs.push('f-pDocs');
       if (!p.agree) errs.push('f-pAgree');
     }
@@ -17636,7 +17699,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     partner.availableTimes = p.times.slice();
     partner.transport = p.transport;
     partner.intro = appVerification.intro;
-    partner.rate = parseInt(p.rate, 10);
+    partner.rate = parseInt(p.rate, 10) || 0;   /* v55 · 희망 단가 미입력은 0(미입력)으로 둔다 */
     partner.docs = p.docs.slice();
     if (!wasApproved) {
       partner.status = 'pending';
@@ -17662,7 +17725,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ['이름', partner.name + ' (' + partner.license + ')'],
         ['경력', partner.years],
         ['활동 지역', partner.province + ' ' + partner.districts.join('·')],
-        ['희망 단가(참고)', won(partner.rate) + ' / 회 · 지급은 회당 70,000원'],
+        ['희망 단가(참고)', (partner.rate ? won(partner.rate) + ' / 회' : '미입력 · 배정 시 참고하지 않아요') + ' · 지급은 회당 70,000원'],
         ['제출 서류', partner.docs.length + '종 접수']
       ].map(function (r) { return '<div class="sum-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('');
     }
@@ -19366,8 +19429,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function openSheetEl(id) {
     var s = $(id);
     if (!s) return;
+    try { glueTitleDots(s); } catch (e) {}
     s.classList.add('is-open');
     syncBodyState();
+  }
+  /* v55 · 시트 제목 속 가운뎃점("긴급 연락 · 안전 안내")도 카드와 같은 규칙을 따른다.
+     좁은 화면·큰 글자에서 제목이 두 줄로 접히면 점이 "· 안전 안내"처럼 줄을 열어 목록 기호처럼 보였다. */
+  function glueTitleDots(root) {
+    var list = (root || document).querySelectorAll('.sheet-title, .wstep-title, .sheet-head-row .sheet-title');
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      if (t.querySelector('*')) continue;                     /* 마크업이 섮인 제목은 건드리지 않는다 */
+      var txt = String(t.textContent || '');
+      var next = txt.replace(/ \u00B7 /g, '\u00A0\u00B7 ');
+      if (next !== txt) t.textContent = next;
+    }
   }
   function closeSheetEl(id) {
     var s = $(id);
@@ -24013,6 +24089,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try {
       TTMain();        /* 성공 — 바인딩·첫 화면 렌더 완료, 나머지는 유휴 렌더로 예약됨 */
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
+      try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */
       try {
         if (window.__ttokttokPerf && window.__ttokttokPerf.schedule) window.__ttokttokPerf.schedule();
         else window.__ttokttokBooted = true;
