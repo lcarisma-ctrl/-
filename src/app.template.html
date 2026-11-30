@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v56">
+<meta name="app-version" content="v57">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3752,7 +3752,7 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
 .tut-brand span{color:var(--ink-link)}
 .tut-skip{min-height:44px;padding:0 8px;background:none;font-size:var(--fs-13h);font-weight:700;color:var(--text-muted)}
 .tut-view{flex:1;min-height:0;overflow:hidden;margin-top:8px}
-.tut-track{display:flex;align-items:center;width:300%;height:100%;transition:transform .24s var(--ease-out)}
+.tut-track{display:flex;align-items:flex-start;width:300%;height:100%;transition:transform .24s var(--ease-out)}
 .tut-step{flex:0 0 33.3333%;min-width:0;max-height:100%;overflow-y:auto;padding:6px 2px 8px}
 .tut-eyebrow{margin:0;font-size:var(--fs-12h);font-weight:800;letter-spacing:.06em;color:var(--ink-blue)}
 .tut-title{margin:8px 0 0;font-size:var(--fs-26);font-weight:800;letter-spacing:-.05em;line-height:1.28;color:var(--ink-title);word-break:keep-all}
@@ -3780,6 +3780,19 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
 }
 @media(prefers-reduced-motion:reduce){.tut-track{transition:none}}
 body.tut-open{overflow:hidden}
+
+/* ============================================================
+   25. v57 · v56 신규 UI의 엣지 마감 (2026.11.30)
+   ─ 선택 알약(seg-thumb): 닫힌 화면(display:none)에서 잰 폭이 0px로 굳어
+     튜토리얼 2·3단계에서 선택 표시가 보이지 않았다 → 열릴 때·단계가 바뀔 때 다시 잰다.
+   ─ 꺼 둔 알약이 이전 폭을 남겨 '가로 넘침'으로 잘못 재지고, 창을 줄였다 늘리면
+     선택 표시가 다시 켜지지 않았다 → 재기 전에 폭을 0px로 되돌리고, 크기 변경 뒤 다시 잰다.
+   ─ 튜토리얼 단계가 세로 가운데로 놓여 1·2·3단계의 제목 줄이 서로 다른 높이에서 시작했다
+     → 단계는 위에서 시작(align-items:flex-start).
+   ─ 단계 안이 세로로 스크롤되는 좁은 화면에서 손이 기울면 단계가 넘어가던 것
+     → 가로 이동이 세로보다 클 때만 넘긴다(js).
+   색·간격·글자 크기 값은 바꾸지 않았다(정렬과 표시 회복만).
+   ============================================================ */
 
 </style>
 <body>
@@ -25228,7 +25241,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!seg || !seg.querySelector) return;
     var btn = seg.querySelector('button.is-on,button[aria-checked="true"]');
     var thumb = seg.querySelector('.seg-thumb');
+    /* v57 · 꺼 둔 알약이 이전 폭 그대로 남아 있으면 그 폭 때문에 '가로로 넘친다'고 잘못 재어
+       스스로를 다시 켜지 못한다(창을 줄였다 늘리면 선택 표시가 사라지던 원인). 재기 전에 0으로. */
+    if (thumb && thumb.style.width !== '0px') { thumb.style.width = '0px'; thumb.style.height = '0px'; }
     if (!btn) { if (thumb) thumb.style.opacity = '0'; return; }
+    /* v57 · 숨은 화면(닫힌 시트·튜토리얼)에서는 치수를 잴 수 없다 — 0px 알약을 만들지 않고 다음 기회에 다시 잰다. */
+    if (!btn.offsetWidth) { if (thumb) thumb.style.opacity = '0'; return; }
     if (seg.scrollWidth > seg.clientWidth + 1) {
       seg.classList.remove('has-thumb');
       if (thumb) thumb.style.opacity = '0';
@@ -25284,7 +25302,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   })();
 
   /* 처음·크기 바뀔 때·화면/탭이 바뀔 때 다시 잡는다 */
-  function later() { raf(function () { raf(syncAll); }); }
+  /* v57 · 크기가 바뀌면 버튼 폭이 다시 잡히기까지 한 박자 걸린다. 두 프레임 뒤 한 번,
+     그 뒤 280ms에 한 번 더 재서 '잠깐 넘침'으로 알약이 꺼진 채 남지 않게 한다. */
+  function later() { raf(function () { raf(syncAll); }); setTimeout(syncAll, 280); }
   on(D, 'click', function () { setTimeout(syncAll, 60); setTimeout(syncAll, 320); }, true);
   on(W, 'resize', later);
   on(W, 'orientationchange', later);
@@ -25390,6 +25410,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var live = q('tutLive');
     if (live) { live.textContent = ''; setTimeout(function () { live.textContent = (i + 1) + ' / ' + n + ' 단계'; }, 40); }
     tutSync();
+    /* v57 · 닫힌 채(display:none) 잰 알약은 0px이었다 — 열린 뒤·단계가 바뀔 때 다시 잰다. */
+    var s1 = q('tutTextSize'), s2 = q('tutTheme');
+    if (s1) segSync(s1);
+    if (s2) segSync(s2);
   }
   function tutOpen(markOnClose) {
     var el = q('tutorial');
@@ -25397,10 +25421,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     D.body.classList.add('tut-open');
+    /* v57 · 로그인 직후 뜨는 안내 위로 '보호자 모드로 시작합니다' 토스트가 겹쳐 첫 화면을 가리던 것 */
+    var tst = q('toast');
+    if (tst) tst.classList.remove('is-on');
     tutGo(0);
     setTimeout(function () {
       var h = q('tutTitle');
       if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+      var s1 = q('tutTextSize'), s2 = q('tutTheme');
+      if (s1) segSync(s1);
+      if (s2) segSync(s2);
     }, 80);
     el.__tutMark = !!markOnClose;
     return true;
@@ -25411,23 +25441,37 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
     D.body.classList.remove('tut-open');
+    /* v57 · 닫은 뒤 초점이 body에 남아 키보드 사용자가 자리를 잃던 것 — 지금 탭으로 돌려놓는다. */
+    setTimeout(function () {
+      var a = D.activeElement;
+      if (!a || a === D.body || el.contains(a)) {
+        var mode = D.body.classList.contains('mode-therapist') ? 'therapist' : 'customer';
+        var tb = D.querySelector('.tabbar[data-mode="' + mode + '"] .tabbtn.is-active') ||
+                 D.querySelector('.tabbar[data-mode="' + mode + '"] .tabbtn');
+        if (tb) { try { tb.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }, 60);
     if (mark) {
       tutSeenMem = true;
       try { W.localStorage.setItem(TUT_KEY, '1'); } catch (e) {}
     }
   }
-  var tutSwipeX = null;
+  var tutSwipeX = null, tutSwipeY = null;
   on(D, 'pointerdown', function (e) {
     var t = e.target;
     if (!t || !t.closest || !t.closest('#tutView')) return;
     if (t.closest('button')) return;
     tutSwipeX = e.clientX;
+    tutSwipeY = e.clientY;
   }, true);
   on(D, 'pointerup', function (e) {
     if (tutSwipeX === null) return;
     var dx = e.clientX - tutSwipeX;
-    tutSwipeX = null;
-    if (Math.abs(dx) < 40) return;
+    var dy = e.clientY - (tutSwipeY || 0);
+    tutSwipeX = null; tutSwipeY = null;
+    /* v57 · '아주 크게'+좁은 화면은 단계 안이 세로로 스크롤된다. 세로로 넘기다 손이 조금
+       기울었다고 단계가 넘어가지 않게, 가로가 더 클 때만 넘긴다. */
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
     tutGo(tutIdx + (dx < 0 ? 1 : -1));
   }, true);
   on(D, 'keydown', function (e) {
@@ -25472,7 +25516,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   try {
     W.__ttokttokGuide56 = {
-      version: 'v56',
+      version: 'v57',
       rail: function () {
         var r = q('homeProgramRail'), w = q('homeRailDots');
         return {

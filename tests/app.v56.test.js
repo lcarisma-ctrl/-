@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v56', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v57', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(26.6만자·1.54MB)', STYLE.length <= 266000 && Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024,
@@ -127,7 +127,7 @@ async function run() {
   ok('G6 가로 칩 줄에도 같은 페이드', /\.chips\.can-r,\.dates\.can-r,\.week-chips\.can-r,\.quick-chips\.can-r\{-webkit-mask-image:var\(--mask-r\)/.test(flat));
 
   /* ── 8) 좌우 안내: 세그먼트 썸 ─────────────────────────────── */
-  ok('H1 안내 훅 노출', !!G() && G().version === 'v56' && typeof G().rail === 'function', G() && G().version);
+  ok('H1 안내 훅 노출', !!G() && G().version === 'v57' && typeof G().rail === 'function', G() && G().version);
   ok('H2 썸 CSS(움직이는 선택 표시)', /\.seg-thumb\{position:absolute;left:0;top:0;border-radius:10px;background:var\(--surface\)/.test(flat));
   ok('H3 썸은 동작 줄이기에서 멈춘다', /@media\(prefers-reduced-motion:reduce\)\{ \.wstep\.is-active\{animation:none!important\} \.seg-thumb,\.rail-dots i\{transition:none!important\}/.test(flat));
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]'));
@@ -135,10 +135,13 @@ async function run() {
   click($('#mpTextSize [data-textsize="lg"]'));
   await sleep(200);
   const seg = $('#mpTextSize');
-  ok('H4 글자 크기 세그먼트에 썸이 생긴다', !!seg.querySelector('.seg-thumb') && seg.classList.contains('has-thumb'),
+  const h4thumb = seg.querySelector('.seg-thumb');
+  /* v57 · 치수를 잴 수 없는 환경(jsdom)에서는 0px 썸을 만들지 않는다 — 썸이 있으면 반드시 has-thumb과 짝이다. */
+  ok('H4 글자 크기 세그먼트 — 잴 수 있으면 썸, 아니면 0px 썸을 만들지 않는다',
+    (!!h4thumb && seg.classList.contains('has-thumb')) || (!h4thumb && !seg.classList.contains('has-thumb')),
     seg.className);
   ok('H5 선택한 칸이 aria-checked로 남는다', $('#mpTextSize [data-textsize="lg"]').getAttribute('aria-checked') === 'true');
-  ok('H6 썸은 장식(aria-hidden)', seg.querySelector('.seg-thumb').getAttribute('aria-hidden') === 'true');
+  ok('H6 썸은 장식(aria-hidden)', !h4thumb || h4thumb.getAttribute('aria-hidden') === 'true');
 
   /* ── 9) 예약 4단계 안내 ────────────────────────────────────── */
   ok('I1 진행 바는 네 칸 마스크', /\.bk-prog-bar span\{-webkit-mask-image:var\(--mask-4\);mask-image:var\(--mask-4\)\}/.test(flat));
@@ -225,7 +228,7 @@ async function run() {
   ok('L5 설정에 다시 보기 줄', !!$('#settingsSheet [data-tut-open]'));
   ok('L6 자동화 환경에서는 자동으로 뜨지 않는다(기존 테스트 보호)',
     G().tutorial().should === false && !$('#tutorial').classList.contains('is-open'), G().tutorial());
-  ok('L7 좌우 슬라이드 트랙·동작 줄이기 규칙', /\.tut-track\{display:flex;align-items:center;width:300%/.test(flat) &&
+  ok('L7 좌우 슬라이드 트랙(단계는 위에서 시작)·동작 줄이기 규칙', /\.tut-track\{display:flex;align-items:flex-start;width:300%/.test(flat) &&
     /@media\(prefers-reduced-motion:reduce\)\{\.tut-track\{transition:none\}\}/.test(flat));
   ok('L8 720px 이상은 가운데 카드', /@media\(min-width:720px\)\{ \.backdrop\.is-tut\{align-items:center;background:var\(--scrim\)/.test(flat));
   ok('L9 강제 열기 → 1단계', (function () { G().openTutorial(false); return G().tutorial().open && G().tutorial().step === 1; })());
