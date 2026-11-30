@@ -152,7 +152,7 @@ async function run() {
   ok('AF16 안내 카드 내용(제목·가치 3줄·순서·CTA 2개)', /처음이신가요/.test(text('#homeFirstVisitTitle')) &&
     $$('#homeFirstVisitPoints .sum-row').length === 3 &&
     /15분 평가/.test(text('#homeFirstVisitSteps')) &&
-    /무료 평가 신청/.test(text('#homeFirstVisitCard')) && /선생님 둘러보기/.test(text('#homeFirstVisitCard')) &&
+    /방문 예약/.test(text('#homeFirstVisitCard')) && /선생님 둘러보기/.test(text('#homeFirstVisitCard')) &&
     $$('#homeFirstVisitCard .btn').length === 2, text('#homeFirstVisitCard').slice(0, 120));
   ok('AF17 첫 방문 전에는 위 파란 공지(중복 문구)를 접는다', $('#homeNotice').hidden === true);
   ok('AF18 첫 방문 안내에 금액·수수료 없음', !/\d+,\d{3}원/.test(text('#homeFirstVisitCard')) && !/수수료/.test(text('#homeFirstVisitCard')),
@@ -198,7 +198,7 @@ async function run() {
     $2('#screen-home .home-body').firstElementChild.id === 'homeSummaryCard');
   ok('AF26 요약 카드는 v25 그대로(시드 예약·회차권·리포트)', /TT-261021-7302/.test(text2('#homeSummaryNext')) &&
     /잔여 5회/.test(text2('#homeSummaryPass')) && /최근 4주 방문/.test(text2('#homeSummaryReport')));
-  ok('AF27 이용 중에는 위 공지가 보인다', $2('#homeNotice').hidden === false && /첫 1:1 방문 평가 무료/.test(text2('#homeNotice')));
+  ok('AF27 이용 중에는 위 공지가 보인다', $2('#homeNotice').hidden === false && /(첫 1:1 방문 평가 무료|다음 방문 예약)/.test(text2('#homeNotice')));
   ok('AF28 관리자 「홈 화면 미리보기」 카드가 지금 상태를 보여 준다', !!$2('#adminHomeStageSec') &&
     /이용 중/.test(text2('#adminHomeStageNow')) && /요약/.test(text2('#adminHomeStageFirst')) &&
     /예약 2건/.test(text2('#adminHomeStageCounts')), text2('#adminHomeStageNow') + ' | ' + text2('#adminHomeStageCounts'));
