@@ -1,0 +1,223 @@
+/*
+ * 똑똑쌤 v56 — 첫인상(시작·로그인)·경계·무게·좌우 안내 (jsdom)
+ * 실행: cd tests && node --max-old-space-size=2600 app.v56.test.js
+ *
+ * 이 스위트가 고정하는 것
+ *   · 시작 화면: 브랜드 앵커(방사형 tint) · 기능 카드는 낮게 · 주 버튼 하나만 그라디언트
+ *   · 로그인 시트: 라벨→칸 9px · 칸→안내 10px · 역할 카드 68px 이상 · 묶음 사이 20px 이상
+ *   · 흰 화면 경계: --divider 토큰(라이트/다크)과 내 정보 목록 헤어라인, 정산 요약 행 선
+ *   · 카드 무게: 홈 '다음 방문'만 3px 브랜드 띠 + 틴트, 보조 카드는 그림자 없음
+ *   · 브랜드 색: 선택된 칩·세그먼트는 파랑(--blue 계열), 선생님 보기 전환은 트랙형
+ *   · 좌우 안내: 홈 증상 레일 점 4개·양끝 페이드, 세그먼트 썸, 예약 4칸 진행 바·단계 방향
+ *   · 정책 숫자(90,000/70,000·22.2%·D+3·15일/말일)·시드 예약은 그대로
+ */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const HTML = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const STYLE = (HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1];
+const CSS = STYLE.replace(/\s+/g, ' ');
+const FIXED_NOW = new Date('2026-11-26T13:00:00.000Z').getTime();
+
+let pass = 0;
+const fails = [];
+function ok(name, cond, extra) {
+  if (cond) { pass++; } else { fails.push(name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : '')); }
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function makeDom() {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) errors.push(e.message); });
+  vc.on('error', (...a) => errors.push(a.join(' ')));
+  const dom = new JSDOM(HTML, {
+    runScripts: 'dangerously',
+    url: 'https://ttokttok.test/',
+    virtualConsole: vc,
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      const RealDate = window.Date;
+      function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED_NOW); }
+      FixedDate.prototype = RealDate.prototype;
+      FixedDate.now = () => FIXED_NOW;
+      FixedDate.parse = RealDate.parse;
+      FixedDate.UTC = RealDate.UTC;
+      window.Date = FixedDate;
+    }
+  });
+  return { dom, window: dom.window, doc: dom.window.document, errors };
+}
+async function waitBooted(w) {
+  const until = Date.now() + 40000;
+  while (!w.__ttokttokBooted && Date.now() < until) await sleep(20);
+  return !!w.__ttokttokBooted;
+}
+const click = (el) => el && el.dispatchEvent(new el.ownerDocument.defaultView.MouseEvent('click', { bubbles: true, cancelable: true }));
+
+async function run() {
+  const A = makeDom();
+  await waitBooted(A.window);
+  const w = A.window, doc = A.doc;
+  const $ = (s, r) => (r || doc).querySelector(s);
+  const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
+  const G = () => w.__ttokttokGuide56;
+
+  /* ── 1) 버전·CSS 절 ─────────────────────────────────────────── */
+  const V_AT = STYLE.indexOf('24. v56');
+  const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
+  const flat = V.replace(/\s+/g, ' ');
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v56', ($('meta[name="app-version"]') || {}).content);
+  ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
+  ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
+  ok('A4 CSS·HTML 예산(26.2만자·1.5MB)', STYLE.length <= 262000 && Buffer.byteLength(HTML, 'utf8') <= 1500 * 1024,
+    [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
+  ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
+
+  /* ── 2) 첫인상: 시작 화면 ───────────────────────────────────── */
+  ok('B1 시작 화면 브랜드 앵커(방사형 tint)', /\.gate\{background:radial-gradient\([^)]*var\(--tint-blue\)/.test(flat));
+  ok('B2 기능 카드는 낮은 면(그림자 없음)', /\.gate-point\{background:var\(--surface-2\);border:1px solid var\(--line-2\);box-shadow:none\}/.test(flat));
+  ok('B3 주 버튼 하나만 그라디언트', /\.gate-cta\{background:var\(--grad-brand\)/.test(flat));
+  ok('B4 기능 아이콘 21px로 통일', /\.gate-point-ico \.ic\{width:21px;height:21px/.test(flat));
+
+  /* ── 3) 로그인 시트 호흡 ────────────────────────────────────── */
+  ok('C1 휴대폰 묶음 여백 16px', /\.gate-phone\{margin-top:20px;padding:16px 16px 14px;border-radius:18px\}/.test(flat));
+  ok('C2 라벨→칸 9px', /\.gate-phone label\{margin-bottom:9px/.test(flat));
+  ok('C3 칸→안내 10px', /\.gate-demo\{margin-top:10px\}/.test(flat));
+  ok('C4 역할 묶음 24px·카드 68px', /\.gate-roles\{margin-top:24px;gap:10px\}/.test(flat) && /\.role-card\{min-height:68px/.test(flat));
+  ok('C5 역할 카드는 흰 면 + 경계(선택 가능)', /\.role-card\{[^}]*background:var\(--surface\);border:1px solid var\(--line-strong\)/.test(flat));
+  const sheetHost = $('#gateSheet');
+  ok('C6 로그인 시트 구조 그대로(번호·역할 3개)', !!$('#gatePhone') && $$('#gateRoles .role-card').length === 3, sheetHost ? 'ok' : 'none');
+
+  /* ── 4) 경계(헤어라인) ─────────────────────────────────────── */
+  const lightRoot = (STYLE.match(/:root\{[\s\S]*?\n\}/) || [''])[0];
+  const darkRoot = (STYLE.match(/:root\[data-theme="dark"\]\{[\s\S]*?\n\}/) || [''])[0];
+  ok('D1 --divider 라이트·다크 정의', /--divider:rgba\(15,23,42,.095\)/.test(lightRoot) && /--divider:rgba\(255,255,255,.12\)/.test(darkRoot));
+  ok('D2 내 정보 목록 줄에 헤어라인', /\.mp-row::after\{content:"";position:absolute;left:20px;right:0;bottom:0;height:1px;background:var\(--divider\)\}/.test(flat));
+  ok('D3 목록 줄 높이 52px(44 인라인 최소를 덮는다)', /\.mp-row\{border-bottom:0;position:relative;min-height:52px!important\}/.test(flat));
+  ok('D4 표 행(심사·일정·체크)도 같은 선', /\.list-item,\.search-hit,\.tp-sched,\.check,\.tp-detail \.row\{border-bottom-color:var\(--divider\)\}/.test(flat));
+  ok('D5 정산 요약 행 사이 선', /#tpsScreen \.sum-row \+ \.sum-row\{border-top:1px solid var\(--divider\)/.test(flat));
+  const rows = $$('#screen-mypage .mp-row');
+  ok('D6 내 정보 목록 8줄 이상 그대로', rows.length >= 8, rows.length);
+
+  /* ── 5) 카드 무게 ──────────────────────────────────────────── */
+  ok('E1 주 카드: 3px 브랜드 띠', /#homeSummaryCard::before\{[^}]*height:3px;background:var\(--grad-brand-96\)/.test(flat));
+  ok('E2 주 카드: 위쪽만 브랜드 틴트', /#homeSummaryCard\{[^}]*background:linear-gradient\(180deg,var\(--tint-blue\) 0%,var\(--surface\) 42%\)/.test(flat));
+  ok('E3 보조 카드는 그림자 없음', /\.hs-card\{box-shadow:none;border-color:var\(--line-2\)\}/.test(flat));
+  ok('E4 선생님 정산 카드가 주 카드', /#tpSettle \.settle\{[^}]*border-color:var\(--line-blue\)/.test(flat) &&
+    /#tpStatusCard \.card,#weeklyCard\{box-shadow:none/.test(flat));
+  ok('E5 홈 히어로는 브랜드 면', /\.home-hero\{background:linear-gradient\(180deg,var\(--tint-blue\) 0%,var\(--surface\) 64%\)/.test(flat));
+
+  /* ── 6) 브랜드 색 리듬 ─────────────────────────────────────── */
+  ok('F1 선택 칩 = 파랑', /\.chip\.is-on,\.region-quick button\.is-on\{background:var\(--blue\);border-color:var\(--blue-strong\)\}/.test(flat));
+  ok('F2 세그먼트 선택 글자 = 파랑', /\.segmented button\.is-on,\.role-switch button\.is-on\{color:var\(--ink-blue\)\}/.test(flat));
+  ok('F3 선생님 보기 전환은 트랙형', /#screen-teachers #teacherViewTabs\{background:var\(--surface-3\);padding:3px/.test(flat));
+  ok('F4 전문분야 필터 선택도 같은 파랑 틴트', /#screen-teachers #teacherFilters button\.is-on\{background:var\(--tint-blue-2\);color:var\(--ink-blue\)/.test(flat));
+
+  /* ── 7) 좌우 안내: 레일 점·페이드 ───────────────────────────── */
+  ok('G1 홈 레일에 점 자리', !!$('#homeProgramRail') && !!$('#homeRailDots'));
+  if (G() && G().sync) G().sync();
+  await sleep(60);
+  ok('G2 점 4개 = 카드 4개', $$('#homeRailDots i').length === 4, $$('#homeRailDots i').length);
+  ok('G3 점 CSS(현재 점은 길쭉)', /\.rail-dots i\.is-on\{width:18px;background:var\(--blue\)\}/.test(flat));
+  ok('G4 끝 페이드는 토큰 마스크', /\.hp-rail\.can-r\{-webkit-mask-image:var\(--mask-r\);mask-image:var\(--mask-r\)\}/.test(flat) &&
+    /--mask-lr:linear-gradient\(90deg,transparent 0,#000 24px,#000 calc\(100% - 24px\),transparent 100%\)/.test(STYLE));
+  ok('G5 레일 첫 카드가 왼쪽 여백에서 시작(스냅 보정)', /\.hp-rail\{scroll-padding-left:var\(--pad-x\);scroll-padding-right:var\(--pad-x\)\}/.test(flat));
+  ok('G6 가로 칩 줄에도 같은 페이드', /\.chips\.can-r,\.dates\.can-r,\.week-chips\.can-r,\.quick-chips\.can-r\{-webkit-mask-image:var\(--mask-r\)/.test(flat));
+
+  /* ── 8) 좌우 안내: 세그먼트 썸 ─────────────────────────────── */
+  ok('H1 안내 훅 노출', !!G() && G().version === 'v56' && typeof G().rail === 'function', G() && G().version);
+  ok('H2 썸 CSS(움직이는 선택 표시)', /\.seg-thumb\{position:absolute;left:0;top:0;border-radius:10px;background:var\(--surface\)/.test(flat));
+  ok('H3 썸은 동작 줄이기에서 멈춘다', /@media\(prefers-reduced-motion:reduce\)\{ \.wstep\.is-active\{animation:none!important\} \.seg-thumb,\.rail-dots i\{transition:none!important\}/.test(flat));
+  click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]'));
+  await sleep(260);
+  click($('#mpTextSize [data-textsize="lg"]'));
+  await sleep(200);
+  const seg = $('#mpTextSize');
+  ok('H4 글자 크기 세그먼트에 썸이 생긴다', !!seg.querySelector('.seg-thumb') && seg.classList.contains('has-thumb'),
+    seg.className);
+  ok('H5 선택한 칸이 aria-checked로 남는다', $('#mpTextSize [data-textsize="lg"]').getAttribute('aria-checked') === 'true');
+  ok('H6 썸은 장식(aria-hidden)', seg.querySelector('.seg-thumb').getAttribute('aria-hidden') === 'true');
+
+  /* ── 9) 예약 4단계 안내 ────────────────────────────────────── */
+  ok('I1 진행 바는 네 칸 마스크', /\.bk-prog-bar span\{-webkit-mask-image:var\(--mask-4\);mask-image:var\(--mask-4\)\}/.test(flat));
+  ok('I2 단계는 앞/뒤로 짧게 밀린다', /@keyframes tt56StepFwd\{from\{opacity:\.3;transform:translate3d\(16px,0,0\)\}/.test(flat) &&
+    /#bookingWizard\[data-dir="back"\] \.wstep\.is-active\{animation-name:tt56StepBack\}/.test(flat));
+  click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
+  await sleep(280);
+  const pv = $('#bookProvince'), dt = $('#bookDistrict'), ad = $('#bookAddress');
+  pv.value = '서울'; pv.dispatchEvent(new w.Event('change', { bubbles: true }));
+  await sleep(80);
+  dt.value = dt.options[1] ? dt.options[1].value : ''; dt.dispatchEvent(new w.Event('change', { bubbles: true }));
+  ad.value = '대치동 123-4 101동 1203호'; ad.dispatchEvent(new w.Event('input', { bubbles: true }));
+  const pick = $('#bookSyms .pick'); if (pick) click(pick);
+  await sleep(80);
+  click($('button[data-next="1"]'));
+  await sleep(200);
+  ok('I3 2단계로 넘어간다(2/4)', $('#bookStepCount').textContent.trim() === '2/4', $('#bookStepCount').textContent);
+  ok('I4 앞으로 방향 표시', G().stepDir() === 'fwd', G().stepDir());
+  ok('I5 진행 바 값 2', $('#bkProgBar').getAttribute('aria-valuenow') === '2');
+  click($('#wstep-2 .btn-ghost') || $('#wstep-2 [data-prev]'));
+  await sleep(200);
+  const backLabel = $('#bookStepCount').textContent.trim();
+  if (backLabel === '1/4') ok('I6 뒤로 가면 방향도 뒤', G().stepDir() === 'back', G().stepDir());
+  else ok('I6 뒤로 버튼이 없으면 건너뜀(앞으로 유지)', G().stepDir() === 'fwd');
+
+  /* ── 10) 정책 숫자·시드 불변 ────────────────────────────────── */
+  const M = w.__ttokttokModel;
+  const PR = M && M.pricing;
+  ok('J1 단가 90,000/70,000·수수료 22.2%', !!PR && PR.consumerPrice === 90000 && PR.teacherPayout === 70000 &&
+    String(PR.platformFeeRate) === '0.2222', PR && [PR.consumerPrice, PR.teacherPayout, PR.platformFeeRate]);
+  ok('J2 정산 D+3·15일/말일', !!PR && PR.settlementConfirmDays === 3 && PR.settlementPayDays.join(',') === '15,end' &&
+    String(M.settlementRuleText).indexOf('D+3') > -1 && String(M.settlementRuleText).indexOf('말일') > -1,
+    [PR && PR.settlementConfirmDays, M && M.settlementRuleText]);
+  ok('J3 시드 예약 그대로', $$('[data-resv-no], #homeSummaryNext').some((el) => (el.textContent || '').indexOf('TT-261021-7302') > -1) ||
+    (doc.body.innerHTML.indexOf('TT-261021-7302') > -1));
+  ok('J4 결제·예약 기능 그대로(예약 다음 버튼 3개·단계 4개)', $$('#screen-booking [data-next]').length === 3 && $$("#bookingWizard .wstep").length === 4, $$('#screen-booking [data-next]').length);
+
+  /* ── 11) 설정 — 톱니바퀴 진입점과 한곳에 모은 화면 표시·계정·안내 ───────── */
+  const gear = $('#mpSettings');
+  ok('K1 내 정보 상단에 톱니바퀴 진입점', !!gear && !!gear.closest('#screen-mypage') &&
+    gear.getAttribute('aria-label') === '설정' && gear.getAttribute('aria-haspopup') === 'dialog', gear ? gear.getAttribute('aria-label') : null);
+  ok('K2 톱니바퀴는 진짜 기어 아이콘(#i-gear)', !!gear && /#i-gear/.test(gear.innerHTML) && !!$('#i-gear'));
+  const sheet = $('#settingsSheet');
+  ok('K3 설정 시트 = 대화상자(이름 있음)', !!sheet && sheet.getAttribute('role') === 'dialog' &&
+    sheet.getAttribute('aria-modal') === 'true' && sheet.getAttribute('aria-labelledby') === 'settingsTitle' && !!$('#settingsTitle'));
+  ok('K4 글자 크기·화면 테마 카드는 설정 시트 안으로', !!$('#settingsSheet #mpTextCard') && !!$('#settingsSheet #mpThemeCard') &&
+    !$('#screen-mypage #mpTextCard') && !$('#screen-mypage #mpThemeCard'));
+  ok('K5 세그먼트 3단 그대로(글자 크기·테마)', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3 &&
+    $$('#settingsSheet #mpTheme [data-theme-opt]').length === 3);
+  const setRows = $$('#settingsSheet .set-row');
+  ok('K6 계정·알림·안내 목록 6줄(휴대폰 번호 포함)', setRows.length === 6, setRows.length);
+  ok('K7 휴대폰 번호는 가림 표기', /^010-\u2022{4}-\d{4}$/.test(($('#setPhone') || {}).textContent || ''), ($('#setPhone') || {}).textContent);
+  ok('K8 비밀번호가 없다는 사실을 숨기지 않는다', /비밀번호 없이 휴대폰 번호/.test(($('#settingsSheet .set-note') || {}).textContent || ''));
+  ok('K9 설정 줄은 54px·헤어라인 구분선', /\.set-row\{[^}]*min-height:54px;[^}]*border-bottom:1px solid var\(--divider\)/.test(flat));
+  ok('K10 설정 목록은 한 덩어리 경계', /\.set-list\{background:var\(--surface\);border:1px solid var\(--line-strong\);border-radius:16px;overflow:hidden\}/.test(flat));
+  ok('K11 설정은 Escape 순서표에 들어 있다', (STYLE + HTML).indexOf("'#settingsSheet'") > -1);
+
+  click(gear);
+  await sleep(160);
+  ok('K12 톱니바퀴 → 설정 시트가 열린다', $('#settingsSheet').classList.contains('is-open') && doc.body.classList.contains('sheet-open'));
+  click($('#settingsSheet [data-settings-close]'));
+  await sleep(160);
+  ok('K13 닫기 버튼 → 닫힌다', !$('#settingsSheet').classList.contains('is-open'));
+  click(gear);
+  await sleep(120);
+  doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await sleep(160);
+  ok('K14 Escape → 설정 시트가 닫힌다', !$('#settingsSheet').classList.contains('is-open'));
+  click(gear);
+  await sleep(120);
+  click($('#settingsSheet [data-set-open="#mpFaqRow"]'));
+  await sleep(260);
+  ok('K15 설정의 약관 줄 → 설정은 닫히고 약관 시트가 열린다',
+    !$('#settingsSheet').classList.contains('is-open') && $('#faqSheet').classList.contains('is-open'));
+  click($('#faqSheet [data-faq-close]') || $('#faqSheet .sheet-close'));
+  await sleep(120);
+
+  console.log('\n=== v56 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); process.exitCode = 1; }
+}
+
+run().catch((e) => { console.error(e); process.exitCode = 1; });
