@@ -3875,7 +3875,8 @@ html[data-theme="dark"] #screen-teachers .trust-strip{background:var(--surface-2
 .hh-loc.is-on{background:var(--tint-blue);border-color:var(--line-blue);color:var(--ink-blue-2)}
 
 /* 26-3a. 선생님 오늘 방문 — 두 칸(시각·내용) + 아래 행동 줄 */
-.tp-sched.tp-today{grid-template-columns:74px minmax(0,1fr)}
+.tp-sched.tp-today{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}
+.tp-sched.tp-today .when{flex:none;width:auto}
 .tp-today-act{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
 .tp-today-act .btn{white-space:nowrap}
 
