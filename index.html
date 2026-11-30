@@ -186,6 +186,7 @@
   --z-sheet-body:140; --z-front:150; --z-front-sheet:160; --z-toast:400;
   --z-gate:300; --z-gate-sheet:340; --z-gate-sheet-body:350;
   --z-intro:320;   /* v41 · 인트로는 게이트 위에 잠깐 떠 있다 */
+  --z-tut:200;     /* v56 · 최초 안내는 시트 위, 게이트 아래 */
   /* ── 움직임 · 터치 ───────────────────────────────────────── */
   --ease:cubic-bezier(.22,.8,.24,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
@@ -3742,6 +3743,44 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
   #screen-mypage .tt46-cols{grid-template-columns:minmax(0,680px);justify-content:center}
 }
 
+/* 24-8. 최초 로그인 1회 안내(튜토리얼) — 이용 방법 → 글자 크기 → 화면 테마 */
+.backdrop.is-tut{align-items:stretch;justify-content:center;background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;z-index:var(--z-tut)}
+.backdrop.is-tut .tut{display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto;background:var(--surface);
+  padding:calc(16px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+.tut-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tut-brand{font-size:var(--fs-15h);font-weight:800;color:var(--ink-title);letter-spacing:-.04em}
+.tut-brand span{color:var(--ink-link)}
+.tut-skip{min-height:44px;padding:0 8px;background:none;font-size:var(--fs-13h);font-weight:700;color:var(--text-muted)}
+.tut-view{flex:1;min-height:0;overflow:hidden;margin-top:8px}
+.tut-track{display:flex;align-items:center;width:300%;height:100%;transition:transform .24s var(--ease-out)}
+.tut-step{flex:0 0 33.3333%;min-width:0;max-height:100%;overflow-y:auto;padding:6px 2px 8px}
+.tut-eyebrow{margin:0;font-size:var(--fs-12h);font-weight:800;letter-spacing:.06em;color:var(--ink-blue)}
+.tut-title{margin:8px 0 0;font-size:var(--fs-26);font-weight:800;letter-spacing:-.05em;line-height:1.28;color:var(--ink-title);word-break:keep-all}
+.tut-desc{margin:8px 0 0;font-size:var(--fs-14h);line-height:1.6;color:var(--text-muted);word-break:keep-all}
+.tut-flow{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tut-flow li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line-2)}
+.tut-n{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--tint-blue);color:var(--ink-blue);font-size:var(--fs-13h);font-weight:800}
+.tut-flow b{display:block;font-size:var(--fs-15h);font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.tut-flow small{display:block;margin-top:3px;font-size:var(--fs-13);line-height:1.5;color:var(--text-muted)}
+.tut-seg{margin-top:22px}
+.tut-preview{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line-2);
+  font-size:var(--fs-16h);font-weight:700;color:var(--ink);line-height:1.5}
+.tut-note{margin:16px 0 0;font-size:var(--fs-13);line-height:1.55;color:var(--text-caption)}
+.tut-bottom{padding-top:10px}
+.tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.tut-dots i{width:6px;height:6px;border-radius:3px;background:var(--line-soft-2);transition:width .2s var(--ease-out),background .2s var(--ease-out)}
+.tut-dots i.is-on{width:20px;background:var(--blue)}
+.tut-btns{display:flex;gap:8px}
+.tut-btns .btn{flex:1}
+.tut-btns .btn[hidden]{display:none}
+@media(min-width:720px){
+  .backdrop.is-tut{align-items:center;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .backdrop.is-tut .tut{max-height:660px;border-radius:24px;padding:22px 24px;box-shadow:0 30px 60px -30px var(--shade-navy-4)}
+}
+@media(prefers-reduced-motion:reduce){.tut-track{transition:none}}
+body.tut-open{overflow:hidden}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6022,9 +6061,66 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-set-open="#mpFaqRow"><span>자주 묻는 질문 · 약관</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="#mpGuideLink"><span>이용 가이드</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="[data-safety-open]"><span>안전 · 개인정보 안내</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" data-tut-open><span>처음 안내 다시 보기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
       </section>
       <p class="fine">* 설정은 이 기기에만 저장돼요. 이 화면은 시연용이에요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v56 · 최초 로그인 1회 안내(튜토리얼) — 이용 방법 → 글자 크기 → 화면 테마.
+     이 기기에서 한 번만 뜨고, 설정 > '처음 안내 다시 보기'로 언제든 다시 연다. -->
+<div class="backdrop is-tut" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutTitle" aria-hidden="true">
+  <div class="tut">
+    <div class="tut-top">
+      <span class="tut-brand">똑똑<span>쌤</span> 처음 안내</span>
+      <button class="tut-skip" type="button" data-tut-skip>건너뛰기</button>
+    </div>
+    <div class="tut-view" id="tutView">
+      <div class="tut-track" id="tutTrack">
+        <section class="tut-step is-on" data-tut-step="1">
+          <p class="tut-eyebrow">처음 오셨네요</p>
+          <h2 class="tut-title" id="tutTitle">이렇게 이용해요</h2>
+          <p class="tut-desc">선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.</p>
+          <ol class="tut-flow">
+            <li><span class="tut-n" aria-hidden="true">1</span><div><b>우리 동네 선생님 찾기</b><small>면허·경력·후기를 보고 고르세요.</small></div></li>
+            <li><span class="tut-n" aria-hidden="true">2</span><div><b>방문 일정 · 예약 신청</b><small>날짜와 시간을 고르면 바로 접수돼요.</small></div></li>
+            <li><span class="tut-n" aria-hidden="true">3</span><div><b>방문 일지 · 주간 리포트</b><small>선생님 기록과 이번 주 변화를 한눈에.</small></div></li>
+          </ol>
+        </section>
+        <section class="tut-step" data-tut-step="2">
+          <p class="tut-eyebrow">2 / 3 · 화면</p>
+          <h2 class="tut-title">글자 크기를 골라 주세요</h2>
+          <p class="tut-desc">지금 고르면 바로 적용돼요. 언제든 설정에서 바꿀 수 있어요.</p>
+          <div class="segmented tut-seg" id="tutTextSize" role="radiogroup" aria-label="글자 크기">
+            <button type="button" role="radio" data-tut-size="md" aria-checked="true">보통</button>
+            <button type="button" role="radio" data-tut-size="lg" aria-checked="false">크게</button>
+            <button type="button" role="radio" data-tut-size="xl" aria-checked="false">아주 크게</button>
+          </div>
+          <p class="tut-preview" id="tutPreview">가나다 ABC 123 · 다음 방문 12.02 (수)</p>
+        </section>
+        <section class="tut-step" data-tut-step="3">
+          <p class="tut-eyebrow">3 / 3 · 화면</p>
+          <h2 class="tut-title">화면 테마를 골라 주세요</h2>
+          <p class="tut-desc">밤에는 다크, 평소엔 라이트. '시스템'은 기기 설정을 따라가요.</p>
+          <div class="segmented tut-seg" id="tutTheme" role="radiogroup" aria-label="화면 테마">
+            <button type="button" role="radio" data-tut-theme="system" aria-checked="true">시스템</button>
+            <button type="button" role="radio" data-tut-theme="light" aria-checked="false">라이트</button>
+            <button type="button" role="radio" data-tut-theme="dark" aria-checked="false">다크</button>
+          </div>
+          <p class="tut-note">고른 설정은 이 기기에 저장돼요. 설정(톱니바퀴)에서 다시 바꿀 수 있어요.</p>
+        </section>
+      </div>
+    </div>
+    <div class="tut-bottom">
+      <div class="tut-dots" id="tutDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      <p class="sr-only" id="tutLive" role="status" aria-live="polite"></p>
+      <div class="tut-btns">
+        <button class="btn btn-ghost" type="button" data-tut-prev hidden>이전</button>
+        <button class="btn btn-navy" type="button" data-tut-next>다음</button>
+        <button class="btn btn-navy" type="button" data-tut-done hidden>시작하기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -25235,6 +25331,145 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   }, true);
 
+
+  /* ⑤ 최초 로그인 1회 안내(튜토리얼) — 이 기기에서 한 번만, 설정에서 다시 보기 */
+  var TUT_KEY = 'ttokttok_tutorial_v1';
+  var tutIdx = 0, tutSeenMem = false;
+  function tutParam(name) {
+    try { return new RegExp('[?&]' + name + '(=|&|$)').test(W.location.search); } catch (e) { return false; }
+  }
+  function tutAutomation() {
+    try {
+      if (navigator.webdriver) return true;
+      if (/jsdom/i.test(String(navigator.userAgent || ''))) return true;
+    } catch (e) {}
+    return false;
+  }
+  function tutSeen() {
+    try { return W.localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return tutSeenMem; }
+  }
+  function tutShouldShow() {
+    if (tutParam('tutorial=1')) return true;
+    if (tutParam('skipTutorial=1') || tutAutomation()) return false;
+    return !tutSeen();
+  }
+  function tutStepsEl() { return D.querySelectorAll('#tutTrack .tut-step'); }
+  function tutSync() {
+    var el = D.documentElement;
+    var ts = el.getAttribute('data-textsize') || 'md';
+    var th = 'system';
+    try { th = W.localStorage.getItem('ttokttok_theme_v1') || 'system'; } catch (e) {}
+    var sb = D.querySelectorAll('#tutTextSize [data-tut-size]');
+    for (var i = 0; i < sb.length; i++) {
+      var on = sb[i].getAttribute('data-tut-size') === ts;
+      sb[i].classList.toggle('is-on', on);
+      sb[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    var tb = D.querySelectorAll('#tutTheme [data-tut-theme]');
+    for (var j = 0; j < tb.length; j++) {
+      var on2 = tb[j].getAttribute('data-tut-theme') === th;
+      tb[j].classList.toggle('is-on', on2);
+      tb[j].setAttribute('aria-checked', on2 ? 'true' : 'false');
+    }
+  }
+  function tutGo(i) {
+    var steps = tutStepsEl();
+    var n = steps.length || 3;
+    if (i < 0) i = 0;
+    if (i > n - 1) i = n - 1;
+    tutIdx = i;
+    var track = q('tutTrack');
+    if (track) track.style.transform = 'translate3d(-' + (i * (100 / n)) + '%,0,0)';
+    for (var k = 0; k < steps.length; k++) steps[k].classList.toggle('is-on', k === i);
+    var dots = D.querySelectorAll('#tutDots i');
+    for (var m = 0; m < dots.length; m++) dots[m].className = (m === i ? 'is-on' : '');
+    var prev = D.querySelector('[data-tut-prev]'), next = D.querySelector('[data-tut-next]'), done = D.querySelector('[data-tut-done]');
+    if (prev) prev.hidden = i === 0;
+    if (next) next.hidden = i === n - 1;
+    if (done) done.hidden = i !== n - 1;
+    var live = q('tutLive');
+    if (live) { live.textContent = ''; setTimeout(function () { live.textContent = (i + 1) + ' / ' + n + ' 단계'; }, 40); }
+    tutSync();
+  }
+  function tutOpen(markOnClose) {
+    var el = q('tutorial');
+    if (!el) return false;
+    el.classList.add('is-open');
+    el.setAttribute('aria-hidden', 'false');
+    D.body.classList.add('tut-open');
+    tutGo(0);
+    setTimeout(function () {
+      var h = q('tutTitle');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }, 80);
+    el.__tutMark = !!markOnClose;
+    return true;
+  }
+  function tutClose(mark) {
+    var el = q('tutorial');
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden', 'true');
+    D.body.classList.remove('tut-open');
+    if (mark) {
+      tutSeenMem = true;
+      try { W.localStorage.setItem(TUT_KEY, '1'); } catch (e) {}
+    }
+  }
+  var tutSwipeX = null;
+  on(D, 'pointerdown', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#tutView')) return;
+    if (t.closest('button')) return;
+    tutSwipeX = e.clientX;
+  }, true);
+  on(D, 'pointerup', function (e) {
+    if (tutSwipeX === null) return;
+    var dx = e.clientX - tutSwipeX;
+    tutSwipeX = null;
+    if (Math.abs(dx) < 40) return;
+    tutGo(tutIdx + (dx < 0 ? 1 : -1));
+  }, true);
+  on(D, 'keydown', function (e) {
+    var el = q('tutorial');
+    if (!el || !el.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { tutClose(true); e.preventDefault(); e.stopPropagation(); return; }
+    if (e.key === 'ArrowRight') { tutGo(tutIdx + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { tutGo(tutIdx - 1); e.preventDefault(); }
+  }, true);
+  on(D, 'click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-tut-skip]')) { tutClose(true); return; }
+    if (t.closest('[data-tut-done]')) { tutClose(true); return; }
+    if (t.closest('[data-tut-next]')) { tutGo(tutIdx + 1); return; }
+    if (t.closest('[data-tut-prev]')) { tutGo(tutIdx - 1); return; }
+    if (t.closest('[data-tut-open]')) {
+      settingsClose();
+      setTimeout(function () { tutOpen(false); }, 120);
+      return;
+    }
+    var sb = t.closest('#tutTextSize [data-tut-size]');
+    if (sb) {
+      var v = sb.getAttribute('data-tut-size');
+      var btn = D.querySelector('#mpTextSize [data-textsize="' + v + '"]');
+      if (btn) btn.click();
+      tutSync();
+      return;
+    }
+    var tb = t.closest('#tutTheme [data-tut-theme]');
+    if (tb) {
+      var v2 = tb.getAttribute('data-tut-theme');
+      var btn2 = D.querySelector('#mpTheme [data-theme-opt="' + v2 + '"]');
+      if (btn2) btn2.click();
+      tutSync();
+      return;
+    }
+    if (t.closest('[data-login]') && tutShouldShow()) {
+      setTimeout(function () { if (tutShouldShow()) tutOpen(true); }, 700);
+    }
+  }, true);
+
   try {
     W.__ttokttokGuide56 = {
       version: 'v56',
@@ -25258,6 +25493,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return out;
       },
       stepDir: function () { var w = q('bookingWizard'); return w ? (w.getAttribute('data-dir') || '') : ''; },
+      tutorial: function () {
+        var el = q('tutorial');
+        return { open: !!(el && el.classList.contains('is-open')), step: tutIdx + 1,
+          total: tutStepsEl().length, seen: tutSeen(), should: tutShouldShow(),
+          auto: !tutAutomation() && !tutSeen() && !tutParam('skipTutorial=1') };
+      },
+      openTutorial: function (mark) { return tutOpen(mark !== false); },
+      closeTutorial: function (mark) { tutClose(mark !== false); },
       sync: syncAll
     };
   } catch (e) {}
