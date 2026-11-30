@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v57' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v58' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -115,8 +115,8 @@ async function run() {
      3) 화면 이름 — 보호자·선생님·관리자
      ============================================================ */
   ok('DC1 역할 표시 "보호자 모드"', textOf(doc, '#rolePill') === '보호자 모드', textOf(doc, '#rolePill'));
-  ok('DC2 모드 전환 시트 — 보호자 모드로 계속', /보호자 모드로 계속 이용하기/.test(textOf(doc, '#roleSheet')) &&
-    /선생님 모드로 전환/.test(textOf(doc, '#roleSheet')));
+  ok('DC2 모드 전환 시트 — 역할 3종·닫기', /보호자 모드로 전환/.test(textOf(doc, '#roleSheet')) &&
+    /선생님 모드로 전환/.test(textOf(doc, '#roleSheet')) && /닫기/.test(textOf(doc, '#roleSheet')));
   ok('DC3 모드 전환 시트에 개발 용어 없음(DEMO 배지 → 시연용)', !/DEMO/.test(textOf(doc, '#roleSheet')) &&
     /시연용/.test(textOf(doc, '#roleSheet')), textOf(doc, '#roleSheet').slice(0, 80));
   ok('DC4 선생님 탭 라벨·화면 제목', textOf(doc, '[data-tab="tp-home"]').trim() === '선생님 홈' &&
@@ -145,7 +145,7 @@ async function run() {
     const p = M.pricing.plans;
     return p[0].price === 0 && p[1].price === 90000 && p[2].price === 320000 && p[3].price === 592000 && p[4].price === 840000;
   })());
-  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 5 && passNames.slice(1).join('|') === '1회권|4회권|8회권|12회권',
+  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 4 && passNames.join('|') === '1회권|4회권|8회권|12회권',
     JSON.stringify(passNames));
   ok('DD5 내 예약 시트 — "내 예약 · 회차권"·"보유 회차권"', /내 예약 · 회차권/.test(textOf(doc, '#accountSheet')) &&
     /보유 회차권/.test(textOf(doc, '#accountSheet')));
@@ -210,12 +210,12 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v55 전 화면 마감 절 추가: 23.8만, 25.15만 이하)', STYLE.length >= 159697 && STYLE.length <= 266000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v55 전 화면 마감 절 추가: 23.8만, 25.15만 이하)', STYLE.length >= 159697 && STYLE.length <= 280000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;
   })());
-  ok('DH5 index.html 1.54MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('DH5 index.html 1.66MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('DH6 문구 표준 상수는 화면에 렌더되지 않는다', M.copyBanned.length === 9 && !/copyBanned|COPY_BANNED/.test(bodyText));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

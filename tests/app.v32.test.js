@@ -65,7 +65,7 @@ async function run() {
   const eClick = (el) => el.dispatchEvent(new we.MouseEvent('click', { bubbles: true, cancelable: true }));
   ok('AD0 v32 JS 오류 없음(빈 계정 부팅)', ADE.errors.length === 0 && de.documentElement.getAttribute('data-js-error') === null,
     ADE.errors.slice(0, 3).join(' | '));
-  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v57' &&
+  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v58' &&
     !!we.__ttokttokV32 && we.__ttokttokV32.version === 'v32' && we.__ttokttokModel.qaVersion === 'v34',
     we.__ttokttokV32 && we.__ttokttokV32.version);
   ok('AD2 빈 계정 — 이용권·예약·결제 내역·타임라인 4곳 모두 통일 빈 상태', (function () {
@@ -130,7 +130,7 @@ async function run() {
       /role="group"/.test(html) && /aria-label="/.test(html) && /<b>다가오는 방문이 없어요<\/b>/.test(html);
   })(), V32.emptyHtml('booking-list').slice(0, 100));
   ok('AD10 CTA는 기존 위임 동작 그대로(data-go·data-book)', (function () {
-    return /data-go="booking"/.test(V32.emptyHtml('booking-list')) && /data-book="eval"/.test(V32.emptyHtml('wallet-passes'));
+    return /data-go="booking"/.test(V32.emptyHtml('booking-list')) && /data-book="(eval|p1)"/.test(V32.emptyHtml('wallet-passes'));
   })());
   ok('AD11 외부 상담 CTA는 새 창·noopener로만 연다', (function () {
     const h = V32.emptyHtml('faq-empty');

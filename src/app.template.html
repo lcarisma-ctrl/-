@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v57">
+<meta name="app-version" content="v58">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3794,6 +3794,201 @@ body.tut-open{overflow:hidden}
    색·간격·글자 크기 값은 바꾸지 않았다(정렬과 표시 회복만).
    ============================================================ */
 
+/* ============================================================
+   26. v58 · 역할별 로그인·가입 · 상용 앱 실사용 마감
+   ─ 역할 배지·둘러보기 제한·위치(GPS) 기준 찾기·선생님 카드 면 분리
+   ─ 새 토큰은 html에 둔다(:root 는 한 곳만 유지 — 기존 토큰 검사 계약)
+   ============================================================ */
+html{
+  --card-line:var(--line);
+  --card-shadow:0 1px 2px var(--shade-1),0 14px 30px -22px var(--shade-navy-2);
+  --card-shadow-raise:0 2px 4px var(--shade-1),0 22px 40px -22px var(--shade-navy-2);
+  --card-tint:var(--surface-2);
+}
+html[data-theme="dark"]{
+  --card-line:var(--line);
+  --card-shadow:0 1px 0 var(--shade-white-1) inset,0 12px 28px -24px var(--shade-5);
+  --card-shadow-raise:0 1px 0 var(--shade-white-1) inset,0 18px 36px -22px var(--shade-5);
+  --card-tint:var(--surface-2);
+}
+
+/* 26-1. 선생님 카드 — 배경과 면을 나누고, 지표는 한 단 낮은 면으로 묶는다 */
+body .teacher{
+  background:var(--surface);border:1px solid var(--card-line)!important;
+  box-shadow:var(--card-shadow)!important;
+  transition:box-shadow .2s var(--ease),transform .2s var(--ease),border-color .2s var(--ease);
+}
+body .teacher .t-foot{border-top:1px solid var(--divider);padding-top:10px}
+body .teacher .rating{
+  background:var(--card-tint);border:1px solid var(--card-line);border-radius:12px;
+  padding:6px 9px;align-self:flex-start;
+}
+@media (hover:hover){
+  body .teacher:hover{box-shadow:var(--card-shadow-raise)!important;transform:translateY(-2px);border-color:var(--line-blue)!important}
+}
+body .teacher:focus-within{box-shadow:var(--card-shadow-raise)!important;border-color:var(--line-blue)!important}
+body .teacher:active{transform:translateY(0) scale(.992)}
+body .teacher.is-selected{box-shadow:var(--card-shadow-raise)!important;border-color:var(--line-blue)!important}
+html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var(--card-line)!important}
+html[data-theme="dark"] body .teacher .rating{background:var(--surface-2)}
+@media (prefers-reduced-motion:reduce){
+  body .teacher{transition:none}
+  body .teacher:hover{transform:none}
+  body .teacher:active{transform:none}
+}
+
+/* 26-2. 신뢰 지표 행 — 흰 배경에 떠 있던 숫자 줄을 한 장의 지표 카드로 */
+#screen-teachers .trust-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;
+  background:var(--surface);border:1px solid var(--card-line);border-radius:16px;
+  box-shadow:var(--card-shadow);padding:4px 0;margin-top:14px;overflow:hidden;
+}
+#screen-teachers .trust-strip > div{
+  border-left:1px solid var(--divider);padding:8px 6px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+#screen-teachers .trust-strip > div:first-child{border-left:0}
+#screen-teachers .trust-strip b{font-variant-numeric:tabular-nums;line-height:1.15}
+#screen-teachers .trust-strip span{letter-spacing:-.01em}
+html[data-theme="dark"] #screen-teachers .trust-strip{background:var(--surface-2)}
+
+/* 26-3. 위치(GPS) 기준 찾기 — 상태 줄·정렬·카드 거리 */
+.gps-bar{
+  display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+}
+.gps-bar .gps-ico{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-link)}
+.gps-bar .gps-ico .ic{width:16px;height:16px}
+.gps-bar .gps-text{min-width:0;flex:1 1 120px;display:flex;flex-direction:column;gap:1px}
+.gps-bar .gps-text b{font-size:var(--fs-13h);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.gps-bar .gps-text span{font-size:var(--fs-12h);color:var(--text-caption);line-height:1.35;word-break:keep-all}
+.gps-bar .btn{flex:0 0 auto;width:auto;max-width:none;min-height:40px;padding:0 12px;font-size:var(--fs-12h)}
+.gps-bar.is-on{background:var(--tint-blue);border-color:var(--line-blue)}
+.gps-bar.is-off .gps-ico{background:var(--surface-3);color:var(--text-caption)}
+.gps-bar.is-error{border-color:var(--line-rose)}
+.gps-bar.is-error .gps-text b{color:var(--ink-rose-3)}
+#teacherSort{margin-top:10px}
+#teacherSort button{min-height:40px}
+.t-dist{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:var(--fs-12);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:6px;padding:2px 6px;vertical-align:1px;white-space:nowrap}
+.hh-loc{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line);font-size:var(--fs-13);font-weight:700;color:var(--ink-2)}
+.hh-loc .ic{width:14px;height:14px;color:var(--ink-link)}
+.hh-loc.is-on{background:var(--tint-blue);border-color:var(--line-blue);color:var(--ink-blue-2)}
+
+/* 26-3a. 선생님 오늘 방문 — 두 칸(시각·내용) + 아래 행동 줄 */
+.tp-sched.tp-today{grid-template-columns:74px minmax(0,1fr)}
+.tp-today-act{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.tp-today-act .btn{white-space:nowrap}
+
+/* 26-3b. 도착 안내 — 보호자 카드 안의 한 줄(배달 앱의 '곧 도착') */
+.arrival{
+  display:flex;align-items:center;gap:9px;margin-top:10px;padding:10px 11px;
+  background:var(--surface-2);border:1px solid var(--divider);border-radius:12px;
+}
+.arrival .ar-ico{width:28px;height:28px;flex:0 0 28px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink-blue);border:1px solid var(--divider)}
+.arrival .ar-ico .ic{width:15px;height:15px}
+.arrival .ar-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.arrival .ar-text b{font-size:var(--fs-13h);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.3}
+.arrival .ar-text span{font-size:var(--fs-12h);color:var(--text-caption);line-height:1.35;word-break:keep-all}
+.arrival .ar-note{font-size:var(--fs-11h);font-weight:700;color:var(--text-caption);background:var(--surface);border:1px solid var(--divider);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.arrival.is-moving{background:var(--tint-blue);border-color:var(--line-blue)}
+.arrival.is-moving .ar-ico{background:var(--blue);color:var(--on-dark);border-color:transparent}
+.arrival.is-arrived{background:var(--teal-50);border-color:var(--line-teal)}
+.arrival.is-arrived .ar-ico{background:var(--teal);color:var(--on-dark);border-color:transparent}
+
+/* 26-4. 역할 배지·둘러보기 안내·역할 잠금 안내 */
+.guest-bar{
+  display:none;align-items:center;gap:10px;padding:10px 14px;background:var(--surface-2);
+  border-bottom:1px solid var(--divider);font-size:var(--fs-12h);color:var(--ink-3);line-height:1.4;
+}
+body.mode-guest .guest-bar{display:flex}
+.guest-bar .gb-ico{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-link)}
+.guest-bar .gb-text{flex:1;min-width:0}
+.guest-bar .gb-text b{color:var(--ink);font-weight:800}
+.guest-bar .btn{min-height:38px;padding:0 10px;font-size:var(--fs-12h);flex:0 0 auto}
+.role-card .role-now{font-size:var(--fs-11h);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:2px 5px;margin-left:4px}
+.role-card[aria-current="true"]{border-color:var(--line-blue);background:var(--tint-blue)}
+
+/* 26-4b. 저장된 계정 카드 — 이름·뒷자리·역할·마지막 로그인 */
+.saved-accounts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.saved-accounts[hidden]{display:none!important}
+.saved-accounts .sa-title{font-size:var(--fs-13);font-weight:800;color:var(--text-muted);letter-spacing:.01em;margin-bottom:2px}
+.saved-card{display:flex;flex-wrap:wrap;align-items:center;gap:11px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--card-line);box-shadow:var(--card-shadow);border-radius:15px;padding:12px 12px 12px 13px;transition:transform .13s var(--ease),box-shadow .2s var(--ease)}
+.saved-card:active{transform:scale(.987)}
+.saved-card .sa-av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-blue);font-size:var(--fs-16);font-weight:800}
+.saved-card .sa-main{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.saved-card .sa-main b{font-size:var(--fs-15h);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.saved-card .sa-main span{font-size:var(--fs-12h);color:var(--text-caption)}
+.saved-card .sa-badge{font-size:var(--fs-11h);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.saved-card .sa-del{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-caption);background:var(--surface-2)}
+.saved-card .sa-del .ic{width:13px;height:13px}
+.saved-family{flex:1 0 100%;width:100%;margin-top:2px}
+.saved-family > button{font-size:var(--fs-12h);font-weight:700;color:var(--ink-link);background:none;padding:4px 2px;text-align:left}
+.saved-family-list{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.saved-family-list[hidden]{display:none!important}
+.saved-family-list .fam-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--divider);border-radius:10px;font-size:var(--fs-12h);color:var(--ink-3)}
+.saved-family-list .fam-row b{color:var(--ink);font-weight:800}
+.saved-family-list .fam-row span{margin-left:auto;color:var(--text-caption)}
+.gate-other{display:block;margin:12px auto 0;font-size:var(--fs-12h);font-weight:700;color:var(--ink-link);background:none;padding:6px 4px;text-align:center}
+
+/* 26-5. 로그인·가입 시트 — iOS Safari 키보드·짧은 화면·아주 크게 */
+.sheet{max-height:90vh;max-height:min(90vh,90dvh)}
+#gateSheet .sheet,#regionSheet .sheet{max-height:92vh;max-height:min(92vh,92dvh)}
+#gateSheet .sheet-scroll,#regionSheet .sheet-scroll{
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+  padding-bottom:calc(22px + env(safe-area-inset-bottom));
+}
+#gateSheet .sheet-scroll:focus-within{scroll-padding-bottom:calc(18px + var(--kb-inset,0px))}
+body.is-keyboard #gateSheet .sheet,body.is-keyboard #regionSheet .sheet{
+  bottom:var(--kb-inset,0px);max-height:calc(100dvh - var(--kb-inset,0px) - 10px);
+}
+body.is-keyboard #gateSheet .sheet-scroll,body.is-keyboard #regionSheet .sheet-scroll{
+  overscroll-behavior:contain;scroll-padding-bottom:calc(var(--kb-inset,0px) + 18px);
+  padding-bottom:calc(18px + env(safe-area-inset-bottom) + var(--kb-inset,0px));
+}
+/* 키보드가 올라오면 설명·보조 문구를 접어 번호 칸과 역할 선택을 한 화면에 남긴다 */
+body.is-keyboard #gateSheet .sheet-desc,
+body.is-keyboard #gateSheet .region-hint,
+body.is-keyboard #gateSheet .gate-demo{display:none}
+body.is-keyboard #gateSheet .sheet-title{display:none}
+body.is-keyboard #gateSheet .sheet-handle{display:none}
+body.is-keyboard #gateSheet .sheet-scroll{padding-top:8px}
+body.is-keyboard #gateSheet .gate-roles-label{display:none}
+body.is-keyboard #gateSheet .gate-phone{margin-top:10px;padding:10px 12px;border-radius:14px}
+body.is-keyboard #gateSheet .gate-phone .input{min-height:46px;font-size:var(--fs-17)}
+body.is-keyboard #gateSheet .gate-roles{margin-top:10px;gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+body.is-keyboard #gateSheet .gate-roles-label{grid-column:1/-1;margin-bottom:0}
+body.is-keyboard #gateSheet .role-card{min-height:62px;padding:7px 6px;border-radius:13px;flex-direction:column;justify-content:center;gap:3px;text-align:center}
+body.is-keyboard #gateSheet .role-card .role-ico{width:28px;height:28px;flex:0 0 28px;border-radius:9px}
+body.is-keyboard #gateSheet .role-card .role-arrow{display:none}
+body.is-keyboard #gateSheet .role-card .role-body small{display:none}
+body.is-keyboard #gateSheet .role-card .role-body b{font-size:var(--fs-12h);line-height:1.25;word-break:keep-all}
+body.is-keyboard #gateSheet .role-card .role-body{display:block}
+@media (max-height:680px){
+  #gateSheet .sheet-title{font-size:var(--fs-18)}
+  #gateSheet .sheet-desc{margin-top:6px;font-size:var(--fs-12h)}
+  #gateSheet .gate-phone{margin-top:12px;padding:11px 13px}
+  #gateSheet .gate-phone .input{min-height:48px}
+  #gateSheet .gate-roles{margin-top:14px;gap:7px}
+  #gateSheet .role-card{min-height:56px;padding:9px 12px;border-radius:14px}
+  #gateSheet .role-card .role-ico{width:36px;height:36px;flex:0 0 36px;border-radius:12px}
+}
+
+/* 26-6. 운영 공지 — 관리자 입력 폼(기존 클래스만 재사용) */
+#adminNoticeSec .field{margin-bottom:12px}
+#adminNoticeSec .field > label{display:block;font-size:var(--fs-13);font-weight:800;color:var(--text-muted);margin-bottom:6px}
+#adminNoticeSec textarea.input{min-height:88px;padding:11px 12px;line-height:1.5;resize:vertical}
+#adminNoticeList .admin-log{align-items:flex-start}
+#adminNoticeList .admin-log div{min-width:0}
+
+/* 26-7. 상용 앱 실사용 — 화면 높이 점프(dvh)·중복 제출·토스트 자리 */
+html,body{min-height:100vh;min-height:100dvh}
+.app{min-height:100vh;min-height:100dvh}
+.btn[data-busy="1"]{opacity:.72;pointer-events:none}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(min-width:520px){.toast{bottom:calc(116px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){
+  .sheet,.sheet-backdrop,.gate,.toast,.tut-track{animation:none!important;transition:none!important}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -3801,6 +3996,7 @@ body.tut-open{overflow:hidden}
 <div id="printFoot" aria-hidden="true">상호 똑똑쌤 · 대표 임현수 · 문의 031-919-8577 · 서버·정산 시스템과 연결되지 않은 시연용 예시입니다.</div>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 20c.4-3.4 2.7-5.4 5.6-5.4s5.2 2 5.6 5.4"/><path d="M15.9 5.3a3.2 3.2 0 0 1 0 5.4"/><path d="M17.4 14.9c2 .6 3.2 2.4 3.5 5.1"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
   <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M8 4.5H6.5a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2H16"/><rect x="8" y="3" width="8" height="3.4" rx="1.4"/><path d="M8.5 11h7M8.5 15h5"/></symbol>
@@ -3920,7 +4116,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <img class="brand-mark" id="brandMark" src="__LOGODATA__" alt="똑똑쌤 로고">
       <div class="brand-text">
         <span class="brand-name">똑똑쌤</span>
-        <span class="brand-sub">전국 17개 시·도 · 검증 재활 쌤</span>
+        <span class="brand-sub" id="headerUserLine">전국 17개 시·도 · 검증 재활 쌤</span>
       </div>
       <button class="header-pill" type="button" id="rolePill" aria-label="이용 모드 전환"><span id="rolePillText">보호자 모드</span><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
     </div>
@@ -3941,6 +4137,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     </div>
   </header>
 
+  <!-- v58 · 미가입 둘러보기 상태를 화면에 분명히 남긴다(운영·개인정보 화면은 잠금) -->
+  <div class="guest-bar" id="guestBar" role="status" aria-live="polite">
+    <span class="gb-ico" aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></span>
+    <span class="gb-text"><b>미가입 둘러보기</b> · 예약·일지·내 정보는 가입 후 이용할 수 있어요.</span>
+    <button class="btn btn-navy btn-sm" type="button" data-guest-signup>가입하기</button>
+  </div>
+
   <main>
     <!-- v32 · 저장·읽기 실패를 한 곳에서 알리는 띠(성공하면 스스로 사라진다)
          v34 · 컨테이너에 aria-live를 두지 않는다 — 안의 각 알림이 role="alert"로 직접 읽힌다(이중 낭독 방지). -->
@@ -3956,7 +4159,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <path d="M17.6 1.9c-1.35 0-2.05.95-2.05 1.85 0 1.4 1.5 2.5 2.05 2.9.55-.4 2.05-1.5 2.05-2.9 0-.9-.7-1.85-2.05-1.85z" fill="var(--art-pink)"/>
           </svg>
         </span>
-        <span class="hn-text">처음 오셨나요? 첫 1:1 방문 평가 무료 안내</span>
+        <span class="hn-text" id="homeNoticeText">처음 오셨나요? 첫 1:1 방문 평가 무료 안내</span>
         <svg class="ic hn-chev" aria-hidden="true"><use href="#i-chev-r"/></svg>
       </button>
 
@@ -3971,6 +4174,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="fs-micro c-cap" id="homeSummaryDate"></span>
           </div>
           <div id="homeSummaryNext"></div>
+          <!-- v58 · 선생님 도착 안내(곧 도착) — 동네 수준 + 남은 시간만. 좌표·정확한 주소는 노출하지 않는다. -->
+          <div id="homeArrival" hidden></div>
         </section>
 
         <section class="card mt-12 hs-card" id="homePassCard" aria-label="보유 회차권">
@@ -4009,7 +4214,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="fine m-0">첫 방문 순서</span>
             <div class="mt-3 fs-body-sm fw-700 c-ink" id="homeFirstVisitSteps" style="line-height:1.55;word-break:keep-all"></div>
           </div>
-          <button class="btn btn-navy mt-14" type="button" data-book="eval">무료 평가 신청</button>
+          <button class="btn btn-navy mt-14" type="button" data-book="eval">방문 예약</button>
           <button class="btn btn-outline mt-8" type="button" data-go="teachers">선생님 둘러보기</button>
           <button class="sec-link mt-12" type="button" id="homeFirstVisitGuide">이용안내 · 준비물 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
           <p class="fine mt-8" id="homeFirstVisitNote">이동비 없음 · 강제 결제 없음 · 선생님 교체 가능</p>
@@ -4019,6 +4224,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <section class="home-hero" aria-labelledby="homeHeroTitle">
           <p class="hh-greet"><b id="homeGreetName">현수</b>님, 반가워요</p>
           <h1 class="hh-title" id="homeHeroTitle">똑똑쌤과 <span class="hh-hl">건강한 회복</span>을 시작해요</h1>
+          <button class="hh-loc" type="button" id="homeGpsBtn" aria-label="현재 위치로 가까운 선생님 찾기">
+            <svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span id="homeGpsText">내 주변 선생님 찾기</span>
+          </button>
 
           <div class="hh-art">
             <svg class="hh-art-svg" viewBox="0 0 300 168" role="img" aria-label="집에서 만나는 1:1 방문 재활 일러스트">
@@ -4120,6 +4328,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
         <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과"></div>
       </div>
+      <!-- v58 · 위치(GPS) 기준 — 허용/거부/실패를 조용히 넘기지 않고 한 줄로 알린다 -->
+      <div class="gps-bar is-off" id="gpsBar" role="status" aria-live="polite">
+        <span class="gps-ico" aria-hidden="true"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+        <span class="gps-text"><b id="gpsTitle">위치를 켜면 가까운 선생님부터</b><span id="gpsSub">동네 중심 거리로만 계산하고 저장하지 않아요.</span></span>
+        <button class="btn btn-outline btn-sm" type="button" id="gpsRetry">위치 켜기</button>
+      </div>
       <div class="trust-strip" id="trustStrip" aria-label="신뢰 지표">
         <div><b id="trustRating">4.9</b><span>평점</span></div>
         <div><b id="trustReviews">550</b><span>후기</span></div>
@@ -4136,6 +4350,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="segmented" id="teacherViewTabs" role="tablist" aria-label="보기 방식">
         <button class="is-on" type="button" data-view="list" role="tab" aria-selected="true">목록</button>
         <button type="button" data-view="near" role="tab" aria-selected="false">내 주변 (동 단위)</button>
+      </div>
+      <div class="segmented" id="teacherSort" role="tablist" aria-label="정렬 방식">
+        <button type="button" data-sort="distance" role="tab" aria-selected="false">가까운 순</button>
+        <button class="is-on" type="button" data-sort="default" role="tab" aria-selected="true">기본 순</button>
       </div>
       <div class="segmented" id="teacherFilters" role="tablist" aria-label="전문 분야 필터">
         <button class="is-on" type="button" data-cat="all" role="tab" aria-selected="true">전체</button>
@@ -4182,7 +4400,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div id="dongClusterList"></div>
         <p class="fine" style="margin:10px 2px 0">* 동네는 선생님이 등록한 활동 지역 기준이에요. 실제 배정은 무료 방문 평가 후 확정돼요.</p>
       </div>
-      <p class="fine">* 시연용 예시 프로필이에요. 실제 배정은 무료 방문 평가 뒤 지역·증상에 맞춰 안내드려요.</p>
+      <p class="fine">* 시연용 예시 프로필이에요. 실제 배정은 무료 방문 평가 뒤 지역·증상에 맞춰 안내드려요.<br>위치를 켜면 동네 중심 거리로만 계산하고, 좌표는 저장하지 않아요.</p>
       </div><!-- /tt46-col (결과) -->
       </div><!-- /tt46-cols -->
     </section>
@@ -4675,8 +4893,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <section class="screen" id="screen-tp-home" aria-label="선생님 홈">
       <div class="page-head">
         <h1>선생님 홈</h1>
-        <p>방문 요청과 이번 달 정산을 확인하세요.</p>
+        <p>오늘 방문과 이번 달 정산을 확인하세요.</p>
       </div>
+      <!-- v58 · 선생님이 로그인하면 가장 먼저 보는 '오늘 방문' -->
+      <div id="tpToday" class="mt-14"></div>
 
       <!-- v46 · 넓은 화면: 왼쪽 = 오늘 상태·정산·알림, 오른쪽 = 요청·이번 주 일정 -->
       <div class="tt46-cols">
@@ -4918,6 +5138,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="li-main"><b>보호자 모드로 전환</b><span>보호자 화면으로 이동</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
+          <button class="list-item" type="button" data-tut-open>
+            <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span>
+            <span class="li-main"><b>처음 안내 다시 보기</b><span>선생님 화면 이용 방법</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
           <button class="list-item" type="button" data-tp-toggle-status>
             <span class="li-ico is-gray" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span>
             <span class="li-main"><b>시연용: 심사 상태 전환</b><span>활동중 ↔ 심사 대기 화면 미리보기</span></span>
@@ -4928,9 +5153,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="li-main"><b>시연용: 선생님 데이터 초기화</b><span>예시 선생님(박서준·활동 중)으로 되돌리기</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
-          <button class="list-item" type="button" data-admin-open>
+          <button class="list-item" type="button" data-role-switch="admin">
             <span class="li-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
-            <span class="li-main"><b>관리자 심사 콘솔 <span class="fs-micro" style="color:var(--ink-blue-2)">시연용</span></b><span>내 지원서 승인 · 보완 요청 처리</span></span>
+            <span class="li-main"><b>관리자 모드로 전환 <span class="fs-micro" style="color:var(--ink-blue-2)">시연용</span></b><span>운영 대시보드 · 심사 · 정산 · 공지</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
           <button class="list-item" type="button" data-logout>
@@ -5173,6 +5398,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <h1>선생님 심사 콘솔</h1>
         <p>제출 서류 4종을 확인한 뒤 승인 또는 보완 요청을 처리해요. 처리 결과는 선생님 모드에 즉시 반영돼요.</p>
         <div class="admin-stats" id="adminStats"></div>
+        <button class="sec-link mt-10" type="button" data-tut-open style="color:var(--on-dark-2)">처음 안내 다시 보기</button>
       </div>
 
       <!-- v46 · 넓은 화면: 왼쪽 = 오늘 할 일·예약 큐(내역), 오른쪽 = 운영 지표 요약 -->
@@ -5227,6 +5453,33 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="admin-queue mt-12" id="adminReevalBoard" aria-label="4주 재평가"></div>
       </section>
 
+      <!-- v58 · 전체 방문 일정 — 선생님·지역·상태를 한 줄로 모아 본다 -->
+      <section class="sec mt-20" id="adminSchedSec" aria-label="전체 방문 일정">
+        <div class="sec-head mb-10">
+          <div>
+            <h2 class="sec-title">전체 방문 일정</h2>
+            <p class="sec-sub" id="adminSchedSub">확정·배정된 방문을 날짜·선생님·지역과 함께 모았어요.</p>
+          </div>
+          <span class="tag-example">시연용</span>
+        </div>
+        <div class="admin-queue" id="adminSchedList"></div>
+        <p class="fine">* 이 기기의 예약만 보여요. 서버 일정과는 연결되어 있지 않아요.</p>
+      </section>
+
+      <!-- v58 · 정산 관리 — 선생님별 지급 예정·완료를 원장에서 집계 -->
+      <section class="sec mt-20" id="adminSettleSec" aria-label="정산 관리">
+        <div class="sec-head mb-10">
+          <div>
+            <h2 class="sec-title">정산 관리</h2>
+            <p class="sec-sub" id="adminSettleSub">회차 완료 D+3 확정 · 월 2회(15일·말일) 지급 기준으로 집계했어요.</p>
+          </div>
+          <span class="tag-example">시연용</span>
+        </div>
+        <div class="settle mt-10" id="adminSettleSummary"></div>
+        <div class="admin-queue mt-10" id="adminSettleList"></div>
+        <p class="fine">* 수수료 22.2% · 선생님 지급 70,000원/회 기준 · 실제 송금은 하지 않아요.</p>
+      </section>
+
       <!-- v27 · 오늘 발송할 리마인드 미리보기 (로컬 데모 · 실제 발송 없음) -->
       <section class="sec mt-20" id="adminReminderSec" aria-label="오늘 발송할 리마인드 미리보기">
         <div class="sec-head mb-10">
@@ -5242,6 +5495,36 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-outline btn-sm" type="button" id="adminReminderCopyAll">오늘 리마인드 전체 문구 복사</button>
         </div>
         <div class="admin-queue" id="adminReminderQueue" aria-label="오늘 리마인드 목록"></div>
+      </section>
+
+      <!-- v58 · 운영 공지 — 앱 알림함으로만 보낸다(문자·알림톡 발송 없음) -->
+      <section class="sec mt-20" id="adminNoticeSec" aria-label="운영 공지">
+        <div class="sec-head mb-10">
+          <div>
+            <h2 class="sec-title">운영 공지</h2>
+            <p class="sec-sub">보호자·선생님 알림함에 공지를 남겨요. 실제 문자·알림톡은 보내지 않아요.</p>
+          </div>
+          <span class="tag-example">시연용</span>
+        </div>
+        <div class="admin-card">
+          <div class="field">
+            <label for="adminNoticeTitle">제목</label>
+            <input class="input" id="adminNoticeTitle" type="text" maxlength="40" placeholder="예: 12월 방문 일정 안내">
+          </div>
+          <div class="field">
+            <label for="adminNoticeBody">내용</label>
+            <textarea class="input" id="adminNoticeBody" maxlength="300" placeholder="보호자·선생님께 알릴 내용을 적어 주세요."></textarea>
+          </div>
+          <p class="sheet-label" style="margin:0 0 6px">받는 사람</p>
+          <div class="segmented" id="adminNoticeAudience" role="radiogroup" aria-label="공지 받는 사람">
+            <button type="button" role="radio" data-notice-aud="all" aria-checked="true" class="is-on">전체</button>
+            <button type="button" role="radio" data-notice-aud="customer" aria-checked="false">보호자</button>
+            <button type="button" role="radio" data-notice-aud="teacher" aria-checked="false">선생님</button>
+          </div>
+          <button class="btn btn-navy mt-12" type="button" id="adminNoticeSend">알림함으로 보내기</button>
+          <p class="fine" id="adminNoticeResult" role="status" aria-live="polite" style="margin:8px 0 0">이 기기의 알림함에만 쌓여요.</p>
+          <div class="mt-12" id="adminNoticeList"></div>
+        </div>
       </section>
 
       <!-- v17 · 예약 접수 큐 & 상태 관리 (로컬 데모) -->
@@ -5499,15 +5782,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-gate-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="gateSheetTitle">휴대폰 번호로 시작하기</h2>
-      <p class="sheet-desc">번호만 확인하면 바로 시작할 수 있어요.<br>지금 이용할 화면을 골라 주세요.</p>
-      <div class="gate-phone">
+      <p class="sheet-desc">번호를 확인하고 이용할 화면을 고르면 <b>그 화면으로 가입</b>돼요.<br>다음부터는 고른 화면으로 바로 시작해요.</p>
+      <!-- v58 · 이 기기에 저장된 계정 — 이름·뒷자리·역할을 보고 바로 들어간다. -->
+      <div id="savedAccounts" class="saved-accounts" hidden></div>
+      <div class="gate-phone" id="gatePhoneBlock">
         <label for="gatePhone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>휴대폰 번호</label>
         <input class="input" id="gatePhone" type="tel" inputmode="numeric" value="010-1234-5678" maxlength="13" autocomplete="tel" enterkeyhint="done" spellcheck="false" data-tt-rule="phone" data-autofocus>
         <p class="gate-demo">* 시연용 번호가 채워져 있어요. 실제 인증 문자는 보내지 않아요.</p>
         <p class="err" id="gatePhoneErr" role="alert">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
       </div>
       <div class="gate-roles" id="gateRoles">
-        <p class="gate-roles-label">이용 화면 선택</p>
+        <p class="gate-roles-label">이용 화면 선택 · 가입</p>
         <button class="role-card" type="button" data-login="customer">
           <span class="role-ico" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
           <span class="role-body"><b>보호자</b><small>선생님 찾기 · 예약 · 일지</small></span>
@@ -5524,7 +5809,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="role-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
       </div>
-      <p class="region-hint">보호자·선생님·관리자(시연용) 화면은 언제든 상단에서 바꿀 수 있어요.</p>
+      <p class="region-hint" id="gateRoleNote">보호자·선생님·관리자(시연용) 화면은 언제든 상단에서 바꿀 수 있어요.<br><button class="gate-link mt-6" type="button" data-login="demo">가입 없이 둘러보기</button></p>
+      <button class="gate-other" type="button" id="gateOtherPhone" hidden>다른 번호로 시작</button>
     </div>
   </div>
 </div>
@@ -5549,7 +5835,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
       <div class="region-result" id="regionResult" hidden></div>
-      <p class="region-hint">* 매칭 가능 여부는 선생님 활동 상황에 따라 달라질 수 있어요.</p>
+      <p class="region-hint">* 매칭 가능 여부는 선생님 활동 상황에 따라 달라질 수 있어요.<br>위치를 켜면 가까운 선생님부터 보여 드려요. 위치는 거리 계산에만 쓰고 저장하지 않아요.</p>
     </div>
   </div>
 </div>
@@ -5744,7 +6030,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="sheet-desc">예약부터 첫 방문까지, 3단계면 충분해요.</p>
       <p class="sheet-label mt-18">이렇게 진행돼요</p>
       <div class="steps">
-        <div class="step-item"><span class="step-n">01</span><div><b>무료 평가 예약</b><span>1분이면 끝. 지역과 증상만 고르면 돼요.</span></div></div>
+        <div class="step-item"><span class="step-n">01</span><div><b>방문 예약</b><span>1분이면 끝. 지역과 증상만 고르면 돼요.</span></div></div>
         <div class="step-item"><span class="step-n">02</span><div><b>집에서 1:1 평가</b><span>걸음·관절·통증을 선생님이 직접 확인해요.</span></div></div>
         <div class="step-item"><span class="step-n">03</span><div><b>회차권 선택 후 시작</b><span>잔여 회차는 앱에서 확인하고 한 번씩 차감돼요.</span></div></div>
       </div>
@@ -5997,18 +6283,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <h2 class="sheet-title" id="roleTitle">모드 전환</h2>
       <p class="sheet-desc">선생님 모드에서는 방문 요청·일정·정산·일지를 관리해요.<br>관리자 콘솔은 심사 시연용 화면이에요.</p>
       <div class="list mt-16">
-        <button class="list-item" type="button" data-role-switch="therapist">
-          <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-stethoscope"/></svg></span>
-          <span class="li-main"><b>선생님 모드로 전환</b><span>선생님 홈 · 일정 · 정산 · 일지 작성</span></span>
+        <button class="list-item" type="button" data-role-switch="customer">
+          <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+          <span class="li-main"><b>보호자 모드로 전환</b><span>홈 · 선생님 찾기 · 예약 · 일지</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <button class="list-item" type="button" data-admin-open>
+        <button class="list-item" type="button" data-role-switch="therapist">
+          <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-stethoscope"/></svg></span>
+          <span class="li-main"><b>선생님 모드로 전환</b><span>오늘 방문 · 일정 · 정산 · 일지 작성</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <button class="list-item" type="button" data-role-switch="admin">
           <span class="li-ico is-gray" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
-          <span class="li-main"><b>관리자 심사 콘솔</b><span>시연용 화면 · 선생님 지원서 승인 · 보완 요청</span></span>
+          <span class="li-main"><b>관리자 모드로 전환 <span class="fs-micro" style="color:var(--ink-blue-2)">시연용</span></b><span>운영 대시보드 · 심사 · 정산 · 공지</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
       </div>
-      <button class="btn btn-ghost mt-12" type="button" data-role-close>보호자 모드로 계속 이용하기</button>
+      <button class="btn btn-ghost mt-12" type="button" data-role-close>닫기</button>
+      <button class="btn btn-outline mt-8" type="button" data-logout>로그아웃 · 역할 선택으로</button>
     </div>
   </div>
 </div>
@@ -6061,8 +6353,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <section class="set-sec" aria-labelledby="setAcctTitle">
         <h3 class="set-title" id="setAcctTitle">계정</h3>
         <div class="set-list">
+          <div class="set-row"><span>이름</span><b id="setName">현수</b></div>
           <div class="set-row"><span>휴대폰 번호</span><b id="setPhone">010-••••-5678</b></div>
+          <button class="set-row" type="button" id="setFamilySwitch" data-family-switch hidden><span>가족 계정 전환</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="#mpBookLink"><span>계정 정보 · 후기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" data-logout><span>로그아웃 · 역할 선택으로</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
         <p class="set-note">비밀번호 없이 휴대폰 번호로 시작해요. 실제 인증 문자는 보내지 않아요.</p>
       </section>
@@ -6093,10 +6388,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <div class="tut-view" id="tutView">
       <div class="tut-track" id="tutTrack">
         <section class="tut-step is-on" data-tut-step="1">
-          <p class="tut-eyebrow">처음 오셨네요</p>
+          <p class="tut-eyebrow" id="tutEyebrow">처음 오셨네요</p>
           <h2 class="tut-title" id="tutTitle">이렇게 이용해요</h2>
-          <p class="tut-desc">선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.</p>
-          <ol class="tut-flow">
+          <p class="tut-desc" id="tutDesc">선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.</p>
+          <ol class="tut-flow" id="tutFlow">
             <li><span class="tut-n" aria-hidden="true">1</span><div><b>우리 동네 선생님 찾기</b><small>면허·경력·후기를 보고 고르세요.</small></div></li>
             <li><span class="tut-n" aria-hidden="true">2</span><div><b>방문 일정 · 예약 신청</b><small>날짜와 시간을 고르면 바로 접수돼요.</small></div></li>
             <li><span class="tut-n" aria-hidden="true">3</span><div><b>방문 일지 · 주간 리포트</b><small>선생님 기록과 이번 주 변화를 한눈에.</small></div></li>
@@ -9179,7 +9474,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           steps: ONBOARDING_FLOW.map(function (s) { return { n: s.n, title: s.title, desc: s.desc }; }),
           stepLine: ONBOARDING_FLOW.map(function (s) { return s.n + ' ' + s.title; }).join(' → '),
           ctas: [
-            { key: 'book', label: '무료 평가 신청', attrs: 'data-book="eval"' },
+            { key: 'book', label: '방문 예약', attrs: 'data-book="eval"' },
             { key: 'teachers', label: '선생님 둘러보기', attrs: 'data-go="teachers"' }
           ],
           note: FIRST_VISIT_NOTE
@@ -11691,7 +11986,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       'wallet-passes': {
         title: '보유한 회차권이 없어요',
         desc: '첫 방문 평가는 무료예요. 평가 뒤에 회차권을 고르면 됩니다.',
-        cta: [{ label: '무료 평가 예약', attrs: 'data-book="eval"' }]
+        cta: [{ label: '방문 예약', attrs: 'data-book="p1"' }]
       },
       'receipts': {
         title: '결제 내역이 없어요',
@@ -12327,6 +12622,304 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var REGION_MASTER = TtModel.buildRegionMaster(REGIONS, REGION_DONGS);
   TtModel.useRegionMaster(REGION_MASTER);
 
+  /* ===================================================================
+     v58 · 위치(GPS) 기준 찾기 — 동네 중심 좌표로만 거리를 계산한다.
+     ─ 보호자의 실제 좌표는 메모리에만 두고 저장하지 않는다(개인정보).
+     ─ 선생님은 활동 동네 중심 좌표를 쓰고, 정확한 주소는 만들지 않는다.
+     =================================================================== */
+  var DONG_COORDS = {
+    '서울 강남구 대치동': [37.494, 127.063], '서울 강남구 역삼동': [37.500, 127.036], '서울 강남구 개포동': [37.479, 127.056],
+    '서울 서초구 반포동': [37.504, 127.005], '서울 서초구 서초동': [37.483, 127.032],
+    '서울 송파구 잠실동': [37.513, 127.100], '서울 송파구 가락동': [37.496, 127.118],
+    '서울 마포구 성산동': [37.567, 126.910], '서울 마포구 합정동': [37.549, 126.913],
+    '서울 은평구 응암동': [37.598, 126.915], '서울 은평구 불광동': [37.610, 126.929],
+    '서울 서대문구 연희동': [37.575, 126.930], '서울 서대문구 북가좌동': [37.585, 126.910], '서울 서대문구 남가좌동': [37.578, 126.920],
+    '경기 고양시 일산동구 장항동': [37.658, 126.770], '경기 고양시 일산동구 마두동': [37.652, 126.777], '경기 고양시 일산동구 식사동': [37.665, 126.800],
+    '경기 파주시 야당동': [37.723, 126.765], '경기 파주시 금촌동': [37.757, 126.780], '경기 파주시 동패동': [37.720, 126.730], '경기 파주시 와동동': [37.735, 126.750],
+    '경기 성남시 분당구 정자동': [37.366, 127.108], '경기 성남시 분당구 서현동': [37.385, 127.123], '경기 성남시 분당구 수내동': [37.378, 127.115],
+    '경기 용인시 수지구 풍덕천동': [37.325, 127.100], '경기 용인시 수지구 신봉동': [37.315, 127.080],
+    '부산 해운대구 우동': [35.163, 129.163], '부산 해운대구 중동': [35.166, 129.168],
+    '부산 수영구 광안동': [35.153, 129.113], '부산 수영구 남천동': [35.142, 129.110],
+    '대전 유성구 봉명동': [36.350, 127.340], '대전 유성구 전민동': [36.390, 127.400],
+    '대전 서구 둔산동': [36.350, 127.385], '대전 서구 월평동': [36.355, 127.365],
+    '대구 수성구 범어동': [35.858, 128.630], '대구 수성구 황금동': [35.840, 128.625],
+    '대구 달서구 상인동': [35.820, 128.540], '대구 달서구 월배동': [35.815, 128.530],
+    '광주 서구 치평동': [35.155, 126.860], '광주 서구 상무동': [35.152, 126.850],
+    '광주 북구 운암동': [35.175, 126.900], '광주 북구 용봉동': [35.180, 126.910]
+  };
+  var DONG_KEYS = Object.keys(DONG_COORDS);
+  function coordOfText(text) {
+    var s = String(text || '');
+    for (var i = 0; i < DONG_KEYS.length; i++) {
+      var k = DONG_KEYS[i];
+      var dong = k.split(' ').pop();
+      if (s.indexOf(dong) !== -1) return { key: k, dong: dong, lat: DONG_COORDS[k][0], lng: DONG_COORDS[k][1] };
+    }
+    return null;
+  }
+  function distanceKm(lat1, lng1, lat2, lng2) {
+    var R = 6371, toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad, dLng = (lng2 - lng1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+  }
+  function nearestDongOf(lat, lng) {
+    var best = null;
+    DONG_KEYS.forEach(function (k) {
+      var c = DONG_COORDS[k];
+      var km = distanceKm(lat, lng, c[0], c[1]);
+      if (!best || km < best.km) best = { key: k, dong: k.split(' ').pop(), lat: c[0], lng: c[1], km: km };
+    });
+    return best;
+  }
+  function fmtKm(km) {
+    if (km == null || !isFinite(km)) return '';
+    if (km < 0.1) return '같은 동네';
+    return (km < 10 ? km.toFixed(1) : String(Math.round(km))) + 'km';
+  }
+  var gpsState = { status: 'idle', lat: null, lng: null, place: '', km: 0 };
+  var gpsAsked = false;
+  function gpsActive() { return gpsState.status === 'ok'; }
+  function teacherCoord(t) {
+    return coordOfText((t && (t.regionDetail || t.regions)) || '');
+  }
+  function teacherKmOf(t) {
+    if (!gpsActive()) return null;
+    var c = teacherCoord(t);
+    if (!c) return null;
+    return distanceKm(gpsState.lat, gpsState.lng, c.lat, c.lng);
+  }
+  function requestGps(manual) {
+    if (gpsAsked && gpsState.status === 'loading') return;
+    gpsAsked = true;
+    if (!navigator.geolocation) {
+      gpsState.status = 'unsupported';
+      renderGpsBar(); updateHomeGps();
+      if (manual) toast('이 브라우저에서는 위치를 쓸 수 없어요. 시·도로 찾아보세요.');
+      return;
+    }
+    gpsState.status = 'loading';
+    renderGpsBar(); updateHomeGps();
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = Number(pos.coords.latitude), lng = Number(pos.coords.longitude);
+        var near = nearestDongOf(lat, lng);
+        gpsState = { status: 'ok', lat: lat, lng: lng, place: near ? near.dong : '', km: near ? near.km : 0 };
+        teacherSort = 'distance';
+        renderGpsBar(); renderSortTabs(); renderTeachers(); updateHomeGps();
+        toast('현재 위치 기준으로 가까운 선생님부터 보여 드려요.');
+        try { window.__ttokttokGps = { status: 'ok', place: gpsState.place, lat: lat, lng: lng, at: Date.now() }; } catch (e) {}
+      }, function (err) {
+        gpsState.status = (err && err.code === 1) ? 'denied' : 'error';
+        renderGpsBar(); updateHomeGps();
+        if (manual) toast(err && err.code === 1 ? '위치 권한이 꺼져 있어요. 시·도로 찾아보세요.' : '위치를 확인하지 못했어요. 시·도로 찾아보세요.');
+        try { window.__ttokttokGps = { status: gpsState.status, at: Date.now() }; } catch (e) {}
+      }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 });
+    } catch (e) {
+      gpsState.status = 'error'; renderGpsBar(); updateHomeGps();
+    }
+  }
+  function renderGpsBar() {
+    var bar = $('#gpsBar');
+    if (!bar) return;
+    var t = $('#gpsTitle'), s = $('#gpsSub'), b = $('#gpsRetry');
+    bar.classList.remove('is-on', 'is-off', 'is-error');
+    if (gpsState.status === 'ok') {
+      bar.classList.add('is-on');
+      if (t) t.textContent = '현재 위치 기준 · ' + (gpsState.place || '내 동네');
+      if (s) s.textContent = '가까운 순으로 보여 드려요 · 동네 중심 거리';
+      if (b) b.textContent = '다시 찾기';
+    } else if (gpsState.status === 'loading') {
+      bar.classList.add('is-off');
+      if (t) t.textContent = '현재 위치 확인 중…';
+      if (s) s.textContent = '잠시만 기다려 주세요.';
+      if (b) { b.textContent = '확인 중'; b.disabled = true; }
+    } else if (gpsState.status === 'denied') {
+      bar.classList.add('is-error');
+      if (t) t.textContent = '위치 권한이 꺼져 있어요';
+      if (s) s.textContent = '시·도로 찾아보세요. 위치를 켜면 가까운 선생님부터 보여 드려요.';
+      if (b) { b.textContent = '다시 시도'; b.disabled = false; }
+    } else if (gpsState.status === 'error' || gpsState.status === 'unsupported') {
+      bar.classList.add('is-error');
+      if (t) t.textContent = gpsState.status === 'unsupported' ? '이 브라우저에서는 위치를 쓸 수 없어요' : '위치를 확인하지 못했어요';
+      if (s) s.textContent = '시·도로 찾아보세요. 위치를 켜면 가까운 선생님부터 보여 드려요.';
+      if (b) { b.textContent = '다시 시도'; b.disabled = false; }
+    } else {
+      bar.classList.add('is-off');
+      if (t) t.textContent = '위치를 켜면 가까운 선생님부터';
+      if (s) s.textContent = '동네 중심 거리로만 계산하고 저장하지 않아요.';
+      if (b) { b.textContent = '위치 켜기'; b.disabled = false; }
+    }
+    renderSortTabs();
+    try { window.__ttokttokGps = { status: gpsState.status, place: gpsState.place, sort: teacherSort, at: Date.now() }; } catch (e) {}
+  }
+  function renderSortTabs() {
+    var box = $('#teacherSort');
+    if (!box) return;
+    $$('#teacherSort [data-sort]').forEach(function (b) {
+      var on = b.getAttribute('data-sort') === teacherSort;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.disabled = b.getAttribute('data-sort') === 'distance' && !gpsActive();
+    });
+  }
+  function updateHomeGps() {
+    var btn = $('#homeGpsBtn'), txt = $('#homeGpsText');
+    if (!btn || !txt) return;
+    if (gpsActive()) {
+      btn.classList.add('is-on');
+      txt.textContent = '현재 위치 기준 · ' + (gpsState.place || '내 동네') + ' 선생님';
+    } else {
+      btn.classList.remove('is-on');
+      txt.textContent = '내 주변 선생님 찾기';
+    }
+  }
+  function maybeRequestGps() {
+    /* 위치 권한은 사용자가 '위치 켜기'를 눌렀을 때만 요청한다(불필요한 권한 팝업·지연 방지). */
+    renderGpsBar(); updateHomeGps();
+  }
+  var teacherSort = 'default';
+
+  /* ===================================================================
+     v58 · 도착 안내 — 선생님 '출발/도착' 상태를 기기에 저장하고,
+     보호자에게는 동네 수준 + 남은 시간만 보여 준다(좌표·정확한 주소 비노출).
+     =================================================================== */
+  var TRACK_KEY = 'ttokttok_visit_track_v1';
+  var visitTrack = (function () {
+    var v = null;
+    try { v = JSON.parse(SafeStorage.getItem(TRACK_KEY) || 'null'); } catch (e) { v = null; }
+    return (v && typeof v === 'object') ? v : {};
+  })();
+  function saveVisitTrack() { try { SafeStorage.setItem(TRACK_KEY, JSON.stringify(visitTrack)); } catch (e) {} }
+  function trackOf(id) { return visitTrack[String(id || '')] || null; }
+  function trackStatusOf(s) {
+    var tr = trackOf(s && (s.bookingNo || s.id));
+    if (tr && tr.state === 'arrived') return 'arrived';
+    if (tr && tr.state === 'departed') return 'departed';
+    if (s && s.checked) return 'visited';
+    return 'scheduled';
+  }
+  function teacherOriginCoord() {
+    if (gpsActive()) return { lat: gpsState.lat, lng: gpsState.lng };
+    var p = partner || {};
+    if (p.currentDong) { var cd = coordOfText(p.currentDong); if (cd) return { lat: cd.lat, lng: cd.lng }; }
+    var c = coordOfText((p.province || '') + ' ' + ((p.districts || []).join(' ')) + ' ' + ((p.dongs || []).join(' ')));
+    if (c) return { lat: c.lat, lng: c.lng };
+    /* 동을 등록하지 않은 선생님은 활동 시·군·구의 첫 동네 중심을 출발지로 쓴다. */
+    var prov = String(p.province || ''), ds = p.districts || [];
+    for (var i = 0; i < ds.length; i++) {
+      var prefix = prov + ' ' + ds[i];
+      for (var j = 0; j < DONG_KEYS.length; j++) {
+        if (DONG_KEYS[j].indexOf(prefix) === 0) {
+          var cc = DONG_COORDS[DONG_KEYS[j]];
+          return { lat: cc[0], lng: cc[1] };
+        }
+      }
+    }
+    return coordOfText((partner && partner.regionDetail) || '') || null;
+  }
+  function etaOfVisit(s) {
+    var tr = trackOf(s && (s.bookingNo || s.id));
+    var to = coordOfText(s && s.region);
+    var from = tr && tr.from ? tr.from : teacherOriginCoord();
+    if (to && from) {
+      var km = Math.round(distanceKm(from.lat, from.lng, to.lat, to.lng) * 1.3 * 10) / 10;
+      var min = Math.max(5, Math.round((km / 18 * 60 + 5) / 5) * 5);
+      return { km: km, min: min, place: to.dong, exact: true };
+    }
+    return { km: null, min: null, place: to ? to.dong : '', exact: false };
+  }
+  function setVisitTrack(id, patch) {
+    var key = String(id || '');
+    if (!key) return null;
+    var cur = visitTrack[key] || {};
+    visitTrack[key] = Object.assign({}, cur, patch || {}, { at: TtModel.nowIso() });
+    saveVisitTrack();
+    try { window.__ttokttokVisitTrack = { id: key, state: visitTrack[key].state, at: visitTrack[key].at }; } catch (e) {}
+    return visitTrack[key];
+  }
+  function departVisit(s) {
+    if (!s) return false;
+    var eta = etaOfVisit(s);
+    var from = teacherOriginCoord();
+    setVisitTrack(s.bookingNo || s.id, {
+      state: 'departed', departedAt: TtModel.nowIso(),
+      from: from ? { lat: from.lat, lng: from.lng } : null,
+      km: eta.km, min: eta.min, place: eta.place
+    });
+    renderPartner();
+    try { renderHomeSummary(); } catch (e) {}
+    toast('출발을 알렸어요. 보호자 화면에 이동 중 · 약 ' + (eta.min || 20) + '분으로 보여요.');
+    return true;
+  }
+  function arriveVisit(s) {
+    if (!s) return false;
+    setVisitTrack(s.bookingNo || s.id, { state: 'arrived', arrivedAt: TtModel.nowIso() });
+    renderPartner();
+    try { renderHomeSummary(); } catch (e) {}
+    toast('도착을 알렸어요. 보호자 화면에 도착으로 표시돼요.');
+    return true;
+  }
+  function minutesUntilVisit(b) {
+    try {
+      var iso = b.dateIso || TtModel.dateLabelToIso(b.date);
+      var t = String(b.time || '00:00').split(':');
+      var d = new Date(iso + 'T' + pad2(+t[0] || 0) + ':' + pad2(+t[1] || 0) + ':00+09:00');
+      return Math.round((d.getTime() - Date.now()) / 60000);
+    } catch (e) { return null; }
+  }
+  function minutesText(min) {
+    if (min == null) return '';
+    if (min <= 0) return '곧 시작';
+    if (min < 60) return '약 ' + min + '분 남음';
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h < 24) return '약 ' + h + '시간' + (m ? ' ' + m + '분' : '') + ' 남음';
+    return '약 ' + Math.round(h / 24) + '일 남음';
+  }
+  function nextLiveBooking() {
+    var list = (account.bookings || []).filter(function (b) {
+      var st = TtModel.reservationStatus(b.status);
+      return st !== 'canceled' && st !== 'no_show' && st !== 'completed';
+    });
+    list.sort(function (a, b) {
+      var ai = a.dateIso || TtModel.dateLabelToIso(a.date), bi = b.dateIso || TtModel.dateLabelToIso(b.date);
+      return (ai + String(a.time || '')) < (bi + String(b.time || '')) ? -1 : 1;
+    });
+    return list[0] || null;
+  }
+  function renderHomeArrival() {
+    var box = $('#homeArrival');
+    if (!box) return;
+    var b = nextLiveBooking();
+    if (!b) { box.hidden = true; box.innerHTML = ''; return; }
+    var tr = trackOf(b.no || b.id);
+    var state = tr ? tr.state : 'scheduled';
+    var eta = etaOfVisit({ region: b.region, bookingNo: b.no || b.id, id: b.id });
+    var head = '', sub = '', tone = 'scheduled';
+    if (state === 'arrived') {
+      head = '선생님 도착'; sub = '곧 방문이 시작돼요 · ' + (eta.place ? eta.place + ' 도착' : '우리 동네 도착'); tone = 'arrived';
+    } else if (state === 'departed') {
+      head = '선생님 출발 · 이동 중';
+      sub = eta.exact ? ('약 ' + (tr.min || eta.min) + '분 · ' + fmtKm(tr.km != null ? tr.km : eta.km) + ' 남았어요') : '약 20분 뒤 도착 예정이에요';
+      tone = 'moving';
+    } else {
+      var min = minutesUntilVisit(b);
+      var headIso = b.dateIso || TtModel.dateLabelToIso(b.date);
+      var headWd = TtModel.weekdayOf(headIso);
+      head = ((TtModel.dateLabelOf(headIso) || b.date || '') + (headWd ? ' (' + headWd + ')' : '') + ' ' + (b.time || '') + ' 방문 예정').trim();
+      sub = minutesText(min) + (eta.place ? ' · ' + eta.place + ' 기준' : '');
+      tone = 'scheduled';
+    }
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="arrival is-' + tone + '" role="status" aria-live="polite">' +
+        '<span class="ar-ico" aria-hidden="true">' + icon(tone === 'arrived' ? 'check-circle' : (tone === 'moving' ? 'map-pin' : 'clock')) + '</span>' +
+        '<span class="ar-text"><b>' + esc(head) + '</b><span>' + esc(sub) + '</span></span>' +
+        '<span class="ar-note">동네 기준</span>' +
+      '</div>';
+  }
+
   /* ================= 화면 / 역할 ================= */
   var screens = {
     home: $('#screen-home'),
@@ -12343,15 +12936,59 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     admin: $('#screen-admin')
   };
   var ROLE_KEY = 'ttokttok_role_v1';
+  /* v58 · 가입한 역할을 기기에 남긴다 — 다음 방문부터 그 역할의 첫 화면으로 바로 들어간다.
+     (서버 계정이 아니라 시연용 기기 기억이다. 로그아웃하면 지운다.) */
+  var SIGNUP_KEY = 'ttokttok_signup_v1';
+  var ROLE_DEF = {
+    customer: { key: 'customer', label: '보호자', first: 'home',
+      screens: ['home', 'teachers', 'booking', 'journal', 'mypage', 'partner'] },
+    therapist: { key: 'therapist', label: '선생님', first: 'tp-home',
+      screens: ['tp-home', 'tp-schedule', 'tp-journal', 'tp-settle', 'tp-mypage', 'partner'] },
+    admin: { key: 'admin', label: '관리자', first: 'admin', screens: ['admin'] },
+    guest: { key: 'guest', label: '미가입 둘러보기', first: 'home', screens: ['home', 'teachers'] }
+  };
   var role = 'customer';
+  var adminPreview = false;
   /* v39 · 부팅 중에는 탭 전환 스크롤을 움직이지 않는다(첫 화면에서 화면이 튀지 않게). */
   var booting = true;
 
   /* v44 · 탭마다 보던 자리를 기억한다(탭바로 오갈 때 맨 위로 튀지 않게). */
   var tabScroll = {};
   var currentTab = null;
+  /* v58 · 역할별 화면 접근 — 역할에 없는 화면은 열지 않고 이유를 말한다. */
+  function roleDef(r) { return ROLE_DEF[r] || ROLE_DEF.customer; }
+  function canAccessScreen(name, r) {
+    var d = roleDef(r || role);
+    if (d.screens.indexOf(name) !== -1) return true;
+    /* 관리자 홈 미리보기처럼 관리자 화면에서 일부러 여는 화면만 예외 */
+    if ((r || role) === 'admin' && adminPreview && (name === 'home' || name === 'teachers')) return true;
+    return false;
+  }
+  function firstScreenOf(r) {
+    var f = roleDef(r).first;
+    return screens[f] ? f : 'home';
+  }
+  function guardMessage(name, r) {
+    var rr = r || role;
+    if (rr === 'guest') return '미가입 둘러보기에서는 예약·일지·내 정보를 열 수 없어요. 휴대폰 번호로 가입하면 바로 이용할 수 있어요.';
+    if (rr === 'admin') return '관리자 화면에서는 운영 화면만 열 수 있어요. 보호자·선생님 화면은 모드 전환으로 들어가세요.';
+    if (rr === 'therapist') return '선생님 화면에서는 선생님 업무만 열 수 있어요. 보호자 화면은 모드 전환으로 들어가세요.';
+    if (rr === 'customer' && /^tp-/.test(String(name || ''))) return '선생님 화면은 선생님 모드에서만 열 수 있어요. 모드 전환에서 선생님을 골라 주세요.';
+    if (name === 'admin') return '관리자 화면은 관리자로 가입한 계정에서만 열 수 있어요.';
+    return '이 화면은 지금 역할에서 열 수 없어요. 모드 전환에서 역할을 바꿔 주세요.';
+  }
+  function guardScreen(name, r) {
+    if (canAccessScreen(name, r)) return true;
+    var msg = guardMessage(name, r);
+    try { window.__ttokttokRoleGuard = { version: 'v58', blocked: name, role: r || role, at: Date.now() }; } catch (e) {}
+    toast(msg);
+    if ((r || role) === 'guest') setTimeout(function () { try { openGateSheet(); } catch (e) {} }, 60);
+    return false;
+  }
+
   function showTab(name, scroll, keepScroll) {
     if (!screens[name]) return;
+    if (!guardScreen(name)) return;
     if (currentTab && currentTab !== name && typeof window.scrollY === 'number') tabScroll[currentTab] = window.scrollY;
     currentTab = name;
     Object.keys(screens).forEach(function (k) {
@@ -12368,11 +13005,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var rpText = $('#rolePillText');
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '보호자 모드');
     if (name === 'mypage') renderAccount();
-    if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} } }
+    if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} } }
     if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalV20(); } catch (e) {} }
-    if (name === 'teachers') renderTeachers();
+    if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} }
     if (name === 'admin') renderAdmin();
     if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') renderPartner();
+    if (name === 'admin') { try { renderAdminNotice(); renderAdminSettle(); renderAdminSched(); } catch (e) {} }
     if (scroll !== false && !booting) {
       var backTo = keepScroll ? (tabScroll[name] || 0) : 0;
       try { window.scrollTo({ top: backTo, behavior: keepScroll ? 'auto' : 'smooth' }); }
@@ -12382,22 +13020,42 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   function setRole(r, tab) {
-    role = r === 'therapist' ? 'therapist' : 'customer';
+    role = ROLE_DEF[r] ? r : 'customer';
     var roleSheet = $('#roleSheet');
     if (roleSheet) { roleSheet.classList.remove('is-open'); syncBodyState(); }
-    document.body.classList.toggle('mode-therapist', role === 'therapist');
-    document.body.classList.toggle('mode-customer', role === 'customer');
+    ['customer', 'therapist', 'admin', 'guest'].forEach(function (k) {
+      document.body.classList.toggle('mode-' + k, role === k);
+    });
     var pill = $('#rolePill');
     var pillText = $('#rolePillText');
-    if (pillText) pillText.textContent = role === 'therapist' ? '선생님 모드' : '보호자 모드';
-    if (pill) pill.setAttribute('aria-label', '이용 모드 전환');
+    var labels = { customer: '보호자 모드', therapist: '선생님 모드', admin: '관리자 모드', guest: '미가입 둘러보기' };
+    if (pillText) pillText.textContent = labels[role] || '보호자 모드';
+    if (pill) pill.setAttribute('aria-label', role === 'guest' ? '가입하고 시작하기' : '이용 모드 전환');
+    var hl = $('#headerUserLine');
+    var headName = (role === 'therapist' && partner && partner.name) ? (partner.name + ' 선생님') : currentAccountName();
+    var sgHead = readSignup();
+    if (hl) hl.textContent = role === 'guest' ? '미가입 둘러보기' : (!sgHead ? '전국 17개 시·도 · 검증 재활 쌤' : (headName + ' · ' + roleDef(role).label));
+    var sn = $('#setName'); if (sn) sn.textContent = currentAccountName();
+    var fs = $('#setFamilySwitch');
+    if (fs) { var sg0 = readSignup(); fs.hidden = !(sg0 && familyAccountsOf(sg0.phone).length); }
     try { SafeStorage.setItem(ROLE_KEY, role); } catch (e) {}
-    if (role === 'therapist') {
-      renderPartner();
-      showTab(tab || 'tp-home');
-    } else {
-      showTab(tab || 'home');
-    }
+    try { syncRoleSheet(); } catch (e) {}
+    if (role === 'therapist') renderPartner();
+    if (role === 'admin') { try { renderAdmin(); } catch (e) {} }
+    showTab(tab || firstScreenOf(role));
+    try { window.__ttokttokRole = { version: 'v58', role: role, first: firstScreenOf(role), screens: roleDef(role).screens.slice() }; } catch (e) {}
+  }
+  function syncRoleSheet() {
+    var sheet = $('#roleSheet');
+    if (!sheet) return;
+    $$('#roleSheet [data-role-switch]').forEach(function (b) {
+      var k = b.getAttribute('data-role-switch');
+      var on = k === role;
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+      var old = b.querySelector('.role-now');
+      if (on && !old) { var s = document.createElement('span'); s.className = 'role-now'; s.textContent = '현재'; var bEl = b.querySelector('.li-main b'); if (bEl) bEl.appendChild(s); }
+      if (!on && old) old.remove();
+    });
   }
 
   /* ================= 토스트 ================= */
@@ -12785,7 +13443,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function filteredTeachers() {
     var q = teacherQuery.trim().toLowerCase();
-    return teachers.filter(function (t) {
+    var list = teachers.filter(function (t) {
       if (favOnly && !isFav(t.id)) return false;
       if (dongFilter && dongFilter.teacherIds.indexOf(t.id) === -1) return false;
       if (teacherCat !== 'all' && t.cats.indexOf(teacherCat) === -1) return false;
@@ -12793,6 +13451,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (q && teacherHaystack(t).indexOf(q) === -1) return false;
       return true;
     });
+    if (teacherSort === 'distance' && gpsActive()) {
+      list.sort(function (a, b) {
+        var ka = teacherKmOf(a), kb = teacherKmOf(b);
+        if (ka == null && kb == null) return 0;
+        if (ka == null) return 1;
+        if (kb == null) return -1;
+        return ka - kb;
+      });
+    }
+    return list;
   }
 
   function renderTeacherQueryBar() {
@@ -13007,6 +13675,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function teacherCardHtml(t) {
     var trust = teacherTrustOf(t.id);
+    var km = teacherKmOf(t);
     var tagList = trust.topTags.map(function (x) { return x.label; });
     t.tags.forEach(function (x) { if (tagList.indexOf(x) === -1) tagList.push(x); });
     /* v49 · 카드 열기와 찜(하트)은 '형제' 버튼 — role=button 안에 버튼을 넣지 않는다.
@@ -13019,7 +13688,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<div class="t-head">' +
             '<p class="t-name">' + esc(t.name) + teacherBadgeHtml(t) + '</p>' +
             '<p class="t-meta">' + dotText(t.meta) + '</p>' +
-            '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span></p>' +
+            '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span>' +
+              (km != null ? '<span class="t-dist" data-dist="' + km + '">' + fmtKm(km) + '</span>' : '') + '</p>' +
           '</div>' +
           '<div class="rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '</span></div>' +
         '</div>' +
@@ -13656,6 +14326,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v22 · 목록 | 내 주변(동 단위) 전환 · 동네 클러스터 선택 */
     var viewBtn = e.target.closest('#teacherViewTabs [data-view]');
     if (viewBtn) { setTeacherView(viewBtn.getAttribute('data-view')); return; }
+    /* v58 · 가까운 순 정렬·위치 다시 찾기·홈 내 주변 */
+    var sortBtn = e.target.closest('#teacherSort [data-sort]');
+    if (sortBtn) {
+      var sv = sortBtn.getAttribute('data-sort');
+      if (sv === 'distance' && !gpsActive()) { requestGps(true); return; }
+      teacherSort = sv === 'distance' ? 'distance' : 'default';
+      renderSortTabs(); renderTeachers();
+      toast(teacherSort === 'distance' ? '가까운 순으로 정렬했어요.' : '기본 순으로 정렬했어요.');
+      return;
+    }
+    if (e.target.closest('#gpsRetry')) {
+      if (gpsState.status === 'loading') return;
+      requestGps(true);
+      return;
+    }
+    if (e.target.closest('#homeGpsBtn')) {
+      showTab('teachers');
+      requestGps(true);
+      return;
+    }
     var nearProv = e.target.closest('[data-near-province]');
     if (nearProv) {
       nearProvince = nearProv.getAttribute('data-near-province');
@@ -14190,7 +14880,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* ----- 회차권 ----- */
   function renderPasses() {
     var wrap = $('#passList');
-    wrap.innerHTML = passes.map(function (p) {
+    if (!wrap) return;
+    var openEval = freeAssessmentOpen();
+    if (!openEval && bk.passId === 'eval') bk.passId = 'p1';
+    var list = passes.filter(function (p) { return openEval || p.id !== 'eval'; });
+    wrap.innerHTML = list.map(function (p) {
       var on = bk.passId === p.id;
       var priceHtml = p.price === 0
         ? '<b>무료</b><s>' + won(p.listPrice) + '</s>'
@@ -14557,7 +15251,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function completeBooking() {
     if (v32ForceBookingError) { v32ForceBookingError = false; throw new Error('접수 저장 실패(검증용 시뮬레이션)'); }
-    if (!passById(bk.passId)) bk.passId = 'eval';
+    if (!passById(bk.passId) || (bk.passId === 'eval' && !freeAssessmentOpen())) bk.passId = defaultBookingPass();
     var p = passById(bk.passId);
     /* v14 · 예약번호는 저장된 기존 예약과 겹치지 않게 발급한다. */
     var no = TtModel.generateReservationId(account.bookings);
@@ -14748,6 +15442,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   function startBooking(opts) {
+    opts = opts || {};
+    if (role === 'guest') { toast('예약은 가입 후 이용할 수 있어요. 휴대폰 번호로 시작해 주세요.'); openGateSheet(); return; }
+    if ((opts.passId === 'eval' || !opts.passId) && !freeAssessmentOpen()) opts.passId = 'p1';
     opts = opts || {};
     /* v32 · 입력값 보존: 미리 채울 조건이 없고 작성 중인 예약이 있으면 초기화하지 않는다. */
     var hasPrefill = !!(opts.province || opts.teacherId || opts.passId || opts.sym ||
@@ -15078,7 +15775,49 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return ok;
   }
 
-  var account = normalizeAccount(loadAccount() || seedAccount());
+  /* v58 · ?fresh=1 — 가입 직후(무료 평가 전) 계정으로 열어 본다(시연·검증용). */
+  var freshAccountMode = (function () {
+    try { return /[?&]fresh=1\b/.test(String(location.search || '')); } catch (e) { return false; }
+  })();
+  function freshAccount() {
+    return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: defaultSessions(), myReviews: [] };
+  }
+  var account = normalizeAccount(loadAccount() || (freshAccountMode ? freshAccount() : seedAccount()));
+
+  /* 무료 평가 1인 1회 — 화면마다 조건이 어긋나지 않게 한 곳에서 계산한다.
+     · 예약·확정·방문 완료 = 사용
+     · 예약만 하고 취소·노쇼 = 사용 아님(다시 노출)
+     · 유료 회차권 보유·구매, 방문 일지 있음 = 사용 */
+  function hasUsedFreeAssessment(acc) {
+    var a = acc || account || {};
+    var used = (a.bookings || []).some(function (b) {
+      if (!b) return false;
+      var isEval = String(b.passId || '') === 'eval' ||
+        /무료\s*평가|방문\s*평가권/.test(String(b.passName || b.item || '')) ||
+        (Number(b.amount) === 0 && /평가/.test(String(b.memo || '')));
+      if (!isEval) return false;
+      var st = TtModel.reservationStatus(b.status);
+      return st !== 'canceled' && st !== 'no_show';
+    });
+    if (used) return true;
+    if ((a.passes || []).some(function (p) { return p && (Number(p.total) > 0 || Number(p.remaining) > 0); })) return true;
+    var own = (a.journals || []).length;
+    try {
+      if (!own && typeof sharedJournals === 'function') {
+        var ids = {};
+        (a.bookings || []).forEach(function (b) { if (b) { if (b.no) ids[b.no] = 1; if (b.id) ids[b.id] = 1; } });
+        var nm = String((a.profile && a.profile.name) || '').trim();
+        own = sharedJournals().filter(function (j) {
+          var rid = String(j.reservationId || j.bookingNo || j.reservationNo || '');
+          if (rid && ids[rid]) return true;
+          return !!(nm && String(j.patient || '').indexOf(nm) === 0);
+        }).length;
+      }
+    } catch (e) {}
+    return own > 0;
+  }
+  function freeAssessmentOpen() { return !hasUsedFreeAssessment(account); }
+  function defaultBookingPass() { return freeAssessmentOpen() ? 'eval' : 'p1'; }
   saveAccount();
 
   /* v14 · 접수 저장 확인용 리더 — 예약 완료 직후 실제 저장소를 다시 읽는 데 쓴다. */
@@ -15263,6 +16002,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* 첫 방문 전에는 위 파란 공지(「처음 오셨나요?」)가 카드와 같은 말을 하므로 접는다. */
     var notice = $('#homeNotice');
     if (notice) notice.hidden = first;
+    var noticeText = $('#homeNoticeText');
+    if (noticeText) noticeText.textContent = freeAssessmentOpen()
+      ? '처음 오셨나요? 첫 1:1 방문 평가 무료 안내'
+      : '다음 방문 예약 · 원하는 날짜와 시간을 골라 보세요';
     try { toucApplyAll(card); } catch (e) {}
     try { window.__ttokttokHomeStage = { stage: plan.stage, actualStage: plan.actualStage, preview: plan.preview, firstCard: plan.firstCard, at: Date.now() }; } catch (e) {}
   }
@@ -15294,7 +16037,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         nx.innerHTML =
           '<div class="hs-when"><b class="hs-date hs-none">예정 없음</b></div>' +
           '<p class="fine hs-guide">첫 방문 평가는 무료예요. 지역과 증상만 고르면 1분이면 끝나요.</p>' +
-          '<button class="btn btn-navy btn-sm mt-10" type="button" data-summary="book" style="width:100%">무료 평가 예약</button>';
+          '<button class="btn btn-navy btn-sm mt-10" type="button" data-summary="book" style="width:100%">' + (freeAssessmentOpen() ? '무료 평가 예약' : '다음 방문 예약') + '</button>';
       } else {
         nx.innerHTML =
           '<div class="hs-when">' +
@@ -15369,6 +16112,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '</div>';
       }
     }
+    try { renderHomeArrival(); } catch (e) {}
   }
 
   /* ----- v25 · 첫 방문 준비 체크리스트(이 기기에만 저장) ----- */
@@ -16100,6 +16844,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       fields: ['뇌졸중·편마비', '어르신 보행'],
       province: '서울',
       districts: ['강남구', '서초구', '송파구'],
+      currentDong: '서울 서초구 반포동',
       days: ['월', '수', '금'],
       rate: 70000,
       docs: ['면허증 사본', '경력증명서', '범죄경력조회 동의', '신분증 사본'],
@@ -16111,7 +16856,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         { id: 'r2', patient: '이만복 어르신', symptom: '무릎·고관절 수술 후', region: '서울 서초구 반포동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '4회권', payout: 62222, ago: '38분 전' }
       ],
       schedule: [
-        { id: 's1', patient: '김순자 어르신', region: '서울 강남구 대치동', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '12회권 · 5회차', checked: false },
+        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김순자 어르신', region: '서울 강남구 대치동', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '12회권 · 5회차', checked: false },
         { id: 's2', patient: '박정호 어르신', region: '서울 서초구 반포동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '8회권 · 3회차', checked: false },
         { id: 's3', patient: '최은자 어르신', region: '서울 송파구 잠실동', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '4회권 · 2회차', checked: false }
       ],
@@ -16184,6 +16929,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function isApproved() { return partnerStatus() === 'approved'; }
 
   function renderPartner() {
+    renderTpToday();
     renderTpHero();
     renderTpStatus();
     renderTpSettle();
@@ -16379,6 +17125,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
   }
   function renderTpQuickLog() {
+    /* v58 · 방문 대상은 내 일정·일지에 있는 사람만 — 다른 환자 이름을 나열하지 않는다. */
+    var names = [];
+    (partner.schedule || []).forEach(function (s) { if (s.patient && names.indexOf(s.patient) === -1) names.push(s.patient); });
+    (partner.journals || []).forEach(function (j) { if (j.patient && names.indexOf(j.patient) === -1) names.push(j.patient); });
+    ['#qlPatient', '#tpPatient'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el || !names.length) return;
+      var cur = el.value;
+      el.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+      if (names.indexOf(cur) !== -1) el.value = cur;
+    });
     var painWrap = $('#qlPainChips');
     if (!painWrap) return;
     var scale = TtModel.quickScale;
@@ -17068,6 +17825,46 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   });
 
 
+  /* v58 · 선생님 첫 화면의 '오늘 방문' — 다음 방문·거리·이동 시간·출발/도착을 한 카드에 */
+  function todaysSchedules() {
+    var all = (partner && partner.schedule) || [];
+    var today = todayIsoLocal();
+    var todayList = all.filter(function (s) {
+      return String(s.date || '').trim() === '오늘' || isoOfShortLabel(s.date) === today;
+    });
+    return todayList.length ? todayList : all.slice(0, 2);
+  }
+  function renderTpToday() {
+    var el = $('#tpToday');
+    if (!el) return;
+    var list = todaysSchedules();
+    if (!isApproved()) {
+      el.innerHTML = '<div class="locked"><div class="lk-ico" aria-hidden="true">' + icon('lock') + '</div><p>심사 승인 후 오늘 방문을 확인할 수 있어요.</p></div>';
+      return;
+    }
+    if (!list.length) {
+      el.innerHTML = TtUI.emptyHtml('tp-today', { title: '오늘 방문이 없어요', desc: '새 방문 요청이 오면 여기에서 바로 확인할 수 있어요.' });
+      return;
+    }
+    var rows = list.map(function (s) {
+      var st = trackStatusOf(s);
+      var eta = etaOfVisit(s);
+      var label = st === 'arrived' ? '도착' : (st === 'departed' ? '이동 중 · 약 ' + (eta.min || 20) + '분' : (eta.km != null ? '이동 약 ' + eta.min + '분 · ' + fmtKm(eta.km) : '출발 전'));
+      var btn = '';
+      if (st === 'scheduled') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
+      else if (st === 'departed') btn = '<button class="btn btn-navy btn-sm" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
+      return '<div class="tp-sched tp-today" data-today="' + esc(s.id) + '" data-track="' + esc(st) + '">' +
+        '<div class="when"><b>' + esc(s.time) + '</b><span>오늘</span></div>' +
+        '<div class="who"><b>' + esc(s.patient) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
+          '<span class="fw-700 ' + (st === 'scheduled' ? 'c-cap' : (st === 'arrived' ? 'c-teal' : 'c-blue')) + '">' + esc(label) + '</span></div>' +
+        '<div class="tp-today-act">' + btn +
+          '<button class="btn btn-outline btn-sm" type="button" data-tab="tp-journal">일지 쓰기</button></div>' +
+      '</div>';
+    }).join('');
+    el.innerHTML = '<div class="card"><div class="card-head mb-8"><h2>오늘 방문</h2><span class="fs-micro c-cap">' + list.length + '건</span></div>' + rows +
+      '<p class="fine" style="margin:8px 0 0">출발·도착을 누르면 보호자 화면에 이동 중·도착이 표시돼요. 동네 기준 거리만 보여요.</p></div>';
+  }
+
   function renderTpHero() {
     var el = $('#tpHero');
     if (!el) return;
@@ -17254,6 +18051,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var timeLine = '';
     if (win.state === 'in_progress') timeLine = '방문 중 · ' + win.startClock + ' 시작';
     else if (win.state === 'done') timeLine = '방문 완료 · ' + win.startClock + '~' + win.endClock + (win.minutes != null ? (win.minutes > 0 ? ' (' + win.minutes + '분)' : ' (1분 미만)') : '');
+    /* v58 · 도착 안내 — 출발/도착 상태와 다음 방문까지 거리·이동 시간 */
+    var vst = trackStatusOf(s);
+    var eta = etaOfVisit(s);
+    var trackLine = '';
+    if (vst === 'arrived') trackLine = '도착 알림 · 보호자 화면에 도착으로 보여요';
+    else if (vst === 'departed') trackLine = '이동 중 · ' + (eta.min ? '약 ' + eta.min + '분' : '약 20분') + (eta.km != null ? ' · ' + fmtKm(eta.km) : '') + ' 남음';
+    else if (eta.km != null) trackLine = '이동 약 ' + eta.min + '분 · ' + fmtKm(eta.km) + ' (동네 기준)';
     var act = '';
     if (withBtn) {
       act += '<button class="btn ' + (s.checked ? 'btn-ghost' : 'btn-outline') + '" type="button" data-tp-checkin="' + esc(s.id) + '">' + (s.checked ? '방문 중' : '체크인') + '</button>';
@@ -17266,10 +18070,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       act = '<span class="status-badge ' + (s.checked ? 'is-on' : '') + '">' +
         (win.state === 'done' ? '완료' : (win.state === 'in_progress' ? '방문 중' : (s.checked ? '방문 중' : '예정'))) + '</span>';
     }
-    return '<div class="tp-sched" data-sched="' + esc(s.id) + '" data-visit-state="' + esc(win.state) + '">' +
+    if (withBtn && win.state !== 'done') {
+      if (vst === 'scheduled') act += '<button class="btn btn-outline btn-sm" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
+      else if (vst === 'departed') act += '<button class="btn btn-teal btn-sm" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
+      else if (vst === 'arrived') act = '<span class="status-badge is-on">도착</span>' + act;
+    }
+    return '<div class="tp-sched" data-sched="' + esc(s.id) + '" data-visit-state="' + esc(win.state) + '" data-track="' + esc(vst) + '">' +
       '<div class="when"><b>' + esc(s.time) + '</b><span>' + esc(s.date) + ' (' + esc(schedDayLabelOf(s)) + ')</span></div>' +
       '<div class="who"><b>' + esc(s.patient) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
-        (timeLine ? '<span class="fw-700 c-teal">' + esc(timeLine) + '</span>' : '') + '</div>' +
+        (timeLine ? '<span class="fw-700 c-teal">' + esc(timeLine) + '</span>' : '') +
+        (trackLine ? '<span class="fw-700 ' + (vst === 'arrived' ? 'c-teal' : 'c-blue') + '">' + esc(trackLine) + '</span>' : '') + '</div>' +
       '<div class="act" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">' + act + '</div>' +
     '</div>';
   }
@@ -18448,6 +19258,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderAdminBackup();
     try { renderAdminHomeStage(); } catch (e) {}
     try { renderAdminReminders(); } catch (e) {}
+    try { renderAdminNotice(); renderAdminSettle(); renderAdminSched(); } catch (e) {}
     var stats = $('#adminStats');
     if (stats) stats.innerHTML = adminStatsHtml();
     var queue = $('#adminQueue');
@@ -18467,6 +19278,105 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<span class="when">' + esc(TtModel.fmt.anyFull(d.at)) + '</span></div>';
       }).join('') : TtUI.emptyHtml('admin-recent', { style: 'box-shadow:none' });
     }
+  }
+
+  /* ===================================================================
+     v58 · 관리자 역할 완결 — 전체 일정·정산 관리·운영 공지
+     =================================================================== */
+  var adminNoticeAud = 'all';
+  function adminNoticeList() {
+    return notifStore.filter(function (n) { return n && n.kind === 'notice'; });
+  }
+  function renderAdminNotice() {
+    var box = $('#adminNoticeList');
+    if (!box) return;
+    var list = adminNoticeList().slice(0, 5);
+    box.innerHTML = list.length ? list.map(function (n) {
+      return '<div class="admin-log">' + icon('bell') + '<div><b>' + esc(n.title) + '</b> · ' + (n.audience === 'teacher' ? '선생님' : '보호자') + '<br><span class="fine">' + esc(n.body || '') + '</span></div><span class="when">' + esc(n.when || '') + '</span></div>';
+    }).join('') : '<p class="fine" style="margin:0">아직 보낸 공지가 없어요.</p>';
+    var res = $('#adminNoticeResult');
+    if (res && !res.textContent) res.textContent = '이 기기의 알림함에만 쌓여요.';
+    $$('#adminNoticeAudience [data-notice-aud]').forEach(function (b) {
+      var on = b.getAttribute('data-notice-aud') === adminNoticeAud;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function sendAdminNotice() {
+    var titleEl = $('#adminNoticeTitle'), bodyEl = $('#adminNoticeBody'), res = $('#adminNoticeResult');
+    var title = titleEl ? String(titleEl.value || '').trim() : '';
+    var body = bodyEl ? String(bodyEl.value || '').trim() : '';
+    if (!title) { if (res) res.textContent = '공지 제목을 적어 주세요.'; try { titleEl.focus(); } catch (e) {} return false; }
+    var auds = adminNoticeAud === 'all' ? ['customer', 'teacher'] : [adminNoticeAud];
+    var ts = TtModel.nowIso();
+    auds.forEach(function (a) {
+      notifStore.unshift(TtModel.normalizeNotification({
+        id: TtModel.newId('notification'), audience: a, kind: 'notice', title: title, body: body,
+        status: 'unread', when: '오늘 ' + clockLabel(), sentAt: ts, linkTarget: a === 'teacher' ? 'partner' : 'account'
+      }));
+    });
+    saveJson(NOTIF_KEY, notifStore);
+    renderNotifs(); try { renderTpNotifs(); } catch (e) {}
+    renderAdminNotice();
+    if (titleEl) titleEl.value = '';
+    if (bodyEl) bodyEl.value = '';
+    if (res) res.textContent = '공지를 보냈어요 · ' + (auds.length === 2 ? '보호자·선생님' : (auds[0] === 'teacher' ? '선생님' : '보호자')) + ' 알림함에 쌓였어요.';
+    toast('공지를 알림함으로 보냈어요. 문자·알림톡은 보내지 않았어요.');
+    return true;
+  }
+  function renderAdminSettle() {
+    var sum = $('#adminSettleSummary'), list = $('#adminSettleList');
+    if (!sum || !list) return;
+    var rows = (partner.ledger || []).filter(function (r) { return r && Number(r.grossAmount) > 0; });
+    var gross = 0, fee = 0, net = 0, pending = 0, paid = 0;
+    rows.forEach(function (r) {
+      gross += Number(r.grossAmount) || 0; fee += Number(r.feeAmount) || 0; net += Number(r.netAmount) || 0;
+      if (String(r.status) === 'paid') paid += 1; else pending += 1;
+    });
+    sum.innerHTML = '<div class="settle-top"><span>선생님 정산 합계</span><b>' + rows.length + '회</b></div>' +
+      '<div class="settle-grid">' +
+        '<div class="settle-cell"><b>' + won(gross) + '</b><span>보호자 결제</span></div>' +
+        '<div class="settle-cell"><b>' + won(fee) + '</b><span>수수료 22.2%</span></div>' +
+        '<div class="settle-cell"><b>' + won(net) + '</b><span>선생님 지급</span></div>' +
+      '</div>' +
+      '<p class="settle-note">' + icon('info') + '지급완료 ' + paid + '건 · 지급예정 ' + pending + '건 · ' + esc(TtModel.settlementRuleText()) + '</p>';
+    list.innerHTML = rows.length ? (function () {
+      var by = {};
+      rows.forEach(function (r) {
+        var k = String(r.teacherId || 'me');
+        if (!by[k]) by[k] = { teacherId: k, n: 0, net: 0, gross: 0, paid: 0, pending: 0, next: '' };
+        by[k].n += 1; by[k].net += Number(r.netAmount) || 0; by[k].gross += Number(r.grossAmount) || 0;
+        if (String(r.status) === 'paid') by[k].paid += 1; else by[k].pending += 1;
+        var due = String(r.payoutDueDate || '');
+        if (due && (!by[k].next || due < by[k].next)) by[k].next = due;
+      });
+      return Object.keys(by).map(function (k) {
+        var x = by[k], t = teacherById(x.teacherId);
+        return '<div class="admin-card"><div class="admin-fact"><b>' + esc(t ? t.name : '박서준') + ' 선생님</b><span>' + x.n + '회 · 지급예정 ' + x.pending + '건</span></div>' +
+          '<div class="admin-fact"><span>지급 예정액</span><b>' + won(x.net) + '</b></div>' +
+          '<div class="admin-fact"><span>다음 지급일</span><b>' + esc(TtModel.fmt.anyFull(x.next) || '-') + '</b></div></div>';
+      }).join('');
+    })() : '<p class="fine" style="margin:0">정산할 회차가 없어요. 방문이 완료되면 여기에 쌓여요.</p>';
+  }
+  function renderAdminSched() {
+    var box = $('#adminSchedList');
+    if (!box) return;
+    var list = (account.bookings || []).filter(function (b) {
+      var st = TtModel.reservationStatus(b.status);
+      return st !== 'canceled' && st !== 'no_show';
+    }).sort(function (a, b) {
+      return String(a.dateIso || '') < String(b.dateIso || '') ? -1 : 1;
+    });
+    box.innerHTML = list.length ? list.slice(0, 12).map(function (b) {
+      var st = TtModel.reservationStatus(b.status);
+      var label = st === 'completed' ? '완료' : (st === 'confirmed' ? '확정' : (st === 'assigned' ? '배정' : (st === 'rescheduled' ? '변경' : '접수')));
+      return '<div class="admin-card"><div class="admin-fact"><b>' + esc((TtModel.fmt.dateShort(b.dateIso) || b.date || '') + ' ' + (b.time || '')) + '</b><span>' + esc(b.no || '') + '</span></div>' +
+        '<div class="admin-fact"><span>선생님</span><b>' + esc(b.teacher || '미배정') + '</b></div>' +
+        '<div class="admin-fact"><span>지역</span><b>' + esc(b.region || '-') + '</b></div>' +
+        '<span class="status-badge ' + (st === 'confirmed' || st === 'completed' ? 'is-on' : '') + '">' + label + '</span></div>';
+    }).join('') : '<p class="fine" style="margin:0">표시할 방문 일정이 없어요.</p>';
+    var sub = $('#adminSchedSub');
+    if (sub) sub.textContent = list.length ? '전체 ' + list.length + '건 · 가까운 날짜부터' : '확정·배정된 방문이 없어요.';
   }
 
   /* v33 · 관리자 콘솔 「홈 화면 미리보기」 — 지금 보호자 상태와 홈 첫 카드를 보여 주고,
@@ -19157,6 +20067,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     showTab('admin');
   }
   function closeAdmin() {
+    if (role === 'admin') { syncRoleSheet(); openRoleSheet(); return; }
     showTab(adminFrom || (role === 'therapist' ? 'tp-home' : 'home'));
   }
 
@@ -19166,22 +20077,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v33 · 홈 화면 미리보기(화면만 바꾼다) */
     if (e.target.closest('#adminStageFirst')) {
       setHomeStagePreview('first');
-      closeAdmin();
+      adminPreview = true;
+      if (role === 'admin') showTab('home'); else closeAdmin();
       toast('첫 방문 전 보호자 홈을 미리 보는 중이에요. 실제 데이터는 그대로예요.');
       return;
     }
     if (e.target.closest('#adminStageReset')) {
       setHomeStagePreview('');
-      closeAdmin();
+      adminPreview = false;
+      if (role === 'admin') showTab('home'); else closeAdmin();
       toast('지금 보호자 상태의 홈으로 돌아왔어요.');
       return;
     }
     if (e.target.closest('#homeStagePreviewNote')) {
       setHomeStagePreview('');
+      adminPreview = false;
+      if (role === 'admin') showTab('home');
       toast('첫 방문 전 화면 미리보기를 껐어요.');
       return;
     }
     if (e.target.closest('[data-app-close]') || e.target.id === 'appSheet') { closeAppSheet(); return; }
+
+    /* v58 · 운영 공지 */
+    var audBtn = e.target.closest('#adminNoticeAudience [data-notice-aud]');
+    if (audBtn) { adminNoticeAud = audBtn.getAttribute('data-notice-aud'); renderAdminNotice(); return; }
+    if (e.target.closest('#adminNoticeSend')) { sendAdminNotice(); return; }
 
     /* v17 · 예약 접수 큐: 상태 필터 · 안내 문구 복사 · 상태 전이 */
     var resvFilterBtn = e.target.closest('[data-admin-resv-filter]');
@@ -19448,6 +20368,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { saved = SafeStorage.getItem(PHONE_KEY); } catch (e) {}
     var input = $('#gatePhone');
     if (input && saved) input.value = saved;
+    /* v58 · 무료 평가를 이미 썼으면 시작 화면에서도 무료 안내를 지운다. */
+    var tip = $('#gateTip');
+    if (tip) tip.textContent = freeAssessmentOpen() ? '지금 시작하면 첫 1:1 방문 평가는 무료' : '다음 방문은 원하는 날짜와 시간으로 예약할 수 있어요';
     syncGateRegion();
     $('#entryGate').classList.add('is-open');
   }
@@ -19457,10 +20380,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     closeRegionSheet();
   }
   function loginAs(kind) {
+    if (kind === 'demo') return enterGuest();
     var input = $('#gatePhone');
     /* v52 · 번호가 맞지 않은 채 역할을 고르면 틀린 번호가 그대로 저장되고 들어가졌다.
        역할을 고르는 순간 확인해 그 칸으로 초점을 돌린다. '둘러보기'는 번호를 받지 않는다. */
-    if (kind !== 'demo' && input) {
+    if (input) {
       var pres = TtModel.validateInput('phone', input.value);
       if (!pres.ok) {
         var pbox = input.closest('.gate-phone') || input;
@@ -19477,15 +20401,195 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (input) { try { SafeStorage.setItem(PHONE_KEY, input.value); } catch (e) {} }
     closeGate();
     if (kind === 'admin') {
-      openAdmin();
-      toast('관리자 심사 콘솔(시연용)이에요.');                                                                    
+      saveSignup(input ? input.value : '', 'admin');
+      try { upsertSavedAccount(input ? input.value : '', 'admin'); } catch (e) {}
+      setRole('admin');
+      toast('관리자 모드(시연용)로 시작합니다.');
     } else if (kind === 'therapist') {
+      saveSignup(input ? input.value : '', 'therapist');
+      try { upsertSavedAccount(input ? input.value : '', 'therapist'); } catch (e) {}
       setRole('therapist');
       toast(isApproved() ? '선생님 모드로 시작합니다.' : (partnerStatus() === 'needs_update' ? '보완 요청이 있는 선생님 계정이에요.' : '심사 대기 중인 선생님 계정이에요.'));
     } else {
+      saveSignup(input ? input.value : '', 'customer');
+      try { upsertSavedAccount(input ? input.value : '', 'customer'); } catch (e) {}
       setRole('customer');
-      toast(kind === 'demo' ? '로그인 없이 둘러보기 모드예요.' : '보호자 모드로 시작합니다.');
+      toast('보호자 모드로 시작합니다.');
     }
+    return true;
+  }
+
+  function saveSignup(phone, roleKey) {
+    try {
+      SafeStorage.setItem(SIGNUP_KEY, JSON.stringify({
+        phone: phone || '', role: ROLE_DEF[roleKey] ? roleKey : 'customer', at: TtModel.nowIso()
+      }));
+    } catch (e) {}
+    try { window.__ttokttokSignup = readSignup(); } catch (e) {}
+  }
+  function readSignup() {
+    var raw = null;
+    try { raw = SafeStorage.getItem(SIGNUP_KEY); } catch (e) { return null; }
+    if (!raw) return null;
+    try {
+      var v = JSON.parse(raw);
+      return (v && ROLE_DEF[v.role]) ? v : null;
+    } catch (e) { return null; }
+  }
+  function clearSignup() {
+    try { SafeStorage.removeItem(SIGNUP_KEY); } catch (e) {}
+    try { SafeStorage.removeItem(ROLE_KEY); } catch (e) {}
+    try { window.__ttokttokSignup = null; } catch (e) {}
+  }
+  /* ===================================================================
+     v58 · 이 기기에 저장된 계정 — 이름·뒷자리·역할로 바로 들어간다.
+     ─ 번호는 이 기기에만 저장하고 화면에는 뒷자리 4자리만 보여 준다.
+     ─ 같은 번호에 여러 계정이 있으면 '유효 회원권 + 최근 사용' 1개만 카드로.
+     =================================================================== */
+  var SAVED_KEY = 'ttokttok_saved_accounts_v1';
+  function readSavedAccounts() {
+    var raw = null;
+    try { raw = SafeStorage.getItem(SAVED_KEY); } catch (e) { return []; }
+    if (!raw) return [];
+    try {
+      var v = JSON.parse(raw);
+      if (Object.prototype.toString.call(v) !== '[object Array]') return [];
+      return v.filter(function (x) { return x && x.id && x.phone && x.name; }).slice(0, 5);
+    } catch (e) { return []; }
+  }
+  function writeSavedAccounts(list) {
+    list = (list || []).slice(0, 5);
+    try { SafeStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (e) {}
+    try { renderSavedAccounts(); } catch (e) {}
+  }
+  function digitsOf(p) { return String(p || '').replace(/[^0-9]/g, ''); }
+  function maskPhone(p) {
+    var d = digitsOf(p);
+    if (d.length < 7) return d ? '••••' : '';
+    return d.slice(0, 3) + '-••••-' + d.slice(-4);
+  }
+  function currentAccountName() {
+    return String((account && account.profile && account.profile.name) || '현수').trim() || '현수';
+  }
+  function currentPassRemaining() {
+    return (account && account.passes || []).reduce(function (n, p) { return n + (Number(p && p.remaining) > 0 ? Number(p.remaining) : 0); }, 0);
+  }
+  function savedAccountByPhoneName(phone, name) {
+    var d = digitsOf(phone), n = String(name || '');
+    return readSavedAccounts().filter(function (x) { return digitsOf(x.phone) === d && String(x.name) === n; })[0] || null;
+  }
+  function upsertSavedAccount(phone, roleKey) {
+    var d = digitsOf(phone);
+    if (!d) return null;
+    var name = currentAccountName();
+    var list = readSavedAccounts();
+    var found = savedAccountByPhoneName(d, name);
+    var now = TtModel.nowIso();
+    var entry = {
+      id: found ? found.id : ('acc-' + d.slice(-4) + '-' + name),
+      name: name, phone: d, role: ROLE_DEF[roleKey] ? roleKey : 'customer',
+      lastLoginAt: now, lastUsedAt: now, passRemaining: currentPassRemaining()
+    };
+    list = list.filter(function (x) { return !(digitsOf(x.phone) === d && String(x.name) === name); });
+    list.unshift(entry);
+    writeSavedAccounts(list);
+    return entry;
+  }
+  function resolvePrimaryAccount(phone) {
+    var d = digitsOf(phone);
+    var list = readSavedAccounts().filter(function (x) { return digitsOf(x.phone) === d; });
+    if (!list.length) return null;
+    var valid = list.filter(function (x) { return Number(x.passRemaining) > 0; });
+    var pool = valid.length ? valid : list;
+    pool.sort(function (a, b) { return String(b.lastUsedAt || b.lastLoginAt || '') < String(a.lastUsedAt || a.lastLoginAt || '') ? -1 : 1; });
+    return pool[0];
+  }
+  function resolvePrimaryAccounts() {
+    var phones = [];
+    readSavedAccounts().forEach(function (x) { var d = digitsOf(x.phone); if (phones.indexOf(d) === -1) phones.push(d); });
+    return phones.map(resolvePrimaryAccount).filter(Boolean);
+  }
+  function familyAccountsOf(phone) {
+    var d = digitsOf(phone), pri = resolvePrimaryAccount(d);
+    return readSavedAccounts().filter(function (x) {
+      return digitsOf(x.phone) === d && (!pri || x.id !== pri.id);
+    });
+  }
+  function renderSavedAccounts() {
+    var box = $('#savedAccounts'), block = $('#gatePhoneBlock'), other = $('#gateOtherPhone');
+    if (!box) return;
+    var pri = resolvePrimaryAccounts();
+    if (!pri.length) {
+      box.hidden = true; box.innerHTML = '';
+      if (block) block.hidden = false;
+      if (other) other.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = '<p class="sa-title">' + (pri.length > 1 ? '계정 선택' : '이 기기에 저장된 계정') + '</p>' +
+      pri.map(function (a) {
+        var fam = familyAccountsOf(a.phone);
+        return '<div class="saved-card" data-saved-card="' + esc(a.id) + '">' +
+          '<span class="sa-av" aria-hidden="true">' + esc(String(a.name).charAt(0)) + '</span>' +
+          '<button class="sa-main" type="button" data-saved-card="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 계정으로 들어가기"><b>' + esc(a.name) + '</b><span>' + esc(maskPhone(a.phone)) + ' · 마지막 로그인 ' + esc(TtmFmtShort(a.lastLoginAt)) + '</span></button>' +
+          '<span class="sa-badge">' + esc(roleDef(a.role).label) + '</span>' +
+          '<button class="sa-del" type="button" data-saved-del="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 계정을 이 기기에서 삭제">' + icon('x') + '</button>' +
+          (fam.length ? '<span class="saved-family"><button type="button" data-family-open="' + esc(a.phone) + '">다른 가족 계정으로 들어가기</button><span class="saved-family-list" hidden>' +
+            fam.map(function (f) { return '<button type="button" class="fam-row" data-saved-card="' + esc(f.id) + '"><b>' + esc(f.name) + '</b><span>' + esc(TtmFmtShort(f.lastUsedAt || f.lastLoginAt)) + ' · ' + (Number(f.passRemaining) > 0 ? '이용 중' : '종료') + '</span></button>'; }).join('') +
+            '</span></span>' : '') +
+        '</div>';
+      }).join('') +
+      '<button class="gate-other" type="button" id="gateOtherPhoneInline">다른 번호로 시작</button>';
+    if (block) block.hidden = pri.length > 0;
+    if (other) other.hidden = true;
+  }
+  function TtmFmtShort(iso) {
+    try { return TtModel.fmt.dateShort(String(iso || '').slice(0, 10)) || String(iso || '').slice(5, 10).replace('-', '.'); }
+    catch (e) { return String(iso || '').slice(5, 10).replace('-', '.'); }
+  }
+  function resumeSavedAccount(id) {
+    var e = readSavedAccounts().filter(function (x) { return x.id === id; })[0];
+    if (!e) return false;
+    /* 가족 계정 카드를 누르면 그 이름으로 이어서 — 상단·설정의 이름이 어긋나지 않게. */
+    try { if (account && account.profile) { account.profile.name = e.name; saveAccount(); } } catch (err) {}
+    e.lastLoginAt = TtModel.nowIso();
+    e.passRemaining = currentPassRemaining();
+    writeSavedAccounts(readSavedAccounts());
+    saveSignup(e.phone, e.role);
+    closeGate();
+    setRole(e.role, firstScreenOf(e.role));
+    toast(e.name + ' 님, ' + roleDef(e.role).label + ' 화면으로 시작합니다.');
+    return true;
+  }
+  function deleteSavedAccount(id) {
+    var e = readSavedAccounts().filter(function (x) { return x.id === id; })[0];
+    if (!e) return false;
+    writeSavedAccounts(readSavedAccounts().filter(function (x) { return x.id !== id; }));
+    var sg = readSignup();
+    if (sg && digitsOf(sg.phone) === digitsOf(e.phone)) clearSignup();
+    toast('이 기기에서 ' + e.name + ' 계정을 지웠어요. 계정 자체는 남아 있어요.');
+    return true;
+  }
+
+  function enterGuest() {
+    closeGate();
+    clearSignup();
+    setRole('guest');
+    toast('미가입 둘러보기예요. 예약·일지·내 정보는 가입 후 이용할 수 있어요.');
+    return true;
+  }
+  function doLogout() {
+    clearSignup();
+    adminPreview = false;
+    try { $$('#roleSheet,#settingsSheet').forEach(function (s) { s.classList.remove('is-open'); }); syncBodyState(); } catch (e) {}
+    role = 'customer';
+    document.body.classList.remove('mode-admin', 'mode-guest', 'mode-therapist');
+    document.body.classList.add('mode-customer');
+    var t = $('#rolePillText');
+    if (t) t.textContent = '보호자 모드';
+    var hl = $('#headerUserLine');
+    if (hl) hl.textContent = '전국 17개 시·도 · 검증 재활 쌤';
+    openGate();
   }
 
   /* ================= 시작 화면 시트 · 서비스 지역 ================= */
@@ -19531,10 +20635,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!sheet) return;
     sheet.classList.add('is-open');
     syncBodyState();
+    var sc = sheet.querySelector('.sheet-scroll');
+    if (sc) sc.scrollTop = 0;
+    try { renderSavedAccounts(); } catch (e) {}
+    var block = $('#gatePhoneBlock');
     var input = $('#gatePhone');
-    if (input) {
-      try { input.focus({ preventScroll: true }); } catch (e) {}
+    if (input && block && !block.hidden) {
+      /* iOS는 사용자 탭 직후의 focus에서만 키보드를 올린다 — 시트를 연 뒤 한 박자 뒤에 둔다. */
+      setTimeout(function () {
+        if (!sheet.classList.contains('is-open')) return;
+        var a = document.activeElement;
+        /* 이미 다른 화면의 칸으로 옮겨 갔으면 초점을 빼앗지 않는다(테스트·빠른 이동 포함). */
+        if (a && a !== document.body && !sheet.contains(a)) return;
+        try { input.focus({ preventScroll: true }); } catch (e) {}
+      }, 80);
     }
+    try { window.__ttokttokGateSheet = { open: true, scrollTop: sc ? sc.scrollTop : 0, at: Date.now() }; } catch (e) {}
   }
   function closeGateSheet() {
     var sheet = $('#gateSheet');
@@ -20451,17 +21567,48 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var switchRole = e.target.closest('[data-role-switch]');
     if (switchRole) {
-      setRole(switchRole.getAttribute('data-role-switch'));
+      var rr = switchRole.getAttribute('data-role-switch');
+      var sg = readSignup();
+      if (sg && (rr === 'customer' || rr === 'therapist' || rr === 'admin')) { saveSignup(sg.phone, rr); try { upsertSavedAccount(sg.phone, rr); } catch (e) {} }
+      setRole(rr);
+      if (rr === 'admin') toast('관리자 모드(시연용)로 전환했어요.');
       return;
     }
 
     if (e.target.closest('#rolePill')) {
-      setRole(role === 'therapist' ? 'customer' : 'therapist');
+      if (role === 'guest') { openGateSheet(); return; }
+      syncRoleSheet();
+      openRoleSheet();
       return;
     }
 
-    var logout = e.target.closest('[data-logout]');
-    if (logout) { setRole('customer', 'home'); openGate(); return; }
+    if (e.target.closest('[data-guest-signup]')) { openGateSheet(); return; }
+    if (e.target.closest('[data-family-switch]')) {
+      try { $$('#settingsSheet').forEach(function (s) { s.classList.remove('is-open'); }); syncBodyState(); } catch (e) {}
+      openGateSheet();
+      return;
+    }
+    /* v58 · 저장된 계정 카드 — 삭제·가족 명단·바로 들어가기 */
+    var saDel = e.target.closest('[data-saved-del]');
+    if (saDel) { e.stopPropagation(); deleteSavedAccount(saDel.getAttribute('data-saved-del')); return; }
+    var famOpen = e.target.closest('[data-family-open]');
+    if (famOpen) {
+      var fl = famOpen.parentNode.querySelector('.saved-family-list');
+      if (fl) fl.hidden = !fl.hidden;
+      return;
+    }
+    var saCard = e.target.closest('[data-saved-card]');
+    if (saCard) { resumeSavedAccount(saCard.getAttribute('data-saved-card')); return; }
+    if (e.target.closest('#gateOtherPhone') || e.target.closest('#gateOtherPhoneInline')) {
+      var sb = $('#savedAccounts'), pb = $('#gatePhoneBlock');
+      if (sb) sb.hidden = true;
+      if (pb) pb.hidden = false;
+      var gp = $('#gatePhone'); if (gp) { try { gp.focus({ preventScroll: true }); } catch (err) {} }
+      return;
+    }
+
+    var logoutBtn = e.target.closest('[data-logout]');
+    if (logoutBtn) { doLogout(); return; }
 
     var partnerBtn = e.target.closest('[data-partner]');
     if (partnerBtn) {
@@ -20660,6 +21807,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       saveAccount();
       renderPartner();
       toast('방문 요청을 거절했어요. 운영자가 새 선생님을 찾습니다.');
+      return;
+    }
+
+    /* v58 · 출발/도착 알림 — 보호자 화면의 '곧 도착'이 이 상태를 따른다. */
+    var dep = e.target.closest('[data-tp-depart]');
+    if (dep) {
+      var dId = dep.getAttribute('data-tp-depart');
+      var dSch = (partner.schedule || []).filter(function (x) { return x.id === dId; })[0];
+      if (dSch) departVisit(dSch);
+      return;
+    }
+    var arr = e.target.closest('[data-tp-arrive]');
+    if (arr) {
+      var aId = arr.getAttribute('data-tp-arrive');
+      var aSch = (partner.schedule || []).filter(function (x) { return x.id === aId; })[0];
+      if (aSch) arriveVisit(aSch);
       return;
     }
 
@@ -23196,6 +24359,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       inset = Math.max(0, Math.round(Number(px) || 0));
       try { document.documentElement.style.setProperty('--kb-inset', inset + 'px'); } catch (e) {}
       if (document.body && document.body.classList) document.body.classList.toggle('is-keyboard', inset >= KB_MIN);
+      /* v58 · 키보드가 다 올라온 뒤 한 번 더 입력 칸을 시트 안 가운데로 — 첫 스크롤이
+         키보드 높이를 모를 때 일어나 칸이 가려지던 iOS Safari 문제. */
+      if (inset >= KB_MIN) {
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (!a || !a.closest) return;
+          var sc = a.closest('#gateSheet .sheet-scroll, #regionSheet .sheet-scroll');
+          if (!sc) return;
+          var r = a.getBoundingClientRect(), b = sc.getBoundingClientRect();
+          if (r.bottom > b.bottom - 14) {
+            var d = (r.bottom - b.bottom) + Math.min(120, Math.max(24, b.height * 0.28));
+            try { sc.scrollTo({ top: sc.scrollTop + d, behavior: 'smooth' }); } catch (e) { sc.scrollTop += d; }
+          }
+        }, 90);
+      }
       return inset;
     }
     function measure() {
@@ -23434,6 +24612,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       teacherRequests: function () { return partner.requests || []; },
       teacherSchedule: function () { return partner.schedule || []; },
       notifs: function () { return notifStore || []; },
+      /* v58 · 역할·가입·무료 평가·위치·도착 안내 검증용 */
+      role: function () { return role; },
+      signup: function () { return readSignup(); },
+      hasUsedFreeAssessment: function (acc) { return hasUsedFreeAssessment(acc); },
+      resetFresh: function () {
+        account = normalizeAccount(freshAccount());
+        saveAccount();
+        try { renderHomeSummary(); renderAccount(); renderPasses(); } catch (e) {}
+        try { var tp=$('#gateTip'); if (tp) tp.textContent = freeAssessmentOpen() ? '지금 시작하면 첫 1:1 방문 평가는 무료' : '다음 방문은 원하는 날짜와 시간으로 예약할 수 있어요'; } catch (e) {}
+        return true;
+      },
+      gps: function () { return { status: gpsState.status, place: gpsState.place, sort: teacherSort }; },
+      simulateGps: function (lat, lng) {
+        var near = nearestDongOf(Number(lat), Number(lng));
+        gpsState = { status: 'ok', lat: Number(lat), lng: Number(lng), place: near ? near.dong : '', km: near ? near.km : 0 };
+        teacherSort = 'distance'; renderGpsBar(); renderTeachers(); updateHomeGps();
+        return { status: 'ok', place: gpsState.place, sort: teacherSort };
+      },
+      visitTrack: function () { return Object.assign({}, visitTrack); },
       regionMaster: REGION_MASTER,
       teacherRegions: function () { return TtModel.teacherRegionRows(teachers, REGION_MASTER); },
       reservations: function () { return account.bookings || []; },
@@ -24352,7 +25549,44 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   if (initProg) initProg.style.width = '25%';
   var initPProg = $('#partnerProgress');
   if (initPProg) initPProg.style.width = '25%';
-  openGate();
+  /* v58 · 가입한 역할이 있으면 시작 화면을 건너뛰고 그 역할의 첫 화면으로 바로 들어간다. */
+  (function bootRole() {
+    var forceGate = false;
+    try { forceGate = /[?&]gate=1\b/.test(String(location.search || '')); } catch (e) {}
+    var signup = readSignup();
+    if (signup && signup.role && !forceGate) {
+      closeGate();
+      setRole(signup.role, firstScreenOf(signup.role));
+      var label = roleDef(signup.role).label;
+      setTimeout(function () { toast(label + ' 화면으로 이어서 시작합니다.'); }, 120);
+    } else {
+      openGate();
+    }
+  })();
+  /* v58 · 해시로 역할 밖 화면에 들어오려 하면 라우터가 막고 안내한다. */
+  function applyHashRoute() {
+    var h = '';
+    try { h = String(location.hash || '').replace(/^#/, ''); } catch (e) { return false; }
+    if (!h) return false;
+    h = h.replace(/^screen=/, '').replace(/^screen-/, '');
+    if (!screens[h]) return false;
+    if (!guardScreen(h)) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      return false;
+    }
+    showTab(h);
+    return true;
+  }
+  try { window.addEventListener('hashchange', applyHashRoute); } catch (e) {}
+  try { applyHashRoute(); } catch (e) {}
+  /* v58 · 도착 안내는 1분에 한 번만 다시 계산한다(좌표·서버 없이도 시간 추정 유지). */
+  try {
+    var autoRefresh = true;
+    try { autoRefresh = !/jsdom/i.test(String(navigator.userAgent || '')) && !navigator.webdriver; } catch (e) {}
+    if (autoRefresh) setInterval(function () {
+      if (role === 'customer') { try { renderHomeArrival(); } catch (e) {} }
+    }, 60000);
+  } catch (e) {}
   }
 
   /* ================= 부트: DOMContentLoaded 전후 어느 환경에서도 안전 ================= */
@@ -25392,6 +26626,37 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       tb[j].setAttribute('aria-checked', on2 ? 'true' : 'false');
     }
   }
+  /* v58 · 처음 안내는 지금 역할의 말로 — 보호자/선생님/관리자 */
+  function tutRole() {
+    try { if (window.__ttokttokRole && window.__ttokttokRole.role) return window.__ttokttokRole.role; } catch (e) {}
+    if (D.body.classList.contains('mode-therapist')) return 'therapist';
+    if (D.body.classList.contains('mode-admin')) return 'admin';
+    if (D.body.classList.contains('mode-guest')) return 'guest';
+    return 'customer';
+  }
+  var TUT_COPY = {
+    customer: { eyebrow: '처음 오셨네요', title: '이렇게 이용해요', desc: '선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.',
+      flow: [['우리 동네 선생님 찾기', '면허·경력·후기와 거리를 보고 고르세요.'], ['방문 일정 · 예약 신청', '날짜와 시간을 고르면 바로 접수돼요.'], ['방문 일지 · 주간 리포트', '선생님 기록과 이번 주 변화를 한눈에.']] },
+    therapist: { eyebrow: '선생님 화면이에요', title: '이렇게 일해요', desc: '오늘 방문을 확인하고, 일지를 남기고, 정산을 확인해요.',
+      flow: [['오늘 방문 · 출발/도착', '출발을 누르면 보호자에게 이동 중·도착이 보여요.'], ['2분 빠른 일지', '통증·컨디션·수행 동작만 남겨도 보호자에게 공유돼요.'], ['정산 명세서', '회차 완료 D+3 확정 · 월 2회(15일·말일) 지급']] },
+    admin: { eyebrow: '관리자 화면이에요', title: '이렇게 운영해요', desc: '오늘 처리할 일과 예약 큐를 보고, 심사·정산·공지를 처리해요.',
+      flow: [['오늘 처리할 일 · 예약 큐', '미배정·재확정·예외를 먼저 확인해요.'], ['심사 · 정산 · 전체 일정', '승인/보류와 지급 예정을 한 화면에서 봐요.'], ['공지 · 리마인드', '앱 알림함으로만 보내고 문자 발송은 하지 않아요.']] },
+    guest: { eyebrow: '미가입 둘러보기', title: '구경부터 해 보세요', desc: '선생님과 지역은 볼 수 있어요. 예약·일지·내 정보는 가입 후 열려요.',
+      flow: [['선생님 찾기', '면허·경력·후기와 거리를 확인해요.'], ['가입하고 예약', '휴대폰 번호로 역할을 고르면 바로 시작해요.'], ['방문 일지 · 리포트', '가입 후 선생님 기록을 함께 봐요.']] }
+  };
+  function tutEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tutApplyRole() {
+    var c = TUT_COPY[tutRole()] || TUT_COPY.customer;
+    var e = q('tutEyebrow'), t = q('tutTitle'), d = q('tutDesc'), f = q('tutFlow');
+    if (e) e.textContent = c.eyebrow;
+    if (t) t.textContent = c.title;
+    if (d) d.textContent = c.desc;
+    if (f) {
+      f.innerHTML = c.flow.map(function (x, i) {
+        return '<li><span class="tut-n" aria-hidden="true">' + (i + 1) + '</span><div><b>' + tutEsc(x[0]) + '</b><small>' + tutEsc(x[1]) + '</small></div></li>';
+      }).join('');
+    }
+  }
   function tutGo(i) {
     var steps = tutStepsEl();
     var n = steps.length || 3;
@@ -25418,6 +26683,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function tutOpen(markOnClose) {
     var el = q('tutorial');
     if (!el) return false;
+    tutApplyRole();
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     D.body.classList.add('tut-open');
@@ -25510,13 +26776,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
     if (t.closest('[data-login]') && tutShouldShow()) {
-      setTimeout(function () { if (tutShouldShow()) tutOpen(true); }, 700);
+      /* v58 · 관리자 시연 화면은 첫 로그인 안내를 자동으로 띄우지 않는다(설정에서 다시 보기). */
+      setTimeout(function () { if (tutShouldShow() && tutRole() !== 'admin') tutOpen(true); }, 700);
     }
   }, true);
 
   try {
     W.__ttokttokGuide56 = {
-      version: 'v57',
+      version: 'v58',
       rail: function () {
         var r = q('homeProgramRail'), w = q('homeRailDots');
         return {

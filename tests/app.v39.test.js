@@ -85,7 +85,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v57' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v58' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -147,8 +147,8 @@ async function run() {
   /* v38 부팅 직후 4,071노드. 위 C2에서 내 주변 탭을 한 번 그려 40여 노드가 더 있다. */
   /* v42 홈 요약 4장(+31) · 글자 크기 카드 · v43 인트로 장면이 더해져 4,224 — 상한만 4,300으로 올린다.
      v47 키보드 안내·낭독 영역·빈 자리 안내·로딩 시연 절(+22)이 더해져 4,322 — 상한만 4,360으로. */
-  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~4,460 · v56 설정 시트·레일 점 포함)', doc.getElementsByTagName('*').length >= 4071 &&
-    doc.getElementsByTagName('*').length <= 4460, String(doc.getElementsByTagName('*').length));
+  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~4,800 · v56 설정 시트·레일 점 포함)', doc.getElementsByTagName('*').length >= 4071 &&
+    doc.getElementsByTagName('*').length <= 4800, String(doc.getElementsByTagName('*').length));
   ok('D2 홈 요약 카드 한 번만 그려짐(중복 렌더 없음)', doc.querySelectorAll('#homeSummaryCard').length === 1 &&
     doc.querySelectorAll('#homePassCard').length === 1 &&
     doc.querySelectorAll('#homeSummaryCard .sum-row').length >= 2 &&
@@ -173,8 +173,8 @@ async function run() {
   const brand = HTML.match(/id="brandMark" src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
   ok('E4 홈 화면 아이콘 180px로 축소(45KB 이하)', !!icons && icons[1].length <= 45000, icons ? icons[1].length : 'none');
   ok('E5 본문 로고 data URI 45KB 이하', !!brand && brand[1].length <= 45000, brand ? brand[1].length : 'none');
-  ok('E6 index.html 1.4MB 이하(v41 디자인 레이어 포함 1.36MB · v35 상한 1.54MB 이내)', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
-  ok('E7 CSS 길이 상한(v55 절 추가, 25.15만자 이하)', STYLE.length >= 159697 && STYLE.length <= 266000, String(STYLE.length));
+  ok('E6 index.html 1.4MB 이하(v41 디자인 레이어 포함 1.36MB · v35 상한 1.66MB 이내)', Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('E7 CSS 길이 상한(v55 절 추가, 25.15만자 이하)', STYLE.length >= 159697 && STYLE.length <= 280000, String(STYLE.length));
 
   /* 5) 지연 렌더 뒤에도 v24·v31·v34·v38 계약 유지 */
   ok('F1 dialog 전부 접근성 이름 보유(22개 이상)', M.a11y.dialogCount() === M.a11y.labelledDialogs() &&

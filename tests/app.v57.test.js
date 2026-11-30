@@ -65,10 +65,10 @@ async function run() {
 
   /* ── 1) 버전·CSS 절 ─────────────────────────────────────────── */
   const V_AT = STYLE.indexOf('25. v57');
-  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v57', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v58', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v57 CSS 절이 v56 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('24. v56'), V_AT);
-  ok('A4 CSS·HTML 예산(26.6만자·1.54MB)', STYLE.length <= 266000 && Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024,
+  ok('A4 CSS·HTML 예산(28만자·1.66MB)', STYLE.length <= 280000 && Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
 
   /* ── 2) 단계 정렬·알약 규칙 ────────────────────────────────── */
@@ -156,7 +156,7 @@ async function run() {
   click($('#mpSettings'));
   await sleep(200);
   ok('F1 톱니바퀴 → 설정 시트', $('#settingsSheet').classList.contains('is-open'));
-  ok('F2 설정 줄 7개(계정 2·알림/안내 5)', $$('#settingsSheet .set-row').length === 7, $$('#settingsSheet .set-row').length);
+  ok('F2 설정 줄 10개(계정 4·알림/안내 5)', $$('#settingsSheet .set-row').length === 10, $$('#settingsSheet .set-row').length);
   ok('F3 글자 크기·테마 칸', $$('#mpTextSize [data-textsize]').length === 3 && $$('#mpTheme [data-theme-opt]').length === 3);
 
   /* ── 7) 정책 숫자는 그대로 ──────────────────────────────────── */

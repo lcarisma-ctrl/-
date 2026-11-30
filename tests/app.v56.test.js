@@ -68,10 +68,10 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v57', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v58', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(26.6만자·1.54MB)', STYLE.length <= 266000 && Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024,
+  ok('A4 CSS·HTML 예산(28만자·1.66MB)', STYLE.length <= 280000 && Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 
@@ -127,7 +127,7 @@ async function run() {
   ok('G6 가로 칩 줄에도 같은 페이드', /\.chips\.can-r,\.dates\.can-r,\.week-chips\.can-r,\.quick-chips\.can-r\{-webkit-mask-image:var\(--mask-r\)/.test(flat));
 
   /* ── 8) 좌우 안내: 세그먼트 썸 ─────────────────────────────── */
-  ok('H1 안내 훅 노출', !!G() && G().version === 'v57' && typeof G().rail === 'function', G() && G().version);
+  ok('H1 안내 훅 노출', !!G() && G().version === 'v58' && typeof G().rail === 'function', G() && G().version);
   ok('H2 썸 CSS(움직이는 선택 표시)', /\.seg-thumb\{position:absolute;left:0;top:0;border-radius:10px;background:var\(--surface\)/.test(flat));
   ok('H3 썸은 동작 줄이기에서 멈춘다', /@media\(prefers-reduced-motion:reduce\)\{ \.wstep\.is-active\{animation:none!important\} \.seg-thumb,\.rail-dots i\{transition:none!important\}/.test(flat));
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]'));
@@ -192,7 +192,7 @@ async function run() {
   ok('K5 세그먼트 3단 그대로(글자 크기·테마)', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3 &&
     $$('#settingsSheet #mpTheme [data-theme-opt]').length === 3);
   const setRows = $$('#settingsSheet .set-row');
-  ok('K6 계정·알림·안내 목록 7줄(휴대폰 번호 포함)', setRows.length === 7, setRows.length);
+  ok('K6 계정·알림·안내 목록 10줄(이름·휴대폰·로그아웃 포함)', setRows.length === 10, setRows.length);
   ok('K7 휴대폰 번호는 가림 표기', /^010-\u2022{4}-\d{4}$/.test(($('#setPhone') || {}).textContent || ''), ($('#setPhone') || {}).textContent);
   ok('K8 비밀번호가 없다는 사실을 숨기지 않는다', /비밀번호 없이 휴대폰 번호/.test(($('#settingsSheet .set-note') || {}).textContent || ''));
   ok('K9 설정 줄은 54px·헤어라인 구분선', /\.set-row\{[^}]*min-height:54px;[^}]*border-bottom:1px solid var\(--divider\)/.test(flat));

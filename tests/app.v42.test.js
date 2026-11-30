@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v57',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v58',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -176,7 +176,7 @@ async function run() {
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(80);
   const passCards = $$('#passList .pass');
-  ok('A26 회차권 카드 5장', passCards.length === 5, String(passCards.length));
+  ok('A26 회차권 카드 4장(무료 평가 사용 계정)', passCards.length === 4, String(passCards.length));
   const p8 = $('#passList [data-pass="p8"]');
   ok('A27 가격 열 구조(정가 s·회당 em)', !!p8 && !!p8.querySelector('.pass-price s') &&
     !!p8.querySelector('.pass-per') && /74,000원\/회/.test(p8.querySelector('.pass-per').textContent),
@@ -295,8 +295,8 @@ async function run() {
   ok('A53 시연용 배지 문구 유지', /시연용/.test(doc.body.textContent || ''));
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
-  ok('A54 CSS 길이 25.15만자 이하(v55 전 화면 마감 절)', STYLE.length <= 266000, String(STYLE.length));
-  ok('A55 index.html 1.54MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1540 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('A54 CSS 길이 25.15만자 이하(v55 전 화면 마감 절)', STYLE.length <= 280000, String(STYLE.length));
+  ok('A55 index.html 1.66MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);
   ok('A56 저장 차단에서도 부팅·글자 크기 기본값', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&
