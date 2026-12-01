@@ -4183,6 +4183,8 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 .goal-mini span:first-child{flex:1;min-width:0}
 #goalPresets{flex-wrap:wrap;overflow:visible;padding-top:4px}
 @media(max-width:340px){.why-line{font-size:var(--fs-11h)}.goal-edit-row{flex-wrap:wrap}.goal-edit-row .input{flex:1 1 100%}}
+/* 가로모드(높이 480px 이하)에서는 목록이 먼저 보이게 — 근거 카드는 세로 화면에서 */
+@media(max-height:480px){#whyPickCard{display:none}}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->

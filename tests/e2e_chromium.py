@@ -5892,7 +5892,7 @@ def run_v48_flow(p, storage_blocked=False):
 
     def active(page):
         return page.evaluate("""() => { const a = document.activeElement;
-          return {tag: a && a.tagName, teacher: a && a.closest && a.closest('.teacher') && a.closest('.teacher').getAttribute('data-teacher'),
+          return {tag: a && a.tagName, id: a && a.id ? a.id : '', teacher: a && a.closest && a.closest('.teacher') && a.closest('.teacher').getAttribute('data-teacher'),
                   inList: !!(a && a.closest && a.closest('#teacherList')),
                   inPane: !!(a && a.closest && a.closest('#teacherPane')),
                   cls: (a && a.className || '').toString().slice(0, 30)}; }""")
@@ -5913,8 +5913,12 @@ def run_v48_flow(p, storage_blocked=False):
     page.evaluate("() => { const c = [...document.querySelectorAll('#regionFilters .chip')]; c[c.length - 1].focus(); }")
     page.keyboard.press("Tab")
     page.wait_for_timeout(250)
+    # v60 · 목록 바로 위에 '근거 펼치기' 버튼이 생겨 첫 Tab은 그 버튼, 다음 Tab이 목록이다.
+    ok(tag + "v48 1280 필터 다음 Tab은 근거 펼치기", active(page)["id"] == "whyToggle", active(page))
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(250)
     a1 = active(page)
-    ok(tag + "v48 1280 필터에서 Tab 한 번이면 목록 진입(카드 8번 아님)", a1["inList"] and a1["teacher"], a1)
+    ok(tag + "v48 1280 그다음 Tab이면 목록 진입(카드 8번 아님)", a1["inList"] and a1["teacher"], a1)
     ok(tag + "v48 들어오면 목록 안내를 낭독", "선생님 목록 8명" in page.inner_text("#teacherNavLive"), page.inner_text("#teacherNavLive")[:60])
     page.keyboard.press("ArrowDown")
     page.wait_for_timeout(320)
@@ -5946,7 +5950,10 @@ def run_v48_flow(p, storage_blocked=False):
     page.evaluate("() => { const c = [...document.querySelectorAll('#regionFilters .chip')]; c[c.length - 1].focus(); }")
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
-    ok(tag + "v48 375 Tab 한 번에 목록 진입", active(page)["inList"], active(page))
+    ok(tag + "v48 375 필터 다음 Tab은 근거 펼치기", active(page)["id"] == "whyToggle", active(page))
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(200)
+    ok(tag + "v48 375 그다음 Tab이면 목록 진입", active(page)["inList"], active(page))
     last_name = page.evaluate("() => { const c = [...document.querySelectorAll('#teacherList .teacher')]; return c[c.length - 1].getAttribute('data-teacher'); }")
     page.keyboard.press("End")
     page.wait_for_timeout(250)
