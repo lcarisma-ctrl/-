@@ -16323,7 +16323,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function startBooking(opts) {
     opts = opts || {};
-    if (role === 'guest') { toast('예약은 가입 후 이용할 수 있어요. 휴대폰 번호로 시작해 주세요.'); openGateSheet(); return; }
+    if (role === 'guest') {
+      /* v61 · 가입하고 나면 그 예약을 이어서 연다(원테이크). 무엇을 예약하려 했는지 기억해 둔다. */
+      try { SU.resumeBooking = opts || {}; } catch (e) {}
+      toast('예약은 가입 후 이용할 수 있어요. 휴대폰 번호만 넣으면 바로 이어져요.');
+      openGateSheet();
+      return;
+    }
     if ((opts.passId === 'eval' || !opts.passId) && !freeAssessmentOpen()) opts.passId = 'p1';
     opts = opts || {};
     /* v32 · 입력값 보존: 미리 채울 조건이 없고 작성 중인 예약이 있으면 초기화하지 않는다. */
@@ -21709,6 +21715,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     closeGate();
     setRole(rk, firstScreenOf(rk));
     toast(existing ? (name ? name + ' 님, 다시 오셨네요.' : '로그인했어요.') : (name ? name + ' 님, 가입을 마쳤어요.' : '가입을 마쳤어요.'));
+    /* 가입하러 오기 전에 누르던 예약이 있으면 이어서 연다. */
+    if (SU.resumeBooking && rk === 'customer') {
+      var resume = SU.resumeBooking;
+      SU.resumeBooking = null;
+      setTimeout(function () { try { startBooking(resume); } catch (e) {} }, 260);
+    }
     try { window.__ttokttokAuth61 = { loggedIn: true, phone: phone, name: name, role: rk, uid: (SU.session && SU.session.user && SU.session.user.id) || '' }; } catch (e) {}
   }
   /* 새로고침·재방문 — 저장한 세션을 확인하고, 만료됐으면 조용히 갱신한다. */
