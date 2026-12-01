@@ -52,7 +52,7 @@ jobs:
       - name: 빌드
         run: python3 tests/qa_gate.py --only build
 
-      # 2) jsdom 단위 검증 — app.test.js(part 1·2) + v32~v47
+      # 2) jsdom 단위 검증 — app.test.js(part 1·2) + v32~v60
       - name: jsdom
         run: python3 tests/qa_gate.py --only jsdom
 

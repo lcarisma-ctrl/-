@@ -11,8 +11,8 @@ v47에서 이 파일을 `.github/workflows/qa.yml`로 **저장소에 등록했�
 | 경로 | `.github/workflows/qa.yml` (이 폴더의 `qa.yml`과 **같은 내용**, sha `202bdac8`) |
 | 상태 | `active` · 워크플로 id `433349940` |
 | 도는 때 | `main` 푸시 · PR · 수동 실행(`workflow_dispatch`) |
-| 최근 실행 | [#46416360121](https://github.com/lcarisma-ctrl/-/actions/runs/46416360121) — v58 `c149026`(2026-11-30 21:1x KST) · success · **v59 푸시 뒤 다시 확인** |
-| 단계 | 체크아웃 → Node 20 → Python 3.12 → jsdom 의존성 → Chromium → **빌드** → **jsdom** → **대비** → 결과 요약 |
+| 최근 실행 | [#46574987145](https://github.com/lcarisma-ctrl/-/actions/runs/46574987145) — v60 `e39c602`(2026-12-01 13:2x KST) · **success** (build·jsdom v32~v60·대비 8조합) |
+| 단계 | 체크아웃 → Node 20 → Python 3.12 → jsdom 의존성 → Chromium → **빌드** → **jsdom(v32~v60)** → **대비(8조합)** → 결과 요약 |
 | 실패할 때 | 빨간 X로 멈춥니다. 대비가 0건이 아니면 다음 빌드에서 바로 드러납니다 |
 
 실행 기록: `gh run list -R lcarisma-ctrl/-` 또는 저장소 → Actions 탭.
@@ -21,7 +21,7 @@ v47에서 이 파일을 `.github/workflows/qa.yml`로 **저장소에 등록했�
 
 ```bash
 python3 tests/qa_gate.py --only build      # 템플릿 → index.html + app-version 일치
-python3 tests/qa_gate.py --only jsdom      # app.test.js(part 1·2) + v32~v59
+python3 tests/qa_gate.py --only jsdom      # app.test.js(part 1·2) + v32~v60
 python3 tests/qa_gate.py --only contrast   # 라이트·다크 × 375·768·1024·1280
 ```
 
