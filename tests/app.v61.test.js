@@ -101,13 +101,14 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v61', /<meta name="app-version" content="v63">/.test(HTML));
+  ok('V61-01 meta v61', /<meta name="app-version" content="v64">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   ok('V61-04 공개 설정은 똑똑쌤 프로젝트뿐', /yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
   ok('V61-05 첫 화면 주 버튼은 예약하기', /id="gateCta"[^>]*>예약하기</.test(HTML));
   ok('V61-06 첫 화면 보조 버튼·선생님 링크 분리', /id="gateCall"/.test(HTML) && /id="gateTeacherLink"/.test(HTML));
-  ok('V61-07 가입 버튼이 첫 화면에 없다', !/id="gateCta"[^>]*>가입/.test(HTML) && /id="gateSignupLink"[^>]*>로그인</.test(HTML));
+  /* v64 · 조용한 링크는 하이버처럼 "이미 계정이 있나요? 로그인" */
+  ok('V61-07 가입 버튼이 첫 화면에 없다', !/id="gateCta"[^>]*>가입/.test(HTML) && /id="gateSignupLink"[^>]*>이미 계정이 있나요\? <b>로그인<\/b>/.test(HTML));
 
   /* ── 2) 가입 3단계 화면 구조 ──────────────────────────────── */
   let A = makeDom();

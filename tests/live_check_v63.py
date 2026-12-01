@@ -48,8 +48,8 @@ JS_FONTFACE = """() => [...document.styleSheets].some(ss => {
 
 JS_GATE_ORDER = """() => {
   const b = document.querySelector('.gate-brand').getBoundingClientRect();
-  const v = document.querySelector('.hero62').getBoundingClientRect();
-  const c = document.querySelector('.hero62-cap').getBoundingClientRect();
+  const v = document.querySelector('.hero64').getBoundingClientRect();
+  const c = document.querySelector('.hero64-cap').getBoundingClientRect();
   return b.bottom <= v.top + 1 && v.bottom <= c.top + 1;
 }"""
 
@@ -110,11 +110,11 @@ def main():
             ok("첫 화면 %d — 가로 넘침 없음" % w, p2.evaluate("() => document.documentElement.scrollWidth") <= w + 1)
             ctx2.close()
 
-        ok("히어로 사진 + 굵은 두 줄", pg.evaluate("() => !!document.querySelector('.hero62-img')") and
-           "우리 집으로 옵니다" in pg.inner_text(".hero62-cap"))
+        ok("히어로 사진 + 굵은 두 줄", pg.evaluate("() => !!document.querySelector('.hero64-img')") and
+           "우리 집으로 옵니다" in pg.inner_text(".hero64-cap"))
         ok("주 CTA 54px", round(pg.eval_on_selector("#gateCta", "el => el.getBoundingClientRect().height")) == 54,
            pg.eval_on_selector("#gateCta", "el => el.getBoundingClientRect().height"))
-        ok("보조 CTA 52px", round(pg.eval_on_selector("#gateCall", "el => el.getBoundingClientRect().height")) == 52,
+        ok("보조 CTA 54px(v64)", round(pg.eval_on_selector("#gateCall", "el => el.getBoundingClientRect().height")) == 54,
            pg.eval_on_selector("#gateCall", "el => el.getBoundingClientRect().height"))
         ok("브랜드 → 사진 → 카피 순서", pg.evaluate(JS_GATE_ORDER))
         snap(pg, "v63_gate_390_light")
@@ -128,9 +128,9 @@ def main():
         ok("로그인 시트 — 제목 '로그인'", p3.inner_text("#gateSheetTitle").strip() == "로그인")
         ok("로그인 시트 — 부제 한 줄", len(p3.inner_text("#gateSheetDesc").strip()) <= 30, p3.inner_text("#gateSheetDesc"))
         ok("1단계 제목·부제는 숨김(겹침 없음)", p3.evaluate(JS_STEP1_HIDDEN))
-        ok("번호 칸 54px · CTA 52px",
+        ok("번호 칸 54px · CTA 54px(v64)",
            round(p3.eval_on_selector("#suPhone", "el => el.getBoundingClientRect().height")) == 54 and
-           round(p3.eval_on_selector("#suSend", "el => el.getBoundingClientRect().height")) == 52,
+           round(p3.eval_on_selector("#suSend", "el => el.getBoundingClientRect().height")) == 54,
            [p3.eval_on_selector("#suPhone", "el => el.getBoundingClientRect().height"),
             p3.eval_on_selector("#suSend", "el => el.getBoundingClientRect().height")])
         snap(p3, "v63_sheet_login_390_light")

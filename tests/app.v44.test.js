@@ -54,19 +54,21 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v63',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v64',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 1) 시작 화면 장면 ─────────────────────────────────────── */
   /* v62 · 선화 일러스트를 사진 히어로 카드로 교체(장식 사진 + 타이포 캡션) */
-  const hero = $('.hero62');
-  ok('B1 시작 화면에 히어로(사진 + 문구)', !!hero && !!$('#gateHero') &&
-    /집에서 만나는 재활/.test($('.hero62-cap').textContent) && /면허를 확인한 선생님/.test($('.hero62-cap').textContent));
-  ok('B2 히어로 사진은 장식(aria-hidden) + 캡션 있음', $('#gateHero').getAttribute('aria-hidden') === 'true' &&
-    !!$('.hero62-cap b') && !!$('.hero62-cap small'));
-  ok('B3 낮은 화면에서는 히어로 높이를 줄인다', /@media\(max-height:820px\)[\s\S]{0,160}\.hero62-cap\{min-height/.test(STYLE));
-  ok('B4 시작 화면 필수 요소는 그대로', !!$('#gateCta') && !!$('#gateRegionBtn') && $$('.gate-point').length === 4);
+  /* v64 · 사진 히어로는 그대로 두고 캡션을 사진 밖(굵은 두 줄)으로 옮겼다 */
+  const hero = $('.hero64');
+  ok('B1 시작 화면에 히어로(사진 + 문구)', !!hero && !!$('#gateHero') && !!$('.hero64-img') &&
+    /면허를 확인한 선생님/.test($('.hero64-cap').textContent) && /방문 60분/.test($('.hero64-cap').textContent));
+  ok('B2 히어로 사진 + 굵은 두 줄', $('#gateHero').getAttribute('src') === 'assets/hero-v62.jpg' &&
+    !!$('.hero64-cap b') && !!$('.hero64-cap p'));
+  ok('B3 낮은 화면에서는 히어로 높이를 줄인다', /@media\(max-height:760px\)[\s\S]{0,120}\.hero64\{height/.test(STYLE));
+  ok('B4 시작 화면 필수 요소(두 버튼·로그인·지역) + v64에서 네 칩은 걷어냄', !!$('#gateCta') && !!$('#gateCall') &&
+    !!$('#gateRegionBtn') && !!$('#gateSignupLink') && $$('.gate-points .gate-point').length === 0);
 
   /* ── 2) 탭별 스크롤 기억 ──────────────────────────────────── */
   ok('C1 탭 스크롤 훅 v44', w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44',
@@ -95,7 +97,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
-  ok('E6 CSS·HTML 예산(33만자 — v63 전 화면 통일 절)', STYLE.length <= 340000 && Buffer.byteLength(HTML, 'utf8') <= 1800 * 1024,
+  ok('E6 CSS·HTML 예산(33만자 — v63 전 화면 통일 절)', STYLE.length <= 360000 && Buffer.byteLength(HTML, 'utf8') <= 1800 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV44 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

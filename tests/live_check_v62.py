@@ -65,7 +65,7 @@ def main():
                 boot(pg)
                 snap(pg, "v62_gate_%d_%s" % (w, theme))
                 ok("첫 화면 %d/%s — 히어로 문구" % (w, theme),
-                   "면허를 확인한 선생님" in pg.inner_text(".hero62-cap"))
+                   "면허를 확인한 선생님" in pg.inner_text(".hero64-cap"))
                 ok("첫 화면 %d/%s — 주/보조 CTA" % (w, theme),
                    pg.inner_text("#gateCta").strip() == "예약하기" and pg.is_visible("#gateCall"))
                 ok("첫 화면 %d/%s — 한 판에 들어옴" % (w, theme),
