@@ -2,19 +2,20 @@
 
 방문재활 플랫폼 '똑똑쌤'의 웹앱입니다. 서버·결제·외부 발송과 연결하지 않고, 데이터는 이 브라우저에만 저장합니다(시연용).
 
-- 라이브: https://lcarisma-ctrl.github.io/-/?v=62 (`gh-pages` 브랜치)
+- 라이브: https://lcarisma-ctrl.github.io/-/?v=63 (`gh-pages` 브랜치)
 - 이 브랜치(`main`): 앱 원본과 검증 스크립트
 - **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「예약하기」 → 번호 → 6자리 → 이름+동의.
   시연(데모) 가입 경로는 `?auth=demo` 로 남아 있다.
-- **v62**: 첫 화면을 사진 히어로 + 2×2 신뢰 칩 + CTA 두 개 + 한 줄 링크로, 로그인/예약 시트 문구를 의도별로,
-  처음 안내를 앱 화면 미리보기 카드 3장으로 바꿨다(`DESIGN-v62.md`).
+- **v63**: 글꼴(Pretendard 자체 호스팅)·글자 눈금·여백·흰 카드·목록·버튼·탭바를 **전 화면 한 벌**로 맞췄다.
+  첫 화면은 브랜드 → 사진 → 굵은 두 줄 → 큰 버튼 두 개, 로그인 시트는 제목 하나, 내 정보는 2열 요약 + 한 줄 목록.
+  짙은 남색 요약 카드(일지·선생님 홈·관리자)를 흰 카드로 바꿨다(`DESIGN-v63.md`).
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
 | `src/app.template.html` | 앱 전체(HTML·CSS·JS 한 파일). 로고 자리만 비어 있다 |
-| `assets/` | 로고 PNG(180·512) · 히어로 사진 `hero-v62.jpg` |
+| `assets/` | 로고 PNG(180·512) · 히어로 사진 `hero-v62.jpg` · Pretendard 서브셋 폰트 2종 |
 | `build.py` | 템플릿의 로고 자리에 base64를 넣어 `index.html` 생성 |
 | `index.html` | 빌드 결과 — `gh-pages`에 올라가는 파일과 같다 |
 | `tests/` | jsdom 단위 검증·대비(WCAG AA)·E2E·전수 QA |
@@ -29,7 +30,8 @@ npm ci --prefix tests                      # jsdom
 pip install playwright && playwright install chromium   # 대비 검증용
 
 python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
-python3 tests/live_check_v62.py             # v62 화면 스크린샷 + 한 판 수납·시트 분기·튜토리얼 확인
+python3 tests/live_check_v63.py             # v63 전 화면 통일 + 32 검증 + preview/v63_* 스크린샷
+python3 tests/live_check_v62.py             # v62 계약(한 판 수납·시트 분기·튜토리얼) 회귀 확인
 python3 tests/live_check_v61.py             # 문자 인증 화면 스크린샷 + 로그인 유지 확인(문자 안 보냄)
 python3 tests/qa_gate.py --only build,jsdom,contrast    # CI가 도는 세 단계
 ```

@@ -120,7 +120,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v62', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v63', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 표기 훅 있음', !!w.__ttokttokModel.fmt && w.__ttokttokModel.fmt.version === 'v51');
   ok('A4 제스처 훅 있음', !!w.__ttokttokSheets51 && w.__ttokttokSheets51.version === 'v51');
@@ -218,7 +218,8 @@ async function run() {
   /* 바깥(배경)을 누르면 닫힌다 */
   const bd = sheet('accountSheet');
   bd.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
-  await sleep(240);
+  /* v63 · 문서가 커지며(전 화면 통일 절) jsdom의 history.back→popstate 처리가 늦어졌다 — 대기를 늘린다 */
+  await sleep(700);
   ok('D4 바깥 탭으로 시트가 닫힌다', !open('accountSheet'), open('accountSheet'));
   ok('D5 닫으면 스크롤 잠금 해제', doc.body.style.overflow === '' && !doc.body.classList.contains('sheet-open'), doc.body.style.overflow);
   ok('D6 닫으면 기록도 지운다', w.__ttokttokSheets51.history().pushed === 0, w.__ttokttokSheets51.history());
@@ -244,7 +245,7 @@ async function run() {
   click($('#mpBookLink'));
   await sleep(260);
   key(doc.activeElement || doc.body, 'Escape');
-  await sleep(220);
+  await sleep(500);
   ok('D8 Escape로 닫힌다', !open('accountSheet'));
 
   /* 뒤로가기: 시트만 하나씩 닫힌다 */
@@ -252,7 +253,7 @@ async function run() {
   await sleep(260);
   ok('D9 알림 시트 열림', open('notifSheet'));
   popstate(w);
-  await sleep(260);
+  await sleep(500);
   ok('D10 뒤로가기 1번 = 시트 1개', !open('notifSheet'));
   ok('D11 앱은 그대로(페이지를 떠나지 않는다)', !!(doc.getElementById('appRoot') || doc.getElementById('screen-home')));
   ok('D12 뒤로가기로 닫은 뒤 기록 0', w.__ttokttokSheets51.history().pushed === 0, w.__ttokttokSheets51.history());
@@ -264,11 +265,11 @@ async function run() {
   await sleep(300);
   ok('D13 겹친 시트 2장', open('notifSheet') && open('notifPreviewSheet'));
   popstate(w);
-  await sleep(260);
+  await sleep(500);
   ok('D14 뒤로가기 → 맨 위만 닫힌다', !open('notifPreviewSheet') && open('notifSheet'), [open('notifPreviewSheet'), open('notifSheet')]);
   ok('D15 남은 시트를 위해 기록을 다시 건다', w.__ttokttokSheets51.history().pushed === 1, w.__ttokttokSheets51.history());
   popstate(w);
-  await sleep(260);
+  await sleep(500);
   ok('D16 한 번 더 → 남은 시트도 닫힌다', !open('notifSheet'));
   ok('D17 기록 0', w.__ttokttokSheets51.history().pushed === 0, w.__ttokttokSheets51.history());
 

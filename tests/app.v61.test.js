@@ -101,7 +101,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v61', /<meta name="app-version" content="v62">/.test(HTML));
+  ok('V61-01 meta v61', /<meta name="app-version" content="v63">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   ok('V61-04 공개 설정은 똑똑쌤 프로젝트뿐', /yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
