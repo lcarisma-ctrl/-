@@ -68,10 +68,10 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v59', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v60', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(28.5만자·1.66MB)', STYLE.length <= 292000 && Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024,
+  ok('A4 CSS·HTML 예산(28.5만자·1.72MB)', STYLE.length <= 292000 && Buffer.byteLength(HTML, 'utf8') <= 1720 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 

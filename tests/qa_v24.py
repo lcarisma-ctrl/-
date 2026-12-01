@@ -489,6 +489,24 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     ok(tag + "v59 Escape로 동의서 시트 닫힘",
        page.eval_on_selector("#consentSheet", "el => !el.classList.contains('is-open')"))
 
+    # v60 · ⑥ 전화 예약 시트(이름·번호·선호 시간·메모)
+    nav_tab(page, "booking")
+    page.wait_for_timeout(220)
+    ok(tag + "v60 전화 예약 카드", page.is_visible("#callBookingCard"))
+    page.eval_on_selector("#callBookingOpen", "el => el.click()")
+    page.wait_for_timeout(320)
+    audit(page, "callSheet", tag, buckets)
+    ok(tag + "v60 전화 예약 시트 가로 넘침 없음",
+       not [x for x in buckets['overflow'] if x.startswith('callSheet ::')],
+       [x for x in buckets['overflow'] if x.startswith('callSheet ::')][:3])
+    ok(tag + "v60 전화 예약 — 시간대 4개·이름 칸 초점",
+       page.eval_on_selector_all("#callTimes [data-call-time]", "els => els.length") == 4 and
+       page.evaluate("() => document.activeElement && document.activeElement.id === 'callName'"))
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+    ok(tag + "v60 Escape로 전화 예약 시트 닫힘",
+       page.eval_on_selector("#callSheet", "el => !el.classList.contains('is-open')"))
+
     # 고객 시트: 내 정보·알림·쿠폰·FAQ·안전·가이드·모드전환·결제수단
     nav_tab(page, "mypage")
     page.eval_on_selector("#mpBookLink", "el => el.click()")
@@ -604,6 +622,24 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.keyboard.press("Escape")
     page.wait_for_timeout(180)
     ok(tag + "Escape로 안전 안내 시트 닫힘", page.eval_on_selector("#safetySheet", "el => !el.classList.contains('is-open')"))
+    # v60 · ④ 재활 목표 카드·목표 관리 시트
+    ok(tag + "v60 목표 카드 3개·선 그래프", page.eval_on_selector_all("#goalCardBody .goal-row", "els => els.length") == 3 and
+       page.eval_on_selector_all("#goalCardBody svg.goal-spark", "els => els.length") == 3)
+    ok(tag + "v60 목표 고지(치료 효과 아님)", "치료 효과를 보장하거나 진단·처방을 뜻하지 않아요" in page.inner_text("#goalCardBody"))
+    if page.is_visible("#goalOpen"):
+        page.eval_on_selector("#goalOpen", "el => el.click()")
+        page.wait_for_timeout(320)
+        audit(page, "goalSheet", tag, buckets)
+        ok(tag + "v60 목표 시트 가로 넘침 없음",
+           not [x for x in buckets['overflow'] if x.startswith('goalSheet ::')],
+           [x for x in buckets['overflow'] if x.startswith('goalSheet ::')][:3])
+        ok(tag + "v60 목표 시트 3칸·자주 쓰는 목표 6개",
+           page.eval_on_selector_all("#goalSlots .goal-edit", "els => els.length") == 3 and
+           page.eval_on_selector_all("#goalPresets [data-goal-preset]", "els => els.length") == 6)
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(220)
+        ok(tag + "v60 Escape로 목표 시트 닫힘",
+           page.eval_on_selector("#goalSheet", "el => !el.classList.contains('is-open')"))
     if page.is_visible("#weeklyOpen"):
         page.eval_on_selector("#weeklyOpen", "el => el.click()")
         page.wait_for_timeout(280)
@@ -664,6 +700,12 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.wait_for_timeout(200)
     ok(tag + "Escape로 선생님 알림 시트 닫힘",
        page.eval_on_selector("#tpNotiSheet", "el => !el.classList.contains('is-open')"))
+    # v60 · ④ 선생님 목표 카드·2분 일지 점수 칩
+    nav_tab(page, "tp-journal")
+    page.wait_for_timeout(220)
+    ok(tag + "v60 선생님 목표 카드·점수 칩", page.is_visible("#tpGoalCard") and
+       page.eval_on_selector_all("#tpGoalBody .goal-row", "els => els.length") == 3 and
+       page.eval_on_selector_all("#qlGoals [data-qgoal]", "els => els.length") == 15)
     # 가능 시간·지역 편집기 렌더
     page.evaluate("() => { const b = document.querySelector('[data-tp-avail-edit]'); if (b) b.click(); }")
     page.wait_for_timeout(250)
@@ -681,6 +723,10 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     ok(tag + "관리자 콘솔 가로 넘침 없음", not [x for x in buckets['overflow'] if x.startswith('admin ::')],
        [x for x in buckets['overflow'] if x.startswith('admin ::')][:3])
     ok(tag + "관리자 백업 카드·큐 렌더", page.is_visible("#adminBackupSec") and page.is_visible("#adminResvSec"))
+    ok(tag + "v60 관리자 콜백 큐 렌더(행·상태 칩)", page.is_visible("#adminCallbackSec") and
+       page.eval_on_selector_all("#adminCallbackQueue [data-cb]", "els => els.length") >= 1 and
+       "대기" in page.inner_text("#adminCallbackCounts"))
+    ok(tag + "v60 콜백 번호는 가려서 표시", "010-****" in page.inner_text("#adminCallbackQueue"))
     ok(tag + "v27 관리자 리마인드 미리보기 보드 렌더",
        page.is_visible("#adminReminderSec") and page.eval_on_selector_all("#adminReminderQueue [data-reminder]", "els => els.length") >= 1)
     # v28 · 운영 지표 대시보드(기간 칩·KPI·지역·SLA)
@@ -1015,7 +1061,7 @@ def run_perf(p):
     ok("초기 로딩 load 2초 이내", m["load"] < 2000, m)
     # v27 알림·리마인드 센터 코드 추가로 상한을 1.2MB → 1.3MB로 조정(2026-11-26).
     # v29 후기 신뢰 배지·재예약 UI 추가로 1.3MB → 1.45MB로 조정(2026-11-26, v29~v30 대비).
-    ok("index.html 1.66MB 이하(v57 상한 조정)", size <= 1660 * 1024, size)
+    ok("index.html 1.72MB 이하(v60 상한 조정 — 목표·근거·콜백 3기능)", size <= 1720 * 1024, size)
     print("    · index.html {:,} bytes · nodes {:,} · DCL {}ms · load {}ms".format(size, m["nodes"], m["dcl"], m["load"]))
     browser.close()
     return size, m

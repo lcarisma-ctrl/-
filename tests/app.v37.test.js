@@ -68,7 +68,7 @@ async function run() {
   ok('CA6 오류 입력란은 aria-invalid로도 같은 표시를 준다', /\[aria-invalid="true"\]\{border-color:var\(--line-tint-rose-2\)/.test(STYLE));
   ok('CA7 게이트(로그인) 번호 오류 문구 규칙', /\.gate-phone \.err\{display:none/.test(STYLE) && /\.gate-phone\.is-error \.err\{display:block\}/.test(STYLE));
   ok('CA8 v35 규칙 유지 — 글자 크기 리터럴 0(320 시작 화면 1줄 예외)', (STYLE.match(/font-size:\s*[\d.]+px/g) || []).length <= 1);
-  ok('CA9 index.html 1.66MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1660 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('CA9 index.html 1.72MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1720 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
 
   /* ── 2) 마크업 계약(정적) ───────────────────────────────────── */
   ok('CA10 휴대폰·생년월일류 숫자 입력란은 inputmode가 있다', (function () {
@@ -79,9 +79,11 @@ async function run() {
     const nums = HTML.match(/<input[^>]*type="number"[^>]*>/g) || [];
     return nums.length >= 4 && nums.every((t) => /inputmode="/.test(t) && /autocomplete="/.test(t));
   })());
-  ok('CA12 자동 포커스는 입력하러 여는 시트 2곳(게이트 번호·쿠폰 코드)뿐', (function () {
+  /* v60 · 입력하러 여는 시트가 둘 늘었다(재활 목표 3개 중 첫 칸·전화 예약 이름). 탐색용 시트는 그대로 0. */
+  ok('CA12 자동 포커스는 입력하러 여는 시트 4곳(게이트 번호·쿠폰 코드·전화 예약·목표 첫 칸)뿐', (function () {
     const all = HTML.match(/<input[^>]*data-autofocus[^>]*>/g) || [];
-    return all.length === 2 && all.some((t) => /id="gatePhone"/.test(t)) && all.some((t) => /id="couponCode"/.test(t));
+    return all.length === 3 && all.some((t) => /id="gatePhone"/.test(t)) && all.some((t) => /id="couponCode"/.test(t)) &&
+      all.some((t) => /id="callName"/.test(t)) && /firstTitle.setAttribute\('data-autofocus'/.test(HTML);
   })(), String((HTML.match(/<[^>]*data-autofocus[^>]*>/g) || []).length));
   ok('CA13 자리수 완료 시 이동(data-next)은 결정적인 칸에만', (function () {
     const map = {};
@@ -102,10 +104,11 @@ async function run() {
   const A = makeDom();
   await sleep(520);
   const dA = A.doc, WA = A.window, M = WA.__ttokttokModel, I = WA.__ttokttokInput;
-  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v59' &&
+  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v60' &&
     !!I && I.version === 'v37' && M.qaVersion === 'v34' && M.a11y.version === 'v34' && M.inputVersion === 'v37');
   ok('CA17 부트 JS 오류 0', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
-  ok('CA18 규칙 입력란 11개가 바인딩됨', M.inputState().bound === 11 && M.inputState().fields === 11, JSON.stringify(M.inputState()));
+  /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개. */
+  ok('CA18 규칙 입력란 12개가 바인딩됨', M.inputState().bound === 12 && M.inputState().fields === 12, JSON.stringify(M.inputState()));
 
   ok('CA19 휴대폰 포맷 — 010 3-4-4', M.formatInput('phone', '01012345678') === '010-1234-5678', M.formatInput('phone', '01012345678'));
   ok('CA20 휴대폰 포맷 — 011 3-3-4', M.formatInput('phone', '0111234567') === '011-123-4567', M.formatInput('phone', '0111234567'));

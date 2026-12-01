@@ -27,7 +27,7 @@ python3 tests/qa_gate.py --only build,jsdom,contrast    # CI가 도는 세 단�
 ```
 
 - `tests/qa_gate.py --only contrast`는 라이트·다크 × 375·768·1024·1280에서 WCAG AA 위반이 있으면 0이 아닌 코드로 끝납니다.
-- `tests/e2e_chromium.py`(흐름 2,200여 검증)와 `tests/qa_v24.py`(전수 QA)는 로컬 전용입니다.
+- `tests/e2e_chromium.py`(흐름 3,000여 검증)와 `tests/qa_v24.py`(전수 QA)는 로컬 전용입니다.
 
 ## 배포
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v59">
+<meta name="app-version" content="v60">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4121,6 +4121,68 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 #screen-journal .jl-tl-head{padding-bottom:7px;border-bottom:1px solid var(--divider)}
 #screen-journal .chart-card .metric-tabs{margin-bottom:4px}
 #screen-tp-journal #tpQuickCard .card-head{padding-bottom:7px;border-bottom:1px solid var(--divider)}
+
+/* 28. v60 — ④ 재활 목표 · ⑤ 추천 근거 · ⑥ 전화 예약 콜백 (토큰·기존 클래스만 추가) */
+#goalCard .card-head,#tpGoalCard .card-head{padding-bottom:8px;border-bottom:1px solid var(--divider)}
+.goal-row{padding:11px 0;border-top:1px solid var(--divider)}
+.goal-row:first-child{padding-top:4px;border-top:0}
+.goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.goal-top b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-15h);font-weight:800;letter-spacing:-.02em}
+.goal-score{flex:0 0 auto;font-size:var(--fs-12);font-weight:800;color:var(--ink-teal);background:var(--tint-teal);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.goal-spark{display:block;width:100%;height:42px;margin-top:6px}
+.goal-delta{font-size:var(--fs-12);color:var(--text-muted);margin:4px 0 0;line-height:1.5}
+.goal-note{font-size:var(--fs-11h);color:var(--text-caption);margin:8px 0 0;line-height:1.55}
+.goal-edit{border-top:1px solid var(--divider);padding-top:12px;margin-top:12px}
+.goal-edit:first-child{border-top:0;padding-top:0;margin-top:0}
+.goal-edit .input{margin-top:6px;width:100%}
+.goal-edit-row{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+.goal-edit-row .input{margin-top:0;flex:1;min-width:0}
+.goal-edit-meta{font-size:var(--fs-11h);color:var(--text-caption);margin:6px 0 0;line-height:1.5}
+.goal-edit-acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ql-goal{margin-top:9px}
+.ql-goal:first-of-type{margin-top:4px}
+.ql-goal-title{font-size:var(--fs-13);font-weight:800;color:var(--ink);margin:0 0 5px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.ql-goals .pick{min-width:44px;justify-content:center}
+.why-card{padding:12px 14px}
+.why-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:6px}
+.why-head .why-ico{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--tint-teal);color:var(--ink-teal);display:flex;align-items:center;justify-content:center}
+.why-head b{flex:1 1 auto;font-size:var(--fs-15h);font-weight:800;letter-spacing:-.02em;min-width:0;word-break:keep-all}
+.why-head .btn{margin-left:auto;flex:0 0 auto;width:auto;padding:0 12px}
+.why-sub{font-size:var(--fs-12);color:var(--text-muted);margin:7px 0 0;line-height:1.55}
+.why-row{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--divider)}
+.why-row:first-child{border-top:0}
+.why-rank{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--tint-teal);color:var(--ink-teal);font-size:var(--fs-11h);font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.why-main{flex:1;min-width:0}
+.why-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:var(--fs-14h);font-weight:800;letter-spacing:-.02em}
+.why-name .why-badge{font-size:var(--fs-10h);font-weight:800;color:var(--ink-teal);background:var(--tint-teal);border-radius:6px;padding:2px 6px}
+.why-line{font-size:var(--fs-12);color:var(--text-muted);margin:5px 0 0;line-height:1.5}
+.why-review{font-size:var(--fs-12);color:var(--text-muted);margin:7px 0 0;line-height:1.5}
+.why-review b{color:var(--ink);font-weight:800}
+.why-open{margin-top:7px;width:auto;align-self:flex-start;padding:0 14px}
+.why-foot{font-size:var(--fs-11h);color:var(--text-caption);margin:9px 0 0;line-height:1.55}
+.callbook{padding:13px 14px}
+.callbook-top{display:flex;align-items:flex-start;gap:10px}
+.callbook-ico{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--tint-teal);color:var(--ink-teal);display:flex;align-items:center;justify-content:center}
+.callbook-ico .ic{width:19px;height:19px}
+.callbook-top b{font-size:var(--fs-15h);font-weight:800;letter-spacing:-.02em}
+.callbook-top p{font-size:var(--fs-12);color:var(--text-muted);margin:3px 0 0;line-height:1.55}
+.callbook .btn{margin-top:11px;width:100%}
+.callbook-state{font-size:var(--fs-11h);color:var(--text-caption);margin:8px 0 0;line-height:1.55}
+.cb-card .admin-fact b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cb-phone{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.cb-phone .btn{width:auto;flex:0 0 auto;padding:0 11px}
+#adminCallbackSec .sec-head{flex-wrap:wrap}
+.cb-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cb-acts .btn{flex:1 1 130px;min-height:44px}
+.cb-when{font-size:var(--fs-11h);color:var(--text-caption);margin:8px 0 0;line-height:1.5}
+.cb-counts{display:flex;flex-wrap:wrap;gap:5px}
+.cb-memo{margin:8px 0 0}
+.ql-legend{margin:6px 0 0}
+.goal-start{flex:0 0 132px}
+.goal-mini{display:flex;gap:8px;margin-top:9px;font-size:var(--fs-11h);font-weight:700;color:var(--text-caption)}
+.goal-mini span:first-child{flex:1;min-width:0}
+#goalPresets{flex-wrap:wrap;overflow:visible;padding-top:4px}
+@media(max-width:340px){.why-line{font-size:var(--fs-11h)}.goal-edit-row{flex-wrap:wrap}.goal-edit-row .input{flex:1 1 100%}}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -4506,6 +4568,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       </div><!-- /tt46-col (레일) -->
       <div class="tt46-col" id="teacherMainCol">
+      <!-- v60 · ⑤ '왜 이 선생님인지' 근거 — 지역·전문분야·경력·후기·재방문을 후보 3명과 나란히 -->
+      <div class="card why-card" id="whyPickCard" hidden></div>
       <div class="query-bar" id="teacherQueryBar"></div>
       <!-- v47 · 1280px 3칸에서만 보이는 키보드 안내(좁은 화면은 손가락이 기본이라 CSS로 숨긴다) -->
       <p class="kbd-hint" id="teacherKbdHint">
@@ -4552,6 +4616,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <b>첫 방문 평가 무료</b>
           <span>이동비 0원 · 평가 후 결정</span>
         </div>
+      </div>
+
+      <!-- v60 · ⑥ 전화 예약 요청 — 어르신·보호자는 이름·번호만 남기면 운영자가 전화로 돕는다 -->
+      <div class="card callbook" id="callBookingCard">
+        <div class="callbook-top">
+          <span class="callbook-ico" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <div>
+            <b>전화로 예약을 도와드려요</b>
+            <p>화면이 어려우시면 이름과 번호만 남겨 주세요. 운영자가 직접 전화드려요.</p>
+          </div>
+        </div>
+        <button class="btn btn-outline" type="button" id="callBookingOpen">전화 예약 요청</button>
+        <p class="callbook-state" id="callBookingState" role="status" aria-live="polite"></p>
       </div>
 
       <!-- v52 · 단계가 바뀌면 화면 낭독기에 "2단계 · 언제 갈까요?"를 알린다 -->
@@ -4827,6 +4904,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <button class="btn btn-navy" type="button" id="weeklyOpen" style="flex:1">이번 주 리포트 열기</button>
             <button class="btn btn-ghost" type="button" id="weeklyCopy">공유용 텍스트 복사</button>
           </div>
+        </div>
+
+        <!-- v60 · ④ 재활 목표 3개 — 최근 방문의 목표별 기록을 선으로 보여 준다(기록 요약) -->
+        <div class="card mt-12" id="goalCard" hidden>
+          <div class="card-head mb-6">
+            <h2>재활 목표</h2>
+            <span class="fs-micro c-cap" id="goalCardChip"></span>
+          </div>
+          <div id="goalCardBody"></div>
+          <button class="btn btn-outline btn-sm mt-10" type="button" id="goalOpen">목표 관리</button>
         </div>
 
         <!-- v20 · 4주 재평가 시점 배지 -->
@@ -5139,6 +5226,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <!-- v46 · 넓은 화면: 왼쪽 = 2분 빠른 일지, 오른쪽 = 평가·메모 일지 -->
         <div class="tt46-cols">
         <div class="tt46-col">
+        <!-- v60 · ④ 담당 회원의 재활 목표 요약 — 방문 전에 오늘 볼 목표를 확인한다 -->
+        <div class="card mt-14" id="tpGoalCard" hidden>
+          <div class="card-head mb-6">
+            <h2>재활 목표</h2>
+            <span class="fs-micro c-cap" id="tpGoalChip"></span>
+          </div>
+          <div id="tpGoalBody"></div>
+        </div>
+
         <!-- v20 · 2분 빠른 일지 (통증·컨디션 1~5 · 수행 동작 체크 · 한 줄) -->
         <div class="card mt-14" id="tpQuickCard">
           <div class="card-head mb-4">
@@ -5175,6 +5271,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <label for="qlFocus">다음 권장 포커스</label>
               <select id="qlFocus"></select>
             </div>
+            <!-- v60 · ④ 목표별 오늘 수행 정도(0~4, 선택) — 일지와 함께 보호자 그래프에 쌓인다 -->
+            <div class="full ql-goals" id="qlGoals" hidden></div>
             <!-- v59 · 말로 쓰기(30초) — 초안 텍스트만 만든다. 음성 원본·오디오 파일은 저장하지 않는다. -->
             <div class="full voice-block" id="qlVoiceBlock">
               <p class="sheet-label">말로 쓰기 <span class="fw-600 c-cap">(선택 · 최대 30초)</span></p>
@@ -5642,6 +5740,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </section>
 
       <!-- v58 · 정산 관리 — 선생님별 지급 예정·완료를 원장에서 집계 -->
+      <!-- v60 · ⑥ 전화 예약 콜백 큐 — 대기 → 연락 완료 → 예약 전환 -->
+      <section class="sec mt-20" id="adminCallbackSec" aria-label="전화 예약 콜백">
+        <div class="sec-head">
+          <h2 class="sec-title">전화 예약 콜백</h2>
+          <p class="sec-sub" id="adminCallbackSub">이름·번호만 남긴 요청을 접수 순서대로 연락해요. 실제 전화·문자는 이 화면에서 보내지 않아요.</p>
+        </div>
+        <div id="adminCallbackCounts" class="cb-counts"></div>
+        <div class="admin-queue mt-10" id="adminCallbackQueue" aria-label="전화 예약 요청 목록"></div>
+        <p class="fine" id="adminCallbackNote">연락이 끝난 요청은 30일 뒤 이 기기에서 지워져요. 번호는 「번호 보기」를 눌러야 전체가 보여요.</p>
+      </section>
+
       <section class="sec mt-20" id="adminSettleSec" aria-label="정산 관리">
         <div class="sec-head mb-10">
           <div>
@@ -6210,6 +6319,63 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-ghost" type="button" data-vd-close>닫기</button>
       </div>
       <p class="sheet-note" id="visitDocNote" role="status" aria-live="polite" data-print-hide>PDF로 저장하려면 인쇄 창에서 대상을 'PDF로 저장'으로 골라 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v60 · ④ 재활 목표 관리 시트(보호자) -->
+<div class="sheet-backdrop is-front" id="goalSheet" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-goal-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="goalTitle">재활 목표 3개</h2>
+      <p class="sheet-desc">생활 목표를 3개까지 정해요. 방문마다 선생님이 0~4점으로 기록하고, 보호자 화면에 선으로 쌓여요.</p>
+      <p class="sheet-label mt-16">자주 쓰는 목표</p>
+      <div class="chips" id="goalPresets"></div>
+      <div id="goalSlots" class="mt-8"></div>
+      <p class="fine" id="goalSheetHint" role="status" aria-live="polite"></p>
+      <div class="rc-actions">
+        <button class="btn btn-teal" type="button" id="goalSave">목표 저장</button>
+        <button class="btn btn-ghost" type="button" data-goal-close>닫기</button>
+      </div>
+      <p class="sheet-note" id="goalSheetNote">목표 점수와 달성률은 기록 요약이며, 치료 효과를 보장하거나 진단·처방을 뜻하지 않아요. 목표를 비워도 지난 기록은 남아요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v60 · ⑥ 전화 예약 요청 시트(보호자) -->
+<div class="sheet-backdrop is-front" id="callSheet" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-call-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="callTitle">전화로 예약 도와드리기</h2>
+      <p class="sheet-desc">이름과 번호, 편한 시간대만 남겨 주세요. 운영자가 직접 전화드려 예약을 도와드려요.</p>
+      <div class="jr-form mt-14">
+        <div class="full">
+          <label for="callName">이름 <span class="req-mark">*</span></label>
+          <input class="input" id="callName" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자" data-autofocus enterkeyhint="next">
+        </div>
+        <div class="full">
+          <label for="callPhone">연락처 <span class="req-mark">*</span></label>
+          <input class="input" id="callPhone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" data-tt-rule="phone" enterkeyhint="next">
+        </div>
+        <div class="full">
+          <p class="sheet-label">편한 시간대</p>
+          <div class="sym-chips" id="callTimes"></div>
+        </div>
+        <div class="full">
+          <label for="callMemo">간단한 메모 <span class="fw-600 c-cap">(선택)</span></label>
+          <input class="input" id="callMemo" type="text" maxlength="60" placeholder="예: 거동이 불편해 미리 알려 주세요" enterkeyhint="done">
+        </div>
+      </div>
+      <p class="fine" id="callSheetError" role="alert" aria-live="assertive"></p>
+      <div class="rc-actions">
+        <button class="btn btn-teal" type="button" id="callSubmit">전화 예약 요청 남기기</button>
+        <button class="btn btn-ghost" type="button" data-call-close>닫기</button>
+      </div>
+      <p class="sheet-note">이름·연락처·선호 시간·짧은 메모만 이 기기에 저장해요. 연락이 끝난 요청은 30일 뒤 지워지고, 이 화면은 실제 전화·문자를 보내지 않아요.</p>
     </div>
   </div>
 </div>
@@ -9271,6 +9437,264 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return parts.join(' · ');
     }
 
+
+    /* ===================================================================
+       v60 · ④ 재활 목표(최대 3개) — 방문마다 0~4점 기록
+       ─ 목표는 '생활 동작'이고 점수는 그날 관찰한 수행 정도다.
+         달성률(%)은 **기록 요약**이며 치료 효과·진단·처방을 뜻하지 않는다.
+       ─ 순수 함수다(DOM·저장소를 건드리지 않는다).
+       =================================================================== */
+    var GOAL_VERSION = 'v60';
+    var GOAL_MAX = 3;
+    var GOAL_TITLE_MAX = 20;
+    var GOAL_NOTE_MAX = 30;
+    var GOAL_SCALE = [
+      { score: 0, label: '아직 어려워요', short: '아직' },
+      { score: 1, label: '도움을 많이 받아요', short: '도움 많이' },
+      { score: 2, label: '도움을 조금 받아요', short: '도움 조금' },
+      { score: 3, label: '거의 혼자 해요', short: '거의 혼자' },
+      { score: 4, label: '혼자 해냈어요', short: '혼자' }
+    ];
+    var GOAL_PRESETS = ['혼자 화장실 가기', '지팡이 없이 거실 걷기', '혼자 옷 입기', '계단 오르내리기', '식사 도구 사용하기', '욕실까지 안전하게 걷기'];
+    var GOAL_NOTE = '목표 점수는 방문 기록을 정리한 요약이에요. 치료 효과를 보장하거나 진단·처방을 뜻하지 않아요.';
+
+    function goalScoreClamp(v) {
+      var n = Math.round(num(v, 0));
+      return n < 0 ? 0 : (n > 4 ? 4 : n);
+    }
+    function goalScaleOf(score) {
+      var s = goalScoreClamp(score);
+      return GOAL_SCALE.filter(function (x) { return x.score === s; })[0] || GOAL_SCALE[0];
+    }
+    function goalScoreLabel(score) { return goalScaleOf(score).label; }
+    function goalTitleClean(v) {
+      return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, GOAL_TITLE_MAX);
+    }
+    function goalNoteClean(v) {
+      return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, GOAL_NOTE_MAX);
+    }
+    function normalizeGoalEntry(e) {
+      var s = (e && typeof e === 'object') ? e : {};
+      var iso = String(s.dateIso || '').slice(0, 10);
+      return {
+        dateIso: /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : '',
+        score: goalScoreClamp(s.score),
+        journalId: String(s.journalId || '')
+      };
+    }
+    function normalizeGoal(g) {
+      var s = (g && typeof g === 'object') ? g : {};
+      var entries = (Array.isArray(s.entries) ? s.entries : []).map(normalizeGoalEntry)
+        .filter(function (e) { return !!e.dateIso; });
+      entries.sort(function (a, b) { return a.dateIso < b.dateIso ? -1 : (a.dateIso > b.dateIso ? 1 : 0); });
+      return {
+        id: String(s.id || newId('goal')),
+        patient: String(s.patient || ''),
+        title: goalTitleClean(s.title),
+        note: goalNoteClean(s.note),
+        start: goalScoreClamp(s.start),
+        active: s.active === false ? false : true,
+        entries: entries,
+        createdAt: isoOr(s.createdAt, nowIso()),
+        updatedAt: isoOr(s.updatedAt, nowIso())
+      };
+    }
+    function goalProgressOf(goal) {
+      var g = normalizeGoal(goal);
+      var scores = g.entries.map(function (e) { return e.score; });
+      var first = scores.length ? scores[0] : g.start;
+      var last = scores.length ? scores[scores.length - 1] : g.start;
+      var delta = last - first;
+      var label = !scores.length ? '기록 전'
+        : (scores.length === 1 ? '기록 1회'
+          : (delta > 0 ? '기록이 올라갔어요' : (delta < 0 ? '기록이 내려갔어요' : '비슷해요')));
+      return {
+        id: g.id, patient: g.patient, title: g.title, note: g.note, start: g.start,
+        entries: g.entries.slice(), scores: scores, count: scores.length,
+        first: first, last: last, delta: delta,
+        pct: Math.round((last / 4) * 100),
+        label: label,
+        noteText: GOAL_NOTE
+      };
+    }
+    /* 목표 목록 → 화면용 보드(활성 목표만, 환자로 거른다) */
+    function buildGoalBoard(goals, opts) {
+      var o = opts || {};
+      var patient = String(o.patient || '');
+      var list = (Array.isArray(goals) ? goals : []).map(normalizeGoal).filter(function (g) {
+        return g.active && g.title && (!patient || g.patient === patient);
+      }).slice(0, GOAL_MAX);
+      var items = list.map(goalProgressOf);
+      var sum = 0;
+      items.forEach(function (it) { sum += it.pct; });
+      return {
+        version: GOAL_VERSION, patient: patient, items: items, count: items.length,
+        avgPct: items.length ? Math.round(sum / items.length) : 0,
+        max: GOAL_MAX, note: GOAL_NOTE
+      };
+    }
+    /* 첫 기록 → 최근 기록 한 줄(달성률은 기록 기준) */
+    function goalSummaryLine(it) {
+      var g = it || {};
+      if (!g.count) return '아직 기록이 없어요. 방문 뒤 선생님이 점수를 남기면 그래프가 그려져요.';
+      if (g.count === 1) return TtFmt.dateShort(g.entries[0].dateIso) + ' ' + g.first + '점 · 다음 방문부터 변화를 볼 수 있어요.';
+      return '첫 기록 ' + g.first + '점 → 최근 ' + g.last + '점 · 기록 기준 ' + g.pct + '% (' + g.count + '회차)';
+    }
+    /* 일지 저장 → 목표별 점수를 entries에 쌓는다(같은 일지로 다시 저장하면 그 일지 기록만 교체).
+       scores: { goalId: 0~4 } — 값이 없는 목표는 건드리지 않고, null/''이면 그 일지 기록을 지운다. */
+    function upsertGoalScores(goals, src) {
+      var s = (src && typeof src === 'object') ? src : {};
+      var journalId = String(s.journalId || '');
+      var iso = String(s.dateIso || '').slice(0, 10);
+      var scores = (s.scores && typeof s.scores === 'object') ? s.scores : {};
+      var changed = false;
+      var out = (Array.isArray(goals) ? goals : []).map(function (g) {
+        var item = normalizeGoal(g);
+        if (!Object.prototype.hasOwnProperty.call(scores, item.id)) return item;
+        var raw = scores[item.id];
+        var has = raw !== null && raw !== undefined && raw !== '';
+        var next = item.entries.filter(function (e) {
+          return !(journalId && e.journalId === journalId);
+        });
+        if (has) {
+          var isoUse = iso || todayIsoKst();
+          next.push({ dateIso: isoUse, score: goalScoreClamp(raw), journalId: journalId });
+        }
+        next.sort(function (a, b) { return a.dateIso < b.dateIso ? -1 : (a.dateIso > b.dateIso ? 1 : 0); });
+        changed = true;
+        item.entries = next;
+        item.updatedAt = (s.nowIso && isIso(s.nowIso)) ? s.nowIso : nowIso();
+        return item;
+      });
+      return { goals: out, changed: changed };
+    }
+    function normalizeGoalScores(src) {
+      var out = {};
+      if (!src || typeof src !== 'object') return out;
+      Object.keys(src).forEach(function (k) {
+        var v = src[k];
+        if (v === null || v === undefined || v === '') return;
+        out[String(k)] = goalScoreClamp(v);
+      });
+      return out;
+    }
+
+    /* ===================================================================
+       v60 · ⑥ 전화 예약 콜백 큐 — 이름·번호·선호 시간·짧은 메모만.
+       ─ 실제 전화·문자 발송은 하지 않는다(큐만 관리).
+       ─ 보관: 대기 중 요청은 남기고, 연락이 끝난 요청은 30일 뒤 지운다.
+       =================================================================== */
+    var CALLBACK_VERSION = 'v60';
+    var CALLBACK_KEEP_DAYS = 30;
+    var CALLBACK_STATUS = [
+      { key: 'waiting', label: '대기', badge: '접수' },
+      { key: 'contacted', label: '연락 완료', badge: '연락 완료' },
+      { key: 'booked', label: '예약 전환', badge: '예약 전환' }
+    ];
+    var CALLBACK_TIMES = ['오전 9시~12시', '오후 12시~3시', '오후 3시~7시', '아무 때나 괜찮아요'];
+    var CALLBACK_NOTE = '이름·연락처·선호 시간·짧은 메모만 받아요. 연락이 끝난 요청은 30일 뒤 이 기기에서 지워지고, 실제 전화·문자는 이 화면에서 보내지 않아요.';
+
+    function callbackStatusOf(key) {
+      var k = String(key || '');
+      return CALLBACK_STATUS.filter(function (s) { return s.key === k; })[0] || CALLBACK_STATUS[0];
+    }
+    function callbackLabel(key) { return callbackStatusOf(key).label; }
+    function callbackBadge(key) { return callbackStatusOf(key).badge; }
+    function callbackNextStates(key) {
+      var k = callbackStatusOf(key).key;
+      if (k === 'waiting') return ['contacted', 'booked'];
+      if (k === 'contacted') return ['booked'];
+      return [];
+    }
+    function maskPhone(phone) {
+      var d = String(phone || '').replace(/[^0-9]/g, '');
+      if (d.length === 11) return d.slice(0, 3) + '-****-' + d.slice(7);
+      if (d.length === 10) return d.slice(0, 3) + '-***-' + d.slice(6);
+      return d ? d.slice(0, 3) + '-****' : '';
+    }
+    function callbackPhoneOk(phone) {
+      var d = String(phone || '').replace(/[^0-9]/g, '');
+      return d.length === 10 || d.length === 11;
+    }
+    function callbackNoOf(dateIso, seq) {
+      var iso = String(dateIso || '').slice(0, 10).replace(/[^0-9]/g, '');
+      if (iso.length !== 8) iso = String(todayIsoKst()).replace(/[^0-9]/g, '');
+      var n = Math.round(num(seq, 1));
+      return 'CB-' + iso.slice(2) + '-' + (n < 10 ? '0' + n : '' + n);
+    }
+    function normalizeCallback(c) {
+      var s = (c && typeof c === 'object') ? c : {};
+      var st = callbackStatusOf(s.status).key;
+      var createdAt = isoOr(s.createdAt, nowIso());
+      return {
+        id: String(s.id || newId('callback')),
+        no: String(s.no || callbackNoOf(String(createdAt).slice(0, 10), 1)),
+        name: String(s.name || '').replace(/\s+/g, ' ').trim().slice(0, 20),
+        phone: String(s.phone || '').replace(/[^0-9]/g, '').slice(0, 11),
+        preferred: CALLBACK_TIMES.indexOf(String(s.preferred || '')) !== -1 ? String(s.preferred) : CALLBACK_TIMES[3],
+        memo: String(s.memo || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+        status: st,
+        handler: String(s.handler || '센터').slice(0, 10),
+        source: String(s.source || 'guardian'),
+        createdAt: createdAt,
+        contactAt: isIso(s.contactAt) ? s.contactAt : '',
+        bookedAt: isIso(s.bookedAt) ? s.bookedAt : '',
+        updatedAt: isoOr(s.updatedAt, createdAt)
+      };
+    }
+    function normalizeCallbackList(list) {
+      return (Array.isArray(list) ? list : []).map(normalizeCallback);
+    }
+    /* 연락이 끝난 요청만 30일 뒤 지운다(대기 중 요청은 남긴다). */
+    function pruneCallbacks(items, opts) {
+      var o = opts || {};
+      var now = String(o.nowIso || nowIso()).slice(0, 10);
+      var days = num(o.days, CALLBACK_KEEP_DAYS);
+      var limit = new Date(now + 'T00:00:00.000Z').getTime() - days * 86400000;
+      var kept = [], removed = [];
+      normalizeCallbackList(items).forEach(function (c) {
+        var created = String(c.createdAt).slice(0, 10);
+        var t = new Date(created + 'T00:00:00.000Z').getTime();
+        if (c.status !== 'waiting' && isFinite(t) && t < limit) removed.push(c);
+        else kept.push(c);
+      });
+      return { items: kept, removed: removed };
+    }
+    function callbackCounts(items) {
+      var out = { waiting: 0, contacted: 0, booked: 0, total: 0 };
+      normalizeCallbackList(items).forEach(function (c) { out[c.status] += 1; out.total += 1; });
+      return out;
+    }
+    function callbackTransition(c, next, opts) {
+      var o = opts || {};
+      var cur = normalizeCallback(c);
+      var from = cur.status;
+      var allowed = callbackNextStates(from);
+      if (allowed.indexOf(String(next)) === -1) {
+        return { ok: false, error: 'invalid', message: '지금 상태에서는 그 단계로 바꿀 수 없어요.' };
+      }
+      var at = isIso(o.nowIso) ? o.nowIso : nowIso();
+      cur.status = String(next);
+      cur.updatedAt = at;
+      if (cur.status === 'contacted') cur.contactAt = at;
+      if (cur.status === 'booked') { cur.contactAt = cur.contactAt || at; cur.bookedAt = at; }
+      if (o.handler) cur.handler = String(o.handler).slice(0, 10);
+      return { ok: true, item: cur, from: from, to: cur.status };
+    }
+    function callbackWhenLine(c) {
+      var cc = normalizeCallback(c);
+      var day = TtFmt.dateShort(String(cc.createdAt).slice(0, 10));
+      var clock = clockOfIso(cc.createdAt);
+      return [day, clock].filter(Boolean).join(' ');
+    }
+    function callbackStatusLine(c) {
+      var cc = normalizeCallback(c);
+      var parts = [callbackLabel(cc.status)];
+      if (cc.bookedAt) parts.push('예약 전환 ' + TtFmt.dateShort(String(cc.bookedAt).slice(0, 10)) + ' ' + clockOfIso(cc.bookedAt));
+      else if (cc.contactAt) parts.push('연락 ' + TtFmt.dateShort(String(cc.contactAt).slice(0, 10)) + ' ' + clockOfIso(cc.contactAt));
+      return parts.filter(Boolean).join(' · ');
+    }
+
     /* --- ② 주 1회 보호자 리포트 --------------------------------------- */
     function journalIsoOf(j) {
       if (!j) return '';
@@ -11894,6 +12318,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       isQuickLogComplete: isQuickLogComplete,
       buildQuickJournal: buildQuickJournal,
       quickJournalLine: quickJournalLine,
+      /* v60 · ④ 재활 목표 3개 · ⑥ 전화 예약 콜백 큐 */
+      goalVersion: GOAL_VERSION,
+      goalMax: GOAL_MAX,
+      goalTitleMax: GOAL_TITLE_MAX,
+      goalScale: GOAL_SCALE.map(function (s) { return { score: s.score, label: s.label, short: s.short }; }),
+      goalPresets: GOAL_PRESETS.slice(),
+      goalNote: GOAL_NOTE,
+      goalScoreLabel: goalScoreLabel,
+      goalTitleClean: goalTitleClean,
+      goalNoteClean: goalNoteClean,
+      normalizeGoal: normalizeGoal,
+      goalProgressOf: goalProgressOf,
+      buildGoalBoard: buildGoalBoard,
+      goalSummaryLine: goalSummaryLine,
+      upsertGoalScores: upsertGoalScores,
+      normalizeGoalScores: normalizeGoalScores,
+      callbackVersion: CALLBACK_VERSION,
+      callbackKeepDays: CALLBACK_KEEP_DAYS,
+      callbackTimes: CALLBACK_TIMES.slice(),
+      callbackNote: CALLBACK_NOTE,
+      callbackStatuses: CALLBACK_STATUS.map(function (s) { return { key: s.key, label: s.label }; }),
+      callbackLabel: callbackLabel,
+      callbackBadge: callbackBadge,
+      callbackNextStates: callbackNextStates,
+      callbackPhoneOk: callbackPhoneOk,
+      maskPhone: maskPhone,
+      callbackNoOf: callbackNoOf,
+      normalizeCallback: normalizeCallback,
+      normalizeCallbackList: normalizeCallbackList,
+      pruneCallbacks: pruneCallbacks,
+      callbackCounts: callbackCounts,
+      callbackTransition: callbackTransition,
+      callbackWhenLine: callbackWhenLine,
+      callbackStatusLine: callbackStatusLine,
       journalIsoOf: journalIsoOf,
       buildWeeklyReport: buildWeeklyReport,
       weeklyReportText: weeklyReportText,
@@ -13941,6 +14399,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderTeachers() {
     var list = $('#teacherList');
     if (!list) return;
+    try { renderWhyPickCard(); } catch (e) {}
     var rows = filteredTeachers();
     if (teacherSkelTimer) { clearTimeout(teacherSkelTimer); teacherSkelTimer = null; }
     if (!TtSkeleton.on() || !rows.length) { paintTeacherRows(list, rows, false); return; }
@@ -14109,6 +14568,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function renderTeacherView() {
     var isNear = teacherView === 'near';
+    try { renderWhyPickCard(); } catch (e) {}
     [['#teacherFilters'], ['#regionFilters'], ['#teacherQueryBar'], ['#teacherList']].forEach(function (sel) {
       var el = $(sel[0]);
       if (el) el.style.display = isNear ? 'none' : '';
@@ -17176,6 +17636,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderTpProfile();
     renderTpAvail();
     renderTpQuickLog();
+    try { renderTpGoalCard(); } catch (e) {}
     renderTpSettleDetail();
     renderTpDocs();
   }
@@ -17414,6 +17875,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ? ('필수: ' + miss.join(' · '))
         : '저장 준비 완료 — 이대로 저장하면 보호자 화면에 올라가요.';
     }
+    try { renderQuickGoals(); } catch (e) {}
   }
   /* 방문 시작·종료를 일지에 연결할 때 쓰는 오늘 방문(회원명 일치) */
   function todayScheduleFor(patient) {
@@ -17430,6 +17892,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var patient = $('#qlPatient') ? $('#qlPatient').value : qlState.patient;
     var sch = todayScheduleFor(patient);
     var win = sch ? TtModel.visitWindowOf(sch) : { startedAt: '', endedAt: '' };
+    var goalScoresSnapshot = TtModel.normalizeGoalScores(qlGoalScores);
     var res = TtModel.buildQuickJournal({
       patient: patient,
       pain: state.pain, condition: state.condition, activities: state.activities,
@@ -17438,7 +17901,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       date: todayLabel(),
       startedAt: win.startedAt || '', endedAt: win.endedAt || '',
       reservationId: sch ? (sch.reservationNo || '') : '',
-      photo: qlPhoto || null
+      photo: qlPhoto || null,
+      goalScores: qlGoalScores
     });
     if (!res.ok) { toast(res.message); return res; }
     partner.journals = partner.journals || [];
@@ -17447,6 +17911,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     completeVisitFor(patient);
     partner.updatedAt = TtModel.nowIso();
     savePartner();
+    try { recordJournalGoalScores(res.journal, goalScoresSnapshot); } catch (goalErr) {}
+    qlGoalScores = {};
     qlState.note = state.note;
     qlState.focus = state.nextFocus;
     saveQuickDraft();
@@ -17525,6 +17991,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           (e.photo ? '<img class="mt-8" src="' + esc(e.photo) + '" data-journal-photo="' + esc(e.id || '') + '" alt="방문 일지 사진" loading="lazy" decoding="async" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:block">' : '') +
         '</div>';
       }).join('') + '</div>';
+    }
+    var goalBoard = null;
+    try { goalBoard = goalBoardOf(DEMO_PATIENT); } catch (e) { goalBoard = null; }
+    if (goalBoard && goalBoard.items.length) {
+      html += '<div class="mt-14"><p class="sheet-label">재활 목표 기록</p>' +
+        goalBoard.items.map(function (gi) {
+          return '<div class="sum-row"><span>' + esc(gi.title) + '</span><b>' +
+            esc(gi.count ? (gi.first + '점 → ' + gi.last + '점 · 기록 기준 ' + gi.pct + '%') : '기록 전') + '</b></div>';
+        }).join('') + '<p class="fine mt-6">목표 점수는 방문 기록 요약이며 치료 효과를 뜻하지 않아요.</p></div>';
     }
     html += '<div class="rc-quote"><p class="rc-quote-top">' + icon('message') + '보호자님께</p><p>' +
       esc(r.rounds ? '이번 주 ' + r.rounds + '회 방문했어요. 집에서는 ‘' + (r.nextFocus || '편한 동작') + '’ 동작을 가볍게 같이 해 주세요.' : '이번 주 방문 일지가 아직 없어요.') +
@@ -17636,6 +18111,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderJournalV20() {
     renderTodayCard();
     renderWeeklyCard();
+    try { renderGoalCard(); } catch (e) {}
     renderReevalNotice();
     renderVisitTimeLine();
     renderJournalLatest();
@@ -19490,6 +19966,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { renderAdminMetrics(); } catch (e) {}
     renderAdminResv();
     renderAdminOpsBoard();
+    try { renderAdminCallbacks(); } catch (e) {}
     renderAdminBackup();
     try { renderAdminHomeStage(); } catch (e) {}
     try { renderAdminReminders(); } catch (e) {}
@@ -20505,6 +20982,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   var DIALOG_ORDER = ['#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+    '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
     '#accountSheet', '#roleSheet', '#settingsSheet', '#guideSheet', '#teacherSheet', '#gateSheet', '#regionSheet'];
@@ -25124,6 +25602,33 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         renderTpAvail();
         return saveTpAvailability();
       },
+      /* v60 · 재활 목표·전화 예약 콜백(검증·운영 도구용) */
+      goalVersion: TtModel.goalVersion,
+      goalMax: TtModel.goalMax,
+      goalTitleMax: TtModel.goalTitleMax,
+      goalScale: TtModel.goalScale,
+      goalPresets: TtModel.goalPresets,
+      goalNote: TtModel.goalNote,
+      goalScoreLabel: function (n) { return TtModel.goalScoreLabel(n); },
+      normalizeGoal: function (g) { return TtModel.normalizeGoal(g); },
+      goalProgressOf: function (g) { return TtModel.goalProgressOf(g); },
+      buildGoalBoard: function (g, o) { return TtModel.buildGoalBoard(g, o); },
+      goalSummaryLine: function (it) { return TtModel.goalSummaryLine(it); },
+      upsertGoalScores: function (g, src) { return TtModel.upsertGoalScores(g, src); },
+      normalizeGoalScores: function (src) { return TtModel.normalizeGoalScores(src); },
+      callbackVersion: TtModel.callbackVersion,
+      callbackKeepDays: TtModel.callbackKeepDays,
+      callbackTimes: TtModel.callbackTimes,
+      callbackNote: TtModel.callbackNote,
+      callbackLabel: function (k) { return TtModel.callbackLabel(k); },
+      callbackNextStates: function (k) { return TtModel.callbackNextStates(k); },
+      callbackPhoneOk: function (p) { return TtModel.callbackPhoneOk(p); },
+      maskPhone: function (p) { return TtModel.maskPhone(p); },
+      callbackNoOf: function (d, n) { return TtModel.callbackNoOf(d, n); },
+      normalizeCallback: function (c) { return TtModel.normalizeCallback(c); },
+      pruneCallbacks: function (l, o) { return TtModel.pruneCallbacks(l, o); },
+      callbackCounts: function (l) { return TtModel.callbackCounts(l); },
+      callbackTransition: function (c, n, o) { return TtModel.callbackTransition(c, n, o); },
       /* v20 · 방문 일지·주간 리포트·4주 재평가·안전 장치(검증·운영 도구용) */
       visitLogVersion: TtModel.visitLogVersion,
       quickScale: TtModel.quickScale,
@@ -26381,6 +26886,632 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }, false);
   try { renderConsentCard(); } catch (e) {}
   try { renderVoice(); } catch (e) {}
+
+  /* ===================================================================
+     v60 · ④ 재활 목표 3개 · ⑤ '왜 이 선생님인지' 근거 · ⑥ 전화 예약 콜백 큐
+     ─ 법적 경계
+       · 목표 점수·달성률은 **기록 요약**이다. 진단·처방·치료 효과 표현 금지.
+       · 추천 근거는 프로필 사실(지역·전문분야·경력·후기·재방문)만 보여 준다.
+       · 콜백은 이름·번호·선호 시간·짧은 메모만 이 기기에 저장하고,
+         실제 전화·문자 발송은 하지 않는다(큐만 관리).
+     ─ 정책 숫자(90,000/70,000원·22.2%·D+3·15일/말일)는 건드리지 않는다.
+     =================================================================== */
+  var GOAL_KEY = 'ttokttok_goals_v1';
+  var CALLBACK_KEY = 'ttokttok_callbacks_v1';
+  var goalStore = null;
+  var cbStore = null;
+  var qlGoalScores = {};
+  var cbRevealed = {};
+  var cbDraftTime = '';
+  var whyExpanded = false;
+
+  function isoDaysAgo(n) {
+    var base = new Date(TtModel.todayIsoKst() + 'T00:00:00.000Z').getTime();
+    return new Date(base - (Number(n) || 0) * 86400000).toISOString().slice(0, 10);
+  }
+  function mergeObj(base, patch) {
+    var out = {};
+    Object.keys(base || {}).forEach(function (k) { out[k] = base[k]; });
+    Object.keys(patch || {}).forEach(function (k) { out[k] = patch[k]; });
+    return out;
+  }
+
+  /* ── ④ 재활 목표 ─────────────────────────────────────────── */
+  function seedGoalStore() {
+    var dates = ['2026-10-21', '2026-10-28', '2026-11-04', '2026-11-11', '2026-11-18', '2026-11-25'];
+    function entries(scores) {
+      return dates.map(function (d, i) { return { dateIso: d, score: scores[i], journalId: '' }; });
+    }
+    return {
+      version: 'v60',
+      items: [
+        { id: 'goal-demo-toilet', patient: DEMO_PATIENT, title: '혼자 화장실 가기', note: '밤에도 부축 없이',
+          start: 1, active: true, entries: entries([1, 1, 2, 2, 3, 3]),
+          createdAt: '2026-10-21T00:30:00.000Z', updatedAt: '2026-11-25T02:00:00.000Z' },
+        { id: 'goal-demo-walk', patient: DEMO_PATIENT, title: '지팡이 없이 거실 걷기', note: '10걸음부터',
+          start: 0, active: true, entries: entries([0, 1, 1, 2, 2, 3]),
+          createdAt: '2026-10-21T00:30:00.000Z', updatedAt: '2026-11-25T02:00:00.000Z' },
+        { id: 'goal-demo-dress', patient: DEMO_PATIENT, title: '혼자 옷 입기', note: '상의 단추까지',
+          start: 2, active: true, entries: entries([2, 2, 3, 3, 3, 4]),
+          createdAt: '2026-10-21T00:30:00.000Z', updatedAt: '2026-11-25T02:00:00.000Z' }
+      ]
+    };
+  }
+  function loadGoalStore() {
+    var raw = null;
+    try { raw = TtStorage.get(GOAL_KEY, null); } catch (e) { raw = null; }
+    if (!raw || !Array.isArray(raw.items) || !raw.items.length) return seedGoalStore();
+    return { version: 'v60', items: raw.items.map(TtModel.normalizeGoal) };
+  }
+  function saveGoalStore() {
+    try { return TtStorage.set(GOAL_KEY, goalStore) !== false; } catch (e) { return false; }
+  }
+  function goalBoardOf(patient) {
+    if (!goalStore) return null;
+    return TtModel.buildGoalBoard(goalStore.items, { patient: patient || DEMO_PATIENT });
+  }
+  function goalSparkSvg(it) {
+    var W = 180, H = 46, P = 7, TOP = 8, BOT = 36;
+    var d = it && it.entries ? it.entries : [];
+    var n = d.length;
+    var parts = [];
+    [0, 2, 4].forEach(function (v) {
+      var y = TOP + (BOT - TOP) * (1 - v / 4);
+      parts.push('<line x1="' + P + '" y1="' + y.toFixed(1) + '" x2="' + (W - P) + '" y2="' + y.toFixed(1) + '" stroke="var(--line-tint)" stroke-width="1"/>');
+    });
+    if (n) {
+      var xy = d.map(function (e, i) {
+        var x = P + (W - P * 2) * (n === 1 ? 0.5 : i / (n - 1));
+        var s = Math.max(0, Math.min(4, Number(e.score) || 0));
+        return [x, TOP + (BOT - TOP) * (1 - s / 4)];
+      });
+      var line = xy.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+      parts.push('<path d="' + line + '" fill="none" stroke="var(--ink-teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>');
+      xy.forEach(function (p, i) {
+        var last = i === xy.length - 1;
+        parts.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (last ? 3.4 : 2.2) + '" fill="var(--surface)" stroke="var(--ink-teal)" stroke-width="' + (last ? 2 : 1.5) + '"/>');
+      });
+    }
+    var label = (it ? it.title : '목표') + ' 기록 ' + (n ? d.map(function (e) { return e.score; }).join(', ') + '점' : '없음');
+    return '<svg class="goal-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(label) + '">' + parts.join('') + '</svg>';
+  }
+  function renderGoalCard() {
+    var card = $('#goalCard');
+    if (!card || !goalStore) return;
+    var board = goalBoardOf(DEMO_PATIENT);
+    if (!board || !board.items.length) { card.hidden = true; return; }
+    card.hidden = false;
+    var maxCount = 0;
+    board.items.forEach(function (it) { if (it.count > maxCount) maxCount = it.count; });
+    var chip = $('#goalCardChip');
+    if (chip) chip.textContent = board.items.length + '개 · 최근 ' + maxCount + '회차';
+    var body = $('#goalCardBody');
+    if (!body) return;
+    body.innerHTML = board.items.map(function (it) {
+      var scoreText = it.count ? (it.last + '점 · ' + TtModel.goalScoreLabel(it.last)) : '기록 전';
+      return '<div class="goal-row" data-goal="' + esc(it.id) + '">' +
+        '<div class="goal-top"><b>' + esc(it.title) + '</b><span class="goal-score">' + esc(scoreText) + '</span></div>' +
+        goalSparkSvg(it) +
+        '<p class="goal-delta">' + esc(TtModel.goalSummaryLine(it)) + '</p>' +
+      '</div>';
+    }).join('') + '<p class="goal-note">' + esc(TtModel.goalNote) + '</p>';
+  }
+  function renderGoalSheet() {
+    var box = $('#goalSlots');
+    if (!box) return;
+    var board = goalBoardOf(DEMO_PATIENT);
+    var items = board ? board.items : [];
+    var html = '';
+    for (var i = 0; i < TtModel.goalMax; i++) {
+      var it = items[i] || null;
+      var recLine = it
+        ? ('기록 ' + it.count + '회' + (it.count ? ' · 첫 ' + it.first + '점 → 최근 ' + it.last + '점' : '') + ' · 비워도 기록은 남아요')
+        : '아직 목표가 없어요';
+      html += '<div class="goal-edit" data-goal-slot="' + i + '">' +
+        '<p class="sheet-label">목표 ' + (i + 1) + '</p>' +
+        '<input class="input" id="goalTitle' + i + '" type="text" maxlength="' + TtModel.goalTitleMax + '" data-goal-title="' + i + '" aria-label="목표 ' + (i + 1) + ' 이름"' +
+          ' placeholder="예: 혼자 화장실 가기" value="' + esc(it ? it.title : '') + '">' +
+        '<div class="goal-mini"><span>메모(선택)</span><span>지금 정도</span></div>' +
+        '<div class="goal-edit-row">' +
+          '<input class="input" id="goalNote' + i + '" type="text" maxlength="30" data-goal-note="' + i + '" aria-label="목표 ' + (i + 1) + ' 메모" placeholder="메모(선택)" value="' + esc(it ? it.note : '') + '">' +
+          '<label class="sr-only" for="goalStart' + i + '">목표 ' + (i + 1) + ' 지금 정도</label>' +
+          '<select class="input goal-start" id="goalStart' + i + '" data-goal-start="' + i + '">' +
+            TtModel.goalScale.map(function (s) {
+              var sel = (it ? it.start : 0) === s.score ? ' selected' : '';
+              return '<option value="' + s.score + '"' + sel + '>' + s.score + ' · ' + esc(s.short) + '</option>';
+            }).join('') +
+          '</select>' +
+        '</div>' +
+        '<p class="goal-edit-meta">' + esc(recLine) + '</p>' +
+        (it ? '<div class="goal-edit-acts"><button class="btn btn-ghost btn-sm" type="button" data-goal-clear="' + i + '">이 목표 비우기</button></div>' : '') +
+      '</div>';
+    }
+    box.innerHTML = html;
+    /* 첫 칸에만 초점(data-autofocus) — 시트를 열면 바로 목표를 적을 수 있다. */
+    var firstTitle = document.getElementById('goalTitle0');
+    if (firstTitle) firstTitle.setAttribute('data-autofocus', '');
+    var presets = $('#goalPresets');
+    if (presets) {
+      presets.innerHTML = TtModel.goalPresets.map(function (p) {
+        return '<button class="chip" type="button" data-goal-preset="' + esc(p) + '">' + esc(p) + '</button>';
+      }).join('');
+    }
+    var hint = $('#goalSheetHint');
+    if (hint) hint.textContent = items.length ? '지금 ' + items.length + '개 목표 · 3개까지 저장할 수 있어요.' : '목표를 하나 이상 적어 주세요.';
+  }
+  function openGoalSheet() {
+    renderGoalSheet();
+    openSheetEl('#goalSheet');
+    try { window.__ttokttokV60.goalSheet = { open: true, at: Date.now() }; } catch (e) {}
+  }
+  function applyGoalPreset(text) {
+    var max = TtModel.goalMax;
+    for (var i = 0; i < max; i++) {
+      var el = document.getElementById('goalTitle' + i);
+      if (!el) continue;
+      if (!String(el.value || '').trim()) {
+        el.value = text;
+        try { el.focus(); } catch (e) {}
+        return true;
+      }
+    }
+    toast('목표 3개가 이미 채워져 있어요. 하나를 비우고 넣어 주세요.');
+    return false;
+  }
+  function clearGoalSlot(i) {
+    var t = document.getElementById('goalTitle' + i);
+    var n = document.getElementById('goalNote' + i);
+    if (t) t.value = '';
+    if (n) n.value = '';
+    var hint = $('#goalSheetHint');
+    if (hint) hint.textContent = '목표 ' + (Number(i) + 1) + '을 비웠어요. 저장하면 화면에서 숨고 지난 기록은 남아요.';
+    return true;
+  }
+  function saveGoalsFromSheet() {
+    if (!goalStore) return { ok: false, error: 'not_ready' };
+    var titles = [], notes = [], starts = [];
+    for (var i = 0; i < TtModel.goalMax; i++) {
+      var t = document.getElementById('goalTitle' + i);
+      var n = document.getElementById('goalNote' + i);
+      var st = document.getElementById('goalStart' + i);
+      titles.push(TtModel.goalTitleClean(t ? t.value : ''));
+      notes.push(TtModel.goalNoteClean(n ? n.value : ''));
+      starts.push(st ? Number(st.value) : 0);
+    }
+    var seen = {}, picked = [];
+    for (var j = 0; j < titles.length; j++) {
+      if (!titles[j]) continue;
+      if (seen[titles[j]]) { toast('같은 목표를 두 번 넣을 수 없어요.'); return { ok: false, error: 'duplicate' }; }
+      seen[titles[j]] = 1;
+      picked.push(j);
+    }
+    if (!picked.length) { toast('목표를 하나 이상 적어 주세요.'); return { ok: false, error: 'empty' }; }
+    var old = goalStore.items || [];
+    var isDemoActive = function (g) { return g.patient === DEMO_PATIENT && g.active; };
+    var activeNow = old.filter(isDemoActive);
+    var keep = old.filter(function (g) { return !isDemoActive(g); });
+    var out = [];
+    picked.forEach(function (slot) {
+      var base = activeNow[slot];
+      if (base) {
+        out.push(mergeObj(base, {
+          title: titles[slot], note: notes[slot], start: starts[slot],
+          active: true, updatedAt: TtModel.nowIso()
+        }));
+      } else {
+        out.push(TtModel.normalizeGoal({
+          id: TtModel.newId('goal'), patient: DEMO_PATIENT, title: titles[slot], note: notes[slot],
+          start: starts[slot], active: true, entries: []
+        }));
+      }
+    });
+    activeNow.forEach(function (g, idx) {
+      if (!titles[idx]) out.push(mergeObj(g, { active: false, updatedAt: TtModel.nowIso() }));
+    });
+    goalStore = { version: 'v60', items: out.concat(keep), updatedAt: TtModel.nowIso() };
+    saveGoalStore();
+    renderGoalCard(); renderTpGoalCard(); renderQuickGoals();
+    if (typeof openWeeklyReport === 'function') { /* 열린 주간 리포트는 다음에 열 때 갱신된다 */ }
+    closeSheetEl('#goalSheet');
+    toast('재활 목표 ' + picked.length + '개를 저장했어요. 방문마다 선생님이 점수를 남겨요.', { ok: true });
+    try { window.__ttokttokV60.goalsSaved = { count: picked.length, at: Date.now() }; } catch (e) {}
+    return { ok: true, count: picked.length };
+  }
+
+  /* 선생님 — 목표 요약 카드 + 2분 일지 목표 점수 */
+  function renderTpGoalCard() {
+    var card = $('#tpGoalCard');
+    if (!card || !goalStore) return;
+    var board = goalBoardOf(DEMO_PATIENT);
+    if (!board || !board.items.length) { card.hidden = true; return; }
+    card.hidden = false;
+    var chip = $('#tpGoalChip');
+    if (chip) chip.textContent = board.items.length + '개 목표';
+    var body = $('#tpGoalBody');
+    if (!body) return;
+    body.innerHTML = board.items.map(function (it) {
+      return '<div class="goal-row" data-goal="' + esc(it.id) + '">' +
+        '<div class="goal-top"><b>' + esc(it.title) + '</b><span class="goal-score">' + (it.count ? esc(it.last + '점') : '기록 전') + '</span></div>' +
+        '<p class="goal-delta">' + esc(it.count ? ('최근 ' + TtModel.fmt.dateShort(it.entries[it.entries.length - 1].dateIso) + ' · ' + it.count + '회 기록 · ' + it.label) : '아직 기록이 없어요') + '</p>' +
+      '</div>';
+    }).join('') + '<button class="btn btn-outline btn-sm mt-10" type="button" data-goal-jump>일지에서 오늘 점수 남기기</button>';
+  }
+  function renderQuickGoals() {
+    var box = $('#qlGoals');
+    if (!box || !goalStore) return;
+    var patient = $('#qlPatient') ? $('#qlPatient').value : qlState.patient;
+    var board = goalBoardOf(patient);
+    if (!board || !board.items.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<p class="sheet-label">목표 기록 <span class="fw-600 c-cap">(선택 · 0~4)</span></p>' +
+      board.items.map(function (it) {
+        return '<div class="ql-goal" data-goal-row="' + esc(it.id) + '">' +
+          '<p class="ql-goal-title">' + esc(it.title) + '<span class="fs-micro c-cap">' + (it.count ? '최근 ' + it.last + '점' : '기록 전') + '</span></p>' +
+          '<div class="sym-chips">' + TtModel.goalScale.map(function (s) {
+            var on = qlGoalScores[it.id] === s.score;
+            return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-qgoal="' + esc(it.id) + '" data-qscore="' + s.score + '" aria-pressed="' + on + '" aria-label="' + esc(it.title + ' ' + s.score + '점 ' + s.label) + '">' + s.score + '</button>';
+          }).join('') + '</div>' +
+        '</div>';
+      }).join('') +
+      '<p class="fine ql-legend">0 아직 · 1 도움 많이 · 2 도움 조금 · 3 거의 혼자 · 4 혼자</p>';
+  }
+  /* 일지 저장 뒤 목표 기록을 쌓는다(같은 일지로 다시 저장하면 그 일지 기록만 교체). */
+  function recordJournalGoalScores(journal, scores) {
+    if (!goalStore || !journal || !scores) return false;
+    var clean = TtModel.normalizeGoalScores(scores);
+    if (!Object.keys(clean).length) return false;
+    var res = TtModel.upsertGoalScores(goalStore.items, {
+      journalId: journal.id, dateIso: TtModel.journalIsoOf(journal) || TtModel.todayIsoKst(), scores: clean
+    });
+    if (!res.changed) return false;
+    goalStore = { version: 'v60', items: res.goals, updatedAt: TtModel.nowIso() };
+    saveGoalStore();
+    renderGoalCard(); renderTpGoalCard(); renderQuickGoals();
+    return true;
+  }
+
+  /* ── ⑤ '왜 이 선생님인지' 근거 ─────────────────────────────── */
+  var WHY_CAT_LABEL = { stroke: '뇌졸중', ortho: '무릎·고관절', nerve: '신경계', gait: '보행', spine: '허리' };
+  function whyDongOf(t) {
+    var detail = String((t && t.regionDetail) || '');
+    var first = detail.split('·')[0].trim();
+    var dong = first ? first.split(' ').pop() : '';
+    return dong;
+  }
+  /* 우리 동네(다음 방문지·저장한 지역)와 같은 구·동이면 근거에 반영한다(좌표 저장 없음). */
+  function careRegionText() {
+    var txt = '';
+    try { var nv = nextVisit(); if (nv && nv.b) txt = String(nv.b.region || ''); } catch (e) { txt = ''; }
+    if (!txt) {
+      try { var r = readRegion(); txt = r ? [r.province, r.district].filter(Boolean).join(' ') : ''; } catch (e) { txt = ''; }
+    }
+    return String(txt || '').replace(/\s+/g, ' ').trim();
+  }
+  function whyRegionMatch(t) {
+    var txt = careRegionText();
+    if (!txt) return 0;
+    var detail = String((t && t.regionDetail) || '') + ' ' + String((t && t.regions) || '');
+    var gu = (txt.match(/[가-힣]+구/) || [])[0] || '';
+    var dong = (txt.match(/[가-힣]+동/) || [])[0] || '';
+    var sc = 0;
+    if (gu && detail.indexOf(gu) !== -1) sc += 40;
+    if (dong && detail.indexOf(dong) !== -1) sc += 20;
+    return sc;
+  }
+  function pickReasonOf(t) {
+    var d = teacherDetails[t.id] || {};
+    var dong = whyDongOf(t);
+    var km = null;
+    try { km = teacherKmOf(t); } catch (e) { km = null; }
+    var target = teacherCat !== 'all' ? [teacherCat] : ['stroke', 'gait'];
+    var matched = (t.cats || []).filter(function (c) { return target.indexOf(c) !== -1; });
+    var matchedLabel = matched.map(function (c) { return WHY_CAT_LABEL[c]; }).filter(Boolean).join('·');
+    var careerVerified = false;
+    try { careerVerified = !!TtModel.isVerified(t, 'career'); } catch (e) { careerVerified = false; }
+    var latest = (d.reviews && d.reviews[0]) || null;
+    var revisitNum = parseInt(String(d.revisit || '').replace(/[^0-9]/g, ''), 10);
+    var regionMatch = whyRegionMatch(t);
+    var score = (matched.length ? 30 : 0) + (Number(t.years) || 0) * 0.6 +
+      (Number(t.rating) || 0) * 2 + Math.min(10, (Number(t.reviews) || 0) / 20) +
+      (isFinite(revisitNum) ? revisitNum / 10 : 0) + (km != null ? Math.max(0, 24 - km * 3) : 0) + regionMatch;
+    var regionText = dong ? (dong + (km != null ? ' ' + fmtKm(km) : '')) : (t.regions || '');
+    if (regionMatch && regionText) regionText += ' · 우리 동네';
+    return {
+      id: t.id, name: t.name, dong: dong, km: km, regionText: regionText,
+      matched: matchedLabel, years: Number(t.years) || 0, careerVerified: careerVerified, regionMatch: regionMatch,
+      rating: Number(t.rating) || 0, reviews: Number(t.reviews) || 0,
+      revisit: d.revisit || '', review: latest ? { text: latest.text, who: latest.who, when: latest.when } : null,
+      score: score
+    };
+  }
+  /* v55 규칙: 가운뎃점이 줄을 열지 않게 점 앞을 붙여 둔다 */
+  function whyDots(v) {
+    return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0\u00B7 ');
+  }
+  function whyCandidates() {
+    var pool = [];
+    try { pool = filteredTeachers(); } catch (e) { pool = teachers.slice(); }
+    if (!pool.length) pool = teachers.slice();
+    return pool.map(pickReasonOf).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  }
+  function renderWhyPickCard() {
+    var card = $('#whyPickCard');
+    if (!card) return;
+    if (teacherView === 'near') { card.hidden = true; return; }
+    var list = whyCandidates();
+    if (!list.length) { card.hidden = true; return; }
+    card.hidden = false;
+    var head = '<div class="why-head">' +
+      '<span class="why-ico" aria-hidden="true">' + icon('sparkle') + '</span>' +
+      '<b>왜 이 선생님인지</b>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="whyToggle" aria-expanded="' + (whyExpanded ? 'true' : 'false') + '" aria-controls="whyRows">' + (whyExpanded ? '근거 접기' : '근거 펼치기') + '</button>' +
+      '</div>';
+    var sub = '<p class="why-sub">' + whyDots(teacherCat !== 'all'
+      ? ('지금 고른 분야(' + (WHY_CAT_LABEL[teacherCat] || '전체') + ') · 우리 동네 거리 · 경력 · 후기 · 재방문 기록을 함께 봤어요.')
+      : '뇌졸중·보행 분야 · 우리 동네 거리 · 경력 · 후기 · 재방문 기록을 함께 봤어요.') + '</p>';
+    var rows = '<div class="why-list" id="whyRows">' + list.map(function (c, i) {
+      var ev = [];
+      if (c.regionText) ev.push(c.regionText);
+      if (c.matched) ev.push(c.matched + ' 분야');
+      ev.push('경력 ' + c.years + '년' + (c.careerVerified ? ' 확인' : ''));
+      ev.push('후기 ' + c.reviews + '개 ' + c.rating.toFixed(1));
+      if (c.revisit) ev.push('재방문 ' + c.revisit);
+      return '<div class="why-row" data-why="' + esc(c.id) + '">' +
+        '<span class="why-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="why-main">' +
+          '<p class="why-name">' + esc(c.name) + (c.careerVerified ? '<span class="why-badge">경력 확인</span>' : '') + '</p>' +
+          '<p class="why-line">' + whyDots(ev.join(' · ')) + '</p>' +
+          (whyExpanded && c.review ? '<p class="why-review">“' + esc(c.review.text.slice(0, 52)) + (c.review.text.length > 52 ? '…' : '') + '” <b>' + esc(c.review.who) + ' · ' + esc(c.review.when) + '</b></p>' : '') +
+          (whyExpanded ? '<button class="btn btn-outline btn-sm why-open" type="button" data-teacher-open="' + esc(c.id) + '">' + esc(c.name) + ' 선생님 프로필</button>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+    var foot = '<p class="why-foot">추천 순서는 지역·전문분야·경력·후기·재방문 기록을 더한 값이에요. 진단·치료 효과와 관계없고, 최종 배정은 무료 방문 평가 뒤 운영자가 확정해요.</p>';
+    card.innerHTML = head + sub + rows + foot;
+  }
+  function toggleWhyCard() {
+    whyExpanded = !whyExpanded;
+    renderWhyPickCard();
+    return whyExpanded;
+  }
+
+  /* ── ⑥ 전화 예약 콜백 큐 ─────────────────────────────────── */
+  function seedCallbackStore() {
+    var today = TtModel.todayIsoKst();
+    var y = isoDaysAgo(1);
+    return {
+      version: 'v60',
+      items: [
+        { id: 'cb-demo-1', no: TtModel.callbackNoOf(today, 1), name: '김O순', phone: '01024517788',
+          preferred: '오전 9시~12시', memo: '혼자 계시니 천천히 설명해 주세요', status: 'waiting',
+          handler: '센터', source: 'guardian', createdAt: today + 'T00:10:00.000Z', updatedAt: today + 'T00:10:00.000Z' },
+        { id: 'cb-demo-2', no: TtModel.callbackNoOf(y, 1), name: '박O호', phone: '01088301274',
+          preferred: '오후 3시~7시', memo: '', status: 'booked', handler: '센터', source: 'guardian',
+          createdAt: y + 'T05:00:00.000Z', contactAt: y + 'T05:20:00.000Z', bookedAt: y + 'T05:24:00.000Z', updatedAt: y + 'T05:24:00.000Z' }
+      ]
+    };
+  }
+  function loadCallbackStore() {
+    var raw = null;
+    try { raw = TtStorage.get(CALLBACK_KEY, null); } catch (e) { raw = null; }
+    if (!raw || !Array.isArray(raw.items)) return seedCallbackStore();
+    var pruned = TtModel.pruneCallbacks(raw.items, { nowIso: TtModel.nowIso(), days: TtModel.callbackKeepDays });
+    return { version: 'v60', items: pruned.items, lastPruned: pruned.removed.length };
+  }
+  function saveCallbackStore() {
+    try { return TtStorage.set(CALLBACK_KEY, cbStore) !== false; } catch (e) { return false; }
+  }
+  function callbackSorted() {
+    if (!cbStore) return [];
+    var order = { waiting: 0, contacted: 1, booked: 2 };
+    return cbStore.items.slice().sort(function (a, b) {
+      var oa = order[a.status] == null ? 3 : order[a.status], ob = order[b.status] == null ? 3 : order[b.status];
+      if (oa !== ob) return oa - ob;
+      return String(b.createdAt) < String(a.createdAt) ? -1 : 1;
+    });
+  }
+  function renderCallBookingCard() {
+    var card = $('#callBookingCard');
+    if (!card || !cbStore) return;
+    var state = $('#callBookingState');
+    if (!state) return;
+    var mine = cbStore.items.filter(function (c) { return c.source === 'guardian'; });
+    if (!mine.length) {
+      state.textContent = '이름과 번호만 남기면 운영자가 직접 전화드려요. 예약이 확정되면 결제는 앱에서 해요.';
+      return;
+    }
+    var latest = mine.slice().sort(function (a, b) { return String(b.createdAt) < String(a.createdAt) ? -1 : 1; })[0];
+    state.textContent = '최근 요청 ' + latest.no + ' · ' + TtModel.callbackStatusLine(latest) + ' · ' + TtModel.callbackWhenLine(latest) + ' 접수';
+  }
+  function renderCallTimes() {
+    var box = $('#callTimes');
+    if (!box) return;
+    if (!cbDraftTime) cbDraftTime = TtModel.callbackTimes[3];
+    box.innerHTML = TtModel.callbackTimes.map(function (t) {
+      var on = t === cbDraftTime;
+      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-call-time="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+  function openCallSheet() {
+    var name = $('#callName'), phone = $('#callPhone'), memo = $('#callMemo'), err = $('#callSheetError');
+    if (err) err.textContent = '';
+    if (name) name.value = '';
+    if (phone) phone.value = '';
+    if (memo) memo.value = '';
+    cbDraftTime = TtModel.callbackTimes[3];
+    renderCallTimes();
+    openSheetEl('#callSheet');
+    try { window.__ttokttokV60.callSheet = { open: true, at: Date.now() }; } catch (e) {}
+  }
+  function submitCallRequest() {
+    if (!cbStore) return { ok: false, error: 'not_ready' };
+    var nameEl = $('#callName'), phoneEl = $('#callPhone'), memoEl = $('#callMemo'), errEl = $('#callSheetError');
+    var name = String((nameEl && nameEl.value) || '').replace(/\s+/g, ' ').trim();
+    var phone = String((phoneEl && phoneEl.value) || '');
+    var memo = String((memoEl && memoEl.value) || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var fail = function (msg, el) {
+      if (errEl) errEl.textContent = msg;
+      try { if (el) el.focus(); } catch (e) {}
+      return { ok: false, error: msg };
+    };
+    if (name.length < 2) return fail('이름을 2자 이상 적어 주세요.', nameEl);
+    if (!TtModel.callbackPhoneOk(phone)) return fail('연락처를 정확히 적어 주세요.', phoneEl);
+    var today = TtModel.todayIsoKst();
+    var seq = cbStore.items.filter(function (c) { return String(c.createdAt).slice(0, 10) === today; }).length + 1;
+    var item = TtModel.normalizeCallback({
+      id: TtModel.newId('callback'), patient: '', name: name, phone: phone,
+      preferred: cbDraftTime || TtModel.callbackTimes[3], memo: memo,
+      status: 'waiting', handler: '센터', source: 'guardian',
+      no: TtModel.callbackNoOf(today, seq), createdAt: TtModel.nowIso(), updatedAt: TtModel.nowIso()
+    });
+    cbStore = mergeObj(cbStore, { items: [item].concat(cbStore.items), version: 'v60' });
+    saveCallbackStore();
+    renderCallBookingCard(); renderAdminCallbacks();
+    closeSheetEl('#callSheet');
+    toast('전화 예약 요청을 남겼어요 · 접수번호 ' + item.no + '. 운영자가 직접 전화드려요.', { ok: true });
+    try { window.__ttokttokV60.callRequest = { id: item.id, no: item.no, status: item.status, at: Date.now() }; } catch (e) {}
+    return { ok: true, item: item };
+  }
+  function renderAdminCallbacks() {
+    var box = $('#adminCallbackQueue');
+    if (!box || !cbStore) return;
+    var counts = TtModel.callbackCounts(cbStore.items);
+    var chips = $('#adminCallbackCounts');
+    if (chips) {
+      chips.innerHTML = '<span class="status-badge is-on">대기 ' + counts.waiting + '</span>' +
+        '<span class="status-badge">연락 완료 ' + counts.contacted + '</span>' +
+        '<span class="status-badge">예약 전환 ' + counts.booked + '</span>';
+    }
+    var sub = $('#adminCallbackSub');
+    if (sub) sub.textContent = counts.total
+      ? ('전체 ' + counts.total + '건 · 대기 ' + counts.waiting + '건을 먼저 연락해 주세요. 실제 전화·문자는 이 화면에서 보내지 않아요.')
+      : '아직 전화 예약 요청이 없어요. 보호자가 예약 화면에서 요청을 남기면 여기에 접수돼요.';
+    var list = callbackSorted();
+    if (!list.length) {
+      box.innerHTML = '<p class="fine" style="margin:0">아직 전화 예약 요청이 없어요.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (c) {
+      var show = !!cbRevealed[c.id];
+      var statusLine = c.contactAt ? TtModel.callbackStatusLine(c) : '';
+      var next = TtModel.callbackNextStates(c.status);
+      var acts = next.map(function (k) {
+        return '<button class="btn ' + (k === 'booked' ? 'btn-teal' : 'btn-outline') + ' btn-sm" type="button" data-cb-status="' + k + '" data-cb-id="' + esc(c.id) + '">' +
+          (k === 'contacted' ? '연락 완료' : '예약 전환') + '</button>';
+      }).join('');
+      return '<div class="admin-card cb-card" data-cb="' + esc(c.id) + '" data-cb-state="' + esc(c.status) + '">' +
+        '<div class="admin-fact"><b>' + esc(c.name) + ' <span class="status-badge' + (c.status === 'waiting' ? ' is-on' : '') + '">' + esc(TtModel.callbackBadge(c.status)) + '</span></b>' +
+          '<span>' + esc(c.no) + ' · ' + esc(TtModel.callbackWhenLine(c)) + ' 접수 · 담당 ' + esc(c.handler) + '</span></div>' +
+        '<div class="admin-fact"><span>연락처</span><b class="cb-phone">' + esc(show ? c.phone.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3') : TtModel.maskPhone(c.phone)) +
+          ' <button class="btn btn-ghost btn-sm" type="button" data-cb-reveal="' + esc(c.id) + '" aria-pressed="' + show + '">' + (show ? '번호 가리기' : '번호 보기') + '</button></b></div>' +
+        '<div class="admin-fact"><span>선호 시간</span><b>' + esc(c.preferred) + '</b></div>' +
+        (c.memo ? '<p class="fine cb-memo">메모 · ' + esc(c.memo) + '</p>' : '') +
+        (statusLine ? '<p class="cb-when">' + esc(statusLine) + '</p>' : '') +
+        (acts ? '<div class="cb-acts">' + acts + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+  function setCallbackStatus(id, next) {
+    if (!cbStore) return { ok: false };
+    var found = null;
+    var items = cbStore.items.map(function (c) {
+      if (c.id !== id) return c;
+      var res = TtModel.callbackTransition(c, next, { nowIso: TtModel.nowIso(), handler: '센터' });
+      if (res.ok) found = res.item;
+      return res.ok ? res.item : c;
+    });
+    if (!found) { toast('지금 상태에서는 그 단계로 바꿀 수 없어요.'); return { ok: false }; }
+    cbStore = mergeObj(cbStore, { items: items });
+    saveCallbackStore();
+    renderAdminCallbacks(); renderCallBookingCard();
+    toast('상태를 「' + TtModel.callbackLabel(found.status) + '」로 바꿨어요. 실제 전화는 운영자가 직접 걸어 주세요.');
+    try { window.__ttokttokV60.callStatus = { id: found.id, status: found.status, at: Date.now() }; } catch (e) {}
+    return { ok: true, item: found };
+  }
+
+  /* ── v60 초기화 + 이벤트(기존 위임과 겹치지 않는 선택자만) ───── */
+  goalStore = loadGoalStore();
+  saveGoalStore();
+  cbStore = loadCallbackStore();
+  saveCallbackStore();
+  try { if (cbStore.lastPruned) delete cbStore.lastPruned; } catch (e) {}
+  try { renderGoalCard(); } catch (e) {}
+  try { renderTpGoalCard(); } catch (e) {}
+  try { renderQuickGoals(); } catch (e) {}
+  try { renderWhyPickCard(); } catch (e) {}
+  try { renderCallBookingCard(); } catch (e) {}
+  try { renderAdminCallbacks(); } catch (e) {}
+
+  try {
+    window.__ttokttokV60 = {
+      version: 'v60',
+      goals: function (patient) { return goalBoardOf(patient || DEMO_PATIENT); },
+      goalItems: function () { return (goalStore ? goalStore.items : []).map(function (g) {
+        var it = TtModel.goalProgressOf(g);
+        return { id: it.id, title: it.title, active: g.active, count: it.count, last: it.last, pct: it.pct };
+      }); },
+      saveGoals: function (titles) {
+        renderGoalSheet();
+        (titles || []).forEach(function (t, i) { var el = document.getElementById('goalTitle' + i); if (el) el.value = t; });
+        return saveGoalsFromSheet();
+      },
+      scoreGoals: function (scores) { qlGoalScores = TtModel.normalizeGoalScores(scores); renderQuickGoals(); return qlGoalScores; },
+      why: function () { return { expanded: whyExpanded, ids: whyCandidates().map(function (c) { return c.id; }) }; },
+      toggleWhy: toggleWhyCard,
+      callbacks: function () { return cbStore ? cbStore.items.slice() : []; },
+      callbackCounts: function () { return cbStore ? TtModel.callbackCounts(cbStore.items) : null; },
+      requestCallback: function (src) {
+        var nameEl = $('#callName'), phoneEl = $('#callPhone'), memoEl = $('#callMemo');
+        if (nameEl) nameEl.value = (src && src.name) || '';
+        if (phoneEl) phoneEl.value = (src && src.phone) || '';
+        if (memoEl) memoEl.value = (src && src.memo) || '';
+        cbDraftTime = (src && src.preferred) || TtModel.callbackTimes[3];
+        renderCallTimes();
+        return submitCallRequest();
+      },
+      setCallbackStatus: setCallbackStatus,
+      revealPhone: function (id) { cbRevealed[id] = !cbRevealed[id]; renderAdminCallbacks(); return !!cbRevealed[id]; }
+    };
+  } catch (e) {}
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#goalOpen')) { e.preventDefault(); openGoalSheet(); return; }
+    if (t.closest('[data-goal-close]')) { e.preventDefault(); closeSheetEl('#goalSheet'); return; }
+    if (t.closest('#goalSave')) { e.preventDefault(); saveGoalsFromSheet(); return; }
+    var gp = t.closest('[data-goal-preset]');
+    if (gp) { e.preventDefault(); applyGoalPreset(gp.getAttribute('data-goal-preset')); return; }
+    var gc = t.closest('[data-goal-clear]');
+    if (gc) { e.preventDefault(); clearGoalSlot(gc.getAttribute('data-goal-clear')); return; }
+    var qg = t.closest('[data-qgoal]');
+    if (qg) {
+      e.preventDefault();
+      var gid = qg.getAttribute('data-qgoal');
+      var sc = Number(qg.getAttribute('data-qscore'));
+      if (qlGoalScores[gid] === sc) delete qlGoalScores[gid];
+      else qlGoalScores[gid] = sc;
+      renderQuickGoals();
+      return;
+    }
+    if (t.closest('[data-goal-jump]')) {
+      e.preventDefault();
+      var box = $('#qlGoals');
+      if (box) { try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {} }
+      return;
+    }
+    if (t.closest('#whyToggle')) { e.preventDefault(); toggleWhyCard(); return; }
+    if (t.closest('#callBookingOpen')) { e.preventDefault(); openCallSheet(); return; }
+    if (t.closest('[data-call-close]')) { e.preventDefault(); closeSheetEl('#callSheet'); return; }
+    var ct = t.closest('[data-call-time]');
+    if (ct) { e.preventDefault(); cbDraftTime = ct.getAttribute('data-call-time'); renderCallTimes(); return; }
+    if (t.closest('#callSubmit')) { e.preventDefault(); submitCallRequest(); return; }
+    var rv = t.closest('[data-cb-reveal]');
+    if (rv) { e.preventDefault(); cbRevealed[rv.getAttribute('data-cb-reveal')] = !cbRevealed[rv.getAttribute('data-cb-reveal')]; renderAdminCallbacks(); return; }
+    var cs = t.closest('[data-cb-status]');
+    if (cs) { e.preventDefault(); setCallbackStatus(cs.getAttribute('data-cb-id'), cs.getAttribute('data-cb-status')); return; }
+  }, false);
+
   }
 
   /* ================= 부트: DOMContentLoaded 전후 어느 환경에서도 안전 ================= */
