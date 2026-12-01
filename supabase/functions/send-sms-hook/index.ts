@@ -87,6 +87,17 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/**
+ * 솔라피는 국내 수신번호를 '국가번호 없는' 형태로 받는다.
+ *   +821092188577 → 821092188577 → 01092188577
+ * 이미 010… 으로 오면 그대로 둔다. (솔라피 400: "국가번호 82가 중복 포함")
+ */
+function toKrLocal(phone: string): string {
+  const d = phone.replace(/[^0-9]/g, '');
+  if (d.startsWith('82')) return '0' + d.slice(2);
+  return d;
+}
+
 /** 솔라피 v4 전송 — HMAC-SHA256 인증 헤더 */
 async function sendSolapi(to: string, text: string): Promise<{ ok: boolean; status: number; body: string }> {
   const apiKey = Deno.env.get("SOLAPI_API_KEY") || "";
@@ -109,7 +120,7 @@ async function sendSolapi(to: string, text: string): Promise<{ ok: boolean; stat
     },
     body: JSON.stringify({
       message: {
-        to: to.replace(/[^0-9]/g, ""),
+        to: toKrLocal(to),
         from,
         text,
       },
