@@ -23775,7 +23775,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* ================= 공통 클릭 핸들러 ================= */
   document.addEventListener('click', function (e) {
     if (e.target.closest('#gateCta')) { openGateSheet('signup'); return; }   /* v64 · 의도를 매번 새로 정한다 */
-    if (e.target.closest('#gateRegionBtn') || e.target.closest('#gateRegionLink')) { openRegionSheet(); return; }
+    if (e.target.closest('#gateRegionBtn')) { openRegionSheet(); return; }
     /* v64 · 뒤로가기(‹) — 2·3단계에서는 앞 단계로, 1단계에서는 시작 화면으로 */
     if (e.target.closest('#suBack')) {
       if (authReal() && !$('#signupFlow').hidden && SU.step > 1) { suShow(SU.step - 1); return; }
