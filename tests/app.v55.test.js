@@ -69,10 +69,12 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v64', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v65', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
-  ok('A4 관리자 큐 버튼은 아주 크게에서 2열 격자', /max-width:430px\)\{ html\[data-textsize="xl"\] \.admin-actions\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(118px,1fr\)\)/.test(flat), flat.slice(0, 200));
+  /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
+     떨어졌다(실브라우저에서 버튼 4개가 한 줄씩). 최소 폭을 110px로 낮춰 2×2가 실제로 선다. */
+  ok('A4 관리자 큐 버튼은 아주 크게에서 2열 격자', /max-width:430px\)\{ html\[data-textsize="xl"\] \.admin-actions\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(110px,1fr\)\)/.test(flat), flat.slice(0, 200));
   ok('A5 lg는 344px 이하에서만 2열', /max-width:344px\)\{ html\[data-textsize="lg"\] \.admin-actions\{display:grid/.test(flat));
   ok('A6 안내 상자 여백(.form-alert-tail)', /\.form-alert-tail\{display:block;height:0;pointer-events:none\}/.test(flat));
   ok('A7 시트 제목은 닫기 버튼 자리를 비운다', /\.sheet-scroll > \.sheet-title\{padding-right:44px\}/.test(flat));

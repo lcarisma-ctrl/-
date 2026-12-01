@@ -49,7 +49,8 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v58.test.js",
                 "app.v59.test.js",
                 "app.v60.test.js",
-                "app.v61.test.js"]
+                "app.v61.test.js",
+                "app.v65.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",
@@ -62,13 +63,14 @@ E2E_CHUNKS = [
     "v38,v39,v40",
     "v42,v43,v45",
     "v46,v47,v48,v49,v50,v51,v52,v53,v54,v55,v56,v57,v58,v59,v60",
+    "v65",
 ]
 
 QA_PARTS = ["1", "2", "3", "4", "5", "6", "7", "8"]
 CONTRAST = [("light", "375"), ("dark", "375"), ("light", "768"), ("dark", "768"),
             ("light", "1024"), ("dark", "1024"), ("light", "1280"), ("dark", "1280")]
 
-steps_order = ["build", "jsdom", "e2e", "qa", "contrast", "print", "format"]
+steps_order = ["build", "jsdom", "e2e", "qa", "skel", "contrast", "print", "format"]
 
 
 def node_bin():
@@ -144,6 +146,11 @@ def step_qa():
     return 1 if bad else 0
 
 
+def step_skel():
+    """v65 · 목록 스켈레톤 높이가 실제 카드와 맞는지(폭 × 글자 크기 × 테마) — 밀림 6px 이내."""
+    return run([sys.executable, "skel_fit_v65.py"], cwd=HERE, label="skel_fit_v65")
+
+
 def step_contrast():
     bad = 0
     for theme, viewport in CONTRAST:
@@ -164,7 +171,8 @@ def step_format():
     return run([sys.executable, "format_scan_v51.py", "--gate"], cwd=HERE, label="format_scan_v51")
 
 
-STEPS = {"build": step_build, "jsdom": step_jsdom, "e2e": step_e2e, "qa": step_qa, "contrast": step_contrast,
+STEPS = {"build": step_build, "jsdom": step_jsdom, "e2e": step_e2e, "qa": step_qa, "skel": step_skel,
+         "contrast": step_contrast,
          "print": step_print, "format": step_format}
 
 

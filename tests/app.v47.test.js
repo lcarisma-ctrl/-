@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v64', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v65', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -106,11 +106,17 @@ async function run() {
   ok('B3 키보드 안내는 1280부터 보인다', /\.kbd-hint\{display:flex/.test(V47_1280));
   ok('B4 1280 안내는 두 칸을 다 쓴다(목록이 2칸으로 밀리지 않게)', /#teacherMainCol > #teacherKbdHint\{grid-column:1\/-1\}/.test(V47_1280));
   ok('B5 키보드 초점 링은 is-kb일 때만', /body\.is-kb #teacherList \.teacher:focus-visible\{outline:2px solid var\(--blue\)/.test(V47_1280));
-  /* v59 · v58에서 선생님 카드가 커져(평점 블록·경계) 실측 기본 높이를 카드에 맞췄다(246→277 등) */
-  ok('B6 스켈레톤 카드는 높이를 예약한다', /\.teacher\.is-skel\{--tt-skel-h:277px;height:var\(--tt-skel-h\)/.test(STYLE));
-  ok('B7 폭별 기본 높이(768 277 · 1024 264 · 1280 208 — v59 실측)', /\.teacher\.is-skel\{--tt-skel-h:277px/.test(STYLE) &&
-    /\.teacher\.is-skel\{--tt-skel-h:264px/.test(STYLE) && /\.teacher\.is-skel\{--tt-skel-h:208px/.test(STYLE));
-  ok('B7b 320 기본 높이 321px', /\.teacher\.is-skel\{--tt-skel-h:321px\}/.test(STYLE));
+  /* v65 · 카드가 --tt-skel-h를 스스로 정하면 목록이 잰 실측값을 이기지 못한다(v63~v64에서 8장 80px 밀렸다).
+     이제 카드는 '목록에 걸린 값 → 없을 때만 기본값' 순서로 높이를 잡는다. */
+  ok('B6 스켈레톤 카드는 목록의 --tt-skel-h를 따라 높이를 예약한다',
+    /\.teacher\.is-skel\{height:var\(--tt-skel-h,267px\)/.test(STYLE));
+  ok('B6b 카드 규칙이 --tt-skel-h를 직접 정하지 않는다(목록 값을 덮어쓰지 않음)',
+    !/\.teacher\.is-skel\{--tt-skel-h:/.test(STYLE) && !/\.teacher\.is-skel\{[^}]*--tt-skel-h:\d/.test(STYLE));
+  ok('B7 폭별 기본 높이(768 269 · 1024~1279 261 · 1280 205 — v65 실측)',
+    /\.teacher\.is-skel\{height:var\(--tt-skel-h,269px\)\}/.test(STYLE) &&
+    /\.teacher\.is-skel\{height:var\(--tt-skel-h,261px\)\}/.test(STYLE) &&
+    /\.teacher\.is-skel\{height:var\(--tt-skel-h,205px\)\}/.test(STYLE));
+  ok('B7b 320 기본 높이 318px', /\.teacher\.is-skel\{height:var\(--tt-skel-h,318px\)\}/.test(STYLE));
   ok('B8 스켈레톤 막대·아바타·칩 클래스', /\.sk-bar\{/.test(STYLE) && /\.sk-av\{/.test(STYLE) && /\.sk-chip\{/.test(STYLE));
   ok('B9 동작 줄이기에서 스켈레톤 물결이 멈춘다', /\.tt-skel::after\{animation:none!important\}/.test(STYLE));
   ok('B10 낭독 전용 클래스', /\.sr-only\{position:absolute!important/.test(STYLE));

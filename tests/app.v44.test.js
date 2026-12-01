@@ -54,20 +54,20 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v64',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v65',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 1) 시작 화면 장면 ─────────────────────────────────────── */
   /* v62 · 선화 일러스트를 사진 히어로 카드로 교체(장식 사진 + 타이포 캡션) */
-  /* v64 · 사진 히어로는 그대로 두고 캡션을 사진 밖(굵은 두 줄)으로 옮겼다 */
+  /* v65 · 사진 히어로는 그대로 두고 캡션을 사진 밖(굵은 두 줄)으로 옮겼다 */
   const hero = $('.hero64');
   ok('B1 시작 화면에 히어로(사진 + 문구)', !!hero && !!$('#gateHero') && !!$('.hero64-img') &&
     /면허를 확인한 선생님/.test($('.hero64-cap').textContent) && /방문 60분/.test($('.hero64-cap').textContent));
   ok('B2 히어로 사진 + 굵은 두 줄', $('#gateHero').getAttribute('src') === 'assets/hero-v62.jpg' &&
     !!$('.hero64-cap b') && !!$('.hero64-cap p'));
   ok('B3 낮은 화면에서는 히어로 높이를 줄인다', /@media\(max-height:760px\)[\s\S]{0,120}\.hero64\{height/.test(STYLE));
-  ok('B4 시작 화면 필수 요소(두 버튼·로그인·지역) + v64에서 네 칩은 걷어냄', !!$('#gateCta') && !!$('#gateCall') &&
+  ok('B4 시작 화면 필수 요소(두 버튼·로그인·지역) + v65에서 네 칩은 걷어냄', !!$('#gateCta') && !!$('#gateCall') &&
     !!$('#gateRegionBtn') && !!$('#gateSignupLink') && $$('.gate-points .gate-point').length === 0);
 
   /* ── 2) 탭별 스크롤 기억 ──────────────────────────────────── */
