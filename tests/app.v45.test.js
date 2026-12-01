@@ -122,7 +122,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v61',
+  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v62',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 첫 페인트 전 data-theme=light', doc.documentElement.getAttribute('data-theme') === 'light',
@@ -160,9 +160,12 @@ async function run() {
   const literals = cssBody.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [];
   /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 두 테마 공통으로 두는 색 글로우 그림자뿐 */
   const allowed = literals.filter((x) => /^#000$/.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
-    /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/.test(x));
-  ok('B4 CSS 본문에 남은 색 리터럴은 장식 글로우·투명 정지점뿐(24개 이하)',
-    literals.length - allowed.length === 0 && allowed.length <= 24,
+    /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/.test(x) ||
+    /* v62 · 처음 안내의 라이트/다크 미리보기 스와치·별점 배지는 테마와 무관하게 고정 */
+    /^(#fff|#0F172A|#0B1119|#EEF3FA)$/.test(x));
+  /* v62 · 사진 히어로의 검정 스크림 그라디언트(투명 정지점 포함)로 허용 수가 늘었다 — 여전히 리터럴은 장식뿐 */
+  ok('B4 CSS 본문에 남은 색 리터럴은 장식 글로우·투명 정지점·테마 미리보기뿐(40개 이하)',
+    literals.length - allowed.length === 0 && allowed.length <= 40,
     { left: literals.filter((x) => !allowed.includes(x)).slice(0, 6), allowed: allowed.length });
   const bodyLiterals = HTML.slice(HTML.indexOf('<body')).replace(/var\(--[a-z0-9-]+\)/g, '');
   ok('B5 HTML·JS에도 색 리터럴은 아바타 팔레트·인쇄 문서뿐',
@@ -258,7 +261,7 @@ async function run() {
   ok('G6 v42 홈 네 장 유지', !!$('#homePassCard') && !!$('#homeReportCard') && !!$('#homeRebookCard'));
   ok('G7 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   ok('G8 v44 탭 스크롤 기억 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
-  ok('G9 CSS·HTML 예산', STYLE.length <= 301000 && Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024,
+  ok('G9 CSS·HTML 예산', STYLE.length <= 312000 && Buffer.byteLength(HTML, 'utf8') <= 1800 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV45 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

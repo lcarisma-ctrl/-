@@ -68,10 +68,10 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v61', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v62', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(28.5만자·1.72MB)', STYLE.length <= 301000 && Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024,
+  ok('A4 CSS·HTML 예산(28.5만자·1.72MB)', STYLE.length <= 312000 && Buffer.byteLength(HTML, 'utf8') <= 1800 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 
@@ -223,7 +223,8 @@ async function run() {
   ok('L1 튜토리얼은 대화상자(이름·모달)', !!$('#tutorial') && $('#tutorial').getAttribute('role') === 'dialog' &&
     $('#tutorial').getAttribute('aria-modal') === 'true' && $('#tutorial').getAttribute('aria-labelledby') === 'tutTitle');
   ok('L2 3단계 + 점 3개', $$('#tutTrack .tut-step').length === 3 && $$('#tutDots i').length === 3);
-  ok('L3 1단계 = 이용·예약 흐름 3가지', $$("#tutTrack [data-tut-step='1'] .tut-flow li").length === 3);
+  /* v62 · 1단계는 글이 아니라 앱 화면 미리보기 카드 3장 */
+  ok('L3 1단계 = 앱 화면 미리보기 카드 3장', $$("#tutTrack [data-tut-step='1'] .tut-pv li.pv").length === 3);
   ok('L4 화면 설정 3단씩(글자 크기·테마)', $$('#tutTextSize [data-tut-size]').length === 3 && $$('#tutTheme [data-tut-theme]').length === 3);
   ok('L5 설정에 다시 보기 줄', !!$('#settingsSheet [data-tut-open]'));
   ok('L6 자동화 환경에서는 자동으로 뜨지 않는다(기존 테스트 보호)',

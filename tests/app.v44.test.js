@@ -54,18 +54,18 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v61',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v62',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 1) 시작 화면 장면 ─────────────────────────────────────── */
-  const scene = $('.gate-scene');
-  ok('B1 시작 화면에 장면(창·선생님·보호자·지팡이·새싹·매트)', !!scene &&
-    $$('.gate-scene svg path, .gate-scene svg circle, .gate-scene svg rect, .gate-scene svg ellipse').length >= 12,
-    scene ? String($$('.gate-scene svg *').length) : 'none');
-  ok('B2 장면은 장식(aria-hidden) + 한 줄 캡션', scene.getAttribute('aria-hidden') === 'true' &&
-    /집에서 시작하는 회복/.test($('.gate-scene figcaption').textContent));
-  ok('B3 낮은 화면(839px 이하)에서는 장면을 접는다', /@media\(max-height:839px\)\{\.gate-scene\{display:none\}\}/.test(STYLE));
+  /* v62 · 선화 일러스트를 사진 히어로 카드로 교체(장식 사진 + 타이포 캡션) */
+  const hero = $('.hero62');
+  ok('B1 시작 화면에 히어로(사진 + 문구)', !!hero && !!$('#gateHero') &&
+    /집에서 만나는 재활/.test($('.hero62-cap').textContent) && /면허를 확인한 선생님/.test($('.hero62-cap').textContent));
+  ok('B2 히어로 사진은 장식(aria-hidden) + 캡션 있음', $('#gateHero').getAttribute('aria-hidden') === 'true' &&
+    !!$('.hero62-cap b') && !!$('.hero62-cap small'));
+  ok('B3 낮은 화면에서는 히어로 높이를 줄인다', /@media\(max-height:820px\)[\s\S]{0,160}\.hero62-cap\{min-height/.test(STYLE));
   ok('B4 시작 화면 필수 요소는 그대로', !!$('#gateCta') && !!$('#gateRegionBtn') && $$('.gate-point').length === 4);
 
   /* ── 2) 탭별 스크롤 기억 ──────────────────────────────────── */
@@ -95,7 +95,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
-  ok('E6 CSS·HTML 예산', STYLE.length <= 301000 && Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024,
+  ok('E6 CSS·HTML 예산', STYLE.length <= 312000 && Buffer.byteLength(HTML, 'utf8') <= 1800 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV44 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

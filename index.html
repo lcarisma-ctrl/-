@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v61">
+<meta name="app-version" content="v62">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1107,7 +1107,7 @@ input[type="range"]{width:100%;margin:10px 0 2px;accent-color:var(--teal-ink);he
   .gate-legal{margin-top:7px;font-size:var(--fs-11h)}
 }
 @media(max-height:600px){
-  .gate-point p{display:none}
+  .gate-points .gate-point p{display:none}
   .gate-region{display:none}
 }
 
@@ -4187,6 +4187,105 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 @media(max-height:480px){#whyPickCard{display:none}}
 
 /* ─────────────────────────────────────────────────────────────────────
+   30. v62 — 첫 화면·로그인·처음 안내를 상용 앱 수준으로
+     · 시작 화면: 사진 히어로 + 2×2 신뢰 칩 + 주/보조 CTA + 조용한 텍스트 링크
+     · 가입/로그인 시트: 들어온 의도에 맞는 제목·부제, 단계 표시를 점+선으로
+     · 처음 안내: 글로 나열하지 않고 '앱 화면 미리보기 카드'로 보여 준다
+   ───────────────────────────────────────────────────────────────────── */
+
+/* 30-0. 처음 안내 — 글 목록 대신 '앱 화면 미리보기 카드' */
+.tut-pv{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pv{display:flex;gap:10px;align-items:flex-start}
+.pv-n{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-blue-2);font-size:var(--fs-12h);font-weight:800;margin-top:9px}
+.pv-body{min-width:0;flex:1}
+.pv-t{display:block;margin:0 0 6px 2px;font-size:var(--fs-13);font-weight:800;color:var(--ink-3);letter-spacing:-.02em}
+.pv-card{border-radius:16px;border:1px solid var(--line-2);background:var(--surface);padding:11px 12px;box-shadow:0 10px 22px -22px var(--shade-navy-2)}
+.pv-top{display:flex;align-items:center;gap:9px}
+.pv-av{width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--grad-brand);color:var(--on-dark);font-size:var(--fs-14h);font-weight:800}
+.pv-who{min-width:0;flex:1}
+.pv-who b{display:block;font-size:var(--fs-14);font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.pv-who small{display:block;margin-top:1px;font-size:var(--fs-11h);font-weight:700;color:var(--text-caption)}
+.pv-star{font-size:var(--fs-12h);font-weight:800;color:var(--warn-ink);background:var(--warn-bg);border-radius:var(--r-pill);padding:3px 8px}
+.pv-chips{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.pv-chips span{font-size:var(--fs-11h);font-weight:700;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-pill);padding:3px 8px}
+.pv-days,.pv-times{display:flex;gap:5px}
+.pv-days span,.pv-times span{flex:1;text-align:center;font-size:var(--fs-12h);font-weight:800;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:7px 0}
+.pv-times{margin-top:6px}
+.pv-days span.is-on,.pv-times span.is-on{background:var(--tint-blue);border-color:var(--blue);color:var(--ink-link)}
+.pv-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line-strong)}
+.pv-cta span{font-size:var(--fs-11h);font-weight:700;color:var(--text-caption)}
+.pv-cta b{font-size:var(--fs-12h);font-weight:800;color:var(--on-dark);background:var(--grad-brand);border-radius:9px;padding:6px 10px}
+.pv-graph{display:flex;align-items:flex-end;gap:6px;height:52px;padding:0 2px}
+.pv-graph i{flex:1;border-radius:6px 6px 3px 3px;background:var(--tint-blue-3)}
+.pv-graph i.g1{height:38%}
+.pv-graph i.g2{height:54%}
+.pv-graph i.g3{height:70%}
+.pv-graph i.g4{height:88%;background:var(--blue)}
+.pv-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
+.pv-cap b{font-size:var(--fs-12h);font-weight:800;color:var(--ink-2)}
+.pv-cap small{font-size:var(--fs-11h);font-weight:700;color:var(--ink-link)}
+.tut-free{margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-13);font-weight:800;color:var(--ink-link)}
+.tut-free span{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--tint-blue);font-size:var(--fs-11);font-weight:800}
+.tut-pvcard{margin-top:18px;padding:14px;border-radius:18px;border:1px solid var(--line-2);background:var(--surface-2)}
+.tut-pvlabel{margin:0 0 8px;font-size:var(--fs-11h);font-weight:800;letter-spacing:.06em;color:var(--text-caption)}
+.tut-pvcard .tut-preview{margin:0}
+.tut-pvcard .tut-seg{margin-top:12px}
+.tut-themepv{display:flex;gap:8px}
+.tut-themepv span{flex:1;border-radius:12px;padding:14px 12px;font-size:var(--fs-12h);font-weight:800;text-align:center;border:1px solid var(--line-2)}
+.tut-themepv .tp-light{background:#fff;color:#0F172A}
+.tut-themepv .tp-dark{background:#0B1119;color:#EEF3FA;border-color:var(--line-strong)}
+
+/* 30-1. 시작 화면 — 히어로 */
+.hero62{position:relative;margin:14px 0 0;border-radius:22px;overflow:hidden;background:linear-gradient(155deg,var(--blue-deep) 0%,var(--blue-mid) 60%,var(--blue-strong) 100%);box-shadow:0 26px 46px -32px var(--shade-navy-4)}
+.hero62-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:64% 42%}
+.hero62.is-noimg .hero62-img{display:none}
+.hero62::after{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.56) 42%,rgba(0,0,0,.12) 78%,rgba(0,0,0,0) 100%)}
+.hero62-cap{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:clamp(176px,35vh,320px);padding:18px 18px 16px;color:#fff}
+.hero62-kicker{font-size:var(--fs-12h);font-weight:800;letter-spacing:.06em;color:var(--on-dark)}
+.hero62-cap b{font-size:var(--fs-23);line-height:1.32;font-weight:800;letter-spacing:-.045em;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.hero62-cap small{font-size:var(--fs-13h);font-weight:700;color:var(--on-dark);letter-spacing:-.01em;opacity:.88}
+
+/* 30-2. 신뢰 칩 — 4장 카드 대신 2×2 작은 칩(v56의 낮은 면·21px 아이콘 규칙 유지) */
+.gate-points{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.gate-point{background:var(--surface-2);border:1px solid var(--line-2);display:flex;align-items:center;gap:7px;min-height:44px;padding:7px 9px;border-radius:13px}
+.gate-points .gate-point-ico{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-blue-2);box-shadow:none}
+.gate-points .gate-point-ico .ic{width:21px;height:21px;stroke-width:1.8}
+.gate-point-body{min-width:0;flex:1}
+.gate-points .gate-point b{display:block;font-size:var(--fs-12);font-weight:800;letter-spacing:-.045em;color:var(--ink-2);line-height:1.22;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
+.gate-points .gate-point p{display:none}
+
+/* 30-3. 하단 — 말풍선 없이 조용한 안내 + CTA 두 개 + 텍스트 링크 한 줄 */
+.gate-note{margin:0 0 10px;text-align:center;font-size:var(--fs-13h);font-weight:700;color:var(--ink-link);letter-spacing:-.02em}
+.gate-quiet{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px;margin-top:8px}
+.gate-q{background:none;padding:10px 7px;min-height:44px;font-size:var(--fs-13);font-weight:700;color:var(--ink-3);letter-spacing:-.02em;border-radius:10px}
+.gate-q:active{opacity:var(--press-op)}
+.q-dot{color:var(--tint-blue-3);font-size:var(--fs-12);font-weight:800;line-height:1}
+@media(max-height:820px){
+  .hero62-cap{min-height:clamp(150px,29vh,230px);padding:14px 16px 13px}
+  .hero62-cap b{font-size:var(--fs-20)}
+  .gate-note{margin-bottom:8px}
+}
+@media(max-height:640px){
+  .hero62{margin-top:10px;border-radius:18px}
+  .hero62-cap{min-height:104px;padding:10px 13px 10px}
+  .hero62-cap b{font-size:var(--fs-17)}
+  .hero62-kicker{display:none}
+  .hero62-cap small{font-size:var(--fs-11h)}
+  .gate-note{margin:0 0 6px;font-size:var(--fs-11)}
+  .gate-points{margin-top:8px;gap:5px}
+  .gate-point{min-height:40px;padding:6px 8px;border-radius:11px}
+  .gate-point-ico{width:24px;height:24px;flex:0 0 24px;border-radius:8px}
+  .gate-point-ico .ic{width:18px;height:18px}
+  .gate-point b{font-size:var(--fs-11h)}
+  .gate-legal{font-size:var(--fs-10h);line-height:1.4}
+  .gate-bottom{padding-top:8px}
+}
+@media(max-width:340px){
+  .hero62-cap b{font-size:var(--fs-19)}
+  .gate-point b{font-size:var(--fs-11h)}
+  .gate-q{font-size:var(--fs-12);padding:9px 5px}
+}
+/* ─────────────────────────────────────────────────────────────────────
    29. v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계
      · 첫 화면: 「예약하기」(주) · 「전화로 도와드리기」(보조) 두 버튼, 가입은 예약 확정 직전
      · 가입/로그인 시트: ① 번호 → ② 인증번호 6자리 → ③ 이름 + 「전체 동의하고 시작」
@@ -4256,10 +4355,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 /* v61 · 낮은 화면(≤700px)에서도 첫 화면 한 판에 — 두 버튼·하단 링크·법적 고지까지 */
 /* v61 · 버튼이 둘로 늘어 시작 화면이 길어졌다 — 흔한 휴대폰 높이(≤880px)에서 한 판에 들어오게 */
 @media(max-height:880px){
-  .gate-points{margin-top:10px;gap:5px}
-  .gate-point{padding:7px 11px;gap:9px;border-radius:13px}
-  .gate-point-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
-  .gate-point b{font-size:var(--fs-15)}
   .gate-bottom{padding-top:12px}
   .gate-cta2{margin-top:8px}
   .gate-teacher{margin-top:6px;padding:8px 6px;font-size:var(--fs-13h)}
@@ -4279,7 +4374,7 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
   .gate-point-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px}
   .gate-point-ico .ic{width:17px;height:17px}
   .gate-point b{font-size:var(--fs-14)}
-  .gate-point p{display:none}
+  .gate-points .gate-point p{display:none}
   .gate-tip{font-size:var(--fs-12);padding:7px 12px;margin-bottom:8px}
   .gate-bottom{padding-top:12px}
   .gate-cta{min-height:52px;font-size:var(--fs-16h)}
@@ -6110,6 +6205,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </button>
     </div>
 
+
+
+    <!-- v62 · 히어로 — 브랜드 사진 한 장 + 타이포 위계로 첫인상을 만든다 -->
+    <figure class="hero62">
+      <img class="hero62-img" id="gateHero" src="assets/hero-v62.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
+      <figcaption class="hero62-cap">
+        <span class="hero62-kicker">집에서 만나는 재활</span>
+        <b>면허를 확인한 선생님이<br>우리 집으로 옵니다</b>
+        <small>이동 없이 1:1 · 방문 60분</small>
+      </figcaption>
+    </figure>
+
     <ul class="gate-points" id="gatePoints">
       <li class="gate-point">
         <span class="gate-point-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
@@ -6121,7 +6228,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </li>
       <li class="gate-point">
         <span class="gate-point-ico" aria-hidden="true"><svg class="ic"><use href="#i-wallet"/></svg></span>
-        <div class="gate-point-body"><b>투명한 비용 구조</b><p>중개 거품을 뺀 투명하고 합리적인 비용</p></div>
+        <div class="gate-point-body"><b>합리적인 비용</b><p>중개 거품을 뺀 정찰제</p></div>
       </li>
       <li class="gate-point">
         <span class="gate-point-ico" aria-hidden="true"><svg class="ic"><use href="#i-map-pin"/></svg></span>
@@ -6129,51 +6236,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </li>
     </ul>
 
-    <!-- v44 · 시작 화면의 빈 허공을 장면으로: 집 안에서 함께하는 60분 -->
-    <figure class="gate-scene" aria-hidden="true">
-      <svg viewBox="0 0 300 132" fill="none">
-        <ellipse cx="150" cy="118" rx="120" ry="7" fill="var(--art-fill-2)"/>
-        <path d="M18 118h264" stroke="var(--line-tint-blue-2)" stroke-width="2" stroke-linecap="round"/>
-        <!-- 창 -->
-        <rect x="30" y="16" width="56" height="44" rx="8" fill="var(--art-fill-2)" stroke="var(--line-tint-blue-2)" stroke-width="2"/>
-        <path d="M58 16v44M30 38h56" stroke="var(--line-tint-blue-2)" stroke-width="2"/>
-        <path d="M30 26c14 6 28-2 56 4" stroke="var(--line-tint-blue)" stroke-width="2" stroke-linecap="round"/>
-        <!-- 화분 -->
-        <path d="M246 118v-12" stroke="var(--stroke-green)" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M246 110c-7 0-10.5-3.4-10.5-9.2 7 0 10.5 3.4 10.5 9.2z" fill="var(--art-slate)"/>
-        <path d="M246 112c7 0 10.5-3.4 10.5-9.2-7 0-10.5 3.4-10.5 9.2z" fill="var(--art-green)"/>
-        <rect x="238" y="118" width="16" height="0" rx="0"/>
-        <!-- 보호자(지팡이를 짚고 팔을 들어 올리는 중) -->
-        <path d="M196 118V92a6 6 0 0 1 6-6" stroke="var(--line-tint-blue)" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="176" cy="64" r="8.2" stroke="var(--line-tint-blue-3)" stroke-width="2"/>
-        <path d="M176 72v16M176 78l-8 5M176 78l10-2M176 88l-6 13M176 88l7 13" stroke="var(--line-tint-blue-3)" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- 팔 올리기 궤적 -->
-        <path d="M186 66c10-10 18-14 26-14" stroke="var(--art-blue)" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>
-        <path d="M212 52l6-1-2 6" stroke="var(--art-blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- 선생님 -->
-        <circle cx="104" cy="60" r="8.2" stroke="var(--art-blue)" stroke-width="2"/>
-        <path d="M104 68v18M104 75l-10 5M104 75l10 4M104 86l-6 13M104 86l6 13" stroke="var(--art-blue)" stroke-width="2.2" stroke-linecap="round"/>
-        <rect x="114" y="74" width="13" height="16" rx="4" fill="var(--tint-blue)" stroke="var(--art-blue)" stroke-width="2"/>
-        <path d="M117 74v-4a3.2 3.2 0 0 1 6.4 0v4" stroke="var(--art-blue)" stroke-width="2" stroke-linecap="round"/>
-        <!-- 바닥 매트 -->
-        <path d="M126 118h96" stroke="var(--line-tint-blue)" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M132 112h84" stroke="var(--line-tint-blue)" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <figcaption>오늘, 집에서 시작하는 회복</figcaption>
-    </figure>
-
     <div class="gate-bottom">
-      <div class="gate-tip" id="gateTip">지금 시작하면 첫 1:1 방문 평가는 무료</div>
+      <p class="gate-note" id="gateTip">지금 시작하면 첫 1:1 방문 평가는 무료</p>
       <button class="gate-cta" type="button" id="gateCta">예약하기</button>
       <button class="gate-cta2" type="button" id="gateCall"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화로 도와드리기</button>
-      <div class="gate-links">
-        <button class="gate-link is-primary" type="button" id="gateRegionLink">서비스 지역 확인하기</button>
-        <span class="gate-sep" aria-hidden="true"></span>
-        <button class="gate-link" type="button" id="gateSignupLink">로그인</button>
-        <span class="gate-sep" aria-hidden="true"></span>
-        <button class="gate-link" type="button" data-login="demo">둘러보기</button>
-      </div>
-      <button class="gate-teacher" type="button" id="gateTeacherLink" data-partner="apply">선생님으로 지원하기</button>
+      <nav class="gate-quiet" aria-label="그 밖의 안내">
+        <button class="gate-q" type="button" id="gateSignupLink">로그인</button><span class="q-dot" aria-hidden="true">·</span>
+        <button class="gate-q" type="button" data-login="demo">둘러보기</button><span class="q-dot" aria-hidden="true">·</span>
+        <button class="gate-q" type="button" id="gateTeacherLink">선생님 지원</button><span class="q-dot" aria-hidden="true">·</span>
+        <button class="gate-q" type="button" id="gateRegionLink">서비스 지역 확인하기</button>
+      </nav>
       <p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 발급 진행 중 · 문의 <span class="nb">031-919-8577</span></span></p>
     </div>
   </div>
@@ -6964,33 +7036,74 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="tut-track" id="tutTrack">
         <section class="tut-step is-on" data-tut-step="1">
           <p class="tut-eyebrow" id="tutEyebrow">처음 오셨네요</p>
-          <h2 class="tut-title" id="tutTitle">이렇게 이용해요</h2>
-          <p class="tut-desc" id="tutDesc">선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.</p>
-          <ol class="tut-flow" id="tutFlow">
-            <li><span class="tut-n" aria-hidden="true">1</span><div><b>우리 동네 선생님 찾기</b><small>면허·경력·후기를 보고 고르세요.</small></div></li>
-            <li><span class="tut-n" aria-hidden="true">2</span><div><b>방문 일정 · 예약 신청</b><small>날짜와 시간을 고르면 바로 접수돼요.</small></div></li>
-            <li><span class="tut-n" aria-hidden="true">3</span><div><b>방문 일지 · 주간 리포트</b><small>선생님 기록과 이번 주 변화를 한눈에.</small></div></li>
+          <h2 class="tut-title" id="tutTitle">이렇게 써요</h2>
+          <p class="tut-desc" id="tutDesc">찾고 → 예약하고 → 기록까지, 세 번의 손길이면 충분해요.</p>
+
+          <!-- v62 · 글로 나열하지 않고 '앱 화면 미리보기 카드'로 보여 준다 -->
+          <ol class="tut-pv" id="tutFlow">
+            <li class="pv">
+              <span class="pv-n" aria-hidden="true">1</span>
+              <div class="pv-body">
+                <b class="pv-t">우리 동네 선생님</b>
+                <div class="pv-card">
+                  <div class="pv-top">
+                    <span class="pv-av" aria-hidden="true">박</span>
+                    <span class="pv-who"><b>박서연 선생님</b><small>작업치료사 · 12년</small></span>
+                    <span class="pv-star">★ 4.9</span>
+                  </div>
+                  <div class="pv-chips"><span>일산 백석동</span><span>뇌졸중 재활</span><span>오전 가능</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="pv">
+              <span class="pv-n" aria-hidden="true">2</span>
+              <div class="pv-body">
+                <b class="pv-t">날짜·시간 예약</b>
+                <div class="pv-card">
+                  <div class="pv-days"><span>월</span><span class="is-on">화</span><span>수</span></div>
+                  <div class="pv-times"><span class="is-on">10:30</span><span>14:00</span><span>16:30</span></div>
+                  <div class="pv-cta"><span>회당 90,000원 · 정찰제</span><b>예약 확정</b></div>
+                </div>
+              </div>
+            </li>
+            <li class="pv">
+              <span class="pv-n" aria-hidden="true">3</span>
+              <div class="pv-body">
+                <b class="pv-t">방문 일지 · 목표 그래프</b>
+                <div class="pv-card">
+                  <div class="pv-graph" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+                  <div class="pv-cap"><b>이번 주 3회 방문</b><small>통증 5/10 → 3/10</small></div>
+                </div>
+              </div>
+            </li>
           </ol>
+          <p class="tut-free"><span aria-hidden="true">✓</span> 첫 1:1 방문 평가는 무료예요</p>
         </section>
         <section class="tut-step" data-tut-step="2">
           <p class="tut-eyebrow">2 / 3 · 화면</p>
           <h2 class="tut-title">글자 크기를 골라 주세요</h2>
           <p class="tut-desc">지금 고르면 바로 적용돼요. 언제든 설정에서 바꿀 수 있어요.</p>
-          <div class="segmented tut-seg" id="tutTextSize" role="radiogroup" aria-label="글자 크기">
-            <button type="button" role="radio" data-tut-size="md" aria-checked="true">보통</button>
-            <button type="button" role="radio" data-tut-size="lg" aria-checked="false">크게</button>
-            <button type="button" role="radio" data-tut-size="xl" aria-checked="false">아주 크게</button>
+          <div class="tut-pvcard">
+            <p class="tut-pvlabel">미리보기</p>
+            <p class="tut-preview" id="tutPreview">가나다 ABC 123 · 다음 방문 12.02 (수)</p>
+            <div class="segmented tut-seg" id="tutTextSize" role="radiogroup" aria-label="글자 크기">
+              <button type="button" role="radio" data-tut-size="md" aria-checked="true">보통</button>
+              <button type="button" role="radio" data-tut-size="lg" aria-checked="false">크게</button>
+              <button type="button" role="radio" data-tut-size="xl" aria-checked="false">아주 크게</button>
+            </div>
           </div>
-          <p class="tut-preview" id="tutPreview">가나다 ABC 123 · 다음 방문 12.02 (수)</p>
         </section>
         <section class="tut-step" data-tut-step="3">
           <p class="tut-eyebrow">3 / 3 · 화면</p>
           <h2 class="tut-title">화면 테마를 골라 주세요</h2>
           <p class="tut-desc">밤에는 다크, 평소엔 라이트. '시스템'은 기기 설정을 따라가요.</p>
+          <div class="tut-pvcard">
+            <div class="tut-themepv" aria-hidden="true"><span class="tp-light">라이트</span><span class="tp-dark">다크</span></div>
           <div class="segmented tut-seg" id="tutTheme" role="radiogroup" aria-label="화면 테마">
             <button type="button" role="radio" data-tut-theme="system" aria-checked="true">시스템</button>
             <button type="button" role="radio" data-tut-theme="light" aria-checked="false">라이트</button>
             <button type="button" role="radio" data-tut-theme="dark" aria-checked="false">다크</button>
+          </div>
           </div>
           <p class="tut-note">고른 설정은 이 기기에 저장돼요. 설정(톱니바퀴)에서 다시 바꿀 수 있어요.</p>
         </section>
@@ -16327,7 +16440,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       /* v61 · 가입하고 나면 그 예약을 이어서 연다(원테이크). 무엇을 예약하려 했는지 기억해 둔다. */
       try { SU.resumeBooking = opts || {}; } catch (e) {}
       toast('예약은 가입 후 이용할 수 있어요. 휴대폰 번호만 넣으면 바로 이어져요.');
-      openGateSheet();
+      openGateSheet('signup');
       return;
     }
     if ((opts.passId === 'eval' || !opts.passId) && !freeAssessmentOpen()) opts.passId = 'p1';
@@ -21496,6 +21609,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var btn = $('#suSend'); if (btn) btn.disabled = false;
     var start = $('#suStart'); if (start) start.disabled = false;
   }
+  /* 시트를 연 의도 — 「예약하기」로 열면 '예약 시작', 「로그인」으로 열면 '로그인' */
+  var SU_INTENT = 'signup';
+  function gateSheetIntent(intent) {
+    SU_INTENT = intent === 'login' ? 'login' : 'signup';
+    var title = $('#gateSheetTitle'), desc = $('#gateSheetDesc');
+    if (SU_INTENT === 'login') {
+      if (title) title.textContent = '로그인';
+      if (desc) desc.innerHTML = '휴대폰 번호로 <b>10초</b> 만에 로그인하세요. 문자로 온 6자리만 넣으면 돼요.';
+    } else {
+      if (title) title.textContent = '예약 시작하기';
+      if (desc) desc.innerHTML = '휴대폰 번호만 있으면 돼요. 번호 확인 → 인증번호 → 이름, <b>세 화면</b>이면 가입과 예약이 함께 끝나요.';
+    }
+    /* 로그인은 한 화면이면 끝나므로 단계 표시(1/3)를 감춘다 */
+    var prog = $('#signupFlow .su-prog'), stepno = $('#suStepNo');
+    if (prog) prog.style.display = SU_INTENT === 'login' ? 'none' : '';
+    if (stepno) stepno.style.display = SU_INTENT === 'login' ? 'none' : '';
+    var note = $('#suPhoneNote');
+    if (note) {
+      note.innerHTML = SU_INTENT === 'login'
+        ? '처음이어도 괜찮아요. 이 번호로 처음이면 이름과 동의만 더 받고 바로 시작해요.'
+        : '이미 쓰고 계신 번호라면 그대로 이어져요. 인증 문자는 1회만 보내 드려요.';
+    }
+  }
   function suOpen(step) {
     var sheet = $('#gateSheet');
     if (!sheet) return;
@@ -21736,11 +21872,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var gp = $('#gatePhone'), sp = $('#suPhone');
     if (gp) { if (real) gp.removeAttribute('data-autofocus'); else gp.setAttribute('data-autofocus', ''); }
     if (sp) { if (real) sp.setAttribute('data-autofocus', ''); else sp.removeAttribute('data-autofocus'); }
-    var title = $('#gateSheetTitle'), desc = $('#gateSheetDesc');
-    if (real) {
-      if (title) title.textContent = '예약 시작하기';
-      if (desc) desc.innerHTML = '휴대폰 번호만 있으면 돼요. 번호 확인 → 인증번호 → 이름, <b>세 화면</b>이면 가입과 예약이 함께 끝나요.';
-    }
+    if (real) gateSheetIntent(SU_INTENT);
   }
   function ttAuthBoot() {
     try { authApplyMode(); } catch (e) {}
@@ -22088,9 +22220,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { SafeStorage.setItem(REGION_NOTICE_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
-  function openGateSheet() {
+  function openGateSheet(intent) {
     var sheet = $('#gateSheet');
     if (!sheet) return;
+    if (authReal() && intent) gateSheetIntent(intent);
+    else if (authReal() && !intent) gateSheetIntent(SU_INTENT);
     /* v61 · 문자 인증 모드에서는 3단계 가입 흐름을 먼저 보여 준다.
        시트를 열기(is-open) 전에 보이는 칸을 정해야 초점이 숨은 칸으로 가지 않는다. */
     if (authReal()) {
@@ -23061,7 +23195,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     /* v61 · 첫 화면·가입 시트 */
     if (e.target.closest('#gateCall')) { closeGate(); openCallSheet(); return; }
-    if (e.target.closest('#gateSignupLink')) { SU.step = 1; suReset(true); openGateSheet(); return; }
+    if (e.target.closest('#gateSignupLink')) { SU.step = 1; suReset(true); openGateSheet('login'); return; }
     if (e.target.closest('#gateTeacherLink')) {
       closeGate();
       if (role === 'guest' || !readSignup()) { try { setRole('therapist'); } catch (er) {} }
@@ -29378,27 +29512,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return 'customer';
   }
   var TUT_COPY = {
-    customer: { eyebrow: '처음 오셨네요', title: '이렇게 이용해요', desc: '선생님을 고르고, 방문을 예약하고, 기록을 함께 확인해요.',
+    customer: { eyebrow: '처음 오셨네요', title: '이렇게 써요', desc: '찾고 → 예약하고 → 기록까지, 세 번의 손길이면 충분해요.',
       flow: [['우리 동네 선생님 찾기', '면허·경력·후기와 거리를 보고 고르세요.'], ['방문 일정 · 예약 신청', '날짜와 시간을 고르면 바로 접수돼요.'], ['방문 일지 · 주간 리포트', '선생님 기록과 이번 주 변화를 한눈에.']] },
-    therapist: { eyebrow: '선생님 화면이에요', title: '이렇게 일해요', desc: '오늘 방문을 확인하고, 일지를 남기고, 정산을 확인해요.',
+    therapist: { eyebrow: '선생님 화면이에요', title: '이렇게 일해요', desc: '방문 확인 → 일지 → 정산, 세 단계로 움직여요.',
       flow: [['오늘 방문 · 출발/도착', '출발을 누르면 보호자에게 이동 중·도착이 보여요.'], ['2분 빠른 일지', '통증·컨디션·수행 동작만 남겨도 보호자에게 공유돼요.'], ['정산 명세서', '회차 완료 D+3 확정 · 월 2회(15일·말일) 지급']] },
-    admin: { eyebrow: '관리자 화면이에요', title: '이렇게 운영해요', desc: '오늘 처리할 일과 예약 큐를 보고, 심사·정산·공지를 처리해요.',
+    admin: { eyebrow: '관리자 화면이에요', title: '이렇게 운영해요', desc: '예약 큐 → 심사·정산 → 공지까지 한 화면에서 봐요.',
       flow: [['오늘 처리할 일 · 예약 큐', '미배정·재확정·예외를 먼저 확인해요.'], ['심사 · 정산 · 전체 일정', '승인/보류와 지급 예정을 한 화면에서 봐요.'], ['공지 · 리마인드', '앱 알림함으로만 보내고 문자 발송은 하지 않아요.']] },
-    guest: { eyebrow: '미가입 둘러보기', title: '구경부터 해 보세요', desc: '선생님과 지역은 볼 수 있어요. 예약·일지·내 정보는 가입 후 열려요.',
+    guest: { eyebrow: '미가입 둘러보기', title: '구경부터 해 보세요', desc: '선생님과 지역은 볼 수 있어요. 예약은 가입 후 열려요.',
       flow: [['선생님 찾기', '면허·경력·후기와 거리를 확인해요.'], ['가입하고 예약', '휴대폰 번호로 역할을 고르면 바로 시작해요.'], ['방문 일지 · 리포트', '가입 후 선생님 기록을 함께 봐요.']] }
   };
   function tutEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function tutApplyRole() {
     var c = TUT_COPY[tutRole()] || TUT_COPY.customer;
-    var e = q('tutEyebrow'), t = q('tutTitle'), d = q('tutDesc'), f = q('tutFlow');
+    var e = q('tutEyebrow'), t = q('tutTitle'), d = q('tutDesc');
     if (e) e.textContent = c.eyebrow;
     if (t) t.textContent = c.title;
     if (d) d.textContent = c.desc;
-    if (f) {
-      f.innerHTML = c.flow.map(function (x, i) {
-        return '<li><span class="tut-n" aria-hidden="true">' + (i + 1) + '</span><div><b>' + tutEsc(x[0]) + '</b><small>' + tutEsc(x[1]) + '</small></div></li>';
-      }).join('');
-    }
+    /* v62 · 1단계는 앱 화면 미리보기 카드로 고정한다(역할별 안내는 제목·설명에서만 갈린다).
+       예전처럼 목록을 다시 그리면 카드가 사라지므로 innerHTML 을 건드리지 않는다. */
   }
   function tutGo(i) {
     var steps = tutStepsEl();
