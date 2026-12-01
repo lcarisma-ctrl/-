@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v62">
+<meta name="app-version" content="v63">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,6 +28,11 @@
 }catch(e){}})();
 </script>
 <style>
+/* v63 · Pretendard 자체 호스팅 — 외부 요청 없이(오프라인·file:// 포함) 같은 글꼴로 보인다.
+   한글 2,350자(KS X 1001)·라틴·문장부호만 담았다(Regular 185KB · Bold 188KB).
+   드문 글자는 아래 폴백(Apple SD Gothic Neo·시스템 산세리프)이 글자 단위로 채운다. */
+@font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/Pretendard-Bold.woff2) format('woff2')}
 /* =====================================================================
    똑똑쌤 · 디자인 시스템 v2 (2026.11)
    Soft-gray canvas + pure-white cards + glass navigation + 1.5px icons
@@ -220,6 +225,15 @@
   --i:0; --k:0;
   /* ── v41 · 리듬 ───────────────────────────────────────────── */
   --gap-section2:32px; --gap-card2:14px;
+  /* ── v63 · 전 화면 통일(하이버 기준) — 바탕·카드 선·그림자·토스트 ── */
+  --canvas:#F7F8FA; --canvas-2:#EDEFF3;
+  --line-card:#EEF0F4; --line-ctl:#E3E7EE;
+  --toast-bg:#16202E; --toast-ink:#FFFFFF;
+  --r-card:20px; --r-btn:14px;
+  --sh-card:0 1px 2px rgba(16,24,40,.04);
+  --sh-card-2:0 1px 2px rgba(16,24,40,.04),0 8px 20px -14px rgba(16,24,40,.18);
+  --sh-seg:0 1px 2px rgba(16,24,40,.10);
+  --sh-app:0 30px 80px -40px rgba(8,16,30,.5);
 }/* ═══════════════════════════════════════════════════════════════════════
    색 토큰 v45 — 다크
 
@@ -305,6 +319,14 @@
   --art-ink-2:#4A5A72;
   /* ── 그 밖의 단계 ── */
   --surface-5:#131B26;
+  /* ── v63 · 전 화면 통일 — 다크 ── */
+  --canvas:#0B1119; --canvas-2:#070B11;
+  --line-card:#232C3A; --line-ctl:#2A3444;
+  --toast-bg:#E8EEF8; --toast-ink:#0F172A;
+  --sh-card:0 1px 2px rgba(0,0,0,.28);
+  --sh-card-2:0 1px 2px rgba(0,0,0,.30),0 8px 20px -14px rgba(0,0,0,.5);
+  --sh-seg:0 1px 2px rgba(0,0,0,.36);
+  --sh-app:0 30px 80px -40px rgba(0,0,0,.7);
 }
 
 /* 다크에서만 필요한 구조 보정 — 면과 면의 경계, 유리 표면 */
@@ -4389,6 +4411,374 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
   .gate-cta2{min-height:52px;font-size:var(--fs-16h)}
   .gate-teacher{margin-top:6px;padding:8px 6px}
 }
+
+/* ─────────────────────────────────────────────────────────────────────
+   31. v63 — 하나의 타이포 · 하나의 카드 · 하나의 목록 (전 화면 통일)
+
+   임현수 님이 하이버(HIVER) 스크린샷 두 장을 보내며 "글자 글꼴 크기 ui 등등
+   이정도는 되어야 이쁘지"라고 기준을 주셨고, 이어서 "전체 통일되어야지"라고 했다.
+   그래서 첫 화면·로그인·내 정보만이 아니라 홈·선생님·예약·일지·선생님 화면·
+   관리자 콘솔까지 같은 규칙 하나로 맞춘다.
+
+   규칙
+     1) 바탕은 쿨그레이(--canvas), 카드는 순백(--surface) + 1px --line-card + 아주 옅은 그림자.
+     2) 글자는 Pretendard 계열 하나. 제목은 굵게(-.04em), 본문은 편하게(-.015em),
+        캡션은 12.5px·한 단계 흐린 색. 크기는 --fs-scale을 그대로 따라(글자 크기 설정 유지).
+     3) 목록 한 줄은 56px, 오른쪽에 얇은 `>` 하나. 배지·설명은 꼭 필요할 때만.
+     4) 버튼은 52px(작은 것 44px)·모서리 14px. 주 버튼은 브랜드 파랑, 보조는 흰 바탕 + 얇은 테두리.
+     5) 탭바는 흰 유리 + 위 1px 선. 고른 탭만 파랑.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* 31-0. 토큰 — 색·선·그림자 값은 :root 두 곳(v63 주석)에 있고, 여기서는 글자 눈금만 잇는다 */
+html{
+  --t-page:calc(24px * var(--fs-scale));
+  --t-sec:calc(17px * var(--fs-scale));
+  --t-cardh:calc(16px * var(--fs-scale));
+  --t-row:calc(15.5px * var(--fs-scale));
+  --t-sub:calc(13.5px * var(--fs-scale));
+  --t-cap2:calc(12.5px * var(--fs-scale));
+}
+
+/* 31-1. 글자 — 폰트 하나, 자간·행간 한 벌 */
+body{
+  font-family:Pretendard,Pretendard Variable,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  font-size:calc(15px * var(--fs-scale));
+  line-height:1.6;
+  letter-spacing:-.015em;
+  font-feature-settings:"ss01" on;
+}
+h1,h2,h3,h4,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title,.page-head h1,.card-head h2,.tp-name,.p-name{
+  letter-spacing:-.038em;
+  line-height:1.3;
+}
+.page-head{padding:22px 2px 2px}
+.page-head h1{font-size:var(--t-page);font-weight:800;letter-spacing:-.045em;line-height:1.26;margin-bottom:7px}
+/* 화면별로 따로 박혀 있던 제목 크기(25·26px)를 한 값으로 — 어느 탭을 눌러도 제목 높이가 같다 */
+#screen-home .page-head h1,#screen-teachers .page-head h1,#screen-booking .page-head h1,#screen-journal .page-head h1,
+#screen-mypage .page-head h1,#screen-tp-home .page-head h1,#screen-tp-schedule .page-head h1,#screen-tp-journal .page-head h1,
+#screen-tp-settle .page-head h1,#screen-tp-mypage .page-head h1,#screen-partner .page-head h1,#screen-admin .page-head h1{
+  font-size:var(--t-page);letter-spacing:-.045em;font-weight:800
+}
+.page-head p{font-size:var(--t-sub);color:var(--text-muted);line-height:1.55;letter-spacing:-.012em;margin-bottom:2px}
+.sec-title{font-size:var(--t-sec);font-weight:800;letter-spacing:-.04em}
+.sec-sub{font-size:var(--t-cap2);color:var(--text-caption);letter-spacing:-.01em;line-height:1.5}
+.card-head{margin-bottom:14px}
+.card-head h2{font-size:var(--t-cardh);font-weight:800;letter-spacing:-.04em}
+.card-head > span,.card-head .tag-example{font-size:var(--t-cap2);color:var(--text-caption);letter-spacing:-.01em}
+.fine,.fs-micro{font-size:var(--t-cap2);color:var(--text-caption);line-height:1.55}
+
+/* 31-2. 면 — 쿨그레이 바탕 + 순백 카드 + 얇은 테두리 + 미세한 그림자 */
+.app{background:var(--canvas)}
+@media(min-width:520px){.app{box-shadow:var(--sh-app)}}
+body{background:var(--canvas-2)}
+.screen{padding:14px 20px 8px}
+.card,.admin-card,.settle,.teacher,.req,.why-card,.callbook,.consent-card,.tut-pvcard,.admin-docs{
+  background:var(--surface);
+  border:1px solid var(--line-card);
+  border-radius:var(--r-card);
+  box-shadow:var(--sh-card);
+}
+.card{padding:20px}
+.admin-card{padding:18px;border-radius:18px}
+.settle{padding:20px;border-radius:var(--r-card)}
+
+body .teacher{border-radius:var(--r-card)!important;border-color:var(--line-card)!important;box-shadow:var(--sh-card)!important;padding:18px}
+body .teacher:hover{border-color:var(--line-card)!important;box-shadow:var(--sh-card-2)!important;transform:none}
+body .teacher:focus-within{border-color:var(--line-blue)!important;box-shadow:var(--sh-card-2)!important}
+html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var(--line-card)!important}
+/* 안쪽 한 단 낮은 면(요약 칸·작은 상자)은 테두리 없이 옅은 회색만 */
+.settle-cell,.t-dist,.p-badge,.status,.tag,.mp-badge,.admin-fact,.roster-cell{letter-spacing:-.01em}
+
+/* 31-3. 머리 — 어느 화면에서나 같은 브랜드 줄 */
+.app-header{padding:11px 20px;border-bottom:1px solid var(--line-card);gap:11px}
+.brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;box-shadow:none}
+.brand-name{font-size:calc(17px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;color:var(--ink-title)}
+.brand-sub{font-size:calc(11.5px * var(--fs-scale));color:var(--text-caption);margin-top:3px;letter-spacing:-.01em}
+.header-pill{font-size:calc(12.5px * var(--fs-scale));font-weight:700;padding:7px 11px;border:1px solid var(--line-card);background:var(--surface);box-shadow:var(--sh-card)}
+.header-pill .ic{width:12px;height:12px;color:var(--ink-faint)}
+.ah-region{font-size:calc(19px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;color:var(--ink-title)}
+.ah-region .ah-chev{width:15px;height:15px;color:var(--ink-3)}
+.ah-ic-btn{width:40px;height:40px;border-radius:12px}
+.ah-ic-btn .ic{width:21px;height:21px;stroke-width:1.7}
+
+/* 31-4. 목록 — 56px 한 줄, 오른쪽 얇은 `>` */
+.mp-list,.list{background:var(--surface);border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);overflow:hidden}
+.mp-row{border-bottom:0;position:relative;min-height:56px!important;padding:0 18px!important;font-size:var(--t-row);font-weight:700;color:var(--ink);letter-spacing:-.02em;gap:8px;width:100%}
+.mp-row > span:first-child{flex:1;min-width:0;text-align:left}
+.mp-row .chev{margin-left:auto;display:inline-flex;align-items:center}
+.mp-row .chev .ic{width:17px;height:17px;color:var(--ink-faint);stroke-width:1.7}
+.mp-row::after{content:"";position:absolute;left:18px;right:0;bottom:0;height:1px;background:var(--line-card)}
+.mp-row:last-child::after{display:none}
+.mp-row:active{background:var(--surface-2)}
+.mp-badge{font-size:calc(11.5px * var(--fs-scale));font-weight:800;min-width:20px;height:20px;border-radius:var(--r-pill);display:inline-flex;align-items:center;justify-content:center;padding:0 6px;background:var(--tint-blue);color:var(--ink-blue)}
+.mp-badge.is-alert{background:var(--tint-rose);color:var(--ink-rose-3)}
+.list-item{min-height:56px;border-bottom:1px solid var(--line-card);padding:12px 18px;background:transparent}
+.list-item:last-child{border-bottom:0}
+.list-item .li-main b{font-size:var(--t-row);font-weight:700;letter-spacing:-.02em}
+.list-item .li-main span{font-size:var(--t-cap2);color:var(--text-caption)}
+
+/* 31-5. 버튼 — 52px · 모서리 14px */
+.btn{border-radius:var(--r-btn);min-height:52px;font-size:calc(15.5px * var(--fs-scale));font-weight:800;letter-spacing:-.03em;padding:13px 16px}
+.btn-outline{background:var(--surface);border:1px solid var(--line-ctl);color:var(--ink);box-shadow:none}
+html[data-theme="dark"] .btn-outline{border-color:var(--line-ctl)}
+.btn-outline:active{background:var(--surface-2)}
+.btn-navy{background:var(--grad-brand);box-shadow:0 10px 22px -16px var(--shade-blue)}
+.btn-teal{background:var(--grad-brand);box-shadow:0 10px 22px -16px var(--shade-blue)}
+.btn-sm{min-height:44px;border-radius:12px;font-size:calc(14px * var(--fs-scale));padding:10px 14px}
+.btn-ghost{color:var(--ink-3)}
+.sec-link{font-size:calc(13.5px * var(--fs-scale));font-weight:700;color:var(--ink-link);letter-spacing:-.02em}
+
+/* 31-6. 입력 — 52px · 12px 모서리 · 얇은 테두리 */
+.input,select.input,textarea.input{min-height:52px;border-radius:12px;border:1px solid var(--line-ctl);background:var(--surface);font-size:calc(15.5px * var(--fs-scale));letter-spacing:-.01em;color:var(--ink);padding:0 14px}
+.input:focus,select.input:focus,textarea.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--tint-blue);outline:none}
+textarea.input{padding:12px 14px;line-height:1.6}
+.field > label,.form label,.su-field label{font-size:calc(13px * var(--fs-scale));font-weight:800;color:var(--ink-caption);letter-spacing:-.01em}
+
+/* 31-7. 알약·칩·세그먼트 — 같은 높이·같은 모서리 */
+.chip{min-height:36px;border-radius:var(--r-pill);border:1px solid var(--line-card);background:var(--surface);font-size:calc(13px * var(--fs-scale));font-weight:700;color:var(--ink-3);padding:0 13px;box-shadow:none}
+.chip.is-on{background:var(--ink-title);border-color:var(--ink-title);color:var(--on-dark);box-shadow:none}
+html[data-theme="dark"] .chip.is-on{background:var(--blue-strong);border-color:var(--blue-strong);color:#fff}
+html[data-theme="dark"] .pick.is-on,html[data-theme="dark"] .date-chip.is-on,html[data-theme="dark"] .slot.is-on,html[data-theme="dark"] .region-quick button.is-on{background:var(--blue-strong);border-color:var(--blue-strong);color:#fff}
+.pick,.date-chip,.slot,.region-quick button{border-radius:12px;border:1px solid var(--line-card);background:var(--surface);font-weight:700;box-shadow:none}
+.pick.is-on,.date-chip.is-on,.slot.is-on,.region-quick button.is-on{background:var(--ink-title);border-color:var(--ink-title);color:var(--on-dark);box-shadow:none}
+.segmented{background:var(--surface-3);border-radius:12px;padding:3px;gap:3px}
+.segmented button{min-height:40px;border-radius:10px;font-size:calc(13.5px * var(--fs-scale));font-weight:700;color:var(--ink-caption)}
+.segmented button.is-on{background:var(--surface);color:var(--ink-title);box-shadow:0 1px 2px var(--sh-seg);font-weight:800}
+.role-switch{border-radius:12px}
+.role-switch button.is-on{box-shadow:0 1px 2px var(--sh-seg);font-weight:800}
+.status,.tag{border-radius:8px;font-size:calc(11.5px * var(--fs-scale));font-weight:800;padding:4px 8px;letter-spacing:-.02em}
+.tag{background:var(--tint-blue);color:var(--ink-blue);border:0}
+/* 필터 칩·증상 칩 — 테두리 대신 옅은 면으로 구분(고른 것만 진한 면) */
+body .chip,body .pick,body .region-quick button{border-color:var(--line-ctl)!important;background:var(--surface)!important;color:var(--ink-3)!important;box-shadow:none!important}
+body .chip.is-on,body .pick.is-on{border-color:transparent!important;background:var(--ink-title)!important;color:var(--on-dark)!important}
+body .chip:disabled,body .pick:disabled{color:var(--ink-faint)!important;background:var(--surface-2)!important}
+html[data-theme="dark"] body .chip,html[data-theme="dark"] body .pick,html[data-theme="dark"] body .region-quick button{background:var(--surface-2)!important;border-color:var(--line-ctl)!important;color:var(--ink-3)!important}
+html[data-theme="dark"] body .chip.is-on,html[data-theme="dark"] body .pick.is-on{background:var(--blue-strong)!important;color:#fff!important}
+/* 관리자 콘솔 — 흰 면 위의 '처음 안내' 링크 */
+#screen-admin .admin-hero .sec-link{color:var(--ink-link)!important}
+
+/* 31-7b. 터치 바닥값 44px — 특이도 0(:where)이라 클래스가 준 더 큰 값(52·54px)을 이기지 않는다 */
+
+/* 31-8. 탭바 — 흰 유리 + 위 1px 선, 고른 탭만 파랑 */
+.tabbar{background:var(--surface-glass-strong);border-top:1px solid var(--line-card);box-shadow:none;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.tabbtn{font-size:calc(10.5px * var(--fs-scale));font-weight:700;color:var(--ink-caption);gap:3px;letter-spacing:-.02em}
+.tabbtn .tab-ico{width:30px;height:26px}
+.tabbtn .tab-ico svg{width:22px;height:22px;stroke-width:1.6}
+.tabbtn.is-active{color:var(--ink-link);font-weight:800}
+.tabbtn.is-active .tab-ico{background:transparent;color:var(--ink-link)}
+.tabbtn.is-active .tab-ico svg{stroke-width:1.9}
+
+/* 31-9. 시작 화면 — 하이버처럼: 브랜드 → 비주얼 한 장 → 굵은 두 줄 → 조용한 사실 → 큰 버튼 둘 */
+.gate{background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 20px calc(12px + env(safe-area-inset-bottom))}
+.gate-inner{max-width:392px}
+.gate-brand{gap:9px;padding-top:2px}
+.gate-brand-row{gap:8px}
+.gate-logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px;box-shadow:none}
+.gate-brand h1{font-size:calc(25px * var(--fs-scale));font-weight:800;letter-spacing:-.055em}
+.gate-region{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 9px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line-card);font-size:calc(12px * var(--fs-scale));font-weight:700;color:var(--ink-3);box-shadow:none;min-height:44px}
+.gate-region .ic{width:12px;height:12px}
+.hero62{margin:16px 0 0;border-radius:24px;background:linear-gradient(160deg,var(--blue-deep),var(--blue-mid));box-shadow:0 22px 44px -34px var(--shade-navy-4);overflow:hidden}
+.hero62-img{position:static;display:block;width:100%;height:clamp(150px,23vh,232px);object-fit:cover;object-position:62% 40%}
+.hero62::after{display:none}
+.hero62-cap{position:static;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:12px 0 0;padding:0;min-height:0;color:var(--ink)}
+.hero62-kicker{font-size:calc(13px * var(--fs-scale));font-weight:800;color:var(--ink-link);letter-spacing:-.01em}
+.hero62-cap b{font-size:calc(26px * var(--fs-scale));font-weight:800;line-height:1.3;letter-spacing:-.05em;color:var(--ink-title);text-shadow:none;word-break:keep-all}
+.hero62-cap small{font-size:calc(13.5px * var(--fs-scale));font-weight:600;color:var(--ink-caption);opacity:1;letter-spacing:-.01em}
+.gate-points{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:12px 0 0;padding:0 2px}
+.gate-point{background:none;border:0;padding:0;min-height:0;gap:7px;align-items:center}
+.gate-points .gate-point-ico{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--tint-blue);color:var(--ink-blue);box-shadow:none}
+.gate-points .gate-point-ico .ic{width:16px;height:16px;stroke-width:1.8}
+.gate-points .gate-point b{font-size:calc(12.5px * var(--fs-scale));font-weight:700;color:var(--ink-3);letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+.gate-bottom{margin-top:auto;padding-top:12px}
+.gate-note{margin:0 0 10px;font-size:calc(13px * var(--fs-scale));font-weight:700;color:var(--ink-caption);letter-spacing:-.02em}
+.gate-cta{min-height:54px;border-radius:16px;font-size:calc(17px * var(--fs-scale));font-weight:800;letter-spacing:-.03em;box-shadow:0 14px 28px -18px var(--shade-blue)}
+.gate-cta2{min-height:52px;margin-top:9px;border-radius:16px;font-size:calc(15.5px * var(--fs-scale));font-weight:800;border:1px solid var(--line-ctl);background:var(--surface);color:var(--ink);box-shadow:none}
+html[data-theme="dark"] .gate-cta2{border-color:var(--line-ctl)}
+.gate-quiet{margin-top:10px;gap:0 1px}
+.gate-q{font-size:calc(12.5px * var(--fs-scale));font-weight:700;color:var(--ink-caption);padding:9px 6px}
+.q-dot{color:var(--ink-faint-2)}
+.gate-legal{margin-top:8px;font-size:calc(11px * var(--fs-scale));line-height:1.6;color:var(--ink-caption)}
+@media(max-height:760px){
+  .hero62-img{height:clamp(150px,26vh,210px)}
+  .hero62-cap{margin-top:18px;gap:5px}
+  .hero62-cap b{font-size:calc(22px * var(--fs-scale))}
+  .gate-points{margin-top:16px}
+  .gate-bottom{padding-top:14px}
+}
+@media(max-width:340px){
+  .gate-points .gate-point b{font-size:calc(11.5px * var(--fs-scale))}
+  .hero62-cap b{font-size:calc(21px * var(--fs-scale))}
+}
+/* 낮은 화면(320×568~360×640) — 한 판에 들어오도록 여백·히어로·글자만 줄인다(구조·문구 불변) */
+@media(max-height:700px){
+  .gate{padding-top:calc(10px + env(safe-area-inset-top))}
+  .gate-brand{gap:6px}
+  .gate-logo{width:32px;height:32px;flex:0 0 32px;border-radius:10px}
+  .gate-brand h1{font-size:calc(22px * var(--fs-scale))}
+  .gate-region{display:none}
+  .hero62{margin-top:12px;border-radius:20px}
+  .hero62-img{height:100px}
+  .hero62-cap{margin-top:12px;gap:4px}
+  .hero62-kicker{display:none}
+  .hero62-cap b{font-size:calc(18px * var(--fs-scale));line-height:1.28}
+  .hero62-cap small{font-size:calc(12px * var(--fs-scale))}
+  .gate-points{margin-top:12px;gap:6px 8px}
+  .gate-points .gate-point-ico{width:24px;height:24px;flex:0 0 24px;border-radius:8px}
+  .gate-points .gate-point-ico .ic{width:14px;height:14px}
+  .gate-points .gate-point b{font-size:calc(11.5px * var(--fs-scale))}
+  .gate-bottom{padding-top:10px}
+  .gate-note{margin-bottom:7px;font-size:calc(12px * var(--fs-scale))}
+  .gate-cta{min-height:50px;border-radius:14px;font-size:calc(16px * var(--fs-scale))}
+  .gate-cta2{min-height:48px;margin-top:7px;border-radius:14px;font-size:calc(14.5px * var(--fs-scale))}
+  .gate-quiet{margin-top:6px}
+  .gate-q{font-size:calc(11.5px * var(--fs-scale));padding:8px 5px}
+  .gate-legal{margin-top:8px;font-size:calc(10.5px * var(--fs-scale));line-height:1.5}
+}
+
+/* 31-10. 로그인·가입 시트 — 머리는 하나, 부제는 한 줄, 버튼은 52px */
+#gateSheet .sheet-scroll{padding:6px 20px calc(22px + env(safe-area-inset-bottom))}
+#gateSheet .sheet-title{font-size:calc(22px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;margin-top:12px}
+#gateSheet .sheet-desc{font-size:calc(13.5px * var(--fs-scale));line-height:1.6;color:var(--ink-muted);margin-top:7px;letter-spacing:-.01em}
+#gateSheet .sheet-desc b{color:var(--ink-2);font-weight:800}
+#gateSheet .sheet-close-top{top:10px;right:12px}
+#gateSheet.su-step-2 .sheet-title,#gateSheet.su-step-2 .sheet-desc{display:none}
+#gateSheet.su-step-2 .su-prog{margin-top:16px}
+#signupFlow [data-su-step="1"] .su-title,#signupFlow [data-su-step="1"] .su-desc{display:none!important}
+#signupFlow .su-title{font-size:calc(20px * var(--fs-scale));font-weight:800;letter-spacing:-.04em;margin-top:14px;line-height:1.32}
+#signupFlow .su-desc{font-size:calc(13.5px * var(--fs-scale));line-height:1.6;color:var(--ink-muted);margin-top:6px;letter-spacing:-.01em}
+#signupFlow [data-su-step="1"] .su-field{margin-top:18px}
+.su-field{margin-top:14px}
+.su-field label{font-size:calc(13px * var(--fs-scale));font-weight:800;color:var(--ink-caption);margin-bottom:7px;letter-spacing:-.01em}
+.su-input{min-height:54px;border-radius:14px;border:1px solid var(--line-ctl);font-size:calc(19px * var(--fs-scale));font-weight:700;padding:0 15px;background:var(--surface)}
+.su-input::placeholder{font-size:calc(17px * var(--fs-scale));color:var(--ink-faint);font-weight:600}
+html[data-theme="dark"] .su-input{border-color:var(--line-ctl)}
+.su-cta{min-height:52px;margin-top:16px;border-radius:14px;font-size:calc(16.5px * var(--fs-scale));font-weight:800;box-shadow:0 12px 24px -18px var(--shade-blue)}
+.su-note{font-size:calc(12.5px * var(--fs-scale));line-height:1.6;color:var(--ink-caption);margin-top:10px}
+.su-prog{margin:4px 0 0}
+.su-prog i{height:3px;border-radius:var(--r-pill);background:var(--surface-3)}
+.su-prog i.on{background:var(--blue)}
+.su-stepno{margin:8px 0 0;font-size:calc(12px * var(--fs-scale));font-weight:800;color:var(--ink-faint);letter-spacing:.02em}
+.su-code{gap:7px;margin-top:12px}
+.su-code input{height:56px;border-radius:12px;border:1px solid var(--line-ctl);font-size:calc(22px * var(--fs-scale))}
+.gate-roles{gap:9px;margin-top:14px}
+.gate-roles-label{font-size:calc(12px * var(--fs-scale));font-weight:800;color:var(--ink-caption);letter-spacing:.02em}
+.role-card{border-radius:14px;border:1px solid var(--line-card);background:var(--surface);box-shadow:none;padding:14px 15px;min-height:60px}
+.role-card .role-body b{font-size:calc(15.5px * var(--fs-scale));font-weight:800;letter-spacing:-.03em}
+.role-card .role-body small{font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption)}
+.gate-phone{border-radius:16px;border:1px solid var(--line-card);background:var(--surface-2);padding:13px 14px 12px;margin-top:16px}
+.gate-phone .input{min-height:52px;font-size:calc(18px * var(--fs-scale))}
+.gate-demo{font-size:calc(11.5px * var(--fs-scale));color:var(--ink-caption);margin-top:8px}
+
+/* 31-11. 내 정보 — 하이버처럼 2열 요약 + 한 줄 목록 */
+#screen-mypage.screen.mypage-v6{padding:14px 20px 10px;background:var(--bg)}
+body.on-mypage #appHeader{display:flex}
+#screen-mypage .mp-top{background:var(--surface);border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:20px;margin-top:0}
+#screen-mypage .mp-top-row{align-items:flex-start;gap:12px}
+#screen-mypage .mp-aside{flex-direction:row;align-items:center;gap:8px}
+#screen-mypage .mp-eyebrow{font-size:calc(13px * var(--fs-scale));font-weight:600;color:var(--ink-caption);letter-spacing:-.01em;margin-bottom:5px}
+#screen-mypage .mp-eyebrow b{font-weight:800;color:var(--ink)}
+#screen-mypage .mp-title{font-size:calc(21px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;line-height:1.3;color:var(--ink-title)}
+#screen-mypage .mp-title .hh-hl{color:var(--ink-link)}
+#screen-mypage .mp-aside{gap:8px;display:flex;align-items:center;flex-direction:row;flex:0 0 auto}
+#screen-mypage .mp-symbol{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--tint-teal);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#screen-mypage .mp-symbol-svg{width:34px;height:31px}
+#screen-mypage .mp-gear{width:38px;height:38px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-card);color:var(--ink-3)}
+#screen-mypage .mp-gear .ic{width:18px;height:18px}
+#screen-mypage .mp-meta{display:grid;grid-template-columns:1fr 1px 1fr;align-items:stretch;gap:0;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-card)}
+#screen-mypage .mp-meta .sep{width:1px;background:var(--line-card);height:auto}
+#screen-mypage .mp-meta button{display:flex!important;white-space:normal!important;line-height:1.2!important;align-items:baseline;flex-wrap:wrap;gap:2px 5px;min-height:56px;padding:2px 0;text-align:left;background:none;border:0;color:var(--ink-3);font-size:calc(13.5px * var(--fs-scale));font-weight:700;letter-spacing:-.01em;align-content:center}
+#screen-mypage .mp-meta button:last-child{justify-content:flex-end;text-align:right;padding-left:4px}
+#screen-mypage .mp-meta button span{flex:1 1 100%;order:0;font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);font-weight:700}
+#screen-mypage .mp-meta button b{order:1;font-size:calc(22px * var(--fs-scale));font-weight:800;color:var(--ink-title);letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}
+#screen-mypage .mp-meta button em{order:2;font-style:normal;font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);font-weight:700}
+#screen-mypage .mp-guide-link{margin-top:14px;min-height:44px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface-2);border:0;font-size:calc(12px * var(--fs-scale));font-weight:700;color:var(--ink-3);text-decoration:none}
+#screen-mypage .mp-banner{margin-top:14px;min-height:52px;border-radius:14px;background:var(--tint-blue);border:0;box-shadow:none;padding:0 14px;text-align:left;font-size:calc(13.5px * var(--fs-scale));font-weight:700;color:var(--ink-blue);display:flex;align-items:center;gap:9px}
+#screen-mypage .mp-banner b{font-weight:800}
+#screen-mypage .mp-b-ico{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--surface);color:var(--ink-blue);display:flex;align-items:center;justify-content:center}
+#screen-mypage .mp-consult{margin:12px 0 0;justify-content:center;font-size:calc(12.5px * var(--fs-scale));font-weight:700;color:var(--ink-caption);min-height:44px;display:flex;align-items:center;gap:5px;background:none;border:0;border-radius:0;padding:0;text-decoration:none}
+#screen-mypage .mp-consult .ic{width:13px;height:13px}
+#screen-mypage .mp-list{margin-top:14px;padding:0}
+#screen-mypage .mp-fine{margin:14px 2px 4px;font-size:calc(11.5px * var(--fs-scale));color:var(--ink-caption);line-height:1.6}
+@media(min-width:900px){
+  #screen-mypage .mp-meta button b{font-size:calc(24px * var(--fs-scale))}
+}
+
+/* 31-12. 짙은 면이던 요약 카드를 흰 카드로 — 화면마다 검은 덩어리가 눈을 먼저 잡아끌지 않게 */
+.patient,.tp-hero,.admin-hero,.profile,.wallet-card,.side-card.is-tp,.notice{
+  background:var(--surface);color:var(--ink);border:1px solid var(--line-card);box-shadow:var(--sh-card);border-radius:var(--r-card)
+}
+.patient,.tp-hero,.profile{padding:18px}
+.patient .p-name,.tp-hero .tp-name,.profile .pf-name{color:var(--ink-title)}
+.patient .p-meta,.tp-hero .tp-meta,.profile .pf-meta{color:var(--ink-caption)}
+.patient .p-badge,.tp-hero .tp-status{background:var(--tint-blue);color:var(--ink-blue);border:0}
+.patient .p-prog-top,.tp-hero .tp-prog-top{color:var(--ink-caption)}
+.patient .p-prog-top b,.tp-hero .p-prog-top b{color:var(--ink)}
+.patient .p-bar,.tp-hero .p-bar{background:var(--surface-3)}
+.tp-hero::after,.admin-hero::after{display:none}
+.tp-hero .tp-avatar{background:var(--tint-blue);border:0;color:var(--ink-blue);box-shadow:none}
+.tp-hero .tp-status.is-on{background:var(--tint-teal);color:var(--ink-teal)}
+.tp-hero .tp-status.is-wait,.tp-hero .tp-status.is-warn{background:var(--tint-amber);color:var(--ink-amber)}
+.tp-hero .tp-local span{background:var(--surface-2);border:1px solid var(--line-card);color:var(--ink-3)}
+.admin-hero{background:var(--surface);color:var(--ink);padding:20px 18px}
+.admin-eyebrow{color:var(--ink-link)}
+.admin-hero h1{color:var(--ink-title)}
+.admin-hero p{color:var(--ink-caption)}
+.admin-stat{background:var(--surface-2);border:1px solid var(--line-card);border-radius:12px}
+.admin-stat b{color:var(--ink-title)}
+.admin-stat span{color:var(--ink-caption)}
+.notice{color:var(--ink);background:var(--tint-blue);border-color:transparent;box-shadow:none;border-radius:16px;padding:15px 16px}
+.notice .n-ico{background:var(--surface);color:var(--ink-blue)}
+.notice b{color:var(--ink-blue);font-size:calc(14.5px * var(--fs-scale))}
+.notice span{color:var(--ink-caption)}
+.notice .n-ico .ic{color:var(--ink-blue)}
+.p-anon{color:var(--ink-caption)}
+/* 선생님 목록 필터 — 바탕을 옅게 깔고, 고른 것만 진하게(테두리를 없애 눈이 편하게) */
+#screen-teachers .chip{background:var(--surface)!important;border-color:var(--line-ctl)!important;color:var(--ink-3)!important;font-weight:700;padding:0 13px;min-height:44px;box-shadow:none}
+#screen-teachers .chip.is-on{background:var(--ink-title)!important;color:var(--on-dark)!important;border-color:transparent!important;box-shadow:none}
+html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-strong)!important;color:#fff!important}
+#screen-teachers .chip:active{transform:none}
+/* 홈 다음 방문 카드 — 다른 카드와 같은 흰 면(파란 띠·파란 그라디언트는 겉는다) */
+#homeSummaryCard{background:var(--surface)!important;border:1px solid var(--line-card)!important;box-shadow:var(--sh-card)!important}
+#homeSummaryCard::before{display:none}
+.hs-hero .hs-rows,.hs-hero .hs-guide{border-top-color:var(--line-card)}
+#homeSummaryCard .hs-chips .status{background:var(--tint-teal);color:var(--ink-teal);border-color:transparent}
+.partner-banner{background:var(--grad-brand);box-shadow:0 20px 40px -28px var(--shade-blue);border-radius:var(--r-card)}
+.side-card.is-tp{color:var(--ink)}
+.side-card.is-tp b,.side-card.is-tp .sc-title{color:var(--ink-title)}
+.side-card.is-tp span,.side-card.is-tp p{color:var(--ink-caption)}
+.wallet-card{color:var(--ink)}
+.wallet-card .w-label{color:var(--ink-caption)}
+.wallet-card .w-amt,.wallet-card b{color:var(--ink-title)}
+.wallet-top{color:var(--ink-caption)}
+.wallet-name{color:var(--ink-title)}
+.wallet-count{color:var(--ink-title)}
+.wallet-count small{color:var(--ink-caption)}
+.wallet-meta{color:var(--ink-caption)}
+.wallet-card::after{display:none}
+.profile .pf-phone{color:var(--ink-caption)}
+.profile .avatar{background:var(--tint-blue);border:0;box-shadow:none;color:var(--ink-blue)}
+.profile .mem{background:var(--tint-blue);color:var(--ink-blue)}
+.profile::after{display:none}
+/* 토스트 — 어떤 화면 위에서도 읽히도록 진한 면 고정 */
+.toast{background:var(--toast-bg);color:var(--toast-ink);box-shadow:0 12px 30px -12px var(--shade-navy-3)}
+
+/* 31-13. 화면별 마감 — 같은 카드·같은 여백으로 보이도록 */
+#screen-teachers .trust-strip{border-radius:16px;border:1px solid var(--line-card);box-shadow:var(--sh-card);margin-top:14px}
+#screen-teachers .gps-bar{border-radius:14px;background:var(--surface);border:1px solid var(--line-card);box-shadow:var(--sh-card)}
+#screen-teachers .segmented,#screen-booking .segmented{margin-top:12px}
+#screen-booking .wstep-title,#screen-tp-schedule .sec-title{letter-spacing:-.04em}
+#screen-booking .wstep-sub{font-size:var(--t-sub);color:var(--ink-caption);line-height:1.6}
+#screen-journal .journal-card,#screen-journal .card{border-radius:var(--r-card)}
+#screen-tp-journal .card,#screen-tp-settle .card{border-radius:var(--r-card)}
+.admin-tabs .segmented,#screen-admin .segmented{margin-top:12px}
+#screen-admin .sec-head{margin-top:22px}
+.health-strip,.trust-strip,.mini-stats{border-radius:16px}
+
+/* 31-14. 움직임 — 통일된 전환(짧게) */
+.screen.is-active{animation:screenIn .22s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  .screen.is-active{animation:none}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5088,7 +5478,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="patient">
           <div class="p-top">
             <div>
-              <p class="p-name">김순자 어르신 <span class="fs-micro fw-600" style="color:var(--on-dark-3)">(가명)</span></p>
+              <p class="p-name">김순자 어르신 <span class="p-anon fs-micro fw-600">(가명)</span></p>
               <p class="p-meta">78세 · 뇌졸중 후 오른쪽 편마비 · 담당 박서준 선생님</p>
             </div>
             <span class="p-badge">주 2회 방문</span>
@@ -5260,17 +5650,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <div class="mp-text">
             <p class="mp-eyebrow"><b id="mpName">현수</b> 님은 현재</p>
             <h1 class="mp-title"><span class="hh-hl">건강한 회복</span> 중이에요</h1>
-            <p class="mp-meta">
-              <button type="button" id="mpBookLink">예약 내역 <b id="mpBookCount">1</b>건</button>
-              <span class="sep" aria-hidden="true">·</span>
-              <button type="button" id="mpPassLink">회차권 <b id="mpPassLeft">5</b>회 남음</button>
-            </p>
-            <button class="mp-guide-link" type="button" id="mpGuideLink">이용 가이드</button>
           </div>
           <div class="mp-aside">
-            <button class="mp-gear" type="button" id="mpSettings" aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet">
-              <svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>
-            </button>
             <div class="mp-symbol" aria-hidden="true">
               <svg viewBox="0 0 120 108" class="mp-symbol-svg">
                 <circle cx="62" cy="52" r="42" fill="var(--art-fill-2)"/>
@@ -5280,8 +5661,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <ellipse cx="62" cy="88" rx="19" ry="4" fill="var(--art-fill-4)"/>
               </svg>
             </div>
+            <button class="mp-gear" type="button" id="mpSettings" aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet">
+              <svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>
+            </button>
           </div>
         </div>
+        <p class="mp-meta">
+          <button type="button" id="mpBookLink"><span>예약 내역</span> <b id="mpBookCount">1</b><em>건</em></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" id="mpPassLink"><span>회차권</span> <b id="mpPassLeft">5</b><em>회 남음</em></button>
+        </p>
+        <button class="mp-guide-link" type="button" id="mpGuideLink">이용 가이드</button>
         <button class="mp-banner" type="button" id="mpInquiry">
           <span class="mp-b-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
           <span>궁금한 점이 있으신가요? <b>1:1 문의하기</b></span>
@@ -5877,7 +6267,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <h1>선생님 심사 콘솔</h1>
         <p>제출 서류 4종을 확인한 뒤 승인 또는 보완 요청을 처리해요. 처리 결과는 선생님 모드에 즉시 반영돼요.</p>
         <div class="admin-stats" id="adminStats"></div>
-        <button class="sec-link mt-10" type="button" data-tut-open style="color:var(--on-dark-2)">처음 안내 다시 보기</button>
+        <button class="sec-link mt-10" type="button" data-tut-open>처음 안내 다시 보기</button>
       </div>
 
       <!-- v46 · 넓은 화면: 왼쪽 = 오늘 할 일·예약 큐(내역), 오른쪽 = 운영 지표 요약 -->
@@ -6202,15 +6592,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
 
 
-    <!-- v62 · 히어로 — 브랜드 사진 한 장 + 타이포 위계로 첫인상을 만든다 -->
+    <!-- v63 · 히어로 — 사진 한 장, 그 아래 굵은 두 줄. (하이버처럼 비주얼과 카피를 나눈다) -->
     <figure class="hero62">
       <img class="hero62-img" id="gateHero" src="assets/hero-v62.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-      <figcaption class="hero62-cap">
-        <span class="hero62-kicker">집에서 만나는 재활</span>
-        <b>면허를 확인한 선생님이<br>우리 집으로 옵니다</b>
-        <small>이동 없이 1:1 · 방문 60분</small>
-      </figcaption>
     </figure>
+
+    <div class="hero62-cap">
+      <span class="hero62-kicker">집에서 만나는 재활</span>
+      <b>면허를 확인한 선생님이<br>우리 집으로 옵니다</b>
+      <small>이동 없이 1:1 · 방문 60분</small>
+    </div>
 
     <ul class="gate-points" id="gatePoints">
       <li class="gate-point">
@@ -21577,6 +21968,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var no = $('#suStepNo');
     if (no) no.textContent = step + ' / 3';
     var sheet = $('#gateSheet');
+    if (sheet) {
+      /* v63 · 2단계부터는 단계 제목이 머리말이 된다(제목이 두 번 겹치지 않게 시트 제목은 접는다) */
+      sheet.classList.toggle('su-step-2', Number(step) > 1);
+    }
     if (sheet) { var sc = sheet.querySelector('.sheet-scroll'); if (sc) sc.scrollTop = 0; }
     if (step === 1) { try { var p = $('#suPhone'); if (p) p.focus({ preventScroll: true }); } catch (e) {} }
     if (step === 2) { try { var c = $('#signupFlow [data-su-digit="1"]'); if (c) c.focus({ preventScroll: true }); } catch (e) {} }
@@ -21611,10 +22006,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var title = $('#gateSheetTitle'), desc = $('#gateSheetDesc');
     if (SU_INTENT === 'login') {
       if (title) title.textContent = '로그인';
-      if (desc) desc.innerHTML = '휴대폰 번호로 <b>10초</b> 만에 로그인하세요. 문자로 온 6자리만 넣으면 돼요.';
+      if (desc) desc.innerHTML = '휴대폰 번호로 <b>10초</b> 만에 로그인해요';
     } else {
       if (title) title.textContent = '예약 시작하기';
-      if (desc) desc.innerHTML = '휴대폰 번호만 있으면 돼요. 번호 확인 → 인증번호 → 이름, <b>세 화면</b>이면 가입과 예약이 함께 끝나요.';
+      if (desc) desc.innerHTML = '<b>세 화면</b>이면 가입과 예약이 끝나요';
     }
     /* 로그인은 한 화면이면 끝나므로 단계 표시(1/3)를 감춘다 */
     var prog = $('#signupFlow .su-prog'), stepno = $('#suStepNo');
@@ -22874,7 +23269,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '.week-chip', '.metric-tabs button', '.role-switch button'
   ].join(',');
   /* 작은 글자 링크 → 알약형 버튼 승격 */
-  var TOUCH_PILL_SEL = '.sec-link, #notifReadAll, .mp-guide-link, #mpBookLink, #mpPassLink, .back-link, .gate-link, .admin-docs-all, .sheet-beta-link';
+  var TOUCH_PILL_SEL = '.sec-link, #notifReadAll, .back-link, .gate-link, .admin-docs-all, .sheet-beta-link';
   /* 인접 컨트롤 사이 최소 간격을 맞출 컨테이너 */
   var TOUCH_GAP_SEL = '.chips, .segmented, .sym-chips, .req-btns, .admin-actions, .cf-actions, .wiz-nav, .week-chips, .time-chips, .filter-row, .mp-meta';
   /* 좁은 카드 안 CTA: 문구가 두 줄로 접히지 않게(행은 접히게) */
@@ -22915,6 +23310,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return null;
   }
 
+  /* v63 · 요소가 이미 정한 최소 높이(있으면) — 없으면 44px.
+     classList만 본다(matches는 nwsapi에서 느려 900개 요소를 훑을 때 부담). */
+  function touchFloor(el) {
+    var c = el.classList;
+    if (!c) return TOUCH_MIN;
+    if (c.contains('gate-cta')) return 54;
+    if (c.contains('gate-cta2')) return 52;
+    if (c.contains('su-cta')) return 52;
+    if (c.contains('hh-cta')) return 52;
+    if (c.contains('su-input')) return 54;
+    if (c.contains('input')) return 52;
+    if (c.contains('btn')) return c.contains('btn-sm') ? 44 : 52;
+    if (c.contains('mp-row') || c.contains('mp-guide-link') || c.contains('mp-consult')) return 44;
+    var par = el.parentElement;
+    if (par && par.classList && par.classList.contains('mp-meta')) return 56;
+    return TOUCH_MIN;
+  }
+
   function touchBox(el) {
     if (!el || el.nodeType !== 1) return;
     if (el.__ttSeen) return; /* 이미 계산한 요소는 건너뛴다(렌더마다 반복 계산 방지) */
@@ -22938,7 +23351,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       el.style.height = TOUCH_MIN + 'px';
       return;
     }
-    el.style.minHeight = TOUCH_MIN + 'px';
+    /* v63 · 인라인 44px는 '바닥값'이 아니라 덮어쓰기라, v62까지 54·52px CTA가 44px로 눌려 있었다.
+       제품이 정한 키를 가진 요소는 그 키로 바닥값을 잡는다(그 밖에는 44px). */
+    el.style.minHeight = touchFloor(el) + 'px';
     el.style.minWidth = TOUCH_MIN + 'px';
     if (tag === 'A' || tag === 'BUTTON' || el.getAttribute('role') === 'button') {
       if (!el.style.display) el.style.display = '';
@@ -22980,16 +23395,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     for (var sb = 0; sb < subs.length; sb++) subs[sb].style.wordBreak = 'keep-all';
     var banners = base.querySelectorAll('.mp-banner, .home-notice, .hh-cta');
     for (var bn = 0; bn < banners.length; bn++) banners[bn].style.wordBreak = 'keep-all';
-    /* 내 정보 머리의 '·' 구분자는 알약 버튼 사이에서 숨긴다 */
+    /* 내 정보 머리의 '·' 구분자는 알약 버튼 사이에서 숨긴다.
+       v63 · 2열 요약 칸(.mp-meta가 grid)은 칸 자체가 56px 터치 영역이라 손대지 않는다. */
     var meta = base.querySelectorAll('.mp-meta');
     for (var mt = 0; mt < meta.length; mt++) {
+      if (getComputedStyle(meta[mt]).display === 'grid') continue;
       meta[mt].style.display = 'flex';
       meta[mt].style.flexWrap = 'wrap';
       meta[mt].style.alignItems = 'center';
       meta[mt].style.gap = TOUCH_GAP_MIN + 'px';
     }
     var metaSeps = base.querySelectorAll('.mp-meta .sep');
-    for (var q = 0; q < metaSeps.length; q++) metaSeps[q].style.display = 'none';
+    for (var q = 0; q < metaSeps.length; q++) {
+      if (metaSeps[q].parentElement && getComputedStyle(metaSeps[q].parentElement).display === 'grid') continue;
+      metaSeps[q].style.display = 'none';
+    }
   }
 
   /* 검증용: 화면에 보이는 조작 요소 중 44×44 미만을 돌려준다(터치 영역 감사) */
