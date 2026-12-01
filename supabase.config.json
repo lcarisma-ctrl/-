@@ -1,0 +1,5 @@
+{
+  "_comment": "똑똑쌤 앱이 쓰는 Supabase 공개 설정. 여기 값은 브라우저에 그대로 들어가도 되는 공개 값이다(publishable 키·URL). service_role·솔라피 키는 절대 여기 넣지 않는다 — Edge Function secrets 에만 둔다.",
+  "url": "https://yeysiekzdtmykumyxqog.supabase.co",
+  "publishable_key": "sb_publishable_sJ0n4XNVrEOtPax111ga5A_15t5qR5R"
+}

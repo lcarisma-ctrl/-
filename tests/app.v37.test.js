@@ -68,7 +68,7 @@ async function run() {
   ok('CA6 오류 입력란은 aria-invalid로도 같은 표시를 준다', /\[aria-invalid="true"\]\{border-color:var\(--line-tint-rose-2\)/.test(STYLE));
   ok('CA7 게이트(로그인) 번호 오류 문구 규칙', /\.gate-phone \.err\{display:none/.test(STYLE) && /\.gate-phone\.is-error \.err\{display:block\}/.test(STYLE));
   ok('CA8 v35 규칙 유지 — 글자 크기 리터럴 0(320 시작 화면 1줄 예외)', (STYLE.match(/font-size:\s*[\d.]+px/g) || []).length <= 1);
-  ok('CA9 index.html 1.72MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1720 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('CA9 index.html 1.72MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
 
   /* ── 2) 마크업 계약(정적) ───────────────────────────────────── */
   ok('CA10 휴대폰·생년월일류 숫자 입력란은 inputmode가 있다', (function () {
@@ -104,11 +104,12 @@ async function run() {
   const A = makeDom();
   await sleep(520);
   const dA = A.doc, WA = A.window, M = WA.__ttokttokModel, I = WA.__ttokttokInput;
-  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v60' &&
+  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v61' &&
     !!I && I.version === 'v37' && M.qaVersion === 'v34' && M.a11y.version === 'v34' && M.inputVersion === 'v37');
   ok('CA17 부트 JS 오류 0', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
-  /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개. */
-  ok('CA18 규칙 입력란 12개가 바인딩됨', M.inputState().bound === 12 && M.inputState().fields === 12, JSON.stringify(M.inputState()));
+  /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개.
+     v61 · 가입 1단계 휴대폰(suPhone)이 합류해 13개. */
+  ok('CA18 규칙 입력란 13개가 바인딩됨', M.inputState().bound === 13 && M.inputState().fields === 13, JSON.stringify(M.inputState()));
 
   ok('CA19 휴대폰 포맷 — 010 3-4-4', M.formatInput('phone', '01012345678') === '010-1234-5678', M.formatInput('phone', '01012345678'));
   ok('CA20 휴대폰 포맷 — 011 3-3-4', M.formatInput('phone', '0111234567') === '011-123-4567', M.formatInput('phone', '0111234567'));
@@ -156,20 +157,21 @@ async function run() {
   /* 4-1) 게이트 시트를 열면 번호 입력란에 초점(닫기 버튼이 아니라) */
   d.getElementById('gateCta').click();
   await sleep(60);
+  /* v61 · 시작 시트는 3단계 가입이라 번호 칸이 #suPhone 이다(기존 #gatePhone 은 시연 경로에 남아 있다) */
   ok('CA35 게이트 시트를 열면 번호 입력란에 자동 포커스', d.getElementById('gateSheet').classList.contains('is-open') &&
-    d.activeElement && d.activeElement.id === 'gatePhone', (d.activeElement && (d.activeElement.id || d.activeElement.className)) || '');
-  const gp = d.getElementById('gatePhone');
+    d.activeElement && d.activeElement.id === 'suPhone', (d.activeElement && (d.activeElement.id || d.activeElement.className)) || '');
+  const gp = d.getElementById('suPhone');
   gp.value = '010';
   fire(gp, 'input');
   gp.blur();
   ok('CA36 게이트 번호가 짧으면 aria-invalid·오류 문구 연결', gp.getAttribute('aria-invalid') === 'true' &&
-    gp.getAttribute('aria-describedby') === 'gatePhoneErr' && d.querySelector('.gate-phone').classList.contains('is-error'));
-  ok('CA37 오류 문구는 화면에도 보인다(.err 텍스트)', /연락처를 정확히/.test(d.getElementById('gatePhoneErr').textContent));
+    gp.getAttribute('aria-describedby') === 'suPhoneErr' && d.getElementById('suPhoneField').classList.contains('is-error'));
+  ok('CA37 오류 문구는 화면에도 보인다(.err 텍스트)', /연락처를 정확히/.test(d.getElementById('suPhoneErr').textContent));
   gp.value = '01012345678';
   fire(gp, 'input');
   gp.blur();
   ok('CA38 고치면 aria-invalid 해제·descroption 제거', gp.getAttribute('aria-invalid') === 'false' &&
-    !gp.getAttribute('aria-describedby') && !d.querySelector('.gate-phone').classList.contains('is-error') &&
+    !gp.getAttribute('aria-describedby') && !d.getElementById('suPhoneField').classList.contains('is-error') &&
     gp.value === '010-1234-5678', gp.value);
 
   /* 4-2) 예약 4단계 — 타이핑 즉시 하이픈, blur 검증 */

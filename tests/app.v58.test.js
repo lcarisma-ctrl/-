@@ -43,10 +43,18 @@ function helpers(w, d) {
   const text = (s) => ($(s) ? $(s).textContent.replace(/\s+/g, ' ').trim() : '');
   return { $, $$, click, text };
 }
+/* v61 · 문자 인증 모드에서는 '세션 + 저장된 역할'이 있어야 시작 화면을 건너뛴다.
+   (세션 없이 역할만 남아 있으면 다시 로그인받는다) — 이 검증은 랜딩만 보므로 가짜 세션을 넣는다. */
+const FAKE_SESSION = JSON.stringify({
+  access_token: 'h.' + Buffer.from(JSON.stringify({ sub: 'test-uid-58' })).toString('base64url') + '.s',
+  refresh_token: 'rt_test_58',
+  expires_at: Math.floor(Date.now() / 1000) + 3600,
+  user: { id: 'test-uid-58', phone: '+821012345678' }
+});
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V58-01 app-version v58', /<meta name="app-version" content="v60">/.test(HTML));
+  ok('V58-01 app-version v58', /<meta name="app-version" content="v61">/.test(HTML));
   ok('V58-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V58-03 역할 카드 3종 + 둘러보기', /data-login="customer"/.test(HTML) && /data-login="therapist"/.test(HTML) && /data-login="admin"/.test(HTML) && /data-login="demo"/.test(HTML));
   ok('V58-04 저장 계정·GPS·정렬·오늘 방문 자리', /id="savedAccounts"/.test(HTML) && /id="gpsBar"/.test(HTML) && /id="teacherSort"/.test(HTML) && /id="tpToday"/.test(HTML));
@@ -121,7 +129,7 @@ async function run() {
   ok('V58-53 위치 사용 안내 문구', /저장하지 않/.test(a.text('#gpsBar')) || /저장하지 않/.test(HTML));
 
   /* 6) 도착 안내 — 선생님 출발/도착 → 보호자 */
-  let C = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'therapist', at: '2026-11-30T00:00:00Z' }) });
+  let C = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'therapist', at: '2026-11-30T00:00:00Z' }), ttokttok_auth_session_v1: FAKE_SESSION });
   await boot(C.window);
   const c = helpers(C.window, C.doc);
   ok('V58-60 선생님 가입은 오늘 방문 랜딩', C.window.__ttokttokRole.role === 'therapist' && c.$('#screen-tp-home').classList.contains('is-active'));
@@ -142,7 +150,7 @@ async function run() {
   ok('V58-65 도착 표시', /도착/.test(c.text('#homeArrival')));
 
   /* 7) 관리자 공지 */
-  let D = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'admin', at: '2026-11-30T00:00:00Z' }) });
+  let D = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'admin', at: '2026-11-30T00:00:00Z' }), ttokttok_auth_session_v1: FAKE_SESSION });
   await boot(D.window);
   const d = helpers(D.window, D.doc);
   d.$('#adminNoticeTitle').value = '12월 일정 안내';

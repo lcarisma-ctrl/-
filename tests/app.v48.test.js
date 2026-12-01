@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v60', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v61', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -258,7 +258,9 @@ async function run() {
   ok('G4 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('G5 백업 스키마 ttokttok.v23', /ttokttok\.v23/.test(HTML));
   ok('G6 시연용 배지', /시연용/.test(HTML));
-  ok('G7 외부 연결 없음(fetch/XMLHttpRequest/supabase)', !/\bfetch\(|XMLHttpRequest|supabase\.co/i.test(HTML));
+  /* v61 · 문자 인증 로그인은 똑똑쌤 Supabase 프로젝트로만 fetch 한다(그 밖의 외부 연결·XHR 없음) */
+  ok('G7 외부 연결 없음(똑똑쌤 Supabase 인증 외)', !/\bXMLHttpRequest/.test(HTML) &&
+    !/supabase\.co/.test(HTML.replace(/yeysiekzdtmykumyxqog\.supabase\.co/g, '')));
   ok('G8 문의 번호·상호 표기 유지', /031-919-8577/.test(HTML) && /상호 똑똑쌤/.test(HTML));
 
   /* ── 8) 중복 id·구조 ──────────────────────────────────────── */

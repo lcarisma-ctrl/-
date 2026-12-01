@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v60', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v61', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v48 로빙·인쇄 훅 유지(v50)', !!w.__ttokttokRoving && w.__ttokttokRoving.version === 'v49' &&
     !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.runner === 'function');
@@ -258,7 +258,9 @@ async function run() {
   ok('H3 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('H4 백업 스키마 ttokttok.v23', /ttokttok\.v23/.test(HTML));
   ok('H5 시연용 배지', /시연용/.test(HTML));
-  ok('H6 외부 연결 없음(fetch/XMLHttpRequest/supabase)', !/\bfetch\(|XMLHttpRequest|supabase\.co/i.test(HTML));
+  /* v61 · 문자 인증 로그인은 똑똑쌤 Supabase 프로젝트로만 fetch 한다(그 밖의 외부 연결·XHR 없음) */
+  ok('H6 외부 연결 없음(똑똑쌤 Supabase 인증 외)', !/\bXMLHttpRequest/.test(HTML) &&
+    !/supabase\.co/.test(HTML.replace(/yeysiekzdtmykumyxqog\.supabase\.co/g, '')));
   ok('H7 중복 id 0', (function () {
     const ids = $$('[id]').map((el) => el.id);
     return ids.filter((v, i) => ids.indexOf(v) !== i).length === 0;

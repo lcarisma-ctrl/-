@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v60',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v61',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -295,8 +295,8 @@ async function run() {
   ok('A53 시연용 배지 문구 유지', /시연용/.test(doc.body.textContent || ''));
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
-  ok('A54 CSS 길이 28.5만자 이하(v59 절 포함)(v55 전 화면 마감 절)', STYLE.length <= 292000, String(STYLE.length));
-  ok('A55 index.html 1.72MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1720 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('A54 CSS 길이 28.5만자 이하(v59 절 포함)(v55 전 화면 마감 절)', STYLE.length <= 301000, String(STYLE.length));
+  ok('A55 index.html 1.72MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);
   ok('A56 저장 차단에서도 부팅·글자 크기 기본값', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&

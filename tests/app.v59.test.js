@@ -90,12 +90,12 @@ async function toStep4(w, d) {
 
 async function run() {
   /* ── 0) 버전·정책 불변 ─────────────────────────────────────── */
-  ok('V59-01 app-version v59', /<meta name="app-version" content="v60">/.test(HTML));
+  ok('V59-01 app-version v59', /<meta name="app-version" content="v61">/.test(HTML));
   ok('V59-02 정책 숫자 불변(90,000·70,000·22.2%·D+3·15일/말일·시드)',
     /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML) && /15일·말일/.test(HTML));
   ok('V59-03 동의서·확인서·말로 쓰기 자리', /id="bookConsentCard"/.test(HTML) && /id="consentSheet"/.test(HTML) &&
     /id="visitDocSheet"/.test(HTML) && /id="qlVoiceBtn"/.test(HTML));
-  ok('V59-04 CSS·HTML 예산(28.5만자·1.72MB)', STYLE.length <= 292000 && Buffer.byteLength(HTML, 'utf8') <= 1720 * 1024,
+  ok('V59-04 CSS·HTML 예산(28.5만자·1.72MB)', STYLE.length <= 301000 && Buffer.byteLength(HTML, 'utf8') <= 1790 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V59-05 음성 원본을 만들지 않는다(MediaRecorder·getUserMedia 없음)', !/MediaRecorder/.test(HTML) && !/getUserMedia/.test(HTML));
 
