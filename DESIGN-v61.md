@@ -108,6 +108,26 @@
 - 함수는 훅 서명(standardwebhooks)을 검증하고, 실패하면 401로 거절한다. 인증번호는 로그·DB에 남기지 않으며 발송 결과(`sent`/`failed`)와 솔라피 오류 코드만 `phone_verifications.meta`에 남긴다.
 - **현재 막힌 것**: 솔라피 API 키에 **IP 허용 목록**이 걸려 있어 Supabase(서울 리전)에서 나가는 요청이 `403 허용되지 않은 IP`로 거절된다(문자 발송 0건). 임현수 님 결정으로 **서버용 새 API 키(IP 제한 없음)** 를 발급받아 secrets만 교체하면 바로 동작한다.
 
+### 7-1. 서버용 솔라피 키로 교체하는 절차 (새 키를 받으면)
+
+```bash
+# 1) 값은 셸 기록에 남기지 않도록 환경변수로만 넣는다
+export SUPABASE_ACCESS_TOKEN=<프로젝트 한정 Management API 토큰>
+cd work/ttokttok-ci-push
+
+# 2) 시크릿 두 개만 교체 (발신번호는 그대로)
+/workspace/scratch/ttokttok-auth/node_modules/.bin/supabase secrets set \
+  --project-ref yeysiekzdtmykumyxqog \
+  SOLAPI_API_KEY="$NEW_SOLAPI_KEY" SOLAPI_API_SECRET="$NEW_SOLAPI_SECRET"
+
+# 3) 발송 확인 — 임현수 님 번호로만
+curl -s -X POST "https://yeysiekzdtmykumyxqog.supabase.co/auth/v1/otp" \
+  -H "apikey: <publishable 키>" -H "Content-Type: application/json" \
+  -d '{"phone":"+821092188577","create_user":true,"channel":"sms"}'
+# → 200 이면 문자 도달. 실패하면 phone_verifications 의 meta.error 를 확인한다.
+#   (IP 제한: "허용되지 않은 IP", 잔액 부족: "Not enough cash" 등)
+```
+
 ## 8. 되돌리기 (시연 경로 보존)
 
 - `?auth=demo` (또는 `localStorage.ttokttok_auth_mode_v1='demo'`) → **기존 역할 카드 3개 가입 경로**가 그대로 나온다. 문자도 서버도 부르지 않는다.
