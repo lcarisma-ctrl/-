@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v60">
+<meta name="app-version" content="v61">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4185,6 +4185,120 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 @media(max-width:340px){.why-line{font-size:var(--fs-11h)}.goal-edit-row{flex-wrap:wrap}.goal-edit-row .input{flex:1 1 100%}}
 /* 가로모드(높이 480px 이하)에서는 목록이 먼저 보이게 — 근거 카드는 세로 화면에서 */
 @media(max-height:480px){#whyPickCard{display:none}}
+
+/* ─────────────────────────────────────────────────────────────────────
+   29. v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계
+     · 첫 화면: 「예약하기」(주) · 「전화로 도와드리기」(보조) 두 버튼, 가입은 예약 확정 직전
+     · 가입/로그인 시트: ① 번호 → ② 인증번호 6자리 → ③ 이름 + 「전체 동의하고 시작」
+     · 본문 17~18px · 버튼 56px · 터치 44px · 한 화면 입력 칸 2개 이하
+     기존 클래스(.gate-cta·.gate-link·.sheet·.input)는 그대로 두고 덧붙이기만 한다.
+   ───────────────────────────────────────────────────────────────────── */
+.gate-cta2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:10px;border-radius:15px;background:var(--surface);border:1.5px solid var(--line-strong);color:var(--ink-title);font-size:var(--fs-18);font-weight:800;letter-spacing:-.03em;box-shadow:0 1px 2px var(--shade-1);transition:transform .12s var(--ease)}
+.gate-cta2:active{transform:scale(.985)}
+.gate-cta2 .ic{width:20px;height:20px;stroke-width:1.7;color:var(--ink-blue-2)}
+.gate-teacher{display:block;margin:10px auto 0;min-height:44px;padding:10px 6px;background:none;color:var(--text-muted);font-size:var(--fs-14h);font-weight:700;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:3px}
+.gate-teacher:active{opacity:var(--press-op)}
+
+/* hidden 속성이 클래스의 display 보다 약해 보이던 곳 — 모드에 따라 확실히 감춘다 */
+#gatePhoneBlock[hidden],#gateRoles[hidden],#gateRoleNote[hidden],#gateOtherPhone[hidden],
+#savedAccounts[hidden],#signupFlow[hidden],#demoLoginBlock[hidden]{display:none!important}
+
+/* 가입·로그인 3단계 (시트 안) */
+.su{display:block}
+.su[hidden]{display:none!important}
+.su-prog{display:flex;align-items:center;gap:6px;margin:2px 0 0}
+.su-prog i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--tint-blue-2);transition:background .2s var(--ease)}
+.su-prog i.on{background:var(--blue)}
+.su-stepno{margin:10px 0 0;font-size:var(--fs-13);font-weight:800;color:var(--ink-link);letter-spacing:.02em}
+.su-title{font-size:var(--fs-24);font-weight:800;letter-spacing:-.035em;color:var(--ink);margin-top:6px;line-height:1.3}
+.su-desc{font-size:var(--fs-17);line-height:1.62;color:var(--text-muted);margin-top:8px;letter-spacing:-.02em}
+.su-desc b{color:var(--ink-2)}
+.su-field{margin-top:16px}
+.su-field label{display:block;font-size:var(--fs-15);font-weight:800;color:var(--ink-2);margin-bottom:8px;letter-spacing:-.01em}
+.su-input{width:100%;min-height:58px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:var(--fs-21);font-weight:700;letter-spacing:-.01em}
+.su-input::placeholder{color:var(--ink-caption);font-weight:600;font-size:var(--fs-18)}
+.su-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--tint-blue)}
+.su-input.is-error,.su-field.is-error .su-input{border-color:var(--danger-ink)}
+.su-field.is-error .su-err{display:block}
+.su-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:16px;border-radius:16px;background:var(--grad-brand);color:var(--on-dark);font-size:var(--fs-18);font-weight:800;letter-spacing:-.03em;box-shadow:0 16px 28px -16px var(--shade-blue);transition:transform .12s var(--ease),opacity .15s}
+.su-cta:active{transform:scale(.99)}
+.su-cta[disabled]{opacity:.5;box-shadow:none}
+.su-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 6px;background:none;color:var(--ink-link);font-size:var(--fs-15h);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.su-links{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.su-links .gate-sep{width:1px;height:12px;background:var(--tint-blue-3)}
+.su-err{margin:10px 0 0;font-size:var(--fs-15h);font-weight:700;color:var(--danger-ink);line-height:1.5}
+.su-err:empty{display:none}
+.su-cta-start{margin-top:14px}
+.su-note{margin-top:12px;font-size:var(--fs-14h);line-height:1.6;color:var(--text-caption);letter-spacing:-.01em}
+.su-code{display:flex;gap:8px;margin-top:14px}
+.su-code input{flex:1 1 0;min-width:0;height:60px;text-align:center;font-size:var(--fs-24);font-weight:800;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:0}
+.su-code input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--tint-blue)}
+.su-code input.is-error{border-color:var(--danger-ink)}
+.su-timer{margin-top:12px;font-size:var(--fs-15);font-weight:700;color:var(--text-caption);text-align:center}
+.su-timer b{color:var(--ink-link);font-variant-numeric:tabular-nums}
+.su-consent{margin-top:14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface-2);overflow:hidden}
+.su-consent-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 15px;background:none;text-align:left;color:var(--ink);font-size:var(--fs-16h);font-weight:800;letter-spacing:-.02em}
+.su-consent-head .su-doc{width:20px;height:20px;color:var(--ink-blue-2);flex:0 0 20px}
+.su-req{font-style:normal;font-size:var(--fs-12h);font-weight:800;color:var(--ink-link);background:var(--tint-blue);border-radius:var(--r-pill);padding:3px 7px;margin-left:4px;white-space:nowrap}
+.su-consent-head .su-chev{margin-left:auto;width:18px;height:18px;color:var(--ink-caption);transition:transform .2s var(--ease)}
+.su-consent-head[aria-expanded="true"] .su-chev{transform:rotate(180deg)}
+.su-consent-body{padding:0 15px 14px}
+.su-consent-body[hidden]{display:none!important}
+.su-consent-body h4{margin:10px 0 4px;font-size:var(--fs-15h);font-weight:800;color:var(--ink-2)}
+.su-consent-body p{margin:0 0 6px;font-size:var(--fs-14h);line-height:1.65;color:var(--ink-3);letter-spacing:-.01em}
+.su-opt{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-strong);min-height:44px;width:100%;background:none;text-align:left}
+.su-opt-body{flex:1;font-size:var(--fs-15h);line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
+.su-opt-body small{display:block;margin-top:2px;font-size:var(--fs-13h);color:var(--text-caption);font-weight:600}
+.su-chk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--surface);color:transparent}
+.su-chk.on{background:var(--blue);border-color:var(--blue);color:var(--on-dark)}
+.su-chk .ic{width:15px;height:15px;stroke-width:2.4}
+.su-only{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* v61 · 낮은 화면(≤700px)에서도 첫 화면 한 판에 — 두 버튼·하단 링크·법적 고지까지 */
+/* v61 · 버튼이 둘로 늘어 시작 화면이 길어졌다 — 흔한 휴대폰 높이(≤880px)에서 한 판에 들어오게 */
+@media(max-height:880px){
+  .gate-points{margin-top:10px;gap:5px}
+  .gate-point{padding:7px 11px;gap:9px;border-radius:13px}
+  .gate-point-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+  .gate-point b{font-size:var(--fs-15)}
+  .gate-bottom{padding-top:12px}
+  .gate-cta2{margin-top:8px}
+  .gate-teacher{margin-top:6px;padding:8px 6px;font-size:var(--fs-13h)}
+}
+/* 아주 낮은 화면(≤640px)에서는 네 번째 장점만 접어 두 버튼·법적 고지를 한 판에 */
+@media(max-height:640px){
+  .gate-point:nth-child(4){display:none}
+  .gate-tip{font-size:var(--fs-11h);padding:5px 10px;margin-bottom:6px}
+}
+@media(max-height:700px){
+  .gate{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .gate-brand{padding-top:0}
+  .gate-brand h1{font-size:var(--fs-24)}
+  .gate-logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
+  .gate-points{margin-top:8px;gap:3px}
+  .gate-point{padding:4px 10px;gap:9px;border-radius:12px;min-height:44px}
+  .gate-point-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px}
+  .gate-point-ico .ic{width:17px;height:17px}
+  .gate-point b{font-size:var(--fs-14)}
+  .gate-point p{display:none}
+  .gate-tip{font-size:var(--fs-12);padding:7px 12px;margin-bottom:8px}
+  .gate-bottom{padding-top:12px}
+  .gate-cta{min-height:52px;font-size:var(--fs-16h)}
+  .gate-cta2{min-height:52px;font-size:var(--fs-16h);margin-top:8px}
+  .gate-teacher{margin-top:6px;padding:8px 6px;font-size:var(--fs-13h)}
+  .gate-legal{margin-top:6px;font-size:var(--fs-11);line-height:1.45}
+  .gate-links{margin-top:4px}
+}
+@media(max-width:340px){
+  .su-title{font-size:var(--fs-21)}
+  .su-desc{font-size:var(--fs-16)}
+  .su-code{gap:5px}
+  .su-code input{height:54px;font-size:var(--fs-21);border-radius:12px}
+  .su-input{font-size:var(--fs-19)}
+}
+@media(max-height:600px){
+  .gate-cta2{min-height:52px;font-size:var(--fs-16h)}
+  .gate-teacher{margin-top:6px;padding:8px 6px}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6050,12 +6164,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     <div class="gate-bottom">
       <div class="gate-tip" id="gateTip">지금 시작하면 첫 1:1 방문 평가는 무료</div>
-      <button class="gate-cta" type="button" id="gateCta">휴대폰 번호로 시작하기</button>
+      <button class="gate-cta" type="button" id="gateCta">예약하기</button>
+      <button class="gate-cta2" type="button" id="gateCall"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화로 도와드리기</button>
       <div class="gate-links">
         <button class="gate-link is-primary" type="button" id="gateRegionLink">서비스 지역 확인하기</button>
         <span class="gate-sep" aria-hidden="true"></span>
-        <button class="gate-link" type="button" data-login="demo">로그인 없이 둘러보기</button>
+        <button class="gate-link" type="button" id="gateSignupLink">로그인</button>
+        <span class="gate-sep" aria-hidden="true"></span>
+        <button class="gate-link" type="button" data-login="demo">둘러보기</button>
       </div>
+      <button class="gate-teacher" type="button" id="gateTeacherLink" data-partner="apply">선생님으로 지원하기</button>
       <p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 발급 진행 중 · 문의 <span class="nb">031-919-8577</span></span></p>
     </div>
   </div>
@@ -6068,8 +6186,81 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-gate-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="gateSheetTitle">휴대폰 번호로 시작하기</h2>
-      <p class="sheet-desc">번호를 확인하고 이용할 화면을 고르면 <b>그 화면으로 가입</b>돼요.<br>다음부터는 고른 화면으로 바로 시작해요.</p>
-      <!-- v58 · 이 기기에 저장된 계정 — 이름·뒷자리·역할을 보고 바로 들어간다. -->
+      <p class="sheet-desc" id="gateSheetDesc">번호를 확인하고 이용할 화면을 고르면 <b>그 화면으로 가입</b>돼요.<br>다음부터는 고른 화면으로 바로 시작해요.</p>
+
+      <!-- v61 · 원테이크 가입·로그인 3단계 — 번호 → 인증번호 6자리 → 이름+동의 -->
+      <div id="signupFlow" class="su" hidden>
+        <div class="su-prog" aria-hidden="true"><i data-su-bar="1"></i><i data-su-bar="2"></i><i data-su-bar="3"></i></div>
+        <p class="su-stepno" id="suStepNo">1 / 3</p>
+
+        <section class="su" data-su-step="1" aria-labelledby="suT1">
+          <h3 class="su-title" id="suT1">휴대폰 번호를 넣어 주세요</h3>
+          <p class="su-desc">예약 소식과 선생님 안내를 이 번호로 보내 드려요.</p>
+          <div class="su-field" id="suPhoneField">
+            <label for="suPhone">휴대폰 번호</label>
+            <input class="su-input" id="suPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" enterkeyhint="done" data-tt-rule="phone">
+            <p class="su-err err" id="suPhoneErr" role="alert" aria-live="assertive"></p>
+          </div>
+          <button class="su-cta" type="button" id="suSend">인증번호 받기</button>
+          <p class="su-note" id="suPhoneNote">이미 쓰고 계신 번호라면 그대로 이어져요. 인증 문자는 1회만 보내 드려요.</p>
+        </section>
+
+        <section class="su" data-su-step="2" aria-labelledby="suT2" hidden>
+          <h3 class="su-title" id="suT2">문자로 온 6자리를 넣어 주세요</h3>
+          <p class="su-desc" id="suCodeLead">문자로 보내 드렸어요.</p>
+          <div class="su-code" id="suCodeBox" role="group" aria-label="인증번호 6자리">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" data-su-digit="1" aria-label="인증번호 1번째 자리">
+            <input type="text" inputmode="numeric" maxlength="1" data-su-digit="2" aria-label="인증번호 2번째 자리">
+            <input type="text" inputmode="numeric" maxlength="1" data-su-digit="3" aria-label="인증번호 3번째 자리">
+            <input type="text" inputmode="numeric" maxlength="1" data-su-digit="4" aria-label="인증번호 4번째 자리">
+            <input type="text" inputmode="numeric" maxlength="1" data-su-digit="5" aria-label="인증번호 5번째 자리">
+            <input type="text" inputmode="numeric" maxlength="1" data-su-digit="6" aria-label="인증번호 6번째 자리">
+          </div>
+          <p class="su-err" id="suCodeErr" role="alert" aria-live="assertive"></p>
+          <button class="su-cta" type="button" id="suVerify" disabled>인증하고 계속</button>
+          <p class="su-timer" id="suTimer" aria-live="polite"></p>
+          <div class="su-links">
+            <button class="su-link" type="button" id="suResend" disabled>인증번호 다시 받기</button>
+            <span class="gate-sep" aria-hidden="true"></span>
+            <button class="su-link" type="button" id="suEditPhone">번호 고치기</button>
+          </div>
+        </section>
+
+        <section class="su" data-su-step="3" aria-labelledby="suT3" hidden>
+          <h3 class="su-title" id="suT3">이름만 알려 주세요</h3>
+          <p class="su-desc">예약할 때 선생님이 뵐 이름이에요.</p>
+          <div class="su-field">
+            <label for="suName">이름</label>
+            <input class="su-input" id="suName" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자" enterkeyhint="done">
+          </div>
+          <p class="su-err" id="suNameErr" role="alert" aria-live="assertive"></p>
+
+          <div class="su-consent">
+            <button class="su-consent-head" type="button" id="suConsentToggle" aria-expanded="false" aria-controls="suConsentBody">
+              <svg class="ic su-doc" aria-hidden="true"><use href="#i-doc"/></svg>
+              <span>이용약관·개인정보 수집·이용 동의 <em class="su-req">필수</em></span>
+              <svg class="ic su-chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+            </button>
+            <div class="su-consent-body" id="suConsentBody" hidden>
+              <h4>이용약관 (필수)</h4>
+              <p>똑똑쌤은 방문 운동 서비스를 연결하는 플랫폼이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>
+              <h4>개인정보 수집·이용 (필수)</h4>
+              <p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 탈퇴하거나 목적을 다하면 30일 안에 지웁니다.</p>
+            </div>
+          </div>
+
+          <button class="su-cta su-cta-start" type="button" id="suStart">전체 동의하고 시작</button>
+          <p class="su-note">이 버튼을 누르면 <b>이용약관</b>과 <b>개인정보 수집·이용</b>(필수 2개)에 동의해요.<br>만 14세 이상만 가입할 수 있어요.</p>
+
+          <button class="su-opt" type="button" id="suOpt" aria-pressed="false">
+            <span class="su-chk" id="suOptChk" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="su-opt-body">광고성 정보 받기 (선택)<small>안 받아도 괜찮아요 · 언제든 끌 수 있어요</small></span>
+          </button>
+        </section>
+      </div>
+
+      <!-- 기존 시연·데모 가입 경로 — authMode()==='demo' 일 때만 보인다(되돌릴 수 있게 남겨 둔다) -->
+      <div id="demoLoginBlock">
       <div id="savedAccounts" class="saved-accounts" hidden></div>
       <div class="gate-phone" id="gatePhoneBlock">
         <label for="gatePhone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>휴대폰 번호</label>
@@ -6097,6 +6288,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <p class="region-hint" id="gateRoleNote">보호자·선생님·관리자(시연용) 화면은 언제든 상단에서 바꿀 수 있어요.<br><button class="gate-link mt-6" type="button" data-login="demo">가입 없이 둘러보기</button></p>
       <button class="gate-other" type="button" id="gateOtherPhone" hidden>다른 번호로 시작</button>
+      </div><!-- /demoLoginBlock -->
     </div>
   </div>
 </div>
@@ -21077,6 +21269,541 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
   } catch (e) {}
 
+  /* ===================================================================
+     v61 · 휴대폰 문자 인증 로그인 (Supabase Auth + 솔라피 문자 훅)
+     ─────────────────────────────────────────────────────────────────
+     · 단일 HTML 파일이라 supabase-js 를 싣지 않고 GoTrue REST 를 직접 부른다.
+       POST {url}/auth/v1/otp      → 인증번호 발송(Supabase Auth → Send SMS Hook → 솔라피)
+       POST {url}/auth/v1/verify   → 인증번호 확인 → 세션(access/refresh) 발급
+       POST {url}/auth/v1/token?grant_type=refresh_token → 세션 갱신
+     · 세션은 이 기기에 저장하고 만료 60초 전에 자동 갱신한다(새로고침·재방문에도 유지).
+     · 인증이 설정되지 않았거나 ?auth=demo 로 열면 기존 시연(데모) 가입 경로를 그대로 쓴다.
+     =================================================================== */
+  var TT_AUTH = (function () {
+    var CFG = {
+      url: 'https://yeysiekzdtmykumyxqog.supabase.co',
+      key: 'sb_publishable_sJ0n4XNVrEOtPax111ga5A_15t5qR5R'
+    };
+    var SK = 'ttokttok_auth_session_v1';
+    function configured() {
+      return !!(CFG.url && CFG.key && /^https:\/\//.test(CFG.url) && CFG.key.indexOf('__') !== 0);
+    }
+    function nowSec() { return Math.floor(Date.now() / 1000); }
+    function read() {
+      var raw = null;
+      try { raw = SafeStorage.getItem(SK); } catch (e) { return null; }
+      if (!raw) return null;
+      try {
+        var s = JSON.parse(raw);
+        return (s && s.access_token && s.refresh_token) ? s : null;
+      } catch (e) { return null; }
+    }
+    function write(s) { try { SafeStorage.setItem(SK, JSON.stringify(s)); } catch (e) {} }
+    function clear() { try { SafeStorage.removeItem(SK); } catch (e) {} }
+    function expiresAt(s) {
+      var e = Number(s && s.expires_at);
+      if (e) return e;
+      return nowSec() + Number((s && s.expires_in) || 3600);
+    }
+    function usable(s) { return !!s && !!s.access_token && expiresAt(s) - 60 > nowSec(); }
+    function uidOf(s) {
+      try {
+        var part = String((s && s.access_token) || '').split('.')[1];
+        if (!part) return '';
+        part = part.replace(/-/g, '+').replace(/_/g, '/');
+        while (part.length % 4) part += '=';
+        var json = decodeURIComponent(escape(atob(part)));
+        var obj = JSON.parse(json);
+        return String(obj.sub || '');
+      } catch (e) { return ''; }
+    }
+    function toSession(d) {
+      if (!d || !d.access_token) return null;
+      var s = {
+        access_token: d.access_token,
+        refresh_token: d.refresh_token,
+        token_type: d.token_type || 'bearer',
+        expires_at: expiresAt(d),
+        user: { id: (d.user && d.user.id) || '', phone: (d.user && d.user.phone) || '' },
+        saved_at: new Date().toISOString()
+      };
+      if (!s.user.id) s.user.id = uidOf(s);
+      write(s);
+      return s;
+    }
+    function api(path, method, body, token) {
+      var url = CFG.url + path;
+      var headers = { apikey: CFG.key, 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      return fetch(url, {
+        method: method || 'GET',
+        headers: headers,
+        body: body ? JSON.stringify(body) : undefined
+      }).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = text ? JSON.parse(text) : null; } catch (e) { data = { raw: text }; }
+          if (!res.ok) {
+            var msg = (data && (data.msg || data.error_description || data.message || data.error)) || ('HTTP ' + res.status);
+            var err = new Error(String(msg));
+            err.status = res.status;
+            err.code = (data && (data.error_code || data.code)) || '';
+            throw err;
+          }
+          return data;
+        });
+      });
+    }
+    return {
+      config: CFG,
+      configured: configured,
+      session: read,
+      usable: usable,
+      uid: uidOf,
+      clear: clear,
+      token: function () { var s = read(); return s ? s.access_token : ''; },
+      requestOtp: function (phone) {
+        return api('/auth/v1/otp', 'POST', { phone: phone, create_user: true, channel: 'sms' });
+      },
+      verifyOtp: function (phone, token) {
+        return api('/auth/v1/verify', 'POST', { type: 'sms', phone: phone, token: token }).then(toSession);
+      },
+      refresh: function () {
+        var s = read();
+        if (!s || !s.refresh_token) return Promise.resolve(null);
+        return api('/auth/v1/token?grant_type=refresh_token', 'POST', { refresh_token: s.refresh_token })
+          .then(toSession)
+          .catch(function () { clear(); return null; });
+      },
+      /* 세션을 지금 쓸 수 있으면 그대로, 만료됐으면 갱신해서 돌려준다. */
+      ensure: function () {
+        var s = read();
+        if (!s) return Promise.resolve(null);
+        if (usable(s)) return Promise.resolve(s);
+        return this.refresh();
+      },
+      logout: function () {
+        var s = read();
+        if (!s) { clear(); return Promise.resolve(); }
+        return api('/auth/v1/logout', 'POST', {}, s.access_token)
+          .catch(function () {})
+          .then(function () { clear(); });
+      },
+      /* PostgREST — 로그인 사용자의 토큰으로만 부른다(RLS가 권한을 판단). */
+      rest: function (path, method, body, prefer) {
+        var s = read();
+        if (!s) return Promise.reject(new Error('로그인이 필요해요.'));
+        var headers = { apikey: CFG.key, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' };
+        if (prefer) headers.Prefer = prefer;
+        return fetch(CFG.url + '/rest/v1' + path, {
+          method: method || 'GET', headers: headers, body: body ? JSON.stringify(body) : undefined
+        }).then(function (res) {
+          return res.text().then(function (text) {
+            var data = null; try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+            if (!res.ok) {
+              var err = new Error((data && (data.message || data.hint)) || ('HTTP ' + res.status));
+              err.status = res.status; throw err;
+            }
+            return data;
+          });
+        });
+      }
+    };
+  })();
+
+  /* 인증 모드 — real(문자 인증) | demo(시연). ?auth=demo 로 되돌린다. */
+  var AUTH_MODE_KEY = 'ttokttok_auth_mode_v1';
+  function authMode() {
+    var forced = '';
+    try { forced = String((/[?&]auth=([a-z]+)/.exec(String((window.location && window.location.search) || '')) || [])[1] || ''); } catch (e) { forced = ''; }
+    if (forced === 'demo') return 'demo';
+    if (forced === 'otp' || forced === 'real') return 'real';
+    try { if (SafeStorage.getItem(AUTH_MODE_KEY) === 'demo') return 'demo'; } catch (e) {}
+    return TT_AUTH.configured() ? 'real' : 'demo';
+  }
+  function authReal() { return authMode() === 'real'; }
+
+  /* ---------------- 원테이크 가입·로그인 3단계 ---------------- */
+  var SU = {
+    step: 1, phone: '', e164: '', sentAt: 0, timer: null, busy: false,
+    marketing: false, name: '', session: null
+  };
+  function suEl(sel) { return $('#signupFlow ' + sel) || $(sel); }
+  function suDigits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+  function suFmt(v) {
+    var d = suDigits(v).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function suE164(v) {
+    var d = suDigits(v);
+    if (d.indexOf('82') === 0) return '+' + d;
+    if (d.charAt(0) === '0') return '+82' + d.slice(1);
+    return '+' + d;
+  }
+  function suMask(v) {
+    var d = suDigits(v);
+    if (d.length < 7) return d;
+    return d.slice(0, 3) + '-••••-' + d.slice(-4);
+  }
+  function suErr(sel, msg) {
+    var el = suEl(sel);
+    if (el) el.textContent = msg || '';
+    try { if (msg) { if (window.__ttokttokA11y) window.__ttokttokA11y(msg); } } catch (e) {}
+  }
+  function suShow(step) {
+    SU.step = step;
+    $$('#signupFlow [data-su-step]').forEach(function (sec) {
+      sec.hidden = String(sec.getAttribute('data-su-step')) !== String(step);
+    });
+    $$('#signupFlow [data-su-bar]').forEach(function (bar) {
+      bar.classList.toggle('on', Number(bar.getAttribute('data-su-bar')) <= step);
+    });
+    var no = $('#suStepNo');
+    if (no) no.textContent = step + ' / 3';
+    var sheet = $('#gateSheet');
+    if (sheet) { var sc = sheet.querySelector('.sheet-scroll'); if (sc) sc.scrollTop = 0; }
+    if (step === 1) { try { var p = $('#suPhone'); if (p) p.focus({ preventScroll: true }); } catch (e) {} }
+    if (step === 2) { try { var c = $('#signupFlow [data-su-digit="1"]'); if (c) c.focus({ preventScroll: true }); } catch (e) {} }
+    if (step === 3) { try { var n = $('#suName'); if (n) n.focus({ preventScroll: true }); } catch (e) {} }
+    try { window.__ttokttokSignup61 = { step: step, phone: SU.e164 }; } catch (e) {}
+  }
+  function suReset(keepPhone) {
+    SU.busy = false;
+    SU.marketing = false;
+    SU.session = null;
+    if (!keepPhone) SU.phone = '';
+    if (SU.timer) { clearInterval(SU.timer); SU.timer = null; }
+    var p = $('#suPhone');
+    if (p) { p.value = keepPhone ? SU.phone : ''; p.classList.remove('is-error'); p.removeAttribute('aria-invalid'); }
+    $$('#signupFlow [data-su-digit]').forEach(function (inp) { inp.value = ''; inp.classList.remove('is-error'); });
+    var nm = $('#suName'); if (nm) nm.value = '';
+    suErr('#suPhoneErr', ''); suErr('#suCodeErr', ''); suErr('#suNameErr', '');
+    var v = $('#suVerify'); if (v) v.disabled = true;
+    var r = $('#suResend'); if (r) { r.disabled = true; r.textContent = '인증번호 다시 받기'; }
+    var t = $('#suTimer'); if (t) t.textContent = '';
+    var opt = $('#suOpt'); if (opt) opt.setAttribute('aria-pressed', 'false');
+    var chk = $('#suOptChk'); if (chk) chk.classList.remove('on');
+    var body = $('#suConsentBody'); if (body) body.hidden = true;
+    var tog = $('#suConsentToggle'); if (tog) tog.setAttribute('aria-expanded', 'false');
+    var btn = $('#suSend'); if (btn) btn.disabled = false;
+    var start = $('#suStart'); if (start) start.disabled = false;
+  }
+  function suOpen(step) {
+    var sheet = $('#gateSheet');
+    if (!sheet) return;
+    if (!sheet.classList.contains('is-open')) {
+      try { if (typeof openGateSheet === 'function') openGateSheet(); } catch (e) {}
+    }
+    sheet.classList.add('is-open');
+    var flow = $('#signupFlow'); if (flow) flow.hidden = false;
+    var demo = $('#demoLoginBlock');
+    if (demo) {
+      $$('#gatePhoneBlock,#gateRoles,#gateRoleNote,#gateOtherPhone', demo).forEach(function (n) { n.hidden = true; });
+    }
+    suShow(step || 1);
+    try { syncBodyState(); } catch (e) {}
+  }
+  function suCountdown() {
+    var t = $('#suTimer'), r = $('#suResend');
+    var left = 180 - Math.floor((Date.now() - SU.sentAt) / 1000);
+    if (left < 0) left = 0;
+    if (t) {
+      t.textContent = left > 0
+        ? '남은 시간 ' + Math.floor(left / 60) + ':' + pad2(left % 60) + ' · 문자를 받지 못했으면 다시 받기를 눌러 주세요'
+        : '인증번호가 만료됐어요. 다시 받기를 눌러 주세요.';
+    }
+    var wait = 60 - Math.floor((Date.now() - SU.sentAt) / 1000);
+    if (r) {
+      if (wait > 0) { r.disabled = true; r.textContent = '인증번호 다시 받기 (' + wait + '초)'; }
+      else { r.disabled = false; r.textContent = '인증번호 다시 받기'; }
+    }
+    if (left <= 0 && wait <= 0) { if (SU.timer) { clearInterval(SU.timer); SU.timer = null; } }
+  }
+  function suStartTimer() {
+    SU.sentAt = Date.now();
+    if (SU.timer) clearInterval(SU.timer);
+    suCountdown();
+    SU.timer = setInterval(suCountdown, 1000);
+    try { window.__ttokttokSignupTimer = function () { return { sentAt: SU.sentAt, left: 180 - Math.floor((Date.now() - SU.sentAt) / 1000) }; }; } catch (e) {}
+  }
+  function suCodeValue() {
+    var out = '';
+    $$('#signupFlow [data-su-digit]').forEach(function (inp) { out += suDigits(inp.value); });
+    return out;
+  }
+  function suSyncVerify() {
+    var v = $('#suVerify');
+    if (v) v.disabled = suCodeValue().length !== 6 || SU.busy;
+  }
+  function suPhoneValid() {
+    var box = $('#suPhone');
+    var d = suDigits(box ? box.value : SU.phone);
+    if (!/^01[016789][0-9]{7,8}$/.test(d)) return '휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)';
+    return '';
+  }
+  function suAuthErrorText(err, stage) {
+    var code = String((err && (err.code || '')) || '');
+    var msg = String((err && err.message) || '');
+    if (code === 'over_sms_send_rate_limit' || /rate limit|too many|frequency/i.test(msg)) {
+      return '문자를 너무 자주 보냈어요. 1분 뒤에 다시 시도해 주세요.';
+    }
+    if (code === 'otp_expired' || /expired/i.test(msg)) return '인증번호가 만료됐어요. 다시 받기를 눌러 주세요.';
+    if (code === 'invalid_otp' || /invalid|incorrect/i.test(msg) || (err && err.status === 403)) {
+      return '번호가 맞지 않아요. 문자를 다시 확인해 주세요.';
+    }
+    if (err && err.status === 429) return '잠시 뒤에 다시 시도해 주세요.';
+    if (stage === 'send') {
+      return '문자를 보내지 못했어요. 전화로 도와드릴까요? (031-919-8577)';
+    }
+    return '인증을 마치지 못했어요. 잠시 뒤에 다시 시도해 주세요.';
+  }
+  function suSend() {
+    if (SU.busy) return;
+    var msg = suPhoneValid();
+    var p = $('#suPhone');
+    if (msg) {
+      if (p) { p.classList.add('is-error'); p.setAttribute('aria-invalid', 'true'); try { p.focus({ preventScroll: true }); } catch (e) {} }
+      suErr('#suPhoneErr', msg);
+      return;
+    }
+    if (p) p.classList.remove('is-error');
+    suErr('#suPhoneErr', '');
+    SU.phone = $('#suPhone') ? suFmt($('#suPhone').value) : SU.phone;
+    SU.e164 = suE164(SU.phone);
+    SU.busy = true;
+    var btn = $('#suSend'); if (btn) btn.disabled = true;
+    TT_AUTH.requestOtp(SU.e164).then(function () {
+      SU.busy = false;
+      if (btn) btn.disabled = false;
+      var lead = $('#suCodeLead');
+      if (lead) lead.innerHTML = '<b>' + esc(suMask(SU.phone)) + '</b> 로 인증번호를 보내 드렸어요. 문자에 온 6자리를 넣어 주세요.';
+      suStartTimer();
+      suShow(2);
+      toast('인증번호를 보냈어요. 문자를 확인해 주세요.');
+    }).catch(function (err) {
+      SU.busy = false;
+      if (btn) btn.disabled = false;
+      suErr('#suPhoneErr', suAuthErrorText(err, 'send'));
+      if (p) { p.classList.add('is-error'); try { p.focus({ preventScroll: true }); } catch (e) {} }
+    });
+  }
+  function suVerify() {
+    if (SU.busy) return;
+    var code = suCodeValue();
+    if (code.length !== 6) { suErr('#suCodeErr', '문자로 온 6자리를 넣어 주세요.'); return; }
+    SU.busy = true;
+    var btn = $('#suVerify'); if (btn) btn.disabled = true;
+    suErr('#suCodeErr', '');
+    TT_AUTH.verifyOtp(SU.e164, code).then(function (sess) {
+      SU.busy = false;
+      if (btn) btn.disabled = false;
+      if (!sess) { suErr('#suCodeErr', '인증을 마치지 못했어요. 다시 시도해 주세요.'); return; }
+      SU.session = sess;
+      if (SU.timer) { clearInterval(SU.timer); SU.timer = null; }
+      return ttAfterVerify(sess);
+    }).catch(function (err) {
+      SU.busy = false;
+      if (btn) btn.disabled = false;
+      suErr('#suCodeErr', suAuthErrorText(err, 'verify'));
+      $$('#signupFlow [data-su-digit]').forEach(function (inp) { inp.classList.add('is-error'); });
+      try { var first = $('#signupFlow [data-su-digit="1"]'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+  /* 인증 성공 뒤 — 기존 회원이면 그대로 로그인, 처음이면 3단계(이름+동의)로 */
+  function ttAfterVerify(sess) {
+    var uid = (sess.user && sess.user.id) || TT_AUTH.uid(sess);
+    return TT_AUTH.rest('/users?select=id,name,role,phone&auth_uid=eq.' + encodeURIComponent(uid) + '&limit=1')
+      .catch(function () { return null; })
+      .then(function (rows) {
+        var row = rows && rows[0];
+        if (row) {
+          ttFinishLogin(row.name || '', row.phone || SU.phone, row.role || 'customer', true);
+          return;
+        }
+        suShow(3);
+      });
+  }
+  function ttConsentPayload(docCode, version, required, agreed, method) {
+    return {
+      id: 'csr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      doc_code: docCode,
+      doc_version: version || 'v1',
+      required: !!required,
+      agreed: !!agreed,
+      method: method || 'all_button',
+      screen: 'signup_step3',
+      session_id: 'sgn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      user_agent: String((navigator && navigator.userAgent) || '').slice(0, 200)
+    };
+  }
+  function suStart() {
+    if (SU.busy) return;
+    var name = String(($('#suName') && $('#suName').value) || '').replace(/\s+/g, ' ').trim();
+    if (name.length < 2) {
+      var n = $('#suName');
+      if (n) { n.classList.add('is-error'); n.setAttribute('aria-invalid', 'true'); try { n.focus({ preventScroll: true }); } catch (e) {} }
+      suErr('#suNameErr', '이름을 넣어 주세요.');
+      return;
+    }
+    var nameBox = $('#suName');
+    if (nameBox) nameBox.classList.remove('is-error');
+    suErr('#suNameErr', '');
+    SU.name = name;
+    SU.busy = true;
+    var btn = $('#suStart'); if (btn) btn.disabled = true;
+    var uid = (SU.session && SU.session.user && SU.session.user.id) || TT_AUTH.uid(SU.session);
+    var nowIso = new Date().toISOString();
+    var row = {
+      id: 'usr_' + String(uid).replace(/-/g, '').slice(0, 12),
+      auth_uid: uid,
+      role: 'customer',
+      name: name,
+      phone: SU.phone || null,
+      phone_verified_at: nowIso,
+      terms_agreed_at: nowIso,
+      privacy_agreed_at: nowIso,
+      terms_version: 'v1',
+      privacy_version: 'v1',
+      marketing_agreed: !!SU.marketing,
+      marketing_agreed_at: SU.marketing ? nowIso : null,
+      signup_completed_at: nowIso,
+      signup_channel: 'app'
+    };
+    TT_AUTH.rest('/users', 'POST', row, 'resolution=merge-duplicates,return=representation')
+      .catch(function (err) {
+        /* 같은 번호로 이미 행이 있으면(재가입·재설치) 1:1 유니크 충돌 — 한 번 더 찾아 이어 간다. */
+        if (err && err.status === 409) {
+          return TT_AUTH.rest('/users?select=id,name,role,phone&auth_uid=eq.' + encodeURIComponent(uid) + '&limit=1');
+        }
+        throw err;
+      })
+      .then(function (res) {
+        var userId = (res && res[0] && res[0].id) || row.id;
+        var consents = [
+          ttConsentPayload('terms-guardian', 'v1', true, true, 'all_button'),
+          ttConsentPayload('privacy-collect', 'v1', true, true, 'all_button')
+        ];
+        if (SU.marketing) consents.push(ttConsentPayload('marketing', 'v1', false, true, 'single_check'));
+        consents.forEach(function (c) { c.user_id = userId; c.phone_masked = suMask(SU.phone); });
+        return TT_AUTH.rest('/consent_records', 'POST', consents, 'return=minimal')
+          .catch(function () { return null; })   /* 동의 기록 실패는 로그인을 막지 않되, 콘솔에 남긴다 */
+          .then(function () { ttFinishLogin(name, SU.phone, 'customer', false); });
+      })
+      .catch(function (err) {
+        SU.busy = false;
+        if (btn) btn.disabled = false;
+        suErr('#suNameErr', '가입을 마치지 못했어요. 잠시 뒤에 다시 시도해 주세요.');
+        try { if (window.console) console.warn('[똑똑썜] 가입 저장 실패', err && err.status, err && err.message); } catch (e) {}
+      });
+  }
+  function ttFinishLogin(name, phone, roleKey, existing) {
+    var rk = ROLE_DEF[roleKey] ? roleKey : 'customer';
+    try { if (account && account.profile && name) { account.profile.name = name; saveAccount(); } } catch (e) {}
+    if (phone) { try { SafeStorage.setItem(PHONE_KEY, phone); } catch (e) {} }
+    saveSignup(phone || '', rk);
+    try { upsertSavedAccount(phone || '', rk); } catch (e) {}
+    SU.busy = false;
+    var start = $('#suStart'); if (start) start.disabled = false;
+    closeGate();
+    setRole(rk, firstScreenOf(rk));
+    toast(existing ? (name ? name + ' 님, 다시 오셨네요.' : '로그인했어요.') : (name ? name + ' 님, 가입을 마쳤어요.' : '가입을 마쳤어요.'));
+    try { window.__ttokttokAuth61 = { loggedIn: true, phone: phone, name: name, role: rk, uid: (SU.session && SU.session.user && SU.session.user.id) || '' }; } catch (e) {}
+  }
+  /* 새로고침·재방문 — 저장한 세션을 확인하고, 만료됐으면 조용히 갱신한다. */
+  /* 모드에 맞게 시트 안 칸을 정리한다 — 시연 경로와 문자 인증 경로의 초점 대상이 겹치지 않게. */
+  function authApplyMode() {
+    var real = authReal();
+    var flow = $('#signupFlow');
+    if (flow) flow.hidden = !real;
+    ['#gatePhoneBlock', '#gateRoles', '#gateRoleNote'].forEach(function (sel) {
+      var n = $(sel);
+      if (n) n.hidden = real;
+    });
+    var gp = $('#gatePhone'), sp = $('#suPhone');
+    if (gp) { if (real) gp.removeAttribute('data-autofocus'); else gp.setAttribute('data-autofocus', ''); }
+    if (sp) { if (real) sp.setAttribute('data-autofocus', ''); else sp.removeAttribute('data-autofocus'); }
+    var title = $('#gateSheetTitle'), desc = $('#gateSheetDesc');
+    if (real) {
+      if (title) title.textContent = '예약 시작하기';
+      if (desc) desc.innerHTML = '휴대폰 번호만 있으면 돼요. 번호 확인 → 인증번호 → 이름, <b>세 화면</b>이면 가입과 예약이 함께 끝나요.';
+    }
+  }
+  function ttAuthBoot() {
+    try { authApplyMode(); } catch (e) {}
+    if (!authReal()) return;
+    var s = TT_AUTH.session();
+    if (!s) return;
+    var apply = function (sess) {
+      if (!sess) { try { clearSignup(); } catch (e) {} return; }
+      var sg = readSignup();
+      var phone = (sg && sg.phone) || (sess.user && sess.user.phone) || '';
+      if (!sg) {
+        saveSignup(phone, 'customer');
+        try { closeGate(); setRole('customer', firstScreenOf('customer')); } catch (e) {}
+      }
+      try { window.__ttokttokAuth61 = { restored: true, phone: phone, uid: (sess.user && sess.user.id) || '' }; } catch (e) {}
+    };
+    if (TT_AUTH.usable(s)) { apply(s); return; }
+    TT_AUTH.ensure().then(apply);
+  }
+
+  /* 인증번호 6칸 — 자동 다음 칸·지우기·문자 자동 채움(one-time-code) 처리 */
+  (function bindSignupInputs61() {
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var d = el.closest('[data-su-digit]');
+      if (!d) return;
+      var digits = suDigits(el.value);
+      if (digits.length > 1) {
+        /* 문자 자동 채움·붙여넣기: 6자리를 칸마다 나눠 넣는다 */
+        var boxes = $$('#signupFlow [data-su-digit]');
+        for (var i = 0; i < boxes.length; i++) boxes[i].value = digits.charAt(i) || '';
+        var last = Math.min(digits.length, boxes.length) - 1;
+        if (boxes[last]) { try { boxes[last].focus({ preventScroll: true }); } catch (er) {} }
+      } else {
+        el.value = digits;
+        if (digits) {
+          var nxt = d.parentNode.querySelector('[data-su-digit="' + (Number(d.getAttribute('data-su-digit')) + 1) + '"]');
+          if (nxt) { try { nxt.focus({ preventScroll: true }); } catch (er) {} }
+        }
+      }
+      suSyncVerify();
+      if (suCodeValue().length === 6) suErr('#suCodeErr', '');
+    }, false);
+    document.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var d = el.closest('[data-su-digit]');
+      if (!d) return;
+      if (e.key === 'Backspace' && !el.value) {
+        var prv = d.parentNode.querySelector('[data-su-digit="' + (Number(d.getAttribute('data-su-digit')) - 1) + '"]');
+        if (prv) { try { prv.focus({ preventScroll: true }); } catch (er) {} }
+      }
+      if (e.key === 'Enter') { e.preventDefault(); if (suCodeValue().length === 6) suVerify(); }
+    }, false);
+    document.addEventListener('blur', function (e) {
+      var el = e.target;
+      if (!el || el.id !== 'suPhone') return;
+      var d = suDigits(el.value);
+      if (d.length >= 10) el.value = suFmt(d);
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || el.id !== 'suPhone' || e.key !== 'Enter') return;
+      e.preventDefault();
+      suSend();
+    }, false);
+    document.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || el.id !== 'suName' || e.key !== 'Enter') return;
+      e.preventDefault();
+      suStart();
+    }, false);
+  })();
+
   /* ================= 로그인 게이트 ================= */
   var PHONE_KEY = 'ttokttok_phone_v1';
   function openGate() {
@@ -21237,7 +21964,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var pri = resolvePrimaryAccounts();
     if (!pri.length) {
       box.hidden = true; box.innerHTML = '';
-      if (block) block.hidden = false;
+      if (block) block.hidden = authReal();   /* v61 · 문자 인증 모드에서는 시연 번호 칸을 감춘다 */
       if (other) other.hidden = true;
       return;
     }
@@ -21256,7 +21983,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '</div>';
       }).join('') +
       '<button class="gate-other" type="button" id="gateOtherPhoneInline">다른 번호로 시작</button>';
-    if (block) block.hidden = pri.length > 0;
+    if (block) block.hidden = pri.length > 0 || authReal();
     if (other) other.hidden = true;
   }
   function TtmFmtShort(iso) {
@@ -21296,6 +22023,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function doLogout() {
     clearSignup();
+    SU.step = 1; SU.session = null;
+    try { if (TT_AUTH.session()) TT_AUTH.logout(); } catch (e) {}
+    try { suReset(false); } catch (e) {}
     adminPreview = false;
     try { $$('#roleSheet,#settingsSheet').forEach(function (s) { s.classList.remove('is-open'); }); syncBodyState(); } catch (e) {}
     role = 'customer';
@@ -21349,11 +22079,37 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function openGateSheet() {
     var sheet = $('#gateSheet');
     if (!sheet) return;
+    /* v61 · 문자 인증 모드에서는 3단계 가입 흐름을 먼저 보여 준다.
+       시트를 열기(is-open) 전에 보이는 칸을 정해야 초점이 숨은 칸으로 가지 않는다. */
+    if (authReal()) {
+      var flow = $('#signupFlow');
+      if (flow && flow.hidden) { suReset(true); }
+      if (flow) flow.hidden = false;
+      suShow(SU.step || 1);
+      $$('#gatePhoneBlock,#gateRoles,#gateRoleNote,#gateOtherPhone').forEach(function (n) { n.hidden = true; });
+      try { renderSavedAccounts(); } catch (e) {}
+    }
     sheet.classList.add('is-open');
     syncBodyState();
     var sc = sheet.querySelector('.sheet-scroll');
     if (sc) sc.scrollTop = 0;
     try { renderSavedAccounts(); } catch (e) {}
+    /* v61 · 문자 인증 모드에서는 3단계 가입 흐름을 먼저 보여 준다 */
+    if (authReal()) {
+      var su = $('#suPhone');
+      if (su && SU.step === 1) {
+        try { su.focus({ preventScroll: true }); } catch (e) {}
+        /* iOS는 사용자 탭 직후의 focus에서만 키보드를 올린다 — 한 박자 뒤에 한 번 더. */
+        setTimeout(function () {
+          if (!sheet.classList.contains('is-open')) return;
+          var a = document.activeElement;
+          if (a && a !== document.body && !sheet.contains(a)) return;
+          try { su.focus({ preventScroll: true }); } catch (e) {}
+        }, 80);
+      }
+      try { window.__ttokttokGateSheet = { open: true, mode: 'real', step: SU.step, at: Date.now() }; } catch (e) {}
+      return;
+    }
     var block = $('#gatePhoneBlock');
     var input = $('#gatePhone');
     if (input && block && !block.hidden) {
@@ -22290,6 +23046,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var login = e.target.closest('[data-login]');
     if (login) { loginAs(login.getAttribute('data-login')); return; }
+
+    /* v61 · 첫 화면·가입 시트 */
+    if (e.target.closest('#gateCall')) { closeGate(); openCallSheet(); return; }
+    if (e.target.closest('#gateSignupLink')) { SU.step = 1; suReset(true); openGateSheet(); return; }
+    if (e.target.closest('#gateTeacherLink')) {
+      closeGate();
+      if (role === 'guest' || !readSignup()) { try { setRole('therapist'); } catch (er) {} }
+      openPartner('apply');
+      return;
+    }
+    if (e.target.closest('#suSend')) { suSend(); return; }
+    if (e.target.closest('#suVerify')) { suVerify(); return; }
+    if (e.target.closest('#suResend')) { suSend(); return; }
+    if (e.target.closest('#suEditPhone')) { suShow(1); return; }
+    if (e.target.closest('#suStart')) { suStart(); return; }
+    if (e.target.closest('#suOpt')) {
+      SU.marketing = !SU.marketing;
+      var optBtn = $('#suOpt');
+      if (optBtn) optBtn.setAttribute('aria-pressed', SU.marketing ? 'true' : 'false');
+      var optChk = $('#suOptChk');
+      if (optChk) optChk.classList.toggle('on', SU.marketing);
+      return;
+    }
+    if (e.target.closest('#suConsentToggle')) {
+      var body = $('#suConsentBody');
+      var tog = $('#suConsentToggle');
+      if (body) body.hidden = !body.hidden;
+      if (tog) tog.setAttribute('aria-expanded', body && !body.hidden ? 'true' : 'false');
+      return;
+    }
+    if (e.target.closest('[data-legal]')) {
+      var kind = e.target.closest('[data-legal]').getAttribute('data-legal');
+      if (typeof openFaq === 'function') { try { openFaq(kind === 'terms' ? 'terms' : 'privacy'); return; } catch (er) {} }
+      return;
+    }
 
     var switchRole = e.target.closest('[data-role-switch]');
     if (switchRole) {
@@ -26305,12 +27096,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   if (initProg) initProg.style.width = '25%';
   var initPProg = $('#partnerProgress');
   if (initPProg) initPProg.style.width = '25%';
+  /* v61 · 저장한 로그인 세션을 먼저 확인한다(새로고침·재방문에도 로그인 유지). */
+  try { ttAuthBoot(); } catch (e) {}
   /* v58 · 가입한 역할이 있으면 시작 화면을 건너뛰고 그 역할의 첫 화면으로 바로 들어간다. */
   (function bootRole() {
     var forceGate = false;
     try { forceGate = /[?&]gate=1\b/.test(String(location.search || '')); } catch (e) {}
     var signup = readSignup();
-    if (signup && signup.role && !forceGate) {
+    /* v61 · 문자 인증 모드에서 세션이 사라졌으면(저장 삭제·만료) 바로 들어가지 않고 다시 로그인받는다. */
+    var sessionGone = authReal() && !TT_AUTH.session();
+    if (signup && signup.role && !forceGate && !sessionGone) {
       closeGate();
       setRole(signup.role, firstScreenOf(signup.role));
       var label = roleDef(signup.role).label;
