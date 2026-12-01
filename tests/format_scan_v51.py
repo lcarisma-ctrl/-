@@ -233,6 +233,20 @@ def run():
         page.wait_for_timeout(260)
         collect(page, "paySheet", found, counts)
         close_all(page)
+        # v59 · 방문 전 전자 동의서 · 방문 확인서(영수증) — 날짜·금액 표기도 같은 규칙
+        page.evaluate("() => window.__ttokttokConsent && window.__ttokttokConsent.open()")
+        page.wait_for_timeout(320)
+        collect(page, "consentSheet", found, counts)
+        close_all(page)
+        nav_tab(page, "mypage")
+        if page.eval_on_selector_all('[data-booking="TT-261021-7302"] [data-manage]', "els => els.length"):
+            page.eval_on_selector('[data-booking="TT-261021-7302"] [data-manage]', "el => el.click()")
+            page.wait_for_timeout(280)
+            if page.eval_on_selector_all("#manageSheetBody [data-visit-doc]", "els => els.length"):
+                page.eval_on_selector("#manageSheetBody [data-visit-doc]", "el => el.click()")
+                page.wait_for_timeout(340)
+                collect(page, "visitDocSheet", found, counts)
+            close_all(page)
 
         nav_tab(page, "journal")
         if page.is_visible("[data-safety-open]"):
@@ -298,7 +312,7 @@ def run():
         # 인쇄 문서 5종(정산서·정산 화면·관리자·방문 일지·주간 리포트)
         page.evaluate("() => window.__ttokttokPrint && window.__ttokttokPrint.frame && window.__ttokttokPrint.frame()")
         page.wait_for_timeout(200)
-        for doc in ["settlement", "settle", "admin", "journal", "weekly"]:
+        for doc in ["settlement", "settle", "admin", "journal", "weekly", "visitdoc"]:
             try:
                 page.evaluate("(d) => window.__ttokttokPrint && window.__ttokttokPrint.build && window.__ttokttokPrint.build(d)", doc)
                 page.wait_for_timeout(420)

@@ -474,6 +474,20 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     audit(page, "booking/step4", tag, buckets)
     ok(tag + "예약 4단계 가로 넘침 없음", not [x for x in buckets['overflow'] if x.startswith('booking/')],
        [x for x in buckets['overflow'] if x.startswith('booking/')][:3])
+    # v59 · 방문 전 전자 동의서 시트(필수 3 + 선택 2)
+    page.eval_on_selector("#bookConsentOpen", "el => el.click()")
+    page.wait_for_timeout(320)
+    audit(page, "consentSheet", tag, buckets)
+    ok(tag + "v59 동의서 시트 가로 넘침 없음",
+       not [x for x in buckets['overflow'] if x.startswith('consentSheet ::')],
+       [x for x in buckets['overflow'] if x.startswith('consentSheet ::')][:3])
+    ok(tag + "v59 동의서 항목 5개(필수 3·선택 2)·민감정보 기본 꺼짐",
+       page.eval_on_selector_all("#consentList .consent-item", "els => els.length") == 5 and
+       page.eval_on_selector("#consentChk-sensitive", "el => el.checked === false"))
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+    ok(tag + "v59 Escape로 동의서 시트 닫힘",
+       page.eval_on_selector("#consentSheet", "el => !el.classList.contains('is-open')"))
 
     # 고객 시트: 내 정보·알림·쿠폰·FAQ·안전·가이드·모드전환·결제수단
     nav_tab(page, "mypage")
@@ -483,6 +497,21 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.eval_on_selector("[data-manage]", "el => el.click()")
     page.wait_for_timeout(280)
     audit(page, "manageSheet", tag, buckets)
+    # v59 · 방문·예약 확인서(영수증) 시트 — 예약 상세 위에 겹쳐 열린다
+    if page.eval_on_selector_all("#manageSheetBody [data-visit-doc]", "els => els.length"):
+        page.eval_on_selector("#manageSheetBody [data-visit-doc]", "el => el.click()")
+        page.wait_for_timeout(340)
+        audit(page, "visitDocSheet", tag, buckets)
+        ok(tag + "v59 확인서 시트 가로 넘침 없음",
+           not [x for x in buckets['overflow'] if x.startswith('visitDocSheet ::')],
+           [x for x in buckets['overflow'] if x.startswith('visitDocSheet ::')][:3])
+        ok(tag + "v59 확인서 제목·문서번호", page.is_visible("#visitDocTitle") and
+           "VC-" in page.inner_text("#visitDocBody"))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+        ok(tag + "v59 Escape는 겹친 확인서만 닫는다(예약 상세 유지)",
+           page.eval_on_selector("#visitDocSheet", "el => !el.classList.contains('is-open')") and
+           page.eval_on_selector("#manageSheet", "el => el.classList.contains('is-open')"))
     page.keyboard.press("Escape")
     page.wait_for_timeout(180)
     ok(tag + "Escape로 내역 시트 닫힘", page.eval_on_selector("#manageSheet", "el => !el.classList.contains('is-open')"))

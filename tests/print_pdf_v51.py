@@ -84,12 +84,39 @@ def enter(page, role, tab=None, mode=None):
 
 def settle_sheet(page):
     enter(page, "therapist", "tp-settle", "therapist")
+    # v59 · 이번 달이 0건이면(날짜가 달을 넘기면) 회차가 있는 달을 고른다
+    page.evaluate("""() => {
+        /* 회차가 있는 가장 최근 달을 고른다(월 칩을 누르면 화면이 다시 그려지므로 매번 다시 찾는다) */
+        const keys = [...document.querySelectorAll('[data-stl-month]')].map(c => c.getAttribute('data-stl-month'));
+        for (const k of keys) {
+            const btn = document.querySelector('[data-stl-month="' + k + '"]');
+            if (!btn) continue;
+            btn.click();
+            const badge = document.querySelector('#tpsSummary .status-badge');
+            const n = parseInt(String((badge && badge.textContent) || '').replace(/[^0-9]/g, ''), 10) || 0;
+            if (n > 0) break;
+        }
+    }""")
+    page.wait_for_timeout(500)
     page.evaluate("() => { const b = document.querySelector('[data-stl-preview]'); if (b) b.click(); }")
     page.wait_for_timeout(800)
 
 
 def settle_screen(page):
     enter(page, "therapist", "tp-settle", "therapist")
+    # v59 · 이번 달이 0건이면 회차가 있는 달로 — 종이 위 카드(회차 행)가 있어야 선을 잴 수 있다
+    page.evaluate("""() => {
+        const keys = [...document.querySelectorAll('[data-stl-month]')].map(c => c.getAttribute('data-stl-month'));
+        for (const k of keys) {
+            const btn = document.querySelector('[data-stl-month="' + k + '"]');
+            if (!btn) continue;
+            btn.click();
+            const badge = document.querySelector('#tpsSummary .status-badge');
+            const n = parseInt(String((badge && badge.textContent) || '').replace(/[^0-9]/g, ''), 10) || 0;
+            if (n > 0) break;
+        }
+    }""")
+    page.wait_for_timeout(500)
 
 
 def admin(page):
@@ -106,7 +133,17 @@ def weekly(page):
     page.wait_for_timeout(700)
 
 
-CASES = [("settle", settle_sheet), ("settle_screen", settle_screen), ("admin", admin), ("journal", journal), ("weekly", weekly)]
+def visitdoc(page):
+    """v59 · 방문·예약 확인서(영수증) 시트 — 예약 상세 위에 겹쳐 열린다."""
+    enter(page, "customer")
+    page.eval_on_selector('.tabbtn[data-tab="mypage"]', "el => el.click()")
+    page.wait_for_timeout(320)
+    page.eval_on_selector('[data-booking="TT-261021-7302"] [data-manage]', "el => el.click()")
+    page.wait_for_timeout(300)
+    page.eval_on_selector('#manageSheetBody [data-visit-doc]', "el => el.click()")
+    page.wait_for_timeout(400)
+
+CASES = [("settle", settle_sheet), ("settle_screen", settle_screen), ("admin", admin), ("journal", journal), ("weekly", weekly), ("visitdoc", visitdoc)]
 
 passed, failed, failures = 0, 0, []
 

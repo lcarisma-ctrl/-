@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v58">
+<meta name="app-version" content="v59">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3080,6 +3080,14 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 }
 /* v46 · 320×568에서 법적 고지까지 한 화면에 — 남은 몇 px은 바깥 여백에서 덜어 낸다
    (글자 크기·44px 버튼은 그대로 두고, 위아래 숨 쉴 여백만 줄인다) */
+/* 320 + 아주 크게: v58에서 평점 블록(낮은 면)과 발끝 헤어라인이 카드를 25px 키웠다
+   → 좁은 화면·큰 글자에서만 그 두 곳의 여백을 당겨 v54의 387px대를 되찾는다. */
+@media(max-width:340px){
+  html[data-textsize="xl"] body .teacher .rating{padding:4px 7px;border-radius:10px}
+  html[data-textsize="xl"] body .teacher .t-foot{padding-top:7px;margin-top:8px}
+  html[data-textsize="xl"] body .teacher{gap:2px;padding:14px}
+}
+
 @media(max-width:340px) and (max-height:600px){
   #entryGate{padding-top:10px;padding-bottom:8px}
 }
@@ -3242,15 +3250,15 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
     box-shadow:0 0 0 5px rgba(37,99,235,.14),var(--shadow-card)}
 }
 /* 13-2. 스켈레톤 — 카드 높이를 먼저 예약해 아래 내용이 흔들리지 않는다 */
-.teacher.is-skel{--tt-skel-h:246px;height:var(--tt-skel-h);display:flex;flex-direction:column;justify-content:center;
+.teacher.is-skel{--tt-skel-h:277px;height:var(--tt-skel-h);display:flex;flex-direction:column;justify-content:center;
   gap:12px;cursor:default;pointer-events:none}
 .teacher.is-skel:hover{border-color:var(--line)}
 /* 기본 높이는 실제 카드 높이를 폭별로 잰 값(320 296 · 375/390 246 · 768 251 · 1024 253 · 1280 197).
    한 번이라도 그려 본 뒤에는 그 화면의 실제 평균 높이를 기억해 쓴다 */
-@media(max-width:340px){.teacher.is-skel{--tt-skel-h:296px}}
-@media(min-width:768px){.teacher.is-skel{--tt-skel-h:251px}}
-@media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{--tt-skel-h:253px}}
-@media(min-width:1280px){.teacher.is-skel{--tt-skel-h:197px}}
+@media(max-width:340px){.teacher.is-skel{--tt-skel-h:321px}}
+@media(min-width:768px){.teacher.is-skel{--tt-skel-h:277px}}
+@media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{--tt-skel-h:264px}}
+@media(min-width:1280px){.teacher.is-skel{--tt-skel-h:208px}}
 .sk-stack{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
 .sk-bar{display:block;height:11px;border-radius:6px}
 .sk-av{display:block;width:54px;height:54px;flex:0 0 54px;border-radius:50%}
@@ -3990,6 +3998,129 @@ html,body{min-height:100vh;min-height:100dvh}
 @media (prefers-reduced-motion:reduce){
   .sheet,.sheet-backdrop,.gate,.toast,.tut-track{animation:none!important;transition:none!important}
 }
+
+/* ============================================================
+   27. v59 · 첫 방문 전 전자 동의 · 방문 확인서 · 말로 쓰는 30초 일지
+   ─ 예약 4단계에 동의서 카드(필수 3 + 선택 2)를 세우고, 결제 버튼과 같은 열에 둔다.
+   ─ 보호자 내역에서 방문 확인서(영수증)를 종이/PDF로 — 인쇄 엔진은 v48~v51 그대로.
+   ─ 선생님 2분 일지 위에 '말로 쓰기' — 초안 글자만 남기고 음성은 저장하지 않는다.
+   ============================================================ */
+
+/* 27-1. 예약 4단계 · 동의서 카드 */
+.consent-card{padding:15px 15px 14px;border:1px solid var(--card-line);background:var(--surface)}
+.consent-card .card-head{align-items:baseline;gap:8px}
+.consent-card .card-head h2{font-size:var(--fs-15h);letter-spacing:-.03em}
+.consent-card .status{flex:0 0 auto}
+.cc-line{margin:0 0 11px;font-size:var(--fs-12h);line-height:1.5;color:var(--text-caption);word-break:keep-all}
+.consent-card.is-done{background:var(--teal-50);border-color:var(--line-teal)}
+.consent-card.is-done .cc-line{color:var(--ink-teal-deep)}
+.consent-card .field .btn{width:100%;justify-content:center}
+.consent-card .field .btn .req-mark{margin-left:2px}
+.consent-card .field .err{display:none}
+.consent-card .field.is-error .err{display:block}
+.consent-card .field.is-error .btn{border-color:var(--line-rose);color:var(--ink-rose-3)}
+html[data-theme="dark"] .consent-card.is-done{background:var(--surface-2)}
+
+/* 27-2. 동의서 시트 */
+.consent-intro{margin:0 0 12px;font-size:var(--fs-13);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.consent-list{display:flex;flex-direction:column;gap:8px}
+.consent-item{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--divider);cursor:pointer;min-height:44px}
+.consent-item input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}
+.consent-item .ci-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.consent-item .ci-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.consent-item .ci-head b{font-size:var(--fs-14h);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.consent-item .ci-body p{margin:0;font-size:var(--fs-12h);line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.ci-req,.ci-opt{font-size:var(--fs-11h);font-weight:800;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.ci-req{color:var(--ink-rose-3);background:var(--tint-rose)}
+.ci-opt{color:var(--ink-blue);background:var(--tint-blue-2)}
+.consent-item.is-on{border-color:var(--line-blue);background:var(--tint-blue)}
+.consent-state{margin-top:12px}
+.consent-state:empty{display:none}
+.cs-done{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:12px;background:var(--teal-50);border:1px solid var(--line-teal)}
+.cs-done b{font-size:var(--fs-13h);font-weight:800;color:var(--ink-teal-deep)}
+.cs-done span{font-size:var(--fs-12h);line-height:1.45;color:var(--ink-teal-deep);word-break:keep-all}
+.cs-miss{padding:11px 13px;border-radius:12px;background:var(--tint-rose);border:1px solid var(--line-rose);font-size:var(--fs-12h);line-height:1.5;color:var(--ink-rose-3)}
+html[data-theme="dark"] .cs-done{background:var(--surface-2)}
+.consent-withdraw{margin:14px 0 0;font-size:var(--fs-12h);line-height:1.55;color:var(--text-caption);word-break:keep-all}
+#consentSheet .rc-actions{margin-top:14px}
+#consentWithdraw{margin-top:6px;color:var(--ink-rose-3);justify-content:center;width:100%}
+
+/* 27-3. 방문 확인서 — 종이에 뽑아도 같은 선(카드 안쪽 15px·글자선 16px는 v50 규칙을 따른다) */
+.vd-head{padding:2px 0 12px;border-bottom:1px solid var(--divider)}
+.vd-head h3{margin:0;font-size:var(--fs-17);font-weight:800;color:var(--ink-title);letter-spacing:-.04em}
+.vd-head p{margin:5px 0 0;font-size:var(--fs-12h);line-height:1.5;color:var(--text-caption)}
+.vd-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:var(--fs-11h);font-weight:800;
+  color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:3px 7px}
+.vd-grid{margin:12px 0 0}
+.vd-row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--divider)}
+.vd-row:last-child{border-bottom:0}
+.vd-row span{flex:0 0 92px;font-size:var(--fs-12h);color:var(--text-caption)}
+.vd-row b{flex:1 1 auto;min-width:0;font-size:var(--fs-13h);font-weight:700;color:var(--ink);overflow-wrap:anywhere;text-align:right}
+.vd-money{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--divider)}
+.vd-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--divider)}
+.vd-total span{font-size:var(--fs-12h);font-weight:700;color:var(--ink-3)}
+.vd-total b{font-size:var(--fs-17);font-weight:800;color:var(--ink-title);font-variant-numeric:tabular-nums}
+.vd-notice{margin:12px 0 0;padding:11px 12px;border-radius:11px;background:var(--tint-slate);border:1px solid var(--divider);
+  font-size:var(--fs-11h);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.vd-sign{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid var(--divider)}
+.vd-sign .vs-biz{font-size:var(--fs-11h);line-height:1.55;color:var(--text-caption);word-break:keep-all}
+.vd-sign .vs-stamp{flex:0 0 auto;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--line-rose-2);
+  display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-11);font-weight:800;color:var(--ink-rose-3);line-height:1.2;transform:rotate(-8deg)}
+html[data-theme="dark"] .vd-money{background:var(--surface-2)}
+html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
+
+/* 27-4. 말로 쓰기(30초) — 녹음 중 표시·초안 */
+.voice-block{border-top:1px solid var(--divider);padding-top:11px;margin-top:12px}
+.voice-row{display:flex;flex-wrap:wrap;gap:8px}
+.voice-row .btn{flex:0 0 auto}
+.voice-live{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;border-radius:11px;
+  background:var(--tint-rose);border:1px solid var(--line-rose)}
+.voice-live[hidden]{display:none}
+.vl-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--rose);animation:vdPulse 1s ease-in-out infinite}
+.vl-time{font-size:var(--fs-12h);font-weight:800;color:var(--ink-rose-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vl-text{flex:1 1 100px;min-width:0;font-size:var(--fs-12h);line-height:1.4;color:var(--ink-rose-3);word-break:keep-all}
+@keyframes vdPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+@media (prefers-reduced-motion:reduce){.vl-dot{animation:none}}
+.voice-draft{margin-top:9px;padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--divider)}
+.voice-draft[hidden]{display:none}
+.voice-draft .vd-draft-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.voice-draft .vd-draft-head b{font-size:var(--fs-12h);font-weight:800;color:var(--ink-blue)}
+.voice-draft .vd-draft-head span{font-size:var(--fs-11h);color:var(--text-caption);white-space:nowrap;text-align:right}
+.voice-draft .vd-body{margin:6px 0 0;font-size:var(--fs-13);line-height:1.55;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+.voice-draft .vd-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.voice-draft .vd-acts .btn{width:auto;min-width:0;white-space:nowrap;padding-left:6px;padding-right:6px}
+.voice-err{margin-top:8px;padding:9px 11px;border-radius:11px;background:var(--tint-rose);border:1px solid var(--line-rose);
+  font-size:var(--fs-12h);line-height:1.5;color:var(--ink-rose-3);word-break:keep-all}
+
+/* 27-4b. 아주 좁은 화면(320~360)의 두 자리 — v58에서 늘어난 키만 줄인다(색·구조 불변) */
+@media(max-width:360px){
+  /* 도착 안내: 오른쪽 '동네 기준' 칩이 다음 줄로 떨어져 92px을 먹었다.
+     아랫줄이 이미 '대치동 기준'이라고 말하므로 칩만 접고 한 줄로 되돌린다(50px대). */
+  .arrival{padding:8px 10px;gap:7px}
+  .arrival .ar-note{display:none}
+  .arrival .ar-text b{font-size:var(--fs-12h)}
+  .arrival .ar-text span{font-size:var(--fs-11h)}
+}
+@media(max-width:340px) and (max-height:600px){
+  /* 320×568 시작 화면: v58에서 14px 넘쳐 법적 고지가 화면 밖으로 밀렸다 → 여백만 당긴다 */
+  .gate-points{margin-top:8px}
+  .gate-point{padding:6px 10px}
+  .gate-bottom{padding-top:6px}
+  .gate-legal{margin-top:4px}
+}
+
+/* 27-5. 다듬기 — 예약 4단계·일지 카드의 위계(여백·구분선만, 색·글자 크기 불변) */
+#wstep-4 .sum-card{border:1px solid var(--card-line);box-shadow:none}
+#wstep-4 .form-group-title{position:relative;margin-top:16px;padding-top:14px}
+#wstep-4 .form-group-title::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--divider)}
+#wstep-4 .total{margin-top:14px;padding-top:13px;border-top:1px solid var(--divider)}
+#bookConsentCard + .form{margin-top:14px}
+#journalSideCol > .card + .card,#journalSideCol > .card + #journalReeval{margin-top:10px}
+#weeklyCard .card-head,#journalLatestCard .card-head{padding-bottom:8px;border-bottom:1px solid var(--divider)}
+#screen-journal .jl-tl-head{padding-bottom:7px;border-bottom:1px solid var(--divider)}
+#screen-journal .chart-card .metric-tabs{margin-bottom:4px}
+#screen-tp-journal #tpQuickCard .card-head{padding-bottom:7px;border-bottom:1px solid var(--divider)}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -4041,6 +4172,8 @@ html,body{min-height:100vh;min-height:100dvh}
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2 21 20H3z"/><path d="M12 9.6v4.4M12 17.2v.2"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h4M10 15.5h4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-signature" viewBox="0 0 24 24"><path d="M3 17.5c3.5 0 4.2-9 7-9 1.9 0 2 3.2.4 5.6-1.2 1.8-1.2 3.4.6 3.4 1.5 0 2.4-1.4 3.2-3M14.5 14.4c1.6 0 2.4.9 2.4 2.2 0 1.2-.9 1.9-2 1.9M4 21h16"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5S6.5 14 6.5 10z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4.5M16 20v-7M22 20H2"/></symbol>
@@ -4550,6 +4683,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
           <div class="sum-card" id="bookSummary"></div>
 
+          <!-- v59 · 방문 전 전자 동의서 — 5개 항목을 한 장에서 확인한다.
+               필수 3(서비스 범위·응급 조치·취소 규정)은 체크 없이 결제할 수 없고,
+               민감정보(건강·기능 상태)와 사진 활용은 기본 꺼짐인 별도 동의다. -->
+          <div class="card consent-card mt-10" id="bookConsentCard">
+            <div class="card-head mb-6">
+              <h2>방문 전 전자 동의서</h2>
+              <span class="status" id="bookConsentChip">미작성</span>
+            </div>
+            <p class="cc-line" id="bookConsentLine">서비스 범위 · 사진 촬영 · 민감정보 · 응급 조치 · 취소 규정을 한 장에서 확인해요.</p>
+            <div class="field mb-0" id="f-bookConsent">
+              <button class="btn btn-outline btn-sm" type="button" id="bookConsentOpen">
+                <svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg>동의서 작성 <span class="req-mark">*</span>
+              </button>
+              <p class="err">방문 전 전자 동의서에 동의해 주세요.</p>
+            </div>
+          </div>
+
           <div class="form mt-10">
             <p class="form-group-title">예약자 정보</p>
             <div class="field" id="f-bookName">
@@ -5024,6 +5174,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <div class="full">
               <label for="qlFocus">다음 권장 포커스</label>
               <select id="qlFocus"></select>
+            </div>
+            <!-- v59 · 말로 쓰기(30초) — 초안 텍스트만 만든다. 음성 원본·오디오 파일은 저장하지 않는다. -->
+            <div class="full voice-block" id="qlVoiceBlock">
+              <p class="sheet-label">말로 쓰기 <span class="fw-600 c-cap">(선택 · 최대 30초)</span></p>
+              <div class="voice-row">
+                <button class="btn btn-outline btn-sm" type="button" id="qlVoiceBtn">
+                  <svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span id="qlVoiceBtnText">말로 쓰기</span>
+                </button>
+                <button class="btn btn-ghost btn-sm" type="button" id="qlVoiceStop" hidden>그만 말하기</button>
+              </div>
+              <p class="fine" id="qlVoiceHint">말하면 방문 메모에 초안으로 들어가요. <b>음성은 저장하지 않고 글자만</b> 남겨요.</p>
+              <div class="voice-live" id="qlVoiceLive" hidden>
+                <span class="vl-dot" aria-hidden="true"></span>
+                <span class="vl-time" id="qlVoiceTime">0초</span>
+                <span class="vl-text" id="qlVoiceInterim">듣고 있어요…</span>
+              </div>
+              <div class="voice-draft" id="qlVoiceDraft" hidden>
+                <p class="vd-draft-head"><b>음성 초안</b><span id="qlVoiceMeta"></span></p>
+                <p class="vd-body" id="qlVoiceDraftText"></p>
+                <div class="vd-acts">
+                  <button class="btn btn-ghost btn-sm" type="button" id="qlVoiceUndo">메모 되돌리기</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="qlVoiceClear">초안 지우기</button>
+                </div>
+              </div>
             </div>
             <!-- v22 · 사진 1장(선택). 저장 전 화면에서 줄여서(긴 변 720px) 기기에만 보관 -->
             <div class="full">
@@ -5996,6 +6170,46 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-ghost" type="button" data-stl-close>닫기</button>
       </div>
       <p class="sheet-note" id="stlPrintNote" role="status" aria-live="polite" data-print-hide>인쇄 창이 열리지 않으면 브라우저 인쇄(⌘/Ctrl+P)를 이용해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v59 · 방문 전 전자 동의서 (보호자) — 필수 3 + 선택 2(민감정보·사진 기본 꺼짐) -->
+<div class="sheet-backdrop is-front" id="consentSheet" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-consent-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="consentTitle">방문 전 전자 동의서</h2>
+      <p class="sheet-desc" id="consentMeta">문서 버전 consent.v1 · 2026.12.01 (화)</p>
+      <p class="consent-intro" id="consentIntro">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 방문이 확정되고, 나머지 2항목은 직접 고를 수 있어요.</p>
+      <div class="consent-list" id="consentList"></div>
+      <div class="consent-state" id="consentState" role="status" aria-live="polite"></div>
+      <p class="consent-withdraw" id="consentWithdrawNote">동의는 언제든 이 화면에서 철회할 수 있어요. 철회하면 이후 사진 활용·건강 기록 공유가 멈추고, 이미 저장된 방문 기록은 지우지 않아요(분쟁 대응·법정 보관).</p>
+      <div class="rc-actions">
+        <button class="btn btn-teal" type="button" id="consentAgree">모두 확인하고 동의</button>
+        <button class="btn btn-ghost" type="button" data-consent-close>나중에 하기</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="consentWithdraw" hidden>동의 철회</button>
+      <p class="sheet-note">* 이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다. (운영 기준 초안 · 법률 자문 아님 · 시연용)</p>
+    </div>
+  </div>
+</div>
+
+<!-- v59 · 방문·예약 확인서(영수증) 미리보기·인쇄 (보호자) -->
+<div class="sheet-backdrop is-front" id="visitDocSheet" role="dialog" aria-modal="true" aria-labelledby="visitDocTitle">
+  <div class="sheet report-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-vd-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="visitDocTitle">방문 확인서</h2>
+      <p class="sheet-desc" data-print-hide>인쇄하거나 PDF로 저장할 수 있어요. 세금계산서가 아닌 확인서예요.</p>
+      <div id="visitDocBody"></div>
+      <div class="rc-actions" data-print-hide>
+        <button class="btn btn-navy" id="visitDocPrint" type="button">인쇄 / PDF 저장</button>
+        <button class="btn btn-ghost" type="button" data-vd-close>닫기</button>
+      </div>
+      <p class="sheet-note" id="visitDocNote" role="status" aria-live="polite" data-print-hide>PDF로 저장하려면 인쇄 창에서 대상을 'PDF로 저장'으로 골라 주세요.</p>
     </div>
   </div>
 </div>
@@ -15064,7 +15278,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        (초점이 사라지던 버튼은 display:none이 되어 초점이 BODY로 떨어졌다) */
     try { bookAnnounceStep(n, cur); } catch (e) {}
     if (n === 3) { renderPasses(); renderCouponChips(); }
-    if (n === 4) renderSummary();
+    if (n === 4) { renderSummary(); try { renderConsentCard(); } catch (e) {} }
     if (n === 2) { renderDates(); renderSlots(); }
     updateTotal();
     var prog = $('#bookingProgress');
@@ -15207,6 +15421,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var total = passById(bk.passId) ? Math.max(0, passById(bk.passId).price - discountFor(passById(bk.passId))) : 0;
     if (total > 0 && !bk.pay) errs.push('f-pays');
     if (!bookAgree.checked) errs.push('f-bookAgree');
+    /* v59 · 방문 전 전자 동의서(필수 3)가 없으면 결제·확정으로 넘어가지 않는다 */
+    if (!consentSatisfied()) errs.push('f-bookConsent');
 
     $$('.field').forEach(function (f) { f.classList.remove('is-error'); });
 
@@ -15216,15 +15432,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         'f-bookName': '이름을 2자 이상 입력해 주세요.',
         'f-bookPhone': '연락처를 정확히 입력해 주세요.',
         'f-pays': '결제 수단을 선택해 주세요.',
-        'f-bookAgree': '필수 약관에 동의해 주세요.'
+        'f-bookAgree': '필수 약관에 동의해 주세요.',
+        'f-bookConsent': '방문 전 전자 동의서에 동의해 주세요.'
       };
-      var payLabels = { 'f-bookName': '예약자 이름', 'f-bookPhone': '연락처', 'f-pays': '결제 수단', 'f-bookAgree': '약관 동의' };
+      var payLabels = { 'f-bookName': '예약자 이름', 'f-bookPhone': '연락처', 'f-pays': '결제 수단', 'f-bookAgree': '약관 동의', 'f-bookConsent': '전자 동의서' };
       var payLine = TtFormAlert.show(document.getElementById('wstep-4'), errs.map(function (id) {
         return { id: id, label: payLabels[id] || id };
       }));
       toast(payLine || msgs[errs[0]]);
       focusField(errs[0]);
       TtFormAlert.revealLater(document.getElementById('wstep-4'));
+      /* v59 · 동의서만 비어 있으면 시트를 바로 열어 그 자리에서 끝낼 수 있게 한다 */
+      if (errs.length === 1 && errs[0] === 'f-bookConsent') setTimeout(function () { openConsentSheet('booking'); }, 120);
       return;
     }
     TtFormAlert.hide(document.getElementById('wstep-4'));
@@ -15293,6 +15512,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         amountList: listTotal,
         amountDiscount: discount,
         paymentStatus: 'paid',
+        /* v59 · 결제·확정 시점의 동의 기록을 예약에 붙여 둔다(문서 버전·시각·선택 2항목) */
+        consent: consentSnapshot(),
         createdAt: nowTs,
         updatedAt: nowTs
       });
@@ -15373,6 +15594,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ['결제 금액', won(total) + (total > 0 ? ' · ' + bk.pay : '')]
     ];
     if (remaining !== null) rows.push(['회차권 잔여', remaining + '회 (첫 방문 1회 차감)']);
+    /* v59 · 동의서는 한 장으로 끝났는지·언제 했는지를 완료 화면에 남긴다 */
+    var cs = currentConsent();
+    if (cs) rows.push(['전자 동의서', '동의 완료 · ' + consentStamp(cs) + ' (문서 ' + cs.version + ')']);
     if (discount > 0) {
       rows.push(['정가', won(listTotal)]);
       if (usedCoupon) rows.push(['사용 쿠폰', usedCoupon.title]);
@@ -15434,6 +15658,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderPasses();
     renderCouponChips();
     updateTotal();
+    try { renderConsentCard(); } catch (e) {}
     clearBookingDraft();
     $('#bookingWizard').hidden = false;
     $('#bookingDone').hidden = true;
@@ -15689,7 +15914,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         { id: 'pay-tt-261021-7302', no: 'TT-261021-7302', date: '2026.10.21', item: '첫 1:1 방문 평가권', amount: 0, method: '무료', status: 'paid' }
       ],
       sessions: defaultSessions(),
-      myReviews: []
+      myReviews: [],
+      /* v59 · 시연 계정은 이미 방문 전 전자 동의서를 낸 상태(2026.10.21)로 연다.
+         신규 계정(?fresh=1)은 동의가 없어 결제 전에 동의서를 먼저 받는다. */
+      consents: [{
+        id: 'consent-demo-1', type: 'visit-service', version: 'consent.v1', docDate: '2026.12.01',
+        required: { scope: true, emergency: true, cancel: true },
+        optional: { photo: true, sensitive: false },
+        agreedAt: '2026-10-21T01:30:00.000Z', method: '전자 체크', source: 'booking', userId: 'usr-demo'
+      }]
     };
   }
 
@@ -15730,6 +15963,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
     if (!Array.isArray(o.sessions)) o.sessions = defaultSessions();
     if (!Array.isArray(o.myReviews)) o.myReviews = [];
+    if (!Array.isArray(o.consents)) o.consents = [];
     if (!o.profile || !o.profile.name) o.profile = { name: '현수' };
     /* v12 · id·상태 enum·타임스탬프·지역 FK를 한 곳에서 맞춘다 (멱등) */
     return TtModel.normalizeAccount(o);
@@ -15781,7 +16015,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { return /[?&]fresh=1\b/.test(String(location.search || '')); } catch (e) { return false; }
   })();
   function freshAccount() {
-    return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: defaultSessions(), myReviews: [] };
+    return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], consents: [], sessions: defaultSessions(), myReviews: [] };
   }
   var account = normalizeAccount(loadAccount() || (freshAccountMode ? freshAccount() : seedAccount()));
 
@@ -20270,7 +20504,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   });
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
-  var DIALOG_ORDER = ['#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet', '#manageSheet',
+  var DIALOG_ORDER = ['#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+    '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
     '#accountSheet', '#roleSheet', '#settingsSheet', '#guideSheet', '#teacherSheet', '#gateSheet', '#regionSheet'];
   function topOpenDialog() {
@@ -21278,8 +21513,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     el.style.minWidth = TOUCH_MIN + 'px';
     el.style.padding = '0 13px';
     el.style.borderRadius = '999px';
-    el.style.border = '1px solid var(--line-strong)';
-    el.style.background = 'var(--surface)';
+    /* v59 · 짙은 배경(관리자 파란 배너 등) 위의 링크형 알약은 흰 면을 주면
+       흰 바탕에 흰 글자가 되어 대비가 1.16:1로 떨어졌다 → 반투명 흰 면 + 흰 글자로. */
+    var onDark = null;
+    try { onDark = el.closest ? el.closest('.admin-hero, .gate-hero, [data-on-dark="1"]') : null; } catch (e) { onDark = null; }
+    if (onDark) {
+      el.style.background = 'rgba(255,255,255,.16)';
+      el.style.border = '1px solid rgba(255,255,255,.38)';
+      el.style.color = 'var(--on-dark)';
+    } else {
+      el.style.border = '1px solid var(--line-strong)';
+      el.style.background = 'var(--surface)';
+    }
     el.style.textDecoration = 'none';
     el.style.whiteSpace = 'nowrap';
   }
@@ -22703,6 +22948,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     if (canceled) {
       body.innerHTML = head + '<div class="refund-box mt-14">취소된 예약입니다. 환불은 결제 수단으로 3~5영업일 내 처리됩니다.</div>' +
+        '<button class="btn btn-outline mt-8" type="button" data-visit-doc="' + esc(b.no) + '" style="width:100%">예약 취소 확인서 보기</button>' +
         '<div class="reject-foot"><button class="btn btn-ghost" type="button" data-manage-close>닫기</button>' +
         '<button class="btn btn-outline" type="button" data-intake-copy="' + esc(b.no) + '">접수 내용 복사</button></div>';
       return;
@@ -22721,6 +22967,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         (chkDone.ok
           ? '<button class="btn btn-outline mt-10" type="button" data-review-booking="' + esc(b.no) + '" style="width:100%">후기 남기기</button>'
           : '<p class="sheet-note">후기 등록됨 · 감사합니다.</p>') +
+        '<button class="btn btn-outline mt-8" type="button" data-visit-doc="' + esc(b.no) + '" style="width:100%">방문 확인서 · 영수증 보기</button>' +
         '<button class="btn btn-navy mt-8" type="button" data-rebook="' + esc(b.no) + '" style="width:100%">같은 선생님으로 다시 예약</button>' +
         '<div class="reject-foot">' +
           '<button class="btn btn-ghost" type="button" data-manage-close>닫기</button>' +
@@ -22769,6 +23016,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<button class="btn btn-navy" type="button" data-manage-save>이 시간으로 변경</button>' +
       '</div>' +
       '<button class="btn btn-outline mt-8" type="button" data-chat="' + esc(b.teacherId || 'park') + '">선생님께 문의</button>' +
+      '<button class="btn btn-outline mt-8" type="button" data-visit-doc="' + esc(b.no) + '">' + (canceled ? '예약 취소 확인서 보기' : '예약 확인서 · 영수증 보기') + '</button>' +
       (TtModel.reservationStatus(b.status) === 'rescheduled'
         ? '<button class="btn btn-teal mt-8" type="button" data-reconfirm="' + esc(b.no) + '">이 일정으로 재확정</button>'
         : '') +
@@ -25588,6 +25836,551 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (role === 'customer') { try { renderHomeArrival(); } catch (e) {} }
     }, 60000);
   } catch (e) {}
+
+  /* ===================================================================
+     v59 · ① 방문 전 전자 동의서 · ② 방문 확인서(영수증) · ③ 말로 쓰는 30초 일지
+     ─ 법적 경계
+       · 진단·처방·치료 표현 금지 — 동의서는 '서비스 범위 안내'이지 치료 동의가 아니다.
+       · 민감정보(건강·기능 상태)는 **기본 꺼짐인 별도 체크**로만 받고, 철회 방법을 화면에 둔다.
+       · 음성은 브라우저 인식 결과(글자)만 받는다 — 오디오 원본·파일을 만들지도 저장하지도 않는다.
+       · 확인서는 세금계산서·현금영수증이 아니라는 고지를 종이에도 남긴다.
+     ─ 숫자(90,000/70,000원·22.2%·D+3·15일/말일)는 건드리지 않는다.
+     =================================================================== */
+
+  /* ── ① 전자 동의서 ─────────────────────────────────────────── */
+  var CONSENT_VERSION = 'consent.v1';
+  var CONSENT_DATE_ISO = '2026-12-01';
+  /* 표기 규칙(v51 §2): 연도가 있는 날짜는 요일을 붙인다 → 2026.12.01 (화) */
+  var CONSENT_DATE = '2026.12.01 (화)';
+  var CONSENT_ITEMS = [
+    { key: 'scope', required: true, title: '서비스 범위',
+      body: '방문 선생님이 집에서 재활 운동·일상생활 동작 훈련·보호자 안내를 합니다. 의료인의 진단·처방·치료를 대신하지 않고, 병원 진료를 대체하지 않습니다.' },
+    { key: 'emergency', required: true, title: '응급 상황 조치',
+      body: '가슴 통증·호흡 곤란·의식 저하·낙상처럼 위험한 상황이면 운동을 멈추고 119에 먼저 연락합니다. 보호자 연락처로 바로 알립니다.' },
+    { key: 'cancel', required: true, title: '취소·변경 규정',
+      body: '방문 24시간 전까지 무료 취소·변경, 그 이후와 노쇼는 회차 1회가 차감됩니다. 선생님·센터 사정이면 전액 환불 또는 대체 배정합니다.' },
+    { key: 'photo', required: false, title: '사진 촬영·활용', optional: true,
+      body: '운동 부위·자세 확인을 위해 방문 일지에 사진 1장을 남길 수 있습니다. 얼굴·집 안 내부가 나오지 않게 찍고, 보호자와 담당 선생님만 봅니다.' },
+    { key: 'sensitive', required: false, title: '민감정보(건강·기능 상태) 처리', optional: true,
+      body: '통증·관절가동범위·보행 같은 건강 정보를 기록해 방문 일지와 리포트에 씁니다. 목적을 이루면 파기하고, 결제 기록만 법정 기간 보관합니다.' }
+  ];
+  function consentsOf() { return Array.isArray(account.consents) ? account.consents : []; }
+  function currentConsent() {
+    var list = consentsOf().filter(function (c) {
+      return c && c.type === 'visit-service' && c.version === CONSENT_VERSION && !c.withdrawnAt;
+    });
+    return list.length ? list[list.length - 1] : null;
+  }
+  function consentSatisfied() {
+    var c = currentConsent();
+    if (!c) return false;
+    var req = c.required || {};
+    return CONSENT_ITEMS.filter(function (it) { return it.required; }).every(function (it) { return !!req[it.key]; });
+  }
+  function consentStamp(c) {
+    var at = (c && c.agreedAt) || '';
+    var iso = String(at).slice(0, 10);
+    var day = TtModel.fmt.dateFull(iso) || TtModel.todayIsoKst();
+    var clock = TtModel.clockOfIso(at) || nowHM();
+    return day + ' ' + clock;
+  }
+  function missingConsentLabels() {
+    var c = currentConsent();
+    var req = (c && c.required) || {};
+    return CONSENT_ITEMS.filter(function (it) { return it.required && !req[it.key]; }).map(function (it) { return it.title; });
+  }
+  function consentOptionalOf() {
+    var c = currentConsent();
+    var opt = (c && c.optional) || {};
+    return { photo: !!opt.photo, sensitive: !!opt.sensitive };
+  }
+  function consentSnapshot() {
+    var c = currentConsent();
+    if (!c) return null;
+    var opt = consentOptionalOf();
+    return { id: c.id, version: c.version, date: c.docDate || CONSENT_DATE, at: c.agreedAt, photo: opt.photo, sensitive: opt.sensitive };
+  }
+  function renderConsentCard() {
+    var card = $('#bookConsentCard');
+    if (!card) return;
+    var done = consentSatisfied();
+    var c = currentConsent();
+    var chip = $('#bookConsentChip');
+    var line = $('#bookConsentLine');
+    var open = $('#bookConsentOpen');
+    card.classList.toggle('is-done', done);
+    if (chip) { chip.textContent = done ? '동의 완료' : '미작성'; chip.classList.toggle('is-ok', done); }
+    if (done) {
+      var opt = consentOptionalOf();
+      if (line) line.textContent = consentStamp(c) + ' 동의 · 문서 ' + CONSENT_VERSION + ' · 사진 ' + (opt.photo ? '동의' : '미동의') + ' · 건강 정보 ' + (opt.sensitive ? '동의' : '미동의');
+      if (open) { open.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-signature"></use></svg>동의서 다시 보기'; open.classList.remove('btn-outline'); open.classList.add('btn-ghost'); }
+    } else {
+      if (line) line.textContent = '서비스 범위 · 사진 촬영 · 민감정보 · 응급 조치 · 취소 규정을 한 장에서 확인해요.';
+      if (open) { open.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-signature"></use></svg>동의서 작성 <span class="req-mark">*</span>'; open.classList.remove('btn-ghost'); open.classList.add('btn-outline'); }
+    }
+    try { renderConsentSheet(); } catch (e) {}
+  }
+  var consentDraft = null;
+  function consentDraftOf() {
+    if (consentDraft) return consentDraft;
+    var c = currentConsent();
+    var req = (c && c.required) || {};
+    var opt = (c && c.optional) || {};
+    consentDraft = { scope: !!req.scope, emergency: !!req.emergency, cancel: !!req.cancel, photo: !!opt.photo, sensitive: !!opt.sensitive };
+    return consentDraft;
+  }
+  function renderConsentSheet() {
+    var list = $('#consentList');
+    if (!list) return;
+    var d = consentDraftOf();
+    list.innerHTML = CONSENT_ITEMS.map(function (it) {
+      var on = !!d[it.key];
+      return '<label class="consent-item' + (on ? ' is-on' : '') + '" for="consentChk-' + it.key + '">' +
+        '<input type="checkbox" id="consentChk-' + it.key + '" data-consent-key="' + it.key + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="ci-body"><span class="ci-head"><b>' + esc(it.title) + '</b>' +
+          (it.required ? '<em class="ci-req">필수</em>' : '<em class="ci-opt">선택 · 기본 꺼짐</em>') + '</span>' +
+        '<p>' + esc(it.body) + '</p></span></label>';
+    }).join('');
+    var meta = $('#consentMeta');
+    if (meta) meta.textContent = '문서 버전 ' + CONSENT_VERSION + ' · ' + CONSENT_DATE + ' · 필수 3항목 + 선택 2항목(기본 꺼짐)';
+    renderConsentState();
+  }
+  function renderConsentState() {
+    var box = $('#consentState');
+    if (!box) return;
+    var c = currentConsent();
+    var d = consentDraftOf();
+    var willBe = CONSENT_ITEMS.filter(function (it) { return it.required; }).every(function (it) { return !!d[it.key]; });
+    var miss = CONSENT_ITEMS.filter(function (it) { return it.required && !d[it.key]; }).map(function (it) { return it.title; });
+    var html = '';
+    if (c) {
+      html += '<div class="cs-done" id="consentDoneBox"><b>동의 완료 · ' + esc(consentStamp(c)) + '</b>' +
+        '<span>문서 ' + esc(c.version) + ' · 사진 ' + (d.photo ? '동의' : '미동의') + ' · 건강 정보 ' + (d.sensitive ? '동의' : '미동의') + '</span></div>';
+    }
+    if (miss.length) html += '<p class="cs-miss" id="consentMissBox">필수 ' + miss.length + '항목이 남았어요 · ' + esc(miss.join(' · ')) + '</p>';
+    box.innerHTML = html;
+    var agree = $('#consentAgree');
+    if (agree) agree.textContent = c ? '변경 내용 저장' : '모두 확인하고 동의';
+    var wd = $('#consentWithdraw');
+    if (wd) wd.hidden = !c;
+    try { window.__ttokttokConsentDraft = { required: willBe, miss: miss }; } catch (e) {}
+  }
+  function openConsentSheet(from) {
+    consentDraft = null;
+    renderConsentSheet();
+    openSheetEl('#consentSheet');
+    try { window.__ttokttokConsentOpen = { from: from || 'booking', at: Date.now() }; } catch (e) {}
+    setTimeout(function () {
+      var t = $('#consentTitle');
+      if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) {} }
+    }, 60);
+  }
+  function saveConsentRecord(source) {
+    var d = consentDraftOf();
+    var miss = CONSENT_ITEMS.filter(function (it) { return it.required && !d[it.key]; });
+    if (miss.length) {
+      renderConsentState();
+      toast('필수 ' + miss.length + '항목에 먼저 동의해 주세요 · ' + miss[0].title);
+      var first = $('#consentChk-' + miss[0].key);
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+      return { ok: false, missing: miss.map(function (it) { return it.key; }) };
+    }
+    var nowIsO = TtModel.nowIso();
+    var prev = currentConsent();
+    if (prev) prev.replacedAt = nowIsO;   /* 이전 동의는 덮어쓰지 않고 '바뀐 시각'만 남긴다 */
+    var rec = {
+      id: TtModel.newId('consent'), type: 'visit-service', version: CONSENT_VERSION, docDate: CONSENT_DATE,
+      required: { scope: !!d.scope, emergency: !!d.emergency, cancel: !!d.cancel },
+      optional: { photo: !!d.photo, sensitive: !!d.sensitive },
+      agreedAt: nowIsO, method: '전자 체크', source: source || 'booking',
+      userId: (account.profile && account.profile.id) || 'usr-demo'
+    };
+    if (!Array.isArray(account.consents)) account.consents = [];
+    account.consents.push(rec);
+    saveAccount();
+    clearFieldError('f-bookConsent');
+    try { TtFormAlert.syncFor($('#f-bookConsent')); } catch (e) {}
+    renderConsentCard();
+    closeSheetEl('#consentSheet');
+    toast('전자 동의서를 저장했어요 · ' + consentStamp(rec));
+    try { window.__ttokttokConsent = Object.assign(window.__ttokttokConsent || {}, { lastAgreed: rec, at: Date.now() }); } catch (e) {}
+    return { ok: true, consent: rec };
+  }
+  function withdrawConsent() {
+    var c = currentConsent();
+    if (!c) { toast('철회할 동의가 없어요.'); return { ok: false }; }
+    c.withdrawnAt = TtModel.nowIso();
+    c.withdrawReason = '보호자가 동의서 화면에서 철회';
+    saveAccount();
+    consentDraft = null;
+    renderConsentCard();
+    toast('동의를 철회했어요. 이미 저장된 방문 기록은 지우지 않았어요.');
+    try { window.__ttokttokConsent = Object.assign(window.__ttokttokConsent || {}, { lastWithdrawnAt: c.withdrawnAt }); } catch (e) {}
+    return { ok: true, consent: c };
+  }
+  try {
+    window.__ttokttokConsent = {
+      version: CONSENT_VERSION, docDate: CONSENT_DATE, items: CONSENT_ITEMS,
+      satisfied: function () { var c = currentConsent(); return { ok: consentSatisfied(), at: c ? c.agreedAt : '', stamp: c ? consentStamp(c) : '', optional: consentOptionalOf(), missing: missingConsentLabels() }; },
+      records: function () { return consentsOf().slice(); },
+      open: function () { openConsentSheet('probe'); },
+      agree: function () { return saveConsentRecord('probe'); },
+      withdraw: function () { return withdrawConsent(); },
+      snapshot: function () { return consentSnapshot(); }
+    };
+  } catch (e) {}
+
+  /* ── ② 방문·예약 확인서(영수증) ───────────────────────────── */
+  function visitRoundOf(b) {
+    var w = (account.passes || []).filter(function (p) { return p && p.id === b.walletId; })[0];
+    var prod = passById(b.passId);
+    if (w && Number(w.total) > 0) {
+      var total = Number(w.total);
+      var used = Math.max(0, total - Number(w.remaining || 0));
+      var round = Math.min(total, Math.max(1, used + 1));
+      return { text: round + '회차 / 총 ' + total + '회', name: w.name || (prod && prod.name) || '회차권' };
+    }
+    if (prod && prod.sessions) return { text: '1회차 / 총 ' + prod.sessions + '회', name: prod.name };
+    return { text: '첫 방문 평가', name: '' };
+  }
+  function buildVisitDocument(no) {
+    var b = findBooking(no);
+    if (!b) return null;
+    var st = TtModel.reservationStatus(b.status);
+    var canceled = st === 'canceled';
+    var done = st === 'completed';
+    var rc = receiptOf(b.no);
+    var amount = Number(b.amount) || 0;
+    var list = Number(b.amountList) || amount;
+    var discount = Number(b.amountDiscount) || 0;
+    /* 영수증의 결제수단은 금액이 맞을 때만 쓴다 — 시드처럼 0원 무료 평가 영수증과
+       회차권 결제가 같은 예약번호에 섞여 있어도 '무료'로 잘못 적지 않게. */
+    var rcMethod = rc && rc.method ? String(rc.method) : '';
+    var method = amount === 0 ? '무료'
+      : (rcMethod && rcMethod !== '무료' ? rcMethod.replace('신용/체크카드', '신용·체크카드') : '신용·체크카드');
+    var paidDate = (rc && rc.date) || b.date;
+    var round = visitRoundOf(b);
+    var win = TtModel.visitWindowOf(b);
+    var visitIso = String(b.dateIso || '').slice(0, 10) || TtModel.dateLabelToIso(b.date);
+    var kind = done ? '방문 확인서' : (canceled ? '예약 취소 확인서' : '예약 확인서');
+    var docNo = 'VC-' + String(b.no || '').replace(/^TT-/, '');
+    var who = String(b.memberName || (account.profile && account.profile.name) || '').trim();
+    var rows = [
+      ['예약번호', b.no || '-'],
+      ['방문 일정', (TtModel.fmt.dateShort(visitIso) || b.date || '-') + ' ' + TtModel.fmt.time(b.time)],
+      ['방문 지역', b.region || '-'],
+      ['방문 대상', who || '-'],
+      ['담당 선생님', b.teacher || '추천 배정'],
+      ['회차', round.text + (round.name ? ' · ' + round.name : '')]
+    ];
+    if (win && win.state === 'done') rows.push(['방문 시간', TtModel.fmt.timeRange(win.startClock, win.endClock) + ' · ' + win.minutes + '분']);
+    else if (win && win.state === 'in_progress') rows.push(['방문 시간', TtModel.fmt.time(win.startClock) + ' 시작 · 진행 중']);
+    return {
+      ok: true, no: b.no, docNo: docNo, kind: kind, status: st, canceled: canceled, done: done,
+      issueIso: TtModel.todayIsoKst(), rows: rows,
+      money: { list: list, discount: discount, amount: amount, method: method, paidDate: paidDate },
+      consent: b.consent || null,
+      business: '상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 발급 진행 중 · 문의 031-919-8577',
+      notice: '이 문서는 방문 사실과 결제 내역을 확인하는 확인서이며, 세금계산서·현금영수증이 아닙니다. 전자세금계산서는 사업자등록 완료 후 발급합니다. (시연용 예시 데이터)'
+    };
+  }
+  function renderVisitDoc(no) {
+    var body = $('#visitDocBody');
+    if (!body) return null;
+    var d = buildVisitDocument(no);
+    if (!d) {
+      body.innerHTML = '<p class="fine">예약 정보를 찾지 못했어요. 내 예약에서 다시 열어 주세요.</p>';
+      return null;
+    }
+    var title = $('#visitDocTitle');
+    if (title) title.textContent = d.kind;
+    var badge = d.done ? '방문 완료' : (d.canceled ? '취소됨' : '방문 예정');
+    body.innerHTML =
+      '<div class="admin-card" data-print-keep style="padding:15px">' +
+        '<div class="vd-head"><h3>' + esc(d.kind) + '</h3>' +
+          '<p>문서번호 ' + esc(d.docNo) + ' · 발급 ' + esc(TtModel.fmt.dateFull(d.issueIso)) + '</p>' +
+          '<span class="vd-badge">' + esc(badge) + ' · 시연용</span></div>' +
+        '<div class="vd-grid">' + d.rows.map(function (r) {
+          return '<div class="vd-row" data-print-row><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="admin-card mt-8" data-print-keep style="padding:15px">' +
+        '<div class="vd-money">' +
+          (d.money.discount > 0 ? '<div class="vd-row"><span>정가</span><b>' + esc(TtModel.fmt.money(d.money.list)) + '</b></div>' +
+            '<div class="vd-row"><span>할인</span><b>-' + esc(TtModel.fmt.money(d.money.discount).replace('-', '')) + '</b></div>' : '') +
+          '<div class="vd-row"><span>결제 수단</span><b>' + esc(d.money.method) + '</b></div>' +
+          '<div class="vd-row"><span>결제일</span><b>' + esc(TtModel.fmt.anyFull(d.money.paidDate)) + '</b></div>' +
+          '<div class="vd-total"><span>이번 방문 결제 금액</span><b>' + esc(TtModel.fmt.money(d.money.amount)) + '</b></div>' +
+        '</div>' +
+        '<p class="fine" style="margin:7px 0 0">회차권 전체 결제 내역은 내 정보 &gt; 결제 내역에서 볼 수 있어요.</p>' +
+      '</div>' +
+      '<p class="vd-notice">' + esc(d.notice) + '</p>' +
+      '<div class="vd-sign">' +
+        '<span class="vs-biz">' + esc(d.business) + '<br>문서 버전 ' + esc(CONSENT_VERSION) + (d.consent ? ' · 동의 ' + esc(TtModel.fmt.dateFull(String(d.consent.at || '').slice(0, 10))) : '') + '</span>' +
+        '<span class="vs-stamp" aria-hidden="true">똑똑쌤<br>확인</span>' +
+      '</div>';
+    try {
+      window.__ttokttokVisitDoc = {
+        ok: true, no: d.no, docNo: d.docNo, kind: d.kind, rows: d.rows, money: d.money,
+        business: d.business, notice: d.notice, at: Date.now()
+      };
+    } catch (e) {}
+    return d;
+  }
+  function openVisitDoc(no) {
+    if (!no) return;
+    var d = renderVisitDoc(no);
+    if (!d) { toast('예약 정보를 찾지 못했어요.'); return; }
+    openSheetEl('#visitDocSheet');
+  }
+  function printVisitDoc() {
+    var t = $('#visitDocTitle');
+    var runner = $('#printRunnerTitle'), note = $('#printRunnerNote');
+    var doc = null;
+    try { doc = window.__ttokttokVisitDoc; } catch (e) {}
+    if (runner) runner.textContent = (t ? t.textContent : '방문 확인서') + (doc && doc.docNo ? ' · ' + doc.docNo : '');
+    if (note) note.textContent = TtModel.fmt.dateFull(TtModel.todayIsoKst()) + ' 발급 · 시연용';
+    try { if (window.print) { window.print(); return true; } } catch (e) {}
+    return false;
+  }
+
+  /* ── ③ 말로 쓰는 30초 일지 ─────────────────────────────────── */
+  var VOICE_LIMIT_MS = 30000;
+  function speechCtor() {
+    try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; }
+  }
+  var voice = {
+    supported: !!speechCtor(), active: false, rec: null, startedAt: 0, elapsed: 0,
+    timer: null, limitTimer: null, finalText: '', interim: '', error: '', draft: '',
+    previousMemo: null, noteFilled: false
+  };
+  function voiceSecs() { return voice.active ? Math.min(30, Math.floor((Date.now() - voice.startedAt) / 1000)) : voice.elapsed; }
+  function renderVoice() {
+    var btn = $('#qlVoiceBtn'), stop = $('#qlVoiceStop'), hint = $('#qlVoiceHint');
+    var live = $('#qlVoiceLive'), draftBox = $('#qlVoiceDraft');
+    var sup = !!speechCtor();
+    voice.supported = sup;
+    if (btn) {
+      btn.hidden = !sup;
+      btn.classList.toggle('is-live', voice.active);
+      var lab = $('#qlVoiceBtnText');
+      if (lab) lab.textContent = voice.active ? '듣고 있어요…' : (voice.draft ? '다시 말하기' : '말로 쓰기');
+      btn.disabled = voice.active;
+    }
+    if (stop) stop.hidden = !voice.active;
+    if (hint) {
+      hint.hidden = false;
+      if (!sup) {
+        hint.innerHTML = '이 브라우저는 말로 쓰기를 지원하지 않아요. <b>방문 메모에 직접 적어 주세요.</b>';
+      } else if (voice.error) {
+        hint.innerHTML = '<span class="c-rose fw-700">' + esc(voice.error) + '</span>';
+      } else {
+        hint.innerHTML = '말하면 방문 메모에 초안으로 들어가요. <b>음성은 저장하지 않고 글자만</b> 남겨요.';
+      }
+    }
+    if (live) {
+      live.hidden = !voice.active;
+      var tm = $('#qlVoiceTime'), it = $('#qlVoiceInterim');
+      if (tm) tm.textContent = voiceSecs() + '초 / 30초';
+      if (it) it.textContent = (voice.interim || voice.finalText || '듣고 있어요…').slice(-70);
+    }
+    if (draftBox) {
+      draftBox.hidden = !voice.draft;
+      if (voice.draft) {
+        var dn = $('#qlVoiceDraftText'), dm = $('#qlVoiceMeta');
+        if (dn) dn.textContent = voice.draft;
+        if (dm) dm.textContent = voice.draft.length + '자 · 음성 파일 저장 안 함';
+      }
+    }
+    try { window.__ttokttokVoiceState = voiceStateSnapshot(); } catch (e) {}
+  }
+  function voiceStateSnapshot() {
+    return {
+      supported: !!speechCtor(), active: voice.active, secs: voiceSecs(), limitSec: 30,
+      text: voice.finalText, interim: voice.interim, error: voice.error, draft: voice.draft,
+      memo: ($('#tpMemo') ? $('#tpMemo').value : ''), note: ($('#qlNote') ? $('#qlNote').value : '')
+    };
+  }
+  function voiceClean(t) { return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 500); }
+  function applyVoiceDraft(text) {
+    var clean = voiceClean(text);
+    if (!clean) return false;
+    var memo = $('#tpMemo');
+    if (memo && voice.previousMemo == null) voice.previousMemo = String(memo.value || '');
+    if (memo) memo.value = clean;
+    var noteEl = $('#qlNote');
+    voice.noteFilled = false;
+    if (noteEl && !String(noteEl.value || '').trim() && clean.length <= 60) {
+      noteEl.value = clean;
+      qlState.note = clean;
+      voice.noteFilled = true;
+      saveQuickDraft();
+      try { renderTpQuickLog(); } catch (e) {}
+    }
+    voice.draft = clean;
+    voice.error = '';
+    renderVoice();
+    toast('음성 초안을 방문 메모에 넣었어요. 다듬어서 저장해 주세요.');
+    return true;
+  }
+  function cleanupVoice() {
+    if (voice.timer) { clearInterval(voice.timer); voice.timer = null; }
+    if (voice.limitTimer) { clearTimeout(voice.limitTimer); voice.limitTimer = null; }
+    voice.rec = null;
+  }
+  function startVoice() {
+    if (voice.active) return { ok: false, error: 'busy' };
+    var Ctor = speechCtor();
+    if (!Ctor) {
+      voice.error = '이 브라우저는 말로 쓰기를 지원하지 않아요. 방문 메모에 직접 적어 주세요.';
+      renderVoice();
+      toast(voice.error);
+      return { ok: false, error: 'unsupported' };
+    }
+    voice.finalText = ''; voice.interim = ''; voice.error = '';
+    voice.startedAt = Date.now(); voice.elapsed = 0;
+    var rec = null;
+    try { rec = new Ctor(); } catch (e) { rec = null; }
+    if (!rec) { voice.error = '말로 쓰기를 시작하지 못했어요. 방문 메모에 직접 적어 주세요.'; renderVoice(); return { ok: false, error: 'init' }; }
+    try { rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1; } catch (e) {}
+    rec.onresult = function (ev) {
+      try {
+        var res = ev && ev.results ? ev.results : [];
+        var inter = '';
+        for (var i = 0; i < res.length; i++) {
+          var alt = res[i] && res[i][0] ? res[i][0].transcript : '';
+          if (!alt) continue;
+          if (res[i].isFinal) voice.finalText = voiceClean(voice.finalText + ' ' + alt);
+          else inter += ' ' + alt;
+        }
+        voice.interim = voiceClean(inter);
+      } catch (e) {}
+      renderVoice();
+    };
+    rec.onerror = function (ev) {
+      var code = String((ev && ev.error) || '');
+      if (code === 'aborted') return;
+      var map = {
+        'not-allowed': '마이크 권한이 꺼져 있어요. 브라우저 설정에서 마이크를 켜거나 방문 메모에 직접 적어 주세요.',
+        'service-not-allowed': '마이크 권한이 꺼져 있어요. 방문 메모에 직접 적어 주세요.',
+        'audio-capture': '마이크를 찾지 못했어요. 기기 마이크를 확인하거나 직접 적어 주세요.',
+        'no-speech': '아무 말도 들리지 않았어요. 다시 말하거나 직접 적어 주세요.',
+        'network': '음성 인식 서버에 연결하지 못했어요. 방문 메모에 직접 적어 주세요.',
+        'language-not-supported': '한국어 음성 인식을 지원하지 않는 브라우저예요. 직접 적어 주세요.'
+      };
+      voice.error = map[code] || ('음성 인식을 마치지 못했어요(' + code + '). 직접 적어 주세요.');
+      voice.elapsed = voiceSecs();
+      voice.active = false;
+      cleanupVoice();
+      renderVoice();
+    };
+    rec.onend = function () {
+      if (voice.active) { voice.elapsed = voiceSecs(); voice.active = false; cleanupVoice(); renderVoice(); }
+    };
+    voice.rec = rec;
+    voice.active = true;
+    renderVoice();
+    try { rec.start(); } catch (e) {
+      voice.active = false;
+      voice.error = '말로 쓰기를 시작하지 못했어요. 방문 메모에 직접 적어 주세요.';
+      renderVoice();
+      return { ok: false, error: 'start' };
+    }
+    voice.timer = setInterval(function () {
+      if (voice.active) { voice.elapsed = voiceSecs(); renderVoice(); }
+    }, 400);
+    voice.limitTimer = setTimeout(function () { stopVoice('limit'); }, VOICE_LIMIT_MS);
+    return { ok: true };
+  }
+  function stopVoice(reason) {
+    var wasActive = voice.active;
+    if (voice.active) {
+      voice.elapsed = voiceSecs();
+      voice.active = false;
+      try { if (voice.rec && voice.rec.stop) voice.rec.stop(); } catch (e) {}
+      cleanupVoice();
+    }
+    var text = voiceClean(voice.finalText || voice.interim);
+    if (text) {
+      applyVoiceDraft(text);
+      if (reason === 'limit') toast('30초가 되어 멈췄어요. 초안을 다듬어 저장해 주세요.');
+    } else if (!voice.error && (wasActive || reason === 'limit')) {
+      voice.error = '아무 말도 들리지 않았어요. 다시 말하거나 직접 적어 주세요.';
+      renderVoice();
+    } else {
+      renderVoice();
+    }
+    return { ok: true, secs: voice.elapsed, chars: text.length, error: voice.error };
+  }
+  function undoVoice() {
+    var memo = $('#tpMemo');
+    if (memo && voice.previousMemo != null) memo.value = voice.previousMemo;
+    if (voice.noteFilled) {
+      var noteEl = $('#qlNote');
+      if (noteEl) { noteEl.value = ''; qlState.note = ''; saveQuickDraft(); try { renderTpQuickLog(); } catch (e) {} }
+      voice.noteFilled = false;
+    }
+    voice.previousMemo = null;
+    voice.draft = '';
+    voice.finalText = ''; voice.interim = '';
+    renderVoice();
+    toast('음성 초안을 되돌렸어요.');
+  }
+  function clearVoiceDraft() {
+    var memo = $('#tpMemo');
+    if (memo && voice.draft && String(memo.value || '') === voice.draft) memo.value = voice.previousMemo || '';
+    if (voice.noteFilled) {
+      var noteEl = $('#qlNote');
+      if (noteEl) { noteEl.value = ''; qlState.note = ''; saveQuickDraft(); try { renderTpQuickLog(); } catch (e) {} }
+      voice.noteFilled = false;
+    }
+    voice.previousMemo = null;
+    voice.draft = '';
+    voice.finalText = ''; voice.interim = ''; voice.error = '';
+    renderVoice();
+  }
+  try {
+    window.__ttokttokVoice = {
+      version: 'v59', limitSec: 30,
+      state: function () { return voiceStateSnapshot(); },
+      start: function () { return startVoice(); },
+      stop: function (why) { return stopVoice(why || 'user'); },
+      inject: function (text) { voice.finalText = voiceClean(text); voice.active = false; cleanupVoice(); return applyVoiceDraft(text); },
+      undo: function () { return undoVoice(); },
+      clear: function () { return clearVoiceDraft(); },
+      hasAudio: function () { return false; }
+    };
+  } catch (e) {}
+
+  /* ── v59 이벤트 연결(기존 위임 처리와 겹치지 않는 선택자만) ─────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#bookConsentOpen')) { e.preventDefault(); openConsentSheet('booking'); return; }
+    if (t.closest('[data-consent-open]')) { e.preventDefault(); openConsentSheet('home'); return; }
+    if (t.closest('[data-consent-close]')) { e.preventDefault(); closeSheetEl('#consentSheet'); return; }
+    if (t.closest('#consentAgree')) { e.preventDefault(); saveConsentRecord('booking'); return; }
+    if (t.closest('#consentWithdraw')) { e.preventDefault(); withdrawConsent(); return; }
+    if (t.closest('[data-visit-doc]')) { e.preventDefault(); openVisitDoc(t.closest('[data-visit-doc]').getAttribute('data-visit-doc')); return; }
+    if (t.closest('[data-vd-close]')) { e.preventDefault(); closeSheetEl('#visitDocSheet'); return; }
+    if (t.closest('#visitDocPrint')) { e.preventDefault(); printVisitDoc(); return; }
+    if (t.closest('#qlVoiceBtn')) { e.preventDefault(); if (voice.active) stopVoice('user'); else startVoice(); return; }
+    if (t.closest('#qlVoiceStop')) { e.preventDefault(); stopVoice('user'); return; }
+    if (t.closest('#qlVoiceUndo')) { e.preventDefault(); undoVoice(); return; }
+    if (t.closest('#qlVoiceClear')) { e.preventDefault(); clearVoiceDraft(); return; }
+  }, false);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var chk = t.closest('[data-consent-key]');
+    if (!chk) return;
+    var key = chk.getAttribute('data-consent-key');
+    var d = consentDraftOf();
+    if (key in d) d[key] = !!chk.checked;
+    try { renderConsentSheet(); } catch (err) {}
+  }, false);
+  try { renderConsentCard(); } catch (e) {}
+  try { renderVoice(); } catch (e) {}
   }
 
   /* ================= 부트: DOMContentLoaded 전후 어느 환경에서도 안전 ================= */
@@ -26265,18 +27058,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* ── 인쇄 대상: 열린 시트 중 z-index가 가장 높은 하나 ───────────── */
   /* v49 · 종이 머리글 — 어느 쪽을 뽑아도 무슨 문서인지 알 수 있게, 쪽마다 같은 줄을 찍는다. */
   function runnerText() {
-    var sheet = D.querySelector('.sheet-backdrop.is-open');
+    /* v59 · 시트가 겹쳐 열렸을 때(예약 상세 → 확인서)는 인쇄 대상(.is-print)의 제목을 쓴다 */
+    var printSheet = D.querySelector('.sheet-backdrop.is-print');
+    var sheet = printSheet || D.querySelector('.sheet-backdrop.is-open');
     var screen = D.querySelector('.screen.is-active');
     var title = '';
-    if (sheet && sheet.id === 'settlementPrintSheet') title = '정산 명세서';
-    else if (sheet) { var st = sheet.querySelector('.sheet-title'); title = st ? String(st.textContent || '').trim() : ''; }
-    if (!title && screen) { var h = screen.querySelector('h1'); title = h ? String(h.textContent || '').trim() : ''; }
     var sub = '';
-    var lead = sheet ? sheet.querySelector('#settlementPrintBody .fs-lead') : null;
-    if (lead) sub = String(lead.textContent || '').trim();
-    else {
-      var top = D.querySelector('#tpsSummary .settle-top span');
-      if (top) sub = String(top.textContent || '').replace('세전 지급 합계', '').trim();
+    if (sheet && sheet.id === 'settlementPrintSheet') title = '정산 명세서';
+    else if (sheet && sheet.id === 'visitDocSheet') {
+      var vt = D.getElementById('visitDocTitle');
+      title = vt ? String(vt.textContent || '').trim() : '방문 확인서';
+      var vdoc = D.querySelector('#visitDocBody .vd-head p');
+      if (vdoc) sub = String(vdoc.textContent || '').trim();
+    } else if (sheet) { var st = sheet.querySelector('.sheet-title'); title = st ? String(st.textContent || '').trim() : ''; }
+    if (!title && screen) { var h = screen.querySelector('h1'); title = h ? String(h.textContent || '').trim() : ''; }
+    if (!sub) {
+      var lead = sheet ? sheet.querySelector('#settlementPrintBody .fs-lead') : null;
+      if (lead) sub = String(lead.textContent || '').trim();
+      else {
+        var top = D.querySelector('#tpsSummary .settle-top span');
+        if (top) sub = String(top.textContent || '').replace('세전 지급 합계', '').trim();
+      }
     }
     if (sheet && sheet.id === 'settlementPrintSheet' || (screen && screen.id === 'screen-tp-settle')) title = '정산 명세서';
     var d = new Date();
