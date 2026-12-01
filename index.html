@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v64">
+<meta name="app-version" content="v65">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3271,16 +3271,21 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   body.is-kb #teacherList .teacher:focus-visible{outline:2px solid var(--blue);outline-offset:2px;
     box-shadow:0 0 0 5px rgba(37,99,235,.14),var(--shadow-card)}
 }
-/* 13-2. 스켈레톤 — 카드 높이를 먼저 예약해 아래 내용이 흔들리지 않는다 */
-.teacher.is-skel{--tt-skel-h:277px;height:var(--tt-skel-h);display:flex;flex-direction:column;justify-content:center;
+/* 13-2. 스켈레톤 — 카드 높이를 먼저 예약해 아래 내용이 흔들리지 않는다
+   v65 · 높이는 **목록에 걸린 --tt-skel-h**(그 화면에서 잰 카드 평균 높이)를 따른다.
+         v64까지는 카드 규칙이 --tt-skel-h:277px처럼 자기 값을 직접 정해, 목록이 기억한
+         실측값을 이기지 못했다(그래서 8장 기준 80px쯤 길었다). 이제 카드는 값이 없을 때만
+         아래 기본값으로 그리고, 있으면 그 값을 그대로 쓴다. */
+.teacher.is-skel{height:var(--tt-skel-h,267px);display:flex;flex-direction:column;justify-content:center;
   gap:12px;cursor:default;pointer-events:none}
 .teacher.is-skel:hover{border-color:var(--line)}
-/* 기본 높이는 실제 카드 높이를 폭별로 잰 값(320 296 · 375/390 246 · 768 251 · 1024 253 · 1280 197).
-   한 번이라도 그려 본 뒤에는 그 화면의 실제 평균 높이를 기억해 쓴다 */
-@media(max-width:340px){.teacher.is-skel{--tt-skel-h:321px}}
-@media(min-width:768px){.teacher.is-skel{--tt-skel-h:277px}}
-@media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{--tt-skel-h:264px}}
-@media(min-width:1280px){.teacher.is-skel{--tt-skel-h:208px}}
+/* 기본 높이는 실제 카드 높이를 폭별로 잰 값(v65 실측: 320 318 · 360 276 · 375 267 · 390 255 ·
+   768 269 · 1024 261 · 1280 205 — 넓은 화면은 두 열이라 카드가 낮다).
+   한 번이라도 그려 본 뒤에는 같은 폭·같은 글자 크기의 실제 평균 높이를 기억해 쓴다 */
+@media(max-width:340px){.teacher.is-skel{height:var(--tt-skel-h,318px)}}
+@media(min-width:768px){.teacher.is-skel{height:var(--tt-skel-h,269px)}}
+@media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{height:var(--tt-skel-h,261px)}}
+@media(min-width:1280px){.teacher.is-skel{height:var(--tt-skel-h,205px)}}
 .sk-stack{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
 .sk-bar{display:block;height:11px;border-radius:6px}
 .sk-av{display:block;width:54px;height:54px;flex:0 0 54px;border-radius:50%}
@@ -3632,10 +3637,10 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
      단계 아래 임시 여백(.form-alert-tail)으로 풀어 상자 위끝을 12px에 맞춘다.
    ============================================================ */
 @media (max-width:430px){
-  html[data-textsize="xl"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:7px}
+  html[data-textsize="xl"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}
 }
 @media (max-width:344px){
-  html[data-textsize="lg"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:7px}
+  html[data-textsize="lg"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}
 }
 .form-alert-tail{display:block;height:0;pointer-events:none}
 /* v55 · 시트 제목이 오른쪽 닫기 버튼 밑으로 들어가 글자가 잘렸다(320·375 '아주 크게',
@@ -4944,6 +4949,42 @@ body.is-keyboard #gateSheet.auth64 .su-field{margin-top:16px}
   #gateSheet.auth64 .su-cta{margin-top:14px}
   #gateSheet.auth64 .su-code input{height:50px}
 }
+
+/* ============================================================
+   33. v65 · 로그인 전체 화면에서 토스트가 머리말을 덮지 않는다
+   ─ v64 라이브("인증번호를 보냈어요")에서 토스트가 고정 머리말(‹ · 2 / 3) 위에 떠
+     뒤로가기와 단계를 가렸다. 전체 화면 로그인에서는 토스트를 화면 아래쪽에 띄우고,
+     키보드가 올라오면 그만큼 위로 올려 입력 칸을 가리지 않게 한다.
+     (가로·짧은 화면은 아래에 자리가 없어 머리말 바로 밑에 띄운다.)
+   ============================================================ */
+body.auth64-open .toast{top:auto!important;
+  bottom:calc(16px + var(--kb-inset,0px) + env(safe-area-inset-bottom))!important;
+  transform:translate(-50%,10px)}
+body.auth64-open .toast.is-on{transform:translate(-50%,0)}
+@media(orientation:landscape) and (max-height:500px){
+  body.auth64-open .toast{top:calc(env(safe-area-inset-top) + 60px)!important;bottom:auto!important;
+    transform:translate(-50%,-6px)}
+  body.auth64-open .toast.is-on{transform:translate(-50%,0)}
+}
+
+/* 33-2. 방문 일지 '예정된 방문' 카드 — 320px + 아주 크게에서 날짜 배지(64px)가 글자 칸을
+   짓눌러, 준비물 안내가 100px 폭에 네 줄로 접혔다. 이 조합에서만 배지를 웃줄에 두고
+   본문이 카드 폭을 다 쓰게 한다(보통 글자 크기·넓은 화면은 그대로). */
+@media(max-width:379px){
+  html[data-textsize="xl"] .dday-card{flex-wrap:wrap;align-items:flex-start;row-gap:10px}
+  html[data-textsize="xl"] .dday-main{flex:1 1 100%}
+}
+/* 33-3. 로그인 전체 화면 + 키보드 — 예전에는 시트 제목을 접어 역할 카드 3개를 키보드 위에
+   올렸다(v58). v64에서 전체 화면으로 바뀌며 제목·여백이 자리를 차지해 카드가 키보드 밑으로
+   밀렸다(390×544·키보드 300에서 카드 아래끝 307 > 시트 244). 키보드가 올라와 있는 동안에만
+   제목·부제를 화면 밖으로 비우고(화면읽기에는 그대로 — 대화상자 이름 유지) 여백을 줄인다. */
+body.is-keyboard #gateSheet.auth64 .auth64-lead{position:absolute;width:1px;height:1px;padding:0;
+  margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+body.is-keyboard #gateSheet.auth64 #demoLoginBlock{margin-top:0}
+body.is-keyboard #gateSheet.auth64 .gate-phone{margin-top:6px}
+body.is-keyboard #gateSheet.auth64 .auth64-body{padding-top:0}
+body.is-keyboard #gateSheet.auth64 .gate-roles{margin-top:8px}
+body.is-keyboard #gateSheet.auth64 #signupFlow{padding-top:10px}
 
 </style>
 <body>
@@ -14597,6 +14638,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       sheetScrollY = (typeof window.scrollY === 'number') ? window.scrollY : 0;
     }
     document.body.classList.toggle('sheet-open', any);
+    /* v65 · 로그인 전체 화면이면 토스트를 머리말(‹·단계) 아래가 아니라 화면 아래쪽에 띄운다
+       — v64 라이브에서 "인증번호를 보냈어요" 토스트가 뒤로가기·2/3을 덮었다. */
+    var gateEl = $('#gateSheet');
+    document.body.classList.toggle('auth64-open', !!(gateEl && gateEl.classList.contains('is-open')));
     document.body.style.overflow = any ? 'hidden' : '';
     if (!any && sheetScrollY !== null) {
       var backTo = sheetScrollY;
@@ -15012,8 +15057,48 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!isFinite(v) || v <= 0) v = 460;
       return Math.max(80, Math.min(8000, v));
     })();
-    var heights = {};             /* kind → 실제 카드 높이(px) */
+    var heights = {};             /* 문맥(폭·글자 크기) → 카드 한 장의 평균 높이(px) */
     var counts = {};              /* kind → 마지막 결과 개수 */
+    /* v65 · 폭·글자 크기별 카드 한 장 높이 — Chromium 실측표(2026-12-02, 폭 320~1440 × 보통/크게/아주 크게).
+       기억한 값이 아직 없을 때(처음 켠 순간·서버에서 받아오기 전) 이 표로 자리를 잡는다.
+       카드는 이름·지역이 몇 줄로 접히느냐에 따라 높이가 달라지므로, 넓이 구간을 카드 배치가
+       바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
+    var SKEL_HEIGHTS = {
+      320: [318, 359, 393], 340: [310, 341, 371], 360: [276, 332, 386], 375: [267, 297, 358],
+      390: [255, 291, 344], 414: [244, 285, 313], 430: [216, 285, 306], 768: [269, 333, 369],
+      1024: [261, 291, 357], 1100: [250, 269, 308], 1200: [202, 234, 288], 1280: [205, 218, 234]
+    };
+    function bucketOf(width) {
+      var w = width || 0;
+      if (w <= 330) return 320;
+      if (w <= 350) return 340;
+      if (w <= 367) return 360;
+      if (w <= 382) return 375;
+      if (w <= 402) return 390;
+      if (w <= 422) return 414;
+      if (w <= 767) return 430;
+      if (w <= 1023) return 768;
+      if (w <= 1099) return 1024;
+      if (w <= 1199) return 1100;
+      if (w <= 1279) return 1200;
+      return 1280;
+    }
+    function scaleIndex() {
+      var s = '';
+      try { s = document.documentElement.getAttribute('data-textsize') || ''; } catch (e) {}
+      return s === 'xl' ? 2 : (s === 'lg' ? 1 : 0);
+    }
+    function contextKey(kind) {
+      return (kind || 'teachers') + '|' + bucketOf(window.innerWidth || 0) + '|' + scaleIndex();
+    }
+    function estimateHeight() {
+      var row = SKEL_HEIGHTS[bucketOf(window.innerWidth || 0)] || SKEL_HEIGHTS[375];
+      return row[scaleIndex()];
+    }
+    /* 그 화면에서 잰 값이 있으면 그 값, 없으면 표의 기본값 */
+    function heightFor(kind) {
+      return heights[contextKey(kind)] || estimateHeight();
+    }
     var enabled = (function () {
       var q = null;
       try { q = /[?&]skel=([01])/.exec(window.location.search || ''); } catch (e) { q = null; }
@@ -15061,11 +15146,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function paintList(list, count) {
       if (!list) return;
       var n = count > 0 ? count : (counts.teachers || 4);
-      if (heights.teachers) list.style.setProperty('--tt-skel-h', heights.teachers + 'px');
+      var h = heightFor('teachers');
+      if (h > 0) list.style.setProperty('--tt-skel-h', h + 'px');
       list.innerHTML = new Array(n + 1).join(cardHtml());
       list.setAttribute('aria-busy', 'true');
       announce('선생님 목록을 불러오는 중' + (n > 1 ? ' · ' + n + '명' : '') + '이에요.');
     }
+
+    /* 창 폭이나 글자 크기가 바뀌어도 스켈레톤이 보이는 동안에는 예약 높이를 다시 잡는다 */
+    var resizeTimer = null;
+    function syncHeight() {
+      var list = $('#teacherList');
+      if (!list || !list.querySelector('.teacher.is-skel')) return;
+      var h = heightFor('teachers');
+      if (h > 0) list.style.setProperty('--tt-skel-h', h + 'px');
+    }
+    window.addEventListener('resize', function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(syncHeight, 140);
+    });
 
     function paintPane(pane, name) {
       if (!pane) return;
@@ -15079,7 +15178,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     function remember(kind, count, height) {
       if (count > 0) counts[kind] = count;
-      if (height > 0) heights[kind] = Math.round(height);
+      if (height > 0) heights[contextKey(kind)] = Math.round(height);
       renderToggle();
     }
 
@@ -15107,14 +15206,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       var h = $('#adminSkelHeight');
       if (h) {
-        h.textContent = heights.teachers
-          ? '카드 높이 ' + heights.teachers + 'px · 마지막 결과 ' + (counts.teachers || 0) + '명을 기준으로 자리를 잡아요.'
-          : '아직 잰 카드 높이가 없어 기본 높이(휴대폰 190 · 넓은 화면 197px)로 그려요.';
+        var known = heights[contextKey('teachers')];
+        h.textContent = known
+          ? '카드 높이 ' + known + 'px · 마지막 결과 ' + (counts.teachers || 0) + '명을 기준으로 자리를 잡아요.'
+          : '아직 잰 카드 높이가 없어 화면 폭에 맞춘 기본 높이(' + estimateHeight() + 'px)로 그려요.';
       }
       try {
         window.__ttokttokSkeleton = {
           version: 'v47', on: enabled, delay: delayMs, key: KEY,
-          cardHeight: heights.teachers || null, count: counts.teachers || 0
+          cardHeight: heights[contextKey('teachers')] || estimateHeight(),
+          measured: heights[contextKey('teachers')] || null,
+          estimate: estimateHeight(),
+          count: counts.teachers || 0
         };
       } catch (e) {}
       /* 검증·시연용 조작 훅(화면 동작은 위 상태만 본다) */
@@ -15128,8 +15231,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           },
           render: function () { renderTeachers(); },
           /* jsdom은 레이아웃이 없어 높이가 0이다 — 검증에서 높이를 직접 알려 준다 */
-          measure: function (h) { remember('teachers', counts.teachers || 0, h); return heights.teachers || null; },
-          state: function () { return { on: enabled, delay: delayMs, height: heights.teachers || null, count: counts.teachers || 0 }; }
+          measure: function (h) { remember('teachers', counts.teachers || 0, h); return heights[contextKey('teachers')] || null; },
+          state: function () { return { on: enabled, delay: delayMs, height: heights[contextKey('teachers')] || null,
+            estimate: estimateHeight(), bucket: bucketOf(window.innerWidth || 0), count: counts.teachers || 0 }; }
         };
       } catch (e) {}
     }
@@ -17744,7 +17848,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="dday-main">' +
         '<p class="dday-kicker">' + icon('calendar') + (nv.d === 0 ? '오늘 방문 예정' : '예정된 방문') + '</p>' +
         '<p class="dday-title">' + esc((b.day ? b.day + '요일 ' : '') + (b.time || '')) + ' · ' + esc(b.teacher || (t ? t.name + ' 선생님' : '추천 배정')) + '</p>' +
-        '<p class="dday-meta">' + esc(meta || '방문 60분') + '</p>' +
+        '<p class="dday-meta">' + dotText(meta || '방문 60분') + '</p>' +
         '<p class="dday-tip">' + icon('bulb') + '<span>준비물 · ' + esc(tip) + '</span></p>' +
       '</div>' +
     '</div>';
@@ -28816,7 +28920,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (c.regionText) ev.push(c.regionText);
       if (c.matched) ev.push(c.matched + ' 분야');
       ev.push('경력 ' + c.years + '년' + (c.careerVerified ? ' 확인' : ''));
-      ev.push('후기 ' + c.reviews + '개 ' + c.rating.toFixed(1));
+      ev.push('후기 ' + c.reviews + '개 · 평점 ' + c.rating.toFixed(1));
       if (c.revisit) ev.push('재방문 ' + c.revisit);
       return '<div class="why-row" data-why="' + esc(c.id) + '">' +
         '<span class="why-rank" aria-hidden="true">' + (i + 1) + '</span>' +
