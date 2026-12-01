@@ -28,7 +28,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(350)
 
     # 서비스 지역 확인 (가능 / 준비 중)
-    page.tap("#gateRegionLink")
+    page.tap("#gateRegionBtn")
     page.wait_for_timeout(500)
     page.screenshot(path=OUT + "/v4_region_1.png")
     page.select_option("#regionProvince", "서울")
