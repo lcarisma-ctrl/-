@@ -142,7 +142,9 @@ html[data-textsize="xl"] .hero64{height:calc(clamp(178px,31vh,330px) * .78)}
 | 인쇄 줄 맞춤 / PDF 백지 | **82 / 108 통과** |
 | 표기 전수 | **어긋남 0** |
 
-`index.html` **1,844,917 bytes**(CSS 353,607자/385,084 bytes). **크기 상한을 1800KB → 1804KB로 4KB 올렸다** — v66의 6칸 격자·가로 화면 규칙·손 입력 코드가 +8KB이고 v65가 상한까지 6KB를 남겨 두었기 때문. 상한을 쓰는 테스트 15곳(`app.v32`~`v60`, `qa_v24`)의 숫자·문구를 함께 갱신했다.
+`index.html` **1,844,917 bytes**(CSS 353,607자/385,084 bytes).
+
+**배포**: `main` `6d4fcce` · `gh-pages` `9fa749a` · 라이브 `https://lcarisma-ctrl.github.io/-/?v=66` **HTTP 200 · 1,844,917B · md5 `7ac6f7d60486458ee4ad3aaa703f3416`(로컬 빌드와 동일)** · `app-version v66`. GitHub Actions QA **success**([#46766520734](https://github.com/lcarisma-ctrl/-/actions/runs/46766520734), 19m54s — build · jsdom 전 묶음(`app.test.js` part 1 포함) · 대비 8조합). 라이브 실브라우저(`tests/live_v66.py`) **12/12** — 배포 주소에서 6칸 한 자리 입력·Backspace 두 번·붙여넣기 6자리·320 아주 크게 6칸 수납·667 가로 토스트가 제목을 덮지 않음. **크기 상한을 1800KB → 1804KB로 4KB 올렸다** — v66의 6칸 격자·가로 화면 규칙·손 입력 코드가 +8KB이고 v65가 상한까지 6KB를 남겨 두었기 때문. 상한을 쓰는 테스트 15곳(`app.v32`~`v60`, `qa_v24`)의 숫자·문구를 함께 갱신했다.
 
 ---
 
