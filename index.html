@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v66">
+<meta name="app-version" content="v67">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3938,9 +3938,12 @@ html[data-theme="dark"] #screen-teachers .trust-strip{background:var(--surface-2
 }
 body.mode-guest .guest-bar{display:flex}
 .guest-bar .gb-ico{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-link)}
-.guest-bar .gb-text{flex:1;min-width:0}
+.guest-bar .gb-text{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .guest-bar .gb-text b{color:var(--ink);font-weight:800}
-.guest-bar .btn{min-height:38px;padding:0 10px;font-size:var(--fs-12h);flex:0 0 auto}
+/* v67 — 기본 .btn{width:100%}가 여기서 되돌려지지 않아 '가입하기'가 가로를 독점하고
+   안내문이 0px 폭(1글자씩 세로)으로 찌그러졌다. flex:0 0 auto는 flex-basis:auto라
+   width:100%를 그대로 쓰므로 폭을 글자만큼으로 명시해 되돌린다. */
+.guest-bar .btn{width:auto;flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 12px;font-size:var(--fs-12h)}
 .role-card .role-now{font-size:var(--fs-11h);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:2px 5px;margin-left:4px}
 .role-card[aria-current="true"]{border-color:var(--line-blue);background:var(--tint-blue)}
 
@@ -4100,7 +4103,7 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 /* 27-4. 말로 쓰기(30초) — 녹음 중 표시·초안 */
 .voice-block{border-top:1px solid var(--divider);padding-top:11px;margin-top:12px}
 .voice-row{display:flex;flex-wrap:wrap;gap:8px}
-.voice-row .btn{flex:0 0 auto}
+.voice-row .btn{width:auto;flex:0 0 auto}
 .voice-live{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;border-radius:11px;
   background:var(--tint-rose);border:1px solid var(--line-rose)}
 .voice-live[hidden]{display:none}
