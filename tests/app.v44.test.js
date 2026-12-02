@@ -54,21 +54,23 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v67',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v68',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 1) 시작 화면 장면 ─────────────────────────────────────── */
-  /* v62 · 선화 일러스트를 사진 히어로 카드로 교체(장식 사진 + 타이포 캡션) */
-  /* v65 · 사진 히어로는 그대로 두고 캡션을 사진 밖(굵은 두 줄)으로 옮겼다 */
-  const hero = $('.hero64');
-  ok('B1 시작 화면에 히어로(사진 + 문구)', !!hero && !!$('#gateHero') && !!$('.hero64-img') &&
+  /* v68 · 사진 히어로·보조 안내를 걷어내고 브랜드 심볼 + 토스식 한 줄 헤드라인 +
+     풀와이드 버튼 하나만 남겼다. 전화 상담(#gateCall)은 내 정보 > 고객센터로 옮겼다. */
+  ok('B1 시작 화면 헤드라인(브랜드 + 굵은 두 줄 + 안내 한 줄)', !!$('.gate68') &&
+    /집으로 찾아오는/.test($('#gateTitle').textContent) && /나만의 재활 선생님/.test($('#gateTitle').textContent) &&
     /면허를 확인한 선생님/.test($('.hero64-cap').textContent) && /방문 60분/.test($('.hero64-cap').textContent));
-  ok('B2 히어로 사진 + 굵은 두 줄', $('#gateHero').getAttribute('src') === 'assets/hero-v62.jpg' &&
-    !!$('.hero64-cap b') && !!$('.hero64-cap p'));
-  ok('B3 낮은 화면에서는 히어로 높이를 줄인다', /@media\(max-height:760px\)[\s\S]{0,120}\.hero64\{height/.test(STYLE));
-  ok('B4 시작 화면 필수 요소(두 버튼·로그인·지역) + v65에서 네 칩은 걷어냄', !!$('#gateCta') && !!$('#gateCall') &&
-    !!$('#gateRegionBtn') && !!$('#gateSignupLink') && $$('.gate-points .gate-point').length === 0);
+  ok('B2 브랜드 심볼 + 시작 버튼 하나', !!$('#gateLogo') && !!$('.g68-word') &&
+    $('#gateCta').textContent.trim() === '시작하기' && !!$('.hero64-cap b') && !!$('.hero64-cap p'));
+  ok('B3 낮은 화면에서는 헤드라인·버튼이 줄어든다', /@media\(max-height:700px\)[\s\S]{0,160}\.gate68 \.g68-hero\{margin-top/.test(STYLE));
+  ok('B4 시작 화면 필수 요소(시작·로그인·둘러보기·지역) — 전화 버튼은 게이트에서 걷어냄',
+    !!$('#gateCta') && !!$('#gateRegionBtn') && !!$('#gateSignupLink') &&
+    !$('#entryGate #gateCall') && !!$('#gateCall') && $$('.gate-points .gate-point').length === 0 &&
+    !$('#entryGate .hero64-img'));
 
   /* ── 2) 탭별 스크롤 기억 ──────────────────────────────────── */
   ok('C1 탭 스크롤 훅 v44', w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44',
@@ -97,7 +99,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
-  ok('E6 CSS·HTML 예산(33만자 — v63 전 화면 통일 절)', STYLE.length <= 360000 && Buffer.byteLength(HTML, 'utf8') <= 1804 * 1024,
+  ok('E6 CSS·HTML 예산(38만자 — v63 전 화면 통일 절)', STYLE.length <= 382000 && Buffer.byteLength(HTML, 'utf8') <= 1836 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV44 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

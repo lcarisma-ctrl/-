@@ -490,9 +490,10 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
        page.eval_on_selector("#consentSheet", "el => !el.classList.contains('is-open')"))
 
     # v60 · ⑥ 전화 예약 시트(이름·번호·선호 시간·메모)
-    nav_tab(page, "booking")
+    # v68 · 카드는 예약 화면이 아니라 내 정보 > 고객센터에 있다(예약 화면은 입력에만 집중).
+    nav_tab(page, "mypage")
     page.wait_for_timeout(220)
-    ok(tag + "v60 전화 예약 카드", page.is_visible("#callBookingCard"))
+    ok(tag + "v60 전화 예약 카드(내 정보 > 고객센터)", page.is_visible("#callBookingCard"))
     page.eval_on_selector("#callBookingOpen", "el => el.click()")
     page.wait_for_timeout(320)
     audit(page, "callSheet", tag, buckets)
@@ -1026,7 +1027,7 @@ def run_v35_states(p):
         ok(tag + "토큰이 해석됨(:root 하나)", page.evaluate("""() => {
             const css = document.documentElement.innerHTML.match(/<style>([\\s\\S]*?)<\\/style>/)[1];
             return (css.match(/:root\\{/g) || []).length === 1 &&
-              getComputedStyle(document.documentElement).getPropertyValue('--text-caption').trim() === '#626B7A';
+              getComputedStyle(document.documentElement).getPropertyValue('--text-caption').trim() === '#616B79';
           }"""))
         for name, prep in states:
             page.evaluate(prep)
@@ -1061,7 +1062,7 @@ def run_perf(p):
     ok("초기 로딩 load 2초 이내", m["load"] < 2000, m)
     # v27 알림·리마인드 센터 코드 추가로 상한을 1.2MB → 1.3MB로 조정(2026-11-26).
     # v29 후기 신뢰 배지·재예약 UI 추가로 1.3MB → 1.45MB로 조정(2026-11-26, v29~v30 대비).
-    ok("index.html 1.83MB 이하(v67 상한 1804KB — 둘러보기 띠 수정)", size <= 1804 * 1024, size)
+    ok("index.html 1.80MB 이하(v68 상한 1836KB — 전면 리디자인)", size <= 1836 * 1024, size)
     print("    · index.html {:,} bytes · nodes {:,} · DCL {}ms · load {}ms".format(size, m["nodes"], m["dcl"], m["load"]))
     browser.close()
     return size, m

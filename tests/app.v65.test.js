@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v67', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v68', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -112,11 +112,12 @@ async function run() {
   ok('B8 방문 일지 메타는 점 규칙(dotText)을 쓴다', /<p class="dday-meta">' \+ dotText\(meta \|\| '방문 60분'\)/.test(HTML));
 
   /* ── 3) 기본 높이 표(폭 × 글자 크기) ────────────────────────── */
+  /* v68 — 카드 여백·원형 얼굴·배지 정리로 카드가 짧아져 실측표를 다시 쟀다(Chromium 2026-12-02). */
   const cases = [
-    [320, '', 318], [320, 'xl', 393], [340, '', 310], [360, '', 276], [375, '', 267],
-    [375, 'lg', 297], [375, 'xl', 358], [390, '', 255], [414, '', 244], [430, '', 216],
-    [768, '', 269], [1024, '', 261], [1024, 'xl', 357], [1100, '', 250], [1200, '', 202],
-    [1280, '', 205], [1280, 'xl', 234], [1440, '', 205]
+    [320, '', 311], [320, 'xl', 378], [340, '', 292], [360, '', 272], [375, '', 253],
+    [375, 'lg', 295], [375, 'xl', 348], [390, '', 248], [414, '', 235], [430, '', 230],
+    [768, '', 261], [1024, '', 253], [1024, 'xl', 349], [1100, '', 240], [1200, '', 215],
+    [1280, '', 203], [1280, 'xl', 232], [1440, '', 203]
   ];
   let tableOk = true, tableBad = [];
   cases.forEach(([width, scale, want]) => {
@@ -147,7 +148,7 @@ async function run() {
   setWidth(w, 375);
   w.__ttSkeleton.render();
   await sleep(40);
-  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 267px)', /--tt-skel-h:\s*267px/.test(skelStyle(w)), skelStyle(w));
+  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 253px)', /--tt-skel-h:\s*253px/.test(skelStyle(w)), skelStyle(w));
   setWidth(w, 1024);
   w.__ttSkeleton.render();
   await sleep(40);
@@ -155,10 +156,10 @@ async function run() {
   setScale(w, 'xl');
   w.__ttSkeleton.render();
   await sleep(40);
-  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 357px)', /--tt-skel-h:\s*357px/.test(skelStyle(w)), skelStyle(w));
+  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 349px)', /--tt-skel-h:\s*349px/.test(skelStyle(w)), skelStyle(w));
   setScale(w, '');
   const h1 = w.__ttokttokSkeleton;
-  ok('D8 훅: 실측 197 · 기본 261(1024 보통)', h1.measured === 197 && h1.estimate === 261 && h1.cardHeight === 197, h1);
+  ok('D8 훅: 실측 197 · 기본 253(1024 보통)', h1.measured === 197 && h1.estimate === 253 && h1.cardHeight === 197, h1);
   await sleep(120);
   w.__ttSkeleton.set(false, { silent: true });
 

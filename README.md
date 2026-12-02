@@ -2,10 +2,14 @@
 
 방문재활 플랫폼 '똑똑쌤'의 웹앱입니다. 서버·결제·외부 발송과 연결하지 않고, 데이터는 이 브라우저에만 저장합니다(시연용).
 
-- 라이브: https://lcarisma-ctrl.github.io/-/?v=67 (`gh-pages` 브랜치)
+- 라이브: https://lcarisma-ctrl.github.io/-/?v=68 (`gh-pages` 브랜치)
 - 이 브랜치(`main`): 앱 원본과 검증 스크립트
-- **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「예약하기」 → 번호 → 6자리 → 이름+동의.
+- **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「시작하기」 → 번호 → 6자리 → 이름+동의.
   시연(데모) 가입 경로는 `?auth=demo` 로 남아 있다.
+- **v68**: **애플·토스 스타일 전면 리디자인**(`DESIGN-v68.md`). 바탕 안개 회색 · 카드 순백 22px(테두리 없이 그림자) ·
+  제목 26~30px/800 · 위아래 바 반투명 유리 · 누름 scale(.975). 첫 화면에서 **전화 버튼·사진·안내 칩을 걷어내고**
+  브랜드 심볼 + 두 줄 헤드라인 + **시작하기** 하나로 줄였고, 전화 상담·전화 예약은 **내 정보 > 고객센터**로 모았다.
+  둘러보기에서는 **시드 예약('12.04 박서준 · 8회권')을 없애고** 첫 방문 평가 안내 + 내 주변 선생님 3행만 보여 준다.
 - **v67**: 둘러보기 상단 띠(`.guest-bar`)의 안내문이 **한 글자씩 세로로 찌그러지고** 「가입하기」가 가로를
   독점하던 결함(아이폰 Safari 제보)을 고쳤다. 기본 `.btn{width:100%}`를 `.guest-bar .btn`의 `flex:0 0 auto`가
   되돌리지 않아(flex-basis:auto) 버튼이 컨테이너 폭 100%를 쓰고 문구 칸은 0px까지 밀렸다 — v58부터 있던 결함이며
@@ -30,6 +34,7 @@
 | `index.html` | 빌드 결과 — `gh-pages`에 올라가는 파일과 같다 |
 | `tests/` | jsdom 단위 검증·대비(WCAG AA)·E2E·전수 QA |
 | `tests/live_check_v64.py` | 첫 화면·로그인 전체화면·문자 인증 오류 안내(응답 mock, 실제 문자 0건) |
+| `tests/live_check_v68.py` | v68 계약(첫 화면·둘러보기 가짜 데이터 없음·고객센터 전화 상담) 검증 — 로컬·라이브 공용 (`preview/v68_live_*`) |
 | `tests/live_check_v67.py` | 둘러보기 띠 계약(문구 폭·버튼 폭·잠금 3탭·가입하기) 검증 + `preview/v67_guest_*` |
 | `supabase.config.json` | 앱이 쓸 Supabase URL·publishable 키(공개 값). 비밀값은 여기 넣지 않는다 |
 | `supabase/functions/send-sms-hook/` | Auth 「Send SMS Hook」 Edge Function — 솔라피로 인증번호 문자 발송 |
@@ -42,6 +47,8 @@ npm ci --prefix tests                      # jsdom
 pip install playwright && playwright install chromium   # 대비 검증용
 
 python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
+python3 tests/live_check_v68.py             # v68 첫 화면·둘러보기·고객센터 68 검증 + preview/v68_live_* 스크린샷
+python3 tests/live_check_v68.py https://lcarisma-ctrl.github.io/-/?v=68   # 같은 계약을 라이브에서
 python3 tests/live_check_v67.py             # v67 둘러보기 띠(문구 폭·버튼 폭·잠금탭) 107 검증 + preview/v67_guest_* 스크린샷
 python3 tests/live_check_v64.py             # v64 첫 화면·전체화면 로그인·오류 안내 78 검증 + preview/v64_* 스크린샷
 python3 tests/live_check_v63.py             # v63 전 화면 통일 + 32 검증 + preview/v63_* 스크린샷
