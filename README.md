@@ -2,10 +2,14 @@
 
 방문재활 플랫폼 '똑똑쌤'의 웹앱입니다. 서버·결제·외부 발송과 연결하지 않고, 데이터는 이 브라우저에만 저장합니다(시연용).
 
-- 라이브: https://lcarisma-ctrl.github.io/-/?v=66 (`gh-pages` 브랜치)
+- 라이브: https://lcarisma-ctrl.github.io/-/?v=67 (`gh-pages` 브랜치)
 - 이 브랜치(`main`): 앱 원본과 검증 스크립트
 - **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「예약하기」 → 번호 → 6자리 → 이름+동의.
   시연(데모) 가입 경로는 `?auth=demo` 로 남아 있다.
+- **v67**: 둘러보기 상단 띠(`.guest-bar`)의 안내문이 **한 글자씩 세로로 찌그러지고** 「가입하기」가 가로를
+  독점하던 결함(아이폰 Safari 제보)을 고쳤다. 기본 `.btn{width:100%}`를 `.guest-bar .btn`의 `flex:0 0 auto`가
+  되돌리지 않아(flex-basis:auto) 버튼이 컨테이너 폭 100%를 쓰고 문구 칸은 0px까지 밀렸다 — v58부터 있던 결함이며
+  guest 모드 띠 폭을 재는 검사가 없어 남아 있었다(`DESIGN-v67.md`). 같은 함정의 `.voice-row .btn`도 함께 수정.
 - **v66**: 인증번호 6칸을 격자로 바꿔 320px에서도 여섯 칸이 다 들어오고(터치 규칙의 인라인 44px가 원인이었다),
   한 자리 입력·Backspace로 앞 칸 지우기·6자리 붙여넣기·완성 표시가 손에 붙는다. 로그인 1·2·3단계를
   320·390·667(가로)·1280 × 라이트/다크 × 보통/아주 크게로 훑어 가로 토스트 띠·3단계 버튼·아주 크게 첫 화면을 마감(`DESIGN-v66.md`).
@@ -26,6 +30,7 @@
 | `index.html` | 빌드 결과 — `gh-pages`에 올라가는 파일과 같다 |
 | `tests/` | jsdom 단위 검증·대비(WCAG AA)·E2E·전수 QA |
 | `tests/live_check_v64.py` | 첫 화면·로그인 전체화면·문자 인증 오류 안내(응답 mock, 실제 문자 0건) |
+| `tests/live_check_v67.py` | 둘러보기 띠 계약(문구 폭·버튼 폭·잠금 3탭·가입하기) 검증 + `preview/v67_guest_*` |
 | `supabase.config.json` | 앱이 쓸 Supabase URL·publishable 키(공개 값). 비밀값은 여기 넣지 않는다 |
 | `supabase/functions/send-sms-hook/` | Auth 「Send SMS Hook」 Edge Function — 솔라피로 인증번호 문자 발송 |
 | `.github/workflows/qa.yml` | 푸시·PR마다 빌드 → jsdom → 대비 자동 검증 |
@@ -37,6 +42,7 @@ npm ci --prefix tests                      # jsdom
 pip install playwright && playwright install chromium   # 대비 검증용
 
 python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
+python3 tests/live_check_v67.py             # v67 둘러보기 띠(문구 폭·버튼 폭·잠금탭) 107 검증 + preview/v67_guest_* 스크린샷
 python3 tests/live_check_v64.py             # v64 첫 화면·전체화면 로그인·오류 안내 78 검증 + preview/v64_* 스크린샷
 python3 tests/live_check_v63.py             # v63 전 화면 통일 + 32 검증 + preview/v63_* 스크린샷
 python3 tests/live_check_v62.py             # v62 계약(한 판 수납·시트 분기·튜토리얼) 회귀 확인
