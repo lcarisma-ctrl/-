@@ -124,6 +124,12 @@ def step_build():
 
 
 def step_jsdom():
+    """jsdom 전수 — app.test.js(1·2)는 차례로, 나머지 묶음은 3개씩 나란히.
+
+    v68: 묶음이 33개로 늘어 차례로 돌리면 20분을 넘겨 CI(25분 상한)가 취소됐다.
+    작은 묶음들은 서로 독립(같은 파일을 읽기만)이므로 3개씩 병렬로 돌려 시간을 줄인다
+    — 검사 항목은 하나도 줄이지 않는다. 실패하면 그 묶음의 출력을 그대로 보여 준다.
+    """
     node = node_bin()
     if not node:
         print("  ✗ node 실행 파일을 찾지 못했습니다 (NODE_BIN 환경변수로 지정)")
@@ -132,8 +138,26 @@ def step_jsdom():
     for part in ("1", "2"):
         bad |= run([node, "--max-old-space-size=2600", "app.test.js"], {"APP_PART": part},
                    cwd=HERE, label="jsdom app.test.js APP_PART=" + part)
-    for suite in JSDOM_SUITES:
-        bad |= run([node, "--max-old-space-size=2600", suite], cwd=HERE, label="jsdom " + suite)
+
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    def one(suite):
+        t = time.time()
+        p = subprocess.run([node, "--max-old-space-size=2600", suite], cwd=HERE,
+                           env=dict(os.environ), capture_output=True, text=True)
+        return suite, p.returncode, time.time() - t, (p.stdout or "") + (p.stderr or "")
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = [ex.submit(one, suite) for suite in JSDOM_SUITES]
+        for fut in as_completed(futs):
+            suite, code, took, out = fut.result()
+            print("\n▶ jsdom %s → exit %d (%.0fs)" % (suite, code, took), flush=True)
+            tail = [ln for ln in out.strip().splitlines() if ln.strip()][-2:]
+            for ln in tail:
+                print("    " + ln, flush=True)
+            if code:
+                print(out.strip(), flush=True)
+                bad |= 1
     return 1 if bad else 0
 
 
