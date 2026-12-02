@@ -112,7 +112,7 @@
 | 스켈레톤 | `skel_fit_v65` **240** (v68 카드 높이로 실측표 재측정) |
 | 라이브 | 로컬 `live_check_v68` **68** · 배포본 `?v=68` **68** |
 
-`index.html` **1,878,196 bytes**(v67 1,845,312 +32,884) · `<style>` 379,786자. 크기 상한은 **1,804KB → 1,836KB**(+32KB, CSS 21KB·마크업 3KB·팔레트 8KB)로, CSS 상한은 360,000 → 380,000자로 올리고 테스트 라벨을 함께 고쳤다(전면 리디자인 1회분).
+`index.html` **1,878,187 bytes**(v67 1,845,312 +32,875) · `<style>` 380,717자. 크기 상한은 **1,804KB → 1,836KB**(+32KB, CSS 21KB·마크업 3KB·팔레트 8KB)로, CSS 상한은 360,000 → 380,000자로 올리고 테스트 라벨을 함께 고쳤다(전면 리디자인 1회분).
 
 ## 8. 바꾼 계약(테스트)
 
@@ -130,11 +130,13 @@
 
 | 항목 | 값 |
 |---|---|
-| main | `f01b477` |
-| gh-pages | `0627b92` |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=68` — HTTP 200 · 1,878,196 bytes · md5 `9ed471c18474b9176c0cc97142e019b8`(로컬과 동일) · app-version v68 |
+| main | `55d6abf`(코드) — 그 위에 이 문서 커밋 |
+| gh-pages | `208e716` |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=68` — HTTP 200 · 1,878,187 bytes · md5 `2482c9e29b1d593393b6d4c4fc5e987a`(로컬과 동일) · app-version v68 · `live_check_v68` 라이브 68/68 |
 | Pages | `pages-build-deployment` success |
-| CI(QA) | `main` 푸시마다 빌드→jsdom→대비. 이 실행은 25분 상한(워크플로 권한 때문에 상한을 올려 푸시할 수 없다 — GitHub App `workflows` 권한 필요) |
+| CI(QA) | **success · 17m53s** (`46829855545`) — 빌드 → jsdom(33묶음) → 대비 |
+
+**CI가 두 번 취소된 뒤 고친 것** — 묶음이 33개로 늘어 차례로 돌리면 jsdom이 20.5분, 여기에 대비까지 붙어 워크플로 상한 **25분**을 넘겼다(`timeout-minutes: 25`, 올리려면 GitHub App에 `workflows` 권한이 필요해 푸시가 거부된다). 검사를 줄이는 대신 `qa_gate.py`가 **app.test.js(1·2)는 차례로, 나머지 32묶음은 3개씩 병렬**로 돌리게 했다(로컬 6묶음 104s → 59s). 검사 항목은 그대로다.
 
 ## 9. 남은 것
 
