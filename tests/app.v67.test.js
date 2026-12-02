@@ -107,9 +107,9 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v68', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v69', ($('meta[name="app-version"]') || {}).content);
   ok('A2 템플릿과 빌드 결과의 버전 표기가 같다',
-    /<meta name="app-version" content="v68">/.test(TPL) && /<meta name="app-version" content="v68">/.test(HTML));
+    /<meta name="app-version" content="v69">/.test(TPL) && /<meta name="app-version" content="v69">/.test(HTML));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 계약 — 띠 안의 버튼은 글자 폭만큼 ────────────────── */
@@ -146,7 +146,10 @@ async function run() {
   ok('C1 띠는 가입 전에는 숨김(body.mode-guest 에서만 보인다)',
     /body\.mode-guest \.guest-bar\{display:flex\}/.test(STYLE) && !doc.body.classList.contains('mode-guest'));
   ok('C2 띠 구조 — 아이콘 · 문구 · 가입하기 버튼', !!gb && !!$('.guest-bar .gb-ico') && !!gbTxt && !!gbBtn);
-  ok('C3 문구 그대로', /미가입 둘러보기/.test(gbTxt.innerHTML) && /예약·일지·내 정보는 가입 후 이용할 수 있어요\./.test(gbTxt.textContent));
+  /* v69 · 띠 문구를 '미가입 둘러보기' 한 줄로 줄였다 — 잠금 안내는 예약·알림을 누를 때
+     토스트로 알려 주고(가입 시트로 이어진다), 320px에서 두 줄로 끊기던 문장을 없앴다. */
+  ok('C3 문구 그대로', /미가입 둘러보기/.test(gbTxt.innerHTML) &&
+    gbTxt.textContent.replace(/\s+/g, ' ').trim() === '미가입 둘러보기');
   ok('C4 버튼 이름 가입하기·타입 button', gbBtn.textContent.trim() === '가입하기' && gbBtn.getAttribute('type') === 'button');
   ok('C5 띠는 화면 읽기에 알린다(role=status · aria-live)',
     gb.getAttribute('role') === 'status' && gb.getAttribute('aria-live') === 'polite');

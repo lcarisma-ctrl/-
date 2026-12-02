@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v68">
+<meta name="app-version" content="v69">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -238,6 +238,8 @@
   --canvas:#F2F4F6; --canvas-2:#F2F4F6; --bg:#F2F4F6; --bg-2:#EEF1F4;
   --surface:#FFFFFF; --surface-2:#F7F8FA; --surface-3:#F1F3F5; --surface-4:#EDF0F3; --surface-5:#FAFBFC;
   --surface-glass:rgba(255,255,255,.80); --surface-glass-strong:rgba(255,255,255,.95);
+  /* v69 · 위아래 바 — 반투명(.80)으로는 스크롤 글자가 비쳐 두 겹으로 읽혔다 → 거의 불투명 */
+  --bar-glass:rgba(255,255,255,.985);
   --line:#F2F4F6; --line-2:#F2F4F6; --line-3:#F6F7F9; --line-card:transparent;
   --line-ctl:#E5E8EB; --line-strong:#E5E8EB; --line-strong-2:#DDE1E6; --divider:#F2F4F6;
   --ink-title:#191F28; --ink-0:#191F28; --ink:#191F28; --ink-2:#333D4B; --ink-3:#4E5968;
@@ -351,6 +353,7 @@
   --canvas:#101012; --canvas-2:#101012; --bg:#101012; --bg-2:#161618;
   --surface:#1C1C1E; --surface-2:#242427; --surface-3:#2C2C2F; --surface-4:#333336; --surface-5:#1F1F22;
   --surface-glass:rgba(20,20,22,.80); --surface-glass-strong:rgba(28,28,30,.95);
+  --bar-glass:rgba(28,28,30,.985);
   --line:#2A2A2E; --line-2:#2A2A2E; --line-3:#232326; --line-card:transparent;
   --line-ctl:#3A3A3E; --line-strong:#3A3A3E; --line-strong-2:#45454A; --divider:#2A2A2E;
   --ink-title:#F2F4F6; --ink-0:#F2F4F6; --ink:#ECEEF1; --ink-2:#D1D6DB; --ink-3:#B0B8C1;
@@ -5458,6 +5461,84 @@ html[data-theme="dark"] .role-card{background:var(--surface)!important}
 :root[data-theme="dark"] body .region-quick button{color:var(--ink-2)!important}
 html[data-theme="dark"] .role-ico{background:var(--surface-3)!important;color:var(--ink-3)!important}
 
+/* ============================================================
+   36. v69 · 마감 패스 (2026.12.02)
+   ─ 위아래 유리 바가 반투명이라 스크롤한 내용의 글자가 바 너머로 비쳐
+     두 겹으로 읽혔다 → 바를 거의 불투명으로 올린다(흐림은 그대로).
+   ─ 넓은 화면에서 홈 카드가 그 줄에서 가장 큰 카드 높이까지 늘어나
+     카드 안에 흰 여백만 크게 남았다 → 카드는 내용만큼만.
+   ─ 둘러보기 첫 화면이 게이트와 같은 헤드라인을 그대로 반복하고 320px에서
+     문장이 세 줄로 끊겼다 → 무엇을 하는 화면인지 한 줄 + 실제 내용.
+   ─ 선생님 찾기의 보기 전환·정렬·전문분야가 세 줄로 겹겹이 쌓여
+     무엇이 필터인지 읽히지 않았다 → 한 줄 도구줄 + 칩 줄.
+   ─ 예약 진행 바가 25% 폭 안에서 마스크가 다시 반복돼 네 칸이 다 찬 것처럼
+     보였다 → 마스크를 트랙에 건다(1/4에서 한 칸만).
+   ─ 내 정보의 '이용 가이드'가 카드 아래 맨 글자로 떠 있었다 → 목록 한 줄.
+   ============================================================ */
+
+/* 36-1. 위아래 바 — 뒤 내용이 비치지 않게 */
+.tabbar,.app-header,body.on-home #appHeader{background:var(--bar-glass)}
+:root[data-theme="dark"] .tabbar,:root[data-theme="dark"] .app-header,
+:root[data-theme="dark"] body.on-home #appHeader{background:var(--bar-glass)}
+
+/* 36-2. 넓은 화면 — 카드는 내용만큼, 홈 인사는 맨 위 */
+@media(min-width:520px){
+  .home-body{align-items:flex-start}
+}
+@media(min-width:1280px){
+  .home-body > .home-hero{order:-1}
+  .home-hero .hh-cta,.home-hero .hh-guide{max-width:360px}
+}
+
+/* 36-3. 둘러보기 — 게이트와 겹치지 않는 한 줄 안내 */
+.g68-guest{padding-top:20px}
+.g68-guest .g68-eyebrow{font-size:calc(13px * var(--fs-scale));font-weight:700;color:var(--ink-link);
+  letter-spacing:-.01em;word-break:keep-all}
+.g68-guest .g68-hero h1{margin-top:6px;font-size:calc(25px * var(--fs-scale))}
+.g68-guest .g68-hero .g68-sub{margin-top:10px}
+body.mode-guest .guest-bar .gb-text{word-break:keep-all}
+body.mode-guest #notifDot{display:none!important}
+
+/* 36-4. 선생님 찾기 — 보기 전환과 정렬은 한 줄, 전문분야는 칩 */
+.tt-toolrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:6px 10px;margin-top:14px}
+.tt-toolrow #teacherViewTabs{margin-top:0!important;flex:1 1 118px;width:auto!important;min-width:0}
+.tt-toolrow #teacherViewTabs button{flex:1 1 0!important;min-width:0;padding:0 8px!important;text-align:center}
+.tt-toolrow #teacherSort{margin:0 0 0 auto!important;flex:0 0 auto}
+.tt-toolrow #teacherSort button{padding:0 8px!important;font-size:calc(12.5px * var(--fs-scale))!important}
+.tt-toolrow #teacherSort button.is-on{background:transparent!important;color:var(--ink-link)!important;
+  box-shadow:none!important;font-weight:800!important}
+.tt-toolrow #teacherSort .seg-thumb{display:none}
+#teacherFilters{margin-top:14px!important;background:transparent!important;padding:0!important;gap:8px!important;
+  border-radius:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:var(--mask-r);mask-image:var(--mask-r)}
+#teacherFilters::-webkit-scrollbar{display:none}
+#teacherFilters button{flex:0 0 auto;min-height:38px!important;padding:0 14px!important;
+  border-radius:var(--r-pill)!important;border:0;background:var(--surface)!important;color:var(--ink-3)!important;
+  box-shadow:var(--sh-card)!important;font-size:calc(13.5px * var(--fs-scale))!important;font-weight:600}
+#teacherFilters button.is-on{background:var(--ink-title)!important;color:var(--on-dark)!important;box-shadow:none}
+html[data-theme="dark"] #teacherFilters button{background:var(--surface-2)!important;color:var(--ink-2)!important}
+html[data-theme="dark"] #teacherFilters button.is-on{background:var(--blue-strong)!important;color:var(--on-dark)!important}
+@media(min-width:1024px){
+  #screen-teachers .tt46-col #teacherFilters{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  #screen-teachers .tt46-col #teacherFilters button{flex:0 0 auto;white-space:nowrap;padding:0 14px;line-height:1.2}
+}
+
+/* 36-5. 예약 진행 — 마스크는 트랙에(단계만큼만 찬다) */
+.bk-prog-bar{background:var(--line-ctl);-webkit-mask-image:var(--mask-4);mask-image:var(--mask-4)}
+.bk-prog-bar span{-webkit-mask-image:none!important;mask-image:none!important}
+
+/* 36-6. 내 정보 — 이용 가이드는 인사 카드의 마지막 줄(목록은 8줄 그대로) */
+#screen-mypage .mp-guide-link{display:flex;align-items:center;justify-content:space-between;width:100%;
+  margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line-2);border-radius:0;background:transparent;
+  text-decoration:none;min-height:48px;
+  font-size:calc(14px * var(--fs-scale))!important;font-weight:600;color:var(--ink-2)!important;letter-spacing:-.01em}
+#screen-mypage .mp-guide-link:active{background:var(--surface-2)}
+#screen-mypage .mp-guide-link .chev{color:var(--ink-faint);display:flex}
+#screen-mypage .mp-guide-link .chev .ic{width:17px;height:17px;stroke-width:1.9}
+/* 36-7. 로그인 1단계 — 저장된 계정 한 줄: 320px에서 전화·날짜가 세 줄로 끊기던 것 */
+#gateSheet.auth64 .saved-card .sa-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth64-desc b{white-space:nowrap}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5611,7 +5692,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   <!-- v58 · 미가입 둘러보기 상태를 화면에 분명히 남긴다(운영·개인정보 화면은 잠금) -->
   <div class="guest-bar" id="guestBar" role="status" aria-live="polite">
     <span class="gb-ico" aria-hidden="true"><svg class="ic"><use href="#i-eye"/></svg></span>
-    <span class="gb-text"><b>미가입 둘러보기</b> · 예약·일지·내 정보는 가입 후 이용할 수 있어요.</span>
+    <span class="gb-text"><b>미가입 둘러보기</b></span>
     <button class="btn btn-navy btn-sm" type="button" data-guest-signup>가입하기</button>
   </div>
 
@@ -5625,9 +5706,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <button class="home-notice" type="button" id="homeNotice">
         <span class="hn-ico" aria-hidden="true">
           <svg class="hn-svg" viewBox="0 0 24 24">
-            <rect x="2.6" y="7.4" width="18.8" height="13" rx="2.6" fill="var(--art-fill)"/>
-            <path d="M3.4 9.4 12 15.1l8.6-5.7" fill="none" stroke="var(--art-blue)" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M17.6 1.9c-1.35 0-2.05.95-2.05 1.85 0 1.4 1.5 2.5 2.05 2.9.55-.4 2.05-1.5 2.05-2.9 0-.9-.7-1.85-2.05-1.85z" fill="var(--art-pink)"/>
+            <rect x="3" y="5" width="18" height="16" rx="4" fill="var(--tint-blue)"/>
+            <path d="M8 3v4M16 3v4M3.4 11h17.2" fill="none" stroke="var(--art-blue)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 14.2v3.4M10.3 15.9h3.4" fill="none" stroke="var(--art-blue)" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="hn-text" id="homeNoticeText">처음 오셨나요? 첫 1:1 방문 평가 무료 안내</span>
@@ -5638,8 +5719,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
            첫 방문 1:1 평가 안내 하나 + 내 주변 재활 선생님 목록(토스식 행)만 남긴다. -->
       <div class="g68-guest" id="guestHome" hidden>
         <div class="g68-hero">
-          <h1>집으로 찾아오는<br>나만의 재활 선생님</h1>
-          <p class="g68-sub">면허를 확인한 선생님이 우리 집에서 1:1 · 방문 60분.<br>가입하면 예약·일지·내 정보를 모두 쓸 수 있어요.</p>
+          <p class="g68-eyebrow">가입 없이 둘러보기</p>
+          <h1>우리 집 근처<br>재활 선생님</h1>
+          <p class="g68-sub">면허를 확인한 선생님이 방문&nbsp;60분 · 첫&nbsp;평가&nbsp;무료</p>
         </div>
 
         <section class="card g68-eval" aria-labelledby="guestEvalTitle">
@@ -5651,7 +5733,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
         <section class="g68-nearby" aria-labelledby="guestNearbyTitle">
           <div class="g68-sec-head">
-            <h2 id="guestNearbyTitle">내 주변 재활 선생님</h2>
+            <h2 id="guestNearbyTitle">지금 만날 수 있는 선생님</h2>
             <button class="g68-more" type="button" data-go="teachers">전체 보기</button>
           </div>
           <div class="g68-rows" id="guestTeacherList"></div>
@@ -5844,14 +5926,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <span class="fav-hint" id="favHint">하트로 모아두기</span>
       </div>
       <!-- v22 · 목록 | 내 주변(동 단위) — 지도 대신 동네 묶음 카드(개인 주소·좌표 비노출) -->
+      <div class="tt-toolrow">
       <div class="segmented" id="teacherViewTabs" role="tablist" aria-label="보기 방식">
         <button class="is-on" type="button" data-view="list" role="tab" aria-selected="true">목록</button>
-        <button type="button" data-view="near" role="tab" aria-selected="false">내 주변 (동 단위)</button>
+        <button type="button" data-view="near" role="tab" aria-selected="false">내 주변</button>
       </div>
       <div class="segmented" id="teacherSort" role="tablist" aria-label="정렬 방식">
         <button type="button" data-sort="distance" role="tab" aria-selected="false">가까운 순</button>
         <button class="is-on" type="button" data-sort="default" role="tab" aria-selected="true">기본 순</button>
       </div>
+      </div><!-- /tt-toolrow -->
       <div class="segmented" id="teacherFilters" role="tablist" aria-label="전문 분야 필터">
         <button class="is-on" type="button" data-cat="all" role="tab" aria-selected="true">전체</button>
         <button type="button" data-cat="stroke" role="tab" aria-selected="false">뇌졸중</button>
@@ -6365,7 +6449,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="sep" aria-hidden="true"></span>
           <button type="button" id="mpPassLink"><span>회차권</span> <b id="mpPassLeft">5</b><em>회 남음</em></button>
         </p>
-        <button class="mp-guide-link" type="button" id="mpGuideLink">이용 가이드</button>
+        <button class="mp-guide-link" type="button" id="mpGuideLink">
+          <span>이용 가이드</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
       </div>
 
       <div class="mp-list">
@@ -23428,7 +23515,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var fam = familyAccountsOf(a.phone);
         return '<div class="saved-card" data-saved-card="' + esc(a.id) + '">' +
           '<span class="sa-av" aria-hidden="true">' + esc(String(a.name).charAt(0)) + '</span>' +
-          '<button class="sa-main" type="button" data-saved-card="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 계정으로 들어가기"><b>' + esc(a.name) + '</b><span>' + esc(maskPhone(a.phone)) + ' · 마지막 로그인 ' + esc(TtmFmtShort(a.lastLoginAt)) + '</span></button>' +
+          '<button class="sa-main" type="button" data-saved-card="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 계정으로 들어가기 · 최근 로그인 ' + esc(TtmFmtShort(a.lastLoginAt)) + '"><b>' + esc(a.name) + '</b><span>' + esc(maskPhone(a.phone)) + ' · 최근 ' + esc(TtmFmtShort(a.lastLoginAt)) + '</span></button>' +
           '<span class="sa-badge">' + esc(roleDef(a.role).label) + '</span>' +
           '<button class="sa-del" type="button" data-saved-del="' + esc(a.id) + '" aria-label="' + esc(a.name) + ' 계정을 이 기기에서 삭제">' + icon('x') + '</button>' +
           (fam.length ? '<span class="saved-family"><button type="button" data-family-open="' + esc(a.phone) + '">다른 가족 계정으로 들어가기</button><span class="saved-family-list" hidden>' +
@@ -24483,6 +24570,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (e.target.closest('#homeRegionBtn') || e.target.closest('#mpRegionRow')) { openRegionSheet(); return; }
     if (e.target.closest('#homeTicketBtn') || e.target.closest('#mpBookLink') || e.target.closest('#mpPassLink')) {
+      /* v69 · 둘러보기에서는 회차권·예약 내역(시연 데이터)을 열지 않고 가입으로 보낸다 */
+      if (role === 'guest') { toast('회차권·예약 내역은 가입 후 볼 수 있어요.'); openGateSheet('signup'); return; }
       openAccountSheet();
       return;
     }
@@ -26039,10 +26128,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function renderNotifBadge() {
     var n = unreadNotifs();
+    /* v69 · 둘러보기(미가입)에는 알림이 없다 — 시연용 알림함 숫자가 머리에 떠 있던 것 */
+    var guest = role === 'guest' || document.body.classList.contains('mode-guest');
     var dot = $('#notifDot');
-    if (dot) { dot.hidden = n === 0; dot.textContent = String(n); }
+    if (dot) { dot.hidden = n === 0 || guest; dot.textContent = String(n); }
     var mp = $('#mpNotifCount');
-    if (mp) { mp.hidden = n === 0; mp.textContent = String(n); }
+    if (mp) { mp.hidden = n === 0 || guest; mp.textContent = String(n); }
     var all = $('#notifReadAll');
     if (all) all.disabled = n === 0;
   }
@@ -26906,7 +26997,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* ----- v10 클릭 바인딩 ----- */
   document.addEventListener('click', function (e) {
-    if (e.target.closest('#btnNotif') || e.target.closest('#mpNotifRow')) { openNotifSheet(); return; }
+    if (e.target.closest('#btnNotif') || e.target.closest('#mpNotifRow')) {
+      /* v69 · 둘러보기에는 알림이 없다 — 가입 안내로 */
+      if (role === 'guest') { toast('알림은 가입 후 받을 수 있어요.'); openGateSheet('signup'); return; }
+      openNotifSheet(); return;
+    }
     if (e.target.closest('[data-notif-close]') || e.target.id === 'notifSheet') { closeSheetEl('#notifSheet'); return; }
     if (e.target.closest('#notifReadAll')) { readAllNotifs(); return; }
 
@@ -30726,9 +30821,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     thumb.style.top = btn.offsetTop + 'px';
     thumb.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
   }
+  /* v69 · 글꼴·글자 크기가 늦게 자리잡으면 버튼 폭이 제 뒤에 바뀌어
+     선택 알약이 반만 덮었다(찾기 보기 전환에서 눈에 띄던 결함).
+     요소 크기가 바뀔 때마다 다시 재고, 글꼴이 준비되면 한 번 더 잰다. */
+  function segWatch(seg) {
+    if (!seg || seg.__segWatch) return;
+    seg.__segWatch = true;
+    try {
+      if (W.ResizeObserver) {
+        var ro = new W.ResizeObserver(function () { segSync(seg); });
+        ro.observe(seg);
+        seg.__segRO = ro;
+      }
+    } catch (e) {}
+  }
   function segAll() {
     var list = D.querySelectorAll('.segmented,.role-switch');
-    for (var i = 0; i < list.length; i++) segSync(list[i]);
+    for (var i = 0; i < list.length; i++) { segWatch(list[i]); segSync(list[i]); }
   }
 
   var HSCROLL = '.chips,.dates,.week-chips,.quick-chips';
@@ -30778,6 +30887,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   if (D.readyState === 'loading') on(D, 'DOMContentLoaded', function () { setTimeout(syncAll, 80); });
   else setTimeout(syncAll, 80);
   setTimeout(syncAll, 900);
+  /* v69 · 웹글꼴이 늦게 준비되면 버튼 폭이 달라진다 — 준비된 뒤 한 번 더 잰다 */
+  try {
+    if (D.fonts && D.fonts.ready && D.fonts.ready.then) {
+      D.fonts.ready.then(function () { segAll(); setTimeout(segAll, 120); });
+    }
+  } catch (e) {}
 
   /* ④ 설정 시트 — 톱니바퀴로 열고, 계정·알림·안내 줄은 기존 시트로 넘긴다 */
   function settingsOpen() {
