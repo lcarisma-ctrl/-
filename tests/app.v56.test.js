@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v66', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v67', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(33만자·1.73MB — v63 전 화면 통일 절)', STYLE.length <= 360000 && Buffer.byteLength(HTML, 'utf8') <= 1804 * 1024,

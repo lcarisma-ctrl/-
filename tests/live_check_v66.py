@@ -15,6 +15,7 @@
 import base64
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -249,7 +250,8 @@ def main():
 
         # ── 7) 정책 숫자 ─────────────────────────────────────────────────
         html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-        ok("meta app-version v66", '<meta name="app-version" content="v66">' in html)
+        ok("meta app-version v66 이상", re.search(r'<meta name="app-version" content="v(\d+)">', html) is not None and
+           int(re.search(r'<meta name="app-version" content="v(\d+)">', html).group(1)) >= 66)
         ok("단가 90,000원 표기", "90,000원" in html)
         ok("선생님 70,000원·수수료 22.2%", "70,000원" in html and "22.2%" in html)
         ok("시드 예약 TT-261021-7302", "TT-261021-7302" in html)
