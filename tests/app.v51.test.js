@@ -60,7 +60,18 @@ const key = (el, k) => {
   const w = el.ownerDocument.defaultView;
   el.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
 };
-const popstate = (w) => w.dispatchEvent(new w.PopStateEvent('popstate', { state: null }));
+/* v70 · CI(느린 러너)에서 앱이 스스로 부른 history.back()의 popstate가 늦게 도착해
+   expect가 남은 채로 이 합성 popstate를 삼키는 경합이 있었다(v69 CI까지는 우연히 통과).
+   실제 사용자 뒤로가기처럼 '앱이 기다리던 popstate가 끝난 뒤' 누르도록 잠깐 기다린다. */
+const popstate = async (w) => {
+  const until = Date.now() + 2500;
+  while (Date.now() < until) {
+    const h = w.__ttokttokSheets51 && w.__ttokttokSheets51.history();
+    if (!h || h.expect === 0) break;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  w.dispatchEvent(new w.PopStateEvent('popstate', { state: null }));
+};
 
 function block(header, from) {
   const i = STYLE.indexOf(header, from || 0);
@@ -252,7 +263,7 @@ async function run() {
   click($('#mpNotifRow'));
   await sleep(260);
   ok('D9 알림 시트 열림', open('notifSheet'));
-  popstate(w);
+  await popstate(w);
   await sleep(500);
   ok('D10 뒤로가기 1번 = 시트 1개', !open('notifSheet'));
   ok('D11 앱은 그대로(페이지를 떠나지 않는다)', !!(doc.getElementById('appRoot') || doc.getElementById('screen-home')));
@@ -264,11 +275,11 @@ async function run() {
   w.__ttokttokModel.openNotifPreview({ id: 'qa51', kind: 'visit', title: 'QA', body: 'QA 본문', audience: 'customer' });
   await sleep(300);
   ok('D13 겹친 시트 2장', open('notifSheet') && open('notifPreviewSheet'));
-  popstate(w);
+  await popstate(w);
   await sleep(500);
   ok('D14 뒤로가기 → 맨 위만 닫힌다', !open('notifPreviewSheet') && open('notifSheet'), [open('notifPreviewSheet'), open('notifSheet')]);
   ok('D15 남은 시트를 위해 기록을 다시 건다', w.__ttokttokSheets51.history().pushed === 1, w.__ttokttokSheets51.history());
-  popstate(w);
+  await popstate(w);
   await sleep(500);
   ok('D16 한 번 더 → 남은 시트도 닫힌다', !open('notifSheet'));
   ok('D17 기록 0', w.__ttokttokSheets51.history().pushed === 0, w.__ttokttokSheets51.history());
