@@ -2,10 +2,15 @@
 
 방문재활 플랫폼 '똑똑쌤'의 웹앱입니다. 서버·결제·외부 발송과 연결하지 않고, 데이터는 이 브라우저에만 저장합니다(시연용).
 
-- 라이브: https://lcarisma-ctrl.github.io/-/?v=69 (`gh-pages` 브랜치)
+- 라이브: https://lcarisma-ctrl.github.io/-/?v=70 (`gh-pages` 브랜치)
 - 이 브랜치(`main`): 앱 원본과 검증 스크립트
 - **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「시작하기」 → 번호 → 6자리 → 이름+동의.
   시연(데모) 가입 경로는 `?auth=demo` 로 남아 있다.
+- **v70**: **마감 2차** (`DESIGN-v70.md`) — 홈에서 카드를 가로지르던 모드 진입 알약(하단 토스트)을 없애고 낭독기 안내만 남겼다.
+  선생님 찾기의 전문분야·권역 칩은 44px로 키우고 **넘치는 동안만** 끝 페이드(끝에 닿으면 사라짐)를 걸었으며, 초록 배지·아이콘은
+  중립 회색으로 낮춰 파랑(행동)·검정(필터 선택)만 강조로 남겼다. 시연 시드에 **유료(1회권) 방문 완료 + 영수증**을 넣어 방문 확인서에
+  결제수단·90,000원이 찍히고 인쇄/PDF 1쪽으로 나오며, v54 E2E '안내 상자 위끝' 경합(부드러운 스크롤이 늦게 끝나 상자를 밀어 올림)을
+  원인부터 고쳐 40회 중 40회 통과한다.
 - **v69**: **마감 패스** (`DESIGN-v69.md`) — 위아래 유리 바가 반투명이라 스크롤 글자가 비쳐 두 겹으로 읽히던 것을
   바를 거의 불투명(0.985)으로 올려 없앴고, 넓은 화면에서 홈 카드가 줄 높이만큼 늘어나 카드 안에 흰 여백만 남던 것을
   내용만큼만 앉게 고쳤다. 둘러보기 첫 화면은 게이트와 같은 헤드라인을 반복하지 않고(짧은 안내 + 평가 안내 + 선생님 3행),
@@ -40,6 +45,7 @@
 | `index.html` | 빌드 결과 — `gh-pages`에 올라가는 파일과 같다 |
 | `tests/` | jsdom 단위 검증·대비(WCAG AA)·E2E·전수 QA |
 | `tests/live_check_v64.py` | 첫 화면·로그인 전체화면·문자 인증 오류 안내(응답 mock, 실제 문자 0건) |
+| `tests/live_check_v70.py` | v70 계약(모드 알약 없음·칩 동적 페이드·44px·중립 배지·유료 확인서·목표 3개) 검증 — 로컬·라이브 공용 (`preview/v70_*`) |
 | `tests/live_check_v69.py` | v69 계약(유리 바 불투명·둘러보기 한 줄·찾기 도구줄·진행 바 한 칸·내 정보 목록 8줄) 검증 — 로컬·라이브 공용 (`preview/v69_*`) |
 | `tests/live_check_v68.py` | v68 계약(첫 화면·둘러보기 가짜 데이터 없음·고객센터 전화 상담) 검증 — 로컬·라이브 공용 (`preview/v68_live_*`) |
 | `tests/live_check_v67.py` | 둘러보기 띠 계약(문구 폭·버튼 폭·잠금 3탭·가입하기) 검증 + `preview/v67_guest_*` |
@@ -55,7 +61,7 @@ pip install playwright && playwright install chromium   # 대비 검증용
 
 python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
 python3 tests/live_check_v69.py             # v69 마감 계약 105 검증 + preview/v69_* 스크린샷
-python3 tests/live_check_v69.py https://lcarisma-ctrl.github.io/-/?v=69   # 같은 계약을 라이브에서
+python3 tests/live_check_v69.py https://lcarisma-ctrl.github.io/-/?v=70   # 같은 계약을 라이브에서
 python3 tests/live_check_v68.py             # v68 첫 화면·둘러보기·고객센터 68 검증 + preview/v68_live_* 스크린샷
 python3 tests/live_check_v68.py https://lcarisma-ctrl.github.io/-/?v=68   # 같은 계약을 라이브에서
 python3 tests/live_check_v67.py             # v67 둘러보기 띠(문구 폭·버튼 폭·잠금탭) 107 검증 + preview/v67_guest_* 스크린샷

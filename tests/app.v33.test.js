@@ -65,7 +65,7 @@ async function run() {
 
   ok('AF0 JS 오류 없음(빈 계정 부팅)', A.errors.length === 0 && d.documentElement.getAttribute('data-js-error') === null,
     A.errors.slice(0, 3).join(' | '));
-  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v69' &&
+  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v70' &&
     M.qaVersion === 'v34' && M.guardianHomeVersion === 'v33' &&
     typeof M.buildGuardianHomePlan === 'function' && typeof M.guardianStageCounts === 'function' &&
     M.firstVisitPoints.length === 3, M.guardianHomeVersion);
@@ -199,16 +199,17 @@ async function run() {
   ok('AF26 요약 카드는 v25 그대로(시드 예약·회차권·리포트)', /TT-261021-7302/.test(text2('#homeSummaryNext')) &&
     /잔여 5회/.test(text2('#homeSummaryPass')) && /최근 4주 방문/.test(text2('#homeSummaryReport')));
   ok('AF27 이용 중에는 위 공지가 보인다', $2('#homeNotice').hidden === false && /(첫 1:1 방문 평가 무료|다음 방문 예약)/.test(text2('#homeNotice')));
+  /* v70 · 기본 시드 예약 3건(유료 방문 완료 1건 추가) */
   ok('AF28 관리자 「홈 화면 미리보기」 카드가 지금 상태를 보여 준다', !!$2('#adminHomeStageSec') &&
     /이용 중/.test(text2('#adminHomeStageNow')) && /요약/.test(text2('#adminHomeStageFirst')) &&
-    /예약 2건/.test(text2('#adminHomeStageCounts')), text2('#adminHomeStageNow') + ' | ' + text2('#adminHomeStageCounts'));
+    /예약 3건/.test(text2('#adminHomeStageCounts')), text2('#adminHomeStageNow') + ' | ' + text2('#adminHomeStageCounts'));
   ok('AF29 미리보기(first) — 첫 방문 안내가 앞으로, 데이터는 그대로', (function () {
     const before = JSON.stringify(M2.guardianHome().counts);
     const p = M2.setStagePreview('first');
     const st = M2.homeStageState();
     return p.stage === 'pre_first' && p.preview === 'first' && st.firstCardVisible && !st.summaryVisible &&
       st.firstElement === 'homeFirstVisitCard' && st.noteVisible &&
-      JSON.stringify(M2.guardianHome().counts) === before && M2.guardianHome().counts.bookings === 2;
+      JSON.stringify(M2.guardianHome().counts) === before && M2.guardianHome().counts.bookings === 3;
   })(), JSON.stringify(M2.homeStageState()));
   ok('AF30 미리보기 끄기 버튼 → 실제 상태로 복귀', (function () {
     click2($2('#homeStagePreviewNote'));
@@ -229,7 +230,7 @@ async function run() {
   ok('AF33 미리보기를 끈 뒤에도 예약·회차권 데이터는 그대로(파괴 없음)', (function () {
     const c = M2.guardianHome().counts;
     const bookings = (M2.guardianSummary().nextVisit || {}).bookingNo;
-    return c.bookings === 2 && c.passRemaining === 5 && bookings === 'TT-261021-7302';
+    return c.bookings === 3 && c.passRemaining === 5 && bookings === 'TT-261021-7302';
   })());
   ok('AF34 대화상자 이름 22/22 유지(새 카드가 접근성을 깨지 않음)', (function () {
     const a = M2.a11y;

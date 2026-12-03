@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v69', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v70', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 유리 바 — 뒤 내용이 비치지 않는다 ──────────────────── */
@@ -130,8 +130,12 @@ async function run() {
     /\.tt-toolrow\{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between/.test(CSS));
   ok('D3 보기 전환 두 칸은 같은 폭', /\.tt-toolrow #teacherViewTabs button\{flex:1 1 0!important/.test(CSS));
   ok('D4 정렬은 테두리 없이 글자만(선택 표시는 색)', /\.tt-toolrow #teacherSort \.seg-thumb\{display:none\}/.test(CSS));
-  ok('D5 전문분야는 칩 줄(가로 스크롤·끝 페이드)', /#teacherFilters\{margin-top:14px!important;background:transparent!important/.test(CSS) &&
-    /mask-image:var\(--mask-r\)/.test(ruleBody('#teacherFilters', CSS) || ''));
+  /* v70 · 끝 페이드는 늘 걸린 정적 마스크가 아니라 '넘치는 동안만'(can-r) className으로 건다 */
+  ok('D5 전문분야는 칩 줄(가로 스크롤·넘칠 때만 끝 페이드)',
+    /#teacherFilters\{margin-top:14px!important;background:transparent!important/.test(CSS) &&
+    /overflow-x:auto/.test(ruleBody('#teacherFilters', CSS) || '') &&
+    /#teacherFilters\.can-r,#regionFilters\.can-r\{/.test(CSS) &&
+    !/mask-image:var\(--mask-r\)/.test(ruleBody('#teacherFilters', CSS) || ''));
   ok('D6 보기 전환 라벨은 짧게(내 주변)', /data-view="near"[^>]*>내 주변</.test($('#teacherViewTabs').innerHTML));
   ok('D7 선택 알약은 크기가 바뀌면 다시 잰다(ResizeObserver)', /ResizeObserver/.test(HTML) && /function segWatch/.test(HTML));
 
