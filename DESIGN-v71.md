@@ -68,7 +68,7 @@
 | 표기 스캔 | **0건** |
 | live_check_v71 (로컬) | **158** |
 
-한 번에 돌린 jsdom 묶음에서 v51 D10·D12가 실패한 적이 있다(2 vCPU에서 3병렬). 단독 실행·재실행에서 **59/0** — v70이 CI에서 같은 경합(popstate 지연)을 이미 기록한 그 건이다. 그 밖의 묶음은 그대로 0 failed.
+한 번에 돌린 jsdom 묶음에서 v51 D10·D12가 실패한 적이 있다(2 vCPU에서 3병렬). 원인은 경합이 아니라 **jsdom의 전제**였다 — 앱은 시트를 닫으며 `history.back()`을 부르고 그 popstate를 `expect`로 세어 두는데, jsdom은 `back()`에 popstate를 쏘지 않아 `expect`가 남은 채 다음 popstate를 삼켰다. 검사 헬퍼가 `expect`를 먼저 소진한 뒤 실제 뒤로가기를 누르도록 고쳐(`4fa1006`) 단독·병렬 반복에서 **59/0**(기준값·검사 문구 그대로, 실브라우저 동작은 e2e가 본다). 그 밖의 묶음은 그대로 0 failed.
 
 ## 6. 남긴 판단
 
@@ -85,7 +85,7 @@
 | gh-pages | `7379bd6` · Pages 배포 run `47260845504` success |
 | 라이브 | `https://lcarisma-ctrl.github.io/-/?v=71` HTTP 200 · **1,895,484 bytes** · md5 `70129047b368dc193e6f1b6f9714821a` (저장소 index.html과 일치) · `app-version v71` |
 | live_check_v71 (라이브) | **158 통과 / 0 실패** |
-| GitHub Actions QA | **`47261250317` success** (build · jsdom · 대비) |
+| GitHub Actions QA | **`47266896584` success** (build · jsdom · 대비) — `4fa1006` |
 
 ## 8. 다음 패스 후보 (이번에 고치지 않은 것)
 
