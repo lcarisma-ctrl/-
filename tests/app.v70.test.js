@@ -91,7 +91,7 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v70',
+  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v71',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 

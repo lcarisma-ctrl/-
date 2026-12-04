@@ -68,7 +68,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v70', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v71', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
@@ -187,7 +187,7 @@ async function run() {
   ok('F1 첫 화면 시작·로그인·지역 + 전화 상담은 고객센터', !!$('#gateCta') && !!$('#gateSignupLink') &&
     !!$('#gateRegionBtn') && !!$('#gateCall') && !!$('#gateCall').closest('.cs-center'));
   ok('F2 첫 화면 카피(집으로 찾아오는 · 나만의 재활 선생님)', /집으로 찾아오는/.test(HTML) &&
-    /나만의 재활 선생님/.test(HTML) && /면허를 확인한 선생님이 우리 집에서 1:1 · 방문 60분/.test(HTML));
+    /나만의 재활 선생님/.test(HTML) && /면허를 확인한 선생님이 우리 집에서 <span class="nw">1:1 · 방문 60분<\/span>/.test(HTML));  /* v71 · 구분점이 줄 끝에 매달리지 않게 한 덩어리 */
   ok('F3 수수료·정산 표기 유지', /22\.2%/.test(HTML) && /D\+3/.test(HTML));
 
   console.log((fails.length ? '✗ ' : '') + 'RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

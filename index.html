@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v70">
+<meta name="app-version" content="v71">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5541,6 +5541,13 @@ html[data-theme="dark"] #teacherFilters button.is-on{background:var(--blue-stron
 #screen-mypage .mp-guide-link:active{background:var(--surface-2)}
 #screen-mypage .mp-guide-link .chev{color:var(--ink-faint);display:flex}
 #screen-mypage .mp-guide-link .chev .ic{width:17px;height:17px;stroke-width:1.9}
+/* 37. v71 · 마감 3차 — 실측에서 눈에 걸린 것들
+   37-1. 날짜 칩: v35 칩 통일 패딩(body .date-chip{padding:0 14px})이 62px 폭에서
+         내용 폭을 34px로 줄여 '12.05'가 '12.'/'05' 두 줄로 쪼개졌다(320·390·1280 전부).
+         날짜 칩만 폭과 좌우 여백을 되돌리고 날짜는 한 줄로 고정한다(높이는 내용이 정한다). */
+body .date-chip{width:66px;padding:5px 2px!important;border-radius:var(--r-pill)!important}
+body .date-chip b{white-space:nowrap}
+
 /* 36-7. 로그인 1단계 — 저장된 계정 한 줄: 320px에서 전화·날짜가 세 줄로 끊기던 것 */
 #gateSheet.auth64 .saved-card .sa-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth64-desc b{white-space:nowrap}
@@ -7404,7 +7411,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="g68-eyebrow">방문 재활 · 전국 17개 시·도</p>
       <div class="hero64-cap">
         <b id="gateTitle">집으로 찾아오는<br>나만의 재활 선생님</b>
-        <p>면허를 확인한 선생님이 우리 집에서 1:1 · 방문 60분</p>
+        <p>면허를 확인한 선생님이 우리 집에서 <span class="nw">1:1 · 방문 60분</span></p>
       </div>
     </div>
 
@@ -13245,7 +13252,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
     var REVIEW_RULE_NOTE = '방문 1회당 후기 1개 · 등록 후 수정은 1:1 문의로 요청';
     var REBOOK_DEFAULT_PASS_ID = 'p1';
-    var TRUST_LOCAL_NOTE = '후기·신뢰 배지는 이 기기에 남은 기록으로 계산했어요. 외부 발송·서버 집계는 없습니다.';
+    var TRUST_LOCAL_NOTE = '후기·신뢰 배지는 이 기기에 남은 기록으로 계산했어요. 외부 발송 · 서버 집계는 없습니다.';
 
     function reviewTagDef(v) {
       var s = String(v == null ? '' : v).trim();
@@ -15183,6 +15190,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       catch (e) { window.scrollTo(0, backTo); }
     }
     try { window.__ttokttokTabScroll = { version: 'v44', current: name, saved: Object.assign({}, tabScroll) }; } catch (e) {}
+    try { glueMetaDots(screens[name]); } catch (e) {} /* v71 · 메타 문구의 가운뎃점이 줄을 열지 않게 */
   }
 
   function setRole(r, tab) {
@@ -15908,6 +15916,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0\u00B7 ');
   }
 
+  /* v71 · 가운뎃점 규칙(v47·v55)을 메타 문구 전반으로 넓힌다.
+     실측(320)에서 시트 부제 '· 서초', 일지 환자 메타 '· 담당 박서준 선생님',
+     선생님 홈 목록 '· 3회차', 선생님 내 정보 '· 서울' 처럼 점이 줄을 열어
+     목록 기호처럼 보이는 곳이 남아 있었다. 규칙은 카드·제목과 같다.
+      ① ' · ' → 앞 어절에 붙여(nbsp) 점이 줄을 열지 않게,
+      붙여 쓴 점('발송·서버')은 복사·검색에 영향이 없도록 그대로 둔다. */
+  var DOTGLUE_SEL = '.sheet-sub,.sheet-note,.sheet-copy,.p-meta,.tp-meta,.pf-phone,.req-meta,.req-pay,' +
+    '.admin-meta,.sec-sub,.why-line,.dday-title,.who > span,.br-main > span,.sheet-title,.g68-sub';
+  function glueMetaDots(root) {
+    var host = root || document;
+    if (!host) return;
+    var list = [], i, k;
+    try { if (host.nodeType === 1 && host.matches(DOTGLUE_SEL)) list.push(host); } catch (e) {}
+    var found = host.querySelectorAll ? host.querySelectorAll(DOTGLUE_SEL) : [];
+    for (i = 0; i < found.length; i++) list.push(found[i]);
+    var fixNode = function (n) {
+      if (!n || n.nodeType !== 3) return;
+      var t = n.nodeValue;
+      if (!t || t.indexOf('\u00B7') < 0) return;
+      var v = t.replace(/ \u00B7/g, '\u00A0\u00B7');
+      if (v !== t) n.nodeValue = v;
+    };
+    for (i = 0; i < list.length; i++) {
+      var el = list[i];
+      for (var n = el.firstChild; n; n = n.nextSibling) fixNode(n);
+      /* 자식 요소 안의 글자(시트 부제의 .nw 조각 등)까지 같은 규칙을 적용한다. */
+      var doc = el.ownerDocument || document;
+      if (!el.children.length || !doc.createTreeWalker) continue;
+      var walk = doc.createTreeWalker(el, 4 /* SHOW_TEXT */, null, false), node;
+      while ((node = walk.nextNode())) fixNode(node);
+    }
+  }
+
+  try { window.__ttokttokGlueDots = glueMetaDots; } catch (e) {}
+
   function teacherCardHtml(t) {
     var trust = teacherTrustOf(t.id);
     var km = teacherKmOf(t);
@@ -16288,7 +16331,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="t-tags" style="flex-wrap:wrap">' + (trust.badges.length
         ? trust.badges.map(function (b) { return '<span class="tag">' + icon('check') + esc(b.short || b.label) + '</span>'; }).join('')
         : '<span class="tag">확인 단계 진행 중</span>') + '</div>' +
-      '<p class="sheet-note">' + esc(trust.note) + '</p>' +
+      '<p class="sheet-note">' + dotText(trust.note) + '</p>' +
     '</div>';
 
     var sheetHtml =
@@ -16297,7 +16340,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
         '<div style="flex:1;min-width:0">' +
           '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + '</p>' +
-          '<p class="sheet-sub">' + esc(t.license) + ' · 경력 ' + t.years + '년 · ' + esc(t.regions) + '</p>' +
+          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' ·</span> <span class="nw">경력 ' + t.years + '년 ·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
           '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
         '</div>' +
         heartHtml(t.id, 'sheet-fav') +
@@ -16350,6 +16393,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
     $('#teacherSheetBody').innerHTML = sheetHtml;
+    try { glueMetaDots($('#teacherSheetBody')); } catch (e) {} /* v71 · 시트 본문의 가운뎃점 규칙 */
     $('#teacherSheet').classList.add('is-open');
     syncBodyState();
   }
@@ -16674,6 +16718,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (lastTeacherHtml) {
         closeTeacherPane();
         $('#teacherSheetBody').innerHTML = lastTeacherHtml;
+        try { glueMetaDots($('#teacherSheetBody')); } catch (e) {} /* v71 */
         $('#teacherSheet').classList.add('is-open');
         syncBodyState();
       }
@@ -17953,7 +17998,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function seedAccount() {
     /* v40 · 시드 날짜를 '오늘' 기준으로 계산한다 — 라벨·요일이 달력과 어긋나지 않게. */
+    /* v71 · 예약 단계는 '일요일 휴무'로 일요일을 고를 수 없는데, +2일이 일요일이면
+       시드 '다음 방문'이 일요일에 잡혔다(금·토에 열면 첫 화면과 예약 달력이 모순).
+       휴무일이면 하루 미루어 가장 가까운 예약 가능일로 둔다. */
     var seedIso = nextIso(2);
+    if (TtModel.weekdayOf(seedIso) === '일') seedIso = nextIso(3);
     return {
       profile: { name: '현수' },
       passes: [
@@ -23630,7 +23679,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     closeGate();
     clearSignup();
     setRole('guest');
-    toast('미가입 둘러보기예요. 예약·일지·내 정보는 가입 후 이용할 수 있어요.');
+    /* v71 · 둘러보기 진입 안내도 화면에 띄우지 않는다 — 상단 '미가입 둘러보기' 띠가 이미 알리고,
+       1280에서는 토스트가 선생님 목록 행을, 320에서는 홈 카드를 덮었다. 낭독기 안내만 남긴다. */
+    announceMode('미가입 둘러보기예요. 예약·일지·내 정보는 가입 후 이용할 수 있어요.');
     return true;
   }
   function doLogout() {
@@ -23915,6 +23966,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var s = $(id);
     if (!s) return;
     try { glueTitleDots(s); } catch (e) {}
+    try { glueMetaDots(s); } catch (e) {} /* v71 · 메타 문구의 가운뎃점 규칙 */
     s.classList.add('is-open');
     syncBodyState();
   }
@@ -28774,7 +28826,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       closeGate();
       setRole(signup.role, firstScreenOf(signup.role));
       var label = roleDef(signup.role).label;
-      setTimeout(function () { toast(label + ' 화면으로 이어서 시작합니다.'); }, 120);
+      /* v71 · v70의 '모드 진입 안내는 화면을 덮지 않는다'를 부팅 경로에도 적용한다.
+         하단 토스트가 320·390에서 카드 글자를 덮고 탭바에 걸쳐 잘렸다 → 낭독기 안내만 남긴다. */
+      announceMode(label + ' 화면으로 이어서 시작합니다.');
     } else {
       openGate();
     }
@@ -29992,6 +30046,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       TTMain();        /* 성공 — 바인딩·첫 화면 렌더 완료, 나머지는 유휴 렌더로 예약됨 */
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
       try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */
+      try { glueMetaDots(document); } catch (e) {} /* v71 · 메타 문구의 가운뎃점도 같은 규칙 */
       try {
         if (window.__ttokttokPerf && window.__ttokttokPerf.schedule) window.__ttokttokPerf.schedule();
         else window.__ttokttokBooted = true;
