@@ -16412,6 +16412,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<button class="btn btn-navy btn-sm" type="button" data-pane-open>전체 프로필 보기</button>' +
       '</div>';
     pane.hidden = false;
+    try { glueMetaDots(pane); } catch (e) {} /* v71 · 넓은 화면 오른쪽 열도 같은 가운뎃점 규칙 */
     pane.setAttribute('aria-busy', 'false');
     pane.setAttribute('aria-label', name + ' 선생님 프로필');
     setTeacherPaneOn(true);
