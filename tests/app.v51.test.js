@@ -64,11 +64,16 @@ const key = (el, k) => {
    expect가 남은 채로 이 합성 popstate를 삼키는 경합이 있었다(v69 CI까지는 우연히 통과).
    실제 사용자 뒤로가기처럼 '앱이 기다리던 popstate가 끝난 뒤' 누르도록 잠깐 기다린다. */
 const popstate = async (w) => {
-  const until = Date.now() + 2500;
-  while (Date.now() < until) {
+  /* v71 · jsdom은 history.back()에 popstate를 쏘지 않는다. 앱은 back() 뒤 '내가 부른 popstate'를
+     expect로 세어 두는데(실브라우저에서는 곧 도착), jsdom에서는 영원히 남아 다음 popstate를 삼킨다.
+     실제 브라우저와 같은 상태로 맞추려고, 기다리는 몫(expect)을 먼저 소진한 뒤 진짜 뒤로가기를 누른다
+     (expect를 소진하는 popstate는 시트를 닫지 않는다 — 앱의 popstate 처리기가 expect>0이면 세기만 한다). */
+  for (let i = 0; i < 3; i++) {
     const h = w.__ttokttokSheets51 && w.__ttokttokSheets51.history();
     if (!h || h.expect === 0) break;
-    await new Promise((r) => setTimeout(r, 20));
+    if (h.expect > 3) break;
+    w.dispatchEvent(new w.PopStateEvent('popstate', { state: null }));
+    await new Promise((r) => setTimeout(r, 30));
   }
   w.dispatchEvent(new w.PopStateEvent('popstate', { state: null }));
 };
