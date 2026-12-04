@@ -58,7 +58,7 @@
 
 | 단계 | 결과 |
 |---|---|
-| build | app-version v71 · index.html **1,895,368 bytes** · CSS **38.6만자** |
+| build | app-version v71 · index.html **1,895,484 bytes** |
 | jsdom | app.test(1a·1b·2) **645 · 286 · 252** + v32~v71 스위트 전부 exit 0 (v71 신규 **30**) |
 | e2e (Chromium) | base·v17~v69 묶음 **3,721** |
 | 전수 QA(qa_v24) | 8파트 **1,027** |
@@ -81,11 +81,11 @@
 
 | 항목 | 값 |
 |---|---|
-| main | `340dfa1` |
-| gh-pages | `0401563` · Pages 배포 run `47260242988` success |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=71` HTTP 200 · **1,895,368 bytes** · md5 `5e3912baa37ad973ef12b2a94af8b4dc` (저장소 index.html과 일치) · `app-version v71` |
+| main | `ee13f3c` (코드 `5d18e38` = `340dfa1` + 넓은 화면 프로필 열 가운뎃점 수정) |
+| gh-pages | `7379bd6` · Pages 배포 run `47260845504` success |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=71` HTTP 200 · **1,895,484 bytes** · md5 `70129047b368dc193e6f1b6f9714821a` (저장소 index.html과 일치) · `app-version v71` |
 | live_check_v71 (라이브) | **158 통과 / 0 실패** |
-| GitHub Actions QA | `47260193285` (기록은 아래에) |
+| GitHub Actions QA | **`47261250317` success** (build · jsdom · 대비) |
 
 ## 8. 다음 패스 후보 (이번에 고치지 않은 것)
 
