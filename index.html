@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v71">
+<meta name="app-version" content="v72">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -829,6 +829,8 @@ select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http
 .pick{border:1px solid var(--line-strong);background:var(--surface);border-radius:11px;padding:10px 12px;font-size:var(--fs-13h);font-weight:600;color:var(--ink-muted);transition:.15s var(--ease);letter-spacing:-.02em}
 .pick.is-on{border-color:var(--ink-title);background:var(--navy);color:var(--on-dark);box-shadow:0 8px 16px -12px var(--shade-navy-4)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-13);color:var(--text-muted);line-height:1.5}
+/* v72 · 동의 라벨의 누름 영역이 글자 높이만큼(15~35px)이라 44px 규칙을 벗어났다 — 라벨 전체를 44px로. */
+label.consent{min-height:44px;padding:4px 0}
 .consent input{width:19px;height:19px;accent-color:var(--ink-title);margin:0;flex:0 0 19px}
 
 /* dates & slots */
@@ -5552,6 +5554,39 @@ body .date-chip b{white-space:nowrap}
 #gateSheet.auth64 .saved-card .sa-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth64-desc b{white-space:nowrap}
 
+/* ─────────────────────────────────────────────────────────────────────
+   38. v72 · 선생님 시트 머리 · 예약 합계 바 · 찾기 레일 묶음 머리글
+   38-1. 선생님 시트 머리의 '★4.9 / 후기 128개 / 재방문 1건'이 320px·아주 크게에서
+         세 줄로 늘어나 목록처럼 보였다. 머리를 3열 격자(아바타 · 이름 · 찜)로 바꾸고
+         별점 줄을 머리 전체 폭의 한 줄로 내린다 — 선생님 시트에만(.has-rate).
+         넓은 화면에서는 이름·부제 아래(2열)에 그대로 앉아 예전과 같은 자리다. */
+.sheet-head.has-rate{display:grid;grid-template-columns:64px minmax(0,1fr) auto;
+  column-gap:13px;row-gap:0;align-items:start}
+.sheet-head.has-rate .sheet-av{grid-column:1;grid-row:1}
+.sheet-head.has-rate .sheet-head-main{grid-column:2;grid-row:1;min-width:0;flex:1 1 auto}
+.sheet-head.has-rate .t-fav{grid-column:3;grid-row:1;justify-self:end}
+.sheet-head.has-rate .sheet-rating{grid-column:2/4;grid-row:2;min-width:0;flex-wrap:wrap;
+  column-gap:8px;row-gap:2px;margin-top:8px}
+.sheet-head.has-rate .sheet-rating > *{white-space:nowrap}
+.sheet-head.has-rate .sheet-rating .sep{flex:0 0 1px;align-self:center;height:10px}
+/* 폭이 모자라는 경우(320px·큰 글씨)에만 별점 줄이 머리 전체 폭을 쓴다 — 한 줄에 앉는다 */
+@media(max-width:359px){
+  .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
+}
+html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
+
+/* 38-2. 1280px 선생님 찾기 왼쪽 레일 — '전문분야'/'권역' 두 칩 줄이 한 줄처럼 이어져 보였다.
+         레일 모드(≥768, 흰 카드로 서는 폭)에서만 묶음 머리글을 보인다. 읽기 이름은
+         각 탭 목록의 aria-label이 이미 가지고 있어 화면 글자는 낭독에서 뺀다. */
+.rail-label{display:none}
+@media(min-width:768px){
+  #teacherSideCol .rail-label{display:block;margin:2px 0 -11px!important;
+    font-size:calc(12px * var(--fs-scale));font-weight:800;color:var(--text-caption);
+    letter-spacing:.005em;line-height:1.4}
+  /* 기본 규칙의 '#teacherFilters{margin-top:14px!important}'가 레일에서만 남지 않게 한다 */
+  #teacherSideCol #teacherFilters{margin-top:0!important}
+}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5949,6 +5984,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="is-on" type="button" data-sort="default" role="tab" aria-selected="true">기본 순</button>
       </div>
       </div><!-- /tt-toolrow -->
+      <p class="rail-label" id="railLabelCat" aria-hidden="true">전문분야</p>
       <div class="segmented" id="teacherFilters" role="tablist" aria-label="전문 분야 필터">
         <button class="is-on" type="button" data-cat="all" role="tab" aria-selected="true">전체</button>
         <button type="button" data-cat="stroke" role="tab" aria-selected="false">뇌졸중</button>
@@ -5957,6 +5993,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button type="button" data-cat="gait" role="tab" aria-selected="false">보행</button>
         <button type="button" data-cat="spine" role="tab" aria-selected="false">허리</button>
       </div>
+      <p class="rail-label" id="railLabelReg" aria-hidden="true">권역</p>
       <div class="chips" id="regionFilters" role="tablist" aria-label="활동 권역 필터">
         <button class="chip is-on" type="button" data-reg="all" role="tab" aria-selected="true">전국</button>
         <button class="chip" type="button" data-reg="수도권" role="tab" aria-selected="false">서울·경기</button>
@@ -16336,14 +16373,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var sheetHtml =
       '<div class="sheet-mini" id="teacherMini" aria-hidden="true"><b>' + esc(t.name) + '</b><span>' + esc(t.license) + ' · 경력 ' + t.years + '년</span></div>' +
-      '<div class="sheet-head">' +
+      '<div class="sheet-head has-rate">' +
         '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
-        '<div style="flex:1;min-width:0">' +
+        '<div class="sheet-head-main">' +
           '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + '</p>' +
           '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' ·</span> <span class="nw">경력 ' + t.years + '년 ·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
-          '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
         '</div>' +
         heartHtml(t.id, 'sheet-fav') +
+        '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>회차권과 금액은 <b>예약 마지막 단계</b>에서 안내드려요.</span></div>' +
       '<div class="sheet-block">' +
@@ -17224,7 +17261,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     keepSelectedPassVisible();
   });
 
-  /* v43 · 합계 바가 방금 고른 회차권 카드를 덮지 않게, 가려지는 만큼만 부드럽게 올린다. */
+  /* v43 · 합계 바가 방금 고른 회차권 카드를 덮지 않게, 가려지는 만큼만 부드럽게 올린다.
+     v72 · 넓은 화면에서 스크롤하는 것은 창이 아니라 #appRoot(.app)다. 창만 올리던 때는
+     데스크톱에서 아무것도 움직이지 않아 합계 바가 12회권 카드의 금액(840,000원)을 계속 덮었다.
+     실제 스크롤 조상을 찾아 그쪽을 올린다. */
+  function scrollHostOf(el) {
+    var p = el && el.parentElement;
+    while (p && p !== document.body && p !== document.documentElement) {
+      var cs = getComputedStyle(p);
+      if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 2) return p;
+      p = p.parentElement;
+    }
+    return null;
+  }
+  function scrollDownSmooth(host, dy) {
+    if (!dy) return;
+    try { host.scrollBy({ top: dy, behavior: 'smooth' }); return; } catch (e) {}
+    try { host.scrollBy(0, dy); } catch (e2) {}
+  }
   function keepSelectedPassVisible() {
     var on = document.querySelector('#passList .pass.is-on');
     if (!on) return false;
@@ -17234,8 +17288,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (r.bottom <= bottomLimit) return false;
     var dy = Math.min(r.bottom - bottomLimit, Math.max(0, r.top - 12));
     if (dy <= 0) return false;
-    try { window.scrollBy({ top: dy, behavior: 'smooth' }); } catch (e) { try { window.scrollBy(0, dy); } catch (e2) {} }
-    try { window.__ttokttokPassNudge = { dy: Math.round(dy), at: Date.now() }; } catch (e) {}
+    var host = scrollHostOf(on);
+    if (host) scrollDownSmooth(host, dy);
+    else scrollDownSmooth(window, dy);
+    try { window.__ttokttokPassNudge = { dy: Math.round(dy), at: Date.now(), host: host ? (host.id || host.className) : 'window' }; } catch (e) {}
     return true;
   }
 
