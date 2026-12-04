@@ -75,11 +75,11 @@
 
 | 항목 | 값 |
 |---|---|
-| main | (커밋·푸시 후 기록) |
-| gh-pages | (커밋·푸시 후 기록) |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=72` |
-| live_check_v72 (라이브) | (배포 후 기록) |
-| GitHub Actions QA | (배포 후 기록) |
+| main | `f7080fd` |
+| gh-pages | `1e45abd` · Pages 배포 run `47428958660` success |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=72` HTTP 200 · **1,899,118 bytes** · md5 `58eb863aed6f238e9d73bf8df652f49e` (저장소 `index.html`과 일치) · `app-version v72` |
+| live_check_v72 (라이브) | **87 통과 / 0 실패** |
+| GitHub Actions QA | **`47428924429` success** (build · jsdom · 대비) — `f7080fd` |
 
 ## 8. 다음 패스 후보 (이번에 고치지 않은 것)
 
