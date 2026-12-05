@@ -2,10 +2,16 @@
 
 방문재활 플랫폼 '똑똑쌤'의 웹앱입니다. 서버·결제·외부 발송과 연결하지 않고, 데이터는 이 브라우저에만 저장합니다(시연용).
 
-- 라이브: https://lcarisma-ctrl.github.io/-/?v=73 (`gh-pages` 브랜치)
+- 라이브: https://lcarisma-ctrl.github.io/-/?v=74 (`gh-pages` 브랜치)
 - 이 브랜치(`main`): 앱 원본과 검증 스크립트
 - **v61부터 로그인은 휴대폰 문자 인증(Supabase Auth + 솔라피)** — 첫 화면 「시작하기」 → 번호 → 6자리 → 이름+동의.
   시연(데모) 가입 경로는 `?auth=demo` 로 남아 있다.
+- **v74**: **마감 6차 — v73이 남긴 후보 넷**(`DESIGN-v74.md`). ① 320·아주 크게 예약 3단계 회차권이
+  두 장만 보이던 것을 카드 여백·간격·줄 높이로 **세 장**으로(목록 593→537px), ② 1280 예약 4단계가
+  한 열 1,295px로 늘어지던 것을 요약·동의 | 예약자 정보·결제 **두 열**로(**948px**, 1024px 이상만),
+  ③ 320·큰 글씨 선생님 카드의 **빈 회색 상자(평점)** 를 벗기고 꼬리 '프로필 · 후기 보기'가 쪼개지던 것을
+  한 줄로, ④ `app.test.js`를 **네 묶음(APP_PART=1~4)** 으로 나눠 로컬 메모리 상한(≈1.4GB)에서도 0 failed.
+  내 정보 카드 부제는 재보니 이미 320에서 한 줄이었다(122~158px / 231px).
 - **v73**: **마감 5차 — v72가 남긴 후보 2건 + 실측에서 넷** (`DESIGN-v73.md`). ① 선생님 시트 부제가 320·큰 글씨에서
   세 줄(`물리치료사 ·` / `경력 18년 ·` / `서울 강남 · 서초`)로 늘어나던 것을 **두 덩어리**로 묶고 모자란 폭에서 전폭 줄로
   내려 **1~2줄**로(머리 207→157px, 255→223px), ② 별점 줄과 **같은 x에서 시작**하게 정렬, ③ 예약 3단계에서 8회권을 고르면
@@ -60,6 +66,7 @@
 | `index.html` | 빌드 결과 — `gh-pages`에 올라가는 파일과 같다 |
 | `tests/` | jsdom 단위 검증·대비(WCAG AA)·E2E·전수 QA |
 | `tests/live_check_v64.py` | 첫 화면·로그인 전체화면·문자 인증 오류 안내(응답 mock, 실제 문자 0건) |
+| `tests/live_check_v74.py` | v74 계약(3단계 카드 수·목록 높이·4단계 두 열/한 열·카드 평점·꼬리) 검증 — 로컬·라이브 공용 (`/workspace/downloads/ttokttok-v74`) |
 | `tests/live_check_v73.py` | v73 계약(시트 부제 ≤2줄·부제/별점 같은 x·합계 바 아래 카드 없음·데스크톱 칸 축·내 정보 카드) 검증 — 로컬·라이브 공용 (`preview/v73_*`) |
 | `tests/live_check_v72.py` | v72 계약(시트 머리 한 줄·합계 바 여유·레일 머리글·동의 44px) 검증 — 로컬·라이브 공용 (`preview/v72_*`) |
 | `tests/live_check_v71.py` | v71 계약(날짜 칸 한 줄·모드 토스트 0·유리 바·칩 페이드·유료 확인서·목표 3개) 검증 — 로컬·라이브 공용 (`preview/v71_*`) |
@@ -78,6 +85,8 @@ npm ci --prefix tests                      # jsdom
 pip install playwright && playwright install chromium   # 대비 검증용
 
 python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
+python3 tests/live_check_v74.py             # v74 계약 44 검증 + /workspace/downloads/ttokttok-v74 스크린샷
+python3 tests/live_check_v74.py https://lcarisma-ctrl.github.io/-/?v=74   # 같은 계약을 라이브에서
 python3 tests/live_check_v72.py             # v72 마감 4차 계약 87 검증(시트 머리·합계 바·레일) + preview/v72_* 스크린샷
 python3 tests/live_check_v72.py https://lcarisma-ctrl.github.io/-/?v=72   # 같은 계약을 라이브에서
 python3 tests/live_check_v71.py             # v71 마감 3차 계약 158 검증 + preview/v71_* 스크린샷

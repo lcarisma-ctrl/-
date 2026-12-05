@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v73">
+<meta name="app-version" content="v74">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5626,6 +5626,34 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   html[data-textsize] .profile .mem{order:3;margin-left:auto;flex:0 0 auto}
 }
 
+/* 40. v74 · 3단계 목록 밀도 · 4단계 두 열 · 카드 평점/꼬리
+   40-1. 320·아주 크게에서 회차권 네 장이 두 장만 보이던 것 — 여백·간격·줄 높이를
+         줄여 세 장이 합계 바 위에 앉는다(4장은 568px에 490px 필요, 문구 유지). */
+@media(max-width:359px){
+  html[data-textsize] #passList .pass{padding:11px 13px;margin-bottom:7px}
+  html[data-textsize] #passList .pass-name{line-height:1.22}
+  html[data-textsize] #passList .pass-sub{line-height:1.32}
+  html[data-textsize] #wstep-3 .wstep-sub{margin-bottom:10px}
+}
+/* 40-2. 1024px 이상 4단계 — 한 열 1,295px → 요약·동의 | 예약자 정보·결제 두 열. */
+@media(min-width:1024px){
+  .wiz4-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}
+  .wiz4-right .form{margin-top:0!important}
+  #wstep-4.is-active > .wstep-sub{margin-bottom:16px}
+}
+/* 40-3·4. 320·큰 글씨에서 평점이 다음 줄로 내려가면 회색 상자를 벗고(빈 상자·넘침),
+           카드 꼬리는 링크 한 줄 + 안내 다음 줄. */
+@media(max-width:374px){
+  body .teacher .rating{background:none;border:0;padding:7px 9px;border-radius:0;text-align:right}
+  .teacher .t-foot{flex-wrap:wrap;row-gap:2px}
+  .teacher .t-foot .t-more{white-space:nowrap}
+}
+@media(max-width:1099px){
+  html[data-textsize] body .teacher .rating{background:none;border:0;padding:7px 9px;border-radius:0;text-align:right}
+  html[data-textsize] .teacher .t-foot{flex-wrap:wrap;row-gap:2px}
+  html[data-textsize] .teacher .t-foot .t-more{white-space:nowrap}
+}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6221,6 +6249,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="wstep-title">확인하고 결제</p>
           <p class="wstep-sub">아래 방문 정보와 금액을 한 번 더 확인해 주세요.</p>
 
+          <!-- v74 · 1024px 이상에서 요약·동의(왼쪽)와 예약자 정보(오른쪽)를 두 열로 놓는다.
+               좁은 화면에서는 예전처럼 한 열로 쌓인다(래퍼는 여백·배경이 없다). -->
+          <div class="wiz4-cols">
+          <div class="wiz4-left">
           <div class="sum-card" id="bookSummary"></div>
 
           <!-- v59 · 방문 전 전자 동의서 — 5개 항목을 한 장에서 확인한다.
@@ -6240,6 +6272,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </div>
           </div>
 
+          </div><!-- /wiz4-left -->
+          <div class="wiz4-right">
           <div class="form mt-10">
             <p class="form-group-title">예약자 정보</p>
             <div class="field" id="f-bookName">
@@ -6284,6 +6318,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <p class="pay-note">시연용 화면이에요. 실제 결제는 이루어지지 않아요.<br>취소·환불은 방문 24시간 전까지 무료이며, 자세한 기준은 FAQ &gt; 서비스·환불(운영 기준 초안)에서 확인할 수 있어요.</p>
             <button class="btn btn-ghost prev-step" type="button" data-back="4">이전 단계로</button>
           </div>
+          </div><!-- /wiz4-right -->
+          </div><!-- /wiz4-cols -->
         </div>
       </div>
 
@@ -15763,7 +15799,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        카드는 이름·지역이 몇 줄로 접히느냐에 따라 높이가 달라지므로, 넓이 구간을 카드 배치가
        바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
     var SKEL_HEIGHTS = {
-      320: [311, 353, 378], 340: [292, 338, 368], 360: [272, 325, 358], 375: [253, 295, 348],
+      /* v74: 320에서 카드 꼬리가 두 줄(v74) — lg 353→362 · xl 378→387 실측 */
+      320: [311, 362, 387], 340: [292, 338, 368], 360: [272, 325, 358], 375: [253, 295, 348],
       390: [248, 286, 318], 414: [235, 283, 308], 430: [230, 280, 305], 768: [261, 301, 361],
       1024: [253, 289, 349], 1100: [240, 275, 330], 1200: [215, 235, 280], 1280: [203, 216, 232]
     };

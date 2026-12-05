@@ -15,7 +15,7 @@ v46에서 만든 이유
 
 단계:
   build     템플릿 → index.html (python3 build.py) + 버전 표기 확인
-  jsdom     app.test.js(APP_PART=1·2) + app.v32~v60 (node)
+  jsdom     app.test.js(APP_PART=1~4) + app.v32~v60 (node)
   e2e       Chromium E2E 흐름 (E2E_ONLY 묶음)
   qa        qa_v24.py 전수 QA (QA_PART=1~7 — 6은 v46 태블릿 768, 7은 v47 1024·1280 다크)
   contrast  contrast_v45.py 라이트·다크 × 375·768·1024·1280
@@ -58,7 +58,8 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v70.test.js",
                 "app.v71.test.js",
                 "app.v72.test.js",
-                "app.v73.test.js"]
+                "app.v73.test.js",
+                "app.v74.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",
@@ -78,6 +79,7 @@ E2E_CHUNKS = [
     "v69",
     "v72",
     "v73",
+    "v74",
 ]
 
 QA_PARTS = ["1", "2", "3", "4", "5", "6", "7", "8"]
@@ -132,7 +134,7 @@ def step_build():
 
 
 def step_jsdom():
-    """jsdom 전수 — app.test.js(1·2)는 차례로, 나머지 묶음은 3개씩 나란히.
+    """jsdom 전수 — app.test.js(1~4)는 차례로, 나머지 묶음은 3개씩 나란히.
 
     v68: 묶음이 33개로 늘어 차례로 돌리면 20분을 넘겨 CI(25분 상한)가 취소됐다.
     작은 묶음들은 서로 독립(같은 파일을 읽기만)이므로 3개씩 병렬로 돌려 시간을 줄인다
@@ -143,7 +145,7 @@ def step_jsdom():
         print("  ✗ node 실행 파일을 찾지 못했습니다 (NODE_BIN 환경변수로 지정)")
         return 1
     bad = 0
-    for part in ("1", "2"):
+    for part in ("1", "2", "3", "4"):
         bad |= run([node, "--max-old-space-size=2600", "app.test.js"], {"APP_PART": part},
                    cwd=HERE, label="jsdom app.test.js APP_PART=" + part)
 
