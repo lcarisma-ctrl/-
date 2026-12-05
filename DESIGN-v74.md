@@ -91,3 +91,14 @@
 - **CSS 예산** — 391,986/392,000자. 다음 패스에서 상한을 올리거나 v42~v47의 중복 규칙을 정리해야 한다.
 - **4단계 오른쪽 열이 1280에서 1,057px(아주 크게)** — 화면(900px)보다 길다. 폼을 2열로 더 쪼개거나 동의서를 접는 결정이 필요.
 - e2e 전체(4,000+) 중 이번에 돌린 9개 흐름 외 나머지는 v74 변경(카드·4단계·CSS)과 무관한 내용 위주라 돌리지 않았다 — 필요하면 `python3 tests/qa_gate.py --only e2e`.
+
+## 8. 배포 기록
+
+| 항목 | 값 |
+|---|---|
+| main | `8c4ced1`(v74 본체) → `375e309`(v74 테스트 규칙 수정) → `1b37618`(스켈레톤 표 갱신) |
+| gh-pages | `7e662a3` · Pages 배포 run `47479097124` success |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=74` HTTP 200 · **1,905,852 bytes** · md5 `f998891f99daa0d3d3e4bae7b3f058bf`(저장소 `index.html`과 일치) · `app-version v74` · `?v=73`·`?v=60`도 200 |
+| live_check_v74 (라이브) | **44 통과 / 0 실패** |
+| GitHub Actions QA | **`47481438483` success** — build(app-version v74·1,905,852 bytes) · jsdom(app.test.js **1~4 = 335·310·286·252**, v32~v74 39스위트, v74 39) · 대비 라이트·다크 0건. 그 전 `47480172391`은 v65 스켈레톤 표 기대값(320 xl 378)이 v74 값(387)과 달라 1건 실패 → 표를 갱신해 통과 |
+| 대표 스크린샷 | `/workspace/downloads/ttokttok-v74/` — `v74_pass3_320_md.png`·`v74_pass3_320_xl.png`·`v74_book4_1024.png`·`v74_book4_1280.png`·`v74_book4_390.png`·`v74_card_320_xl.png`·`v74_card_390_xl.png`·`v74_home_1280_light.png`·`v74_home_390_light.png`·`v74_home_390_dark.png` |
