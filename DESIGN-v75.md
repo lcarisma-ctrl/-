@@ -98,4 +98,5 @@
 | gh-pages | `5935c68` · Pages 배포 run `47498628171` success |
 | 라이브 | `https://lcarisma-ctrl.github.io/-/?v=75` HTTP 200 · **1,884,013 bytes** · md5 `c865db6cc3785b8389784c18e124b761`(저장소 `index.html`과 일치) · `app-version v75` |
 | live_check_v75 (라이브) | **62 통과 / 0 실패** |
+| GitHub Actions QA | **`47498802610` success**(19m25s) — build(app-version v75·1,884,013 bytes) · jsdom(app.test.js 1~4 + v32~v75 40스위트, v75 **34 통과 0 실패**) · 대비 라이트·다크 0건 |
 | 대표 스크린샷 | `/workspace/downloads/ttokttok-v75/` — `v75_book4_1280_xl.png`·`v75_book4_1280_md.png`·`v75_book4_1024_xl.png`·`v75_book4_390_xl.png`·`v75_pass3_320_md.png`·`v75_pass3_320_xl.png`·`v75_card_320_xl.png`·`v75_home_1280_light.png`·`v75_home_390_light.png`·`v75_home_390_dark.png`·`1280_dark_book4.png`·`320_light_book4.png`·`320_light_home.png`·`1280_light_teachers.png`·`320_dark_book3_pick.png` |
