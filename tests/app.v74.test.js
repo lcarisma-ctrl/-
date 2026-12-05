@@ -129,9 +129,9 @@ async function run() {
   /* ── 5) 선생님 카드 — 320·큰 글씨 평점 상자·꼬리 ───────────────────── */
   const ratingNarrow = near(blockOf('body .teacher .rating{background:none', 200));
   ok('E1 320px에서 평점 회색 상자를 벗는다',
-    /body\.teacher\.rating\{background:none;border:0;padding:0;border-radius:0;text-align:right\}/.test(ratingNarrow), ratingNarrow.slice(0, 160));
+    /body\.teacher\.rating\{background:none;border:0;padding:7px9px;border-radius:0;text-align:right\}/.test(ratingNarrow), ratingNarrow.slice(0, 160));
   ok('E2 큰 글씨(1099px 이하)에도 같은 규칙',
-    /html\[data-textsize\]body\.teacher\.rating\{background:none/.test(near(CSS)));
+    /html\[data-textsize\]body\.teacher\.rating\{background:none;border:0;padding:7px9px/.test(near(CSS)));
   ok('E3 평점이 다음 줄로 가는 조건은 v41 그대로', /@media\s*\(max-width:374px\)\{[\s\S]{0,260}\.teacher \.t-top\{flex-wrap:wrap\}/.test(CSS));
   ok('E4 카드 꼬리는 줄을 바꾼다', /\.teacher\.t-foot\{flex-wrap:wrap;row-gap:2px\}/.test(near(CSS)) &&
     /\.teacher\.t-foot\.t-more\{white-space:nowrap\}/.test(near(CSS)));
