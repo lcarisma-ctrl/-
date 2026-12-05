@@ -68,7 +68,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v74', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
@@ -96,9 +96,10 @@ async function run() {
   ok('B7 가로 화면은 여백을 줄여 주 버튼이 화면 안에(46px 리듬)',
     /@media\(orientation:landscape\) and \(max-height:520px\)\{[\s\S]{0,2400}#gateSheet\.auth64 \.su-cta,#gateSheet\.auth64 \.su-consent-head\{min-height:46px\}/.test(STYLE) &&
     /#gateSheet\.auth64 \.su-cta\{margin-top:10px\}/.test(STYLE));
-  ok('B8 글자 아주 크게: 첫 화면 사진 높이를 줄인다',
-    /html\[data-textsize="xl"\] \.hero64\{height:calc\(clamp\(178px,31vh,330px\) \* \.78\)\}/.test(STYLE) &&
-    /@media\(max-height:620px\)\{[\s\S]{0,200}html\[data-textsize="xl"\] \.hero64\{height:calc\(clamp\(120px,24vh,210px\) \* \.78\)\}/.test(STYLE));
+  /* v75: v68 개편으로 사진 히어로(.hero64)가 사라져 이 규칙은 화면에 닿지 않았다(querySelectorAll 0).
+     v75가 죽은 규칙을 지웠으므로 계약을 '다시 들어오지 않는다'로. */
+  ok('B8 사진 히어로(.hero64) 높이 규칙은 v68 개편 뒤 죽은 규칙이라 지웠다',
+    !/html\[data-textsize="xl"\] \.hero64\{height:calc\(clamp\(178px/.test(STYLE));
   ok('B9 560~719px 로그인 본문은 460px', /@media\(min-width:560px\) and \(max-width:719px\)\{[\s\S]{0,160}max-width:460px/.test(STYLE));
   ok('B10 320 + 아주 크게: 위치 안내가 카드 폭을 쓰고 버튼은 아래 줄',
     /html\[data-textsize="xl"\] \.gps-bar\{flex-wrap:wrap/.test(STYLE) &&

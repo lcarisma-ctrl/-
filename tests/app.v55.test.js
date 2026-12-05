@@ -69,7 +69,7 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v74', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
   /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
@@ -80,7 +80,9 @@ async function run() {
   ok('A7 시트 제목은 닫기 버튼 자리를 비운다', /\.sheet-scroll > \.sheet-title\{padding-right:44px\}/.test(flat));
   ok('A8 안전 연락 행 밑줄 없음', /\.list-item\{[^}]*text-decoration:none\}/.test(STYLE.replace(/\s+/g, ' ')));
   ok('A9 안전 연락 행의 .nw는 인라인', /\.li-main b \.nw\{display:inline;white-space:nowrap\}/.test(STYLE.replace(/\s+/g, ' ')));
-  ok('A10 게이트 말풍선은 단어 단위로 접힌다', /\.gate-tip\{[^}]*word-break:keep-all/.test(STYLE.replace(/\s+/g, ' ')));
+  /* v75: 게이트가 v68에서 다시 그려져 .gate-tip 말풍선은 화면에 없다(전 상태·8조합 querySelectorAll 0).
+     v75가 죽은 규칙을 CSS에서 지웠으므로, 계약을 '그 규칙이 다시 들어오지 않는다'로 바꾼다. */
+  ok('A10 게이트 말풍선(.gate-tip) 죽은 규칙도 지웠다', !/\.gate-tip\{[^}]*word-break:keep-all/.test(STYLE.replace(/\s+/g, ' ')));
   ok('A11 방문 카드는 날짜 칩과 상태를 줄바꿈으로 나눈다', /\.schedule-top\{[^}]*flex-wrap:wrap\}/.test(STYLE.replace(/\s+/g, ' ')));
   ok('A12 날짜 칩은 한 줄', /\.daychip\{[^}]*white-space:nowrap\}/.test(STYLE.replace(/\s+/g, ' ')));
   ok('A13 가운뎃점 규칙은 v47 기준(뒤 어절)이 아니라 앞 어절', /\\u00A0\\u00B7 /.test(fs.readFileSync(path.join(__dirname, '..', 'src', 'app.template.html'), 'utf8')));

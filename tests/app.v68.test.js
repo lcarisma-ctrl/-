@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v74', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */

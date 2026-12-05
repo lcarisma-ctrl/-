@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v74', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
@@ -77,9 +77,11 @@ async function run() {
 
   /* ── 2) 첫인상: 시작 화면 ───────────────────────────────────── */
   ok('B1 시작 화면 브랜드 앵커(방사형 tint)', /\.gate\{background:radial-gradient\([^)]*var\(--tint-blue\)/.test(flat));
-  ok('B2 기능 카드는 낮은 면(그림자 없음)', /\.gate-point\{background:var\(--surface-2\);border:1px solid var\(--line-2\);box-shadow:none\}/.test(flat));
+  /* v75: v68 개편으로 .gate-point 카드는 화면에서 사라졌고(전 상태 querySelectorAll 0),
+     v75가 맨 바깥의 죽은 규칙을 지웠다. 남은 것은 미디어 블록 안의 옛 규칙뿐이라 계약을 바꾼다. */
+  ok('B2 기능 카드(.gate-point) 맨 바깥 규칙은 지웠다', !/\.gate-point\{background:var\(--surface-2\)/.test(flat));
   ok('B3 주 버튼 하나만 그라디언트', /\.gate-cta\{background:var\(--grad-brand\)/.test(flat));
-  ok('B4 기능 아이콘 21px로 통일', /\.gate-point-ico \.ic\{width:21px;height:21px/.test(flat));
+  ok('B4 기능 아이콘(.gate-point-ico) 죽은 규칙도 지웠다', !/\.gate-point-ico \.ic\{width:21px;height:21px/.test(flat));
 
   /* ── 3) 로그인 시트 호흡 ────────────────────────────────────── */
   ok('C1 휴대폰 묶음 여백 16px', /\.gate-phone\{margin-top:20px;padding:16px 16px 14px;border-radius:18px\}/.test(flat));
