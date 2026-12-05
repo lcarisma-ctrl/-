@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v72',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v73',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
@@ -119,7 +119,7 @@ async function run() {
   ok('D8 정산 = 요약 352px + 내역', /#screen-tp-settle \.tt46-cols\{grid-template-columns:352px/.test(M1024));
   ok('D9 일지 = 2단 grid', /#screen-journal \.journal\{display:grid/.test(M1024));
   ok('D10 내 정보·선생님 홈도 2단', /#screen-mypage \.tt46-cols\{/.test(M1024) && /#screen-tp-home \.tt46-cols\{/.test(M1024));
-  ok('D11 예약 마법사는 760px로 읽기 폭 제한', /#bookingWizard\{max-width:760px\}/.test(M1024));
+  ok('D11 예약 마법사는 760px로 읽기 폭 제한', /#bookingWizard\{max-width:760px[;}]/.test(M1024));
   ok('D12 레일은 스크롤해도 따라온다', /\.tt46-col\.is-sticky\{position:sticky/.test(M1024));
   ok('D13 1280px 이상은 선생님 상세 열을 둔 3칸', /#screen-teachers \.tt46-cols\{grid-template-columns:288px/.test(M1280) &&
     /#teacherMainCol\{display:grid/.test(M1280) && /#teacherPane\{display:block/.test(M1280));

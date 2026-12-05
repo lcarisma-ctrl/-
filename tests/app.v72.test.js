@@ -80,9 +80,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v72',
+  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v73',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v72">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v73">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 머리 — 이름 줄과 별점 줄이 격자로 나뉜다 ────── */
@@ -93,7 +93,7 @@ async function run() {
     /grid-template-columns:64pxminmax\(0,1fr\)auto/.test(headRule), headRule.slice(0, 90));
   const rateRule = near(ruleBody('.sheet-head.has-rate .sheet-rating'));
   ok('B2 별점 줄은 이름 열 아래(2열)', /grid-column:2\/4/.test(rateRule) || /grid-column:2\/4/.test(near(allBodies('.sheet-head.has-rate .sheet-rating'))), rateRule);
-  ok('B3 별점 줄은 줄바꿈 허용 + 조각은 줄이지 않음', /flex-wrap:wrap/.test(rateRule) &&
+  ok('B3 별점 줄은 줄바꿈 허용 + 조각은 줄이지 않음', /flex-wrap:wrap/.test(near(allBodies('.sheet-head.has-rate .sheet-rating'))) &&
     /white-space:nowrap/.test(near(ruleBody('.sheet-head.has-rate .sheet-rating > *'))), rateRule);
   const narrow = near(CSS.slice(CSS.indexOf('@media(max-width:359px)'), CSS.indexOf('@media(max-width:359px)') + 400));
   ok('B4 320px에서는 별점 줄이 머리 전체 폭', /\.sheet-head\.has-rate\.sheet-rating\{grid-column:1\/-1\}/.test(narrow) ||
@@ -124,9 +124,10 @@ async function run() {
 
   /* ── 3) 예약 3단계 — 합계 바가 고른 회차권을 덮지 않는다 ────────── */
   ok('C1 스크롤 조상 찾기 함수', /function scrollHostOf\(/.test(HTML) && /scrollHeight > p\.clientHeight \+ 2/.test(HTML));
-  ok('C2 고른 카드 보정이 실제 스크롤 조상을 쓴다', /var host = scrollHostOf\(on\)/.test(HTML) &&
+  /* v73: 기준이 '고른 카드'에서 '목록의 마지막 카드'로 넓어졌다 — 스크롤 대상은 그대로 실제 조상 */
+  ok('C2 고른 카드 보정이 실제 스크롤 조상을 쓴다', /var host = scrollHostOf\(last\)/.test(HTML) &&
     /if \(host\) scrollDownSmooth\(host, dy\)/.test(HTML) && /else scrollDownSmooth\(window, dy\)/.test(HTML));
-  ok('C3 보정 기록에 스크롤 대상이 남는다', /__ttokttokPassNudge = \{ dy: Math\.round\(dy\), at: Date\.now\(\), host:/.test(HTML));
+  ok('C3 보정 기록에 스크롤 대상이 남는다', /__ttokttokPassNudge = \{ dy: Math\.round\(dy\), need: Math\.round\(need\), at: Date\.now\(\),\s*host:/.test(HTML));
   ok('C4 3단계 아래 여백이 합계 바보다 크다', Math.max.apply(null, (CSS.match(/#wstep-3\{padding-bottom:(\d+)px\}/g) || ['0']).map((s) => parseInt(s.replace(/\D/g, ''), 10)) || [0]) >= 84);
   ok('C5 합계 바가 떠 있을 때 화면 아래 214px 확보', /#screen-booking\.has-total\{padding-bottom:214px\}/.test(CSS));
   ok('C6 합계 바는 3단계에서만', /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML));

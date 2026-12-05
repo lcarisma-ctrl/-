@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v72">
+<meta name="app-version" content="v73">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -895,7 +895,8 @@ label.consent{min-height:44px;padding:4px 0}
 /* my page */
 .profile{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,var(--navy-600) 0%,var(--navy-800) 68%,var(--navy-900) 100%);color:var(--on-dark);border-radius:var(--r-xl);padding:18px;box-shadow:0 20px 36px -24px var(--shade-navy-4);position:relative;overflow:hidden}
 .profile::after{content:"";position:absolute;right:-30px;top:-40px;width:120px;height:120px;border:1px solid var(--line-white);border-radius:50%}
-.profile .avatar{background:var(--veil-3);border:1px solid var(--line-white-2);box-shadow:inset 0 1px 0 var(--shade-white-1);border-radius:16px;width:50px;height:50px;flex:0 0 50px;font-size:var(--fs-20)}
+.profile .avatar{background:var(--veil-3);border:1px solid var(--line-white-2);box-shadow:inset 0 1px 0 var(--shade-white-1);border-radius:16px;width:50px;height:50px;flex:0 0 50px;font-size:var(--fs-20);
+  display:flex;align-items:center;justify-content:center;line-height:1;text-align:center}
 .profile .pf-name{font-size:var(--fs-18);font-weight:800;letter-spacing:-.03em}
 .profile .pf-phone{font-size:var(--fs-13);color:var(--on-dark-3);margin-top:3px}
 .mem{margin-left:auto;font-size:var(--fs-12);font-weight:700;background:var(--veil-3);padding:5px 9px;border-radius:8px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:1}
@@ -3215,8 +3216,10 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   .sheet-handle{display:none}
   .toast{left:50%;max-width:520px;bottom:104px}
   .book-total{max-width:760px;bottom:100px}
-  #screen-booking > .page-head,#screen-booking > .notice{max-width:760px}
-  #bookingWizard{max-width:760px}
+  /* v73 · 예약 마법사는 760px 칸인데 왼쪽에 붙어 있어 오른쪽 380px가 비어 있었고,
+     하단 합계 바(760px·가운데)와도 어긋났다. 좁은 칸을 가운데로 모아 바와 축을 맞춘다. */
+  #screen-booking > .page-head,#screen-booking > .notice{max-width:760px;margin-left:auto;margin-right:auto}
+  #bookingWizard{max-width:760px;margin:0 auto}
   /* 2단 골격: 왼쪽/오른쪽 묶음이 각자 위에서 아래로 쌓인다 */
   .tt46-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
   .tt46-col{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -5585,6 +5588,42 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
     letter-spacing:.005em;line-height:1.4}
   /* 기본 규칙의 '#teacherFilters{margin-top:14px!important}'가 레일에서만 남지 않게 한다 */
   #teacherSideCol #teacherFilters{margin-top:0!important}
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   39. v73 · 선생님 시트 머리의 부제·별점 줄 정렬 · 선생님 내 정보 카드
+   39-1. 선생님 시트 머리 — 부제가 이름 칸(106px)에서 세 줄('물리치료사 ·' /
+         '경력 18년 ·' / '서울 강남 · 서초')로 늘어나 목록처럼 보였고, 그때 별점 줄만
+         아바타 왼쪽 끝(20px)에서 시작해 부제(97px)와 어긋났다. 부제를
+         '면허 · 경력 N년'과 '지역' 두 덩어리로 묶고, 폭이 모자라는 조건(320px·큰 글씨)에서는
+         머리 안의 글자를 contents로 펼쳐 부제와 별점 줄을 같은 전폭 줄(x=20)에 앉힌다.
+         넓은 화면(부제가 이름 칸에 앉는 조건)에서는 예전 자리(x=97) 그대로다. */
+.sheet-head.has-rate .sheet-sub .nw{white-space:nowrap}
+@media(max-width:359px){
+  .sheet-head.has-rate .sheet-head-main{display:contents}
+  .sheet-head.has-rate .sheet-name{grid-column:2;grid-row:1}
+  .sheet-head.has-rate .sheet-sub{grid-column:1/-1;grid-row:2}
+  .sheet-head.has-rate .sheet-rating{grid-row:3}
+}
+html[data-textsize] .sheet-head.has-rate .sheet-head-main{display:contents}
+html[data-textsize] .sheet-head.has-rate .sheet-name{grid-column:2;grid-row:1}
+html[data-textsize] .sheet-head.has-rate .sheet-sub{grid-column:1/-1;grid-row:2}
+html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
+
+/* 39-2. 선생님 내 정보 카드 — 좁은 화면에서 이름이 '박서준' / '선생님'으로 갈라지고
+         부제도 '물리치료사 ·' / '18년 · 서울'로 끊겼다(320·아주 크게). 상태 배지
+         ('활동중')를 다음 줄로 내려 이름·부제가 한 줄에 앉을 폭을 만든다.
+         320px는 배지가 있어도 부제가 두 줄로 끊기므로 글자 크기와 상관없이 내리고,
+         360~374px는 글자를 키웠을 때만 내린다. */
+@media(max-width:359px){
+  .profile{flex-wrap:wrap}
+  .profile > div:not(.mem){flex:1 1 auto;min-width:0}
+  .profile .mem{order:3;margin-left:auto;flex:0 0 auto}
+}
+@media(min-width:360px) and (max-width:374px){
+  html[data-textsize] .profile{flex-wrap:wrap}
+  html[data-textsize] .profile > div:not(.mem){flex:1 1 auto;min-width:0}
+  html[data-textsize] .profile .mem{order:3;margin-left:auto;flex:0 0 auto}
 }
 
 </style>
@@ -15953,6 +15992,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0\u00B7 ');
   }
 
+  /* v73 · 회차권 설명의 가운뎃점 — '6주 집중 · 보행·관절 목표 설정'이 320px에서
+     '6주 집중 · 보행' / '·관절 목표 설정'으로 끊겨 점이 줄을 열었다(크로미움은 한글과
+     '·' 사이에서도 끊는다). 붙여 쓴 덩어리('보행·관절')는 .nw로 묶고, 띄어 쓴 점은
+     앞 어절에 붙여(nbsp) 점이 줄을 열지 않게 한다. */
+  function passSubHtml(v) {
+    return esc(String(v == null ? '' : v))
+      .replace(/([^\s\u00B7]+(?:\u00B7[^\s\u00B7]+)+)/g, '<span class="nw">$1</span>')
+      .replace(/ \u00B7/g, '\u00A0\u00B7');
+  }
+
   /* v71 · 가운뎃점 규칙(v47·v55)을 메타 문구 전반으로 넓힌다.
      실측(320)에서 시트 부제 '· 서초', 일지 환자 메타 '· 담당 박서준 선생님',
      선생님 홈 목록 '· 3회차', 선생님 내 정보 '· 서울' 처럼 점이 줄을 열어
@@ -16377,7 +16426,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
         '<div class="sheet-head-main">' +
           '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + '</p>' +
-          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' ·</span> <span class="nw">경력 ' + t.years + '년 ·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
+          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' · 경력 ' + t.years + '년 ·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
         '</div>' +
         heartHtml(t.id, 'sheet-fav') +
         '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
@@ -17243,7 +17292,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<span class="pass-radio" aria-hidden="true"></span>' +
         '<span class="pass-main">' +
           '<span class="pass-name">' + p.name + (p.tag ? '<span class="pass-tag">' + p.tag + '</span>' : '') + '</span>' +
-          '<span class="pass-sub">' + p.sub + '</span>' +
+          '<span class="pass-sub">' + passSubHtml(p.sub) + '</span>' +
         '</span>' +
         '<span class="pass-price">' + priceHtml + (p.sessions > 1 ? '<em class="pass-per">' + p.per + '</em>' : '') + '</span>' +
       '</button>';
@@ -17264,7 +17313,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* v43 · 합계 바가 방금 고른 회차권 카드를 덮지 않게, 가려지는 만큼만 부드럽게 올린다.
      v72 · 넓은 화면에서 스크롤하는 것은 창이 아니라 #appRoot(.app)다. 창만 올리던 때는
      데스크톱에서 아무것도 움직이지 않아 합계 바가 12회권 카드의 금액(840,000원)을 계속 덮었다.
-     실제 스크롤 조상을 찾아 그쪽을 올린다. */
+     실제 스크롤 조상을 찾아 그쪽을 올린다.
+     v73 · 고른 카드만 보고 멈추면 그 아래 카드(8회권을 고르면 12회권)가 바 뒤에 남아
+     보이지도 눌리지도 않는다. 목록의 마지막 카드가 바 위(10px 여유)까지 올라오게 올리고,
+     방금 고른 카드는 화면 위쪽에 남긴다(그 카드가 화면 밖으로 밀려나지 않게). */
   function scrollHostOf(el) {
     var p = el && el.parentElement;
     while (p && p !== document.body && p !== document.documentElement) {
@@ -17274,24 +17326,44 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     return null;
   }
+  function scrollRoomOf(host) {
+    if (!host) {
+      var de = document.documentElement;
+      return Math.max(0, de.scrollHeight - window.innerHeight - (window.pageYOffset || 0));
+    }
+    return Math.max(0, host.scrollHeight - host.clientHeight - host.scrollTop);
+  }
   function scrollDownSmooth(host, dy) {
     if (!dy) return;
     try { host.scrollBy({ top: dy, behavior: 'smooth' }); return; } catch (e) {}
     try { host.scrollBy(0, dy); } catch (e2) {}
   }
   function keepSelectedPassVisible() {
-    var on = document.querySelector('#passList .pass.is-on');
-    if (!on) return false;
     var bar = $('#bookTotalBar');
-    var bottomLimit = (bar && !bar.hidden) ? bar.getBoundingClientRect().top - 10 : window.innerHeight - 16;
-    var r = on.getBoundingClientRect();
-    if (r.bottom <= bottomLimit) return false;
-    var dy = Math.min(r.bottom - bottomLimit, Math.max(0, r.top - 12));
+    if (!bar || bar.hidden) return false;
+    var cards = document.querySelectorAll('#passList .pass');
+    if (!cards.length) return false;
+    var on = document.querySelector('#passList .pass.is-on');
+    var last = cards[cards.length - 1];
+    var limit = bar.getBoundingClientRect().top - 10;
+    var need = Math.ceil(last.getBoundingClientRect().bottom - limit);
+    if (need <= 1) return false;
+    /* 방금 고른 카드가 화면 위로 밀려나지 않는 선에서만 올린다 */
+    if (on) {
+      var keep = Math.floor(on.getBoundingClientRect().top - 8);
+      if (keep < need) need = Math.max(0, keep);
+    }
+    if (need <= 0) return false;
+    var host = scrollHostOf(last);
+    var dy = Math.min(need, scrollRoomOf(host));
     if (dy <= 0) return false;
-    var host = scrollHostOf(on);
     if (host) scrollDownSmooth(host, dy);
     else scrollDownSmooth(window, dy);
-    try { window.__ttokttokPassNudge = { dy: Math.round(dy), at: Date.now(), host: host ? (host.id || host.className) : 'window' }; } catch (e) {}
+    try {
+      window.__ttokttokPassNudge = { dy: Math.round(dy), need: Math.round(need), at: Date.now(),
+        host: host ? (host.id || host.className) : 'window',
+        last: last.getAttribute('data-pass'), sel: on ? on.getAttribute('data-pass') : null };
+    } catch (e) {}
     return true;
   }
 

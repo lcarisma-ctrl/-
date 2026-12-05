@@ -87,9 +87,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v71', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v72',
+  ok('A1 meta v71', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v73',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v72">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v73">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 날짜 칩 — 날짜가 한 줄 ───────────────────────────────── */
@@ -157,7 +157,9 @@ async function run() {
   const sub = T.doc.querySelector('#teacherSheetBody .sheet-sub');
   const subText = sub ? sub.textContent : '';
   ok('D4 선생님 시트 부제 — 점이 줄을 열지 않게 점 앞을 붙인다', subText.indexOf('\u00A0·') > 0 && !/ · /.test(subText), subText);
-  ok('D5 부제는 시·도와 지역을 한 덩어리로 묶는다(좁은 화면에서 "· 서초"만 남지 않게)', (sub ? sub.querySelectorAll('.nw').length : 0) >= 3,
+  /* v73: 면허와 경력을 한 덩어리로 합쳐 덩어리 수는 2 — 지역이 한 덩어리인 것은 그대로다 */
+  ok('D5 부제는 시·도와 지역을 한 덩어리로 묶는다(좁은 화면에서 "· 서초"만 남지 않게)', (sub ? sub.querySelectorAll('.nw').length : 0) >= 2 &&
+    Array.from(sub ? sub.querySelectorAll('.nw') : []).some((e) => /서울.*서초/.test(e.textContent)),
     sub ? sub.innerHTML.slice(0, 160) : '');
   const note = T.doc.querySelector('#teacherSheetBody .sheet-note');
   ok('D6 복사·검색을 해치지 않는다(보이지 않는 조판 문자를 넣지 않는다)', !!note && !/\u2060/.test(note.textContent) && !/\u2060/.test(HTML),
