@@ -69,7 +69,7 @@
 | 단계 | 결과 |
 |---|---|
 | build | app-version v73 · index.html **1,903,700 bytes** · md5 `a9892e28efbad2538ae9a7b156b1def7` |
-| jsdom | v32~v73 스위트 37개 **exit 0**(v73 신규 **45**). app.test.js(부품 1·2)는 이 작업 환경의 프로세스 메모리 상한(≈1.4GB)에서 OOM으로 죽어 **GitHub Actions**(7GB)에서 돌린다 — 로컬에서 돌린 적 없음(정직하게 기록) |
+| jsdom | v32~v73 스위트 37개 **exit 0**(v73 신규 **45**). app.test.js(부품 1·2)는 이 작업 환경의 프로세스 메모리 상한(≈1.4GB)에서 OOM(SIGKILL)이라 로컬에서 못 돌렸고, **GitHub Actions에서 931 · 252 / 0 failed**로 확인했다 |
 | e2e (Chromium) | base·v17~v69 + v72·**v73** **4,177**(v73 276) |
 | 전수 QA(qa_v24) | 8파트 **1,027** |
 | 대비(WCAG AA) | 라이트·다크 × 375·768·1024·1280 **위반 0** |
@@ -91,11 +91,11 @@
 
 | 항목 | 값 |
 |---|---|
-| main | (커밋 후 기입) |
-| gh-pages | (커밋 후 기입) |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=73` HTTP 200 · **1,903,700 bytes** · md5 `a9892e28efbad2538ae9a7b156b1def7` |
-| live_check_v73 (라이브) | (배포 후 기입) |
-| GitHub Actions QA | (배포 후 기입) |
+| main | `3ec212a` |
+| gh-pages | `cd25061` · Pages 배포 run `47459252226` success |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=73` HTTP 200 · **1,903,700 bytes** · md5 `a9892e28efbad2538ae9a7b156b1def7` (저장소 `index.html`과 일치) · `app-version v73` |
+| live_check_v73 (라이브) | **124 통과 / 0 실패** |
+| GitHub Actions QA | **`47459218057` success** (build · jsdom · 대비) — `3ec212a`. jsdom app.test.js **931 · 252**, v32~v73 스위트 전부 exit 0(v73 45) |
 
 ## 8. 다음 패스 후보 (이번에 고치지 않은 것)
 
