@@ -84,9 +84,9 @@
 
 | 항목 | 값 |
 |---|---|
-| main | (커밋 후 기록) |
-| gh-pages | (커밋 후 기록) · Pages 배포 run |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=76` HTTP 200 · bytes · md5 |
-| live_check_v76 | (실행 후 기록) |
-| GitHub Actions QA | (run id) |
+| main | `424882a`(v76 본체) |
+| gh-pages | `f04ff36`(index.html 단일 파일) |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=76` **HTTP 200 · 1,888,866 bytes · md5 `35490024b5513085727cd18df72916c8`**(저장소 `index.html`과 일치) · `app-version v76` |
+| live_check_v76 (라이브) | **33 통과 / 0 실패** |
+| GitHub Actions QA | **`47652596758` success**(16m36s) — build(app-version v76·1,888,866 bytes) · jsdom(app.test.js 1~4 + v32~v76 40스위트) · 대비 0건 |
 | 대표 스크린샷 | `/workspace/downloads/ttokttok-v76/` |
