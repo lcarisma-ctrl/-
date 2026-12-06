@@ -69,7 +69,7 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v76', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
   /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
@@ -93,9 +93,10 @@ async function run() {
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(320);
   const listHtml = $('#teacherList').innerHTML;
-  ok('B1 메타의 점은 앞 어절과 붙는다(NBSP + ·)', /(&nbsp;|\u00A0)· /.test(listHtml), $('#teacherList .t-meta') && $('#teacherList .t-meta').innerHTML.slice(0, 60));
+  /* v76: 점을 span.dt로 감싼다(줄 끝 점은 감춤). 앞 어절 nbsp 규칙은 그대로. */
+  ok('B1 메타의 점은 앞 어절과 붙는다(NBSP + span.dt)', /(&nbsp;|\u00A0)(<span class="dt">)?·/.test(listHtml), $('#teacherList .t-meta') && $('#teacherList .t-meta').innerHTML.slice(0, 60));
   ok('B2 점이 줄을 여는 형태(· + NBSP)는 없다', !/·\u00A0/.test(listHtml));
-  ok('B3 지역 줄도 같은 규칙', /(&nbsp;|\u00A0)· /.test($('#teacherList .t-region').innerHTML), $('#teacherList .t-region').innerHTML.slice(0, 60));
+  ok('B3 지역 줄도 같은 규칙', /(&nbsp;|\u00A0)(<span class="dt">)?·/.test($('#teacherList .t-region').innerHTML), $('#teacherList .t-region').innerHTML.slice(0, 60));
   ok('B4 카드 텍스트는 그대로(박서준·방문)', /박서준/.test($('#teacherList').textContent) && /방문/.test($('#teacherList').textContent));
 
   /* ── 3) 안전 연락 시트 — 제목 점·밑줄·전화번호 ───────────────── */

@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v75',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v76',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
@@ -251,7 +251,10 @@ async function run() {
   ok('M9 넓은 화면 동작에서도 오류 0', !W.errors.length, W.errors.slice(0, 2));
 
   /* ── 9) 320×568 시작 화면 — 한 화면 수납 ───────────────────── */
-  ok('I1 낮은 화면 장점 카드 여백 축소', /\.gate-point\{padding:8px 12px/.test(M600));
+  /* v76: .gate-point 카드는 v68 개편으로 화면에서 사라졌고(querySelectorAll 0),
+     @media(max-height:600px) 안쪽에 남아 있던 이 규칙도 v76에서 지웠다. */
+  ok('I1 낮은 화면 장점 카드(.gate-point) 죽은 규칙은 @media 안쪽에서도 지웠다',
+    !/\.gate-point\{padding:8px 12px/.test(M600));
   ok('I2 낮은 화면 고지 글자 11px 유지', /\.gate-legal\{font-size:11px/.test(M600));
   ok('I3 낮은 화면 시작 화면 바깥 여백 축소', /#entryGate\{padding-top:10px;padding-bottom:8px\}/.test(STYLE));
   ok('I4 44px 버튼 기준 유지(시작 CTA)', /\.gate-cta\{[^}]*min-height:44px/.test(STYLE) || /min-height:44px/.test(STYLE));

@@ -83,13 +83,13 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v75',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v76',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v75">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v76">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
-  ok('B1 CSS 370,033자(정리 뒤 — v74 391,986)', STYLE.length === 370033, STYLE.length);
+  ok('B1 CSS 370,033자(v75 정리 뒤 · v76이 @media 안쪽까지 더 정리 → app.v76 B1이 현재 값)', STYLE.length <= 370033, STYLE.length);
   ok('B2 예산 여유 21,900자 이상', 392000 - STYLE.length >= 21900, 392000 - STYLE.length);
   /* 공용 터치 규칙(`.btn,.chip,…,이름,…`)처럼 다른 클래스와 함께 살아 있는 것은 지울 수 없다 —
      '그 이름만 가진 규칙'이 사라졌는지만 본다. */

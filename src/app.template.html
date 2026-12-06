@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v75">
+<meta name="app-version" content="v76">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -512,7 +512,7 @@ a{color:inherit}
 .query-bar .q-chip button{display:inline-flex;color:var(--ink-blue-6)}
 
 /* ---------- icons in tinted tiles ---------- */
-.li-ico,.n-ico,.sym-ico,.quick-ico,.role-ico{
+.li-ico,.n-ico,.role-ico{
   display:flex;align-items:center;justify-content:center;flex:0 0 auto;
   background:var(--blue-50);color:var(--ink-blue-2);border-radius:12px;
 }
@@ -641,8 +641,8 @@ a{color:inherit}
 .rating span{display:block;font-size:var(--fs-12);color:var(--text-caption);margin-top:1px}
 .t-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .tag{font-size:var(--fs-12h);font-weight:600;background:var(--surface-3);color:var(--ink-navy-2);border-radius:7px;padding:3.5px 8px}
-.t-region,.region-line{display:flex;align-items:center;gap:4px;font-size:var(--fs-13);color:var(--text-muted);flex-wrap:wrap}
-.t-region .ic,.region-line .ic{width:12px;height:12px;color:var(--text-caption)}
+.t-region{display:flex;align-items:center;gap:4px;font-size:var(--fs-13);color:var(--text-muted);flex-wrap:wrap}
+.t-region .ic{width:12px;height:12px;color:var(--text-caption)}
 .t-foot{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-tint)}
 .t-more{display:inline-flex;align-items:center;gap:2px;font-size:var(--fs-13);font-weight:700;color:var(--ink-link)}
 .t-more .ic{width:13px;height:13px}
@@ -1032,26 +1032,10 @@ input[type="range"]{width:100%;margin:10px 0 2px;accent-color:var(--teal-ink);he
 
 @media(max-height:740px){
   .gate{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
-  .gate-brand{padding-top:0;gap:8px}
-  .gate-brand-row{gap:8px}
-  .gate-logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
-  .gate-brand h1{font-size:var(--fs-24)}
-  .gate-region{padding:5px 10px 5px 8px;font-size:var(--fs-13)}
-  .gate-points{margin-top:16px;gap:8px}
-  .gate-point{padding:11px 13px;border-radius:16px;gap:12px}
-  .gate-point-ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px}
-  .gate-point-ico .ic{width:20px;height:20px}
-  .gate-point b{font-size:var(--fs-15h)}
-  .gate-point p{font-size:var(--fs-13);margin-top:2px}
   .gate-bottom{padding-top:14px}
-  .gate-tip{font-size:var(--fs-13);padding:8px 13px;margin-bottom:10px}
   .gate-cta{min-height:52px;font-size:var(--fs-16h);border-radius:14px}
   .gate-links{margin-top:5px}
   .gate-legal{margin-top:7px;font-size:var(--fs-11h)}
-}
-@media(max-height:600px){
-  .gate-points .gate-point p{display:none}
-  .gate-region{display:none}
 }
 
 /* 시작 화면 위에 올라오는 시트 (게이트 z-index 300보다 위) */
@@ -1512,7 +1496,7 @@ body.sheet-open .toast.is-on{transform:translate(-50%,0)}
 .quick button{padding:16px 8px 15px;border-radius:19px}
 .price-row{padding:15px 16px;border-radius:18px}
 .sym{padding:16px 15px;border-radius:19px}
-.stat,.step-item,.side-card{border-radius:17px}
+.stat,.step-item{border-radius:17px}
 .empty{border-radius:20px}
 .fine{margin-top:12px}
 
@@ -1838,10 +1822,10 @@ body.on-home .ah-home{display:flex}
    · 여백·미니멀 톤 유지: 점·선·얇은 라인만 쓴다 (배지·가격표 없음)
    ===================================================================== */
 /* 터치 손맛: 주요 카드·버튼에 동일한 눌림 커브 */
-.btn,.t-card,.h-mini-card,.m-row,.teacher,.home-program-card,.mp-row,.list-item,.report-cta{
+.btn,.h-mini-card,.m-row,.teacher,.home-program-card,.mp-row,.list-item,.report-cta{
   transition:transform .15s cubic-bezier(.22,1,.36,1),box-shadow .22s var(--ease),background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),opacity .2s;
 }
-.btn:active,.t-card:active,.h-mini-card:active,.m-row:active,.teacher:active,.home-program-card:active,.mp-row:active,.list-item:active,.report-cta:active{transform:scale(.98)}
+.btn:active,.h-mini-card:active,.m-row:active,.teacher:active,.home-program-card:active,.mp-row:active,.list-item:active,.report-cta:active{transform:scale(.98)}
 /* 탭 전환: 부드러운 페이드인 180ms */
 @keyframes tabFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 .screen.is-active{animation:tabFade .18s cubic-bezier(.22,1,.36,1)}
@@ -1957,15 +1941,15 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .home-program-card .hpc-name{padding-right:20px}
 
 /* ---------- 멀티레이어 섀도우 · 타이포 정교화 ---------- */
-.home-hero,.home-hero-card,.home-program-card,.teacher,.journal-card,#screen-journal .card{box-shadow:var(--v9-shadow)}
-.home-hero,.home-hero-card{box-shadow:var(--v9-shadow-raise)}
+.home-hero,.home-program-card,.teacher,#screen-journal .card{box-shadow:var(--v9-shadow)}
+.home-hero{box-shadow:var(--v9-shadow-raise)}
 .teacher:hover,.home-program-card:hover{box-shadow:var(--v9-shadow-raise)}
 .teacher.is-fav{box-shadow:var(--v9-shadow)}
 
 .hh-title,.hp-title,.hpc-name,.t-name,.sheet-name,.card-head h2,.done h2,.page-head h1,
-.sum-row b,.sheet-rating b,.t-price b,.price-row b,.wallet-card b,.book-total b,
+.sum-row b,.sheet-rating b,.price-row b,.wallet-card b,.book-total b,
 .mp-eyebrow,.mp-title,.mp-row,.tp-hero h2,.admin-card b{letter-spacing:-.025em}
-.rating b,.t-price b,.sum-row b,.trust-strip b,.sheet-rating b,.wallet-card b,
+.rating b,.sum-row b,.trust-strip b,.sheet-rating b,.wallet-card b,
 .book-total b,.dday-card b,.mtk-label,.tp-settle b{font-variant-numeric:tabular-nums}
 
 /* ---------- 예약 완료: 체크 링 + 캘린더 버튼 ---------- */
@@ -2578,29 +2562,29 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
      겹쳐 '똑똑쌤'의 받침과 다음 글자가 붙는다. 큰 글자는 -2.8%, 본문은 -1.2%를
      넘지 않게 상한을 둔다(40~70대 독자에게 특히 중요).
    ───────────────────────────────────────────────────────────────────── */
-.hh-title,.hero-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,.mp-title,.mp-eyebrow,
-.intro-word,.done h2,.partner-banner h2,.tp-hero h2,.gate-brand h1,.gate-cta,.hh-cta,.intro-word span{
+.hh-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,.mp-title,.mp-eyebrow,
+.intro-word,.done h2,.tp-hero h2,.gate-cta,.hh-cta,.intro-word span{
   letter-spacing:-.028em
 }
-.sheet-copy,.t-quote,.review-card p,.cert-row,.terms-body,.faq-a,.sum-row b,.sum-line b{
+.sheet-copy,.review-card p,.cert-row,.terms-body,.faq-a,.sum-row b,.sum-line b{
   letter-spacing:-.008em
 }
 p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
   word-break:keep-all;overflow-wrap:break-word;
 }
-.num,.t-price b,.price-row .pr-price b,.sum-row b,.total b,.wallet-card b,.book-total b,
-.trust-strip b,.sheet-rating b,.rating b,.dday-card b,.tp-settle b,.stat b,.settle-num{
+.num,.sum-row b,.total b,.wallet-card b,.book-total b,
+.trust-strip b,.sheet-rating b,.rating b,.dday-card b,.tp-settle b,.stat b{
   font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1
 }
 /* 이름·주소처럼 길어질 수 있는 값은 잘리지 않고 줄바꿈된다(말 줄임표 대신) */
-.t-name,.h-name,.sheet-name,.brand-sub,.t-region,.region-line,.mp-name,.account-name,
-.t-meta,.h-meta,.t-quote,.sheet-sub,.sheet-copy{
+.t-name,.h-name,.sheet-name,.brand-sub,.t-region,
+.t-meta,.h-meta,.sheet-sub,.sheet-copy{
   white-space:normal;overflow:visible;text-overflow:clip;
   /* '김수한무거북이와두루미'처럼 띄어쓰기 없는 긴 이름도 카드 밖으로 나가지 않고 줄바꿈된다.
      anywhere는 '들어갈 곳이 없을 때만' 끊으므로 평소 문장은 어절 단위(keep-all) 그대로다. */
   overflow-wrap:anywhere
 }
-.t-name,.h-name,.sheet-name,.mp-name{min-width:0;flex:1 1 auto}
+.t-name,.h-name,.sheet-name{min-width:0;flex:1 1 auto}
 
 /* ─────────────────────────────────────────────────────────────────────
    5. 선생님 목록·상세: 카드 안에서 '얼굴 → 이름 → 근거 → 행동' 순서
@@ -2612,11 +2596,10 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 .lic{font-size:var(--t-micro);padding:3px 7px;border-radius:6px}
 .rating b{font-size:var(--t-meta)}
 .rating span{font-size:var(--t-micro)}
-.t-tags{gap:6px;margin-top:12px}
-.t-tag,.tag{font-size:var(--t-micro)}
+.t-tags{gap:6px;margin-top:12px}.tag{font-size:var(--t-micro)}
 .t-foot{padding-top:14px;margin-top:16px;border-top:1px solid var(--line)}
 .t-more{font-size:var(--t-meta);font-weight:700;gap:3px;min-height:32px}
-.t-avail,.t-price span{font-size:var(--t-micro);color:var(--text-caption)}
+.t-avail{font-size:var(--t-micro);color:var(--text-caption)}
 .sheet-title{font-size:var(--t-h1);font-weight:800;letter-spacing:var(--tr-tight)}
 .sheet-desc{font-size:var(--t-body);color:var(--text-muted);line-height:1.6}
 .sheet-name{font-size:var(--t-hero);font-weight:800;letter-spacing:var(--tr-tight)}
@@ -2632,8 +2615,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 /* v41 · 내 정보 알약: v31이 터치 영역을 위해 inline-flex로 바꾸면서 '예약 내역2건'처럼
    글자와 숫자 사이 공백이 사라졌다. inline-block으로 되돌려 공백을 살리고 높이만 44px로 둔다. */
 .mp-meta button{display:inline-block!important;white-space:normal!important;line-height:44px;
-  min-height:44px;padding:0 13px;vertical-align:middle}
-.mp-row .mp-chev,.list-item .chev{margin-left:auto;color:var(--ink-faint-3)}
+  min-height:44px;padding:0 13px;vertical-align:middle}.list-item .chev{margin-left:auto;color:var(--ink-faint-3)}
 .stat b{font-size:var(--t-hero);letter-spacing:var(--tr-tight);color:var(--ink-title)}
 .stat span{font-size:var(--t-micro);color:var(--text-caption);margin-top:4px}
 .trust-strip b{font-size:var(--t-h2);letter-spacing:var(--tr-tight);color:var(--ink-title);white-space:nowrap}
@@ -2677,9 +2659,8 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* 8-7. 동작 줄이기: 새 모션도 전부 즉시 끝난다(기존 v3 블록과 같은 뜻) */
 @media(prefers-reduced-motion:reduce){
-  .screen.is-enter-fwd,.screen.is-enter-back,.tt-rise,.tt-loaded{animation:none!important}
+  .screen.is-enter-fwd,.screen.is-enter-back,.tt-rise{animation:none!important}
   .tt-reveal{opacity:1!important;transform:none!important}
-  .tt-pulse{animation:none!important}
   .tab-ind{transition:none!important}
 }
 
@@ -2957,29 +2938,19 @@ body.is-scrolled .app-header{box-shadow:0 10px 26px -24px var(--shade-navy-4);bo
    v44 · 글의 숨결 — 한국어 문단은 마지막 줄에 한 단어만 남기지 않는다
    ───────────────────────────────────────────────────────────────────── */
 p,.fine,.sheet-desc,.sheet-copy,.faq-a,.terms-body,.review-card p,.empty p,.admin-meta,
-.hh-title,.wstep-sub,.sec-sub,.mp-fine,.pay-note,.hpc-sub{text-wrap:pretty}
+.hh-title,.wstep-sub,.sec-sub,.mp-fine,.pay-note{text-wrap:pretty}
 h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance}
 /* 숫자·단위가 붙은 값은 자리폭을 고정해 세로로 흔들리지 않게 */
 .sum-row > b,.sum-line > b,.adm-n,.adm-r,.total b,.book-total b,.settle-cell b{font-variant-numeric:tabular-nums}
 
 /* v44 · 시작 화면 장면 — 좁은 화면에서는 높이만 줄이고 그대로 보인다 */
 /* v44 · 시작 화면은 한 화면에 들어와야 한다(스크롤 없음) — 장면은 폭 190px로 절제 */
-@media(max-height:839px){.gate-scene{display:none}}
 
 /* v44 · 아주 낮은 화면(320×568): 시작 화면도 한 화면에 — 장점 설명은 접고 제목만 남긴다 */
 @media(max-height:600px){
-  .gate-brand{padding-top:0;gap:8px}
-  .gate-points{margin-top:10px;gap:5px}
-  .gate-point{padding:8px 12px;gap:10px}
-  .gate-point-ico{width:40px;height:40px;border-radius:12px}
-  .gate-point-ico .ic{width:18px;height:18px}
-  .gate-point-body p{display:none}
-  .gate-scene{display:none}
   /* 지역 선택은 아래 '서비스 지역 확인하기'와 같은 일을 하므로 하나만 남긴다 */
-  .gate-brand .gate-region{display:none}
   .gate-legal{font-size:11px;line-height:1.5}
   .gate-bottom{gap:8px;padding-top:10px}
-  .gate-tip{margin-bottom:8px}
   .gate-links{gap:8px}
 }
 /* v46 · 320×568에서 법적 고지까지 한 화면에 — 남은 몇 px은 바깥 여백에서 덜어 낸다
@@ -3028,7 +2999,6 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   .gate-inner{max-width:680px;background:var(--surface);border-radius:28px;padding:34px 36px 28px;
     box-shadow:0 40px 120px -50px var(--shade-5),0 0 0 1px var(--line);justify-content:center;min-height:0}
   .gate-bottom{margin-top:0;padding-top:24px}
-  .gate-points{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media(max-height:820px){.gate.is-open{place-items:start center}}
 }
 
@@ -3090,7 +3060,6 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   .home-body > .home-programs{flex:1 1 520px}
   .home-programs .hp-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
   /* 시작 화면 */
-  .gate-brand{padding-top:0}
 }
 @media(min-width:1024px) and (max-width:1279px){
   #screen-admin .tt46-cols{grid-template-columns:minmax(0,1fr) 396px}
@@ -3255,7 +3224,7 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   body{padding:0!important;margin:0!important;display:block!important;gap:0!important;background:var(--bg)}
   .app{max-width:none!important;width:100%!important;min-height:100vh!important;height:auto!important;max-height:none!important;
        border-radius:0!important;box-shadow:none!important;padding-bottom:66px!important}
-  .desk-brand,.desk-side{display:none!important}
+  .desk-brand{display:none!important}
   .app-header{min-height:44px;padding:2px 14px!important;width:100%!important;border-radius:0!important}
   .brand-mark{width:28px!important;height:28px!important;border-radius:9px!important}
   .brand-name{font-size:var(--fs-16)!important}
@@ -3275,18 +3244,13 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .page-head p{font-size:var(--fs-13)!important}
   .home-notice{padding:8px 14px!important}
   .teacher{padding:14px 16px!important;margin-top:8px!important}
-  .sheet{max-height:100vh!important;max-width:100%!important;border-radius:16px 16px 0 0!important}
-  .sheet-body,.sheet-scroll{max-height:calc(100vh - 54px)!important}
+  .sheet{max-height:100vh!important;max-width:100%!important;border-radius:16px 16px 0 0!important}.sheet-scroll{max-height:calc(100vh - 54px)!important}
   .toast{bottom:58px!important}
   .book-total{bottom:54px!important}
   /* 시작 화면: 세로가 짧으면 그림·안내 카드가 CTA를 밀어낸다 → 두 칸으로 접고 그림은 숨긴다 */
   .gate{overflow-y:auto!important;align-items:flex-start!important}
   .gate-inner{padding:16px 18px 14px!important;border-radius:0!important;margin:0 auto!important;max-width:620px!important}
-  .gate-logo{width:40px!important;height:40px!important}
   .gate h1{font-size:var(--fs-26)!important}
-  .gate-scene{display:none!important}
-  .gate-points{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;margin-top:10px!important}
-  .gate-point{padding:7px 10px!important}
   .gate-bottom{padding-top:10px!important}
   /* 선생님 찾기: 좁은 세로에서는 제목·검색·통계가 목록을 화면 밖으로 밀어낸다
      → 가로 폭을 써서 왼쪽 레일(검색·필터)과 오른쪽 목록을 나란히 놓는다 */
@@ -3316,9 +3280,9 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .app{max-width:none!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;
        background:var(--paper)!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
   .app-header,.tabbar,.toast,.book-total,#ttAlertHost,.home-notice,.kbd-hint,.teacher-pane-empty,
-  .desk-brand,.desk-side,.gate,.intro,#introScreen,.segmented,.chips,.query-bar,.scroll-top,
+  .desk-brand,.gate,.intro,#introScreen,.segmented,.chips,.query-bar,
   .sheet-handle,.sheet-close,.sheet-backdrop:not(.is-print),.btn,.chip,[data-print-hide],
-  .role-switch,.seg-tabs,.rc-actions,.view-tabs,.filter-bar{display:none!important}
+  .role-switch,.rc-actions{display:none!important}
   .screen{display:none!important}
   body:not(.sheet-open) .screen.is-active{display:block!important}
   .sheet-backdrop{position:static!important;inset:auto!important;background:none!important;visibility:visible!important;
@@ -3327,13 +3291,12 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .sheet-backdrop.is-print .sheet{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;
        max-width:none!important;width:auto!important;max-height:none!important;display:block!important;
        box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
-  .sheet,.sheet *{overflow:visible!important}
-  .sheet-body,.sheet-scroll,.sheet-content{max-height:none!important;overflow:visible!important}
-  .card,.teacher,.pass,.booking-row,.settle-cell,.table-wrap{box-shadow:none!important;break-inside:avoid}
+  .sheet,.sheet *{overflow:visible!important}.sheet-scroll{max-height:none!important;overflow:visible!important}
+  .card,.teacher,.pass,.booking-row,.settle-cell{box-shadow:none!important;break-inside:avoid}
   h1,h2,h3,.card-head,.sheet-title{break-after:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit!important;text-decoration:none!important}
-  .fine,.caption,.sheet-note{color:var(--paper-muted)!important}
+  .fine,.sheet-note{color:var(--paper-muted)!important}
 }
 
 /* ============================================================
@@ -3368,7 +3331,7 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
   .tt46-col > *{margin-top:12px!important}
   /* v49 · 화면 등장 모션(tt-reveal·tt-rise)은 종이에서 끝까지 드러난 상태로 — 스크롤 안 한 아래쪽이 빈 쪽으로 나오지 않게 */
   .tt-reveal{opacity:1!important;transform:none!important}
-  .tt-rise,.tt-loaded,.tt-pulse,.tt-skel::after{animation:none!important}
+  .tt-rise,.tt-skel::after{animation:none!important}
   p,li{orphans:2;widows:2}
   table{break-inside:auto}
   thead{display:table-header-group}
@@ -3542,11 +3505,6 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 .gate{background:radial-gradient(118% 56% at 50% -8%,var(--tint-blue) 0%,transparent 62%),var(--surface)}
 .gate-cta{background:var(--grad-brand);box-shadow:0 16px 28px -16px var(--shade-blue)}
 @media(min-height:700px){
-  .gate-brand{padding-top:8px;gap:12px}
-  .gate-logo{width:44px;height:44px;flex:0 0 44px;border-radius:14px}
-  .gate-brand h1{font-size:var(--fs-30)}
-  .gate-points{margin-top:18px;gap:8px}
-  .gate-point{padding:12px 15px;border-radius:17px}
   .gate-cta{min-height:56px;border-radius:16px}
 }
 
@@ -4006,8 +3964,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 }
 @media(max-width:340px) and (max-height:600px){
   /* 320×568 시작 화면: v58에서 14px 넘쳐 법적 고지가 화면 밖으로 밀렸다 → 여백만 당긴다 */
-  .gate-points{margin-top:8px}
-  .gate-point{padding:6px 10px}
   .gate-bottom{padding-top:6px}
   .gate-legal{margin-top:4px}
 }
@@ -4144,30 +4100,9 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 
 /* 30-3. 하단 — 말풍선 없이 조용한 안내 + CTA 두 개 + 텍스트 링크 한 줄 */
 .q-dot{color:var(--tint-blue-3);font-size:var(--fs-12);font-weight:800;line-height:1}
-@media(max-height:820px){
-  .hero62-cap{min-height:clamp(150px,29vh,230px);padding:14px 16px 13px}
-  .hero62-cap b{font-size:var(--fs-20)}
-  .gate-note{margin-bottom:8px}
-}
 @media(max-height:640px){
-  .hero62{margin-top:10px;border-radius:18px}
-  .hero62-cap{min-height:104px;padding:10px 13px 10px}
-  .hero62-cap b{font-size:var(--fs-17)}
-  .hero62-kicker{display:none}
-  .hero62-cap small{font-size:var(--fs-11h)}
-  .gate-note{margin:0 0 6px;font-size:var(--fs-11)}
-  .gate-points{margin-top:8px;gap:5px}
-  .gate-point{min-height:40px;padding:6px 8px;border-radius:11px}
-  .gate-point-ico{width:24px;height:24px;flex:0 0 24px;border-radius:8px}
-  .gate-point-ico .ic{width:18px;height:18px}
-  .gate-point b{font-size:var(--fs-11h)}
   .gate-legal{font-size:var(--fs-10h);line-height:1.4}
   .gate-bottom{padding-top:8px}
-}
-@media(max-width:340px){
-  .hero62-cap b{font-size:var(--fs-19)}
-  .gate-point b{font-size:var(--fs-11h)}
-  .gate-q{font-size:var(--fs-12);padding:9px 5px}
 }
 /* ─────────────────────────────────────────────────────────────────────
    29. v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계
@@ -4237,24 +4172,12 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 @media(max-height:880px){
   .gate-bottom{padding-top:12px}
   .gate-cta2{margin-top:8px}
-  .gate-teacher{margin-top:6px;padding:8px 6px;font-size:var(--fs-13h)}
 }
 @media(max-height:700px){
   .gate{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .gate-brand{padding-top:0}
-  .gate-brand h1{font-size:var(--fs-24)}
-  .gate-logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
-  .gate-points{margin-top:8px;gap:3px}
-  .gate-point{padding:4px 10px;gap:9px;border-radius:12px;min-height:44px}
-  .gate-point-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px}
-  .gate-point-ico .ic{width:17px;height:17px}
-  .gate-point b{font-size:var(--fs-14)}
-  .gate-points .gate-point p{display:none}
-  .gate-tip{font-size:var(--fs-12);padding:7px 12px;margin-bottom:8px}
   .gate-bottom{padding-top:12px}
   .gate-cta{min-height:52px;font-size:var(--fs-16h)}
   .gate-cta2{min-height:52px;font-size:var(--fs-16h);margin-top:8px}
-  .gate-teacher{margin-top:6px;padding:8px 6px;font-size:var(--fs-13h)}
   .gate-legal{margin-top:6px;font-size:var(--fs-11);line-height:1.45}
   .gate-links{margin-top:4px}
 }
@@ -4267,7 +4190,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 }
 @media(max-height:600px){
   .gate-cta2{min-height:52px;font-size:var(--fs-16h)}
-  .gate-teacher{margin-top:6px;padding:8px 6px}
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -4345,7 +4267,7 @@ body .teacher:hover{border-color:var(--line-card)!important;box-shadow:var(--sh-
 body .teacher:focus-within{border-color:var(--line-blue)!important;box-shadow:var(--sh-card-2)!important}
 html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var(--line-card)!important}
 /* 안쪽 한 단 낮은 면(요약 칸·작은 상자)은 테두리 없이 옅은 회색만 */
-.settle-cell,.t-dist,.p-badge,.status,.tag,.mp-badge,.admin-fact,.roster-cell{letter-spacing:-.01em}
+.settle-cell,.t-dist,.p-badge,.status,.tag,.mp-badge,.admin-fact{letter-spacing:-.01em}
 
 /* 31-3. 머리 — 어느 화면에서나 같은 브랜드 줄 */
 .app-header{padding:11px 20px;border-bottom:1px solid var(--line-card);gap:11px}
@@ -4436,39 +4358,14 @@ html[data-theme="dark"] .gate-cta2{border-color:var(--line-ctl)}
 .q-dot{color:var(--ink-faint-2)}
 .gate-legal{margin-top:8px;font-size:calc(11px * var(--fs-scale));line-height:1.6;color:var(--ink-caption)}
 @media(max-height:760px){
-  .hero62-img{height:clamp(150px,26vh,210px)}
-  .hero62-cap{margin-top:18px;gap:5px}
-  .hero62-cap b{font-size:calc(22px * var(--fs-scale))}
-  .gate-points{margin-top:16px}
   .gate-bottom{padding-top:14px}
-}
-@media(max-width:340px){
-  .gate-points .gate-point b{font-size:calc(11.5px * var(--fs-scale))}
-  .hero62-cap b{font-size:calc(21px * var(--fs-scale))}
 }
 /* 낮은 화면(320×568~360×640) — 한 판에 들어오도록 여백·히어로·글자만 줄인다(구조·문구 불변) */
 @media(max-height:700px){
   .gate{padding-top:calc(10px + env(safe-area-inset-top))}
-  .gate-brand{gap:6px}
-  .gate-logo{width:32px;height:32px;flex:0 0 32px;border-radius:10px}
-  .gate-brand h1{font-size:calc(22px * var(--fs-scale))}
-  .gate-region{display:none}
-  .hero62{margin-top:12px;border-radius:20px}
-  .hero62-img{height:100px}
-  .hero62-cap{margin-top:12px;gap:4px}
-  .hero62-kicker{display:none}
-  .hero62-cap b{font-size:calc(18px * var(--fs-scale));line-height:1.28}
-  .hero62-cap small{font-size:calc(12px * var(--fs-scale))}
-  .gate-points{margin-top:12px;gap:6px 8px}
-  .gate-points .gate-point-ico{width:24px;height:24px;flex:0 0 24px;border-radius:8px}
-  .gate-points .gate-point-ico .ic{width:14px;height:14px}
-  .gate-points .gate-point b{font-size:calc(11.5px * var(--fs-scale))}
   .gate-bottom{padding-top:10px}
-  .gate-note{margin-bottom:7px;font-size:calc(12px * var(--fs-scale))}
   .gate-cta{min-height:50px;border-radius:14px;font-size:calc(16px * var(--fs-scale))}
   .gate-cta2{min-height:48px;margin-top:7px;border-radius:14px;font-size:calc(14.5px * var(--fs-scale))}
-  .gate-quiet{margin-top:6px}
-  .gate-q{font-size:calc(11.5px * var(--fs-scale));padding:8px 5px}
   .gate-legal{margin-top:8px;font-size:calc(10.5px * var(--fs-scale));line-height:1.5}
 }
 
@@ -4544,9 +4441,9 @@ body.on-mypage #appHeader{display:flex}
 }
 .patient,.tp-hero,.profile{padding:18px}
 .patient .p-name,.tp-hero .tp-name,.profile .pf-name{color:var(--ink-title)}
-.patient .p-meta,.tp-hero .tp-meta,.profile .pf-meta{color:var(--ink-caption)}
+.patient .p-meta,.tp-hero .tp-meta{color:var(--ink-caption)}
 .patient .p-badge,.tp-hero .tp-status{background:var(--tint-blue);color:var(--ink-blue);border:0}
-.patient .p-prog-top,.tp-hero .tp-prog-top{color:var(--ink-caption)}
+.patient .p-prog-top{color:var(--ink-caption)}
 .patient .p-prog-top b,.tp-hero .p-prog-top b{color:var(--ink)}
 .patient .p-bar,.tp-hero .p-bar{background:var(--surface-3)}
 .tp-hero::after,.admin-hero::after{display:none}
@@ -4580,8 +4477,7 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 .side-card.is-tp{color:var(--ink)}
 .side-card.is-tp b,.side-card.is-tp .sc-title{color:var(--ink-title)}
 .side-card.is-tp span,.side-card.is-tp p{color:var(--ink-caption)}
-.wallet-card{color:var(--ink)}
-.wallet-card .w-amt,.wallet-card b{color:var(--ink-title)}
+.wallet-card{color:var(--ink)}.wallet-card b{color:var(--ink-title)}
 .wallet-top{color:var(--ink-caption)}
 .wallet-name{color:var(--ink-title)}
 .wallet-count{color:var(--ink-title)}
@@ -4600,12 +4496,9 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 #screen-teachers .gps-bar{border-radius:14px;background:var(--surface);border:1px solid var(--line-card);box-shadow:var(--sh-card)}
 #screen-teachers .segmented,#screen-booking .segmented{margin-top:12px}
 #screen-booking .wstep-title,#screen-tp-schedule .sec-title{letter-spacing:-.04em}
-#screen-booking .wstep-sub{font-size:var(--t-sub);color:var(--ink-caption);line-height:1.6}
-#screen-journal .journal-card,#screen-journal .card{border-radius:var(--r-card)}
-#screen-tp-journal .card,#screen-tp-settle .card{border-radius:var(--r-card)}
-.admin-tabs .segmented,#screen-admin .segmented{margin-top:12px}
-#screen-admin .sec-head{margin-top:22px}
-.health-strip,.trust-strip,.mini-stats{border-radius:16px}
+#screen-booking .wstep-sub{font-size:var(--t-sub);color:var(--ink-caption);line-height:1.6}#screen-journal .card{border-radius:var(--r-card)}
+#screen-tp-journal .card,#screen-tp-settle .card{border-radius:var(--r-card)}#screen-admin .segmented{margin-top:12px}
+#screen-admin .sec-head{margin-top:22px}.trust-strip{border-radius:16px}
 
 /* 31-14. 움직임 — 통일된 전환(짧게) */
 .screen.is-active{animation:screenIn .22s var(--ease)}
@@ -4644,24 +4537,19 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 .gate64 .gate64-region b{color:var(--ink-3);font-weight:800}
 .gate64 .gate-legal{margin-top:10px;font-size:var(--fs-10h);line-height:1.5;color:var(--ink-caption-2);text-align:center}
 @media(max-height:760px){
-  .hero64{height:clamp(150px,26vh,260px);border-radius:20px;margin-top:10px}
   .hero64-cap{margin-top:16px}
   .hero64-cap b{font-size:var(--fs-23)}
   .hero64-cap p{margin-top:9px;font-size:var(--fs-13)}
   .gate64 .gate-bottom{padding-top:14px}
-  .gate64-login{margin-top:10px}
 }
 @media(max-height:690px){
-  .hero64{height:clamp(128px,24vh,210px)}
   .hero64-cap{margin-top:14px}
   .hero64-cap b{font-size:var(--fs-22)}
   .hero64-cap .gate64-tip{margin-top:8px;font-size:var(--fs-12h)}
   .gate64 .gate-bottom{padding-top:12px}
-  .gate64-login{margin-top:8px}
   .gate64 .gate-legal{margin-top:8px}
 }
 @media(max-height:620px){
-  .hero64{height:120px;border-radius:18px;margin-top:8px}
   .hero64-cap{margin-top:12px}
   .hero64-cap b{font-size:var(--fs-20);line-height:1.28}
   .hero64-cap p{margin-top:6px;font-size:var(--fs-12h)}
@@ -4671,7 +4559,6 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 }
 @media(min-width:720px) and (min-height:600px){
   .gate64 .gate-inner{max-width:460px}
-  .hero64{height:clamp(240px,33vh,380px)}
 }
 
 /* 32-2. 로그인·가입 — 100dvh 전체 화면 */
@@ -4851,14 +4738,11 @@ html[data-textsize="xl"] .hero64-cap{margin-top:clamp(14px,2.6vh,24px)}
 html[data-textsize="xl"] .gate64 .gate-bottom{padding-top:clamp(12px,2.6vh,22px)}
 html[data-textsize="xl"] .gate64 .gate-legal{margin-top:6px}
 @media(max-height:760px){
-  html[data-textsize="xl"] .hero64{height:calc(clamp(150px,26vh,260px) * .78)}
   html[data-textsize="xl"] .hero64-cap{margin-top:10px}
   html[data-textsize="xl"] .gate64 .gate-bottom{padding-top:10px}
 }
 @media(max-height:620px){
-  html[data-textsize="xl"] .hero64{height:calc(clamp(120px,24vh,210px) * .78)}
   html[data-textsize="xl"] .hero64-cap{margin-top:8px}
-  html[data-textsize="xl"] .gate64 .gate-quiet{margin-top:0}
 }
 
 
@@ -4896,7 +4780,7 @@ body .teacher{
 body .teacher:hover{border:0!important;box-shadow:var(--sh-card-2)!important;transform:none}
 body .teacher:active{transform:scale(.99)}
 /* 안쪽 한 단 낮은 면 — 테두리 대신 옅은 회색 */
-.sum-row,.hs-rows,.arrival,.t-quote,.settle-cell,.roster-cell,.admin-fact,.p-badge{box-shadow:none}
+.sum-row,.hs-rows,.arrival,.settle-cell,.admin-fact,.p-badge{box-shadow:none}
 
 /* 35-2. 글자 — 큰 굵은 제목 + 옅은 보조 문구 */
 .page-head{padding:26px 2px 2px}
@@ -4958,7 +4842,7 @@ body .teacher:active{transform:scale(.99)}
 .mp-row:active{background:var(--surface-2)}
 .list-item{min-height:58px;border-bottom:1px solid var(--line-2);padding:14px 20px}
 .list-item .li-main b{font-weight:600;letter-spacing:-.01em}
-.mp-badge,.tag,.status,.t-role,.lic{
+.mp-badge,.tag,.status,.lic{
   background:var(--surface-2)!important;color:var(--ink-caption)!important;border:0!important;
   border-radius:8px;font-weight:600;letter-spacing:0;
 }
@@ -5050,8 +4934,7 @@ body .segmented{background:var(--surface-track)!important}
 
 /* 35-7. 선생님 — 원형 얼굴 + 이름/전문 분야 + 얇은 `>` */
 .t-avatar{border-radius:50%!important;background:var(--surface-3)!important;color:var(--ink-3)!important;
-  box-shadow:none!important;font-weight:700}
-body .teacher .t-role,body .teacher .lic{background:transparent!important;color:var(--ink-caption)!important;padding:0!important;font-weight:600}
+  box-shadow:none!important;font-weight:700}body .teacher .lic{background:transparent!important;color:var(--ink-caption)!important;padding:0!important;font-weight:600}
 body .teacher .t-foot{border-top:1px solid var(--line-2)}
 .t-name{font-weight:700;letter-spacing:-.02em}
 .t-tags .tag{background:var(--surface-2)!important;color:var(--ink-caption)!important}
@@ -5413,6 +5296,38 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   html[data-textsize] body .teacher .rating{background:none;border:0;padding:7px 9px;border-radius:0;text-align:right}
   html[data-textsize] .teacher .t-foot{flex-wrap:wrap;row-gap:2px}
   html[data-textsize] .teacher .t-foot .t-more{white-space:nowrap}
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   41. v76 · 줄 끝에 매달린 가운뎃점 · 768 레일 머리글 · 관리자 지표 격자
+   41-1. 띄어 쓴 가운뎃점이 줄을 마감하거나 줄을 열면 목록 기호처럼 보인다(v71은 점이
+         줄을 여는 경우만 막았고, 줄 끝·줄 앞에 남는 자리는 320·360에 200곳 넘게 있었다).
+         점을 span.dt로 감싸 두고 그런 점만 감춘다 — 글자·복사·낭독은 그대로다.
+         display:contents로 감싸상자를 만들지 않는다(버튼·칩 같은 flex 안에서 점이
+         별도 줄로 떨어지거나 좌우 여백을 먹지 않게). 길이는 Range로 잰다. */
+.dt{display:contents!important;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
+.dt.is-end{visibility:hidden}
+
+/* 41-2. 768~1023px 찾기 레일 — '전문분야'/'권역' 머리글에 v72의 -11px이 그대로 걸려
+         한 줄짜리 칩 줄(가로 스크롤)이 머리글 아래쪽을 덮었다(글자가 반쯤 잘려 보임).
+         이 폭에서는 머리글 아래 여백을 정상으로 돌려 칩 줄이 아래에서 시작하게 한다. */
+@media(min-width:768px) and (max-width:1023.98px){
+  #teacherSideCol .rail-label{margin:2px 0 6px!important}
+}
+
+/* 41-3. 관리자 '핵심 지표' 6칸 — auto-fit(112px)이 768px에서 5열(5+1), 1024px에서
+         4열(4+2)로 한 칸만 다음 줄에 떨어져 미완성처럼 보였다. 좁은 폭은 3열 두 줄로. */
+@media(min-width:600px) and (max-width:1199.98px){
+  #adminMetricsSec .settle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 41-4. 768px 이상은 선생님 카드가 한 줄에 둘씩 서고 줄마다 높이가 맞춰진다(stretch).
+         내용이 짧은 카드는 '프로필 · 후기 보기' 줄이 위로 떠서 이웃 카드와 구분선 높이가
+         어긋나 보였다 — 카드를 세로 flex로 두고 꼬리 줄을 바닥에 붙인다. */
+@media(min-width:768px){
+  #teacherList > .teacher{display:flex;flex-direction:column}
+  #teacherList > .teacher .t-tags{margin-bottom:0;padding-bottom:16px}
+  #teacherList > .teacher .t-foot{margin-top:auto}
 }
 
 </style>
@@ -7177,7 +7092,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="sec-head mb-10">
           <div>
             <h2 class="sec-title">홈 화면 미리보기</h2>
-            <p class="sec-sub" id="adminHomeStageSub">보호자 상태에 따라 홈 첫 카드가 달라져요. 미리보기는 화면만 바꾸고 이 기기의 예약·회차권 데이터는 그대로 둬요.</p>
+            <p class="sec-sub" id="adminHomeStageSub">보호자 상태에 따라 홈 첫 카드가 달라져요. 미리보기는 화면만 바꾸고 이 기기의 <span class="nw">예약·회차권</span> 데이터는 그대로 둬요.</p>
           </div>
           <span class="tag-example">시연용</span>
         </div>
@@ -15787,7 +15702,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             ("물리치료사 11년 / · 근골격 재활"). 이제 점은 앞 어절에 붙어 줄 끝에 남고,
             점 하나만 홀로 줄을 차지하지도, 줄을 열지도 않는다. */
   function dotText(v) {
-    return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0\u00B7 ');
+    return esc(String(v == null ? '' : v)).replace(/ \u00B7 /g, '\u00A0<span class="dt">\u00B7</span> ');
   }
 
   /* v73 · 회차권 설명의 가운뎃점 — '6주 집중 · 보행·관절 목표 설정'이 320px에서
@@ -15811,10 +15726,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function glueMetaDots(root) {
     var host = root || document;
     if (!host) return;
-    var list = [], i, k;
-    try { if (host.nodeType === 1 && host.matches(DOTGLUE_SEL)) list.push(host); } catch (e) {}
+    var glueList = [], wrapList = [], i, seen = [], doc = host.ownerDocument || document;
+    function add(arr, el) {
+      if (!el || el.nodeType !== 1) return;
+      if (el.closest && el.closest('.sr-only')) return;
+      if (arr !== glueList && seen.indexOf(el) >= 0) return;
+      if (arr !== glueList) seen.push(el);
+      arr.push(el);
+    }
+    try { if (host.nodeType === 1 && host.matches(DOTGLUE_SEL)) add(glueList, host); } catch (e) {}
     var found = host.querySelectorAll ? host.querySelectorAll(DOTGLUE_SEL) : [];
-    for (i = 0; i < found.length; i++) list.push(found[i]);
+    for (i = 0; i < found.length; i++) add(glueList, found[i]);
+    /* v76 · 목록 밖 문구(관리자 안내·요약 줄 등)에도 같은 규칙을 적용한다 —
+       '·'를 가진 텍스트 노드의 부모를 모아 두고 그 안에서만 손본다.
+       (줄 끝/줄 앞에 남는 점은 감추는 것으로 정리하므로 nbsp는 목록 안에서만 넣는다
+        — innerText를 비교하는 검사·복사 문구를 흔들지 않기 위함.) */
+    if (doc.createTreeWalker) {
+      var probe = doc.createTreeWalker(host, 4 /* SHOW_TEXT */, null, false), pn;
+      while ((pn = probe.nextNode())) {
+        var pv = pn.nodeValue;
+        if (!pv || pv.indexOf('\u00B7') < 0) continue;
+        add(wrapList, pn.parentNode);
+      }
+    }
     var fixNode = function (n) {
       if (!n || n.nodeType !== 3) return;
       var t = n.nodeValue;
@@ -15822,18 +15756,188 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var v = t.replace(/ \u00B7/g, '\u00A0\u00B7');
       if (v !== t) n.nodeValue = v;
     };
-    for (i = 0; i < list.length; i++) {
-      var el = list[i];
+    for (i = 0; i < glueList.length; i++) {
+      var el = glueList[i];
       for (var n = el.firstChild; n; n = n.nextSibling) fixNode(n);
       /* 자식 요소 안의 글자(시트 부제의 .nw 조각 등)까지 같은 규칙을 적용한다. */
-      var doc = el.ownerDocument || document;
       if (!el.children.length || !doc.createTreeWalker) continue;
       var walk = doc.createTreeWalker(el, 4 /* SHOW_TEXT */, null, false), node;
       while ((node = walk.nextNode())) fixNode(node);
     }
+    if (!wrapList.length) { wrapList = glueList.slice(); }
+    /* v76 · 점을 span.dt로 감싸 두고(글자 그대로), 다음 글자가 다음 줄에서 시작하면
+       그 점만 감춘다. 320·360 부제·메타에서 '경력 18년 ·' / '서울 강남'처럼
+       점이 줄을 마감해 목록 기호처럼 보이던 자리(212곳)를 보이기만 꺼서 정리한다. */
+    for (i = 0; i < wrapList.length; i++) dotWrap(wrapList[i]);
+    try { dotDangle(host); } catch (e) {}
+    try { scheduleDangle(); } catch (e) {}
+  }
+
+  /* 레이아웃이 늦게 굳는 화면(글꼴·전환·숨겨진 탭)이 있다 — 한 박자 뒤 문서 전체를 다시 잰다. */
+  var dangleTimer = null;
+  function scheduleDangle() {
+    if (dangleTimer) clearTimeout(dangleTimer);
+    dangleTimer = setTimeout(function () {
+      dangleTimer = null;
+      try { dotDangle(document); } catch (e) {}
+    }, 120);
+  }
+
+  /* 점(·) 하나를 span.dt로 감싼다 — 앞 공백(nbsp)은 앞 글자 쪽에 남긴다.
+     붙여 쓴 덩어리('신경계·일상생활', '취소·노쇼')는 먼저 .nw로 묶어 점에서 줄이 갈라지지 않게 한다. */
+  function dotWrap(el) {
+    if (!el || !el.ownerDocument || !el.ownerDocument.createTreeWalker) return;
+    var doc = el.ownerDocument;
+    var walk = doc.createTreeWalker(el, 4, null, false), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], t = node.nodeValue;
+      if (!t || t.indexOf('\u00B7') < 0) continue;
+      var p = node.parentNode;
+      if (!p || (p.classList && (p.classList.contains('dt') || p.classList.contains('nw')))) continue;
+      var re = /[\u00A0 ]\u00B7/g, m, last = 0, frag = null;
+      while ((m = re.exec(t))) {
+        if (!frag) frag = doc.createDocumentFragment();
+        /* 앞 공백은 앞 글자 쪽에 붙여 남긴다(점이 줄을 열지 않게) */
+        frag.appendChild(doc.createTextNode(t.slice(last, m.index + 1)));
+        var sp = doc.createElement('span');
+        sp.className = 'dt';
+        sp.textContent = '\u00B7';
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (!frag) continue;
+      frag.appendChild(doc.createTextNode(t.slice(last)));
+      p.replaceChild(frag, node);
+    }
+    /* 붙여 쓴 덩어리 — 점에서 줄이 갈라지면 '취소·' / '노쇼'처럼 보인다 */
+    var walk2 = doc.createTreeWalker(el, 4, null, false), nodes2 = [];
+    while ((n = walk2.nextNode())) nodes2.push(n);
+    for (i = 0; i < nodes2.length; i++) {
+      var nd = nodes2[i], tx = nd.nodeValue;
+      if (!tx || tx.indexOf('\u00B7') < 0) continue;
+      var p2 = nd.parentNode;
+      if (!p2 || (p2.classList && (p2.classList.contains('dt') || p2.classList.contains('nw')))) continue;
+      var re2 = /[^\s\u00A0\u00B7]+(?:\u00B7[^\s\u00A0\u00B7]+)+/g, m2, last2 = 0, f2 = null;
+      while ((m2 = re2.exec(tx))) {
+        if (!f2) f2 = doc.createDocumentFragment();
+        f2.appendChild(doc.createTextNode(tx.slice(last2, m2.index)));
+        var nws = doc.createElement('span');
+        nws.className = 'nw';
+        nws.textContent = m2[0];
+        f2.appendChild(nws);
+        last2 = m2.index + m2[0].length;
+      }
+      if (!f2) continue;
+      f2.appendChild(doc.createTextNode(tx.slice(last2)));
+      p2.replaceChild(f2, nd);
+    }
+  }
+
+  /* 점 바로 뒤의 '보이는 첫 글자' 상자를 잰다. 없으면 null(판단 보류 — 그대로 둔다). */
+  function nextCharRect(sp) {
+    var doc = sp.ownerDocument, node = sp.nextSibling, guard = 0;
+    while (node && guard++ < 6) {
+      if (node.nodeType === 3) {
+        var t = node.nodeValue, idx = t.search(/[^\s\u00A0]/);
+        if (idx >= 0) {
+          var rg = doc.createRange();
+          rg.setStart(node, idx); rg.setEnd(node, idx + 1);
+          var rr = rg.getBoundingClientRect();
+          if (rr.width || rr.height) return rr;
+        }
+        node = node.nextSibling;
+        continue;
+      }
+      if (node.nodeType === 1) {
+        if ((node.textContent || '').replace(/\s/g, '')) {
+          var r2 = node.getBoundingClientRect();
+          if (r2.width || r2.height) return r2;
+        }
+        node = node.nextSibling;
+        continue;
+      }
+      node = node.nextSibling;
+    }
+    return null;
+  }
+
+  /* 줄 끝에 매달린 점(tail)과 줄을 연 점(lead)만 감춘다(is-end).
+     좌표가 바뀌면(회전·글자 크기·폭) 다시 잰다. */
+  function dotDangle(root) {
+    var host = root || document;
+    if (!host || !host.querySelectorAll) return;
+    var list = host.querySelectorAll('.dt'), n = 0;
+    for (var i = 0; i < list.length; i++) {
+      var sp = list[i];
+      var r = dotRect(sp);
+      if (!r) { sp.classList.remove('is-end'); continue; }
+      var next = nextCharRect(sp), prev = prevCharRect(sp), hide = null;
+      if (next && next.top > r.top + 6) hide = 'tail';
+      else if (prev && prev.top < r.top - 6) hide = 'lead';
+      sp.classList.toggle('is-end', !!hide);
+      if (hide) sp.setAttribute('data-dangle', hide); else sp.removeAttribute('data-dangle');
+      n++;
+    }
+    try { window.__ttokttokDotDangle = { dots: list.length, checked: n, at: Date.now() }; } catch (e) {}
+  }
+
+  /* 점 한 글자의 상자 — span은 display:contents라 Range로 잰다(flex 안에서도 안전). */
+  function dotRect(sp) {
+    var node = sp.firstChild;
+    if (!node || node.nodeType !== 3) return null;
+    var doc = sp.ownerDocument, rg = doc.createRange();
+    rg.setStart(node, 0); rg.setEnd(node, 1);
+    var r = rg.getBoundingClientRect();
+    return (r.width || r.height) ? r : null;
+  }
+
+  /* 점 바로 앞의 '보이는 마지막 글자' 상자 — 줄을 연 점을 가려낸다. */
+  function prevCharRect(sp) {
+    var doc = sp.ownerDocument, node = sp.previousSibling, guard = 0;
+    while (node && guard++ < 6) {
+      if (node.nodeType === 3) {
+        var t = node.nodeValue, idx = -1;
+        for (var i = t.length - 1; i >= 0; i--) {
+          if (!/[\s\u00A0]/.test(t[i])) { idx = i; break; }
+        }
+        if (idx >= 0) {
+          var rg = doc.createRange();
+          rg.setStart(node, idx); rg.setEnd(node, idx + 1);
+          var rr = rg.getBoundingClientRect();
+          if (rr.width || rr.height) return rr;
+        }
+        node = node.previousSibling;
+        continue;
+      }
+      if (node.nodeType === 1) {
+        if ((node.textContent || '').replace(/\s/g, '')) {
+          var r2 = node.getBoundingClientRect();
+          if (r2.width || r2.height) return r2;
+        }
+        node = node.previousSibling;
+        continue;
+      }
+      node = node.previousSibling;
+    }
+    return null;
   }
 
   try { window.__ttokttokGlueDots = glueMetaDots; } catch (e) {}
+
+  /* v76 · 폭·글자 크기가 바뀌면 점의 줄 끝 여부가 달라진다 — 다시 잰다(한 번에 몰아서). */
+  (function () {
+    var t = null;
+    function redo() {
+      try { dotDangle(document); } catch (e) {}
+    }
+    window.addEventListener('resize', function () {
+      if (t) clearTimeout(t);
+      t = setTimeout(redo, 180);
+    });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) redo(); });
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(redo); } catch (e) {}
+  })();
 
   function teacherCardHtml(t) {
     var trust = teacherTrustOf(t.id);
@@ -16224,7 +16328,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
         '<div class="sheet-head-main">' +
           '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + '</p>' +
-          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' · 경력 ' + t.years + '년 ·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
+          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' · 경력 ' + t.years + '년</span><span class="dt">·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
         '</div>' +
         heartHtml(t.id, 'sheet-fav') +
         '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
@@ -26525,7 +26629,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return adminMetricsTableRow({ attr: ' data-metrics-step="' + esc(s.key) + '"', label: s.label, value: s.count + '건', note: s.rate + '%' });
     }).join('');
     return '<div class="adm-tbl">' + rows + closed + '</div>' +
-      '<p class="fine adm-fine">취소·노쇼는 도달했던 단계까지 누적해 세고, 취소·노쇼율은 신청 건수 대비입니다.</p>';
+      '<p class="fine adm-fine"><span class="nw">취소·노쇼</span>는 도달했던 단계까지 누적해 세고, <span class="nw">취소·노쇼율</span>은 신청 건수 대비입니다.</p>';
   }
   function adminMetricsRevenueHtml(m) {
     var r = m.revenue || {};

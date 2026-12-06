@@ -49,7 +49,12 @@ TEXT_JS = r"""
     if (el.closest('.sprite, [aria-hidden="true"], script, style, noscript, .sr-only')) return;
     if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.tagName === 'OPTION') return;
     if (!vis(el)) return;
-    const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ');
+    /* v76: 가운뎃점을 span.dt/.nw로 감싸도 같은 문장으로 읽히게, 인라인 자식 글자까지 잇는다. */
+    const own = Array.from(el.childNodes).map((n) => {
+      if (n.nodeType === 3) return n.textContent;
+      if (n.nodeType === 1 && n.matches('span.dt, .nw')) return n.textContent;
+      return '';
+    }).join(' ');
     const txt = own.replace(/\s+/g, ' ').trim();
     if (!txt) return;
     const key = txt + '|' + (el.id || el.className || el.tagName);

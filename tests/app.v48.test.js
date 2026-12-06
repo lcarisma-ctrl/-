@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v76', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -168,15 +168,19 @@ async function run() {
   ok('C4 탭바를 줄이되 터치 44px은 지킨다', /\.tabbar\{position:fixed!important/.test(V48_LAND) &&
     /\.tabbtn\{min-height:44px!important/.test(V48_LAND) && /\.tabbtn\{[^}]*font-size:var\(--fs-10h\)/.test(V48_LAND));
   ok('C5 선생님 찾기는 두 칸(레일|목록)', /#screen-teachers \.tt46-cols\{display:grid!important;grid-template-columns:minmax\(0,\.66fr\)/.test(V48_LAND));
-  ok('C6 시작 화면은 그림을 접고 CTA를 올린다', /\.gate-scene\{display:none!important\}/.test(V48_LAND) &&
-    /\.gate-points\{display:grid!important;grid-template-columns:1fr 1fr!important/.test(V48_LAND));
+  /* v76: .gate-scene/.gate-points는 v68 개편 뒤 화면에 없어 @media 안쪽 죽은 규칙을 지웠다
+     (가로 모드에서 시작 화면은 지금도 한 화면 — v67 E2E 667×375이 잰다). */
+  ok('C6 시작 화면 죽은 규칙(.gate-scene/.gate-points)은 @media 안쪽에서도 지웠다',
+    !/\.gate-scene\{display:none!important\}/.test(V48_LAND) &&
+    !/\.gate-points\{display:grid!important/.test(V48_LAND));
   ok('C7 시트는 화면 높이를 다 쓴다', /\.sheet\{max-height:100vh!important/.test(V48_LAND));
 
   /* ── 4) 인쇄 ────────────────────────────────────────────────── */
   ok('D1 인쇄 절이 있다', V48_PRINT.length > 200, V48_PRINT.length);
   ok('D2 인쇄에서 헤더·탭바·토스트를 숨긴다',
     /\.app-header,\.tabbar,\.toast,\.book-total,#ttAlertHost/.test(V48_PRINT));
-  ok('D3 인쇄에서 떠 있는 버튼·필터를 숨긴다', /\.role-switch,\.seg-tabs,\.rc-actions/.test(V48_PRINT) && /\[data-print-hide\]/.test(V48_PRINT));
+  /* v76: .seg-tabs는 화면에 없는 죽은 클래스라 목록에서 뺐다(역할 전환·필터·버튼은 그대로 숨긴다). */
+  ok('D3 인쇄에서 떠 있는 버튼·필터를 숨긴다', /\.role-switch,\.rc-actions/.test(V48_PRINT) && /\[data-print-hide\]/.test(V48_PRINT));
   ok('D4 인쇄는 활성 화면 하나만', /\.screen\{display:none!important\}/.test(V48_PRINT) &&
     /body:not\(\.sheet-open\) \.screen\.is-active\{display:block!important\}/.test(V48_PRINT));
   ok('D5 인쇄는 .is-print 시트만', /\.sheet-backdrop\.is-print\{display:block!important\}/.test(V48_PRINT));

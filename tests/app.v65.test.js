@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v76', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -191,7 +191,8 @@ async function run() {
   ok('F4 방문 일지 메타가 있다', !!meta, meta && meta.textContent);
   if (meta) {
     const html = meta.innerHTML;
-    ok('F5 점은 앞 어절에 붙는다(줄을 열지 않음)', /(\u00A0|&nbsp;)· /.test(html) && !/·(\u00A0|&nbsp;)/.test(html), html);
+    /* v76: 점은 span.dt로 감싼다(줄 끝에 매달리면 그 점만 감춤). 앞 어절 nbsp 규칙은 그대로. */
+    ok('F5 점은 앞 어절에 붙는다(줄을 열지 않음)', /(\u00A0|&nbsp;)(<span class="dt">)?·/.test(html) && !/·(\u00A0|&nbsp;)/.test(html), html);
   }
 
   /* ── 7) 정책 숫자·시드 예약 불변 ─────────────────────────────── */

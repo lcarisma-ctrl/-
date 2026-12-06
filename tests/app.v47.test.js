@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v75', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v76', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -295,7 +295,8 @@ async function run() {
   /* ── 7) 가운뎃점 줄바꿈·카드 텍스트 ─────────────────────────── */
   /* v55 · 점은 앞 어절에 붙는다(줄 끝에 남되, 줄을 열지 않는다). v47은 뒤 어절에 붙여
      점이 줄을 여는 형태였는데, 좁은 화면·큰 글자에서 "· 노인 재활"처럼 목록 기호로 보였다. */
-  ok('G1 메타의 가운뎃점은 앞 어절과 붙는다', /(\u00A0|&nbsp;)· /.test($('#teacherList').innerHTML),
+  /* v76: 점은 span.dt로 감싸(줄 끝에 매달리면 감춤) 앞 어절 nbsp 뒤에 그대로 붙는다. */
+  ok('G1 메타의 가운뎃점은 앞 어절과 붙는다', /(\u00A0|&nbsp;)(<span class="dt">)?·/.test($('#teacherList').innerHTML),
     $('#teacherList .t-meta').innerHTML);
   ok('G1b 메타에 점이 줄을 여는 형태는 쓰지 않는다', !/·(\u00A0|&nbsp;)/.test($('#teacherList').innerHTML),
     $('#teacherList .t-meta').innerHTML);
