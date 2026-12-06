@@ -78,7 +78,9 @@
 
 | 항목 | 값 |
 |---|---|
-| main | `(커밋 참조)` |
-| gh-pages | `(커밋 참조)` |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=77` **HTTP 200 · 1,899,281 bytes · md5 `ec01bfefaf4fc9414736aea6562ad8c0`** · `app-version v77` |
+| main | `3a7c30c`(v77 본체) |
+| gh-pages | `ada2563`(index.html 단일 파일) |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=77` **HTTP 200 · 1,899,281 bytes · md5 `ec01bfefaf4fc9414736aea6562ad8c0`**(로컬과 일치) · `app-version v77` |
+| live_check_v77 (라이브) | **23 통과 / 0 실패** |
+| GitHub Actions QA | **`47713415749` success**(17m01s) — build(v77·1,899,281 bytes) · jsdom(app.test 1~4 + v32~v77 42스위트) · 대비 0건 |
 | 대표 스크린샷 | `/workspace/downloads/ttokttok-v77/` — `v77_before_book1_1280_light.png` / `v77_after_book1_1280_light.png`, `v77_before_book3_768_light.png` / `v77_after_book3_768_light.png`, `v77_after_book1_busan_390.png`, `v77_after_card_390.png`, `v77_after_sheet_region_390.png` |
