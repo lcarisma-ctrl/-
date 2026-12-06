@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/*
+ * 똑똑쌤 v77 — 마감 9차(수도권 우선 오픈 · 768 회차권 2열 · 1단계 두 열 · 남은 죽은 CSS) jsdom
+ * 실행: cd tests && node --max-old-space-size=800 app.v77.test.js
+ *
+ * 이 스위트가 고정하는 것
+ *   · 수도권(서울·경기·인천) 우선 오픈 — 모델(serviceScopeOf·sortProvincesByScope·josaTopic)은
+ *     계산만 하고, 화면은 빠른 선택 정렬·한 줄 안내·비수도권 선택 시 오픈 알림 상자로만 표현한다.
+ *     예약을 막지 않는다(전국 검색·프로필 구조·기존 계약 그대로).
+ *   · 선생님 카드 꼬리의 가능 요일·시간, 시트의 시·군·구 지역 태그.
+ *   · 768px 이상 예약 3단계 회차권 2열, 1024px 이상 1단계 시·도/시·군·구 두 열.
+ *   · @media 안쪽에 남아 있던 죽은 선택자(.side-card·.hero62/64·.gate-cta2·.hero64-cap .gate64-tip) 정리.
+ *   · 단가 90,000/70,000원 · 수수료 22.2% · 정산 D+3·15일/말일 · 시드 TT-261021-7302 불변.
+ */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const HTML = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const TPL = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.template.html'), 'utf8');
+const STYLE = (HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1];
+const CSSF = (STYLE || '').replace(/\s+/g, '');
+const FIXED_NOW = new Date('2026-12-07T03:00:00.000Z').getTime();  /* 월요일 12:00 KST */
+
+let pass = 0;
+const fails = [];
+const ok = (name, cond, extra) => {
+  if (cond) pass++;
+  else fails.push(name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : ''));
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function makeDom() {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) errors.push(e.message); });
+  vc.on('error', (...a) => errors.push(a.join(' ')));
+  const dom = new JSDOM(HTML, {
+    runScripts: 'dangerously',
+    url: 'https://ttokttok.test/?auth=demo&intro=0&skipTutorial=1',
+    virtualConsole: vc,
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      const RealDate = window.Date;
+      function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED_NOW); }
+      FixedDate.prototype = RealDate.prototype;
+      FixedDate.now = () => FIXED_NOW;
+      FixedDate.parse = RealDate.parse;
+      FixedDate.UTC = RealDate.UTC;
+      window.Date = FixedDate;
+      window.matchMedia = function (q) {
+        return { media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} };
+      };
+    }
+  });
+  return { dom, window: dom.window, doc: dom.window.document, errors };
+}
+async function waitBooted(w) {
+  const until = Date.now() + 40000;
+  while (!w.__ttokttokBooted && Date.now() < until) await sleep(20);
+  return !!w.__ttokttokBooted;
+}
+const click = (el) => el && el.dispatchEvent(new el.ownerDocument.defaultView.MouseEvent('click', { bubbles: true, cancelable: true }));
+function setSel(doc, el, v) {
+  el.value = v;
+  el.dispatchEvent(new doc.defaultView.Event('change', { bubbles: true }));
+}
+
+async function run() {
+  /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
+  const A = makeDom();
+  await waitBooted(A.window);
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v77',
+    (A.doc.querySelector('meta[name="app-version"]') || {}).content);
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v77">/.test(TPL));
+  ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
+  const M = A.window.__ttokttokModel || {};
+  const SC = M.serviceScope ? M.serviceScope() : null;
+
+  /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v77', SC && SC.version);
+  ok('B2 오픈 시·도 = 서울·경기·인천', !!SC && SC.openProvinces.join(',') === '서울,경기,인천', SC && SC.openProvinces);
+  const seoul = SC && SC.of('서울');
+  const busan = SC && SC.of('부산');
+  ok('B3 서울 = 오픈', !!seoul && seoul.open === true && seoul.label === '수도권 오픈', seoul);
+  ok('B4 부산 = 오픈 준비 중 + 안내 문장', !!busan && busan.open === false &&
+    /오픈 준비 중/.test(busan.label) && /서울·경기·인천/.test(busan.note), busan);
+  ok('B5 조사 은/는 — 부산은·서울은·대구는·인천은',
+    !!SC && typeof SC.josa === 'function' && SC.josa('부산') === '은' && SC.josa('서울') === '은' &&
+      SC.josa('대구') === '는' && SC.josa('인천') === '은' && SC.josa('제주') === '는',
+    SC && typeof SC.josa === 'function' ? ['부산', '서울', '대구', '인천', '제주'].map(SC.josa) : null);
+  const sorted = SC ? SC.sort(['부산', '서울', '대구', '경기', '인천', '광주']) : [];
+  ok('B6 수도권 먼저, 나머지는 상대 순서 그대로', sorted.join(',') === '서울,경기,인천,부산,대구,광주', sorted);
+  const input = ['부산', '서울'];
+  if (SC) SC.sort(input);
+  ok('B7 정렬은 입력 배열을 바꾸지 않는다', input.join(',') === '부산,서울', input);
+  const parkTags = SC ? SC.regionTags('park') : [];
+  ok('B8 박서준 지역 태그 = 강남구·서초구(수도권)', parkTags.length === 2 &&
+    parkTags[0].name === '강남구' && parkTags[1].name === '서초구' &&
+    parkTags.every((r) => r.open === true), parkTags);
+  const kimTags = SC ? SC.regionTags('kim') : [];
+  ok('B9 부산 선생님 지역 태그 = 준비 중 권역', kimTags.length === 2 && kimTags[0].name === '해운대구' && kimTags.every((r) => r.open === false), kimTags);
+  const parkAvail = SC ? SC.availability('park') : null;
+  ok('B10 가능 시간 태그 = 요일·시간대 두 칸', !!parkAvail && parkAvail.tags.length === 2 &&
+    parkAvail.tags[0].label === '월·수·금' && parkAvail.tags[1].label === '오전·오후', parkAvail);
+  ok('B11 가능 시간 한 줄', !!parkAvail && parkAvail.line === '월·수·금 오전·오후', parkAvail && parkAvail.line);
+
+  /* ── 3) 예약 1단계 — 수도권 안내·비수도권 오픈 알림 ────────────────── */
+  const B = makeDom();
+  await waitBooted(B.window);
+  const bd = B.doc;
+  click(bd.querySelector('[data-login="customer"]'));
+  await sleep(300);
+  click(bd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
+  await sleep(260);
+  const lead = bd.querySelector('#bookScopeLead');
+  ok('C1 1단계 수도권 안내 한 줄', !!lead && /수도권\(서울·경기·인천\)/.test(lead.textContent) && /오픈/.test(lead.textContent),
+    lead && lead.textContent);
+  const chips = Array.from(bd.querySelectorAll('#provinceQuick [data-prov]')).map((b) => b.getAttribute('data-prov'));
+  ok('C2 빠른 선택은 수도권이 먼저', chips.slice(0, 3).join(',') === '서울,경기,인천' && chips.length === 7, chips);
+  ok('C3 처음에는 오픈 알림 상자가 숨겨져 있다', bd.querySelector('#bookScopeNote').hidden === true);
+  setSel(bd, bd.querySelector('#bookProvince'), '부산');
+  await sleep(60);
+  const st1 = B.window.__ttokttokModel.bookScope();
+  ok('C4 부산 선택 → 오픈 알림 상자', st1.note === true && /부산/.test(st1.title), st1);
+  ok('C5 부산은 조사까지 맞게 — "부산은 선생님을 모으고 있어요"', /부산은 선생님을 모으고 있어요/.test(st1.title), st1.title);
+  ok('C6 알림 버튼 문구', /오픈 알림 받기/.test(st1.button) && st1.disabled === false, st1.button);
+  ok('C7 시·도 기본옵션 17개+안내 유지(전국 구조 그대로)', bd.querySelectorAll('#bookProvince option').length === 18);
+  click(bd.querySelector('#bookScopeNotify'));
+  await sleep(80);
+  const st2 = B.window.__ttokttokModel.bookScope();
+  ok('C8 알림 신청 → 완료 상태·기기에 기록', /알림 신청 완료/.test(st2.button) && st2.disabled === true &&
+    st2.notified.some((k) => k.indexOf('부산|') === 0), st2);
+  setSel(bd, bd.querySelector('#bookProvince'), '서울');
+  await sleep(60);
+  ok('C9 서울 선택 → 상자 다시 숨김', B.window.__ttokttokModel.bookScope().note === false);
+  /* 비수도권이어도 예약은 막지 않는다 — 필수 항목을 채우면 2단계로 간다 */
+  setSel(bd, bd.querySelector('#bookProvince'), '부산');
+  await sleep(40);
+  setSel(bd, bd.querySelector('#bookDistrict'), '해운대구');
+  bd.querySelector('#bookAddress').value = '우동 123-4';
+  bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
+  click(bd.querySelector('#bookSyms [data-val="뇌졸중·편마비"]'));
+  click(bd.querySelector('[data-next="1"]'));
+  await sleep(200);
+  ok('C10 비수도권도 예약 진행은 막지 않는다(2단계로)', bd.querySelector('#wstep-2').classList.contains('is-active'),
+    bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);
+
+  /* ── 4) 선생님 찾기 — 권역 칩·안내·카드/시트 태그 ───────────────────── */
+  const C = makeDom();
+  await waitBooted(C.window);
+  const cd = C.doc;
+  click(cd.querySelector('[data-login="customer"]'));
+  await sleep(300);
+  click(cd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
+  await sleep(500);
+  const zone = Array.from(cd.querySelectorAll('#regionFilters [data-reg]')).map((b) => b.textContent.trim());
+  ok('D1 권역 칩 — 전국·수도권 먼저', zone[0] === '전국' && zone[1] === '수도권', zone);
+  ok('D2 수도권 우선 안내 한 줄', /수도권\(서울·경기·인천\)/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
+  const first = cd.querySelector('#teacherList .teacher');
+  const foot = first ? first.querySelector('.t-avail') : null;
+  ok('D3 카드 꼬리에 가능 시간(요일·시간대)', !!foot && /월·수·금 오전·오후/.test(foot.textContent), foot && foot.textContent);
+  ok('D4 카드 태그는 전문분야 3개 그대로', first && first.querySelectorAll('.t-tags .tag').length === 3,
+    first && first.querySelectorAll('.t-tags .tag').length);
+  ok('D5 카드 지역 줄 그대로(방문)', /방문/.test((first.querySelector('.t-region') || {}).textContent || ''));
+  click(first.querySelector('[data-teacher-open]'));
+  await sleep(220);
+  const rt = Array.from(cd.querySelectorAll('#teacherRegionTags .tag')).map((x) => x.textContent);
+  ok('D6 시트 지역 태그 — 수도권·강남구·서초구', rt.join(',') === '수도권,강남구,서초구', rt);
+  ok('D7 시트 지역 문장은 그대로 남는다', /서울 강남구 대치동/.test((cd.querySelector('#teacherSheetBody') || {}).textContent || ''));
+  ok('D8 시트에 지역 태그 줄 클래스(인라인 스타일 아님)',
+    !!cd.querySelector('#teacherRegionTags') && !/(style=)/.test(cd.querySelector('#teacherRegionTags').outerHTML));
+  click(cd.querySelector('#teacherSheet [data-sheet-close]') || cd.querySelector('#teacherSheet'));
+  await sleep(120);
+
+  /* ── 5) CSS — 768 회차권 2열 · 1024 1단계 두 열 · 죽은 규칙 0 ───────── */
+  ok('E1 768px 이상 회차권 목록은 두 열', /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF),
+    CSSF.slice(CSSF.indexOf('#passList{display:grid'), CSSF.indexOf('#passList{display:grid') + 120));
+  ok('E2 두 열 카드는 줄 높이를 맞춘다', /#passList\.pass\{margin-bottom:0;height:100%\}/.test(CSSF));
+  ok('E3 1024px 이상 1단계는 시·도/시·군·구 두 열', /@media\(min-width:1024px\)\{#wstep-1\.form\{display:grid;grid-template-columns:1fr1fr;column-gap:18px;align-items:start\}/.test(CSSF));
+  ok('E4 주소·증상·담당 선생님·알림 상자는 전폭', /#wstep-1\.form>#f-bookAddress,#wstep-1\.form>#f-bookSyms,#wstep-1\.form>\.field\.mb-0,#wstep-1\.form>#bookScopeNote\{grid-column:1\/-1\}/.test(CSSF));
+  ok('E5 수도권 안내·알림 상자 클래스', /\.scope-lead\{/.test(CSSF) && /\.scope-note\{display:flex/.test(CSSF) && /\.scope-note\.btn\{flex:00auto;width:auto/.test(CSSF));
+  ok('E6 지역 태그 줄은 클래스(굵기·여백 인라인 0)', /\.sheet-tagrow\{flex-wrap:wrap;margin-bottom:6px\}/.test(CSSF));
+  const dead = ['.side-card', '.side-label', '.side-list', '.sc-title', '.hero62', '.hero62-img',
+    '.hero64{', '.hero64-img', '.gate-cta2', '.hero64-cap .gate64-tip'];
+  ok('E7 @media 안팎에 남은 죽은 선택자 0', dead.every((s) => !CSSF.includes(s.replace(/\s+/g, ''))),
+    dead.filter((s) => CSSF.includes(s.replace(/\s+/g, ''))));
+  ok('E8 살아 있는 첫 화면 제목 규칙은 그대로(.hero64-cap)', /\.hero64-cap\{/.test(CSSF) && /\.gate68\.hero64-capb\{/.test(CSSF));
+  ok('E9 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
+  ok('E10 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
+
+  /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ───────────────────────── */
+  ok('F1 회당 90,000원', /90,000원/.test(HTML));
+  ok('F2 선생님 70,000원', /70,000원/.test(HTML));
+  ok('F3 수수료 22.2%', /22\.2%/.test(HTML));
+  ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
+  ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
+  ok('F6 회차권 4·8·12회 금액 불변', /320,000/.test(HTML) && /592,000/.test(HTML) && /840,000/.test(HTML));
+  const bytes = Buffer.byteLength(HTML, 'utf8');
+  ok('F7 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
+
+  console.log('\napp.v77.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
+  if (fails.length) {
+    console.log('FAILURES:');
+    fails.forEach((f) => console.log(' - ' + f));
+    process.exit(1);
+  }
+}
+
+run().catch((e) => { console.error(e); process.exit(1); });

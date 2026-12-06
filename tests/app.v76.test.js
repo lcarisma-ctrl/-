@@ -91,15 +91,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v76',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v77',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v76">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v77">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 365,632자(v75 370,033 → @media 안쪽 5,873자 정리 후 + v76 규칙)', STYLE.length === 365632, STYLE.length);
+  ok('B1 CSS 365,632자 이하(v76이 @media 안쪽 5,873자 정리 → v77이 다시 8,417자 정리)', STYLE.length <= 365632, STYLE.length);
   ok('B2 예산 여유 26,000자 이상', 392000 - STYLE.length >= 26000, 392000 - STYLE.length);
-  ok('B3 @media 블록 수가 줄었다(103 → 101, 빈 블록 5개 삭제)', (STYLE.match(/@media/g) || []).length === 101,
+  ok('B3 @media 블록 수(103 → 101, v77 2개 추가·빈 1개 삭제 → 102)', (STYLE.match(/@media/g) || []).length === 102,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -164,7 +164,7 @@ async function run() {
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('F2 index.html v75(1,884,013B) 대비 +10KB 이내(점 span·감춤 코드 + CSS 41절)', bytes - 1884013 < 10240, bytes - 1884013);
+  ok('F2 index.html v75(1,884,013B) 대비 +20KB 이내(v77 수도권 안내·2열·태그 포함)', bytes - 1884013 < 20480, bytes - 1884013);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

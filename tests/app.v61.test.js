@@ -101,7 +101,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v61', /<meta name="app-version" content="v76">/.test(HTML));
+  ok('V61-01 meta v61', /<meta name="app-version" content="v77">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   ok('V61-04 공개 설정은 똑똑쌤 프로젝트뿐', /yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
@@ -289,7 +289,7 @@ async function run() {
   /* ── 10) 접근성·크기 ─────────────────────────────────────── */
   const css = (HTML.match(/<style>[\s\S]*?<\/style>/g) || []).join('');
   ok('V61-95 본문 17px 이상(가입 화면)', /\.su-desc\{font-size:var\(--fs-17\)/.test(css));
-  ok('V61-96 버튼 56px 이상', /\.su-cta\{[^}]*min-height:58px/.test(css) && /\.gate-cta2\{[^}]*min-height:56px/.test(css));
+  ok('V61-96 버튼 56px 이상(v77: 죽은 .gate-cta2 대신 지금 첫 화면 주 버튼 .gate68 .gate-cta)',/\.su-cta\{[^}]*min-height:58px/.test(css) && /\.gate68 \.gate-cta\{[^}]*min-height:58px/.test(css));
   ok('V61-97 터치 44px 이상(링크·선택)', /\.su-link\{[^}]*min-height:44px/.test(css) && /\.su-opt\{[^}]*min-height:44px/.test(css));
   ok('V61-98 320px에서도 6칸이 들어간다', /@media\(max-width:340px\)[\s\S]{0,200}\.su-code\{gap:5px\}/.test(css));
 

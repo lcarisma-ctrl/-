@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v76">
+<meta name="app-version" content="v77">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -608,11 +608,6 @@ a{color:inherit}
 .step-item span{display:block;font-size:var(--fs-13);color:var(--text-muted);margin-top:2px;line-height:1.5}
 
 /* two-side value cards */
-.side-card.is-tp{background:linear-gradient(158deg,var(--navy-600) 0%,var(--navy-800) 100%);color:var(--on-dark);border-color:transparent;box-shadow:0 16px 30px -20px var(--shade-navy-4)}
-.side-card.is-tp .side-label{color:var(--on-dark-blue)}
-.side-card.is-tp .side-list{color:var(--on-dark-3)}
-.side-card.is-tp .side-list li::before{background:var(--veil-4)}
-.side-card.is-tp .side-list b{color:var(--on-dark)}
 
 /* partner banner */
 
@@ -4094,7 +4089,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 .tut-themepv .tp-dark{background:#0B1119;color:#EEF3FA;border-color:var(--line-strong)}
 
 /* 30-1. 시작 화면 — 히어로 */
-.hero62.is-noimg .hero62-img{display:none}
 
 /* 30-2. 신뢰 칩 — 4장 카드 대신 2×2 작은 칩(v56의 낮은 면·21px 아이콘 규칙 유지) */
 
@@ -4111,9 +4105,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
      · 본문 17~18px · 버튼 56px · 터치 44px · 한 화면 입력 칸 2개 이하
      기존 클래스(.gate-cta·.gate-link·.sheet·.input)는 그대로 두고 덧붙이기만 한다.
    ───────────────────────────────────────────────────────────────────── */
-.gate-cta2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:10px;border-radius:15px;background:var(--surface);border:1.5px solid var(--line-strong);color:var(--ink-title);font-size:var(--fs-18);font-weight:800;letter-spacing:-.03em;box-shadow:0 1px 2px var(--shade-1);transition:transform .12s var(--ease)}
-.gate-cta2:active{transform:scale(.985)}
-.gate-cta2 .ic{width:20px;height:20px;stroke-width:1.7;color:var(--ink-blue-2)}
 
 /* hidden 속성이 클래스의 display 보다 약해 보이던 곳 — 모드에 따라 확실히 감춘다 */
 #gatePhoneBlock[hidden],#gateRoles[hidden],#gateRoleNote[hidden],#gateOtherPhone[hidden],
@@ -4171,13 +4162,11 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 /* v61 · 버튼이 둘로 늘어 시작 화면이 길어졌다 — 흔한 휴대폰 높이(≤880px)에서 한 판에 들어오게 */
 @media(max-height:880px){
   .gate-bottom{padding-top:12px}
-  .gate-cta2{margin-top:8px}
 }
 @media(max-height:700px){
   .gate{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   .gate-bottom{padding-top:12px}
   .gate-cta{min-height:52px;font-size:var(--fs-16h)}
-  .gate-cta2{min-height:52px;font-size:var(--fs-16h);margin-top:8px}
   .gate-legal{margin-top:6px;font-size:var(--fs-11);line-height:1.45}
   .gate-links{margin-top:4px}
 }
@@ -4187,9 +4176,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
   .su-code{gap:5px}
   .su-code input{height:54px;font-size:var(--fs-21);border-radius:12px}
   .su-input{font-size:var(--fs-19)}
-}
-@media(max-height:600px){
-  .gate-cta2{min-height:52px;font-size:var(--fs-16h)}
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -4353,8 +4339,6 @@ html[data-theme="dark"] body .chip.is-on,html[data-theme="dark"] body .pick.is-o
 .gate-inner{max-width:392px}
 .gate-bottom{margin-top:auto;padding-top:12px}
 .gate-cta{min-height:54px;border-radius:16px;font-size:calc(17px * var(--fs-scale));font-weight:800;letter-spacing:-.03em;box-shadow:0 14px 28px -18px var(--shade-blue)}
-.gate-cta2{min-height:52px;margin-top:9px;border-radius:16px;font-size:calc(15.5px * var(--fs-scale));font-weight:800;border:1px solid var(--line-ctl);background:var(--surface);color:var(--ink);box-shadow:none}
-html[data-theme="dark"] .gate-cta2{border-color:var(--line-ctl)}
 .q-dot{color:var(--ink-faint-2)}
 .gate-legal{margin-top:8px;font-size:calc(11px * var(--fs-scale));line-height:1.6;color:var(--ink-caption)}
 @media(max-height:760px){
@@ -4365,7 +4349,6 @@ html[data-theme="dark"] .gate-cta2{border-color:var(--line-ctl)}
   .gate{padding-top:calc(10px + env(safe-area-inset-top))}
   .gate-bottom{padding-top:10px}
   .gate-cta{min-height:50px;border-radius:14px;font-size:calc(16px * var(--fs-scale))}
-  .gate-cta2{min-height:48px;margin-top:7px;border-radius:14px;font-size:calc(14.5px * var(--fs-scale))}
   .gate-legal{margin-top:8px;font-size:calc(10.5px * var(--fs-scale));line-height:1.5}
 }
 
@@ -4436,7 +4419,7 @@ body.on-mypage #appHeader{display:flex}
 }
 
 /* 31-12. 짙은 면이던 요약 카드를 흰 카드로 — 화면마다 검은 덩어리가 눈을 먼저 잡아끌지 않게 */
-.patient,.tp-hero,.admin-hero,.profile,.wallet-card,.side-card.is-tp,.notice{
+.patient,.tp-hero,.admin-hero,.profile,.wallet-card,.notice{
   background:var(--surface);color:var(--ink);border:1px solid var(--line-card);box-shadow:var(--sh-card);border-radius:var(--r-card)
 }
 .patient,.tp-hero,.profile{padding:18px}
@@ -4474,9 +4457,6 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 #homeSummaryCard::before{display:none}
 .hs-hero .hs-rows,.hs-hero .hs-guide{border-top-color:var(--line-card)}
 #homeSummaryCard .hs-chips .status{background:var(--tint-teal);color:var(--ink-teal);border-color:transparent}
-.side-card.is-tp{color:var(--ink)}
-.side-card.is-tp b,.side-card.is-tp .sc-title{color:var(--ink-title)}
-.side-card.is-tp span,.side-card.is-tp p{color:var(--ink-caption)}
 .wallet-card{color:var(--ink)}.wallet-card b{color:var(--ink-title)}
 .wallet-top{color:var(--ink-caption)}
 .wallet-name{color:var(--ink-title)}
@@ -4520,16 +4500,11 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 /* 32-1. 첫 화면 — 브랜드 · 사진 · 두 줄 · 여백 · 버튼 둘 */
 .gate64{padding:calc(12px + env(safe-area-inset-top)) 22px calc(12px + env(safe-area-inset-bottom));background:var(--surface)}
 .gate64 .gate-inner{max-width:440px;width:100%}
-.hero64.is-noimg .hero64-img{display:none}
 .hero64-cap{margin-top:clamp(20px,3.4vh,34px);text-align:center}
 .hero64-cap b{display:block;font-size:var(--fs-26);line-height:1.33;font-weight:800;letter-spacing:-.045em;color:var(--ink-title);word-break:keep-all}
 .hero64-cap p{margin:12px 0 0;font-size:var(--fs-14);font-weight:600;color:var(--ink-caption);letter-spacing:-.01em}
-.hero64-cap .gate64-tip{margin-top:10px;font-size:var(--fs-13h);font-weight:800;color:var(--ink-link);letter-spacing:-.02em}
 .gate64 .gate-bottom{margin-top:auto;padding-top:clamp(18px,3.4vh,30px)}
 .gate64 .gate-cta{min-height:54px;height:54px;border-radius:14px;font-size:var(--fs-17);letter-spacing:-.03em}
-.gate64 .gate-cta2{min-height:54px;height:54px;border-radius:14px;font-size:var(--fs-17);letter-spacing:-.03em;margin-top:10px;
-  border:1px solid var(--line-ctl);box-shadow:none;background:var(--surface);color:var(--ink-title)}
-.gate64 .gate-cta2 .ic{width:19px;height:19px}
 .gate64 .q-dot{color:var(--ink-disabled);font-size:var(--fs-11)}
 .gate64 .gate64-region{display:inline-flex;align-items:center;gap:4px}
 .gate64 .gate64-region .ic{width:13px;height:13px;color:var(--ink-caption);stroke-width:1.8}
@@ -4545,7 +4520,6 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 @media(max-height:690px){
   .hero64-cap{margin-top:14px}
   .hero64-cap b{font-size:var(--fs-22)}
-  .hero64-cap .gate64-tip{margin-top:8px;font-size:var(--fs-12h)}
   .gate64 .gate-bottom{padding-top:12px}
   .gate64 .gate-legal{margin-top:8px}
 }
@@ -4553,8 +4527,7 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
   .hero64-cap{margin-top:12px}
   .hero64-cap b{font-size:var(--fs-20);line-height:1.28}
   .hero64-cap p{margin-top:6px;font-size:var(--fs-12h)}
-  .gate64 .gate-cta,.gate64 .gate-cta2{height:50px;min-height:50px;font-size:var(--fs-16)}
-  .hero64-cap .gate64-tip{display:none}
+  .gate64 .gate-cta{height:50px;min-height:50px;font-size:var(--fs-16)}
   .gate64 .gate-legal{margin-top:6px;font-size:var(--fs-10)}
 }
 @media(min-width:720px) and (min-height:600px){
@@ -5330,6 +5303,37 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   #teacherList > .teacher .t-foot{margin-top:auto}
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+   42. v77 · 수도권 우선 오픈 · 768 이상 회차권 2열 · 4단계 여백
+   42-1. 초기 오픈은 수도권(서울·경기·인천)부터(2026-12-06 확정). 빠른 선택 위 한 줄과,
+         비수도권을 골랐을 때의 오픈 알림 상자. 새 색은 만들지 않고 기존 면 토큰만 쓴다. */
+.scope-lead{margin:0 0 8px;color:var(--ink-caption);word-break:keep-all;line-height:1.5}
+.scope-lead b{color:var(--ink-title);font-weight:800}
+.scope-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 13px;margin:0 0 14px;
+  border-radius:14px;background:var(--surface-2)}
+.scope-note-t{flex:1 1 190px;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.scope-note-t b{font-size:var(--t-meta);font-weight:800;color:var(--ink-title);word-break:keep-all}
+.scope-note-t span{font-size:var(--t-micro);line-height:1.5;color:var(--ink-caption);word-break:keep-all}
+.scope-note .btn{flex:0 0 auto;width:auto;min-height:44px;font-size:var(--t-micro)}
+/* 선생님 시트 지역 태그 줄 — 인라인 대신 클래스(굵기·여백 인라인 0 규칙) */
+.sheet-tagrow{flex-wrap:wrap;margin-bottom:6px}
+
+/* 42-2. 768px 이상 예약 3단계 — 회차권 카드가 650~760px 한 줄을 다 차지해 라벨과
+         금액이 590~670px 떨어져 장부처럼 보였다. 두 열로 놓아 눈이 오가며 비교하게. */
+@media(min-width:768px){
+  #passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  #passList .pass{margin-bottom:0;height:100%}
+}
+
+/* 42-3. 1024px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만
+         높이 875px이었다(1280 화면 폭에서 선택 칸 두 개가 760px씩). 짝지을 칸만 나란히. */
+@media(min-width:1024px){
+  #wstep-1 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+  #wstep-1 .form > #f-bookAddress,
+  #wstep-1 .form > #f-bookSyms,
+  #wstep-1 .form > .field.mb-0,
+  #wstep-1 .form > #bookScopeNote{grid-column:1/-1}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5739,11 +5743,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="rail-label" id="railLabelReg" aria-hidden="true">권역</p>
       <div class="chips" id="regionFilters" role="tablist" aria-label="활동 권역 필터">
         <button class="chip is-on" type="button" data-reg="all" role="tab" aria-selected="true">전국</button>
-        <button class="chip" type="button" data-reg="수도권" role="tab" aria-selected="false">서울·경기</button>
+        <button class="chip" type="button" data-reg="수도권" role="tab" aria-selected="false">수도권</button>
         <button class="chip" type="button" data-reg="영남" role="tab" aria-selected="false">부산·대구</button>
         <button class="chip" type="button" data-reg="충청" role="tab" aria-selected="false">대전·충청</button>
         <button class="chip" type="button" data-reg="호남" role="tab" aria-selected="false">광주·전라</button>
       </div>
+      <!-- v77 · 수도권 먼저 오픈 — 전국 검색은 그대로 두고, 먼저 열린 권역을 한 줄로 알린다 -->
+      <p class="fine scope-hint" id="regionScopeHint">지금은 수도권(서울·경기·인천)부터 채우고 있어요.</p>
       </div><!-- /tt46-col (레일) -->
       <div class="tt46-col" id="teacherMainCol">
       <!-- v60 · ⑤ '왜 이 선생님인지' 근거 — 지역·전문분야·경력·후기·재방문을 후보 3명과 나란히 -->
@@ -5825,6 +5831,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="fine fw-700" id="rebookBanner" role="status" style="margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--tint-blue);color:var(--ink-navy-5)" hidden></p>
           <p class="wstep-title">어디로 갈까요?</p>
           <p class="wstep-sub">지역과 불편한 곳만 고르세요.</p>
+          <!-- v77 · 수도권(서울·경기·인천)부터 문을 열었다 — 빠른 선택은 늘 수도권이 앞이다. -->
+          <p class="fine scope-lead" id="bookScopeLead">지금은 <b>수도권(서울·경기·인천)</b>부터 열었어요. 다른 지역은 오픈 준비 중이에요.</p>
           <div class="chips" id="provinceQuick" role="group" aria-label="자주 찾는 시·도">
             <button class="chip" type="button" data-prov="서울">서울</button>
             <button class="chip" type="button" data-prov="경기">경기</button>
@@ -5849,6 +5857,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <option value="">시·도를 먼저 선택</option>
               </select>
               <p class="err">시·군·구를 선택해 주세요.</p>
+            </div>
+
+            <!-- v77 · 비수도권을 골랐을 때: 막지 않고, 지금 열린 곳과 오픈 알림을 함께 안내한다 -->
+            <div class="scope-note" id="bookScopeNote" role="status" aria-live="polite" hidden>
+              <p class="scope-note-t"><b id="bookScopeTitle">아직 오픈 준비 중이에요</b><span id="bookScopeDesc">지금은 수도권(서울·경기·인천)에서 방문할 수 있어요.</span></p>
+              <button class="btn btn-outline btn-sm" type="button" id="bookScopeNotify">오픈 알림 받기</button>
             </div>
 
             <div class="field" id="f-bookAddress">
@@ -9049,6 +9063,68 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var kids = regionChildren(did, 'dong');
       for (var i = 0; i < kids.length; i++) { if (s.indexOf(kids[i].name) !== -1) return kids[i].id; }
       return '';
+    }
+
+    /* ================= v77 · 수도권 우선 오픈 범위 =================
+       초기 오픈은 수도권(서울·경기·인천)부터 채우고 전국으로 넓힌다(2026-12-06 19:16 확정).
+       전국 검색·프로필 구조는 그대로 두고, '먼저 열린 지역'을 정렬·안내·태그로만 표현한다.
+       (결제·매칭·단가는 건드리지 않는다 — 오픈 범위는 화면 안내의 기준일 뿐이다.) */
+    var SERVICE_SCOPE_VERSION = 'v77';
+    var OPEN_PROVINCES = ['서울', '경기', '인천'];
+    var SCOPE_HUB_LABEL = '수도권';
+    function isOpenProvince(province) {
+      return OPEN_PROVINCES.indexOf(String(province == null ? '' : province).trim()) !== -1;
+    }
+    /* 받침에 따라 '은/는' — '부산는' 같은 조사 오류를 화면에서 없앤다. */
+    function josaTopic(word) {
+      var s = String(word == null ? '' : word).trim();
+      if (!s) return '은';
+      var c = s.charCodeAt(s.length - 1);
+      if (!(c >= 0xAC00 && c <= 0xD7A3)) return '은';
+      return ((c - 0xAC00) % 28 === 0) ? '는' : '은';
+    }
+    function serviceScopeOf(province) {
+      var p = String(province == null ? '' : province).trim();
+      var open = isOpenProvince(p);
+      return {
+        province: p, open: open,
+        label: open ? SCOPE_HUB_LABEL + ' 오픈' : '오픈 준비 중',
+        shortLabel: open ? '오픈 중' : '준비 중',
+        note: open ? '' : (p || '이 지역') + josaTopic(p) + ' 아직 오픈 준비 중이에요. 지금은 서울·경기·인천에서 방문할 수 있어요.'
+      };
+    }
+    /* 수도권을 앞으로 — 나머지의 상대 순서는 그대로 둔다(화면마다 같은 규칙). */
+    function sortProvincesByScope(list) {
+      var src = Array.isArray(list) ? list.slice() : [];
+      return src.filter(isOpenProvince).concat(src.filter(function (p) { return !isOpenProvince(p); }));
+    }
+    /* 선생님의 가능 요일·시간대 → 태그 [{kind,label}]. 데이터가 없으면 요약 문구 하나. */
+    function teacherAvailabilityTags(t) {
+      var days = Array.isArray(t && t.availableDays) ? t.availableDays.filter(Boolean) : [];
+      var times = Array.isArray(t && t.availableTimes) ? t.availableTimes.filter(Boolean) : [];
+      var out = [];
+      if (days.length) out.push({ kind: 'days', label: days.join('·') });
+      if (times.length) out.push({ kind: 'times', label: times.join('·') });
+      if (!out.length && t && t.availableSummary) out.push({ kind: 'summary', label: String(t.availableSummary) });
+      return out;
+    }
+    function teacherAvailabilityLine(t) {
+      return teacherAvailabilityTags(t).map(function (x) { return x.label; }).join(' ');
+    }
+    /* 선생님 담당 지역 → 시·군·구 태그 [{id,province,name,open,scope}] (최대 3). */
+    function teacherRegionTags(t) {
+      var out = [], seen = {};
+      teacherRegionIds(t || {}).forEach(function (id) {
+        var p = regionPath(id);
+        if (!p) return;
+        var name = p.district || p.name;
+        var key = String(p.province || '') + '|' + name;
+        if (!name || seen[key]) return;
+        seen[key] = true;
+        var open = isOpenProvince(p.province);
+        out.push({ id: id, province: p.province || '', name: name, open: open, scope: open ? 'open' : 'preparing' });
+      });
+      return out.slice(0, 3);
     }
 
     /* 선생님 활동 지역 문자열('서울 강남 · 서초') → 정규화 토큰 */
@@ -13576,6 +13652,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       weekRangeOf: weekRangeOf,
       hoursUntil: hoursUntil,
       regionPath: regionPath,
+      /* v77 · 수도권 우선 오픈 범위·지역/시간 태그 */
+      SERVICE_SCOPE_VERSION: SERVICE_SCOPE_VERSION,
+      serviceScopeVersion: SERVICE_SCOPE_VERSION,
+      openProvinces: OPEN_PROVINCES.slice(),
+      isOpenProvince: isOpenProvince,
+      josaTopic: josaTopic,
+      serviceScopeOf: serviceScopeOf,
+      sortProvincesByScope: sortProvincesByScope,
+      teacherAvailabilityTags: teacherAvailabilityTags,
+      teacherAvailabilityLine: teacherAvailabilityLine,
+      teacherRegionTags: teacherRegionTags,
       regionAncestorIds: regionAncestorIds,
       regionChildren: regionChildren,
       regionTextOf: regionTextOf,
@@ -15475,10 +15562,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        카드는 이름·지역이 몇 줄로 접히느냐에 따라 높이가 달라지므로, 넓이 구간을 카드 배치가
        바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
     var SKEL_HEIGHTS = {
-      /* v74: 320에서 카드 꼬리가 두 줄(v74) — lg 353→362 · xl 378→387 실측 */
-      320: [311, 362, 387], 340: [292, 338, 368], 360: [272, 325, 358], 375: [253, 295, 348],
-      390: [248, 286, 318], 414: [235, 283, 308], 430: [230, 280, 305], 768: [261, 301, 361],
-      1024: [253, 289, 349], 1100: [240, 275, 330], 1200: [215, 235, 280], 1280: [203, 216, 232]
+      /* v77: 카드 꼬리에 '가능 요일·시간'이 들어가 320 이하에서는 두 줄 — Chromium 재실측 */
+      320: [325, 362, 388], 340: [303, 350, 371], 360: [272, 341, 386], 375: [253, 295, 365],
+      390: [248, 286, 335], 414: [235, 283, 308], 430: [208, 283, 304], 768: [265, 305, 393],
+      1024: [257, 293, 385], 1100: [230, 265, 304], 1200: [199, 228, 284], 1280: [207, 220, 236]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -15944,6 +16031,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var km = teacherKmOf(t);
     var tagList = trust.topTags.map(function (x) { return x.label; });
     t.tags.forEach(function (x) { if (tagList.indexOf(x) === -1) tagList.push(x); });
+    /* v77 · 가능 요일·시간은 꼬리 한 줄에 — 카드 태그는 전문분야 3개를 그대로 둔다
+       (지역은 위 .t-region 줄이, 시간은 .t-avail이 맡아 '지역·시간'이 한눈에 보인다). */
+    var availLine = TtModel.teacherAvailabilityLine ? TtModel.teacherAvailabilityLine(t) : '';
     /* v49 · 카드 열기와 찜(하트)은 '형제' 버튼 — role=button 안에 버튼을 넣지 않는다.
        열기 버튼(.t-open)이 카드 전체를 덮고, 하트는 그 위(z-index)에 따로 선다. */
     return '' +
@@ -15962,7 +16052,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="t-tags">' + tagList.slice(0, 3).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
         '<div class="t-foot">' +
           '<span class="t-more">프로필 · 후기 보기 ' + icon('chev-r') + '</span>' +
-          '<span class="t-avail">1회 60분 · 이동비 없음</span>' +
+          '<span class="t-avail">' + (availLine ? esc(availLine) + ' · 1회 60분' : '1회 60분 · 이동비 없음') + '</span>' +
         '</div>' +
         heartHtml(t.id) +
       '</article>';
@@ -16122,6 +16212,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!nearProvince) nearProvince = nearSchoolProvince();
     var provs = PROVINCES.filter(function (p) { return nearDistrictNamesFor(p).length > 0; });
     if (!provs.length) provs = [nearProvince];
+    provs = TtModel.sortProvincesByScope(provs);   /* v77 · 수도권 먼저 */
     if (provs.indexOf(nearProvince) === -1) nearProvince = provs[0];
     var dists = nearDistrictNamesFor(nearProvince);
     if (dists.indexOf(nearDistrict) === -1) nearDistrict = dists[0] || '';
@@ -16308,6 +16399,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.maxWeeklyVisits) availExtra.push('주 ' + t.maxWeeklyVisits + '회까지 방문');
     if (t.firstAvailable) availExtra.push(TtFmt.dateFull(t.firstAvailable) + '부터 방문 가능');
     var regionText = TtModel.publicRegionText(t) || t.regions;
+    /* v77 · 지역을 시·군·구 태그로 나눠 보여 준다(문장은 그대로 남긴다) — '수도권'은 지금 열린 권역 표시. */
+    var regionTags = TtModel.teacherRegionTags ? TtModel.teacherRegionTags(t) : [];
+    var regionTagHtml = regionTags.length
+      ? '<div class="t-tags sheet-tagrow" id="teacherRegionTags">' +
+          '<span class="tag">' + (regionTags.some(function (r) { return r.open; }) ? '수도권' : '오픈 준비 중') + '</span>' +
+          regionTags.map(function (r) { return '<span class="tag">' + esc(r.name) + '</span>'; }).join('') +
+        '</div>'
+      : '';
     /* v29 · 신뢰 배지 — 별점·후기 수·완료 방문·재방문·대표 태그·검증을 한 블록에 모은다. */
     var trust = teacherTrustOf(id);
     var trustHtml = '<div class="sheet-block" id="teacherTrustBlock">' +
@@ -16358,6 +16457,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '</div>' +
       '<div class="sheet-block">' +
         '<p class="sheet-label">' + icon('map-pin') + '방문 가능 지역</p>' +
+        regionTagHtml +
         '<p class="sheet-copy">' + esc(regionText) + ' 방문 · 이동비 0원</p>' +
         (t.transport ? '<p class="sheet-note">이동 수단 ' + esc(t.transport) + '</p>' : '') +
       '</div>';
@@ -17077,17 +17177,64 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   }
 
+  /* v77 · 비수도권 선택 — 예약을 막지 않고 '지금 열린 곳'과 '오픈 알림'을 한 줄로 알린다.
+     알림은 이 기기에만 남긴다(실제 문자·푸시 발송 없음 — 첫 화면 지역 시트와 같은 저장 키). */
+  function scopeNotifyKey(province, district) {
+    return String(province || '') + '|' + String(district || '');
+  }
+  function syncBookScope(scrollInto) {
+    var note = $('#bookScopeNote');
+    if (!note) return;
+    var sc = TtModel.serviceScopeOf(bk.province);
+    var wasHidden = note.hidden;
+    if (!bk.province || sc.open) { note.hidden = true; return; }
+    note.hidden = false;
+    var title = $('#bookScopeTitle'), desc = $('#bookScopeDesc'), btn = $('#bookScopeNotify');
+    /* 데모 데이터에도 비수도권 선생님이 몇 명 있다 — '오픈 준비 중'과 '모으는 중'을 나눠 말한다. */
+    var supply = 0;
+    try { supply = teachersInProvince(sc.province).length; } catch (e) { supply = 0; }
+    if (title) title.textContent = sc.province + TtModel.josaTopic(sc.province) + (supply ? ' 선생님을 모으고 있어요' : ' 아직 오픈 준비 중이에요');
+    if (desc) desc.textContent = supply
+      ? '지금은 수도권(서울·경기·인천)부터 채우고 있어요. 원하시면 오픈 소식을 알려드릴게요.'
+      : '지금은 수도권(서울·경기·인천)에서 방문할 수 있어요. 오픈되면 가장 먼저 알려드릴게요.';
+    if (btn) {
+      var on = isNotified(scopeNotifyKey(bk.province, bk.district));
+      btn.disabled = !!on;
+      btn.classList.toggle('btn-ghost', !!on);
+      btn.classList.toggle('btn-outline', !on);
+      btn.textContent = on ? '알림 신청 완료' : '오픈 알림 받기';
+    }
+    /* 시·군·구 아래에 놓였으므로, 화면 밖이면 한 번만 부드럽게 올려 준다(초안 복원 때는 건너뛴다). */
+    if (scrollInto && wasHidden) {
+      try {
+        var r = note.getBoundingClientRect();
+        if (r.bottom > (window.innerHeight || 0) - 70) note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    }
+  }
   bookProvince.addEventListener('change', function () {
     bk.province = bookProvince.value;
     bk.district = '';
     clearFieldError('f-bookProvince');
     fillDistrictSelect(bookDistrict, bk.province, '시·도를 먼저 선택');
     syncProvinceChips();
+    syncBookScope(true);
   });
   bookDistrict.addEventListener('change', function () {
     bk.district = bookDistrict.value;
     if (bk.district) clearFieldError('f-bookDistrict');
+    syncBookScope(true);
   });
+  (function () {
+    var btn = $('#bookScopeNotify');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!bk.province) return;
+      addNotice(scopeNotifyKey(bk.province, bk.district));
+      syncBookScope();
+      toast(bk.province + ' 오픈 알림을 신청해 두었어요.');
+    });
+  })();
   bookAddress.addEventListener('input', function () { bk.address = bookAddress.value.trim(); clearFieldError('f-bookAddress'); });
   bookTeacher.addEventListener('change', function () { bk.teacherId = bookTeacher.value; renderSlots(); });
   bookName.addEventListener('input', function () { bk.name = bookName.value.trim(); clearFieldError('f-bookName'); });
@@ -17771,6 +17918,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     bookProvince.value = '';
     fillDistrictSelect(bookDistrict, '', '시·도를 먼저 선택');
     bookDistrict.value = '';
+    try { syncBookScope(); } catch (e) {}
     bookAddress.value = '';
     bookTeacher.value = '';
     bookName.value = '';
@@ -17823,6 +17971,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         bookDistrict.value = opts.district;
       }
       syncProvinceChips();
+      try { syncBookScope(); } catch (e) {}
     }
     if (opts.teacherId) {
       bk.teacherId = opts.teacherId;
@@ -23895,7 +24044,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       box.innerHTML =
         '<span class="rr-badge">' + icon('clock') + '오픈 준비 중</span>' +
         '<b class="rr-title">아직 오픈 준비 중이에요</b>' +
-        '<p class="rr-sub">' + esc(where) + '는 선생님을 모으고 있어요.<br>오픈하면 가장 먼저 알려드릴게요.</p>' +
+        '<p class="rr-sub">' + esc(where) + '는 선생님을 모으고 있어요. 지금은 수도권(서울·경기·인천)부터 열고 있어요.<br>오픈하면 가장 먼저 알려드릴게요.</p>' +
         (isNotified(key)
           ? '<button class="btn btn-ghost" type="button" id="regionNotify" disabled>' + icon('check') + '알림 신청 완료</button>'
           : '<button class="btn btn-outline" type="button" id="regionNotify">' + icon('bell') + '오픈 알림 신청하기</button>');
@@ -23926,11 +24075,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     prov.setAttribute('data-ready', '1');
     if (quick) {
       var open = PROVINCES.filter(function (p) { return teachersInProvince(p).length > 0; });
+      /* v77 · 수도권 먼저 — 실제로 활동 중인 지역 안에서만 순서를 바꾼다(목록 자체는 그대로) */
+      open = TtModel.sortProvincesByScope(open);
       quick.innerHTML = open.map(function (p) {
         return '<button type="button" data-region-quick="' + esc(p) + '">' + icon('check') + esc(p) + '</button>';
       }).join('');
       var lead = $('#regionLead');
-      if (lead) lead.textContent = '전국 ' + PROVINCES.length + '개 시·도 가운데 ' + open.length + '개 지역부터 선생님이 활동 중입니다.';
+      if (lead) lead.textContent = '전국 ' + PROVINCES.length + '개 시·도 가운데 ' + open.length + '개 지역부터 선생님이 활동 중입니다. 수도권(서울·경기·인천)을 먼저 채우고 있어요.';
     }
     var saved = readRegion();
     if (saved && saved.province) {
@@ -27312,6 +27463,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     fillDistrictSelect(bookDistrict, bk.province, '시·도를 먼저 선택');
     bk.district = d.district || '';
     bookDistrict.value = bk.district;
+    try { syncBookScope(); } catch (e) {}
     bk.address = d.address || '';
     bookAddress.value = bk.address;
     bk.teacherId = d.teacherId || '';
@@ -27901,6 +28053,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       visitTrack: function () { return Object.assign({}, visitTrack); },
       regionMaster: REGION_MASTER,
       teacherRegions: function () { return TtModel.teacherRegionRows(teachers, REGION_MASTER); },
+      /* v77 · 수도권 우선 오픈 범위 — 계산은 모델, 화면 상태는 bookScope */
+      serviceScope: function () {
+        return {
+          version: TtModel.SERVICE_SCOPE_VERSION,
+          openProvinces: TtModel.openProvinces.slice(),
+          josa: function (w) { return TtModel.josaTopic(w); },
+          of: function (p) { return TtModel.serviceScopeOf(p); },
+          sort: function (list) { return TtModel.sortProvincesByScope(list); },
+          regionTags: function (id) { var t = teacherById(id); return t ? TtModel.teacherRegionTags(t) : []; },
+          availability: function (id) {
+            var t = teacherById(id);
+            return t ? { tags: TtModel.teacherAvailabilityTags(t), line: TtModel.teacherAvailabilityLine(t) } : null;
+          }
+        };
+      },
+      bookScope: function () {
+        var note = $('#bookScopeNote');
+        var title = $('#bookScopeTitle');
+        var btn = $('#bookScopeNotify');
+        return {
+          province: bk.province, district: bk.district,
+          note: !!(note && !note.hidden),
+          title: title ? title.textContent : '',
+          button: btn ? btn.textContent : '',
+          disabled: !!(btn && btn.disabled),
+          notified: regionNotices().slice()
+        };
+      },
       reservations: function () { return account.bookings || []; },
       /* v40 · 날짜 표기 검증용 — 화면과 같은 함수를 그대로 본다 */
       dateLabelOf: function (iso) { return TtModel.dateLabelOf(iso); },

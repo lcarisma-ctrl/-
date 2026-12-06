@@ -453,6 +453,13 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
 
     # 예약 1~3단계
     nav_tab(page, "booking")
+    # v77 · 비수도권을 골랐을 때의 오픈 알림 상자도 같은 기준(넘침·누름 영역·이름·대비)으로 본다
+    page.select_option("#bookProvince", "부산")
+    page.wait_for_timeout(260)
+    audit(page, "booking/scope-note", tag, buckets)
+    ok(tag + "오픈 알림 버튼 44px 이상(비수도권 안내)",
+       page.eval_on_selector("#bookScopeNotify", "el => el.getBoundingClientRect().height") >= 43.5,
+       page.eval_on_selector("#bookScopeNotify", "el => el.getBoundingClientRect().height"))
     page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
