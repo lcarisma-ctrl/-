@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
-<title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
+<title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
 <meta name="app-version" content="v80">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="똑똑쌤">
 <meta name="application-name" content="똑똑쌤">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" sizes="180x180" href="__LOGODATA_SMALL__">
+<link rel="apple-touch-icon" sizes="180x180" href="__LOGODATA__">
 <script>/* v45 · 화면 테마를 첫 페인트 전에 적용한다(깜빡임 없음).
    저장값이 없거나 'system'이면 기기 설정(prefers-color-scheme)을 따른다. */
 (function(){try{
@@ -5573,7 +5573,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 </div>
 
 <aside class="desk-brand" aria-hidden="true">
-  <img class="desk-brand-logo" src="__LOGODATA__" alt="">
+  <img class="desk-brand-logo" src="__LOGODATA_SMALL__" alt="">
   <h2>집에서 만나는<br><em>검증된 재활</em></h2>
   <p>국가면허를 확인한 물리·작업치료사가 직접 방문합니다. 병원 이동 없이, 중개 거품 없이.</p>
   <div class="desk-facts">
@@ -21384,7 +21384,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     html += '<div class="payset-now"><b id="tpPayNow80">' + won(current) + '</b><span>회당</span></div>';
     html += '<input class="payset-range" type="range" id="tpPayRange80" min="' + Number(c.payoutMin) + '" max="' + Number(c.payoutMax) + '" step="1000" value="' + current + '" aria-label="희망 수당" ' + (approved ? '' : 'disabled') + '>';
     html += '<div class="payset-scale"><span>' + won(c.payoutMin) + '</span><span>' + won(c.payoutMax) + '</span></div>';
-    html += '<p class="payset-note">' + icon('lock') + '<span>하한 ' + won(c.payoutMin) + '원 아래로는 설정할 수 없어요. 수수료는 <b>고정 ' + won(c.platformFee) + '</b>이라, 수당을 올려도 똑똑쌤 몫은 그대로예요.</span></p>';
+    html += '<p class="payset-note">' + icon('lock') + '<span>하한 ' + won(c.payoutMin) + ' 아래로는 설정할 수 없어요. 수수료는 <b>고정 ' + won(c.platformFee) + '</b>이라, 수당을 올려도 똑똑쌤 몫은 그대로예요.</span></p>';
     if (changedThisMonth) html += '<p class="payset-warn">이번 달 이미 변경했어요. 다음 변경은 다음 달 1일부터 가능해요.</p>';
     if (pending && pending !== current) html += '<p class="payset-warn">' + won(pending) + '으로 변경 예약됨 · <b>다음 회차권 결제부터</b> 적용(이미 판 회차권 소급 없음)</p>';
     html += '<button class="btn btn-teal btn-sm" type="button" id="tpPaySave80"' + (approved && !changedThisMonth ? '' : ' disabled') + '>희망 수당 저장</button>';
@@ -31637,6 +31637,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var openedBy = null;
     function w(n) { return TT_FEES.won0(n); }
     function pct(v) { return TT_FEES.pct0(v); }
+    function pts(n) { return Number(n || 0).toLocaleString('ko-KR') + 'P'; }
     function card(title, body, extra) {
       return '<div class="rules-card">' + (title ? '<b>' + esc(title) + '</b>' : '') + body + (extra || '') + '</div>';
     }
@@ -31684,7 +31685,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       out += '<h2>2. 수수료 구조 — 고정 ' + w(c.platformFee) + '</h2>' + card('',
         '<p>선생님은 희망 수당을 <b>' + w(c.payoutMin) + '~' + w(c.payoutMax) + '</b> 범위에서 직접 정합니다. 똑똑쌤 수수료는 어떤 경우에도 <b>' + w(c.platformFee) + ' 고정</b>입니다.</p>' + payoutTable() +
         '<ul><li>수당 변경은 <b>월 1회</b>이며, 이미 판 회차권에는 소급하지 않습니다. 변경한 수당은 <b>다음 회차권</b>부터 적용됩니다.</li>' +
-        '<li>하한 ' + w(c.payoutMin) + '원 아래로는 설정할 수 없습니다.</li>' +
+        '<li>하한 ' + w(c.payoutMin) + ' 아래로는 설정할 수 없습니다.</li>' +
         '<li>신규 선생님은 첫 ' + c.newTeacherMaxSessions + '회를 완주하기 전까지 기준가(' + w(c.newTeacherMaxPayout) + ') 이하로만 설정할 수 있습니다.</li>' +
         '<li>' + w(c.premiumPayout) + ' 구간은 서류·방문 검증을 마친 선생님만 설정할 수 있습니다.</li></ul>');
       out += '<h2>3. 선생님 한시 할인</h2>' + card('',
@@ -31700,7 +31701,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<ul><li>1P = 1원. 적립은 <b>결제 확정 ' + c.points.delayDays + '일 뒤</b>입니다(취소·환불 대비).</li>' +
         '<li>선생님 포인트는 결제 시 ' + pct(c.points.teacherPayHalfAt) + ', 회차 ' + pct(0.8) + ' 이상 완주 시 나머지를 적립합니다.</li>' +
         '<li>환자는 회차권 결제에 1P=1원, <b>결제액의 최대 ' + pct(c.points.useMaxPct) + '</b>까지 사용할 수 있습니다. 현금 환급은 되지 않습니다.</li>' +
-        '<li>선생님은 <b>' + w(c.points.teacherWithdrawMin) + 'P부터 ' + w(c.points.teacherWithdrawUnit) + 'P 단위, 월 ' + c.points.teacherWithdrawPerMonth + '회</b> 현금 출금을 신청할 수 있습니다.</li>' +
+        '<li>선생님은 <b>' + pts(c.points.teacherWithdrawMin) + '부터 ' + pts(c.points.teacherWithdrawUnit) + ' 단위, 월 ' + c.points.teacherWithdrawPerMonth + '회</b> 현금 출금을 신청할 수 있습니다.</li>' +
         '<li>포인트는 적립일로부터 <b>' + c.points.expireMonths + '개월</b> 뒤 소멸하며, 소멸 ' + c.points.expireNoticeDays + '일 전에 안내합니다.</li>' +
         '<li>선생님 적립액의 <b>' + pct(c.points.depositBackingPct) + '를 정산 전용 계좌에 현금으로 보관</b>하고, 월 마감 때 적립 잔액과 예치금 잔액을 대사합니다.</li></ul>');
       out += '<h2>6. 단골 등급 — 같은 선생님 유지 혜택</h2>' + card('', loyaltyTable() +
