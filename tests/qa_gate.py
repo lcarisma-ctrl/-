@@ -182,8 +182,8 @@ def step_jsdom():
                            env=dict(os.environ), capture_output=True, text=True)
         return suite, p.returncode, time.time() - t, (p.stdout or "") + (p.stderr or "")
 
-    # v83 · 스위트가 47개로 늘어 25분 상한에 걸렸다 — 6개씩 병렬(검사 항목 그대로).
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    # v83 · 6개 병렬은 메모리 경합으로 각 묶음이 2~4배 느려졌다 — 4개로 되돌린다(검사 항목 그대로).
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs = [ex.submit(one, suite) for suite in JSDOM_SUITES]
         for fut in as_completed(futs):
             suite, code, took, out = fut.result()
