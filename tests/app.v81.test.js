@@ -249,6 +249,11 @@ async function run() {
   ok('V81-73 국가시험원 자격·면허 조회 링크', !!dd.$('#teacherSheetBody a[href*="q-net.or.kr"]'));
   ok('V81-74 면허 확인 문구는 확인 완료 또는 심사 진행 중만', /면허 확인(심사 진행 중|확인 완료 · (물리치료사|작업치료사|간호조무사))/.test(sheet) && !/검증 완료/.test(sheet));
 
+  /* 호칭이 달라도 같은 환자 — 선생님 화면 '어르신'과 기록 '님' */
+  ok('V81-75 호칭이 달라도 같은 환자로 묶인다(어르신/님)',
+    !!V.samePatient && V.samePatient('김순자 님', '김순자 어르신') === true && V.samePatient('김순자 님', '박정호 어르신') === false,
+    V.samePatient ? V.samePatient('김순자 님', '김순자 어르신') + '/' + V.samePatient('김순자 님', '박정호 어르신') : 'no api');
+
   /* 일반 방문에는 관리자 원장이 보이지 않는다 */
   ok('V81-80 일반 방문 — 관리자 원장 숨김', a.$('#adminAll80').hidden === true);
 
