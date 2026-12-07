@@ -18186,7 +18186,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } else rows.push('<div class="fp-row"><span>적립 포인트</span><b>1회권은 적립 없음</b></div>');
       rows.push('<div class="fp-row"><span>포인트 사용</span><b>결제액의 최대 ' + TT_FEES.pct0(c.points.useMaxPct) + '까지 · 1P=1원</b></div>');
     }
-    rows.push('<div class="fp-note">' + icon('shield-check') + '<span>결제액에는 똑똑쌤 수수료 <b>고정 ' + won(c.platformFee) + '</b>와 부가세·결제 비용이 포함돼요. 선생님께는 수당 <b>' + won(c.basePayout) + '</b>이 지급되고, 선생님이 희망 수당을 올려도 똑똑쌤 몫은 ' + won(c.platformFee) + ' 그대로예요. 숨은 비용은 없어요.</span></div>');
+    rows.push('<div class="fp-note">' + icon('shield-check') + '<span>결제액에는 똑똑쌤 수수료 <b>고정 ' + won(c.platformFee) + '</b>과 부가세·결제 비용이 포함돼요. 선생님께는 수당 <b>' + won(c.basePayout) + '</b>이 지급되고, 선생님이 희망 수당을 올려도 똑똑쌤 몫은 ' + won(c.platformFee) + ' 그대로예요. 숨은 비용은 없어요.</span></div>');
     box.innerHTML = '<div class="fp-head"><b>요금 미리보기</b><button class="sec-link" type="button" data-open-rules>요금·이용 규칙</button></div>' + rows.join('');
   }
 
