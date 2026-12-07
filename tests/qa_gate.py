@@ -63,12 +63,8 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v75.test.js",
                 "app.v76.test.js",
                 "app.v77.test.js",
-<<<<<<< HEAD
-                "app.v78.test.js"]
-=======
                 "app.v78.test.js",
                 "app.v79.test.js"]
->>>>>>> 594239b (똑똑쌤 v79: 테스트 콘솔(?test=1) + 문자 인증 서버 교체(국내 OTP))
 
 E2E_CHUNKS = [
     "base,v17,v18",
