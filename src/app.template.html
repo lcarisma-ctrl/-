@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v83">
+<meta name="app-version" content="v84">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -30,32 +30,17 @@
 <style>
 /* v63 · Pretendard 자체 호스팅 — 외부 요청 없이(오프라인·file:// 포함) 같은 글꼴로 보인다.
    한글 2,350자(KS X 1001)·라틴·문장부호만 담았다(Regular 185KB · Bold 188KB).
-   드문 글자는 아래 폴백(Apple SD Gothic Neo·시스템 산세리프)이 글자 단위로 채운다. */
+   드문 글자는 아래 폴백(Apple SD Gothic Neo·시스템 산세리프)이 글자 단위로 채운다.
+*/
 @font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
 @font-face{font-family:Pretendard;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/Pretendard-Bold.woff2) format('woff2')}
 /* =====================================================================
    똑똑쌤 · 디자인 시스템 v2 (2026.11)
    Soft-gray canvas + pure-white cards + glass navigation + 1.5px icons
-   ===================================================================== */
-/* =====================================================================
-   똑똑쌤 · 디자인 토큰 (v35 통합)
-
-   v2~v11에서 :root가 여섯 번 선언되며 흩어져 있던 값을 이 한 블록으로 모았다.
-   쓰는 규칙은 두 가지다.
-     1) 색·면·모서리·그림자는 '역할' 이름으로 부른다(--surface, --text-caption …).
-     2) 글자 크기는 값 이름(--fs-11h = 11.5px)으로 부른다 — 반px 값을 그대로 살려
-        화면을 한 픽셀도 바꾸지 않고 토큰만 정리한다.
-   ===================================================================== */
+*/
+/* 똑똑쌤 · 디자인 토큰 (v35 통합) */
 :root{
-  /* ═══════════════════════════════════════════════════════════════════
-     색 토큰 v45 — 라이트(기본)
-
-     v45 이전에는 CSS 208종·1,000여 곳에 색 리터럴(#fff 107곳, rgba 300여 곳)이
-     흩어져 있어 화면마다 같은 파랑이 조금씩 달랐고, 다크 모드를 붙일 수 없었다.
-     이제 화면 코드는 역할 이름으로 부르고(var(--surface)), 값은 이 블록 한 곳에만 있다.
-     라이트 값은 v44 화면의 색이다 — 이름만 붙이고 색은 바꾸지 않았다.
-     다크 값은 아래 :root[data-theme="dark"]에서 같은 이름으로 덮는다.
-     ─────────────────────────────────────────────────────────────────── */
+  /* 색 토큰 v45 — 라이트(기본) */
   /* ── 면 — 바탕·카드·시트 ── */
   --bg:#F7F8FA; --bg-2:#F1F4F8; --surface:#FFFFFF; --surface-2:#F8FAFC;
   --surface-3:#EEF2F8; --surface-4:#E9EEF7; --surface-glass:rgba(255,255,255,.72); --surface-glass-strong:rgba(255,255,255,.92);
@@ -160,7 +145,8 @@
   --gap-section:28px;  /* 섹션 사이 */
   /* ── 글자 크기 (값 이름 = 실제 px) ────────────────────────
      v42: 모든 타입 토큰이 --fs-scale 하나로 함께 커진다(1 = 기본, 1.15 = 크게, 1.3 = 아주 크게).
-     값을 토큰 안에서 곱하므로 화면 코드는 그대로 두고 사용자 설정만 바꾸면 된다. */
+     값을 토큰 안에서 곱하므로 화면 코드는 그대로 두고 사용자 설정만 바꾸면 된다.
+*/
   --fs-scale:1;
   --fs-9:calc(9px * var(--fs-scale)); --fs-9h:calc(9.5px * var(--fs-scale)); --fs-10:calc(10px * var(--fs-scale)); --fs-10h:calc(10.5px * var(--fs-scale));
   --fs-11:calc(11px * var(--fs-scale)); --fs-11h:calc(11.5px * var(--fs-scale)); --fs-12:calc(12px * var(--fs-scale)); --fs-12h:calc(12.5px * var(--fs-scale));
@@ -267,15 +253,7 @@
   --sh-card-2:0 2px 4px rgba(17,24,39,.03),0 12px 28px -18px rgba(17,24,39,.22);
   --sh-app:0 30px 80px -40px rgba(17,24,39,.28);
   --shadow-card:var(--sh-card);
-}/* ═══════════════════════════════════════════════════════════════════════
-   색 토큰 v45 — 다크
-
-   부팅 스크립트가 첫 페인트 전에 <html data-theme="dark">를 붙인다(깜빡임 없음).
-   사용자가 '시스템'을 고르면 prefers-color-scheme을 따라가고, 기기 설정이 바뀌면 즉시 따라간다.
-   값은 라이트와 같은 이름으로 덮는다 — 화면 코드는 테마를 모른다.
-   원칙: 바탕은 더 짙게, 카드는 한 단계 들어올려 경계를 만들고, 글자는 반대로 밝게.
-        브랜드 채움(파랑·청록 버튼)은 흰 글자 4.5:1을 지키는 선에서만 밝힌다.
-   ═══════════════════════════════════════════════════════════════════════ */
+}/* 색 토큰 v45 — 다크 */
 :root[data-theme="dark"]{
 
   /* v83 토큰의 다크 값 — 면은 어둡게, 잉크는 밝게(같은 이름을 빠짐없이 덮는다) */
@@ -1153,7 +1131,8 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .settle-amt small{font-size:var(--fs-13h);font-weight:700;color:var(--text-caption);margin-left:3px}
 .settle-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}
 /* v55 · 관리자 지표 KPI 6장 — 320px에서 칸 폭이 77px로 눌려 "24시간 초과 미배정"이 세 줄로 접히고
-   1280 왼쪽 열에서는 4칸이 카드 밖으로 넘쳤다. 칸이 최소 112px을 지키며 스스로 줄을 바꾼다. */
+   1280 왼쪽 열에서는 4칸이 카드 밖으로 넘쳤다. 칸이 최소 112px을 지키며 스스로 줄을 바꾼다.
+*/
 #adminMetricsSec .settle-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
 .settle-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
 .settle-cell b{display:block;font-size:var(--fs-14);color:var(--ink);letter-spacing:-.02em}
@@ -1271,7 +1250,7 @@ body.mode-therapist.is-subpage .tabbar{display:none}
    v3 · 트렌디 미니멀 레이어 (2026.11)
    인스타그램처럼 간단명료하게: 짧은 카피 · 알약 버튼 · 썸네일 카드
    · 절제된 모션(150~280ms). 기능·테스트는 그대로 유지.
-   ===================================================================== */
+*/
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,.btn,.chip,.tabbtn,.pick,.tile,.role-card,.teacher,.list-item,.quick-tile,.sym-tile,.price-row,.date-chip,.slot,.pass,.pay,.step-dot,.week-chip,.metric-tabs button,.role-switch button,[role="button"],a,label.consent{
@@ -1493,7 +1472,7 @@ body.sheet-open .toast.is-on{transform:translate(-50%,0)}
    v4 · 커버링 레퍼런스 톤 동기화
    순백/아주 옅은 그레이 캔버스 + 넉넉한 여백 + 얇은 보더 카드
    (값은 v2 변수를 그대로 쓰고 밀도만 낮춘다)
-   ===================================================================== */
+*/
 .app{
   background:
     radial-gradient(140% 220px at 50% -60px,var(--surface-3) 0%,var(--veil-1) 72%),
@@ -1517,7 +1496,7 @@ body.sheet-open .toast.is-on{transform:translate(-50%,0)}
 
 /* =====================================================================
    v6 · 커버링 스타일 홈 · 내 정보 (메인 카드 하나 + 넉넉한 여백)
-   ===================================================================== */
+*/
 
 /* 헤더: 홈은 지역 드롭다운, 내 정보는 헤더 없음 */
 body.on-home #appHeader{background:var(--surface-glass-strong);border-bottom:0;box-shadow:0 1px 0 var(--shade-1)}
@@ -1633,7 +1612,7 @@ body.on-home .ah-home{display:flex}
    v7 · 전 화면 톤 통일 (선생님 · 회복 일지 · 예약 · 파트너 · 관리자)
    + 찜하기(하트) · 방문 D-day · 상담 폼
    원칙: v6 홈·내 정보와 같은 여백 · 라운드 · 블루/네이비 톤.
-   ===================================================================== */
+*/
 
 /* ---------- 공통 화면 머리 ---------- */
 #screen-teachers .page-head,#screen-journal .page-head,#screen-booking .page-head{padding:24px 2px 0}
@@ -1835,7 +1814,7 @@ body.on-home .ah-home{display:flex}
 /* =====================================================================
    v8 · 보호자 공유 리포트 · 실시간 매칭 트래커 · 터치 손맛
    · 여백·미니멀 톤 유지: 점·선·얇은 라인만 쓴다 (배지·가격표 없음)
-   ===================================================================== */
+*/
 /* 터치 손맛: 주요 카드·버튼에 동일한 눌림 커브 */
 .btn,.h-mini-card,.m-row,.teacher,.home-program-card,.mp-row,.list-item,.report-cta{
   transition:transform .15s cubic-bezier(.22,1,.36,1),box-shadow .22s var(--ease),background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),opacity .2s;
@@ -1923,7 +1902,7 @@ body.on-home .ah-home{display:flex}
 /* =====================================================================
    v9 · 일러스트 아바타 · 카드 포인트 심볼 · 멀티레이어 섀도우 · 캘린더
    원칙: 파스텔 배경 + 플랫 인물 SVG, 2중 그림자, -0.025em 제목 자간.
-   ===================================================================== */
+*/
 
 /* 숫자는 어디서나 같은 폭으로 */
 body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
@@ -1982,7 +1961,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 /* =====================================================================
    v10 · 알림함 · 쿠폰함 · 결제수단 관리 · FAQ (상용화 완성팩)
    원칙: v6~v9의 여백·라운드·톤 유지. 얇은 선 + 작은 표시만.
-   ===================================================================== */
+*/
 
 /* ---------- 상단 벨 아이콘 + 안 읽음 배지 ---------- */
 .ah-icons{display:flex;align-items:center;gap:2px}
@@ -2118,7 +2097,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
    · 세로 리듬: 4 · 8 · 12 · 20 · 28 · 32 스케일만 사용
    · 타입 6단계(11.5 / 12.5 / 13.5 / 17 / 20 / 23) · 카드 그림자 1종
    · 붙어 보이던 구간(라벨-값, 카드-카드, 버튼-안내문) 간격 확보
-   ===================================================================== */
+*/
 
 /* ---------- 1. 좌우 패딩: 모든 화면이 같은 20px 선에 선다 ---------- */
 .app-header{padding:10px var(--pad-x)}
@@ -2176,7 +2155,8 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 #screen-teachers .home-search .search-field{min-height:50px}
 /* v70 · 전문분야·권역 칩 줄 — 넘치는 쪽 끝만 40px 페이드(스크롤이 끝나면 사라진다).
    v69까지는 늘 같은 자리에 옅은 페이드가 걸려 있어 마지막 칩이 잘린 것처럼 보였고,
-   #teacherFilters는 가로 스크롤 감시(HSCROLL)에 없어 끝에 닿아도 페이드가 그대로였다. */
+   #teacherFilters는 가로 스크롤 감시(HSCROLL)에 없어 끝에 닿아도 페이드가 그대로였다.
+*/
 #teacherFilters.can-r,#regionFilters.can-r{-webkit-mask-image:var(--mask-r-chips);mask-image:var(--mask-r-chips)}
 #teacherFilters.can-l.can-r,#regionFilters.can-l.can-r{-webkit-mask-image:var(--mask-lr-chips);mask-image:var(--mask-lr-chips)}
 #teacherFilters.can-l:not(.can-r),#regionFilters.can-l:not(.can-r){-webkit-mask-image:var(--mask-l-chips);mask-image:var(--mask-l-chips)}
@@ -2278,7 +2258,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
    v31~v34는 <style> 동결 때문에 반복 지정을 style="..."로 넣었다. 그 값을 클래스로
    되돌렸다(퍼센트·픽셀·색 모두 그대로). 인라인과 같은 우선순위를 지키려고 이 블록에만
    !important를 쓴다. 새 코드에서는 유틸리티보다 의미 클래스를 쓴다.
-   ===================================================================== */
+*/
 
 .c-ink2{color:var(--ink-2)!important}
 .c-teal{color:var(--ink-teal)!important}
@@ -2287,7 +2267,8 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .mt-0{margin-top:0!important}.c-blue{color:var(--ink-link)!important}
 .c-cap{color:var(--text-caption)!important}
 /* v41: 레거시 이름(.fs-10p 등)을 의미 이름으로 바꿨다(마크업 전수 치환).
-   이름이 픽셀을 약속하지 않으므로 스케일이 바뀌어도 거짓말이 되지 않는다. */
+   이름이 픽셀을 약속하지 않으므로 스케일이 바뀌어도 거짓말이 되지 않는다.
+*/
 .fs-micro{font-size:var(--t-micro)!important}
 .fs-meta{font-size:var(--t-meta)!important}
 .fs-body-sm{font-size:var(--t-body)!important}
@@ -2331,15 +2312,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .ta-l{text-align:left!important}
 .td-n{text-decoration:none!important}
 
-/* =====================================================================
-   v36 · 마이크로 인터랙션 (2026.11.27)
-   ─ 시트·모달은 닫힐 때 display:none으로 즉시 사라지지 않는다. class is-open이 빠지는
-     순간 a11y 계층이 is-closing을 붙이고, 180ms 동안 아래로 내려가며 흐려진 뒤 걷힌다.
-     포커스 복귀·배경 inert 해제는 예전처럼 그 순간 즉시 처리하므로 애니메이션과 얽히지 않는다.
-   ─ 버튼·칩·카드 누름은 transform/opacity만(0.2초 이내). 큰 카드는 더 약하게 누른다.
-   ─ 저장·완료 피드백: 토스트에 체크 표시(.toast.is-ok), 저장 버튼에 체크 배지(.is-saved).
-   ─ prefers-reduced-motion은 v3 블록이 모든 duration을 0.001ms로 덮고, 닫힘 정리도 즉시(0ms).
-   ===================================================================== */
+/* v36 · 마이크로 인터랙션 (2026.11.27) */
 
 /* ── 1. 시트·모달 닫힘 전환 ─────────────────────────────────────── */
 .sheet-backdrop.is-closing{display:block;visibility:visible;pointer-events:none;animation:ttFadeOut var(--dur-sheet) var(--ease) both}
@@ -2384,42 +2357,22 @@ button:not([disabled]):active,[role="button"]:active,.btn:active,.chip:active,.p
 /* 키보드가 올라오면 시트를 그 높이만큼 올리고, 내용이 그 안에서 스크롤되게 한다. */
 body.is-keyboard .sheet-backdrop.is-open .sheet{bottom:var(--kb-inset,0px);max-height:calc(100vh - var(--kb-inset,0px) - 8px)}
 /* 시트 자체를 키보드 위로 올렸으므로 내용 영역은 그대로 두고,
-   scrollIntoView 가 마지막 입력란을 가장자리에 붙이지 않도록 스크롤 여유만 준다. */
+   scrollIntoView 가 마지막 입력란을 가장자리에 붙이지 않도록 스크롤 여유만 준다.
+*/
 body.is-keyboard .sheet-scroll{scroll-padding-bottom:12px;scroll-padding-top:12px}
 /* 페이지 스크롤 화면(예약·지원)은 제출 버튼까지 스크롤할 수 있게 아래 여백을 준다. */
 body.is-keyboard #screen-booking .wstep.is-active,body.is-keyboard #screen-partner .wstep.is-active{padding-bottom:calc(var(--kb-inset,0px) + 24px)}
 body.is-keyboard #bookTotalBar{display:none}
-/* =====================================================================
-   v41 · 상용 앱 수준 디자인 v3 — 2026.11.27
-   ─────────────────────────────────────────────────────────────────────
-   진단(원장님 지적 두 가지)
-     ① "디테일·애니메이션화 같은 게 없다" — 움직임이 누름·시트 닫힘뿐이었다.
-     ② "AI로 만든 홈페이지 같다" — 카드가 전부 같은 무게, 글자 크기가 21단으로
-        흩어져 10~12px에 몰려 있고, 아이콘 타일이 4색, 그림자가 8종, 첫 화면에
-        브랜드 순간이 없었다.
-
-   원칙
-     P1 초점 하나 — 화면마다 큰 카드 1개와 낮은 무게의 나머지. 위계는 크기·무게·
-        여백의 세 축으로만 만든다.
-     P2 절제된 색 — 네이비(신뢰)·블루(행동) 두 색 + 중립 3단, 의미색은 완료·주의·
-        위험 3종만. 장식용 색은 쓰지 않는다.
-     P3 읽히는 타이포 — 8단(t-display 34 ~ t-micro 12). 본문 15px, 캡션 13px,
-        숫자는 tabular. 한국어는 keep-all로 어절 단위 줄바꿈.
-     P4 뜻이 있는 몸짓 — 160~280ms, transform·opacity만. 방향(앞/뒤)과 위계를
-        설명하고, prefers-reduced-motion이면 전부 즉시 끝난다.
-     P5 실물감 — 테두리·구분선·포커스 링·스크롤바·로딩·빈 상태까지 끝맺는다.
-
-   이 블록은 '표현 계층'만 바꾼다. 화면 구조(#screen-*), TtModel 계산, TtStorage,
-   상태 전이, 문구는 그대로다. 기존 규칙 뒤에 붙어 같은 선택자를 덮어쓴다.
-   ===================================================================== */
+/* v41 · 상용 앱 수준 디자인 v3 — 2026.11.27 */
 
 /* ─────────────────────────────────────────────────────────────────────
    1. 컴포넌트 공통 — 테두리·깊이·모서리·포커스
-   ───────────────────────────────────────────────────────────────────── */
+*/
 
 /* 1-1. 초점 링: 브라우저 기본(검정 2px) 대신 브랜드 링.
    화면을 열자마자 버튼에 포커스가 가 있어도 링이 보이지 않도록,
-   링은 '키보드로 이동했을 때'(body.is-kb)에만 그린다. */
+   링은 '키보드로 이동했을 때'(body.is-kb)에만 그린다.
+*/
 :focus{outline:none}
 body:not(.is-kb) :focus-visible{outline:none!important;box-shadow:none!important}
 body.is-kb :focus-visible,body.is-kb .btn:focus-visible,body.is-kb .chip:focus-visible,
@@ -2492,7 +2445,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 
 /* ─────────────────────────────────────────────────────────────────────
    2. 홈: 초점 카드 하나 + 낮은 무게의 나머지
-   ───────────────────────────────────────────────────────────────────── */
+*/
 
 /* 2-1. 요약 카드 = 홈의 초점. 다음 방문을 '라벨 위 / 값 아래' 히어로로 세운다. */
 #homeSummaryCard{
@@ -2560,7 +2513,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 
 /* ─────────────────────────────────────────────────────────────────────
    3. 화면 머리·섹션: 위계를 만드는 세 축(크기·무게·여백)
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .page-head{padding:16px 2px 2px}
 .page-head h1{font-size:var(--t-h1);font-weight:800;letter-spacing:var(--tr-tight);line-height:1.24;color:var(--ink)}
 .page-head p{font-size:var(--t-body);color:var(--text-muted);line-height:1.55;margin-top:6px;letter-spacing:var(--tr-body)}
@@ -2576,7 +2529,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
    ─ 한글은 글자 폭이 em에 가깝다. 라틴처럼 -4~5%로 조이면 큰 글자에서 획이
      겹쳐 '똑똑쌤'의 받침과 다음 글자가 붙는다. 큰 글자는 -2.8%, 본문은 -1.2%를
      넘지 않게 상한을 둔다(40~70대 독자에게 특히 중요).
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .hh-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,.mp-title,.mp-eyebrow,
 .intro-word,.done h2,.tp-hero h2,.gate-cta,.hh-cta,.intro-word span{
   letter-spacing:-.028em
@@ -2596,14 +2549,15 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 .t-meta,.h-meta,.sheet-sub,.sheet-copy{
   white-space:normal;overflow:visible;text-overflow:clip;
   /* '김수한무거북이와두루미'처럼 띄어쓰기 없는 긴 이름도 카드 밖으로 나가지 않고 줄바꿈된다.
-     anywhere는 '들어갈 곳이 없을 때만' 끊으므로 평소 문장은 어절 단위(keep-all) 그대로다. */
+     anywhere는 '들어갈 곳이 없을 때만' 끊으므로 평소 문장은 어절 단위(keep-all) 그대로다.
+*/
   overflow-wrap:anywhere
 }
 .t-name,.h-name,.sheet-name{min-width:0;flex:1 1 auto}
 
 /* ─────────────────────────────────────────────────────────────────────
    5. 선생님 목록·상세: 카드 안에서 '얼굴 → 이름 → 근거 → 행동' 순서
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .teacher{border-radius:var(--r-lg);padding:20px;border:1px solid var(--line);box-shadow:var(--elev-1)}
 .teacher:hover{border-color:var(--line-blue);box-shadow:var(--elev-2)}
 .t-name{font-size:var(--t-h2);font-weight:800;letter-spacing:var(--tr-head);color:var(--ink)}
@@ -2625,10 +2579,11 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    6. 표·목록: 숫자는 오른쪽, 머리글은 작고 흐리게, 행은 44px 이상
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .mp-row,.list-item{min-height:60px;font-size:var(--t-body);letter-spacing:-.02em}
 /* v41 · 내 정보 알약: v31이 터치 영역을 위해 inline-flex로 바꾸면서 '예약 내역2건'처럼
-   글자와 숫자 사이 공백이 사라졌다. inline-block으로 되돌려 공백을 살리고 높이만 44px로 둔다. */
+   글자와 숫자 사이 공백이 사라졌다. inline-block으로 되돌려 공백을 살리고 높이만 44px로 둔다.
+*/
 .mp-meta button{display:inline-block!important;white-space:normal!important;line-height:44px;
   min-height:44px;padding:0 13px;vertical-align:middle}.list-item .chev{margin-left:auto;color:var(--ink-faint-3)}
 .stat b{font-size:var(--t-hero);letter-spacing:var(--tr-tight);color:var(--ink-title)}
@@ -2639,14 +2594,14 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    7. 빈 상태·로딩: 밋밋한 회색 대신 '다음 행동'이 보이는 카드
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .empty{border-radius:var(--r-lg);border:1px dashed var(--line-strong);box-shadow:none;background:var(--surface);padding:28px 20px}
 .empty p{font-size:var(--t-body);color:var(--text-muted);line-height:1.6}
 .empty b{font-size:var(--t-h3);color:var(--ink);letter-spacing:var(--tr-head)}
 
 /* ─────────────────────────────────────────────────────────────────────
    8. 모션 토대 — 8-1~8-6은 JS(TtMotion)가 클래스를 붙여 쓴다
-   ───────────────────────────────────────────────────────────────────── */
+*/
 @keyframes tt41Rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @keyframes tt41Fade{from{opacity:0}to{opacity:1}}
 @keyframes tt41SlideL{from{opacity:0;transform:translate3d(14px,0,0)}to{opacity:1;transform:none}}
@@ -2681,7 +2636,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    9. 탭바: 움직이는 표시(인디케이터) + 글자 12px
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .tabbar{background:var(--surface-glass-strong);border-top:1px solid var(--line);
   box-shadow:0 -12px 32px -26px var(--shade-navy-2);padding-top:8px}
 .tabbar .tab-ind{position:absolute;top:6px;left:0;width:44px;height:30px;border-radius:11px;
@@ -2695,7 +2650,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    10. 인트로(첫 진입 브랜드 모션) — 세션에 한 번, 1.4초, 건너뛸 수 있다
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .intro{position:fixed;inset:0;z-index:var(--z-intro);display:grid;place-items:center;
   background:radial-gradient(120% 90% at 50% 8%,var(--navy-500) 0%,var(--navy-800) 58%,var(--navy-900) 100%);
   color:var(--on-dark);pointer-events:none;overflow:hidden}
@@ -2739,7 +2694,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    11. 데스크톱(≥1024): 430px 기둥이 어두운 허공에 뜨던 화면을 '제품 화면'으로
-   ───────────────────────────────────────────────────────────────────── */
+*/
 @media(min-width:1024px){
   body{background:var(--navy-900);padding:0;display:flex;align-items:center;justify-content:center;gap:64px;
     min-height:100vh;
@@ -2790,7 +2745,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
    v41은 한 카드 안에 4블록을 쌓아 회차권이 화면 밖으로 밀렸다.
    히어로(다음 방문)와 보조 카드(회차권·최근 4주·다시 예약)를 분리하고
    카드 안쪽 여백·행 높이를 한 단 줄여 390×844 첫 화면에 회차권 카드가 온전히 들어온다.
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .hs-hero{padding:20px 22px 14px;border-radius:var(--r-xl);border:1px solid var(--line);
   box-shadow:var(--elev-3);background:linear-gradient(180deg,var(--surface) 0%,var(--surface) 100%)}
 .hs-hero .card-head{margin-bottom:0}
@@ -2825,7 +2780,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    v42 · 2. 예약 3·4단계 — 밀도·열 맞춤·CTA 정돈
-   ───────────────────────────────────────────────────────────────────── */
+*/
 #passList .pass{padding:14px 15px;gap:11px;margin-bottom:10px;align-items:flex-start;border-radius:18px}
 /* v43 · 합계 바를 한 단 낮고 얇게 — 고른 카드를 덜 덮는다 */
 .book-total{padding:9px 13px;border-radius:18px;bottom:86px}
@@ -2861,7 +2816,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    v42 · 3. 관리자 콘솔 표 — 열 폭 고정·숫자 우측 정렬·배지 한 줄
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .adm-tbl{display:flex;flex-direction:column;margin-top:6px}
 .adm-row{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr) auto;
   align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2)}
@@ -2888,7 +2843,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 
 /* ─────────────────────────────────────────────────────────────────────
    v42 · 4. 글자 크기(사용자 설정) — 타입 토큰 하나로 전 화면 확대
-   ───────────────────────────────────────────────────────────────────── */
+*/
 html[data-textsize="lg"]{--fs-scale:1.15}
 html[data-textsize="xl"]{--fs-scale:1.3}
 .mp-text-card{margin:12px var(--pad-x) 0;padding:16px 18px 12px}
@@ -2907,14 +2862,16 @@ html[data-textsize] .sheet-foot .btn{min-height:52px;padding-top:12px;padding-bo
 
 /* ─~~~~~~~~~~~~~~~~────────────────────────────────────────────────────
    v42 · 5. 손짓: 시트 끌어 닫기 + 상태 배지 전환
-   ─~~~~~~~~~~~~~~~~──────────────────────────────────────────────────── */
+   ─~~~~~~~~~~~~~~~~────────────────────────────────────────────────────
+*/
 .sheet-handle,.sheet-head{touch-action:none}
 .tt-badge-swap{animation:tt42Badge 220ms var(--ease-out) both}
 @keyframes tt42Badge{0%{opacity:.45;transform:translateY(3px) scale(.94)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tt-badge-swap{animation:none!important}}
 
 /* 짧은 화면(≤640px 높이, 320×568 등): 여백과 큰 날짜만 한 단 줄인다.
-   내용은 지우지 않는다 — 회차권 안내 문장만 접어 카드 제목과 잔여 수치가 먼저 보이게. */
+   내용은 지우지 않는다 — 회차권 안내 문장만 접어 카드 제목과 잔여 수치가 먼저 보이게.
+*/
 @media(max-height:640px){
   .hs-hero{padding:16px 20px 10px}
   .hs-date{font-size:calc(24px * var(--fs-scale))}
@@ -2927,7 +2884,8 @@ html[data-textsize] .sheet-foot .btn{min-height:52px;padding-top:12px;padding-bo
 }
 /* v43 · 아주 짧은 화면(320×568 등): 첫 화면 100%에 '남은 회차권'까지 넣기 위해
    프로모션 띠(첫 방문 무료 안내 — 이용안내·첫 방문 카드에서도 열 수 있다)를 접고
-   히어로를 한 단 더 조인다. 예약번호는 '방문 일정 보기' 안에 그대로 있다. */
+   히어로를 한 단 더 조인다. 예약번호는 '방문 일정 보기' 안에 그대로 있다.
+*/
 @media(max-height:600px){
   .home-notice{display:none}
   .hs-hero{padding:14px 18px 8px}
@@ -2951,7 +2909,7 @@ body.is-scrolled .app-header{box-shadow:0 10px 26px -24px var(--shade-navy-4);bo
 
 /* ─────────────────────────────────────────────────────────────────────
    v44 · 글의 숨결 — 한국어 문단은 마지막 줄에 한 단어만 남기지 않는다
-   ───────────────────────────────────────────────────────────────────── */
+*/
 p,.fine,.sheet-desc,.sheet-copy,.faq-a,.terms-body,.review-card p,.empty p,.admin-meta,
 .hh-title,.wstep-sub,.sec-sub,.mp-fine,.pay-note{text-wrap:pretty}
 h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance}
@@ -2969,9 +2927,11 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   .gate-links{gap:8px}
 }
 /* v46 · 320×568에서 법적 고지까지 한 화면에 — 남은 몇 px은 바깥 여백에서 덜어 낸다
-   (글자 크기·44px 버튼은 그대로 두고, 위아래 숨 쉴 여백만 줄인다) */
+   (글자 크기·44px 버튼은 그대로 두고, 위아래 숨 쉴 여백만 줄인다)
+*/
 /* 320 + 아주 크게: v58에서 평점 블록(낮은 면)과 발끝 헤어라인이 카드를 25px 키웠다
-   → 좁은 화면·큰 글자에서만 그 두 곳의 여백을 당겨 v54의 387px대를 되찾는다. */
+   → 좁은 화면·큰 글자에서만 그 두 곳의 여백을 당겨 v54의 387px대를 되찾는다.
+*/
 @media(max-width:340px){
   html[data-textsize="xl"] body .teacher .rating{padding:4px 7px;border-radius:10px}
   html[data-textsize="xl"] body .teacher .t-foot{padding-top:7px;margin-top:8px}
@@ -2987,7 +2947,7 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
       · 태블릿(≥768): 앱·탭바·시트 폭을 함께 넓히고 카드는 두 열
       · 데스크톱(≥1024): 작업면 1,180px · 화면마다 2단(선생님 찾기·일지·관리자·정산)
       · 2단 묶음(.tt46-col)은 1024 미만에서 display:contents — 기존 1단 흐름 그대로
-   ───────────────────────────────────────────────────────────────────── */
+*/
 .tt46-cols{display:block}
 .tt46-col{display:contents}
 .tt46-flow{display:contents}
@@ -3033,7 +2993,8 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   .toast{left:50%;max-width:520px;bottom:104px}
   .book-total{max-width:760px;bottom:100px}
   /* v73 · 예약 마법사는 760px 칸인데 왼쪽에 붙어 있어 오른쪽 380px가 비어 있었고,
-     하단 합계 바(760px·가운데)와도 어긋났다. 좁은 칸을 가운데로 모아 바와 축을 맞춘다. */
+     하단 합계 바(760px·가운데)와도 어긋났다. 좁은 칸을 가운데로 모아 바와 축을 맞춘다.
+*/
   #screen-booking > .page-head,#screen-booking > .notice{max-width:760px;margin-left:auto;margin-right:auto}
   #bookingWizard{max-width:760px;margin:0 auto}
   /* 2단 골격: 왼쪽/오른쪽 묶음이 각자 위에서 아래로 쌓인다 */
@@ -3081,7 +3042,8 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 }
 
 /* 1280px 이상: 선생님 찾기를 '필터 | 목록 | 상세' 세 칸으로 — 카드를 누르면 오른쪽에 프로필이 열린다.
-   (DOM 순서는 목록 → 상세 그대로라 탭 순서는 모바일과 같다) */
+   (DOM 순서는 목록 → 상세 그대로라 탭 순서는 모바일과 같다)
+*/
 @media(min-width:1280px){
   #screen-teachers .tt46-cols{grid-template-columns:288px minmax(0,1fr)}
   #teacherMainCol{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:16px;align-items:start}
@@ -3110,7 +3072,7 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
       · 1280px 3칸에서 목록을 ↑/↓로 옮겨 다니고 오른쪽 프로필 열이 따라온다
       · 서버 단계 대비: 실제 카드와 같은 높이를 예약하는 스켈레톤(흔들림 0)
       · 좁은 화면·터치에서는 지금까지와 똑같이 동작한다(안내·링은 1280부터)
-   ───────────────────────────────────────────────────────────────────── */
+*/
 /* 13-1. 읽기 도구에만 보이는 안내(화면 낭독기 전용) */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;border:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -3143,13 +3105,15 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
    v65 · 높이는 **목록에 걸린 --tt-skel-h**(그 화면에서 잰 카드 평균 높이)를 따른다.
          v64까지는 카드 규칙이 --tt-skel-h:277px처럼 자기 값을 직접 정해, 목록이 기억한
          실측값을 이기지 못했다(그래서 8장 기준 80px쯤 길었다). 이제 카드는 값이 없을 때만
-         아래 기본값으로 그리고, 있으면 그 값을 그대로 쓴다. */
+         아래 기본값으로 그리고, 있으면 그 값을 그대로 쓴다.
+*/
 .teacher.is-skel{height:var(--tt-skel-h,267px);display:flex;flex-direction:column;justify-content:center;
   gap:12px;cursor:default;pointer-events:none}
 .teacher.is-skel:hover{border-color:var(--line)}
 /* 기본 높이는 실제 카드 높이를 폭별로 잰 값(v65 실측: 320 318 · 360 276 · 375 267 · 390 255 ·
    768 269 · 1024 261 · 1280 205 — 넓은 화면은 두 열이라 카드가 낮다).
-   한 번이라도 그려 본 뒤에는 같은 폭·같은 글자 크기의 실제 평균 높이를 기억해 쓴다 */
+   한 번이라도 그려 본 뒤에는 같은 폭·같은 글자 크기의 실제 평균 높이를 기억해 쓴다
+*/
 @media(max-width:340px){.teacher.is-skel{height:var(--tt-skel-h,318px)}}
 @media(min-width:768px){.teacher.is-skel{height:var(--tt-skel-h,269px)}}
 @media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{height:var(--tt-skel-h,261px)}}
@@ -3174,7 +3138,8 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   #teacherList.is-skel-loaded > .teacher,#teacherPane.is-skel-loaded > *{animation:none!important}
 }
 /* 13-3. 1024~1279 — 레일 옆 남은 폭이 620px뿐이다. 카드 두 열은 그대로 쓰되
-   안쪽 여백·아바타를 한 단 줄여 이름 칸을 넓힌다(지역이 한 줄에 들어오게) */
+   안쪽 여백·아바타를 한 단 줄여 이름 칸을 넓힌다(지역이 한 줄에 들어오게)
+*/
 @media(min-width:1024px) and (max-width:1279px){
   #teacherList .teacher{padding:14px}
   #teacherList .teacher .t-top{gap:10px}
@@ -3186,17 +3151,12 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 .t-region{flex-wrap:nowrap;align-items:flex-start}
 .t-region > span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .t-region .ic{flex:0 0 auto;margin-top:3px}
-/* ============================================================
-   14. v48 · 경계를 두 층으로 — ① 조작 요소의 테두리는 3:1, ② 표면의 선은 그림자로
-   ─ WCAG 1.4.11(비텍스트 대비): 버튼·칩·입력처럼 '테두리가 그 요소를 알아보는 단서'인
-     경계는 배경 대비 3:1 이상이어야 한다. 반면 카드·배지의 테두리는 장식이라
-     1.1:1 회색 선을 그리는 대신 선을 없애고 그림자·여백·글자로 나눈다.
-   ─ v47까지 contrast_v45.py 로그에 'UI 경계 대비 < 3:1' 40건이 정보성으로 남아 있었다.
-   ============================================================ */
+/* 14. v48 · 경계를 두 층으로 — ① 조작 요소의 테두리는 3:1, ② 표면의 선은 그림자로 */
 /* 14-0. 토큰(값은 위 :root 두 곳에 있다)
    --edge-ctl    조작 요소의 경계 — 라이트 3.3:1 이상(페이지·카드 모두), 다크 3.4:1 이상
    --edge-ctl-on 눌림·선택 상태의 경계
-   --paper·--paper-ink·--paper-muted  인쇄(종이) 글자·바탕 */
+   --paper·--paper-ink·--paper-muted  인쇄(종이) 글자·바탕
+*/
 /* 14-1. 조작 요소 — 테두리가 곧 단서다 (버전이 쌓인 규칙을 이기도록 !important) */
 body .btn-outline,body .chip,body .segmented button,body .slot,body .date-chip,body .pay,body .pass,
 body select,body .input,body textarea,
@@ -3209,7 +3169,8 @@ body .btn-outline:hover,body .chip:hover,body .segmented button:hover,body .slot
 body .slot:disabled,body .date-chip:disabled,body .chip:disabled,body .segmented button:disabled{border-color:var(--line-tint)!important}
 /* 14-2. 표면·배지 — 선 대신 그림자·여백 (테두리 폭은 남겨 레이아웃을 흔들지 않는다)
    ─ 이 앱은 버전이 쌓이며 같은 클래스에 테두리 규칙이 여러 겹이라, 표면 규칙은
-     마지막 한 곳에서만 !important로 못 박고 '상태' 테두리는 아래에서 되살린다. */
+     마지막 한 곳에서만 !important로 못 박고 '상태' 테두리는 아래에서 되살린다.
+*/
 body .card,body .teacher,body .card-form,body .pass,body .booking-row,body .wallet-card,
 body .dday-card,body .notif,body .coupon-card,body .faq-item,body .settle-cell,
 body .quick-tile,body .mp-row,body .list-item,body .status,body .status-badge,
@@ -3234,7 +3195,7 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
    15. v48 · 가로모드(짧은 화면) — 헤더·탭바가 화면을 덜 가리게
    ─ 667×375·844×390 같은 휴대폰 가로에서 세로 18%를 차지하던 헤더(65~72)+탭바(69)를
      각각 44·48px로 줄이고, 430px 우편함(max-width)을 없애 가로 폭을 다 쓴다.
-   ============================================================ */
+*/
 @media (orientation: landscape) and (max-height: 500px){
   body{padding:0!important;margin:0!important;display:block!important;gap:0!important;background:var(--bg)}
   .app{max-width:none!important;width:100%!important;min-height:100vh!important;height:auto!important;max-height:none!important;
@@ -3268,7 +3229,8 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .gate h1{font-size:var(--fs-26)!important}
   .gate-bottom{padding-top:10px!important}
   /* 선생님 찾기: 좁은 세로에서는 제목·검색·통계가 목록을 화면 밖으로 밀어낸다
-     → 가로 폭을 써서 왼쪽 레일(검색·필터)과 오른쪽 목록을 나란히 놓는다 */
+     → 가로 폭을 써서 왼쪽 레일(검색·필터)과 오른쪽 목록을 나란히 놓는다
+*/
   #screen-teachers .tt46-cols{display:grid!important;grid-template-columns:minmax(0,.66fr) minmax(0,1fr)!important;
      gap:16px!important;align-items:start!important}
   #screen-teachers .tt46-col{display:flex!important;flex-direction:column;gap:8px;min-width:0}
@@ -3287,7 +3249,7 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
    16. v48 · 인쇄/PDF — 정산서·방문일지가 종이에서 깔끔하게
    ─ 화면용 껍데기(헤더·탭바·토스트·떠 있는 버튼·필터)를 숨기고,
      열려 있는 시트가 있으면 그 시트만 인쇄한다(beforeprint에서 .is-print 표시).
-   ============================================================ */
+*/
 @media print{
   @page{margin:12mm}
   html,body{background:var(--paper)!important;color:var(--paper-ink)!important}
@@ -3314,13 +3276,7 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .fine,.sheet-note{color:var(--paper-muted)!important}
 }
 
-/* ============================================================
-   17. v49 · 카드 열기/찜 버튼 분리 · .btn-sm 경계 · 종이 쪽나눔 · 긴 글 마감
-   ─ 카드 안에 버튼(하트)을 넣는 대신, 카드 전체를 덮는 열기 버튼과 하트를 형제로 둔다.
-     정지점(tabindex)은 카드가 아니라 열기 버튼에 있다.
-   ─ 요약 카드 안의 텍스트형 아웃라인 버튼도 --edge-ctl 3:1 경계를 갖는다.
-   ─ 인쇄: 회차·카드 한 건은 페이지 경계에서 쪼개지지 않고, 표 머리는 매 쪽 반복한다.
-   ============================================================ */
+/* 17. v49 · 카드 열기/찜 버튼 분리 · .btn-sm 경계 · 종이 쪽나눔 · 긴 글 마감 */
 .teacher{position:relative}
 .t-open{position:absolute;inset:0;z-index:1;display:block;padding:0;margin:0;border:0;border-radius:inherit;
   background:transparent;color:transparent;font-size:0;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3366,7 +3322,7 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
    18. v50 · 종이 한 벌의 세로 정렬선 — 머리말·카드·회차·꼬리말이 같은 선
    ─ 화면의 제각각 여백(시트 18·화면 18·넓은 화면 32, 카드 13~20)과 종이 가장자리에 붙던
      머리·꼬리를 인쇄에서 --pad-print(선) / --pad-print-text(글자) 한 벌로 맞춘다.
-   ============================================================ */
+*/
 @media print{
   /* 머리·꼬리: 선은 카드 폭, 글자는 카드 속 글자와 같은 세로선 */
   #printRunner{left:var(--pad-print)!important;right:var(--pad-print)!important;padding:0 var(--pad-print-text) 2mm!important}
@@ -3384,15 +3340,7 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
 /* 한 낱말 덩이는 줄 끝에서 쪼개지 않는다 — 화면 미리보기·종이 공히 */
 .nw{white-space:nowrap}
 
-/* ============================================================
-   19. v51 · 인쇄/PDF — 화면 모션이 남긴 '시작 프레임'이 종이를 덮지 않게
-   ─ 원인: 카드·시트에 animation-fill-mode(both/backwards)가 남아 있으면
-     Chromium의 PDF 생성이 문서를 다시 그리면서 애니메이션을 0ms부터 재생한다.
-     그 순간 opacity:0·translateY(102%) 프레임이 종이에 그려져 **본문이 통째로 가려진다**
-     (PDF 텍스트층에는 글자가 남아 있어 '빈 쪽'으로도 잡히지 않는다 — v50까지의 실제 증상).
-   ─ 그래서 인쇄에서는 모션·그림자·블러·마스크·섞기 모드를 전부 끄고 불투명도 1로 고정한다.
-     화면(@media screen)은 손대지 않는다.
-   ============================================================ */
+/* 19. v51 · 인쇄/PDF — 화면 모션이 남긴 '시작 프레임'이 종이를 덮지 않게 */
 @media print{
   body *,body *::before,body *::after{
     animation:none!important;transition:none!important;
@@ -3407,7 +3355,7 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
    ─ 긴 시트는 스크롤을 내리면 이름이 사라져 누구의 시트인지 알 수 없었다. 머리를 통째로
      붙잡으면 작은 화면에서 90px를 먹으므로, 머리가 지나간 뒤에만 한 줄 이름 띠
      (.sheet-mini)가 내려앉는다. 알림함은 제목 줄만 붙잡는다.
-   ============================================================ */
+*/
 .sheet-mini{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:7px;
   margin:0;padding:9px var(--pad-x);
   background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 -12px 0 var(--surface);
@@ -3424,21 +3372,12 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
 .wstep-title[tabindex="-1"]:focus,.sheet-title[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion: reduce){.sheet-mini{transition:none}}
 
-/* ============================================================
-   21. v53 · 글자가 아주 클 때의 좁은 자리 + 여러 칸이 비었을 때의 안내
-   ─ 선생님 카드: 이름 칸(div)에 최소 폭이 없어, 320px·'아주 크게'에서 평점이 폭을
-     다 가져가 이름 칸이 64px로 눌렸다(카드 471px·한 줄에 한 단어). 이름 칸에
-     flex-basis를 주고, 자리가 모자라면 평점이 다음 줄 오른쪽으로 내려앉게 한다.
-   ─ 알림함 머리말: 제목과 '모두 읽음'이 한 줄에 안 들어가면 버튼이 왼쪽 아래로
-     떨어져 깨져 보였다 — 줄이 바뀌면 오른쪽에 붙인다.
-   ─ 이름 띠(.sheet-mini): 닫기 버튼(44px) 자리를 비워 두어 긴 이름·면허가 버튼 밑으로
-     들어가지 않게 한다.
-   ─ 폼 안내(.form-alert): 여러 칸이 비었을 때 토스트 한 줄로는 몇 곳인지 알 수 없었다.
-   ============================================================ */
+/* 21. v53 · 글자가 아주 클 때의 좁은 자리 + 여러 칸이 비었을 때의 안내 */
 .teacher .t-head{min-width:0;flex:1 1 0}
 .teacher .t-top .rating{flex:0 0 auto;margin-left:auto;text-align:right}
 /* 글자를 키웠을 때(폰·태블릿 2단·작은 데스크톱)와 아주 좁은 화면(≤374)에서는 평점을 다음 줄
-   오른쪽으로 내린다. 이름 칸이 60~70px로 눌려 한 줄에 한 단어씩 세로로 서던 자리다. */
+   오른쪽으로 내린다. 이름 칸이 60~70px로 눌려 한 줄에 한 단어씩 세로로 서던 자리다.
+*/
 @media (max-width:1099px){
   html[data-textsize] .teacher .t-top{flex-wrap:wrap}
   html[data-textsize] .teacher .t-top .rating{flex:0 0 100%}
@@ -3459,22 +3398,14 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 .form-alert li button{min-height:44px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--ink-rose);
   background:var(--surface);color:var(--ink-rose-7);font-size:var(--fs-12h);font-weight:800;letter-spacing:-.02em}
 /* v53 · 머리글: 글자를 키우면 브랜드 아래 설명이 세 줄로 늘어나 머리가 108px이 됐다
-   ("고양·파주·서울 서북부 · 검증 재활 쌤" — 마지막 한 글자만 남는 줄). 폰 폭에서는 접는다. */
+   ("고양·파주·서울 서북부 · 검증 재활 쌤" — 마지막 한 글자만 남는 줄). 폰 폭에서는 접는다.
+*/
 @media (max-width:420px){
   html[data-textsize] .brand-sub{display:none}
   .brand-name{white-space:nowrap}
 }
 
-/* ============================================================
-   22. v54 · 안내 상자를 첫 문제 칸 곁으로 + 좁은 화면의 태그 한 줄
-   ─ v53은 안내 상자를 단계(.wstep) 맨 위에 두고 그 자리로 스크롤했다. 그래서
-     결제처럼 요약 카드가 끼어 첫 칸이 400~500px 아래에 있는 화면에서는
-     상자만 보이고 고칠 칸은 화면 밖이었다(320px에서 첫 칸 top 752px · 화면 568px).
-     이제 상자를 '첫 문제 칸 바로 위'에 두어 둘 사이가 12px — 한 화면에 같이 온다.
-   ─ 항목이 3~4개일 때 좁은 화면에서 들쭉날쭉 접히던 줄을 2열 격자로 고르게.
-   ─ 320px·'아주 크게' 선생님 카드 태그 3개가 2줄(71px)로 접혀 카드가 425px가 됐다.
-     좁은 화면에서는 태그 줄을 한 줄 가로 스크롤로 두어 38px 낮춘다(태그는 3개 그대로).
-   ============================================================ */
+/* 22. v54 · 안내 상자를 첫 문제 칸 곁으로 + 좁은 화면의 태그 한 줄 */
 .form-alert{scroll-margin-top:12px;margin:0 0 12px}
 @media (max-width:420px){
   .form-alert ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -3490,14 +3421,7 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
   html[data-textsize] .teacher .t-tags .tag{flex:0 0 auto}
 }
 
-/* ============================================================
-   23. v55 · 전 화면 실사용 마감
-   ─ 관리자 예약 큐의 버튼 4개(일정 변경·방문 완료·취소·노쇼 처리)가 '아주 크게'에서
-     한 줄에 밀려 글자가 옆 버튼 밑으로 들어가고 카드 밖으로 잘렸다(320·360·375px).
-     글자가 커지면 두 줄(2×2)로 세운다 — 버튼 폭은 같고 라벨은 온전히 보인다.
-   ─ 안내 상자가 문서 끝에 걸려 화면 위로 9px 잘리던 자리(지원서 4단계·320 보통)를
-     단계 아래 임시 여백(.form-alert-tail)으로 풀어 상자 위끝을 12px에 맞춘다.
-   ============================================================ */
+/* 23. v55 · 전 화면 실사용 마감 */
 @media (max-width:430px){
   html[data-textsize="xl"] .admin-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:7px}
 }
@@ -3506,7 +3430,8 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 }
 .form-alert-tail{display:block;height:0;pointer-events:none}
 /* v55 · 시트 제목이 오른쪽 닫기 버튼 밑으로 들어가 글자가 잘렸다(320·375 '아주 크게',
-   예: "자주 묻는 질문 · 약…"). 닫기 버튼 자리만큼 폭을 비우고 가운데 정렬을 유지한다. */
+   예: "자주 묻는 질문 · 약…"). 닫기 버튼 자리만큼 폭을 비우고 가운데 정렬을 유지한다.
+*/
 .sheet-scroll > .sheet-title{padding-right:44px}
 
 /* ============================================================
@@ -3514,7 +3439,7 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
    ─ 흰 화면에서 항목 경계가 보이지 않던 곳에 헤어라인(--divider)을 세운다.
      카드마다 선을 긋지 않고, 목록·표 행처럼 '읽는 줄'에만 쓴다.
    ─ 카드는 한 장만 무겁게(주 카드), 나머지는 평평하게. 브랜드 색은 선택·주 행동에만.
-   ============================================================ */
+*/
 
 /* 24-1. 시작 화면 — 브랜드를 배경에 은은히 깔고, 카드는 낮추고, 버튼 하나만 세운다 */
 .gate{background:radial-gradient(118% 56% at 50% -8%,var(--tint-blue) 0%,transparent 62%),var(--surface)}
@@ -3663,24 +3588,13 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
 @media(prefers-reduced-motion:reduce){.tut-track{transition:none}}
 body.tut-open{overflow:hidden}
 
-/* ============================================================
-   25. v57 · v56 신규 UI의 엣지 마감 (2026.11.30)
-   ─ 선택 알약(seg-thumb): 닫힌 화면(display:none)에서 잰 폭이 0px로 굳어
-     튜토리얼 2·3단계에서 선택 표시가 보이지 않았다 → 열릴 때·단계가 바뀔 때 다시 잰다.
-   ─ 꺼 둔 알약이 이전 폭을 남겨 '가로 넘침'으로 잘못 재지고, 창을 줄였다 늘리면
-     선택 표시가 다시 켜지지 않았다 → 재기 전에 폭을 0px로 되돌리고, 크기 변경 뒤 다시 잰다.
-   ─ 튜토리얼 단계가 세로 가운데로 놓여 1·2·3단계의 제목 줄이 서로 다른 높이에서 시작했다
-     → 단계는 위에서 시작(align-items:flex-start).
-   ─ 단계 안이 세로로 스크롤되는 좁은 화면에서 손이 기울면 단계가 넘어가던 것
-     → 가로 이동이 세로보다 클 때만 넘긴다(js).
-   색·간격·글자 크기 값은 바꾸지 않았다(정렬과 표시 회복만).
-   ============================================================ */
+/* 25. v57 · v56 신규 UI의 엣지 마감 (2026.11.30) */
 
 /* ============================================================
    26. v58 · 역할별 로그인·가입 · 상용 앱 실사용 마감
    ─ 역할 배지·둘러보기 제한·위치(GPS) 기준 찾기·선생님 카드 면 분리
    ─ 새 토큰은 html에 둔다(:root 는 한 곳만 유지 — 기존 토큰 검사 계약)
-   ============================================================ */
+*/
 html{
   --card-line:var(--line);
   --card-shadow:0 1px 2px var(--shade-1),0 14px 30px -22px var(--shade-navy-2);
@@ -3789,7 +3703,8 @@ body.mode-guest .guest-bar{display:flex}
 .guest-bar .gb-text b{color:var(--ink);font-weight:800}
 /* v67 — 기본 .btn{width:100%}가 여기서 되돌려지지 않아 '가입하기'가 가로를 독점하고
    안내문이 0px 폭(1글자씩 세로)으로 찌그러졌다. flex:0 0 auto는 flex-basis:auto라
-   width:100%를 그대로 쓰므로 폭을 글자만큼으로 명시해 되돌린다. */
+   width:100%를 그대로 쓰므로 폭을 글자만큼으로 명시해 되돌린다.
+*/
 .guest-bar .btn{width:auto;flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 12px;font-size:var(--fs-12h)}
 .role-card .role-now{font-size:var(--fs-11h);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:2px 5px;margin-left:4px}
 .role-card[aria-current="true"]{border-color:var(--line-blue);background:var(--tint-blue)}
@@ -3881,7 +3796,7 @@ html,body{min-height:100vh;min-height:100dvh}
    ─ 예약 4단계에 동의서 카드(필수 3 + 선택 2)를 세우고, 결제 버튼과 같은 열에 둔다.
    ─ 보호자 내역에서 방문 확인서(영수증)를 종이/PDF로 — 인쇄 엔진은 v48~v51 그대로.
    ─ 선생님 2분 일지 위에 '말로 쓰기' — 초안 글자만 남기고 음성은 저장하지 않는다.
-   ============================================================ */
+*/
 
 /* 27-1. 예약 4단계 · 동의서 카드 */
 .consent-card{padding:15px 15px 14px;border:1px solid var(--card-line);background:var(--surface)}
@@ -3971,7 +3886,8 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 /* 27-4b. 아주 좁은 화면(320~360)의 두 자리 — v58에서 늘어난 키만 줄인다(색·구조 불변) */
 @media(max-width:360px){
   /* 도착 안내: 오른쪽 '동네 기준' 칩이 다음 줄로 떨어져 92px을 먹었다.
-     아랫줄이 이미 '대치동 기준'이라고 말하므로 칩만 접고 한 줄로 되돌린다(50px대). */
+     아랫줄이 이미 '대치동 기준'이라고 말하므로 칩만 접고 한 줄로 되돌린다(50px대).
+*/
   .arrival{padding:8px 10px;gap:7px}
   .arrival .ar-note{display:none}
   .arrival .ar-text b{font-size:var(--fs-12h)}
@@ -4064,7 +3980,7 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
      · 시작 화면: 사진 히어로 + 2×2 신뢰 칩 + 주/보조 CTA + 조용한 텍스트 링크
      · 가입/로그인 시트: 들어온 의도에 맞는 제목·부제, 단계 표시를 점+선으로
      · 처음 안내: 글로 나열하지 않고 '앱 화면 미리보기 카드'로 보여 준다
-   ───────────────────────────────────────────────────────────────────── */
+*/
 
 /* 30-0. 처음 안내 — 글 목록 대신 '앱 화면 미리보기 카드' */
 .tut-pv{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -4118,13 +4034,7 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
   .gate-legal{font-size:var(--fs-10h);line-height:1.4}
   .gate-bottom{padding-top:8px}
 }
-/* ─────────────────────────────────────────────────────────────────────
-   29. v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계
-     · 첫 화면: 「예약하기」(주) · 「전화로 도와드리기」(보조) 두 버튼, 가입은 예약 확정 직전
-     · 가입/로그인 시트: ① 번호 → ② 인증번호 6자리 → ③ 이름 + 「전체 동의하고 시작」
-     · 본문 17~18px · 버튼 56px · 터치 44px · 한 화면 입력 칸 2개 이하
-     기존 클래스(.gate-cta·.gate-link·.sheet·.input)는 그대로 두고 덧붙이기만 한다.
-   ───────────────────────────────────────────────────────────────────── */
+/* 29. v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계 */
 
 /* hidden 속성이 클래스의 display 보다 약해 보이던 곳 — 모드에 따라 확실히 감춘다 */
 #gatePhoneBlock[hidden],#gateRoles[hidden],#gateRoleNote[hidden],#gateOtherPhone[hidden],
@@ -4198,22 +4108,7 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
   .su-input{font-size:var(--fs-19)}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   31. v63 — 하나의 타이포 · 하나의 카드 · 하나의 목록 (전 화면 통일)
-
-   임현수 님이 하이버(HIVER) 스크린샷 두 장을 보내며 "글자 글꼴 크기 ui 등등
-   이정도는 되어야 이쁘지"라고 기준을 주셨고, 이어서 "전체 통일되어야지"라고 했다.
-   그래서 첫 화면·로그인·내 정보만이 아니라 홈·선생님·예약·일지·선생님 화면·
-   관리자 콘솔까지 같은 규칙 하나로 맞춘다.
-
-   규칙
-     1) 바탕은 쿨그레이(--canvas), 카드는 순백(--surface) + 1px --line-card + 아주 옅은 그림자.
-     2) 글자는 Pretendard 계열 하나. 제목은 굵게(-.04em), 본문은 편하게(-.015em),
-        캡션은 12.5px·한 단계 흐린 색. 크기는 --fs-scale을 그대로 따라(글자 크기 설정 유지).
-     3) 목록 한 줄은 56px, 오른쪽에 얇은 `>` 하나. 배지·설명은 꼭 필요할 때만.
-     4) 버튼은 52px(작은 것 44px)·모서리 14px. 주 버튼은 브랜드 파랑, 보조는 흰 바탕 + 얇은 테두리.
-     5) 탭바는 흰 유리 + 위 1px 선. 고른 탭만 파랑.
-   ───────────────────────────────────────────────────────────────────── */
+/* 31. v63 — 하나의 타이포 · 하나의 카드 · 하나의 목록 (전 화면 통일) */
 
 /* 31-0. 토큰 — 색·선·그림자 값은 :root 두 곳(v63 주석)에 있고, 여기서는 글자 눈금만 잇는다 */
 html{
@@ -4505,17 +4400,7 @@ html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-stron
 @media (prefers-reduced-motion:reduce){
   .screen.is-active{animation:none}
 }
-/* ═════════════════════════════════════════════════════════════════════
-   32. v64 — 첫 화면·로그인을 '전체 화면 한 장'으로 (하이버 IMG_8540)
-
-   임현수 님: "완전 오류도 나고 로그인 화면은 마음에 안들어" → "그냥 완전 탈 비꿈 해도대"
-     · 첫 화면: 자잘한 네 칩과 빽빽한 문장을 덜고
-       브랜드 → 사진 한 장 → 굵은 두 줄 → 넉넉한 여백 → 큰 버튼 두 개 → 조용한 링크.
-     · 로그인·가입: 좁은 바텀시트를 버리고 100dvh 전체 화면.
-       뒤로가기(‹) + 굵은 제목 하나 + 큰 입력(54px) + 큰 버튼(54px), 1→2→3단계.
-     · 시트 안에서 번호 칸이 비어 있어도 blur 순간 오류가 떠 레이아웃이 밀리던 문제
-       (닫기 버튼이 손가락 밑에서 움직여 시트가 닫히지 않던 원인)를 구조로 없앤다.
-   ───────────────────────────────────────────────────────────────────── */
+/* 32. v64 — 첫 화면·로그인을 '전체 화면 한 장'으로 (하이버 IMG_8540) */
 
 /* 32-1. 첫 화면 — 브랜드 · 사진 · 두 줄 · 여백 · 버튼 둘 */
 .gate64{padding:calc(12px + env(safe-area-inset-top)) 22px calc(12px + env(safe-area-inset-bottom));background:var(--surface)}
@@ -4649,7 +4534,7 @@ body.is-keyboard #gateSheet.auth64 .su-field{margin-top:16px}
      뒤로가기와 단계를 가렸다. 전체 화면 로그인에서는 토스트를 화면 아래쪽에 띄우고,
      키보드가 올라오면 그만큼 위로 올려 입력 칸을 가리지 않게 한다.
      (가로·짧은 화면은 아래에 자리가 없어 머리말 바로 밑에 띄운다.)
-   ============================================================ */
+*/
 body.auth64-open .toast{top:auto!important;
   bottom:calc(16px + var(--kb-inset,0px) + env(safe-area-inset-bottom))!important;
   transform:translate(-50%,10px)}
@@ -4662,7 +4547,8 @@ body.auth64-open .toast.is-on{transform:translate(-50%,0)}
 
 /* 33-2. 방문 일지 '예정된 방문' 카드 — 320px + 아주 크게에서 날짜 배지(64px)가 글자 칸을
    짓눌러, 준비물 안내가 100px 폭에 네 줄로 접혔다. 이 조합에서만 배지를 웃줄에 두고
-   본문이 카드 폭을 다 쓰게 한다(보통 글자 크기·넓은 화면은 그대로). */
+   본문이 카드 폭을 다 쓰게 한다(보통 글자 크기·넓은 화면은 그대로).
+*/
 @media(max-width:379px){
   html[data-textsize="xl"] .dday-card{flex-wrap:wrap;align-items:flex-start;row-gap:10px}
   html[data-textsize="xl"] .dday-main{flex:1 1 100%}
@@ -4670,7 +4556,8 @@ body.auth64-open .toast.is-on{transform:translate(-50%,0)}
 /* 33-3. 로그인 전체 화면 + 키보드 — 예전에는 시트 제목을 접어 역할 카드 3개를 키보드 위에
    올렸다(v58). v64에서 전체 화면으로 바뀌며 제목·여백이 자리를 차지해 카드가 키보드 밑으로
    밀렸다(390×544·키보드 300에서 카드 아래끝 307 > 시트 244). 키보드가 올라와 있는 동안에만
-   제목·부제를 화면 밖으로 비우고(화면읽기에는 그대로 — 대화상자 이름 유지) 여백을 줄인다. */
+   제목·부제를 화면 밖으로 비우고(화면읽기에는 그대로 — 대화상자 이름 유지) 여백을 줄인다.
+*/
 body.is-keyboard #gateSheet.auth64 .auth64-lead{position:absolute;width:1px;height:1px;padding:0;
   margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 body.is-keyboard #gateSheet.auth64 #demoLoginBlock{margin-top:0}
@@ -4739,23 +4626,12 @@ html[data-textsize="xl"] .gate64 .gate-legal{margin-top:6px}
 }
 
 
-/* ============================================================
-   35. v68 — 애플 × 토스 (Apple × Toss) 전면 리디자인 · 2026-12-02
-   ─ 임현수 님: "전화로 도와드리기, 이런 거는 앱이 없잖아. 상용화 앱처럼 보여져야
-     하는데 아직 아마추어 같은 느낌이 든다" → "애플 느낌, 토스 느낌 나게".
-   ─ 규칙
-     1) 바탕은 안개 낀 회색, 카드는 순백 + 테두리 없이 아주 옅은 그림자,
-        모서리 22px. 포인트 색은 토스 블루 하나만.
-     2) 제목은 크고 굵게(24~28px · 800 · -.03em), 본문은 한 단계 흐리게. 여백을 넓게.
-     3) 위아래 바(머리·탭)는 애플식 반투명 유리(blur 20px). 누르면 살짝 들어간다.
-     4) 잡다한 파스텔 배지·알약·아이콘 상자를 걷어내고, 한 화면에 초점 하나.
-   ─ 흰 글자가 얹히는 버튼은 토스 블루 대신 한 단계 진한 파랑을 쓴다(토스 블루 위 흰 글자는
-     대비 3.7:1로 WCAG AA 4.5:1에 못 미친다). 포인트(아이콘·선택·강조)는 토스 블루 그대로.
-   ============================================================ */
+/* 35. v68 — 애플 × 토스 (Apple × Toss) 전면 리디자인 · 2026-12-02 */
 
 /* 35-0. 토큰은 v45/v63 블록(:root 두 곳)에서 값만 v68로 바뀌었다 — 이름은 그대로다.
    바탕은 안개 낀 회색, 카드는 순백(다크는 한 단계 밝은 검정), 모서리 22px, 포인트 토스 블루.
-   흰 글자가 얹히는 버튼은 AA(4.5:1)를 지키려 한 단계 진한 파랑을 쓴다. */
+   흰 글자가 얹히는 버튼은 AA(4.5:1)를 지키려 한 단계 진한 파랑을 쓴다.
+*/
 
 /* 35-1. 면 — 회색 바탕 위의 순백 카드, 테두리 없이 그림자만 */
 .app{background:var(--canvas)}
@@ -5101,20 +4977,7 @@ html[data-theme="dark"] .role-card{background:var(--surface)!important}
 :root[data-theme="dark"] body .region-quick button{color:var(--ink-2)!important}
 html[data-theme="dark"] .role-ico{background:var(--surface-3)!important;color:var(--ink-3)!important}
 
-/* ============================================================
-   36. v69 · 마감 패스 (2026.12.02)
-   ─ 위아래 유리 바가 반투명이라 스크롤한 내용의 글자가 바 너머로 비쳐
-     두 겹으로 읽혔다 → 바를 거의 불투명으로 올린다(흐림은 그대로).
-   ─ 넓은 화면에서 홈 카드가 그 줄에서 가장 큰 카드 높이까지 늘어나
-     카드 안에 흰 여백만 크게 남았다 → 카드는 내용만큼만.
-   ─ 둘러보기 첫 화면이 게이트와 같은 헤드라인을 그대로 반복하고 320px에서
-     문장이 세 줄로 끊겼다 → 무엇을 하는 화면인지 한 줄 + 실제 내용.
-   ─ 선생님 찾기의 보기 전환·정렬·전문분야가 세 줄로 겹겹이 쌓여
-     무엇이 필터인지 읽히지 않았다 → 한 줄 도구줄 + 칩 줄.
-   ─ 예약 진행 바가 25% 폭 안에서 마스크가 다시 반복돼 네 칸이 다 찬 것처럼
-     보였다 → 마스크를 트랙에 건다(1/4에서 한 칸만).
-   ─ 내 정보의 '이용 가이드'가 카드 아래 맨 글자로 떠 있었다 → 목록 한 줄.
-   ============================================================ */
+/* 36. v69 · 마감 패스 (2026.12.02) */
 
 /* 36-1. 위아래 바 — 뒤 내용이 비치지 않게 */
 .tabbar,.app-header,body.on-home #appHeader{background:var(--bar-glass)}
@@ -5178,7 +5041,8 @@ html[data-theme="dark"] #teacherFilters button.is-on{background:var(--blue-stron
 /* 37. v71 · 마감 3차 — 실측에서 눈에 걸린 것들
    37-1. 날짜 칩: v35 칩 통일 패딩(body .date-chip{padding:0 14px})이 62px 폭에서
          내용 폭을 34px로 줄여 '12.05'가 '12.'/'05' 두 줄로 쪼개졌다(320·390·1280 전부).
-         날짜 칩만 폭과 좌우 여백을 되돌리고 날짜는 한 줄로 고정한다(높이는 내용이 정한다). */
+         날짜 칩만 폭과 좌우 여백을 되돌리고 날짜는 한 줄로 고정한다(높이는 내용이 정한다).
+*/
 body .date-chip{width:66px;padding:5px 2px!important;border-radius:var(--r-pill)!important}
 body .date-chip b{white-space:nowrap}
 
@@ -5186,12 +5050,7 @@ body .date-chip b{white-space:nowrap}
 #gateSheet.auth64 .saved-card .sa-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth64-desc b{white-space:nowrap}
 
-/* ─────────────────────────────────────────────────────────────────────
-   38. v72 · 선생님 시트 머리 · 예약 합계 바 · 찾기 레일 묶음 머리글
-   38-1. 선생님 시트 머리의 '★4.9 / 후기 128개 / 재방문 1건'이 320px·아주 크게에서
-         세 줄로 늘어나 목록처럼 보였다. 머리를 3열 격자(아바타 · 이름 · 찜)로 바꾸고
-         별점 줄을 머리 전체 폭의 한 줄로 내린다 — 선생님 시트에만(.has-rate).
-         넓은 화면에서는 이름·부제 아래(2열)에 그대로 앉아 예전과 같은 자리다. */
+/* 38. v72 · 선생님 시트 머리 · 예약 합계 바 · 찾기 레일 묶음 머리글 */
 .sheet-head.has-rate{display:grid;grid-template-columns:64px minmax(0,1fr) auto;
   column-gap:13px;row-gap:0;align-items:start}
 .sheet-head.has-rate .sheet-av{grid-column:1;grid-row:1}
@@ -5209,7 +5068,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
 
 /* 38-2. 1280px 선생님 찾기 왼쪽 레일 — '전문분야'/'권역' 두 칩 줄이 한 줄처럼 이어져 보였다.
          레일 모드(≥768, 흰 카드로 서는 폭)에서만 묶음 머리글을 보인다. 읽기 이름은
-         각 탭 목록의 aria-label이 이미 가지고 있어 화면 글자는 낭독에서 뺀다. */
+         각 탭 목록의 aria-label이 이미 가지고 있어 화면 글자는 낭독에서 뺀다.
+*/
 .rail-label{display:none}
 @media(min-width:768px){
   #teacherSideCol .rail-label{display:block;margin:2px 0 -11px!important;
@@ -5219,14 +5079,7 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
   #teacherSideCol #teacherFilters{margin-top:0!important}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   39. v73 · 선생님 시트 머리의 부제·별점 줄 정렬 · 선생님 내 정보 카드
-   39-1. 선생님 시트 머리 — 부제가 이름 칸(106px)에서 세 줄('물리치료사 ·' /
-         '경력 18년 ·' / '서울 강남 · 서초')로 늘어나 목록처럼 보였고, 그때 별점 줄만
-         아바타 왼쪽 끝(20px)에서 시작해 부제(97px)와 어긋났다. 부제를
-         '면허 · 경력 N년'과 '지역' 두 덩어리로 묶고, 폭이 모자라는 조건(320px·큰 글씨)에서는
-         머리 안의 글자를 contents로 펼쳐 부제와 별점 줄을 같은 전폭 줄(x=20)에 앉힌다.
-         넓은 화면(부제가 이름 칸에 앉는 조건)에서는 예전 자리(x=97) 그대로다. */
+/* 39. v73 · 선생님 시트 머리의 부제·별점 줄 정렬 · 선생님 내 정보 카드 */
 .sheet-head.has-rate .sheet-sub .nw{white-space:nowrap}
 @media(max-width:359px){
   .sheet-head.has-rate .sheet-head-main{display:contents}
@@ -5243,7 +5096,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
          부제도 '물리치료사 ·' / '18년 · 서울'로 끊겼다(320·아주 크게). 상태 배지
          ('활동중')를 다음 줄로 내려 이름·부제가 한 줄에 앉을 폭을 만든다.
          320px는 배지가 있어도 부제가 두 줄로 끊기므로 글자 크기와 상관없이 내리고,
-         360~374px는 글자를 키웠을 때만 내린다. */
+         360~374px는 글자를 키웠을 때만 내린다.
+*/
 @media(max-width:359px){
   .profile{flex-wrap:wrap}
   .profile > div:not(.mem){flex:1 1 auto;min-width:0}
@@ -5257,7 +5111,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 
 /* 40. v74 · 3단계 목록 밀도 · 4단계 두 열 · 카드 평점/꼬리
    40-1. 320·아주 크게에서 회차권 네 장이 두 장만 보이던 것 — 여백·간격·줄 높이를
-         줄여 세 장이 합계 바 위에 앉는다(4장은 568px에 490px 필요, 문구 유지). */
+         줄여 세 장이 합계 바 위에 앉는다(4장은 568px에 490px 필요, 문구 유지).
+*/
 @media(max-width:359px){
   html[data-textsize] #passList .pass{padding:11px 13px;margin-bottom:7px}
   html[data-textsize] #passList .pass-name{line-height:1.22}
@@ -5266,7 +5121,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 }
 /* 40-2. 1024px 이상 4단계 — 한 열 1,295px → 요약·동의 | 예약자 정보·결제 두 열.
         v75: 오른쪽 열이 뷰포트(900px)를 넘던 것 — 예약자 이름·연락처를 369px 열 안에서
-        나란히(0.8 : 1.2) 놓아 두 칸을 한 줄로 줄이고, 첫 묶음 머리의 위 여백·구분선을 걷는다. */
+        나란히(0.8 : 1.2) 놓아 두 칸을 한 줄로 줄이고, 첫 묶음 머리의 위 여백·구분선을 걷는다.
+*/
 @media(min-width:1024px){
   .wiz4-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}
   .wiz4-right .form{margin-top:0!important;display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);column-gap:10px;align-items:start}
@@ -5279,7 +5135,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   #wstep-4.is-active > .wstep-sub{margin-bottom:16px}
 }
 /* 40-3·4. 320·큰 글씨에서 평점이 다음 줄로 내려가면 회색 상자를 벗고(빈 상자·넘침),
-           카드 꼬리는 링크 한 줄 + 안내 다음 줄. */
+           카드 꼬리는 링크 한 줄 + 안내 다음 줄.
+*/
 @media(max-width:374px){
   body .teacher .rating{background:none;border:0;padding:7px 9px;border-radius:0;text-align:right}
   .teacher .t-foot{flex-wrap:wrap;row-gap:2px}
@@ -5291,32 +5148,29 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   html[data-textsize] .teacher .t-foot .t-more{white-space:nowrap}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   41. v76 · 줄 끝에 매달린 가운뎃점 · 768 레일 머리글 · 관리자 지표 격자
-   41-1. 띄어 쓴 가운뎃점이 줄을 마감하거나 줄을 열면 목록 기호처럼 보인다(v71은 점이
-         줄을 여는 경우만 막았고, 줄 끝·줄 앞에 남는 자리는 320·360에 200곳 넘게 있었다).
-         점을 span.dt로 감싸 두고 그런 점만 감춘다 — 글자·복사·낭독은 그대로다.
-         display:contents로 감싸상자를 만들지 않는다(버튼·칩 같은 flex 안에서 점이
-         별도 줄로 떨어지거나 좌우 여백을 먹지 않게). 길이는 Range로 잰다. */
+/* 41. v76 · 줄 끝에 매달린 가운뎃점 · 768 레일 머리글 · 관리자 지표 격자 */
 .dt{display:contents!important;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 .dt.is-end{visibility:hidden}
 
 /* 41-2. 768~1023px 찾기 레일 — '전문분야'/'권역' 머리글에 v72의 -11px이 그대로 걸려
          한 줄짜리 칩 줄(가로 스크롤)이 머리글 아래쪽을 덮었다(글자가 반쯤 잘려 보임).
-         이 폭에서는 머리글 아래 여백을 정상으로 돌려 칩 줄이 아래에서 시작하게 한다. */
+         이 폭에서는 머리글 아래 여백을 정상으로 돌려 칩 줄이 아래에서 시작하게 한다.
+*/
 @media(min-width:768px) and (max-width:1023.98px){
   #teacherSideCol .rail-label{margin:2px 0 6px!important}
 }
 
 /* 41-3. 관리자 '핵심 지표' 6칸 — auto-fit(112px)이 768px에서 5열(5+1), 1024px에서
-         4열(4+2)로 한 칸만 다음 줄에 떨어져 미완성처럼 보였다. 좁은 폭은 3열 두 줄로. */
+         4열(4+2)로 한 칸만 다음 줄에 떨어져 미완성처럼 보였다. 좁은 폭은 3열 두 줄로.
+*/
 @media(min-width:600px) and (max-width:1199.98px){
   #adminMetricsSec .settle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 /* 41-4. 768px 이상은 선생님 카드가 한 줄에 둘씩 서고 줄마다 높이가 맞춰진다(stretch).
          내용이 짧은 카드는 '프로필 · 후기 보기' 줄이 위로 떠서 이웃 카드와 구분선 높이가
-         어긋나 보였다 — 카드를 세로 flex로 두고 꼬리 줄을 바닥에 붙인다. */
+         어긋나 보였다 — 카드를 세로 flex로 두고 꼬리 줄을 바닥에 붙인다.
+*/
 @media(min-width:768px){
   #teacherList > .teacher{display:flex;flex-direction:column}
   #teacherList > .teacher .t-tags{margin-bottom:0;padding-bottom:16px}
@@ -5326,7 +5180,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 /* ─────────────────────────────────────────────────────────────────────
    42. v77 · 수도권 우선 오픈 · 768 이상 회차권 2열 · 4단계 여백
    42-1. 초기 오픈은 수도권(서울·경기·인천)부터(2026-12-06 확정). 빠른 선택 위 한 줄과,
-         비수도권을 골랐을 때의 오픈 알림 상자. 새 색은 만들지 않고 기존 면 토큰만 쓴다. */
+         비수도권을 골랐을 때의 오픈 알림 상자. 새 색은 만들지 않고 기존 면 토큰만 쓴다.
+*/
 .scope-lead{margin:0 0 8px;color:var(--ink-caption);word-break:keep-all;line-height:1.5}
 .scope-lead b{color:var(--ink-title);font-weight:800}
 .scope-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 13px;margin:0 0 14px;
@@ -5339,7 +5194,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 .sheet-tagrow{flex-wrap:wrap;margin-bottom:6px}
 
 /* 42-2. 768px 이상 예약 3단계 — 회차권 카드가 650~760px 한 줄을 다 차지해 라벨과
-         금액이 590~670px 떨어져 장부처럼 보였다. 두 열로 놓아 눈이 오가며 비교하게. */
+         금액이 590~670px 떨어져 장부처럼 보였다. 두 열로 놓아 눈이 오가며 비교하게.
+*/
 @media(min-width:768px){
   #passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
   #passList .pass{margin-bottom:0;height:100%}
@@ -5347,7 +5203,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 
 /* 42-3. 768px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만
          높이 875px이었다(1280 화면 폭에서 선택 칸 두 개가 760px씩). 짝지을 칸만 나란히.
-         v78: 1024부터이던 것을 768까지 넓혔다(768은 칸 폭 331px — 선택 칸이 서기에 충분). */
+         v78: 1024부터이던 것을 768까지 넓혔다(768은 칸 폭 331px — 선택 칸이 서기에 충분).
+*/
 @media(min-width:768px){
   #wstep-1 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
   #wstep-1 .form > #f-bookAddress,
@@ -5359,7 +5216,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 /* ─────────────────────────────────────────────────────────────────────
    43. v78 · 768 1단계 두 열 간격 · 회차권 5장의 마지막 홀수 · 2단계 비수도권 안내
    43-1. 768~1023px은 칸 폭이 331px이라 열 사이를 조금 좁힌다(1024부터는 v77의 18px).
-         칸 안 라벨·선택 상자는 그대로 — 폭만 넓어져 스크롤이 줄어든다. */
+         칸 안 라벨·선택 상자는 그대로 — 폭만 넓어져 스크롤이 줄어든다.
+*/
 @media(min-width:1024px){
   #wstep-1 .form{column-gap:18px}
 }
@@ -5368,13 +5226,15 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
          반쪽을 차고 옆이 비었다. 홀수일 때는 맨 위 '첫 1:1 방문 평가권'을 전폭 배너로
          올리고 4장을 2×2로 채운다 — 무료 평가는 어차피 맨 위 대표 안내라
          넓게 두는 편이 자연스럽고, 결제 회차권 카드 폭은 그대로다.
-         (상품 수·가격·순서는 그대로 — 배치만 바꾼다.) */
+         (상품 수·가격·순서는 그대로 — 배치만 바꾼다.)
+*/
 @media(min-width:768px){
   #passList > .pass:first-child:nth-last-child(odd){grid-column:1/-1}
 }
 
 /* 43-3. 2단계 비수도권 안내 — 예약을 막지 않고 걸릴 수 있는 시간만 미리 알린다.
-         날짜·시간 카드 위에 두어 고르기 전에 읽히고, 버튼 없이 한 줄로 끝난다. */
+         날짜·시간 카드 위에 두어 고르기 전에 읽히고, 버튼 없이 한 줄로 끝난다.
+*/
 #book2Scope{margin:0 0 12px}
 
 /* ===== v79 · 테스트 모드(?test=1) =====================================
@@ -5382,7 +5242,8 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
    이 블록의 선택자가 하나도 걸리지 않는다(배지·콘솔·결제 시뮬 흔적 0).
    · 상단 고정 배지: 헤더 안에서 한 줄을 차지한다(flex-wrap).
    · 테스트 콘솔: 기존 시트(.sheet) 위에 섹션만 얹는다.
-   · 결제 시뮬: 4단계 폼 안, 결제 버튼 위에 점선 상자. */
+   · 결제 시뮬: 4단계 폼 안, 결제 버튼 위에 점선 상자.
+*/
 body.is-test .app-header{flex-wrap:wrap}
 .test-bar{display:none}
 body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;gap:8px;margin:0 0 6px;padding:2px 0;min-width:0}
@@ -5495,7 +5356,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 /* ======================================================================
    v81 · 평가지 · 정산 대장 · 포인트 원장 · 예치금 대사 · 전자 계약
    ─ 기존 토큰(--ink-*, --surface-*, --t-*)만 쓴다. 새 색을 만들지 않는다.
-   ====================================================================== */
+*/
 .as81-label{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:16px 0 6px}
 .as81-label>span:first-child{font-size:var(--t-meta);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
 .as81-label b{font-size:var(--fs-20);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums}
@@ -5582,7 +5443,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
    v81 · 첫 화면 다이어트 (대표 피드백 2026-12-07 21:22)
    ─ 핵심 행동 하나(방문 재활 신청) + 가로 카드 슬라이드 3장 + 지원 링크 한 줄.
    ─ 자세한 화면(기존 .home-body)은 '자세히 보기'로 접어 둔다. DOM은 그대로.
-   ====================================================================== */
+*/
 #homeSimple81{padding:4px 20px 10px}
 body.h81-simple #homeNotice{display:none}
 body.h81-simple #homeBody81{display:none}
@@ -5621,7 +5482,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
 /* ======================================================================
    v82 · 첫 화면 두 갈래 카드 · 빠른 상담 · 우리동네 가로 슬라이드 · 등급 배지
    ─ 다온더케어 벤치마킹 1차: 두 가이 보이게, 하단 탭바가 글자를 덮지 않게.
-   ====================================================================== */
+*/
 /* v82 · 구역 탭(일지·정산) — 한 번에 한 구역만. display:contents라 1단/2단 배치가 그대로다. */
 .seg82{margin:12px 0 6px;flex-wrap:nowrap;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
 .seg82::-webkit-scrollbar{display:none}
@@ -5742,6 +5603,80 @@ nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
 .h83-hero .h81-title{font-size:var(--fs-28);line-height:1.24}
 @media (max-width:359px){.h83-band{aspect-ratio:4/3}}
 @media (prefers-reduced-motion: reduce){.btn-navy:active{transform:none}}
+
+/* v84 · 정기 스케줄 · 비교표 · 디자인 마감(큰 숫자·큰 사진·아이콘 무게·화면 전환) */
+.h81-sub.h84-price{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+.h84-price b{font-size:calc(30px * var(--fs-scale));line-height:1;letter-spacing:-.045em;font-weight:800;color:var(--ink-title)}
+.h84-price span{font-size:var(--fs-15);font-weight:800;color:var(--ink-title)}
+.h84-price em{flex-basis:100%;margin-top:3px;font-size:var(--fs-12);font-style:normal;font-weight:600;color:var(--ink-caption)}
+.h82-cbtn .ic{width:22px;height:22px;stroke-width:1.9}
+.h82-tcard{flex-basis:212px;padding:18px}
+.h82-av{width:64px;height:64px;box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--v83-hair-2)}
+@keyframes v84Fade{from{opacity:.35}to{opacity:1}}
+.screen.is-active{animation:v84Fade .16s ease-out both}
+@media (prefers-reduced-motion: reduce){.screen.is-active{animation:none}}
+.h84-cmp{margin-top:18px;padding:18px 16px 16px;border-radius:var(--v83-r);background:var(--surface);box-shadow:var(--v83-shadow)}
+.h84-eyebrow{margin:0;font-size:var(--fs-11);font-weight:800;letter-spacing:.06em;color:var(--ink-blue-2)}
+.h84-cmp-head h2{margin:3px 0 0;font-size:var(--t-h2);letter-spacing:-.035em;color:var(--ink-title)}
+.h84-tbl{margin-top:10px}
+.h84-r{display:grid;grid-template-columns:56px 1fr 1fr;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--v83-hair)}
+.h84-r:first-child{border-top:0;padding-top:2px}
+.h84-r>span{text-align:center;font-size:var(--fs-13);letter-spacing:-.01em;color:var(--ink-3)}
+.h84-rh>span{font-size:var(--fs-11);font-weight:800;color:var(--ink-caption)}
+.h84-k{text-align:left!important;font-size:var(--fs-11);font-weight:800;color:var(--ink-2)}
+.h84-r>span.is-us{color:var(--ink-blue-2);font-weight:800;background:var(--tint-blue);border-radius:10px;padding:7px 0}
+.h84-rh>span.is-us{color:var(--ink-title);background:transparent;padding:0}
+.h84-trust{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--v83-ink-surface)}
+.h84-trust .ic{width:20px;height:20px;flex:0 0 auto;color:var(--v83-on-ink)}
+.h84-trust b{display:block;font-size:var(--fs-13);font-weight:800;letter-spacing:-.02em;color:var(--v83-on-ink)}
+.h84-trust p{margin:2px 0 0;font-size:var(--fs-11);line-height:1.5;color:var(--v83-on-ink-2)}
+.h84-cmp-note{margin:10px 0 0;font-size:var(--fs-11);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.h84-cmp-note b{color:var(--ink-2)}
+.sch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sch-title{display:block;font-size:var(--t-cardh);letter-spacing:-.03em}
+.sch-meta{display:block;margin-top:2px;font-size:var(--fs-11);color:var(--ink-3)}
+.sch-chip{flex:0 0 auto;padding:4px 9px;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2);font-size:var(--fs-11);font-weight:800}
+.sch-chip.is-on{background:var(--tint-blue);color:var(--ink-blue-2)}
+.sch-rule{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--v83-hair)}
+.sch-rule.is-off{opacity:.62}
+.sch-rule-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sch-rule-top b{font-size:var(--t-row);letter-spacing:-.02em}
+.sch-rule-line{margin:4px 0 0;font-size:var(--fs-13);font-weight:700;letter-spacing:-.01em;color:var(--ink-title)}
+.sch-rule-sub{margin:2px 0 0;font-size:var(--fs-11);color:var(--ink-3)}
+.sch-rule-acts{display:flex;gap:6px;margin-top:10px}
+.sch-blks{display:flex;flex-direction:column;gap:8px}
+.sch-blk{display:flex;align-items:center;gap:6px}
+.sch-blk .input{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;font-variant-numeric:tabular-nums}
+.sch-tilde{color:var(--ink-3);font-weight:800}
+.sch-x{width:44px;height:44px;flex:0 0 44px;border:1px solid var(--v83-hair-2);border-radius:12px;background:var(--surface);color:var(--ink-3);font-size:var(--fs-13);font-weight:800}
+.sch-check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:var(--fs-13);font-weight:700;color:var(--ink-2)}
+.sch-check input{width:20px;height:20px}
+.sch-range{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sch-range label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-11);font-weight:700;color:var(--ink-3)}
+.sch-exc{display:flex;gap:6px;align-items:center}
+.sch-exc .input{flex:1 1 0;min-width:0}
+.sch-prev-range{margin:0 0 6px;font-size:var(--fs-11);font-weight:700;color:var(--ink-3)}
+.sch-prev{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.sch-day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;border-radius:12px;background:var(--tint-blue)}
+.sch-day b{font-size:var(--fs-11);font-weight:800;color:var(--ink-blue-2)}
+.sch-day small{font-size:var(--fs-10);color:var(--ink-3)}
+.sch-day em{font-size:var(--fs-11);font-style:normal;font-weight:800;color:var(--ink-blue-2)}
+.sch-day.is-off{background:var(--surface-3)}
+.sch-day.is-off b,.sch-day.is-off em{color:var(--ink-3)}
+.sch-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.sch-days .pick{min-width:0;padding-left:0;padding-right:0;justify-content:center}
+#schMaxDay{max-width:110px}
+.sch-adm-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sch-adm-meta{margin-left:auto}
+.slot-note{grid-column:1/-1;padding:10px 0}
+.slot-note.is-tight{padding:4px 0 0}
+.date-chip.is-off{opacity:.42}
+.date-chip.is-off b,.date-chip.is-off small{color:var(--ink-3)}
+.sch-hist{display:grid;grid-template-columns:84px 62px 1fr;gap:6px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--v83-hair);font-size:var(--fs-11)}
+.sch-hist span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sch-hist b{font-weight:800;color:var(--ink-2)}
+.sch-hist em{font-style:normal;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:359px){.sch-prev{grid-template-columns:repeat(4,1fr)}.sch-hist{grid-template-columns:1fr;gap:1px}}
 
 </style>
 <body>
@@ -5967,7 +5902,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="h81-eyebrow">똑똑쌤 · 방문재활</p>
           <h1 class="h81-title" id="h81Title">집에서 만나는<br>검증된 방문재활</h1>
           <button class="btn btn-navy h81-cta" type="button" data-book="eval">방문 재활 신청</button>
-          <p class="h81-sub">첫 방문 평가 무료 · 회당 90,000원 정찰제</p>
+          <p class="h81-sub h84-price"><b>90,000</b><span>원</span><em>회당 정찰제 · 첫 방문 평가 무료</em></p>
         </section>
 
         <!-- v82 · 다온더케어 벤치마킹 1차 — 두 갈래 큰 카드 + 빠른 상담 + 우리동네 가로 슬라이드 -->
@@ -5993,6 +5928,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </button>
           <span class="h82-cfine">평일 09:00~18:00</span>
         </div>
+
+        <!-- v84 · 다온더케어 벤치마킹 — 「병원 통원 vs 똑똑쌤」 비교표 + 환불·교체 보장 + 비의료 고지 -->
+        <section class="h84-cmp" aria-labelledby="h84CmpTitle">
+          <div class="h84-cmp-head">
+            <p class="h84-eyebrow">왜 집에서 할까요</p>
+            <h2 id="h84CmpTitle">병원 통원 vs 똑똑쌤</h2>
+          </div>
+          <div class="h84-tbl" role="table" aria-label="병원 통원과 똑똑쌤 비교">
+            <div class="h84-r h84-rh" role="row">
+              <span role="columnheader"></span><span role="columnheader">병원 통원</span><span class="is-us" role="columnheader">똑똑쌤</span>
+            </div>
+            <div class="h84-r" role="row">
+              <span class="h84-k" role="rowheader">이동비</span><span role="cell">교통·주차</span><span class="is-us" role="cell"><b>0원</b></span>
+            </div>
+            <div class="h84-r" role="row">
+              <span class="h84-k" role="rowheader">대기</span><span role="cell">접수·대기</span><span class="is-us" role="cell"><b>없음</b></span>
+            </div>
+            <div class="h84-r" role="row">
+              <span class="h84-k" role="rowheader">동행</span><span role="cell">보호자 동행</span><span class="is-us" role="cell"><b>부담 없음</b></span>
+            </div>
+            <div class="h84-r" role="row">
+              <span class="h84-k" role="rowheader">평가 공유</span><span role="cell">구두 설명</span><span class="is-us" role="cell"><b>매회 앱으로</b></span>
+            </div>
+          </div>
+          <div class="h84-trust">
+            <span class="h84-trust-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+            <div>
+              <b>불만족 시 100% 환불 · 선생님 교체 보장</b>
+              <p>첫 방문 후 맞지 않으면 환불하거나 다른 선생님으로 바꿔 드려요.</p>
+            </div>
+          </div>
+          <p class="h84-cmp-note">똑똑쌤은 진단·처방·치료를 하지 않는 <b>비의료 건강관리 운동 서비스</b>예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
+        </section>
 
         <section class="h82-near" aria-labelledby="h82NearTitle">
           <div class="h82-near-head">
@@ -7199,6 +7167,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="tt46-col">
       <div class="mt-14" id="tpProfile"></div>
 
+      <!-- v84 · 정기 스케줄(반복 규칙) — 요일·시간대 블록·슬롯 단위·기간·예외일을 선생님이 직접 등록 -->
+      <section class="sec mt-20" id="tpRegularSec" aria-label="정기 스케줄">
+        <div class="sec-head mb-8">
+          <h2 class="sec-title">정기 스케줄</h2>
+          <span class="tag-example">직접 등록</span>
+        </div>
+        <div class="card" id="tpRegularCard"></div>
+        <p class="fine">* 여기에 등록한 요일·시간만 보호자 예약 화면에 열려요. 이미 잡힌 예약은 그대로 두고, 바꾼 내용은 이력에 남겨요.</p>
+      </section>
+
       <!-- v19 · 선생님이 직접 등록하는 가능 시간·활동 지역 (관리자 수기 입력 금지) -->
       <section class="sec mt-20" id="tpAvailSec" aria-label="가능 시간·활동 지역">
         <div class="sec-head mb-8">
@@ -7536,6 +7514,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
         <div class="ag82-pane" data-ap="overview">
           <div id="adminAllCards80" class="admin-stats"></div>
+          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">정기 스케줄 등록 현황</h3><p class="sec-sub">선생님이 직접 등록한 주간 반복 규칙이에요. 미등록 선생님은 보호자 화면에 기본 시간대만 열려 안내가 필요해요.</p></div><span class="tag-example">v84</span></div>
+          <div id="adminSchedule84" aria-label="선생님 정기 스케줄 등록 현황"></div>
           <div class="admin-queue mt-10" id="adminAllList80"></div>
           <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">접수 목록 · 서버</h3><p class="sec-sub" id="adminIntakeSub80">서버에 저장된 예약·지원서를 불러와요.</p></div></div>
           <div class="admin-queue" id="adminIntake80"></div>
@@ -8459,6 +8439,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="check"><input type="checkbox" id="obPrep-docs" data-onboard="docs"><label class="td-n" for="obPrep-docs" style="color:var(--ink-3)"><b>진단서·복약 메모</b> · 없으면 말씀만 해 주셔도 돼요</label></div>
       </div>
       <p class="sheet-note" id="onboardPrepNote" role="status" aria-live="polite">준비물은 3가지예요. 체크한 내용은 이 기기에만 저장돼요.</p>
+      <!-- v84 · 병원 통원 vs 똑똑쌤 비교 + 환불·교체 보장 + 비의료 고지 -->
+      <p class="sheet-label mt-22">병원 통원 vs 똑똑쌤</p>
+      <div class="promise-card" id="guideCompare">
+        <div class="promise-row">
+          <span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+          <div><b>이동비 0원</b><p>교통비·주차비가 없어요. 선생님이 집으로 와요.</p></div>
+        </div>
+        <div class="promise-row">
+          <span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-clock"/></svg></span>
+          <div><b>대기 없음</b><p>접수·대기 없이 약속한 시간에 바로 시작해요.</p></div>
+        </div>
+        <div class="promise-row">
+          <span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span>
+          <div><b>동행 부담 없음</b><p>보호자가 병원까지 모시지 않아도 돼요.</p></div>
+        </div>
+        <div class="promise-row">
+          <span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+          <div><b>매회 평가 공유</b><p>통증·움직임·일상생활 변화를 앱으로 매회 공유해요.</p></div>
+        </div>
+        <div class="promise-row">
+          <span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+          <div><b>불만족 시 100% 환불 · 교체 보장</b><p>맞지 않으면 환불하거나 다른 선생님으로 바꿔 드려요.</p></div>
+        </div>
+      </div>
+      <p class="sheet-note" id="guideNonMedical">* 똑똑쌤은 진단·처방·치료를 하지 않는 <b>비의료 건강관리 운동 서비스</b>예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
       <p class="sheet-label mt-22">첫 방문 평가는 이렇게 진행돼요</p>
       <div class="steps" id="onboardFlow">
         <div class="step-item"><span class="step-n">01</span><div><b>15분 평가</b><span>걸음·관절·통증과 집 안 동선을 선생님이 직접 확인해요.</span></div></div>
@@ -9943,6 +9948,218 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
 
     /* ==================================================================
+       v84 · 선생님 정기 스케줄 — 반복 규칙 (요일·시간 블록·기간·예외일)
+       ─ 선생님이 앱에서 직접 등록한다. 보호자 예약 화면의 가능 슬롯이
+         그 규칙으로 즉시 바뀐다(관리자 수기 입력 아님).
+       ─ 이미 확정된 예약은 건드리지 않는다 — 가능한 시간만 계산한다.
+       ─ 바꾼 내용은 이력(누가·언제·무엇)으로 남긴다.
+       ─ 여기 함수는 계산만 한다(저장·발송·DOM 접근 없음).
+       ================================================================== */
+    var SCHEDULE_SCHEMA = 'ttokttok.schedule.v84';
+    var SCHEDULE_WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+    var SCHEDULE_LIMITS = { rules: 8, blocksPerRule: 4, maxPerDay: 8, exceptions: 30, history: 20, slotMinutes: [30, 60], minBlockMin: 30 };
+
+    function schedPad(n) { return (n < 10 ? '0' : '') + n; }
+    function schedIso(dateIso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateIso || ''));
+      if (!m) return '';
+      var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      var t = new Date(y, mo - 1, d);
+      if (t.getFullYear() !== y || t.getMonth() !== mo - 1 || t.getDate() !== d) return '';
+      return y + '-' + m[2] + '-' + m[3];
+    }
+    function schedHm(v) {
+      var m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '').trim());
+      if (!m) return '';
+      var h = Number(m[1]), mi = Number(m[2]);
+      if (h > 23 || mi > 59) return '';
+      return schedPad(h) + ':' + schedPad(mi);
+    }
+    function schedMinOf(hm) { var p = String(hm || '0:0').split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+    function schedHmOf(min) { return schedPad(Math.floor(min / 60) % 24) + ':' + schedPad(min % 60); }
+    function schedWeekday(dateIso) {
+      var iso = schedIso(dateIso);
+      if (!iso) return '';
+      var p = iso.split('-');
+      return SCHEDULE_WEEK[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
+    }
+    function schedAddDays(dateIso, n) {
+      var iso = schedIso(dateIso);
+      if (!iso) return '';
+      var p = iso.split('-');
+      var t = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + (n || 0));
+      return t.getFullYear() + '-' + schedPad(t.getMonth() + 1) + '-' + schedPad(t.getDate());
+    }
+    /* 시간 블록 {start,end} — 30분 이상, 시작 < 끝일 때만 살린다. */
+    function schedBlock(b) {
+      if (!b) return null;
+      var s = schedHm(b.start), e = schedHm(b.end);
+      if (!s || !e) return null;
+      if (schedMinOf(e) - schedMinOf(s) < SCHEDULE_LIMITS.minBlockMin) return null;
+      return { start: s, end: e };
+    }
+    /* 규칙 — 요일(1개 이상)·블록(1개 이상)이 없으면 버린다. */
+    function schedRule(r, idx) {
+      if (!r) return null;
+      var days = [];
+      (r.weekdays || []).forEach(function (d) {
+        var w = String(d || '').trim();
+        if (SCHEDULE_WEEK.indexOf(w) !== -1 && days.indexOf(w) === -1) days.push(w);
+      });
+      days.sort(function (a, b) { return SCHEDULE_WEEK.indexOf(a) - SCHEDULE_WEEK.indexOf(b); });
+      var blocks = [];
+      (r.blocks || []).forEach(function (b) {
+        var n = schedBlock(b);
+        if (n && blocks.length < SCHEDULE_LIMITS.blocksPerRule) blocks.push(n);
+      });
+      if (!days.length || !blocks.length) return null;
+      var slotMin = Number(r.slotMin) === 30 ? 30 : 60;
+      var maxPerDay = Number(r.maxPerDay);
+      if (!isFinite(maxPerDay) || maxPerDay < 1) maxPerDay = 1;
+      maxPerDay = Math.min(SCHEDULE_LIMITS.maxPerDay, Math.round(maxPerDay));
+      var from = schedIso(r.from) || '', to = schedIso(r.to) || '';
+      if (from && to && to < from) { var tmp = from; from = to; to = tmp; }
+      var exc = [];
+      (r.exceptions || []).forEach(function (x) {
+        var iso = schedIso(x);
+        if (iso && exc.indexOf(iso) === -1 && exc.length < SCHEDULE_LIMITS.exceptions) exc.push(iso);
+      });
+      exc.sort();
+      return {
+        id: String(r.id || ('sch-' + (Number(idx) + 1))),
+        weekdays: days, blocks: blocks, slotMin: slotMin, maxPerDay: maxPerDay,
+        from: from, to: to, exceptions: exc, enabled: r.enabled !== false,
+        createdAt: r.createdAt || '', updatedAt: r.updatedAt || ''
+      };
+    }
+    function schedNormalize(s) {
+      var out = { schema: SCHEDULE_SCHEMA, teacherId: String((s && s.teacherId) || ''), rules: [], updatedAt: (s && s.updatedAt) || '', history: [] };
+      if (!s) return out;
+      (s.rules || []).forEach(function (r, i) {
+        if (out.rules.length >= SCHEDULE_LIMITS.rules) return;
+        var n = schedRule(r, i);
+        if (n) out.rules.push(n);
+      });
+      (s.history || []).forEach(function (h) {
+        if (!h || !h.at) return;
+        if (out.history.length >= SCHEDULE_LIMITS.history) return;
+        out.history.push({ at: String(h.at), action: String(h.action || ''), summary: String(h.summary || ''), actor: String(h.actor || '') });
+      });
+      out.history.sort(function (a, b) { return a.at < b.at ? 1 : (a.at > b.at ? -1 : 0); });
+      return out;
+    }
+    function schedRules(s) { return (s && s.rules ? s.rules : []).filter(function (r) { return r.enabled !== false; }); }
+    function schedRuleApplies(rule, dateIso) {
+      var iso = schedIso(dateIso);
+      if (!rule || !iso) return false;
+      if (rule.enabled === false) return false;
+      if (rule.from && iso < rule.from) return false;
+      if (rule.to && iso > rule.to) return false;
+      if ((rule.exceptions || []).indexOf(iso) !== -1) return false;
+      return (rule.weekdays || []).indexOf(schedWeekday(iso)) !== -1;
+    }
+    /* 블록을 슬롯 단위로 잘라 시작 시각 목록을 만든다(끝 시각은 제외). */
+    function schedTimesOf(blocks, slotMin) {
+      var step = Number(slotMin) === 30 ? 30 : 60;
+      var out = [];
+      (blocks || []).forEach(function (b) {
+        var s = schedMinOf(b.start), e = schedMinOf(b.end);
+        for (var t = s; t + step <= e; t += step) {
+          var hm = schedHmOf(t);
+          if (out.indexOf(hm) === -1) out.push(hm);
+        }
+      });
+      out.sort();
+      return out;
+    }
+    /* 특정 날짜의 가능 슬롯 — 등록된 규칙이 없으면 registered:false(호출부가 기본값으로 돌아간다). */
+    function schedSlotsOf(schedule, dateIso, bookings, teacherId, opts) {
+      var o = opts || {};
+      var iso = schedIso(dateIso);
+      var sch = schedNormalize(schedule);
+      var rules = schedRules(sch);
+      var base = {
+        teacherId: String(teacherId || sch.teacherId || ''), dateIso: iso, weekday: schedWeekday(iso),
+        registered: rules.length > 0, closed: false, reason: '', times: [], maxPerDay: 0, bookedCount: 0, remaining: 0, ruleIds: []
+      };
+      if (!rules.length || !iso) return base;
+      var hit = rules.filter(function (r) { return schedRuleApplies(r, iso); });
+      base.ruleIds = hit.map(function (r) { return r.id; });
+      if (!hit.length) {
+        base.closed = true;
+        base.reason = (rules.some(function (r) { return (r.exceptions || []).indexOf(iso) !== -1; })) ? 'exception' : 'not_in_rule';
+        return base;
+      }
+      var all = [];
+      hit.forEach(function (r) { schedTimesOf(r.blocks, r.slotMin).forEach(function (hm) { if (all.indexOf(hm) === -1) all.push(hm); }); });
+      all.sort();
+      var tid = base.teacherId;
+      var booked = (bookings || []).filter(function (b) {
+        if (!b) return false;
+        if (reservationStatus(b.status) === 'canceled') return false;
+        if (String(b.teacherId || '') !== tid) return false;
+        return b.dateIso === iso;
+      });
+      var maxPerDay = 0;
+      hit.forEach(function (r) { maxPerDay = Math.max(maxPerDay, Number(r.maxPerDay) || 1); });
+      base.maxPerDay = maxPerDay;
+      base.bookedCount = booked.length;
+      var full = maxPerDay > 0 && booked.length >= maxPerDay;
+      base.times = all.map(function (hm) {
+        var conflict = booked.filter(function (b) { return b.time === hm; })[0] || null;
+        var status = conflict ? 'booked' : (full ? 'maxed' : 'open');
+        return { time: hm, status: status, reservationId: conflict ? (conflict.id || conflict.no || null) : null };
+      });
+      base.remaining = base.times.filter(function (x) { return x.status === 'open'; }).length;
+      base.closed = full && base.remaining === 0;
+      base.reason = base.closed ? 'max_per_day' : '';
+      if (!all.length) { base.closed = true; base.reason = 'no_slot'; }
+      return base;
+    }
+    /* 다음 N일 미리보기 — 요일·가능 슬롯 수·휴무 이유. */
+    function schedWeek(schedule, fromIso, days, bookings, teacherId) {
+      var start = schedIso(fromIso) || schedIso(new Date().toISOString().slice(0, 10));
+      var out = [];
+      for (var i = 0; i < (days || 7); i++) {
+        var iso = schedAddDays(start, i);
+        var d = schedSlotsOf(schedule, iso, bookings, teacherId);
+        out.push({ dateIso: iso, weekday: d.weekday, registered: d.registered, closed: d.closed, reason: d.reason, open: d.remaining, total: d.times.length, maxPerDay: d.maxPerDay, booked: d.bookedCount });
+      }
+      return out;
+    }
+    function schedRuleText(rule) {
+      if (!rule) return '';
+      var blocks = (rule.blocks || []).map(function (b) { return b.start + '~' + b.end; }).join(', ');
+      return rule.weekdays.join('·') + ' ' + blocks + ' · ' + rule.slotMin + '분 · 하루 ' + rule.maxPerDay + '건' +
+        ((rule.from || rule.to) ? ' · ' + (rule.from || '지금') + '~' + (rule.to || '계속') : '') +
+        ((rule.exceptions || []).length ? ' · 예외 ' + rule.exceptions.length + '일' : '') +
+        (rule.enabled === false ? ' · 중지' : '');
+    }
+    function schedText(schedule) {
+      var sch = schedNormalize(schedule);
+      var rules = schedRules(sch);
+      if (!rules.length) return '정기 스케줄 미등록';
+      return rules.map(schedRuleText).join(' / ');
+    }
+    function schedStatus(schedule, teacherId) {
+      var sch = schedNormalize(schedule);
+      var rules = schedRules(sch);
+      var slots = 0;
+      rules.forEach(function (r) { slots += r.weekdays.length * schedTimesOf(r.blocks, r.slotMin).length; });
+      return {
+        teacherId: String(teacherId || sch.teacherId || ''), registered: rules.length > 0, ruleCount: rules.length,
+        pausedCount: (sch.rules.length - rules.length), weeklySlots: slots, updatedAt: sch.updatedAt, text: schedText(sch)
+      };
+    }
+    function schedHistory(schedule, entry) {
+      var sch = schedNormalize(schedule);
+      if (!entry || !entry.action) return sch;
+      sch.history.unshift({ at: entry.at || nowIso(), action: String(entry.action), summary: String(entry.summary || ''), actor: String(entry.actor || '선생님') });
+      sch.history = sch.history.slice(0, SCHEDULE_LIMITS.history);
+      return sch;
+    }
+
+    /* ==================================================================
        v18 · 규모 확장 · 자동 매칭 엔진 (SCALING-ARCHITECTURE.md)
        ─ 지역 마스터 3단계(시·도/시·군·구/동) + 교집합 후보 + 매칭 대기열 + 예외 분류 + 리마인드 문구.
        ─ 전부 데이터 기반이고 DOM을 모른다. 실패해도 기본값(빈 목록)으로 돌아간다.
@@ -10123,7 +10340,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        '전국 어디든 바로 방문'처럼 과장하지 않는다 — 지역별 선생님 배치에 따라
        '바로 매칭 가능' / '선생님 모집 중 · 신청하면 매칭되는 대로 연락'으로 나눠 안내한다.
        (결제·매칭·단가는 건드리지 않는다 — 범위는 화면 안내의 기준일 뿐이다.) */
-    var SERVICE_SCOPE_VERSION = 'v83';
+    var SERVICE_SCOPE_VERSION = 'v84';
     var OPEN_PROVINCES = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종',
       '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
     var NATIONWIDE = true;
@@ -14741,6 +14958,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       slotRows: slotRows,
       endTimeOf: endTimeOf,
       slotConflict: slotConflict,
+      /* v84 · 선생님 정기 스케줄 — 반복 규칙 검증·계산(저장 없음) */
+      SCHEDULE_VERSION: SCHEDULE_SCHEMA,
+      scheduleVersion: SCHEDULE_SCHEMA,
+      scheduleWeekdays: SCHEDULE_WEEK.slice(),
+      scheduleNormalize: schedNormalize,
+      scheduleRules: schedRules,
+      scheduleRuleApplies: schedRuleApplies,
+      scheduleTimesOf: schedTimesOf,
+      scheduleSlots: schedSlotsOf,
+      scheduleWeek: schedWeek,
+      scheduleRuleText: schedRuleText,
+      scheduleText: schedText,
+      scheduleStatus: schedStatus,
+      scheduleHistory: schedHistory,
       /* v18 · 규모 확장·자동 매칭 엔진 */
       SCALING_VERSION: SCALING_VERSION,
       scalingVersion: SCALING_VERSION,
@@ -18624,9 +18855,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* ----- 날짜 / 시간 ----- */
   function renderDates() {
     var wrap = $('#bookDates');
+    /* v84 · 정기 스케줄이 있으면 방문일이 아닌 날짜는 흐리게 보여 준다(누르면 이유를 알려 준다). */
+    var schReg = null;
+    if (bk.teacherId) {
+      var sc = teacherScheduleOf(bk.teacherId);
+      if (sc.rules && sc.rules.length) schReg = sc;
+    }
     wrap.innerHTML = dateOptions.map(function (d) {
-      return '<button class="date-chip' + (bk.dateIso === d.iso ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.dateIso === d.iso) + '" data-date="' + d.iso + '">' +
-        '<b>' + d.label + '</b><span>' + d.day + '요일</span><small>' + (d.idx === 0 ? '내일' : (d.idx + 1) + '일 후') + '</small>' +
+      var off = false;
+      if (schReg) off = !!TtModel.scheduleSlots(schReg, d.iso, account.bookings || [], bk.teacherId).closed;
+      return '<button class="date-chip' + (bk.dateIso === d.iso && !off ? ' is-on' : '') + (off ? ' is-off' : '') + '" type="button" role="tab" aria-selected="' + (bk.dateIso === d.iso && !off) + '" data-date="' + d.iso + '"' + (off ? ' aria-label="' + d.label + ' ' + d.day + '요일 · 선생님 방문일 아님"' : '') + '>' +
+        '<b>' + d.label + '</b><span>' + d.day + '요일</span><small>' + (off ? '휴무' : (d.idx === 0 ? '내일' : (d.idx + 1) + '일 후')) + '</small>' +
       '</button>';
     }).join('');
   }
@@ -18634,13 +18873,36 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderSlots() {
     var wrap = $('#bookSlots');
     var hint = $('#slotHint');
+    /* v84 · 선생님이 정기 스케줄을 등록했으면 그 규칙이 가능 슬롯을 정한다.
+       등록이 없으면 기존 기본 시간대(현재 화면 그대로). */
+    var sch = bk.teacherId ? teacherScheduleSlots(bk.teacherId, bk.dateIso) : null;
     if (hint) {
-      hint.textContent = bk.teacherId
-        ? teacherName(bk.teacherId).replace(' 선생님', '') + ' 선생님의 예약 가능 시간입니다.'
-        : '지역 담당 선생님의 예약 가능 시간입니다.';
+      hint.textContent = (sch && sch.registered)
+        ? teacherName(bk.teacherId).replace(' 선생님', '') + ' 선생님의 정기 스케줄 기준 가능 시간이에요.'
+        : (bk.teacherId
+          ? teacherName(bk.teacherId).replace(' 선생님', '') + ' 선생님의 예약 가능 시간입니다.'
+          : '지역 담당 선생님의 예약 가능 시간입니다.');
     }
     if (!bk.dateIso) {
-      wrap.innerHTML = '<p class="fine ta-c m-0" style="grid-column:1/-1;padding:10px 0">날짜를 먼저 선택해 주세요.</p>';
+      wrap.innerHTML = '<p class="fine ta-c m-0 slot-note">날짜를 먼저 선택해 주세요.</p>';
+      return;
+    }
+    if (sch && sch.registered) {
+      if (!sch.times.length) {
+        wrap.innerHTML = '<p class="fine ta-c m-0 slot-note">' +
+          (sch.reason === 'exception' ? '이 날은 선생님이 쉬는 날이에요. 다른 날짜를 골라 주세요.' : '이 날은 선생님 방문일이 아니에요. 다른 날짜를 골라 주세요.') +
+          '</p>';
+        if (bk.time) bk.time = '';
+        return;
+      }
+      wrap.innerHTML = sch.times.map(function (x) {
+        var on = bk.time === x.time;
+        var dis = x.status !== 'open';
+        if (dis && on) bk.time = '';
+        return '<button class="slot' + (bk.time === x.time ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.time === x.time) + '" data-time="' + x.time + '"' + (dis ? ' disabled' : '') +
+          ' aria-label="' + x.time + (x.status === 'booked' ? ' 예약됨' : (x.status === 'maxed' ? ' 마감' : ' 가능')) + '">' + x.time + '</button>';
+      }).join('') +
+        (sch.reason === 'max_per_day' ? '<p class="fine ta-c m-0 slot-note is-tight">이 날은 예약이 마감됐어요(하루 ' + sch.maxPerDay + '건). 다른 날짜를 골라 주세요.</p>' : '');
       return;
     }
     var d = dateOptions.filter(function (x) { return x.iso === bk.dateIso; })[0];
@@ -20970,6 +21232,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderTpJournals();
     renderTpProfile();
     renderTpAvail();
+    try { renderTpRegular(); } catch (e) {}
     renderTpQuickLog();
     try { renderTpGoalCard(); } catch (e) {}
     renderTpSettleDetail();
@@ -21574,6 +21837,363 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     openSheetEl('#safetySheet');
     try { window.__ttokttokSafety = { opened: true, contacts: TtModel.safetyContacts.map(function (x) { return x.tel; }), at: Date.now() }; } catch (e) {}
   }
+
+  /* ===================================================================
+     v84 · 정기 스케줄(반복 규칙)
+     ─ 선생님이 요일·시간대 블록·슬롯 단위·하루 최대·기간·예외일을 직접 등록한다.
+     ─ 저장하면 보호자 예약 화면의 가능 슬롯이 그 규칙으로 즉시 바뀐다.
+     ─ 이미 확정된 예약은 건드리지 않는다(가능한 시간만 계산). 변경은 이력에 남긴다.
+     ─ 저장소: ttokttok_teacher_schedules_v1 = { teacherId: schedule }
+     =================================================================== */
+  var TEACHER_SCHED_KEY = 'ttokttok_teacher_schedules_v1';
+  var SCH_WEEK_ORDER = ['월', '화', '수', '목', '금', '토', '일'];
+  var schDraft = null;
+
+  function readTeacherSchedules() {
+    var o = null;
+    try { o = TtStorage.get(TEACHER_SCHED_KEY, null); } catch (e) { o = null; }
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }
+  function writeTeacherSchedules(all) { try { TtStorage.set(TEACHER_SCHED_KEY, all || {}); } catch (e) {} }
+  function teacherScheduleOf(teacherId) {
+    var tid = String(teacherId || '');
+    var all = readTeacherSchedules();
+    var sch = TtModel.scheduleNormalize(all[tid] || { teacherId: tid });
+    sch.teacherId = tid;
+    return sch;
+  }
+  function saveTeacherScheduleFor(teacherId, schedule) {
+    var tid = String(teacherId || '');
+    var all = readTeacherSchedules();
+    var sch = TtModel.scheduleNormalize(schedule);
+    sch.teacherId = tid;
+    sch.updatedAt = TtModel.nowIso();
+    all[tid] = sch;
+    writeTeacherSchedules(all);
+    return sch;
+  }
+  /* 보호자 예약 화면용 — 등록된 규칙이 없으면 null(기존 기본 시간대로 동작). */
+  function teacherScheduleSlots(teacherId, dateIso) {
+    var tid = String(teacherId || '');
+    if (!tid) return null;
+    var sch = teacherScheduleOf(tid);
+    if (!sch.rules.length) return null;
+    return TtModel.scheduleSlots(sch, dateIso, account.bookings || [], tid);
+  }
+  function schMd(iso) { return String(iso || '').slice(5).replace('-', '.'); }
+  function schDraftState(reset) {
+    if (!schDraft || reset) {
+      schDraft = {
+        weekdays: ['월', '수', '금'], blocks: [{ start: '09:00', end: '12:00' }],
+        slotMin: 60, maxPerDay: 3, limited: false, from: '', to: '', exceptions: []
+      };
+    }
+    return schDraft;
+  }
+  function schDraftRule() {
+    var d = schDraftState();
+    return {
+      id: 'draft', weekdays: d.weekdays.slice(),
+      blocks: d.blocks.map(function (b) { return { start: b.start, end: b.end }; }),
+      slotMin: d.slotMin, maxPerDay: d.maxPerDay,
+      from: d.limited ? d.from : '', to: d.limited ? d.to : '',
+      exceptions: d.exceptions.slice(), enabled: true
+    };
+  }
+  function schPreviewHtml(sch, tid) {
+    var week = TtModel.scheduleWeek(sch, todayIsoLocal(), 7, account.bookings || [], tid);
+    var head = week.length
+      ? '<p class="sch-prev-range">' + esc(TtModel.fmt.dateShort(week[0].dateIso)) + ' ~ ' + esc(TtModel.fmt.dateShort(week[week.length - 1].dateIso)) + '</p>'
+      : '';
+    return head + '<div class="sch-prev">' + week.map(function (x) {
+      var closed = !!x.closed;
+      var val = closed
+        ? (x.reason === 'exception' ? '휴무' : (x.reason === 'max_per_day' ? '마감' : '-'))
+        : (x.open + '칸');
+      return '<span class="sch-day' + (closed ? ' is-off' : '') + '" aria-label="' + esc(TtModel.fmt.dateShort(x.dateIso) + ' ' + val) + '">' +
+        '<b>' + esc(x.weekday) + '</b><em>' + val + '</em></span>';
+    }).join('') + '</div>';
+  }
+  function refreshSchPrev() {
+    var box = $('#schPrevBox');
+    if (!box) return;
+    var tid = (partner && partner.teacherId) || 'park';
+    var sch = teacherScheduleOf(tid);
+    var use = sch.rules.length ? sch : TtModel.scheduleNormalize({ teacherId: tid, rules: [schDraftRule()] });
+    box.innerHTML = schPreviewHtml(use, tid);
+  }
+  function renderTpRegular() {
+    var host = $('#tpRegularCard');
+    if (!host) return;
+    var tid = (partner && partner.teacherId) || 'park';
+    var sch = teacherScheduleOf(tid);
+    var rules = sch.rules || [];
+    var d = schDraftState();
+    var st = TtModel.scheduleStatus(sch, tid);
+    var ruleHtml = rules.map(function (r) {
+      var off = r.enabled === false;
+      return '<div class="sch-rule' + (off ? ' is-off' : '') + '">' +
+        '<div class="sch-rule-top"><b>' + esc(r.weekdays.join('·')) + '</b>' +
+          '<span class="sch-chip' + (off ? '' : ' is-on') + '">' + (off ? '중지' : '사용 중') + '</span></div>' +
+        '<p class="sch-rule-line">' + esc((r.blocks || []).map(function (b) { return b.start + '~' + b.end; }).join(' · ')) + '</p>' +
+        '<p class="sch-rule-sub">' + r.slotMin + '분 단위 · 하루 ' + r.maxPerDay + '건' +
+          ((r.from || r.to) ? ' · ' + schMd(r.from || todayIsoLocal()) + '~' + (r.to ? schMd(r.to) : '계속') : '') +
+          ((r.exceptions || []).length ? ' · 예외 ' + r.exceptions.length + '일' : '') + '</p>' +
+        '<div class="sch-rule-acts">' +
+          '<button class="btn btn-outline btn-sm" type="button" data-sch-toggle="' + esc(r.id) + '">' + (off ? '다시 사용' : '잠시 중지') + '</button>' +
+          '<button class="btn btn-outline btn-sm" type="button" data-sch-del="' + esc(r.id) + '">삭제</button>' +
+        '</div></div>';
+    }).join('') || '<p class="fine m-0">아직 등록한 정기 스케줄이 없어요. 아래에서 요일·시간대를 골라 저장해 주세요.</p>';
+    var dayHtml = SCH_WEEK_ORDER.map(function (x) {
+      var on = d.weekdays.indexOf(x) !== -1;
+      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-sch-day="' + x + '" aria-pressed="' + on + '">' + x + '</button>';
+    }).join('');
+    var blocksHtml = d.blocks.map(function (b, i) {
+      return '<div class="sch-blk">' +
+        '<input class="input" type="time" step="900" value="' + esc(b.start) + '" data-sch-block="' + i + '" data-sch-part="start" aria-label="시작 시각 ' + (i + 1) + '">' +
+        '<span class="sch-tilde" aria-hidden="true">~</span>' +
+        '<input class="input" type="time" step="900" value="' + esc(b.end) + '" data-sch-block="' + i + '" data-sch-part="end" aria-label="끝 시각 ' + (i + 1) + '">' +
+        (d.blocks.length > 1 ? '<button class="sch-x" type="button" data-sch-del-block="' + i + '" aria-label="시간대 ' + (i + 1) + ' 삭제">✕</button>' : '') +
+      '</div>';
+    }).join('');
+    var minHtml = [30, 60].map(function (m) {
+      var on = Number(d.slotMin) === m;
+      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-sch-min="' + m + '" aria-pressed="' + on + '">' + m + '분</button>';
+    }).join('');
+    var excHtml = d.exceptions.length ? '<div class="sym-chips mt-8">' + d.exceptions.map(function (x) {
+      return '<button class="pick is-on" type="button" data-sch-exc="' + esc(x) + '" aria-pressed="true" aria-label="' + esc(TtModel.fmt.dateShort(x)) + ' 예외일 지우기">' + esc(TtModel.fmt.dateShort(x)) + ' ✕</button>';
+    }).join('') + '</div>' : '';
+    var histHtml = (sch.history || []).slice(0, 4).map(function (h) {
+      var at = String(h.at || '');
+      var day = at.slice(0, 10), tm = at.slice(11, 16);
+      return '<div class="sch-hist"><span>' + esc((day ? TtModel.fmt.dateShort(day) + ' ' : '') + tm) + '</span><b>' + esc(h.action) + '</b><em>' + esc(h.summary) + '</em></div>';
+    }).join('');
+    host.innerHTML =
+      '<div class="sch-head"><div><b class="sch-title">주간 반복 규칙</b>' +
+        '<span class="sch-meta">' + (st.registered ? '등록 ' + st.ruleCount + '개 · 주 ' + st.weeklySlots + '칸' : '등록 규칙 없음') + '</span></div>' +
+        '<span class="sch-chip' + (st.registered ? ' is-on' : '') + '">' + (st.registered ? '보호자 화면 반영 중' : '미등록') + '</span></div>' +
+      ruleHtml +
+      '<p class="sheet-label mt-16">요일 <span class="fw-600 c-cap">(복수 선택)</span></p>' +
+      '<div class="sch-days">' + dayHtml + '</div>' +
+      '<p class="sheet-label mt-14">시간대 <span class="fw-600 c-cap">(여러 개 가능)</span></p>' +
+      '<div class="sch-blks">' + blocksHtml + '</div>' +
+      (d.blocks.length < 4 ? '<button class="btn btn-outline btn-sm mt-8" type="button" data-sch-add-block>시간대 추가</button>' : '') +
+      '<p class="sheet-label mt-14">슬롯 단위</p><div class="sym-chips">' + minHtml + '</div>' +
+      '<div class="field mt-14"><label for="schMaxDay">하루 최대 건수</label>' +
+        '<input class="input num" id="schMaxDay" type="number" inputmode="numeric" min="1" max="8" step="1" autocomplete="off" value="' + esc(d.maxPerDay) + '"></div>' +
+      '<label class="sch-check" for="schLimited"><input type="checkbox" id="schLimited"' + (d.limited ? ' checked' : '') + '><span>기간 한정(예: 이번 달만)</span></label>' +
+      '<div class="sch-range" id="schRange"' + (d.limited ? '' : ' hidden') + '>' +
+        '<label>시작<input class="input" type="date" id="schFrom" value="' + esc(d.from) + '"></label>' +
+        '<label>종료<input class="input" type="date" id="schTo" value="' + esc(d.to) + '"></label></div>' +
+      '<p class="sheet-label mt-14">예외일 <span class="fw-600 c-cap">(휴무·개인 사정)</span></p>' +
+      '<div class="sch-exc"><input class="input" type="date" id="schExcDate" aria-label="예외일 날짜">' +
+        '<button class="btn btn-outline btn-sm" type="button" data-sch-exc-add>추가</button></div>' +
+      excHtml +
+      '<p class="sheet-label mt-14">다음 7일 미리보기</p>' +
+      '<div id="schPrevBox">' + schPreviewHtml(rules.length ? sch : TtModel.scheduleNormalize({ teacherId: tid, rules: [schDraftRule()] }), tid) + '</div>' +
+      '<button class="btn btn-navy mt-12" type="button" data-sch-save>정기 스케줄 저장</button>' +
+      (histHtml ? '<p class="sheet-label mt-16">변경 이력</p>' + histHtml : '');
+  }
+  function saveSchDraft() {
+    var tid = (partner && partner.teacherId) || 'park';
+    var d = schDraftState();
+    var maxEl = $('#schMaxDay');
+    if (maxEl) {
+      var mv = parseInt(String(maxEl.value || '').replace(/[^0-9]/g, ''), 10);
+      if (isFinite(mv) && mv > 0) d.maxPerDay = Math.min(8, mv);
+    }
+    var limEl = $('#schLimited'); if (limEl) d.limited = !!limEl.checked;
+    var fromEl = $('#schFrom'); if (fromEl) d.from = fromEl.value || '';
+    var toEl = $('#schTo'); if (toEl) d.to = toEl.value || '';
+    if (!d.weekdays.length) { toast('요일을 하나 이상 골라 주세요.'); return { ok: false, error: 'weekday_required' }; }
+    var blocks = [];
+    d.blocks.forEach(function (b) {
+      var probe = TtModel.scheduleNormalize({ rules: [{ weekdays: ['월'], blocks: [b], slotMin: d.slotMin, maxPerDay: 1 }] });
+      if (probe.rules.length) blocks.push(probe.rules[0].blocks[0]);
+    });
+    if (!blocks.length) { toast('시간대를 확인해 주세요(시작이 끝보다 빨라야 해요).'); return { ok: false, error: 'block_required' }; }
+    var sch = teacherScheduleOf(tid);
+    if ((sch.rules || []).length >= 8) { toast('규칙은 8개까지 저장할 수 있어요. 쓰지 않는 규칙을 지워 주세요.'); return { ok: false, error: 'rules_limit' }; }
+    var now = TtModel.nowIso();
+    var rule = {
+      id: 'sch' + String(Date.now()).slice(-6),
+      weekdays: d.weekdays.slice(), blocks: blocks, slotMin: d.slotMin, maxPerDay: d.maxPerDay,
+      from: d.limited ? (fromEl ? fromEl.value || '' : '') : '', to: d.limited ? (toEl ? toEl.value || '' : '') : '',
+      exceptions: d.exceptions.slice(), enabled: true, createdAt: now
+    };
+    var merged = TtModel.scheduleNormalize({ teacherId: tid, rules: (sch.rules || []).concat([rule]), history: sch.history || [] });
+    if (merged.rules.length === (sch.rules || []).length) { toast('이 규칙을 저장할 수 없어요. 요일·시간대를 다시 확인해 주세요.'); return { ok: false, error: 'rule_invalid' }; }
+    var saved = TtModel.scheduleHistory(merged, { action: '규칙 추가', summary: TtModel.scheduleRuleText(merged.rules[merged.rules.length - 1]), actor: '선생님', at: now });
+    saved = saveTeacherScheduleFor(tid, saved);
+    schDraftState(true);
+    renderTpRegular();
+    try { renderSlots(); } catch (e) {}
+    try { renderAdminRegular(); } catch (e) {}
+    toast('정기 스케줄을 저장했어요. 보호자 예약 화면에 바로 반영돼요.', { ok: true });
+    try {
+      window.__ttokttokSchedule = {
+        ok: true, teacherId: tid, rules: saved.rules.length,
+        status: TtModel.scheduleStatus(saved, tid), text: TtModel.scheduleText(saved), saved: true
+      };
+    } catch (e) {}
+    return { ok: true, schedule: saved };
+  }
+  function schToggleRule(id) {
+    var tid = (partner && partner.teacherId) || 'park';
+    var sch = teacherScheduleOf(tid);
+    var target = null;
+    var rules = (sch.rules || []).map(function (r) {
+      if (String(r.id) !== String(id)) return r;
+      target = TtModel.scheduleNormalize({ rules: [{ weekdays: r.weekdays, blocks: r.blocks, slotMin: r.slotMin, maxPerDay: r.maxPerDay, from: r.from, to: r.to, exceptions: r.exceptions, enabled: r.enabled === false, id: r.id }] }).rules[0] || r;
+      return target;
+    });
+    if (!target) return;
+    var next = TtModel.scheduleHistory(TtModel.scheduleNormalize({ teacherId: tid, rules: rules, history: sch.history || [] }), {
+      action: target.enabled === false ? '규칙 중지' : '규칙 다시 사용',
+      summary: TtModel.scheduleRuleText(target), actor: '선생님'
+    });
+    saveTeacherScheduleFor(tid, next);
+    renderTpRegular();
+    try { renderSlots(); } catch (e) {}
+    try { renderAdminRegular(); } catch (e) {}
+  }
+  function schDeleteRule(id) {
+    var tid = (partner && partner.teacherId) || 'park';
+    var sch = teacherScheduleOf(tid);
+    var gone = (sch.rules || []).filter(function (r) { return String(r.id) === String(id); })[0];
+    if (!gone) return;
+    var next = TtModel.scheduleHistory(TtModel.scheduleNormalize({
+      teacherId: tid, history: sch.history || [],
+      rules: (sch.rules || []).filter(function (r) { return String(r.id) !== String(id); })
+    }), { action: '규칙 삭제', summary: TtModel.scheduleRuleText(gone), actor: '선생님' });
+    saveTeacherScheduleFor(tid, next);
+    renderTpRegular();
+    try { renderSlots(); } catch (e) {}
+    try { renderAdminRegular(); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var save = t.closest('[data-sch-save]');
+    if (save) { e.preventDefault(); saveSchDraft(); return; }
+    var day = t.closest('[data-sch-day]');
+    if (day) {
+      e.preventDefault();
+      var d = schDraftState(), w = day.getAttribute('data-sch-day');
+      var i = d.weekdays.indexOf(w);
+      if (i === -1) d.weekdays.push(w); else d.weekdays.splice(i, 1);
+      renderTpRegular(); return;
+    }
+    var min = t.closest('[data-sch-min]');
+    if (min) { e.preventDefault(); schDraftState().slotMin = Number(min.getAttribute('data-sch-min')) === 30 ? 30 : 60; renderTpRegular(); return; }
+    var addB = t.closest('[data-sch-add-block]');
+    if (addB) {
+      e.preventDefault();
+      var dd = schDraftState();
+      var last = dd.blocks[dd.blocks.length - 1] || { start: '09:00', end: '12:00' };
+      var startHm = last.end && last.end !== '00:00' ? last.end : '13:00';
+      var endMin = Math.min(23 * 60, (function () { var p = startHm.split(':'); return Number(p[0]) * 60 + Number(p[1]) + 180; })());
+      dd.blocks.push({ start: startHm, end: (endMin < 1440 ? (Math.floor(endMin / 60) < 10 ? '0' : '') + Math.floor(endMin / 60) + ':' + (endMin % 60 < 10 ? '0' : '') + (endMin % 60) : '21:00') });
+      renderTpRegular(); return;
+    }
+    var delB = t.closest('[data-sch-del-block]');
+    if (delB) {
+      e.preventDefault();
+      var d2 = schDraftState();
+      if (d2.blocks.length > 1) d2.blocks.splice(Number(delB.getAttribute('data-sch-del-block')), 1);
+      renderTpRegular(); return;
+    }
+    var excAdd = t.closest('[data-sch-exc-add]');
+    if (excAdd) {
+      e.preventDefault();
+      var el = $('#schExcDate');
+      var v = el ? el.value : '';
+      var dd3 = schDraftState();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) { toast('예외일 날짜를 골라 주세요.'); return; }
+      if (dd3.exceptions.indexOf(v) === -1 && dd3.exceptions.length < 30) dd3.exceptions.push(v);
+      dd3.exceptions.sort();
+      renderTpRegular(); return;
+    }
+    var exc = t.closest('[data-sch-exc]');
+    if (exc) {
+      e.preventDefault();
+      var dd4 = schDraftState();
+      var idx = dd4.exceptions.indexOf(exc.getAttribute('data-sch-exc'));
+      if (idx !== -1) dd4.exceptions.splice(idx, 1);
+      renderTpRegular(); return;
+    }
+    var tg = t.closest('[data-sch-toggle]');
+    if (tg) { e.preventDefault(); schToggleRule(tg.getAttribute('data-sch-toggle')); return; }
+    var del = t.closest('[data-sch-del]');
+    if (del) { e.preventDefault(); schDeleteRule(del.getAttribute('data-sch-del')); return; }
+  }, true);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var blk = t.closest('[data-sch-block]');
+    if (blk) {
+      var i = Number(blk.getAttribute('data-sch-block'));
+      var part = blk.getAttribute('data-sch-part');
+      var d = schDraftState();
+      if (d.blocks[i] && (part === 'start' || part === 'end')) d.blocks[i][part] = blk.value || d.blocks[i][part];
+      refreshSchPrev(); return;
+    }
+    if (t.id === 'schMaxDay') {
+      var mv = parseInt(String(t.value || '').replace(/[^0-9]/g, ''), 10);
+      if (isFinite(mv) && mv > 0) schDraftState().maxPerDay = Math.min(8, mv);
+      return;
+    }
+    if (t.id === 'schLimited') {
+      var d2 = schDraftState(); d2.limited = !!t.checked;
+      var rg = $('#schRange'); if (rg) rg.hidden = !d2.limited;
+      refreshSchPrev(); return;
+    }
+    if (t.id === 'schFrom' || t.id === 'schTo') {
+      var d3 = schDraftState();
+      if (t.id === 'schFrom') d3.from = t.value || ''; else d3.to = t.value || '';
+      refreshSchPrev(); return;
+    }
+  }, true);
+
+  /* 관리자 · 정기 스케줄 등록 현황(등록/미등록) */
+  function renderAdminRegular() {
+    var host = $('#adminSchedule84');
+    if (!host) return;
+    var all = readTeacherSchedules();
+    var rows = (teachers || []).map(function (t) {
+      var sch = TtModel.scheduleNormalize(all[t.id] || { teacherId: t.id });
+      return { t: t, sch: sch, st: TtModel.scheduleStatus(sch, t.id) };
+    });
+    var reg = rows.filter(function (r) { return r.st.registered; });
+    var miss = rows.filter(function (r) { return !r.st.registered; });
+    var line = function (r) {
+      var badge = r.st.registered ? '<span class="status-badge is-on">등록</span>' : '<span class="status-badge">미등록</span>';
+      return '<div class="admin-card"><div class="admin-name sch-adm-name">' +
+        '<b>' + esc(r.t.name) + '</b> ' + badge +
+        '<span class="fine sch-adm-meta">' + (r.st.registered ? '규칙 ' + r.st.ruleCount + ' · 주 ' + r.st.weeklySlots + '칸' : '등록 필요') + '</span></div>' +
+        '<p class="admin-meta">' + esc(r.st.registered ? r.st.text : '정기 스케줄을 등록하지 않으면 보호자 화면에 기본 시간대가 열려요. 선생님께 등록을 안내해 주세요.') + '</p>' +
+        (r.st.registered ? '' : '<button class="btn btn-outline btn-sm mt-6" type="button" data-sch-copy="' + esc(r.t.name) + '">등록 안내 문구 복사</button>') +
+      '</div>';
+    };
+    host.innerHTML =
+      '<div class="admin-stats">' +
+        '<div class="admin-stat"><span>등록</span><b>' + reg.length + '</b></div>' +
+        '<div class="admin-stat"><span>미등록</span><b>' + miss.length + '</b></div>' +
+        '<div class="admin-stat"><span>주간 가능 칸</span><b>' + reg.reduce(function (s, r) { return s + r.st.weeklySlots; }, 0) + '</b></div>' +
+      '</div>' +
+      '<div class="admin-queue mt-10">' + (miss.length ? miss.map(line).join('') : '<p class="fine m-0">모든 선생님이 정기 스케줄을 등록했어요.</p>') + '</div>' +
+      (reg.length ? '<p class="sheet-label mt-12">등록한 선생님</p><div class="admin-queue">' + reg.map(line).join('') + '</div>' : '');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var cp = t.closest('[data-sch-copy]');
+    if (!cp) return;
+    e.preventDefault();
+    var nm = cp.getAttribute('data-sch-copy');
+    copyToClipboard(nm + ' 선생님, 앱 > 내 정보 > 정기 스케줄에서 방문 가능한 요일·시간대를 등록해 주세요. 등록한 시간만 보호자 예약 화면에 열립니다.');
+    toast('등록 안내 문구를 복사했어요.');
+  }, true);
 
   /* ===================================================================
      v19 · 선생님이 직접 등록하는 가능 시간·활동 지역
@@ -23386,6 +24006,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function renderAdmin() {
     try { renderAdminMetrics(); } catch (e) {}
+    try { renderAdminRegular(); } catch (e) {}
     renderAdminResv();
     renderAdminOpsBoard();
     try { renderAdminCallbacks(); } catch (e) {}
@@ -29785,6 +30406,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       pricing: TtModel.pricing,
       settlementRule: TtModel.settlementRule,
       slots: function (teacherId, dateIso) { return TtModel.slotRows(teacherId, dateIso, times, account.bookings || []); },
+      /* v84 · 정기 스케줄(반복 규칙) — 검증·계산·저장·보호자 슬롯 연동 */
+      scheduleVersion: TtModel.scheduleVersion,
+      scheduleWeekdays: TtModel.scheduleWeekdays,
+      scheduleNormalize: function (s) { return TtModel.scheduleNormalize(s); },
+      scheduleSlots: function (schedule, dateIso, bookings, teacherId) {
+        return TtModel.scheduleSlots(schedule, dateIso, Array.isArray(bookings) ? bookings : (account.bookings || []), teacherId || (partner && partner.teacherId));
+      },
+      scheduleWeek: function (schedule, fromIso, days, teacherId) {
+        return TtModel.scheduleWeek(schedule, fromIso, days, account.bookings || [], teacherId || (partner && partner.teacherId));
+      },
+      scheduleText: function (s) { return TtModel.scheduleText(s); },
+      scheduleHistory: function (s, e) { return TtModel.scheduleHistory(s, e); },
+      scheduleStatus: function (arg, tid) {
+        if (arg && typeof arg === 'object' && Array.isArray(arg.rules)) return TtModel.scheduleStatus(arg, tid);
+        var id = arg || (partner && partner.teacherId);
+        return TtModel.scheduleStatus(teacherScheduleOf(id), id);
+      },
+      teacherScheduleOf: function (tid) { return teacherScheduleOf(tid || (partner && partner.teacherId)); },
+      bookingSlots: function (teacherId, dateIso) { return teacherScheduleSlots(teacherId, dateIso); },
+      saveScheduleRule: function (teacherId, rule) {
+        var tid = teacherId || (partner && partner.teacherId) || 'park';
+        var cur = teacherScheduleOf(tid);
+        var merged = TtModel.scheduleNormalize({ teacherId: tid, rules: (cur.rules || []).concat([rule || {}]), history: cur.history || [] });
+        var saved = TtModel.scheduleHistory(merged, { action: '규칙 추가', summary: TtModel.scheduleRuleText(merged.rules[merged.rules.length - 1] || {}), actor: '선생님' });
+        saved = saveTeacherScheduleFor(tid, saved);
+        try { renderTpRegular(); renderSlots(); renderAdminRegular(); } catch (e) {}
+        return saved;
+      },
       export: function () {
         return TtModel.exportBundle({
           master: REGION_MASTER, account: account, partner: partner, admin: adminStore,

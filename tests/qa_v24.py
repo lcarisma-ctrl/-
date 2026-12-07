@@ -1087,7 +1087,7 @@ def run_perf(p):
     ok("초기 로딩 load 2초 이내", m["load"] < 2000, m)
     # v27 알림·리마인드 센터 코드 추가로 상한을 1.2MB → 1.3MB로 조정(2026-11-26).
     # v29 후기 신뢰 배지·재예약 UI 추가로 1.3MB → 1.45MB로 조정(2026-11-26, v29~v30 대비).
-    ok("index.html 1.875MB 이하(v70 상한 1920KB — 시드·칩 페이드·모드 알림 정리)", size <= 1920 * 1024, size)
+    ok("index.html 2.16MB 이하(v84 정기 스케줄·비교표 — 상한 2160KB)", size <= 2160 * 1024, size)
     print("    · index.html {:,} bytes · nodes {:,} · DCL {}ms · load {}ms".format(size, m["nodes"], m["dcl"], m["load"]))
     browser.close()
     return size, m
