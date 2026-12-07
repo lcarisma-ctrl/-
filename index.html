@@ -5897,7 +5897,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="chip" type="button" data-reg="호남" role="tab" aria-selected="false">광주·전라</button>
       </div>
       <!-- v77 · 수도권 먼저 오픈 — 전국 검색은 그대로 두고, 먼저 열린 권역을 한 줄로 알린다 -->
-      <p class="fine scope-hint" id="regionScopeHint">지금은 수도권(서울·경기·인천)부터 채우고 있어요.</p>
+      <p class="fine scope-hint" id="regionScopeHint">지금은 고양·파주·서울 서북부부터 채우고 있어요.</p>
       </div><!-- /tt46-col (레일) -->
       <div class="tt46-col" id="teacherMainCol">
       <!-- v60 · ⑤ '왜 이 선생님인지' 근거 — 지역·전문분야·경력·후기·재방문을 후보 3명과 나란히 -->
@@ -5980,7 +5980,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="wstep-title">어디로 갈까요?</p>
           <p class="wstep-sub">지역과 불편한 곳만 고르세요.</p>
           <!-- v77 · 수도권(서울·경기·인천)부터 문을 열었다 — 빠른 선택은 늘 수도권이 앞이다. -->
-          <p class="fine scope-lead" id="bookScopeLead">지금은 <b>수도권(서울·경기·인천)</b>부터 열었어요. 다른 지역은 오픈 준비 중이에요.</p>
+          <p class="fine scope-lead" id="bookScopeLead">지금은 <b>고양·파주·서울 서북부</b>부터 열었어요. 다른 지역은 오픈 준비 중이에요.</p>
           <div class="chips" id="provinceQuick" role="group" aria-label="자주 찾는 시·도">
             <button class="chip" type="button" data-prov="서울">서울</button>
             <button class="chip" type="button" data-prov="경기">경기</button>
@@ -6009,7 +6009,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
             <!-- v77 · 비수도권을 골랐을 때: 막지 않고, 지금 열린 곳과 오픈 알림을 함께 안내한다 -->
             <div class="scope-note" id="bookScopeNote" role="status" aria-live="polite" hidden>
-              <p class="scope-note-t"><b id="bookScopeTitle">아직 오픈 준비 중이에요</b><span id="bookScopeDesc">지금은 수도권(서울·경기·인천)에서 방문할 수 있어요.</span></p>
+              <p class="scope-note-t"><b id="bookScopeTitle">아직 오픈 준비 중이에요</b><span id="bookScopeDesc">지금은 고양·파주·서울 서북부에서 방문할 수 있어요.</span></p>
               <button class="btn btn-outline btn-sm" type="button" id="bookScopeNotify">오픈 알림 받기</button>
             </div>
 
@@ -6069,7 +6069,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="wstep" id="wstep-3">
           <p class="wstep-title">회차권 선택</p>
           <p class="wstep-sub-link"><button class="sec-link" type="button" data-open-rules>요금·이용 규칙 보기</button></p>
-          <p class="wstep-sub">첫 평가 무료 · 많이 살수록 저렴</p>
+          <p class="wstep-sub">첫 평가 무료 · 회당 90,000원 (부가세 포함)</p>
           <div id="passList"></div>
           <div class="coupon-pick" id="couponPick" hidden>
             <div class="cp-head">
@@ -17632,8 +17632,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { supply = teachersInProvince(sc.province).length; } catch (e) { supply = 0; }
     if (title) title.textContent = sc.province + TtModel.josaTopic(sc.province) + (supply ? ' 선생님을 모으고 있어요' : ' 아직 오픈 준비 중이에요');
     if (desc) desc.textContent = supply
-      ? '지금은 수도권(서울·경기·인천)부터 채우고 있어요. 원하시면 오픈 소식을 알려드릴게요.'
-      : '지금은 수도권(서울·경기·인천)에서 방문할 수 있어요. 오픈되면 가장 먼저 알려드릴게요.';
+      ? '지금은 고양·파주·서울 서북부부터 채우고 있어요. 원하시면 오픈 소식을 알려드릴게요.'
+      : '지금은 고양·파주·서울 서북부에서 방문할 수 있어요. 오픈되면 가장 먼저 알려드릴게요.';
     if (btn) {
       var on = isNotified(scopeNotifyKey(bk.province, bk.district));
       btn.disabled = !!on;
@@ -17787,7 +17787,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var on = bk.passId === p.id;
       var priceHtml = p.price === 0
         ? '<b>무료</b><s>' + won(p.listPrice) + '</s>'
-        : '<b>' + won(p.price) + '</b>' + (p.listPrice ? '<s>' + won(p.listPrice) + '</s>' : '');
+        : '<b>' + won(p.price) + '</b>' + (p.listPrice && p.listPrice > p.price ? '<s>' + won(p.listPrice) + '</s>' : '');
       /* v42 · 가격 열은 폭을 고정하고 회당 가격을 그 아래로 내렸다.
          설명이 길어도 카드 높이가 낱개마다 달라지지 않는다. */
       return '<button class="pass' + (on ? ' is-on' : '') + (p.best ? ' pass-best' : '') + '" type="button" data-pass="' + p.id + '" aria-pressed="' + on + '">' +
@@ -18181,12 +18181,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       rows.push('<div class="fp-note">' + icon('info') + '<span>첫 방문 평가는 <b>계정(휴대폰 번호)당 평생 1회 무료</b>예요. 조건은 없어요.</span></div>');
     } else {
       if (q.pointEarn > 0) {
-        rows.push('<div class="fp-row is-point"><span>적립 포인트</span><b>' + TT_FEES.won0(q.pointEarn) + 'P · ' + TT_FEES.pct0(q.pointEarn / q.total) + (q.pointCapped ? ' (역마진 방지 상한)' : '') + '</b></div>');
+        rows.push('<div class="fp-row is-point"><span>적립 포인트</span><b>' + Number(q.pointEarn).toLocaleString('ko-KR') + 'P · ' + TT_FEES.pct0(q.pointEarn / q.total) + (q.pointCapped ? ' (역마진 방지 상한)' : '') + '</b></div>');
         rows.push('<div class="fp-row"><span>적립 예정일</span><b>' + esc(q.pointEarnAt) + ' (결제 확정 7일 뒤)</b></div>');
       } else rows.push('<div class="fp-row"><span>적립 포인트</span><b>1회권은 적립 없음</b></div>');
       rows.push('<div class="fp-row"><span>포인트 사용</span><b>결제액의 최대 ' + TT_FEES.pct0(c.points.useMaxPct) + '까지 · 1P=1원</b></div>');
     }
-    rows.push('<div class="fp-note">' + icon('shield-check') + '<span>결제액에는 똑똑쌤 수수료 <b>' + won(c.platformFee) + '(고정)</b>와 부가세·결제 비용이 포함돼요. 선생님께는 수당 <b>' + won(c.basePayout) + '</b>이 지급되고, 선생님이 희망 수당을 올려도 똑똑쌤 몫은 ' + won(c.platformFee) + ' 그대로예요. 숨은 비용은 없어요.</span></div>');
+    rows.push('<div class="fp-note">' + icon('shield-check') + '<span>결제액에는 똑똑쌤 수수료 <b>고정 ' + won(c.platformFee) + '</b>와 부가세·결제 비용이 포함돼요. 선생님께는 수당 <b>' + won(c.basePayout) + '</b>이 지급되고, 선생님이 희망 수당을 올려도 똑똑쌤 몫은 ' + won(c.platformFee) + ' 그대로예요. 숨은 비용은 없어요.</span></div>');
     box.innerHTML = '<div class="fp-head"><b>요금 미리보기</b><button class="sec-link" type="button" data-open-rules>요금·이용 규칙</button></div>' + rows.join('');
   }
 
@@ -24808,7 +24808,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       box.innerHTML =
         '<span class="rr-badge">' + icon('clock') + '오픈 준비 중</span>' +
         '<b class="rr-title">아직 오픈 준비 중이에요</b>' +
-        '<p class="rr-sub">' + esc(where) + '는 선생님을 모으고 있어요. 지금은 수도권(서울·경기·인천)부터 열고 있어요.<br>오픈하면 가장 먼저 알려드릴게요.</p>' +
+        '<p class="rr-sub">' + esc(where) + '는 선생님을 모으고 있어요. 지금은 고양·파주·서울 서북부부터 열고 있어요.<br>오픈하면 가장 먼저 알려드릴게요.</p>' +
         (isNotified(key)
           ? '<button class="btn btn-ghost" type="button" id="regionNotify" disabled>' + icon('check') + '알림 신청 완료</button>'
           : '<button class="btn btn-outline" type="button" id="regionNotify">' + icon('bell') + '오픈 알림 신청하기</button>');
