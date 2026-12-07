@@ -21650,7 +21650,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var promoEnd = promo.endAt || TT_FEES.dateAfter(90);
     var html = '';
     html += '<div class="row"><span>똑똑쌤 수수료</span><b>고정 ' + won(c.platformFee) + ' <span class="fine">(회당)</span></b></div>';
-    html += '<div class="row"><span>현재 희망 수당</span><b>' + won(current) + ' <span class="fine">(회당 결제 ' + won(current + Number(c.platformFee)) + ')</span></b></div>';
+    html += '<div class="row"><span>현재 희망 수당</span><b>' + won(current) + ' <span class="fine">(회당 결제 ' + won(current + Number(c.platformFee) + Number(c.operatingCost)) + ')</span></b></div>';
     if (pending && pending !== current) html += '<div class="row"><span>변경 예약</span><b class="c-teal">' + won(pending) + ' · 다음 회차권부터</b></div>';
     html += '<div class="row"><span>정산 일정</span><b>' + esc(TtModel.settlementRuleText()) + '</b></div>';
     html += '<div class="row"><span>이번 달 환자 결제</span><b>' + (Number(s.gross) || 0).toLocaleString('ko-KR') + '원</b></div>';
@@ -21671,7 +21671,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     html += '<label class="payset-check"><input type="checkbox" id="tpPromoOn80"' + (promo.enabled ? ' checked' : '') + '> 한시 할인 켜기</label>';
     html += '<label class="payset-field">할인 회당 금액<input type="number" inputmode="numeric" autocomplete="off" id="tpPromoPrice80" value="' + Number(promo.unitPrice || current) + '" min="' + Number(c.payoutMin) + '" step="1000"></label>';
     html += '<label class="payset-field">종료일<input type="date" id="tpPromoEnd80" value="' + esc(promoEnd.replace(/\./g, '-')) + '"></label>';
-    html += '<p class="payset-preview"><s>' + won(current + Number(c.platformFee)) + '</s> → <b>' + won(Number(promo.unitPrice || current) + Number(c.platformFee)) + '</b> (기간 한정)</p>';
+    html += '<p class="payset-preview"><s>' + won(current + Number(c.platformFee) + Number(c.operatingCost)) + '</s> → <b>' + won(Number(promo.unitPrice || current) + Number(c.platformFee)) + '</b> (기간 한정)</p>';
     html += '<button class="btn btn-outline btn-sm" type="button" id="tpPromoSave80"' + (approved ? '' : ' disabled') + '>한시 할인 저장</button>';
     html += '</div></div>';
     html += '<div class="row"><span>정산 계좌</span><b>국민은행 ****-**-1234</b></div>';
@@ -32019,7 +32019,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (pn) pn.innerHTML = '작성 완료하면 선생님께 <b>' + pts(pointParam()) + '</b>가 적립돼요. <span class="fs-micro">(관리자 설정값 · 기본 500P)</span>';
       var lm = $('#as81LastMini');
       if (lm) {
-        var prev = records().filter(function (r) { return r.patient === st.patient; })[0];
+        var prev = records().filter(function (r) { return samePatient(r.patient, st.patient); })[0];
         lm.textContent = prev
           ? ('직전 ' + (prev.kind === 'init' ? '초기 평가' : '추후 ' + (prev.round - 1) + '회') + ' · ' + prev.date + ' · 통증 ' + prev.scores.pain + '점')
           : '이 환자의 첫 평가예요. 초기 평가지로 저장됩니다.';
@@ -32286,7 +32286,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<button class="btn btn-outline btn-sm" type="button" id="as81AdjSave">조정 기록</button></div>' +
           '<p class="as81-sec-note">원장을 덮지 않고 조정 이력으로만 남겨요. 조정은 수당 지급액에 더해집니다(회수는 -).</p>' +
           '<div id="as81AdjList">' + (adjustments().length ? adjustments().slice(0, 5).map(function (a) {
-            return '<div class="as81-deposit-row"><span>' + esc(String(a.at).replace('T', ' ').slice(0, 16)) + ' · ' + esc(a.reason) + '</span><b>' + (a.amount > 0 ? '+' : '') + TT_FEES.won0(a.amount) + '</b></div>';
+            return '<div class="as81-deposit-row"><span>' + esc(stampOf(a.at)) + ' · ' + esc(a.reason) + '</span><b>' + (a.amount > 0 ? '+' : '') + TT_FEES.won0(a.amount) + '</b></div>';
           }).join('') : '') + '</div>';
       }
       var ptBox = $('#adminPoint81');
@@ -32398,7 +32398,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var doc = contractDocs()[openKind], signed = latestContract(openKind);
       var title = $('#contractTitle'), desc = $('#contractDesc');
       if (title) title.textContent = doc.title;
-      if (desc) desc.textContent = '문서 ' + doc.version + ' · ' + doc.who + '용. 화면에서 서명하면 이 기기에 기록이 남고 인쇄·PDF로 보관할 수 있어요.';
+      if (desc) desc.textContent = '문서 ' + doc.version + ' · 서명 기록은 이 기기에 남아요. 인쇄·PDF로 보관할 수 있어요.';
       var body = $('#as81ContractBody');
       if (!body) return;
       var items = '<div class="as81-doc-title">' + esc(doc.title) + '</div>' +
@@ -32407,7 +32407,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var sign;
       if (signed) {
         sign = '<div class="as81-sign-stamp"><b>서명 완료 · ' + esc(signed.signedName) + '</b>' +
-          '<span>' + esc(String(signed.at).replace('T', ' ').slice(0, 16)) + ' · ' + esc(signed.version) + '</span>' +
+          '<span>' + esc(stampOf(signed.at)) + ' · ' + esc(signed.version) + '</span>' +
           '<span>전자서명 확인번호 ' + esc(signed.code || '-') + '</span></div>' +
           '<div class="as81-sign-box"><p class="sheet-label">다시 서명</p>' +
           '<label for="ct81Name">이름</label><input class="input" id="ct81Name" type="text" maxlength="20" autocomplete="name" value="' + esc(signed.signedName) + '">' +
@@ -32442,6 +32442,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { window.__ttokttokContract81 = { ok: true, kind: openKind, name: signedName, code: code, version: doc.version }; } catch (e) {}
       return { ok: true, record: rec };
     }
+    /* 이 기기 시간대(한국)로 보기 좋게 — 저장은 ISO(UTC) 그대로 */
+    function stampOf(iso) {
+      try {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso || '').replace('T', ' ').slice(0, 16);
+        return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      } catch (e) { return String(iso || '').slice(0, 16); }
+    }
     function hashStr(s) {
       var h = 0;
       for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
@@ -32453,7 +32461,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0F172A;margin:32px;line-height:1.7;font-size:12px}h1{font-size:18px;margin:0 0 4px}.meta{color:#475569;font-size:11px;margin-bottom:18px}ol{padding-left:18px}li{margin-bottom:7px}.sign{margin-top:26px;padding:14px;border:1px dashed #94A3B8;border-radius:8px}.sign b{font-size:14px}.foot{margin-top:24px;color:#475569;font-size:10px}</style></head><body>' +
         '<h1>' + esc(doc.title) + '</h1><p class="meta">문서 ' + esc(doc.version) + ' · 똑똑쌤 (대표 임현수) · 상호 똑똑쌤 · 문의 031-919-8577</p>' +
         '<ol>' + doc.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
-        (signed ? '<div class="sign"><b>전자 서명 · ' + esc(signed.signedName) + '</b><br>' + esc(String(signed.at).replace('T', ' ').slice(0, 16)) + ' · 확인번호 ' + esc(signed.code || '-') + '</div>' : '<div class="sign">서명 전 문서입니다.</div>') +
+        (signed ? '<div class="sign"><b>전자 서명 · ' + esc(signed.signedName) + '</b><br>' + esc(stampOf(signed.at)) + ' · 확인번호 ' + esc(signed.code || '-') + '</div>' : '<div class="sign">서명 전 문서입니다.</div>') +
         '<p class="foot">* 운영 기준 초안이며 법률 자문이 아닙니다. 시연용으로 출력했습니다.</p></body></html>';
       return openPrintDoc(html, '#appRoot', 'as81-printing');
     }
