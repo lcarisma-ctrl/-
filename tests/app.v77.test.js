@@ -70,27 +70,29 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v82',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v81">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v82">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
 
   /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
-  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v81', SC && SC.version);
-  ok('B2 오픈 시·도 = 서울·경기·인천', !!SC && SC.openProvinces.join(',') === '서울,경기,인천', SC && SC.openProvinces);
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v82', SC && SC.version);
+  /* v82 · 전국 서비스 — 17개 시·도 모두 신청 가능 */
+  ok('B2 오픈 시·도 = 17개(전국)', !!SC && SC.openProvinces.length === 17 && SC.openProvinces.indexOf('제주') !== -1 && SC.openProvinces.indexOf('서울') === 0, SC && SC.openProvinces.join(','));
   const seoul = SC && SC.of('서울');
   const busan = SC && SC.of('부산');
-  ok('B3 서울 = 오픈', !!seoul && seoul.open === true && seoul.label === '수도권 오픈', seoul);
-  ok('B4 부산 = 오픈 준비 중 + 안내 문장', !!busan && busan.open === false &&
-    /오픈 준비 중/.test(busan.label) && /서울·경기·인천/.test(busan.note), busan);
+  ok('B3 서울 = 오픈 · 전국', !!seoul && seoul.open === true && seoul.nationwide === true, seoul);
+  ok('B4 부산 = 전국 오픈(선생님 있으면 바로 매칭)', !!busan && busan.open === true &&
+    busan.nationwide === true && /바로 매칭|모집 중|확인 중/.test(busan.label), busan);
   ok('B5 조사 은/는 — 부산은·서울은·대구는·인천은',
     !!SC && typeof SC.josa === 'function' && SC.josa('부산') === '은' && SC.josa('서울') === '은' &&
       SC.josa('대구') === '는' && SC.josa('인천') === '은' && SC.josa('제주') === '는',
     SC && typeof SC.josa === 'function' ? ['부산', '서울', '대구', '인천', '제주'].map(SC.josa) : null);
   const sorted = SC ? SC.sort(['부산', '서울', '대구', '경기', '인천', '광주']) : [];
-  ok('B6 수도권 먼저, 나머지는 상대 순서 그대로', sorted.join(',') === '서울,경기,인천,부산,대구,광주', sorted);
+  /* v82 · 전국이 되면서 '수도권 먼저' 정렬은 순서를 바꾸지 않는다(모두 오픈) */
+  ok('B6 전국 — 정렬은 입력 순서 그대로', sorted.join(',') === '부산,서울,대구,경기,인천,광주', sorted);
   const input = ['부산', '서울'];
   if (SC) SC.sort(input);
   ok('B7 정렬은 입력 배열을 바꾸지 않는다', input.join(',') === '부산,서울', input);
@@ -99,7 +101,7 @@ async function run() {
     parkTags[0].name === '강남구' && parkTags[1].name === '서초구' &&
     parkTags.every((r) => r.open === true), parkTags);
   const kimTags = SC ? SC.regionTags('kim') : [];
-  ok('B9 부산 선생님 지역 태그 = 준비 중 권역', kimTags.length === 2 && kimTags[0].name === '해운대구' && kimTags.every((r) => r.open === false), kimTags);
+  ok('B9 부산 선생님 지역 태그 = 전국 오픈', kimTags.length === 2 && kimTags[0].name === '해운대구' && kimTags.every((r) => r.open === true), kimTags);
   const parkAvail = SC ? SC.availability('park') : null;
   ok('B10 가능 시간 태그 = 요일·시간대 두 칸', !!parkAvail && parkAvail.tags.length === 2 &&
     parkAvail.tags[0].label === '월·수·금' && parkAvail.tags[1].label === '오전·오후', parkAvail);
@@ -114,17 +116,17 @@ async function run() {
   click(bd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
   const lead = bd.querySelector('#bookScopeLead');
-  ok('C1 1단계 수도권 안내 한 줄', !!lead && /고양·파주·서울 서북부/.test(lead.textContent) && /오픈/.test(lead.textContent),
+  ok('C1 1단계 전국 안내 한 줄', !!lead && /전국/.test(lead.textContent) && /매칭/.test(lead.textContent),
     lead && lead.textContent);
   const chips = Array.from(bd.querySelectorAll('#provinceQuick [data-prov]')).map((b) => b.getAttribute('data-prov'));
   ok('C2 빠른 선택은 수도권이 먼저', chips.slice(0, 3).join(',') === '서울,경기,인천' && chips.length === 7, chips);
-  ok('C3 처음에는 오픈 알림 상자가 숨겨져 있다', bd.querySelector('#bookScopeNote').hidden === true);
+  ok('C3 시·도를 고르기 전에는 상자가 숨겨져 있다', bd.querySelector('#bookScopeNote').hidden === true);
   setSel(bd, bd.querySelector('#bookProvince'), '부산');
   await sleep(60);
   const st1 = B.window.__ttokttokModel.bookScope();
   ok('C4 부산 선택 → 오픈 알림 상자', st1.note === true && /부산/.test(st1.title), st1);
-  ok('C5 부산은 조사까지 맞게 — "부산은 선생님을 모으고 있어요"', /부산은 선생님을 모으고 있어요/.test(st1.title), st1.title);
-  ok('C6 알림 버튼 문구', /오픈 알림 받기/.test(st1.button) && st1.disabled === false, st1.button);
+  ok('C5 부산은 바로 매칭 — 조사까지 맞게', /부산은 바로 매칭할 수 있어요/.test(st1.title), st1.title);
+  ok('C6 매칭 가능한 곳은 알림 버튼을 숨긴다', st1.buttonHidden === true, String(st1.buttonHidden));
   ok('C7 시·도 기본옵션 17개+안내 유지(전국 구조 그대로)', bd.querySelectorAll('#bookProvince option').length === 18);
   click(bd.querySelector('#bookScopeNotify'));
   await sleep(80);
@@ -133,7 +135,7 @@ async function run() {
     st2.notified.some((k) => k.indexOf('부산|') === 0), st2);
   setSel(bd, bd.querySelector('#bookProvince'), '서울');
   await sleep(60);
-  ok('C9 서울 선택 → 상자 다시 숨김', B.window.__ttokttokModel.bookScope().note === false);
+  ok('C9 서울 선택 → 바로 매칭 안내로 바뀐다', /서울은 바로 매칭할 수 있어요/.test(B.window.__ttokttokModel.bookScope().title));
   /* 비수도권이어도 예약은 막지 않는다 — 필수 항목을 채우면 2단계로 간다 */
   setSel(bd, bd.querySelector('#bookProvince'), '부산');
   await sleep(40);
@@ -156,7 +158,7 @@ async function run() {
   await sleep(500);
   const zone = Array.from(cd.querySelectorAll('#regionFilters [data-reg]')).map((b) => b.textContent.trim());
   ok('D1 권역 칩 — 전국·수도권 먼저', zone[0] === '전국' && zone[1] === '수도권', zone);
-  ok('D2 수도권 우선 안내 한 줄', /고양·파주·서울 서북부/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
+  ok('D2 전국 안내 한 줄', /전국/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
   const first = cd.querySelector('#teacherList .teacher');
   const foot = first ? first.querySelector('.t-avail') : null;
   ok('D3 카드 꼬리에 가능 시간(요일·시간대)', !!foot && /월·수·금 오전·오후/.test(foot.textContent), foot && foot.textContent);
@@ -166,7 +168,7 @@ async function run() {
   click(first.querySelector('[data-teacher-open]'));
   await sleep(220);
   const rt = Array.from(cd.querySelectorAll('#teacherRegionTags .tag')).map((x) => x.textContent);
-  ok('D6 시트 지역 태그 — 수도권·강남구·서초구', rt.join(',') === '수도권,강남구,서초구', rt);
+  ok('D6 시트 지역 태그 — 전국·강남구·서초구', rt.join(',') === '전국,강남구,서초구', rt);
   ok('D7 시트 지역 문장은 그대로 남는다', /서울 강남구 대치동/.test((cd.querySelector('#teacherSheetBody') || {}).textContent || ''));
   ok('D8 시트에 지역 태그 줄 클래스(인라인 스타일 아님)',
     !!cd.querySelector('#teacherRegionTags') && !/(style=)/.test(cd.querySelector('#teacherRegionTags').outerHTML));

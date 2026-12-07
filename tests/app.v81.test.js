@@ -66,8 +66,8 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v81', /<meta name="app-version" content="v81">/.test(HTML));
-  ok('V81-02 규칙 페이지 v81 표기', /요금·이용 규칙 v81/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v82">/.test(HTML));
+  ok('V81-02 규칙 페이지 v82 표기', /요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */
   const A = makeDom();
@@ -184,7 +184,7 @@ async function run() {
   b.click(b.$('#as81SignBtn'));
   await sleep(30);
   const sg = B.window.__ttokttokContract81 || {};
-  ok('V81-53 서명 기록(이름·확인번호·버전)', sg.ok === true && sg.name === '박서준' && /^TT81-\d{8}$/.test(sg.code || '') && sg.version === 'v81.1', JSON.stringify(sg));
+  ok('V81-53 서명 기록(이름·확인번호·버전)', sg.ok === true && sg.name === '박서준' && /^TT81-\d{8}$/.test(sg.code || '') && sg.version === 'v82.1', JSON.stringify(sg));
   ok('V81-54 서명 스탬프 표시', /서명 완료 · 박서준/.test(b.text('#as81ContractBody')));
   ok('V81-55 저장된 서명 확인', VB.latestContract('teacher') && VB.latestContract('teacher').signedName === '박서준');
   ok('V81-56 관리자 계약 목록에 서명 상태', /서명/.test(b.text('#adminContract81')));

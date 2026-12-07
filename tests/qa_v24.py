@@ -454,24 +454,28 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # 예약 1~3단계
     nav_tab(page, "booking")
     # v77 · 비수도권을 골랐을 때의 오픈 알림 상자도 같은 기준(넘침·누름 영역·이름·대비)으로 본다
+    # v82 · 전국 — 선생님이 있는 곳(부산)은 '바로 매칭' 상자, 없는 곳(제주)은 '모집 중' 상자
     page.select_option("#bookProvince", "부산")
     page.wait_for_timeout(260)
     audit(page, "booking/scope-note", tag, buckets)
-    ok(tag + "오픈 알림 버튼 44px 이상(비수도권 안내)",
+    page.select_option("#bookProvince", "제주")
+    page.wait_for_timeout(260)
+    audit(page, "booking/scope-recr", tag, buckets)
+    ok(tag + "매칭 소식 버튼 44px 이상(모집 중 지역)",
        page.eval_on_selector("#bookScopeNotify", "el => el.getBoundingClientRect().height") >= 43.5,
        page.eval_on_selector("#bookScopeNotify", "el => el.getBoundingClientRect().height"))
-    # v78 · 비수도권(부산)으로 2단계에 들어왔을 때의 안내 상자도 같은 기준으로 본다
-    page.select_option("#bookDistrict", "해운대구")
-    page.fill("#bookAddress", "우동 123-4, 101동 1203호")
+    # v78 · 모집 중 지역(제주)으로 2단계에 들어왔을 때의 안내 상자도 같은 기준으로 본다
+    page.select_option("#bookDistrict", "제주시")
+    page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
     page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(320)
     audit(page, "booking/step2-scope", tag, buckets)
-    ok(tag + "2단계 비수도권 안내 상자 높이 44px 이상",
+    ok(tag + "2단계 모집 중 안내 상자 높이 44px 이상",
        page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height") >= 44,
        page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height"))
     ok(tag + "2단계 안내 상자 문구가 읽힌다",
-       "매칭에 시간이 더 걸릴 수 있어요" in page.inner_text("#book2Scope"))
+       "모집 중" in page.inner_text("#book2Scope"))
     page.eval_on_selector('[data-back="2"]', "el => el.click()")
     page.wait_for_timeout(320)
     page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")

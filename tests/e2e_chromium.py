@@ -172,7 +172,7 @@ def run_flow(p, storage_blocked=False):
     page.wait_for_timeout(150)
     page.select_option("#regionDistrict", "창원시")
     page.wait_for_timeout(250)
-    ok(tag + "준비 중 지역 → 오픈 준비 안내", "아직 오픈 준비 중" in page.inner_text("#regionResult"), page.inner_text("#regionResult"))
+    ok(tag + "선생님 없는 지역 → 모집 중 안내", "모집 중" in page.inner_text("#regionResult") and "매칭되는 대로 연락" in page.inner_text("#regionResult"), page.inner_text("#regionResult"))
     ok(tag + "준비 중 지역 → 알림 신청 버튼", page.is_visible("#regionNotify"))
     page.tap("#regionNotify")
     page.wait_for_timeout(300)
@@ -513,7 +513,7 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "시·도 알약 버튼 → 셀렉트 동기화", page.eval_on_selector("#bookProvince", "el => el.value") == "서울")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.tap('#bookSyms [data-val="뇌졸중·편마비"]')
+    page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
     page.tap('[data-next="1"]')
     page.wait_for_timeout(300)
     ok(tag + "1단계 → 2단계", page.eval_on_selector("#wstep-2", "el => el.classList.contains('is-active')"))
@@ -1491,7 +1491,7 @@ def run_v21_flow(p, storage_blocked=False):
     ok(tag + "v21 지급일 계산(11/26→11/30 · 11/28→12/15)",
        page.evaluate("() => [window.__ttokttokModel.nextPayoutDue('2026-11-26'), window.__ttokttokModel.nextPayoutDue('2026-11-28')]") == ["2026-11-30", "2026-12-15"])
     ok(tag + "v21 시작 화면 푸터 사업자 표기(상호·대표·사업자등록번호·연락처)",
-       all(x in page.inner_text("#gateBizInfo") for x in ["상호 똑똑쌤", "대표 임현수", "사업자등록번호", "031-919-8577"]),
+       all(x in page.inner_text("#gateBizInfo") for x in ["상호 똑똑쌤", "대표 임현수", "사업자등록번호", "010-9218-8577"]),
        page.inner_text("#gateBizInfo"))
     shot(page, "v21_gate_footer")
 
@@ -1898,7 +1898,7 @@ def run_v24_flow(p, storage_blocked=False):
     page.tap('#provinceQuick [data-prov="서울"]')
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.tap('#bookSyms [data-val="뇌졸중·편마비"]')
+    page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
     page.tap('[data-next="1"]')
     page.wait_for_timeout(300)
     bad = []
@@ -2997,7 +2997,7 @@ def run_v31_flow(p, storage_blocked=False):
     page.tap('#provinceQuick [data-prov="서울"]')
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.tap('#bookSyms [data-val="뇌졸중·편마비"]')
+    page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
     page.tap('[data-next="1"]')
     page.wait_for_timeout(350)
     audit(page, "booking/2", "320", errors)
@@ -3231,7 +3231,7 @@ def run_v32_flow(p, storage_blocked=False):
     page.select_option("#bookProvince", "서울")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(320)
     ok(tag + "v32 입력값 보존 — 2단계로 넘어가도 주소·증상 유지",
@@ -3508,7 +3508,7 @@ def run_v33_flow(p, storage_blocked=False):
         page.select_option("#bookProvince", "서울")
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(340)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
@@ -4942,7 +4942,7 @@ def run_v42_flow(p, storage_blocked=False):
     page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(300)
     page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
@@ -5146,7 +5146,7 @@ def run_v43_flow(p, storage_blocked=False):
         page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(250)
         page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
@@ -9268,7 +9268,7 @@ def run_v72_flow(p, storage_blocked=False):
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(520)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
@@ -9467,7 +9467,7 @@ def run_v73_flow(p, storage_blocked=False):
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(520)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
@@ -9608,7 +9608,7 @@ def run_v74_flow(p, storage_blocked=False):
         page.wait_for_timeout(120)
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(400)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
@@ -9794,7 +9794,7 @@ def run_v75_flow(p, storage_blocked=False):
         page.wait_for_timeout(120)
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(400)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
@@ -10171,7 +10171,7 @@ def run_v78_flow(p, storage_blocked=False):
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", dist)
         page.fill("#bookAddress", addr)
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(520)
 
@@ -10257,20 +10257,26 @@ def run_v78_flow(p, storage_blocked=False):
         nm = " %dpx" % w
         open_customer(page)
         tab(page, "booking", 620)
-        step1(page, "부산", "해운대구", "우동 123-4, 101동 1203호")
+        page.select_option("#bookProvince", "제주")
+        page.wait_for_timeout(200)
+        page.select_option("#bookDistrict", "제주시")
+        page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
+        page.eval_on_selector('#bookSyms .pick', "el => el.click()")
+        page.eval_on_selector('[data-next="1"]', "el => el.click()")
+        page.wait_for_timeout(420)
         st = page.evaluate("() => window.__ttokttokModel.step2Scope()")
-        ok(tag + "v78 부산 2단계 안내 상자" + nm, st["note"] is True and st["step"] == 2, st)
-        ok(tag + "v78 안내 문구(수도권·시간이 더)" + nm,
-           "수도권" in st["title"] and "매칭에 시간이 더 걸릴 수 있어요" in st["desc"], st)
-        ok(tag + "v78 시·군·구까지 문장에" + nm, "부산 해운대구는" in st["desc"], st["desc"])
+        ok(tag + "v78 모집 중 지역 2단계 안내 상자" + nm, st["note"] is True and st["step"] == 2, st)
+        ok(tag + "v78 안내 문구(모집 중·매칭되는 대로)" + nm,
+           "모집 중" in st["title"] and "매칭되는 대로 연락" in st["desc"], st)
+        ok(tag + "v78 시·군·구까지 문장에" + nm, "제주 제주시" in st["title"], st["title"])
         ok(tag + "v78 예약은 그대로 진행 안내" + nm, "예약은 그대로 진행할 수 있어요" in st["desc"], st["desc"])
         vis = page.eval_on_selector("#book2Scope", "el => { const r = el.getBoundingClientRect(); return { h: Math.round(r.height), w: Math.round(r.width) }; }")
         ok(tag + "v78 상자 높이·폭 자연스럽다" + nm, vis["h"] >= 50 and vis["w"] > 300, vis)
         ok(tag + "v78 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 390:
-            shot(page, "v78_390_book2_busan")
+            shot(page, "v78_390_book2_jeju")
         step2(page)
-        ok(tag + "v78 비수도권도 3단계로 넘어간다" + nm,
+        ok(tag + "v78 모집 중 지역도 3단계로 넘어간다" + nm,
            page.eval_on_selector(".wstep.is-active", "el => el.id") == "wstep-3")
         # 뒤로 가서 서울로 바꾸면 상자가 사라진다
         page.eval_on_selector('[data-back="3"]', "el => el.click()")
@@ -10284,7 +10290,7 @@ def run_v78_flow(p, storage_blocked=False):
         page.select_option("#bookDistrict", "강남구")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(320)
-        ok(tag + "v78 수도권 2단계엔 상자 없음" + nm,
+        ok(tag + "v78 선생님 있는 지역 2단계엔 상자 없음" + nm,
            page.evaluate("() => window.__ttokttokModel.step2Scope().note") is False)
         ok(tag + "v78 JS 오류 0(2단계)" + nm, not errs, errs[:2])
         ctx.close()
@@ -10293,7 +10299,7 @@ def run_v78_flow(p, storage_blocked=False):
     ctx, page, errs = make(1280, 900, False)
     open_customer(page, 900)
     meta = page.eval_on_selector("meta[name=app-version]", "el => el.content")
-    ok(tag + "v78 app-version(v79 이상)", meta in ("v78", "v79"), meta)
+    ok(tag + "v78 app-version(v82)", meta == "v82", meta)
     css = page.evaluate("() => { const s = document.querySelector('style'); return s ? s.textContent.length : 0; }")
     ok(tag + "v78 CSS 400,000자 이하", css <= 400000, css)
     ok(tag + "v78 단가 그대로(90,000·70,000·22.2%)",
@@ -10349,7 +10355,7 @@ def run_v77_flow(p, storage_blocked=False):
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
 
     # ── 1) 1단계 수도권 안내·비수도권 오픈 알림(320·390) ─────────────────
     for (w, h) in ((320, 568), (390, 844)):
@@ -10358,7 +10364,7 @@ def run_v77_flow(p, storage_blocked=False):
         open_customer(page)
         tab(page, "booking", 620)
         lead = page.inner_text("#bookScopeLead")
-        ok(tag + "v77 1단계 수도권 안내" + nm, "수도권(서울·경기·인천)" in lead and "오픈" in lead, lead)
+        ok(tag + "v77 1단계 전국 안내" + nm, "전국" in lead and "매칭" in lead, lead)
         chips = page.eval_on_selector_all("#provinceQuick [data-prov]", "els => els.map(e => e.dataset.prov)")
         ok(tag + "v77 빠른 선택 수도권 먼저" + nm, chips[:3] == ["서울", "경기", "인천"] and len(chips) == 7, chips)
         ok(tag + "v77 처음엔 오픈 알림 상자 숨김" + nm,
@@ -10366,22 +10372,22 @@ def run_v77_flow(p, storage_blocked=False):
         page.select_option("#bookProvince", "부산")
         page.wait_for_timeout(260)
         st = page.evaluate("() => window.__ttokttokModel.bookScope()")
-        ok(tag + "v77 부산 → 오픈 알림 상자" + nm, st["note"] is True and "부산" in st["title"], st)
-        ok(tag + "v77 부산은(조사) 문구" + nm, "부산은 선생님을 모으고 있어요" in st["title"], st["title"])
-        ok(tag + "v77 알림 버튼 보임" + nm, "오픈 알림 받기" in st["button"] and st["disabled"] is False, st["button"])
+        ok(tag + "v77 부산 → 지역 매칭 상태 상자" + nm, st["note"] is True and "부산" in st["title"], st)
+        ok(tag + "v77 부산은 바로 매칭(조사)" + nm, "부산은 바로 매칭할 수 있어요" in st["title"], st["title"])
+        ok(tag + "v77 매칭 가능한 곳은 알림 버튼 숨김" + nm, st.get("buttonHidden") is True, st.get("buttonHidden"))
+        # v82 · 전국 — 선생님이 없는 지역에서만 매칭 소식 버튼이 뜬다
+        page.select_option("#bookProvince", "제주")
+        page.wait_for_timeout(260)
+        stj = page.evaluate("() => window.__ttokttokModel.bookScope()")
+        ok(tag + "v77 제주 → 모집 중 상자" + nm, stj["note"] is True and "모집 중" in stj["title"], stj)
         page.tap("#bookScopeNotify")
         page.wait_for_timeout(300)
         st2 = page.evaluate("() => window.__ttokttokModel.bookScope()")
-        ok(tag + "v77 알림 신청 완료 표시" + nm, "알림 신청 완료" in st2["button"] and st2["disabled"] is True, st2["button"])
-        if storage_blocked:
-            ok(tag + "v77 저장 차단에서도 알림 버튼은 완료 표시" + nm, True)
-        else:
-            ok(tag + "v77 알림은 기기에 남는다(부산|…)" + nm,
-               any(str(k).startswith("부산|") for k in st2["notified"]), st2["notified"])
+        ok(tag + "v77 매칭 소식 신청 완료 표시" + nm, "알림 신청 완료" in st2["button"] and st2["disabled"] is True, st2["button"])
         page.select_option("#bookProvince", "서울")
         page.wait_for_timeout(240)
-        ok(tag + "v77 서울 → 상자 숨김" + nm,
-           page.evaluate("() => window.__ttokttokModel.bookScope().note") is False)
+        ok(tag + "v77 서울 → 바로 매칭 안내" + nm,
+           "바로 매칭" in page.evaluate("() => window.__ttokttokModel.bookScope().title"))
         ok(tag + "v77 가로 넘침 0" + nm, over(page) <= 0, over(page))
         ok(tag + "v77 JS 오류 0" + nm, not errs, errs[:2])
         if w == 390:
@@ -10469,12 +10475,12 @@ def run_v77_flow(p, storage_blocked=False):
         ok(tag + "v77 카드 태그 3개 한 줄" + nm, bool(f) and len(f["tags"]) == 3 and f["rows"] == 1, f)
         ok(tag + "v77 권역 칩 '수도권'" + nm,
            page.eval_on_selector('#regionFilters [data-reg="수도권"]', "el => el.textContent.trim()") == "수도권")
-        ok(tag + "v77 수도권 우선 안내" + nm, "수도권(서울·경기·인천)" in page.inner_text("#regionScopeHint"))
+        ok(tag + "v77 전국 안내" + nm, "전국" in page.inner_text("#regionScopeHint"))
         page.eval_on_selector("#teacherList .teacher [data-teacher-open]", "el => el.click()")
         page.wait_for_timeout(700)
         rt = page.evaluate("""() => [...document.querySelectorAll('#teacherRegionTags .tag')].map((t) => t.textContent.trim())""")
         # 1280은 시트 대신 오른쪽 상세 열에 같은 본문이 열린다(같은 태그)
-        ok(tag + "v77 시트 지역 태그 = 수도권·강남구·서초구" + nm, rt == ["수도권", "강남구", "서초구"], rt)
+        ok(tag + "v77 시트 지역 태그 = 전국·강남구·서초구" + nm, rt == ["전국", "강남구", "서초구"], rt)
         ok(tag + "v77 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 390:
             shot(page, "v77_390_sheet_region")
@@ -10493,11 +10499,11 @@ def run_v77_flow(p, storage_blocked=False):
                       '.gate-cta2', '.hero64-cap.gate64-tip'].filter((s) => flat.indexOf(s) >= 0),
                grid: flat.indexOf('#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') >= 0 };
     }""")
-    ok(tag + "v77 CSS 370,500자 이하(v79 콘솔 포함)", budget["css"] <= 370500, budget["css"])
-    ok(tag + "v77 @media 104개(v78 2개 추가)", budget["media"] == 104, budget["media"])
+    ok(tag + "v77 CSS 400,000자 이하(v82 등급·구역 탭 포함)", budget["css"] <= 400000, budget["css"])
+    ok(tag + "v77 @media 112개(v82 2개 추가)", budget["media"] == 112, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v77 회차권 두 열 규칙", budget["grid"] is True)
-    ok(tag + "v77 app-version v78 이상", budget["meta"] in ("v77", "v78", "v79"), budget["meta"])
+    ok(tag + "v77 app-version v82", budget["meta"] == "v82", budget["meta"])
     ok(tag + "v77 넘침 0", over(page) <= 0, over(page))
     ctx.close()
 
@@ -10509,7 +10515,7 @@ def run_v77_flow(p, storage_blocked=False):
     page.wait_for_timeout(1600)
     src = page.content()
     ok(tag + "v77 회당 90,000원", "90,000원" in src)
-    ok(tag + "v77 4·8·12회권 금액", "320,000원" in src and "592,000원" in src and "840,000원" in src)
+    ok(tag + "v77 4·8·12회권 금액(v80 정찰제)", "360,000원" in src and "720,000원" in src and "1,080,000원" in src)
     ok(tag + "v77 선생님 70,000원", "70,000원" in src)
     ok(tag + "v77 수수료 22.2%", "22.2%" in src)
     ok(tag + "v77 정산 D+3·15일/말일", "D+3" in src and "말일" in src)

@@ -69,7 +69,7 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v81', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v82', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
   /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
@@ -171,7 +171,8 @@ async function run() {
   await sleep(260);
   ok('D8 희망 단가를 비워도 서류·약관이 차면 신청된다', $('#partnerDone').hidden === false,
     $('#partnerDone') && $('#partnerDone').hidden);
-  ok('D9 접수 요약의 단가 표기', /미입력/.test($('#partnerDoneSummary').textContent), $('#partnerDoneSummary').textContent.slice(0, 200));
+  /* v82 · 선생님 수당은 지원자가 입력하지 않고 관리자가 등급으로 부여한다 — '미입력' 대신 등급 안내. */
+  ok('D9 접수 요약의 등급 수당 표기', /등급은 서류·교육 확인 뒤/.test($('#partnerDoneSummary').textContent), $('#partnerDoneSummary').textContent.slice(0, 200));
   ok('D10 지급 단가 안내는 그대로(회당 70,000원)', /70,000원/.test($('#partnerDoneSummary').textContent));
 
   /* ── 5) 안내 상자 여백 — 닫으면 걷힌다 ──────────────────────── */

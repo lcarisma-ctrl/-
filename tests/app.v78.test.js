@@ -68,9 +68,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v82',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v81">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v82">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -79,23 +79,23 @@ async function run() {
   const n2 = typeof M.step2ScopeNotice === 'function' ? M.step2ScopeNotice : null;
   ok('B1 step2ScopeNotice 모델 노출', !!n2);
   ok('B2 시·도 미선택 → 안내 없음', n2 && n2('', '', 2) === null);
-  ok('B3 수도권(서울·경기·인천) → 안내 없음',
+  /* v82 · 전국 — 선생님이 있는 지역(공급 > 0)은 상자를 띄우지 않는다 */
+  ok('B3 선생님 있는 지역 → 안내 없음',
     !!n2 && n2('서울', '강남구', 3) === null && n2('경기', '고양시', 3) === null && n2('인천', '연수구', 1) === null);
-  const busan = n2 ? n2('부산', '', 2) : null;
-  ok('B4 부산 → 안내 상자(제목·설명)', !!busan && /수도권/.test(busan.title) && /오픈/.test(busan.title), busan);
-  ok('B5 "매칭에 시간이 (더) 걸릴 수 있어요"', !!busan && /매칭에 시간이 더 걸릴 수 있어요/.test(busan.desc), busan && busan.desc);
-  ok('B6 예약을 막지 않는다는 한 줄', !!busan && /예약은 그대로 진행할 수 있어요/.test(busan.desc), busan && busan.desc);
-  ok('B7 조사 은/는 — 부산은', !!busan && /부산은 /.test(busan.desc), busan && busan.desc);
-  const busanHae = n2 ? n2('부산', '해운대구', 2) : null;
-  ok('B8 시·군·구까지 — "부산 해운대구는"', !!busanHae && /부산 해운대구는 /.test(busanHae.desc), busanHae && busanHae.desc);
-  ok('B9 대구는(조사)', !!(n2 && /대구는 /.test(n2('대구', '', 1).desc)), n2 && n2('대구', '', 1).desc);
-  const zero = n2 ? n2('제주', '', 0) : null;
-  ok('B10 공급 0명이면 "모으고 있어서" 한 줄 더', !!zero && /모으고 있어서/.test(zero.desc) && zero.supply === 0, zero);
-  ok('B11 있는 지역은 그 줄 없음', !!busanHae && !/모으고 있어서/.test(busanHae.desc), busanHae && busanHae.desc);
-  const empty = n2 ? n2('부산', '', null) : null;
-  ok('B12 공급 수를 모르면(null) 그 줄 없음', !!empty && !/모으고 있어서/.test(empty.desc), empty && empty.desc);
+  /* v82 · 전국 — 선생님이 없는 지역만 '모집 중' 상자를 띄운다(예약은 막지 않는다) */
+  const jeju = n2 ? n2('제주', '', 0) : null;
+  ok('B4 제주(0명) → 모집 중 상자', !!jeju && /모집 중/.test(jeju.title) && jeju.state === 'recruiting', jeju);
+  ok('B5 "신청은 그대로 받고 매칭되는 대로 연락"', !!jeju && /매칭되는 대로 연락/.test(jeju.desc), jeju && jeju.desc);
+  ok('B6 예약을 막지 않는다는 한 줄', !!jeju && /예약은 그대로 진행할 수 있어요/.test(jeju.desc), jeju && jeju.desc);
+  ok('B7 조사 은/는 — 제주는', !!jeju && /제주는 /.test(jeju.title), jeju && jeju.title);
+  const jejuSeo = n2 ? n2('제주', '제주시', 0) : null;
+  ok('B8 시·군·구까지 — "제주 제주시"', !!jejuSeo && /제주 제주시/.test(jejuSeo.title), jejuSeo && jejuSeo.title);
+  ok('B9 대구는(조사)', !!(n2 && /대구는 /.test(n2('대구', '', 0).title)), n2 && n2('대구', '', 0).title);
+  ok('B10 공급 수를 모르면(null) 확인 중 안내', !!(n2 && /확인하고 있어요/.test(n2('강원', '', null).title)), n2 && n2('강원', '', null).title);
+  ok('B11 있는 지역은 상자 없음', !!(n2 && n2('부산', '해운대구', 2) === null));
+  ok('B12 공급 0명 안내는 상태를 남긴다', !!jeju && jeju.supply === 0 && jeju.district === '');
   ok('B13 문구는 계산만 — 저장·발송 흔적 없음',
-    !!n2 && JSON.stringify(n2('부산', '해운대구', 2)).indexOf('at') === -1);
+    !!n2 && !('at' in n2('제주', '제주시', 0)) && !('savedAt' in n2('제주', '제주시', 0)));
 
   /* ── 3) 2단계 안내 상자 — 화면 흐름 ─────────────────────────────────── */
   const B = makeDom();
@@ -106,17 +106,17 @@ async function run() {
   click(bd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
   ok('C1 처음엔 2단계 안내 상자 숨김', bd.querySelector('#book2Scope').hidden === true);
-  setSel(bd, bd.querySelector('#bookProvince'), '부산');
+  setSel(bd, bd.querySelector('#bookProvince'), '제주');
   await sleep(60);
-  setSel(bd, bd.querySelector('#bookDistrict'), '해운대구');
-  bd.querySelector('#bookAddress').value = '우동 123-4';
+  setSel(bd, bd.querySelector('#bookDistrict'), '제주시');
+  bd.querySelector('#bookAddress').value = '노형동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
   click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   click(bd.querySelector('[data-next="1"]'));
   await sleep(200);
   const s2 = B.window.__ttokttokModel.step2Scope();
-  ok('C2 부산으로 2단계 진입 → 안내 상자 보임', s2.note === true && s2.step === 2, s2);
-  ok('C3 제목·설명이 모델 문구와 같다', /수도권/.test(s2.title) && /부산 해운대구는/.test(s2.desc), s2);
+  ok('C2 제주로 2단계 진입 → 모집 중 안내 보임', s2.note === true && s2.step === 2, s2);
+  ok('C3 제목·설명이 모델 문구와 같다', /모집 중/.test(s2.title) && /신청은 그대로 받고/.test(s2.desc), s2);
   ok('C4 상자는 낭독기에도 알린다(role=status·aria-live)',
     bd.querySelector('#book2Scope').getAttribute('role') === 'status' &&
     bd.querySelector('#book2Scope').getAttribute('aria-live') === 'polite');
@@ -203,8 +203,8 @@ async function run() {
   ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F6 index.html 2,070KiB 이하', bytes <= 2070 * 1024, bytes);
-  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v81', SC && SC.version);
+  ok('F6 index.html 2,108KiB 이하(v82 등급·구역 탭·전국 · 전역 상한 2,112KiB)', bytes <= 2108 * 1024, bytes);
+  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v82', SC && SC.version);
 
   console.log('\napp.v78.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

@@ -66,9 +66,10 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v81(v80 스위트 유지)', /<meta name="app-version" content="v81">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v82">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
-  ok('V80-03 관리자 번호는 앱 번들에 없다', !/01092188577|010-9218-8577/.test(HTML));
+  /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
+  ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /010-9218-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));
   ok('V80-04 관리자 판정은 서버 토큰', /\/api\/admin\/session/.test(HTML) && /admin_token/.test(HTML));
 
   const A = makeDom();
@@ -81,7 +82,8 @@ async function run() {
     JSON.stringify([F.get('basePayout'), F.get('platformFee'), F.get('consumerUnit')]));
   ok('V80-12 회차권 가격표(4·8·12회)', F.passOf('p4').price === 360000 && F.passOf('p8').price === 720000 && F.passOf('p12').price === 1080000,
     JSON.stringify(F.passList().map((x) => x.price)));
-  ok('V80-13 선생님 수당 범위 60,000~90,000', F.get('payoutMin') === 60000 && F.get('payoutMax') === 90000);
+  /* v82 · 정찰제(회당 90,000 = 수수료 15,000 + 운영 5,000 + 수당)라 수당 상한은 70,000이다. */
+  ok('V80-13 선생님 수당 범위 60,000~70,000', F.get('payoutMin') === 60000 && F.get('payoutMax') === 70000, JSON.stringify([F.get('payoutMin'), F.get('payoutMax')]));
   ok('V80-14 포인트 3·5·8%', F.pointRateOf('p4') === 0.03 && F.pointRateOf('p8') === 0.05 && F.pointRateOf('p12') === 0.08);
   ok('V80-15 12회 등급은 기본 꺼짐', F.get('loyalty.p12.enabled') === false && F.get('loyalty.p8.enabled') === true);
   const q4 = F.quote({ passId: 'p4', loyaltySessions: 0 });
@@ -143,9 +145,10 @@ async function run() {
   const tp = H(T.window, T.doc);
   tp.click(tp.$('.tabbtn[data-tab="tp-mypage"]'));
   await sleep(40);
-  ok('V80-40 희망 수당 슬라이더(60,000~90,000)', !!tp.$('#tpPayRange80') && tp.$('#tpPayRange80').min === '60000' && tp.$('#tpPayRange80').max === '90000');
-  ok('V80-41 하한 잠금·월 1회 안내', /하한 60,000원/.test(tp.text('#tpSettleDetail')) && /월 1회|이번 달/.test(tp.text('#tpSettleDetail')));
-  ok('V80-42 한시 할인(3개월·정가 취소선)', !!tp.$('#tpPromoOn80') && /기간 한정/.test(tp.text('#tpSettleDetail')));
+  /* v82 · 희망 수당 슬라이더·한시 할인 → 등급 기준 수당 안내(정찰제로 바뀌었다) */
+  ok('V80-40 등급 수당 카드(일반·인증·마스터)', !!tp.$('#tpGrade82') && /등급/.test(tp.text('#tpGrade82')) && /회당 수당/.test(tp.text('#tpGrade82')));
+  ok('V80-41 정찰제 안내(등급 무관 90,000원)', /정찰제/.test(tp.text('#tpGrade82')) && /90,000원/.test(tp.text('#tpSettleDetail')) && /수수료/.test(tp.text('#tpGrade82')));
+  ok('V80-42 등급 조건 안내(인증·마스터·인센티브)', /표준 평가/.test(tp.text('#tpGrade82')) && /마스터/.test(tp.text('#tpGrade82')) && /인센티브/.test(tp.text('#tpGrade82')));
 
   /* 관리자 게이트 */
   const C = makeDom();
