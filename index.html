@@ -5593,8 +5593,8 @@ body.h81-simple #homeBody81.h81-open{display:block}
 .h81-slide-line{margin:0;font-size:var(--t-meta);font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all}
 .h81-slide-act{align-self:flex-start;margin-top:2px;padding:0;border:0;background:none;color:var(--ink-blue);font-size:var(--t-meta);font-weight:800;min-height:32px}
 .h81-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
-.h81-dot{width:7px;height:7px;padding:0;border:0;border-radius:var(--r-pill);background:var(--line-soft-2);transition:width .18s ease,background .18s ease}
-.h81-dot.is-on{width:18px;background:var(--ink-blue-3)}
+.h81-dot{flex:0 0 auto;min-height:0;width:7px;height:7px;padding:0;border:0;border-radius:var(--r-pill);background:var(--line-soft-2);transition:width .18s ease,background .18s ease}
+.h81-dot.is-on{width:18px;height:7px;background:var(--ink-blue-3)}
 .h81-more{display:block;width:100%;margin:12px 0 2px;padding:10px 0;border:0;background:none;color:var(--ink-caption);font-size:var(--t-meta);font-weight:700;text-align:center}
 @media (prefers-reduced-motion: reduce){.h81-track{scroll-behavior:auto}.h81-dot{transition:none}}
 
