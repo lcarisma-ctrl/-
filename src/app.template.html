@@ -5712,12 +5712,7 @@ html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
 .as82-summary b{color:var(--ink)}
 
 
-/* ======================================================================
-   v83 · 새 시각 언어 (애플 톤 + 토스식 명료한 행동)
-   ─ 포인트 컬러 1개(파랑) + 중립 회색 계단, 검정은 '주요 행동'에만.
-   ─ 카드 라운드·그림자·테두리 한 세트, 여백은 4/8/12/16/24 눈금.
-   ─ 기존 규칙 뒤에 덧붙여 덮어쓴다(구조·기능 계약은 그대로).
-   ====================================================================== */
+/* v83 · 새 시각 언어 — 포인트 1색 + 중립 계단, 검정은 주요 행동에만, 카드 한 세트 */
 html:not([data-theme="dark"]) body{background:var(--v83-bg)}
 .card,.h81-slide,.h82-card,.h82-tcard,.h81-q,.as81-hist,.as81-ledger,.admin-card,.settle,.rules-card{
   border-radius:var(--v83-r);border-color:transparent;
@@ -29745,6 +29740,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             return t ? { tags: TtModel.teacherAvailabilityTags(t), line: TtModel.teacherAvailabilityLine(t) } : null;
           }
         };
+      },
+      otpErrorText: function (code, stage, attemptsLeft) {
+        return suAuthErrorText({ code: code, attemptsLeft: attemptsLeft }, stage || 'verify');
       },
       bookScope: function () {
         var note = $('#bookScopeNote');

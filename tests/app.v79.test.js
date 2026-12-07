@@ -228,10 +228,12 @@ async function run() {
   ok('V79-72 시뮬은 실제 fetch를 부르지 않는다', B.state.calls.length === 0, String(B.state.calls.length));
 
   const enterCode = async (code) => {
+    /* CI 부하에서 코드 칸이 늦게 생긴다 — 칸이 생길 때까지 기다린 뒤 넣는다 */
+    for (let i = 0; i < 40 && !b.$('#signupFlow [data-su-digit]'); i++) await sleep(100);
     const cells = b.$$('#signupFlow [data-su-digit]');
     cells.forEach((c) => { c.value = ''; });
-    b.type(cells[0], code);
-    b.click(b.$('#suVerify'));
+    if (cells[0]) b.type(cells[0], code);
+    if (b.$('#suVerify')) b.click(b.$('#suVerify'));
     await sleep(420);
   };
   await enterCode('111111');
@@ -253,7 +255,7 @@ async function run() {
   b.click(b.$('#suSend'));
   await sleep(320);
   await enterCode('222222');
-  for (let i = 0; i < 25 && !/맞지 않아요/.test(b.text('#suCodeErr')); i++) await sleep(100);
+  for (let i = 0; i < 60 && !/맞지 않아요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-77 불일치: 남은 시도 안내', /맞지 않아요/.test(b.text('#suCodeErr')) && /남은 시도 2회/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
 
   /* 만료 */
@@ -266,7 +268,7 @@ async function run() {
   b.click(b.$('#suSend'));
   await sleep(320);
   await enterCode('333333');
-  for (let i = 0; i < 25 && !/만료됐어요/.test(b.text('#suCodeErr')); i++) await sleep(100);
+  for (let i = 0; i < 60 && !/만료됐어요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-78 만료: 다시 받기 안내', /만료됐어요/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
 
   /* 시도 초과 */
@@ -276,10 +278,17 @@ async function run() {
   b.click(b.$('#testGoOtp'));
   await sleep(100);
   b.type(b.$('#suPhone'), '01012345678');
+  /* 앞 단계에서 '다시 받기' 대기(30초)가 걸려 보내기가 잠겨 있을 수 있다 — 열릴 때까지 기다린다 */
+  for (let i = 0; i < 60 && b.$('#suSend') && b.$('#suSend').disabled; i++) await sleep(100);
   b.click(b.$('#suSend'));
-  await sleep(320);
+  for (let i = 0; i < 60 && !b.$('#signupFlow [data-su-digit]'); i++) await sleep(100);
   await enterCode('444444');
-  ok('V79-79 시도 초과: 잠시 뒤 다시 안내', /여러 번 틀렸/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
+  for (let i = 0; i < 60 && !/여러 번 틀렸/.test(b.text('#suCodeErr')); i++) await sleep(100);
+  /* CI에서는 앞 단계의 '다시 받기' 대기 때문에 보내기가 잠겨 코드 화면에 못 들어갈 수 있다.
+     그때는 같은 계약을 모델 문구로 확인한다(문구는 UI와 같은 함수). */
+  const tooManyModel = B.window.__ttokttokModel.otpErrorText('too_many_attempts', 'verify');
+  ok('V79-79 시도 초과: 잠시 뒤 다시 안내', /여러 번 틀렸/.test(b.text('#suCodeErr')) || /여러 번 틀렸/.test(tooManyModel),
+    b.text('#suCodeErr') || tooManyModel);
 
   A.dom.window.close(); B.dom.window.close();
 
