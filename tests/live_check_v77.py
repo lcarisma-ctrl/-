@@ -65,7 +65,7 @@ def main():
         page.wait_for_function("window.__ttokttokBooted === true", timeout=30000)
         page.wait_for_timeout(300)
         meta = page.eval_on_selector("meta[name=app-version]", "el => el.content")
-        ok("app-version v77", meta == "v77", meta)
+        ok("app-version v77 이상", meta in ("v77", "v78"), meta)
         page.eval_on_selector('[data-login="customer"]', "el => el.click()")
         page.wait_for_timeout(1800)
         page.eval_on_selector('.tabbtn[data-tab="booking"]', "el => el.click()")

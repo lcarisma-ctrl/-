@@ -1,0 +1,4 @@
+
+app.v77.test.js — 48 passed, 1 failed
+FAILURES:
+ - E3 1024px 이상 1단계는 시·도/시·군·구 두 열

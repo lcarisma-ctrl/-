@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 전국 검증 재활 쌤이 집으로</title>
-<meta name="app-version" content="v77">
+<meta name="app-version" content="v78">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5325,15 +5325,37 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   #passList .pass{margin-bottom:0;height:100%}
 }
 
-/* 42-3. 1024px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만
-         높이 875px이었다(1280 화면 폭에서 선택 칸 두 개가 760px씩). 짝지을 칸만 나란히. */
-@media(min-width:1024px){
-  #wstep-1 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}
+/* 42-3. 768px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만
+         높이 875px이었다(1280 화면 폭에서 선택 칸 두 개가 760px씩). 짝지을 칸만 나란히.
+         v78: 1024부터이던 것을 768까지 넓혔다(768은 칸 폭 331px — 선택 칸이 서기에 충분). */
+@media(min-width:768px){
+  #wstep-1 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
   #wstep-1 .form > #f-bookAddress,
   #wstep-1 .form > #f-bookSyms,
   #wstep-1 .form > .field.mb-0,
   #wstep-1 .form > #bookScopeNote{grid-column:1/-1}
 }
+
+/* ─────────────────────────────────────────────────────────────────────
+   43. v78 · 768 1단계 두 열 간격 · 회차권 5장의 마지막 홀수 · 2단계 비수도권 안내
+   43-1. 768~1023px은 칸 폭이 331px이라 열 사이를 조금 좁힌다(1024부터는 v77의 18px).
+         칸 안 라벨·선택 상자는 그대로 — 폭만 넓어져 스크롤이 줄어든다. */
+@media(min-width:1024px){
+  #wstep-1 .form{column-gap:18px}
+}
+
+/* 43-2. 회차권 5장(첫 방문 평가권 + 1·4·8·12회권)이 2+2+1로 남아 마지막 한 장만
+         반쪽을 차고 옆이 비었다. 홀수일 때는 맨 위 '첫 1:1 방문 평가권'을 전폭 배너로
+         올리고 4장을 2×2로 채운다 — 무료 평가는 어차피 맨 위 대표 안내라
+         넓게 두는 편이 자연스럽고, 결제 회차권 카드 폭은 그대로다.
+         (상품 수·가격·순서는 그대로 — 배치만 바꾼다.) */
+@media(min-width:768px){
+  #passList > .pass:first-child:nth-last-child(odd){grid-column:1/-1}
+}
+
+/* 43-3. 2단계 비수도권 안내 — 예약을 막지 않고 걸릴 수 있는 시간만 미리 알린다.
+         날짜·시간 카드 위에 두어 고르기 전에 읽히고, 버튼 없이 한 줄로 끝난다. */
+#book2Scope{margin:0 0 12px}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5900,6 +5922,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="wstep" id="wstep-2">
           <p class="wstep-title">언제 갈까요?</p>
           <p class="wstep-sub">1회 60분 · 예약 후 채팅으로 조정 가능</p>
+          <!-- v78 · 비수도권에서 2단계로 넘어오면 "매칭에 시간이 더 걸릴 수 있어요"를 미리 알린다.
+               막지는 않는다 — 날짜·시간을 그대로 고르고 다음으로 넘어간다. -->
+          <div class="scope-note" id="book2Scope" role="status" aria-live="polite" hidden>
+            <p class="scope-note-t"><b id="book2ScopeTitle">수도권 우선 오픈 중이에요</b><span id="book2ScopeDesc"></span></p>
+          </div>
           <p class="wstep-sub fw-600" id="slotHint" style="margin:-6px 0 9px;color:var(--ink-3)"></p>
           <div class="card" style="padding:14px">
             <div class="dates" id="bookDates" role="tablist" aria-label="방문 날짜"></div>
@@ -9069,7 +9096,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        초기 오픈은 수도권(서울·경기·인천)부터 채우고 전국으로 넓힌다(2026-12-06 19:16 확정).
        전국 검색·프로필 구조는 그대로 두고, '먼저 열린 지역'을 정렬·안내·태그로만 표현한다.
        (결제·매칭·단가는 건드리지 않는다 — 오픈 범위는 화면 안내의 기준일 뿐이다.) */
-    var SERVICE_SCOPE_VERSION = 'v77';
+    var SERVICE_SCOPE_VERSION = 'v78';
     var OPEN_PROVINCES = ['서울', '경기', '인천'];
     var SCOPE_HUB_LABEL = '수도권';
     function isOpenProvince(province) {
@@ -9091,6 +9118,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         label: open ? SCOPE_HUB_LABEL + ' 오픈' : '오픈 준비 중',
         shortLabel: open ? '오픈 중' : '준비 중',
         note: open ? '' : (p || '이 지역') + josaTopic(p) + ' 아직 오픈 준비 중이에요. 지금은 서울·경기·인천에서 방문할 수 있어요.'
+      };
+    }
+    /* v78 · 예약 2단계(선생님·일정 선택)의 비수도권 안내 문구.
+       수도권이면 null(상자를 숨긴다). 예약을 막지 않는다 — 걸릴 수 있는 시간만 미리 말한다. */
+    function step2ScopeNotice(province, district, supply) {
+      var sc = serviceScopeOf(province);
+      if (!sc.province || sc.open) return null;
+      var where = sc.province + (district ? ' ' + String(district).trim() : '');
+      var n = typeof supply === 'number' ? supply : null;
+      return {
+        province: sc.province, district: String(district || '').trim(), supply: n,
+        title: '지금은 수도권 우선 오픈 중이에요',
+        desc: where + josaTopic(where) + ' 선생님 매칭에 시간이 더 걸릴 수 있어요. '
+          + (n === 0 ? '아직 이 지역 선생님을 모으고 있어서 일정은 상담 후 확정될 수 있어요. ' : '')
+          + '예약은 그대로 진행할 수 있어요.'
       };
     }
     /* 수도권을 앞으로 — 나머지의 상대 순서는 그대로 둔다(화면마다 같은 규칙). */
@@ -13659,6 +13701,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       isOpenProvince: isOpenProvince,
       josaTopic: josaTopic,
       serviceScopeOf: serviceScopeOf,
+      step2ScopeNotice: step2ScopeNotice,
       sortProvincesByScope: sortProvincesByScope,
       teacherAvailabilityTags: teacherAvailabilityTags,
       teacherAvailabilityLine: teacherAvailabilityLine,
@@ -17212,6 +17255,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } catch (e) {}
     }
   }
+  /* v78 · 2단계(선생님·일정 선택) — 비수도권을 고른 채 넘어왔을 때만 한 줄 안내.
+     예약을 막지 않는다(필수 항목을 채우면 그대로 다음으로). 수도권은 상자 자체를 숨긴다. */
+  function syncStep2Scope() {
+    var note = $('#book2Scope');
+    if (!note) return;
+    var supply = null;
+    try { supply = teachersInProvince(bk.province).length; } catch (e) { supply = null; }
+    var info = TtModel.step2ScopeNotice(bk.province, bk.district, supply);
+    if (!info) { note.hidden = true; return; }
+    var title = $('#book2ScopeTitle'), desc = $('#book2ScopeDesc');
+    if (title) title.textContent = info.title;
+    if (desc) desc.textContent = info.desc;
+    note.hidden = false;
+  }
   bookProvince.addEventListener('change', function () {
     bk.province = bookProvince.value;
     bk.district = '';
@@ -17219,11 +17276,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     fillDistrictSelect(bookDistrict, bk.province, '시·도를 먼저 선택');
     syncProvinceChips();
     syncBookScope(true);
+    syncStep2Scope();
   });
   bookDistrict.addEventListener('change', function () {
     bk.district = bookDistrict.value;
     if (bk.district) clearFieldError('f-bookDistrict');
     syncBookScope(true);
+    syncStep2Scope();
   });
   (function () {
     var btn = $('#bookScopeNotify');
@@ -17552,7 +17611,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { bookAnnounceStep(n, cur); } catch (e) {}
     if (n === 3) { renderPasses(); renderCouponChips(); }
     if (n === 4) { renderSummary(); try { renderConsentCard(); } catch (e) {} }
-    if (n === 2) { renderDates(); renderSlots(); }
+    if (n === 2) { renderDates(); renderSlots(); syncStep2Scope(); }
     updateTotal();
     var prog = $('#bookingProgress');
     if (prog) prog.style.width = Math.round((n / 4) * 100) + '%';
@@ -28079,6 +28138,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           button: btn ? btn.textContent : '',
           disabled: !!(btn && btn.disabled),
           notified: regionNotices().slice()
+        };
+      },
+      /* v78 · 2단계 안내 문구 모델(계산만) */
+      step2ScopeNotice: function (province, district, supply) {
+        return TtModel.step2ScopeNotice(province, district, supply);
+      },
+      /* v78 · 2단계 비수도권 안내 상자의 현재 상태 */
+      step2Scope: function () {
+        var note = $('#book2Scope');
+        var title = $('#book2ScopeTitle');
+        var desc = $('#book2ScopeDesc');
+        return {
+          step: bk.step, province: bk.province, district: bk.district,
+          note: !!(note && !note.hidden),
+          title: title ? title.textContent : '',
+          desc: desc ? desc.textContent : ''
         };
       },
       reservations: function () { return account.bookings || []; },

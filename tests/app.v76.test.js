@@ -91,15 +91,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v77',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v77">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 365,632자 이하(v76이 @media 안쪽 5,873자 정리 → v77이 다시 8,417자 정리)', STYLE.length <= 365632, STYLE.length);
+  ok('B1 CSS 366,500자 이하(v77까지 365,085 → v78이 768 두 열·회차권 마감·2단계 상자로 +866)', STYLE.length <= 366500, STYLE.length);
   ok('B2 예산 여유 26,000자 이상', 392000 - STYLE.length >= 26000, 392000 - STYLE.length);
-  ok('B3 @media 블록 수(103 → 101, v77 2개 추가·빈 1개 삭제 → 102)', (STYLE.match(/@media/g) || []).length === 102,
+  ok('B3 @media 블록 수(103 → 101, v77 2개 추가·빈 1개 삭제 → 102, v78 2개 추가 → 104)', (STYLE.match(/@media/g) || []).length === 104,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',

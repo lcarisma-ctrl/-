@@ -70,15 +70,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v77',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v77">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
 
   /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
-  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v77', SC && SC.version);
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v78', SC && SC.version);
   ok('B2 오픈 시·도 = 서울·경기·인천', !!SC && SC.openProvinces.join(',') === '서울,경기,인천', SC && SC.openProvinces);
   const seoul = SC && SC.of('서울');
   const busan = SC && SC.of('부산');
@@ -177,7 +177,7 @@ async function run() {
   ok('E1 768px 이상 회차권 목록은 두 열', /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF),
     CSSF.slice(CSSF.indexOf('#passList{display:grid'), CSSF.indexOf('#passList{display:grid') + 120));
   ok('E2 두 열 카드는 줄 높이를 맞춘다', /#passList\.pass\{margin-bottom:0;height:100%\}/.test(CSSF));
-  ok('E3 1024px 이상 1단계는 시·도/시·군·구 두 열', /@media\(min-width:1024px\)\{#wstep-1\.form\{display:grid;grid-template-columns:1fr1fr;column-gap:18px;align-items:start\}/.test(CSSF));
+  ok('E3 1단계는 시·도/시·군·구 두 열(v78에서 768까지 확대 — 간격 14px)', /@media\(min-width:768px\)\{#wstep-1\.form\{display:grid;grid-template-columns:1fr1fr;column-gap:14px;align-items:start\}/.test(CSSF));
   ok('E4 주소·증상·담당 선생님·알림 상자는 전폭', /#wstep-1\.form>#f-bookAddress,#wstep-1\.form>#f-bookSyms,#wstep-1\.form>\.field\.mb-0,#wstep-1\.form>#bookScopeNote\{grid-column:1\/-1\}/.test(CSSF));
   ok('E5 수도권 안내·알림 상자 클래스', /\.scope-lead\{/.test(CSSF) && /\.scope-note\{display:flex/.test(CSSF) && /\.scope-note\.btn\{flex:00auto;width:auto/.test(CSSF));
   ok('E6 지역 태그 줄은 클래스(굵기·여백 인라인 0)', /\.sheet-tagrow\{flex-wrap:wrap;margin-bottom:6px\}/.test(CSSF));
