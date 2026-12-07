@@ -32164,8 +32164,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
 
     /* ----- 평가 기록 시트 ----- */
+    var histPatient = '';
     function openHistory(name) {
-      renderHistory(name);
+      histPatient = name || currentPatient();
+      renderHistory(histPatient);
       openSheetEl('#assessHistorySheet');
       try { window.__ttokttokAssess81history = { patient: DEMO_PATIENT, count: records().length }; } catch (e) {}
     }
@@ -32466,7 +32468,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return openPrintDoc(html, '#appRoot', 'as81-printing');
     }
     function printAssessment() {
-      var name = currentPatient();
+      var name = histPatient || currentPatient();
       var list = records().filter(function (r) { return samePatient(r.patient, name); }).slice().reverse();
       var rows = ITEMS.map(function (it) {
         return '<tr><td>' + esc(it.label) + '</td>' + list.map(function (r) { return '<td class="r">' + Number(r.scores[it.key]) + '</td>'; }).join('') + '</tr>';
