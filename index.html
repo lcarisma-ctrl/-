@@ -259,7 +259,7 @@
   --v83-hair-2:rgba(15,17,21,.10);
   --v83-scrim:rgba(15,17,21,.62);
   --v83-cta-bg:#0F1115; --v83-cta-ink:#FFFFFF; --v83-bar:#FBFBFC;
-  --v83-on-ink:#FFFFFF; --v83-on-ink-2:#C9CED6; --v83-veil-ink:rgba(255,255,255,.14);
+  --v83-on-ink:#FFFFFF; --v83-on-ink-2:#C9CED6; --v83-veil-ink:rgba(255,255,255,.14); --v83-ink-surface:#0F1115;
   --v83-cta-shadow:0 14px 28px -18px rgba(15,17,21,.55);
   --v83-bar-shadow:0 18px 40px -26px rgba(15,17,21,.45),0 2px 8px rgba(15,17,21,.06);
   --v83-r:24px;
@@ -283,7 +283,7 @@
   --v83-hair:rgba(255,255,255,.10); --v83-hair-2:rgba(255,255,255,.16); --v83-scrim:rgba(0,0,0,.66);
   --v83-shadow:0 1px 2px rgba(0,0,0,.5),0 14px 32px -22px rgba(0,0,0,.75);
   --v83-cta-bg:#F5F6F8; --v83-cta-ink:#0F1115; --v83-bar:#15161A;
-  --v83-on-ink:#FFFFFF; --v83-on-ink-2:#C9CED6; --v83-veil-ink:rgba(255,255,255,.14);
+  --v83-on-ink:#FFFFFF; --v83-on-ink-2:#C9CED6; --v83-veil-ink:rgba(255,255,255,.14); --v83-ink-surface:#0F1115;
   --v83-cta-shadow:0 14px 28px -18px rgba(0,0,0,.8);
   --v83-bar-shadow:0 18px 40px -26px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.4);
   --v83-r:24px;  color-scheme:dark;
@@ -5636,7 +5636,7 @@ html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
 .h82-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:108px;padding:16px;border:1px solid var(--line-card);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card);text-align:left;color:var(--ink)}
 .h82-card b{font-size:var(--t-body);font-weight:800;letter-spacing:-.02em;line-height:1.3}
 /* v83 · 두 갈래 중 '맞춤 추천'은 검정 면으로 — 다온의 '스마트 제안' 자리처럼 시선을 잡는다 */
-.h82-card.is-primary{background:var(--v83-cta-bg);border-color:transparent;box-shadow:var(--v83-shadow)}
+.h82-card.is-primary{background:var(--v83-ink-surface);border-color:transparent;box-shadow:var(--v83-shadow)}
 .h82-card.is-primary b{color:var(--v83-on-ink)}
 .h82-card.is-primary .h82-line{color:var(--v83-on-ink-2)}
 .h82-card.is-primary .h82-ico{background:var(--v83-veil-ink);color:var(--v83-on-ink)}
@@ -5734,7 +5734,7 @@ html:not([data-theme="dark"]) body{background:var(--v83-bg)}
   border:1px solid var(--v83-hair);border-radius:26px!important;background:var(--v83-bar);
   box-shadow:var(--v83-bar-shadow);
   padding:6px 8px 4px!important}
-nav.tabbar .tabbtn.is-active{background:var(--v83-cta-bg)!important;border-radius:14px!important}
+nav.tabbar .tabbtn.is-active{background:var(--v83-ink-surface)!important;border-radius:14px!important}
 nav.tabbar .tabbtn.is-active,nav.tabbar .tabbtn.is-active .tab-ico{color:var(--v83-on-ink)!important}
 nav.tabbar .tabbtn.is-active .tab-ico{background:transparent!important}
 nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
