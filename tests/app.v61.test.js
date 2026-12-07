@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-/* 똑똑쌤 v61 — 휴대폰 문자 인증(Supabase Auth + 솔라피 훅) 로그인 · 원테이크 가입 3단계
+/* 똑똑쌤 v61 — 휴대폰 문자 인증 로그인 · 원테이크 가입 3단계
  *
+ *  v79: 인증 서버를 국내 OTP 서버(/api/otp/send · /api/otp/verify)로 바꿨다.
  *  이 파일은 네트워크를 실제로 부르지 않는다. window.fetch 를 가짜로 바꿔
- *  GoTrue(/auth/v1/otp · /verify · /token)와 PostgREST(/rest/v1/users · /consent_records)
- *  응답을 흉내 내고, 앱이 '무엇을 보내고 무엇을 저장하는지'를 고정한다.
- *  실제 문자 발송·세션은 tests/live_check_v61.py(라이브)와 최종 보고에서 확인한다.
+ *  OTP 서버 응답을 흉내 내고, 앱이 '무엇을 보내고 무엇을 저장하는지'를 고정한다.
+ *  사용자·동의 기록은 이제 localStorage 에만 남기므로 그 값을 직접 검사한다.
+ *  실제 문자 발송은 하지 않는다(대표 번호 시험 발송은 사람이 한 번만 했다).
  */
 const fs = require('fs');
 const path = require('path');
@@ -19,12 +20,8 @@ function ok(name, cond, detail) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* ── 가짜 Supabase ───────────────────────────────────────────── */
+/* ── 가짜 OTP 서버 ───────────────────────────────────────────── */
 const UID = '11111111-2222-3333-4444-555555555555';
-function fakeJwt(sub) {
-  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  return b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub, role: 'authenticated', exp: 2000000000 }) + '.sig';
-}
 function makeFetch(state) {
   return function (url, opts) {
     const u = String(url);
@@ -36,35 +33,18 @@ function makeFetch(state) {
       status,
       text: () => Promise.resolve(obj === undefined ? '' : JSON.stringify(obj))
     });
-    if (/\/auth\/v1\/otp$/.test(u)) {
-      if (state.otpShouldFail) return reply(500, { code: 500, error_code: 'unexpected_failure', msg: 'Unexpected status code returned from hook: 502' });
-      return reply(200, {});
+    if (/\/api\/otp\/send$/.test(u)) {
+      if (state.otpShouldFail) return reply(500, { ok: false, error: 'send_failed' });
+      state.sentPhone = body && body.phone;
+      return reply(200, { ok: true, expires_in: 180, resend_in: 60 });
     }
-    if (/\/auth\/v1\/verify$/.test(u)) {
-      if (state.verifyShouldFail) return reply(403, { code: 403, error_code: 'otp_expired', msg: 'Token has expired or is invalid' });
-      state.verifiedPhone = body.phone;
-      state.verifiedToken = body.token;
-      return reply(200, {
-        access_token: fakeJwt(UID),
-        refresh_token: 'rt_' + UID,
-        token_type: 'bearer',
-        expires_in: 3600,
-        user: { id: UID, phone: body.phone }
-      });
+    if (/\/api\/otp\/verify$/.test(u)) {
+      if (state.verifyShouldFail) return reply(400, { ok: false, error: 'code_mismatch', attempts_left: 2 });
+      state.verifiedPhone = body && body.phone;
+      state.verifiedCode = body && body.code;
+      return reply(200, { ok: true, verified: true, token: 'otp_test_token_79', expires_in: 1800 });
     }
-    if (/\/auth\/v1\/token\?grant_type=refresh_token/.test(u)) {
-      return reply(200, { access_token: fakeJwt(UID), refresh_token: 'rt2_' + UID, expires_in: 3600, user: { id: UID } });
-    }
-    if (/\/auth\/v1\/logout/.test(u)) return reply(204, undefined);
-    if (/\/rest\/v1\/users/.test(u)) {
-      if (method === 'POST') { state.userInsert = body; return reply(201, [Object.assign({}, body)]); }
-      return reply(200, state.existingUser ? [{ id: 'usr_existing', name: '김순자', role: 'customer', phone: '010-1234-5678' }] : []);
-    }
-    if (/\/rest\/v1\/consent_records/.test(u)) {
-      state.consentInsert = body;
-      return reply(201, null);
-    }
-    if (/\/rest\/v1\/regions/.test(u)) return reply(200, []);
+    /* v79 — 사용자·동의 기록은 서버로 나가지 않는다. 나가면 테스트가 실패한다. */
     return reply(404, { message: 'not mocked: ' + u });
   };
 }
@@ -83,6 +63,12 @@ function makeDom(seed, opts) {
     pretendToBeVisual: true,
     beforeParse(window) {
       window.fetch = makeFetch(state);
+      /* v79 · 기존 회원은 서버가 아니라 이 기기의 사용자 기록에 있다. */
+      if (o.existingUser) {
+        window.localStorage.setItem('ttokttok_local_users_v1', JSON.stringify([
+          { id: 'usr_existing', auth_uid: 'usr_otp_existing', name: '김순자', role: 'customer', phone: '010-1234-5678' }
+        ]));
+      }
       window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
       if (seed) Object.keys(seed).forEach((k) => window.localStorage.setItem(k, seed[k]));
     }
@@ -101,10 +87,11 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v61', /<meta name="app-version" content="v78">/.test(HTML));
+  ok('V61-01 meta v79', /<meta name="app-version" content="v79">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
-  ok('V61-04 공개 설정은 똑똑쌤 프로젝트뿐', /yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
+  /* v79 — 죽은 Supabase 주소를 더 이상 부르지 않고, 국내 OTP 서버만 본다. */
+  ok('V61-04 인증 서버는 국내 OTP 서버', /https:\/\/49-247-132-133\.sslip\.io/.test(HTML) && !/yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
   /* v68 — 첫 화면 버튼은 '예약하기'가 아니라 '시작하기' 하나다(토스식 첫 화면). */
   ok('V61-05 첫 화면 주 버튼은 시작하기', /id="gateCta"[^>]*>시작하기</.test(HTML));
   ok('V61-06 첫 화면 보조 버튼·선생님 링크 분리', /id="gateCall"/.test(HTML) && /id="gateTeacherLink"/.test(HTML));
@@ -137,15 +124,15 @@ async function run() {
   a.click(a.$('#suSend'));
   await sleep(30);
   ok('V61-20 짧은 번호는 보내지 않고 오류', a.$('#suPhoneErr').textContent.length > 0 &&
-    a.$('#suPhone').getAttribute('aria-invalid') === 'true' && A.state.calls.filter((c) => /\/auth\/v1\/otp/.test(c.url)).length === 0);
+    a.$('#suPhone').getAttribute('aria-invalid') === 'true' && A.state.calls.filter((c) => /\/api\/otp\/send/.test(c.url)).length === 0);
   ok('V61-21 오류 문구는 사람 말', /010-1234-5678|확인/.test(a.$('#suPhoneErr').textContent));
 
   a.type(a.$('#suPhone'), '01092188577');
   a.click(a.$('#suSend'));
   await sleep(60);
-  const otpCall = A.state.calls.filter((c) => /\/auth\/v1\/otp$/.test(c.url))[0];
-  ok('V61-22 발송 요청은 E.164 번호로', !!otpCall && otpCall.body.phone === '+821092188577' && otpCall.body.create_user === true);
-  ok('V61-23 apikey 헤더는 publishable 키', !!otpCall && /^sb_publishable_/.test(otpCall.headers.apikey));
+  const otpCall = A.state.calls.filter((c) => /\/api\/otp\/send$/.test(c.url))[0];
+  ok('V61-22 발송 요청은 국내 형식 번호 하나만', !!otpCall && otpCall.body.phone === '01092188577' && Object.keys(otpCall.body).join(',') === 'phone');
+  ok('V61-23 인증 헤더·발신번호를 클라이언트가 보내지 않는다', !!otpCall && !otpCall.headers.apikey && !otpCall.headers.Authorization);
   ok('V61-24 2단계로 이동·안내 문구', a.$('#signupFlow [data-su-step="2"]').hidden === false &&
     /8577/.test(a.text('#suCodeLead')));
   ok('V61-25 60초 재발송 잠금·남은 시간 표시', a.$('#suResend').disabled === true && /초|남은 시간/.test(a.text('#suTimer')));
@@ -167,11 +154,11 @@ async function run() {
   ok('V61-30 자동 채움은 6칸에 나눠진다', boxes.map((b) => b.value).join('') === '987654');
   a.click(a.$('#suVerify'));
   await sleep(80);
-  const ver = A.state.calls.filter((c) => /\/auth\/v1\/verify$/.test(c.url))[0];
-  ok('V61-31 인증 요청(sms·번호·6자리)', !!ver && ver.body.type === 'sms' && ver.body.phone === '+821092188577' && ver.body.token === '987654');
+  const ver = A.state.calls.filter((c) => /\/api\/otp\/verify$/.test(c.url))[0];
+  ok('V61-31 인증 요청(번호·6자리)', !!ver && ver.body.phone === '01092188577' && ver.body.code === '987654');
   ok('V61-32 처음이면 3단계(이름+동의)로', a.$('#signupFlow [data-su-step="3"]').hidden === false);
-  ok('V61-33 세션을 이 기기에 저장', !!A.window.localStorage.getItem('ttokttok_auth_session_v1') &&
-    /access_token/.test(A.window.localStorage.getItem('ttokttok_auth_session_v1')));
+  ok('V61-33 인증 토큰을 이 기기에 저장', !!A.window.localStorage.getItem('ttokttok_auth_session_v1') &&
+    /otp_test_token_79/.test(A.window.localStorage.getItem('ttokttok_auth_session_v1')));
 
   /* ── 5) 3단계: 이름 + 전체 동의 ───────────────────────────── */
   ok('V61-40 동의 전문은 접힌 채로 시작', a.$('#suConsentBody').hidden === true &&
@@ -188,11 +175,11 @@ async function run() {
   a.type(a.$('#suName'), '김순자');
   a.click(a.$('#suStart'));
   await sleep(120);
-  const ins = A.state.userInsert || {};
-  ok('V61-45 users 행은 본인 auth_uid·보호자 역할', ins.auth_uid === UID && ins.role === 'customer' && ins.name === '김순자');
+  const ins = (JSON.parse(A.window.localStorage.getItem('ttokttok_local_users_v1') || '[]')[0]) || {};
+  ok('V61-45 사용자 행은 본인 auth_uid·보호자 역할', /^usr_otp_/.test(String(ins.auth_uid || '')) && ins.role === 'customer' && ins.name === '김순자');
   ok('V61-46 가입 완료 시각·약관 동의 시각을 남긴다', !!ins.signup_completed_at && !!ins.terms_agreed_at && !!ins.privacy_agreed_at);
   ok('V61-47 광고 미동의는 false·시각 없음', ins.marketing_agreed === false && (ins.marketing_agreed_at === null || ins.marketing_agreed_at === undefined));
-  const cons = A.state.consentInsert || [];
+  const cons = (JSON.parse(A.window.localStorage.getItem('ttokttok_local_consents_v1') || '[]')) || [];
   ok('V61-48 동의 기록은 필수 2행', Array.isArray(cons) && cons.length === 2, JSON.stringify(cons && cons.length));
   ok('V61-49 필수 문서 코드·버전·방식', Array.isArray(cons) &&
     cons.map((c) => c.doc_code).sort().join(',') === 'privacy-collect,terms-guardian' &&
@@ -206,7 +193,7 @@ async function run() {
     return sg.role === 'customer' && String(sg.phone).replace(/[^0-9]/g, '') === '01092188577';
   })());
 
-  /* ── 6) 새로고침·재방문 로그인 유지 ──────────────────────── */
+  /* ── 6) 새로고침·재방문 로그인 유지 (v79: 이 기기 신뢰 30일) ───── */
   const saved = A.window.localStorage.getItem('ttokttok_auth_session_v1');
   const sgSaved = A.window.localStorage.getItem('ttokttok_signup_v1');
   let B = makeDom({ ttokttok_auth_session_v1: saved, ttokttok_signup_v1: sgSaved });
@@ -216,17 +203,17 @@ async function run() {
   ok('V61-60 새로고침해도 게이트를 건너뛴다', !b.$('#entryGate').classList.contains('is-open') && b.$('#screen-home').classList.contains('is-active'));
   ok('V61-61 복원 훅에 uid·번호', !!B.window.__ttokttokAuth61 && B.window.__ttokttokAuth61.restored === true &&
     String(B.window.__ttokttokAuth61.phone).indexOf('9218') !== -1);
-  ok('V61-62 만료 안 된 세션은 갱신 호출 없음', B.state.calls.filter((c) => /grant_type=refresh_token/.test(c.url)).length === 0);
+  ok('V61-62 재방문에 서버를 부르지 않는다', B.state.calls.length === 0);
 
-  /* 만료된 세션은 조용히 갱신한다 */
+  /* 신뢰 기간(30일)이 지난 세션은 다시 로그인받는다 */
   const expired = JSON.parse(saved);
-  expired.expires_at = Math.floor(Date.now() / 1000) - 10;
+  expired.trust_until = Math.floor(Date.now() / 1000) - 10;
   let C = makeDom({ ttokttok_auth_session_v1: JSON.stringify(expired), ttokttok_signup_v1: sgSaved });
   await boot(C.window);
-  await sleep(120);
+  await sleep(80);
   const c = helpers(C.window, C.doc);
-  ok('V61-63 만료 세션은 refresh_token으로 갱신', C.state.calls.filter((x) => /grant_type=refresh_token/.test(x.url)).length === 1);
-  ok('V61-64 갱신 뒤에도 로그인 유지', !c.$('#entryGate').classList.contains('is-open') && !!C.window.__ttokttokAuth61);
+  ok('V61-63 기기 신뢰가 끝나면 다시 로그인', c.$('#entryGate').classList.contains('is-open'));
+  ok('V61-64 만료 세션은 지운다', !C.window.localStorage.getItem('ttokttok_auth_session_v1'));
 
   /* 세션 없이 재방문하면 게이트가 다시 뜬다 */
   let D = makeDom({ ttokttok_signup_v1: sgSaved });
@@ -249,7 +236,8 @@ async function run() {
   await sleep(100);
   ok('V61-70 기존 회원은 3단계를 건너뛴다', !e.$('#gateSheet').classList.contains('is-open') &&
     E.window.__ttokttokRole.role === 'customer');
-  ok('V61-71 기존 회원은 users를 다시 만들지 않는다', E.state.calls.filter((x) => /rest\/v1\/users/.test(x.url) && x.method === 'POST').length === 0);
+  ok('V61-71 기존 회원은 사용자 행을 다시 만들지 않는다',
+    (JSON.parse(E.window.localStorage.getItem('ttokttok_local_users_v1') || '[]') || []).length === 1);
 
   /* ── 8) 실패 안내 ─────────────────────────────────────────── */
   let F = makeDom({}, { otpShouldFail: true });
@@ -284,7 +272,7 @@ async function run() {
   h.click(h.$('#gateCta'));
   await sleep(60);
   ok('V61-90 ?auth=demo 는 기존 역할 카드 경로', h.$('#gateRoles').hidden === false && h.$('#signupFlow').hidden === true);
-  ok('V61-91 시연 모드에서는 fetch 를 부르지 않는다', H.state.calls.filter((x) => /auth\/v1/.test(x.url)).length === 0);
+  ok('V61-91 시연 모드에서는 서버를 부르지 않는다', H.state.calls.length === 0);
 
   /* ── 10) 접근성·크기 ─────────────────────────────────────── */
   const css = (HTML.match(/<style>[\s\S]*?<\/style>/g) || []).join('');

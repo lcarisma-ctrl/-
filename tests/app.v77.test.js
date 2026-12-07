@@ -70,15 +70,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
 
   /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
-  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v78', SC && SC.version);
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v79', SC && SC.version);
   ok('B2 오픈 시·도 = 서울·경기·인천', !!SC && SC.openProvinces.join(',') === '서울,경기,인천', SC && SC.openProvinces);
   const seoul = SC && SC.of('서울');
   const busan = SC && SC.of('부산');

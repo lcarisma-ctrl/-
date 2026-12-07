@@ -18,18 +18,14 @@ small = base64.b64encode((ROOT / "assets" / "logo-180.png").read_bytes()).decode
 out = tpl.replace("__LOGODATA_SMALL__", "data:image/png;base64," + small)
 out = out.replace("__LOGODATA__", "data:image/png;base64," + logo)
 
-cfg_path = ROOT / "supabase.config.json"
-if cfg_path.exists():
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    url = str(cfg.get("url") or "").strip()
-    key = str(cfg.get("publishable_key") or "").strip()
-    if url.startswith("https://") and key.startswith("sb_"):
-        out = out.replace("__SUPABASE_URL__", url).replace("__SUPABASE_KEY__", key)
-        print("supabase auth config: injected", url)
-    else:
-        print("supabase auth config: placeholders left (authMode falls back to demo)")
+# v79: 문자 인증을 국내 OTP 서버(https://49-247-132-133.sslip.io)로 옮기면서
+#      브라우저에 넣던 Supabase URL·publishable 키를 앱에서 더 이상 쓰지 않는다.
+#      (그 프로젝트는 내려가 DNS 응답도 없었다. 사용자·동의 기록은 이 기기에만 남긴다.)
+#      supabase.config.json 은 서버(Edge Functions) 배포 쪽 기록으로만 남겨 둔다.
+if "__SUPABASE_URL__" in out or "__SUPABASE_KEY__" in out:
+    print("supabase auth config: 템플릿에 자리표시자가 남아 있음 — 확인 필요")
 else:
-    print("supabase auth config: file missing (authMode falls back to demo)")
+    print("supabase auth config: not injected (v79 OTP server)")
 
 (ROOT / "index.html").write_text(out, encoding="utf-8")
 print("built index.html:", len(out), "chars")

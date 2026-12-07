@@ -68,9 +68,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -204,7 +204,7 @@ async function run() {
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F6 index.html 1,960KiB 이하', bytes <= 1960 * 1024, bytes);
-  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v78', SC && SC.version);
+  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v79', SC && SC.version);
 
   console.log('\napp.v78.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

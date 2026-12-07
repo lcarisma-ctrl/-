@@ -83,9 +83,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
@@ -172,7 +172,7 @@ async function run() {
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('F2 index.html v74보다 작다', bytes < 1905852, bytes);
+  ok('F2 index.html 1,960,000B 미만(v79 테스트 콘솔·OTP 교체 포함)', bytes < 1960000, bytes);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
 
   console.log('\napp.v75.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

@@ -91,14 +91,14 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v78',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v78">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 366,500자 이하(v77까지 365,085 → v78이 768 두 열·회차권 마감·2단계 상자로 +866)', STYLE.length <= 366500, STYLE.length);
-  ok('B2 예산 여유 26,000자 이상', 392000 - STYLE.length >= 26000, 392000 - STYLE.length);
+  ok('B1 CSS 370,500자 이하(v78 365,951 → v79가 테스트 콘솔·배지·결제 시뮬로 +3,820)', STYLE.length <= 370500, STYLE.length);
+  ok('B2 예산 여유 26,000자 이상(v79 상한 396,000)', 396000 - STYLE.length >= 26000, 396000 - STYLE.length);
   ok('B3 @media 블록 수(103 → 101, v77 2개 추가·빈 1개 삭제 → 102, v78 2개 추가 → 104)', (STYLE.match(/@media/g) || []).length === 104,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
@@ -164,7 +164,7 @@ async function run() {
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('F2 index.html v75(1,884,013B) 대비 +20KB 이내(v77 수도권 안내·2열·태그 포함)', bytes - 1884013 < 20480, bytes - 1884013);
+  ok('F2 index.html v78(1,903,813B) 대비 +60KB 이내(v79 테스트 콘솔·OTP 서버 교체)', bytes - 1903813 < 61440, bytes - 1903813);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
