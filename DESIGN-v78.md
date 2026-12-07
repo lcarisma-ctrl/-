@@ -80,9 +80,9 @@
 
 | 항목 | 값 |
 |---|---|
-| main | `__(커밋)__`(v78 본체) |
-| gh-pages | `__(커밋)__`(index.html 단일 파일) |
+| main | `0fc7806`(v78 본체) |
+| gh-pages | `1f2b745`(index.html 단일 파일) · Pages 빌드 `47735158673` success |
 | 라이브 | `https://lcarisma-ctrl.github.io/-/?v=78` **HTTP 200 · 1,903,813 bytes · md5 `6d479fcd1d130555d7cf8ecd96341dee`**(로컬과 일치) · `app-version v78` |
-| live_check_v78 (라이브) | **__/0** |
-| GitHub Actions QA | **`__(run)__` success** |
+| live_check_v78 (라이브) | **41 통과 / 0 실패** |
+| GitHub Actions QA | **`47735146409` success**(15m45s) — build(v78·1,903,813 bytes) · jsdom(app.test 1~4 + v32~v78 43스위트) · 대비 0건 |
 | 대표 스크린샷 | `/workspace/downloads/ttokttok-v78/` — `v78_before_book1_768_light.png` / `v78_after_book1_768_light.png`, `v78_before_book3_768_five.png` / `v78_after_book3_768_five.png`, `v78_before_book3_1280_five_1280.png` / `v78_after_book3_1280_five_1280.png`, `v78_after_book2_busan_390.png`, `v78_after_book2_busan_768.png`, `v78_after_book2_busan_320_xl.png`, `v78_after_book3_768_five_dark.png` |
