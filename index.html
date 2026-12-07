@@ -5562,6 +5562,47 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 .as81-lead{margin:0 0 4px}
 .as81-note-tight{margin:2px 0 0}
 .as81-delta{font-style:normal;font-size:var(--t-micro);font-weight:800;margin-left:4px}
+.as81-more{margin-top:8px;font-size:var(--t-micro);color:var(--ink-caption)}
+.as81-more>summary{min-height:34px;line-height:34px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.as81-more>summary::marker{color:var(--ink-caption)}
+/* ======================================================================
+   v81 · 첫 화면 다이어트 (대표 피드백 2026-12-07 21:22)
+   ─ 핵심 행동 하나(방문 재활 신청) + 가로 카드 슬라이드 3장 + 지원 링크 한 줄.
+   ─ 자세한 화면(기존 .home-body)은 '자세히 보기'로 접어 둔다. DOM은 그대로.
+   ====================================================================== */
+#homeSimple81{padding:4px 0 8px}
+body.h81-simple #homeNotice{display:none}
+body.h81-simple #homeBody81{display:none}
+body.h81-simple #homeBody81.h81-open{display:block}
+.h81-hero{padding:18px 2px 4px}
+.h81-eyebrow{margin:0 0 8px;font-size:var(--t-meta);font-weight:800;color:var(--ink-caption);letter-spacing:-.01em}
+.h81-title{margin:0;font-size:var(--fs-25);font-weight:800;line-height:1.28;letter-spacing:-.05em;color:var(--ink-title);word-break:keep-all}
+.h81-cta{width:100%;min-height:56px;margin-top:16px;font-size:var(--fs-18);font-weight:800;border-radius:16px}
+.h81-sub{margin:9px 2px 0;font-size:var(--t-meta);font-weight:600;color:var(--ink-caption);text-align:center;letter-spacing:-.01em}
+.h81-carousel{margin-top:18px}
+.h81-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}
+.h81-track::-webkit-scrollbar{display:none}
+.h81-slide{flex:0 0 100%;scroll-snap-align:center;background:var(--surface);border:1px solid var(--line-card);border-radius:22px;box-shadow:var(--sh-card);padding:16px 18px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.h81-slide-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h81-slide-label{font-size:var(--t-meta);font-weight:800;color:var(--ink-caption);letter-spacing:-.01em}
+.h81-slide-badge{font-size:var(--t-micro);font-weight:800;padding:3px 8px;border-radius:var(--r-pill);background:var(--tint-blue);color:var(--ink-blue);white-space:nowrap}
+.h81-slide-badge.is-teal{background:var(--tint-teal);color:var(--ink-teal-deep)}
+.h81-slide-badge.is-gray{background:var(--surface-3);color:var(--ink-2)}
+.h81-slide-value{font-size:var(--fs-25);font-weight:800;color:var(--ink-title);letter-spacing:-.05em;line-height:1.2;font-variant-numeric:tabular-nums;word-break:keep-all}
+.h81-slide-value small{font-size:var(--t-meta);font-weight:700;color:var(--ink-caption);margin-left:5px;letter-spacing:-.01em}
+.h81-slide-line{margin:0;font-size:var(--t-meta);font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+.h81-slide-act{align-self:flex-start;margin-top:2px;padding:0;border:0;background:none;color:var(--ink-blue);font-size:var(--t-meta);font-weight:800;min-height:32px}
+.h81-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.h81-dot{width:7px;height:7px;padding:0;border:0;border-radius:var(--r-pill);background:var(--line-soft-2);transition:width .18s ease,background .18s ease}
+.h81-dot.is-on{width:18px;background:var(--ink-blue-3)}
+.h81-more{display:block;width:100%;margin:12px 0 2px;padding:10px 0;border:0;background:none;color:var(--ink-caption);font-size:var(--t-meta);font-weight:700;text-align:center}
+@media (prefers-reduced-motion: reduce){.h81-track{scroll-behavior:auto}.h81-dot{transition:none}}
+
+.h81-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.h81-q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:86px;padding:8px 4px;border:1px solid var(--line-card);border-radius:18px;background:var(--surface);box-shadow:var(--sh-card);color:var(--ink-2);font-size:var(--t-micro);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.h81-q-ico{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--surface-2);color:var(--ink-blue-3)}
+.h81-q .ic{width:20px;height:20px}
+@media (max-width:359px){.h81-quick{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 <body>
@@ -5776,7 +5817,52 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p class="g68-fine">1차 오픈 고양·파주·서울 서북부 · 면허 검증 · 이동비 없음</p>
       </div>
 
-      <div class="home-body">
+      <!-- v81 · 첫 화면 다이어트 — 핵심 행동 하나 + 가로 카드 슬라이드 3장 + 지원 한 줄.
+           자세한 화면(.home-body)은 '자세히 보기'로 접는다(대표 피드백 2026-12-07 21:22). -->
+      <div id="homeSimple81" hidden>
+        <section class="h81-hero" aria-labelledby="h81Title">
+          <p class="h81-eyebrow">똑똑쌤 · 방문재활</p>
+          <h1 class="h81-title" id="h81Title">집에서 만나는<br>검증된 방문재활</h1>
+          <button class="btn btn-navy h81-cta" type="button" data-book="eval">방문 재활 신청</button>
+          <p class="h81-sub">첫 방문 평가 무료 · 회당 90,000원부터</p>
+        </section>
+
+        <nav class="h81-quick" aria-label="바로 가기">
+          <button class="h81-q" type="button" data-go="teachers">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+            <span>선생님 찾기</span>
+          </button>
+          <button class="h81-q" type="button" data-summary="visit">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <span>내 예약·일정</span>
+          </button>
+          <button class="h81-q" type="button" data-summary="pass">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-ticket"/></svg></span>
+            <span>보유 회차권</span>
+          </button>
+          <button class="h81-q" type="button" data-go="journal">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-clipboard"/></svg></span>
+            <span>평가지·일지</span>
+          </button>
+          <button class="h81-q" type="button" data-open-rules>
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></span>
+            <span>요금·규칙</span>
+          </button>
+          <button class="h81-q" type="button" data-partner="apply">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-stethoscope"/></svg></span>
+            <span>선생님 지원</span>
+          </button>
+        </nav>
+
+        <section class="h81-carousel" aria-label="내 요약">
+          <div class="h81-track" id="h81Track"></div>
+          <div class="h81-dots" id="h81Dots" role="tablist" aria-label="요약 카드 선택"></div>
+        </section>
+
+
+        <button class="h81-more" type="button" id="h81More">자세히 보기</button>
+      </div>
+      <div class="home-body" id="homeBody81">
         <!-- v25 · 보호자 홈 통합 요약 — v42에 네 장으로 나눴다.
              다음 방문(히어로) → 보유 회차권 → 최근 4주 → 다시 예약.
              목적: 390×844 첫 화면 안에서 '남은 회차권'까지 스크롤 없이 읽히게 한다.
@@ -6071,7 +6157,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="wstep-title">어디로 갈까요?</p>
           <p class="wstep-sub">지역과 불편한 곳만 고르세요.</p>
           <!-- v77 · 수도권(서울·경기·인천)부터 문을 열었다 — 빠른 선택은 늘 수도권이 앞이다. -->
-          <p class="fine scope-lead" id="bookScopeLead">지금은 <b>고양·파주·서울 서북부</b>부터 열었어요. 다른 지역은 오픈 준비 중이에요.</p>
+          <p class="fine scope-lead" id="bookScopeLead">지금은 <b>고양·파주·서울 서북부</b>만 오픈했어요.</p>
           <div class="chips" id="provinceQuick" role="group" aria-label="자주 찾는 시·도">
             <button class="chip" type="button" data-prov="서울">서울</button>
             <button class="chip" type="button" data-prov="경기">경기</button>
@@ -6281,7 +6367,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                  ③ 링크를 연 보호자가 결제 → 웹훅으로 paymentStatus 반영.
                  지금은 어떤 발송·결제도 하지 않는다(버튼은 잠금). -->
             <button class="btn btn-outline mt-10" type="button" id="payLinkBtn" hidden disabled aria-disabled="true">결제 링크로 보내기 <span class="fs-micro pl-note">· 준비 중</span></button>
-            <p class="pay-note">앱으로 정식 결제한 회차에만 포인트 적립·단골 할인·무료 교체가 적용돼요. 직거래는 혜택에서 제외됩니다.<br>취소·환불은 방문 24시간 전까지 무료이며, 자세한 기준은 「요금·이용 규칙」에서 확인할 수 있어요.</p>
+            <p class="pay-note">앱 결제분에만 포인트·단골·무료 교체가 적용돼요. 취소·환불은 방문 24시간 전까지 무료이며, 기준은 「요금·이용 규칙」과 서비스·환불 안내에 있어요.</p>
             <button class="btn btn-ghost prev-step" type="button" data-back="4">이전 단계로</button>
           </div>
           </div><!-- /wiz4-right -->
@@ -7934,7 +8020,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <div class="sheet-scroll">
       <p class="as81-doc-meta" id="assessKind">첫 방문 · 초기</p>
       <h2 class="sheet-title" id="assessTitle">초기 평가지</h2>
-      <p class="sheet-desc" id="assessDesc">첫 방문 평가를 1~2분에 정리해요. 체크와 슬라이드만 하면 됩니다.</p>
+      <p class="sheet-desc" id="assessDesc">체크와 슬라이드만으로 1~2분에 끝나요.</p>
       <div id="as81Form">
         <div class="field mb-0" id="f-as81Patient">
           <label for="assessPatient">방문 대상</label>
@@ -7975,8 +8061,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <label for="as81Memo">한 줄 소견 <span class="hint">선택 · 60자</span></label>
           <input class="input" id="as81Memo" type="text" maxlength="60" placeholder="예: 계단 내려올 때 무릎 흔들림 줄어듦" enterkeyhint="done">
         </div>
-        <p class="as81-sec-note" id="as81PointNote">작성 완료하면 선생님께 500P가 적립돼요. (관리자 설정값)</p>
-        <p class="as81-sec-note">* 0~10점은 이 선생님이 같은 항목으로 다시 재어 변화를 보기 위한 기록이에요. 진단·처방을 뜻하지 않습니다.</p>
+        <p class="as81-sec-note" id="as81PointNote">작성 완료하면 선생님께 500P가 적립돼요.</p>
+        <details class="as81-more"><summary>자세히</summary><p class="as81-sec-note">0~10점은 같은 항목으로 다시 재어 변화를 보기 위한 기록이에요. 진단·처방을 뜻하지 않고, 적립 포인트는 관리자 설정값을 따릅니다.</p></details>
       </div>
       <div class="rc-actions">
         <button class="btn btn-teal" type="button" id="assessSave81">저장하고 보호자에게 공유</button>
@@ -7993,13 +8079,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-as81-hist-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="assessHistoryTitle">평가 기록</h2>
-      <p class="sheet-desc">초기 평가와 추후 평가를 같은 항목으로 비교해요. 점수는 기록이며 치료 효과를 보장하지 않습니다.</p>
+      <p class="sheet-desc">초기 평가와 추후 평가를 같은 항목으로 비교해요.</p>
       <div id="as81HistoryBody"></div>
       <div class="rc-actions">
         <button class="btn btn-navy" type="button" id="as81HistPrint">인쇄 / PDF 저장</button>
         <button class="btn btn-ghost" type="button" data-as81-hist-close>닫기</button>
       </div>
-      <p class="sheet-note">보호자에게 공유되는 기록이에요. 가족 외에는 공유하지 마세요.</p>
+      <p class="sheet-note">가족에게만 공유해 주세요.</p>
     </div>
   </div>
 </div>
@@ -15785,6 +15871,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function setRole(r, tab) {
     role = ROLE_DEF[r] ? r : 'customer';
+    try { setTimeout(function () { if (window.__ttokttokHome81) window.__ttokttokHome81.render(); }, 40); } catch (homeErr) {}
     var roleSheet = $('#roleSheet');
     if (roleSheet) { roleSheet.classList.remove('is-open'); syncBodyState(); }
     ['customer', 'therapist', 'admin', 'guest'].forEach(function (k) {
@@ -18641,6 +18728,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { account.bookings[0].prefs = { liveObserve: prefObs, recordShare: prefShare }; } catch (prefErr) {}
     saveAccount();
     renderAccount();
+    try { if (window.__ttokttokHome81) window.__ttokttokHome81.render(); } catch (homeErr) {}
 
     lastBooking = {
       no: no,
@@ -32617,6 +32705,130 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return api;
   })();
 
+
+
+  /* ===================================================================
+     v81 · 첫 화면 다이어트 (대표 피드백 2026-12-07 21:22)
+     ─ 핵심 행동 하나 + 가로 카드 슬라이드 3장(다음 방문·회차권·안심) + 지원 한 줄.
+     ─ 기존 상세 화면(.home-body)은 '자세히 보기'로 접어 둔다(DOM·데이터 그대로).
+     =================================================================== */
+  var TT_HOME81 = (function () {
+    var idx = 0;
+    function statusLabel(s) {
+      var m = { confirmed: '확정', assigned: '배정 중', rescheduled: '변경', received: '접수', completed: '완료', canceled: '취소', no_show: '노쇼' };
+      return m[s] || '예정';
+    }
+    function nextVisit() {
+      var today = (function () { try { return TtModel.todayIsoKst(); } catch (e) { return ''; } })();
+      var list = ((account && account.bookings) || []).filter(function (b) {
+        var s = String(b.status || '');
+        if (s === 'canceled' || s === 'no_show' || s === 'completed') return false;
+        var iso = String(b.dateIso || b.visitDate || '').slice(0, 10);
+        return !iso || !today || iso >= today;
+      });
+      list.sort(function (a, b) { return String(a.dateIso || '').localeCompare(String(b.dateIso || '')); });
+      return list[0] || null;
+    }
+    function remaining() {
+      var n = 0;
+      ((account && account.passes) || []).forEach(function (p) { n += Number(p.remaining) || 0; });
+      return n;
+    }
+    function slideHtml(label, valueMain, valueSmall, badge, badgeCls, line, actAttr, actLabel) {
+      return '<article class="h81-slide">' +
+        '<div class="h81-slide-top"><span class="h81-slide-label">' + esc(label) + '</span>' +
+        (badge ? '<span class="h81-slide-badge ' + (badgeCls || '') + '">' + esc(badge) + '</span>' : '') + '</div>' +
+        '<div><p class="h81-slide-value">' + esc(valueMain) + (valueSmall ? '<small>' + esc(valueSmall) + '</small>' : '') + '</p>' +
+        (line ? '<p class="h81-slide-line">' + esc(line) + '</p>' : '') + '</div>' +
+        (actAttr ? '<button class="h81-slide-act" type="button" ' + actAttr + '>' + esc(actLabel) + ' →</button>' : '') +
+        '</article>';
+    }
+    function render() {
+      var host = $('#homeSimple81');
+      if (!host) return;
+      var guest = false;
+      try { guest = guestHomeOn(); } catch (e) { guest = false; }
+      host.hidden = !!guest;
+      try { document.body.classList.toggle('h81-simple', !guest); } catch (e) {}
+      if (guest) return;
+      var track = $('#h81Track'), dots = $('#h81Dots');
+      if (!track) return;
+      var nv = nextVisit(), left = remaining();
+      var slides = [];
+      if (nv) {
+        var iso = String(nv.dateIso || '').slice(0, 10);
+        var wd = nv.dateDay || '';
+        if (!wd && iso) { try { wd = TtModel.weekdayOf(iso) || ''; } catch (e) { wd = ''; } }
+        var when = (nv.dateLabel || TtModel.dateLabelOf(iso) || '') +
+          (wd ? ' (' + wd + ')' : '') + (nv.time ? ' ' + nv.time : '');
+        slides.push(slideHtml('다음 방문', when, '', statusLabel(nv.status), 'is-teal',
+          nv.teacher ? nv.teacher.replace(/\s*선생님$/, ' 선생님') : '담당 선생님 배정 중', 'data-summary="visit"', '일정 보기'));
+      } else {
+        slides.push(slideHtml('다음 방문', '아직 예약 전', '', '첫 평가 무료', 'is-gray',
+          '1분이면 신청할 수 있어요', 'data-book="eval"', '방문 재활 신청'));
+      }
+      slides.push(slideHtml('보유 회차권', left + '회', left > 0 ? '남음' : '', left > 0 ? '사용 가능' : '시작 전', left > 0 ? 'is-teal' : 'is-gray',
+        left > 0 ? '앱 결제분 · 잔여 회차' : '첫 방문 평가로 시작해요', 'data-summary="pass"', '회차권 보기'));
+      slides.push(slideHtml('안심하고 받으세요', '면허 확인', '', '검증', 'is-teal',
+        '배상책임보험 준비 중 · 매 회차 일지 공유', 'data-go="teachers"', '선생님 보기'));
+      track.innerHTML = slides.join('');
+      if (dots) {
+        dots.innerHTML = slides.map(function (_, i) {
+          return '<button class="h81-dot' + (i === idx ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (i === idx) + '" aria-label="요약 ' + (i + 1) + '" data-h81-dot="' + i + '"></button>';
+        }).join('');
+      }
+      try { track.scrollTo({ left: idx * track.clientWidth, behavior: 'auto' }); } catch (e) {}
+    }
+    function go(i) {
+      var track = $('#h81Track');
+      if (!track) return;
+      idx = Math.max(0, Math.min(2, i));
+      var w = track.clientWidth || 1;
+      try { track.scrollTo({ left: idx * w, behavior: 'smooth' }); } catch (e) { track.scrollLeft = idx * w; }
+      syncDots();
+    }
+    function syncDots() {
+      var dots = $('#h81Dots');
+      if (!dots) return;
+      var list = dots.querySelectorAll('[data-h81-dot]');
+      for (var i = 0; i < list.length; i++) {
+        list[i].classList.toggle('is-on', i === idx);
+        list[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var dot = t.closest('[data-h81-dot]');
+      if (dot) { e.preventDefault(); go(Number(dot.getAttribute('data-h81-dot')) || 0); return; }
+      if (t.closest('#h81More')) {
+        e.preventDefault();
+        var body = $('#homeBody81');
+        var open = !(body && body.classList.contains('h81-open'));
+        if (body) body.classList.toggle('h81-open', open);
+        t.textContent = open ? '접기' : '자세히 보기';
+        return;
+      }
+      if (t.closest('.tabbtn[data-tab="home"]')) { setTimeout(render, 30); }
+    }, true);
+    (function bindScroll() {
+      var track = $('#h81Track');
+      if (!track || track.__h81) return;
+      track.__h81 = true;
+      var timer = null;
+      track.addEventListener('scroll', function () {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          var w = track.clientWidth || 1;
+          var i = Math.round(track.scrollLeft / w);
+          if (i !== idx) { idx = Math.max(0, Math.min(2, i)); syncDots(); }
+        }, 80);
+      }, { passive: true });
+    })();
+    try { setTimeout(render, 60); } catch (e) {}
+    try { window.__ttokttokHome81 = { render: render, go: go, state: function () { return { idx: idx, next: !!nextVisit(), remaining: remaining() }; } }; } catch (e) {}
+    return { render: render, go: go };
+  })();
 
 
   }
