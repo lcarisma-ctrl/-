@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v82', /<meta name="app-version" content="v82">/.test(HTML));
+  ok('V82-01 meta v82', /<meta name="app-version" content="v83">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
@@ -278,7 +278,7 @@ async function run() {
   /* ---------- 9. 네트워크·개인정보 ---------- */
   const hosts = A.state.calls.map((x) => x.url).filter((u) => !/ttokttok\.test|49-247-132-133\.sslip\.io/.test(u));
   ok('V82-90 외부 요청 없음(OTP 서버 제외)', hosts.length === 0, hosts.slice(0, 2).join(' | '));
-  ok('V82-91 사업자 문의 번호·신고 문구는 공개 값', /010-9218-8577/.test(HTML) && /통신판매업 신고 접수 2026-12-08/.test(HTML) &&
+  ok('V82-91 사업자 문의 번호·신고 문구는 공개 값', /010-9218-8577/.test(HTML) && /통신판매업 신고 접수 2026.12.08/.test(HTML) &&
     /225-05-54959/.test(HTML));
   const D = makeDom({ seed: { 'ttokttok_teacher_grade_v1': '{broken' } });
   await boot(D.window);

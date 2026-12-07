@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v82', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v83', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v48 로빙·인쇄 훅 유지(v50)', !!w.__ttokttokRoving && w.__ttokttokRoving.version === 'v49' &&
     !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.runner === 'function');
@@ -217,7 +217,7 @@ async function run() {
     $('#printRunnerTitle').textContent);
   ok('E14 종이 머리에 발급일·시연용 표기', /발급/.test($('#printRunnerNote').textContent) && /시연용/.test($('#printRunnerNote').textContent),
     $('#printRunnerNote').textContent);
-  ok('E15 종이 꼬리에 상호·대표·문의·시연용', /상호 똑똑쌤/.test($('#printFoot').textContent) && /031-919-8577/.test($('#printFoot').textContent) &&
+  ok('E15 종이 꼬리에 상호·대표·문의·시연용', /상호 똑똑쌤/.test($('#printFoot').textContent) && /010-9218-8577/.test($('#printFoot').textContent) &&
     /시연용/.test($('#printFoot').textContent));
 
   /* ── 6) 긴 글 마감 ─────────────────────────────────────────── */

@@ -91,16 +91,16 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v82',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v83',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v82">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v83">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 398,000자 이하(v82 등급·구역 탭 포함)', STYLE.length <= 398000, STYLE.length);
+  ok('B1 CSS 400,000자 이하(v83 시각 언어 포함)', STYLE.length <= 400000, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   ok('B2 예산 여유 18,000자 이상(v82 상한 420,000)', 420000 - STYLE.length >= 18000, 420000 - STYLE.length);
-  ok('B3 @media 블록 수(v82 등급·구역 탭 반응형 2개 포함 112)', (STYLE.match(/@media/g) || []).length === 112,
+  ok('B3 @media 블록 수(v83 반응형 3개 포함 115)', (STYLE.match(/@media/g) || []).length === 115,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',

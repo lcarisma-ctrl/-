@@ -70,15 +70,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v82',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v83',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v82">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v83">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
 
   /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
-  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v82', SC && SC.version);
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v83', SC && SC.version);
   /* v82 · 전국 서비스 — 17개 시·도 모두 신청 가능 */
   ok('B2 오픈 시·도 = 17개(전국)', !!SC && SC.openProvinces.length === 17 && SC.openProvinces.indexOf('제주') !== -1 && SC.openProvinces.indexOf('서울') === 0, SC && SC.openProvinces.join(','));
   const seoul = SC && SC.of('서울');

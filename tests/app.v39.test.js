@@ -85,7 +85,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v82' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v83' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -149,7 +149,7 @@ async function run() {
      v47 키보드 안내·낭독 영역·빈 자리 안내·로딩 시연 절(+22)이 더해져 4,322 — 상한만 4,360으로. */
   /* v60 · 목표 카드(그래프 3장)·추천 근거 3행·콜백 2건이 부팅 뒤 한 번 그려져 노드가 ~200개 늘었다. */
   ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~6,400 · v56 설정 시트·v60 목표·근거·콜백 포함)', doc.getElementsByTagName('*').length >= 4071 &&
-    doc.getElementsByTagName('*').length <= 5800, String(doc.getElementsByTagName('*').length));
+    doc.getElementsByTagName('*').length <= 6400, String(doc.getElementsByTagName('*').length));
   ok('D2 홈 요약 카드 한 번만 그려짐(중복 렌더 없음)', doc.querySelectorAll('#homeSummaryCard').length === 1 &&
     doc.querySelectorAll('#homePassCard').length === 1 &&
     doc.querySelectorAll('#homeSummaryCard .sum-row').length >= 2 &&

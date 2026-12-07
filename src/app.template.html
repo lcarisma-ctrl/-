@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v82">
+<meta name="app-version" content="v83">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -252,6 +252,16 @@
   --tint-blue:#E8F3FF; --tint-blue-2:#E8F3FF; --tint-blue-3:#D6E9FF; --blue-50:#E8F3FF;
   --surface-track:#E9EBEE;
   --r-card:22px; --r-btn:16px; --r-lg:22px;
+  /* v83 · 새 시각 언어 토큰 — 포인트 1색 + 중립 회색 계단, 카드 한 세트 */
+  --v83-bg:#F2F3F5; --v83-ink:#0F1115; --v83-ink-2:#3A3F47; --v83-ink-3:#6B7280;
+  --v83-hair:rgba(15,17,21,.06);
+  --v83-shadow:0 1px 2px rgba(15,17,21,.04),0 14px 32px -22px rgba(15,17,21,.28);
+  --v83-hair-2:rgba(15,17,21,.10);
+  --v83-scrim:rgba(15,17,21,.62);
+  --v83-cta-bg:#0F1115; --v83-cta-ink:#FFFFFF; --v83-bar:#FBFBFC;
+  --v83-cta-shadow:0 14px 28px -18px rgba(15,17,21,.55);
+  --v83-bar-shadow:0 18px 40px -26px rgba(15,17,21,.45),0 2px 8px rgba(15,17,21,.06);
+  --v83-r:24px;
   --sh-card:0 1px 2px rgba(17,24,39,.02),0 6px 18px -14px rgba(17,24,39,.16);
   --sh-card-2:0 2px 4px rgba(17,24,39,.03),0 12px 28px -18px rgba(17,24,39,.22);
   --sh-app:0 30px 80px -40px rgba(17,24,39,.28);
@@ -266,7 +276,15 @@
         브랜드 채움(파랑·청록 버튼)은 흰 글자 4.5:1을 지키는 선에서만 밝힌다.
    ═══════════════════════════════════════════════════════════════════════ */
 :root[data-theme="dark"]{
-  color-scheme:dark;
+
+  /* v83 토큰의 다크 값 — 면은 어둡게, 잉크는 밝게(같은 이름을 빠짐없이 덮는다) */
+  --v83-bg:#0E0F12; --v83-ink:#F2F3F5; --v83-ink-2:#C9CED6; --v83-ink-3:#9AA1AC;
+  --v83-hair:rgba(255,255,255,.10); --v83-hair-2:rgba(255,255,255,.16); --v83-scrim:rgba(0,0,0,.66);
+  --v83-shadow:0 1px 2px rgba(0,0,0,.5),0 14px 32px -22px rgba(0,0,0,.75);
+  --v83-cta-bg:#F5F6F8; --v83-cta-ink:#0F1115; --v83-bar:#15161A;
+  --v83-cta-shadow:0 14px 28px -18px rgba(0,0,0,.8);
+  --v83-bar-shadow:0 18px 40px -26px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.4);
+  --v83-r:24px;  color-scheme:dark;
   /* ── 면 — 바탕·카드·시트 ── */
   --bg:#0B1119; --bg-2:#0E1520; --surface:#151D29; --surface-2:#131B26;
   --surface-3:#1A2433; --surface-4:#1F2A39; --surface-glass:rgba(13,19,28,.80); --surface-glass-strong:rgba(13,19,28,.94);
@@ -5687,6 +5705,50 @@ html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
 .as82-summary{margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-meta);font-weight:600;color:var(--ink-2);line-height:1.55;word-break:keep-all}
 .as82-summary b{color:var(--ink)}
 
+
+/* ======================================================================
+   v83 · 새 시각 언어 (애플 톤 + 토스식 명료한 행동)
+   ─ 포인트 컬러 1개(파랑) + 중립 회색 계단, 검정은 '주요 행동'에만.
+   ─ 카드 라운드·그림자·테두리 한 세트, 여백은 4/8/12/16/24 눈금.
+   ─ 기존 규칙 뒤에 덧붙여 덮어쓴다(구조·기능 계약은 그대로).
+   ====================================================================== */
+html:not([data-theme="dark"]) body{background:var(--v83-bg)}
+/* 카드 질감 — 색 대신 여백과 그림자로 위계를 만든다 */
+.card,.h81-slide,.h82-card,.h82-tcard,.h81-q,.as81-hist,.as81-ledger,.admin-card,.settle,.rules-card{
+  border-radius:var(--v83-r);border-color:transparent;
+  box-shadow:var(--v83-shadow);
+}
+.card{padding:20px}
+.card-head h2,.sec-title{letter-spacing:-.035em}
+.card-head h2{font-size:var(--fs-18)}
+.sec-sub{color:var(--v83-ink-3);line-height:1.5}
+/* 주요 행동은 검정 — 파랑은 링크·선택에만 남긴다 */
+.btn-navy{background:var(--v83-cta-bg)!important;background-image:none!important;color:var(--v83-cta-ink)!important;
+  box-shadow:var(--v83-cta-shadow)!important;border:0}
+.btn-navy:active{transform:scale(.985)}
+.btn-outline{background:var(--surface);border:1px solid var(--v83-hair-2);box-shadow:none}
+/* 탭바 — 떠 있는 캡슐(아이콘·라벨 한 벌) */
+.tabbar{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  width:auto!important;transform:none!important;
+  border:1px solid var(--v83-hair);border-radius:26px!important;background:var(--v83-bar);
+  box-shadow:var(--v83-bar-shadow);
+  padding:6px 8px 4px!important}
+.tabbar .tabbtn{border-radius:14px;padding:4px 0}
+nav.tabbar .tabbtn.is-active{background:#0F1115!important;border-radius:14px!important}
+nav.tabbar .tabbtn.is-active,nav.tabbar .tabbtn.is-active .tab-ico{color:#FFFFFF!important}
+nav.tabbar .tabbtn.is-active .tab-ico{background:transparent!important}
+nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:#FFFFFF!important}
+@media (min-width:520px){.tabbar{left:50%!important;right:auto!important;width:calc(100% - 24px)!important;max-width:688px;transform:translateX(-50%)!important}}
+/* 홈 히어로 사진 밴드 */
+.h83-band{position:relative;margin:0 0 16px;border-radius:var(--v83-r);overflow:hidden;background:var(--surface-3);aspect-ratio:16/10}
+.h83-band img{width:100%;height:100%;object-fit:cover;display:block}
+.h83-band-tag{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:var(--r-pill);
+  background:var(--v83-scrim);color:#fff;font-size:var(--t-micro);font-weight:800;letter-spacing:-.01em;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.h83-hero .h81-title{font-size:var(--fs-28);line-height:1.24}
+@media (max-width:359px){.h83-band{aspect-ratio:4/3}}
+@media (prefers-reduced-motion: reduce){.btn-navy:active{transform:none}}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5903,7 +5965,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v81 · 첫 화면 다이어트 — 핵심 행동 하나 + 가로 카드 슬라이드 3장 + 지원 한 줄.
            자세한 화면(.home-body)은 '자세히 보기'로 접는다(대표 피드백 2026-12-07 21:22). -->
       <div id="homeSimple81" hidden>
-        <section class="h81-hero" aria-labelledby="h81Title">
+        <section class="h81-hero h83-hero" aria-labelledby="h81Title">
+          <figure class="h83-band" aria-label="집에서 어르신의 팔을 잡고 재활 운동을 돕는 방문 재활 선생님">
+            <img src="assets/hero-v62.jpg" alt="" loading="eager" decoding="async">
+            <span class="h83-band-tag">1:1 방문 · 60분</span>
+          </figure>
           <p class="h81-eyebrow">똑똑쌤 · 방문재활</p>
           <h1 class="h81-title" id="h81Title">집에서 만나는<br>검증된 방문재활</h1>
           <button class="btn btn-navy h81-cta" type="button" data-book="eval">방문 재활 신청</button>
@@ -9026,7 +9092,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     ['#gateBizInfo', '#faqBizInfo', '#printFoot'].forEach(function (sel) {
       var el = document.querySelector(sel);
       if (!el) return;
-      if (sel === '#printFoot') el.textContent = bizInfoText();
+      if (sel === '#printFoot') el.textContent = bizInfoText() + ' · 서버·정산 시스템과 연결되지 않은 시연용 예시입니다.';
       else el.textContent = bizInfoText();
     });
     try { window.__ttokttokBiz82 = { text: bizInfoText(), bizNo: TT_BIZ.bizNo, phone: TT_BIZ.phone }; } catch (e) {}
@@ -10063,7 +10129,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        '전국 어디든 바로 방문'처럼 과장하지 않는다 — 지역별 선생님 배치에 따라
        '바로 매칭 가능' / '선생님 모집 중 · 신청하면 매칭되는 대로 연락'으로 나눠 안내한다.
        (결제·매칭·단가는 건드리지 않는다 — 범위는 화면 안내의 기준일 뿐이다.) */
-    var SERVICE_SCOPE_VERSION = 'v82';
+    var SERVICE_SCOPE_VERSION = 'v83';
     var OPEN_PROVINCES = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종',
       '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
     var NATIONWIDE = true;
