@@ -5719,13 +5719,11 @@ html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
    ─ 기존 규칙 뒤에 덧붙여 덮어쓴다(구조·기능 계약은 그대로).
    ====================================================================== */
 html:not([data-theme="dark"]) body{background:var(--v83-bg)}
-/* 카드 질감 — 색 대신 여백과 그림자로 위계를 만든다 */
 .card,.h81-slide,.h82-card,.h82-tcard,.h81-q,.as81-hist,.as81-ledger,.admin-card,.settle,.rules-card{
   border-radius:var(--v83-r);border-color:transparent;
   box-shadow:var(--v83-shadow);
 }
 .card{padding:20px}
-/* 주요 행동은 검정 — 파랑은 링크·선택에만 남긴다 */
 .btn-navy{background:var(--v83-cta-bg)!important;background-image:none!important;color:var(--v83-cta-ink)!important;
   box-shadow:var(--v83-cta-shadow)!important;border:0}
 .btn-navy:active{transform:scale(.985)}
@@ -5741,11 +5739,11 @@ nav.tabbar .tabbtn.is-active,nav.tabbar .tabbtn.is-active .tab-ico{color:var(--v
 nav.tabbar .tabbtn.is-active .tab-ico{background:transparent!important}
 nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
 @media (min-width:520px){.tabbar{left:50%!important;right:auto!important;width:calc(100% - 24px)!important;max-width:688px;transform:translateX(-50%)!important}}
-/* 홈 히어로 사진 밴드 */
+/* 홈 사진 밴드 */
 .h83-band{position:relative;margin:0 0 16px;border-radius:var(--v83-r);overflow:hidden;background:var(--surface-3);aspect-ratio:16/10}
 .h83-band img{width:100%;height:100%;object-fit:cover;display:block}
 .h83-band-tag{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:var(--r-pill);
-  background:var(--v83-scrim);color:#fff;font-size:var(--t-micro);font-weight:800;letter-spacing:-.01em;
+  background:var(--v83-scrim);color:var(--v83-on-ink);font-size:var(--t-micro);font-weight:800;letter-spacing:-.01em}
 .h83-hero .h81-title{font-size:var(--fs-28);line-height:1.24}
 @media (max-width:359px){.h83-band{aspect-ratio:4/3}}
 @media (prefers-reduced-motion: reduce){.btn-navy:active{transform:none}}
