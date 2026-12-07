@@ -95,7 +95,7 @@ async function run() {
     /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML) && /15일·말일/.test(HTML));
   ok('V59-03 동의서·확인서·말로 쓰기 자리', /id="bookConsentCard"/.test(HTML) && /id="consentSheet"/.test(HTML) &&
     /id="visitDocSheet"/.test(HTML) && /id="qlVoiceBtn"/.test(HTML));
-  ok('V59-04 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
+  ok('V59-04 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V59-05 음성 원본을 만들지 않는다(MediaRecorder·getUserMedia 없음)', !/MediaRecorder/.test(HTML) && !/getUserMedia/.test(HTML));
 

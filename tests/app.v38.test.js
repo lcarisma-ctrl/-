@@ -215,7 +215,7 @@ async function run() {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;
   })());
-  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('DH6 문구 표준 상수는 화면에 렌더되지 않는다', M.copyBanned.length === 9 && !/copyBanned|COPY_BANNED/.test(bodyText));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

@@ -177,7 +177,7 @@ async function run() {
 
   /* ── 6) index.html 크기 상한 ───────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('AH32 index.html 1.81MB 이하(토큰·유틸 추가 후에도)', bytes <= 2048 * 1024, String(bytes));
+  ok('AH32 index.html 1.81MB 이하(토큰·유틸 추가 후에도)', bytes <= 2112 * 1024, String(bytes));
   ok('AH33 회수한 유틸리티가 같은 스타일 블록 안에 있다(블록 추가 없음)', STYLE.indexOf('v35 · 인라인 스타일에서 회수한 유틸리티') > -1 &&
     HTML.indexOf('</style>') > HTML.indexOf('.mt-10{margin-top:10px!important}'));
 

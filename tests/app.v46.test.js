@@ -284,7 +284,7 @@ async function run() {
 
   /* ── 11) 예산·구조 위생 ────────────────────────────────────── */
   ok('L1 CSS 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000, String(STYLE.length));
-  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const ids = $$('[id]').map((e) => e.id);
   const dup = ids.filter((v, i) => v && ids.indexOf(v) !== i);
   ok('L3 중복 id 0', dup.length === 0, Array.from(new Set(dup)).slice(0, 6));

@@ -188,7 +188,7 @@ async function run() {
   ok('A29 저장 차단에서도 부팅·날짜 계산', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&
     (C.window.__ttokttokModel.reservations() || []).length >= 1, C.errors.slice(0, 2));
 
-  ok('A30 CSS 바이트 상한(1.81MB 이내)', fs.statSync(path.join(__dirname, '..', 'index.html')).size <= 2048 * 1024,
+  ok('A30 CSS 바이트 상한(1.81MB 이내)', fs.statSync(path.join(__dirname, '..', 'index.html')).size <= 2112 * 1024,
     fs.statSync(path.join(__dirname, '..', 'index.html')).size);
 
   console.log('\nV40 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

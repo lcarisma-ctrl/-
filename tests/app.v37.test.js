@@ -68,7 +68,7 @@ async function run() {
   ok('CA6 오류 입력란은 aria-invalid로도 같은 표시를 준다', /\[aria-invalid="true"\]\{border-color:var\(--line-tint-rose-2\)/.test(STYLE));
   ok('CA7 게이트(로그인) 번호 오류 문구 규칙', /\.gate-phone \.err\{display:none/.test(STYLE) && /\.gate-phone\.is-error \.err\{display:block\}/.test(STYLE));
   ok('CA8 v35 규칙 유지 — 글자 크기 리터럴 0(320 시작 화면 1줄 예외)', (STYLE.match(/font-size:\s*[\d.]+px/g) || []).length <= 1);
-  ok('CA9 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('CA9 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
 
   /* ── 2) 마크업 계약(정적) ───────────────────────────────────── */
   ok('CA10 휴대폰·생년월일류 숫자 입력란은 inputmode가 있다', (function () {

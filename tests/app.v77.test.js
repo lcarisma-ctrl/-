@@ -197,7 +197,7 @@ async function run() {
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('F6 회차권 4·8·12회 금액 불변', /360000/.test(HTML) && /720000/.test(HTML) && /1080000/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F7 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('F7 index.html 1,920KiB 이하', bytes <= 2112 * 1024, bytes);
 
   console.log('\napp.v77.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

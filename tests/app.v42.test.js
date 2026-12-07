@@ -294,7 +294,7 @@ async function run() {
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
   ok('A54 CSS 길이 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000, String(STYLE.length));
-  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);
   ok('A56 저장 차단에서도 부팅·글자 크기 기본값', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&

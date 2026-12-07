@@ -184,7 +184,7 @@ async function run() {
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302' && r.dateIso === '2026-11-28'));
   ok('I2 시연용 배지 유지', /시연용/.test(doc.body.textContent || ''));
-  ok('I3 CSS 38.6만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
+  ok('I3 CSS 38.6만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV43 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

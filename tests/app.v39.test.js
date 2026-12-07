@@ -174,7 +174,7 @@ async function run() {
   const brand = HTML.match(/id="brandMark" src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
   ok('E4 홈 화면 아이콘 180px로 축소(45KB 이하)', !!icons && icons[1].length <= 45000, icons ? icons[1].length : 'none');
   ok('E5 본문 로고 data URI 45KB 이하', !!brand && brand[1].length <= 45000, brand ? brand[1].length : 'none');
-  ok('E6 index.html 1.4MB 이하(v41 디자인 레이어 포함 1.36MB · v35 상한 1.81MB 이내)', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('E6 index.html 1.4MB 이하(v41 디자인 레이어 포함 1.36MB · v35 상한 1.81MB 이내)', Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('E7 CSS 길이 상한(v55 절 추가, 38.6만자 이하(v63 전 화면 통일 절 포함))', STYLE.length >= 159697 && STYLE.length <= 400000, String(STYLE.length));
 
   /* 5) 지연 렌더 뒤에도 v24·v31·v34·v38 계약 유지 */

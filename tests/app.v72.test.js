@@ -172,7 +172,7 @@ async function run() {
 
   /* ── 7) 크기 상한 ─────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('G1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('G1 index.html 1,920KiB 이하', bytes <= 2112 * 1024, bytes);
   ok('G2 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v72.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

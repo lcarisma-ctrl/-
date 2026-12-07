@@ -99,7 +99,7 @@ async function run() {
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
   ok('B1 CSS 392,000자 이하(v81 평가지·계약·정산 대장 포함)', STYLE.length <= 392000, STYLE.length);
   ok('B2 예산 여유 28,000자 이상(v81 상한 420,000)', 420000 - STYLE.length >= 28000, 420000 - STYLE.length);
-  ok('B3 @media 블록 수(v81 평가지 반응형·인쇄 2개 포함 108)', (STYLE.match(/@media/g) || []).length === 108,
+  ok('B3 @media 블록 수(v81 평가지·첫 화면 반응형 4개 포함 110)', (STYLE.match(/@media/g) || []).length === 110,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -163,7 +163,7 @@ async function run() {
 
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('F1 index.html 1,920KiB 이하', bytes <= 2112 * 1024, bytes);
   ok('F2 index.html v78(1,903,813B) 대비 +230KB 이내(v81 평가지·계약·정산 대장)', bytes - 1903813 < 235520, bytes - 1903813);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 

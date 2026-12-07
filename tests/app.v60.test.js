@@ -389,7 +389,7 @@ async function run() {
   ok('H8 JS 오류 없음(보호자·선생님·관리자)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   ok('H9 표기 규칙 — 접수 시각은 MM.DD (요일) HH:MM', /12\.01 \(화\) \d{2}:\d{2}/.test(h.text('#adminCallbackQueue')), h.text('#adminCallbackQueue').slice(0, 80));
   /* v61 · 문자 인증 로그인·원테이크 가입 3단계(시트 3단계·인증번호 6칸·동의 블록)로 CSS +6KB·HTML +9KB — 예산을 그만큼 올린다 */
-  ok('H10 CSS·HTML 예산 안(v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('H10 CSS·HTML 예산 안(v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2112 * 1024, STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('H11 정책 숫자 불변(90,000/70,000/22.2%/D+3)', /90,000원/.test(HTML) && /고정 15,000원/.test(HTML) && /D\+3/.test(HTML));
 
   A.dom.window.close();

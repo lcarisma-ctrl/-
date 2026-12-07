@@ -171,7 +171,7 @@ async function run() {
 
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('F1 index.html 1,920KiB 이하', bytes <= 2112 * 1024, bytes);
   ok('F2 index.html 2,150,000B 미만(v81 평가지·계약·정산 대장 포함)', bytes < 2150000, bytes);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 

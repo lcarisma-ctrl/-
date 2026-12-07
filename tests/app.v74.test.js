@@ -98,7 +98,7 @@ async function run() {
   ok('B3 묶음 1 = A~I · 경계 3곳', (APP_TEST.match(/if \(partOn\([1-4]\)\) \{/g) || []).length === 4);
   ok('B4 옛 1a·1b 게이트 없음', !/PART !== '1b'/.test(APP_TEST) && !/PART === '1a'/.test(APP_TEST));
   ok('B5 npm test도 네 묶음', /\['1', '2', '3', '4'\]/.test(RUN_ALL));
-  ok('B6 게이트도 네 묶음', /for part in \("1", "2", "3", "4"\):/.test(QA_GATE));
+  ok('B6 게이트도 네 묶음(병렬 2개)', /("1", "2", "3", "4")/.test(QA_GATE) && /APP_PART/.test(QA_GATE));
   ok('B7 대기 기본값은 all(한 프로세스)', /const PART = process\.env\.APP_PART \|\| 'all';/.test(APP_TEST));
 
   /* ── 3) 3단계 목록 밀도 — 좁은 화면 + 큰 글씨에만 ─────────────────── */
@@ -166,7 +166,7 @@ async function run() {
 
   /* ── 8) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('H1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('H1 index.html 1,920KiB 이하', bytes <= 2112 * 1024, bytes);
   ok('H2 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v74.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

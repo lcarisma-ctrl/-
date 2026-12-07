@@ -254,6 +254,27 @@ async function run() {
     !!V.samePatient && V.samePatient('김순자 님', '김순자 어르신') === true && V.samePatient('김순자 님', '박정호 어르신') === false,
     V.samePatient ? V.samePatient('김순자 님', '김순자 어르신') + '/' + V.samePatient('김순자 님', '박정호 어르신') : 'no api');
 
+  /* ── 7) 첫 화면 다이어트(대표 피드백 2026-12-07 21:22) ───────── */
+  const E = makeDom();
+  await boot(E.window);
+  await sleep(120);
+  const e = H(E.window, E.doc);
+  e.click(e.$('[data-login="customer"]'));
+  await sleep(200);
+  ok('V81-90 첫 화면: 큰 신청 버튼 하나', /방문 재활 신청/.test(e.text('.h81-cta')) && /첫 방문 평가 무료/.test(e.text('.h81-sub')));
+  ok('V81-91 요약은 가로 카드 3장 + 점 3개', E.doc.querySelectorAll('#h81Track .h81-slide').length === 3 && E.doc.querySelectorAll('#h81Dots .h81-dot').length === 3);
+  const s1 = e.$$('#h81Track .h81-slide').map((x) => x.textContent.replace(/\s+/g, ' '));
+  ok('V81-92 카드 1: 다음 방문(날짜·상태)', /다음 방문/.test(s1[0]) && /\d{2}\.\d{2} \([월화수목금토일]\)/.test(s1[0]) && /(확정|배정 중|예정)/.test(s1[0]), s1[0]);
+  ok('V81-93 카드 2: 잔여 회차 큰 숫자', /보유 회차권/.test(s1[1]) && /\d+회/.test(s1[1]), s1[1]);
+  ok('V81-94 카드 3: 안심(면허·보험·기록)', /면허 확인/.test(s1[2]) && /배상책임보험/.test(s1[2]) && /일지 공유/.test(s1[2]), s1[2]);
+  ok('V81-95 퀵 메뉴 6개(탭 1번 진입)', E.doc.querySelectorAll('.h81-quick .h81-q').length === 6 && /선생님 찾기/.test(e.text('.h81-quick')) && /평가지·일지/.test(e.text('.h81-quick')) && /요금·규칙/.test(e.text('.h81-quick')) && /선생님 지원/.test(e.text('.h81-quick')));
+  ok('V81-96 상세 화면은 접혀 있다', E.doc.body.classList.contains('h81-simple') && !e.$('#homeBody81').classList.contains('h81-open'));
+  ok('V81-97 공지 띠는 접힌다', E.doc.body.classList.contains('h81-simple'));
+  e.click(e.$('#h81More'));
+  ok('V81-98 자세히 보기 → 상세 화면 열림', e.$('#homeBody81').classList.contains('h81-open') && /접기/.test(e.text('#h81More')));
+  e.click(e.$('#h81More'));
+  ok('V81-99 다시 접힘', !e.$('#homeBody81').classList.contains('h81-open'));
+
   /* 일반 방문에는 관리자 원장이 보이지 않는다 */
   ok('V81-80 일반 방문 — 관리자 원장 숨김', a.$('#adminAll80').hidden === true);
 

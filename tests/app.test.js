@@ -154,7 +154,7 @@ function helpers(win, doc) {
   ok('A8c 신규 계정은 무료 평가 노출', w.__ttokttokModel.hasUsedFreeAssessment() === false && /첫 1:1 방문 평가 무료/.test(text('#homeNotice')), text('#homeNotice'));
   ok('A8b 신뢰 지표 스트립(평점·후기)', /\d\.\d/.test(text('#trustRating')) && /\d/.test(text('#trustReviews')));
   // v5 규칙: 가격·수수료는 결제(예약 3~4단계)에서만. 홈은 담백하게.
-  ok('A9 홈에 금액·수수료 노출 없음', !/\d+,\d{3}원/.test(text('#screen-home')) && !/10%/.test(text('#screen-home')), text('#screen-home').replace(/\s+/g, ' ').slice(0, 120));
+  ok('A9 홈에 금액·수수료 노출 없음(신청 CTA의 회당 90,000원만 허용)', !/수수료|10%/.test(text('#screen-home')) && (text('#screen-home').match(/\d+,\d{3}원/g) || []).every((x) => x === '90,000원'), text('#screen-home').replace(/\s+/g, ' ').slice(0, 120));
   ok('A9b 홈 중복 섹션 제거(추천·약속·진행)', !$('#homeTeacherList') && !$('#screen-home .promise-card') && !$('#screen-home .trust-strip') && !$('#screen-home .steps'));
   ok('A9c 증상 가로 카드 4종', $$('#homeProgramRail .home-program-card').length === 4, String($$('#homeProgramRail .home-program-card').length));
   ok('A9d 가로 카드에 금액 없음', !/원/.test(text('#homeProgramRail')), text('#homeProgramRail').replace(/\s+/g, ' ').slice(0, 80));
