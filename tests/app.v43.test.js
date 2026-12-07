@@ -65,7 +65,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -180,7 +180,7 @@ async function run() {
 
   /* ── 8) 정책·수치 불변 ────────────────────────────────────── */
   ok('I1 단가·수수료·정산·시드 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302' && r.dateIso === '2026-11-28'));
   ok('I2 시연용 배지 유지', /시연용/.test(doc.body.textContent || ''));

@@ -122,7 +122,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
+  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 첫 페인트 전 data-theme=light', doc.documentElement.getAttribute('data-theme') === 'light',
@@ -251,7 +251,7 @@ async function run() {
   /* ── 7) 사업 수치·시드 불변, 기존 세대 유지 ─────────────────── */
   const M = w.__ttokttokModel;
   ok('G1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end');
   ok('G2 시드 예약 TT-261021-7302 유지', (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
   ok('G3 시연용 배지 유지', /시연용/.test(HTML));

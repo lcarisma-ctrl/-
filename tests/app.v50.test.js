@@ -79,7 +79,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v81', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 인쇄 훅 v50 · frame()', !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.frame === 'function',
     w.__ttokttokPrint && w.__ttokttokPrint.version);
@@ -136,7 +136,7 @@ async function run() {
   /* ── 6) 비즈니스 규칙 불변 ─────────────────────────────────── */
   const M = w.__ttokttokModel;
   const pr = M && M.pricing;
-  ok('H1 단가 90,000/70,000·수수료 22.2%', pr && pr.consumerPrice === 90000 && pr.teacherPayout === 70000 && pr.platformFeeRate === 0.17647058823529416,
+  ok('H1 단가 90,000/70,000·수수료 22.2%', pr && pr.consumerPrice === 90000 && pr.teacherPayout === 70000 && pr.platformFeeRate === 0.2222222222222222,
     pr && pr.consumerPrice);
   ok('H2 정산 D+3·15일/말일', pr && pr.settlementConfirmDays === 3 && JSON.stringify(pr.settlementPayDays) === '[15,"end"]');
   ok('H3 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));

@@ -65,7 +65,7 @@ async function run() {
   const eClick = (el) => el.dispatchEvent(new we.MouseEvent('click', { bubbles: true, cancelable: true }));
   ok('AD0 v32 JS 오류 없음(빈 계정 부팅)', ADE.errors.length === 0 && de.documentElement.getAttribute('data-js-error') === null,
     ADE.errors.slice(0, 3).join(' | '));
-  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v80' &&
+  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v81' &&
     !!we.__ttokttokV32 && we.__ttokttokV32.version === 'v32' && we.__ttokttokModel.qaVersion === 'v34',
     we.__ttokttokV32 && we.__ttokttokV32.version);
   ok('AD2 빈 계정 — 이용권·예약·결제 내역·타임라인 4곳 모두 통일 빈 상태', (function () {
@@ -264,7 +264,7 @@ async function run() {
   ok('AD28 2단계에서 입력값이 유지된다(주소·증상)', (function () {
     const s = V32.bookingInputs();
     return /대치동 123-4/.test(s.address) && s.step === 2 &&
-      M32.bookingFormState().syms.indexOf('뇌졸중·편마비') !== -1;
+      M32.bookingFormState().syms.indexOf('뇌졸중·신경계 재활') !== -1;
   })(), JSON.stringify(V32.bookingInputs()));
   ok('AD29 다른 탭에 다녀와도 작성 중인 예약이 초기화되지 않는다', (function () {
     aClick(a$('.tabbar .tabbtn[data-tab="home"]'));
@@ -340,7 +340,7 @@ async function run() {
       (css.match(/\{/g) || []).length === (css.match(/\}/g) || []).length;
   })(), String((HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1].length));
   ok('AD38 단가·수수료·정산 규칙·시드 예약 불변', M32.pricing.consumerPrice === 90000 && M32.pricing.teacherPayout === 70000 &&
-    M32.pricing.platformFeeRate === 0.17647058823529416 && M32.settlementRule.confirmDays === 3 &&
+    M32.pricing.platformFeeRate === 0.2222222222222222 && M32.settlementRule.confirmDays === 3 &&
     JSON.stringify(M32.settlementRule.payDays) === '[15,"end"]' &&
     M32.reservations().some((r) => r.no === 'TT-261021-7302'));
   ok('AD39 v32 작업 뒤 전체 화면에서 감사 위반 0(최종 확인)', V32.audit(d32).length === 0,

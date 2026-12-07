@@ -54,7 +54,7 @@ const FAKE_SESSION = JSON.stringify({
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V58-01 app-version v58', /<meta name="app-version" content="v80">/.test(HTML));
+  ok('V58-01 app-version v58', /<meta name="app-version" content="v81">/.test(HTML));
   ok('V58-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V58-03 역할 카드 3종 + 둘러보기', /data-login="customer"/.test(HTML) && /data-login="therapist"/.test(HTML) && /data-login="admin"/.test(HTML) && /data-login="demo"/.test(HTML));
   ok('V58-04 저장 계정·GPS·정렬·오늘 방문 자리', /id="savedAccounts"/.test(HTML) && /id="gpsBar"/.test(HTML) && /id="teacherSort"/.test(HTML) && /id="tpToday"/.test(HTML));

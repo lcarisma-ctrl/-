@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v81', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -88,7 +88,7 @@ async function run() {
   ok('A5 v52 정책 훅 유지 — 단가 90,000 · 선생님 70,000 · 수수료 22.2%',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
     w.__ttokttokModel.pricing.teacherPayout === 70000 &&
-    Math.abs(w.__ttokttokModel.pricing.platformFeeRate - 0.17647058823529416) < 0.0001, w.__ttokttokModel && w.__ttokttokModel.pricing);
+    Math.abs(w.__ttokttokModel.pricing.platformFeeRate - 0.2222222222222222) < 0.0001, w.__ttokttokModel && w.__ttokttokModel.pricing);
   ok('A6 v21 정산 규칙 유지(D+3 · 15일/말일)',
     w.__ttokttokModel && w.__ttokttokModel.settlementRule.confirmDays === 3 &&
     String(w.__ttokttokModel.settlementRule.payDays) === '15,end',

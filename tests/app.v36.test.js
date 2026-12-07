@@ -119,7 +119,7 @@ async function run() {
   const A = makeDom();
   await sleep(460);
   const d = A.doc, W = A.window, M = W.__ttokttokModel, MO = W.__ttokttokMotion;
-  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v80' && MO && MO.version === 'v36' &&
+  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v81' && MO && MO.version === 'v36' &&
     M.qaVersion === 'v34' && M.a11y.version === 'v34');
   ok('BA23 훅이 닫힘 시간(180ms)·토큰을 노출', MO.closeMs === 180 && MO.durations.sheet === 180 && MO.pressScale() === '.97');
   ok('BA24 JS 오류 없음(부트)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
@@ -220,7 +220,7 @@ async function run() {
 
   /* ── 7) 지켜야 할 것 ────────────────────────────────────────── */
   ok('BA41 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
+    M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('BA42 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(d.body.textContent));
   ok('BA43 대화상자 이름 22/22 유지(v24 규칙)', (function () {
     const a = M.a11y.auditAll();

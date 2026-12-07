@@ -68,12 +68,12 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v81', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
     w.__ttokttokModel.pricing.teacherPayout === 70000 &&
-    Math.abs(w.__ttokttokModel.pricing.platformFeeRate - 0.17647058823529416) < 0.0001, w.__ttokttokModel && w.__ttokttokModel.pricing);
+    Math.abs(w.__ttokttokModel.pricing.platformFeeRate - 0.2222222222222222) < 0.0001, w.__ttokttokModel && w.__ttokttokModel.pricing);
   ok('A4 정산 D+3 · 15일/말일 그대로',
     w.__ttokttokModel && w.__ttokttokModel.settlementRule.confirmDays === 3 &&
     String(w.__ttokttokModel.settlementRule.payDays) === '15,end');

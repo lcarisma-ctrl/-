@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v80' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v81' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -207,7 +207,7 @@ async function run() {
      8) 지켜야 할 것 — 수치·시드·디자인
      ============================================================ */
   ok('DH1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
   ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 38.6만자 이하)', STYLE.length >= 159697 && STYLE.length <= 400000, String(STYLE.length));

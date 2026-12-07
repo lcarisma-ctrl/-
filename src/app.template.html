@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v80">
+<meta name="app-version" content="v81">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5413,7 +5413,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
   .fp-row.is-point>b{color:var(--teal)}
   .fp-note{display:flex;gap:8px;align-items:flex-start;margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--surface-2);font-size:var(--t-micro);line-height:1.55;color:var(--ink-3)}
   .fp-note .ic{flex:0 0 auto;margin-top:2px}
-  .rules-sheet{position:fixed;inset:0;z-index:1200;background:var(--bg);display:flex;flex-direction:column}
+  .rules-sheet{position:fixed;inset:0;z-index:calc(var(--z-toast) + 100);background:var(--bg);display:flex;flex-direction:column}
   .rules-sheet[hidden]{display:none}
   .rules-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--divider);background:var(--surface)}
   .rules-bar>b{font-size:var(--t-body);font-weight:800}.rules-bar-sp{flex:1}
@@ -5432,10 +5432,10 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
   .rules-table tr.is-best td{font-weight:800}
   .rules-card{margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
   .rules-card>b{display:block;font-size:var(--t-body);font-weight:800;margin-bottom:4px}
-  .rules-free{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:var(--surface-2);font-size:var(--t-micro);font-weight:800;color:var(--teal)}
+  .rules-free{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-micro);font-weight:800;color:var(--teal)}
   .rules-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--divider);font-size:var(--t-micro);color:var(--ink-3)}
-  @media print{body.rules-open>*:not(.rules-sheet){display:none!important}.rules-sheet{position:static;display:block;background:#fff;color:#000}.rules-bar{display:none!important}.rules-body{max-width:none;padding:0;overflow:visible}.rules-hero,.rules-card{border:1px solid #ddd;break-inside:avoid}.rules-body h2{break-after:avoid}}
-  .admin-badge80{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:var(--teal);color:#fff;font-size:var(--t-micro);font-weight:800}
+  @media print{body.rules-open>*:not(.rules-sheet){display:none!important}.rules-sheet{position:static;display:block;background:#fff;color:#000}.rules-bar{display:none!important}.rules-body{max-width:none;padding:0;overflow:visible}.rules-hero,.rules-card{border:1px solid var(--line-strong-2);break-inside:avoid}.rules-body h2{break-after:avoid}}
+  .admin-badge80{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:var(--r-pill);background:var(--teal);color:#fff;font-size:var(--t-micro);font-weight:800}
   .admin-badge80[hidden]{display:none}
   .admin-open80{min-height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:var(--t-micro);font-weight:800}
   .admin-open80[hidden]{display:none}
@@ -5471,6 +5471,97 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
   .intake-meta{margin-top:3px;font-size:var(--t-micro);color:var(--ink-3);line-height:1.5}
   .intake-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.intake-acts .chip{min-height:32px}
   .wstep-sub-link{margin:-8px 0 10px}
+
+/* ======================================================================
+   v81 · 평가지 · 정산 대장 · 포인트 원장 · 예치금 대사 · 전자 계약
+   ─ 기존 토큰(--ink-*, --surface-*, --t-*)만 쓴다. 새 색을 만들지 않는다.
+   ====================================================================== */
+.as81-label{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:16px 0 6px}
+.as81-label>span:first-child{font-size:var(--t-meta);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.as81-label b{font-size:var(--fs-20);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums}
+.as81-label small{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption);margin-left:3px}
+.as81-scale{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption);margin-bottom:2px}
+.as81-range{display:block;width:100%;height:36px;accent-color:var(--blue);touch-action:pan-y;cursor:pointer}
+.as81-ticks{display:flex;justify-content:space-between;font-size:var(--t-micro);font-weight:600;color:var(--ink-caption-2);margin-top:-6px}
+.as81-chips{display:flex;flex-wrap:wrap;gap:6px}
+.as81-chips .pick{min-height:40px}
+.as81-soon{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2);font-size:var(--t-micro);font-weight:800;white-space:nowrap;vertical-align:1px}
+.as81-opt-block{margin:16px 0 6px;padding:13px 13px 3px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.as81-opt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.as81-opt-head b{font-size:var(--t-meta);font-weight:800;color:var(--ink-title)}
+.as81-opt-head span{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption)}
+.as81-opt-block .consent{align-items:flex-start;gap:9px;margin-bottom:11px;line-height:1.5;font-size:var(--t-meta);color:var(--ink-2)}
+.as81-opt-block .consent input{margin-top:2px}
+.as81-sum{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.as81-score{padding:10px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.as81-score>span{display:block;font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);letter-spacing:-.01em}
+.as81-score>b{display:inline-block;margin-top:2px;font-size:var(--fs-20);font-weight:800;color:var(--ink-title);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.as81-score>b small{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);margin-left:1px}
+.as81-score>em{font-style:normal;display:inline-block;margin-left:5px;font-size:var(--t-micro);font-weight:800;font-variant-numeric:tabular-nums}
+.as81-score>em.is-good{color:var(--ink-teal-deep)}
+.as81-score>em.is-bad{color:var(--ink-rose-3)}
+.as81-score>em.is-same{color:var(--ink-caption)}
+.as81-hist{border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-top:8px;background:var(--surface)}
+.as81-hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.as81-hist-head b{font-size:var(--t-meta);font-weight:800;color:var(--ink-title)}
+.as81-hist-head span{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption)}
+.as81-row{display:block;margin-top:10px}
+.as81-row-top{display:flex;justify-content:space-between;gap:8px;font-size:var(--t-micro);font-weight:700;color:var(--ink-2)}
+.as81-row-top b{font-variant-numeric:tabular-nums;color:var(--ink-title)}
+.as81-bar{height:7px;border-radius:var(--r-pill);background:var(--surface-4);overflow:hidden;margin-top:5px}
+.as81-bar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--blue)}
+.as81-bar.is-pain i{background:var(--ink-rose)}
+.as81-flag{display:inline-block;margin:0 5px 5px 0;padding:3px 8px;border-radius:var(--r-pill);background:var(--tint-amber);color:var(--ink-amber-2);font-size:var(--t-micro);font-weight:800}
+.as81-tagz{display:inline-block;margin:0 5px 5px 0;padding:3px 8px;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2);font-size:var(--t-micro);font-weight:700}
+.as81-empty{padding:16px 12px;border-radius:14px;background:var(--surface-2);color:var(--ink-caption);font-size:var(--t-meta);text-align:center;line-height:1.5}
+.as81-ledger{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:12px 13px;margin-top:10px}
+.as81-ledger-row{display:grid;grid-template-columns:1.15fr 1.15fr .8fr .8fr;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-3);font-size:var(--t-micro);color:var(--ink-2)}
+.as81-ledger-row:last-child{border-bottom:0}
+.as81-ledger-row.is-head{font-weight:800;color:var(--ink-caption);border-bottom-color:var(--line)}
+.as81-ledger-row b{font-weight:800;color:var(--ink-title);font-variant-numeric:tabular-nums}
+.as81-ledger-row .r{text-align:right;font-variant-numeric:tabular-nums}
+.as81-ledger-row .r b{color:var(--ink-blue-3)}
+.as81-total{display:flex;align-items:baseline;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:var(--t-meta);font-weight:800;color:var(--ink-title)}
+.as81-total b{color:var(--ink-blue-3);font-variant-numeric:tabular-nums}
+.as81-total small{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);margin-left:4px}
+.as81-adj-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.as81-adj-form select,.as81-adj-form input{width:100%;min-height:42px;border:1px solid var(--line-strong-2);border-radius:12px;background:var(--surface);color:var(--ink);font-size:var(--t-meta);font-weight:600;padding:0 10px}
+.as81-adj-form .btn{grid-column:1 / -1}
+.as81-deposit{display:grid;gap:2px;margin-top:2px}
+.as81-deposit-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:var(--t-meta);color:var(--ink-2);padding:6px 0;border-bottom:1px solid var(--line-3)}
+.as81-deposit-row:last-child{border-bottom:0}
+.as81-deposit-row b{font-variant-numeric:tabular-nums;color:var(--ink-title)}
+.as81-deposit-row b.is-short{color:var(--ink-rose-3)}
+.as81-deposit-row b.is-ok{color:var(--ink-teal-deep)}
+.as81-sec-note{margin:8px 0 0;font-size:var(--t-micro);line-height:1.6;color:var(--ink-caption);word-break:keep-all}
+.as81-link{color:var(--ink-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.as81-contract-items{margin:8px 0 0;padding-left:17px;font-size:var(--t-meta);color:var(--ink-2);line-height:1.7;word-break:keep-all}
+.as81-contract-items li{margin-bottom:6px}
+.as81-sign-box{margin-top:14px;padding:14px 13px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.as81-sign-box .input{margin-top:5px}
+.as81-sign-box .consent{margin-top:12px;align-items:flex-start;gap:9px;line-height:1.5;font-size:var(--t-meta);color:var(--ink-2)}
+.as81-sign-stamp{margin-top:14px;padding:14px 13px;border-radius:16px;border:1.5px dashed var(--line-strong-2);background:var(--tint-teal)}
+.as81-sign-stamp b{display:block;font-size:var(--fs-18);font-weight:800;color:var(--ink-teal-deep);letter-spacing:-.02em}
+.as81-sign-stamp span{display:block;margin-top:3px;font-size:var(--t-micro);font-weight:600;color:var(--ink-2);line-height:1.5}
+.as81-doc-title{font-size:var(--fs-18);font-weight:800;color:var(--ink-title);letter-spacing:-.03em;margin:2px 0 4px}
+.as81-doc-meta{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption)}
+@media (max-width:359px){
+  .as81-sum{grid-template-columns:1fr}
+  .as81-adj-form{grid-template-columns:1fr}
+}
+@media print{
+  body.as81-printing #appRoot{display:none}
+  body.as81-printing #printRunner,body.as81-printing #printFoot{display:none}
+}
+
+/* v81 · 유틸(인라인 style 회수용) */
+.as81-flex{display:flex;gap:8px;flex-wrap:wrap}
+.as81-grow{flex:1}
+.as81-mt6{margin-top:6px}
+.as81-mt10{margin-top:10px}
+.as81-lead{margin:0 0 4px}
+.as81-note-tight{margin:2px 0 0}
+.as81-delta{font-style:normal;font-size:var(--t-micro);font-weight:800;margin-left:4px}
 
 </style>
 <body>
@@ -6152,6 +6243,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <p class="err">필수 약관에 동의해 주세요.</p>
             </div>
 
+            <!-- v81 · 선택 · 안심 옵션 — 지금은 희망만 받고, 실제 중계 전에는 '추후 오픈 예정'으로 정직하게 표기 -->
+            <div class="as81-opt-block" id="bookOpt81">
+              <div class="as81-opt-head"><b>안심 옵션 <span class="fs-micro fw-600">(선택)</span></b><span>나중에 바꿀 수 있어요</span></div>
+              <label class="consent" for="bookObserve">
+                <input type="checkbox" id="bookObserve">
+                <span>치료 중 실시간 참관 희망 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 접수해요.</span></span>
+              </label>
+              <label class="consent" for="bookRecordShare">
+                <input type="checkbox" id="bookRecordShare">
+                <span>치료 사진·일지 공유 동의 <span class="as81-soon">매 회차 공유</span><br><span class="fs-micro c-cap">선생님이 남긴 방문 일지·사진·다음 계획을 보호자 화면에서 봐요.</span></span>
+              </label>
+            </div>
+
             <div class="total">
               <span>총 결제 금액</span>
               <b id="totalAmount">0원</b>
@@ -6265,6 +6369,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <button class="btn btn-navy" type="button" id="weeklyOpen" style="flex:1">이번 주 리포트 열기</button>
             <button class="btn btn-ghost" type="button" id="weeklyCopy">공유용 텍스트 복사</button>
           </div>
+        </div>
+
+        <!-- v81 · 평가 기록 — 초기 평가 대비 변화(선생님이 저장하면 바로 반영) -->
+        <div class="card mt-12" id="as81GuardianCard" hidden>
+          <div class="card-head mb-6">
+            <h2>평가 기록</h2>
+            <span class="fs-micro c-cap" id="as81GuardianChip">초기 대비</span>
+          </div>
+          <div id="as81GuardianBody"></div>
+          <button class="btn btn-outline btn-sm mt-10" type="button" id="as81OpenHist">평가 기록 · 변화 보기</button>
+          <p class="fine" class="as81-mt6">선생님이 매 방문 일지·사진도 함께 공유해요. 점수는 기록이며 치료 효과를 보장하지 않아요.</p>
         </div>
 
         <!-- v60 · ④ 재활 목표 3개 — 최근 방문의 목표별 기록을 선으로 보여 준다(기록 요약) -->
@@ -6465,6 +6580,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span>요금 · 이용 규칙</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
+        <button class="mp-row" type="button" id="mpAssessRow81">
+          <span>평가 기록</span>
+          <span class="mp-badge" id="mpAssessBadge81">0회</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <button class="mp-row" type="button" id="mpContractRow81">
+          <span>전자 동의 · 위탁계약</span>
+          <span class="mp-badge" id="mpContractBadge81">서명 전</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
         <button class="mp-row" type="button" id="mpFaqRow">
           <span>자주 묻는 질문 · 약관</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
@@ -6629,6 +6754,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="fs-micro c-cap" id="tpGoalChip"></span>
           </div>
           <div id="tpGoalBody"></div>
+        </div>
+
+        <!-- v81 · 간편 평가지 — 첫 방문은 초기, 이후는 추후 평가로 변화를 쌓는다 -->
+        <div class="card mt-14" id="as81TeacherCard">
+          <div class="card-head mb-6">
+            <h2>평가지 (1~2분)</h2>
+            <span class="fs-micro c-cap" id="as81TeacherChip">0건</span>
+          </div>
+          <p class="fine" class="as81-lead">체크와 0~10 슬라이드만으로 통증·움직임·균형·일상동작을 기록해요. 저장하면 보호자 화면에 바로 공유되고 포인트가 적립돼요.</p>
+          <div id="as81TeacherList"></div>
+          <div class="mt-10" class="as81-flex">
+            <button class="btn btn-navy" type="button" id="as81InitBtn" class="as81-grow">초기 평가지 작성</button>
+            <button class="btn btn-outline" type="button" id="as81FollowBtn" class="as81-grow">+ 추후 평가</button>
+          </div>
         </div>
 
         <!-- v20 · 2분 빠른 일지 (통증·컨디션 1~5 · 수행 동작 체크 · 한 줄) -->
@@ -6798,6 +6937,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <h2 class="sec-title">정산 · 수수료</h2>
         </div>
         <div class="card"><div class="tp-detail" id="tpSettleDetail"></div></div>
+        <div class="card mt-10" id="tpPoint81"></div>
       </section>
 
       <section class="sec mt-20 mb-6">
@@ -6805,6 +6945,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="list-item" type="button" data-role-switch="customer">
             <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
             <span class="li-main"><b>보호자 모드로 전환</b><span>보호자 화면으로 이동</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
+          <button class="list-item" type="button" id="tpContractRow81">
+            <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
+            <span class="li-main"><b>전자 위탁계약서</b><span>수당·수수료·정산 기준 서명 · 인쇄/PDF</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
           <button class="list-item" type="button" data-open-rules>
@@ -7026,6 +7171,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <p class="err">필수 서류 4종을 모두 확인해 주세요.</p>
             </div>
 
+            <!-- v81 · 선택 — 보호자 라이브 참관 협조·기록 공유(추후 오픈 표기) -->
+            <div class="field mt-14" id="f-pOpt81">
+              <label class="consent" for="pObserve">
+                <input type="checkbox" id="pObserve">
+                <span>보호자 라이브 참관 협조 가능 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 동의한 보호자 방문에 우선 매칭해요. 강제되지 않아요.</span></span>
+              </label>
+              <label class="consent" for="pRecordShare" class="as81-mt10">
+                <input type="checkbox" id="pRecordShare">
+                <span>치료 사진·일지 보호자 공유에 동의합니다 <span class="as81-soon">매 회차</span><br><span class="fs-micro c-cap">방문 일지·운동 사진·다음 계획을 보호자 화면에 공유해요.</span></span>
+              </label>
+            </div>
+
             <div class="field mt-14 mb-6" id="f-pAgree">
               <label class="consent" for="pAgree">
                 <input type="checkbox" id="pAgree">
@@ -7086,6 +7243,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="admin-queue" id="adminIntake80"></div>
         <div class="card mt-12" id="adminFeeForm80"></div>
         <div class="admin-queue mt-10" id="adminFeeHist80"></div>
+        <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">정산 대장</h3><p class="sec-sub">회당 90,000원 = 수당 70,000 + 수수료 15,000 + 운영·결제 5,000. 원장은 덮지 않고 조정만 이력으로 남겨요.</p></div><span class="tag-example">대표</span></div>
+        <div id="adminSettle81"></div>
+        <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">포인트 원장</h3><p class="sec-sub">환자·선생님 적립과 평가지 보너스를 한 줄씩 봐요.</p></div></div>
+        <div id="adminPoint81"></div>
+        <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">예치금 대사</h3><p class="sec-sub">선생님 적립액 100% 예치 원칙과 실제 잔액을 맞춰 봐요.</p></div></div>
+        <div id="adminDeposit81"></div>
+        <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">전자 위탁계약서</h3><p class="sec-sub">선생님·보호자 서명 상태를 확인하고 계약서를 열어요.</p></div></div>
+        <div id="adminContract81"></div>
         <p class="fine">* 이 기기의 데이터로 계산한 운영 요약이에요. 실제 송금과는 연결되어 있지 않아요.</p>
       </section>
 
@@ -7757,6 +7922,103 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <button class="btn btn-ghost btn-sm" type="button" id="consentWithdraw" hidden>동의 철회</button>
       <p class="sheet-note">* 이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다. (운영 기준 초안 · 법률 자문 아님 · 시연용)</p>
+    </div>
+  </div>
+</div>
+
+<!-- v81 · 초기 평가지 · 추후 평가 (선생님 1~2분 입력) -->
+<div class="sheet-backdrop is-front" id="assessSheet" role="dialog" aria-modal="true" aria-labelledby="assessTitle">
+  <div class="sheet report-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-as81-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <p class="as81-doc-meta" id="assessKind">첫 방문 · 초기</p>
+      <h2 class="sheet-title" id="assessTitle">초기 평가지</h2>
+      <p class="sheet-desc" id="assessDesc">첫 방문 평가를 1~2분에 정리해요. 체크와 슬라이드만 하면 됩니다.</p>
+      <div id="as81Form">
+        <div class="field mb-0" id="f-as81Patient">
+          <label for="assessPatient">방문 대상</label>
+          <select id="assessPatient"></select>
+          <p class="fine mt-6" id="as81LastMini"></p>
+        </div>
+
+        <div class="as81-label"><span>통증 정도</span><span><b id="as81v_pain">5</b><small>/10</small></span></div>
+        <span class="as81-scale">0 없음 · 10 심함</span>
+        <input class="as81-range" type="range" id="as81_pain" min="0" max="10" step="1" value="5" aria-label="통증 정도 0에서 10">
+        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+
+        <div class="as81-label"><span>움직임·관절가동</span><span><b id="as81v_motion">5</b><small>/10</small></span></div>
+        <span class="as81-scale">0 어려움 · 10 편함</span>
+        <input class="as81-range" type="range" id="as81_motion" min="0" max="10" step="1" value="5" aria-label="움직임·관절가동 0에서 10">
+        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+
+        <div class="as81-label"><span>균형·보행</span><span><b id="as81v_balance">5</b><small>/10</small></span></div>
+        <span class="as81-scale">0 불안정 · 10 안정</span>
+        <input class="as81-range" type="range" id="as81_balance" min="0" max="10" step="1" value="5" aria-label="균형·보행 0에서 10">
+        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+
+        <div class="as81-label"><span>일상동작 수행도</span><span><b id="as81v_adl">5</b><small>/10</small></span></div>
+        <span class="as81-scale">0 어려움 · 10 혼자서</span>
+        <input class="as81-range" type="range" id="as81_adl" min="0" max="10" step="1" value="5" aria-label="일상동작 수행도 0에서 10">
+        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+
+        <p class="as81-label"><span>불편 부위</span><span class="fs-micro">복수 선택</span></p>
+        <div class="as81-chips" id="as81Zones"></div>
+
+        <p class="as81-label"><span>주의사항</span><span class="fs-micro">해당만 체크</span></p>
+        <div class="as81-chips" id="as81Flags"></div>
+
+        <p class="as81-label"><span>이번 목표</span><span class="fs-micro">최대 3개</span></p>
+        <div class="as81-chips" id="as81Goals"></div>
+
+        <div class="field mt-14 mb-0">
+          <label for="as81Memo">한 줄 소견 <span class="hint">선택 · 60자</span></label>
+          <input class="input" id="as81Memo" type="text" maxlength="60" placeholder="예: 계단 내려올 때 무릎 흔들림 줄어듦" enterkeyhint="done">
+        </div>
+        <p class="as81-sec-note" id="as81PointNote">작성 완료하면 선생님께 500P가 적립돼요. (관리자 설정값)</p>
+        <p class="as81-sec-note">* 0~10점은 이 선생님이 같은 항목으로 다시 재어 변화를 보기 위한 기록이에요. 진단·처방을 뜻하지 않습니다.</p>
+      </div>
+      <div class="rc-actions">
+        <button class="btn btn-teal" type="button" id="assessSave81">저장하고 보호자에게 공유</button>
+        <button class="btn btn-ghost" type="button" data-as81-close>나중에</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v81 · 평가 기록 · 변화 비교 (보호자·선생님) -->
+<div class="sheet-backdrop is-front" id="assessHistorySheet" role="dialog" aria-modal="true" aria-labelledby="assessHistoryTitle">
+  <div class="sheet report-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-as81-hist-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="assessHistoryTitle">평가 기록</h2>
+      <p class="sheet-desc">초기 평가와 추후 평가를 같은 항목으로 비교해요. 점수는 기록이며 치료 효과를 보장하지 않습니다.</p>
+      <div id="as81HistoryBody"></div>
+      <div class="rc-actions">
+        <button class="btn btn-navy" type="button" id="as81HistPrint">인쇄 / PDF 저장</button>
+        <button class="btn btn-ghost" type="button" data-as81-hist-close>닫기</button>
+      </div>
+      <p class="sheet-note">보호자에게 공유되는 기록이에요. 가족 외에는 공유하지 마세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v81 · 전자 위탁계약 / 동의 서명 (선생님·보호자) -->
+<div class="sheet-backdrop is-front" id="contractSheet" role="dialog" aria-modal="true" aria-labelledby="contractTitle">
+  <div class="sheet report-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-as81-ct-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="contractTitle">전자 위탁계약서</h2>
+      <p class="sheet-desc" id="contractDesc">화면에서 서명하면 이 기기에 서명 기록이 남고, 인쇄·PDF로 보관할 수 있어요.</p>
+      <div id="as81ContractBody"></div>
+      <div class="rc-actions">
+        <button class="btn btn-teal" type="button" id="as81SignBtn">전자 서명 완료</button>
+        <button class="btn btn-outline" type="button" id="as81CtPrint">인쇄 / PDF 저장</button>
+        <button class="btn btn-ghost" type="button" data-as81-ct-close>닫기</button>
+      </div>
+      <p class="sheet-note">* 운영 기준 초안이며 법률 자문이 아닙니다. 표준 위탁계약서 확정 전까지 시연용으로 씁니다.</p>
     </div>
   </div>
 </div>
@@ -8486,7 +8748,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      =================================================================== */
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v80', updatedAt: '2026-12-07', visitMinutes: 60,
+      version: 'v81', updatedAt: '2026-12-07', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 60000, payoutMax: 90000, premiumPayout: 90000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -8512,6 +8774,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       teacherNoShow: { apologyPoints: 10000, warningAt: 1, suspendWeekAt: 2, terminateAt: 3 },
       refund: { receivedAtFullPrice: true, remainPct: 1.0, withinDays: 7 },
       settlement: { confirmDays: 3, payDays: [15, 'end'] },
+      /* v81 · 평가지 1건 작성 보너스 포인트(관리자 설정, 기본 500P · 최대 2,000P) */
+      assess: { point: 500, maxPoint: 2000 },
       travel: { freeMinutes: 30, fee: 0 }
     };
     var KEY = 'ttokttok_fees_v1', HIST = 'ttokttok_fees_history_v1', cache = null;
@@ -8540,7 +8804,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, patch);
-      next.version = 'v80'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v81'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -9484,7 +9748,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        초기 오픈은 수도권(서울·경기·인천)부터 채우고 전국으로 넓힌다(2026-12-06 19:16 확정).
        전국 검색·프로필 구조는 그대로 두고, '먼저 열린 지역'을 정렬·안내·태그로만 표현한다.
        (결제·매칭·단가는 건드리지 않는다 — 오픈 범위는 화면 안내의 기준일 뿐이다.) */
-    var SERVICE_SCOPE_VERSION = 'v80';
+    var SERVICE_SCOPE_VERSION = 'v81';
     var OPEN_PROVINCES = ['서울', '경기', '인천'];
     var SCOPE_HUB_LABEL = '수도권';
     function isOpenProvince(province) {
@@ -16890,6 +17154,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p class="sheet-label">' + icon('doc') + '경력 요약</p>' +
         '<p class="sheet-copy">' + esc(d.career || '') + '</p>' +
       '</div>' +
+      '<div class="sheet-block" id="as81SafetyBlock">' +
+        '<p class="sheet-label">' + icon('shield-check') + '안전 · 자격 안내</p>' +
+        '<div class="sum-row"><span>면허 확인</span><b>' + (TtModel.verificationOf(t).license === 'verified' ? '확인 완료 · ' + esc(t.license) : '심사 진행 중') + '</b></div>' +
+        '<div class="sum-row"><span>배상책임보험</span><b>가입 준비 중</b></div>' +
+        '<div class="sum-row"><span>치료 기록</span><b>매 회차 일지·사진 공유</b></div>' +
+        '<p class="sheet-note">면허 진위는 <a class="as81-link" href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">한국보건의료인국가시험원 자격·면허 조회</a>와 보건복지부 의료인 면허 신고 기록으로 확인합니다. 배상책임보험은 가입 즉시 이 화면에 표시합니다.</p>' +
+      '</div>' +
       '<div class="sheet-block">' +
         '<p class="sheet-label">' + icon('shield-check') + '자격·면허</p>' +
         badgeTags +
@@ -18365,6 +18636,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       bk.couponId = '';
       renderCouponChips();
     }
+    var prefObs = !!($('#bookObserve') && $('#bookObserve').checked);
+    var prefShare = !!($('#bookRecordShare') && $('#bookRecordShare').checked);
+    try { account.bookings[0].prefs = { liveObserve: prefObs, recordShare: prefShare }; } catch (prefErr) {}
     saveAccount();
     renderAccount();
 
@@ -18394,6 +18668,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v59 · 동의서는 한 장으로 끝났는지·언제 했는지를 완료 화면에 남긴다 */
     var cs = currentConsent();
     if (cs) rows.push(['전자 동의서', '동의 완료 · ' + consentStamp(cs) + ' (문서 ' + cs.version + ')']);
+    rows.push(['라이브 참관', prefObs ? '희망 · 추후 오픈 시 우선 매칭' : '희망 안 함']);
+    rows.push(['사진·일지 공유', prefShare ? '동의 · 매 회차 공유' : '동의 안 함']);
     if (discount > 0) {
       rows.push(['정가', won(listTotal)]);
       if (usedCoupon) rows.push(['사용 쿠폰', usedCoupon.title]);
@@ -18407,7 +18683,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       TT_INTAKE.sendBooking({
         name: bk.name, phone: bk.phone, region: (bk.province + ' ' + bk.district).trim(),
         symptoms: (bk.syms || []).join(', '), wishTime: bk.dateIso ? (bk.dateLabel + ' ' + bk.time) : '',
-        passName: p.name, note: bk.address || ''
+        passName: p.name, note: [bk.address || '', (prefObs ? '라이브 참관 희망(추후 오픈)' : ''), (prefShare ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
       }).then(function (r) { var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; })
         .catch(function (err) {
           var v = $('#doneServerVal'); if (v) v.textContent = '전송 실패';
@@ -22053,7 +22329,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (sum) sum.insertAdjacentHTML('beforeend', '<div class="sum-row" id="partnerServerRow"><span>서버 접수</span><b id="partnerServerVal">전송 중…</b></div>');
       TT_INTAKE.sendTeacher({
         name: partner.name, phone: partner.phone, region: (partner.province || '') + ' ' + (partner.districts || []).join('·'),
-        field: (partner.fields || []).join(', '), career: partner.years || '', wishTime: (partner.days || []).join('·'), note: partner.intro || ''
+        field: (partner.fields || []).join(', '), career: partner.years || '', wishTime: (partner.days || []).join('·'),
+        note: [(partner.intro || ''), ($('#pObserve') && $('#pObserve').checked ? '라이브 참관 협조 가능(추후 오픈)' : ''), ($('#pRecordShare') && $('#pRecordShare').checked ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
       }).then(function (r) { var v = $('#partnerServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; })
         .catch(function () {
           var v = $('#partnerServerVal'); if (v) v.textContent = '전송 실패';
@@ -31591,6 +31868,733 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (cs) { e.preventDefault(); setCallbackStatus(cs.getAttribute('data-cb-id'), cs.getAttribute('data-cb-status')); return; }
   }, false);
 
+  /* ===================================================================
+     v81 · 간편 평가지 · 정산 대장 · 포인트 원장 · 예치금 대사 · 전자 계약
+     ─ 치료사가 1~2분에 끝내는 체크 + 0~10 슬라이드 평가지. 저장하면 포인트.
+     ─ 관리자: 정산 대장(수당 70,000 · 수수료 15,000 · 운영 5,000), 조정 이력,
+       포인트 원장, 예치금 대사.
+     ─ 선생님·보호자 전자 위탁계약 서명과 인쇄/PDF 저장.
+     ─ 실제 결제·송금·문자 발송·서버 저장은 하지 않는다(이 기기 저장).
+     =================================================================== */
+  var TT_V81 = (function () {
+    var AS_KEY = 'ttokttok_assess_v1', PT_KEY = 'ttokttok_point_ledger_v1';
+    var DP_KEY = 'ttokttok_deposit_v1', CT_KEY = 'ttokttok_contract_v1', ADJ_KEY = 'ttokttok_settle_adj_v1';
+    var SEED_KEY = 'ttokttok_assess_seed_v1';
+
+    var ITEMS = [
+      { key: 'pain', label: '통증 정도', scale: '0 없음 · 10 심함', better: 'down' },
+      { key: 'motion', label: '움직임·관절가동', scale: '0 어려움 · 10 편함', better: 'up' },
+      { key: 'balance', label: '균형·보행', scale: '0 불안정 · 10 안정', better: 'up' },
+      { key: 'adl', label: '일상동작 수행도', scale: '0 어려움 · 10 혼자서', better: 'up' }
+    ];
+    var ZONES = ['허리', '목', '어깨', '팔·손목', '무릎', '발목·발', '고관절'];
+    var FLAGS = ['낙상 위험', '어지럼', '고혈압·심장', '수술 부위', '골다공증', '보호자 동석 필요', '통증 심하면 중단'];
+    var GOALS = ['혼자 서기', '화장실 가기', '계단 오르기', '산책 30분', '장보기', '밤에 덜 뒤척이기'];
+    var ADJ_REASONS = ['누락 회차 보정', '이동·대기비 추가', '지연 보상', '과오 지급 회수', '기타 조정'];
+
+    function read(key, dflt) {
+      try { var raw = SafeStorage.getItem(ttDataKey(key)); if (raw) return JSON.parse(raw); } catch (e) {}
+      return dflt;
+    }
+    function write(key, val) {
+      try { SafeStorage.setItem(ttDataKey(key), JSON.stringify(val)); return true; } catch (e) { return false; }
+    }
+    function nowIso() { return new Date().toISOString(); }
+    function records() {
+      var l = read(AS_KEY, []);
+      if (!Array.isArray(l)) return [];
+      /* 최신 기록이 먼저 — 저장 순서·시드 순서와 무관하게 같은 화면을 보여 준다. */
+      return l.slice().sort(function (a, b) { return String((b && b.at) || '').localeCompare(String((a && a.at) || '')); });
+    }
+    function pts(n) { return (Math.round(Number(n) || 0)).toLocaleString('ko-KR') + 'P'; }
+    function pointParam() {
+      var p = Number(TT_FEES.get('assess.point', 500));
+      return isFinite(p) ? Math.min(2000, Math.max(0, Math.round(p))) : 500;
+    }
+    function patientNames() {
+      var out = [];
+      function add(n) { n = String(n || '').trim(); if (n && out.indexOf(n) === -1) out.push(n); }
+      (partner.schedule || []).forEach(function (s) { add(s.patient); });
+      (partner.journals || []).forEach(function (j) { add(j.patient); });
+      records().forEach(function (r) { add(r.patient); });
+      add(DEMO_PATIENT);
+      return out;
+    }
+    function currentPatient() {
+      var sel = $('#qlPatient');
+      return (sel && sel.value) || patientNames()[0] || DEMO_PATIENT;
+    }
+    function kindOfPatient(name) {
+      return records().some(function (r) { return r.patient === name && r.kind === 'init'; }) ? 'follow' : 'init';
+    }
+
+    /* ----- 첫 화면용 예시 기록(이 기기에 한 번만) ----- */
+    function seedOnce() {
+      var done = false;
+      try { done = !!SafeStorage.getItem(ttDataKey(SEED_KEY)); } catch (e) { done = false; }
+      if (done) return;
+      var list = records();
+      if (!list.length) {
+        list = [
+          { id: 'as81-seed-1', patient: DEMO_PATIENT, kind: 'init', round: 1, date: '2026.11.26',
+            at: '2026-11-26T10:20:00.000Z', teacherId: 'park', teacherName: '박서준',
+            scores: { pain: 7, motion: 3, balance: 4, adl: 3 }, zones: ['무릎', '허리'],
+            flags: ['낙상 위험'], goals: ['혼자 서기'],
+            memo: '계단 내려올 때 무릎이 무너지고 통증 7점. 집 안 손잡이 설치를 권함.', pointAwarded: 500, source: 'seed' },
+          { id: 'as81-seed-2', patient: DEMO_PATIENT, kind: 'follow', round: 2, date: '2026.12.05',
+            at: '2026-12-05T10:35:00.000Z', teacherId: 'park', teacherName: '박서준',
+            scores: { pain: 4, motion: 6, balance: 6, adl: 5 }, zones: ['무릎'],
+            flags: [], goals: ['혼자 서기', '계단 오르기'],
+            memo: '계단에서 무릎 흔들림이 줄었고 통증 4점. 다음 회차는 계단 오르기를 늘림.', pointAwarded: 500, source: 'seed' }
+        ];
+        write(AS_KEY, list);
+        write(PT_KEY, [
+          { id: 'pt-seed-1', at: '2026-11-26T10:20:00.000Z', who: 'teacher', kind: 'assessment', points: 500, ref: 'as81-seed-1', note: '초기 평가지 · ' + DEMO_PATIENT },
+          { id: 'pt-seed-2', at: '2026-12-05T10:35:00.000Z', who: 'teacher', kind: 'assessment', points: 500, ref: 'as81-seed-2', note: '추후 평가 2회 · ' + DEMO_PATIENT }
+        ]);
+      }
+      try { SafeStorage.setItem(ttDataKey(SEED_KEY), '1'); } catch (e) {}
+    }
+
+    /* ----- 평가지 입력 ----- */
+    var st = null;
+    function blank(kind) {
+      return { kind: kind || 'init', patient: currentPatient(), scores: { pain: 5, motion: 5, balance: 5, adl: 5 },
+        zones: [], flags: [], goals: [], memo: '' };
+    }
+    function open(kind) {
+      var name = currentPatient();
+      var effective = kindOfPatient(name);
+      st = blank(effective);
+      st.patient = name;
+      var t = $('#assessTitle'), d = $('#assessDesc'), k = $('#assessKind');
+      if (t) t.textContent = effective === 'init' ? '초기 평가지' : '추후 평가';
+      if (d) d.textContent = effective === 'init'
+        ? '첫 방문 평가를 1~2분에 정리해요. 슬라이드와 체크만 하면 됩니다.'
+        : '같은 항목으로 다시 재어 초기 평가와 변화를 비교해요. 1~2분이면 끝나요.';
+      if (k) k.textContent = effective === 'init' ? '첫 방문 · 초기' : '추후 평가 · ' + (records().filter(function (r) { return r.patient === name; }).length + 1) + '회차';
+      renderForm();
+      openSheetEl('#assessSheet');
+      try { window.__ttokttokAssess81open = { kind: effective, patient: name }; } catch (e) {}
+      return st;
+    }
+    function chipHtml(label, on, attr, val) {
+      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" ' + attr + '="' + esc(val) + '" aria-pressed="' + (!!on) + '">' + esc(label) + '</button>';
+    }
+    function renderForm() {
+      if (!st) return;
+      var sel = $('#assessPatient');
+      if (sel) {
+        var names = patientNames();
+        sel.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+        sel.value = st.patient;
+      }
+      ITEMS.forEach(function (it) {
+        var inp = $('#as81_' + it.key), val = $('#as81v_' + it.key);
+        if (inp) inp.value = String(st.scores[it.key]);
+        if (val) val.textContent = String(st.scores[it.key]);
+      });
+      var z = $('#as81Zones');
+      if (z) z.innerHTML = ZONES.map(function (x) { return chipHtml(x, st.zones.indexOf(x) !== -1, 'data-as81-zone', x); }).join('');
+      var fl = $('#as81Flags');
+      if (fl) fl.innerHTML = FLAGS.map(function (x) { return chipHtml(x, st.flags.indexOf(x) !== -1, 'data-as81-flag', x); }).join('');
+      var g = $('#as81Goals');
+      if (g) g.innerHTML = GOALS.map(function (x) { return chipHtml(x, st.goals.indexOf(x) !== -1, 'data-as81-goal', x); }).join('');
+      var m = $('#as81Memo');
+      if (m && document.activeElement !== m) m.value = st.memo || '';
+      var pn = $('#as81PointNote');
+      if (pn) pn.innerHTML = '작성 완료하면 선생님께 <b>' + pts(pointParam()) + '</b>가 적립돼요. <span class="fs-micro">(관리자 설정값 · 기본 500P)</span>';
+      var lm = $('#as81LastMini');
+      if (lm) {
+        var prev = records().filter(function (r) { return r.patient === st.patient; })[0];
+        lm.textContent = prev
+          ? ('직전 ' + (prev.kind === 'init' ? '초기 평가' : '추후 ' + (prev.round - 1) + '회') + ' · ' + prev.date + ' · 통증 ' + prev.scores.pain + '점')
+          : '이 환자의 첫 평가예요. 초기 평가지로 저장됩니다.';
+      }
+    }
+    function toggleIn(list, v) {
+      var i = list.indexOf(v);
+      if (i === -1) list.push(v); else list.splice(i, 1);
+      return list;
+    }
+    function setScore(key, v) {
+      if (!st) return;
+      var n = Math.max(0, Math.min(10, Math.round(Number(v) || 0)));
+      st.scores[key] = n;
+      var val = $('#as81v_' + key);
+      if (val) val.textContent = String(n);
+    }
+    function award(rec) {
+      var point = pointParam();
+      if (point <= 0) return 0;
+      var led = pointLedgerRaw();
+      if (led.some(function (e) { return e.kind === 'assessment' && e.ref === rec.id; })) return 0;
+      led.unshift({ id: 'pt-' + Date.now(), at: nowIso(), who: 'teacher', kind: 'assessment', points: point,
+        ref: rec.id, note: (rec.kind === 'init' ? '초기 평가지' : '추후 평가 ' + rec.round + '회') + ' · ' + rec.patient });
+      write(PT_KEY, led.slice(0, 400));
+      return point;
+    }
+    function save() {
+      if (!st) return { ok: false, error: 'no_state' };
+      var name = ($('#assessPatient') && $('#assessPatient').value) || st.patient;
+      var list = records();
+      var mine = list.filter(function (r) { return r.patient === name; });
+      var kind = mine.some(function (r) { return r.kind === 'init'; }) ? 'follow' : 'init';
+      var memo = ($('#as81Memo') && $('#as81Memo').value) || '';
+      var rec = {
+        id: 'as81-' + Date.now(), patient: name, kind: kind, round: mine.length + 1,
+        date: todayLabel(), at: nowIso(), teacherId: partner.teacherId || 'park',
+        teacherName: partner.name || '박서준',
+        scores: { pain: st.scores.pain, motion: st.scores.motion, balance: st.scores.balance, adl: st.scores.adl },
+        zones: st.zones.slice(), flags: st.flags.slice(), goals: st.goals.slice(0, 3),
+        memo: String(memo).slice(0, 60), source: 'app'
+      };
+      var got = award(rec);
+      rec.pointAwarded = got;
+      list.unshift(rec);
+      write(AS_KEY, list);
+      st = null;
+      closeSheetEl('#assessSheet');
+      renderAll();
+      toast(got > 0 ? ('평가지 저장 · 보호자에게 공유했어요. ' + pts(got) + ' 적립') : '평가지 저장 · 보호자에게 공유했어요.');
+      var out = { ok: true, id: rec.id, kind: kind, round: rec.round, patient: name, scores: rec.scores, points: got };
+      try { window.__ttokttokAssess81 = out; } catch (e) {}
+      return { ok: true, record: rec, points: got };
+    }
+
+    /* ----- 변화 계산 ----- */
+    function deltaOf(key, from, to) {
+      if (from == null || to == null) return null;
+      var d = Number(to) - Number(from);
+      if (!d) return { d: 0, label: '변화 없음', cls: 'is-same' };
+      var better = key === 'pain' ? d < 0 : d > 0;
+      return { d: d, label: (d > 0 ? '+' : '') + d, cls: better ? 'is-good' : 'is-bad' };
+    }
+    function scoreCell(it, latest, base) {
+      var v = Number(latest.scores[it.key]);
+      var dl = base && base.id !== latest.id ? deltaOf(it.key, base.scores[it.key], v) : null;
+      return '<div class="as81-score"><span>' + esc(it.label) + '</span><b>' + v + '<small>/10</small></b>' +
+        (dl ? '<em class="' + dl.cls + '">' + esc(dl.label) + '</em>' : '') + '</div>';
+    }
+    function scoreGrid(latest, base) {
+      return '<div class="as81-sum">' + ITEMS.map(function (it) { return scoreCell(it, latest, base); }).join('') + '</div>';
+    }
+    function flagHtml(r) {
+      var out = (r.flags || []).map(function (x) { return '<span class="as81-flag">' + esc(x) + '</span>'; }).join('');
+      out += (r.zones || []).map(function (x) { return '<span class="as81-tagz">' + esc(x) + '</span>'; }).join('');
+      return out ? '<div class="mt-6">' + out + '</div>' : '';
+    }
+    function dateWithDay(label) {
+      var t = String(label || '');
+      if (!t) return '';
+      var wd = '';
+      try { wd = TtModel.weekdayOf(t.replace(/\./g, '-')) || ''; } catch (e) { wd = ''; }
+      return t + (wd ? ' (' + wd + ')' : '');
+    }
+    function histHead(r, prev) {
+      var kindLabel = r.kind === 'init' ? '초기' : '추후 ' + (r.round - 1) + '회';
+      return '<div class="as81-hist-head"><b>' + esc(r.date) + ' · ' + esc(kindLabel) + '</b>' +
+        '<span>' + esc(r.teacherName || '담당 선생님') + '</span></div>';
+    }
+    function histRows(r, base) {
+      return ITEMS.map(function (it) {
+        var v = Number(r.scores[it.key]);
+        var dl = base && base.id !== r.id ? deltaOf(it.key, base.scores[it.key], v) : null;
+        return '<div class="as81-row"><div class="as81-row-top"><span>' + esc(it.label) + ' · ' + esc(it.scale) + '</span>' +
+          '<span><b>' + v + '</b>/10' + (dl ? ' <em class="' + dl.cls + ' as81-delta">' + esc(dl.label) + '</em>' : '') + '</span></div>' +
+          '<div class="as81-bar' + (it.key === 'pain' ? ' is-pain' : '') + '"><i style="width:' + (v * 10) + '%"></i></div></div>';
+      }).join('');
+    }
+
+    /* ----- 선생님 화면 카드 ----- */
+    function renderTeacherCard() {
+      var box = $('#as81TeacherList');
+      if (!box) return;
+      var name = currentPatient();
+      var list = records().filter(function (r) { return r.patient === name; });
+      var chip = $('#as81TeacherChip');
+      if (chip) chip.textContent = list.length + '건';
+      if (!list.length) {
+        box.innerHTML = '<div class="as81-empty">아직 평가지가 없어요. 첫 방문이면 <b>초기 평가지</b>부터 1~2분에 남겨 주세요.</div>';
+      } else {
+        var base = list.filter(function (r) { return r.kind === 'init'; })[0] || list[list.length - 1];
+        var last = list[0];
+        box.innerHTML = '<div class="as81-hist"><div class="as81-hist-head"><b>' + esc(dateWithDay(last.date)) + ' · 최근 기록</b>' +
+          '<span>' + esc(dateWithDay(base.date)) + ' 초기 대비</span></div>' + scoreGrid(last, base) +
+          (last.memo ? '<p class="fine mt-8">' + esc(last.memo) + '</p>' : '') + flagHtml(last) + '</div>';
+      }
+      var ib = $('#as81InitBtn');
+      if (ib) ib.textContent = list.some(function (r) { return r.kind === 'init'; }) ? '초기 평가지 보기' : '초기 평가지 작성';
+      var fb = $('#as81FollowBtn');
+      if (fb) fb.textContent = list.length ? '+ 추후 평가 (' + (list.length + 1) + '회)' : '+ 추후 평가';
+    }
+
+    /* ----- 보호자 화면 카드 ----- */
+    function renderGuardianCard() {
+      var card = $('#as81GuardianCard');
+      if (!card) return;
+      var list = records().filter(function (r) { return r.patient === DEMO_PATIENT; });
+      if (!list.length) { card.hidden = true; card.innerHTML = ''; return; }
+      card.hidden = false;
+      var base = list.filter(function (r) { return r.kind === 'init'; })[0] || list[list.length - 1];
+      var last = list[0];
+      var chip = $('#as81GuardianChip');
+      if (chip) chip.textContent = (base.id === last.id) ? '초기 평가' : '초기 대비';
+      var body = $('#as81GuardianBody');
+      if (body) {
+        body.innerHTML = scoreGrid(last, base) +
+          '<p class="fine mt-8">' + esc(dateWithDay(base.date)) + ' 초기 평가 · ' + esc(dateWithDay(last.date)) + ' 최근 평가 · 기록 ' + list.length + '회</p>' +
+          (last.memo ? '<p class="fine" class="as81-note-tight">' + esc(last.memo) + '</p>' : '');
+      }
+      var cnt = $('#as81GuardianCount');
+      if (cnt) cnt.textContent = list.length + '회';
+    }
+
+    /* ----- 평가 기록 시트 ----- */
+    function openHistory() {
+      renderHistory();
+      openSheetEl('#assessHistorySheet');
+      try { window.__ttokttokAssess81history = { patient: DEMO_PATIENT, count: records().length }; } catch (e) {}
+    }
+    function renderHistory() {
+      var body = $('#as81HistoryBody');
+      if (!body) return;
+      var name = currentPatient();
+      var list = records().filter(function (r) { return r.patient === name; }).slice().reverse();
+      if (!list.length) {
+        body.innerHTML = '<div class="as81-empty">아직 평가 기록이 없어요. 첫 방문에서 선생님이 초기 평가지(1~2분)를 남기면 여기에 쌓여요.</div>';
+        return;
+      }
+      var base = list[0];
+      body.innerHTML = list.map(function (r, i) {
+        var prev = i > 0 ? list[i - 1] : null;
+        return '<div class="as81-hist">' + histHead(r, prev) + histRows(r, base) +
+          (prev ? '<p class="fine mt-6">직전 기록 대비 변화는 위 점수 옆에 표시했어요.</p>' : '') +
+          flagHtml(r) + (r.memo ? '<p class="fine mt-8">' + esc(r.memo) + '</p>' : '') + '</div>';
+      }).join('');
+    }
+
+    /* ----- 포인트 원장 ----- */
+    function pointLedgerRaw() { var l = read(PT_KEY, []); return Array.isArray(l) ? l : []; }
+    function teacherSettlePoints() {
+      var c = TT_FEES.config(), rate = Number(c.points.p8) || 0, out = [];
+      (partner.ledger || []).forEach(function (r) {
+        var g = Number(r.grossAmount) || 0;
+        if (g <= 0) return;
+        out.push({ id: 'stlpt-' + r.id, at: String(r.visitDate || '') + 'T00:00:00.000Z', who: 'teacher', kind: 'settle',
+          points: Math.round(g * rate), ref: r.id, date: r.visitDate || '', note: '회차 정산 적립 ' + Math.round(rate * 100) + '% · ' + (r.patient || '') });
+      });
+      return out;
+    }
+    function patientPointEntries() {
+      var c = TT_FEES.config(), out = [], now = Date.now();
+      ((account && account.receipts) || []).forEach(function (r) {
+        if (!r || (r.status !== 'paid' && r.status !== '무료')) return;
+        var amt = Number(r.amount) || 0;
+        var passId = /12/.test(String(r.item)) ? 'p12' : (/8/.test(String(r.item)) ? 'p8' : (/4/.test(String(r.item)) ? 'p4' : ''));
+        var rate = passId ? (Number(c.points[passId]) || 0) : 0;
+        if (!rate || amt <= 0) return;
+        var at = parseYmd(r.date), due = at ? at.getTime() + Number(c.points.delayDays) * 86400000 : now;
+        out.push({ id: 'pp-' + r.id, at: (r.date || '').replace(/\./g, '-') + 'T00:00:00.000Z', date: r.date, who: 'patient',
+          kind: 'patient', points: Math.round(amt * rate), ref: r.no || r.id,
+          note: '회차권 적립 ' + Math.round(rate * 100) + '% · ' + (r.item || ''), pending: due > now });
+      });
+      return out;
+    }
+    function summary() {
+      var settle = teacherSettlePoints().reduce(function (s, e) { return s + (Number(e.points) || 0); }, 0);
+      var assess = pointLedgerRaw().filter(function (e) { return e.kind === 'assessment'; }).reduce(function (s, e) { return s + (Number(e.points) || 0); }, 0);
+      var pt = { available: 0, pending: 0 };
+      try { pt = pointSummary80(); } catch (e) {}
+      return { patientAvailable: pt.available || 0, patientPending: pt.pending || 0,
+        teacherSettle: settle, teacherAssess: assess, teacherTotal: settle + assess };
+    }
+
+    /* ----- 정산 대장 ----- */
+    /* 회당 구성: 결제 − 수당 = 남는 돈을 수수료(고정 15,000) → 운영·결제(5,000) 순서로 나눈다. */
+    function breakdown(gross, payout) {
+      var c = TT_FEES.config();
+      var rest = Math.max(0, Number(gross) - Number(payout));
+      var fee = Math.min(Number(c.platformFee) || 15000, rest);
+      return { fee: fee, op: Math.max(0, rest - fee) };
+    }
+    function ledgerRows() {
+      return (partner.ledger || []).filter(function (r) { return Number(r.grossAmount) > 0; })
+        .slice().sort(function (a, b) { return String(b.visitDate || '').localeCompare(String(a.visitDate || '')); });
+    }
+    function adjustments() { var l = read(ADJ_KEY, []); return Array.isArray(l) ? l : []; }
+    function adjFor(id) {
+      return adjustments().filter(function (a) { return a.ledgerId === id; }).reduce(function (s, a) { return s + (Number(a.amount) || 0); }, 0);
+    }
+    function addAdjustment(ledgerId, amount, reason) {
+      var amt = Math.round(Number(amount) || 0);
+      if (!ledgerId || !amt) return { ok: false, error: 'invalid' };
+      var row = ledgerRows().filter(function (r) { return r.id === ledgerId; })[0];
+      if (!row) return { ok: false, error: 'no_row' };
+      var list = adjustments();
+      var before = (Number(row.netAmount || row.payoutAmount) || 0) + adjFor(ledgerId);
+      list.unshift({ id: 'adj-' + Date.now(), at: nowIso(), ledgerId: ledgerId, no: row.reservationNo || row.no || '',
+        patient: row.patient || '', amount: amt, reason: reason || '기타 조정', before: before, after: before + amt });
+      write(ADJ_KEY, list.slice(0, 200));
+      renderAdmin();
+      toast('정산 조정을 기록했어요 · ' + (amt > 0 ? '+' : '') + TT_FEES.won0(amt));
+      try { window.__ttokttokAdj81 = { ok: true, ledgerId: ledgerId, amount: amt, after: before + amt }; } catch (e) {}
+      return { ok: true, amount: amt };
+    }
+    function renderAdmin() {
+      if (!TT_ADMIN.isAdmin()) return;
+      var c = TT_FEES.config();
+      var rows = ledgerRows();
+      var tGross = 0, tPayout = 0, tFee = 0, tOp = 0, tAdj = 0;
+      rows.forEach(function (r) {
+        var g = Number(r.grossAmount) || 0, pay = Number(r.netAmount || r.payoutAmount) || 0;
+        var cut = breakdown(g, pay), adj = adjFor(r.id);
+        tGross += g; tPayout += pay; tFee += cut.fee; tOp += cut.op; tAdj += adj;
+      });
+      var settleBox = $('#adminSettle81');
+      if (settleBox) {
+        var show = rows.slice(0, 8).map(function (r) {
+          var g = Number(r.grossAmount) || 0, pay = Number(r.netAmount || r.payoutAmount) || 0;
+          var cut = breakdown(g, pay), fee = cut.fee, op = cut.op, adj = adjFor(r.id);
+          return '<div class="as81-ledger-row"><span>' + esc(String(r.visitDate || '').replace(/-/g, '.')) + '<br><span class="fs-micro">' + esc(r.patient || r.reservationNo || '') + '</span></span>' +
+            '<span class="r"><b>' + TT_FEES.won0(g) + '</b></span>' +
+            '<span class="r"><b>' + TT_FEES.won0(pay + adj) + '</b>' + (adj ? '<br><span class="fs-micro">조정 ' + (adj > 0 ? '+' : '') + TT_FEES.won0(adj) + '</span>' : '') + '</span>' +
+            '<span class="r">수수료 ' + TT_FEES.won0(fee) + '<br><span class="fs-micro">운영 ' + TT_FEES.won0(op) + '</span></span></div>';
+        }).join('');
+        settleBox.innerHTML = '<div class="as81-ledger"><div class="as81-ledger-row is-head"><span>방문일</span><span class="r">결제</span><span class="r">수당</span><span class="r">구성</span></div>' +
+          (show || '<div class="as81-empty">정산할 회차가 없어요.</div>') +
+          '<div class="as81-total"><span>합계 · ' + rows.length + '회<small>수당 ' + TT_FEES.won0(tPayout + tAdj) + ' · 수수료 ' + TT_FEES.won0(tFee) + ' · 운영 ' + TT_FEES.won0(tOp) + '</small></span><b>' + TT_FEES.won0(tGross) + '</b></div></div>' +
+          '<div class="as81-adj-form">' +
+          '<select id="as81AdjRow" aria-label="조정할 정산 회차">' + rows.slice(0, 20).map(function (r) {
+            return '<option value="' + esc(r.id) + '">' + esc(String(r.visitDate || '').replace(/-/g, '.')) + ' · ' + esc(r.patient || r.reservationNo || '') + ' · ' + TT_FEES.won0(r.netAmount || r.payoutAmount) + '</option>';
+          }).join('') + '</select>' +
+          '<select id="as81AdjReason" aria-label="조정 사유">' + ADJ_REASONS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') + '</select>' +
+          '<input id="as81AdjAmt" type="number" inputmode="numeric" autocomplete="off" step="1000" placeholder="조정 금액(원, 회수는 -)" aria-label="조정 금액">' +
+          '<button class="btn btn-outline btn-sm" type="button" id="as81AdjSave">조정 기록</button></div>' +
+          '<p class="as81-sec-note">원장을 덮지 않고 조정 이력으로만 남겨요. 조정은 수당 지급액에 더해집니다(회수는 -).</p>' +
+          '<div id="as81AdjList">' + (adjustments().length ? adjustments().slice(0, 5).map(function (a) {
+            return '<div class="as81-deposit-row"><span>' + esc(String(a.at).replace('T', ' ').slice(0, 16)) + ' · ' + esc(a.reason) + '</span><b>' + (a.amount > 0 ? '+' : '') + TT_FEES.won0(a.amount) + '</b></div>';
+          }).join('') : '') + '</div>';
+      }
+      var ptBox = $('#adminPoint81');
+      if (ptBox) {
+        var s = summary();
+        var all = patientPointEntries().concat(teacherSettlePoints(), pointLedgerRaw()).sort(function (a, b) {
+          return String(b.at || '').localeCompare(String(a.at || ''));
+        }).slice(0, 12);
+        ptBox.innerHTML = '<div class="as81-ledger">' +
+          '<div class="as81-ledger-row is-head"><span>일자</span><span>구분</span><span class="r">포인트</span><span class="r">대상</span></div>' +
+          (all.length ? all.map(function (e) {
+            var label = e.kind === 'assessment' ? '평가지 보너스' : (e.kind === 'settle' ? '정산 적립' : (e.kind === 'patient' ? '회차권 적립' : '조정'));
+            return '<div class="as81-ledger-row"><span>' + esc(String(e.date || e.at || '').slice(0, 10).replace(/-/g, '.')) + '<br><span class="fs-micro">' + esc(String(e.note || '').slice(0, 22)) + '</span></span>' +
+              '<span>' + esc(label) + '</span><span class="r"><b>' + pts(e.points) + '</b></span>' +
+              '<span class="r">' + esc(e.who === 'patient' ? '환자' : '선생님') + (e.pending ? '<br><span class="fs-micro">적립 예정</span>' : '') + '</span></div>';
+          }).join('') : '<div class="as81-empty">포인트 기록이 아직 없어요.</div>') +
+          '<div class="as81-total"><span>잔액 · 환자 ' + pts(s.patientAvailable) + '<small>적립 예정 ' + pts(s.patientPending) + '</small></span><b>' + pts(s.teacherTotal) + '</b></div>' +
+          '<p class="as81-sec-note">선생님 = 정산 적립 ' + pts(s.teacherSettle) + ' + 평가지 보너스 ' + pts(s.teacherAssess) + '. 5,000P부터 월 1회 출금 신청(본인 계좌) 기준이에요.</p></div>' +
+          '<div class="card mt-10" id="adminAssessParam81"><div class="card-head mb-6"><h2>평가지 포인트</h2><span class="status">설정값</span></div>' +
+          '<p class="cc-line">평가지 1건을 저장할 때 선생님께 적립할 포인트예요. 기본 500P, 최대 2,000P.</p>' +
+          '<div class="as81-adj-form"><input id="as81PointParam" type="number" inputmode="numeric" autocomplete="off" min="0" max="2000" step="100" value="' + pointParam() + '" aria-label="평가지 포인트"><button class="btn btn-teal btn-sm" type="button" id="as81PointSave">포인트 설정 저장</button></div></div>';
+      }
+      var dpBox = $('#adminDeposit81');
+      if (dpBox) {
+        var dp = depositState();
+        var diffCls = dp.diff === 0 ? 'is-ok' : 'is-short';
+        dpBox.innerHTML = '<div class="as81-ledger"><div class="as81-deposit">' +
+          '<div class="as81-deposit-row"><span>선생님 적립 잔액</span><b>' + pts(dp.teacherPoints) + '</b></div>' +
+          '<div class="as81-deposit-row"><span>예치 필요액 (' + Math.round(dp.backingPct * 100) + '%)</span><b>' + TT_FEES.won0(dp.required) + '</b></div>' +
+          '<div class="as81-deposit-row"><span>예치 잔액 (기록)</span><b>' + (dp.recorded ? TT_FEES.won0(dp.balance) : '기록 전') + '</b></div>' +
+          '<div class="as81-deposit-row"><span>차액</span><b class="' + diffCls + '">' + (dp.recorded ? ((dp.diff > 0 ? '+' : '') + TT_FEES.won0(dp.diff)) : '—') + '</b></div></div>' +
+          '<div class="as81-adj-form"><input id="as81DepBal" type="number" inputmode="numeric" autocomplete="off" step="1000" placeholder="예치 잔액(원)" value="' + (dp.recorded ? dp.balance : '') + '" aria-label="예치 잔액">' +
+          '<button class="btn btn-teal btn-sm" type="button" id="as81DepSave">예치 잔액 기록</button></div>' +
+          '<p class="as81-sec-note">적립액 100%를 정산 전용 계좌에 현금으로 보관하고, 월 마감 때 적립 잔액과 예치 잔액을 대사하는 원칙이에요. 전용 계좌는 대표님 확정 전이라 잔액은 직접 기록합니다.</p></div>';
+      }
+      var ctBox = $('#adminContract81');
+      if (ctBox) {
+        var docs = contractDocs(), signed = contracts();
+        ctBox.innerHTML = '<div class="as81-ledger">' + ['teacher', 'guardian'].map(function (k) {
+          var latest = signed.filter(function (x) { return x.kind === k; })[0];
+          return '<div class="as81-deposit-row"><span>' + esc(docs[k].title) + '<br><span class="fs-micro">' + esc(latest ? (String(latest.at).slice(0, 10).replace(/-/g, '.') + ' · ' + latest.signedName + ' 서명') : '서명 전') + '</span></span>' +
+            '<button class="chip" type="button" data-as81-ct="' + k + '">' + (latest ? '보기' : '계약서 열기') + '</button></div>';
+        }).join('') + '<p class="as81-sec-note">서명 기록은 이 기기에 남고, 인쇄·PDF로 보관할 수 있어요. 표준 위탁계약서 확정 전 초안입니다.</p></div>';
+      }
+    }
+    function depositState() {
+      var c = TT_FEES.config();
+      var s = summary();
+      var dp = read(DP_KEY, null) || {};
+      var backingPct = Number(c.points.depositBackingPct) || 1;
+      var required = Math.round(s.teacherTotal * backingPct);
+      var recorded = !!dp.recordedAt;
+      var balance = Number(dp.balance) || 0;
+      return { teacherPoints: s.teacherTotal, required: required, balance: balance, recorded: recorded,
+        diff: recorded ? balance - required : 0, backingPct: backingPct };
+    }
+    function saveDeposit(amount) {
+      var v = Math.max(0, Math.round(Number(amount) || 0));
+      write(DP_KEY, { balance: v, recordedAt: nowIso() });
+      renderAdmin();
+      toast('예치 잔액을 기록했어요 · ' + TT_FEES.won0(v));
+      try { window.__ttokttokDeposit81 = { ok: true, balance: v }; } catch (e) {}
+      return { ok: true, balance: v };
+    }
+    function savePointParam(v) {
+      var n = Math.min(2000, Math.max(0, Math.round(Number(v) || 0)));
+      TT_FEES.update({ assess: { point: n } }, { actor: 'admin', reason: '평가지 포인트 설정 변경' });
+      TT_FEES.reload();
+      renderAdmin();
+      toast('평가지 포인트를 ' + pts(n) + '(으)로 저장했어요.');
+      return n;
+    }
+
+    /* ----- 전자 계약 ----- */
+    function contractDocs() {
+      return {
+        teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v81.1', items: [
+          '똑똑쌤은 회당 결제액 90,000원(부가세 포함) 중 선생님 수당 70,000원을 지급하고, 플랫폼 수수료는 회당 15,000원 고정입니다.',
+          '운영·세무·결제 비용 5,000원은 똑똑쌤이 부담합니다. 회차권 할인으로 결제액이 낮아져도 약속한 수당을 비율로 깎지 않습니다.',
+          '정산은 회차 완료 D+3일에 확정되고, 매월 15일과 말일에 지급합니다.',
+          '포인트는 결제 시 50%, 회차 8할 이상 완주 시 나머지 50%를 적립하며, 5,000P부터 월 1회 본인 계좌로 출금을 신청할 수 있습니다.',
+          '평가지·일지 작성 보너스 포인트는 관리자 설정값(기본 500P, 최대 2,000P)을 따릅니다.',
+          '회차권은 똑똑쌤에 귀속되며, 환자·선생님의 개인 연락처를 서로 공개하지 않고 직거래를 금지합니다. 위반 시 배정 제한·계약 해지 사유가 됩니다.',
+          '환자 노쇼 시 이동·대기비 20,000원을 지급하고, 선생님 노쇼 시 해당 회차 수당은 0원이며 경고·배정 정지 기준을 따릅니다.',
+          '치료 기록·사진은 보호자 동의 범위에서 공유하며, 개인정보는 서비스 제공 목적 범위에서만 처리하고 계약 종료 시 관련 법령에 따라 보관·파기합니다.'
+        ] },
+        guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '보호자', version: 'v81.1', items: [
+          '방문재활 서비스는 1회 60분을 기준으로 하며, 회당 90,000원(부가세 포함)입니다.',
+          '첫 1:1 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료입니다.',
+          '치료 일지·사진·다음 방문 계획은 보호자 동의 범위에서 공유하며, 동의는 언제든 철회할 수 있습니다.',
+          '라이브 참관(실시간 영상)은 추후 오픈 예정이며, 지금은 희망 여부만 접수합니다.',
+          '회차권은 똑똑쌤에 귀속되고, 선생님 교체 시 남은 회차가 위약금 없이 이관됩니다.',
+          '중도 환불은 받은 회차는 정가로 계산하고 남은 회차는 결제일 기준 7일 이내 100% 환불합니다.',
+          '개인정보(이름·연락처·방문 주소·건강 기록)는 매칭과 방문 진행, 안전 관리 목적으로만 사용합니다.',
+          '응급 상황에서는 보호자에게 먼저 연락하고, 필요 시 119 이송에 협조합니다.'
+        ] }
+      };
+    }
+    function contracts() { var l = read(CT_KEY, []); return Array.isArray(l) ? l : []; }
+    function latestContract(kind) { return contracts().filter(function (x) { return x.kind === kind; })[0] || null; }
+    var openKind = 'teacher';
+    function openContract(kind) {
+      openKind = kind === 'guardian' ? 'guardian' : 'teacher';
+      renderContract();
+      openSheetEl('#contractSheet');
+      try { window.__ttokttokContract81open = { kind: openKind }; } catch (e) {}
+    }
+    function renderContract() {
+      var doc = contractDocs()[openKind], signed = latestContract(openKind);
+      var title = $('#contractTitle'), desc = $('#contractDesc');
+      if (title) title.textContent = doc.title;
+      if (desc) desc.textContent = '문서 ' + doc.version + ' · ' + doc.who + '용. 화면에서 서명하면 이 기기에 기록이 남고 인쇄·PDF로 보관할 수 있어요.';
+      var body = $('#as81ContractBody');
+      if (!body) return;
+      var items = '<div class="as81-doc-title">' + esc(doc.title) + '</div>' +
+        '<p class="as81-doc-meta">문서 ' + esc(doc.version) + ' · 시행 2026.12.07 · 똑똑쌤 (대표 임현수)</p>' +
+        '<ul class="as81-contract-items">' + doc.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      var sign;
+      if (signed) {
+        sign = '<div class="as81-sign-stamp"><b>서명 완료 · ' + esc(signed.signedName) + '</b>' +
+          '<span>' + esc(String(signed.at).replace('T', ' ').slice(0, 16)) + ' · ' + esc(signed.version) + '</span>' +
+          '<span>전자서명 확인번호 ' + esc(signed.code || '-') + '</span></div>' +
+          '<div class="as81-sign-box"><p class="sheet-label">다시 서명</p>' +
+          '<label for="ct81Name">이름</label><input class="input" id="ct81Name" type="text" maxlength="20" autocomplete="name" value="' + esc(signed.signedName) + '">' +
+          '<label class="consent" for="ct81Agree"><input type="checkbox" id="ct81Agree"><span>내용을 다시 확인했고, 새로 서명합니다.</span></label>' +
+          '<p class="as81-sec-note">다시 서명하면 최신 서명으로 바뀌고 이전 기록은 남아요.</p></div>';
+      } else {
+        sign = '<div class="as81-sign-box"><p class="sheet-label">전자 서명</p>' +
+          '<label for="ct81Name">이름</label><input class="input" id="ct81Name" type="text" maxlength="20" autocomplete="name" placeholder="예: 박서준">' +
+          '<label class="consent" for="ct81Agree"><input type="checkbox" id="ct81Agree"><span>위 내용을 확인했고 전자 서명에 동의합니다. (이름·서명 시각·문서 버전이 기록됩니다.)</span></label>' +
+          '<p class="as81-sec-note">전자문서법상 전자 서명으로 기록돼요. 인쇄·PDF로 보관할 수 있습니다.</p></div>';
+      }
+      body.innerHTML = items + sign;
+      var btn = $('#as81SignBtn');
+      if (btn) btn.textContent = signed ? '다시 서명 완료' : '전자 서명 완료';
+    }
+    function sign() {
+      var doc = contractDocs()[openKind];
+      var nameEl = $('#ct81Name'), agree = $('#ct81Agree');
+      var signedName = String((nameEl && nameEl.value) || '').trim();
+      if (signedName.length < 2) { toast('이름을 2자 이상 입력해 주세요.'); if (nameEl) nameEl.focus(); return { ok: false, error: 'name' }; }
+      if (!agree || !agree.checked) { toast('내용 확인과 전자 서명 동의를 체크해 주세요.'); return { ok: false, error: 'agree' }; }
+      var at = nowIso();
+      var code = 'TT81-' + String(Math.abs(hashStr(doc.title + '|' + doc.version + '|' + signedName + '|' + at)) % 100000000).toString().padStart(8, '0');
+      var rec = { id: 'ct-' + Date.now(), kind: openKind, title: doc.title, version: doc.version, signedName: signedName, at: at, code: code };
+      var list = contracts();
+      list.unshift(rec);
+      write(CT_KEY, list.slice(0, 50));
+      renderContract();
+      renderAdmin();
+      renderMyRows();
+      toast('전자 서명을 기록했어요 · ' + signedName);
+      try { window.__ttokttokContract81 = { ok: true, kind: openKind, name: signedName, code: code, version: doc.version }; } catch (e) {}
+      return { ok: true, record: rec };
+    }
+    function hashStr(s) {
+      var h = 0;
+      for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+      return h;
+    }
+    function printDoc(kind) {
+      var doc = contractDocs()[kind], signed = latestContract(kind);
+      var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(doc.title) + '</title>' +
+        '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0F172A;margin:32px;line-height:1.7;font-size:12px}h1{font-size:18px;margin:0 0 4px}.meta{color:#475569;font-size:11px;margin-bottom:18px}ol{padding-left:18px}li{margin-bottom:7px}.sign{margin-top:26px;padding:14px;border:1px dashed #94A3B8;border-radius:8px}.sign b{font-size:14px}.foot{margin-top:24px;color:#475569;font-size:10px}</style></head><body>' +
+        '<h1>' + esc(doc.title) + '</h1><p class="meta">문서 ' + esc(doc.version) + ' · 똑똑쌤 (대표 임현수) · 상호 똑똑쌤 · 문의 031-919-8577</p>' +
+        '<ol>' + doc.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        (signed ? '<div class="sign"><b>전자 서명 · ' + esc(signed.signedName) + '</b><br>' + esc(String(signed.at).replace('T', ' ').slice(0, 16)) + ' · 확인번호 ' + esc(signed.code || '-') + '</div>' : '<div class="sign">서명 전 문서입니다.</div>') +
+        '<p class="foot">* 운영 기준 초안이며 법률 자문이 아닙니다. 시연용으로 출력했습니다.</p></body></html>';
+      return openPrintDoc(html, '#appRoot', 'as81-printing');
+    }
+    function printAssessment() {
+      var name = currentPatient();
+      var list = records().filter(function (r) { return r.patient === name; }).slice().reverse();
+      var rows = ITEMS.map(function (it) {
+        return '<tr><td>' + esc(it.label) + '</td>' + list.map(function (r) { return '<td class="r">' + Number(r.scores[it.key]) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>평가 기록</title>' +
+        '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0F172A;margin:32px;line-height:1.6;font-size:12px}h1{font-size:18px;margin:0 0 4px}.meta{color:#475569;font-size:11px;margin-bottom:16px}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #E2E8F0;padding:7px 6px;text-align:left}th{background:#F8FAFC;font-size:11px}.r{text-align:right}.memo{margin-top:14px}.foot{margin-top:22px;color:#475569;font-size:10px}</style></head><body>' +
+        '<h1>' + esc(name) + ' 평가 기록</h1><p class="meta">초기 평가 + 추후 평가 · 똑똑쌤 (대표 임현수)</p>' +
+        '<table><thead><tr><th>항목</th>' + list.map(function (r) { return '<th class="r">' + esc(r.date) + '<br>' + esc(r.kind === 'init' ? '초기' : '추후 ' + (r.round - 1) + '회') + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="memo">' + list.map(function (r) { return esc(r.date + ' · ' + (r.kind === 'init' ? '초기' : '추후 ' + (r.round - 1) + '회') + (r.memo ? ' — ' + r.memo : '')); }).join('<br>') + '</div>' +
+        '<p class="foot">* 0~10점은 같은 항목의 변화를 보기 위한 기록이며 진단·처방이 아닙니다. 시연용으로 출력했습니다.</p></body></html>';
+      return openPrintDoc(html, '#appRoot', 'as81-printing');
+    }
+    function openPrintDoc(html, hideSel, cls) {
+      var w = null;
+      try { w = window.open('', '_blank'); } catch (e) { w = null; }
+      if (w && w.document) {
+        try {
+          w.document.open(); w.document.write(html); w.document.close();
+          try { w.focus(); } catch (e) {}
+          try { w.print(); } catch (e) {}
+          return true;
+        } catch (e) {}
+      }
+      try {
+        if (cls) document.body.classList.add(cls);
+        if (window.print) { window.print(); }
+        if (cls) setTimeout(function () { try { document.body.classList.remove(cls); } catch (e) {} }, 800);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    /* ----- 내 정보 행 상태 ----- */
+    function renderMyRows() {
+      var a = $('#mpAssessRow81'), c = $('#mpContractRow81');
+      var cnt = records().filter(function (r) { return r.patient === DEMO_PATIENT; }).length;
+      if (a) { var b = a.querySelector('.mp-badge'); if (b) b.textContent = cnt + '회'; }
+      if (c) { var s = c.querySelector('.mp-badge'); if (s) s.textContent = latestContract('guardian') ? '서명 완료' : '서명 전'; }
+      var tp = $('#tpPoint81');
+      if (tp) {
+        var sm = summary();
+        tp.innerHTML = '<div class="tp-detail">' +
+          '<div class="sum-row"><span>평가지 보너스</span><b>' + pts(sm.teacherAssess) + '</b></div>' +
+          '<div class="sum-row"><span>정산 적립(추정)</span><b>' + pts(sm.teacherSettle) + '</b></div>' +
+          '<div class="sum-row"><span>출금 가능(추정)</span><b>' + pts(sm.teacherTotal) + '</b></div>' +
+          '</div><p class="fine mt-6">5,000P부터 월 1회, 본인 명의 계좌로만 출금 신청할 수 있어요. 정산 적립은 회차 결제 기준 5%로 계산한 참고값입니다.</p>';
+      }
+    }
+
+    function renderAll() {
+      renderTeacherCard();
+      renderGuardianCard();
+      renderMyRows();
+      renderAdmin();
+    }
+
+    /* ----- 이벤트 ----- */
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-as81-close]')) { e.preventDefault(); closeSheetEl('#assessSheet'); return; }
+      if (t.closest('[data-as81-hist-close]')) { e.preventDefault(); closeSheetEl('#assessHistorySheet'); return; }
+      if (t.closest('[data-as81-ct-close]')) { e.preventDefault(); closeSheetEl('#contractSheet'); return; }
+
+      var zone = t.closest('[data-as81-zone]');
+      if (zone) { e.preventDefault(); if (st) { toggleIn(st.zones, zone.getAttribute('data-as81-zone')); renderForm(); } return; }
+      var flag = t.closest('[data-as81-flag]');
+      if (flag) { e.preventDefault(); if (st) { toggleIn(st.flags, flag.getAttribute('data-as81-flag')); renderForm(); } return; }
+      var goal = t.closest('[data-as81-goal]');
+      if (goal) {
+        e.preventDefault();
+        if (st) {
+          var v = goal.getAttribute('data-as81-goal');
+          var had = st.goals.indexOf(v) !== -1;
+          if (!had && st.goals.length >= 3) { toast('목표는 3개까지 고를 수 있어요.'); return; }
+          toggleIn(st.goals, v); renderForm();
+        }
+        return;
+      }
+
+      if (t.closest('#as81InitBtn')) {
+        e.preventDefault();
+        var hasInit = records().some(function (r) { return r.patient === currentPatient() && r.kind === 'init'; });
+        if (hasInit) openHistory(); else open('init');
+        return;
+      }
+      if (t.closest('#as81FollowBtn')) { e.preventDefault(); open('follow'); return; }
+      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(); return; }
+      if (t.closest('#assessSave81')) { e.preventDefault(); save(); return; }
+      if (t.closest('#as81HistPrint')) { e.preventDefault(); printAssessment(); return; }
+
+      if (t.closest('#mpContractRow81')) { e.preventDefault(); openContract('guardian'); return; }
+      if (t.closest('#tpContractRow81')) { e.preventDefault(); openContract('teacher'); return; }
+      if (t.closest('#as81SignBtn')) { e.preventDefault(); sign(); return; }
+      if (t.closest('#as81CtPrint')) { e.preventDefault(); printDoc(openKind); return; }
+      var cto = t.closest('[data-as81-ct]');
+      if (cto) { e.preventDefault(); openContract(cto.getAttribute('data-as81-ct')); return; }
+
+      if (t.closest('#as81AdjSave')) {
+        e.preventDefault();
+        var sel = $('#as81AdjRow'), amt = $('#as81AdjAmt'), why = $('#as81AdjReason');
+        var r = addAdjustment(sel && sel.value, amt && amt.value, why && why.value);
+        if (!r.ok) toast(r.error === 'no_row' ? '조정할 회차를 골라 주세요.' : '조정 금액을 입력해 주세요.');
+        else if (amt) amt.value = '';
+        return;
+      }
+      if (t.closest('#as81DepSave')) {
+        e.preventDefault();
+        var db = $('#as81DepBal');
+        saveDeposit(db && db.value);
+        return;
+      }
+      if (t.closest('#as81PointSave')) {
+        e.preventDefault();
+        var pp = $('#as81PointParam');
+        savePointParam(pp && pp.value);
+        return;
+      }
+    }, true);
+
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      var m = /^as81_(pain|motion|balance|adl)$/.exec(t.id);
+      if (m) { setScore(m[1], t.value); return; }
+    }, true);
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'assessPatient' && st) { st.patient = t.value; renderForm(); return; }
+      if (t.id === 'qlPatient' || t.id === 'tpPatient') { try { renderTeacherCard(); } catch (err) {} }
+    }, true);
+
+    /* 첫 렌더 — 화면이 이미 있으므로 바로 그린다. */
+    try { seedOnce(); } catch (e) {}
+    try { renderAll(); } catch (e) {}
+
+    var api = { open: open, save: save, records: records, summary: summary, render: renderAll,
+      openHistory: openHistory, openContract: openContract, sign: sign, latestContract: latestContract,
+      contracts: contracts, deposit: depositState, saveDeposit: saveDeposit, addAdjustment: addAdjustment,
+      ledgerRows: ledgerRows, adjustments: adjustments, pointParam: pointParam, savePointParam: savePointParam,
+      pointLedger: pointLedgerRaw, teacherSettlePoints: teacherSettlePoints, patientPointEntries: patientPointEntries,
+      printing: { assessment: printAssessment, contract: printDoc } };
+    try { window.__ttokttokV81 = api; } catch (e) {}
+    return api;
+  })();
+
+
+
   }
 
   /* ================= 부트: DOMContentLoaded 전후 어느 환경에서도 안전 ================= */
@@ -31725,7 +32729,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-07')) + ' · 똑똑쌤 요금·이용 규칙 v80<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제·정산 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-07')) + ' · 똑똑쌤 요금·이용 규칙 v81<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제·정산 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }
@@ -31983,6 +32987,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     sec.hidden = false;
     try { adminAllHtml80(); } catch (e) {}
     try { renderIntake80(); } catch (e) {}
+    try { if (window.__ttokttokV81) window.__ttokttokV81.render(); } catch (e) {}
   }
   var INTAKE_STATUS_LABEL80 = { received: '접수', contacted: '연락 완료', assigned: '배정 완료', done: '처리 완료', canceled: '취소' };
   function renderIntake80() {

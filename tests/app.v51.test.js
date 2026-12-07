@@ -136,7 +136,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v81', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 표기 훅 있음', !!w.__ttokttokModel.fmt && w.__ttokttokModel.fmt.version === 'v51');
   ok('A4 제스처 훅 있음', !!w.__ttokttokSheets51 && w.__ttokttokSheets51.version === 'v51');
@@ -331,7 +331,7 @@ async function run() {
   const M = w.__ttokttokModel;
   ok('F1 단가 90,000/70,000', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000,
     [M.pricing.consumerPrice, M.pricing.teacherPayout]);
-  ok('F2 수수료 22.2%', Math.abs((M.pricing.platformFeeRate || 0) - 0.17647058823529416) < 1e-6, M.pricing.platformFeeRate);
+  ok('F2 수수료 22.2%', Math.abs((M.pricing.platformFeeRate || 0) - 0.2222222222222222) < 1e-6, M.pricing.platformFeeRate);
   ok('F3 정산 D+3 · 15일/말일', M.settlementRule.confirmDays === 3 && M.settlementRule.payDays.length === 2,
     M.settlementRule);
   ok('F4 시드 예약 TT-261021-7302', (M.reservations() || []).some((b) => b.no === 'TT-261021-7302'),

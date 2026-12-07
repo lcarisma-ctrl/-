@@ -65,7 +65,7 @@ async function run() {
 
   ok('AF0 JS 오류 없음(빈 계정 부팅)', A.errors.length === 0 && d.documentElement.getAttribute('data-js-error') === null,
     A.errors.slice(0, 3).join(' | '));
-  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v80' &&
+  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v81' &&
     M.qaVersion === 'v34' && M.guardianHomeVersion === 'v33' &&
     typeof M.buildGuardianHomePlan === 'function' && typeof M.guardianStageCounts === 'function' &&
     M.firstVisitPoints.length === 3, M.guardianHomeVersion);
@@ -252,7 +252,7 @@ async function run() {
   })(), String(styleM && styleM[1].length));
   ok('AF37 단가·수수료·정산 규칙·시드 예약 불변', (function () {
     const P = M2.pricing, S = M2.settlementRule;
-    return P.consumerPrice === 90000 && P.teacherPayout === 70000 && P.platformFeeRate === 0.17647058823529416 &&
+    return P.consumerPrice === 90000 && P.teacherPayout === 70000 && P.platformFeeRate === 0.2222222222222222 &&
       S.confirmDays === 3 && JSON.stringify(S.payDays) === '[15,"end"]' &&
       M2.reservations().some((r) => r.no === 'TT-261021-7302');
   })());

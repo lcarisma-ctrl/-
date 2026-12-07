@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v80', /<meta name="app-version" content="v80">/.test(HTML));
+  ok('V80-01 meta v81(v80 스위트 유지)', /<meta name="app-version" content="v81">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   ok('V80-03 관리자 번호는 앱 번들에 없다', !/01092188577|010-9218-8577/.test(HTML));
   ok('V80-04 관리자 판정은 서버 토큰', /\/api\/admin\/session/.test(HTML) && /admin_token/.test(HTML));

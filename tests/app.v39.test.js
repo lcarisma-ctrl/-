@@ -85,7 +85,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v80' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v81' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -199,7 +199,7 @@ async function run() {
 
   /* 6) 불변 */
   ok('G1 단가 90,000·70,000·수수료 22.2% 불변', M.pricing.consumerPrice === 90000 &&
-    M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.17647058823529416, JSON.stringify(M.pricing));
+    M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.2222222222222222, JSON.stringify(M.pricing));
   ok('G2 정산 D+3·15일/말일 불변', M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]', JSON.stringify(M.settlementRule));
   ok('G3 시드 예약 TT-261021-7302 유지', M.reservations().some((r) => r.no === 'TT-261021-7302'));

@@ -463,7 +463,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # v78 · 비수도권(부산)으로 2단계에 들어왔을 때의 안내 상자도 같은 기준으로 본다
     page.select_option("#bookDistrict", "해운대구")
     page.fill("#bookAddress", "우동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(320)
     audit(page, "booking/step2-scope", tag, buckets)
@@ -477,7 +477,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(300)
     audit(page, "booking/step2", tag, buckets)

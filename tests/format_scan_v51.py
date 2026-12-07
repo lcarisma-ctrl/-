@@ -191,7 +191,7 @@ def run():
         page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms [data-val="뇌졸중·편마비"]', "el => el.click()")
+        page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(320)
         collect(page, "booking/step2", found, counts)

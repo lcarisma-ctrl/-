@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const M = w.__ttokttokModel;
 
-  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
+  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -156,7 +156,7 @@ async function run() {
 
   /* ── 9) 정책 불변 ── */
   ok('A24 단가·수수료·정산·시드 불변',
-    M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.17647058823529416 &&
+    M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.2222222222222222 &&
     M.settlementRule.confirmDays === 3 && String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
 

@@ -91,15 +91,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v81">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 370,500자 이하(v78 365,951 → v79가 테스트 콘솔·배지·결제 시뮬로 +3,820)', STYLE.length <= 378000, STYLE.length);
-  ok('B2 예산 여유 26,000자 이상(v80 상한 402,000)', 402000 - STYLE.length >= 26000, 402000 - STYLE.length);
-  ok('B3 @media 블록 수(103 → 101, v77 2개 추가·빈 1개 삭제 → 102, v78 2개 추가 → 104)', (STYLE.match(/@media/g) || []).length === 104,
+  ok('B1 CSS 392,000자 이하(v81 평가지·계약·정산 대장 포함)', STYLE.length <= 392000, STYLE.length);
+  ok('B2 예산 여유 28,000자 이상(v81 상한 420,000)', 420000 - STYLE.length >= 28000, 420000 - STYLE.length);
+  ok('B3 @media 블록 수(v81 평가지 반응형·인쇄 2개 포함 108)', (STYLE.match(/@media/g) || []).length === 108,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -164,7 +164,7 @@ async function run() {
   /* ── 6) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
-  ok('F2 index.html v78(1,903,813B) 대비 +140KB 이내(v80 요금·규칙·서버 접수)', bytes - 1903813 < 143360, bytes - 1903813);
+  ok('F2 index.html v78(1,903,813B) 대비 +230KB 이내(v81 평가지·계약·정산 대장)', bytes - 1903813 < 235520, bytes - 1903813);
   ok('F3 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

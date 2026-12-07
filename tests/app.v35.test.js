@@ -164,12 +164,12 @@ async function run() {
   const d = A.doc;
   const W = A.window;
   const M = W.__ttokttokModel;
-  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v80');
+  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v81');
   ok('AH26 v33 빈 상태 클래스 유지(empty-v7)', !!d.querySelector('.empty-v7') || /empty-v7/.test(HTML));
   ok('AH27 word-break:keep-all 규칙 유지(단어 중간 줄바꿈 없음)', /word-break:keep-all/.test(STYLE) && (STYLE.match(/word-break:keep-all/g) || []).length >= 5,
     String((STYLE.match(/word-break:keep-all/g) || []).length));
   ok('AH28 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
+    M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('AH29 시드 예약 유지', /TT-261021-7302/.test(d.querySelector('#homeSummaryNext').textContent));
   ok('AH30 접근성 기능(v34) 그대로 — 게이트 잠금·이름 감사', M.a11y.topDialog() === '#entryGate' && M.a11y.backgroundLocked() === true &&
     M.a11y.auditAll().blank.length === 0 && M.a11y.auditAll().iconNoLabel.length === 0);

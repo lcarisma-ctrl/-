@@ -70,15 +70,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v81',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v81">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
 
   /* ── 2) 모델 — 수도권 우선 오픈 범위(계산만) ──────────────────────── */
-  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v80', SC && SC.version);
+  ok('B1 범위 모델 v77 노출', !!SC && SC.version === 'v81', SC && SC.version);
   ok('B2 오픈 시·도 = 서울·경기·인천', !!SC && SC.openProvinces.join(',') === '서울,경기,인천', SC && SC.openProvinces);
   const seoul = SC && SC.of('서울');
   const busan = SC && SC.of('부산');
@@ -114,7 +114,7 @@ async function run() {
   click(bd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
   const lead = bd.querySelector('#bookScopeLead');
-  ok('C1 1단계 수도권 안내 한 줄', !!lead && /수도권\(서울·경기·인천\)/.test(lead.textContent) && /오픈/.test(lead.textContent),
+  ok('C1 1단계 수도권 안내 한 줄', !!lead && /고양·파주·서울 서북부/.test(lead.textContent) && /오픈/.test(lead.textContent),
     lead && lead.textContent);
   const chips = Array.from(bd.querySelectorAll('#provinceQuick [data-prov]')).map((b) => b.getAttribute('data-prov'));
   ok('C2 빠른 선택은 수도권이 먼저', chips.slice(0, 3).join(',') === '서울,경기,인천' && chips.length === 7, chips);
@@ -156,7 +156,7 @@ async function run() {
   await sleep(500);
   const zone = Array.from(cd.querySelectorAll('#regionFilters [data-reg]')).map((b) => b.textContent.trim());
   ok('D1 권역 칩 — 전국·수도권 먼저', zone[0] === '전국' && zone[1] === '수도권', zone);
-  ok('D2 수도권 우선 안내 한 줄', /수도권\(서울·경기·인천\)/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
+  ok('D2 수도권 우선 안내 한 줄', /고양·파주·서울 서북부/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
   const first = cd.querySelector('#teacherList .teacher');
   const foot = first ? first.querySelector('.t-avail') : null;
   ok('D3 카드 꼬리에 가능 시간(요일·시간대)', !!foot && /월·수·금 오전·오후/.test(foot.textContent), foot && foot.textContent);
