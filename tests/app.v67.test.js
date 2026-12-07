@@ -107,9 +107,9 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 템플릿과 빌드 결과의 버전 표기가 같다',
-    /<meta name="app-version" content="v79">/.test(TPL) && /<meta name="app-version" content="v79">/.test(HTML));
+    /<meta name="app-version" content="v80">/.test(TPL) && /<meta name="app-version" content="v80">/.test(HTML));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 계약 — 띠 안의 버튼은 글자 폭만큼 ────────────────── */
@@ -193,9 +193,9 @@ async function run() {
   const M = w.__ttokttokModel || {};
   ok('F1 단가 90,000 · 선생님 70,000 · 수수료 22.2%',
     M.pricing && M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    Math.abs(M.pricing.platformFeeRate - 0.2222) < 1e-9,
+    Math.abs(M.pricing.platformFeeRate - 0.17647058823529416) < 1e-9,
     M.pricing && [M.pricing.consumerPrice, M.pricing.teacherPayout, M.pricing.platformFeeRate]);
-  ok('F2 정산 D+3 표기 유지', /D\+3/.test(HTML) && /22\.2%/.test(HTML));
+  ok('F2 정산 D+3 표기 유지', /D\+3/.test(HTML) && /고정 15,000원/.test(HTML));
   ok('F3 둘러보기에서도 가격표는 시연값 그대로', !!$('#priceTable') || /price-row/.test(HTML));
 
   console.log((fails.length ? '✗ ' : '') + 'RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

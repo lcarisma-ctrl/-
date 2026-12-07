@@ -79,7 +79,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 인쇄 훅 v50 · frame()', !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.frame === 'function',
     w.__ttokttokPrint && w.__ttokttokPrint.version);
@@ -101,7 +101,7 @@ async function run() {
 
   /* ── 3) 정산서 머리 카드: 두 줄로 정돈 ─────────────────────── */
   ok('C1 발급·수수료는 규칙줄과 다른 문단', /'<p class="fine" style="margin:5px 0 0">' \+ settleClause\('발급 '/.test(HTML) &&
-    /settleClause\('수수료 22\.2%'\)/.test(HTML));
+    /settleClause\('수수료 고정 15,000원'\)/.test(HTML));
   ok('C2 규칙 문구는 · 로 나눠 각각 nowrap', /String\(s\.rule\.label \|\| ''\)\.split\(' · '\)\.map\(settleClause\)\.join\(' · '\)/.test(HTML));
   ok('C3 settleClause는 nowrap span', /function settleClause\(t\) \{ return '<span class="nw">' \+ esc\(t\) \+ '<\/span>'; \}/.test(HTML));
 
@@ -112,7 +112,7 @@ async function run() {
   await sleep(200);
   ok('D1 미리보기 본문이 열린다', !!st && $$('#settlementPrintBody .admin-card').length >= 2, st && st.rows && st.rows.length);
   const fines = $$('#settlementPrintBody .admin-card .fine');
-  ok('D2 머리 카드 발급줄 내용', fines.length > 0 && /^발급 2026\.11\.\d{2}/.test(fines[0].textContent.trim()) && /수수료 22\.2%/.test(fines[0].textContent),
+  ok('D2 머리 카드 발급줄 내용', fines.length > 0 && /^발급 2026\.11\.\d{2}/.test(fines[0].textContent.trim()) && /수수료 고정 15,000원/.test(fines[0].textContent),
     fines[0] && fines[0].textContent);
   ok('D3 정산규칙줄은 따로 한 문단', fines.length > 1 && /회차 완료 D\+3 정산 확정/.test(fines[1].textContent) && /15일·말일/.test(fines[1].textContent),
     fines[1] && fines[1].textContent);
@@ -136,7 +136,7 @@ async function run() {
   /* ── 6) 비즈니스 규칙 불변 ─────────────────────────────────── */
   const M = w.__ttokttokModel;
   const pr = M && M.pricing;
-  ok('H1 단가 90,000/70,000·수수료 22.2%', pr && pr.consumerPrice === 90000 && pr.teacherPayout === 70000 && pr.platformFeeRate === 0.2222,
+  ok('H1 단가 90,000/70,000·수수료 22.2%', pr && pr.consumerPrice === 90000 && pr.teacherPayout === 70000 && pr.platformFeeRate === 0.17647058823529416,
     pr && pr.consumerPrice);
   ok('H2 정산 D+3·15일/말일', pr && pr.settlementConfirmDays === 3 && JSON.stringify(pr.settlementPayDays) === '[15,"end"]');
   ok('H3 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));

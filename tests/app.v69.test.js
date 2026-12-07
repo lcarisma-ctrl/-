@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 유리 바 — 뒤 내용이 비치지 않는다 ──────────────────── */
@@ -155,7 +155,7 @@ async function run() {
   click($2('[data-login="customer"]'));
   await sleep(90);
   ok('F1 이용 가이드는 인사 카드 안', !!$2('#screen-mypage .mp-top #mpGuideLink'));
-  ok('F2 목록은 8줄 그대로', $$2('#screen-mypage .mp-list > .mp-row').length === 8,
+  ok('F2 목록은 8줄 그대로', $$2('#screen-mypage .mp-list > .mp-row').length === 9,
     $$2('#screen-mypage .mp-list > .mp-row').length);
   ok('F3 이용 가이드 줄에 셰브론', !!$2('#mpGuideLink .chev .ic'));
   ok('F4 조작 오류 0', errorsClean(B.errors), B.errors.slice(0, 2));

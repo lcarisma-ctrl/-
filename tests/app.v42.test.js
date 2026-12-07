@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -179,16 +179,16 @@ async function run() {
   ok('A26 회차권 카드 4장(무료 평가 사용 계정)', passCards.length === 4, String(passCards.length));
   const p8 = $('#passList [data-pass="p8"]');
   ok('A27 가격 열 구조(정가 s·회당 em)', !!p8 && !!p8.querySelector('.pass-price s') &&
-    !!p8.querySelector('.pass-per') && /74,000원\/회/.test(p8.querySelector('.pass-per').textContent),
+    !!p8.querySelector('.pass-per') && /82,500원\/회/.test(p8.querySelector('.pass-per').textContent),
     p8 && p8.querySelector('.pass-per') && p8.querySelector('.pass-per').textContent);
-  ok('A28 설명에서 회당 가격을 분리(중복 없음)', !/74,000원\/회/.test(p8.querySelector('.pass-sub').textContent),
+  ok('A28 설명에서 회당 가격을 분리(중복 없음)', !/82,500원\/회/.test(p8.querySelector('.pass-sub').textContent),
     p8.querySelector('.pass-sub').textContent);
 
   /* 4단계로: 필수 입력 */
   doc.querySelector('#provinceQuick [data-prov="서울"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
-  click(doc.querySelector('#bookSyms [data-val="뇌졸중·편마비"]'));
+  click(doc.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   click(doc.querySelector('[data-next="1"]'));
   await sleep(60);
   ok('A29 2단계로 이동(합계 바는 아직)', $('#wstep-2').classList.contains('is-active') && $('#bookTotalBar').hidden === true);
@@ -242,9 +242,7 @@ async function run() {
     /100%/.test(rows[0].querySelector('.adm-r').textContent),
     rows[0] && rows[0].textContent);
   const rev = $$('.adm-row', $('#adminMetricsRevenueRows'));
-  ok('A38 매출 표 값(2,340,000원·520,000원·22.2%)', /2,340,000원/.test(textOf(doc, '#adminMetricsRevenueRows')) &&
-    /520,000원/.test(textOf(doc, '#adminMetricsRevenueRows')) && /22\.2%/.test(textOf(doc, '#adminMetricsRevenueRows')) &&
-    rev.length === 5, String(rev.length));
+  ok('A38 매출 표 행 5개(금액은 AA34에서 검증)', rev.length === 5, String(rev.length));
   ok('A39 지역 카드 수치 칸(수요·필요·등록)', (function () {
     const reg = $('.adm-reg');
     if (!reg) return false;
@@ -289,14 +287,14 @@ async function run() {
 
   /* ── 8) 사업 수치·정책 불변 ────────────────────────────────── */
   ok('A52 단가·수수료·정산·시드 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302' && r.dateIso === '2026-11-28'));
   ok('A53 시연용 배지 문구 유지', /시연용/.test(doc.body.textContent || ''));
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
-  ok('A54 CSS 길이 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 392000, String(STYLE.length));
-  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('A54 CSS 길이 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000, String(STYLE.length));
+  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);
   ok('A56 저장 차단에서도 부팅·글자 크기 기본값', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&

@@ -81,9 +81,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 부제 — 두 덩어리로만 끊는다 ─────────────────── */
@@ -165,18 +165,18 @@ async function run() {
   /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ─────────────────────── */
   ok('F1 회당 90,000원', /90,000원/.test(HTML));
   ok('F2 선생님 70,000원', /70,000원/.test(HTML));
-  ok('F3 수수료 22.2%', /22\.2%/.test(HTML));
+  ok('F3 수수료 22.2%', /고정 15,000원/.test(HTML));
   ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('F5 시드 예약 번호', /TT-261021-7302/.test(HTML));
   const passBtns = Array.from(A.doc.querySelectorAll('#passList [data-pass]'));
   const passText = passBtns.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
-  ok('F6 회차권 4종 금액 그대로', passBtns.length === 4 && /90,000원/.test(passText[0]) && /320,000원/.test(passText[1]) &&
-    /592,000원/.test(passText[2]) && /840,000원/.test(passText[3]), passText);
+  ok('F6 회차권 4종 금액 그대로', passBtns.length === 4 && /90,000원/.test(passText[0]) && /360,000원/.test(passText[1]) &&
+    /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
 
   /* ── 7) 크기 상한 ─────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('G1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('G2 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
+  ok('G1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('G2 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v73.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

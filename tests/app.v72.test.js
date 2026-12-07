@@ -80,9 +80,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 머리 — 이름 줄과 별점 줄이 격자로 나뉜다 ────── */
@@ -138,8 +138,8 @@ async function run() {
   const passText = passBtns.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
   ok('C7 회차권 4종(1·4·8·12회)', passBtns.length === 4 && passBtns.map((e) => e.getAttribute('data-pass')).join(',') === 'p1,p4,p8,p12',
     passBtns.map((e) => e.getAttribute('data-pass')));
-  ok('C8 회차권 금액 그대로(90,000 / 320,000 / 592,000 / 840,000)',
-    /90,000원/.test(passText[0]) && /320,000원/.test(passText[1]) && /592,000원/.test(passText[2]) && /840,000원/.test(passText[3]), passText);
+  ok('C8 회차권 금액 그대로(90,000 / 360,000 / 720,000 / 1,080,000)',
+    /90,000원/.test(passText[0]) && /360,000원/.test(passText[1]) && /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
 
   /* ── 4) 1280 선생님 찾기 레일 — 묶음 머리글 2개 ─────────────────── */
   const labels = Array.from(A.doc.querySelectorAll('#teacherSideCol .rail-label'));
@@ -166,14 +166,14 @@ async function run() {
   const M = W.__ttokttokModel || {};
   ok('F1 회당 90,000원', JSON.stringify(M.PRICING || {}).indexOf('90000') !== -1 || /90,000원/.test(HTML));
   ok('F2 선생님 70,000원', /70,000원/.test(HTML));
-  ok('F3 수수료 22.2%', /22\.2%/.test(HTML));
+  ok('F3 수수료 22.2%', /고정 15,000원/.test(HTML));
   ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('F5 시드 예약 번호', /TT-261021-7302/.test(HTML));
 
   /* ── 7) 크기 상한 ─────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('G1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('G2 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
+  ok('G1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('G2 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v72.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

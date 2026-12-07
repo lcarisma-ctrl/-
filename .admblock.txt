@@ -1,0 +1,401 @@
+  /* ===================================================================
+     v80 · 대표 관리자 모드 (TT_ADMIN)
+     ─────────────────────────────────────────────────────────────────
+     관리자 판정은 **국내 OTP 서버가 서명한 admin_token** 으로만 한다.
+       · 로그인: POST /api/otp/verify → 관리자 번호면 { admin:true, admin_token }
+       · 확인  : POST /api/admin/session { token } → { admin:true|false }
+     브라우저 저장소의 플래그나 번호 문자열만으로는 관리자가 되지 않는다.
+     관리자 번호 목록은 서버 파일(/opt/solapi/admins.json)에만 있다.
+     기기 신뢰 30일 — 대표는 자기 번호로 다시 문자 인증을 반복하지 않는다.
+     =================================================================== */
+  var TT_ADMIN = (function () {
+    var KEY = 'ttokttok_admin_session_v1';
+    var BASE = (TT_AUTH && TT_AUTH.config && TT_AUTH.config.base) || 'https://49-247-132-133.sslip.io';
+    var TRUST_SEC = 30 * 24 * 3600;
+    var state = { admin: false, checkedAt: 0, phone: '' };
+    function nowSec() { return Math.floor(Date.now() / 1000); }
+    function read() {
+      try { var raw = SafeStorage.getItem(ttDataKey(KEY)); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    }
+    function write(v) { try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(v)); } catch (e) {} }
+    function clear() { try { SafeStorage.removeItem(ttDataKey(KEY)); } catch (e) {} }
+    function stored() {
+      var s = read();
+      if (!s || !s.token) return null;
+      if (Number(s.trust_until || 0) <= nowSec()) return null;
+      return s;
+    }
+    function adopt(sess) {
+      if (!sess || !sess.admin || !sess.admin_token) { return false; }
+      var s = {
+        token: String(sess.admin_token),
+        phone: String(sess.phone || ''),
+        saved_at: new Date().toISOString(),
+        trust_until: nowSec() + TRUST_SEC
+      };
+      write(s);
+      state.admin = true; state.checkedAt = Date.now(); state.phone = s.phone;
+      syncUI();
+      return true;
+    }
+    function post(path, body) {
+      try {
+        return fetch(BASE + path, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body || {}), cache: 'no-store'
+        }).then(function (r) { return r.json(); });
+      } catch (e) { return Promise.resolve(null); }
+    }
+    /* 서버에 토큰을 다시 물어 관리자 여부를 확인한다(앱을 열 때마다). */
+    function verify() {
+      var s = stored();
+      if (!s) { state.admin = false; syncUI(); return Promise.resolve(false); }
+      return post('/api/admin/session', { token: s.token }).then(function (d) {
+        state.checkedAt = Date.now();
+        if (d && d.admin === true) {
+          state.admin = true; state.phone = d.phone || s.phone || '';
+        } else if (d && d.ok === true && d.admin === false) {
+          state.admin = false;
+          clear();
+        } else {
+          /* 서버에 닿지 않았을 때는 30일 기기 신뢰를 유지한다(오프라인에서도 대표 화면이 잠기지 않게). */
+          state.admin = !!(d === null);
+        }
+        syncUI();
+        return state.admin;
+      }).catch(function () { state.admin = true; syncUI(); return true; });
+    }
+    function isAdmin() {
+      if (state.admin) return true;
+      var s = stored();
+      return !!(s && s.token);
+    }
+    function phoneMasked() { var s = read(); return (s && s.phone) || ''; }
+    function leave() { clear(); state.admin = false; syncUI(); }
+    function syncUI() {
+      var on = isAdmin();
+      try { document.body.classList.toggle('is-admin80', on); } catch (e) {}
+      var badge = $('#adminBadge80');
+      if (badge) badge.hidden = !on;
+      var btn = $('#adminOpen80');
+      if (btn) btn.hidden = !on;
+      var sec = $('#adminAll80');
+      if (sec) sec.hidden = !on;
+      if (on) { try { setTimeout(renderAdminAll80, 0); } catch (e) {} }
+      try { window.__ttokttokAdmin80 = { version: 'v80', admin: on, verified: !!state.admin, at: Date.now() }; } catch (e) {}
+    }
+    return { adopt: adopt, verify: verify, isAdmin: isAdmin, leave: leave, syncUI: syncUI,
+             stored: stored, phone: phoneMasked, state: function () { return { admin: isAdmin(), verified: !!state.admin, checkedAt: state.checkedAt }; } };
+  })();
+
+  /* v80 · 테스트·점검용 읽기 훅 — 비밀값은 담지 않는다(요금 계산과 규칙 페이지 확인용). */
+  try { try { window.__probe80 = 'reached'; } catch (z) {}
+    window.__ttokttokFees80 = {
+      config: TT_FEES.config, get: TT_FEES.get, passList: TT_FEES.passList, passOf: TT_FEES.passOf,
+      quote: TT_FEES.quote, pointRateOf: TT_FEES.pointRateOf, tierOf: TT_FEES.tierOf,
+      update: TT_FEES.update, history: TT_FEES.history, defaults: TT_FEES.DEFAULTS
+    };
+    window.__ttokttokRules80 = { open: TT_RULES.open, close: TT_RULES.close, html: TT_RULES.html, shareText: TT_RULES.shareText };
+    window.__ttokttokAdmin80 = { isAdmin: TT_ADMIN.isAdmin, state: TT_ADMIN.state, adopt: TT_ADMIN.adopt, verify: TT_ADMIN.verify, leave: TT_ADMIN.leave };
+    window.__ttokttokIntake80 = { booking: function (p) { return TT_INTAKE.sendBooking(p); }, teacher: function (p) { return TT_INTAKE.sendTeacher(p); }, list: TT_INTAKE.list };
+  } catch (e) { try { window.__ttokttokHookError80 = String(e && e.message || e); } catch (x) {} }
+  try {
+    setTimeout(function () { try { TT_ADMIN.verify(); } catch (e) {} }, 900);
+    setTimeout(function () { try { TT_ADMIN.syncUI(); } catch (e) {} }, 1200);
+  } catch (e) {}
+
+  /* v80 · 대표 전체 현황 — 예약·환자·회차권·정산·선생님·포인트·교체/노쇼 요약 */
+  function statusKey80(v) {
+    var s = String(v == null ? '' : v);
+    var map = { '접수': 'received', '접수 대기': 'received', '배정': 'assigned', '확정': 'confirmed',
+      '변경': 'rescheduled', '완료': 'completed', '취소': 'canceled', '노쇼': 'no_show' };
+    if (map[s]) return map[s];
+    return s;
+  }
+  function passIdOfReceipt80(item) {
+    var t = String(item || '');
+    if (/12/.test(t)) return 'p12';
+    if (/8/.test(t)) return 'p8';
+    if (/4/.test(t)) return 'p4';
+    return '';
+  }
+  function pointSummary80() {
+    var c = TT_FEES.config();
+    var earn = 0, available = 0, pending = 0;
+    var now = Date.now();
+    ((account && account.receipts) || []).forEach(function (r) {
+      if (!r || (r.status !== 'paid' && r.status !== '무료')) return;
+      var pid = passIdOfReceipt80(r.item);
+      var amt = Number(r.amount) || 0;
+      var p = TT_FEES.pointRateOf(pid);
+      if (!p || amt <= 0) return;
+      var pts = Math.round(amt * p);
+      earn += pts;
+      var at = parseYmd(r.date);
+      var due = at ? at.getTime() + Number(c.points.delayDays) * 86400000 : now;
+      if (due <= now) available += pts; else pending += pts;
+    });
+    var teacher = 0;
+    ((partner && partner.ledger) || []).forEach(function (r) {
+      var g = Number(r && r.grossAmount) || 0;
+      if (g <= 0) return;
+      teacher += Math.round(g * (Number(c.points.p8) || 0));
+    });
+    return { earn: earn, available: available, pending: pending, teacher: teacher };
+  }
+  function replaceLog80() {
+    try { var raw = SafeStorage.getItem(ttDataKey('ttokttok_replace_log_v1')); return raw ? (JSON.parse(raw) || []) : []; } catch (e) { return []; }
+  }
+  function adminAllHtml80() {
+    var c = TT_FEES.config();
+    var bookings = (account && account.bookings) || [];
+    var st = { received: 0, assigned: 0, confirmed: 0, rescheduled: 0, completed: 0, canceled: 0, no_show: 0 };
+    var patients = {};
+    bookings.forEach(function (b) {
+      var k = statusKey80(b.status);
+      if (st[k] == null) st[k] = 0;
+      st[k]++;
+      var key = String(b.memberName || b.name || '') + '|' + String(b.phone || '');
+      if (key !== '|') patients[key] = 1;
+    });
+    var remain = 0, passCount = 0, today = todayLabel();
+    ((account && account.passes) || []).forEach(function (p) {
+      remain += Number(p.remaining) || 0; passCount++;
+    });
+    var ledger = (partner && partner.ledger) || [];
+    var todayDue = 0, todayPaid = 0, monthGross = 0, monthPayout = 0;
+    var thisMonth = today.slice(0, 7);
+    ledger.forEach(function (r) {
+      var g = Number(r.grossAmount) || 0;
+      if (g <= 0) return;
+      var vd = String(r.visitDate || r.date || '');
+      if (vd.slice(0, 7) === thisMonth) {
+        monthGross += g; monthPayout += Number(r.payoutAmount || r.payout) || 0;
+      }
+      if (String(r.dueDate || '').slice(0, 10) === today.replace(/\./g, '-')) {
+        if (r.status === 'paid') todayPaid += Number(r.payoutAmount || r.payout) || 0;
+        else todayDue += Number(r.payoutAmount || r.payout) || 0;
+      }
+    });
+    if (!todayDue && !todayPaid) {
+      ledger.forEach(function (r) {
+        if (Number(r.grossAmount) > 0 && String(r.visitDate || r.date || '') === today && r.status !== 'paid') {
+          todayDue += Number(r.payoutAmount || r.payout) || 0;
+        }
+      });
+    }
+    var tlist = (typeof teachers !== 'undefined' && teachers) ? teachers : [];
+    var activeTeachers = tlist.filter(function (t) { return t && (t.status === 'active' || t.status === 'approved' || t.verified); }).length;
+    var pt = pointSummary80();
+    var rlog = replaceLog80();
+    var noshow = bookings.filter(function (b) { return statusKey80(b.status) === 'no_show'; });
+    var cards = [
+      ['예약 전체', bookings.length + '건', '확정 ' + st.confirmed + ' · 완료 ' + st.completed + ' · 접수 ' + st.received],
+      ['환자', Object.keys(patients).length + '명', '이 기기 예약 기준'],
+      ['회차권', passCount + '장', '남은 회차 ' + remain + '회'],
+      ['오늘 정산', won(todayDue) + ' 예정', '지급 완료 ' + won(todayPaid)],
+      ['이번 달', won(monthGross) + ' 결제', '선생님 지급 ' + won(monthPayout)],
+      ['선생님', tlist.length + '명', '활동·승인 ' + activeTeachers + '명'],
+      ['포인트(환자)', TT_FEES.won0(pt.available) + 'P', '적립 예정 ' + TT_FEES.won0(pt.pending) + 'P'],
+      ['포인트(선생님)', TT_FEES.won0(pt.teacher) + 'P', '출금 가능 추정'],
+      ['교체·노쇼', (noshow.length + rlog.length) + '건', '노쇼 ' + noshow.length + ' · 교체 ' + rlog.length]
+    ];
+    var cardHtml = cards.map(function (x) {
+      return '<div class="admin-stat"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><em>' + esc(x[2]) + '</em></div>';
+    }).join('');
+    var rows = [];
+    rows.push('<div class="admin-card"><p class="admin-name" style="display:block">예약 상태</p>' +
+      Object.keys(st).map(function (k) {
+        return '<div class="sum-row"><span>' + esc(k) + '</span><b>' + st[k] + '</b></div>';
+      }).join('') + '</div>');
+    var logs = noshow.slice(0, 5).map(function (b) {
+      return '<div class="sum-row"><span>' + esc(b.no || '-') + ' · ' + esc(b.memberName || b.name || '') + '</span><b>노쇼' + (b.noShowReason ? ' · ' + esc(b.noShowReason) : '') + '</b></div>';
+    }).concat(rlog.slice(0, 5).map(function (r) {
+      return '<div class="sum-row"><span>' + esc(r.no || '-') + ' · ' + esc(r.memberName || '') + '</span><b>교체 · ' + esc(r.reasonLabel || r.reason || '-') + '</b></div>';
+    }));
+    if (logs.length) rows.push('<div class="admin-card"><p class="admin-name" style="display:block">교체·노쇼 로그</p>' + logs.join('') + '</div>');
+    var cardsEl = $('#adminAllCards80');
+    if (cardsEl) cardsEl.innerHTML = cardHtml;
+    var listEl = $('#adminAllList80');
+    if (listEl) listEl.innerHTML = rows.join('');
+
+    /* 요금 파라미터 — 모든 금액·%는 여기서만 고친다(수정은 이력으로 남김) */
+    var f = $('#adminFeeForm80');
+    if (f) {
+      f.innerHTML = '<div class="card-head mb-6"><h2>요금 파라미터</h2><span class="status" id="adminFeeChip">설정값</span></div>' +
+        '<p class="cc-line">바꾸면 이 기기의 요금 계산·규칙 페이지에 바로 반영되고, 이전 값은 조정 이력에 남아요. 이미 판 회차권에는 소급하지 않아요.</p>' +
+        '<div class="af-grid">' +
+        '<label>기준 수당(원)<input type="number" inputmode="numeric" autocomplete="off" id="afBase" value="' + Number(c.basePayout) + '" min="0" step="1000"></label>' +
+        '<label>수수료(원)<input type="number" inputmode="numeric" autocomplete="off" id="afFee" value="' + Number(c.platformFee) + '" min="0" step="1000"></label>' +
+        '<label>4회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP4" value="' + Number(c.passes.p4.price) + '" min="0" step="1000"></label>' +
+        '<label>8회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP8" value="' + Number(c.passes.p8.price) + '" min="0" step="1000"></label>' +
+        '<label>12회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP12" value="' + Number(c.passes.p12.price) + '" min="0" step="1000"></label>' +
+        '<label>포인트 4회(%)<input type="number" inputmode="numeric" autocomplete="off" id="afPt4" value="' + (Number(c.points.p4) * 100) + '" min="0" max="30" step="0.5"></label>' +
+        '<label>포인트 8회(%)<input type="number" inputmode="numeric" autocomplete="off" id="afPt8" value="' + (Number(c.points.p8) * 100) + '" min="0" max="30" step="0.5"></label>' +
+        '<label>포인트 12회(%)<input type="number" inputmode="numeric" autocomplete="off" id="afPt12" value="' + (Number(c.points.p12) * 100) + '" min="0" max="30" step="0.5"></label>' +
+        '</div>' +
+        '<button class="btn btn-teal mt-10" type="button" id="afSave80">요금 설정 저장</button>' +
+        '<p class="fine mt-8">저장은 이 기기에만 적용돼요. 기본값으로 되돌리려면 <button class="sec-link" type="button" id="afReset80">기본값 복원</button></p>';
+    }
+    var h = $('#adminFeeHist80');
+    if (h) {
+      var hist = TT_FEES.history().slice(0, 3);
+      h.innerHTML = hist.length
+        ? '<div class="admin-card"><p class="admin-name" style="display:block">요금 조정 이력</p>' + hist.map(function (r) {
+            return '<div class="sum-row"><span>' + esc(String(r.at || '').replace('T', ' ').slice(0, 16)) + '</span><b>' + esc(r.reason || '변경') + '</b></div>';
+          }).join('') + '</div>'
+        : '';
+    }
+  }
+  function refreshPasses80() {
+    var list = [TT_FEES.passOf('eval')].concat(TT_FEES.passList().map(function (x) {
+      var row = { id: x.id, name: x.name, sessions: x.sessions, price: x.price, listPrice: x.listPrice,
+        per: x.per, tag: x.tag, sub: x.sub, note: '' };
+      if (x.id === 'p8') row.best = true;
+      return row;
+    }));
+    passes.length = 0;
+    Array.prototype.push.apply(passes, list);
+    try { renderPasses(); } catch (e) {}
+    try { updateTotal(); } catch (e) {}
+  }
+  function renderAdminAll80() {
+    if (!TT_ADMIN.isAdmin()) return;
+    var sec = $('#adminAll80');
+    if (!sec) return;
+    sec.hidden = false;
+    try { adminAllHtml80(); } catch (e) {}
+    try { renderIntake80(); } catch (e) {}
+  }
+
+  /* v80 · 서버 접수 목록 — 대표 토큰으로만 조회한다. 접수 상태를 여기서 바꾼다. */
+  var INTAKE_STATUS_LABEL80 = { received: '접수', contacted: '연락 완료', assigned: '배정 완료', done: '처리 완료', canceled: '취소' };
+  function renderIntake80() {
+    var box = $('#adminIntake80');
+    if (!box) return;
+    var sub = $('#adminIntakeSub80');
+    box.innerHTML = '<div class="intake-row"><div class="intake-meta">서버에서 접수 목록을 불러오는 중…</div></div>';
+    TT_INTAKE.list().then(function (d) {
+      if (!d || !d.ok) {
+        box.innerHTML = '<div class="intake-row"><div class="intake-meta">접수 목록을 불러오지 못했어요. 서버 연결과 관리자 인증을 확인해 주세요.</div></div>';
+        if (sub) sub.textContent = '서버 연결 실패 · 대표 인증 필요';
+        return;
+      }
+      var items = d.items || [];
+      if (sub) sub.textContent = '서버에 저장된 접수 ' + items.length + '건 · 최신순';
+      if (!items.length) {
+        box.innerHTML = '<div class="intake-row"><div class="intake-meta">아직 서버로 들어온 접수가 없어요.</div></div>';
+        return;
+      }
+      box.innerHTML = items.map(function (it) {
+        var isT = it.kind === 'teacher';
+        var label = isT ? '선생님 지원' : '예약';
+        var when = String(it.receivedAt || '').replace('T', ' ').slice(0, 16);
+        var bits = [];
+        if (it.region) bits.push(it.region);
+        if (it.symptoms) bits.push(it.symptoms);
+        if (it.field) bits.push(it.field);
+        if (it.wishTime) bits.push('희망 ' + it.wishTime);
+        if (it.career) bits.push('경력 ' + it.career);
+        var acts = ['contacted', 'assigned', 'done'].map(function (k) {
+          return '<button class="chip' + (it.status === k ? ' is-on' : '') + '" type="button" data-intake-status="' + k + '" data-intake-kind="' + (isT ? 'teacher' : 'booking') + '" data-intake-id="' + esc(it.id) + '" aria-pressed="' + (it.status === k) + '">' + INTAKE_STATUS_LABEL80[k] + '</button>';
+        }).join('');
+        return '<div class="intake-row" data-intake-item="' + esc(it.id) + '">' +
+          '<div class="intake-top"><b>' + esc(label) + ' · ' + esc(it.name || '') + '</b><span>' + esc(when) + '</span></div>' +
+          '<div class="intake-meta">' + esc((it.phone || '').replace(/^(\d{3})-?(\d{3,4})-(\d{4})$/, '$1-****-$3')) + ' · ' + esc(it.id) + ' · ' + esc(INTAKE_STATUS_LABEL80[it.status] || it.status) + '</div>' +
+          (bits.length ? '<div class="intake-meta">' + esc(bits.join(' · ')) + '</div>' : '') +
+          '<div class="intake-acts">' + acts + '</div>' +
+        '</div>';
+      }).join('');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var st = t.closest('[data-intake-status]');
+    if (st) {
+      e.preventDefault();
+      var kind = st.getAttribute('data-intake-kind');
+      var id = st.getAttribute('data-intake-id');
+      var status = st.getAttribute('data-intake-status');
+      st.disabled = true;
+      TT_INTAKE.setStatus(kind, id, status).then(function (r) {
+        st.disabled = false;
+        if (r && r.ok) { try { toast('접수 상태를 「' + (INTAKE_STATUS_LABEL80[status] || status) + '」으로 바꿨어요.'); } catch (err) {} renderIntake80(); }
+        else { try { toast('상태를 바꾸지 못했어요.'); } catch (err) {} }
+      });
+      return;
+    }
+    if (t.closest('#retryIntake80')) {
+      e.preventDefault();
+      var lb = lastBooking || {};
+      TT_INTAKE.sendBooking({
+        name: lb.name || '', phone: lb.phone || '', region: lb.region || '',
+        symptoms: '', wishTime: (lb.dateLabel || '') + ' ' + (lb.time || ''), passName: lb.passName || '', note: ''
+      }).then(function (r) {
+        var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id;
+        var box = $('#intakeFail80'); if (box) box.remove();
+        toast('예약이 서버로 접수됐어요.');
+      }).catch(function () { toast('다시 전송하지 못했어요. 문자로 보내 주세요.'); });
+      return;
+    }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#adminOpen80') || t.closest('#adminBadge80')) {
+      e.preventDefault();
+      try { setRole('admin', 'admin'); } catch (err) {}
+      try { setTimeout(renderAdminAll80, 30); } catch (err) {}
+      return;
+    }
+    if (t.closest('#afSave80')) {
+      e.preventDefault();
+      var patch = {
+        basePayout: Math.max(0, Number(($('#afBase') || {}).value) || 0),
+        platformFee: Math.max(0, Number(($('#afFee') || {}).value) || 0),
+        passes: {
+          p4: { price: Math.max(0, Number(($('#afP4') || {}).value) || 0) },
+          p8: { price: Math.max(0, Number(($('#afP8') || {}).value) || 0) },
+          p12: { price: Math.max(0, Number(($('#afP12') || {}).value) || 0) }
+        },
+        points: {
+          p4: Math.max(0, Number(($('#afPt4') || {}).value) || 0) / 100,
+          p8: Math.max(0, Number(($('#afPt8') || {}).value) || 0) / 100,
+          p12: Math.max(0, Number(($('#afPt12') || {}).value) || 0) / 100
+        }
+      };
+      TT_FEES.update(patch, { actor: 'admin', reason: '대표 요금 설정 변경' });
+      TT_FEES.reload();
+      refreshPasses80();
+      renderAdminAll80();
+      try { toast('요금 설정을 저장했어요. 조정 이력에 남겼어요.'); } catch (err) {}
+      return;
+    }
+    if (t.closest('#afReset80')) {
+      e.preventDefault();
+      TT_FEES.update({ basePayout: TT_FEES.DEFAULTS.basePayout, platformFee: TT_FEES.DEFAULTS.platformFee,
+        passes: TT_FEES.DEFAULTS.passes, points: TT_FEES.DEFAULTS.points }, { actor: 'admin', reason: '기본값 복원' });
+      TT_FEES.reload();
+      refreshPasses80();
+      renderAdminAll80();
+      try { toast('요금 설정을 기본값으로 되돌렸어요.'); } catch (err) {}
+      return;
+    }
+    var rb = t.closest('[data-replace-reason]');
+    if (rb) {
+      e.preventDefault();
+      var code = rb.getAttribute('data-replace-reason');
+      var no = rb.getAttribute('data-replace-no') || '';
+      var labels = { area: '지역·이동 거리', symptom: '증상 미스매치', style: '성향 불화', fault: '선생님 과실' };
+      try {
+        var raw = SafeStorage.getItem(ttDataKey('ttokttok_replace_log_v1'));
+        var list = raw ? (JSON.parse(raw) || []) : [];
+        list.unshift({ id: 'rep_' + Date.now(), at: new Date().toISOString(), no: no, reason: code, reasonLabel: labels[code] || code });
+        SafeStorage.setItem(ttDataKey('ttokttok_replace_log_v1'), JSON.stringify(list.slice(0, 100)));
+        toast('교체 사유를 기록했어요 · ' + (labels[code] || code));
+        renderAdminAll80();
+      } catch (err) {}
+      return;
+    }
+  }, true);

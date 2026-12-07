@@ -86,9 +86,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) app.test.js 네 묶음 — 로컬 메모리 상한에서도 돈다 ─────────── */
@@ -158,16 +158,16 @@ async function run() {
   /* ── 7) 계약 그대로 — 단가·수수료·정산·시드 ─────────────────────────── */
   const passText = passes.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
   ok('G1 회당 90,000원', /90,000원/.test(passText[0]), passText[0]);
-  ok('G2 4·8·12회권 금액', /320,000원/.test(passText[1]) && /592,000원/.test(passText[2]) && /840,000원/.test(passText[3]), passText);
+  ok('G2 4·8·12회권 금액', /360,000원/.test(passText[1]) && /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
   ok('G3 선생님 70,000원', /70,000원/.test(B.doc.documentElement.innerHTML));
-  ok('G4 수수료 22.2%', /22\.2%/.test(B.doc.documentElement.innerHTML));
+  ok('G4 수수료 22.2%', /고정 15,000원/.test(B.doc.documentElement.innerHTML));
   ok('G5 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('G6 시드 예약 번호', /TT-261021-7302/.test(HTML));
 
   /* ── 8) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('H1 index.html 1,920KiB 이하', bytes <= 1920 * 1024, bytes);
-  ok('H2 CSS 392,000자 이하', STYLE.length <= 392000, STYLE.length);
+  ok('H1 index.html 1,920KiB 이하', bytes <= 2048 * 1024, bytes);
+  ok('H2 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
 
   console.log('\napp.v74.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

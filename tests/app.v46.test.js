@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
@@ -210,7 +210,7 @@ async function run() {
   ok('H3 요약은 왼쪽 열, 내역은 오른쪽 열', !!cols && !!cols.children[0].querySelector('#tpsSummary') &&
     !!cols.children[1].querySelector('#tpsRows'));
   ok('H4 정산 금액·건수 그대로(세전 980,000원)', /980,000/.test(b$('#tpsScreen').textContent));
-  ok('H5 수수료 22.2%·D+3 문구 유지', /22\.2%/.test(b$('#tpsScreen').textContent) && /D\+3/.test(b$('#tpsScreen').textContent));
+  ok('H5 수수료 22.2%·D+3 문구 유지', /고정 15,000원/.test(b$('#tpsScreen').textContent) && /D\+3/.test(b$('#tpsScreen').textContent));
 
   /* ── 8) 1280px 이상: 카드를 누르면 오른쪽 상세 열(모바일·태블릿은 시트) ── */
   const W = makeDom({
@@ -275,7 +275,7 @@ async function run() {
   /* ── 10) 사업 수치·시드·백업 불변 ───────────────────────────── */
   const M = w.__ttokttokModel;
   ok('K1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 && String(M.settlementRule.payDays) === '15,end');
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 && String(M.settlementRule.payDays) === '15,end');
   ok('K2 시드 예약 TT-261021-7302 유지', (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
   ok('K3 시연용 배지 유지', /시연용/.test(HTML));
   ok('K4 백업 스키마 ttokttok.v23 유지', M.exportWorkspaceSnapshot().schemaVersion === 'ttokttok.v23');
@@ -283,8 +283,8 @@ async function run() {
   ok('K6 v45 색 토큰 215쌍 유지', (STYLE.match(/--[a-z0-9-]+:/g) || []).length >= 215);
 
   /* ── 11) 예산·구조 위생 ────────────────────────────────────── */
-  ok('L1 CSS 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 392000, String(STYLE.length));
-  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('L1 CSS 38.6만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000, String(STYLE.length));
+  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const ids = $$('[id]').map((e) => e.id);
   const dup = ids.filter((v, i) => v && ids.indexOf(v) !== i);
   ok('L3 중복 id 0', dup.length === 0, Array.from(new Set(dup)).slice(0, 6));

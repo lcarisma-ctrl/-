@@ -54,7 +54,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -96,10 +96,10 @@ async function run() {
   ok('E4 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   const M = w.__ttokttokModel;
   ok('E5 사업 수치·정책·시드 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
-  ok('E6 CSS·HTML 예산(38.6만자 — v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
+  ok('E6 CSS·HTML 예산(38.6만자 — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV44 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

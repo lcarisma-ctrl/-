@@ -65,7 +65,7 @@ async function run() {
 
   ok('AF0 JS 오류 없음(빈 계정 부팅)', A.errors.length === 0 && d.documentElement.getAttribute('data-js-error') === null,
     A.errors.slice(0, 3).join(' | '));
-  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v79' &&
+  ok('AF1 v33 메타·홈 분기 모델 노출', d.querySelector('meta[name="app-version"]').content === 'v80' &&
     M.qaVersion === 'v34' && M.guardianHomeVersion === 'v33' &&
     typeof M.buildGuardianHomePlan === 'function' && typeof M.guardianStageCounts === 'function' &&
     M.firstVisitPoints.length === 3, M.guardianHomeVersion);
@@ -100,12 +100,12 @@ async function run() {
     });
     const stray = plan({
       todayIso: '2026-11-26',
-      journals: [{ id: 'j2', patient: '김순자 어르신', visitDate: '2026-11-25', pain5: 3 }]
+      journals: [{ id: 'j2', patient: '김순자 님', visitDate: '2026-11-25', pain5: 3 }]
     });
     return linked.counts.journals === 1 && stray.counts.journals === 0 && stray.stage === 'pre_first';
   })(), JSON.stringify(plan({ todayIso: '2026-11-26', journals: [{ id: 'j', patient: '김순자' }] }).counts));
   ok('AF8 보호자 이름으로 연결된 일지는 내 일지(이용 중)', (function () {
-    const p = plan({ todayIso: '2026-11-26', memberName: '현수', journals: [{ id: 'j3', patient: '현수 어르신', visitDate: '2026-11-25' }] });
+    const p = plan({ todayIso: '2026-11-26', memberName: '현수', journals: [{ id: 'j3', patient: '현수 님', visitDate: '2026-11-25' }] });
     return p.counts.journals === 1 && p.stage === 'active';
   })());
   ok('AF9 미리보기(first)는 화면만 바꾸고 실제 상태는 남긴다', (function () {
@@ -252,7 +252,7 @@ async function run() {
   })(), String(styleM && styleM[1].length));
   ok('AF37 단가·수수료·정산 규칙·시드 예약 불변', (function () {
     const P = M2.pricing, S = M2.settlementRule;
-    return P.consumerPrice === 90000 && P.teacherPayout === 70000 && P.platformFeeRate === 0.2222 &&
+    return P.consumerPrice === 90000 && P.teacherPayout === 70000 && P.platformFeeRate === 0.17647058823529416 &&
       S.confirmDays === 3 && JSON.stringify(S.payDays) === '[15,"end"]' &&
       M2.reservations().some((r) => r.no === 'TT-261021-7302');
   })());

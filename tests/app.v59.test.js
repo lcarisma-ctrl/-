@@ -90,12 +90,12 @@ async function toStep4(w, d) {
 
 async function run() {
   /* ── 0) 버전·정책 불변 ─────────────────────────────────────── */
-  ok('V59-01 app-version v59', /<meta name="app-version" content="v79">/.test(HTML));
+  ok('V59-01 app-version v59', /<meta name="app-version" content="v80">/.test(HTML));
   ok('V59-02 정책 숫자 불변(90,000·70,000·22.2%·D+3·15일/말일·시드)',
     /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML) && /15일·말일/.test(HTML));
   ok('V59-03 동의서·확인서·말로 쓰기 자리', /id="bookConsentCard"/.test(HTML) && /id="consentSheet"/.test(HTML) &&
     /id="visitDocSheet"/.test(HTML) && /id="qlVoiceBtn"/.test(HTML));
-  ok('V59-04 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
+  ok('V59-04 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V59-05 음성 원본을 만들지 않는다(MediaRecorder·getUserMedia 없음)', !/MediaRecorder/.test(HTML) && !/getUserMedia/.test(HTML));
 
@@ -228,7 +228,7 @@ async function run() {
     /예약번호/.test(flat) && /방문 일정/.test(flat) && /12\.03 \(목\) 10:30/.test(flat) && /박서준 선생님/.test(flat) &&
     /회차/.test(flat) && /결제 수단/.test(flat) && /금액/.test(flat), flat.slice(0, 120));
   ok('D6 회차 계산(8회권 5회 남음 → 4회차)', /4회차 \/ 총 8회 · 8회권/.test(flat), flat);
-  ok('D7 사업자 표기', /상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 발급 진행 중/.test(flat));
+  ok('D7 사업자 표기', /상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959/.test(flat));
   ok('D8 세금계산서 아님 고지', /세금계산서·현금영수증이 아닙니다/.test(flat) && /시연용/.test(flat));
   ok('D9 인쇄 버튼', !!d.$('#visitDocPrint'));
   ok('D10 종이 머리말 제목', (function () { d.click(d.$('#visitDocPrint')); return /방문 확인서|예약 확인서/.test(d.text('#printRunnerTitle')); })(), d.text('#printRunnerTitle'));

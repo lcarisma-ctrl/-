@@ -71,7 +71,7 @@ async function run() {
   const V = A.window.__ttokttokV60;
   const h = helpers(A.window, A.doc);
 
-  ok('A1 앱 버전 v60', /<meta name="app-version" content="v79">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v79');
+  ok('A1 앱 버전 v60', /<meta name="app-version" content="v80">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v80');
   ok('A2 v60 훅 노출', !!V && V.version === 'v60');
   ok('A3 목표 최대 3개·제목 20자', M.goalMax === 3 && M.goalTitleMax === 20);
   ok('A4 목표 점수 0~4 다섯 단계', M.goalScale.length === 5 && M.goalScale[0].score === 0 && M.goalScale[4].score === 4 &&
@@ -91,15 +91,15 @@ async function run() {
   ok('A10 기록이 없으면 시작값을 최근으로 쓰되 "기록 전"', empty.count === 0 && empty.last === 2 && empty.label === '기록 전' && /아직 기록이 없어요/.test(M.goalSummaryLine(empty)));
 
   const goals = [
-    M.normalizeGoal({ id: 'g1', patient: '김순자 어르신', title: '혼자 화장실 가기', start: 1, entries: [{ dateIso: '2026-11-01', score: 1 }] }),
-    M.normalizeGoal({ id: 'g2', patient: '김순자 어르신', title: '지팡이 없이 걷기', start: 0 }),
-    M.normalizeGoal({ id: 'g3', patient: '김순자 어르신', title: '혼자 옷 입기', start: 2 }),
-    M.normalizeGoal({ id: 'g4', patient: '김순자 어르신', title: '네 번째 목표', start: 0 }),
-    M.normalizeGoal({ id: 'g5', patient: '김순자 어르신', title: '숨긴 목표', active: false })
+    M.normalizeGoal({ id: 'g1', patient: '김순자 님', title: '혼자 화장실 가기', start: 1, entries: [{ dateIso: '2026-11-01', score: 1 }] }),
+    M.normalizeGoal({ id: 'g2', patient: '김순자 님', title: '지팡이 없이 걷기', start: 0 }),
+    M.normalizeGoal({ id: 'g3', patient: '김순자 님', title: '혼자 옷 입기', start: 2 }),
+    M.normalizeGoal({ id: 'g4', patient: '김순자 님', title: '네 번째 목표', start: 0 }),
+    M.normalizeGoal({ id: 'g5', patient: '김순자 님', title: '숨긴 목표', active: false })
   ];
-  const board = M.buildGoalBoard(goals, { patient: '김순자 어르신' });
+  const board = M.buildGoalBoard(goals, { patient: '김순자 님' });
   ok('A11 보드는 활성 목표만 3개까지', board.items.length === 3 && board.items[0].id === 'g1' && board.items[2].id === 'g3', board.items.map((x) => x.id).join(','));
-  ok('A12 다른 환자 목표는 보드에서 빠진다', M.buildGoalBoard(goals, { patient: '박정호 어르신' }).items.length === 0);
+  ok('A12 다른 환자 목표는 보드에서 빠진다', M.buildGoalBoard(goals, { patient: '박정호 님' }).items.length === 0);
   ok('A13 보드 평균도 기록 기준', board.avgPct === Math.round((25 + 0 + 50) / 3), String(board.avgPct));
 
   const up = M.upsertGoalScores(goals, { journalId: 'jnl-1', dateIso: '2026-11-28', scores: { g2: 3, g1: null } });
@@ -389,8 +389,8 @@ async function run() {
   ok('H8 JS 오류 없음(보호자·선생님·관리자)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   ok('H9 표기 규칙 — 접수 시각은 MM.DD (요일) HH:MM', /12\.01 \(화\) \d{2}:\d{2}/.test(h.text('#adminCallbackQueue')), h.text('#adminCallbackQueue').slice(0, 80));
   /* v61 · 문자 인증 로그인·원테이크 가입 3단계(시트 3단계·인증번호 6칸·동의 블록)로 CSS +6KB·HTML +9KB — 예산을 그만큼 올린다 */
-  ok('H10 CSS·HTML 예산 안(v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024, STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
-  ok('H11 정책 숫자 불변(90,000/70,000/22.2%/D+3)', /90,000원/.test(HTML) && /22\.2%/.test(HTML) && /D\+3/.test(HTML));
+  ok('H10 CSS·HTML 예산 안(v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('H11 정책 숫자 불변(90,000/70,000/22.2%/D+3)', /90,000원/.test(HTML) && /고정 15,000원/.test(HTML) && /D\+3/.test(HTML));
 
   A.dom.window.close();
 

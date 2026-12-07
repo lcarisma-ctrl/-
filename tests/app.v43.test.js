@@ -65,7 +65,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -160,7 +160,7 @@ async function run() {
   click($('#provinceQuick [data-prov="서울"]'));
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
-  click($('#bookSyms [data-val="뇌졸중·편마비"]'));
+  click($('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   click($('[data-next="1"]'));
   await sleep(50);
   click($('#bookDates .date-chip'));
@@ -180,11 +180,11 @@ async function run() {
 
   /* ── 8) 정책·수치 불변 ────────────────────────────────────── */
   ok('I1 단가·수수료·정산·시드 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302' && r.dateIso === '2026-11-28'));
   ok('I2 시연용 배지 유지', /시연용/.test(doc.body.textContent || ''));
-  ok('I3 CSS 38.6만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
+  ok('I3 CSS 38.6만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV43 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

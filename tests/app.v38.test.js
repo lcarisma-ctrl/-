@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v79' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v80' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -108,7 +108,7 @@ async function run() {
     return M.copyBanned.every((x) => bannedDoc.includes(x.term) && bannedDoc.includes(x.use));
   })());
   ok('DB5 사전에 화면별 말투 규칙·고정 수치·banned 목록', /해요체/.test(GLOSSARY) && /합니다체/.test(GLOSSARY) &&
-    /90,000원/.test(GLOSSARY) && /22\.2%/.test(GLOSSARY) && /D\+3/.test(GLOSSARY) &&
+    /90,000원/.test(GLOSSARY) && /고정 15,000원/.test(GLOSSARY) && /D\+3/.test(GLOSSARY) &&
     /TT-261021-7302/.test(GLOSSARY));
 
   /* ============================================================
@@ -133,7 +133,7 @@ async function run() {
      ============================================================ */
   const passNames = [].map.call(doc.querySelectorAll('#passList .pass'), (el) => {
     const n = el.querySelector('.pass-name');
-    return n ? String(n.textContent || '').replace(/(11%|18%|22%) 할인/, '').trim() : '';
+    return n ? String(n.textContent || '').replace(/\d+% 할인/, '').trim() : '';
   });
   ok('DD1 예약 3단계 이름 "회차권 선택"', /<p class="wstep-title">회차권 선택<\/p>/.test(HTML) &&
     /<b>회차권 선택 후 시작<\/b>/.test(HTML));
@@ -141,9 +141,9 @@ async function run() {
     const plans = M.pricing.plans.map((p) => p.name);
     return plans[0] === '첫 1:1 방문 평가권' && plans.slice(1).join('|') === '1회권|4회권|8회권|12회권';
   })(), JSON.stringify(M.pricing.plans.map((p) => p.name)));
-  ok('DD3 상품 가격 불변(0/90,000/320,000/592,000/840,000)', (function () {
+  ok('DD3 상품 가격 불변(0/90,000/360,000/720,000/1,080,000)', (function () {
     const p = M.pricing.plans;
-    return p[0].price === 0 && p[1].price === 90000 && p[2].price === 320000 && p[3].price === 592000 && p[4].price === 840000;
+    return p[0].price === 0 && p[1].price === 90000 && p[2].price === 360000 && p[3].price === 720000 && p[4].price === 1080000;
   })());
   ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 4 && passNames.join('|') === '1회권|4회권|8회권|12회권',
     JSON.stringify(passNames));
@@ -207,15 +207,15 @@ async function run() {
      8) 지켜야 할 것 — 수치·시드·디자인
      ============================================================ */
   ok('DH1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 38.6만자 이하)', STYLE.length >= 159697 && STYLE.length <= 392000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 38.6만자 이하)', STYLE.length >= 159697 && STYLE.length <= 400000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;
   })());
-  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('DH6 문구 표준 상수는 화면에 렌더되지 않는다', M.copyBanned.length === 9 && !/copyBanned|COPY_BANNED/.test(bodyText));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

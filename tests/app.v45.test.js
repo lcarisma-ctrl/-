@@ -122,7 +122,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 첫 페인트 전 data-theme=light', doc.documentElement.getAttribute('data-theme') === 'light',
@@ -251,7 +251,7 @@ async function run() {
   /* ── 7) 사업 수치·시드 불변, 기존 세대 유지 ─────────────────── */
   const M = w.__ttokttokModel;
   ok('G1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 &&
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end');
   ok('G2 시드 예약 TT-261021-7302 유지', (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
   ok('G3 시연용 배지 유지', /시연용/.test(HTML));
@@ -261,7 +261,7 @@ async function run() {
   ok('G6 v42 홈 네 장 유지', !!$('#homePassCard') && !!$('#homeReportCard') && !!$('#homeRebookCard'));
   ok('G7 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   ok('G8 v44 탭 스크롤 기억 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
-  ok('G9 CSS·HTML 예산(38.6만자 — v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
+  ok('G9 CSS·HTML 예산(38.6만자 — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV45 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

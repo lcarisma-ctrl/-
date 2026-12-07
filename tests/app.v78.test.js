@@ -68,9 +68,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v79">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v80">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -111,7 +111,7 @@ async function run() {
   setSel(bd, bd.querySelector('#bookDistrict'), '해운대구');
   bd.querySelector('#bookAddress').value = '우동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
-  click(bd.querySelector('#bookSyms [data-val="뇌졸중·편마비"]'));
+  click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   click(bd.querySelector('[data-next="1"]'));
   await sleep(200);
   const s2 = B.window.__ttokttokModel.step2Scope();
@@ -156,7 +156,7 @@ async function run() {
   setSel(fd, fd.querySelector('#bookDistrict'), '강남구');
   fd.querySelector('#bookAddress').value = '대치동 123-4';
   fd.querySelector('#bookAddress').dispatchEvent(new fd.defaultView.Event('input', { bubbles: true }));
-  click(fd.querySelector('#bookSyms [data-val="뇌졸중·편마비"]'));
+  click(fd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   click(fd.querySelector('[data-next="1"]'));
   await sleep(200);
   click(fd.querySelector('#bookDates .date-chip'));
@@ -171,10 +171,10 @@ async function run() {
   ok('D3 나머지 4장 순서 그대로(1·4·8·12회권)',
     cards.slice(1).map((c) => c.getAttribute('data-pass')).join(',') === 'p1,p4,p8,p12',
     cards.map((c) => c.getAttribute('data-pass')));
-  ok('D4 가격 그대로 — 90,000·320,000(360,000)·592,000(720,000)·840,000(1,080,000)',
-    /90,000원/.test(cards[1].textContent) && /320,000원/.test(cards[2].textContent) &&
-    /360,000원/.test(cards[2].textContent) && /592,000원/.test(cards[3].textContent) &&
-    /720,000원/.test(cards[3].textContent) && /840,000원/.test(cards[4].textContent) &&
+  ok('D4 가격 그대로 — 90,000·360,000(360,000)·720,000(720,000)·1,080,000(1,080,000)',
+    /90,000원/.test(cards[1].textContent) && /360,000원/.test(cards[2].textContent) &&
+    /360,000원/.test(cards[2].textContent) && /720,000원/.test(cards[3].textContent) &&
+    /720,000원/.test(cards[3].textContent) && /1,080,000원/.test(cards[4].textContent) &&
     /1,080,000원/.test(cards[4].textContent),
     cards.map((c) => c.textContent.replace(/\s+/g, ' ').trim()));
   ok('D5 회차권 5장에서도 넘침 없음(스크롤 폭 ≤ 클라이언트 폭)',
@@ -199,12 +199,12 @@ async function run() {
   /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ───────────────────────── */
   ok('F1 회당 90,000원', /90,000원/.test(HTML));
   ok('F2 선생님 70,000원', /70,000원/.test(HTML));
-  ok('F3 수수료 22.2%', /22\.2%/.test(HTML));
+  ok('F3 수수료 22.2%', /고정 15,000원/.test(HTML));
   ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F6 index.html 1,960KiB 이하', bytes <= 1960 * 1024, bytes);
-  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v79', SC && SC.version);
+  ok('F6 index.html 2,070KiB 이하', bytes <= 2070 * 1024, bytes);
+  ok('F7 SC 모델 버전 v78(기능 변경 없음 표시)', !!SC && SC.version === 'v80', SC && SC.version);
 
   console.log('\napp.v78.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

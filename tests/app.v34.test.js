@@ -69,7 +69,7 @@ async function run() {
   const open = (id) => d.getElementById(id).classList.contains('is-open');
 
   /* ── 1) 버전·훅 ───────────────────────────────────────────── */
-  ok('AG1 meta v34', d.querySelector('meta[name="app-version"]').content === 'v79', d.querySelector('meta[name="app-version"]').content);
+  ok('AG1 meta v34', d.querySelector('meta[name="app-version"]').content === 'v80', d.querySelector('meta[name="app-version"]').content);
   ok('AG2 qaVersion·a11y.version v34', M.qaVersion === 'v34' && a11y.version === 'v34', [M.qaVersion, a11y.version].join('/'));
   ok('AG3 감사·트랩 훅 노출', ['background', 'backgroundLocked', 'topDialog', 'focusables', 'auditAll', 'iconButtons', 'liveRegions', 'announce', 'liveText']
     .every((k) => typeof a11y[k] === 'function'), Object.keys(a11y).join(','));
@@ -219,7 +219,7 @@ async function run() {
     return (css.match(/:root\{/g) || []).length === 1 && uses.every((u) => defs.has(u));
   })(), String((HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1].length));
   ok('AG43 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
-    M.pricing.platformFeeRate === 0.2222 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
+    M.pricing.platformFeeRate === 0.17647058823529416 && M.settlementRule.confirmDays === 3 && JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('AG44 시드 예약 유지', !!d.querySelector('#homeSummaryNext') && /TT-261021-7302/.test(d.querySelector('#homeSummaryNext').textContent));
   ok('AG45 JS 오류 없음', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
 

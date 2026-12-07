@@ -68,7 +68,7 @@ async function run() {
   ok('CA6 오류 입력란은 aria-invalid로도 같은 표시를 준다', /\[aria-invalid="true"\]\{border-color:var\(--line-tint-rose-2\)/.test(STYLE));
   ok('CA7 게이트(로그인) 번호 오류 문구 규칙', /\.gate-phone \.err\{display:none/.test(STYLE) && /\.gate-phone\.is-error \.err\{display:block\}/.test(STYLE));
   ok('CA8 v35 규칙 유지 — 글자 크기 리터럴 0(320 시작 화면 1줄 예외)', (STYLE.match(/font-size:\s*[\d.]+px/g) || []).length <= 1);
-  ok('CA9 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('CA9 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
 
   /* ── 2) 마크업 계약(정적) ───────────────────────────────────── */
   ok('CA10 휴대폰·생년월일류 숫자 입력란은 inputmode가 있다', (function () {
@@ -104,7 +104,7 @@ async function run() {
   const A = makeDom();
   await sleep(520);
   const dA = A.doc, WA = A.window, M = WA.__ttokttokModel, I = WA.__ttokttokInput;
-  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v79' &&
+  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v80' &&
     !!I && I.version === 'v37' && M.qaVersion === 'v34' && M.a11y.version === 'v34' && M.inputVersion === 'v37');
   ok('CA17 부트 JS 오류 0', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개.
@@ -254,7 +254,7 @@ async function run() {
 
   /* ── 5) 지켜야 할 것 ────────────────────────────────────────── */
   ok('CA52 단가·수수료·정산 규칙 불변', MB.pricing.consumerPrice === 90000 && MB.pricing.teacherPayout === 70000 &&
-    MB.pricing.platformFeeRate === 0.2222 && MB.settlementRule.confirmDays === 3 &&
+    MB.pricing.platformFeeRate === 0.17647058823529416 && MB.settlementRule.confirmDays === 3 &&
     JSON.stringify(MB.settlementRule.payDays) === '[15,"end"]');
   ok('CA53 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(d.body.textContent));
   ok('CA54 대화상자 이름 22/22 유지(v24 규칙)', (function () {

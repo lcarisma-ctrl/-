@@ -69,7 +69,7 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
   /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
@@ -189,7 +189,7 @@ async function run() {
   const M = w.__ttokttokModel;
   ok('F1 보호자 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
   ok('F2 선생님 지급 70,000원', M.pricing && M.pricing.teacherPayout === 70000, M.pricing && M.pricing.teacherPayout);
-  ok('F3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.2222) < 0.0001, M.pricing && M.pricing.platformFeeRate);
+  ok('F3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.17647058823529416) < 0.0001, M.pricing && M.pricing.platformFeeRate);
   ok('F4 정산 D+3 · 15일·말일', M.settlementRule && M.settlementRule.confirmDays === 3 &&
     M.settlementRule.payDays.join(',') === '15,end');
   ok('F5 시드 예약 그대로', /TT-261021-7302/.test(doc.body.textContent));

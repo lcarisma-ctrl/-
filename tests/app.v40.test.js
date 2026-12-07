@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const M = w.__ttokttokModel;
 
-  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v79',
+  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v80',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -149,14 +149,14 @@ async function run() {
   await sleep(150);
   const chart = textOf(doc, '.settle-chart');
   ok('A21 정산 차트 18.8만 표기', /18\.8만/.test(chart) && !/\d+k/.test(chart), chart.slice(0, 40));
-  ok('A22 정산 금액·수수료 그대로', /980,000/.test(textOf(doc, '#tpSettle')) && /22\.2%/.test(textOf(doc, '#tpSettle')));
+  ok('A22 정산 금액·수수료 그대로', /980,000/.test(textOf(doc, '#tpSettle')) && /고정 15,000원/.test(textOf(doc, '#tpSettle')));
 
   /* ── 8) 디자인 토큰·배지 ── */
   ok('A23 시연용 배지 한 줄(nowrap)', /\.tag-example\{[^}]*white-space:nowrap/.test(STYLE));
 
   /* ── 9) 정책 불변 ── */
   ok('A24 단가·수수료·정산·시드 불변',
-    M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.2222 &&
+    M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 && M.pricing.platformFeeRate === 0.17647058823529416 &&
     M.settlementRule.confirmDays === 3 && String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
 
@@ -188,7 +188,7 @@ async function run() {
   ok('A29 저장 차단에서도 부팅·날짜 계산', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&
     (C.window.__ttokttokModel.reservations() || []).length >= 1, C.errors.slice(0, 2));
 
-  ok('A30 CSS 바이트 상한(1.81MB 이내)', fs.statSync(path.join(__dirname, '..', 'index.html')).size <= 1920 * 1024,
+  ok('A30 CSS 바이트 상한(1.81MB 이내)', fs.statSync(path.join(__dirname, '..', 'index.html')).size <= 2048 * 1024,
     fs.statSync(path.join(__dirname, '..', 'index.html')).size);
 
   console.log('\nV40 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

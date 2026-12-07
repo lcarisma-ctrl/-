@@ -66,7 +66,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V54_AT = STYLE.indexOf('22. v54');
   const V54 = V54_AT > 0 ? STYLE.slice(V54_AT) : '';
-  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v54 CSS 절이 v53 다음에 있다', V54_AT > 0 && V54_AT > STYLE.indexOf('21. v53'), V54_AT);
   ok('A4 안내 상자 여백·스크롤 자리', /\.form-alert\{scroll-margin-top:12px;margin:0 0 12px\}/.test(V54.replace(/\s+/g, ' ')));
@@ -179,7 +179,7 @@ async function run() {
   const M = w.__ttokttokModel;
   ok('G1 보호자 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
   ok('G2 선생님 지급 70,000원', M.pricing && M.pricing.teacherPayout === 70000, M.pricing && M.pricing.teacherPayout);
-  ok('G3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.2222) < 0.0001, M.pricing && M.pricing.platformFeeRate);
+  ok('G3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.17647058823529416) < 0.0001, M.pricing && M.pricing.platformFeeRate);
   ok('G4 정산 D+3 · 15일·말일', M.settlementRule && M.settlementRule.confirmDays === 3 &&
     M.settlementRule.payDays.join(',') === '15,end');
   ok('G5 시드 예약 그대로', /TT-261021-7302/.test(doc.body.textContent));

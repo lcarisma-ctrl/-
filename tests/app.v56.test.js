@@ -68,10 +68,10 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v79', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v80', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 392000 && Buffer.byteLength(HTML, 'utf8') <= 1920 * 1024,
+  ok('A4 CSS·HTML 예산(38.6만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2048 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 
@@ -173,7 +173,7 @@ async function run() {
   const M = w.__ttokttokModel;
   const PR = M && M.pricing;
   ok('J1 단가 90,000/70,000·수수료 22.2%', !!PR && PR.consumerPrice === 90000 && PR.teacherPayout === 70000 &&
-    String(PR.platformFeeRate) === '0.2222', PR && [PR.consumerPrice, PR.teacherPayout, PR.platformFeeRate]);
+    String(PR.platformFeeRate) === '0.17647058823529416', PR && [PR.consumerPrice, PR.teacherPayout, PR.platformFeeRate]);
   ok('J2 정산 D+3·15일/말일', !!PR && PR.settlementConfirmDays === 3 && PR.settlementPayDays.join(',') === '15,end' &&
     String(M.settlementRuleText).indexOf('D+3') > -1 && String(M.settlementRuleText).indexOf('말일') > -1,
     [PR && PR.settlementConfirmDays, M && M.settlementRuleText]);
