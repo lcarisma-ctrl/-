@@ -155,9 +155,9 @@
 
 | 항목 | 값 |
 |---|---|
-| main | `__(커밋)__` |
-| gh-pages | `__(커밋)__` |
-| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=79` **HTTP __ · __ bytes · md5 `__`** |
-| live_check_v79 (라이브) | **__/0** |
-| GitHub Actions QA | **`__(run)__` __** |
+| main | `b7bd289`(v79 본체) · `72bdffb`(qa_gate 충돌 잔여 표식 수정) |
+| gh-pages | `a2d2cc5`(index.html 단일 파일) |
+| 라이브 | `https://lcarisma-ctrl.github.io/-/?v=79` **HTTP 200 · 1,955,324 bytes · md5 `a7a885437dd49587438008f43409e4f9`**(로컬과 일치) · `app-version v79` · Pages `47751433049` success |
+| live_check_v79 (라이브) | **24/0** |
+| GitHub Actions QA | **`47751595457` success**(main `72bdffb`, 18m49s — build · jsdom · 대비 전 단계 통과) |
 | 대표 스크린샷 | `/workspace/downloads/ttokttok-v79/` — `v79_390_home_badge.png` · `v79_390_console.png` · `v79_390_console_seeded.png` · `v79_390_admin_queue_pay.png` · `v79_390_pay_step4_sim.png` · `v79_320_console_seeded.png` · `v79_768_console.png` · `v79_390_console_dark.png` · `v79_390_normal_no_badge.png` |
