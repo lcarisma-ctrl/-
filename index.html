@@ -32151,15 +32151,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
 
     /* ----- 평가 기록 시트 ----- */
-    function openHistory() {
-      renderHistory();
+    function openHistory(name) {
+      renderHistory(name);
       openSheetEl('#assessHistorySheet');
       try { window.__ttokttokAssess81history = { patient: DEMO_PATIENT, count: records().length }; } catch (e) {}
     }
-    function renderHistory() {
+    function renderHistory(name) {
       var body = $('#as81HistoryBody');
       if (!body) return;
-      var name = currentPatient();
+      name = name || currentPatient();
       var list = records().filter(function (r) { return r.patient === name; }).slice().reverse();
       if (!list.length) {
         body.innerHTML = '<div class="as81-empty">아직 평가 기록이 없어요. 첫 방문에서 선생님이 초기 평가지(1~2분)를 남기면 여기에 쌓여요.</div>';
@@ -32528,11 +32528,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (t.closest('#as81InitBtn')) {
         e.preventDefault();
         var hasInit = records().some(function (r) { return r.patient === currentPatient() && r.kind === 'init'; });
-        if (hasInit) openHistory(); else open('init');
+        if (hasInit) openHistory(currentPatient()); else open('init');
         return;
       }
       if (t.closest('#as81FollowBtn')) { e.preventDefault(); open('follow'); return; }
-      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(); return; }
+      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(DEMO_PATIENT); return; }
       if (t.closest('#assessSave81')) { e.preventDefault(); save(); return; }
       if (t.closest('#as81HistPrint')) { e.preventDefault(); printAssessment(); return; }
 
