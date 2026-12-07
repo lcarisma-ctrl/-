@@ -5856,7 +5856,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
         <section class="h81-carousel" aria-label="내 요약">
           <div class="h81-track" id="h81Track"></div>
-          <div class="h81-dots" id="h81Dots" role="tablist" aria-label="요약 카드 선택"></div>
+          <div class="h81-dots" id="h81Dots" aria-hidden="true"></div>
         </section>
 
 
@@ -32774,7 +32774,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       track.innerHTML = slides.join('');
       if (dots) {
         dots.innerHTML = slides.map(function (_, i) {
-          return '<button class="h81-dot' + (i === idx ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (i === idx) + '" aria-label="요약 ' + (i + 1) + '" data-h81-dot="' + i + '"></button>';
+          return '<span class="h81-dot' + (i === idx ? ' is-on' : '') + '"></span>';
         }).join('');
       }
       try { track.scrollTo({ left: idx * track.clientWidth, behavior: 'auto' }); } catch (e) {}
