@@ -253,6 +253,7 @@ async function run() {
   b.click(b.$('#suSend'));
   await sleep(320);
   await enterCode('222222');
+  for (let i = 0; i < 25 && !/맞지 않아요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-77 불일치: 남은 시도 안내', /맞지 않아요/.test(b.text('#suCodeErr')) && /남은 시도 2회/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
 
   /* 만료 */
@@ -265,6 +266,7 @@ async function run() {
   b.click(b.$('#suSend'));
   await sleep(320);
   await enterCode('333333');
+  for (let i = 0; i < 25 && !/만료됐어요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-78 만료: 다시 받기 안내', /만료됐어요/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
 
   /* 시도 초과 */
