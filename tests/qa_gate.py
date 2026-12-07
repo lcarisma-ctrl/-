@@ -159,11 +159,22 @@ def step_jsdom():
         print("  ✗ node 실행 파일을 찾지 못했습니다 (NODE_BIN 환경변수로 지정)")
         return 1
     bad = 0
-    for part in ("1", "2", "3", "4"):
-        bad |= run([node, "--max-old-space-size=2600", "app.test.js"], {"APP_PART": part},
-                   cwd=HERE, label="jsdom app.test.js APP_PART=" + part)
-
+    # v81: 스위트가 46개로 늘어 25분 상한에 가까워졌다 — app.test 4파트를 2개씩,
+    # 스위트를 4개씩 병렬로 돌린다(검사 항목은 그대로, 각 프로세스는 독립).
     from concurrent.futures import ThreadPoolExecutor, as_completed
+    def one_part(part):
+        p = subprocess.run([node, "--max-old-space-size=2600", "app.test.js"], cwd=HERE,
+                           env=dict(os.environ, APP_PART=part), capture_output=True, text=True)
+        return part, p.returncode, (p.stdout or "") + (p.stderr or "")
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        for part, code, out in ex.map(one_part, ("1", "2", "3", "4")):
+            print("\n▶ jsdom app.test.js APP_PART=%s → exit %d" % (part, code), flush=True)
+            tail = [ln for ln in out.strip().splitlines() if ln.strip()][-2:]
+            for ln in tail:
+                print("    " + ln, flush=True)
+            if code:
+                print(out.strip(), flush=True)
+                bad |= 1
 
     def one(suite):
         t = time.time()
@@ -171,7 +182,7 @@ def step_jsdom():
                            env=dict(os.environ), capture_output=True, text=True)
         return suite, p.returncode, time.time() - t, (p.stdout or "") + (p.stderr or "")
 
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs = [ex.submit(one, suite) for suite in JSDOM_SUITES]
         for fut in as_completed(futs):
             suite, code, took, out = fut.result()
