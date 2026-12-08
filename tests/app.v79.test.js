@@ -228,12 +228,15 @@ async function run() {
   ok('V79-72 시뮬은 실제 fetch를 부르지 않는다', B.state.calls.length === 0, String(B.state.calls.length));
 
   const enterCode = async (code) => {
-    /* CI 부하에서 코드 칸이 늦게 생긴다 — 칸이 생길 때까지 기다린 뒤 넣는다 */
-    for (let i = 0; i < 40 && !b.$('#signupFlow [data-su-digit]'); i++) await sleep(100);
+    /* CI 부하에서 코드 칸·버튼이 늦게 살아난다 — 단계·버튼 상태를 기다린 뒤 넣고 누른다.
+       (고정 대기만 두면 발송 응답이 늦을 때 빈 칸을 눌러 오류 문구가 아예 안 생긴다) */
+    for (let i = 0; i < 150 && !b.$('#signupFlow [data-su-digit]'); i++) await sleep(100);
     const cells = b.$$('#signupFlow [data-su-digit]');
     cells.forEach((c) => { c.value = ''; });
     if (cells[0]) b.type(cells[0], code);
-    if (b.$('#suVerify')) b.click(b.$('#suVerify'));
+    const vb = b.$('#suVerify');
+    for (let i = 0; i < 150 && vb && vb.disabled; i++) await sleep(100);
+    if (vb) b.click(vb);
     await sleep(420);
   };
   await enterCode('111111');
@@ -253,7 +256,7 @@ async function run() {
   await sleep(100);
   b.type(b.$('#suPhone'), '01012345678');
   b.click(b.$('#suSend'));
-  await sleep(320);
+  for (let i = 0; i < 150; i++) { const st = b.$('#signupFlow [data-su-step="2"]'); if (st && st.hidden === false) break; await sleep(100); }
   await enterCode('222222');
   for (let i = 0; i < 150 && !/맞지 않아요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-77 불일치: 남은 시도 안내', /맞지 않아요/.test(b.text('#suCodeErr')) && /남은 시도 2회/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
@@ -266,7 +269,7 @@ async function run() {
   await sleep(100);
   b.type(b.$('#suPhone'), '01012345678');
   b.click(b.$('#suSend'));
-  await sleep(320);
+  for (let i = 0; i < 150; i++) { const st = b.$('#signupFlow [data-su-step="2"]'); if (st && st.hidden === false) break; await sleep(100); }
   await enterCode('333333');
   for (let i = 0; i < 150 && !/만료됐어요/.test(b.text('#suCodeErr')); i++) await sleep(100);
   ok('V79-78 만료: 다시 받기 안내', /만료됐어요/.test(b.text('#suCodeErr')), b.text('#suCodeErr'));
