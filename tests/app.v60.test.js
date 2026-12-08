@@ -245,36 +245,41 @@ async function run() {
   /* ── 4) '왜 이 선생님인지' 근거 카드 ─────────────────────── */
   await login(A.window, A.doc, 'customer');
   await goTab(A.window, A.doc, 'teachers');
-  ok('D1 선생님 찾기에 근거 카드', !h.$('#whyPickCard').hidden && h.$$('#whyPickCard .why-row').length === 3,
-    String(h.$$('#whyPickCard .why-row').length));
-  ok('D2 후보 1순위는 우리 동네(대치동) 박서준', h.$$('#whyPickCard .why-row')[0].getAttribute('data-why') === 'park' &&
+  ok('D1 선생님 찾기에 근거 카드(접힌 채 제목·1순위 한 줄) — v85',
+    !h.$('#whyPickCard').hidden && h.$$('#whyPickCard .why-row').length === 0 &&
+    /후보 3명/.test(h.text('#whyPickCard')) && /1순위 박서준/.test(h.text('#whyPickCard')),
+    h.text('#whyPickCard').slice(0, 120));
+  ok('D2 접힌 상태에서는 펼치기 버튼(aria-expanded=false)', h.$('#whyToggle').getAttribute('aria-expanded') === 'false' &&
+    !h.$('#whyPickCard').textContent.includes('추천 순서는'));
+  h.click(h.$('#whyToggle'));
+  await sleep(120);
+  ok('D3 펼치면 후보 3명·1순위 박서준(대치동)', h.$$('#whyPickCard .why-row').length === 3 &&
+    h.$$('#whyPickCard .why-row')[0].getAttribute('data-why') === 'park' &&
     /대치동/.test(h.text('#whyPickCard .why-row')) && /우리 동네/.test(h.text('#whyPickCard')));
-  ok('D3 근거 — 지역·전문분야·경력·후기·재방문', (function () {
+  ok('D4 근거 — 지역·전문분야·경력·후기·재방문', (function () {
     const t = h.text('#whyPickCard');
     return /대치동/.test(t) && /뇌졸중/.test(t) && /경력 18년/.test(t) && /후기 128개/.test(t) && /재방문 96%/.test(t);
   })(), h.text('#whyPickCard').slice(0, 160));
-  ok('D4 경력 확인 배지는 확인된 선생님만', (function () {
+  ok('D5 경력 확인 배지는 확인된 선생님만', (function () {
     const rows = h.$$('#whyPickCard .why-row');
     const park = rows.filter((r) => r.getAttribute('data-why') === 'park')[0];
     const lee = rows.filter((r) => r.getAttribute('data-why') === 'lee')[0];
     return !!park && /경력 확인/.test(park.textContent) && (!lee || !/경력 확인/.test(lee.textContent));
   })(), h.text('#whyPickCard').slice(0, 200));
-  ok('D5 접힌 상태에는 후기 원문이 없다', h.$$('#whyPickCard .why-review').length === 0);
-  ok('D6 펼치기 버튼 aria-expanded=false', h.$('#whyToggle').getAttribute('aria-expanded') === 'false');
+  ok('D6 펼치면 후보별 최근 후기 1줄·프로필 버튼', h.$$('#whyPickCard .why-review').length === 3 &&
+    h.$$('#whyPickCard [data-teacher-open]').length === 3 && h.$('#whyToggle').getAttribute('aria-expanded') === 'true');
+  ok('D7 순위 번호 1·2·3', h.$$('#whyPickCard .why-rank').map((x) => x.textContent).join('') === '123');
+  ok('D8 추천 기준 고지 — 진단·치료 효과 아님·최종 배정은 운영자', /진단·치료 효과와 관계없고/.test(h.text('#whyPickCard')) && /운영자가 확정/.test(h.text('#whyPickCard')));
+  ok('D9 과장·효능 표현 없음', !/(완치|치료 효과가|보장합니다|최고의|1위)/.test(h.text('#whyPickCard')));
   h.click(h.$('#whyToggle'));
   await sleep(100);
-  ok('D7 펼치면 후보별 최근 후기 1줄·프로필 버튼', h.$$('#whyPickCard .why-review').length === 3 &&
-    h.$$('#whyPickCard [data-teacher-open]').length === 3 && h.$('#whyToggle').getAttribute('aria-expanded') === 'true');
-  ok('D8 순위 번호 1·2·3', h.$$('#whyPickCard .why-rank').map((x) => x.textContent).join('') === '123');
-  ok('D9 추천 기준 고지 — 진단·치료 효과 아님·최종 배정은 운영자', /진단·치료 효과와 관계없고/.test(h.text('#whyPickCard')) && /운영자가 확정/.test(h.text('#whyPickCard')));
-  ok('D10 과장·효능 표현 없음', !/(완치|치료 효과가|보장합니다|최고의|1위)/.test(h.text('#whyPickCard')));
-  ok('D11 카드 하단 문구는 접어도 남는다', /추천 순서는/.test(h.text('#whyPickCard')));
-  h.click(h.$('#whyToggle'));
-  await sleep(80);
-  ok('D12 다시 접으면 후기 줄이 사라진다', h.$$('#whyPickCard .why-review').length === 0 && h.$('#whyToggle').getAttribute('aria-expanded') === 'false');
+  ok('D10 다시 접으면 근거 줄·후기 줄이 사라지고 한 줄만', h.$$('#whyPickCard .why-review').length === 0 &&
+    h.$$('#whyPickCard .why-row').length === 0 && h.$('#whyToggle').getAttribute('aria-expanded') === 'false');
 
   h.click(h.$('#teacherFilters [data-cat="stroke"]'));
   await sleep(150);
+  if (h.$('#whyToggle') && h.$('#whyToggle').getAttribute('aria-expanded') !== 'true') h.click(h.$('#whyToggle'));
+  await sleep(120);
   ok('D13 분야 필터를 고르면 근거도 그 분야 기준', /지금 고른 분야\(뇌졸중\)/.test(h.text('#whyPickCard')) &&
     h.$$('#whyPickCard .why-row').every((r) => /뇌졸중·보행 분야|뇌졸중 분야/.test(r.textContent)), h.text('#whyPickCard .why-sub'));
   h.click(h.$('#teacherFilters [data-cat="all"]'));

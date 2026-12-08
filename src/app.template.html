@@ -33318,7 +33318,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var head = '<div class="why-head">' +
       '<span class="why-ico" aria-hidden="true">' + icon('sparkle') + '</span>' +
       '<b>왜 이 선생님인지</b>' +
-      '<button class="btn btn-ghost btn-sm" type="button" id="whyToggle" aria-expanded="' + (whyExpanded ? 'true' : 'false') + '" aria-controls="whyRows">' + (whyExpanded ? '근거 접기' : '근거 펼치기') + '</button>' +
+      ('<button class="btn btn-ghost btn-sm" type="button" id="whyToggle" aria-expanded="' + (whyExpanded ? 'true' : 'false') + '"' +
+        (whyExpanded ? ' aria-controls="whyRows"' : '') + '>' + (whyExpanded ? '근거 접기' : '근거 펼치기') + '</button>') +
       '</div>';
     var sub = '<p class="why-sub">' + whyDots(teacherCat !== 'all'
       ? ('지금 고른 분야(' + (WHY_CAT_LABEL[teacherCat] || '전체') + ') · 우리 동네 거리 · 경력 · 후기 · 재방문 기록을 함께 봤어요.')
@@ -33341,7 +33342,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '</div>';
     }).join('') + '</div>';
     var foot = '<p class="why-foot">추천 순서는 지역·전문분야·경력·후기·재방문 기록을 더한 값이에요. 진단·치료 효과와 관계없고, 최종 배정은 무료 방문 평가 뒤 운영자가 확정해요.</p>';
-    card.innerHTML = head + sub + rows + foot;
+    /* v85 · 접힌 상태는 제목과 1순위 한 줄만 — 첫 화면에 선생님 카드가 바로 보이게(근거는 '근거 펼치기'). */
+    var mini = '<p class="why-sub">후보 ' + list.length + '명 · 1순위 ' + esc(list[0].name) + ' 선생님 — 근거 펼치기로 비교해 보세요.</p>';
+    card.innerHTML = head + (whyExpanded ? sub + rows + foot : mini);
   }
   function toggleWhyCard() {
     whyExpanded = !whyExpanded;

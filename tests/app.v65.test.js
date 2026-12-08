@@ -184,6 +184,9 @@ async function run() {
   await sleep(300);
   const why = $('#whyPickCard');
   ok('F1 근거 카드가 있다', why && why.hidden === false);
+  /* v85 · 근거 카드는 접힌 채 제목·1순위 한 줄 — 표기 검사는 펼친 뒤에 한다 */
+  if ($('#whyToggle') && $('#whyToggle').getAttribute('aria-expanded') !== 'true') $('#whyToggle').click();
+  await sleep(120);
   const whyText = why ? why.textContent : '';
   ok('F2 후기 수와 평점이 구분된다("후기 128개 · 평점 4.9")', /후기 128개(\u00A0| )· 평점 4\.9/.test(whyText), whyText.slice(0, 220));
   ok('F3 예전 표기("후기 128개 4.9")는 남지 않는다', !/후기 128개(\u00A0| )4\.9/.test(whyText));
