@@ -91,7 +91,7 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v85',
+  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v86',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
@@ -191,7 +191,7 @@ async function run() {
   /* ── 7) 크기 상한 ───────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('G1 index.html 1.875MB 이하(v70 상한 1920KB)', bytes <= 2200 * 1024, bytes);
-  ok('G2 CSS 39.2만자 이하', STYLE.length <= 400000, STYLE.length);
+  ok('G2 CSS 41만자 이하', STYLE.length <= 410000, STYLE.length);
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

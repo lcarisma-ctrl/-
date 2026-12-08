@@ -107,9 +107,9 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v85', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v86', ($('meta[name="app-version"]') || {}).content);
   ok('A2 템플릿과 빌드 결과의 버전 표기가 같다',
-    /<meta name="app-version" content="v85">/.test(TPL) && /<meta name="app-version" content="v85">/.test(HTML));
+    /<meta name="app-version" content="v86">/.test(TPL) && /<meta name="app-version" content="v86">/.test(HTML));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 계약 — 띠 안의 버튼은 글자 폭만큼 ────────────────── */
@@ -162,13 +162,17 @@ async function run() {
     !!$('.tabbar[data-mode="customer"] .tabbtn[data-tab="home"]'));
   const rp = w.__ttokttokRole || {};
   ok('D3 역할 훅이 guest 로 바뀐다', rp.role === 'guest', rp);
-  ok('D4 둘러보기에서 예약 화면은 잠근다',
+  /* v86 · 비회원 예약이 열렸다 — 둘러보기에서도 예약 화면이 열리고, 결제까지 가는 길을 막지 않는다.
+     (v58~v85는 예약을 가입 후로 잠갔다. 바뀐 계약을 여기서 고정한다.) */
+  ok('D4 둘러보기에서도 예약 화면이 열린다(비회원 예약)',
     (() => { click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
-      const g = w.__ttokttokRoleGuard || {};
-      return g.blocked === 'booking' && g.role === 'guest'; })(), w.__ttokttokRoleGuard);
-  ok('D5 잠금 안내 문구가 가입을 권한다(가입하면 바로 이용할 수 있어요)',
-    /가입하면 바로 이용할 수 있어요/.test((doc.getElementById('toast') || {}).textContent || ''),
-    (doc.getElementById('toast') || {}).textContent);
+      const s = $('#screen-booking');
+      return s && s.classList.contains('is-active') && !!$('#guestBookBar') && !$('#guestBookBar').hidden; })(),
+    (($('#screen-booking') || {}).className));
+  ok('D5 비회원 예약 안내가 가입을 선택으로 둔다',
+    /비회원 예약/.test(($('#guestBookBar') || {}).textContent || '') &&
+    /예약 관리/.test(($('#guestBookBar') || {}).textContent || ''),
+    ($('#guestBookBar') || {}).textContent);
   ok('D6 둘러보기에서 일지도 잠근다',
     (() => { click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="journal"]'));
       return (w.__ttokttokRoleGuard || {}).blocked === 'journal'; })(), w.__ttokttokRoleGuard);

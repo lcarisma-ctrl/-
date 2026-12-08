@@ -87,9 +87,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v71', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v85',
+  ok('A1 meta v71', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v86',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v85">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v86">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 날짜 칩 — 날짜가 한 줄 ───────────────────────────────── */
@@ -105,10 +105,10 @@ async function run() {
 
   /* ── 3) 모드 안내 — 부팅·둘러보기 경로도 화면을 덮지 않는다 ─────── */
   ok('C1 부팅 경로에 떠 있는 토스트가 없다', !/toast\(label \+ ' 화면으로 이어서 시작합니다\.'\)/.test(HTML));
-  ok('C2 둘러보기 진입 토스트가 없다', !/toast\('미가입 둘러보기예요\. 예약·일지·내 정보는 가입 후 이용할 수 있어요\.'\)/.test(HTML));
+  ok('C2 둘러보기 진입 토스트가 없다', !/toast\('미가입 둘러보기예요\. 예약은 가입 없이도/.test(HTML));
   ok('C3 두 경로 모두 낭독기 안내로 대신한다',
     /announceMode\(label \+ ' 화면으로 이어서 시작합니다\.'\)/.test(HTML) &&
-    /announceMode\('미가입 둘러보기예요\. 예약·일지·내 정보는 가입 후 이용할 수 있어요\.'\)/.test(HTML));
+    /announceMode\('미가입 둘러보기예요\. 예약은 가입 없이도 할 수 있고, 일지·내 정보는 가입 후 이용할 수 있어요\.'\)/.test(HTML));
 
   const B = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'customer', at: '2026-11-30T00:00:00.000Z' }) });
   await waitBooted(B.window);
@@ -191,7 +191,7 @@ async function run() {
   /* ── 7) 크기 상한 ───────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('G1 index.html 1.92MB 이하(v70 상한 유지)', bytes <= 2200 * 1024, bytes);
-  ok('G2 CSS 39.2만자 이하', STYLE.length <= 400000, STYLE.length);
+  ok('G2 CSS 41만자 이하', STYLE.length <= 410000, STYLE.length);
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

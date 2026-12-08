@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v85', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v86', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -170,10 +170,12 @@ async function run() {
   click($('#suBack'));
   await sleep(60);
 
-  /* 둘러보기 → 무료 평가 예약: 가입으로 이어지고 의도를 기억한다 */
+  /* 둘러보기 → 무료 평가 예약: v86부터는 가입 없이 바로 예약 화면으로 간다(비회원 예약) */
   click($('#guestHome [data-book="eval"]'));
-  await sleep(80);
-  ok('D9 무료 평가 예약은 가입 후 이어서', $('#gateSheet').classList.contains('is-open'));
+  await sleep(120);
+  ok('D9 무료 평가 예약도 가입 없이 예약 화면으로 이어진다',
+    $('#screen-booking').classList.contains('is-active') && !$('#gateSheet').classList.contains('is-open'),
+    $('#screen-booking').className);
 
   /* 둘러보기 → 선생님 행: 프로필 시트 */
   click($('#guestTeacherList .g68-row'));

@@ -83,15 +83,15 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v85',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v86',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v85">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v86">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
-  ok('B1 CSS 400,000자 이하(v83 시각 언어 포함)', STYLE.length <= 400000, STYLE.length);
+  ok('B1 CSS 410,000자 이하(v83 시각 언어 포함)', STYLE.length <= 410000, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유가 줄어 기준을 18,000자로 낮춘다(상한 420,000 유지). */
-  ok('B2 예산 여유 18,000자 이상(v82 상한 420,000)', 420000 - STYLE.length >= 18000, 420000 - STYLE.length);
+  ok('B2 예산 여유 5,000자 이상(v86 상한 410,000 · 톤 통일·토스 결제 카드)', 410000 - STYLE.length >= 5000, 410000 - STYLE.length);
   /* 공용 터치 규칙(`.btn,.chip,…,이름,…`)처럼 다른 클래스와 함께 살아 있는 것은 지울 수 없다 —
      '그 이름만 가진 규칙'이 사라졌는지만 본다. */
   const pruned = ['.pay-method', '.cmp', '.gate-brand', '.gate-region', '.gate-point', '.quick-chip',
@@ -174,7 +174,7 @@ async function run() {
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 2200 * 1024, bytes);
   ok('F2 index.html 2,270,000B 미만(v85 지역 현황·안전 가이드 포함)', bytes < 2270000, bytes);
-  ok('F3 CSS 392,000자 이하', STYLE.length <= 400000, STYLE.length);
+  ok('F3 CSS 410,000자 이하', STYLE.length <= 410000, STYLE.length);
 
   console.log('\napp.v75.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

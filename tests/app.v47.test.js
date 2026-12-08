@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v85', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v86', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -314,8 +314,11 @@ async function run() {
   ok('H7 백업 스키마 ttokttok.v23', /ttokttok\.v23/.test(HTML));
   /* v61 · 문자 인증 로그인으로 똑똑쌤 Supabase 프로젝트(yeysiekzdtmykumyxqog)에만 연결한다.
      결제(PG)는 여전히 연결하지 않는다 — 스트라이프·아임포트·토스페이먼츠 문자열 0. */
-  ok('H8 결제 연결 없음 · Supabase는 똑똑쌤 프로젝트만',
-    !/js\.stripe\.com|iamport|tosspayments/i.test(HTML) &&
+  /* v86 · 결제 연결 계약 갱신 — 토스페이먼츠 테스트 클라이언트 키(test_gck_)만 허용한다.
+     시크릿 키(test_sk_/test_gsk_)·stripe·아임포트는 여전히 0. */
+  ok('H8 결제 연결 — 토스 테스트 키만(시크릿 키·stripe·iamport 없음) · Supabase는 똑똑쌤 프로젝트만',
+    !/js\.stripe\.com|iamport/i.test(HTML) &&
+    !/(test|live)_(sk|gsk)_[A-Za-z0-9]/.test(HTML) &&
     !/supabase\.co/.test(HTML.replace(/yeysiekzdtmykumyxqog\.supabase\.co/g, '')));
 
   /* ── 9) 중복 id 0 ───────────────────────────────────────────── */

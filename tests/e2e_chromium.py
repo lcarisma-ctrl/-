@@ -9121,7 +9121,7 @@ def run_v68_flow(p, storage_blocked=False):
         ok(tag + "둘러보기 %s 가짜 예약·회차권 없음" % t,
            ("TT-2610" not in g["text"]) and ("8회권" not in g["text"]) and ("예약 확정" not in g["text"]) and ("12.04" not in g["text"]),
            g["text"][:120])
-        ok(tag + "둘러보기 %s 첫 방문 평가 안내" % t, "1:1 방문 평가" in g["text"] and "무료 평가 예약하기" in g["text"])
+        ok(tag + "둘러보기 %s 첫 방문 평가 안내" % t, "1:1 방문 평가" in g["text"] and "무료로 예약하기" in g["text"] and "1:1 방문 운동" in g["text"])
         ok(tag + "둘러보기 %s 선생님 3행(원형 아바타·`>`)" % t, g["rows"] == 3 and g["av"] and g["chev"], g["rows"])
         ok(tag + "둘러보기 %s 행 높이 54px 이상" % t, g["rowH"] >= 54, g["rowH"])
         ok(tag + "둘러보기 %s 가로 넘침 0" % t, over(page) <= 0, over(page))

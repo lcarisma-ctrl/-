@@ -67,9 +67,9 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v82', /<meta name="app-version" content="v85">/.test(HTML));
+  ok('V82-01 meta v82', /<meta name="app-version" content="v86">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
-  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 400000 && Buffer.byteLength(HTML, 'utf8') <= 2240 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 410000 && Buffer.byteLength(HTML, 'utf8') <= 2240 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 등급 모델 ---------- */
   const A = makeDom();

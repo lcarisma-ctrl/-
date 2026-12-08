@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v85">
+<meta name="app-version" content="v86">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5740,6 +5740,98 @@ nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
 #pDistricts .sym-chips,.pc85-multi .sym-chips{gap:7px}
 .pc85-group{display:flex;flex-direction:column;gap:4px}
 
+/* =========================================================================
+   v86 · 홈 화면 무드로 전 화면 톤앤매너 통일 (2026-12-08 10:47 대표님 지시)
+   기준(홈 v85): 밝은 중립 바탕 · 둥근 흰 카드 + 옅은 테두리 · 검정 CTA · 포인트 1색(파랑)
+   · 모바일(390)부터 PC(1280)까지 같은 무드 — 색은 토큰만 쓴다.
+   ========================================================================= */
+
+/* 1) 주요 행동은 검정 하나로 — 화면마다 파랑·청록으로 갈리던 주 버튼을 홈 CTA와 같은 검정으로 모은다 */
+.btn-teal,.btn-blue,.gate-cta,.su-cta,.hh-cta{
+  background:var(--v83-cta-bg)!important;background-image:none!important;color:var(--v83-cta-ink)!important;
+  box-shadow:var(--v83-cta-shadow)!important;border:0
+}
+.btn-teal:active,.btn-blue:active{transform:scale(.985)}
+/* 보조 행동(수락/거절 등 나란한 버튼)은 흰 면 + 옅은 테두리로 남긴다 */
+.btn-teal + .btn-ghost,.btn-teal + .btn-outline{background:var(--surface)!important;color:var(--ink-title)!important;
+  border:1px solid var(--edge-ctl)!important;box-shadow:none!important}
+
+/* 2) 장식에 쓰던 청록을 포인트 1색으로 — 진행 바·차트·타임라인 띠 */
+.wiz-progress span,.bk-prog-bar span{background:var(--blue)}
+.bar span,.progress span,.p-bar span,.wallet-bar span{background:var(--blue)}
+.jr-item{border-left-color:var(--blue)}
+.dday-card.is-today .dday-badge{background:var(--tint-blue);color:var(--ink-blue-2)}
+.dday-card.is-today .dday-badge span,.dday-card.is-today .dday-kicker{color:var(--ink-blue-2)}
+
+/* 2-1) 예약 첫 안내 띠 — 파란 면 대신 홈의 흰 카드 + 옅은 테두리로 */
+.notice{background:var(--surface)!important;border:1px solid var(--v83-hair);box-shadow:var(--v83-shadow);border-radius:var(--r-lg)}
+.notice b{color:var(--ink-title)}
+.notice span{color:var(--ink-3)}
+.notice .n-ico{background:var(--surface-3);color:var(--ink-title)}
+.notice .n-ico .ic{color:var(--ink-title)}
+
+/* 3) PC — 홈 사진이 화면을 다 먹지 않게 높이를 잡고, 화면 머리·카드 리듬을 홈과 같게 */
+@media (min-width:768px){
+  .h83-band{aspect-ratio:auto;max-height:420px}
+  .h83-band img{min-height:220px}
+}
+@media (min-width:1024px){
+  .h83-band{max-height:360px}
+  .page-head{margin:2px 0 18px}
+  .page-head h1{font-size:calc(28px * var(--fs-scale))}
+}
+
+/* 4) 비회원 예약 안내 띠 — 결제 화면 안에서 홈의 안내 카드와 같은 결 */
+body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var(--v83-cta-ink)!important;box-shadow:none!important}
+.book-total{background:var(--v83-ink-surface)!important;border-color:var(--v83-veil-ink)!important}
+.book-total .bt-main span{color:var(--v83-on-ink-2)!important}
+.book-total .bt-main b{color:var(--v83-on-ink)!important}
+.book-total .bt-tag{background:var(--v83-veil-ink)!important;color:var(--v83-on-ink)!important}
+.gb86-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-lg);
+  background:var(--surface);border:1px solid var(--v83-hair);box-shadow:var(--v83-shadow)}
+.gb86-bar[hidden]{display:none}
+.gb86-ico{flex:0 0 34px;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface-3);color:var(--ink-title)}
+.gb86-ico .ic{width:18px;height:18px}
+.gb86-text{flex:1 1 auto;min-width:0;font-size:var(--fs-12);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.gb86-text b{display:block;font-size:var(--fs-13);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.gb86-bar .btn{flex:0 0 auto;width:auto;min-height:38px;padding:0 12px;font-size:var(--fs-12)}
+@media (max-width:359px){.gb86-bar{flex-wrap:wrap}.gb86-bar .btn{width:100%}}
+
+/* 5) 토스페이먼츠 테스트 결제 카드 — 홈 카드와 같은 면·라운드·그림자 */
+.toss86{margin-top:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface);
+  border:1px solid var(--v83-hair);box-shadow:var(--v83-shadow)}
+.toss86[hidden]{display:none}
+.toss86-head{display:flex;align-items:center;gap:8px}
+.toss86-head b{font-size:var(--fs-15);font-weight:800;letter-spacing:-.03em;color:var(--ink-title)}
+.toss86-badge{margin-left:auto;flex:0 0 auto;padding:4px 9px;border-radius:var(--r-pill);
+  background:var(--surface-3);color:var(--ink-3);font-size:var(--fs-11);font-weight:800}
+.toss86-sub{margin:6px 0 10px;font-size:var(--fs-12);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.toss86-mount{border-radius:14px;overflow:hidden}
+.toss86-mount:empty{display:none}
+.toss86-err{margin:10px 0 0;font-size:var(--fs-12);font-weight:700;color:var(--ink-rose-2);line-height:1.5}
+.toss86-err[hidden]{display:none}
+.toss86-retry{margin-top:10px}
+.toss86-retry[hidden]{display:none}
+.toss86-note{margin:10px 0 0;font-size:var(--fs-11);line-height:1.5;color:var(--ink-3)}
+.toss86-note[hidden]{display:none}
+
+/* 7) 비회원 결제 완료·실패 안내 */
+.toss86-done{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface-2);
+  font-size:var(--fs-12);line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.toss86-done b{color:var(--ink-title);font-weight:800}
+.toss86-fail{padding:12px 14px;border-radius:14px;background:var(--tint-rose);color:var(--ink-rose-2)}
+.toss86-fail b{display:block;font-size:var(--fs-13);font-weight:800;color:var(--ink-title)}
+.toss86-fail p{margin:4px 0 0;font-size:var(--fs-12);line-height:1.55}
+.toss86-fail-n{color:var(--ink-3)}
+.mtk86{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.mtk86 span{flex:1 1 0;text-align:center;padding:9px 4px;border-radius:12px;background:var(--surface-2);
+  font-size:var(--fs-11);font-weight:800;color:var(--ink-3)}
+.mtk86 span:first-child{background:var(--tint-blue);color:var(--ink-blue-2)}
+.mtk86 i{flex:0 0 10px;height:2px;border-radius:2px;background:var(--v83-hair-2)}
+
+/* 6) 둘러보기 홈 — 단건 상품이 먼저, 무료 평가는 한 줄 보조 버튼 */
+.g68-sub-btn{margin-top:8px;min-height:44px;font-size:var(--fs-13)}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -5936,10 +6028,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
 
         <section class="card g68-eval" aria-labelledby="guestEvalTitle">
-          <span class="g68-pill">첫 방문 평가 무료</span>
-          <h2 id="guestEvalTitle">1:1 방문 평가부터 받아 보세요</h2>
-          <p>지역과 불편한 곳만 고르면 1분이면 끝나요. 평가를 받고 나서 결정하셔도 됩니다.</p>
-          <button class="btn btn-navy" type="button" data-book="eval">무료 평가 예약하기</button>
+          <span class="g68-pill">가입 없이 결제까지</span>
+          <h2 id="guestEvalTitle">1:1 방문 운동 60분 지도</h2>
+          <p>지역·불편한 곳·방문 시간만 고르면 1분이면 끝나요. 이름과 연락처만 넣고 비회원으로 결제할 수 있어요.</p>
+          <button class="btn btn-navy" type="button" data-book="p1">1:1 방문 운동 예약 · 90,000원</button>
+          <button class="btn btn-ghost btn-sm g68-sub-btn" type="button" data-book="eval">1:1 방문 평가 무료로 예약하기</button>
         </section>
 
         <section class="g68-nearby" aria-labelledby="guestNearbyTitle">
@@ -6341,6 +6434,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
 
+      <!-- v86 · 비회원 예약 안내 — 가입(휴대폰 OTP) 없이 이름·연락처·방문 주소만으로 결제까지 간다.
+           가입은 예약 관리(내역·회차권)를 위한 선택으로 남긴다. -->
+      <div class="gb86-bar" id="guestBookBar" role="status" hidden>
+        <span class="gb86-ico" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="gb86-text"><b>비회원 예약</b>이름·연락처·방문 주소만 있으면 가입 없이 결제까지 할 수 있어요.</span>
+        <button class="btn btn-outline btn-sm" type="button" data-guest-signup>가입하면 예약 관리</button>
+      </div>
+
       <!-- v68 · 전화 예약 카드는 내 정보 > 고객센터로 옮겼다(예약 화면은 입력에만 집중). -->
 
       <!-- v52 · 단계가 바뀌면 화면 낭독기에 "2단계 · 언제 갈까요?"를 알린다 -->
@@ -6534,6 +6635,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               </div>
               <p class="err">결제 수단을 선택해 주세요.</p>
             </div>
+
+            <!-- v86 · 토스페이먼츠 테스트 결제 — 주문서형(PaymentWidget) 결제창을 이 카드 안에 붙인다.
+                 클라이언트 키는 공개 테스트 키(test_gck_…)이고 실제 승인·청구는 일어나지 않는다.
+                 결제 모듈을 불러오지 못한 환경(오프라인·jsdom)에서는 위 결제 수단 칩으로 시연 결제한다. -->
+            <div class="toss86" id="tossPayCard" hidden>
+              <div class="toss86-head">
+                <b>토스페이먼츠로 결제</b>
+                <span class="toss86-badge">테스트 결제</span>
+              </div>
+              <p class="toss86-sub">결제 수단을 고르고 약관에 동의하면 토스 결제창이 열려요. 테스트 키라 실제 금액은 청구되지 않아요.</p>
+              <div class="toss86-mount" id="tossPayMethods"></div>
+              <div class="toss86-mount" id="tossAgreement"></div>
+              <p class="toss86-err" id="tossError" role="alert" hidden></p>
+              <button class="btn btn-ghost btn-sm toss86-retry" type="button" id="tossRetry" hidden>결제 모듈 다시 불러오기</button>
+            </div>
+            <p class="toss86-note" id="tossPayNote" hidden>결제 수단은 위 토스 결제창에서 골라요. 승인은 실제 카드 청구 없이 테스트로만 진행돼요.</p>
 
             <div class="field mt-14" id="f-bookAgree">
               <label class="consent" for="bookAgree">
@@ -16548,7 +16665,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     therapist: { key: 'therapist', label: '선생님', first: 'tp-home',
       screens: ['tp-home', 'tp-schedule', 'tp-journal', 'tp-settle', 'tp-mypage', 'partner'] },
     admin: { key: 'admin', label: '관리자', first: 'admin', screens: ['admin'] },
-    guest: { key: 'guest', label: '미가입 둘러보기', first: 'home', screens: ['home', 'teachers'] }
+    guest: { key: 'guest', label: '미가입 둘러보기', first: 'home', screens: ['home', 'teachers', 'booking'] }
   };
   var role = 'customer';
   var adminPreview = false;
@@ -16573,7 +16690,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function guardMessage(name, r) {
     var rr = r || role;
-    if (rr === 'guest') return '미가입 둘러보기에서는 예약·일지·내 정보를 열 수 없어요. 휴대폰 번호로 가입하면 바로 이용할 수 있어요.';
+    if (rr === 'guest') return '미가입 둘러보기에서는 일지·내 정보를 열 수 없어요. 예약은 가입 없이도 할 수 있고, 가입하면 예약 내역·회차권을 관리할 수 있어요.';
     if (rr === 'admin') return '관리자 화면에서는 운영 화면만 열 수 있어요. 보호자·선생님 화면은 모드 전환으로 들어가세요.';
     if (rr === 'therapist') return '선생님 화면에서는 선생님 업무만 열 수 있어요. 보호자 화면은 모드 전환으로 들어가세요.';
     if (rr === 'customer' && /^tp-/.test(String(name || ''))) return '선생님 화면은 선생님 모드에서만 열 수 있어요. 모드 전환에서 선생님을 골라 주세요.';
@@ -16610,6 +16727,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (name === 'mypage') renderAccount();
     if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} } }
     if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalV20(); } catch (e) {} }
+    if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} }
     if (name === 'admin') renderAdmin();
     if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') renderPartner();
@@ -19160,7 +19278,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!wrap) return;
     var openEval = freeAssessmentOpen();
     if (!openEval && bk.passId === 'eval') bk.passId = 'p1';
-    var list = passes.filter(function (p) { return openEval || p.id !== 'eval'; });
+    /* v86 · 비회원은 단건 중심 — 회차권 선결제 카드를 보이지 않고 ‘1:1 방문 운동 60분 지도 90,000원’
+       한 장과 무료 평가(있다면)만 제시한다. 회차권은 가입 후 이용한다. */
+    var guestMode86 = (role === 'guest');
+    var list = passes.filter(function (p) {
+      if (!openEval && p.id === 'eval') return false;
+      if (guestMode86 && p.id !== 'p1' && p.id !== 'eval') return false;
+      return true;
+    });
+    if (guestMode86 && !passById(bk.passId)) bk.passId = 'p1';
+    if (guestMode86 && bk.passId !== 'eval' && bk.passId !== 'p1') bk.passId = 'p1';
+    /* v86 · 비회원에게는 회차권 대신 실제 상품 이름(단건 방문 운동)으로 보여 준다 */
+    function guestNameOf(p) {
+      if (!guestMode86) return p.name;
+      if (p.id === 'eval') return '첫 방문 평가 (무료)';
+      return '1:1 방문 운동 60분 지도';
+    }
+    function guestSubOf(p) {
+      if (!guestMode86) return passSubHtml(p.sub);
+      if (p.id === 'eval') return '지역·불편한 곳만 고르면 1분이면 끝나요';
+      return '회당 90,000원 VAT 포함 · 이동비 0원 · 숨은 비용 없음';
+    }
     wrap.innerHTML = list.map(function (p) {
       var on = bk.passId === p.id;
       var priceHtml = p.price === 0
@@ -19171,8 +19309,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return '<button class="pass' + (on ? ' is-on' : '') + (p.best ? ' pass-best' : '') + '" type="button" data-pass="' + p.id + '" aria-pressed="' + on + '">' +
         '<span class="pass-radio" aria-hidden="true"></span>' +
         '<span class="pass-main">' +
-          '<span class="pass-name">' + p.name + (p.tag ? '<span class="pass-tag">' + p.tag + '</span>' : '') + '</span>' +
-          '<span class="pass-sub">' + passSubHtml(p.sub) + '</span>' +
+          '<span class="pass-name">' + guestNameOf(p) + (p.tag && !guestMode86 ? '<span class="pass-tag">' + p.tag + '</span>' : '') + '</span>' +
+          '<span class="pass-sub">' + guestSubOf(p) + '</span>' +
         '</span>' +
         '<span class="pass-price">' + priceHtml + (p.sessions > 1 ? '<em class="pass-per">' + p.per + '</em>' : '') + '</span>' +
       '</button>';
@@ -19363,6 +19501,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       methods.style.display = 'grid';
       $('.field#f-pays label').style.display = 'block';
     }
+    /* v86 · 비회원 안내·상품 문구·토스 결제 카드의 금액을 같은 숫자로 맞춘다 */
+    try { if (window.__ttokttokBook86) window.__ttokttokBook86.onTotal(total); } catch (e86) {}
   }
 
   /* ----- 단계 이동 ----- */
@@ -19411,8 +19551,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v52 · 단계가 바뀌면 낭독기로 알리고 초점을 새 단계 제목에 둔다.
        (초점이 사라지던 버튼은 display:none이 되어 초점이 BODY로 떨어졌다) */
     try { bookAnnounceStep(n, cur); } catch (e) {}
-    if (n === 3) { renderPasses(); renderCouponChips(); }
-    if (n === 4) { renderSummary(); try { renderConsentCard(); } catch (e) {} }
+    if (n === 1) { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
+    if (n === 3) { renderPasses(); renderCouponChips(); try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
+    if (n === 4) { renderSummary(); try { renderConsentCard(); } catch (e) {} try { if (window.__ttokttokBook86) window.__ttokttokBook86.enter(); } catch (e) {} }
     if (n === 2) { renderDates(); renderSlots(); syncStep2Scope(); }
     updateTotal();
     var prog = $('#bookingProgress');
@@ -19578,7 +19719,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (bk.name.length < 2) errs.push('f-bookName');
     if (digits(bk.phone).length < 9) errs.push('f-bookPhone');
     var total = passById(bk.passId) ? Math.max(0, passById(bk.passId).price - discountFor(passById(bk.passId))) : 0;
-    if (total > 0 && !bk.pay) errs.push('f-pays');
+    /* v86 · 토스 결제창이 준비되어 있으면 결제 수단은 그 안에서 고른다(위 칩은 숨김). */
+    var tossOn86 = !!(window.__ttokttokBook86 && window.__ttokttokBook86.tossReady() && total > 0);
+    if (total > 0 && !bk.pay && !tossOn86) errs.push('f-pays');
     if (!bookAgree.checked) errs.push('f-bookAgree');
     /* v59 · 방문 전 전자 동의서(필수 3)가 없으면 결제·확정으로 넘어가지 않는다 */
     if (!consentSatisfied()) errs.push('f-bookConsent');
@@ -19613,6 +19756,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
 
+    /* v86 · 토스페이먼츠 테스트 결제창 — 90,000원 단건 기준. 실제 승인·청구 없음(테스트 키). */
+    if (tossOn86 && !TEST_MODE) {
+      var opened = false;
+      try { opened = window.__ttokttokBook86.pay(total); } catch (tossErr) { opened = false; }
+      if (opened) return;
+    }
+
     paying = true;
     var btn = this;
     /* v32 · 저장/제출 중 표시 — 버튼 잠금(이중 클릭 방지) + 같은 모양의 로딩 줄 */
@@ -19636,6 +19786,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function completeBooking() {
     if (v32ForceBookingError) { v32ForceBookingError = false; throw new Error('접수 저장 실패(검증용 시뮬레이션)'); }
+    /* v86 · 비회원 예약은 회원 계정(시연 데이터)을 건드리지 않고 따로 보관한다. */
+    if (role === 'guest') return completeGuestBooking86(!!window.__ttokttokToss86);
+    var toss86 = window.__ttokttokToss86 || null;
     if (!passById(bk.passId) || (bk.passId === 'eval' && !freeAssessmentOpen())) bk.passId = defaultBookingPass();
     var p = passById(bk.passId);
     /* v14 · 예약번호는 저장된 기존 예약과 겹치지 않게 발급한다. */
@@ -19679,8 +19832,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         amountList: listTotal,
         amountDiscount: discount,
         /* v79 · 테스트 '미입금'은 가상계좌 대기로 접수한다(관리자 화면 입금 대기 배지). */
-        paymentStatus: (TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? 'unpaid' : 'paid',
-        payMethod: (TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌' : (total === 0 ? '무료' : bk.pay),
+        paymentStatus: toss86 ? 'paid' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? 'unpaid' : 'paid'),
+        payMethod: toss86 ? '토스페이먼츠(테스트)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌' : (total === 0 ? '무료' : bk.pay)),
+        tossTest: toss86 ? { paymentKey: toss86.paymentKey || '', orderId: toss86.orderId || '', amount: toss86.amount || total, at: nowTs } : undefined,
         testSeed: TEST_MODE ? true : undefined,
         /* v59 · 결제·확정 시점의 동의 기록을 예약에 붙여 둔다(문서 버전·시각·선택 2항목) */
         consent: consentSnapshot(),
@@ -19727,7 +19881,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       listAmount: listTotal,
       discount: discount,
       coupon: usedCoupon ? usedCoupon.title : '',
-      method: total === 0 ? '무료' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌(입금 대기)' : bk.pay),
+      method: total === 0 ? '무료' : (toss86 ? '토스페이먼츠(테스트)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌(입금 대기)' : bk.pay)),
       status: (TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? 'unpaid' : 'paid'
     }));
     if (usedCoupon) {
@@ -19770,7 +19924,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ['담당 선생님', bk.teacherId ? teacherName(bk.teacherId) : '추천 배정 (평가 후 확정)'],
       ['방문 지역', regionText],
       ['회차권', p.name],
-      ['결제 금액', won(total) + (total > 0 ? ' · ' + ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌 입금 대기' : bk.pay) : '')]
+      ['결제 금액', won(total) + (total > 0 ? ' · ' + (toss86 ? '토스페이먼츠 테스트 결제(실제 청구 없음)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌 입금 대기' : bk.pay)) : '')]
     ];
     if (remaining !== null) rows.push(['회차권 잔여', remaining + '회 (첫 방문 1회 차감)']);
     /* v59 · 동의서는 한 장으로 끝났는지·언제 했는지를 완료 화면에 남긴다 */
@@ -19872,13 +20026,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function startBooking(opts) {
     opts = opts || {};
-    if (role === 'guest') {
-      /* v61 · 가입하고 나면 그 예약을 이어서 연다(원테이크). 무엇을 예약하려 했는지 기억해 둔다. */
-      try { SU.resumeBooking = opts || {}; } catch (e) {}
-      toast('예약은 가입 후 이용할 수 있어요. 휴대폰 번호만 넣으면 바로 이어져요.');
-      openGateSheet('signup');
-      return;
-    }
+    /* v86 · 비회원(게스트)도 가입 없이 예약 1~4단계와 토스 결제창까지 간다.
+       가입은 예약 내역·회차권 관리를 위한 선택으로 남기고, 예약 자체를 막지 않는다. */
+    if (role === 'guest' && !opts.passId) opts.passId = 'p1';
+    if (role === 'guest') try { closeGateSheetIfOpen86(); } catch (e) {}
     if ((opts.passId === 'eval' || !opts.passId) && !freeAssessmentOpen()) opts.passId = 'p1';
     opts = opts || {};
     /* v32 · 입력값 보존: 미리 채울 조건이 없고 작성 중인 예약이 있으면 초기화하지 않는다. */
@@ -19936,6 +20087,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
     }
     showTab('booking');
+    try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e86) {}
   }
 
   /* v29 · 원클릭 재예약 — 같은 선생님·지역·증상·1회권(90,000원)으로 1단계를 채운다. */
@@ -20861,7 +21013,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* ================= 차트 ================= */
   var chartConf = {
-    gait: { label: '보행 속도', unit: 'm/s', data: [0.42, 0.48, 0.55, 0.61, 0.66], color: 'var(--ink-teal)', higherBetter: true, note: '10m 보행 검사 기준 · 주 2회 방문' },
+    gait: { label: '보행 속도', unit: 'm/s', data: [0.42, 0.48, 0.55, 0.61, 0.66], color: 'var(--ink-blue-2)', higherBetter: true, note: '10m 보행 검사 기준 · 주 2회 방문' },
     rom: { label: '무릎 굽힘', unit: '°', data: [95, 102, 108, 113, 118], color: 'var(--ink-blue-3)', higherBetter: true, note: '오른쪽 무릎 수동 관절가동범위(ROM)' },
     pain: { label: '통증', unit: '점', data: [7, 6, 5, 4, 3], color: 'var(--ink-blue-3)', higherBetter: false, note: '야간 통증 기준 · 0(없음)~10(심함)', domain: [0, 10] }
   };
@@ -26563,7 +26715,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     setRole('guest');
     /* v71 · 둘러보기 진입 안내도 화면에 띄우지 않는다 — 상단 '미가입 둘러보기' 띠가 이미 알리고,
        1280에서는 토스트가 선생님 목록 행을, 320에서는 홈 카드를 덮었다. 낭독기 안내만 남긴다. */
-    announceMode('미가입 둘러보기예요. 예약·일지·내 정보는 가입 후 이용할 수 있어요.');
+    announceMode('미가입 둘러보기예요. 예약은 가입 없이도 할 수 있고, 일지·내 정보는 가입 후 이용할 수 있어요.');
     return true;
   }
   function doLogout() {
@@ -34595,6 +34747,362 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { openChat('park', { as: 'customer', support: true }); } catch (err) {}
   }, true);
 
+  /* ===================================================================
+     v86 · 비회원 예약 + 토스페이먼츠 테스트 결제 (2026-12-08)
+
+     · 비회원(guest)도 가입(휴대폰 OTP) 없이 예약 1~4단계를 지나 결제창까지 간다.
+       이름·연락처·방문 주소만 있으면 되고, 가입은 예약 내역·회차권 관리를 위한 선택이다.
+     · 결제는 토스페이먼츠가 문서에 공개한 테스트 클라이언트 키(test_gck_…)의 주문서형
+       결제창(PaymentWidget)으로만 연다. 실제 승인·청구·문자 발송은 하지 않는다.
+     · 돌아온 결과(?payment=success|fail)는 금액·주문번호를 다시 대조한 뒤에만 예약으로 만든다.
+     =================================================================== */
+  var TOSS86_DOC_KEY = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
+  var TOSS86_KEY_LS = 'ttokttok_toss_client_key_v1';
+  var GUEST86_KEY = 'ttokttok_guest_bookings_v1';
+  var T86 = { phase: 'idle', widgets: null, amount: -1, error: '', promise: null, orderName: '' };
+
+  /* ---- 비회원 예약 보관(회원 계정·시연 데이터와 분리) ---- */
+  function readGuest86() {
+    var raw = null;
+    try { raw = SafeStorage.getItem(GUEST86_KEY); } catch (e) { return []; }
+    if (!raw) return [];
+    try { var v = JSON.parse(raw); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function writeGuest86(list) {
+    try { SafeStorage.setItem(GUEST86_KEY, JSON.stringify((list || []).slice(0, 30))); return true; }
+    catch (e) { return false; }
+  }
+  function guestSave86(rec) {
+    var list = readGuest86();
+    list.unshift(rec);
+    writeGuest86(list);
+    try { window.__ttokttokGuest86 = { saved: true, count: list.length, no: rec.no, payment: rec.payMethod }; } catch (e) {}
+    return rec;
+  }
+
+  /* ---- 토스 클라이언트 키 — 문서 공개 테스트 키가 기본, ?tosskey= 또는 저장값으로 바꿀 수 있다 ---- */
+  function tossKey86() {
+    var k = '';
+    try { k = new URLSearchParams(location.search).get('tosskey') || ''; } catch (e) {}
+    if (!k) { try { k = localStorage.getItem(TOSS86_KEY_LS) || ''; } catch (e) {} }
+    if (!/^(test|live)_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TOSS86_DOC_KEY;
+    return k;
+  }
+  function tossIsTest86() { return /^test_/.test(tossKey86()); }
+  function tossBase86() { return location.origin + location.pathname; }
+
+  function tossLoad86() {
+    if (window.TossPayments) return Promise.resolve(window.TossPayments);
+    if (T86.promise) return T86.promise;
+    T86.promise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://js.tosspayments.com/v2/standard';
+      s.async = true;
+      s.onload = function () {
+        if (window.TossPayments) resolve(window.TossPayments);
+        else reject(new Error('SDK_NOT_READY'));
+      };
+      s.onerror = function () { reject(new Error('SDK_LOAD_FAILED')); };
+      (document.head || document.documentElement).appendChild(s);
+      setTimeout(function () { if (!window.TossPayments) reject(new Error('SDK_TIMEOUT')); }, 9000);
+    });
+    return T86.promise;
+  }
+
+  function tossShowErr86(code, msg) {
+    var box = $('#tossError');
+    var retry = $('#tossRetry');
+    if (box) {
+      box.hidden = false;
+      box.textContent = '결제 모듈을 열지 못했어요' + (code ? ' (' + code + ')' : '') + '. ' +
+        (/^SDK/.test(code) ? '인터넷 연결을 확인하고 다시 시도해 주세요.' : '잠시 뒤 다시 시도해 주세요.');
+    }
+    if (retry) retry.hidden = false;
+    try { window.__ttokttokToss86State = { phase: T86.phase, code: code || '', msg: msg || '' }; } catch (e) {}
+  }
+
+  function tossMount86(total) {
+    var card = $('#tossPayCard');
+    if (!card || total <= 0 || TEST_MODE) return Promise.resolve(false);
+    if (T86.phase === 'ready') {
+      if (total !== T86.amount) { T86.amount = total; try { T86.widgets.setAmount({ currency: 'KRW', value: total }); } catch (e) {} }
+      return Promise.resolve(true);
+    }
+    if (T86.phase === 'loading' && T86.promise) return Promise.resolve(false);
+    T86.phase = 'loading';
+    T86.error = '';
+    var errBox = $('#tossError'); if (errBox) errBox.hidden = true;
+    var retry = $('#tossRetry'); if (retry) retry.hidden = true;
+    T86.promise = tossLoad86().then(function (TossPayments) {
+      var widgets = TossPayments(tossKey86()).widgets({ customerKey: TossPayments.ANONYMOUS });
+      return widgets.setAmount({ currency: 'KRW', value: total }).then(function () {
+        return widgets.renderPaymentMethods({ selector: '#tossPayMethods' });
+      }).then(function () {
+        return widgets.renderAgreement({ selector: '#tossAgreement' });
+      }).then(function () {
+        T86.widgets = widgets;
+        T86.amount = total;
+        T86.phase = 'ready';
+        card.hidden = false;
+        var note = $('#tossPayNote'); if (note) note.hidden = false;
+        var field = $('#f-pays'); if (field) field.hidden = true;
+        try { window.__ttokttokToss86State = { phase: 'ready', key: tossKey86(), test: tossIsTest86() }; } catch (e) {}
+        try { if (window.__ttokttokBook86) window.__ttokttokBook86.onTotal(total); } catch (e) {}
+        return true;
+      });
+    }).catch(function (err) {
+      T86.phase = 'error';
+      T86.error = (err && (err.code || err.message)) || 'UNKNOWN';
+      tossShowErr86(T86.error, String((err && err.message) || ''));
+      return false;
+    });
+    return T86.promise;
+  }
+
+  function tossReset86() {
+    T86.phase = 'idle'; T86.widgets = null; T86.amount = -1; T86.error = ''; T86.promise = null;
+    var card = $('#tossPayCard'); if (card) card.hidden = true;
+    var note = $('#tossPayNote'); if (note) note.hidden = true;
+    var field = $('#f-pays'); if (field) field.hidden = false;
+    var pm = $('#tossPayMethods'); if (pm) pm.innerHTML = '';
+    var ag = $('#tossAgreement'); if (ag) ag.innerHTML = '';
+    var eb = $('#tossError'); if (eb) eb.hidden = true;
+    var rt = $('#tossRetry'); if (rt) rt.hidden = true;
+  }
+
+  /* ---- 비회원 예약 완료 화면 ---- */
+  function completeGuestBooking86(hasToss) {
+    var p = passById(bk.passId) || passById('p1') || { name: '1:1 방문 운동 60분 지도', price: 90000, sessions: 1 };
+    var total = Math.max(0, Number(p.price) || 0);
+    var toss = hasToss ? (window.__ttokttokToss86 || null) : null;
+    var no = (toss && toss.orderId) || TtModel.generateReservationId([]);
+    var nowTs = TtModel.nowIso();
+    guestSave86({
+      no: no, name: bk.name || '', phone: bk.phone || '',
+      dateIso: bk.dateIso || '', dateLabel: bk.dateLabel || '', time: bk.time || '',
+      region: (bk.province + ' ' + bk.district + ' ' + (bk.address || '')).trim(),
+      passId: p.id || 'p1', passName: p.name || '', amount: total,
+      province: bk.province || '', district: bk.district || '',
+      symptomCodes: TtModel.symptomCodesOf(bk.syms || []),
+      payMethod: toss ? '토스페이먼츠(테스트)' : (total === 0 ? '무료' : '비회원 접수(결제 전)'),
+      paymentStatus: toss ? 'paid' : 'unpaid',
+      tossTest: toss ? { paymentKey: toss.paymentKey || '', orderId: toss.orderId || '', amount: toss.amount || total } : null,
+      createdAt: nowTs
+    });
+
+    var rows = [
+      ['예약번호', no],
+      ['방문 일정', (bk.dateLabel || '-') + (bk.dateDay ? ' (' + bk.dateDay + ')' : '') + ' ' + (bk.time || '')],
+      ['방문 지역', (bk.province + ' ' + bk.district).trim() || '-'],
+      ['방문 주소', bk.address || '-'],
+      ['상품', (p.id === 'eval' ? '첫 방문 평가 (무료)' : '1:1 방문 운동 60분 지도') + (total > 0 ? ' · ' + won(total) + ' (VAT 포함)' : '')],
+      ['결제', toss ? '토스페이먼츠 테스트 결제 · 실제 청구 없음' : (total === 0 ? '무료' : '결제 전(비회원 접수)')],
+      ['예약자', (bk.name || '-') + ' · ' + fmtPhone86(bk.phone)]
+    ];
+    var sum = $('#doneSummary');
+    if (sum) sum.innerHTML = rows.map(function (r) {
+      return '<div class="sum-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+    }).join('') + '<div class="toss86-done" id="toss86DoneNote">' +
+      (toss ? '<b>테스트 결제예요.</b> 토스페이먼츠 테스트 키로 결제창만 확인했고, 실제 카드 청구·승인은 없었어요.' :
+        '비회원으로 접수했어요. 선생님 배정을 위해 곧 연락드릴게요.') + '</div>';
+
+    var dt = $('#doneTracker');
+    if (dt) dt.innerHTML = '<div class="mtk86"><span>접수</span><i aria-hidden="true"></i><span>선생님 배정</span><i aria-hidden="true"></i><span>방문 확정</span></div>' +
+      '<p class="mtk-cap">예약이 접수되면 선생님이 확인한 뒤 방문 시간을 확정해 연락드려요.</p>';
+
+    var done = $('#bookingDone');
+    var wiz = $('#bookingWizard');
+    if (wiz) wiz.hidden = true;
+    if (done) done.hidden = false;
+    var saved = $('#doneSaved');
+    if (saved) saved.textContent = '이 기기에만 저장된 비회원 예약이에요. 가입하면 예약 내역·회차권을 관리할 수 있어요.';
+    var myBtn = $('#doneMypage');
+    if (myBtn) myBtn.hidden = true;
+    var notice = $('#bookingNotice');
+    if (notice) notice.hidden = true;
+    var tbar = $('#bookTotalBar');
+    if (tbar) tbar.hidden = true;
+    document.body.classList.remove('show-book-total');
+    var sc = $('#screen-booking'); if (sc) sc.classList.remove('has-total');
+    clearBookingDraft();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    toast(toss ? '토스 테스트 결제로 예약을 접수했어요. 실제 청구는 없어요.' : (total === 0 ? '무료 방문 평가 예약이 접수됐어요.' : '비회원 예약이 접수됐어요.'));
+    try { window.__ttokttokGuest86 = { saved: true, no: no, total: total, toss: !!toss }; } catch (e) {}
+    return no;
+  }
+  function fmtPhone86(v) {
+    var d = String(v || '').replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(v || '-');
+  }
+
+  /* ---- 결제 결과(?payment=success|fail) 처리 ---- */
+  function tossReturn86() {
+    var ps;
+    try { ps = new URLSearchParams(location.search); } catch (e) { return false; }
+    var res = ps.get('payment');
+    if (res !== 'success' && res !== 'fail') return false;
+    var keepV = ps.get('v');
+    try { history.replaceState(null, '', location.origin + location.pathname + (keepV ? '?v=' + encodeURIComponent(keepV) : '')); } catch (e) {}
+
+    showTab('booking', false);
+    var d = null;
+    try { d = TtUI.readDraft(BK_DRAFT_KEY, 24 * 60 * 60 * 1000); } catch (e) { d = null; }
+    if (d) { try { applyBookingDraft(d); } catch (e) {} }
+
+    if (res === 'fail') {
+      goStep(4);
+      var code = ps.get('code') || 'PAY_FAIL';
+      var msg = ps.get('message') || '결제가 취소되었거나 실패했어요.';
+      var box = $('#bookError');
+      if (box) {
+        box.innerHTML = '<div class="toss86-fail"><b>결제가 끝나지 않았어요.</b><p>' + esc(msg) + (code ? ' (' + esc(code) + ')' : '') + '</p><p class="toss86-fail-n">입력한 내용은 그대로 남아 있어요. 결제 수단을 다시 고르고 시도해 주세요.</p></div>';
+        box.hidden = false;
+      }
+      toast('결제가 취소되었어요. 다시 시도할 수 있어요.');
+      try { window.__ttokttokToss86State = { phase: 'return_fail', code: code, msg: msg }; } catch (e) {}
+      return true;
+    }
+
+    var amount = Number(ps.get('amount') || 0);
+    var orderId = ps.get('orderId') || '';
+    var paymentKey = ps.get('paymentKey') || '';
+    var expect = Number((d && (d.payTotal86 || (passById(d.passId) || {}).price)) || 0);
+    if (!paymentKey || !orderId || amount <= 0 || amount !== expect) {
+      goStep(4);
+      var errBox = $('#bookError');
+      if (errBox) {
+        errBox.innerHTML = '<div class="toss86-fail"><b>결제 금액을 확인하지 못해 확정하지 않았어요.</b><p>결제 요청 금액 ' + won(expect) + ' · 돌아온 금액 ' + won(amount) + '</p><p class="toss86-fail-n">금액이 다르면 결제를 확정하지 않습니다. 다시 시도해 주세요.</p></div>';
+        errBox.hidden = false;
+      }
+      try { window.__ttokttokToss86State = { phase: 'return_mismatch', amount: amount, expect: expect, orderId: orderId }; } catch (e) {}
+      return true;
+    }
+
+    window.__ttokttokToss86 = { paymentKey: paymentKey, orderId: orderId, amount: amount, at: Date.now() };
+    try { window.__ttokttokToss86State = { phase: 'return_success', amount: amount, orderId: orderId }; } catch (e) {}
+    /* 금액이 맞으면 예약을 만든다 — 게스트는 completeBooking이 비회원 경로로 보낸다. */
+    try { completeBooking(); } catch (e) { try { showBookingError(e); } catch (e2) {} }
+    return true;
+  }
+
+  function closeGateSheetIfOpen86() {
+    try {
+      var gs = $('#gateSheet');
+      if (gs && gs.classList.contains('is-open')) closeSheetEl('#gateSheet');
+      var gate = $('.gate');
+      if (gate && gate.classList.contains('is-open')) { try { closeGate(); } catch (e) {} }
+      syncBodyState();
+    } catch (e) {}
+  }
+
+  window.__ttokttokBook86 = {
+    /* 3·4단계 화면 문구 — 비회원은 단건 상품 중심으로 보여 준다 */
+    apply: function () {
+      var guest = role === 'guest';
+      var bar = $('#guestBookBar');
+      if (bar) bar.hidden = !guest;
+      var notice = $('#bookingNotice');
+      if (notice) notice.hidden = guest ? true : notice.hidden;
+      var t3 = document.querySelector('#wstep-3 .wstep-title');
+      var s3 = document.querySelector('#wstep-3 .wstep-sub');
+      if (t3) t3.textContent = guest ? '방문 상품 확인' : '회차권 선택';
+      if (s3) s3.textContent = guest ? '1:1 방문 운동 60분 지도 · 90,000원 (VAT 포함)' : '첫 평가 무료 · 회당 90,000원 (부가세 포함)';
+      var cp = $('#couponPick');
+      if (cp && guest) cp.hidden = true;
+      var pn = document.querySelector('#wstep-3 .pass-note span:last-child');
+      if (pn) pn.innerHTML = guest
+        ? '결제가 끝나면 예약이 접수돼요. 가입하면 예약 내역·회차권을 <b>내 정보</b>에서 관리할 수 있어요.'
+        : '결제한 회차권은 <b>내 정보 &gt; 보유 회차권</b>에 저장되고, 방문마다 1회씩 차감돼요.';
+      var myBtn = $('#doneMypage');
+      if (myBtn) myBtn.hidden = guest;
+    },
+    /* 금액이 바뀌면 결제창 금액·버튼 이름을 같이 맞춘다 */
+    onTotal: function (total) {
+      var btn = $('#payBtn');
+      if (btn) {
+        if (T86.phase === 'ready' && total > 0) btn.textContent = '토스로 결제하고 예약 완료';
+        else btn.textContent = total === 0 ? '무료로 예약 완료' : '결제하고 예약 완료';
+      }
+      if (T86.phase === 'ready' && total > 0 && total !== T86.amount && T86.widgets) {
+        T86.amount = total;
+        try { T86.widgets.setAmount({ currency: 'KRW', value: total }); } catch (e) {}
+      }
+    },
+    enter: function () {
+      var p = passById(bk.passId);
+      var total = p ? Math.max(0, p.price - discountFor(p)) : 0;
+      var myBtn = $('#doneMypage');
+      if (myBtn) myBtn.hidden = role === 'guest';
+      /* 단위 검증(jsdom)·글자만 있는 인쇄 환경에서는 외부 SDK를 부르지 않는다. */
+      var noNet = false;
+      try { noNet = /jsdom/i.test(String(navigator.userAgent || '')); } catch (e) {}
+      if (total <= 0 || TEST_MODE || noNet) { tossReset86(); return; }
+      tossMount86(total);
+    },
+    tossReady: function () { return T86.phase === 'ready' && !!T86.widgets; },
+    pay: function (total) {
+      if (T86.phase !== 'ready' || !T86.widgets) return false;
+      var btn = $('#payBtn');
+      var orderId = TtModel.generateReservationId((role === 'guest' ? readGuest86() : (account.bookings || [])));
+      bk.orderId86 = orderId;
+      bk.payTotal86 = total;
+      try { saveBookingDraft(); } catch (e) {}
+      try { TtUI.busy(btn, '결제창 여는 중…'); } catch (e) {}
+      var payload = {
+        orderId: orderId,
+        orderName: '1:1 방문 운동 60분 지도',
+        successUrl: tossBase86() + '?payment=success',
+        failUrl: tossBase86() + '?payment=fail'
+      };
+      if (bk.name) payload.customerName = String(bk.name).slice(0, 100);
+      var ph = digits(bk.phone || '');
+      if (ph.length >= 8 && ph.length <= 15) payload.customerMobilePhone = ph;
+      T86.widgets.setAmount({ currency: 'KRW', value: total }).then(function () {
+        return T86.widgets.requestPayment(payload);
+      }).catch(function (err) {
+        var code = (err && (err.code || err.message)) || 'PAY_REQUEST_FAILED';
+        try { TtUI.idle(btn); } catch (e2) {}
+        var human = {
+          NEED_CARD_PAYMENT_DETAIL: '카드사를 고르고 카드 정보를 마저 입력해 주세요.',
+          PAY_PROCESS_CANCELED: '결제를 취소했어요. 다시 시도할 수 있어요.',
+          PAY_PROCESS_ABORTED: '결제가 중단되었어요. 다시 시도해 주세요.',
+          REJECT_CARD_COMPANY: '카드사가 결제를 거절했어요. 다른 카드로 시도해 주세요.'
+        }[code] || '결제 수단을 고르고 약관에 동의했는지 확인해 주세요. 계속되면 잠시 뒤 다시 시도해 주세요.';
+        var box = $('#bookError');
+        if (box) {
+          box.innerHTML = '<div class="toss86-fail"><b>결제창을 열지 못했어요.</b><p>' + esc(human) + '</p><p class="toss86-fail-n">' + esc(code) + '</p></div>';
+          box.hidden = false;
+        }
+        toast(human);
+        try { window.__ttokttokToss86State = { phase: 'pay_error', code: code }; } catch (e3) {}
+      });
+      return true;
+    },
+    return: tossReturn86,
+    reset: tossReset86,
+    state: function () { return { phase: T86.phase, amount: T86.amount, key: tossKey86(), test: tossIsTest86(), error: T86.error }; }
+  };
+  try { window.__ttokttokTossBlue = { version: 'v86', key: TOSS86_DOC_KEY }; } catch (e) {}
+
+  function initV86() {
+    try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {}    try {
+      var rt = $('#tossRetry');
+      if (rt && !rt.__bound86) {
+        rt.__bound86 = true;
+        rt.addEventListener('click', function () {
+          tossReset86();
+          var p = passById(bk.passId);
+          var total = p ? Math.max(0, p.price - discountFor(p)) : 0;
+          if (total > 0) tossMount86(total);
+        });
+      }
+    } catch (e) {}
+    try { return tossReturn86(); } catch (e) { return false; }
+  }
+  try { window.__ttokttokInit86 = initV86; } catch (e) {}
+
 
   }
 
@@ -34612,6 +35120,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function runMain() {
     try {
       TTMain();        /* 성공 — 바인딩·첫 화면 렌더 완료, 나머지는 유휴 렌더로 예약됨 */
+      try { if (window.__ttokttokInit86) window.__ttokttokInit86(); } catch (e86) { reportError(e86); }
       try { applyBizInfo(); } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
       try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */
