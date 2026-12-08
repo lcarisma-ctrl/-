@@ -401,3 +401,12 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **남은 일(서버 단계)**: 규칙을 DB로 옮겨 선생님·보호자가 다른 기기에서 같은 스케줄을 보게 하기, 규칙 변경 시 이미 잡힌 예약과의 충돌 알림, 자동 배정(v18 엔진)이 이 규칙을 입력으로 쓰게 연결.
 - **비교표·배지·고지**: 홈·이용안내에 「병원 통원 vs 똑똑쌤」 + 「불만족 시 100% 환불·교체 보장」 + 비의료 건강관리 운동 서비스 고지. 환불 규정 문안은 POLICIES-AND-FEES 초안 기준이며 법률 검토 전.
 - **디자인**: 큰 숫자(30px)·큰 프로필(64px)·아이콘 무게·화면 페이드. 다온더케어 대비 남은 약점은 `NIGHT-PROGRESS.md` 81번 항목에 7개로 정리(실사진·예약 화면 숫자·필터 밀도·카드 위계·모션·브랜드 색).
+
+## v87 — 카카오톡 채널 · 앱 내 1:1 상담 · 후기 승인 · 알림톡 준비 (2026-12-08)
+
+- **카카오톡 채널**: `KAKAO87`(chat·channel·hours) 하나로 주소와 문의 가능 시간(월~토 09:00~19:00)을 관리. 홈·예약 완료·내 정보·설정·상담 시트가 같은 값을 읽는다.
+- **상담 저장소 `ttokttok_cs_v1`**: `{id: CS-YYMMDD-NN, topic, kind(inquiry|complaint|refund|suggestion), status(open|progress|done), role, name, phone, createdAt, updatedAt, readAt, resolvedAt, messages[{from(cust|agent|system), text, at, createdAt, read, ref{type,no,label}}]}`. **서버 단계에서는 이 구조를 그대로 테이블 2개(threads·messages)로 옮기면 된다** — 기기 저장을 없애고 RLS로 본인·관리자만 읽게.
+- **후기 저장소 `ttokttok_reviews87_v1`**: `{id, name, teacher, stars, items{timing,kind,explain,change}, text, tags[], at, status(pending|approved|held), mine, bookingNo}`. 승인 전에는 홈에 노출하지 않는다(승인 워크플로 = 관리자 고객센터 > 후기).
+- **관리자 고객센터 `#adminCs87`**: `#adminAll80`(대표 인증 전용)과 분리해 관리자 역할이면 항상 보인다. 구역 탭 `data-cseg87`(상담·후기·알림톡) + `window.__ttSeg87.show(name)`.
+- **알림톡 `TALK87`**: 템플릿 3건의 문안·치환변수만 코드에 두고 복사만 제공. 발신프로필(솔라피 연동)·템플릿 심사 뒤 `solapi-relay`로 붙일 자리.
+- **남은 서버 작업**: 상담 답장 실시간 전달(Edge Function + Realtime), 후기 사진 업로드(Storage·권한), 평균 응답 시간·SLA 자동 계산, 카카오 채널 webhook으로 채널 상담을 같은 접수함에 모으기.

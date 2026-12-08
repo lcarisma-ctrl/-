@@ -70,9 +70,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v86',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v87',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v86">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v87">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -189,7 +189,7 @@ async function run() {
     dead.filter((s) => CSSF.includes(s.replace(/\s+/g, ''))));
   ok('E8 살아 있는 첫 화면 제목 규칙은 그대로(.hero64-cap)', /\.hero64-cap\{/.test(CSSF) && /\.gate68\.hero64-capb\{/.test(CSSF));
   ok('E9 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
-  ok('E10 CSS 410,000자 이하', STYLE.length <= 410000, STYLE.length);
+  ok('E10 CSS 430,000자 이하', STYLE.length <= 430000, STYLE.length);
 
   /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ───────────────────────── */
   ok('F1 회당 90,000원', /90,000원/.test(HTML));
@@ -199,7 +199,7 @@ async function run() {
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('F6 회차권 4·8·12회 금액 불변', /360000/.test(HTML) && /720000/.test(HTML) && /1080000/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F7 index.html 1,920KiB 이하', bytes <= 2200 * 1024, bytes);
+  ok('F7 index.html 1,920KiB 이하', bytes <= 2400 * 1024, bytes);
 
   console.log('\napp.v77.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

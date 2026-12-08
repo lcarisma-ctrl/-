@@ -67,9 +67,9 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v82', /<meta name="app-version" content="v86">/.test(HTML));
+  ok('V82-01 meta v82', /<meta name="app-version" content="v87">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
-  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 410000 && Buffer.byteLength(HTML, 'utf8') <= 2240 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 등급 모델 ---------- */
   const A = makeDom();
@@ -212,7 +212,11 @@ async function run() {
   await sleep(80);
   h.click(h.$$('.h82-consult .h82-cbtn')[1]);
   await sleep(80);
-  ok('V82-59 카톡 상담은 1:1 문의 시트', h.$('#chatSheet').classList.contains('is-open'));
+  /* v87 · 홈 '카톡 상담'은 카카오톡 채널(새 창)로 나가는 링크가 됐다 — 1:1 상담은 앱 상담함으로. */
+  ok('V82-59 카톡 상담은 카카오톡 채널 링크', (function () {
+    const a = h.$$('.h82-consult .h82-cbtn')[1];
+    return !!a && a.tagName === 'A' && a.getAttribute('href') === 'https://pf.kakao.com/_RiTxmX/chat';
+  })());
   h.click(h.$$('.h82-split .h82-card')[0]);
   await sleep(150);
   ok('V82-60 직접 찾기 → 선생님 화면', h.$('#screen-teachers').classList.contains('is-active') || !h.$('#teacherList').hidden);

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v86">
+<meta name="app-version" content="v87">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -48,6 +48,8 @@
   --tint-blue:#EAF3FF; --tint-blue-2:#E3EDF9; --tint-blue-3:#DCE9FB; --tint-teal:#E7F6F3;
   --tint-green:#E9FBF0; --tint-amber:#FFF6E8; --tint-rose:#FFF0F3; --tint-fav:#FFEDF1;
   --tint-violet:#F3EDFF; --tint-slate:#F4F7FB;
+  /* v87 · 카카오톡 채널 버튼(브랜드 노랑은 이 두 값만) */
+  --kakao:#FEE500; --on-kakao:#191600; --kakao-line:rgba(25,22,0,.10);
   /* ── 면 — 짙은 면(히어로·프로필·관리자) ── */
   --navy-950:#060F1C; --navy-900:#081427; --navy-800:#0A1931; --navy-700:#0E2547;
   --navy-600:#12325C; --navy-500:#17395F; --navy-400:#1D477F; --navy-300:#2B4A78;
@@ -272,6 +274,8 @@
   --tint-blue:#152238; --tint-blue-2:#17293F; --tint-blue-3:#1B3049; --tint-teal:#122B28;
   --tint-green:#152A20; --tint-amber:#2B2215; --tint-rose:#2C1A20; --tint-fav:#2C1A22;
   --tint-violet:#231A33; --tint-slate:#182130;
+  /* v87 · 카카오 채널 버튼은 다크에서도 같은 노랑(브랜드 고정) */
+  --kakao:#FEE500; --on-kakao:#191600; --kakao-line:rgba(25,22,0,.10);
   /* ── 면 — 짙은 면(히어로·프로필·관리자) ── */
   --navy-950:#0A1119; --navy-900:#0C1521; --navy-800:#0E1A2B; --navy-700:#10203A;
   --navy-600:#12233B; --navy-500:#17324F; --navy-400:#1D477F; --navy-300:#2B4A78;
@@ -5832,6 +5836,141 @@ body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var
 
 /* 6) 둘러보기 홈 — 단건 상품이 먼저, 무료 평가는 한 줄 보조 버튼 */
 .g68-sub-btn{margin-top:8px;min-height:44px;font-size:var(--fs-13)}
+
+/* ===================================================================
+   v87 · 카카오톡 채널 · 앱 내 1:1 상담(CS) · 후기/만족도 · 알림톡 준비
+   ─ 홈과 같은 면(흰 카드·옅은 테두리·검정 CTA·파랑 한 색)을 그대로 쓴다.
+   =================================================================== */
+/* 1) 카카오 채널 버튼 — 브랜드 노랑은 채널 버튼에만 */
+.h87-kakao{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;
+  border-radius:var(--r-pill);background:var(--kakao);color:var(--on-kakao);font-size:var(--fs-13);font-weight:800;
+  letter-spacing:-.02em;text-decoration:none;border:1px solid var(--kakao-line);word-break:keep-all;white-space:nowrap;flex:0 0 auto}
+.h87-kakao .ic{width:15px;height:15px;flex:0 0 15px}
+.h87-kakao:active{transform:scale(.98)}
+.h82-cbtn.is-kakao{background:var(--kakao);color:var(--on-kakao);border-color:var(--kakao-line)}
+.h87-cs-link{display:flex;width:100%;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:0 14px;
+  min-height:44px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--v83-hair);
+  color:var(--ink-title);font-size:var(--fs-13);font-weight:800;letter-spacing:-.02em}
+.h87-cs-link .ic{width:15px;height:15px;color:var(--ink-3)}
+.h87-links{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;margin:12px 0 4px}
+.h87-links button,.h87-links a{background:none;border:0;padding:0;min-height:44px;font-size:var(--fs-12);font-weight:700;
+  color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* 2) 홈 실제 후기 — 관리자가 확인한 후기만 */
+.h87-rev{margin-top:22px}
+.h87-rev[hidden]{display:none}
+.h87-rev-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.h87-rev-head h2{margin:0;font-size:var(--fs-17);font-weight:800;letter-spacing:-.03em;color:var(--ink-title)}
+.h87-rev-meta{margin-left:auto;font-size:var(--fs-12);font-weight:700;color:var(--ink-3)}
+.h87-rev-item{padding:13px 0;border-top:1px solid var(--divider)}
+.h87-rev-list .h87-rev-item:first-child{border-top:1px solid var(--divider)}
+.h87-rv-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.h87-rv-top b{font-size:var(--fs-13);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.h87-rv-top .stars .ic{width:13px;height:13px}
+.h87-rv-top .when{margin-left:auto;font-size:var(--fs-11);color:var(--ink-3)}
+.h87-rv-body{margin:6px 0 0;font-size:var(--fs-13h);line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.h87-rv-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.h87-rv-tags span{padding:2px 8px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--fs-11);font-weight:700;color:var(--ink-3)}
+.h87-rev-note{margin:2px 0 0;font-size:var(--fs-11);line-height:1.5;color:var(--ink-3)}
+/* 3) 상담 시트 — 목록 · 대화 · 접수 */
+.cs87-top{display:flex;align-items:center;gap:10px;padding:2px 0 12px;border-bottom:1px solid var(--divider)}
+.cs87-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink-title);color:var(--on-dark);font-size:var(--fs-15);font-weight:800}
+.cs87-name{font-size:var(--fs-17);font-weight:800;color:var(--ink-title);letter-spacing:-.03em}
+.cs87-sub{margin-top:2px;font-size:var(--fs-12);color:var(--ink-3);word-break:keep-all}
+.cs87-hint{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-2);
+  font-size:var(--fs-12);line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.cs87-sec{margin-top:18px}
+.cs87-sec-h{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:var(--fs-12);font-weight:800;color:var(--ink-3)}
+.cs87-sec-h .n{margin-left:auto;font-weight:700}
+.cs87-box{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--v83-hair);box-shadow:var(--v83-shadow)}
+.cs87-box .b-main{flex:1 1 auto;min-width:0}
+.cs87-box .b-main b{display:block;font-size:var(--fs-13h);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.cs87-box .b-main p{margin:2px 0 0;font-size:var(--fs-12);line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.cs87-list{margin-top:2px}
+.cs87-thread{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 2px;background:none;
+  border:0;border-top:1px solid var(--divider)}
+.cs87-list .cs87-thread:first-child{border-top:0}
+.cs87-thread .t-main{flex:1 1 auto;min-width:0}
+.cs87-thread b{display:block;font-size:var(--fs-13h);font-weight:800;color:var(--ink-title);letter-spacing:-.02em;word-break:keep-all}
+.cs87-thread small{display:block;margin-top:3px;font-size:var(--fs-12);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs87-thread .t-right{flex:0 0 auto;text-align:right;font-size:var(--fs-11);color:var(--ink-3);line-height:1.6}
+.cs87-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--r-pill);font-size:var(--fs-11);
+  font-weight:800;background:var(--surface-3);color:var(--ink-3);white-space:nowrap}
+.cs87-badge.is-open{background:var(--tint-blue);color:var(--ink-blue-2)}
+.cs87-badge.is-progress{background:var(--tint-amber);color:var(--ink-amber-2)}
+.cs87-badge.is-done{background:var(--surface-3);color:var(--ink-3)}
+.cs87-log{display:flex;flex-direction:column;gap:8px;padding:12px 0 6px;max-height:48vh;overflow-y:auto}
+.cs87-log .bubble{max-width:86%}
+.cs87-sys{align-self:center;max-width:92%;text-align:center;padding:7px 12px;border-radius:var(--r-pill);
+  background:var(--surface-2);font-size:var(--fs-11h);line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.cs87-read{align-self:flex-end;margin-top:-2px;font-size:var(--fs-11);font-weight:700;color:var(--ink-3)}
+.cs87-ref{display:block;margin-top:7px;padding:9px 11px;border-radius:12px;background:var(--shade-white-2);
+  font-size:var(--fs-11h);line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.cs87-ref b{display:block;font-size:var(--fs-12);font-weight:800;color:var(--ink-title)}
+.cs87-attach{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.cs87-attach button{min-height:36px;padding:0 11px;border-radius:var(--r-pill);background:var(--surface-2);
+  border:1px solid var(--divider);font-size:var(--fs-12);font-weight:700;color:var(--ink-2)}
+.cs87-attach button.is-on{background:var(--ink-title);color:var(--on-dark);border-color:var(--ink-title)}
+.cs87-form{display:grid;gap:10px}
+.cs87-form .field{margin:0}
+.cs87-form label{display:block;font-size:var(--fs-12);font-weight:800;color:var(--ink-2);margin-bottom:5px}
+.cs87-opt{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:var(--surface-2);
+  border:1px solid transparent;font-size:var(--fs-13h);font-weight:700;color:var(--ink-title);letter-spacing:-.02em;word-break:keep-all}
+.cs87-opt + .cs87-opt{margin-top:6px}
+.cs87-opt:active{background:var(--surface-3)}
+.cs87-opt .ic{width:14px;height:14px;color:var(--ink-3);float:right;margin-top:3px}
+.cs87-bot{padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:var(--fs-13h);
+  line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.cs87-bot b{color:var(--ink-title)}
+.cs87-stat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.cs87-stat span{padding:6px 10px;border-radius:var(--r-pill);background:var(--surface-2);
+  font-size:var(--fs-11h);font-weight:700;color:var(--ink-3)}
+.cs87-stat b{color:var(--ink-title)}
+.cs87-admin-row{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--v83-hair);margin-top:8px}
+.cs87-admin-row .r-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cs87-admin-row .r-top b{font-size:var(--fs-13h);font-weight:800;color:var(--ink-title)}
+.cs87-admin-row p{margin:5px 0 0;font-size:var(--fs-12);line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.cs87-admin-row .r-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cs87-admin-row .r-act .btn{flex:0 0 auto;width:auto}
+.cs87-head-main{min-width:0}
+.cs87-form-top{margin-top:12px}
+.cs87-id{margin-left:auto;font-size:var(--fs-11);color:var(--ink-3)}
+.cs87-plain{box-shadow:none;padding:0;background:none}
+.cs87-tap{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;min-width:44px}
+/* 3-1) 관리자 고객센터 구역 탭(상담·후기·알림톡) */
+.cs87-pane{display:none}.cs87-pane.is-on{display:block}
+/* 4) 후기 항목별 평가 */
+.rate87{margin:10px 0 6px;padding:12px 14px;border-radius:16px;background:var(--surface-2)}
+.rate87-t{margin:0 0 4px;font-size:var(--fs-12);font-weight:800;color:var(--ink-2)}
+.rate87-t span{margin-left:6px;font-weight:700;color:var(--ink-3)}
+.rate87-row{display:flex;align-items:center;gap:8px;padding:3px 0}
+.rate87-row > b{flex:1 1 auto;min-width:0;font-size:var(--fs-12);font-weight:700;color:var(--ink-3);letter-spacing:-.01em}
+.rate87-stars{display:flex;gap:2px;flex:0 0 auto}
+.rate87-stars button{width:34px;min-width:34px;height:44px;display:flex;align-items:center;justify-content:center;
+  background:none;border:0;padding:0}
+.rate87-stars button .ic{width:19px;height:19px;color:var(--ink-disabled)}
+.rate87-stars button.is-on .ic{color:var(--ink-amber-6);fill:var(--amber-2)}
+@media(max-width:359px){.rate87-row{flex-wrap:wrap}.rate87-row > b{flex:1 1 100%}}
+/* 5) 알림톡 템플릿 준비 카드(관리자) */
+.talk87{display:grid;gap:10px;margin-top:8px}
+.talk87-card{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--v83-hair);box-shadow:var(--v83-shadow)}
+.talk87-card .k-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.talk87-card .k-top b{font-size:var(--fs-13h);font-weight:800;color:var(--ink-title)}
+.talk87-card pre{margin:8px 0 0;padding:11px 12px;border-radius:12px;background:var(--surface-2);
+  font-family:inherit;font-size:var(--fs-12);line-height:1.65;color:var(--ink-2);white-space:pre-wrap;word-break:keep-all}
+.talk87-card .k-vars{margin:8px 0 0;font-size:var(--fs-11h);line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.talk87-card .k-vars code{padding:1px 5px;border-radius:6px;background:var(--surface-2);font-family:inherit;font-weight:700}
+.talk87-card .btn{margin-top:10px;width:auto}
+/* 6) PC(1024px 이상) 4단계 — 오른쪽 열을 넓혀 토스 위젯이 답답하지 않게.
+      마법사 폭(760)은 그대로 두고 두 열 비율만 바꾼다(왼쪽 요약·동의 / 오른쪽 예약자·결제). */
+@media(min-width:1024px){
+  #wstep-4 .wiz4-cols{grid-template-columns:minmax(0,.54fr) minmax(0,1fr)}
+  #wstep-4 .t85-wrap{padding:0}
+}
+@media(min-width:1200px){
+  #wstep-4 .wiz4-cols{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6074,15 +6213,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </button>
         </section>
 
+        <!-- v87 · 빠른 상담 — 카톡은 실제 카카오톡 채널로 나가고, 앱 안 1:1 상담은 아래 줄에서.
+             문의 가능 시간은 채널 운영시간(월~토 09:00~19:00)과 같게 맞춘다. -->
         <div class="h82-consult" role="group" aria-label="빠른 상담">
           <button class="h82-cbtn" type="button" data-h82-consult="phone">
             <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>전화 상담</span>
           </button>
-          <button class="h82-cbtn" type="button" data-h82-consult="chat">
+          <a class="h82-cbtn is-kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
             <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg><span>카톡 상담</span>
-          </button>
-          <span class="h82-cfine">평일 09:00~18:00</span>
+          </a>
+          <span class="h82-cfine">월~토 09:00~19:00</span>
         </div>
+        <button class="h87-cs-link" type="button" data-cs-open="list">
+          <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>앱에서 1:1 상담 남기기 · 후기·불만도 여기서
+        </button>
 
         <!-- v84 · 다온더케어 벤치마킹 — 「병원 통원 vs 똑똑쌤」 비교표 + 환불·교체 보장 + 비의료 고지 -->
         <section class="h84-cmp" aria-labelledby="h84CmpTitle">
@@ -6159,7 +6303,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </section>
 
 
+        <!-- v87 · 실제 후기 — 관리자가 확인(승인)한 후기만 보여 준다 -->
+        <section class="h87-rev" id="homeReviews87" aria-labelledby="homeRev87Title" hidden>
+          <div class="h87-rev-head">
+            <h2 id="homeRev87Title">실제 후기</h2>
+            <span class="h87-rev-meta" id="homeRev87Meta"></span>
+          </div>
+          <div class="h87-rev-list" id="homeRev87List"></div>
+          <p class="h87-rev-note">관리자가 확인한 후기만 보여 드려요. 후기는 방문 1회당 1개, 앱에서 남길 수 있어요.</p>
+        </section>
+
         <button class="h81-more" type="button" id="h81More">자세히 보기</button>
+        <!-- v87 · 문의·건의와 불만·환불 접수는 따로 — 접수 후 처리 기한을 함께 안내한다 -->
+        <nav class="h87-links" aria-label="문의">
+          <button type="button" data-cs-form="suggestion">문의·건의</button>
+          <button type="button" data-cs-form="complaint">불만·환불 접수</button>
+          <a href="https://pf.kakao.com/_RiTxmX" target="_blank" rel="noopener noreferrer" data-kakao87="channel">카카오톡 채널</a>
+        </nav>
       </div>
       <div class="home-body" id="homeBody81">
         <!-- v25 · 보호자 홈 통합 요약 — v42에 네 장으로 나눴다.
@@ -6304,6 +6464,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </section>
 
         <p class="home-fine">전국 방문 · 지역별 매칭 상황 안내 · 면허 검증 · 이동비 없음</p>
+        <!-- v87 · 홈 푸터 — 문의·건의 / 불만·환불 접수 분리 -->
+        <nav class="h87-links" aria-label="문의">
+          <button type="button" data-cs-open="list">1:1 상담</button>
+          <button type="button" data-cs-form="suggestion">문의·건의</button>
+          <button type="button" data-cs-form="complaint">불만·환불 접수</button>
+          <a href="https://pf.kakao.com/_RiTxmX" target="_blank" rel="noopener noreferrer" data-kakao87="channel">카카오톡 채널</a>
+        </nav>
       </div>
     </section>
 
@@ -6734,6 +6901,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>캘린더에 일정 추가
             </button>
             <button class="btn btn-navy" type="button" id="doneMypage">내 예약 보기</button>
+            <!-- v87 · 예약 완료 화면에서 바로 카카오톡 채널 또는 앱 1:1 상담 -->
+            <a class="btn btn-outline done-consult" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
+              <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>카카오톡 빠른 상담
+            </a>
+            <button class="btn btn-outline done-consult" type="button" data-cs-open="thread" data-cs-topic="예약·일정">예약 관련 1:1 상담</button>
             <button class="btn btn-outline" type="button" id="doneHome">홈으로</button>
             <a class="btn btn-outline done-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
               오픈 전 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
@@ -6958,6 +7130,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="fs-micro c-cap">별점 한 번이면 끝</span>
           </div>
           <div id="journalReviewList"></div>
+          <!-- v87 · 후기 승인 상태 — 홈 노출은 관리자 확인 뒤 -->
+          <p class="h87-rev-note" id="journalRevNote87" hidden></p>
         </section>
       </div>
     </section>
@@ -7038,6 +7212,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </button>
         <button class="mp-row" type="button" id="mpJournalRow">
           <span>방문 일지 보기</span>
+          <span class="mp-badge" id="mpReviewBadge87" hidden>후기 0</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
         <button class="mp-row" type="button" id="mpRoleRow">
@@ -7054,11 +7229,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
            (예약 화면에 따로 떠 있던 전화 예약 카드도 이리로 옮겼다 — 같은 id·같은 동작) -->
       <p class="mp-sec-title">고객센터</p>
       <div class="mp-list cs-center">
-        <button class="cs-row" type="button" id="mpInquiry">
+        <button class="cs-row" type="button" id="mpInquiry" data-cs-open="list">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
-          <span class="cs-main"><b>1:1 문의</b><span>평일 09:00~20:00 · 채팅 상담</span></span>
+          <span class="cs-main"><b>1:1 상담</b><span>월~토 09:00~19:00 · 앱에서 남기기</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
+        <a class="cs-row" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
+          <span class="cs-ico is-kakao" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
+          <span class="cs-main"><b>카카오톡 빠른 상담</b><span>월~토 09:00~19:00 · 채널로 바로</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
+        </a>
         <button class="cs-row" type="button" id="gateCall">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
           <span class="cs-main"><b>전화 상담</b><span>031-919-8577 · 평일 09:00~18:00</span></span>
@@ -7067,6 +7247,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="cs-row" type="button" data-mp-faq>
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
           <span class="cs-main"><b>자주 묻는 질문</b><span>요금·취소·환불·이용 안내</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <!-- v87 · 문의·건의와 불만·환불 접수는 따로 (처리 기한·환불 규정 안내가 붙는다) -->
+        <button class="cs-row" type="button" id="mpSuggestion87" data-cs-form="suggestion">
+          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span>
+          <span class="cs-main"><b>문의·건의</b><span>불편한 점·바라는 점을 남겨 주세요</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <button class="cs-row" type="button" id="mpComplaint87" data-cs-form="complaint">
+          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+          <span class="cs-main"><b>불만·환불 접수</b><span>환불 규정 · 영업일 기준 3일 내 확인</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
       </div>
@@ -7683,6 +7874,56 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="admin-stats" id="adminStats"></div>
         <button class="sec-link mt-10" type="button" data-tut-open>처음 안내 다시 보기</button>
       </div>
+      <!-- v87 · 고객센터 운영(상담·후기·알림톡) — 관리자 역할이면 바로 보인다.
+           상담 접수·후기 승인·알림톡 문안을 한 자리에서. 실제 발송·API 호출은 없다. -->
+      <section class="sec mt-20" id="adminCs87" aria-label="고객센터 운영">
+        <div class="sec-head mb-10">
+          <div><h2 class="sec-title">고객센터</h2><p class="sec-sub">앱에서 접수된 1:1 상담·불만·환불과 후기, 알림톡 문안을 한 곳에서 봐요. 실제 문자·알림톡 발송은 하지 않아요.</p></div>
+          <span class="status-badge is-on">v87</span>
+        </div>
+        <div class="segmented seg82" id="adminCsSeg87" role="tablist" aria-label="고객센터 구역">
+          <button class="chip is-on" type="button" data-cseg87="cs" role="tab" aria-selected="true">상담</button>
+          <button class="chip" type="button" data-cseg87="review" role="tab" aria-selected="false">후기</button>
+          <button class="chip" type="button" data-cseg87="talk" role="tab" aria-selected="false">알림톡</button>
+        </div>
+        <!-- v87 · 상담 — 앱에서 접수된 1:1 상담·불만·환불·건의를 읽고 상태를 바꾼다.
+             답장은 이 기기 안에만 남는다(실제 문자·알림톡·이메일 발송 없음). -->
+        <div class="cs87-pane is-on" data-cp="cs">
+          <div class="sec-head mb-6"><div><h3 class="sec-title">1:1 상담 · 접수함</h3><p class="sec-sub">상담을 열어 읽으면 보호자 화면에 '읽음'이 표시돼요. 답장·상태 변경도 이 기기에만 저장돼요.</p></div><span class="tag-example">v87</span></div>
+          <div class="chips" id="adminCsFilter87" role="tablist" aria-label="상담 상태 필터">
+            <button class="chip is-on" type="button" data-cs-filter="all" role="tab" aria-selected="true">전체</button>
+            <button class="chip" type="button" data-cs-filter="open" role="tab" aria-selected="false">접수</button>
+            <button class="chip" type="button" data-cs-filter="progress" role="tab" aria-selected="false">처리 중</button>
+            <button class="chip" type="button" data-cs-filter="done" role="tab" aria-selected="false">완료</button>
+          </div>
+          <div class="cs87-stat" id="adminCsStat87" aria-live="polite"></div>
+          <div id="adminCsList87"></div>
+          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">카카오톡 채널</h3><p class="sec-sub">공개 채널과 1:1 채팅 주소예요. 문의 가능 시간은 월~토 09:00~19:00으로 앱과 같아요.</p></div></div>
+          <div class="card" id="adminKakao87"></div>
+        </div>
+
+        <!-- v87 · 후기 — 승인해야 홈 '실제 후기'에 노출된다 -->
+        <div class="cs87-pane" data-cp="review">
+          <div class="sec-head mb-6"><div><h3 class="sec-title">후기 · 만족도 승인</h3><p class="sec-sub">보호자가 남긴 별점·항목 평가·한 줄 후기를 확인해요. 승인한 후기만 홈에 보여요.</p></div><span class="tag-example">v87</span></div>
+          <div class="chips" id="adminRevFilter87" role="tablist" aria-label="후기 상태 필터">
+            <button class="chip is-on" type="button" data-rv-filter="all" role="tab" aria-selected="true">전체</button>
+            <button class="chip" type="button" data-rv-filter="pending" role="tab" aria-selected="false">승인 대기</button>
+            <button class="chip" type="button" data-rv-filter="approved" role="tab" aria-selected="false">승인</button>
+            <button class="chip" type="button" data-rv-filter="held" role="tab" aria-selected="false">보류</button>
+          </div>
+          <div class="cs87-stat" id="adminRevStat87" aria-live="polite"></div>
+          <div id="adminRevList87"></div>
+        </div>
+
+        <!-- v87 · 알림톡 — 채널 개설 후 붙일 템플릿 3건. 발송·API 호출 없이 문안·변수·복사만. -->
+        <div class="cs87-pane" data-cp="talk">
+          <div class="sec-head mb-6"><div><h3 class="sec-title">카카오 알림톡 템플릿 3건</h3><p class="sec-sub">예약 확정 · 방문 전 안내 · 결제·정산 안내. 발송은 하지 않고 문안·치환변수·검수 제출 준비까지만 해요.</p></div><span class="tag-example">준비</span></div>
+          <div class="admin-approved"><svg class="ic mt-2" aria-hidden="true" style="align-self:flex-start"><use href="#i-shield-check"/></svg><span><b>실제 알림톡 발송·API 호출은 하지 않아요</b><br>발신프로필 등록과 템플릿 심사는 대표님 확인 뒤에 진행해요. 여기서는 문안을 복사해 검수 요청에 붙여 넣는 데까지만 써요.</span></div>
+          <div class="talk87" id="adminTalk87"></div>
+        </div>
+
+      </section>
+
       <section class="sec mt-20" id="adminAll80" aria-label="대표 전체 현황" hidden>
         <div class="sec-head mb-10">
           <div><h2 class="sec-title">전체 현황</h2><p class="sec-sub">예약·환자·회차권·정산·선생님·포인트·교체/노쇼를 구역으로 나눠 봐요. 금액을 고치면 원장을 덮지 않고 조정 이력으로 남겨요.</p></div>
@@ -8297,6 +8538,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </div>
 </div>
 
+<div class="sheet-backdrop is-front" id="csSheet" role="dialog" aria-modal="true" aria-labelledby="csSheetTitle" aria-label="고객센터 1:1 상담">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-cs-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll" id="csSheetBody"></div>
+  </div>
+</div>
+
 <div class="sheet-backdrop is-front" id="reviewSheet" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
@@ -8311,6 +8560,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button type="button" data-star="4" aria-label="4점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
         <button type="button" data-star="5" aria-label="5점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
       </div>
+      <!-- v87 · 항목별 평가 — 시간엄수·친절·운동 설명·상태 변화(선택). 별점 하나로 끝나지 않게. -->
+      <div class="rate87" id="reviewItems87" role="group" aria-label="항목별 평가(선택)">
+        <p class="rate87-t">항목별 평가 <span>선택 · 안 골라도 등록돼요</span></p>
+        <div class="rate87-row" data-rate="timing"><b>시간 엄수</b><span class="rate87-stars" role="radiogroup" aria-label="시간 엄수"><button type="button" data-irate="timing" data-val="1" role="radio" aria-checked="false" aria-label="시간 엄수 1점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="timing" data-val="2" role="radio" aria-checked="false" aria-label="시간 엄수 2점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="timing" data-val="3" role="radio" aria-checked="false" aria-label="시간 엄수 3점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="timing" data-val="4" role="radio" aria-checked="false" aria-label="시간 엄수 4점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="timing" data-val="5" role="radio" aria-checked="false" aria-label="시간 엄수 5점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></span></div>
+        <div class="rate87-row" data-rate="kind"><b>친절</b><span class="rate87-stars" role="radiogroup" aria-label="친절"><button type="button" data-irate="kind" data-val="1" role="radio" aria-checked="false" aria-label="친절 1점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="kind" data-val="2" role="radio" aria-checked="false" aria-label="친절 2점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="kind" data-val="3" role="radio" aria-checked="false" aria-label="친절 3점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="kind" data-val="4" role="radio" aria-checked="false" aria-label="친절 4점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="kind" data-val="5" role="radio" aria-checked="false" aria-label="친절 5점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></span></div>
+        <div class="rate87-row" data-rate="explain"><b>운동 설명</b><span class="rate87-stars" role="radiogroup" aria-label="운동 설명"><button type="button" data-irate="explain" data-val="1" role="radio" aria-checked="false" aria-label="운동 설명 1점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="explain" data-val="2" role="radio" aria-checked="false" aria-label="운동 설명 2점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="explain" data-val="3" role="radio" aria-checked="false" aria-label="운동 설명 3점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="explain" data-val="4" role="radio" aria-checked="false" aria-label="운동 설명 4점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="explain" data-val="5" role="radio" aria-checked="false" aria-label="운동 설명 5점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></span></div>
+        <div class="rate87-row" data-rate="change"><b>상태 변화</b><span class="rate87-stars" role="radiogroup" aria-label="상태 변화"><button type="button" data-irate="change" data-val="1" role="radio" aria-checked="false" aria-label="상태 변화 1점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="change" data-val="2" role="radio" aria-checked="false" aria-label="상태 변화 2점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="change" data-val="3" role="radio" aria-checked="false" aria-label="상태 변화 3점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="change" data-val="4" role="radio" aria-checked="false" aria-label="상태 변화 4점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button><button type="button" data-irate="change" data-val="5" role="radio" aria-checked="false" aria-label="상태 변화 5점"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button></span></div>
+      </div>
       <div class="review-chip-row" id="reviewTags">
         <button type="button" data-rtag="친절한 설명">친절한 설명</button>
         <button type="button" data-rtag="시간 엄수">시간 엄수</button>
@@ -8320,7 +8577,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <textarea class="review-in" id="reviewText" rows="3" maxlength="120" aria-label="후기 내용(한 줄)" placeholder="한 줄이면 충분해요" enterkeyhint="done"></textarea>
       <p class="sheet-note" id="reviewHint" role="status" aria-live="polite">별점을 먼저 골라주세요.</p>
-      <p class="sheet-note" id="reviewRuleNote">방문 1회당 후기 1개 · 등록 후 수정은 1:1 문의로 요청</p>
+      <p class="sheet-note" id="reviewRuleNote">방문 1회당 후기 1개 · 관리자 확인 후 홈에 노출 · 수정은 1:1 상담으로</p>
       <div class="reject-foot">
         <button class="btn btn-ghost" type="button" data-review-close>나중에</button>
         <button class="btn btn-navy" type="button" id="reviewSubmit">등록</button>
@@ -9069,6 +9326,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="set-list">
           <button class="set-row" type="button" data-set-open="#mpNotifRow"><span>알림함</span><span class="set-val" id="setNotifCount">0</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="#mpFaqRow"><span>자주 묻는 질문 · 약관</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <!-- v87 · 문의·건의 / 불만·환불 접수 — 설정에서도 바로 -->
+          <button class="set-row" type="button" data-cs-form="suggestion"><span>문의·건의</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" data-cs-form="complaint"><span>불만·환불 접수</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <a class="set-row" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat"><span>카카오톡 빠른 상담</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></a>
           <button class="set-row" type="button" data-set-open="#mpGuideLink"><span>이용 가이드</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="[data-safety-open]"><span>안전 · 개인정보 안내</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-tut-open><span>처음 안내 다시 보기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
@@ -25600,7 +25861,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -25616,6 +25877,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function closeDialogById(id) {
     if (!id) return false;
     if (id === '#receiptModal') closeReceipt();
+    else if (id === '#csSheet') { try { cs87Close(); } catch (e) { closeSheetEl('#csSheet'); } }
     else if (id === '#chatSheet') closeChat();
     else if (id === '#rejectSheet') closeRejectSheet();
     else if (id === '#appSheet') closeAppSheet();
@@ -27742,7 +28004,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('#mpJournalRow')) { showTab('journal'); return; }
     if (e.target.closest('#mpRoleRow')) { openRoleSheet(); return; }
     if (e.target.closest('[data-role-close]') || e.target.id === 'roleSheet') { closeSheetEl('#roleSheet'); return; }
-    if (e.target.closest('#mpInquiry')) { openChat('park', { as: 'customer', support: true }); return; }
+    /* v87 · 고객센터 1:1 상담 — 선생님과의 채팅(chatSheet)이 아니라 상담 접수함(csSheet)으로 */
+    if (e.target.closest('#mpInquiry')) { if (typeof cs87Open === 'function') cs87Open({ view: 'list' }); else openChat('park', { as: 'customer', support: true }); return; }
     var textBtn = e.target.closest('#mpTextSize [data-textsize]');
     if (textBtn) { setTextSize(textBtn.getAttribute('data-textsize'), true); return; }
     var themeBtn = e.target.closest('#mpTheme [data-theme-opt]');
@@ -28717,6 +28980,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var hint = $('#reviewHint');
     if (hint) hint.textContent = '별점을 먼저 골라주세요.';
     $$('#reviewTags [data-rtag]').forEach(function (b) { b.classList.remove('is-on'); });
+    try { resetRate87(); } catch (e) {} /* v87 · 항목별 평가는 매번 비운다 */
     paintStars();
     var sheet = $('#reviewSheet');
     if (sheet) { sheet.classList.add('is-open'); syncBodyState(); }
@@ -28840,6 +29104,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       createdAt: nowTs
     }));
     saveAccount();
+    /* v87 · 후기 접수함에 '승인 대기'로 넣는다 — 관리자가 승인해야 홈 '실제 후기'에 노출된다. */
+    try { if (window.__ttokttokReview87) window.__ttokttokReview87.saved({ reviewId: reviewId, teacherId: teacherId, bookingNo: bookingNo || '', stars: reviewCtx.stars, text: text, tags: tags }); } catch (e87) {}
     closeReview();
     renderReviews();
     renderTeachers();
@@ -28849,7 +29115,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var ts = $('#teacherSheet');
       if (ts && ts.classList.contains('is-open')) openTeacherSheet(teacherId);
     }
-    toast('후기 등록 완료 · ' + (t ? t.name + ' 선생님 ' + t.rating.toFixed(1) + '점' : '감사합니다'), { ok: true });
+    toast('후기 접수 완료 · 관리자 확인 뒤 홈에 보여요', { ok: true });
     return { ok: true, code: 'ok', reviewId: reviewId, teacherId: teacherId, bookingNo: bookingNo || null };
   }
 
@@ -35103,6 +35369,826 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   try { window.__ttokttokInit86 = initV86; } catch (e) {}
 
+  /* ===================================================================
+     v87 · 카카오톡 채널 · 앱 내 1:1 상담(CS) · 후기/만족도 · 알림톡
+
+     원칙(2026-12-08 10:30 대표님 지시)
+     · 상담·후기·불만은 "접수 저장"까지만. 실제 문자·알림톡·메일 발송과
+       외부 서버 전송은 하지 않는다(기존 지시 유지).
+     · 카카오톡 채널은 공개 채널 주소로 나가는 링크만 둔다.
+       문의 가능 시간은 채널 운영시간(월~토 09:00~19:00)과 같게 맞춘다.
+     · 후기는 관리자 승인 뒤에만 홈 '실제 후기'에 노출하고, 승인 전에는
+       '승인 대기'로 구분한다.
+     =================================================================== */
+  var KAKAO87 = {
+    chat: 'https://pf.kakao.com/_RiTxmX/chat',
+    channel: 'https://pf.kakao.com/_RiTxmX',
+    hours: '월~토 09:00~19:00'
+  };
+  var CS87_KEY = 'ttokttok_cs_v1';
+  var RV87_KEY = 'ttokttok_reviews87_v1';
+  var CS87 = { view: 'list', id: null, as: 'customer', kind: 'inquiry', topic: '', filter: 'all', rvFilter: 'all', attach: null, faqTopic: '', faqStep: 0, faqOpt: null, faqSub: null, formKind: 'suggestion' };
+  var RV87 = { items: {} };
+
+  /* ---------- 시간 표기 ---------- */
+  function cs87Iso(msAgo) { return new Date(Date.now() - (msAgo || 0)).toISOString(); }
+  function cs87Day(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  /* v51 표기 규칙 — 날짜는 '12.08 (월)'처럼 요일을 붙인다(숫자만 남기면 규칙 위반). */
+  function cs87DayTxt(iso) { return (TtModel && TtModel.fmt && TtModel.fmt.dateShort) ? (TtModel.fmt.dateShort(iso) || cs87Day(iso)) : cs87Day(iso); }
+  function cs87Stamp(iso) { var d = new Date(iso); return isNaN(d.getTime()) ? '' : cs87DayTxt(iso) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function cs87Clock(iso) { var d = new Date(iso); return isNaN(d.getTime()) ? '' : pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+  /* ---------- 상담 저장(이 기기에만) ---------- */
+  function cs87Seed() {
+    return [
+      { id: 'CS-261208-01', topic: '예약·일정', kind: 'inquiry', status: 'progress', role: '보호자', name: '김순자', phone: '010-2222-5678',
+        createdAt: cs87Iso(20 * 3600000), updatedAt: cs87Iso(3 * 3600000), readAt: cs87Iso(4 * 3600000), demo: true,
+        messages: [
+          { id: 'cs87m1', from: 'cust', text: '내일 방문 시간을 30분 늦출 수 있을까요?', at: '09:12', createdAt: cs87Iso(20 * 3600000), read: true },
+          { id: 'cs87m2', from: 'agent', text: '네, 선생님께 확인했어요. 내일 10:30 → 11:00으로 바꿔 두었습니다.', at: '09:40', createdAt: cs87Iso(19 * 3600000), read: true },
+          { id: 'cs87m3', from: 'cust', text: '감사합니다. 내일 뵙겠습니다.', at: '09:41', createdAt: cs87Iso(18.8 * 3600000), read: true }
+        ] },
+      { id: 'CS-261205-02', topic: '환불·취소', kind: 'refund', status: 'done', role: '보호자', name: '박정호', phone: '010-2222-1002',
+        createdAt: cs87Iso(72 * 3600000), updatedAt: cs87Iso(48 * 3600000), readAt: cs87Iso(48 * 3600000), resolvedAt: cs87Iso(48 * 3600000), demo: true,
+        messages: [
+          { id: 'cs87m4', from: 'cust', text: '12회권 중도 해지하면 환불이 얼마인가요?', at: '14:02', createdAt: cs87Iso(72 * 3600000), read: true },
+          { id: 'cs87m5', from: 'agent', text: '이용하신 3회를 정상가 90,000원으로 공제한 뒤 잔액을 환불해 드려요. 카드 환불은 영업일 3~5일 걸립니다.', at: '15:20', createdAt: cs87Iso(70 * 3600000), read: true },
+          { id: 'cs87m6', from: 'system', text: '상담이 완료됐어요. 같은 내용은 상담 내역에서 다시 볼 수 있어요.', at: '15:21', createdAt: cs87Iso(69 * 3600000) }
+        ] }
+    ];
+  }
+  function readCs87() {
+    var raw = null;
+    try { raw = SafeStorage.getItem(CS87_KEY); } catch (e) { raw = null; }
+    if (!raw) { var seed = cs87Seed(); writeCs87(seed); return seed; }
+    var list = null;
+    try { list = JSON.parse(raw); } catch (e) { list = null; }
+    if (!Array.isArray(list)) return [];
+    return list.map(function (t) {
+      var o = t && typeof t === 'object' ? t : {};
+      return {
+        id: String(o.id || o.no || ''), topic: String(o.topic || '기타'),
+        kind: ['inquiry', 'complaint', 'refund', 'suggestion'].indexOf(o.kind) === -1 ? 'inquiry' : o.kind,
+        status: ['open', 'progress', 'done'].indexOf(o.status) === -1 ? 'open' : o.status,
+        role: String(o.role || '보호자'), name: String(o.name || '보호자'), phone: String(o.phone || ''),
+        createdAt: o.createdAt || TtModel.nowIso(), updatedAt: o.updatedAt || o.createdAt || TtModel.nowIso(),
+        readAt: o.readAt || '', resolvedAt: o.resolvedAt || '', demo: !!o.demo,
+        messages: (Array.isArray(o.messages) ? o.messages : []).map(function (m, i) {
+          return {
+            id: String(m.id || ('cs87-' + i)),
+            from: ['cust', 'agent', 'system'].indexOf(m.from) === -1 ? 'cust' : m.from,
+            text: String(m.text || ''), at: String(m.at || ''),
+            createdAt: m.createdAt || TtModel.nowIso(), read: !!m.read,
+            ref: (m.ref && typeof m.ref === 'object') ? { type: String(m.ref.type || ''), label: String(m.ref.label || ''), no: String(m.ref.no || '') } : null
+          };
+        })
+      };
+    }).filter(function (t) { return !!t.id; });
+  }
+  function writeCs87(list) {
+    try { SafeStorage.setItem(CS87_KEY, JSON.stringify((list || []).slice(0, 40))); return true; } catch (e) { return false; }
+  }
+  function cs87Thread(id) {
+    var list = readCs87();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function cs87StatusLabel(s) { return { open: '접수', progress: '처리 중', done: '완료' }[s] || '접수'; }
+  function cs87KindLabel(k) { return { inquiry: '1:1 상담', complaint: '불만', refund: '환불', suggestion: '문의·건의' }[k] || '1:1 상담'; }
+  function cs87NewId(kind) {
+    var d = new Date();
+    var head = 'CS-' + String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-';
+    var list = readCs87();
+    var n = 1;
+    list.forEach(function (t) { if (String(t.id).indexOf(head) === 0) { var v = parseInt(String(t.id).slice(head.length), 10); if (!isNaN(v) && v >= n) n = v + 1; } });
+    return head + pad2(n);
+  }
+  function cs87Save(t) {
+    var list = readCs87();
+    var hit = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === t.id) hit = i;
+    if (hit === -1) list.unshift(t); else list[hit] = t;
+    writeCs87(list);
+    try { window.__ttokttokCS87count = list.length; } catch (e) {}
+    try { if (typeof renderAdminCs87 === 'function') renderAdminCs87(); } catch (e) {}
+    return t;
+  }
+  function cs87Push(t, from, text, ref) {
+    t.messages.push({ id: TtModel.newId('csMessage'), from: from, text: String(text || ''), at: nowHM(), createdAt: TtModel.nowIso(), read: from === 'cust' ? false : true, ref: ref || null });
+    t.updatedAt = TtModel.nowIso();
+    return t;
+  }
+
+  /* ---------- FAQ 자동 안내(2~3단계) ---------- */
+  var FAQ87 = [
+    { id: 'book', label: '예약·일정', q: '예약에서 어떤 점이 궁금하세요?', opts: [
+      { id: 'change', label: '예약을 바꾸거나 취소하고 싶어요',
+        a: '방문 24시간 전까지는 무료로 날짜·시간을 바꿀 수 있어요. 앱 [내 예약]에서 바꾸거나 취소할 수 있어요.',
+        subs: [
+          { label: '24시간이 안 남았어요', a: '24시간 이내에는 회차권 1회가 차감되고, 단건 결제는 50% 환불돼요. 선생님 사정이면 전액 환불 또는 다른 선생님으로 바꿔 드려요.' },
+          { label: '선생님 배정이 늦어요', a: '접수 뒤 보통 하루 안에 배정돼요. 하루가 지나도 배정이 없으면 상담으로 남겨 주세요. 순서를 확인해 바로 연락드려요.' }
+        ] },
+      { id: 'time', label: '방문 시간이 맞지 않아요',
+        a: '선생님이 등록한 가능 시간 안에서 고를 수 있어요. 원하는 시간이 없으면 상담에 남겨 주시면 선생님과 맞춰 볼게요.',
+        subs: [
+          { label: '오전만 가능해요', a: '오전 시간대(09:00~12:00)만 등록한 선생님도 있어요. 선생님 찾기에서 오전 가능 표시를 보고 고를 수 있어요.' },
+          { label: '주말도 되나요?', a: '선생님마다 달라요. 토요일 가능 표시가 있는 선생님을 고르거나 상담에 희망 시간을 남겨 주세요.' }
+        ] },
+      { id: 'ready', label: '첫 방문 준비물이 궁금해요',
+        a: '편한 복장과 운동할 공간(2m×2m 정도)만 있으면 돼요. 매트·밴드 같은 도구는 선생님이 가져와요.',
+        subs: [
+          { label: '보호자가 같이 있어야 하나요?', a: '꼭 그렇지는 않아요. 다만 어지럼증·낙상 위험이 있으면 보호자님이 함께 계셔 주세요.' }
+        ] }
+    ] },
+    { id: 'pay', label: '요금·결제', q: '요금에서 어떤 점이 궁금하세요?', opts: [
+      { id: 'include', label: '회당 90,000원에 뭐가 포함되나요?',
+        a: '방문 60분 지도·평가·일지 공유가 포함돼요. 이동비는 0원이고 관리비·재료비 같은 숨은 비용은 없어요.',
+        subs: [
+          { label: '평가는 따로 돈을 내나요?', a: '첫 방문 1:1 평가는 무료예요(1인 1회). 평가 뒤에 이어서 할지 정하시면 돼요.' },
+          { label: '회차권이 더 싼가요?', a: '회차권은 회당 단가가 조금 낮아져요. 결제 전에 화면에서 총액과 회당 금액을 함께 보여 드려요.' }
+        ] },
+      { id: 'method', label: '결제 수단·영수증',
+        a: '카드·카카오페이·네이버페이·계좌이체로 결제할 수 있어요. 영수증은 [내 정보 > 결제 수단·영수증]에서 볼 수 있어요.',
+        subs: [
+          { label: '현금영수증·세금계산서', a: '현금영수증과 세금계산서는 상담에 사업자번호와 함께 남겨 주세요. 영업일 기준 3일 안에 처리해 드려요.' }
+        ] }
+    ] },
+    { id: 'refund', label: '환불·취소', q: '환불·취소에서 어떤 점이 궁금하세요?', opts: [
+      { id: 'rule', label: '환불 규정을 알고 싶어요',
+        a: '방문 24시간 전: 전액 환불(회차권은 1회 복구) · 24시간 이내: 50% 환불(회차권은 1회 차감) · 방문 이후·노쇼: 환불이 어려워요.',
+        subs: [
+          { label: '카드 환불은 얼마나 걸리나요?', a: '카드사에 따라 영업일 3~5일 걸려요. 환불이 시작되면 앱 알림으로 알려드려요.' },
+          { label: '회차권 중도 해지', a: '이용하신 회차를 정상가(회당 90,000원)로 공제한 뒤 남은 금액을 환불해 드려요.' }
+        ] },
+      { id: 'bad', label: '방문이 불만족스러웠어요',
+        a: '불편을 드려 죄송해요. [불만·환불 접수]로 남겨 주시면 영업일 기준 3일 안에 확인해 연락드려요. 선생님 교체도 도와드려요.',
+        subs: [
+          { label: '환불까지 받고 싶어요', a: '접수 뒤 확인 과정에서 환불 규정에 따라 처리해 드려요. 카드 환불은 영업일 3~5일이 걸려요.' }
+        ] }
+    ] },
+    { id: 'teacher', label: '선생님·안전', q: '선생님·안전에서 어떤 점이 궁금하세요?', opts: [
+      { id: 'license', label: '선생님 자격을 확인하고 싶어요',
+        a: '물리·작업치료사 면허와 경력을 확인한 선생님만 활동해요. 선생님 카드에서 면허·경력·인증 배지를 볼 수 있어요.',
+        subs: [
+          { label: '익명으로 배정되나요?', a: '아니요. 실명·면허·경력을 공개한 선생님만 매칭해요.' }
+        ] },
+      { id: 'swap', label: '선생님을 바꾸고 싶어요',
+        a: '첫 방문 뒤 맞지 않으면 선생님 교체를 요청할 수 있어요. 상담에 남겨 주시면 다음 회차 전에 바꿔 드려요.',
+        subs: [
+          { label: '교체하면 추가 비용이 있나요?', a: '교체 자체에 비용은 없어요. 이미 결제한 회차는 그대로 이어서 써요.' }
+        ] },
+      { id: 'safety', label: '안전하게 진행되나요?',
+        a: '똑똑쌤은 진단·처방을 하지 않는 비의료 건강관리 운동 서비스예요. 낙상·응급 상황 기준을 정해 두고, 위험하면 운동을 멈추고 보호자님께 알려요.',
+        subs: [
+          { label: '보험은 들어 있나요?', a: '배상책임보험 가입을 준비하고 있어요. 가입이 끝나면 앱에 표시해 드려요.' }
+        ] }
+    ] },
+    { id: 'howto', label: '이용 방법', q: '앱 이용에서 어떤 점이 궁금하세요?', opts: [
+      { id: 'easy', label: '앱 사용이 어려워요',
+        a: '전화로 예약을 도와드려요. [내 정보 > 고객센터 > 전화 상담]에서 이름과 번호를 남기면 운영자가 전화드려요.',
+        subs: [
+          { label: '전화는 언제 받나요?', a: '평일 09:00~18:00에 전화 상담을 받아요. 그 밖의 시간에는 1:1 상담으로 남겨 주세요.' }
+        ] },
+      { id: 'journal', label: '일지·평가는 어디서 보나요?',
+        a: '방문이 끝나면 [일지] 탭에서 그날 운동·상태 변화·다음 계획을 볼 수 있어요. 평가 기록은 [내 정보 > 평가 기록]에 쌓여요.',
+        subs: [
+          { label: '가족에게 보여 주고 싶어요', a: '[일지]에서 [보호자에게 일지 공유]를 누르면 요약을 복사해 카카오톡으로 보낼 수 있어요.' }
+        ] }
+    ] }
+  ];
+  function faq87Topic(id) { for (var i = 0; i < FAQ87.length; i++) if (FAQ87[i].id === id) return FAQ87[i]; return null; }
+
+  /* ---------- 후기 저장·승인 ---------- */
+  function rv87Seed() {
+    return [
+      { id: 'rv87a', name: '김○자', teacher: '박서연', stars: 5, items: { timing: 5, kind: 5, explain: 5, change: 4 }, text: '시간 약속을 잘 지키시고, 무릎 운동을 하나씩 설명해 주셔서 좋았어요.', tags: ['시간 엄수', '친절한 설명'], at: cs87Iso(6 * 86400000), status: 'approved' },
+      { id: 'rv87b', name: '이○호', teacher: '박서연', stars: 5, items: { timing: 5, kind: 4, explain: 5, change: 5 }, text: '어머니가 어지러워하실 때 바로 쉬게 해 주시고 보호자에게 자세히 알려 주셨어요.', tags: ['보호자 소통', '체계적 평가'], at: cs87Iso(11 * 86400000), status: 'approved' },
+      { id: 'rv87c', name: '최○숙', teacher: '박서연', stars: 4, items: { timing: 4, kind: 5, explain: 4, change: 4 }, text: '집에서 할 수 있는 운동을 숙제로 주셔서 주중에도 조금씩 하고 있어요.', tags: ['통증 완화'], at: cs87Iso(15 * 86400000), status: 'approved' }
+    ];
+  }
+  function readRv87() {
+    var raw = null;
+    try { raw = SafeStorage.getItem(RV87_KEY); } catch (e) { raw = null; }
+    if (!raw) { var seed = rv87Seed(); writeRv87(seed); return seed; }
+    var list = null;
+    try { list = JSON.parse(raw); } catch (e) { list = null; }
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (r) { return r && r.id; });
+  }
+  function writeRv87(list) {
+    try { SafeStorage.setItem(RV87_KEY, JSON.stringify((list || []).slice(0, 60))); return true; } catch (e) { return false; }
+  }
+  function rv87Add(rec) {
+    var list = readRv87();
+    list.unshift(rec);
+    writeRv87(list);
+    try { renderAdminRev87(); } catch (e) {}
+    try { renderHomeReviews87(); } catch (e) {}
+    refreshReview87();
+    return rec;
+  }
+  function rv87Set(id, status) {
+    var list = readRv87();
+    list.forEach(function (r) { if (r.id === id) { r.status = status; r.checkedAt = TtModel.nowIso(); } });
+    writeRv87(list);
+    renderAdminRev87();
+    renderHomeReviews87();
+    refreshReview87();
+  }
+  function rv87ItemLabels(items) {
+    var map = { timing: '시간 엄수', kind: '친절', explain: '운동 설명', change: '상태 변화' };
+    var out = [];
+    Object.keys(map).forEach(function (k) { if (items && items[k]) out.push(map[k] + ' ' + items[k]); });
+    return out;
+  }
+
+  /* ---------- 후기 화면(홈 실제 후기) ---------- */
+  function renderHomeReviews87() {
+    var sec = $('#homeReviews87');
+    if (!sec) return;
+    var list = readRv87().filter(function (r) { return r.status === 'approved'; });
+    if (!list.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var sum = 0;
+    list.forEach(function (r) { sum += Number(r.stars) || 0; });
+    var avg = Math.round((sum / list.length) * 10) / 10;
+    var meta = $('#homeRev87Meta');
+    if (meta) meta.textContent = '평균 ' + avg.toFixed(1) + ' · ' + list.length + '개';
+    var box = $('#homeRev87List');
+    if (!box) return;
+    box.innerHTML = list.slice(0, 3).map(function (r) {
+      return '<article class="h87-rev-item">' +
+        '<div class="h87-rv-top"><b>' + esc(r.name || '보호자') + '</b>' + starsHtml(Number(r.stars) || 0) +
+        '<span class="when">' + esc(cs87DayTxt(r.at)) + '</span></div>' +
+        '<p class="h87-rv-body">' + esc(r.text || '') + '</p>' +
+        ((r.tags && r.tags.length) ? '<div class="h87-rv-tags">' + r.tags.slice(0, 3).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+        '</article>';
+    }).join('');
+  }
+  function refreshReview87() {
+    var mine = readRv87().filter(function (r) { return r.mine; });
+    var pending = mine.filter(function (r) { return r.status === 'pending'; });
+    var badge = $('#mpReviewBadge87');
+    if (badge) {
+      badge.hidden = !pending.length;
+      badge.textContent = '승인 대기 ' + pending.length;
+    }
+    var note = $('#journalRevNote87');
+    if (note) {
+      if (pending.length) {
+        note.hidden = false;
+        note.textContent = '남긴 후기 ' + pending.length + '건은 관리자 확인 중이에요. 확인이 끝나면 홈 "실제 후기"에 보여요.';
+      } else { note.hidden = true; note.textContent = ''; }
+    }
+  }
+
+  /* ---------- 예약·평가 카드 참조 ---------- */
+  function cs87Attachables() {
+    var out = [];
+    (account.bookings || []).slice(0, 4).forEach(function (b) {
+      out.push({ type: '예약', no: b.no || '', label: (b.date || '') + ' ' + (b.time || '') + ' · ' + (b.passName || b.item || '방문') + ' · ' + TtModel.reservationLabel(b.status) });
+    });
+    sessionsDone().slice(0, 2).forEach(function (s) {
+      out.push({ type: '평가', no: s.id || '', label: (s.date || '') + ' · ' + (s.round || '') + ' · ' + (s.pass || '') });
+    });
+    return out.slice(0, 5);
+  }
+  function cs87RefHtml(ref) {
+    if (!ref) return '';
+    return '<span class="cs87-ref"><b>' + esc(ref.type || '참조') + ' ' + esc(ref.no || '') + '</b>' + esc(ref.label || '') + '</span>';
+  }
+
+  /* ---------- 상담 시트 렌더 ---------- */
+  function cs87Open(opts) {
+    opts = opts || {};
+    CS87.as = opts.as === 'admin' ? 'admin' : 'customer';
+    CS87.view = opts.view || 'list';
+    CS87.id = opts.id || null;
+    CS87.kind = opts.kind || 'inquiry';
+    CS87.attach = null;
+    if (opts.topic) { CS87.faqTopic = String(opts.topic); CS87.view = 'faq'; CS87.faqStep = 0; CS87.faqOpt = null; CS87.faqSub = null; }
+    if (CS87.view === 'thread' && CS87.id) cs87MarkRead(CS87.id);
+    renderCs87();
+    openSheetEl('#csSheet');
+    cs87FocusInput();
+  }
+  function cs87Close() { closeSheetEl('#csSheet'); }
+  function cs87MarkRead(id) {
+    if (CS87.as !== 'admin') return;
+    var t = cs87Thread(id);
+    if (!t) return;
+    t.messages.forEach(function (m) { if (m.from === 'cust') m.read = true; });
+    t.readAt = TtModel.nowIso();
+    cs87Save(t);
+  }
+  function cs87FocusInput() {
+    if (CS87.view !== 'thread') return;
+    setTimeout(function () { var i = $('#csInput87'); if (i) { try { i.focus(); } catch (e) {} } }, 140);
+  }
+
+  function cs87HeaderHtml(title, sub) {
+    return '<div class="cs87-top">' +
+      '<span class="cs87-av" aria-hidden="true">똑</span>' +
+      '<div class="cs87-head-main"><p class="cs87-name" id="csSheetTitle">' + esc(title) + '</p><p class="cs87-sub">' + esc(sub) + '</p></div>' +
+      '</div>';
+  }
+
+  function cs87ListHtml() {
+    var list = readCs87().slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); });
+    var rows = list.map(function (t) {
+      var last = t.messages[t.messages.length - 1] || {};
+      var unread = t.messages.filter(function (m) { return m.from === 'agent' && !m.read; }).length;
+      return '<button class="cs87-thread" type="button" data-cs-thread="' + esc(t.id) + '">' +
+        '<span class="t-main"><b>' + esc(t.topic) + ' · ' + esc(cs87KindLabel(t.kind)) + '</b>' +
+        '<small>' + esc(last.text || '대화를 시작해 보세요.') + '</small></span>' +
+        '<span class="t-right"><span class="cs87-badge is-' + esc(t.status) + '">' + esc(cs87StatusLabel(t.status)) + '</span><br>' + esc(cs87DayTxt(t.updatedAt)) +
+        (unread ? ' · 새 답장 ' + unread : '') + '</span></button>';
+    }).join('');
+    return cs87HeaderHtml('고객센터 1:1 상담', KAKAO87.hours + ' · 앱에서 남기면 순서대로 답변해요') +
+      '<div class="cs87-box mt-12">' +
+        '<span class="b-main"><b>카카오톡 빠른 상담</b><p>' + esc(KAKAO87.hours) + ' 채널에서 바로 이야기할 수 있어요.</p></span>' +
+        '<a class="h87-kakao" href="' + KAKAO87.chat + '" target="_blank" rel="noopener noreferrer" data-kakao87="chat">' + icon('message') + '채널 열기</a>' +
+      '</div>' +
+      '<p class="cs87-hint">앱 상담은 접수까지만 저장되고 실제 문자·알림톡은 보내지 않아요. 답장은 앱 안에서 확인할 수 있어요. 운영시간 밖에 남기면 다음 운영일 순서로 답변드려요.</p>' +
+      '<div class="cs87-sec">' +
+        '<p class="cs87-sec-h">새 상담 <span class="n">FAQ로 먼저 해결하기</span></p>' +
+        '<div class="cs87-form">' +
+          '<button class="cs87-opt" type="button" data-cs-faq-topic="">' + icon('sparkle') + '자주 묻는 질문에서 답 찾기</button>' +
+          '<button class="cs87-opt" type="button" data-cs-form="suggestion">' + icon('bulb') + '문의·건의 남기기</button>' +
+          '<button class="cs87-opt" type="button" data-cs-form="complaint">' + icon('shield-check') + '불만·환불 접수</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cs87-sec">' +
+        '<p class="cs87-sec-h">상담 내역 <span class="n">' + list.length + '건</span></p>' +
+        (rows ? '<div class="cs87-list">' + rows + '</div>' : '<p class="cs87-hint">아직 상담 내역이 없어요. 궁금한 점을 남겨 주세요.</p>') +
+      '</div>';
+  }
+
+  function cs87FaqHtml() {
+    var topic = faq87Topic(CS87.faqTopic);
+    if (!topic) {
+      return cs87HeaderHtml('자주 묻는 질문', '주제를 고르면 2~3단계로 바로 안내해 드려요') +
+        '<p class="cs87-hint">원하는 답을 못 찾으면 맨 아래에서 상담원에게 이어서 남길 수 있어요. 실제 발송 없이 앱에만 접수돼요.</p>' +
+        '<div class="cs87-sec"><p class="cs87-sec-h">상담 주제</p><div class="cs87-form">' +
+        FAQ87.map(function (f) { return '<button class="cs87-opt" type="button" data-cs-faq-topic="' + esc(f.id) + '">' + icon('chev-r') + esc(f.label) + '</button>'; }).join('') +
+        '</div></div>' +
+        '<div class="cs87-sec"><button class="btn btn-navy" type="button" data-cs-agent="">상담원에게 바로 남기기</button></div>';
+    }
+    var body = '';
+    if (!CS87.faqOpt) {
+      body = '<p class="cs87-sec-h">' + esc(topic.q) + '</p><div class="cs87-form">' +
+        topic.opts.map(function (o) { return '<button class="cs87-opt" type="button" data-cs-faq-opt="' + esc(o.id) + '">' + icon('chev-r') + esc(o.label) + '</button>'; }).join('') +
+        '</div>';
+    } else {
+      var opt = null;
+      topic.opts.forEach(function (o) { if (o.id === CS87.faqOpt) opt = o; });
+      if (!opt) CS87.faqOpt = null;
+      if (opt && CS87.faqSub == null) {
+        body = '<div class="cs87-bot"><b>' + esc(opt.label) + '</b><br>' + esc(opt.a) + '</div>' +
+          ((opt.subs && opt.subs.length) ? '<p class="cs87-sec-h mt-14">이어서 확인해 보세요</p><div class="cs87-form">' +
+            opt.subs.map(function (s, i) { return '<button class="cs87-opt" type="button" data-cs-faq-sub="' + i + '">' + icon('chev-r') + esc(s.label) + '</button>'; }).join('') + '</div>' : '') +
+          '<div class="cs87-sec"><button class="btn btn-navy" type="button" data-cs-agent="1">이 답으로 해결되지 않았어요 · 상담원 연결</button>' +
+          '<button class="btn btn-ghost mt-8" type="button" data-cs-back="faq">다른 주제 보기</button></div>';
+      } else if (opt) {
+        var sub = opt.subs[CS87.faqSub];
+        body = '<div class="cs87-bot"><b>' + esc(sub ? sub.label : opt.label) + '</b><br>' + esc(sub ? sub.a : opt.a) + '</div>' +
+          '<div class="cs87-sec"><button class="btn btn-navy" type="button" data-cs-agent="1">상담원 연결</button>' +
+          '<button class="btn btn-ghost mt-8" type="button" data-cs-back="faq">다른 주제 보기</button></div>';
+      }
+    }
+    return cs87HeaderHtml('자주 묻는 질문 · ' + topic.label, '2~3단계 안내 · 답을 못 찾으면 상담원 연결') +
+      body +
+      '<p class="cs87-hint">안내는 앱에 준비된 답변이에요. 상담원 연결을 누르면 지금까지의 내용이 함께 접수돼요(실제 문자·알림톡 발송 없음).</p>';
+  }
+
+  function cs87FormHtml() {
+    var kind = CS87.formKind === 'complaint' ? 'complaint' : 'suggestion';
+    var isComplaint = kind === 'complaint';
+    return cs87HeaderHtml(isComplaint ? '불만·환불 접수' : '문의·건의', isComplaint ? '영업일 기준 3일 안에 확인해 연락드려요' : '불편한 점·바라는 점을 남겨 주세요') +
+      '<form class="cs87-form cs87-form-top" id="csForm87b" autocomplete="off">' +
+        (isComplaint
+          ? '<div class="field"><label for="csKind87">접수 유형</label><select class="input" id="csKind87"><option value="불만">방문·응대 불만</option><option value="환불">환불 요청</option><option value="선생님 교체">선생님 교체 요청</option></select></div>'
+          : '<div class="field"><label for="csKind87">분류</label><select class="input" id="csKind87"><option value="이용 문의">이용 문의</option><option value="개선 건의">개선 건의</option><option value="앱 오류">앱 오류</option></select></div>') +
+        '<div class="field"><label for="csBody87">내용 <span class="req-mark">*</span></label><textarea class="review-in" id="csBody87" rows="4" maxlength="300" placeholder="' + (isComplaint ? '언제, 어떤 일이 있었는지 적어 주세요.' : '불편했던 점이나 바라는 점을 적어 주세요.') + '" aria-label="내용"></textarea></div>' +
+        '<div class="field"><label for="csName87">이름</label><input class="input" id="csName87" type="text" maxlength="20" value="' + esc((account.profile && account.profile.name) || '현수') + '" autocomplete="name"></div>' +
+        '<div class="field"><label for="csPhone87">연락처</label><input class="input" id="csPhone87" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></div>' +
+        (isComplaint
+          ? '<p class="cs87-hint">환불 기준: 방문 24시간 전 전액 · 24시간 이내 50%(회차권 1회 차감) · 방문 이후·노쇼는 환불 불가 · 선생님·센터 사정은 전액 환불 또는 대체 배정. 카드 환불은 영업일 3~5일 걸려요. <button class="sec-link" type="button" data-open-rules>요금·이용 규칙 보기</button></p>'
+          : '<p class="cs87-hint">남겨 주신 내용은 이 기기에 접수돼요. 운영시간(' + KAKAO87.hours + ') 안에 순서대로 확인해요.</p>') +
+        '<p class="sheet-note" id="csFormNote87" role="status" aria-live="polite"></p>' +
+        '<div class="reject-foot"><button class="btn btn-ghost" type="button" data-cs-back="list">취소</button>' +
+        '<button class="btn btn-navy" type="submit"' + (isComplaint ? '>접수하기' : '>보내기') + '</button></div>' +
+      '</form>';
+  }
+
+  function cs87ThreadHtml(t) {
+    var admin = CS87.as === 'admin';
+    var mine = admin ? 'agent' : 'cust';
+    var lastCust = null;
+    t.messages.forEach(function (m) { if (m.from === 'cust') lastCust = m; });
+    var log = t.messages.map(function (m) {
+      if (m.from === 'system') return '<div class="cs87-sys">' + esc(m.text) + '</div>';
+      var isMine = m.from === mine;
+      return '<div class="bubble ' + (isMine ? 'me' : 'you') + '">' + esc(m.text) + cs87RefHtml(m.ref) +
+        '<span class="b-when">' + esc(m.at || '') + '</span></div>';
+    }).join('');
+    var readLine = (!admin && lastCust && lastCust.read && t.readAt) ? '<div class="cs87-read">읽음</div>' : '';
+    var attach = admin ? '' :
+      '<div class="cs87-attach" id="csAttach87">' +
+        '<button type="button" data-cs-attach-toggle="1">' + icon('clipboard') + '예약·평가 첨부</button>' +
+        (CS87.attach ? '<button type="button" class="is-on" data-cs-attach-clear="1">' + esc(CS87.attach.type + ' ' + (CS87.attach.no || '')) + ' ×</button>' : '') +
+      '</div>' +
+      (CS87.attachPick ? '<div class="cs87-form mb-8" id="csAttachList87">' +
+        cs87Attachables().map(function (a, i) { return '<button type="button" class="cs87-opt" data-cs-attach-pick="' + i + '">' + esc(a.type + ' ' + a.no) + ' · ' + esc(a.label) + '</button>'; }).join('') + '</div>' : '');
+    var composer = '<form class="chat-form" id="csForm87" autocomplete="off">' +
+      '<input class="input" id="csInput87" type="text" maxlength="300" placeholder="' + (admin ? '답장을 남겨 주세요(앱에만 저장)' : '메시지 입력') + '" aria-label="메시지 입력" enterkeyhint="send" autocomplete="off">' +
+      '<button class="chat-send" type="submit" aria-label="보내기">' + icon('arrow-r') + '</button></form>';
+    var adminBar = admin
+      ? '<div class="cs87-attach mt-8">' +
+        ['open', 'progress', 'done'].map(function (s) { return '<button type="button" data-cs-status="' + s + '"' + (t.status === s ? ' class="is-on"' : '') + '>' + cs87StatusLabel(s) + '</button>'; }).join('') +
+        '</div><p class="sheet-note">답장·상태 변경은 이 기기에만 저장돼요. 실제 문자·알림톡은 발송하지 않아요.</p>'
+      : '<p class="sheet-note">접수된 상담이에요. 답장이 오면 이 화면에서 확인할 수 있어요. 실제 문자·알림톡은 보내지 않아요.</p>';
+    return cs87HeaderHtml(t.topic + ' · ' + cs87KindLabel(t.kind), cs87StatusLabel(t.status) + ' · ' + cs87Stamp(t.createdAt) + ' 접수' + (admin ? ' · ' + t.name : '')) +
+      '<div class="cs87-log" id="csLog87">' + log + readLine + '</div>' +
+      (admin ? adminBar + composer : attach + composer + adminBar);
+  }
+
+  function renderCs87() {
+    var body = $('#csSheetBody');
+    if (!body) return;
+    var html = '';
+    if (CS87.view === 'thread' && CS87.id) {
+      var t = cs87Thread(CS87.id);
+      html = t ? cs87ThreadHtml(t) : cs87ListHtml();
+    } else if (CS87.view === 'faq') html = cs87FaqHtml();
+    else if (CS87.view === 'form') html = cs87FormHtml();
+    else html = cs87ListHtml();
+    body.innerHTML = html;
+    try { toucApplyAll(body); } catch (e) {}
+    try { glueTitleDots(body); glueMetaDots(body); } catch (e) {}
+    var log = $('#csLog87');
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- 상담 동작 ---------- */
+  function cs87Create(opts) {
+    opts = opts || {};
+    var kind = ['inquiry', 'complaint', 'refund', 'suggestion'].indexOf(opts.kind) === -1 ? 'inquiry' : opts.kind;
+    var t = {
+      id: cs87NewId(), topic: opts.topic || cs87KindLabel(kind), kind: kind, status: 'open',
+      role: role === 'therapist' ? '선생님' : (role === 'admin' ? '관리자' : '보호자'),
+      name: opts.name || (account.profile && account.profile.name) || '현수', phone: opts.phone || '',
+      createdAt: TtModel.nowIso(), updatedAt: TtModel.nowIso(), messages: [], demo: false
+    };
+    if (opts.transcript && opts.transcript.length) {
+      opts.transcript.forEach(function (m) { cs87Push(t, m.from || 'agent', m.text, m.ref); });
+    }
+    if (opts.text) cs87Push(t, 'cust', opts.text, opts.ref || null);
+    /* 접수 안내 — 불만·환불은 영업일 기준 처리 기한을 함께 남긴다(실제 발송 없음). */
+    cs87Push(t, 'system', '접수됐어요. ' + (kind === 'complaint' ? '영업일 기준 3일 안에 확인해 연락드려요.' : '운영시간(' + KAKAO87.hours + ') 안에 순서대로 확인해 답변드려요.') + ' 실제 문자·알림톡은 보내지 않고 이 앱에서만 알려드려요.');
+    cs87Save(t);
+    return t;
+  }
+  function cs87Send(rawText) {
+    var t = cs87Thread(CS87.id);
+    if (!t) return { ok: false, code: 'no_thread' };
+    var input = $('#csInput87');
+    var text = String(rawText != null ? rawText : (input ? input.value : '')).trim();
+    if (!text && !CS87.attach) { if (input) input.focus(); return { ok: false, code: 'empty' }; }
+    var from = CS87.as === 'admin' ? 'agent' : 'cust';
+    cs87Push(t, from, text || (CS87.attach ? '이 건으로 문의드려요.' : ''), CS87.attach);
+    if (from === 'agent' && t.status === 'open') t.status = 'progress';
+    CS87.attach = null;
+    cs87Save(t);
+    if (input) input.value = '';
+    renderCs87();
+    cs87FocusInput();
+    toast(from === 'agent' ? '답장을 남겼어요. 이 기기에만 저장돼요.' : '메시지를 남겼어요. 운영시간 안에 확인해요.', { ok: true });
+    return { ok: true, code: 'ok', id: t.id };
+  }
+  function cs87AgentConnect() {
+    var topic = faq87Topic(CS87.faqTopic);
+    var transcript = [];
+    var label = topic ? topic.label : '1:1 상담';
+    if (topic) {
+      transcript.push({ from: 'agent', text: '자주 묻는 질문 · ' + topic.label });
+      if (CS87.faqOpt) {
+        var opt = null;
+        topic.opts.forEach(function (o) { if (o.id === CS87.faqOpt) opt = o; });
+        if (opt) {
+          transcript.push({ from: 'agent', text: 'Q. ' + opt.label + '\nA. ' + opt.a });
+          if (CS87.faqSub != null && opt.subs && opt.subs[CS87.faqSub]) {
+            transcript.push({ from: 'agent', text: 'Q. ' + opt.subs[CS87.faqSub].label + '\nA. ' + opt.subs[CS87.faqSub].a });
+          }
+        }
+      }
+    }
+    var t = cs87Create({ topic: label === '1:1 상담' ? '문의' : label, kind: 'inquiry', transcript: transcript });
+    CS87.view = 'thread'; CS87.id = t.id; CS87.as = 'customer';
+    renderCs87();
+    cs87FocusInput();
+    toast('상담으로 접수했어요. 운영시간 안에 답변드려요.', { ok: true });
+    return { ok: true, id: t.id };
+  }
+  function cs87SubmitForm() {
+    var kind = CS87.formKind === 'complaint' ? 'complaint' : 'suggestion';
+    var body = $('#csBody87');
+    var text = body ? String(body.value || '').trim() : '';
+    var note = $('#csFormNote87');
+    if (!text) {
+      if (note) note.textContent = '내용을 5자 이상 적어 주세요.';
+      if (body) { try { body.focus(); } catch (e) {} }
+      return { ok: false, code: 'empty' };
+    }
+    var select = $('#csKind87');
+    var cat = select ? select.value : '';
+    var nameEl = $('#csName87');
+    var phoneEl = $('#csPhone87');
+    var head = kind === 'complaint' ? '[불만·환불 접수] ' : '[문의·건의] ';
+    var t = cs87Create({
+      topic: kind === 'complaint' ? '불만·환불' : '문의·건의', kind: kind,
+      name: nameEl ? nameEl.value : '', phone: phoneEl ? phoneEl.value : '',
+      text: head + (cat ? cat + ' · ' : '') + text
+    });
+    CS87.view = 'thread'; CS87.id = t.id; CS87.as = 'customer';
+    renderCs87();
+    toast(kind === 'complaint' ? '불만·환불 접수를 받았어요. 영업일 기준 3일 안에 연락드려요.' : '문의·건의를 받았어요. 순서대로 확인할게요.', { ok: true });
+    return { ok: true, id: t.id };
+  }
+
+  /* ---------- 관리자: 상담·후기·알림톡 ---------- */
+  function renderAdminCs87() {
+    var list = readCs87();
+    var box = $('#adminCsList87');
+    var stat = $('#adminCsStat87');
+    if (!box) return;
+    var counts = { all: list.length, open: 0, progress: 0, done: 0 };
+    list.forEach(function (t) { counts[t.status] = (counts[t.status] || 0) + 1; });
+    if (stat) stat.innerHTML = '<span>전체 <b>' + counts.all + '</b></span><span>접수 <b>' + counts.open + '</b></span><span>처리 중 <b>' + counts.progress + '</b></span><span>완료 <b>' + counts.done + '</b></span>';
+    var rows = list.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); })
+      .filter(function (t) { return CS87.filter === 'all' || t.status === CS87.filter; });
+    box.innerHTML = rows.length ? rows.map(function (t) {
+      var last = t.messages[t.messages.length - 1] || {};
+      var unread = t.messages.filter(function (m) { return m.from === 'cust' && !m.read; }).length;
+      return '<div class="cs87-admin-row">' +
+        '<div class="r-top"><b>' + esc(t.topic) + '</b><span class="cs87-badge is-' + t.status + '">' + cs87StatusLabel(t.status) + '</span>' +
+        '<span class="cs87-badge">' + esc(cs87KindLabel(t.kind)) + '</span>' +
+        (unread ? '<span class="cs87-badge is-open">새 문의 ' + unread + '</span>' : '') +
+        (t.demo ? '<span class="cs87-badge">예시</span>' : '') +
+        '<span class="cs87-id">' + esc(t.id) + '</span></div>' +
+        '<p>' + esc(t.role) + ' ' + esc(t.name) + ' · ' + esc(cs87Stamp(t.createdAt)) + ' 접수 · ' + esc(cs87StatusLabel(t.status)) + '</p>' +
+        '<p>' + esc(String(last.text || '').slice(0, 90)) + '</p>' +
+        '<div class="r-act"><button class="btn btn-outline btn-sm" type="button" data-cs-admin-open="' + esc(t.id) + '">열어서 답장</button>' +
+        ['open', 'progress', 'done'].map(function (s) { return '<button class="btn btn-ghost btn-sm" type="button" data-cs-status="' + s + '" data-cs-id="' + esc(t.id) + '"' + (t.status === s ? ' disabled aria-disabled="true"' : '') + '>' + cs87StatusLabel(s) + '</button>'; }).join('') +
+        '</div></div>';
+    }).join('') : '<p class="fine mt-8">접수된 상담이 없어요.</p>';
+    var kakao = $('#adminKakao87');
+    if (kakao) kakao.innerHTML =
+      '<div class="set-list cs87-plain">' +
+      '<div class="set-row"><span>채널 주소</span><b><a class="cs87-tap" href="' + KAKAO87.channel + '" target="_blank" rel="noopener noreferrer">pf.kakao.com/_RiTxmX</a></b></div>' +
+      '<div class="set-row"><span>1:1 채팅</span><b><a class="cs87-tap" href="' + KAKAO87.chat + '" target="_blank" rel="noopener noreferrer">채팅 열기</a></b></div>' +
+      '<div class="set-row"><span>문의 가능 시간</span><b>' + KAKAO87.hours + '</b></div>' +
+      '<div class="set-row"><span>앱 문의 시간</span><b>' + KAKAO87.hours + ' (같음)</b></div>' +
+      '</div>' +
+      '<p class="fine mt-8">알림톡 발신프로필은 채널(솔라피 연동) 개설 뒤에 등록해요. 지금은 링크와 문안만 준비되어 있어요.</p>';
+  }
+  function renderAdminRev87() {
+    var box = $('#adminRevList87');
+    if (!box) return;
+    var list = readRv87();
+    var counts = { all: list.length, pending: 0, approved: 0, held: 0 };
+    list.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    var stat = $('#adminRevStat87');
+    if (stat) stat.innerHTML = '<span>전체 <b>' + counts.all + '</b></span><span>승인 대기 <b>' + (counts.pending || 0) + '</b></span><span>승인 <b>' + counts.approved + '</b></span><span>보류 <b>' + (counts.held || 0) + '</b></span>';
+    var rows = list.filter(function (r) { return CS87.rvFilter === 'all' || r.status === CS87.rvFilter; });
+    box.innerHTML = rows.length ? rows.map(function (r) {
+      var items = rv87ItemLabels(r.items);
+      return '<div class="cs87-admin-row">' +
+        '<div class="r-top"><b>' + esc(r.name || '보호자') + '</b>' + starsHtml(Number(r.stars) || 0) +
+        '<span class="cs87-badge ' + (r.status === 'approved' ? 'is-open' : (r.status === 'pending' ? 'is-progress' : '')) + '">' + ({ pending: '승인 대기', approved: '승인', held: '보류' }[r.status] || '승인 대기') + '</span>' +
+        '<span class="cs87-id">' + esc(cs87DayTxt(r.at)) + ' · ' + esc(r.teacher || '') + ' 선생님</span></div>' +
+        '<p>' + esc(r.text || '') + '</p>' +
+        (items.length ? '<p>항목 평가 · ' + esc(items.join(' · ')) + '</p>' : '') +
+        '<div class="r-act"><button class="btn btn-outline btn-sm" type="button" data-rv-act="approved" data-rv-id="' + esc(r.id) + '"' + (r.status === 'approved' ? ' disabled aria-disabled="true"' : '') + '>홈에 노출(승인)</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-rv-act="held" data-rv-id="' + esc(r.id) + '"' + (r.status === 'held' ? ' disabled aria-disabled="true"' : '') + '>보류</button></div>' +
+        '</div>';
+    }).join('') : '<p class="fine mt-8">조건에 맞는 후기가 없어요.</p>';
+  }
+  var TALK87 = [
+    { id: 'confirm', title: '예약 확정', when: '예약이 확정될 때', vars: ['보호자명', '방문일', '방문시간', '선생님명', '금액'],
+      body: '안녕하세요, #{보호자명}님. 똑똑쌤 방문 예약이 확정됐어요.\n\n· 방문일: #{방문일}\n· 시간: #{방문시간}\n· 선생님: #{선생님명}\n· 금액: #{금액} (회당 90,000원)\n\n방문 전에 선생님이 연락드려요. 문의: 카카오톡 채널 똑똑쌤' },
+    { id: 'before', title: '방문 전 안내', when: '방문 1시간 전', vars: ['보호자명', '방문시간', '선생님명', '도착예정시각'],
+      body: '안녕하세요, #{보호자명}님. 오늘 #{방문시간}에 #{선생님명} 선생님이 방문해요.\n· 도착 예정: #{도착예정시각}\n· 준비사항: 편한 복장, 운동할 공간(2m×2m), 복용 중인 약이 있으면 미리 알려 주세요.\n\n문의: 카카오톡 채널 똑똑쌤' },
+    { id: 'settle', title: '결제·정산 안내', when: '결제 완료·정산 확정 시', vars: ['보호자명', '금액', '결제수단'],
+      body: '#{보호자명}님, 결제가 확인됐어요.\n· 결제 금액: #{금액}\n· 결제 수단: #{결제수단}\n· 영수증: 앱 > 내 정보 > 결제 수단·영수증\n\n선생님 정산은 방문 완료 후 D+3, 매월 15일·말일에 지급돼요.\n문의: 카카오톡 채널 똑똑쌤' }
+  ];
+  function renderAdminTalk87() {
+    var box = $('#adminTalk87');
+    if (!box) return;
+    box.innerHTML = TALK87.map(function (t) {
+      return '<article class="talk87-card">' +
+        '<div class="k-top"><b>' + esc(t.title) + '</b><span class="cs87-badge">' + esc(t.when) + '</span><span class="cs87-badge is-progress">검수 전</span></div>' +
+        '<pre id="talk87body-' + esc(t.id) + '">' + esc(t.body) + '</pre>' +
+        '<p class="k-vars">치환변수 ' + t.vars.map(function (v) { return '<code>#{' + esc(v) + '}</code>'; }).join(' ') + '</p>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-talk-copy="' + esc(t.id) + '">' + icon('doc') + '문안 복사</button>' +
+        '</article>';
+    }).join('');
+  }
+  function talk87Copy(id) {
+    var t = null;
+    TALK87.forEach(function (x) { if (x.id === id) t = x; });
+    if (!t) return { ok: false };
+    var text = t.body;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        toast('알림톡 문안을 복사했어요. 검수 요청에 붙여 넣으세요.', { ok: true });
+        return { ok: true, how: 'clipboard' };
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('알림톡 문안을 복사했어요.', { ok: true });
+      return { ok: true, how: 'exec' };
+    } catch (e) { toast('복사가 막혔어요. 문안을 길게 눌러 복사해 주세요.'); return { ok: false };
+    }
+  }
+
+  /* ---------- 후기 항목별 평가 ---------- */
+  function paintRate87() {
+    $$('#reviewItems87 [data-irate]').forEach(function (b) {
+      var key = b.getAttribute('data-irate');
+      var val = parseInt(b.getAttribute('data-val'), 10);
+      var on = val <= (RV87.items[key] || 0);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', val === (RV87.items[key] || 0) ? 'true' : 'false');
+    });
+  }
+  function resetRate87() { RV87.items = {}; paintRate87(); }
+
+  /* ---------- 관리자 고객센터 구역 탭 ---------- */
+  function cs87Seg(name) {
+    var host = $('#adminCs87');
+    if (!host) return false;
+    var n = name || 'cs';
+    $$('#adminCsSeg87 [data-cseg87]').forEach(function (b) {
+      var on = b.getAttribute('data-cseg87') === n;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('#adminCs87 .cs87-pane').forEach(function (p) {
+      p.classList.toggle('is-on', p.getAttribute('data-cp') === n);
+    });
+    host.setAttribute('data-cseg87', n);
+    if (n === 'cs') renderAdminCs87();
+    if (n === 'review') renderAdminRev87();
+    if (n === 'talk') renderAdminTalk87();
+    return true;
+  }
+  try { window.__ttSeg87 = { show: cs87Seg }; } catch (e) {}
+
+  /* ---------- v87 클릭·제출 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var csSegBtn = t.closest('[data-cseg87]');
+    if (csSegBtn) { e.preventDefault(); cs87Seg(csSegBtn.getAttribute('data-cseg87')); return; }
+    var openBtn = t.closest('[data-cs-open]');
+    if (openBtn) {
+      e.preventDefault();
+      var view = openBtn.getAttribute('data-cs-open') || 'list';
+      var topic = openBtn.getAttribute('data-cs-topic') || '';
+      if (view === 'thread' && topic) cs87Open({ view: 'faq', topic: topic });
+      else cs87Open({ view: view });
+      return;
+    }
+    var formBtn = t.closest('[data-cs-form]');
+    if (formBtn) {
+      e.preventDefault();
+      CS87.formKind = formBtn.getAttribute('data-cs-form') === 'complaint' ? 'complaint' : 'suggestion';
+      CS87.view = 'form'; CS87.as = 'customer';
+      renderCs87(); openSheetEl('#csSheet');
+      return;
+    }
+    if (t.closest('[data-cs-close]') || t.id === 'csSheet') { cs87Close(); return; }
+    var back = t.closest('[data-cs-back]');
+    if (back) {
+      var to = back.getAttribute('data-cs-back');
+      if (to === 'faq') { CS87.view = 'faq'; CS87.faqOpt = null; CS87.faqSub = null; }
+      else { CS87.view = 'list'; CS87.id = null; }
+      renderCs87(); return;
+    }
+    var faqTopicBtn = t.closest('[data-cs-faq-topic]');
+    if (faqTopicBtn) {
+      CS87.view = 'faq'; CS87.faqTopic = faqTopicBtn.getAttribute('data-cs-faq-topic') || '';
+      CS87.faqOpt = null; CS87.faqSub = null; renderCs87(); return;
+    }
+    var faqOptBtn = t.closest('[data-cs-faq-opt]');
+    if (faqOptBtn) { CS87.faqOpt = faqOptBtn.getAttribute('data-cs-faq-opt'); CS87.faqSub = null; renderCs87(); return; }
+    var faqSubBtn = t.closest('[data-cs-faq-sub]');
+    if (faqSubBtn) { CS87.faqSub = parseInt(faqSubBtn.getAttribute('data-cs-faq-sub'), 10) || 0; renderCs87(); return; }
+    if (t.closest('[data-cs-agent]')) { cs87AgentConnect(); return; }
+    var threadBtn = t.closest('[data-cs-thread]');
+    if (threadBtn) { CS87.id = threadBtn.getAttribute('data-cs-thread'); CS87.view = 'thread'; CS87.as = 'customer'; CS87.attach = null; CS87.attachPick = false; cs87MarkRead(CS87.id); renderCs87(); cs87FocusInput(); return; }
+    var adminOpen = t.closest('[data-cs-admin-open]');
+    if (adminOpen) { cs87Open({ view: 'thread', id: adminOpen.getAttribute('data-cs-admin-open'), as: 'admin' }); return; }
+    if (t.closest('[data-cs-attach-toggle]')) { CS87.attachPick = !CS87.attachPick; renderCs87(); return; }
+    var pick = t.closest('[data-cs-attach-pick]');
+    if (pick) {
+      var all = cs87Attachables();
+      var idx = parseInt(pick.getAttribute('data-cs-attach-pick'), 10) || 0;
+      CS87.attach = all[idx] || null; CS87.attachPick = false; renderCs87(); cs87FocusInput(); return;
+    }
+    if (t.closest('[data-cs-attach-clear]')) { CS87.attach = null; renderCs87(); return; }
+    var irate = t.closest('[data-irate]');
+    if (irate) {
+      RV87.items[irate.getAttribute('data-irate')] = parseInt(irate.getAttribute('data-val'), 10) || 0;
+      paintRate87(); return;
+    }
+    var csFilter = t.closest('[data-cs-filter]');
+    if (csFilter) { CS87.filter = csFilter.getAttribute('data-cs-filter') || 'all'; renderAdminCs87(); return; }
+    var rvFilter = t.closest('[data-rv-filter]');
+    if (rvFilter) { CS87.rvFilter = rvFilter.getAttribute('data-rv-filter') || 'all'; renderAdminRev87(); return; }
+    var statusBtn = t.closest('[data-cs-status]');
+    if (statusBtn) {
+      var sid = statusBtn.getAttribute('data-cs-id') || CS87.id;
+      var st = statusBtn.getAttribute('data-cs-status');
+      var th = cs87Thread(sid);
+      if (th) {
+        th.status = st;
+        th.updatedAt = TtModel.nowIso();
+        if (st === 'done') { th.resolvedAt = TtModel.nowIso(); cs87Push(th, 'system', '상담이 완료됐어요. 같은 내용은 상담 내역에서 다시 볼 수 있어요.'); }
+        cs87Save(th);
+        renderAdminCs87();
+        if (CS87.view === 'thread' && CS87.id === sid) renderCs87();
+        toast('상담 상태를 "' + cs87StatusLabel(st) + '"로 바꿨어요.', { ok: true });
+      }
+      return;
+    }
+    var rvAct = t.closest('[data-rv-act]');
+    if (rvAct) {
+      var rid = rvAct.getAttribute('data-rv-id');
+      var st2 = rvAct.getAttribute('data-rv-act');
+      rv87Set(rid, st2);
+      toast(st2 === 'approved' ? '후기를 승인했어요. 홈 "실제 후기"에 보여요.' : '후기를 보류했어요. 홈에는 보이지 않아요.', { ok: true });
+      return;
+    }
+    var copyBtn = t.closest('[data-talk-copy]');
+    if (copyBtn) { talk87Copy(copyBtn.getAttribute('data-talk-copy')); return; }
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    if (!e.target || !e.target.id) return;
+    if (e.target.id === 'csForm87') { e.preventDefault(); cs87Send(); return; }
+    if (e.target.id === 'csForm87b') { e.preventDefault(); cs87SubmitForm(); return; }
+  });
+
+  /* ---------- 초기화 ---------- */
+  function initV87() {
+    try { renderHomeReviews87(); } catch (e) {}
+    try { refreshReview87(); } catch (e) {}
+    try { renderAdminCs87(); } catch (e) {}
+    try { renderAdminRev87(); } catch (e) {}
+    try { renderAdminTalk87(); } catch (e) {}
+    try { paintRate87(); } catch (e) {}
+  }
+  try {
+    window.__ttokttokCS87 = { version: 'v87', threads: function () { return readCs87(); }, create: cs87Create, send: cs87Send, open: cs87Open, status: function (id, s) { var t = cs87Thread(id); if (!t) return null; t.status = s; cs87Save(t); return t.status; }, faq: FAQ87.map(function (f) { return { id: f.id, label: f.label, opts: f.opts.length }; }), kakao: KAKAO87, attachables: cs87Attachables };
+  } catch (e) {}
+  try {
+    window.__ttokttokReview87 = {
+      version: 'v87',
+      items: function () { return RV87.items; },
+      saved: function (info) {
+        var rec = {
+          id: 'rv87-' + (info.reviewId || TtModel.newId('review')),
+          name: (account.profile && account.profile.name ? String(account.profile.name).slice(0, 1) + '○' + String(account.profile.name).slice(-1) : '나'),
+          teacher: (teacherById(info.teacherId) || {}).name || '',
+          stars: Number(info.stars) || 0, items: JSON.parse(JSON.stringify(RV87.items || {})),
+          text: String(info.text || ''), tags: (info.tags || []).slice(),
+          at: TtModel.nowIso(), status: 'pending', mine: true, bookingNo: info.bookingNo || ''
+        };
+        rv87Add(rec);
+        resetRate87();
+        return rec;
+      },
+      list: readRv87,
+      approve: function (id) { rv87Set(id, 'approved'); },
+      hold: function (id) { rv87Set(id, 'held'); },
+      resetItems: resetRate87
+    };
+  } catch (e) {}
+  try { window.__ttokttokInit87 = initV87; } catch (e) {}
+
 
   }
 
@@ -35121,6 +36207,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try {
       TTMain();        /* 성공 — 바인딩·첫 화면 렌더 완료, 나머지는 유휴 렌더로 예약됨 */
       try { if (window.__ttokttokInit86) window.__ttokttokInit86(); } catch (e86) { reportError(e86); }
+      try { if (window.__ttokttokInit87) window.__ttokttokInit87(); } catch (e87) { reportError(e87); }
       try { applyBizInfo(); } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
       try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */
