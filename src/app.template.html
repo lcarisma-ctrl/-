@@ -36060,7 +36060,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var csSegBtn = t.closest('[data-cseg87]');
+    /* v87 · 구역 호스트(#adminCs87)에도 data-cseg87 상태가 붙는다 — 버튼만 잡아야 안쪽 클릭이 삼켜지지 않는다. */
+    var csSegBtn = t.closest('#adminCsSeg87 [data-cseg87]');
     if (csSegBtn) { e.preventDefault(); cs87Seg(csSegBtn.getAttribute('data-cseg87')); return; }
     var openBtn = t.closest('[data-cs-open]');
     if (openBtn) {

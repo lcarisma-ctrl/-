@@ -2072,13 +2072,14 @@ def run_v25_flow(p, storage_blocked=False):
         page.wait_for_timeout(150)
     page.eval_on_selector('[data-login="customer"]', "el => el.click()")
     page.wait_for_timeout(320)
-    if page.query_selector("#h81More") and page.is_visible("#h81More"):
-        page.eval_on_selector("#h81More", "el => el.click()")
-        page.wait_for_timeout(320)
     # v81 · 홈은 첫 화면 다이어트 — 요약 카드는 '자세히 보기'를 펼친 뒤에 있다.
+    # '자세히 보기'는 토글이라 두 번 누르면 다시 접힌다 — 접혀 있을 때만 한 번 더 누른다.
     if page.query_selector("#h81More") and page.is_visible("#h81More"):
         page.eval_on_selector("#h81More", "el => el.click()")
         page.wait_for_timeout(360)
+    if not page.evaluate("() => { const b = document.getElementById('homeBody81'); return !!b && b.classList.contains('h81-open'); }"):
+        page.eval_on_selector("#h81More", "el => el.click()")
+        page.wait_for_timeout(320)
 
     def overflow(state):
         m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})""")
@@ -8133,6 +8134,8 @@ window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined
         mob = w <= 500
         ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=2,
                                   is_mobile=mob, has_touch=mob, locale="ko-KR")
+        # v59 · 이 흐름은 '동의 → 결제 완료'까지 본다 — 토스 실결제창으로 넘어가지 않게 모듈만 빈 스크립트로 응답.
+        ctx.route("**/*tosspayments.com/**", lambda r: r.fulfill(status=200, body="", content_type="application/javascript"))
         if storage_blocked:
             ctx.add_init_script("""Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('SecurityError','SecurityError');}});""")
         else:
@@ -10924,9 +10927,13 @@ def run_v87_flow(p, storage_blocked=False):
         ok(tag + "일지에 승인 대기 안내", page.evaluate("() => { const n = document.getElementById('journalRevNote87'); return n && !n.hidden && /관리자 확인/.test(n.textContent); }"))
         ok(tag + "홈에는 아직 노출 안 됨", page.evaluate("() => window.__ttokttokReview87.list().filter(r => r.status === 'approved').every(r => !r.mine)"))
 
-    # 관리자 — 상담·후기·알림톡 탭
-    page.evaluate("() => { const b = document.querySelector('[data-admin-open]') || document.querySelector('.tabbar[data-mode=\"customer\"] [data-tab=\"admin\"]') || document.querySelector('[data-role-switch=\"admin\"]'); if (b) b.click(); }")
-    page.wait_for_timeout(600)
+    # 관리자 — 상담·후기·알림톡 탭 (v58부터 관리자 진입은 역할 시트 경유)
+    page.evaluate("() => { const p = document.querySelector('#rolePill'); if (p) p.click(); }")
+    page.wait_for_timeout(260)
+    page.evaluate("() => { const b = document.querySelector('#roleSheet [data-role-switch=\"admin\"]'); if (b) b.click(); }")
+    page.wait_for_timeout(700)
+    ok(tag + "관리자 콘솔 열림", page.evaluate("() => (document.querySelector('.screen.is-active') || {}).id === 'screen-admin'"))
+    ok(tag + "관리자 고객센터가 화면에 보임", page.evaluate("() => { const e = document.getElementById('adminCs87'); return !!e && e.offsetParent !== null; }"))
     ok(tag + "관리자 고객센터 구역(상담·후기·알림톡)", page.evaluate("() => !!document.getElementById('adminCs87') && document.querySelectorAll('#adminCsSeg87 [data-cseg87]').length === 3"))
     page.evaluate("() => window.__ttSeg87 && window.__ttSeg87.show('cs')")
     page.wait_for_timeout(240)

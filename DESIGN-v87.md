@@ -43,9 +43,11 @@
 - 오른쪽 열 높이는 1,041 → **966px**로 줄었다(xl 글자 크기).
 
 ## 6) 검증
-- jsdom: `app.test.js` 1~4 **1,183** + v32~v87 46스위트 전부 0 failed, 신규 `app.v87.test.js` **99**.
+- jsdom: `app.test.js` 1~4 **1,183** + v32~v87 52스위트 전부 0 failed, 신규 `app.v87.test.js` **99** — `qa_gate.py`의 `JSDOM_SUITES`에 **v87을 등록**해 CI에서도 돈다(그 전까지는 파일만 있고 게이트에 없었다).
 - 전수 QA `qa_v24` 8파트 **1,014** → 0 failed. 대비 WCAG AA 8조합(라이트·다크 × 375·768·1024·1280) 0. 표기 스캔 38화면 4,689노드 0.
-- Chromium E2E: 신규 `v87` 흐름 **142** (390/320/1280, 저장소 차단 포함) + 기존 26묶음 전 흐름을 이 버전 화면에 맞게 갱신해 0 failed(자세한 것은 NIGHT-PROGRESS §88).
+- Chromium E2E: 신규 `v87` 흐름 **148** (390/320/1280, 저장소 차단 포함) + 기존 26묶음 전 흐름 0 failed.
+- **마무리 패스에서 찾은 실제 버그(앱 코드)**: 구역 탭을 한 번 누르면 `#adminCs87` **호스트에도 `data-cseg87` 상태가 붙는데**, 위임 클릭 핸들러가 `closest('[data-cseg87]')`로 잡고 있어 **그 뒤 관리자 구역 안의 모든 클릭(후기 승인·보류, 상담 행 '열어서 답장', 상태 필터)이 구역 탭 전환으로 삼켜졌다.** → 핸들러를 `closest('#adminCsSeg87 [data-cseg87]')`로 좁혀 버튼만 잡게 고쳤다. 이제 실제로 승인하면 홈 「실제 후기」에 바로 올라온다.
+- **테스트 쪽 정리**: (1) v87 흐름이 없는 `[data-admin-open]`을 눌러 관리자 화면을 열지 못한 채 **숨은 DOM만** 검사하고 있었다 → 역할 시트(`#rolePill` → `#roleSheet [data-role-switch="admin"]`)로 실제 진입하고 `screen-admin`·`#adminCs87` 가시성까지 단정. (2) v25가 '자세히 보기'(토글)를 두 번 눌러 다시 접힌 상태로 검사하던 것 수정. (3) v59 결제 흐름에 토스 도메인 빈 스크립트 라우트 추가(실결제창 진입 방지). (4) `qa_gate`의 빈 `v69` E2E 묶음(해당 흐름 없음) 제거.
 - 캡처: `preview/v87_390_home_consult.png` · `v87_390_home_reviews_footer.png` · `v87_390_cs_list.png` · `v87_390_cs_faq.png` · `v87_390_cs_thread.png` · `v87_390_cs_complaint.png` · `v87_390_review_items.png` · `v87_390_review_pending.png` · `v87_390_admin_cs.png` · `v87_390_admin_review.png` · `v87_390_admin_talk.png` · `v87_1280_home.png` · `v87_1280_book4_toss.png` · `v87_1280_cs_list.png`.
 
 ## 7) 남은 것 / 대표님 결정
