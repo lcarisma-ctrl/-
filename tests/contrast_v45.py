@@ -2,10 +2,10 @@
 """v45 · 라이트·다크 양쪽 본문 대비 전수 측정(WCAG AA).
 
 실행:
-  cd projects/ttokttok-app/tests && THEME=light python3 contrast_v45.py
-  cd projects/ttokttok-app/tests && THEME=dark  python3 contrast_v45.py
-  VIEWPORT=1280 THEME=dark python3 contrast_v45.py      # v46 데스크톱 2단
-  VIEWPORT=1024 THEME=light python3 contrast_v45.py     # v47 작은 데스크톱(레일 + 두 열)
+  cd tests && python3 contrast_v45.py                   # v88 라이트 단일 (기본 375)
+  VIEWPORT=768  python3 contrast_v45.py                 # v46 태블릿
+  VIEWPORT=1024 python3 contrast_v45.py                 # v47 작은 데스크톱(레일 + 두 열)
+  VIEWPORT=1280 python3 contrast_v45.py                 # v46 데스크톱 2단
 결과: 콘솔 요약 + tests/contrast-v45-<theme>-<viewport>.json
 
 v46 · 배포 게이트(tests/qa_gate.py)에 들어가면서 **위반이 있으면 0이 아닌 코드로 끝난다**.
@@ -29,7 +29,8 @@ spec.loader.exec_module(ca)
 
 ROOT = os.path.dirname(HERE)
 URL = "file://" + os.path.join(ROOT, "index.html")
-THEME = os.environ.get("THEME", "light")
+# v88 · 라이트 단일 — THEME 환경변수는 받되 늘 'light'로 잰다(옛 실행 스크립트 호환).
+THEME = "light"
 VIEWPORT = os.environ.get("VIEWPORT", "375")
 # 폭별 화면 크기·모바일 여부 — 1280은 v46 데스크톱 2단, 768은 태블릿
 SIZES = {"320": (320, 568, True), "375": (375, 812, True), "390": (390, 844, True),
@@ -101,15 +102,16 @@ def main():
             ctx = browser.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=2 if VW < 900 else 1,
                                       is_mobile=VMOBILE, has_touch=VMOBILE, locale="ko-KR")
             page = ctx.new_page()
-            page.add_init_script("try{localStorage.setItem('ttokttok_theme_v1','%s')}catch(e){}" % THEME)
+            # v88 · 나이트(다크) 모드 제거 — 옛 저장값이 남아 있어도 화면은 라이트여야 한다.
+            page.add_init_script("try{localStorage.setItem('ttokttok_theme_v1','dark')}catch(e){}")
             errs = []
             page.on("pageerror", lambda e: errs.append(str(e)))
             page.goto(URL + "?intro=0")
             page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
             page.wait_for_timeout(300)
             theme = page.evaluate("() => ({theme: document.documentElement.getAttribute('data-theme'), pref: document.documentElement.getAttribute('data-theme-pref')})")
-            if theme.get("theme") != THEME:
-                print("!! theme mismatch", label, theme)
+            if theme.get("theme") is not None:
+                print("!! v88 라이트 단일인데 data-theme이 남아 있음", label, theme)
             if not nologin:
                 page.eval_on_selector('[data-login="customer"]', "el => el.click()")
                 page.wait_for_timeout(420)

@@ -410,3 +410,11 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **관리자 고객센터 `#adminCs87`**: `#adminAll80`(대표 인증 전용)과 분리해 관리자 역할이면 항상 보인다. 구역 탭 `data-cseg87`(상담·후기·알림톡) + `window.__ttSeg87.show(name)`.
 - **알림톡 `TALK87`**: 템플릿 3건의 문안·치환변수만 코드에 두고 복사만 제공. 발신프로필(솔라피 연동)·템플릿 심사 뒤 `solapi-relay`로 붙일 자리.
 - **남은 서버 작업**: 상담 답장 실시간 전달(Edge Function + Realtime), 후기 사진 업로드(Storage·권한), 평균 응답 시간·SLA 자동 계산, 카카오 채널 webhook으로 채널 상담을 같은 접수함에 모으기.
+
+## v88 — 나이트(다크) 모드 제거 · 전 역할 구역 탭·가로 슬라이드 1차 (2026-12-08)
+
+- **라이트 단일 계약**: 화면 테마는 하나. `data-theme` 속성·`localStorage('ttokttok_theme_v1')`·`prefers-color-scheme` 감지·테마 훅·설정의 「화면 테마」 카드·처음 안내 테마 단계를 전부 없앴다. 옛 저장값이 남은 기기는 값을 **지우지 않고 무시**한다(`color-scheme:light`). 앞으로 디자인 검증은 라이트 375·768·1024·1280만 돈다(`qa_gate` CONTRAST 목록).
+- **구역 탭 `SEG88`**: `window.__ttSeg88.apply(key, tab)` + `[data-s88="key:tab"]` 버튼 + `.s88-off` 숨김. 화면 구조(DOM·두 열)를 옮기지 않으므로 **새 화면을 추가할 때는 MAP에 섹션 선택자를 등록**하면 된다(현재 home·mypage·tphome·tpjournal·tpmypage·admin). 넓은 화면에서 한 열이 다 접히면 `.s88-coloff`로 숨기고 `.tt46-cols.s88-single`로 남은 열이 폭을 쓴다. 인쇄는 접힌 구역도 모두 편다.
+- **가로 슬라이드 `.rail88`**: 목록 컨테이너에 클래스만 붙이면 카드 줄이 된다(스크롤 스냅, 카드 폭 `min(78vw,292px)`/768+ 300px). 적용: `#tpSchedMini`·`#tpJournalList`·`#adminRecent`.
+- **남은 결정**: ① 보호자 「선생님 찾기」 목록을 가로 레일로 바꿀지(검색·비교 목적에는 세로 목록이 유리 — 상단 요약+추천 레일+시트 상세가 대안) ② 구역 탭 선택을 기기에 기억할지(지금은 새로 고치면 기본 구역) ③ 관리자 탭에 미처리 건수 배지(각 목록 렌더 훅에서 갱신 필요).
+- **남은 일(서버 단계)**: 구역 탭은 순수 표시 계층이라 서버와 무관. 상담·후기 저장소를 서버로 옮길 때(v87 항목) 탭 구조는 그대로 쓸 수 있다.

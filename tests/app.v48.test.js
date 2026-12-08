@@ -108,12 +108,12 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
   ok('A5 v48 인쇄 훅 노출', !!w.__ttokttokPrint && /^v(49|50)$/.test(w.__ttokttokPrint.version) && typeof w.__ttokttokPrint.mark === 'function');
-  ok('A6 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
+  ok('A6 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
 
   /* ── 2) 경계 대비 토큰 (WCAG 1.4.11 — 비텍스트 3:1) ──────────── */
   ok('B1 v48 CSS 절이 있다', V48_AT > 0);
@@ -129,19 +129,17 @@ async function run() {
     return '';
   }
   const lightRoot = rootBlock(':root{');
-  const darkRoot = rootBlock(':root[data-theme="dark"]');
   const edgeLight = (lightRoot.match(/--edge-ctl:\s*(#[0-9A-Fa-f]{6})/) || [])[1];
-  const edgeDark = (darkRoot.match(/--edge-ctl:\s*(#[0-9A-Fa-f]{6})/) || [])[1];
   ok('B3 라이트 경계 토큰', !!edgeLight, edgeLight);
-  ok('B4 다크 경계 토큰', !!edgeDark, edgeDark);
+  ok('B4 v88 다크 토큰 블록은 없다(라이트 단일)',
+    !/\[data-theme="dark"\]/.test(STYLE) && /color-scheme:light/.test(STYLE));
   ok('B5 라이트 경계 ≥3:1 (페이지 #F7F8FA)', !!edgeLight && ratio(edgeLight, '#F7F8FA') >= 3,
     edgeLight && ratio(edgeLight, '#F7F8FA').toFixed(2));
   ok('B6 라이트 경계 ≥3:1 (카드 #FFFFFF)', !!edgeLight && ratio(edgeLight, '#FFFFFF') >= 3,
     edgeLight && ratio(edgeLight, '#FFFFFF').toFixed(2));
-  ok('B7 다크 경계 ≥3:1 (페이지 #0B1119)', !!edgeDark && ratio(edgeDark, '#0B1119') >= 3,
-    edgeDark && ratio(edgeDark, '#0B1119').toFixed(2));
-  ok('B8 다크 경계 ≥3:1 (카드 #151D29)', !!edgeDark && ratio(edgeDark, '#151D29') >= 3,
-    edgeDark && ratio(edgeDark, '#151D29').toFixed(2));
+  ok('B7 짙은 면(남색 히어로) 위 흰 글자 4.5:1', ratio('#FFFFFF', '#12325C') >= 4.5,
+    ratio('#FFFFFF', '#12325C').toFixed(2));
+  ok('B8 다크 전용 규칙이 남아 있지 않다', !/data-theme="dark"/.test(STYLE) && !/prefers-color-scheme/.test(STYLE));
   ok('B9 조작 요소가 경계 토큰을 쓴다(버튼·칩·입력)', /body \.btn-outline,body \.chip,body \.segmented button/.test(STYLE) &&
     /body select,body \.input,body textarea,/.test(STYLE), edgeLight);
   ok('B10 조작 요소 규칙은 !important로 못 박는다', /body \.chip,body \.segmented button[^{]*\{border-color:var\(--edge-ctl\)!important\}/.test(STYLE));
@@ -154,10 +152,10 @@ async function run() {
     /body \.teacher\.is-selected\{border-color:var\(--line-blue\)!important\}/.test(STYLE) &&
     /body \.teacher\.is-fav\{border-color:var\(--line-rose\)!important\}/.test(STYLE));
   ok('B15 구분선 토큰은 건드리지 않았다', /--line:rgba\(15,23,42,\.06\)/.test(STYLE) && /--line-2:rgba\(15,23,42,\.05\)/.test(STYLE));
-  ok('B16 다크에서 카드 표면을 한 단 올린다', /:root\[data-theme="dark"\] \.card,\n:root\[data-theme="dark"\] \.teacher/.test(STYLE));
+  ok('B16 v88 라이트 단일 — :root 색 토큰 한 벌로 카드·바탕을 구분한다',
+    /--surface:#FFFFFF/.test(lightRoot) && /--bg:#F7F8FA/.test(lightRoot));
   ok('B17 입력창도 경계 토큰', /body input\[type=text\],body input\[type=tel\]/.test(STYLE));
-  ok('B18 종이 토큰(인쇄)이 두 테마에 있다', /--paper:#FFFFFF/.test(lightRoot) && /--paper-ink:#0F172A/.test(lightRoot) &&
-    /--paper:#FFFFFF/.test(darkRoot) && /--paper-ink:#0F172A/.test(darkRoot));
+  ok('B18 종이 토큰(인쇄)이 라이트 토큰에 있다', /--paper:#FFFFFF/.test(lightRoot) && /--paper-ink:#0F172A/.test(lightRoot));
   ok('B19 :root는 한 블록(토큰 정합성 유지)', (STYLE.match(/:root\{/g) || []).length === 1);
 
   /* ── 3) 가로모드(짧은 화면) ─────────────────────────────────── */

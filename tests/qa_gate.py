@@ -98,8 +98,8 @@ E2E_CHUNKS = [
 ]
 
 QA_PARTS = ["1", "2", "3", "4", "5", "6", "7", "8"]
-CONTRAST = [("light", "375"), ("dark", "375"), ("light", "768"), ("dark", "768"),
-            ("light", "1024"), ("dark", "1024"), ("light", "1280"), ("dark", "1280")]
+# v88 · 나이트(다크) 모드 제거 — 밝은 화면 하나만 검사한다.
+CONTRAST = [("light", "375"), ("light", "768"), ("light", "1024"), ("light", "1280")]
 
 steps_order = ["build", "jsdom", "e2e", "qa", "skel", "contrast", "print", "format"]
 

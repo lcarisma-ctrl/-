@@ -86,10 +86,10 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v87',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v88',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
-  ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
+  ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
 
   /* ── 2) 1024 미만 = 기존 1단 흐름 그대로 ───────────────────── */
@@ -146,8 +146,8 @@ async function run() {
   /* v56 — 읽기 설정(글자 크기·테마)은 내 정보 톱니바퀴로 여는 설정 시트로 옮겼다 */
   ok('E10 내 정보 = 프로필·메뉴 한 열 + 설정 시트(화면 표시)', !!$('#screen-mypage .tt46-cols') &&
     !!$('#mpSettings') && !!$('#settingsSheet') &&
-    !!$('#mpTextCard').closest('#settingsSheet') && !!$('#mpThemeCard').closest('#settingsSheet') &&
-    !$('#screen-mypage #mpTextCard') && !$('#screen-mypage #mpThemeCard'));
+    !!$('#mpTextCard').closest('#settingsSheet') && !$('#screen-mypage #mpTextCard') &&
+    !$('#mpThemeCard') && !$('[data-theme-opt]'));
   ok('E11 선생님 홈·일정·일지·내 정보 2단', ['#screen-tp-home', '#screen-tp-schedule', '#screen-tp-journal', '#screen-tp-mypage']
     .every((s) => $(s + ' .tt46-cols')));
   ok('E12 선생님 상세 열이 목록 열 안에 있다', !!$('#teacherMainCol #teacherPane') && $('#teacherPane').hidden);
@@ -163,8 +163,9 @@ async function run() {
   ok('F3 관리자 DOM 순서 유지(지표→오늘 할 일→예약 큐→백업)',
     pos($('#adminMetricsSec'), $('#adminOpsSec')) && pos($('#adminOpsSec'), $('#adminResvSec')) &&
     pos($('#adminResvSec'), $('#adminBackupSec')));
-  ok('F4 내 정보 DOM 순서 유지(프로필→메뉴→글자 크기→테마)',
-    pos($('.mp-top'), $('.mp-list')) && pos($('.mp-list'), $('#mpTextCard')) && pos($('#mpTextCard'), $('#mpThemeCard')));
+  ok('F4 내 정보 DOM 순서 유지(프로필→구역 탭→메뉴→글자 크기)',
+    pos($('.mp-top'), $('#mypageSeg88')) && pos($('#mypageSeg88'), $('.mp-list')) &&
+    pos($('.mp-list'), $('#mpTextCard')) && !$('#mpThemeCard'));
 
   /* ── 7) 2단으로 옮겨도 기능은 그대로 ───────────────────────── */
   click($('[data-login="customer"]'));
@@ -265,7 +266,8 @@ async function run() {
   const gate = fs.existsSync(path.join(__dirname, 'qa_gate.py'));
   const gateSrc = gate ? fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8') : '';
   ok('J1 qa_gate.py 존재', gate);
-  ok('J2 게이트가 라이트·다크 대비를 모두 돈다', /step_contrast/.test(gateSrc) && /\("light", "375"\), \("dark", "375"\)/.test(gateSrc));
+  ok('J2 게이트가 라이트 대비를 돈다(v88 라이트 단일 — 다크 조합은 뺐다)', /step_contrast/.test(gateSrc) &&
+    /\("light", "375"\)/.test(gateSrc) && !/\("dark", "375"\)/.test(gateSrc));
   ok('J3 게이트가 실패하면 빌드를 멈춘다(비정상 종료)', /return 1 if bad else 0/.test(gateSrc) && /contrast_v45\.py/.test(gateSrc) &&
     /sys\.exit\(main\(\)\)/.test(gateSrc));
   const cs = fs.readFileSync(path.join(__dirname, 'contrast_v45.py'), 'utf8');

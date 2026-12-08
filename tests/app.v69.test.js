@@ -90,16 +90,16 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 유리 바 — 뒤 내용이 비치지 않는다 ──────────────────── */
   const barToken = (CSS.match(/--bar-glass:\s*rgba\([^)]*\)/g) || []);
-  ok('B1 바 유리 토큰이 있다(라이트·다크)', barToken.length === 2, barToken);
+  ok('B1 바 유리 토큰이 있다(v88 라이트 단일 1개)', barToken.length === 1, barToken);
   ok('B2 바는 0.98 이상 불투명', barToken.every((t) => alphaOf(t.split(':')[1]) >= 0.98), barToken);
-  ok('B3 탭바·머리말이 바 유리 토큰을 쓴다(홈 id·다크까지)',
+  ok('B3 탭바·머리말이 바 유리 토큰을 쓴다(홈 id 포함)',
     /\.tabbar,\.app-header,body\.on-home #appHeader\{background:var\(--bar-glass\)\}/.test(CSS) &&
-    /:root\[data-theme="dark"\] \.tabbar,:root\[data-theme="dark"\] \.app-header,[\s\S]{0,80}?background:var\(--bar-glass\)/.test(CSS));
+    !/\[data-theme="dark"\]/.test(CSS));
   ok('B4 흐림은 그대로(blur 20px)', /backdrop-filter:saturate\(180%\) blur\(20px\)/.test(CSS));
 
   /* ── 3) 둘러보기 — 게이트 헤드라인 반복 없음 · 띠 한 줄 ────── */

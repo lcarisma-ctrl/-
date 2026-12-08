@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
@@ -94,8 +94,8 @@ async function run() {
 
   /* ── 4) 경계(헤어라인) ─────────────────────────────────────── */
   const lightRoot = (STYLE.match(/:root\{[\s\S]*?\n\}/) || [''])[0];
-  const darkRoot = (STYLE.match(/:root\[data-theme="dark"\]\{[\s\S]*?\n\}/) || [''])[0];
-  ok('D1 --divider 라이트·다크 정의', /--divider:rgba\(15,23,42,.095\)/.test(lightRoot) && /--divider:rgba\(255,255,255,.12\)/.test(darkRoot));
+  ok('D1 --divider 라이트 정의(v88 라이트 단일)', /--divider:rgba\(15,23,42,.095\)/.test(lightRoot) &&
+    !/\[data-theme="dark"\]/.test(STYLE));
   ok('D2 내 정보 목록 줄에 헤어라인', /\.mp-row::after\{content:"";position:absolute;left:20px;right:0;bottom:0;height:1px;background:var\(--divider\)\}/.test(flat));
   ok('D3 목록 줄 높이 52px(44 인라인 최소를 덮는다)', /\.mp-row\{border-bottom:0;position:relative;min-height:52px!important\}/.test(flat));
   ok('D4 표 행(심사·일정·체크)도 같은 선', /\.list-item,\.search-hit,\.tp-sched,\.check,\.tp-detail \.row\{border-bottom-color:var\(--divider\)\}/.test(flat));
@@ -189,10 +189,9 @@ async function run() {
   const sheet = $('#settingsSheet');
   ok('K3 설정 시트 = 대화상자(이름 있음)', !!sheet && sheet.getAttribute('role') === 'dialog' &&
     sheet.getAttribute('aria-modal') === 'true' && sheet.getAttribute('aria-labelledby') === 'settingsTitle' && !!$('#settingsTitle'));
-  ok('K4 글자 크기·화면 테마 카드는 설정 시트 안으로', !!$('#settingsSheet #mpTextCard') && !!$('#settingsSheet #mpThemeCard') &&
-    !$('#screen-mypage #mpTextCard') && !$('#screen-mypage #mpThemeCard'));
-  ok('K5 세그먼트 3단 그대로(글자 크기·테마)', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3 &&
-    $$('#settingsSheet #mpTheme [data-theme-opt]').length === 3);
+  ok('K4 글자 크기 카드는 설정 시트 안, 화면 테마 카드는 없다(v88 라이트 단일)', !!$('#settingsSheet #mpTextCard') &&
+    !$('#screen-mypage #mpTextCard') && !$('#mpThemeCard') && !$('[data-theme-opt]'));
+  ok('K5 글자 크기 3단 그대로', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3);
   const setRows = $$('#settingsSheet .set-row');
   /* v87 · 문의·건의 / 불만·환불 접수 / 카카오톡 빠른 상담 3줄이 설정에 추가됐다(13줄). */
   ok('K6 계정·알림·안내 목록 13줄(이름·휴대폰·로그아웃·문의 창구 포함)', setRows.length === 13, setRows.length);
@@ -225,10 +224,10 @@ async function run() {
   /* ── 12) 최초 로그인 1회 안내(튜토리얼) ─────────────────────────── */
   ok('L1 튜토리얼은 대화상자(이름·모달)', !!$('#tutorial') && $('#tutorial').getAttribute('role') === 'dialog' &&
     $('#tutorial').getAttribute('aria-modal') === 'true' && $('#tutorial').getAttribute('aria-labelledby') === 'tutTitle');
-  ok('L2 3단계 + 점 3개', $$('#tutTrack .tut-step').length === 3 && $$('#tutDots i').length === 3);
+  ok('L2 2단계 + 점 2개(v88 — 테마 단계 제거)', $$('#tutTrack .tut-step').length === 2 && $$('#tutDots i').length === 2);
   /* v62 · 1단계는 글이 아니라 앱 화면 미리보기 카드 3장 */
   ok('L3 1단계 = 앱 화면 미리보기 카드 3장', $$("#tutTrack [data-tut-step='1'] .tut-pv li.pv").length === 3);
-  ok('L4 화면 설정 3단씩(글자 크기·테마)', $$('#tutTextSize [data-tut-size]').length === 3 && $$('#tutTheme [data-tut-theme]').length === 3);
+  ok('L4 마지막 단계는 글자 크기 3단', $$('#tutTextSize [data-tut-size]').length === 3 && !$('#tutTheme'));
   ok('L5 설정에 다시 보기 줄', !!$('#settingsSheet [data-tut-open]'));
   ok('L6 자동화 환경에서는 자동으로 뜨지 않는다(기존 테스트 보호)',
     G().tutorial().should === false && !$('#tutorial').classList.contains('is-open'), G().tutorial());
@@ -243,12 +242,8 @@ async function run() {
   await sleep(120);
   ok('L11 튜토리얼에서 고른 글자 크기가 바로 적용', doc.documentElement.getAttribute('data-textsize') === 'lg' &&
     $("#tutTextSize [data-tut-size='lg']").classList.contains('is-on'));
-  click($('[data-tut-next]'));
   await sleep(80);
-  click($("#tutTheme [data-tut-theme='dark']"));
-  await sleep(120);
-  ok('L12 튜토리얼에서 고른 테마가 바로 적용', doc.documentElement.getAttribute('data-theme') === 'dark' &&
-    $("#mpTheme [data-theme-opt='dark']").getAttribute('aria-checked') === 'true');
+  ok('L12 튜토리얼에서 테마를 고르는 단계가 없다', !$('#tutTheme') && !doc.documentElement.hasAttribute('data-theme'));
   click($('[data-tut-done]'));
   await sleep(120);
   ok('L13 시작하기 → 닫히고 한 번 본 기록', !G().tutorial().open && G().tutorial().seen === true);

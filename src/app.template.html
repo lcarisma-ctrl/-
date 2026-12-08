@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v87">
+<meta name="app-version" content="v88">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,18 +15,8 @@
 <meta name="application-name" content="똑똑쌤">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" sizes="180x180" href="__LOGODATA__">
-<script>/* v45 · 화면 테마를 첫 페인트 전에 적용한다(깜빡임 없음).
-   저장값이 없거나 'system'이면 기기 설정(prefers-color-scheme)을 따른다. */
-(function(){try{
-  var p=localStorage.getItem('ttokttok_theme_v1')||'system';
-  var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
-  var dark=(p==='dark')||(p!=='light'&&!!(mq&&mq.matches));
-  var r=document.documentElement;
-  r.setAttribute('data-theme',dark?'dark':'light');
-  r.setAttribute('data-theme-pref',p);
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0B1119':'#F7F8FA');
-}catch(e){}})();
-</script>
+<!-- v88 · 나이트(다크) 모드는 쓰지 않는다 — 화면은 라이트 한 가지(2026-12-08 20:31 대표님 지시).
+     기기 설정과 무관하게 같은 밝은 화면이 나오도록 테마 부트 스크립트를 없앴다. -->
 <style>
 /* v63 · Pretendard 자체 호스팅 — 외부 요청 없이(오프라인·file:// 포함) 같은 글꼴로 보인다.
    한글 2,350자(KS X 1001)·라틴·문장부호만 담았다(Regular 185KB · Bold 188KB).
@@ -40,7 +30,8 @@
 */
 /* 똑똑쌤 · 디자인 토큰 (v35 통합) */
 :root{
-  /* 색 토큰 v45 — 라이트(기본) */
+  color-scheme:light;   /* v88 · 라이트 단일 — 브라우저 기본 컨트롤(스크롤바·선택 상자)도 밝게 */
+  /* 색 토큰 v88 — 라이트(단일) */
   /* ── 면 — 바탕·카드·시트 ── */
   --bg:#F7F8FA; --bg-2:#F1F4F8; --surface:#FFFFFF; --surface-2:#F8FAFC;
   --surface-3:#EEF2F8; --surface-4:#E9EEF7; --surface-glass:rgba(255,255,255,.72); --surface-glass-strong:rgba(255,255,255,.92);
@@ -255,142 +246,7 @@
   --sh-card-2:0 2px 4px rgba(17,24,39,.03),0 12px 28px -18px rgba(17,24,39,.22);
   --sh-app:0 30px 80px -40px rgba(17,24,39,.28);
   --shadow-card:var(--sh-card);
-}/* 색 토큰 v45 — 다크 */
-:root[data-theme="dark"]{
-
-  /* v83 토큰의 다크 값 — 면은 어둡게, 잉크는 밝게(같은 이름을 빠짐없이 덮는다) */
-  --v83-bg:#0E0F12; --v83-ink:#F2F3F5; --v83-ink-2:#C9CED6; --v83-ink-3:#9AA1AC;
-  --v83-hair:rgba(255,255,255,.10); --v83-hair-2:rgba(255,255,255,.16); --v83-scrim:rgba(0,0,0,.66);
-  --v83-shadow:0 1px 2px rgba(0,0,0,.5),0 14px 32px -22px rgba(0,0,0,.75);
-  --v83-cta-bg:#F5F6F8; --v83-cta-ink:#0F1115; --v83-bar:#15161A;
-  --v83-on-ink:#FFFFFF; --v83-on-ink-2:#C9CED6; --v83-veil-ink:rgba(255,255,255,.14); --v83-ink-surface:#0F1115;
-  --v83-cta-shadow:0 14px 28px -18px rgba(0,0,0,.8);
-  --v83-bar-shadow:0 18px 40px -26px rgba(0,0,0,.85),0 2px 8px rgba(0,0,0,.4);
-  --v83-r:24px;  color-scheme:dark;
-  /* ── 면 — 바탕·카드·시트 ── */
-  --bg:#0B1119; --bg-2:#0E1520; --surface:#151D29; --surface-2:#131B26;
-  --surface-3:#1A2433; --surface-4:#1F2A39; --surface-glass:rgba(13,19,28,.80); --surface-glass-strong:rgba(13,19,28,.94);
-  /* ── 면 — 계열 옅은 면(배지·칩·안내 상자) ── */
-  --tint-blue:#152238; --tint-blue-2:#17293F; --tint-blue-3:#1B3049; --tint-teal:#122B28;
-  --tint-green:#152A20; --tint-amber:#2B2215; --tint-rose:#2C1A20; --tint-fav:#2C1A22;
-  --tint-violet:#231A33; --tint-slate:#182130;
-  /* v87 · 카카오 채널 버튼은 다크에서도 같은 노랑(브랜드 고정) */
-  --kakao:#FEE500; --on-kakao:#191600; --kakao-line:rgba(25,22,0,.10);
-  /* ── 면 — 짙은 면(히어로·프로필·관리자) ── */
-  --navy-950:#0A1119; --navy-900:#0C1521; --navy-800:#0E1A2B; --navy-700:#10203A;
-  --navy-600:#12233B; --navy-500:#17324F; --navy-400:#1D477F; --navy-300:#2B4A78;
-  --panel-ink:#1F3350; --slate-800:#16202E;
-  /* ── 면 — 브랜드 채움(흰 글자가 올라간다) ── */
-  --blue:#2C6BE8; --blue-strong:#2560D8; --blue-mid:#2F6BEA; --blue-deep:#1E5FB8;
-  --blue-bright:#6FA8FF; --blue-bright-2:#7FB2FF; --blue-500:#3B82F6; --teal:#0B8073;
-  --teal-fill:#0A7668; --teal-fill-2:#0A7165; --teal-badge:#0A7A6C; --teal-bright:#14B8A6;
-  --teal-slate:#3B6E8F; --amber:#B45F0D; --amber-2:#D97706; --amber-3:#F59E0B;
-  --amber-4:#D97706; --amber-5:#C2410C; --rose:#C42351; --fav:#E8506F;
-  --mint:#5FE3C9; --mint-2:#7FE3D6; --mint-3:#5EEAD4; --mint-4:#9FD8CE;
-  --sky:#3D93EE; --violet:#8B5CF6; --violet-2:#6D28D9; --grad-a:#3D82E4;
-  --grad-b:#2268C8;
-  /* ── 글자 ── */
-  --ink:#EEF3FA; --ink-0:#E8EEF8; --ink-2:#D3DCE9; --ink-3:#BFC9D8;
-  --ink-muted:#9CA8BA; --ink-caption:#93A0B2; --ink-caption-2:#93A0B2; --ink-faint:#77839A;
-  --ink-faint-2:#77839A; --ink-faint-3:#77839A; --ink-disabled:#5C6779; --ink-title:#EEF3FA;
-  --ink-link:#7FAEFF; --ink-v7:#E6EDF7;
-  /* ── 글자 — 계열(청록·호박·장미·파랑·남색·보라) ── */
-  --ink-teal:#45D6C2; --ink-teal-deep:#35C4B0; --ink-teal-2:#35C4B0; --ink-teal-3:#5FD3C4;
-  --ink-teal-4:#45D6C2; --ink-green:#45D6A0; --ink-amber:#F0B55F; --ink-amber-2:#E8A24A;
-  --ink-amber-3:#E5A044; --ink-amber-4:#E9A23B; --ink-amber-5:#F2A32A; --ink-amber-6:#F59E0B;
-  --ink-amber-7:#D8C060; --ink-amber-8:#F0A44E; --ink-rose:#FF8FA3; --ink-rose-2:#FF9A9A;
-  --ink-rose-3:#FF8FA3; --ink-rose-4:#FF8F8F; --ink-rose-5:#F0A0A0; --ink-rose-6:#FF9A9A;
-  --ink-rose-7:#FF9090; --ink-blue:#85AEFF; --ink-blue-2:#8AB4FF; --ink-blue-3:#7FAEFF;
-  --ink-blue-4:#86B1FF; --ink-blue-5:#8AB6FF; --ink-blue-6:#8AB2FF; --ink-blue-7:#7FB2FF;
-  --ink-blue-8:#88B2FF; --ink-navy:#A8C2E0; --ink-navy-2:#A8C2E0; --ink-navy-3:#A8C2E0;
-  --ink-navy-4:#A8C2E0; --ink-navy-5:#A8C2E0; --ink-sky:#9DBBDF; --ink-sky-2:#9DBBDF;
-  --ink-fav:#FF9BAF; --ink-fav-2:#FF9BAF; --ink-violet:#B79BFF; --ink-violet-2:#B79BFF;
-  /* ── 글자 — 짙은 면 위 ── */
-  --on-dark:#FFFFFF; --on-dark-2:#E8EFFA; --on-dark-3:rgba(232,239,250,.68); --on-dark-4:rgba(255,255,255,.52);
-  --on-dark-5:#AEB8C8; --on-dark-6:#E8EFFA; --on-dark-7:rgba(255,255,255,.75); --on-dark-mint:#7FE3D6;
-  --on-dark-blue:#9EC5FF; --on-dark-blue-2:#7FB2FF;
-  /* ── 선 ── */
-  --edge-ctl:#6A7280;--edge-ctl-on:#98A2B3;
-  --paper:#FFFFFF;--paper-ink:#0F172A;--paper-muted:#475569;
-  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.09); --line-3:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.16);
-  --line-strong-2:rgba(255,255,255,.22); --divider:rgba(255,255,255,.12); --divider-2:rgba(255,255,255,.18); --mask-r:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);--mask-lr:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);--mask-4:repeating-linear-gradient(90deg,#000 0 calc(25% - 6px),transparent calc(25% - 6px) 25%); --line-tint:#212B3A; --mask-r-chips:linear-gradient(90deg,#000 0,#000 calc(100% - 40px),transparent 100%);--mask-lr-chips:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 40px),transparent 100%);--mask-l-chips:linear-gradient(90deg,transparent 0,#000 28px,#000 100%); --line-tint-blue:#22334A; --line-tint-blue-2:#22334A;
-  --line-tint-blue-3:#2A3C55; --line-tint-teal:#1B3A36; --line-tint-amber:#3A2E1C; --line-tint-rose:#3C2228;
-  --line-tint-rose-2:#4A2A32; --line-tint-slate:#212B3A; --line-soft:#2A3547; --line-soft-2:#33405A;
-  --line-white:rgba(255,255,255,.10); --line-white-2:rgba(255,255,255,.14); --line-white-3:rgba(255,255,255,.22); --line-blue:rgba(122,170,255,.34);
-  --line-blue-2:rgba(122,170,255,.55); --line-teal:rgba(79,216,198,.34); --line-teal-2:rgba(79,216,198,.62); --line-amber:rgba(240,181,95,.36);
-  --line-rose:rgba(255,143,163,.34); --line-rose-2:rgba(255,143,163,.55);
-  /* ── 선 — 선화·도해 ── */
-  --stroke-blue:#6FA8FF; --stroke-teal:#3FCFC0; --stroke-teal-2:#2FC4AE; --stroke-teal-3:#35C9B8;
-  --stroke-green:#6FD3A8; --stroke-green-2:#7BD3A0; --stroke-amber:#E8B062; --stroke-rose:#FF9DA8;
-  /* ── 반투명 색 면(글로우·베일) ── */
-  --a-blue:rgba(96,152,255,.24); --a-blue-0:rgba(96,152,255,0); --a-blue-2:rgba(96,152,255,.22); --a-blue-2-0:rgba(96,152,255,0);
-  --a-teal:rgba(38,200,182,.24); --a-teal-0:rgba(38,200,182,0); --a-amber:rgba(232,166,74,.24); --a-amber-0:rgba(232,166,74,0);
-  --a-rose:rgba(255,143,163,.24); --a-rose-0:rgba(255,143,163,0); --a-fav:rgba(255,150,175,.24); --a-fav-0:rgba(255,150,175,0);
-  --a-fav-2:rgba(255,150,175,.22); --a-violet:rgba(167,139,250,.24); --a-violet-0:rgba(167,139,250,0); --a-green:rgba(52,211,153,.26);
-  --a-green-0:rgba(52,211,153,0); --a-green-2:rgba(52,211,153,.30); --a-mint:rgba(94,234,212,.22); --a-mint-0:rgba(94,234,212,0);
-  --a-slate:rgba(255,255,255,.07); --a-slate-2:rgba(255,255,255,.13); --veil-1:rgba(255,255,255,.10); --veil-2:rgba(255,255,255,.14);
-  --veil-3:rgba(255,255,255,.18); --veil-4:rgba(255,255,255,.22); --veil-5:rgba(232,239,250,.45); --scrim:rgba(4,8,14,.58);
-  /* ── 그림자 색 ── */
-  --shade-1:rgba(0,0,0,.42); --shade-2:rgba(0,0,0,.48); --shade-3:rgba(0,0,0,.55); --shade-4:rgba(0,0,0,.62);
-  --shade-5:rgba(0,0,0,.70); --shade-navy-1:rgba(0,0,0,.50); --shade-navy-2:rgba(0,0,0,.62); --shade-navy-3:rgba(0,0,0,.72);
-  --shade-navy-4:rgba(0,0,0,.80); --shade-blue:rgba(60,120,240,.30); --shade-teal:rgba(16,168,152,.28); --shade-rose:rgba(220,60,90,.28);
-  --shade-white-1:rgba(255,255,255,.16); --shade-white-2:rgba(255,255,255,.50);
-  /* ── 일러스트 선화(빈 상태·시작 화면·인트로·아바타 배경) ── */
-  --art-fill:#1C2634; --art-fill-2:#182432; --art-fill-3:#1B2836; --art-fill-4:#1E2D40;
-  --art-line:rgba(255,255,255,.14); --art-line-2:rgba(255,255,255,.18); --art-line-3:rgba(255,255,255,.24); --art-blue:#6E9BD6;
-  --art-blue-2:#7FB2FF; --art-green:#7BD07C; --art-coral:#F19E93; --art-coral-2:#F19E93;
-  --art-sand:#C99572; --art-pink:#FF8FB1; --art-slate:#6F7B8D; --art-ink:#4A5A72;
-  --art-ink-2:#4A5A72;
-  /* ── 그 밖의 단계 ── */
-  --surface-5:#131B26;
-  /* ── v63 · 전 화면 통일 — 다크 ── */
-  --canvas:#0B1119; --canvas-2:#070B11;
-  --line-card:#232C3A; --line-ctl:#2A3444;
-  --toast-bg:#E8EEF8; --toast-ink:#0F172A;
-  --sh-card:0 1px 2px rgba(0,0,0,.28);
-  --sh-card-2:0 1px 2px rgba(0,0,0,.30),0 8px 20px -14px rgba(0,0,0,.5);
-  --sh-seg:0 1px 2px rgba(0,0,0,.36);
-  --sh-app:0 30px 80px -40px rgba(0,0,0,.7);
-  /* ── v68 · 애플×토스 팔레트(다크) — 검정 대신 면을 한 단씩 밝혀 경계를 만든다 ── */
-  --canvas:#101012; --canvas-2:#101012; --bg:#101012; --bg-2:#161618;
-  --surface:#1C1C1E; --surface-2:#242427; --surface-3:#2C2C2F; --surface-4:#333336; --surface-5:#1F1F22;
-  --surface-glass:rgba(20,20,22,.80); --surface-glass-strong:rgba(28,28,30,.95);
-  --bar-glass:rgba(28,28,30,.985);
-  --line:#2A2A2E; --line-2:#2A2A2E; --line-3:#232326; --line-card:transparent;
-  --line-ctl:#3A3A3E; --line-strong:#3A3A3E; --line-strong-2:#45454A; --divider:#2A2A2E;
-  --ink-title:#F2F4F6; --ink-0:#F2F4F6; --ink:#ECEEF1; --ink-2:#D1D6DB; --ink-3:#B0B8C1;
-  --ink-muted:#9AA3AE; --ink-caption:#8B95A1; --ink-caption-2:#8B95A1; --ink-faint:#6B7684;
-  --ink-link:#7FB2FF; --ink-blue:#7FB2FF; --ink-blue-2:#7FB2FF;
-  --blue:#2A6FEB; --blue-strong:#2A6FEB; --blue-mid:#2A6FEB; --blue-deep:#1E5FD8;
-  --blue-toss:#3182F6;
-  --grad-brand:linear-gradient(180deg,#2A6FEB 0%,#1E5FD8 100%);
-  --grad-brand-96:linear-gradient(96deg,#2A6FEB 0%,#1E5FD8 100%);
-  --tint-blue:#16283D; --tint-blue-2:#16283D; --tint-blue-3:#1D3450; --blue-50:#16283D;
-  --surface-track:#2E2E31;
-  --sh-card:0 1px 0 rgba(255,255,255,.035) inset,0 10px 24px -20px rgba(0,0,0,.85);
-  --sh-card-2:0 1px 0 rgba(255,255,255,.05) inset,0 16px 32px -22px rgba(0,0,0,.9);
-  --sh-app:0 30px 80px -40px rgba(0,0,0,.8);
-  --shadow-card:var(--sh-card);
 }
-
-/* 다크에서만 필요한 구조 보정 — 면과 면의 경계, 유리 표면 */
-:root[data-theme="dark"] body{background:var(--navy-950);color:var(--ink)}
-:root[data-theme="dark"] .app{
-  background:radial-gradient(120% 220px at 50% -40px,var(--surface-3) 0%,rgba(26,36,51,0) 70%),var(--bg);
-}
-/* 카드가 바탕과 붙지 않게 아주 얇은 테두리 한 겹(라이트의 그림자 자리) */
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .admin-card,
-:root[data-theme="dark"] .settle-cell,
-:root[data-theme="dark"] .quick-tile,
-:root[data-theme="dark"] .home-program-card,
-:root[data-theme="dark"] .h-mini-card{border-color:var(--line-tint)}
-/* 세그먼트(글자 크기·화면 테마): 고른 칸이 트랙보다 '떠 보이게' 방향을 뒤집는다 */
-:root[data-theme="dark"] .segmented{background:var(--bg-2)}
-:root[data-theme="dark"] .segmented button.is-on{background:var(--surface-3);color:var(--ink);box-shadow:0 1px 3px var(--shade-3)}
-/* 유리 표면(탭바·헤더)은 아래를 비추지 않으므로 살짝 불투명하게 */
-:root[data-theme="dark"] .tabbar,
-:root[data-theme="dark"] .app-header{background:var(--surface-glass-strong)}
 
 
 *,*::before,*::after{box-sizing:border-box}
@@ -3157,7 +3013,7 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 .t-region .ic{flex:0 0 auto;margin-top:3px}
 /* 14. v48 · 경계를 두 층으로 — ① 조작 요소의 테두리는 3:1, ② 표면의 선은 그림자로 */
 /* 14-0. 토큰(값은 위 :root 두 곳에 있다)
-   --edge-ctl    조작 요소의 경계 — 라이트 3.3:1 이상(페이지·카드 모두), 다크 3.4:1 이상
+   --edge-ctl    조작 요소의 경계 — 라이트 3.3:1 이상(페이지·카드 모두, v88 라이트 단일)
    --edge-ctl-on 눌림·선택 상태의 경계
    --paper·--paper-ink·--paper-muted  인쇄(종이) 글자·바탕
 */
@@ -3185,15 +3041,6 @@ body .teacher.is-selected{border-color:var(--line-blue)!important}
 body .teacher.is-fav{border-color:var(--line-rose)!important}
 body .teacher:hover{border-color:var(--line-blue)!important}
 body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!important}
-/* 다크에서는 그림자가 약하니 표면 자체를 한 단 올려 카드를 알아보게 한다 */
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .teacher,
-:root[data-theme="dark"] .card-form,
-:root[data-theme="dark"] .pass,
-:root[data-theme="dark"] .booking-row,
-:root[data-theme="dark"] .settle-cell,
-:root[data-theme="dark"] .quick-tile,
-:root[data-theme="dark"] .mp-row{box-shadow:0 1px 0 var(--shade-white-1) inset,0 10px 24px -22px #000}
 
 /* ============================================================
    15. v48 · 가로모드(짧은 화면) — 헤더·탭바가 화면을 덜 가리게
@@ -3511,7 +3358,6 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 .hp-rail.can-l.can-r{-webkit-mask-image:var(--mask-lr);mask-image:var(--mask-lr)}
 @media(min-width:1024px){.rail-dots{display:none}}
 .segmented,.role-switch{position:relative}
-:root[data-theme="dark"] .seg-thumb{background:var(--surface-4)}
 .seg-thumb{position:absolute;left:0;top:0;border-radius:10px;background:var(--surface);box-shadow:var(--elev-1);
   transition:transform .2s var(--ease-out),width .2s var(--ease-out),height .2s var(--ease-out);pointer-events:none;z-index:0}
 /* 선생님 찾기의 보기 전환도 같은 트랙+움직이는 표시로 통일(필터 칩 줄은 그대로) */
@@ -3577,7 +3423,6 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
 .tut-seg{margin-top:22px}
 .tut-preview{margin:16px 0 0;padding:16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line-2);
   font-size:var(--fs-16h);font-weight:700;color:var(--ink);line-height:1.5}
-.tut-note{margin:16px 0 0;font-size:var(--fs-13);line-height:1.55;color:var(--text-caption)}
 .tut-bottom{padding-top:10px}
 .tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
 .tut-dots i{width:6px;height:6px;border-radius:3px;background:var(--line-soft-2);transition:width .2s var(--ease-out),background .2s var(--ease-out)}
@@ -3605,12 +3450,6 @@ html{
   --card-shadow-raise:0 2px 4px var(--shade-1),0 22px 40px -22px var(--shade-navy-2);
   --card-tint:var(--surface-2);
 }
-html[data-theme="dark"]{
-  --card-line:var(--line);
-  --card-shadow:0 1px 0 var(--shade-white-1) inset,0 12px 28px -24px var(--shade-5);
-  --card-shadow-raise:0 1px 0 var(--shade-white-1) inset,0 18px 36px -22px var(--shade-5);
-  --card-tint:var(--surface-2);
-}
 
 /* 26-1. 선생님 카드 — 배경과 면을 나누고, 지표는 한 단 낮은 면으로 묶는다 */
 body .teacher{
@@ -3629,8 +3468,6 @@ body .teacher .rating{
 body .teacher:focus-within{box-shadow:var(--card-shadow-raise)!important;border-color:var(--line-blue)!important}
 body .teacher:active{transform:translateY(0) scale(.992)}
 body .teacher.is-selected{box-shadow:var(--card-shadow-raise)!important;border-color:var(--line-blue)!important}
-html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var(--card-line)!important}
-html[data-theme="dark"] body .teacher .rating{background:var(--surface-2)}
 @media (prefers-reduced-motion:reduce){
   body .teacher{transition:none}
   body .teacher:hover{transform:none}
@@ -3650,7 +3487,6 @@ html[data-theme="dark"] body .teacher .rating{background:var(--surface-2)}
 #screen-teachers .trust-strip > div:first-child{border-left:0}
 #screen-teachers .trust-strip b{font-variant-numeric:tabular-nums;line-height:1.15}
 #screen-teachers .trust-strip span{letter-spacing:-.01em}
-html[data-theme="dark"] #screen-teachers .trust-strip{background:var(--surface-2)}
 
 /* 26-3. 위치(GPS) 기준 찾기 — 상태 줄·정렬·카드 거리 */
 .gps-bar{
@@ -3815,7 +3651,6 @@ html,body{min-height:100vh;min-height:100dvh}
 .consent-card .field .err{display:none}
 .consent-card .field.is-error .err{display:block}
 .consent-card .field.is-error .btn{border-color:var(--line-rose);color:var(--ink-rose-3)}
-html[data-theme="dark"] .consent-card.is-done{background:var(--surface-2)}
 
 /* 27-2. 동의서 시트 */
 .consent-intro{margin:0 0 12px;font-size:var(--fs-13);line-height:1.55;color:var(--ink-3);word-break:keep-all}
@@ -3837,7 +3672,6 @@ html[data-theme="dark"] .consent-card.is-done{background:var(--surface-2)}
 .cs-done b{font-size:var(--fs-13h);font-weight:800;color:var(--ink-teal-deep)}
 .cs-done span{font-size:var(--fs-12h);line-height:1.45;color:var(--ink-teal-deep);word-break:keep-all}
 .cs-miss{padding:11px 13px;border-radius:12px;background:var(--tint-rose);border:1px solid var(--line-rose);font-size:var(--fs-12h);line-height:1.5;color:var(--ink-rose-3)}
-html[data-theme="dark"] .cs-done{background:var(--surface-2)}
 .consent-withdraw{margin:14px 0 0;font-size:var(--fs-12h);line-height:1.55;color:var(--text-caption);word-break:keep-all}
 #consentSheet .rc-actions{margin-top:14px}
 #consentWithdraw{margin-top:6px;color:var(--ink-rose-3);justify-content:center;width:100%}
@@ -3863,8 +3697,6 @@ html[data-theme="dark"] .cs-done{background:var(--surface-2)}
 .vd-sign .vs-biz{font-size:var(--fs-11h);line-height:1.55;color:var(--text-caption);word-break:keep-all}
 .vd-sign .vs-stamp{flex:0 0 auto;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--line-rose-2);
   display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-11);font-weight:800;color:var(--ink-rose-3);line-height:1.2;transform:rotate(-8deg)}
-html[data-theme="dark"] .vd-money{background:var(--surface-2)}
-html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 
 /* 27-4. 말로 쓰기(30초) — 녹음 중 표시·초안 */
 .voice-block{border-top:1px solid var(--divider);padding-top:11px;margin-top:12px}
@@ -4023,10 +3855,6 @@ html[data-theme="dark"] .vd-notice{background:var(--surface-2)}
 .tut-pvlabel{margin:0 0 8px;font-size:var(--fs-11h);font-weight:800;letter-spacing:.06em;color:var(--text-caption)}
 .tut-pvcard .tut-preview{margin:0}
 .tut-pvcard .tut-seg{margin-top:12px}
-.tut-themepv{display:flex;gap:8px}
-.tut-themepv span{flex:1;border-radius:12px;padding:14px 12px;font-size:var(--fs-12h);font-weight:800;text-align:center;border:1px solid var(--line-2)}
-.tut-themepv .tp-light{background:#fff;color:#0F172A}
-.tut-themepv .tp-dark{background:#0B1119;color:#EEF3FA;border-color:var(--line-strong)}
 
 /* 30-1. 시작 화면 — 히어로 */
 
@@ -4170,7 +3998,6 @@ body{background:var(--canvas-2)}
 body .teacher{border-radius:var(--r-card)!important;border-color:var(--line-card)!important;box-shadow:var(--sh-card)!important;padding:18px}
 body .teacher:hover{border-color:var(--line-card)!important;box-shadow:var(--sh-card-2)!important;transform:none}
 body .teacher:focus-within{border-color:var(--line-blue)!important;box-shadow:var(--sh-card-2)!important}
-html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var(--line-card)!important}
 /* 안쪽 한 단 낮은 면(요약 칸·작은 상자)은 테두리 없이 옅은 회색만 */
 .settle-cell,.t-dist,.p-badge,.status,.tag,.mp-badge,.admin-fact{letter-spacing:-.01em}
 
@@ -4205,7 +4032,6 @@ html[data-theme="dark"] body .teacher{background:var(--surface);border-color:var
 /* 31-5. 버튼 — 52px · 모서리 14px */
 .btn{border-radius:var(--r-btn);min-height:52px;font-size:calc(15.5px * var(--fs-scale));font-weight:800;letter-spacing:-.03em;padding:13px 16px}
 .btn-outline{background:var(--surface);border:1px solid var(--line-ctl);color:var(--ink);box-shadow:none}
-html[data-theme="dark"] .btn-outline{border-color:var(--line-ctl)}
 .btn-outline:active{background:var(--surface-2)}
 .btn-navy{background:var(--grad-brand);box-shadow:0 10px 22px -16px var(--shade-blue)}
 .btn-teal{background:var(--grad-brand);box-shadow:0 10px 22px -16px var(--shade-blue)}
@@ -4222,8 +4048,6 @@ textarea.input{padding:12px 14px;line-height:1.6}
 /* 31-7. 알약·칩·세그먼트 — 같은 높이·같은 모서리 */
 .chip{min-height:36px;border-radius:var(--r-pill);border:1px solid var(--line-card);background:var(--surface);font-size:calc(13px * var(--fs-scale));font-weight:700;color:var(--ink-3);padding:0 13px;box-shadow:none}
 .chip.is-on{background:var(--ink-title);border-color:var(--ink-title);color:var(--on-dark);box-shadow:none}
-html[data-theme="dark"] .chip.is-on{background:var(--blue-strong);border-color:var(--blue-strong);color:#fff}
-html[data-theme="dark"] .pick.is-on,html[data-theme="dark"] .date-chip.is-on,html[data-theme="dark"] .slot.is-on,html[data-theme="dark"] .region-quick button.is-on{background:var(--blue-strong);border-color:var(--blue-strong);color:#fff}
 .pick,.date-chip,.slot,.region-quick button{border-radius:12px;border:1px solid var(--line-card);background:var(--surface);font-weight:700;box-shadow:none}
 .pick.is-on,.date-chip.is-on,.slot.is-on,.region-quick button.is-on{background:var(--ink-title);border-color:var(--ink-title);color:var(--on-dark);box-shadow:none}
 .segmented{background:var(--surface-3);border-radius:12px;padding:3px;gap:3px}
@@ -4237,8 +4061,6 @@ html[data-theme="dark"] .pick.is-on,html[data-theme="dark"] .date-chip.is-on,htm
 body .chip,body .pick,body .region-quick button{border-color:var(--edge-ctl)!important;background:var(--surface)!important;color:var(--ink-3)!important;box-shadow:none!important}
 body .chip.is-on,body .pick.is-on{border-color:transparent!important;background:var(--ink-title)!important;color:var(--on-dark)!important}
 body .chip:disabled,body .pick:disabled{color:var(--ink-faint)!important;background:var(--surface-2)!important}
-html[data-theme="dark"] body .chip,html[data-theme="dark"] body .pick,html[data-theme="dark"] body .region-quick button{background:var(--surface-2)!important;border-color:var(--edge-ctl)!important;color:var(--ink-3)!important}
-html[data-theme="dark"] body .chip.is-on,html[data-theme="dark"] body .pick.is-on{background:var(--blue-strong)!important;color:#fff!important}
 /* 관리자 콘솔 — 흰 면 위의 '처음 안내' 링크 */
 #screen-admin .admin-hero .sec-link{color:var(--ink-link)!important}
 
@@ -4287,7 +4109,6 @@ html[data-theme="dark"] body .chip.is-on,html[data-theme="dark"] body .pick.is-o
 .su-field label{font-size:calc(13px * var(--fs-scale));font-weight:800;color:var(--ink-caption);margin-bottom:7px;letter-spacing:-.01em}
 .su-input{min-height:54px;border-radius:14px;border:1px solid var(--line-ctl);font-size:calc(19px * var(--fs-scale));font-weight:700;padding:0 15px;background:var(--surface)}
 .su-input::placeholder{font-size:calc(17px * var(--fs-scale));color:var(--ink-faint);font-weight:600}
-html[data-theme="dark"] .su-input{border-color:var(--line-ctl)}
 .su-cta{min-height:52px;margin-top:16px;border-radius:14px;font-size:calc(16.5px * var(--fs-scale));font-weight:800;box-shadow:0 12px 24px -18px var(--shade-blue)}
 .su-note{font-size:calc(12.5px * var(--fs-scale));line-height:1.6;color:var(--ink-caption);margin-top:10px}
 .su-prog{margin:4px 0 0}
@@ -4369,7 +4190,6 @@ body.on-mypage #appHeader{display:flex}
 /* 선생님 목록 필터 — 바탕을 옅게 깔고, 고른 것만 진하게(테두리를 없애 눈이 편하게) */
 #screen-teachers .chip{background:var(--surface)!important;border-color:var(--edge-ctl)!important;color:var(--ink-3)!important;font-weight:700;padding:0 13px;min-height:44px;box-shadow:none}
 #screen-teachers .chip.is-on{background:var(--ink-title)!important;color:var(--on-dark)!important;border-color:transparent!important;box-shadow:none}
-html[data-theme="dark"] #screen-teachers .chip.is-on{background:var(--blue-strong)!important;color:#fff!important}
 #screen-teachers .chip:active{transform:none}
 /* 홈 다음 방문 카드 — 다른 카드와 같은 흰 면(파란 띠·파란 그라디언트는 겉는다) */
 #homeSummaryCard{background:var(--surface)!important;border:1px solid var(--line-card)!important;box-shadow:var(--sh-card)!important}
@@ -4633,7 +4453,7 @@ html[data-textsize="xl"] .gate64 .gate-legal{margin-top:6px}
 /* 35. v68 — 애플 × 토스 (Apple × Toss) 전면 리디자인 · 2026-12-02 */
 
 /* 35-0. 토큰은 v45/v63 블록(:root 두 곳)에서 값만 v68로 바뀌었다 — 이름은 그대로다.
-   바탕은 안개 낀 회색, 카드는 순백(다크는 한 단계 밝은 검정), 모서리 22px, 포인트 토스 블루.
+   바탕은 안개 낀 회색, 카드는 순백, 모서리 22px, 포인트 토스 블루(v88 라이트 단일).
    흰 글자가 얹히는 버튼은 AA(4.5:1)를 지키려 한 단계 진한 파랑을 쓴다.
 */
 
@@ -4960,33 +4780,10 @@ body.mode-guest .guest-bar .btn{background:var(--blue-strong)!important;color:#f
 .gate-roles-label{color:var(--ink-caption);font-weight:600;letter-spacing:0;font-size:calc(13.5px * var(--fs-scale))}
 .gate64-tip{margin-top:10px;font-size:calc(13.5px * var(--fs-scale));font-weight:600;color:var(--ink-link)}
 
-/* 35-13. 다크 — 면 대비로 경계를 만든다(테두리 없음) */
-html[data-theme="dark"] .gate{background:var(--surface)}
-html[data-theme="dark"] .app{background:var(--canvas)}
-html[data-theme="dark"] .card,html[data-theme="dark"] body .teacher,html[data-theme="dark"] .mp-list,
-html[data-theme="dark"] .list,html[data-theme="dark"] .g68-rows{background:var(--surface)}
-html[data-theme="dark"] .home-hero{background:transparent;border:0;box-shadow:none}
-html[data-theme="dark"] .home-notice{background:var(--surface);border-bottom:1px solid var(--line-2)}
-html[data-theme="dark"] .home-program-card{background:var(--surface)}
-html[data-theme="dark"] .g68-eval{background:var(--surface)}
-html[data-theme="dark"] .mp-banner,html[data-theme="dark"] .mp-consult{background:var(--surface)}
-html[data-theme="dark"] .mp-gear{background:var(--surface)}
-html[data-theme="dark"] .btn-outline{background:var(--surface);border-color:var(--line-ctl);color:var(--ink)}
-html[data-theme="dark"] .tabbar{background:var(--surface-glass);border-top:1px solid var(--line-2)}
-html[data-theme="dark"] .app-header{background:var(--surface-glass);border-bottom:1px solid var(--line-2)}
-html[data-theme="dark"] .role-card{background:var(--surface)!important}
-/* 다크에서 트랙 위 라벨은 한 단 밝게 — 회색 캡션은 트랙 위에서 4.2:1로 모자란다 */
-:root[data-theme="dark"] body .segmented button{color:var(--ink-2)!important}
-:root[data-theme="dark"] body .chip,:root[data-theme="dark"] body .pick,
-:root[data-theme="dark"] body .region-quick button{color:var(--ink-2)!important}
-html[data-theme="dark"] .role-ico{background:var(--surface-3)!important;color:var(--ink-3)!important}
-
 /* 36. v69 · 마감 패스 (2026.12.02) */
 
 /* 36-1. 위아래 바 — 뒤 내용이 비치지 않게 */
 .tabbar,.app-header,body.on-home #appHeader{background:var(--bar-glass)}
-:root[data-theme="dark"] .tabbar,:root[data-theme="dark"] .app-header,
-:root[data-theme="dark"] body.on-home #appHeader{background:var(--bar-glass)}
 
 /* 36-2. 넓은 화면 — 카드는 내용만큼, 홈 인사는 맨 위 */
 @media(min-width:520px){
@@ -5023,8 +4820,6 @@ body.mode-guest #notifDot{display:none!important}
   border-radius:var(--r-pill)!important;border:0;background:var(--surface)!important;color:var(--ink-3)!important;
   box-shadow:var(--sh-card)!important;font-size:calc(13.5px * var(--fs-scale))!important;font-weight:600}
 #teacherFilters button.is-on{background:var(--ink-title)!important;color:var(--on-dark)!important;box-shadow:none}
-html[data-theme="dark"] #teacherFilters button{background:var(--surface-2)!important;color:var(--ink-2)!important}
-html[data-theme="dark"] #teacherFilters button.is-on{background:var(--blue-strong)!important;color:var(--on-dark)!important}
 @media(min-width:1024px){
   #screen-teachers .tt46-col #teacherFilters{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
   #screen-teachers .tt46-col #teacherFilters button{flex:0 0 auto;white-space:nowrap;padding:0 14px;line-height:1.2}
@@ -5491,12 +5286,27 @@ body.h81-simple #homeBody81.h81-open{display:block}
 .seg82{margin:12px 0 6px;flex-wrap:nowrap;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
 .seg82::-webkit-scrollbar{display:none}
 .seg82>button{flex:0 0 auto;min-height:44px;white-space:nowrap}
-/* 다크에서 파랑 채움 위 글자는 흰색(AA 4.5:1) — 5079줄의 .segmented button 색 규칙보다 우선한다 */
-html[data-theme="dark"] body #journalSeg82 .chip.is-on,
-html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
 .seg82>.chip.is-on{color:var(--on-dark)}
 .jp82{display:none}.jp82.is-on{display:contents}
 .ag82-pane{display:none}.ag82-pane.is-on{display:block}
+/* v88 · 구역 탭 — 화면 구조를 옮기지 않고 고른 구역만 보여 준다(두 열 배치 그대로).
+   .s88-off는 잠근 구역을 통째로 접어 첫 화면 스크롤을 줄인다. */
+.seg88{margin:12px 0 2px;flex-wrap:nowrap;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.seg88::-webkit-scrollbar{display:none}
+.seg88>button{flex:0 0 auto;min-height:44px;white-space:nowrap;font-weight:800}
+.s88-off{display:none!important}
+.s88-coloff{display:none!important}   /* 구역이 통째로 접힌 열은 자리에서 뺀다(넓은 화면 빈칸 방지) */
+.tt46-cols.s88-single{grid-template-columns:1fr!important}   /* 남은 열이 폭을 다 쓴다 */
+.s88-hint{margin:6px 2px 0;font-size:var(--fs-12);color:var(--ink-caption);letter-spacing:-.01em}
+@media print{.s88-off,.s88-coloff{display:block!important}}   /* 종이에서는 접힌 구역도 모두 편다 */
+/* v88 · 가로 슬라이드 카드 — 목록을 세로로 길게 쌓지 않고 손가락으로 넘겨 본다. */
+.rail88{display:flex!important;flex-direction:row!important;gap:10px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none;padding:2px 2px 10px;margin:0 -2px;
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.rail88::-webkit-scrollbar{display:none}
+.rail88 > *{flex:0 0 auto;width:min(78vw,292px);scroll-snap-align:start;background:var(--surface);
+  border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);overflow:hidden}
+@media(min-width:768px){.rail88 > *{width:300px}}
 .h82-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .h82-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:108px;padding:16px;border:1px solid var(--line-card);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card);text-align:left;color:var(--ink)}
 .h82-card b{font-size:var(--t-body);font-weight:800;letter-spacing:-.02em;line-height:1.3}
@@ -5575,10 +5385,6 @@ html[data-theme="dark"] body #adminSeg82 .chip.is-on{color:#fff!important}
 .as82-delta.is-down{color:var(--ink-blue)}
 .as82-summary{margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--t-meta);font-weight:600;color:var(--ink-2);line-height:1.55;word-break:keep-all}
 .as82-summary b{color:var(--ink)}
-
-
-/* v83 · 새 시각 언어 — 포인트 1색 + 중립 계단, 검정은 주요 행동에만, 카드 한 세트 */
-html:not([data-theme="dark"]) body{background:var(--v83-bg)}
 .card,.h81-slide,.h82-card,.h82-tcard,.h81-q,.as81-hist,.as81-ledger,.admin-card,.settle,.rules-card{
   border-radius:var(--v83-r);border-color:transparent;
   box-shadow:var(--v83-shadow);
@@ -6198,6 +6004,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-navy h81-cta" type="button" data-book="eval">방문 재활 신청</button>
           <p class="h81-sub h84-price"><b>90,000</b><span>원</span><em>회당 정찰제 · 첫 방문 평가 무료</em></p>
         </section>
+
+        <!-- v88 · 홈 구역 탭 — 요약과 안내를 한 화면에 다 펼치지 않는다. 첫 화면은 핵심 행동만. -->
+        <div class="segmented seg88" id="homeSeg88" role="tablist" aria-label="홈 구역" data-s88host="home">
+          <button class="chip is-on" type="button" data-s88="home:summary" role="tab" aria-selected="true">내 요약</button>
+          <button class="chip" type="button" data-s88="home:info" role="tab" aria-selected="false">안내 · 선생님</button>
+        </div>
 
         <!-- v82 · 다온더케어 벤치마킹 1차 — 두 갈래 큰 카드 + 빠른 상담 + 우리동네 가로 슬라이드 -->
         <section class="h82-split" aria-label="예약 방법">
@@ -7173,6 +6985,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </button>
       </div>
 
+      <!-- v88 · 내 정보 구역 탭 — 기본 정보와 고객센터를 나눠 첫 화면을 짧게 -->
+      <div class="segmented seg88" id="mypageSeg88" role="tablist" aria-label="내 정보 구역" data-s88host="mypage">
+        <button class="chip is-on" type="button" data-s88="mypage:info" role="tab" aria-selected="true">내 정보</button>
+        <button class="chip" type="button" data-s88="mypage:cs" role="tab" aria-selected="false">고객센터 · 문의</button>
+      </div>
+
       <div class="mp-list">
         <button class="mp-row" type="button" id="mpNotifRow">
           <span>알림함</span>
@@ -7287,6 +7105,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <h1>선생님 홈</h1>
         <p>오늘 방문과 이번 달 정산을 확인하세요.</p>
       </div>
+
+      <!-- v88 · 선생님 홈 구역 탭 — 오늘 / 요청·알림 / 주간·정산을 한 번에 다 펼치지 않는다. -->
+      <div class="segmented seg88" id="tpHometSeg88" role="tablist" aria-label="선생님 홈 구역" data-s88host="tphome">
+        <button class="chip is-on" type="button" data-s88="tphome:today" role="tab" aria-selected="true">오늘</button>
+        <button class="chip" type="button" data-s88="tphome:req" role="tab" aria-selected="false">방문 요청</button>
+        <button class="chip" type="button" data-s88="tphome:week" role="tab" aria-selected="false">이번 주 일정</button>
+      </div>
       <!-- v58 · 선생님이 로그인하면 가장 먼저 보는 '오늘 방문' -->
       <div id="tpToday" class="mt-14"></div>
 
@@ -7313,7 +7138,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div><!-- /tt46-col -->
       <div class="tt46-col">
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="tpReqSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">신규 방문 요청 <span class="fs-meta fw-700 c-blue" id="tpReqCount"></span></h2>
           <button class="sec-link" type="button" data-tab="tp-schedule">전체 보기</button>
@@ -7321,15 +7146,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div id="tpReqList"></div>
       </section>
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="tpSchedSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">이번 주 일정</h2>
           <button class="sec-link" type="button" data-tab="tp-journal">일지 작성</button>
         </div>
-        <div class="list" id="tpSchedMini"></div>
+        <div class="list rail88" id="tpSchedMini"></div>
       </section>
 
-      <p class="fine ta-c mb-6">* 수수료 고정 15,000원 · 회차 완료 D+3 정산 확정 · 월 2회(15일·말일) 지급 · 예시 데이터예요.</p>
+      <p class="fine ta-c mb-6" id="tpHomeFine88">* 수수료 고정 15,000원 · 회차 완료 D+3 정산 확정 · 월 2회(15일·말일) 지급 · 예시 데이터예요.</p>
       </div><!-- /tt46-col -->
       </div><!-- /tt46-cols -->
     </section>
@@ -7344,7 +7169,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v46 · 넓은 화면: 왼쪽 = 대기 요청, 오른쪽 = 확정 방문 -->
       <div class="tt46-cols">
       <div class="tt46-col">
-      <section class="sec mt-14">
+      <section class="sec mt-14" id="tpReqFullSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">대기 중인 요청</h2>
         </div>
@@ -7353,7 +7178,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div><!-- /tt46-col -->
       <div class="tt46-col">
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="tpConfSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">확정된 방문</h2>
           <button class="sec-link" type="button" data-safety-open>안전 안내</button>
@@ -7375,6 +7200,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
 
       <div id="tpJournalLocked" hidden></div>
+
+      <!-- v88 · 일지 구역 탭 — 2분 빠른 일지 / 평가 / 지난 기록을 한 번에 다 펼치지 않는다. -->
+      <div class="segmented seg88" id="tpJournalSeg88" role="tablist" aria-label="일지 작성 구역" data-s88host="tpjournal">
+        <button class="chip is-on" type="button" data-s88="tpjournal:quick" role="tab" aria-selected="true">2분 빠른 일지</button>
+        <button class="chip" type="button" data-s88="tpjournal:assess" role="tab" aria-selected="false">평가 · 목표</button>
+        <button class="chip" type="button" data-s88="tpjournal:record" role="tab" aria-selected="false">수치 · 지난 기록</button>
+      </div>
 
       <div id="tpJournalFormWrap">
         <!-- v46 · 넓은 화면: 왼쪽 = 2분 빠른 일지, 오른쪽 = 평가·메모 일지 -->
@@ -7481,7 +7313,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div><!-- /tt46-col -->
         <div class="tt46-col">
 
-        <div class="card mt-12">
+        <div class="card mt-12" id="tpMeasureCard">
           <div class="jr-form">
             <div class="full">
               <label for="tpPatient">방문 대상</label>
@@ -7514,11 +7346,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div><!-- /tt46-col -->
         </div><!-- /tt46-cols -->
 
-        <section class="sec">
+        <section class="sec" id="tpRecentSec">
           <div class="sec-head mb-8">
             <h2 class="sec-title">최근 기록</h2>
           </div>
-          <div class="jr-list" id="tpJournalList"></div>
+          <div class="jr-list rail88" id="tpJournalList"></div>
         </section>
       </div>
     </section>
@@ -7538,6 +7370,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="page-head">
         <h1>선생님 내 정보</h1>
         <p>자격·서류·정산 정보를 관리하세요.</p>
+      </div>
+
+      <!-- v88 · 선생님 내 정보 구역 탭 — 프로필 / 스케줄 / 서류·정산·설정 -->
+      <div class="segmented seg88" id="tpMypageSeg88" role="tablist" aria-label="선생님 내 정보 구역" data-s88host="tpmypage">
+        <button class="chip is-on" type="button" data-s88="tpmypage:profile" role="tab" aria-selected="true">프로필</button>
+        <button class="chip" type="button" data-s88="tpmypage:schedule" role="tab" aria-selected="false">스케줄</button>
+        <button class="chip" type="button" data-s88="tpmypage:area" role="tab" aria-selected="false">활동 지역</button>
+        <button class="chip" type="button" data-s88="tpmypage:docs" role="tab" aria-selected="false">정산·설정</button>
       </div>
 
       <!-- v46 · 넓은 화면: 왼쪽 = 프로필·가능 시간·서류, 오른쪽 = 정산·설정 -->
@@ -7565,7 +7405,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p class="fine">* 저장하면 매칭 후보(활동 지역 ∩ 가능 시간)에 바로 반영돼요. 관리자가 대신 입력하지 않아요.</p>
       </section>
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="tpDocsSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">자격 · 서류</h2>
           <button class="sec-link" type="button" data-partner="edit">지원서 수정</button>
@@ -7575,7 +7415,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div><!-- /tt46-col -->
       <div class="tt46-col">
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="tpSettleSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">정산 · 수수료</h2>
         </div>
@@ -7583,7 +7423,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="card mt-10" id="tpPoint81"></div>
       </section>
 
-      <section class="sec mt-20 mb-6">
+      <section class="sec mt-20 mb-6" id="tpMenuSec">
         <div class="list">
           <button class="list-item" type="button" data-role-switch="customer">
             <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
@@ -7874,6 +7714,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="admin-stats" id="adminStats"></div>
         <button class="sec-link mt-10" type="button" data-tut-open>처음 안내 다시 보기</button>
       </div>
+
+      <!-- v88 · 관리자 대분류 탭 — 심사·오늘·일정·정산·고객센터·도구를 한 번에 다 펼치지 않는다.
+           위 히어로의 숫자(요약)는 어느 탭에서나 그대로 보인다. -->
+      <div class="segmented seg88" id="adminSeg88" role="tablist" aria-label="관리자 대분류" data-s88host="admin">
+        <button class="chip is-on" type="button" data-s88="admin:today" role="tab" aria-selected="true">오늘</button>
+        <button class="chip" type="button" data-s88="admin:sched" role="tab" aria-selected="false">일정</button>
+        <button class="chip" type="button" data-s88="admin:settle" role="tab" aria-selected="false">정산</button>
+        <button class="chip" type="button" data-s88="admin:cs" role="tab" aria-selected="false">상담</button>
+        <button class="chip" type="button" data-s88="admin:tools" role="tab" aria-selected="false">도구</button>
+      </div>
+      <p class="s88-hint" id="adminSeg88Hint">한 번에 한 구역만 보여요. 탭을 눌러 구역을 바꾸세요.</p>
       <!-- v87 · 고객센터 운영(상담·후기·알림톡) — 관리자 역할이면 바로 보인다.
            상담 접수·후기 승인·알림톡 문안을 한 자리에서. 실제 발송·API 호출은 없다. -->
       <section class="sec mt-20" id="adminCs87" aria-label="고객센터 운영">
@@ -8211,7 +8062,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </section>
 
-      <section class="sec mt-20">
+      <section class="sec mt-20" id="adminVerifySec" aria-label="심사 대기">
         <div class="sec-head mb-10">
           <div>
             <h2 class="sec-title">심사 대기</h2>
@@ -8222,14 +8073,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="admin-queue" id="adminQueue"></div>
       </section>
 
-      <section class="sec mt-22">
+      <section class="sec mt-22" id="adminRecentSec">
         <div class="sec-head mb-9">
           <h2 class="sec-title">최근 처리</h2>
         </div>
-        <div class="admin-recent" id="adminRecent"></div>
+        <div class="admin-recent rail88" id="adminRecent"></div>
       </section>
 
-      <p class="fine mb-6">* 시연용 콘솔이에요. 실제 면허 진위 조회와 범죄경력조회는 하지 않아요.</p>
+      <p class="fine mb-6" id="adminFine88">* 시연용 콘솔이에요. 실제 면허 진위 조회와 범죄경력조회는 하지 않아요.</p>
       </div><!-- /tt46-col (오늘 할 일·큐) -->
       </div><!-- /tt46-cols -->
     </section>
@@ -9292,21 +9143,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="fine" id="mpTextNote">휴대폰 설정의 글자 크기와 함께 적용돼요. 화면이 좁으면 카드가 세로로 늘어나요.</p>
         </section>
 
-        <!-- v45 · 화면 테마(시스템·라이트·다크): 밤에 보는 보호자·선생님을 위해.
-             설정은 이 기기에 저장되고, 첫 페인트 전에 적용되며, '시스템'이면 기기 설정을 따라간다. -->
-        <section class="card mp-text-card mp-theme-card set-card" id="mpThemeCard" aria-labelledby="mpThemeTitle">
-          <div class="card-head mb-6">
-            <h2 id="mpThemeTitle">화면 테마</h2>
-            <span class="fs-micro c-cap" id="mpThemeHint">시스템</span>
-          </div>
-          <div class="segmented" id="mpTheme" role="radiogroup" aria-label="화면 테마">
-            <button type="button" role="radio" data-theme-opt="system" aria-checked="true">시스템</button>
-            <button type="button" role="radio" data-theme-opt="light" aria-checked="false">라이트</button>
-            <button type="button" role="radio" data-theme-opt="dark" aria-checked="false">다크</button>
-          </div>
-          <p class="mp-text-preview" id="mpThemePreview" aria-hidden="true">가나다 ABC 123 · 방문 일지 2분 작성</p>
-          <p class="fine" id="mpThemeNote">기기가 다크 모드면 '시스템'에서 자동으로 어두운 화면이 돼요. 이 기기에만 저장돼요.</p>
-        </section>
+        <!-- v88 · 화면 테마 선택은 없앴다 — 라이트 화면 하나로 쓴다. -->
       </section>
 
       <section class="set-sec" aria-labelledby="setAcctTitle">
@@ -9396,7 +9233,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="tut-free"><span aria-hidden="true">✓</span> 첫 1:1 방문 평가는 무료예요</p>
         </section>
         <section class="tut-step" data-tut-step="2">
-          <p class="tut-eyebrow">2 / 3 · 화면</p>
+          <p class="tut-eyebrow">2 / 2 · 화면</p>
           <h2 class="tut-title">글자 크기를 골라 주세요</h2>
           <p class="tut-desc">지금 고르면 바로 적용돼요. 언제든 설정에서 바꿀 수 있어요.</p>
           <div class="tut-pvcard">
@@ -9409,24 +9246,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </div>
           </div>
         </section>
-        <section class="tut-step" data-tut-step="3">
-          <p class="tut-eyebrow">3 / 3 · 화면</p>
-          <h2 class="tut-title">화면 테마를 골라 주세요</h2>
-          <p class="tut-desc">밤에는 다크, 평소엔 라이트. '시스템'은 기기 설정을 따라가요.</p>
-          <div class="tut-pvcard">
-            <div class="tut-themepv" aria-hidden="true"><span class="tp-light">라이트</span><span class="tp-dark">다크</span></div>
-          <div class="segmented tut-seg" id="tutTheme" role="radiogroup" aria-label="화면 테마">
-            <button type="button" role="radio" data-tut-theme="system" aria-checked="true">시스템</button>
-            <button type="button" role="radio" data-tut-theme="light" aria-checked="false">라이트</button>
-            <button type="button" role="radio" data-tut-theme="dark" aria-checked="false">다크</button>
-          </div>
-          </div>
-          <p class="tut-note">고른 설정은 이 기기에 저장돼요. 설정(톱니바퀴)에서 다시 바꿀 수 있어요.</p>
-        </section>
       </div>
     </div>
     <div class="tut-bottom">
-      <div class="tut-dots" id="tutDots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      <div class="tut-dots" id="tutDots" aria-hidden="true"><i class="is-on"></i><i></i></div>
       <p class="sr-only" id="tutLive" role="status" aria-live="polite"></p>
       <div class="tut-btns">
         <button class="btn btn-ghost" type="button" data-tut-prev hidden>이전</button>
@@ -23977,7 +23800,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       'th,td{border-bottom:1px solid #E5E7EB;padding:6px 4px;text-align:left;vertical-align:top}' +
       'th{color:var(--ink-caption-2);font-weight:600}td.r,th.r{text-align:right}.k{color:var(--ink-caption-2);font-size:9.5px}' +
       '.tot{font-weight:700}.sum{border:1px solid #E5E7EB;border-radius:8px;padding:10px;margin-top:12px;font-size:11px}' +
-      '.sum b{float:right}.note{color:var(--ink-caption-2);font-size:10px;margin-top:12px}clear{display:block;clear:both}</style></head><body>' +
+      '.sum b{float:right}.note{color:var(--ink-caption-2);font-size:10px;margin-top:12px}clear{display:block;clear:both}}</style></head><body>' +
       '<h1>똑똑쌤 정산 명세서</h1>' +
       '<p class="sub">' + esc(s.teacherName || '선생님') + ' 선생님 · ' + esc(s.monthLabel) + ' · 발급 ' + esc(TtFmt.dateFull(s.todayIso)) + '</p>' +
       '<p class="sub">' + esc(s.rule.label) + ' · 플랫폼 수수료 고정 15,000원</p>' +
@@ -27340,79 +27163,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   } catch (e) {}
   renderTextSize();
 
-  /* ================= v45 · 화면 테마(시스템 / 라이트 / 다크) =================
-     색은 전부 토큰(:root / :root[data-theme="dark"])에 있으므로,
-     여기서는 html의 data-theme만 바꾼다 — 화면 코드는 테마를 모른다.
-     · 첫 페인트 전 적용: <head>의 부트 스크립트(깜빡임 없음)
-     · '시스템'이면 prefers-color-scheme을 따라가고, 기기 설정이 바뀌면 즉시 반영
-     · 브라우저 크롬(주소창) 색은 meta[theme-color]로 함께 바꿔준다 */
-  var THEME_KEY = 'ttokttok_theme_v1';
-  var THEME_LABEL = { system: '시스템', light: '라이트', dark: '다크' };
-  var THEME_COLOR = { dark: '#0B1119', light: '#F7F8FA' };
-  function themePref() {
-    var v = 'system';
-    try { v = SafeStorage.getItem(THEME_KEY) || 'system'; } catch (e) { v = 'system'; }
-    return THEME_LABEL[v] ? v : 'system';
-  }
-  function systemDark() {
-    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
-  }
-  function resolvedTheme(pref) {
-    var p = THEME_LABEL[pref] ? pref : themePref();
-    if (p === 'dark') return 'dark';
-    if (p === 'light') return 'light';
-    return systemDark() ? 'dark' : 'light';
-  }
-  function applyThemeAttrs(pref, resolved) {
-    var root = document.documentElement;
-    root.setAttribute('data-theme', resolved);
-    root.setAttribute('data-theme-pref', pref);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', THEME_COLOR[resolved] || THEME_COLOR.light);
-  }
-  function renderTheme() {
-    var pref = themePref();
-    var resolved = resolvedTheme(pref);
-    applyThemeAttrs(pref, resolved);
-    var box = $('#mpTheme');
-    if (box) {
-      var btns = box.querySelectorAll('[data-theme-opt]');
-      for (var i = 0; i < btns.length; i++) {
-        var on = btns[i].getAttribute('data-theme-opt') === pref;
-        btns[i].classList.toggle('is-on', on);
-        btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
-      }
-    }
-    var hint = $('#mpThemeHint');
-    if (hint) hint.textContent = pref === 'system' ? ('시스템 · ' + THEME_LABEL[resolved]) : THEME_LABEL[pref];
-    try {
-      window.__ttokttokTheme = {
-        version: 'v45', key: THEME_KEY, pref: pref, resolved: resolved,
-        options: ['system', 'light', 'dark'], label: THEME_LABEL[pref],
-        systemDark: systemDark(), colorScheme: getComputedStyle(document.documentElement).colorScheme
-      };
-    } catch (e) {}
-    return resolved;
-  }
-  function setTheme(pref, announce) {
-    var key = THEME_LABEL[pref] ? pref : 'system';
-    try { SafeStorage.setItem(THEME_KEY, key); } catch (e) {}
-    renderTheme();
-    if (announce) {
-      var r = resolvedTheme(key);
-      toast('화면 테마를 ' + THEME_LABEL[key] + (key === 'system' ? '(' + THEME_LABEL[r] + ')' : '') + '(으)로 바꿨어요.');
-    }
-    return renderTheme();
-  }
-  try {
-    if (window.matchMedia) {
-      var _mqDark = window.matchMedia('(prefers-color-scheme: dark)');
-      var _onScheme = function () { if (themePref() === 'system') renderTheme(); };
-      if (_mqDark.addEventListener) _mqDark.addEventListener('change', _onScheme);
-      else if (_mqDark.addListener) _mqDark.addListener(_onScheme);
-    }
-  } catch (e) {}
-  renderTheme();
+  /* v88 · 나이트(다크) 모드 제거 — 화면 테마를 바꾸는 코드·저장값·기기 설정 감지는 쓰지 않는다. */
 
   /* ================= v24 접근성: 시트 포커스 이동·복귀 =================
      시트/모달이 열리면 그 안으로 초점을 옮겨 키보드·스크린리더가 내용을 읽게 하고,
@@ -28008,8 +27759,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('#mpInquiry')) { if (typeof cs87Open === 'function') cs87Open({ view: 'list' }); else openChat('park', { as: 'customer', support: true }); return; }
     var textBtn = e.target.closest('#mpTextSize [data-textsize]');
     if (textBtn) { setTextSize(textBtn.getAttribute('data-textsize'), true); return; }
-    var themeBtn = e.target.closest('#mpTheme [data-theme-opt]');
-    if (themeBtn) { setTheme(themeBtn.getAttribute('data-theme-opt'), true); return; }
     /* 시트 안의 이동 버튼은 시트를 닫고 이동한다 */
     if (e.target.closest('#accountSheet [data-book], #accountSheet [data-go]')) closeSheetEl('#accountSheet');
     if (e.target.closest('#roleSheet [data-role-switch], #roleSheet [data-admin-open]')) closeSheetEl('#roleSheet');
@@ -34637,7 +34386,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function printDoc(kind) {
       var doc = contractDocs()[kind], signed = latestContract(kind);
       var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(doc.title) + '</title>' +
-        '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0F172A;margin:32px;line-height:1.7;font-size:12px}h1{font-size:18px;margin:0 0 4px}.meta{color:#475569;font-size:11px;margin-bottom:18px}ol{padding-left:18px}li{margin-bottom:7px}.sign{margin-top:26px;padding:14px;border:1px dashed #94A3B8;border-radius:8px}.sign b{font-size:14px}.foot{margin-top:24px;color:#475569;font-size:10px}</style></head><body>' +
+        '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0F172A;margin:32px;line-height:1.7;font-size:12px}h1{font-size:18px;margin:0 0 4px}.meta{color:#475569;font-size:11px;margin-bottom:18px}ol{padding-left:18px}li{margin-bottom:7px}.sign{margin-top:26px;padding:14px;border:1px dashed #94A3B8;border-radius:8px}.sign b{font-size:14px}.foot{margin-top:24px;color:#475569;font-size:10px}}</style></head><body>' +
         '<h1>' + esc(doc.title) + '</h1><p class="meta">문서 ' + esc(doc.version) + ' · 똑똑쌤 (대표 임현수) · 상호 똑똑쌤 · 문의 031-919-8577</p>' +
         '<ol>' + doc.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
         (signed ? '<div class="sign"><b>전자 서명 · ' + esc(signed.signedName) + '</b><br>' + esc(stampOf(signed.at)) + ' · 확인번호 ' + esc(signed.code || '-') + '</div>' : '<div class="sign">서명 전 문서입니다.</div>') +
@@ -34992,6 +34741,131 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return { journal: journal, admin: admin };
   })();
   try { window.__ttSeg82 = TT_SEG82; } catch (e) {}
+
+  /* ===================================================================
+     v88 · 구역 탭 — "모든 페이지가 너무 스크롤 많은 것보다는 버튼형, 슬라이드,
+     한눈에 보는 구조로"(2026-12-08 20:33 대표님 지시).
+
+     화면 구조(두 열·카드 순서)는 그대로 두고, 고른 구역의 섹션만 보여 준다.
+     - 구역 정의: MAP[key].groups[tab] = 섹션 선택자 목록
+     - 잠근 구역은 class s88-off(display:none!important)로 접는다
+     - 탭 버튼은 data-s88="key:tab" — role=tab / aria-selected 동기화
+     - 탭 선택은 이 실행 동안만 기억한다(새로 고치면 기본 구역)
+     =================================================================== */
+  var SEG88 = (function () {
+    var MAP = {
+      home: { def: 'summary', groups: {
+        summary: ['#homeSimple81 .h82-split', '#homeSimple81 .h82-consult', '#homeSimple81 .h87-cs-link',
+                  '#homeSimple81 .h81-quick', '#homeSimple81 .h81-carousel', '#homeSimple81 .h81-more'],
+        info: ['#homeSimple81 .h84-cmp', '#homeSimple81 .h82-near', '#homeSimple81 #homeReviews87',
+               '#homeSimple81 .h87-links']
+      } },
+      mypage: { def: 'info', groups: {
+        info: ['#screen-mypage .mp-top', '#screen-mypage .mp-list'],
+        cs: ['#screen-mypage .cs-center', '#screen-mypage #callBookingCard',
+             '#screen-mypage .mp-consult', '#screen-mypage .mp-fine']
+      } },
+      tphome: { def: 'today', groups: {
+        today: ['#tpToday', '#tpHero', '#tpStatusCard', '#tpSettle', '#tpNotifSec'],
+        req: ['#tpReqSec'],
+        week: ['#tpSchedSec', '#tpHomeFine88']
+      } },
+      tpjournal: { def: 'quick', groups: {
+        quick: ['#tpQuickCard'],
+        assess: ['#tpGoalCard', '#as81TeacherCard'],
+        record: ['#tpMeasureCard', '#tpRecentSec']
+      } },
+      tpmypage: { def: 'profile', groups: {
+        profile: ['#tpProfile', '#tpDocsSec'],
+        schedule: ['#tpRegularSec'],
+        area: ['#tpAvailSec'],
+        docs: ['#tpSettleSec', '#tpMenuSec']
+      } },
+      admin: { def: 'today', groups: {
+        today: ['#adminVerifySec', '#adminOpsSec', '#adminResvSec', '#adminFine88'],
+        sched: ['#adminSchedSec', '#adminCallbackSec', '#adminNoticeSec', '#adminReminderSec'],
+        settle: ['#adminMetricsSec', '#adminSettleSec', '#adminAll80'],
+        cs: ['#adminCs87'],
+        tools: ['#adminRecentSec', '#adminSkelSec', '#adminHomeStageSec', '#adminBackupSec']
+      } }
+    };
+    var state = {};
+    var LABEL = {
+      home: '홈', mypage: '내 정보', tphome: '선생님 홈', tpschedule: '일정', tpjournal: '일지',
+      tpmypage: '선생님 내 정보', admin: '관리자'
+    };
+    function allSelectors(m) {
+      var out = [];
+      for (var g in m.groups) if (Object.prototype.hasOwnProperty.call(m.groups, g)) out = out.concat(m.groups[g]);
+      return out;
+    }
+    function apply(key, tab, opts) {
+      var m = MAP[key];
+      if (!m) return false;
+      var t = m.groups[tab] ? tab : m.def;
+      allSelectors(m).forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.classList.add('s88-off'); });
+      });
+      m.groups[t].forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.classList.remove('s88-off'); });
+      });
+      var btns = document.querySelectorAll('[data-s88^="' + key + ':"]');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-s88') === key + ':' + t;
+        btns[i].classList.toggle('is-on', on);
+        btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        btns[i].setAttribute('tabindex', on ? '0' : '-1');
+      }
+      state[key] = t;
+      /* 넓은 화면 두 열: 내용이 전부 접힌 열은 숨기고 남은 열이 폭을 채우게 */
+      try {
+        var host0 = document.querySelector('[data-s88host="' + key + '"]');
+        var scope = host0 ? host0.closest('.screen') : null;
+        var colList = scope ? scope.querySelectorAll('.tt46-col') : [];
+        for (var c = 0; c < colList.length; c++) {
+          var kids = colList[c].children, any = false;
+          for (var k = 0; k < kids.length; k++) {
+            if (!kids[k].classList.contains('s88-off')) { any = true; break; }
+          }
+          colList[c].classList.toggle('s88-coloff', !any);
+        }
+        /* 열이 하나만 남으면 그 열이 전체 폭을 쓴다 */
+        if (scope) {
+          var grids = scope.querySelectorAll('.tt46-cols');
+          for (var gi = 0; gi < grids.length; gi++) {
+            var vis = 0;
+            for (var ci = 0; ci < grids[gi].children.length; ci++) {
+              if (!grids[gi].children[ci].classList.contains('s88-coloff')) vis++;
+            }
+            grids[gi].classList.toggle('s88-single', vis <= 1);
+          }
+        }
+      } catch (e) {}
+      try {
+        if (!opts || !opts.silent) {
+          var host = document.querySelector('[data-s88host="' + key + '"]');
+          if (host) host.setAttribute('data-s88-tab', t);
+        }
+      } catch (e) {}
+      return true;
+    }
+    function ready(key) { apply(key, state[key] || (MAP[key] && MAP[key].def)); }
+    function all() { for (var k in MAP) if (Object.prototype.hasOwnProperty.call(MAP, k)) ready(k); }
+    function current(key) { return state[key] || (MAP[key] && MAP[key].def); }
+    return { apply: apply, all: all, current: current, map: MAP, label: LABEL };
+  })();
+  try { window.__ttSeg88 = SEG88; } catch (e) {}
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-s88]');
+    if (!b) return;
+    var v = (b.getAttribute('data-s88') || '').split(':');
+    if (v.length !== 2) return;
+    e.preventDefault();
+    SEG88.apply(v[0], v[1]);
+  }, true);
 
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -36209,6 +36083,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       TTMain();        /* 성공 — 바인딩·첫 화면 렌더 완료, 나머지는 유휴 렌더로 예약됨 */
       try { if (window.__ttokttokInit86) window.__ttokttokInit86(); } catch (e86) { reportError(e86); }
       try { if (window.__ttokttokInit87) window.__ttokttokInit87(); } catch (e87) { reportError(e87); }
+      try { if (window.__ttSeg88) window.__ttSeg88.all(); } catch (e88) { reportError(e88); }  /* v88 · 구역 탭 기본값 */
       try { applyBizInfo(); } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
       try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */
@@ -37738,19 +37613,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function tutSync() {
     var el = D.documentElement;
     var ts = el.getAttribute('data-textsize') || 'md';
-    var th = 'system';
-    try { th = W.localStorage.getItem('ttokttok_theme_v1') || 'system'; } catch (e) {}
     var sb = D.querySelectorAll('#tutTextSize [data-tut-size]');
     for (var i = 0; i < sb.length; i++) {
       var on = sb[i].getAttribute('data-tut-size') === ts;
       sb[i].classList.toggle('is-on', on);
       sb[i].setAttribute('aria-checked', on ? 'true' : 'false');
-    }
-    var tb = D.querySelectorAll('#tutTheme [data-tut-theme]');
-    for (var j = 0; j < tb.length; j++) {
-      var on2 = tb[j].getAttribute('data-tut-theme') === th;
-      tb[j].classList.toggle('is-on', on2);
-      tb[j].setAttribute('aria-checked', on2 ? 'true' : 'false');
     }
   }
   /* v58 · 처음 안내는 지금 역할의 말로 — 보호자/선생님/관리자 */
@@ -37800,9 +37667,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (live) { live.textContent = ''; setTimeout(function () { live.textContent = (i + 1) + ' / ' + n + ' 단계'; }, 40); }
     tutSync();
     /* v57 · 닫힌 채(display:none) 잰 알약은 0px이었다 — 열린 뒤·단계가 바뀔 때 다시 잰다. */
-    var s1 = q('tutTextSize'), s2 = q('tutTheme');
+    var s1 = q('tutTextSize');
     if (s1) segSync(s1);
-    if (s2) segSync(s2);
   }
   function tutOpen(markOnClose) {
     var el = q('tutorial');
@@ -37818,9 +37684,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     setTimeout(function () {
       var h = q('tutTitle');
       if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
-      var s1 = q('tutTextSize'), s2 = q('tutTheme');
+      var s1 = q('tutTextSize');
       if (s1) segSync(s1);
-      if (s2) segSync(s2);
     }, 80);
     el.__tutMark = !!markOnClose;
     return true;
@@ -37888,14 +37753,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var v = sb.getAttribute('data-tut-size');
       var btn = D.querySelector('#mpTextSize [data-textsize="' + v + '"]');
       if (btn) btn.click();
-      tutSync();
-      return;
-    }
-    var tb = t.closest('#tutTheme [data-tut-theme]');
-    if (tb) {
-      var v2 = tb.getAttribute('data-tut-theme');
-      var btn2 = D.querySelector('#mpTheme [data-theme-opt="' + v2 + '"]');
-      if (btn2) btn2.click();
       tutSync();
       return;
     }

@@ -92,9 +92,9 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
-  ok('A3 v45 테마 훅 유지', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45');
+  ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
   ok('A5 v47 스켈레톤 훅 노출', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47', w.__ttokttokSkeleton);
   ok('A6 스켈레톤 기본값은 꺼짐', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.on === false);

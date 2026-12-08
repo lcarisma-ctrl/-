@@ -73,7 +73,8 @@ def main():
     widths = [w for w in WIDTHS if (not quick or w[0] in (375, 1280))]
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
-        for theme in ("light", "dark"):
+        # v88 · 라이트 단일 — 옛 다크 저장값이 남은 경우까지 같은 기준으로 한 번 더 잰다.
+        for theme in ("light", "darkvalue"):
             for scale in ("md", "lg", "xl"):
                 for w, h, mob in widths:
                     ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
@@ -82,7 +83,7 @@ def main():
                         "try{localStorage.setItem('ttokttok_theme_v1','%s');"
                         "localStorage.setItem('ttokttok_textsize_v1','%s');"
                         "localStorage.setItem('ttokttok_skel_v1','1');"
-                        "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+                        "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % ("dark" if theme == "darkvalue" else theme, scale))
                     page = ctx.new_page()
                     errs = []
                     page.on("pageerror", lambda e: errs.append(str(e)))

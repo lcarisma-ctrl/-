@@ -65,7 +65,7 @@ async function run() {
 
   /* ── 1) 버전·CSS 절 ─────────────────────────────────────────── */
   const V_AT = STYLE.indexOf('25. v57');
-  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v57 CSS 절이 v56 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('24. v56'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
@@ -103,7 +103,7 @@ async function run() {
   ok('D2 보이는 알약은 폭을 가진다', pillOn.length === 0, pillOn.length);
 
   /* 치수를 흉내 내 segSync의 두 가드(0px·숨은 폭)를 단위로 확인 */
-  const tseg = $('#mpTheme');
+  const tseg = $('#mpTextSize');
   const tbtn = tseg.querySelector('button[aria-checked="true"]');
   ['offsetWidth', 'offsetHeight', 'offsetLeft', 'offsetTop'].forEach((k) => {
     const val = { offsetWidth: 88, offsetHeight: 44, offsetLeft: 0, offsetTop: 0 }[k];
@@ -131,7 +131,7 @@ async function run() {
     tseg.className);
 
   /* ── 5) 단계 이동·세로 드래그·Escape ────────────────────────── */
-  ok('E1 1단계로 열린다', G().tutorial().step === 1 && G().tutorial().total === 3);
+  ok('E1 1단계로 열린다(v88 2단계)', G().tutorial().step === 1 && G().tutorial().total === 2, G().tutorial());
   const view = $('#tutView');
   const fire = (type, x, y) => view.dispatchEvent(new w.MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y }));
   fire('pointerdown', 200, 300);
@@ -144,7 +144,7 @@ async function run() {
   ok('E3 가로 드래그면 다음 단계', G().tutorial().step === 2, G().tutorial().step);
   doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
   await sleep(100);
-  ok('E4 오른쪽 화살표 → 3단계', G().tutorial().step === 3, G().tutorial().step);
+  ok('E4 마지막(2) 단계에서는 더 넘어가지 않는다', G().tutorial().step === 2, G().tutorial().step);
   doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
   await sleep(200);
   ok('E5 Escape → 닫힘', !G().tutorial().open);
@@ -158,7 +158,7 @@ async function run() {
   ok('F1 톱니바퀴 → 설정 시트', $('#settingsSheet').classList.contains('is-open'));
   /* v87 · 알림·안내에 문의·건의 / 불만·환불 접수 / 카카오톡 상담 3줄 추가(13줄) */
   ok('F2 설정 줄 13개(계정 4·알림/안내 8)', $$('#settingsSheet .set-row').length === 13, $$('#settingsSheet .set-row').length);
-  ok('F3 글자 크기·테마 칸', $$('#mpTextSize [data-textsize]').length === 3 && $$('#mpTheme [data-theme-opt]').length === 3);
+  ok('F3 글자 크기 3칸(테마 칸은 v88에서 제거)', $$('#mpTextSize [data-textsize]').length === 3 && !$('#mpTheme'));
 
   /* ── 7) 정책 숫자는 그대로 ──────────────────────────────────── */
   const M = w.__ttokttokModel || {};

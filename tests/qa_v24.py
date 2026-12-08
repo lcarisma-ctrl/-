@@ -339,6 +339,17 @@ def nav_tab(page, tab):
     page.wait_for_timeout(220)
 
 
+def seg88(page, key, name, wait=320):
+    """v88 · 구역 탭 전환(보호자 내 정보·선생님 홈·일지·내 정보)."""
+    page.evaluate("""(a) => { const b = document.querySelector('[data-s88="' + a[0] + ':' + a[1] + '"]'); if (b) b.click(); }""", [key, name])
+    page.wait_for_timeout(wait)
+
+
+def admin_tab(page, name, wait=320):
+    """v88 · 관리자 구역 탭(오늘·일정·정산·상담·도구)."""
+    seg88(page, "admin", name, wait)
+
+
 def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=None, theme=None):
     browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
     ctx = browser.new_context(
@@ -358,7 +369,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
         # v42 · 사용자 글자 크기(보통·크게·아주 크게)로 열어 같은 전수 점검을 다시 돈다.
         ctx.add_init_script("try{localStorage.setItem('ttokttok_textsize_v1','%s')}catch(e){}" % textsize)
     if theme:
-        # v45 · 화면 테마(light/dark). 부트 스크립트가 첫 페인트 전에 적용한다.
+        # v88 · 나이트(다크) 모드 제거 — 옛 저장값이 남아 있어도 화면은 늘 라이트여야 한다.
         ctx.add_init_script("try{localStorage.setItem('ttokttok_theme_v1','%s')}catch(e){}" % theme)
     page = ctx.new_page()
     errors = []
@@ -518,6 +529,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # v68 · 카드는 예약 화면이 아니라 내 정보 > 고객센터에 있다(예약 화면은 입력에만 집중).
     nav_tab(page, "mypage")
     page.wait_for_timeout(220)
+    seg88(page, "mypage", "cs")
     ok(tag + "v60 전화 예약 카드(내 정보 > 고객센터)", page.is_visible("#callBookingCard"))
     page.eval_on_selector("#callBookingOpen", "el => el.click()")
     page.wait_for_timeout(320)
@@ -729,6 +741,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # v60 · ④ 선생님 목표 카드·2분 일지 점수 칩
     nav_tab(page, "tp-journal")
     page.wait_for_timeout(220)
+    seg88(page, "tpjournal", "assess")
     ok(tag + "v60 선생님 목표 카드·점수 칩", page.is_visible("#tpGoalCard") and
        page.eval_on_selector_all("#tpGoalBody .goal-row", "els => els.length") == 3 and
        page.eval_on_selector_all("#qlGoals [data-qgoal]", "els => els.length") == 15)
@@ -748,7 +761,10 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     audit(page, "admin", tag, buckets)
     ok(tag + "관리자 콘솔 가로 넘침 없음", not [x for x in buckets['overflow'] if x.startswith('admin ::')],
        [x for x in buckets['overflow'] if x.startswith('admin ::')][:3])
-    ok(tag + "관리자 백업 카드·큐 렌더", page.is_visible("#adminBackupSec") and page.is_visible("#adminResvSec"))
+    ok(tag + "관리자 예약 큐 렌더", page.is_visible("#adminResvSec"))
+    admin_tab(page, "tools")
+    ok(tag + "관리자 백업 카드 렌더", page.is_visible("#adminBackupSec"))
+    admin_tab(page, "sched")
     ok(tag + "v60 관리자 콜백 큐 렌더(행·상태 칩)", page.is_visible("#adminCallbackSec") and
        page.eval_on_selector_all("#adminCallbackQueue [data-cb]", "els => els.length") >= 1 and
        "대기" in page.inner_text("#adminCallbackCounts"))
@@ -756,6 +772,7 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     ok(tag + "v27 관리자 리마인드 미리보기 보드 렌더",
        page.is_visible("#adminReminderSec") and page.eval_on_selector_all("#adminReminderQueue [data-reminder]", "els => els.length") >= 1)
     # v28 · 운영 지표 대시보드(기간 칩·KPI·지역·SLA)
+    admin_tab(page, "settle")
     ok(tag + "v28 운영 지표 섹션·KPI 6장", page.is_visible("#adminMetricsSec") and
        page.eval_on_selector_all("#adminMetricsKpis [data-kpi]", "els => els.length") == 6 and
        page.eval_on_selector_all("#adminMetricsPeriods [data-metrics-period]", "els => els.length") == 3)
@@ -1111,16 +1128,16 @@ def main():
             perf["390-xl"] = run_viewport(p, "390-xl", 390, 844, mobile=True, textsize="xl")
             perf["320-xl"] = run_viewport(p, "320-xl", 320, 568, mobile=True, textsize="xl")
         if part in ("all", "5"):
-            # v45 · 다크 모드에서도 같은 전수 점검(넘침·터치·이름·오류)을 통과해야 한다.
-            perf["390-dark"] = run_viewport(p, "390-dark", 390, 844, mobile=True, theme="dark")
-            perf["320-dark"] = run_viewport(p, "320-dark", 320, 568, mobile=True, theme="dark")
+            # v88 · 옛 다크 저장값이 남은 기기에서도 라이트 화면으로 같은 전수 점검을 통과해야 한다.
+            perf["390-darkvalue"] = run_viewport(p, "390-darkvalue", 390, 844, mobile=True, theme="dark")
+            perf["320-darkvalue"] = run_viewport(p, "320-darkvalue", 320, 568, mobile=True, theme="dark")
         if part in ("all", "6"):
             # v46 · 태블릿 768(세로) — 앱 폭 720·카드 두 열·시트 640에서도 같은 점검을 통과해야 한다.
             perf["768"] = run_viewport(p, "768", 768, 1024, mobile=True)
         if part in ("all", "7"):
-            # v47 · 작은 데스크톱 1024(레일 + 카드 두 열)와 다크 1280(3칸·스켈레톤)도 같은 점검을 통과해야 한다.
+            # v47 · 작은 데스크톱 1024(레일 + 카드 두 열)와 1280(3칸·스켈레톤)도 같은 점검을 통과해야 한다.
             perf["1024"] = run_viewport(p, "1024", 1024, 900, mobile=False)
-            perf["1280-dark"] = run_viewport(p, "1280-dark", 1280, 900, mobile=False, theme="dark")
+            perf["1280-darkvalue"] = run_viewport(p, "1280-darkvalue", 1280, 900, mobile=False, theme="dark")
         if part in ("all", "8"):
             # v48 · 휴대폰 가로모드(짧은 화면) — 430px 우편함을 없애고 헤더·탭바를 줄인 뒤에도
             #        전 화면이 가로로 넘치지 않고, 시트·버튼이 화면 안에서 눌리는지 본다.

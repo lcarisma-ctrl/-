@@ -1,6 +1,9 @@
 /*
- * 똑똑쌤 v45 — 다크 모드·색상 토큰 검증 (jsdom)
- * 실행: cd projects/ttokttok-app/tests && node --max-old-space-size=2600 app.v45.test.js
+ * 똑똑쌤 v88 — 라이트 단일 화면·색상 토큰 검증 (jsdom)
+ *   v45~v87은 '라이트·다크 두 테마'를 계약으로 삼았다. 2026-12-08 20:31 대표님 지시
+ *   ("똑똑샘 나이트 모드 하지말자")로 다크를 없앴으므로, 이 묶음은 같은 자리에서
+ *   '밝은 라이트 화면 하나'를 계약으로 검사한다(파일 이름은 게이트·CI 등록 때문에 그대로).
+ * 실행: cd tests && node --max-old-space-size=2600 app.v45.test.js
  */
 const fs = require('fs');
 const path = require('path');
@@ -37,7 +40,6 @@ function tokensOf(block) {
   return out;
 }
 const LIGHT = tokensOf(rootBlock(':root{'));
-const DARK = tokensOf(rootBlock(':root[data-theme="dark"]'));
 
 function rgbOf(v) {
   v = String(v).trim();
@@ -71,7 +73,7 @@ function ratio(fgHex, bgHex) {
   const fg = rgbOf(fgHex), bg = rgbOf(bgHex);
   if (!fg || !bg) return 0;
   const f = fg[3] < 1 ? over(fg, bg) : fg;
-  const b = bg[3] < 1 ? over(bg, [11, 17, 25, 1]) : bg;
+  const b = bg[3] < 1 ? over(bg, [247, 248, 250, 1]) : bg;
   const l1 = lum(f), l2 = lum(b);
   const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
   return (hi + 0.05) / (lo + 0.05);
@@ -96,13 +98,12 @@ function makeDom(opts) {
       FixedDate.parse = RealDate.parse;
       FixedDate.UTC = RealDate.UTC;
       window.Date = FixedDate;
-      if (o.pref) window.localStorage.setItem('ttokttok_theme_v1', o.pref);
-      if (o.darkOS) {
-        window.matchMedia = function (q) {
-          return { matches: /prefers-color-scheme:\s*dark/.test(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} };
-        };
-      }
-      if (o.onWindow) o.onWindow(window);
+      /* v88 · 옛 버전이 저장해 둔 테마 값·기기 다크 설정이 남아 있어도 화면은 라이트여야 한다 */
+      if (o.pref) { try { window.localStorage.setItem('ttokttok_theme_v1', o.pref); } catch (e) {} }
+      window.matchMedia = function (q) {
+        return { matches: !!o.darkOS && /prefers-color-scheme:\s*dark/.test(q), media: q,
+          addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} };
+      };
     }
   });
   return { dom, window: dom.window, doc: dom.window.document, errors };
@@ -115,65 +116,55 @@ async function waitBooted(w) {
 const click = (el) => el && el.dispatchEvent(new el.ownerDocument.defaultView.MouseEvent('click', { bubbles: true, cancelable: true }));
 
 async function run() {
-  /* ── 1) 기본(저장값 없음 · 라이트 OS) ────────────────────────── */
+  /* ── 1) 기본: 밝은 화면 하나 ─────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v45', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v87',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v88',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
-  ok('A3 첫 페인트 전 data-theme=light', doc.documentElement.getAttribute('data-theme') === 'light',
-    doc.documentElement.getAttribute('data-theme'));
-  ok('A4 부트 스크립트가 <head>에 있고</style> 뒤가 아니다',
-    HTML.indexOf("ttokttok_theme_v1") < HTML.indexOf('<body'));
-  ok('A5 테마 훅 노출', !!w.__ttokttokTheme && w.__ttokttokTheme.version === 'v45',
-    w.__ttokttokTheme && w.__tokttokTheme);
-  ok('A6 선택지 3개(시스템·라이트·다크)',
-    $$('#mpTheme [data-theme-opt]').map((b) => b.getAttribute('data-theme-opt')).join(',') === 'system,light,dark',
-    $$('#mpTheme [data-theme-opt]').map((b) => b.getAttribute('data-theme-opt')));
-  ok('A7 기본은 시스템(라이트로 해석)', w.__ttokttokTheme.pref === 'system' && w.__ttokttokTheme.resolved === 'light');
-  ok('A8 radiogroup·aria-checked', $('#mpTheme').getAttribute('role') === 'radiogroup' &&
-    $('#mpTheme').getAttribute('aria-label') === '화면 테마' &&
-    $$('#mpTheme [role="radio"]').every((b) => b.hasAttribute('aria-checked')));
-  ok('A9 44px 터치 타깃 규칙', /\.mp-text-card \.segmented button\{min-height:44px/.test(STYLE));
-  ok('A10 안내 문구에 기기 저장·시스템 안내', /이 기기에만 저장/.test($('#mpThemeNote').textContent) &&
-    /시스템/.test($('#mpThemeNote').textContent));
+  ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
+    !doc.documentElement.hasAttribute('data-theme-pref'), doc.documentElement.getAttribute('data-theme'));
+  ok('A4 다크 자동 전환 코드가 없다(prefers-color-scheme·테마 부트 스크립트)', !/prefers-color-scheme/.test(HTML) &&
+    !/ttokttok_theme_v1/.test(HTML), (HTML.match(/prefers-color-scheme/g) || []).length);
+  ok('A5 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
+  ok('A6 설정에 화면 테마 칸 없음', !$('#mpTheme') && !$('#mpThemeCard') && $$('[data-theme-opt]').length === 0,
+    $$('[data-theme-opt]').length);
+  ok('A7 처음 안내에서 테마 단계 제거', $$('#tutTrack .tut-step').length === 2 && !$('#tutTheme') &&
+    !/화면 테마를 골라/.test(HTML));
+  ok('A8 color-scheme:light 고정', /:root\{[^}]*color-scheme:light/.test(STYLE));
+  ok('A9 주소창 색(theme-color)은 라이트', ($('meta[name="theme-color"]') || {}).content === '#F7F8FA',
+    ($('meta[name="theme-color"]') || {}).content);
+  ok('A10 다크 규칙·토큰이 CSS에 없다', !/\[data-theme="dark"\]/.test(STYLE) &&
+    !/color-scheme:dark/.test(STYLE));
 
   /* ── 2) 토큰 체계 ───────────────────────────────────────────── */
   const required = ['--bg', '--bg-2', '--surface', '--surface-2', '--surface-3', '--ink', '--ink-2', '--ink-3',
     '--ink-muted', '--ink-caption', '--line', '--line-strong', '--ink-teal', '--ink-amber', '--ink-rose',
     '--ink-blue', '--on-dark', '--navy-800', '--blue', '--teal', '--amber', '--rose', '--shade-1',
-    '--art-fill', '--tint-blue', '--tint-teal', '--tint-amber', '--tint-rose'];
+    '--art-fill', '--tint-blue', '--tint-teal', '--tint-amber', '--tint-rose', '--kakao', '--on-kakao'];
   const missingL = required.filter((n) => !LIGHT[n]);
-  const missingD = required.filter((n) => !DARK[n]);
   ok('B1 라이트 토큰 전부 정의', !missingL.length, missingL);
-  ok('B2 다크 토큰이 같은 이름으로 전부 덮임', !missingD.length, missingD);
-  const sameSkip = ['--grad-', '--line-white', '--veil-', '--on-dark', '--art-', '--shade-white', '--a-mint'];
-  const notOverridden = Object.keys(LIGHT).filter((n) => DARK[n] === undefined && !/^var\(/.test(LIGHT[n]) &&
-    !sameSkip.some((p) => n.startsWith(p)) && !/^--(fs|sp|pad|gap|r|lh|ls|ease|spring|tap|dur|press|stagger|z|t|tr|shadow|elev|v7-|v9-|v11-|kb|i$|k$)/.test(n));
-  ok('B3 색 토큰은 다크에서 빠짐없이 덮인다', notOverridden.length === 0, notOverridden.slice(0, 8));
-  /* 남은 리터럴: 팔레트 블록·마스크·인쇄 문서·아바타 팔레트를 뺀 CSS에는 색 리터럴이 없어야 한다 */
-  const cssBody = STYLE.replace(rootBlock(':root{'), '').replace(rootBlock(':root[data-theme="dark"]'), '');
+  ok('B2 짙은 면 위 글자 토큰 유지(히어로·프로필은 라이트에서도 남색 면)', !!LIGHT['--on-dark'] && !!LIGHT['--on-dark-3']);
+  const cssBody = STYLE.replace(rootBlock(':root{'), '');
   const literals = cssBody.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [];
-  /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 두 테마 공통으로 두는 색 글로우 그림자뿐 */
+  /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 장식 글로우 그림자뿐 */
   const allowed = literals.filter((x) => /^#000$/.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
     /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/.test(x) ||
-    /* v62 · 처음 안내의 라이트/다크 미리보기 스와치·별점 배지는 테마와 무관하게 고정 */
-    /^(#fff|#0F172A|#0B1119|#EEF3FA)$/.test(x));
-  /* v62 · 사진 히어로의 검정 스크림 그라디언트(투명 정지점 포함)로 허용 수가 늘었다 — 여전히 리터럴은 장식뿐 */
-  ok('B4 CSS 본문에 남은 색 리터럴은 장식 글로우·투명 정지점·테마 미리보기뿐(40개 이하)',
+    /^(#fff|#FFFFFF|#0F172A|#EEF3FA)$/.test(x));
+  ok('B3 CSS 본문에 남은 색 리터럴은 장식 글로우·투명 정지점뿐(40개 이하)',
     literals.length - allowed.length === 0 && allowed.length <= 40,
     { left: literals.filter((x) => !allowed.includes(x)).slice(0, 6), allowed: allowed.length });
   const bodyLiterals = HTML.slice(HTML.indexOf('<body')).replace(/var\(--[a-z0-9-]+\)/g, '');
-  ok('B5 HTML·JS에도 색 리터럴은 아바타 팔레트·인쇄 문서뿐',
+  ok('B4 HTML·JS에도 색 리터럴은 아바타 팔레트·인쇄 문서뿐',
     (bodyLiterals.match(/#[0-9a-fA-F]{6}\b/g) || []).length < 70,
     (bodyLiterals.match(/#[0-9a-fA-F]{6}\b/g) || []).length);
-  ok('B6 color-scheme 전환', /:root\[data-theme="dark"\]\{[^}]*color-scheme:dark/.test(STYLE));
+  ok('B5 카카오 노랑은 브랜드 토큰으로 고정', LIGHT['--kakao'] === '#FEE500' && LIGHT['--on-kakao'] === '#191600');
 
-  /* ── 3) 대비(WCAG AA) — 라이트·다크 양쪽 본문 4.5:1 ──────────── */
+  /* ── 3) 대비(WCAG AA) — 라이트 본문 4.5:1 ────────────────────── */
   const pairs = [
     ['--ink', '--surface'], ['--ink-2', '--surface'], ['--ink-3', '--surface'], ['--ink-muted', '--surface'],
     ['--ink-caption', '--surface'], ['--ink', '--bg'], ['--ink-2', '--bg'], ['--ink-muted', '--bg'],
@@ -184,71 +175,49 @@ async function run() {
   ];
   const whiteOn = [['--on-dark', '--blue'], ['--on-dark', '--blue-strong'], ['--on-dark', '--teal-fill'],
     ['--on-dark', '--teal-fill-2'], ['--on-dark', '--teal-badge'], ['--on-dark', '--amber'],
-    ['--on-dark', '--rose'], ['--on-dark', '--navy-800'], ['--on-dark', '--navy-600']];
-  const bad = { light: [], dark: [] };
-  for (const theme of ['light', 'dark']) {
-    const T = theme === 'light' ? LIGHT : DARK;
-    for (const [fg, bg] of pairs) {
-      const r = ratio(T[fg], T[bg]);
-      if (r < 4.5) bad[theme].push(fg + '/' + bg + ' ' + r.toFixed(2));
-    }
-    for (const [fg, bg] of whiteOn) {
-      const r = ratio(T[fg], T[bg]);
-      if (r < 4.5) bad[theme].push(fg + '/' + bg + ' ' + r.toFixed(2));
-    }
+    ['--on-dark', '--rose'], ['--on-dark', '--navy-800'], ['--on-dark', '--navy-600'],
+    ['--on-kakao', '--kakao']];
+  const bad = [];
+  for (const [fg, bg] of pairs.concat(whiteOn)) {
+    const r = ratio(LIGHT[fg], LIGHT[bg]);
+    if (r < 4.5) bad.push(fg + '/' + bg + ' ' + r.toFixed(2));
   }
-  ok('C1 라이트 본문·버튼 대비 4.5:1 이상', bad.light.length === 0, bad.light.slice(0, 6));
-  ok('C2 다크 본문·버튼 대비 4.5:1 이상', bad.dark.length === 0, bad.dark.slice(0, 6));
+  ok('C1 라이트 본문·버튼 대비 4.5:1 이상', bad.length === 0, bad.slice(0, 6));
   const capLight = ratio(LIGHT['--ink-caption'], LIGHT['--surface']);
-  const capDark = ratio(DARK['--ink-caption'], DARK['--surface']);
-  ok('C3 캡션·각주도 4.5:1 이상(양쪽)', capLight >= 4.5 && capDark >= 4.5, [capLight.toFixed(2), capDark.toFixed(2)]);
-  ok('C4 면과 바탕이 구분된다(다크 카드 > 바탕)',
-    lum(rgbOf(DARK['--surface'])) > lum(rgbOf(DARK['--bg'])), [DARK['--surface'], DARK['--bg']]);
-  ok('C5 다크 바탕은 어둡고 글자는 밝다',
-    lum(rgbOf(DARK['--bg'])) < 0.05 && lum(rgbOf(DARK['--ink'])) > 0.7,
-    [DARK['--bg'], DARK['--ink']]);
+  ok('C2 캡션·각주도 4.5:1 이상', capLight >= 4.5, capLight.toFixed(2));
+  ok('C3 면과 바탕이 구분된다(카드가 바탕보다 밝다)',
+    lum(rgbOf(LIGHT['--surface'])) > lum(rgbOf(LIGHT['--bg'])), [LIGHT['--surface'], LIGHT['--bg']]);
+  ok('C4 바탕은 밝고 글자는 어둡다',
+    lum(rgbOf(LIGHT['--bg'])) > 0.8 && lum(rgbOf(LIGHT['--ink'])) < 0.2,
+    [LIGHT['--bg'], LIGHT['--ink']]);
 
-  /* ── 4) 테마 바꾸기·저장 ─────────────────────────────────────── */
-  click($('#mpTheme [data-theme-opt="dark"]'));
-  await sleep(120);
-  ok('D1 다크 선택 → html data-theme=dark', doc.documentElement.getAttribute('data-theme') === 'dark');
-  ok('D2 선택 상태 반영(aria-checked·is-on)',
-    $('#mpTheme [data-theme-opt="dark"]').getAttribute('aria-checked') === 'true' &&
-    $('#mpTheme [data-theme-opt="dark"]').classList.contains('is-on') &&
-    $('#mpTheme [data-theme-opt="system"]').getAttribute('aria-checked') === 'false');
-  ok('D3 기기에 저장', w.localStorage.getItem('ttokttok_theme_v1') === 'dark');
-  ok('D4 안내 문구 갱신', $('#mpThemeHint').textContent === '다크', $('#mpThemeHint').textContent);
-  ok('D5 주소창 색(theme-color)도 어둡게',
-    ($('meta[name="theme-color"]') || {}).content === '#0B1119', ($('meta[name="theme-color"]') || {}).content);
-  ok('D6 토스트 안내', /다크/.test((doc.querySelector('.toast') || {}).textContent || ''),
-    (doc.querySelector('.toast') || {}).textContent);
-  click($('#mpTheme [data-theme-opt="light"]'));
-  await sleep(100);
-  ok('D7 라이트 선택 → 되돌아온다', doc.documentElement.getAttribute('data-theme') === 'light' &&
-    w.localStorage.getItem('ttokttok_theme_v1') === 'light');
-  ok('D8 시스템 선택 → pref/system 표기', (function () {
-    click($('#mpTheme [data-theme-opt="system"]'));
-    return doc.documentElement.getAttribute('data-theme-pref') === 'system' && /^시스템/.test($('#mpThemeHint').textContent);
-  })());
-
-  /* ── 5) 저장값이 있으면 첫 페인트부터 다크(깜빡임 없음) ──────── */
-  const B = makeDom({ pref: 'dark' });
+  /* ── 4) 옛 저장값·기기 다크 설정이 남아도 라이트 ───────────────── */
+  const B = makeDom({ pref: 'dark', darkOS: true });
   await waitBooted(B.window);
-  ok('E1 저장값 dark → 부팅 직후 data-theme=dark', B.doc.documentElement.getAttribute('data-theme') === 'dark');
-  ok('E2 그때 theme-color도 어둡다', (B.doc.querySelector('meta[name="theme-color"]') || {}).content === '#0B1119');
-  ok('E3 훅 resolved=dark', B.window.__ttokttokTheme.resolved === 'dark' && B.window.__ttokttokTheme.pref === 'dark');
-  ok('E4 다크에서도 부팅 오류 0', !B.errors.length, B.errors.slice(0, 2));
-
-  /* ── 6) 시스템 설정 따라가기 ────────────────────────────────── */
+  ok('D1 저장값 dark + 기기 다크 → html data-theme 없음',
+    !B.doc.documentElement.hasAttribute('data-theme'));
+  ok('D2 그때 theme-color도 라이트', (B.doc.querySelector('meta[name="theme-color"]') || {}).content === '#F7F8FA');
+  ok('D3 color-scheme도 light(브라우저 기본 컨트롤까지 밝게)',
+    /light/.test(String(B.window.getComputedStyle(B.doc.documentElement).colorScheme || 'light')),
+    B.window.getComputedStyle(B.doc.documentElement).colorScheme);
+  ok('D4 옛 저장값을 지우지 않고 그대로 둔다(사용자 데이터 보존)', B.window.localStorage.getItem('ttokttok_theme_v1') === 'dark');
+  ok('D5 다크 설정에서도 부팅 오류 0', !B.errors.length, B.errors.slice(0, 2));
   const C = makeDom({ darkOS: true });
   await waitBooted(C.window);
-  ok('F1 기기가 다크 → 시스템 선택이 다크로 해석', C.doc.documentElement.getAttribute('data-theme') === 'dark' &&
-    C.window.__ttokttokTheme.pref === 'system' && C.window.__ttokttokTheme.resolved === 'dark');
-  const D = makeDom({ pref: 'light', darkOS: true });
-  await waitBooted(D.window);
-  ok('F2 라이트를 골랐으면 기기가 다크여도 라이트', D.doc.documentElement.getAttribute('data-theme') === 'light');
+  ok('D6 기기 다크 · 저장값 없음 → 라이트', !C.doc.documentElement.hasAttribute('data-theme') &&
+    (C.doc.querySelector('meta[name="theme-color"]') || {}).content === '#F7F8FA');
 
-  /* ── 7) 사업 수치·시드 불변, 기존 세대 유지 ─────────────────── */
+  /* ── 5) 처음 안내는 2단계(이용 방법 → 글자 크기) ───────────────── */
+  const tsteps = $$('#tutTrack .tut-step');
+  ok('E1 처음 안내 2단계', tsteps.length === 2, tsteps.length);
+  ok('E2 점 2개', $$('#tutDots i').length === 2, $$('#tutDots i').length);
+  ok('E3 2단계는 글자 크기', tsteps[1] && /글자 크기/.test(tsteps[1].textContent));
+  ok('E4 튜토리얼 훅 total 2', (function () {
+    const g = w.__ttokttokGuide56;
+    return g && g.tutorial && g.tutorial().total === 2;
+  })());
+
+  /* ── 6) 사업 수치·시드 불변, 기존 세대 유지 ─────────────────── */
   const M = w.__ttokttokModel;
   ok('G1 단가·수수료·정산 규칙 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&
     M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
@@ -261,10 +230,11 @@ async function run() {
   ok('G6 v42 홈 네 장 유지', !!$('#homePassCard') && !!$('#homeReportCard') && !!$('#homeRebookCard'));
   ok('G7 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   ok('G8 v44 탭 스크롤 기억 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
-  ok('G9 CSS·HTML 예산(41만자 — v63 전 화면 통일 절)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('G9 v88 구역 탭 훅 노출', !!(w.__ttSeg88 && w.__ttSeg88.map && w.__ttSeg88.map.admin));
+  ok('G10 CSS·HTML 예산(41만자 · 2400KB)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
-  console.log('\nV45 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');
+  console.log('\nV45(라이트 단일) RESULT: ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

@@ -81,7 +81,7 @@ function hasDecl(sel, prop, re, css) {
   });
 }
 /* 같은 이름이 여러 번 정의되면(원래 팔레트 → v68 덮어쓰기) 마지막 값이 이긴다 */
-const CSS_LIGHT = CSS.slice(0, CSS.indexOf(':root[data-theme="dark"]'));
+const CSS_LIGHT = CSS;   /* v88 · 라이트 단일 — 다크 절이 없으므로 전체가 라이트 */
 function token(name) {
   const re = new RegExp('\\' + name + '\\s*:\\s*([^;}]+)', 'g');
   let m, last = '';
@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v87', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -140,7 +140,7 @@ async function run() {
   })(), w.getComputedStyle($('.page-head h1')).letterSpacing);
   ok('C7 누름은 scale(.975)', hasDecl('.btn:active', 'transform', /scale\(\.975\)/));
   ok('C8 탭 표시는 알약 대신 색으로', hasDecl('.tabbar .tab-ind', 'display', /none/));
-  ok('C9 다크는 검정 대신 면(#1C1C1E)', /--surface:#1C1C1E/.test(CSS) && /--canvas:#101012/.test(CSS));
+  ok('C9 v88 라이트 단일 — 다크 팔레트(#1C1C1E·#101012)는 없다', !/--surface:#1C1C1E/.test(CSS) && !/--canvas:#101012/.test(CSS) && /color-scheme:light/.test(CSS));
 
   /* ── 4) 둘러보기(guest) — 가짜 데이터 제거 ────────────────── */
   click($('[data-login="demo"]'));

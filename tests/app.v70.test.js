@@ -91,7 +91,7 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v87',
+  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v88',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
@@ -113,8 +113,8 @@ async function run() {
   B.dom.window.close();
 
   /* ── 3) 칩 줄 — 넘치는 동안만 끝 페이드 ───────────────────────── */
-  ok('C1 페이드 마스크 토큰이 라이트·다크에 정의', (CSS.match(/--mask-r-chips:/g) || []).length === 2 &&
-    (CSS.match(/--mask-lr-chips:/g) || []).length === 2);
+  ok('C1 페이드 마스크 토큰이 정의(v88 라이트 단일 각 1회)', (CSS.match(/--mask-r-chips:/g) || []).length === 1 &&
+    (CSS.match(/--mask-lr-chips:/g) || []).length === 1 && !/\[data-theme="dark"\]/.test(CSS));
   ok('C2 #teacherFilters 는 가로 스크롤(정적 마스크 없음)',
     /overflow-x:auto/.test(ruleBody('#teacherFilters') || '') && !/mask-image/.test(ruleBody('#teacherFilters') || ''));
   ok('C3 can-r/can-l 에서만 페이드를 건다',
