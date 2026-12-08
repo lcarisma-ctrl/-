@@ -2534,6 +2534,7 @@ def run_v27_flow(p, storage_blocked=False):
     ok(tag + "v27 선생님 알림함 칩 4개(인라인)", tp["inlineChips"] == 4, tp)
     if not storage_blocked:
         ok(tag + "v27 선생님 알림 3건 표시", tp["inline"] == 3, tp["inline"])
+    seg88(page, "tphome", "req")
     page.tap("#tpNotifSec [data-tp-noti-open]")
     page.wait_for_timeout(380)
     tp = page.evaluate("() => window.__ttokttokModel.tpNotifState()")
