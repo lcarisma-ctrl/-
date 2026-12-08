@@ -294,6 +294,26 @@ function helpers(w, doc) {
   ok('V87-99 저장소 차단에서도 상담 시트', B.doc.querySelector('#csSheet').classList.contains('is-open') &&
     /고객센터 1:1 상담/.test(((B.doc.querySelector('#csSheetBody') || {}).textContent || '')));
 
+  /* ── 10) 회귀 · 구역 탭을 누른 뒤에도 관리자 구역 안의 클릭이 살아 있어야 한다 ──
+     cs87Seg()가 #adminCs87 호스트에도 data-cseg87을 붙이므로, 위임 핸들러가
+     closest('[data-cseg87]')로 잡으면 그 뒤 모든 클릭(필터·승인·답장)이 탭 전환으로 삼켜진다. */
+  const C = await boot();
+  const ch = helpers(C.window, C.doc);
+  C.window.__ttokttokReview87.saved({ reviewId: 'reg1', teacherId: 'park', stars: 5, text: '구역 탭 뒤 승인 회귀 확인용 후기입니다.', tags: ['친절한 설명'] });
+  await sleep(120);
+  ch.click(ch.$('#adminCsSeg87 [data-cseg87="review"]'));
+  await sleep(140);
+  ch.click(ch.$('#adminRevFilter87 [data-rv-filter="pending"]'));
+  await sleep(140);
+  ok('V87-100 구역 탭 뒤에도 후기 상태 필터가 동작', ch.$$('#adminRevList87 .cs87-admin-row').length === 1,
+    ch.$$('#adminRevList87 .cs87-admin-row').length);
+  ch.click(ch.$('#adminRevList87 [data-rv-act="approved"]:not([disabled])'));
+  await sleep(160);
+  const regMine = C.window.__ttokttokReview87.list().find((r) => r.mine);
+  ok('V87-101 구역 탭 뒤에도 후기 승인 버튼이 동작(홈 노출)', !!regMine && regMine.status === 'approved' &&
+    !C.doc.querySelector('#homeReviews87').hidden && /구역 탭 뒤 승인 회귀/.test(ch.text('#homeRev87List')),
+    regMine && regMine.status);
+
   console.log('\nV87 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); }
   process.exit(fails.length ? 1 : 0);
