@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v89', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -218,8 +218,9 @@ async function run() {
   ok('E12 훅이 고른 카드를 기억한다', w.__ttokttokRoving.activeId() === cards()[1].getAttribute('data-teacher'),
     w.__ttokttokRoving.activeId());
   key(openers()[1], 'End');
-  ok('E13 End는 마지막 카드', doc.activeElement === openers()[7] && openers()[7].getAttribute('tabindex') === '0');
-  key(openers()[7], 'Home');
+  /* v89 · End는 '보이는' 마지막 카드(5명 미리보기 → 5번째) */
+  ok('E13 End는 보이는 마지막 카드', doc.activeElement === openers()[4] && openers()[4].getAttribute('tabindex') === '0');
+  key(openers()[4], 'Home');
   ok('E14 Home은 첫 카드', doc.activeElement === openers()[0]);
 
   /* 필터로 목록이 다시 그려져도 정지점은 1개 */

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v88">
+<meta name="app-version" content="v89">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5307,6 +5307,138 @@ body.h81-simple #homeBody81.h81-open{display:block}
 .rail88 > *{flex:0 0 auto;width:min(78vw,292px);scroll-snap-align:start;background:var(--surface);
   border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);overflow:hidden}
 @media(min-width:768px){.rail88 > *{width:300px}}
+
+/* ======================================================================
+   v89 · 보호자 화면 2차 개편 — 선생님 찾기·일지·예약의 세로 스크롤을 줄인다
+   ─ 상단 요약 + 가로 슬라이드(추천 선생님·최근 회차) + 눌러서 여는 상세(시트)
+   ─ 목록 카드는 한 줄 요약(이름·면허·지역·별점)만 남기고 나머지는 시트에서 본다.
+*/
+/* 추천 선생님 가로 슬라이드 */
+#teacherPick88{margin-top:16px}
+.pick88-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
+.pick88-head h2{margin:0;font-size:var(--t-h3);font-weight:800;letter-spacing:-.03em;color:var(--ink-title)}
+.pick88-head span{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption)}
+.pick88-card{display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--surface);
+  border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);text-align:left;color:var(--ink)}
+.pick88-top{display:flex;align-items:center;gap:10px;min-width:0}
+.pick88-av{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--on-dark);font-weight:800;font-size:var(--fs-16);box-shadow:0 0 0 2px var(--shade-white-2),0 0 0 3.5px #E9B45B}
+.pick88-name{min-width:0;font-size:var(--fs-16);font-weight:800;letter-spacing:-.03em;color:var(--ink-title);line-height:1.3}
+.pick88-name b{display:block}
+.pick88-meta{margin:0;font-size:var(--fs-12h);font-weight:600;color:var(--ink-caption);line-height:1.4}
+.pick88-foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line-tint);
+  font-size:var(--fs-12h);font-weight:800;color:var(--ink-blue-3)}
+.pick88-foot .pick88-rate{margin-left:auto;color:var(--ink-amber);display:inline-flex;align-items:center;gap:3px}
+.pick88-foot .ic{width:13px;height:13px}
+
+/* 선생님 목록 — 한 줄 요약 카드(자세한 내용은 눌러서 시트로) */
+#teacherList.t88-list .teacher{padding:13px 14px;border-radius:18px;margin-bottom:9px}
+#teacherList.t88-list .teacher .t-top{gap:11px;align-items:center}
+#teacherList.t88-list .teacher .t-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:15px;font-size:var(--fs-16);
+  box-shadow:0 0 0 2px var(--shade-white-2),0 0 0 3.5px #E9B45B}
+#teacherList.t88-list .teacher .t-head{min-width:0;flex:1;display:flex;flex-wrap:wrap;column-gap:6px;align-items:baseline}
+#teacherList.t88-list .teacher .t-name{flex:0 0 100%}
+#teacherList.t88-list .teacher .t-name{font-size:var(--fs-16);gap:4px}
+#teacherList.t88-list .teacher .t-meta{margin-top:2px;font-size:var(--fs-12h);color:var(--ink-caption);line-height:1.4}
+#teacherList.t88-list .teacher .t-region{margin-top:2px;font-size:var(--fs-12h)}
+#teacherList.t88-list .teacher .t-head .t-meta,
+#teacherList.t88-list .teacher .t-head .t-region{flex:0 1 auto;min-width:0;max-width:100%;margin-top:1px}
+#teacherList.t88-list .teacher .t-tags,
+#teacherList.t88-list .teacher .t-foot{display:none}
+#teacherList.t88-list .teacher .rating{margin-left:auto;align-self:center}
+#teacherList.t88-list .teacher .rating b{font-size:var(--fs-14h)}
+#teacherList.t88-list .teacher .rating span{font-size:var(--fs-11h)}
+/* 더 보기 — 남은 선생님은 한 번에 펼친다 */
+#teacherList.t88-collapsed > :nth-child(n+6){display:none}
+/* v89 · 스켈레톤도 한 줄 카드 모양 — 태그·꼬리 없이 같은 높이를 예약한다 */
+#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,112px)}
+@media(max-width:359px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,176px)}}
+@media(min-width:360px) and (max-width:419px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,134px)}}
+@media(min-width:768px) and (max-width:1023px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,132px)}}
+@media(min-width:1024px) and (max-width:1279px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,132px)}}
+@media(min-width:1280px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,88px)}}
+#teacherList.t88-list .teacher.is-skel .sk-tags{display:none}
+#teacherList.t88-list .teacher.is-skel .t-foot{display:none}
+.t88-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:2px 0 4px;
+  border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--surface);
+  color:var(--ink-title);font-size:var(--t-meta);font-weight:800}
+.t88-more .ic{width:16px;height:16px;color:var(--ink-blue-3)}
+
+/* 보호자 일지 — 다음 방문 한 줄 띠(세로 카드 → 가로 띠) */
+.dday-card.d88{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px}
+.dday-card.d88 .dday-badge{padding:6px 9px;border-radius:12px;min-width:56px;flex-direction:column;gap:1px;color:var(--ink-navy-5)}
+.dday-card.d88 .dday-badge b{font-size:var(--fs-16);line-height:1.1}
+.dday-card.d88 .dday-badge span{font-size:var(--fs-11h);color:var(--ink-navy-3)}
+.dday-card.d88.is-today .dday-badge{color:var(--ink-teal-3)}
+.dday-card.d88.is-today .dday-badge span{color:var(--ink-teal-3)}
+.dday-card.d88 .dday-main{min-width:0}
+.dday-card.d88 .dday-kicker{margin:0 0 2px;font-size:var(--fs-11h)}
+.dday-card.d88 .dday-title{margin:0;font-size:var(--fs-15h);letter-spacing:-.02em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dday-card.d88 .dday-meta{margin:1px 0 0;font-size:var(--fs-12h);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dday-card.d88 .dday-tip{display:none}
+.dday-card.d88 .dday-cta{margin-left:auto;flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:var(--r-pill);
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-title);font-size:var(--fs-12h);font-weight:800}
+/* 최근 회차 가로 슬라이드 */
+.jr89-head{display:flex;align-items:baseline;gap:8px;margin:16px 2px 8px}.jr89-head h2{margin:0;font-size:var(--t-h3);font-weight:800;letter-spacing:-.03em;color:var(--ink-title)}
+.jr89-head span{margin-left:auto;font-size:var(--t-micro);font-weight:600;color:var(--ink-caption)}
+.jr89-card{display:flex;flex-direction:column;gap:4px;padding:14px;text-align:left;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card)}
+.jr89-round{display:flex;align-items:center;gap:6px;font-size:var(--fs-12h);font-weight:800;color:var(--ink-blue-3)}
+.jr89-round .jr89-badge{margin-left:auto;padding:2px 7px;border-radius:var(--r-pill);background:var(--tint-blue);
+  color:var(--ink-blue);font-size:var(--fs-11h);font-weight:800}
+.jr89-title{margin:0;font-size:var(--fs-15h);font-weight:800;letter-spacing:-.02em;color:var(--ink-title);line-height:1.3}
+.jr89-sub{margin:0;font-size:var(--fs-12h);color:var(--ink-caption);line-height:1.45}
+.jr89-go{margin-top:6px;font-size:var(--fs-12h);font-weight:800;color:var(--ink-blue-3);display:inline-flex;align-items:center;gap:3px}
+.jr89-go .ic{width:13px;height:13px}
+.jx82[hidden]{display:none!important}   /* v89 · 구역 탭 밖 블록(후기)도 탭에 맞춰 접힌다 */
+/* 이번 주 리포트 — 버튼 두 개를 한 줄로 */
+#weeklyCard .wk89-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:nowrap}
+#weeklyCard .wk89-acts .btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;font-size:var(--fs-13h);padding:0 8px;white-space:nowrap}
+#weeklyCard .wk89-acts .btn-ghost{flex:0 1 auto}
+
+/* 예약 — 안내는 접어 두고, 단계 안 여백을 줄인다 */
+#bookingNotice.bk89-collapsed .n-body{display:none}
+#bookingNotice.bk89-collapsed{padding:10px 12px;align-items:center}
+#bookingNotice .bk89-toggle{margin-left:auto;flex:0 0 auto;min-height:32px;padding:0 8px;border:0;background:none;
+  color:var(--ink-blue-3);font-size:var(--fs-12h);font-weight:800;display:inline-flex;align-items:center;gap:3px}
+#bookingNotice .bk89-toggle .ic{width:13px;height:13px;transition:transform .18s var(--ease)}
+#bookingNotice .bk89-line{display:none;font-size:var(--fs-12h);font-weight:800;color:var(--ink-title);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#bookingNotice.bk89-collapsed .bk89-line{display:block}
+#bookingNotice.bk89-collapsed .n-ico{width:30px;height:30px;flex:0 0 30px}
+#bookingNotice:not(.bk89-collapsed) .bk89-toggle .ic{transform:rotate(180deg)}
+#screen-booking .bk-progress{padding:8px 0 4px}
+#screen-booking .wstep-title{margin-top:2px;font-size:var(--fs-17)}
+#screen-booking .wstep-sub{margin:2px 0 6px;font-size:var(--fs-12h)}
+@media(max-width:767px){
+  #screen-booking .scope-lead{display:none}   /* v89 · 지역 안내는 고른 뒤 scope-note로 한 번만 */
+}
+@media(max-height:520px){
+  #teacherPick88{display:none}   /* v89 · 눕힌 작은 화면은 목록이 먼저 — 추천 레일은 세로 화면에서만 */
+}
+#screen-booking .wstep .form{margin-top:8px}
+#screen-booking .wstep .field{margin-top:6px}   /* 모든 칸 같은 위 여백 — 두 칸이 같은 줄에서 어긋나지 않게 */
+#screen-booking .wstep .field > label{margin-bottom:3px;font-size:var(--fs-12h)}
+#screen-booking .wstep .field select,
+#screen-booking .wstep .field .input,
+#screen-booking .wstep .field input[type="text"],
+#screen-booking .wstep .field input[type="tel"]{height:48px;min-height:48px;padding-top:0;padding-bottom:0}
+#screen-booking .wstep .form{margin-bottom:0}
+#screen-booking .wstep .field.mb-0{margin-bottom:0}
+#screen-booking .wstep .sym-chips .pick{min-height:42px}
+#screen-booking .sym-chips{gap:6px}
+#screen-booking .sym-chips .pick{min-height:40px;padding:0 11px;font-size:var(--fs-12h)}
+
+/* 관리자 탭 배지 — 미처리 건수를 탭에서 바로 */
+.seg88 > button{position:relative}
+.s88-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:5px;padding:0 5px;
+  border-radius:var(--r-pill);background:var(--rose);color:var(--on-dark);font-size:var(--fs-11h);font-weight:800;
+  line-height:1;vertical-align:1px}
+.s88-badge[hidden]{display:none}
+.seg88 > button.is-on .s88-badge{background:var(--on-dark);color:var(--navy)}
+
 .h82-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .h82-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:108px;padding:16px;border:1px solid var(--line-card);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card);text-align:left;color:var(--ink)}
 .h82-card b{font-size:var(--t-body);font-weight:800;letter-spacing:-.02em;line-height:1.3}
@@ -6363,6 +6495,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div><!-- /teacherFilterBody -->
       </div><!-- /tt46-col (레일) -->
       <div class="tt46-col" id="teacherMainCol">
+      <!-- v89 · 추천 선생님 가로 슬라이드 — 상단에서 4명을 먼저 보여 주고, 카드를 누르면 상세 시트가 열린다 -->
+      <section id="teacherPick88" aria-labelledby="teacherPick88Title" hidden>
+        <div class="pick88-head"><h2 id="teacherPick88Title">추천 선생님</h2><span>등급·경력·후기 순</span></div>
+        <div class="rail88" id="teacherPick88Track" role="list"></div>
+      </section>
       <!-- v60 · ⑤ '왜 이 선생님인지' 근거 — 지역·전문분야·경력·후기·재방문을 후보 3명과 나란히 -->
       <div class="card why-card" id="whyPickCard" hidden></div>
       <div class="query-bar" id="teacherQueryBar"></div>
@@ -6376,7 +6513,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="sr-only" id="teacherNavLive" role="status" aria-live="polite" aria-atomic="true"></p>
       <!-- v48 · 로빙 탭인덱스: 목록 전체가 Tab 정지점 1개. 방향키로 카드 이동, Tab으로 다음 칸 -->
       <p class="sr-only" id="teacherListHint">선생님 목록입니다. 위·아래 방향키로 카드를 옮기고, Enter 키로 프로필을 엽니다. Tab 키를 누르면 목록을 나가 다음 항목으로 이동합니다.</p>
-      <div id="teacherList" role="group" aria-label="선생님 목록" aria-busy="false" aria-describedby="teacherListHint" aria-keyshortcuts="ArrowUp ArrowDown Home End Enter"></div>
+      <div id="teacherList" class="t88-list" role="group" aria-label="선생님 목록" aria-busy="false" aria-describedby="teacherListHint" aria-keyshortcuts="ArrowUp ArrowDown Home End Enter"></div>
+      <!-- v89 · 목록은 한 줄 요약 카드 — 처음엔 5명, 나머지는 이 버튼으로 펼친다 -->
+      <button class="t88-more" type="button" id="teacherMore88" aria-controls="teacherList" aria-expanded="false" hidden>
+        선생님 더 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+      </button>
       <!-- v47 · 1280px에서 프로필을 아직 고르지 않았을 때 — 빈 허공 대신 무엇을 하는 자리인지 알린다 -->
       <aside class="teacher-pane-empty" id="teacherPaneEmpty" aria-hidden="true">
         <span class="tpe-ic"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
@@ -6405,12 +6546,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p>4단계, 3분이면 끝.</p>
       </div>
 
-      <div class="notice" id="bookingNotice">
+      <!-- v89 · 안내는 한 줄로 접어 둔다(기본 접힘) — 펼치면 전체 안내 -->
+      <div class="notice bk89-collapsed" id="bookingNotice">
         <span class="n-ico" aria-hidden="true"><svg class="ic"><use href="#i-gift"/></svg></span>
-        <div>
+        <div class="n-body">
           <b>첫 방문 평가 무료</b>
           <span>이동비 0원 · 평가 후 결정</span>
         </div>
+        <span class="bk89-line" id="bookingNoticeLine">첫 방문 평가 무료 · 이동비 0원</span>
+        <button class="bk89-toggle" type="button" id="bookingNoticeToggle" aria-expanded="false" aria-controls="bookingNotice">
+          자세히<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </button>
       </div>
 
       <!-- v86 · 비회원 예약 안내 — 가입(휴대폰 OTP) 없이 이름·연락처·방문 주소만으로 결제까지 간다.
@@ -6746,7 +6892,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="segmented seg82" id="journalSeg82" role="tablist" aria-label="일지 구역">
         <button class="chip is-on" type="button" data-jseg="summary" role="tab" aria-selected="true">요약</button>
         <button class="chip" type="button" data-jseg="record" role="tab" aria-selected="false">회차 기록</button>
-        <button class="chip" type="button" data-jseg="assess" role="tab" aria-selected="false">평가·인쇄</button>
+        <button class="chip" type="button" data-jseg="assess" role="tab" aria-selected="false">평가 비교</button>
       </div>
 
       <div class="journal" id="journal">
@@ -6767,6 +6913,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </div>
         </div>
 
+        <!-- v89 · 최근 회차 가로 슬라이드 — 일자별로 길게 쌓지 않고 손가락으로 넘겨 본다 -->
+        <div class="jr89-head"><h2>최근 회차</h2><span id="jr89Count">최근 5회</span></div>
+        <div class="rail88" id="journalRail89" role="list" aria-label="최근 회차"></div>
+
         <!-- v20 · 주 1회 보호자 리포트 (방문 일지 묶음) -->
         <div class="card mt-12" id="weeklyCard">
           <div class="card-head mb-6">
@@ -6774,9 +6924,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <span class="fs-micro c-cap" id="weeklyRange"></span>
           </div>
           <div id="weeklyBody"></div>
-          <div class="mt-10" style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-navy" type="button" id="weeklyOpen" style="flex:1">이번 주 리포트 열기</button>
-            <button class="btn btn-ghost" type="button" id="weeklyCopy">공유용 텍스트 복사</button>
+          <div class="wk89-acts">
+            <button class="btn btn-navy" type="button" id="weeklyOpen">리포트 열기</button>
+            <button class="btn btn-ghost" type="button" id="weeklyCopy">복사</button>
           </div>
         </div>
 
@@ -6804,10 +6954,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
 
         </div><!-- /jp82 assess -->
-        <!-- v20 · 4주 재평가 시점 배지 -->
-        <div class="jp82 is-on" data-jp="summary">
+        <div class="jp82" data-jp="assess">
         <div id="journalReeval" hidden></div>
-        </div><!-- /jp82 summary -->
+        </div><!-- /jp82 assess -->
 
         <!-- v22 · 최근 방문 일지 상세(선생님이 올린 사진 1장 포함) -->
         <div class="jp82" data-jp="record">
@@ -6857,7 +7006,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </button>
 
         </div><!-- /jp82 assess -->
-        <div class="jp82 is-on" data-jp="summary">
+        <div class="jp82" data-jp="assess">
         <div class="card chart-card mt-10">
           <div class="card-head mb-6">
             <h2>회차별 변화</h2>
@@ -6893,7 +7042,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <div class="bar"><span style="width:66%"></span></div>
           </div>
         </div>
-        </div><!-- /jp82 summary -->
+        </div><!-- /jp82 assess -->
         </div><!-- /tt46-col (기록·추이) -->
 
         <!-- v46 · 화면 폭을 다 쓰는 기록 묶음: 운동·통증·메모는 두 장씩 -->
@@ -6936,7 +7085,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p class="fine ta-c">일지 링크는 우리 가족만 볼 수 있어요.</p>
         </div><!-- /jp82 record -->
 
-        <section class="sec" id="journalReviewSec">
+        <section class="sec jx82" id="journalReviewSec" data-jx="record" hidden>
           <div class="sec-head mb-8">
             <h2 class="sec-title">완료된 방문 후기</h2>
             <span class="fs-micro c-cap">별점 한 번이면 끝</span>
@@ -7718,10 +7867,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v88 · 관리자 대분류 탭 — 심사·오늘·일정·정산·고객센터·도구를 한 번에 다 펼치지 않는다.
            위 히어로의 숫자(요약)는 어느 탭에서나 그대로 보인다. -->
       <div class="segmented seg88" id="adminSeg88" role="tablist" aria-label="관리자 대분류" data-s88host="admin">
-        <button class="chip is-on" type="button" data-s88="admin:today" role="tab" aria-selected="true">오늘</button>
-        <button class="chip" type="button" data-s88="admin:sched" role="tab" aria-selected="false">일정</button>
-        <button class="chip" type="button" data-s88="admin:settle" role="tab" aria-selected="false">정산</button>
-        <button class="chip" type="button" data-s88="admin:cs" role="tab" aria-selected="false">상담</button>
+        <button class="chip is-on" type="button" data-s88="admin:today" role="tab" aria-selected="true">오늘<b class="s88-badge" data-badge="admin:today" hidden></b></button>
+        <button class="chip" type="button" data-s88="admin:sched" role="tab" aria-selected="false">일정<b class="s88-badge" data-badge="admin:sched" hidden></b></button>
+        <button class="chip" type="button" data-s88="admin:settle" role="tab" aria-selected="false">정산<b class="s88-badge" data-badge="admin:settle" hidden></b></button>
+        <button class="chip" type="button" data-s88="admin:cs" role="tab" aria-selected="false">상담<b class="s88-badge" data-badge="admin:cs" hidden></b></button>
         <button class="chip" type="button" data-s88="admin:tools" role="tab" aria-selected="false">도구</button>
       </div>
       <p class="s88-hint" id="adminSeg88Hint">한 번에 한 구역만 보여요. 탭을 눌러 구역을 바꾸세요.</p>
@@ -16810,7 +16959,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '보호자 모드');
     if (name === 'mypage') renderAccount();
     if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} } }
-    if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalV20(); } catch (e) {} }
+    if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} }
     if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} }
     if (name === 'admin') renderAdmin();
@@ -17492,9 +17641,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
     var SKEL_HEIGHTS = {
       /* v77: 카드 꼬리에 '가능 요일·시간'이 들어가 320 이하에서는 두 줄 — Chromium 재실측 */
-      320: [325, 362, 388], 340: [303, 350, 371], 360: [272, 341, 386], 375: [253, 295, 365],
-      390: [248, 286, 335], 414: [235, 283, 308], 430: [208, 283, 304], 768: [265, 305, 393],
-      1024: [257, 293, 385], 1100: [230, 265, 304], 1200: [199, 228, 284], 1280: [207, 220, 236]
+      /* v89: 목록 카드가 한 줄 요약(이름·면허·지역·별점)으로 바뀌어 Chromium 재실측 */
+      320: [171, 217, 243], 340: [160, 202, 228], 360: [164, 183, 208], 375: [133, 183, 203],
+      390: [110, 179, 199], 414: [107, 161, 194], 430: [107, 155, 190], 768: [123, 173, 196],
+      1024: [123, 174, 206], 1100: [108, 142, 170], 1200: [96, 110, 124], 1280: [87, 96, 116]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -17994,28 +18144,68 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   function paintTeacherRows(list, rows, fromSkeleton) {
+    /* v89 · 목록은 한 줄 요약 카드. 처음엔 5명만 보이고(나머지는 display:none),
+       '선생님 더 보기'로 펼친다. 카드는 DOM에 그대로 있어 키보드·검사기·검색이 모두 본다.
+       검색·필터를 걸었을 때는 결과를 전부 보여 준다(찾은 걸 숨기지 않는다). */
     list.innerHTML = teacherRowsHtml(rows);
+    syncTeacherCollapse88(rows.length);
+    renderTeacherMore88(rows.length, collapseCount88(rows.length));
     renderTeacherQueryBar();
     syncFavUi();
     /* v47 · 다음 스켈레톤이 같은 높이를 예약할 수 있게 실제 카드 높이를 잊지 않는다.
        카드마다 몇 px씩 다르므로 '한 장의 높이'가 아니라 '평균 높이'를 기억한다. */
     var cards = list.querySelectorAll('.teacher');
-    var sum = 0;
-    for (var ci = 0; ci < cards.length; ci++) sum += cards[ci].getBoundingClientRect().height;
-    TtSkeleton.remember('teachers', rows.length, cards.length ? sum / cards.length : 0);
+    var sum = 0, n = 0;
+    for (var ci = 0; ci < cards.length; ci++) {
+      var hh = cards[ci].getBoundingClientRect().height;
+      if (hh > 0) { sum += hh; n++; }
+    }
+    TtSkeleton.remember('teachers', rows.length, n ? sum / n : 0);
     if (fromSkeleton) TtSkeleton.markLoaded(list);
     else list.setAttribute('aria-busy', 'false');
   }
 
-  var teacherSkelTimer = null;
-  function renderTeachers() {
+  /* v89 · 목록이 '필터 없는 전체 목록'인지 — 미리보기 제한을 걸어도 되는 경우 */
+  function teacherListPure88() {
+    return !teacherQuery && teacherCat === 'all' && teacherZone === 'all' && !favOnly && !dongFilter;
+  }
+  function collapseCount88(total) {
+    return (teacherListPure88() && !teacherShowAll88) ? Math.min(TEACHER_PREVIEW88, total) : total;
+  }
+  function syncTeacherCollapse88(total) {
     var list = $('#teacherList');
     if (!list) return;
+    var collapsed = teacherListPure88() && !teacherShowAll88 && total > TEACHER_PREVIEW88;
+    list.classList.toggle('t88-collapsed', collapsed);
+  }
+  function renderTeacherMore88(total, shown) {
+    var btn = $('#teacherMore88');
+    if (!btn) return;
+    var rest = Math.max(0, total - shown);
+    btn.hidden = rest <= 0;
+    btn.setAttribute('aria-expanded', teacherShowAll88 ? 'true' : 'false');
+    var label = rest > 0 ? '선생님 ' + total + '명 모두 보기 (남은 ' + rest + '명)' : '선생님 접기';
+    /* 첫 자식 노드(글자)만 바꿔 아이콘은 그대로 둔다 */
+    if (btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.nodeValue = label;
+    else btn.textContent = label;
+  }
+
+  var teacherSkelTimer = null;
+  /* v89 · 목록 미리보기 상태 — 필터·검색이 바뀌면 다시 5명부터 */
+  var teacherShowAll88 = false;
+  var TEACHER_PREVIEW88 = 5;
+  function renderTeachers(keepShowAll) {
+    var list = $('#teacherList');
+    if (!list) return;
+    if (!keepShowAll) teacherShowAll88 = false;
     try { renderWhyPickCard(); } catch (e) {}
+    try { TT_PICK89.render(); } catch (e) {}
     var rows = filteredTeachers();
     if (teacherSkelTimer) { clearTimeout(teacherSkelTimer); teacherSkelTimer = null; }
     if (!TtSkeleton.on() || !rows.length) { paintTeacherRows(list, rows, false); return; }
     /* 시연 모드: 같은 자리·같은 높이로 스켈레톤을 그리고, 응답이 온 것처럼 채운다 */
+    syncTeacherCollapse88(rows.length);
+    renderTeacherMore88(rows.length, collapseCount88(rows.length));   /* v89 · 스켈레톤 동안에도 자리를 미리 잡는다 */
     TtSkeleton.paintList(list, rows.length);
     teacherSkelTimer = setTimeout(function () {
       teacherSkelTimer = null;
@@ -18083,6 +18273,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       setTeacherFilterOpen(btn.getAttribute('aria-expanded') !== 'true');
     });
     syncTeacherFilterCount();
+  })();
+
+  /* v89 · '선생님 더 보기' — 남은 카드를 한 번에 펼치고, 다시 누르면 접는다 */
+  (function bindTeacherMore88() {
+    var btn = $('#teacherMore88');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      teacherShowAll88 = !teacherShowAll88;
+      renderTeachers(true);
+      if (teacherShowAll88) {
+        var list = $('#teacherList');
+        try { if (list && list.scrollIntoView) list.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    });
   })();
 
   function bindFilterBar(sel, attr, apply) {
@@ -18212,7 +18416,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderTeacherView() {
     var isNear = teacherView === 'near';
     try { renderWhyPickCard(); } catch (e) {}
-    [['#teacherFilters'], ['#regionFilters'], ['#teacherQueryBar'], ['#teacherList']].forEach(function (sel) {
+    [['#teacherFilters'], ['#regionFilters'], ['#teacherQueryBar'], ['#teacherList'], ['#teacherMore88']].forEach(function (sel) {
       var el = $(sel[0]);
       if (el) el.style.display = isNear ? 'none' : '';
     });
@@ -18543,6 +18747,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var list = $('#teacherList');
     return list ? Array.prototype.slice.call(list.querySelectorAll('.teacher:not(.is-skel)')) : [];
   }
+  /* v89 · 화면에 보이는 카드만 — 접힌 카드(6번째~)로 초점이 가면 보이지 않는 곳에 초점이 남는다. */
+  function teacherNavCards() {
+    var all = teacherCards();
+    var list = $('#teacherList');
+    if (list && list.classList.contains('t88-collapsed')) return all.slice(0, TEACHER_PREVIEW88);
+    return all;
+  }
   function teacherNavAnnounce(msg) {
     var el = $('#teacherNavLive');
     if (!el) return;
@@ -18577,7 +18788,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('[data-fav]') && (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar')) return;
     var card = e.target.closest('.teacher');
     if (!card || !list.contains(card) || card.classList.contains('is-skel')) return;
-    var cards = teacherCards();
+    var cards = teacherNavCards();
+    if (!cards.length) return;
     var i = cards.indexOf(card);
     if (i < 0) return;
     var next = null;
@@ -19647,6 +19859,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     catch (err) { window.scrollTo(0, 0); }
   }
+
+  /* v89 · 예약 전 안내는 기본 접힘 — 필요할 때만 펼친다(첫 화면 세로 여백 축소) */
+  (function bindBookingNotice89() {
+    var btn = document.getElementById('bookingNoticeToggle');
+    var box = document.getElementById('bookingNotice');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+      var willOpen = box.classList.contains('bk89-collapsed');
+      box.classList.toggle('bk89-collapsed', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  })();
 
   function syncForm() {
     bk.province = bookProvince.value;
@@ -20924,7 +21148,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</svg>';
   }
 
-  function ddayHtml() {
+  function ddayHtml(compact) {
     var nv = nextVisit();
     if (!nv) {
       return '<div class="dday-empty">' +
@@ -20938,6 +21162,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var tip = DDAY_TIPS[nv.d % DDAY_TIPS.length];
     var pass = b.passId ? passById(b.passId) : null;
     var meta = [b.region || '', pass ? pass.name : ''].filter(Boolean).join(' · ');
+    /* v89 · 일지 화면은 한 줄 띠 — 세로 카드(169px)를 가로 띠로 줄여 첫 화면을 짧게. */
+    if (compact) {
+      return '<div class="dday-card d88' + (nv.d === 0 ? ' is-today' : '') + '">' +
+        '<div class="dday-badge"><b>' + ddayLabel(nv.d) + '</b><span>' + esc(b.date || '') + '</span></div>' +
+        '<div class="dday-main">' +
+          '<p class="dday-kicker">' + icon('calendar') + (nv.d === 0 ? '오늘 방문 예정' : '예정된 방문') + '</p>' +
+          '<p class="dday-title">' + esc((b.day ? b.day + '요일 ' : '') + (b.time || '')) + ' · ' + esc(b.teacher || (t ? t.name + ' 선생님' : '추천 배정')) + '</p>' +
+          '<p class="dday-meta">' + dotText(meta || '방문 60분') + '</p>' +
+        '</div>' +
+        '<button class="dday-cta" type="button" data-go="booking">일정</button>' +
+      '</div>';
+    }
     return '<div class="dday-card' + (nv.d === 0 ? ' is-today' : '') + '">' +
       '<div class="dday-badge"><b>' + ddayLabel(nv.d) + '</b><span>' + esc(b.date || '') + '</span></div>' +
       '<div class="dday-main">' +
@@ -20951,9 +21187,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function renderDday() {
     var j = $('#journalDday');
-    if (j) j.innerHTML = ddayHtml();
+    if (j) j.innerHTML = ddayHtml(true);
     var a = $('#accountDday');
-    if (a) a.innerHTML = ddayHtml();
+    if (a) a.innerHTML = ddayHtml(false);
   }
 
   function renderJournalTimeline() {
@@ -20986,6 +21222,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     el.innerHTML = rows.join('') || TtUI.emptyHtml('journal-timeline');
     var sub = $('#jlTlSub');
     if (sub) sub.textContent = '최근 ' + rows.length + '건';
+  }
+
+  /* v89 · 보호자 일지 상단 「최근 회차」 가로 슬라이드
+     ─ 회차 기록 구역과 같은 데이터(account.sessions)를 카드 한 장씩으로. */
+  function journalRail89Card(s) {
+    var t = teacherById(s.teacherId);
+    var when = TtModel.fmt.anyFull(s.date) || s.date || '';
+    var reviewed = !!s.reviewed;
+    return '<button class="jr89-card" type="button" data-jr89="' + esc(String(s.id || s.round || '')) + '" role="listitem">' +
+      '<span class="jr89-round">' + esc(s.round || '방문') +
+        '<span class="jr89-badge">' + (reviewed ? '후기 등록' : '후기 가능') + '</span></span>' +
+      '<p class="jr89-title">' + esc(t ? t.name + ' 선생님' : '선생님') + '</p>' +
+      '<p class="jr89-sub">' + esc(when) + ' · ' + esc(s.pass || '회차권') + '</p>' +
+      '<span class="jr89-go">일지 보기' + icon('chev-r') + '</span>' +
+    '</button>';
+  }
+  function renderJournalRail89() {
+    var host = $('#journalRail89');
+    if (!host) return;
+    var list = sessionsDone().slice(0, 6);
+    host.innerHTML = list.map(journalRail89Card).join('') ||
+      '<p class="fine" style="margin:0">아직 완료된 방문이 없어요.</p>';
+    var cnt = $('#jr89Count');
+    if (cnt) cnt.textContent = list.length ? '최근 ' + list.length + '회' : '기록 없음';
+    try { dotDangle(host); } catch (e) {}
   }
 
   function openReceipt(no) {
@@ -24681,6 +24942,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<span class="when">' + esc(TtModel.fmt.anyFull(d.at)) + '</span></div>';
       }).join('') : TtUI.emptyHtml('admin-recent', { style: 'box-shadow:none' });
     }
+    try { syncAdminBadges89(); } catch (e89) {}   /* v89 · 탭 미처리 건수 */
   }
 
   /* ===================================================================
@@ -30880,7 +31142,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   TtPerf.defer('faq', renderFaq);
   TtPerf.defer('terms', function () { renderTerms('terms'); });
   TtPerf.defer('journalTimeline', renderJournalTimeline);
-  TtPerf.defer('journalV20', renderJournalV20);
+  TtPerf.defer('journalV20', function () { renderJournalV20(); try { renderJournalRail89(); } catch (e) {} });
   TtPerf.defer('journalChart', function () { renderChart('gait'); });
   TtPerf.defer('checklist', updateChecklist);
   TtPerf.defer('partner', renderPartner);
@@ -34709,6 +34971,59 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   try { window.__ttokttokHome82 = TT_HOME82; } catch (e) {}
 
   /* ===================================================================
+     v89 · 선생님 찾기 상단 — 추천 선생님 가로 슬라이드
+     ─ 목록을 세로로 길게 쌓지 않고, 먼저 4명을 카드로 보여 준다.
+     ─ 카드를 누르면 v46부터 있던 상세 시트(#teacherSheet)가 그대로 열린다.
+     =================================================================== */
+  var TT_PICK89 = (function () {
+    var ORDER = { master: 0, verified: 1, standard: 2 };
+    function picks() {
+      return teachers.slice().sort(function (a, b) {
+        var ga = ORDER[TT_GRADE.of(a).grade], gb = ORDER[TT_GRADE.of(b).grade];
+        if (ga == null) ga = 3; if (gb == null) gb = 3;
+        if (ga !== gb) return ga - gb;
+        var r = Number(b.rating || 0) - Number(a.rating || 0);
+        if (r) return r;
+        return Number(b.years || 0) - Number(a.years || 0);
+      }).slice(0, 4);
+    }
+    function cardHtml(t) {
+      var e = TT_GRADE.of(t);
+      return '<article class="pick88-card" data-teacher="' + esc(t.id) + '" role="button" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기">' +
+        '<div class="pick88-top">' +
+          '<span class="pick88-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</span>' +
+          '<span class="pick88-name"><b>' + esc(t.name) + '</b>' + gradeBadgeHtml(e.grade) + '</span>' +
+        '</div>' +
+        '<p class="pick88-meta">' + esc(t.license) + ' <span class="dt">·</span> 경력 ' + Number(t.years || 0) + '년</p>' +
+        '<p class="pick88-meta">' + icon('map-pin') + ' ' + esc(t.regions) + '</p>' +
+        '<div class="pick88-foot">프로필 보기' +
+          '<span class="pick88-rate">' + icon('star', 'ic-fill') + Number(t.rating || 0).toFixed(1) + ' · 후기 ' + Number(t.reviews || 0) + '</span>' +
+        '</div>' +
+      '</article>';
+    }
+    function render() {
+      var host = $('#teacherPick88'), track = $('#teacherPick88Track');
+      if (!host || !track) return;
+      var list = picks();
+      host.hidden = !list.length;
+      track.innerHTML = list.map(cardHtml).join('');
+      try { unTabRails89(); } catch (e) {}
+      try { dotDangle(track); } catch (e) {}
+    }
+    return { render: render, picks: picks };
+  })();
+  try { window.__ttokttokPick89 = TT_PICK89; } catch (e) {}
+  /* v89 · 가로 슬라이드는 스크롤 상자라 브라우저가 Tab 정지점으로 잡는다 — 카드만 Tab으로 가게 뺀다. */
+  function unTabRails89() {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('.rail88'), function (el) {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      });
+    } catch (e) {}
+  }
+  try { window.__ttokttokRail89 = unTabRails89; } catch (e) {}
+
+  /* ===================================================================
      v82 · 구역 탭 — 일지·관리자(정산) 화면을 홈처럼 단락으로 나눈다
      ─ .jp82·.ag82-pane 은 display:contents/block 토글이라 1단·2단 배치가 그대로다.
      =================================================================== */
@@ -34733,7 +35048,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return any;
     }
     function journal(name) {
-      return apply('#screen-journal', '#journalSeg82', 'data-jseg', '.jp82', 'data-jp', name || 'summary');
+      var n = name || 'summary';
+      var r = apply('#screen-journal', '#journalSeg82', 'data-jseg', '.jp82', 'data-jp', n);
+      /* v89 · 구역 탭 밖에 있는 블록(완료된 방문 후기 등)도 같은 구역에 맞춰 접고 편다. */
+      var extras = $$('#screen-journal [data-jx]');
+      extras.forEach(function (el) {
+        var on = el.getAttribute('data-jx') === n;
+        el.classList.toggle('is-on', on);
+        el.hidden = !on;
+      });
+      return r;
     }
     function admin(name) {
       return apply('#adminAll80', '#adminSeg82', 'data-aseg', '.ag82-pane', 'data-ap', name || 'settle');
@@ -34750,7 +35074,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      - 구역 정의: MAP[key].groups[tab] = 섹션 선택자 목록
      - 잠근 구역은 class s88-off(display:none!important)로 접는다
      - 탭 버튼은 data-s88="key:tab" — role=tab / aria-selected 동기화
-     - 탭 선택은 이 실행 동안만 기억한다(새로 고치면 기본 구역)
+     - v89: 고른 구역을 이 기기에 기억한다(새로 고쳐도 마지막 구역, 12시간)
      =================================================================== */
   var SEG88 = (function () {
     var MAP = {
@@ -34790,6 +35114,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } }
     };
     var state = {};
+    /* v89 · 마지막 구역 기억 — 같은 세션·새로고침 뒤에도 보던 구역이 유지된다.
+       role별로 따로 기억하고, 12시간이 지나면 기본 구역으로 돌아간다. */
+    var STORE_KEY = 'ttokttok_seg89_v1';
+    var STORE_TTL = 12 * 60 * 60 * 1000;
+    var saved = (function () {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        if (!raw) return {};
+        var o = JSON.parse(raw);
+        if (!o || typeof o !== 'object' || !o.map || typeof o.map !== 'object') return {};
+        if (!o.at || (Date.now() - Number(o.at)) > STORE_TTL) return {};
+        return o.map;
+      } catch (e) { return {}; }
+    })();
+    function persist() {
+      try {
+        window.localStorage.setItem(STORE_KEY, JSON.stringify({ at: Date.now(), map: state }));
+      } catch (e) {}
+    }
     var LABEL = {
       home: '홈', mypage: '내 정보', tphome: '선생님 홈', tpschedule: '일정', tpjournal: '일지',
       tpmypage: '선생님 내 정보', admin: '관리자'
@@ -34817,6 +35160,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         btns[i].setAttribute('tabindex', on ? '0' : '-1');
       }
       state[key] = t;
+      if (!opts || !opts.restore) persist();
       /* 넓은 화면 두 열: 내용이 전부 접힌 열은 숨기고 남은 열이 폭을 채우게 */
       try {
         var host0 = document.querySelector('[data-s88host="' + key + '"]');
@@ -34849,12 +35193,63 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } catch (e) {}
       return true;
     }
-    function ready(key) { apply(key, state[key] || (MAP[key] && MAP[key].def)); }
+    function ready(key) {
+      var m = MAP[key];
+      var want = state[key] || (m && saved[key]) || (m && m.def);
+      apply(key, want, { restore: true });
+      state[key] = (m && m.groups[want]) ? want : (m && m.def);
+    }
     function all() { for (var k in MAP) if (Object.prototype.hasOwnProperty.call(MAP, k)) ready(k); }
     function current(key) { return state[key] || (MAP[key] && MAP[key].def); }
-    return { apply: apply, all: all, current: current, map: MAP, label: LABEL };
+    function forget() {
+      try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+      saved = {};
+    }
+    return { apply: apply, all: all, current: current, map: MAP, label: LABEL, forget: forget };
   })();
   try { window.__ttSeg88 = SEG88; } catch (e) {}
+
+  /* ===================================================================
+     v89 · 관리자 탭 배지 — 미처리 건수를 탭에서 바로 본다
+     ─ 오늘: 심사 대기 + 예약 접수 · 일정: 전화 예약 대기 · 상담: 접수된 상담 + 승인 대기 후기
+     ─ 숫자가 0이면 배지를 숨긴다(없는 일을 있는 척하지 않는다).
+     =================================================================== */
+  var ADMIN_TAB_LABEL89 = { today: '오늘', sched: '일정', settle: '정산', cs: '상담', tools: '도구' };
+  function adminBadgeCount89(tab) {
+    try {
+      if (tab === 'today') {
+        var apps = adminQueueApps().length;
+        var c = adminResvCounts();
+        return apps + (c.received || 0);
+      }
+      if (tab === 'sched') {
+        if (!cbStore) return 0;
+        var k = TtModel.callbackCounts(cbStore.items);
+        return k.waiting || 0;
+      }
+      if (tab === 'cs') {
+        /* 접수·처리 중은 모두 '우리가 아직 답해야 하는 상담'으로 센다 */
+        var openCs = readCs87().filter(function (t) { return t.status !== 'done'; }).length;
+        var pendRv = readRv87().filter(function (r) { return r.status === 'pending'; }).length;
+        return openCs + pendRv;
+      }
+    } catch (e) { return 0; }
+    return 0;
+  }
+  function syncAdminBadges89() {
+    Object.keys(ADMIN_TAB_LABEL89).forEach(function (tab) {
+      var el = document.querySelector('[data-badge="admin:' + tab + '"]');
+      if (!el) return;
+      var n = adminBadgeCount89(tab);
+      el.textContent = n > 9 ? '9+' : String(n);
+      el.hidden = n <= 0;
+      var btn = el.closest ? el.closest('button') : null;
+      if (btn) {
+        btn.setAttribute('aria-label', ADMIN_TAB_LABEL89[tab] + (n > 0 ? ' · 미처리 ' + n + '건' : ''));
+      }
+    });
+  }
+  try { window.__ttokttokBadge89 = { sync: syncAdminBadges89, count: adminBadgeCount89 }; } catch (e) {}
 
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -34865,6 +35260,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (v.length !== 2) return;
     e.preventDefault();
     SEG88.apply(v[0], v[1]);
+    if (v[0] === 'admin') { try { syncAdminBadges89(); } catch (err) {} }
   }, true);
 
   document.addEventListener('click', function (e) {
@@ -34874,6 +35270,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (j) { e.preventDefault(); TT_SEG82.journal(j.getAttribute('data-jseg')); return; }
     var a = t.closest('[data-aseg]');
     if (a) { e.preventDefault(); TT_SEG82.admin(a.getAttribute('data-aseg')); return; }
+    /* v89 · 최근 회차 카드 → 회차 기록 구역으로 */
+    var c = t.closest('[data-jr89]');
+    if (c) {
+      e.preventDefault();
+      TT_SEG82.journal('record');
+      try {
+        var seg = document.querySelector('#journalSeg82 [data-jseg="record"]');
+        if (seg) seg.focus({ preventScroll: true });
+        var card = document.getElementById('journalLatestCard') || document.getElementById('jlTlTitle');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {}
+      return;
+    }
   }, true);
 
   document.addEventListener('click', function (e) {
@@ -35829,6 +36238,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="set-row"><span>앱 문의 시간</span><b>' + KAKAO87.hours + ' (같음)</b></div>' +
       '</div>' +
       '<p class="fine mt-8">알림톡 발신프로필은 채널(솔라피 연동) 개설 뒤에 등록해요. 지금은 링크와 문안만 준비되어 있어요.</p>';
+    try { syncAdminBadges89(); } catch (e89) {}   /* v89 · 상담 탭 배지 */
   }
   function renderAdminRev87() {
     var box = $('#adminRevList87');
@@ -36084,6 +36494,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { if (window.__ttokttokInit86) window.__ttokttokInit86(); } catch (e86) { reportError(e86); }
       try { if (window.__ttokttokInit87) window.__ttokttokInit87(); } catch (e87) { reportError(e87); }
       try { if (window.__ttSeg88) window.__ttSeg88.all(); } catch (e88) { reportError(e88); }  /* v88 · 구역 탭 기본값 */
+      try { if (window.__ttokttokBadge89) window.__ttokttokBadge89.sync(); } catch (e89) { reportError(e89); }  /* v89 · 관리자 탭 배지 */
+      try { if (window.__ttokttokRail89) window.__ttokttokRail89(); } catch (e89) { reportError(e89); }  /* v89 · 가로 슬라이드 Tab 제외 */
       try { applyBizInfo(); } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} /* v31 · 첫 렌더 뒤 터치 영역 한 번 더 */
       try { glueTitleDots(document); } catch (e) {} /* v55 · 시트 제목의 가운뎃점이 줄을 열지 않게 */

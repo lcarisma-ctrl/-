@@ -81,9 +81,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v88',
+  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v89',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v88">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v89">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 부제 — 두 덩어리로만 끊는다 ─────────────────── */

@@ -68,7 +68,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v89', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&

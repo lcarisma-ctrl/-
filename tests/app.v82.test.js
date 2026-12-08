@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v82', /<meta name="app-version" content="v88">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v89">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
@@ -101,11 +101,15 @@ async function run() {
   await sleep(150);
   const cards = a.$$('#teacherList .teacher');
   ok('V82-10 선생님 카드 8명에 등급 배지', cards.length === 8 && a.$$('#teacherList .gb82').length === 8, String(a.$$('#teacherList .gb82').length));
+  /* v89 · 처음 화면은 5명만 보이고 나머지는 '더 보기'로 펼친다 */
+  ok('V82-10b v89 미리보기 5명 + 더 보기 버튼', a.$('#teacherList').classList.contains('t88-collapsed') &&
+    !!a.$('#teacherMore88') && a.$('#teacherMore88').hidden === false, String(a.$$('#teacherList .teacher').length));
   const parkCard = a.$('#teacherList [data-teacher="park"]');
   const kimCard = a.$('#teacherList [data-teacher="kim"]');
   ok('V82-11 박서준 마스터 · 김도현 일반', /마스터/.test(parkCard.textContent) && /일반/.test(kimCard.textContent),
     parkCard.textContent.replace(/\s+/g, ' ').slice(0, 60));
-  ok('V82-12 면허 배지도 그대로(등급과 따로)', a.$$('#teacherList .lic').length === 8 && /면허 확인/.test(parkCard.textContent));
+  ok('V82-12 면허 배지도 그대로(등급과 따로)', a.$$('#teacherList .lic').length === 8 && /면허 확인/.test(parkCard.textContent),
+    String(a.$$('#teacherList .lic').length));
   ok('V82-13 환자 카드에는 수당·정산이 없다', !/회당 수당|수수료|정산/.test(a.text('#teacherList')));
   a.click(a.$('#teacherList [data-teacher="park"]'));
   await sleep(120);

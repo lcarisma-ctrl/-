@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v88', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v89', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -203,16 +203,18 @@ async function run() {
   key(op(0), 'ArrowDown');
   ok('E2 ↓로 다음 카드', doc.activeElement === op(1), doc.activeElement && doc.activeElement.getAttribute('aria-label'));
   await sleep(80);
-  ok('E3 이동을 낭독(2/8)', /2\/8/.test($('#teacherNavLive').textContent), $('#teacherNavLive').textContent);
+  /* v89 · 목록은 5명 미리보기 — 낭독도 보이는 카드 기준(2/5) */
+  ok('E3 이동을 낭독(2/5)', /2\/5/.test($('#teacherNavLive').textContent), $('#teacherNavLive').textContent);
   key(op(1), 'ArrowUp');
   ok('E4 ↑로 앞 카드', doc.activeElement === op(0));
   key(op(0), 'ArrowUp');
   ok('E5 첫 카드에서 ↑는 그대로', doc.activeElement === op(0));
   key(op(0), 'End');
-  ok('E6 End는 마지막 카드', doc.activeElement === op(cards.length - 1));
-  key(op(cards.length - 1), 'ArrowDown');
-  ok('E7 마지막에서 ↓는 그대로', doc.activeElement === op(cards.length - 1));
-  key(op(cards.length - 1), 'Home');
+  const lastVisible = Number($('#teacherList').classList.contains('t88-collapsed') ? 5 : cards.length) - 1;
+  ok('E6 End는 보이는 마지막 카드', doc.activeElement === op(lastVisible), [lastVisible, doc.activeElement && doc.activeElement.getAttribute('aria-label')]);
+  key(op(lastVisible), 'ArrowDown');
+  ok('E7 마지막에서 ↓는 그대로', doc.activeElement === op(lastVisible));
+  key(op(lastVisible), 'Home');
   ok('E8 Home은 첫 카드', doc.activeElement === op(0));
   key(op(0), 'Enter');
   await sleep(120);

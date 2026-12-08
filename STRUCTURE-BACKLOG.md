@@ -418,3 +418,4 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **가로 슬라이드 `.rail88`**: 목록 컨테이너에 클래스만 붙이면 카드 줄이 된다(스크롤 스냅, 카드 폭 `min(78vw,292px)`/768+ 300px). 적용: `#tpSchedMini`·`#tpJournalList`·`#adminRecent`.
 - **남은 결정**: ① 보호자 「선생님 찾기」 목록을 가로 레일로 바꿀지(검색·비교 목적에는 세로 목록이 유리 — 상단 요약+추천 레일+시트 상세가 대안) ② 구역 탭 선택을 기기에 기억할지(지금은 새로 고치면 기본 구역) ③ 관리자 탭에 미처리 건수 배지(각 목록 렌더 훅에서 갱신 필요).
 - **남은 일(서버 단계)**: 구역 탭은 순수 표시 계층이라 서버와 무관. 상담·후기 저장소를 서버로 옮길 때(v87 항목) 탭 구조는 그대로 쓸 수 있다.
+- **v89 보호자 2차 개편(2026-12-09)**: 선생님 찾기 = 추천 레일(`#teacherPick88`) + 한 줄 목록(`#teacherList.t88-list`) + 더 보기(`#teacherMore88`) + 시트 상세. 보호자 일지 = 한 줄 D-day 띠(`.dday-card.d88`) + 최근 회차 레일(`#journalRail89`), 평가 비교/회차 기록 구역 재배치. 예약 = 안내 기본 접힘(`#bookingNotice.bk89-collapsed`). 구역 탭 선택은 `localStorage['ttokttok_seg89_v1']`에 12시간 기억하고, 관리자 탭 배지는 `window.__ttokttokBadge89.sync()`가 미처리 건수를 채운다. 스켈레톤 기본표는 카드가 한 줄로 바뀔 때마다 `SKEL_HEIGHTS`를 다시 재야 한다(`skel_fit_v65.py`).
