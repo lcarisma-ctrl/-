@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v84">
+<meta name="app-version" content="v85">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5678,6 +5678,68 @@ nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
 .sch-hist em{font-style:normal;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:359px){.sch-days{grid-template-columns:repeat(4,1fr);gap:5px}.sch-prev{grid-template-columns:repeat(4,1fr)}.sch-hist{grid-template-columns:1fr;gap:1px}}
 
+/* v85 · 디자인 위계(큰 숫자·필터 접기·카드 리듬) · 지역 현황 · 안전 가이드 · 절제된 모션 */
+.h84-price b{font-size:calc(34px * var(--fs-scale));letter-spacing:-.05em}
+.h84-price span{font-size:var(--fs-17)}
+.h84-price em{margin-top:5px;font-weight:700}
+#passList .pass-price b{font-size:calc(20px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;color:var(--ink-title)}
+#passList .pass.is-on .pass-price b{color:var(--ink-blue-2)}
+#passList .pass-per{font-weight:700}
+.book-total .bt-main b{font-size:calc(23px * var(--fs-scale));letter-spacing:-.045em}
+.tf-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:2px 0 4px;padding:0 14px;border:1px solid var(--v83-hair-2);border-radius:var(--r-pill);background:var(--surface);color:var(--ink-title);font-size:var(--fs-13);font-weight:800;letter-spacing:-.01em}
+.tf-toggle .ic{flex:0 0 auto;width:18px;height:18px;color:var(--ink-blue-2)}
+.tf-toggle .tf-chev{margin-left:auto;color:var(--ink-3);transition:transform var(--dur-fast) var(--ease-out)}
+.tf-toggle[aria-expanded="true"] .tf-chev{transform:rotate(180deg)}
+.tf-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--tint-blue);color:var(--ink-blue-2);font-size:var(--fs-11);font-weight:800}
+.tf-count[hidden],#teacherFilterBody[hidden]{display:none}
+#teacherFilterBody{padding-top:2px}
+@media (min-width:1024px){#teacherFilterToggle{display:none}#teacherFilterBody[hidden]{display:block}}
+.h84-r:nth-of-type(even){background:var(--surface-2)}
+.h84-r:nth-of-type(even)>span.is-us{background:var(--tint-blue-2)}
+.h82-near{margin-top:22px;padding:16px 14px 10px;border-radius:var(--v83-r);background:var(--surface-2)}
+.h82-near-head h2{font-size:var(--t-h2);letter-spacing:-.035em}
+.h82-more{min-height:44px;padding:0 4px}
+.h82-near .h82-tcard{background:var(--surface);border-color:transparent;box-shadow:var(--v83-shadow)}
+.h81-q-ico{width:40px;height:40px;background:var(--tint-blue);color:var(--ink-blue-2)}
+.h81-q:nth-child(3n+2) .h81-q-ico{background:var(--tint-teal);color:var(--ink-teal-deep)}
+.h81-q .ic,.h82-ico .ic{width:21px;height:21px;stroke-width:1.9}
+.h81-quick{gap:10px}
+@keyframes v85Rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes v85SheetIn{from{opacity:.55}to{opacity:1}}
+#homeSimple81 > section,#homeSimple81 > nav{animation:v85Rise .14s var(--ease-out) both}
+#homeSimple81 > section:nth-child(2){animation-delay:.02s}
+#homeSimple81 > section:nth-child(3){animation-delay:.04s}
+#homeSimple81 > section:nth-child(4),#homeSimple81 > nav{animation-delay:.06s}
+.sheet-backdrop.is-open .sheet{animation:v85SheetIn .18s var(--ease-out) both}
+@media (prefers-reduced-motion: reduce){#homeSimple81 > section,#homeSimple81 > nav,.sheet-backdrop.is-open .sheet{animation:none}}
+.sf-acc{margin-top:8px;border:1px solid var(--v83-hair-2);border-radius:16px;background:var(--surface);overflow:hidden}
+.sf-acc>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;font-size:var(--fs-13);font-weight:800;letter-spacing:-.01em;color:var(--ink-title);cursor:pointer;list-style:none}
+.sf-acc>summary::-webkit-details-marker{display:none}
+.sf-acc>summary .ic{flex:0 0 auto;width:18px;height:18px;color:var(--ink-blue-2)}
+.sf-acc>summary .sf-chev{margin-left:auto;color:var(--ink-3);transition:transform var(--dur-fast) var(--ease-out)}
+.sf-acc[open]>summary .sf-chev{transform:rotate(180deg)}
+.sf-acc>summary .sf-warn{margin-left:auto;padding:3px 8px;border-radius:var(--r-pill);background:var(--tint-rose);color:var(--ink-rose);font-size:var(--fs-10);font-weight:800}
+.sf-acc-body{padding:2px 14px 14px;font-size:var(--fs-12);line-height:1.6;font-weight:600;color:var(--ink-2);word-break:keep-all}
+.sf-acc-body b{color:var(--ink-title)}
+.sf-list{margin:4px 0 0;padding-left:16px}
+.sf-list li{margin:4px 0}
+.sf-note{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--tint-amber);color:var(--ink-amber-2);font-size:var(--fs-11);font-weight:700;line-height:1.5}
+.rg85{margin-top:2px}
+.rg85-row{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--v83-hair)}
+.rg85-row:first-child{border-top:0}
+.rg85-p{font-size:var(--fs-13);font-weight:800;letter-spacing:-.01em;color:var(--ink-title)}
+.rg85-n{font-size:var(--fs-11);font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rg85-n b{font-size:var(--fs-13);color:var(--ink-title)}
+.rg85-bar{grid-column:1/-1;height:5px;border-radius:var(--r-pill);background:var(--surface-3);overflow:hidden}
+.rg85-bar>i{display:block;height:100%;border-radius:var(--r-pill);background:var(--blue)}
+.rg85-row.is-short .rg85-bar>i{background:var(--amber-2)}
+.rg85-state{display:inline-flex;align-items:center;padding:3px 8px;border-radius:var(--r-pill);background:var(--tint-blue);color:var(--ink-blue-2);font-size:var(--fs-10);font-weight:800}
+.rg85-row.is-short .rg85-state{background:var(--tint-amber);color:var(--ink-amber-2)}
+.rg85-state.is-idle{background:var(--surface-3);color:var(--ink-3)}
+#pDistricts,.pc85-multi{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+#pDistricts .sym-chips,.pc85-multi .sym-chips{gap:7px}
+.pc85-group{display:flex;flex-direction:column;gap:4px}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6200,6 +6262,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="is-on" type="button" data-sort="default" role="tab" aria-selected="true">기본 순</button>
       </div>
       </div><!-- /tt-toolrow -->
+      <!-- v85 · 필터는 기본 접기 — 첫 화면에 선생님 카드가 바로 보이게. 선택한 필터 수는 배지로 알린다. -->
+      <button class="tf-toggle" type="button" id="teacherFilterToggle" aria-expanded="false" aria-controls="teacherFilterBody">
+        <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>필터</span>
+        <b class="tf-count" id="teacherFilterCount" hidden>0</b>
+        <svg class="ic tf-chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+      </button>
+      <div id="teacherFilterBody" hidden>
       <p class="rail-label" id="railLabelCat" aria-hidden="true">전문분야</p>
       <div class="segmented" id="teacherFilters" role="tablist" aria-label="전문 분야 필터">
         <button class="is-on" type="button" data-cat="all" role="tab" aria-selected="true">전체</button>
@@ -6219,6 +6288,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <!-- v77 · 수도권 먼저 오픈 — 전국 검색은 그대로 두고, 먼저 열린 권역을 한 줄로 알린다 -->
       <p class="fine scope-hint" id="regionScopeHint">전국에서 신청할 수 있어요. 지역에 따라 매칭 시간이 달라져요.</p>
+      </div><!-- /teacherFilterBody -->
       </div><!-- /tt46-col (레일) -->
       <div class="tt46-col" id="teacherMainCol">
       <!-- v60 · ⑤ '왜 이 선생님인지' 근거 — 지역·전문분야·경력·후기·재방문을 후보 3명과 나란히 -->
@@ -7301,17 +7371,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <!-- partner step 2 -->
         <div class="wstep" id="pstep-2">
           <p class="wstep-title">활동 지역</p>
-          <p class="wstep-sub">방문이 가능한 지역을 최대 3곳까지 선택해 주세요.</p>
+          <p class="wstep-sub">방문이 가능한 지역을 최대 3곳까지 선택해 주세요. 시·도는 여러 곳을 고를 수 있어요.</p>
           <div class="form">
+            <!-- v85 · 시·도 다중 선택 — 전국 신청을 받고, 수요가 있는 시·도를 한번에 등록한다 -->
             <div class="field" id="f-pProvince">
-              <label for="pProvince">시·도 <span class="req-mark">*</span></label>
-              <select id="pProvince">
-                <option value="">시·도를 선택해 주세요</option>
-              </select>
-              <p class="err">시·도를 선택해 주세요.</p>
+              <label>활동 시·도 <span class="req-mark">*</span> <span class="hint">최대 3곳</span></label>
+              <div class="sym-chips" id="pProvinces" role="group" aria-label="활동 시·도 선택"></div>
+              <p class="err">활동할 시·도를 선택해 주세요.</p>
             </div>
             <div class="field" id="f-pDistricts">
-              <label>시·군·구 <span class="req-mark">*</span> <span class="hint">최대 3곳</span></label>
+              <label>시·군·구 <span class="req-mark">*</span> <span class="hint">고른 시·도 합쳐 최대 3곳</span></label>
               <div class="sym-chips" id="pDistricts">
                 <p class="fine m-0">시·도를 먼저 선택해 주세요.</p>
               </div>
@@ -7514,6 +7583,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
         <div class="ag82-pane" data-ap="overview">
           <div id="adminAllCards80" class="admin-stats"></div>
+          <!-- v85 · 지역 현황 — 시·도별 신청 수 vs 매칭 가능 선생님 수로 모집 우선순위를 본다 -->
+          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">지역 현황 · 모집 우선순위</h3><p class="sec-sub">시·도별 신청 수와 매칭 가능한 선생님 수를 비교해요. 선생님이 없는 곳부터 모집해요(선생님 1명당 3건 기준).</p></div><span class="tag-example">v85</span></div>
+          <div id="adminRegion85" aria-label="지역별 신청·선생님 현황"></div>
           <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">정기 스케줄 등록 현황</h3><p class="sec-sub">선생님이 직접 등록한 주간 반복 규칙이에요. 미등록 선생님은 보호자 화면에 기본 시간대만 열려 안내가 필요해요.</p></div><span class="tag-example">v84</span></div>
           <div id="adminSchedule84" aria-label="선생님 정기 스케줄 등록 현황"></div>
           <div class="admin-queue mt-10" id="adminAllList80"></div>
@@ -8409,6 +8481,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div id="safetyContacts"></div>
       <p class="sheet-label mt-20">이런 때는 바로 119</p>
       <div class="steps" id="safetySteps"></div>
+      <!-- v85 · 낙상·응급 대응 프로토콜 (접었다 펴는 카드) -->
+      <p class="sheet-label mt-20">낙상 · 응급 대응 프로토콜</p>
+      <div id="safetyFall"></div>
+      <!-- v85 · 고위험 환자케어 기준 -->
+      <p class="sheet-label mt-20">고위험 환자 케어 기준 <span class="fw-600 c-cap fs-micro">(뇌졸중 · 파킨슨)</span></p>
+      <div id="safetyHighRisk"></div>
       <p class="sheet-label mt-20">하지 않는 일</p>
       <div id="safetyForbidden"></div>
       <p class="sheet-label mt-20">건강정보 최소 보관 원칙</p>
@@ -10340,7 +10418,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        '전국 어디든 바로 방문'처럼 과장하지 않는다 — 지역별 선생님 배치에 따라
        '바로 매칭 가능' / '선생님 모집 중 · 신청하면 매칭되는 대로 연락'으로 나눠 안내한다.
        (결제·매칭·단가는 건드리지 않는다 — 범위는 화면 안내의 기준일 뿐이다.) */
-    var SERVICE_SCOPE_VERSION = 'v84';
+    var SERVICE_SCOPE_VERSION = 'v85';
     var OPEN_PROVINCES = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종',
       '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
     var NATIONWIDE = true;
@@ -10413,20 +10491,84 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       (OPEN_PROVINCES).forEach(function (p) { row(p); });
       (bookings || []).forEach(function (b) {
-        var r = row(b && b.province); if (r) r.requests++;
+        /* v85 · 예약 레코드에 province가 없는 시드도 있다 → 지역 문자열의 첫 마디(시·도)로 센다. */
+        var pv = b && (b.province || String(b.region || '').split(/\s+/)[0]);
+        var r = row(pv); if (r) r.requests++;
       });
       (teacherList || []).forEach(function (t) {
-        var provs2 = String((t && (t.regionDetail || t.regions)) || '').split('·');
-        provs2.forEach(function (seg) {
-          var p = String(seg).trim().split(/\s+/)[0];
-          var r = row(p); if (r) r.teachers++;
-        });
+        teacherProvincesOf(t).forEach(function (p) { var r = row(p); if (r) r.teachers++; });
       });
       return provs.map(function (p) {
         var x = out[p];
         return { province: p, requests: x.requests, teachers: x.teachers,
           state: x.teachers > 0 ? 'ready' : 'recruiting' };
       }).sort(function (a, b) { return b.requests - a.requests || b.teachers - a.teachers; });
+    }
+    /* v85 · 선생님 한 명이 활동하는 시·도 목록 — '경기 고양시 일산동구 · 파주시 야당동'처럼
+       두 번째 구간에 시·도가 생략돼도 바로 앞 시·도를 이어 쓴다(중복은 한 번만). */
+    function teacherProvincesOf(t) {
+      var segs = String((t && (t.regionDetail || t.regions)) || '').split('·');
+      var out = [], cur = '';
+      segs.forEach(function (seg) {
+        var words = String(seg).trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        if (OPEN_PROVINCES.indexOf(words[0]) !== -1) cur = words[0];
+        if (cur && out.indexOf(cur) === -1) out.push(cur);
+      });
+      if (!out.length) {
+        var p = String((t && t.province) || '').trim();
+        if (p && OPEN_PROVINCES.indexOf(p) !== -1) out.push(p);
+      }
+      return out;
+    }
+    /* v85 · 지역 모집 우선순위 — 시·도별 신청 수와 매칭 가능 선생님 수를 비교한다.
+       선생님 1명당 3건(adminMetrics와 같은 기준)을 감당한다고 보고, 필요한 인원을 계산한다.
+       계산만 한다(저장·발송·DOM 접근 없음). */
+    var REGION_VISITS_PER_TEACHER = 3;
+    var REGION_PRIORITY_LABEL = { shortage: '모집 필요', thin: '보강', ok: '균형', idle: '신청 없음' };
+    function buildRegionPriority(bookings, teacherList, opts) {
+      var o = opts || {};
+      var per = num(o.perTeacher, REGION_VISITS_PER_TEACHER) || REGION_VISITS_PER_TEACHER;
+      var rows = regionStatusRows(bookings, teacherList).map(function (r) {
+        var need = Math.max(0, Math.ceil(r.requests / per) - r.teachers);
+        var state;
+        if (r.requests > 0 && r.teachers === 0) state = 'shortage';
+        else if (need > 0) state = 'thin';
+        else if (r.requests === 0) state = 'idle';
+        else state = 'ok';
+        return {
+          province: r.province, requests: r.requests, teachers: r.teachers, need: need, state: state,
+          label: REGION_PRIORITY_LABEL[state],
+          ratio: r.teachers > 0 ? Math.round((r.requests / r.teachers) * 10) / 10 : null,
+          load: r.teachers > 0 ? Math.min(100, Math.round((r.requests / (r.teachers * per)) * 100)) : (r.requests > 0 ? 100 : 0)
+        };
+      });
+      var order = { shortage: 0, thin: 1, ok: 2, idle: 3 };
+      var sorted = rows.slice().sort(function (a, b) {
+        return (order[a.state] - order[b.state]) || (b.requests - a.requests) || (b.need - a.need) || a.province.localeCompare(b.province);
+      });
+      var summary = {
+        provinces: rows.length, demand: 0, shortage: 0, thin: 0, ok: 0, idle: 0,
+        requests: 0, teachers: 0, need: 0
+      };
+      rows.forEach(function (r) {
+        summary[r.state] += 1;
+        summary.requests += r.requests;
+        summary.teachers += r.teachers;
+        summary.need += r.need;
+        if (r.requests > 0) summary.demand += 1;
+      });
+      var text = sorted.filter(function (r) { return r.state !== 'idle'; }).map(function (r, i) {
+        return (i + 1) + '. ' + r.province + ' — 신청 ' + r.requests + '건 · 선생님 ' + r.teachers + '명 · ' +
+          (r.need > 0 ? r.label + ' ' + r.need + '명' : r.label);
+      }).join('\n');
+      return {
+        version: 'v85', perTeacher: per, rows: sorted, summary: summary,
+        headline: summary.shortage > 0
+          ? summary.shortage + '곳 모집 필요 · 필요 ' + summary.need + '명'
+          : (summary.thin > 0 ? summary.thin + '곳 보강 · 필요 ' + summary.need + '명' : '지금은 모집이 급한 시·도가 없어요'),
+        text: text || '아직 신청이 있는 지역이 없어요.'
+      };
     }
     /* 선생님의 가능 요일·시간대 → 태그 [{kind,label}]. 데이터가 없으면 요약 문구 하나. */
     function teacherAvailabilityTags(t) {
@@ -10466,8 +10608,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       segs.forEach(function (seg, idx) {
         var words = String(seg).trim().split(/\s+/).filter(Boolean);
         if (!words.length) return;
-        if (idx === 0 && isProvince(words[0], list)) province = words.shift();
-        else if (!province && isProvince(words[0], list)) province = words.shift();
+        /* v85 · 여러 시·도를 쓰는 선생님 — 구간마다 시·도가 새로 나오면 그것으로 바꾼다. */
+        if (isProvince(words[0], list)) province = words.shift();
         if (words.length) tokens.push(words.join(' '));
       });
       return tokens.map(function (token) {
@@ -13138,6 +13280,47 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '통증 주사·도수치료·처방은 하지 않아요(의료행위 아님).',
       '열·전염성 질환이 있으면 방문을 미루고 센터에 알려요.'
     ];
+    /* v85 · 낙상·응급 대응 프로토콜 — 방문 중 넘어졌을 때의 순서(운영 기준). */
+    var SAFETY_FALL = [
+      { code: 'stop', title: '1. 멈추고 그 자리에서 확인', badge: '가장 먼저', items: [
+        '운동을 즉시 멈추고 무릎을 굽혀 눈높이를 낮춰요.',
+        '"어디가 아프세요?"를 묻고 스스로 일어나게 하지 않아요.',
+        '일으켜 세우거나 부축해 걷게 하지 않아요 — 2차 손상이 더 클 수 있어요.'
+      ] },
+      { code: 'call', title: '2. 이럴 때는 바로 119', badge: '119', items: [
+        '머리를 부딪혔거나 의식이 흐려요.',
+        '팔·다리가 변형됐거나 체중을 전혀 못 실어요.',
+        '심한 통증·구토·말이 어눌해져요.'
+      ] },
+      { code: 'tell', title: '3. 보호자·센터에 알리기', items: [
+        '119 신고 후 보호자에게 바로 알려요.',
+        '센터(031-919-8577)에 방문 중 낙상임을 알리고 지시를 따라요.'
+      ] },
+      { code: 'record', title: '4. 기록하고 다음 방문은 미루기', items: [
+        '일지에 넘어진 시각·상황·조치를 남겨요(보험·클레임 확인에 도움).',
+        '당일 남은 운동과 다음 방문은 의료진 확인 후에 정해요.'
+      ] }
+    ];
+    /* v85 · 고위험 환자(뇌졸중·파킨슨) 케어 기준 — 진단·처방이 아닌 운영 안내. */
+    var SAFETY_HIGH_RISK = [
+      { code: 'stroke', title: '뇌졸중 — 운동 전후 확인', items: [
+        '혈압이 수축기 180 이상이거나 100 미만이면 운동을 시작하지 않고 주치의와 상의해요.',
+        '마비 쪽 어깨·팔을 잡아당기지 않아요(아탈구 위험).',
+        '새로 생긴 어지럼·시야 변화·말 어눌함·한쪽 힘 빠짐은 재발 신호예요 — 운동을 멈추고 119.',
+        '앉기 → 서기 → 걷기를 나눠 하고, 보조기구 착용을 먼저 확인해요.'
+      ] },
+      { code: 'parkinson', title: '파킨슨 — 동결·기립성 저혈압', items: [
+        '걸음이 갑자기 멈추면(동결) 재촉하지 말고 큰 발소리·구령으로 리듬을 줘요.',
+        '누웠다 일어날 때는 1~2분 앉아 있게 해요(기립성 저혈압).',
+        '몸이 굳는 시간에는 강도를 낮추고 균형 운동 위주로 바꿔요.',
+        '뒤에서 가까이 서서 넘어질 때 받쳐 줄 자리를 잡아요.'
+      ] },
+      { code: 'common', title: '공통 — 첫 방문 전 확인', items: [
+        '최근 입원·수술·골절, 복용 약(혈압·항응고제), 주치의가 제한한 동작을 확인해요.',
+        '집 안 위험 요소(문턱·러그·조명)와 미끄러지지 않는 신발을 먼저 확인해요.',
+        '같은 날 새 증상(가슴 통증·숨참·고열)이 있으면 운동하지 않고 의료기관을 안내해요.'
+      ], note: '이 기준은 운영 안내이며 진단·처방이 아니에요. 판단이 어려우면 119 또는 주치의에게 먼저 확인해요.' }
+    ];
     /* 건강정보 최소 보관 원칙 — DATA-MODEL §12와 POLICIES §1. */
     var HEALTH_DATA_POLICY = {
       version: 'v20',
@@ -14997,6 +15180,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       NATIONWIDE: NATIONWIDE,
       matchStateOf: matchStateOf,
       regionStatusRows: regionStatusRows,
+      teacherProvincesOf: teacherProvincesOf,
+      buildRegionPriority: buildRegionPriority,
       isOpenProvince: isOpenProvince,
       josaTopic: josaTopic,
       serviceScopeOf: serviceScopeOf,
@@ -15161,6 +15346,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       safetyContacts: SAFETY_CONTACTS.map(function (c) { return { code: c.code, label: c.label, tel: c.tel, display: c.display, note: c.note }; }),
       safetySteps: SAFETY_STEPS.map(function (s) { return { n: s.n, title: s.title, desc: s.desc }; }),
       safetyForbidden: SAFETY_FORBIDDEN.slice(),
+      safetyFall: SAFETY_FALL.map(function (x) { return { code: x.code, title: x.title, badge: x.badge || '', items: x.items.slice() }; }),
+      safetyHighRisk: SAFETY_HIGH_RISK.map(function (x) { return { code: x.code, title: x.title, items: x.items.slice(), note: x.note || '' }; }),
       healthDataPolicy: { version: HEALTH_DATA_POLICY.version, title: HEALTH_DATA_POLICY.title, items: HEALTH_DATA_POLICY.items.map(function (x) { return { k: x.k, v: x.v }; }) },
       /* v22 · 내 주변(동 단위)·일지 사진 1장 */
       dongViewVersion: DONG_VIEW_VERSION,
@@ -17665,7 +17852,36 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       c.classList.toggle('is-on', on);
       c.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    syncTeacherFilterCount();
   }
+
+  /* v85 · 접힌 필터 — 고른 필터 수를 배지로 보여 주고, 하나라도 고르면 펼친 채로 둔다. */
+  function teacherFilterCountNow() {
+    return (teacherCat && teacherCat !== 'all' ? 1 : 0) + (teacherZone && teacherZone !== 'all' ? 1 : 0);
+  }
+  function syncTeacherFilterCount() {
+    var badge = $('#teacherFilterCount');
+    if (!badge) return;
+    var n = teacherFilterCountNow();
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
+    badge.setAttribute('aria-label', n + '개 필터 선택됨');
+  }
+  function setTeacherFilterOpen(open) {
+    var body = $('#teacherFilterBody');
+    var btn = $('#teacherFilterToggle');
+    if (!body || !btn) return;
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  (function bindTeacherFilterToggle() {
+    var btn = $('#teacherFilterToggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      setTeacherFilterOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    syncTeacherFilterCount();
+  })();
 
   function bindFilterBar(sel, attr, apply) {
     var bar = $(sel);
@@ -17679,6 +17895,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         c.classList.toggle('is-on', on);
         c.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      syncTeacherFilterCount();
       renderTeachers();
     });
   }
@@ -21825,6 +22042,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return '<p class="fine mt-6">' + icon('x') + ' ' + esc(t) + '</p>';
       }).join('');
     }
+    var sf = $('#safetyFall');
+    if (sf && !sf.innerHTML) {
+      sf.innerHTML = TtModel.safetyFall.map(function (x, i) {
+        return '<details class="sf-acc"' + (i === 0 ? ' open' : '') + '>' +
+          '<summary><svg class="ic" aria-hidden="true"><use href="#i-' + (x.code === 'call' ? 'phone' : 'shield-check') + '"/></svg>' + esc(x.title) +
+          (x.badge ? '<span class="sf-warn">' + esc(x.badge) + '</span>' : '') +
+          '<svg class="ic sf-chev" aria-hidden="true"><use href="#i-chev-d"/></svg></summary>' +
+          '<div class="sf-acc-body"><ul class="sf-list">' + x.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+        '</details>';
+      }).join('');
+    }
+    var hr = $('#safetyHighRisk');
+    if (hr && !hr.innerHTML) {
+      hr.innerHTML = TtModel.safetyHighRisk.map(function (x) {
+        return '<details class="sf-acc"' + (x.code === 'stroke' ? ' open' : '') + '>' +
+          '<summary><svg class="ic" aria-hidden="true"><use href="#i-' + (x.code === 'stroke' ? 'brain' : (x.code === 'parkinson' ? 'footprints' : 'stethoscope')) + '"/></svg>' + esc(x.title) +
+          '<svg class="ic sf-chev" aria-hidden="true"><use href="#i-chev-d"/></svg></summary>' +
+          '<div class="sf-acc-body"><ul class="sf-list">' + x.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          (x.note ? '<p class="sf-note">' + esc(x.note) + '</p>' : '') + '</div>' +
+        '</details>';
+      }).join('');
+    }
     var pv = $('#safetyPrivacy');
     if (pv && !pv.innerHTML) {
       pv.innerHTML = TtModel.healthDataPolicy.items.map(function (x) {
@@ -22155,6 +22394,61 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   }, true);
 
+  /* v85 · 관리자 · 지역 현황(모집 우선순위) — 신청 수 대비 매칭 가능 선생님 */
+  var adminRegion85Cache = null;
+  function adminRegion85Build() {
+    try {
+      return TtModel.buildRegionPriority((account && account.bookings) || [], teachers || []);
+    } catch (e) {
+      return { version: 'v85', rows: [], summary: { shortage: 0, thin: 0, ok: 0, idle: 0, need: 0, requests: 0, teachers: 0 }, headline: '지역 현황을 계산하지 못했어요', text: '' };
+    }
+  }
+  function renderAdminRegion85() {
+    var host = $('#adminRegion85');
+    if (!host) return null;
+    var m = adminRegion85Build();
+    adminRegion85Cache = m;
+    var s = m.summary || {};
+    var shown = (m.rows || []).filter(function (r) { return r.state !== 'idle' || r.teachers > 0; });
+    var topNote = shown.length === 0;
+    host.innerHTML =
+      '<div class="admin-stats">' +
+        '<div class="admin-stat"><span>모집 필요</span><b>' + (s.shortage || 0) + '곳</b></div>' +
+        '<div class="admin-stat"><span>필요 선생님</span><b>' + (s.need || 0) + '명</b></div>' +
+        '<div class="admin-stat"><span>신청</span><b>' + (s.requests || 0) + '건</b></div>' +
+      '</div>' +
+      '<p class="admin-meta mt-8">' + esc(m.headline || '') + ' · 선생님 ' + (s.teachers || 0) + '명이 ' + (s.demand || 0) + '개 시·도에서 활동 중이에요.</p>' +
+      (topNote
+        ? '<p class="fine m-0 mt-8">아직 신청이 없어요. 신청이 들어오면 선생님이 없는 시·도부터 위에 올라와요.</p>'
+        : '<div class="rg85" role="list" aria-label="시·도별 신청·선생님">' + shown.map(function (r) {
+            var short = r.state === 'shortage' || r.state === 'thin';
+            return '<div class="rg85-row' + (short ? ' is-short' : '') + '" role="listitem" data-region="' + esc(r.province) + '" data-region-state="' + esc(r.state) + '">' +
+              '<span class="rg85-p">' + esc(r.province) + '</span>' +
+              '<span class="rg85-state' + (r.state === 'idle' ? ' is-idle' : '') + '">' + esc(r.label) + (r.need > 0 ? ' ' + r.need + '명' : '') + '</span>' +
+              '<span class="rg85-n">신청 <b>' + r.requests + '</b> · 선생님 <b>' + r.teachers + '</b>' + (r.ratio != null && r.requests > 0 ? ' · ' + r.ratio + '배' : '') + '</span>' +
+              '<span class="rg85-bar" aria-hidden="true"><i style="width:' + r.load + '%"></i></span>' +
+            '</div>';
+          }).join('') + '</div>') +
+      (topNote ? '' : '<button class="btn btn-outline btn-sm mt-10" type="button" id="adminRegion85Copy">모집 우선순위 문구 복사</button>') +
+      '<p class="fine mt-8">* 이 기기의 신청·선생님 기록으로 계산해요(서버 집계 아님). 선생님 1명이 한 주에 3건을 방문한다고 보고 필요한 인원을 셉어요.</p>';
+    try {
+      window.__ttokttokRegion85 = {
+        version: 'v85', headline: m.headline, summary: s,
+        rows: (m.rows || []).map(function (r) { return { province: r.province, requests: r.requests, teachers: r.teachers, need: r.need, state: r.state }; }),
+        text: m.text, at: Date.now()
+      };
+    } catch (e) {}
+    return m;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#adminRegion85Copy') : null;
+    if (!b) return;
+    e.preventDefault();
+    var m = adminRegion85Cache || adminRegion85Build();
+    copyToClipboard('지역 모집 우선순위\n' + (m.text || ''));
+    toast('모집 우선순위 문구를 복사했어요.');
+  }, true);
+
   /* 관리자 · 정기 스케줄 등록 현황(등록/미등록) */
   function renderAdminRegular() {
     var host = $('#adminSchedule84');
@@ -22226,15 +22520,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function tpAvailFromPartner() {
     var p = partner || {};
+    /* v85 · 여러 시·도 — provinces/picks가 있으면 그대로, 없으면 기존 단일 province에서 만든다. */
+    var provinces = Array.isArray(p.provinces) && p.provinces.length
+      ? p.provinces.slice() : (p.province ? [String(p.province)] : []);
+    var picks = Array.isArray(p.picks) && p.picks.length
+      ? p.picks.map(function (x) { return { province: x.province, district: x.district }; })
+      : (p.districts || []).map(function (d) { return { province: p.province || '', district: d }; });
     return {
       days: (p.days || p.availableDays || []).slice(),
       times: (p.availableTimes || []).slice(),
       fields: (p.fields || p.specialties || []).slice(),
       maxWeekly: numOf(p.maxWeeklyVisits, 0) || 12,
-      province: p.province || '',
-      districts: (p.districts || []).slice(),
+      province: provinces[0] || '',
+      provinces: provinces,
+      picks: picks,
+      districts: picks.map(function (x) { return x.district; }),
       dongs: (p.dongs || []).slice()
     };
+  }
+  function tpSyncPicks(s) {
+    s.provinces = (s.provinces || []).filter(function (pv, i, arr) { return pv && arr.indexOf(pv) === i; });
+    s.picks = (s.picks || []).filter(function (x) { return x && s.provinces.indexOf(x.province) !== -1; });
+    s.districts = s.picks.map(function (x) { return x.district; });
+    s.province = s.provinces[0] || '';
   }
   function tpAvailState() {
     if (!tpAvail) tpAvail = tpAvailFromPartner();
@@ -22250,7 +22558,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var el = $('#tpAvailForm');
     if (!el) return;
     var s = tpAvailState();
-    var districts = REGIONS[s.province] || [];
+    tpSyncPicks(s);
     var dayHtml = TP_DAYS.map(function (d) {
       var on = s.days.indexOf(d) !== -1;
       return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-day="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
@@ -22263,19 +22571,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var on = (s.fields || []).indexOf(fv) !== -1;
       return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-field="' + esc(fv) + '" aria-pressed="' + on + '">' + esc(fv) + '</button>';
     }).join('');
-    var provOpts = ['<option value="">시·도 선택</option>'].concat(PROVINCES.map(function (pv) {
-      return '<option value="' + esc(pv) + '"' + (pv === s.province ? ' selected' : '') + '>' + esc(pv) + '</option>';
-    })).join('');
-    var distHtml = districts.length ? districts.map(function (d) {
-      var on = s.districts.indexOf(d) !== -1;
-      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-district="' + esc(d) + '" aria-pressed="' + on + '">' + esc(d) + '</button>';
+    var provHtml = PROVINCES.map(function (pv) {
+      var on = s.provinces.indexOf(pv) !== -1;
+      return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-prov="' + esc(pv) + '" aria-pressed="' + on + '">' + esc(pv) + '</button>';
+    }).join('');
+    var distHtml = s.provinces.length ? s.provinces.map(function (pv) {
+      var head = s.provinces.length > 1 ? '<p class="sheet-label mt-6 mb-0">' + esc(pv) + '</p>' : '';
+      var chips = (REGIONS[pv] || []).map(function (d) {
+        var on = s.picks.some(function (x) { return x.province === pv && x.district === d; });
+        return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-district="' + esc(d) + '" data-tp-prov="' + esc(pv) + '" aria-pressed="' + on + '">' + esc(d) + '</button>';
+      }).join('');
+      return '<div class="pc85-group">' + head + '<div class="sym-chips">' + chips + '</div></div>';
     }).join('') : '<p class="fine m-0">시·도를 먼저 선택해 주세요.</p>';
-    var dongBlocks = s.districts.map(function (d) {
-      var kids = REGION_DONGS[s.province + ' ' + d] || [];
+    var dongBlocks = s.picks.map(function (pk) {
+      var kids = REGION_DONGS[pk.province + ' ' + pk.district] || [];
       if (!kids.length) return '';
-      return '<p class="sheet-label mt-12">' + esc(d) + ' 동네 <span class="fw-600 c-cap">(선택)</span></p>' +
+      return '<p class="sheet-label mt-12">' + esc(pk.district) + ' 동네 <span class="fw-600 c-cap">(선택)</span></p>' +
         '<div class="sym-chips">' + kids.map(function (x) {
-          var id = 'reg-' + s.province + '-' + d + '-' + x;
+          var id = 'reg-' + pk.province + '-' + pk.district + '-' + x;
           var on = s.dongs.indexOf(id) !== -1;
           return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-tp-dong="' + esc(id) + '" aria-pressed="' + on + '">' + esc(x) + '</button>';
         }).join('') + '</div>';
@@ -22286,13 +22599,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<p class="sheet-label mt-14">전문분야</p><div class="sym-chips">' + fieldHtml + '</div>' +
       '<div class="field mt-14"><label for="tpMaxWeekly">주당 최대 방문 수</label>' +
         '<input class="input num" id="tpMaxWeekly" type="number" inputmode="numeric" min="1" max="21" step="1" autocomplete="off" value="' + esc(s.maxWeekly) + '"></div>' +
-      '<p class="sheet-label mt-14" id="tpProvinceLabel">활동 시·도</p>' +
-      '<div class="field"><select id="tpProvince" aria-labelledby="tpProvinceLabel">' + provOpts + '</select></div>' +
-      '<p class="sheet-label mt-12">활동 시·군·구</p><div class="sym-chips">' + distHtml + '</div>' +
+      '<p class="sheet-label mt-14" id="tpProvinceLabel">활동 시·도 <span class="fw-600 c-cap">(최대 3곳)</span></p>' +
+      '<div class="sym-chips" id="tpProvince" role="group" aria-labelledby="tpProvinceLabel">' + provHtml + '</div>' +
+      '<p class="sheet-label mt-12">활동 시·군·구</p><div class="sym-chips pc85-multi">' + distHtml + '</div>' +
       dongBlocks +
       '<p class="admin-meta mt-12" data-tp-avail-summary style="color:var(--ink-3)">현재 등록: ' +
         (esc(availabilitySummaryOf(s.days, s.times)) || '미등록') + ' · 주 ' + esc(s.maxWeekly) + '회 · ' +
-        (s.province ? esc(s.province) + (s.districts.length ? ' ' + esc(s.districts.join('·')) : '') : '지역 미등록') +
+        (s.provinces.length ? esc(s.provinces.join('·')) + (s.picks.length ? ' ' + esc(s.picks.map(function (x) { return x.district; }).join('·')) : '') : '지역 미등록') +
         ((s.fields || []).length ? ' · ' + esc(s.fields.join('·')) : '') + '</p>' +
       '<button class="btn btn-navy mt-12" type="button" id="tpAvailSave">이 내용으로 저장</button>';
   }
@@ -22323,11 +22636,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       t.cats = cats;
       t.specialties = tFields.slice();
     }
+    var provinces = (partner.provinces && partner.provinces.length) ? partner.provinces.slice() : (province ? [province] : []);
     t.province = province;
+    t.provinces = provinces;
     t.districts = districts;
     t.dongs = dongs;
-    /* 매칭 엔진은 regions(시·도 + 시·군·구 목록)로 지역 교집합을 계산한다. */
-    t.regions = (province ? province + ' ' : '') + districts.join(' · ');
+    /* 매칭 엔진은 regions(시·도 + 시·군·구 목록)로 지역 교집합을 계산한다.
+       v85 · 여러 시·도는 '서울 강남구 · 부산 해운대구'처럼 구간마다 시·도를 붙인다. */
+    var picks = Array.isArray(partner.picks) && partner.picks.length
+      ? partner.picks
+      : districts.map(function (d) { return { province: province, district: d }; });
+    t.picks = picks.map(function (x) { return { province: x.province, district: x.district }; });
+    t.regions = picks.map(function (x) { return (x.province ? x.province + ' ' : '') + x.district; }).join(' · ');
     var dongFull = dongs.map(function (id) {
       var node = (REGION_MASTER || []).filter(function (r) { return r.id === id; })[0];
       return node ? node.fullName : '';
@@ -22339,7 +22659,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       teacherId: t.id, availableDays: days.slice(), availableTimes: times.slice(),
       maxWeeklyVisits: t.maxWeeklyVisits, availableSummary: t.availableSummary,
       regions: t.regions, regionDetail: t.regionDetail,
-      province: province, districts: districts.slice(), dongs: dongs.slice(),
+      province: province, provinces: provinces.slice(), picks: picks.map(function (x) { return { province: x.province, district: x.district }; }), districts: districts.slice(), dongs: dongs.slice(),
       specialties: (t.specialties || []).slice(), cats: (t.cats || []).slice(),
       updatedAt: TtModel.nowIso()
     };
@@ -22372,7 +22692,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       toast('가능 요일과 시간대를 하나 이상 골라 주세요.');
       return { ok: false, error: 'availability_required' };
     }
-    if (!s.province || !s.districts.length) {
+    tpSyncPicks(s);
+    if (!s.provinces.length || !s.picks.length) {
       toast('활동 시·도와 시·군·구를 골라 주세요.');
       return { ok: false, error: 'region_required' };
     }
@@ -22380,8 +22701,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     partner.availableDays = s.days.slice();
     partner.availableTimes = s.times.slice();
     partner.maxWeeklyVisits = s.maxWeekly;
-    partner.province = s.province;
-    partner.districts = s.districts.slice();
+    partner.province = s.provinces[0] || '';
+    partner.provinces = s.provinces.slice();
+    partner.picks = s.picks.map(function (x) { return { province: x.province, district: x.district }; });
+    partner.regionText = regionTextOfPicks(s.picks, s.provinces);
+    partner.districts = s.picks.map(function (x) { return x.district; });
     partner.dongs = s.dongs.slice();
     partner.availableSummary = availabilitySummaryOf(s.days, s.times);
     /* 전문분야는 선택된 게 있을 때만 바꿉니다(빈 선택으로 기존 값을 지우지 않음). */
@@ -22399,7 +22723,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try {
       window.__ttokttokPartnerProfile = {
         ok: true, teacherId: partner.teacherId, availableDays: s.days.slice(), availableTimes: s.times.slice(),
-        maxWeeklyVisits: s.maxWeekly, province: s.province, districts: s.districts.slice(), dongs: s.dongs.slice(),
+        maxWeeklyVisits: s.maxWeekly, province: s.province, provinces: s.provinces.slice(),
+        picks: s.picks.map(function (x) { return { province: x.province, district: x.district }; }),
+        districts: s.picks.map(function (x) { return x.district; }), dongs: s.dongs.slice(),
         fields: (partner.fields || []).slice(),
         regions: ov ? ov.regions : '', regionDetail: ov ? ov.regionDetail : '', saved: true
       };
@@ -22446,18 +22772,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       renderTpAvail();
       return;
     }
+    var provBtn = e.target.closest('[data-tp-prov][class*="pick"]');
+    if (provBtn && !provBtn.hasAttribute('data-tp-district')) {
+      readTpAvailInputs();
+      var pv = provBtn.getAttribute('data-tp-prov');
+      var pi = s.provinces.indexOf(pv);
+      if (pi === -1) {
+        if (s.provinces.length >= 3) { toast('활동 시·도는 최대 3곳까지 고를 수 있어요.'); return; }
+        s.provinces.push(pv);
+      } else {
+        s.provinces.splice(pi, 1);
+        s.picks = s.picks.filter(function (x) { return x.province !== pv; });
+        s.dongs = s.dongs.filter(function (id) { return String(id).indexOf('reg-' + pv + '-') !== 0; });
+      }
+      tpSyncPicks(s);
+      renderTpAvail();
+      return;
+    }
     var distBtn = e.target.closest('[data-tp-district]');
     if (distBtn) {
       readTpAvailInputs();
       var dd = distBtn.getAttribute('data-tp-district');
-      var dj = s.districts.indexOf(dd);
-      if (dj === -1) {
-        s.districts.push(dd);
+      var dpv = distBtn.getAttribute('data-tp-prov') || s.province;
+      var at = -1;
+      s.picks.forEach(function (x, idx) { if (x.province === dpv && x.district === dd) at = idx; });
+      if (at === -1) {
+        if (s.picks.length >= 3) { toast('활동 지역은 시·도를 합쳐 최대 3곳까지 고를 수 있어요.'); return; }
+        s.picks.push({ province: dpv, district: dd });
       } else {
-        s.districts.splice(dj, 1);
-        var did = 'reg-' + s.province + '-' + dd;
+        s.picks.splice(at, 1);
+        var did = 'reg-' + dpv + '-' + dd;
         s.dongs = s.dongs.filter(function (id) { return String(id).indexOf(did + '-') !== 0; });
       }
+      tpSyncPicks(s);
       renderTpAvail();
       return;
     }
@@ -22481,15 +22828,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (e.target.closest('#tpAvailSave')) { saveTpAvailability(); return; }
   });
-  document.addEventListener('change', function (e) {
-    if (e.target && e.target.id === 'tpProvince') {
-      var s = tpAvailState();
-      s.province = e.target.value;
-      s.districts = [];
-      s.dongs = [];
-      renderTpAvail();
-    }
-  });
+  /* v85 · 활동 시·도는 칩 다중 선택이라 change 이벤트가 아니라 클릭(위)에서 처리한다. */
 
 
   /* v58 · 선생님 첫 화면의 '오늘 방문' — 다음 방문·거리·이동 시간·출발/도착을 한 카드에 */
@@ -22548,7 +22887,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<span class="tp-status ' + badge[0] + '">' + badge[1] + '</span>' +
         '</div>' +
         '<div class="tp-local">' +
-          '<span>' + esc(partner.province) + '</span>' +
+          (partner.provinces && partner.provinces.length ? partner.provinces : [partner.province]).filter(Boolean).map(function (pv) { return '<span>' + esc(pv) + '</span>'; }).join('') +
           (partner.districts || []).map(function (d) { return '<span>' + esc(d) + '</span>'; }).join('') +
           '<span>수수료 고정 15,000원</span>' +
         '</div>' +
@@ -22569,7 +22908,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             '<div class="row"><span>경력 확인</span><b>' + esc(partner.years) + ' · ' + vDone('career') + '</b></div>' +
             '<div class="row"><span>신분 확인</span><b>' + vDone('identity') + '</b></div>' +
             '<div class="row"><span>범죄경력조회</span><b>완료 (' + esc(partner.approvedAt || '-') + ')</b></div>' +
-            '<div class="row"><span>활동 지역</span><b>' + esc(partner.province) + ' ' + esc((partner.districts || []).join('·')) + '</b></div>' +
+            '<div class="row"><span>활동 지역</span><b>' + esc(partner.regionText || ((partner.province || '') + ' ' + (partner.districts || []).join('·'))) + '</b></div>' +
           '</div>' +
         '</div>';
     } else if (partnerStatus() === 'needs_update') {
@@ -23262,10 +23601,52 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   /* ================= 파트너 지원 ================= */
+  /* v85 · provinces(고른 시·도 전체) + picks([{province, district}])가 원본이고,
+     province · districts는 기존 저장 구조·화면과 맞추기 위한 파생값이다. */
   var p = {
-    step: 1, name: '', phone: '', email: '', province: '', districts: [], days: [], times: [], transport: '',
+    step: 1, name: '', phone: '', email: '', province: '', provinces: [], picks: [], districts: [], days: [], times: [], transport: '',
     license: '', licenseNo: '', licenseYear: '', years: '', fields: [], intro: '', rate: '', docs: [], agree: false
   };
+  var PARTNER_MAX_DISTRICTS = 3;
+  var PARTNER_MAX_PROVINCES = 3;
+  function partnerPicksOf(src) {
+    var picks = [];
+    if (Array.isArray(src && src.picks)) {
+      src.picks.forEach(function (x) {
+        if (!x || !x.province || !x.district) return;
+        picks.push({ province: String(x.province), district: String(x.district) });
+      });
+    }
+    if (!picks.length) {
+      var pv = String((src && src.province) || '');
+      if (pv) (src.districts || []).forEach(function (d) { picks.push({ province: pv, district: String(d) }); });
+    }
+    return picks.slice(0, PARTNER_MAX_DISTRICTS);
+  }
+  function partnerSyncRegion() {
+    p.provinces = (p.provinces || []).filter(function (pv, i, arr) { return pv && arr.indexOf(pv) === i; });
+    var seenD = [];
+    p.districts = [];
+    p.picks.forEach(function (x) {
+      if (x && x.district && seenD.indexOf(x.district) === -1) { seenD.push(x.district); p.districts.push(x.district); }
+    });
+    p.province = p.provinces[0] || '';
+  }
+  /* '부산 해운대구·수영구'처럼 같은 시·도의 구는 한 번만 붙인다(시·도가 다르면 · 로 구분). */
+  function regionTextOfPicks(picks, provinces) {
+    if (!picks || !picks.length) return (provinces || []).join('·');
+    var groups = [];
+    picks.forEach(function (x) {
+      var g = null;
+      groups.forEach(function (y) { if (y.province === x.province) g = y; });
+      if (!g) { g = { province: x.province, list: [] }; groups.push(g); }
+      g.list.push(x.district);
+    });
+    return groups.map(function (g) { return g.province + ' ' + g.list.join('·'); }).join(' · ');
+  }
+  function partnerRegionText() {
+    return regionTextOfPicks(p.picks, p.provinces);
+  }
   var partnerEdit = false;
   var newApplication = false;
   var lastPartnerFrom = 'mypage';
@@ -23274,8 +23655,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     p.name = src.name || '';
     p.phone = src.phone || '';
     p.email = src.email || '';
-    p.province = src.province || '';
-    p.districts = (src.districts || []).slice();
+    p.picks = partnerPicksOf(src);
+    p.provinces = Array.isArray(src.provinces) && src.provinces.length
+      ? src.provinces.slice()
+      : (src.province ? [String(src.province)] : []);
+    partnerSyncRegion();
     p.days = (src.days || src.availableDays || []).slice();
     p.times = (src.availableTimes || []).slice();
     p.transport = src.transport || '';
@@ -23292,7 +23676,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $('#pName').value = p.name;
     $('#pPhone').value = p.phone;
     $('#pEmail').value = p.email;
-    $('#pProvince').value = p.province;
     $('#pLicenseNo').value = p.licenseNo;
     if ($('#pLicenseYear')) $('#pLicenseYear').value = p.licenseYear;
     if ($('#pIntro')) $('#pIntro').value = p.intro;
@@ -23304,36 +23687,56 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     yearsSel.value = match ? match.value : '';
     $('#pRate').value = p.rate;
     $('#pAgree').checked = false;
+    renderPartnerProvinces();
     renderPartnerDistricts();
     syncPartnerChips();
   }
 
   function resetPartnerForm() {
-    p = { step: 1, name: '', phone: '', email: '', province: '', districts: [], days: [], times: [], transport: '', license: '', licenseNo: '', licenseYear: '', years: '', fields: [], intro: '', rate: '', docs: [], agree: false };
+    p = { step: 1, name: '', phone: '', email: '', province: '', provinces: [], picks: [], districts: [], days: [], times: [], transport: '', license: '', licenseNo: '', licenseYear: '', years: '', fields: [], intro: '', rate: '', docs: [], agree: false };
     $('#pName').value = '';
     $('#pPhone').value = '';
     $('#pEmail').value = '';
-    $('#pProvince').value = '';
     $('#pLicenseNo').value = '';
     if ($('#pLicenseYear')) $('#pLicenseYear').value = '';
     if ($('#pIntro')) $('#pIntro').value = '';
     $('#pYears').value = '';
     $('#pRate').value = '';
     $('#pAgree').checked = false;
+    renderPartnerProvinces();
     renderPartnerDistricts();
     syncPartnerChips();
   }
 
+  /* v85 · 시·도는 여러 곳(최대 3) — 고른 순서대로 시·군·구 목록을 그린다. */
+  function renderPartnerProvinces() {
+    var wrap = $('#pProvinces');
+    if (!wrap) return;
+    wrap.innerHTML = PROVINCES.map(function (pv) {
+      var on = p.provinces.indexOf(pv) !== -1;
+      return '<button type="button" class="pick' + (on ? ' is-on' : '') + '" data-pprov="' + esc(pv) + '" aria-pressed="' + on + '">' + esc(pv) + '</button>';
+    }).join('');
+  }
+  function partnerPickedIn(province) {
+    return p.picks.filter(function (x) { return x.province === province; });
+  }
   function renderPartnerDistricts() {
     var wrap = $('#pDistricts');
     if (!wrap) return;
-    if (!p.province) {
+    if (!p.provinces.length) {
       wrap.innerHTML = '<p class="fine m-0">시·도를 먼저 선택해 주세요.</p>';
       return;
     }
-    wrap.innerHTML = (REGIONS[p.province] || []).map(function (d) {
-      var on = p.districts.indexOf(d) !== -1;
-      return '<button type="button" class="pick' + (on ? ' is-on' : '') + '" data-pdistrict="' + esc(d) + '" aria-pressed="' + on + '">' + esc(d) + '</button>';
+    wrap.innerHTML = p.provinces.map(function (pv) {
+      var list = REGIONS[pv] || [];
+      var head = p.provinces.length > 1
+        ? '<p class="sheet-label mt-6 mb-0">' + esc(pv) + '</p>'
+        : '';
+      var chips = list.map(function (d) {
+        var on = p.picks.some(function (x) { return x.province === pv && x.district === d; });
+        return '<button type="button" class="pick' + (on ? ' is-on' : '') + '" data-pdistrict="' + esc(d) + '" data-pprov="' + esc(pv) + '" aria-pressed="' + on + '">' + esc(d) + '</button>';
+      }).join('');
+      return '<div class="pc85-group">' + head + '<div class="sym-chips">' + chips + '</div></div>';
     }).join('');
   }
 
@@ -23367,8 +23770,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var on = p.docs.indexOf(b.getAttribute('data-doc')) !== -1;
       b.classList.toggle('is-on', on);
     });
+    $$('#pProvinces .pick').forEach(function (b) {
+      var on = p.provinces.indexOf(b.getAttribute('data-pprov')) !== -1;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     $$('#pDistricts .pick').forEach(function (b) {
-      var on = p.districts.indexOf(b.getAttribute('data-pdistrict')) !== -1;
+      var pv = b.getAttribute('data-pprov') || p.province;
+      var on = p.picks.some(function (x) { return x.province === pv && x.district === b.getAttribute('data-pdistrict'); });
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -23414,7 +23823,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     p.name = $('#pName').value.trim();
     p.phone = $('#pPhone').value.trim();
     p.email = $('#pEmail').value.trim();
-    p.province = $('#pProvince').value;
     p.licenseNo = $('#pLicenseNo').value.trim();
     p.licenseYear = $('#pLicenseYear') ? $('#pLicenseYear').value.trim() : '';
     p.intro = $('#pIntro') ? $('#pIntro').value.trim().slice(0, 40) : '';
@@ -23432,8 +23840,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (digits(p.phone).length < 9) errs.push('f-pPhone');
     }
     if (n === 2) {
-      if (!p.province) errs.push('f-pProvince');
-      if (!p.districts.length) errs.push('f-pDistricts');
+      if (!p.provinces.length) errs.push('f-pProvince');
+      if (!p.picks.length) errs.push('f-pDistricts');
       if (!p.days.length) errs.push('f-pDays');
     }
     if (n === 3) {
@@ -23516,7 +23924,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     partner.phone = p.phone;
     partner.email = p.email;
     partner.province = p.province;
+    partner.provinces = p.provinces.slice();
+    partner.picks = p.picks.map(function (x) { return { province: x.province, district: x.district }; });
     partner.districts = p.districts.slice();
+    partner.regionText = partnerRegionText();
     partner.days = p.days.slice();
     partner.license = p.license;
     partner.occupation = appVerification.occupation;
@@ -23555,7 +23966,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ['신청일', partner.submittedAt || todayLabel()],
         ['이름', partner.name + ' (' + partner.license + ')'],
         ['경력', partner.years],
-        ['활동 지역', partner.province + ' ' + partner.districts.join('·')],
+        ['활동 지역', partner.regionText || partnerRegionText() || (partner.province ? partner.province + ' ' + partner.districts.join('·') : '')],
         ['등급 수당(참고)', '등급은 서류·교육 확인 뒤 관리자 부여 · 인증·마스터 ' + won(TT_FEES.gradePayOf('master')) + ' · 일반 ' + won(TT_FEES.gradePayOf('standard')) + ' / 회 (관리자 설정) · 똑똑쌤 수수료 고정 ' + won(TT_FEES.get('platformFee')) + ' · 환자 결제액 ' + won(TT_FEES.get('consumerUnit')) + ' 정찰제'],
         ['제출 서류', partner.docs.length + '종 접수']
       ].map(function (r) { return '<div class="sum-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('');
@@ -23576,7 +23987,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try {
       if (sum) sum.insertAdjacentHTML('beforeend', '<div class="sum-row" id="partnerServerRow"><span>서버 접수</span><b id="partnerServerVal">전송 중…</b></div>');
       TT_INTAKE.sendTeacher({
-        name: partner.name, phone: partner.phone, region: (partner.province || '') + ' ' + (partner.districts || []).join('·'),
+        name: partner.name, phone: partner.phone, region: partner.regionText || ((partner.province || '') + ' ' + (partner.districts || []).join('·')),
         field: (partner.fields || []).join(', '), career: partner.years || '', wishTime: (partner.days || []).join('·'),
         note: [(partner.intro || ''), ($('#pObserve') && $('#pObserve').checked ? '라이브 참관 협조 가능(추후 오픈)' : ''), ($('#pRecordShare') && $('#pRecordShare').checked ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
       }).then(function (r) { var v = $('#partnerServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; })
@@ -24006,6 +24417,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function renderAdmin() {
     try { renderAdminMetrics(); } catch (e) {}
+    try { renderAdminRegion85(); } catch (e) {}
     try { renderAdminRegular(); } catch (e) {}
     renderAdminResv();
     renderAdminOpsBoard();
@@ -27339,18 +27751,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
 
+    var pprov = e.target.closest('[data-pprov][class*="pick"]');
+    if (pprov && !pprov.hasAttribute('data-pdistrict')) {
+      var pvName = pprov.getAttribute('data-pprov');
+      var pvi = p.provinces.indexOf(pvName);
+      if (pvi === -1) {
+        if (p.provinces.length >= PARTNER_MAX_PROVINCES) { toast('활동 시·도는 최대 3곳까지 고를 수 있어요.'); return; }
+        p.provinces.push(pvName);
+        p.province = p.provinces[0] || '';
+      } else {
+        p.provinces.splice(pvi, 1);
+        p.picks = p.picks.filter(function (x) { return x.province !== pvName; });
+        partnerSyncRegion();
+      }
+      renderPartnerProvinces();
+      renderPartnerDistricts();
+      syncPartnerChips();
+      if (p.provinces.length) clearFieldError('f-pProvince');
+      return;
+    }
+
     var pd = e.target.closest('[data-pdistrict]');
     if (pd) {
       var dv = pd.getAttribute('data-pdistrict');
-      var i = p.districts.indexOf(dv);
-      if (i === -1) {
-        if (p.districts.length >= 3) { toast('활동 지역은 최대 3곳까지 선택할 수 있어요.'); return; }
-        p.districts.push(dv);
+      var dpv = pd.getAttribute('data-pprov') || p.province;
+      var at = -1;
+      p.picks.forEach(function (x, idx) { if (x.province === dpv && x.district === dv) at = idx; });
+      if (at === -1) {
+        if (p.picks.length >= PARTNER_MAX_DISTRICTS) { toast('활동 지역은 시·도를 합쳐 최대 3곳까지 선택할 수 있어요.'); return; }
+        p.picks.push({ province: dpv, district: dv });
       } else {
-        p.districts.splice(i, 1);
+        p.picks.splice(at, 1);
       }
+      partnerSyncRegion();
       syncPartnerChips();
-      if (p.districts.length) clearFieldError('f-pDistricts');
+      if (p.picks.length) clearFieldError('f-pDistricts');
       return;
     }
 
@@ -27718,20 +28153,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   });
 
-  /* ----- 파트너 폼 셀렉트 ----- */
-  var pProvinceSel = $('#pProvince');
-  PROVINCES.forEach(function (pv) {
-    var o = document.createElement('option');
-    o.value = pv;
-    o.textContent = pv;
-    pProvinceSel.appendChild(o);
-  });
-  pProvinceSel.addEventListener('change', function () {
-    p.province = pProvinceSel.value;
-    p.districts = [];
-    renderPartnerDistricts();
-    if (p.province) clearFieldError('f-pProvince');
-  });
+  /* ----- 파트너 폼 · 활동 시·도(칩 다중 선택)는 클릭 처리기에서 그린다 ----- */
+  renderPartnerProvinces();
 
   var pPain = $('#tpPain');
   if (pPain) {
@@ -30304,6 +30727,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   try {
     window.__ttokttokModel = {
       modelVersion: TtModel.SCHEMA_VERSION,
+      /* v85 · 지역 모집 우선순위·안전 가이드(검사·운영 도구용) */
+      buildRegionPriority: function (bookings, list, opts) { return TtModel.buildRegionPriority(bookings, list, opts); },
+      teacherProvincesOf: function (t) { return TtModel.teacherProvincesOf(t); },
+      regionStatusRows: function (b, t) { return TtModel.regionStatusRows(b, t); },
+      safetyFall: TtModel.safetyFall,
+      safetyHighRisk: TtModel.safetyHighRisk,
       statuses: TtModel.STATUS,
       transitions: TtModel.transitions,
       notices: TtModel.notices,
@@ -30658,10 +31087,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         if (Array.isArray(i.days)) s.days = i.days.slice();
         if (Array.isArray(i.times)) s.times = i.times.slice();
         if (i.maxWeekly != null) s.maxWeekly = numOf(i.maxWeekly, s.maxWeekly);
-        if (i.province != null) s.province = String(i.province);
-        if (Array.isArray(i.districts)) s.districts = i.districts.slice();
+        if (Array.isArray(i.provinces)) s.provinces = i.provinces.slice();
+        else if (i.province != null) s.provinces = i.province ? [String(i.province)] : [];
+        if (Array.isArray(i.picks)) s.picks = i.picks.map(function (x) { return { province: x.province, district: x.district }; });
+        else if (Array.isArray(i.districts)) {
+          var pv0 = s.provinces[0] || String(i.province || '');
+          s.picks = i.districts.map(function (d) { return { province: pv0, district: String(d) }; });
+        }
         if (Array.isArray(i.dongs)) s.dongs = i.dongs.slice();
         if (Array.isArray(i.fields)) s.fields = i.fields.slice();
+        tpSyncPicks(s);
         renderTpAvail();
         return saveTpAvailability();
       },
