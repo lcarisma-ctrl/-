@@ -67,7 +67,7 @@ function helpers(w, doc) {
 }
 
 (async () => {
-  ok('V89-01 meta v89', /<meta name="app-version" content="v90">/.test(HTML));
+  ok('V89-01 meta v89', /<meta name="app-version" content="v91">/.test(HTML));
 
   const A = await boot();
   const a = helpers(A.window, A.doc);
@@ -184,7 +184,7 @@ function helpers(w, doc) {
   const feesTxt = JSON.stringify(fees || {}) + JSON.stringify(F && F.quote ? F.quote({ passId: 'p12', sessions: 1 }) : {});
   ok('V89-29 단가 90,000 · 선생님 70,000 그대로', /90000/.test(feesTxt) && /70000/.test(feesTxt), feesTxt.slice(0, 120));
   ok('V89-30 수수료 22.2%·시드 예약 그대로', /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
-  ok('V89-31 사업자 정보 그대로', /225-05-54959/.test(HTML) && /010-9218-8577/.test(HTML));
+  ok('V89-31 사업자 정보 그대로', /225-05-54959/.test(HTML) && /031-919-8577/.test(HTML));
 
   /* ── 8) 외부 요청 없음 ─────────────────────────────────────── */
   const calls = (C.window.__ttokttokNet && C.window.__ttokttokNet.calls ? C.window.__ttokttokNet.calls : [])

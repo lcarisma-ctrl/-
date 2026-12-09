@@ -91,16 +91,17 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v90',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v91',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v90">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v91">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
   ok('B1 CSS 430,000자 이하(v83 시각 언어 포함)', STYLE.length <= 430000, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   ok('B2 예산 여유 5,000자 이상(v87 상한 430,000 · 상담·후기·알림톡 포함)', 430000 - STYLE.length >= 5000, 430000 - STYLE.length);
-  ok('B3 @media 블록 수(v89 예약 안내·눕힌 화면·스켈레톤 포함 133)', (STYLE.match(/@media/g) || []).length === 133,
+  // v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
+  ok('B3 @media 블록 수(v91 관리자 2열 포함 136)', (STYLE.match(/@media/g) || []).length === 136,
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
