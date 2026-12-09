@@ -419,3 +419,15 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **남은 결정**: ① 보호자 「선생님 찾기」 목록을 가로 레일로 바꿀지(검색·비교 목적에는 세로 목록이 유리 — 상단 요약+추천 레일+시트 상세가 대안) ② 구역 탭 선택을 기기에 기억할지(지금은 새로 고치면 기본 구역) ③ 관리자 탭에 미처리 건수 배지(각 목록 렌더 훅에서 갱신 필요).
 - **남은 일(서버 단계)**: 구역 탭은 순수 표시 계층이라 서버와 무관. 상담·후기 저장소를 서버로 옮길 때(v87 항목) 탭 구조는 그대로 쓸 수 있다.
 - **v89 보호자 2차 개편(2026-12-09)**: 선생님 찾기 = 추천 레일(`#teacherPick88`) + 한 줄 목록(`#teacherList.t88-list`) + 더 보기(`#teacherMore88`) + 시트 상세. 보호자 일지 = 한 줄 D-day 띠(`.dday-card.d88`) + 최근 회차 레일(`#journalRail89`), 평가 비교/회차 기록 구역 재배치. 예약 = 안내 기본 접힘(`#bookingNotice.bk89-collapsed`). 구역 탭 선택은 `localStorage['ttokttok_seg89_v1']`에 12시간 기억하고, 관리자 탭 배지는 `window.__ttokttokBadge89.sync()`가 미처리 건수를 채운다. 스켈레톤 기본표는 카드가 한 줄로 바뀔 때마다 `SKEL_HEIGHTS`를 다시 재야 한다(`skel_fit_v65.py`).
+
+## v90 — 선생님 카드 신뢰 지표 한 줄 · 검증 근거 안내 (2026-12-09)
+
+- **신뢰 지표 모델 `TT_TRUST90`** (`window.__ttokttokTrust90`): `items(t, opts)` → `[{key, label, value, thin, icon, title}]`.
+  - `rating`/`reviews` = `t.rating`·`t.reviews`(공개 집계) — **후기 0건이면 두 지표를 아예 만들지 않는다**.
+  - `response` = `t.responseRate`(최근 30일) — 없으면 `표본 부족`.
+  - `slot` = `firstSlot90(t)` — `teacherDetails[id].slots` × `availableDays/Times` × `maxWeeklyVisits` × `firstAvailable` × 방문 충돌을 견줘 **오늘부터 14일** 안의 첫 칸. 오늘 칸은 `now + 1시간` 뒤부터. `TRUST90_SLOT_DAYS=14`.
+  - `rebook` = `teacherDetails[id].revisit`(공개 집계 — 상단 KPI·'왜 이 선생님인지'와 같은 값). 없으면 이 기기 완료 방문 3건 이상일 때만 계산, 아니면 `표본 부족`. `TRUST90_MIN_SAMPLE=3`.
+- **표시 계약**: 카드 = `trustRowHtml90()`(기본으로 별점·후기를 빼고 응답률·첫 빈자리·재방문율만, `role="group"` + `aria-label`), 시트/오른쪽 열 = `trustSheetHtml90()`(다섯 칩 + `#teacherTrustHow90` 1단락 + 44px `t90-qnet` 링크).
+- **새 지표를 붙일 때**: 반드시 위 `items()`에 원천(시드·계산식)을 적고, 원천이 없으면 `thin:true` + `표본 부족`으로 둔다 — 0을 지어내지 않는다.
+- **스켈레톤**: 카드 높이가 바뀌면 `SKEL_HEIGHTS`(12구간×3크기)를 다시 재고 `skel_fit_v65` 48조합 0 failed까지 맞춘다. 768·1024는 2열 목록 행 기준으로 재보정했다.
+- **남은 결정**: ① 첫 빈자리를 예약 화면의 실제 슬롯 선택과 한 곳에서 계산하도록 합칠지(지금은 신뢰 지표용 계산이 따로) ② 응답률·재방문율의 서버 집계(지금은 공개 집계 시드) ③ 후기 0건 선생님이 실제로 생겼을 때 카드 모양(빈 칸 정렬).
