@@ -433,3 +433,24 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **새 지표를 붙일 때**: 반드시 위 `items()`에 원천(시드·계산식)을 적고, 원천이 없으면 `thin:true` + `표본 부족`으로 둔다 — 0을 지어내지 않는다.
 - **스켈레톤**: 카드 높이가 바뀌면 `SKEL_HEIGHTS`(12구간×3크기)를 다시 재고 `skel_fit_v65` 48조합 0 failed까지 맞춘다. 768·1024는 2열 목록 행 기준으로 재보정했다.
 - **남은 결정**: ① 첫 빈자리를 예약 화면의 실제 슬롯 선택과 한 곳에서 계산하도록 합칠지(지금은 신뢰 지표용 계산이 따로) ② 응답률·재방문율의 서버 집계(지금은 공개 집계 시드) ③ 후기 0건 선생님이 실제로 생겼을 때 카드 모양(빈 칸 정렬).
+
+## v92 — 전국 오픈 문구 · 예시 프로필 구분 · 예약 4단계 진행표 · 신뢰 문구 (2026-12-10)
+
+- **지역 문구 계약**: 앱 안에 `고양·파주·서울 서북부`(옛 1차 권역) 표기를 두지 않는다.
+  기본값은 `전국 방문`(`#gateRegionText`·`#headerUserLine`), FAQ는 **전국 신청 + 파주·일산·고양 바로 배정 + 그 밖은 모집 중·매칭 시 연락**.
+  `전국 어디든 바로 방문` 같은 약속 금지(v63부터 이어진 규칙 그대로).
+- **예시(시드) 구분 계약**: 둘러보기(role=guest)에서 시드 선생님은 `시연용 예시`·`예시` 배지를 붙인다
+  (`#guestNearbyTitle` = `예시 선생님 프로필`, `.g68-demo92`, `.g92-ex-badge`, `#teacherDemo92`, `#teacherSheet .g92-demo`).
+  회원 모드에서는 안내를 숨긴다(`syncGuestHome`).
+- **예약 단계 모델**: `TtModel.reservationStages(resv)` → `{version:'v92', status, index, reached, closed, closedLabel, teacher, stages[4], etaLine}`.
+  - 단계 키 `received·assigned·confirmed·completed` 고정. `rescheduled`는 `confirmed` 단계의 현재(재확정 대기), `canceled·no_show`는 진행 멈춤.
+  - 단계 시각은 **`statusHistory`만** 사용(`stageHistoryAt` → `stageTimeLabel` KST `12.10 (목) 10:00`), 이력이 없으면 **비운다**.
+  - 화면: 상세 시트 `.rst92`(aria-current) · 목록 `.rst92-mini`(`3단계 확정`). 계산은 한 곳, DOM 접근 없음.
+- **관리자 필터 계약**: `ADMIN_RESV_FILTERS` 6키 `all,received,assigned,confirmed,completed,closed`.
+  `confirmed`는 `rescheduled`를 포함하고, 옛 키 `rescheduled`는 `adminResvFilterDef`에서 `confirmed`로 보낸다(호환).
+  `adminFilters` API도 6키 — 바꿀 때 `app.test.js` P1·P6·P8·P9와 `e2e_chromium.py` v17 검사를 함께 고친다.
+- **신뢰 문구 계약**: 허용 3문장만 — `일산 재활센터 수케어 직영 연계` · `특허 제10-2490501호 보유` · `지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발한 플랫폼`.
+  금지: `경기도 방문재활 허가` · `지정·인증 방문재활 기관` · `국내 최초` · 특허가 매칭을 보호하는 듯한 표현. `app.v92.test.js`가 전수 검사.
+  자리: `#gateTrust92`(게이트 한 줄) · `#h84Owner92`(홈 비교표 아래) · `#guideOwner92`(이용안내 3행).
+- **관리자 일정 카드**: 사실 칩을 `.admin-facts`(flex) 안에 넣어 날짜·예약번호·선생님·지역이 붙어 읽히지 않게 한다.
+- **남은 결정**: ① `skel_fit_v65`의 320/360/390·375(xl) 16건 — v91 빌드에서도 같은 값으로 실패(카드 실측이 표보다 2px 큼). 표를 다시 재려면 `SKEL_HEIGHTS`+`app.v65` C1을 함께 갱신 ② 선생님 추천 레일(v89) 카드에도 예시 배지를 붙일지 ③ 방문 완료 뒤 4단계 진행표를 상세에서 접을지.

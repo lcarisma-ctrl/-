@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v91', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v92', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -140,7 +140,7 @@ async function run() {
   ok('C7 빈 자리 안내가 목록 옆에 있다', !!$('#teacherPaneEmpty') && $('#teacherPaneEmpty').getAttribute('aria-hidden') === 'true');
   ok('C8 빈 자리 안내 문구', /프로필이 여기에 열려요/.test($('#teacherPaneEmpty').textContent));
   ok('C9 관리자에 로딩 표시 시연 절', !!$('#adminSkelSec') && !!$('#adminSkelToggle') && !!$('#adminSkelPeek'));
-  // v91 · 화면마다 붙던 '시연용' 배지는 관리자 하단 한 줄로 모았다 — 이 절은 제목에 '시연'이 남는다.
+  // v92 · 화면마다 붙던 '시연용' 배지는 관리자 하단 한 줄로 모았다 — 이 절은 제목에 '시연'이 남는다.
   ok('C10 시연 절임을 밝힌다', /시연/.test($('#adminSkelSec').textContent));
   ok('C11 토글은 radiogroup·두 칸', $('#adminSkelToggle').getAttribute('role') === 'radiogroup' &&
     $$('#adminSkelToggle [data-skel-opt]').length === 2);

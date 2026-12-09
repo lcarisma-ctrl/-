@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v91 — 관리자·선생님 화면 단순화 + 통신판매업 신고번호 정식 반영 (jsdom)
- * 실행: cd tests && node --max-old-space-size=2600 app.v91.test.js
+ * 똑똑쌤 v92 — 관리자·선생님 화면 단순화 + 통신판매업 신고번호 정식 반영 (jsdom)
+ * 실행: cd tests && node --max-old-space-size=2600 app.v92.test.js
  *
  * 이 스위트가 고정하는 것
  *   · 관리자 상단: 큰 '선생님 심사 콘솔' 박스 대신 제목 1줄 + 처리할 일 KPI 1줄(0건은 숨김).
@@ -62,7 +62,7 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V91-01 meta v91', /<meta name="app-version" content="v91">/.test(HTML));
+  ok('V91-01 meta v92', /<meta name="app-version" content="v92">/.test(HTML));
   ok('V91-02 통신판매업 신고번호 정식 표기', /통신판매업 신고 제 2026-경기파주-4962 호/.test(HTML));
   ok('V91-03 임시 표기 제거(발급 예정·신고 접수)', !/신고번호 발급 예정/.test(HTML) && !/통신판매업 신고 접수 2026\.12\.08/.test(HTML));
   ok('V91-04 사업자 문의 번호 031-919-8577', /031-919-8577/.test(HTML));
@@ -188,6 +188,6 @@ function helpers(w, doc) {
     .filter((u) => !/ttokttok\.test|49-247-132-133\.sslip\.io/.test(u));
   ok('V91-50 외부 요청 없음(OTP 서버 제외)', calls.length === 0, calls.slice(0, 2).join(' | '));
 
-  console.log('\n=== v91 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v92 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); process.exitCode = 1; }
 })().catch((e) => { console.error(e); process.exitCode = 1; });
