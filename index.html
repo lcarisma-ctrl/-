@@ -5985,6 +5985,8 @@ body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var
 #adminResvQueue .admin-docs .admin-meta{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-11h);word-break:keep-all;overflow-wrap:anywhere}
 #adminResvQueue .admin-actions{margin-top:9px}
 #adminResvQueue .field{margin-top:7px!important}
+/* 탭바 색 전환은 즉시 — 반투명 전환 중간값이 대비 검사·스크린샷에 잡히지 않게 */
+nav.tabbar .tabbtn,nav.tabbar .tabbtn .tab-ico{transition:none!important}
 /* 2) 심사 대기 — 얇은 한 줄 카드(누르면 상세 시트) */
 .a91-app{padding:0!important;overflow:hidden}
 .a91-app.is-new{border-color:var(--line-blue)}
