@@ -257,6 +257,15 @@ def run():
                 ctx.close()
                 continue
             page.wait_for_timeout(420)
+            # v91 · 역할 시트가 닫히는 반투명 막(backdrop)이 남아 있는 동안 재면
+            #       탭바 글자가 막과 섞여 1.4:1처럼 보인다(느린 CI에서만 실패). 막이 사라질 때까지 기다린다.
+            try:
+                page.wait_for_function(
+                    "() => !document.querySelector('.sheet-backdrop.is-open, .sheet-backdrop.is-closing, "
+                    ".backdrop.is-open, .backdrop.is-closing, .gate.is-open')", timeout=4000)
+            except Exception:
+                pass
+            page.wait_for_timeout(700)   # v91 · 역할 전환·탭 클릭 setTimeout(180+240ms) 뒤 색 전환이 끝날 때까지
             try:
                 page.evaluate("() => window.__ttokttokTouch && window.__ttokttokTouch.apply()")
             except Exception:
