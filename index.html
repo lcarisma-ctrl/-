@@ -25744,7 +25744,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     var sub = $('#adminOpsSub');
     if (sub) {
-      sub.textContent = '대기 ' + (q.total || 0) + '건 · 예외 ' + (ex.total || 0) + '건 · 4주 재평가 ' + (re.total || 0) + '건 — 1순위 후보가 있으면 한 번에 배정할 수 있어요.';
+      /* v91 · 0건은 문장에서도 빼고, 남은 일만 한 줄로 */
+      var subParts = [];
+      if (q.total) subParts.push('대기 ' + q.total + '건');
+      if (ex.total) subParts.push('예외 ' + ex.total + '건');
+      if (re.total) subParts.push('4주 재평가 ' + re.total + '건');
+      sub.textContent = subParts.length
+        ? subParts.join(' · ') + ' — 1순위 후보가 있으면 한 번에 배정할 수 있어요.'
+        : '오늘 처리할 일이 없어요 — 새 접수가 들어오면 여기에 모여요.';
     }
     var queueEl = $('#adminMatchQueue');
     if (queueEl) {
