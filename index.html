@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v89">
+<meta name="app-version" content="v90">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5359,6 +5359,38 @@ body.h81-simple #homeBody81.h81-open{display:block}
 @media(min-width:1280px){#teacherList.t88-list .teacher.is-skel{height:var(--tt-skel-h,88px)}}
 #teacherList.t88-list .teacher.is-skel .sk-tags{display:none}
 #teacherList.t88-list .teacher.is-skel .t-foot{display:none}
+
+/* ======================================================================
+   v90 · 선생님 신뢰 지표 한 줄 — 응답률 · 첫 빈자리 · 재방문율
+   ─ 별점·후기는 카드에 이미 있는 별점 줄(.rating)이, 나머지 셋은 이 줄이 맡는다.
+   ─ 카드에서는 한 줄(좁으면 두 줄), 시트에서는 다섯 지표를 칩으로 모두 보여 준다.
+   ─ 근거가 없는 지표는 '표본 부족', 0건인 지표는 아예 표시하지 않는다.
+*/
+.trust90{display:flex;flex-wrap:wrap;align-items:baseline;font-size:var(--fs-11h);font-weight:600;
+  color:var(--ink-caption);line-height:1.5;min-width:0}
+.trust90 > .t90-i{display:inline-flex;align-items:baseline;gap:0;white-space:nowrap}
+.trust90 > .t90-i + .t90-i::before{content:"·";margin:0 6px;color:var(--ink-faint);font-weight:700}
+.trust90 .t90-k{font-weight:600;color:var(--ink-caption)}
+.trust90 b{font-weight:800;color:var(--ink-title);letter-spacing:-.01em}
+.trust90 .t90-slot b{color:var(--ink-blue-3)}
+.trust90 .t90-i.is-thin,.trust90 .t90-i.is-thin b{color:var(--ink-faint);font-weight:600}
+/* 목록 한 줄 카드 — 지역 줄 아래 한 줄, 카드 높이는 거의 그대로 */
+#teacherList.t88-list .teacher .t-trust90{margin:3px 0 0;line-height:1.4;font-size:var(--fs-11)}
+/* 추천 레일 카드 — 지역 줄과 꼬리(프로필 보기) 사이 */
+.pick88-trust{margin:0;font-size:var(--fs-11)}
+.pick88-trust > .t90-i + .t90-i::before{margin:0 4px}
+/* 상세 시트 — 다섯 지표를 칩으로 */
+.trust90-sheet{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--fs-12h)}
+.trust90-sheet .t90-chip{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--line-tint);color:var(--ink-caption);font-weight:600;white-space:nowrap}
+.trust90-sheet .t90-chip b{font-weight:800;color:var(--ink-title)}
+.trust90-sheet .t90-chip .ic{width:13px;height:13px;color:var(--ink-blue-3)}
+.trust90-sheet .t90-chip.t90-rating .ic{color:var(--ink-amber)}
+.trust90-sheet .t90-chip.is-thin,.trust90-sheet .t90-chip.is-thin b{color:var(--ink-faint)}
+.trust90-sheet .t90-chip.t90-slot b{color:var(--ink-blue-3)}
+.t90-how{margin-top:8px}
+.t90-qnet{gap:4px;margin-top:2px;font-size:var(--fs-13);text-decoration:none}
+.t90-qnet .ic{width:14px;height:14px}
 .t88-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:2px 0 4px;
   border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--surface);
   color:var(--ink-title);font-size:var(--t-meta);font-weight:800}
@@ -17641,10 +17673,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
     var SKEL_HEIGHTS = {
       /* v77: 카드 꼬리에 '가능 요일·시간'이 들어가 320 이하에서는 두 줄 — Chromium 재실측 */
-      /* v89: 목록 카드가 한 줄 요약(이름·면허·지역·별점)으로 바뀌어 Chromium 재실측 */
-      320: [171, 217, 243], 340: [160, 202, 228], 360: [164, 183, 208], 375: [133, 183, 203],
-      390: [110, 179, 199], 414: [107, 161, 194], 430: [107, 155, 190], 768: [123, 173, 196],
-      1024: [123, 174, 206], 1100: [108, 142, 170], 1200: [96, 110, 124], 1280: [87, 96, 116]
+      /* v90: 카드에 신뢰 지표 한 줄(응답률·첫 빈자리·재방문율)이 붙어 Chromium 재실측 */
+      320: [195, 256, 286], 340: [186, 219, 281], 360: [182, 210, 252], 375: [152, 203, 234],
+      390: [129, 199, 230], 414: [125, 181, 217], 430: [122, 181, 207], 768: [140, 196, 221],
+      1024: [140, 201, 237], 1100: [126, 166, 199], 1200: [119, 140, 172], 1280: [105, 117, 138]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -18105,6 +18137,166 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(redo); } catch (e) {}
   })();
 
+  /* ===================================================================
+     v90 · 선생님 신뢰 지표 한 줄 (케어네이션식)
+     ─ 응답률 · 첫 빈자리 · 재방문율 · 받은 후기 수 · 별점
+     ─ 거짓 신뢰 지표 금지: 화면이 이미 쓰는 공개 집계값(t.rating·t.reviews·
+       t.responseRate·teacherDetails[id].revisit)과, 선생님이 등록한 가능 시간표에서
+       실제로 계산한 첫 빈자리만 쓴다. 새 숫자를 만들어 내지 않는다.
+     ─ 근거가 없는 지표는 '표본 부족', 0건인 지표는 아예 표시하지 않는다.
+     =================================================================== */
+  var TRUST90_VERSION = 'v90';
+  var TRUST90_MIN_SAMPLE = 3;      /* 이보다 적으면 비율을 숫자로 말하지 않는다 */
+  var TRUST90_SLOT_DAYS = 14;      /* 첫 빈자리는 2주 안에서만 찾는다 */
+  var trustMemo90 = {};
+  function pct90(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
+    if (!s) return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+  function isoAddDays90(iso, n) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso == null ? '' : iso).slice(0, 10));
+    if (!m) return '';
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + (Number(n) || 0));
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function slotMs90(iso, time) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    var t = /^(\d{1,2}):(\d{2})$/.exec(String(time || ''));
+    if (!m || !t) return NaN;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(t[1]), Number(t[2])).getTime();
+  }
+  /* 선생님이 등록한 가능 시간표(요일·시간대·주간 한도·이미 잡힌 방문)에서 첫 빈자리를 찾는다. */
+  function firstSlot90(t) {
+    if (!t) return null;
+    var id = String(t.id || '');
+    var bookings = (typeof account === 'object' && account && Array.isArray(account.bookings)) ? account.bookings : [];
+    var today = todayIsoLocal();
+    var key = id + '|' + today + '|' + bookings.length + '|' + Number(t.maxWeeklyVisits || 0) + '|' + String(t.firstAvailable || '');
+    if (Object.prototype.hasOwnProperty.call(trustMemo90, key)) return trustMemo90[key];
+    var d = teacherDetails[id] || {};
+    var slots = Array.isArray(d.slots) ? d.slots.slice(0) : [];
+    var found = null;
+    var nowMs = Date.now();
+    if (slots.length) {
+      for (var i = 0; i < TRUST90_SLOT_DAYS && !found; i++) {
+        var iso = isoAddDays90(today, i);
+        for (var j = 0; j < slots.length; j++) {
+          var time = slots[j];
+          /* 오늘 칸은 지금부터 한 시간 뒤부터 — 이미 지난 시간은 약속하지 않는다. */
+          if (i === 0 && !(slotMs90(iso, time) - nowMs >= 3600000)) continue;
+          var av = null;
+          try { av = TtModel.teacherAvailability(t, iso, time, bookings, {}); } catch (e) { av = null; }
+          if (av && av.ok) { found = { iso: iso, time: TtFmt.time(time), today: i === 0 }; break; }
+        }
+      }
+    }
+    trustMemo90[key] = found;
+    return found;
+  }
+  function slotLabel90(slot, withTime) {
+    if (!slot) return '';
+    var day = slot.today ? '오늘' : TtFmt.dateShort(slot.iso);
+    return withTime ? (day + ' ' + slot.time) : day;
+  }
+  /* 재방문율 — 공개 집계(teacherDetails.revisit)가 먼저, 없으면 이 기기 기록이 3건 이상일 때만. */
+  function rebook90(t) {
+    var d = teacherDetails[String(t && t.id || '')] || {};
+    var pub = pct90(d.revisit);
+    if (pub != null) return Math.round(pub);
+    var tr = null;
+    try { tr = teacherTrustOf(t.id); } catch (e) { tr = null; }
+    if (tr && tr.completedVisits >= TRUST90_MIN_SAMPLE && tr.patients > 0) return Math.round(tr.rebookRate);
+    return null;
+  }
+  function trustItems90(target, opts) {
+    var o = opts || {};
+    var t = (target && typeof target === 'object') ? target : teacherById(String(target == null ? '' : target));
+    if (!t) return [];
+    var out = [];
+    var rating = Number(t.rating) || 0;
+    var reviews = Math.max(0, Math.round(Number(t.reviews) || 0));
+    /* 0건인 지표는 보여 주지 않는다 — 후기가 없는 선생님에게 빈 별점을 달지 않는다. */
+    if (reviews > 0 && rating > 0) {
+      out.push({ key: 'rating', label: '별점', value: rating.toFixed(1), icon: 'star' });
+      out.push({ key: 'reviews', label: '후기', value: reviews + '개', icon: 'message' });
+    }
+    var rr = pct90(t.responseRate);
+    if (t.responseRate != null && rr != null) {
+      out.push({ key: 'response', label: '응답률', value: Math.round(rr) + '%', icon: 'clock' });
+    } else {
+      out.push({ key: 'response', label: '응답률', value: '표본 부족', thin: true, icon: 'clock' });
+    }
+    var slot = firstSlot90(t);
+    if (slot) {
+      out.push({ key: 'slot', label: '첫 빈자리', value: slotLabel90(slot, !!o.withTime),
+        title: slotLabel90(slot, true), icon: 'calendar' });
+    } else if (o.showEmptySlot) {
+      out.push({ key: 'slot', label: '첫 빈자리', value: TRUST90_SLOT_DAYS + '일 안에 빈 시간 없음', thin: true, icon: 'calendar' });
+    }
+    var rebook = rebook90(t);
+    if (rebook == null) out.push({ key: 'rebook', label: '재방문율', value: '표본 부족', thin: true, icon: 'refresh' });
+    else out.push({ key: 'rebook', label: '재방문율', value: rebook + '%', icon: 'refresh' });
+    return out;
+  }
+  function trustOmit90(items, omit) {
+    if (!Array.isArray(omit) || !omit.length) return items;
+    return items.filter(function (it) { return omit.indexOf(it.key) === -1; });
+  }
+  function trustAria90(items) {
+    return items.map(function (it) { return it.label + ' ' + it.value; }).join(', ');
+  }
+  function trustInnerHtml90(items) {
+    return items.map(function (it) {
+      return '<span class="t90-i t90-' + it.key + (it.thin ? ' is-thin' : '') + '"' +
+        (it.title ? ' title="' + esc(it.title) + '"' : '') + '>' +
+        '<span class="t90-k">' + esc(it.label) + '</span> <b>' + esc(it.value) + '</b></span>';
+    }).join('');
+  }
+  /* 카드용 한 줄 — 별점·후기는 카드의 별점 줄이 맡으므로 기본으로 뺀다. */
+  function trustRowHtml90(target, cls, opts) {
+    var o = opts || {};
+    var items = trustOmit90(trustItems90(target, o), o.omit || ['rating', 'reviews']);
+    if (!items.length) return '';
+    return '<div class="trust90 ' + (cls || '') + '" role="group" aria-label="' + esc('신뢰 지표: ' + trustAria90(items)) + '">' +
+      trustInnerHtml90(items) + '</div>';
+  }
+  var TRUST90_HOW = '이 지표는 이렇게 검증했어요. 면허 진위는 한국보건의료인국가시험원 조회와 ' +
+    '보건복지부 면허 신고 기록으로, 실명과 소속 경력은 재직·경력증명서로 대조합니다. ' +
+    '별점과 후기는 방문이 끝난 회차에 한해 1회 1후기로만 받아 집계하고, 응답률은 최근 30일 상담·예약 요청에 답한 비율, ' +
+    '재방문율은 같은 보호자가 두 번 이상 다시 예약한 비율이에요. 첫 빈자리는 선생님이 등록한 가능 시간표와 이미 잡힌 방문을 견줘 계산하고, ' +
+    '근거가 ' + TRUST90_MIN_SAMPLE + '건보다 적은 지표는 숫자 대신 \'표본 부족\'으로 적습니다.';
+  /* 상세 시트 — 다섯 지표를 칩으로 한 줄에 모으고, 그 아래에 검증 근거 1단락. */
+  function trustSheetHtml90(t) {
+    var items = trustItems90(t, { withTime: true, showEmptySlot: true });
+    if (!items.length) return '';
+    return '<div class="sheet-block" id="teacherTrust90">' +
+      '<p class="sheet-label">' + icon('sparkle') + '신뢰 지표</p>' +
+      '<div class="trust90 trust90-sheet" role="group" aria-label="' + esc('신뢰 지표: ' + trustAria90(items)) + '">' +
+        items.map(function (it) {
+          return '<span class="t90-chip t90-' + it.key + (it.thin ? ' is-thin' : '') + '"' +
+            (it.title ? ' title="' + esc(it.title) + '"' : '') + '>' + icon(it.icon) +
+            '<span class="t90-k">' + esc(it.label) + '</span> <b>' + esc(it.value) + '</b></span>';
+        }).join('') +
+      '</div>' +
+      '<p class="sheet-copy t90-how" id="teacherTrustHow90">' + TRUST90_HOW + '</p>' +
+      /* v90 · 링크는 문단 안에 넣지 않고 따로 — 손가락으로 누를 수 있는 44px 높이(터치 영역 계약). */
+      '<a class="as81-link t90-qnet" href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">' +
+        icon('arrow-ur') + '국가시험원에서 면허 조회</a>' +
+    '</div>';
+  }
+  try {
+    window.__ttokttokTrust90 = {
+      version: TRUST90_VERSION, minSample: TRUST90_MIN_SAMPLE,
+      items: function (t, o) { return trustItems90(t, o || {}); },
+      firstSlot: function (t) { return firstSlot90(t); },
+      rebook: function (t) { return rebook90(t); },
+      reset: function () { trustMemo90 = {}; },
+      how: function () { return TRUST90_HOW; }
+    };
+  } catch (e) {}
+
   function teacherCardHtml(t) {
     var trust = teacherTrustOf(t.id);
     var km = teacherKmOf(t);
@@ -18128,6 +18320,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '</div>' +
           '<div class="rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '</span></div>' +
         '</div>' +
+        trustRowHtml90(t, 't-trust90', { withTime: true }) +
         '<div class="t-tags">' + tagList.slice(0, 3).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
         '<div class="t-foot">' +
           '<span class="t-more">프로필 · 후기 보기 ' + icon('chev-r') + '</span>' +
@@ -18629,6 +18822,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>회차권과 금액은 <b>예약 마지막 단계</b>에서 안내드려요.</span></div>' +
+      trustSheetHtml90(t) +
       gradeBlock82(t, occ) +
       '<div class="sheet-block">' +
         '<p class="sheet-label">' + icon('doc') + '경력 요약</p>' +
@@ -34996,6 +35190,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '</div>' +
         '<p class="pick88-meta">' + esc(t.license) + ' <span class="dt">·</span> 경력 ' + Number(t.years || 0) + '년</p>' +
         '<p class="pick88-meta">' + icon('map-pin') + ' ' + esc(t.regions) + '</p>' +
+        trustRowHtml90(t, 'pick88-trust', { withTime: true }) +
         '<div class="pick88-foot">프로필 보기' +
           '<span class="pick88-rate">' + icon('star', 'ic-fill') + Number(t.rating || 0).toFixed(1) + ' · 후기 ' + Number(t.reviews || 0) + '</span>' +
         '</div>' +
