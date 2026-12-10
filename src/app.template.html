@@ -6417,6 +6417,23 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
 #screen-tp-home .tp-sched + .tp-sched{margin-top:6px}
 #screen-tp-journal .ql-card .pick{min-height:32px;font-size:var(--fs-11h)}
 #screen-tp-journal .ql-grid{gap:4px}
+
+/* v94 · 짧은 화면(≤620px)에서는 첫 화면을 압축해 CTA·법적 고지까지 한 판에 */
+@media(max-height:620px){
+  .g94 .gate-inner{min-height:0;box-sizing:border-box;padding-top:6px;padding-bottom:6px}
+  .g94 .g94-grid{display:none}
+  .g94-hello{margin-top:4px}
+  .g94-eyebrow{font-size:var(--fs-10h)}
+  .g94-title{font-size:var(--fs-19);line-height:1.18}
+  .g94-sub{margin-top:4px;font-size:var(--fs-12)}
+  .g94-book{margin-top:6px;padding:8px 10px}
+  .g94-book-head span{display:none}
+  .g94-cta{height:44px;margin-top:5px;font-size:var(--fs-14h)}
+  .g94 .gate-trust92{margin-top:6px;font-size:var(--fs-9h);line-height:1.4}
+  .g94-product{min-height:32px}
+  .g94 .g68-quiet{margin-top:0}
+  .g94 .gate-legal{margin-top:6px;font-size:var(--fs-9h);line-height:1.4}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
