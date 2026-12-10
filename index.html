@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F8FA">
-<meta name="description" content="똑똑쌤 — 면허·자격 검증을 통과한 전국 재활 선생님과 낮은 수수료로 직결되는 방문재활 플랫폼. 서울·경기부터 부산·대구·대전·광주까지 전국 매칭, 첫 방문 평가 무료.">
+<meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v92">
+<meta name="app-version" content="v93">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,13 +18,10 @@
 <!-- v88 · 나이트(다크) 모드는 쓰지 않는다 — 화면은 라이트 한 가지(2026-12-08 20:31 대표님 지시).
      기기 설정과 무관하게 같은 밝은 화면이 나오도록 테마 부트 스크립트를 없앴다. -->
 <style>
-/* v63 · Pretendard 자체 호스팅 — 외부 요청 없이(오프라인·file:// 포함) 같은 글꼴로 보인다.
-   한글 2,350자(KS X 1001)·라틴·문장부호만 담았다(Regular 185KB · Bold 188KB).
-   드문 글자는 아래 폴백(Apple SD Gothic Neo·시스템 산세리프)이 글자 단위로 채운다.
-*/
+/* v63 · Pretendard 자체 호스팅 — 외부 요청 없이(오프라인·file:// 포함) 같은 글꼴로 보인다. */
 @font-face{font-family:Pretendard;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2')}
 @font-face{font-family:Pretendard;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/Pretendard-Bold.woff2) format('woff2')}
-/* =====================================================================
+/* ===
    똑똑쌤 · 디자인 시스템 v2 (2026.11)
    Soft-gray canvas + pure-white cards + glass navigation + 1.5px icons
 */
@@ -109,6 +106,8 @@
   --art-ink-2:#2A3346;
   /* ── 그 밖의 단계 ── */
   --surface-5:#F3F6FA;
+  /* v93 · 스켈레톤 기본 높이(목록이 재면 그 값이 이긴다) */
+  --tt-skel-h:267px;
   /* ── 역할 별칭(옛 이름) — 기존 화면 코드가 그대로 동작하게 ── */
   --text-muted:var(--ink-muted); --text-caption:var(--ink-caption); --text-on-brand:var(--on-dark);
   --navy:var(--navy-800); --navy-2:var(--navy-700); --navy-3:var(--navy-500);
@@ -125,7 +124,7 @@
   --grad-brand:linear-gradient(180deg,var(--blue-mid) 0%,var(--blue-deep) 100%);
   --grad-brand-96:linear-gradient(96deg,var(--blue-mid) 0%,var(--blue-deep) 100%);
   --grad-mint:linear-gradient(180deg,var(--teal-fill) 0%,var(--teal-fill-2) 100%);
-  /* ── 여백 (4px 눈금) ─────────────────────────────────────── */
+  /* ── 여백 (4px 눈금) ─── */
   --sp-1:4px; --sp-1h:6px; --sp-2:8px; --sp-2h:10px; --sp-3:12px; --sp-3h:14px;
   --sp-4:16px; --sp-5:20px; --sp-6:28px; --sp-7:32px;
   --pad-x:20px;        /* 화면·시트 공통 좌우 */
@@ -136,10 +135,7 @@
   --gap-card:12px;     /* 카드 사이 */
   --gap-block:20px;    /* 블록 사이 */
   --gap-section:28px;  /* 섹션 사이 */
-  /* ── 글자 크기 (값 이름 = 실제 px) ────────────────────────
-     v42: 모든 타입 토큰이 --fs-scale 하나로 함께 커진다(1 = 기본, 1.15 = 크게, 1.3 = 아주 크게).
-     값을 토큰 안에서 곱하므로 화면 코드는 그대로 두고 사용자 설정만 바꾸면 된다.
-*/
+  /* ── 글자 크기 (값 이름 = 실제 px) ─── */
   --fs-scale:1;
   --fs-9:calc(9px * var(--fs-scale)); --fs-9h:calc(9.5px * var(--fs-scale)); --fs-10:calc(10px * var(--fs-scale)); --fs-10h:calc(10.5px * var(--fs-scale));
   --fs-11:calc(11px * var(--fs-scale)); --fs-11h:calc(11.5px * var(--fs-scale)); --fs-12:calc(12px * var(--fs-scale)); --fs-12h:calc(12.5px * var(--fs-scale));
@@ -153,10 +149,10 @@
   --fs-title-s:17px; --fs-title:calc(20px * var(--fs-scale)); --fs-page:calc(23px * var(--fs-scale));
   --lh-cap:1.5; --lh-body:1.6; --lh-title:1.36;
   --ls-title:-.035em; --ls-body:-.02em;
-  /* ── 모서리 ──────────────────────────────────────────────── */
+  /* ── 모서리 ─── */
   --r-xl:26px; --r-lg:24px; --r-md:16px; --r-sm:12px;
   --r-pill:999px; --r-full:50%;
-  /* ── 그림자 ──────────────────────────────────────────────── */
+  /* ── 그림자 ─── */
   --shadow-card:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -20px rgba(15,23,42,.22);
   --shadow-float:0 18px 40px -16px var(--shade-4);
   --shadow-hero:0 24px 48px -24px var(--shade-navy-2);
@@ -165,13 +161,13 @@
   --v9-shadow-raise:0 2px 8px var(--shade-1),0 14px 30px var(--shade-2);
   --v11-card:0 1px 2px rgba(15,23,42,.03),0 14px 30px -26px rgba(15,23,42,.3);
   --v11-card-raise:0 1px 2px rgba(15,23,42,.03),0 18px 38px -28px rgba(15,23,42,.34);
-  /* ── 겹침 순서 ───────────────────────────────────────────── */
+  /* ── 겹침 순서 ─── */
   --z-header:40; --z-float:60; --z-backdrop:120; --z-sheet:130;
   --z-sheet-body:140; --z-front:150; --z-front-sheet:160; --z-toast:400;
   --z-gate:300; --z-gate-sheet:340; --z-gate-sheet-body:350;
   --z-intro:320;   /* v41 · 인트로는 게이트 위에 잠깐 떠 있다 */
   --z-tut:200;     /* v56 · 최초 안내는 시트 위, 게이트 아래 */
-  /* ── 움직임 · 터치 ───────────────────────────────────────── */
+  /* ── 움직임 · 터치 ─── */
   --ease:cubic-bezier(.22,.8,.24,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --tap:44px;
@@ -184,17 +180,17 @@
   --press-op:.62;       /* 글자 버튼 누름 */
   /* v37 · 가상 키보드가 덮은 높이(px) — visualViewport 로 갱신, 없으면 0 */
   --kb-inset:0px;
-  /* ── v41 · 위계를 만드는 타입 8단 (역할 이름) ──────────────── */
+  /* ── v41 · 위계를 만드는 타입 8단 (역할 이름) ─── */
   --t-display:calc(32px * var(--fs-scale)); --t-hero:calc(28px * var(--fs-scale)); --t-h1:calc(26px * var(--fs-scale)); --t-h2:calc(18px * var(--fs-scale)); --t-h3:calc(16.5px * var(--fs-scale));
   --t-lead:calc(16px * var(--fs-scale)); --t-body:calc(15px * var(--fs-scale)); --t-meta:calc(13px * var(--fs-scale)); --t-micro:calc(12px * var(--fs-scale));
   --lh-tight:1.22; --lh-snug:1.4; --lh-read:1.62;
   --tr-tight:-.045em; --tr-head:-.035em; --tr-body:-.012em;
-  /* ── v41 · 깊이 3단(겹침의 높이) ──────────────────────────── */
+  /* ── v41 · 깊이 3단(겹침의 높이) ─── */
   --elev-1:0 1px 2px rgba(10,25,49,.05), 0 4px 12px -8px rgba(10,25,49,.14);
   --elev-2:0 1px 2px var(--shade-2), 0 10px 24px -14px var(--shade-4);
   --elev-3:0 2px 4px var(--shade-2), 0 22px 44px -24px var(--shade-navy-2);
-  /* ── v41 · 의미색(완료·주의·위험) ─────────────────────────── */
-  /* ── v41 · 모션 ───────────────────────────────────────────── */
+  /* ── v41 · 의미색(완료·주의·위험) ─── */
+  /* ── v41 · 모션 ─── */
   --ease-out:cubic-bezier(.16,1,.3,1);
   --ease-standard:cubic-bezier(.4,0,.2,1);
   --ease-spring:cubic-bezier(.22,1.2,.36,1);
@@ -202,7 +198,7 @@
   --stagger:38ms; --dur-count:560ms;
   /* 순차 등장·숫자 등장의 '몇 번째' — 요소마다 JS가 인라인으로 덮는다(기본 0) */
   --i:0; --k:0;
-  /* ── v41 · 리듬 ───────────────────────────────────────────── */
+  /* ── v41 · 리듬 ─── */
   --gap-section2:32px; --gap-card2:14px;
   /* ── v63 · 전 화면 통일(하이버 기준) — 바탕·카드 선·그림자·토스트 ── */
   --canvas:#F7F8FA; --canvas-2:#EDEFF3;
@@ -990,9 +986,7 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .settle-amt{font-size:var(--fs-30);font-weight:800;color:var(--ink);letter-spacing:-.04em;margin:7px 0 2px}
 .settle-amt small{font-size:var(--fs-13h);font-weight:700;color:var(--text-caption);margin-left:3px}
 .settle-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}
-/* v55 · 관리자 지표 KPI 6장 — 320px에서 칸 폭이 77px로 눌려 "24시간 초과 미배정"이 세 줄로 접히고
-   1280 왼쪽 열에서는 4칸이 카드 밖으로 넘쳤다. 칸이 최소 112px을 지키며 스스로 줄을 바꾼다.
-*/
+/* v55 · 관리자 지표 KPI 6장 — 320px에서 칸 폭이 77px로 눌려 "24시간 초과 미배정"이 세 줄로 접히고 */
 #adminMetricsSec .settle-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
 .settle-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
 .settle-cell b{display:block;font-size:var(--fs-14);color:var(--ink);letter-spacing:-.02em}
@@ -1102,11 +1096,7 @@ body.mode-therapist.is-subpage .tabbar{display:none}
 .reject-foot .btn-navy,.reject-foot .btn-teal{flex:1.35;font-size:var(--t-body)}
 .reject-foot .btn-ghost,.reject-foot .btn-outline{font-size:var(--t-body)}
 
-/* =====================================================================
-   v3 · 트렌디 미니멀 레이어 (2026.11)
-   인스타그램처럼 간단명료하게: 짧은 카피 · 알약 버튼 · 썸네일 카드
-   · 절제된 모션(150~280ms). 기능·테스트는 그대로 유지.
-*/
+/* === */
 *,*::before,*::after{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,.btn,.chip,.tabbtn,.pick,.tile,.role-card,.teacher,.list-item,.quick-tile,.sym-tile,.price-row,.date-chip,.slot,.pass,.pay,.step-dot,.week-chip,.metric-tabs button,.role-switch button,[role="button"],a,label.consent{
@@ -1324,7 +1314,7 @@ body.show-book-total .toast{bottom:166px}
 body.sheet-open .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 body.sheet-open .toast{transform:translate(-50%,-6px)}
 body.sheet-open .toast.is-on{transform:translate(-50%,0)}
-/* =====================================================================
+/* ===
    v4 · 커버링 레퍼런스 톤 동기화
    순백/아주 옅은 그레이 캔버스 + 넉넉한 여백 + 얇은 보더 카드
    (값은 v2 변수를 그대로 쓰고 밀도만 낮춘다)
@@ -1350,7 +1340,7 @@ body.sheet-open .toast.is-on{transform:translate(-50%,0)}
 .empty{border-radius:20px}
 .fine{margin-top:12px}
 
-/* =====================================================================
+/* ===
    v6 · 커버링 스타일 홈 · 내 정보 (메인 카드 하나 + 넉넉한 여백)
 */
 
@@ -1464,11 +1454,7 @@ body.on-home .ah-home{display:flex}
 #guideSheet .promise-card{margin-top:0}
 .review-session .chat-av{display:flex !important;color:var(--on-dark)}
 
-/* =====================================================================
-   v7 · 전 화면 톤 통일 (선생님 · 회복 일지 · 예약 · 파트너 · 관리자)
-   + 찜하기(하트) · 방문 D-day · 상담 폼
-   원칙: v6 홈·내 정보와 같은 여백 · 라운드 · 블루/네이비 톤.
-*/
+/* === */
 
 /* ---------- 공통 화면 머리 ---------- */
 #screen-teachers .page-head,#screen-journal .page-head,#screen-booking .page-head{padding:24px 2px 0}
@@ -1667,7 +1653,7 @@ body.on-home .ah-home{display:flex}
 .mp-consult .ic{width:13px;height:13px;stroke-width:2}
 .mp-consult:active{transform:scale(.98)}
 
-/* =====================================================================
+/* ===
    v8 · 보호자 공유 리포트 · 실시간 매칭 트래커 · 터치 손맛
    · 여백·미니멀 톤 유지: 점·선·얇은 라인만 쓴다 (배지·가격표 없음)
 */
@@ -1755,7 +1741,7 @@ body.on-home .ah-home{display:flex}
   background:var(--surface-3);border:1px solid var(--line-blue)}
 .done-tracker .mtk-label{font-size:var(--fs-11h)}
 
-/* =====================================================================
+/* ===
    v9 · 일러스트 아바타 · 카드 포인트 심볼 · 멀티레이어 섀도우 · 캘린더
    원칙: 파스텔 배경 + 플랫 인물 SVG, 2중 그림자, -0.025em 제목 자간.
 */
@@ -1814,7 +1800,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .done-ics .ic{width:16px;height:16px;stroke-width:1.9;color:var(--ink-blue-4)}
 .done-ics:active{background:var(--tint-blue)}
 
-/* =====================================================================
+/* ===
    v10 · 알림함 · 쿠폰함 · 결제수단 관리 · FAQ (상용화 완성팩)
    원칙: v6~v9의 여백·라운드·톤 유지. 얇은 선 + 작은 표시만.
 */
@@ -1947,13 +1933,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .br-ics .ic{width:15px;height:15px;stroke-width:1.9}
 .br-ics:active{background:var(--tint-blue);transform:scale(.98)}
 
-/* =====================================================================
-   v11 · 여백 · 타이포 정리 패스 (커버링 톤 기준)
-   · 좌우 패딩 20px 하나로 통일 (기존 16/18/20 혼재)
-   · 세로 리듬: 4 · 8 · 12 · 20 · 28 · 32 스케일만 사용
-   · 타입 6단계(11.5 / 12.5 / 13.5 / 17 / 20 / 23) · 카드 그림자 1종
-   · 붙어 보이던 구간(라벨-값, 카드-카드, 버튼-안내문) 간격 확보
-*/
+/* === */
 
 /* ---------- 1. 좌우 패딩: 모든 화면이 같은 20px 선에 선다 ---------- */
 .app-header{padding:10px var(--pad-x)}
@@ -2009,10 +1989,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 #screen-teachers .trust-strip span{font-size:var(--fs-13);letter-spacing:-.01em}
 #screen-teachers .trust-strip b{font-size:var(--fs-18)}
 #screen-teachers .home-search .search-field{min-height:50px}
-/* v70 · 전문분야·권역 칩 줄 — 넘치는 쪽 끝만 40px 페이드(스크롤이 끝나면 사라진다).
-   v69까지는 늘 같은 자리에 옅은 페이드가 걸려 있어 마지막 칩이 잘린 것처럼 보였고,
-   #teacherFilters는 가로 스크롤 감시(HSCROLL)에 없어 끝에 닿아도 페이드가 그대로였다.
-*/
+/* v70 · 전문분야·권역 칩 줄 — 넘치는 쪽 끝만 40px 페이드(스크롤이 끝나면 사라진다). */
 #teacherFilters.can-r,#regionFilters.can-r{-webkit-mask-image:var(--mask-r-chips);mask-image:var(--mask-r-chips)}
 #teacherFilters.can-l.can-r,#regionFilters.can-l.can-r{-webkit-mask-image:var(--mask-lr-chips);mask-image:var(--mask-lr-chips)}
 #teacherFilters.can-l:not(.can-r),#regionFilters.can-l:not(.can-r){-webkit-mask-image:var(--mask-l-chips);mask-image:var(--mask-l-chips)}
@@ -2109,13 +2086,9 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 }
 
 
-/* =====================================================================
-   v35 · 인라인 스타일에서 회수한 유틸리티
-   v31~v34는 <style> 동결 때문에 반복 지정을 style="..."로 넣었다. 그 값을 클래스로
-   되돌렸다(퍼센트·픽셀·색 모두 그대로). 인라인과 같은 우선순위를 지키려고 이 블록에만
-   !important를 쓴다. 새 코드에서는 유틸리티보다 의미 클래스를 쓴다.
-*/
+/* === */
 
+/* v35 · 인라인 스타일에서 회수한 유틸리티 */
 .c-ink2{color:var(--ink-2)!important}
 .c-teal{color:var(--ink-teal)!important}
 .m-0{margin:0!important}
@@ -2170,7 +2143,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 
 /* v36 · 마이크로 인터랙션 (2026.11.27) */
 
-/* ── 1. 시트·모달 닫힘 전환 ─────────────────────────────────────── */
+/* ── 1. 시트·모달 닫힘 전환 ─── */
 .sheet-backdrop.is-closing{display:block;visibility:visible;pointer-events:none;animation:ttFadeOut var(--dur-sheet) var(--ease) both}
 .sheet-backdrop.is-closing .sheet{transform:translate(-50%,102%);transition:transform var(--dur-sheet) var(--ease)}
 .backdrop.is-closing{display:flex;visibility:visible;pointer-events:none;animation:ttFadeOut var(--dur-sheet) var(--ease) both}
@@ -2179,7 +2152,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 @keyframes ttFadeOut{from{opacity:1}to{opacity:0}}
 @keyframes ttSheetDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
 
-/* ── 2. 누름(press) 피드백 ─────────────────────────────────────── */
+/* ── 2. 누름(press) 피드백 ─── */
 button:not([disabled]):active,[role="button"]:active,.btn:active,.chip:active,.pick:active,.tabbtn:active,
 .teacher:active,.list-item:active,.date-chip:active,.slot:active,.week-chip:active,.pass:active,.pay:active,
 .tile:active,.quick-tile:active,.sym-tile:active,.faq-q:active,.notif:active,.admin-card:active,
@@ -2190,7 +2163,7 @@ button:not([disabled]):active,[role="button"]:active,.btn:active,.chip:active,.p
 .sec-link:active,.back-link:active,.gate-link:active,.admin-docs-all:active,.sheet-beta-link:active{opacity:var(--press-op)}
 .faq-q,.notif,.admin-card,.mp-row,.m-row,.home-link-card,.h-mini-card,.report-cta{transition:transform var(--dur-tap) var(--ease),background var(--dur-ui) var(--ease),border-color var(--dur-ui) var(--ease)}
 
-/* ── 3. 저장·완료 피드백 (체크) ─────────────────────────────────── */
+/* ── 3. 저장·완료 피드백 (체크) ─── */
 .toast.is-ok{display:flex;align-items:center;justify-content:center;gap:8px}
 .toast.is-ok::before{content:"";flex:0 0 15px;width:15px;height:15px;background:var(--teal-50);border-radius:var(--r-full);
   background-color:var(--mint-3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px 12px no-repeat;
@@ -2203,7 +2176,7 @@ button:not([disabled]):active,[role="button"]:active,.btn:active,.chip:active,.p
   animation:ttCheckIn var(--dur-ui) var(--ease) both}
 @keyframes ttCheckIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
 
-/* ── v37 · 입력 UX: 오류 연결 · 가상 키보드 회피 ──────────────────── */
+/* ── v37 · 입력 UX: 오류 연결 · 가상 키보드 회피 ─── */
 /* 오류 문구는 .err 한 곳을 쓰고, aria-invalid 인 입력란은 같은 색으로 표시한다. */
 [aria-invalid="true"]{border-color:var(--line-tint-rose-2);background:var(--tint-rose);box-shadow:none}
 .gate-phone .err{display:none;font-size:var(--fs-13);color:var(--ink-rose-4);margin:6px 1px 0;line-height:1.4}
@@ -2221,7 +2194,7 @@ body.is-keyboard #screen-booking .wstep.is-active,body.is-keyboard #screen-partn
 body.is-keyboard #bookTotalBar{display:none}
 /* v41 · 상용 앱 수준 디자인 v3 — 2026.11.27 */
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    1. 컴포넌트 공통 — 테두리·깊이·모서리·포커스
 */
 
@@ -2299,7 +2272,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 .status,.status-badge{font-size:var(--t-micro);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .status.is-on{color:var(--ok-ink);background:var(--ok-bg)}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    2. 홈: 초점 카드 하나 + 낮은 무게의 나머지
 */
 
@@ -2367,7 +2340,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 .hlc-title{font-size:var(--t-body);font-weight:700;letter-spacing:-.02em}
 .home-fine{font-size:var(--t-micro);color:var(--text-caption)}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    3. 화면 머리·섹션: 위계를 만드는 세 축(크기·무게·여백)
 */
 .page-head{padding:16px 2px 2px}
@@ -2380,12 +2353,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 .sec-link{font-size:var(--t-meta);font-weight:700;color:var(--ink-link);gap:3px;min-height:32px}
 .fine{font-size:var(--t-micro);line-height:1.6;color:var(--text-caption);margin:16px 2px 0;letter-spacing:-.01em}
 
-/* ─────────────────────────────────────────────────────────────────────
-   4. 타이포 전수: 어절 단위 줄바꿈 + 숫자 정렬 + 한글 자간 상한
-   ─ 한글은 글자 폭이 em에 가깝다. 라틴처럼 -4~5%로 조이면 큰 글자에서 획이
-     겹쳐 '똑똑쌤'의 받침과 다음 글자가 붙는다. 큰 글자는 -2.8%, 본문은 -1.2%를
-     넘지 않게 상한을 둔다(40~70대 독자에게 특히 중요).
-*/
+/* ─── */
 .hh-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,.mp-title,.mp-eyebrow,
 .intro-word,.done h2,.tp-hero h2,.gate-cta,.hh-cta,.intro-word span{
   letter-spacing:-.028em
@@ -2411,7 +2379,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 }
 .t-name,.h-name,.sheet-name{min-width:0;flex:1 1 auto}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    5. 선생님 목록·상세: 카드 안에서 '얼굴 → 이름 → 근거 → 행동' 순서
 */
 .teacher{border-radius:var(--r-lg);padding:20px;border:1px solid var(--line);box-shadow:var(--elev-1)}
@@ -2433,13 +2401,11 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 .cert-row{font-size:var(--t-meta);line-height:1.55;border-radius:12px}
 .review-card p{font-size:var(--t-meta);line-height:1.66}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    6. 표·목록: 숫자는 오른쪽, 머리글은 작고 흐리게, 행은 44px 이상
 */
 .mp-row,.list-item{min-height:60px;font-size:var(--t-body);letter-spacing:-.02em}
-/* v41 · 내 정보 알약: v31이 터치 영역을 위해 inline-flex로 바꾸면서 '예약 내역2건'처럼
-   글자와 숫자 사이 공백이 사라졌다. inline-block으로 되돌려 공백을 살리고 높이만 44px로 둔다.
-*/
+/* v41 · 내 정보 알약: v31이 터치 영역을 위해 inline-flex로 바꾸면서 '예약 내역2건'처럼 */
 .mp-meta button{display:inline-block!important;white-space:normal!important;line-height:44px;
   min-height:44px;padding:0 13px;vertical-align:middle}.list-item .chev{margin-left:auto;color:var(--ink-faint-3)}
 .stat b{font-size:var(--t-hero);letter-spacing:var(--tr-tight);color:var(--ink-title)}
@@ -2448,14 +2414,14 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 .trust-strip div{min-width:0}
 .trust-strip span{font-size:var(--t-micro);color:var(--text-caption);margin-top:2px}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    7. 빈 상태·로딩: 밋밋한 회색 대신 '다음 행동'이 보이는 카드
 */
 .empty{border-radius:var(--r-lg);border:1px dashed var(--line-strong);box-shadow:none;background:var(--surface);padding:28px 20px}
 .empty p{font-size:var(--t-body);color:var(--text-muted);line-height:1.6}
 .empty b{font-size:var(--t-h3);color:var(--ink);letter-spacing:var(--tr-head)}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    8. 모션 토대 — 8-1~8-6은 JS(TtMotion)가 클래스를 붙여 쓴다
 */
 @keyframes tt41Rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
@@ -2490,7 +2456,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
   .tab-ind{transition:none!important}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    9. 탭바: 움직이는 표시(인디케이터) + 글자 12px
 */
 .tabbar{background:var(--surface-glass-strong);border-top:1px solid var(--line);
@@ -2504,7 +2470,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 .tab-ico svg{width:22px;height:22px;stroke-width:1.6}
 .tabbtn.is-active .tab-ico svg{stroke-width:1.9}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    10. 인트로(첫 진입 브랜드 모션) — 세션에 한 번, 1.4초, 건너뛸 수 있다
 */
 .intro{position:fixed;inset:0;z-index:var(--z-intro);display:grid;place-items:center;
@@ -2548,7 +2514,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
   .intro{display:none!important}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    11. 데스크톱(≥1024): 430px 기둥이 어두운 허공에 뜨던 화면을 '제품 화면'으로
 */
 @media(min-width:1024px){
@@ -2596,12 +2562,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 @keyframes tt41Digit{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tt-dg{opacity:1!important;transform:none!important;animation:none!important}}
 
-/* ─────────────────────────────────────────────────────────────────────
-   v42 · 1. 홈 요약을 네 장으로 — 첫 화면에서 '남은 회차권'까지
-   v41은 한 카드 안에 4블록을 쌓아 회차권이 화면 밖으로 밀렸다.
-   히어로(다음 방문)와 보조 카드(회차권·최근 4주·다시 예약)를 분리하고
-   카드 안쪽 여백·행 높이를 한 단 줄여 390×844 첫 화면에 회차권 카드가 온전히 들어온다.
-*/
+/* ─── */
 .hs-hero{padding:20px 22px 14px;border-radius:var(--r-xl);border:1px solid var(--line);
   box-shadow:var(--elev-3);background:linear-gradient(180deg,var(--surface) 0%,var(--surface) 100%)}
 .hs-hero .card-head{margin-bottom:0}
@@ -2634,7 +2595,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 #homeSummaryReport .hs-last{font-size:var(--t-micro);margin-top:6px}
 #homeSummaryRebook .btn-sm{width:100%}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    v42 · 2. 예약 3·4단계 — 밀도·열 맞춤·CTA 정돈
 */
 #passList .pass{padding:14px 15px;gap:11px;margin-bottom:10px;align-items:flex-start;border-radius:18px}
@@ -2670,7 +2631,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 #wstep-4 .total b{font-variant-numeric:tabular-nums}
 .prev-step{margin-top:12px;min-height:46px;font-size:var(--t-meta);border-radius:13px}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    v42 · 3. 관리자 콘솔 표 — 열 폭 고정·숫자 우측 정렬·배지 한 줄
 */
 .adm-tbl{display:flex;flex-direction:column;margin-top:6px}
@@ -2697,7 +2658,7 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 #adminMetricsSec .admin-card .sum-row,
 #adminMetricsSec .admin-card .adm-row{padding:6px 0}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    v42 · 4. 글자 크기(사용자 설정) — 타입 토큰 하나로 전 화면 확대
 */
 html[data-textsize="lg"]{--fs-scale:1.15}
@@ -2716,9 +2677,9 @@ html[data-textsize] .status,html[data-textsize] .status-badge,html[data-textsize
 /* 시트 바닥 두 버튼: 글자가 커지면 비율을 유지한 채 높이가 늘어난다 */
 html[data-textsize] .sheet-foot .btn{min-height:52px;padding-top:12px;padding-bottom:12px}
 
-/* ─~~~~~~~~~~~~~~~~────────────────────────────────────────────────────
+/* ─~~~~~~~~~~~~~~~~───
    v42 · 5. 손짓: 시트 끌어 닫기 + 상태 배지 전환
-   ─~~~~~~~~~~~~~~~~────────────────────────────────────────────────────
+   ─~~~~~~~~~~~~~~~~───
 */
 .sheet-handle,.sheet-head{touch-action:none}
 .tt-badge-swap{animation:tt42Badge 220ms var(--ease-out) both}
@@ -2738,10 +2699,7 @@ html[data-textsize] .sheet-foot .btn{min-height:52px;padding-top:12px;padding-bo
   .hs-link{min-height:40px;padding-top:2px!important}
   .home-notice{min-height:48px}
 }
-/* v43 · 아주 짧은 화면(320×568 등): 첫 화면 100%에 '남은 회차권'까지 넣기 위해
-   프로모션 띠(첫 방문 무료 안내 — 이용안내·첫 방문 카드에서도 열 수 있다)를 접고
-   히어로를 한 단 더 조인다. 예약번호는 '방문 일정 보기' 안에 그대로 있다.
-*/
+/* v43 · 아주 짧은 화면(320×568 등): 첫 화면 100%에 '남은 회차권'까지 넣기 위해 */
 @media(max-height:600px){
   .home-notice{display:none}
   .hs-hero{padding:14px 18px 8px}
@@ -2763,7 +2721,7 @@ html[data-textsize="xl"] .reject-foot{flex-direction:column}
 .app-header{transition:box-shadow var(--dur-ui) var(--ease)}
 body.is-scrolled .app-header{box-shadow:0 10px 26px -24px var(--shade-navy-4);border-bottom-color:var(--line-2)}
 
-/* ─────────────────────────────────────────────────────────────────────
+/* ───
    v44 · 글의 숨결 — 한국어 문단은 마지막 줄에 한 단어만 남기지 않는다
 */
 p,.fine,.sheet-desc,.sheet-copy,.faq-a,.terms-body,.review-card p,.empty p,.admin-meta,
@@ -2798,12 +2756,8 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   #entryGate{padding-top:10px;padding-bottom:8px}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   12. v46 · 넓은 화면 — 태블릿은 폭을 키우고, 데스크톱은 '목록 + 요약/상세' 2단
-      · 태블릿(≥768): 앱·탭바·시트 폭을 함께 넓히고 카드는 두 열
-      · 데스크톱(≥1024): 작업면 1,180px · 화면마다 2단(선생님 찾기·일지·관리자·정산)
-      · 2단 묶음(.tt46-col)은 1024 미만에서 display:contents — 기존 1단 흐름 그대로
-*/
+/* ─── */
+/* 12. v46 · 넓은 화면 — 태블릿은 폭을 키우고, 데스크톱은 '목록 + 요약/상세' 2단 */
 .tt46-cols{display:block}
 .tt46-col{display:contents}
 .tt46-flow{display:contents}
@@ -2923,13 +2877,9 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 /* 빈 자리 안내는 1280px 3칸에서만 — 기본은 숨김 */
 .teacher-pane-empty{display:none}
 
-/* ─────────────────────────────────────────────────────────────────────
-   13. v47 · 데스크톱 키보드 이동 · 스켈레톤 로딩 · 미세 마감
-      · 1280px 3칸에서 목록을 ↑/↓로 옮겨 다니고 오른쪽 프로필 열이 따라온다
-      · 서버 단계 대비: 실제 카드와 같은 높이를 예약하는 스켈레톤(흔들림 0)
-      · 좁은 화면·터치에서는 지금까지와 똑같이 동작한다(안내·링은 1280부터)
-*/
+/* ─── */
 /* 13-1. 읽기 도구에만 보이는 안내(화면 낭독기 전용) */
+/* 13. v47 · 데스크톱 키보드 이동 · 스켈레톤 로딩 · 미세 마감 */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;border:0;overflow:hidden;
   clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* 13-1. 키보드 안내 — 1280px 3칸에서만 보인다(좁은 화면은 손가락이 기본) */
@@ -2957,19 +2907,11 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
   body.is-kb #teacherList .teacher:focus-visible{outline:2px solid var(--blue);outline-offset:2px;
     box-shadow:0 0 0 5px rgba(37,99,235,.14),var(--shadow-card)}
 }
-/* 13-2. 스켈레톤 — 카드 높이를 먼저 예약해 아래 내용이 흔들리지 않는다
-   v65 · 높이는 **목록에 걸린 --tt-skel-h**(그 화면에서 잰 카드 평균 높이)를 따른다.
-         v64까지는 카드 규칙이 --tt-skel-h:277px처럼 자기 값을 직접 정해, 목록이 기억한
-         실측값을 이기지 못했다(그래서 8장 기준 80px쯤 길었다). 이제 카드는 값이 없을 때만
-         아래 기본값으로 그리고, 있으면 그 값을 그대로 쓴다.
-*/
+/* 13-2. 스켈레톤 — 카드 높이를 먼저 예약해 아래 내용이 흔들리지 않는다 … */
 .teacher.is-skel{height:var(--tt-skel-h,267px);display:flex;flex-direction:column;justify-content:center;
   gap:12px;cursor:default;pointer-events:none}
 .teacher.is-skel:hover{border-color:var(--line)}
-/* 기본 높이는 실제 카드 높이를 폭별로 잰 값(v65 실측: 320 318 · 360 276 · 375 267 · 390 255 ·
-   768 269 · 1024 261 · 1280 205 — 넓은 화면은 두 열이라 카드가 낮다).
-   한 번이라도 그려 본 뒤에는 같은 폭·같은 글자 크기의 실제 평균 높이를 기억해 쓴다
-*/
+/* 기본 높이는 실제 카드 높이를 폭별로 잰 값(v65 실측: 320 318 · 360 276 · 375 267 · 390 255 */
 @media(max-width:340px){.teacher.is-skel{height:var(--tt-skel-h,318px)}}
 @media(min-width:768px){.teacher.is-skel{height:var(--tt-skel-h,269px)}}
 @media(min-width:1024px) and (max-width:1279px){.teacher.is-skel{height:var(--tt-skel-h,261px)}}
@@ -3008,11 +2950,7 @@ h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance
 .t-region > span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .t-region .ic{flex:0 0 auto;margin-top:3px}
 /* 14. v48 · 경계를 두 층으로 — ① 조작 요소의 테두리는 3:1, ② 표면의 선은 그림자로 */
-/* 14-0. 토큰(값은 위 :root 두 곳에 있다)
-   --edge-ctl    조작 요소의 경계 — 라이트 3.3:1 이상(페이지·카드 모두, v88 라이트 단일)
-   --edge-ctl-on 눌림·선택 상태의 경계
-   --paper·--paper-ink·--paper-muted  인쇄(종이) 글자·바탕
-*/
+/* 14-0. 토큰(값은 위 :root 두 곳에 있다) */
 /* 14-1. 조작 요소 — 테두리가 곧 단서다 (버전이 쌓인 규칙을 이기도록 !important) */
 body .btn-outline,body .chip,body .segmented button,body .slot,body .date-chip,body .pay,body .pass,
 body select,body .input,body textarea,
@@ -3023,10 +2961,7 @@ body .chip.is-on,body .segmented button.is-on,body .slot.is-on,body .date-chip.i
 body .btn-outline:hover,body .chip:hover,body .segmented button:hover,body .slot:hover,body .date-chip:hover,body .pay:hover,body .pass:hover{border-color:var(--edge-ctl-on)!important}
 /* 끈긴(disabled) 요소는 대비 요구에서 제외된다 — 원래 흐린 색으로 되돌린다 */
 body .slot:disabled,body .date-chip:disabled,body .chip:disabled,body .segmented button:disabled{border-color:var(--line-tint)!important}
-/* 14-2. 표면·배지 — 선 대신 그림자·여백 (테두리 폭은 남겨 레이아웃을 흔들지 않는다)
-   ─ 이 앱은 버전이 쌓이며 같은 클래스에 테두리 규칙이 여러 겹이라, 표면 규칙은
-     마지막 한 곳에서만 !important로 못 박고 '상태' 테두리는 아래에서 되살린다.
-*/
+/* 14-2. 표면·배지 — 선 대신 그림자·여백 (테두리 폭은 남겨 레이아웃을 흔들지 않는다) */
 body .card,body .teacher,body .card-form,body .pass,body .booking-row,body .wallet-card,
 body .dday-card,body .notif,body .coupon-card,body .faq-item,body .settle-cell,
 body .quick-tile,body .mp-row,body .list-item,body .status,body .status-badge,
@@ -3038,11 +2973,8 @@ body .teacher.is-fav{border-color:var(--line-rose)!important}
 body .teacher:hover{border-color:var(--line-blue)!important}
 body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!important}
 
-/* ============================================================
-   15. v48 · 가로모드(짧은 화면) — 헤더·탭바가 화면을 덜 가리게
-   ─ 667×375·844×390 같은 휴대폰 가로에서 세로 18%를 차지하던 헤더(65~72)+탭바(69)를
-     각각 44·48px로 줄이고, 430px 우편함(max-width)을 없애 가로 폭을 다 쓴다.
-*/
+/* === */
+/* 15. v48 · 가로모드(짧은 화면) — 헤더·탭바가 화면을 덜 가리게 */
 @media (orientation: landscape) and (max-height: 500px){
   body{padding:0!important;margin:0!important;display:block!important;gap:0!important;background:var(--bg)}
   .app{max-width:none!important;width:100%!important;min-height:100vh!important;height:auto!important;max-height:none!important;
@@ -3092,11 +3024,8 @@ body .teacher.is-skel,body .teacher.is-skel:hover{border-color:transparent!impor
   .teacher .t-avatar{width:42px!important;height:42px!important;flex:0 0 42px!important}
 }
 
-/* ============================================================
-   16. v48 · 인쇄/PDF — 정산서·방문일지가 종이에서 깔끔하게
-   ─ 화면용 껍데기(헤더·탭바·토스트·떠 있는 버튼·필터)를 숨기고,
-     열려 있는 시트가 있으면 그 시트만 인쇄한다(beforeprint에서 .is-print 표시).
-*/
+/* === */
+/* 16. v48 · 인쇄/PDF — 정산서·방문일지가 종이에서 깔끔하게 */
 @media print{
   @page{margin:12mm}
   html,body{background:var(--paper)!important;color:var(--paper-ink)!important}
@@ -3165,11 +3094,8 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
 }
 #printRunner,#printFoot{display:none}
 
-/* ============================================================
-   18. v50 · 종이 한 벌의 세로 정렬선 — 머리말·카드·회차·꼬리말이 같은 선
-   ─ 화면의 제각각 여백(시트 18·화면 18·넓은 화면 32, 카드 13~20)과 종이 가장자리에 붙던
-     머리·꼬리를 인쇄에서 --pad-print(선) / --pad-print-text(글자) 한 벌로 맞춘다.
-*/
+/* === */
+/* 18. v50 · 종이 한 벌의 세로 정렬선 — 머리말·카드·회차·꼬리말이 같은 선 */
 @media print{
   /* 머리·꼬리: 선은 카드 폭, 글자는 카드 속 글자와 같은 세로선 */
   #printRunner{left:var(--pad-print)!important;right:var(--pad-print)!important;padding:0 var(--pad-print-text) 2mm!important}
@@ -3197,12 +3123,8 @@ body #homeSummaryRebook .btn-outline.btn-sm{background:var(--surface);border:1px
     -webkit-mask-image:none!important;mask-image:none!important}
 }
 
-/* ============================================================
-   20. v52 · 긴 시트의 머리, 단계 제목 초점
-   ─ 긴 시트는 스크롤을 내리면 이름이 사라져 누구의 시트인지 알 수 없었다. 머리를 통째로
-     붙잡으면 작은 화면에서 90px를 먹으므로, 머리가 지나간 뒤에만 한 줄 이름 띠
-     (.sheet-mini)가 내려앉는다. 알림함은 제목 줄만 붙잡는다.
-*/
+/* === */
+/* 20. v52 · 긴 시트의 머리, 단계 제목 초점 */
 .sheet-mini{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:7px;
   margin:0;padding:9px var(--pad-x);
   background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 -12px 0 var(--surface);
@@ -3281,14 +3203,10 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 */
 .sheet-scroll > .sheet-title{padding-right:44px}
 
-/* ============================================================
-   24. v56 · 첫인상(시작·로그인)·경계·무게·좌우 안내 (2026.11.30)
-   ─ 흰 화면에서 항목 경계가 보이지 않던 곳에 헤어라인(--divider)을 세운다.
-     카드마다 선을 긋지 않고, 목록·표 행처럼 '읽는 줄'에만 쓴다.
-   ─ 카드는 한 장만 무겁게(주 카드), 나머지는 평평하게. 브랜드 색은 선택·주 행동에만.
-*/
+/* === */
 
 /* 24-1. 시작 화면 — 브랜드를 배경에 은은히 깔고, 카드는 낮추고, 버튼 하나만 세운다 */
+/* 24. v56 · 첫인상(시작·로그인)·경계·무게·좌우 안내 (2026.11.30) */
 .gate{background:radial-gradient(118% 56% at 50% -8%,var(--tint-blue) 0%,transparent 62%),var(--surface)}
 .gate-cta{background:var(--grad-brand);box-shadow:0 16px 28px -16px var(--shade-blue)}
 @media(min-height:700px){
@@ -3435,11 +3353,8 @@ body.tut-open{overflow:hidden}
 
 /* 25. v57 · v56 신규 UI의 엣지 마감 (2026.11.30) */
 
-/* ============================================================
-   26. v58 · 역할별 로그인·가입 · 상용 앱 실사용 마감
-   ─ 역할 배지·둘러보기 제한·위치(GPS) 기준 찾기·선생님 카드 면 분리
-   ─ 새 토큰은 html에 둔다(:root 는 한 곳만 유지 — 기존 토큰 검사 계약)
-*/
+/* === */
+/* 26. v58 · 역할별 로그인·가입 · 상용 앱 실사용 마감 */
 html{
   --card-line:var(--line);
   --card-shadow:0 1px 2px var(--shade-1),0 14px 30px -22px var(--shade-navy-2);
@@ -3537,10 +3452,7 @@ body.mode-guest .guest-bar{display:flex}
 .guest-bar .gb-ico{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-link)}
 .guest-bar .gb-text{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .guest-bar .gb-text b{color:var(--ink);font-weight:800}
-/* v67 — 기본 .btn{width:100%}가 여기서 되돌려지지 않아 '가입하기'가 가로를 독점하고
-   안내문이 0px 폭(1글자씩 세로)으로 찌그러졌다. flex:0 0 auto는 flex-basis:auto라
-   width:100%를 그대로 쓰므로 폭을 글자만큼으로 명시해 되돌린다.
-*/
+/* v67 — 기본 .btn{width:100%}가 여기서 되돌려지지 않아 '가입하기'가 가로를 독점하고 */
 .guest-bar .btn{width:auto;flex:0 0 auto;white-space:nowrap;min-height:38px;padding:0 12px;font-size:var(--fs-12h)}
 .role-card .role-now{font-size:var(--fs-11h);font-weight:800;color:var(--ink-blue);background:var(--tint-blue-2);border-radius:5px;padding:2px 5px;margin-left:4px}
 .role-card[aria-current="true"]{border-color:var(--line-blue);background:var(--tint-blue)}
@@ -3627,14 +3539,10 @@ html,body{min-height:100vh;min-height:100dvh}
   .sheet,.sheet-backdrop,.gate,.toast,.tut-track{animation:none!important;transition:none!important}
 }
 
-/* ============================================================
-   27. v59 · 첫 방문 전 전자 동의 · 방문 확인서 · 말로 쓰는 30초 일지
-   ─ 예약 4단계에 동의서 카드(필수 3 + 선택 2)를 세우고, 결제 버튼과 같은 열에 둔다.
-   ─ 보호자 내역에서 방문 확인서(영수증)를 종이/PDF로 — 인쇄 엔진은 v48~v51 그대로.
-   ─ 선생님 2분 일지 위에 '말로 쓰기' — 초안 글자만 남기고 음성은 저장하지 않는다.
-*/
+/* === */
 
 /* 27-1. 예약 4단계 · 동의서 카드 */
+/* 27. v59 · 첫 방문 전 전자 동의 · 방문 확인서 · 말로 쓰는 30초 일지 */
 .consent-card{padding:15px 15px 14px;border:1px solid var(--card-line);background:var(--surface)}
 .consent-card .card-head{align-items:baseline;gap:8px}
 .consent-card .card-head h2{font-size:var(--fs-15h);letter-spacing:-.03em}
@@ -3807,14 +3715,10 @@ html,body{min-height:100vh;min-height:100dvh}
 /* 가로모드(높이 480px 이하)에서는 목록이 먼저 보이게 — 근거 카드는 세로 화면에서 */
 @media(max-height:480px){#whyPickCard{display:none}}
 
-/* ─────────────────────────────────────────────────────────────────────
-   30. v62 — 첫 화면·로그인·처음 안내를 상용 앱 수준으로
-     · 시작 화면: 사진 히어로 + 2×2 신뢰 칩 + 주/보조 CTA + 조용한 텍스트 링크
-     · 가입/로그인 시트: 들어온 의도에 맞는 제목·부제, 단계 표시를 점+선으로
-     · 처음 안내: 글로 나열하지 않고 '앱 화면 미리보기 카드'로 보여 준다
-*/
+/* ─── */
 
 /* 30-0. 처음 안내 — 글 목록 대신 '앱 화면 미리보기 카드' */
+/* 30. v62 — 첫 화면·로그인·처음 안내를 상용 앱 수준으로 */
 .tut-pv{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .pv{display:flex;gap:10px;align-items:flex-start}
 .pv-n{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--tint-blue);color:var(--ink-blue-2);font-size:var(--fs-12h);font-weight:800;margin-top:9px}
@@ -4347,13 +4251,8 @@ body.is-keyboard #gateSheet.auth64 .su-field{margin-top:16px}
   #gateSheet.auth64 .su-code input{height:50px}
 }
 
-/* ============================================================
-   33. v65 · 로그인 전체 화면에서 토스트가 머리말을 덮지 않는다
-   ─ v64 라이브("인증번호를 보냈어요")에서 토스트가 고정 머리말(‹ · 2 / 3) 위에 떠
-     뒤로가기와 단계를 가렸다. 전체 화면 로그인에서는 토스트를 화면 아래쪽에 띄우고,
-     키보드가 올라오면 그만큼 위로 올려 입력 칸을 가리지 않게 한다.
-     (가로·짧은 화면은 아래에 자리가 없어 머리말 바로 밑에 띄운다.)
-*/
+/* === … */
+/* 33. v65 · 로그인 전체 화면에서 토스트가 머리말을 덮지 않는다 */
 body.auth64-open .toast{top:auto!important;
   bottom:calc(16px + var(--kb-inset,0px) + env(safe-area-inset-bottom))!important;
   transform:translate(-50%,10px)}
@@ -4364,19 +4263,12 @@ body.auth64-open .toast.is-on{transform:translate(-50%,0)}
   body.auth64-open .toast.is-on{transform:translate(-50%,0)}
 }
 
-/* 33-2. 방문 일지 '예정된 방문' 카드 — 320px + 아주 크게에서 날짜 배지(64px)가 글자 칸을
-   짓눌러, 준비물 안내가 100px 폭에 네 줄로 접혔다. 이 조합에서만 배지를 웃줄에 두고
-   본문이 카드 폭을 다 쓰게 한다(보통 글자 크기·넓은 화면은 그대로).
-*/
+/* 33-2. 방문 일지 '예정된 방문' 카드 — 320px + 아주 크게에서 날짜 배지(64px)가 글자 칸을 */
 @media(max-width:379px){
   html[data-textsize="xl"] .dday-card{flex-wrap:wrap;align-items:flex-start;row-gap:10px}
   html[data-textsize="xl"] .dday-main{flex:1 1 100%}
 }
-/* 33-3. 로그인 전체 화면 + 키보드 — 예전에는 시트 제목을 접어 역할 카드 3개를 키보드 위에
-   올렸다(v58). v64에서 전체 화면으로 바뀌며 제목·여백이 자리를 차지해 카드가 키보드 밑으로
-   밀렸다(390×544·키보드 300에서 카드 아래끝 307 > 시트 244). 키보드가 올라와 있는 동안에만
-   제목·부제를 화면 밖으로 비우고(화면읽기에는 그대로 — 대화상자 이름 유지) 여백을 줄인다.
-*/
+/* 33-3. 로그인 전체 화면 + 키보드 — 예전에는 시트 제목을 접어 역할 카드 3개를 키보드 위에 */
 body.is-keyboard #gateSheet.auth64 .auth64-lead{position:absolute;width:1px;height:1px;padding:0;
   margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 body.is-keyboard #gateSheet.auth64 #demoLoginBlock{margin-top:0}
@@ -4447,10 +4339,7 @@ html[data-textsize="xl"] .gate64 .gate-legal{margin-top:6px}
 
 /* 35. v68 — 애플 × 토스 (Apple × Toss) 전면 리디자인 · 2026-12-02 */
 
-/* 35-0. 토큰은 v45/v63 블록(:root 두 곳)에서 값만 v68로 바뀌었다 — 이름은 그대로다.
-   바탕은 안개 낀 회색, 카드는 순백, 모서리 22px, 포인트 토스 블루(v88 라이트 단일).
-   흰 글자가 얹히는 버튼은 AA(4.5:1)를 지키려 한 단계 진한 파랑을 쓴다.
-*/
+/* 35-0. 토큰은 v45/v63 블록(:root 두 곳)에서 값만 v68로 바뀌었다 — 이름은 그대로다. */
 
 /* 35-1. 면 — 회색 바탕 위의 순백 카드, 테두리 없이 그림자만 */
 .app{background:var(--canvas)}
@@ -4832,11 +4721,7 @@ body.mode-guest #notifDot{display:none!important}
 #screen-mypage .mp-guide-link:active{background:var(--surface-2)}
 #screen-mypage .mp-guide-link .chev{color:var(--ink-faint);display:flex}
 #screen-mypage .mp-guide-link .chev .ic{width:17px;height:17px;stroke-width:1.9}
-/* 37. v71 · 마감 3차 — 실측에서 눈에 걸린 것들
-   37-1. 날짜 칩: v35 칩 통일 패딩(body .date-chip{padding:0 14px})이 62px 폭에서
-         내용 폭을 34px로 줄여 '12.05'가 '12.'/'05' 두 줄로 쪼개졌다(320·390·1280 전부).
-         날짜 칩만 폭과 좌우 여백을 되돌리고 날짜는 한 줄로 고정한다(높이는 내용이 정한다).
-*/
+/* 37. v71 · 마감 3차 — 실측에서 눈에 걸린 것들 */
 body .date-chip{width:66px;padding:5px 2px!important;border-radius:var(--r-pill)!important}
 body .date-chip b{white-space:nowrap}
 
@@ -4860,10 +4745,7 @@ body .date-chip b{white-space:nowrap}
 }
 html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-column:1/-1}
 
-/* 38-2. 1280px 선생님 찾기 왼쪽 레일 — '전문분야'/'권역' 두 칩 줄이 한 줄처럼 이어져 보였다.
-         레일 모드(≥768, 흰 카드로 서는 폭)에서만 묶음 머리글을 보인다. 읽기 이름은
-         각 탭 목록의 aria-label이 이미 가지고 있어 화면 글자는 낭독에서 뺀다.
-*/
+/* 38-2. 1280px 선생님 찾기 왼쪽 레일 — '전문분야'/'권역' 두 칩 줄이 한 줄처럼 이어져 보였다. */
 .rail-label{display:none}
 @media(min-width:768px){
   #teacherSideCol .rail-label{display:block;margin:2px 0 -11px!important;
@@ -4886,12 +4768,7 @@ html[data-textsize] .sheet-head.has-rate .sheet-name{grid-column:2;grid-row:1}
 html[data-textsize] .sheet-head.has-rate .sheet-sub{grid-column:1/-1;grid-row:2}
 html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 
-/* 39-2. 선생님 내 정보 카드 — 좁은 화면에서 이름이 '박서준' / '선생님'으로 갈라지고
-         부제도 '물리치료사 ·' / '18년 · 서울'로 끊겼다(320·아주 크게). 상태 배지
-         ('활동중')를 다음 줄로 내려 이름·부제가 한 줄에 앉을 폭을 만든다.
-         320px는 배지가 있어도 부제가 두 줄로 끊기므로 글자 크기와 상관없이 내리고,
-         360~374px는 글자를 키웠을 때만 내린다.
-*/
+/* 39-2. 선생님 내 정보 카드 — 좁은 화면에서 이름이 '박서준' / '선생님'으로 갈라지고 … */
 @media(max-width:359px){
   .profile{flex-wrap:wrap}
   .profile > div:not(.mem){flex:1 1 auto;min-width:0}
@@ -4903,20 +4780,14 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   html[data-textsize] .profile .mem{order:3;margin-left:auto;flex:0 0 auto}
 }
 
-/* 40. v74 · 3단계 목록 밀도 · 4단계 두 열 · 카드 평점/꼬리
-   40-1. 320·아주 크게에서 회차권 네 장이 두 장만 보이던 것 — 여백·간격·줄 높이를
-         줄여 세 장이 합계 바 위에 앉는다(4장은 568px에 490px 필요, 문구 유지).
-*/
+/* 40. v74 · 3단계 목록 밀도 · 4단계 두 열 · 카드 평점/꼬리 */
 @media(max-width:359px){
   html[data-textsize] #passList .pass{padding:11px 13px;margin-bottom:7px}
   html[data-textsize] #passList .pass-name{line-height:1.22}
   html[data-textsize] #passList .pass-sub{line-height:1.32}
   html[data-textsize] #wstep-3 .wstep-sub{margin-bottom:10px}
 }
-/* 40-2. 1024px 이상 4단계 — 한 열 1,295px → 요약·동의 | 예약자 정보·결제 두 열.
-        v75: 오른쪽 열이 뷰포트(900px)를 넘던 것 — 예약자 이름·연락처를 369px 열 안에서
-        나란히(0.8 : 1.2) 놓아 두 칸을 한 줄로 줄이고, 첫 묶음 머리의 위 여백·구분선을 걷는다.
-*/
+/* 40-2. 1024px 이상 4단계 — 한 열 1,295px → 요약·동의 | 예약자 정보·결제 두 열. */
 @media(min-width:1024px){
   .wiz4-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}
   .wiz4-right .form{margin-top:0!important;display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);column-gap:10px;align-items:start}
@@ -4946,36 +4817,25 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 .dt{display:contents!important;font:inherit;color:inherit;letter-spacing:inherit;margin:0}
 .dt.is-end{visibility:hidden}
 
-/* 41-2. 768~1023px 찾기 레일 — '전문분야'/'권역' 머리글에 v72의 -11px이 그대로 걸려
-         한 줄짜리 칩 줄(가로 스크롤)이 머리글 아래쪽을 덮었다(글자가 반쯤 잘려 보임).
-         이 폭에서는 머리글 아래 여백을 정상으로 돌려 칩 줄이 아래에서 시작하게 한다.
-*/
+/* 41-2. 768~1023px 찾기 레일 — '전문분야'/'권역' 머리글에 v72의 -11px이 그대로 걸려 */
 @media(min-width:768px) and (max-width:1023.98px){
   #teacherSideCol .rail-label{margin:2px 0 6px!important}
 }
 
-/* 41-3. 관리자 '핵심 지표' 6칸 — auto-fit(112px)이 768px에서 5열(5+1), 1024px에서
-         4열(4+2)로 한 칸만 다음 줄에 떨어져 미완성처럼 보였다. 좁은 폭은 3열 두 줄로.
-*/
+/* 41-3. 관리자 '핵심 지표' 6칸 — auto-fit(112px)이 768px에서 5열(5+1), 1024px에서 */
 @media(min-width:600px) and (max-width:1199.98px){
   #adminMetricsSec .settle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
-/* 41-4. 768px 이상은 선생님 카드가 한 줄에 둘씩 서고 줄마다 높이가 맞춰진다(stretch).
-         내용이 짧은 카드는 '프로필 · 후기 보기' 줄이 위로 떠서 이웃 카드와 구분선 높이가
-         어긋나 보였다 — 카드를 세로 flex로 두고 꼬리 줄을 바닥에 붙인다.
-*/
+/* 41-4. 768px 이상은 선생님 카드가 한 줄에 둘씩 서고 줄마다 높이가 맞춰진다(stretch). */
 @media(min-width:768px){
   #teacherList > .teacher{display:flex;flex-direction:column}
   #teacherList > .teacher .t-tags{margin-bottom:0;padding-bottom:16px}
   #teacherList > .teacher .t-foot{margin-top:auto}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   42. v77 · 수도권 우선 오픈 · 768 이상 회차권 2열 · 4단계 여백
-   42-1. 초기 오픈은 수도권(서울·경기·인천)부터(2026-12-06 확정). 빠른 선택 위 한 줄과,
-         비수도권을 골랐을 때의 오픈 알림 상자. 새 색은 만들지 않고 기존 면 토큰만 쓴다.
-*/
+/* ─── */
+/* 42. v77 · 수도권 우선 오픈 · 768 이상 회차권 2열 · 4단계 여백 */
 .scope-lead{margin:0 0 8px;color:var(--ink-caption);word-break:keep-all;line-height:1.5}
 .scope-lead b{color:var(--ink-title);font-weight:800}
 .scope-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 13px;margin:0 0 14px;
@@ -4995,10 +4855,7 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   #passList .pass{margin-bottom:0;height:100%}
 }
 
-/* 42-3. 768px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만
-         높이 875px이었다(1280 화면 폭에서 선택 칸 두 개가 760px씩). 짝지을 칸만 나란히.
-         v78: 1024부터이던 것을 768까지 넓혔다(768은 칸 폭 331px — 선택 칸이 서기에 충분).
-*/
+/* 42-3. 768px 이상 1단계 — 시·도와 시·군·구가 한 줄을 다 쓰며 세로로 쌓여 마법사만 */
 @media(min-width:768px){
   #wstep-1 .form{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
   #wstep-1 .form > #f-bookAddress,
@@ -5007,21 +4864,13 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   #wstep-1 .form > #bookScopeNote{grid-column:1/-1}
 }
 
-/* ─────────────────────────────────────────────────────────────────────
-   43. v78 · 768 1단계 두 열 간격 · 회차권 5장의 마지막 홀수 · 2단계 비수도권 안내
-   43-1. 768~1023px은 칸 폭이 331px이라 열 사이를 조금 좁힌다(1024부터는 v77의 18px).
-         칸 안 라벨·선택 상자는 그대로 — 폭만 넓어져 스크롤이 줄어든다.
-*/
+/* ─── */
+/* 43. v78 · 768 1단계 두 열 간격 · 회차권 5장의 마지막 홀수 · 2단계 비수도권 안내 */
 @media(min-width:1024px){
   #wstep-1 .form{column-gap:18px}
 }
 
-/* 43-2. 회차권 5장(첫 방문 평가권 + 1·4·8·12회권)이 2+2+1로 남아 마지막 한 장만
-         반쪽을 차고 옆이 비었다. 홀수일 때는 맨 위 '첫 1:1 방문 평가권'을 전폭 배너로
-         올리고 4장을 2×2로 채운다 — 무료 평가는 어차피 맨 위 대표 안내라
-         넓게 두는 편이 자연스럽고, 결제 회차권 카드 폭은 그대로다.
-         (상품 수·가격·순서는 그대로 — 배치만 바꾼다.)
-*/
+/* 43-2. 회차권 5장(첫 방문 평가권 + 1·4·8·12회권)이 2+2+1로 남아 마지막 한 장만 … */
 @media(min-width:768px){
   #passList > .pass:first-child:nth-last-child(odd){grid-column:1/-1}
 }
@@ -5031,13 +4880,7 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 */
 #book2Scope{margin:0 0 12px}
 
-/* ===== v79 · 테스트 모드(?test=1) =====================================
-   ?test=1 로 열 때만 body.is-test 가 붙는다. 일반 사용자가 여는 화면에는
-   이 블록의 선택자가 하나도 걸리지 않는다(배지·콘솔·결제 시뮬 흔적 0).
-   · 상단 고정 배지: 헤더 안에서 한 줄을 차지한다(flex-wrap).
-   · 테스트 콘솔: 기존 시트(.sheet) 위에 섹션만 얹는다.
-   · 결제 시뮬: 4단계 폼 안, 결제 버튼 위에 점선 상자.
-*/
+/* === v79 · 테스트 모드(?test=1) === … */
 body.is-test .app-header{flex-wrap:wrap}
 .test-bar{display:none}
 body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;gap:8px;margin:0 0 6px;padding:2px 0;min-width:0}
@@ -5121,20 +4964,9 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
   .pay-set80{margin-top:12px;padding-top:12px;border-top:1px solid var(--divider)}
   .payset-t{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:0 0 8px}
   .payset-t>b{font-size:var(--t-body);font-weight:800}.payset-t>span{font-size:var(--t-micro);color:var(--ink-3)}
-  .payset-now{display:flex;align-items:baseline;gap:6px}
-  .payset-now>b{font-size:var(--t-h2);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-  .payset-now>span{font-size:var(--t-micro);color:var(--ink-3)}
-  .payset-range{width:100%;height:44px;margin:2px 0 0;accent-color:var(--teal)}
-  .payset-scale{display:flex;justify-content:space-between;font-size:var(--t-micro);color:var(--ink-3);margin-top:-6px}
   .payset-note{display:flex;gap:7px;align-items:flex-start;margin-top:8px;font-size:var(--t-micro);line-height:1.55;color:var(--ink-3)}
   .payset-note .ic{flex:0 0 auto;margin-top:2px}
-  .payset-warn{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:var(--t-micro);font-weight:700;color:var(--ink-2)}
   .payset-fine{margin-top:8px;font-size:var(--t-micro);color:var(--ink-3);line-height:1.5}
-  .payset-sep{height:1px;background:var(--divider);margin:14px 0}
-  .payset-promo{display:flex;flex-direction:column;gap:8px}
-  .payset-check{display:flex;align-items:center;gap:8px;font-size:var(--t-meta);font-weight:700;min-height:32px}
-  .payset-field{display:flex;flex-direction:column;gap:4px;font-size:var(--t-micro);color:var(--ink-3);font-weight:700}
-  .payset-field input{height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line-ctl);background:var(--surface);color:var(--ink);font-size:var(--t-meta)}
   .payset-preview{font-size:var(--t-meta);color:var(--ink-2)}.payset-preview s{color:var(--ink-3)}
   .intake-fail{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-strong);background:var(--danger-bg)}
   .intake-fail>b{display:block;font-size:var(--t-meta);color:var(--danger-ink)}
@@ -5147,7 +4979,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
   .intake-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.intake-acts .chip{min-height:32px}
   .wstep-sub-link{margin:-8px 0 10px}
 
-/* ======================================================================
+/* ===
    v81 · 평가지 · 정산 대장 · 포인트 원장 · 예치금 대사 · 전자 계약
    ─ 기존 토큰(--ink-*, --surface-*, --t-*)만 쓴다. 새 색을 만들지 않는다.
 */
@@ -5233,11 +5065,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 .as81-more{margin-top:8px;font-size:var(--t-micro);color:var(--ink-caption)}
 .as81-more>summary{min-height:34px;line-height:34px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .as81-more>summary::marker{color:var(--ink-caption)}
-/* ======================================================================
-   v81 · 첫 화면 다이어트 (대표 피드백 2026-12-07 21:22)
-   ─ 핵심 행동 하나(방문 재활 신청) + 가로 카드 슬라이드 3장 + 지원 링크 한 줄.
-   ─ 자세한 화면(기존 .home-body)은 '자세히 보기'로 접어 둔다. DOM은 그대로.
-*/
+/* === */
 #homeSimple81{padding:4px 20px 10px}
 body.h81-simple #homeNotice{display:none}
 body.h81-simple #homeBody81{display:none}
@@ -5273,7 +5101,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
 @media (max-width:359px){.h81-quick{grid-template-columns:repeat(2,1fr)}}
 
 
-/* ======================================================================
+/* ===
    v82 · 첫 화면 두 갈래 카드 · 빠른 상담 · 우리동네 가로 슬라이드 · 등급 배지
    ─ 다온더케어 벤치마킹 1차: 두 가이 보이게, 하단 탭바가 글자를 덮지 않게.
 */
@@ -5302,11 +5130,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
   border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);overflow:hidden}
 @media(min-width:768px){.rail88 > *{width:300px}}
 
-/* ======================================================================
-   v89 · 보호자 화면 2차 개편 — 선생님 찾기·일지·예약의 세로 스크롤을 줄인다
-   ─ 상단 요약 + 가로 슬라이드(추천 선생님·최근 회차) + 눌러서 여는 상세(시트)
-   ─ 목록 카드는 한 줄 요약(이름·면허·지역·별점)만 남기고 나머지는 시트에서 본다.
-*/
+/* === */
 /* 추천 선생님 가로 슬라이드 */
 #teacherPick88{margin-top:16px}
 .pick88-head{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
@@ -5354,12 +5178,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
 #teacherList.t88-list .teacher.is-skel .sk-tags{display:none}
 #teacherList.t88-list .teacher.is-skel .t-foot{display:none}
 
-/* ======================================================================
-   v90 · 선생님 신뢰 지표 한 줄 — 응답률 · 첫 빈자리 · 재방문율
-   ─ 별점·후기는 카드에 이미 있는 별점 줄(.rating)이, 나머지 셋은 이 줄이 맡는다.
-   ─ 카드에서는 한 줄(좁으면 두 줄), 시트에서는 다섯 지표를 칩으로 모두 보여 준다.
-   ─ 근거가 없는 지표는 '표본 부족', 0건인 지표는 아예 표시하지 않는다.
-*/
+/* === */
 .trust90{display:flex;flex-wrap:wrap;align-items:baseline;font-size:var(--fs-11h);font-weight:600;
   color:var(--ink-caption);line-height:1.5;min-width:0}
 .trust90 > .t90-i{display:inline-flex;align-items:baseline;gap:0;white-space:nowrap}
@@ -5708,11 +5527,7 @@ nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
 #pDistricts .sym-chips,.pc85-multi .sym-chips{gap:7px}
 .pc85-group{display:flex;flex-direction:column;gap:4px}
 
-/* =========================================================================
-   v86 · 홈 화면 무드로 전 화면 톤앤매너 통일 (2026-12-08 10:47 대표님 지시)
-   기준(홈 v85): 밝은 중립 바탕 · 둥근 흰 카드 + 옅은 테두리 · 검정 CTA · 포인트 1색(파랑)
-   · 모바일(390)부터 PC(1280)까지 같은 무드 — 색은 토큰만 쓴다.
-   ========================================================================= */
+/* === */
 
 /* 1) 주요 행동은 검정 하나로 — 화면마다 파랑·청록으로 갈리던 주 버튼을 홈 CTA와 같은 검정으로 모은다 */
 .btn-teal,.btn-blue,.gate-cta,.su-cta,.hh-cta{
@@ -5801,10 +5616,10 @@ body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var
 /* 6) 둘러보기 홈 — 단건 상품이 먼저, 무료 평가는 한 줄 보조 버튼 */
 .g68-sub-btn{margin-top:8px;min-height:44px;font-size:var(--fs-13)}
 
-/* ===================================================================
+/* ===
    v87 · 카카오톡 채널 · 앱 내 1:1 상담(CS) · 후기/만족도 · 알림톡 준비
    ─ 홈과 같은 면(흰 카드·옅은 테두리·검정 CTA·파랑 한 색)을 그대로 쓴다.
-   =================================================================== */
+   === */
 /* 1) 카카오 채널 버튼 — 브랜드 노랑은 채널 버튼에만 */
 .h87-kakao{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;
   border-radius:var(--r-pill);background:var(--kakao);color:var(--on-kakao);font-size:var(--fs-13);font-weight:800;
@@ -5936,12 +5751,7 @@ body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var
   #wstep-4 .wiz4-cols{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   v91 · 관리자·선생님 화면 단순화 — "관리자용, 선생님용 다 보기가 어려워"(2026-12-09)
-   · 상단을 제목 1줄 + KPI 1줄로 줄여 고른 탭 본문이 첫 화면부터 보이게
-   · 0건짜리 배지·안내 박스는 한 줄로 모은다
-   · 선생님 홈은 상태 한 줄 + 오늘 방문 + 정산만
-   ══════════════════════════════════════════════════════════════════ */
+/* ═══ */
 /* 1) 관리자 상단 — 큰 심사 콘솔 박스 대신 제목 한 줄 + KPI 한 줄 */
 .a91-hero{background:var(--surface);border:1px solid var(--v83-hair);border-radius:20px;
   padding:13px 15px;margin-top:12px;box-shadow:var(--v83-shadow);color:var(--ink)}
@@ -6114,6 +5924,125 @@ nav.tabbar .tabbtn,nav.tabbar .tabbtn .tab-ico{transition:none!important}
   color:var(--ink-3);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
 .h92-own{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);
   font-size:var(--fs-12);line-height:1.5;color:var(--ink-caption);letter-spacing:-.01em;word-break:keep-all}
+/* 12) v93 · 토스 심사 대응 — 첫 화면 상품 카드 · 상품 상세 · 예약 상시 고지 · 홈 사업자 푸터 */
+.gprod93{margin-top:14px}
+.gprod93-card{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2)}
+.gprod93-img{width:62px;height:62px;flex:0 0 62px;border-radius:10px;object-fit:cover}
+.gprod93-body{flex:1;min-width:0}
+.gprod93-name{display:block;font-size:var(--fs-13h);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.gprod93-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;margin:3px 0 0}
+.gprod93-price b{font-size:var(--fs-18);font-weight:800;color:var(--ink-title);letter-spacing:-.03em}
+.gprod93-price span{font-size:var(--fs-11h);font-weight:600;color:var(--ink-caption)}
+.gprod93-line{margin:3px 0 0;font-size:var(--fs-11h);line-height:1.45;color:var(--ink-3);letter-spacing:-.01em;word-break:keep-all}
+.gprod93-acts{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.gprod93-buy{width:100%;min-height:48px;border-radius:12px;background:var(--navy-800);color:var(--on-dark);font-size:var(--fs-13h);font-weight:800;letter-spacing:-.02em}
+.gprod93-detail{align-self:center;min-height:40px;padding:0 10px;background:none;color:var(--ink-link);font-size:var(--fs-12h);font-weight:700;text-decoration:underline}
+.p93-figure{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.p93-figure img{display:block;width:100%;height:150px;object-fit:cover}
+.p93-figure figcaption{padding:6px 11px;background:var(--surface-2);font-size:var(--fs-11h);color:var(--ink-caption)}
+.p93-sum{padding:6px 14px}
+.pinfo93{margin:8px 0 0;padding:9px 12px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2)}
+.pinfo93-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pinfo93-top b{font-size:var(--fs-13h);font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.pinfo93-price{font-size:var(--fs-14);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.pinfo93-price small{font-size:var(--fs-11h);font-weight:600;color:var(--ink-caption)}
+.pinfo93-line{display:flex;gap:6px;margin:3px 0 0;font-size:var(--fs-10h);line-height:1.45;color:var(--ink-3);letter-spacing:-.01em;word-break:keep-all}
+.pinfo93-line b{flex:0 0 auto;font-weight:800;color:var(--ink-2)}
+.h93-biz{margin:16px 2px 0;padding-top:12px;border-top:1px solid var(--line);font-size:var(--fs-10h);line-height:1.6;color:var(--ink-caption);letter-spacing:-.01em;word-break:keep-all;text-align:center}
+/* 13) v93 · 선생님 일정 — 월간 달력(점) + 그날 상세 + 예약·마감 통합 */
+.cal93{padding:12px 10px 10px}
+.cal93-head{display:flex;align-items:center;gap:2px}
+.cal93-title{flex:1;text-align:center;font-size:var(--fs-16);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.cal93-nav{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink-2)}
+.cal93-today{min-height:32px;padding:0 10px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--surface);font-size:var(--fs-11h);font-weight:800;color:var(--ink-2)}
+.cal93-legend{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px;font-size:var(--fs-10h);font-weight:700;color:var(--ink-caption)}
+.cal93-legend span{display:inline-flex;align-items:center;gap:4px}
+.cal93-dot{display:block;width:5px;height:5px;border-radius:50%}
+.cal93-dot.is-book{background:var(--teal-fill)}
+.cal93-dot.is-wait{background:var(--amber-2)}
+.cal93-dot.is-off{border:1.5px solid var(--ink-caption);background:transparent;width:6px;height:6px}
+.cal93-week,.cal93-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal93-week span{text-align:center;font-size:var(--fs-10h);font-weight:700;color:var(--ink-caption);padding:2px 0}
+.cal93-week span.is-sun{color:var(--ink-rose-2)}
+.cal93-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;padding:4px 0;border-radius:10px;color:var(--ink);font-size:var(--fs-12h);font-weight:700;letter-spacing:-.02em;cursor:pointer}
+.cal93-day em{font-style:normal;font-size:var(--fs-11h);font-weight:700}
+.cal93-day.is-today{box-shadow:inset 0 0 0 1.5px var(--blue-strong);color:var(--ink-blue)}
+.cal93-day.is-sel{background:var(--navy-800);color:var(--on-dark);box-shadow:none}
+.cal93-day.is-sel em{color:var(--on-dark)}
+.cal93-day.is-closed{background:var(--surface-3)}
+.cal93-day.is-closed.is-sel{background:var(--navy-800)}
+.cal93-day:focus-visible{outline:2px solid var(--ink-link);outline-offset:1px}
+.cal93-dots{display:flex;align-items:center;justify-content:center;gap:3px;height:6px}
+.cal93-dots i{display:block;width:5px;height:5px;border-radius:50%}
+.cal93-dots i.is-book{background:var(--teal-fill)}
+.cal93-dots i.is-wait{background:var(--amber-2)}
+.cal93-dots i.is-off{width:6px;height:6px;border:1.5px solid var(--ink-caption);background:transparent}
+.cal93-day.is-sel .cal93-dots i.is-book{background:var(--mint-3)}
+.cal93-day.is-sel .cal93-dots i.is-wait{background:var(--amber-4)}
+.cal93-day.is-sel .cal93-dots i.is-off{border-color:var(--on-dark-7)}
+.cal93-wait{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;font-size:var(--fs-11h);color:var(--ink-3)}
+.cal93-wait b{font-weight:800;color:var(--ink-amber-2)}
+.cal93-jump{min-height:32px;padding:0 9px;border-radius:var(--r-pill);border:1px solid var(--line-amber);background:var(--tint-amber);color:var(--ink-amber-2);font-size:var(--fs-11h);font-weight:800}
+.cal93-dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.cal93-dhead b{font-size:var(--fs-16);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.cal93-casts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.cal93-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line);font-size:var(--fs-11h);font-weight:700;color:var(--ink-2)}
+.cal93-tag.is-wait{background:var(--tint-amber);border-color:var(--line-amber);color:var(--ink-amber-2)}
+.cal93-tag.is-off{background:var(--surface-3);border-color:var(--line-strong);color:var(--ink-2)}
+.cal93-empty{padding:14px;border:1px dashed var(--line-strong-2);border-radius:14px;text-align:center;font-size:var(--fs-12h);color:var(--ink-caption);line-height:1.5;word-break:keep-all}
+.cal93-close{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cal93-closebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cal93-closeline{flex:1 1 150px;min-width:0;font-size:var(--fs-11h);line-height:1.45;color:var(--ink-caption);word-break:keep-all}
+.cal93-slots{margin:8px 0 0}
+.cal93-slotwrap{display:flex;flex-wrap:wrap;gap:6px}
+.cal93-slot{padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:var(--fs-11h);font-weight:800;color:var(--ink-2)}
+.cal93-slot.is-booked{background:var(--surface-3);color:var(--ink-caption);border-style:dashed}
+.cal93-slot.is-blocked{background:var(--tint-rose);border-color:var(--line-rose-2);color:var(--ink-rose);text-decoration:line-through}
+.cal93-hint{margin:6px 0 0;font-size:var(--fs-11h);line-height:1.45;color:var(--ink-caption);word-break:keep-all}
+/* 14) v93 · 짧은 가로 화면(높이 560px 이하) — 첫 화면 CTA가 접히지 않게 상품 줄을 압축한다 */
+@media (max-height:620px){
+  .gprod93{margin-top:8px}
+  .gprod93-card{padding:8px 10px;gap:8px}
+  .gprod93-img{width:44px;height:44px;flex-basis:44px}
+  .gprod93-price b{font-size:var(--fs-15)}
+  .gprod93-acts{flex-direction:row;align-items:center;gap:10px;margin-top:6px}
+  .gprod93-buy{min-height:44px}
+  .gprod93-detail{min-height:32px;font-size:var(--fs-11h)}
+  .gprod93-name{font-size:var(--fs-12h)}
+  .gate68 .g68-hero{padding-bottom:10px}
+  .hero64-cap b{font-size:var(--fs-19)}
+  .hero64-cap p{margin-top:3px;font-size:var(--fs-13)}
+  .gate68 .g68-eyebrow{display:none}
+  .gate68 .g68-top{padding-top:0}
+  .gate64 .gate-bottom{padding-top:6px}
+  .gate68 .g68-hero{padding-bottom:2px}
+  .hero64-cap b{font-size:var(--fs-17)}
+  .hero64-cap p{display:none}
+  .gate-trust92{font-size:var(--fs-9h);line-height:1.28;margin-top:0}
+  .gate-legal{font-size:10px;line-height:1.42;margin-top:0}
+  .gprod93{margin-top:6px}
+  .gprod93-card{padding:7px 10px}
+  .gprod93-acts{margin-top:4px}
+  .hero64-cap b{font-size:var(--fs-16)}
+  .gate68 .g68-hero{margin-top:0}
+  .gate64 .gate-bottom{padding-top:4px}
+}
+/* 글자 '아주 크게'에서도 첫 화면은 한 판 — 상품 줄을 같은 방식으로 압축한다. */
+html[data-textsize="xl"] .gprod93{margin-top:8px}
+html[data-textsize="xl"] .gprod93-card{padding:8px 10px;gap:8px}
+html[data-textsize="xl"] .gprod93-img{width:44px;height:44px;flex-basis:44px}
+html[data-textsize="xl"] .gprod93-name{font-size:var(--fs-12h)}
+html[data-textsize="xl"] .gprod93-price b{font-size:var(--fs-15)}
+html[data-textsize="xl"] .gprod93-line{font-size:var(--fs-10h);line-height:1.4}
+html[data-textsize="xl"] .gprod93-acts{flex-direction:row;align-items:center;gap:10px;margin-top:6px}
+html[data-textsize="xl"] .gprod93-buy{min-height:44px;font-size:var(--fs-12h)}
+html[data-textsize="xl"] .gprod93-detail{min-height:32px;font-size:var(--fs-10h)}
+html[data-textsize="xl"] .gate68 .g68-hero{padding-bottom:4px}
+html[data-textsize="xl"] .hero64-cap b{font-size:var(--fs-20)}
+html[data-textsize="xl"] .hero64-cap p{margin-top:3px;font-size:var(--fs-12h)}
+html[data-textsize="xl"] .gate68 .g68-eyebrow{display:none}
+html[data-textsize="xl"] .gate64 .gate-bottom{padding-top:6px}
+html[data-textsize="xl"] .gate-trust92{font-size:var(--fs-10h);line-height:1.4}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6215,9 +6144,9 @@ nav.tabbar .tabbtn,nav.tabbar .tabbtn .tab-ico{transition:none!important}
 </div>
 
 <aside class="desk-brand" aria-hidden="true">
-  <img class="desk-brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAABwpklEQVR42t29ebxtV1UlPObe+9z73str8l5CQhJCQkITpBWlkU7s6IRCAWNTgB2CpWVTolhCWYp+ih1+QJWKaKE0KkpToqAFghUEBJFOaUIMCSENCSHNe3ntvefsPb4/ztlrjTnX2vfeWPX9fl999/eDvHffvefss/dac8055phj2NAPJAgAMBjyFwEzgABBmC3/jaT/Of2V1dcwDCCJruvc9w8fOYrPXXUdPv7pK3H11dfiyi/ciBtu/DKO3HEM197wJZzamMPMlu+3vILql63+n5Wf8J+A0xep70D5a7gF5a9a5R8rV7qj16p9P77+1F3Y+WuZezUWH5Xpd1l5LZu8/2bA0A844+A+3PWM08GmxUX3OA9fcfH5uPDu5+Le97wAD7rfvXDw4H73+4tFDzOgsQb1teef4PhvaR2y/hhhgI0LelywadGaAVwtavcezJ/XANDSi/X9gKYxNE0DADh27AQ++ZnP4e/+/uO47H0fwRXX3ICbvnQLTh47CQzD8gW6FmgatF0Hd61yx90jXn1/ua0IkMtL0A+lN4fymrbajMyXnV6fyxeO3+fkZgnfW71mvr7y4ayuePm6zNc0XnF+tKyu1dry4sQWK981/zm/VrlpmL5lq99YPuitQkM/DOCiX/5lvgA4ADA0u9dx7tln4KLzz8EjHvoAfMPXPhSPfOgDsXfvnuV7DUQ/DGhX68U/7BxQ9T5NxpJxrQzDwK2ibl7c/pUIpsewvKgW1iz/7eP/fAV+73V/jnde9g+4+qrrgVMby4W7voZmNkPXNoAtf3vgAHJ8wD5ijjc8PWjSLebVX5e/slpMeXMaOK4aeWZ5f64eLcMCHqMSqc81BSuGMyLsc/hb5U8Bs0o8X937FBfG30ufdTraW9qwBjOmDc/VvR0/v1ncIoRRnqBVzoXVG4+BjeniKa+3egXLW9KsSS829MRiPgc2N4GNObBrDfe4+Hw88eu/Bs/6tifikQ974GphD+h7omktB9apU7PY5X7h29APnNz6OXylBWISNodhgNkyIpPA2/7qvXjFf30DPvjxT2PjjuPAnt2Yra8vFzqJYeBqKzDdRUsHS+PfOOxCC4uD4cNa9aHn3/EvZz5CraL8uJgIFidDfl1LR7O/hJwqoYjsZRS0yqmue9oM0LtTC8ESQ9NNGRd2JYGUv9NFcKxOujHI5GtcvZblQx/0pxhkAxi42kyUq2tgDdA0Hfqhx/zUBnByA5i1eMwjHoyf+JFn4WlP/lqY2SpVBZrG/Prj1PoMUXzbBV2cuXlhDwPRdS0A4G3vuAy/8V/egPf//ccAa9CethuztkE/DBjGKMHV7RlvjrsgFscaJRr4tMFH4p2kptRHnyIY88+k/bVakvLZNauayiWhr6WnmlxIXjiVLA4T17OKjEXU1uO4UvaUMWl1WlmZyhUp0Ji1mqQfLjJTAszy+ymtGZ+HpqWQ8L963aYxDATmx04AQ4/HPOoh+Il//yx8yzc/bpm1zBdo28bnyzaxNsN/6wuaZX0yLqChH9A0DawxfOTjl+PHf+Zl+MAHPgY0Ddb27wW4TEGWR58klJYTNMvP1p/KeSXn4pBwGd/qhSW6x41q6enEFIxWKSllFaUFSvcymKpDNCM1yfHp4nY+0tO1aopklSDEEEXDg7VKYk9W3itel9XWQeUzFAEll5IJHIiBRH5Rg4NNBlNb5s4GbB47DmzM8fRnfBN+8T/9EL7iPvdA3w+wlC4tX8mlc+GCU3rV9z3HXeQii5yP4wfvhwFd12Jjc45ff8Vr8X+97A+wcXITa/v2LBOJIeAObkGMYdZcfuCjg+ZtkuqMhZNU4mReaVbumfLo180U7wk1MpUVY3404b5Yo4d2WaeEAtFko9Su2S8OlskKi9sni4ZFelOeeOWJU+IoWkTG4lEvT4pL02JXTtVq/eEPfBrQNi3QAJu334F9+0/Db770BXjuc74lZQIpBZk6ihEjtE2Uy7L6+37AbNbhX666Fs/7kV/Ee//2Q2gPHkDbNuj7QRZLyCXTB1otCynsUjQORRGr5+FYwJQPevJwIV3plk/JgOqkQgmuyiT0tEDYPOG13Wf1xZwJ2hKRMFYQHcbKPRT+2528EYXzkTlvWBY3T5EYTQMpC3BVMKeNaRIv6E9C2YC100FviIFo2xaLRY/+jjvwzGc+Ea991UuwZ/cuLBY9urYRBGa6ULSh74lqZZmvYrHoMZt1eO8HPoZLv/c/4uYvfhm7Dh3AYr4AQ2FUg1JNiglzkd8hjP7Dj3m1VuoT501aZKFYzDlxDk1FWkYEjHPMUy2tLrfhpoOD/9AhDJsEh/xZylSY9OiBy6slRfOfsyx5NFpOQXtpg8gRwnSKru4f86kWjz8Wx6JfaSZv4Bb/Fmj7CDJs3nobHvLQB+Iv//TlOPeuZ2Kx6NG2zXSxuPpz47a8vvLqv/P5ArNZh7e8/TJ8wzc/DzffdgTrp+/DfD73CyPdmRGDYz6OqdAQU7qwRNcoi4US3QWKScjDatEZlqmB6aLL99Q0z2RAQcafVUjPfXTLZ7KD9PJBNoVN26r4DeDQKkrmpICVItwhE6tLoKwjIsN4KWWwEjWBW/wrZGr1SNKfR6Rp9YPUz56r7uWmXj2vEe2AO+UkzJurdFIZnlZBQKmgNQxXzw0ABqLvF1g/4xA+9vHL8agnfD8+9k+fRde16Ps+XWJ6KTKiHBKhpT9jNCz6BWazGd7yjstw6XN+Gk3XwmYdhsVQDfk5elhR2OSII3GZgj+YlhBylJN+FyeUhO74S78jKQ7k+Cs6iK7IsrRgjCEvdTCU711RjumYKztgwvxphErrxCagtVQrxE0U+gy6iFxkDOhLXngmTSlL+VQu5gWPr9VVZgnLzmkV9aXkYMwX6gpXyaFq6UjXtdg4egxnn3EA737H7+H+l1yExWKBtm397pXXb9wZzLxd+6HHbDbDW99+GS79tz+JZtbCuhbDok8fQDasSzn030yBLYadhdwU0MJmxDRtxIfTz+mikF1EnydTokN6AMwRycZjNEFiih6MEBRW7yeLmSxgOrNlOpJeXyHw9PaWDq7ln/1JpmnY+D2GlGCMYMbpwmjcKnS5VAgqtHSK6Oc3OR2me4L+w1EhlxRgzLXG00YOKA3lmDIynFPLPy8WC6zvOw1f+vJhXPq9P4Obbr4NXdehHwa/q33rexWhZcUPXCbo//jxz+AxT/x+zAm0a7PVYrZ6G32Vd5opMpKPvgTKp4JDwbPwwSKUp5W3VBfp1SY6XS6mpkKUoZI3PWXlDwEmEww25/oBiVY4MXQGQ4sk5Q2+iBQgzXxOUURJ7daWz7XsHNca3pLIxzQZunmsckJJ99CnkpXGDzOCxEpFnD8bU5pjApt2sw4btxzGY7/uYfgfb34l1tZmKxivLCAad/UGDFy2L2/+8m145rNfiM2e6NZmGPohVBCr52ceKUjPNS3EVWY8LgTL4CzHhJD5jOaIMJiF/WpF1NAoTOZWeD7m803nGOVS7i55/VihYywc5TRI10K/CCWN0QaCuQ1OV6DlJDhvahpcCz8tU5rD4GOQZCgAXLqlJwRzIOAYUJhP6lyo0fcFSCknzEFtJrwV/fHlxrB0Co6YybjwqOc4mesg3ezjaS2nyGK+wK4zD+Lv3vNB/NBP/Rratl1GabDI15p8h/J2bhrD9/3IL+Laq6/H2u71BHLDyoYr9FiM+elY5K0WiafFMBV3ZjlE5j9TUha6k9BI9+BMisyYs6ZFPF5NOu5Nonu+MRoZFLdOGLjlqJ5zaJ//EYGhmBZYfrjQlrNAGLYK/3Q3WF8VfmvT3/MUEOgb7xZzFQuJIn2dYRXAKhaGcJvIpHbIp176iJr+MPNtTJ4HHUrm05DFfI61uxzCH77mrXjr2y/DbLZKPUK60Ohr9MOAtm3xe6/7c7zjL/4Wa2ccQL9Y1GhrmQBTNEZyRGRakSxopxaPOVZyY81BBQtNLdYVckBptpic4dpuBnLklSzVRX9WCE9pY8oDcsWWWUA7ZYEy5C7MactYjLm+JX1jKmPJ5qNbJFONNYdJlDN3Y1c1CBLuUJCqAhRJeY6ABxfyKbq691KIu9ex+L5+c6T/SarqYByXeho4EN3ePfh3L/gVfOG6m9C1LYZxUacIvfqFAUTbNjh8+Cj+0y//LtrT9oDDkD9YBeUnw4bV/NrkeFrlIKwQd0grI8FYRLkwYb7hMoEKs+iTrSKzybE6RhHmApayrAXn0mzMR0f6RGgJiTE9bJitrp9lbqo57ZiHCmMtpyR0bW/C/F6RPIOxUeROLYZ45J+THtDVQM6SWW6rJooVm4AOnZIsqygq05+twoK2EQK1lLgOw4B2fQ03X38TfuxnXoaRtaEX1mR0ZnkMvPAl/wU3X38T2l1rK3ZchOUyAgAzfxRVeF7jkW4V1ltudYeOXTpm5SNSun+mTQCEQ5iesTZW8NptpDAHqRyMMV82ye30RMjR0lIBE+BVgbBScUzJ9qldUl9QezKR5rLLzZLTeLk/9FR1Y8bzqQHD5L3DgWuxH20+xWNktEmEBk3qIjmhzcrswVBg0WNUppyiCbmyvIaYhgMWWDt0AG97yzvxjnd9YJlP9zn1aEZiftu2+OSnr8RrXvfnmO3fi6Hvy6qa7sxZdQDDGSP9VsqH1Dq5iAEpVzCBzswhAiP/memID8eU3GjposjROJJsWOcwaMQOkWysA+KUTHrOrnAyYVjANy5WQcPGHNlQOYgrkzg0oWVKShVGTlx3UTnCKepJDDWJ2tRI7O89A/TqOOYpcfPIUPqsBRwnEBA8XmqreopuUEPg38Dws/V1vPSVr0Xf9w4BaoD8g7/yitehP7mBJvXNreyImXA2NCRZ7vzQJJ8yS3mWu4MjBlsbcQqjQJ4/EbgAEpkZzkAyMvaQiq6cE5W83gwHj8eqz8UzA85jvZZxymJRKurAdIx6aNPj3poWeHgtXz4rE1dMRaHJxAno4UxtiLCGnRfPPRT7lKASCmrTzaUdReoz85GdYCjCi5GE9Lt9P6Dbuwcfet9H8Vd/8wHhEwENucydb7zpFrzj3X+PZt/eZYtxgtSUok56iJ5NZGk0ynzbWbHhxGvwkcYEJtLNkdq4YRHlBgJR9ERN8ltDQUXU1MgE6Elpiun0CX2nKBSKNDkVTKKYSynyZxjzS8eAc13BzF8Zi0mTFjglp+IYYFZp1PizY4eOijeXaHhecIJ0ZGiPAomadEhXrESpSciCNBv3u1+0loMGNPsgXMlOqdUoAchIoG3w0pe/FovFYsnIA9CMefLr/uyvcORLt2G2NnMwS7qpWyzuEUrThUpk4veIiKTmhpy11Naz0lUZWF4MCbgS38cWuIQao7miisxYMCc+ixFl4epQE8FQ9agf0yrWWR50vIPcNobrjFbYiQyFrvkIN45SQTD+VIgZfXTXE9ZRBAR5cZMndFGxJFIJiB5qGL+49ZFpl5WSJmlbOd/PjE4J72P12/0wYLbvNHzw/R/DZe//KJqmWc20NoZ+0ePP3vYeYK0DVzCI7yaxAmGai6Qwc7mMY9ExYwhmlXkPmYQxyc1gmW5qqbI2j4YxYLAupc18aU9OputmajPMlENCpPZ7htXGa5VjxXQW0Ed+qS/zQxXMOZGOmKk8NKsBZQ4v10Iq8U3oTywTlpuVBHHXDNNifDw5E4890EuV1GTIfBoLeQulMB9T1PHnITWJcUQ06HsDxtxdpObSy0DbrN7kj978zpxDN02Df/705/CpT/4L2t27Eq43Ob0fGgpj6GXgaOQbXass4dMVmj8NJEfMsJv/PY1wJlVEwplZju4jNmgqn48BpvKYW9mSow4ICFFJ2WSOKjpyNVgu8LE+MVY4G4ydShSLizYiJBnNcTExNKTSqZZ6C5KfjwswBdBcAI7Yf2ZL5oJ7fI8iH1e+jkRkt3cnKVp+M4+nbT8Qtnc33vwX78ENN96MrmuXi/yd//OD2DxybEmilsVIy/1yq0ADab5MoD9Yzq9i8UDJHakKETrKIRyM4q5Qb6jvwKEyuGmMRd/Y+rUE3bEyRZSaMAi4OvRh0cGYCvOlbyliYJbyUKVgsjoNzgJLj+jHmEunUoV+6EFz0ZwOmbyydjHNI1bjXTatlyx395DnFFk5iRhqBwdEu3lOptd3LXn4QQsd1KAjAhKzWYdjX74df/O3H8ooxwc/8img6yS60uekAWPyKFVciBASkgn7zU8nWMzpCoRDGGGQhRDyyJRxCM/ZQjMmd9uYOB45qWedBpsb2DLK7xcsBCyhvwGgWxhWzt+l1nhBCEiF3uQpGW6X6bXq4lJuhSkllYWmjI50QWgD6QQOhCdKUj0Woynn9U1K6Qnko8SgmL50PeMzMWmlm8fU9XT+uw/903JB33b7EXzsn68AdvtGikmXblwEWvlbeAhmdBijwwwTLml+ITO0rFPXStIG0lFNXUHkpolNGjwlb8Vxsy2z+6wCTTI2GmRjjSwvV8GnE0agKEVXlAVtOb3QhpQOrWrUyhuaghbp3J65wOBwcnKVGgRyGFBRLPKdYApRLPFpLCtnmXRcE/ko90Qcf92XOnG2Jw8umORmjngpqWfMEgYC2L2Of/zE5djcnKO5+pov4tZbD6OZdSvFmzBlQZ/FjPRNT+DxXTVYCQ+NpCOaRzMSJFfJtUc2Vio/3acUARpTkhDhBk8YAEXWJcJCz8i9vqNnGB1JR8lL+YFL5B6nRgr6UmieUeQZYodnla/SrNQq0bSJfo5bl56tkJ8SiPH31ULjKKcvJqNwdHVKwuwTDVinf0LhDa9r4ppuFlAkybkpfG6YngREs76Gqz9/PS6/4vNoPvKJy3Hy6Am0TevbogyMOldFW6IeZixxRXkccztNcs2D8bmStQTJ2SoSZ2rjqriRHNVPgzMv+sShUEAIVdK4hbklhua5U2KSIpCi65Ha0ByhKytwoEzVpLRymY9y6ulmnoMxjnJpg0jeVymfVky8RNAfgkXTpYu+V5IbMtUZRPNzf5EK4YAB1xX2nA7LW1aoAhnmJRw0kpGNtC5YnLuzrsWJO47jAx/+JzSfv+b6dHwbSnjJpOBxkUffIOWYXlrP89rMN0QKqYAICDPiEg6ELzgQUrCAgTYg3OoR94blql/xXkVAaLqBrXgwivGmR2LSFjA/bZB4vuamZl1x5ce5gnSD6PZ51MemhwfokZ1MUa0sVv2L1lPmJ2p0TlEjpVKAdfGbme9ly0J1xCfJWmmlxENquo1T5+Ynpa67/ktorrrupvqiiqKDyuZXQpEgD75ylxm/VV9f80vTh04lR6pSknKXGXi6Jju2QqdwD1B7ZH6Ad8SNKaNPnusbRojGyXGFMY3V6WWrDCQovKcTI4k6oFoWMueYcH/zPOeimI19MNNUQU9fyeOZ0QeleionxNEc6nPuebQrjq5QKV0I6YQvlHV4VwdE4Hg7DlZI6Nqnr/wCmmuvuxHoZsDgC0GnLbGKvuNiVb0GM632rWDR+fk+oZDaSF7S2JRJO545SkcWGJsxjLl36txFOC4XQE5HRkgGLp2Qq+WKSETfXvMFWsBdTYpZR5vUzp/IM+joGUc0xXRi3jwnWSe5ESlpYQFrB9IsQK50pzFlNpDxZ3WaRjef+QnvsZhwc6JGl2tT+shhzED6CTLUS+1UhmnzkTA1m+Ha629Ec/L4CaCxHGVN44k5ArtOoye6JczliDGPKEg4yKQaczcha84lck1oO1Nn7cYRJfq5TgbpAY1lNB/bRkQFFjRDIiqSGEvmh1iLyCfaIEbPY8GAiHZWSclpY5nT5ADg6hXVaSCjMAwqGnoyHqfQHCJTMUxoU5pZoR1rZGSNuv5EocdgykO33JUUaq4xyKmRBavSV0qr328Mhw8fRXPTLbej6VqHZoyRVgsJCpeXIgwTAUdXLBaiUnAtz6hLrQ/CTJQw3EI0lyR7XjaFT5uv1dez2oJVjoVEGT3WYktcDxU6AqWfqmGI/rBAKdDh0igikhcsIyJiuVA0x5HxsBgFnkuCMya7LkwXOV580YX1gxiOzx17EzQ5MOhRIMXr6bkmZO4PUKgOehdcsWn++bVdh+tvuhXNrXccR9O0ji6ZjlXPdnENehPc0BAmkOFHHxgI/x5vhc+tNA1g/cZTq/hx0zGwis31gzPZiZTjjAmLLvkWGT7LwjhMaIu50STzUzUujliBorDoqtuErnw+Eo06UEvHR1FSlElTK+f8KoXsR0iYjwS3OTIDkS7xcCW+ieikNrSCQBAj+4tCrWRkgkmqJSxDBIw713EyL9MamrZpMo/C/ChT7CjrwKqsFWQNBrqI5ymcuUNoUuCZy8+YRru4KoAY81R60XKkCROdJc3Hsis+i1DrgKVcuJAuPTGN4lKZmzQhFMvVLqnJVE88ldIJH1rg+bXo+NWxQ8vQAPPiMyyL/RXMSSlCPWTILBMh7XDTKf4kRmOhTW0ocCnK2lAoTmULgpSFgy5BpdvnVIxh4EQ+X+NrcHMpT85tNWOwqv6aE+eDF/CDPDTl2BaTIqN2s9BBc1Txug9mnu4YFR6VbkpNDZi50CbYdmoYaYk6auuZ6OdpY8UVwCasPeaNVgiHCUmIqBRuHs9W/ggRxBSDwUTVdYaeBswwj5KLLEuNG+VpOB27MFeTnz3rth6rgEIpti3KzTqoN58wITqkOsc5IoTUCjB06bY44T7mHJb0v52U3oXHxXwUk7617W6gyKw6GVvzmsmJmTUSgoJ4skoUpCbOiloKSQeCvkJwDNAq0kKXIURchjaNWSlR64AWiToW3QdkkgOl9iAd8Mpi6oNOaoFOdouwUp7XfL1g8O9tiDOHKngeOr5WGxEXZMpxaUQcPRD+o05JPt1zT1dhVHPVvkFtpbxAJ9EhsqqC0GE0BlLWG1QMmx7G0UqYKllgBbFamge68uIDt0KLwlRRlJBRLy8BkCckWIlo5sdaVHGTlRHIyiYkgcbygKfBYI2BHJb8GE1JGkPrSPUrq46RdgAJFmHKy9xcpIXILp9LT68g/xt1C3RihY4bZPk1w+SJiSOBoy0ILcI8rBRGv+jFdlzOHzIo04EhGbSQxpQlDjnRgRWdYVNNZ1/gmVWU6HXHQOVTJRoL1zZCS7nNzIxC6B5yDQA5QSR9qdlTeCcHiuyuydi+jE4pwaiYlChJpo0tnQz6YcB8c7F0gFoslj+ymK+Mktb9IuqHpc9I2y7/3nbA+gyztTW0zfKzD8Pg+M9wUcp3WLWAClEIhe5t5OAIg9Ao0+ZWb67lUSst3oR3YeafzXhaqgFTlNZ1z05lG0RZ1nSWEy5ixQjeOTSN+UK8Qmf+BYp9A9VijZLgK/NLlfiD2Lab2UPZmaxNittK0Z9BG9lF7sB/9nlBnisk4Y5Fk15V5qF7PbamadK4z+bxk8DGJrBrDWeffQbudt7ZuPjC83Dh+efgvHPOwhmH9uPcs5faxrDl7544cQrX3PAlHD58B6655gZcdd2NuPJz1+KLN9y0dIpaW4PtXsds1oEDMQy9y5Ut6hYIpqwWIFl+i877MetdeEsO53JFTSdRpltmjg2oDDwGoUGCBeVT0ylzk0rBnUCLz+h4kAYQvOBlB4cf0hfXTnUz0DHHha3RzhkyeYE+E6J5klhNEbpG4fSGQq5RIhuJkvx7SiUTMpG/L3NswfLM6x2vPucgbL+2QWOGjeMngZOn0O7bi4c97AF46uMfjcc84kG4z70uxF3PPgP/mq9bbjmMT1/+OXzgI5/Cez/wMfz9hz6OY7fcDuzejbXTdgPDsPStQRB+NBO3qprQerAjCpHaRT7hR4x/9lrmMvfjROjpUBLt4lmRMsnflUfuYQkvijMlqmAlt4cArD3nUYLwWCgKOG2WqguSZeITjWeoRj5UlpWw+UzeX847p1Yvni/eF4aF2r0n7+gDYtHe0kXhC1RD27bYOHYc2Jzjfg+8D5725MfiO57xBDzgK+7pbknfDxg4AMxuuk3T+MkNueZlyt0kN7Hx63NXXYt3/c8P4fde/xf4xIf/Gdi1jrW9KyWrYYitFn1qeZpexp6U6eecCUJKTS/D6ptqofRhbfCAJnmxeWH5NGABP36mmL0zKapw203H/OT81dOlO+dRTGQi8Zrzbdv6WH5GM3zin+zfEGEWC+IoPlc3hB59GA1ySj0IlFSTyjmkCub8KuCOXxbgZ4YR21mHjZMbwImTeNBX3hc/9u++E9/xjCdg9671tID7oZf8H+i6rip9W/tamuIsC0eu3FfbtlkKegM4dWoDf/Lmd+KVv/PH+MTHLwd2r2N9z24skt5guapcjVMxQ2RIF41eP6MeFLyOmQWHAB806BYzA101wXqMRazLzNPJL7JWwcqDLj1N197e9VHMKvaeQWjqAq55K1Gx+aKbfEYFgS0GbMNEg4vS9ONZlbIzWA3Lrg0plBsiYGhQMEy4G9A0ywU1v+0wzrnwXPzSi38I33Xpk7C+NsNSiLtPEaVtm2QFPb7ekaPH8OVbbsettx1Z+YLIUT8MWFtbwwV3Pxf79+3xvwukxToMy3k5M8PGxhx//Ka/xq+84nX4l3/6LGZ3OR2ArdARTntyR+EbPRmdvRydypVXgq6WUk4gR2WD4W998bMRIXPmQ8yDJUktywW1zP0pLLLHtdHe9dE0c8COL8YYqI9x9C9k/NTjKhWMCD4KDJ7SKKs7K23fzCoRI+kpwxWA+XhlMOSxUtRcXq9tW2yurHyf/71Px8++8Lk479yzlgt53qff77ouRdl/ufIL+Nv3fQSf+PTn8KlPXYGrb7gZR4+dwMmTJ7Mw5MoCbrkJOpxxxum421mHcN65Z+FxX/NgPPSrHoCv/sr7Ym1tJgt7BUW1LWCGL99yO375Za/Bf3n1n6E3YG3Xuki2Ba5ItFquwI4exbAQmYMXrpW1VHTArRlUsTID6Yn9NXsKOtu+VAuwhrT5o8i6cx5Nr5avx4OKouSjIgTAwuDct54DWR2+saJ8Ca3GPd2RHuMsbNPoUyBvPVR9TS8Ks7zL3WyGjcNHcfa5Z+LVL38R/s2TvnYZqecLtE2DgUNayNfd8CX84evfhne8++/x6c9+HsduP7J8g7UZsLa2MieFs3UmscKngX4+X0J88yXM1+zZjfvd6wJ8y5O/Fk//N1+PBz/wPqu0pk9U1Nlsudjf8c734wd+9Bdx441fxvrp+7GYLwJi75mFlCHZwo2q4kWXxH+iBXTAmdN60Hta+O1ZQVOFzCbSStKXE8I0Ou3qUgPK3JyktasFXfO/c393DRLP89XOkMcyg0FxqMWyQY9MZFAwYYivnuM9MRDd6T0CgzmNCppMFTizrsOpW2/HQx96f7zhNS/FvS++OxbzxXIBDkQ3Wy7k933wE3jVa96Cd/3dP+KWa24A9uxGs3sXZm2TFkzmQgftuWCS2TTN8jsrGHBx4gSwsYFuz2485YmPxQt++Lvw6K/5ylXE7tE0hsWix9raDNffeDO+8/tejPdf9g9YP/P05elhwHKQn3Xbc7epmTqa5ouiMnC455wbTxolM5+GBbdFrSlG2DWvEzqqRJwLhWykOLgEaa6lNLk959Glz2WNKhmiWYHuI3h7VOyVzRtre9+70F4ufFmcqimLyOeYcq5l6knhxWblMn3YuP0IvuHxj8Kf/cFLcWgV9Ubrg65rcdOXbsXLf/uP8Gu/9cfgiZPA3j1Y37ULHIaEaEQvRZe3W7AiDi5HBqxM3pfvuThyFO36Op76xEfh53/mB/Gg+98raQ5y5RB18tQGvu+Hfh5vfP3bsOucszCfL1xI8hbUJky9UL+MRZj2EPQ5RnBY6qo4T6nomMtumQUiUXBRzPlTRk+EVHBqvWMS8mQZtc3e83++GNdhaGiskAybVAstibHJaiJZUujoDxxHN+VSQUHHQvcpAkbRwNJv6+D5TRVizJ9utjbDxi234dLvfAre9oaXYc/uXegXS4nWZlXwvfGt78K3fc9/xF//5WXo9p2G2Z5dMGtWC3lwWLfT3nPkC3het/s5RW2Wm2O2Zxesa/GZT3wWb/zv78La2hoe9fAHpSJy6AfMuhbP+JZvwmev/SL+6UP/jPW9py1zaiuddt1lVDzh8+wfc0R0rWPW5rsqtSid8lL5GQM6pu8flASyQoOIwhuCM7DXMEk4tFs8zgLX40Bk4HiZ+UJbrI9NEn1SGVgmqEQgpct8W8ACpVtpBY5aVNRFKmeuzQoOy5z5tiN4zGO/Gu952++g61oMq+mUtm1x/MRJvODF/zd+99VvAvasY33XLiwW83IczLF7TAQHUczgUTgjPidlSUXFEgacz+cYjh7HM57xBLz6lS/GodP3Yz5fLPkjjcGaBs/87p/GW9/4dqyfdeYyVbIJL0RNw7QR4oR5GOZtVZ4g9xVqmLGFIegSI/cPykTXMEOPrBOtAtRbs/fNjRXnyWzFooBrkigjj+J7V8nDy9PVmTsaw3h89DCptMQBVhdujMbkdDOg7Vps3nEMD/3q++N/vPmVOHj6/pQ6dF2HG790K579/S/Ce/7mA1i7y6HMsaj5EcMq/tUsmWEQ0rrl+6CMMe8rnou4tuuwccttuO/97423v+kVuOiCc53Y97HjJ/GNT/tB/ONHP4O1/XvRzxeOEGOcGFMLvtwoCuqQfhYTNJnSEKkMVgQf7/w7QnKMCANRHZ3zDAZvo1cuaM0/KQOr9MC3bl2PiniLLqc3H/MwldoNVE+T401+yuV4ca6NFeJUDZPNhLdloXdgvcOH3/tHuOjC81aC2cvI/IUbvoRvesrzceUVn8euuxzCfHO+TYukhDTVabXQrothx1SEJSewkUvRzlpsHD2Bs+9yOt76ht/AIx/2QPSLHsNK4+3qL9yAh3/99+DwsRNAa9XTC9GhWDujFWKhBU6G6miYjLQVg4wVz0movLI79SvqthE5i2mNCh5J1tugUMaspKJQTq3V0yedHPbmCSuuRybpJyFBsVyD6yLFxomJ2DWd3JCq2mJiMccP1bQtFseO4RUv+4+46MLzMF8sYLbEoK+74Uv4pqf+IK686jrsOvP0sJh1HF38QCxU9CbQWZGvZkE8HRLK84zMQxT0ap+L+eisejue9l0vwFXX3IC2a2G2hBYvuuA8vPxXfxKLO+5IubZpJDUUuItYe+UhCpSIgno3kmMnT1ShojxF2BVWuM6W42Mos4vsoIswm2iomFa5iRWd/A3yT3m2wU+nwFudeZcngYlqOLdMuyjkk6Iboge0JQjHwNK5glXdxdDwWeakG7cexjOe+UT822c+EfP5HI01IIljx0/iu577Ylz52auw6/T9S0qo+fnoKP2hc3vKI0/SWGSpQhRsouMkeNSqzvvA0qK+5ZbDePqzfwpH7ji2TEnaFotFj3/7zMfjmd/+ZGzedgRd1wpDhX7qyDyml6eFvBSxmZcMpswKFgnxmFLR3LylIjsUQ9Opp+UG9aKHujPwFNOh1fpsfK/bRODGDft7OYKoZhMgsSwwE49ay9YQKn6tLVrzXtdJF0QaOhTs22A7SAfyguk35zh01kG89D//cOI0Dyt/xn//07+B91/2Yew68yDm83k4daQINYsKsa6zZYXntze81w0eJcsyPZeeQyMfczFfYNf+ffjnj34a3/vvX4K2bXOjgsArXvqTOOeCczE/tSGimfkNTdAm9ZE1RNakV4DKnuVRw1k0S42Z325eAlddzMxqiJkMDIsuCWpGQpSCVYrQBi7brZzadHJHwXhdboj5Y4HxhHZyCAx7Ec5Pz/EJzDuyRnIP1WYOW3uvt22LxZE78IIfew7uddH5iac8m3V47Z+8Ha/9b2/CrrscWrW4Q84WUi0rzuRRJCab2BlrJC2TICCmPrLwCqk0eJVWM2CxmGPt0EH897e+G6/7079C2y47mYtFj3PPuQt++HnfjuHoCbRtB5VZSGalrmAPvYQ44EiV7VVN7qwKlGkG5o5l82ZmnvXJ2mlHpyAQHVF01tECWxJjp9CiYzmt4DfrSvWSA+VcnNokey22LN/lNC+UHkZfWDBytRHopKiNB5Wr38wwzHucc84Z+KfL3oCDp+/DMAxomga33HoYD/26Z+OGG7+MZtcuJ+Hr5iOtPsqRJrclQlORj7FhQQbBQy3AszAl1Rye0YZO0rPGwPmAQwdOw4fe/Qe44PxzMAxLyurth+/A/R/57bj5ltvRrs2WsrMWDeXhpkv0JhadYUGXEKdNyCq8VIztekm/KjU1N2ykMIwQIQJfiJk81+Tdw9IQXXr7DIkezSp1vpgMp4JIjiDFYnUxW3DriwJ+IqvLYiJVI5dJNPHX1nUdhjvuwLOe8XiccejACoIzNE2Dn/+138e1V16Hbs/uFXQH9ybmZA08VdNCg8TyWMiqkGVO3yxnlcr7zp4iOWHNhp3x1Mx6HEM/oNs1w81fuAG//l/fkLjXAweccegAfui5l2I4uYmm7aTJ631rcrRjkb65CZ4Rp16li25CPXA6Al/Uz4Ka7xjGAzXzt709ST6J4V3M6C1JGnCi4YOs7pmcUGWSxWoXI2qfSYIg7Ng8ls8kyB31h7OaaZRVKMW5qTfBTSj7pGux6LH7jIO49Fu+KW2Ytm3wL1ddi9f/8V+gO3QAXJUUTWPpqI6IjRfjjKjAisPhlOprT45eKiB57RIMHbGCSB9u/GI+R3fodLz+jX+Nq6+5AW3bYuiXePrTn/I4rO/fg8V87q9RiGLJRct5vkTbOT8wkK6WkKkgZOkJVc8KiqNQQaOJNJeOlUendJU19eg5H6vraEwclSw9ENFrzs5A+ahyE9Sxe0FJFYLDaKwmDU7nrLZBUkxT3WT9WdaHbpX02jQNFseO4xEPfyAe8qBLVjzi5U3/07e8C8duOYymNWwePoLFfI750ePYvOMY2rZL/neZiUZHyyyMgFbC4jWSv8o2qDVLtlIW9VWW69c7RmdlprbrcOzW2/Ebv/VHK9KTYRgG3O+Si/Ckb/wa9EePo2sbT/SximuYqYOW55caKfIMGRGJ1FXK6FvMkF3LwarAc5hFZAoKlHlIhnWlaVnDLYBbt1tFK5pOuCRuMzcV6MZrXJSxjHrQ/M8wjP4Q3mzIOR9LPmqFBt7qPRoDFgt846O/ajUlsuQYHz16An/05+9Gs38fuLGBn/zx5+Aj73kt3vonL8MTHv9IbN58C+Ybc3Szzh1vSpP0xu2aIwaPwYkJuaxvDTibWER1uZpP4PInBhK2by/++M1/jVtuuX2ZXq3sRZ7x1G8A2sbbOnCQ6R1zBaIy3iyyHM3TirIqKFMHNJ8ukvcqgKBKUpZhvehK609Ypo4izUsqq5sCx5SDKL1TaF6R1CxMezDkRkER37t36VS3LFODmxBPN0K4sFlYvTx2rdj95tHM1QUsFj3afafhyU949OooHGCN4e/+/qO44jNXYtjYxA987zPw67/44/iqB12Cb/3mx+Edf/py/P5rfhn3vfhu2LjxZpAD2q7FWHYsR6ZY8CxphDffolfXFxmxJBeWHBDUSySroiZtaAa0Z1z4AzFbW8ORm76Md7/3w47v/ZiveTD2Hty/ah5ZmEKEy/tNmWzSqdRBZgspn5s0Qc6vncSKRTvrLL2cYdpMuY1a8Yq0OeU+FXrk2CmsiWMLzBbN3KkpgkqtIxotwstLhYmU3PouWcNOSkCEUxxdUIQ+1IcQlAe/Okn6jU1ceP5dce+L7u7e5+3v+gBsvgAawxO+7hEYhgGnTm2urHYbfP+znoYP/s0f4idf+Fzs6hps3H4ETWPLNIShKnVilTpX5xegQ6RVCFJqD2cyORpT1qBIYSAaBsBavPeDH3fY+Dlnn4kLzjsb3FySmTTamgC6egpa0JZzJjMOW9SHXvGNxBbd24r/jSEMbFgUoQ9eiZWXbRC6W2Puq7/gpsVVp85848ARkSCTxmMNbSq6R/leCaInYD4Mt+qGi3ODKrmaeBuNAadO4aEPvi/27FlSQ7uuxcbGJv7h458Bd+0C2gbrazM0zXICexxSnc/nOLB/L379l34C7/ur38eTn/hYbB4/gfnxk6uWsyY3hPfoJqKnS7jVDv1jNHshA/8FqPelV4jH0APra/jwxz+LxWKBruvQ98thgPtdchGwGlZQhiTpOcea9ybh9WB9rEr+FPVTbcYlQRkV9gx8egYmJ0VFi6E7KgLOeelbqUyGdH4GOSZHSjHvMgVHCTWnwVDAWsz+1rlFCV9gQngdNTSAcfoSyRTU5WCK6VVK6Aff/96rfHOJPd98y+244sovoN21Dgxc0kYRTxJD3/dYLBb4ygfeB+948yvxltf9Ku590fnYPHwUwwC0XVfFXKNCq8EqclwUFqNUDwwQ5goCNGByonygod21jsv/5fO4+gtfXJ5Mq4GAhzzwEmAYXHHuJAHC9PZ4JHgvFsXQc0oXfWGcKimm6AjwU+FiDsXotUo6mzhnpRk40alTCHW7ZySV1IDCSG7RbhZzfmPmHkIWtKYfXrVG9ENEl5pwPtuq5B7s0gXu8k2h8cade+5Zy7Zxv3ywV19zPU6eOInWebxAvLENs1m3aisv8/B+0ePpT/16fOLv34j//KLnY2/XYuPwkeUwQBDghsKPKZIJGT0L7omqfaYdBCjcvXbW9BAlVRiatsXJo0fxhetudHn0ueedXUgj+/5VMPBIDgIsmHKqd5f0BIWvbpqabsFKUFzf6dSxJL0lfr7FwOmj+WpB++Ned5x66KlsFosuvsZmE4swr1XnDHgIL4oixUT0JjHpoWsbnKKk5KbDhTczELC1Gc48tD9RR5fDp0O1ozj0A2DAK171J/gPL/w1LBb9Uk5g9RH7RY/du9bxkhf9ID76d2/AU578WMyP3IHNUxuYzWZSeGljxLz87NiJY0Z3nIUxuTU9RQg5msc1TQNszPGFa290z+TMg/vRrM/Qk6UTQa297go4sbVWboZz8kIwWM21TuGtHgpJDYyMRhNWIkjODs4CE9OAxqpspyisTseQSqr3KHdTMtlx0BKL/n05tiN2cCaMOuGCZLPH7GeY0BWaI7+Mi78fBjS71nHWmQfdhvj8tTcCJ06iaZtwdC8j+M1fvh0v//Xfwdc84fvx5j9/N9pVbj2sZLkW8wXuedH5+Ms/fQXe8dbfwsUXnodTt9y+bKd3XUZBAJFz0IUoxRkq6Zb50SVFSrxBaA4eY0pzcmNz+Turp3vWmafD1teWXdCJdoZFMXLz3Ez1RvEng3aTfRQ0JRsFqeIxAaNpMAsGTAyFqXkbaHWASDl0dATIBZcsI2kijELgNYzVdYCkrWYBwvFkG1HGdwSdiLGYo1WOOKcJXpl97ILdG0dxmBzVjx8/CSz6Iicd/74269DuO4SPfOJyfNtzfgrf9X0vwqcvvwqztdlSJRTLCZa+7/HkJzwaH73sDXjZb/wUTusabN5y21KsRrxfRhZaKopE/BzhNOLocxMKSY1WCpsx6PU1q6IWKyx6sRjSIvIWd1aN/rnTW3QaAl3XM70dTdjVsuYF4YN8AQJjkw5EMbFllrYPWfI+mE9g9+Lqompj+1n9pxkrUNl8VuKvqsUQdxQC2SWP1Yhy6WgFZqIXr/bL4tHLEcqjnzWyMDbStA3qDvE5r+znc+zZexrWDuzHn7zxr/C13/w8/MKv/T6OHj25VAddfZa+73Fg/2n4iR9+Fv7xsjfgOd/9rVic2oRZk7dkaIOPdAIzE9XWWJME00rpWJZOrywUiwrGAFgIuDviU/ACouMa69Q+CzxafRyjuj7MT7PQ+ZaXXVEzXV+ej+3dBUot6IYDvSRkyLQVprE0zV22TlnJW2h1RlU5vEkfaWWUXexaxMAxwGCiGW2EdA2rJg07/1ohBf2ix9oZp+O24yfxcz/7CnztU38Qb3rbe5YyYG2DoSf6RY/5fIH73PMCvPZVL8F/+Hffjvltt6NtGzehE5tDhWorsoOXmSykMLfpNTGUiFulgufIFxwY3DOgoDGJlyynhbPyy9wVeKapZAgm7rNB1DM4oHnjAjq+jHYRtShmLAaWjRXzVg0qNi6TvL48ZcHRtOCCZeXGFMwz6laoBYGXASvm21TygFYQpYiyiHVlLLn17gqw4bhUhn6p07F+9hn4+Ccux6Xf9R/w7Of9LD55+VWYrXVouxaz2WpCexjwvO95OtYOno5Fz8DZtUy0sZIWmty3Rh5DMCiKHVJFowz18aktR5wQzVGRKa3MJ4dpH8EZI8lJaXTMQxKFPEWQENKWSrDiZF2rxVT9e/RUzzegSbfaysjhF4l0aShSDXH+ukI8YYUyZqovHUSxrdLvNiHOx06j85ue4LsUqcdOvsIsK0ksNueYnbYLawcP4g1v+Es86knPw6+/8nW46eZb0fdDEkQ/8+ABnHXm6egXi5zXWblL8wS9kMEsMAsdZwXB5RVOz8J/1roWXW0/Z4qr8GzMq+M76+ak/h/cXl20pbuNFlVM4VPJfDJlmM6ZLCGT5jIy5Cu5BpGHCq/Cbih5Cem4MSV/h7o3CF8XDqoUMUULVr7mRb3jcKyFqRjVnlbul9XasDsKz2HRwdsGDwPR9z3Wzzgdp+ZzvPDHXoLfec2bl1Mjg/ALhgHAULDtHMdY2Y4qnCNzbC79X0F+FhY1Bee3CPa61d/AKk0F/YyQxarWzFpUu8aXkyFg5uAIo4pBBHIpqONJRGYKc0Z/d0nFUPF1TCmHSw3oig7KdG5RhIiVbxzTN1dPC46ouGKIQG7wSsewBDnRSMTCehi+w4YtZrFqdwIFnFDNqfXRLhZztK2h3XcAZx7cHx64AYh5vIX+vE+i1RmKVpkjrZhHWhgoRp25GWYXQwAwoQVHbElQBBcc0gWa2F5Y9qmpUDtrrExDsMmGRxJ8R5OeA0MW/b1GUwxGVRExpI9FXzoR6AwRPPsO3lqR9BYKpkcWWAXEk1H9SB0MhauywGoD8Xe6JLT6N2zih0lbCp+vOpAWCTCIfobx3JvYfixFDBPECfXCQRw9md7C5vk2uakVtUHM0XDNormQ5v90AkIWUp1y1sIKKjMhTrdGN6flCl5G5WqtJ1bNJWNMFkLUEAG/EFAzmUkV2yNWHObQFT6jTEtosDLhtybCvCaM5tMLC7kgYnfqX4Vw+P9VZ9/kbyOhqZyuCVaXowyDir6nY1THmvMRCxvzRiumZgp3Ddr0JubEN5xOjvBu6BtkNWs+9bNklGcItFHnw+IOMacM6e8hRdo5xAdzrPvV1DfNPGXTRX0PhofeXup+OVtthd0UEJGjo5DoUrJ/ZOyJfbGq+LBIBawo7atdyZrgW+1sDroktk3acvTYcWy7jsxn9w7+Qul4QJdTBoMlUz5xyfi7MzVDtNKJ+bjTlE6ce8oYlJJi6YikNWnmcuo76yDmLjBlppU+eaW3pNAarSFrPaOsR2amzcboQERhvUWITGS8AofQQnjNR41oLiSJAkdklYFbtaKoaTHXHyG3y6Gtzm8oMkETJuIw4HPXfHH7iF+RAlAnV6OfdMniiZk878gW3Hltm/nY1Z5jfSto16O4K5ZnE8MCixGF26Cjag+XgAmny+dPOB+sfNHQWMBnrfr4vWVFSgEsD1mSXvAjD0la0QliYLc5kg5jl8zzB/K+8YMDatBpVu7csms2kTMz5sj0UVodnxzsNr2VzIJIvoO0RI3VPHoBemHLgnZpBf63bWmgnty1CODIRFYgl95J1wlAqjl9DSY0lF0Dryalo3QGbwcd2/1xhoUIRaHDnyXzV0hM56oT30Cia5Xz6Aw74RoqJnOKftClVHRndHkXynfOt+ifBgx34jG7I1whwpRiacVvHtFYX1+bfG0HTph6qweEhyU8SouFDzxsFYrjrcEcR6hxwbeUYLGAMnh9cKaUA25ZKefCyUsIPzIjM7l/QOoAdhkoVPrAG1zDjXk1qBaFatbiR9It4MSpwRKOJlY6hpQIYZFWhTwGbcplDXZlXhM9pz1uWiS1W7l1DsLyzDZOjQ4NXngwhP2L737ulkC2WpkVuTLpHpJzARD4zPHKdYLDCV7WL9+qx1N9njQSyKhzCTKdToRT04LBk3CAHE89m4FnXcMk6JmXuud50DH1AFQVlJo6eCQfJo7pS0dQHSbGxcAAEEQMlKpbJ5FLL54hAlkYyqUKjDD0f4PthG3LLd4OtpMUCPlE8majxBVXX7ctDkidRDdDMYNnOR0bywcKp2bkJFuw8E7DpbaDj1In2Pn2suwsS10sohh4C51ZCzIZkewlcbyai5kRtZyF8AopkaGoQaOhbd1LS8dbyGEZARPzw7L1QsD37ki/uLMyvMqjRfkDqxgaKdmLUZJ4B095m4aLGpBWUBoACYee2jEWODCkSjN4g1FfNGaGokm6knxn6LnqUzKs3CLZsgAGFPOk9LIKtoP0xjHmxFKimCAQ2WCn1eSaJqyf+hbqkqU+NH2HK+C51IQowGf+FGNlfoXV2sMMW/TyDKqBoOKHXuQngJlk0VrblraxFSyiVY2VC8UkT9/Je3Fie9f+NcoWm7ahQx2oA8j5aU+0gVjudC8tU3aFU7qj0HBivFkJ40YCHPPJ7rUO/SaNNpUMlYNZpRVFf8I7LkcU83aDlBNHlBce8RO7kfVWggn1k8GMYYNkamvWW6ZQG7UoKK3buBVuxx0u8vQGhZHjTtGyifexiR+gK1Adh5y1VTrVmQyvagEZCUV61LvLk95WSUfpW8aWBeijnUiUsVAMQRVbCys4o9sgLA/6gg3Q+HuqWhxekLB2RKmSEWUU3RUhRSHkj2wiMMmgYutWGmiOE9+VdhBDd7A6qHmnWofcAqXdrrXOLY572ZyiOpq5GQgj4+YwnTx47D1ptgfdi1rbcyUdq89yZC5a2Vml0IQsVrh9mcof6NgVcwdQinsdR9NJqWKrVkwCxmffuKkIAa1jSzH6gCu0o8vYIqk/kGfMtYQjMQdublE3GC0Y6rgOllhXMFpA2Pbt7cn1aNV94Kmq3B4SJCpSOiJ4bnmZsGYa7+ib3vvQbIs+/xYYO6Nau/ndPxoc0cpijxEUcIRtc9QJFyCj/Z/loQLoZ2cQd1Sod4KdMH6+RoudnK/oMe+Nw71KJAMXl35iuxbnHGOucudXdEmGyeBqETPKlWnRZjtr9+70n4vUOnjObJ950DuyunbwOAliqI34WWh4WcWWSnVgtgrQNdTJKjIKKnxjUVfTfFgv6q4AnZIMfYP4ubLcmQUqhDoAZA1qTAoyORxaD3WtmFlL28KoA22LTqPVu2YZ/TJnOJMYVxqVnLQro2+RSCNYafBojuU6WZxtWzA6rTWBsoxTViGYPid89e6KItYGqTw3hbV2PLGjzVW47xn9faWgMSOBSshjRhTloyvekq21nOyJ12PJCsMXjPniEzmL9KcXWcCCmdvi71SjwuaQ0fLseOQblhaAiMJdxsxx8hX4NjlajZigsNBPKFjO02jmlyRVAy3n54W/NitP9c7k1BbV/oL4EbeqLlkCMGYesVEIwZycpYcMq28h99C23JMOhXQpm85fjvltmPDQzqjqocQq22jBGAUyWVSJeJa5KkDZpbUy+3PBKsupLdddk9qLphoIud2cW7Dycyw7YfmSwrgO5NhQ6G2E5STHtGBiaUJYiTmTm0QOzReGY5BbIQ7cSbCmw4giO21HwZ41jGcVEVXzkhV0RVaklQK+nmO8BX6YaQZZimIMCibQg5m5sSht4oROmnPJirznOkpGLxQJb8CZMHfRdLHI461Qh42jJQV1Q5lv/aYc1U9cEKxCYFlPIiM5FnptqeCjetb5NmnOOuivger1YUXE82QXOArizoGNelOCQXsiEnm2ys2LKRZ3IsqdCfWHVU4JBN564laPrz3000Qlby0mG6FUH4+nmnIvMj8jUGDVRHOSdWBO6kDrNDepT+/Do9Je6viQhqxXf+tQBdHHqMHAM1b9T9Xp1fw7m92Ya9JQCo98Xph4nSnqYbJpKJMxmsq4SxMHJhbYy51orkw1JVCxcZOHwqptayXSm4UBT68hl82EKhvNrNy08HbE26I6bmJF+CGi11wbddPmAxnns1V0MoMDtc/kN3AWCso6nGq+ozPiI+XAnElsavSsXrmrPjTViIuRKEaeUWXHjQNRzMqdVZRrhhS+hvqQKStHnbMAV47oNcQGam2BcpvGCrflYwTDz9U/n32XQ9ujKAEZMPOStoCKRRIciDjeUfc4EOgzNoACn8LChSsca2R0ESm81xkgOB3udfOHFphqphChTK8gCjvqwHVYP05b3iNw41fHgj7jNNJT96fuYKPw3WqCO9kYsJDW9ZIGmQdsgte4D0dxikqbgLIhWNXucBMvWwVgm2gPb4fuWTBzN8ParNumhV6CXK5/q8SggL2Wd72WKmxf4ZpZwTA0KdyjnTWc7K6fP0xKqnqiOiJ+sHMThwI9cdImnJAmy8Km3qk4+4T7m96U4LT04IxVEZPi78y5AeHnBB3TQ0x9rKbdbSwhQKMzqsxGj7mggh4/bn/vQE1+R+k1i0EWJVRhGHDtDTfjzn1REjiL+r+TXR9OPPoq+7vKeKvntWSUQKj2y1fRWPS46c+NOB5ngndrqlPOgFqlfAzjayw7z566otbITj3Sg/ispR7wVlueebdST5DQPpJZUnEHRUasSkfQBoajf01JAjF04sAdcjUqqB4roHsFzx2/2wYV0+1gkLoqFEXFqJwGt0k0ndk8h0PVorXaVNGFLkx5ohw+dvrfprICqA7m2nbxI3C7IRK83ty1xJ69jJhy4pNpUBS0kISBlZYA3fxBAaGoLZeJA4DO1LkbYSLi7WBZ8xAXzIsAKjuXISLsUERmSw5xrKYjLihHeEEfZdlBKxgdE/pdVkn96mIHE8qME0R+WIC6UDaoMm/ZCooqK5QDNxcab63BFXDuEqV4N1bwd+H0UKBNN1gAr/G3XNBQ4TuxIpA8tQyE5kan4s5zOir0lmwuD0O9M0YtEBlOP3isutRoEyxmyicZoY892S9WhxhPZHEFS9PgK+514eTOYDV1oIuU5FaEAUx0G+P8HLc+glinWCUZAnqlKnV1pUyYuHstjZ9C6YweYouFeSklJ5vD5cx+msfkRSwclU22Tpt+uL5LaG58j5qyAGGyoWwWUKcv4Vvn3nnUt9/hFvM0XqtKPOCU+tAWCfSE9QYLjqH/1zuOndgZLIhQ8OmDoWcdbl0qlQueJQC+5cGkHn9YpYRZLCbTLI0sQAJ16XK1DeoC7v69xFgoEJlSw0aOXor2m5OIE0RsfCJNFmofcVwhi8ROj/pJqAOqheHLYmH70X2EFCLbTvjJE/oVvzqmyvY24dmByiPYesRqQiMNWy3mkmEIAnccO7YlM8jg/VUYBRANdaokCtubyZ03Fqi1wWSfqfgCTdoMbsLc92OYFnkYeU0m90pk0Dpr3BBWYeEmy20n9ZzFQz2Ngg779lz75Xcb2kRPTDt9hkAUCjcRMtgaUg/Nr5bRuXEFAUdDdBdZFbgfQ0bjCwXl3Ju3RyjH/LdOo6doouWy9nOAaUk2hntecJ6HBQNYTdB1tHKXTHz5ZLEpHXqrQyQPIbMommvEw8hTR1pwE6r+qs8cfcHFr5LKa5bsZ4ymjqvOrBgQP2dCuBgyfFM0zbfZNYNvPLrgDXzUNtcRkMaDf0zsWU9RNAdOfoTMRUZS4HG/xADRydEGVDHx0SWJIff9V+nbTaIS5rJel9kOxKeu+LxHahg2iUnUqRZ1JgvRCozYwiyfeYZJjvpNCzTNlmChd7/NR7pVTwbz9uyWveBzIad8nBIiZTxHTU7g0UAJ3uvQwWt64liZsioA2hUpl1XsueAnslN728T52XIDxEnpartU7L/0teHYX9qJghuVh2OfwU9HhhRHI47dadx5i7zTQqRb/fcedz9nOrUxJL+TKuhGFN7mNh675A7anFaSmbbbqZHwPHktk4l8QGGyPh1dnaNUYG/U6n1UAoBppVND3oCWmkSxrm9i5m5p7KX00aamAG7gkY5qOnWvGf32EHxBVuB5WpTh+NTBVO8pZI4GucUz2D4NsS3Wi5w4Ua119671id+3St6IgpdRLHKlEMD7OtZRj5318a266HMEtDBR4tVA49C2JcnlWJ7K9JhPO5kJbkZlMWY3ryzh4Lirvo4LbLTx+Tdu/D+yuZN9m8humfKZswB1RsHoPkkSGgmoRbI6C3udEQ0xyFwbhRIg+sJGN7liYR5xW9/pLRe38kSmd0PT2ETrvDwlvAoni4kNSFENJ/a9NQptO9i8rEyvm6QijlUYh3PNglBQ3n3eZVhyZDLptej5pCmcMvUt2lKsFr67jhG4MG9vZ4C0vgV9gQDYyZq2ghhEARnnzwI/+JkWtZb15jHnUdjRQhTIOVzQmuN4jXWVUJvKIXcWyvwAapW5t/q9nrjiqusqiFBO8uOkjTYOakiby7ONmG4Q36ndKUWrRRhASP3aeRTd51CKjshYUj1y+LGYibqJFCuRdHpnADdKZzlPHkfzLGLSMpPYFU8w1mgj9U9zR2915PSfyTjQKPNgyCSmbFdB91AJb2rufMUtoCfOXmxnjlc79ljxbjcTfZd8UybJSQht+9A3nF6grGndCJkn9Idq11tzipXFnKdQzDnTMhwZKfER+NenHvQ8D0ePRRq305rA6J+7Br3EwFvRVxNtRBahk3CWPLtTh9JqhKIcEabj6CuKI3NuzdDupY7YjB9oxchT3i3VPVYESSyKChKusqZ2kqg35X+h/quc42ZWJ/ZIQ+HQ6fsnoTJWkgUrXGJFzkApwa6ZZqGL6f9piW7aFkIgAS+O3sXIQaTWHCuGZiXNyMCUeu4I0VMmolSDg4JoWUX3JKZwFjjd8R51DDel+IzKd6WvwrVZ4n5PSP5+3l0Xoqh5yhvmOTeWKccKQimKKMsK8voZDIiaPDtLNSqEnK37ycTxE6cmUw4LxV/TLC2WF4n/wRJ5mAIzJl3hV5v/1CkMiwUmd1cVU3PzRBOnRzxJsymrxZpjHHSttPXp8mh6aYyR8Sec+UjeSi7DOnAgp0QXKQBJ0CV1DL0cFVzO6+EZJ60ab/zIl4aXdlXmBxUb06kWIYGTnlZjLk3xWX12It2uKJxW9vOYUcSBc655/rln+Ry10ucjAWtbzE9tYrbW4S6H9qMfhqDCavX/ElMj9ektulmLU/NT2LU2my4KJ8inVtn3hQ4mQ0+mUrOoUJDlJkG1eqFl5X4DJ4SJ8r1284PSUNJL7xQ7Zxi9McXUmElMTttZJofVYzvOyZUpycronp5XYGLfmwcwRZPaIoURMi7m26c751ZMkR44mec6ctFAfPKzV5VQcYCP267F5rHjuN99L8brXvUSnHP2mRgG3jnvxG2+BhIHD+xbPtym3dENMFOH2bhAAyZOcd+svboSN3Xgg17/Ownlu+YY/DUQxeB1FvTM6aXe8g4h3qlzqGtjp4RdXDVGedcge11OrVQoNBYYtzR/FGm+7ioRL82UmVual09WBncWFCja49UEpjHc7Zyztn6t1eV3TYtffcmP4iEPui/+3/ziMDVM5v1v/GLMbWoLIv9GPZelOGWZ3ntpsTgAK51T8VPJuuAKBdMBB/QDkdVQ1GkGxRCpx5RDKXvRYk95IxaZNNDdXFO/F9K/5dH10b7NzKRVq01GicFp6JR+dOh/18owuAdYlUQgcPuRo5humi//O/Q9Znt24T73vBDDMGDoBzTtMp/u+35Z0LFIVzN/IchhOccxGXht2ybYCE8fSjrOlCUNPBGLlKVoOqhX3+E5W1wFQDMfi6hzoChlmWORT7Ua8XVSrJs79+AoOF+Ym6O2GhlmvWJeBEHmHEwX8UPp8oStTssFYJSupArYpCjOAs+1neC2rKcH3tpuEgAawyFuue3wxOtmQlfTNjh17DjuOHoMTdMk1aCua9F17f/2CE1xsdW5zfKH/cHu+OgiOJT8x2NH1mH2Jo4mdGtF4c4k3u7jdobrEIp8E0s8ZVBoUmJh6nvKb8VoUjhaAY7m+8RwsFkS5ANqA01EBK8cZGV0N3Jc0KbOj64pwAJW2zo/3WJK1oVBN7lbzc9Hn8J6gjp++gZoWzQr8hBJNE2Dv/27D+Mtb3kXZvv2Yuj7fx3oaA3apsHmkTvwbd/xFDzuUQ9Bvzk4/8TpAeBQK1gQTbTqY/djtSoSxNxz4Gj9RjUFzQUYFXSIVts1arcI5Dit6tXp0qXLYKkTZg55qNfhqS1OwRgVTgklWqH4NpJZLBBzKoQkx2cISZ4iHYq98E6BzqF2IAvHcBbTF6xPrKTxs8YNUVnbpYcyDETXGf7xo5/Bb7/y1cDeM4F+CKQXTJ/pmh9aA8xa4OhNuOiSi/G4Rz0k+Y67RlCwkWDtFIsAlaQ8sUNnFQJ3ypcZ6zLfnTGaH/+znDM7BzXL9AznuROMl5Y5tFJCg6Orfoj0ZlSvQBH5M095nOqEmQqtyGsmrgApRUJwsqW5k8Ai2rCVDtx082ybHJNlsVPWhGliRXUkhr4HFwsM7foykgw9OJ8X3N/T9u5Bd+AsrJ++D33vucW1cdoInS0Dw4Bu1mEDhj2n7S4gRCvwdAaGdyFsmjdlmCu1mgC3k6lg0hZRyLacB5ROr4l+NDKTk+HEd6bIJqcnx5RDIyulCg44IagTJb5zZsXcss+J/W5ivUdg5goBV5Ah2wKnlqnlYjFnVtwWW7adMu+mRrH8RWO2tobNk6fw6SuudkfiMBBd22B91qKbtSAbGIjFrPV2HwA+f+0Xsdico+uJ+WKxReK/zQK3AYv5oojMKeExc53fqT3NAnY1fyjA11CjFp4VNy2czmRwRDOpMMwPq6tWoQwgWBylUoNOh3KI7Kmaz2cVI2nROtiFAdaLuSt9GxLe/Lw4Oou8E27CxURNyfGHtQtJIujr7LyYIieLO2fsboa2bXH85ltx7sUX4tu/9fEgiVnXghywb+8evPMtvxV0t5d/vcfdzwUHollJH5x39pnlW1X5HnUCKZVcv4W2ne+gbsHHCqw4XYx0WLU5TYwoPZAXu0Zwg5MhoA+Q6mFZbU/RXLEac+XOpQnambOMJ7s+jU6D0Lykk+WRdM30ab5dmoF0ZuKKOqqmlEcWaGiY6eSKI97TG9nzTqYc9SKSoQDssFgssLj1y/i2S5+EX/2lF+Aedz9nCcM1y/fcvWsdl9z7wq12Tvq8yyKRIAdEKm3h6DVZ2JUuWNs1/E3ZcCEFSSml+I0T0x16F7tC/8K9l+gUajdRC0GzMs0r2uMUj0zLAa6rNT0gzZHMivOYqk4LOCZVEP9DrYs/ykhJ9M8aHXBt8MiYJhnaoRZYadt4x3KHKUcldpkZuq7DqduPYP/BffjFV/4sfvT53wEAWCx6tE2D+XyRANehH/z42ioVsMZgjaHve8xmHa685nqgH5wnSUmlC7E6LRa7ExgOMcG/Q9T4rzfFcn5cdBYZoDfzGya1uVhpaLsgxqxkK+LnrgspU1Fxs3fKpqLLEBjwv7KcyO1pSsuexd7PeXsQ3GP+EBYBdWGqOVniJEqiBBSGYsbRx6ck+XaOjJFouxZ9T5y6+TZ845MehVf+yk/hvve5B/q+z358jWE28iiACIoWX7OuwxdvugV/+94Pozltj0B2KAonouSqFLn1jmYKJ7drhqQhHAtdUPr/BYXVCku43M+wYk+a1FcQ2748EKujVxUuCD1yw+otNx/yzQIpRI7KfKFxii93h0r6GSfnokgRwqbPf1VrG4jdLLFRsIoH9v9yhwJL9ODoCayvd3jJL/0YXvyC7wMAzOcLdG2DnssC8Jprv4jXv/GvgK7dFkGxxnD06DG86S/+Fp///PWY7VrHQN808Me4iIMzxldpQA39UspgKqWqEfiKuiZ0vrShZjmqpsUUkA7lGVmwekSUyNAOomkmboHdKWiHA8x9edlZpRhJaYQk7xa1oxCmGiJIL7ut0MdgxBJlc5imIIpi6FxFeXT6fDkfhzVxJPc0baIoXOW21jQ4ddPNeOhjH4pX/ebP4CEPugQDCfbD8rqbBl0DvP6N78ALf/bluOnzNwBdh0KmqDYfZQacthvd7nUMw1CkT1XsWSbtGeruhEebbZ9Ske6eeZmFirC7LGZXw0gjOPKlneC+CV/E0UrNgwiU6Xj1lBmtSdTHwyJcGMhJMbvxVb95OzVM7TYrMUYtCIM1rqM2uW2cu4TaZGHxjG2q9i+UM3eCzWU+RIvh5CksNjfxwhc9Hz/3H5+PPbt3YXNzjtmswwCi6zocPXYCP/1zr8Tv/O6fArvWseucu0hnjMJSrGsh9f2w2hxbT7IwzAHSNSbMg+LbsPdGtKI6kziCSKq5HQTtEwfH4MhDDt12NRDl7K5oIQLeFiMtbHqpNAtkZZaftata4ZIiIoKAbECwQDrHWYsVfPAZzOuS7ptxRowWDGkkx9Z8n6FBEBwQC6UmoES0bEIQ/cjR47jX/S7GH/z+S/Gohz8QJND3PZrGUnH47ss+jB994a/i8k9+DrNDB5ZpyGIRpiV2UHnG3vI2Mzde/9+fpFupncbJm0JfRNrOztTJLSY/KZTEFAN1nOLMkMeppKiEnuBend8NB7vnX6I6CRpY3e6uRlliYHip/oUzfRT5LiNDJNZCwYJwjB++9RHaQidIzGXcrvNeKyQdLmpbrR2FlQpOxpI09KxLn4wX/+RzcfDAXiwWC5g14EB0sw7HT5zEi37xt/HKV/8Z0A9YO+MAhn4Q/cu6e8BWC5yFmjZ2QK1iBca3LQtC5dHQrC7NZdlBwaLrgAPczI2XmXQ4as7PJn0NE0K9TvFXjTXUzz1gMfH6OxdJpbiiWgeIDkd9+Cfv3Mi1sFhjREN4yQezHkdmz2WbA0rD0gRZ8fOHRUEwsYCatkW3vo6uMXRd7t41TQMQePAD7r1KCXp0bbt8nbbBP3z003juD78En/r0ldh96BDMDP1ijrbrivb+1l2+YJJTja75gUfDphJNaNC1hq5rlh3Bqc5KgDDH2VAV/8nWIXROwGCsb8xL4YaPyErh6QSEZLwPU4FI50gdopHppooCdZ5wjUqellvj2lG0KEoemVIaLZOFgXYN4drrPruhg/oM4g8tVFMGPDqZD7HegNS7vLGxicXRL+EoCBw9js3NhcvV+rHow3IK5Oabb8NLfvXVeNUrXw/0c2D3bpy88UtRkwB1L7NQ9of2+fY4Yqz+tGspq6FrgRM34cSJkztAeMzBs3CQqrc3dh0/B1ixgOjCOvSelqg4dRS3jBLFJVNwwEDsJudCtSsanToeHrXtqtKY+WpFnUD07hzKLg9Y/5N1mMkg7hirehFitKLsDAb2zE2CmFJ8w2O+Ci940U9gtmsX5vMF7nXP88UlFinKDVz++eOfvAL9fIEX/qcfgjWGYRjw/7WvpjEsjp/EIx76AIBAK3h03X9GJ/Mz/BbpDLpAGdbShK6O42PQCrWLqhClBWldz6WmnChqgOQJSx2CGQvjRCTg5/e0EFMSO73UqqbNCfKhBRw5pPjmFYJymzNDiagduQJoWGx80TPNRmL9A+93L/zGL/2Eu6HDMCSu8vjioyLSk77xkXjSNz4S/6d8cWC6dopWoZFFzm6ySilmmlk/LkCocrp6102U7mYxW5mqI6LxTjkXUqc/gI6i0Snu7CNbBtT1KHKTejX3pFTljjdCHQJ8o4UWRBZZAv1FMRdwRzOWip6FHINhbW2Gvh8w9D3atsVi0aMfehiBAcSs7STyCqNh9X6LRb/Eiq3kUWllb1ukw8ZSLoJTnY6pxMOmfTXH323bFo3lzzKbdcVEdeAGCfHL0n2l1CbeBSSjH5HAVJ6cXqAGEzTjmosU1T0WkStdO3pMCP5OIKQWseGAuKi/7DpCOouYRqmCoHmFr1DogoQpGbpploCRV3IrrvDk+YlTuPzKa/GVD7wkmfs0ADq0d+I4b/B/2tfI5rvy6uswHD+B2YGlbIIZQpfAe3sn5qSc+RQ83U/pi16KEsqS/Z4f1app5nAKqHQiNPo+rKwTZi6HmphbMKtzbRKzwjwGKGsTU6CcU3YVlGhbunM73XATDQ8GD5Ao40LzgD4HNOtr+PGf+Q2ctnsdD37AvdH3wzQS8P+Tr4FEY4ZPXn4VXviS34atr0vRbU7FyJMWMuxKMbuM/HWho6vxK5ygkDw/P+jqU8XYFleolyH3iNwgUwcCENbc9VGOemQiDAIZuYFFOS6blGeoyaWEwYLQIg/HYIjEbnotaHRgC3CM4oO92JwDBA6evi+lDjXdupL27ufPaLYzkl5VZmsrupBtgzfbBHvOJl/LzHD7bUeAxtDt2gWuClmf39q0IFOtryYPx1QGTmkJjvqrIkXmGyEh9SBKn0Sd5jc5qa0a2YkuNUES0C68ZslvMtfC3PFUwJw2NasmyW/EKkW3QiN+HMbMu9wm5ZC1ADShM87W1wAYbj92HIXGhtuBDHrVlebdtJuPr4RhFSA25qJbdIK4FZ7u+6LFtljhu7M9u1cFbwBlLT4SuloKEa2SZNhQ4qIW8PS8gCuybcIdcSdyQD+8GcKEbYgDH0xhO6s6F5kqZqrmGD07ip4/46KxX3DSzpQLysdcGY80VTapqiMVvqismeXAlgpFXDZJUKHkGaaTOvNkqi1/iRUvw7gTqnyDiqZctfrcWaQfl0nNIzALiut9M2dfXaQh0NNJRuAkx7TQKYbVaz6tzbwnod5yehcIraGsFAjNuhwhxyk7O+YbFJ5LWsLMk0HHwn+8a61XbAowUaA1JhETK08GC+81knj8Tat8GEbKbHT0shU/n1s0QrwKVLFptrJck+g3jP2AKQxU7x1jBGRywEiKQ4JWUb6f2XuhUWYs5RutfJ46Epd9dOD8u9P0duCFVI0SHN9HhmBTyirDAq63lIGAhuaZ/U5BFPXxH5qeBaWa0LZWEP5+yvHjN0lV9onmFgyLAd0KWA+6rmXsZHqVoDCpYaKyGTwUtatqtcaRcAes8nMmxCRVSzU5Zi1MCxks3BM62N1FNWE0ygeo01qdTQQwVSlE/23Cy+kyzBm6z15bxBDDB520N2lw02vJJr3yBP/mcb7OKrteIRlPOfTtyVqXl1t1glCC71rgEVavqQIg72aJOc3IUrKUGxBW5yQzP4lsVinDAgc7cmblGNbq3FRM3JR0VRKmpsTLsoWHiLJAhL6VZF/jF8cGBIRbbHlKhYhmTTu0owlMO3NzHEp0EiiPE3WB+dSNQVZ3HM1SPr4FvLuJfhYMkToa8xa7jV7rTicfOHlA+3zXgvyUoS4ftSUmMCHbFXcd3Uyb5zzqcKb32C5N5HNkMR8tNNc09cKuH1fex9xcgLfQSxVnP0e9tTTMUD8enb93XadxC0OikBUxmhzRdSLVCo6mzRZtXVvWJKxM2aczIif7Knbgdrr2IsyAJmwp18woCY1WaEHDJlhVW96kYKRDHZ0yOQlM2GteDFKnw02q8ZrsmDsVpmZQR+cvsnokTpVgteaeVR/QVr/tD3PlrFh8HbUXLp5RsJuLiZFFLsfWi7eW4yYoFDndSNbK2u4VMU6Vzl02RTKc6rxeRux7xMhH4ynzXeFxBZojPa2oDf04LSFRIeWdRVwO2KA+B07X3LFxgoJMZHn6XqiqRImguQKalXl1R1yJJ8vEItQxsVgEs95qtsoKiJkeKgw0hpNKv1c6D/hY45gsNbdY1q+N3KJdjlrayGraFx+f4kujAmxRH7P8ABZ8wR09YLwvLJ9xmQqpYZSh74nmjANLgUBtZzK0qJ1yTdCLNPOFYDSQ1LGsWLjRHfdwykwetYjHs7xxzCzc+007ypbsTvODt6m0DznvhKC5vqemYxVnc7edrUK2qmHdfiNDUARO+4OTVay6miNTN6ZVp32UsxKHC2xlhhkHm01NiISK6VLVIICTcS4//pUyEDW0F2LZmafvQ3PXMw5gWPTL2UrkSKXRwI0/TbhjsxaU1GWAlUzcygVruPNKA+WxiOSPKJXBZJnjeQVW2NWRE3ZtqKUxBFYytn5Sg+7Us4nr0BokbiSnEiEwY8TfXQEVaiQjq4mOiXWean+gcqogMSu9DZwj3pm511YuSJoeJ6cHmS1XFX7iybzh0gqFGhY9zj7jAJrdp53m7cbMgkFamU/Y5KybKurDWSKzaOUyBgawyOHqYoJFbliJPEVuXUj9AeWJZgWWbaFjRrCq4OlSCpa5+HZoAWvksVoq5Xxmpl1z3QFm0uEd07swJUNKbrJFipVMoipnj4WTJHhFFTAkCuC1PMedUaioiTLSNzlgfdc6mvPPOxuYz6EtcD3ujRFSsqoRr8MTFSpKOTTrN0gGWiP+W5/psWIaOg5++h/3WmyKr1uFMeFtQEsMcbTIYIScZUWb3AjjFJbro58n5dR5KS6VsrpaQTWtorSjZdyOvqabhBBLy1GvSJo3RL2zb8LfYQUzskqf00PZpbxDytvH+725wP3uezGa+1x0XpgS0BtazgTosanHeX2B57uUZJ0K2itdco+iCmeYOWVxVJYTwdW9Dif/W430yoP23cXx5m1JJTLfHo+FszuS6XFUzQ9hqDZvQvpcO2LqRaKJ9w1iKuC5K6Rt32W36ZwvNWcYuDXqRajMO+bTYYSMPcKShwy0R6A22eONv+cF56F5wP3vXSiD+gqL2ZYi3j+qm+tEfquAf8U7LKuws0owitCgOw1YHk8RNiw6XmKkqRIMRWyzcHRbjK21FCmkUJTfjRPQFTyYrjCucByIoqx0J1Y0UqpBbq6FSinefRLIKeQDEyatpoMiscC2otHmEw4BG8wjVVYeDh7jF5rDhReeh+aeF5yH9T3rKxPIcCCYSnx5sTxICzLyo6uVNuHUeijR2puQl80AwgoYL3YctcsXKRQMrXCqWArqYpVFYsQcXaIOoM7KpRzRfFzglri0b75YkbOG+wSZLA98YjqBwhz56DSYJRLqhAm9LbVVNkea/jS4s9lYtwPJKFlUltU0yu9um8LEVSpNfnKx6LFn7x484JKL0Nz7nhfgwgvuhmFznieqw8J2jDHb4knUIek8PKDjPLGzx5KoVIS7qkqSz1VVNN6NuztuRmmrwQoqUEjZxqLHwvC21crLcIRbFNbxWaNBR90qFecUPGOBjWbjiWW5C2nMHjVSwflmWRijqiAQ45R+um8qvGjyzAkHOOQUxwvVR0dkSjPNn+JylDFDwsPGHBddeB6+4pKL0Bw4sBcP+op7Aqc2YKOZTYAtHBdJ2pHjmE5sq2qA8PppQbzVKDubmZgUFPnz3CC3zesoxHFj/ZgryFYrHNxfi68iyveyqhDt1ECRTcKFLBjNptHR8hR+1Y1LUBzvKziKATHh1U4ajSb4exTHLIV2PRpljvY7nXPLNQQHYLCkWORgXZgGetcD6RY2ZrD5Jr7ikouxtjZDQxKP/7qHAyuxQL/yGHjNAp6HXV5EQcboK4wyVxyaQw9MBmfHO0ip0Ldyai24Q8F+DLFZZJ4TQ5uyaKgVXn45c7JRXsvDzKciDLRT+k6bUaW5Qo5rFbiPggyMbD6zcLJT5I4Fe2Y0SfI32RzXfKu+AJ1EbvpOatx5LoZNs0+KBparm83AxRyPf9zDlq1vM8NjH/mV2H1w/0ryKqt2qpYvpSIsLGm9X2RpHGQhiTErplKYbrDuT5PmgVWZarGNbgU8xtKsEhWl/q0IRKxtHisaJmWDWyMiM4E+yGdZ0LnW7os5glNGX1ytSYnooueMLTZ/Rj4YJkNQd8oSASB1I5t0CQi8YzMEoJLlIAfikI65YtW0r7FaoItFj90HT8djvuYrM5fjXhffHQ9/2IMwnDiJxhpXdhM+L4oufRH1oJyFkYXnDYOojPCsbxasumxHWnATzYUq9SdcK8tUqHxhVtPWWn+TFWAzbrxc8DF0Wc0XVRHyi7QB1lvfxmkZNG1qaNR24jBRzFz7LTJ0MdXw0uLY64WaZvSh84IS1aBPy1Tq2LAU0hlOnMAjHv5A3Pued18OP48KQM+59ElLy7HGisYECwzYCvthk0KA9KmIjyKsSI5VADZDwbqbOvhtYnC1nuOWubJhC1ku8Zlm9dUZcu6SyO4aKWTxfascrTqSQvPHH6XdPKIEimRAjmVO5GiMppmctiaCo0B4DZWCqiAHEwPQnngYVP61TQxa07nFmnJsxp9vGnBzjmc/84lLPgcHNO1KSegpT3g0zrnH3TA/eSrnKcY8ELmqTCwQDaIumU1UYYxXY2HSPP0+C3y7xtG2rRocNUJNJDHBa/JN80NMbiomBBVrzWqWnBazyvYJRWGUhhjTEqPrIppDSOixbD1VrCSfmIq3kEXkLgkykEFmplhLlts6gxsiNCQLdywiTboq3ILQkMauEqqSpRXmJzdw7kV3wzc/8TEgibZp0CzNawbc5cyD+NHnfTuGYyfQdE2Y81y6IY02tybFTHXsyWqkIXO5mAmgr46yy4eiNgeExcqbOyMtWcjPTU8PiV7RJN5xr+N4v9Wsd4gp1eUMO9WIUL6kTHOUUz3tZHqKfJ+kva9HudHDmYl+MD5DkcytUmQtdHNJT/UNMFvEqi1I4NZOCrLizFvrHRRMRUPTtBiOHcOP/MClOOvMg+gX/XKzDP3AMZ89fOQO3P/R34Wbv3wbmq7Lnh8VYD9MbZVHplWkoEBprVYq2FAuFcKLppbN5ryedY4iaoH4DlfF4DH4Dbgxsso4mU61u08e+tLFfUBlg0y5nsSRftkRW2uTZJPSmnCKTpdMDVrV3MXglEAVK/Z2xZOwxxYKv15Pn06iV2coR9GZxhoMmwucddZBfOp9f4zTT9+XfGuaMXr2fY9DBw/gR3/gUvRHji5lpFhTv7eKGIhtjbmadzgaGWmMEFpREUzNIQZ32ko+7BYrvbf4MgpW58wccmOsoR8lX2MCJplgAdoWJ0y9XcaCIuQHirXnrcLhVV9y18LEpKeLUju1PkhqSwIU2IRPjUZ20qePimC6wnbUBlc9bB2e5VLirL/jKH7kBy7FoUMHlsJBzSoVGfqBaWLDDIdvP4qv/obn4AvX3Yh2fZYMlQxbCBCm/1aE/WwCNHC+0BASeHYs9V27EmGZKgALmM55uviumAqlOx66c80wODcTPS1qMlHmp+52LjoWVJrG7xgLiTancxDsglmRlXDKSKx461UUrPRGxt/P9m+hAJQIqwIuDO8TuTwxuFjUqBhHrJoW/eYm7n7+2fjIu1+7jM4SKBrNcYe+x6FD+/GKl74Aw/GTsKZ1OaJNHSWE6+Qp6M9KhzDm1uMTMKmKMwFpkGmZqR7/Fh1BBweZy2HMfB5tlfTKguehnq1eqUAnqKfQgu2ukqG0lHF+5Z2MjQmjUyMdx6BqxasbfPDQVEbrLfjSuF6CONSOfYEgxZzHq8ZiutTPSjx16SBG9wWTqRBKTUUYrAH64yfwil9+AQ4dOrAUn5Tju1G4tG1aLBYLPOUJj8azv/cZ2Lz1MLpktcAtjM59Rh/b3zVSjs+ZGVrK9QfPCeDTKxqVblLuWkw6VmplUZu4mRpDqrSGa5BXOU6g17iFfh4jZlwKKhjVxEkaUGPRFmAgzz8pq3Yvr2YT7KmgWBpGahy0y0BumhCXSfgyfcoSZadBoutabNx2BM/+7m/BU57waCwWCyfqDowph8t1lx/9+PETePg3fQ8u/8xVWNu/d+mYWtfOcUqlBAtNj/LBhbanlVJvTtyRUrg559kd1R1uaqYoYoPfnxOUdA4SpSgxJ64DW15LWUznNrK5jmlRQBYaFXUrCFTYJN4xj9W8gsymQZO13Q6cvfwUZ/mnRMoyVvS+Y9G9LIKbtsXmyVO44G5n4Z/f/0bs27sHHOgDUko5AktqGHrs23ca/uT3fwlnHDqAfmOOZpV+lBU63KSLozOG6j62FBIhHj4/NJQW1zSdrrAJfsXEzR1x9ZHlg3DEVQABJx1rQoyn77QRE6IEO6CJUohRftZbBGUCpEfSodcqdElWJmRqbdByNEgmVSccwqmpDyc91YkaJ4Kpq6mLJAEDIufsm3KrBl7TYDGfY1fX4E1/8CvYv+809Mkb3WOHTVT+XNowNFjMF3jQ/e+NP/y9X8Iwny9z2VUTZmqKWM18ago8tmW8zgw8VMayEpeXUY8MBabMoh+fQX4vCM8ghqKwVuishaqfVe5umIbfQQE7GdfMvDMBPaqTFkBsyYeOe6bK0vFyOHLZx15AOFXJel63pI5Oq7+6TG3sU4yDrSGaGnzzzIKMA0c3XxI8dQp/9JqX4qEPuR8Wi34pXG8hpzVXFOYixGBouxbzxQJP+aZH4jd/5QXYvPUwMAyrSB2gMstRzKpEyoq6kDsKTecf6/l6gvYmeLpmJagfcj9YiGywAkoz8465ae9E5aYaDh3kw2q5gE3jGmE02Z9nNqGlYDHyOv6DoDujv41wgav6HSn1CslZtTNEFAppqeHD7Tu37j0C4RxE2y4dFjYP34Hf/NUX4unf/DjMN+dF3qwRtHOt5bCDuqbFfL7Aj//gd2Loe7zgxS+HzWaY7VpHv1iEKRIWxKIKYO0QJxat70rDhnFA1OfFWy8RibpmLtKb7QCAMK9SP91UmuJ41PP7AlJEafTuN3IkwhtqNiNACaFGxptqrIAmkT4orhaLdJnLkiwLQjVVdZ/FF0fR1SoHOitMQbuuw8bJUzAOePXv/gJ+4NlPw3y+QNu1zjLZmdbQYEPfs9aOU032Rd9jNuvwl+98H577gz+Hm2+/A7v2nYb5op9IYgWf3CLNiJO+xaiXoVoYRVHs7fTx7U59v9TK1w0xpaU/tam20kffqXMydvj5XNLihA3zjVMrCg1CuSdgLm0sOpWQgedQxY3SvpEjk9SNKg4N0vNM9UTXzXDqyFGcdWg/fv9Vv4CnPuHRmM8X6LoWWyfuY+sb5a6LOsLjov7YP30Wz3z2T+LzV12PtYMHQA4rdfhsZcxgWWxmRVPCRQK3YLZZgJXftwnPgOpnuRPNjdQuD0bq22+lqesIqq3bLejQ7NnyR7d4LRZYLytpzE4URxnwZUxCnum56/N33JnyHjXNUmpx89YjuN+D7oPXvfoX8JAHXrJMM0a3X3JiLmwsCgMO6SYImOXeu26ZfjzkQZfgY+9/I579nKdh87bDmG9sopt1sEbYWMzKRRY7IAjNEKKQj4q0nzgBXn6OraVodkZlCuVtYZFSN0+vvwPLK5JxpYpo/+SHM261ReC81zmpL2ih3WyVU6iMxoWLgA5cCGHfxmJRCujYArcaEWxcyGboZjPMT25g89hx/MDzL8WH3vPa5WKeL9DNOkyqbcYaxeHQ8eitUA/7vl+9AfAnb/4feOF/fgWuv+aLwGl7sGvXOvq+L0jnORpQ3JXorAuqHeQKRjnVqaTSK60Sme7M2Q3/mtvis06o26qRs2qtt5OUg9PP0dF3lLCE2ikmLebQXla83Re3LLDG2vPJ90qh1prxvb+mxho0bYONUxvAkaO45/3vhd/85Z/AU5/4GABAv+hXnCJJgaecjcb3HIaB1dN6iySVJDgQbdfi1tuO4Hf/4C347T94C264+nrgtNOwvmsN4IB+GIJgVKh9R885mOPKGYNWnjLNUE6KO7elaFw06dS1k1w41j1l2uEePTUHLa0XIu+hvj8n0hX5sGaeoEEXHOjbXjShi9Lh56g4+joLZJ03qeRJpddS8M1BwX+EWYO2WQJ2myc3gJMncd5F5+OHvudb8fzvfybOOHgAi/limX403ltZ7UV89JOidIzQxeyxbUH2Xv1G3w8pWt922xH87h++Fb/13960XNizDrZ7F9bW1gAAA3twEIZYIiJZLgkKJ1ZRa6pEviJ3iyGvKFK2i9y2JToxRWNJSASVbGMOYVHf7Jrl087MtehU8/UmuA1qgc62UvGcLIJ1wShU4kyHzMO7YTzBdV0ZBNbN0DaGgYbN+Rw4dgLoWlx0j7vhuc9+Gp7/fc/EoYP7AWDZzl7BdXXR7XCkx5Sj73sWNm0BKmOFQJLtBpYLe7Za2F++9TD+8u2X4W3vfB/e96FP4Pabbln+zu51YNZh1nUp/fA0w8Bso4qpVLz0iijuVX1ctLPICaktcoVAQ3S9E6kL1Rtbj0Ln6GdF+74wopSCdHT5zdZ7dLTZwlg+oRk2WTAy/ENhPoTsfFWbailFisULRtbNou/BjU3g1CnAGhy865l49FffH9/9rKfh8V//cOzbexoALCG5pslDwVU1CHrPbENRJBZcjskayiYenmg0DJJfA8C119+E91z2YbzvHz6BD3/sM7j+hi/hyJFjwAj3dS3QtjnpBz0jMnRmXU6BwEtgIA1VIjiV3AO/grbNNQlUp4OD12+MzqGrXzwTbSowEBqSLC25lQW4b4HHs6aImOY6c4zj93cC83ALnEQ/XyzttxaLFdutxekH9uK8887Gwx5yPzzmEQ/CNzz2Ybj7+XdNr7FYrNILszJK1Sin20A+yxy61rucNJzklkbNBDEMRGNA02bccGNzjquvvg6f/OzVuOKKq3HlF76Iz15xNY4eO4FrbrgZ835w0gYup3bf2R48Y+hL24RETZGvylAmwWKcwnbUwi61LPz8pM9lo9lnHbdnZYNa8BksHxtr1+2gL5aBMCqtVqYfzLT4NJADusZwj7vdFfv37sEll1yMe979HNznPhfhAZdchIvucTesr6+ll+kXPYhVW9vZw22DfNpEpS0f4v8BJ/ZHnaLbAwAAAAAASUVORK5CYII=" alt="">
+  <img class="desk-brand-logo" src="assets/logo-180.png" alt="" decoding="async">
   <h2>집에서 만나는<br><em>검증된 재활</em></h2>
-  <p>국가면허를 확인한 물리·작업치료사가 직접 방문합니다. 병원 이동 없이, 중개 거품 없이.</p>
+  <p>국가면허를 확인한 물리·작업치료사가 직접 방문합니다. 병원 이동 없이, 집에서 60분.</p>
   <div class="desk-facts">
     <div><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>면허·경력 확인 선생님</div>
     <div><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>1:1 방문 재활 60분</div>
@@ -6409,8 +6338,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </div>
           </div>
           <p class="h84-cmp-note">똑똑쌤은 진단·처방·치료를 하지 않는 <b>비의료 건강관리 운동 서비스</b>예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
-          <!-- v92 · 신뢰 문구 표기 규칙(2026-12-09 12:40 대표 확정) — 허용 문구만, 한 줄로 -->
-          <p class="h92-own" id="h84Owner92">일산 재활센터 수케어 직영 연계 · 특허 제10-2490501호 보유</p>
+          <!-- v93 · 신뢰 문구 표기 규칙 — 센터명 표기 없이 허용 문구 2개만, 한 줄로 -->
+          <p class="h92-own" id="h84Owner92">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
         </section>
 
         <section class="h82-near" aria-labelledby="h82NearTitle">
@@ -6624,6 +6553,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <a href="https://pf.kakao.com/_RiTxmX" target="_blank" rel="noopener noreferrer" data-kakao87="channel">카카오톡 채널</a>
         </nav>
       </div>
+      <!-- v93 · 홈 하단 사업자 정보 푸터 — 로그인 없이도(게스트 홈 포함) 판매자 정보를 볼 수 있게 -->
+      <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
     </section>
 
     <!-- ================= 선생님 (고객) ================= -->
@@ -6755,6 +6686,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <h1>방문 예약</h1>
         <p>4단계, 3분이면 끝.</p>
       </div>
+
+      <!-- v93 · 무형 상품 고지 — 서비스 제공 기간·취소·환불 정책을 모달 없이 예약 전 단계에 항상 보인다. -->
+      <section class="pinfo93" id="bookInfo93" aria-label="상품 · 서비스 제공 기간 · 취소·환불 안내">
+        <div class="pinfo93-top">
+          <b id="bookInfoName93">1:1 방문 운동 60분 프로그램</b>
+          <span class="pinfo93-price" id="bookInfoPrice93">90,000원 <small>VAT 포함</small></span>
+        </div>
+        <p class="pinfo93-line"><b>서비스 제공 기간</b><span id="bookInfoTerm93">예약 확정일로부터 30일 이내 1회 60분 방문 완료</span></p>
+        <p class="pinfo93-line"><b>취소·환불</b><span id="bookInfoRefund93">방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가</span></p>
+      </section>
 
       <!-- v89 · 안내는 한 줄로 접어 둔다(기본 접힘) — 펼치면 전체 안내 -->
       <div class="notice bk89-collapsed" id="bookingNotice">
@@ -7521,34 +7462,49 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <!-- ================= 일정·요청 (선생님) ================= -->
     <section class="screen" id="screen-tp-schedule" aria-label="일정 관리">
       <div class="page-head">
-        <h1>일정 · 요청 관리</h1>
-        <p>방문 요청을 수락하면 일정에 자동으로 등록돼요.</p>
+        <h1>일정</h1>
+        <p>달력에서 예약을 확인하고, 수락·방문·마감을 그 자리에서 처리하세요.</p>
       </div>
 
-      <!-- v46 · 넓은 화면: 왼쪽 = 대기 요청, 오른쪽 = 확정 방문 -->
+      <!-- v93 · 월간 달력 — 예약이 있는 날은 날짜 아래 점. 누르면 달력 바로 아래에 그날 상세가 열린다.
+           넓은 화면(1024px+)에서는 달력 | 그날 상세 두 열로 놓는다. -->
       <div class="tt46-cols">
       <div class="tt46-col">
-      <section class="sec mt-14" id="tpReqFullSec">
-        <div class="sec-head mb-8">
-          <h2 class="sec-title">대기 중인 요청</h2>
+      <section class="card cal93 mt-14" id="tpCalSec93" aria-label="월간 일정 달력">
+        <div class="cal93-head">
+          <button class="cal93-nav" type="button" data-cal-nav="-1" aria-label="이전 달"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <b class="cal93-title" id="tpCalTitle">2026년 12월</b>
+          <button class="cal93-nav" type="button" data-cal-nav="1" aria-label="다음 달"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          <button class="cal93-today" type="button" data-cal-today>오늘</button>
         </div>
-        <div id="tpReqListFull"></div>
+        <div class="cal93-legend" aria-hidden="true">
+          <span><i class="cal93-dot is-book"></i>예약</span>
+          <span><i class="cal93-dot is-wait"></i>대기</span>
+          <span><i class="cal93-dot is-off"></i>휴무</span>
+        </div>
+        <div class="cal93-week" aria-hidden="true">
+          <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="tpCalGrid" role="grid" aria-label="월간 예약 달력"></div>
+        <p class="cal93-wait" id="tpCalWait" hidden></p>
       </section>
       </div><!-- /tt46-col -->
       <div class="tt46-col">
 
-      <section class="sec mt-20" id="tpConfSec">
-        <div class="sec-head mb-8">
-          <h2 class="sec-title">확정된 방문</h2>
+      <!-- 그날 상세 — 대기 요청·확정 방문·방문 처리·마감을 한 구역에서 -->
+      <section class="sec mt-18" id="tpCalDetail93" aria-label="선택한 날짜 일정">
+        <div class="cal93-dhead">
+          <b id="tpCalDayTitle">오늘</b>
           <button class="sec-link" type="button" data-safety-open>안전 안내</button>
         </div>
-        <div class="week-chips" id="tpWeekChips" role="tablist" aria-label="주간 날짜 선택"></div>
-        <p class="fine" id="tpWeekHint" style="margin:6px 2px 8px"></p>
+        <div class="cal93-casts" id="tpCalCasts"></div>
+        <div id="tpReqListFull"></div>
         <div class="list" id="tpScheduleList"></div>
+        <div class="cal93-close" id="tpCalCloseBox"></div>
       </section>
-      <p class="fine">* 체크인 기록은 예약 이력에 남아요. (예시)</p>
       </div><!-- /tt46-col -->
       </div><!-- /tt46-cols -->
+      <p class="fine" id="tpCalFine">* 점은 그날 예약(●)·대기(●)·휴무(–)예요. 마감하면 보호자 예약 화면에 바로 반영돼요.</p>
     </section>
 
     <!-- ================= 일지 작성 (선생님) ================= -->
@@ -8485,6 +8441,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
     </div>
 
+    <!-- v93 · 토스페이먼츠 심사 대응 — 로그인 없이도 판매 상품(이미지·금액·상세·제공 기간·환불 정책)과
+         비회원 예약·카드결제 버튼을 첫 화면에서 바로 찾을 수 있게 둔다. -->
+    <section class="gprod93" id="gateProd93" aria-labelledby="gprod93Title">
+      <div class="gprod93-card">
+        <img class="gprod93-img" src="assets/hero-v62.jpg" alt="선생님이 집에서 1:1 방문 운동을 지도하는 모습" decoding="async">
+        <div class="gprod93-body">
+          <b class="gprod93-name" id="gprod93Title">1:1 방문 운동 60분 프로그램</b>
+          <p class="gprod93-price"><b>90,000원</b><span>VAT 포함 · 1회 60분</span></p>
+          <p class="gprod93-line">예약 확정일로부터 30일 이내 1회 방문 · 방문 24시간 전 100% 환불</p>
+        </div>
+      </div>
+      <div class="gprod93-acts">
+        <button class="gprod93-buy" type="button" id="gateGuestBook93">비회원으로 바로 예약 · 카드결제</button>
+        <button class="gprod93-detail" type="button" id="gateProduct93">상품 상세 · 환불 정책</button>
+      </div>
+    </section>
+
     <div class="gate-bottom">
       <button class="gate-cta" type="button" id="gateCta">시작하기</button>
       <nav class="g68-quiet" aria-label="그 밖의 안내">
@@ -8495,7 +8468,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="g68-region">
         <button class="gate64-region" type="button" id="gateRegionBtn" aria-label="서비스 지역 확인하기"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span id="gateRegionText"><b>전국</b> 방문</span></button>
       </p>
-      <p class="gate-trust92" id="gateTrust92">일산 재활센터 수케어 직영 연계 · 특허 제10-2490501호 보유</p>
+      <p class="gate-trust92" id="gateTrust92">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
       <p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</span></p>
     </div>
   </div>
@@ -8579,7 +8552,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </button>
             <div class="su-consent-body" id="suConsentBody" hidden>
               <h4>이용약관 (필수)</h4>
-              <p>똑똑쌤은 방문 운동 서비스를 연결하는 플랫폼이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>
+              <p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>
               <h4>개인정보 수집·이용 (필수)</h4>
               <p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 탈퇴하거나 목적을 다하면 30일 안에 지웁니다.</p>
             </div>
@@ -9096,13 +9069,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
       <p class="sheet-note" id="guideNonMedical">* 똑똑쌤은 진단·처방·치료를 하지 않는 <b>비의료 건강관리 운동 서비스</b>예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
-      <!-- v92 · 운영 주체·개발 — 대표 확정 허용 문구 3개만 쓴다(허가·지정·인증 표현 금지) -->
+      <!-- v93 · 운영 주체·개발 — 센터명 표기는 하지 않는다(2026-12-10 대표 지시). 허용 문구 2개만 쓴다. -->
       <p class="sheet-label mt-22">똑똑쌤을 만든 사람들</p>
       <div class="promise-card mt-0" id="guideOwner92">
-        <div class="promise-row">
-          <span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
-          <div><b>일산 재활센터 수케어 직영 연계</b><p>일산 백석동에서 재활·돌봄 센터를 직접 운영하는 팀이 함께합니다.</p></div>
-        </div>
         <div class="promise-row">
           <span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
           <div><b>특허 제10-2490501호 보유</b><p>「장애인 재활 지원 시스템 및 그 운용 방법」 등록특허(KR102490501B1, 2023.01.20 등록)를 보유하고 있습니다.</p></div>
@@ -9317,6 +9286,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <p class="sheet-label mt-20">보유 쿠폰 <span class="fs-meta fw-700 c-teal" id="couponUsable"></span></p>
       <div class="coupon-list" id="couponList"></div>
       <p class="sheet-note">* 쿠폰은 1회용이며, 예약 3단계에서 고르면 총 결제 금액에서 바로 빠져요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v93 · 상품 상세 시트 — 토스 심사 요구(상품 이미지·금액·상세·서비스 제공 기간·환불 정책)를 한 장에.
+     비회원도 여기서 바로 예약·카드결제로 이어진다. -->
+<div class="sheet-backdrop is-gate" id="productSheet93" role="dialog" aria-modal="true" aria-labelledby="productTitle93">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-product93-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="productTitle93">1:1 방문 운동 60분 프로그램</h2>
+      <p class="sheet-desc">똑똑쌤이 직접 판매·제공하는 방문 운동 서비스예요.</p>
+      <figure class="p93-figure"><img src="assets/hero-v62.jpg" alt="선생님이 집에서 1:1 방문 운동을 지도하는 모습" decoding="async"><figcaption>1:1 방문 운동 60분 지도</figcaption></figure>
+      <div class="card p93-sum" id="productSum93"></div>
+      <p class="sheet-label mt-22">상세 내용</p>
+      <div class="promise-card" id="productDetail93"></div>
+      <p class="sheet-note" id="productNonMedical93">* 진단·처방·치료를 하지 않는 비의료 건강관리 운동 서비스예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
+      <button class="btn btn-navy mt-14" type="button" id="productBuy93">비회원으로 예약 · 카드결제</button>
+      <p class="sheet-note">* 결제·환불의 당사자는 똑똑쌤(대표 임현수 · 사업자등록번호 225-05-54959)이에요. 방문 운동은 위탁 계약한 물리·작업치료사가 진행합니다.</p>
     </div>
   </div>
 </div>
@@ -10581,7 +10570,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        ================================================================== */
     var SCHEDULE_SCHEMA = 'ttokttok.schedule.v84';
     var SCHEDULE_WEEK = ['일', '월', '화', '수', '목', '금', '토'];
-    var SCHEDULE_LIMITS = { rules: 8, blocksPerRule: 4, maxPerDay: 8, exceptions: 30, history: 20, slotMinutes: [30, 60], minBlockMin: 30 };
+    var SCHEDULE_LIMITS = { rules: 8, blocksPerRule: 4, maxPerDay: 8, exceptions: 30, history: 20, slotMinutes: [30, 60], minBlockMin: 30,
+      /* v93 · 달력에서 날짜·시간 단위로 닫는 마감 */
+      closedDates: 62, blockedDates: 62, blockedPerDate: 24 };
 
     function schedPad(n) { return (n < 10 ? '0' : '') + n; }
     function schedIso(dateIso) {
@@ -10657,12 +10648,33 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       };
     }
     function schedNormalize(s) {
-      var out = { schema: SCHEDULE_SCHEMA, teacherId: String((s && s.teacherId) || ''), rules: [], updatedAt: (s && s.updatedAt) || '', history: [] };
+      var out = { schema: SCHEDULE_SCHEMA, teacherId: String((s && s.teacherId) || ''), rules: [], updatedAt: (s && s.updatedAt) || '', history: [],
+        closedDates: [], blockedSlots: {} };
       if (!s) return out;
       (s.rules || []).forEach(function (r, i) {
         if (out.rules.length >= SCHEDULE_LIMITS.rules) return;
         var n = schedRule(r, i);
         if (n) out.rules.push(n);
+      });
+      /* v93 · 날짜 통소 휴무(달력 마감). 규칙 예외일과 별도로, 규칙이 없어도 날짜를 닫을 수 있다. */
+      (s.closedDates || []).forEach(function (x) {
+        var iso = schedIso(x);
+        if (iso && out.closedDates.indexOf(iso) === -1 && out.closedDates.length < SCHEDULE_LIMITS.closedDates) out.closedDates.push(iso);
+      });
+      out.closedDates.sort();
+      /* v93 · 시간 단위 마감 — { '2026-12-11': ['10:00','14:00'] } */
+      var bs = (s.blockedSlots && typeof s.blockedSlots === 'object' && !Array.isArray(s.blockedSlots)) ? s.blockedSlots : {};
+      Object.keys(bs).forEach(function (k) {
+        if (Object.keys(out.blockedSlots).length >= SCHEDULE_LIMITS.blockedDates) return;
+        var iso = schedIso(k);
+        if (!iso) return;
+        var arr = Array.isArray(bs[k]) ? bs[k] : [];
+        var list = [];
+        arr.forEach(function (hm) {
+          var h = schedHm(hm);
+          if (h && list.indexOf(h) === -1 && list.length < SCHEDULE_LIMITS.blockedPerDate) list.push(h);
+        });
+        if (list.length) { list.sort(); out.blockedSlots[iso] = list; }
       });
       (s.history || []).forEach(function (h) {
         if (!h || !h.at) return;
@@ -10704,9 +10716,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var rules = schedRules(sch);
       var base = {
         teacherId: String(teacherId || sch.teacherId || ''), dateIso: iso, weekday: schedWeekday(iso),
-        registered: rules.length > 0, closed: false, reason: '', times: [], maxPerDay: 0, bookedCount: 0, remaining: 0, ruleIds: []
+        registered: rules.length > 0, closed: false, reason: '', times: [], maxPerDay: 0, bookedCount: 0, remaining: 0, ruleIds: [], blockedCount: 0
       };
-      if (!rules.length || !iso) return base;
+      if (!iso) return base;
+      /* v93 · 달력에서 닫은 날(통소 휴무) — 규칙이 없어도 닫힌다. */
+      if (sch.closedDates.indexOf(iso) !== -1) {
+        base.closed = true;
+        base.reason = 'blocked';
+        return base;
+      }
+      if (!rules.length) return base;
       var hit = rules.filter(function (r) { return schedRuleApplies(r, iso); });
       base.ruleIds = hit.map(function (r) { return r.id; });
       if (!hit.length) {
@@ -10729,15 +10748,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       base.maxPerDay = maxPerDay;
       base.bookedCount = booked.length;
       var full = maxPerDay > 0 && booked.length >= maxPerDay;
+      var blockedTimes = sch.blockedSlots[iso] || [];
       base.times = all.map(function (hm) {
         var conflict = booked.filter(function (b) { return b.time === hm; })[0] || null;
-        var status = conflict ? 'booked' : (full ? 'maxed' : 'open');
+        var isBlocked = blockedTimes.indexOf(hm) !== -1;
+        var status = conflict ? 'booked' : (isBlocked ? 'blocked' : (full ? 'maxed' : 'open'));
         return { time: hm, status: status, reservationId: conflict ? (conflict.id || conflict.no || null) : null };
       });
+      base.blockedCount = base.times.filter(function (x) { return x.status === 'blocked'; }).length;
       base.remaining = base.times.filter(function (x) { return x.status === 'open'; }).length;
       base.closed = full && base.remaining === 0;
       base.reason = base.closed ? 'max_per_day' : '';
       if (!all.length) { base.closed = true; base.reason = 'no_slot'; }
+      /* 모든 시간대를 직접 닫았으면 그날은 예약을 받지 않는다. */
+      if (base.times.length && base.remaining === 0 && base.bookedCount === 0) {
+        base.closed = true;
+        base.reason = 'blocked';
+      }
       return base;
     }
     /* 다음 N일 미리보기 — 요일·가능 슬롯 수·휴무 이유. */
@@ -11818,7 +11845,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           {
             name: '서비스 이용 기준',
             items: [
-              '가정으로 방문해 <b>재활 운동과 일상 기능 회복을 지도</b>하는 중개 서비스예요. 1회 60분이 기준이고, 진단·처방·치료를 대신하지 않아요.',
+              '똑똑쌤이 직접 판매·제공하는 <b>1:1 방문 운동 프로그램</b>이에요. 방문해서 재활 운동과 일상 기능 회복을 지도하고, 1회 60분이 기준이며 진단·처방·치료를 대신하지 않아요.',
               '병원에서 받은 진단을 바탕으로 집에서 이어가는 운동을 돕고, 응급 상황에서는 119 또는 병원 진료를 먼저 안내해요.',
               '65세 이상·낙상 위험·인지 저하가 있으면 <b>보호자 동석</b>을 권해요. 방문 전 집 안 동선과 복용약을 확인해요.',
               '전염성 질환 활동기, 안전하지 않은 방문 환경, 폭언·폭행 상황에서는 방문을 중단하고 회차 차감 없이 재배정하거나 환불해요.'
@@ -11830,8 +11857,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               '첫 1:1 방문 평가는 <b>신규 1인 1회 무료</b>예요. 평가 후 정규 회차권을 안내해요.',
               TT_FEES.passList().map(function (x) { return x.sessions + '회 ' + won(x.price) + '(회당 ' + won(x.perValue) + ')'; }).join(' · ') + '.',
               '<b>출장비·주말·야간 가산은 없어요.</b> 운동 도구는 선생님이 지참해요.',
-              '회차권 유효기간은 구매일로부터 90일이고, 결제 금액에는 플랫폼 이용 수수료가 포함돼 있어요.',
-              '선생님께는 약속한 수당이 <b>전액</b> 지급되고(기준 회당 70,000원), 똑똑쌤 수수료는 <b>고정 15,000원</b>이에요.'
+              '회차권 유효기간은 구매일로부터 90일이고, 결제 금액에는 지도·이동·결제·고객지원 비용이 모두 포함돼 있어요(추가 비용 없음).',
+              '서비스 판매·결제·환불의 당사자는 똑똑쌤이며, 방문 운동은 위탁 계약한 물리·작업치료사가 진행합니다.'
             ]
           },
           {
@@ -13913,7 +13940,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         state: endedAt ? 'done' : (startedAt ? 'in_progress' : 'before')
       };
     }
-    /* 긴급 연락. 센터 번호는 수케어재활센터(일산 백석동) 대표 확인 번호. */
+    /* 긴급 연락. 센터 번호는 대표가 확인한 똑똑쌤 상담 번호. */
     var SAFETY_CONTACTS = [
       { code: 'emergency', label: '119 구급·응급', tel: '119', display: '119', note: '의식 저하·호흡 곤란·낙상 후 움직임 어려움' },
       { code: 'center', label: '똑똑쌤 센터', tel: '031-919-8577', display: '031-919-8577', note: '평일 09:00~19:00 · 방문 변경·사고 접수' },
@@ -16816,6 +16843,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           var tag = (el.nodeName || '').toUpperCase();
           if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'SVG') continue;
           if (el.children.length) continue;
+          /* v93 · 화면 밖(비활성 화면·닫힌 시트)은 계산 스타일을 묻기 전에 먼저 걸러 낸다.
+             달력이 들어와 요소가 늘어난 뒤 jsdom에서 이 훅이 수십 초를 쓰던 것을 되돌린다. */
+          if (el.closest && el.closest('.screen:not(.is-active),.sheet-backdrop:not(.is-open),.gate:not(.is-open),[hidden],[inert]')) continue;
           var cs = null;
           try { cs = window.getComputedStyle ? window.getComputedStyle(el) : null; } catch (e) {}
           if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) continue;
@@ -19960,7 +19990,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var schReg = null;
     if (bk.teacherId) {
       var sc = teacherScheduleOf(bk.teacherId);
-      if (sc.rules && sc.rules.length) schReg = sc;
+      if ((sc.rules && sc.rules.length) || (sc.closedDates || []).length) schReg = sc;
     }
     wrap.innerHTML = dateOptions.map(function (d) {
       var off = false;
@@ -19988,10 +20018,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       wrap.innerHTML = '<p class="fine ta-c m-0 slot-note">날짜를 먼저 선택해 주세요.</p>';
       return;
     }
-    if (sch && sch.registered) {
-      if (!sch.times.length) {
+    if (sch && (sch.registered || sch.closed)) {
+      var dayClosed = sch.reason === 'blocked' || ((sch.reason === 'exception' || sch.reason === 'not_in_rule' || sch.reason === 'no_slot') && !sch.times.length);
+      if (dayClosed) {
         wrap.innerHTML = '<p class="fine ta-c m-0 slot-note">' +
-          (sch.reason === 'exception' ? '이 날은 선생님이 쉬는 날이에요. 다른 날짜를 골라 주세요.' : '이 날은 선생님 방문일이 아니에요. 다른 날짜를 골라 주세요.') +
+          (sch.reason === 'blocked' ? '이 날은 선생님이 마감했어요. 다른 날짜를 골라 주세요.'
+            : (sch.reason === 'exception' ? '이 날은 선생님이 쉬는 날이에요. 다른 날짜를 골라 주세요.' : '이 날은 선생님 방문일이 아니에요. 다른 날짜를 골라 주세요.')) +
           '</p>';
         if (bk.time) bk.time = '';
         return;
@@ -20001,7 +20033,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var dis = x.status !== 'open';
         if (dis && on) bk.time = '';
         return '<button class="slot' + (bk.time === x.time ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.time === x.time) + '" data-time="' + x.time + '"' + (dis ? ' disabled' : '') +
-          ' aria-label="' + x.time + (x.status === 'booked' ? ' 예약됨' : (x.status === 'maxed' ? ' 마감' : ' 가능')) + '">' + x.time + '</button>';
+          ' aria-label="' + x.time + (x.status === 'booked' ? ' 예약됨' : ((x.status === 'maxed' || x.status === 'blocked') ? ' 마감' : ' 가능')) + '">' + x.time + '</button>';
       }).join('') +
         (sch.reason === 'max_per_day' ? '<p class="fine ta-c m-0 slot-note is-tight">이 날은 예약이 마감됐어요(하루 ' + sch.maxPerDay + '건). 다른 날짜를 골라 주세요.</p>' : '');
       return;
@@ -20220,9 +20252,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     chips.innerHTML = html;
   }
 
+  /* v93 · 무형 상품 상시 고지 — 예약 화면(모든 단계)에 상품명·금액·서비스 제공 기간·취소·환불을 보인다. */
+  function renderBookInfo93() {
+    var nameEl = $('#bookInfoName93');
+    if (!nameEl) return;
+    var p = passById(bk.passId);
+    var isEval = !!(p && (p.id === 'eval' || Number(p.price) === 0));
+    var isPass = !!(p && Number(p.sessions) > 1);
+    nameEl.textContent = isEval ? '1:1 방문 평가 (첫 방문 무료)' : '1:1 방문 운동 60분 프로그램';
+    var pr = $('#bookInfoPrice93');
+    if (pr) pr.innerHTML = isEval ? '무료 <small>첫 방문 1회</small>' : (won(p ? p.price : 90000) + ' <small>VAT 포함</small>');
+    var term = $('#bookInfoTerm93');
+    if (term) {
+      term.textContent = isEval
+        ? '예약 확정일로부터 30일 이내 1회 15분 평가'
+        : (isPass ? ('구매일로부터 90일 이내 사용 · ' + p.sessions + '회 · 1회 60분 방문')
+          : '예약 확정일로부터 30일 이내 1회 60분 방문 완료');
+    }
+    var rf = $('#bookInfoRefund93');
+    if (rf) {
+      rf.textContent = isPass
+        ? '방문 24시간 전 100%(1회 복구) · 24시간 이내 1회 차감 · 잔여 회차는 정상가 공제 후 환불'
+        : '방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가';
+    }
+  }
   function updateTotal() {
     var p = passById(bk.passId);
     var listTotal = p ? p.price : 0;
+    try { renderBookInfo93(); } catch (e) {}
     var coupon = couponDiscountFor(p), loyalty = loyaltyDiscountFor(p);
     var discount = coupon + loyalty;
     var total = Math.max(0, listTotal - discount);
@@ -20483,7 +20540,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } else rows.push('<div class="fp-row"><span>적립 포인트</span><b>1회권은 적립 없음</b></div>');
       rows.push('<div class="fp-row"><span>포인트 사용</span><b>결제액의 최대 ' + TT_FEES.pct0(c.points.useMaxPct) + '까지 · 1P=1원</b></div>');
     }
-    rows.push('<div class="fp-note">' + icon('shield-check') + '<span><b>숨은 비용 없는 회당 ' + won(c.consumerUnit) + ' 정찰제</b>예요. 이 금액에 선생님 수당(등급별)·똑똑쌤 수수료 <b>고정 ' + won(c.platformFee) + '</b>·운영·결제 비용·우수 치료사 인센티브 재원이 모두 들어 있어요. 등급이 달라도 환자 결제액은 같아요.</span></div>');
+    rows.push('<div class="fp-note">' + icon('shield-check') + '<span><b>숨은 비용 없는 회당 ' + won(c.consumerUnit) + ' 정찰제</b>예요. 이 금액에 방문 운동 지도·이동·결제·고객지원이 모두 포함되어 있고, 환자가 따로 더 내는 비용은 없어요.</span></div>');
     box.innerHTML = '<div class="fp-head"><b>요금 미리보기</b><button class="sec-link" type="button" data-open-rules>요금·이용 규칙</button></div>' + rows.join('');
   }
 
@@ -21737,7 +21794,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       (r.discount > 0 ? '<div class="sum-row"><span>쿠폰 할인</span><b>-' + won(r.discount) + '</b></div>' : '') +
       '<div class="sum-row"><span>결제 수단</span><b>' + esc(r.method) + '</b></div>' +
       '<div class="sum-row"><span>결제 금액</span><b>' + won(r.amount) + '</b></div>' +
-      '<div class="sum-row"><span>공급자</span><b>똑똑쌤 (전국 방문재활 플랫폼)</b></div>';
+      '<div class="sum-row"><span>공급자</span><b>똑똑쌤 (1:1 방문 운동)</b></div>';
     var modal = $('#receiptModal');
     modal.classList.add('is-open');
     syncBodyState();
@@ -23105,7 +23162,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var tid = String(teacherId || '');
     if (!tid) return null;
     var sch = teacherScheduleOf(tid);
-    if (!sch.rules.length) return null;
+    /* v93 · 규칙이 없어도 달력에서 날짜를 마감했으면 그 날은 닫힌 것으로 계산한다. */
+    if (!sch.rules.length && !(sch.closedDates || []).length) return null;
     return TtModel.scheduleSlots(sch, dateIso, account.bookings || [], tid);
   }
   function schMd(iso) { return String(iso || '').slice(5).replace('-', '.'); }
@@ -23136,7 +23194,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return head + '<div class="sch-prev">' + week.map(function (x) {
       var closed = !!x.closed;
       var val = closed
-        ? (x.reason === 'exception' ? '휴무' : (x.reason === 'max_per_day' ? '마감' : '-'))
+        ? (x.reason === 'exception' || x.reason === 'blocked' ? '휴무' : (x.reason === 'max_per_day' ? '마감' : '-'))
         : (x.open + '칸');
       return '<span class="sch-day' + (closed ? ' is-off' : '') + '" aria-label="' + esc(TtModel.fmt.dateShort(x.dateIso) + ' ' + val) + '">' +
         '<b>' + esc(x.weekday) + '</b><em>' + val + '</em></span>';
@@ -24020,10 +24078,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     } else {
       html = pending.map(requestHtml).join('');
     }
-    ['#tpReqList', '#tpReqListFull'].forEach(function (sel) {
-      var el = $(sel);
-      if (el) el.innerHTML = html;
-    });
+    var home = $('#tpReqList');
+    if (home) home.innerHTML = html;
+    /* v93 · 일정 화면의 요청은 달력에서 고른 날짜 것만 보인다(달력 상세 안). */
+    var fullEl = $('#tpReqListFull');
+    if (fullEl) {
+      if (!isApproved()) {
+        fullEl.innerHTML = '';
+      } else {
+        var iso = calDate || '';
+        var list = iso ? pending.filter(function (r) { return calIsoOfReq(r) === iso; }) : [];
+        fullEl.innerHTML = list.map(requestHtml).join('');
+      }
+    }
     var cnt = $('#tpReqCount');
     if (cnt) cnt.textContent = isApproved() && pending.length ? pending.length + '건' : '';
   }
@@ -24105,25 +24172,278 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</div>';
   }
 
-  function renderTpSchedule() {
-    renderTpWeekChips();
-    var all = partner.schedule || [];
-    var list = schedDay ? all.filter(function (s) { return schedDayLabelOf(s) === schedDay; }) : all;
-    var full = $('#tpScheduleList');
-    if (full) {
-      if (!isApproved()) {
-        full.innerHTML = '<div class="locked" style="box-shadow:none"><div class="lk-ico" aria-hidden="true">' + icon('lock') + '</div><p>심사 승인 후 일정을 관리할 수 있어요.</p></div>';
-      } else if (!list.length) {
-        full.innerHTML = TtUI.emptyHtml('tp-schedule', {
-          title: schedDay ? schedDay + '요일 방문이 없어요' : '확정된 방문이 없어요',
-          desc: schedDay ? '다른 요일을 고르거나 전체 일정을 확인해 보세요.' : '예약이 확정되면 이번 주 일정이 여기에 표시돼요.'
-        });
+  /* ===================================================================
+     v93 · 선생님 일정 — 월간 달력(예약·대기·휴무 점) + 그날 상세 + 예약·마감 통합
+     ─ 달력: 이전·다음 달 이동, 오늘로 돌아오기. 날짜를 누르면 달력 바로 아래에 그날 상세.
+     ─ 점: 예약(청록) · 대기(호박) · 휴무(빈 원). 색만으로 구분하지 않도록 범례·aria-label에 함께 적는다.
+     ─ 상세: 그날 대기 요청(수락·거절) + 확정 방문(체크인·방문 시작·종료·일지) + 마감.
+     ─ 마감: 날짜 통소 휴무(규칙 예외일과 동기화) 또는 정기 스케줄의 시간대별 마감.
+       보호자 예약 화면(renderSlots)에 즉시 반영되고, 이미 잠힌 예약은 건드리지 않는다.
+     =================================================================== */
+  var calCursor = null;
+  var calDate = '';
+
+  function calEnsureState() {
+    if (calCursor) return;
+    var d = new Date();
+    calCursor = { y: d.getFullYear(), m: d.getMonth() };
+    calDate = todayIsoLocal();
+  }
+  function calMonthLabel() {
+    calEnsureState();
+    return calCursor.y + '년 ' + (calCursor.m + 1) + '월';
+  }
+  /* 날짜 라벨('오늘'·'12.11'·'12/11'·'2026-12-11')을 ISO로. 연도가 없으면 오늘과 가장 가까운 해. */
+  function calIsoOfLabel(label) {
+    var t = String(label == null ? '' : label).trim();
+    if (!t) return '';
+    if (t === '오늘') return todayIsoLocal();
+    var full = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+    if (full) return full[1] + '-' + full[2] + '-' + full[3];
+    var m = /^(\d{1,2})[./](\d{1,2})/.exec(t);
+    if (!m) return '';
+    var now = new Date();
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var best = null;
+    [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1].forEach(function (y) {
+      var mo = Number(m[1]) - 1, da = Number(m[2]);
+      var d = new Date(y, mo, da);
+      if (d.getMonth() !== mo || d.getDate() !== da) return;
+      var diff = Math.abs(d.getTime() - base);
+      if (!best || diff < best.diff) best = { diff: diff, iso: y + '-' + pad2(mo + 1) + '-' + pad2(da) };
+    });
+    return best ? best.iso : '';
+  }
+  function calIsDate(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+  function calIsoOfSched(s) {
+    if (!s) return '';
+    if (calIsDate(s.dateIso)) return String(s.dateIso);
+    return calIsoOfLabel(s.date);
+  }
+  function calIsoOfReq(r) { return r ? calIsoOfLabel(r.date) : ''; }
+  function calTeacherId() { return (partner && partner.teacherId) || 'park'; }
+  function calVisitsOf(iso) {
+    return (partner.schedule || []).filter(function (s) { return calIsoOfSched(s) === iso; });
+  }
+  function calRequestsOf(iso) {
+    return pendingRequests().filter(function (r) { return calIsoOfReq(r) === iso; });
+  }
+  function calClosedOn(sch, iso) {
+    if (!sch || !iso) return false;
+    if ((sch.closedDates || []).indexOf(iso) !== -1) return true;
+    return (sch.rules || []).some(function (r) { return (r.exceptions || []).indexOf(iso) !== -1; });
+  }
+  function calMonthKey() { calEnsureState(); return calCursor.y + '-' + pad2(calCursor.m + 1); }
+  function calShiftMonth(n) {
+    calEnsureState();
+    var d = new Date(calCursor.y, calCursor.m + n, 1);
+    calCursor = { y: d.getFullYear(), m: d.getMonth() };
+    calDate = (todayIsoLocal().slice(0, 7) === calMonthKey()) ? todayIsoLocal() : '';
+    renderTpSchedule();
+  }
+  function calGoToday() {
+    var t = new Date();
+    calCursor = { y: t.getFullYear(), m: t.getMonth() };
+    calDate = todayIsoLocal();
+    renderTpSchedule();
+  }
+  function calSelect(iso) {
+    var n = String(iso || '');
+    if (!n) return;
+    calDate = n;
+    calCursor = { y: Number(n.slice(0, 4)), m: Number(n.slice(5, 7)) - 1 };
+    renderTpSchedule();
+    try {
+      var cell = $('#tpCalGrid [data-cal-day="' + n + '"]');
+      if (cell && document.activeElement && document.activeElement.closest && document.activeElement.closest('#tpCalGrid')) cell.focus();
+    } catch (e) {}
+  }
+  /* 달력에서 날짜를 닫거나(휴무) 다시 연다. 정기 스케줄의 규칙 예외일도 함께 맞춘다. */
+  function calToggleClosed(iso) {
+    calEnsureState();
+    if (!calIsDate(iso)) return;
+    var tid = calTeacherId();
+    var sch = teacherScheduleOf(tid);
+    var closed = calClosedOn(sch, iso);
+    var rules = (sch.rules || []).map(function (r) {
+      var ex = (r.exceptions || []).filter(function (x) { return x !== iso; });
+      if (!closed) ex.push(iso);
+      return { id: r.id, weekdays: r.weekdays, blocks: r.blocks, slotMin: r.slotMin, maxPerDay: r.maxPerDay,
+        from: r.from, to: r.to, exceptions: ex, enabled: r.enabled, createdAt: r.createdAt };
+    });
+    var closedDates = (sch.closedDates || []).filter(function (x) { return x !== iso; });
+    if (!closed) closedDates.push(iso);
+    var blockedSlots = {};
+    Object.keys(sch.blockedSlots || {}).forEach(function (k) { if (k !== iso) blockedSlots[k] = sch.blockedSlots[k]; });
+    var next = TtModel.scheduleHistory(TtModel.scheduleNormalize({
+      teacherId: tid, rules: rules, closedDates: closedDates, blockedSlots: blockedSlots, history: sch.history || []
+    }), { action: closed ? '휴무 해제' : '휴무 마감', summary: TtModel.fmt.dateShort(iso) + ' ' + (closed ? '다시 염' : '종일 마감'), actor: '선생님' });
+    saveTeacherScheduleFor(tid, next);
+    renderPartner();
+    try { renderSlots(); } catch (e) {}
+    try { renderAdminRegular(); } catch (e) {}
+    toast(closed ? TtModel.fmt.dateShort(iso) + ' 휴무를 해제했어요. 보호자 예약 화면에 다시 열려요.'
+      : TtModel.fmt.dateShort(iso) + '을 휴무로 마감했어요. 보호자 예약 화면에 바로 반영돼요.', { ok: true });
+  }
+  /* 시간대 하나만 마감/해제 — 정기 스케줄 규칙이 있을 때만 가능하다. */
+  function calToggleSlot(iso, hm) {
+    calEnsureState();
+    if (!calIsDate(iso) || !/^\d{2}:\d{2}$/.test(String(hm || ''))) return;
+    var tid = calTeacherId();
+    var sch = teacherScheduleOf(tid);
+    if (!(sch.rules || []).length) { toast('정기 스케줄을 먼저 등록하면 시간대별로 마감할 수 있어요.'); return; }
+    var cur = (sch.blockedSlots && sch.blockedSlots[iso]) ? sch.blockedSlots[iso].slice() : [];
+    var at = cur.indexOf(hm);
+    if (at === -1) cur.push(hm); else cur.splice(at, 1);
+    cur.sort();
+    var blockedSlots = {};
+    Object.keys(sch.blockedSlots || {}).forEach(function (k) { blockedSlots[k] = sch.blockedSlots[k].slice(); });
+    if (cur.length) blockedSlots[iso] = cur; else delete blockedSlots[iso];
+    var next = TtModel.scheduleHistory(TtModel.scheduleNormalize({
+      teacherId: tid, rules: sch.rules, closedDates: sch.closedDates || [], blockedSlots: blockedSlots, history: sch.history || []
+    }), { action: at === -1 ? '시간 마감' : '시간 마감 해제', summary: TtModel.fmt.dateShort(iso) + ' ' + hm, actor: '선생님' });
+    saveTeacherScheduleFor(tid, next);
+    renderPartner();
+    try { renderSlots(); } catch (e) {}
+    toast(hm + (at === -1 ? '을 마감했어요.' : ' 마감을 풀었어요.'), { ok: true });
+  }
+
+  function calCellAria(iso, visits, waits, closed, isToday) {
+    var d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
+    var bits = [(d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + TtModel.weekdayOf(iso) + '요일'];
+    if (isToday) bits.push('오늘');
+    if (visits) bits.push('예약 ' + visits + '건');
+    if (waits) bits.push('대기 ' + waits + '건');
+    if (closed) bits.push('휴무');
+    if (!visits && !waits && !closed) bits.push('예약 없음');
+    return bits.join(', ');
+  }
+  function renderTpCalendar() {
+    var grid = $('#tpCalGrid');
+    if (!grid) return;
+    calEnsureState();
+    var title = $('#tpCalTitle');
+    if (title) title.textContent = calMonthLabel();
+    if (!isApproved()) {
+      grid.innerHTML = '<div class="locked" style="box-shadow:none;grid-column:1/-1"><p>심사 승인 후 달력 일정을 볼 수 있어요.</p></div>';
+      var w0 = $('#tpCalWait'); if (w0) { w0.hidden = true; w0.innerHTML = ''; }
+      return;
+    }
+    var sch = teacherScheduleOf(calTeacherId());
+    var y = calCursor.y, m = calCursor.m;
+    var startPad = new Date(y, m, 1).getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var rows = Math.ceil((startPad + daysInMonth) / 7);
+    var today = todayIsoLocal();
+    var html = '';
+    for (var r = 0; r < rows; r++) {
+      html += '<div class="cal93-row" role="row">';
+      for (var c = 0; c < 7; c++) {
+        var idx = r * 7 + c;
+        var dayNum = idx - startPad + 1;
+        if (dayNum < 1 || dayNum > daysInMonth) { html += '<div class="cal93-day is-out" role="gridcell" aria-disabled="true"></div>'; continue; }
+        var iso = y + '-' + pad2(m + 1) + '-' + pad2(dayNum);
+        var visits = calVisitsOf(iso).length;
+        var waits = calRequestsOf(iso).length;
+        var closed = calClosedOn(sch, iso);
+        var isToday = iso === today;
+        var dots = '';
+        if (visits) dots += '<i class="is-book"></i>';
+        if (waits) dots += '<i class="is-wait"></i>';
+        if (closed) dots += '<i class="is-off"></i>';
+        html += '<div class="cal93-day' + (isToday ? ' is-today' : '') + (calDate === iso ? ' is-sel' : '') + (closed ? ' is-closed' : '') + '" role="gridcell" tabindex="' + (calDate === iso || (!calDate && isToday) ? '0' : '-1') + '"' +
+          ' data-cal-day="' + iso + '" aria-selected="' + (calDate === iso) + '" aria-label="' + esc(calCellAria(iso, visits, waits, closed, isToday)) + '">' +
+          '<em>' + dayNum + '</em>' + (dots ? '<span class="cal93-dots" aria-hidden="true">' + dots + '</span>' : '<span class="cal93-dots" aria-hidden="true"></span>') +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+    /* 대기 요청이 다른 달에 있어도 보이게 — 날짜 칩으로 바로 이동한다. */
+    var waitEl = $('#tpCalWait');
+    if (waitEl) {
+      var pending = pendingRequests();
+      var keys = [];
+      pending.forEach(function (r) { var iso = calIsoOfReq(r); if (iso && keys.indexOf(iso) === -1) keys.push(iso); });
+      keys.sort();
+      if (keys.length) {
+        waitEl.hidden = false;
+        waitEl.innerHTML = '<b>대기 요청 ' + pending.length + '건</b>' + keys.slice(0, 3).map(function (iso) {
+          return '<button class="cal93-jump" type="button" data-cal-jump="' + iso + '">' + esc(TtModel.fmt.dateShort(iso)) + ' · ' + calRequestsOf(iso).length + '건</button>';
+        }).join('') + (keys.length > 3 ? '<span>외 ' + (keys.length - 3) + '일</span>' : '');
       } else {
-        full.innerHTML = list.map(function (s) { return schedHtml(s, true); }).join('');
+        waitEl.hidden = true;
+        waitEl.innerHTML = '';
       }
     }
-    var hint = $('#tpWeekHint');
-    if (hint) hint.textContent = schedDay ? schedDay + '요일 ' + list.length + '건' : '전체 ' + all.length + '건';
+  }
+  function calSlotsHtml(iso, sch) {
+    if (!(sch.rules || []).length) {
+      return '<p class="cal93-hint">정기 스케줄을 등록하면 시간대별로도 마감할 수 있어요. (내 정보 &gt; 정기 스케줄)</p>';
+    }
+    var st = TtModel.scheduleSlots(sch, iso, account.bookings || [], calTeacherId());
+    if (!st.times.length) return '';
+    return '<div class="cal93-slots"><p class="sheet-label">시간대 마감</p><div class="cal93-slotwrap">' + st.times.map(function (x) {
+      var label = x.time + (x.status === 'booked' ? ' 예약' : (x.status === 'blocked' ? ' 마감' : ''));
+      return '<button class="cal93-slot is-' + x.status + (calDate === iso && x.status === 'blocked' ? ' is-sel' : '') + '" type="button" data-cal-slot="' + x.time + '" aria-pressed="' + (x.status === 'blocked') + '"' + (x.status === 'booked' ? ' disabled' : '') + '>' + esc(label) + '</button>';
+    }).join('') + '</div><p class="cal93-hint">시간을 누르면 그 시간만 마감하거나 다시 열 수 있어요. 예약이 잡힌 시간은 바꿀 수 없어요.</p></div>';
+  }
+  function renderTpCalDetail() {
+    var title = $('#tpCalDayTitle');
+    var casts = $('#tpCalCasts');
+    var listEl = $('#tpScheduleList');
+    var closeBox = $('#tpCalCloseBox');
+    if (!title || !listEl) return;
+    calEnsureState();
+    var sch = teacherScheduleOf(calTeacherId());
+    var iso = calDate;
+    if (!isApproved()) {
+      title.textContent = '일정'; casts.innerHTML = ''; listEl.innerHTML = ''; closeBox.innerHTML = '';
+      return;
+    }
+    if (!iso) {
+      var mk = calMonthKey();
+      var mv = (partner.schedule || []).filter(function (s) { return calIsoOfSched(s).slice(0, 7) === mk; });
+      var mq = pendingRequests().filter(function (r) { return calIsoOfReq(r).slice(0, 7) === mk; });
+      title.textContent = calMonthLabel();
+      casts.innerHTML = '<span class="cal93-tag">예약 ' + mv.length + '</span><span class="cal93-tag' + (mq.length ? ' is-wait' : '') + '">대기 ' + mq.length + '</span>';
+      listEl.innerHTML = '<div class="cal93-empty">날짜를 누르면 그날의 대기 요청·확정 방문이 여기에 열려요.</div>';
+      closeBox.innerHTML = '';
+      return;
+    }
+    var visits = calVisitsOf(iso);
+    var waits = calRequestsOf(iso);
+    var closed = calClosedOn(sch, iso);
+    var isToday = iso === todayIsoLocal();
+    var d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
+    title.textContent = TtModel.fmt.dateShort(iso) + (isToday ? ' · 오늘' : '');
+    casts.innerHTML = '<span class="cal93-tag' + (waits.length ? ' is-wait' : '') + '">대기 ' + waits.length + '</span>' +
+      '<span class="cal93-tag">예약 ' + visits.length + '</span>' +
+      (closed ? '<span class="cal93-tag is-off">휴무</span>' : '');
+    if (visits.length) {
+      listEl.innerHTML = visits.map(function (s) { return schedHtml(s, true); }).join('');
+    } else {
+      listEl.innerHTML = '<div class="cal93-empty">' + (closed ? '이 날은 휴무로 마감돼 있어요.' : '이 날은 확정된 방문이 없어요.') + '</div>';
+    }
+    if (closed) {
+      closeBox.innerHTML = '<div class="cal93-closebar">' +
+        '<button class="btn btn-outline btn-sm" type="button" data-cal-close-toggle>마감 해제</button>' +
+        '<span class="cal93-closeline">이 날은 종일 휴무예요. 해제하면 보호자 예약 화면에 다시 열려요.</span></div>';
+    } else {
+      closeBox.innerHTML = '<div class="cal93-closebar">' +
+        '<button class="btn btn-outline btn-sm" type="button" data-cal-close-toggle>이 날 휴무로 마감</button>' +
+        '<span class="cal93-closeline">마감하면 이 날은 보호자 예약 화면에서 닫혀요. 이미 잡힌 예약은 그대로 둬요.</span></div>' +
+        calSlotsHtml(iso, sch);
+    }
+  }
+
+  function renderTpSchedule() {
+    calEnsureState();
+    renderTpCalendar();
+    /* 날짜를 바꾸면 그날 대기 요청 목록도 함께 갱신한다(요청 카드는 renderTpRequests가 그린다). */
+    try { renderTpRequests(); } catch (e) {}
+    renderTpCalDetail();
+    var all = partner.schedule || [];
     var mini = $('#tpSchedMini');
     if (mini) {
       if (!isApproved()) {
@@ -24132,41 +24452,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         mini.innerHTML = all.slice(0, 3).map(function (s) { return schedHtml(s, false); }).join('') || TtUI.emptyHtml('tp-schedule', { style: 'box-shadow:none', title: '이번 주 일정이 없어요' });
       }
     }
-  }
-
-  var schedDay = '';
-
-  function weekDayList() {
-    var names = ['일', '월', '화', '수', '목', '금', '토'];
-    var base = new Date();
-    var monday = new Date(base.getTime() - ((base.getDay() + 6) % 7) * 86400000);
-    var out = [];
-    for (var i = 0; i < 6; i++) {
-      var d = new Date(monday.getTime() + i * 86400000);
-      out.push({
-        day: names[d.getDay()],
-        label: (d.getMonth() + 1) + '.' + pad2(d.getDate()),
-        isToday: d.toDateString() === base.toDateString()
-      });
-    }
-    return out;
-  }
-
-  function renderTpWeekChips() {
-    var wrap = $('#tpWeekChips');
-    if (!wrap) return;
-    var all = partner.schedule || [];
-    var days = weekDayList();
-    var html = '<button class="week-chip' + (schedDay ? '' : ' is-on') + '" type="button" data-sched-day="" aria-selected="' + (schedDay ? 'false' : 'true') + '"><b>전체</b><span>일정</span></button>';
-    html += days.map(function (d) {
-      var on = schedDay === d.day;
-      var count = all.filter(function (s) { return schedDayLabelOf(s) === d.day; }).length;
-      return '<button class="week-chip' + (on ? ' is-on' : '') + '" type="button" data-sched-day="' + d.day + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
-        '<span>' + d.day + (d.isToday ? ' · 오늘' : '') + '</span><b>' + d.label + '</b>' +
-        (count ? '<span class="dot"></span>' : '') +
-      '</button>';
-    }).join('');
-    wrap.innerHTML = html;
   }
 
   function renderTpJournals() {
@@ -26467,13 +26752,54 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var intakeBtn = e.target.closest('[data-intake-copy]');
     if (intakeBtn) { copyIntake(intakeBtn.getAttribute('data-intake-copy')); return; }
 
-    var dayChip = e.target.closest('[data-sched-day]');
-    if (dayChip) {
-      schedDay = dayChip.getAttribute('data-sched-day') || '';
-      renderTpSchedule();
+    /* v93 · 선생님 일정 달력 — 달 이동 · 오늘 · 날짜 선택 · 마감 */
+    var calNav = e.target.closest('[data-cal-nav]');
+    if (calNav) {
+      calShiftMonth(parseInt(calNav.getAttribute('data-cal-nav'), 10) || 0);
       return;
     }
+    if (e.target.closest('[data-cal-today]')) { calGoToday(); return; }
+    var calJump = e.target.closest('[data-cal-jump]');
+    if (calJump) { calSelect(calJump.getAttribute('data-cal-jump')); return; }
+    var calCell = e.target.closest('[data-cal-day]');
+    if (calCell) {
+      var ciso = calCell.getAttribute('data-cal-day');
+      if (ciso) calSelect(ciso);
+      return;
+    }
+    if (e.target.closest('[data-cal-close-toggle]')) { calToggleClosed(calDate); return; }
+    var calSlot = e.target.closest('[data-cal-slot]');
+    if (calSlot) { calToggleSlot(calDate, calSlot.getAttribute('data-cal-slot')); return; }
   });
+
+  /* v93 · 달력 격자 키보드 — Enter·Space로 선택, 방향키로 날짜 이동(한 주 단위 포함). */
+  (function bindCal93() {
+    var grid = $('#tpCalGrid');
+    if (!grid) return;
+    grid.addEventListener('keydown', function (e) {
+      var cell = e.target && e.target.closest ? e.target.closest('[data-cal-day]') : null;
+      if (!cell) return;
+      var iso = cell.getAttribute('data-cal-day');
+      if (!iso) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        calSelect(iso);
+        return;
+      }
+      var delta = e.key === 'ArrowLeft' ? -1 : (e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowUp' ? -7 : (e.key === 'ArrowDown' ? 7 : 0)));
+      if (!delta) return;
+      e.preventDefault();
+      var t = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)) + delta);
+      var niso = t.getFullYear() + '-' + pad2(t.getMonth() + 1) + '-' + pad2(t.getDate());
+      if (niso.slice(0, 7) !== calMonthKey()) {
+        calCursor = { y: t.getFullYear(), m: t.getMonth() };
+        calDate = '';
+        renderTpSchedule();
+      }
+      var next = $('#tpCalGrid [data-cal-day="' + niso + '"]');
+      if (next) next.focus();
+    });
+  })();
 
   document.addEventListener('submit', function (e) {
     if (e.target && e.target.id === 'chatForm') {
@@ -26484,7 +26810,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#productSheet93', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -27603,6 +27929,48 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     announceMode('미가입 둘러보기예요. 예약은 가입 없이도 할 수 있고, 일지·내 정보는 가입 후 이용할 수 있어요.');
     return true;
   }
+  /* ===================================================================
+     v93 · 상품 상세 · 비회원 바로 예약 (토스페이먼츠 심사 대응)
+     ─ 첫 화면에서 상품(이미지·금액·상세·서비스 제공 기간·환불)을 열고,
+       로그인(문자 인증) 없이 바로 예약 1단계로 들어간다.
+     ─ 실제 결제는 예약 4단계의 토스 테스트 결제창에서만 일어난다(실청구 없음).
+     =================================================================== */
+  function productRows93() {
+    var rows = [];
+    function row(ico, title, desc) {
+      return '<div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#' + ico + '"/></svg></span>' +
+        '<div><b>' + title + '</b><p>' + desc + '</p></div></div>';
+    }
+    rows.push(row('i-clock', '1회 60분 · 1:1 방문', '처음 15분은 상태를 확인하고, 나머지 시간은 집 안에서 맞춤 운동을 진행해요.'));
+    rows.push(row('i-user-check', '면허를 확인한 선생님', '물리·작업치료사 국가면허와 경력을 확인한 선생님이 방문합니다.'));
+    rows.push(row('i-home', '이동비 0원', '선생님이 집으로 오기 때문에 교통비·주차비가 없어요. 운동 도구는 선생님이 지참합니다.'));
+    rows.push(row('i-calendar', '회차권을 고를 수도 있어요', passes.filter(function (p) { return Number(p.sessions) > 1; }).map(function (p) { return p.sessions + '회 ' + won(p.price); }).join(' · ') + ' · 구매일로부터 90일 이내 사용'));
+    rows.push(row('i-gift', '첫 방문 평가 무료', '처음 한 번은 1:1 방문 평가를 무료로 받을 수 있어요(1인 1회).'));
+    rows.push(row('i-shield-check', '취소·환불', '방문 24시간 전까지 100% 환불, 24시간 이내 50%, 방문 시각 이후에는 환불되지 않아요. 회차권 잔여 회차는 정상가를 공제한 뒤 환불해요.'));
+    rows.push(row('i-card', '결제·환불 책임', '결제와 환불의 당사자는 똑똑쌤(대표 임현수 · 사업자등록번호 225-05-54959)이에요.'));
+    return rows.join('');
+  }
+  function renderProduct93() {
+    var sum = $('#productSum93');
+    if (sum) {
+      sum.innerHTML =
+        '<div class="sum-row"><span>상품명</span><b>1:1 방문 운동 60분 프로그램</b></div>' +
+        '<div class="sum-row"><span>판매·제공</span><b>똑똑쌤</b></div>' +
+        '<div class="sum-row"><span>금액</span><b>' + won(90000) + ' <span class="fine">VAT 포함 · 회당</span></b></div>' +
+        '<div class="sum-row"><span>서비스 제공 기간</span><b>예약 확정일로부터 30일 이내 1회 60분 방문 완료</b></div>' +
+        '<div class="sum-row"><span>제공 방법</span><b>선생님이 가정으로 방문</b></div>';
+    }
+    var det = $('#productDetail93');
+    if (det) det.innerHTML = productRows93();
+  }
+  function startGuestBook93() {
+    try { if ($('#productSheet93') && $('#productSheet93').classList.contains('is-open')) closeSheetEl('#productSheet93'); } catch (e) {}
+    try { if ($('#entryGate') && $('#entryGate').classList.contains('is-open')) closeGate(); } catch (e) {}
+    if (role !== 'customer') { try { enterGuest(); } catch (e) {} }
+    startBooking({ passId: 'p1' });
+    return true;
+  }
+
   function doLogout() {
     clearSignup();
     SU.step = 1; SU.session = null;
@@ -28602,6 +28970,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     /* v61 · 첫 화면·가입 시트 */
     if (e.target.closest('#gateCall')) { closeGate(); openCallSheet(); return; }
+    /* v93 · 상품 상세 · 비회원 바로 예약 (토스 심사 대응) */
+    if (e.target.closest('#gateGuestBook93') || e.target.closest('#productBuy93')) { startGuestBook93(); return; }
+    if (e.target.closest('#gateProduct93') || e.target.closest('[data-product93-open]')) { renderProduct93(); openSheetEl('#productSheet93'); return; }
+    if (e.target.closest('[data-product93-close]') || e.target.id === 'productSheet93') { closeSheetEl('#productSheet93'); return; }
     if (e.target.closest('#gateSignupLink')) { SU.step = 1; suReset(true); openGateSheet('login'); return; }
     if (e.target.closest('#gateTeacherLink')) {
       closeGate();
@@ -28859,6 +29231,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           patient: req.patient,
           region: req.region,
           date: req.date.split(' ')[0],
+          dateIso: calIsoOfReq(req),
           day: (req.date.split(' ')[1] || '').replace(/[()]/g, ''),
           time: req.time,
           pass: req.pass,
@@ -30911,7 +31284,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     terms: {
       title: '똑똑쌤 이용약관 요약',
       items: [
-        '<b>서비스</b> 똑똑쌤은 국가면허를 검증한 재활 선생님과 가정을 연결하는 방문재활 중개 플랫폼입니다.',
+        '<b>서비스</b> 똑똑쌤은 1:1 방문 운동 60분 프로그램을 직접 판매·제공하는 사업자입니다. 방문 운동은 위탁 계약한 물리·작업치료사가 진행하며, 결제·환불 책임은 똑똑쌤에 있습니다.',
         '<b>요금·결제</b> 회차권 금액은 예약 3단계에서 정찰제로 안내하며, 보유 쿠폰은 결제 화면에서 바로 적용됩니다.',
         '<b>취소·환불</b> 방문 24시간 전까지 무료로 변경·취소할 수 있고, 회차권 잔여 회차는 전액 환불됩니다.',
         '<b>책임 범위</b> 재활 프로그램은 선생님의 전문 판단에 따르며, 응급 상황에서는 119 또는 병원 진료를 우선합니다.'
@@ -37205,16 +37578,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var c = TT_FEES.config(), no = c.noShow, tn = c.teacherNoShow, rf = c.refund;
       var out = '';
       out += '<div class="rules-hero"><b>숨은 비용은 없습니다 — 회당 ' + w(c.consumerUnit) + ' 정찰제.</b>' +
-        '<p>환자가 내는 금액은 <b>회당 ' + w(c.consumerUnit) + '(부가세 포함)</b>으로 모든 등급에서 같습니다. ' +
-        '이 금액은 <b>선생님 수당(등급별) + 똑똑쌤 수수료 고정 ' + w(c.platformFee) + ' + 운영·결제 비용 ' + w(c.operatingCost) + ' + 우수 치료사 인센티브 재원</b>으로 나뉘고, ' +
-        '등급이 낮아 남는 차액은 똑똑쌤 몫으로 남을 뿐 환자가 더 내거나 덜 내지 않습니다. ' +
-        '회차권 가격표·등급별 정산·포인트·단골 할인·취소·노쇼 규칙을 아래에 모두 공개합니다.</p>' +
+        '<p>똑똑쌤이 <b>직접 판매·제공</b>하는 1:1 방문 운동 60분 프로그램입니다. 결제 금액은 <b>회당 ' + w(c.consumerUnit) + '(부가세 포함)</b>으로, 이 금액에 <b>방문 운동 지도·이동·결제·운영·고객지원</b>이 모두 포함되어 있고 환자가 따로 더 내는 비용은 없습니다. ' +
+        '서비스 판매·결제·환불의 당사자는 똑똑쌤이고, 방문 운동은 위탁 계약한 물리·작업치료사가 진행합니다. ' +
+        '회차권 가격표·선생님 정산 기준·포인트·단골 할인·취소·노쇼 규칙을 아래에 모두 공개합니다.</p>' +
         '<span class="rules-free">1회 ' + c.visitMinutes + '분 · 회당 ' + w(c.consumerUnit) + ' (부가세 포함) · 첫 방문 평가 무료</span></div>';
       out += '<h2>1. 회차권 가격표</h2>' + card('', priceTable() +
         '<p class="mt-8">회차권 유효기간은 구매일로부터 ' + c.passValidDays + '일입니다. 표시 금액은 부가세를 포함한 최종 결제 금액입니다.</p>');
-      out += '<h2>2. 등급별 정산 — 결제액은 등급과 무관하게 고정</h2>' + card('',
-        '<p>선생님 등급은 <b>일반 · 인증 · 마스터</b> 3단계이고, 등급이 <b>기본 수당</b>을 정합니다. 등급은 경력 연수·똑똑쌤 표준 평가·치료 교육 이수·활동 건수를 보고 관리자가 부여합니다. ' +
-        '환자 결제액은 어느 등급이든 <b>' + w(c.consumerUnit) + '</b>으로 같고, 똑똑쌤 수수료도 <b>' + w(c.platformFee) + ' 고정</b>입니다.</p>' + gradeTable() +
+      out += '<h2>2. 선생님 정산 기준 — 결제액은 등급과 무관하게 고정</h2>' + card('',
+        '<p>방문 운동은 똑똑쌤과 <b>위탁 계약</b>을 맺은 선생님이 진행하고, 똑똑쌤이 선생님께 지도 수당을 지급합니다. ' + +
+        '환자 결제액은 어느 등급이든 <b>' + w(c.consumerUnit) + '</b>으로 같고, 똑똑쌤 정산 기준(플랫폼 몫)은 회당 <b>고정 ' + w(c.platformFee) + '</b>입니다.</p>' + gradeTable() +
         '<ul><li>등급이 바뀌어도 <b>이미 완료한 회차의 정산은 소급해 바뀌지 않습니다</b>(조정 이력으로만 남습니다).</li>' +
         '<li>일반 등급은 수당이 ' + w(TT_FEES.gradePayOf('standard')) + '이라 남는 ' + w(c.consumerUnit - TT_FEES.gradePayOf('standard') - c.platformFee) + '이 똑똑쌤 몫(운영·인센티브 재원)으로 남습니다. 환자에게 더 받지 않습니다.</li>' +
         '<li>인증·마스터는 표준 평가·치료 교육 이수와 경력 확인을 마친 선생님께 부여하고, <b>인증 사유</b>를 프로필에 그대로 표시합니다.</li>' +
@@ -37255,7 +37627,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p>상담·매칭 중에는 환자와 선생님 서로의 <b>개인 전화번호를 공개하지 않습니다</b>. 예약이 확정된 뒤 <b>방문 당일 현장 소통</b>(공동현관·주차·도착 안내) 목적으로만 제한적으로 연결합니다. 향후 <b>050 안심번호</b>로 전환할 예정이며, 전환 전까지는 똑똑쌤 고객센터(031-919-8577)를 통해 연락을 중계합니다.</p>' +
         '<p class="mt-6">현장 소통 외의 연락, 개인 번호 저장·공유, 상담 목적 외 연락은 금지합니다.</p>');
       out += '<h2>10. 직거래 금지 · 앱 결제 혜택</h2>' + card('',
-        '<p>플랫폼을 거치지 않은 <b>직거래(수수료 우회)</b>를 금지합니다. <b>앱을 통해 정식 결제한 회차에만</b> 포인트 적립·단골 등급 할인·선생님 무료 교체 보장이 적용됩니다.</p>' +
+        '<p><b>똑똑쌤 앱에서 결제한 회차에만</b> 포인트 적립·단골 등급 할인·선생님 무료 교체 보장이 적용됩니다. 현장에서 따로 결제한 경우에는 보장 대상이 아니에요.</p>' +
         '<ul><li>직거래가 확인되면 해당 회차의 포인트·단골 할인·무료 교체 혜택이 배제되고, 선생님은 계약 해지 및 재등록 제한 대상이 될 수 있습니다.</li>' +
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
