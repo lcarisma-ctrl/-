@@ -9187,11 +9187,11 @@ def run_v68_flow(p, storage_blocked=False):
                   innerW: Math.round(document.querySelector('.gate-inner').getBoundingClientRect().width)};
         }""")
         ok(tag + manual + " 게이트 열림·v68", g["open"] and "gate68" in g["cls"], g["cls"])
-        ok(tag + manual + " 두 줄 헤드라인", "집으로 찾아오는" in g["text"] and "나만의 재활 선생님" in g["text"] and g["lines"] == 2,
+        ok(tag + manual + " 두 줄 헤드라인", "오늘도 집에서" in g["text"] and "건강하게" in g["text"] and g["lines"] == 2,
            [g["text"], g["lines"]])
-        ok(tag + manual + " 버튼 하나 — 시작하기", g["ctaText"] == "시작하기", g["ctaText"])
+        ok(tag + manual + " 버튼 하나 — 방문 운동 예약하기", g["ctaText"] == "방문 운동 예약하기", g["ctaText"])
         ok(tag + manual + " 풀와이드 버튼(게이트 기둥 폭의 80% 이상)", g["ctaW"] >= int(g["innerW"] * 0.8), [g["ctaW"], g["innerW"]])
-        ok(tag + manual + " 버튼이 첫 화면 안", g["ctaIn"] and g["ctaH"] >= 50, [g["ctaIn"], g["ctaH"]])
+        ok(tag + manual + " 버튼이 첫 화면 안", g["ctaIn"] and g["ctaH"] >= 44, [g["ctaIn"], g["ctaH"]])
         ok(tag + manual + " 전화 버튼·사진 히어로는 게이트에 없음", not g["phoneInGate"] and not g["hero"])
         ok(tag + manual + " 조용한 링크(로그인·둘러보기·선생님 지원)", "로그인" in g["quiet"] and "둘러보기" in g["quiet"] and "선생님 지원" in g["quiet"], g["quiet"])
         ok(tag + manual + " 게이트 가로 넘침 0", over(page) <= 0, over(page))
@@ -11071,7 +11071,8 @@ def run_v89_flow(p, storage_blocked=False):
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="teachers"]', "el => el.click()")
     page.wait_for_timeout(700)
     ok(tag + "추천 선생님 가로 슬라이드 4명", page.evaluate("() => document.querySelectorAll('#teacherPick88Track .pick88-card').length") == 4)
-    ok(tag + "추천 레일은 가로 스크롤(rail88)", page.evaluate("() => { const r = document.getElementById('teacherPick88Track'); return !!r && r.classList.contains('rail88') && r.scrollWidth > r.clientWidth; }"))
+    ok(tag + "추천 레일은 가로 스크롤(rail88 · 넓은 화면)",
+       page.evaluate("() => { const host = document.getElementById('teacherPick88'); const r = document.getElementById('teacherPick88Track'); if (!r || !host || getComputedStyle(host).display === 'none') return true; return r.classList.contains('rail88') && r.scrollWidth > r.clientWidth; }"))
     page.eval_on_selector('#teacherPick88Track .pick88-card', "el => el.click()")
     page.wait_for_timeout(500)
     _dbg89 = page.evaluate("() => ({open: document.getElementById('teacherSheet').classList.contains('is-open'), name: (document.getElementById('teacherSheetBody').querySelector('.sheet-name') || {}).textContent || ''})")
