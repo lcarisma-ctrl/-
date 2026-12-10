@@ -68,7 +68,7 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v80.test.js",
                 "app.v81.test.js", "app.v82.test.js", "app.v84.test.js", "app.v85.test.js",
                 "app.v86.test.js", "app.v87.test.js", "app.v89.test.js", "app.v90.test.js",
-                "app.v91.test.js", "app.v92.test.js"]
+                "app.v91.test.js", "app.v92.test.js", "app.v93.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",
@@ -167,7 +167,7 @@ def step_jsdom():
     # 스위트를 4개씩 병렬로 돌린다(검사 항목은 그대로, 각 프로세스는 독립).
     from concurrent.futures import ThreadPoolExecutor, as_completed
     def one_part(part):
-        p = subprocess.run([node, "--max-old-space-size=2600", "app.test.js"], cwd=HERE,
+        p = subprocess.run([node, "--max-old-space-size=3400", "app.test.js"], cwd=HERE,
                            env=dict(os.environ, APP_PART=part), capture_output=True, text=True)
         return part, p.returncode, (p.stdout or "") + (p.stderr or "")
     with ThreadPoolExecutor(max_workers=2) as ex:
@@ -182,7 +182,7 @@ def step_jsdom():
 
     def one(suite):
         t = time.time()
-        p = subprocess.run([node, "--max-old-space-size=2600", suite], cwd=HERE,
+        p = subprocess.run([node, "--max-old-space-size=3400", suite], cwd=HERE,
                            env=dict(os.environ), capture_output=True, text=True)
         return suite, p.returncode, time.time() - t, (p.stdout or "") + (p.stderr or "")
 

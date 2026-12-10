@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v92' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v93' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -181,7 +181,7 @@ async function run() {
     FAQ_QA.map((s) => M.auditCopy(s).map((x) => x.term).join(',')).filter(Boolean).join(' | '));
   ok('DF3 예약 알림 템플릿에 금지어 없음', M.auditCopy(JSON.stringify(M.notices)).length === 0,
     M.auditCopy(JSON.stringify(M.notices)).slice(0, 3).map((x) => x.term).join(','));
-  ok('DF4 약관·개인정보는 합니다체 유지', /똑똑쌤은 국가면허를 검증한 재활 선생님과 가정을 연결하는 방문재활 중개 플랫폼입니다/.test(TERMS_BLOCK) &&
+  ok('DF4 약관·개인정보는 합니다체 유지(v93 직접 판매·제공)', /1:1 방문 운동 60분 프로그램을 직접 판매·제공하는 사업자입니다/.test(TERMS_BLOCK) &&
     /5년 보관합니다/.test(TERMS_BLOCK) && /파기하며/.test(TERMS_BLOCK));
   ok('DF5 개인정보 — 회원 탈퇴 용어는 법령 표기로 유지', /회원 탈퇴 후 30일 안에 파기/.test(TERMS_BLOCK));
   ok('DF6 의료 범위 고지 유지', /똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다/.test(bodyText));

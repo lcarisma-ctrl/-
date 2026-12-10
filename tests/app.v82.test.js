@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v92">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v93">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
@@ -188,7 +188,7 @@ async function run() {
   await sleep(120);
   const rt = c.text('#rulesBody');
   ok('V82-40 규칙: 숨은 비용 없는 정찰제', /정찰제/.test(rt) && /숨은 비용/.test(rt));
-  ok('V82-41 규칙: 등급별 정산표(일반·인증·마스터)', /등급별 정산/.test(rt) && /일반/.test(rt) && /인증/.test(rt) && /마스터/.test(rt));
+  ok('V82-41 규칙: 선생님 정산표(일반·인증·마스터)', /선생님 정산 기준/.test(rt) && /일반/.test(rt) && /인증/.test(rt) && /마스터/.test(rt));
   ok('V82-42 규칙: 결제액은 등급과 무관', /결제액은 등급과 무관/.test(rt) && /90,000원/.test(rt));
   ok('V82-43 규칙: 우수 치료사 인센티브 재원', /우수 치료사 인센티브/.test(rt) && /똑똑쌤 몫/.test(rt));
   ok('V82-44 규칙: 선생님별 한시 할인은 없어졌다', !/한시 할인/.test(rt));

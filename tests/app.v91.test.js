@@ -62,7 +62,7 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V91-01 meta v92', /<meta name="app-version" content="v92">/.test(HTML));
+  ok('V91-01 meta v92', /<meta name="app-version" content="v93">/.test(HTML));
   ok('V91-02 통신판매업 신고번호 정식 표기', /통신판매업 신고 제 2026-경기파주-4962 호/.test(HTML));
   ok('V91-03 임시 표기 제거(발급 예정·신고 접수)', !/신고번호 발급 예정/.test(HTML) && !/통신판매업 신고 접수 2026\.12\.08/.test(HTML));
   ok('V91-04 사업자 문의 번호 031-919-8577', /031-919-8577/.test(HTML));
@@ -139,11 +139,19 @@ function helpers(w, doc) {
   /* ── 5) 선생님 일정 — 요청 카드·확정 카드 ─────────────────────── */
   a.click(a.$('.tabbar[data-mode="therapist"] [data-tab="tp-schedule"]'));
   await sleep(120);
+  /* v93 · 일정이 달력으로 바뀌었다 — 요청은 그 날짜를 눌렀을 때 아래 상세에 열린다. */
+  const waitCell = a.$$('#tpCalGrid .cal93-day').filter((el) => el.querySelector('.cal93-dots i.is-wait'))[0];
+  if (waitCell) a.click(waitCell);
+  await sleep(80);
   const req = a.$('#tpReqListFull .req');
   ok('V91-34 요청 카드는 컴팩트(.req91)', !!req && req.classList.contains('req91'));
   ok('V91-35 요청 카드 버튼은 한 줄(수락·거절·메시지)', !!req && req.querySelectorAll('.req-btns .btn').length === 3 &&
     /수락/.test(req.textContent) && /거절/.test(req.textContent) && /메시지/.test(req.textContent));
   ok('V91-36 요청 카드 안내 문구는 2줄 클램프', /\.req91 \.req-meta\{[^}]*-webkit-line-clamp:2/.test(HTML));
+  /* v93 · s1(오늘 방문)을 보려면 달력에서 오늘로 돌아온다. */
+  const todayCell = a.$('#tpCalGrid .cal93-day.is-today');
+  if (todayCell) a.click(todayCell);
+  await sleep(60);
   const s1 = a.$('#tpScheduleList [data-sched="s1"]');
   ok('V91-37 확정 카드 버튼은 세로 적재가 아니다(CSS)', /\.tp-sched \.act\{display:flex;flex-direction:row/.test(HTML));
   ok('V91-38 시작 전 카드는 체크인·방문 시작 두 개만', !!s1 && s1.querySelectorAll('.act .btn').length === 2 &&

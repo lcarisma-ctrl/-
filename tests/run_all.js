@@ -17,7 +17,7 @@ let bad = 0;
 
 for (const part of parts) {
   console.log('\n=== app.test.js APP_PART=' + part + ' ===');
-  const r = spawnSync(node, ['--max-old-space-size=2600', path.join(__dirname, 'app.test.js')], {
+  const r = spawnSync(node, ['--max-old-space-size=3400', path.join(__dirname, 'app.test.js')], {
     cwd: __dirname,
     env: Object.assign({}, process.env, { APP_PART: part }),
     stdio: 'inherit'

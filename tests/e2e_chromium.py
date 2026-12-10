@@ -751,17 +751,37 @@ def run_flow(p, storage_blocked=False):
     page.wait_for_timeout(400)
     ok(tag + "역할 전환 → 선생님 모드", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-tp-home")
     page.tap('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-schedule"]')
-    page.wait_for_timeout(300)
-    ok(tag + "주간 날짜 칩 7개(전체+월~토)", page.eval_on_selector_all("#tpWeekChips .week-chip", "els => els.length") == 7)
-    total = page.eval_on_selector_all("#tpScheduleList .tp-sched", "els => els.length")
-    page.tap('#tpWeekChips [data-sched-day="토"]')
-    page.wait_for_timeout(250)
-    ok(tag + "토요일 필터 동작", page.eval_on_selector_all("#tpScheduleList .tp-sched", "els => els.length") <= total
-       and "토요일" in page.inner_text("#tpWeekHint"))
+    page.wait_for_timeout(350)
+    ok(tag + "v93 월간 달력 7열", page.eval_on_selector_all("#tpCalGrid .cal93-row:first-child [role=gridcell]", "els => els.length") == 7
+       and page.eval_on_selector_all("#tpCalGrid .cal93-row", "els => els.length") in (5, 6))
+    ok(tag + "v93 오늘 표시·점", page.eval_on_selector_all("#tpCalGrid .cal93-day.is-today", "els => els.length") == 1
+       and "오늘" in page.get_attribute("#tpCalGrid .cal93-day.is-today", "aria-label"))
+    dotted = page.evaluate("() => { const d = document.querySelector('#tpCalGrid .cal93-day .cal93-dots i.is-book'); const c = d && d.closest('.cal93-day'); return c ? c.getAttribute('data-cal-day') : ''; }")
+    if dotted:
+        page.tap('#tpCalGrid [data-cal-day="' + dotted + '"]')
+        page.wait_for_timeout(300)
+        short = dotted[5:7] + "." + dotted[8:10]
+        ok(tag + "v93 날짜 탭 → 그날 상세", short in page.inner_text("#tpCalDayTitle")
+           and page.eval_on_selector_all("#tpScheduleList .tp-sched", "els => els.length") >= 1)
+        page.tap("[data-cal-close-toggle]")
+        page.wait_for_timeout(350)
+        ok(tag + "v93 달력 안에서 휴무 마감", "is-closed" in (page.get_attribute('#tpCalGrid [data-cal-day="' + dotted + '"]', "class") or ""))
+        page.tap("[data-cal-close-toggle]")
+        page.wait_for_timeout(350)
+        ok(tag + "v93 마감 해제", "is-closed" not in (page.get_attribute('#tpCalGrid [data-cal-day="' + dotted + '"]', "class") or ""))
+    waitd = page.evaluate("() => { const d = document.querySelector('#tpCalGrid .cal93-day .cal93-dots i.is-wait'); const c = d && d.closest('.cal93-day'); return c ? c.getAttribute('data-cal-day') : ''; }")
+    if waitd:
+        page.tap('#tpCalGrid [data-cal-day="' + waitd + '"]')
+        page.wait_for_timeout(300)
+        ok(tag + "v93 대기 요청 날짜 → 수락 버튼", page.eval_on_selector_all("#tpReqListFull [data-tp-accept]", "els => els.length") >= 1)
     shot(page, "tp_week")
-    page.tap("#tpWeekChips [data-sched-day='']")
-    page.wait_for_timeout(200)
-    ok(tag + "전체 필터 복귀", page.eval_on_selector_all("#tpScheduleList .tp-sched", "els => els.length") == total)
+    month0 = page.inner_text("#tpCalTitle")
+    page.tap('[data-cal-nav="1"]')
+    page.wait_for_timeout(300)
+    ok(tag + "v93 다음 달 이동", page.inner_text("#tpCalTitle") != month0)
+    page.tap("[data-cal-today]")
+    page.wait_for_timeout(300)
+    ok(tag + "v93 오늘로 돌아오기", page.inner_text("#tpCalTitle") == month0)
 
     # 요청 수락 + 보호자께 메시지
     page.tap('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-home"]')
@@ -1077,7 +1097,7 @@ def run_v18_flow(p, storage_blocked=False):
     tag = "storage-blocked: " if storage_blocked else ""
 
     # ── 모델·지역 마스터
-    ok(tag + "현재 앱 버전 메타(v19 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "현재 앱 버전 메타(v19 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v18 매칭 엔진 노출", page.evaluate("() => window.__ttokttokModel.scalingVersion") == "v18")
     counts = page.evaluate("() => window.__ttokttokModel.regionMasterCounts()")
     ok(tag + "v18 지역 마스터 3단계(17/53/42)",
@@ -1209,7 +1229,7 @@ def run_v19_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v19 앱 버전 메타(v19 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v19 앱 버전 메타(v19 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v19", "v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v19 운영 도구 노출(opsVersion)", page.evaluate("() => window.__ttokttokModel.opsVersion") == "v19")
 
     # ── 관리자: 오늘 처리할 일 보드
@@ -1387,7 +1407,7 @@ def run_v20_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v20 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v20 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v20", "v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v20 모델 노출(visitLogVersion)", page.evaluate("() => window.__ttokttokModel.visitLogVersion") == 20)
 
     # ── 보호자: 주간 리포트 + 4주 재평가
@@ -1524,7 +1544,7 @@ def run_v21_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v21 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v21 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v21", "v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v21 정산 규칙 노출(D+3·15일·말일)",
        all(x in page.evaluate("() => window.__ttokttokModel.settlementRuleText") for x in ["D+3", "15일", "말일"]),
        page.evaluate("() => window.__ttokttokModel.settlementRuleText"))
@@ -1597,7 +1617,7 @@ def run_v22_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v22 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v22 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v22", "v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v22 모델 노출(내 주변·사진)",
        page.evaluate("() => window.__ttokttokModel.nearVersion") == "v22" and
        page.evaluate("() => window.__ttokttokModel.photoVersion") == "v22")
@@ -1736,7 +1756,7 @@ def run_v23_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v23 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v23 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v23", "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v23 모델 노출(백업 스키마·어댑터)",
        page.evaluate("() => window.__ttokttokModel.backupVersion") == "v23" and
        page.evaluate("() => window.__ttokttokModel.snapshotSchema") == "ttokttok.v23" and
@@ -1873,7 +1893,7 @@ def run_v24_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v25 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v25 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v25 QA 훅 노출", page.evaluate("() => window.__ttokttokModel.qaVersion") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50") and
        page.evaluate("() => window.__ttokttokModel.a11y.version") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66"))
     ok(tag + "v24 뷰포트 320px", page.evaluate("() => document.documentElement.clientWidth") == 320)
@@ -2088,7 +2108,7 @@ def run_v25_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
     tag = "storage-blocked: " if storage_blocked else ""
 
-    ok(tag + "v25 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v25 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v25", "v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v25 요약 모델 노출(guardianVersion·기간 28일)",
        page.evaluate("() => window.__ttokttokModel.guardianVersion") == "v25" and
        page.evaluate("() => window.__ttokttokModel.guardianReportDays") == 28)
@@ -2260,7 +2280,7 @@ def run_v26_flow(p, storage_blocked=False):
         m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})""")
         return m["sw"] <= m["cw"] + 1, "%s: %d/%d" % (state, m["sw"], m["cw"])
 
-    ok(tag + "v26 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v26 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v26", "v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v26 명세서 모델 노출(statementVersion·3.3%)",
        page.evaluate("() => window.__ttokttokModel.statementVersion") == "v26" and
        abs(page.evaluate("() => window.__ttokttokModel.withholdingRate") - 0.033) < 1e-9)
@@ -2455,7 +2475,7 @@ def run_v27_flow(p, storage_blocked=False):
         m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})""")
         return m["sw"] <= m["cw"] + 1, "%s: %d/%d" % (state, m["sw"], m["cw"])
 
-    ok(tag + "v27 앱 버전 메타(v28 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v27 앱 버전 메타(v28 이상)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v27", "v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v27 리마인드 큐 모델 노출(카테고리 4·kind 7)",
        page.evaluate("() => window.__ttokttokModel.reminderQueueVersion") == "v27" and
        page.evaluate("() => window.__ttokttokModel.reminderCategories.length") == 4 and
@@ -2663,11 +2683,11 @@ def run_v28_flow(p, storage_blocked=False):
         m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})""")
         return m["sw"] <= m["cw"] + 1, "%s: %d/%d" % (state, m["sw"], m["cw"])
 
-    ok(tag + "v28 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v28 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v28 지표 모델 노출(기간 3·버전)",
        page.evaluate("() => window.__ttokttokModel.adminMetricsVersion") == "v28" and
        page.evaluate("() => window.__ttokttokModel.metricsPeriods().length") == 3 and
-       page.evaluate("() => window.__ttokttokModel.qaVersion") in ("v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+       page.evaluate("() => window.__ttokttokModel.qaVersion") in ("v28", "v29", "v30", "v31", "v32", "v33", "v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
 
     # ── 계산 계층: 퍼널·매출·지역 갭·SLA를 실브라우저 엔진으로
     calc = page.evaluate("""() => {
@@ -2840,7 +2860,7 @@ def run_v29_flow(p, storage_blocked=False):
         m = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})""")
         return m["sw"] <= m["cw"] + 1, "%s: %d/%d" % (state, m["sw"], m["cw"])
 
-    ok(tag + "v29 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v29 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v29 신뢰 모델 노출(태그 5·버전)",
        page.evaluate("() => window.__ttokttokModel.trustVersion") == "v29" and
        page.evaluate("() => window.__ttokttokModel.reviewTagMaster.length") == 5 and
@@ -3034,7 +3054,7 @@ def run_v31_flow(p, storage_blocked=False):
 
     # ── 320px 고객 흐름
     ctx, page, errors = make(320, 568)
-    ok(tag + "v31 320 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+    ok(tag + "v31 320 앱 버전 메타", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
     ok(tag + "v31 터치 훅 노출(최소 44·간격 8)", page.evaluate("() => !!window.__ttokttokTouch") and
        page.evaluate("() => window.__ttokttokTouch.min") == 44 and
        page.evaluate("() => window.__ttokttokTouch.gapMin") == 8)
@@ -3266,7 +3286,7 @@ def run_v32_flow(p, storage_blocked=False):
         ctx, page, errors = make(w, h, mob)
         vp = str(w)
         ok(tag + "v32 %s 앱 버전 메타" % vp,
-           page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+           page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
         ok(tag + "v32 %s 공통 UI 훅" % vp,
            page.evaluate("() => !!window.__ttokttokV32 && window.__ttokttokV32.version") == "v32")
         ok(tag + "v32 %s 부팅 뒤 빈 상태 감사 위반 0" % vp, audit32(page) == [], audit32(page))
@@ -3479,7 +3499,7 @@ def run_v33_flow(p, storage_blocked=False):
             boot(page)
             vp = str(w)
             ok(tag + "v33 %s 앱 버전 메타" % vp,
-               page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+               page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
             ok(tag + "v33 %s 홈 분기 모델 노출" % vp,
                page.evaluate("() => window.__ttokttokModel.guardianHomeVersion") == "v33" and
                page.evaluate("() => window.__ttokttokModel.guardianHome().stage") == "pre_first")
@@ -3682,7 +3702,7 @@ def run_v34_flow(p, storage_blocked=False):
         boot(page)
         vp = str(w)
         ok(tag + "v34 %s meta v34" % vp,
-           page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"))
+           page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v34", "v36", "v37", "v38", "v39", "v40", "v42", "v43", "v44", "v45", "v46", "v47", "v48", "v49", "v50", "v51", "v52", "v53", "v54", "v55", "v58", "v59", "v60", "v61", "v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"))
         ok(tag + "v34 %s 시작 화면이 최상위 대화상자" % vp, A(page, "topDialog()") == "#entryGate", A(page, "topDialog()"))
         ok(tag + "v34 %s 게이트 열림 → 배경 inert·aria-hidden" % vp,
            page.evaluate("() => { const a = document.getElementById('appRoot'); return a.hasAttribute('inert') && a.getAttribute('aria-hidden') === 'true'; }") and
@@ -3895,7 +3915,7 @@ def run_v35_flow(p, storage_blocked=False):
     page.goto(URL)
     page.wait_for_function("window.__ttokttokBooted === true", timeout=15000)
     page.wait_for_timeout(360)
-    ok(tag + "v35 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v60")
+    ok(tag + "v35 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v60")
     ok(tag + "v35 :root 한 곳에 모임", page.evaluate("() => { const m = document.documentElement.innerHTML.match(/<style>([\\s\\S]*?)<\\/style>/); return m ? (m[1].match(/:root\\{/g) || []).length : -1; }") == 1)
     for name, want in [("--text-muted", "#616B79"), ("--text-caption", "#616B79"), ("--sp-4", "16px"), ("--sp-2h", "10px"),
                        ("--fs-11h", "11.5px"), ("--fs-page", "23px"), ("--r-pill", "999px"), ("--z-sheet", "130"),
@@ -4068,7 +4088,7 @@ def run_v36_flow(p, storage_blocked=False):
     ctx, page, errors = new_page(375, 812, True)
     boot(page)
     hook = page.evaluate("() => window.__ttokttokMotion ? window.__ttokttokMotion.version : ''")
-    ok(tag + "v36 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v61")
+    ok(tag + "v36 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v61")
     ok(tag + "v36 마이크로 인터랙션 훅 노출", hook == "v36", hook)
     tok = lambda name: page.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('%s').trim()" % name)
     ok(tag + "v36 동작 토큰(시트 180ms·누름 110ms·UI 160ms)", (tok("--dur-sheet"), tok("--dur-tap"), tok("--dur-ui")) == ("180ms", "110ms", "160ms"),
@@ -4284,7 +4304,7 @@ def run_v37_flow(p, storage_blocked=False):
     # ── 1) 정적 계약: 입력란 속성·훅 ─────────────────────────────
     ctx, page, errors = new_page(375, 812, True)
     boot(page)
-    ok(tag + "v37 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v61")
+    ok(tag + "v37 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v61")
     st = page.evaluate("() => window.__ttokttokModel.inputState()")
     # v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개.
     # v61 · 가입 1단계 휴대폰(suPhone)이 규칙 입력란에 합류해 13개
@@ -4517,7 +4537,7 @@ def run_v38_flow(p, storage_blocked=False):
 
     # ── 1) 표준이 브라우저에서 살아 있다
     ok(tag + "v38 부트 JS 오류 0", not errors, errors[:3])
-    ok(tag + "v38 meta v41·copy 훅 v38", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92") and
+    ok(tag + "v38 meta v41·copy 훅 v38", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93") and
        page.evaluate("() => (window.__ttokttokCopy || {}).version") == "v38")
     ok(tag + "v38 역할 표시 '보호자 모드'", page.inner_text("#rolePill").strip() == "보호자 모드", page.inner_text("#rolePill"))
     ok(tag + "v38 홈 보이는 문구 금지어 0", visible_audit(page) == [], str(visible_audit(page))[:160])
@@ -4683,7 +4703,7 @@ def run_v39_flow(p, storage_blocked=False):
     s1 = stat(page)
     page.wait_for_timeout(260)
 
-    ok(tag + "v39 meta v41 · perf 훅 v39(기능 세대 표기 유지)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92") and
+    ok(tag + "v39 meta v41 · perf 훅 v39(기능 세대 표기 유지)", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93") and
        page.evaluate("() => (window.__ttokttokPerf || {}).version") == "v39")
     ok(tag + "v39 브라우저는 유휴 청크 모드", s1["mode"] == "idle-chunked", s1["mode"])
     ok(tag + "v39 DCL 600ms 이내(첫 로드 · 공용 CPU 편차 허용)", s1["dcl"] is not None and s1["dcl"] <= 600, str(s1["dcl"]))
@@ -4847,7 +4867,7 @@ def run_v40_flow(p, storage_blocked=False):
     page.wait_for_timeout(400)
 
     ok(tag + "v40 부팅 JS 오류 0", not errors, errors[:3])
-    ok(tag + "v40 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v60")
+    ok(tag + "v40 meta v41", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v60")
 
     # ── 1) 다음 방문 = 오늘+2일 (v71 · 일요일 휴무면 +3일), 라벨·요일·D-day 일치
     nxt = (today + datetime.timedelta(days=2))
@@ -6763,7 +6783,7 @@ def run_v52_flow(p, storage_blocked=False):
     page.eval_on_selector('#gateSheet [data-login="customer"]', "el => el.click()")
     page.wait_for_timeout(420)
     ok(tag + "부팅 오류 없음", not errs, errs[:2])
-    ok(tag + "버전 v52", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v60")
+    ok(tag + "버전 v52", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v60")
 
     # ── 1) 예약 1단계: 빈 채로 다음 → 첫 칸으로 초점 ───────────────
     page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
@@ -6946,7 +6966,7 @@ def run_v53_flow(p, storage_blocked=False):
     else:
         ctx, page, errs = boot(320, 568)
     ok(tag + "부팅 오류 없음", not errs, errs[:2])
-    ok(tag + "버전 v54", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"),
+    ok(tag + "버전 v54", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"),
        page.evaluate("() => document.querySelector('meta[name=app-version]').content"))
 
     # ── 1) 아주 큰 글자 · 320px: 선생님 카드가 한 단어씩 세로로 서지 않는다 ──
@@ -7165,7 +7185,7 @@ def run_v54_flow(p, storage_blocked=False):
     else:
         ctx, page, errs = boot(320, 568)
     ok(tag + "부팅 오류 없음", not errs, errs[:2])
-    ok(tag + "버전 v54", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"),
+    ok(tag + "버전 v54", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"),
        page.evaluate("() => document.querySelector('meta[name=app-version]').content"))
 
     # ── 1) 예약 1단계 — 상자는 시·도 칸 바로 위 ──────────────────────
@@ -7376,7 +7396,7 @@ def run_v55_flow(p, storage_blocked=False):
     # ── 1) 320 아주 크게 — 지원서 4단계: 상자가 화면 위로 잘리지 않는다 ──────
     ctx, page, errs = boot(320, 568, "md" if storage_blocked else "xl")
     ok(tag + "부팅 오류 없음", not errs, errs[:2])
-    ok(tag + "버전 v55", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92"), "v60")
+    ok(tag + "버전 v55", page.evaluate("() => document.querySelector('meta[name=app-version]').content") in ("v62", "v63", "v64", "v65", "v66", "v67", "v68", "v70", "v71", "v72", "v73", "v74", "v75", "v76", "v77", "v78", "v79", "v80", "v81", "v82", "v84", "v85", "v86", "v87", "v88", "v89", "v90", "v91", "v92", "v93"), "v60")
     page.eval_on_selector('[data-partner="apply"]', "el => el.click()")
     page.wait_for_timeout(420)
     page.evaluate("""() => { const n = document.getElementById('pName'); n.value = '김현수'; n.dispatchEvent(new Event('input',{bubbles:true}));
@@ -10603,7 +10623,7 @@ def run_v77_flow(p, storage_blocked=False):
     }""")
     ok(tag + "v77 CSS 430,000자 이하(v87 상담·후기·알림톡 포함)", budget["css"] <= 430000, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-    ok(tag + "v77 @media 136개(v89 예약 안내·v91 관리자 2열 포함)", budget["media"] == 136, budget["media"])
+    ok(tag + "v77 @media 137개(v93 가로·아주 크게 포함)", budget["media"] == 137, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v77 회차권 두 열 규칙", budget["grid"] is True)
     ok(tag + "v77 app-version v82 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 82, budget["meta"])
@@ -11138,7 +11158,9 @@ def run_v89_flow(p, storage_blocked=False):
     ok(tag + "눌러서 펼치면 전체 안내", page.evaluate("() => !document.getElementById('bookingNotice').classList.contains('bk89-collapsed') && /이동비 0원/.test(document.getElementById('bookingNotice').textContent)"))
     page.eval_on_selector('#bookingNoticeToggle', "el => el.click()")
     page.wait_for_timeout(200)
-    ok(tag + "예약 1단계 390px 세로 " + str(v89_book_h) + "px (v88 1,193 → 10% 이상 감소)", v89_book_h <= 1075, v89_book_h)
+    # v93 · 무형 상품 고지(서비스 제공 기간·취소·환불) 94px가 1단계 위에 상시 붙었다.
+    #        그래도 v88 1,193px보다 67px 짧다(상한 1,150).
+    ok(tag + "예약 1단계 390px 세로 " + str(v89_book_h) + "px (v93 법정 고지 포함 · 상한 1,150)", v89_book_h <= 1150, v89_book_h)
     ok(tag + "입력란은 그대로(시·도·시·군·구·주소·증상)", page.evaluate("() => ['bookProvince','bookDistrict','bookAddress','bookTeacher'].every(id => !!document.getElementById(id)) && document.querySelectorAll('#bookSyms .pick').length === 6"))
     ok(tag + "390 가로 넘침 0(예약)", over(page) <= 0, over(page))
     ok(tag + "390 JS 오류 0(예약)", len(errs) == 0, errs[:2])
@@ -11326,6 +11348,159 @@ def run_v90_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v93_flow(p, storage_blocked=False):
+    """v93 · 수케어 표기 제거 · 토스 심사용 상품/비회원 결제 · 선생님 달력 일정.
+
+      · 똑똑쌤 화면 어디에도 '수케어'가 없다(첫 화면·홈·이용안내 포함).
+      · 첫 화면에서 상품(이미지·금액·제공 기간·환불)·비회원 예약 버튼을 바로 찾을 수 있다.
+      · 비회원이 가입 없이 예약 1→4단계로 가고, 4단계에 제공 기간·환불이 상시 보인다.
+      · 선생님 일정이 월간 달력(점)·그날 상세·마감으로 동작한다.
+      · 320·390 가로 넘침 0 · JS 오류 0. 저장소가 막혀도 앞의 내용은 그대로 보인다.
+    """
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v93 blocked] " if storage_blocked else "[v93] "
+    base = "file://" + os.path.join(ROOT, "index.html")
+    url = base + "?auth=demo&intro=0&skipTutorial=1"
+
+    def make(w=390, h=844, mob=True):
+        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                                  is_mobile=mob, has_touch=mob, locale="ko-KR")
+        if storage_blocked:
+            ctx.add_init_script("""
+              Object.defineProperty(window, 'localStorage', {
+                configurable: true,
+                get() { throw new DOMException('SecurityError', 'SecurityError'); }
+              });
+            """)
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+        page.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+        page.goto(url)
+        page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+        page.wait_for_timeout(320)
+        return ctx, page, errs
+
+    def over(page):
+        return page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+    ctx, page, errs = make()
+    # ── 1) 수케어 0건 · 첫 화면 상품 ──────────────────────────────────
+    txt = page.inner_text("body")
+    ok(tag + "화면에 '수케어' 0건", "수케어" not in txt)
+    ok(tag + "첫 화면 상품 카드(이름·금액·제공 기간·환불)",
+       page.is_visible("#gateProd93") and "1:1 방문 운동 60분 프로그램" in page.inner_text("#gateProd93")
+       and "90,000원" in page.inner_text("#gateProd93") and "30일" in page.inner_text("#gateProd93")
+       and "환불" in page.inner_text("#gateProd93"))
+    ok(tag + "첫 화면 비회원 예약·카드결제 버튼", page.is_visible("#gateGuestBook93")
+       and "비회원" in page.inner_text("#gateGuestBook93") and "카드결제" in page.inner_text("#gateGuestBook93"))
+    page.tap("#gateProduct93")
+    page.wait_for_timeout(420)
+    ok(tag + "상품 상세 시트(이미지·상세·판매자)", page.eval_on_selector("#productSheet93", "el => el.classList.contains('is-open')")
+       and page.eval_on_selector("#productDetail93", "el => el.querySelectorAll('.promise-row').length >= 5")
+       and "서비스 제공 기간" in page.inner_text("#productSum93"))
+    ok(tag + "상품 상세에 '수케어' 없음", "수케어" not in page.inner_text("#productSheet93"))
+    page.tap("#productBuy93")
+    page.wait_for_timeout(1200)
+    ok(tag + "비회원 바로 예약 → 1단계", page.eval_on_selector("#screen-booking", "el => el.classList.contains('is-active')")
+       and page.inner_text("#bookStepCount").startswith("1"))
+    ok(tag + "예약 화면에 제공 기간·환불 상시", "서비스 제공 기간" in page.inner_text("#bookInfo93")
+       and "24시간 전 100%" in page.inner_text("#bookInfo93"))
+
+    # ── 2) 비회원 4단계까지 ───────────────────────────────────────────
+    page.select_option("#bookProvince", label="서울")
+    page.wait_for_timeout(220)
+    dists = page.eval_on_selector_all("#bookDistrict option", "els => els.map(e => e.textContent)")
+    page.select_option("#bookDistrict", label=dists[1] if len(dists) > 1 else dists[0])
+    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    page.eval_on_selector("#bookSyms [data-val]", "el => el.click()")
+    page.tap('[data-next="1"]')
+    page.wait_for_timeout(500)
+    page.tap("#bookDates [data-date]")
+    page.wait_for_timeout(300)
+    page.tap("#bookSlots [data-time]:not([disabled])")
+    page.tap('[data-next="2"]')
+    page.wait_for_timeout(450)
+    ok(tag + "3단계 상품 고지 유지", "서비스 제공 기간" in page.inner_text("#bookInfo93"))
+    page.tap('[data-next="3"]')
+    page.wait_for_timeout(600)
+    ok(tag + "4단계 결제 화면", page.inner_text("#bookStepCount").startswith("4"))
+    ok(tag + "4단계 제공 기간·환불 상시", "서비스 제공 기간" in page.inner_text("#bookInfo93")
+       and "24시간 이내 50%" in page.inner_text("#bookInfo93"))
+    ok(tag + "4단계 결제 수단·동의", page.is_visible("#payMethods") and page.is_visible("#bookAgree"))
+    ok(tag + "390 가로 넘침 0(예약)", over(page) <= 0, over(page))
+    ok(tag + "390 JS 오류 0(예약)", len(errs) == 0, errs[:2])
+    if not storage_blocked:
+        page.screenshot(path=os.path.join(SHOT, "v93_390_guest_step4.png"))
+    ctx.close()
+
+    # ── 3) 홈 사업자 푸터 · 수케어 0건 ──────────────────────────────────
+    if not storage_blocked:
+        ctx, page, errs = make()
+        page.eval_on_selector('#gateRoles [data-login="customer"]', "el => el.click()")
+        page.wait_for_timeout(900)
+        ok(tag + "홈 하단 사업자 정보 푸터", page.is_visible("#homeBiz93")
+       and "225-05-54959" in page.inner_text("#homeBiz93") and "제 2026-경기파주-4962 호" in page.inner_text("#homeBiz93"))
+        ok(tag + "홈에 '수케어' 0건", "수케어" not in page.inner_text("#screen-home"))
+        page.eval_on_selector("#mpFaqRow", "el => el.click()") if page.query_selector("#mpFaqRow") else None
+        ctx.close()
+
+    # ── 4) 선생님 달력 ────────────────────────────────────────────────
+    ctx, page, errs = make()
+    page.eval_on_selector('#gateRoles [data-login="therapist"]', "el => el.click()")
+    page.wait_for_timeout(1100)
+    print("DBG requests", page.evaluate("() => window.__ttGetPartner82 ? window.__ttGetPartner82().requests.length : -1"), page.evaluate("() => window.__ttGetPartner82 ? window.__ttGetPartner82().requests.map(r => r.date + '|' + r.status).join(',') : ''"), "role", page.evaluate("() => document.body.className"), flush=True)
+    page.tap('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-schedule"]')
+    page.wait_for_timeout(420)
+    ok(tag + "월간 달력(7열·5~6행)", page.eval_on_selector_all("#tpCalGrid .cal93-row:first-child [role=gridcell]", "els => els.length") == 7
+       and page.eval_on_selector_all("#tpCalGrid .cal93-row", "els => els.length") in (5, 6))
+    wait_dots = page.eval_on_selector_all("#tpCalGrid .cal93-dots i.is-wait", "els => els.length")
+    has_strip = page.is_visible("#tpCalWait") and "대기 요청" in page.inner_text("#tpCalWait")
+    ok(tag + "예약·대기 표시와 범례(다른 달 대기 요청은 칩으로)",
+       page.eval_on_selector_all("#tpCalGrid .cal93-dots i.is-book", "els => els.length") >= 1
+       and (wait_dots >= 1 or has_strip) and page.is_visible("#tpCalSec93 .cal93-legend"),
+       [page.eval_on_selector_all("#tpCalGrid .cal93-dots i.is-book", "els => els.length"), wait_dots, has_strip])
+    dotted = page.evaluate("() => { const d = document.querySelector('#tpCalGrid .cal93-day .cal93-dots i.is-book'); const c = d && d.closest('.cal93-day'); return c ? c.getAttribute('data-cal-day') : ''; }")
+    page.tap('#tpCalGrid [data-cal-day="' + dotted + '"]')
+    page.wait_for_timeout(300)
+    ok(tag + "날짜 탭 → 아래 상세", page.eval_on_selector_all("#tpScheduleList .tp-sched", "els => els.length") >= 1)
+    ok(tag + "그날 상세에 방문 처리 버튼", page.evaluate("() => !!document.querySelector('#tpScheduleList [data-tp-visit-start], #tpScheduleList [data-tp-checkin], #tpScheduleList [data-tp-visit-end]')"))
+    page.tap("[data-cal-close-toggle]")
+    page.wait_for_timeout(400)
+    ok(tag + "달력 안에서 휴무 마감", "is-closed" in (page.get_attribute('#tpCalGrid [data-cal-day="' + dotted + '"]', "class") or "")
+       and "휴무" in page.inner_text("#tpCalCasts"))
+    page.tap("[data-cal-close-toggle]")
+    page.wait_for_timeout(400)
+    ok(tag + "마감 해제", "is-closed" not in (page.get_attribute('#tpCalGrid [data-cal-day="' + dotted + '"]', "class") or ""))
+    waitd = page.evaluate("() => { const d = document.querySelector('#tpCalGrid .cal93-day .cal93-dots i.is-wait'); const c = d && d.closest('.cal93-day'); return c ? c.getAttribute('data-cal-day') : ''; }")
+    if waitd:
+        page.tap('#tpCalGrid [data-cal-day="' + waitd + '"]')
+    else:
+        jump = page.query_selector("#tpCalWait [data-cal-jump]")
+        if jump:
+            jump.click()
+    page.wait_for_timeout(360)
+    ok(tag + "대기 날짜 → 수락·거절", page.eval_on_selector_all("#tpReqListFull [data-tp-accept]", "els => els.length") >= 1
+       and page.eval_on_selector_all("#tpReqListFull [data-tp-reject]", "els => els.length") >= 1)
+    ok(tag + "390 가로 넘침 0(달력)", over(page) <= 0, over(page))
+    ok(tag + "390 JS 오류 0(달력)", len(errs) == 0, errs[:2])
+    if not storage_blocked:
+        page.screenshot(path=os.path.join(SHOT, "v93_390_teacher_calendar.png"), full_page=True)
+    ctx.close()
+
+    # ── 5) 320 ───────────────────────────────────────────────────────
+    ctx, page, errs = make(320, 568, True)
+    ok(tag + "320 첫 화면 넘침 0", over(page) <= 0, over(page))
+    page.eval_on_selector('#gateRoles [data-login="therapist"]', "el => el.click()")
+    page.wait_for_timeout(1100)
+    page.tap('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-schedule"]')
+    page.wait_for_timeout(420)
+    ok(tag + "320 달력 넘침 0", over(page) <= 0, over(page))
+    ok(tag + "320 JS 오류 0", len(errs) == 0, errs[:2])
+    ctx.close()
+    browser.close()
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -11344,7 +11519,7 @@ def main():
         ("v54", run_v54_flow), ("v55", run_v55_flow), ("v56", run_v56_flow), ("v57", run_v57_flow),
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
-        ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow),
+        ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

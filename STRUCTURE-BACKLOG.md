@@ -449,8 +449,16 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - **관리자 필터 계약**: `ADMIN_RESV_FILTERS` 6키 `all,received,assigned,confirmed,completed,closed`.
   `confirmed`는 `rescheduled`를 포함하고, 옛 키 `rescheduled`는 `adminResvFilterDef`에서 `confirmed`로 보낸다(호환).
   `adminFilters` API도 6키 — 바꿀 때 `app.test.js` P1·P6·P8·P9와 `e2e_chromium.py` v17 검사를 함께 고친다.
-- **신뢰 문구 계약**: 허용 3문장만 — `일산 재활센터 수케어 직영 연계` · `특허 제10-2490501호 보유` · `지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발한 플랫폼`.
-  금지: `경기도 방문재활 허가` · `지정·인증 방문재활 기관` · `국내 최초` · 특허가 매칭을 보호하는 듯한 표현. `app.v92.test.js`가 전수 검사.
-  자리: `#gateTrust92`(게이트 한 줄) · `#h84Owner92`(홈 비교표 아래) · `#guideOwner92`(이용안내 3행).
+- **신뢰 문구 계약(v93)**: 허용 **2문장만** — `특허 제10-2490501호 보유` · `지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발한 플랫폼`.
+  2026-12-10 대표님 **"수케어 표시는 하지 말자"** — `일산 재활센터 수케어 직영 연계` 삭제, **앱 전체 `수케어` 0건**(템플릿·index.html·화면 텍스트). `app.v93.test.js`가 전수 검사.
+  금지: `경기도 방문재활 허가` · `지정·인증 방문재활 기관` · `국내 최초` · 특허가 매칭을 보호하는 듯한 표현.
+  자리: `#gateTrust92`(게이트 한 줄) · `#h84Owner92`(홈 비교표 아래) · `#guideOwner92`(이용안내 2행).
+- **선생님 일정 계약(v93)**: 달력 한 판 = 예약·마감. 날짜 셀은 `div[role=gridcell][tabindex=0]` + `data-cal-day="YYYY-MM-DD"`, 점은 `.cal93-dots i.is-book|.is-wait|.is-off`.
+  선택 날짜 상세는 `#tpCalDayTitle`(=`TtModel.fmt.dateShort` `12.12 (토)`)·`#tpCalCasts`·`#tpReqListFull`·`#tpScheduleList`·`#tpCalCloseBox`.
+  마감 상태는 `SCHEDULE_LIMITS.closedDates[]`(종일)와 `blockedSlots{iso:[HH:MM]}`(시간대) — `schedNormalize`가 정규화하고 `schedWeek`·`schedSlotsOf`·`teacherScheduleSlots`가 읽는다.
+  달력의 종일 마감은 기존 정기 스케줄 `exceptions`와 **같은 값을 함께 쓴다**(한쪽에서 풀면 다른 쪽도 풀린다). 이미 잡힌 예약은 건드리지 않는다.
+- **무형 상품 고지 계약(v93)**: 시작 화면 `#gateProd93`(이미지·상품명·`90,000원 VAT 포함`·서비스 제공 기간·환불) · `#gateGuestBook93`(비회원 카드결제) · `#gateProduct93`→`#productSheet93`(판매·제공 똑똑쌤, 기간·방법·상세·판매자) · 예약 `#bookInfo93`(1~4단계 상시) · 홈 `#homeBiz93`(상호·대표·사업자번호·통신판매업·사업장·문의·메일).
+  결제·예약 화면에서는 수수료·수당 배분 문구를 쓰지 않는다(선생님 정산표는 이용안내 '선생님 정산 기준'에만). 영수증 공급자는 `똑똑쌤 (1:1 방문 운동)`.
+- **시작 화면 높이 계약(v93)**: 390×844 첫 화면은 상품 카드 206px 포함 한 판(CTA 아래 844 안). 화면 높이 620px 이하·`html[data-textsize="xl"]`에서는 상품 카드를 한 줄로 압축(이미지 44·이름·금액·환불 한 줄·버튼 가로)하고 히어로 부제를 숨겨 320×568 스크롤 0을 지킨다. `app.v46`·`v48`·`v66`·`v68`·E2E가 검사.
 - **관리자 일정 카드**: 사실 칩을 `.admin-facts`(flex) 안에 넣어 날짜·예약번호·선생님·지역이 붙어 읽히지 않게 한다.
-- **남은 결정**: ① `skel_fit_v65`의 320/360/390·375(xl) 16건 — v91 빌드에서도 같은 값으로 실패(카드 실측이 표보다 2px 큼). 표를 다시 재려면 `SKEL_HEIGHTS`+`app.v65` C1을 함께 갱신 ② 선생님 추천 레일(v89) 카드에도 예시 배지를 붙일지 ③ 방문 완료 뒤 4단계 진행표를 상세에서 접을지.
+- **남은 결정**: ① `skel_fit_v65`의 320/360/390·375(xl) 16건 — v91 빌드에서도 같은 값으로 실패(카드 실측이 표보다 2px 큼). 표를 다시 재려면 `SKEL_HEIGHTS`+`app.v65` C1을 함께 갱신 ② 선생님 추천 레일(v89) 카드에도 예시 배지를 붙일지 ③ 방문 완료 뒤 4단계 진행표를 상세에서 접을지 ④ v93 달력: 여러 달에 걸친 대기 요청 칩을 최대 몇 개까지 보일지(지금은 전부) ⑤ 달력에서 정기 스케줄 '규칙'(요일·주간 한도)까지 편집할지 — 지금은 날짜·시간 마감만.

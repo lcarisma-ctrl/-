@@ -80,15 +80,15 @@ const SEED_HISTORY = JSON.stringify({
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V92-01 meta v92', /<meta name="app-version" content="v92">/.test(HTML));
+  ok('V92-01 meta v92', /<meta name="app-version" content="v93">/.test(HTML));
   ok('V92-02 옛 1차 권역 표기 없음', !/고양·파주·서울 서북부/.test(HTML) && !/서울 서북부/.test(HTML));
   ok('V92-03 금지 문구 없음(허가·지정·인증 기관·국내 최초)',
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) &&
     !/인증\s*방문재활\s*기관/.test(HTML) && !/국내 최초/.test(HTML));
-  ok('V92-04 허용 신뢰 문구 3개가 앱에 있다',
-    /일산 재활센터 수케어 직영 연계/.test(HTML) &&
+  ok('V92-04 v93 허용 신뢰 문구 2개만 · 센터명 표기 0건',
+    !/수케어/.test(HTML) &&
     /특허 제10-2490501호 보유/.test(HTML) &&
-    /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발한 플랫폼/.test(HTML));
+    /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
   ok('V92-05 특허는 등록 사실만 적는다(매칭 보호처럼 읽히지 않게 제목 병기)',
     /장애인 재활 지원 시스템 및 그 운용 방법/.test(HTML) && !/특허.*매칭.*보호/.test(HTML));
   ok('V92-06 알약 모서리는 --r-pill 토큰(v35 계약 유지)', !/border-radius:(999px|99px)/.test(CSS));
@@ -101,7 +101,7 @@ const SEED_HISTORY = JSON.stringify({
   const M = A.window.__ttokttokModel;
   ok('V92-08 JS 오류 없음', A.errors.length === 0, A.errors.slice(0, 2).join(' | '));
   ok('V92-09 게이트 지역 표기는 전국', /전국/.test(a.text('#gateRegionText')) && !/서북부/.test(a.text('#gateRegionText')), a.text('#gateRegionText'));
-  ok('V92-10 게이트 신뢰 한 줄', /수케어 직영 연계/.test(a.text('#gateTrust92')) && /10-2490501/.test(a.text('#gateTrust92')), a.text('#gateTrust92'));
+  ok('V92-10 게이트 신뢰 한 줄(특허·국책 연구)', /10-2490501/.test(a.text('#gateTrust92')) && /지식경제부/.test(a.text('#gateTrust92')) && !/수케어/.test(a.text('#gateTrust92')), a.text('#gateTrust92'));
 
   A.window.__ttokttokModel && (function () {
     const faqText = a.text('#faqList');
@@ -234,9 +234,9 @@ const SEED_HISTORY = JSON.stringify({
   e.click(e.$('#homeFirstVisitGuide'));
   await sleep(60);
   const guide = e.text('#guideOwner92');
-  ok('V92-46 이용안내에 운영 주체 3문장', /일산 재활센터 수케어 직영 연계/.test(guide) &&
+  ok('V92-46 이용안내에 허용 문구 2개만(센터명 없음)', !/수케어/.test(guide) &&
     /특허 제10-2490501호 보유/.test(guide) && /지식경제부\(현 산업통상자원부\)/.test(guide), guide.slice(0, 120));
-  ok('V92-47 홈 비교표 아래 신뢰 한 줄', /수케어 직영 연계/.test(e.text('#h84Owner92')) && /10-2490501/.test(e.text('#h84Owner92')));
+  ok('V92-47 홈 비교표 아래 신뢰 한 줄(센터명 없음)', /10-2490501/.test(e.text('#h84Owner92')) && !/수케어/.test(e.text('#h84Owner92')));
 
   /* ── 7) 불변 — 단가·수수료·시드 ───────────────────────────────── */
   const F = A.window.__ttokttokFees80 || null;

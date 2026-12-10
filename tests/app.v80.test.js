@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v92">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v93">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
   ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /031-919-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));
@@ -135,7 +135,7 @@ async function run() {
   const fp = b.text('#bookFeePreview');
   ok('V80-30 4단계 요금 미리보기', !!b.$('#bookFeePreview') && /결제 예정 금액/.test(fp) && /720,000원/.test(fp), fp.slice(0, 120));
   ok('V80-31 적립 포인트·적립 예정일', /적립 포인트/.test(fp) && /적립 예정일/.test(fp) && /결제 확정 7일 뒤/.test(fp));
-  ok('V80-32 수수료 고정·수당 지급 문구', /수수료 15,000원\(고정\)|수수료 <b>15,000원/.test(b.$('#bookFeePreview').innerHTML) || /고정/.test(fp));
+  ok('V80-32 예약 화면 요금 안내(v93 직접 판매 — 수당·수수료 배분 문구 없음)', /숨은 비용 없는/.test(fp) && /포함/.test(fp) && !/수당|수수료/.test(fp));
   ok('V80-33 포인트 사용 상한 30%', /최대 30%/.test(fp));
 
   /* 선생님 수당 설정 */
