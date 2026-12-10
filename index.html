@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v95">
+<meta name="app-version" content="v96">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6472,8 +6472,13 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 .s95-hit.is-tone{color:transparent!important}
 .s95-big{font-size:var(--fs-20);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .s95-native{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.as95-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.as95-cell{padding:9px 10px 4px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+/* v96 · 평가지 4항목은 한 장씩 넘기는 가로 카드 — 좁은 폭에서도 눈금 슬라이더 폭을 넓게 쓴다.
+   (넓은 화면은 2열 그대로: 카드가 250px 이상이면 손가락으로 끌 필요가 없다) */
+.as95-grid{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:8px;margin-top:10px;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:2px 2px 6px;scrollbar-width:none}
+.as95-grid::-webkit-scrollbar{display:none}
+.as95-cell{padding:9px 10px 4px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);scroll-snap-align:start}
 .as95-head{display:flex;align-items:baseline;gap:4px;min-height:22px}
 .as95-head span{font-size:var(--t-micro);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
 .as95-head b{margin-left:auto;font-size:var(--fs-19);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums}
@@ -6526,7 +6531,40 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 @media print{
   .sum95{display:block;overflow:visible}
   .sum95-c{flex:none;max-width:none;display:block;margin-bottom:6px}
+  .as95-grid{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible;padding:0}
+  .as95-nav{display:none}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   V96-1 · 2분 일지 남은 select 2개 → 칩 · 평가지 가로 카드 · 관리자 요약 6장 ·
+           정산 대장 월 마감 필터·쪽 나눔
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 1) 일지 칩 — 값의 원천은 숨은 select(#qlPatient·#qlFocus) 그대로. 한 줄 레일로 폼 높이를 줄인다 */
+.q96{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;padding:2px 2px 4px;margin:2px -2px 0;scrollbar-width:none}
+.q96::-webkit-scrollbar{display:none}
+.q96 .chip{flex:0 0 auto;scroll-snap-align:start;min-height:44px;font-size:var(--t-micro)}
+/* 숨은 select는 화면 밖 상자라 탭을 가로채지 않게 한다(값·change 훅은 그대로) */
+.q96-native{pointer-events:none}
+
+/* 2) 평가지 카드 안내 — 몇 번째 장인지, 옆으로 넘기면 된다는 것만 조용히 */
+.as95-nav{display:flex;align-items:center;gap:8px;margin:6px 2px 0}
+.as95-nav p{margin:0 auto 0 0;font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);font-variant-numeric:tabular-nums}
+.as95-nav i{display:block;width:6px;height:6px;border-radius:50%;background:var(--line-strong-2)}
+.as95-nav i.is-on{width:16px;border-radius:var(--r-pill);background:var(--blue)}
+@media(min-width:600px){
+  .as95-grid{grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible;padding:0}
+  .as95-nav{display:none}
+}
+
+/* 3) 정산 대장 — 월 마감 필터 칩 · 쪽 나눔 */
+.stl96{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:none}
+.stl96::-webkit-scrollbar{display:none}
+.stl96 .chip{flex:0 0 auto;min-height:44px;font-size:var(--t-micro);white-space:nowrap}
+.stl96-page{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px}
+.stl96-page p{margin:0;text-align:center;font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);font-variant-numeric:tabular-nums}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -8098,8 +8136,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="fine" style="margin:0 0 2px">방문 직후 2분. 통증·컨디션·수행 동작만 남겨도 보호자 화면에 바로 올라가요.</p>
           <div class="jr-form mt-10">
             <div class="full">
-              <label for="qlPatient">방문 대상</label>
-              <select id="qlPatient">
+              <p class="sheet-label" id="qlPatientLbl">방문 대상</p>
+              <div class="q96" id="qlPatient96" role="radiogroup" aria-labelledby="qlPatientLbl"></div>
+              <select class="s95-native q96-native" id="qlPatient" aria-label="방문 대상" tabindex="-1" aria-hidden="true">
                 <option value="김순자 님">김순자 님 (78세·뇌졸중)</option>
                 <option value="박정호 님">박정호 님 (72세·무릎 수술 후)</option>
                 <option value="최은자 님">최은자 님 (81세·보행 불안정)</option>
@@ -8127,8 +8166,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <input class="input" id="qlNote" type="text" maxlength="60" placeholder="예: 계단 오를 때 무릎 흔들림" enterkeyhint="done">
               </div>
               <div>
-                <label for="qlFocus">다음 권장 포커스</label>
-                <select id="qlFocus"></select>
+                <p class="sheet-label" id="qlFocusLbl">다음 권장 포커스</p>
+                <div class="q96" id="qlFocus96" role="radiogroup" aria-labelledby="qlFocusLbl"></div>
+                <select class="s95-native q96-native" id="qlFocus" aria-label="다음 권장 포커스" tabindex="-1" aria-hidden="true"></select>
               </div>
             </div>
             <!-- v60 · ④ 목표별 오늘 수행 정도(0~4, 선택) — 일지와 함께 보호자 그래프에 쌓인다 -->
@@ -9601,6 +9641,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </div>
             <input class="as81-range s95-native" type="range" id="as81_adl" min="0" max="10" step="1" value="5" tabindex="-1" aria-hidden="true" aria-label="일상동작 수행도 0에서 10">
           </div>
+        </div>
+        <div class="as95-nav" id="as81Nav95" aria-hidden="true">
+          <p id="as81Nav95Txt">1/4</p><i class="is-on"></i><i></i><i></i><i></i>
         </div>
 
         <p class="as81-label"><span>불편 부위</span><span class="fs-micro">복수 선택</span></p>
@@ -24120,6 +24163,53 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return html;
   }
 
+  /* v96 · 2분 일지의 남은 select 2개를 칩 레일로.
+     값의 원천은 기존 select(#qlPatient·#qlFocus) 그대로 — 저장·전송 훅과 스키마는 바꾸지 않는다. */
+  function qlChips96(selId, wrapId, attr) {
+    var sel = $('#' + selId), wrap = $('#' + wrapId);
+    if (!sel || !wrap) return;
+    var opts = Array.prototype.slice.call(sel.options || []);
+    var sig = opts.map(function (o) { return o.value; }).join('|');
+    if (wrap.getAttribute('data-sig') !== sig) {
+      wrap.setAttribute('data-sig', sig);
+      wrap.innerHTML = opts.map(function (o) {
+        return '<button class="chip" type="button" role="radio" ' + attr + '="' + esc(o.value) + '" aria-checked="false">' +
+          esc(o.textContent || o.value) + '</button>';
+      }).join('');
+    }
+    Array.prototype.forEach.call(wrap.querySelectorAll('[' + attr + ']'), function (b) {
+      var on = b.getAttribute(attr) === String(sel.value);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function qlPick96(selId, value) {
+    var sel = $('#' + selId);
+    if (!sel) return;
+    sel.value = value;
+    try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+  }
+  /* v96 · 평가지 가로 카드 — 지금 몇 번째 장인지(장 표시·1/4)만 조용히 맞춘다 */
+  (function initAs95Nav() {
+    var grid = $('#as81Scales95'), nav = $('#as81Nav95'), txt = $('#as81Nav95Txt');
+    if (!grid || !nav) return;
+    var dots = Array.prototype.slice.call(nav.querySelectorAll('i'));
+    function sync() {
+      var cells = Array.prototype.slice.call(grid.querySelectorAll('.as95-cell'));
+      if (!cells.length) return;
+      var idx = 0, best = Infinity;
+      for (var i = 0; i < cells.length; i++) {
+        var d = Math.abs(cells[i].offsetLeft - grid.offsetLeft - grid.scrollLeft);
+        if (d < best) { best = d; idx = i; }
+      }
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === idx); });
+      if (txt) txt.textContent = (idx + 1) + '/' + cells.length;
+    }
+    grid.addEventListener('scroll', sync, { passive: true });
+    if (window.ResizeObserver) { try { new window.ResizeObserver(sync).observe(grid); } catch (e) {} }
+    sync();
+  })();
+
   function resetQuickDraft() {
     qlState = { patient: ($('#qlPatient') ? $('#qlPatient').value : DEMO_PATIENT), pain: 0, condition: 0, activities: [], note: '', focus: '' };
     qlPhoto = null;   /* 사진은 기기 저장 초안에 넣지 않는다(용량) — 저장된 일지에만 남긴다. */
@@ -24197,6 +24287,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }).join('');
       sel.value = qlState.focus;
     }
+    /* v96 · 방문 대상·다음 포커스도 칩으로 (값은 위 select 그대로) */
+    try { qlChips96('qlPatient', 'qlPatient96', 'data-qlpt96'); } catch (e96a) {}
+    try { qlChips96('qlFocus', 'qlFocus96', 'data-qlfc96'); } catch (e96b) {}
     var noteEl = $('#qlNote');
     if (noteEl && document.activeElement !== noteEl) noteEl.value = qlState.note;
     var pv = $('#qlPainVal');
@@ -27250,27 +27343,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
   }
   function adminSum95Data() {
-    var out = { apps: [], cs: [], today: [], due: [] };
+    var out = { apps: [], cs: [], today: [], due: [], pending: [], review: [] };
     try { out.apps = adminQueueApps(); } catch (e) {}
     try { out.cs = readCs87().filter(function (t) { return t.status !== 'done'; }); } catch (e2) {}
     try { out.today = adminTodayVisits95(); } catch (e3) {}
-    try { out.due = (partner.ledger || []).filter(function (r) { return r && Number(r.grossAmount) > 0 && String(r.status) !== 'paid'; }); } catch (e4) {}
+    /* v96 · 원장 상태 그대로 나눈다 — 정산 대기(pending, D+3 확정 전) / 지급 예정(scheduled, 지급일 확정) */
+    try { out.due = (partner.ledger || []).filter(function (r) { return r && Number(r.grossAmount) > 0 && String(r.status) === 'scheduled'; }); } catch (e4) {}
+    try { out.pending = (partner.ledger || []).filter(function (r) { return r && Number(r.grossAmount) > 0 && String(r.status) === 'pending'; }); } catch (e5) {}
+    try { out.review = readRv87().filter(function (r) { return r && r.status === 'pending'; }); } catch (e6) {}
     return out;
+  }
+  function adminSum95Money(list) {
+    return (list || []).reduce(function (n, r) { return n + (Number(r.netAmount || r.payoutAmount) || 0); }, 0);
   }
   function renderAdminSum95() {
     var rail = $('#adminSum95Rail');
     if (!rail) return;
     var d = adminSum95Data();
-    var dueSum = d.due.reduce(function (n, r) { return n + (Number(r.netAmount) || 0); }, 0);
+    var dueSum = adminSum95Money(d.due), pendSum = adminSum95Money(d.pending);
+    /* v96 · 0건일 때는 카드마다 긴 설명 대신 같은 한 마디로 — 레일이 길어 보이지 않게 */
+    var none = '지금은 없어요';
     var cards = [
       { k: 'verify', label: '대기 심사', n: d.apps.length, money: 0, warn: d.apps.length > 0,
-        sub: d.apps.length ? (d.apps[0].name + ' 님 외 ' + Math.max(0, d.apps.length - 1) + '명') : '심사할 지원서가 없어요' },
+        sub: d.apps.length ? (d.apps[0].name + ' 님 외 ' + Math.max(0, d.apps.length - 1) + '명') : none },
       { k: 'cs', label: '미답변 상담', n: d.cs.length, money: 0, warn: d.cs.length > 0,
-        sub: d.cs.length ? ((d.cs[0].topic || '상담') + ' · ' + cs87StatusLabel(d.cs[0].status)) : '답해야 할 상담이 없어요' },
+        sub: d.cs.length ? ((d.cs[0].topic || '상담') + ' · ' + cs87StatusLabel(d.cs[0].status)) : none },
       { k: 'today', label: '오늘 방문', n: d.today.length, money: 0, warn: false,
-        sub: d.today.length ? (d.today[0].patient + ' · ' + (d.today[0].time || '')) : '오늘 예정된 방문이 없어요' },
+        sub: d.today.length ? (d.today[0].patient + ' · ' + (d.today[0].time || '')) : none },
+      { k: 'pending', label: '정산 대기', n: d.pending.length, money: pendSum, warn: d.pending.length > 0,
+        sub: d.pending.length ? (d.pending.length + '건 · D+3 확정 전') : none },
       { k: 'due', label: '지급 예정', n: d.due.length, money: dueSum, warn: false,
-        sub: d.due.length ? (d.due.length + '건 · 정산 확정 후 15일·말일 지급') : '지급할 정산이 없어요' }
+        sub: d.due.length ? (d.due.length + '건 · 15일·말일 지급') : none },
+      { k: 'review', label: '승인 대기 후기', n: d.review.length, money: 0, warn: d.review.length > 0,
+        sub: d.review.length ? ((d.review[0].name || '보호자') + ' 님 외 ' + Math.max(0, d.review.length - 1) + '건') : none }
     ];
     rail.innerHTML = cards.map(function (c) {
       var big = c.money ? (Math.round(c.money / 10000)).toLocaleString('ko-KR') : c.n;
@@ -27280,8 +27385,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<span>' + esc(c.label) + '</span><b>' + big + '<small>' + unit + '</small></b><em>' + esc(c.sub) + '</em></button>';
     }).join('');
     try {
-      window.__ttokttokAdmin95 = { counts: { verify: d.apps.length, cs: d.cs.length, today: d.today.length, due: d.due.length }, dueSum: dueSum };
-    } catch (e5) {}
+      window.__ttokttokAdmin95 = { counts: { verify: d.apps.length, cs: d.cs.length, today: d.today.length, due: d.due.length, pending: d.pending.length, review: d.review.length }, dueSum: dueSum, pendSum: pendSum };
+    } catch (e7) {}
   }
   function renderAdminDrill95(k) {
     var d = adminSum95Data();
@@ -27313,6 +27418,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return '<button class="d95-row" type="button" data-ad95-go="today">' +
           '<span><b>' + esc((b.time || '') + ' · ' + (b.patient || '보호자')) + '</b><span>' + esc([b.region, b.teacherName ? b.teacherName + ' 선생님' : '', adminResvStatusOf(b)].filter(Boolean).join(' · ')) + '</span></span>' +
           '<i class="d95-n">' + esc(b.no || '') + '</i></button>';
+      }).join('') : empty;
+    } else if (k === 'pending') {
+      t = '정산 대기 ' + d.pending.length + '건'; k2 = '정산';
+      s = '방문 완료 D+3일에 확정되는 회차예요. 확정되면 지급 예정으로 넘어가 15일·말일에 지급해요.';
+      html = d.pending.length ? d.pending.slice(0, 20).map(function (r) {
+        return '<button class="d95-row" type="button" data-ad95-go="due">' +
+          '<span><b>' + esc(String(r.visitDate || '').replace(/-/g, '.') + ' · ' + (r.patient || r.reservationNo || '')) + '</b><span>' + esc('수당 ' + TT_FEES.won0(r.netAmount || 0) + ' · 정산 대기') + '</span></span>' +
+          '<i class="d95-n">' + esc(r.payoutDueDate || '') + '</i></button>';
+      }).join('') : empty;
+    } else if (k === 'review') {
+      t = '승인 대기 후기 ' + d.review.length + '건'; k2 = '고객센터';
+      s = '홈에 노출하기 전에 확인할 후기예요. 항목을 누르면 후기 관리로 이동해요.';
+      html = d.review.length ? d.review.slice(0, 20).map(function (r) {
+        return '<button class="d95-row" type="button" data-ad95-go="review">' +
+          '<span><b>' + esc((r.name || '보호자') + ' · ' + (Number(r.stars) || 0) + '점') + '</b><span>' + esc(String(r.text || '').slice(0, 40)) + '</span></span>' +
+          '<i class="d95-n">승인 대기</i></button>';
       }).join('') : empty;
     } else {
       t = '지급 예정 ' + d.due.length + '건'; k2 = '정산';
@@ -31015,6 +31136,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         renderPartner();
         toast('방문 종료 ' + er.clock + (er.minutes != null ? ' · ' + er.minutes + '분' : '') + '을 기록했어요.');
       }
+      return;
+    }
+
+    /* v96 · 일지 칩 레일(방문 대상·다음 포커스) — 숨은 select 값을 바꾸고 change를 알린다 */
+    var qpt96 = e.target.closest('[data-qlpt96]');
+    if (qpt96) {
+      e.preventDefault();
+      qlPick96('qlPatient', qpt96.getAttribute('data-qlpt96'));
+      try { qlChips96('qlPatient', 'qlPatient96', 'data-qlpt96'); } catch (e96p) {}
+      return;
+    }
+    var qfc96 = e.target.closest('[data-qlfc96]');
+    if (qfc96) {
+      e.preventDefault();
+      qlPick96('qlFocus', qfc96.getAttribute('data-qlfc96'));
+      try { qlChips96('qlFocus', 'qlFocus96', 'data-qlfc96'); } catch (e96f) {}
       return;
     }
 
@@ -36667,6 +36804,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var TT_V81 = (function () {
     var AS_KEY = 'ttokttok_assess_v1', PT_KEY = 'ttokttok_point_ledger_v1';
     var DP_KEY = 'ttokttok_deposit_v1', CT_KEY = 'ttokttok_contract_v1', ADJ_KEY = 'ttokttok_settle_adj_v1';
+    var STL96 = { month: 'all', page: 0 };   /* v96 · 정산 대장 월 마감 필터·쪽 상태(이 기기 메모리) */
     var SEED_KEY = 'ttokttok_assess_seed_v1';
 
     var ITEMS = [
@@ -37107,7 +37245,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       });
       var settleBox = $('#adminSettle81');
       if (settleBox) {
-        var show = rows.slice(0, 8).map(function (r) {
+        /* v96 · 월 마감 필터 + 쪽 나눔 — 긴 표를 끝까지 내리지 않아도 된다.
+           필터는 방문일(YYYY-MM) 단위이고, 합계는 지금 고른 달 기준으로 다시 센다. */
+        var monthKeys = [], monthAgg = {};
+        rows.forEach(function (r) {
+          var mk = String(r.visitDate || '').slice(0, 7);
+          if (!/^\d{4}-\d{2}$/.test(mk)) return;
+          if (!monthAgg[mk]) { monthAgg[mk] = { n: 0 }; monthKeys.push(mk); }
+          monthAgg[mk].n++;
+        });
+        monthKeys.sort().reverse();
+        if (STL96.month !== 'all' && monthKeys.indexOf(STL96.month) === -1) STL96.month = 'all';
+        var scoped = STL96.month === 'all' ? rows : rows.filter(function (r) { return String(r.visitDate || '').slice(0, 7) === STL96.month; });
+        var perPage = 6, pages = Math.max(1, Math.ceil(scoped.length / perPage));
+        if (STL96.page > pages - 1) STL96.page = pages - 1;
+        if (STL96.page < 0) STL96.page = 0;
+        var pageRows = scoped.slice(STL96.page * perPage, STL96.page * perPage + perPage);
+        var sGross = 0, sPayout = 0, sFee = 0, sOp = 0;
+        scoped.forEach(function (r) {
+          var g2 = Number(r.grossAmount) || 0, p2 = Number(r.netAmount || r.payoutAmount) || 0;
+          var c2 = breakdown(g2, p2);
+          sGross += g2; sPayout += p2 + adjFor(r.id); sFee += c2.fee; sOp += c2.op;
+        });
+        var show = pageRows.map(function (r) {
           var g = Number(r.grossAmount) || 0, pay = Number(r.netAmount || r.payoutAmount) || 0;
           var cut = breakdown(g, pay), fee = cut.fee, op = cut.op, adj = adjFor(r.id);
           return '<div class="as81-ledger-row"><span>' + esc(String(r.visitDate || '').replace(/-/g, '.')) + '<br><span class="fs-micro">' + esc(r.patient || r.reservationNo || '') + '</span></span>' +
@@ -37115,9 +37275,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             '<span class="r"><b>' + TT_FEES.won0(pay + adj) + '</b>' + (adj ? '<br><span class="fs-micro">조정 ' + (adj > 0 ? '+' : '') + TT_FEES.won0(adj) + '</span>' : '') + '</span>' +
             '<span class="r">수수료 ' + TT_FEES.won0(fee) + '<br><span class="fs-micro">운영 ' + TT_FEES.won0(op) + '</span></span></div>';
         }).join('');
-        settleBox.innerHTML = '<div class="as81-ledger"><div class="as81-ledger-row is-head"><span>방문일</span><span class="r">결제</span><span class="r">수당</span><span class="r">구성</span></div>' +
+        var monthChips = '<div class="stl96" id="as81SettleMonths96" role="group" aria-label="월 마감 필터">' +
+          '<button class="chip' + (STL96.month === 'all' ? ' is-on' : '') + '" type="button" data-stl96-m="all" aria-pressed="' + (STL96.month === 'all') + '">전체 ' + rows.length + '</button>' +
+          monthKeys.slice(0, 6).map(function (mk) {
+            var on = STL96.month === mk;
+            var label = (mk.slice(0, 4) === String(new Date().getFullYear()) ? '' : mk + ' ') + Number(mk.slice(5, 7)) + '월 마감 · ' + monthAgg[mk].n;
+            return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" data-stl96-m="' + esc(mk) + '" aria-pressed="' + on + '">' +
+              esc(label) + '</button>';
+          }).join('') + '</div>';
+        var pager = pages > 1 ? '<div class="stl96-page" id="as81SettlePager96">' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-stl96-p="prev"' + (STL96.page <= 0 ? ' disabled aria-disabled="true"' : '') + '>이전</button>' +
+          '<p>' + (STL96.page + 1) + ' / ' + pages + ' · ' + scoped.length + '회</p>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-stl96-p="next"' + (STL96.page >= pages - 1 ? ' disabled aria-disabled="true"' : '') + '>다음</button></div>' : '';
+        settleBox.innerHTML = monthChips +
+          '<div class="as81-ledger"><div class="as81-ledger-row is-head"><span>방문일</span><span class="r">결제</span><span class="r">수당</span><span class="r">구성</span></div>' +
           (show || '<div class="as81-empty">정산할 회차가 없어요.</div>') +
-          '<div class="as81-total"><span>합계 · ' + rows.length + '회<small>수당 ' + TT_FEES.won0(tPayout + tAdj) + ' · 수수료 ' + TT_FEES.won0(tFee) + ' · 운영 ' + TT_FEES.won0(tOp) + '</small></span><b>' + TT_FEES.won0(tGross) + '</b></div></div>' +
+          '<div class="as81-total"><span>합계 · ' + scoped.length + '회<small>수당 ' + TT_FEES.won0(sPayout) + ' · 수수료 ' + TT_FEES.won0(sFee) + ' · 운영 ' + TT_FEES.won0(sOp) + '</small></span><b>' + TT_FEES.won0(sGross) + '</b></div></div>' +
+          pager +
           '<div class="as81-adj-form">' +
           '<select id="as81AdjRow" aria-label="조정할 정산 회차">' + rows.slice(0, 20).map(function (r) {
             return '<option value="' + esc(r.id) + '">' + esc(String(r.visitDate || '').replace(/-/g, '.')) + ' · ' + esc(r.patient || r.reservationNo || '') + ' · ' + TT_FEES.won0(r.netAmount || r.payoutAmount) + '</option>';
@@ -37405,6 +37579,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var cto = t.closest('[data-as81-ct]');
       if (cto) { e.preventDefault(); openContract(cto.getAttribute('data-as81-ct')); return; }
 
+      /* v96 · 정산 대장 월 마감 필터·쪽 나눔 */
+      var stl96M = t.closest('[data-stl96-m]');
+      if (stl96M) {
+        e.preventDefault();
+        STL96.month = stl96M.getAttribute('data-stl96-m') || 'all';
+        STL96.page = 0;
+        renderAdmin();
+        return;
+      }
+      var stl96P = t.closest('[data-stl96-p]');
+      if (stl96P) {
+        e.preventDefault();
+        if (!stl96P.disabled) STL96.page += (stl96P.getAttribute('data-stl96-p') === 'next' ? 1 : -1);
+        renderAdmin();
+        return;
+      }
       if (t.closest('#as81AdjSave')) {
         e.preventDefault();
         var sel = $('#as81AdjRow'), amt = $('#as81AdjAmt'), why = $('#as81AdjReason');
@@ -37934,6 +38124,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     } else if (to === 'due') {
       try { SEG88.apply('admin', 'settle'); } catch (err3) {}
       setTimeout(function () { var el = $('#adminSettleSec'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    } else if (to === 'review') {
+      try { SEG88.apply('admin', 'cs'); } catch (err4) {}
+      setTimeout(function () {
+        var b = document.querySelector('[data-cseg87="review"]');
+        if (b) b.click();
+        var el = $('#adminCs87'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, 80);
     }
   }, true);
 
