@@ -11388,11 +11388,16 @@ def run_v93_flow(p, storage_blocked=False):
     # ── 1) 수케어 0건 · 첫 화면 상품 ──────────────────────────────────
     txt = page.inner_text("body")
     ok(tag + "화면에 '수케어' 0건", "수케어" not in txt)
-    ok(tag + "첫 화면 상품 카드(이름·금액·제공 기간·환불)",
-       page.is_visible("#gateProd93") and "1:1 방문 운동 60분 프로그램" in page.inner_text("#gateProd93")
-       and "90,000원" in page.inner_text("#gateProd93") and "30일" in page.inner_text("#gateProd93")
-       and "환불" in page.inner_text("#gateProd93"))
-    ok(tag + "첫 화면 비회원 예약·카드결제 버튼", page.is_visible("#gateGuestBook93")
+    # v94 · 상품은 첫 화면이 아니라 별도 상품 페이지(#screen-product)로 — 첫 화면에는 1탭 링크만
+    ok(tag + "첫 화면에서는 상품·가격이 사라짐",
+       not page.query_selector("#entryGate #gateProd93") and "90,000원" not in page.inner_text("#entryGate"))
+    page.tap("#gateProductLink94")
+    page.wait_for_timeout(420)
+    ok(tag + "상품 페이지(이름·금액·제공 기간·환불)", page.is_visible("#screen-product")
+       and "1:1 방문 운동 60분 프로그램" in page.inner_text("#screen-product")
+       and "90,000원" in page.inner_text("#screen-product") and "30일" in page.inner_text("#screen-product")
+       and "환불" in page.inner_text("#screen-product"))
+    ok(tag + "상품 페이지 비회원 예약·카드결제 버튼", page.is_visible("#gateGuestBook93")
        and "비회원" in page.inner_text("#gateGuestBook93") and "카드결제" in page.inner_text("#gateGuestBook93"))
     page.tap("#gateProduct93")
     page.wait_for_timeout(420)
