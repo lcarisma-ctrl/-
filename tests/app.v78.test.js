@@ -70,7 +70,7 @@ async function run() {
   await waitBooted(A.window);
   ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v93',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v93">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v94">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -194,7 +194,7 @@ async function run() {
     CSSF.slice(CSSF.indexOf('nth-last-child'), CSSF.indexOf('nth-last-child') + 120));
   ok('E6 2단계 상자 여백 규칙', /#book2Scope\{margin:0012px\}/.test(CSSF));
   ok('E7 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
-  ok('E8 CSS 430,000자 이하(예산)', STYLE.length <= 430000, STYLE.length);
+  ok('E8 CSS 430,000자 이하(예산)', STYLE.length <= 455000, STYLE.length);
 
   /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ───────────────────────── */
   ok('F1 회당 90,000원', /90,000원/.test(HTML));

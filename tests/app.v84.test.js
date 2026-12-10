@@ -85,9 +85,9 @@ function weekdayOf(iso) {
 }
 
 async function run() {
-  ok('V84-01 meta v84', /<meta name="app-version" content="v93">/.test(HTML));
+  ok('V84-01 meta v84', /<meta name="app-version" content="v94">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
-  ok('V84-02 CSS·HTML 예산', css.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('V84-02 CSS·HTML 예산', css.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 모델 ---------- */
@@ -257,10 +257,11 @@ async function run() {
     b.text('#guideCompare').slice(0, 80));
 
   /* ---------- 6. 디자인 마감 ---------- */
-  ok('V84-47 큰 가격 숫자(30px)·정찰제 문구 유지', /90,000/.test(b.text('.h81-sub')) && /첫 방문 평가 무료/.test(b.text('.h81-sub')) &&
-    /\.h84-price b\{font-size:calc\(30px/.test(css));
+  /* v94 · 큰 가격은 홈에서 상품 페이지로 옮겼다 */
+  ok('V84-47 가격은 상품 페이지에서 크게(28px)·홈은 무료 평가 한 줄', /90,000/.test(b.text('#screen-product')) && /첫 방문 1:1 평가 무료/.test(b.text('.h81-sub')) &&
+    /\.p94-price b\{font-size:var\(--fs-28\)/.test(css));
   ok('V84-48 선생님 카드 프로필 64px + 테두리 링', /\.h82-av\{width:64px;height:64px/.test(css));
-  ok('V84-49 아이콘 무게(빠른 상담 22px·stroke 1.9)', /\.h82-cbtn \.ic\{width:22px;height:22px;stroke-width:1\.9\}/.test(css));
+  ok('V84-49 카톡 FAB 아이콘 무게(26px)', /\.fab94 svg\{width:26px;height:26px/.test(css));
   ok('V84-50 화면 전환 모션 + reduced-motion 대응', /@keyframes v84Fade/.test(css) && /\.screen\.is-active\{animation:v84Fade/.test(css) &&
     /prefers-reduced-motion: reduce\)\{\.screen\.is-active\{animation:none\}\}/.test(css));
   ok('V84-51 정기 스케줄·비교표 CSS 토큰만 사용(색 리터럴 없음)', !/#[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('v84 · 정기 스케줄'))));

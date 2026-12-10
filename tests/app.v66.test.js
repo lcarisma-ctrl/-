@@ -109,7 +109,7 @@ async function run() {
     /el\.closest\('\.su-code'\)\) \{ el\.style\.minHeight = TOUCH_MIN \+ 'px'; return; \}/.test(HTML));
 
   /* ── 3) 문구 — 좁은 화면에서 잘리지 않는 길이 ────────────────── */
-  ok('C1 검색 안내는 짧게(지역·선생님 이름)', /placeholder="지역·선생님 이름"/.test(HTML));
+  ok('C1 검색 안내는 짧게(지역·선생님 이름)', /placeholder="지역·증상·선생님 이름으로 검색"/.test(HTML));
   ok('C2 시·도 고르는 칸의 안내는 짧게(옵션 문구가 잘리지 않게)',
     !/<option[^>]*>시·도를 먼저 선택해 주세요/.test(HTML) && /<option value="">시·도를 먼저 선택<\/option>/.test(HTML));
   ok('C3 6칸은 숫자 키패드·한 자리·다음 칸 힌트',
@@ -187,8 +187,8 @@ async function run() {
   /* v68 — 전화 버튼은 첫 화면에서 내 정보 > 고객센터로 옮겼다(#gateCall은 그대로 존재). */
   ok('F1 첫 화면 시작·로그인·지역 + 전화 상담은 고객센터', !!$('#gateCta') && !!$('#gateSignupLink') &&
     !!$('#gateRegionBtn') && !!$('#gateCall') && !!$('#gateCall').closest('.cs-center'));
-  ok('F2 첫 화면 카피(집으로 찾아오는 · 나만의 재활 선생님)', /집으로 찾아오는/.test(HTML) &&
-    /나만의 재활 선생님/.test(HTML) && /면허를 확인한 선생님이 우리 집에서 <span class="nw">1:1 · 방문 60분<\/span>/.test(HTML));  /* v71 · 구분점이 줄 끝에 매달리지 않게 한 덩어리 */
+  ok('F2 첫 화면 카피(집으로 찾아오는 · 나만의 재활 선생님)', /오늘도 집에서/.test(HTML) &&
+    /건강하게/.test(HTML) && /면허를 확인한 선생님이 우리 집에서 <span class="nw">1:1 · 방문 60분<\/span>/.test(HTML));  /* v71 · 구분점이 줄 끝에 매달리지 않게 한 덩어리 */
   ok('F3 수수료·정산 표기 유지', /고정 15,000원/.test(HTML) && /D\+3/.test(HTML));
 
   console.log((fails.length ? '✗ ' : '') + 'RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

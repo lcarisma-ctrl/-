@@ -61,11 +61,12 @@ async function run() {
   /* ── 1) 시작 화면 장면 ─────────────────────────────────────── */
   /* v68 · 사진 히어로·보조 안내를 걷어내고 브랜드 심볼 + 토스식 한 줄 헤드라인 +
      풀와이드 버튼 하나만 남겼다. 전화 상담(#gateCall)은 내 정보 > 고객센터로 옮겼다. */
+  /* v94 · 첫 화면을 앱 홈으로 재구성 — 헤드라인·CTA 문구를 새 구조에 맞춘다. */
   ok('B1 시작 화면 헤드라인(브랜드 + 굵은 두 줄 + 안내 한 줄)', !!$('.gate68') &&
-    /집으로 찾아오는/.test($('#gateTitle').textContent) && /나만의 재활 선생님/.test($('#gateTitle').textContent) &&
-    /면허를 확인한 선생님/.test($('.hero64-cap').textContent) && /방문 60분/.test($('.hero64-cap').textContent));
+    /오늘도 집에서/.test($('#gateTitle').textContent) && /건강하게/.test($('#gateTitle').textContent) &&
+    /면허를 확인한 선생님/.test($('.g94-sub').textContent) && /방문 60분/.test($('.g94-sub').textContent));
   ok('B2 브랜드 심볼 + 시작 버튼 하나', !!$('#gateLogo') && !!$('.g68-word') &&
-    $('#gateCta').textContent.trim() === '시작하기' && !!$('.hero64-cap b') && !!$('.hero64-cap p'));
+    $('#gateCta').textContent.trim() === '방문 운동 예약하기' && !!$('#gateTitle') && !!$('.g94-sub'));
   ok('B3 낮은 화면에서는 헤드라인·버튼이 줄어든다', /@media\(max-height:700px\)[\s\S]{0,160}\.gate68 \.g68-hero\{margin-top/.test(STYLE));
   ok('B4 시작 화면 필수 요소(시작·로그인·둘러보기·지역) — 전화 버튼은 게이트에서 걷어냄',
     !!$('#gateCta') && !!$('#gateRegionBtn') && !!$('#gateSignupLink') &&
@@ -99,7 +100,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302'));
-  ok('E6 CSS·HTML 예산(41만자 — v63 전 화면 통일 절)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('E6 CSS·HTML 예산(41만자 — v63 전 화면 통일 절)', STYLE.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV44 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

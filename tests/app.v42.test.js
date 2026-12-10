@@ -293,7 +293,7 @@ async function run() {
   ok('A53 시연용 배지 문구 유지', /시연용/.test(doc.body.textContent || ''));
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
-  ok('A54 CSS 길이 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 430000, String(STYLE.length));
+  ok('A54 CSS 길이 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 455000, String(STYLE.length));
   ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);

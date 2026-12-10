@@ -152,12 +152,12 @@ def run_flow(p, storage_blocked=False):
        page.eval_on_selector("#entryGate", "el => el.scrollHeight <= el.clientHeight + 1"),
        page.eval_on_selector("#entryGate", "el => el.scrollHeight + '/' + el.clientHeight"))
     # v68 · 사진·안내 칩을 걷어내고 브랜드 + 토스식 굵은 두 줄 + 사실 한 줄만 (애플·토스 첫 장면)
-    ok(tag + "시작 화면 굵은 두 줄 카피", "집으로 찾아오는" in page.inner_text(".hero64-cap") and
-       "나만의 재활 선생님" in page.inner_text(".hero64-cap") and "면허를 확인한 선생님" in page.inner_text(".hero64-cap"))
+    ok(tag + "시작 화면 굵은 두 줄 카피", "오늘도 집에서" in page.inner_text(".hero64-cap") and
+       "건강하게" in page.inner_text(".hero64-cap") and "면허를 확인한 선생님" in page.inner_text(".hero64-cap"))
     ok(tag + "시작 화면 사실 한 줄", "방문 60분" in page.inner_text(".hero64-cap"))
     ok(tag + "네 칩은 걷어냄", page.eval_on_selector_all(".gate-points .gate-point", "els => els.length") == 0)
     ok(tag + "툴팁 문구(무료 평가 또는 다음 예약)", ("무료" in page.inner_text("#gateTip")) or ("예약" in page.inner_text("#gateTip")))
-    ok(tag + "풀와이드 CTA 문구", "시작하기" in page.inner_text("#gateCta"))  # v68 · 첫 화면 주 버튼은 「시작하기」
+    ok(tag + "풀와이드 CTA 문구", "방문 운동 예약하기" in page.inner_text("#gateCta"))  # v94 · 홈다운 첫 화면
     ok(tag + "CTA·링크가 첫 화면 안에",
        page.eval_on_selector("#gateCta", "el => el.getBoundingClientRect().bottom <= window.innerHeight") and
        page.eval_on_selector("#gateSignupLink", "el => el.getBoundingClientRect().bottom <= window.innerHeight"))

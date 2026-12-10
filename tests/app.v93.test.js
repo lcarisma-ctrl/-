@@ -64,16 +64,19 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v93">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v94">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
   ok('V93-04 금지 표현 없음(방문재활 허가·지정·인증 기관·국내 최초)',
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) && !/인증\s*방문재활\s*기관/.test(HTML) && !/국내 최초/.test(HTML));
-  ok('V93-05 첫 화면 상품 카드(이미지·금액·제공 기간·환불)',
-    /id="gateProd93"/.test(HTML) && /assets\/hero-v62\.jpg/.test(HTML) && /90,000원/.test(HTML) &&
-    /예약 확정일로부터 30일 이내 1회 방문/.test(HTML) && /방문 24시간 전 100% 환불/.test(HTML));
-  ok('V93-06 첫 화면 비회원 예약·카드결제 버튼', /id="gateGuestBook93"[^>]*>비회원으로 바로 예약 · 카드결제/.test(HTML));
+  ok('V93-05 상품 페이지(이미지·금액·제공 기간·환불)',
+    /id="screen-product"/.test(HTML) && /assets\/hero-v62\.jpg/.test(HTML) && /90,000원/.test(HTML) &&
+    /30일 이내 1회/.test(HTML) && /방문 24시간 전/.test(HTML));
+  ok('V93-06 상품 페이지 비회원 예약·카드결제 버튼', /id="gateGuestBook93"[^>]*>비회원으로 바로 예약 · 카드결제/.test(HTML));
+  const gateBlock = (HTML.match(/<div class="gate gate64 gate68 g94"[\s\S]*?<!-- v64 · 로그인/) || [''])[0];
+  ok('V93-06b 첫 화면 게이트에는 가격·상품 카드가 없다', gateBlock.length > 1000 &&
+    !/id="gateProd93"/.test(gateBlock) && !/gprod93/.test(gateBlock) && !/90,000원/.test(gateBlock));
   ok('V93-07 상품 상세 시트(제공 기간·환불·판매자)', /id="productSheet93"/.test(HTML) &&
     /id="productSum93"/.test(HTML) && /id="productDetail93"/.test(HTML) && /결제·환불의 당사자는 똑똑쌤/.test(HTML));
   ok('V93-08 예약 상시 고지(제공 기간·취소·환불)', /id="bookInfo93"/.test(HTML) &&
@@ -83,7 +86,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
     !/중개\s*플랫폼/.test(HTML) && !/중개\s*서비스/.test(HTML) && !/직거래\(수수료 우회\)/.test(HTML) && !/중개 거품/.test(HTML));
   ok('V93-11 약관 서비스 = 직접 판매·제공', /1:1 방문 운동 60분 프로그램을 직접 판매·제공하는 사업자입니다/.test(HTML));
   ok('V93-12 달력 CSS', /\.cal93-day/.test(CSS) && /\.cal93-dots i\.is-book/.test(CSS) && /\.cal93-day\.is-closed/.test(CSS));
-  ok('V93-13 결제 화면 고지 CSS', /\.pinfo93\{/.test(CSS) && /\.gprod93\{/.test(CSS));
+  ok('V93-13 결제 화면 고지 CSS', /\.pinfo93\{/.test(CSS) && /\.p94-card\{/.test(CSS));
 
   /* ── 1) 첫 화면 · 상품 상세 · 비회원 예약 ─────────────────────── */
   const A = await boot();
@@ -92,8 +95,11 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   ok('V93-14 JS 오류 없음', A.errors.length === 0, A.errors.slice(0, 2).join(' | '));
   ok('V93-15 게이트 신뢰 한 줄(수케어 없음)', /10-2490501/.test(a.text('#gateTrust92')) &&
     /지식경제부/.test(a.text('#gateTrust92')) && !/수케어/.test(a.text('#gateTrust92')), a.text('#gateTrust92'));
-  ok('V93-16 상품 카드가 첫 화면에 보인다', !!a.$('#gateProd93') && !a.$('#gateProd93').hidden &&
-    /1:1 방문 운동 60분 프로그램/.test(a.text('#gateProd93')) && /90,000원/.test(a.text('#gateProd93')));
+  ok('V93-16 첫 화면에서 상품 페이지로 1탭', !!a.$('#gateProductLink94') && !!a.$('#screen-product') &&
+    /1:1 방문 운동 60분 프로그램/.test(a.text('#screen-product')) && /90,000원/.test(a.text('#screen-product')));
+  a.click(a.$('#gateProductLink94'));
+  await sleep(60);
+  ok('V93-16b 상품 페이지가 열린다', a.$('#screen-product').classList.contains('is-active'));
   a.click(a.$('#gateProduct93'));
   ok('V93-17 상품 상세 시트가 열린다', a.$('#productSheet93').classList.contains('is-open'));
   ok('V93-18 상세에 제공 기간·환불·판매자', /서비스 제공 기간/.test(a.text('#productSum93')) &&

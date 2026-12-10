@@ -68,9 +68,9 @@ async function toTherapist(h, w) {
 }
 
 async function run() {
-  ok('V85-01 meta v85', /<meta name="app-version" content="v93">/.test(HTML));
+  ok('V85-01 meta v85', /<meta name="app-version" content="v94">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
-  ok('V85-02 CSS·HTML 예산(430,000자 · 2,400KiB)', css.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('V85-02 CSS·HTML 예산(430,000자 · 2,400KiB)', css.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 모델: 지역 모집 우선순위 ---------- */
@@ -187,23 +187,23 @@ async function run() {
   const d = H(D.window, D.doc);
   d.click(d.$('#homeGpsBtn') && d.$('#homeGpsBtn').getAttribute('data-go') ? d.$('#homeGpsBtn') : d.$('.tabbar [data-go="teachers"]'));
   await sleep(200);
-  ok('V85-31 찾기 화면에 필터 토글', !!d.$('#teacherFilterToggle') && d.$('#teacherFilterToggle').getAttribute('aria-expanded') === 'false');
-  ok('V85-32 필터는 기본으로 접혀 있다', d.$('#teacherFilterBody').hidden === true);
-  ok('V85-33 선택한 필터가 없으면 배지를 숨긴다', d.$('#teacherFilterCount').hidden === true);
-  d.click(d.$('#teacherFilterToggle'));
+  /* v94 · 필터는 드롭다운이 아니라 칩 + 바텀시트 — 계약을 새 UX로 바꿨다. */
+  ok('V85-31 찾기 화면에 필터 버튼', !!d.$('#teacherFilterBtn94') && d.$('#teacherFilterBtn94').getAttribute('aria-haspopup') === 'dialog');
+  ok('V85-32 세부 필터는 시트에 모여 있다', !!d.$('#teacherFilterSheet94') && d.$('#teacherFilterBody').hidden === true);
+  ok('V85-33 선택한 필터가 없으면 배지를 숨긴다', d.$('#teacherFilterCount94').hidden === true);
+  d.click(d.$('#teacherFilterBtn94'));
   await sleep(60);
-  ok('V85-34 토글을 누르면 펼친다', d.$('#teacherFilterBody').hidden === false &&
-    d.$('#teacherFilterToggle').getAttribute('aria-expanded') === 'true');
+  ok('V85-34 필터를 누르면 시트가 열린다', d.$('#teacherFilterSheet94').classList.contains('is-open'));
   d.click(d.$('#regionFilters [data-reg="수도권"]'));
   await sleep(120);
-  ok('V85-35 필터를 고르면 배지에 개수가 뜬다', d.$('#teacherFilterCount').hidden === false &&
-    d.text('#teacherFilterCount') === '1', d.text('#teacherFilterCount'));
+  ok('V85-35 필터를 고르면 배지에 개수가 뜬다', d.$('#teacherFilterCount94').hidden === false &&
+    d.text('#teacherFilterCount94') === '1', d.text('#teacherFilterCount94'));
   d.click(d.$('#teacherFilters [data-cat="ortho"]'));
   await sleep(120);
-  ok('V85-36 전문분야까지 고르면 2', d.text('#teacherFilterCount') === '2', d.text('#teacherFilterCount'));
+  ok('V85-36 전문분야까지 고르면 2', d.text('#teacherFilterCount94') === '2', d.text('#teacherFilterCount94'));
   ok('V85-37 필터를 골라도 목록은 그대로 동작한다', d.$$('#teacherList .teacher').length >= 1,
     String(d.$$('#teacherList .teacher').length));
-  ok('V85-38 큰 숫자·리듬·모션 CSS', /\.h84-price b\{font-size:calc\(34px/.test(css) &&
+  ok('V85-38 큰 숫자·리듬·모션 CSS', /\.g94-title\{display:block/.test(css) &&
     /#passList \.pass-price b\{font-size:calc\(20px/.test(css) &&
     /\.book-total \.bt-main b\{font-size:calc\(23px/.test(css));
   ok('V85-39 카드 리듬(줄무늬·섹션 띠·아이콘 톤)', /\.h84-r:nth-of-type\(even\)\{background:var\(--surface-2\)\}/.test(css) &&

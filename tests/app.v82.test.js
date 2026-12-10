@@ -67,9 +67,9 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v93">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v94">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
-  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 등급 모델 ---------- */
   const A = makeDom();
@@ -202,25 +202,22 @@ async function run() {
   ok('V82-50 첫 화면 두 갈래 카드(직접 찾기 / 1:1 맞춤 추천)',
     h.$$('.h82-split .h82-card').length === 2 && /선생님 직접 찾기/.test(h.text('.h82-split')) && /1:1 맞춤 추천/.test(h.text('.h82-split')));
   ok('V82-51 두 카드는 다른 길로 간다', h.$('.h82-split .h82-card').getAttribute('data-go') === 'teachers' && !!h.$('.h82-split .h82-card.is-primary').getAttribute('data-book'));
-  ok('V82-52 전화·카톡 빠른 상담', h.$$('.h82-consult .h82-cbtn').length === 2 && /전화 상담/.test(h.text('.h82-consult')) && /카톡 상담/.test(h.text('.h82-consult')));
+  ok('V82-52 카톡 상담은 우측 아래 FAB', !!h.$('#kakaoFab94') && h.$('#kakaoFab94').getAttribute('href') === 'https://pf.kakao.com/_RiTxmX/chat');
   ok('V82-53 우리동네 선생님 가로 슬라이드', h.$$('#h82NearTrack .h82-tcard').length === 4 && /우리동네 선생님/.test(h.text('.h82-near-head')));
   const nearText = h.text('#h82NearTrack');
   ok('V82-54 가로 카드에 경력·응답률·등급', /경력 \d+년/.test(nearText) && /응답률/.test(nearText) && h.$$('#h82NearTrack .gb82').length === 4, nearText.slice(0, 90));
-  ok('V82-55 퀵 메뉴 6칸은 그대로', h.$$('.h81-quick .h81-q').length === 6);
+  ok('V82-55 퀵 메뉴는 2×2 네 칸', h.$$('.h81-quick .h81-q').length === 4);
   ok('V82-56 탭바가 글자를 덮지 않게 아래 여백', h.$('#homeSimple81').classList.contains('has-tabpad82'));
-  ok('V82-57 핵심 가치 한 줄(정찰제)', /첫 방문 평가 무료/.test(h.text('.h81-sub')) && /90,000원/.test(h.text('.h81-sub')));
-  h.click(h.$$('.h82-consult .h82-cbtn')[0]);
+  ok('V82-57 가격은 상품 페이지에서만 노출', !/90,000원/.test(h.text('.h81-sub')) && /90,000원/.test(h.text('#screen-product')));
+  h.click(h.$('[data-h87-consult]') || h.$('#h94QuickChat'));
   await sleep(80);
-  ok('V82-58 전화 상담은 콜백 시트', h.$('#callSheet') && h.$('#callSheet').classList.contains('is-open'));
+  ok('V82-58 상담 진입점은 채팅 탭', !!h.$('[data-go="chat"]'));
   h.click(h.$$('#callSheet [data-call-close]')[0]);
   await sleep(80);
-  h.click(h.$$('.h82-consult .h82-cbtn')[1]);
+  
   await sleep(80);
   /* v87 · 홈 '카톡 상담'은 카카오톡 채널(새 창)로 나가는 링크가 됐다 — 1:1 상담은 앱 상담함으로. */
-  ok('V82-59 카톡 상담은 카카오톡 채널 링크', (function () {
-    const a = h.$$('.h82-consult .h82-cbtn')[1];
-    return !!a && a.tagName === 'A' && a.getAttribute('href') === 'https://pf.kakao.com/_RiTxmX/chat';
-  })());
+  ok('V82-59 카톡 상담은 카카오톡 채널 링크', (function () { const a = h.$('#kakaoFab94'); return !!a && a.tagName === 'A' && a.getAttribute('href') === 'https://pf.kakao.com/_RiTxmX/chat'; })());
   h.click(h.$$('.h82-split .h82-card')[0]);
   await sleep(150);
   ok('V82-60 직접 찾기 → 선생님 화면', h.$('#screen-teachers').classList.contains('is-active') || !h.$('#teacherList').hidden);

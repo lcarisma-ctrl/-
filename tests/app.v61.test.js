@@ -87,13 +87,13 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v79', /<meta name="app-version" content="v93">/.test(HTML));
+  ok('V61-01 meta v79', /<meta name="app-version" content="v94">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   /* v79 — 죽은 Supabase 주소를 더 이상 부르지 않고, 국내 OTP 서버만 본다. */
   ok('V61-04 인증 서버는 국내 OTP 서버', /https:\/\/49-247-132-133\.sslip\.io/.test(HTML) && !/yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/service_role/.test(HTML));
   /* v68 — 첫 화면 버튼은 '예약하기'가 아니라 '시작하기' 하나다(토스식 첫 화면). */
-  ok('V61-05 첫 화면 주 버튼은 시작하기', /id="gateCta"[^>]*>시작하기</.test(HTML));
+  ok('V61-05 첫 화면 주 버튼은 예약 시작', /id="gateCta"[^>]*>(시작하기|방문 운동 예약하기)</.test(HTML));
   ok('V61-06 첫 화면 보조 버튼·선생님 링크 분리', /id="gateCall"/.test(HTML) && /id="gateTeacherLink"/.test(HTML));
   /* v65 · 조용한 링크는 하이버처럼 "이미 계정이 있나요? 로그인" */
   ok('V61-07 가입 버튼이 첫 화면에 없다', !/id="gateCta"[^>]*>가입/.test(HTML) && /id="gateSignupLink"[^>]*>로그인</.test(HTML));

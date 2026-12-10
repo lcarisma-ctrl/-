@@ -165,7 +165,7 @@ function helpers(win, doc) {
   ok('A12 선생님 카드 8명', $$('#teacherList .teacher').length === 8, String($$('#teacherList .teacher').length));
   ok('A13 국가면허 검증 배지 8개', $$('#teacherList .lic').length === 8);
   ok('A14 다른 권역 선생님 포함(부산)', /부산 해운대/.test(text('#teacherList')));
-  ok('A15 경력 다양성(4년)', /물리치료사 4년/.test(text('#teacherList')));
+  ok('A15 경력 다양성(4년)', /경력 4년|물리치료사 4년/.test(text('#teacherList')));
 
   // 로그인
   click($('[data-login="customer"]'));
@@ -682,7 +682,7 @@ function helpers(win, doc) {
   ok('G4 하트 탭 → 찜 켜짐', favPark.classList.contains('is-on') && favPark.getAttribute('aria-pressed') === 'true');
   ok('G5 카드에 찜 상태 반영', hG.$('#teacherList [data-teacher="park"]').classList.contains('is-fav'));
   ok('G6 SafeStorage 저장', (JSON.parse(hG.w.localStorage.getItem('ttokttok_favs_v1')) || []).indexOf('park') !== -1, hG.w.localStorage.getItem('ttokttok_favs_v1'));
-  ok('G7 찜 개수·힌트 표시', hG.text('#favCount') === '1' && /1명 모아둠/.test(hG.text('#favHint')), hG.text('#favCount') + ' / ' + hG.text('#favHint'));
+  ok('G7 찜 개수 표시', hG.text('#favCount') === '1' && hG.$('#favFilter').getAttribute('aria-pressed') === 'false', hG.text('#favCount'));
   hG.click(hG.$('#teacherList [data-fav="lee"]'));
   ok('G8 두 명 찜', hG.text('#favCount') === '2', hG.text('#favCount'));
 

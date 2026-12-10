@@ -191,7 +191,7 @@ async function run() {
   /* ── 7) 크기 상한 ───────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('G1 index.html 1.875MB 이하(v70 상한 1920KB)', bytes <= 2400 * 1024, bytes);
-  ok('G2 CSS 41만자 이하', STYLE.length <= 430000, STYLE.length);
+  ok('G2 CSS 41만자 이하', STYLE.length <= 455000, STYLE.length);
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

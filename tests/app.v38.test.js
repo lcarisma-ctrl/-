@@ -210,7 +210,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 430000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 455000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;

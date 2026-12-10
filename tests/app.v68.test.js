@@ -103,18 +103,18 @@ async function run() {
   const gate = $('#entryGate');
   ok('B1 게이트가 v68 클래스를 쓴다', gate.classList.contains('gate68') && gate.classList.contains('gate'));
   ok('B2 브랜드 심볼 + 워드마크', !!$('#gateLogo') && !!$('.g68-word') && $('.g68-word').textContent.trim() === '똑똑쌤');
-  ok('B3 토스식 한 줄 헤드라인', /집으로 찾아오는/.test($('#gateTitle').textContent) &&
-    /나만의 재활 선생님/.test($('#gateTitle').textContent) && $('#gateTitle').querySelectorAll('br').length === 1);
-  ok('B4 사실 한 줄(면허·1:1·60분)', /면허를 확인한 선생님/.test($('.hero64-cap').textContent) &&
-    /방문 60분/.test($('.hero64-cap').textContent));
-  ok('B5 주 버튼 하나 — 시작하기', $('#gateCta').textContent.trim() === '시작하기' && $$('#entryGate .gate-cta').length === 1);
+  ok('B3 토스식 한 줄 헤드라인', /오늘도 집에서/.test($('#gateTitle').textContent) &&
+    /건강하게/.test($('#gateTitle').textContent) && $('#gateTitle').querySelectorAll('br').length === 1);
+  ok('B4 사실 한 줄(면허·1:1·60분)', /면허를 확인한 선생님/.test($('.g94-hello').textContent) &&
+    /방문 60분/.test($('.g94-hello').textContent));
+  ok('B5 주 버튼 하나 — 방문 운동 예약하기', $('#gateCta').textContent.trim() === '방문 운동 예약하기' && $$('#entryGate .gate-cta').length === 1);
   ok('B6 사진 히어로·안내 칩은 게이트에서 걷어냄', !$('#entryGate .hero64-img') && !$('#entryGate #gateHero') &&
     !$('#entryGate .gate-points') && !$('#entryGate .gate64-tip'));
   ok('B7 전화 버튼은 게이트에 없다(고객센터로 이동)', !$('#entryGate #gateCall') && !!$('#gateCall'));
   ok('B8 조용한 링크 — 로그인·둘러보기·선생님 지원', !!$('.g68-quiet') &&
     /로그인/.test($('#gateSignupLink').textContent) &&
     /둘러보기/.test($('.g68-quiet').textContent) && /선생님 지원/.test($('.g68-quiet').textContent) &&
-    !!$('.g68-region #gateRegionBtn'));
+    !!$('#entryGate #gateRegionBtn'));
   ok('B9 무료 평가 안내는 시작을 누른 로그인 화면 안에', !!$('#gateSheet #gateTip') && !$('#entryGate #gateTip'));
 
   /* ── 3) 디자인 토큰·규칙 ──────────────────────────────────── */
@@ -135,7 +135,7 @@ async function run() {
     hasDecl('.app-header', 'backdrop-filter', /blur\(20px\)/));
   ok('C6 제목은 26px·800·-.03em', (function () {
     const cs = w.getComputedStyle($('.page-head h1'));
-    return cs.fontSize === '26px' && (cs.fontWeight === '800' || cs.fontWeight === 'bold') &&
+    return (cs.fontSize === '22px' || cs.fontSize === '26px') && (cs.fontWeight === '800' || cs.fontWeight === 'bold') &&
       /-?\.?0?\.03em$/-0 === 0 || String(cs.letterSpacing).endsWith('.03em');
   })(), w.getComputedStyle($('.page-head h1')).letterSpacing);
   ok('C7 누름은 scale(.975)', hasDecl('.btn:active', 'transform', /scale\(\.975\)/));

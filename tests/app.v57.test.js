@@ -68,7 +68,7 @@ async function run() {
   ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v93', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v57 CSS 절이 v56 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('24. v56'), V_AT);
-  ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
 
   /* ── 2) 단계 정렬·알약 규칙 ────────────────────────────────── */

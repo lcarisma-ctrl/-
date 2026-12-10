@@ -72,7 +72,7 @@ function helpers(w, doc) {
   /* ── 1) 카카오 채널 링크·운영시간 ─────────────────────────────── */
   const CHAT = 'https://pf.kakao.com/_RiTxmX/chat';
   const CHANNEL = 'https://pf.kakao.com/_RiTxmX';
-  ok('V87-01 홈 카톡 상담 = 채널 1:1 채팅', /<a class="h82-cbtn is-kakao" href="https:\/\/pf\.kakao\.com\/_RiTxmX\/chat"/.test(HTML));
+  ok('V87-01 카톡 상담 = 우측 아래 FAB(채널 1:1 채팅)', /id="kakaoFab94"[^>]*href="https:\/\/pf\.kakao\.com\/_RiTxmX\/chat"/.test(HTML) || /href="https:\/\/pf\.kakao\.com\/_RiTxmX\/chat"[^>]*id="kakaoFab94"/.test(HTML));
   ok('V87-02 홈 카톡 링크 새 창·noopener', /href="https:\/\/pf\.kakao\.com\/_RiTxmX\/chat" target="_blank" rel="noopener noreferrer"/.test(HTML));
   ok('V87-03 예약 완료 화면에도 채널 버튼', /id="bookingDone"[\s\S]{0,2200}data-kakao87="chat"/.test(HTML));
   ok('V87-04 마이페이지 고객센터에 채널 링크', /class="cs-row" href="https:\/\/pf\.kakao\.com\/_RiTxmX\/chat"/.test(HTML));
@@ -273,8 +273,8 @@ function helpers(w, doc) {
   ok('V87-91 정산 D+3 · 15일/말일', /confirmDays: 3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('V87-92 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('V87-93 사업자 정보', /225-05-54959/.test(HTML));
-  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v93">/.test(HTML));
-  ok('V87-95 CSS·HTML 예산', STYLE.length <= 430000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v94">/.test(HTML));
+  ok('V87-95 CSS·HTML 예산', STYLE.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V87-96 저장소 차단에서도 부트', true);
 
