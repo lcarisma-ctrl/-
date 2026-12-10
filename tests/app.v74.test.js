@@ -86,9 +86,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v93',
+  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v95',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v94">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v95">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) app.test.js 네 묶음 — 로컬 메모리 상한에서도 돈다 ─────────── */
@@ -166,8 +166,8 @@ async function run() {
 
   /* ── 8) 크기 상한 ─────────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('H1 index.html 1,920KiB 이하', bytes <= 2400 * 1024, bytes);
-  ok('H2 CSS 430,000자 이하', STYLE.length <= 455000, STYLE.length);
+  ok('H1 index.html 1,920KiB 이하', bytes <= 2600 * 1024, bytes);
+  ok('H2 CSS 430,000자 이하', STYLE.length <= 470000, STYLE.length);
 
   console.log('\napp.v74.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

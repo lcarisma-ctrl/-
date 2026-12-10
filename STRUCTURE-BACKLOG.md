@@ -470,8 +470,22 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 - 선생님 찾기 상태: `teacherInstant94`·`teacherGrid94`·`f94{years,days,times,instant}` — 검색·칩·시트가 같은 `filteredTeachers()`를 쓴다.
 - FAB: `#kakaoFab94` — `syncFab94(tab)`이 채팅·선생님·관리자 모드에서 숨긴다.
 
-## v95 후보(우선순위)
-1. 일지 평가 **눈금 슬라이더**(0~4/0~10, tick·스냅·키보드·기존 값 복원, 저장 스키마 불변).
-2. 관리자 오늘: 예약 큐를 **가로 슬라이드 요약 카드 + 시트 드릴다운**으로.
-3. 상담 시트(`#csSheet`)·약관·지원서 4단계를 칩·단계형으로.
-4. 둘러보기 홈의 예시 카드 구분 강화.
+## v95에서 정리된 구조 (2026-12-10)
+- **눈금 슬라이더 `SL95`** — `[data-s95]`(min·max·step·mode·src·name) + `.s95-track|rail|fill|tickbox|thumb|ends|hits`.
+  값의 원천은 기존 컨트롤 그대로: `mode="input"`은 `data-s95-src="#as81_*"`(숨긴 `<input type=range>`),
+  `mode="chip"`은 `data-s95-v`가 붙은 기존 단계 버튼(`data-ql-pain`·`data-ql-cond`·`data-qgoal`/`data-qscore`).
+  키보드(←→/↑↓/Home/End/PageUp/Down)·포인터 끌기 스냅·`aria-valuetext` — `#qlPainChips`·`#qlCondChips`·`#qlGoals`·`#as81Scales95`.
+  훅: `window.__ttokttokSlider95`.
+- **관리자 요약 레일** `#adminSum95`(오늘 탭 소속, SEG88 `admin.today`) → `#adminDrill95` 시트(행 `data-ad95-go`).
+  훅: `window.__ttokttokAdmin95{counts{verify,cs,today,due}, dueSum}`.
+- **선생님 요약 레일**: `#tpMini91`(상태·오늘·정산·지역) · `#tpjSum95`(오늘·이번 주·평가) · `#tpsSummary .sum95`(지급 3상태).
+- **칩으로 바뀐 폼**: 상담 `#csKind95`(숨은 `#csKind87`) · 지원서 `#pYears95`(숨은 `#pYears`, `YEARS95`).
+- **스켈레톤**: `SKEL_HEIGHTS`를 v94 카드로 재실측(12구간 × 3단), `bucketOf` 경계 430/768/1024/1100/1200/1280,
+  불러오는 동안 `#teacherResultCount94` 안내 문구 + `#teacherMore88` 자리(visibility hidden) 예약.
+- **예산**: CSS 470,000자 · HTML 2,600KiB(jsdom `app.*.test.js`·`qa_v24.py`·`e2e_chromium.py` 동시).
+
+## v96 후보(우선순위)
+1. 2분 일지의 남은 `<select>` 2개(방문 대상·다음 포커스)를 칩/시트로 — 데이터 훅 유지.
+2. 평가지 4항목을 한 항목씩 넘기는 가로 카드로(좁은 폭 슬라이더 폭 확보).
+3. 관리자 오늘 레일 카드 5~6장(정산·후기 추가), 값 0일 때 문구 다듬기.
+4. 관리자 정산 대장 긴 표 — 월 마감 필터·페이지 나눔.

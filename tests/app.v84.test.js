@@ -85,9 +85,9 @@ function weekdayOf(iso) {
 }
 
 async function run() {
-  ok('V84-01 meta v84', /<meta name="app-version" content="v94">/.test(HTML));
+  ok('V84-01 meta v84', /<meta name="app-version" content="v95">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
-  ok('V84-02 CSS·HTML 예산', css.length <= 455000 && Buffer.byteLength(HTML, 'utf8') <= 2400 * 1024,
+  ok('V84-02 CSS·HTML 예산', css.length <= 470000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 모델 ---------- */

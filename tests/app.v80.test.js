@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v94">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v95">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
   ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /031-919-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));

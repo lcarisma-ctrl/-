@@ -69,7 +69,7 @@ async function run() {
   const V55_AT = STYLE.indexOf('23. v55');
   const V55 = V55_AT > 0 ? STYLE.slice(V55_AT) : '';
   const flat = V55.replace(/\s+/g, ' ');
-  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v93', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v55', ($('meta[name="app-version"]') || {}).content === 'v95', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v55 CSS 절이 v54 다음에 있다', V55_AT > 0 && V55_AT > STYLE.indexOf('22. v54'), V55_AT);
   /* v65 · 320px 카드 안쪽이 242px이라 118px 두 칸 + 8px 간격(244px)이 2px 모자라 한 칸으로
@@ -131,8 +131,8 @@ async function run() {
   await sleep(200);
   click($('#pLicense [data-license]'));
   type(w, $('#pLicenseNo'), '11-2019-004821');
-  const yrs = $('#pYears'); yrs.value = yrs.options[2].value;
-  yrs.dispatchEvent(new w.Event('change', { bubbles: true }));
+  /* v95 · 경력은 드롭다운 → 칩(4~6년 = data-pyrs="4") */
+  click($('#pYears95 [data-pyrs="4"]'));
   click($('#pFields [data-field]'));
   await sleep(80);
   click($('[data-pnext="3"]'));
