@@ -11607,7 +11607,7 @@ def run_v95_flow(p, storage_blocked=False):
     # ── 2) 평가지 — 2×2 눈금 슬라이더 · 직전 값 복원 ─────────────────
     page.eval_on_selector("#as81FollowBtn", "el => el.click()")
     page.wait_for_timeout(420)
-    ok(tag + "평가지 2×2 4칸", page.eval_on_selector_all("#as81Scales95 .as95-cell", "els => els.length") == 4)
+    ok(tag + "평가지 4장(v96 한 장씩 넘김)", page.eval_on_selector_all("#as81Scales95 .as95-cell", "els => els.length") == 4)
     ok(tag + "평가지 슬라이더 role/aria(0~10)", page.evaluate("""() => {
       const t = document.querySelector('#as81Scales95 [data-as95=\"pain\"] .s95-track');
       return !!t && t.getAttribute('aria-valuemin') === '0' && t.getAttribute('aria-valuemax') === '10';
@@ -11626,8 +11626,8 @@ def run_v95_flow(p, storage_blocked=False):
     # ── 3) 관리자 가로 요약 카드 → 시트 드릴다운 ───────────────────
     switch_role(page, "admin")
     page.wait_for_timeout(700)
-    ok(tag + "요약 카드 4장", page.eval_on_selector_all("#adminSum95Rail .sum95-c", "els => els.length") == 4)
-    ok(tag + "카드 문구(심사·상담·방문·지급)", all(x in page.inner_text("#adminSum95Rail") for x in ["대기 심사", "미답변 상담", "오늘 방문", "지급 예정"]))
+    ok(tag + "요약 카드 6장(v96)", page.eval_on_selector_all("#adminSum95Rail .sum95-c", "els => els.length") == 6)
+    ok(tag + "카드 문구(심사·상담·방문·정산 대기·지급·후기)", all(x in page.inner_text("#adminSum95Rail") for x in ["대기 심사", "미답변 상담", "오늘 방문", "정산 대기", "지급 예정", "승인 대기 후기"]))
     ok(tag + "가로 스와이프 레일", page.evaluate("() => getComputedStyle(document.getElementById('adminSum95Rail')).overflowX === 'auto'"))
     page.eval_on_selector('#adminSum95Rail [data-ad95="verify"]', "el => el.click()")
     page.wait_for_timeout(360)
@@ -11691,6 +11691,200 @@ def run_v95_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v96_flow(p, storage_blocked=False):
+    """v96 · 2분 일지 남은 select 2개 → 칩 · 평가지 한 장씩 넘기는 가로 카드 ·
+       관리자 '오늘' 요약 6장(정산 대기·승인 대기 후기) · 정산 대장 월 마감 필터·쪽 나눔.
+
+      · 값의 원천은 기존 select(#qlPatient·#qlFocus) 그대로 — 저장 스키마·전송 훅 무변경.
+      · 좁은 폭에서 평가지 카드는 한 장씩(88%) 넘어가고, 눈금 슬라이더 폭이 넉넉해진다.
+      · 정산 대장은 방문일 월 단위로 거르고 6줄씩 쪽을 나눈다(원장·조정 이력은 그대로).
+    """
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v96 blocked] " if storage_blocked else "[v96] "
+    base = "file://" + os.path.join(ROOT, "index.html")
+    url = base + "?auth=demo&intro=0&skipTutorial=1"
+
+    def make(w=390, h=844, mob=True):
+        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                                  is_mobile=mob, has_touch=mob, locale="ko-KR")
+        if storage_blocked:
+            ctx.add_init_script("""
+              Object.defineProperty(window, 'localStorage', {
+                configurable: true,
+                get() { throw new DOMException('SecurityError', 'SecurityError'); }
+              });
+            """)
+        if not storage_blocked:
+            # 정산 대장은 대표 관리자 세션(TT_ADMIN)이 있어야 그린다 — v81 스위트와 같은 방식으로
+            # 이 기기의 세션 키를 심고, OTP 서버 확인(fetch)은 오프라인 응답으로 대신한다.
+            ctx.add_init_script("""
+              try {
+                localStorage.setItem('ttokttok_admin_session_v1', JSON.stringify(
+                  {token: 'admin.token', phone: '010-****-8577', trust_until: Math.floor(Date.now()/1000) + 86400}));
+              } catch (e) {}
+              var _f96 = window.fetch;
+              window.fetch = function (u, o) {
+                try {
+                  if (String(u).indexOf('sslip.io') >= 0) {
+                    return Promise.resolve({ ok: true, json: function () {
+                      return Promise.resolve({ ok: true, admin: true, phone: '010-****-8577' });
+                    } });
+                  }
+                } catch (e) {}
+                return _f96.apply(this, arguments);
+              };
+            """)
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+        page.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+        page.goto(url)
+        page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+        page.wait_for_timeout(340)
+        return ctx, page, errs
+
+    def over(page):
+        return page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+    ctx, page, errs = make()
+    page.eval_on_selector("#gateCta", "el => el.click()")
+    page.wait_for_timeout(450)
+    page.eval_on_selector('#gateRoles [data-login="customer"]', "el => el.click()")
+    page.wait_for_timeout(700)
+    ok(tag + "메타 v96 이상", ver_ok(page, "v96"))
+
+    # ── 1) 2분 일지 — 방문 대상·다음 포커스가 칩 ─────────────────────
+    switch_role(page, "therapist")
+    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    page.wait_for_timeout(460)
+    ok(tag + "방문 대상 칩(내 일정·일지 인원만)", page.eval_on_selector_all("#qlPatient96 [data-qlpt96]", "els => els.length") >= 1)
+    ok(tag + "다음 포커스 칩 7개(선택 안 함 포함)", page.eval_on_selector_all("#qlFocus96 [data-qlfc96]", "els => els.length") == 7)
+    ok(tag + "칩 터치 44px", page.evaluate("() => [...document.querySelectorAll('#qlPatient96 .chip, #qlFocus96 .chip')].every(b => b.getBoundingClientRect().height >= 44 - 0.5)"))
+    ok(tag + "숨은 select는 화면에서 1px·탭 통과", page.evaluate("""() => {
+      const s = document.getElementById('qlPatient');
+      const r = s.getBoundingClientRect();
+      return s.getAttribute('aria-hidden') === 'true' && getComputedStyle(s).pointerEvents === 'none';
+    }"""))
+    page.tap('#qlFocus96 [data-qlfc96="균형·낙상 예방"]')
+    page.wait_for_timeout(260)
+    ok(tag + "칩 → 숨은 select 값", page.eval_on_selector("#qlFocus", "el => el.value") == "균형·낙상 예방" and
+       page.evaluate("() => document.querySelector('#qlFocus96 .chip.is-on').getAttribute('data-qlfc96') === '균형·낙상 예방'"))
+    ok(tag + "일지 가로 넘침 0", over(page) <= 0, over(page))
+    page.tap('#qlPainChips [data-ql-pain="3"]')
+    page.tap('#qlCondChips [data-ql-cond="4"]')
+    page.tap('#qlActChips [data-ql-act="walk"]')
+    page.fill("#qlNote", "칩으로 바꿔도 저장은 그대로")
+    page.wait_for_timeout(200)
+    page.tap("#qlSave")
+    page.wait_for_timeout(520)
+    hook = page.evaluate("() => window.__ttokttokQuickLog || null")
+    ok(tag + "일지 저장(스키마 그대로)", bool(hook) and (hook or {}).get("ok") is True, hook)
+    if not storage_blocked:
+        saved = page.evaluate("() => window.__ttokttokModel.partnerJournals()[0]")
+        ok(tag + "저장된 nextFocus·note", bool(saved) and saved.get("nextFocus") == "균형·낙상 예방" and
+           "칩으로 바꿔도" in (saved.get("note") or ""), saved)
+        shot(page, "v96_390_journal_chips")
+
+    # ── 2) 평가지 — 한 장씩 넘기는 가로 카드 ────────────────────────
+    page.eval_on_selector("#as81FollowBtn", "el => el.click()")
+    page.wait_for_timeout(460)
+    box = page.evaluate("""() => {
+      const g = document.getElementById('as81Scales95');
+      const c = g.querySelector('.as95-cell');
+      const t = c.querySelector('.s95-track');
+      return { gw: g.clientWidth, cw: c.getBoundingClientRect().width, tw: t.getBoundingClientRect().width,
+               scroll: g.scrollWidth > g.clientWidth + 2, snap: getComputedStyle(g).scrollSnapType };
+    }""")
+    ok(tag + "카드가 한 장씩(폭의 80% 이상)", box["cw"] >= box["gw"] * 0.8, box)
+    ok(tag + "눈금 슬라이더 폭 240px 이상", box["tw"] >= 240, box)
+    ok(tag + "가로 스냅 스크롤", box["scroll"] and "x" in (box["snap"] or ""), box)
+    ok(tag + "장 표시 1/4", page.inner_text("#as81Nav95Txt").strip() == "1/4", page.inner_text("#as81Nav95Txt"))
+    page.eval_on_selector("#as81Scales95", """el => { const c = el.querySelectorAll('.as95-cell')[1];
+      el.scrollLeft = c.offsetLeft - el.offsetLeft; el.dispatchEvent(new Event('scroll')); }""")
+    page.wait_for_timeout(320)
+    ok(tag + "넘기면 2/4로 표시", page.inner_text("#as81Nav95Txt").strip() == "2/4", page.inner_text("#as81Nav95Txt"))
+    ok(tag + "넘긴 카드도 눈금 값 유지", page.eval_on_selector_all("#as81Scales95 .s95-track",
+       "els => els.length == 4 && els.every(t => t.getAttribute('aria-valuemin') === '0' && t.getAttribute('aria-valuemax') === '10')"))
+    page.eval_on_selector("#as81Scales95", "el => { el.scrollLeft = 0; }")
+    page.wait_for_timeout(220)
+    if not storage_blocked:
+        page.screenshot(path=os.path.join(SHOT, "v96_390_assess_carousel.png"), full_page=True)
+
+    # ── 3) 관리자 '오늘' 요약 6장 ───────────────────────────────────
+    switch_role(page, "admin")
+    page.wait_for_timeout(760)
+    ok(tag + "요약 카드 6장", page.eval_on_selector_all("#adminSum95Rail .sum95-c", "els => els.length") == 6)
+    ok(tag + "카드 문구(정산 대기·승인 대기 후기)", all(x in page.inner_text("#adminSum95Rail")
+       for x in ["대기 심사", "미답변 상담", "오늘 방문", "정산 대기", "지급 예정", "승인 대기 후기"]))
+    hk = page.evaluate("() => window.__ttokttokAdmin95 || null")
+    ok(tag + "건수 훅 확장(pending·review)", bool(hk) and "pending" in (hk or {}).get("counts", {}) and
+       "review" in (hk or {}).get("counts", {}) and isinstance((hk or {}).get("pendSum"), int), hk)
+    page.eval_on_selector('#adminSum95Rail [data-ad95="pending"]', "el => el.click()")
+    page.wait_for_timeout(380)
+    ok(tag + "정산 대기 드릴 시트", page.eval_on_selector("#adminDrill95", "el => el.classList.contains('is-open')") is True and
+       "정산 대기" in page.inner_text("#adminDrill95Title"))
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    page.eval_on_selector('#adminSum95Rail [data-ad95="review"]', "el => el.click()")
+    page.wait_for_timeout(380)
+    ok(tag + "승인 대기 후기 드릴 시트", "승인 대기 후기" in page.inner_text("#adminDrill95Title"))
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+
+    # ── 4) 정산 대장 — 월 마감 필터·쪽 나눔 ─────────────────────────
+    page.eval_on_selector('#adminSeg88 [data-s88="admin:settle"]', "el => el.click()")
+    page.wait_for_timeout(620)
+    if storage_blocked:
+        # 저장이 막히면 관리자 세션을 심을 수 없어 원장은 그리지 않는다 — 구역이 열리는지만 본다.
+        ok(tag + "정산 대장 구역(저장 차단)", page.evaluate("() => !!document.getElementById('adminSettle81')"))
+        ok(tag + "정산 대장 가로 넘침 0", over(page) <= 0, over(page))
+        ok(tag + "390 JS 오류 0", len(errs) == 0, errs[:2])
+        ctx.close()
+    else:
+      ok(tag + "월 마감 필터 칩(전체 + 월별)", page.eval_on_selector_all("#as81SettleMonths96 [data-stl96-m]", "els => els.length") >= 2)
+      rows = page.eval_on_selector_all("#adminSettle81 .as81-ledger-row", "els => els.length")
+      ok(tag + "한 쪽에 머리줄 + 6줄", rows <= 7, rows)
+      ok(tag + "쪽 나눔(이전/다음·n / m)", page.eval_on_selector_all("#as81SettlePager96 [data-stl96-p]", "els => els.length") == 2 and
+       "/" in page.inner_text("#as81SettlePager96"))
+      total_all = page.inner_text("#adminSettle81 .as81-total")
+      page.eval_on_selector_all("#as81SettleMonths96 [data-stl96-m]", "els => els[1].click()")
+      page.wait_for_timeout(320)
+      ok(tag + "월을 고르면 합계가 그 달 기준", page.inner_text("#adminSettle81 .as81-total") != total_all and
+       "합계 ·" in page.inner_text("#adminSettle81 .as81-total"))
+      ok(tag + "고른 월 칩 1개만 선택", page.eval_on_selector_all("#as81SettleMonths96 .chip.is-on", "els => els.length") == 1)
+      nxt_on = page.eval_on_selector('#as81SettlePager96 [data-stl96-p="next"]', "el => !el.disabled")
+      if nxt_on:
+        before = page.inner_text("#as81SettlePager96")
+        page.eval_on_selector('#as81SettlePager96 [data-stl96-p="next"]', "el => el.click()")
+        page.wait_for_timeout(320)
+        ok(tag + "다음 쪽으로 넘김", page.inner_text("#as81SettlePager96") != before,
+           before + " → " + page.inner_text("#as81SettlePager96"))
+      else:
+        ok(tag + "다음 쪽으로 넘김", True, "한 쪽에 다 들어감")
+      ok(tag + "조정 폼·원장 원칙 유지", page.evaluate("() => !!document.querySelector('#as81AdjRow') && !!document.querySelector('#as81AdjSave')")
+       and "원장을 덮지 않고" in page.inner_text("#adminSettle81"))
+      ok(tag + "관리자 가로 넘침 0", over(page) <= 0, over(page))
+      if not storage_blocked:
+        shot(page, "v96_390_admin_settle.png")
+      ok(tag + "390 JS 오류 0", len(errs) == 0, errs[:2])
+      ctx.close()
+
+    # ── 5) 320 — 칩·카드가 넘치지 않는다 ───────────────────────────
+    ctx, page, errs = make(320, 568, True)
+    page.eval_on_selector("#gateCta", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector('#gateRoles [data-login="customer"]', "el => el.click()")
+    page.wait_for_timeout(650)
+    switch_role(page, "therapist")
+    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    page.wait_for_timeout(460)
+    ok(tag + "320 일지 넘침 0", over(page) <= 0, over(page))
+    ok(tag + "320 칩 터치 44px", page.evaluate("() => [...document.querySelectorAll('#qlFocus96 .chip')].every(b => b.getBoundingClientRect().height >= 44 - 0.5)"))
+    ok(tag + "320 JS 오류 0", len(errs) == 0, errs[:2])
+    ctx.close()
+    browser.close()
+
+
 def ver_ok(page, minimum):
     """meta app-version이 minimum 이상인지 — 버전이 올라가도 계약(구조)은 유지된다."""
     v = page.evaluate("() => document.querySelector('meta[name=app-version]').content") or ""
@@ -11727,7 +11921,7 @@ def main():
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
         ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
-        ("v95", run_v95_flow),
+        ("v95", run_v95_flow), ("v96", run_v96_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

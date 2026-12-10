@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v95">/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v96">/.test(HTML));
   ok('V81-02 규칙 페이지 v82 표기', /요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */

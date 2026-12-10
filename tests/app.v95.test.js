@@ -46,7 +46,10 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V95-01 meta v95', /<meta name="app-version" content="v95">/.test(HTML));
+  ok('V95-01 meta v95 이상', (function () {
+    const m = /<meta name="app-version" content="v(\d+)">/.exec(HTML);
+    return !!m && Number(m[1]) >= 95;
+  })());
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -122,7 +125,7 @@ function H(w, doc) {
   /* ── 2) 평가지 — 2×2 눈금 슬라이더 · 기존 값 복원 ─────────────── */
   a.click(a.$('#as81FollowBtn'));
   await sleep(200);
-  ok('V95-16 평가지 2×2 4칸', a.$$('#as81Scales95 .as95-cell').length === 4);
+  ok('V95-16 평가지 4칸', a.$$('#as81Scales95 .as95-cell').length === 4);
   ok('V95-17 평가지 슬라이더 4개(0~10)', a.$$('#as81Scales95 .s95-track').length === 4 &&
     a.$$('#as81Scales95 .s95-track').every((t) => t.getAttribute('aria-valuemin') === '0' && t.getAttribute('aria-valuemax') === '10'));
   ok('V95-18 네이티브 range는 값 원천으로 유지(숨김)', !!a.$('#as81_pain') && a.$('#as81_pain').type === 'range' &&
@@ -141,15 +144,15 @@ function H(w, doc) {
   await sleep(320);
   const as = A.window.__ttokttokAssess81 || {};
   ok('V95-22 평가지 저장(슬라이더 값 그대로)', as.ok === true && as.scores && as.scores.pain === 6, JSON.stringify(as.scores));
-  ok('V95-23 평가 항목이 세로로 4줄이 아니다(2열 격자)', /\.as95-grid\{display:grid;grid-template-columns:1fr 1fr/.test(STYLE));
+  ok('V95-23 평가 항목이 세로로 4줄이 아니다(v96: 한 장씩 넘기는 가로 카드)', /\.as95-grid\{display:grid;grid-auto-flow:column;grid-auto-columns:88%/.test(STYLE));
 
   /* ── 3) 관리자 가로 요약 카드 + 드릴다운 시트 ─────────────────── */
   a.click(a.$('#rolePill'));
   a.click(a.$('#roleSheet [data-role-switch="admin"]'));
   await sleep(520);
-  ok('V95-24 요약 카드 4장(심사·상담·방문·지급)', a.$$('#adminSum95Rail .sum95-c').length === 4);
+  ok('V95-24 요약 카드 6장(v96: 정산 대기·승인 대기 후기 추가)', a.$$('#adminSum95Rail .sum95-c').length === 6);
   const railTxt = a.text('#adminSum95Rail');
-  ok('V95-25 카드 문구', ['대기 심사', '미답변 상담', '오늘 방문', '지급 예정'].every((x) => railTxt.indexOf(x) !== -1), railTxt.slice(0, 80));
+  ok('V95-25 카드 문구', ['대기 심사', '미답변 상담', '오늘 방문', '정산 대기', '지급 예정', '승인 대기 후기'].every((x) => railTxt.indexOf(x) !== -1), railTxt.slice(0, 80));
   ok('V95-26 카드는 가로 스와이프 레일', /\.sum95\{[^}]*overflow-x:auto/.test(STYLE) && /scroll-snap-type:x mandatory/.test(STYLE));
   ok('V95-27 건수 훅 노출', !!A.window.__ttokttokAdmin95 &&
     typeof A.window.__ttokttokAdmin95.counts.verify === 'number' &&

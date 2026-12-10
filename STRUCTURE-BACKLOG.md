@@ -484,8 +484,21 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
   불러오는 동안 `#teacherResultCount94` 안내 문구 + `#teacherMore88` 자리(visibility hidden) 예약.
 - **예산**: CSS 470,000자 · HTML 2,600KiB(jsdom `app.*.test.js`·`qa_v24.py`·`e2e_chromium.py` 동시).
 
-## v96 후보(우선순위)
-1. 2분 일지의 남은 `<select>` 2개(방문 대상·다음 포커스)를 칩/시트로 — 데이터 훅 유지.
-2. 평가지 4항목을 한 항목씩 넘기는 가로 카드로(좁은 폭 슬라이더 폭 확보).
-3. 관리자 오늘 레일 카드 5~6장(정산·후기 추가), 값 0일 때 문구 다듬기.
-4. 관리자 정산 대장 긴 표 — 월 마감 필터·페이지 나눔.
+## v96에서 정리된 구조 (2026-12-11)
+- **일지 칩 레일 `q96`** — `#qlPatient96`·`#qlFocus96`(`role=radiogroup`, 칩은 `role=radio`·`aria-checked`);
+  값의 원천은 기존 `#qlPatient`·`#qlFocus`(`.s95-native .q96-native`, `pointer-events:none`).
+  `qlChips96(selId,wrapId,attr)`가 옵션에서 칩을 그리고 `data-sig`로 재생성을 막는다(`data-qlpt96`·`data-qlfc96`).
+- **평가지 가로 카드** — `#as81Scales95.as95-grid`(88% 스냅) + `#as81Nav95`(`1/4`+점 4), 600px 이상 2열.
+- **관리자 요약 6장** — `#adminSum95Rail` 카드 `data-ad95` = verify·cs·today·**pending**·due·**review**,
+  드릴 `#adminDrill95` 행 `data-ad95-go` = app·cs·today·due·**review**.
+  훅: `window.__ttokttokAdmin95{counts{verify,cs,today,due,pending,review}, dueSum, pendSum}`.
+- **정산 대장 필터·쪽** — `#as81SettleMonths96`(`data-stl96-m="all|YYYY-MM"`) · `#as81SettlePager96`(`data-stl96-p`),
+  상태 `STL96{month,page}`, 쪽당 6줄. 조정 폼(`#as81AdjRow/Reason/Amt`)·이력은 필터와 무관.
+- **CI 정합** — HTML 상한은 `2,600KiB` 하나로(`app.v75` F2를 `qa_v24`와 맞춤), `qa_gate.py` jsdom 목록·E2E 묶음에 v96 등록.
+
+## v97 후보(우선순위)
+1. 정산 대장 행을 '얕은 카드 + 상세 시트'로(4열 표가 390px에서 '구성'을 두 줄로 접는다).
+2. 선생님 일지 '특이사항 한 줄'+'다음 포커스'를 한 줄 안에서 나눠 쓰기(+19px 되돌리기).
+3. 평가지 카드: 끌어서 넘기는 안내(첫 진입 1회) · 장 표시를 누르면 그 장으로.
+4. `skel_fit_v65` 28건(기존) — `SKEL_HEIGHTS`+`app.v65` C1을 함께 재실측(지역 밖 카드 `display:none` 반영).
+5. 관리자 요약 레일 카드 7~8장(오늘 일지·지역 수요) 검토 — 지금은 6장이 한 화면에 2.5장씩 보인다.

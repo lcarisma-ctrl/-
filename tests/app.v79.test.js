@@ -80,7 +80,7 @@ function testKeys(w) {
 
 async function run() {
   /* ── 0) 메타 · 죽은 서버 제거 ───────────────────────────── */
-  ok('V79-01 meta v79', /<meta name="app-version" content="v95">/.test(HTML));
+  ok('V79-01 meta v79', /<meta name="app-version" content="v96">/.test(HTML));
   ok('V79-02 인증 서버는 국내 OTP 서버 하나', /https:\/\/49-247-132-133\.sslip\.io/.test(HTML));
   ok('V79-03 죽은 Supabase 주소를 부르지 않는다',
     !/yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/\/auth\/v1\/otp/.test(HTML) && !/\/rest\/v1\//.test(HTML));

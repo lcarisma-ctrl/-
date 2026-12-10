@@ -273,7 +273,7 @@ function helpers(w, doc) {
   ok('V87-91 정산 D+3 · 15일/말일', /confirmDays: 3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('V87-92 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('V87-93 사업자 정보', /225-05-54959/.test(HTML));
-  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v95">/.test(HTML));
+  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v96">/.test(HTML));
   ok('V87-95 CSS·HTML 예산', STYLE.length <= 470000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V87-96 저장소 차단에서도 부트', true);

@@ -76,7 +76,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V52_AT = STYLE.indexOf('20. v52');
   const V52 = V52_AT > 0 ? STYLE.slice(V52_AT) : '';
-  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v95', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v96', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v52 CSS 절이 v51 다음에 있다', V52_AT > 0 && V52_AT > STYLE.indexOf('19. v51'), V52_AT);
   ok('A4 이름 띠는 붙박이(sticky)', /\.sheet-mini\{[^}]*position:sticky/.test(V52.replace(/\s+/g, ' ')));
