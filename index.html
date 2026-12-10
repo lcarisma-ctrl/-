@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v94">
+<meta name="app-version" content="v95">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2661,6 +2661,12 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 /* ───
    v42 · 4. 글자 크기(사용자 설정) — 타입 토큰 하나로 전 화면 확대
 */
+/* v95 · 글자를 '아주 크게'로 키우면 첫 화면이 20px 넘쳤다 — 여백만 줄여 한 판을 지킨다. */
+html[data-textsize="xl"] .g94-hello{margin-top:8px}
+html[data-textsize="xl"] .g94-book{margin-top:8px;padding:10px}
+html[data-textsize="xl"] .g94-cta{height:46px}
+html[data-textsize="xl"] .g94-grid{margin-top:6px;gap:6px}
+html[data-textsize="xl"] .g94 .gate-trust92{margin-top:8px}
 html[data-textsize="lg"]{--fs-scale:1.15}
 html[data-textsize="xl"]{--fs-scale:1.3}
 .mp-text-card{margin:12px var(--pad-x) 0;padding:16px 18px 12px}
@@ -4987,9 +4993,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 .as81-label>span:first-child{font-size:var(--t-meta);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
 .as81-label b{font-size:var(--fs-20);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums}
 .as81-label small{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption);margin-left:3px}
-.as81-scale{font-size:var(--t-micro);font-weight:600;color:var(--ink-caption);margin-bottom:2px}
 .as81-range{display:block;width:100%;height:36px;accent-color:var(--blue);touch-action:pan-y;cursor:pointer}
-.as81-ticks{display:flex;justify-content:space-between;font-size:var(--t-micro);font-weight:600;color:var(--ink-caption-2);margin-top:-6px}
 .as81-chips{display:flex;flex-wrap:wrap;gap:6px}
 .as81-chips .pick{min-height:40px}
 .as81-soon{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2);font-size:var(--t-micro);font-weight:800;white-space:nowrap;vertical-align:1px}
@@ -6416,7 +6420,6 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
 #screen-tp-home .tp-sched{padding:9px 11px}
 #screen-tp-home .tp-sched + .tp-sched{margin-top:6px}
 #screen-tp-journal .ql-card .pick{min-height:32px;font-size:var(--fs-11h)}
-#screen-tp-journal .ql-grid{gap:4px}
 
 /* v94 · 짧은 화면(≤620px)에서는 첫 화면을 압축해 CTA·법적 고지까지 한 판에 */
 @media(max-height:620px){
@@ -6433,6 +6436,96 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
   .g94-product{min-height:32px}
   .g94 .g68-quiet{margin-top:0}
   .g94 .gate-legal{margin-top:6px;font-size:var(--fs-9h);line-height:1.4}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   V95-1 · 평가 눈금 슬라이더 · 관리자 가로 요약 레일 · 남은 폼 정리
+   (2026-12-10 14:58 대표님 지시 — 작은 버튼 나열 대신 눈금 슬라이더,
+    관리자·선생님 상단 요약은 가로 슬라이드 카드, 상담·지원서의 남은 select 제거)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 1) 눈금 슬라이더 — 트랙 위 눈금(tick) · 스냅 · 큰 값 · 좌우 끝 라벨 고정 */
+.s95{position:relative;margin-top:4px}
+.s95-track{position:relative;display:flex;align-items:center;height:44px;touch-action:pan-y;cursor:pointer;
+  border-radius:12px;outline-offset:3px}
+.s95-track:focus-visible{outline:2px solid var(--line-blue)}
+.s95-rail{position:absolute;left:14px;right:14px;top:50%;height:6px;margin-top:-3px;border-radius:var(--r-pill);background:var(--line-strong-2)}
+.s95-fill{position:absolute;left:14px;top:50%;height:6px;margin-top:-3px;border-radius:var(--r-pill);background:var(--blue);
+  transition:width .12s var(--ease)}
+/* 눈금은 트랙을 위아래로 5px씩 뚫고 나와 "박힌" 것으로 읽힌다 */
+.s95-tk{position:absolute;top:50%;width:2px;height:14px;margin:-7px 0 0 -1px;border-radius:1px;background:var(--line-strong)}
+.s95-tk.is-on{background:var(--surface);opacity:.85}
+.s95-thumb{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--blue);box-shadow:var(--sh-card);transition:left .12s var(--ease)}
+.s95.is-empty .s95-thumb{border-color:var(--line-strong-2)}
+.s95.is-drag .s95-thumb,.s95.is-drag .s95-fill{transition:none}
+.s95-ends{display:flex;justify-content:space-between;gap:8px;margin:0 2px;font-size:var(--t-micro);font-weight:600;color:var(--ink-caption)}
+.s95-hits{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:stretch;margin-top:-2px}
+/* 단계 버튼은 칩이 아니라 눈금 라벨처럼 — body .pick 규칙(중요도)을 이기려고 같은 층위로 둔다 */
+body .s95-hit{width:100%;min-width:0!important;min-height:44px;padding:0!important;border-radius:10px!important;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;
+  font-size:var(--t-micro)!important;font-weight:700!important;color:var(--ink-caption)!important;
+  animation:none!important;transform:none!important}
+body .s95-hit.is-on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+  color:var(--ink-blue)!important;font-weight:800!important}
+.s95-hit.is-tone{color:transparent!important}
+.s95-big{font-size:var(--fs-20);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.s95-native{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.as95-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.as95-cell{padding:9px 10px 4px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.as95-head{display:flex;align-items:baseline;gap:4px;min-height:22px}
+.as95-head span{font-size:var(--t-micro);font-weight:800;color:var(--ink-title);letter-spacing:-.02em}
+.as95-head b{margin-left:auto;font-size:var(--fs-19);font-weight:800;color:var(--ink-blue);font-variant-numeric:tabular-nums}
+.as95-head small{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption)}
+.as95-cell .s95-ends{font-size:var(--fs-9h)}
+.ql-pair95{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* 320~360처럼 좁은 화면은 한 칸씩 — 단계 버튼이 44px보다 좁아지지 않게 */
+@media(max-width:379px){.ql-pair95{grid-template-columns:1fr;gap:4px}}
+.ql-pair95 .sheet-label{margin-top:0;margin-bottom:0}
+.ql-pair95 .s95-ends{font-size:var(--fs-9h)}
+
+/* 2) 가로 요약 레일 — 관리자·선생님 상단 카드(스와이프) */
+.sum95{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.sum95::-webkit-scrollbar{display:none}
+.sum95-c{flex:0 0 62%;max-width:250px;scroll-snap-align:start;text-align:left;min-height:64px;
+  padding:8px 12px;border-radius:var(--r-card);background:var(--surface);border:1px solid var(--line-card);
+  box-shadow:var(--sh-card)}
+.sum95-c>span{display:block;font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);letter-spacing:-.01em}
+.sum95-c>b{display:block;margin-top:1px;font-size:var(--fs-20);font-weight:800;color:var(--ink-title);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sum95-c>b small{font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);margin-left:2px;letter-spacing:0}
+.sum95-c>em{display:block;margin-top:2px;font-style:normal;font-size:var(--t-micro);font-weight:600;color:var(--ink-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum95-c.is-warn{border-color:var(--line-blue-2);background:var(--tint-blue)}
+.sum95-c.is-off>b{color:var(--ink-caption)}
+.sum95-c:active{transform:scale(.99)}
+.d95-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:9px 11px;margin-bottom:6px;
+  border-radius:14px;background:var(--surface-2);border:1px solid var(--line);text-align:left}
+.d95-row b{display:block;font-size:var(--t-meta);font-weight:800;color:var(--ink-title)}
+.d95-row span{display:block;font-size:var(--t-micro);color:var(--ink-caption);line-height:1.45}
+.d95-row .d95-n{margin-left:auto;font-size:var(--t-micro);font-weight:800;color:var(--ink-blue)}
+.d95-empty{padding:22px 14px;border-radius:14px;background:var(--surface-2);text-align:center;
+  font-size:var(--t-meta);color:var(--ink-caption);line-height:1.6}
+
+/* 3) 남은 폼 정리 — 상담 시트·지원서의 select를 칩으로, 폼 밀도 */
+.cs95-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs95-two .input{min-height:48px}
+.w95-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pYears95{display:flex;flex-wrap:wrap;gap:6px}
+#pYears95 .chip{min-height:40px;font-size:var(--t-micro)}
+.cs95-kinds{display:flex;flex-wrap:wrap;gap:6px}
+.cs95-kinds .chip{min-height:40px;font-size:var(--t-micro)}
+.terms-body h3{font-size:var(--fs-16h);font-weight:800;letter-spacing:-.03em;margin:2px 0 8px}
+.terms-body>ul{list-style:none;padding:0;margin:0}
+.terms-body>ul>li{padding:10px 12px;margin-bottom:6px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.terms-body>ul>li>b{display:block;font-size:var(--t-meta);font-weight:800;color:var(--ink-title);margin-bottom:4px}
+.terms-body>ul>li>ul{padding-left:15px;margin:0}
+.terms-body>ul>li>ul>li{font-size:var(--t-micro);line-height:1.65;color:var(--ink-2)}
+
+/* 종이에서는 가로 스와이프 레일을 펼친다(카드가 페이지 밖으로 잘리지 않게) */
+@media print{
+  .sum95{display:block;overflow:visible}
+  .sum95-c{flex:none;max-width:none;display:block;margin-bottom:6px}
 }
 </style>
 <body>
@@ -7959,6 +8052,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
       <div id="tpJournalLocked" hidden></div>
 
+      <!-- v95 · 일지 상단 요약 — 오늘 쓸 일지·평가 상태를 가로 카드로 먼저 본다(누르면 그 구역으로) -->
+      <div class="mt-10" id="tpjSum95" aria-label="일지 요약"></div>
+
       <!-- v88 · 일지 구역 탭 — 2분 빠른 일지 / 평가 / 지난 기록을 한 번에 다 펼치지 않는다. -->
       <div class="segmented seg88" id="tpJournalSeg88" role="tablist" aria-label="일지 작성 구역" data-s88host="tpjournal">
         <button class="chip is-on" type="button" data-s88="tpjournal:quick" role="tab" aria-selected="true">2분 빠른 일지</button>
@@ -8009,25 +8105,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <option value="최은자 님">최은자 님 (81세·보행 불안정)</option>
               </select>
             </div>
-            <div class="full">
-              <p class="sheet-label">오늘 통증 <b class="c-teal" id="qlPainVal">-</b> / 5</p>
-              <div class="sym-chips" id="qlPainChips"></div>
-            </div>
-            <div class="full">
-              <p class="sheet-label mt-10">오늘 컨디션 <b class="c-teal" id="qlCondVal">-</b> / 5</p>
-              <div class="sym-chips" id="qlCondChips"></div>
+            <!-- v95 · 통증·컨디션은 나란히 두 칸 — 눈금 슬라이더로 바꿔도 세로 길이가 늘지 않게 -->
+            <div class="full ql-pair95">
+              <div>
+                <p class="sheet-label">오늘 통증 <b class="s95-big" id="qlPainVal">-</b> <span class="fs-micro c-cap">/ 5</span></p>
+                <div class="s95" id="qlPainChips" data-s95="ql-pain" data-s95-mode="chip" data-s95-min="1" data-s95-max="5" data-s95-step="1" data-s95-name="오늘 통증"></div>
+              </div>
+              <div>
+                <p class="sheet-label">오늘 컨디션 <b class="s95-big" id="qlCondVal">-</b> <span class="fs-micro c-cap">/ 5</span></p>
+                <div class="s95" id="qlCondChips" data-s95="ql-cond" data-s95-mode="chip" data-s95-min="1" data-s95-max="5" data-s95-step="1" data-s95-name="오늘 컨디션"></div>
+              </div>
             </div>
             <div class="full">
               <p class="sheet-label mt-10">주요 수행 동작 <span class="fw-600 c-cap">(여러 개 선택)</span></p>
               <div class="sym-chips" id="qlActChips"></div>
             </div>
-            <div class="full">
-              <label for="qlNote">특이사항 한 줄</label>
-              <input class="input" id="qlNote" type="text" maxlength="60" placeholder="예: 계단 오를 때 무릎 흔들림이 줄었어요" enterkeyhint="done">
-            </div>
-            <div class="full">
-              <label for="qlFocus">다음 권장 포커스</label>
-              <select id="qlFocus"></select>
+            <!-- v95 · 한 줄 메모와 다음 포커스를 나란히 — 폼 높이를 줄인다 -->
+            <div class="full ql-pair95">
+              <div>
+                <label for="qlNote">특이사항 한 줄</label>
+                <input class="input" id="qlNote" type="text" maxlength="60" placeholder="예: 계단 오를 때 무릎 흔들림" enterkeyhint="done">
+              </div>
+              <div>
+                <label for="qlFocus">다음 권장 포커스</label>
+                <select id="qlFocus"></select>
+              </div>
             </div>
             <!-- v60 · ④ 목표별 오늘 수행 정도(0~4, 선택) — 일지와 함께 보호자 그래프에 쌓인다 -->
             <div class="full ql-goals" id="qlGoals" hidden></div>
@@ -8316,15 +8418,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="wstep-title">기본 정보</p>
           <p class="wstep-sub">본인 확인에 사용할 정보를 입력해 주세요.</p>
           <div class="form">
-            <div class="field" id="f-pName">
-              <label for="pName">이름 <span class="req-mark">*</span></label>
-              <input class="input" id="pName" type="text" placeholder="예: 박서준" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
-              <p class="err">이름을 2자 이상 입력해 주세요.</p>
-            </div>
-            <div class="field" id="f-pPhone">
-              <label for="pPhone">휴대폰 번호 <span class="req-mark">*</span></label>
-              <input class="input" id="pPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" enterkeyhint="next" spellcheck="false" data-tt-rule="phone" data-next="#pEmail">
-              <p class="err">연락 가능한 번호를 정확히 입력해 주세요.</p>
+            <div class="w95-two">
+              <div class="field" id="f-pName">
+                <label for="pName">이름 <span class="req-mark">*</span></label>
+                <input class="input" id="pName" type="text" placeholder="예: 박서준" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
+                <p class="err">이름을 2자 이상 입력해 주세요.</p>
+              </div>
+              <div class="field" id="f-pPhone">
+                <label for="pPhone">휴대폰 번호 <span class="req-mark">*</span></label>
+                <input class="input" id="pPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" enterkeyhint="next" spellcheck="false" data-tt-rule="phone" data-next="#pEmail">
+                <p class="err">연락 가능한 번호를 정확히 입력해 주세요.</p>
+              </div>
             </div>
             <div class="field mb-0">
               <label for="pEmail">이메일 <span class="hint">선택</span></label>
@@ -8413,18 +8517,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <label for="pLicenseYear">면허 취득 연도 <span class="hint">선택</span></label>
               <input class="input num" id="pLicenseYear" type="number" inputmode="numeric" min="1960" max="2026" step="1" placeholder="예: 2013" autocomplete="off" enterkeyhint="next" data-tt-rule="year" data-next="#pYears">
             </div>
+            <!-- v95 · 경력 선택도 드롭다운 대신 칩(한 줄에 바로 보인다) -->
             <div class="field" id="f-pYears">
-              <label for="pYears">임상 경력 <span class="req-mark">*</span></label>
-              <select id="pYears">
-                <option value="">경력을 선택해 주세요</option>
-                <option value="1">1년 미만</option>
-                <option value="2">1~3년</option>
-                <option value="4">4~6년</option>
-                <option value="7">7~10년</option>
-                <option value="11">11~15년</option>
-                <option value="18">16~20년</option>
-                <option value="21">20년 이상</option>
-              </select>
+              <p class="sheet-label">임상 경력 <span class="req-mark">*</span></p>
+              <input type="hidden" id="pYears" value="">
+              <div class="chips" id="pYears95" role="group" aria-label="임상 경력 선택">
+                <button class="chip" type="button" data-pyrs="1" aria-pressed="false">1년 미만</button>
+                <button class="chip" type="button" data-pyrs="2" aria-pressed="false">1~3년</button>
+                <button class="chip" type="button" data-pyrs="4" aria-pressed="false">4~6년</button>
+                <button class="chip" type="button" data-pyrs="7" aria-pressed="false">7~10년</button>
+                <button class="chip" type="button" data-pyrs="11" aria-pressed="false">11~15년</button>
+                <button class="chip" type="button" data-pyrs="18" aria-pressed="false">16~20년</button>
+                <button class="chip" type="button" data-pyrs="21" aria-pressed="false">20년 이상</button>
+              </div>
               <p class="err">임상 경력을 선택해 주세요.</p>
             </div>
             <div class="field" id="f-pFields">
@@ -8548,6 +8653,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="chip" type="button" data-s88="admin:cs" role="tab" aria-selected="false">상담<b class="s88-badge" data-badge="admin:cs" hidden></b></button>
         <button class="chip" type="button" data-s88="admin:tools" role="tab" aria-selected="false">도구</button>
       </div>
+
+      <!-- v95 · 오늘의 요약 — 구역 탭 바로 아래 가로 스와이프 카드. 카드를 누르면 상세 시트로 드릴다운. -->
+      <section class="mt-12" id="adminSum95" aria-label="오늘의 요약">
+        <div class="sum95" id="adminSum95Rail" role="list"></div>
+      </section>
 
       <!-- v91 · 고객센터 — 3겹(고객센터 탭 → 접수함 필터 → 숫자 칩)을 1단으로 평탄화.
            구역 탭은 상담·후기·알림톡 한 줄뿐이고, 상태 필터는 그 아래 한 줄이다. -->
@@ -9412,6 +9522,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </div>
 </div>
 
+<!-- v95 · 관리자 요약 카드 드릴다운 — 카드를 누르면 그 건만 모아 보여 준다 -->
+<div class="sheet-backdrop is-front" id="adminDrill95" role="dialog" aria-modal="true" aria-labelledby="adminDrill95Title">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-ad95-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <p class="as81-doc-meta" id="adminDrill95Kind">오늘의 요약</p>
+      <h2 class="sheet-title" id="adminDrill95Title">상세</h2>
+      <p class="sheet-desc" id="adminDrill95Desc">이 기기에 쌓인 기록만 보여 줘요.</p>
+      <div id="adminDrill95Body" class="mt-12"></div>
+      <div class="rc-actions">
+        <button class="btn btn-ghost" type="button" data-ad95-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- v81 · 초기 평가지 · 추후 평가 (선생님 1~2분 입력) -->
 <div class="sheet-backdrop is-front" id="assessSheet" role="dialog" aria-modal="true" aria-labelledby="assessTitle">
   <div class="sheet report-sheet">
@@ -9428,25 +9555,53 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="fine mt-6" id="as81LastMini"></p>
         </div>
 
-        <div class="as81-label"><span>통증 정도</span><span><b id="as81v_pain">5</b><small>/10</small></span></div>
-        <span class="as81-scale">0 없음 · 10 심함</span>
-        <input class="as81-range" type="range" id="as81_pain" min="0" max="10" step="1" value="5" aria-label="통증 정도 0에서 10">
-        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
-
-        <div class="as81-label"><span>움직임·관절가동</span><span><b id="as81v_motion">5</b><small>/10</small></span></div>
-        <span class="as81-scale">0 어려움 · 10 편함</span>
-        <input class="as81-range" type="range" id="as81_motion" min="0" max="10" step="1" value="5" aria-label="움직임·관절가동 0에서 10">
-        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
-
-        <div class="as81-label"><span>균형·보행</span><span><b id="as81v_balance">5</b><small>/10</small></span></div>
-        <span class="as81-scale">0 불안정 · 10 안정</span>
-        <input class="as81-range" type="range" id="as81_balance" min="0" max="10" step="1" value="5" aria-label="균형·보행 0에서 10">
-        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
-
-        <div class="as81-label"><span>일상동작 수행도</span><span><b id="as81v_adl">5</b><small>/10</small></span></div>
-        <span class="as81-scale">0 어려움 · 10 혼자서</span>
-        <input class="as81-range" type="range" id="as81_adl" min="0" max="10" step="1" value="5" aria-label="일상동작 수행도 0에서 10">
-        <div class="as81-ticks" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+        <!-- v95 · 4개 항목을 세로로 쌓지 않고 2×2 묶음 — 눈금 슬라이더(끌면 단계 스냅) -->
+        <div class="as95-grid" id="as81Scales95">
+          <div class="as95-cell" data-as95="pain">
+            <div class="as95-head"><span>통증 정도</span><b id="as81v_pain">5</b><small>/10</small></div>
+            <div class="s95" data-s95 data-s95-mode="input" data-s95-src="#as81_pain" data-s95-min="0" data-s95-max="10" data-s95-step="1" data-s95-name="통증 정도">
+              <div class="s95-track" role="slider" tabindex="0" aria-label="통증 정도 0에서 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5" aria-valuetext="5점">
+                <span class="s95-rail" aria-hidden="true"></span><span class="s95-fill" aria-hidden="true"></span>
+                <span class="s95-tickbox" aria-hidden="true"></span><span class="s95-thumb" aria-hidden="true"></span>
+              </div>
+              <div class="s95-ends"><span>0 없음</span><span>10 심함</span></div>
+            </div>
+            <input class="as81-range s95-native" type="range" id="as81_pain" min="0" max="10" step="1" value="5" tabindex="-1" aria-hidden="true" aria-label="통증 정도 0에서 10">
+          </div>
+          <div class="as95-cell" data-as95="motion">
+            <div class="as95-head"><span>움직임·관절가동</span><b id="as81v_motion">5</b><small>/10</small></div>
+            <div class="s95" data-s95 data-s95-mode="input" data-s95-src="#as81_motion" data-s95-min="0" data-s95-max="10" data-s95-step="1" data-s95-name="움직임·관절가동">
+              <div class="s95-track" role="slider" tabindex="0" aria-label="움직임·관절가동 0에서 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5" aria-valuetext="5점">
+                <span class="s95-rail" aria-hidden="true"></span><span class="s95-fill" aria-hidden="true"></span>
+                <span class="s95-tickbox" aria-hidden="true"></span><span class="s95-thumb" aria-hidden="true"></span>
+              </div>
+              <div class="s95-ends"><span>0 어려움</span><span>10 편함</span></div>
+            </div>
+            <input class="as81-range s95-native" type="range" id="as81_motion" min="0" max="10" step="1" value="5" tabindex="-1" aria-hidden="true" aria-label="움직임·관절가동 0에서 10">
+          </div>
+          <div class="as95-cell" data-as95="balance">
+            <div class="as95-head"><span>균형·보행</span><b id="as81v_balance">5</b><small>/10</small></div>
+            <div class="s95" data-s95 data-s95-mode="input" data-s95-src="#as81_balance" data-s95-min="0" data-s95-max="10" data-s95-step="1" data-s95-name="균형·보행">
+              <div class="s95-track" role="slider" tabindex="0" aria-label="균형·보행 0에서 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5" aria-valuetext="5점">
+                <span class="s95-rail" aria-hidden="true"></span><span class="s95-fill" aria-hidden="true"></span>
+                <span class="s95-tickbox" aria-hidden="true"></span><span class="s95-thumb" aria-hidden="true"></span>
+              </div>
+              <div class="s95-ends"><span>0 불안정</span><span>10 안정</span></div>
+            </div>
+            <input class="as81-range s95-native" type="range" id="as81_balance" min="0" max="10" step="1" value="5" tabindex="-1" aria-hidden="true" aria-label="균형·보행 0에서 10">
+          </div>
+          <div class="as95-cell" data-as95="adl">
+            <div class="as95-head"><span>일상동작 수행도</span><b id="as81v_adl">5</b><small>/10</small></div>
+            <div class="s95" data-s95 data-s95-mode="input" data-s95-src="#as81_adl" data-s95-min="0" data-s95-max="10" data-s95-step="1" data-s95-name="일상동작 수행도">
+              <div class="s95-track" role="slider" tabindex="0" aria-label="일상동작 수행도 0에서 10" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5" aria-valuetext="5점">
+                <span class="s95-rail" aria-hidden="true"></span><span class="s95-fill" aria-hidden="true"></span>
+                <span class="s95-tickbox" aria-hidden="true"></span><span class="s95-thumb" aria-hidden="true"></span>
+              </div>
+              <div class="s95-ends"><span>0 어려움</span><span>10 혼자서</span></div>
+            </div>
+            <input class="as81-range s95-native" type="range" id="as81_adl" min="0" max="10" step="1" value="5" tabindex="-1" aria-hidden="true" aria-label="일상동작 수행도 0에서 10">
+          </div>
+        </div>
 
         <p class="as81-label"><span>불편 부위</span><span class="fs-micro">복수 선택</span></p>
         <div class="as81-chips" id="as81Zones"></div>
@@ -18641,11 +18796,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        카드는 이름·지역이 몇 줄로 접히느냐에 따라 높이가 달라지므로, 넓이 구간을 카드 배치가
        바뀌는 폭(≤340 · 341~767 · 768 두 열 · 1024 레일 · 1280 한 열)에 맞춰 나눈다. */
     var SKEL_HEIGHTS = {
-      /* v77: 카드 꼬리에 '가능 요일·시간'이 들어가 320 이하에서는 두 줄 — Chromium 재실측 */
-      /* v90: 카드에 신뢰 지표 한 줄(응답률·첫 빈자리·재방문율)이 붙어 Chromium 재실측 */
-      320: [195, 256, 286], 340: [186, 219, 281], 360: [182, 210, 252], 375: [152, 203, 234],
-      390: [129, 199, 230], 414: [125, 181, 217], 430: [122, 181, 207], 768: [140, 196, 221],
-      1024: [140, 201, 237], 1100: [126, 166, 199], 1200: [119, 140, 172], 1280: [105, 117, 138]
+      /* v95: v94 카드(3줄 + 신뢰 지표 + 가격 줄) 기준 폭×글자 크기 전수 재실측(Chromium).
+         [보통, 크게, 아주 크게] — 스켈레톤이 실제 카드와 같은 자리를 예약해 목록이 밀리지 않는다. */
+      320: [202, 226, 246], 340: [182, 221, 246], 360: [182, 221, 241], 375: [127, 199, 241],
+      390: [125, 190, 241], 414: [125, 181, 207], 430: [121, 181, 197], 768: [125, 196, 230],
+      1024: [125, 212, 230], 1100: [125, 138, 171], 1200: [125, 138, 151], 1280: [125, 141, 179]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -18656,10 +18811,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (w <= 402) return 390;
       if (w <= 422) return 414;
       if (w <= 767) return 430;
-      if (w <= 1023) return 768;
-      if (w <= 1099) return 1024;
-      if (w <= 1199) return 1100;
-      if (w <= 1279) return 1200;
+      if (w <= 900) return 768;
+      if (w <= 1050) return 1024;
+      if (w <= 1150) return 1100;
+      if (w <= 1240) return 1200;
       return 1280;
     }
     function scaleIndex() {
@@ -18729,6 +18884,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (h > 0) list.style.setProperty('--tt-skel-h', h + 'px');
       list.innerHTML = new Array(n + 1).join(cardHtml());
       list.setAttribute('aria-busy', 'true');
+      /* v95 · 스켈레톤 동안에도 '선생님 더 보기'가 들어올 자리를 비워 둔다(내용이 차며 아래가 밀리지 않게) */
+      var more = $('#teacherMore88');
+      if (more) { more.hidden = false; more.disabled = true; more.style.visibility = 'hidden'; more.setAttribute('aria-hidden', 'true'); }
+      var rc95 = $('#teacherResultCount94');
+      if (rc95 && !rc95.textContent) rc95.textContent = '선생님을 불러오는 중이에요';
       announce('선생님 목록을 불러오는 중' + (n > 1 ? ' · ' + n + '명' : '') + '이에요.');
     }
 
@@ -19370,6 +19530,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderTeacherMore88(total, shown) {
     var btn = $('#teacherMore88');
     if (!btn) return;
+    btn.disabled = false;
+    btn.style.visibility = '';
+    btn.removeAttribute('aria-hidden');
     var rest = Math.max(0, total - shown);
     btn.hidden = rest <= 0;
     btn.setAttribute('aria-expanded', teacherShowAll88 ? 'true' : 'false');
@@ -23625,6 +23788,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderTpAvail();
     try { renderTpRegular(); } catch (e) {}
     renderTpQuickLog();
+    try { renderTpjSum95(); } catch (e95j) {}
     try { renderTpGoalCard(); } catch (e) {}
     renderTpSettleDetail();
     renderTpDocs();
@@ -23794,6 +23958,168 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
     try { reader.readAsDataURL(file); } catch (e) { toast('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.'); }
   }
+  /* ===================================================================
+     v95 · 눈금 슬라이더 — 평가·통증·컨디션·목표를 작은 버튼 나열 대신
+     트랙 위 눈금을 끄는 슬라이더로 바꾼다(2026-12-10 14:58 대표님 지시).
+
+     값의 원천은 기존 컨트롤 그대로:
+       · input 모드 = 기존 <input type=range> (평가지 0~10)
+       · chip 모드  = 단계 버튼(data-s95-v) — 기존 data-ql-pain/cond/qscore를 그대로 단다
+     저장·전송 로직과 스키마는 바꾸지 않는다(입력 UI만 교체).
+     접근성: role="slider" · aria-valuemin/max/now · ←→/Home/End · 터치 44px.
+     =================================================================== */
+  var SL95 = (function () {
+    function n(v, d) { var x = Number(v); return isFinite(x) ? x : d; }
+    function cfg(wrap) {
+      return {
+        min: n(wrap.getAttribute('data-s95-min'), 0),
+        max: n(wrap.getAttribute('data-s95-max'), 5),
+        step: Math.max(1, n(wrap.getAttribute('data-s95-step'), 1)),
+        mode: wrap.getAttribute('data-s95-mode') || 'chip',
+        src: wrap.getAttribute('data-s95-src') || '',
+        name: wrap.getAttribute('data-s95-name') || '평가 값'
+      };
+    }
+    function srcEl(c) { return c.src ? document.querySelector(c.src) : null; }
+    function value(wrap) {
+      var c = cfg(wrap);
+      if (c.mode === 'input') { var el = srcEl(c); return el ? n(el.value, c.min) : c.min; }
+      var on = wrap.querySelector('[data-s95-v].is-on');
+      return on ? n(on.getAttribute('data-s95-v'), null) : null;
+    }
+    function pct(c, v) {
+      if (v == null) return 0;
+      return Math.max(0, Math.min(1, (v - c.min) / Math.max(1, c.max - c.min))) * 100;
+    }
+    function ticks(wrap) {
+      var box = wrap.querySelector('.s95-tickbox');
+      if (!box) return;
+      var c = cfg(wrap), cnt = Math.round((c.max - c.min) / c.step);
+      if (cnt < 1 || cnt > 20) { box.innerHTML = ''; return; }
+      var h = '';
+      for (var i = 0; i <= cnt; i++) {
+        var v = c.min + i * c.step;
+        h += '<i class="s95-tk" data-s95-tk="' + v + '" style="left:calc(14px + (100% - 28px) * ' + (pct(c, v) / 100) + ')"></i>';
+      }
+      box.innerHTML = h;
+    }
+    function paint(wrap) {
+      if (!wrap) return;
+      var c = cfg(wrap), v = value(wrap), p = pct(c, v);
+      wrap.classList.toggle('is-empty', v == null);
+      var fill = wrap.querySelector('.s95-fill'), thumb = wrap.querySelector('.s95-thumb');
+      if (fill) fill.style.width = 'calc((100% - 28px) * ' + (p / 100) + ')';
+      if (thumb) thumb.style.left = 'calc(14px + (100% - 28px) * ' + (p / 100) + ')';
+      var tks = wrap.querySelectorAll('[data-s95-tk]');
+      for (var i = 0; i < tks.length; i++) {
+        tks[i].classList.toggle('is-on', v != null && n(tks[i].getAttribute('data-s95-tk'), 0) <= v);
+      }
+      var tr = wrap.querySelector('.s95-track');
+      if (tr) {
+        var show = v == null ? c.min : v;
+        tr.setAttribute('aria-valuenow', String(show));
+        tr.setAttribute('aria-valuetext', (v == null ? '선택 전' : show + '점') + ' · ' + c.name);
+      }
+    }
+    function sync() {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-s95]'), paint);
+    }
+    function set(wrap, to) {
+      if (!wrap) return null;
+      var c = cfg(wrap);
+      var v = c.min + Math.round((to - c.min) / c.step) * c.step;
+      v = Math.max(c.min, Math.min(c.max, v));
+      if (c.mode === 'input') {
+        var el = srcEl(c);
+        if (el) {
+          el.value = String(v);
+          try { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+        }
+      } else {
+        var hit = wrap.querySelector('[data-s95-v="' + v + '"]');
+        if (hit) hit.click();
+      }
+      paint(wrap);
+      return v;
+    }
+    function at(wrap, clientX) {
+      var tr = wrap.querySelector('.s95-track');
+      if (!tr) return cfg(wrap).min;
+      var r = tr.getBoundingClientRect(), c = cfg(wrap);
+      var w = Math.max(1, r.width - 28);
+      var ratio = Math.max(0, Math.min(1, (clientX - r.left - 14) / w));
+      return c.min + ratio * (c.max - c.min);
+    }
+    var dragging = null;
+    document.addEventListener('pointerdown', function (e) {
+      var tr = e.target && e.target.closest ? e.target.closest('.s95-track') : null;
+      if (!tr) return;
+      var wrap = tr.closest('[data-s95]');
+      if (!wrap) return;
+      dragging = wrap;
+      wrap.classList.add('is-drag');
+      try { tr.setPointerCapture(e.pointerId); } catch (err) {}
+      set(wrap, at(wrap, e.clientX));
+      try { e.preventDefault(); } catch (err2) {}
+    }, { passive: false });
+    document.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      set(dragging, at(dragging, e.clientX));
+      try { e.preventDefault(); } catch (err) {}
+    }, { passive: false });
+    function endDrag() { if (dragging) { dragging.classList.remove('is-drag'); dragging = null; } }
+    document.addEventListener('pointerup', endDrag, true);
+    document.addEventListener('pointercancel', endDrag, true);
+    document.addEventListener('keydown', function (e) {
+      var tr = e.target && e.target.closest ? e.target.closest('.s95-track') : null;
+      if (!tr) return;
+      var wrap = tr.closest('[data-s95]');
+      if (!wrap) return;
+      var c = cfg(wrap), v = value(wrap), cur = v == null ? c.min - c.step : v, to = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') to = cur + c.step;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') to = cur - c.step;
+      else if (e.key === 'Home') to = c.min;
+      else if (e.key === 'End') to = c.max;
+      else if (e.key === 'PageUp') to = cur + c.step * 2;
+      else if (e.key === 'PageDown') to = cur - c.step * 2;
+      if (to == null) return;
+      e.preventDefault();
+      e.stopPropagation();
+      set(wrap, Math.max(c.min, Math.min(c.max, to)));
+    });
+    /* input 모드(평가지) — 기존 range 값이 바뀌면 슬라이더 위치를 따라간다(기존 값 복원 포함). */
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      var wrap = document.querySelector('[data-s95][data-s95-src="#' + t.id + '"]');
+      if (wrap) paint(wrap);
+    }, true);
+    return { sync: sync, paint: paint, set: set, value: value };
+  })();
+  try { window.__ttokttokSlider95 = SL95; } catch (e0) {}
+  try { setTimeout(function () { try { SL95.sync(); } catch (e) {} }, 0); } catch (e1) {}
+
+  /* 눈금 슬라이더 마크업 — 트랙·끝 라벨·단계 버튼(hit) */
+  function s95Html(o) {
+    var min = Number(o.min), max = Number(o.max), step = Number(o.step || 1);
+    var val = (o.val == null) ? null : o.val;
+    var tickbox = '';
+    var cnt = Math.round((max - min) / step);
+    for (var i = 0; i <= cnt && cnt <= 20; i++) tickbox += '<i class="s95-tk" data-s95-tk="' + (min + i * step) + '" style="left:calc(14px + (100% - 28px) * ' + (i / cnt) + ')"></i>';
+    var shown = val == null ? min : val;
+    var html = '<div class="s95-track" role="slider" tabindex="0" aria-label="' + esc(o.name + ' ' + min + '에서 ' + max) + '"' +
+      ' aria-valuemin="' + min + '" aria-valuemax="' + max + '" aria-valuenow="' + shown + '"' +
+      ' aria-valuetext="' + esc(val == null ? '선택 전' : shown + '점') + '">' +
+      '<span class="s95-rail" aria-hidden="true"></span><span class="s95-fill" aria-hidden="true"></span>' +
+      '<span class="s95-tickbox" aria-hidden="true">' + tickbox + '</span><span class="s95-thumb" aria-hidden="true"></span></div>' +
+      (o.ends === false ? '' : '<div class="s95-ends"><span>' + esc(o.endL || min) + '</span><span>' + esc(o.endR || max) + '</span></div>');
+    html += '<div class="s95-hits">' + (o.hits || []).map(function (h) {
+      return '<button class="pick s95-hit' + (h.on ? ' is-on' : '') + '" type="button" data-s95-v="' + h.v + '" ' +
+        (h.attr || '') + ' aria-pressed="' + (!!h.on) + '" aria-label="' + esc(h.label) + '">' + esc(h.text == null ? h.v : h.text) + '</button>';
+    }).join('') + '</div>';
+    return html;
+  }
+
   function resetQuickDraft() {
     qlState = { patient: ($('#qlPatient') ? $('#qlPatient').value : DEMO_PATIENT), pain: 0, condition: 0, activities: [], note: '', focus: '' };
     qlPhoto = null;   /* 사진은 기기 저장 초안에 넣지 않는다(용량) — 저장된 일지에만 남긴다. */
@@ -23838,18 +24164,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return true;
     }
     if (!paintPicks(painWrap, 'data-ql-pain', function (k) { return qlState.pain === Number(k); })) {
-      painWrap.innerHTML = scale.map(function (s) {
-        var on = qlState.pain === s.score;
-        return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-ql-pain="' + s.score + '" aria-pressed="' + on + '">' + s.score + ' · ' + esc(s.pain) + '</button>';
-      }).join('');
+      painWrap.innerHTML = s95Html({
+        min: 1, max: 5, step: 1, val: qlState.pain || null, name: '오늘 통증', ends: false,
+        endL: '1 ' + scale[0].pain, endR: '5 ' + scale[4].pain,
+        hits: scale.map(function (s) {
+          return { v: s.score, on: qlState.pain === s.score, text: String(s.score), label: s.score + '점 · ' + s.pain, attr: 'data-ql-pain="' + s.score + '"' };
+        })
+      });
     }
     var condWrap = $('#qlCondChips');
     if (condWrap && !paintPicks(condWrap, 'data-ql-cond', function (k) { return qlState.condition === Number(k); })) {
-      condWrap.innerHTML = scale.map(function (s) {
-        var on = qlState.condition === s.score;
-        return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-ql-cond="' + s.score + '" aria-pressed="' + on + '">' + s.score + ' · ' + esc(s.condition) + '</button>';
-      }).join('');
+      condWrap.innerHTML = s95Html({
+        min: 1, max: 5, step: 1, val: qlState.condition || null, name: '오늘 컨디션', ends: false,
+        endL: '1 ' + scale[0].condition, endR: '5 ' + scale[4].condition,
+        hits: scale.map(function (s) {
+          return { v: s.score, on: qlState.condition === s.score, text: String(s.score), label: s.score + '점 · ' + s.condition, attr: 'data-ql-cond="' + s.score + '"' };
+        })
+      });
     }
+    try { SL95.sync(); } catch (e95) {}
     var actWrap = $('#qlActChips');
     if (actWrap && !paintPicks(actWrap, 'data-ql-act', function (k) { return qlState.activities.indexOf(k) !== -1; })) {
       actWrap.innerHTML = TtModel.quickActivities.map(function (a) {
@@ -25062,6 +25395,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   /* v91 · 선생님 홈 상단 한 줄 상태 — 프로필 카드를 첫 화면에서 빼고 핵심만 남긴다. */
+  /* v95 · 일지 상단 가로 요약 — 오늘 일지·이번 주·초기평가를 한 눈에(누르면 그 구역) */
+  function renderTpjSum95() {
+    var el = $('#tpjSum95');
+    if (!el) return;
+    var today = todayIsoLocal();
+    var js = (partner.journals || []);
+    var isoOf = function (j) { try { return TtModel.journalIsoOf(j) || ''; } catch (e) { return String((j && j.dateIso) || ''); } };
+    var todayN = js.filter(function (j) { return isoOf(j) === today; }).length;
+    var wk = { start: '', end: '' };
+    try { wk = TtModel.weekRangeOf(today) || wk; } catch (e2) {}
+    var weekN = js.filter(function (j) { var d = isoOf(j); return d && wk.start && d >= wk.start && d <= wk.end; }).length;
+    var initN = 0;
+    try { initN = TT_V81.records().filter(function (r) { return r.kind === 'init'; }).length; } catch (e3) { initN = 0; }
+    el.innerHTML = '<div class="sum95" role="list">' +
+      '<button class="sum95-c' + (todayN ? '' : ' is-warn') + '" type="button" role="listitem" data-sj95="quick"><span>오늘 일지</span><b>' + todayN + '<small>건</small></b><em>' + esc(todayN ? '저장 완료 · 보호자 공유' : '아직 저장 전') + '</em></button>' +
+      '<button class="sum95-c" type="button" role="listitem" data-sj95="record"><span>이번 주 일지</span><b>' + weekN + '<small>건</small></b><em>지난 기록·수치 보기</em></button>' +
+      '<button class="sum95-c' + (initN ? '' : ' is-warn') + '" type="button" role="listitem" data-sj95="assess"><span>초기 평가지</span><b>' + (initN ? initN + '<small>건</small>' : '전') + '</b><em>' + esc(initN ? '평가·목표 구역' : '첫 방문이면 1~2분 작성') + '</em></button>' +
+      '</div>';
+  }
+
   function renderTpMini91() {
     var el = $('#tpMini91');
     if (!el) return;
@@ -25073,11 +25426,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var areas = (partner.districts || []).filter(Boolean);
     var areaTxt = areas.length ? areas.slice(0, 2).join('·') + (areas.length > 2 ? ' 외 ' + (areas.length - 2) : '') : (partner.province || '');
     var todayN = todaysSchedules().length;
-    el.innerHTML =
-      '<span class="tp-mini-chip is-on">활동중</span>' +
-      '<span class="tp-mini-chip">면허·심사 완료</span>' +
-      (areaTxt ? '<span class="tp-mini-chip">' + esc(areaTxt) + '</span>' : '') +
-      '<span class="tp-mini-chip">오늘 ' + todayN + '건</span>';
+    var s = partner.settlement || { net: 0, due: '' };
+    var nextT = '';
+    try {
+      var tl = todaysSchedules();
+      if (tl && tl.length) nextT = String(tl[0].time || '');
+      else { var nv = nextVisit(); if (nv && nv.b) nextT = String(nv.b.time || ''); }
+    } catch (e) {}
+    /* v95 · 칩 나열 → 가로로 넘기는 요약 카드(누르면 그 구역으로) */
+    el.innerHTML = '<div class="sum95" role="list">' +
+      '<div class="sum95-c is-warn" role="listitem"><span>상태</span><b>활동중</b><em>면허·심사 완료</em></div>' +
+      '<button class="sum95-c" type="button" role="listitem" data-tp95="today"><span>오늘 방문</span><b>' + todayN + '<small>건</small></b><em>' + esc(nextT ? '다음 ' + nextT : '오늘 예정된 방문 없음') + '</em></button>' +
+      '<button class="sum95-c" type="button" role="listitem" data-tab="tp-settle"><span>이번 달 정산</span><b>' + Math.round(Number(s.net || 0) / 10000) + '<small>만원</small></b><em>' + esc(s.due ? TtModel.fmt.anyFull(s.due) + ' 지급 예정' : '정산 집계 전') + '</em></button>' +
+      (areaTxt ? '<div class="sum95-c" role="listitem"><span>활동 지역</span><b>' + areas.length + '<small>곳</small></b><em>' + esc(areaTxt) + '</em></div>' : '') +
+      '</div>';
   }
 
   function renderTpHero() {
@@ -25866,10 +26228,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     html += '<div class="settle mt-12" id="tpsSummary">' +
       '<div class="settle-top"><span>' + esc(s.monthLabel) + ' 세전 지급 합계</span><span class="status-badge is-on">완료 ' + s.counts.completed + '회</span></div>' +
       '<p class="settle-amt">' + settleNum(s.totals.payout) + '<small>원</small></p>' +
-      '<div class="settle-grid">' +
-        '<div class="settle-cell"><b>' + settleNum(s.byStatus.paid.amount) + '</b><span>지급완료 ' + s.byStatus.paid.count + '건</span></div>' +
-        '<div class="settle-cell"><b>' + settleNum(s.byStatus.scheduled.amount) + '</b><span>지급예정 ' + s.byStatus.scheduled.count + '건</span></div>' +
-        '<div class="settle-cell"><b>' + settleNum(s.byStatus.pending.amount) + '</b><span>정산대기 ' + s.byStatus.pending.count + '건</span></div>' +
+      '<div class="sum95" role="list">' +
+        '<div class="sum95-c" role="listitem"><span>지급완료</span><b>' + settleNum(s.byStatus.paid.amount) + '<small>원</small></b><em>' + s.byStatus.paid.count + '건</em></div>' +
+        '<div class="sum95-c" role="listitem"><span>지급예정</span><b>' + settleNum(s.byStatus.scheduled.amount) + '<small>원</small></b><em>' + s.byStatus.scheduled.count + '건</em></div>' +
+        '<div class="sum95-c" role="listitem"><span>정산대기</span><b>' + settleNum(s.byStatus.pending.amount) + '<small>원</small></b><em>' + s.byStatus.pending.count + '건</em></div>' +
       '</div>' +
       '<div class="mt-12" id="tpsTotals">' +
         '<div class="sum-row"><span>보호자 결제 합계</span><b>' + settleWon(s.totals.consumer) + '</b></div>' +
@@ -26094,6 +26456,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var newApplication = false;
   var lastPartnerFrom = 'mypage';
 
+  /* v95 · 임상 경력 칩(값 = 연수 구간 코드, 이름 = 표시 문구) */
+  var YEARS95 = [['1', '1년 미만'], ['2', '1~3년'], ['4', '4~6년'], ['7', '7~10년'], ['11', '11~15년'], ['18', '16~20년'], ['21', '20년 이상']];
+  function years95ValueOf(text) {
+    var t = String(text || '');
+    for (var i = 0; i < YEARS95.length; i++) if (YEARS95[i][1] === t || YEARS95[i][0] === t) return YEARS95[i][0];
+    return '';
+  }
+  function years95LabelOf(val) {
+    for (var i = 0; i < YEARS95.length; i++) if (YEARS95[i][0] === String(val)) return YEARS95[i][1];
+    return '';
+  }
+  function syncYears95() {
+    var inp = $('#pYears');
+    if (!inp) return;
+    var v = String(inp.value || '');
+    Array.prototype.forEach.call(document.querySelectorAll('#pYears95 [data-pyrs]'), function (b) {
+      var on = b.getAttribute('data-pyrs') === v;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function fillPartnerForm(src) {
     p.name = src.name || '';
     p.phone = src.phone || '';
@@ -26123,11 +26507,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if ($('#pLicenseYear')) $('#pLicenseYear').value = p.licenseYear;
     if ($('#pIntro')) $('#pIntro').value = p.intro;
     var yearsSel = $('#pYears');
-    var match = null;
-    Array.prototype.slice.call(yearsSel.options).forEach(function (o) {
-      if (!match && (o.textContent === src.years || o.value === String(src.years))) match = o;
-    });
-    yearsSel.value = match ? match.value : '';
+    yearsSel.value = years95ValueOf(src.years);
+    syncYears95();
     $('#pRate').value = p.rate;
     $('#pAgree').checked = false;
     renderPartnerProvinces();
@@ -26144,6 +26525,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if ($('#pLicenseYear')) $('#pLicenseYear').value = '';
     if ($('#pIntro')) $('#pIntro').value = '';
     $('#pYears').value = '';
+    try { syncYears95(); } catch (e95y) {}
     $('#pRate').value = '';
     $('#pAgree').checked = false;
     renderPartnerProvinces();
@@ -26270,7 +26652,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     p.licenseYear = $('#pLicenseYear') ? $('#pLicenseYear').value.trim() : '';
     p.intro = $('#pIntro') ? $('#pIntro').value.trim().slice(0, 40) : '';
     var yearsSel = $('#pYears');
-    p.years = yearsSel.value ? yearsSel.options[yearsSel.selectedIndex].textContent : '';
+    p.years = yearsSel && yearsSel.value ? years95LabelOf(yearsSel.value) : '';
     p.rate = $('#pRate').value;
     p.agree = $('#pAgree').checked;
   }
@@ -26854,6 +27236,103 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var backupCancelBtn = $('#adminBackupCancel');
   if (backupCancelBtn) backupCancelBtn.addEventListener('click', function () { cancelRestore(); });
 
+  /* ===================================================================
+     v95 · 관리자 '오늘' 가로 스와이프 요약 카드 + 시트 드릴다운
+     - 카드: 대기 심사 · 미답변 상담 · 오늘 방문 · 지급 예정
+     - 카드를 누르면 그 건만 모은 시트가 열리고, 항목을 누르면 원래 화면으로 간다.
+     =================================================================== */
+  function adminTodayVisits95() {
+    var today = todayIsoLocal();
+    return adminResvList().filter(function (b) {
+      if (!b) return false;
+      if (String(b.dateIso || '') !== today) return false;
+      return ['assigned', 'confirmed', 'rescheduled', 'completed'].indexOf(adminResvStatusOf(b)) !== -1;
+    });
+  }
+  function adminSum95Data() {
+    var out = { apps: [], cs: [], today: [], due: [] };
+    try { out.apps = adminQueueApps(); } catch (e) {}
+    try { out.cs = readCs87().filter(function (t) { return t.status !== 'done'; }); } catch (e2) {}
+    try { out.today = adminTodayVisits95(); } catch (e3) {}
+    try { out.due = (partner.ledger || []).filter(function (r) { return r && Number(r.grossAmount) > 0 && String(r.status) !== 'paid'; }); } catch (e4) {}
+    return out;
+  }
+  function renderAdminSum95() {
+    var rail = $('#adminSum95Rail');
+    if (!rail) return;
+    var d = adminSum95Data();
+    var dueSum = d.due.reduce(function (n, r) { return n + (Number(r.netAmount) || 0); }, 0);
+    var cards = [
+      { k: 'verify', label: '대기 심사', n: d.apps.length, money: 0, warn: d.apps.length > 0,
+        sub: d.apps.length ? (d.apps[0].name + ' 님 외 ' + Math.max(0, d.apps.length - 1) + '명') : '심사할 지원서가 없어요' },
+      { k: 'cs', label: '미답변 상담', n: d.cs.length, money: 0, warn: d.cs.length > 0,
+        sub: d.cs.length ? ((d.cs[0].topic || '상담') + ' · ' + cs87StatusLabel(d.cs[0].status)) : '답해야 할 상담이 없어요' },
+      { k: 'today', label: '오늘 방문', n: d.today.length, money: 0, warn: false,
+        sub: d.today.length ? (d.today[0].patient + ' · ' + (d.today[0].time || '')) : '오늘 예정된 방문이 없어요' },
+      { k: 'due', label: '지급 예정', n: d.due.length, money: dueSum, warn: false,
+        sub: d.due.length ? (d.due.length + '건 · 정산 확정 후 15일·말일 지급') : '지급할 정산이 없어요' }
+    ];
+    rail.innerHTML = cards.map(function (c) {
+      var big = c.money ? (Math.round(c.money / 10000)).toLocaleString('ko-KR') : c.n;
+      var unit = c.money ? '만원' : '건';
+      return '<button class="sum95-c' + (c.warn ? ' is-warn' : '') + (!c.n && !c.money ? ' is-off' : '') + '" type="button" role="listitem" data-ad95="' + c.k + '"' +
+        ' aria-label="' + esc(c.label + ' ' + (c.money ? c.money.toLocaleString('ko-KR') + '원' : c.n + '건') + ' 자세히') + '">' +
+        '<span>' + esc(c.label) + '</span><b>' + big + '<small>' + unit + '</small></b><em>' + esc(c.sub) + '</em></button>';
+    }).join('');
+    try {
+      window.__ttokttokAdmin95 = { counts: { verify: d.apps.length, cs: d.cs.length, today: d.today.length, due: d.due.length }, dueSum: dueSum };
+    } catch (e5) {}
+  }
+  function renderAdminDrill95(k) {
+    var d = adminSum95Data();
+    var body = $('#adminDrill95Body'), title = $('#adminDrill95Title'), desc = $('#adminDrill95Desc'), kind = $('#adminDrill95Kind');
+    if (!body) return;
+    var empty = '<div class="d95-empty">지금 해당하는 건이 없어요.<br>새 기록이 들어오면 여기에 보여요.</div>';
+    var html = '', t = '상세', s = '', k2 = '';
+    if (k === 'verify') {
+      t = '대기 심사 ' + d.apps.length + '건'; k2 = '심사 대기';
+      s = '서류 4종을 확인하면 승인할 수 있어요. 항목을 누르면 지원서 상세가 열려요.';
+      html = d.apps.length ? d.apps.map(function (a) {
+        return '<button class="d95-row" type="button" data-ad95-go="app" data-ad95-id="' + esc(a.id) + '">' +
+          '<span><b>' + esc(a.name) + ' · ' + esc(a.license || '') + '</b><span>경력 ' + esc(a.years || '') + ' · ' + esc(TtModel.fmt.anyFull(a.submittedAt)) + '</span></span>' +
+          '<i class="d95-n">서류 보기</i></button>';
+      }).join('') : empty;
+    } else if (k === 'cs') {
+      t = '미답변 상담 ' + d.cs.length + '건'; k2 = '고객센터';
+      s = '접수·처리 중인 상담이에요. 항목을 누르면 대화가 열려요(이 기기에만 저장).';
+      html = d.cs.length ? d.cs.map(function (c) {
+        var last = (c.messages && c.messages[c.messages.length - 1]) || {};
+        return '<button class="d95-row" type="button" data-ad95-go="cs" data-ad95-id="' + esc(c.id) + '">' +
+          '<span><b>' + esc(c.topic || '상담') + ' · ' + esc(cs87KindLabel(c.kind)) + '</b><span>' + esc(c.role + ' ' + c.name) + ' · ' + esc(String(last.text || '').slice(0, 40)) + '</span></span>' +
+          '<i class="d95-n">' + esc(cs87StatusLabel(c.status)) + '</i></button>';
+      }).join('') : empty;
+    } else if (k === 'today') {
+      t = '오늘 방문 ' + d.today.length + '건'; k2 = '방문 일정';
+      s = '오늘 예정된 확정·배정 방문이에요. 항목을 누르면 전체 일정으로 이동해요.';
+      html = d.today.length ? d.today.map(function (b) {
+        return '<button class="d95-row" type="button" data-ad95-go="today">' +
+          '<span><b>' + esc((b.time || '') + ' · ' + (b.patient || '보호자')) + '</b><span>' + esc([b.region, b.teacherName ? b.teacherName + ' 선생님' : '', adminResvStatusOf(b)].filter(Boolean).join(' · ')) + '</span></span>' +
+          '<i class="d95-n">' + esc(b.no || '') + '</i></button>';
+      }).join('') : empty;
+    } else {
+      t = '지급 예정 ' + d.due.length + '건'; k2 = '정산';
+      s = '회차 완료 D+3 확정 · 월 2회(15일·말일) 지급 기준이에요. 실제 송금은 하지 않아요.';
+      html = d.due.length ? d.due.slice(0, 20).map(function (r) {
+        return '<button class="d95-row" type="button" data-ad95-go="due">' +
+          '<span><b>' + esc(String(r.visitDate || '').replace(/-/g, '.') + ' · ' + (r.patient || r.reservationNo || '')) + '</b><span>' + esc('지급 ' + TT_FEES.won0(r.netAmount || 0) + ' · ' + (String(r.status) === 'pending' ? '정산 대기' : '지급 예정')) + '</span></span>' +
+          '<i class="d95-n">' + esc(r.payoutDueDate || '') + '</i></button>';
+      }).join('') : empty;
+    }
+    if (kind) kind.textContent = k2;
+    if (title) title.textContent = t;
+    if (desc) desc.textContent = s;
+    body.innerHTML = html;
+  }
+  function openAdminDrill95(k) {
+    renderAdminDrill95(k);
+    openSheetEl('#adminDrill95');
+  }
+
   function renderAdmin() {
     try { renderAdminMetrics(); } catch (e) {}
     try { renderAdminRegion85(); } catch (e) {}
@@ -26867,6 +27346,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { renderAdminNotice(); renderAdminSettle(); renderAdminSched(); } catch (e) {}
     var stats = $('#adminStats');
     if (stats) stats.innerHTML = adminStatsHtml();
+    try { renderAdminSum95(); } catch (e95s) {}
     var queue = $('#adminQueue');
     if (!queue) return;
     var apps = adminQueueApps();
@@ -27953,7 +28433,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#productSheet93', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#adminDrill95', '#productSheet93', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -29836,6 +30316,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function touchBox(el) {
     if (!el || el.nodeType !== 1) return;
+    /* v95 · 눈금 슬라이더의 단계 라벨(.s95-hit)은 별도 버튼이 아니라 눈금이다 —
+       44px 터치 영역은 슬라이더 트랙(.s95-track)이 맡는다. */
+    try { if (el.classList && el.classList.contains('s95-hit')) return; } catch (e0) {}
     if (el.__ttSeen) return; /* 이미 계산한 요소는 건너뛴다(렌더마다 반복 계산 방지) */
     el.__ttSeen = true;
     /* v66 · 인증번호 6칸은 예외 — 칸마다 44px을 걸면 320px에서 6칸이 한 줄에 들어가지 못해
@@ -29928,6 +30411,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
       if (el.disabled) continue;
+      /* v95 · 슬라이더 눈금 라벨은 트랙(44px)의 일부로 본다 */
+      if (el.classList && el.classList.contains('s95-hit')) continue;
       var cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       var r = el.getBoundingClientRect();
@@ -30330,6 +30815,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
 
+    var pyrs = e.target.closest('[data-pyrs]');
+    if (pyrs) {
+      p.years = years95LabelOf(pyrs.getAttribute('data-pyrs'));
+      var yinp = $('#pYears'); if (yinp) yinp.value = pyrs.getAttribute('data-pyrs');
+      syncYears95();
+      clearFieldError('f-pYears');
+      return;
+    }
+
     var pfield = e.target.closest('[data-field]');
     if (pfield) {
       var fv = pfield.getAttribute('data-field');
@@ -30530,6 +31024,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       qlState.pain = numOf(qlp.getAttribute('data-ql-pain'), 0);
       saveQuickDraft();
       renderTpQuickLog();
+      try { SL95.sync(); } catch (e95p) {}
       return;
     }
     var qlc = e.target.closest('[data-ql-cond]');
@@ -30537,6 +31032,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       qlState.condition = numOf(qlc.getAttribute('data-ql-cond'), 0);
       saveQuickDraft();
       renderTpQuickLog();
+      try { SL95.sync(); } catch (e95c) {}
       return;
     }
     var qla = e.target.closest('[data-ql-act]');
@@ -35782,15 +36278,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     box.hidden = false;
     box.innerHTML = '<p class="sheet-label">목표 기록 <span class="fw-600 c-cap">(선택 · 0~4)</span></p>' +
       board.items.map(function (it) {
+        var cur = qlGoalScores[it.id];
         return '<div class="ql-goal" data-goal-row="' + esc(it.id) + '">' +
           '<p class="ql-goal-title">' + esc(it.title) + '<span class="fs-micro c-cap">' + (it.count ? '최근 ' + it.last + '점' : '기록 전') + '</span></p>' +
-          '<div class="sym-chips">' + TtModel.goalScale.map(function (s) {
-            var on = qlGoalScores[it.id] === s.score;
-            return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" data-qgoal="' + esc(it.id) + '" data-qscore="' + s.score + '" aria-pressed="' + on + '" aria-label="' + esc(it.title + ' ' + s.score + '점 ' + s.label) + '">' + s.score + '</button>';
-          }).join('') + '</div>' +
+          '<div class="s95" data-s95 data-s95-mode="chip" data-s95-min="0" data-s95-max="4" data-s95-step="1" data-s95-name="' + esc(it.title) + ' 목표 점수">' +
+            s95Html({
+              min: 0, max: 4, step: 1, val: cur == null ? null : cur, name: it.title + ' 목표 점수', ends: false,
+              endL: '0 아직', endR: '4 혼자',
+              hits: TtModel.goalScale.map(function (s) {
+                return { v: s.score, on: cur === s.score, text: String(s.score), label: it.title + ' ' + s.score + '점 ' + s.label,
+                  attr: 'data-qgoal="' + esc(it.id) + '" data-qscore="' + s.score + '"' };
+              })
+            }) +
+          '</div>' +
         '</div>';
       }).join('') +
       '<p class="fine ql-legend">0 아직 · 1 도움 많이 · 2 도움 조금 · 3 거의 혼자 · 4 혼자</p>';
+    try { SL95.sync(); } catch (e95g) {}
   }
   /* 일지 저장 뒤 목표 기록을 쌓는다(같은 일지로 다시 저장하면 그 일지 기록만 교체). */
   function recordJournalGoalScores(journal, scores) {
@@ -36255,14 +36759,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     /* ----- 평가지 입력 ----- */
     var st = null;
-    function blank(kind) {
-      return { kind: kind || 'init', patient: currentPatient(), scores: { pain: 5, motion: 5, balance: 5, adl: 5 },
-        zones: [], flags: [], goals: [], memo: '' };
+    /* v95 · 기존 저장값이 있으면 그 위치에서 시작한다(추후 평가) — 슬라이더가 직전 값을 복원. */
+    function blank(kind, name) {
+      var prev = null;
+      try {
+        var pn = name || currentPatient();
+        prev = records().filter(function (r) { return samePatient(r.patient, pn); })[0] || null;
+      } catch (e) { prev = null; }
+      var sc = { pain: 5, motion: 5, balance: 5, adl: 5 };
+      if (prev && prev.scores) {
+        ['pain', 'motion', 'balance', 'adl'].forEach(function (k) {
+          if (prev.scores[k] != null && isFinite(Number(prev.scores[k]))) sc[k] = Math.max(0, Math.min(10, Math.round(Number(prev.scores[k]))));
+        });
+      }
+      return { kind: kind || 'init', patient: name || currentPatient(), scores: sc,
+        zones: [], flags: [], goals: [], memo: '', fromPrev: !!(prev && prev.scores) };
     }
     function open(kind) {
       var name = currentPatient();
       var effective = kindOfPatient(name);
-      st = blank(effective);
+      st = blank(effective, name);
       st.patient = name;
       var t = $('#assessTitle'), d = $('#assessDesc'), k = $('#assessKind');
       if (t) t.textContent = effective === 'init' ? '초기 평가지' : '추후 평가';
@@ -36301,11 +36817,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (m && document.activeElement !== m) m.value = st.memo || '';
       var pn = $('#as81PointNote');
       if (pn) pn.innerHTML = '작성 완료하면 선생님께 <b>' + pts(pointParam()) + '</b>가 적립돼요. <span class="fs-micro">(관리자 설정값 · 기본 500P)</span>';
+      try { SL95.sync(); } catch (e95f) {}
       var lm = $('#as81LastMini');
       if (lm) {
         var prev = records().filter(function (r) { return samePatient(r.patient, st.patient); })[0];
         lm.textContent = prev
-          ? ('직전 ' + (prev.kind === 'init' ? '초기 평가' : '추후 ' + (prev.round - 1) + '회') + ' · ' + prev.date + ' · 통증 ' + prev.scores.pain + '점')
+          ? ('직전 ' + (prev.kind === 'init' ? '초기 평가' : '추후 ' + (prev.round - 1) + '회') + ' · ' + prev.date + ' · 통증 ' + prev.scores.pain + '점 · 슬라이더는 직전 값에서 시작해요')
           : '이 환자의 첫 평가예요. 초기 평가지로 저장됩니다.';
       }
     }
@@ -36914,7 +37431,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var t = e.target;
       if (!t || !t.id) return;
       var m = /^as81_(pain|motion|balance|adl)$/.exec(t.id);
-      if (m) { setScore(m[1], t.value); return; }
+      if (m) { setScore(m[1], t.value); try { SL95.sync(); } catch (e95q) {} return; }
     }, true);
 
     document.addEventListener('change', function (e) {
@@ -37243,7 +37760,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         docs: ['#tpSettleSec', '#tpMenuSec']
       } },
       admin: { def: 'today', groups: {
-        today: ['#adminVerifySec', '#adminOpsSec', '#adminResvSec'],   /* v91 · 시연용 한 줄은 어느 탭에서나 보이게 남긴다 */
+        /* v95 · 가로 요약 카드는 '오늘' 탭에만 — 다른 탭은 자기 요약(지표·정산·상담)을 쓴다 */
+        today: ['#adminSum95', '#adminVerifySec', '#adminOpsSec', '#adminResvSec'],
         sched: ['#adminSchedSec', '#adminCallbackSec', '#adminNoticeSec', '#adminReminderSec'],
         settle: ['#adminMetricsSec', '#adminSettleSec', '#adminAll80'],
         cs: ['#adminCs87'],
@@ -37393,6 +37911,52 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
   }
   try { window.__ttokttokBadge89 = { sync: syncAdminBadges89, count: adminBadgeCount89 }; } catch (e) {}
+
+  /* v95 · 요약 카드 → 상세 시트 드릴다운 → 원래 화면 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-ad95-close]')) { closeSheetEl('#adminDrill95'); return; }
+    var card = t.closest('[data-ad95]');
+    if (card) { e.preventDefault(); openAdminDrill95(card.getAttribute('data-ad95')); return; }
+    var go = t.closest('[data-ad95-go]');
+    if (!go) return;
+    e.preventDefault();
+    var to = go.getAttribute('data-ad95-go'), id = go.getAttribute('data-ad95-id') || '';
+    closeSheetEl('#adminDrill95');
+    if (to === 'app') {
+      setTimeout(function () { var b = document.querySelector('[data-app-open="' + id + '"]'); if (b) b.click(); }, 80);
+    } else if (to === 'cs') {
+      setTimeout(function () { try { cs87Open({ as: 'admin', view: 'thread', id: id }); } catch (err) {} }, 80);
+    } else if (to === 'today') {
+      try { SEG88.apply('admin', 'today'); } catch (err2) {}
+      setTimeout(function () { var el = $('#adminResvSec'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    } else if (to === 'due') {
+      try { SEG88.apply('admin', 'settle'); } catch (err3) {}
+      setTimeout(function () { var el = $('#adminSettleSec'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    }
+  }, true);
+
+  /* v95 · 선생님 홈·일지 요약 카드 — 누르면 그 구역으로 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sj = t.closest('[data-sj95]');
+    if (sj) {
+      e.preventDefault();
+      var k = sj.getAttribute('data-sj95');
+      try { SEG88.apply('tpjournal', k); } catch (err) {}
+      setTimeout(function () {
+        var sel = k === 'quick' ? '#tpQuickCard' : (k === 'assess' ? '#as81TeacherCard' : '#tpRecentSec');
+        var el = $(sel); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 80);
+      return;
+    }
+    if (t.closest('[data-tp95="today"]')) {
+      e.preventDefault();
+      var el2 = $('#tpToday'); if (el2) el2.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }, true);
 
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -38213,17 +38777,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<p class="cs87-hint">안내는 앱에 준비된 답변이에요. 상담원 연결을 누르면 지금까지의 내용이 함께 접수돼요(실제 문자·알림톡 발송 없음).</p>';
   }
 
+  /* v95 · 상담 시트의 남은 select를 칩으로 — 값은 기존 hidden input(#csKind87)에 그대로 쓴다. */
+  var CS95_KINDS = {
+    complaint: [['불만', '방문·응대 불만'], ['환불', '환불 요청'], ['선생님 교체', '선생님 교체 요청']],
+    suggestion: [['이용 문의', '이용 문의'], ['개선 건의', '개선 건의'], ['앱 오류', '앱 오류']]
+  };
+  function cs95Kinds(label, list) {
+    return '<input type="hidden" id="csKind87" value="' + esc(list[0][0]) + '">' +
+      '<div class="cs95-kinds" id="csKind95" role="group" aria-label="' + esc(label) + '">' +
+      list.map(function (o, i) {
+        return '<button class="chip' + (i === 0 ? ' is-on' : '') + '" type="button" data-cskind="' + esc(o[0]) + '" aria-pressed="' + (i === 0) + '">' + esc(o[1]) + '</button>';
+      }).join('') + '</div>';
+  }
+
   function cs87FormHtml() {
     var kind = CS87.formKind === 'complaint' ? 'complaint' : 'suggestion';
     var isComplaint = kind === 'complaint';
     return cs87HeaderHtml(isComplaint ? '불만·환불 접수' : '문의·건의', isComplaint ? '영업일 기준 3일 안에 확인해 연락드려요' : '불편한 점·바라는 점을 남겨 주세요') +
       '<form class="cs87-form cs87-form-top" id="csForm87b" autocomplete="off">' +
-        (isComplaint
-          ? '<div class="field"><label for="csKind87">접수 유형</label><select class="input" id="csKind87"><option value="불만">방문·응대 불만</option><option value="환불">환불 요청</option><option value="선생님 교체">선생님 교체 요청</option></select></div>'
-          : '<div class="field"><label for="csKind87">분류</label><select class="input" id="csKind87"><option value="이용 문의">이용 문의</option><option value="개선 건의">개선 건의</option><option value="앱 오류">앱 오류</option></select></div>') +
+        '<div class="field"><p class="sheet-label">' + (isComplaint ? '접수 유형' : '분류') + '</p>' +
+          cs95Kinds(isComplaint ? '접수 유형' : '분류', isComplaint ? CS95_KINDS.complaint : CS95_KINDS.suggestion) + '</div>' +
         '<div class="field"><label for="csBody87">내용 <span class="req-mark">*</span></label><textarea class="review-in" id="csBody87" rows="4" maxlength="300" placeholder="' + (isComplaint ? '언제, 어떤 일이 있었는지 적어 주세요.' : '불편했던 점이나 바라는 점을 적어 주세요.') + '" aria-label="내용"></textarea></div>' +
-        '<div class="field"><label for="csName87">이름</label><input class="input" id="csName87" type="text" maxlength="20" value="' + esc((account.profile && account.profile.name) || '현수') + '" autocomplete="name"></div>' +
-        '<div class="field"><label for="csPhone87">연락처</label><input class="input" id="csPhone87" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></div>' +
+        '<div class="cs95-two">' +
+          '<div class="field"><label for="csName87">이름</label><input class="input" id="csName87" type="text" maxlength="20" value="' + esc((account.profile && account.profile.name) || '현수') + '" autocomplete="name"></div>' +
+          '<div class="field"><label for="csPhone87">연락처</label><input class="input" id="csPhone87" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></div>' +
+        '</div>' +
         (isComplaint
           ? '<p class="cs87-hint">환불 기준: 방문 24시간 전 전액 · 24시간 이내 50%(회차권 1회 차감) · 방문 이후·노쇼는 환불 불가 · 선생님·센터 사정은 전액 환불 또는 대체 배정. 카드 환불은 영업일 3~5일 걸려요. <button class="sec-link" type="button" data-open-rules>요금·이용 규칙 보기</button></p>'
           : '<p class="cs87-hint">남겨 주신 내용은 이 기기에 접수돼요. 운영시간(' + KAKAO87.hours + ') 안에 순서대로 확인해요.</p>') +
@@ -38542,6 +39120,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       CS87.formKind = formBtn.getAttribute('data-cs-form') === 'complaint' ? 'complaint' : 'suggestion';
       CS87.view = 'form'; CS87.as = 'customer';
       renderCs87(); openSheetEl('#csSheet');
+      return;
+    }
+    /* v95 · 상담 분류 칩 */
+    var csK = t.closest('[data-cskind]');
+    if (csK) {
+      e.preventDefault();
+      var kv = csK.getAttribute('data-cskind');
+      var ki = $('#csKind87'); if (ki) ki.value = kv;
+      Array.prototype.forEach.call(document.querySelectorAll('#csKind95 [data-cskind]'), function (b) {
+        var on = b.getAttribute('data-cskind') === kv;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
       return;
     }
     if (t.closest('[data-cs-close]') || t.id === 'csSheet') { cs87Close(); return; }
