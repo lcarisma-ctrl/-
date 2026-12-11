@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v98',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v99',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
@@ -128,8 +128,9 @@ async function run() {
 
   /* ── 5) 마크업: 2단 묶음이 실제로 있다 ─────────────────────── */
   ok('E1 선생님 화면 두 열', !!$('#teacherCols') && !!$('#teacherSideCol') && !!$('#teacherMainCol'));
-  ok('E2 레일에 검색·신뢰지표·필터·권역', ['#homeSearch', '#trustStrip', '#teacherViewTabs', '#teacherFilters', '#regionFilters']
-    .every((s) => $('#teacherSideCol ' + s) || $('#teacherSideCol' + s)));
+  /* v99 · 레일은 검색·분야 칩·보기·필터 — 신뢰 지표 띠는 목록 아래로 내렸다 */
+  ok('E2 레일에 검색·필터·권역', ['#homeSearch', '#teacherViewTabs', '#teacherFilters', '#regionFilters']
+    .every((s) => $('#teacherSideCol ' + s) || $('#teacherSideCol' + s)) && !!$('#teacherMainCol #trustStrip'));
   ok('E3 결과 열에 목록·내 주변·쿼리', ['#teacherQueryBar', '#teacherList', '#nearPanel']
     .every((s) => $('#teacherMainCol ' + s)));
   ok('E4 일지 두 열 + 흐름 묶음', !!$('#journalSideCol') && !!$('#journalMainCol') && !!$('#journalFlow'));
@@ -153,9 +154,10 @@ async function run() {
   ok('E12 선생님 상세 열이 목록 열 안에 있다', !!$('#teacherMainCol #teacherPane') && $('#teacherPane').hidden);
 
   /* ── 6) 읽기 순서(DOM) = 모바일 순서 그대로 ────────────────── */
-  ok('F1 선생님 화면 DOM 순서 유지(검색→보기→필터→권역→목록)',
-    pos($('#homeSearch'), $('#teacherViewTabs')) && pos($('#teacherViewTabs'), $('#teacherFilters')) &&
-    pos($('#teacherFilters'), $('#regionFilters')) && pos($('#regionFilters'), $('#teacherList')));
+  /* v99 · 검색 → 분야 칩 → 보기/정렬 → 지역·필터 → 목록 */
+  ok('F1 선생님 화면 DOM 순서 유지(검색→분야→보기→권역→목록)',
+    pos($('#homeSearch'), $('#teacherFilters')) && pos($('#teacherFilters'), $('#teacherViewTabs')) &&
+    pos($('#teacherViewTabs'), $('#regionFilters')) && pos($('#regionFilters'), $('#teacherList')));
   ok('F2 일지 DOM 순서 유지(요약→최근 일지→오늘→타임라인→차트→운동)',
     pos($('#weeklyCard'), $('#journalLatestCard')) && pos($('#journalLatestCard'), $('#todayCard')) &&
     pos($('#todayCard'), $('#journalTimeline')) && pos($('#journalTimeline'), $('#chart')) &&

@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v98', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -257,7 +257,7 @@ async function run() {
   ok('G1 단가 90,000/70,000·수수료 22.2%', pr && pr.consumerPrice === 90000 && pr.teacherPayout === 70000 && pr.platformFeeRate === 0.2222222222222222,
     pr && pr.consumerPrice);
   ok('G2 정산 D+3·15일/말일', pr && pr.settlementConfirmDays === 3 && JSON.stringify(pr.settlementPayDays) === '[15,"end"]');
-  ok('G3 회차권 5종 유지', pr && pr.plans.map((p) => p.price).join(',') === '0,90000,360000,720000,1080000');
+  ok('G3 회차권 단가 유지(v98 10회권 포함)', pr && pr.plans.map((p) => p.price).join(',') === '0,90000,360000,720000,900000,1080000');
   ok('G4 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('G5 백업 스키마 ttokttok.v23', /ttokttok\.v23/.test(HTML));
   ok('G6 시연용 배지', /시연용/.test(HTML));

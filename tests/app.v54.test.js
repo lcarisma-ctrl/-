@@ -66,7 +66,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V54_AT = STYLE.indexOf('22. v54');
   const V54 = V54_AT > 0 ? STYLE.slice(V54_AT) : '';
-  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v98', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v54 CSS 절이 v53 다음에 있다', V54_AT > 0 && V54_AT > STYLE.indexOf('21. v53'), V54_AT);
   ok('A4 안내 상자 여백·스크롤 자리', /\.form-alert\{scroll-margin-top:12px;margin:0 0 12px\}/.test(V54.replace(/\s+/g, ' ')));

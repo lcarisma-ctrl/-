@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v99">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
@@ -206,12 +206,13 @@ async function run() {
   ok('V82-53 우리동네 선생님 가로 슬라이드', h.$$('#h82NearTrack .h82-tcard').length === 4 && /우리동네 선생님/.test(h.text('.h82-near-head')));
   const nearText = h.text('#h82NearTrack');
   ok('V82-54 가로 카드에 경력·응답률·등급', /경력 \d+년/.test(nearText) && /응답률/.test(nearText) && h.$$('#h82NearTrack .gb82').length === 4, nearText.slice(0, 90));
-  ok('V82-55 퀵 메뉴는 2×2 네 칸', h.$$('.h81-quick .h81-q').length === 4);
+  /* v99 · 홈 바로가기는 두 칸으로 줄였다(중복·상담 버튼 제거) */
+  ok('V82-55 퀵 메뉴는 두 칸', h.$$('.h81-quick .h81-q').length === 2);
   ok('V82-56 탭바가 글자를 덮지 않게 아래 여백', h.$('#homeSimple81').classList.contains('has-tabpad82'));
   ok('V82-57 가격은 상품 페이지에서만 노출', !/90,000원/.test(h.text('.h81-sub')) && /90,000원/.test(h.text('#screen-product')));
   h.click(h.$('[data-h87-consult]') || h.$('#h94QuickChat'));
   await sleep(80);
-  ok('V82-58 상담 진입점은 채팅 탭', !!h.$('[data-go="chat"]'));
+  ok('V82-58 상담 진입점은 채팅 탭·카톡 FAB', !!h.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="chat"]') && !!h.$('#kakaoFab94'));
   h.click(h.$$('#callSheet [data-call-close]')[0]);
   await sleep(80);
   

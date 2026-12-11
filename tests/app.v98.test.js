@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v99">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v98/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v99/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');

@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V96-01 meta v96', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V96-01 meta v96', /<meta name="app-version" content="v99">/.test(HTML));
 
   const adminSeed = {};
   adminSeed['ttokttok_admin_session_v1'] = JSON.stringify({ token: 'admin.token', phone: '010-****-8577', trust_until: Math.floor(Date.now() / 1000) + 86400 });

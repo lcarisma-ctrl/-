@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v98', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -115,11 +115,12 @@ async function run() {
   /* v68 — 카드 여백·원형 얼굴·배지 정리로 카드가 짧아져 실측표를 다시 쟀다(Chromium 2026-12-02).
      v74 — 320에서 카드 꼬리가 두 줄이 되어 lg 353→362 · xl 378→387로 다시 쟀다. */
   /* v95 — v94 카드(3줄·신뢰 지표·가격 줄)로 다시 쟀다(Chromium 2026-12-10). */
+  /* v99 — 카드 꼬리를 한 줄로 정리하며 폭·글자 크기 19조합을 다시 쟀다(Chromium 2026-12-11). */
   const cases = [
-    [320, '', 202], [320, 'lg', 226], [320, 'xl', 246], [340, '', 182], [360, '', 182], [375, '', 127],
-    [375, 'lg', 199], [375, 'xl', 241], [390, '', 125], [414, '', 125], [430, '', 121],
-    [768, '', 125], [1024, '', 125], [1024, 'xl', 230], [1100, '', 125], [1200, '', 125],
-    [1280, '', 125], [1280, 'xl', 179], [1440, '', 125]
+    [320, '', 219], [320, 'lg', 241], [320, 'xl', 258], [340, '', 200], [360, '', 200], [375, '', 145],
+    [375, 'lg', 214], [375, 'xl', 252], [390, '', 143], [414, '', 143], [430, '', 139],
+    [768, '', 143], [1024, '', 143], [1024, 'xl', 241], [1100, '', 146], [1200, '', 146],
+    [1280, '', 134], [1280, 'xl', 151], [1440, '', 134]
   ];
   let tableOk = true, tableBad = [];
   cases.forEach(([width, scale, want]) => {
@@ -155,7 +156,7 @@ async function run() {
   /* v90 · 렌더러(폰트·Chromium 판)에 따라 실제 카드가 2~3px 다를 수 있어, 그 폭의 기본 높이(152px)와
      ±6px 안이면 통과로 본다 — 표 값 자체는 C1이 정확히 고정한다. */
   const d5v = Number((/--tt-skel-h:\s*(\d+)px/.exec(skelStyle(w)) || [])[1] || 0);
-  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 127px ±6, v95 실측)', Math.abs(d5v - 127) <= 6, d5v);
+  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 145px ±6, v99 실측)', Math.abs(d5v - 145) <= 6, d5v);
   setWidth(w, 1024);
   w.__ttSkeleton.render();
   await sleep(40);
@@ -164,10 +165,10 @@ async function run() {
   w.__ttSkeleton.render();
   await sleep(40);
   const d7v = Number((/--tt-skel-h:\s*(\d+)px/.exec(skelStyle(w)) || [])[1] || 0);
-  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 230px ±10, v95 실측표)', Math.abs(d7v - 230) <= 10, d7v);
+  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 241px ±10, v99 실측표)', Math.abs(d7v - 241) <= 10, d7v);
   setScale(w, '');
   const h1 = w.__ttokttokSkeleton;
-  ok('D8 훅: 실측 197 · 기본 125(1024 보통, v95 실측표)', h1.measured === 197 && h1.estimate === 125 && h1.cardHeight === 197, h1);
+  ok('D8 훅: 실측 197 · 기본 143(1024 보통, v99 실측표)', h1.measured === 197 && h1.estimate === 143 && h1.cardHeight === 197, h1);
   await sleep(120);
   w.__ttSkeleton.set(false, { silent: true });
 

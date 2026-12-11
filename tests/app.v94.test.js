@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v99">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -97,8 +97,9 @@ function H(w, doc) {
   ok('V94-17 홈 본문에는 카톡 버튼이 없다', !a.$('#homeSimple81 .h82-consult') && !a.$('#homeSimple81 .h82-cbtn'));
 
   /* ── 5) 홈 구성 — 2×2 바로가기 · 가격 없음 · 상품 링크 ─────────── */
-  ok('V94-18 홈 바로가기 2×2 네 칸', a.$$('#homeSimple81 .h81-quick .h81-q').length === 4 &&
-    /방문 운동 예약/.test(a.text('#homeSimple81 .h81-quick')) && /상담·문의/.test(a.text('#homeSimple81 .h81-quick')));
+  /* v99 · 바로가기는 두 칸 — 방문 예약은 위 큰 버튼이, 상담은 채팅 탭·FAB이 맡는다 */
+  ok('V94-18 홈 바로가기 두 칸', a.$$('#homeSimple81 .h81-quick .h81-q').length === 2 &&
+    /선생님 찾기/.test(a.text('#homeSimple81 .h81-quick')) && /내 예약·10회권/.test(a.text('#homeSimple81 .h81-quick')));
   ok('V94-19 홈에 90,000원 가격 없음', !/90,000원/.test(a.text('#homeSimple81')));
   ok('V94-20 홈에 상품 페이지 1탭 링크', !!a.$('#screen-home .h94-productline [data-go="product"]'));
 

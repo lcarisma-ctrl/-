@@ -136,7 +136,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v98', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 표기 훅 있음', !!w.__ttokttokModel.fmt && w.__ttokttokModel.fmt.version === 'v51');
   ok('A4 제스처 훅 있음', !!w.__ttokttokSheets51 && w.__ttokttokSheets51.version === 'v51');

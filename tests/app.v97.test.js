@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v99">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -72,8 +72,10 @@ function H(w, doc) {
   await sleep(60);
   ok('V97-09 점을 누르면 그 장으로 이동', a.$$('#hs97Dots .hs97-dot')[2].classList.contains('is-on') &&
     !a.$$('#hs97Dots .hs97-dot')[0].classList.contains('is-on'));
-  ok('V97-10 카드 아래에 예약 CTA와 2×2 바로가기', !!a.$('#homeSimple81 .hs97-cta') &&
-    a.$$('#homeSimple81 .h81-quick .h81-q').length === 4 &&
+  /* v99 · 배너 아래 큰 버튼 하나 + 보조 카드 두 장(방문 재활 예약하기 / 선생님 찾기 · 내 예약·10회권) */
+  ok('V97-10 카드 아래에 예약 CTA와 보조 카드 두 장', !!a.$('#homeSimple81 .hs97-cta') &&
+    /방문 재활 예약하기/.test(a.text('#homeSimple81 .hs97-cta')) &&
+    a.$$('#homeSimple81 .h81-quick .h81-q').length === 2 &&
     a.$('#homeSimple81 .hs97-cta').compareDocumentPosition(a.$('#homeSimple81 .h81-quick')) & 4 /* cta precedes quick */);
 
   /* ── 2) 10회권 상품 · 구매 ────────────────────────────────── */
@@ -81,8 +83,9 @@ function H(w, doc) {
     /900,000원/.test(a.text('#p97Pass')) && /45,000P/.test(a.text('#p97Pass')));
   ok('V97-12 회당 90,000원 정가 · 할인 없음 표기', /회당 금액/.test(a.text('#p97Pass')) && /90,000원/.test(a.text('#p97Pass')) &&
     /할인 없음/.test(a.text('#p97Pass')));
-  ok('V97-13 홈·상품에 구매 버튼', !!a.$('#hs97Buy') && !!a.$('#p97Buy') && !!a.$('#p97BuyBottom'));
-  a.click(a.$('#hs97Buy'));
+  /* v99 · 홈의 큰 구매 버튼은 없앴다 — 회차권 카드·마이페이지·상품 페이지에서 산다 */
+  ok('V97-13 10회권은 상품 페이지에서 산다(홈 큰 버튼 없음)', !a.$('#hs97Buy') && !!a.$('#p97Buy') && !!a.$('#p97BuyBottom'));
+  a.click(a.$('#p97Buy'));
   await sleep(80);
   ok('V97-14 구매 시트가 열리고 토스 심사 중 안내', a.$('#pass97Sheet').classList.contains('is-open') &&
     /토스페이먼츠 심사/.test(a.text('#pass97Body')), a.text('#pass97Body').slice(0, 60));
@@ -142,7 +145,13 @@ function H(w, doc) {
   ok('V97-32 추천 선생님 가로 랭킹 3명 이상', picks.length >= 3, String(picks.length));
   ok('V97-33 1·2·3위 배지', a.$$('#teacherPick88Track .pk97-rank').length === 3 &&
     /1위/.test(a.text('#teacherPick88Track .pk97-rank')) && /3위/.test(a.text(a.$$('#teacherPick88Track .pk97-rank')[2])));
-  ok('V97-34 조건 한 줄', !!a.$('#cond97') && /조건/.test(a.text('#cond97')));
+  /* v99 · 조건이 없으면 줄을 비운다 — 첫 화면에는 검색·칩·카드만 */
+  ok('V97-34 조건 줄은 조건이 있을 때만', !!a.$('#cond97') && a.text('#cond97').trim() === '');
+  a.click(a.$('#teacherFilters [data-cat="stroke"]'));
+  await sleep(140);
+  ok('V97-34b 분야를 고르면 조건 줄에 보인다', /뇌졸중/.test(a.text('#cond97')));
+  a.click(a.$('#teacherFilters [data-cat="all"]'));
+  await sleep(120);
   const tcard = a.$('#teacherList .teacher');
   ok('V97-35 카드 왼쪽 큰 사진 + PT/OT 자격 배지', !!tcard.querySelector('.t97-avwrap .t97-lic') &&
     /^(PT|OT|RN)$/.test(a.text(tcard.querySelector('.t97-lic'))), a.text(tcard.querySelector('.t97-lic')));

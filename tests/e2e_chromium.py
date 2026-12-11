@@ -4999,17 +4999,21 @@ def run_v42_flow(p, storage_blocked=False):
         # v81 · 첫 화면은 '사진 히어로 + 신청 버튼 + 회당 90,000원' 하나로 다이어트됐다.
         # (다음 방문·회차권 요약은 '자세히 보기' 뒤 home-body에 순서대로 남아 있다 — 아래에서 확인)
         first = page.evaluate("""() => { const q = (s) => document.querySelector(s); const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect(); return {top: Math.round(b.top), bottom: Math.round(b.bottom)}; };
-           return {cta: r(q('#homeSimple81 .h81-cta')), price: r(q('#homeSimple81 .h84-price')), tab: r(q('.tabbar[data-mode=customer]')), hero: r(q('#homeSimple81 .h81-hero'))}; }""")
+           return {cta: r(q('#homeSimple81 .h81-cta')), price: r(q('#homeSimple81 .h84-price')), tab: r(q('.tabbar[data-mode=customer]')), rail: r(q('#homeSimple81 .hs97')), pair: r(q('#homeSimple81 .h99-pair'))}; }""")
         # v94 · 큰 가격은 첫 화면에서 상품 페이지로 옮겼다 — 첫 화면은 CTA·바로가기까지만.
-        ok(tag + "v42 %d 첫 화면에 신청 버튼이 온전히 보임(가격은 상품 페이지로)" % w,
-           first["cta"] and first["tab"] and first["hero"] and first["cta"]["bottom"] <= first["tab"]["top"]
+        # v99 · 홈 3단 — 배너 → 예약 CTA 하나 → 보조 카드 두 장이 첫 화면 안에 들어온다.
+        ok(tag + "v42 %d 첫 화면에 예약 버튼이 온전히 보임(가격은 상품 페이지로)" % w,
+           first["cta"] and first["tab"] and first["rail"] and first["pair"]
+           and first["cta"]["bottom"] <= first["tab"]["top"] and first["pair"]["bottom"] <= first["tab"]["top"]
            and first["price"] is None and page.query_selector("#gateProductLink94, #homeProduct94, [data-product-open94]") is not None,
            str(first))
-        # v97 · 홈 맨 위에 안심 레일(hs97)이 올라가고 히어로가 그 아래로 내려왔다(대표 지시 09:02).
-        ok(tag + "v42 %d 첫 화면 카드 순서(안심 레일(v97) → 히어로 → 두 갈래 → 빠른 상담)" % w,
+        # v99 · 홈은 배너(안심·면허·회차권) → CTA·보조 카드 두 장까지만. 안내·후기는 '자세히 보기' 안으로 내렸다.
+        ok(tag + "v42 %d 첫 화면 카드 순서(안심 레일 → 예약 CTA → 보조 카드 두 장)" % w,
            page.evaluate("""() => { const b = document.getElementById('homeSimple81');
-             const ids = [...b.children].map((x) => x.className || x.id);
-             return /hs97/.test(ids[0]) && ids.some((c) => /h81-hero/.test(c)) && ids.some((c) => /h82-split/.test(c)) && b.querySelectorAll('.h87-rev').length === 1; }"""))
+             const cls = [...b.children].map((x) => x.className || x.id);
+             return /hs97/.test(cls[0]) && cls.some((c) => /h99-act/.test(c))
+               && b.querySelectorAll('.h81-quick .h81-q').length === 2
+               && b.querySelectorAll('.h81-hero').length === 0 && b.querySelectorAll('.h82-split').length === 0; }"""))
         ok(tag + "v42 %d 카드 순서(다음 방문 → 회차권 → 최근 4주)" % w,
            page.evaluate("""() => { const b = document.querySelector('#screen-home .home-body');
              const ids = [...b.children].map((x) => x.id);

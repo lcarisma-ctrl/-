@@ -61,7 +61,7 @@ function helpers(w, doc) {
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 (async () => {
-  ok('V90-01 meta v90', /<meta name="app-version" content="v98">/.test(HTML));
+  ok('V90-01 meta v90', /<meta name="app-version" content="v99">/.test(HTML));
   ok('V90-02 신뢰 지표는 시드 값만 쓴다(응답률·재방문율 시드 확인)',
     /RESPONSE_RATES82/.test(HTML) && /revisit: '9\d%'/.test(HTML));
 

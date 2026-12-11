@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v98' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v99' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -147,7 +147,8 @@ async function run() {
     return p[0].price === 0 && p[1].price === 90000 && p[2].price === 360000 && p[3].price === 720000 &&
       p[4].price === 900000 && p[5].price === 1080000;
   })());
-  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 5 && passNames.join('|') === '1회권|4회권|8회권|10회권|12회권',
+  /* v98 · 10회권은 예약 마법사 목록이 아니라 상품·마이페이지에서 산다 — 마법사는 4종 */
+  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 4 && passNames.join('|') === '1회권|4회권|8회권|12회권',
     JSON.stringify(passNames));
   ok('DD5 내 예약 시트 — "내 예약 · 회차권"·"보유 회차권"', /내 예약 · 회차권/.test(textOf(doc, '#accountSheet')) &&
     /보유 회차권/.test(textOf(doc, '#accountSheet')));

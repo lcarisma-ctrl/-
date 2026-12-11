@@ -54,7 +54,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v98',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v99',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -87,7 +87,7 @@ async function run() {
 
   /* ── 3) 한국어 문단 리듬 ──────────────────────────────────── */
   ok('D1 문단은 text-wrap:pretty(마지막 줄 한 단어 방지)', /p,\.fine,\.sheet-desc[^{]*\{text-wrap:pretty\}/.test(STYLE));
-  ok('D2 제목은 text-wrap:balance', /h1,h2,\.hh-title,\.wstep-title,\.sec-title,\.mp-title,\.sheet-title\{text-wrap:balance\}/.test(STYLE));
+  ok('D2 제목은 text-wrap:balance', /h1,h2,\.hh-title,\.wstep-title,\.sec-title,\.sheet-title\{text-wrap:balance\}/.test(STYLE));
   ok('D3 값 숫자는 고정폭(tabular-nums) 한 규칙으로', /\.sum-row > b,\.sum-line > b,\.adm-n,\.adm-r,\.total b,\.book-total b,\.settle-cell b\{font-variant-numeric:tabular-nums\}/.test(STYLE));
 
   /* ── 4) 앞선 버전 기능 유지 ───────────────────────────────── */
