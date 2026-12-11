@@ -169,14 +169,17 @@ async function run() {
   await sleep(30);
   click($('[data-next="2"]'));
   await sleep(60);
-  ok('H1 회차권 선택 시 오류 없이 합계 바', (function () {
-    click($('#passList [data-pass="p8"]'));
-    return $('#bookTotalBar').hidden === false && !!$('#passList .pass.is-on') &&
-      w.__ttokttokModel.bookingFormState().passId === 'p8';
-  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
+  /* v101 · 단계 순서 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 상품·결제 —
+     회차권(상품)과 합계 바는 4단계에 있고, 3단계에서는 숨긴다. */
+  ok('H1 3단계(날짜·시간)에서는 합계 바를 숨긴다', $('#wstep-3').classList.contains('is-active') &&
+    $('#bookTotalBar').hidden === true, JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
   click($('[data-next="3"]'));
-  await sleep(60);
-  ok('H2 4단계에서는 합계 바를 숨긴다', $('#bookTotalBar').hidden === true);
+  await sleep(80);
+  ok('H2 4단계 회차권 선택 시 오류 없이 합계 바', (function () {
+    click($('#passList [data-pass="p8"]'));
+    return $('#wstep-4').classList.contains('is-active') && $('#bookTotalBar').hidden === false &&
+      !!$('#passList .pass.is-on') && w.__ttokttokModel.bookingFormState().passId === 'p8';
+  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
 
   /* ── 8) 정책·수치 불변 ────────────────────────────────────── */
   ok('I1 단가·수수료·정산·시드 불변', M.pricing.consumerPrice === 90000 && M.pricing.teacherPayout === 70000 &&

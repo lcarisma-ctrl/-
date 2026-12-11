@@ -149,7 +149,7 @@ async function run() {
   ok('F1 회차권 네 장', passes.length === 4, passes.map((e) => e.getAttribute('data-pass')));
   ok('F2 합계 바는 3단계에서만 뜬다(고른 카드 기준)', (function () {
     click(passes[2]);
-    return /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML) &&
+    return /var showBar = !!\(p && bk\.step === 4\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML) &&
       !!d.querySelector('#passList .pass.is-on');
   })());
   ok('F3 마지막 카드를 기준으로 올리는 v73 보정 유지', /var cards = document\.querySelectorAll\('#passList \.pass'\)/.test(HTML) &&

@@ -133,7 +133,8 @@ async function run() {
     /last: last\.getAttribute\('data-pass'\), sel: on \? on\.getAttribute\('data-pass'\) : null/.test(HTML));
   ok('C7 실제 스크롤 대상에 건다(창 또는 appRoot)', /if \(host\) scrollDownSmooth\(host, dy\)\n    else scrollDownSmooth\(window, dy\)/.test(HTML) ||
     /if \(host\) scrollDownSmooth\(host, dy\);/.test(HTML));
-  ok('C8 합계 바는 3단계에서만', /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML));
+  /* v101 · 단계 순서 변경으로 합계 바는 상품·결제 단계(4단계)에서만 뜬다. */
+  ok('C8 합계 바는 상품·결제 단계(4단계)에서만', /var showBar = !!\(p && bk\.step === 4\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML));
   ok('C9 아래 여백은 v43·v72 그대로(84·214px)', /#wstep-3\{padding-bottom:84px\}/.test(CSS) &&
     /#screen-booking\.has-total\{padding-bottom:214px\}/.test(CSS));
 

@@ -134,8 +134,9 @@ async function run() {
   ok('E3 결과 열에 목록·내 주변·쿼리', ['#teacherQueryBar', '#teacherList', '#nearPanel']
     .every((s) => $('#teacherMainCol ' + s)));
   ok('E4 일지 두 열 + 흐름 묶음', !!$('#journalSideCol') && !!$('#journalMainCol') && !!$('#journalFlow'));
-  ok('E5 일지 왼쪽 = 요약·최근 일지(상세)·오늘 일정', ['#weeklyCard', '#journalLatestCard', '#todayCard'].every((s) => $('#journalSideCol ' + s)) &&
-    !!$('#journalSideCol .patient'));
+  /* v102 · 오늘 방문 카드는 오른쪽 열 첫 카드로 — 390에서는 순서 그대로(요약 다음), 1280에서는 두 열이 함께 찬다. */
+  ok('E5 일지 왼쪽 = 요약·최근 일지(상세), 오른쪽 첫 카드 = 오늘 일정', ['#weeklyCard', '#journalLatestCard'].every((s) => $('#journalSideCol ' + s)) &&
+    !!$('#journalSideCol .patient') && !!$('#journalMainCol #todayCard'));
   ok('E6 일지 오른쪽 = 타임라인·리포트·차트', ['#journalTimeline', '#reportOpen', '#chart'].every((s) => $('#journalMainCol ' + s)));
   ok('E7 운동·통증·메모는 폭을 다 쓰는 흐름 묶음', ['#journalFlow .checklist-card', '#journalFlow .pain-card', '#journalFlow .memo-card']
     .every((s) => $(s)));
