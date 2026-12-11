@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v101">
+<meta name="app-version" content="v102">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1174,7 +1174,7 @@ button,.btn,.chip,.tabbtn,.teacher,.list-item,.quick-tile,.sym-tile,.price-row,.
 /* ---------- 세그먼트 컨트롤 (필터·탭) ---------- */
 .segmented{display:flex;gap:4px;background:var(--surface-3);border-radius:var(--r-pill);padding:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
 .segmented::-webkit-scrollbar{display:none}
-.segmented button{flex:1 0 auto;min-height:36px;padding:0 14px;border-radius:var(--r-pill);font-size:var(--fs-14);font-weight:700;color:var(--ink-3);white-space:nowrap;background:transparent;border:0;transition:background .2s,color .2s,box-shadow .2s}
+.segmented button{flex:1 1 0;min-width:0;min-height:36px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-14);font-weight:700;color:var(--ink-3);white-space:nowrap;background:transparent;border:0;transition:background .2s,color .2s,box-shadow .2s}
 .segmented button.is-on{background:var(--surface);color:var(--ink-title);box-shadow:0 1px 3px var(--shade-3)}
 .chips{padding:8px 2px 2px;gap:6px}
 .chip{padding:8px 13px;font-size:var(--fs-13h);background:var(--surface);border:1px solid var(--line-strong)}
@@ -5049,7 +5049,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
    .s88-off는 잠근 구역을 통째로 접어 첫 화면 스크롤을 줄인다. */
 .seg88{margin:12px 0 2px;flex-wrap:nowrap;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
 .seg88::-webkit-scrollbar{display:none}
-.seg88>button{flex:0 0 auto;min-height:44px;white-space:nowrap;font-weight:800}
+.seg88>button{flex:1 1 0;min-width:0;min-height:44px;white-space:nowrap;font-weight:800}
 .s88-off{display:none!important}
 .s88-coloff{display:none!important}   /* 구역이 통째로 접힌 열은 자리에서 뺀다(넓은 화면 빈칸 방지) */
 .tt46-cols.s88-single{grid-template-columns:1fr!important}   /* 남은 열이 폭을 다 쓴다 */
@@ -6213,40 +6213,6 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
 
 /* ── 채팅 탭 ── */
 #screen-chat{padding-bottom:20px}
-.chat94-kakao{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:18px;
-  background:var(--kakao);color:var(--on-kakao);border:1px solid var(--kakao-line);text-decoration:none}
-.chat94-k-ico{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  background:var(--kakao-line)}
-.chat94-k-ico .ic{width:19px;height:19px}
-.chat94-k-body{display:flex;flex-direction:column;gap:1px;min-width:0}
-.chat94-k-body b{font-size:var(--fs-14h);letter-spacing:-.02em}
-.chat94-k-body span{font-size:var(--fs-10h);opacity:.78}
-.chat94-kakao>.ic{width:16px;height:16px;margin-left:auto;opacity:.7}
-.chat94-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.chat94-a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px;padding:10px 6px;
-  border-radius:16px;background:var(--surface);border:1px solid var(--line)}
-.chat94-a .ic{width:20px;height:20px;color:var(--ink-blue);margin-bottom:2px}
-.chat94-a b{font-size:var(--fs-12h);letter-spacing:-.02em}
-.chat94-a span{font-size:var(--fs-9h);color:var(--ink-caption)}
-.chat94-list{display:flex;flex-direction:column;gap:6px}
-.chat94-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:14px;
-  background:var(--surface);border:1px solid var(--line);text-align:left;width:100%}
-.chat94-row-ic{width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  background:var(--tint-blue);color:var(--ink-blue);flex:0 0 32px}
-.chat94-row-ic .ic{width:17px;height:17px}
-.chat94-row-body{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.chat94-row-body b{font-size:var(--fs-12h);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat94-row-body small{font-size:var(--fs-10h);color:var(--ink-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat94-row-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
-.chat94-row-meta small{font-size:var(--fs-9h);color:var(--ink-caption)}
-.chat94-empty{padding:16px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line-strong);text-align:left}
-.chat94-empty b{font-size:var(--fs-13h)}
-.chat94-empty p{margin:4px 0 8px;font-size:var(--fs-11);line-height:1.5;color:var(--ink-caption)}
-.chat94-notices{display:flex;flex-direction:column;gap:6px}
-.chat94-notice{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:14px;background:var(--surface-2)}
-.chat94-notice b{font-size:var(--fs-12h)}
-.chat94-notice span{font-size:var(--fs-10h);color:var(--ink-caption);line-height:1.45}
-.chat94-notice.is-empty{background:var(--surface);border:1px dashed var(--line)}
 
 /* ── 홈: 2×2 바로가기 · 가격 없음 · 신뢰 한 줄 ── */
 .h94-quick{grid-template-columns:1fr 1fr;gap:8px}
@@ -6598,8 +6564,6 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 .ch97-row{display:flex;align-items:center;gap:var(--sp-3);width:100%;padding:var(--sp-3) 0;border:0;
   border-bottom:1px solid var(--line-tint);background:none;text-align:left}
 .ch97-row:last-child{border-bottom:0}
-.ch97-av{flex:0 0 44px;width:44px;height:44px;border-radius:var(--r-pill);overflow:hidden;background:var(--tint-slate)}
-.ch97-av svg{width:100%;height:100%}
 .ch97-b{min-width:0;flex:1}
 .ch97-b b{display:block;font-size:var(--fs-15);font-weight:800;color:var(--ink);letter-spacing:-.01em}
 .ch97-b small{display:block;margin-top:2px;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);
@@ -7170,6 +7134,65 @@ nav.tabbar[data-mode="customer"] .tab-ico svg{width:22px;height:22px}
 .set-biz101>summary{min-height:44px;padding:0 14px;font-size:var(--fs-12);font-weight:600;color:var(--ink-2);cursor:pointer;list-style:none}
 .set-biz101>summary::-webkit-details-marker{display:none}
 .set-biz101 .h93-biz{margin:0;padding:0 14px 14px;font-size:var(--fs-10h);line-height:1.6;color:var(--ink-caption);text-align:left}
+
+/* 15) v102 · 세그먼트 칸 채우기 — 칸 수대로 좌우 끝까지(2칸 50/50 · 3칸 33.3% · 5칸 20%).
+   v100 감사에서 컨테이너 15종·66건이 '오른쪽 회색 빈칸'으로 남았다. 칸은 늘어나고 줄어들며,
+   한 칸이라도 글자가 안 들어가면 그때만 가로 스크롤이 생긴다. */
+.segmented button{flex:1 1 0;min-width:0;text-align:center}
+.segmented.has-thumb button{flex:1 1 0;min-width:0}
+.seg88>button{flex:1 1 0;min-width:0;text-align:center}
+/* 관리자 5탭(오늘·일정·정산·상담·도구) — 390px에서 7px 넘쳐 마지막 칸이 잘리던 것 */
+#adminSeg88{gap:3px;padding:3px}
+#adminSeg88>button{padding:0 6px;font-size:var(--fs-13h)}
+@media(max-width:359px){#adminSeg88>button{padding:0 3px;font-size:var(--fs-12h)}}
+/* 칩 묶음이지만 탭처럼 쓰는 상태 필터 — 네 칸을 균등하게 */
+#adminCsFilter87,#adminRevFilter87,#faqCatChips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#adminMetricsPeriods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#adminMetricsPeriods .chip{width:100%;justify-content:center;padding:0 4px}
+#tpNotifChips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#tpNotifChips .chip{width:100%;justify-content:center;padding:0 4px}
+#adminResvFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}
+#adminResvFilters .chip{width:100%;justify-content:center;padding:0 4px}
+#adminCsFilter87 .chip,#adminRevFilter87 .chip,#faqCatChips .chip{width:100%;justify-content:center;padding:0 4px}
+/* 고객센터 줄은 버튼 모양 — 앵커 기본 밑줄을 걷는다 */
+.cs-row{text-decoration:none;color:inherit}
+
+/* 16) v102 · 채팅 탭 — 담당 선생님 1:1 대화만. 모노그램 아바타 · 얕은 목록 */
+#screen-chat{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#screen-chat .page-head{padding-top:18px}
+#screen-chat .ch97-sec{margin-top:14px}
+#screen-chat #chat97People{padding:2px 16px}
+#screen-chat .ch97-row{padding:12px 0;min-height:64px}
+.ch102-mono{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:var(--r-pill);
+  background:var(--surface-3);color:var(--ink-2);font-size:var(--fs-15);font-weight:800;letter-spacing:-.02em}
+.ch102-unread{display:inline-flex;align-items:center;height:20px;margin-left:6px;padding:0 7px;border-radius:var(--r-pill);
+  background:var(--blue);color:var(--on-dark);font-size:var(--fs-10h);font-weight:800;letter-spacing:0;vertical-align:2px}
+#screen-chat .ch102-note{margin:10px 2px 0}
+
+/* 17) v102 · 방문 일지 — 시점 전환을 머리로 올려 세그먼트 두 줄을 한 줄로 · 카드 간격 12px · 하단 여유 */
+#screen-journal{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.page-head.jr102{padding-top:20px}
+.page-head.jr102 .jr102-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.page-head.jr102 .jr102-row h1{margin:0 0 4px}
+.page-head.jr102 .jr102-row + p{margin-top:2px}
+#screen-journal #journalRoleSeg{flex:0 0 auto;width:auto;margin:0 0 4px;padding:3px;gap:3px;
+  background:var(--surface-3);border-radius:var(--r-pill);overflow:visible}
+@media(max-width:359px){#screen-journal #journalRoleSeg button{padding:0 8px;font-size:var(--fs-11h)}}
+#screen-journal #journalRoleSeg button{flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:calc(var(--r-pill) - 3px);
+  font-size:var(--fs-12h);font-weight:700;white-space:nowrap;text-align:center}
+#screen-journal #journalRoleSeg button.is-on{background:var(--surface);color:var(--ink-title);box-shadow:var(--sh-seg)}
+#screen-journal .card.mt-10,#screen-journal .schedule,#screen-journal .rom-card,#screen-journal .pain-card,
+#screen-journal #journalSideCol>.card+.card{margin-top:var(--gap-card)!important}
+/* 다음 방문 한 줄 띠 — '일정' 버튼은 카드 안 일반 버튼(테두리·12px 라운드)으로, 카드 밖으로 나가지 않게 */
+.dday-card.d88{overflow:hidden}
+.dday-card.d88 .dday-cta{margin-left:auto;flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--line-ctl);background:var(--surface);color:var(--ink);font-size:var(--fs-12h);font-weight:700;white-space:nowrap}
+/* 최근 회차 레일 — 점 인디케이터(홈과 같은 점) */
+.jr89-dots{display:flex;align-items:center;justify-content:flex-start;gap:0;margin:-2px 0 0 0}
+@media(min-width:768px){
+  #screen-journal .journal.is-single102{grid-template-columns:minmax(0,1fr)}
+  #screen-journal .journal.is-single102 > .jp82.is-on{grid-column:1/-1}
+}
 
 </style>
 <body>
@@ -7852,17 +7875,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     <!-- ================= 일지 (고객) ================= -->
     <section class="screen" id="screen-journal" aria-label="일지">
-      <div class="page-head">
-        <h1>방문 일지</h1>
+      <!-- v102 · 머리 한 줄에 제목 + 시점 전환(같은 세그먼트 컴포넌트). 구역 세그먼트는 그 아래 한 줄만 —
+           회색 트랙 + 흰 활성인 세그먼트가 두 줄로 쌓여 레이어가 깨지던 것을 없앴다. -->
+      <div class="page-head jr102">
+        <div class="jr102-row">
+          <h1>방문 일지</h1>
+          <div class="segmented role-switch" id="journalRoleSeg" role="tablist" aria-label="보기 전환">
+            <button class="is-on" type="button" data-role="teacher" role="tab" aria-selected="true">선생님 시점</button>
+            <button type="button" data-role="guardian" role="tab" aria-selected="false">보호자 시점</button>
+          </div>
+        </div>
         <p>선생님과 보호자가 같은 기록을 봅니다.</p>
       </div>
 
       <div class="dday-wrap" id="journalDday"></div>
-
-      <div class="role-switch" role="tablist" aria-label="보기 전환">
-        <button class="is-on" type="button" data-role="teacher" role="tab" aria-selected="true">선생님 시점</button>
-        <button type="button" data-role="guardian" role="tab" aria-selected="false">보호자 시점</button>
-      </div>
 
       <!-- v82 · 일지도 홈처럼 구역을 나눈다 — 한 번에 한 구역만(요약 / 회차 기록 / 평가·인쇄) -->
       <div class="segmented seg82" id="journalSeg82" role="tablist" aria-label="일지 구역">
@@ -7892,6 +7918,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <!-- v89 · 최근 회차 가로 슬라이드 — 일자별로 길게 쌓지 않고 손가락으로 넘겨 본다 -->
         <div class="jr89-head"><h2>최근 회차</h2><span id="jr89Count">최근 5회</span></div>
         <div class="rail88" id="journalRail89" role="list" aria-label="최근 회차"></div>
+        <div class="jr89-dots" id="journalDots89"></div>
 
         <!-- v20 · 주 1회 보호자 리포트 (방문 일지 묶음) -->
         <div class="card mt-12" id="weeklyCard">
@@ -7945,6 +7972,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
 
         </div><!-- /jp82 record -->
+        </div><!-- /tt46-col (요약·상세) -->
+
+        <div class="tt46-col" id="journalMainCol">
+        <!-- v102 · 오늘 방문 카드는 오른쪽 열로 — 390에서는 순서 그대로(요약 카드 다음), 1280에서는 두 열이 함께 찬다. -->
         <div class="jp82 is-on" data-jp="summary">
         <div class="card schedule" id="todayCard">
           <div class="schedule-top">
@@ -7958,9 +7989,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-ghost mt-8" type="button" data-safety-open>긴급 연락 · 안전 안내</button>
         </div>
         </div><!-- /jp82 summary -->
-        </div><!-- /tt46-col (요약·상세) -->
-
-        <div class="tt46-col" id="journalMainCol">
         <div class="jp82" data-jp="record">
         <section class="jl-timeline" aria-labelledby="jlTlTitle">
           <div class="jl-tl-head">
@@ -8074,52 +8102,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     </section>
 
     <!-- ================= 내 정보 (고객) ================= -->
-    <!-- ================= 채팅 (보호자) ================= -->
+    <!-- ================= 채팅 (보호자) — v102 · 담당 선생님과 1:1 대화만 ================= -->
     <section class="screen" id="screen-chat" aria-label="채팅">
       <div class="page-head">
         <h1>채팅</h1>
-        <p>담당 선생님·상담을 한 곳에서 확인하세요.</p>
+        <p>담당 선생님과 1:1로 이야기해요.</p>
       </div>
-      <!-- v97 · 1:1 대화방 — 담당 선생님을 먼저 보여 주고, 누르면 대화방이 열린다.
-           선생님 모드에서는 반대로 담당 보호자 목록이 뜼다(Javascript가 채운다). -->
+      <!-- v102 · 상담 접수·불만/환불·FAQ·카카오톡·운영시간 안내는 '내 정보 > 고객센터·문의'로 모았다.
+           채팅 탭에는 담당 선생님 목록과 대화방, 안 읽은 수만 남긴다(390px에서 3~5줄 이내). -->
       <section class="sec ch97-sec" id="chat97PeopleSec" aria-labelledby="chat97PeopleTitle">
         <div class="sec-head mb-6">
           <h2 class="sec-title" id="chat97PeopleTitle">내 담당 선생님 <span class="fs-meta fw-700 c-blue" id="chat97PeopleCount"></span></h2>
-          <button class="sec-link" type="button" data-go="teachers">선생님 찾기</button>
+          <span class="ch102-unread" id="chat97Unread" hidden></span>
         </div>
         <div class="card" id="chat97People"></div>
       </section>
-      <!-- v94 · 카카오톡은 홈 본문이 아니라 여기(채팅)와 우측 아래 FAB으로 — 상담 창구를 한 곳에 모은다. -->
-      <a class="chat94-kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
-        <span class="chat94-k-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
-        <span class="chat94-k-body"><b>카카오톡으로 바로 상담</b><span>월~토 09:00~19:00 · 평균 10분 안에 답변</span></span>
-        <svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <div class="chat94-acts">
-        <button class="chat94-a" type="button" data-cs-open="list">
-          <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg><b>1:1 상담</b><span>앱에서 남기기</span>
-        </button>
-        <button class="chat94-a" type="button" data-cs-form="complaint">
-          <svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><b>불만·환불</b><span>영업일 3일</span>
-        </button>
-        <button class="chat94-a" type="button" data-cs-faq-topic="">
-          <svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg><b>자주 묻는 질문</b><span>바로 답 찾기</span>
-        </button>
-      </div>
-      <section class="sec" aria-labelledby="chat94ThreadsTitle">
-        <div class="sec-head mb-6">
-          <h2 class="sec-title" id="chat94ThreadsTitle">내 상담 <span class="fs-meta fw-700 c-blue" id="chat94Count"></span></h2>
-          <button class="sec-link" type="button" data-cs-open="list">전체</button>
-        </div>
-        <div id="chat94Threads"></div>
-      </section>
-      <section class="sec" aria-labelledby="chat94NoticeTitle">
-        <div class="sec-head mb-6">
-          <h2 class="sec-title" id="chat94NoticeTitle">공지·안내</h2>
-        </div>
-        <div class="chat94-notices" id="chat94Notices"></div>
-      </section>
-      <p class="fine">* 앱 상담은 접수까지만 저장되고 실제 문자·알림톡은 보내지 않아요. 카카오톡 상담은 채널에서 이어집니다.</p>
+      <p class="fine ch102-note" id="chat102Note">방문 일정·운동 기록은 담당 선생님과 여기서 이야기해요. 상담·환불·문의는 내 정보 &gt; 고객센터에서 접수해 주세요.</p>
     </section>
 
     <section class="screen mypage-v6" id="screen-mypage" aria-label="내 정보">
@@ -8214,7 +8212,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v101</span>
+        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v102</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
       <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
@@ -10307,7 +10305,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <button class="btn btn-blue mt-16" type="button" id="guideBook">방문 재활 신청</button>
       <p class="sheet-note">* 이동비는 따로 없어요. 방문 24시간 전까지 무료로 변경·취소할 수 있어요.</p>
-      <a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">오픈 전 베타 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">상담 접수 폼 열기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
     </div>
   </div>
 </div>
@@ -10680,10 +10678,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <button class="btn btn-outline done-consult" type="button" data-cs-open="thread" data-cs-topic="예약·일정">예약 관련 1:1 상담</button>
             <button class="btn btn-outline" type="button" id="doneHome">홈으로</button>
             <a class="btn btn-outline done-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
-              오픈 전 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              상담 폼 열기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
             </a>
           </div>
-          <p class="done-beta">정식 오픈 전에는 위 '접수 내용 복사'를 누른 뒤 네이버 상담 폼에 붙여 넣으면 담당자가 더 빨리 확인해요.</p>
+          <p class="done-beta">위 '접수 내용 복사'를 누른 뒤 네이버 상담 폼에 붙여 넣으면 담당자가 더 빨리 확인해요.</p>
         </div>
       </div>
     </div>
@@ -10950,7 +10948,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button type="button" data-terms="privacy" role="tab" aria-selected="false">개인정보처리방침</button>
       </div>
       <div class="terms-body" id="termsBody"></div>
-      <p class="sheet-note" id="faqDraftNote">* 정식 오픈 전 약관 요약본입니다. 서비스 기준·비용·환불 규정은 <b>법률 자문이 아닌 운영 기준 초안</b>이며, 정식 오픈 전 전문가 검토를 거칩니다.</p>
+      <p class="sheet-note" id="faqDraftNote">* 약관 요약본입니다. 서비스 기준·비용·환불 규정은 <b>법률 자문이 아닌 운영 기준 초안</b>이며, 전문가 검토를 거칩니다.</p>
       <p class="sheet-note" id="faqBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 031-919-8577 · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</p>
       <a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">더 궁금한 점은 상담 폼으로 문의<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
     </div>
@@ -11170,7 +11168,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v101 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v102 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -13305,7 +13303,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       updatedAt: '2026-11-26',
       isDraft: true,
       draftLabel: '법률 자문이 아닌 운영 기준 초안',
-      legalDisclaimer: '이 기준은 똑똑쌤 사업의 운영 기준 초안이며, 의료법·직업안정법·전자상거래법 등 법률 자문이 아닙니다. 정식 오픈 전 전문가 검토가 필요합니다.',
+      legalDisclaimer: '이 기준은 똑똑쌤 사업의 운영 기준 초안이며, 의료법·직업안정법·전자상거래법 등 법률 자문이 아닙니다. 전문가 검토가 필요합니다.',
       reviewItems: [
         { code: 'employment_agency', label: '유료직업소개사업 해당 여부(직업안정법)', note: '선생님 연결·수수료 구조' },
         { code: 'medical_scope', label: '의료행위/비의료 재활·돌봄 범위 표현(의료법)', note: '진단·처방·치료 표현 금지' },
@@ -18969,44 +18967,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var fab = $('#kakaoFab94');
     if (!fab) return;
     var tab = name || (typeof currentTab !== 'undefined' ? currentTab : '');
-    var hide = tab === 'chat' || tab === 'mypage' || role === 'therapist' || role === 'admin' ||
-      document.body.classList.contains('mode-therapist') || document.body.classList.contains('mode-admin');
-    fab.hidden = !!hide;
+    /* v102 · 카톡 FAB는 홈에서만 — 채팅·일지·찾기·예약·상품·시트에서는 본문·CTA를 덮지 않도록 숨긴다.
+       (상담 창구는 내 정보 > 고객센터·문의에 모여 있다.) */
+    var showFab = tab === 'home' && role === 'customer' &&
+      !document.body.classList.contains('mode-therapist') && !document.body.classList.contains('mode-admin') &&
+      !document.body.classList.contains('bookflow101');
+    fab.hidden = !showFab;
     try { fab.setAttribute('data-fab-reason', tab + '|' + role + '|' + document.body.className); } catch (e) {}
   }
-  function renderChat94() {
-    var threads = $('#chat94Threads');
-    var count = $('#chat94Count');
-    var notices = $('#chat94Notices');
-    var list = [];
-    try { list = readCs87().slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); }); } catch (e) { list = []; }
-    if (count) count.textContent = list.length ? list.length + '건' : '';
-    if (threads) {
-      if (!list.length) {
-        threads.innerHTML = '<div class="chat94-empty"><b>아직 상담 내역이 없어요</b><p>예약·요금·선생님에 대해 궁금한 점을 남겨 주세요. 운영시간(월~토 09:00~19:00) 안에 순서대로 답변해요.</p>' +
-          '<button class="btn btn-navy btn-sm" type="button" data-cs-open="list">첫 상담 남기기</button></div>';
-      } else {
-        threads.innerHTML = '<div class="chat94-list">' + list.slice(0, 5).map(function (t) {
-          var last = t.messages[t.messages.length - 1] || {};
-          var unread = t.messages.filter(function (m) { return m.from === 'agent' && !m.read; }).length;
-          return '<button class="chat94-row" type="button" data-cs-thread="' + esc(t.id) + '">' +
-            '<span class="chat94-row-ic" aria-hidden="true">' + icon('message') + '</span>' +
-            '<span class="chat94-row-body"><b>' + esc(t.topic) + ' · ' + esc(cs87KindLabel(t.kind)) + '</b>' +
-            '<small>' + esc(last.text || '대화를 시작해 보세요.') + '</small></span>' +
-            '<span class="chat94-row-meta"><span class="cs87-badge is-' + esc(t.status) + '">' + esc(cs87StatusLabel(t.status)) + '</span>' +
-            '<small>' + esc(cs87DayTxt(t.updatedAt)) + '</small></span></button>';
-        }).join('') + '</div>';
-      }
-    }
-    if (notices) {
-      var nn = [];
-      try { nn = notifListOf('customer').slice(0, 3); } catch (e) { nn = []; }
-      notices.innerHTML = nn.length ? nn.map(function (n) {
-        return '<div class="chat94-notice"><b>' + esc(n.title) + '</b><span>' + esc(n.body || n.text || '') + '</span></div>';
-      }).join('') : '<div class="chat94-notice is-empty"><b>새 공지가 없어요</b><span>예약·운영 안내는 앱 알림으로 보내 드려요.</span></div>';
-    }
-  }
-  try { window.__ttokChat94 = { render: renderChat94 }; } catch (e) {}
+  /* v102 · 채팅 탭은 담당 선생님 1:1 대화만 — 예전 '내 상담 목록·공지' 렌더는 고객센터·알림함으로
+     옮겨 가며 지웠다. 목록·안 읽은 수는 renderPeople(v97)이 그린다. */
   /* v94 · 검사·딥링크용 내비게이션 훅 — 탭·화면 이동을 한 곳으로 */
   try { window.__ttokNav = { go: showTab, current: function () { return currentTab; }, has: function (n) { return !!screens[n]; } }; } catch (e) {}
 
@@ -19031,10 +19001,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '보호자 모드');
     if (name === 'mypage') { try { screens.mypage.removeAttribute('data-s88-tab'); } catch (e0) {} renderAccount(); try { TT97.mypage(); } catch (e) {} }
     if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} try { TT97.homeRail(); } catch (e) {} } }
-    if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} }
+    if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} try { syncJournalCols102(); } catch (e) {} }
     if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} try { renderBookCal101(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} try { TT97.cond(); } catch (e) {} }
-    if (name === 'chat') { try { renderChat94(); } catch (e) {} try { TT97.people(); } catch (e) {} }
+    if (name === 'chat') { try { TT97.people(); } catch (e) {} }
     try { syncFab94(name); } catch (e) {}
     if (name === 'admin') renderAdmin();
     if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') { renderPartner(); try { TT97.tpHead(); } catch (e) {} }
@@ -22732,7 +22702,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!nb) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     var tl = bcalTeacherLine(nb);
-    var d = String(nb.date || '') + ' (' + String(nb.day || '') + ')';
+    /* v102 · date에는 이미 '12.12 (토)'가 들어 있다 — 요일을 한 번 더 붙여 '12.12 (토) (토)'가 되던 것 */
+    var dBase = String(nb.date || '').replace(/\s*\([^)]*\)\s*$/, '');
+    var dWd = String(nb.day || '').replace(/요일$/, '');
+    var d = dBase + (dWd ? ' (' + dWd + ')' : '');
     box.innerHTML = '<p class="b101-next-k">다음 예약</p>' +
       '<button class="b101-next-card" type="button" data-visit="' + esc(nb.no || '') + '">' +
         '<span class="b101-next-when"><b>' + esc(d) + '</b><span>' + esc(nb.time || '') + '</span></span>' +
@@ -22748,7 +22721,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!iso) { box.innerHTML = ''; return; }
     var list = bcalOn(iso);
     var d = new Date(iso + 'T00:00:00');
-    var head = String(TtModel.fmt.dateShort(iso)).replace(/\s*\([가-힣]\)\s*$/, '') + ' (' + TtModel.weekdayOf(iso) + ')';
+    var head = String(TtModel.fmt.dateShort(iso)).replace(/\s*\([^)]*\)\s*$/, '') + ' (' + String(TtModel.weekdayOf(iso)).replace(/요일$/, '') + ')';
     box.innerHTML = '<p class="b101-day-k">' + esc(head) + (list.length ? ' · ' + list.length + '건' : '') + '</p>' +
       (list.length
         ? list.map(function (b) { return bcalCardHtml(b, false); }).join('')
@@ -24402,7 +24375,82 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var cnt = $('#jr89Count');
     if (cnt) cnt.textContent = list.length ? '최근 ' + list.length + '회' : '기록 없음';
     try { dotDangle(host); } catch (e) {}
+    try { jr89DrawDots(); } catch (e) {}
   }
+  /* v102 · 최근 회차 레일 점 인디케이터 — 카드 수만큼 점을 두고 지금 보이는 카드에 불을 켠다.
+     옆 카드가 잘려 보이는 peek는 레일 폭에서 나오고, 점은 그 위치와 정확히 맞춘다. */
+  function jr89Step() {
+    var rail = $('#journalRail89');
+    if (!rail || !rail.children.length) return 1;
+    var a = rail.children[0], b = rail.children[1];
+    var step = b ? (b.offsetLeft - a.offsetLeft) : a.offsetWidth;
+    return step > 0 ? step : 1;
+  }
+  function jr89Idx() {
+    var rail = $('#journalRail89');
+    if (!rail || !rail.children.length) return 0;
+    var i = Math.round(rail.scrollLeft / jr89Step());
+    return Math.max(0, Math.min(rail.children.length - 1, i));
+  }
+  function jr89DrawDots() {
+    var rail = $('#journalRail89'), dots = $('#journalDots89');
+    if (!rail || !dots) return;
+    var n = rail.children.length;
+    /* 넘치지 않는 레일(넓은 화면에서 카드가 다 보임)에는 점을 두지 않는다 */
+    if (n < 2 || rail.scrollWidth <= rail.clientWidth + 4) { dots.innerHTML = ''; dots.hidden = true; return; }
+    dots.hidden = false;
+    var cur = jr89Idx(), html = '';
+    for (var i = 0; i < n; i++) {
+      html += '<button class="hs97-dot' + (i === cur ? ' is-on' : '') + '" type="button" data-jr89-dot="' + i + '"' +
+        ' aria-label="최근 회차 ' + (i + 1) + '번째 보기"><span class="hs97-dot-i"></span></button>';
+    }
+    dots.innerHTML = html;
+  }
+  (function bindJr89() {
+    var rail = $('#journalRail89'), dots = $('#journalDots89');
+    if (!rail || rail.__jr89) return;
+    rail.__jr89 = true;
+    var timer = null;
+    rail.addEventListener('scroll', function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { try { jr89DrawDots(); } catch (e) {} }, 90);
+    }, { passive: true });
+    if (dots) dots.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-jr89-dot]');
+      if (!b) return;
+      var i = Number(b.getAttribute('data-jr89-dot')) || 0;
+      try { rail.scrollTo({ left: i * jr89Step(), behavior: 'smooth' }); }
+      catch (err) { rail.scrollLeft = i * jr89Step(); }
+    });
+  })();
+  try { window.__ttRail89Dots = jr89DrawDots; } catch (e) {}
+
+  /* v102 · 일지 두 열 — 한쪽 열에 보이는 카드가 없으면(요약 탭의 오른쪽, 회차 기록 탭의 왼쪽)
+     빈 열이 절반을 차지해 카드가 좁아지고 레이어가 어긋나 보이던 것을 한 열로 접는다. */
+  function syncJournalCols102() {
+    var wrap = document.getElementById('journal');
+    if (!wrap) return;
+    var cols = [];
+    for (var i = 0; i < wrap.children.length; i++) {
+      if (wrap.children[i].classList && wrap.children[i].classList.contains('tt46-col')) cols.push(wrap.children[i]);
+    }
+    if (cols.length < 2) return;
+    var empty = false;
+    cols.forEach(function (col) {
+      var vis = false;
+      var nodes = col.querySelectorAll('*');
+      for (var j = 0; j < nodes.length; j++) {
+        var el = nodes[j];
+        /* .jp82는 display:contents라 offsetParent가 null이다 — 높이로만 본다 */
+        if (el.closest('.jp82:not(.is-on)')) continue;
+        if (el.getBoundingClientRect().height > 2) { vis = true; break; }
+      }
+      if (!vis) empty = true;
+    });
+    wrap.classList.toggle('is-single102', empty);
+    try { jr89DrawDots(); } catch (e) {}
+  }
+  try { window.__ttJournalCols102 = syncJournalCols102; } catch (e) {}
 
   function openReceipt(no) {
     var r = account.receipts.filter(function (x) { return x.no === no; })[0];
@@ -24444,6 +24492,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       journal.classList.toggle('is-guardian', r === 'guardian');
+      try { syncJournalCols102(); } catch (e) {}
       toast(r === 'guardian' ? '보호자 시점으로 봅니다.' : '선생님 시점으로 봅니다.');
     });
   });
@@ -33790,7 +33839,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '<button class="btn btn-navy" type="button" data-manage-confirm>예약 취소</button>' +
         '</div>' +
         '<p class="sheet-note">* ' + esc(q.note) + '</p>' +
-        '<p class="sheet-note">* ' + esc(TtModel.policyMeta.draftLabel) + '입니다. 정식 오픈 전 전문가 검토를 거칩니다.</p>';
+        '<p class="sheet-note">* ' + esc(TtModel.policyMeta.draftLabel) + '입니다. 전문가 검토를 거칩니다.</p>';
       return;
     }
 
@@ -39643,6 +39692,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         el.classList.toggle('is-on', on);
         el.hidden = !on;
       });
+      /* v102 · 고른 구역에 카드가 있는 열만 남긴다(빈 열이 절반을 차지하지 않게) */
+      setTimeout(function () { try { syncJournalCols102(); } catch (e) {} }, 0);
       return r;
     }
     function admin(name) {
@@ -41462,15 +41513,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function threadLast(key, mineSide) {
       var th = (chatStore && chatStore[key]) || [];
+      if (!th.length) return { text: '', unread: 0 };
       var last = th[th.length - 1];
-      if (!last) return { text: '', unread: 0 };
-      return { text: String(last.text || ''), unread: last.from !== mineSide ? 1 : 0 };
+      /* v102 · 안 읽은 수 = 내가 마지막으로 말한 뒤 상대가 보낸 메시지 수 */
+      var unread = 0;
+      for (var i = th.length - 1; i >= 0; i--) { if (th[i].from === mineSide) break; unread++; }
+      return { text: String(last.text || ''), unread: unread };
+    }
+    /* v102 · 채팅 목록 아바타는 모노그램(성 한 글자) — 3D 이모지·일러스트 대신 선형·글자 */
+    function monoOf(name) {
+      var nm = String(name || '').replace(/\s*선생님\s*$/, '').trim();
+      return nm ? nm.charAt(0) : '선';
     }
     function renderPeople() {
       var host = $('#chat97People'), count = $('#chat97PeopleCount'), title = $('#chat97PeopleTitle');
       if (!host) return;
       var teacherMode = role === 'therapist' || document.body.classList.contains('mode-therapist');
-      var rows = [];
+      var rows = [], unread = 0;
       if (teacherMode) {
         if (title && title.firstChild && title.firstChild.nodeType === 3) title.firstChild.nodeValue = '담당 보호자 ';
         var seen = [];
@@ -41480,10 +41539,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var tid = myPartnerTeacherId();
         rows = seen.slice(0, 6).map(function (nm, i) {
           var last = threadLast('th_' + tid + '#' + nm, 'teacher');
-          return '<button class="ch97-row" type="button" data-chat97="' + esc(tid) + '" data-chat-as="teacher" data-chat-patient="' + esc(nm) + '">' +
-            '<span class="ch97-av" style="' + avaStyle('p' + i) + '" aria-hidden="true">' + avaSvg('p' + i) + '</span>' +
+          unread += last.unread;
+          return '<button class="ch97-row' + (last.unread ? ' is-unread' : '') + '" type="button" data-chat97="' + esc(tid) + '" data-chat-as="teacher" data-chat-patient="' + esc(nm) + '">' +
+            '<span class="ch102-mono" aria-hidden="true">' + esc(monoOf(nm)) + '</span>' +
             '<span class="ch97-b"><b>' + esc(nm) + '</b><small>' + esc(last.text || '방문 일정·운동 기록에 대해 이야기해 보세요') + '</small></span>' +
-            '<span class="ch97-m"><small>보호자</small>' + (last.unread ? '<span class="ch97-n">1</span>' : '') + '</span></button>';
+            '<span class="ch97-m"><small>보호자</small>' + (last.unread ? '<span class="ch97-n" aria-label="안 읽은 메시지 ' + last.unread + '개">' + last.unread + '</span>' : '') + '</span></button>';
         });
       } else {
         if (title && title.firstChild && title.firstChild.nodeType === 3) title.firstChild.nodeValue = '내 담당 선생님 ';
@@ -41499,15 +41559,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           var last = threadLast('th_' + id, 'customer');
           var field = (t.fields && t.fields[0]) || (t.tags && t.tags[0]) || t.license || '방문재활';
           var iso = lastv[id] || '';
-          return '<button class="ch97-row" type="button" data-chat97="' + esc(id) + '">' +
-            '<span class="ch97-av" style="' + avaStyle(id) + '" aria-hidden="true">' + avaSvg(id) + '</span>' +
+          unread += last.unread;
+          return '<button class="ch97-row' + (last.unread ? ' is-unread' : '') + '" type="button" data-chat97="' + esc(id) + '">' +
+            '<span class="ch102-mono" aria-hidden="true">' + esc(monoOf(t.name)) + '</span>' +
             '<span class="ch97-b"><b>' + esc(t.name || '선생님') + ' 선생님</b><small>' + esc(last.text || (field + ' · 편하게 물어보세요')) + '</small></span>' +
-            '<span class="ch97-m"><small>' + esc(iso ? labelDay(iso) + ' 방문' : field) + '</small>' + (last.unread ? '<span class="ch97-n">1</span>' : '') + '</span></button>';
+            '<span class="ch97-m"><small>' + esc(iso ? labelDay(iso) + ' 방문' : field) + '</small>' + (last.unread ? '<span class="ch97-n" aria-label="안 읽은 메시지 ' + last.unread + '개">' + last.unread + '</span>' : '') + '</span></button>';
         });
       }
       host.innerHTML = rows.length ? rows.join('') :
         '<p class="fine ch97-empty">아직 담당 선생님이 없어요. 첫 방문 예약을 하면 담당 선생님과 1:1로 이야기할 수 있어요.</p>';
       if (count) count.textContent = rows.length ? rows.length + '명' : '';
+      var ub = $('#chat97Unread');
+      if (ub) { ub.hidden = !unread; ub.textContent = unread ? '안 읽음 ' + unread : ''; }
     }
 
     /* ---------- 선생님 찾기 — 조건 한 줄 ---------- */
@@ -43630,11 +43693,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('#setLeave98')) { askLeave(); return; }
     if (t.closest('#setNotice98')) {
       try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#settingsSheet'); } catch (er) {}
+      /* v102 · 채팅 탭의 공지·안내를 걷어냈으니 설정의 '공지사항'은 알림함을 연다. */
       setTimeout(function () {
-        var tabBtn = document.querySelector('.tabbar .tabbtn[data-tab="chat"]');
-        if (tabBtn) { try { tabBtn.click(); } catch (er) {} }
-        var sec = document.getElementById('chat94Notices');
-        if (sec) { try { sec.scrollIntoView({ block: 'center' }); } catch (er) {} }
+        try { if (typeof openNotifSheet === 'function') openNotifSheet(); } catch (er) {}
       }, 140);
       return;
     }

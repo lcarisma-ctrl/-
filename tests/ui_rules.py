@@ -239,9 +239,10 @@ def nav_c_mypage(pg):
 
 
 def nav_c_cs(pg):
+    # v101부터 고객센터는 내 정보 안 구역 탭이 아니라 별도 화면(#screen-cs101)이다.
     nav_c_mypage(pg)
-    click(pg, '#mypageSeg88 [data-s88="mypage:cs"]')
-    wait(pg, 400)
+    click(pg, '#mpCsRow101')
+    wait(pg, 500)
 
 
 def nav_c_settings(pg):

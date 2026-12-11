@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v101">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v102">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v101/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v102/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');
@@ -239,8 +239,9 @@ function H(w, doc) {
   ok('V98-45 관리자 설정 — 사업자 담당자·문의 번호', t.$('#settingsSheet').classList.contains('is-open') &&
     /관리자 화면/.test(t.text('#setWho98')) && /임현수/.test(t.text('#setName')) &&
     /031-/.test(t.text('#setPhone')) && /8577/.test(t.text('#setPhone')), t.text('#setWho98') + ' / ' + t.text('#setName') + ' / ' + t.text('#setPhone'));
-  ok('V98-46 공지사항 줄이 채팅의 공지·안내로 이어진다', !!t.$('#setNotice98') &&
-    /chat94Notices/.test(HTML) && /data-tab="chat"/.test(HTML));
+  /* v102 · 채팅 탭의 공지·안내는 내 정보 > 고객센터로 모았다 — 설정의 공지 줄은 알림함으로 이어진다. */
+  ok('V98-46 공지사항 줄이 알림함/채팅으로 이어진다', !!t.$('#setNotice98') &&
+    /data-tab="chat"/.test(HTML) && !/chat94Notices/.test(HTML));
 
   /* ── 5) 10회권 정식 등록(TT_FEES) ─────────────────────────── */
   const fee = A.window.__ttokttokFees98 || {};

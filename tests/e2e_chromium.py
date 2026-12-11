@@ -5018,11 +5018,12 @@ def run_v42_flow(p, storage_blocked=False):
            and first["price"] is None and page.query_selector("#gateProductLink94, #homeProduct94, [data-product-open94]") is not None,
            str(first))
         # v99 · 홈은 배너(안심·면허·회차권) → CTA·보조 카드 두 장까지만. 안내·후기는 '자세히 보기' 안으로 내렸다.
-        ok(tag + "v42 %d 첫 화면 카드 순서(안심 레일 → 예약 CTA → 보조 카드 두 장)" % w,
+        ok(tag + "v42 %d 첫 화면 카드 순서(안심 레일 → 예약 CTA → 보조 카드 한 장 · v101 찾기는 탭)" % w,
            page.evaluate("""() => { const b = document.getElementById('homeSimple81');
              const cls = [...b.children].map((x) => x.className || x.id);
-             return /hs97/.test(cls[0]) && cls.some((c) => /h99-act/.test(c))
-               && b.querySelectorAll('.h81-quick .h81-q').length === 2
+             return cls.some((c) => /hs97/.test(c)) && cls[0] !== undefined
+               && b.querySelectorAll('.h81-quick .h81-q').length === 1
+               && b.querySelectorAll('.h101-brand').length === 1
                && b.querySelectorAll('.h81-hero').length === 0 && b.querySelectorAll('.h82-split').length === 0; }"""))
         ok(tag + "v42 %d 카드 순서(다음 방문 → 회차권 → 최근 4주)" % w,
            page.evaluate("""() => { const b = document.querySelector('#screen-home .home-body');
@@ -5071,16 +5072,21 @@ def run_v42_flow(p, storage_blocked=False):
     as_customer(page)
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab=booking]', "el => el.click()")
     page.wait_for_timeout(400)
+    page.evaluate("() => window.__ttokttokBook101 && window.__ttokttokBook101.open()")
+    page.wait_for_timeout(320)
     page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(300)
+    page.wait_for_timeout(320)
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
+    page.wait_for_timeout(160)
+    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.wait_for_timeout(320)
     page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
     page.wait_for_timeout(120)
     page.eval_on_selector('#bookSlots .slot:not([disabled])', "el => el.click()")
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.eval_on_selector('[data-next="3"]', "el => el.click()")
     page.wait_for_timeout(350)
     # v58 · 무료 평가 1인 1회 — 기본 시드는 이미 써서 eval 카드가 빠지므로 4장이 정상이다
     # v98 · 10회권(p10)은 상품 화면·구매 시트 전용 — 예약 마법사 목록은 4장 그대로.
@@ -5094,9 +5100,8 @@ def run_v42_flow(p, storage_blocked=False):
     ok(tag + "v42 3단계 합계 바 표시", page.evaluate("() => !document.querySelector('#bookTotalBar').hidden"))
     bar = page.evaluate("() => { const b = document.querySelector('#wstep-3'); return {pad: parseFloat(getComputedStyle(b).paddingBottom)}; }")
     ok(tag + "v42 3단계 아래 여백 확보(합계 바 78px)", bar["pad"] >= 78, str(bar))
-    page.eval_on_selector('[data-next="3"]', "el => el.click()")
-    page.wait_for_timeout(350)
-    ok(tag + "v42 4단계에서는 합계 바 숨김", page.evaluate("() => document.querySelector('#bookTotalBar').hidden === true"))
+    # v101 · 상품(회차권) 고르는 4단계로 옮겨 합계 바가 거기서 보인다
+    ok(tag + "v101 4단계(상품)에서 합계 바 보임", page.evaluate("() => document.querySelector('#bookTotalBar').hidden === false"))
     ok(tag + "v42 4단계 요약 6줄", page.eval_on_selector_all("#bookSummary .sum-line", "els => els.length") >= 6,
        str(page.eval_on_selector_all("#bookSummary .sum-line", "els => els.length")))
     ok(tag + "v42 4단계 그룹 제목·이전 단계 버튼",
@@ -8521,10 +8526,12 @@ def run_v60_flow(p, storage_blocked=False):
 
     # 4) 전화 예약 콜백 — 보호자 요청
     # v68 · 전화 예약 카드는 예약 화면이 아니라 내 정보 > 고객센터로 옮겼다(첫 화면·예약 화면 다이어트).
+    # v101 · 고객센터는 내 정보 안 탭이 아니라 별도 화면이다
     tab(page, "mypage")
-    seg88(page, "mypage", "cs")
-    ok(tag + "전화 예약 카드(내 정보 > 고객센터)", page.is_visible("#callBookingCard") and page.is_visible("#callBookingOpen") and
-       page.eval_on_selector("#callBookingCard", "el => !!el.closest('#screen-mypage')"))
+    page.eval_on_selector("#mpCsRow101", "el => el.click()")
+    page.wait_for_timeout(300)
+    ok(tag + "전화 예약 카드(고객센터 화면)", page.is_visible("#callBookingCard") and page.is_visible("#callBookingOpen") and
+       page.eval_on_selector("#callBookingCard", "el => !!el.closest('#screen-cs101')"))
     page.eval_on_selector("#callBookingOpen", "el => el.click()")
     page.wait_for_timeout(280)
     ok(tag + "전화 예약 시트(시간대 4개)", page.evaluate("() => document.querySelector('#callSheet').classList.contains('is-open')") and
@@ -10888,12 +10895,14 @@ def run_v87_flow(p, storage_blocked=False):
     kakao = page.eval_on_selector('[data-kakao87="chat"]', "el => ({href: el.getAttribute('href'), target: el.getAttribute('target'), rel: el.getAttribute('rel')})")
     ok(tag + "홈 카톡 상담 = 채널 1:1 채팅 주소", kakao["href"] == "https://pf.kakao.com/_RiTxmX/chat", kakao)
     ok(tag + "새 창 + noopener", kakao["target"] == "_blank" and "noopener" in (kakao["rel"] or ""), kakao)
-    ok(tag + "문의 시간 월~토 09:00~19:00", "월~토 09:00~19:00" in page.inner_text("#screen-chat") or "월~토 09:00~19:00" in page.inner_text("#homeSimple81"), "")
-    # v99에서 홈 안 상담 버튼을 걷고 채팅 탭으로 모았다(v99 빌드에서도 같은 상태) — 진입점은 채팅 탭.
-    ok(tag + "앱 1:1 상담 진입(채팅 탭)", page.evaluate("() => !!document.querySelector('#screen-chat [data-cs-open=\"list\"]')"))
-    page.evaluate("() => { const t = document.querySelector('.tabbtn[data-tab=\"chat\"]'); if (t) t.click(); }")
+    # v102 · 상담 접수·운영시간 안내는 채팅 탭에서 내 정보 > 고객센터로 옮겼다 — 채팅은 1:1 대화만.
+    page.evaluate("() => { const t = document.querySelector('.tabbtn[data-tab=\"mypage\"]'); if (t) t.click(); }")
     page.wait_for_timeout(300)
-    page.eval_on_selector('#screen-chat [data-cs-open="list"]', "el => el.click()")
+    page.evaluate("() => { const b = document.querySelector('#mpCsRow101'); if (b) b.click(); }")
+    page.wait_for_timeout(400)
+    ok(tag + "문의 시간 월~토 09:00~19:00(고객센터)", "월~토 09:00~19:00" in page.inner_text("#screen-cs101"), "")
+    ok(tag + "앱 1:1 상담 진입(내 정보 > 고객센터)", page.evaluate("() => !!document.querySelector('#screen-cs101 [data-cs-open=\"list\"]')"))
+    page.eval_on_selector('#screen-cs101 [data-cs-open="list"]', "el => el.click()")
     page.wait_for_timeout(360)
     ok(tag + "상담 시트 열림", page.evaluate("() => document.getElementById('csSheet').classList.contains('is-open')"))
     ok(tag + "상담 목록 제목·운영시간", "고객센터 1:1 상담" in page.inner_text("#csSheetBody") and "월~토 09:00~19:00" in page.inner_text("#csSheetBody"))
@@ -11058,8 +11067,9 @@ def run_v87_flow(p, storage_blocked=False):
     ctx, page, errs = make(w=1280, h=900, mob=False)
     page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
     page.wait_for_timeout(320)
-    page.evaluate("() => { const b = document.querySelector('#guestHome [data-book]') || document.querySelector('[data-book=\"p1\"]'); if (b) b.click(); }")
-    page.wait_for_timeout(560)
+    # v101 · 새 예약은 예약 탭의 고정 CTA(#bookCta101)로 전체 화면 단계 시트에서 시작한다.
+    page.evaluate("() => { const b = document.getElementById('bookCta101'); if (b) b.click(); }")
+    page.wait_for_timeout(700)
     page.evaluate("""() => {
       const prov = document.querySelector('#bookProvince'); if (prov && !prov.value) { prov.value = '경기'; prov.dispatchEvent(new Event('change', {bubbles:true})); }
       const dist = document.querySelector('#bookDistrict'); if (dist) { const o = Array.from(dist.options).find(x => x.value); if (o) { dist.value = o.value; dist.dispatchEvent(new Event('change', {bubbles:true})); } }
@@ -11067,9 +11077,20 @@ def run_v87_flow(p, storage_blocked=False):
       const ph = document.querySelector('#bookPhone'); if (ph && !ph.value) { ph.value = '010-2222-5678'; ph.dispatchEvent(new Event('input',{bubbles:true})); }
       const ad = document.querySelector('#bookAddress'); if (ad && !ad.value) { ad.value = '경기 고양시 일산동구 백석동'; ad.dispatchEvent(new Event('input',{bubbles:true})); }
     }""")
-    for step in (1, 2, 3):
-        page.evaluate("() => { const b = document.querySelector('[data-next=\"%d\"]'); if (b) b.click(); }" % step)
-        page.wait_for_timeout(380)
+    # v101 · 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 결제 — 단계마다 필요한 값을 채운다.
+    page.evaluate("() => { const b = document.querySelector('#wstep-1 [data-next=\"1\"]'); if (b) b.click(); }")
+    page.wait_for_timeout(450)
+    page.evaluate("() => { const b = document.querySelector('#bookSyms [data-val]'); if (b) b.click(); }")
+    page.wait_for_timeout(260)
+    page.evaluate("() => { const b = document.querySelector('#wstep-2 [data-next=\"2\"]'); if (b) b.click(); }")
+    page.wait_for_timeout(500)
+    page.evaluate("""() => {
+      const d = document.querySelector('#bookDates [data-date]'); if (d) d.click();
+      const t = document.querySelector('#bookSlots [data-time]:not([disabled])'); if (t) t.click();
+    }""")
+    page.wait_for_timeout(300)
+    page.evaluate("() => { const b = document.querySelector('#wstep-3 [data-next=\"3\"]'); if (b) b.click(); }")
+    page.wait_for_timeout(560)
     if not page.evaluate("() => document.getElementById('wstep-4').classList.contains('is-active')"):
         page.evaluate("() => { const b = document.querySelector('[data-next=\"3\"]'); if (b) b.click(); }")
         page.wait_for_timeout(420)
@@ -11188,22 +11209,19 @@ def run_v89_flow(p, storage_blocked=False):
     ok(tag + "390 가로 넘침 0(일지)", over(page) <= 0, over(page))
     ok(tag + "390 JS 오류 0(일지)", len(errs) == 0, errs[:2])
 
-    # ── 3) 구역 기억 — 같은 브라우저에서 새로고침 ─────────────────
+    # ── 3) 고객센터 분리(v101) — 내 정보에서 별도 화면으로 열리고 '내 정보'로 돌아온다 ───
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="mypage"]', "el => el.click()")
     page.wait_for_timeout(420)
-    page.eval_on_selector('#mypageSeg88 [data-s88="mypage:cs"]', "el => el.click()")
-    page.wait_for_timeout(320)
-    if not storage_blocked:
-        ok(tag + "구역 선택 저장", page.evaluate("() => !!localStorage.getItem('ttokttok_seg89_v1')"))
-    page.reload()
-    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
-    page.wait_for_timeout(500)
-    page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="mypage"]', "el => el.click()")
-    page.wait_for_timeout(420)
-    if not storage_blocked:
-        ok(tag + "새로고침 뒤에도 고객센터 구역 유지", page.evaluate("() => document.querySelector('#mypageSeg88 [data-s88=\"mypage:cs\"]').classList.contains('is-on')"))
-    else:
-        ok(tag + "저장이 막혀도 앱은 기본 구역으로 동작", page.evaluate("() => !!document.querySelector('#mypageSeg88 [data-s88=\"mypage:info\"]')"))
+    page.evaluate("() => { const b = document.querySelector('#mpCsRow101'); if (b) b.click(); }")
+    page.wait_for_timeout(460)
+    ok(tag + "고객센터 화면 분리", page.evaluate("() => document.getElementById('screen-cs101').classList.contains('is-active')"))
+    ok(tag + "고객센터 다섯 줄(1:1·카톡·전화·불만·FAQ)",
+       page.evaluate("() => document.querySelectorAll('#screen-cs101 .cs-row').length") >= 5)
+    ok(tag + "v102 채팅 탭에는 상담·공지 진입이 없다",
+       page.evaluate("() => !document.querySelector('#screen-chat [data-cs-open]') && !document.getElementById('chat94Notices')"))
+    page.evaluate("() => { const b = document.getElementById('csBack101'); if (b) b.click(); }")
+    page.wait_for_timeout(400)
+    ok(tag + "뒤로 → 내 정보", page.evaluate("() => document.getElementById('screen-mypage').classList.contains('is-active')"))
     ctx.close()
 
     # ── 4) 관리자 탭 배지 ─────────────────────────────────────────

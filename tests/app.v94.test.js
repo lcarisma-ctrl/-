@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v101">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v102">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -84,8 +84,10 @@ function H(w, doc) {
   ok('V94-13 일지는 딥링크용으로 남는다', !!a.$('.tabbtn[data-tab="journal"]'));
   a.click(a.$('.tabbtn[data-tab="chat"]'));
   await sleep(120);
-  ok('V94-14 채팅 탭이 열리고 카톡·상담·공지가 모인다', a.$('#screen-chat').classList.contains('is-active') &&
-    !!a.$('#screen-chat .chat94-kakao') && !!a.$('#chat94Threads') && !!a.$('#chat94Notices'));
+  /* v102 · 채팅 탭은 담당 선생님 1:1 대화만 — 카톡·상담 접수·공지는 내 정보 > 고객센터로 옮겼다. */
+  ok('V94-14 채팅 탭이 열리고 담당 선생님 1:1 목록만 남는다', a.$('#screen-chat').classList.contains('is-active') &&
+    !!a.$('#chat97People') && !a.$('#screen-chat .chat94-kakao') && !a.$('#chat94Threads') && !a.$('#chat94Notices') &&
+    !a.$('#screen-chat [data-cs-open]'));
   ok('V94-15 채팅 탭에서는 카톡 FAB을 숨긴다', a.$('#kakaoFab94').hidden === true);
 
   /* ── 4) 카카오 FAB ─────────────────────────────────────────── */
