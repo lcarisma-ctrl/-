@@ -857,7 +857,7 @@ def run_v32_states(p):
         page.evaluate("() => window.__ttokttokV32.saveAccountNow()")
         page.wait_for_timeout(260)
         buckets2 = {k: [] for k in ('overflow', 'unnamed', 'unlabeled', 'noalt', 'dialog', 'refs', 'target',
-                                    'headings', 'blocked', 'touch', 'gap', 'wrap')}
+                                    'headings', 'blocked', 'touch', 'gap', 'wrap', 'clip', 'ell')}
         audit(page, "alert/banner", tag, buckets2)
         ok(tag + "저장 실패 띠 표시 + 다시 저장 버튼",
            page.query_selector('#ttAlertHost [data-retry="account-save"]') is not None)

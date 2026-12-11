@@ -64,7 +64,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v96">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v97">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
@@ -82,8 +82,11 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   ok('V93-08 예약 상시 고지(제공 기간·취소·환불)', /id="bookInfo93"/.test(HTML) &&
     /id="bookInfoTerm93"/.test(HTML) && /id="bookInfoRefund93"/.test(HTML));
   ok('V93-09 홈 하단 사업자 푸터', /id="homeBiz93"/.test(HTML) && /225-05-54959/.test(HTML) && /제 2026-경기파주-4962 호/.test(HTML));
+  /* v97 · 대표님이 정한 브랜드 문구("불필요한 중개 거품")는 허용한다 —
+     금지하는 것은 스스로를 중개 플랫폼·중개 서비스로 소개하거나 직거래를 권하는 표현. */
   ok('V93-10 C2C·수수료 배분 표현 없음(공개 문구)',
-    !/중개\s*플랫폼/.test(HTML) && !/중개\s*서비스/.test(HTML) && !/직거래\(수수료 우회\)/.test(HTML) && !/중개 거품/.test(HTML));
+    !/중개\s*플랫폼/.test(HTML) && !/중개\s*서비스/.test(HTML) && !/직거래\(수수료 우회\)/.test(HTML) &&
+    /불필요한 중개 거품/.test(HTML));
   ok('V93-11 약관 서비스 = 직접 판매·제공', /1:1 방문 운동 60분 프로그램을 직접 판매·제공하는 사업자입니다/.test(HTML));
   ok('V93-12 달력 CSS', /\.cal93-day/.test(CSS) && /\.cal93-dots i\.is-book/.test(CSS) && /\.cal93-day\.is-closed/.test(CSS));
   ok('V93-13 결제 화면 고지 CSS', /\.pinfo93\{/.test(CSS) && /\.p94-card\{/.test(CSS));

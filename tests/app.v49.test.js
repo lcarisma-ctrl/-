@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v96', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v97', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v48 로빙·인쇄 훅 유지(v50)', !!w.__ttokttokRoving && w.__ttokttokRoving.version === 'v49' &&
     !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.runner === 'function');
@@ -114,7 +114,7 @@ async function run() {
     const h = c.querySelector('.t-fav');
     return h && h.parentElement === c && !h.closest('.t-open');
   }));
-  ok('B8 카드 안 조작 요소는 열기 버튼 + 하트 둘뿐', cards().every((c) => c.querySelectorAll('button').length === 2));
+  ok('B8 카드 안 조작 요소는 열기·하트·바로 예약 셋뿐(v97)', cards().every((c) => c.querySelectorAll('button').length === 3));
   ok('B9 중첩 인터랙티브 0(훅으로 센 값)', w.__ttokttokRoving.nestedButtons() === 0, w.__ttokttokRoving.nestedButtons());
   ok('B10 전 화면에 role=button 안 버튼 0', (function () {
     const bad = [];

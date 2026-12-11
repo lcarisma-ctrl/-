@@ -87,7 +87,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v79', /<meta name="app-version" content="v96">/.test(HTML));
+  ok('V61-01 meta v79', /<meta name="app-version" content="v97">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   /* v79 — 죽은 Supabase 주소를 더 이상 부르지 않고, 국내 OTP 서버만 본다. */

@@ -1,0 +1,48 @@
+from playwright.sync_api import sync_playwright
+import pathlib
+base = "file://" + str(pathlib.Path("/workspace/work/ttokttok-v80/index.html").resolve())
+OUT = "/workspace/downloads/ttokttok-v97"
+with sync_playwright() as p:
+    b = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files"])
+    def new(w, h, mob=False):
+        ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, is_mobile=mob, has_touch=mob, locale="ko-KR")
+        ctx.add_init_script("try{localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}")
+        pg = ctx.new_page()
+        pg.goto(base + "?intro=0&skipTutorial=1", wait_until="load", timeout=60000)
+        pg.wait_for_timeout(1400)
+        pg.evaluate("""() => { const g=document.getElementById('entryGate'); if(g){ g.style.display='none'; g.classList.remove('is-open'); } document.body.classList.remove('gate-open'); }""")
+        pg.wait_for_timeout(400)
+        return ctx, pg
+    ctx, pg = new(390, 844, True)
+    pg.screenshot(path=OUT + "/97-01-홈-안심레일-390.png")
+    pg.evaluate("window.__ttokNav.go('mypage')"); pg.wait_for_timeout(700)
+    pg.screenshot(path=OUT + "/97-02-마이페이지-390.png")
+    pg.evaluate("window.__ttokNav.go('product')"); pg.wait_for_timeout(500)
+    pg.screenshot(path=OUT + "/97-03-상품-10회권-390.png")
+    pg.evaluate("document.querySelector('#p97Buy').click()"); pg.wait_for_timeout(500)
+    pg.screenshot(path=OUT + "/97-04-10회권-구매시트-390.png")
+    pg.evaluate("document.querySelector('#ps97Buy').click()"); pg.wait_for_timeout(700)
+    pg.screenshot(path=OUT + "/97-05-10회권-등록완료-390.png")
+    pg.evaluate("document.querySelector('#ps97GoMypage').click()"); pg.wait_for_timeout(800)
+    pg.screenshot(path=OUT + "/97-06-구매후-마이페이지-390.png")
+    pg.evaluate("window.__ttokNav.go('teachers')"); pg.wait_for_timeout(900)
+    pg.screenshot(path=OUT + "/97-07-선생님찾기-랭킹-390.png")
+    pg.evaluate("window.__ttokNav.go('chat')"); pg.wait_for_timeout(600)
+    pg.screenshot(path=OUT + "/97-08-채팅-담당선생님-390.png")
+    pg.evaluate("document.querySelector('#chat97People .ch97-row').click()"); pg.wait_for_timeout(600)
+    pg.screenshot(path=OUT + "/97-09-1대1대화방-390.png")
+    ctx.close()
+
+    ctx, pg = new(320, 568, True)
+    pg.screenshot(path=OUT + "/97-10-홈-320.png")
+    pg.evaluate("window.__ttokNav.go('mypage')"); pg.wait_for_timeout(700)
+    pg.screenshot(path=OUT + "/97-11-마이페이지-320.png")
+    ctx.close()
+
+    ctx, pg = new(1280, 900)
+    pg.screenshot(path=OUT + "/97-12-홈-1280.png")
+    pg.evaluate("window.__ttokNav.go('teachers')"); pg.wait_for_timeout(800)
+    pg.screenshot(path=OUT + "/97-13-선생님찾기-1280.png")
+    ctx.close()
+    b.close()
+print("ok")

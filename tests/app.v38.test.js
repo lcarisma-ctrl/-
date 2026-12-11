@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v96' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v97' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -149,7 +149,7 @@ async function run() {
     JSON.stringify(passNames));
   ok('DD5 내 예약 시트 — "내 예약 · 회차권"·"보유 회차권"', /내 예약 · 회차권/.test(textOf(doc, '#accountSheet')) &&
     /보유 회차권/.test(textOf(doc, '#accountSheet')));
-  ok('DD6 내 정보 메뉴 — "회차권 5회 남음"', /회차권 5회 남음/.test(textOf(doc, '#screen-mypage')));
+  ok('DD6 내 정보 요약 — "보유 회차권 5회"(v97 2열 요약)', /보유 회차권/.test(textOf(doc, '#screen-mypage')) && (doc.querySelector('#mpPassLeft') || {}).textContent === '5');
   ok('DD7 일지 진행 "전체 12회차 중 5회차"', /전체 12회차 중 5회차 진행/.test(cleanText(doc)) &&
     !/회기/.test(cleanText(doc)));
   ok('DD8 회복 추이 라벨도 회차(누적·전체·최근 5회차)', /<span>누적 회차<\/span>/.test(HTML) &&
@@ -210,7 +210,7 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 470000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 480000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;

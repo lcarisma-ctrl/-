@@ -21,8 +21,12 @@ MEAS = r"""
 () => {
   const cards = [...document.querySelectorAll('#teacherList .teacher')].filter((c) => !c.classList.contains('is-skel'));
   if (!cards.length) return null;
-  const hs = cards.map((c) => c.getBoundingClientRect().height);
-  return { n: hs.length, avg: Math.round(hs.reduce((a, b) => a + b, 0) / hs.length * 10) / 10,
+  const hs = cards.map((c) => c.getBoundingClientRect().height).filter((h) => h > 1);
+  const list = document.getElementById('teacherList');
+  const listH = list.getBoundingClientRect().height;
+  const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+  const per = hs.length ? (listH - gap * (hs.length - 1)) / hs.length : 0;
+  return { n: hs.length, avg: Math.round(per * 10) / 10, listH: Math.round(listH), gap,
            min: Math.round(Math.min(...hs)), max: Math.round(Math.max(...hs)) };
 }
 """

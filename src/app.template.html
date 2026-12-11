@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v96">
+<meta name="app-version" content="v97">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1418,19 +1418,12 @@ body.on-home .ah-home{display:flex}
 .screen.mypage-v6{padding:0 0 18px;background:linear-gradient(180deg,var(--surface-3) 0%,var(--bg) 360px)}
 .mp-top{padding:34px 20px 22px}
 .mp-top-row{display:flex;align-items:flex-start;gap:8px}
-.mp-text{flex:1;min-width:0}
-.mp-eyebrow{font-size:var(--fs-20);font-weight:800;letter-spacing:-.05em;color:var(--ink-0);line-height:1.45}
-.mp-eyebrow b{font-weight:800}
-.mp-title{margin-top:1px;font-size:var(--fs-20);font-weight:800;letter-spacing:-.05em;line-height:1.45;color:var(--ink-0)}
-.mp-title .hh-hl{color:var(--ink-link)}
 .mp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:14px;font-size:var(--fs-14h);color:var(--ink-3);letter-spacing:-.03em}
 .mp-meta button{font-size:var(--fs-14h);font-weight:700;color:var(--ink-blue-8);padding:2px 0;letter-spacing:-.03em}
 .mp-meta button:active{opacity:.66}
 .mp-meta b{font-weight:800}
 .mp-meta .sep{color:var(--ink-faint)}
 .mp-guide-link{display:inline-block;margin-top:9px;font-size:var(--fs-14);color:var(--text-caption);text-decoration:underline;text-underline-offset:3px}
-.mp-symbol{width:104px;height:92px;flex:0 0 104px;display:flex;align-items:center;justify-content:center}
-.mp-symbol-svg{width:104px;height:94px}
 .mp-banner{display:flex;align-items:center;gap:7px;width:100%;margin-top:16px;padding:16px;background:var(--tint-blue-2);border-radius:14px;
   font-size:var(--fs-16);font-weight:600;letter-spacing:-.035em;color:var(--ink-2);text-align:left;line-height:1.4}
 .mp-banner b{font-weight:800}
@@ -1784,7 +1777,7 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 
 .hh-title,.hp-title,.hpc-name,.t-name,.sheet-name,.card-head h2,.done h2,.page-head h1,
 .sum-row b,.sheet-rating b,.price-row b,.wallet-card b,.book-total b,
-.mp-eyebrow,.mp-title,.mp-row,.tp-hero h2,.admin-card b{letter-spacing:-.025em}
+.mp-row,.tp-hero h2,.admin-card b{letter-spacing:-.025em}
 .rating b,.sum-row b,.trust-strip b,.sheet-rating b,.wallet-card b,
 .book-total b,.dday-card b,.mtk-label,.tp-settle b{font-variant-numeric:tabular-nums}
 
@@ -1974,7 +1967,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .t-name{font-size:var(--fs-18);line-height:1.35;letter-spacing:-.03em}
 .t-meta{font-size:var(--fs-13h);line-height:1.5}
 .tag{font-size:var(--fs-13);padding:4px 9px}
-.mp-eyebrow,.mp-title{font-size:var(--fs-title);line-height:1.4;letter-spacing:-.04em}
 .mp-meta{margin-top:var(--sp-4);font-size:var(--fs-body);letter-spacing:-.025em}
 .mp-meta button{font-size:var(--fs-body)}
 .mp-row{font-size:var(--fs-18);letter-spacing:-.03em}
@@ -2354,7 +2346,7 @@ button:disabled,[aria-disabled="true"]{cursor:not-allowed}
 .fine{font-size:var(--t-micro);line-height:1.6;color:var(--text-caption);margin:16px 2px 0;letter-spacing:-.01em}
 
 /* ─── */
-.hh-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,.mp-title,.mp-eyebrow,
+.hh-title,.page-head h1,.sheet-title,.sheet-name,.wstep-title,
 .intro-word,.done h2,.tp-hero h2,.gate-cta,.hh-cta,.intro-word span{
   letter-spacing:-.028em
 }
@@ -2732,7 +2724,7 @@ body.is-scrolled .app-header{box-shadow:0 10px 26px -24px var(--shade-navy-4);bo
 */
 p,.fine,.sheet-desc,.sheet-copy,.faq-a,.terms-body,.review-card p,.empty p,.admin-meta,
 .hh-title,.wstep-sub,.sec-sub,.mp-fine,.pay-note{text-wrap:pretty}
-h1,h2,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title{text-wrap:balance}
+h1,h2,.hh-title,.wstep-title,.sec-title,.sheet-title{text-wrap:balance}
 /* 숫자·단위가 붙은 값은 자리폭을 고정해 세로로 흔들리지 않게 */
 .sum-row > b,.sum-line > b,.adm-n,.adm-r,.total b,.book-total b,.settle-cell b{font-variant-numeric:tabular-nums}
 
@@ -3299,7 +3291,6 @@ body .segmented.has-thumb button:not(.is-on){border-color:transparent!important}
   .seg-thumb,.rail-dots i{transition:none!important}
 }
 /* 24-7. 설정 — 내 정보 상단 톱니바퀴와 설정 시트(화면 표시·계정·안내 한곳) */
-.mp-aside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mp-gear{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-3);box-shadow:var(--elev-1);
   transition:transform .12s var(--ease),background .15s var(--ease)}
@@ -3866,7 +3857,7 @@ body{
   letter-spacing:-.015em;
   font-feature-settings:"ss01" on;
 }
-h1,h2,h3,h4,.hh-title,.wstep-title,.sec-title,.mp-title,.sheet-title,.page-head h1,.card-head h2,.tp-name,.p-name{
+h1,h2,h3,h4,.hh-title,.wstep-title,.sec-title,.sheet-title,.page-head h1,.card-head h2,.tp-name,.p-name{
   letter-spacing:-.038em;
   line-height:1.3;
 }
@@ -4036,14 +4027,6 @@ body .chip:disabled,body .pick:disabled{color:var(--ink-faint)!important;backgro
 body.on-mypage #appHeader{display:flex}
 #screen-mypage .mp-top{background:var(--surface);border:1px solid var(--line-card);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:20px;margin-top:0}
 #screen-mypage .mp-top-row{align-items:flex-start;gap:12px}
-#screen-mypage .mp-aside{flex-direction:row;align-items:center;gap:8px}
-#screen-mypage .mp-eyebrow{font-size:calc(13px * var(--fs-scale));font-weight:600;color:var(--ink-caption);letter-spacing:-.01em;margin-bottom:5px}
-#screen-mypage .mp-eyebrow b{font-weight:800;color:var(--ink)}
-#screen-mypage .mp-title{font-size:calc(21px * var(--fs-scale));font-weight:800;letter-spacing:-.045em;line-height:1.3;color:var(--ink-title)}
-#screen-mypage .mp-title .hh-hl{color:var(--ink-link)}
-#screen-mypage .mp-aside{gap:8px;display:flex;align-items:center;flex-direction:row;flex:0 0 auto}
-#screen-mypage .mp-symbol{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--tint-teal);display:flex;align-items:center;justify-content:center;overflow:hidden}
-#screen-mypage .mp-symbol-svg{width:34px;height:31px}
 #screen-mypage .mp-gear{width:38px;height:38px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-card);color:var(--ink-3)}
 #screen-mypage .mp-gear .ic{width:18px;height:18px}
 #screen-mypage .mp-meta{display:grid;grid-template-columns:1fr 1px 1fr;align-items:stretch;gap:0;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-card)}
@@ -4382,7 +4365,7 @@ body .teacher:active{transform:scale(.99)}
 .card-head h2{font-size:calc(17px * var(--fs-scale));font-weight:700;letter-spacing:-.02em;color:var(--ink-title)}
 .card-head > span,.card-head .tag-example{font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);letter-spacing:0;font-weight:500}
 .fine,.fs-micro{font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);line-height:1.6;letter-spacing:-.005em}
-.hh-title,.mp-title,h1,h2,h3,.sheet-title,.sec-title{letter-spacing:-.03em}
+.hh-title,h1,h2,h3,.sheet-title,.sec-title{letter-spacing:-.03em}
 
 /* 35-3. 바 — 애플식 반투명 유리 */
 .app-header{
@@ -4523,15 +4506,11 @@ body .teacher .t-foot{border-top:1px solid var(--line-2)}
 .t-tags .tag{background:var(--surface-2)!important;color:var(--ink-caption)!important}
 
 /* 35-8. 내 정보 — 큰 인사 한 줄, 아래는 조용한 목록 */
-#screen-mypage .mp-symbol{display:none}
 #screen-mypage .mp-guide-link{background:transparent;border:0;border-radius:0;padding:0;margin-top:12px;
   font-size:calc(14px * var(--fs-scale));font-weight:600;color:var(--ink-caption);text-decoration:none;
   min-height:44px;display:inline-flex;align-items:center;padding:8px 0}
 .mp-top{padding:26px 20px 16px}
 .mp-top-row{align-items:center}
-.mp-eyebrow{font-size:calc(14px * var(--fs-scale));color:var(--ink-caption);letter-spacing:-.01em}
-.mp-eyebrow b{color:var(--ink-2);font-weight:700}
-.mp-title{font-size:calc(25px * var(--fs-scale));font-weight:800;letter-spacing:-.03em;line-height:1.36;color:var(--ink-title)}
 .mp-gear{background:var(--surface);border:0;box-shadow:var(--sh-card);border-radius:50%;width:44px;height:44px}
 .mp-meta{font-size:calc(14px * var(--fs-scale));color:var(--ink-caption)}
 .mp-meta button{color:inherit}
@@ -6565,6 +6544,177 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 .stl96 .chip{flex:0 0 auto;min-height:44px;font-size:var(--t-micro);white-space:nowrap}
 .stl96-page{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px}
 .stl96-page p{margin:0;text-align:center;font-size:var(--t-micro);font-weight:700;color:var(--ink-caption);font-variant-numeric:tabular-nums}
+
+/* ══════════════════════════════════════════════════════════════════
+   v97 · 쏘카식 마이페이지 · 홈 안심 레일 · 10회권 · 선생님 찾기 · 1:1 대화방
+   ─ 여백 4·8·12·16·24, 글자 11·13·15·17·20·24, 모서리 16, 구분선 1px으로 통일한다.
+   ══════════════════════════════════════════════════════════════════ */
+/* 1) 홈 상단 레일 — 사진/아이콘 + 한 줄 카드 3장. 자동으로 넘기지 않는다(손으로만) */
+.hs97{margin:0 0 var(--sp-3)}
+.hs97-track{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:var(--sp-2h);
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding-left:0;
+  padding:2px 0 var(--sp-1);margin:0}
+.hs97-track::-webkit-scrollbar{display:none}
+.hs97-card{scroll-snap-align:start;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;
+  gap:var(--sp-3);min-height:96px;padding:var(--sp-3h);border:0;text-align:left;border-radius:var(--r-md);background:var(--surface);
+  box-shadow:0 1px 2px var(--shade-1),0 10px 24px -18px var(--shade-navy-1)}
+.hs97-body{min-width:0}
+.hs97-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;
+  background:var(--tint-blue);color:var(--blue)}
+.hs97-ico .ic{width:22px;height:22px}
+.hs97-ico.is-teal{background:var(--tint-teal);color:var(--ink-teal)}
+.hs97-ico.is-amber{background:var(--tint-amber);color:var(--ink-amber)}
+.hs97-t,.hs97-k,.hs97-d{display:block}
+.hs97-k{margin:0 0 2px;font-size:var(--fs-11);font-weight:800;color:var(--ink-caption);letter-spacing:-.01em}
+.hs97-t{margin:0;font-size:var(--fs-15);font-weight:800;color:var(--ink);letter-spacing:-.02em;
+  line-height:1.3}
+.hs97-t b{font-variant-numeric:tabular-nums}
+.hs97-d{margin:3px 0 0;font-size:var(--fs-13);font-weight:600;color:var(--ink-caption);letter-spacing:-.01em;
+  line-height:1.35;word-break:keep-all}
+.hs97-dots{display:flex;align-items:center;justify-content:center;gap:0;margin-top:var(--sp-1)}
+/* 점은 작게 보이되 손가락 영역은 44px(세로)로 잡는다 */
+.hs97-dot{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;
+  padding:0;border:0;background:none}
+.hs97-dot-i{display:block;width:6px;height:6px;border-radius:var(--r-pill);background:var(--line-strong-2);transition:width .2s,background .2s}
+.hs97-dot.is-on .hs97-dot-i{width:18px;background:var(--blue)}
+/* 카드 아래 — 예약 CTA · 2×2 바로가기 */
+.hs97-phil{margin:var(--sp-2) 2px 0;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption);line-height:1.5;letter-spacing:-.01em}
+.hs97-phil b{font-weight:800;color:var(--ink-2)}
+.hs97-cta{margin-top:var(--sp-3)}
+.hs97-buy{margin-top:var(--sp-2);min-height:44px;font-size:var(--fs-13)}
+
+/* 2) 마이페이지 — 헤더(프로필 요약 · 아이콘 3개) · 2열 요약 · 이용내역 한 줄 · 장소 */
+.mp97-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3)}
+.mp97-me{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.mp97-av{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:var(--r-md);
+  background:var(--tint-blue);color:var(--blue);font-size:var(--fs-17);font-weight:800;overflow:hidden}
+.mp97-av svg{width:48px;height:48px}
+.mp97-id{min-width:0}
+.mp97-id h1,.mp97-id b{display:block;margin:0;font-size:var(--fs-17);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.mp97-role{display:block;margin-top:2px;font-size:var(--fs-11);font-weight:700;color:var(--ink-caption);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp97-icons{display:flex;align-items:center;gap:var(--sp-1)}
+.mp97-ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;
+  border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-2)}
+.mp97-ico .ic{width:20px;height:20px}
+.mp97-dot{position:absolute;top:5px;right:6px;min-width:8px;height:8px;padding:0 3px;border-radius:var(--r-pill);
+  background:var(--rose);color:var(--on-dark);font-size:var(--fs-9);font-weight:800;line-height:8px;text-align:center}
+.mp97-sum{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:var(--sp-4)}
+.mp97-cell{display:flex;flex-direction:column;gap:4px;padding:var(--sp-3);border:0;text-align:left;
+  border-radius:var(--r-sm);background:var(--surface-2)}
+.mp97-cell span{font-size:var(--fs-11);font-weight:700;color:var(--ink-caption)}
+.mp97-cell b{display:flex;align-items:baseline;gap:2px;font-size:var(--fs-20);font-weight:800;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mp97-cell b em{margin-left:2px;font-size:var(--fs-13);font-style:normal;font-weight:700;color:var(--ink-caption)}
+.mp97-bar{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:48px;margin-top:var(--sp-2);
+  padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);background:var(--surface-2);text-align:left}
+.mp97-bar-k{font-size:var(--fs-13);font-weight:800;color:var(--ink)}
+.mp97-bar-v{margin-left:auto;font-size:var(--fs-13);font-weight:700;color:var(--ink-caption);font-variant-numeric:tabular-nums}
+.mp97-bar .chev{color:var(--ink-faint)}
+.mp97-place{display:flex;align-items:center;gap:var(--sp-3);width:100%;margin-top:var(--sp-2);padding:var(--sp-3);
+  border:1px solid var(--line-tint);border-radius:var(--r-sm);background:var(--surface);text-align:left}
+.mp97-place-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-sm);
+  background:var(--tint-blue);color:var(--blue)}
+.mp97-place-ico .ic{width:18px;height:18px}
+.mp97-place-t{min-width:0}
+.mp97-place-t b{display:block;font-size:var(--fs-13);font-weight:800;color:var(--ink)}
+.mp97-place-t small{display:block;margin-top:2px;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp97-place .chev{margin-left:auto;color:var(--ink-faint)}
+/* 하단 — 고객센터 | 공지사항 | 약관·환불 작은 글씨 링크(큰 카드 나열 제거) */
+.mp97-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2);
+  margin:var(--sp-5) 0 var(--sp-2)}
+.mp97-links button,.mp97-links a{border:0;background:none;padding:var(--sp-1) 2px;font-size:var(--fs-12);
+  font-weight:700;color:var(--ink-caption);text-decoration:none}
+.mp97-links span[aria-hidden]{color:var(--line-strong-2);font-size:var(--fs-11)}
+.mp97-links2{margin-top:var(--sp-2)}
+.mp97-links2 button,.mp97-links2 a{font-size:var(--fs-12);font-weight:700;color:var(--ink-caption)}
+.mypage-v6 .mp-consult{margin-top:var(--sp-2);font-size:var(--fs-11)}
+/* v97 · '고객센터·문의' 탭에서만 보이는 카드 목록 — 기본 탭은 요약·메뉴·하단 링크만 */
+#screen-mypage[data-s88-tab="info"] .mp-sec-title,
+#screen-mypage[data-s88-tab="info"] .cs-center,
+#screen-mypage[data-s88-tab="info"] #callBookingCard{display:none}
+
+/* 3) 선생님 찾기 — 추천 랭킹 레일 · 조건 한 줄 · 카드 안 예약 버튼 */
+.pk97-rank{position:absolute;top:var(--sp-2);left:var(--sp-2);min-width:22px;height:22px;padding:0 6px;
+  border-radius:var(--r-pill);background:var(--navy-800);color:var(--on-dark);font-size:var(--fs-11);
+  font-weight:800;line-height:22px;text-align:center}
+.pk97-rank.is-1{background:var(--amber-3);color:var(--navy-900)}
+.cond97{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.cond97>span{font-size:var(--fs-11);font-weight:700;color:var(--ink-caption)}
+.cond97 .chip{min-height:32px;padding:0 var(--sp-2h);font-size:var(--fs-11)}
+.cond97-chip{pointer-events:none}
+.cond97-phil{margin:var(--sp-2) 2px var(--sp-1);font-size:var(--fs-11);font-weight:600;color:var(--ink-caption);line-height:1.5;letter-spacing:-.01em}
+.cond97-phil b{font-weight:800;color:var(--ink-2)}
+#chat97People{padding:2px var(--sp-4)}
+.ch97-empty{margin:var(--sp-3) 0}
+.t97-avwrap{position:relative;flex:0 0 64px;width:64px;height:64px;border-radius:var(--r-md);overflow:hidden;
+  background:var(--tint-slate)}
+.t97-avwrap svg{width:100%;height:100%}
+.t97-lic{position:absolute;right:3px;bottom:3px;padding:1px 5px;border-radius:var(--r-pill);
+  background:var(--navy-800);color:var(--on-dark);font-size:var(--fs-9);font-weight:800;letter-spacing:.02em}
+.t97-book{margin-left:auto;flex:0 0 auto;min-height:40px;padding:0 var(--sp-3);border:0;border-radius:var(--r-sm);
+  background:var(--navy-800);color:var(--on-dark);font-size:var(--fs-13);font-weight:800}
+.t97-book[disabled]{background:var(--surface-3);color:var(--ink-faint)}
+.t97-back{display:inline-flex;align-items:center;gap:2px;min-height:32px;border:0;background:none;
+  padding:0 var(--sp-1) 0 0;color:var(--ink-caption);font-size:var(--fs-13);font-weight:700}
+.t97-back .ic{width:16px;height:16px}
+.t94-head-row .t97-back{order:-1;margin-right:auto}
+.t94-head-row h1{flex:1}
+.t94-head-row .t94-count{flex:0 0 auto}
+#teacherList .t97-avwrap{z-index:2}
+#teacherList .t97-book{position:relative;z-index:2}
+#teacherList .t94-foot{display:flex;align-items:center;gap:var(--sp-2)}
+#teacherList .t94-foot .t94-now{margin-left:0}
+
+/* 4) 1:1 대화방 — 담당 선생님 목록 · 예약/안내 카드 첨부 */
+.ch97-sec{margin-top:var(--sp-4)}
+.ch97-row{display:flex;align-items:center;gap:var(--sp-3);width:100%;padding:var(--sp-3) 0;border:0;
+  border-bottom:1px solid var(--line-tint);background:none;text-align:left}
+.ch97-row:last-child{border-bottom:0}
+.ch97-av{flex:0 0 44px;width:44px;height:44px;border-radius:var(--r-pill);overflow:hidden;background:var(--tint-slate)}
+.ch97-av svg{width:100%;height:100%}
+.ch97-b{min-width:0;flex:1}
+.ch97-b b{display:block;font-size:var(--fs-15);font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.ch97-b small{display:block;margin-top:2px;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch97-m{flex:0 0 auto;text-align:right}
+.ch97-m small{display:block;font-size:var(--fs-11);font-weight:600;color:var(--ink-faint)}
+.ch97-n{display:inline-block;min-width:18px;height:18px;margin-top:3px;padding:0 5px;border-radius:var(--r-pill);
+  background:var(--rose);color:var(--on-dark);font-size:var(--fs-11);font-weight:800;line-height:18px;text-align:center}
+.ch97-att{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
+.ch97-att button{min-height:36px;padding:0 var(--sp-3);border:1px solid var(--line-tint-blue);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ink-blue-3);font-size:var(--fs-11);font-weight:700}
+
+/* 5) 예약 주소 입력 — 주소 검색 버튼 + 지도 미리보기(카카오 SDK 없으면 숨김) */
+.addr97{display:flex;align-items:stretch;gap:var(--sp-2)}
+.addr97 .input{flex:1;min-width:0}
+.addr97-btn{flex:0 0 auto;min-height:48px;white-space:nowrap;gap:4px}
+.addr97-btn .ic{width:16px;height:16px}
+.addr97-map{width:100%;height:132px;margin-top:var(--sp-2);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-3)}
+.addr97-note{margin:var(--sp-2) 0 0;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption)}
+
+/* 6) 10회권 구매 시트 */.ps97-head{padding:var(--sp-2) 0 var(--sp-3)}
+.ps97-name{margin:0;font-size:var(--fs-17);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.ps97-price{margin:var(--sp-2) 0 0;font-size:var(--fs-24);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ps97-price small{margin-left:var(--sp-2);font-size:var(--fs-13);font-weight:700;color:var(--ink-caption)}
+.ps97-rows{margin-top:var(--sp-3);border-top:1px solid var(--line-tint)}
+.ps97-r{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2h) 0;
+  border-bottom:1px solid var(--line-tint);font-size:var(--fs-13)}
+.ps97-r span{font-weight:600;color:var(--ink-caption)}
+.ps97-r b{font-weight:800;color:var(--ink);text-align:right}
+.ps97-r b.is-point{color:var(--ink-teal)}
+.ps97-note{margin:var(--sp-3) 0 0;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption);line-height:1.55}
+.ps97-pays{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:var(--sp-3)}
+.ps97-pay{min-height:52px;border:1px solid var(--line-tint);border-radius:var(--r-sm);background:var(--surface);
+  font-size:var(--fs-13);font-weight:800;color:var(--ink)}
+.ps97-pay.is-on{border-color:var(--line-blue-2);background:var(--tint-blue);color:var(--ink-blue-3)}
+.ps97-done{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);padding:var(--sp-3);
+  border-radius:var(--r-sm);background:var(--tint-teal);color:var(--ink-teal);font-size:var(--fs-13);font-weight:700}
+@media(min-width:600px){
+  .hs97-track{grid-auto-columns:32%}
+}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -6783,6 +6933,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v81 · 첫 화면 다이어트 — 핵심 행동 하나 + 가로 카드 슬라이드 3장 + 지원 한 줄.
            자세한 화면(.home-body)은 '자세히 보기'로 접는다(대표 피드백 2026-12-07 21:22). -->
       <div id="homeSimple81" hidden>
+        <!-- v97 · 홈 맨 위 안심·회차권 레일 — 사진/아이콘 + 한 줄 카드 3장을 손으로만 넘긴다.
+             카드 아래에 예약 CTA → 2×2 바로가기 → 10회권 구매 순서로 놓는다(대표 지시 2026-12-11 08:38). -->
+        <section class="hs97" id="hs97" aria-label="안심하고 받으세요">
+          <div class="hs97-track" id="hs97Track"></div>
+          <div class="hs97-dots" id="hs97Dots" role="tablist" aria-label="안내 카드"></div>
+          <p class="hs97-phil">센터·기관이 아니라 <b>어떤 선생님이 돕느냐</b>가 중요합니다 · 불필요한 중개 거품을 줄인 합리적 단가</p>
+        </section>
+        <button class="btn btn-navy h81-cta hs97-cta" type="button" data-book="eval">방문 재활 신청</button>
+        <!-- v94 · 가격은 첫 화면에서 빼고 상품 안내 페이지에서만 보여 준다. -->
+        <p class="h81-sub h94-sub">첫 방문 1:1 평가 무료 · 회당 60분 방문</p>
+
+        <!-- v94 · 바로가기 2×2 — 홈에서 가장 많이 쓰는 네 가지 동작만 / v97에서 카드 바로 아래로 올렸다 -->
+        <nav class="h81-quick h94-quick" aria-label="바로 가기">
+          <button class="h81-q" type="button" data-book="eval">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <span>방문 운동 예약</span>
+          </button>
+          <button class="h81-q" type="button" data-go="teachers">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+            <span>선생님 찾기</span>
+          </button>
+          <button class="h81-q" type="button" data-go="booking">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-ticket"/></svg></span>
+            <span>내 예약·회차권</span>
+          </button>
+          <button class="h81-q" type="button" data-go="chat">
+            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
+            <span>상담·문의</span>
+          </button>
+        </nav>
+        <!-- v97 · 첫 회차권 상품 — 10회권 900,000원(회당 90,000원)과 45,000P 적립을 홈에서 바로 연다 -->
+        <button class="btn btn-outline hs97-buy" type="button" id="hs97Buy" data-buy97="p10">
+          <svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg><span id="hs97BuyLabel">10회권 구매하기 · 45,000P 적립</span>
+        </button>
+
         <section class="h81-hero h83-hero" aria-labelledby="h81Title">
           <figure class="h83-band" aria-label="집에서 어르신의 팔을 잡고 재활 운동을 돕는 방문 재활 선생님">
             <img src="assets/hero-v62.jpg" alt="" loading="eager" decoding="async">
@@ -6790,9 +6975,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </figure>
           <p class="h81-eyebrow">똑똑쌤 · 방문재활</p>
           <h1 class="h81-title" id="h81Title">집에서 만나는<br>검증된 방문재활</h1>
-          <button class="btn btn-navy h81-cta" type="button" data-book="eval">방문 재활 신청</button>
-          <!-- v94 · 가격은 첫 화면에서 빼고 상품 안내 페이지에서만 보여 준다. -->
-          <p class="h81-sub h94-sub">첫 방문 1:1 평가 무료 · 회당 60분 방문</p>
         </section>
 
         <!-- v88 · 홈 구역 탭 — 요약과 안내를 한 화면에 다 펼치지 않는다. 첫 화면은 핵심 행동만. -->
@@ -6864,25 +7046,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <div class="h82-track" id="h82NearTrack"></div>
         </section>
 
-        <!-- v94 · 바로가기 2×2 — 홈에서 가장 많이 쓰는 네 가지 동작만 -->
-        <nav class="h81-quick h94-quick" aria-label="바로 가기">
-          <button class="h81-q" type="button" data-book="eval">
-            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-calendar"/></svg></span>
-            <span>방문 운동 예약</span>
-          </button>
-          <button class="h81-q" type="button" data-go="teachers">
-            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
-            <span>선생님 찾기</span>
-          </button>
-          <button class="h81-q" type="button" data-go="booking">
-            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-ticket"/></svg></span>
-            <span>내 예약·회차권</span>
-          </button>
-          <button class="h81-q" type="button" data-go="chat">
-            <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
-            <span>상담·문의</span>
-          </button>
-        </nav>
+        <!-- v97 · 2×2 바로가기는 카드 아래로 올렸다(중복 제거) -->
 
         <section class="h81-carousel" aria-label="내 요약">
           <div class="h81-track" id="h81Track"></div>
@@ -7074,10 +7238,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
            긴 안내 문단·중복 지표 박스를 걷어내고, 첫 화면에 첫 선생님 카드가 보이게 했다. -->
       <div class="page-head t94-head">
         <div class="t94-head-row">
+          <button class="p94-back t97-back" type="button" id="teacherBack97" aria-label="뒤로 가기">
+            <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg><span>뒤로</span>
+          </button>
           <h1>선생님 찾기</h1>
           <span class="t94-count" id="teacherCount94" role="status" aria-live="polite">8명</span>
         </div>
-        <p>지역·증상으로 찾고, 카드를 눌러 바로 예약하세요.</p>
+        <p>어떤 전문가를 찾으세요? 지역·증상으로 찾고, 카드에서 바로 예약하세요.</p>
       </div>
       <!-- v92 · 둘러보기에서는 시드 선생님이 실제 배정 가능한 사람처럼 보이지 않게 한 줄로 구분 -->
       <p class="g92-demo-note" id="teacherDemo92" hidden><span class="g92-ex-badge">시연용 예시</span> 지금 보이는 프로필은 예시예요. 가입하고 지역을 고르면 실제 배정 선생님을 안내해 드려요.</p>
@@ -7189,6 +7356,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v48 · 로빙 탭인덱스: 목록 전체가 Tab 정지점 1개. 방향키로 카드 이동, Tab으로 다음 칸 -->
       <p class="sr-only" id="teacherListHint">선생님 목록입니다. 위·아래 방향키로 카드를 옮기고, Enter 키로 프로필을 엽니다. Tab 키를 누르면 목록을 나가 다음 항목으로 이동합니다.</p>
       <div class="s94-count" id="teacherResultCount94" role="status" aria-live="polite"></div>
+      <!-- v97 · 결과 위 '조건' 한 줄 — 적용된 검색·필터를 칩 하나로 읽고 지운다(바텀시트 팝업 최소화) -->
+      <div class="cond97" id="cond97" aria-label="찾기 조건"></div>
+      <p class="cond97-phil" id="cond97Phil">여러 곳에서 활동하는 <b>검증된 선생님</b>을 보호자가 직접 보고 고르세요. 불필요한 중개 거품은 줄이고 단가는 합리적으로.</p>
       <div id="teacherList" class="t88-list" role="group" aria-label="선생님 목록" aria-busy="false" aria-describedby="teacherListHint" aria-keyshortcuts="ArrowUp ArrowDown Home End Enter"></div>
       <!-- v89 · 목록은 한 줄 요약 카드 — 처음엔 5명, 나머지는 이 버튼으로 펼친다 -->
       <button class="t88-more" type="button" id="teacherMore88" aria-controls="teacherList" aria-expanded="false" hidden>
@@ -7318,7 +7488,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
             <div class="field" id="f-bookAddress">
               <label for="bookAddress">방문 주소 <span class="req-mark">*</span></label>
-              <input class="input" id="bookAddress" type="text" placeholder="예: 대치동 123-4, 101동 1203호" autocomplete="street-address" enterkeyhint="next">
+              <div class="addr97">
+                <input class="input" id="bookAddress" type="text" placeholder="예: 대치동 123-4, 101동 1203호" autocomplete="street-address" enterkeyhint="next">
+                <button class="btn btn-outline btn-sm addr97-btn" type="button" id="addrSearch97" aria-label="주소 검색으로 찾기">
+                  <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>주소 검색
+                </button>
+              </div>
+              <!-- v97 · 고른 주소를 지도에 콕 찍어 보여 준다(카카오 지도 SDK가 없으면 조용히 숨긴다) -->
+              <div class="addr97-map" id="addrMap97" role="img" aria-label="고른 주소 위치" hidden></div>
+              <p class="addr97-note" id="addr97Note" hidden></p>
               <p class="err">방문 주소를 입력해 주세요. (동·호수 포함)</p>
             </div>
 
@@ -7788,8 +7966,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <section class="screen" id="screen-chat" aria-label="채팅">
       <div class="page-head">
         <h1>채팅</h1>
-        <p>카카오톡·앱 상담을 한 곳에서 확인하세요.</p>
+        <p>담당 선생님·상담을 한 곳에서 확인하세요.</p>
       </div>
+      <!-- v97 · 1:1 대화방 — 담당 선생님을 먼저 보여 주고, 누르면 대화방이 열린다.
+           선생님 모드에서는 반대로 담당 보호자 목록이 뜼다(Javascript가 채운다). -->
+      <section class="sec ch97-sec" id="chat97PeopleSec" aria-labelledby="chat97PeopleTitle">
+        <div class="sec-head mb-6">
+          <h2 class="sec-title" id="chat97PeopleTitle">내 담당 선생님 <span class="fs-meta fw-700 c-blue" id="chat97PeopleCount"></span></h2>
+          <button class="sec-link" type="button" data-go="teachers">선생님 찾기</button>
+        </div>
+        <div class="card" id="chat97People"></div>
+      </section>
       <!-- v94 · 카카오톡은 홈 본문이 아니라 여기(채팅)와 우측 아래 FAB으로 — 상담 창구를 한 곳에 모은다. -->
       <a class="chat94-kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
         <span class="chat94-k-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
@@ -7827,32 +8014,52 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v46 · 넓은 화면: 왼쪽 = 내 정보·메뉴, 오른쪽 = 읽기 설정(글자 크기·테마) -->
       <div class="tt46-cols">
       <div class="tt46-col">
-      <div class="mp-top">
-        <div class="mp-top-row">
-          <div class="mp-text">
-            <p class="mp-eyebrow"><b id="mpName">현수</b> 님은 현재</p>
-            <h1 class="mp-title"><span class="hh-hl">건강한 회복</span> 중이에요</h1>
-          </div>
-          <div class="mp-aside">
-            <div class="mp-symbol" aria-hidden="true">
-              <svg viewBox="0 0 120 108" class="mp-symbol-svg">
-                <circle cx="62" cy="52" r="42" fill="var(--art-fill-2)"/>
-                <path d="M62 84V54" stroke="var(--stroke-teal)" stroke-width="5" stroke-linecap="round"/>
-                <path d="M62 62C48 62 39 53 39 40c14 0 23 9 23 22z" fill="var(--art-green)"/>
-                <path d="M62 56c14 0 23-9 23-22-14 0-23 9-23 22z" fill="var(--teal)"/>
-                <ellipse cx="62" cy="88" rx="19" ry="4" fill="var(--art-fill-4)"/>
-              </svg>
+      <div class="mp-top mp97">
+        <div class="mp-top-row mp97-row">
+          <div class="mp97-me">
+            <span class="mp97-av" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img"><circle cx="24" cy="24" r="48" fill="var(--tint-blue)"/><circle cx="24" cy="18.5" r="7" fill="var(--art-blue)"/><path d="M10 42c1.6-8 7.4-12 14-12s12.4 4 14 12z" fill="var(--art-blue)"/></svg>
+            </span>
+            <div class="mp97-id">
+              <h1 class="mp97-name" id="mpName">현수</h1>
+              <span class="mp97-role" id="mp97Role">보호자 · 방문재활</span>
             </div>
+          </div>
+          <!-- v97 · 우측 아이콘 3개(프로필·알림·설정) 한 줄 정렬 -->
+          <div class="mp97-icons">
+            <button class="mp97-ico" type="button" id="mpProfile97" aria-label="프로필">
+              <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
+            </button>
+            <button class="mp97-ico" type="button" id="mpBell97" aria-label="알림함" aria-haspopup="dialog" aria-controls="notifSheet">
+              <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+              <span class="mp97-dot" id="mpBell97n" hidden>0</span>
+            </button>
             <button class="mp-gear" type="button" id="mpSettings" aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet">
               <svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>
             </button>
           </div>
         </div>
-        <p class="mp-meta">
-          <button type="button" id="mpBookLink"><span>예약 내역</span> <b id="mpBookCount">1</b><em>건</em></button>
-          <span class="sep" aria-hidden="true"></span>
-          <button type="button" id="mpPassLink"><span>회차권</span> <b id="mpPassLeft">5</b><em>회 남음</em></button>
-        </p>
+        <!-- v97 · 한놈에 들어오는 2열 요약 — 회차권 잔여 · 적립 포인트 -->
+        <div class="mp97-sum">
+          <button class="mp97-cell" type="button" id="mpPassLink">
+            <span>보유 회차권</span><b><span id="mpPassLeft">5</span><em>회</em></b>
+          </button>
+          <button class="mp97-cell" type="button" id="mpPoint97">
+            <span>적립 포인트</span><b><span id="mpPoint97v">0</span><em>P</em></b>
+          </button>
+        </div>
+        <!-- v97 · 이용내역 1줄 가로 바 -->
+        <button class="mp97-bar" type="button" id="mpBookLink">
+          <span class="mp97-bar-k">이용내역</span>
+          <span class="mp97-bar-v"><b id="mpBookCount">3</b>회</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <!-- v97 · 내 장소·주소 관리 카드 -->
+        <button class="mp97-place" type="button" id="mpRegionRow">
+          <span class="mp97-place-ico" aria-hidden="true"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+          <span class="mp97-place-t"><b>내 장소 · 주소 관리</b><small id="mpPlace97">파주시 운정 · 방문 주소</small></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
         <button class="mp-guide-link" type="button" id="mpGuideLink">
           <span>이용 가이드</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
@@ -7874,10 +8081,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="mp-row" type="button" id="mpCouponRow">
           <span>쿠폰함</span>
           <span class="mp-badge" id="mpCouponCount">0</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpRegionRow">
-          <span>서비스 지역</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
         <button class="mp-row" type="button" id="mpPayRow">
@@ -7969,6 +8172,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </a>
 
       <p class="mp-fine">* 시연용 화면이에요. 결제·예약 정보는 이 브라우저에만 저장돼요.</p>
+      <!-- v97 · 하단 고정 링크 — 고객센터 | 공지사항 | 약관·환불 (큰 버튼·카드 나열 제거) -->
+      <nav class="mp97-links" aria-label="고객센터·공지·약관">
+        <button type="button" id="mp97Cs" data-cs-open="list">고객센터</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" id="mp97Notice">공지사항</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" id="mp97Terms">약관·환불</button>
+      </nav>
+      <div class="mp97-links mp97-links2" aria-label="문의·전화">
+        <button type="button" id="mp97Call">전화 예약 요청</button>
+        <span aria-hidden="true">|</span>
+        <a href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">카카오톡 상담</a>
+      </div>
       </div><!-- /tt46-col (프로필·메뉴) -->
       </div><!-- /tt46-cols -->
     </section>
@@ -8283,6 +8499,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v46 · 넓은 화면: 왼쪽 = 프로필·가능 시간·서류, 오른쪽 = 정산·설정 -->
       <div class="tt46-cols">
       <div class="tt46-col">
+      <!-- v97 · 선생님 마이페이지도 같은 위계 — 프로필 요약·아이콘 3개 / 2열 요약 / 이용내역 / 장소 -->
+      <div class="mp-top mp97" id="tpHead97"></div>
       <!-- v91 · 선생님 홈에 있던 프로필·심사 상세를 이곳으로 모았다 -->
       <div class="mt-14" id="tpHero"></div>
       <div class="mt-10" id="tpStatusCard"></div>
@@ -8370,6 +8588,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </button>
         </div>
         <p class="fine">* 시연용 화면이에요. 서류 심사·정산은 실제로 처리되지 않아요.</p>
+        <nav class="mp97-links" aria-label="고객센터·공지·약관">
+          <button type="button" data-cs-open="list">고객센터</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" id="tp97Notice">공지사항</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-open-rules>약관·환불</button>
+        </nav>
       </section>
       </div><!-- /tt46-col -->
       </div><!-- /tt46-cols -->
@@ -8393,6 +8618,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <h1 id="p94Title">1:1 방문 운동 60분 프로그램</h1>
         <p class="p94-price"><b>90,000원</b><span>VAT 포함 · 1회 60분</span></p>
       </div>
+      <!-- v97 · 첫 회차권 상품 — 10회권 900,000원(회당 90,000원 · 할인 없음) + 보호자 5% 45,000P 적립 -->
+      <section class="p94-card" id="p97Pass" aria-labelledby="p97PassTitle">
+        <h2 id="p97PassTitle">10회권 · 회당 90,000원</h2>
+        <div class="ps97-head">
+          <p class="ps97-price"><b>900,000원</b><span>VAT 포함 · 10회</span></p>
+        </div>
+        <div class="ps97-rows">
+          <div class="ps97-r"><span>회당 금액</span><b>90,000원 (정가 · 할인 없음)</b></div>
+          <div class="ps97-r"><span>제공 내용</span><b>1회 60분 방문 × 10회</b></div>
+          <div class="ps97-r"><span>사용 기간</span><b>결제일로부터 90일</b></div>
+          <div class="ps97-r"><span>보호자 혜택</span><b class="is-point">45,000P 적립 (결제액의 5%)</b></div>
+        </div>
+        <p class="ps97-note">가격을 낮추는 대신 보호자에게만 5%를 포인트로 드려요. 적립 포인트는 다음 결제에 1P=1원으로 쓸 수 있어요. 선생님 수당(회당 70,000원)은 그대로예요.</p>
+        <button class="btn btn-navy mt-10" type="button" id="p97Buy" data-buy97="p10">10회권 구매하기 · 900,000원</button>
+      </section>
       <!-- v93 토스 심사 항목을 첫 화면에서 이 페이지로 옮겨 모았다(삭제 아님). -->
       <section class="p94-card" aria-labelledby="p94InfoTitle">
         <h2 id="p94InfoTitle">상품 정보</h2>
@@ -8431,6 +8671,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="p94-cta">
         <button class="btn btn-navy" type="button" id="gateGuestBook93">비회원으로 바로 예약 · 카드결제</button>
         <button class="btn btn-outline" type="button" id="p94MemberBook">회원으로 예약하기</button>
+        <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10">10회권 구매 · 900,000원 (45,000P 적립)</button>
         <p class="p94-fine">결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
       </div>
     </section>
@@ -9429,6 +9670,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </div>
 </div>
 
+<div class="sheet-backdrop is-front" id="pass97Sheet" role="dialog" aria-modal="true" aria-labelledby="ps97Title" aria-label="10회권 구매">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-ps97-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll" id="pass97Body"></div>
+  </div>
+</div>
+
 <div class="sheet-backdrop is-front" id="csSheet" role="dialog" aria-modal="true" aria-labelledby="csSheetTitle" aria-label="고객센터 1:1 상담">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
@@ -9885,6 +10134,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
       <p class="sheet-label mt-22">똑똑쌤의 약속</p>
+      <p class="sheet-copy" id="guidePhil97">센터나 기관이 아니라, 어떤 선생님이 돕느냐가 중요합니다. 여러 곳에서 활동하시는 검증된 선생님을 불필요한 중개 거품 없이, 보호자분이 직접 보고 선택하실 수 있게 연결합니다.</p>
       <div class="promise-card">
         <div class="promise-row">
           <span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
@@ -18129,15 +18379,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     document.body.classList.toggle('on-mypage', name === 'mypage');
     var rpText = $('#rolePillText');
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '보호자 모드');
-    if (name === 'mypage') renderAccount();
-    if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} } }
+    if (name === 'mypage') { renderAccount(); try { TT97.mypage(); } catch (e) {} }
+    if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} try { TT97.homeRail(); } catch (e) {} } }
     if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} }
     if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
-    if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} }
-    if (name === 'chat') { try { renderChat94(); } catch (e) {} }
+    if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} try { TT97.cond(); } catch (e) {} }
+    if (name === 'chat') { try { renderChat94(); } catch (e) {} try { TT97.people(); } catch (e) {} }
     try { syncFab94(name); } catch (e) {}
     if (name === 'admin') renderAdmin();
-    if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') renderPartner();
+    if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') { renderPartner(); try { TT97.tpHead(); } catch (e) {} }
     if (name === 'admin') { try { renderAdminNotice(); renderAdminSettle(); renderAdminSched(); } catch (e) {} }
     if (scroll !== false && !booting) {
       var backTo = keepScroll ? (tabScroll[name] || 0) : 0;
@@ -18841,9 +19091,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var SKEL_HEIGHTS = {
       /* v95: v94 카드(3줄 + 신뢰 지표 + 가격 줄) 기준 폭×글자 크기 전수 재실측(Chromium).
          [보통, 크게, 아주 크게] — 스켈레톤이 실제 카드와 같은 자리를 예약해 목록이 밀리지 않는다. */
-      320: [202, 226, 246], 340: [182, 221, 246], 360: [182, 221, 241], 375: [127, 199, 241],
-      390: [125, 190, 241], 414: [125, 181, 207], 430: [121, 181, 197], 768: [125, 196, 230],
-      1024: [125, 212, 230], 1100: [125, 138, 171], 1200: [125, 138, 151], 1280: [125, 141, 179]
+      /* v97: 카드에 '바로 예약' 버튼(44px 터치)이 붙어 한 장이 20px 안팎 높아졌다 — 전수 재실측. */
+      320: [212, 241, 258], 340: [200, 228, 258], 360: [200, 227, 253], 375: [145, 214, 243],
+      390: [143, 205, 243], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 233],
+      1024: [143, 220, 241], 1100: [146, 155, 180], 1200: [146, 155, 180], 1280: [143, 155, 180]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -19489,7 +19740,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<article class="teacher t94c' + (isFav(t.id) ? ' is-fav' : '') + '" data-teacher="' + t.id + '">' +
         '<button class="t-open" type="button" data-teacher-open="' + t.id + '" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기"></button>' +
         '<div class="t-top">' +
-          '<div class="t-avatar" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
+          '<div class="t-avatar t97-avwrap" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) +
+            '<span class="t97-lic">' + (t97LicenseCode(t)) + '</span></div>' +
           '<div class="t-head">' +
             '<p class="t-name">' + esc(t.name) + teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + '</p>' +
             '<p class="t-meta">' + metaLine + '</p>' +
@@ -19504,6 +19756,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           (slot
             ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + ' 예약 가능</span>'
             : '<span class="t94-now is-none">' + icon('calendar') + '3일 안 빈 시간 없음</span>') +
+          '<button class="t97-book" type="button" data-tbook97="' + esc(t.id) + '"' + (slot ? '' : ' disabled aria-disabled="true"') + '>예약</button>' +
         '</div>' +
         '<div class="t-tags">' + tagList.slice(0, 3).map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
         '<div class="t-foot">' +
@@ -19882,6 +20135,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function syncApplied94() {
     var box = $('#teacherApplied94');
+    try { if (typeof TT97 !== 'undefined' && TT97) TT97.cond(); } catch (e) {}
     if (!box) return;
     var chips = [];
     if (teacherQuery) chips.push({ k: 'query', label: '“' + teacherQuery + '”' });
@@ -28451,6 +28705,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('[data-chat-close]') || e.target.id === 'chatSheet') { closeChat(); return; }
     var chatQuick = e.target.closest('[data-chat-quick]');
     if (chatQuick) { sendChat(chatQuick.getAttribute('data-chat-quick')); return; }
+    var chatAtt = e.target.closest('[data-chat-attach]');
+    if (chatAtt) {
+      e.preventDefault();
+      var kind = chatAtt.getAttribute('data-chat-attach');
+      if (kind === 'booking') {
+        var nb = null;
+        try {
+          nb = (account.bookings || []).filter(function (b) {
+            return String(b.status || '') !== 'canceled' && String(b.status || '') !== 'no_show' && String(b.status || '') !== 'completed';
+          }).sort(function (a, b) { return String(a.dateIso || '').localeCompare(String(b.dateIso || '')); })[0];
+        } catch (er) { nb = null; }
+        sendChat('[예약 카드] ' + (nb
+          ? (nb.date || '') + (nb.day ? ' (' + nb.day + ')' : '') + ' ' + (nb.time || '') + ' · ' + (nb.teacher || '담당 선생님') + ' · ' + (nb.no || '')
+          : '아직 잡힌 방문이 없어요. 원하는 날짜를 알려주시면 준비할게요.'));
+      } else {
+        sendChat('[안내 카드] 첫 방문 준비물은 편한 옷·실내 공간 2m·복약 메모예요. 평가 15분 → 계획 → 60분 순서로 진행하고, 강제 결제는 없어요.');
+      }
+      return;
+    }
 
     var reviewBookingBtn = e.target.closest('[data-review-booking]');
     if (reviewBookingBtn) { openReviewForBooking(reviewBookingBtn.getAttribute('data-review-booking')); return; }
@@ -28554,7 +28827,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#adminDrill95', '#productSheet93', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -31463,7 +31736,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return partner.teacherId || teacherIdOfName(partner.name);
   }
   function chatKeyOf(id) { return 'th_' + id; }
-  function chatThreadKey() { return chatCtx.support ? 'cs' : chatKeyOf(chatCtx.teacherId); }
+  function chatThreadKey() {
+    if (chatCtx.support) return 'cs';
+    /* v97 · 선생님 모드에서는 보호자별로 대화방을 나눈다(같은 선생님이 여러 보호자를 봐도 섞이지 않게) */
+    if (chatCtx.as === 'teacher' && chatCtx.patient) return chatKeyOf(chatCtx.teacherId) + '#' + chatCtx.patient;
+    return chatKeyOf(chatCtx.teacherId);
+  }
   function chatSheetOpen() {
     var el = $('#chatSheet');
     return !!(el && el.classList.contains('is-open'));
@@ -31547,6 +31825,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<button type="button" data-chat-quick="방문 시간을 바꿀 수 있을까요?">일정 변경</button>' +
         '<button type="button" data-chat-quick="증상 상담도 가능한가요?">증상 상담</button>' +
         '<button type="button" data-chat-quick="비용과 환불 규정이 궁금해요.">비용·환불</button>' +
+      '</div>' +
+      /* v97 · 대화방에 예약 카드·안내 카드를 붙여 보낸다(같은 메시지 스토어에 카드 문구로 남는다) */
+      '<div class="ch97-att" id="chat97Attach">' +
+        '<button type="button" data-chat-attach="booking">' + icon('calendar') + ' 예약 카드</button>' +
+        '<button type="button" data-chat-attach="guide">' + icon('info') + ' 안내 카드</button>' +
       '</div>' +
       '<form class="chat-form" id="chatForm" autocomplete="off">' +
         '<input class="input" id="chatInput" type="text" maxlength="200" placeholder="메시지 입력" aria-label="메시지 입력" enterkeyhint="send" autocomplete="off">' +
@@ -37828,9 +38111,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return Number(b.years || 0) - Number(a.years || 0);
       }).slice(0, 4);
     }
-    function cardHtml(t) {
+    function cardHtml(t, i) {
       var e = TT_GRADE.of(t);
       return '<article class="pick88-card" data-teacher="' + esc(t.id) + '" role="button" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기">' +
+        (i != null && i < 3 ? '<span class="pk97-rank' + (i === 0 ? ' is-1' : '') + '" aria-label="추천 ' + (i + 1) + '위">' + (i + 1) + '위</span>' : '') +
         '<div class="pick88-top">' +
           '<span class="pick88-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</span>' +
           '<span class="pick88-name"><b>' + esc(t.name) + '</b>' + gradeBadgeHtml(e.grade) + '</span>' +
@@ -37852,6 +38136,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       track.innerHTML = list.map(cardHtml).join('');
       try { unTabRails89(); } catch (e) {}
       try { dotDangle(track); } catch (e) {}
+      try { if (window.__tt97Decorate) window.__tt97Decorate(); } catch (e) {}
     }
     return { render: render, picks: picks };
   })();
@@ -37929,7 +38214,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } },
       mypage: { def: 'info', groups: {
         info: ['#screen-mypage .mp-top', '#screen-mypage .mp-list'],
-        cs: ['#screen-mypage .cs-center', '#screen-mypage #callBookingCard',
+        cs: ['#screen-mypage .cs-center', '#screen-mypage #callBookingCard', '#screen-mypage .mp-sec-title',
              '#screen-mypage .mp-consult', '#screen-mypage .mp-fine']
       } },
       tphome: { def: 'today', groups: {
@@ -39442,6 +39727,494 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   } catch (e) {}
   try { window.__ttokttokInit87 = initV87; } catch (e) {}
 
+  /* ===================================================================
+     v97 · 쏘카식 마이페이지 · 홈 안심 레일 · 10회권 구매 · 선생님 찾기 · 1:1 대화방
+     ─ 계산은 이 모듈 한 곳, 화면은 기존 카드·행 클래스와 v97 토큰만 쓴다.
+     ─ 실결제·실문자 0(이 기기 저장 시연 모드). 회당 90,000원·수당 70,000원은 그대로.
+     =================================================================== */
+  function t97LicenseCode(t) {
+    var s = String((t && (t.license || t.occupation)) || '');
+    if (/작업/.test(s)) return 'OT';
+    if (/물리/.test(s)) return 'PT';
+    if (/간호/.test(s)) return 'RN';
+    return 'PT';
+  }
+  var TT97_PASS = { passId: 'p10', name: '10회권', sessions: 10, price: 900000, per: 90000, pointPct: 0.05, validDays: 90 };
+  TT97_PASS.points = Math.round(TT97_PASS.price * TT97_PASS.pointPct);
+
+  var TT97 = (function () {
+    var PTS_KEY = 'ttokttok_points97_v1';
+    var ST = { method: 'transfer', done: false, idx: 0 };
+
+    function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+    function won97(n) { return num(n) + '원'; }
+    function todayIso() { try { return TtModel.todayIsoKst(); } catch (e) { return ''; } }
+    function labelOf(iso) { try { return TtModel.dateLabelOf(iso); } catch (e) { return String(iso || ''); } }
+    function labelDay(iso) {
+      try {
+        var wd = TtModel.weekdayOf(String(iso || '').slice(0, 10));
+        return labelOf(iso) + (wd ? ' (' + wd + ')' : '');
+      } catch (e) { return labelOf(iso); }
+    }
+    function isoPlus(days) {
+      var d = new Date(Date.now() + Number(days || 0) * 86400000);
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    /* ---------- 포인트(이 기기 저장) ---------- */
+    function pointsState() {
+      var o = { balance: 0, ledger: [] };
+      try {
+        var raw = SafeStorage.getItem(PTS_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            o.balance = Math.max(0, Math.round(Number(p.balance) || 0));
+            o.ledger = Array.isArray(p.ledger) ? p.ledger : [];
+          }
+        }
+      } catch (e) {}
+      return o;
+    }
+    function savePoints(s) { try { SafeStorage.setItem(PTS_KEY, JSON.stringify(s)); } catch (e) {} }
+    function pointBalance() { return pointsState().balance; }
+
+    /* ---------- 홈 상단 레일 ---------- */
+    function passLeft() {
+      var n = 0;
+      ((account && account.passes) || []).forEach(function (p) { n += Number(p && p.remaining) || 0; });
+      return n;
+    }
+    function railCards() {
+      var left = passLeft();
+      return [
+        { ico: 'shield-check', cls: 'is-teal', k: '안심하고 받으세요', t: '면허·경력·신원 확인',
+          d: '3단계 확인을 마친 선생님', attr: 'data-go="teachers"', label: '확인한 선생님 보기' },
+        { ico: 'user-check', cls: '', k: '면허 확인', t: '국가시험 합격·자격증 확인',
+          d: '국가시험 합격·자격증 확인', attr: 'data-go="teachers"', label: '면허 확인 기준' },
+        { ico: 'ticket', cls: 'is-amber', k: '보유 회차권', t: '<b>' + num(left) + '</b>회 남음',
+          d: left > 0 ? '10회권 구매 시 45,000P 적립' : '10회권 구매 시 45,000P 적립',
+          attr: left > 0 ? 'data-summary="pass"' : 'data-buy97="p10"', label: left > 0 ? '회차권 보기' : '10회권 구매' }
+      ];
+    }
+    function syncRailDots() {
+      var dots = $('#hs97Dots');
+      if (!dots) return;
+      var list = dots.querySelectorAll('[data-hs97-dot]');
+      for (var i = 0; i < list.length; i++) {
+        var on = i === ST.idx;
+        list[i].classList.toggle('is-on', on);
+        list[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+    function renderHomeRail() {
+      var track = $('#hs97Track'), dots = $('#hs97Dots');
+      if (!track) return;
+      var cards = railCards();
+      track.innerHTML = cards.map(function (c) {
+        return '<button class="hs97-card" type="button" ' + c.attr + ' aria-label="' + esc(c.k + ' · ' + c.label) + '">' +
+          '<span class="hs97-ico ' + c.cls + '" aria-hidden="true">' + icon(c.ico) + '</span>' +
+          '<span class="hs97-body">' +
+            '<span class="hs97-k">' + esc(c.k) + '</span>' +
+            '<span class="hs97-t">' + c.t + '</span>' +
+            '<span class="hs97-d">' + esc(c.d) + '</span>' +
+          '</span></button>';
+      }).join('');
+      if (dots) {
+        dots.innerHTML = cards.map(function (c, i) {
+          return '<button class="hs97-dot' + (i === ST.idx ? ' is-on' : '') + '" type="button" role="tab" ' +
+            'aria-selected="' + (i === ST.idx) + '" aria-label="' + (i + 1) + '번째 안내 카드" data-hs97-dot="' + i + '">' +
+            '<span class="hs97-dot-i"></span></button>';
+        }).join('');
+      }
+      syncRailDots();
+    }
+    function goRail(i) {
+      var track = $('#hs97Track');
+      if (!track) return;
+      var w = track.clientWidth || 1;
+      var n = track.children.length || 1;
+      ST.idx = Math.max(0, Math.min(n - 1, Number(i) || 0));
+      try { track.scrollTo({ left: ST.idx * w * 0.86, behavior: 'smooth' }); } catch (e) { track.scrollLeft = ST.idx * w * 0.86; }
+      syncRailDots();
+    }
+    (function bindRail() {
+      var track = $('#hs97Track');
+      if (!track || track.__hs97) return;
+      track.__hs97 = true;
+      var timer = null;
+      track.addEventListener('scroll', function () {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          var w = track.clientWidth || 1;
+          var i = Math.round(track.scrollLeft / (w * 0.86));
+          if (i !== ST.idx) { ST.idx = Math.max(0, i); syncRailDots(); }
+        }, 90);
+      }, { passive: true });
+    })();
+
+    /* ---------- 10회권 구매 ---------- */
+    function passRowsHtml() {
+      return '<div class="ps97-head">' +
+          '<p class="ps97-name" id="ps97Title">' + esc(TT97_PASS.name) + ' · 방문 운동 60분 × ' + TT97_PASS.sessions + '회</p>' +
+          '<p class="ps97-price"><b>' + num(TT97_PASS.price) + '원</b><small>VAT 포함</small></p>' +
+        '</div>' +
+        '<div class="ps97-rows">' +
+          '<div class="ps97-r"><span>회당 금액</span><b>' + won97(TT97_PASS.per) + ' (정가 · 할인 없음)</b></div>' +
+          '<div class="ps97-r"><span>보호자 적립</span><b class="is-point">' + num(TT97_PASS.points) + 'P (' + (TT97_PASS.pointPct * 100) + '%)</b></div>' +
+          '<div class="ps97-r"><span>포인트 사용</span><b>다음 결제에 1P=1원</b></div>' +
+          '<div class="ps97-r"><span>사용 기간</span><b>결제일로부터 ' + TT97_PASS.validDays + '일</b></div>' +
+          '<div class="ps97-r"><span>선생님 수당</span><b>회당 70,000원 (그대로)</b></div>' +
+        '</div>';
+    }
+    function renderPassSheet() {
+      var body = $('#pass97Body');
+      if (!body) return;
+      body.innerHTML = passRowsHtml() +
+        (ST.done
+          ? '<div class="ps97-done" role="status">' + icon('check-circle') +
+            '<span>' + esc(TT97_PASS.name) + ' 등록 완료 · ' + num(TT97_PASS.points) + 'P 적립</span></div>' +
+            '<button class="btn btn-navy mt-14" type="button" id="ps97GoMypage">마이페이지에서 확인</button>'
+          : '<p class="ps97-note">토스페이먼츠 심사가 끝나면 카드 자동결제가 열려요. 지금은 계좌이체나 상담 후 결제로 등록해 드려요. (시연 모드 · 실제 입금 없음)</p>' +
+            '<div class="ps97-pays" role="group" aria-label="결제 방법">' +
+              '<button class="ps97-pay' + (ST.method === 'transfer' ? ' is-on' : '') + '" type="button" data-ps97-method="transfer" aria-pressed="' + (ST.method === 'transfer') + '">계좌이체</button>' +
+              '<button class="ps97-pay' + (ST.method === 'consult' ? ' is-on' : '') + '" type="button" data-ps97-method="consult" aria-pressed="' + (ST.method === 'consult') + '">상담 후 결제</button>' +
+            '</div>' +
+            '<p class="ps97-note">' + (ST.method === 'transfer'
+              ? '계좌이체: 안내 계좌로 입금하고 아래 버튼을 누르면 회차권이 등록돼요. 영수증은 내 정보 > 결제 수단·영수증에 남아요.'
+              : '상담 후 결제: 운영자가 전화로 확인한 뒤 회차권을 등록해요. 지금 누르면 회차권을 먼저 열어 드려요.') + '</p>' +
+            '<button class="btn btn-navy mt-14" type="button" id="ps97Buy">' + esc(TT97_PASS.name) + ' 등록하기 · ' + num(TT97_PASS.price) + '원</button>' +
+            '<p class="ps97-note">가격을 낮추는 대신 보호자에게만 5%를 포인트로 드려요. 선생님 수당은 회당 70,000원 그대로예요.</p>');
+    }
+    function openPassSheet() {
+      ST.done = false;
+      renderPassSheet();
+      var sheet = $('#pass97Sheet');
+      if (sheet) { sheet.classList.add('is-open'); try { syncBodyState(); } catch (e) {} }
+    }
+    function closePassSheet() {
+      var sheet = $('#pass97Sheet');
+      if (sheet) sheet.classList.remove('is-open');
+      try { syncBodyState(); } catch (e) {}
+    }
+    function setMethod(m) {
+      ST.method = m === 'consult' ? 'consult' : 'transfer';
+      renderPassSheet();
+    }
+    function buyPass() {
+      if (!Array.isArray(account.passes)) account.passes = [];
+      if (!Array.isArray(account.receipts)) account.receipts = [];
+      var today = todayIso();
+      var expire = isoPlus(TT97_PASS.validDays);
+      account.passes.unshift({
+        id: 'pass97-' + Date.now(), userId: 'usr-demo', passId: TT97_PASS.passId, name: TT97_PASS.name,
+        total: TT97_PASS.sessions, remaining: TT97_PASS.sessions,
+        purchased: today.replace(/-/g, '.'), expire: expire.replace(/-/g, '.'), status: 'active'
+      });
+      account.receipts.unshift({
+        id: 'pay97-' + Date.now(), no: 'TT-P10-' + today.replace(/-/g, ''),
+        date: today.replace(/-/g, '.'), item: TT97_PASS.name, amount: TT97_PASS.price,
+        method: ST.method === 'transfer' ? '계좌이체' : '상담 후 결제', status: 'paid'
+      });
+      saveAccount();
+      var ps = pointsState();
+      ps.balance += TT97_PASS.points;
+      ps.ledger.unshift({ id: 'pt97-' + Date.now(), at: new Date().toISOString(), kind: 'pass',
+        points: TT97_PASS.points, note: TT97_PASS.name + ' 구매 적립 ' + (TT97_PASS.pointPct * 100) + '%' });
+      savePoints(ps);
+      ST.done = true;
+      renderPassSheet();
+      try { renderCustomerHeader(); } catch (e) {}
+      try { renderHomeSummary(); } catch (e) {}
+      renderAll();
+      try { toast(TT97_PASS.name + ' 등록 완료 · ' + num(TT97_PASS.points) + 'P 적립했어요.'); } catch (e) {}
+    }
+
+    /* ---------- 마이페이지 ---------- */
+    function regionText() {
+      try {
+        var r = readRegion();
+        if (r && r.province) return r.province + (r.district ? ' ' + r.district : '') + ' · 방문 주소';
+      } catch (e) {}
+      return '주소를 등록해 주세요';
+    }
+    function renderMypage() {
+      var pv = $('#mpPoint97v');
+      if (pv) pv.textContent = num(pointBalance());
+      var place = $('#mpPlace97');
+      if (place) place.textContent = regionText();
+      var bell = $('#mpBell97n');
+      if (bell) {
+        var n = 0;
+        try { n = notifListOf('customer').filter(function (x) { return !x.read; }).length; } catch (e) { n = 0; }
+        bell.hidden = !n;
+        bell.textContent = n > 9 ? '9+' : String(n);
+      }
+    }
+    function renderTpHead() {
+      var host = $('#tpHead97');
+      if (!host) return;
+      var p = partner || {};
+      var name = p.name || '박서준';
+      var occ = p.occupation || p.license || '물리치료사';
+      var sch = Array.isArray(p.schedule) ? p.schedule : [];
+      var st = p.settlement || {};
+      host.innerHTML =
+        '<div class="mp-top-row mp97-row">' +
+          '<div class="mp97-me">' +
+            '<span class="mp97-av" aria-hidden="true" style="' + avaStyle(p.teacherId || 'park') + '">' + avaSvg(p.teacherId || 'park') + '</span>' +
+            '<div class="mp97-id"><b id="tp97Name">' + esc(name) + '</b>' +
+              '<span class="mp97-role">' + esc(occ) + ' · ' + esc(p.status === 'approved' ? '활동 중' : '심사 중') + '</span></div>' +
+          '</div>' +
+          '<div class="mp97-icons">' +
+            '<button class="mp97-ico" type="button" id="tp97Profile" aria-label="프로필"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></button>' +
+            '<button class="mp97-ico" type="button" id="tp97Bell" aria-label="알림함"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>' +
+            '<button class="mp97-ico" type="button" id="tp97Settings" aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mp97-sum">' +
+          '<button class="mp97-cell" type="button" data-go97="tp-settle"><span>이번 달 지급 예정</span><b><span>' + num(st.net || 0) + '</span><em>원</em></b></button>' +
+          '<button class="mp97-cell" type="button" data-go97="tp-schedule"><span>이번 주 방문</span><b><span>' + num(sch.length) + '</span><em>회</em></b></button>' +
+        '</div>' +
+        '<button class="mp97-bar" type="button" data-go97="tp-settle">' +
+          '<span class="mp97-bar-k">정산 내역</span><span class="mp97-bar-v">' + num(st.visits || 0) + '회 · ' + won97(st.net || 0) + '</span>' +
+          '<span class="chev" aria-hidden="true">' + icon('chev-r') + '</span></button>' +
+        '<button class="mp97-place" type="button" data-go97="tp-mypage">' +
+          '<span class="mp97-place-ico" aria-hidden="true">' + icon('map-pin') + '</span>' +
+          '<span class="mp97-place-t"><b>활동 지역</b><small>' + esc((p.province || '') + ' ' + ((p.districts || [])[0] || '') + ' · ' + (p.currentDong || '동네 단위')) + '</small></span>' +
+          '<span class="chev" aria-hidden="true">' + icon('chev-r') + '</span></button>';
+    }
+
+    /* ---------- 1:1 대화방 (담당 선생님 / 담당 보호자) ---------- */
+    function lastVisitOf(ids) {
+      var out = {};
+      (account.bookings || []).forEach(function (b) {
+        var id = String(b.teacherId || '');
+        if (!id) return;
+        var iso = String(b.dateIso || '').slice(0, 10);
+        if (!out[id] || iso > out[id]) out[id] = iso;
+      });
+      return out;
+    }
+    function threadLast(key, mineSide) {
+      var th = (chatStore && chatStore[key]) || [];
+      var last = th[th.length - 1];
+      if (!last) return { text: '', unread: 0 };
+      return { text: String(last.text || ''), unread: last.from !== mineSide ? 1 : 0 };
+    }
+    function renderPeople() {
+      var host = $('#chat97People'), count = $('#chat97PeopleCount'), title = $('#chat97PeopleTitle');
+      if (!host) return;
+      var teacherMode = role === 'therapist' || document.body.classList.contains('mode-therapist');
+      var rows = [];
+      if (teacherMode) {
+        if (title && title.firstChild && title.firstChild.nodeType === 3) title.firstChild.nodeValue = '담당 보호자 ';
+        var seen = [];
+        var add = function (nm) { if (nm && seen.indexOf(nm) === -1) seen.push(nm); };
+        (partner.schedule || []).forEach(function (s) { add(String(s.patient || '')); });
+        (partner.journals || []).forEach(function (j) { add(String(j.patient || '')); });
+        var tid = myPartnerTeacherId();
+        rows = seen.slice(0, 6).map(function (nm, i) {
+          var last = threadLast('th_' + tid + '#' + nm, 'teacher');
+          return '<button class="ch97-row" type="button" data-chat97="' + esc(tid) + '" data-chat-as="teacher" data-chat-patient="' + esc(nm) + '">' +
+            '<span class="ch97-av" style="' + avaStyle('p' + i) + '" aria-hidden="true">' + avaSvg('p' + i) + '</span>' +
+            '<span class="ch97-b"><b>' + esc(nm) + '</b><small>' + esc(last.text || '방문 일정·운동 기록에 대해 이야기해 보세요') + '</small></span>' +
+            '<span class="ch97-m"><small>보호자</small>' + (last.unread ? '<span class="ch97-n">1</span>' : '') + '</span></button>';
+        });
+      } else {
+        if (title && title.firstChild && title.firstChild.nodeType === 3) title.firstChild.nodeValue = '내 담당 선생님 ';
+        var ids = [];
+        (account.bookings || []).forEach(function (b) {
+          var id = String(b.teacherId || '');
+          if (id && ids.indexOf(id) === -1) ids.push(id);
+        });
+        if (!ids.length) { try { var mp = myPartnerTeacherId(); if (mp) ids = [mp]; } catch (e) { ids = []; } }
+        var lastv = lastVisitOf(ids);
+        rows = ids.slice(0, 6).map(function (id) {
+          var t = teacherById(id) || {};
+          var last = threadLast('th_' + id, 'customer');
+          var field = (t.fields && t.fields[0]) || (t.tags && t.tags[0]) || t.license || '방문재활';
+          var iso = lastv[id] || '';
+          return '<button class="ch97-row" type="button" data-chat97="' + esc(id) + '">' +
+            '<span class="ch97-av" style="' + avaStyle(id) + '" aria-hidden="true">' + avaSvg(id) + '</span>' +
+            '<span class="ch97-b"><b>' + esc(t.name || '선생님') + ' 선생님</b><small>' + esc(last.text || (field + ' · 편하게 물어보세요')) + '</small></span>' +
+            '<span class="ch97-m"><small>' + esc(iso ? labelDay(iso) + ' 방문' : field) + '</small>' + (last.unread ? '<span class="ch97-n">1</span>' : '') + '</span></button>';
+        });
+      }
+      host.innerHTML = rows.length ? rows.join('') :
+        '<p class="fine ch97-empty">아직 담당 선생님이 없어요. 첫 방문 예약을 하면 담당 선생님과 1:1로 이야기할 수 있어요.</p>';
+      if (count) count.textContent = rows.length ? rows.length + '명' : '';
+    }
+
+    /* ---------- 선생님 찾기 — 조건 한 줄 ---------- */
+    function renderCond() {
+      var box = $('#cond97');
+      if (!box) return;
+      var bits = [];
+      try {
+        if (teacherQuery) bits.push('“' + teacherQuery + '”');
+        if (teacherCat && teacherCat !== 'all') bits.push(catLabel94(teacherCat));
+        if (teacherZone && teacherZone !== 'all') bits.push(teacherZone);
+        if (dongFilter && dongFilter.name) bits.push(dongFilter.name);
+        if (favOnly) bits.push('찜한 선생님');
+        if (typeof f94 === 'object' && f94) {
+          if (f94.years) bits.push('경력 ' + f94.years + '년+');
+          if (f94.days && f94.days.length) bits.push(f94.days.join('·') + ' 가능');
+          if (f94.times && f94.times.length) bits.push(f94.times.join('·'));
+        }
+      } catch (e) {}
+      box.innerHTML = '<span>조건</span>' +
+        (bits.length
+          ? bits.map(function (b) { return '<span class="chip is-on cond97-chip">' + esc(b) + '</span>'; }).join('')
+          : '<span class="chip cond97-chip">전체</span>') +
+        '<button class="chip" type="button" id="cond97Edit">조건 바꾸기</button>';
+    }
+
+    /* ---------- 예약 주소 — 카카오 우편번호 검색 + 지도 핀(없으면 조용한 폴백) ---------- */
+    var ADDR = { loaded: false, loading: false, map: null };
+    function addrNote(msg, on) {
+      var el = $('#addr97Note');
+      if (!el) return;
+      if (!msg) { el.hidden = true; el.textContent = ''; return; }
+      el.hidden = !on;
+      el.textContent = msg;
+    }
+    function loadScriptOnce(src, id) {
+      return new Promise(function (resolve) {
+        if (document.getElementById(id)) { resolve(true); return; }
+        var s = document.createElement('script');
+        s.id = id; s.async = true; s.src = src;
+        s.onload = function () { resolve(true); };
+        s.onerror = function () { resolve(false); };
+        (document.head || document.body).appendChild(s);
+      });
+    }
+    function showAddrMap(addr) {
+      var box = $('#addrMap97');
+      if (!box || !window.kakao || !window.kakao.maps) return;
+      try {
+        if (window.kakao.maps.load) {
+          window.kakao.maps.load(function () { showAddrMap(addr); });
+          return;
+        }
+        var geocoder = new window.kakao.maps.services.Geocoder();
+        geocoder.addressSearch(addr, function (result, status) {
+          if (status !== window.kakao.maps.services.Status.OK || !result || !result[0]) return;
+          var lat = Number(result[0].y), lng = Number(result[0].x);
+          box.hidden = false;
+          box.innerHTML = '';
+          var map = new window.kakao.maps.Map(box, { center: new window.kakao.maps.LatLng(lat, lng), level: 4 });
+          new window.kakao.maps.Marker({ map: map, position: new window.kakao.maps.LatLng(lat, lng) });
+          ADDR.map = map;
+          addrNote('지도에 고른 주소를 찍었어요. 상세 동·호수는 직접 채워 주세요.', true);
+        });
+      } catch (e) { /* 지도 실패는 예약을 막지 않는다 */ }
+    }
+    function openAddrSearch() {
+      var finish = function (ok) {
+        if (!ok || !window.daum || !window.daum.Postcode) {
+          addrNote('주소 검색을 불러오지 못했어요. 주소를 직접 입력해 주세요.', true);
+          try { toast('주소 검색을 불러오지 못했어요. 직접 입력해 주세요.'); } catch (e) {}
+          return;
+        }
+        try {
+          new window.daum.Postcode({
+            oncomplete: function (data) {
+              var addr = data.roadAddress || data.jibunAddress || '';
+              var extra = data.bname ? ' ' + data.bname : '';
+              var input = $('#bookAddress');
+              if (input) {
+                input.value = (addr + extra).trim();
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                input.focus();
+              }
+              addrNote('주소를 채쳤어요. 동·호수를 붙여 주세요.', true);
+              if (addr) {
+                loadScriptOnce('https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1425671c21567acb70343849b59d492&libraries=services&autoload=false', 'kakaoMaps97')
+                  .then(function (ok2) { if (ok2) showAddrMap(addr); });
+              }
+            }
+          }).open();
+        } catch (e) {
+          addrNote('주소 검색을 열지 못했어요. 주소를 직접 입력해 주세요.', true);
+        }
+      };
+      if (window.daum && window.daum.Postcode) { finish(true); return; }
+      if (ADDR.loading) return;
+      ADDR.loading = true;
+      loadScriptOnce('https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', 'daumPostcode97')
+        .then(function (ok) { ADDR.loading = false; ADDR.loaded = ok; finish(ok); });
+    }
+
+    function renderAll() {
+      try { renderHomeRail(); } catch (e) {}
+      try { renderMypage(); } catch (e) {}
+      try { renderTpHead(); } catch (e) {}
+      try { renderPeople(); } catch (e) {}
+      try { renderCond(); } catch (e) {}
+      var lab = $('#hs97BuyLabel');
+      if (lab) lab.textContent = TT97_PASS.name + ' 구매하기 · ' + num(TT97_PASS.points) + 'P 적립';
+    }
+
+    return { render: renderAll, homeRail: renderHomeRail, mypage: renderMypage, tpHead: renderTpHead,
+      people: renderPeople, cond: renderCond, openPass: openPassSheet, closePass: closePassSheet,
+      setMethod: setMethod, buy: buyPass, points: pointBalance, pass: TT97_PASS, goRail: goRail,
+      addrSearch: openAddrSearch };
+  })();
+  try { window.__ttokttokV97 = TT97; } catch (e) {}
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-buy97]')) { e.preventDefault(); TT97.openPass(); return; }
+    var hdot = t.closest('[data-hs97-dot]');
+    if (hdot) { e.preventDefault(); TT97.goRail(hdot.getAttribute('data-hs97-dot')); return; }
+    if (t.closest('[data-ps97-close]') || t.id === 'pass97Sheet') { e.preventDefault(); TT97.closePass(); return; }
+    var m = t.closest('[data-ps97-method]');
+    if (m) { e.preventDefault(); TT97.setMethod(m.getAttribute('data-ps97-method')); return; }
+    if (t.closest('#ps97Buy')) { e.preventDefault(); TT97.buy(); return; }
+    if (t.closest('#ps97GoMypage')) { e.preventDefault(); TT97.closePass(); showTab('mypage'); return; }
+    var tb = t.closest('[data-tbook97]');
+    if (tb) {
+      e.preventDefault();
+      var tid = tb.getAttribute('data-tbook97');
+      var tt = teacherById(tid);
+      try { startBooking({ teacherId: tid, passId: 'p1' }); } catch (er) {}
+      try { closeTeacherSheet(); } catch (er) {}
+      try { toast((tt ? tt.name + ' 선생님 · ' : '') + '예약을 준비했어요. 날짜와 주소만 확인해 주세요.'); } catch (er) {}
+      return;
+    }
+    var cp = t.closest('[data-chat97]');
+    if (cp) {
+      e.preventDefault();
+      openChat(cp.getAttribute('data-chat97'), {
+        as: cp.getAttribute('data-chat-as') === 'teacher' ? 'teacher' : 'customer',
+        patient: cp.getAttribute('data-chat-patient') || ''
+      });
+      return;
+    }
+    var g97 = t.closest('[data-go97]');
+    if (g97) { e.preventDefault(); showTab(g97.getAttribute('data-go97')); return; }
+    if (t.closest('#cond97Edit')) { e.preventDefault(); try { $('#teacherFilterBtn94').click(); } catch (er) {} return; }
+    if (t.closest('#teacherBack97')) { e.preventDefault(); showTab('home'); return; }
+    if (t.closest('#mpBell97') || t.closest('#tp97Bell')) { e.preventDefault(); try { $('#mpNotifRow').click(); } catch (er) {} return; }
+    if (t.closest('#tp97Settings')) { e.preventDefault(); try { $('#mpSettings').click(); } catch (er) {} return; }
+    if (t.closest('#mpProfile97') || t.closest('#tp97Profile') || t.closest('#tp97Name')) { e.preventDefault(); return; }
+    if (t.closest('#mp97Notice') || t.closest('#tp97Notice')) { e.preventDefault(); try { toast('공지는 채팅 탭의 공지·안내에서 볼 수 있어요.'); showTab('chat'); } catch (er) {} return; }
+    if (t.closest('#mp97Terms')) { e.preventDefault(); try { $('#mpFaqRow').click(); } catch (er) {} return; }
+    if (t.closest('#mp97Call')) { e.preventDefault(); try { $('#callBookingOpen').click(); toast('전화 예약 요청을 열었어요.'); } catch (er) {} return; }
+    if (t.closest('#addrSearch97')) { e.preventDefault(); TT97.addrSearch(); return; }
+  }, true);
+
+  /* v97 · 첫 그리기 — 부팅 직후 화면이 비어 보이지 않게 두 번(즉시·조금 뒤) 그린다. */
+  try {
+    TT97.render();
+    setTimeout(function () { try { TT97.render(); } catch (e) {} }, 220);
+    setTimeout(function () { try { TT97.render(); } catch (e) {} }, 900);
+  } catch (e) {}
+
+
 
   }
 
@@ -39975,6 +40748,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     setTimeout(function () { try { TT_ADMIN.verify(); } catch (e) {} }, 900);
     setTimeout(function () { try { TT_ADMIN.syncUI(); } catch (e) {} }, 1200);
   } catch (e) {}
+
+
+
 
   boot();
 })();
