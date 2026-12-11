@@ -30529,10 +30529,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     return true;
   }
-  /* 인가 화면에서 돌아오면 주소에 ?code= 가 붙어 새로 열린다 — 스크립트가 본문 끝에서 도는 즉시 한 번,
-     DOMContentLoaded에서 한 번 더 확인한다(코드는 한 번 쓰면 주소에서 지워지므로 두 번 불러도 안전). */
-  try { kakaoBoot98(); } catch (e) {}
-  try { document.addEventListener('DOMContentLoaded', function () { try { kakaoBoot98(); } catch (e) {} }); } catch (e) {}
+  /* 인가 화면에서 돌아오면 주소에 ?code= 가 붙어 새로 열린다. 앱이 부팅을 마친 뒤(__ttokttokBooted)
+     시작 시트를 열어야 하므로 짧게 기다렸다가 한 번만 처리한다(코드는 처리하며 주소에서 지운다). */
+  function kakaoBootWhenReady98(tries) {
+    var has = false;
+    try { has = /[?&]code=/.test(String(location.search || '')); } catch (e) { has = false; }
+    if (!has) return;
+    if (window.__ttokttokBooted !== true) {
+      if ((tries || 0) < 80) setTimeout(function () { kakaoBootWhenReady98((tries || 0) + 1); }, 120);
+      return;
+    }
+    try { kakaoBoot98(); } catch (e) {}
+  }
+  try { kakaoBootWhenReady98(0); } catch (e) {}
   try {
     window.__ttokttokKakao98 = {
       version: 'v98', start: kakaoStart98, linked: kakaoLinked98, link: kakaoRead98,
