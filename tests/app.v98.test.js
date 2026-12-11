@@ -65,8 +65,11 @@ function H(w, doc) {
     !/62a979f20b01df06999a3079e5a80430/.test(HTML) && !/client_secret|clientSecret|KakaoAK /.test(HTML));
   ok('V98-07 SDK는 누를 때만 불러온다(부팅 시 외부 요청 0)', /kakaoSdk98/.test(HTML) &&
     /kakao_js_sdk\/2\.7\.4\/kakao\.min\.js/.test(HTML) && !/<script[^>]+kakao_js_sdk/.test(HTML));
-  ok('V98-08 리다이렉트로 돌아온 토큰을 이어 받는다', /function kakaoBoot98\(/.test(HTML) && /access_token/.test(HTML) &&
-    /response_type: 'token'/.test(HTML));
+  ok('V98-08 인가코드로 돌아오면 서버에서 토큰 교환', /function kakaoBoot98\(/.test(HTML) &&
+    /\[\?&\]code=\(\[\^&\]\+\)/.test(HTML) && /\/api\/kakao\/token/.test(HTML) &&
+    /redirect_uri: redirect/.test(HTML) && !/response_type: 'token'/.test(HTML));
+  ok('V98-08b 카카오 JS SDK 2.7에는 팝업 로그인이 없다 — authorize만 쓴다', /Kakao\.Auth\.authorize\(\{ redirectUri: kakaoRedirectUri98\(\)/.test(HTML) &&
+    !/Kakao\.Auth\.login/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);

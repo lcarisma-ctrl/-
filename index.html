@@ -30336,42 +30336,35 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var b = $('#suKakao'); if (b) b.disabled = false;
     toast(msg);
   }
-  /* 로그인 시트가 열려 있을 때만 보이는 '카카오로 시작하기' 한 버튼이 모든 진입점이다. */
+  /* 로그인 시트가 열려 있을 때만 보이는 '카카오로 시작하기' 한 버튼이 모든 진입점이다.
+     카카오 JS SDK 2.7은 팝업 로그인(Auth.login)을 없애고 인가코드 리다이렉트만 남겼다.
+     그래서 흐름은 ① authorize로 카카오 인가 화면 ② 돌아온 ?code= 를 국내 서버
+     (/api/kakao/token, 49-247-132-133.sslip.io)에 넘겨 토큰 교환·프로필 조회 ③ 이어서 로그인.
+     클라이언트 시크릿은 서버에만 있고 앱 코드·저장소에는 없다. */
+  function kakaoRedirectUri98() { return location.origin + location.pathname; }
+  function kakaoIntentSet98(v) { try { SafeStorage.setItem('ttokttok_kakao_intent', v || 'login'); } catch (e) {} }
+  function kakaoIntentTake98() {
+    var v = 'login';
+    try { v = SafeStorage.getItem('ttokttok_kakao_intent') || 'login'; SafeStorage.removeItem('ttokttok_kakao_intent'); } catch (e) {}
+    return v === 'settings' ? 'settings' : 'login';
+  }
   function kakaoStart98(from) {
     if (KAKAO98.busy) return;
     KAKAO98.busy = true;
     var b = $('#suKakao'); if (b) b.disabled = true;
     KAKAO98.pending = { from: from || 'login', role: '' };
-    toast('카카오 로그인을 준비하고 있어요.');
+    kakaoIntentSet98(from || 'login');
     kakaoScript98(function (ok) {
       if (!ok || !kakaoInit98()) {
         kakaoFail98('카카오 로그인을 불러오지 못했어요. 잠시 뒤 다시 시도하거나 휴대폰 번호로 시작해 주세요.');
         return;
       }
       try {
-        window.Kakao.Auth.login({
-          scope: 'profile_nickname',
-          success: function () { kakaoProfile98(); },
-          fail: function (err) {
-            var s = String((err && (err.error || err.msg || err.message)) || '');
-            if (/popup|blocked|팝업/i.test(s) || !s) { kakaoRedirect98(); return; }
-            if (/cancel|닫/i.test(s)) { kakaoFail98('카카오 로그인을 취소했어요.'); return; }
-            kakaoFail98('카카오 로그인을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.');
-          }
-        });
+        window.Kakao.Auth.authorize({ redirectUri: kakaoRedirectUri98(), scope: 'profile_nickname' });
       } catch (e) {
-        kakaoRedirect98();
+        kakaoFail98('카카오 로그인 화면을 열지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       }
     });
-  }
-  function kakaoRedirect98() {
-    /* 팝업이 막히면 같은 탭으로 — 돌아온 주소의 #access_token 으로 이어 간다. */
-    try {
-      var back = location.origin + location.pathname;
-      window.Kakao.Auth.authorize({ redirectUri: back, scope: 'profile_nickname', response_type: 'token' });
-    } catch (e) {
-      kakaoFail98('카카오 로그인 창을 열지 못했어요. 브라우저의 팝업 차단을 풀고 다시 시도해 주세요.');
-    }
   }
   function kakaoProfile98() {
     try {
@@ -30500,30 +30493,42 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { if (window.__ttSettings98 && window.__ttSettings98.sync) window.__ttSettings98.sync(); } catch (e) {}
     return true;
   }
-  /* 카카오 리다이렉트(#access_token=...)로 돌아온 경우 — 이어서 프로필을 받는다. */
+  /* 카카오 인가 화면에서 ?code= 로 돌아온 경우 — 서버에서 토큰 교환·프로필 조회를 거친다. */
+  function kakaoServer98() {
+    try { return (TT_AUTH && TT_AUTH.config && TT_AUTH.config.base) || ''; } catch (e) { return ''; }
+  }
   function kakaoBoot98() {
-    var h = '';
-    try { h = String(location.hash || ''); } catch (e) { h = ''; }
-    if (h.indexOf('access_token=') === -1) return false;
-    var token = '';
+    var code = '';
     try {
-      h.replace(/^#/, '').split('&').forEach(function (kv) {
-        var i = kv.indexOf('=');
-        if (i > 0 && kv.slice(0, i) === 'access_token') token = decodeURIComponent(kv.slice(i + 1));
+      var m = /[?&]code=([^&]+)/.exec(String(location.search || ''));
+      if (m) code = decodeURIComponent(m[1]);
+    } catch (e) { code = ''; }
+    if (!code) return false;
+    var from = kakaoIntentTake98();
+    var redirect = kakaoRedirectUri98();
+    try { history.replaceState(null, '', location.origin + location.pathname); } catch (e) {}
+    KAKAO98.pending = { from: from, role: '' };
+    if (from === 'settings') { try { openGateSheet('signup'); } catch (e) {} }
+    try { toast('카카오 로그인을 확인하고 있어요.'); } catch (e) {}
+    var base = kakaoServer98();
+    if (!base) { kakaoFail98('카카오 로그인을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return true; }
+    try {
+      fetch(base + '/api/kakao/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, redirect_uri: redirect })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok || !d.id) throw new Error((d && d.error) || 'failed');
+        kakaoAfterProfile98({ id: String(d.id), nickname: String(d.nickname || '') });
+      }).catch(function () {
+        kakaoFail98('카카오 로그인을 마치지 못했어요. 잠시 뒤 다시 시도하거나 휴대폰 번호로 시작해 주세요.');
       });
-    } catch (e) { token = ''; }
-    if (!token) return false;
-    try { history.replaceState(null, '', location.origin + location.pathname + location.search); } catch (e) {}
-    try { openGateSheet('signup'); } catch (e) {}
-    kakaoScript98(function (ok) {
-      if (!ok || !kakaoInit98()) { kakaoFail98('카카오 로그인을 마치지 못했어요. 다시 시도해 주세요.'); return; }
-      try {
-        window.Kakao.Auth.setAccessToken(token);
-        kakaoProfile98();
-      } catch (e) { kakaoFail98('카카오 로그인을 마치지 못했어요. 다시 시도해 주세요.'); }
-    });
+    } catch (e) {
+      kakaoFail98('카카오 로그인을 마치지 못했어요. 휴대폰 번호로 시작해 주세요.');
+    }
     return true;
   }
+  try { document.addEventListener('DOMContentLoaded', function () { try { kakaoBoot98(); } catch (e) {} }); } catch (e) {}
   try {
     window.__ttokttokKakao98 = {
       version: 'v98', start: kakaoStart98, linked: kakaoLinked98, link: kakaoRead98,
