@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v100">
+<meta name="app-version" content="v101">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -242,6 +242,8 @@
   --sh-card-2:0 2px 4px rgba(17,24,39,.03),0 12px 28px -18px rgba(17,24,39,.22);
   --sh-app:0 30px 80px -40px rgba(17,24,39,.28);
   --shadow-card:var(--sh-card);
+  /* v101 · 브랜드(똑똑쌤 민트) — CTA 검정은 그대로, 포인트에만 쓴다 */
+  --brand:#0E9F87; --brand-weak:#E7F5F0; --brand-ink:#0B7A6B; --brand-line:#BFE8DF;
 }
 
 
@@ -622,8 +624,6 @@ label.consent{min-height:44px;padding:4px 0}
 .pass-price s{font-size:var(--fs-12);color:var(--text-caption)}
 .pass-tag{font-size:var(--fs-11h);font-weight:700;color:var(--ink-teal);background:var(--teal-50);border-radius:5px;padding:2px 5px;margin-left:4px;vertical-align:2px;white-space:nowrap}
 .pass-best{border-color:var(--line-teal-2)}
-.pass-note{display:flex;gap:8px;align-items:flex-start;background:var(--blue-50);border-radius:12px;padding:11px 12px;font-size:var(--fs-13);color:var(--ink-3);line-height:1.55;margin-top:6px}
-.pass-note .ic{width:14px;height:14px;margin-top:1px;flex:0 0 14px}
 
 /* summary & pay */
 .sum-card{background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:13px 14px;font-size:var(--fs-13h)}
@@ -1525,10 +1525,6 @@ body.on-home .ah-home{display:flex}
 /* ---------- 예약: 심플 진행 바 + 1/4 ---------- */
 #screen-booking .notice{margin-top:16px;border-radius:20px}
 .bk-progress{margin-top:20px;padding:0 2px}
-.bk-prog-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.bk-prog-label{font-size:var(--fs-15h);font-weight:800;color:var(--v7-ink);letter-spacing:-.04em}
-.bk-prog-label small{display:block;font-size:var(--fs-12h);font-weight:600;color:var(--text-caption);margin-top:2px;letter-spacing:-.02em}
-.bk-prog-count{font-size:var(--fs-13);font-weight:800;color:var(--ink-blue-8);background:var(--tint-blue);border-radius:var(--r-pill);padding:5px 10px;letter-spacing:-.02em}
 .bk-prog-bar{height:6px;border-radius:var(--r-pill);background:var(--surface-3);overflow:hidden}
 .bk-prog-bar span{display:block;height:100%;width:25%;border-radius:var(--r-pill);background:var(--grad-brand);transition:width .35s var(--ease)}
 #screen-booking .wstep-title{font-size:var(--fs-22);margin:20px 0 5px;letter-spacing:-.045em}
@@ -1985,7 +1981,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .terms-body{font-size:var(--fs-13h);line-height:1.85}
 .terms-body h3{font-size:var(--fs-label);letter-spacing:-.025em}
 .sum-card{font-size:var(--fs-label);line-height:1.55}
-.pass-note{font-size:var(--fs-cap);line-height:var(--lh-body)}
 .pay-note{font-size:var(--fs-cap);line-height:var(--lh-body)}
 
 /* ---------- 4. 카드 안쪽 여백·모서리----------- */
@@ -1994,7 +1989,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .home-program-card{padding:var(--sp-4) 14px 14px;border-radius:18px}
 .teacher{padding:20px 20px 18px;margin-top:var(--gap-card);border-radius:22px}
 .pass{padding:18px;margin-bottom:var(--gap-card);border-radius:20px}
-.pass-note{margin-top:var(--gap-card);padding:12px 14px;border-radius:14px}
 .sum-card{padding:16px 18px;border-radius:18px}
 .coupon-pick{margin-top:var(--gap-block);padding:16px;border-radius:18px}
 .pm-row{padding:16px;gap:var(--gap-card);border-radius:18px}
@@ -2010,9 +2004,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 
 /* ---------- 5. 라벨-값·칩·버튼 간격 ---------- */
 .bk-progress{margin-top:22px}
-.bk-prog-top{margin-bottom:10px;align-items:flex-start}
-.bk-prog-count{margin-top:2px}
-.bk-prog-label small{font-size:var(--fs-cap);line-height:1.45;margin-top:var(--sp-1)}
 #screen-booking .wstep-title{margin:24px 0 6px}
 #screen-booking .wstep-sub{margin-bottom:18px}
 #screen-booking .form{padding:24px var(--pad-card) 22px;border-radius:22px}
@@ -2598,7 +2589,6 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 /* 3단계: 합계 바(78px)에 마지막 카드·안내가 가리지 않게 아래를 비운다 */
 #wstep-3{padding-bottom:84px}
 #wstep-3 .wiz-nav{margin-top:16px;padding-bottom:0}
-#wstep-3 .pass-note{margin-top:2px}
 /* 4단계: 요약 표 + 예약자 정보 */
 #bookSummary{padding:14px 16px;border-radius:16px}
 /* 4단계 요약은 .sum-line(라벨·값 한 줄)으로 그려진다 — 열 폭을 고정해 값이 세로로 맞는다 */
@@ -4786,8 +4776,6 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
 
 /* ─── */
 /* 42. v77 · 수도권 우선 오픈 · 768 이상 회차권 2열 · 4단계 여백 */
-.scope-lead{margin:0 0 8px;color:var(--ink-caption);word-break:keep-all;line-height:1.5}
-.scope-lead b{color:var(--ink-title);font-weight:800}
 .scope-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:11px 13px;margin:0 0 14px;
   border-radius:14px;background:var(--surface-2)}
 .scope-note-t{flex:1 1 190px;min-width:0;margin:0;display:flex;flex-direction:column;gap:2px}
@@ -5203,7 +5191,6 @@ body.h81-simple #homeBody81.h81-open{display:block}
 #screen-booking .wstep-title{margin-top:2px;font-size:var(--fs-17)}
 #screen-booking .wstep-sub{margin:2px 0 6px;font-size:var(--fs-12h)}
 @media(max-width:767px){
-  #screen-booking .scope-lead{display:none}   /* v89 · 지역 안내는 고른 뒤 scope-note로 한 번만 */
 }
 @media(max-height:520px){
   #teacherPick88{display:none}   /* v89 · 눕힌 작은 화면은 목록이 먼저 — 추천 레일은 세로 화면에서만 */
@@ -5322,6 +5309,7 @@ body.h81-simple #homeBody81.h81-open{display:block}
   box-shadow:var(--v83-bar-shadow);
   padding:6px 8px 4px!important}
 nav.tabbar .tabbtn.is-active{background:var(--v83-ink-surface)!important;border-radius:14px!important}
+nav.tabbar .tabbtn.is-legacy94{display:none!important}
 nav.tabbar .tabbtn.is-active,nav.tabbar .tabbtn.is-active .tab-ico{color:var(--v83-on-ink)!important}
 nav.tabbar .tabbtn.is-active .tab-ico{background:transparent!important}
 nav.tabbar .tabbtn.is-active .tab-ico svg{stroke:var(--v83-on-ink)!important}
@@ -6211,8 +6199,6 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
 .p94-price span{font-size:var(--fs-12);color:var(--ink-caption)}
 .p94-card{margin-top:12px;padding:13px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .p94-card h2{font-size:var(--fs-14h);letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.p94-detail{min-height:32px;padding:0 9px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line);
-  font-size:var(--fs-10h);font-weight:800;color:var(--ink-blue)}
 .p94-rows{margin-top:8px}
 .p94-r{display:flex;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);
   font-size:var(--fs-12h);line-height:1.45}
@@ -6223,9 +6209,6 @@ body.mode-therapist .fab94,body.mode-admin .fab94{display:none}
 .p94-list{margin:8px 0 0;padding-left:16px;font-size:var(--fs-12h);line-height:1.6;color:var(--ink-2)}
 .p94-list li{margin-bottom:3px}
 .p94-biz{margin-top:6px;font-size:var(--fs-10h);line-height:1.55;color:var(--ink-caption)}
-.p94-cta{position:sticky;bottom:8px;margin-top:14px;padding:10px;border-radius:18px;background:var(--surface-glass-strong);
-  border:1px solid var(--line);box-shadow:0 -6px 20px -16px var(--shade-navy-2);display:flex;flex-direction:column;gap:6px}
-.p94-cta .btn{min-height:48px;font-size:var(--fs-15)}
 .p94-fine{font-size:var(--fs-10h);line-height:1.45;color:var(--ink-caption);text-align:center}
 
 /* ── 채팅 탭 ── */
@@ -6578,6 +6561,7 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 /* v97 · '고객센터·문의' 탭에서만 보이는 카드 목록 — 기본 탭은 요약·메뉴·하단 링크만 */
 #screen-mypage[data-s88-tab="info"] .cs-center,
 #screen-mypage[data-s88-tab="info"] #callBookingCard{display:none}
+#screen-mypage .b101-help{display:block!important}
 
 /* 3) 선생님 찾기 — 추천 랭킹 레일 · 조건 한 줄 · 카드 안 예약 버튼 */
 .pk97-rank{position:absolute;top:var(--sp-2);left:var(--sp-2);min-width:22px;height:22px;padding:0 6px;
@@ -6629,10 +6613,6 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
   background:var(--surface);color:var(--ink-blue-3);font-size:var(--fs-11);font-weight:700}
 
 /* 5) 예약 주소 입력 — 주소 검색 버튼 + 지도 미리보기(카카오 SDK 없으면 숨김) */
-.addr97{display:flex;align-items:stretch;gap:var(--sp-2)}
-.addr97 .input{flex:1;min-width:0}
-.addr97-btn{flex:0 0 auto;min-height:48px;white-space:nowrap;gap:4px}
-.addr97-btn .ic{width:16px;height:16px}
 .addr97-map{width:100%;height:132px;margin-top:var(--sp-2);border-radius:var(--r-sm);overflow:hidden;background:var(--surface-3)}
 .addr97-note{margin:var(--sp-2) 0 0;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption)}
 
@@ -6912,6 +6892,285 @@ body.on-mypage .fab94{display:none}
 #screen-mypage .mp100-links button{padding:4px;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption)}
 #screen-mypage .mp100-links button:active{color:var(--ink)}
 #screen-mypage .mp100-links span[aria-hidden]{font-size:var(--fs-11);color:var(--line-strong-2)}
+
+/* ══ v101 · 보호자 예약·일정·상품 토스 급 개편 (2026-12-11 20:36 대표님 전 화면 통일 지시)
+   — 배경 회색 · 테두리 없는 흰 카드 20px · 카드 사이 12px · 제목 20px / 카드 제목 15px / 보조 12px.
+   ① 예약 머리: 제목·단계·진행률을 한 덩어리로(1~4단계 같은 높이) ② 1단계를 얕은 카드 네 장으로
+   ③ 3단계 회차권 카드 다듬기 ④ 상품 페이지 옵션 카드 + 접기 ⑤ 내 예약 기간·상태 거르기 ══ */
+
+/* 1) 예약 머리 — 큰 제목·안내 박스 두 개를 없애고 한 줄 제목 + 4칸 진행 막대 + 한 줄 안내 */
+#screen-booking .b101-head{margin:0 0 var(--sp-3);padding:0}
+#screen-booking .b101-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:34px}
+#screen-booking .b101-row h1{font-size:var(--fs-20);font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.3;margin:0}
+.b101-count{flex:0 0 auto;font-size:var(--fs-13);font-weight:600;color:var(--ink-caption);letter-spacing:0}
+#screen-booking .bk-progress{margin-top:var(--sp-2)}
+#screen-booking .bk-prog-bar{height:4px;background:var(--surface-3)}
+#screen-booking .bk-prog-bar span{background:var(--blue-toss)}
+.b101-hint{margin:var(--sp-2) 0 0;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption);line-height:1.4;letter-spacing:-.01em}
+
+/* 2) 상품 고지 — 두 줄짜리 회색 상자에서 한 장의 얇은 흰 카드로(문장 그대로) */
+#screen-booking .b101-info{margin:0 0 var(--sp-2);padding:11px 14px;border:0;border-radius:16px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking .b101-info .pinfo93-top{gap:var(--sp-2)}
+#screen-booking .b101-info .pinfo93-top b{font-size:var(--fs-13);font-weight:600;color:var(--ink)}
+#screen-booking .b101-info .pinfo93-price{font-size:var(--fs-13);font-weight:700}
+#screen-booking .b101-info .pinfo93-line{margin-top:2px;font-size:var(--fs-11h);color:var(--ink-caption)}
+#screen-booking .b101-info .pinfo93-line b{font-weight:600;color:var(--ink-3)}
+
+/* 3) 1단계 — 얕은 카드 네 장(지역·주소·불편한 곳·선생님) */
+.b101-card{margin:0 0 var(--sp-3);padding:16px 16px 14px;border:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+.b101-card:last-of-type{margin-bottom:6px}
+.b101-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2);min-height:22px;margin-bottom:10px}
+.b101-card-h b{font-size:var(--fs-15);font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.b101-card-h b .req-mark{font-weight:600}
+.b101-cap{flex:0 1 auto;min-width:0;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption);text-align:right;line-height:1.35;letter-spacing:-.01em}
+#screen-booking .b101-input{min-height:48px;border:0;border-radius:12px;background-color:var(--surface-3);font-size:var(--fs-14h);font-weight:500}
+#screen-booking .b101-card .field label{font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);margin-bottom:5px}
+#screen-booking .b101-card .sym-chips{gap:6px}
+#screen-booking .b101-card .sym-chips .pick{min-height:38px;padding:0 13px;border-radius:var(--r-pill);font-size:var(--fs-13);font-weight:600}
+.b101-saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.b101-saved button{min-height:36px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--tint-blue);color:var(--ink-blue);font-size:var(--fs-12);font-weight:600}
+
+/* 4) 안내·이용 안내는 한 줄 카드(접힘) — 예약 첫 화면에서 제목 아래 여백을 줄인다 */
+#screen-booking .b101-head+.notice{margin:0 0 var(--sp-3)}
+
+/* 5) 3단계 회차권 — 큰 금액 대신 카드 한 장에 이름·설명·금액 위계 */
+#screen-booking #passList .pass{padding:14px 16px;border:0;border-radius:16px;box-shadow:var(--sh-card);background:var(--surface)}
+#screen-booking #passList .pass+.pass{margin-top:8px}
+#screen-booking #passList .pass-name{font-size:var(--fs-15);font-weight:600}
+#screen-booking #passList .pass-sub{font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking #passList .pass-price b{font-size:var(--fs-17);font-weight:700;letter-spacing:-.02em}
+#screen-booking #passList .pass-per{font-size:var(--fs-11h);color:var(--ink-caption)}
+
+/* 6) 단계 이동 버튼 — 화면 아래 한 줄, 다음 버튼이 주 행동 */
+#screen-booking .wiz-nav{gap:8px;margin-top:var(--sp-4)}
+#screen-booking .wiz-nav .btn{min-height:52px;border-radius:16px;font-size:var(--fs-16);font-weight:700}
+
+/* 7) 2단계 — 날짜 줄·시간 칸을 한 장의 흰 카드에, 빈 자리는 한 줄로 */
+#screen-booking #wstep-2>.card{padding:12px 14px 10px;border:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #bookDates{gap:6px;padding:0 0 2px}
+#screen-booking #bookDates .date-chip{min-height:72px;min-width:64px;padding:8px 8px 7px;border:0;border-radius:14px;background:var(--surface-3)}
+#screen-booking #bookDates .date-chip.is-on{background:var(--ink)}
+#screen-booking #bookDates .date-chip.is-on b,#screen-booking #bookDates .date-chip.is-on span,#screen-booking #bookDates .date-chip.is-on small{color:var(--on-dark)}
+#screen-booking #bookDates .date-chip b{font-size:var(--fs-15);font-weight:700}
+#screen-booking #bookDates .date-chip span,#screen-booking #bookDates .date-chip small{font-size:var(--fs-11h);font-weight:500}
+#screen-booking #bookSlots{margin-top:8px}
+#screen-booking #bookSlots .slot-note{margin:0;padding:10px 0 6px;font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking #bookSlots .slot{min-height:44px;border-radius:12px;font-size:var(--fs-14);font-weight:600}
+#screen-booking #slotHint{margin:-2px 0 8px!important;font-size:var(--fs-12)!important;font-weight:500!important;color:var(--ink-caption)!important}
+#screen-booking #wstep-2 .fine{font-size:var(--fs-11h);color:var(--ink-caption)}
+
+/* 8) 4단계 — 요약·동의·예약자 정보를 흰 카드로 나누고, 안내 문단은 작게 */
+#screen-booking #wstep-4 .sum-card{padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card);font-size:var(--fs-13)}
+#screen-booking #wstep-4 .fee-preview{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-4 .consent-card{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-4 .consent-card .card-head h2{font-size:var(--fs-15);font-weight:600}
+#screen-booking #wstep-4 .cc-line{font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking #wstep-4 .wiz4-right>.form{padding:16px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-4 .form-group-title{font-size:var(--fs-15);font-weight:600;margin-bottom:2px}
+#screen-booking #wstep-4 .field label{font-size:var(--fs-12);font-weight:600;color:var(--ink-caption)}
+#screen-booking #wstep-4 .input{min-height:50px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-15)}
+#screen-booking #wstep-4 .pays{gap:6px}
+#screen-booking #wstep-4 .pay{min-height:48px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-13);font-weight:600}
+#screen-booking #wstep-4 .pay.is-on{background:var(--ink);color:var(--on-dark)}
+#screen-booking #wstep-4 .as81-opt-block{margin:12px 0 4px;padding:12px 12px 2px;border:0;border-radius:14px;background:var(--surface-2)}
+#screen-booking #wstep-4 .total{margin:14px 0 4px;padding-top:12px;border-top:0}
+#screen-booking #wstep-4 .total b{font-size:var(--fs-24);font-weight:700;letter-spacing:-.03em}
+#screen-booking #wstep-4 .pay-note{margin-top:8px;font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption)}
+#screen-booking #wstep-4 .prev-step{margin-top:8px}
+
+/* 보조 안내는 화면 아래 작은 글씨로 — 카드 두 장이 본문을 덮지 않게 */
+#screen-booking #bookInfo93{margin-top:var(--sp-3)}
+#screen-booking #bookingNotice{margin-top:8px;min-height:48px;padding:8px 12px;border:0;border-radius:14px;background:var(--surface)}
+#screen-booking #bookingNotice .bk89-toggle{min-height:36px}
+
+/* 9) 상품 페이지 — 사진·이름·금액 다음에 선택 카드 두 장, 규정은 접기 */
+#screen-product .p94-card{border:0;border-radius:20px;padding:16px;box-shadow:var(--sh-card)}
+#screen-product .p94-price b{font-size:var(--fs-24);font-weight:700;letter-spacing:-.03em}
+#screen-product .p101-hero img{height:170px}
+#screen-product .p101-facts{margin:8px 0 0;font-size:var(--fs-12);line-height:1.6;color:var(--ink-caption)}
+#screen-product .p101-more{min-height:36px;margin-top:4px;padding:0;border:0;background:none;font-size:var(--fs-12);font-weight:600;color:var(--ink-blue)}
+.p101-opts{display:flex;flex-direction:column;gap:8px}
+.p101-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:12px 14px;border:0;border-radius:16px;background:var(--surface-2);text-align:left}
+.p101-opt.is-on{background:var(--tint-blue);box-shadow:inset 0 0 0 1.5px var(--blue-toss)}
+.p101-r{position:relative;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line-strong-2)}
+.p101-opt.is-on .p101-r{background:var(--blue-toss);box-shadow:none}
+.p101-opt.is-on .p101-r::after{content:"";position:absolute;inset:6.5px;border-radius:50%;background:var(--on-dark)}
+.p101-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.p101-main b{font-size:var(--fs-15);font-weight:600;color:var(--ink)}
+.p101-main span{font-size:var(--fs-12);line-height:1.35;color:var(--ink-caption)}
+.p101-price{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.p101-price b{font-size:var(--fs-15);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.p101-price span{font-size:var(--fs-11h);font-weight:600;color:var(--ink-teal)}
+#screen-product .p101-pass{margin-top:8px;background:var(--surface-2);box-shadow:none}
+#screen-product .p101-pass.is-on{background:var(--tint-blue)}
+#screen-product .p101-pass h2{font-size:var(--fs-13);font-weight:600;color:var(--ink-2)}
+#screen-product .p101-pass .ps97-note{font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption);margin-top:6px}
+#screen-product .p101-pass .p94-r{padding:5px 0}
+#screen-product .p101-pass .p94-r b{font-size:var(--fs-12h)}
+.p101-acc{margin:8px 0 0;border-radius:16px;background:var(--surface);box-shadow:var(--sh-card);overflow:hidden}
+.p101-acc>summary{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:50px;padding:0 16px;font-size:var(--fs-14);font-weight:600;color:var(--ink);cursor:pointer;list-style:none}
+.p101-acc>summary::-webkit-details-marker{display:none}
+.p101-acc>summary::after{content:"";flex:0 0 auto;width:7px;height:7px;margin-top:-3px;border-right:1.5px solid var(--ink-caption);border-bottom:1.5px solid var(--ink-caption);transform:rotate(45deg)}
+.p101-acc[open]>summary::after{margin-top:2px;transform:rotate(-135deg)}
+.p101-acc>.p94-rows,.p101-acc>.p94-list,.p101-acc>.p94-biz,.p101-acc>.p94-note{padding:0 16px}
+.p101-acc>.p94-list{padding-left:32px}
+.p101-acc>.p94-note{padding-bottom:14px}
+#screen-product .p101-buy{margin:12px 0 0;padding:14px 16px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+.p101-buy-sum{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.p101-buy-sum span{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption)}
+.p101-buy-sum b{font-size:var(--fs-22);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.p101-buy .btn{width:100%;min-height:52px;border-radius:16px;font-size:var(--fs-16);font-weight:700}
+.p101-buy-sub{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.p101-buy-sub .btn{min-height:44px;font-size:var(--fs-12);font-weight:600}
+#screen-product .p94-fine{margin-top:8px}
+
+/* 10) 내 예약 — 기간 세그먼트 + 상태 칩 한 줄 + 가벼운 카드 */
+.b101-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:2px 0 8px;padding:3px;border-radius:12px;background:var(--surface-3)}
+.b101-seg>button{min-height:40px;border:0;border-radius:10px;background:none;font-size:var(--fs-12h);font-weight:600;color:var(--ink-caption)}
+.b101-seg>button.is-on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-seg);font-weight:700}
+.b101-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.b101-chips>button{min-height:36px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--surface-3);font-size:var(--fs-12);font-weight:600;color:var(--ink-2)}
+.b101-chips>button.is-on{background:var(--ink);color:var(--on-dark)}
+.b101-empty{margin:6px 0 0;padding:16px 0;text-align:center;font-size:var(--fs-12);color:var(--ink-caption)}
+#accountSheet #bookingList .list-item{padding:12px 14px;border:0;border-radius:16px;background:var(--surface-2)}
+#accountSheet #bookingList .list-item+.list-item{margin-top:8px}
+#accountSheet #bookingList .br-main b{font-size:var(--fs-15);font-weight:600}
+#accountSheet #bookingList .br-main span{font-size:var(--fs-12)}
+#accountSheet #bookingList .br-btns{gap:4px;margin-top:8px}
+#accountSheet #bookingList .br-btns .btn{min-height:44px!important;padding:0 10px!important;border-radius:10px;font-size:var(--fs-12);font-weight:600}
+#accountSheet #bookingList .br-ics{min-height:32px;font-size:var(--fs-11h)}
+#accountSheet #bookingList .sec-head .sec-link{min-height:32px;font-size:var(--fs-12);font-weight:600}
+/* 카드 안에서는 중복 표시를 걷어낸다 — 미니 막대·머리글·큰 캘린더 버튼은 상세 시트 몫 */
+#accountSheet #bookingList .rst92-mini{display:none}
+#accountSheet #bookingList .mtk-head{display:none}
+#accountSheet #bookingList .mtk-wrap{margin-top:10px}
+#accountSheet #bookingList .mtk-step .mtk-label{font-size:var(--fs-11h);font-weight:600}
+#accountSheet #bookingList .mtk-cap{margin-top:6px;font-size:var(--fs-11h);color:var(--ink-caption)}
+#accountSheet #bookingList .br-ics{min-height:34px;border:0;background:var(--surface-3);border-radius:10px}
+
+/* 11) v101 · 예약 탭 = 달력 + 다음 예약 + 고른 날 카드, 새 예약은 고정 CTA → 단계 시트 */
+#screen-booking .b101-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+#screen-booking .b101-new{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface);box-shadow:var(--sh-card);color:var(--ink)}
+#screen-booking .b101-new .ic{width:20px;height:20px;stroke-width:1.8}
+#screen-booking .b101-cal{margin:0 0 var(--sp-3);padding:8px 8px 6px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking .b101-cal .cal93-title{font-size:var(--fs-15);font-weight:700}
+#screen-booking .b101-cal .cal93-legend{margin:2px 0 4px;gap:10px;font-size:var(--fs-10)}
+#screen-booking .b101-cal .cal93-week span{font-size:var(--fs-10);padding:1px 0}
+#screen-booking .b101-cal .cal93-day{min-height:42px;padding:3px 0;border-radius:10px;font-size:var(--fs-12)}
+#screen-booking .b101-cal .cal93-day em{font-size:var(--fs-11h)}
+#screen-booking .b101-cal .cal93-dots{height:5px}
+#screen-booking .cal93-dots i.is-done,#screen-booking .cal93-dot.is-done{background:var(--blue-toss)}
+#screen-booking .cal93-dots i.is-noshow,#screen-booking .cal93-dot.is-noshow{background:var(--rose)}
+#screen-booking .cal93-day.is-sel .cal93-dots i.is-done{background:var(--on-dark-blue-2)}
+#screen-booking .cal93-day.is-sel .cal93-dots i.is-noshow{background:var(--stroke-rose)}
+#screen-booking .b101-next{margin:0 0 var(--sp-3)}
+#screen-booking .b101-next-k{margin:0 0 6px;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption)}
+#screen-booking .b101-next-card{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:12px 14px;border:0;border-radius:18px;background:var(--tint-blue);text-align:left}
+#screen-booking .b101-next-when{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+#screen-booking .b101-next-when b{font-size:var(--fs-15);font-weight:700;color:var(--ink)}
+#screen-booking .b101-next-when span{font-size:var(--fs-12);font-weight:600;color:var(--ink-blue)}
+#screen-booking .b101-next-who{display:flex;flex-direction:column;gap:2px;flex:0 1 auto;min-width:0;text-align:right}
+#screen-booking .b101-next-who b{font-size:var(--fs-13);font-weight:600}
+#screen-booking .b101-next-who span{font-size:var(--fs-11h);color:var(--ink-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+#screen-booking .b101-next-card .ic{width:18px;height:18px;color:var(--ink-faint)}
+#screen-booking .b101-day-k{margin:0 0 8px;font-size:var(--fs-13);font-weight:700;color:var(--ink-2)}
+#screen-booking .b101-bk{margin:0 0 8px;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking .b101-bk-main{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left}
+#screen-booking .b101-bk-time{flex:0 0 auto;font-size:var(--fs-15);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+#screen-booking .b101-bk-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#screen-booking .b101-bk-t{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:var(--fs-13)}
+#screen-booking .b101-bk-t b{font-weight:600;color:var(--ink)}
+.b101-lic{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--tint-teal);font-size:var(--fs-10);font-weight:700;font-style:normal;color:var(--ink-teal)}
+.b101-demo{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--surface-3);font-size:var(--fs-10);font-weight:600;font-style:normal;color:var(--ink-caption)}
+#screen-booking .b101-bk-addr{font-size:var(--fs-12);color:var(--ink-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b101-bk-st{flex:0 0 auto;padding:3px 8px;border-radius:var(--r-pill);font-size:var(--fs-10h);font-weight:700}
+.b101-bk-st.is-up{background:var(--tint-teal);color:var(--ink-teal)}
+.b101-bk-st.is-done{background:var(--tint-blue);color:var(--ink-blue)}
+.b101-bk-st.is-noshow{background:var(--tint-rose);color:var(--ink-rose-3)}
+.b101-bk-st.is-canceled{background:var(--surface-3);color:var(--ink-caption)}
+#screen-booking .b101-bk-btns{display:flex;gap:4px;margin-top:10px}
+#screen-booking .b101-bk-btns .btn{flex:1 1 0;min-height:40px;border-radius:10px;font-size:var(--fs-12);font-weight:600}
+#screen-booking .b101-day-empty{padding:18px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--sh-card);text-align:center}
+#screen-booking .b101-day-empty p{margin:0 0 10px;font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking .b101-day-empty .btn{min-height:44px}
+#screen-booking{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#screen-booking .b101-cta{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));margin-top:10px;padding:10px 0 6px;background:linear-gradient(180deg,transparent 0,var(--bg) 26%,var(--bg) 100%)}
+#screen-booking .b101-cta .btn{width:100%;min-height:54px;border-radius:16px;font-size:var(--fs-16);font-weight:700}
+
+/* 12) 방문 예약 단계 시트 — 전체 화면, 탭바·FAB 숨김 */
+.bsheet101{display:none;position:fixed;inset:0;z-index:90;background:var(--bg)}
+.bsheet101.is-open{display:block}
+.bsheet101-in{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.bsheet101-head{display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 14px 6px}
+.bsheet101-head b{flex:1 1 auto;text-align:center;font-size:var(--fs-15);font-weight:700;color:var(--ink)}
+.bsheet101-x{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface);color:var(--ink)}
+.bsheet101-x .ic{width:20px;height:20px;stroke-width:1.7}
+.bsheet101 .bk-progress{padding:0 16px;margin-top:2px}
+.bsheet101-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px calc(28px + env(safe-area-inset-bottom))}
+body.bookflow101 .tabbar[data-mode="customer"],body.bookflow101 .tabback100,body.bookflow101 #kakaoFab94{display:none!important}
+.bsheet101 .wstep-title{font-size:var(--fs-21);font-weight:700;margin:6px 0 4px}
+.bsheet101 .wstep-sub{font-size:var(--fs-13);color:var(--ink-caption);margin-bottom:12px}
+.bsheet101 .b101-card{margin-bottom:10px}
+.b101-scolead{margin:0 0 8px;text-align:left;font-size:var(--fs-11h);line-height:1.45}
+.b101-addr-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.b101-addr-actions .btn{width:100%;min-height:48px;border-radius:12px;font-size:var(--fs-13);font-weight:700;gap:5px;white-space:nowrap;padding:0 8px}
+#callBookingOpen{white-space:nowrap}
+.b101-region{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:var(--fs-12);color:var(--ink-caption)}
+.b101-region b{padding:3px 8px;border-radius:var(--r-pill);background:var(--surface-3);font-weight:600;color:var(--ink-2)}
+.b101-region span{font-weight:500}
+.b101-addrfield{margin-bottom:0!important}
+.b101-hide{position:absolute;left:0;bottom:0;width:2px;height:2px;overflow:hidden;border:0}
+.b101-legacy{width:2px;height:2px;padding:0;border:0;background:none;opacity:0}
+.b101-mapfold{margin-top:10px;border-radius:12px;background:var(--surface-2)}
+.b101-mapfold>summary{min-height:44px;padding:0 12px;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);cursor:pointer}
+.b101-mapfold .addr97-map{margin:0 10px 10px}
+.b101-selectrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-14h);font-weight:600;color:var(--ink);text-align:left}
+.b101-selectrow .ic{width:16px;height:16px;color:var(--ink-caption)}
+.b101-passnote{margin:8px 0 0;font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption)}
+.b101-picks{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.b101-pick{display:flex;flex-direction:column;gap:2px;width:100%;min-height:56px;padding:10px 14px;border:0;border-radius:14px;background:var(--surface-2);text-align:left}
+.b101-pick.is-on{background:var(--tint-blue);box-shadow:inset 0 0 0 1.5px var(--blue-toss)}
+.b101-pick b{font-size:var(--fs-14);font-weight:600;color:var(--ink)}
+.b101-pick span{font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking .b101-card .sec-link{min-height:32px;font-size:var(--fs-12);font-weight:600}
+/* v101 · 보호자 탭바 5개(홈·찾기·예약·채팅·내 정보) — 390·320에서 한 줄 */
+nav.tabbar[data-mode="customer"]{grid-template-columns:repeat(5,1fr)!important}
+nav.tabbar[data-mode="customer"] .tabbtn{min-height:48px!important;font-size:var(--fs-11)!important;gap:2px;padding:4px 0 2px!important}
+nav.tabbar[data-mode="customer"] .tab-ico{width:34px;height:24px}
+nav.tabbar[data-mode="customer"] .tab-ico svg{width:22px;height:22px}
+
+
+/* 14) v101 · 내 정보 균형 — 구역 탭을 없앤 만큼 아래를 브랜드 푸터로 채운다 */
+#screen-mypage .b101-help{margin-top:10px}
+#screen-mypage .b101-help .cs-row{min-height:52px}
+.mp-brand101{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 2px;opacity:.9}
+.mp-brand101 img{width:34px;height:34px;border-radius:10px;object-fit:cover;background:var(--brand-weak);box-shadow:0 0 0 1px var(--brand-line)}
+.mp-brand101 b{font-size:var(--fs-13);font-weight:700;letter-spacing:-.03em;color:var(--ink-2)}
+.mp-brand101 span{font-size:var(--fs-10h);font-weight:500;color:var(--ink-caption)}
+#screen-mypage .mp-top{margin-top:calc(4px + env(safe-area-inset-top))}
+
+
+/* 13) v101 · 홈 브랜드 — 똑똑쌤 민트를 브랜드 토큰으로 승격(CTA는 검정 유지) */
+.h101-brand{display:flex;align-items:center;gap:8px;margin:2px 0 10px;min-height:30px}
+.h101-sym{width:26px;height:26px;border-radius:8px;object-fit:cover;background:var(--brand-weak);box-shadow:0 0 0 1px var(--brand-line)}
+.h101-word{font-size:var(--fs-17);font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.h101-tag{font-size:var(--fs-11h);font-weight:600;color:var(--brand-ink)}
+.h101-promise{margin:12px 0 0;font-size:var(--fs-13);line-height:1.5;color:var(--ink-2);text-align:center;letter-spacing:-.01em}
+.h101-promise b{font-weight:700;color:var(--brand-ink)}
+.h101-solo{display:block!important;gap:0;margin-top:10px}
+.h101-solo .h81-q{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;min-height:72px}
+.h101-solo .h81-q .h81-q-ico{flex:0 0 auto}
+.h101-solo .h81-q .h81-q-t{font-size:var(--fs-15);font-weight:700}
+.h101-solo .h81-q .h81-q-d{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption)}
+#homeSimple81 .h81-q-ico,.h99-pair .h81-q-ico{background:var(--brand-weak);color:var(--brand-ink)}
+#homeSimple81 .h81-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:46px;margin:12px 0 2px;padding:0 14px;border:0;border-radius:14px;background:var(--surface);box-shadow:var(--sh-card);color:var(--ink-2);font-size:var(--fs-13);font-weight:600}
+#homeSimple81 .h81-more::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--ink-faint);border-bottom:1.5px solid var(--ink-faint);transform:rotate(-45deg)}
+#homeSimple81 .h94-productline{min-height:48px;margin-top:10px;padding:0 14px;border-radius:14px;background:var(--surface);box-shadow:var(--sh-card)}
+.set-biz101{margin:12px 0 0;border-radius:14px;background:var(--surface-2)}
+.set-biz101>summary{min-height:44px;padding:0 14px;font-size:var(--fs-12);font-weight:600;color:var(--ink-2);cursor:pointer;list-style:none}
+.set-biz101>summary::-webkit-details-marker{display:none}
+.set-biz101 .h93-biz{margin:0;padding:0 14px 14px;font-size:var(--fs-10h);line-height:1.6;color:var(--ink-caption);text-align:left}
+
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -7131,6 +7390,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
            긴 안내·비교표·우리동네·내 요약·10회권 버튼은 '자세히 보기'(home-body)나 배너·마이페이지로 옮겼다.
            (2026-12-11 12:58 "환자 홈화면 진짜 뒤죽박죽" → "최대한 토스·애플답게") -->
       <div id="homeSimple81" hidden>
+        <!-- v101 · 첫 화면 브랜드 — 워드마크와 한 줄 약속(대표님 "브랜드 이미지가 하나도 안 나") -->
+        <div class="h101-brand">
+          <img class="h101-sym" src="assets/logo-180.png" alt="" decoding="async">
+          <b class="h101-word">똑똑쌤</b>
+          <span class="h101-tag">검증된 재활 선생님이 집으로</span>
+        </div>
         <section class="hs97" id="hs97" aria-label="안심하고 받으세요">
           <div class="hs97-track" id="hs97Track"></div>
           <div class="hs97-dots" id="hs97Dots" role="tablist" aria-label="안내 카드"></div>
@@ -7139,15 +7404,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="h99-act">
           <button class="btn btn-navy h81-cta hs97-cta" type="button" data-book="eval">방문 재활 예약하기</button>
           <!-- v94 · 가격은 첫 화면에서 빼고 상품 안내 페이지에서만 보여 준다. -->
+          <p class="h101-promise">방문 재활, <b>어떤 선생님이 오시는지</b>가 가장 중요합니다</p>
           <p class="h81-sub h94-sub">첫 방문 1:1 평가 무료 · 회당 60분 방문</p>
 
           <!-- v99 · 바로가기는 두 장만 — 선생님 찾기 · 내 예약·10회권 -->
-          <nav class="h81-quick h94-quick h99-pair" aria-label="바로 가기">
-            <button class="h81-q" type="button" data-go="teachers">
-              <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
-              <span class="h81-q-t">선생님 찾기</span>
-              <span class="h81-q-d">면허·경력 보고 고르기</span>
-            </button>
+          <nav class="h81-quick h94-quick h99-pair h101-solo" aria-label="바로 가기">
             <button class="h81-q" type="button" data-go="booking">
               <span class="h81-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-ticket"/></svg></span>
               <span class="h81-q-t">내 예약·10회권</span>
@@ -7389,7 +7650,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <span>상품 안내 · 가격 · 환불 정책</span>
         <button type="button" data-go="product">상품 페이지 보기<svg class="ic" aria-hidden="true" style="width:13px;height:13px"><use href="#i-chev-r"/></svg></button>
       </div>
-      <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
     </section>
 
     <!-- ================= 선생님 (고객) ================= -->
@@ -7550,354 +7810,43 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     <!-- ================= 예약 (고객) ================= -->
     <section class="screen" id="screen-booking" aria-label="예약">
-      <div class="page-head">
-        <h1>방문 예약</h1>
-        <p>4단계, 3분이면 끝.</p>
+      <!-- v101 · 예약 탭 = 달력 중심. 새 예약은 아래 고정 CTA → 전체 화면 단계 시트 -->
+      <div class="page-head b101-head">
+        <div class="b101-row">
+          <h1>예약</h1>
+          <button class="b101-new" type="button" id="bookNew101" aria-label="새 예약">
+            <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- v93 · 무형 상품 고지 — 서비스 제공 기간·취소·환불 정책을 모달 없이 예약 전 단계에 항상 보인다. -->
-      <section class="pinfo93" id="bookInfo93" aria-label="상품 · 서비스 제공 기간 · 취소·환불 안내">
-        <div class="pinfo93-top">
-          <b id="bookInfoName93">1:1 방문 운동 60분 프로그램</b>
-          <span class="pinfo93-price" id="bookInfoPrice93">90,000원 <small>VAT 포함</small></span>
+      <section class="b101-cal" aria-label="방문 예약 달력">
+        <div class="cal93-head">
+          <button class="cal93-nav" type="button" id="bookCalPrev101" aria-label="이전 달">
+            <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>
+          </button>
+          <b class="cal93-title" id="bookCalTitle101">-</b>
+          <button class="cal93-nav" type="button" id="bookCalNext101" aria-label="다음 달">
+            <svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>
+          </button>
+          <button class="cal93-today" type="button" id="bookCalToday101">오늘</button>
         </div>
-        <p class="pinfo93-line"><b>서비스 제공 기간</b><span id="bookInfoTerm93">예약 확정일로부터 30일 이내 1회 60분 방문 완료</span></p>
-        <p class="pinfo93-line"><b>취소·환불</b><span id="bookInfoRefund93">방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가</span></p>
+        <div class="cal93-legend">
+          <span><i class="cal93-dot is-book"></i>예정</span>
+          <span><i class="cal93-dot is-done"></i>완료</span>
+          <span><i class="cal93-dot is-noshow"></i>노쇼</span>
+        </div>
+        <div class="cal93-week" aria-hidden="true">
+          <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="bookCalGrid101" role="grid" aria-label="방문 예약 달력"></div>
       </section>
 
-      <!-- v89 · 안내는 한 줄로 접어 둔다(기본 접힘) — 펼치면 전체 안내 -->
-      <div class="notice bk89-collapsed" id="bookingNotice">
-        <span class="n-ico" aria-hidden="true"><svg class="ic"><use href="#i-gift"/></svg></span>
-        <div class="n-body">
-          <b>첫 방문 평가 무료</b>
-          <span>이동비 0원 · 평가 후 결정</span>
-        </div>
-        <span class="bk89-line" id="bookingNoticeLine">첫 방문 평가 무료 · 이동비 0원</span>
-        <button class="bk89-toggle" type="button" id="bookingNoticeToggle" aria-expanded="false" aria-controls="bookingNotice">
-          자세히<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
-        </button>
-      </div>
+      <div id="bookNext101" class="b101-next" hidden></div>
+      <div id="bookDay101" class="b101-day"></div>
 
-      <!-- v86 · 비회원 예약 안내 — 가입(휴대폰 OTP) 없이 이름·연락처·방문 주소만으로 결제까지 간다.
-           가입은 예약 관리(내역·회차권)를 위한 선택으로 남긴다. -->
-      <div class="gb86-bar" id="guestBookBar" role="status" hidden>
-        <span class="gb86-ico" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
-        <span class="gb86-text"><b>비회원 예약</b>이름·연락처·방문 주소만 있으면 가입 없이 결제까지 할 수 있어요.</span>
-        <button class="btn btn-outline btn-sm" type="button" data-guest-signup>가입하면 예약 관리</button>
-      </div>
-
-      <!-- v68 · 전화 예약 카드는 내 정보 > 고객센터로 옮겼다(예약 화면은 입력에만 집중). -->
-
-      <!-- v52 · 단계가 바뀌면 화면 낭독기에 "2단계 · 언제 갈까요?"를 알린다 -->
-      <p class="sr-only" id="bookLive" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div id="bookingWizard">
-        <!-- v32 · 입력값 보존: 저장된 예약 초안이 있으면 이어서 쓸지 물어본다 -->
-        <div id="bookResume" class="card mb-10" hidden style="padding:14px">
-          <b class="fs-body-sm" style="display:block">작성 중이던 예약이 있어요</b>
-          <p class="fine" id="bookResumeText" style="margin:5px 0 10px">이어서 작성하면 입력한 내용이 그대로 살아 있어요.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-navy btn-sm" type="button" data-book-resume style="flex:0 0 auto">이어서 작성</button>
-            <button class="btn btn-ghost btn-sm" type="button" data-book-discard style="flex:0 0 auto">새로 예약</button>
-          </div>
-        </div>
-        <div class="bk-progress" id="bookingStepper" role="group" aria-label="예약 진행">
-          <div class="bk-prog-top">
-            <p class="bk-prog-label"><span id="bookStepLabel">예약 진행</span><small id="bookStepHint">방문 정보를 입력해 주세요</small></p>
-            <span class="bk-prog-count" id="bookStepCount">1/4</span>
-          </div>
-          <div class="bk-prog-bar" id="bkProgBar" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="예약 단계 진행률">
-            <span id="bookingProgress"></span>
-          </div>
-        </div>
-
-        <!-- step 1 -->
-        <div class="wstep is-active" id="wstep-1">
-          <p class="fine fw-700" id="rebookBanner" role="status" style="margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--tint-blue);color:var(--ink-navy-5)" hidden></p>
-          <p class="wstep-title">어디로 갈까요?</p>
-          <p class="wstep-sub">지역과 불편한 곳만 고르세요.</p>
-          <!-- v77 · 수도권(서울·경기·인천)부터 문을 열었다 — 빠른 선택은 늘 수도권이 앞이다. -->
-          <p class="fine scope-lead" id="bookScopeLead">전국 어디서든 신청할 수 있어요. 지역에 따라 매칭 시간이 달라져요.</p>
-          <div class="chips" id="provinceQuick" role="group" aria-label="자주 찾는 시·도">
-            <button class="chip" type="button" data-prov="서울">서울</button>
-            <button class="chip" type="button" data-prov="경기">경기</button>
-            <button class="chip" type="button" data-prov="인천">인천</button>
-            <button class="chip" type="button" data-prov="부산">부산</button>
-            <button class="chip" type="button" data-prov="대구">대구</button>
-            <button class="chip" type="button" data-prov="대전">대전</button>
-            <button class="chip" type="button" data-prov="광주">광주</button>
-          </div>
-          <div class="form">
-            <div class="field" id="f-bookProvince">
-              <label for="bookProvince">시·도 <span class="req-mark">*</span></label>
-              <select id="bookProvince">
-                <option value="">시·도를 선택해 주세요</option>
-              </select>
-              <p class="err">시·도를 선택해 주세요.</p>
-            </div>
-
-            <div class="field" id="f-bookDistrict">
-              <label for="bookDistrict">시·군·구 <span class="req-mark">*</span></label>
-              <select id="bookDistrict" disabled>
-                <option value="">시·도를 먼저 선택</option>
-              </select>
-              <p class="err">시·군·구를 선택해 주세요.</p>
-            </div>
-
-            <!-- v77 · 비수도권을 골랐을 때: 막지 않고, 지금 열린 곳과 오픈 알림을 함께 안내한다 -->
-            <div class="scope-note" id="bookScopeNote" role="status" aria-live="polite" hidden>
-              <p class="scope-note-t"><b id="bookScopeTitle">지역 매칭 상태를 확인해 드려요</b><span id="bookScopeDesc">지역을 고르면 바로 매칭 가능한지 알려드려요.</span></p>
-              <button class="btn btn-outline btn-sm" type="button" id="bookScopeNotify">오픈 알림 받기</button>
-            </div>
-
-            <div class="field" id="f-bookAddress">
-              <label for="bookAddress">방문 주소 <span class="req-mark">*</span></label>
-              <div class="addr97">
-                <input class="input" id="bookAddress" type="text" placeholder="예: 대치동 123-4, 101동 1203호" autocomplete="street-address" enterkeyhint="next">
-                <button class="btn btn-outline btn-sm addr97-btn" type="button" id="addrSearch97" aria-label="주소 검색으로 찾기">
-                  <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>주소 검색
-                </button>
-              </div>
-              <!-- v97 · 고른 주소를 지도에 콕 찍어 보여 준다(카카오 지도 SDK가 없으면 조용히 숨긴다) -->
-              <div class="addr97-map" id="addrMap97" role="img" aria-label="고른 주소 위치" hidden></div>
-              <p class="addr97-note" id="addr97Note" hidden></p>
-              <p class="err">방문 주소를 입력해 주세요. (동·호수 포함)</p>
-            </div>
-
-            <div class="field" id="f-bookSyms">
-              <label>불편한 부위 <span class="req-mark">*</span> <span class="hint">여러 개 선택 가능</span></label>
-              <div class="sym-chips" id="bookSyms">
-                <button type="button" class="pick" data-val="허리·디스크">허리·디스크</button>
-                <button type="button" class="pick" data-val="어깨·목 통증">어깨·목 통증</button>
-                <button type="button" class="pick" data-val="무릎·관절 수술 후">무릎·관절 수술 후</button>
-                <button type="button" class="pick" data-val="스포츠·정형 재활">스포츠·정형 재활</button>
-                <button type="button" class="pick" data-val="뇌졸중·신경계 재활">뇌졸중·신경계 재활</button>
-                <button type="button" class="pick" data-val="기타">기타</button>
-              </div>
-              <p class="err">불편한 부위를 하나 이상 선택해 주세요.</p>
-            </div>
-
-            <div class="field mb-0">
-              <label for="bookTeacher">담당 선생님</label>
-              <select id="bookTeacher">
-                <option value="">추천 배정</option>
-              </select>
-            </div>
-          </div>
-          <div class="wiz-nav">
-            <button class="btn btn-navy" type="button" data-next="1">다음</button>
-          </div>
-        </div>
-
-        <!-- step 2 -->
-        <div class="wstep" id="wstep-2">
-          <p class="wstep-title">언제 갈까요?</p>
-          <p class="wstep-sub">1회 60분 · 예약 후 채팅으로 조정 가능</p>
-          <!-- v78 · 비수도권에서 2단계로 넘어오면 "매칭에 시간이 더 걸릴 수 있어요"를 미리 알린다.
-               막지는 않는다 — 날짜·시간을 그대로 고르고 다음으로 넘어간다. -->
-          <div class="scope-note" id="book2Scope" role="status" aria-live="polite" hidden>
-            <p class="scope-note-t"><b id="book2ScopeTitle">지역 선생님을 확인하고 있어요</b><span id="book2ScopeDesc"></span></p>
-          </div>
-          <p class="wstep-sub fw-600" id="slotHint" style="margin:-6px 0 9px;color:var(--ink-3)"></p>
-          <div class="card" style="padding:14px">
-            <div class="dates" id="bookDates" role="tablist" aria-label="방문 날짜"></div>
-            <div class="slots" id="bookSlots" role="tablist" aria-label="방문 시간"></div>
-          </div>
-          <p class="fine">* 일요일 휴무 · 회색 시간은 마감</p>
-          <div class="wiz-nav">
-            <button class="btn btn-back" type="button" data-back="2">이전</button>
-            <button class="btn btn-navy" type="button" data-next="2">다음</button>
-          </div>
-        </div>
-
-        <!-- step 3 -->
-        <div class="wstep" id="wstep-3">
-          <p class="wstep-title">회차권 선택</p>
-          <p class="wstep-sub-link"><button class="sec-link" type="button" data-open-rules>요금·이용 규칙 보기</button></p>
-          <p class="wstep-sub">첫 평가 무료 · 회당 90,000원 (부가세 포함)</p>
-          <div id="passList"></div>
-          <div class="coupon-pick" id="couponPick" hidden>
-            <div class="cp-head">
-              <p class="cp-title">쿠폰 사용</p>
-              <span class="cp-sub">고르면 총액에서 바로 빠져요</span>
-            </div>
-            <div class="coupon-chips" id="couponChips" role="group" aria-label="쿠폰 선택"></div>
-          </div>
-          <div class="pass-note">
-            <span aria-hidden="true">ℹ️</span>
-            <span>결제한 회차권은 <b>내 정보 &gt; 보유 회차권</b>에 저장되고, 방문마다 1회씩 차감돼요.</span>
-          </div>
-          <div class="wiz-nav">
-            <button class="btn btn-back" type="button" data-back="3">이전</button>
-            <button class="btn btn-navy" type="button" data-next="3">다음</button>
-          </div>
-        </div>
-
-        <!-- step 4 -->
-        <div class="wstep" id="wstep-4">
-          <p class="wstep-title">확인하고 결제</p>
-          <p class="wstep-sub">아래 방문 정보와 금액을 한 번 더 확인해 주세요.</p>
-
-          <!-- v74 · 1024px 이상에서 요약·동의(왼쪽)와 예약자 정보(오른쪽)를 두 열로 놓는다.
-               좁은 화면에서는 예전처럼 한 열로 쌓인다(래퍼는 여백·배경이 없다). -->
-          <div class="wiz4-cols">
-          <div class="wiz4-left">
-          <div class="sum-card" id="bookSummary"></div>
-          <div class="card fee-preview" id="bookFeePreview" aria-live="polite"></div>
-
-          <!-- v59 · 방문 전 전자 동의서 — 5개 항목을 한 장에서 확인한다.
-               필수 3(서비스 범위·응급 조치·취소 규정)은 체크 없이 결제할 수 없고,
-               민감정보(건강·기능 상태)와 사진 활용은 기본 꺼짐인 별도 동의다. -->
-          <div class="card consent-card mt-10" id="bookConsentCard">
-            <div class="card-head mb-6">
-              <h2>방문 전 전자 동의서</h2>
-              <span class="status" id="bookConsentChip">미작성</span>
-            </div>
-            <p class="cc-line" id="bookConsentLine">서비스 범위 · 사진 촬영 · 민감정보 · 응급 조치 · 취소 규정을 한 장에서 확인해요.</p>
-            <div class="field mb-0" id="f-bookConsent">
-              <button class="btn btn-outline btn-sm" type="button" id="bookConsentOpen">
-                <svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg>동의서 작성 <span class="req-mark">*</span>
-              </button>
-              <p class="err">방문 전 전자 동의서에 동의해 주세요.</p>
-            </div>
-          </div>
-
-          </div><!-- /wiz4-left -->
-          <div class="wiz4-right">
-          <div class="form mt-10">
-            <p class="form-group-title">예약자 정보</p>
-            <div class="field" id="f-bookName">
-              <label for="bookName">예약자 이름 <span class="req-mark">*</span></label>
-              <input class="input" id="bookName" type="text" placeholder="예: 김순자" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
-              <p class="err">이름을 2자 이상 입력해 주세요.</p>
-            </div>
-
-            <div class="field" id="f-bookPhone">
-              <label for="bookPhone">연락처 <span class="req-mark">*</span></label>
-              <input class="input" id="bookPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" data-tt-rule="phone">
-              <p class="err">연락처를 정확히 입력해 주세요.</p>
-            </div>
-
-            <div class="field mt-14" id="f-pays">
-              <label>결제 수단 <span class="req-mark">*</span></label>
-              <div class="pays" id="payMethods">
-                <button type="button" class="pay" data-pay="신용/체크카드"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-card"/></svg></span>신용·체크카드</button>
-                <button type="button" class="pay" data-pay="카카오페이"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>카카오페이</button>
-                <button type="button" class="pay" data-pay="네이버페이"><span class="pay-ico" aria-hidden="true"><b class="fs-meta fw-800">N</b></span>네이버페이</button>
-                <button type="button" class="pay" data-pay="계좌이체"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>계좌이체</button>
-              </div>
-              <p class="err">결제 수단을 선택해 주세요.</p>
-            </div>
-
-            <!-- v86 · 토스페이먼츠 테스트 결제 — 주문서형(PaymentWidget) 결제창을 이 카드 안에 붙인다.
-                 클라이언트 키는 공개 테스트 키(test_gck_…)이고 실제 승인·청구는 일어나지 않는다.
-                 결제 모듈을 불러오지 못한 환경(오프라인·jsdom)에서는 위 결제 수단 칩으로 시연 결제한다. -->
-            <div class="toss86" id="tossPayCard" hidden>
-              <div class="toss86-head">
-                <b>토스페이먼츠로 결제</b>
-                <span class="toss86-badge">테스트 결제</span>
-              </div>
-              <p class="toss86-sub">결제 수단을 고르고 약관에 동의하면 토스 결제창이 열려요. 테스트 키라 실제 금액은 청구되지 않아요.</p>
-              <div class="toss86-mount" id="tossPayMethods"></div>
-              <div class="toss86-mount" id="tossAgreement"></div>
-              <p class="toss86-err" id="tossError" role="alert" hidden></p>
-              <button class="btn btn-ghost btn-sm toss86-retry" type="button" id="tossRetry" hidden>결제 모듈 다시 불러오기</button>
-            </div>
-            <p class="toss86-note" id="tossPayNote" hidden>결제 수단은 위 토스 결제창에서 골라요. 승인은 실제 카드 청구 없이 테스트로만 진행돼요.</p>
-
-            <div class="field mt-14" id="f-bookAgree">
-              <label class="consent" for="bookAgree">
-                <input type="checkbox" id="bookAgree">
-                <span>서비스 이용약관, 개인정보 수집·이용, 취소·환불 규정에 동의합니다. <span class="req-mark">*</span></span>
-              </label>
-              <p class="err">필수 약관에 동의해 주세요.</p>
-            </div>
-
-            <!-- v81 · 선택 · 안심 옵션 — 지금은 희망만 받고, 실제 중계 전에는 '추후 오픈 예정'으로 정직하게 표기 -->
-            <div class="as81-opt-block" id="bookOpt81">
-              <div class="as81-opt-head"><b>안심 옵션 <span class="fs-micro fw-600">(선택)</span></b><span>나중에 바꿀 수 있어요</span></div>
-              <label class="consent" for="bookObserve">
-                <input type="checkbox" id="bookObserve">
-                <span>치료 중 실시간 참관 희망 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 접수해요.</span></span>
-              </label>
-              <label class="consent" for="bookRecordShare">
-                <input type="checkbox" id="bookRecordShare">
-                <span>치료 사진·일지 공유 동의 <span class="as81-soon">매 회차 공유</span><br><span class="fs-micro c-cap">선생님이 남긴 방문 일지·사진·다음 계획을 보호자 화면에서 봐요.</span></span>
-              </label>
-            </div>
-
-            <div class="total">
-              <span>총 결제 금액</span>
-              <b id="totalAmount">0원</b>
-            </div>
-            <p class="discount-note" id="discountNote" hidden></p>
-            <!-- v79 · 테스트 결제 시뮬 — ?test=1 일 때만 보인다(JS가 hidden 을 풀어 준다).
-                 실제 PG 호출은 하지 않고, 고른 결과에 따라 상태만 바꾼다. -->
-            <div class="test-pay-panel" id="testPayPanel" hidden>
-              <p class="tpp-t"><b>테스트 결제</b><span>결과를 골라 시험해요 · 실제 결제 없음</span></p>
-              <div class="tc-chips" id="testPayBranchWizard" role="group" aria-label="테스트 결제 결과">
-                <button class="chip is-on" type="button" data-test-pay="success" aria-pressed="true">성공</button>
-                <button class="chip" type="button" data-test-pay="fail" aria-pressed="false">실패</button>
-                <button class="chip" type="button" data-test-pay="cancel" aria-pressed="false">취소</button>
-                <button class="chip" type="button" data-test-pay="unpaid" aria-pressed="false">미입금</button>
-              </div>
-              <p class="tc-note" id="testPayWizardNote">성공: 결제 완료 + 예약 확정 · 미입금: 가상계좌 입금 대기로 접수</p>
-            </div>
-            <div class="mt-10" id="payBusy" hidden></div>
-            <div class="mt-10" id="bookError"></div>
-            <button class="btn btn-teal" type="button" id="payBtn">결제하고 예약 완료</button>
-            <!-- v79 · 결제 링크 자리(비활성) — 나중에 토스페이먼츠 결제 링크를 붙일 곳.
-                 붙일 때: ① 예약 생성 후 서버에서 결제 링크 발급 ② 문자로 링크 발송
-                 ③ 링크를 연 보호자가 결제 → 웹훅으로 paymentStatus 반영.
-                 지금은 어떤 발송·결제도 하지 않는다(버튼은 잠금). -->
-            <button class="btn btn-outline mt-10" type="button" id="payLinkBtn" hidden disabled aria-disabled="true">결제 링크로 보내기 <span class="fs-micro pl-note">· 준비 중</span></button>
-            <p class="pay-note">앱 결제분에만 포인트·단골·무료 교체가 적용돼요. 취소·환불은 방문 24시간 전까지 무료이며, 기준은 「요금·이용 규칙」과 서비스·환불 안내에 있어요.</p>
-            <button class="btn btn-ghost prev-step" type="button" data-back="4">이전 단계로</button>
-          </div>
-          </div><!-- /wiz4-right -->
-          </div><!-- /wiz4-cols -->
-        </div>
-      </div>
-
-      <div class="book-total" id="bookTotalBar" hidden>
-        <div class="bt-main">
-          <span id="bookTotalMeta">총액</span>
-          <b id="bookTotalAmount">0원</b>
-        </div>
-        <span class="bt-tag" id="bookTotalPer">회당 -</span>
-      </div>
-
-      <!-- done -->
-      <div id="bookingDone" hidden>
-        <div class="done">
-          <div class="done-check">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-            <span class="done-ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="31.5"/></svg></span>
-          </div>
-          <h2>예약 완료</h2>
-          <p>방문 전에 선생님이 연락드려요.</p>
-          <div class="done-tracker" id="doneTracker" aria-live="polite"></div>
-          <div class="summary" id="doneSummary"></div>
-          <p class="done-beta" id="doneSaved" role="status" aria-live="polite"></p>
-          <div class="done-btns">
-            <button class="btn btn-outline" type="button" id="doneCopy">
-              <svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>접수 내용 복사
-            </button>
-            <button class="btn btn-outline done-ics" type="button" id="doneIcs">
-              <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>캘린더에 일정 추가
-            </button>
-            <button class="btn btn-navy" type="button" id="doneMypage">내 예약 보기</button>
-            <!-- v87 · 예약 완료 화면에서 바로 카카오톡 채널 또는 앱 1:1 상담 -->
-            <a class="btn btn-outline done-consult" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
-              <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>카카오톡 빠른 상담
-            </a>
-            <button class="btn btn-outline done-consult" type="button" data-cs-open="thread" data-cs-topic="예약·일정">예약 관련 1:1 상담</button>
-            <button class="btn btn-outline" type="button" id="doneHome">홈으로</button>
-            <a class="btn btn-outline done-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
-              오픈 전 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-            </a>
-          </div>
-          <p class="done-beta">정식 오픈 전에는 위 '접수 내용 복사'를 누른 뒤 네이버 상담 폼에 붙여 넣으면 담당자가 더 빨리 확인해요.</p>
-        </div>
+      <div class="b101-cta">
+        <button class="btn btn-navy" type="button" id="bookCta101">방문 예약하기</button>
       </div>
     </section>
 
@@ -8228,12 +8177,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </button>
       </div>
 
-      <!-- v88 · 내 정보 구역 탭 — 기본 정보와 고객센터를 나눠 첫 화면을 짧게 -->
-      <div class="segmented seg88" id="mypageSeg88" role="tablist" aria-label="내 정보 구역" data-s88host="mypage">
-        <button class="chip is-on" type="button" data-s88="mypage:info" role="tab" aria-selected="true">내 정보</button>
-        <button class="chip" type="button" data-s88="mypage:cs" role="tab" aria-selected="false">고객센터 · 문의</button>
-      </div>
-
       <!-- v100 · 보조 메뉴 네 줄 — 결제·쿠폰 / 평가·동의 / 방문 일지. 나머지(알림함·공지·약관·모드 전환)는
            프로필 아이콘의 설정 시트로 옮겨 첫 화면을 비운다. -->
       <div class="mp-list mp100-menu" id="mpMenu100">
@@ -8260,6 +8203,44 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
       <!-- v68 · 고객센터 — 첫 화면에서 걷어낸 전화 상담·전화 예약 요청을 여기 한 곳에 모았다.
            v100 · 흰 카드 한 장에 다섯 줄로 줄이고, 전화 예약은 한 줄짜리 카드로 접었다. -->
+      <!-- v101 · 구역 탭 대신 한 줄 — 고객센터는 별도 화면으로 -->
+      <div class="mp-list cs-center b101-help" id="mpHelp101">
+        <button class="cs-row" type="button" id="mpCsRow101">
+          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
+          <span class="cs-main"><b>고객센터 · 문의</b><span>1:1 상담 · 전화 · 카카오톡</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+      </div>
+      <div class="mp-brand101">
+        <img src="assets/logo-180.png" alt="" decoding="async">
+        <b>똑똑쌤</b>
+        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v101</span>
+      </div>
+      <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
+      <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
+        <button type="button" id="mp97Cs">고객센터</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mpGuideLink">이용 가이드</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mpFaqRow">자주 묻는 질문</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mp97Terms">약관</button>
+      </nav>
+      </div><!-- /tt46-col (프로필·메뉴) -->
+      </div><!-- /tt46-cols -->
+    </section>
+
+    <!-- v101 · 고객센터·문의 — 내 정보 안의 구역 탭을 없애고 따로 선 화면(하단 링크·설정에서 연다) -->
+    <section class="screen" id="screen-cs101" aria-label="고객센터">
+      <div class="page-head b101-head">
+        <div class="b101-row">
+          <button class="p94-back" type="button" id="csBack101" aria-label="뒤로 가기">
+            <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>내 정보
+          </button>
+          <h1>고객센터</h1>
+          <span class="p94-bar-space" aria-hidden="true"></span>
+        </div>
+      </div>
       <div class="mp-list cs-center mp100-cs">
         <button class="cs-row" type="button" id="mpInquiry" data-cs-open="list">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
@@ -8300,18 +8281,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p class="callbook-state" id="callBookingState" role="status" aria-live="polite"></p>
       </div>
 
-      <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
-      <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
-        <button type="button" id="mp97Cs">고객센터</button>
-        <span aria-hidden="true">·</span>
-        <button type="button" id="mpGuideLink">이용 가이드</button>
-        <span aria-hidden="true">·</span>
-        <button type="button" id="mpFaqRow">자주 묻는 질문</button>
-        <span aria-hidden="true">·</span>
-        <button type="button" id="mp97Terms">약관</button>
-      </nav>
-      </div><!-- /tt46-col (프로필·메뉴) -->
-      </div><!-- /tt46-cols -->
     </section>
 
     <!-- ================= 선생님 홈 (선생님) ================= -->
@@ -8736,32 +8705,55 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <b>상품 안내</b>
         <span class="p94-bar-space" aria-hidden="true"></span>
       </div>
-      <figure class="p94-fig">
+      <figure class="p94-fig p101-hero">
         <img src="assets/hero-v62.jpg" alt="선생님이 집에서 1:1 방문 운동을 지도하는 모습" decoding="async">
       </figure>
-      <div class="p94-head">
+
+      <!-- v101 · 토스식 상품 머리 — 이름·금액·한 줄 사실만. 규정·설명은 아래 접기로 내린다. -->
+      <div class="p94-head p101-head">
         <p class="p94-eyebrow">똑똑쌤이 직접 판매·제공</p>
         <h1 id="p94Title">1:1 방문 운동 60분 프로그램</h1>
         <p class="p94-price"><b>90,000원</b><span>VAT 포함 · 1회 60분</span></p>
+        <p class="p101-facts">가정 방문 · 이동비 0원<br>제공 기간 확정일로부터 30일 이내 1회 60분<br>취소·환불 방문 24시간 전 100% 환불</p>
+        <button class="p101-more" type="button" id="gateProduct93">상품 상세 보기</button>
       </div>
-      <!-- v97 · 첫 회차권 상품 — 10회권 900,000원(회당 90,000원 · 할인 없음) + 보호자 5% 45,000P 적립 -->
-      <section class="p94-card" id="p97Pass" aria-labelledby="p97PassTitle">
-        <h2 id="p97PassTitle">10회권 · 회당 90,000원</h2>
-        <div class="ps97-head">
-          <p class="ps97-price"><b>900,000원</b><span>VAT 포함 · 10회</span></p>
+
+      <!-- v101 · 상품 선택 — 1회권과 10회권을 같은 모양의 흰 카드 두 장으로 -->
+      <section class="b101-card" aria-labelledby="p101PickT">
+        <div class="b101-card-h">
+          <b id="p101PickT">상품 선택</b>
+          <span class="b101-cap">VAT 포함 · 할인 없음</span>
         </div>
-        <div class="ps97-rows">
-          <div class="ps97-r"><span>회당 금액</span><b>90,000원 (정가 · 할인 없음)</b></div>
-          <div class="ps97-r"><span>제공 내용</span><b>1회 60분 방문 × 10회</b></div>
-          <div class="ps97-r"><span>사용 기간</span><b>결제일로부터 90일</b></div>
-          <div class="ps97-r"><span>보호자 혜택</span><b class="is-point">45,000P 적립 (결제액의 5%)</b></div>
+        <div class="p101-opts" role="radiogroup" aria-label="상품 선택">
+          <button class="p101-opt is-on" type="button" data-p101-opt="p1" role="radio" aria-checked="true">
+            <span class="p101-r" aria-hidden="true"></span>
+            <span class="p101-main"><b>1회권</b><span>1회 60분 방문 · 첫 방문 평가 무료</span></span>
+            <span class="p101-price"><b>90,000원</b><span>회당 90,000원</span></span>
+          </button>
+          <button class="p101-opt" type="button" data-p101-opt="p10" role="radio" aria-checked="false" id="p97PickRow">
+            <span class="p101-r" aria-hidden="true"></span>
+            <span class="p101-main"><b>10회권</b><span>1회 60분 × 10회 · 90일</span></span>
+            <span class="p101-price"><b>900,000원</b><span>45,000P 적립</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- v97 · 첫 회차권 상품 — 10회권 900,000원(회당 90,000원 · 할인 없음) + 보호자 5% 45,000P 적립 -->
+      <section class="p94-card p101-pass" id="p97Pass" aria-labelledby="p97PassTitle">
+        <h2 id="p97PassTitle">10회권 자세히</h2>
+        <div class="p94-rows">
+          <div class="p94-r"><span>회당 금액</span><b>90,000원 (정가 · 할인 없음)</b></div>
+          <div class="p94-r"><span>제공 내용</span><b>1회 60분 방문 × 10회</b></div>
+          <div class="p94-r"><span>사용 기간</span><b>결제일로부터 90일</b></div>
+          <div class="p94-r"><span>보호자 혜택</span><b class="is-point">45,000P 적립 (결제액의 5%)</b></div>
         </div>
         <p class="ps97-note">가격을 낮추는 대신 보호자에게만 5%를 포인트로 드려요. 적립 포인트는 다음 결제에 1P=1원으로 쓸 수 있어요. 선생님 수당(회당 70,000원)은 그대로예요.</p>
         <button class="btn btn-navy mt-10" type="button" id="p97Buy" data-buy97="p10">10회권 구매하기 · 900,000원</button>
       </section>
-      <!-- v93 토스 심사 항목을 첫 화면에서 이 페이지로 옮겨 모았다(삭제 아님). -->
-      <section class="p94-card" aria-labelledby="p94InfoTitle">
-        <h2 id="p94InfoTitle">상품 정보</h2>
+
+      <!-- v93 토스 심사 항목 — 첫 화면에서 이 페이지로 모았다(삭제 아님). v101 · 접어서 첫 화면을 가볍게 -->
+      <details class="p101-acc">
+        <summary>상품 정보</summary>
         <div class="p94-rows">
           <div class="p94-r"><span>상품명</span><b>1:1 방문 운동 60분 프로그램</b></div>
           <div class="p94-r"><span>금액</span><b>90,000원 (VAT 포함)</b></div>
@@ -8769,9 +8761,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <div class="p94-r"><span>제공 방법</span><b>선생님이 가정으로 방문 · 이동비 0원</b></div>
           <div class="p94-r"><span>판매·제공</span><b>똑똑쌤 (대표 임현수)</b></div>
         </div>
-      </section>
-      <section class="p94-card" aria-labelledby="p94RefundTitle">
-        <h2 id="p94RefundTitle">취소·환불 정책 <button class="p94-detail" type="button" id="gateProduct93">상세 보기</button></h2>
+      </details>
+
+      <details class="p101-acc">
+        <summary>취소·환불 정책</summary>
         <div class="p94-rows">
           <div class="p94-r"><span>방문 24시간 전</span><b>100% 환불</b></div>
           <div class="p94-r"><span>방문 24시간 이내</span><b>50% 환불 (회차권은 1회 차감)</b></div>
@@ -8779,9 +8772,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <div class="p94-r"><span>선생님·회사 사정</span><b>전액 환불 또는 다른 선생님으로 교체</b></div>
         </div>
         <p class="p94-note">카드 환불은 영업일 3~5일 걸릴 수 있어요. 회차권 잔여 회차는 구매가 기준으로 환불해요.</p>
-      </section>
-      <section class="p94-card" aria-labelledby="p94DetailTitle">
-        <h2 id="p94DetailTitle">상세 내용</h2>
+      </details>
+
+      <details class="p101-acc">
+        <summary>상세 내용</summary>
         <ul class="p94-list">
           <li>첫 15분: 현재 상태·움직임 확인과 안전 점검</li>
           <li>40분: 집에서 할 수 있는 맞춤 운동 지도(근력·균형·보행·일상동작)</li>
@@ -8789,15 +8783,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <li>매 회차 기록은 앱에서 보호자와 공유(발송은 앱 안에서만)</li>
         </ul>
         <p class="p94-note">진단·처방·치료를 하지 않는 비의료 건강관리 운동 서비스예요. 병원 치료와 함께하는 재활·생활운동을 집에서 돕습니다.</p>
-      </section>
-      <section class="p94-card" aria-labelledby="p94BizTitle">
-        <h2 id="p94BizTitle">판매자 정보</h2>
+      </details>
+
+      <details class="p101-acc">
+        <summary>판매자 정보</summary>
         <p class="p94-biz">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 031-919-8577 · lcarisma@naver.com</p>
-      </section>
-      <div class="p94-cta">
+      </details>
+
+      <!-- v101 · 결제 한 줄 — 선택 금액과 주 행동 하나. 회원·10회권은 아래 보조 줄로 -->
+      <div class="p101-buy">
+        <div class="p101-buy-sum">
+          <span>결제 금액</span>
+          <b id="p101Sum">90,000원</b>
+        </div>
         <button class="btn btn-navy" type="button" id="gateGuestBook93">비회원으로 바로 예약 · 카드결제</button>
-        <button class="btn btn-outline" type="button" id="p94MemberBook">회원으로 예약하기</button>
-        <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10">10회권 구매 · 900,000원 (45,000P 적립)</button>
+        <div class="p101-buy-sub">
+          <button class="btn btn-ghost" type="button" id="p94MemberBook">회원으로 예약하기</button>
+          <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10">10회권 구매</button>
+        </div>
         <p class="p94-fine">결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
       </div>
     </section>
@@ -9398,6 +9401,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span>
       홈
     </button>
+    <button class="tabbtn" type="button" data-tab="teachers" aria-selected="false" aria-label="찾기">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span>
+      찾기
+    </button>
     <button class="tabbtn" type="button" data-tab="booking" aria-selected="false" aria-label="예약">
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 13v5M9.5 15.5h5"/></svg></span>
       예약
@@ -9406,12 +9413,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5v-3.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4"/></svg></span>
       채팅
     </button>
-    <!-- v94 · 보호자 탭바는 홈·예약·채팅·내 정보 4개.
-         선생님 찾기·일지는 홈 바로가기와 예약 안에서 1탭으로 열린다(딥링크·검사용 버튼은 남겨 둔다). -->
-    <button class="tabbtn is-legacy94" type="button" data-tab="teachers" aria-selected="false" aria-label="선생님 찾기" tabindex="-1">
-      <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.4-3.4 2.7-5.4 5.5-5.4s5.1 2 5.5 5.4"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M17.4 14.9c2.1.6 3.3 2.4 3.6 5.1"/></svg></span>
-      선생님
-    </button>
+    <!-- v101 · 일지는 홈 바로가기·예약에서 열린다(딥링크·검사용 버튼은 숨겨 둔다) -->
     <button class="tabbtn is-legacy94" type="button" data-tab="journal" aria-selected="false" aria-label="일지" tabindex="-1">
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2V20a.5.5 0 0 1-.8.4L16 18.5l-2.2 1.9a.5.5 0 0 1-.7 0L11 18.5l-2.2 1.9a.5.5 0 0 1-.7 0L6 18.5V5.5a2 2 0 0 1 2-2z"/><path d="M9 8.5h7M9 12h5"/></svg></span>
       일지
@@ -10322,6 +10324,386 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   <div class="rules-body" id="rulesBody"></div>
 </div>
 
+<!-- v101 · 방문 예약 단계 시트 — 1주소 · 2증상·선생님 · 3날짜·시간 · 4결제·확인 -->
+<div class="sheet-backdrop bsheet101" id="bookSheet101" role="dialog" aria-modal="true" aria-labelledby="bookSheetTitle101">
+  <div class="bsheet101-in">
+    <div class="bsheet101-head">
+      <button class="bsheet101-x" type="button" data-book-close101 aria-label="닫기">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <b id="bookSheetTitle101">방문 예약</b>
+      <span class="b101-count" id="bookStepCount">1/4</span>
+    </div>
+    <div class="bk-progress" id="bookingStepper" role="group" aria-label="예약 진행">
+      <p class="sr-only" id="bookStepLabel">예약 진행</p>
+      <div class="bk-prog-bar" id="bkProgBar" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="예약 단계 진행률"><span id="bookingProgress"></span></div>
+      <p class="b101-hint" id="bookStepHint">방문 정보를 입력해 주세요</p>
+    </div>
+    <div class="bsheet101-body" id="bookSheetBody101">
+      <!-- v86 · 비회원 예약 안내 — 가입(휴대폰 OTP) 없이 이름·연락처·방문 주소만으로 결제까지 간다.
+           가입은 예약 관리(내역·회차권)를 위한 선택으로 남긴다. -->
+      <div class="gb86-bar" id="guestBookBar" role="status" hidden>
+        <span class="gb86-ico" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="gb86-text"><b>비회원 예약</b>이름·연락처·방문 주소만 있으면 가입 없이 결제까지 할 수 있어요.</span>
+        <button class="btn btn-outline btn-sm" type="button" data-guest-signup>가입하면 예약 관리</button>
+      </div>
+
+      <!-- v52 · 단계가 바뀌면 화면 낭독기에 "2단계 · 언제 갈까요?"를 알린다 -->
+      <p class="sr-only" id="bookLive" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="bookingWizard">
+        <!-- v32 · 입력값 보존: 저장된 예약 초안이 있으면 이어서 쓸지 물어본다 -->
+        <div id="bookResume" class="card mb-10" hidden style="padding:14px">
+          <b class="fs-body-sm" style="display:block">작성 중이던 예약이 있어요</b>
+          <p class="fine" id="bookResumeText" style="margin:5px 0 10px">이어서 작성하면 입력한 내용이 그대로 살아 있어요.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-navy btn-sm" type="button" data-book-resume style="flex:0 0 auto">이어서 작성</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-book-discard style="flex:0 0 auto">새로 예약</button>
+          </div>
+        </div>
+        <!-- v101 · 진행률은 화면 머리(page-head)로 옮겼다 — 단계마다 같은 자리·같은 높이 -->
+
+        <!-- step 1 · 주소 하나만 (v101) -->
+        <div class="wstep is-active" id="wstep-1">
+          <p class="fine fw-700" id="rebookBanner" role="status" style="margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--tint-blue);color:var(--ink-navy-5)" hidden></p>
+          <p class="wstep-title">어디로 가나요?</p>
+          <p class="wstep-sub">집에서 받으실 주소를 알려 주세요.</p>
+
+          <section class="b101-card" aria-labelledby="b101AddrT">
+            <div class="b101-card-h">
+              <b id="b101AddrT">방문 주소 <span class="req-mark">*</span></b>
+              <span class="b101-cap">동·호수까지 적어 주세요</span>
+            </div>
+            <p class="b101-cap b101-scolead" id="bookScopeLead">전국 어디서든 신청할 수 있어요 · 지역에 따라 매칭 시간이 달라져요</p>
+            <div class="b101-addr-actions">
+              <button class="btn btn-outline" type="button" id="addrSearch97">
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>주소 검색
+              </button>
+              <button class="btn btn-ghost" type="button" id="addrGeo101" aria-label="현재 위치로 찾기">
+                <svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>현재 위치
+              </button>
+            </div>
+            <div class="b101-saved" id="addrSaved101" role="group" aria-label="저장된 장소" hidden></div>
+            <!-- 주소 검색 결과로 시·도·시군구는 읽기 전용 한 줄에만 보인다(같은 값을 두 번 고르지 않게) -->
+            <p class="b101-region" id="bookRegionLine101" hidden><b id="bookRegionProv101"></b><span id="bookRegionDist101"></span></p>
+            <div class="field b101-addrfield" id="f-bookAddress">
+              <label for="bookAddress" class="sr-only">방문 주소</label>
+              <input class="input b101-input" id="bookAddress" type="text" placeholder="주소 검색을 누르면 바로 채워져요" autocomplete="street-address" enterkeyhint="next">
+              <p class="err">방문 주소를 입력해 주세요. (동·호수 포함)</p>
+            </div>
+            <!-- v101 · 시·도/시군구는 주소 검색 결과·기존 흐름이 그대로 쓰도록 숨은 값으로만 둔다 -->
+            <div class="field b101-hide" id="f-bookProvince">
+              <label for="bookProvince">시·도</label>
+              <select id="bookProvince" class="b101-legacy"><option value="">시·도</option></select>
+              <p class="err">시·도를 선택해 주세요.</p>
+            </div>
+            <div class="field b101-hide" id="f-bookDistrict">
+              <label for="bookDistrict">시·군·구</label>
+              <select id="bookDistrict" class="b101-legacy" disabled><option value="">시·군·구</option></select>
+              <p class="err">시·군·구를 선택해 주세요.</p>
+            </div>
+            <div class="scope-note" id="bookScopeNote" role="status" aria-live="polite" hidden>
+              <p class="scope-note-t"><b id="bookScopeTitle">지역 매칭 상태를 확인해 드려요</b><span id="bookScopeDesc">지역을 고르면 바로 매칭 가능한지 알려드려요.</span></p>
+              <button class="btn btn-outline btn-sm" type="button" id="bookScopeNotify">오픈 알림 받기</button>
+            </div>
+            <details class="b101-mapfold">
+              <summary>지도에서 위치 보기</summary>
+              <div class="addr97-map" id="addrMap97" role="img" aria-label="고른 주소 위치" hidden></div>
+              <p class="addr97-note" id="addr97Note" hidden></p>
+            </details>
+          </section>
+          <div class="wiz-nav">
+            <button class="btn btn-navy" type="button" data-next="1">다음</button>
+          </div>
+        </div>
+
+        <!-- step 2 · 증상·선생님 -->
+        <div class="wstep" id="wstep-2">
+          <p class="wstep-title">어떤 도움이 필요하세요?</p>
+          <p class="wstep-sub">불편한 곳을 고르면 맞는 선생님을 추천해 드려요.</p>
+
+          <section class="b101-card" aria-labelledby="b101SymT">
+            <div class="b101-card-h">
+              <b id="b101SymT">불편한 곳 <span class="req-mark">*</span></b>
+              <span class="b101-cap">여러 개 선택 가능</span>
+            </div>
+            <div class="field mb-0" id="f-bookSyms">
+              <div class="sym-chips" id="bookSyms">
+                <button type="button" class="pick" data-val="허리·디스크">허리·디스크</button>
+                <button type="button" class="pick" data-val="어깨·목 통증">어깨·목 통증</button>
+                <button type="button" class="pick" data-val="무릎·관절 수술 후">무릎·관절 수술 후</button>
+                <button type="button" class="pick" data-val="스포츠·정형 재활">스포츠·정형 재활</button>
+                <button type="button" class="pick" data-val="뇌졸중·신경계 재활">뇌졸중·신경계 재활</button>
+                <button type="button" class="pick" data-val="기타">기타</button>
+              </div>
+              <p class="err">불편한 부위를 하나 이상 선택해 주세요.</p>
+            </div>
+          </section>
+
+          <section class="b101-card" aria-labelledby="b101TeacherT">
+            <div class="b101-card-h">
+              <b id="b101TeacherT">담당 선생님</b>
+              <span class="b101-cap">비워 두면 가장 맞는 선생님을 배정해요</span>
+            </div>
+            <div class="field mb-0">
+              <label for="bookTeacher" class="sr-only">담당 선생님</label>
+              <button class="b101-selectrow" type="button" id="bookTeacherRow101" aria-haspopup="listbox" aria-controls="bookTeacherSheet101">
+                <span id="bookTeacherLabel101">추천 배정</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+              </button>
+              <select id="bookTeacher" class="b101-legacy"><option value="">추천 배정</option></select>
+            </div>
+          </section>
+          <div class="wiz-nav">
+            <button class="btn btn-back" type="button" data-back="2">이전</button>
+            <button class="btn btn-navy" type="button" data-next="2">다음</button>
+          </div>
+        </div>
+
+        <!-- step 3 · 날짜·시간 -->
+        <div class="wstep" id="wstep-3">
+          <p class="wstep-title">언제 갈까요?</p>
+          <p class="wstep-sub">1회 60분 · 예약 후 채팅으로 조정할 수 있어요.</p>
+          <div class="scope-note" id="book2Scope" role="status" aria-live="polite" hidden>
+            <p class="scope-note-t"><b id="book2ScopeTitle">지역 선생님을 확인하고 있어요</b><span id="book2ScopeDesc"></span></p>
+          </div>
+          <p class="wstep-sub fw-600" id="slotHint" style="margin:-6px 0 9px;color:var(--ink-3)"></p>
+          <div class="card" style="padding:12px 14px 10px">
+            <div class="dates" id="bookDates" role="tablist" aria-label="방문 날짜"></div>
+            <div class="slots" id="bookSlots" role="tablist" aria-label="방문 시간"></div>
+          </div>
+          <p class="fine">* 일요일 휴무 · 회색 시간은 마감</p>
+          <div class="wiz-nav">
+            <button class="btn btn-back" type="button" data-back="3">이전</button>
+            <button class="btn btn-navy" type="button" data-next="3">다음</button>
+          </div>
+        </div>
+
+        <!-- step 4 · 결제·확인 (상품 선택 포함) -->
+        <div class="wstep" id="wstep-4">
+          <p class="wstep-title">확인하고 결제</p>
+          <p class="wstep-sub">방문 정보와 금액을 한 번 더 확인해 주세요.</p>
+
+          <section class="b101-card" aria-labelledby="b101PassT">
+            <div class="b101-card-h">
+              <b id="b101PassT">상품 선택</b>
+              <span class="b101-passsub" id="b101PassSub">첫 평가 무료 · 회당 90,000원 (VAT 포함)</span>
+            </div>
+            <div id="passList"></div>
+            <div class="coupon-pick" id="couponPick" hidden>
+              <div class="cp-head">
+                <p class="cp-title">쿠폰 사용</p>
+                <span class="cp-sub">고르면 총액에서 바로 빠져요</span>
+              </div>
+              <div class="coupon-chips" id="couponChips" role="group" aria-label="쿠폰 선택"></div>
+            </div>
+            <p class="b101-passnote">결제한 회차권은 내 정보 &gt; 보유 회차권에 저장되고, 방문마다 1회씩 차감돼요. · <button class="sec-link" type="button" data-open-rules>요금·이용 규칙</button></p>
+          </section>
+
+          <!-- v74 · 1024px 이상에서 요약·동의(왼쪽)와 예약자 정보(오른쪽)를 두 열로 놓는다.
+               좁은 화면에서는 예전처럼 한 열로 쌓인다(래퍼는 여백·배경이 없다). -->
+          <div class="wiz4-cols">
+          <div class="wiz4-left">
+          <div class="sum-card" id="bookSummary"></div>
+          <div class="card fee-preview" id="bookFeePreview" aria-live="polite"></div>
+
+          <!-- v59 · 방문 전 전자 동의서 — 5개 항목을 한 장에서 확인한다.
+               필수 3(서비스 범위·응급 조치·취소 규정)은 체크 없이 결제할 수 없고,
+               민감정보(건강·기능 상태)와 사진 활용은 기본 꺼짐인 별도 동의다. -->
+          <div class="card consent-card mt-10" id="bookConsentCard">
+            <div class="card-head mb-6">
+              <h2>방문 전 전자 동의서</h2>
+              <span class="status" id="bookConsentChip">미작성</span>
+            </div>
+            <p class="cc-line" id="bookConsentLine">서비스 범위 · 사진 촬영 · 민감정보 · 응급 조치 · 취소 규정을 한 장에서 확인해요.</p>
+            <div class="field mb-0" id="f-bookConsent">
+              <button class="btn btn-outline btn-sm" type="button" id="bookConsentOpen">
+                <svg class="ic" aria-hidden="true"><use href="#i-signature"/></svg>동의서 작성 <span class="req-mark">*</span>
+              </button>
+              <p class="err">방문 전 전자 동의서에 동의해 주세요.</p>
+            </div>
+          </div>
+
+          </div><!-- /wiz4-left -->
+          <div class="wiz4-right">
+          <div class="form mt-10">
+            <p class="form-group-title">예약자 정보</p>
+            <div class="field" id="f-bookName">
+              <label for="bookName">예약자 이름 <span class="req-mark">*</span></label>
+              <input class="input" id="bookName" type="text" placeholder="예: 김순자" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
+              <p class="err">이름을 2자 이상 입력해 주세요.</p>
+            </div>
+
+            <div class="field" id="f-bookPhone">
+              <label for="bookPhone">연락처 <span class="req-mark">*</span></label>
+              <input class="input" id="bookPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" data-tt-rule="phone">
+              <p class="err">연락처를 정확히 입력해 주세요.</p>
+            </div>
+
+            <div class="field mt-14" id="f-pays">
+              <label>결제 수단 <span class="req-mark">*</span></label>
+              <div class="pays" id="payMethods">
+                <button type="button" class="pay" data-pay="신용/체크카드"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-card"/></svg></span>신용·체크카드</button>
+                <button type="button" class="pay" data-pay="카카오페이"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>카카오페이</button>
+                <button type="button" class="pay" data-pay="네이버페이"><span class="pay-ico" aria-hidden="true"><b class="fs-meta fw-800">N</b></span>네이버페이</button>
+                <button type="button" class="pay" data-pay="계좌이체"><span class="pay-ico" aria-hidden="true"><svg class="ic"><use href="#i-bank"/></svg></span>계좌이체</button>
+              </div>
+              <p class="err">결제 수단을 선택해 주세요.</p>
+            </div>
+
+            <!-- v86 · 토스페이먼츠 테스트 결제 — 주문서형(PaymentWidget) 결제창을 이 카드 안에 붙인다.
+                 클라이언트 키는 공개 테스트 키(test_gck_…)이고 실제 승인·청구는 일어나지 않는다.
+                 결제 모듈을 불러오지 못한 환경(오프라인·jsdom)에서는 위 결제 수단 칩으로 시연 결제한다. -->
+            <div class="toss86" id="tossPayCard" hidden>
+              <div class="toss86-head">
+                <b>토스페이먼츠로 결제</b>
+                <span class="toss86-badge">테스트 결제</span>
+              </div>
+              <p class="toss86-sub">결제 수단을 고르고 약관에 동의하면 토스 결제창이 열려요. 테스트 키라 실제 금액은 청구되지 않아요.</p>
+              <div class="toss86-mount" id="tossPayMethods"></div>
+              <div class="toss86-mount" id="tossAgreement"></div>
+              <p class="toss86-err" id="tossError" role="alert" hidden></p>
+              <button class="btn btn-ghost btn-sm toss86-retry" type="button" id="tossRetry" hidden>결제 모듈 다시 불러오기</button>
+            </div>
+            <p class="toss86-note" id="tossPayNote" hidden>결제 수단은 위 토스 결제창에서 골라요. 승인은 실제 카드 청구 없이 테스트로만 진행돼요.</p>
+
+            <div class="field mt-14" id="f-bookAgree">
+              <label class="consent" for="bookAgree">
+                <input type="checkbox" id="bookAgree">
+                <span>서비스 이용약관, 개인정보 수집·이용, 취소·환불 규정에 동의합니다. <span class="req-mark">*</span></span>
+              </label>
+              <p class="err">필수 약관에 동의해 주세요.</p>
+            </div>
+
+            <!-- v81 · 선택 · 안심 옵션 — 지금은 희망만 받고, 실제 중계 전에는 '추후 오픈 예정'으로 정직하게 표기 -->
+            <div class="as81-opt-block" id="bookOpt81">
+              <div class="as81-opt-head"><b>안심 옵션 <span class="fs-micro fw-600">(선택)</span></b><span>나중에 바꿀 수 있어요</span></div>
+              <label class="consent" for="bookObserve">
+                <input type="checkbox" id="bookObserve">
+                <span>치료 중 실시간 참관 희망 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 접수해요.</span></span>
+              </label>
+              <label class="consent" for="bookRecordShare">
+                <input type="checkbox" id="bookRecordShare">
+                <span>치료 사진·일지 공유 동의 <span class="as81-soon">매 회차 공유</span><br><span class="fs-micro c-cap">선생님이 남긴 방문 일지·사진·다음 계획을 보호자 화면에서 봐요.</span></span>
+              </label>
+            </div>
+
+            <div class="total">
+              <span>총 결제 금액</span>
+              <b id="totalAmount">0원</b>
+            </div>
+            <p class="discount-note" id="discountNote" hidden></p>
+            <!-- v79 · 테스트 결제 시뮬 — ?test=1 일 때만 보인다(JS가 hidden 을 풀어 준다).
+                 실제 PG 호출은 하지 않고, 고른 결과에 따라 상태만 바꾼다. -->
+            <div class="test-pay-panel" id="testPayPanel" hidden>
+              <p class="tpp-t"><b>테스트 결제</b><span>결과를 골라 시험해요 · 실제 결제 없음</span></p>
+              <div class="tc-chips" id="testPayBranchWizard" role="group" aria-label="테스트 결제 결과">
+                <button class="chip is-on" type="button" data-test-pay="success" aria-pressed="true">성공</button>
+                <button class="chip" type="button" data-test-pay="fail" aria-pressed="false">실패</button>
+                <button class="chip" type="button" data-test-pay="cancel" aria-pressed="false">취소</button>
+                <button class="chip" type="button" data-test-pay="unpaid" aria-pressed="false">미입금</button>
+              </div>
+              <p class="tc-note" id="testPayWizardNote">성공: 결제 완료 + 예약 확정 · 미입금: 가상계좌 입금 대기로 접수</p>
+            </div>
+            <div class="mt-10" id="payBusy" hidden></div>
+            <div class="mt-10" id="bookError"></div>
+            <button class="btn btn-teal" type="button" id="payBtn">결제하고 예약 완료</button>
+            <!-- v79 · 결제 링크 자리(비활성) — 나중에 토스페이먼츠 결제 링크를 붙일 곳.
+                 붙일 때: ① 예약 생성 후 서버에서 결제 링크 발급 ② 문자로 링크 발송
+                 ③ 링크를 연 보호자가 결제 → 웹훅으로 paymentStatus 반영.
+                 지금은 어떤 발송·결제도 하지 않는다(버튼은 잠금). -->
+            <button class="btn btn-outline mt-10" type="button" id="payLinkBtn" hidden disabled aria-disabled="true">결제 링크로 보내기 <span class="fs-micro pl-note">· 준비 중</span></button>
+            <p class="pay-note">앱 결제분에만 포인트·단골·무료 교체가 적용돼요. 취소·환불은 방문 24시간 전까지 무료이며, 기준은 「요금·이용 규칙」과 서비스·환불 안내에 있어요.</p>
+            <button class="btn btn-ghost prev-step" type="button" data-back="4">이전 단계로</button>
+          </div>
+          </div><!-- /wiz4-right -->
+          </div><!-- /wiz4-cols -->
+        </div>
+      </div>
+
+      <!-- v93 · 무형 상품 고지 — 서비스 제공 기간·취소·환불 정책을 모달 없이 예약 전 단계에 항상 보인다.
+           v101 · 두 줄짜리 회색 상자에서 한 장의 얇은 흰 카드로(같은 문장, 같은 id). -->
+      <section class="pinfo93 b101-info" id="bookInfo93" aria-label="상품 · 서비스 제공 기간 · 취소·환불 안내">
+        <div class="pinfo93-top">
+          <b id="bookInfoName93">1:1 방문 운동 60분 프로그램</b>
+          <span class="pinfo93-price" id="bookInfoPrice93">90,000원 <small>VAT 포함</small></span>
+        </div>
+        <p class="pinfo93-line"><b>서비스 제공 기간</b><span id="bookInfoTerm93">예약 확정일로부터 30일 이내 1회 60분 방문 완료</span></p>
+        <p class="pinfo93-line"><b>취소·환불</b><span id="bookInfoRefund93">방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가</span></p>
+      </section>
+
+      <!-- v89 · 안내는 한 줄로 접어 둔다(기본 접힘) — 펼치면 전체 안내 -->
+      <div class="notice bk89-collapsed" id="bookingNotice">
+        <span class="n-ico" aria-hidden="true"><svg class="ic"><use href="#i-gift"/></svg></span>
+        <div class="n-body">
+          <b>첫 방문 평가 무료</b>
+          <span>이동비 0원 · 평가 후 결정</span>
+        </div>
+        <span class="bk89-line" id="bookingNoticeLine">첫 방문 평가 무료 · 이동비 0원</span>
+        <button class="bk89-toggle" type="button" id="bookingNoticeToggle" aria-expanded="false" aria-controls="bookingNotice">
+          자세히<svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </button>
+      </div>
+
+
+      <div class="book-total" id="bookTotalBar" hidden>
+        <div class="bt-main">
+          <span id="bookTotalMeta">총액</span>
+          <b id="bookTotalAmount">0원</b>
+        </div>
+        <span class="bt-tag" id="bookTotalPer">회당 -</span>
+              </div>
+
+      <!-- done -->
+      <div id="bookingDone" hidden>
+        <div class="done">
+          <div class="done-check">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            <span class="done-ring" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="31.5"/></svg></span>
+          </div>
+          <h2>예약 완료</h2>
+          <p>방문 전에 선생님이 연락드려요.</p>
+          <div class="done-tracker" id="doneTracker" aria-live="polite"></div>
+          <div class="summary" id="doneSummary"></div>
+          <p class="done-beta" id="doneSaved" role="status" aria-live="polite"></p>
+          <div class="done-btns">
+            <button class="btn btn-outline" type="button" id="doneCopy">
+              <svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>접수 내용 복사
+            </button>
+            <button class="btn btn-outline done-ics" type="button" id="doneIcs">
+              <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>캘린더에 일정 추가
+            </button>
+            <button class="btn btn-navy" type="button" id="doneMypage">내 예약 보기</button>
+            <!-- v87 · 예약 완료 화면에서 바로 카카오톡 채널 또는 앱 1:1 상담 -->
+            <a class="btn btn-outline done-consult" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">
+              <svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>카카오톡 빠른 상담
+            </a>
+            <button class="btn btn-outline done-consult" type="button" data-cs-open="thread" data-cs-topic="예약·일정">예약 관련 1:1 상담</button>
+            <button class="btn btn-outline" type="button" id="doneHome">홈으로</button>
+            <a class="btn btn-outline done-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
+              오픈 전 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+          </div>
+          <p class="done-beta">정식 오픈 전에는 위 '접수 내용 복사'를 누른 뒤 네이버 상담 폼에 붙여 넣으면 담당자가 더 빨리 확인해요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v101 · 담당 선생님 고르기 시트 -->
+<div class="sheet-backdrop" id="bookTeacherSheet101" role="dialog" aria-modal="true" aria-labelledby="bookTeacherSheetTitle101">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-tpick-close101 aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="bookTeacherSheetTitle101">담당 선생님</h2>
+      <p class="sheet-desc">비워 두면 가장 맞는 선생님을 배정해 드려요.</p>
+      <div class="b101-picks" id="bookTeacherList101" role="listbox" aria-label="담당 선생님"></div>
+      <p class="sheet-note">시연용 예시 선생님은 실제 배정 선생님이 아니에요.</p>
+    </div>
+  </div>
+</div>
+
 <!-- 내 예약 · 회차권 시트 -->
 <div class="sheet-backdrop" id="accountSheet" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
   <div class="sheet">
@@ -10343,10 +10725,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
       <section class="sec mt-20">
         <div class="sec-head mb-9">
-          <h3 class="sheet-label m-0">방문 일정</h3>
+          <h3 class="sheet-label m-0">예약 내역 <span class="fs-meta fw-700 c-cap" id="bookingCount101"></span></h3>
           <button class="sec-link" type="button" data-go="booking">새 예약</button>
         </div>
+        <!-- v101 · 기간 세그먼트 + 상태 칩 한 줄 — 토스식 예약 내역 -->
+        <div class="b101-seg" id="acctSeg101" role="tablist" aria-label="예약 기간">
+          <button class="is-on" type="button" role="tab" data-acct-period="all" aria-selected="true">전체</button>
+          <button type="button" role="tab" data-acct-period="today" aria-selected="false">오늘</button>
+          <button type="button" role="tab" data-acct-period="week" aria-selected="false">이번 주</button>
+          <button type="button" role="tab" data-acct-period="month" aria-selected="false">이번 달</button>
+        </div>
+        <div class="b101-chips" id="acctStatus101" role="group" aria-label="예약 상태">
+          <button class="is-on" type="button" data-acct-status="all" aria-pressed="true">전체</button>
+          <button type="button" data-acct-status="upcoming" aria-pressed="false">예정</button>
+          <button type="button" data-acct-status="completed" aria-pressed="false">완료</button>
+          <button type="button" data-acct-status="no_show" aria-pressed="false">노쇼</button>
+        </div>
         <div class="list" id="bookingList"></div>
+        <p class="b101-empty" id="acctEmpty101" hidden>이 기간에 예약이 없어요.</p>
       </section>
 
       <section class="sec mt-20">
@@ -10770,7 +11166,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-tut-open><span>처음 안내 다시 보기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
       </section>
-      <p class="fine" id="setVer98">똑똑쌤 v100 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <details class="set-biz101" id="setBiz101">
+        <summary>사업자 정보</summary>
+        <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
+      </details>
+      <p class="fine" id="setVer98">똑똑쌤 v101 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -18498,6 +18898,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     booking: $('#screen-booking'),
     journal: $('#screen-journal'),
     mypage: $('#screen-mypage'),
+    cs: $('#screen-cs101'),
     chat: $('#screen-chat'),
     product: $('#screen-product'),
     'tp-home': $('#screen-tp-home'),
@@ -18515,7 +18916,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var SIGNUP_KEY = ttDataKey('ttokttok_signup_v1');
   var ROLE_DEF = {
     customer: { key: 'customer', label: '보호자', first: 'home',
-      screens: ['home', 'teachers', 'booking', 'journal', 'mypage', 'chat', 'product', 'partner'] },
+      screens: ['home', 'teachers', 'booking', 'journal', 'mypage', 'chat', 'product', 'partner', 'cs'] },
     therapist: { key: 'therapist', label: '선생님', first: 'tp-home',
       screens: ['tp-home', 'tp-schedule', 'tp-journal', 'tp-settle', 'tp-mypage', 'partner'] },
     admin: { key: 'admin', label: '관리자', first: 'admin', screens: ['admin'] },
@@ -18622,15 +19023,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    if (name !== 'booking') { try { var bs = document.getElementById('bookSheet101'); if (bs && bs.classList.contains('is-open')) closeBookFlow101(); } catch (eBs) {} }
     document.body.classList.toggle('is-subpage', name === 'partner' || name === 'admin');
     document.body.classList.toggle('on-home', name === 'home');
     document.body.classList.toggle('on-mypage', name === 'mypage');
     var rpText = $('#rolePillText');
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '보호자 모드');
-    if (name === 'mypage') { renderAccount(); try { TT97.mypage(); } catch (e) {} }
+    if (name === 'mypage') { try { screens.mypage.removeAttribute('data-s88-tab'); } catch (e0) {} renderAccount(); try { TT97.mypage(); } catch (e) {} }
     if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} try { TT97.homeRail(); } catch (e) {} } }
     if (name === 'journal') { renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} }
-    if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
+    if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} try { renderBookCal101(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} try { TT97.cond(); } catch (e) {} }
     if (name === 'chat') { try { renderChat94(); } catch (e) {} try { TT97.people(); } catch (e) {} }
     try { syncFab94(name); } catch (e) {}
@@ -19343,8 +19745,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
          v98: 10회권·설정 추가 뒤 다시 재보니 카드가 4~14px 더 높아져 있던 폭·글자 크기를 바로잡았다
               (320 보통 +4 · 360 크게 +4 · 1024 크게 +11 · 375·390 아주 크게 +4 · 768 아주 크게 +14 · 1280 아주 크게 +5). */
       /* v99: 카드 꼬리를 한 줄로 정리(이동비 문구 제거·예약 버튼 40px) — 폭·글자 크기별 재실측 */
-      320: [219, 241, 258], 340: [200, 228, 258], 360: [200, 235, 253], 375: [145, 214, 252],
-      390: [143, 205, 252], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 242],
+      320: [212, 241, 258], 340: [200, 228, 258], 360: [200, 227, 253], 375: [145, 214, 243],
+      390: [143, 205, 243], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 242],
       1024: [143, 226, 241], 1100: [146, 155, 180], 1200: [146, 155, 180], 1280: [134, 141, 151]
     };
     function bucketOf(width) {
@@ -22158,7 +22560,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (bar) {
       /* v42 · 합계 바는 회차권을 고르는 3단계에서만 띄운다.
          4단계는 카드 안에 총액·결제 버튼이 이미 있어 바가 폼을 덮고 숫자를 두 번 보여줬다. */
-      var showBar = !!(p && bk.step === 3);
+      var showBar = !!(p && bk.step === 4);
       bar.hidden = !showBar;
       var sc = $('#screen-booking');
       if (sc) sc.classList.toggle('has-total', showBar);
@@ -22187,9 +22589,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* ----- 단계 이동 ----- */
   var BOOK_STEPS = [
-    '방문 정보를 입력해 주세요',
+    '방문 주소를 알려 주세요',
+    '불편한 곳과 선생님을 골라 주세요',
     '방문 일정을 골라주세요',
-    '회차권을 골라주세요',
     '결제 전 마지막 확인'
   ];
 
@@ -22231,15 +22633,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v52 · 단계가 바뀌면 낭독기로 알리고 초점을 새 단계 제목에 둔다.
        (초점이 사라지던 버튼은 display:none이 되어 초점이 BODY로 떨어졌다) */
     try { bookAnnounceStep(n, cur); } catch (e) {}
-    if (n === 1) { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
-    if (n === 3) { renderPasses(); renderCouponChips(); try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
-    if (n === 4) { renderSummary(); try { renderConsentCard(); } catch (e) {} try { if (window.__ttokttokBook86) window.__ttokttokBook86.enter(); } catch (e) {} }
-    if (n === 2) { renderDates(); renderSlots(); syncStep2Scope(); }
+    if (n === 1) { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} try { renderSavedAddr101(); } catch (e) {} try { syncBookScope(); } catch (e) {} }
+    if (n === 3) { renderDates(); renderSlots(); syncStep2Scope(); try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} }
+    if (n === 4) { renderPasses(); renderCouponChips(); renderSummary(); try { renderConsentCard(); } catch (e) {} try { if (window.__ttokttokBook86) window.__ttokttokBook86.enter(); } catch (e) {} }
     updateTotal();
+    /* v101 · 합계 바는 상품을 고르는 4단계에서만 */
+    try { var tbar = $('#bookTotalBar'); if (tbar && n !== 4) tbar.hidden = true; } catch (e0) {}
     var prog = $('#bookingProgress');
     if (prog) prog.style.width = Math.round((n / 4) * 100) + '%';
     /* v32 · 단계가 바뀌면 초안에도 단계를 남긴다(새로 열어도 그 단계에서 이어서). */
     try { if (hasBookingProgress()) saveBookingDraft(); } catch (e) {}
+    /* v101 · 단계 시트 안에서 맨 위부터 — 시트 본문·화면 둘 다 올린다 */
+    try { var sb = $('#bookSheetBody101'); if (sb) sb.scrollTop = 0; } catch (err0) {}
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     catch (err) { window.scrollTo(0, 0); }
   }
@@ -22255,6 +22660,292 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
     });
   })();
+
+  /* ═════ v101 · 예약 탭 달력 + 전체 화면 단계 시트 ═════
+     예약 탭 = 달력(예약 점) + 다음 예약 + 고른 날 카드. 새 예약은 하단 CTA → 단계 시트. */
+  var bcal101 = { y: 0, m: 0, sel: '' };
+  function bpad2(n) { return (n < 10 ? '0' : '') + n; }
+  function bcalInit() {
+    if (bcal101.y) return;
+    var t = String(TtModel.todayIsoKst()).split('-');
+    bcal101.y = Number(t[0]); bcal101.m = Number(t[1]); bcal101.sel = TtModel.todayIsoKst();
+  }
+  function bcalStatus(b) {
+    var st = TtModel.reservationStatus(b && b.status);
+    if (st === 'completed') return 'done';
+    if (st === 'no_show') return 'noshow';
+    if (st === 'canceled') return 'canceled';
+    return 'up';
+  }
+  function bcalOn(iso) {
+    return (account.bookings || []).filter(function (b) {
+      return b && String(b.dateIso || '').slice(0, 10) === iso;
+    }).sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); });
+  }
+  function bcalNextBooking() {
+    var today = TtModel.todayIsoKst();
+    var list = (account.bookings || []).filter(function (b) {
+      var k = bcalStatus(b);
+      return k === 'up' && String(b.dateIso || '').slice(0, 10) >= today;
+    }).sort(function (a, b) { return String(a.dateIso + a.time).localeCompare(String(b.dateIso + b.time)); });
+    return list[0] || null;
+  }
+  function bcalStatusLabel(k) {
+    return k === 'done' ? '방문 완료' : (k === 'noshow' ? '노쇼' : (k === 'canceled' ? '취소' : '예정'));
+  }
+  function bcalTeacherLine(b) {
+    var t = null;
+    try { t = b.teacherId ? teacherById(b.teacherId) : null; } catch (e) { t = null; }
+    var name = (b.teacher || '').replace(' 선생님', '');
+    var lic = t && t.license ? t.license : '';
+    return { name: name || '추천 배정', license: lic, demo: !b.teacherId || !t || !!(t && t.demoSeed) };
+  }
+  function bcalCardHtml(b, compact) {
+    var k = bcalStatus(b);
+    var tl = bcalTeacherLine(b);
+    var addr = String(b.address || b.region || '').replace(/\s+/g, ' ').trim();
+    var detail = String(b.addrDetail || '').trim();
+    var line = (addr + (detail ? ' ' + detail : '')).trim();
+    return '<article class="b101-bk is-' + k + '" data-b101-bk="' + esc(b.no || '') + '">' +
+      '<button class="b101-bk-main" type="button" data-visit="' + esc(b.no || '') + '">' +
+        '<span class="b101-bk-time">' + esc(b.time || '') + '</span>' +
+        '<span class="b101-bk-body">' +
+          '<span class="b101-bk-t"><b>' + esc(tl.name) + '</b>' +
+            (tl.license ? '<em class="b101-lic">' + esc(tl.license) + '</em>' : '') +
+            (tl.demo ? '<em class="b101-demo">예시</em>' : '') +
+          '</span>' +
+          '<span class="b101-bk-addr">' + esc(line || '주소 미정') + '</span>' +
+        '</span>' +
+        '<span class="b101-bk-st is-' + k + '">' + bcalStatusLabel(k) + '</span>' +
+      '</button>' +
+      (compact ? '' : '<div class="b101-bk-btns">' +
+        '<button class="btn btn-outline" type="button" data-manage="' + esc(b.no || '') + '">변경·상세</button>' +
+        (k === 'up' ? '<button class="btn btn-ghost" type="button" data-manage-cancel="' + esc(b.no || '') + '">취소</button>' : '') +
+        (k === 'done' ? '<button class="btn btn-ghost" type="button" data-go="journal">일지 보기</button>' : '') +
+      '</div>') +
+    '</article>';
+  }
+  function renderBookNext101() {
+    var box = $('#bookNext101');
+    if (!box) return;
+    var nb = bcalNextBooking();
+    if (!nb) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var tl = bcalTeacherLine(nb);
+    var d = String(nb.date || '') + ' (' + String(nb.day || '') + ')';
+    box.innerHTML = '<p class="b101-next-k">다음 예약</p>' +
+      '<button class="b101-next-card" type="button" data-visit="' + esc(nb.no || '') + '">' +
+        '<span class="b101-next-when"><b>' + esc(d) + '</b><span>' + esc(nb.time || '') + '</span></span>' +
+        '<span class="b101-next-who"><b>' + esc(tl.name) + '</b><span>' + esc(String(nb.region || '')) + '</span></span>' +
+        '<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg>' +
+      '</button>';
+  }
+  function renderBookDay101() {
+    var box = $('#bookDay101');
+    if (!box) return;
+    bcalInit();
+    var iso = bcal101.sel;
+    if (!iso) { box.innerHTML = ''; return; }
+    var list = bcalOn(iso);
+    var d = new Date(iso + 'T00:00:00');
+    var head = TtModel.fmt.dateShort(iso) + ' (' + TtModel.weekdayOf(iso) + ')';
+    box.innerHTML = '<p class="b101-day-k">' + esc(head) + (list.length ? ' · ' + list.length + '건' : '') + '</p>' +
+      (list.length
+        ? list.map(function (b) { return bcalCardHtml(b, false); }).join('')
+        : '<div class="b101-day-empty"><p>이 날은 예약이 없어요. 아래 방문 예약하기로 바로 시작할 수 있어요.</p></div>');
+  }
+  function renderBookCal101() {
+    var grid = $('#bookCalGrid101');
+    if (!grid) return;
+    bcalInit();
+    var title = $('#bookCalTitle101');
+    if (title) title.textContent = bcal101.y + '년 ' + bcal101.m + '월';
+    var y = bcal101.y, m = bcal101.m;
+    var startPad = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var rows = Math.ceil((startPad + days) / 7);
+    var today = TtModel.todayIsoKst();
+    var html = '';
+    for (var r = 0; r < rows; r++) {
+      html += '<div class="cal93-row" role="row">';
+      for (var c = 0; c < 7; c++) {
+        var idx = r * 7 + c;
+        var dayNum = idx - startPad + 1;
+        if (dayNum < 1 || dayNum > days) { html += '<div class="cal93-day is-out" role="gridcell" aria-disabled="true"></div>'; continue; }
+        var iso = y + '-' + bpad2(m) + '-' + bpad2(dayNum);
+        var list = bcalOn(iso);
+        var dots = '';
+        var hasUp = false, hasDone = false, hasNo = false;
+        list.forEach(function (b) {
+          var k = bcalStatus(b);
+          if (k === 'up') hasUp = true; else if (k === 'done') hasDone = true; else if (k === 'noshow') hasNo = true;
+        });
+        if (hasUp) dots += '<i class="is-book"></i>';
+        if (hasDone) dots += '<i class="is-done"></i>';
+        if (hasNo) dots += '<i class="is-noshow"></i>';
+        var isToday = iso === today;
+        var aria = bpad2(m) + '.' + bpad2(dayNum) + ' (' + TtModel.weekdayOf(iso) + ')' + (list.length ? ', 예약 ' + list.length + '건' : ', 예약 없음');
+        html += '<div class="cal93-day' + (isToday ? ' is-today' : '') + (bcal101.sel === iso ? ' is-sel' : '') + '" role="gridcell" tabindex="' + (bcal101.sel === iso ? '0' : '-1') + '"' +
+          ' data-bcal-day="' + iso + '" aria-selected="' + (bcal101.sel === iso) + '" aria-label="' + esc(aria) + '">' +
+          '<em>' + dayNum + '</em><span class="cal93-dots" aria-hidden="true">' + dots + '</span>' +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+    renderBookNext101();
+    renderBookDay101();
+  }
+  function bcalShift(delta) {
+    bcalInit();
+    var m = bcal101.m + delta, y = bcal101.y;
+    if (m < 1) { m = 12; y -= 1; } else if (m > 12) { m = 1; y += 1; }
+    bcal101.y = y; bcal101.m = m;
+    renderBookCal101();
+  }
+  function openBookFlow101() {
+    var sheet = $('#bookSheet101');
+    if (!sheet) return;
+    if (sheet.classList.contains('is-open')) return;
+    sheet.classList.add('is-open');
+    document.body.classList.add('bookflow101');
+    showTab('booking', false);
+    goStep(bk.step || 1);
+    setTimeout(function () { var sb = $('#bookSheetBody101'); if (sb) sb.scrollTop = 0; }, 30);
+  }
+  function closeBookFlow101() {
+    var sheet = $('#bookSheet101');
+    if (!sheet) return;
+    sheet.classList.remove('is-open');
+    document.body.classList.remove('bookflow101');
+    try { renderBookCal101(); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-book-close101]') || t.id === 'bookSheet101') { e.preventDefault(); closeBookFlow101(); return; }
+    if (t.closest('#bookCta101') || t.closest('#bookNew101') || t.closest('#bookDayCta101')) {
+      e.preventDefault(); startBooking({ passId: freeAssessmentOpen() ? 'eval' : 'p1' }); return;
+    }
+    var day = t.closest('[data-bcal-day]');
+    if (day) { bcal101.sel = day.getAttribute('data-bcal-day'); renderBookCal101(); return; }
+    if (t.closest('#bookCalPrev101')) { e.preventDefault(); bcalShift(-1); return; }
+    if (t.closest('#bookCalNext101')) { e.preventDefault(); bcalShift(1); return; }
+    if (t.closest('#bookCalToday101')) { bcalInit(); bcal101.sel = TtModel.todayIsoKst(); var tt = bcal101.sel.split('-'); bcal101.y = +tt[0]; bcal101.m = +tt[1]; renderBookCal101(); return; }
+    if (t.closest('#addrGeo101')) { e.preventDefault(); bcalGeo101(); return; }
+    if (t.closest('#bookTeacherRow101')) { e.preventDefault(); openTeacherPick101(); return; }
+    if (t.closest('[data-tp101]')) {
+      e.preventDefault();
+      var id = t.getAttribute('data-tp101') || '';
+      bookTeacher.value = id;
+      try { bookTeacher.dispatchEvent(new Event('change', { bubbles: true })); } catch (er) {}
+      var lab = $('#bookTeacherLabel101');
+      if (lab) {
+        var tt2 = id ? teacherById(id) : null;
+        lab.textContent = tt2 ? tt2.name + ' ' + (tt2.license || '') : '추천 배정';
+      }
+      closeSheetEl('#bookTeacherSheet101');
+      return;
+    }
+    if (t.closest('[data-tpick-close101]') || t.id === 'bookTeacherSheet101') { e.preventDefault(); closeSheetEl('#bookTeacherSheet101'); return; }
+  });
+  function openTeacherPick101() {
+    var body = $('#bookTeacherList101');
+    if (body) {
+      var cur = bookTeacher.value || '';
+      body.innerHTML = '<button class="b101-pick' + (!cur ? ' is-on' : '') + '" type="button" data-tp101=""><b>추천 배정</b><span>가장 맞는 선생님을 배정해 드려요</span></button>' +
+        teachers.map(function (t) {
+          return '<button class="b101-pick' + (cur === t.id ? ' is-on' : '') + '" type="button" data-tp101="' + esc(t.id) + '"><b>' + esc(t.name) + '</b><span>' + esc((t.license || '') + ' · ' + (t.regions || '')) + '</span></button>';
+        }).join('');
+    }
+    var sheet = $('#bookTeacherSheet101');
+    if (sheet) sheet.classList.add('is-open');
+  }
+  function bcalGeo101() {
+    var done = function (lat, lng) {
+      try {
+        if (!window.kakao || !window.kakao.maps || !window.kakao.maps.services) { toast('지도 준비 중이에요. 주소 검색을 이용해 주세요.'); return; }
+        var geocoder = new window.kakao.maps.services.Geocoder();
+        geocoder.coord2Address(lng, lat, function (result, status) {
+          if (status !== window.kakao.maps.services.Status.OK || !result || !result.length) { toast('현재 위치의 주소를 찾지 못했어요.'); return; }
+          var road = result[0].roadAddress && result[0].roadAddress.addressName;
+          var jibun = result[0].address && result[0].address.addressName;
+          var inp = $('#bookAddress');
+          if (inp) { inp.value = road || jibun || ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+          if (result[0].address) setRegion101(result[0].address.region_1depth_name, result[0].address.region_2depth_name);
+          toast('현재 위치로 주소를 채웠어요. 동·호수를 붙여 주세요.', { ok: true });
+        });
+      } catch (e) { toast('현재 위치를 주소로 바꾸지 못했어요.'); }
+    };
+    if (!navigator.geolocation) { toast('이 기기에서는 현재 위치를 쓸 수 없어요.'); return; }
+    toast('현재 위치를 확인하고 있어요…');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      loadScriptOnce('https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1425671c21567acb70343849b59d492&libraries=services&autoload=false', 'kakaoMaps97')
+        .then(function (ok) {
+          if (!ok) { toast('지도를 불러오지 못했어요. 주소 검색을 이용해 주세요.'); return; }
+          try { window.kakao.maps.load(function () { done(pos.coords.latitude, pos.coords.longitude); }); } catch (e) { done(pos.coords.latitude, pos.coords.longitude); }
+        });
+    }, function () { toast('위치 권한이 꺼져 있어요. 주소 검색을 이용해 주세요.'); }, { timeout: 8000, maximumAge: 60000 });
+  }
+  function setRegion101(prov, dist) {
+    if (prov && bookProvince.querySelector('option[value="' + prov + '"]')) {
+      bookProvince.value = prov;
+      try { bookProvince.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    }
+    if (dist) {
+      var o = Array.prototype.slice.call(bookDistrict.options).filter(function (x) { return x.value === dist || x.value.indexOf(dist) === 0; })[0];
+      if (o) { bookDistrict.value = o.value; try { bookDistrict.dispatchEvent(new Event('change', { bubbles: true })); } catch (e2) {} }
+    }
+    syncRegionLine101();
+  }
+  function syncRegionLine101() {
+    var line = $('#bookRegionLine101');
+    if (!line) return;
+    var p = bookProvince.value || '', d = bookDistrict.value || '';
+    if (!p && !d) { line.hidden = true; return; }
+    line.hidden = false;
+    var pe = $('#bookRegionProv101'), de = $('#bookRegionDist101');
+    if (pe) pe.textContent = p;
+    if (de) de.textContent = d;
+  }
+  (function bindRegionSync101() {
+    ['#bookProvince', '#bookDistrict'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener('change', function () { syncRegionLine101(); });
+      el.addEventListener('input', function () { syncRegionLine101(); });
+    });
+    syncRegionLine101();
+  })();
+  try { window.__ttokttokBook101 = { open: openBookFlow101, close: closeBookFlow101, cal: renderBookCal101, setRegion: setRegion101 }; } catch (e) {}
+
+  /* v101 · 저장된 장소 — 마지막으로 예약한 주소를 한 번에 다시 채운다(기기에만). */
+  var lastAddr101 = '';
+  function readLastAddr101() {
+    var v = '';
+    try { v = localStorage.getItem('ttokttok_lastaddr101') || ''; } catch (e) { v = ''; }
+    return String(v || '').trim();
+  }
+  function renderSavedAddr101() {
+    var box = $('#addrSaved101');
+    if (!box) return;
+    lastAddr101 = readLastAddr101();
+    if (!lastAddr101) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<button type="button" data-addr101="last">최근 주소 · ' +
+      esc(lastAddr101.length > 20 ? lastAddr101.slice(0, 20) + '…' : lastAddr101) + '</button>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-addr101]') : null;
+    if (!b || !lastAddr101) return;
+    var inp = $('#bookAddress');
+    if (!inp) return;
+    inp.value = lastAddr101;
+    bk.address = lastAddr101;
+    try { clearFieldError('f-bookAddress'); } catch (er) {}
+    try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (er2) {}
+  });
+  try { renderSavedAddr101(); } catch (e) {}
 
   function syncForm() {
     bk.province = bookProvince.value;
@@ -22282,24 +22973,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function validStep(n) {
     syncForm();
     if (n === 1) {
-      var map1 = {
-        'f-bookProvince': { label: '시·도', msg: '방문할 시·도를 선택해 주세요.' },
-        'f-bookDistrict': { label: '시·군·구', msg: '방문할 시·군·구를 선택해 주세요.' },
-        'f-bookAddress': { label: '방문 주소', msg: '방문 주소를 입력해 주세요. (동·호수 포함)' },
-        'f-bookSyms': { label: '불편한 부위', msg: '불편한 부위를 하나 이상 선택해 주세요.' }
-      };
+      /* v101 · 1단계는 주소 하나 — 시·도/시·군·구는 주소 검색 결과로 채워진다 */
       var errs = [];
       if (!bk.province) errs.push('f-bookProvince');
       if (!bk.district) errs.push('f-bookDistrict');
       if (bk.address.length < 5) errs.push('f-bookAddress');
-      if (!bk.syms.length) errs.push('f-bookSyms');
       if (errs.length) {
         errs.forEach(function (id) { setFieldError(id); });
-        /* v53 · 두 곳 이상이면 "필수 3곳을 확인해 주세요 · 시·도 · 주소 …"로 몇 곳인지 먼저 말한다 */
+        var labels = { 'f-bookProvince': '시·도', 'f-bookDistrict': '시·군·구', 'f-bookAddress': '방문 주소' };
         var line = TtFormAlert.show(document.getElementById('wstep-1'), errs.map(function (id) {
-          return { id: id, label: map1[id].label };
+          return { id: id, label: labels[id] };
         }));
-        toast(line || map1[errs[0]].msg);
+        toast(line || (errs.indexOf('f-bookAddress') !== -1
+          ? '주소 검색으로 방문 주소를 채워 주세요.'
+          : '주소 검색으로 시·도·시·군·구를 채워 주세요.'));
         focusField(errs[0]);
         TtFormAlert.revealLater(document.getElementById('wstep-1'));
         return false;
@@ -22308,17 +22995,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return true;
     }
     if (n === 2) {
-      var miss2 = [];
-      var dateSel = '#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])';
-      var slotSel = '#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])';
-      if (!bk.dateIso) miss2.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel });
-      if (!bk.time) miss2.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel });
-      if (miss2.length) {
-        if (!bk.dateIso) markPickerError('bookDates');
-        if (!bk.time) markPickerError('bookSlots');
-        var line2 = TtFormAlert.show(document.getElementById('wstep-2'), miss2);
-        toast(line2 || (bk.dateIso ? '방문 시간을 선택해 주세요.' : '방문 날짜를 선택해 주세요.'));
-        focusPicker(miss2[0].sel);
+      if (!bk.syms.length) {
+        setFieldError('f-bookSyms');
+        var line2 = TtFormAlert.show(document.getElementById('wstep-2'), [{ id: 'f-bookSyms', label: '불편한 곳' }]);
+        toast(line2 || '불편한 곳을 하나 이상 선택해 주세요.');
+        focusField('f-bookSyms');
         TtFormAlert.revealLater(document.getElementById('wstep-2'));
         return false;
       }
@@ -22326,8 +23007,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return true;
     }
     if (n === 3) {
+      var miss3 = [];
+      var dateSel = '#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])';
+      var slotSel = '#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])';
+      if (!bk.dateIso) miss3.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel });
+      if (!bk.time) miss3.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel });
+      if (miss3.length) {
+        if (!bk.dateIso) markPickerError('bookDates');
+        if (!bk.time) markPickerError('bookSlots');
+        var line3 = TtFormAlert.show(document.getElementById('wstep-3'), miss3);
+        toast(line3 || (bk.dateIso ? '방문 시간을 선택해 주세요.' : '방문 날짜를 선택해 주세요.'));
+        focusPicker(miss3[0].sel);
+        TtFormAlert.revealLater(document.getElementById('wstep-3'));
+        return false;
+      }
+      TtFormAlert.hide(document.getElementById('wstep-3'));
+      return true;
+    }
+    if (n === 4) {
       if (!bk.passId) {
-        toast('회차권을 선택해 주세요.');
+        toast('상품을 선택해 주세요.');
         focusPicker('#passList .pass, #passList button');
         return false;
       }
@@ -22504,6 +23203,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
 
+    try { localStorage.setItem('ttokttok_lastaddr101', bk.address); } catch (e) {}
     account.bookings.unshift((function () {
       var resv = TtModel.normalizeReservation({
         id: TtModel.newId('reservation'),
@@ -22734,6 +23434,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
     resetWizard();
+    try { openBookFlow101(); } catch (e0) {}
     if (opts.province) {
       bk.province = opts.province;
       bookProvince.value = opts.province;
@@ -23185,7 +23886,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var past = (st === 'completed' || st === 'no_show');
         var t = teacherById(b.teacherId);
         var d = teacherDetails[b.teacherId] || {};
-        return '<div class="booking-row list-item' + (canceled ? ' is-canceled' : '') + '" data-booking="' + esc(b.no) + '">' +
+        return '<div class="booking-row list-item' + (canceled ? ' is-canceled' : '') + '" data-booking="' + esc(b.no) + '" data-p101-st="' + esc(st) + '" data-p101-date="' + esc(b.dateIso || '') + '">' +
           '<button class="br-top ta-l" type="button" data-visit="' + esc(b.no) + '" style="background:none;width:100%">' +
             '<span class="chat-av" style="' + (t ? avaStyle(t.id) : 'background:var(--navy-600)') + ';width:40px;height:40px;flex:0 0 40px;font-size:14px" aria-hidden="true">' + (t ? avaSvg(t.id) : esc('쌤')) + '</span>' +
             '<span class="br-main"><b>' + esc(b.date) + ' (' + esc(b.day) + ') ' + esc(b.time) + '</b><span>' + esc(b.teacher) + ' · ' + esc(TtModel.reservationLabel(b.status)) + '</span><span>' + esc(b.region) + '</span></span>' +
@@ -23211,8 +23912,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               '</div>') +
         '</div>';
       }).join('');
+      try { acct101Apply(); } catch (e) {}
     }
-
     var rl = $('#receiptList');
     if (!account.receipts.length) {
       TtUI.fill(rl, 'receipts', { style: 'box-shadow:none' });
@@ -23229,6 +23930,68 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderDday();
     try { renderHomeSummary(); } catch (e) {}
   }
+
+  /* v101 · 예약 내역 거르기 — 기간(전체·오늘·이번 주·이번 달) × 상태(전체·예정·완료·노쇼).
+     카드는 모두 그린 뒤 hidden만 바꾸므로 id·속성 계약은 그대로다. */
+  var acct101 = { period: 'all', status: 'all' };
+  function acct101Match(el) {
+    var st = el.getAttribute('data-p101-st') || '';
+    var iso = el.getAttribute('data-p101-date') || '';
+    var s = acct101.status;
+    if (s !== 'all') {
+      if (s === 'upcoming') {
+        if (st === 'completed' || st === 'no_show' || st === 'canceled') return false;
+      } else if (st !== s) return false;
+    }
+    var p = acct101.period;
+    if (p === 'all') return true;
+    if (!iso) return false;
+    var today = TtModel.todayIsoKst();
+    if (p === 'today') return iso === today;
+    if (p === 'month') return iso.slice(0, 7) === today.slice(0, 7);
+    if (p === 'week') {
+      var d = new Date(iso + 'T00:00:00');
+      var t = new Date(today + 'T00:00:00');
+      var dow = (t.getDay() + 6) % 7;
+      var mon = new Date(t); mon.setDate(t.getDate() - dow);
+      var sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+      return d >= mon && d <= sun;
+    }
+    return true;
+  }
+  function acct101Apply() {
+    var list = $('#bookingList');
+    if (!list) return 0;
+    var shown = 0;
+    $$('#bookingList .list-item').forEach(function (el) {
+      var ok = acct101Match(el);
+      if (ok) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+      if (ok) shown += 1;
+    });
+    var em = $('#acctEmpty101');
+    if (em) { if (shown) em.setAttribute('hidden', ''); else em.removeAttribute('hidden'); }
+    var cnt = $('#bookingCount101');
+    if (cnt) cnt.textContent = shown ? shown + '건' : '';
+    return shown;
+  }
+  function acct101Pick(sel, attr, key) {
+    $$('#accountSheet [' + attr + ']').forEach(function (b) {
+      var on = b.getAttribute(attr) === key;
+      b.classList.toggle('is-on', on);
+      if (attr === 'data-acct-period') b.setAttribute('aria-selected', on ? 'true' : 'false');
+      else b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    acct101Apply();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var per = t.closest('[data-acct-period]');
+    if (per) { acct101.period = per.getAttribute('data-acct-period'); acct101Pick('[data-acct-period]', 'data-acct-period', acct101.period); return; }
+    var stt = t.closest('[data-acct-status]');
+    if (stt) { acct101.status = stt.getAttribute('data-acct-status'); acct101Pick('[data-acct-status]', 'data-acct-status', acct101.status); return; }
+  });
+  try { window.__ttokttokAcct101 = { apply: acct101Apply, state: acct101 }; } catch (e) {}
 
   /* 홈·내 정보 상단(이름 · 예약 건수 · 잔여 회차 · 지역)을 계정 상태와 맞춘다 */
   function customerName() {
@@ -39459,16 +40222,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (bar) bar.hidden = !guest;
       var notice = $('#bookingNotice');
       if (notice) notice.hidden = guest ? true : notice.hidden;
-      var t3 = document.querySelector('#wstep-3 .wstep-title');
-      var s3 = document.querySelector('#wstep-3 .wstep-sub');
-      if (t3) t3.textContent = guest ? '방문 상품 확인' : '회차권 선택';
-      if (s3) s3.textContent = guest ? '1:1 방문 운동 60분 지도 · 90,000원 (VAT 포함)' : '첫 평가 무료 · 회당 90,000원 (부가세 포함)';
+      /* v101 · 상품(회차권) 선택은 4단계로 옮겼다 — 문구는 그 카드 머리에 쓴다 */
+      var t3 = document.querySelector('#b101PassT');
+      var s3 = document.querySelector('#b101PassSub');
+      if (t3) t3.textContent = guest ? '방문 상품' : '상품 선택';
+      if (s3) s3.textContent = guest ? '1:1 방문 운동 60분 지도 · 90,000원 (VAT 포함)' : '첫 평가 무료 · 회당 90,000원 (VAT 포함)';
       var cp = $('#couponPick');
       if (cp && guest) cp.hidden = true;
-      var pn = document.querySelector('#wstep-3 .pass-note span:last-child');
-      if (pn) pn.innerHTML = guest
+      var pn = document.querySelector('#wstep-4 .b101-passnote');
+      if (pn) pn.innerHTML = (guest
         ? '결제가 끝나면 예약이 접수돼요. 가입하면 예약 내역·회차권을 <b>내 정보</b>에서 관리할 수 있어요.'
-        : '결제한 회차권은 <b>내 정보 &gt; 보유 회차권</b>에 저장되고, 방문마다 1회씩 차감돼요.';
+        : '결제한 회차권은 <b>내 정보 &gt; 보유 회차권</b>에 저장되고, 방문마다 1회씩 차감돼요.') +
+        ' · <button class="sec-link" type="button" data-open-rules>요금·이용 규칙</button>';
       var myBtn = $('#doneMypage');
       if (myBtn) myBtn.hidden = guest;
     },
@@ -40866,6 +41631,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    /* v101 · 상품 선택 카드 — 1회권·10회권 중 하나(금액·강조가 같이 바뀐다) */
+    var opt = t.closest('[data-p101-opt]');
+    if (opt) {
+      e.preventDefault();
+      var optId = opt.getAttribute('data-p101-opt');
+      $$('#screen-product [data-p101-opt]').forEach(function (b) {
+        var on = b === opt;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      var sumEl = $('#p101Sum');
+      if (sumEl) sumEl.textContent = optId === 'p10' ? '900,000원' : '90,000원';
+      var passEl = $('#p97Pass');
+      if (passEl) passEl.classList.toggle('is-on', optId === 'p10');
+      return;
+    }
     if (t.closest('[data-buy97]')) { e.preventDefault(); TT97.openPass(); return; }
     var hdot = t.closest('[data-hs97-dot]');
     if (hdot) { e.preventDefault(); TT97.goRail(hdot.getAttribute('data-hs97-dot')); return; }
@@ -40902,7 +41683,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('#mpProfile97') || t.closest('#tp97Profile') || t.closest('#tp97Name')) { e.preventDefault(); return; }
     if (t.closest('#mpRec100')) { e.preventDefault(); try { openSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
     if (t.closest('[data-mp100-close]') || t.id === 'mpRec100Sheet') { e.preventDefault(); try { closeSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
-    if (t.closest('#mp97Cs')) { e.preventDefault(); try { var csb = document.querySelector('#mypageSeg88 [data-s88="mypage:cs"]'); if (csb) csb.click(); window.scrollTo(0, 0); } catch (er) {} return; }
+    if (t.closest('#mp97Cs') || t.closest('#mpCsRow101')) { e.preventDefault(); try { showTab('cs'); window.scrollTo(0, 0); } catch (er) {} return; }
+    if (t.closest('#csBack101')) { e.preventDefault(); try { showTab('mypage'); } catch (er2) {} return; }
     if (t.closest('#mp97Notice') || t.closest('#tp97Notice')) { e.preventDefault(); try { toast('공지는 채팅 탭의 공지·안내에서 볼 수 있어요.'); showTab('chat'); } catch (er) {} return; }
     if (t.closest('#mp97Terms')) { e.preventDefault(); try { $('#mpFaqRow').click(); } catch (er) {} return; }
     if (t.closest('#mp97Call')) { e.preventDefault(); try { $('#callBookingOpen').click(); toast('전화 예약 요청을 열었어요.'); } catch (er) {} return; }

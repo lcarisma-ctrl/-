@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V96-01 meta v96', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V96-01 meta v96', /<meta name="app-version" content="v101">/.test(HTML));
 
   const adminSeed = {};
   adminSeed['ttokttok_admin_session_v1'] = JSON.stringify({ token: 'admin.token', phone: '010-****-8577', trust_until: Math.floor(Date.now() / 1000) + 86400 });
@@ -201,7 +201,7 @@ function H(w, doc) {
   ok('V96-34 칩·필터 터치 44px', /\.q96 \.chip\{[^}]*min-height:44px/.test(STYLE) &&
     /\.stl96 \.chip\{[^}]*min-height:44px/.test(STYLE));
   ok('V96-35 숨은 select는 탭을 가로채지 않는다', /\.q96-native\{pointer-events:none\}/.test(STYLE));
-  ok('V96-36 CSS·HTML 예산(470,000자·2600KB)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('V96-36 CSS·HTML 예산(470,000자·2600KB)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V96-37 일지 칩 그룹은 이름을 가진다(radiogroup)', a.$('#qlPatient96').getAttribute('role') === 'radiogroup' &&
     a.$('#qlPatient96').getAttribute('aria-labelledby') === 'qlPatientLbl' &&

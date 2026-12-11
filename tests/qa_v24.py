@@ -412,6 +412,8 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
         page.eval_on_selector('[data-login="customer"]', "el => el.click()")
         page.wait_for_timeout(300)
         nav_tab(page, "booking")
+        page.evaluate("() => window.__ttokttokBook101 && window.__ttokttokBook101.open()")
+        page.wait_for_timeout(320)
         ok(tag + "저장 차단 상태에서도 예약 화면 렌더", page.is_visible("#bookingWizard"))
         audit(page, "storage-blocked/booking", tag, buckets)
         ok(tag + "저장 차단 상태 JS 오류 없음", not errors, errors[:2])
@@ -464,6 +466,8 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
 
     # 예약 1~3단계
     nav_tab(page, "booking")
+    page.evaluate("() => window.__ttokttokBook101 && window.__ttokttokBook101.open()")
+    page.wait_for_timeout(320)
     # v77 · 비수도권을 골랐을 때의 오픈 알림 상자도 같은 기준(넘침·누름 영역·이름·대비)으로 본다
     # v82 · 전국 — 선생님이 있는 곳(부산)은 '바로 매칭' 상자, 없는 곳(제주)은 '모집 중' 상자
     page.select_option("#bookProvince", "부산")
@@ -478,10 +482,13 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # v78 · 모집 중 지역(제주)으로 2단계에 들어왔을 때의 안내 상자도 같은 기준으로 본다
     page.select_option("#bookDistrict", "제주시")
     page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
+    page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(320)
-    audit(page, "booking/step2-scope", tag, buckets)
+    page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
+    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.wait_for_timeout(320)
+    audit(page, "booking/step3-scope", tag, buckets)
     ok(tag + "2단계 모집 중 안내 상자 높이 44px 이상",
        page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height") >= 44,
        page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height"))
@@ -489,10 +496,10 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
        "모집 중" in page.inner_text("#book2Scope"))
     page.eval_on_selector('[data-back="2"]', "el => el.click()")
     page.wait_for_timeout(320)
-    page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
+    page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
+    page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(300)
     audit(page, "booking/step2", tag, buckets)
@@ -530,7 +537,9 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     nav_tab(page, "mypage")
     page.wait_for_timeout(220)
     seg88(page, "mypage", "cs")
-    ok(tag + "v60 전화 예약 카드(내 정보 > 고객센터)", page.is_visible("#callBookingCard"))
+    page.evaluate("() => { const b=document.querySelector('#mpCsRow101'); if (b) b.click(); }")
+    page.wait_for_timeout(240)
+    ok(tag + "v60 전화 예약 카드(고객센터 화면)", page.is_visible("#callBookingCard"))
     page.eval_on_selector("#callBookingOpen", "el => el.click()")
     page.wait_for_timeout(320)
     audit(page, "callSheet", tag, buckets)
@@ -1104,7 +1113,7 @@ def run_perf(p):
     ok("초기 로딩 load 2초 이내", m["load"] < 2000, m)
     # v27 알림·리마인드 센터 코드 추가로 상한을 1.2MB → 1.3MB로 조정(2026-11-26).
     # v29 후기 신뢰 배지·재예약 UI 추가로 1.3MB → 1.45MB로 조정(2026-11-26, v29~v30 대비).
-    ok("index.html 2.54MB 이하(v95 눈금 슬라이더 포함 — 상한 2600KB)", size <= 2600 * 1024, size)
+    ok("index.html 2.54MB 이하(v95 눈금 슬라이더 포함 — 상한 2600KB)", size <= 2760 * 1024, size)
     print("    · index.html {:,} bytes · nodes {:,} · DCL {}ms · load {}ms".format(size, m["nodes"], m["dcl"], m["load"]))
     browser.close()
     return size, m

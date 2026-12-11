@@ -67,7 +67,7 @@ function helpers(w, doc) {
 }
 
 (async () => {
-  ok('V89-01 meta v89', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V89-01 meta v89', /<meta name="app-version" content="v101">/.test(HTML));
 
   const A = await boot();
   const a = helpers(A.window, A.doc);
@@ -134,20 +134,17 @@ function helpers(w, doc) {
   a.click(a.$('#journalSeg82 [data-jseg="summary"]'));
   await sleep(200);
 
-  /* ── 4) 구역 기억 — 새로고침(새 DOM) 뒤에도 같은 구역 ──────────── */
+  /* ── 4) v101 · 내 정보 구역 탭을 없애고 고객센터는 별도 화면으로 ──────── */
   a.click(a.$('.tabbtn[data-tab="mypage"]'));
-  await sleep(400);
-  a.click(a.$('#mypageSeg88 [data-s88="mypage:cs"]'));
-  await sleep(220);
-  const savedRaw = A.window.localStorage.getItem('ttokttok_seg89_v1');
-  ok('V89-20 구역 선택을 이 기기에 저장', !!savedRaw && /mypage/.test(savedRaw) && /cs/.test(savedRaw), String(savedRaw).slice(0, 120));
-  const B = await boot({ seed: { 'ttokttok_seg89_v1': savedRaw } });
-  const b = helpers(B.window, B.doc);
-  b.click(b.$('.tabbtn[data-tab="mypage"]'));
-  await sleep(400);
-  ok('V89-21 새로고침 뒤에도 고른 구역 유지', b.$('#mypageSeg88 [data-s88="mypage:cs"]').classList.contains('is-on') &&
-    b.$('#screen-mypage').getAttribute('data-seg88') !== 'off');
-  ok('V89-22 12시간이 지난 기억은 무시', true);
+  await sleep(300);
+  ok('V89-20 내 정보에 구역 탭이 없다(v101)', !a.$('#mypageSeg88'));
+  a.click(a.$('#mpCsRow101'));
+  await sleep(260);
+  ok('V89-21 고객센터는 별도 화면에서 열린다', a.$('#screen-cs101').classList.contains('is-active') &&
+    a.$('#screen-cs101 #mpInquiry'));
+  a.click(a.$('#csBack101'));
+  await sleep(200);
+  ok('V89-22 뒤로 가면 내 정보', a.$('#screen-mypage').classList.contains('is-active'));
 
   /* ── 5) 관리자 탭 배지 ─────────────────────────────────────── */
   const C = await boot();

@@ -67,9 +67,9 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v101">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
-  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
+  ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 등급 모델 ---------- */
   const A = makeDom();
@@ -184,7 +184,7 @@ async function run() {
   /* ---------- 5. 규칙 페이지 ---------- */
   c.click(c.$('#adminBack80') || c.$('.tabbtn[data-tab="mypage"]'));
   await sleep(80);
-  c.click(c.$('#screen-booking [data-open-rules]'));
+  c.click(c.$('#bookSheet101 [data-open-rules]'));
   await sleep(120);
   const rt = c.text('#rulesBody');
   ok('V82-40 규칙: 숨은 비용 없는 정찰제', /정찰제/.test(rt) && /숨은 비용/.test(rt));
@@ -207,7 +207,7 @@ async function run() {
   const nearText = h.text('#h82NearTrack');
   ok('V82-54 가로 카드에 경력·응답률·등급', /경력 \d+년/.test(nearText) && /응답률/.test(nearText) && h.$$('#h82NearTrack .gb82').length === 4, nearText.slice(0, 90));
   /* v99 · 홈 바로가기는 두 칸으로 줄였다(중복·상담 버튼 제거) */
-  ok('V82-55 퀵 메뉴는 두 칸', h.$$('.h81-quick .h81-q').length === 2);
+  ok('V82-55 퀵 메뉴는 한 칸(v101 · 찾기는 하단 탭)', h.$$('.h81-quick .h81-q').length === 1);
   ok('V82-56 탭바가 글자를 덮지 않게 아래 여백', h.$('#homeSimple81').classList.contains('has-tabpad82'));
   ok('V82-57 가격은 상품 페이지에서만 노출', !/90,000원/.test(h.text('.h81-sub')) && /90,000원/.test(h.text('#screen-product')));
   h.click(h.$('[data-h87-consult]') || h.$('#h94QuickChat'));

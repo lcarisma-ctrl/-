@@ -140,7 +140,7 @@ async function toGuestStep4(w, doc) {
   a.click(a.$('[data-next="2"]'));
   await sleep(320);
   const passNames = a.$$('#passList .pass .pass-name').map((el) => el.textContent.trim());
-  ok('V86-16 게스트 3단계 제목: 방문 상품 확인', a.text('#wstep-3 .wstep-title').trim() === '방문 상품 확인', a.text('#wstep-3 .wstep-title'));
+  ok('V86-16 게스트 상품 카드 제목: 방문 상품', a.text('#b101PassT').trim() === '방문 상품', a.text('#b101PassT'));
   ok('V86-17 게스트는 단건(+무료 평가)만 — 회차권 0', passNames.length <= 2 && !passNames.some((n) => /회권/.test(n)), passNames);
   ok('V86-18 단건 상품 이름·90,000원', passNames.indexOf('1:1 방문 운동 60분 지도') !== -1 && /90,000/.test(a.text('#passList')));
   ok('V86-19 게스트는 쿠폰 칸을 숨긴다', !a.$('#couponPick') || a.$('#couponPick').hidden !== false);

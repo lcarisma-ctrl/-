@@ -76,7 +76,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V52_AT = STYLE.indexOf('20. v52');
   const V52 = V52_AT > 0 ? STYLE.slice(V52_AT) : '';
-  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v101', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v52 CSS 절이 v51 다음에 있다', V52_AT > 0 && V52_AT > STYLE.indexOf('19. v51'), V52_AT);
   ok('A4 이름 띠는 붙박이(sticky)', /\.sheet-mini\{[^}]*position:sticky/.test(V52.replace(/\s+/g, ' ')));
@@ -99,7 +99,8 @@ async function run() {
   ok('B3 오류 문구 연결', ($('#bookProvince').getAttribute('aria-describedby') || '').indexOf('bookProvinceErr') !== -1,
     $('#bookProvince').getAttribute('aria-describedby'));
   /* v53: 여러 칸이 비면 토스트는 '몇 곳'을 먼저 말한다(항목 목록은 단계 위 안내 상자) */
-  ok('B4 토스트는 몇 곳인지 먼저 말한다', /필수 4곳을 확인해 주세요/.test($('#toast').textContent), $('#toast').textContent);
+  /* v101 · 1단계는 주소 하나라 빈 칸이 시·도·시·군·구·주소 세 곳 */
+  ok('B4 토스트는 몇 곳인지 먼저 말한다', /필수 3곳을 확인해 주세요/.test($('#toast').textContent), $('#toast').textContent);
 
   /* 시·도만 고르고 다시 → 시·군·구로 */
   const prov = $('#bookProvince');
@@ -126,11 +127,14 @@ async function run() {
   ok('C2 초점은 새 단계 제목', doc.activeElement && /wstep-title/.test(doc.activeElement.className),
     doc.activeElement && doc.activeElement.className);
   ok('C3 제목에 tabindex=-1', $('#wstep-2 .wstep-title').getAttribute('tabindex') === '-1');
-  ok('C4 낭독 문구', $('#bookLive').textContent.indexOf('2단계 · 언제 갈까요?') === 0, $('#bookLive').textContent);
+  ok('C4 낭독 문구', $('#bookLive').textContent.indexOf('2단계 · 어떤 도움이 필요하세요?') === 0, $('#bookLive').textContent);
   ok('C5 진행률 aria-valuenow', $('#bkProgBar').getAttribute('aria-valuenow') === '2');
 
-  /* 빈 2단계 → 날짜 칩으로 */
+  /* 2단계(증상·선생님) 통과 → 3단계에서 빈 날짜 → 날짜 칩으로 */
   click($('[data-next="2"]'));
+  await sleep(120);
+  ok('C5b 3단계(날짜·시간)로 이동', $('#wstep-3').classList.contains('is-active'));
+  click($('[data-next="3"]'));
   await sleep(120);
   ok('C6 날짜가 없으면 날짜 칩으로 초점', doc.activeElement && /date-chip/.test(doc.activeElement.className),
     doc.activeElement && doc.activeElement.className);

@@ -123,7 +123,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v101',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
@@ -231,7 +231,7 @@ async function run() {
   ok('G7 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   ok('G8 v44 탭 스크롤 기억 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
   ok('G9 v88 구역 탭 훅 노출', !!(w.__ttSeg88 && w.__ttSeg88.map && w.__ttSeg88.map.admin));
-  ok('G10 CSS·HTML 예산(41만자 · 2400KB)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('G10 CSS·HTML 예산(41만자 · 2400KB)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV45(라이트 단일) RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

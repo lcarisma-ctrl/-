@@ -188,7 +188,9 @@ def run():
 
         # 예약 1~4단계
         nav_tab(page, "booking")
-        page.eval_on_selector('#provinceQuick [data-prov="서울"]', "el => el.click()")
+        page.evaluate("() => window.__ttokttokBook101 && window.__ttokttokBook101.open()")
+        page.wait_for_timeout(320)
+        page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")

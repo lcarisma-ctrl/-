@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v101">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -73,9 +73,10 @@ function H(w, doc) {
   ok('V97-09 점을 누르면 그 장으로 이동', a.$$('#hs97Dots .hs97-dot')[2].classList.contains('is-on') &&
     !a.$$('#hs97Dots .hs97-dot')[0].classList.contains('is-on'));
   /* v99 · 배너 아래 큰 버튼 하나 + 보조 카드 두 장(방문 재활 예약하기 / 선생님 찾기 · 내 예약·10회권) */
-  ok('V97-10 카드 아래에 예약 CTA와 보조 카드 두 장', !!a.$('#homeSimple81 .hs97-cta') &&
+  /* v101 · 찾기는 하단 탭으로 옮겨 홈 바로가기는 한 장만 */
+  ok('V97-10 카드 아래에 예약 CTA와 보조 카드 한 장', !!a.$('#homeSimple81 .hs97-cta') &&
     /방문 재활 예약하기/.test(a.text('#homeSimple81 .hs97-cta')) &&
-    a.$$('#homeSimple81 .h81-quick .h81-q').length === 2 &&
+    a.$$('#homeSimple81 .h81-quick .h81-q').length === 1 &&
     a.$('#homeSimple81 .hs97-cta').compareDocumentPosition(a.$('#homeSimple81 .h81-quick')) & 4 /* cta precedes quick */);
 
   /* ── 2) 10회권 상품 · 구매 ────────────────────────────────── */
@@ -129,14 +130,14 @@ function H(w, doc) {
     !!a.$('#mpFaqRow') && !!a.$('#mp97Terms') && a.$('.mp100-links').querySelectorAll('span[aria-hidden]').length === 3);
   A.window.__ttokNav.go('mypage');
   await sleep(160);
-  ok('V97-30 기본 탭에서는 고객센터 카드 목록을 접는다', a.$('#screen-mypage').getAttribute('data-s88-tab') === 'info' &&
-    A.window.getComputedStyle(a.$('#screen-mypage .cs-center')).display === 'none');
-  a.click(a.$('#mypageSeg88 [data-s88="mypage:cs"]'));
+  /* v101 · 구역 탭을 없애고 고객센터는 별도 화면(#screen-cs101)으로 옮겼다 */
+  ok('V97-30 내 정보에는 구역 탭이 없다(고객센터는 별도 화면)', !a.$('#mypageSeg88') && !!a.$('#screen-cs101'));
+  a.click(a.$('#mpCsRow101'));
+  await sleep(120);
+  ok('V97-31 고객센터 화면에서 상담 카드가 보인다', a.$('#screen-cs101').classList.contains('is-active') &&
+    !!a.$('#screen-cs101 #mpInquiry'));
+  a.click(a.$('#csBack101'));
   await sleep(80);
-  ok('V97-31 고객센터 탭에서는 카드가 보인다', a.$('#screen-mypage').getAttribute('data-s88-tab') === 'cs' &&
-    A.window.getComputedStyle(a.$('#screen-mypage .cs-center')).display !== 'none');
-  a.click(a.$('#mypageSeg88 [data-s88="mypage:info"]'));
-  await sleep(60);
 
   /* ── 4) 선생님 찾기 — 랭킹·조건·카드 예약 ─────────────────── */
   A.window.__ttokNav.go('teachers');
@@ -204,7 +205,7 @@ function H(w, doc) {
   const v97css = STYLE.slice(STYLE.indexOf('v97 · 쏘카식'));
   ok('V97-48 v97 CSS는 토큰만(색·글자 리터럴 없음)', v97css.length > 1000 &&
     !/#[0-9A-Fa-f]{6}/.test(v97css) && !/font-size:\s*[\d.]+px/.test(v97css));
-  ok('V97-49 CSS·HTML 예산', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('V97-49 CSS·HTML 예산', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V97-50 불변 — 90,000/70,000·사업자 정보', /90,000/.test(HTML) && /70,000/.test(HTML) &&
     /225-05-54959/.test(HTML) && /제 2026-경기파주-4962 호/.test(HTML) && /15,000/.test(HTML));

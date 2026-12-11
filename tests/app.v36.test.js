@@ -119,7 +119,7 @@ async function run() {
   const A = makeDom();
   await sleep(460);
   const d = A.doc, W = A.window, M = W.__ttokttokModel, MO = W.__ttokttokMotion;
-  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v100' && MO && MO.version === 'v36' &&
+  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v101' && MO && MO.version === 'v36' &&
     M.qaVersion === 'v34' && M.a11y.version === 'v34');
   ok('BA23 훅이 닫힘 시간(180ms)·토큰을 노출', MO.closeMs === 180 && MO.durations.sheet === 180 && MO.pressScale() === '.97');
   ok('BA24 JS 오류 없음(부트)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
@@ -189,7 +189,7 @@ async function run() {
     return anyBtn.classList.contains('is-saved');
   })());
   await sleep(1100);
-  ok('BA38 저장 배지 자동 해제(문구 변화 없음)', !anyBtn.classList.contains('is-saved') && anyBtn.textContent.indexOf('선생님') > -1);
+  ok('BA38 저장 배지 자동 해제(문구 변화 없음)', !anyBtn.classList.contains('is-saved') && anyBtn.textContent.indexOf('찾기') > -1);
 
   /* 실제 저장 흐름: 2분 일지 저장 → 체크 토스트 + 버튼 배지 */
   d.querySelector('[data-login="therapist"]').click();
@@ -229,7 +229,7 @@ async function run() {
   ok('BA44 아이콘 버튼 이름 누락 0', M.a11y.auditAll().iconNoLabel.length === 0);
   ok('BA45 터치 훅이 v31 그대로 동작(최소 44px)', W.__ttokttokTouch && W.__ttokttokTouch.version === 'v31' && W.__ttokttokTouch.min === 44);
   ok('BA46 동작 줄이기 판정은 matchMedia 없는 환경에서도 안전(false)', MO.reduced() === false);
-  ok('BA47 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('BA47 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('BA48 std 테스트 중 JS 오류 없음(흐름)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

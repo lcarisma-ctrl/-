@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v101', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -190,12 +190,13 @@ async function run() {
   const $2 = (s) => d2.querySelector(s);
   click($2('[data-login="customer"]'));
   await sleep(80);
-  const cs = $2('#screen-mypage .cs-center');
-  ok('E1 내 정보에 고객센터 목록', !!cs);
+  /* v101 · 고객센터는 내 정보 안 탭이 아니라 별도 화면(#screen-cs101)이다 */
+  const cs = $2('#screen-cs101 .cs-center');
+  ok('E1 고객센터 화면에 상담 목록', !!cs);
   ok('E2 1:1 문의·전화 상담·자주 묻는 질문이 한 목록', !!(cs && cs.querySelector('#mpInquiry')) &&
-    !!(cs && cs.querySelector('#gateCall')) && !!(cs && d2.querySelector('[data-mp-faq]')));
-  ok('E3 전화 예약 카드도 고객센터 안', !!$2('#screen-mypage #callBookingCard') &&
-    !$2('#screen-booking #callBookingCard'));
+    !!(cs && cs.querySelector('#gateCall')) && !!(cs && d2.querySelector('#screen-cs101 [data-mp-faq]')));
+  ok('E3 전화 예약 카드도 고객센터 안', !!$2('#screen-cs101 #callBookingCard') &&
+    !$2('#screen-mypage #callBookingCard'));
   ok('E4 전화 상담 줄에 번호가 보인다', /031-919-8577/.test($2('#gateCall').textContent));
   ok('E5 고객센터 조작 오류 0', errorsClean(B.errors), B.errors.slice(0, 2));
 

@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v101">/.test(HTML));
   ok('V81-02 규칙 페이지 v82 표기', /요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */
@@ -268,7 +268,8 @@ async function run() {
   ok('V81-92 카드 1: 다음 방문(날짜·상태)', /다음 방문/.test(s1[0]) && /\d{2}\.\d{2} \([월화수목금토일]\)/.test(s1[0]) && /(확정|배정 중|예정)/.test(s1[0]), s1[0]);
   ok('V81-93 카드 2: 잔여 회차 큰 숫자', /보유 회차권/.test(s1[1]) && /\d+회/.test(s1[1]), s1[1]);
   ok('V81-94 카드 3: 안심(면허·보험·기록)', /면허 확인/.test(s1[2]) && /배상책임보험/.test(s1[2]) && /일지 공유/.test(s1[2]), s1[2]);
-  ok('V81-95 퀵 메뉴 2개(선생님 찾기 · 내 예약·10회권)', E.doc.querySelectorAll('.h81-quick .h81-q').length === 2 && /선생님 찾기/.test(e.text('.h81-quick')) && /내 예약·10회권/.test(e.text('.h81-quick')) && !/상담·문의/.test(e.text('.h81-quick')));
+  /* v101 · 선생님 찾기는 하단 '찾기' 탭으로 옮겼다 — 홈에는 내 예약 한 칸만 */
+  ok('V81-95 퀵 메뉴 1개(내 예약·10회권) · 찾기는 탭', E.doc.querySelectorAll('.h81-quick .h81-q').length === 1 && !/선생님 찾기/.test(e.text('.h81-quick')) && /내 예약·10회권/.test(e.text('.h81-quick')) && !!E.doc.querySelector('.tabbar[data-mode="customer"] [data-tab="teachers"]'));
   ok('V81-96 상세 화면은 접혀 있다', E.doc.body.classList.contains('h81-simple') && !e.$('#homeBody81').classList.contains('h81-open'));
   ok('V81-97 공지 띠는 접힌다', E.doc.body.classList.contains('h81-simple'));
   e.click(e.$('#h81More'));

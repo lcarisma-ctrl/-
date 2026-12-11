@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v100' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v101' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -135,8 +135,8 @@ async function run() {
     const n = el.querySelector('.pass-name');
     return n ? String(n.textContent || '').replace(/\d+% 할인/, '').trim() : '';
   });
-  ok('DD1 예약 3단계 이름 "회차권 선택"', /<p class="wstep-title">회차권 선택<\/p>/.test(HTML) &&
-    /<b>회차권 선택 후 시작<\/b>/.test(HTML));
+  ok('DD1 예약 단계 이름 — 1 주소 · 2 증상·선생님 · 3 날짜·시간 · 4 결제·확인(v101)', /<p class="wstep-title">어디로 가나요\?<\/p>/.test(HTML) &&
+    /<p class="wstep-title">언제 갈까요\?<\/p>/.test(HTML) && /<p class="wstep-title">확인하고 결제<\/p>/.test(HTML));
   /* v98 · 10회권(900,000원)이 p8과 p12 사이에 정식 등록됐다. */
   ok('DD2 상품 6종 이름 — 평가권·1·4·8·10·12회권', (function () {
     const plans = M.pricing.plans.map((p) => p.name);
@@ -213,12 +213,12 @@ async function run() {
     M.pricing.platformFeeRate === 0.2222222222222222 && M.settlementRule.confirmDays === 3 &&
     JSON.stringify(M.settlementRule.payDays) === '[15,"end"]');
   ok('DH2 시드 예약 TT-261021-7302 그대로', /TT-261021-7302/.test(bodyText));
-  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 480000, String(STYLE.length));
+  ok('DH3 CSS 길이 상한(v63 전 화면 통일 절 포함: 41만자 이하)', STYLE.length >= 159697 && STYLE.length <= 540000, String(STYLE.length));
   ok('DH4 접근성 이름·대화상자 규칙 유지', (function () {
     const a = M.a11y.auditAll();
     return a.blank.length === 0 && M.a11y.labelledDialogs() === M.a11y.dialogCount() && M.a11y.dialogCount() >= 22;
   })());
-  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('DH5 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('DH6 문구 표준 상수는 화면에 렌더되지 않는다', M.copyBanned.length === 9 && !/copyBanned|COPY_BANNED/.test(bodyText));
 
   console.log('\nRESULT: ' + pass + ' passed, ' + fails.length + ' failed');

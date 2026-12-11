@@ -66,7 +66,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V54_AT = STYLE.indexOf('22. v54');
   const V54 = V54_AT > 0 ? STYLE.slice(V54_AT) : '';
-  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v101', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v54 CSS 절이 v53 다음에 있다', V54_AT > 0 && V54_AT > STYLE.indexOf('21. v53'), V54_AT);
   ok('A4 안내 상자 여백·스크롤 자리', /\.form-alert\{scroll-margin-top:12px;margin:0 0 12px\}/.test(V54.replace(/\s+/g, ' ')));
@@ -88,7 +88,7 @@ async function run() {
   await sleep(160);
   const st1 = FA().state();
   ok('B1 안내 상자가 열린다', st1.open === true, st1);
-  ok('B2 항목 네 가지 그대로', st1.items.join(',') === '시·도,시·군·구,방문 주소,불편한 부위', st1.items);
+  ok('B2 1단계 항목 세 가지(주소만 묻는다)', st1.items.join(',') === '시·도,시·군·구,방문 주소', st1.items);
   const box1 = $('#wstep-1 .form-alert');
   const field1 = $('#f-bookProvince');
   ok('B3 상자는 단계의 첫 자식이 아니다(v53과 다른 점)', box1 && $('#wstep-1').firstElementChild !== box1);
@@ -103,7 +103,7 @@ async function run() {
   prov.value = '서울';
   prov.dispatchEvent(new w.Event('change', { bubbles: true }));
   await sleep(80);
-  ok('B8 고친 칸은 목록에서 빠진다', FA().state().items.join(',') === '시·군·구,방문 주소,불편한 부위', FA().state().items);
+  ok('B8 고친 칸은 목록에서 빠진다', FA().state().items.join(',') === '시·군·구,방문 주소', FA().state().items);
   ok('B9 상자는 자리를 지킨다(첫 문제 칸 앞)', $('#wstep-1 .form-alert') && $('#wstep-1 .form-alert').nextElementSibling === field1);
 
   /* ── 3) 날짜·시간: 카드 안의 칸 → 상자는 카드 밖(위) ─────────── */
@@ -119,9 +119,11 @@ async function run() {
   await sleep(160);
   click($('[data-next="2"]'));
   await sleep(160);
+  click($('[data-next="3"]'));
+  await sleep(160);
   const st2 = FA().state();
   ok('C1 날짜·시간 두 곳 안내', st2.open === true && st2.items.join(',') === '방문 날짜,방문 시간', st2);
-  const box2 = $('#wstep-2 .form-alert');
+  const box2 = $('#wstep-3 .form-alert');
   const datesCard = $('#bookDates').closest('.card');
   ok('C2 상자는 날짜 카드 바로 앞(카드 밖)', box2 && datesCard && box2.nextElementSibling === datesCard,
     box2 && box2.nextElementSibling && box2.nextElementSibling.id);

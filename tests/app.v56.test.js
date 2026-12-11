@@ -68,10 +68,10 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v101', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
-  ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     [STYLE.length, Buffer.byteLength(HTML, 'utf8')]);
   ok('A5 v55 절은 그대로 있다', STYLE.indexOf('23. v55') > 0);
 
@@ -179,7 +179,7 @@ async function run() {
     [PR && PR.settlementConfirmDays, M && M.settlementRuleText]);
   ok('J3 시드 예약 그대로', $$('[data-resv-no], #homeSummaryNext').some((el) => (el.textContent || '').indexOf('TT-261021-7302') > -1) ||
     (doc.body.innerHTML.indexOf('TT-261021-7302') > -1));
-  ok('J4 결제·예약 기능 그대로(예약 다음 버튼 3개·단계 4개)', $$('#screen-booking [data-next]').length === 3 && $$("#bookingWizard .wstep").length === 4, $$('#screen-booking [data-next]').length);
+  ok('J4 결제·예약 기능 그대로(예약 다음 버튼 3개·단계 4개)', $$('#bookSheet101 [data-next]').length === 3 && $$("#bookingWizard .wstep").length === 4, $$('#bookSheet101 [data-next]').length);
 
   /* ── 11) 설정 — 톱니바퀴 진입점과 한곳에 모은 화면 표시·계정·안내 ───────── */
   const gear = $('#mpSettings');

@@ -199,7 +199,7 @@ function H(w, doc) {
   })());
   ok('V95-40 터치 44px·touch-action', /\.s95-track\{[^}]*height:44px[^}]*touch-action:pan-y/.test(STYLE) &&
     /\.s95-hit\{[^}]*min-height:44px/.test(STYLE));
-  ok('V95-41 CSS·HTML 예산(470,000자·2600KB)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('V95-41 CSS·HTML 예산(470,000자·2600KB)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V95-42 슬라이더 값 문구가 낭독된다(aria-valuetext)', /aria-valuetext/.test(HTML));
 

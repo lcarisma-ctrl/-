@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v101',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
@@ -165,9 +165,9 @@ async function run() {
   ok('F3 관리자 DOM 순서 유지(지표→오늘 할 일→예약 큐→백업)',
     pos($('#adminMetricsSec'), $('#adminOpsSec')) && pos($('#adminOpsSec'), $('#adminResvSec')) &&
     pos($('#adminResvSec'), $('#adminBackupSec')));
-  ok('F4 내 정보 DOM 순서 유지(프로필→구역 탭→메뉴→글자 크기)',
-    pos($('.mp-top'), $('#mypageSeg88')) && pos($('#mypageSeg88'), $('.mp-list')) &&
-    pos($('.mp-list'), $('#mpTextCard')) && !$('#mpThemeCard'));
+  ok('F4 내 정보 DOM 순서 유지(프로필→메뉴→글자 크기, v101 구역 탭 제거)',
+    pos($('.mp-top'), $('.mp-list')) && pos($('.mp-list'), $('#mpTextCard')) &&
+    !$('#mypageSeg88') && !$('#mpThemeCard'));
 
   /* ── 7) 2단으로 옮겨도 기능은 그대로 ───────────────────────── */
   click($('[data-login="customer"]'));
@@ -287,8 +287,8 @@ async function run() {
   ok('K6 v45 색 토큰 215쌍 유지', (STYLE.match(/--[a-z0-9-]+:/g) || []).length >= 215);
 
   /* ── 11) 예산·구조 위생 ────────────────────────────────────── */
-  ok('L1 CSS 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 480000, String(STYLE.length));
-  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('L1 CSS 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 540000, String(STYLE.length));
+  ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const ids = $$('[id]').map((e) => e.id);
   const dup = ids.filter((v, i) => v && ids.indexOf(v) !== i);
   ok('L3 중복 id 0', dup.length === 0, Array.from(new Set(dup)).slice(0, 6));

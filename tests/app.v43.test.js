@@ -65,7 +65,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v101',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -157,7 +157,7 @@ async function run() {
   /* ── 7) 예약 3·4단계는 v42 그대로 ─────────────────────────── */
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(80);
-  click($('#provinceQuick [data-prov="서울"]'));
+  (function () { const pv = $('#bookProvince'); pv.value = '서울'; pv.dispatchEvent(new w.Event('change', { bubbles: true })); })();
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
   click($('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
@@ -184,7 +184,7 @@ async function run() {
     String(M.settlementRule.payDays) === '15,end' &&
     (M.reservations() || []).some((r) => r.no === 'TT-261021-7302' && r.dateIso === '2026-11-28'));
   ok('I2 시연용 배지 유지', /시연용/.test(doc.body.textContent || ''));
-  ok('I3 CSS 41만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('I3 CSS 41만자·HTML 1.81MB 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV43 RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

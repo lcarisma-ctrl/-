@@ -77,7 +77,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V53_AT = STYLE.indexOf('21. v53');
   const V53 = V53_AT > 0 ? STYLE.slice(V53_AT) : '';
-  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v101', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v53 CSS 절이 v52 다음에 있다', V53_AT > 0 && V53_AT > STYLE.indexOf('20. v52'), V53_AT);
   ok('A4 카드 글자 칸 .t-head 는 눌리지 않는다', /\.teacher \.t-head\{[^}]*min-width:0/.test(V53), (V53.match(/\.teacher \.t-head[^}]*\}/) || [])[0]);
@@ -106,9 +106,9 @@ async function run() {
   await sleep(140);
   const st1 = FA().state();
   ok('C1 안내 상자가 열린다', st1.open === true, st1);
-  ok('C2 몇 곳인지 먼저 말한다', st1.title === '4곳을 확인해 주세요', st1.title);
-  ok('C3 항목 이름 네 가지', st1.items.join(',') === '시·도,시·군·구,방문 주소,불편한 부위', st1.items);
-  ok('C4 토스트도 같은 수', $('#toast').textContent === '필수 4곳을 확인해 주세요', $('#toast').textContent);
+  ok('C2 몇 곳인지 먼저 말한다', st1.title === '3곳을 확인해 주세요', st1.title);
+  ok('C3 항목 이름 세 가지(주소만 묻는다)', st1.items.join(',') === '시·도,시·군·구,방문 주소', st1.items);
+  ok('C4 토스트도 같은 수', $('#toast').textContent === '필수 3곳을 확인해 주세요', $('#toast').textContent);
   ok('C5 초점은 v52대로 첫 칸', doc.activeElement && doc.activeElement.id === 'bookProvince', doc.activeElement && doc.activeElement.id);
   /* v54 · 상자는 단계 맨 위가 아니라 '첫 문제 칸 바로 위'로 옮겼다(결제처럼 요약 카드가
      끼어 첫 칸이 멀리 있는 화면에서 상자와 칸이 한 화면에 오게). v53이 고정하던
@@ -119,7 +119,7 @@ async function run() {
   ok('C7 role=alert · aria-live=assertive', box.getAttribute('role') === 'alert' && box.getAttribute('aria-live') === 'assertive',
     [box.getAttribute('role'), box.getAttribute('aria-live')]);
   ok('C8 항목은 44px 버튼', $$('.form-alert li button').every((b) => b.tagName === 'BUTTON'));
-  ok('C9 항목이 순서대로', $$('.form-alert li button').map((b) => b.textContent).join('|') === '시·도|시·군·구|방문 주소|불편한 부위');
+  ok('C9 항목이 순서대로', $$('.form-alert li button').map((b) => b.textContent).join('|') === '시·도|시·군·구|방문 주소');
 
   /* 항목 버튼 → 그 칸으로 */
   click($$('.form-alert li button')[2]);
@@ -132,14 +132,14 @@ async function run() {
   prov.dispatchEvent(new w.Event('change', { bubbles: true }));
   await sleep(80);
   const st2 = FA().state();
-  ok('C11 고친 칸은 목록에서 빠진다', st2.items.join(',') === '시·군·구,방문 주소,불편한 부위', st2.items);
-  ok('C12 머리 숫자도 따라 준다', st2.title === '3곳을 확인해 주세요', st2.title);
+  ok('C11 고친 칸은 목록에서 빠진다', st2.items.join(',') === '시·군·구,방문 주소', st2.items);
+  ok('C12 머리 숫자도 따라 준다', st2.title === '2곳을 확인해 주세요', st2.title);
   ok('C13 빠진 항목 줄은 숨김', $$('.form-alert li').some((li) => li.hidden === true));
 
   /* 다시 누르면 토스트도 세 곳 */
   click($('[data-next="1"]'));
   await sleep(120);
-  ok('C14 다시 누르면 3곳', $('#toast').textContent === '필수 3곳을 확인해 주세요', $('#toast').textContent);
+  ok('C14 다시 누르면 2곳', $('#toast').textContent === '필수 2곳을 확인해 주세요', $('#toast').textContent);
 
   /* 한 곳만 남으면 상자는 접힌다(토스트는 그 칸의 문구) */
   const dist = $('#bookDistrict');
@@ -159,6 +159,9 @@ async function run() {
   ok('D1 2단계로 이동', $('#wstep-2').classList.contains('is-active'));
   click($('[data-next="2"]'));
   await sleep(140);
+  ok('D1b 3단계(날짜·시간)로 이동', $('#wstep-3').classList.contains('is-active'));
+  click($('[data-next="3"]'));
+  await sleep(140);
   const st3 = FA().state();
   ok('D2 날짜·시간 두 곳 안내', st3.open === true && st3.title === '2곳을 확인해 주세요' && st3.items.join(',') === '방문 날짜,방문 시간', st3);
   ok('D3 날짜 칩으로 초점', doc.activeElement && /date-chip/.test(doc.activeElement.className), doc.activeElement && doc.activeElement.className);
@@ -174,10 +177,9 @@ async function run() {
   const slot = $$('#bookSlots .slot').find((b) => !b.disabled);
   click(slot);
   await sleep(120);
-  click($('[data-next="2"]'));
+  click($('[data-next="3"]'));
   await sleep(220);
   click($('#passList [data-pass="p1"]'));
-  click($('[data-next="3"]'));
   await sleep(220);
   click($('#payBtn'));
   await sleep(200);

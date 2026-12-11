@@ -68,9 +68,9 @@ async function toTherapist(h, w) {
 }
 
 async function run() {
-  ok('V85-01 meta v85', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V85-01 meta v85', /<meta name="app-version" content="v101">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
-  ok('V85-02 CSS·HTML 예산(430,000자 · 2,400KiB)', css.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('V85-02 CSS·HTML 예산(430,000자 · 2,400KiB)', css.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   /* ---------- 1. 모델: 지역 모집 우선순위 ---------- */

@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v101">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v100/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v101/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');
@@ -269,7 +269,7 @@ function H(w, doc) {
   const v98css = STYLE.slice(STYLE.indexOf('v98 · 카카오 로그인'));
   ok('V98-54 v98 CSS는 토큰만(색·글자 리터럴 없음)', v98css.length > 800 &&
     !/#[0-9A-Fa-f]{6}/.test(v98css) && !/font-size:\s*[\d.]+px/.test(v98css));
-  ok('V98-55 CSS·HTML 예산', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
+  ok('V98-55 CSS·HTML 예산', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\n=== v98 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');

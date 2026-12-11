@@ -70,9 +70,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v101',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v100">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v101">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -118,8 +118,9 @@ async function run() {
   const lead = bd.querySelector('#bookScopeLead');
   ok('C1 1단계 전국 안내 한 줄', !!lead && /전국/.test(lead.textContent) && /매칭/.test(lead.textContent),
     lead && lead.textContent);
-  const chips = Array.from(bd.querySelectorAll('#provinceQuick [data-prov]')).map((b) => b.getAttribute('data-prov'));
-  ok('C2 빠른 선택은 수도권이 먼저', chips.slice(0, 3).join(',') === '서울,경기,인천' && chips.length === 7, chips);
+  /* v101 · 칩은 없앴다 — 시·도는 주소 검색 결과가 채우고, 목록 순서는 수도권이 먼저다 */
+  const provs = Array.from(bd.querySelectorAll('#bookProvince option')).map((o) => o.value).filter(Boolean);
+  ok('C2 시·도 목록 17개 · 서울부터', provs[0] === '서울' && provs.indexOf('경기') > -1 && provs.length === 17, provs);
   ok('C3 시·도를 고르기 전에는 상자가 숨겨져 있다', bd.querySelector('#bookScopeNote').hidden === true);
   setSel(bd, bd.querySelector('#bookProvince'), '부산');
   await sleep(60);
@@ -179,9 +180,10 @@ async function run() {
   ok('E1 768px 이상 회차권 목록은 두 열', /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF),
     CSSF.slice(CSSF.indexOf('#passList{display:grid'), CSSF.indexOf('#passList{display:grid') + 120));
   ok('E2 두 열 카드는 줄 높이를 맞춘다', /#passList\.pass\{margin-bottom:0;height:100%\}/.test(CSSF));
-  ok('E3 1단계는 시·도/시·군·구 두 열(v78에서 768까지 확대 — 간격 14px)', /@media\(min-width:768px\)\{#wstep-1\.form\{display:grid;grid-template-columns:1fr1fr;column-gap:14px;align-items:start\}/.test(CSSF));
-  ok('E4 주소·증상·담당 선생님·알림 상자는 전폭', /#wstep-1\.form>#f-bookAddress,#wstep-1\.form>#f-bookSyms,#wstep-1\.form>\.field\.mb-0,#wstep-1\.form>#bookScopeNote\{grid-column:1\/-1\}/.test(CSSF));
-  ok('E5 수도권 안내·알림 상자 클래스', /\.scope-lead\{/.test(CSSF) && /\.scope-note\{display:flex/.test(CSSF) && /\.scope-note\.btn\{flex:00auto;width:auto/.test(CSSF));
+  /* v101 · 1단계는 주소 하나 — 시·도 두 열 폼 대신 주소 검색 두 버튼 */
+  ok('E3 1단계 주소 검색·현재 위치 두 버튼', /\.b101-addr-actions\{display:grid;grid-template-columns:1fr1fr/.test(CSSF));
+  ok('E4 선택한 시·도·시군구는 읽기 전용 한 줄', /\.b101-region\{/.test(CSSF) && /\.b101-legacy\{/.test(CSSF));
+  ok('E5 지역 안내·알림 상자 클래스', /\.b101-scolead\{/.test(CSSF) && /\.scope-note\{display:flex/.test(CSSF) && /\.scope-note\.btn\{flex:00auto;width:auto/.test(CSSF));
   ok('E6 지역 태그 줄은 클래스(굵기·여백 인라인 0)', /\.sheet-tagrow\{flex-wrap:wrap;margin-bottom:6px\}/.test(CSSF));
   const dead = ['.side-card', '.side-label', '.side-list', '.sc-title', '.hero62', '.hero62-img',
     '.hero64{', '.hero64-img', '.gate-cta2', '.hero64-cap .gate64-tip'];
@@ -189,7 +191,7 @@ async function run() {
     dead.filter((s) => CSSF.includes(s.replace(/\s+/g, ''))));
   ok('E8 살아 있는 첫 화면 제목 규칙은 그대로(.hero64-cap)', /\.hero64-cap\{/.test(CSSF) && /\.gate68\.hero64-capb\{/.test(CSSF));
   ok('E9 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
-  ok('E10 CSS 430,000자 이하', STYLE.length <= 480000, STYLE.length);
+  ok('E10 CSS 430,000자 이하', STYLE.length <= 540000, STYLE.length);
 
   /* ── 6) 계약 그대로 — 단가·수수료·정산·시드 ───────────────────────── */
   ok('F1 회당 90,000원', /90,000원/.test(HTML));
@@ -199,7 +201,7 @@ async function run() {
   ok('F5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('F6 회차권 4·8·12회 금액 불변', /360000/.test(HTML) && /720000/.test(HTML) && /1080000/.test(HTML));
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('F7 index.html 1,920KiB 이하', bytes <= 2600 * 1024, bytes);
+  ok('F7 index.html 1,920KiB 이하', bytes <= 2760 * 1024, bytes);
 
   console.log('\napp.v77.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

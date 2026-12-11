@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v101',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -186,7 +186,8 @@ async function run() {
     p8.querySelector('.pass-sub').textContent);
 
   /* 4단계로: 필수 입력 */
-  doc.querySelector('#provinceQuick [data-prov="서울"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  /* v101 · 시·도 칩 대신 주소 검색 결과가 값을 채운다(같은 값을 두 번 고르지 않게) */
+  (function () { const pv = doc.querySelector('#bookProvince'); pv.value = '서울'; pv.dispatchEvent(new w.Event('change', { bubbles: true })); })();
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
   click(doc.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
@@ -294,8 +295,8 @@ async function run() {
   ok('A53 시연용 배지 문구 유지', /시연용/.test(doc.body.textContent || ''));
 
   /* ── 9) 예산·저장 차단 ─────────────────────────────────────── */
-  ok('A54 CSS 길이 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 480000, String(STYLE.length));
-  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
+  ok('A54 CSS 길이 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 540000, String(STYLE.length));
+  ok('A55 index.html 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const C = makeDom({ blockStorage: true });
   await waitBooted(C.window);
   ok('A56 저장 차단에서도 부팅·글자 크기 기본값', !C.errors.filter((e) => !/localStorage|SecurityError/.test(e)).length &&

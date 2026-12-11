@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v100">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v101">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -79,9 +79,9 @@ function H(w, doc) {
   await sleep(240);
   const tabs = a.$$('.tabbar[data-mode="customer"] .tabbtn');
   const visible = tabs.filter((b) => !b.classList.contains('is-legacy94'));
-  ok('V94-12 보호자 탭바는 홈·예약·채팅·내 정보 4개', visible.length === 4 &&
-    visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,booking,chat,mypage');
-  ok('V94-13 선생님·일지는 딥링크용으로 남는다', !!a.$('.tabbtn[data-tab="teachers"]') && !!a.$('.tabbtn[data-tab="journal"]'));
+  ok('V94-12 v101 보호자 탭바는 홈·찾기·예약·채팅·내 정보 5개', visible.length === 5 &&
+    visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,teachers,booking,chat,mypage');
+  ok('V94-13 일지는 딥링크용으로 남는다', !!a.$('.tabbtn[data-tab="journal"]'));
   a.click(a.$('.tabbtn[data-tab="chat"]'));
   await sleep(120);
   ok('V94-14 채팅 탭이 열리고 카톡·상담·공지가 모인다', a.$('#screen-chat').classList.contains('is-active') &&
@@ -98,8 +98,8 @@ function H(w, doc) {
 
   /* ── 5) 홈 구성 — 2×2 바로가기 · 가격 없음 · 상품 링크 ─────────── */
   /* v99 · 바로가기는 두 칸 — 방문 예약은 위 큰 버튼이, 상담은 채팅 탭·FAB이 맡는다 */
-  ok('V94-18 홈 바로가기 두 칸', a.$$('#homeSimple81 .h81-quick .h81-q').length === 2 &&
-    /선생님 찾기/.test(a.text('#homeSimple81 .h81-quick')) && /내 예약·10회권/.test(a.text('#homeSimple81 .h81-quick')));
+  ok('V94-18 홈 바로가기 한 칸(찾기는 탭)', a.$$('#homeSimple81 .h81-quick .h81-q').length === 1 &&
+    /내 예약·10회권/.test(a.text('#homeSimple81 .h81-quick')));
   ok('V94-19 홈에 90,000원 가격 없음', !/90,000원/.test(a.text('#homeSimple81')));
   ok('V94-20 홈에 상품 페이지 1탭 링크', !!a.$('#screen-home .h94-productline [data-go="product"]'));
 
