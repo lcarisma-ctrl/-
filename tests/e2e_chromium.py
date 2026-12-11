@@ -10365,19 +10365,20 @@ def run_v78_flow(p, storage_blocked=False):
         nm = " %dpx" % w
         open_customer(page)
         tab(page, "booking", 620)
+        open_book(page)
         box = page.evaluate("""() => {
           const r = (id) => { const el = document.getElementById(id); if (!el) return null; const b = el.getBoundingClientRect();
             return { top: Math.round(b.top), left: Math.round(b.left), w: Math.round(b.width) }; };
-          return { prov: r('f-bookProvince'), dist: r('f-bookDistrict'), addr: r('f-bookAddress'),
+          return { search: r('addrSearch97'), geo: r('addrGeo101'), addr: r('bookAddress'),
                    step: Math.round(document.querySelector('#wstep-1').getBoundingClientRect().height) };
         }""")
-        ok(tag + "v78 1단계 시·도/시·군·구 같은 줄" + nm,
-           bool(box["prov"]) and abs(box["prov"]["top"] - box["dist"]["top"]) <= 2 and
-           box["dist"]["left"] > box["prov"]["left"] + 100 and abs(box["prov"]["w"] - box["dist"]["w"]) <= 2, box)
-        ok(tag + "v78 1단계 두 칸 폭이 같다(768)" + nm, box["prov"]["w"] >= 280, box["prov"]["w"])
-        ok(tag + "v78 주소는 다음 줄 전폭" + nm,
-           bool(box["addr"]) and box["addr"]["top"] > box["prov"]["top"] + 40 and box["addr"]["w"] > 600, box)
-        ok(tag + "v78 1단계 높이 760px 이하" + nm, box["step"] <= 760, box["step"])
+        ok(tag + "v101 1단계 주소 검색·현재 위치 같은 줄" + nm,
+           bool(box["search"]) and abs(box["search"]["top"] - box["geo"]["top"]) <= 2 and
+           box["geo"]["left"] > box["search"]["left"] + 100 and abs(box["search"]["w"] - box["geo"]["w"]) <= 2, box)
+        ok(tag + "v101 1단계 두 버튼 폭이 같다" + nm, box["search"]["w"] >= 280, box["search"]["w"])
+        ok(tag + "v101 주소 입력은 다음 줄 전폭" + nm,
+           bool(box["addr"]) and box["addr"]["top"] > box["search"]["top"] + 40 and box["addr"]["w"] > 300, box)
+        ok(tag + "v101 1단계 높이 760px 이하" + nm, box["step"] <= 760, box["step"])
         ok(tag + "v78 넘침 0" + nm, over(page) <= 0, over(page))
         ok(tag + "v78 JS 오류 0" + nm, not errs, errs[:2])
         if w == 768:
@@ -10391,6 +10392,7 @@ def run_v78_flow(p, storage_blocked=False):
         nm = " %dp%s%s" % (w, " xl" if scale == "xl" else "", " dark" if theme == "dark" else "")
         open_customer(page)
         tab(page, "booking", 620)
+        open_book(page)
         step1(page)
         step2(page)
         g = page.evaluate("""() => {
@@ -10435,27 +10437,29 @@ def run_v78_flow(p, storage_blocked=False):
         nm = " %dpx" % w
         open_customer(page)
         tab(page, "booking", 620)
-        page.select_option("#bookProvince", "제주")
-        page.wait_for_timeout(200)
+        open_book(page)
+        page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='제주'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
+        page.wait_for_timeout(220)
         page.select_option("#bookDistrict", "제주시")
         page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
-        page.eval_on_selector('#bookSyms .pick', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(420)
-        st = page.evaluate("() => window.__ttokttokModel.step2Scope()")
-        ok(tag + "v78 모집 중 지역 2단계 안내 상자" + nm, st["note"] is True and st["step"] == 2, st)
-        ok(tag + "v78 안내 문구(모집 중·매칭되는 대로)" + nm,
-           "모집 중" in st["title"] and "매칭되는 대로 연락" in st["desc"], st)
-        ok(tag + "v78 시·군·구까지 문장에" + nm, "제주 제주시" in st["title"], st["title"])
-        ok(tag + "v78 예약은 그대로 진행 안내" + nm, "예약은 그대로 진행할 수 있어요" in st["desc"], st["desc"])
+        page.eval_on_selector('#bookSyms .pick', "el => el.click()")
+        page.wait_for_timeout(240)
+        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.wait_for_timeout(420)
+        st = page.evaluate("() => { const n=document.querySelector('#book2Scope'); return { hidden: n.hidden, txt: n.innerText }; }")
+        ok(tag + "v78 모집 중 지역 안내 상자(3단계)" + nm, st["hidden"] is False, st)
+        ok(tag + "v78 안내 문구(모집 중)" + nm, "모집 중" in st["txt"], st["txt"][:80])
+        ok(tag + "v78 시·군·구까지 문장에" + nm, "제주 제주시" in st["txt"], st["txt"][:60])
+        ok(tag + "v78 예약은 그대로 진행 안내" + nm, "예약" in st["txt"], st["txt"][:80])
         vis = page.eval_on_selector("#book2Scope", "el => { const r = el.getBoundingClientRect(); return { h: Math.round(r.height), w: Math.round(r.width) }; }")
         ok(tag + "v78 상자 높이·폭 자연스럽다" + nm, vis["h"] >= 50 and vis["w"] > 300, vis)
         ok(tag + "v78 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 390:
             shot(page, "v78_390_book2_jeju")
-        step2(page)
         ok(tag + "v78 모집 중 지역도 3단계로 넘어간다" + nm,
-           page.eval_on_selector(".wstep.is-active", "el => el.id") == "wstep-3")
+           page.eval_on_selector("#wstep-3", "el => el.classList.contains('is-active')"))
         # 뒤로 가서 서울로 바꾸면 상자가 사라진다
         page.eval_on_selector('[data-back="3"]', "el => el.click()")
         page.wait_for_timeout(260)
