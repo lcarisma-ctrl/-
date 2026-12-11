@@ -30508,7 +30508,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var redirect = kakaoRedirectUri98();
     try { history.replaceState(null, '', location.origin + location.pathname); } catch (e) {}
     KAKAO98.pending = { from: from, role: '' };
-    if (from === 'settings') { try { openGateSheet('signup'); } catch (e) {} }
+    /* 돌아온 화면은 늘 시작 시트(1단계) 위에 이어 붙인다 — 시트가 닫힌 채면 역할 선택이 보이지 않는다. */
+    try { openGateSheet('signup'); } catch (e) {}
     try { toast('카카오 로그인을 확인하고 있어요.'); } catch (e) {}
     var base = kakaoServer98();
     if (!base) { kakaoFail98('카카오 로그인을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return true; }
@@ -30528,6 +30529,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     return true;
   }
+  /* 인가 화면에서 돌아오면 주소에 ?code= 가 붙어 새로 열린다 — 스크립트가 본문 끝에서 도는 즉시 한 번,
+     DOMContentLoaded에서 한 번 더 확인한다(코드는 한 번 쓰면 주소에서 지워지므로 두 번 불러도 안전). */
+  try { kakaoBoot98(); } catch (e) {}
   try { document.addEventListener('DOMContentLoaded', function () { try { kakaoBoot98(); } catch (e) {} }); } catch (e) {}
   try {
     window.__ttokttokKakao98 = {
