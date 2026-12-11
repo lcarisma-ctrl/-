@@ -194,25 +194,29 @@ async function run() {
   click(doc.querySelector('[data-next="1"]'));
   await sleep(60);
   ok('A29 2단계로 이동(합계 바는 아직)', $('#wstep-2').classList.contains('is-active') && $('#bookTotalBar').hidden === true);
-  click($('#bookDates .date-chip'));
-  await sleep(40);
-  click($('#bookSlots .slot:not([disabled])'));
-  await sleep(40);
+  /* v101 · 단계 순서가 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 상품·결제로 바뀌었다.
+     합계 바는 상품을 고르는 **4단계**에서만 뜨고, 3단계(날짜·시간)에서는 숨는다. */
   click(doc.querySelector('[data-next="2"]'));
-  await sleep(80);
-  ok('A29b 3단계 진입(회차권을 고르면 합계 바가 뜬다)', (function () {
+  await sleep(90);
+  ok('A29b 3단계 진입(날짜·시간) — 합계 바는 숨김', $('#wstep-3').classList.contains('is-active') &&
+    $('#bookTotalBar').hidden === true && !$('#screen-booking').classList.contains('has-total'),
+    JSON.stringify({ hidden: $('#bookTotalBar').hidden, step3: $('#wstep-3').classList.contains('is-active') }));
+  const dchip = $('#bookDates .date-chip');
+  if (dchip) click(dchip);
+  await sleep(50);
+  const slot = $('#bookSlots .slot:not([disabled])');
+  if (slot) click(slot);
+  await sleep(50);
+  click(doc.querySelector('[data-next="3"]'));
+  await sleep(120);
+  ok('A30 3단계 → 4단계', $('#wstep-4').classList.contains('is-active'));
+  ok('A31 4단계에서 회차권을 고르면 합계 바가 뜬다', (function () {
     const bar = $('#bookTotalBar');
     const before = bar.hidden;
-    click($('#passList [data-pass="p8"]'));
-    return $('#wstep-3').classList.contains('is-active') && before === true && bar.hidden === false &&
-      $('#screen-booking').classList.contains('has-total');
-  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden, step3: $('#wstep-3').classList.contains('is-active') }));
-  await sleep(60);
-  click(doc.querySelector('[data-next="3"]'));
-  await sleep(80);
-  ok('A30 3단계 → 4단계', $('#wstep-4').classList.contains('is-active'));
-  ok('A31 4단계에서는 합계 바를 띄우지 않는다(같은 금액 두 번 방지)', $('#bookTotalBar').hidden === true &&
-    !$('#screen-booking').classList.contains('has-total'));
+    const p8b = $('#passList [data-pass="p8"]');
+    if (p8b) click(p8b);
+    return before === true && bar.hidden === false && $('#screen-booking').classList.contains('has-total');
+  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden, hasTotal: $('#screen-booking').classList.contains('has-total') }));
   ok('A32 4단계 요약 표 라벨·값 구조', $$('#bookSummary .sum-line').length >= 5 &&
     /방문 지역/.test(textOf(doc, '#bookSummary')) && /서울 강남구/.test(textOf(doc, '#bookSummary')),
     textOf(doc, '#bookSummary').slice(0, 80));
@@ -227,9 +231,9 @@ async function run() {
     return !!btn && btn.getAttribute('data-back') === '4';
   })());
   click($('#wstep-4 .prev-step'));
-  await sleep(50);
-  ok('A35 이전 단계 버튼 → 3단계', $('#wstep-3').classList.contains('is-active') &&
-    $('#bookTotalBar').hidden === false);
+  await sleep(60);
+  ok('A35 이전 단계 버튼 → 3단계(합계 바는 다시 숨김)', $('#wstep-3').classList.contains('is-active') &&
+    $('#bookTotalBar').hidden === true);
 
   /* ── 5) 관리자 표 ──────────────────────────────────────────── */
   click(doc.querySelector('[data-login="admin"]'));
