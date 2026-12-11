@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v97', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v98', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
@@ -193,10 +193,12 @@ async function run() {
     !$('#screen-mypage #mpTextCard') && !$('#mpThemeCard') && !$('[data-theme-opt]'));
   ok('K5 글자 크기 3단 그대로', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3);
   const setRows = $$('#settingsSheet .set-row');
-  /* v87 · 문의·건의 / 불만·환불 접수 / 카카오톡 빠른 상담 3줄이 설정에 추가됐다(13줄). */
-  ok('K6 계정·알림·안내 목록 13줄(이름·휴대폰·로그아웃·문의 창구 포함)', setRows.length === 13, setRows.length);
+  /* v98 · 내 정보 3 · 알림 3 · 계정 4(휴대폰 인증·카카오·로그아웃·회원 탈퇴) · 앱 정보 9 = 19줄 */
+  ok('K6 설정 목록 19줄(내 정보·알림·계정·앱 정보)', setRows.length === 19, setRows.length);
   ok('K7 휴대폰 번호는 가림 표기', /^010-\u2022{4}-\d{4}$/.test(($('#setPhone') || {}).textContent || ''), ($('#setPhone') || {}).textContent);
-  ok('K8 비밀번호가 없다는 사실을 숨기지 않는다', /비밀번호 없이 휴대폰 번호/.test(($('#settingsSheet .set-note') || {}).textContent || ''));
+  /* v98 · 옛 시연용 문구('실제 인증 문자는 보내지 않아요')는 걷어내고, 기기 신뢰 30일을 알린다. */
+  ok('K8 기기 신뢰 30일을 숨기지 않는다', /30일 동안 다시 로그인하지 않아요/.test($('#settingsSheet').textContent) &&
+    !/실제 인증 문자는 보내지 않아요/.test($('#settingsSheet').textContent));
   ok('K9 설정 줄은 54px·헤어라인 구분선', /\.set-row\{[^}]*min-height:54px;[^}]*border-bottom:1px solid var\(--divider\)/.test(flat));
   ok('K10 설정 목록은 한 덩어리 경계', /\.set-list\{background:var\(--surface\);border:1px solid var\(--line-strong\);border-radius:16px;overflow:hidden\}/.test(flat));
   ok('K11 설정은 Escape 순서표에 들어 있다', (STYLE + HTML).indexOf("'#settingsSheet'") > -1);

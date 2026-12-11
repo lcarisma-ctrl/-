@@ -69,7 +69,8 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v81.test.js", "app.v82.test.js", "app.v84.test.js", "app.v85.test.js",
                 "app.v86.test.js", "app.v87.test.js", "app.v89.test.js", "app.v90.test.js",
                 "app.v91.test.js", "app.v92.test.js", "app.v93.test.js",
-                "app.v94.test.js", "app.v95.test.js", "app.v96.test.js", "app.v97.test.js"]
+                "app.v94.test.js", "app.v95.test.js", "app.v96.test.js", "app.v97.test.js",
+                "app.v98.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",
@@ -103,6 +104,7 @@ E2E_CHUNKS = [
     "v95",
     "v96",
     "v97",
+    "v98",
 ]
 
 QA_PARTS = ["1", "2", "3", "4", "5", "6", "7", "8"]

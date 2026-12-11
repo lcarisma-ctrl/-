@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v97' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v98' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -137,15 +137,17 @@ async function run() {
   });
   ok('DD1 예약 3단계 이름 "회차권 선택"', /<p class="wstep-title">회차권 선택<\/p>/.test(HTML) &&
     /<b>회차권 선택 후 시작<\/b>/.test(HTML));
-  ok('DD2 상품 5종 이름 — 평가권·1·4·8·12회권', (function () {
+  /* v98 · 10회권(900,000원)이 p8과 p12 사이에 정식 등록됐다. */
+  ok('DD2 상품 6종 이름 — 평가권·1·4·8·10·12회권', (function () {
     const plans = M.pricing.plans.map((p) => p.name);
-    return plans[0] === '첫 1:1 방문 평가권' && plans.slice(1).join('|') === '1회권|4회권|8회권|12회권';
+    return plans[0] === '첫 1:1 방문 평가권' && plans.slice(1).join('|') === '1회권|4회권|8회권|10회권|12회권';
   })(), JSON.stringify(M.pricing.plans.map((p) => p.name)));
-  ok('DD3 상품 가격 불변(0/90,000/360,000/720,000/1,080,000)', (function () {
+  ok('DD3 상품 가격 그대로(0/90,000/360,000/720,000/900,000/1,080,000)', (function () {
     const p = M.pricing.plans;
-    return p[0].price === 0 && p[1].price === 90000 && p[2].price === 360000 && p[3].price === 720000 && p[4].price === 1080000;
+    return p[0].price === 0 && p[1].price === 90000 && p[2].price === 360000 && p[3].price === 720000 &&
+      p[4].price === 900000 && p[5].price === 1080000;
   })());
-  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 4 && passNames.join('|') === '1회권|4회권|8회권|12회권',
+  ok('DD4 예약 화면 카드에도 같은 이름', passNames.length === 5 && passNames.join('|') === '1회권|4회권|8회권|10회권|12회권',
     JSON.stringify(passNames));
   ok('DD5 내 예약 시트 — "내 예약 · 회차권"·"보유 회차권"', /내 예약 · 회차권/.test(textOf(doc, '#accountSheet')) &&
     /보유 회차권/.test(textOf(doc, '#accountSheet')));

@@ -509,3 +509,27 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
 3. 평가지 카드: 끌어서 넘기는 안내(첫 진입 1회) · 장 표시를 누르면 그 장으로.
 4. `skel_fit_v65` 28건(기존) — `SKEL_HEIGHTS`+`app.v65` C1을 함께 재실측(지역 밖 카드 `display:none` 반영).
 5. 관리자 요약 레일 카드 7~8장(오늘 일지·지역 수요) 검토 — 지금은 6장이 한 화면에 2.5장씩 보인다.
+
+## v98에서 정리된 구조 (2026-12-11)
+- **로그인**: `#gateSheet` 1단계 = `#suKakao`(`.kk98-btn`, 52px, `--kakao`/`--on-kakao`) → `.kk98-or` 구분선 → `#signupFlow`.
+  카카오 SDK는 누를 때만(`#kakaoSdk98`, `https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js`), 상태 `KAKAO98{key, store:'ttokttok_kakao_v1', pending, roleShown}`.
+  처음 온 사람 `#kakaoRole98`(2버튼 `data-kakao-role`) → `suStart`의 `rk98` → 가입 행 role·`ttFinishLogin`.
+  훅: `window.__ttokttokKakao98{start, linked, link, unlink, pickRole, boot, afterProfile, showRole, reset}`.
+  키보드(`body.is-keyboard`)·2·3단계(`#gateSheet.su-step-2`)에서 카카오 줄 숨김.
+- **확인 시트 `#confirmSheet`**(`#confirmTitle/Desc/Note`, `#confirmOk98`, `[data-confirm-cancel]`, `.is-danger`) —
+  `window.__ttConfirm98{ask, close, run}`. `[data-logout]`은 전부 이 시트를 거친 뒤 `__ttLogout98`.
+- **설정 시트 `#settingsSheet`** — 5구역 19줄: `내 정보`(`#setEditToggle`/`#setEditForm`/`#setInputName98`·`Phone`·`Addr`),
+  `알림 설정`(`[data-set-noti=booking|chat|notice]`, `ttokttok_notif_prefs_v1`), `계정 및 로그인`(`#setPhoneState98`·`#setKakaoRow`·`#setLeave98`),
+  `화면 표시`(`#mpTextCard`), `앱 정보·고객센터`(`#setNotice98` 등). 여는 곳: `#mpSettings`·`#tpHomeGear98`·`#adGear98`(`[data-settings-open]`).
+  값은 역할별 `__ttProfile98.get/set`(보호자 `account.profile`, 선생님 `partner`, 관리자 `TT_BIZ`), 화면 동기화 `__ttSettings98.sync`.
+  회원 탈퇴 `__ttWipe98`(이 기기의 `ttokttok*` 키만) → `?bye=1&fresh=1` 재진입 → 완료 토스트(`__ttToast98`).
+- **요금**: `TT_FEES.DEFAULTS.passes.p10`·`points.p10`·`passList()`(p1·p4·p8·p10·p12), `passOf('p10')` → v97 구매 시트 `TT97_PASS`가 이 값을 읽는다.
+  예약 마법사 `passes`는 `passList().filter(x => x.id !== 'p10')` — 결제 단위(단건 방문 vs 10회권 구매)를 섞지 않는다.
+- **카카오디벨로퍼스(앱 1689224)**: 카카오 로그인 ON · 리다이렉트 URI 3개 · 닉네임 선택 동의 · 클라이언트 시크릿 ON(그래서 JS SDK만).
+
+## v99 후보(우선순위)
+1. **환자 홈 절반 비우기 + 선생님 찾기 상단 슬림화(토스·애플 감성)** — 대표님이 v98 직후 지시.
+2. 10회권을 예약이 아닌 '구매' 흐름으로 더 분명히(상품 화면 → 구매 시트 → 마이페이지 회차권) — 필요하면 마법사 3단계에서 '회차권 사러 가기' 링크.
+3. 카카오 로그인 뒤 서버(계정·토큰) 연결 — 지금은 이 기기 기록만. 전화번호 동의항목은 비즈니스 인증 뒤 검토.
+4. 설정 시트의 알림 3종을 실제 알림함 필터·리마인드와 연결(지금은 저장만).
+5. 관리자 '일정'·'정산' 남은 긴 목록 정리(v94 이월).

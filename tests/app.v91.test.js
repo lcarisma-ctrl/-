@@ -62,7 +62,7 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V91-01 meta v92', /<meta name="app-version" content="v97">/.test(HTML));
+  ok('V91-01 meta v92', /<meta name="app-version" content="v98">/.test(HTML));
   ok('V91-02 통신판매업 신고번호 정식 표기', /통신판매업 신고 제 2026-경기파주-4962 호/.test(HTML));
   ok('V91-03 임시 표기 제거(발급 예정·신고 접수)', !/신고번호 발급 예정/.test(HTML) && !/통신판매업 신고 접수 2026\.12\.08/.test(HTML));
   ok('V91-04 사업자 문의 번호 031-919-8577', /031-919-8577/.test(HTML));

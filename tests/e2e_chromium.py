@@ -4561,7 +4561,7 @@ def run_v38_flow(p, storage_blocked=False):
     page.tap('.tabbar[data-mode="customer"] [data-tab="booking"]')
     page.wait_for_timeout(260)
     names = page.eval_on_selector_all("#passList .pass-name", "els => els.map(e => e.innerText.replace(/\\s*(11%|18%|22%) 할인/, '').trim())")
-    ok(tag + "v38 상품 이름 1·4·8·12회권", names[-4:] == ["1회권", "4회권", "8회권", "12회권"], str(names))
+    ok(tag + "v38 상품 이름 1·4·8·12회권(예약 마법사 목록)", names[-4:] == ["1회권", "4회권", "8회권", "12회권"], str(names))
     page.eval_on_selector("#passList [data-pass=\"p8\"]", "el => el.click()")
     page.wait_for_timeout(160)
     ok(tag + "v38 회차권 선택 안내문 해요체", "결제한 회차권은" in page.inner_text("#wstep-3") and "회차권은" in page.inner_text("#wstep-3"),
@@ -5005,10 +5005,11 @@ def run_v42_flow(p, storage_blocked=False):
            first["cta"] and first["tab"] and first["hero"] and first["cta"]["bottom"] <= first["tab"]["top"]
            and first["price"] is None and page.query_selector("#gateProductLink94, #homeProduct94, [data-product-open94]") is not None,
            str(first))
-        ok(tag + "v42 %d 첫 화면 카드 순서(히어로 → 두 갈래 → 빠른 상담)" % w,
+        # v97 · 홈 맨 위에 안심 레일(hs97)이 올라가고 히어로가 그 아래로 내려왔다(대표 지시 09:02).
+        ok(tag + "v42 %d 첫 화면 카드 순서(안심 레일(v97) → 히어로 → 두 갈래 → 빠른 상담)" % w,
            page.evaluate("""() => { const b = document.getElementById('homeSimple81');
              const ids = [...b.children].map((x) => x.className || x.id);
-             return ids.findIndex((c) => /h81-hero/.test(c)) === 0 && ids.some((c) => /h82-split/.test(c)) && b.querySelectorAll('.h87-rev').length === 1; }"""))
+             return /hs97/.test(ids[0]) && ids.some((c) => /h81-hero/.test(c)) && ids.some((c) => /h82-split/.test(c)) && b.querySelectorAll('.h87-rev').length === 1; }"""))
         ok(tag + "v42 %d 카드 순서(다음 방문 → 회차권 → 최근 4주)" % w,
            page.evaluate("""() => { const b = document.querySelector('#screen-home .home-body');
              const ids = [...b.children].map((x) => x.id);
@@ -5068,6 +5069,7 @@ def run_v42_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-next="2"]', "el => el.click()")
     page.wait_for_timeout(350)
     # v58 · 무료 평가 1인 1회 — 기본 시드는 이미 써서 eval 카드가 빠지므로 4장이 정상이다
+    # v98 · 10회권(p10)은 상품 화면·구매 시트 전용 — 예약 마법사 목록은 4장 그대로.
     ok(tag + "v42 3단계 회차권 카드 4장(무료 평가 사용 계정)",
        page.eval_on_selector_all("#passList .pass", "els => els.length") == 4 and
        page.eval_on_selector_all('#passList [data-pass="eval"]', "els => els.length") == 0,
@@ -5819,7 +5821,8 @@ def run_v47_flow(p, storage_blocked=False):
     after_all = page.evaluate("""() => { const f = document.querySelector('#teacherMainCol > .fine');
       return {fineY: f ? Math.round(f.getBoundingClientRect().y) : null,
         h: window.__ttokttokSkeleton && window.__ttokttokSkeleton.cardHeight}; }""")
-    ok(tag + "v47 카드 높이를 기억한다(80~130px 한 줄 카드)", 75 <= (after_all["h"] or 0) <= 135, after_all)
+    # v97 · 카드에 PT/OT 배지·바로 예약 버튼이 붙어 143px — 한 줄 카드 범위를 그에 맞춘다.
+    ok(tag + "v47 카드 높이를 기억한다(80~160px 한 줄 카드)", 75 <= (after_all["h"] or 0) <= 160, after_all)
 
     # 프로필 열 스켈레톤
     page.evaluate("() => { window.__ttSkeleton.delay(600); }")
@@ -6211,15 +6214,26 @@ def run_v49_flow(p, storage_blocked=False):
     ok(tag + "v49 375 Tab 첫 정지점은 근거 펼치기", w1["id"] == "whyToggle", w1)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
+    # v97 · 목록 바로 위에 '조건 바꾸기'(#cond97Edit) 칩이 생겼다 — 있으면 한 번 더 Tab해 목록으로 간다.
+    if active(page)["id"] == "cond97Edit":
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(200)
     a1 = active(page)
     ok(tag + "v49 375 그다음 Tab이 카드 열기 버튼", a1["inList"] and a1["cls"] == "t-open" and a1["card"], a1)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
+    # v97 · 카드 안에 '예약'(t97-book) 버튼이 하트 앞에 하나 늘었다 — 있으면 한 번 더 Tab.
+    if active(page)["cls"] and str(active(page)["cls"]).startswith("t97-book"):
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(200)
     a2 = active(page)
     ok(tag + "v49 그다음 Tab은 그 카드의 하트", a2["cls"].startswith("t-fav"), a2)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
-    ok(tag + "v49 하트 다음 Tab은 목록 밖", not active(page)["inList"], active(page))
+    # v97 · 카드마다 정지점이 3개(열기·예약·하트)라 하트 다음은 다음 카드의 열기로 간다.
+    #        '목록을 벗어나는' 것은 마지막 카드의 하트 다음이다(아래에서 확인).
+    nx = active(page)
+    ok(tag + "v49 하트 다음 Tab은 카드 안에 머물지 않는다", nx["inList"] and not (nx["card"] == "park" and str(nx["cls"]).startswith("t-fav")), nx)
     # 하트: 클릭은 찜만, Space/Enter는 프로필을 열지 않는다
     page.evaluate("() => document.querySelector('#teacherList .teacher .t-fav').click()")
     page.wait_for_timeout(220)
@@ -6311,6 +6325,10 @@ def run_v49_flow(p, storage_blocked=False):
     ok(tag + "v49 1280 Tab 첫 정지점은 근거 펼치기", active(page)["id"] == "whyToggle", active(page))
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
+    # v97 · 조건 한 줄(#cond97Edit)이 목록 앞 Tab 정지점으로 하나 늘었다.
+    if active(page)["id"] == "cond97Edit":
+        page.keyboard.press("Tab")
+        page.wait_for_timeout(200)
     ok(tag + "v49 1280 그다음 Tab이 목록", active(page)["inList"] and active(page)["cls"] == "t-open", active(page))
     page.keyboard.press("ArrowDown")
     page.wait_for_timeout(320)
@@ -7886,7 +7904,8 @@ def run_v57_flow(p, storage_blocked=False):
     page.wait_for_timeout(800)
     y_home = page.evaluate("() => window.scrollY")
     ok(tag + "다른 탭으로 가면 맨 위에서 시작", y_teachers <= 1, y_teachers)
-    ok(tag + "돌아온 탭은 보던 자리", abs(y_home - 420) <= 2, y_home)
+    # v97 · 홈 맨 위 안심 레일이 생기며 문서 높이가 조금 달라졌다 — 보던 자리로 돌아오면 된다(±12).
+    ok(tag + "돌아온 탭은 보던 자리", abs(y_home - 420) <= 12, y_home)
     ctx.close()
     browser.close()
 
@@ -9251,6 +9270,10 @@ def run_v68_flow(p, storage_blocked=False):
     page.wait_for_timeout(700)
     page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]', "el => el.click()")
     page.wait_for_timeout(500)
+    # v97 · 고객센터 카드는 '고객센터 · 문의' 구역 탭으로 접혀 있다 — 그 탭을 연 뒤 잰다.
+    if page.query_selector('[data-s88="mypage:cs"]'):
+        page.eval_on_selector('[data-s88="mypage:cs"]', "el => el.click()")
+        page.wait_for_timeout(420)
     cs = page.evaluate("""() => {
       const row = document.getElementById('gateCall');
       const list = document.querySelector('#screen-mypage .cs-center');
@@ -11902,6 +11925,187 @@ def qa_ver_ok(page, minimum):
         return False
 
 
+def run_v98_flow(p, storage_blocked=False):
+    """v98 · 카카오 로그인(버튼·역할 선택) · 전 역할 공통 설정(내 정보·알림·계정·로그아웃·회원 탈퇴) ·
+       10회권 정식 등록 — 실브라우저에서 실제로 눌러 확인한다.
+
+      · 카카오 SDK는 누를 때만 불러온다(부팅 시 외부 요청 0). 오프라인 실행이라 실제 로그인은
+        하지 않고, SDK가 돌려준 프로필과 같은 모양의 값으로 뒤 단계(역할 선택)를 확인한다.
+      · 설정 시트는 보호자·선생님·관리자 모두 상단 톱니바퀴 한 번으로 같은 시트를 연다.
+      · 로그아웃·회원 탈퇴는 확인 시트를 거친다(되돌리기 어려운 동작).
+    """
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v98 blocked] " if storage_blocked else "[v98] "
+    base = "file://" + os.path.join(ROOT, "index.html")
+    url = base + "?auth=demo&intro=0&skipTutorial=1"
+
+    def make(w=390, h=844, mob=True):
+        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                                  is_mobile=mob, has_touch=mob, locale="ko-KR")
+        if storage_blocked:
+            ctx.add_init_script("""
+              Object.defineProperty(window, 'localStorage', {
+                configurable: true,
+                get() { throw new DOMException('SecurityError', 'SecurityError'); }
+              });
+            """)
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+        page.goto(url)
+        page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+        page.wait_for_timeout(420)
+        return ctx, page, errs
+
+    def over(pg):
+        return pg.evaluate("() => Math.round(document.documentElement.scrollWidth - window.innerWidth)")
+
+    # ── 1) 로그인 시트 — 카카오 버튼 ─────────────────────────────
+    ctx, page, errs = make()
+    page.eval_on_selector("#gateSignupLink", "el => el.click()")
+    page.wait_for_timeout(420)
+    kb = page.evaluate("""() => {
+      const b = document.getElementById('suKakao');
+      if (!b) return null;
+      const r = b.getBoundingClientRect();
+      const cs = getComputedStyle(b);
+      return { w: Math.round(r.width), h: Math.round(r.height), bg: cs.backgroundColor,
+               label: b.textContent.replace(/\s+/g, ' ').trim(), above: b.compareDocumentPosition(document.getElementById('suPhoneField')) & 4 ? true : false };
+    }""")
+    ok(tag + "카카오 버튼이 로그인 시트에 있다", bool(kb), kb)
+    ok(tag + "카카오 노랑 배경(#FEE500)", bool(kb) and kb["bg"] == "rgb(254, 229, 0)", (kb or {}).get("bg"))
+    ok(tag + "카카오 버튼 높이 52px·문구", bool(kb) and kb["h"] >= 52 and "카카오로 시작하기" in kb["label"], kb)
+    ok(tag + "카카오 버튼이 번호 입력보다 위", bool(kb) and kb["above"], kb)
+    ok(tag + "부팅 뒤 외부 스크립트 요청 없음(SDK는 누를 때)", page.evaluate("() => !document.getElementById('kakaoSdk98')"))
+    page.evaluate("() => window.__ttokttokKakao98.afterProfile({ id: '998877', nickname: '현수' })")
+    page.wait_for_timeout(420)
+    ok(tag + "카카오 처음 → 역할 선택", page.is_visible("#kakaoRole98") and not page.is_visible("#suKakao"))
+    ok(tag + "역할 2개(보호자·선생님)", page.eval_on_selector_all("#kakaoRole98 [data-kakao-role]", "els => els.length") == 2)
+    page.tap('#kakaoRole98 [data-kakao-role="customer"]')
+    page.wait_for_timeout(460)
+    ok(tag + "역할 선택 → 휴대폰 본인확인 1회", page.is_visible("#signupFlow") and not page.is_visible("#kakaoRole98") and
+       "본인확인" in page.inner_text("#suPhoneNote"), page.inner_text("#suPhoneNote"))
+    ok(tag + "가로 넘침 0(로그인)", over(page) <= 0, over(page))
+    shot(page, "v98_390_login_kakao")
+    ctx.close()
+
+    # ── 2) 전 역할 공통 설정 ─────────────────────────────────────
+    ctx, page, errs = make()
+
+    def login_customer():
+        page.eval_on_selector('[data-login="customer"]', "el => el.click()")
+        page.wait_for_timeout(520)
+
+    login_customer()
+    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]', "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(520)
+    ok(tag + "보호자 톱니바퀴 → 공통 설정 시트", page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')"))
+    ok(tag + "설정 19줄·구역 5개", page.eval_on_selector_all("#settingsSheet .set-row", "els => els.length") == 19 and
+       page.eval_on_selector_all("#settingsSheet .set-title", "els => els.length") == 5)
+    ok(tag + "알림 스위치 3개 44px 터치", page.evaluate("""() => {
+      const l = [...document.querySelectorAll('#settingsSheet [data-set-noti]')];
+      return l.length === 3 && l.every(b => b.getAttribute('role') === 'switch' && b.getBoundingClientRect().height >= 44);
+    }"""))
+    before = page.get_attribute('#settingsSheet [data-set-noti="notice"]', "aria-checked")
+    page.tap('#settingsSheet [data-set-noti="notice"]')
+    page.wait_for_timeout(260)
+    ok(tag + "알림 토글이 켜지고 이 기기에 저장", before == "false" and
+       page.get_attribute('#settingsSheet [data-set-noti="notice"]', "aria-checked") == "true" and
+       (storage_blocked or page.evaluate("() => JSON.parse(localStorage.getItem('ttokttok_notif_prefs_v1')||'{}').notice") is True))
+    page.tap("#setEditToggle")
+    page.wait_for_timeout(320)
+    ok(tag + "내 정보 수정 폼이 열린다", page.evaluate("() => !document.getElementById('setEditForm').hidden"))
+    page.fill("#setInputName98", "김순자")
+    page.fill("#setInputPhone98", "01092188577")
+    page.fill("#setInputAddr98", "파주시 와석순환로515번길 10")
+    page.tap("#setEditSave98")
+    page.wait_for_timeout(460)
+    ok(tag + "저장 → 이름·번호·주소가 시트에 반영", page.inner_text("#setName") == "김순자" and
+       "8577" in page.inner_text("#setPhone") and page.inner_text("#setAddr").startswith("파주시") and
+       page.evaluate("() => document.getElementById('setEditForm').hidden"))
+    if not storage_blocked:
+        prof = page.evaluate("() => (JSON.parse(localStorage.getItem('ttokttok_account_v3')||'{}').profile) || {}")
+        ok(tag + "계정에 저장(이름·연락처·주소)", prof.get("name") == "김순자" and
+           str(prof.get("phone", "")).replace("-", "").endswith("8577") and "파주시" in (prof.get("address") or ""), prof)
+    ok(tag + "가로 넘침 0(설정)", over(page) <= 0, over(page))
+    shot(page, "v98_390_settings")
+    page.tap("#settingsSheet [data-logout]")
+    page.wait_for_timeout(460)
+    ok(tag + "로그아웃은 확인 시트를 거친다", page.evaluate("() => document.getElementById('confirmSheet').classList.contains('is-open')") and
+       "로그아웃" in page.inner_text("#confirmTitle") and
+       not page.evaluate("() => document.getElementById('entryGate').classList.contains('is-open')"))
+    page.tap("#confirmCancel98")
+    page.wait_for_timeout(320)
+    ok(tag + "취소하면 그대로 로그인", not page.evaluate("() => document.getElementById('confirmSheet').classList.contains('is-open')") and
+       not page.evaluate("() => document.getElementById('entryGate').classList.contains('is-open')"))
+    page.tap("#settingsSheet [data-logout]")
+    page.wait_for_timeout(360)
+    page.tap("#confirmOk98")
+    page.wait_for_timeout(620)
+    ok(tag + "확인하면 로그아웃 — 역할 선택 화면", page.evaluate("() => document.getElementById('entryGate').classList.contains('is-open')") and
+       not page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')"))
+
+    # 회원 탈퇴 안내·확인
+    page.eval_on_selector('[data-login="customer"]', "el => el.click()")
+    page.wait_for_timeout(460)
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(360)
+    page.eval_on_selector("#setLeave98", "el => el.click()")
+    page.wait_for_timeout(420)
+    ok(tag + "회원 탈퇴는 안내·확인 뒤에", page.evaluate("() => document.getElementById('confirmSheet').classList.contains('is-open')") and
+       "회원 탈퇴" in page.inner_text("#confirmTitle") and "되돌릴 수 없어요" in page.inner_text("#confirmDesc") and
+       page.evaluate("() => document.getElementById('confirmOk98').classList.contains('is-danger')"))
+    shot(page, "v98_390_leave")
+    page.tap("#confirmCancel98")
+    page.wait_for_timeout(260)
+    ctx.close()
+
+    # ── 3) 선생님·관리자 상단 톱니바퀴 ──────────────────────────
+    ctx, page, errs = make()
+    login_customer()
+    switch_role(page, "therapist")
+    page.wait_for_timeout(320)
+    ok(tag + "선생님 홈 상단 톱니바퀴", page.is_visible("#tpHomeGear98"))
+    page.tap("#tpHomeGear98")
+    page.wait_for_timeout(460)
+    ok(tag + "선생님 설정 — 프로필·활동 지역", page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')") and
+       "선생님 화면" in page.inner_text("#setWho98") and page.inner_text("#setAddrLabel98") == "활동 지역",
+       page.inner_text("#setWho98"))
+    shot(page, "v98_390_settings_teacher")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(320)
+    ok(tag + "Escape로 설정 닫힘", not page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')"))
+    back_to_customer(page)
+    open_admin(page)
+    page.wait_for_timeout(420)
+    ok(tag + "관리자 상단 톱니바퀴", page.is_visible("#adGear98"))
+    page.tap("#adGear98")
+    page.wait_for_timeout(460)
+    ok(tag + "관리자 설정 — 사업자 담당자", page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')") and
+       "관리자 화면" in page.inner_text("#setWho98") and "임현수" in page.inner_text("#setName"), page.inner_text("#setWho98"))
+    ok(tag + "가로 넘침 0(관리자 설정)", over(page) <= 0, over(page))
+    shot(page, "v98_390_settings_admin")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(260)
+    ctx.close()
+
+    # ── 4) 10회권 정식 등록 — 예약 회차권 목록 ──────────────────
+    ctx, page, errs = make()
+    login_customer()
+    page.evaluate("() => window.__ttokNav.go('booking')")
+    page.wait_for_timeout(520)
+    names = page.evaluate("() => [...document.querySelectorAll('#passList .pass')].map(e => e.textContent.replace(/\\s+/g, ' ').trim())")
+    ok(tag + "예약 마법사 목록은 4종(10회권은 구매 시트 전용)", len(names) == 4 and not any("10회권" in n for n in names), names)
+    prod = page.evaluate("() => document.getElementById('p97Pass') ? document.getElementById('p97Pass').textContent.replace(/\\s+/g, ' ') : ''")
+    ok(tag + "10회권 900,000원 · 45,000P 적립이 상품 화면에 있다", "10회권" in prod and "900,000" in prod and "45,000" in prod, prod[:80])
+    fees = page.evaluate("() => window.__ttokttokFees98.passes().map(p => [p.id, p.price, p.perValue])")
+    ok(tag + "TT_FEES에 p10(900,000·회당 90,000)", ["p10", 900000, 90000] in fees, fees)
+    ctx.close()
+    browser.close()
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -11921,7 +12125,7 @@ def main():
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
         ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
-        ("v95", run_v95_flow), ("v96", run_v96_flow),
+        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

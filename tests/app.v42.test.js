@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v97',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v98',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -176,6 +176,7 @@ async function run() {
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(80);
   const passCards = $$('#passList .pass');
+  /* v98 · 10회권은 구매 시트 전용 — 예약 마법사 목록은 1·4·8·12회권 4장 그대로 */
   ok('A26 회차권 카드 4장(무료 평가 사용 계정)', passCards.length === 4, String(passCards.length));
   const p8 = $('#passList [data-pass="p8"]');
   ok('A27 가격 열 구조(회당 em · 가짜 정가 없음)', !!p8 && !p8.querySelector('.pass-price s') &&

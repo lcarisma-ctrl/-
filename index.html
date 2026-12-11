@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v97">
+<meta name="app-version" content="v98">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6715,6 +6715,68 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 @media(min-width:600px){
   .hs97-track{grid-auto-columns:32%}
 }
+
+/* 7) v98 · 카카오 로그인 · 전 역할 공통 설정 */
+.kk98-btn{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;min-height:52px;
+  margin-top:var(--sp-3);padding:0 var(--sp-4);border-radius:var(--r-btn);background:var(--kakao);
+  color:var(--on-kakao);border:1px solid var(--kakao-line);font-size:var(--fs-15);font-weight:800;letter-spacing:-.02em}
+.kk98-btn:active{filter:brightness(.97)}
+.kk98-btn .kk98-sym{display:flex;width:18px;height:18px;flex:0 0 auto}
+.kk98-btn .kk98-sym svg{width:18px;height:18px;display:block}
+.kk98-or{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3h) 0 0;
+  font-size:var(--fs-11);font-weight:700;color:var(--ink-faint-2)}
+.kk98-or::before,.kk98-or::after{content:"";flex:1;height:1px;background:var(--line-tint)}
+.kr98-lead{margin:0;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);line-height:1.55}
+.kr98-list{display:grid;gap:var(--sp-2);margin-top:var(--sp-3h)}
+.kr98-btn{display:flex;align-items:center;gap:var(--sp-3);min-height:60px;padding:var(--sp-2) var(--sp-3h);
+  border:1px solid var(--line-strong);border-radius:var(--r-btn);background:var(--surface);text-align:left}
+.kr98-btn:active{background:var(--surface-2)}
+.kr98-btn .kr98-ico{display:flex;width:34px;height:34px;flex:0 0 auto;align-items:center;justify-content:center;
+  border-radius:var(--r-full);background:var(--tint-blue);color:var(--ink-blue-2)}
+.kr98-btn .kr98-ico .ic{width:18px;height:18px}
+.kr98-btn b{display:block;font-size:var(--fs-14);font-weight:800;color:var(--ink)}
+.kr98-btn span.kr98-sub{display:block;margin-top:2px;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption)}
+.kr98-note{margin:var(--sp-3) 0 0;font-size:var(--fs-11);font-weight:600;color:var(--ink-caption);line-height:1.55}
+.set-row.is-static{cursor:default}
+.set-list a.set-row{text-decoration:none}
+.set-row .set-b{max-width:56%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set-danger > span:first-child{color:var(--rose)}
+.set-switch{position:relative;flex:0 0 52px;width:52px;min-width:52px;height:44px;min-height:44px;padding:0;
+  background:none;border:0}
+.set-switch i{position:absolute;left:3px;top:8px;width:46px;height:28px;border-radius:var(--r-pill);
+  background:var(--line-strong);border:1px solid var(--line-strong);transition:background .18s ease,border-color .18s ease}
+.set-switch i::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:var(--r-full);
+  background:var(--surface);box-shadow:0 1px 3px var(--shade-2);transition:transform .18s ease}
+.set-switch[aria-checked="true"] i{background:var(--blue);border-color:var(--blue)}
+.set-switch[aria-checked="true"] i::after{transform:translateX(18px)}
+.set-form{margin-top:var(--sp-2);padding:var(--sp-3h);border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--surface-2)}
+.set-form label{display:block;margin:0 0 var(--sp-1h);font-size:var(--fs-11h);font-weight:800;color:var(--ink-caption);letter-spacing:.02em}
+.set-form input{width:100%;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--line-ctl);border-radius:var(--r-sm);
+  background:var(--surface);font-size:var(--fs-14);font-weight:600;color:var(--ink)}
+.set-form input + label{margin-top:var(--sp-2h)}
+.set-form input.is-error{border-color:var(--rose)}
+.set-form .set-err{margin:var(--sp-2) 0 0;min-height:0;font-size:var(--fs-11);font-weight:700;color:var(--rose)}
+.set-form-acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:var(--sp-3)}
+.set-form-acts .btn{min-height:46px}
+.cf98-acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:var(--sp-5)}
+.cf98-acts .btn{min-height:50px}
+.cf98-acts .btn.is-danger{background:var(--rose);border-color:var(--rose);color:var(--on-dark)}
+.cf98-note{margin:var(--sp-3) 0 0;font-size:var(--fs-12);font-weight:600;color:var(--ink-caption);line-height:1.6}
+.head-gear98{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;
+  border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2)}
+.head-gear98 .ic{width:19px;height:19px}
+/* 키보드가 올라오면 카카오 로그인 줄은 접는다 — 번호를 넣는 중이라 필요 없고,
+   좁아진 화면에서도 역할 카드 3개가 모두 보여야 한다. */
+body.is-keyboard .kk98-btn,body.is-keyboard .kk98-or{display:none}
+/* 인증번호·이름 단계(su-step-2)로 들어가면 카카오 줄은 접는다 — 시작 방법은 1단계에서 이미 골랐다. */
+#gateSheet.su-step-2 .kk98-btn,#gateSheet.su-step-2 .kk98-or{display:none}
+/* 가로모드(높이 390·375) — 추천 레일을 접어 첫 선생님 카드가 첫 화면에 들어오게 한다. */
+@media(max-height:430px){
+  #teacherPick88{display:none}
+}
+.page-head .head-gear98{position:absolute;top:0;right:0}
+.page-head{position:relative}
+.a91-hero-tools .head-gear98{background:var(--surface);border-color:var(--line-strong);color:var(--ink-2);width:40px;height:40px;min-width:40px}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -8194,6 +8256,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="page-head">
         <h1>선생님 홈</h1>
         <p>오늘 방문과 이번 달 정산을 확인하세요.</p>
+        <button class="head-gear98" type="button" id="tpHomeGear98" data-settings-open aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
 
       <!-- v88 · 선생님 홈 구역 탭 — 오늘 / 요청·알림 / 주간·정산을 한 번에 다 펼치지 않는다. -->
@@ -8920,6 +8983,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>돌아가기
             </button>
             <button class="a91-tut" type="button" data-tut-open>처음 안내</button>
+            <button class="head-gear98" type="button" id="adGear98" data-settings-open aria-label="설정" aria-haspopup="dialog" aria-controls="settingsSheet"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button>
           </div>
         </div>
         <div class="a91-kpi" id="adminStats"></div>
@@ -9410,6 +9474,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
 
       <!-- v61 · 원테이크 가입·로그인 3단계 — 번호 → 인증번호 6자리 → 이름+동의 -->
+      <!-- v98 · 카카오 로그인 — 카카오로 시작하고, 처음이면 역할 선택 + 휴대폰 본인확인 1회 -->
+      <button class="kk98-btn" type="button" id="suKakao" data-kakao-login aria-label="카카오로 시작하기">
+        <span class="kk98-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>
+        <span id="suKakaoLabel">카카오로 시작하기</span>
+      </button>
+      <p class="kk98-or" aria-hidden="true">또는 휴대폰 번호로</p>
       <div id="signupFlow" class="su" hidden>
         <div class="su-prog" aria-hidden="true"><i data-su-bar="1"></i><i data-su-bar="2"></i><i data-su-bar="3"></i></div>
 
@@ -9485,13 +9555,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </section>
       </div>
 
+      <!-- v98 · 카카오로 처음 온 사람 — 역할(보호자/선생님) 한 번만 고르고 휴대폰 본인확인으로 이어진다 -->
+      <section id="kakaoRole98" hidden aria-labelledby="kr98Title">
+        <h3 class="su-title" id="kr98Title">어떤 화면으로 시작할까요?</h3>
+        <p class="kr98-lead" id="kr98Lead">카카오로 처음 오셨네요. 역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.</p>
+        <div class="kr98-list">
+          <button class="kr98-btn" type="button" data-kakao-role="customer">
+            <span class="kr98-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <span><b>보호자로 시작</b><span class="kr98-sub">선생님 찾기 · 예약 · 방문 일지</span></span>
+          </button>
+          <button class="kr98-btn" type="button" data-kakao-role="therapist">
+            <span class="kr98-ico" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+            <span><b>선생님으로 시작</b><span class="kr98-sub">방문 요청 · 일정 · 정산 · 일지 작성</span></span>
+          </button>
+        </div>
+        <p class="kr98-note" id="kr98Note">이 기기에서는 30일 동안 다시 로그인하지 않아요.</p>
+        <button class="su-link mt-8" type="button" id="kr98Back">다른 방법으로 시작</button>
+      </section>
+
       <!-- 기존 시연·데모 가입 경로 — authMode()==='demo' 일 때만 보인다(되돌릴 수 있게 남겨 둔다) -->
       <div id="demoLoginBlock">
       <div id="savedAccounts" class="saved-accounts" hidden></div>
       <div class="gate-phone" id="gatePhoneBlock">
         <label for="gatePhone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>휴대폰 번호</label>
         <input class="input" id="gatePhone" type="tel" inputmode="numeric" value="010-1234-5678" maxlength="13" autocomplete="tel" enterkeyhint="done" spellcheck="false" data-tt-rule="phone" data-autofocus>
-        <p class="gate-demo">* 시연용 번호가 채워져 있어요. 실제 인증 문자는 보내지 않아요.</p>
+        <p class="gate-demo">* 예시 번호가 채워져 있어요. 실제 번호로 바꿔 주세요.</p>
         <p class="err" id="gatePhoneErr" role="alert">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
       </div>
       <div class="gate-roles" id="gateRoles">
@@ -10485,15 +10573,65 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </div>
 </div>
 
-<!-- v56 · 설정 시트 — 내 정보 상단 톱니바퀴에서 연다.
-     글자 크기·화면 테마를 이곳으로 모으고, 계정·알림·약관을 목록 한 벌로 정리했다. -->
+<!-- v56 · 설정 시트 — 전 역할(보호자·선생님·관리자) 공통. 상단 톱니바퀴 한 번으로 연다.
+     v98 · 내 정보 수정 · 알림 ON/OFF · 계정 및 로그인(카카오 연결 · 로그아웃 · 회원 탈퇴) · 앱 정보를 한 벌로 정리했다. -->
 <div class="sheet-backdrop is-front" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
     <button class="sheet-close sheet-close-top" type="button" data-settings-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="settingsTitle">설정</h2>
-      <p class="sheet-desc">화면 표시·계정·안내를 한곳에서 바꿔요.</p>
+      <p class="sheet-desc" id="setWho98">내 정보·알림·계정을 한곳에서 바꿔요.</p>
+
+      <section class="set-sec" aria-labelledby="setMeTitle98">
+        <h3 class="set-title" id="setMeTitle98">내 정보</h3>
+        <div class="set-list">
+          <button class="set-row" type="button" id="setEditToggle" aria-expanded="false" aria-controls="setEditForm">
+            <span id="setMeLabel98">이름</span><b id="setName">현수</b>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
+          <div class="set-row is-static"><span>휴대폰 번호</span><b id="setPhone">010-••••-5678</b></div>
+          <div class="set-row is-static"><span id="setAddrLabel98">기본 방문 주소</span><b class="set-b" id="setAddr">등록 안 함</b></div>
+        </div>
+        <form class="set-form" id="setEditForm" hidden>
+          <label for="setInputName98">이름</label>
+          <input id="setInputName98" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자">
+          <label for="setInputPhone98">연락처</label>
+          <input id="setInputPhone98" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678">
+          <label for="setInputAddr98" id="setInputAddrLabel98">기본 방문 주소</label>
+          <input id="setInputAddr98" type="text" maxlength="80" autocomplete="street-address" placeholder="예: 파주시 와석순환로515번길 10, 111동 4603호">
+          <p class="set-err" id="setEditErr98" role="alert" aria-live="assertive"></p>
+          <div class="set-form-acts">
+            <button class="btn btn-ghost" type="button" id="setEditCancel98">취소</button>
+            <button class="btn btn-navy" type="submit" id="setEditSave98">저장</button>
+          </div>
+        </form>
+        <p class="set-note" id="setMeNote98">예약할 때 이 이름과 연락처를 써요.</p>
+      </section>
+
+      <section class="set-sec" aria-labelledby="setNotiTitle98">
+        <h3 class="set-title" id="setNotiTitle98">알림 설정</h3>
+        <div class="set-list">
+          <div class="set-row is-static"><span>예약 알림</span><button class="set-switch" type="button" role="switch" aria-checked="true" data-set-noti="booking" aria-label="예약 알림"><i aria-hidden="true"></i></button></div>
+          <div class="set-row is-static"><span>1:1 채팅 알림</span><button class="set-switch" type="button" role="switch" aria-checked="true" data-set-noti="chat" aria-label="1:1 채팅 알림"><i aria-hidden="true"></i></button></div>
+          <div class="set-row is-static"><span>공지·혜택 알림</span><button class="set-switch" type="button" role="switch" aria-checked="false" data-set-noti="notice" aria-label="공지·혜택 알림"><i aria-hidden="true"></i></button></div>
+        </div>
+        <p class="set-note">앱 안 알림함에 쌓이는 안내를 고르는 설정이에요.</p>
+      </section>
+
+      <section class="set-sec" aria-labelledby="setAcctTitle">
+        <h3 class="set-title" id="setAcctTitle">계정 및 로그인</h3>
+        <div class="set-list">
+          <div class="set-row is-static"><span>휴대폰 인증</span><span class="set-val" id="setPhoneState98">인증됨</span></div>
+          <button class="set-row" type="button" id="setKakaoRow">
+            <span id="setKakaoLabel98">카카오 계정 연결</span><span class="set-val" id="setKakaoState98">연결 안 됨</span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
+          <button class="set-row" type="button" data-logout><span>로그아웃</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row set-danger" type="button" id="setLeave98"><span>회원 탈퇴</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+        </div>
+        <p class="set-note" id="setAcctNote98">이 기기에서는 30일 동안 다시 로그인하지 않아요. 다른 기기에서는 다시 인증해요.</p>
+      </section>
 
       <section class="set-sec" aria-labelledby="setViewTitle">
         <h3 class="set-title" id="setViewTitle">화면 표시</h3>
@@ -10516,25 +10654,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <!-- v88 · 화면 테마 선택은 없앴다 — 라이트 화면 하나로 쓴다. -->
       </section>
 
-      <section class="set-sec" aria-labelledby="setAcctTitle">
-        <h3 class="set-title" id="setAcctTitle">계정</h3>
-        <div class="set-list">
-          <div class="set-row"><span>이름</span><b id="setName">현수</b></div>
-          <div class="set-row"><span>휴대폰 번호</span><b id="setPhone">010-••••-5678</b></div>
-          <button class="set-row" type="button" id="setFamilySwitch" data-family-switch hidden><span>가족 계정 전환</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
-          <button class="set-row" type="button" data-set-open="#mpBookLink"><span>계정 정보 · 후기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
-          <button class="set-row" type="button" data-logout><span>로그아웃 · 역할 선택으로</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
-        </div>
-        <p class="set-note">비밀번호 없이 휴대폰 번호로 시작해요. 실제 인증 문자는 보내지 않아요.</p>
-      </section>
-
-      <section class="set-sec" aria-labelledby="setNotiTitle">
-        <h3 class="set-title" id="setNotiTitle">알림 · 안내</h3>
+      <section class="set-sec" aria-labelledby="setInfoTitle98">
+        <h3 class="set-title" id="setInfoTitle98">앱 정보 · 고객센터</h3>
         <div class="set-list">
           <button class="set-row" type="button" data-set-open="#mpNotifRow"><span>알림함</span><span class="set-val" id="setNotifCount">0</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
-          <button class="set-row" type="button" data-set-open="#mpFaqRow"><span>자주 묻는 질문 · 약관</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" id="setNotice98"><span>공지사항</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" data-set-open="#mpFaqRow"><span>자주 묻는 질문 · 약관·개인정보처리방침</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <!-- v87 · 문의·건의 / 불만·환불 접수 — 설정에서도 바로 -->
-          <button class="set-row" type="button" data-cs-form="suggestion"><span>문의·건의</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" data-cs-form="suggestion"><span>고객센터 · 문의·건의</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-cs-form="complaint"><span>불만·환불 접수</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <a class="set-row" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat"><span>카카오톡 빠른 상담</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></a>
           <button class="set-row" type="button" data-set-open="#mpGuideLink"><span>이용 가이드</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
@@ -10542,7 +10669,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-tut-open><span>처음 안내 다시 보기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
       </section>
-      <p class="fine">* 설정은 이 기기에만 저장돼요. 이 화면은 시연용이에요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v98 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- v98 · 확인 시트 — 로그아웃·회원 탈퇴처럼 되돌리기 어려운 동작은 여기서 한 번 더 묻는다. -->
+<div class="sheet-backdrop is-front" id="confirmSheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-confirm-cancel aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="confirmTitle">계속할까요?</h2>
+      <p class="sheet-desc" id="confirmDesc"></p>
+      <p class="cf98-note" id="confirmNote" hidden></p>
+      <div class="cf98-acts">
+        <button class="btn btn-outline" type="button" id="confirmCancel98" data-confirm-cancel>취소</button>
+        <button class="btn btn-navy" type="button" id="confirmOk98">확인</button>
+      </div>
     </div>
   </div>
 </div>
@@ -10757,10 +10901,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         p1:  { name: '1회권',  sessions: 1,  price: 90000,  listPrice: 90000,  sub: '평가 후 바로 시작하는 단건 방문' },
         p4:  { name: '4회권',  sessions: 4,  price: 360000, listPrice: 360000,  sub: '2주 집중 · 주 2회 방문' },
         p8:  { name: '8회권',  sessions: 8,  price: 720000, listPrice: 720000,  sub: '4주 프로그램 · 가장 많이 선택' },
+        /* v98 · 10회권을 정식 등록 — 2026-12-11 확정(10회 900,000원·보호자 5% 45,000P 적립, 할인 없음) */
+        p10: { name: '10회권', sessions: 10, price: 900000, listPrice: 900000, sub: '5주 프로그램 · 보호자 45,000P 적립' },
         p12: { name: '12회권', sessions: 12, price: 1080000, listPrice: 1080000, sub: '6주 집중 · 보행·관절 목표 설정' }
       },
       passValidDays: 90,
-      points: { p4: 0.03, p8: 0.05, p12: 0.08, delayDays: 7, useMaxPct: 0.30,
+      points: { p4: 0.03, p8: 0.05, p10: 0.05, p12: 0.08, delayDays: 7, useMaxPct: 0.30,
         teacherPayHalfAt: 0.5, teacherWithdrawMin: 5000, teacherWithdrawUnit: 5000,
         teacherWithdrawPerMonth: 1, expireMonths: 12, expireNoticeDays: 30, depositBackingPct: 1.0 },
       loyalty: { keepMonths: 3,
@@ -10832,7 +10978,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function pct0(v) { return (Math.round(Number(v) * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
     function passList() {
       var c = config();
-      return ['p1', 'p4', 'p8', 'p12'].map(function (id) {
+      return ['p1', 'p4', 'p8', 'p10', 'p12'].map(function (id) {
         var p = c.passes[id], per = p.sessions ? Math.round(p.price / p.sessions) : p.price;
         var off = p.listPrice ? Math.max(0, Math.round((1 - p.price / p.listPrice) * 100)) : 0;
         return { id: id, name: p.name, sessions: p.sessions, price: p.price, listPrice: p.listPrice,
@@ -10849,6 +10995,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var c = config();
       if (passId === 'p4') return Number(c.points.p4) || 0;
       if (passId === 'p8') return Number(c.points.p8) || 0;
+      if (passId === 'p10') return Number(c.points.p10) || 0;
       if (passId === 'p12') return Number(c.points.p12) || 0;
       return 0;
     }
@@ -19091,10 +19238,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var SKEL_HEIGHTS = {
       /* v95: v94 카드(3줄 + 신뢰 지표 + 가격 줄) 기준 폭×글자 크기 전수 재실측(Chromium).
          [보통, 크게, 아주 크게] — 스켈레톤이 실제 카드와 같은 자리를 예약해 목록이 밀리지 않는다. */
-      /* v97: 카드에 '바로 예약' 버튼(44px 터치)이 붙어 한 장이 20px 안팎 높아졌다 — 전수 재실측. */
-      320: [212, 241, 258], 340: [200, 228, 258], 360: [200, 227, 253], 375: [145, 214, 243],
-      390: [143, 205, 243], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 233],
-      1024: [143, 220, 241], 1100: [146, 155, 180], 1200: [146, 155, 180], 1280: [143, 155, 180]
+      /* v97: 카드에 '바로 예약' 버튼(44px 터치)이 붙어 한 장이 20px 안팎 높아졌다 — 전수 재실측.
+         v98: 10회권·설정 추가 뒤 다시 재보니 카드가 4~14px 더 높아져 있던 폭·글자 크기를 바로잡았다
+              (320 보통 +4 · 360 크게 +4 · 1024 크게 +11 · 375·390 아주 크게 +4 · 768 아주 크게 +14 · 1280 아주 크게 +5). */
+      320: [216, 241, 258], 340: [200, 228, 258], 360: [200, 231, 253], 375: [145, 214, 247],
+      390: [143, 205, 247], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 242],
+      1024: [143, 226, 241], 1100: [146, 155, 180], 1200: [146, 155, 180], 1280: [143, 155, 185]
     };
     function bucketOf(width) {
       var w = width || 0;
@@ -21131,7 +21280,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   });
 
   /* ================= 회차권 상품 ================= */
-  var passes = [TT_FEES.passOf('eval')].concat(TT_FEES.passList().map(function (x) {
+  /* v98 · 10회권(p10)은 TT_FEES에 정식 등록했지만, 예약 마법사의 '이번 방문 결제' 목록에는 넣지 않는다.
+     한 번의 방문을 예약하며 900,000원 회차권을 고르게 하면 결제 단위가 섞인다 — 10회권 구매는
+     상품 화면·구매 시트(#p97Pass)에서 하고, 요금표·관리자 요금 콘솔에는 passList로 함께 보인다. */
+  var passes = [TT_FEES.passOf('eval')].concat(TT_FEES.passList().filter(function (x) { return x.id !== 'p10'; }).map(function (x) {
     var row = { id: x.id, name: x.name, sessions: x.sessions, price: x.price, listPrice: x.listPrice,
       per: x.per, tag: x.tag, sub: x.sub, note: '' };
     if (x.id === 'p8') row.best = true;
@@ -22853,6 +23005,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var account = normalizeAccount(loadAccount() || (freshAccountMode ? freshAccount() : seedAccount()));
   /* v82 · 관리자 블록(뒤쪽 스코프)이 계정·선생님 데이터를 읽을 수 있게 getter만 노출한다. */
   try { window.__ttGetAccount82 = function () { return account; }; } catch (e) {}
+  /* v98 · 검증용 — 요금 파라미터(10회권 정식 등록)를 화면 없이 확인한다. */
+  try { window.__ttokttokFees98 = { passes: function () { return TT_FEES.passList(); }, config: function () { return TT_FEES.config(); } }; } catch (e) {}
 
   /* 무료 평가 1인 1회 — 화면마다 조건이 어긋나지 않게 한 곳에서 계산한다.
      · 예약·확정·방문 완료 = 사용
@@ -28827,7 +28981,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#confirmSheet', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -29526,10 +29680,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var btn = $('#suStart'); if (btn) btn.disabled = true;
     var uid = (SU.session && SU.session.user && SU.session.user.id) || TT_AUTH.uid(SU.session);
     var nowIso = new Date().toISOString();
+    /* v98 · 카카오로 처음 온 사람이 고른 역할로 가입한다(고르지 않았으면 보호자). */
+    var rk98 = (KAKAO98.pending && ROLE_DEF[KAKAO98.pending.role]) ? KAKAO98.pending.role : 'customer';
     var row = {
       id: 'usr_' + String(uid).replace(/-/g, '').slice(0, 12),
       auth_uid: uid,
-      role: 'customer',
+      role: rk98,
       name: name,
       phone: SU.phone || null,
       phone_verified_at: nowIso,
@@ -29560,7 +29716,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         consents.forEach(function (c) { c.user_id = userId; c.phone_masked = suMask(SU.phone); });
         return TT_AUTH.rest('/consent_records', 'POST', consents, 'return=minimal')
           .catch(function () { return null; })   /* 동의 기록 실패는 로그인을 막지 않되, 콘솔에 남긴다 */
-          .then(function () { ttFinishLogin(name, SU.phone, 'customer', false); });
+          .then(function () { ttFinishLogin(name, SU.phone, rk98, false); });
       })
       .catch(function (err) {
         SU.busy = false;
@@ -29571,6 +29727,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function ttFinishLogin(name, phone, roleKey, existing) {
     var rk = ROLE_DEF[roleKey] ? roleKey : 'customer';
+    /* v98 · 카카오로 시작한 사람 — 계정에 카카오 연결을 남긴다(이 기기, 30일 신뢰). */
+    try {
+      if (KAKAO98.pending && KAKAO98.pending.profile && KAKAO98.pending.profile.id) {
+        var kp = KAKAO98.pending.profile;
+        kakaoSave98({
+          id: kp.id, nickname: kp.nickname || name || '',
+          phone: String(phone || '').replace(/[^0-9]/g, ''), role: rk,
+          linkedAt: new Date().toISOString(),
+          trustUntil: new Date(Date.now() + 30 * 86400000).toISOString()
+        });
+        KAKAO98.pending = null;
+      }
+    } catch (e) {}
     try { if (account && account.profile && name) { account.profile.name = name; saveAccount(); } } catch (e) {}
     if (phone) { try { SafeStorage.setItem(PHONE_KEY, phone); } catch (e) {} }
     saveSignup(phone || '', rk);
@@ -30005,6 +30174,386 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     openGate();
   }
 
+  /* ===================================================================
+     v98 · 확인 시트 — 로그아웃·회원 탈퇴처럼 되돌리기 어려운 동작 앞에 한 번 더 묻는다.
+     =================================================================== */
+  var CF98 = { onOk: null };
+  function askConfirm98(opts) {
+    var o = opts || {};
+    CF98.onOk = typeof o.onOk === 'function' ? o.onOk : null;
+    var t = $('#confirmTitle'), d = $('#confirmDesc'), n = $('#confirmNote'), okb = $('#confirmOk98');
+    if (t) t.textContent = o.title || '계속할까요?';
+    if (d) { d.textContent = o.desc || ''; d.hidden = !o.desc; }
+    if (n) { n.textContent = o.note || ''; n.hidden = !o.note; }
+    if (okb) {
+      okb.textContent = o.ok || '확인';
+      okb.classList.remove('btn-navy', 'btn-outline', 'is-danger');
+      okb.classList.add(o.danger ? 'is-danger' : 'btn-navy');
+    }
+    try { openSheetEl('#confirmSheet'); } catch (e) {}
+    try { if (okb) okb.focus({ preventScroll: true }); } catch (e) {}
+    return true;
+  }
+  function confirmClose98() { CF98.onOk = null; try { closeSheetEl('#confirmSheet'); } catch (e) {} }
+  function confirmRun98() {
+    var fn = CF98.onOk;
+    CF98.onOk = null;
+    try { closeSheetEl('#confirmSheet'); } catch (e) {}
+    if (fn) { try { fn(); } catch (e) { try { console.warn('[똑똑쌤] 확인 동작 실패', e); } catch (e2) {} } }
+  }
+  try { window.__ttConfirm98 = { ask: askConfirm98, close: confirmClose98, run: confirmRun98 }; } catch (e) {}
+
+  /* v98 · 내 정보 수정 — 역할에 따라 보호자 계정 또는 선생님 프로필에 저장한다. */
+  function profile98() {
+    var rk = (typeof role === 'string' && ROLE_DEF[role]) ? role : 'customer';
+    if (rk === 'therapist') {
+      var p = partner || {};
+      return {
+        role: 'therapist',
+        name: p.name || '',
+        phone: p.phone || '',
+        address: ((p.province || '') + ' ' + ((p.districts || [])[0] || '')).trim(),
+        label: { name: '이름', phone: '연락처', address: '활동 지역' },
+        note: '선생님 프로필에 저장돼요. 활동 지역은 내 정보의 활동 지역에서 시·군·구까지 바꿀 수 있어요.'
+      };
+    }
+    if (rk === 'admin') {
+      return {
+        role: 'admin',
+        name: TT_BIZ.ceo,
+        phone: TT_BIZ.phone,
+        address: TT_BIZ.address,
+        label: { name: '담당자', phone: '문의 번호', address: '사업장 주소' },
+        note: '관리자 화면은 사업자 정보의 담당자·문의 번호를 써요.'
+      };
+    }
+    var pr = (account && account.profile) || {};
+    var phone = pr.phone || '';
+    if (!phone) { try { phone = SafeStorage.getItem(PHONE_KEY) || ''; } catch (e) {} }
+    if (!phone) { try { var sg = readSignup(); phone = (sg && sg.phone) || ''; } catch (e) {} }
+    return {
+      role: 'customer',
+      name: pr.name || '현수',
+      phone: phone,
+      address: pr.address || '',
+      label: { name: '이름', phone: '연락처', address: '기본 방문 주소' },
+      note: '예약할 때 이 이름과 연락처를 써요.'
+    };
+  }
+  function setProfile98(patch) {
+    var p = patch || {}, rk = (typeof role === 'string' && ROLE_DEF[role]) ? role : 'customer';
+    if (rk === 'therapist') {
+      if (p.name) partner.name = p.name;
+      if (typeof p.phone !== 'undefined') partner.phone = p.phone;
+      if (typeof p.address !== 'undefined') partner.currentDong = p.address;
+      var okP = savePartner() !== false;
+      try { if (okP) renderTpHead(); } catch (e) {}
+      return okP;
+    }
+    if (rk === 'admin') return true;
+    if (!account.profile) account.profile = { name: '현수' };
+    if (p.name) account.profile.name = p.name;
+    if (typeof p.phone !== 'undefined') account.profile.phone = p.phone;
+    if (typeof p.address !== 'undefined') account.profile.address = p.address;
+    if (p.phone) { try { SafeStorage.setItem(PHONE_KEY, p.phone); } catch (e) {} }
+    var okC = saveAccount() !== false;
+    try {
+      var nm = $('#mpName'), hl = $('#headerUserLine');
+      if (nm) nm.textContent = currentAccountName();
+      if (hl && role === 'customer') hl.textContent = '전국 방문 · 검증 재활 쌤';
+    } catch (e) {}
+    return okC;
+  }
+  try {
+    window.__ttToast98 = toast;   /* v98 설정 시트(별도 스코프)가 같은 토스트를 쓴다 */
+    window.__ttProfile98 = { get: profile98, set: setProfile98 };
+    window.__ttLogout98 = doLogout;
+    window.__ttWipe98 = ttWipe98;
+    window.__ttKakaoSync98 = function () {
+      try { if (window.__ttSettings98 && window.__ttSettings98.sync) window.__ttSettings98.sync(); } catch (e) {}
+    };
+  } catch (e) {}
+
+  /* ===================================================================
+     v98 · 카카오 로그인 (카카오 JavaScript SDK · 공개 JavaScript 키만 쓴다)
+     ─────────────────────────────────────────────────────────────────
+     · REST/Admin 시크릿 키는 클라이언트에 넣지 않는다. JS SDK 로그인은
+       브라우저에서 바로 액세스 토큰을 받고(팝업), 막히면 같은 탭 이동으로 이어 간다.
+     · SDK는 누를 때만 불러온다(부팅 시 외부 요청 0 유지).
+     · 카카오로 처음 온 사람: 역할(보호자/선생님) 선택 → 휴대폰 본인확인 1회 →
+       이 기기 신뢰 30일. 사용자·동의 기록은 이 기기에만 남긴다(서버 없음).
+     =================================================================== */
+  var KAKAO98 = {
+    key: 'd1425671c21567acb70343849b59d492',   /* JavaScript 키(공개·도메인 제한) */
+    sdk: 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js',
+    store: 'ttokttok_kakao_v1',
+    link: null, pending: null, busy: false, loaded: false, roleShown: false
+  };
+  function kakaoRead98() {
+    if (KAKAO98.link) return KAKAO98.link;
+    try {
+      var raw = SafeStorage.getItem(ttDataKey(KAKAO98.store));
+      if (raw) KAKAO98.link = JSON.parse(raw);
+    } catch (e) { KAKAO98.link = null; }
+    return KAKAO98.link;
+  }
+  function kakaoSave98(obj) {
+    KAKAO98.link = obj || null;
+    try {
+      if (obj) SafeStorage.setItem(ttDataKey(KAKAO98.store), JSON.stringify(obj));
+      else SafeStorage.removeItem(ttDataKey(KAKAO98.store));
+    } catch (e) {}
+    try { window.__ttokttokKakao98 = kakaoRead98(); } catch (e) {}
+    return KAKAO98.link;
+  }
+  function kakaoLinked98() {
+    var k = kakaoRead98();
+    return !!(k && k.id);
+  }
+  function kakaoScript98(cb) {
+    if (window.Kakao && window.Kakao.init) { cb(true); return; }
+    var done = false;
+    var finish = function (ok) { if (done) return; done = true; cb(!!ok); };
+    var old = document.getElementById('kakaoSdk98');
+    if (old) { old.addEventListener('load', function () { finish(true); }); old.addEventListener('error', function () { finish(false); }); return; }
+    var sc = document.createElement('script');
+    sc.id = 'kakaoSdk98';
+    sc.src = KAKAO98.sdk;
+    sc.addEventListener('load', function () { finish(true); });
+    sc.addEventListener('error', function () { finish(false); });
+    (document.head || document.body).appendChild(sc);
+  }
+  function kakaoInit98() {
+    try {
+      if (!window.Kakao || !window.Kakao.init) return false;
+      if (!window.Kakao.isInitialized || !window.Kakao.isInitialized()) window.Kakao.init(KAKAO98.key);
+      KAKAO98.loaded = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  function kakaoFail98(msg) {
+    KAKAO98.busy = false;
+    var b = $('#suKakao'); if (b) b.disabled = false;
+    toast(msg);
+  }
+  /* 로그인 시트가 열려 있을 때만 보이는 '카카오로 시작하기' 한 버튼이 모든 진입점이다. */
+  function kakaoStart98(from) {
+    if (KAKAO98.busy) return;
+    KAKAO98.busy = true;
+    var b = $('#suKakao'); if (b) b.disabled = true;
+    KAKAO98.pending = { from: from || 'login', role: '' };
+    toast('카카오 로그인을 준비하고 있어요.');
+    kakaoScript98(function (ok) {
+      if (!ok || !kakaoInit98()) {
+        kakaoFail98('카카오 로그인을 불러오지 못했어요. 잠시 뒤 다시 시도하거나 휴대폰 번호로 시작해 주세요.');
+        return;
+      }
+      try {
+        window.Kakao.Auth.login({
+          scope: 'profile_nickname',
+          success: function () { kakaoProfile98(); },
+          fail: function (err) {
+            var s = String((err && (err.error || err.msg || err.message)) || '');
+            if (/popup|blocked|팝업/i.test(s) || !s) { kakaoRedirect98(); return; }
+            if (/cancel|닫/i.test(s)) { kakaoFail98('카카오 로그인을 취소했어요.'); return; }
+            kakaoFail98('카카오 로그인을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+          }
+        });
+      } catch (e) {
+        kakaoRedirect98();
+      }
+    });
+  }
+  function kakaoRedirect98() {
+    /* 팝업이 막히면 같은 탭으로 — 돌아온 주소의 #access_token 으로 이어 간다. */
+    try {
+      var back = location.origin + location.pathname;
+      window.Kakao.Auth.authorize({ redirectUri: back, scope: 'profile_nickname', response_type: 'token' });
+    } catch (e) {
+      kakaoFail98('카카오 로그인 창을 열지 못했어요. 브라우저의 팝업 차단을 풀고 다시 시도해 주세요.');
+    }
+  }
+  function kakaoProfile98() {
+    try {
+      window.Kakao.API.request({
+        url: '/v2/user/me',
+        success: function (res) {
+          var id = String((res && res.id) || '');
+          if (!id) { kakaoFail98('카카오 계정 정보를 받지 못했어요.'); return; }
+          var acc = (res && res.kakao_account) || {};
+          var nick = String((acc.profile && acc.profile.nickname) || (res.properties && res.properties.nickname) || '').trim();
+          kakaoAfterProfile98({ id: id, nickname: nick.slice(0, 20) });
+        },
+        fail: function () { kakaoFail98('카카오 계정 정보를 받지 못했어요.'); }
+      });
+    } catch (e) { kakaoFail98('카카오 로그인을 마치지 못했어요.'); }
+  }
+  function kakaoAfterProfile98(profile) {
+    KAKAO98.busy = false;
+    var b = $('#suKakao'); if (b) b.disabled = false;
+    var from = (KAKAO98.pending && KAKAO98.pending.from) || 'login';
+    var saved = kakaoRead98();
+    var same = !!(saved && saved.id === profile.id);
+    var link = {
+      id: profile.id, nickname: profile.nickname || (same ? saved.nickname : ''),
+      phone: same ? (saved.phone || '') : '', role: same ? (saved.role || '') : '',
+      linkedAt: new Date().toISOString()
+    };
+    if (from === 'settings') {
+      /* 설정의 '카카오 계정 연결' — 이미 쓰고 있는 계정에 붙인다. */
+      var phone = currentAccountPhone98();
+      link.phone = link.phone || phone;
+      link.role = link.role || (ROLE_DEF[role] ? role : 'customer');
+      kakaoSave98(link);
+      KAKAO98.pending = null;
+      try { if ($('#gateSheet') && $('#gateSheet').classList.contains('is-open')) closeGateSheet(); } catch (e) {}
+      toast((profile.nickname ? profile.nickname + ' 님의 ' : '') + '카카오 계정을 연결했어요.', { ok: true });
+      try { if (window.__ttSettings98 && window.__ttSettings98.sync) window.__ttSettings98.sync(); } catch (e) {}
+      return;
+    }
+    if (same && link.phone && ROLE_DEF[link.role]) {
+      /* 이 기기에서 이미 카카오로 들어온 적이 있다 — 역할·번호를 다시 묻지 않는다. */
+      kakaoSave98(link);
+      var sg = readSignup();
+      if (!sg) {
+        try { ttFinishLogin(link.nickname || currentAccountName(), link.phone, link.role, true); } catch (e) {}
+      } else {
+        try { closeGate(); setRole(link.role, firstScreenOf(link.role)); toast((link.nickname || '') + ' 님, 다시 오셨네요.', { ok: true }); } catch (e) {}
+      }
+      return;
+    }
+    /* 처음 — 역할 선택으로 */
+    KAKAO98.pending = { from: from, role: '', profile: link };
+    kakaoShowRole98(link);
+  }
+  function kakaoReset98() {
+    var box = $('#kakaoRole98');
+    if (box) box.hidden = true;
+    var kb = $('#suKakao'), or = document.querySelector('#gateSheet .kk98-or');
+    if (kb) { kb.hidden = false; kb.disabled = false; }
+    if (or) or.hidden = false;
+    if (KAKAO98.roleShown) {
+      KAKAO98.roleShown = false;
+      try { gateSheetIntent(SU_INTENT || 'signup'); } catch (e) {}
+    }
+    var tip = $('#gateTip');
+    if (tip) tip.hidden = false;
+    KAKAO98.busy = false;
+  }
+  function kakaoShowRole98(link) {
+    var box = $('#kakaoRole98'), flow = $('#signupFlow');
+    if (flow) flow.hidden = true;
+    if (box) box.hidden = false;
+    var kb = $('#suKakao'), or = document.querySelector('#gateSheet .kk98-or');
+    if (kb) kb.hidden = true;
+    if (or) or.hidden = true;
+    KAKAO98.roleShown = true;
+    var t = $('#gateSheetTitle'), d = $('#gateSheetDesc'), tip = $('#gateTip');
+    if (t) t.textContent = '카카오로 시작하기';
+    if (d) d.innerHTML = '처음 한 번만 <b>역할</b>을 고르면 돼요.';
+    if (tip) tip.hidden = true;
+    var lead = $('#kr98Lead');
+    if (lead && link && link.nickname) lead.textContent = '카카오의 ' + link.nickname + ' 님, 반가워요. 역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.';
+    var sc = document.querySelector('#gateSheet .sheet-scroll');
+    if (sc) sc.scrollTop = 0;
+    try { if (box) box.scrollIntoView({ block: 'start' }); } catch (e) {}
+    try { var first = box && box.querySelector('[data-kakao-role]'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function kakaoPickRole98(roleKey) {
+    var p = KAKAO98.pending || {};
+    p.role = roleKey;
+    KAKAO98.pending = p;
+    var box = $('#kakaoRole98');
+    if (box) box.hidden = true;
+    var kb = $('#suKakao'), or = document.querySelector('#gateSheet .kk98-or');
+    if (kb) kb.hidden = true;
+    if (or) or.hidden = true;
+    var tip = $('#gateTip');
+    if (tip) tip.hidden = true;
+    var flow = $('#signupFlow');
+    if (flow) flow.hidden = false;
+    try { SU_INTENT = 'signup'; gateSheetIntent('signup'); } catch (e) {}
+    try { suOpen(1); } catch (e) {}
+    var note = $('#suPhoneNote');
+    if (note) note.innerHTML = '카카오로 처음 오셨네요. <b>휴대폰 본인확인</b>만 하면 ' + (roleKey === 'therapist' ? '선생님' : '보호자') + ' 화면으로 시작해요.';
+    try { var ph = $('#suPhone'); if (ph) ph.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function kakaoCancelRole98() {
+    KAKAO98.pending = null;
+    kakaoReset98();
+    var flow = $('#signupFlow');
+    if (flow) flow.hidden = false;
+    try { suOpen(1); } catch (e) {}
+  }
+  function currentAccountPhone98() {
+    var p = '';
+    try { p = SafeStorage.getItem(PHONE_KEY) || ''; } catch (e) {}
+    if (!p) { try { var sg = readSignup(); p = (sg && sg.phone) || ''; } catch (e) {} }
+    if (!p) { try { p = (account && account.profile && account.profile.phone) || ''; } catch (e) {} }
+    return String(p || '').replace(/[^0-9]/g, '');
+  }
+  function kakaoUnlink98() {
+    var k = kakaoRead98();
+    if (!k) return false;
+    kakaoSave98(null);
+    try { toast('카카오 계정 연결을 해제했어요.'); } catch (e) {}
+    try { if (window.__ttSettings98 && window.__ttSettings98.sync) window.__ttSettings98.sync(); } catch (e) {}
+    return true;
+  }
+  /* 카카오 리다이렉트(#access_token=...)로 돌아온 경우 — 이어서 프로필을 받는다. */
+  function kakaoBoot98() {
+    var h = '';
+    try { h = String(location.hash || ''); } catch (e) { h = ''; }
+    if (h.indexOf('access_token=') === -1) return false;
+    var token = '';
+    try {
+      h.replace(/^#/, '').split('&').forEach(function (kv) {
+        var i = kv.indexOf('=');
+        if (i > 0 && kv.slice(0, i) === 'access_token') token = decodeURIComponent(kv.slice(i + 1));
+      });
+    } catch (e) { token = ''; }
+    if (!token) return false;
+    try { history.replaceState(null, '', location.origin + location.pathname + location.search); } catch (e) {}
+    try { openGateSheet('signup'); } catch (e) {}
+    kakaoScript98(function (ok) {
+      if (!ok || !kakaoInit98()) { kakaoFail98('카카오 로그인을 마치지 못했어요. 다시 시도해 주세요.'); return; }
+      try {
+        window.Kakao.Auth.setAccessToken(token);
+        kakaoProfile98();
+      } catch (e) { kakaoFail98('카카오 로그인을 마치지 못했어요. 다시 시도해 주세요.'); }
+    });
+    return true;
+  }
+  try {
+    window.__ttokttokKakao98 = {
+      version: 'v98', start: kakaoStart98, linked: kakaoLinked98, link: kakaoRead98,
+      unlink: kakaoUnlink98, pickRole: kakaoPickRole98, boot: kakaoBoot98,
+      afterProfile: kakaoAfterProfile98, showRole: kakaoShowRole98, reset: kakaoReset98
+    };
+  } catch (e) {}
+  /* 회원 탈퇴 — 이 기기의 똑똑쌤 키만 지운다(다른 사이트 데이터는 건드리지 않는다). */
+  function ttWipe98() {
+    var removed = 0;
+    try {
+      var ls = window.localStorage;
+      var keys = [];
+      for (var i = 0; i < ls.length; i++) keys.push(ls.key(i));
+      keys.forEach(function (k) {
+        if (!k) return;
+        if (k.indexOf('ttokttok') === 0 || k.indexOf('ttokttok_test:') === 0) { try { ls.removeItem(k); removed += 1; } catch (e) {} }
+      });
+    } catch (e) {}
+    try {
+      var ss = window.sessionStorage;
+      var sk = [];
+      for (var j = 0; j < ss.length; j++) sk.push(ss.key(j));
+      sk.forEach(function (k) { if (k && k.indexOf('ttokttok') === 0) { try { ss.removeItem(k); } catch (e) {} } });
+    } catch (e) {}
+    KAKAO98.link = null;
+    try { window.__ttokttokWipe98 = { removed: removed, at: Date.now() }; } catch (e) {}
+    return removed;
+  }
+
   /* ================= 시작 화면 시트 · 서비스 지역 ================= */
   var REGION_KEY = 'ttokttok_region_v1';
   var REGION_NOTICE_KEY = 'ttokttok_region_notice_v1';
@@ -30046,6 +30595,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function openGateSheet(intent) {
     var sheet = $('#gateSheet');
     if (!sheet) return;
+    try { kakaoReset98(); } catch (e) {}
     if (authReal() && intent) gateSheetIntent(intent);
     else if (authReal() && !intent) gateSheetIntent(SU_INTENT);
     /* v61 · 문자 인증 모드에서는 3단계 가입 흐름을 먼저 보여 준다.
@@ -30702,6 +31252,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (c.contains('su-input')) return 54;
     if (c.contains('input')) return 52;
     if (c.contains('btn')) return c.contains('btn-sm') ? 44 : 52;
+    if (c.contains('kk98-btn')) return 52;   /* v98 · 카카오 로그인 버튼(카카오 가이드 52px) */
     if (c.contains('mp-row') || c.contains('mp-guide-link') || c.contains('mp-consult')) return 44;
     var par = el.parentElement;
     if (par && par.classList && par.classList.contains('mp-meta')) return 56;
@@ -31030,6 +31581,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       openPartner('apply');
       return;
     }
+    if (e.target.closest('#suKakao')) { kakaoStart98('login'); return; }
+    var krBtn = e.target.closest('[data-kakao-role]');
+    if (krBtn) { kakaoPickRole98(krBtn.getAttribute('data-kakao-role')); return; }
+    if (e.target.closest('#kr98Back')) { kakaoCancelRole98(); return; }
+    if (e.target.closest('#confirmOk98')) { confirmRun98(); return; }
+    if (e.target.closest('[data-confirm-cancel]') || (e.target.id === 'confirmSheet')) { confirmClose98(); return; }
     if (e.target.closest('#suSend')) { suSend(); return; }
     if (e.target.closest('#suVerify')) { suVerify(); return; }
     if (e.target.closest('#suResend')) { suSend(); return; }
@@ -31099,7 +31656,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
 
     var logoutBtn = e.target.closest('[data-logout]');
-    if (logoutBtn) { doLogout(); return; }
+    if (logoutBtn) {
+      /* v98 · 되돌리기 어려운 동작은 확인 시트를 거친다. */
+      askConfirm98({
+        title: '로그아웃할까요?',
+        desc: '역할 선택 화면으로 돌아가요. 이 기기에 저장된 예약·회차권·일지는 그대로 남아 있어요.',
+        ok: '로그아웃',
+        onOk: doLogout
+      });
+      return;
+    }
 
     var partnerBtn = e.target.closest('[data-partner]');
     if (partnerBtn) {
@@ -39739,7 +40305,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (/간호/.test(s)) return 'RN';
     return 'PT';
   }
-  var TT97_PASS = { passId: 'p10', name: '10회권', sessions: 10, price: 900000, per: 90000, pointPct: 0.05, validDays: 90 };
+  /* v98 · 10회권은 이제 TT_FEES.passList 정식 항목이다 — v97 시트는 그 값을 그대로 읽는다(값은 한 곳). */
+  var TT97_PASS = (function () {
+    var f = TT_FEES.passOf('p10') || { name: '10회권', sessions: 10, price: 900000, perValue: 90000 };
+    return { passId: 'p10', name: f.name, sessions: f.sessions, price: f.price, per: f.perValue,
+      pointPct: TT_FEES.pointRateOf('p10'), validDays: TT_FEES.get('passValidDays', 90) };
+  })();
   TT97_PASS.points = Math.round(TT97_PASS.price * TT97_PASS.pointPct);
 
   var TT97 = (function () {
@@ -41952,6 +42523,228 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       sync: syncAll
     };
   } catch (e) {}
+})();
+
+/* =====================================================================
+   v98 · 전 역할 공통 설정 — 보호자·선생님·관리자 모두 같은 시트를 쓴다.
+   · 내 정보 수정(이름·연락처·기본 방문 주소)
+   · 알림 설정 3개(예약·1:1 채팅·공지/혜택) — 이 기기에 저장
+   · 계정 및 로그인(휴대폰 인증 · 카카오 연결/해제 · 로그아웃 · 회원 탈퇴)
+   · 앱 정보(알림함·공지사항·약관·고객센터·버전)
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (!document.getElementById('settingsSheet')) return;
+  var NOTI_KEY = 'ttokttok_notif_prefs_v1';
+  var NOTI_DEFAULT = { booking: true, chat: true, notice: false };
+  var TONE_LABEL = { customer: '보호자', therapist: '선생님', admin: '관리자' };
+
+  function $(id) { return document.getElementById(String(id).replace('#', '')); }
+  function txt(el, v) { if (el) el.textContent = String(v == null ? '' : v); }
+  function toast(msg, opt) { try { if (window.__ttToast98) window.__ttToast98(msg, opt); } catch (e) {} }
+
+  /* 저장이 막힌 브라우저(사생활 보호 모드 등)에서도 이번 화면에서는 토글이 그대로 동작하도록
+     메모리 사본을 함께 둔다 — 저장은 되면 하고, 안 되면 이 화면 안에서만 유지한다. */
+  var NOTI_MEM = null;
+  function readNoti() {
+    if (NOTI_MEM) return { booking: NOTI_MEM.booking, chat: NOTI_MEM.chat, notice: NOTI_MEM.notice };
+    var out = { booking: NOTI_DEFAULT.booking, chat: NOTI_DEFAULT.chat, notice: NOTI_DEFAULT.notice };
+    try {
+      var raw = window.localStorage.getItem(NOTI_KEY);
+      if (raw) {
+        var o = JSON.parse(raw) || {};
+        ['booking', 'chat', 'notice'].forEach(function (k) { if (typeof o[k] === 'boolean') out[k] = o[k]; });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function writeNoti(o) {
+    NOTI_MEM = { booking: !!o.booking, chat: !!o.chat, notice: !!o.notice };
+    try { window.localStorage.setItem(NOTI_KEY, JSON.stringify(NOTI_MEM)); } catch (e) {}
+    try { window.__ttokttokNoti98 = { prefs: readNoti(), at: Date.now() }; } catch (e) {}
+  }
+  function paintNoti() {
+    var o = readNoti();
+    var list = document.querySelectorAll('#settingsSheet [data-set-noti]');
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i].getAttribute('data-set-noti');
+      list[i].setAttribute('aria-checked', o[k] ? 'true' : 'false');
+    }
+  }
+  function maskPhone(p) {
+    var d = String(p || '').replace(/[^0-9]/g, '');
+    if (d.length < 7) return '010-••••-5678';
+    return d.slice(0, 3) + '-••••-' + d.slice(-4);
+  }
+  function rawPhone(p) {
+    var d = String(p || '').replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    return d;
+  }
+  function fmtPhoneInput(v) {
+    var d = String(v || '').replace(/[^0-9]/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function kakao() { return window.__ttokttokKakao98 || {}; }
+
+  function sync() {
+    var P = (window.__ttProfile98 && window.__ttProfile98.get) ? window.__ttProfile98.get() : null;
+    if (!P) return;
+    var who = TONE_LABEL[P.role] || '보호자';
+    txt($('setWho98'), who + ' 화면의 내 정보·알림·계정을 여기서 바꿔요.');
+    txt($('setMeLabel98'), P.label.name);
+    txt($('setName'), P.name || '이름 없음');
+    txt($('setPhone'), maskPhone(P.phone));
+    txt($('setAddrLabel98'), P.label.address);
+    txt($('setAddr'), P.address || '등록 안 함');
+    txt($('setInputAddrLabel98'), P.label.address);
+    txt($('setMeNote98'), P.note);
+    var inp = $('setInputName98'); if (inp) inp.placeholder = P.role === 'therapist' ? '예: 박서준' : '예: 김순자';
+    var stt = $('setPhoneState98');
+    if (stt) txt(stt, P.phone ? '인증됨' : '인증 안 됨');
+    var k = kakao().link ? kakao().link() : null;
+    var ks = $('setKakaoState98'), kl = $('setKakaoLabel98'), kr = $('setKakaoRow');
+    if (k && k.id) {
+      txt(ks, (k.nickname ? k.nickname + ' · ' : '') + '연결됨');
+      txt(kl, '카카오 계정 연결 해제');
+      if (kr) kr.setAttribute('data-kakao-state', 'linked');
+    } else {
+      txt(ks, '연결 안 됨');
+      txt(kl, '카카오 계정 연결');
+      if (kr) kr.setAttribute('data-kakao-state', 'none');
+    }
+    var c = $('setNotifCount'), src = $('mpNotifCount');
+    if (c && src) txt(c, String(src.textContent || '0').trim() || '0');
+    var ver = $('setVer98'), meta = document.querySelector('meta[name="app-version"]');
+    if (ver) txt(ver, '똑똑쌤 ' + ((meta && meta.getAttribute('content')) || 'v98') + ' · 화면 표시와 알림 설정은 이 기기에 저장돼요.');
+    paintNoti();
+  }
+  function openEdit() {
+    var P = (window.__ttProfile98 && window.__ttProfile98.get) ? window.__ttProfile98.get() : null;
+    if (!P) return;
+    var box = $('setEditForm'); if (!box) return;
+    box.hidden = false;
+    var n = $('setInputName98'), ph = $('setInputPhone98'), ad = $('setInputAddr98');
+    if (n) n.value = P.name || '';
+    if (ph) ph.value = rawPhone(P.phone);
+    if (ad) ad.value = P.address || '';
+    var t = $('setEditToggle'); if (t) t.setAttribute('aria-expanded', 'true');
+    var err = $('setEditErr98'); if (err) err.textContent = '';
+    try { if (n) n.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeEdit() {
+    var box = $('setEditForm'); if (box) box.hidden = true;
+    var t = $('setEditToggle'); if (t) t.setAttribute('aria-expanded', 'false');
+    var err = $('setEditErr98'); if (err) err.textContent = '';
+  }
+  function saveEdit() {
+    var P = (window.__ttProfile98 && window.__ttProfile98.get) ? window.__ttProfile98.get() : { role: 'customer' };
+    var n = $('setInputName98'), ph = $('setInputPhone98'), ad = $('setInputAddr98'), err = $('setEditErr98');
+    var name = String((n && n.value) || '').replace(/\s+/g, ' ').trim();
+    var phoneD = String((ph && ph.value) || '').replace(/[^0-9]/g, '');
+    var addr = String((ad && ad.value) || '').trim();
+    if (name.length < 2) { if (err) err.textContent = '이름을 두 글자 이상 넣어 주세요.'; if (n) n.classList.add('is-error'); return false; }
+    if (n) n.classList.remove('is-error');
+    if (P.role !== 'admin') {
+      if (phoneD.length < 10) { if (err) err.textContent = '연락처를 정확히 넣어 주세요.'; if (ph) ph.classList.add('is-error'); return false; }
+      if (ph) ph.classList.remove('is-error');
+    }
+    if (err) err.textContent = '';
+    var ok = true;
+    try { ok = (window.__ttProfile98 && window.__ttProfile98.set) ? window.__ttProfile98.set({ name: name, phone: phoneD, address: addr }) !== false : false; } catch (e) { ok = false; }
+    if (!ok) { if (err) err.textContent = '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; return false; }
+    closeEdit();
+    sync();
+    try { toast('내 정보를 저장했어요.', { ok: true }); } catch (e) {}
+    try { window.__ttokttokProfile98 = { name: name, phone: phoneD, address: addr, at: Date.now() }; } catch (e) {}
+    return true;
+  }
+  function askLeave() {
+    var c = window.__ttConfirm98;
+    if (!c) return;
+    c.ask({
+      title: '회원 탈퇴할까요?',
+      desc: '이 기기에 저장된 예약·회차권·일지·상담 기록이 모두 지워져요. 탈퇴 후에는 되돌릴 수 없어요.',
+      note: '결제한 회차권의 남은 횟수와 환불은 고객센터(031-919-8577)로 문의해 주세요.',
+      ok: '탈퇴하기',
+      danger: true,
+      onOk: function () {
+        try { if (window.__ttWipe98) window.__ttWipe98(); } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + '?bye=1&fresh=1'); } catch (e) { location.href = location.pathname + '?bye=1&fresh=1'; return; }
+        location.reload();
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-settings-open]')) {
+      try { if (window.__ttokttokSheets) window.__ttokttokSheets.open('#settingsSheet'); } catch (er) {}
+      setTimeout(sync, 0);
+      return;
+    }
+    if (t.closest('#mpSettings')) { setTimeout(sync, 0); return; }
+    if (t.closest('#setEditToggle')) { var box = $('setEditForm'); if (box && box.hidden) openEdit(); else closeEdit(); return; }
+    if (t.closest('#setEditCancel98')) { closeEdit(); return; }
+    var sw = t.closest('[data-set-noti]');
+    if (sw) {
+      var key = sw.getAttribute('data-set-noti');
+      var o = readNoti();
+      o[key] = !o[key];
+      writeNoti(o);
+      paintNoti();
+      try { toast((key === 'booking' ? '예약 알림' : key === 'chat' ? '1:1 채팅 알림' : '공지·혜택 알림') + (o[key] ? '을 켰어요.' : '을 껐어요.')); } catch (er) {}
+      return;
+    }
+    if (t.closest('#setKakaoRow')) {
+      var K = kakao();
+      if (K.linked && K.linked()) {
+        var c2 = window.__ttConfirm98;
+        if (c2) c2.ask({
+          title: '카카오 계정 연결을 해제할까요?',
+          desc: '이 기기에서 카카오 연결만 끊어요. 휴대폰 인증으로 계속 쓸 수 있고, 다음에 다시 연결할 수 있어요.',
+          ok: '연결 해제',
+          onOk: function () { if (K.unlink) K.unlink(); sync(); }
+        });
+      } else if (K.start) {
+        K.start('settings');
+      }
+      return;
+    }
+    if (t.closest('#setLeave98')) { askLeave(); return; }
+    if (t.closest('#setNotice98')) {
+      try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#settingsSheet'); } catch (er) {}
+      setTimeout(function () {
+        var tabBtn = document.querySelector('.tabbar .tabbtn[data-tab="chat"]');
+        if (tabBtn) { try { tabBtn.click(); } catch (er) {} }
+        var sec = document.getElementById('chat94Notices');
+        if (sec) { try { sec.scrollIntoView({ block: 'center' }); } catch (er) {} }
+      }, 140);
+      return;
+    }
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'setEditForm') { e.preventDefault(); saveEdit(); }
+  }, true);
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.id) return;
+    if (el.id === 'setInputPhone98') { el.value = fmtPhoneInput(el.value); el.classList.remove('is-error'); }
+    if (el.id === 'setInputName98') el.classList.remove('is-error');
+  }, true);
+  window.addEventListener('load', function () {
+    try { sync(); } catch (e) {}
+    try {
+      if (/[?&]bye=1\b/.test(String(location.search || ''))) {
+        toast('회원 탈퇴가 완료됐어요. 그동안 함께해서 고마웠어요.', { ok: true });
+      }
+    } catch (e) {}
+  });
+  try { window.__ttSettings98 = { sync: sync, openEdit: openEdit, saveEdit: saveEdit, noti: readNoti, version: 'v98' }; } catch (e) {}
 })();
 </script>
 </body>
