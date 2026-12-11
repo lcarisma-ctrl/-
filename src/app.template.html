@@ -7168,6 +7168,8 @@ nav.tabbar[data-mode="customer"] .tab-ico svg{width:22px;height:22px}
 .ch102-unread{display:inline-flex;align-items:center;height:20px;margin-left:6px;padding:0 7px;border-radius:var(--r-pill);
   background:var(--blue);color:var(--on-dark);font-size:var(--fs-10h);font-weight:800;letter-spacing:0;vertical-align:2px}
 #screen-chat .ch102-note{margin:10px 2px 0}
+/* 넓은 화면에서는 대화 목록을 읽기 좋은 폭으로 — 한 줄이 화면 끝까지 늘어지지 않게 */
+@media(min-width:768px){#screen-chat{max-width:760px;margin-left:auto;margin-right:auto}}
 
 /* 17) v102 · 방문 일지 — 시점 전환을 머리로 올려 세그먼트 두 줄을 한 줄로 · 카드 간격 12px · 하단 여유 */
 #screen-journal{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
