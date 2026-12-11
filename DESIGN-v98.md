@@ -17,17 +17,31 @@
 | 항목 | 값 | 확인 |
 | --- | --- | --- |
 | 카카오 로그인 사용 설정 | **ON** | 제품 설정 > 카카오 로그인 > 일반 · "성공적으로 반영되었습니다" |
-| 카카오 로그인 리다이렉트 URI | `https://lcarisma-ctrl.github.io/-/` · `https://lcarisma-ctrl.github.io/` · `http://localhost:8080/` | 플랫폼 키 > REST API 키 > 수정 화면에서 3개 등록·저장, 재진입해 3개 유지 확인 |
+| 카카오 로그인 리다이렉트 URI | `https://lcarisma-ctrl.github.io/-/` · `https://lcarisma-ctrl.github.io/` · `http://localhost:8080/` | **플랫폼 키가 각각 자기 목록을 가진다** — REST 키(6157694)와 **JavaScript 키(6157693) 양쪽에 3개를 모두 등록**해야 한다. JS 키 쪽이 비어 있어 실제 로그인에서 `KOE006(등록하지 않은 리다이렉트 URI)`가 났고, JS 키에 3개를 넣고 나서 통과했다 |
 | 동의항목 | 닉네임(`profile_nickname`) **선택 동의** (동의 목적: 예약한 방문 운동 안내와 화면 표시 이름) | 동의항목 화면 상태 "선택 동의" |
 | JavaScript SDK 도메인 | `https://lcarisma-ctrl.github.io` · `http://localhost` · `http://127.0.0.1` · `http://localhost:8080` · `http://127.0.0.1:8080` (지도 키 때 등록) | 플랫폼 키 화면 |
 | 클라이언트 시크릿 | **ON(기본값)** — 그래서 REST 토큰 교환은 서버 없이 못 한다 → JS SDK 로그인만 쓴다 | REST 키 수정 화면 |
+
+### 서버 — 인가코드 → 토큰 교환 중계 (`/api/kakao/token`)
+
+카카오 JS SDK 2.7은 **팝업 로그인(`Kakao.Auth.login`)을 없앴고**(2.6·2.7 모두 `undefined` 확인), 인가코드 리다이렉트만 남겼다. 인가코드를 토큰으로 바꾸려면 클라이언트 시크릿이 필요한데 그 값을 정적 페이지에 둘 수 없어, 국내 서버에 중계를 하나 붙였다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 서버 | `49-247-132-133.sslip.io` (문자 인증 중계와 같은 서버) · `127.0.0.1:8123` |
+| 코드 | `/opt/kakao-auth/app.py` (파이썬 표준 라이브러리만) · systemd `ttokttok-kakao.service` · `EnvironmentFile=/opt/kakao-auth/.env`(600, 시크릿은 여기에만) |
+| nginx | `location /api/kakao/ { proxy_pass http://127.0.0.1:8123; }` (문자 중계 `/api/`보다 구체 경로라 먼저 잡힌다) |
+| 엔드포인트 | `GET /api/kakao/health` · `POST /api/kakao/token {code, redirect_uri}` → `{ok, id, nickname}` |
+| 안전장치 | redirect_uri 화이트리스트(3개) · 코드 형식 검사 · IP당 분당 12회 · CORS는 앱 출처만 · 액세스 토큰은 응답·로그에 남기지 않음 |
+| 시크릿 | REST API 키와 클라이언트 시크릿은 서버 `.env`에만. 앱 코드·저장소·테스트에는 없다(`V98-06`) |
 
 ### 앱 쪽 구현
 
 - `#gateSheet` 1단계 맨 위에 `#suKakao` (`.kk98-btn`, 52px, `--kakao`/`--on-kakao`) → 그 아래 `또는 휴대폰 번호로` 구분선 → 기존 번호 칸.
 - SDK(`https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js`)는 **누를 때만** 불러온다(부팅 시 외부 요청 0, `#kakaoSdk98`).
 - `Kakao.init(JavaScript 키)` → `Kakao.Auth.login({scope:'profile_nickname'})` → `Kakao.API.request('/v2/user/me')`로 `id`·닉네임.
-  - 팝업이 막히면 `Kakao.Auth.authorize({redirectUri, response_type:'token'})`로 같은 탭 이동, 돌아온 `#access_token`을 `kakaoBoot98()`이 이어받는다.
+  - 로그인 시작은 `Kakao.Auth.authorize({redirectUri: location.origin+location.pathname, scope:'profile_nickname'})` — 카카오 인가 화면으로 이동하고, 돌아오면 주소에 `?code=`가 붙는다.
+  - `kakaoBootWhenReady98()`이 앱 부팅(`__ttokttokBooted`)을 기다렸다가 `kakaoBoot98()`을 한 번 실행 → `POST /api/kakao/token`으로 토큰 교환·프로필 조회 → `카카오의 ○○ 님` 역할 선택 → 휴대폰 본인확인. 코드는 쓰는 즉시 주소에서 지운다. (부팅 전에 실행하면 시작 시트를 못 열어 코드가 주소에 남던 문제를 이 대기로 고쳤다.)
 - **비밀키 없음**: REST API 키(`62a979…`)·Admin 키·클라이언트 시크릿은 앱 코드에 넣지 않는다(검사 `V98-06`).
 - 처음 온 사람 → `#kakaoRole98`(보호자/선생님) → 고른 역할을 `suStart`가 `rk98`로 읽어 가입 행 `role`과 `ttFinishLogin`에 그대로 쓴다 → 휴대폰 인증 1회.
 - 연결 정보는 이 기기에만(`ttokttok_kakao_v1`: id·닉네임·번호·역할·linkedAt·trustUntil 30일). 설정의 `카카오 계정 연결/해제`가 이 값을 읽고 지운다(해제는 이 기기에서만).

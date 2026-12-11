@@ -525,7 +525,8 @@ ScheduleHistory = [{ at, by, action:'create|update|exception', before, after, no
   회원 탈퇴 `__ttWipe98`(이 기기의 `ttokttok*` 키만) → `?bye=1&fresh=1` 재진입 → 완료 토스트(`__ttToast98`).
 - **요금**: `TT_FEES.DEFAULTS.passes.p10`·`points.p10`·`passList()`(p1·p4·p8·p10·p12), `passOf('p10')` → v97 구매 시트 `TT97_PASS`가 이 값을 읽는다.
   예약 마법사 `passes`는 `passList().filter(x => x.id !== 'p10')` — 결제 단위(단건 방문 vs 10회권 구매)를 섞지 않는다.
-- **카카오디벨로퍼스(앱 1689224)**: 카카오 로그인 ON · 리다이렉트 URI 3개 · 닉네임 선택 동의 · 클라이언트 시크릿 ON(그래서 JS SDK만).
+- **카카오디벨로퍼스(앱 1689224)**: 카카오 로그인 ON · **REST 키·JavaScript 키 양쪽에** 리다이렉트 URI 3개(플랫폼 키마다 자기 목록) · 닉네임 선택 동의 · 클라이언트 시크릿 ON(그래서 JS SDK + 서버 교환).
+- **카카오 토큰 중계**: `49-247-132-133.sslip.io/api/kakao/token` → `127.0.0.1:8123`(`/opt/kakao-auth/app.py`, systemd `ttokttok-kakao`, `.env` 600). 앱은 `POST {code, redirect_uri}`만 보내고 `{ok,id,nickname}`을 받는다.
 
 ## v99 후보(우선순위)
 1. **환자 홈 절반 비우기 + 선생님 찾기 상단 슬림화(토스·애플 감성)** — 대표님이 v98 직후 지시.
