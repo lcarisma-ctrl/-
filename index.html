@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v99">
+<meta name="app-version" content="v100">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1423,7 +1423,6 @@ body.on-home .ah-home{display:flex}
 .mp-meta button:active{opacity:.66}
 .mp-meta b{font-weight:800}
 .mp-meta .sep{color:var(--ink-faint)}
-.mp-guide-link{display:inline-block;margin-top:9px;font-size:var(--fs-14);color:var(--text-caption);text-decoration:underline;text-underline-offset:3px}
 .mp-banner{display:flex;align-items:center;gap:7px;width:100%;margin-top:16px;padding:16px;background:var(--tint-blue-2);border-radius:14px;
   font-size:var(--fs-16);font-weight:600;letter-spacing:-.035em;color:var(--ink-2);text-align:left;line-height:1.4}
 .mp-banner b{font-weight:800}
@@ -1435,7 +1434,6 @@ body.on-home .ah-home{display:flex}
 .mp-row:active{background:var(--surface)}
 .mp-row .chev{margin-left:auto;display:flex;color:var(--ink-faint-2)}
 .mp-row .chev .ic{width:18px;height:18px;stroke-width:1.9}
-.mp-fine{margin:16px 20px 0;font-size:var(--fs-13);line-height:1.6;color:var(--text-caption)}
 
 /* 보조: 선생님 탭 검색 · 신뢰 지표 */
 #screen-teachers .home-search{margin:16px 0 2px}
@@ -1639,12 +1637,6 @@ body.on-home .ah-home{display:flex}
 .admin-log{border-radius:14px;border-color:var(--v7-line)}
 .admin-recent .sec-title,#screen-admin .sec-title{letter-spacing:-.04em}
 #screen-admin .sec{margin-top:26px}
-
-/* ---------- 내 정보: 오픈 전 상담 폼 링크 ---------- */
-.mp-consult{display:inline-flex;align-items:center;gap:5px;margin:10px 20px 0;padding:9px 13px;border-radius:var(--r-pill);
-  background:var(--surface);border:1px solid var(--v7-line);font-size:var(--fs-13h);font-weight:700;color:var(--ink-blue-8);text-decoration:none}
-.mp-consult .ic{width:13px;height:13px;stroke-width:2}
-.mp-consult:active{transform:scale(.98)}
 
 /* ===
    v8 · 보호자 공유 리포트 · 실시간 매칭 트래커 · 터치 손맛
@@ -1937,7 +1929,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .hp-rail{margin:0 calc(var(--pad-x) * -1);padding:2px var(--pad-x) 10px}
 .sheet-scroll{padding:2px var(--pad-x) 26px}
 .mp-top{padding:var(--sp-7) var(--pad-x) var(--sp-6)}
-.mp-fine{margin:var(--sp-5) var(--pad-x) 0}
 
 /* ---------- 2. 세로 리듬 ---------- */
 .home-programs{margin-top:var(--sp-7)}
@@ -1970,7 +1961,6 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .mp-meta{margin-top:var(--sp-4);font-size:var(--fs-body);letter-spacing:-.025em}
 .mp-meta button{font-size:var(--fs-body)}
 .mp-row{font-size:var(--fs-18);letter-spacing:-.03em}
-.mp-fine{font-size:var(--fs-cap);line-height:1.65}
 .fine{font-size:var(--fs-cap);line-height:1.65;letter-spacing:-.01em;color:var(--text-caption);margin:18px 2px 0}
 
 /* 필터 두 줄을 같은 리듬으로 · 오른쪽은 스크롤을 알리는 페이드 */
@@ -2050,10 +2040,8 @@ body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .br-ics{min-height:44px}
 .br-btns{gap:var(--sp-2)}
 .mp-banner{margin-top:var(--gap-block);padding:16px 18px;border-radius:16px;font-size:var(--fs-16h);line-height:1.45}
-.mp-consult{margin:var(--gap-card) var(--pad-x) 0;padding:10px 14px;font-size:var(--fs-label)}
 .mp-list{margin-top:10px}
 .mp-row{min-height:64px}
-.mp-guide-link{margin-top:10px}
 
 /* ---------- 6. 카드 테두리·그림자 1종 통일 (증상 카드는 v9 2중 그림자 유지) ---------- */
 .teacher .t-name{font-size:var(--fs-18);line-height:1.35;letter-spacing:-.03em}
@@ -2723,7 +2711,7 @@ body.is-scrolled .app-header{box-shadow:0 10px 26px -24px var(--shade-navy-4);bo
    v44 · 글의 숨결 — 한국어 문단은 마지막 줄에 한 단어만 남기지 않는다
 */
 p,.fine,.sheet-desc,.sheet-copy,.faq-a,.terms-body,.review-card p,.empty p,.admin-meta,
-.hh-title,.wstep-sub,.sec-sub,.mp-fine,.pay-note{text-wrap:pretty}
+.hh-title,.wstep-sub,.sec-sub,.pay-note{text-wrap:pretty}
 h1,h2,.hh-title,.wstep-title,.sec-title,.sheet-title{text-wrap:balance}
 /* 숫자·단위가 붙은 값은 자리폭을 고정해 세로로 흔들리지 않게 */
 .sum-row > b,.sum-line > b,.adm-n,.adm-r,.total b,.book-total b,.settle-cell b{font-variant-numeric:tabular-nums}
@@ -3234,7 +3222,6 @@ html[data-textsize] .sheet-head-row .sec-link{margin-left:auto}
 .list-item,.search-hit,.tp-sched,.check,.tp-detail .row{border-bottom-color:var(--divider)}
 .tp-detail .row:last-child{border-bottom:0}
 #tpsScreen .sum-row + .sum-row{border-top:1px solid var(--divider);padding-top:10px}
-.mp-consult{margin-top:11px;min-height:40px;padding:9px 14px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-pill);font-weight:700}
 
 /* 24-4. 무게 — 화면마다 주 카드 한 장만 진하게 */
 #homeSummaryCard{position:relative;overflow:hidden;border-color:var(--line-blue);
@@ -4036,13 +4023,9 @@ body.on-mypage #appHeader{display:flex}
 #screen-mypage .mp-meta button span{flex:1 1 100%;order:0;font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);font-weight:700}
 #screen-mypage .mp-meta button b{order:1;font-size:calc(22px * var(--fs-scale));font-weight:800;color:var(--ink-title);letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}
 #screen-mypage .mp-meta button em{order:2;font-style:normal;font-size:calc(12.5px * var(--fs-scale));color:var(--ink-caption);font-weight:700}
-#screen-mypage .mp-guide-link{margin-top:14px;min-height:44px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface-2);border:0;font-size:calc(12px * var(--fs-scale));font-weight:700;color:var(--ink-3);text-decoration:none}
 #screen-mypage .mp-banner{margin-top:14px;min-height:52px;border-radius:14px;background:var(--tint-blue);border:0;box-shadow:none;padding:0 14px;text-align:left;font-size:calc(13.5px * var(--fs-scale));font-weight:700;color:var(--ink-blue);display:flex;align-items:center;gap:9px}
 #screen-mypage .mp-banner b{font-weight:800}
-#screen-mypage .mp-consult{margin:12px 0 0;justify-content:center;font-size:calc(12.5px * var(--fs-scale));font-weight:700;color:var(--ink-caption);min-height:44px;display:flex;align-items:center;gap:5px;background:none;border:0;border-radius:0;padding:0;text-decoration:none}
-#screen-mypage .mp-consult .ic{width:13px;height:13px}
 #screen-mypage .mp-list{margin-top:14px;padding:0}
-#screen-mypage .mp-fine{margin:14px 2px 4px;font-size:calc(11.5px * var(--fs-scale));color:var(--ink-caption);line-height:1.6}
 @media(min-width:900px){
   #screen-mypage .mp-meta button b{font-size:calc(24px * var(--fs-scale))}
 }
@@ -4505,27 +4488,17 @@ body .teacher .t-foot{border-top:1px solid var(--line-2)}
 .t-name{font-weight:700;letter-spacing:-.02em}
 .t-tags .tag{background:var(--surface-2)!important;color:var(--ink-caption)!important}
 
-/* 35-8. 내 정보 — 큰 인사 한 줄, 아래는 조용한 목록 */
-#screen-mypage .mp-guide-link{background:transparent;border:0;border-radius:0;padding:0;margin-top:12px;
-  font-size:calc(14px * var(--fs-scale));font-weight:600;color:var(--ink-caption);text-decoration:none;
-  min-height:44px;display:inline-flex;align-items:center;padding:8px 0}
 .mp-top{padding:26px 20px 16px}
 .mp-top-row{align-items:center}
 .mp-gear{background:var(--surface);border:0;box-shadow:var(--sh-card);border-radius:50%;width:44px;height:44px}
 .mp-meta{font-size:calc(14px * var(--fs-scale));color:var(--ink-caption)}
 .mp-meta button{color:inherit}
 .mp-meta b{color:var(--ink);font-weight:700}
-#screen-mypage .mp-guide-link{margin-top:12px}
 .mp-banner{margin-top:18px;background:var(--surface);border-radius:18px;padding:18px 20px;
   box-shadow:var(--sh-card);color:var(--ink-2);font-size:calc(15px * var(--fs-scale));font-weight:600}
 .mp-banner b{color:var(--ink-link);font-weight:700}
 .mp-banner:active{background:var(--surface-2)}
-.mp-consult{background:var(--surface);border-radius:18px;box-shadow:var(--sh-card);color:var(--ink-2);
-  font-size:calc(15px * var(--fs-scale));padding:16px 20px;margin-top:10px}
-.mp-fine{padding:0 4px}
 .mp-list{border-radius:20px}
-.mp-sec-title{font-size:calc(13px * var(--fs-scale));font-weight:600;color:var(--ink-caption);
-  padding:24px 6px 8px;letter-spacing:0;margin:0}
 
 /* 35-9. 첫 화면(게이트) — 브랜드 · 한 줄 헤드라인 · 큰 버튼 하나 */
 .gate.gate68{
@@ -4698,14 +4671,6 @@ body.mode-guest #notifDot{display:none!important}
 .bk-prog-bar{background:var(--line-ctl);-webkit-mask-image:var(--mask-4);mask-image:var(--mask-4)}
 .bk-prog-bar span{-webkit-mask-image:none!important;mask-image:none!important}
 
-/* 36-6. 내 정보 — 이용 가이드는 인사 카드의 마지막 줄(목록은 8줄 그대로) */
-#screen-mypage .mp-guide-link{display:flex;align-items:center;justify-content:space-between;width:100%;
-  margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line-2);border-radius:0;background:transparent;
-  text-decoration:none;min-height:48px;
-  font-size:calc(14px * var(--fs-scale))!important;font-weight:600;color:var(--ink-2)!important;letter-spacing:-.01em}
-#screen-mypage .mp-guide-link:active{background:var(--surface-2)}
-#screen-mypage .mp-guide-link .chev{color:var(--ink-faint);display:flex}
-#screen-mypage .mp-guide-link .chev .ic{width:17px;height:17px;stroke-width:1.9}
 /* 37. v71 · 마감 3차 — 실측에서 눈에 걸린 것들 */
 body .date-chip{width:66px;padding:5px 2px!important;border-radius:var(--r-pill)!important}
 body .date-chip b{white-space:nowrap}
@@ -6610,11 +6575,7 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 .mp97-links button,.mp97-links a{border:0;background:none;padding:var(--sp-1) 2px;font-size:var(--fs-12);
   font-weight:700;color:var(--ink-caption);text-decoration:none}
 .mp97-links span[aria-hidden]{color:var(--line-strong-2);font-size:var(--fs-11)}
-.mp97-links2{margin-top:var(--sp-2)}
-.mp97-links2 button,.mp97-links2 a{font-size:var(--fs-12);font-weight:700;color:var(--ink-caption)}
-.mypage-v6 .mp-consult{margin-top:var(--sp-2);font-size:var(--fs-11)}
 /* v97 · '고객센터·문의' 탭에서만 보이는 카드 목록 — 기본 탭은 요약·메뉴·하단 링크만 */
-#screen-mypage[data-s88-tab="info"] .mp-sec-title,
 #screen-mypage[data-s88-tab="info"] .cs-center,
 #screen-mypage[data-s88-tab="info"] #callBookingCard{display:none}
 
@@ -6770,7 +6731,6 @@ body.is-keyboard .kk98-btn,body.is-keyboard .kk98-or{display:none}
 .screen .card .fs-body-sm,.screen .card .fine{color:var(--ink-caption-2)}
 .mp-row{font-size:var(--fs-16)!important;font-weight:600!important;letter-spacing:-.02em;min-height:56px!important}
 .mp-badge{font-size:var(--fs-12);font-weight:600}
-.mp-sec-title{font-size:var(--fs-13);font-weight:700;color:var(--ink-caption-2)}
 .mp97-name{font-size:var(--fs-20);letter-spacing:-.03em}
 .sheet-title{font-size:var(--fs-20);letter-spacing:-.03em}
 .set-row{min-height:56px;font-size:var(--fs-16);font-weight:600;letter-spacing:-.02em}
@@ -6860,6 +6820,91 @@ body.h81-simple #homeBody81 .h84-cmp,body.h81-simple #homeBody81 .h82-near,body.
   #screen-teachers #teacherMore88{grid-column:1/-1}
   #screen-teachers #teacherList.t88-list .teacher.t94c{margin-bottom:10px}
 }
+
+/* ══ v100 · 쏘카식 마이페이지 정돈 (2026-12-11 20:34 대표님 아이폰 실기기 캡처 2장)
+   — 탭바 아래로 본문이 비치고 카톡 FAB이 행을 가리던 문제, 7줄 목록, 카카오톡 상담 밑줄,
+     베타 상담 링크, 인앱 브라우저 상단에서 이름이 잘리던 문제를 한 번에 정리한다.
+   ① 이름 한 줄(아바타·이름·보호자 · 방문재활·아이콘 3개) ② 회차권·포인트 두 칸
+   ③ 이용내역·내 장소 두 줄 ④ 보조 메뉴 네 줄 ⑤ 작은 회색 링크 한 줄(고객센터·이용 가이드·자주 묻는 질문·약관) ══ */
+
+/* 0) 떠 있는 탭바 뒤 — 본문이 탭바 아래 틈으로 비치지 않게 불투명 배경을 깐다 */
+.tabback100{position:fixed;left:0;right:0;bottom:0;height:calc(74px + env(safe-area-inset-bottom));
+  z-index:calc(var(--z-float) - 1);pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 0%,var(--bg) 58%,transparent 100%)}
+body.is-subpage .tabback100{display:none}
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(min-width:520px){.app{padding-bottom:108px}}
+
+/* 1) 이 화면은 상단 헤더 없이 프로필 줄이 곧 머리 — 인앱 브라우저 상단 바에 이름이 잘리지 않는다 */
+body.on-mypage #appHeader{display:none!important}
+body.on-mypage .fab94{display:none}
+#screen-mypage{padding-top:calc(8px + env(safe-area-inset-top))}
+#screen-mypage .mp-top{padding:18px 18px 16px;border-radius:22px;margin-top:0}
+#screen-mypage .mp97-row{align-items:center;gap:10px}
+#screen-mypage .mp97-me{gap:12px}
+#screen-mypage .mp97-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%}
+#screen-mypage .mp97-av svg{width:44px;height:44px}
+#screen-mypage .mp97-name{font-size:var(--fs-20);font-weight:700;letter-spacing:-.03em}
+#screen-mypage .mp97-role{margin-top:1px;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2)}
+#screen-mypage .mp97-icons{gap:2px}
+#screen-mypage .mp97-ico,#screen-mypage .mp-gear{width:36px;height:36px}
+#screen-mypage .mp97-ico .ic,#screen-mypage .mp-gear .ic{width:21px;height:21px}
+#screen-mypage .mp-gear{background:none;border:0;box-shadow:none;border-radius:0}
+#screen-mypage .mp97-sum{margin-top:14px;gap:8px}
+#screen-mypage .mp97-cell{padding:10px 12px;border-radius:14px;gap:2px}
+#screen-mypage .mp97-cell span{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2)}
+#screen-mypage .mp97-cell b{font-size:var(--fs-20);letter-spacing:-.03em}
+#screen-mypage .mp97-bar{min-height:44px;margin-top:8px;border-radius:14px}
+#screen-mypage .mp97-bar-k{font-size:var(--fs-14);font-weight:600}
+#screen-mypage .mp97-bar-v{font-size:var(--fs-13);font-weight:600}
+#screen-mypage .mp97-place{min-height:48px;margin-top:8px;padding:8px 12px;border:0;border-radius:14px;background:var(--surface-2);gap:10px}
+#screen-mypage .mp97-place-ico{width:32px;height:32px;border-radius:10px}
+#screen-mypage .mp97-place-t b{font-size:var(--fs-14);font-weight:600}
+#screen-mypage .mp97-place-t small{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2)}
+
+/* 고객센터 탭에서는 프로필 줄만 남기고 요약·내역·장소는 접는다 — 목록이 한 화면에 */
+#screen-mypage[data-s88-tab="cs"] .mp97-sum,
+#screen-mypage[data-s88-tab="cs"] .mp97-bar,
+#screen-mypage[data-s88-tab="cs"] .mp97-place{display:none}
+
+/* 2) 구역 탭 — 높이를 낮춰 첫 화면에 목록이 더 들어오게 */
+#screen-mypage .seg88{margin:12px 0 0;padding:3px;border-radius:12px}
+#screen-mypage .seg88>button{min-height:44px!important;border-radius:10px;font-size:var(--fs-13);font-weight:600}
+#screen-mypage .seg88>button.is-on{font-weight:700}
+
+/* 3) 보조 메뉴 네 줄 — 한 장의 흰 카드, 50px 줄 */
+#screen-mypage .mp100-menu{margin-top:10px;border:0;border-radius:18px;box-shadow:var(--sh-card)}
+#screen-mypage .mp100-menu .mp-row{min-height:50px!important;padding:0 16px!important;
+  font-size:var(--fs-15)!important;font-weight:600!important;letter-spacing:-.02em}
+#screen-mypage .mp100-menu .mp-row+.mp-row::after{left:16px;background:var(--divider)}
+#screen-mypage .mp100-menu .mp-badge{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2);background:none;padding:0}
+
+/* 4) 고객센터 — 흰 카드 한 장에 다섯 줄, 밑줄 없이 */
+#screen-mypage .cs-row,#screen-mypage .cs-row:hover,#screen-mypage .cs-row:focus{text-decoration:none!important}
+#screen-mypage .mp100-cs{margin-top:10px;border:0;border-radius:18px;box-shadow:var(--sh-card);padding:0}
+#screen-mypage .mp100-cs .cs-row{min-height:54px;padding:0 16px;gap:10px}
+#screen-mypage .mp100-cs .cs-row+.cs-row::after{left:16px;right:16px}
+#screen-mypage .mp100-cs .cs-ico{width:20px;flex-basis:20px;color:var(--ink-caption-2)}
+#screen-mypage .mp100-cs .cs-ico .ic{width:18px;height:18px;stroke-width:1.5}
+#screen-mypage .mp100-cs .cs-main b{font-size:var(--fs-15);font-weight:600}
+#screen-mypage .mp100-cs .cs-main span{font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2)}
+
+/* 5) 전화 예약 — 한 줄짜리 카드 */
+#screen-mypage .cb100{margin-top:10px;padding:12px 14px;border-radius:18px}
+#screen-mypage .cb100 .callbook-top{align-items:center;gap:10px}
+#screen-mypage .cb100 .cb100-t{flex:1 1 auto;min-width:0}
+#screen-mypage .cb100 .callbook-top b{font-size:var(--fs-14);font-weight:700}
+#screen-mypage .cb100 .callbook-top p{margin-top:2px;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2);line-height:1.4}
+#screen-mypage .cb100 .callbook-ico{flex:0 0 36px;width:36px;height:36px;border-radius:11px}
+#screen-mypage .cb100 .btn{margin-top:0;width:auto;flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:12px;
+  font-size:var(--fs-13);font-weight:700;white-space:nowrap}
+#screen-mypage .cb100 .callbook-state{margin:8px 0 0 46px}
+
+/* 6) 맨 아래 작은 회색 링크 한 줄 */
+#screen-mypage .mp100-links{margin:12px 0 2px;gap:0 4px}
+#screen-mypage .mp100-links button{padding:4px;font-size:var(--fs-12);font-weight:500;color:var(--ink-caption-2)}
+#screen-mypage .mp100-links button:active{color:var(--ink)}
+#screen-mypage .mp100-links span[aria-hidden]{font-size:var(--fs-11);color:var(--line-strong-2)}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -8125,6 +8170,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <!-- v46 · 넓은 화면: 왼쪽 = 내 정보·메뉴, 오른쪽 = 읽기 설정(글자 크기·테마) -->
       <div class="tt46-cols">
       <div class="tt46-col">
+      <!-- v100 · 쏘카식 마이페이지 — ① 이름 한 줄(아바타·이름·보호자 · 방문재활 · 선형 아이콘 3개)
+           ② 회차권·포인트 두 칸 ③ 이용내역·내 장소 두 줄. 앱 상단 헤더는 이 화면에서 숨긴다
+           (프로필 줄이 곧 머리 — 인앱 브라우저 상단 바에 이름이 잘리지 않는다). -->
       <div class="mp-top mp97">
         <div class="mp-top-row mp97-row">
           <div class="mp97-me">
@@ -8138,7 +8186,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </div>
           <!-- v97 · 우측 아이콘 3개(프로필·알림·설정) 한 줄 정렬 -->
           <div class="mp97-icons">
-            <button class="mp97-ico" type="button" id="mpProfile97" aria-label="프로필">
+            <button class="mp97-ico" type="button" id="mpProfile97" aria-label="내 정보 수정">
               <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
             </button>
             <button class="mp97-ico" type="button" id="mpBell97" aria-label="알림함" aria-haspopup="dialog" aria-controls="notifSheet">
@@ -8165,14 +8213,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="mp97-bar-v"><b id="mpBookCount">3</b>회</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <!-- v97 · 내 장소·주소 관리 카드 -->
+        <!-- v97 · 내 장소·주소 관리 -->
         <button class="mp97-place" type="button" id="mpRegionRow">
           <span class="mp97-place-ico" aria-hidden="true"><svg class="ic"><use href="#i-map-pin"/></svg></span>
           <span class="mp97-place-t"><b>내 장소 · 주소 관리</b><small id="mpPlace97">파주시 운정 · 방문 주소</small></span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-guide-link" type="button" id="mpGuideLink">
-          <span>이용 가이드</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
       </div>
@@ -8183,10 +8227,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="chip" type="button" data-s88="mypage:cs" role="tab" aria-selected="false">고객센터 · 문의</button>
       </div>
 
-      <div class="mp-list">
-        <button class="mp-row" type="button" id="mpNotifRow">
-          <span>알림함</span>
-          <span class="mp-badge is-alert" id="mpNotifCount" hidden>0</span>
+      <!-- v100 · 보조 메뉴 네 줄 — 결제·쿠폰 / 평가·동의 / 방문 일지. 나머지(알림함·공지·약관·모드 전환)는
+           프로필 아이콘의 설정 시트로 옮겨 첫 화면을 비운다. -->
+      <div class="mp-list mp100-menu" id="mpMenu100">
+        <button class="mp-row" type="button" id="mpPayRow">
+          <span>결제 수단 · 영수증</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
         <button class="mp-row" type="button" id="mpCouponRow">
@@ -8194,26 +8239,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="mp-badge" id="mpCouponCount">0</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <button class="mp-row" type="button" id="mpPayRow">
-          <span>결제 수단 · 영수증</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" data-open-rules>
-          <span>요금 · 이용 규칙</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpAssessRow81">
-          <span>평가 기록</span>
-          <span class="mp-badge" id="mpAssessBadge81">0회</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpContractRow81">
-          <span>전자 동의 · 위탁계약</span>
-          <span class="mp-badge" id="mpContractBadge81">서명 전</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpFaqRow">
-          <span>자주 묻는 질문 · 약관</span>
+        <button class="mp-row" type="button" id="mpRec100">
+          <span>평가 · 동의 기록</span>
+          <span class="mp-badge" id="mpRec100State">0회 · 서명 전</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
         <button class="mp-row" type="button" id="mpJournalRow">
@@ -8221,20 +8249,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="mp-badge" id="mpReviewBadge87" hidden>후기 0</span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <button class="mp-row" type="button" id="mpRoleRow">
-          <span>선생님 · 관리자 모드로 전환</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpPartnerRow" data-partner="apply">
-          <span>선생님으로 지원하기</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
       </div>
 
       <!-- v68 · 고객센터 — 첫 화면에서 걷어낸 전화 상담·전화 예약 요청을 여기 한 곳에 모았다.
-           (예약 화면에 따로 떠 있던 전화 예약 카드도 이리로 옮겼다 — 같은 id·같은 동작) -->
-      <p class="mp-sec-title">고객센터</p>
-      <div class="mp-list cs-center">
+           v100 · 흰 카드 한 장에 다섯 줄로 줄이고, 전화 예약은 한 줄짜리 카드로 접었다. -->
+      <div class="mp-list cs-center mp100-cs">
         <button class="cs-row" type="button" id="mpInquiry" data-cs-open="list">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span>
           <span class="cs-main"><b>1:1 상담</b><span>월~토 09:00~19:00 · 앱에서 남기기</span></span>
@@ -8250,52 +8269,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="cs-main"><b>전화 상담</b><span>031-919-8577 · 평일 09:00~18:00</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <button class="cs-row" type="button" data-mp-faq>
-          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
-          <span class="cs-main"><b>자주 묻는 질문</b><span>요금·취소·환불·이용 안내</span></span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <!-- v87 · 문의·건의와 불만·환불 접수는 따로 (처리 기한·환불 규정 안내가 붙는다) -->
-        <button class="cs-row" type="button" id="mpSuggestion87" data-cs-form="suggestion">
-          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span>
-          <span class="cs-main"><b>문의·건의</b><span>불편한 점·바라는 점을 남겨 주세요</span></span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
         <button class="cs-row" type="button" id="mpComplaint87" data-cs-form="complaint">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
           <span class="cs-main"><b>불만·환불 접수</b><span>환불 규정 · 영업일 기준 3일 내 확인</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
+        <button class="cs-row" type="button" data-mp-faq>
+          <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+          <span class="cs-main"><b>자주 묻는 질문</b><span>요금·취소·환불·이용 안내</span></span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
       </div>
-      <div class="card callbook" id="callBookingCard">
-        <div class="callbook-top">
+      <!-- v100 · 전화 예약은 한 줄 — 제목·번호·버튼이 한 줄에 서고, 접수 상태만 아래에 작게 -->
+      <div class="card callbook cb100" id="callBookingCard">
+        <div class="callbook-top cb100-row">
           <span class="callbook-ico" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <div>
+          <div class="cb100-t">
             <b>전화로 예약을 도와드려요</b>
-            <p>화면이 어려우시면 이름과 번호만 남겨 주세요. 운영자가 직접 전화드려요.</p>
+            <p>이름과 번호만 남기면 전화드려요.</p>
           </div>
+          <button class="btn btn-outline cb100-btn" type="button" id="callBookingOpen">전화 예약</button>
         </div>
-        <button class="btn btn-outline" type="button" id="callBookingOpen">전화 예약 요청</button>
         <p class="callbook-state" id="callBookingState" role="status" aria-live="polite"></p>
       </div>
-      <a class="mp-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
-        오픈 전 베타 상담 폼 남기기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-      </a>
 
-      <p class="mp-fine">* 시연용 화면이에요. 결제·예약 정보는 이 브라우저에만 저장돼요.</p>
-      <!-- v97 · 하단 고정 링크 — 고객센터 | 공지사항 | 약관·환불 (큰 버튼·카드 나열 제거) -->
-      <nav class="mp97-links" aria-label="고객센터·공지·약관">
-        <button type="button" id="mp97Cs" data-cs-open="list">고객센터</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" id="mp97Notice">공지사항</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" id="mp97Terms">약관·환불</button>
+      <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
+      <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
+        <button type="button" id="mp97Cs">고객센터</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mpGuideLink">이용 가이드</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mpFaqRow">자주 묻는 질문</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" id="mp97Terms">약관</button>
       </nav>
-      <div class="mp97-links mp97-links2" aria-label="문의·전화">
-        <button type="button" id="mp97Call">전화 예약 요청</button>
-        <span aria-hidden="true">|</span>
-        <a href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat">카카오톡 상담</a>
-      </div>
       </div><!-- /tt46-col (프로필·메뉴) -->
       </div><!-- /tt46-cols -->
     </section>
@@ -9376,6 +9383,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     </section>
   </main>
 
+  <!-- v100 · 떠 있는 탭바 뒤 불투명 배경 — 탭바 아래 틈으로 본문 글씨가 비치지 않게 -->
+  <div class="tabback100" aria-hidden="true"></div>
+
   <nav class="tabbar tabbar94" data-mode="customer" aria-label="보호자 메뉴">
     <button class="tabbtn is-active" type="button" data-tab="home" aria-selected="true" aria-label="홈">
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span>
@@ -10387,6 +10397,31 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </div>
 </div>
 
+<!-- v100 · 평가·동의 기록 시트 — 마이페이지 목록은 네 줄로 두고, 두 기록은 여기서 한 번에 -->
+<div class="sheet-backdrop" id="mpRec100Sheet" role="dialog" aria-modal="true" aria-labelledby="mpRec100Title">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-mp100-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="mpRec100Title">평가 · 동의 기록</h2>
+      <p class="sheet-desc">방문 전후 평가 기록과 전자 동의·위탁계약 서명 상태를 확인해요.</p>
+      <div class="mp-list">
+        <button class="mp-row" type="button" id="mpAssessRow81">
+          <span>평가 기록</span>
+          <span class="mp-badge" id="mpAssessBadge81">0회</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+        <button class="mp-row" type="button" id="mpContractRow81">
+          <span>전자 동의 · 위탁계약</span>
+          <span class="mp-badge" id="mpContractBadge81">서명 전</span>
+          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+        </button>
+      </div>
+      <p class="sheet-note">서명한 동의서는 이 기기에 보관되고, 방문 때 선생님이 확인해요.</p>
+    </div>
+  </div>
+</div>
+
 <!-- 알림함 시트 -->
 <div class="sheet-backdrop" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
   <div class="sheet">
@@ -10668,6 +10703,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <p class="set-note">앱 안 알림함에 쌓이는 안내를 고르는 설정이에요.</p>
       </section>
 
+      <!-- v100 · 모드·파트너 — 마이페이지 목록에서 걷어내고 설정 한 곳에 모았다(같은 id·같은 동작) -->
+      <section class="set-sec" aria-labelledby="setMode100Title">
+        <h3 class="set-title" id="setMode100Title">모드 전환</h3>
+        <div class="set-list">
+          <button class="set-row" type="button" id="mpRoleRow"><span>선생님 · 관리자 모드로 전환</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" id="mpPartnerRow" data-partner="apply"><span>선생님으로 지원하기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+        </div>
+        <p class="set-note">모드를 바꾸면 홈·일정·정산이 선생님 기준으로 바뀌어요.</p>
+      </section>
+
       <section class="set-sec" aria-labelledby="setAcctTitle">
         <h3 class="set-title" id="setAcctTitle">계정 및 로그인</h3>
         <div class="set-list">
@@ -10706,11 +10751,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <section class="set-sec" aria-labelledby="setInfoTitle98">
         <h3 class="set-title" id="setInfoTitle98">앱 정보 · 고객센터</h3>
         <div class="set-list">
-          <button class="set-row" type="button" data-set-open="#mpNotifRow"><span>알림함</span><span class="set-val" id="setNotifCount">0</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" id="mpNotifRow"><span>알림함</span><span class="set-val" id="setNotifCount">0</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" id="setNotice98"><span>공지사항</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-set-open="#mpFaqRow"><span>자주 묻는 질문 · 약관·개인정보처리방침</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <!-- v87 · 문의·건의 / 불만·환불 접수 — 설정에서도 바로 -->
-          <button class="set-row" type="button" data-cs-form="suggestion"><span>고객센터 · 문의·건의</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
+          <button class="set-row" type="button" id="mpSuggestion87" data-cs-form="suggestion"><span>고객센터 · 문의·건의</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row" type="button" data-cs-form="complaint"><span>불만·환불 접수</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <a class="set-row" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer" data-kakao87="chat"><span>카카오톡 빠른 상담</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-arrow-ur"/></svg></span></a>
           <button class="set-row" type="button" data-set-open="#mpGuideLink"><span>이용 가이드</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
@@ -10718,7 +10763,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-tut-open><span>처음 안내 다시 보기</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
       </section>
-      <p class="fine" id="setVer98">똑똑쌤 v99 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v100 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -18516,7 +18561,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var fab = $('#kakaoFab94');
     if (!fab) return;
     var tab = name || (typeof currentTab !== 'undefined' ? currentTab : '');
-    var hide = tab === 'chat' || role === 'therapist' || role === 'admin' ||
+    var hide = tab === 'chat' || tab === 'mypage' || role === 'therapist' || role === 'admin' ||
       document.body.classList.contains('mode-therapist') || document.body.classList.contains('mode-admin');
     fab.hidden = !!hide;
     try { fab.setAttribute('data-fab-reason', tab + '|' + role + '|' + document.body.className); } catch (e) {}
@@ -31575,7 +31620,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('[data-pay-close]') || e.target.id === 'paySheet') { closeSheetEl('#paySheet'); return; }
     if (e.target.closest('[data-pay-edit]')) { toggleCardForm(true); return; }
     if (e.target.closest('#mpJournalRow')) { showTab('journal'); return; }
-    if (e.target.closest('#mpRoleRow')) { openRoleSheet(); return; }
+    if (e.target.closest('#mpRoleRow')) { if (e.target.closest('#settingsSheet')) closeSheetEl('#settingsSheet'); openRoleSheet(); return; }
     if (e.target.closest('[data-role-close]') || e.target.id === 'roleSheet') { closeSheetEl('#roleSheet'); return; }
     /* v87 · 고객센터 1:1 상담 — 선생님과의 채팅(chatSheet)이 아니라 상담 접수함(csSheet)으로 */
     if (e.target.closest('#mpInquiry')) { if (typeof cs87Open === 'function') cs87Open({ view: 'list' }); else openChat('park', { as: 'customer', support: true }); return; }
@@ -31737,6 +31782,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var partnerBtn = e.target.closest('[data-partner]');
     if (partnerBtn) {
+      /* v100 · 설정 시트(모드 · 파트너)에서 들어와도 지원 화면이 가려지지 않게 */
+      try { if (e.target.closest('#settingsSheet')) closeSheetEl('#settingsSheet'); } catch (er) {}
       openPartner(partnerBtn.getAttribute('data-partner') === 'edit' ? 'edit' : 'apply');
       return;
     }
@@ -32143,7 +32190,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (tabBtn) {
       var tabName = tabBtn.getAttribute('data-tab');
       if (tabName === 'booking' && $('#bookingDone').hidden === false) resetWizard();
-      showTab(tabName, true, true);
+      /* v100 · 내 정보는 늘 맨 위에서 연다 — 지난 스크롤 위치로 열리면 인앱 브라우저 상단 바에 이름이 잘렸다 */
+      showTab(tabName, true, tabName !== 'mypage');
       return;
     }
 
@@ -33259,8 +33307,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var guest = role === 'guest' || document.body.classList.contains('mode-guest');
     var dot = $('#notifDot');
     if (dot) { dot.hidden = n === 0 || guest; dot.textContent = String(n); }
-    var mp = $('#mpNotifCount');
-    if (mp) { mp.hidden = n === 0 || guest; mp.textContent = String(n); }
+    /* v100 · 내 정보의 알림함 행 배지는 사라지고 프로필 줄의 벨 아이콘 점으로 모인다 */
+    var mp = $('#mpBell97n');
+    if (mp) { mp.hidden = n === 0 || guest; mp.textContent = n > 9 ? '9+' : String(n); }
     var all = $('#notifReadAll');
     if (all) all.disabled = n === 0;
   }
@@ -34127,6 +34176,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('#btnNotif') || e.target.closest('#mpNotifRow')) {
       /* v69 · 둘러보기에는 알림이 없다 — 가입 안내로 */
       if (role === 'guest') { toast('알림은 가입 후 받을 수 있어요.'); openGateSheet('signup'); return; }
+      /* v100 · 알림함은 설정 시트 안에 있으니, 설정을 먼저 닫고 연다 */
+      if (e.target.closest('#settingsSheet')) closeSheetEl('#settingsSheet');
       openNotifSheet(); return;
     }
     if (e.target.closest('[data-notif-close]') || e.target.id === 'notifSheet') { closeSheetEl('#notifSheet'); return; }
@@ -38436,6 +38487,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var cnt = records().filter(function (r) { return samePatient(r.patient, DEMO_PATIENT); }).length;
       if (a) { var b = a.querySelector('.mp-badge'); if (b) b.textContent = cnt + '회'; }
       if (c) { var s = c.querySelector('.mp-badge'); if (s) s.textContent = latestContract('guardian') ? '서명 완료' : '서명 전'; }
+      /* v100 · 목록의 한 줄 배지에 평가 건수·서명 상태를 함께 */
+      var rec = $('#mpRec100State');
+      if (rec) rec.textContent = cnt + '회 · ' + (latestContract('guardian') ? '서명 완료' : '서명 전');
       var tp = $('#tpPoint81');
       if (tp) {
         var sm = summary();
@@ -38846,9 +38900,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         info: []
       } },
       mypage: { def: 'info', groups: {
-        info: ['#screen-mypage .mp-top', '#screen-mypage .mp-list'],
-        cs: ['#screen-mypage .cs-center', '#screen-mypage #callBookingCard', '#screen-mypage .mp-sec-title',
-             '#screen-mypage .mp-consult', '#screen-mypage .mp-fine']
+        /* v100 · 기본 탭 = 프로필 카드 + 보조 메뉴 네 줄, 고객센터 탭 = 프로필 줄 + 고객센터 카드 + 전화 예약 한 줄 */
+        info: ['#screen-mypage .mp-top', '#screen-mypage .mp100-menu'],
+        cs: ['#screen-mypage .mp-top', '#screen-mypage .cs-center', '#screen-mypage #callBookingCard']
       } },
       tphome: { def: 'today', groups: {
         /* v91 · 첫 화면 = 상태 한 줄 + 오늘 방문 + 정산. 프로필·심사 상세는 '내 정보'로 옮겼다. */
@@ -40839,6 +40893,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('#mpBell97') || t.closest('#tp97Bell')) { e.preventDefault(); try { $('#mpNotifRow').click(); } catch (er) {} return; }
     if (t.closest('#tp97Settings')) { e.preventDefault(); try { $('#mpSettings').click(); } catch (er) {} return; }
     if (t.closest('#mpProfile97') || t.closest('#tp97Profile') || t.closest('#tp97Name')) { e.preventDefault(); return; }
+    if (t.closest('#mpRec100')) { e.preventDefault(); try { openSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
+    if (t.closest('[data-mp100-close]') || t.id === 'mpRec100Sheet') { e.preventDefault(); try { closeSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
+    if (t.closest('#mp97Cs')) { e.preventDefault(); try { var csb = document.querySelector('#mypageSeg88 [data-s88="mypage:cs"]'); if (csb) csb.click(); window.scrollTo(0, 0); } catch (er) {} return; }
     if (t.closest('#mp97Notice') || t.closest('#tp97Notice')) { e.preventDefault(); try { toast('공지는 채팅 탭의 공지·안내에서 볼 수 있어요.'); showTab('chat'); } catch (er) {} return; }
     if (t.closest('#mp97Terms')) { e.preventDefault(); try { $('#mpFaqRow').click(); } catch (er) {} return; }
     if (t.closest('#mp97Call')) { e.preventDefault(); try { $('#callBookingOpen').click(); toast('전화 예약 요청을 열었어요.'); } catch (er) {} return; }
@@ -42361,7 +42418,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var d = String(phone).replace(/[^0-9]/g, '');
       p.textContent = d.length >= 10 ? (d.slice(0, 3) + '-••••-' + d.slice(-4)) : '010-••••-5678';
     }
-    var c = D.getElementById('setNotifCount'), src = D.getElementById('mpNotifCount');
+    var c = D.getElementById('setNotifCount'), src = D.getElementById('mpBell97n');
     if (c && src) c.textContent = String(src.textContent || '0').trim() || '0';
     raf(syncAll);
   }
@@ -42682,7 +42739,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       txt(kl, '카카오 계정 연결');
       if (kr) kr.setAttribute('data-kakao-state', 'none');
     }
-    var c = $('setNotifCount'), src = $('mpNotifCount');
+    var c = $('setNotifCount'), src = $('mpBell97n');
     if (c && src) txt(c, String(src.textContent || '0').trim() || '0');
     var ver = $('setVer98'), meta = document.querySelector('meta[name="app-version"]');
     if (ver) txt(ver, '똑똑쌤 ' + ((meta && meta.getAttribute('content')) || 'v98') + ' · 화면 표시와 알림 설정은 이 기기에 저장돼요.');

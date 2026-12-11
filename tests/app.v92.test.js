@@ -80,7 +80,7 @@ const SEED_HISTORY = JSON.stringify({
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V92-01 meta v92', /<meta name="app-version" content="v99">/.test(HTML));
+  ok('V92-01 meta v92', /<meta name="app-version" content="v100">/.test(HTML));
   ok('V92-02 옛 1차 권역 표기 없음', !/고양·파주·서울 서북부/.test(HTML) && !/서울 서북부/.test(HTML));
   ok('V92-03 금지 문구 없음(허가·지정·인증 기관·국내 최초)',
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) &&

@@ -70,9 +70,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v99',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v99">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v100">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;

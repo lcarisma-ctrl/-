@@ -54,7 +54,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v99',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v100',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -76,7 +76,8 @@ async function run() {
   /* ── 2) 탭별 스크롤 기억 ──────────────────────────────────── */
   ok('C1 탭 스크롤 훅 v44', w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44',
     JSON.stringify(w.__ttokttokTabScroll));
-  ok('C2 탭 이동은 keepScroll로 부른다', /showTab\(tabName, true, true\)/.test(HTML));
+  /* v100 · 내 정보는 늘 맨 위에서 연다(스크롤 복원은 다른 탭 그대로) */
+  ok('C2 탭 이동은 스크롤을 기억한다(내 정보만 맨 위)', /showTab\(tabName, true, tabName !== 'mypage'\)/.test(HTML));
   ok('C3 이전 탭 위치를 저장한다', /tabScroll\[currentTab\] = window\.scrollY/.test(HTML) &&
     /var backTo = keepScroll \? \(tabScroll\[name\] \|\| 0\) : 0;/.test(HTML));
   ok('C4 탭 이동이 오류 없이 동작', (function () {

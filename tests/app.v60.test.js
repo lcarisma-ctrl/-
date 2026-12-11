@@ -71,7 +71,7 @@ async function run() {
   const V = A.window.__ttokttokV60;
   const h = helpers(A.window, A.doc);
 
-  ok('A1 앱 버전 v60', /<meta name="app-version" content="v99">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99');
+  ok('A1 앱 버전 v60', /<meta name="app-version" content="v100">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100');
   ok('A2 v60 훅 노출', !!V && V.version === 'v60');
   ok('A3 목표 최대 3개·제목 20자', M.goalMax === 3 && M.goalTitleMax === 20);
   ok('A4 목표 점수 0~4 다섯 단계', M.goalScale.length === 5 && M.goalScale[0].score === 0 && M.goalScale[4].score === 4 &&

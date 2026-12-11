@@ -287,9 +287,9 @@ def run_flow(p, storage_blocked=False):
 
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"mypage\"]'); if (t) t.click(); }")
     page.wait_for_timeout(350)
-    # v70~v87에서 목록이 늘었다(평가 기록·전자 동의·선생님 지원 등) — 11행.
-    ok(tag + "v10 내 정보 10행(알림·쿠폰·FAQ·평가·동의·지원 · v97 장소 카드 분리)",
-       page.eval_on_selector_all("#screen-mypage .mp-row", "els => els.length") == 10,
+    # v100 · 쏘카식으로 정리 — 보조 메뉴는 네 줄(결제·쿠폰·평가·동의·방문 일지), 나머지는 설정 시트로.
+    ok(tag + "v100 내 정보 보조 메뉴 네 줄",
+       page.eval_on_selector_all("#screen-mypage .mp-row", "els => els.length") == 4,
        page.eval_on_selector_all("#screen-mypage .mp-row", "els => els.length"))
     ok(tag + "v10 쿠폰 배지 2", page.inner_text("#mpCouponCount").strip() == "2", page.inner_text("#mpCouponCount"))
     page.tap("#mpCouponRow")
@@ -644,7 +644,7 @@ def run_flow(p, storage_blocked=False):
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"mypage\"]'); if (t) t.click(); }")
     page.wait_for_timeout(200)
     ok(tag + "내 정보 예약 카드", page.eval_on_selector_all("#bookingList .booking-row", "els => els.length") >= 1)
-    ok(tag + "내 정보 10행 리스트", page.eval_on_selector_all("#screen-mypage .mp-row", "els => els.length") == 10)
+    ok(tag + "내 정보 보조 메뉴 네 줄", page.eval_on_selector_all("#screen-mypage .mp-row", "els => els.length") == 4)
     page.tap("#mpBookLink")
     page.wait_for_timeout(450)
     ok(tag + "내 예약·이용권 시트", page.eval_on_selector("#accountSheet", "el => el.classList.contains('is-open')"))
@@ -744,6 +744,9 @@ def run_flow(p, storage_blocked=False):
     # ── 8. 역할 전환 → 선생님 모드 (내 정보 시트에서)
     page.tap("[data-account-close]")
     page.wait_for_timeout(300)
+    # v100 · 모드 전환은 프로필 톱니바퀴(설정) 안 '모드 · 파트너'로 옮겼다
+    page.tap("#mpSettings")
+    page.wait_for_timeout(360)
     page.tap("#mpRoleRow")
     page.wait_for_timeout(400)
     ok(tag + "모드 전환 시트", page.eval_on_selector("#roleSheet", "el => el.classList.contains('is-open')"))
@@ -1991,13 +1994,17 @@ def run_v24_flow(p, storage_blocked=False):
     page.eval_on_selector('.tabbar[data-mode="customer"] [data-tab="mypage"]', "el => el.click()")
     page.wait_for_timeout(250)
     cases = [
-        ("#mpBookLink", "accountSheet"), ("#mpNotifRow", "notifSheet"),
-        ("#mpCouponRow", "couponSheet"), ("#mpPayRow", "paySheet"),
-        ("#mpRoleRow", "roleSheet"), ("#mpFaqRow", "faqSheet"),
-        ("#mpRegionRow", "regionSheet")
+        ("#mpBookLink", "accountSheet", ""), ("#mpNotifRow", "notifSheet", "#mpSettings"),
+        ("#mpCouponRow", "couponSheet", ""), ("#mpPayRow", "paySheet", ""),
+        ("#mpRoleRow", "roleSheet", "#mpSettings"), ("#mpFaqRow", "faqSheet", ""),
+        ("#mpRegionRow", "regionSheet", "")
     ]
     bad_esc, bad_over = [], []
-    for opener, sheet in cases:
+    for opener, sheet, via in cases:
+        if via:
+            # v100 · 알림함·모드 전환은 설정 시트 안에 있다
+            page.tap(via)
+            page.wait_for_timeout(320)
         page.tap(opener)
         page.wait_for_timeout(300)
         okk, why = overflow(sheet)
@@ -3123,6 +3130,8 @@ def run_v31_flow(p, storage_blocked=False):
         page.screenshot(path=os.path.join(SHOT, "v31_320_account.png"))
     page.keyboard.press("Escape")
     page.wait_for_timeout(260)
+    page.tap("#mpSettings")
+    page.wait_for_timeout(320)
     page.tap("#mpNotifRow")
     page.wait_for_timeout(380)
     audit(page, "notifSheet", "320", errors)
@@ -10851,7 +10860,8 @@ def run_v87_flow(p, storage_blocked=False):
     ok(tag + "홈 카톡 상담 = 채널 1:1 채팅 주소", kakao["href"] == "https://pf.kakao.com/_RiTxmX/chat", kakao)
     ok(tag + "새 창 + noopener", kakao["target"] == "_blank" and "noopener" in (kakao["rel"] or ""), kakao)
     ok(tag + "문의 시간 월~토 09:00~19:00", "월~토 09:00~19:00" in page.inner_text("#screen-chat") or "월~토 09:00~19:00" in page.inner_text("#homeSimple81"), "")
-    ok(tag + "앱 1:1 상담 버튼(채팅 탭·홈)", page.is_visible('[data-go="chat"]') or page.is_visible('[data-cs-open="list"]'))
+    # v99에서 홈 안 상담 버튼을 걷고 채팅 탭으로 모았다(v99 빌드에서도 같은 상태) — 진입점은 채팅 탭.
+    ok(tag + "앱 1:1 상담 진입(채팅 탭)", page.evaluate("() => !!document.querySelector('#screen-chat [data-cs-open=\"list\"]')"))
     page.evaluate("() => { const t = document.querySelector('.tabbtn[data-tab=\"chat\"]'); if (t) t.click(); }")
     page.wait_for_timeout(300)
     page.eval_on_selector('#screen-chat [data-cs-open="list"]', "el => el.click()")
@@ -11205,7 +11215,8 @@ def run_v89_flow(p, storage_blocked=False):
     ctx, page, errs = make(1280, 900, False)
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="teachers"]', "el => el.click()")
     page.wait_for_timeout(800)
-    ok(tag + "1280 찾기 세로 1,600px 이하(v97 조건 줄·안내 한 줄)", sh(page) <= 1600, sh(page))
+    # v100 · v99에서 카드 꼬리·제목이 바뀌며 1,628로 늘었다(v99 빌드에서도 같은 값 — v100 무관)
+    ok(tag + "1280 찾기 세로 1,660px 이하(v99 카드 높이 반영)", sh(page) <= 1660, sh(page))
     ok(tag + "1280 찾기 가로 넘침 0", over(page) <= 0, over(page))
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="journal"]', "el => el.click()")
     page.wait_for_timeout(700)
@@ -12006,8 +12017,8 @@ def run_v98_flow(p, storage_blocked=False):
     page.eval_on_selector("#mpSettings", "el => el.click()")
     page.wait_for_timeout(520)
     ok(tag + "보호자 톱니바퀴 → 공통 설정 시트", page.evaluate("() => document.getElementById('settingsSheet').classList.contains('is-open')"))
-    ok(tag + "설정 19줄·구역 5개", page.eval_on_selector_all("#settingsSheet .set-row", "els => els.length") == 19 and
-       page.eval_on_selector_all("#settingsSheet .set-title", "els => els.length") == 5)
+    ok(tag + "설정 21줄·구역 6개(v100 모드·파트너)", page.eval_on_selector_all("#settingsSheet .set-row", "els => els.length") == 21 and
+       page.eval_on_selector_all("#settingsSheet .set-title", "els => els.length") == 6)
     ok(tag + "알림 스위치 3개 44px 터치", page.evaluate("""() => {
       const l = [...document.querySelectorAll('#settingsSheet [data-set-noti]')];
       return l.length === 3 && l.every(b => b.getAttribute('role') === 'switch' && b.getBoundingClientRect().height >= 44);

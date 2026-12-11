@@ -90,7 +90,7 @@ async function toStep4(w, d) {
 
 async function run() {
   /* ── 0) 버전·정책 불변 ─────────────────────────────────────── */
-  ok('V59-01 app-version v59', /<meta name="app-version" content="v99">/.test(HTML));
+  ok('V59-01 app-version v59', /<meta name="app-version" content="v100">/.test(HTML));
   ok('V59-02 정책 숫자 불변(90,000·70,000·22.2%·D+3·15일/말일·시드)',
     /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML) && /15일·말일/.test(HTML));
   ok('V59-03 동의서·확인서·말로 쓰기 자리', /id="bookConsentCard"/.test(HTML) && /id="consentSheet"/.test(HTML) &&

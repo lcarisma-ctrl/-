@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v99">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v100">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -125,8 +125,8 @@ function H(w, doc) {
     /보유 회차권/.test(a.text('#mpPassLink')) && /적립 포인트/.test(a.text('#mpPoint97')));
   ok('V97-27 이용내역 한 줄 바', !!a.$('#mpBookLink') && /이용내역/.test(a.text('#mpBookLink')) && /회/.test(a.text('#mpBookLink')));
   ok('V97-28 내 장소·주소 관리 카드', !!a.$('#mpRegionRow') && /주소 관리/.test(a.text('#mpRegionRow')));
-  ok('V97-29 하단 고객센터|공지사항|약관·환불 링크', !!a.$('#mp97Cs') && !!a.$('#mp97Notice') && !!a.$('#mp97Terms') &&
-    a.$('.mp97-links').querySelectorAll('span[aria-hidden]').length === 2);
+  ok('V97-29 하단 고객센터·이용 가이드·자주 묻는 질문·약관 한 줄(v100)', !!a.$('#mp97Cs') && !!a.$('#mpGuideLink') &&
+    !!a.$('#mpFaqRow') && !!a.$('#mp97Terms') && a.$('.mp100-links').querySelectorAll('span[aria-hidden]').length === 3);
   A.window.__ttokNav.go('mypage');
   await sleep(160);
   ok('V97-30 기본 탭에서는 고객센터 카드 목록을 접는다', a.$('#screen-mypage').getAttribute('data-s88-tab') === 'info' &&

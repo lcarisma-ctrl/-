@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v99">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v100">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -111,7 +111,7 @@ function H(w, doc) {
   await sleep(200);
   const sheet = s.$('#settingsSheet');
   ok('V98-18 보호자 톱니바퀴 → 설정 시트', sheet.classList.contains('is-open') && s.$('#screen-mypage #mpSettings'));
-  ok('V98-19 설정 줄 19개(내 정보 3·알림 3·계정 4·앱 정보 9)', s.$$('#settingsSheet .set-row').length === 19,
+  ok('V98-19 설정 줄 21개(v100 모드·파트너 2줄 추가)', s.$$('#settingsSheet .set-row').length === 21,
     String(s.$$('#settingsSheet .set-row').length));
   const secs = s.$$('#settingsSheet .set-title').map((el) => el.textContent.trim());
   ok('V98-20 구역 — 내 정보·알림 설정·계정 및 로그인·화면 표시·앱 정보', ['내 정보', '알림 설정', '계정 및 로그인', '화면 표시', '앱 정보 · 고객센터'].every((t) => secs.indexOf(t) > -1), secs.join('/'));
@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v99/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v100/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');

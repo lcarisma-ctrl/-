@@ -277,7 +277,7 @@ function helpers(win, doc) {
   // 내 정보
   click($('#doneMypage'));
   ok('A61 내 정보 이동', $('#screen-mypage').classList.contains('is-active'));
-  ok('A61a 내 정보 10행 리스트(알림·쿠폰·FAQ·v81 평가·계약 포함 · v97에서 서비스 지역은 상단 장소 카드로)', $$('#screen-mypage .mp-row').length === 10, String($$('#screen-mypage .mp-row').length));
+  ok('A61a 내 정보 보조 메뉴 네 줄(v100 — 결제·쿠폰·평가·동의·방문 일지, 나머지는 설정 시트)', $$('#screen-mypage .mp-row').length === 4, String($$('#screen-mypage .mp-row').length));
   ok('A61b 내 정보 상단 프로필 요약(v97)', /보호자/.test(text('.mp97-role')) && text('#mpName').length > 0 && /이용내역/.test(text('#mpBookLink')), text('.mp97-role'));
   /* v68 — 1:1 문의는 상단 파란 배너가 아니라 내 정보의 '고객센터' 목록 첫 줄이 됐다. */
   ok('A61c 1:1 상담(고객센터 목록)', /1:1 상담/.test(text('#mpInquiry')) && !!$('#mpInquiry').closest('.cs-center'), text('#mpInquiry'));
@@ -732,7 +732,8 @@ function helpers(win, doc) {
   ok('G28 네이버 상담 폼 링크 2곳 이상', naverLinks.length >= 2, String(naverLinks.length));
   ok('G29 새 창 + noopener', naverLinks.every((a) => a.getAttribute('target') === '_blank' && /noopener/.test(a.getAttribute('rel') || '')));
   ok('G30 예약 완료 화면에 상담 폼 버튼', !!hG.$('#bookingDone a[href="https://naver.me/G3vCkS0S"]') && /상담 폼/.test(hG.text('#bookingDone')));
-  ok('G31 내 정보에 베타 상담 링크', /상담 폼/.test(hG.text('.mp-consult')), hG.text('.mp-consult'));
+  ok('G31 v100 · 내 정보의 베타 상담 폼 링크를 걷어냈다(정식 서비스)', !hG.$('#screen-mypage .mp-consult') &&
+    !hG.$('#screen-mypage a[href="https://naver.me/G3vCkS0S"]') && !!hG.$('#mp97Cs') && !!hG.$('#mp97Terms'));
 
   const G2 = makeDom({ ttokttok_favs_v1: '["park","oh"]' });
   await sleep(30);
@@ -969,13 +970,13 @@ function helpers(win, doc) {
 
   /* ----- 3. 내 정보 행 + 알림 모두 읽음 ----- */
   hJ.click(hJ.$('.tabbtn[data-tab="mypage"]'));
-  ok('J20 내 정보 10행 리스트(v81 평가·계약 포함 · v97 장소 카드 분리)', hJ.$$('#screen-mypage .mp-row').length === 10, String(hJ.$$('#screen-mypage .mp-row').length));
+  ok('J20 내 정보 보조 메뉴 네 줄(v100)', hJ.$$('#screen-mypage .mp-row').length === 4, String(hJ.$$('#screen-mypage .mp-row').length));
   hJ.click(hJ.$('#mpNotifRow'));
   await sleep(20);
   ok('J21 내 정보 알림함 행 → 시트', hJ.$('#notifSheet').classList.contains('is-open'));
   hJ.click(hJ.$('#notifReadAll'));
   ok('J22 모두 읽음 → 카드 전부 읽음', hJ.$$('#notifList .notif.is-read').length === 4 && hJ.$$('#notifList .notif-dot').length === 0, String(hJ.$$('#notifList .notif.is-read').length));
-  ok('J23 배지 사라짐(벨·내 정보)', hJ.$('#notifDot').hidden === true && hJ.$('#mpNotifCount').hidden === true);
+  ok('J23 배지 사라짐(헤더 벨·내 정보 벨)', hJ.$('#notifDot').hidden === true && hJ.$('#mpBell97n').hidden === true);
   ok('J24 모두 읽음 토스트', /모두 읽음으로 표시/.test(hJ.text('#toast')), hJ.text('#toast'));
   const ntStore = JSON.parse(J.window.localStorage.getItem('ttokttok_notifs_v1'));
   ok('J25 읽음 상태 저장', ntStore.every((n) => n.read === true), JSON.stringify(ntStore.map((n) => n.read)));
@@ -1105,7 +1106,7 @@ function helpers(win, doc) {
   const hK = helpers(K2.window, K2.doc);
   await sleep(30);
   ok('K0 JS 오류 없음', K2.errors.length === 0, K2.errors.slice(0, 3).join(' | '));
-  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99');
+  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100');
   const M = K2.window.__ttokttokModel;
   ok('K2 모델 노출(modelVersion 13)', !!M && M.modelVersion === 13, M && String(M.modelVersion));
   ok('K3 상태 enum 11종 정의', !!M && ['region', 'user', 'teacher', 'teacherRegion', 'timeSlot', 'reservation', 'review', 'coupon', 'userCoupon', 'notification', 'settlement'].every((k) => Array.isArray(M.statuses[k])));
@@ -2230,7 +2231,7 @@ function helpers(win, doc) {
   const QVM = D18.window.__ttokttokModel;
   ok('Q0 JS 오류 없음', D18.errors.length === 0, D18.errors.slice(0, 3).join(' | '));
   ok('Q1 v18 모델 노출(scalingVersion)', !!QVM && QVM.scalingVersion === 'v18', QVM && QVM.scalingVersion);
-  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v99">/.test(HTML));
+  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v100">/.test(HTML));
 
   /* ----- 지역 마스터 3단계 ----- */
   const counts18 = QVM.regionMasterCounts();
@@ -2360,7 +2361,7 @@ function helpers(win, doc) {
   const RVM = D19.window.__ttokttokModel;
   ok('R0 v19 JS 오류 없음', D19.errors.length === 0, D19.errors.slice(0, 3).join(' | '));
   ok('R1 앱 버전 v19 이상(meta)', /<meta name="app-version" content="v(19|2[0-9]|[3-9][0-9]|1[0-9][0-9])">/.test(HTML) &&
-    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v99'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
+    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v100'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
   ok('R2 v19 운영 도구 노출(opsVersion·취소 사유·알림함·가용시간)', !!RVM && RVM.opsVersion === 'v19' &&
     typeof RVM.opsBoard === 'function' && typeof RVM.savePartnerAvailability === 'function' && typeof RVM.teacherNotifs === 'function', RVM && RVM.opsVersion);
 
@@ -2677,8 +2678,8 @@ function helpers(win, doc) {
   await sleep(40);
   const SVM = D20.window.__ttokttokModel;
   ok('S0 v20 JS 오류 없음', D20.errors.length === 0, D20.errors.slice(0, 3).join(' | '));
-  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v99">/.test(HTML) &&
-    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
+  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v100">/.test(HTML) &&
+    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
   ok('S2 2분 일지 어휘(척도 5 · 동작 8 · 포커스 6)', SVM.quickScale.length === 5 && SVM.quickActivities.length === 8 && SVM.quickFocus.length === 6 &&
     SVM.quickScale[0].score === 1 && SVM.quickScale[4].score === 5);
 
@@ -2969,7 +2970,7 @@ function helpers(win, doc) {
   const M21 = D21.window.__ttokttokModel;
 
   ok('T1 v31 meta·정산 규칙 노출',
-    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     M21.settlementRule.confirmDays === 3 && JSON.stringify(M21.settlementRule.payDays) === '[15,"end"]',
     JSON.stringify(M21.settlementRule));
   ok('T2 정산 규칙 문구가 D+3·15일·말일로 통일',
@@ -3051,7 +3052,7 @@ function helpers(win, doc) {
 
   ok('U0 v22 JS 오류 없음', D22.errors.length === 0, D22.errors.slice(0, 3).join(' | '));
   ok('U1 v31 메타·모델 노출',
-    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M22 && M22.nearVersion === 'v22' && M22.photoVersion === 'v22' && M22.dongImmediateDays === 3,
     M22 && M22.nearVersion + '/' + M22.photoVersion);
 
@@ -3229,7 +3230,7 @@ function helpers(win, doc) {
 
   ok('V0 v23 JS 오류 없음', D23.errors.length === 0, D23.errors.slice(0, 3).join(' | '));
   ok('V1 v23 메타·모델 노출',
-    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v99'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
+    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v100'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
     !!M23 && M23.backupVersion === 'v23' && M23.snapshotSchema === 'ttokttok.v23' && M23.snapshotMaxChars === 8000000,
     M23 && M23.backupVersion + '/' + M23.snapshotSchema);
 
@@ -3474,7 +3475,7 @@ function helpers(win, doc) {
   const openOf = (id) => doc24.getElementById(id).classList.contains('is-open');
 
   ok('W0 v24 JS 오류 없음', D24.errors.length === 0, D24.errors.slice(0, 3).join(' | '));
-  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M24 && M24.qaVersion === 'v34' && M24.a11y.version === 'v34' && M24.a11y.dialogOrder.length >= 15,
     M24 && [M24.qaVersion, M24.a11y && M24.a11y.version, M24.a11y && M24.a11y.dialogOrder.length].join('/'));
 
@@ -3636,7 +3637,7 @@ function helpers(win, doc) {
   const doc25 = D25.doc;
 
   ok('X0 v25 JS 오류 없음', D25.errors.length === 0, D25.errors.slice(0, 3).join(' | '));
-  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M25 && M25.guardianVersion === 'v25' && M25.qaVersion === 'v34' && M25.guardianReportDays === 28 &&
     typeof M25.buildGuardianSummary === 'function' && Array.isArray(M25.faqCategories), M25 && M25.guardianVersion);
   ok('X2 홈 요약 카드가 홈 본문 첫 요소', (function () {
@@ -3828,7 +3829,7 @@ function helpers(win, doc) {
   const doc26 = D26.doc;
 
   ok('Y0 v26 JS 오류 없음', D26.errors.length === 0, D26.errors.slice(0, 3).join(' | '));
-  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M26 && M26.statementVersion === 'v26' && M26.qaVersion === 'v34' &&
     typeof M26.buildTeacherSettlementStatement === 'function' && M26.withholdingRate === 0.033, M26 && M26.statementVersion);
 
@@ -4030,7 +4031,7 @@ function helpers(win, doc) {
   const doc27 = D27.doc;
 
   ok('Z0 v27 JS 오류 없음', D27.errors.length === 0, D27.errors.slice(0, 3).join(' | '));
-  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M27 && M27.qaVersion === 'v34' && M27.reminderQueueVersion === 'v27' &&
     Array.isArray(M27.reminderCategories) && M27.reminderCategories.length === 4 &&
     Array.isArray(M27.reminderKinds) && M27.reminderKinds.length === 7 &&
@@ -4283,7 +4284,7 @@ function helpers(win, doc) {
   const doc28 = D28.doc;
 
   ok('AA0 v28 JS 오류 없음', D28.errors.length === 0, D28.errors.slice(0, 3).join(' | '));
-  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M28 && M28.qaVersion === 'v34' && M28.adminMetricsVersion === 'v28' &&
     typeof M28.buildAdminMetrics === 'function' && typeof M28.adminMetricsText === 'function' &&
     typeof M28.adminMetricsCsv === 'function', M28 && [M28.qaVersion, M28.adminMetricsVersion].join('/'));
@@ -4559,7 +4560,7 @@ function helpers(win, doc) {
   const doc29 = D29.doc;
 
   ok('AB0 v29 JS 오류 없음', D29.errors.length === 0, D29.errors.slice(0, 3).join(' | '));
-  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M29 && M29.qaVersion === 'v34' && M29.trustVersion === 'v29' &&
     typeof M29.canReviewReservation === 'function' && typeof M29.buildTeacherTrustSummary === 'function' &&
     typeof M29.buildRebookDraft === 'function', M29 && [M29.trustVersion, M29.qaVersion].join('/'));
@@ -4789,7 +4790,7 @@ function helpers(win, doc) {
   const T31 = w31.__ttokttokTouch;
   ok('AC0 v31 JS 오류 없음', V31.errors.length === 0 && d31.documentElement.getAttribute('data-js-error') === null,
     V31.errors.slice(0, 3).join(' | '));
-  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v99' &&
+  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v100' &&
     !!M31 && M31.qaVersion === 'v34' && !!T31 && T31.version === 'v31' && T31.min === 44 && T31.gapMin === 8,
     M31 && [M31.qaVersion, T31 && T31.version, T31 && T31.min].join('/'));
   /* jsdom은 렌더 타이머가 느려 부트 스캔이 끝나기 전에 검사될 수 있다.

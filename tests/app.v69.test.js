@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 유리 바 — 뒤 내용이 비치지 않는다 ──────────────────── */
@@ -154,10 +154,10 @@ async function run() {
   const $$2 = (s) => Array.from(d2.querySelectorAll(s));
   click($2('[data-login="customer"]'));
   await sleep(90);
-  ok('F1 이용 가이드는 인사 카드 안', !!$2('#screen-mypage .mp-top #mpGuideLink'));
-  ok('F2 목록은 10줄(v81 평가·계약 행 포함 · v97 장소 카드는 상단으로)', $$2('#screen-mypage .mp-list > .mp-row').length === 10,
+  ok('F1 v100 · 이용 가이드는 맨 아래 작은 링크 줄로', !!$2('#screen-mypage .mp100-links #mpGuideLink') && !$2('#screen-mypage .mp-top #mpGuideLink'));
+  ok('F2 v100 · 목록은 네 줄(결제·쿠폰·평가·동의·방문 일지)', $$2('#screen-mypage .mp-list > .mp-row').length === 4,
     $$2('#screen-mypage .mp-list > .mp-row').length);
-  ok('F3 이용 가이드 줄에 셰브론', !!$2('#mpGuideLink .chev .ic'));
+  ok('F3 v100 · 고객센터 링크가 고객센터 탭으로 이어진다', !!$2('#screen-mypage .mp100-links #mp97Cs'));
   ok('F4 조작 오류 0', errorsClean(B.errors), B.errors.slice(0, 2));
 
   /* ── 7) 넓은 화면 — 카드는 내용만큼 ───────────────────────── */

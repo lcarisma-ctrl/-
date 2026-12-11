@@ -65,7 +65,7 @@ async function run() {
 
   /* ── 1) 버전·CSS 절 ─────────────────────────────────────────── */
   const V_AT = STYLE.indexOf('25. v57');
-  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v57', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v57 CSS 절이 v56 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('24. v56'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
@@ -158,7 +158,7 @@ async function run() {
   ok('F1 톱니바퀴 → 설정 시트', $('#settingsSheet').classList.contains('is-open'));
   /* v87 · 알림·안내에 문의·건의 / 불만·환불 접수 / 카카오톡 상담 3줄 추가(13줄) */
   /* v98 · 내 정보 3 · 알림 3 · 계정 4 · 앱 정보 9 = 19줄(전 역할 공통) */
-  ok('F2 설정 줄 19개(내 정보 3·알림 3·계정 4·앱 정보 9)', $$('#settingsSheet .set-row').length === 19, $$('#settingsSheet .set-row').length);
+  ok('F2 설정 줄 21개(v100 모드·파트너 2줄 추가)', $$('#settingsSheet .set-row').length === 21, $$('#settingsSheet .set-row').length);
   ok('F3 글자 크기 3칸(테마 칸은 v88에서 제거)', $$('#mpTextSize [data-textsize]').length === 3 && !$('#mpTheme'));
 
   /* ── 7) 정책 숫자는 그대로 ──────────────────────────────────── */

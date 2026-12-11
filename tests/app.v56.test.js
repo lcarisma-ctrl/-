@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v99', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v100', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 480000 && Buffer.byteLength(HTML, 'utf8') <= 2600 * 1024,
@@ -101,7 +101,7 @@ async function run() {
   ok('D4 표 행(심사·일정·체크)도 같은 선', /\.list-item,\.search-hit,\.tp-sched,\.check,\.tp-detail \.row\{border-bottom-color:var\(--divider\)\}/.test(flat));
   ok('D5 정산 요약 행 사이 선', /#tpsScreen \.sum-row \+ \.sum-row\{border-top:1px solid var\(--divider\)/.test(flat));
   const rows = $$('#screen-mypage .mp-row');
-  ok('D6 내 정보 목록 8줄 이상 그대로', rows.length >= 8, rows.length);
+  ok('D6 v100 · 내 정보 목록 네 줄(군더더기 정리)', rows.length === 4, rows.length);
 
   /* ── 5) 카드 무게 ──────────────────────────────────────────── */
   ok('E1 주 카드: 3px 브랜드 띠', /#homeSummaryCard::before\{[^}]*height:3px;background:var\(--grad-brand-96\)/.test(flat));
@@ -194,7 +194,7 @@ async function run() {
   ok('K5 글자 크기 3단 그대로', $$('#settingsSheet #mpTextSize [data-textsize]').length === 3);
   const setRows = $$('#settingsSheet .set-row');
   /* v98 · 내 정보 3 · 알림 3 · 계정 4(휴대폰 인증·카카오·로그아웃·회원 탈퇴) · 앱 정보 9 = 19줄 */
-  ok('K6 설정 목록 19줄(내 정보·알림·계정·앱 정보)', setRows.length === 19, setRows.length);
+  ok('K6 설정 목록 21줄(v100 모드·파트너 2줄 추가)', setRows.length === 21, setRows.length);
   ok('K7 휴대폰 번호는 가림 표기', /^010-\u2022{4}-\d{4}$/.test(($('#setPhone') || {}).textContent || ''), ($('#setPhone') || {}).textContent);
   /* v98 · 옛 시연용 문구('실제 인증 문자는 보내지 않아요')는 걷어내고, 기기 신뢰 30일을 알린다. */
   ok('K8 기기 신뢰 30일을 숨기지 않는다', /30일 동안 다시 로그인하지 않아요/.test($('#settingsSheet').textContent) &&
