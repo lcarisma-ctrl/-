@@ -22748,7 +22748,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!iso) { box.innerHTML = ''; return; }
     var list = bcalOn(iso);
     var d = new Date(iso + 'T00:00:00');
-    var head = TtModel.fmt.dateShort(iso) + ' (' + TtModel.weekdayOf(iso) + ')';
+    var head = String(TtModel.fmt.dateShort(iso)).replace(/\s*\([가-힣]\)\s*$/, '') + ' (' + TtModel.weekdayOf(iso) + ')';
     box.innerHTML = '<p class="b101-day-k">' + esc(head) + (list.length ? ' · ' + list.length + '건' : '') + '</p>' +
       (list.length
         ? list.map(function (b) { return bcalCardHtml(b, false); }).join('')
