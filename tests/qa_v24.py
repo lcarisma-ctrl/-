@@ -356,6 +356,12 @@ def admin_card(page, key, wait=320):
     page.wait_for_timeout(wait)
 
 
+def adm_close(page, wait=260):
+    """v104 · 관리자 상세 → 탭 첫 화면으로 돌아간다."""
+    page.evaluate("() => { const b = document.querySelector('[data-adm104-close]'); if (b) b.click(); }")
+    page.wait_for_timeout(wait)
+
+
 def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=None, theme=None):
     browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
     ctx = browser.new_context(
@@ -809,6 +815,51 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
        [x for x in buckets['overflow'] if x.startswith('adminMetrics/7d ::')][:3])
     page.eval_on_selector('#adminMetricsPeriods [data-metrics-period="all"]', "el => el.click()")
     page.wait_for_timeout(220)
+
+    # v105 · 전체 현황 6구역 — 더보기 메뉴 카드가 각 구역만 상세로 연다(탭 안 탭 없음)
+    admin_tab(page, "tools")
+    page.wait_for_timeout(200)
+    menu_keys = page.eval_on_selector_all(
+        "#a104First .a104-menu [data-a104-open]", "els => els.map(e => e.getAttribute('data-a104-open'))")
+    ok(tag + "v105 더보기 메뉴 7구역(요금·등급·지역·포인트·예치금·계약·전체)",
+       menu_keys == ["fee", "grade", "region", "point", "deposit", "contract", "all"], menu_keys)
+    for key, pane, blocks in [("fee", "fee", "fee"), ("grade", "fee", "grade"), ("region", "overview", "region"),
+                              ("point", "point", ""), ("deposit", "deposit", ""), ("contract", "contract", ""),
+                              ("all", "overview", "stats")]:
+        admin_card(page, key)
+        st = page.evaluate("""() => {
+          const sec = document.querySelector('#adminAll80');
+          const on = document.querySelector('#adminAll80 .ag82-pane.is-on');
+          const vis = (s) => { const e = document.querySelector(s); if (!e) return false;
+            return getComputedStyle(e).display !== 'none' && !e.hidden; };
+          return { sec: vis('#adminAll80'), pane: on && on.dataset.ap, seg: vis('#adminSeg82'),
+                   head: vis('#admAllHead80'), stats: vis('#admAllStats80'), region: vis('#admAllRegion80'),
+                   intake: vis('#admAllIntake80'), feeForm: vis('#admFeeForm80'), feeGrade: vis('#admFeeGrade80'),
+                   title: (document.querySelector('#admDetail104Title') || {}).textContent || '',
+                   open: document.querySelector('#screen-admin').classList.contains('adm104-open') };
+        }""")
+        block_ok = {"": not st["stats"] and not st["region"] and not st["intake"],
+                    "fee": st["feeForm"] and not st["feeGrade"],
+                    "grade": st["feeGrade"] and not st["feeForm"],
+                    "region": st["region"] and not st["stats"] and not st["intake"],
+                    "stats": st["stats"] and st["intake"] and not st["region"]}[blocks]
+        ok(tag + "v105 " + key + " 상세 = 그 구역만(탭 안 탭·긴 나열 없음)",
+           st["open"] and st["sec"] and st["pane"] == pane and not st["seg"] and not st["head"] and block_ok and bool(st["title"]),
+           st)
+        audit(page, "adminAll80/" + key, tag, buckets)
+        ok(tag + "v105 " + key + " 상세 가로 넘침 없음",
+           not [x for x in buckets['overflow'] if x.startswith('adminAll80/' + key + ' ::')],
+           [x for x in buckets['overflow'] if x.startswith('adminAll80/' + key + ' ::')][:2])
+        adm_close(page)
+    admin_tab(page, "settle")
+    page.wait_for_timeout(200)
+    admin_card(page, "due")
+    ok(tag + "v105 정산 '지급 예정' 상세 = 정산 관리 + 정산 대장",
+       page.is_visible("#adminSettleSec") and
+       page.evaluate("() => !!document.querySelector('#adminSettle81') && "
+                     "document.querySelector('#adminAll80 .ag82-pane.is-on').dataset.ap === 'settle' && "
+                     "getComputedStyle(document.querySelector('#adminSeg82')).display === 'none'"))
+    adm_close(page)
 
     # 화면별 스크린샷(320만)
     if label == "320":

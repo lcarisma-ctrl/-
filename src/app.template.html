@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v104">
+<meta name="app-version" content="v105">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1321,7 +1321,7 @@ button,.btn,.chip,.tabbtn,.teacher,.list-item,.quick-tile,.sym-tile,.price-row,.
 .week-chip.is-on .dot{background:var(--mint-3)}
 
 /* ---------- 다듬기 ---------- */
-.list-item{min-height:62px;border-radius:16px}
+.list-item{min-height:62px;border-radius:var(--r-card)}
 .list-item .li-main b{font-size:var(--fs-15)}
 .list-item .li-main span{font-size:var(--fs-13)}
 .price-row{min-height:78px}
@@ -3634,7 +3634,7 @@ html,body{min-height:100vh;min-height:100dvh}
 #wstep-3 .form-group-title::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--divider)}
 #wstep-3 .total{margin-top:14px;padding-top:13px;border-top:1px solid var(--divider)}
 #bookConsentCard + .form{margin-top:14px}
-#journalSideCol > .card + .card,#journalSideCol > .card + #journalReeval{margin-top:10px}
+#journalSideCol > .card + .card,#journalSideCol > .card + #journalReeval{margin-top:12px}
 #weeklyCard .card-head,#journalLatestCard .card-head{padding-bottom:8px;border-bottom:1px solid var(--divider)}
 #screen-journal .jl-tl-head{padding-bottom:7px;border-bottom:1px solid var(--divider)}
 #screen-journal .chart-card .metric-tabs{margin-bottom:4px}
@@ -4986,7 +4986,7 @@ body.is-test .test-bar{display:flex;flex:0 0 100%;order:-1;align-items:center;ga
 .as81-deposit-row b.is-short{color:var(--ink-rose-3)}
 .as81-deposit-row b.is-ok{color:var(--ink-teal-deep)}
 .as81-sec-note{margin:8px 0 0;font-size:var(--t-micro);line-height:1.6;color:var(--ink-caption);word-break:keep-all}
-.as81-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.as81-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-blue);font-weight:700;text-decoration:none}
 .as81-contract-items{margin:8px 0 0;padding-left:17px;font-size:var(--t-meta);color:var(--ink-2);line-height:1.7;word-break:keep-all}
 .as81-contract-items li{margin-bottom:6px}
 .as81-sign-box{margin-top:14px;padding:14px 13px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
@@ -5995,7 +5995,8 @@ html[data-textsize="xl"] .gate-trust92{font-size:var(--fs-10h);line-height:1.4}
 .screen .sec-title{font-size:var(--fs-16);letter-spacing:-.02em}
 .screen .mt-20{margin-top:14px}
 .screen .mt-22{margin-top:15px}
-.screen .fine{font-size:var(--fs-11);line-height:1.45}
+/* v105 · R4 — 보조 문구는 12px 아래로 내리지 않는다(11px는 확대 설정에서 읽기 어려웠다) */
+.screen .fine{font-size:var(--fs-12);line-height:1.5}
 /* 카드 한 장의 기본 리듬 — 같은 모서리·같은 경계 */
 .screen .card,.screen .admin-card,.screen .settle{border-radius:18px}
 
@@ -6503,7 +6504,7 @@ body .s95-hit.is-on{background:transparent!important;border-color:transparent!im
 .mp97-av svg{width:48px;height:48px}
 .mp97-id{min-width:0}
 .mp97-id h1,.mp97-id b{display:block;margin:0;font-size:var(--fs-17);font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.mp97-role{display:block;margin-top:2px;font-size:var(--fs-11);font-weight:700;color:var(--ink-caption);
+.mp97-role{display:block;margin-top:2px;font-size:var(--fs-12);font-weight:700;color:var(--ink-caption);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp97-icons{display:flex;align-items:center;gap:var(--sp-1)}
 .mp97-ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;
@@ -6962,7 +6963,7 @@ body.on-mypage .fab94{display:none}
 #screen-booking #bookingNotice .bk89-toggle{min-height:36px}
 
 /* 9) 상품 페이지 — 사진·이름·금액 다음에 선택 카드 두 장, 규정은 접기 */
-#screen-product .p94-card{border:0;border-radius:20px;padding:16px;box-shadow:var(--sh-card)}
+#screen-product .p94-card{border:0;border-radius:var(--r-card);padding:16px;box-shadow:var(--sh-card)}
 #screen-product .p94-price b{font-size:var(--fs-24);font-weight:700;letter-spacing:-.03em}
 #screen-product .p101-hero img{height:170px}
 #screen-product .p101-facts{margin:8px 0 0;font-size:var(--fs-12);line-height:1.6;color:var(--ink-caption)}
@@ -6979,9 +6980,9 @@ body.on-mypage .fab94{display:none}
 .p101-price{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .p101-price b{font-size:var(--fs-15);font-weight:700;color:var(--ink);letter-spacing:-.02em}
 .p101-price span{font-size:var(--fs-11h);font-weight:600;color:var(--ink-teal)}
-#screen-product .p101-pass{margin-top:8px;background:var(--surface-2);box-shadow:none}
+#screen-product .p101-pass{margin-top:12px;background:var(--surface-2);box-shadow:none}
 #screen-product .p101-pass.is-on{background:var(--tint-blue)}
-#screen-product .p101-pass h2{font-size:var(--fs-13);font-weight:600;color:var(--ink-2)}
+#screen-product .p101-pass h2{font-size:var(--fs-16h);font-weight:700;color:var(--ink)}
 #screen-product .p101-pass .ps97-note{font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption);margin-top:6px}
 #screen-product .p101-pass .p94-r{padding:5px 0}
 #screen-product .p101-pass .p94-r b{font-size:var(--fs-12h)}
@@ -7320,7 +7321,7 @@ body.h81-simple #homeSimple81{padding:0 16px 0}
 .d3-wallet .d3-wv small{font-size:var(--fs-13);font-weight:700;color:var(--ink-2)}
 .d3-wallet .ic{width:18px;height:18px;stroke:var(--ink-3);stroke-width:1.7}
 .d3-biz{display:flex;justify-content:center;gap:18px;margin:18px 0 6px}
-.d3-biz .d3-link{font-size:var(--fs-12);font-weight:600;color:var(--ink-2-strong);text-decoration:underline;text-underline-offset:3px}
+.d3-biz .d3-link{font-size:var(--fs-12);font-weight:600;color:var(--ink-2-strong);text-decoration:none}
 
 /* 옛 홈 블록 정리 — 시안에 없는 카드·퀵메뉴·상품 줄은 감춘다(값·DOM은 남긴다) */
 #homeSimple81 .h101-brand,#homeSimple81 #h97,#homeSimple81 #hs97,#homeSimple81 .h99-act,#homeSimple81 .h81-quick,#homeSimple81 #h81More{display:none}
@@ -7659,7 +7660,8 @@ nav.tabbar .tabbtn .tab-ico svg{stroke:currentColor}
 .a104-bar-t h2{margin:1px 0 0;font-size:var(--fs-20);font-weight:800;letter-spacing:-.04em;color:var(--ink)}
 .a104-bar-n{font-size:var(--fs-13);font-weight:700;color:var(--ink-2-strong);font-variant-numeric:tabular-nums}
 .a104-body{padding:0 16px}
-.a104-body .tt46-cols{display:flex;flex-direction:column;gap:0}
+.a104-body .tt46-cols{display:flex;flex-direction:column;gap:0;align-items:stretch}
+/* v105 · 아래 근본 고칠 것: a104-body는 두 열을 쓰지 않는다 — 한 구역만 남으므로 폭을 다 채운다 */
 .a104-hide{display:none!important}
 /* 상세 안에서도 첫 카드 머리는 한 번만 — 섹션 제목은 유지하고 중복 안내문은 줄인다 */
 .a104-body .sec.mt-20,.a104-body .sec.mt-22{margin-top:16px}
@@ -8854,7 +8856,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <section class="sec mt-20" id="tpReqSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">신규 방문 요청 <span class="fs-meta fw-700 c-blue" id="tpReqCount"></span></h2>
-          <button class="sec-link" type="button" data-tab="tp-schedule">전체 보기</button>
         </div>
         <div id="tpReqList"></div>
       </section>
@@ -8862,7 +8863,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <section class="sec mt-20" id="tpSchedSec">
         <div class="sec-head mb-8">
           <h2 class="sec-title">이번 주 일정</h2>
-          <button class="sec-link" type="button" data-tab="tp-journal">일지 작성</button>
         </div>
         <div class="list rail88" id="tpSchedMini"></div>
       </section>
@@ -8883,7 +8883,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
            넓은 화면(1024px+)에서는 달력 | 그날 상세 두 열로 놓는다. -->
       <div class="tt46-cols">
       <div class="tt46-col">
-      <section class="card cal93 mt-14" id="tpCalSec93" aria-label="월간 일정 달력">
+      <section class="card cal93 mt-12" id="tpCalSec93" aria-label="월간 일정 달력">
         <div class="cal93-head">
           <button class="cal93-nav" type="button" data-cal-nav="-1" aria-label="이전 달"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
           <b class="cal93-title" id="tpCalTitle">2026년 12월</b>
@@ -9885,11 +9885,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="fine">* 발송 키는 국내 서버(49.247.132.133)에만 있고 앱에는 두지 않아요. 실제 발송은 대표님 확인 뒤 운영 전환 때부터예요.</p>
         </section>
         <section class="sec mt-20" id="adminAll80" aria-label="대표 전체 현황" hidden>
-                <div class="sec-head mb-10">
-                  <div><h2 class="sec-title">전체 현황</h2><p class="sec-sub">예약·환자·회차권·정산·선생님·포인트·교체/노쇼를 구역으로 나눠 봐요. 금액을 고치면 원장을 덮지 않고 조정 이력으로 남겨요.</p></div>
+                <div class="sec-head mb-10" id="admAllHead80">
+                  <div><h2 class="sec-title">전체 현황</h2><p class="sec-sub">예약·정산·선생님·지역을 구역으로 나눠 봐요. 금액을 고치면 원장을 덮지 않고 조정 이력으로 남겨요.</p></div>
                   <span class="status-badge is-on">대표 인증</span>
                 </div>
-                <!-- v82 · 정산·관리자도 홈처럼 구역 탭 — 한 번에 한 구역만 펼친다(아래로 한없이 스크롤하지 않게) -->
+                <!-- v105 · 이 안쪽 구역 탭은 상세 화면에서 감추고, 카드가 고른 한 구역만 보여 준다(탭 안 탭 금지).
+                     data-aseg 버튼은 카드가 구역을 고르는 데 그대로 쓴다. -->
                 <div class="segmented seg82" id="adminSeg82" role="tablist" aria-label="관리자 구역">
                   <button class="chip" type="button" data-aseg="overview" role="tab" aria-selected="false">전체</button>
                   <button class="chip" type="button" data-aseg="fee" role="tab" aria-selected="false">등급·수당</button>
@@ -9900,25 +9901,37 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 </div>
 
                 <div class="ag82-pane" data-ap="overview">
-                  <div id="adminAllCards80" class="admin-stats"></div>
-                  <!-- v85 · 지역 현황 — 시·도별 신청 수 vs 매칭 가능 선생님 수로 모집 우선순위를 본다 -->
-                  <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">지역 현황 · 모집 우선순위</h3><p class="sec-sub">시·도별 신청 수와 매칭 가능한 선생님 수를 비교해요. 선생님이 없는 곳부터 모집해요(선생님 1명당 3건 기준).</p></div></div>
-                  <div id="adminRegion85" aria-label="지역별 신청·선생님 현황"></div>
-                  <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">정기 스케줄 등록 현황</h3><p class="sec-sub">선생님이 직접 등록한 주간 반복 규칙이에요. 미등록 선생님은 고객 화면에 기본 시간대만 열려 안내가 필요해요.</p></div></div>
-                  <div id="adminSchedule84" aria-label="선생님 정기 스케줄 등록 현황"></div>
-                  <div class="admin-queue mt-10" id="adminAllList80"></div>
-                  <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">접수 목록 · 서버</h3><p class="sec-sub" id="adminIntakeSub80">서버에 저장된 예약·지원서를 불러와요.</p></div></div>
-                  <div class="admin-queue" id="adminIntake80"></div>
+                  <!-- v105 · 블록을 나눠 카드가 고른 것만 남긴다 — 지역 카드는 지역·스케줄만, 전체 카드는 요약·접수만 -->
+                  <div id="admAllStats80">
+                    <div id="adminAllCards80" class="admin-stats"></div>
+                    <div class="admin-queue mt-10" id="adminAllList80"></div>
+                  </div>
+                  <div id="admAllRegion80">
+                    <!-- v85 · 지역 현황 — 시·도별 신청 수 vs 매칭 가능 선생님 수로 모집 우선순위를 본다 -->
+                    <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">지역 현황 · 모집 우선순위</h3><p class="sec-sub">시·도별 신청 수와 매칭 가능한 선생님 수를 비교해요. 선생님이 없는 곳부터 모집해요(선생님 1명당 3건 기준).</p></div></div>
+                    <div id="adminRegion85" aria-label="지역별 신청·선생님 현황"></div>
+                    <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">정기 스케줄 등록 현황</h3><p class="sec-sub">선생님이 직접 등록한 주간 반복 규칙이에요. 미등록 선생님은 고객 화면에 기본 시간대만 열려 안내가 필요해요.</p></div></div>
+                    <div id="adminSchedule84" aria-label="선생님 정기 스케줄 등록 현황"></div>
+                  </div>
+                  <div id="admAllIntake80">
+                    <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">접수 목록 · 서버</h3><p class="sec-sub" id="adminIntakeSub80">서버에 저장된 예약·지원서를 불러와요.</p></div></div>
+                    <div class="admin-queue" id="adminIntake80"></div>
+                  </div>
                 </div>
 
                 <div class="ag82-pane" data-ap="fee">
-                  <div class="sec-head mb-6"><div><h3 class="sec-title">요금 파라미터</h3><p class="sec-sub">회차권 가격·포인트율을 바꾸면 이 기기의 계산·규칙 페이지에 바로 반영돼요.</p></div></div>
-                  <div class="card" id="adminFeeForm80"></div>
-                  <div class="admin-queue mt-10" id="adminFeeHist80"></div>
-                  <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">선생님 등급 · 수당</h3><p class="sec-sub">경력·교육 이수·활동 건수로 등급 배지(일반·인증·마스터)를 부여하고, 등급별 기본 수당을 정해요. 환자 결제액은 등급과 무관하게 회당 90,000원 정찰제예요.</p></div></div>
-                  <div class="card" id="adminGradeFee82"></div>
-                  <div class="admin-queue mt-10" id="adminGradeList82"></div>
-                  <div class="admin-queue mt-10" id="adminGradeHist82"></div>
+                  <!-- v105 · 요금 파라미터와 등급·수당을 두 카드로 나눠 연다(한 화면에 둘을 쌓지 않는다) -->
+                  <div id="admFeeForm80">
+                    <div class="sec-head mb-6"><div><h3 class="sec-title">요금 파라미터</h3><p class="sec-sub">회차권 가격·포인트율을 바꾸면 이 기기의 계산·규칙 페이지에 바로 반영돼요.</p></div></div>
+                    <div class="card" id="adminFeeForm80"></div>
+                    <div class="admin-queue mt-10" id="adminFeeHist80"></div>
+                  </div>
+                  <div id="admFeeGrade80">
+                    <div class="sec-head mb-6"><div><h3 class="sec-title">선생님 등급 · 수당</h3><p class="sec-sub">경력·교육 이수·활동 건수로 등급 배지(일반·인증·마스터)를 부여하고, 등급별 기본 수당을 정해요. 환자 결제액은 등급과 무관하게 회당 90,000원 정찰제예요.</p></div></div>
+                    <div class="card" id="adminGradeFee82"></div>
+                    <div class="admin-queue mt-10" id="adminGradeList82"></div>
+                    <div class="admin-queue mt-10" id="adminGradeHist82"></div>
+                  </div>
                 </div>
 
                 <div class="ag82-pane is-on" data-ap="settle">
@@ -19714,7 +19727,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { SafeStorage.setItem(ROLE_KEY, role); } catch (e) {}
     try { syncRoleSheet(); } catch (e) {}
     if (role === 'therapist') renderPartner();
-    if (role === 'admin') { try { renderAdmin(); } catch (e) {} }
+    if (role === 'admin') { try { renderAdmin(); } catch (e) {} try { if (window.__renderAdminAll80_105) window.__renderAdminAll80_105(); } catch (e80) {} }
     showTab(tab || firstScreenOf(role));
     try { syncGuestHome(); } catch (e) {}
     try { window.__ttokttokRole = { version: 'v58', role: role, first: firstScreenOf(role), screens: roleDef(role).screens.slice() }; } catch (e) {}
@@ -19956,12 +19969,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return { KEY: KEY, SEED: SEED, of: of, entryOf: entryOf, set: set, history: history, all: all, labelOf: labelOf };
   })();
 
+  /* v105 · 관리자 콘솔을 여는 조건 — 대표 인증(토큰)이 없어도 '관리자 모드'로 들어온 시연 화면에서는
+     예시 데이터로 콘솔을 그린다(주제: 상세 화면이 비어 보이던 문제). 실데이터는 서버 연결 뒤에만 쓴다. */
+  function adminConsoleOn80() {
+    try { if (TT_ADMIN && TT_ADMIN.isAdmin()) return true; } catch (e) {}
+    try { if (typeof role !== 'undefined' && role === 'admin') return true; } catch (e2) {}
+    try { if (typeof account !== 'undefined' && account && account.role === 'admin') return true; } catch (e3) {}
+    return false;
+  }
+  try { window.__ttAdminConsoleOn105 = adminConsoleOn80; } catch (e) {}
+
   /* ===================================================================
      v82 · 관리자 등급·수당 콘솔 — 등급별 기본 수당 파라미터 + 선생님 배지 부여
      ─ 환자 결제액은 등급과 무관하게 회당 90,000원(정찰제). 수당 차액은 똑똑쌤 몫.
      =================================================================== */
   function renderAdminGrade82() {
-    if (!TT_ADMIN.isAdmin()) return;
+    if (!adminConsoleOn80()) return;
     var box = $('#adminGradeFee82');
     var c = TT_FEES.config(), rows = TT_FEES.gradeList();
     var fee = Number(c.platformFee) || 0, op = Number(c.operatingCost) || 0, unit = Number(c.consumerUnit) || 0;
@@ -26546,7 +26569,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!it) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     el.className = 'card';
-    el.style.marginTop = '10px';
+    el.style.marginTop = '12px';
     el.setAttribute('data-reeval-state', it.status);
     el.innerHTML =
       '<div class="nrs-head"><h2>4주 재평가 시점</h2><span class="status is-on">' + esc(it.badge) + '</span></div>' +
@@ -27530,7 +27553,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="who"><b>' + esc(s.patient) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
           '<span class="fw-700 ' + (st === 'scheduled' ? 'c-cap' : (st === 'arrived' ? 'c-teal' : 'c-blue')) + '">' + esc(label) + '</span></div>' +
         '<div class="tp-today-act">' + btn +
-          '<button class="btn btn-outline btn-sm" type="button" data-tab="tp-journal">일지 쓰기</button></div>' +
+          /* v105 · 일지 쓰기는 그 환자의 일지로 바로 — 탭과 같은 목적지 중복을 없앨고 한 번에 도착한다 */
+          '<button class="btn btn-outline btn-sm" type="button" data-tpjournal="' + esc(s.patient) + '">일지 쓰기</button></div>' +
       '</div>';
     }).join('');
     el.innerHTML = '<div class="card"><div class="card-head mb-8"><h2>오늘 방문</h2><span class="fs-micro c-cap">' + list.length + '건</span></div>' + rows +
@@ -27796,7 +27820,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (withBtn) {
       if (win.state === 'done') {
         act = '<span class="status-badge is-on">방문 완료</span>' +
-          '<button class="btn btn-outline btn-sm" type="button" data-tab="tp-journal">일지 쓰기</button>';
+          '<button class="btn btn-outline btn-sm" type="button" data-tpjournal="' + esc(s.patient) + '">일지 쓰기</button>';
       } else if (win.state === 'in_progress') {
         act = '<button class="btn btn-teal" type="button" data-tp-visit-end="' + esc(s.id) + '">방문 종료</button>';
       } else if (vst === 'arrived') {
@@ -39770,7 +39794,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return { ok: true, amount: amt };
     }
     function renderAdmin() {
-      if (!TT_ADMIN.isAdmin()) return;
+      if (!adminConsoleOn80()) return;
       var c = TT_FEES.config();
       var rows = ledgerRows();
       var tGross = 0, tPayout = 0, tFee = 0, tOp = 0, tAdj = 0;
@@ -41061,7 +41085,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* 상세 화면에 들어가는 모든 구역 — 카드가 고른 것만 남기고 a104-hide로 접는다 */
     var ALL = ['#adminCs87', '#adminMetricsSec', '#adminOpsSec', '#adminSchedSec', '#adminCallbackSec',
       '#adminSettleSec', '#adminRecentSec', '#adminSkelSec', '#adminVerifySec', '#adminResvSec',
-      '#adminNoticeSec', '#adminReminderSec', '#adminAll80', '#adminHomeStageSec', '#adminBackupSec', '#adminSms104'];
+      '#adminNoticeSec', '#adminReminderSec', '#adminAll80', '#adminHomeStageSec', '#adminBackupSec', '#adminSms104',
+      /* v105 · 전체 현황 안쪽 구역 — 카드가 고른 블록만 남긴다 */
+      '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80'];
+    /* v105 · 카드가 고른 구역이 탭 구역 밖(더보기의 전체 현황)에 있어도 상세에 보이게 만든다 */
+    function unlock(c) {
+      (c.sel || []).forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+          el.classList.remove('s88-off');
+          if (el.hasAttribute('hidden')) el.hidden = false;
+        });
+      });
+    }
 
     function ledgerOf(st) {
       try {
@@ -41142,7 +41177,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           kind: '정산 · 대기', title: '정산 대기', sel: ['#adminSettleSec'] },
         { k: 'due', label: '지급 예정', n: d.due, unit: '건', money: d.dueSum, icon: 'check', warn: false,
           sub: d.due ? '15일·말일 지급 · ' + man(d.dueSum) + '만원' : '지급 예정 회차가 없어요',
-          kind: '정산 · 지급', title: '지급 예정 · 정산 대장', sel: ['#adminSettleSec'] },
+          kind: '정산 · 지급', title: '지급 예정 · 정산 대장', sel: ['#adminSettleSec', '#adminAll80'], aseg: 'settle' },
         { k: 'metrics', label: '운영 지표', n: null, unit: '', icon: 'chart', warn: false,
           sub: '전환율·마진·지역 갭·매칭 대기',
           kind: '정산 · 지표', title: '운영 지표', sel: ['#adminMetricsSec'] }
@@ -41171,11 +41206,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* 더보기 탭의 작은 메뉴 — 카드로 두면 길어지는 도구를 4줄로 모은다 */
     function menuHtml(tab) {
       if (tab !== 'tools') return '';
-      return '<ul class="a104-menu">' +
-        '<li><button type="button" data-a104-open="grade">' + icon('user-check') + '선생님 등급 · 수당<small>보기</small></button></li>' +
-        '<li><button type="button" data-a104-open="region">' + icon('map-pin') + '지역 현황 · 정기 스케줄<small>보기</small></button></li>' +
-        '<li><button type="button" data-a104-open="ledger">' + icon('doc') + '포인트 · 예치금 · 계약<small>보기</small></button></li>' +
-        '</ul>';
+      /* v105 · 전체 현황의 구역을 한 줄씩 카드로 — 누르면 그 구역만 상세로 열린다(긴 나열 없음) */
+      var MENU = [
+        ['fee', 'tag', '요금 파라미터'],
+        ['grade', 'user-check', '선생님 등급 · 수당'],
+        ['region', 'map-pin', '지역 현황 · 정기 스케줄'],
+        ['point', 'gift', '포인트 원장'],
+        ['deposit', 'bank', '예치금 대사'],
+        ['contract', 'signature', '전자 위탁계약'],
+        ['all', 'chart', '전체 현황 · 접수']
+      ];
+      return '<ul class="a104-menu" aria-label="전체 현황 구역">' + MENU.map(function (m) {
+        return '<li><button type="button" data-a104-open="' + m[0] + '">' + icon(m[1]) + m[2] + '<small>보기</small></button></li>';
+      }).join('') + '</ul>';
     }
 
     function render(tab) {
@@ -41217,10 +41260,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       /* 더보기 메뉴 항목 */
       var MENU = {
-        grade: { tab: 'tools', kind: '더보기 · 등급', title: '선생님 등급 · 수당', sel: ['#adminAll80'], aseg: 'fee' },
-        region: { tab: 'tools', kind: '더보기 · 지역', title: '지역 현황 · 정기 스케줄', sel: ['#adminAll80'], aseg: 'overview' },
-        ledger: { tab: 'tools', kind: '더보기 · 원장', title: '포인트 · 예치금 · 계약', sel: ['#adminAll80'], aseg: 'point' }
+        fee: { tab: 'tools', kind: '더보기 · 요금', title: '요금 파라미터', sel: ['#adminAll80', '#admFeeForm80'], aseg: 'fee' },
+        grade: { tab: 'tools', kind: '더보기 · 등급', title: '선생님 등급 · 수당', sel: ['#adminAll80', '#admFeeGrade80'], aseg: 'fee' },
+        region: { tab: 'tools', kind: '더보기 · 지역', title: '지역 현황 · 정기 스케줄', sel: ['#adminAll80', '#admAllRegion80'], aseg: 'overview' },
+        point: { tab: 'tools', kind: '더보기 · 포인트', title: '포인트 원장', sel: ['#adminAll80'], aseg: 'point' },
+        deposit: { tab: 'tools', kind: '더보기 · 예치금', title: '예치금 대사', sel: ['#adminAll80'], aseg: 'deposit' },
+        contract: { tab: 'tools', kind: '더보기 · 계약', title: '전자 위탁계약', sel: ['#adminAll80'], aseg: 'contract' },
+        all: { tab: 'tools', kind: '더보기 · 전체', title: '전체 현황 · 접수', sel: ['#adminAll80', '#admAllStats80', '#admAllIntake80'], aseg: 'overview' }
       };
+      /* v104 호환 — 옛 'ledger'(포인트·예치금·계약 묶음)는 포인트 원장으로 연다 */
+      MENU.ledger = MENU.point;
       if (MENU[key]) { var m = MENU[key]; m.k = key; return m; }
       return null;
     }
@@ -41236,6 +41285,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           el.classList.toggle('a104-hide', (c.sel || []).indexOf(sel) === -1);
         });
       });
+      unlock(c);
       var scr = $('#screen-admin');
       if (scr) scr.classList.add('adm104-open');
       var kind = $('#admDetail104Kind'), title = $('#admDetail104Title'), num = $('#admDetail104Count');
@@ -41288,6 +41338,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ALL.forEach(function (sel) {
         Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.classList.remove('a104-hide'); });
       });
+      /* v105 · 상세에서 임시로 풀었던 구역 잠금을 탭 기준으로 되돌린다 */
+      try { SEG88.apply('admin', CUR); } catch (e8) {}
       if (!silent && LAST) {
         try {
           var b = document.querySelector('[data-a104-open="' + LAST + '"]');
@@ -41317,6 +41369,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('[data-adm104-close]')) { e.preventDefault(); ADM104.close(); return; }
     var o = t.closest('[data-a104-open]');
     if (o) { e.preventDefault(); ADM104.open(o.getAttribute('data-a104-open')); return; }
+  }, true);
+
+  /* v105 · 선생님 '일지 쓰기' — 탭으로만 보내면 같은 목적지 진입점이 둘이 된다.
+     그 환자의 일지 화면까지 한 번에 연다(탭 → 환자 → 일지). */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-tpjournal]');
+    if (!b) return;
+    e.preventDefault();
+    var name = b.getAttribute('data-tpjournal') || '';
+    var tab = document.querySelector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]');
+    if (tab) tab.click();
+    setTimeout(function () {
+      try {
+        if (!name) return;
+        TT_TPPAT103.open(name);
+        var j = document.querySelector('#tpPatDetail103 [data-patact="journal"]');
+        if (j) j.click();
+      } catch (err) {}
+    }, 90);
   }, true);
 
   /* ===================================================================
@@ -43830,8 +43903,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return '<div class="admin-stat"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b><em>' + esc(x[2]) + '</em></div>';
     }).join('');
     var rows = [];
+    var ST_LABEL80 = { received: '접수', assigned: '배정', confirmed: '확정', rescheduled: '변경', completed: '완료', canceled: '취소', no_show: '노쇼' };
     rows.push('<div class="admin-card"><p class="admin-name" style="display:block">예약 상태</p>' +
-      Object.keys(st).map(function (k) { return '<div class="sum-row"><span>' + esc(k) + '</span><b>' + st[k] + '</b></div>'; }).join('') + '</div>');
+      Object.keys(st).map(function (k) { return '<div class="sum-row"><span>' + esc(ST_LABEL80[k] || k) + '</span><b>' + st[k] + '</b></div>'; }).join('') + '</div>');
     var logs = noshow.slice(0, 5).map(function (b) {
       return '<div class="sum-row"><span>' + esc(b.no || '-') + ' · ' + esc(b.memberName || b.name || '') + '</span><b>노쇼' + (b.noShowReason ? ' · ' + esc(b.noShowReason) : '') + '</b></div>';
     }).concat(rlog.slice(0, 5).map(function (r) {
@@ -43872,8 +43946,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { renderPasses(); } catch (e) {}
     try { updateTotal(); } catch (e) {}
   }
+  /* v105 · 관리자 콘솔 판정은 앞 스크립트의 window 헬퍼를 쓴다(블록마다 보이는 이름이 다르다) */
+  function adminConsoleOn80() { try { return !!(window.__ttAdminConsoleOn105 && window.__ttAdminConsoleOn105()); } catch (e0) { return false; } }
   function renderAdminAll80() {
-    if (!TT_ADMIN.isAdmin()) return;
+    if (!adminConsoleOn80()) return;
     var sec = $('#adminAll80'); if (!sec) return;
     sec.hidden = false;
     try { adminAllHtml80(); } catch (e) {}
@@ -43881,6 +43957,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { renderIntake80(); } catch (e) {}
     try { if (window.__ttokttokV81) window.__ttokttokV81.render(); } catch (e) {}
   }
+  /* v105 · 역할 전환(setRole)에서도 콘솔을 다시 그린다 — 이 함수는 이 블록 안에 있어 밖에서 보이지 않는다 */
+  try { window.__renderAdminAll80_105 = renderAdminAll80; } catch (e105x) {}
   var INTAKE_STATUS_LABEL80 = { received: '접수', contacted: '연락 완료', assigned: '배정 완료', done: '처리 완료', canceled: '취소' };
   function renderIntake80() {
     var box = $('#adminIntake80'); if (!box) return;
