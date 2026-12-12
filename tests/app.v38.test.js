@@ -70,17 +70,17 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v102' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v103' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
-  ok('DA3 역할·상품 표준값', M.copyTerms.guardian === '보호자' && M.copyTerms.teacher === '선생님' &&
+  ok('DA3 역할·상품 표준값', M.copyTerms.guardian === '고객' && M.copyTerms.teacher === '선생님' &&
     M.copyTerms.operator === '관리자' && M.copyTerms.pass === '회차권' && M.copyTerms.round === '회차' &&
     M.copyTerms.journal === '방문 일지' && M.copyTerms.demo === '시연용', JSON.stringify(M.copyTerms));
   ok('DA4 정산 표기 표준 문장', M.copyTerms.settlement === '회차 완료 D+3 정산 확정 · 월 2회(15일·말일) 지급', M.copyTerms.settlement);
   ok('DA5 금지어 9종과 대체어', M.copyBanned.length === 9 &&
     M.copyBanned.every((x) => x.term && x.use) &&
-    ['이용권', '회기', '방문권', '파트너', '고객 모드', '회복 일지', '프로토타입', '데모', 'DEMO']
+    ['이용권', '회기', '방문권', '파트너', '보호자 모드', '회복 일지', '프로토타입', '데모', 'DEMO']
       .every((w) => M.copyBanned.some((x) => x.term === w)), JSON.stringify(M.copyBanned));
   ok('DA6 auditCopy가 자리·문맥과 함께 잡는다', (function () {
     const hit = M.auditCopy('결제한 이용권은 내 정보에 저장됩니다.');
@@ -88,7 +88,7 @@ async function run() {
       /이용권/.test(hit[0].context) && typeof hit[0].at === 'number';
   })(), JSON.stringify(M.auditCopy('결제한 이용권은 저장됩니다.')));
   ok('DA7 auditCopy 빈 값·정상 문구는 통과', M.auditCopy('').length === 0 && M.auditCopy(null).length === 0 &&
-    M.auditCopy('보호자가 회차권을 골랐어요. 선생님이 방문해요.').length === 0);
+    M.auditCopy('고객가 회차권을 골랐어요. 선생님이 방문해요.').length === 0);
   ok('DA8 고객센터는 허용(금지어는 고객 모드)', M.auditCopy('현금영수증은 고객센터로 문의해 주세요.').length === 0);
   ok('DA9 copyToneOf — 섞인 문단을 잡는다', (function () {
     const bad = M.copyToneOf('이 화면은 미리보기입니다. 외부로 발송되지 않아요.');
@@ -100,7 +100,7 @@ async function run() {
      2) 용어 사전(GLOSSARY.md)과 코드가 같은 말을 쓴다
      ============================================================ */
   ok('DB1 GLOSSARY.md 존재·분량', GLOSSARY.length > 6000, String(GLOSSARY.length));
-  ok('DB2 사전에 표준값이 모두 적혀 있다', ['보호자', '선생님', '관리자', '회차권', '회차', '방문 일지', '시연용']
+  ok('DB2 사전에 표준값이 모두 적혀 있다', ['고객', '선생님', '관리자', '회차권', '회차', '방문 일지', '시연용']
     .every((w) => GLOSSARY.includes(w)));
   ok('DB3 사전의 정산 표기 = 코드', GLOSSARY.includes(M.copyTerms.settlement));
   ok('DB4 금지어와 대체어가 사전에 있다', (function () {
@@ -112,10 +112,10 @@ async function run() {
     /TT-261021-7302/.test(GLOSSARY));
 
   /* ============================================================
-     3) 화면 이름 — 보호자·선생님·관리자
+     3) 화면 이름 — 고객·선생님·관리자
      ============================================================ */
-  ok('DC1 역할 표시 "보호자 모드"', textOf(doc, '#rolePill') === '보호자 모드', textOf(doc, '#rolePill'));
-  ok('DC2 모드 전환 시트 — 역할 3종·닫기', /보호자 모드로 전환/.test(textOf(doc, '#roleSheet')) &&
+  ok('DC1 역할 표시 "고객 모드"', textOf(doc, '#rolePill') === '고객 모드', textOf(doc, '#rolePill'));
+  ok('DC2 모드 전환 시트 — 역할 3종·닫기', /고객 모드로 전환/.test(textOf(doc, '#roleSheet')) &&
     /선생님 모드로 전환/.test(textOf(doc, '#roleSheet')) && /닫기/.test(textOf(doc, '#roleSheet')));
   ok('DC3 모드 전환 시트에 개발 용어 없음(DEMO 배지 → 시연용)', !/DEMO/.test(textOf(doc, '#roleSheet')) &&
     /시연용/.test(textOf(doc, '#roleSheet')), textOf(doc, '#roleSheet').slice(0, 80));
@@ -125,8 +125,8 @@ async function run() {
     !/파트너 심사 상태/.test(doc.body.textContent));
   ok('DC6 지원 화면 — "선생님 지원하기"·"선생님 이용약관"', /선생님 지원하기/.test(textOf(doc, '#screen-partner')) &&
     /선생님 이용약관/.test(cleanText(doc)) && !/파트너/.test(cleanText(doc)));
-  ok('DC7 게이트 역할 버튼 — 보호자', /보호자/.test(textOf(doc, '.gate-roles')) &&
-    /보호자·선생님·관리자\(시연용\) 화면은/.test(doc.body.textContent));
+  ok('DC7 게이트 역할 버튼 — 고객', /고객/.test(textOf(doc, '.gate-roles')) &&
+    /고객·선생님·관리자\(시연용\) 화면은/.test(doc.body.textContent));
 
   /* ============================================================
      4) 상품·회차 — 회차권·1·4·8·12회권
@@ -135,8 +135,9 @@ async function run() {
     const n = el.querySelector('.pass-name');
     return n ? String(n.textContent || '').replace(/\d+% 할인/, '').trim() : '';
   });
-  ok('DD1 예약 단계 이름 — 1 주소 · 2 증상·선생님 · 3 날짜·시간 · 4 결제·확인(v101)', /<p class="wstep-title">어디로 가나요\?<\/p>/.test(HTML) &&
-    /<p class="wstep-title">언제 갈까요\?<\/p>/.test(HTML) && /<p class="wstep-title">확인하고 결제<\/p>/.test(HTML));
+  /* v103 · 예약 3단계 — 머리 제목은 시트 헤더가, 화면 제목은 섹션 제목이 맡는다 */
+  ok('DD1 예약 단계 이름 — 1 어디로 갈까요 · 2 선생님 · 3 확인하고 결제(v103)', /<b id="bookSheetTitle101">어디로 갈까요\?<\/b>/.test(HTML) &&
+    /id="b101AddrT"/.test(HTML) && /<div class="wstep" id="wstep-3">/.test(HTML) && /확인하고 결제/.test(HTML));
   /* v98 · 10회권(900,000원)이 p8과 p12 사이에 정식 등록됐다. */
   ok('DD2 상품 6종 이름 — 평가권·1·4·8·10·12회권', (function () {
     const plans = M.pricing.plans.map((p) => p.name);

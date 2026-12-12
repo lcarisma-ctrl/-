@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v103">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 
@@ -230,7 +230,7 @@ async function run() {
   const j = H(J.window, J.doc);
   j.click(j.$('.tabbtn[data-tab="journal"]'));
   await sleep(200);
-  ok('V82-70 보호자 평가 카드에 게이지 4개', j.$$('#as81GuardianBody .as82-gauge').length === 4, String(j.$$('#as81GuardianBody .as82-gauge').length));
+  ok('V82-70 고객 평가 카드에 게이지 4개', j.$$('#as81GuardianBody .as82-gauge').length === 4, String(j.$$('#as81GuardianBody .as82-gauge').length));
   const gsum = j.text('#as82Summary');
   ok('V82-71 한 줄 요약(통증 7→4 등)', /통증 .*7→4/.test(gsum) && /좋아졌어요/.test(gsum), gsum);
   ok('V82-72 게이지 접근성 이름', (j.$$('#as81GuardianBody .as82-gauge')[0].getAttribute('aria-label') || '').indexOf('10점') !== -1);

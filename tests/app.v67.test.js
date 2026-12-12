@@ -107,9 +107,9 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 템플릿과 빌드 결과의 버전 표기가 같다',
-    /<meta name="app-version" content="v102">/.test(TPL) && /<meta name="app-version" content="v102">/.test(HTML));
+    /<meta name="app-version" content="v103">/.test(TPL) && /<meta name="app-version" content="v103">/.test(HTML));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 계약 — 띠 안의 버튼은 글자 폭만큼 ────────────────── */
@@ -158,7 +158,7 @@ async function run() {
   click($('[data-login="demo"]'));
   await sleep(400);
   ok('D1 둘러보기 진입 시 body.mode-guest', doc.body.classList.contains('mode-guest'), doc.body.className);
-  ok('D2 둘러보기 진입 시 보호자 탭바가 남는다(홈·선생님만 열린다)',
+  ok('D2 둘러보기 진입 시 고객 탭바가 남는다(홈·선생님만 열린다)',
     !!$('.tabbar[data-mode="customer"] .tabbtn[data-tab="home"]'));
   const rp = w.__ttokttokRole || {};
   ok('D3 역할 훅이 guest 로 바뀐다', rp.role === 'guest', rp);

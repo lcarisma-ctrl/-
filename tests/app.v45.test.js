@@ -123,7 +123,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
@@ -165,13 +165,16 @@ async function run() {
   ok('B5 카카오 노랑은 브랜드 토큰으로 고정', LIGHT['--kakao'] === '#FEE500' && LIGHT['--on-kakao'] === '#191600');
 
   /* ── 3) 대비(WCAG AA) — 라이트 본문 4.5:1 ────────────────────── */
+  /* v103 · 디자인 시스템 — --ink-3(#8B95A1)은 비활성 아이콘 전용이라 글자 대비 기준에서 뺀다.
+     회색 바탕 위 보조 글자는 --ink-2-strong(#5B6674) 하나만 쓴다. */
   const pairs = [
-    ['--ink', '--surface'], ['--ink-2', '--surface'], ['--ink-3', '--surface'], ['--ink-muted', '--surface'],
-    ['--ink-caption', '--surface'], ['--ink', '--bg'], ['--ink-2', '--bg'], ['--ink-muted', '--bg'],
+    ['--ink', '--surface'], ['--ink-2', '--surface'], ['--ink-2-strong', '--surface'], ['--ink-2-strong', '--bg'],
+    ['--ink-muted', '--surface'],
+    ['--ink-caption', '--surface'], ['--ink', '--bg'], ['--ink-muted', '--bg'],
     ['--ink-teal', '--surface'], ['--ink-amber', '--surface'], ['--ink-rose', '--surface'],
     ['--ink-blue', '--surface'], ['--ink-link', '--surface'], ['--ink', '--tint-blue'],
-    ['--ink-2', '--tint-teal'], ['--ink-amber-2', '--tint-amber'], ['--ink-rose-3', '--tint-rose'],
-    ['--ink-title', '--bg'], ['--ink-v7', '--surface']
+    ['--ink-2-strong', '--tint-teal'], ['--ink-amber-2', '--tint-amber'], ['--ink-rose-3', '--tint-rose'],
+    ['--ink-title', '--bg'], ['--ink-v7', '--surface'], ['--brand-ink', '--brand-wash']
   ];
   const whiteOn = [['--on-dark', '--blue'], ['--on-dark', '--blue-strong'], ['--on-dark', '--teal-fill'],
     ['--on-dark', '--teal-fill-2'], ['--on-dark', '--teal-badge'], ['--on-dark', '--amber'],

@@ -87,7 +87,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 
 async function run() {
   /* ── 1) 메타·노출 훅 ─────────────────────────────────────── */
-  ok('V61-01 meta v79', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V61-01 meta v79', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V61-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V61-03 시크릿이 앱에 없다', !/SOLAPI|service_role|sb_secret_/.test(HTML));
   /* v79 — 죽은 Supabase 주소를 더 이상 부르지 않고, 국내 OTP 서버만 본다. */
@@ -176,7 +176,7 @@ async function run() {
   a.click(a.$('#suStart'));
   await sleep(120);
   const ins = (JSON.parse(A.window.localStorage.getItem('ttokttok_local_users_v1') || '[]')[0]) || {};
-  ok('V61-45 사용자 행은 본인 auth_uid·보호자 역할', /^usr_otp_/.test(String(ins.auth_uid || '')) && ins.role === 'customer' && ins.name === '김순자');
+  ok('V61-45 사용자 행은 본인 auth_uid·고객 역할', /^usr_otp_/.test(String(ins.auth_uid || '')) && ins.role === 'customer' && ins.name === '김순자');
   ok('V61-46 가입 완료 시각·약관 동의 시각을 남긴다', !!ins.signup_completed_at && !!ins.terms_agreed_at && !!ins.privacy_agreed_at);
   ok('V61-47 광고 미동의는 false·시각 없음', ins.marketing_agreed === false && (ins.marketing_agreed_at === null || ins.marketing_agreed_at === undefined));
   const cons = (JSON.parse(A.window.localStorage.getItem('ttokttok_local_consents_v1') || '[]')) || [];
@@ -186,7 +186,7 @@ async function run() {
     cons.every((c) => c.required === true && c.agreed === true && c.method === 'all_button' && c.screen === 'signup_step3' && c.doc_version === 'v1'));
   ok('V61-50 동의 행은 본인 id로 묶인다', Array.isArray(cons) && cons.every((c) => !!c.user_id && !!c.session_id));
   ok('V61-51 인증번호는 저장하지 않는다(해시·원문 없음)', !JSON.stringify(cons || {}).includes('987654') && !JSON.stringify(ins).includes('987654'));
-  ok('V61-52 가입 완료 → 게이트 닫힘·보호자 홈', !a.$('#gateSheet').classList.contains('is-open') &&
+  ok('V61-52 가입 완료 → 게이트 닫힘·고객 홈', !a.$('#gateSheet').classList.contains('is-open') &&
     A.window.__ttokttokRole.role === 'customer' && a.$('#screen-home').classList.contains('is-active'));
   ok('V61-53 가입 역할·전화 저장', (function () {
     const sg = JSON.parse(A.window.localStorage.getItem('ttokttok_signup_v1') || '{}');

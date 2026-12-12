@@ -108,7 +108,7 @@ function helpers(w, doc) {
   ok('V87-27 관리자 상담 행 2건', A.doc.querySelectorAll('#adminCsList87 .cs87-admin-row').length === 2);
   ok('V87-28 관리자 후기 행 3건', A.doc.querySelectorAll('#adminRevList87 .cs87-admin-row').length === 3);
   ok('V87-29 알림톡 템플릿 3건', A.doc.querySelectorAll('#adminTalk87 .talk87-card').length === 3);
-  ok('V87-30 알림톡 치환변수', /#\{보호자명\}/.test(h.text('#adminTalk87')) && /#\{방문일\}/.test(h.text('#adminTalk87')));
+  ok('V87-30 알림톡 치환변수', /#\{고객명\}/.test(h.text('#adminTalk87')) && /#\{방문일\}/.test(h.text('#adminTalk87')));
   ok('V87-31 후기 항목별 평가 4줄', A.doc.querySelectorAll('#reviewItems87 [data-rate]').length === 4);
   ok('V87-32 항목 이름(시간엄수·친절·운동 설명·상태 변화)', ['시간 엄수', '친절', '운동 설명', '상태 변화']
     .every((t) => h.text('#reviewItems87').includes(t)));
@@ -189,10 +189,10 @@ function helpers(w, doc) {
   await sleep(120);
   ok('V87-63 관리자 답장(agent)', A.window.__ttokttokCS87.threads().find((x) => x.id === t2.id).messages.some((m) => m.from === 'agent' && /11시로/.test(m.text)));
   ok('V87-64 관리자가 읽으면 readAt 기록', !!A.window.__ttokttokCS87.threads().find((x) => x.id === t2.id).readAt);
-  /* 보호자 화면으로 돌아오면 읽음 */
+  /* 고객 화면으로 돌아오면 읽음 */
   A.window.__ttokttokCS87.open({ view: 'thread', id: t2.id, as: 'customer' });
   await sleep(140);
-  ok('V87-65 보호자 화면에 읽음 표시', !!h.$('#csLog87 .cs87-read') && /읽음/.test(h.text('#csLog87')));
+  ok('V87-65 고객 화면에 읽음 표시', !!h.$('#csLog87 .cs87-read') && /읽음/.test(h.text('#csLog87')));
   h.click(h.$('[data-cs-close]'));
   await sleep(100);
 
@@ -261,8 +261,8 @@ function helpers(w, doc) {
   }
 
   /* ── 7) PC 4단계 토스 폭(계약) ─────────────────────────────────── */
-  ok('V87-86 1024px 이상 두 열 비율 확대', /@media\(min-width:1024px\)\{[\s\S]{0,120}#wstep-4 \.wiz4-cols\{grid-template-columns:minmax\(0,\.54fr\) minmax\(0,1fr\)\}/.test(CSS));
-  ok('V87-87 1200px 이상 더 넓게', /@media\(min-width:1200px\)\{[\s\S]{0,120}#wstep-4 \.wiz4-cols\{grid-template-columns:minmax\(0,\.5fr\) minmax\(0,1fr\)\}/.test(CSS));
+  ok('V87-86 1024px 이상 두 열 비율 확대', /@media\(min-width:1024px\)\{[\s\S]{0,120}#wstep-3 \.wiz4-cols\{grid-template-columns:minmax\(0,\.54fr\) minmax\(0,1fr\)\}/.test(CSS));
+  ok('V87-87 1200px 이상 더 넓게', /@media\(min-width:1200px\)\{[\s\S]{0,120}#wstep-3 \.wiz4-cols\{grid-template-columns:minmax\(0,\.5fr\) minmax\(0,1fr\)\}/.test(CSS));
   ok('V87-88 토스 카드 마운트 유지', /id="tossPayMethods"/.test(HTML) && /id="tossAgreement"/.test(HTML) && /id="tossPayCard"/.test(HTML));
   ok('V87-89 시크릿 키 없음', !/test_csk_|live_csk_/.test(HTML));
 
@@ -273,7 +273,7 @@ function helpers(w, doc) {
   ok('V87-91 정산 D+3 · 15일/말일', /confirmDays: 3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('V87-92 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('V87-93 사업자 정보', /225-05-54959/.test(HTML));
-  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V87-95 CSS·HTML 예산', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V87-96 저장소 차단에서도 부트', true);

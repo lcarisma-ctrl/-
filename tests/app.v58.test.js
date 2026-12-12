@@ -54,14 +54,14 @@ const FAKE_SESSION = JSON.stringify({
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V58-01 app-version v58', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V58-01 app-version v58', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V58-02 정책 숫자 불변', /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML));
   ok('V58-03 역할 카드 3종 + 둘러보기', /data-login="customer"/.test(HTML) && /data-login="therapist"/.test(HTML) && /data-login="admin"/.test(HTML) && /data-login="demo"/.test(HTML));
   ok('V58-04 저장 계정·GPS·정렬·오늘 방문 자리', /id="savedAccounts"/.test(HTML) && /id="gpsBar"/.test(HTML) && /id="teacherSort"/.test(HTML) && /id="tpToday"/.test(HTML));
   ok('V58-05 관리자 전체 일정·정산·공지', /id="adminSchedSec"/.test(HTML) && /id="adminSettleSec"/.test(HTML) && /id="adminNoticeSec"/.test(HTML));
   ok('V58-06 카드 토큰·그림자', /--card-shadow:/.test(HTML) && /body \.teacher\{/.test(HTML) && /trust-strip/.test(HTML));
 
-  /* 1) 신규: 게이트 → 보호자 가입 → 홈 랜딩 */
+  /* 1) 신규: 게이트 → 고객 가입 → 홈 랜딩 */
   let A = makeDom();
   await boot(A.window);
   const a = helpers(A.window, A.doc);
@@ -72,17 +72,17 @@ async function run() {
   ok('V58-13 번호 입력 속성(숫자 키패드·전화 자동완성)', a.$('#gatePhone').getAttribute('inputmode') === 'numeric' && a.$('#gatePhone').getAttribute('autocomplete') === 'tel');
   a.click(a.$('[data-login="customer"]'));
   await sleep(120);
-  ok('V58-14 보호자 가입 → 홈', A.window.__ttokttokRole.role === 'customer' && a.$('#screen-home').classList.contains('is-active'));
+  ok('V58-14 고객 가입 → 홈', A.window.__ttokttokRole.role === 'customer' && a.$('#screen-home').classList.contains('is-active'));
   ok('V58-15 가입 역할 저장', JSON.parse(A.window.localStorage.getItem('ttokttok_signup_v1')).role === 'customer');
   const saved = JSON.parse(A.window.localStorage.getItem('ttokttok_saved_accounts_v1') || '[]');
   ok('V58-16 저장 계정 이름·뒷자리·역할', saved.length === 1 && saved[0].name === '현수' && /5678/.test(saved[0].phone) && saved[0].role === 'customer');
-  ok('V58-17 헤더 이름 표시', /현수/.test(a.text('#headerUserLine')) && /보호자/.test(a.text('#headerUserLine')));
+  ok('V58-17 헤더 이름 표시', /현수/.test(a.text('#headerUserLine')) && /고객/.test(a.text('#headerUserLine')));
   ok('V58-18 게이트 키보드 상태 훅', typeof A.window.__ttokttokInput.simulateKeyboard === 'function' && A.window.__ttokttokInput.simulateKeyboard(300) === 300 && A.doc.body.classList.contains('is-keyboard'));
   A.window.__ttokttokInput.simulateKeyboard(0);
 
   /* 2) 역할 가드 */
-  ok('V58-20 보호자는 선생님 화면 차단', (function () { A.window.__ttokttokModel.role(); a.click(a.$('.tabbtn[data-tab="tp-settle"]')); return A.window.__ttokttokRoleGuard && A.window.__ttokttokRoleGuard.blocked === 'tp-settle'; })());
-  ok('V58-21 보호자는 관리자 화면 차단', (function () { a.click(a.$('#rolePill')); a.click(a.$('#roleSheet [data-role-switch="admin"]')); return A.window.__ttokttokRole.role === 'admin'; })());
+  ok('V58-20 고객는 선생님 화면 차단', (function () { A.window.__ttokttokModel.role(); a.click(a.$('.tabbtn[data-tab="tp-settle"]')); return A.window.__ttokttokRoleGuard && A.window.__ttokttokRoleGuard.blocked === 'tp-settle'; })());
+  ok('V58-21 고객는 관리자 화면 차단', (function () { a.click(a.$('#rolePill')); a.click(a.$('#roleSheet [data-role-switch="admin"]')); return A.window.__ttokttokRole.role === 'admin'; })());
   ok('V58-22 관리자 로그인 랜딩', a.$('#screen-admin').classList.contains('is-active'));
 
   /* 3) 같은 번호의 계정 — 유효 회권 있는 최신 1개만 카드 */
@@ -128,7 +128,7 @@ async function run() {
   })());
   ok('V58-53 위치 사용 안내 문구', /저장하지 않/.test(a.text('#gpsBar')) || /저장하지 않/.test(HTML));
 
-  /* 6) 도착 안내 — 선생님 출발/도착 → 보호자 */
+  /* 6) 도착 안내 — 선생님 출발/도착 → 고객 */
   let C = makeDom({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'therapist', at: '2026-11-30T00:00:00Z' }), ttokttok_auth_session_v1: FAKE_SESSION });
   await boot(C.window);
   const c = helpers(C.window, C.doc);
@@ -139,7 +139,7 @@ async function run() {
   c.click(c.$('#rolePill'));
   c.click(c.$('#roleSheet [data-role-switch="customer"]'));
   await sleep(80);
-  ok('V58-63 보호자 이동 중·남은 시간', /이동 중/.test(c.text('#homeArrival')) && /분/.test(c.text('#homeArrival')));
+  ok('V58-63 고객 이동 중·남은 시간', /이동 중/.test(c.text('#homeArrival')) && /분/.test(c.text('#homeArrival')));
   ok('V58-64 좌표·정확 주소 비노출', !/37\.\d+/.test(c.text('#homeArrival')) && !/\d+동 \d+/.test(c.text('#homeArrival')));
   c.click(c.$('#rolePill'));
   c.click(c.$('#roleSheet [data-role-switch="therapist"]'));
@@ -158,7 +158,7 @@ async function run() {
   d.click(d.$('#adminNoticeSend'));
   await sleep(40);
   const notices = D.window.__ttokttokModel.notifs().filter((n) => n.kind === 'notice');
-  ok('V58-70 관리자 공지 → 보호자·선생님 알림', notices.length === 2 && notices.some((n) => n.audience === 'customer') && notices.some((n) => n.audience === 'teacher'));
+  ok('V58-70 관리자 공지 → 고객·선생님 알림', notices.length === 2 && notices.some((n) => n.audience === 'customer') && notices.some((n) => n.audience === 'teacher'));
   ok('V58-71 공지 목록 반영', /12월 일정 안내/.test(d.text('#adminNoticeList')));
   ok('V58-72 전체 일정·정산 화면', !!d.$('#adminSchedList') && /정산/.test(d.text('#adminSettleSummary')));
 

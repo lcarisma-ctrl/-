@@ -2,7 +2,7 @@
 /* 똑똑쌤 v84 — 선생님 정기 스케줄(반복 규칙) · 비교표 · 디자인 마감
  *  1) 선생님이 앱에서 주간 반복 규칙을 직접 등록한다(요일 다중 + 시간대 블록 여러 개
  *     + 슬롯 단위 30/60분 + 하루 최대 건수 + 기간 한정 + 예외일).
- *  2) 등록한 규칙이 보호자 예약 화면의 가능 슬롯을 그대로 정한다(즉시 반영).
+ *  2) 등록한 규칙이 고객 예약 화면의 가능 슬롯을 그대로 정한다(즉시 반영).
  *     이미 확정된 예약은 건드리지 않고, 바꾼 내용은 이력으로 남긴다.
  *  3) 관리자 화면에서 선생님별 등록/미등록을 확인한다.
  *  4) 홈·이용안내에 「병원 통원 vs 똑똑쌤」 비교표 + 불만족 시 100% 환불·교체 보장 + 비의료 고지.
@@ -85,7 +85,7 @@ function weekdayOf(iso) {
 }
 
 async function run() {
-  ok('V84-01 meta v84', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V84-01 meta v84', /<meta name="app-version" content="v103">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
   ok('V84-02 CSS·HTML 예산', css.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
@@ -188,7 +188,7 @@ async function run() {
     r.maxPerDay === 4 && (r.exceptions || []).join() === '2026-12-25', JSON.stringify([r.weekdays, (r.blocks || []).length, r.maxPerDay, r.exceptions]));
   ok('V84-29 변경 이력 기록', (saved.park.history || []).length >= 1 && saved.park.history[0].action === '규칙 추가');
   ok('V84-30 저장해도 확정 예약은 그대로(불변)', JSON.stringify(M.reservations()) === reservBefore);
-  ok('V84-31 카드가 등록 상태로 바뀐다', /보호자 화면 반영 중/.test(a.text('#tpRegularCard')) && a.$$('#tpRegularCard .sch-rule').length === 1);
+  ok('V84-31 카드가 등록 상태로 바뀐다', /고객 화면 반영 중/.test(a.text('#tpRegularCard')) && a.$$('#tpRegularCard .sch-rule').length === 1);
   ok('V84-32 주간 가능 칸 계산(요일 4 × 5칸 = 20)', /주 20칸/.test(a.text('#tpRegularCard')), a.text('#tpRegularCard .sch-meta'));
   a.click(a.$('#tpRegularCard [data-sch-toggle]'));
   await sleep(200);
@@ -199,7 +199,7 @@ async function run() {
   const on = JSON.parse(A.window.localStorage.getItem('ttokttok_teacher_schedules_v1') || '{}');
   ok('V84-34 다시 사용', on.park.rules[0].enabled !== false);
 
-  /* ---------- 3. 보호자 예약 화면에 즉시 반영 ---------- */
+  /* ---------- 3. 고객 예약 화면에 즉시 반영 ---------- */
   await toCustomer(a, A.window);
   a.click(a.$('[data-book="eval"]'));
   await sleep(250);

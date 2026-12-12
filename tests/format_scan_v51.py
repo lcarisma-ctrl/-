@@ -121,6 +121,9 @@ IGNORE_EL = ("#bookStepCount", "#checkCount", "#qlProgress")
 def allowed_context(kind, match, text, el, ex=''):
     if ex in ("dday-badge", "date-chip", "week-chip", "bar-lab", "settle-chart", "svg"):
         return True
+    # v103 · 다음 방문 레일 카드는 숫자(12.14)와 요일(월 10:30)을 두 줄로 나눠 쓴다(디자인 시스템 §6.5)
+    if 'd3-v-d' in str(el) or 'd3-v-t' in str(el) or 'd3-v-d' in str(ex):
+        return True
     if kind == "date_slash":
         if any(p.search(text) for p in IGNORE_TEXT):
             return True
@@ -194,21 +197,18 @@ def run():
         page.select_option("#bookDistrict", "강남구")
         page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(320)
-        collect(page, "booking/step2", found, counts)
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.wait_for_timeout(160)
         page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.eval_on_selector('#bookNextFoot103', "el => el.click()")
+        page.wait_for_timeout(320)
+        collect(page, "booking/step2", found, counts)
+        page.eval_on_selector('#bookNextFoot103', "el => el.click()")
         page.wait_for_timeout(320)
         collect(page, "booking/step3", found, counts)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
         page.wait_for_timeout(220)
         collect(page, "booking/step3-pass", found, counts)
-        page.eval_on_selector('[data-next="3"]', "el => el.click()")
-        page.wait_for_timeout(340)
-        collect(page, "booking/step4", found, counts)
 
         # 보호자 시트
         nav_tab(page, "mypage")

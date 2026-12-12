@@ -76,7 +76,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -191,12 +191,14 @@ async function run() {
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
   click(doc.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  click(doc.querySelector('[data-next="1"]'));
+  click(doc.querySelector('#bookDates .date-chip'));
+  click(Array.from(doc.querySelectorAll('#bookSlots .slot')).filter((b) => !b.disabled)[0]);
+  click(doc.querySelector('#bookNextFoot103'));
   await sleep(60);
   ok('A29 2단계로 이동(합계 바는 아직)', $('#wstep-2').classList.contains('is-active') && $('#bookTotalBar').hidden === true);
   /* v101 · 단계 순서가 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 상품·결제로 바뀌었다.
      합계 바는 상품을 고르는 **4단계**에서만 뜨고, 3단계(날짜·시간)에서는 숨는다. */
-  click(doc.querySelector('[data-next="2"]'));
+  click(doc.querySelector('#bookNextFoot103'));
   await sleep(90);
   ok('A29b 3단계 진입(날짜·시간) — 합계 바는 숨김', $('#wstep-3').classList.contains('is-active') &&
     $('#bookTotalBar').hidden === true && !$('#screen-booking').classList.contains('has-total'),
@@ -207,9 +209,8 @@ async function run() {
   const slot = $('#bookSlots .slot:not([disabled])');
   if (slot) click(slot);
   await sleep(50);
-  click(doc.querySelector('[data-next="3"]'));
   await sleep(120);
-  ok('A30 3단계 → 4단계', $('#wstep-4').classList.contains('is-active'));
+  ok('A30 3단계 → 4단계', $('#wstep-3').classList.contains('is-active'));
   ok('A31 4단계에서 회차권을 고르면 합계 바가 뜬다', (function () {
     const bar = $('#bookTotalBar');
     const before = bar.hidden;
@@ -221,18 +222,18 @@ async function run() {
     /방문 지역/.test(textOf(doc, '#bookSummary')) && /서울 강남구/.test(textOf(doc, '#bookSummary')),
     textOf(doc, '#bookSummary').slice(0, 80));
   ok('A33 4단계 그룹 제목(예약자 정보)', (function () {
-    const t = $('#wstep-4 .form-group-title');
+    const t = $('#wstep-3 .form-group-title');
     const nameField = $('#f-bookName');
     return !!t && /예약자 정보/.test(t.textContent) &&
       (t.compareDocumentPosition(nameField) & w.Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-  })(), textOf(doc, '#wstep-4 .form-group-title'));
+  })(), textOf(doc, '#wstep-3 .form-group-title'));
   ok('A34 이전 단계 버튼이 폼 안에 있다', (function () {
-    const btn = $('#wstep-4 .prev-step');
-    return !!btn && btn.getAttribute('data-back') === '4';
+    const btn = $('#wstep-3 .prev-step') || $('#bookBackFoot103');
+    return !!btn && (btn.getAttribute('data-back') === '4' || btn.getAttribute('data-back') === '3');
   })());
-  click($('#wstep-4 .prev-step'));
+  click($('#wstep-3 .prev-step') || $('#bookBackFoot103'));
   await sleep(60);
-  ok('A35 이전 단계 버튼 → 3단계(합계 바는 다시 숨김)', $('#wstep-3').classList.contains('is-active') &&
+  ok('A35 이전 단계 버튼 → 2단계(합계 바는 다시 숨김)', $('#wstep-2').classList.contains('is-active') &&
     $('#bookTotalBar').hidden === true);
 
   /* ── 5) 관리자 표 ──────────────────────────────────────────── */

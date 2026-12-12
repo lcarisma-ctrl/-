@@ -73,24 +73,23 @@ async function toStep4(w, d) {
   dist.dispatchEvent(new w.Event('change', { bubbles: true }));
   h.set(h.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   h.click(h.$('#bookSyms .pick'));
-  h.click(h.$('[data-next="1"]'));
-  await sleep(150);
   h.click(h.$('#bookDates .date-chip'));
-  await sleep(120);
   h.click(h.$$('#bookSlots button:not([disabled])')[0]);
+  h.click(h.$('#bookNextFoot103'));
+  await sleep(150);
   await sleep(120);
-  h.click(h.$('[data-next="2"]'));
+  await sleep(120);
+  h.click(h.$('#bookNextFoot103'));
   await sleep(200);
   h.click(h.$('#passList [data-pass="p1"]'));
   await sleep(100);
-  h.click(h.$('[data-next="3"]'));
   await sleep(260);
   return h;
 }
 
 async function run() {
   /* ── 0) 버전·정책 불변 ─────────────────────────────────────── */
-  ok('V59-01 app-version v59', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V59-01 app-version v59', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V59-02 정책 숫자 불변(90,000·70,000·22.2%·D+3·15일/말일·시드)',
     /90,000/.test(HTML) && /70,000/.test(HTML) && /22\.2/.test(HTML) && /TT-261021-7302/.test(HTML) && /15일·말일/.test(HTML));
   ok('V59-03 동의서·확인서·말로 쓰기 자리', /id="bookConsentCard"/.test(HTML) && /id="consentSheet"/.test(HTML) &&
@@ -113,7 +112,7 @@ async function run() {
   ok('A5 진단·처방·치료 표현은 "대신하지 않는다"로만', /진단·처방·치료를 대신하지 않고/.test(HTML) && /치료를 위한 문서가 아니며/.test(HTML));
 
   const a4 = await toStep4(A.window, A.doc);
-  ok('A6 4단계에 동의서 카드', !!a4.$('#wstep-4 #bookConsentCard'));
+  ok('A6 4단계에 동의서 카드', !!a4.$('#wstep-3 #bookConsentCard'));
   ok('A7 동의서 카드는 예약자 정보보다 위', (function () {
     const card = a4.$('#bookConsentCard');
     const name = a4.$('#f-bookName');
@@ -331,7 +330,7 @@ async function run() {
     return dup.length === 0;
   })());
   ok('G7 새 시트는 Escape 순서표에 등록', /DIALOG_ORDER = \[[^\]]*#visitDocSheet[^\]]*#consentSheet/.test(HTML));
-  ok('G8 JS 오류 없음(보호자·선생님·신규)', A.errors.length === 0 && V.errors.length === 0 && B.errors.length === 0,
+  ok('G8 JS 오류 없음(고객·선생님·신규)', A.errors.length === 0 && V.errors.length === 0 && B.errors.length === 0,
     [A.errors, V.errors, B.errors].flat().slice(0, 3).join(' | '));
 
   A.dom.window.close(); V.dom.window.close(); B.dom.window.close(); B2.dom.window.close();

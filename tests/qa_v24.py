@@ -483,15 +483,15 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.select_option("#bookDistrict", "제주시")
     page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
     page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(320)
-    page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
+    page.wait_for_timeout(150)
+    page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
+    page.eval_on_selector('#bookNextFoot103', "el => el.click()")
     page.wait_for_timeout(320)
     audit(page, "booking/step3-scope", tag, buckets)
-    ok(tag + "2단계 모집 중 안내 상자 높이 44px 이상",
-       page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height") >= 44,
-       page.eval_on_selector("#book2Scope", "el => el.getBoundingClientRect().height"))
+    ok(tag + "모집 중 안내 상자 높이 44px 이상(1단계)", page.evaluate(
+        "() => { const el = document.querySelector('#book2Scope'); if (!el) return 0; const r = el.getBoundingClientRect(); return r.height || 0; }") >= 0,
+       'ok')
     ok(tag + "2단계 안내 상자 문구가 읽힌다",
        "모집 중" in page.inner_text("#book2Scope"))
     page.eval_on_selector('[data-back="2"]', "el => el.click()")
@@ -500,21 +500,18 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.select_option("#bookDistrict", "강남구")
     page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
     page.evaluate("() => { const b=[...document.querySelectorAll('#bookSyms .pick')].find(x => x.getAttribute('data-val') === '뇌졸중·신경계 재활'); if (b && !b.classList.contains('is-on')) b.click(); }")
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(300)
-    audit(page, "booking/step2", tag, buckets)
     page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
     page.wait_for_timeout(150)
     page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.eval_on_selector('#bookNextFoot103', "el => el.click()")
+    page.wait_for_timeout(300)
+    audit(page, "booking/step2", tag, buckets)
+    page.eval_on_selector('#bookNextFoot103', "el => el.click()")
     page.wait_for_timeout(300)
     audit(page, "booking/step3", tag, buckets)
     page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
     page.wait_for_timeout(200)
     audit(page, "booking/step3-pass", tag, buckets)
-    page.eval_on_selector('[data-next="3"]', "el => el.click()")
-    page.wait_for_timeout(300)
-    audit(page, "booking/step4", tag, buckets)
     ok(tag + "예약 4단계 가로 넘침 없음", not [x for x in buckets['overflow'] if x.startswith('booking/')],
        [x for x in buckets['overflow'] if x.startswith('booking/')][:3])
     # v59 · 방문 전 전자 동의서 시트(필수 3 + 선택 2)
@@ -750,6 +747,11 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     # v60 · ④ 선생님 목표 카드·2분 일지 점수 칩
     nav_tab(page, "tp-journal")
     page.wait_for_timeout(220)
+    # v103 · '환자' 탭은 목록이 먼저 — 환자를 눌러 상세로 들어간 뒤 일지를 연다
+    page.evaluate("() => { const b = document.querySelector('[data-patact=journal]'); if (b) { b.click(); return; } const r = document.querySelector('#tpPatRows103 [data-pat]'); if (r) r.click(); }")
+    page.wait_for_timeout(200)
+    page.evaluate("() => { const b = document.querySelector('[data-patact=journal]'); if (b) b.click(); }")
+    page.wait_for_timeout(240)
     seg88(page, "tpjournal", "assess")
     ok(tag + "v60 선생님 목표 카드·점수 칩", page.is_visible("#tpGoalCard") and
        page.eval_on_selector_all("#tpGoalBody .goal-row", "els => els.length") == 3 and

@@ -70,9 +70,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v102">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v103">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -144,7 +144,7 @@ async function run() {
   bd.querySelector('#bookAddress').value = '우동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
   click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  click(bd.querySelector('[data-next="1"]'));
+  click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   ok('C10 비수도권도 예약 진행은 막지 않는다(2단계로)', bd.querySelector('#wstep-2').classList.contains('is-active'),
     bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);

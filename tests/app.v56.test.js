@@ -68,7 +68,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
@@ -160,13 +160,13 @@ async function run() {
   await sleep(80);
   click($('button[data-next="1"]'));
   await sleep(200);
-  ok('I3 2단계로 넘어간다(2/4)', $('#bookStepCount').textContent.trim() === '2/4', $('#bookStepCount').textContent);
+  ok('I3 2단계로 넘어간다(2/4)', $('#bookStepCount').textContent.trim() === '2 / 3', $('#bookStepCount').textContent);
   ok('I4 앞으로 방향 표시', G().stepDir() === 'fwd', G().stepDir());
   ok('I5 진행 바 값 2', $('#bkProgBar').getAttribute('aria-valuenow') === '2');
   click($('#wstep-2 .btn-ghost') || $('#wstep-2 [data-prev]'));
   await sleep(200);
   const backLabel = $('#bookStepCount').textContent.trim();
-  if (backLabel === '1/4') ok('I6 뒤로 가면 방향도 뒤', G().stepDir() === 'back', G().stepDir());
+  if (backLabel === '1 / 3') ok('I6 뒤로 가면 방향도 뒤', G().stepDir() === 'back', G().stepDir());
   else ok('I6 뒤로 버튼이 없으면 건너뜀(앞으로 유지)', G().stepDir() === 'fwd');
 
   /* ── 10) 정책 숫자·시드 불변 ────────────────────────────────── */

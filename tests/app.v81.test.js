@@ -2,9 +2,9 @@
 /* 똑똑쌤 v81 — 간편 평가지 · 라이브 참관/기록 공유 동의 · 정산 대장 · 포인트 원장 · 예치금 대사 · 전자 위탁계약
  *  1) 체크 + 0~10 슬라이드 평가지가 1~2분 입력으로 저장되고, 초기/추후 평가가 누적 비교된다.
  *  2) 평가지 저장 시 관리자 설정 포인트(기본 500P)가 선생님 포인트 원장에 적립된다(중복 없음).
- *  3) 보호자 예약·선생님 지원서에 라이브 참관·사진/일지 공유 동의 체크란이 있고 '추후 오픈 예정'을 숨기지 않는다.
+ *  3) 고객 예약·선생님 지원서에 라이브 참관·사진/일지 공유 동의 체크란이 있고 '추후 오픈 예정'을 숨기지 않는다.
  *  4) 관리자: 정산 대장(수당 70,000 · 수수료 15,000 · 운영 5,000), 조정 이력, 포인트 원장, 예치금 대사.
- *  5) 선생님·보호자 전자 위탁계약 서명(이름·시각·버전·확인번호)과 인쇄.
+ *  5) 선생님·고객 전자 위탁계약 서명(이름·시각·버전·확인번호)과 인쇄.
  *  6) 선생님 프로필에 면허 확인·배상책임보험(준비 중)·매 회차 기록 공유 안내.
  *  실제 결제·송금·문자·서버 저장은 하지 않는다(fetch는 전부 가짜).
  */
@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V81-02 규칙 페이지 v82 표기', /요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */
@@ -82,7 +82,7 @@ async function run() {
   ok('V81-13 시드 평가지 2건(초기+추후)', recs.length === 2 && recs[0].kind === 'follow' && recs[1].kind === 'init',
     JSON.stringify(recs.map((r) => r.kind)));
   ok('V81-14 최신 기록이 먼저(2026.12.05)', recs[0].date === '2026.12.05', recs[0].date);
-  ok('V81-15 보호자 평가 카드 노출', a.$('#as81GuardianCard').hidden === false);
+  ok('V81-15 고객 평가 카드 노출', a.$('#as81GuardianCard').hidden === false);
   const gtext = a.text('#as81GuardianBody');
   ok('V81-16 초기 대비 변화 표시(통증 -3·움직임 +3)', /통증 정도4\/10-3/.test(gtext) && /움직임·관절가동6\/10\+3/.test(gtext), gtext.slice(0, 90));
   ok('V81-17 기록 횟수 표시', /기록 2회/.test(gtext));
@@ -114,7 +114,7 @@ async function run() {
   ok('V81-26 점수 저장(통증 2)', saved.scores && saved.scores.pain === 2, JSON.stringify(saved.scores));
   ok('V81-27 포인트 500P 적립', saved.points === 500 && V.pointLedger().some((e) => e.kind === 'assessment' && e.ref === saved.id));
   ok('V81-28 기록 3건으로 증가', V.records().length === 3 && V.records()[0].memo === '계단 오르기 편해짐');
-  ok('V81-29 보호자 카드 갱신(기록 3회)', /기록 3회/.test(a.text('#as81GuardianBody')));
+  ok('V81-29 고객 카드 갱신(기록 3회)', /기록 3회/.test(a.text('#as81GuardianBody')));
   ok('V81-30 시트 닫힘', !a.$('#assessSheet').classList.contains('is-open'));
   a.click(a.$('#as81OpenHist'));
   await sleep(30);
@@ -190,7 +190,7 @@ async function run() {
   ok('V81-56 관리자 계약 목록에 서명 상태', /서명/.test(b.text('#adminContract81')));
   ok('V81-57 인쇄 버튼', !!b.$('#as81CtPrint'));
 
-  /* ── 5) 보호자 예약·선생님 지원서 선택 체크란 ──────────────── */
+  /* ── 5) 고객 예약·선생님 지원서 선택 체크란 ──────────────── */
   ok('V81-60 예약 4단계에 참관·기록 공유 체크란', !!b.$('#bookObserve') && !!b.$('#bookRecordShare'));
   ok('V81-61 추후 오픈 예정 표기(숨기지 않음)', /추후 오픈 예정/.test(b.text('#bookOpt81')));
   ok('V81-62 지원서에 참관 협조·기록 공유 체크란', !!b.$('#pObserve') && !!b.$('#pRecordShare'));
@@ -205,12 +205,11 @@ async function run() {
   c.set(c.$('#bookDistrict'), '고양시 일산동구');
   c.set(c.$('#bookAddress'), '일산동구 백석동 1234');
   c.click(c.$('#bookSyms [data-val="허리·디스크"]'));
-  c.click(c.$('[data-next="1"]'));
   c.click(c.$('#bookDates .date-chip'));
   c.click(c.$$('#bookSlots .slot').filter((x) => !x.disabled)[0]);
-  c.click(c.$('[data-next="2"]'));
+  c.click(c.$('#bookNextFoot103'));
+  c.click(c.$('#bookNextFoot103'));
   c.click(c.$('#passList [data-pass="p8"]'));
-  c.click(c.$('[data-next="3"]'));
   await sleep(40);
   c.$('#bookObserve').checked = true;
   c.$('#bookRecordShare').checked = true;

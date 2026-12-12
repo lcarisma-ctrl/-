@@ -83,9 +83,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v102">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v103">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
@@ -128,7 +128,7 @@ async function run() {
   ok('B9 살아 있는 규칙은 그대로 — .wiz4-cols', /\.wiz4-cols\{display:grid/.test(near(CSS)));
 
   /* ── 3) 4단계 오른쪽 열 — 이름·연락처 한 줄(1024px 이상) ──────────── */
-  const wstep4 = A.doc.querySelector('#wstep-4');
+  const wstep4 = A.doc.querySelector('#wstep-3');
   const right = wstep4 && wstep4.querySelector('.wiz4-cols > .wiz4-right');
   ok('C1 오른쪽 열에 이름·연락처·결제', !!right && !!right.querySelector('#f-bookName') &&
     !!right.querySelector('#f-bookPhone') && !!right.querySelector('#payBtn'));
@@ -142,9 +142,9 @@ async function run() {
   ok('C6 그리드는 1024px 문턱 안에서만', /@media\(min-width:1024px\)\{[\s\S]{0,400}\.wiz4-right \.form\{margin-top:0!important;display:grid/.test(CSS));
   ok('C7 그리드 규칙은 1024px 블록 하나뿐', (near(CSS).match(/\.wiz4-right\.form\{[^}]*display:grid/g) || []).length === 1);
   ok('C8 예약자 정보 머리의 위 여백·구분선은 2열에서 걷는다',
-    /#wstep-4\.wiz4-right\.form-group-title\{margin-top:0;padding-top:0\}/.test(near(CSS)) &&
-    /#wstep-4\.wiz4-right\.form-group-title::before\{display:none\}/.test(near(CSS)));
-  ok('C9 칸 사이 여백은 14px(2열에서 조금 더 좁게)', /#wstep-4\.wiz4-right\.field\{margin-bottom:14px\}/.test(near(CSS)));
+    /#wstep-3\.wiz4-right\.form-group-title\{margin-top:0;padding-top:0\}/.test(near(CSS)) &&
+    /#wstep-3\.wiz4-right\.form-group-title::before\{display:none\}/.test(near(CSS)));
+  ok('C9 칸 사이 여백은 14px(2열에서 조금 더 좁게)', /#wstep-3\.wiz4-right\.field\{margin-bottom:14px\}/.test(near(CSS)));
   ok('C10 마법사 폭·가운데는 v73 그대로', /#bookingWizard\{max-width:760px;margin:0auto\}/.test(near(CSS)));
   ok('C11 왼쪽 열은 요약·동의서 그대로', !!wstep4.querySelector('.wiz4-left #bookSummary') &&
     !!wstep4.querySelector('.wiz4-left #bookConsentCard'));

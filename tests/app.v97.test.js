@@ -1,5 +1,5 @@
 /* 똑똑쌤 v97 — 쏘카식 마이페이지 · 홈 안심 레일 · 10회권 구매(45,000P) · 선생님 찾기 랭킹 ·
-   1:1 대화방(담당 선생님/보호자) · 전 화면 공통 토큰
+   1:1 대화방(담당 선생님/고객) · 전 화면 공통 토큰
    실행: cd tests && node app.v97.test.js */
 'use strict';
 const fs = require('fs');
@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v103">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -187,14 +187,14 @@ function H(w, doc) {
   a.click(a.$('[data-chat-close]'));
   await sleep(80);
 
-  /* 선생님 모드 — 담당 보호자 목록 */
+  /* 선생님 모드 — 담당 고객 목록 */
   const C = await boot({ ttokttok_signup_v1: JSON.stringify({ phone: '01012345678', role: 'therapist', at: '2026-11-30T00:00:00Z', name: '박서준', terms: true }) });
   const c = H(C.window, C.doc);
   try { C.window.__ttokNav.go('chat'); } catch (e) {}
   await sleep(400);
   const chk = c.$$('#chat97People .ch97-row');
-  ok('V97-44 선생님 모드에서는 담당 보호자 목록', chk.length >= 1 && /보호자/.test(c.text('#chat97People')), String(chk.length));
-  ok('V97-45 보호자를 누르면 보호자별 1:1 대화방', !!chk[0] && chk[0].getAttribute('data-chat-as') === 'teacher');
+  ok('V97-44 선생님 모드에서는 담당 고객 목록', chk.length >= 1 && /고객/.test(c.text('#chat97People')), String(chk.length));
+  ok('V97-45 고객를 누르면 고객별 1:1 대화방', !!chk[0] && chk[0].getAttribute('data-chat-as') === 'teacher');
   C.window.__ttokNav.go('tp-mypage');
   await sleep(320);
   ok('V97-46 선생님 마이페이지도 같은 위계(2열 요약)', c.$$('#tpHead97 .mp97-cell').length === 2 &&

@@ -85,7 +85,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -126,7 +126,7 @@ async function run() {
     doc.querySelectorAll('#bookDates [data-date]').length + '/' + textOf(doc, '#bookSlots').slice(0, 20));
   ok('C4 회차권 카드 렌더', doc.querySelectorAll('#passList [data-pass]').length >= 3,
     String(doc.querySelectorAll('#passList [data-pass]').length));
-  ok('C5 내 정보(보호자) 렌더', textOf(doc, '#screen-mypage').length > 200, String(textOf(doc, '#screen-mypage').length));
+  ok('C5 내 정보(고객) 렌더', textOf(doc, '#screen-mypage').length > 200, String(textOf(doc, '#screen-mypage').length));
   ok('C6 알림함 4건·배지 4', doc.querySelectorAll('#notifList .notif').length === 4 &&
     String((doc.querySelector('#notifDot') || {}).textContent) === '4',
     doc.querySelectorAll('#notifList .notif').length + '/' + String((doc.querySelector('#notifDot') || {}).textContent));
@@ -170,10 +170,11 @@ async function run() {
   ok('E2 일지 사진 4곳 모두 decoding="async"', lazyImgs.length === 4 && lazyImgs.every((t) => /decoding="async"/.test(t)),
     String(lazyImgs.filter((t) => /decoding="async"/.test(t)).length));
   ok('E3 위쪽 로고(#brandMark)는 lazy 아님(첫 화면)', !/id="brandMark"[^>]*loading="lazy"/.test(HTML));
+  /* v103 · 헤더 브랜드는 인라인 SVG(i-mark) — data URI 로고는 게이트·PWA 아이콘만 쓴다 */
   const icons = HTML.match(/rel="apple-touch-icon"[^>]*href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
   const brand = HTML.match(/id="brandMark" src="data:image\/png;base64,([A-Za-z0-9+/=]+)"/);
   ok('E4 홈 화면 아이콘 180px로 축소(45KB 이하)', !!icons && icons[1].length <= 45000, icons ? icons[1].length : 'none');
-  ok('E5 본문 로고 data URI 45KB 이하', !!brand && brand[1].length <= 45000, brand ? brand[1].length : 'none');
+  ok('E5 본문 로고 — v103은 i-mark SVG(게이트 로고는 PNG)', /id="brandMark"[^>]*><use href="#i-mark"/.test(HTML) || (!!brand && brand[1].length <= 45000), 'svg-mark');
   ok('E6 index.html 1.4MB 이하(v41 디자인 레이어 포함 1.36MB · v35 상한 1.81MB 이내)', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   ok('E7 CSS 길이 상한(v55 절 추가, 41만자 이하(v63 전 화면 통일 절 포함))', STYLE.length >= 159697 && STYLE.length <= 540000, String(STYLE.length));
 
@@ -205,7 +206,7 @@ async function run() {
   ok('G3 시드 예약 TT-261021-7302 유지', M.reservations().some((r) => r.no === 'TT-261021-7302'));
   ok('G4 전 화면 문구 금지어 0(v38 계약)', M.auditCopy(cleanText(doc)).length === 0,
     JSON.stringify(M.auditCopy(cleanText(doc)).slice(0, 3)));
-  ok('G5 용어 표준 불변(보호자·선생님·회차권)', M.copyTerms.guardian === '보호자' && M.copyTerms.teacher === '선생님' &&
+  ok('G5 용어 표준 불변(고객·선생님·회차권)', M.copyTerms.guardian === '고객' && M.copyTerms.teacher === '선생님' &&
     M.copyTerms.pass === '회차권' && M.copyTerms.round === '회차');
 
   A.dom.window.close();

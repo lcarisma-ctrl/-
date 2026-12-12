@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v89 — 보호자 선생님 찾기·일지·예약 2차 개편 · 구역 기억 · 관리자 탭 배지 (jsdom)
+ * 똑똑쌤 v89 — 고객 선생님 찾기·일지·예약 2차 개편 · 구역 기억 · 관리자 탭 배지 (jsdom)
  * 실행: cd tests && node --max-old-space-size=2600 app.v89.test.js
  *
  * 이 스위트가 고정하는 것
  *   · 선생님 찾기: 상단 추천 선생님 가로 슬라이드(4명) → 카드를 누르면 상세 시트가 열린다.
  *   · 목록은 한 줄 요약 카드 5명 미리보기 + '선생님 더 보기'로 8명 전부(DOM은 늘 8장).
  *     검색·필터를 걸면 숨기지 않고 결과를 전부 보여 준다.
- *   · 보호자 일지: 다음 방문은 한 줄 띠(d88), 최근 회차는 가로 슬라이드,
+ *   · 고객 일지: 다음 방문은 한 줄 띠(d88), 최근 회차는 가로 슬라이드,
  *     회차별 변화·ROM·4주 재평가는 '평가 비교' 구역, 완료 후기는 '회차 기록' 구역.
  *   · 구역 탭 선택은 이 기기에 기억된다(새로고침 뒤에도 같은 구역, 12시간).
  *   · 관리자 탭(오늘·일정·상담)에 미처리 건수 배지, 0이면 숨김.
@@ -67,7 +67,7 @@ function helpers(w, doc) {
 }
 
 (async () => {
-  ok('V89-01 meta v89', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V89-01 meta v89', /<meta name="app-version" content="v103">/.test(HTML));
 
   const A = await boot();
   const a = helpers(A.window, A.doc);
@@ -111,7 +111,7 @@ function helpers(w, doc) {
   hs.dispatchEvent(new A.window.KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }));
   await sleep(500);
 
-  /* ── 3) 보호자 일지 — 한 줄 띠·최근 회차 슬라이드·구역 이동 ──── */
+  /* ── 3) 고객 일지 — 한 줄 띠·최근 회차 슬라이드·구역 이동 ──── */
   a.click(a.$('.tabbtn[data-tab="journal"]'));
   await sleep(700);
   ok('V89-12 다음 방문은 한 줄 띠(dday-card d88)', !!a.$('#journalDday .dday-card.d88'));

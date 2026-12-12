@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v103">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -86,8 +86,8 @@ function H(w, doc) {
   ok('V98-12 처음이면 역할 선택이 먼저 뜬다', !a.$('#kakaoRole98').hidden &&
     /카카오로 시작하기/.test(a.text('#gateSheetTitle')) && /역할/.test(a.text('#gateSheetDesc')),
     a.text('#gateSheetTitle') + ' / ' + a.text('#gateSheetDesc'));
-  ok('V98-13 역할 2개(보호자·선생님) + 닉네임 인사', a.$$('#kakaoRole98 [data-kakao-role]').length === 2 &&
-    /보호자로 시작/.test(a.text('#kakaoRole98')) && /선생님으로 시작/.test(a.text('#kakaoRole98')) &&
+  ok('V98-13 역할 2개(고객·선생님) + 닉네임 인사', a.$$('#kakaoRole98 [data-kakao-role]').length === 2 &&
+    /고객로 시작/.test(a.text('#kakaoRole98')) && /선생님으로 시작/.test(a.text('#kakaoRole98')) &&
     /현수/.test(a.text('#kr98Lead')));
   ok('V98-14 역할을 고르는 동안 카카오 버튼·번호 안내는 숨긴다', a.$('#suKakao').hidden &&
     /30일/.test(a.text('#kakaoRole98')));
@@ -110,7 +110,7 @@ function H(w, doc) {
   s.click(s.$('#mpSettings'));
   await sleep(200);
   const sheet = s.$('#settingsSheet');
-  ok('V98-18 보호자 톱니바퀴 → 설정 시트', sheet.classList.contains('is-open') && s.$('#screen-mypage #mpSettings'));
+  ok('V98-18 고객 톱니바퀴 → 설정 시트', sheet.classList.contains('is-open') && s.$('#screen-mypage #mpSettings'));
   ok('V98-19 설정 줄 21개(v100 모드·파트너 2줄 추가)', s.$$('#settingsSheet .set-row').length === 21,
     String(s.$$('#settingsSheet .set-row').length));
   const secs = s.$$('#settingsSheet .set-title').map((el) => el.textContent.trim());
@@ -209,7 +209,7 @@ function H(w, doc) {
     !W.window.localStorage.getItem('ttokttok_saved_accounts_v1') && W.window.localStorage.getItem('other_site_key') === 'keep', String(removed));
 
   /* ── 4) 전 역할 상단 톱니바퀴 ──────────────────────────────── */
-  ok('V98-41 보호자·선생님·관리자 모두 톱니바퀴 한 번으로', !!a.$('#mpSettings') &&
+  ok('V98-41 고객·선생님·관리자 모두 톱니바퀴 한 번으로', !!a.$('#mpSettings') &&
     !!a.$('#tpHomeGear98') && !!a.$('#adGear98') &&
     a.$('#tpHomeGear98').closest('#screen-tp-home .page-head') && a.$('#adGear98').closest('.a91-hero-tools') &&
     ['#mpSettings', '#tpHomeGear98', '#adGear98'].every((sel) => {

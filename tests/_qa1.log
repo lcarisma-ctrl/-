@@ -1,0 +1,249 @@
+  ✓ [320] 시작 화면 가로 넘침 없음
+  ✓ [320] Escape로 휴대폰 번호 시트 닫힘
+  ✓ [320] Escape로 서비스 지역 시트 닫힘
+  ✓ [320] 고객 5개 화면 가로 넘침 없음
+  ✓ [320] 시트 열면 초점이 시트 안으로
+  ✓ [320] 선생님 상세 시트 가로 넘침 없음
+  ✓ [320] Escape로 1:1 문의 시트 닫힘
+  ✓ [320] Escape로 선생님 시트 닫힘 후 초점이 원래 버튼으로
+  ✓ [320] 매칭 소식 버튼 44px 이상(모집 중 지역)
+  ✓ [320] 모집 중 안내 상자 높이 44px 이상(1단계)
+  ✓ [320] 2단계 안내 상자 문구가 읽힌다
+  ✓ [320] 예약 4단계 가로 넘침 없음
+  ✓ [320] v59 동의서 시트 가로 넘침 없음
+  ✓ [320] v59 동의서 항목 5개(필수 3·선택 2)·민감정보 기본 꺼짐
+  ✓ [320] v59 Escape로 동의서 시트 닫힘
+  ✓ [320] v60 전화 예약 카드(고객센터 화면)
+  ✓ [320] v60 전화 예약 시트 가로 넘침 없음
+  ✓ [320] v60 전화 예약 — 시간대 4개·이름 칸 초점
+  ✓ [320] v60 Escape로 전화 예약 시트 닫힘
+  ✓ [320] v59 확인서 시트 가로 넘침 없음
+  ✓ [320] v59 확인서 제목·문서번호
+  ✓ [320] v59 Escape는 겹친 확인서만 닫는다(예약 상세 유지)
+  ✓ [320] Escape로 내역 시트 닫힘
+  ✓ [320] Escape로 후기 시트 닫힘
+  ✓ [320] v29 예약 후기 시트 가로 넘침 없음
+  ✓ [320] v29 예약 후기 시트(태그 5·1회 1후기 안내)
+  ✓ [320] Escape로 예약 후기 시트 닫힘
+  ✓ [320] v29 재예약 1단계 넘침 없음
+  ✓ [320] v29 재예약 배너·1회권 선택
+  ✓ [320] Escape로 예약 내역 시트 닫힘
+  ✓ [320] Escape로 알림 시트 닫힘
+  ✓ [320] 알림 미리보기 시트 가로 넘침 없음
+  ✓ [320] 알림 미리보기 초점이 시트 안으로
+  ✓ [320] Escape로 알림 미리보기 시트 닫힘
+  ✓ [320] Escape로 결제수단 시트 닫힘
+  ✓ [320] 안전 안내 시트 가로 넘침 없음
+  ✓ [320] Escape로 안전 안내 시트 닫힘
+  ✓ [320] v60 목표 카드 3개·선 그래프
+  ✓ [320] v60 목표 고지(치료 효과 아님)
+  ✓ [320] Escape로 주간 리포트 시트 닫힘
+  ✓ [320] Escape로 FAQ·약관 시트 닫힘
+  ✓ [320] 정산 명세서 미리보기 시트 가로 넘침 없음
+  ✓ [320] 정산 명세서 미리보기 초점이 시트 안으로
+  ✓ [320] Escape로 정산서 미리보기 시트 닫힘
+  ✓ [320] 선생님 알림 시트 가로 넘침 없음
+  ✓ [320] 선생님 알림 시트 초점이 시트 안으로
+  ✓ [320] Escape로 선생님 알림 시트 닫힘
+  ✓ [320] v60 선생님 목표 카드·점수 칩
+  ✓ [320] 선생님 5개 화면 가로 넘침 없음
+  ✓ [320] 관리자 콘솔 가로 넘침 없음
+  ✓ [320] 관리자 예약 큐 렌더
+  ✓ [320] 관리자 백업 카드 렌더
+  ✓ [320] v60 관리자 콜백 큐 렌더(행·상태 칩)
+  ✓ [320] v60 콜백 번호는 가려서 표시
+  ✓ [320] v27 관리자 리마인드 미리보기 보드 렌더
+  ✓ [320] v28 운영 지표 섹션·KPI 6장
+  ✓ [320] v28 기간 칩 7일 전환
+  ✓ [320] v28 운영 지표 7일 화면 가로 넘침 없음
+  ✓ [320] 전 화면 콘솔·페이지 오류 0
+  ✓ [320] 네트워크 실패·5xx 0
+  ✓ [375] 시작 화면 가로 넘침 없음
+  ✓ [375] Escape로 휴대폰 번호 시트 닫힘
+  ✓ [375] Escape로 서비스 지역 시트 닫힘
+  ✓ [375] 고객 5개 화면 가로 넘침 없음
+  ✓ [375] 시트 열면 초점이 시트 안으로
+  ✓ [375] 선생님 상세 시트 가로 넘침 없음
+  ✓ [375] Escape로 1:1 문의 시트 닫힘
+  ✓ [375] Escape로 선생님 시트 닫힘 후 초점이 원래 버튼으로
+  ✓ [375] 매칭 소식 버튼 44px 이상(모집 중 지역)
+  ✓ [375] 모집 중 안내 상자 높이 44px 이상(1단계)
+  ✓ [375] 2단계 안내 상자 문구가 읽힌다
+  ✓ [375] 예약 4단계 가로 넘침 없음
+  ✓ [375] v59 동의서 시트 가로 넘침 없음
+  ✓ [375] v59 동의서 항목 5개(필수 3·선택 2)·민감정보 기본 꺼짐
+  ✓ [375] v59 Escape로 동의서 시트 닫힘
+  ✓ [375] v60 전화 예약 카드(고객센터 화면)
+  ✓ [375] v60 전화 예약 시트 가로 넘침 없음
+  ✓ [375] v60 전화 예약 — 시간대 4개·이름 칸 초점
+  ✓ [375] v60 Escape로 전화 예약 시트 닫힘
+  ✓ [375] v59 확인서 시트 가로 넘침 없음
+  ✓ [375] v59 확인서 제목·문서번호
+  ✓ [375] v59 Escape는 겹친 확인서만 닫는다(예약 상세 유지)
+  ✓ [375] Escape로 내역 시트 닫힘
+  ✓ [375] Escape로 후기 시트 닫힘
+  ✓ [375] v29 예약 후기 시트 가로 넘침 없음
+  ✓ [375] v29 예약 후기 시트(태그 5·1회 1후기 안내)
+  ✓ [375] Escape로 예약 후기 시트 닫힘
+  ✓ [375] v29 재예약 1단계 넘침 없음
+  ✓ [375] v29 재예약 배너·1회권 선택
+  ✓ [375] Escape로 예약 내역 시트 닫힘
+  ✓ [375] Escape로 알림 시트 닫힘
+  ✓ [375] 알림 미리보기 시트 가로 넘침 없음
+  ✓ [375] 알림 미리보기 초점이 시트 안으로
+  ✓ [375] Escape로 알림 미리보기 시트 닫힘
+  ✓ [375] Escape로 결제수단 시트 닫힘
+  ✓ [375] 안전 안내 시트 가로 넘침 없음
+  ✓ [375] Escape로 안전 안내 시트 닫힘
+  ✓ [375] v60 목표 카드 3개·선 그래프
+  ✓ [375] v60 목표 고지(치료 효과 아님)
+  ✓ [375] Escape로 주간 리포트 시트 닫힘
+  ✓ [375] Escape로 FAQ·약관 시트 닫힘
+  ✓ [375] 정산 명세서 미리보기 시트 가로 넘침 없음
+  ✓ [375] 정산 명세서 미리보기 초점이 시트 안으로
+  ✓ [375] Escape로 정산서 미리보기 시트 닫힘
+  ✓ [375] 선생님 알림 시트 가로 넘침 없음
+  ✓ [375] 선생님 알림 시트 초점이 시트 안으로
+  ✓ [375] Escape로 선생님 알림 시트 닫힘
+  ✓ [375] v60 선생님 목표 카드·점수 칩
+  ✓ [375] 선생님 5개 화면 가로 넘침 없음
+  ✓ [375] 관리자 콘솔 가로 넘침 없음
+  ✓ [375] 관리자 예약 큐 렌더
+  ✓ [375] 관리자 백업 카드 렌더
+  ✓ [375] v60 관리자 콜백 큐 렌더(행·상태 칩)
+  ✓ [375] v60 콜백 번호는 가려서 표시
+  ✓ [375] v27 관리자 리마인드 미리보기 보드 렌더
+  ✓ [375] v28 운영 지표 섹션·KPI 6장
+  ✓ [375] v28 기간 칩 7일 전환
+  ✓ [375] v28 운영 지표 7일 화면 가로 넘침 없음
+  ✓ [375] 전 화면 콘솔·페이지 오류 0
+  ✓ [375] 네트워크 실패·5xx 0
+  ✓ [1280] 시작 화면 가로 넘침 없음
+  ✓ [1280] Escape로 휴대폰 번호 시트 닫힘
+  ✓ [1280] Escape로 서비스 지역 시트 닫힘
+  ✓ [1280] 고객 5개 화면 가로 넘침 없음
+  ✓ [1280] 시트 열면 초점이 시트 안으로
+  ✓ [1280] 선생님 상세 시트 가로 넘침 없음
+  ✓ [1280] Escape로 1:1 문의 시트 닫힘
+  ✓ [1280] Escape로 선생님 시트 닫힘 후 초점이 원래 버튼으로
+  ✓ [1280] 매칭 소식 버튼 44px 이상(모집 중 지역)
+  ✓ [1280] 모집 중 안내 상자 높이 44px 이상(1단계)
+  ✓ [1280] 2단계 안내 상자 문구가 읽힌다
+  ✓ [1280] 예약 4단계 가로 넘침 없음
+  ✓ [1280] v59 동의서 시트 가로 넘침 없음
+  ✓ [1280] v59 동의서 항목 5개(필수 3·선택 2)·민감정보 기본 꺼짐
+  ✓ [1280] v59 Escape로 동의서 시트 닫힘
+  ✓ [1280] v60 전화 예약 카드(고객센터 화면)
+  ✓ [1280] v60 전화 예약 시트 가로 넘침 없음
+  ✓ [1280] v60 전화 예약 — 시간대 4개·이름 칸 초점
+  ✓ [1280] v60 Escape로 전화 예약 시트 닫힘
+  ✓ [1280] v59 확인서 시트 가로 넘침 없음
+  ✓ [1280] v59 확인서 제목·문서번호
+  ✓ [1280] v59 Escape는 겹친 확인서만 닫는다(예약 상세 유지)
+  ✓ [1280] Escape로 내역 시트 닫힘
+  ✓ [1280] Escape로 후기 시트 닫힘
+  ✓ [1280] v29 예약 후기 시트 가로 넘침 없음
+  ✓ [1280] v29 예약 후기 시트(태그 5·1회 1후기 안내)
+  ✓ [1280] Escape로 예약 후기 시트 닫힘
+  ✓ [1280] v29 재예약 1단계 넘침 없음
+  ✓ [1280] v29 재예약 배너·1회권 선택
+  ✓ [1280] Escape로 예약 내역 시트 닫힘
+  ✓ [1280] Escape로 알림 시트 닫힘
+  ✓ [1280] 알림 미리보기 시트 가로 넘침 없음
+  ✓ [1280] 알림 미리보기 초점이 시트 안으로
+  ✓ [1280] Escape로 알림 미리보기 시트 닫힘
+  ✓ [1280] Escape로 결제수단 시트 닫힘
+  ✓ [1280] 안전 안내 시트 가로 넘침 없음
+  ✓ [1280] Escape로 안전 안내 시트 닫힘
+  ✓ [1280] v60 목표 카드 3개·선 그래프
+  ✓ [1280] v60 목표 고지(치료 효과 아님)
+  ✓ [1280] Escape로 주간 리포트 시트 닫힘
+  ✓ [1280] Escape로 FAQ·약관 시트 닫힘
+  ✓ [1280] 정산 명세서 미리보기 시트 가로 넘침 없음
+  ✓ [1280] 정산 명세서 미리보기 초점이 시트 안으로
+  ✓ [1280] Escape로 정산서 미리보기 시트 닫힘
+  ✓ [1280] 선생님 알림 시트 가로 넘침 없음
+  ✓ [1280] 선생님 알림 시트 초점이 시트 안으로
+  ✓ [1280] Escape로 선생님 알림 시트 닫힘
+  ✓ [1280] v60 선생님 목표 카드·점수 칩
+  ✓ [1280] 선생님 5개 화면 가로 넘침 없음
+  ✓ [1280] 관리자 콘솔 가로 넘침 없음
+  ✓ [1280] 관리자 예약 큐 렌더
+  ✓ [1280] 관리자 백업 카드 렌더
+  ✓ [1280] v60 관리자 콜백 큐 렌더(행·상태 칩)
+  ✓ [1280] v60 콜백 번호는 가려서 표시
+  ✓ [1280] v27 관리자 리마인드 미리보기 보드 렌더
+  ✓ [1280] v28 운영 지표 섹션·KPI 6장
+  ✓ [1280] v28 기간 칩 7일 전환
+  ✓ [1280] v28 운영 지표 7일 화면 가로 넘침 없음
+  ✓ [1280] 전 화면 콘솔·페이지 오류 0
+  ✓ [1280] 네트워크 실패·5xx 0
+
+=== 접근성·레이아웃 지적 사항 ===
+· overflow: 0
+· unnamed: 0
+· unlabeled: 0
+· noalt: 0
+· dialog: 0
+· refs: 0
+· target: 0
+· headings: 0
+· blocked: 102
+    admin :: .sum95-c ← #screen-admin
+    booking/rebook :: .pick ← #bookNextFoot103
+    booking/rebook :: .pick.is-on ← #bookNextFoot103
+    booking/scope-note :: .date-chip ← #bookFoot103
+    booking/scope-note :: .pick ← #bookNextFoot103
+    booking/scope-recr :: .pick ← #bookFoot103
+    booking/scope-recr :: .pick ← #bookNextFoot103
+    booking/step2 :: .d3-trow ← #bookFoot103
+    booking/step2 :: .d3-trow ← #bookNextFoot103
+    booking/step3-scope :: .d3-trow ← #bookFoot103
+    booking/step3-scope :: .d3-trow ← #bookNextFoot103
+    consentSheet :: .bsheet101-x ← #consentTitle
+    consentSheet :: .bsheet101-x ← .consent-item.is-on
+    consentSheet :: .coupon-chip ← #consentList
+    consentSheet :: .coupon-chip ← .ci-head
+    consentSheet :: .coupon-chip ← .ci-req
+    consentSheet :: .coupon-chip.is-on ← #consentList
+    consentSheet :: .coupon-chip.is-on ← .nw
+    consentSheet :: .coupon-chip.is-on ← b
+    consentSheet :: .pass ← #consentList
+    consentSheet :: .pass ← #consentMeta
+    consentSheet :: .pass ← .ci-head
+    consentSheet :: .pass ← .consent-item.is-on
+    consentSheet :: .pass ← .nw
+    consentSheet :: .pass ← p
+· touch: 0
+· gap: 0
+· wrap: 0
+· dates: 0
+· dday: 0
+· badtext: 0
+· clip: 0
+· ell: 0
+  ✓ 가로 넘침 0
+  ✓ 접근성 이름 없는 버튼 0
+  ✓ label 없는 입력 0
+  ✓ alt 없는 이미지 0
+  ✓ role=dialog·aria-modal·이름 누락 0
+  ✓ 깨진 aria·for 참조 0
+  ✓ 제목 없는 화면 0
+· blocked(정보·실클릭은 E2E에서 전수 확인): 102
+  ✓ 터치 영역 44px 미만 요소 0
+  ✓ 인접 컨트롤 간격 8px 미만 0
+  ✓ 주요 CTA 두 줄 접힘 0
+  ✓ 24px 미만 텍스트 요소는 12개 이하(기존 디자인 유지)
+  ✓ 날짜-요일 불일치 0
+  ✓ D-day-날짜 불일치 0
+  ✓ 깨진 글자(undefined·NaN 등) 0
+  ✓ 글자 잘림(overflow로 가려진 글자) 0
+  ✓ 말줄임으로 가려진 글자 0
+
+PERF: {"320": {"dcl": 440, "load": 445, "req": 0, "transfer": 0}, "375": {"dcl": 344, "load": 349, "req": 0, "transfer": 0}, "1280": {"dcl": 360, "load": 364, "req": 0, "transfer": 0}}
+STATES: {"[320]": 44, "[375]": 44, "[1280]": 45}
+  [320](44): gate, gateSheet, regionSheet, customer/home, customer/teachers, customer/booking, customer/journal, customer/mypage, teacherSheet, chatSheet, teachers/near, booking/scope-note, booking/scope-recr, booking/step3-scope, booking/step2, booking/step3, booking/step3-pass, consentSheet, callSheet, accountSheet, manageSheet, visitDocSheet, reviewSheet, reviewSheet/v29, booking/rebook, notifSheet, notifPreviewSheet, couponSheet, guideSheet, roleSheet, paySheet, safetySheet, weeklySheet, faqSheet, partner/tp-home, partner/tp-schedule, partner/tp-journal, partner/tp-settle, partner/tp-mypage, settlementPrintSheet, tpNotiSheet, partner/avail, admin, adminMetrics/7d
+  [375](44): gate, gateSheet, regionSheet, customer/home, customer/teachers, customer/booking, customer/journal, customer/mypage, teacherSheet, chatSheet, teachers/near, booking/scope-note, booking/scope-recr, booking/step3-scope, booking/step2, booking/step3, booking/step3-pass, consentSheet, callSheet, accountSheet, manageSheet, visitDocSheet, reviewSheet, reviewSheet/v29, booking/rebook, notifSheet, notifPreviewSheet, couponSheet, guideSheet, roleSheet, paySheet, safetySheet, weeklySheet, faqSheet, partner/tp-home, partner/tp-schedule, partner/tp-journal, partner/tp-settle, partner/tp-mypage, settlementPrintSheet, tpNotiSheet, partner/avail, admin, adminMetrics/7d
+  [1280](45): gate, gateSheet, regionSheet, customer/home, customer/teachers, customer/booking, customer/journal, customer/mypage, teacherPane, teacherSheet, chatSheet, teachers/near, booking/scope-note, booking/scope-recr, booking/step3-scope, booking/step2, booking/step3, booking/step3-pass, consentSheet, callSheet, accountSheet, manageSheet, visitDocSheet, reviewSheet, reviewSheet/v29, booking/rebook, notifSheet, notifPreviewSheet, couponSheet, guideSheet, roleSheet, paySheet, safetySheet, weeklySheet, faqSheet, partner/tp-home, partner/tp-schedule, partner/tp-journal, partner/tp-settle, partner/tp-mypage, settlementPrintSheet, tpNotiSheet, partner/avail, admin, adminMetrics/7d
+
+RESULT: 196 passed, 0 failed

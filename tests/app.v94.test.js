@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v103">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -79,7 +79,7 @@ function H(w, doc) {
   await sleep(240);
   const tabs = a.$$('.tabbar[data-mode="customer"] .tabbtn');
   const visible = tabs.filter((b) => !b.classList.contains('is-legacy94'));
-  ok('V94-12 v101 보호자 탭바는 홈·찾기·예약·채팅·내 정보 5개', visible.length === 5 &&
+  ok('V94-12 v101 고객 탭바는 홈·찾기·예약·채팅·내 정보 5개', visible.length === 5 &&
     visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,teachers,booking,chat,mypage');
   ok('V94-13 일지는 딥링크용으로 남는다', !!a.$('.tabbtn[data-tab="journal"]'));
   a.click(a.$('.tabbtn[data-tab="chat"]'));

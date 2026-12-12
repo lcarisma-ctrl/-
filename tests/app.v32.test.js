@@ -65,7 +65,7 @@ async function run() {
   const eClick = (el) => el.dispatchEvent(new we.MouseEvent('click', { bubbles: true, cancelable: true }));
   ok('AD0 v32 JS 오류 없음(빈 계정 부팅)', ADE.errors.length === 0 && de.documentElement.getAttribute('data-js-error') === null,
     ADE.errors.slice(0, 3).join(' | '));
-  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!we.__ttokttokV32 && we.__ttokttokV32.version === 'v32' && we.__ttokttokModel.qaVersion === 'v34',
     we.__ttokttokV32 && we.__ttokttokV32.version);
   ok('AD2 빈 계정 — 이용권·예약·결제 내역·타임라인 4곳 모두 통일 빈 상태', (function () {
@@ -260,7 +260,10 @@ async function run() {
   aSel(a$('#bookDistrict'), '강남구');
   aVal(a$('#bookAddress'), '대치동 123-4, 101동 1203호');
   aClick(a$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  aClick(a$('[data-next="1"]'));
+  /* v103 · 날짜·시간까지 골라야 2단계로 넘어간다 */
+  aClick(a$('#bookDates .date-chip'));
+  aClick(a$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
+  aClick(a$('#bookNextFoot103'));
   ok('AD28 2단계에서 입력값이 유지된다(주소·증상)', (function () {
     const s = V32.bookingInputs();
     return /대치동 123-4/.test(s.address) && s.step === 2 &&
@@ -279,10 +282,9 @@ async function run() {
 
   aClick(a$('#bookDates .date-chip'));
   aClick(a$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  aClick(a$('[data-next="2"]'));
+  aClick(a$('#bookNextFoot103'));
   ok('AD31 3단계 이동(입력값 그대로)', a$('#wstep-3').classList.contains('is-active'));
   aClick(a$('#passList [data-pass="p1"]'));
-  aClick(a$('[data-next="3"]'));
   aVal(a$('#bookName'), '김순자');
   aVal(a$('#bookPhone'), '01012345678');
   aClick(a$('#payMethods [data-pay="신용/체크카드"]'));

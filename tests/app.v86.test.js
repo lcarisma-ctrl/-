@@ -74,7 +74,7 @@ async function toGuestStep4(w, doc) {
   h.set(h.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   h.click(h.$('#bookSyms .pick'));
   await sleep(80);
-  h.click(h.$('[data-next="1"]'));
+  h.click(h.$('#bookNextFoot103'));
   await sleep(260);
   const date = h.$('#bookDates [data-date]:not([disabled])') || h.$('#bookDates button:not([disabled])');
   if (date) h.click(date);
@@ -82,9 +82,8 @@ async function toGuestStep4(w, doc) {
   const slot = h.$('#bookSlots [data-time]:not([disabled])') || h.$('#bookSlots button:not([disabled])');
   if (slot) h.click(slot);
   await sleep(160);
-  h.click(h.$('[data-next="2"]'));
+  h.click(h.$('#bookNextFoot103'));
   await sleep(320);
-  h.click(h.$('[data-next="3"]'));
   await sleep(320);
   h.set(h.$('#bookName'), '김순자');
   h.set(h.$('#bookPhone'), '010-9218-8577');
@@ -131,22 +130,21 @@ async function toGuestStep4(w, doc) {
   a.set(a.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   a.click(a.$('#bookSyms .pick'));
   await sleep(80);
-  a.click(a.$('[data-next="1"]'));
-  await sleep(260);
   a.click(a.$('#bookDates [data-date]:not([disabled])'));
-  await sleep(120);
   a.click(a.$('#bookSlots [data-time]:not([disabled])'));
+  a.click(a.$('#bookNextFoot103'));
+  await sleep(260);
+  await sleep(120);
   await sleep(160);
-  a.click(a.$('[data-next="2"]'));
+  a.click(a.$('#bookNextFoot103'));
   await sleep(320);
   const passNames = a.$$('#passList .pass .pass-name').map((el) => el.textContent.trim());
   ok('V86-16 게스트 상품 카드 제목: 방문 상품', a.text('#b101PassT').trim() === '방문 상품', a.text('#b101PassT'));
   ok('V86-17 게스트는 단건(+무료 평가)만 — 회차권 0', passNames.length <= 2 && !passNames.some((n) => /회권/.test(n)), passNames);
   ok('V86-18 단건 상품 이름·90,000원', passNames.indexOf('1:1 방문 운동 60분 지도') !== -1 && /90,000/.test(a.text('#passList')));
   ok('V86-19 게스트는 쿠폰 칸을 숨긴다', !a.$('#couponPick') || a.$('#couponPick').hidden !== false);
-  ok('V86-20 4단계로 이동', (() => { a.click(a.$('[data-next="3"]')); return true; })());
   await sleep(320);
-  ok('V86-21 4단계 결제 화면(토스는 아직 안 부름)', a.$('#wstep-4').classList.contains('is-active') &&
+  ok('V86-21 4단계 결제 화면(토스는 아직 안 부름)', a.$('#wstep-3').classList.contains('is-active') &&
     A.window.__ttokttokBook86.state().phase === 'idle', A.window.__ttokttokBook86.state());
   ok('V86-22 토스 SDK를 미리 불러오지 않는다', !A.doc.querySelector('script[src*="tosspayments"]'));
 
@@ -181,7 +179,6 @@ async function toGuestStep4(w, doc) {
   const b = await toGuestStep4(B.window, B.doc);
   const draft = JSON.parse(B.window.localStorage.getItem('ttokttok_draft_v32_booking') || 'null');
   ok('V86-29 결제 전 초안이 남아 있다', !!(draft && draft.value && draft.value.passId), draft && draft.value && draft.value.passId);
-  b.click(b.$('[data-next="3"]'));
   await sleep(260);
   const orderId = 'TT-261208-9001';
   B.window.history.replaceState({}, '', '/?payment=success&paymentKey=pk_test_86&orderId=' + orderId + '&amount=90000');
@@ -199,7 +196,6 @@ async function toGuestStep4(w, doc) {
   const C = makeDom();
   await waitBooted(C.window);
   const c = await toGuestStep4(C.window, C.doc);
-  c.click(c.$('[data-next="3"]'));
   await sleep(240);
   C.window.history.replaceState({}, '', '/?payment=success&paymentKey=pk_test_86&orderId=TT-261208-9002&amount=1000');
   C.window.__ttokttokBook86.return();
@@ -212,7 +208,6 @@ async function toGuestStep4(w, doc) {
   const D = makeDom();
   await waitBooted(D.window);
   const d = await toGuestStep4(D.window, D.doc);
-  d.click(d.$('[data-next="3"]'));
   await sleep(240);
   D.window.history.replaceState({}, '', '/?payment=fail&code=PAY_PROCESS_CANCELED&message=' + encodeURIComponent('사용자가 결제를 취소했어요.'));
   D.window.__ttokttokBook86.return();

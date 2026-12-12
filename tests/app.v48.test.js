@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -151,9 +151,9 @@ async function run() {
   ok('B14 상태(선택·찜·호버) 테두리는 되살린다', /body \.pass\.is-on\{border-color:var\(--ink-title\)!important\}/.test(STYLE) &&
     /body \.teacher\.is-selected\{border-color:var\(--line-blue\)!important\}/.test(STYLE) &&
     /body \.teacher\.is-fav\{border-color:var\(--line-rose\)!important\}/.test(STYLE));
-  ok('B15 구분선 토큰은 건드리지 않았다', /--line:rgba\(15,23,42,\.06\)/.test(STYLE) && /--line-2:rgba\(15,23,42,\.05\)/.test(STYLE));
+  ok('B15 구분선 토큰(v103 --line #E5E8EB)', /--line:#E5E8EB/.test(STYLE) && /--line-2:#F0F2F4/.test(STYLE));
   ok('B16 v88 라이트 단일 — :root 색 토큰 한 벌로 카드·바탕을 구분한다',
-    /--surface:#FFFFFF/.test(lightRoot) && /--bg:#F7F8FA/.test(lightRoot));
+    /--surface:#FFFFFF/.test(lightRoot) && /--bg:#F2F4F6/.test(lightRoot));
   ok('B17 입력창도 경계 토큰', /body input\[type=text\],body input\[type=tel\]/.test(STYLE));
   ok('B18 종이 토큰(인쇄)이 라이트 토큰에 있다', /--paper:#FFFFFF/.test(lightRoot) && /--paper-ink:#0F172A/.test(lightRoot));
   ok('B19 :root는 한 블록(토큰 정합성 유지)', (STYLE.match(/:root\{/g) || []).length === 1);

@@ -66,7 +66,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
   ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /031-919-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));
@@ -125,12 +125,11 @@ async function run() {
   setVal(b.$('#bookProvince'), '경기'); setVal(b.$('#bookDistrict'), '고양시 일산동구');
   setVal(b.$('#bookAddress'), '일산동구 백석동 1234');
   b.click(b.$('#bookSyms [data-val="허리·디스크"]'));
-  b.click(b.$('[data-next="1"]'));
   b.click(b.$('#bookDates .date-chip'));
   b.click(b.$$('#bookSlots .slot').filter((x) => !x.disabled)[0]);
-  b.click(b.$('[data-next="2"]'));
+  b.click(b.$('#bookNextFoot103'));
+  b.click(b.$('#bookNextFoot103'));
   b.click(b.$('#passList [data-pass="p8"]'));
-  b.click(b.$('[data-next="3"]'));
   await sleep(40);
   const fp = b.text('#bookFeePreview');
   ok('V80-30 4단계 요금 미리보기', !!b.$('#bookFeePreview') && /결제 예정 금액/.test(fp) && /720,000원/.test(fp), fp.slice(0, 120));
@@ -178,12 +177,11 @@ async function run() {
   setVal2(f.$('#bookProvince'), '경기'); setVal2(f.$('#bookDistrict'), '고양시 일산동구');
   setVal2(f.$('#bookAddress'), '일산동구 백석동 1234');
   f.click(f.$('#bookSyms [data-val="허리·디스크"]'));
-  f.click(f.$('[data-next="1"]'));
   f.click(f.$('#bookDates .date-chip'));
   f.click(f.$$('#bookSlots .slot').filter((x) => !x.disabled)[0]);
-  f.click(f.$('[data-next="2"]'));
+  f.click(f.$('#bookNextFoot103'));
+  f.click(f.$('#bookNextFoot103'));
   f.click(f.$('#passList [data-pass="p4"]'));
-  f.click(f.$('[data-next="3"]'));
   f.click(f.$('#bookName') ? f.$('#bookName') : f.$('#passList'));
   const nameEl = f.$('#bookName'); if (nameEl) { nameEl.value = '김하늘'; nameEl.dispatchEvent(new F1.window.Event('input', { bubbles: true })); }
   const ph = f.$('#bookPhone'); if (ph) { ph.value = '01012345678'; ph.dispatchEvent(new F1.window.Event('input', { bubbles: true })); }
@@ -206,12 +204,11 @@ async function run() {
   sv(g.$('#bookProvince'), '경기'); sv(g.$('#bookDistrict'), '고양시 일산동구');
   sv(g.$('#bookAddress'), '일산동구 백석동 1234');
   g.click(g.$('#bookSyms [data-val="어깨·목 통증"]'));
-  g.click(g.$('[data-next="1"]'));
   g.click(g.$('#bookDates .date-chip'));
   g.click(g.$$('#bookSlots .slot').filter((x) => !x.disabled)[0]);
-  g.click(g.$('[data-next="2"]'));
+  g.click(g.$('#bookNextFoot103'));
+  g.click(g.$('#bookNextFoot103'));
   g.click(g.$('#passList [data-pass="p4"]'));
-  g.click(g.$('[data-next="3"]'));
   const n2 = g.$('#bookName'); if (n2) { n2.value = '박바다'; n2.dispatchEvent(new G.window.Event('input', { bubbles: true })); }
   const p2 = g.$('#bookPhone'); if (p2) { p2.value = '01012345678'; p2.dispatchEvent(new G.window.Event('input', { bubbles: true })); }
   g.click(g.$('#payMethods [data-pay="신용/체크카드"]'));

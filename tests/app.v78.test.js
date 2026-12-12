@@ -68,9 +68,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v102">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v103">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -112,7 +112,7 @@ async function run() {
   bd.querySelector('#bookAddress').value = '노형동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
   click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  click(bd.querySelector('[data-next="1"]'));
+  click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   const s2 = B.window.__ttokttokModel.step2Scope();
   ok('C2 제주로 2단계 진입 → 모집 중 안내 보임', s2.note === true && s2.step === 2, s2);
@@ -125,7 +125,7 @@ async function run() {
       click(bd.querySelector('#bookDates .date-chip'));
       await sleep(60);
       click(bd.querySelector('#bookSlots .slot:not([disabled])'));
-      click(bd.querySelector('[data-next="2"]'));
+      click(bd.querySelector('#bookNextFoot103'));
       await sleep(180);
       return bd.querySelector('#wstep-3').classList.contains('is-active');
     })()) === true, bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);
@@ -138,7 +138,7 @@ async function run() {
   await sleep(60);
   ok('C6 서울로 바꾸면 상자 숨김', B.window.__ttokttokModel.step2Scope().note === false);
   setSel(bd, bd.querySelector('#bookDistrict'), '강남구');
-  click(bd.querySelector('[data-next="1"]'));
+  click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   ok('C7 수도권 2단계에는 상자가 없다', B.window.__ttokttokModel.step2Scope().note === false);
   ok('C8 상자는 한 줄짜리 문단(버튼 없음)', bd.querySelectorAll('#book2Scope button').length === 0);
@@ -157,12 +157,12 @@ async function run() {
   fd.querySelector('#bookAddress').value = '대치동 123-4';
   fd.querySelector('#bookAddress').dispatchEvent(new fd.defaultView.Event('input', { bubbles: true }));
   click(fd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  click(fd.querySelector('[data-next="1"]'));
+  click(fd.querySelector('#bookNextFoot103'));
   await sleep(200);
   click(fd.querySelector('#bookDates .date-chip'));
   await sleep(60);
   click(fd.querySelector('#bookSlots .slot:not([disabled])'));
-  click(fd.querySelector('[data-next="2"]'));
+  click(fd.querySelector('#bookNextFoot103'));
   await sleep(220);
   const cards = Array.from(fd.querySelectorAll('#passList .pass'));
   ok('D1 신규 계정 회차권 5장(평가권 포함)', cards.length === 5, cards.length);

@@ -119,7 +119,7 @@ async function run() {
   const A = makeDom();
   await sleep(460);
   const d = A.doc, W = A.window, M = W.__ttokttokModel, MO = W.__ttokttokMotion;
-  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v102' && MO && MO.version === 'v36' &&
+  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v103' && MO && MO.version === 'v36' &&
     M.qaVersion === 'v34' && M.a11y.version === 'v34');
   ok('BA23 훅이 닫힘 시간(180ms)·토큰을 노출', MO.closeMs === 180 && MO.durations.sheet === 180 && MO.pressScale() === '.97');
   ok('BA24 JS 오류 없음(부트)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
@@ -210,7 +210,7 @@ async function run() {
     const saveBtn = d.getElementById('qlSave');
     saveBtn.click();
     await sleep(40);
-    ok('BA39 2분 일지 저장 → 체크 토스트(is-ok)', toastEl.classList.contains('is-ok') && /저장하고 보호자에게 공유/.test(toastEl.textContent), toastEl.className + ' / ' + toastEl.textContent);
+    ok('BA39 2분 일지 저장 → 체크 토스트(is-ok)', toastEl.classList.contains('is-ok') && /저장하고 고객에게 공유/.test(toastEl.textContent), toastEl.className + ' / ' + toastEl.textContent);
     const savedBtn = d.getElementById('qlSave');
     ok('BA40 저장 버튼에 체크 배지', savedBtn && savedBtn.classList.contains('is-saved'));
   } else {

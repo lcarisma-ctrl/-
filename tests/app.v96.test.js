@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V96-01 meta v96', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V96-01 meta v96', /<meta name="app-version" content="v103">/.test(HTML));
 
   const adminSeed = {};
   adminSeed['ttokttok_admin_session_v1'] = JSON.stringify({ token: 'admin.token', phone: '010-****-8577', trust_until: Math.floor(Date.now() / 1000) + 86400 });
@@ -116,7 +116,7 @@ function H(w, doc) {
     /scroll-snap-type:x mandatory/.test(STYLE) && /\.as95-cell\{[^}]*scroll-snap-align:start/.test(STYLE));
   ok('V96-14 600px 이상은 2열(끌 필요 없음)', /@media\(min-width:600px\)\{[^}]*\.as95-grid\{grid-auto-flow:row;grid-template-columns:1fr 1fr/.test(STYLE));
   ok('V96-15 장 표시(1/4 · 점 4개)', !!a.$('#as81Nav95') && a.$$('#as81Nav95 i').length === 4 &&
-    a.text('#as81Nav95Txt').trim() === '1/4' && a.$('#as81Nav95 i').classList.contains('is-on'), a.text('#as81Nav95Txt'));
+    a.text('#as81Nav95Txt').trim() === '1 / 3' && a.$('#as81Nav95 i').classList.contains('is-on'), a.text('#as81Nav95Txt'));
   ok('V96-16 종이에서는 2열로 펼침', /@media print\{[\s\S]*?\.as95-grid\{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible/.test(STYLE));
 
   /* ── 3) 관리자 '오늘' 요약 — 6장 + 새 드릴 ─────────────────────── */

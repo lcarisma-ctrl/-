@@ -7,7 +7,7 @@
  *   · 지역 문구: '고양·파주·서울 서북부' 같은 옛 1차 권역 표기가 앱에 남지 않는다.
  *     게이트·헤더는 '전국', FAQ는 전국 신청 + 파주·일산·고양 즉시 배정 + 그 외 모집 중.
  *   · 둘러보기(guest)의 시드 선생님은 '예시 프로필 / 시연용 예시'로 분명히 구분된다.
- *   · 보호자 예약 상세에 접수 → 배정 → 확정 → 방문 완료 4단계 세로 진행표.
+ *   · 고객 예약 상세에 접수 → 배정 → 확정 → 방문 완료 4단계 세로 진행표.
  *     지금 단계 강조(aria-current), 실제 이력 시각(KST), 담당 선생님 이름, 예상 소요 안내.
  *   · 관리자 예약 큐도 같은 4단계로 거른다(확정 칩에 '일정 변경' 포함).
  *   · 신뢰 문구는 대표 확정 허용 3문장만. 금지 표현(허가·지정·인증 기관·국내 최초) 없음.
@@ -80,7 +80,7 @@ const SEED_HISTORY = JSON.stringify({
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V92-01 meta v92', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V92-01 meta v92', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V92-02 옛 1차 권역 표기 없음', !/고양·파주·서울 서북부/.test(HTML) && !/서울 서북부/.test(HTML));
   ok('V92-03 금지 문구 없음(허가·지정·인증 기관·국내 최초)',
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) &&
@@ -163,7 +163,7 @@ const SEED_HISTORY = JSON.stringify({
   })());
   ok('V92-22 단계 키 매핑(변경=확정 단계)', M.reservationStageKey('rescheduled') === 2 && M.reservationStageKey('no_show') === -1);
 
-  /* ── 3) 보호자 예약 상세 — 세로 진행표 ───────────────────────── */
+  /* ── 3) 고객 예약 상세 — 세로 진행표 ───────────────────────── */
   a.click(a.$('#bookingList [data-manage]'));
   await sleep(60);
   const sheet = a.$('#manageSheet');
@@ -215,7 +215,7 @@ const SEED_HISTORY = JSON.stringify({
   await sleep(120);
   const chips = d.$$('#adminResvFilters .chip');
   ok('V92-42 관리자 필터 6칩(4단계 + 전체·취소·노쇼)', chips.length === 6, chips.length);
-  ok('V92-43 필터 이름이 보호자 단계와 같다',
+  ok('V92-43 필터 이름이 고객 단계와 같다',
     chips.map((x) => x.textContent.replace(/\s*\d+$/, '').trim()).join('|') === '전체|접수|배정|확정|방문 완료|취소·노쇼',
     chips.map((x) => x.textContent.trim()).join('|'));
   ok('V92-44 관리자 예약 카드에 같은 미니 진행 막대', !!d.$('#adminResvQueue .rst92-mini') && /3단계 확정/.test(d.text('#adminResvQueue .rst92-mini')),

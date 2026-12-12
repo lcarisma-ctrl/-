@@ -3,7 +3,7 @@
  * 실행: cd projects/ttokttok-app/tests && node --max-old-space-size=2600 app.v43.test.js
  *
  * 이 파일이 잠그는 것
- *   ① 인트로가 장면(집·선생님·보호자·회복선·새싹)을 그리는 컷신이고, 2.1초·건너뛰기·동작 줄이기 규칙을 지킨다
+ *   ① 인트로가 장면(집·선생님·고객·회복선·새싹)을 그리는 컷신이고, 2.1초·건너뛰기·동작 줄이기 규칙을 지킨다
  *   ② ?intro=0 이 인트로를 끄고, ?intro=1 이 켠다( v41의 반대 동작 버그 회귀 방지 )
  *   ③ 아주 짧은 화면(≤600px 높이)에서 프로모션 띠를 접어 '남은 회차권'까지 첫 화면에 넣는다
  *   ④ 합계 바가 얇아지고, 고른 회차권 카드를 덮지 않게 올려 준다
@@ -65,7 +65,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -73,7 +73,7 @@ async function run() {
 
   /* ── 1) 인트로 컷신 ────────────────────────────────────────── */
   const intro = $('#intro');
-  ok('B1 인트로 장면 요소(집·선생님·보호자·회복선·새싹)', !!intro &&
+  ok('B1 인트로 장면 요소(집·선생님·고객·회복선·새싹)', !!intro &&
     !!$('#intro .in-house') && !!$('#intro .in-teacher') && !!$('#intro .in-patient') &&
     !!$('#intro .in-recover') && !!$('#intro .in-sprout') && !!$('#intro .intro-word'),
     intro ? $$('#intro svg *').length + ' nodes' : 'no intro');
@@ -161,23 +161,25 @@ async function run() {
   doc.querySelector('#bookDistrict').value = '강남구';
   doc.querySelector('#bookAddress').value = '대치동 123-4, 101동 1203호';
   click($('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(50);
   click($('#bookDates .date-chip'));
   await sleep(30);
   click($('#bookSlots .slot:not([disabled])'));
   await sleep(30);
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
   await sleep(60);
+  click($('#bookNextFoot103'));
+  await sleep(80);
   /* v101 · 단계 순서 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 상품·결제 —
      회차권(상품)과 합계 바는 4단계에 있고, 3단계에서는 숨긴다. */
-  ok('H1 3단계(날짜·시간)에서는 합계 바를 숨긴다', $('#wstep-3').classList.contains('is-active') &&
-    $('#bookTotalBar').hidden === true, JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
-  click($('[data-next="3"]'));
+  /* v103 · 3단계가 곧 결제 — 회차권을 고르면 그 자리에서 합계 바가 뜬다 */
+  ok('H1 결제(3/3) 단계 진입', $('#wstep-3').classList.contains('is-active') &&
+    $('#bookStepCount').textContent.replace(/\s+/g, ' ').trim() === '3 / 3', $('#bookStepCount').textContent);
   await sleep(80);
   ok('H2 4단계 회차권 선택 시 오류 없이 합계 바', (function () {
     click($('#passList [data-pass="p8"]'));
-    return $('#wstep-4').classList.contains('is-active') && $('#bookTotalBar').hidden === false &&
+    return $('#wstep-3').classList.contains('is-active') && $('#bookTotalBar').hidden === false &&
       !!$('#passList .pass.is-on') && w.__ttokttokModel.bookingFormState().passId === 'p8';
   })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
 

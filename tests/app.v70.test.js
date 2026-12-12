@@ -91,7 +91,7 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v70', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
@@ -101,12 +101,12 @@ async function run() {
   const b = core(B.window);
   ok('B1 모드 진입 토스트 문구가 코드에서 사라졌다',
     !/toast\(isApproved\(\) \? '선생님 모드로 시작합니다\.'/.test(HTML) &&
-    !/toast\('보호자 모드로 시작합니다\.'\)/.test(HTML) &&
+    !/toast\('고객 모드로 시작합니다\.'\)/.test(HTML) &&
     !/toast\('관리자 모드\(시연용\)로 시작합니다\.'\)/.test(HTML));
   ok('B2 낭독기 안내로 대신한다', /function announceMode\(msg\)/.test(HTML) && /__ttokttokModeAnnounce/.test(HTML));
   await signupAndPick(B.window, 'customer');
-  ok('B3 보호자 모드 진입 — 낭독 안내 기록', !!B.window.__ttokttokModeAnnounce &&
-    /보호자 모드/.test(B.window.__ttokttokModeAnnounce.msg), B.window.__ttokttokModeAnnounce);
+  ok('B3 고객 모드 진입 — 낭독 안내 기록', !!B.window.__ttokttokModeAnnounce &&
+    /고객 모드/.test(B.window.__ttokttokModeAnnounce.msg), B.window.__ttokttokModeAnnounce);
   ok('B4 진입 직후 떠 있는 토스트가 없다(카드 가림 없음)', b.$('#toast').classList.contains('is-on') === false,
     b.text('#toast'));
   ok('B5 홈 첫 화면은 그대로(요약 카드가 먼저)', b.$('#screen-home').classList.contains('is-active'));

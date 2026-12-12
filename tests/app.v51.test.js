@@ -6,7 +6,7 @@
  *   · 날짜는 `11.28 (토)` / `2026.11.28 (토)` 두 가지, 기간은 `11.24~11.30`
  *     — 붙임표(2026-11-28)·슬래시(11/28)·한글(11월 28일)·요일 괄호 앞 공백 없음(11.28(토))은 쓰지 않는다
  *   · 시간 `09:30`·범위 `09:30~10:30`, 금액 `90,000원`·`-32,340원`, 비율 `22.2%`, 전화 `010-9218-8577`
- *   · 화면(보호자·선생님·관리자)에서 실제로 그려진 글자에 어긋난 날짜 표기가 없다
+ *   · 화면(고객·선생님·관리자)에서 실제로 그려진 글자에 어긋난 날짜 표기가 없다
  *   · 시트를 열면 배경 스크롤이 잠기고, 바깥을 누르면 닫힌다(시작 화면 시트는 닫지 않는다)
  *   · 브라우저 뒤로가기(popstate)는 시트만 하나씩 닫고 페이지를 떠나지 않는다
  *   · 인쇄 CSS가 모션·그림자·블러를 끄고 불투명도 1로 고정한다(Chromium PDF 백지 방지)
@@ -98,7 +98,8 @@ function badDateText(root) {
   const skip = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
   const walk = (el) => {
     if (skip.has(el.tagName)) return;
-    if (el.closest && el.closest('.sprite, svg, .bar-lab, .settle-chart, .dday-badge, .date-chip, .week-chip')) return;
+    /* v103 · 다음 방문 레일 카드는 숫자(12.14)와 요일(월 10:30)을 두 줄로 나눈다 */
+    if (el.closest && el.closest('.sprite, svg, .bar-lab, .settle-chart, .dday-badge, .date-chip, .week-chip, .d3-v-d, .d3-v-t')) return;
     /* 닫힌 시트·숨김 영역은 화면에 보이지 않는다 — 검사 대상이 아니다 */
     if (el.closest && el.closest('.sheet-backdrop:not(.is-open), .backdrop:not(.is-open), .gate:not(.is-open), [hidden]')) return;
     const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
@@ -110,6 +111,7 @@ function badDateText(root) {
       slash.forEach((s) => {
         if (/통증 \d+\/\d+/.test(own) || /\d+\/\d+ 완료/.test(own) || /^[\d/]+$/.test(own)) return;
         if (/제출 서류 \d+\/\d+/.test(own) || /유효기간 \d{2}\/\d{2}/.test(own)) return;   /* 진행률·카드 유효기간 */
+        if (/회 \/ \d+회/.test(own)) return;   /* v103 환자 목록 진행 회차 */
         out.push('slash ' + s + ' :: ' + own.slice(0, 40));
       });
       const md = own.match(/(?<![\d.])(\d{1,2})\.(\d{2})(?![\d.])(?!\s*\()/g) || [];
@@ -136,7 +138,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 표기 훅 있음', !!w.__ttokttokModel.fmt && w.__ttokttokModel.fmt.version === 'v51');
   ok('A4 제스처 훅 있음', !!w.__ttokttokSheets51 && w.__ttokttokSheets51.version === 'v51');
@@ -183,7 +185,7 @@ async function run() {
   badDateText(doc.body).forEach((x) => bad.push('notifSheet ' + x));
   key(doc.activeElement || doc.body, 'Escape');
   await sleep(120);
-  ok('C1 보호자 화면 날짜 표기 어긋남 0', bad.length === 0, bad.slice(0, 6));
+  ok('C1 고객 화면 날짜 표기 어긋남 0', bad.length === 0, bad.slice(0, 6));
 
   /* 선생님 모드 */
   doc.getElementById('entryGate').classList.add('is-open');
@@ -216,7 +218,7 @@ async function run() {
   /* ── 4) 시트 제스처: 스크롤 잠금·바깥 탭·뒤로가기 ───────────────── */
   const sheet = (id) => doc.getElementById(id);
   const open = (id) => sheet(id).classList.contains('is-open');
-  // 관리자 화면에서 보호자 모드로 돌아간다
+  // 관리자 화면에서 고객 모드로 돌아간다
   doc.getElementById('entryGate').classList.add('is-open');
   await sleep(100);
   click($('[data-login="customer"]'));

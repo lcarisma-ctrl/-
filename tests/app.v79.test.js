@@ -80,7 +80,7 @@ function testKeys(w) {
 
 async function run() {
   /* ── 0) 메타 · 죽은 서버 제거 ───────────────────────────── */
-  ok('V79-01 meta v79', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V79-01 meta v79', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V79-02 인증 서버는 국내 OTP 서버 하나', /https:\/\/49-247-132-133\.sslip\.io/.test(HTML));
   ok('V79-03 죽은 Supabase 주소를 부르지 않는다',
     !/yeysiekzdtmykumyxqog\.supabase\.co/.test(HTML) && !/\/auth\/v1\/otp/.test(HTML) && !/\/rest\/v1\//.test(HTML));
@@ -108,8 +108,8 @@ async function run() {
   await sleep(150);
   const b = helpers(B.window, B.doc);
   ok('V79-20 테스트 모드 부트', B.window.__ttTestConsole79.on() === true && B.doc.body.classList.contains('is-test'));
-  ok('V79-21 헤더 배지·역할 표시', !!b.$('#testBar') && /보호자/.test(b.text('#testRoleText')));
-  ok('V79-22 게이트 없이 보호자 홈', !b.$('#entryGate').classList.contains('is-open') && b.$('#screen-home').classList.contains('is-active'));
+  ok('V79-21 헤더 배지·역할 표시', !!b.$('#testBar') && /고객/.test(b.text('#testRoleText')));
+  ok('V79-22 게이트 없이 고객 홈', !b.$('#entryGate').classList.contains('is-open') && b.$('#screen-home').classList.contains('is-active'));
   ok('V79-23 결제 시뮬·링크 보임', b.$('#testPayPanel').hidden === false && b.$('#payLinkBtn').hidden === false);
   b.click(b.$('#testConsoleOpen'));
   ok('V79-24 콘솔 시트 열림', b.$('#testConsole').classList.contains('is-open'));
@@ -164,7 +164,7 @@ async function run() {
     await sleep(20);
     b.click(b.$('#testGoPay'));
     await sleep(260);
-    return b.$('#wstep-4').classList.contains('is-active');
+    return b.$('#wstep-3').classList.contains('is-active');
   };
   const before = B.window.__ttTestConsole79.bookings().length;
   ok('V79-50 결제 4단계 바로 열기', await goPay('success'));
@@ -186,7 +186,7 @@ async function run() {
   await sleep(300);
   ok('V79-54 실패: 예약을 만들지 않는다', B.window.__ttTestConsole79.bookings().length === n1);
   ok('V79-55 실패 안내 문구', /결제가 실패했어요/.test(b.text('#bookError')) && /실제 결제 없음/.test(b.text('#bookError')));
-  b.click(b.$('#wstep-4 [data-back="4"]'));
+  b.click(b.$('#wstep-3 [data-back="4"]'));
   await sleep(80);
 
   /* 취소 */
@@ -195,7 +195,7 @@ async function run() {
   await sleep(300);
   ok('V79-56 취소: 예약을 만들지 않는다', B.window.__ttTestConsole79.bookings().length === n1);
   ok('V79-57 취소 안내 문구', /결제를 취소했어요/.test(b.text('#bookError')));
-  b.click(b.$('#wstep-4 [data-back="4"]'));
+  b.click(b.$('#wstep-3 [data-back="4"]'));
   await sleep(80);
 
   /* 미입금 */
@@ -242,7 +242,7 @@ async function run() {
   await enterCode('111111');
   ok('V79-73 성공: 3단계(이름)로', b.$('#signupFlow [data-su-step="3"]').hidden === false);
   ok('V79-74 성공: 인증 토큰을 test 이름공간에 저장', !!B.window.localStorage.getItem(TEST_PREFIX + 'ttokttok_auth_session_v1'));
-  b.type(b.$('#suName'), '테스트보호자');
+  b.type(b.$('#suName'), '테스트고객');
   b.click(b.$('#suStart'));
   await sleep(160);
   ok('V79-75 가입 마침 → 게이트 닫힘', !b.$('#gateSheet').classList.contains('is-open'));

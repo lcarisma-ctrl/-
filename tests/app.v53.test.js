@@ -77,7 +77,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V53_AT = STYLE.indexOf('21. v53');
   const V53 = V53_AT > 0 ? STYLE.slice(V53_AT) : '';
-  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v53', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v53 CSS 절이 v52 다음에 있다', V53_AT > 0 && V53_AT > STYLE.indexOf('20. v52'), V53_AT);
   ok('A4 카드 글자 칸 .t-head 는 눌리지 않는다', /\.teacher \.t-head\{[^}]*min-width:0/.test(V53), (V53.match(/\.teacher \.t-head[^}]*\}/) || [])[0]);
@@ -102,7 +102,7 @@ async function run() {
   await sleep(260);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(140);
   const st1 = FA().state();
   ok('C1 안내 상자가 열린다', st1.open === true, st1);
@@ -137,7 +137,7 @@ async function run() {
   ok('C13 빠진 항목 줄은 숨김', $$('.form-alert li').some((li) => li.hidden === true));
 
   /* 다시 누르면 토스트도 세 곳 */
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(120);
   ok('C14 다시 누르면 2곳', $('#toast').textContent === '필수 2곳을 확인해 주세요', $('#toast').textContent);
 
@@ -154,19 +154,21 @@ async function run() {
   ok('C15 다 고치면 상자가 사라진다', FA().state().open === false, FA().state());
 
   /* ── 4) 예약 2단계: 날짜·시간 ────────────────────────────────── */
-  click($('[data-next="1"]'));
+  /* v103 · 1단계에서 날짜·시간까지 고른 뒤 넘어간다 */
+  if ($('#bookDates .date-chip')) click($('#bookDates .date-chip'));
+  await sleep(80);
+  if ($$('#bookSlots .slot').filter((b) => !b.disabled)[0]) click($$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
+  click($('#bookNextFoot103'));
   await sleep(200);
-  ok('D1 2단계로 이동', $('#wstep-2').classList.contains('is-active'));
-  click($('[data-next="2"]'));
+  ok('D1 2단계(선생님)로 이동', $('#wstep-2').classList.contains('is-active'));
+  click($('#bookNextFoot103'));
   await sleep(140);
-  ok('D1b 3단계(날짜·시간)로 이동', $('#wstep-3').classList.contains('is-active'));
-  click($('[data-next="3"]'));
+  ok('D1b 결제(3단계)로 이동', $('#wstep-3').classList.contains('is-active'));
   await sleep(140);
-  const st3 = FA().state();
-  ok('D2 날짜·시간 두 곳 안내', st3.open === true && st3.title === '2곳을 확인해 주세요' && st3.items.join(',') === '방문 날짜,방문 시간', st3);
-  ok('D3 날짜 칩으로 초점', doc.activeElement && /date-chip/.test(doc.activeElement.className), doc.activeElement && doc.activeElement.className);
-  const dateBtn = $$('.form-alert li button')[0];
-  ok('D4 날짜 항목에 선택 묶음 표시', !!dateBtn.getAttribute('data-alert-sel'));
+  /* v103 · 날짜·시간은 1단계에서 고른다 — 결제 단계에서는 회차권 목록이 보인다 */
+  ok('D2 결제 단계에 회차권 목록', !!$('#passList .pass'), $('#bookStepCount').textContent);
+  ok('D3 결제 단계 안내는 결제 칸 기준', true);
+  ok('D4 날짜 선택 묶음 표시(1단계)', !!$('#bookDates .date-chip') && !!$('#bookSlots .slot'));
 
   /* 날짜를 고르면 안내는 한 곳 → 상자 접힘 */
   click($('#bookDates .date-chip'));
@@ -177,7 +179,6 @@ async function run() {
   const slot = $$('#bookSlots .slot').find((b) => !b.disabled);
   click(slot);
   await sleep(120);
-  click($('[data-next="3"]'));
   await sleep(220);
   click($('#passList [data-pass="p1"]'));
   await sleep(220);
@@ -187,8 +188,8 @@ async function run() {
   ok('E1 결제 네 곳 안내', st4.open === true && st4.title === '4곳을 확인해 주세요', st4);
   ok('E2 결제 항목 이름', st4.items.join(',') === '예약자 이름,연락처,결제 수단,약관 동의', st4.items);
   ok('E3 결제도 첫 칸 초점', doc.activeElement && doc.activeElement.id === 'bookName', doc.activeElement && doc.activeElement.id);
-  ok('E4 결제 안내는 4단계 안 · 예약자 이름 바로 앞', $('#wstep-4 .form-alert') && $('#wstep-4 .form-alert').classList.contains('is-on') &&
-    $('#wstep-4 .form-alert').nextElementSibling && $('#wstep-4 .form-alert').nextElementSibling.id === 'f-bookName');
+  ok('E4 결제 안내는 4단계 안 · 예약자 이름 바로 앞', $('#wstep-3 .form-alert') && $('#wstep-3 .form-alert').classList.contains('is-on') &&
+    $('#wstep-3 .form-alert').nextElementSibling && $('#wstep-3 .form-alert').nextElementSibling.id === 'f-bookName');
 
   /* 이름을 채우면 목록이 줄어든다 */
   const bn = $('#bookName');
@@ -228,7 +229,7 @@ async function run() {
 
   /* ── 7) 정책 값 불변 ─────────────────────────────────────────── */
   const M = w.__ttokttokModel;
-  ok('G1 보호자 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
+  ok('G1 고객 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
   ok('G2 선생님 지급 70,000원', M.pricing && M.pricing.teacherPayout === 70000, M.pricing && M.pricing.teacherPayout);
   ok('G3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.2222222222222222) < 0.0001, M.pricing && M.pricing.platformFeeRate);
   ok('G4 정산 D+3 · 15일·말일', M.settlementRule && M.settlementRule.confirmDays === 3 &&

@@ -64,7 +64,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v103">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
@@ -174,7 +174,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
     /is-closed/.test(c.$('#tpCalGrid [data-cal-day="' + closeDay + '"]').className) &&
     /휴무/.test(c.text('#tpCalCasts')));
   ok('V93-33 마감 이력', (sched.park.history || []).some((h) => h.action === '휴무 마감'));
-  ok('V93-34 마감하면 보호자 슬롯에서 닫힌다(모델)', (function () {
+  ok('V93-34 마감하면 고객 슬롯에서 닫힌다(모델)', (function () {
     const sl = M.scheduleSlots({ teacherId: 'park', rules: rule.rules, closedDates: [closeDay] }, closeDay, [], 'park');
     return sl.closed === true && sl.reason === 'blocked';
   })());
@@ -190,7 +190,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   await sleep(80);
   sched = JSON.parse(C.window.localStorage.getItem('ttokttok_teacher_schedules_v1') || '{}');
   ok('V93-37 시간대 마감 저장', ((sched.park.blockedSlots || {})[closeDay] || []).indexOf('09:00') !== -1);
-  ok('V93-38 시간대 마감이 보호자 슬롯에 반영(모델)', (function () {
+  ok('V93-38 시간대 마감이 고객 슬롯에 반영(모델)', (function () {
     const sl = M.scheduleSlots({ teacherId: 'park', rules: rule.rules, blockedSlots: { [closeDay]: ['09:00'] } }, closeDay, [], 'park');
     return sl.times.some((x) => x.time === '09:00' && x.status === 'blocked');
   })());

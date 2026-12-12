@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const M = w.__ttokttokModel;
 
-  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v40', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -131,7 +131,7 @@ async function run() {
 
   /* ── 5) 전 화면 날짜-요일 일치 ── */
   const all = cleanText(doc);
-  ok('A16 보호자 화면 날짜-요일 불일치 0', weekdayMismatches(all).length === 0, weekdayMismatches(all).slice(0, 4));
+  ok('A16 고객 화면 날짜-요일 불일치 0', weekdayMismatches(all).length === 0, weekdayMismatches(all).slice(0, 4));
 
   /* ── 6) 선생님 일정·요청 ── */
   click(doc.querySelector('[data-login="therapist"]'));

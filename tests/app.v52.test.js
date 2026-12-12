@@ -76,7 +76,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V52_AT = STYLE.indexOf('20. v52');
   const V52 = V52_AT > 0 ? STYLE.slice(V52_AT) : '';
-  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v52', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v52 CSS 절이 v51 다음에 있다', V52_AT > 0 && V52_AT > STYLE.indexOf('19. v51'), V52_AT);
   ok('A4 이름 띠는 붙박이(sticky)', /\.sheet-mini\{[^}]*position:sticky/.test(V52.replace(/\s+/g, ' ')));
@@ -91,7 +91,7 @@ async function run() {
   await sleep(260);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(120);
   ok('B1 빈 1단계 → 시·도로 초점', doc.activeElement && doc.activeElement.id === 'bookProvince',
     doc.activeElement && (doc.activeElement.id || doc.activeElement.className));
@@ -107,7 +107,7 @@ async function run() {
   prov.value = '서울';
   prov.dispatchEvent(new w.Event('change', { bubbles: true }));
   await sleep(80);
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(120);
   ok('B5 다음 빈 칸(주소)이 아니라 시·군·구로 간다', doc.activeElement && doc.activeElement.id === 'bookDistrict',
     doc.activeElement && doc.activeElement.id);
@@ -121,23 +121,27 @@ async function run() {
   addr.dispatchEvent(new w.Event('input', { bubbles: true }));
   click($('#bookSyms .pick'));
   await sleep(80);
-  click($('[data-next="1"]'));
+  /* v103 · 1단계에서 날짜·시간까지 골라야 넘어간다 */
+  if ($('#bookDates .date-chip')) click($('#bookDates .date-chip'));
+  await sleep(80);
+  if ($$('#bookSlots .slot').filter((b) => !b.disabled)[0]) click($$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
+  click($('#bookNextFoot103'));
   await sleep(180);
   ok('C1 2단계로 이동', $('#wstep-2').classList.contains('is-active'));
   ok('C2 초점은 새 단계 제목', doc.activeElement && /wstep-title/.test(doc.activeElement.className),
     doc.activeElement && doc.activeElement.className);
   ok('C3 제목에 tabindex=-1', $('#wstep-2 .wstep-title').getAttribute('tabindex') === '-1');
-  ok('C4 낭독 문구', $('#bookLive').textContent.indexOf('2단계 · 어떤 도움이 필요하세요?') === 0, $('#bookLive').textContent);
+  ok('C4 낭독 문구', /2단계 · /.test($('#bookLive').textContent), $('#bookLive').textContent);
   ok('C5 진행률 aria-valuenow', $('#bkProgBar').getAttribute('aria-valuenow') === '2');
 
   /* 2단계(증상·선생님) 통과 → 3단계에서 빈 날짜 → 날짜 칩으로 */
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
   await sleep(120);
-  ok('C5b 3단계(날짜·시간)로 이동', $('#wstep-3').classList.contains('is-active'));
-  click($('[data-next="3"]'));
+  ok('C5b 결제(3단계)로 이동', $('#wstep-3').classList.contains('is-active'));
   await sleep(120);
-  ok('C6 날짜가 없으면 날짜 칩으로 초점', doc.activeElement && /date-chip/.test(doc.activeElement.className),
-    doc.activeElement && doc.activeElement.className);
+  /* v103 · 날짜·시간은 1단계에서 고른다 — 결제 단계에는 회차권 목록이 있다 */
+  ok('C6 결제 단계에 회차권 목록', !!$('#passList .pass') && $('#bookStepCount').textContent.indexOf('3') !== -1,
+    $('#bookStepCount').textContent);
 
   /* ── 4) 결제: 빈 이름·연락처 → 이름 칸 ─────────────────────────── */
   click($('#payBtn'));
@@ -257,7 +261,7 @@ async function run() {
 
   /* ── 10) 정책 값 불변 ─────────────────────────────────────────── */
   const M = w.__ttokttokModel;
-  ok('J1 보호자 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
+  ok('J1 고객 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
   ok('J2 선생님 지급 70,000원', M.pricing && M.pricing.teacherPayout === 70000, M.pricing && M.pricing.teacherPayout);
   ok('J3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.2222222222222222) < 0.0001, M.pricing && M.pricing.platformFeeRate);
   ok('J4 정산 D+3 · 15일·말일', M.settlementRule && M.settlementRule.confirmDays === 3 &&

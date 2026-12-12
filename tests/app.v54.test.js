@@ -66,7 +66,7 @@ async function run() {
   /* ── 1) 버전·CSS ─────────────────────────────────────────────── */
   const V54_AT = STYLE.indexOf('22. v54');
   const V54 = V54_AT > 0 ? STYLE.slice(V54_AT) : '';
-  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v102', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v54', ($('meta[name="app-version"]') || {}).content === 'v103', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v54 CSS 절이 v53 다음에 있다', V54_AT > 0 && V54_AT > STYLE.indexOf('21. v53'), V54_AT);
   ok('A4 안내 상자 여백·스크롤 자리', /\.form-alert\{scroll-margin-top:12px;margin:0 0 12px\}/.test(V54.replace(/\s+/g, ' ')));
@@ -84,7 +84,7 @@ async function run() {
   await sleep(260);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(160);
   const st1 = FA().state();
   ok('B1 안내 상자가 열린다', st1.open === true, st1);
@@ -115,11 +115,10 @@ async function run() {
   addr.dispatchEvent(new w.Event('input', { bubbles: true }));
   click($('#bookSyms .pick'));
   await sleep(80);
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   await sleep(160);
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
   await sleep(160);
-  click($('[data-next="3"]'));
   await sleep(160);
   const st2 = FA().state();
   ok('C1 날짜·시간 두 곳 안내', st2.open === true && st2.items.join(',') === '방문 날짜,방문 시간', st2);
@@ -134,15 +133,14 @@ async function run() {
   await sleep(120);
   click($$('#bookSlots button:not([disabled])')[0]);
   await sleep(120);
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
   await sleep(200);
   click($('#passList [data-pass="p1"]'));
   await sleep(120);
-  click($('[data-next="3"]'));
   await sleep(240);
   click($('#payBtn'));
   await sleep(200);
-  const box4 = $('#wstep-4 .form-alert');
+  const box4 = $('#wstep-3 .form-alert');
   const nameField = $('#f-bookName');
   ok('D1 결제 안내 네 곳', FA().state().title === '4곳을 확인해 주세요', FA().state());
   ok('D2 상자는 예약자 이름 칸 바로 앞', box4 && nameField && box4.nextElementSibling === nameField,
@@ -179,7 +177,7 @@ async function run() {
 
   /* ── 7) 정책 값 불변 ─────────────────────────────────────────── */
   const M = w.__ttokttokModel;
-  ok('G1 보호자 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
+  ok('G1 고객 결제 단가 90,000원', M.pricing && M.pricing.consumerPrice === 90000, M.pricing && M.pricing.consumerPrice);
   ok('G2 선생님 지급 70,000원', M.pricing && M.pricing.teacherPayout === 70000, M.pricing && M.pricing.teacherPayout);
   ok('G3 수수료 22.2%', M.pricing && Math.abs(M.pricing.platformFeeRate - 0.2222222222222222) < 0.0001, M.pricing && M.pricing.platformFeeRate);
   ok('G4 정산 D+3 · 15일·말일', M.settlementRule && M.settlementRule.confirmDays === 3 &&

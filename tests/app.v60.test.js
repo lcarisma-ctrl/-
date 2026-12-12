@@ -71,7 +71,7 @@ async function run() {
   const V = A.window.__ttokttokV60;
   const h = helpers(A.window, A.doc);
 
-  ok('A1 앱 버전 v60', /<meta name="app-version" content="v102">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102');
+  ok('A1 앱 버전 v60', /<meta name="app-version" content="v103">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103');
   ok('A2 v60 훅 노출', !!V && V.version === 'v60');
   ok('A3 목표 최대 3개·제목 20자', M.goalMax === 3 && M.goalTitleMax === 20);
   ok('A4 목표 점수 0~4 다섯 단계', M.goalScale.length === 5 && M.goalScale[0].score === 0 && M.goalScale[4].score === 4 &&
@@ -143,10 +143,10 @@ async function run() {
   const cnt = M.callbackCounts([{ status: 'waiting' }, { status: 'contacted' }, { status: 'booked' }, { status: 'booked' }]);
   ok('A26 상태별 건수', cnt.waiting === 1 && cnt.contacted === 1 && cnt.booked === 2 && cnt.total === 4);
 
-  /* ── 2) 보호자 — 목표 카드·목표 관리 시트 ────────────────── */
+  /* ── 2) 고객 — 목표 카드·목표 관리 시트 ────────────────── */
   await login(A.window, A.doc, 'customer');
   await goTab(A.window, A.doc, 'journal');
-  ok('B1 보호자 일지에 목표 카드 3개', !h.$('#goalCard').hidden && h.$$('#goalCardBody .goal-row').length === 3,
+  ok('B1 고객 일지에 목표 카드 3개', !h.$('#goalCard').hidden && h.$$('#goalCardBody .goal-row').length === 3,
     String(h.$$('#goalCardBody .goal-row').length));
   ok('B2 카드 머리 — 3개·최근 6회차', /3개 · 최근 6회차/.test(h.text('#goalCardChip')), h.text('#goalCardChip'));
   ok('B3 목표별 선 그래프(SVG)와 낭독 이름', h.$$('#goalCardBody svg.goal-spark').length === 3 &&
@@ -391,7 +391,7 @@ async function run() {
   ok('H5 근거 카드 버튼은 44px 규칙(.btn)', /class="btn btn-ghost btn-sm" type="button" id="whyToggle"/.test(HTML));
   ok('H6 목표 그래프는 장식이 아니라 이미지(role=img)', h.$$('#goalCardBody svg[role="img"]').length >= 1);
   ok('H7 목표·콜백에는 외부 전송·결제 코드가 없다', !/fetch\(|XMLHttpRequest/.test(HTML.slice(HTML.indexOf('v60 · ④'), HTML.indexOf('v60 · ④') + 40000)));
-  ok('H8 JS 오류 없음(보호자·선생님·관리자)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
+  ok('H8 JS 오류 없음(고객·선생님·관리자)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   ok('H9 표기 규칙 — 접수 시각은 MM.DD (요일) HH:MM', /12\.01 \(화\) \d{2}:\d{2}/.test(h.text('#adminCallbackQueue')), h.text('#adminCallbackQueue').slice(0, 80));
   /* v61 · 문자 인증 로그인·원테이크 가입 3단계(시트 3단계·인증번호 6칸·동의 블록)로 CSS +6KB·HTML +9KB — 예산을 그만큼 올린다 */
   ok('H10 CSS·HTML 예산 안(v63 전 화면 통일 절)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));

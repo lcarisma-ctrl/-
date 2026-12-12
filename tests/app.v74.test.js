@@ -86,9 +86,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v102',
+  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v103',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v102">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v103">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) app.test.js 네 묶음 — 로컬 메모리 상한에서도 돈다 ─────────── */
@@ -111,7 +111,7 @@ async function run() {
     /\.book-total\{padding:9px 13px;border-radius:18px;bottom:86px\}/.test(CSS));
 
   /* ── 4) 4단계 두 열 — 1024px 이상에서만 ─────────────────────────── */
-  const wstep4 = A.doc.querySelector('#wstep-4');
+  const wstep4 = A.doc.querySelector('#wstep-3');
   ok('D1 4단계에 두 열 래퍼', !!wstep4 && !!wstep4.querySelector('.wiz4-cols'));
   const left = wstep4 && wstep4.querySelector('.wiz4-cols > .wiz4-left');
   const right = wstep4 && wstep4.querySelector('.wiz4-cols > .wiz4-right');

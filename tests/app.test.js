@@ -100,6 +100,18 @@ function cssTokens(html) {
   return { ok: roots === 1 && missing.length === 0 && open === close && tokens && !!m, roots, missing, open, close, tokens };
 }
 
+
+/* v103 · 예약 1단계에서 '슬롯이 있는 날짜'를 골라 날짜·시간을 한 번에 정한다.
+   (선생님을 먼저 고른 흐름에서는 그 선생님의 정기 스케줄 때문에 첫 날짜가 휴무일 수 있다) */
+function pickBookDateTime(h) {
+  const dates = h.$$('#bookDates .date-chip');
+  for (const dc of dates) {
+    h.click(dc);
+    const slot = h.$$('#bookSlots .slot').filter((b) => !b.disabled)[0];
+    if (slot) { h.click(slot); return true; }
+  }
+  return false;
+}
 function helpers(win, doc) {
     const $ = (s, root) => (root || doc).querySelector(s);
     const $$ = (s, root) => Array.from((root || doc).querySelectorAll(s));
@@ -131,7 +143,8 @@ function helpers(win, doc) {
   ok('A2 시작 시 로그인 게이트 표시', $('#entryGate').classList.contains('is-open'));
   ok('A3 고객 홈이 기본 활성', $('#screen-home').classList.contains('is-active'));
   ok('A4 역할 선택 카드 2종', $$('[data-login="customer"]').length === 1 && $$('[data-login="therapist"]').length === 1);
-  ok('A5 게이트 로고가 브랜드 로고와 동일', $('#gateLogo').src === $('#brandMark').src);
+  /* v103 · 헤더 브랜드 마크는 인라인 SVG(i-mark) — 게이트 로고는 그대로 PNG */
+  ok('A5 게이트 로고 · 헤더 브랜드 마크 존재', !!$('#gateLogo').src && $('#brandMark').tagName.toLowerCase() === 'svg');
   /* v82 · 전국 서비스 — 헤더도 전국 기준 */
   ok('A6 헤더 문구 전국', /전국/.test(text('.brand-sub')));
   ok('A7 홈 히어로 카피(똑똑쌤과 건강한 회복)', /똑똑쌤과/.test(text('#homeHeroTitle')) && /건강한 회복/.test(text('#homeHeroTitle')), text('#homeHeroTitle'));
@@ -171,7 +184,7 @@ function helpers(win, doc) {
   click($('[data-login="customer"]'));
   ok('A16 고객 로그인 후 게이트 닫힘', !$('#entryGate').classList.contains('is-open'));
   ok('A17 고객 홈 유지', $('#screen-home').classList.contains('is-active'));
-  ok('A18 역할 표시 보호자 모드', text('#rolePill') === '보호자 모드');
+  ok('A18 역할 표시 고객 모드', text('#rolePill') === '고객 모드', text('#rolePill'));
 
   // 선생님 필터
   click($('#teacherFilters [data-cat="stroke"]'));
@@ -189,7 +202,7 @@ function helpers(win, doc) {
   ok('A24 시·도 옵션 17개', $$('#bookProvince option').length === 18, String($$('#bookProvince option').length));
   ok('A25 시·군·구 초기 비활성', $('#bookDistrict').disabled);
 
-  click($('[data-next="1"]'));
+  click($('#bookNextFoot103'));
   ok('A26 미입력 다음 차단(시·도 오류)', $('#f-bookProvince').classList.contains('is-error'));
   ok('A27 1단계 유지', $('#wstep-1').classList.contains('is-active'));
 
@@ -202,15 +215,16 @@ function helpers(win, doc) {
   click($('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
   ok('A31 증상 선택 표시', $('#bookSyms [data-val="뇌졸중·신경계 재활"]').classList.contains('is-on'));
 
-  click($('[data-next="1"]'));
-  ok('A32 2단계 이동', $('#wstep-2').classList.contains('is-active'));
+  /* v103 · 예약은 3단계 — 1단계에서 주소·증상·날짜·시간을 모두 고른 뒤 다음 */
   ok('A33 날짜 7개', $$('#bookDates .date-chip').length === 7);
   click($('#bookDates .date-chip'));
   ok('A34 날짜 선택', $$('#bookDates .date-chip.is-on').length === 1);
   const slot = $$('#bookSlots .slot').filter((b) => !b.disabled)[0];
   click(slot);
   ok('A35 시간 선택', $$('#bookSlots .slot.is-on').length === 1);
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
+  ok('A32 2단계(선생님) 이동', $('#wstep-2').classList.contains('is-active'));
+  click($('#bookNextFoot103'));
   ok('A36 3단계 이동', $('#wstep-3').classList.contains('is-active'));
   /* v98 · 10회권은 TT_FEES에 정식 등록했지만 예약 마법사 목록에는 넣지 않는다 — 무료 평가 + 1·4·8·12회권 5종 */
   ok('A37 이용권 5종(10회권은 구매 시트에서)', $$('#passList .pass').length === 5);
@@ -218,8 +232,7 @@ function helpers(win, doc) {
   click($('#passList [data-pass="eval"]'));
   ok('A39 무료 이용권 총액 0원', text('#totalAmount') === '무료');
   ok('A40 무료 시 결제수단 숨김', $('#payMethods').style.display === 'none');
-  click($('[data-next="3"]'));
-  ok('A41 4단계 이동', $('#wstep-4').classList.contains('is-active'));
+  ok('A41 결제 단계(3/3) 유지', $('#wstep-3').classList.contains('is-active'));
   ok('A42 요약에 시·도·구 표기', /서울 강남구/.test(text('#bookSummary')));
   ok('A43 요약에 선생님 미지정 표기', /추천 배정/.test(text('#bookSummary')));
 
@@ -248,14 +261,13 @@ function helpers(win, doc) {
   setSel($('#bookDistrict'), '고양시 일산동구');
   setVal($('#bookAddress'), '일산동구 백석동 1234');
   click($('#bookSyms [data-val="무릎·관절 수술 후"]'));
-  click($('[data-next="1"]'));
   click($('#bookDates .date-chip'));
   click($$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  click($('[data-next="2"]'));
+  click($('#bookNextFoot103'));
+  click($('#bookNextFoot103'));
   click($('#passList [data-pass="p8"]'));
   ok('A51b 8회권 선택', $('#passList [data-pass="p8"]').classList.contains('is-on'));
   ok('A52 8회권 금액 720,000', text('#totalAmount') === '720,000원', text('#totalAmount'));
-  click($('[data-next="3"]'));
   ok('A53 유료 시 결제수단 노출', $('#payMethods').style.display !== 'none');
   setSel($('#bookTeacher'), 'lee');
   ok('A54 선생님 지정 시 요약 반영 전', true);
@@ -278,7 +290,7 @@ function helpers(win, doc) {
   click($('#doneMypage'));
   ok('A61 내 정보 이동', $('#screen-mypage').classList.contains('is-active'));
   ok('A61a 내 정보 보조 메뉴 네 줄(v100 — 결제·쿠폰·평가·동의·방문 일지, 나머지는 설정 시트)', $$('#screen-mypage .mp-row').length === 4, String($$('#screen-mypage .mp-row').length));
-  ok('A61b 내 정보 상단 프로필 요약(v97)', /보호자/.test(text('.mp97-role')) && text('#mpName').length > 0 && /이용내역/.test(text('#mpBookLink')), text('.mp97-role'));
+  ok('A61b 내 정보 상단 프로필 요약(v97)', /고객/.test(text('.mp97-role')) && text('#mpName').length > 0 && /이용내역/.test(text('#mpBookLink')), text('.mp97-role'));
   /* v68 — 1:1 문의는 상단 파란 배너가 아니라 내 정보의 '고객센터' 목록 첫 줄이 됐다. */
   ok('A61c 1:1 상담(고객센터 목록)', /1:1 상담/.test(text('#mpInquiry')) && !!$('#mpInquiry').closest('.cs-center'), text('#mpInquiry'));
   ok('A61d 헤더 숨김 표시', doc.body.classList.contains('on-mypage'));
@@ -326,7 +338,7 @@ function helpers(win, doc) {
   setCheck($('#c3'), true);
   ok('A73 체크리스트 진행률', /3\/5/.test(text('#checkCount')), text('#checkCount'));
   click($('.role-switch [data-role="guardian"]'));
-  ok('A74 보호자 시점 전환', $('#journal').classList.contains('is-guardian'));
+  ok('A74 고객 시점 전환', $('#journal').classList.contains('is-guardian'));
 
   // 역할 전환
   click($('#rolePill'));
@@ -366,7 +378,7 @@ function helpers(win, doc) {
   ok('B9 요청 수락 후 1건', $$2('#tpReqList .req').length === 1, String($$2('#tpReqList .req').length));
   const pStore = JSON.parse(w2.localStorage.getItem('ttokttok_partner_v1'));
   ok('B10 수락 요청 상태 저장', pStore.requests.filter((r) => r.id === 'r1')[0].status === 'accepted');
-  ok('B11 일정에 추가', pStore.schedule.length === 4, String(pStore.schedule.length));
+  ok('B11 일정에 추가', pStore.schedule.length === 5, String(pStore.schedule.length));
   click2($2('#tpReqList [data-tp-reject="r2"]'));
   ok('B12 거절 후 요청 0건', $$2('#tpReqList .req').length === 0);
 
@@ -582,7 +594,7 @@ function helpers(win, doc) {
   hE.click(hE.$('[data-admin-back]'));
   ok('E13 관리자 뒤로가기 → 모드 전환 시트', hE.$('#roleSheet').classList.contains('is-open'));
   hE.click(hE.$('#roleSheet [data-role-switch="customer"]'));
-  ok('E13b 보호자 모드로 복귀', hE.$('#screen-home').classList.contains('is-active') && !hE.doc.body.classList.contains('is-subpage'));
+  ok('E13b 고객 모드로 복귀', hE.$('#screen-home').classList.contains('is-active') && !hE.doc.body.classList.contains('is-subpage'));
   hE.click(hE.$('.tabbtn[data-tab="mypage"]'));
   hE.click(hE.$('#mpRoleRow'));
   hE.click(hE.$('#roleSheet [data-role-switch="admin"]'));
@@ -662,7 +674,7 @@ function helpers(win, doc) {
   const ids = Array.from(F.doc.querySelectorAll('[id]')).map((el) => el.id);
   ok('F9 중복 ID 0건', ids.length === new Set(ids).size, String(ids.length - new Set(ids).size));
   ok('F10 모든 버튼 type 지정', Array.from(F.doc.querySelectorAll('button')).every((b) => !!b.getAttribute('type')));
-  ok('F11 로고 base64 내장', /^data:image\/png;base64,/.test(F.doc.querySelector('#brandMark').getAttribute('src')));
+  ok('F11 로고 — 게이트 로고 · 헤더 i-mark SVG', !!F.doc.querySelector('#gateLogo') && F.doc.querySelector('#brandMark').tagName.toLowerCase() === 'svg');
   ok('F12 카드 그라데이션 아바타', /linear-gradient/.test(F.doc.querySelector('.t-avatar').getAttribute('style') || ''));
   ok('F13 관리자 콘솔 대기 2건', F.doc.querySelectorAll('#adminQueue .admin-card').length === 2);
 
@@ -717,15 +729,16 @@ function helpers(win, doc) {
   ok('G22 내 예약 시트에도 D-day 카드', !!hG.$('#accountDday .dday-card'), hG.text('#accountDday').slice(0, 50));
 
   hG.click(hG.$('.tabbtn[data-tab="booking"]'));
-  ok('G23 진행 표시 1/4 + 25%', hG.text('#bookStepCount') === '1/4' && hG.$('#bookingProgress').style.width === '25%', hG.text('#bookStepCount') + ' ' + hG.$('#bookingProgress').style.width);
-  ok('G24 단계 안내 문구', /방문 정보를 입력해 주세요/.test(hG.text('#bookStepHint')), hG.text('#bookStepHint'));
+  ok('G23 진행 표시 1 / 3 + 33%', hG.text('#bookStepCount') === '1 / 3' && hG.$('#bookingProgress').style.width === '33%', hG.text('#bookStepCount') + ' ' + hG.$('#bookingProgress').style.width);
+  ok('G24 단계 안내 문구', /방문 주소와 증상, 날짜/.test(hG.text('#bookStepHint')), hG.text('#bookStepHint'));
   ok('G25 간단 진행 바 구조', hG.$$('#bookingStepper .bk-prog-bar').length === 1 && hG.$$('#bookingStepper .step-dot').length === 0);
   hG.setSel(hG.$('#bookProvince'), '서울');
   hG.setSel(hG.$('#bookDistrict'), '강남구');
   hG.setVal(hG.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   hG.click(hG.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hG.click(hG.$('[data-next="1"]'));
-  ok('G26 2단계 진행 2/4 + 50%', hG.text('#bookStepCount') === '2/4' && hG.$('#bookingProgress').style.width === '50%', hG.text('#bookStepCount') + ' ' + hG.$('#bookingProgress').style.width);
+  pickBookDateTime(hG);
+  hG.click(hG.$('#bookNextFoot103'));
+  ok('G26 2단계 진행 2 / 3 + 67%', hG.text('#bookStepCount') === '2 / 3' && hG.$('#bookingProgress').style.width === '67%', hG.text('#bookStepCount') + ' ' + hG.$('#bookingProgress').style.width);
   ok('G27 진행 바 aria 값 갱신', hG.$('#bkProgBar').getAttribute('aria-valuenow') === '2', hG.$('#bkProgBar').getAttribute('aria-valuenow'));
 
   const naverLinks = Array.from(hG.doc.querySelectorAll('a[href="https://naver.me/G3vCkS0S"]'));
@@ -745,7 +758,7 @@ function helpers(win, doc) {
   ok('G34 손상 찜 데이터에서도 오류 없음', G3.errors.length === 0 && G3.doc.querySelectorAll('#teacherList .teacher').length === 8, G3.errors.slice(0, 2).join(' | '));
 
   /* ============================================================
-     H. v8 — 보호자 공유 리포트 · 매칭 트래커 · PWA 메타 · 터치 손맛
+     H. v8 — 고객 공유 리포트 · 매칭 트래커 · PWA 메타 · 터치 손맛
      ============================================================ */
   const H = makeDom();
   const hH = helpers(H.window, H.doc);
@@ -769,7 +782,7 @@ function helpers(win, doc) {
   ok('H8 탭 전환 페이드 180ms', /@keyframes tabFade/.test(css8) && /tabFade \.18s/.test(css8));
 
   hH.click(hH.$('.tabbtn[data-tab="journal"]'));
-  ok('H9 일지에 보호자 공유 리포트 카드', !!hH.$('#reportOpen') && /보호자 공유 리포트/.test(hH.text('#reportOpen')), hH.text('#reportOpen'));
+  ok('H9 일지에 고객 공유 리포트 카드', !!hH.$('#reportOpen') && /고객 공유 리포트/.test(hH.text('#reportOpen')), hH.text('#reportOpen'));
   ok('H10 리포트 시트 초기 닫힘', !hH.$('#reportSheet').classList.contains('is-open'));
   hH.click(hH.$('#reportOpen'));
   ok('H11 리포트 시트 열림', hH.$('#reportSheet').classList.contains('is-open'));
@@ -796,7 +809,7 @@ function helpers(win, doc) {
   await sleep(20);
   ok('H21 클립보드에 요약 복사', /\[똑똑쌤 회복 리포트\]/.test(copied), copied.slice(0, 40));
   ok('H22 복사문에 핵심 항목', /김순자/.test(copied) && /박서준/.test(copied) && /누적 5회차/.test(copied) && /다음 방문/.test(copied), copied.replace(/\n/g, ' | ').slice(0, 120));
-  ok('H23 복사 토스트 문구', /보호자 공유용 요약이 복사되었어요/.test(hH.text('#toast')), hH.text('#toast'));
+  ok('H23 복사 토스트 문구', /고객 공유용 요약이 복사되었어요/.test(hH.text('#toast')), hH.text('#toast'));
   ok('H24 토스트 노출 상태', hH.$('#toast').classList.contains('is-on'));
   hH.click(hH.$('#reportSheet [data-report-close]'));
   ok('H25 리포트 시트 닫힘', !hH.$('#reportSheet').classList.contains('is-open'));
@@ -820,11 +833,9 @@ function helpers(win, doc) {
   h2h.setSel(h2h.$('#bookDistrict'), '강남구');
   h2h.setVal(h2h.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   h2h.click(h2h.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  h2h.click(h2h.$('[data-next="1"]'));
-  h2h.click(h2h.$('#bookDates .date-chip'));
-  h2h.click(h2h.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  h2h.click(h2h.$('[data-next="2"]'));
-  h2h.click(h2h.$('[data-next="3"]'));
+  pickBookDateTime(h2h);
+  h2h.click(h2h.$('#bookNextFoot103'));
+  h2h.click(h2h.$('#bookNextFoot103'));
   h2h.setVal(h2h.$('#bookName'), '김순자');
   h2h.setVal(h2h.$('#bookPhone'), '01012345678');
   h2h.setCheck(h2h.$('#bookAgree'), true);
@@ -882,15 +893,11 @@ function helpers(win, doc) {
   hI.setSel(hI.$('#bookDistrict'), '강남구');
   hI.setVal(hI.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   hI.click(hI.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hI.click(hI.$('[data-next="1"]'));
-  const pickDate = hI.$('#bookDates .date-chip');
-  const pickDateIso = pickDate.getAttribute('data-date') || '';
-  hI.click(pickDate);
-  const pickSlot = hI.$$('#bookSlots .slot').filter((b) => !b.disabled)[0];
-  const pickTime = pickSlot.getAttribute('data-time');
-  hI.click(pickSlot);
-  hI.click(hI.$('[data-next="2"]'));
-  hI.click(hI.$('[data-next="3"]'));
+  hI.click(hI.$('#bookNextFoot103'));
+  pickBookDateTime(hI);
+  const pickDateIso = hI.$('#bookDates .date-chip.is-on') ? hI.$('#bookDates .date-chip.is-on').getAttribute('data-date') : '';
+  const pickTime = hI.$('#bookSlots .slot.is-on') ? hI.$('#bookSlots .slot.is-on').getAttribute('data-time') : '';
+  hI.click(hI.$('#bookNextFoot103'));
   hI.setVal(hI.$('#bookName'), '김순자');
   hI.setVal(hI.$('#bookPhone'), '01012345678');
   hI.setCheck(hI.$('#bookAgree'), true);
@@ -1034,10 +1041,9 @@ function helpers(win, doc) {
   hJ.setSel(hJ.$('#bookDistrict'), '강남구');
   hJ.setVal(hJ.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   hJ.click(hJ.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hJ.click(hJ.$('[data-next="1"]'));
-  hJ.click(hJ.$('#bookDates .date-chip'));
-  hJ.click(hJ.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  hJ.click(hJ.$('[data-next="2"]'));
+  pickBookDateTime(hJ);
+  hJ.click(hJ.$('#bookNextFoot103'));
+  hJ.click(hJ.$('#bookNextFoot103'));
   ok('J48 이용권 미선택 시 쿠폰 영역 숨김', hJ.$('#couponPick').hidden === true);
   hJ.click(hJ.$('#passList [data-pass="p8"]'));
   ok('J49 유료권 선택 시 쿠폰 칩 노출', hJ.$('#couponPick').hidden === false);
@@ -1046,7 +1052,6 @@ function helpers(win, doc) {
   hJ.click(hJ.$('#couponChips [data-coupon-pick="cp-10000"]'));
   ok('J52 쿠폰 적용 즉시 710,000원', hJ.text('#totalAmount') === '710,000원', hJ.text('#totalAmount'));
   ok('J53 합계 바에 할인 반영', hJ.text('#bookTotalAmount') === '710,000원' && /쿠폰 10,000원 할인/.test(hJ.text('#bookTotalMeta')), hJ.text('#bookTotalMeta'));
-  hJ.click(hJ.$('[data-next="3"]'));
   const sumText = hJ.text('#bookSummary');
   ok('J54 확인 화면에 정가·쿠폰 할인 행', /정가/.test(sumText) && /720,000원/.test(sumText) && /쿠폰 할인/.test(sumText) && /-10,000원/.test(sumText), sumText.replace(/\s+/g, ' ').slice(0, 160));
   ok('J55 총액 하단 할인 안내', hJ.$('#discountNote').hidden === false && /쿠폰 10,000원 할인/.test(hJ.text('#discountNote')), hJ.text('#discountNote'));
@@ -1106,7 +1111,7 @@ function helpers(win, doc) {
   const hK = helpers(K2.window, K2.doc);
   await sleep(30);
   ok('K0 JS 오류 없음', K2.errors.length === 0, K2.errors.slice(0, 3).join(' | '));
-  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102');
+  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103');
   const M = K2.window.__ttokttokModel;
   ok('K2 모델 노출(modelVersion 13)', !!M && M.modelVersion === 13, M && String(M.modelVersion));
   ok('K3 상태 enum 11종 정의', !!M && ['region', 'user', 'teacher', 'teacherRegion', 'timeSlot', 'reservation', 'review', 'coupon', 'userCoupon', 'notification', 'settlement'].every((k) => Array.isArray(M.statuses[k])));
@@ -1150,12 +1155,10 @@ function helpers(win, doc) {
   hK.setSel(hK.$('#bookDistrict'), '고양시 일산동구');
   hK.setVal(hK.$('#bookAddress'), '백석동 1234');
   hK.click(hK.$('#bookSyms [data-val="무릎·관절 수술 후"]'));
-  hK.click(hK.$('[data-next="1"]'));
-  hK.click(hK.$('#bookDates .date-chip'));
-  hK.click(hK.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  hK.click(hK.$('[data-next="2"]'));
+  pickBookDateTime(hK);
+  hK.click(hK.$('#bookNextFoot103'));
+  hK.click(hK.$('#bookNextFoot103'));
   hK.click(hK.$('#passList [data-pass="p8"]'));
-  hK.click(hK.$('[data-next="3"]'));
   hK.setSel(hK.$('#bookTeacher'), 'lee');
   hK.setVal(hK.$('#bookName'), '김순자');
   hK.setVal(hK.$('#bookPhone'), '01012345678');
@@ -1287,7 +1290,7 @@ function helpers(win, doc) {
   const deniedT = [['completed', 'canceled'], ['completed', 'confirmed'], ['canceled', 'confirmed'], ['no_show', 'completed'], ['received', 'completed'], ['received', 'rescheduled'], ['confirmed', 'confirmed'], ['confirmed', 'assigned'], ['assigned', 'rescheduled'], ['rescheduled', 'completed'], ['no_show', 'received']];
   ok('L3 허용 전이 13종', MV && allowedT.every(([f, t]) => MV.canTransition(f, t) === true), allowedT.filter(([f, t]) => !MV || !MV.canTransition(f, t)).map((x) => x.join('->')).join(','));
   ok('L4 금지 전이 11종 차단', MV && deniedT.every(([f, t]) => MV.canTransition(f, t) === false), deniedT.filter(([f, t]) => MV && MV.canTransition(f, t)).map((x) => x.join('->')).join(','));
-  ok('L5 행위자 제한(보호자는 완료 불가·선생님은 취소 불가)', MV && MV.canTransition('confirmed', 'completed', 'customer') === false && MV.canTransition('confirmed', 'completed', 'teacher') === true && MV.canTransition('confirmed', 'completed', 'operator') === true && MV.canTransition('confirmed', 'canceled', 'teacher') === false && MV.canTransition('confirmed', 'canceled', 'customer') === true && MV.canTransition('assigned', 'received', 'teacher') === false && MV.canTransition('assigned', 'received', 'operator') === true);
+  ok('L5 행위자 제한(고객는 완료 불가·선생님은 취소 불가)', MV && MV.canTransition('confirmed', 'completed', 'customer') === false && MV.canTransition('confirmed', 'completed', 'teacher') === true && MV.canTransition('confirmed', 'completed', 'operator') === true && MV.canTransition('confirmed', 'canceled', 'teacher') === false && MV.canTransition('confirmed', 'canceled', 'customer') === true && MV.canTransition('assigned', 'received', 'teacher') === false && MV.canTransition('assigned', 'received', 'operator') === true);
   ok('L6 한국어 라벨도 전이 코드로 인식', MV && MV.canTransition('예약 확정', '방문 완료', 'teacher') === true && MV.canTransition('방문 완료', '취소됨') === false);
 
   /* ----- 엔진 단위: 차단은 아무것도 바꾸지 않는다 ----- */
@@ -1295,7 +1298,7 @@ function helpers(win, doc) {
   const blockedRes = MV.transition(shake, 'canceled', { actor: 'customer', reason: '테스트' });
   ok('L7 금지 전이 → ok:false·상태·이력 불변', blockedRes.ok === false && blockedRes.error === 'transition_not_allowed' && /바꿀 수 없어요/.test(blockedRes.message) && shake.status === 'completed' && shake.statusHistory.length === 1, JSON.stringify(blockedRes));
   const actorRes = MV.transition({ status: 'confirmed', statusHistory: [] }, 'completed', { actor: 'customer' });
-  ok('L8 권한 없는 행위자 → actor_not_allowed', actorRes.ok === false && actorRes.error === 'actor_not_allowed' && /보호자 권한/.test(actorRes.message), JSON.stringify(actorRes));
+  ok('L8 권한 없는 행위자 → actor_not_allowed', actorRes.ok === false && actorRes.error === 'actor_not_allowed' && /고객 권한/.test(actorRes.message), JSON.stringify(actorRes));
 
   /* ----- 생성 이력: received → confirmed ----- */
   hV.click(hV.$('[data-login="customer"]'));
@@ -1304,12 +1307,10 @@ function helpers(win, doc) {
   hV.setSel(hV.$('#bookDistrict'), '강남구');
   hV.setVal(hV.$('#bookAddress'), '대치동 123-4');
   hV.click(hV.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hV.click(hV.$('[data-next="1"]'));
-  hV.click(hV.$('#bookDates .date-chip'));
-  hV.click(hV.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  hV.click(hV.$('[data-next="2"]'));
+  pickBookDateTime(hV);
+  hV.click(hV.$('#bookNextFoot103'));
+  hV.click(hV.$('#bookNextFoot103'));
   hV.click(hV.$('#passList [data-pass="p8"]'));
-  hV.click(hV.$('[data-next="3"]'));
   hV.setSel(hV.$('#bookTeacher'), 'park');
   hV.setVal(hV.$('#bookName'), '김순자');
   hV.setVal(hV.$('#bookPhone'), '01012345678');
@@ -1321,7 +1322,7 @@ function helpers(win, doc) {
   const vNew = vAcc.bookings[0];
   ok('L9 새 예약 이력은 received → confirmed', vNew.status === 'confirmed' && vNew.statusHistory.map((h) => h.from + '>' + h.to).join(',') === 'null>received,received>confirmed', JSON.stringify(vNew.statusHistory));
   ok('L10 이력에 행위자·사유·시각', vNew.statusHistory.every((h) => h.actor === 'customer' && typeof h.reason === 'string' && /Z$/.test(h.at)) && vNew.updatedAt === vNew.statusHistory[vNew.statusHistory.length - 1].at);
-  ok('L11 접수·확정 알림이 보호자에게 발송', MV.notifs().filter((n) => n.audience === 'customer' && n.title.indexOf(vNew.no) === 0).length === 1 && MV.notifs().some((n) => n.audience === 'customer' && n.title === '방문이 확정됐어요' && n.body.indexOf('박서준 선생님이 방문합니다') !== -1), MV.notifs().slice(0, 3).map((n) => n.title).join(' | '));
+  ok('L11 접수·확정 알림이 고객에게 발송', MV.notifs().filter((n) => n.audience === 'customer' && n.title.indexOf(vNew.no) === 0).length === 1 && MV.notifs().some((n) => n.audience === 'customer' && n.title === '방문이 확정됐어요' && n.body.indexOf('박서준 선생님이 방문합니다') !== -1), MV.notifs().slice(0, 3).map((n) => n.title).join(' | '));
 
   /* ----- 일정 변경: 사유에 새 시간이 남고 슬롯이 따라온다 ----- */
   hV.click(hV.$('#doneMypage'));
@@ -1369,7 +1370,7 @@ function helpers(win, doc) {
   const ledV2 = pV2.ledger.filter((r) => r.reservationId === seedB.id)[0];
   ok('L17 완료 전이 → 슬롯 completed', doneRes.ok === true && MV2.slots(seedB.teacherId, seedB.dateIso).some((s) => s.status === 'completed' && s.startTime === seedB.time), JSON.stringify(MV2.slots(seedB.teacherId, seedB.dateIso).map((s) => s.status + '@' + s.startTime)));
   ok('L18 완료 → 정산 원장 pending(수수료 22.2%)', !!ledV2 && ledV2.status === 'pending' && ledV2.grossAmount === Number(seedB.amount) && ledV2.feeAmount === 4000 && ledV2.netAmount === 70000 && /-(15|28|29|30|31)$/.test(ledV2.payoutDueDate), JSON.stringify(ledV2));
-  ok('L19 완료 알림은 보호자에게만(행위자 선생님)', MV2.notifs()[0].title === '방문이 완료됐어요' && MV2.notifs().filter((n) => n.title === '방문을 완료 처리했어요').length === 0);
+  ok('L19 완료 알림은 고객에게만(행위자 선생님)', MV2.notifs()[0].title === '방문이 완료됐어요' && MV2.notifs().filter((n) => n.title === '방문을 완료 처리했어요').length === 0);
   ok('L20 완료 후 취소·노쇼 차단', MV2.transition(seedB.no, 'canceled', { actor: 'customer' }).ok === false && MV2.transition(seedB.no, 'no_show', { actor: 'operator' }).ok === false);
   ok('L21 완료 원장은 중복 생성되지 않음(멱등)', (function () {
     const again = JSON.parse(V2.window.localStorage.getItem('ttokttok_partner_v1')).ledger.filter((r) => r.reservationId === seedB.id).length;
@@ -1420,12 +1421,12 @@ function helpers(win, doc) {
   })(), '차단되지 않음');
 
   /* ----- 알림함 분리·문구 템플릿·문서 약속 ----- */
-  ok('L29 알림함에는 보호자 알림만 노출', (function () {
+  ok('L29 알림함에는 고객 알림만 노출', (function () {
     hV3.click(hV3.$('#btnNotif'));
     const titles = hV3.$$('#notifList .notif b').map((b) => b.textContent);
     return titles.length > 0 && titles.every((t) => t.indexOf('배정이 해제됐어요') === -1 && t.indexOf('방문을 완료 처리했어요') === -1);
   })());
-  ok('L30 안내 문구 템플릿 8종 × 2(보호자·선생님)', (function () {
+  ok('L30 안내 문구 템플릿 8종 × 2(고객·선생님)', (function () {
     const keys = ['received', 'assigned', 'confirmed', 'rescheduled', 'reassigned', 'completed', 'canceled', 'no_show'];
     return keys.every((k) => MV.notices[k] && MV.notices[k].customer && MV.notices[k].teacher && MV.notices[k].customer.title && MV.notices[k].teacher.body);
   })());
@@ -1491,7 +1492,7 @@ function helpers(win, doc) {
   };
   const sum = MN.buildIntakeSummary(intakeResv, { name: '김순자', phone: '010-1234-5678', passName: '8회 방문권', payMethod: '카카오페이', teacherLicense: '물리치료사' });
   ok('M7 요약에 예약번호·상태·일시', /TT-261126-7777/.test(sum) && /예약 확정/.test(sum) && /2026\.11\.27 \(금\) 10:30/.test(sum), sum.split('\n').slice(0, 4).join(' / '));
-  ok('M8 요약에 보호자·연락처·지역', /보호자 : 김순자/.test(sum) && /010-1234-5678/.test(sum) && /방문 지역 : 서울 강남구/.test(sum), sum);
+  ok('M8 요약에 고객·연락처·지역', /고객 : 김순자/.test(sum) && /010-1234-5678/.test(sum) && /방문 지역 : 서울 강남구/.test(sum), sum);
   ok('M9 요약에 상세 주소 없음(개인정보 최소화)', !/대치동/.test(sum) && !/101동/.test(sum) && !/1203호/.test(sum), sum);
   ok('M10 요약에 증상·이용권·선생님', /뇌졸중·신경계 재활/.test(sum) && /8회 방문권/.test(sum) && /582,000원/.test(sum) && /박서준 선생님 \(물리치료사\)/.test(sum), sum);
   ok('M11 요약에 상담 폼 URL', sum.indexOf('https://naver.me/G3vCkS0S') !== -1);
@@ -1523,12 +1524,10 @@ function helpers(win, doc) {
   hN.setSel(hN.$('#bookDistrict'), '강남구');
   hN.setVal(hN.$('#bookAddress'), '대치동 123-4, 101동 1203호');
   hN.click(hN.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hN.click(hN.$('[data-next="1"]'));
-  hN.click(hN.$('#bookDates .date-chip'));
-  hN.click(hN.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  hN.click(hN.$('[data-next="2"]'));
+  pickBookDateTime(hN);
+  hN.click(hN.$('#bookNextFoot103'));
+  hN.click(hN.$('#bookNextFoot103'));
   hN.click(hN.$('#passList [data-pass="p8"]'));
-  hN.click(hN.$('[data-next="3"]'));
   hN.setVal(hN.$('#bookName'), '김순자');
   hN.setVal(hN.$('#bookPhone'), '01012345678');
   hN.click(hN.$('#payMethods [data-pay="카카오페이"]'));
@@ -1723,7 +1722,7 @@ function helpers(win, doc) {
   const myAppSheet = hP.text('#appSheetBody');
   ok('N40 관리자 확인 절차 3단계 표시', /확인 절차 3단계/.test(myAppSheet) && /신분 확인/.test(myAppSheet) && /면허 확인/.test(myAppSheet) && /경력 확인/.test(myAppSheet));
   ok('N41 미확인 지원서에 금지 문구 없음', !/검증|인증|확인 완료/.test(myAppSheet), myAppSheet.slice(0, 160));
-  ok('N42 보호자에게 보이는 이름은 마스킹', /김현O/.test(myAppSheet) && !/김현수/.test(myAppSheet.split('보호자에게 보이는 프로필')[1] || ''), myAppSheet.slice(-220));
+  ok('N42 고객에게 보이는 이름은 마스킹', /김현O/.test(myAppSheet) && !/김현수/.test(myAppSheet.split('고객에게 보이는 프로필')[1] || ''), myAppSheet.slice(-220));
   ok('N43 관리자 화면은 원본 면허번호 유지(심사용)', /12-2021-009912/.test(myAppSheet) && /제○○-○○○○호/.test(myAppSheet));
   hP.click(hP.$('#appSheet [data-app-close]'));
   hP.click(hP.$('#adminQueue [data-app-open="me"]'));
@@ -1798,10 +1797,9 @@ function helpers(win, doc) {
   hB16.setSel(hB16.$('#bookDistrict'), '강남구');
   hB16.setVal(hB16.$('#bookAddress'), '대치동 123-4');
   hB16.click(hB16.$('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
-  hB16.click(hB16.$('[data-next="1"]'));
-  hB16.click(hB16.$('#bookDates .date-chip'));
-  hB16.click(hB16.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
-  hB16.click(hB16.$('[data-next="2"]'));
+  pickBookDateTime(hB16);
+  hB16.click(hB16.$('#bookNextFoot103'));
+  hB16.click(hB16.$('#bookNextFoot103'));
   await sleep(20);
   ok('O6 화면 회차권 목록(무료 평가 사용 계정은 4종)', (function () {
     const items = hB16.$$('#passList [data-pass]');
@@ -1846,7 +1844,7 @@ function helpers(win, doc) {
     const q = MQ.calculateRefundQuote(85000, 48, 'gift');
     return q.ok === false && q.error === 'unknown_reason' && q.refund === 0 && q.retained === 85000;
   })(), JSON.stringify(MQ.calculateRefundQuote(85000, 48, 'gift')));
-  ok('O17 사유 미지정은 보호자 취소로 처리', MQ.calculateRefundQuote(85000, 48, null).reason === 'customer' &&
+  ok('O17 사유 미지정은 고객 취소로 처리', MQ.calculateRefundQuote(85000, 48, null).reason === 'customer' &&
     MQ.calculateRefundQuote(85000, 48, null).refund === 85000);
 
   /* ----- 회차권 취소: 현금 환불 대신 회차 복구/차감 ----- */
@@ -2024,7 +2022,7 @@ function helpers(win, doc) {
   /* ----- 카드 표시 정보 ----- */
   const card1001 = hV17.text('#adminResvQueue [data-resv="TT-261126-1001"]');
   ok('P11 카드에 예약번호·상태 배지', /TT-261126-1001/.test(card1001) && /접수 완료/.test(card1001), card1001.slice(0, 120));
-  ok('P12 카드에 보호자·지역(시·군·구)', /현수/.test(card1001) && /서울 강남구/.test(card1001) && !/대치동/.test(card1001), card1001.slice(0, 160));
+  ok('P12 카드에 고객·지역(시·군·구)', /현수/.test(card1001) && /서울 강남구/.test(card1001) && !/대치동/.test(card1001), card1001.slice(0, 160));
   ok('P13 카드에 희망 일시·배정 선생님', /11\.28 \(토\) 10:00/.test(card1001) && /배정 미배정/.test(card1001), card1001.slice(0, 200));
   ok('P14 카드에 최근 이력 1줄', /최근 이력 1건/.test(card1001) && /기존 데이터 · 접수 완료/.test(card1001), card1001.slice(-160));
   ok('P15 카드에 안내 문구 복사 버튼', hV17.$$('#adminResvQueue [data-admin-notice]').length === 7, String(hV17.$$('#adminResvQueue [data-admin-notice]').length));
@@ -2079,7 +2077,7 @@ function helpers(win, doc) {
     const h = VM.history('TT-261126-1001').slice(-1)[0];
     return h.from === 'received' && h.to === 'assigned' && h.actor === 'operator' && /운영자 배정 · 박서준/.test(h.reason);
   })(), JSON.stringify(VM.history('TT-261126-1001').slice(-1)[0]));
-  ok('P34 배정 알림(보호자·선생님)', notifTitles().indexOf('선생님 배정이 끝났어요') !== -1 && notifTitles().indexOf('새 방문 요청이 배정됐어요') !== -1, notifTitles().slice(0, 6).join('|'));
+  ok('P34 배정 알림(고객·선생님)', notifTitles().indexOf('선생님 배정이 끝났어요') !== -1 && notifTitles().indexOf('새 방문 요청이 배정됐어요') !== -1, notifTitles().slice(0, 6).join('|'));
   ok('P35 카드 상태 배지·필터 건수 즉시 반영', /선생님 배정/.test(hV17.text('#adminResvQueue [data-resv="TT-261126-1001"]')) &&
     VM.adminCounts().received === 1 && VM.adminCounts().assigned === 2, JSON.stringify(VM.adminCounts()));
   ok('P36 배정 후 후보 선택 UI 사라짐', !hV17.$('[data-admin-resv-teacher="TT-261126-1001"]'));
@@ -2095,7 +2093,7 @@ function helpers(win, doc) {
   /* ----- 확정 → 완료 (정산 원장) ----- */
   hV17.click(hV17.$('#adminResvQueue [data-resv="TT-261126-1001"] [data-admin-resv-to="confirmed"]'));
   ok('P39 확정 실행 → confirmed', statusOf('TT-261126-1001') === 'confirmed', statusOf('TT-261126-1001'));
-  ok('P40 확정 알림(보호자)', notifTitles().indexOf('방문이 확정됐어요') !== -1);
+  ok('P40 확정 알림(고객)', notifTitles().indexOf('방문이 확정됐어요') !== -1);
   hV17.click(hV17.$('#adminResvQueue [data-resv="TT-261126-1001"] [data-admin-resv-to="completed"]'));
   ok('P41 완료 실행 → completed', statusOf('TT-261126-1001') === 'completed', statusOf('TT-261126-1001'));
   ok('P42 완료 시 정산 원장 pending 행 생성', (function () {
@@ -2103,7 +2101,7 @@ function helpers(win, doc) {
     const row = led.filter((r) => r.reservationId === 'res-tt-261126-1001')[0];
     return !!row && row.status === 'pending' && row.grossAmount === 74000 && row.netAmount === 70000 && row.feeAmount === 4000;
   })(), JSON.stringify((JSON.parse(P17.window.localStorage.getItem('ttokttok_partner_v1')).ledger || []).slice(0, 2)));
-  ok('P43 완료 알림(보호자·선생님)', notifTitles().indexOf('방문이 완료됐어요') !== -1 && notifTitles().indexOf('방문을 완료 처리했어요') !== -1);
+  ok('P43 완료 알림(고객·선생님)', notifTitles().indexOf('방문이 완료됐어요') !== -1 && notifTitles().indexOf('방문을 완료 처리했어요') !== -1);
 
   /* ----- 노쇼 (정산 제외) ----- */
   hV17.click(hV17.$('#adminResvQueue [data-resv="TT-261126-1003"] [data-admin-resv-to="no_show"]'));
@@ -2112,7 +2110,7 @@ function helpers(win, doc) {
     const led = JSON.parse(P17.window.localStorage.getItem('ttokttok_partner_v1')).ledger || [];
     return !led.some((r) => r.reservationId === 'res-tt-261126-1003');
   })());
-  ok('P46 노쇼 알림(보호자)', notifTitles().indexOf('방문이 진행되지 않았어요') !== -1);
+  ok('P46 노쇼 알림(고객)', notifTitles().indexOf('방문이 진행되지 않았어요') !== -1);
 
   /* ----- 취소 (환불 규정 연동·회차 복구) ----- */
   const passBefore = JSON.parse(P17.window.localStorage.getItem('ttokttok_account_v3')).passes[0].remaining;
@@ -2134,7 +2132,7 @@ function helpers(win, doc) {
     const b = VM.reservations().filter((x) => x.no === 'TT-261126-1002')[0];
     return b.teacherId === '' && b.teacher === '';
   })(), statusOf('TT-261126-1002'));
-  ok('P51 배정 해제 알림(보호자)', notifTitles().indexOf('선생님 배정을 다시 진행해요') !== -1);
+  ok('P51 배정 해제 알림(고객)', notifTitles().indexOf('선생님 배정을 다시 진행해요') !== -1);
 
   /* ----- 최종 상태·금지 전이 차단 ----- */
   ok('P52 최종 상태 전이 요청은 실패(상태 불변)', (function () {
@@ -2151,19 +2149,19 @@ function helpers(win, doc) {
   hV17.click(hV17.$('#adminResvQueue [data-resv="TT-261126-1007"] [data-admin-notice]'));
   const copy17 = P17.window.__ttokttokAdmin || {};
   ok('P54 안내 문구 복사 훅', copy17.noticeNo === 'TT-261126-1007' && typeof copy17.noticeText === 'string' && copy17.noticeText.length > 40, JSON.stringify(copy17).slice(0, 160));
-  ok('P55 복사 문구에 보호자·선생님 안내가 함께', /\[보호자 안내\]/.test(copy17.noticeText) && /\[선생님 안내\]/.test(copy17.noticeText) &&
+  ok('P55 복사 문구에 고객·선생님 안내가 함께', /\[고객 안내\]/.test(copy17.noticeText) && /\[선생님 안내\]/.test(copy17.noticeText) &&
     /TT-261126-1007/.test(copy17.noticeText) && /요청을 수락하면 방문이 확정돼요/.test(copy17.noticeText), (copy17.noticeText || '').slice(0, 200));
   ok('P56 복사는 안내만 — 발송 문구 없음', !/발송했|전송했|보냈습니다/.test(copy17.noticeText));
   ok('P57 안내 문구는 상태기계 템플릿(RESERVATION_NOTICES)을 그대로 사용', VM.adminNoticeText('TT-261126-1001') ===
-    '[보호자 안내]\n방문이 완료됐어요\n' + VM.noticeFor(VM.reservations().filter((b) => b.no === 'TT-261126-1001')[0], 'completed', { refund: 0 }).customer.body +
+    '[고객 안내]\n방문이 완료됐어요\n' + VM.noticeFor(VM.reservations().filter((b) => b.no === 'TT-261126-1001')[0], 'completed', { refund: 0 }).customer.body +
     '\n\n[선생님 안내]\n방문을 완료 처리했어요\n' + VM.noticeFor(VM.reservations().filter((b) => b.no === 'TT-261126-1001')[0], 'completed', { refund: 0 }).teacher.body,
     VM.adminNoticeText('TT-261126-1001').slice(0, 120));
 
-  /* ----- 보호자 화면 즉시 반영 ----- */
+  /* ----- 고객 화면 즉시 반영 ----- */
   hV17.click(hV17.$('[data-admin-back]'));
   hV17.click(hV17.$('.tabbtn[data-tab="mypage"]'));
   const myBookings = hV17.text('#bookingList');
-  ok('P58 보호자 내 예약에 운영자 처리 상태 즉시 반영', !!hV17.$('#bookingList [data-booking="TT-261126-1001"]') &&
+  ok('P58 고객 내 예약에 운영자 처리 상태 즉시 반영', !!hV17.$('#bookingList [data-booking="TT-261126-1001"]') &&
     /방문 완료/.test(hV17.text('#bookingList [data-booking="TT-261126-1001"]')) &&
     /노쇼/.test(hV17.text('#bookingList [data-booking="TT-261126-1003"]')) &&
     /취소됨/.test(hV17.text('#bookingList [data-booking="TT-261126-1004"]')),
@@ -2231,7 +2229,7 @@ function helpers(win, doc) {
   const QVM = D18.window.__ttokttokModel;
   ok('Q0 JS 오류 없음', D18.errors.length === 0, D18.errors.slice(0, 3).join(' | '));
   ok('Q1 v18 모델 노출(scalingVersion)', !!QVM && QVM.scalingVersion === 'v18', QVM && QVM.scalingVersion);
-  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v102">/.test(HTML));
+  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v103">/.test(HTML));
 
   /* ----- 지역 마스터 3단계 ----- */
   const counts18 = QVM.regionMasterCounts();
@@ -2310,8 +2308,8 @@ function helpers(win, doc) {
 
   /* ----- 리마인드 문구 ----- */
   const rm1 = QVM.reminderNotice('TT-261128-2001', 'd_minus_1');
-  ok('Q25 D-1 리마인드 문구(보호자·선생님)', !!rm1 && rm1.ok && /내일 10:00 방문/.test(rm1.customer.title) &&
-    /TT-261128-2001/.test(rm1.customer.body) && /서울 마포구/.test(rm1.teacher.body) && /\[보호자 안내\]/.test(rm1.text), JSON.stringify(rm1).slice(0, 200));
+  ok('Q25 D-1 리마인드 문구(고객·선생님)', !!rm1 && rm1.ok && /내일 10:00 방문/.test(rm1.customer.title) &&
+    /TT-261128-2001/.test(rm1.customer.body) && /서울 마포구/.test(rm1.teacher.body) && /\[고객 안내\]/.test(rm1.text), JSON.stringify(rm1).slice(0, 200));
   const rm2 = QVM.reminderNotice('TT-261128-2001', 'before_30m');
   ok('Q26 30분 전 문구·모르는 종류 거부', !!rm2 && rm2.ok && /30분/.test(rm2.customer.title) &&
     QVM.reminderNotice('TT-261128-2001', 'nope').ok === false);
@@ -2361,7 +2359,7 @@ function helpers(win, doc) {
   const RVM = D19.window.__ttokttokModel;
   ok('R0 v19 JS 오류 없음', D19.errors.length === 0, D19.errors.slice(0, 3).join(' | '));
   ok('R1 앱 버전 v19 이상(meta)', /<meta name="app-version" content="v(19|2[0-9]|[3-9][0-9]|1[0-9][0-9])">/.test(HTML) &&
-    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
+    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
   ok('R2 v19 운영 도구 노출(opsVersion·취소 사유·알림함·가용시간)', !!RVM && RVM.opsVersion === 'v19' &&
     typeof RVM.opsBoard === 'function' && typeof RVM.savePartnerAvailability === 'function' && typeof RVM.teacherNotifs === 'function', RVM && RVM.opsVersion);
 
@@ -2436,8 +2434,8 @@ function helpers(win, doc) {
   })());
   ok('R15 처리 후 보드는 즉시 다시 계산(대기 4 → 2)', RVM.opsBoard().queue.total === 2, String(RVM.opsBoard().queue.total));
 
-  /* ----- (2) 관리자: 취소 사유 선택(보호자 / 센터·선생님 사정) ----- */
-  ok('R16 취소 사유 3종·기본값은 보호자 요청', (function () {
+  /* ----- (2) 관리자: 취소 사유 선택(고객 / 센터·선생님 사정) ----- */
+  ok('R16 취소 사유 3종·기본값은 고객 요청', (function () {
     const sel = h19.$('[data-admin-cancel-reason="TT-261128-2007"]');
     if (!sel) return false;
     const opts = Array.from(sel.querySelectorAll('option')).map((o) => o.value);
@@ -2457,7 +2455,7 @@ function helpers(win, doc) {
   });
   h19.click(h19.$('[data-admin-resv-filter="all"]'));
   await sleep(10);
-  ok('R17 24시간 이내 보호자 요청은 50%·센터 사정은 100%', (function () {
+  ok('R17 24시간 이내 고객 요청은 50%·센터 사정은 100%', (function () {
     const qc = RVM.adminCancelQuote('TT-261129-9001', 'customer');
     const qe = RVM.adminCancelQuote('TT-261129-9001', 'center');
     const qt = RVM.adminCancelQuote('TT-261129-9001', 'teacher');
@@ -2514,7 +2512,7 @@ function helpers(win, doc) {
     h19.click(btn);
     return RVM.teacherUnread() === 0 && !/안 읽음/.test(h19.text('#tpNotifCount')) && btn.disabled === true;
   })());
-  ok('R25 선생님 알림은 보호자 알림함·배지와 섞이지 않는다', RVM.notifs().filter((n) => n.audience === 'teacher').every((n) => n.read) &&
+  ok('R25 선생님 알림은 고객 알림함·배지와 섞이지 않는다', RVM.notifs().filter((n) => n.audience === 'teacher').every((n) => n.read) &&
     h19.$$('#notifList [data-notif]').length > 0 &&
     h19.$$('#notifList [data-notif]').every((el) => RVM.notifs().filter((n) => n.id === el.getAttribute('data-notif') && n.audience === 'teacher').length === 0));
 
@@ -2579,14 +2577,14 @@ function helpers(win, doc) {
     return on.join(',') === '토' && h19b.$$('#tpAvailForm [data-tp-district].is-on').map((b) => b.textContent).indexOf('마포구') !== -1;
   })());
 
-  /* ----- (3) 보호자: 일정 변경 → 재확정 ----- */
+  /* ----- (3) 고객: 일정 변경 → 재확정 ----- */
   const D19c = makeDom({ ttokttok_account_v3: v18SeedAccount().replace('TODAY_PLACEHOLDER', KST_TODAY) });
   const h19c = helpers(D19c.window, D19c.doc);
   await sleep(30);
   const RVMc = D19c.window.__ttokttokModel;
   h19c.click(h19c.$('[data-login="customer"]'));
   await sleep(20);
-  ok('R34 보호자 내 예약에 재확정 버튼(일정 변경 건만)', (function () {
+  ok('R34 고객 내 예약에 재확정 버튼(일정 변경 건만)', (function () {
     const row = h19c.$('#bookingList [data-booking="TT-261128-2003"]');
     const btn = row && row.querySelector('[data-reconfirm="TT-261128-2003"]');
     const other = h19c.$('#bookingList [data-booking="TT-261128-2005"]');
@@ -2601,7 +2599,7 @@ function helpers(win, doc) {
   })(), JSON.stringify(RVMc.history('TT-261128-2003').slice(-1)[0]));
   ok('R36 재확정 후에는 버튼이 사라진다(중복 전이 없음)', !h19c.$('#bookingList [data-booking="TT-261128-2003"] [data-reconfirm]') &&
     RVMc.reconfirm('TT-261128-2003').ok === false);
-  ok('R37 재확정 전이는 보호자·관리자 모두 같은 표(T11)를 쓴다',
+  ok('R37 재확정 전이는 고객·관리자 모두 같은 표(T11)를 쓴다',
     RVMc.canTransition('rescheduled', 'confirmed', 'customer') === true &&
     RVMc.canTransition('rescheduled', 'confirmed', 'operator') === true &&
     RVMc.canTransition('assigned', 'confirmed', 'customer') === false &&
@@ -2614,10 +2612,10 @@ function helpers(win, doc) {
   ok('R40 문자·카카오 발송 없음(앱 안 알림만)', !/발송했|전송했|보냈습니다/.test(h19.text('#tpNotifSec') + h19.text('#adminOpsSec')));
 
   /* ============================================================
-     S. v20 — 방문 일지 2분 입력 · 주간 보호자 리포트 · 4주 재평가 · 안전 장치
+     S. v20 — 방문 일지 2분 입력 · 주간 고객 리포트 · 4주 재평가 · 안전 장치
        (1) 2분 빠른 일지(통증·컨디션 1~5 · 수행 동작 · 한 줄 · 포커스)
-       (2) 주 1회 보호자 리포트(회차·컨디션 변화·다음 주 집중·공유 텍스트)
-       (3) 4주(28일) 재평가 — 관리자 보드·선생님 알림함·보호자 배지
+       (2) 주 1회 고객 리포트(회차·컨디션 변화·다음 주 집중·공유 텍스트)
+       (3) 4주(28일) 재평가 — 관리자 보드·선생님 알림함·고객 배지
        (4) 신뢰·안전 — 방문 시작/종료 시각·긴급 연락·건강정보 보관 원칙
      ============================================================ */
   const isoShift = (days) => {
@@ -2678,8 +2676,8 @@ function helpers(win, doc) {
   await sleep(40);
   const SVM = D20.window.__ttokttokModel;
   ok('S0 v20 JS 오류 없음', D20.errors.length === 0, D20.errors.slice(0, 3).join(' | '));
-  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v102">/.test(HTML) &&
-    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
+  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v103">/.test(HTML) &&
+    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
   ok('S2 2분 일지 어휘(척도 5 · 동작 8 · 포커스 6)', SVM.quickScale.length === 5 && SVM.quickActivities.length === 8 && SVM.quickFocus.length === 6 &&
     SVM.quickScale[0].score === 1 && SVM.quickScale[4].score === 5);
 
@@ -2728,7 +2726,7 @@ function helpers(win, doc) {
   })(), h20.text('#qlProgress'));
   ok('S10 필수가 차면 저장 버튼 안내가 바뀐다', /저장 준비 완료/.test(h20.text('#qlHint')), h20.text('#qlHint'));
 
-  /* ----- (2) 주간 보호자 리포트: 모델 ----- */
+  /* ----- (2) 주간 고객 리포트: 모델 ----- */
   ok('S13 이번 주(월~일) 일지만 모은다 · 회차·방문일수', (function () {
     const r = SVM.buildWeeklyReport(weekJournals, { todayIso: KST_TODAY });
     return r.rounds === 2 && r.visitedDays === 2 && r.entries.length === 2 &&
@@ -2748,7 +2746,7 @@ function helpers(win, doc) {
   })(), JSON.stringify(SVM.buildWeeklyReport(weekJournals, { todayIso: KST_TODAY }).activities));
   ok('S16 공유용 텍스트(회차·변화·포커스·브랜드 한 줄)', (function () {
     const t = SVM.weeklyReportText(SVM.buildWeeklyReport(weekJournals, { todayIso: KST_TODAY }));
-    return /\[똑똑쌤 주간 보호자 리포트\]/.test(t) && /이번 주 방문 2회/.test(t) &&
+    return /\[똑똑쌤 주간 고객 리포트\]/.test(t) && /이번 주 방문 2회/.test(t) &&
       /컨디션 3점 → 4점 \(좋아졌어요\)/.test(t) && /통증 3점 → 2점 \(줄었어요\)/.test(t) &&
       /다음 주 집중 포인트: 균형·낙상 예방/.test(t) && /나아지는 걸 확인하는 재활/.test(t);
   })(), SVM.weeklyReportText(SVM.buildWeeklyReport(weekJournals, { todayIso: KST_TODAY })));
@@ -2757,12 +2755,12 @@ function helpers(win, doc) {
     return r.rounds === 0 && r.condition.first === null && /이번 주 방문 0회/.test(r.text);
   })());
 
-  /* ----- (2) 주간 리포트: 보호자 화면 ----- */
+  /* ----- (2) 주간 리포트: 고객 화면 ----- */
   h20.click(h20.$('[data-role-switch="customer"]'));
   await sleep(30);
   h20.click(h20.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="journal"]'));
   await sleep(40);
-  ok('S18 보호자 일지 화면에 이번 주 리포트 카드(회차·컨디션·집중)', (function () {
+  ok('S18 고객 일지 화면에 이번 주 리포트 카드(회차·컨디션·집중)', (function () {
     const t = h20.text('#weeklyBody');
     return /2회/.test(t) && /3점 → 4점/.test(t) && /균형·낙상 예방/.test(t) &&
       /\d+\.\d+~\d+\.\d+/.test(h20.text('#weeklyRange'));
@@ -2811,12 +2809,12 @@ function helpers(win, doc) {
   })());
 
   /* ----- (3) 4주 재평가: 화면 ----- */
-  ok('S26 보호자 화면에 4주 재평가 배지(D+n)', (function () {
+  ok('S26 고객 화면에 4주 재평가 배지(D+n)', (function () {
     const el = h20.$('#journalReeval');
     return !!el && el.hidden === false && /4주 재평가/.test(el.textContent) && /4주 재평가 D\+\d/.test(el.textContent) &&
       /첫 방문/.test(el.textContent) && !!el.querySelector('[data-go="booking"]');
   })(), h20.text('#journalReeval'));
-  ok('S27 재평가 알림은 보호자 알림함에도 한 번만 쌓인다', (function () {
+  ok('S27 재평가 알림은 고객 알림함에도 한 번만 쌓인다', (function () {
     const list = SVM.notifs();
     const mine = list.filter((n) => n.audience === 'customer' && n.id === 'ntf-reeval-c-' + SVM.customerReeval().items[0].dueIso);
     return mine.length === 1 && /4주 재평가/.test(mine[0].title);
@@ -2902,7 +2900,7 @@ function helpers(win, doc) {
     return /방문 중/.test(started) && !!saved.visitStartedAt && !!saved.visitEndedAt && /방문 완료/.test(done) &&
       /(\d+분|1분 미만)\)/.test(done);
   })(), h20.text('#tpScheduleList [data-sched="s1"]'));
-  ok('S40 보호자 화면에 방문 시작·종료 시각이 보인다', (function () {
+  ok('S40 고객 화면에 방문 시작·종료 시각이 보인다', (function () {
     h20.click(h20.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="journal"]'));
     const t = h20.text('#visitTimeLine');
     return /방문/.test(t) && (/(\d{2}:\d{2})/.test(t) || /선생님이 방문 시작을 누르면/.test(t));
@@ -2970,7 +2968,7 @@ function helpers(win, doc) {
   const M21 = D21.window.__ttokttokModel;
 
   ok('T1 v31 meta·정산 규칙 노출',
-    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     M21.settlementRule.confirmDays === 3 && JSON.stringify(M21.settlementRule.payDays) === '[15,"end"]',
     JSON.stringify(M21.settlementRule));
   ok('T2 정산 규칙 문구가 D+3·15일·말일로 통일',
@@ -3052,7 +3050,7 @@ function helpers(win, doc) {
 
   ok('U0 v22 JS 오류 없음', D22.errors.length === 0, D22.errors.slice(0, 3).join(' | '));
   ok('U1 v31 메타·모델 노출',
-    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M22 && M22.nearVersion === 'v22' && M22.photoVersion === 'v22' && M22.dongImmediateDays === 3,
     M22 && M22.nearVersion + '/' + M22.photoVersion);
 
@@ -3173,7 +3171,7 @@ function helpers(win, doc) {
     return r.kept === 1 && r.dropped.length === 0 && !!journals[1].photo && !journals[0].photo;
   })());
 
-  /* ----- 일지 사진: 파트너 입력 → 보호자 표시 ----- */
+  /* ----- 일지 사진: 파트너 입력 → 고객 표시 ----- */
   const D22b = makeDom();
   const h22b = helpers(D22b.window, D22b.doc);
   await sleep(50);
@@ -3204,12 +3202,12 @@ function helpers(win, doc) {
     return r && r.ok && !!j && !!j.photo && j.photo.thumb === PNG_1PX && j.photo.privacy === 'guidance_shown' &&
       M22b.quickPhoto() === null;
   })(), JSON.stringify(M22b.partnerJournals()[0] || null).slice(0, 200));
-  ok('U30 보호자 최근 일지 카드에 사진 표시', (function () {
+  ok('U30 고객 최근 일지 카드에 사진 표시', (function () {
     const card = h22b.$('#journalLatestCard');
     const img = h22b.$('#journalLatestBody [data-journal-photo]');
     return !!card && card.hidden === false && !!img && img.getAttribute('src') === PNG_1PX && /담당 선생님이 올린 방문 사진/.test(h22b.text('#journalLatestBody'));
   })(), h22b.text('#journalLatestBody').slice(0, 160));
-  ok('U31 보호자 주간 리포트 상세에도 사진 표시', (function () {
+  ok('U31 고객 주간 리포트 상세에도 사진 표시', (function () {
     h22b.click(h22b.$('#weeklyOpen'));
     const img = h22b.$('#weeklySheetBody [data-journal-photo]');
     return !!img && img.getAttribute('src') === PNG_1PX;
@@ -3230,7 +3228,7 @@ function helpers(win, doc) {
 
   ok('V0 v23 JS 오류 없음', D23.errors.length === 0, D23.errors.slice(0, 3).join(' | '));
   ok('V1 v23 메타·모델 노출',
-    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
+    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
     !!M23 && M23.backupVersion === 'v23' && M23.snapshotSchema === 'ttokttok.v23' && M23.snapshotMaxChars === 8000000,
     M23 && M23.backupVersion + '/' + M23.snapshotSchema);
 
@@ -3475,7 +3473,7 @@ function helpers(win, doc) {
   const openOf = (id) => doc24.getElementById(id).classList.contains('is-open');
 
   ok('W0 v24 JS 오류 없음', D24.errors.length === 0, D24.errors.slice(0, 3).join(' | '));
-  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M24 && M24.qaVersion === 'v34' && M24.a11y.version === 'v34' && M24.a11y.dialogOrder.length >= 15,
     M24 && [M24.qaVersion, M24.a11y && M24.a11y.version, M24.a11y && M24.a11y.dialogOrder.length].join('/'));
 
@@ -3596,7 +3594,7 @@ function helpers(win, doc) {
     escKey();
     if (openOf(id.slice(1))) escBad.push(id + ': Escape로 안 닫힘');
   });
-  ok('W19 보호자 시트 7종 Escape로 닫힘', escBad.length === 0, escBad.join(' | '));
+  ok('W19 고객 시트 7종 Escape로 닫힘', escBad.length === 0, escBad.join(' | '));
   ok('W20 열린 시트 없으면 Escape는 아무 것도 닫지 않는다', (function () {
     escKey();
     return doc24.querySelectorAll('.sheet-backdrop.is-open, .backdrop.is-open').length === 0 &&
@@ -3627,7 +3625,7 @@ function helpers(win, doc) {
   ok('W24 v24 작업 후 JS 오류 없음', D24.errors.length === 0, D24.errors.slice(0, 3).join(' | '));
 
   /* ============================================================
-     X. v25 — 보호자 홈 통합 대시보드 · 첫 방문 온보딩 · FAQ 검색/필터
+     X. v25 — 고객 홈 통합 대시보드 · 첫 방문 온보딩 · FAQ 검색/필터
      ============================================================ */
   const D25 = makeDom();
   const h25 = helpers(D25.window, D25.doc);
@@ -3637,7 +3635,7 @@ function helpers(win, doc) {
   const doc25 = D25.doc;
 
   ok('X0 v25 JS 오류 없음', D25.errors.length === 0, D25.errors.slice(0, 3).join(' | '));
-  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M25 && M25.guardianVersion === 'v25' && M25.qaVersion === 'v34' && M25.guardianReportDays === 28 &&
     typeof M25.buildGuardianSummary === 'function' && Array.isArray(M25.faqCategories), M25 && M25.guardianVersion);
   ok('X2 홈 요약 카드가 홈 본문 첫 요소', (function () {
@@ -3829,7 +3827,7 @@ function helpers(win, doc) {
   const doc26 = D26.doc;
 
   ok('Y0 v26 JS 오류 없음', D26.errors.length === 0, D26.errors.slice(0, 3).join(' | '));
-  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M26 && M26.statementVersion === 'v26' && M26.qaVersion === 'v34' &&
     typeof M26.buildTeacherSettlementStatement === 'function' && M26.withholdingRate === 0.033, M26 && M26.statementVersion);
 
@@ -3897,7 +3895,7 @@ function helpers(win, doc) {
     return st('paid') === 'paid' && st('held') === 'held' && st('scheduled') === 'scheduled';
   })());
   ok('Y15 취소 회차는 정산 제외(0원)', (function () {
-    const r = M26.buildTeacherSettlementStatement({ todayIso: '2026-11-26', ledger: [], canceled: [{ id: 'c1', no: 'TT-261120-9001', dateIso: '2026-11-20', patient: '홍길동', reason: '보호자 취소' }] }, '2026-11').rows[0];
+    const r = M26.buildTeacherSettlementStatement({ todayIso: '2026-11-26', ledger: [], canceled: [{ id: 'c1', no: 'TT-261120-9001', dateIso: '2026-11-20', patient: '홍길동', reason: '고객 취소' }] }, '2026-11').rows[0];
     return !!r && r.excluded === true && r.status === 'excluded' && r.statusLabel === '정산 제외' && r.payoutAmount === 0 && r.netExpected === 0 && /TT-261120-9001/.test(r.reservationNo);
   })());
   ok('Y16 원천징수 3.3%·실수령 계산(70,000 → 2,310·67,690)', (function () {
@@ -3990,7 +3988,7 @@ function helpers(win, doc) {
 
 
   /* ============================================================
-     Z. v27 — 알림·리마인드 센터 (보호자 · 선생님 · 운영자)
+     Z. v27 — 알림·리마인드 센터 (고객 · 선생님 · 운영자)
      ============================================================ */
   function pad2n(n) { return n < 10 ? '0' + n : '' + n; }
   function offIso(off) {
@@ -4005,10 +4003,10 @@ function helpers(win, doc) {
       teacher: '박서준 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구', dateIso: offIso(1), amount: 90000 },
     { id: 'zr2', no: 'TT-270001-9002', status: 'rescheduled', date: lblOf(offIso(0)), day: '수', time: '14:00',
       teacher: '박서준 선생님', teacherId: 'park', region: '서울 서초구 반포동', regionId: 'reg-서울-서초구', dateIso: offIso(0), amount: 90000,
-      statusHistory: [{ status: 'confirmed', at: atIso(-3) }, { status: 'rescheduled', at: atIso(0, '02:00'), reason: '보호자 요청' }] },
+      statusHistory: [{ status: 'confirmed', at: atIso(-3) }, { status: 'rescheduled', at: atIso(0, '02:00'), reason: '고객 요청' }] },
     { id: 'zr3', no: 'TT-270001-9003', status: 'canceled', date: lblOf(offIso(0)), day: '수', time: '11:00',
       teacher: '박서준 선생님', teacherId: 'park', region: '서울 송파구 잠실동', regionId: 'reg-서울-송파구', dateIso: offIso(0), amount: 90000, refund: 90000,
-      statusHistory: [{ status: 'confirmed', at: atIso(-4) }, { status: 'canceled', at: atIso(0, '05:00'), reason: '보호자 취소' }] },
+      statusHistory: [{ status: 'confirmed', at: atIso(-4) }, { status: 'canceled', at: atIso(0, '05:00'), reason: '고객 취소' }] },
     { id: 'zr4', no: 'TT-270001-9004', status: 'received', date: lblOf(offIso(4)), day: '일', time: '09:00',
       teacher: '이하늘 선생님', teacherId: 'lee', region: '서울 마포구 성산동', regionId: 'reg-서울-마포구', dateIso: offIso(4), amount: 90000,
       statusHistory: [{ status: 'assigned', at: atIso(-3) }, { status: 'received', at: atIso(0, '03:00'), reason: '선생님 사정' }] },
@@ -4031,7 +4029,7 @@ function helpers(win, doc) {
   const doc27 = D27.doc;
 
   ok('Z0 v27 JS 오류 없음', D27.errors.length === 0, D27.errors.slice(0, 3).join(' | '));
-  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M27 && M27.qaVersion === 'v34' && M27.reminderQueueVersion === 'v27' &&
     Array.isArray(M27.reminderCategories) && M27.reminderCategories.length === 4 &&
     Array.isArray(M27.reminderKinds) && M27.reminderKinds.length === 7 &&
@@ -4072,7 +4070,7 @@ function helpers(win, doc) {
       !!chg.teacher && !!cxl.teacher && !!sub.teacher;
   })(), JSON.stringify((q27.items.filter((it) => it.kind === 'visit_cancel')[0] || {}).customer));
   const reevalItem = q27.items.filter((it) => it.kind === 'reeval')[0];
-  ok('Z9 4주 재평가 알림(D+8·보호자·선생님 문구)', !!reevalItem &&
+  ok('Z9 4주 재평가 알림(D+8·고객·선생님 문구)', !!reevalItem &&
     /D\+8|4주 재평가/.test(reevalItem.badge) && !!reevalItem.customer && !!reevalItem.teacher &&
     /4주/.test(reevalItem.customer.body), reevalItem && reevalItem.badge);
   const settleConfirm = q27.items.filter((it) => it.kind === 'settle_confirm')[0];
@@ -4083,7 +4081,7 @@ function helpers(win, doc) {
     /지급/.test(settlePayout.title) && /15일·말일/.test(settlePayout.summary) && /D-/.test(settlePayout.badge),
     [settleConfirm && settleConfirm.title, settlePayout && settlePayout.title].join(' / '));
   ok('Z11 큐 문구(복사용)에 로컬 미리보기 고지', /\[똑똑쌤 오늘 발송할 리마인드\]/.test(q27.text) &&
-    /실제 문자·알림톡 발송 전 로컬 미리보기/.test(q27.text) && q27.text.indexOf('보호자') !== -1 && q27.text.indexOf('선생님') !== -1);
+    /실제 문자·알림톡 발송 전 로컬 미리보기/.test(q27.text) && q27.text.indexOf('고객') !== -1 && q27.text.indexOf('선생님') !== -1);
   ok('Z12 같은 입력이면 같은 결과(정렬 고정)', (function () {
     const again = M27.buildReminderQueue({ bookings: zBookings, ledger: zLedger }, todayZ);
     return JSON.stringify(again.items.map((i) => i.id)) === JSON.stringify(q27.items.map((i) => i.id));
@@ -4132,10 +4130,10 @@ function helpers(win, doc) {
   ok('Z18 알림 미리보기는 발송 전 문구·고지를 담는다', (function () {
     const pv = M27.notificationPreview({ id: 'nt-test', kind: 'visit', title: '방문이 확정됐어요', body: '박서준 선생님이 확정했어요.' });
     return pv.ok && pv.category === 'visit' && pv.title === '방문이 확정됐어요' &&
-      /\[똑똑쌤 알림 문구 · 보호자\]/.test(pv.text) && /실제 문자·알림톡 발송 전 로컬 미리보기/.test(pv.text);
+      /\[똑똑쌤 알림 문구 · 고객\]/.test(pv.text) && /실제 문자·알림톡 발송 전 로컬 미리보기/.test(pv.text);
   })());
 
-  /* ----- 3) 보호자 알림함: 카테고리 칩·필터·문구 미리보기 ----- */
+  /* ----- 3) 고객 알림함: 카테고리 칩·필터·문구 미리보기 ----- */
   h27.click(h27.$('[data-login="customer"]'));
   await sleep(30);
   h27.click(h27.$('#btnNotif'));
@@ -4174,7 +4172,7 @@ function helpers(win, doc) {
   })(), String(M27.notifs().filter((n) => !n.read && n.audience !== 'teacher').length));
   ok('Z27 알림 클릭 → 문구 미리보기 시트', !!pv27 && pv27.open === true && pv27.id === 'nt-d1' &&
     /D-1/.test(pv27.title) && /실제 문자·알림톡 발송 전 로컬 미리보기/.test(pv27.note), pv27 && pv27.title);
-  ok('Z28 미리보기 문구에 제목·본문·고지', /\[똑똑쌤 알림 문구 · 보호자\]/.test(pv27.text) &&
+  ok('Z28 미리보기 문구에 제목·본문·고지', /\[똑똑쌤 알림 문구 · 고객\]/.test(pv27.text) &&
     /방문 D-1 리마인드/.test(pv27.text) && /내일 방문이 예정되어 있어요/.test(pv27.text) &&
     /발송되지 않아요/.test(pv27.text));
   ok('Z29 미리보기 시트는 dialog 이름을 가진다', (function () {
@@ -4182,12 +4180,12 @@ function helpers(win, doc) {
     return el.getAttribute('role') === 'dialog' && el.getAttribute('aria-modal') === 'true' &&
       !!doc27.getElementById(el.getAttribute('aria-labelledby'));
   })());
-  ok('Z30 미리보기 복사 버튼(보호자 문구)', (function () {
+  ok('Z30 미리보기 복사 버튼(고객 문구)', (function () {
     const btn = h27.$('#notifPreviewBody [data-notif-preview-copy="customer"]');
     if (!btn) return false;
     h27.click(btn);
     const hook = D27.window.__ttokttokNotifPreview || {};
-    return /\[똑똑쌤 알림 문구 · 보호자\]/.test(hook.text || '') && /방문 D-1 리마인드/.test(hook.text || '');
+    return /\[똑똑쌤 알림 문구 · 고객\]/.test(hook.text || '') && /방문 D-1 리마인드/.test(hook.text || '');
   })());
   doc27.dispatchEvent(new D27.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
   await sleep(20);
@@ -4231,14 +4229,14 @@ function helpers(win, doc) {
   ok('Z36 운영자 보드 고지·카운트(실제 발송 없음)', (function () {
     const st = M27b.adminReminderState();
     return /실제 문자·알림톡 발송은 하지 않습니다/.test(st.noticeText) &&
-      /보호자/.test(st.countsText) && /선생님/.test(st.countsText) && /방문 일정/.test(st.countsText) &&
+      /고객/.test(st.countsText) && /선생님/.test(st.countsText) && /방문 일정/.test(st.countsText) &&
       st.copyAllVisible === true;
   })(), M27b.adminReminderState().noticeText.slice(0, 80));
-  ok('Z37 리마인드 카드에 보호자·선생님 문구가 보인다', (function () {
+  ok('Z37 리마인드 카드에 고객·선생님 문구가 보인다', (function () {
     const card = h27b.$('#adminReminderQueue [data-reminder-kind="visit_d1"]');
     if (!card) return false;
     const t = card.textContent.replace(/\s+/g, ' ');
-    return /보호자/.test(t) && /선생님/.test(t) && /내일/.test(t);
+    return /고객/.test(t) && /선생님/.test(t) && /내일/.test(t);
   })());
   ok('Z38 리마인드 문구 복사(발송 없음)', (function () {
     const btn = h27b.$('#adminReminderQueue [data-reminder-copy]');
@@ -4264,7 +4262,7 @@ function helpers(win, doc) {
     const m = HTML.match(/<style>([\s\S]*?)<\/style>/);
     return !!m && cssTokens(HTML).ok;
   })(), String((HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1].length));
-  ok('Z44 선생님 알림은 보호자 알림함에 섞이지 않는다(칩 카운트 분리)', (function () {
+  ok('Z44 선생님 알림은 고객 알림함에 섞이지 않는다(칩 카운트 분리)', (function () {
     const c = M27.notifCounts('customer');
     const t = M27.notifCounts('teacher');
     return c.total === 4 && t.total === 0;
@@ -4284,7 +4282,7 @@ function helpers(win, doc) {
   const doc28 = D28.doc;
 
   ok('AA0 v28 JS 오류 없음', D28.errors.length === 0, D28.errors.slice(0, 3).join(' | '));
-  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M28 && M28.qaVersion === 'v34' && M28.adminMetricsVersion === 'v28' &&
     typeof M28.buildAdminMetrics === 'function' && typeof M28.adminMetricsText === 'function' &&
     typeof M28.adminMetricsCsv === 'function', M28 && [M28.qaVersion, M28.adminMetricsVersion].join('/'));
@@ -4304,7 +4302,7 @@ function helpers(win, doc) {
   const fB = [
     mkB('TT-280001-0001', 'confirmed', { statusHistory: [{ status: 'received', at: atM(-2) }, { status: 'assigned', at: atM(-2, '02:00') }, { status: 'confirmed', at: atM(-2, '03:00') }] }),
     mkB('TT-280001-0002', 'completed', { dateIso: offIso(-1), createdAt: atM(-3), statusHistory: [{ status: 'received', at: atM(-3) }, { status: 'assigned', at: atM(-3, '02:00') }, { status: 'confirmed', at: atM(-3, '03:00') }, { status: 'completed', at: atM(-1, '05:00') }] }),
-    mkB('TT-280001-0003', 'canceled', { createdAt: atM(-12), statusHistory: [{ status: 'received', at: atM(-12) }, { status: 'assigned', at: atM(-12, '02:00') }, { status: 'canceled', at: atM(-10), reason: '보호자 취소' }] }),
+    mkB('TT-280001-0003', 'canceled', { createdAt: atM(-12), statusHistory: [{ status: 'received', at: atM(-12) }, { status: 'assigned', at: atM(-12, '02:00') }, { status: 'canceled', at: atM(-10), reason: '고객 취소' }] }),
     mkB('TT-280001-0004', 'no_show', { createdAt: atM(-40), statusHistory: [{ status: 'no_show', at: atM(-39) }] }),
     mkB('TT-280001-0005', 'received', { createdAt: atM(-3) })
   ];
@@ -4560,18 +4558,18 @@ function helpers(win, doc) {
   const doc29 = D29.doc;
 
   ok('AB0 v29 JS 오류 없음', D29.errors.length === 0, D29.errors.slice(0, 3).join(' | '));
-  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M29 && M29.qaVersion === 'v34' && M29.trustVersion === 'v29' &&
     typeof M29.canReviewReservation === 'function' && typeof M29.buildTeacherTrustSummary === 'function' &&
     typeof M29.buildRebookDraft === 'function', M29 && [M29.trustVersion, M29.qaVersion].join('/'));
   ok('AB2 후기 태그 마스터 5종', (function () {
     const t = M29.reviewTagMaster;
     return Array.isArray(t) && t.length === 5 &&
-      t.map((x) => x.label).join(',') === '친절한 설명,시간 엄수,체계적 평가,통증 완화,보호자 소통';
+      t.map((x) => x.label).join(',') === '친절한 설명,시간 엄수,체계적 평가,통증 완화,고객 소통';
   })(), JSON.stringify(M29.reviewTagMaster));
   ok('AB3 예전 태그 문구 → 마스터 태그 호환', M29.reviewTagLabel('친절해요') === '친절한 설명' &&
     M29.reviewTagLabel('시간 약속을 잘 지켜요') === '시간 엄수' && M29.reviewTagLabel('꼼꼼해요') === '체계적 평가' &&
-    M29.reviewTagLabel('보호자 소통') === '보호자 소통');
+    M29.reviewTagLabel('고객 소통') === '고객 소통');
   ok('AB4 1방문 1후기 규칙 문구 노출', /방문 1회당 후기 1개/.test(M29.reviewRuleNote) &&
     /방문 1회당 후기 1개/.test(h29.text('#reviewRuleNote')), h29.text('#reviewRuleNote'));
 
@@ -4621,7 +4619,7 @@ function helpers(win, doc) {
     detailReviews: [
       { id: 'd1', stars: 5, text: 'a', tags: ['체계적 평가', '친절한 설명'] },
       { id: 'd2', stars: 5, text: 'b', tags: ['체계적 평가'] },
-      { id: 'd3', stars: 4, text: 'c', tags: ['보호자 소통', '통증 완화'] }
+      { id: 'd3', stars: 4, text: 'c', tags: ['고객 소통', '통증 완화'] }
     ]
   };
   const TR = M29.buildTeacherTrustSummary(trustCtx, 't29');
@@ -4679,7 +4677,7 @@ function helpers(win, doc) {
   await sleep(60);
   ok('AB28 후기 태그 칩 5종(마스터)', h29.$$('#reviewTags [data-rtag]').length === 5 &&
     h29.$$('#reviewTags [data-rtag]').map((b) => b.getAttribute('data-rtag')).join(',') ===
-      '친절한 설명,시간 엄수,체계적 평가,통증 완화,보호자 소통');
+      '친절한 설명,시간 엄수,체계적 평가,통증 완화,고객 소통');
   ok('AB29 완료 예약이 후기 목록에 노출', (function () {
     const rows = M29.reviewListState();
     return rows.some((r) => r.booking === 'TT-261019-4811' && !r.reviewed);
@@ -4695,7 +4693,7 @@ function helpers(win, doc) {
   })());
   h29.click(h29.$('[data-star="5"]'));
   h29.click(h29.$('#reviewTags [data-rtag="체계적 평가"]'));
-  h29.click(h29.$('#reviewTags [data-rtag="보호자 소통"]'));
+  h29.click(h29.$('#reviewTags [data-rtag="고객 소통"]'));
   h29.setVal(h29.$('#reviewText'), '측정 기록을 매번 보여주셔서 믿음이 갑니다');
   const beforeRating = M29.trustOf('park');
   h29.click(h29.$('#reviewSubmit'));
@@ -4706,7 +4704,7 @@ function helpers(win, doc) {
     const acc = JSON.parse(D29.window.localStorage.getItem('ttokttok_account_v3'));
     const mine = (acc.myReviews || []).filter((r) => r.reservationId === 'TT-261019-4811')[0];
     const bk = (acc.bookings || []).filter((b) => b.no === 'TT-261019-4811')[0];
-    return !!mine && mine.rating === 5 && mine.tags.join(',') === '체계적 평가,보호자 소통' &&
+    return !!mine && mine.rating === 5 && mine.tags.join(',') === '체계적 평가,고객 소통' &&
       !!bk && bk.reviewed === true && bk.reviewId === mine.id;
   })(), String((JSON.parse(D29.window.localStorage.getItem('ttokttok_account_v3')).myReviews || []).length));
   const afterRating = M29.trustOf('park');
@@ -4725,7 +4723,7 @@ function helpers(win, doc) {
   const sheetTxt = h29.text('#teacherSheetBody');
   ok('AB37 상세 시트 신뢰 배지 블록(별점·후기·완료·재방문)', !!h29.$('#teacherTrustBlock') &&
     /신뢰 배지/.test(sheetTxt) && /평균 별점/.test(sheetTxt) && /완료 방문/.test(sheetTxt) && /재방문/.test(sheetTxt));
-  ok('AB38 상세 시트에 내 후기·대표 태그 반영', /나 \(보호자\)/.test(sheetTxt) &&
+  ok('AB38 상세 시트에 내 후기·대표 태그 반영', /나 \(고객\)/.test(sheetTxt) &&
     h29.$$('#teacherTrustBlock .t-tags .tag').length >= 3, String(h29.$$('#teacherTrustBlock .t-tags .tag').length));
   h29.click(h29.$('#teacherSheet [data-sheet-close]'));
   await sleep(30);
@@ -4790,7 +4788,7 @@ function helpers(win, doc) {
   const T31 = w31.__ttokttokTouch;
   ok('AC0 v31 JS 오류 없음', V31.errors.length === 0 && d31.documentElement.getAttribute('data-js-error') === null,
     V31.errors.slice(0, 3).join(' | '));
-  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v102' &&
+  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v103' &&
     !!M31 && M31.qaVersion === 'v34' && !!T31 && T31.version === 'v31' && T31.min === 44 && T31.gapMin === 8,
     M31 && [M31.qaVersion, T31 && T31.version, T31 && T31.min].join('/'));
   /* jsdom은 렌더 타이머가 느려 부트 스캔이 끝나기 전에 검사될 수 있다.
@@ -4865,9 +4863,9 @@ function helpers(win, doc) {
     return ['#homeSearchBtn', '#btnNotif'].every((sel) => box(d31.querySelector(sel))) &&
       Array.from(d31.querySelectorAll('.sheet-close')).every(box);
   })());
-  ok('AC8 320px CTA 문구 축약(2분 일지 저장 → 일지 저장 · 보호자 공유)', (function () {
+  ok('AC8 320px CTA 문구 축약(2분 일지 저장 → 일지 저장 · 고객 공유)', (function () {
     const b = d31.querySelector('#qlSave');
-    return !!b && b.textContent.indexOf('일지 저장 · 보호자 공유') !== -1 && b.textContent.indexOf('2분 일지') === -1;
+    return !!b && b.textContent.indexOf('일지 저장 · 고객 공유') !== -1 && b.textContent.indexOf('2분 일지') === -1;
   })());
   ok('AC9 좁은 카드 CTA는 줄바꿈 금지(nowrap)', (function () {
     const sels = ['.admin-actions .btn', '.req-btns .btn', '.tp-sched .act .btn'];
