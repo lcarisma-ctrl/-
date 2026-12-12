@@ -62,7 +62,7 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V91-01 meta v92', /<meta name="app-version" content="v104">/.test(HTML));
+  ok('V91-01 meta v92', /<meta name="app-version" content="v105">/.test(HTML));
   ok('V91-02 통신판매업 신고번호 정식 표기', /통신판매업 신고 제 2026-경기파주-4962 호/.test(HTML));
   ok('V91-03 임시 표기 제거(발급 예정·신고 접수)', !/신고번호 발급 예정/.test(HTML) && !/통신판매업 신고 접수 2026\.12\.08/.test(HTML));
   ok('V91-04 사업자 문의 번호 031-919-8577', /031-919-8577/.test(HTML));
@@ -96,7 +96,7 @@ function helpers(w, doc) {
   /* KPI 클릭 → 구역 이동 */
   a.click(a.$('#adminStats [data-a91jump="verify"]'));
   await sleep(80);
-  /* v104 · 심사·배정은 '배정' 탭으로 옮겼다 — KPI는 그 탭의 상세를 연다 */
+  /* v105 · 심사·배정은 '배정' 탭으로 옮겼다 — KPI는 그 탭의 상세를 연다 */
   ok('V91-18 KPI 심사 대기 → 배정 탭·심사 구역', a.$('#adminSeg88').getAttribute('data-s88-tab') === 'sched' &&
     !a.$('#adminVerifySec').classList.contains('s88-off') &&
     !a.$('#adminVerifySec').classList.contains('a104-hide'));
