@@ -148,8 +148,9 @@ async function run() {
   /* v42 홈 요약 4장(+31) · 글자 크기 카드 · v43 인트로 장면이 더해져 4,224 — 상한만 4,300으로 올린다.
      v47 키보드 안내·낭독 영역·빈 자리 안내·로딩 시연 절(+22)이 더해져 4,322 — 상한만 4,360으로. */
   /* v60 · 목표 카드(그래프 3장)·추천 근거 3행·콜백 2건이 부팅 뒤 한 번 그려져 노드가 ~200개 늘었다. */
-  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~8,000 · v97 마이페이지 헤더·홈 레일·1:1 목록 포함)', doc.getElementsByTagName('*').length >= 4071 &&
-    doc.getElementsByTagName('*').length <= 8000, String(doc.getElementsByTagName('*').length));
+  /* v105 · 관리자 전체 현황 6구역 블록(#admAllStats80·#admAllRegion80·#admAllIntake80·#admFeeForm80·#admFeeGrade80 등)이 더해져 8,036 — 상한만 8,200으로 올린다. */
+  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~8,200 · v97 마이페이지 헤더·홈 레일·1:1 목록 포함)', doc.getElementsByTagName('*').length >= 4071 &&
+    doc.getElementsByTagName('*').length <= 8200, String(doc.getElementsByTagName('*').length));
   ok('D2 홈 요약 카드 한 번만 그려짐(중복 렌더 없음)', doc.querySelectorAll('#homeSummaryCard').length === 1 &&
     doc.querySelectorAll('#homePassCard').length === 1 &&
     doc.querySelectorAll('#homeSummaryCard .sum-row').length >= 2 &&

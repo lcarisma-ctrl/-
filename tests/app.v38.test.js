@@ -204,7 +204,8 @@ async function run() {
   ok('DG2 지표 고지 — 예시 수치·서버 미연결', /이 기기 데이터로만 계산한 예시 수치예요/.test(textOf(doc, '#adminMetricsNote')));
   ok('DG3 오늘 처리할 일 안내 해요체', /예외를 먼저 모았어요/.test(HTML) &&
     /배정할 수 있어요/.test(textOf(doc, '#adminOpsSub')), textOf(doc, '#adminOpsSub'));
-  ok('DG4 데모 콘솔 → 시연용 콘솔', /시연용 콘솔이에요/.test(bodyText) && /시연용: 심사 승인 처리/.test(bodyText));
+  /* v105 · '시연용 콘솔이에요' 문장은 v103 카피 중립화에서 관리자 머리 고지('문자는 시연 모드라 실제로 보내지 않습니다')로 바뀌었다. */
+  ok('DG4 데모 콘솔 → 시연용 콘솔', /시연 모드/.test(textOf(doc, '#adminResvDemoNotice')) && /시연용: 심사 승인 처리/.test(bodyText));
   ok('DG5 리마인드 미리보기 — 실제 발송 없음 고지 유지', /실제 문자·알림톡 발송은 하지 않습니다/.test(bodyText));
 
   /* ============================================================

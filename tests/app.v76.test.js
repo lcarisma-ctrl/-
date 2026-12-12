@@ -167,7 +167,8 @@ async function run() {
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 2760 * 1024, bytes);
   /* v99 · v97~v98(쏘카식 마이페이지·10회권·카카오·설정)에서 파일이 커져 기준을 700KB로 올린다. */
-  ok('F2 index.html v78(1,903,813B) 대비 +780KB 이내(v97~v99 포함)', bytes - 1903813 < 780000, bytes - 1903813);
+  /* v105 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
+  ok('F2 index.html v78(1,903,813B) 대비 +820KB 이내(v97~v105 포함)', bytes - 1903813 < 820000, bytes - 1903813);
   ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 540000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

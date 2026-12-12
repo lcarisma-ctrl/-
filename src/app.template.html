@@ -41567,11 +41567,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
     }
 
-    /* 미리보기 — 문구만 만들고 전송·기록 모두 하지 않는다 */
+    /* 미리보기 — 문구만 만들고 전송·기록 모두 하지 않는다.
+       v105 · 예시 날짜의 요일을 날짜에서 계산한다(고정 '토'가 실제 요일과 어긋나던 것). */
     function preview(key, ctx) {
+      var d0 = new Date();
+      d0.setDate(d0.getDate() + 7);
+      var y0 = d0.getFullYear(), m0 = d0.getMonth() + 1, dd0 = d0.getDate();
+      var two = function (n) { return (n < 10 ? '0' : '') + n; };
+      var sampleDate = two(m0) + '.' + two(dd0) + ' (' + '일월화수목금토'.charAt(d0.getDay()) + ')';
+      var sampleNo = 'TT-' + String(y0).slice(2) + two(m0) + two(dd0) + '-1041';
       return compose(key === 'admin.new' ? 'admin.new' : key, Object.assign({
-        date: '12.20 (토)', time: '10:30', region: '경기 파주시 야당동', teacher: '이하늘',
-        customer: '임현수', no: 'TT-261220-1041', refund: '환불 규정에 따라 처리돼요.', name: '김선생', license: '물리치료사', from: '이하늘 선생님'
+        date: sampleDate, time: '10:30', region: '경기 파주시 야당동', teacher: '이하늘',
+        customer: '임현수', no: sampleNo, refund: '환불 규정에 따라 처리돼요.', name: '김선생', license: '물리치료사', from: '이하늘 선생님'
       }, ctx || {}));
     }
 
