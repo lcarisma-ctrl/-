@@ -36,6 +36,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(700)
     ok('선생님 환자 탭', pg.evaluate("() => !!document.querySelector('#tpPatList103') || /환자/.test(document.getElementById('screen-tp-journal').textContent)"))
     pg.screenshot(path=os.path.join(OUT, '14-live-teacher-patients-390.png'))
+    pg.evaluate("""() => { const b = document.querySelector('#tpPatRows103 [data-pat]'); if (b) b.click(); }""")
+    pg.wait_for_timeout(600)
+    pg.screenshot(path=os.path.join(OUT, '14b-live-teacher-patient-detail-390.png'))
 
     pg.evaluate("""() => { const p = document.querySelector('#rolePill'); if (p) p.click(); }""")
     pg.wait_for_timeout(300)

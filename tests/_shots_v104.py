@@ -35,7 +35,7 @@ def main():
         pg.evaluate("""() => { const b = document.querySelector('.tabbar[data-mode="therapist"] [data-tab="tp-journal"]'); if (b) b.click(); }""")
         pg.wait_for_timeout(700)
         shot(pg, '02-teacher-patients-390.png')
-        pg.evaluate("""() => { const b = document.querySelector('#tpPatList103 [data-pat103]'); if (b) b.click(); }""")
+        pg.evaluate("""() => { const b = document.querySelector('#tpPatRows103 [data-pat]'); if (b) b.click(); }""")
         pg.wait_for_timeout(700)
         shot(pg, '03-teacher-patient-detail-390.png')
 
