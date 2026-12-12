@@ -621,7 +621,8 @@ AUDIT_JS = r"""
   /* ---------- R5 · 중복 진입 ---------- */
   const dests = {};
   const reg = (k, txt, el) => { (dests[k] = dests[k] || []).push({ txt, sel: path(el) }); };
-  [...document.querySelectorAll('nav.tabbar .tabbtn')].filter(visible).forEach((b) => reg('tab:' + b.dataset.tab, label(b), b));
+  /* v104 · 관리자 하단 5탭은 화면 이동이 아니라 구역 탭 — 같은 층의 세그먼트로 본다 */
+  [...document.querySelectorAll('nav.tabbar .tabbtn')].filter(visible).forEach((b) => { if (b.dataset.s88) return; reg('tab:' + b.dataset.tab, label(b), b); });
   [...active.querySelectorAll('[data-tab]')].filter(visible).forEach((b) => {
     if (b.closest('[role="tablist"],.segmented,.role-switch,.stepper')) return; // 구역 탭은 하단 탭과 다른 층
     reg('tab:' + b.dataset.tab, label(b), b);

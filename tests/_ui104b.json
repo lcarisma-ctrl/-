@@ -1,0 +1,1539 @@
+{
+ "tool": "ui_rules",
+ "version": 1,
+ "base": "file:///workspace/work/ttokttok-v80/index.html?v=100&auth=demo&intro=0&skipTutorial=1",
+ "started": "2026-12-13T06:31:32+0900",
+ "widths": [
+  390,
+  1280
+ ],
+ "roles": [
+  "admin"
+ ],
+ "screens": [
+  {
+   "key": "A01",
+   "label": "관리자 · 오늘",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A02",
+   "label": "관리자 · 일정",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A03",
+   "label": "관리자 · 정산",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A04",
+   "label": "관리자 · 상담",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A05",
+   "label": "관리자 · 도구(심사·배정·관리)",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A06",
+   "label": "관리자 · 설정 시트",
+   "role": "admin",
+   "width": 390,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      },
+      {
+       "sel": "#mpTextSize",
+       "n": 3,
+       "w": 310,
+       "inner": 304,
+       "sum": 304,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": false
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 366,
+       "inner": 350,
+       "sum": 350,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      },
+      {
+       "sel": "#mpTextSize",
+       "n": 3,
+       "w": 310,
+       "inner": 304,
+       "sum": 304,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": false
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 772,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 844,
+     "scroller": null,
+     "viewport": {
+      "w": 390,
+      "h": 844,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A01",
+   "label": "관리자 · 오늘",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A02",
+   "label": "관리자 · 일정",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A03",
+   "label": "관리자 · 정산",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A04",
+   "label": "관리자 · 상담",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A05",
+   "label": "관리자 · 도구(심사·배정·관리)",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  },
+  {
+   "key": "A06",
+   "label": "관리자 · 설정 시트",
+   "role": "admin",
+   "width": 1280,
+   "metrics": {
+    "top": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      },
+      {
+       "sel": "#mpTextSize",
+       "n": 3,
+       "w": 520,
+       "inner": 514,
+       "sum": 514,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": false
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "top"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": false
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": []
+    },
+    "bottom": {
+     "segments": [
+      {
+       "sel": "#adminSeg88",
+       "n": 5,
+       "w": 406,
+       "inner": 390,
+       "sum": 390,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": true
+      },
+      {
+       "sel": "#mpTextSize",
+       "n": 3,
+       "w": 520,
+       "inner": 514,
+       "sum": 514,
+       "leftInset": 0,
+       "rightInset": 0,
+       "variance": 0,
+       "scrollable": false,
+       "grid": false
+      }
+     ],
+     "rails": [],
+     "pageOverflowX": 0,
+     "overlays": [
+      {
+       "sel": "#adminSeg88",
+       "pos": "fixed",
+       "top": 828,
+       "h": 62,
+       "area": 0,
+       "covered": 0,
+       "worst": null,
+       "phase": "bottom"
+      }
+     ],
+     "tokens": {
+      "expect": {
+       "radius": 22,
+       "gap": 12,
+       "fsPage": 23,
+       "fs20": 20,
+       "fs16": 16.5,
+       "fs13": 13,
+       "fs12": 12
+      },
+      "radius": [],
+      "gap": [],
+      "font": []
+     },
+     "duplicates": [],
+     "docH": 900,
+     "scroller": null,
+     "viewport": {
+      "w": 1280,
+      "h": 900,
+      "bottom": true
+     },
+     "tabbar": true,
+     "selects": [],
+     "underlines": [],
+     "clipped": [],
+     "bottomClipped": []
+    }
+   },
+   "violations": []
+  }
+ ],
+ "violations": [],
+ "summary": {
+  "total": 0,
+  "byRule": {},
+  "byScreen": {},
+  "bySeverity": {}
+ },
+ "pageErrors": {
+  "390": [],
+  "1280": []
+ },
+ "finished": "2026-12-13T06:32:00+0900"
+}

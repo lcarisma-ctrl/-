@@ -200,6 +200,24 @@ def admin_tab(page, name, wait=420):
     page.wait_for_timeout(wait)
 
 
+def adm_open(page, key, wait=420):
+    """v104 · 관리자 탭 카드 → 상세 화면(드릴다운). 카드를 눌러야 목록·도구가 보인다."""
+    page.evaluate("""(k) => {
+        const api = window.__ttokttokAdm104Api;
+        if (api) return api.open(k);
+        const b = document.querySelector('[data-a104-open="' + k + '"]');
+        if (b) b.click();
+        return null;
+    }""", key)
+    page.wait_for_timeout(wait)
+
+
+def adm_close(page, wait=320):
+    """v104 · 관리자 상세 → 요약(탭 첫 화면)으로 돌아간다."""
+    page.evaluate("() => { const b = document.querySelector('[data-adm104-close]'); if (b) b.click(); }")
+    page.wait_for_timeout(wait)
+
+
 def switch_role(page, role, wait=450):
     """v58 · 이미 로그인한 상태에서 역할을 바꾼다(역할 시트 경유)."""
     page.evaluate("() => { const p = document.querySelector('#rolePill'); if (p) p.click(); }")
@@ -909,6 +927,7 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "관리자 콘솔 진입", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin")
     cards = page.eval_on_selector_all("#adminQueue .admin-card", "els => els.length")
     ok(tag + "심사 대기 카드 표시", cards >= 1, cards)
+    adm_open(page, "verify")
     if cards:
         page.tap("#adminQueue [data-app-open]")
         page.wait_for_timeout(350)
@@ -11104,6 +11123,7 @@ def run_v87_flow(p, storage_blocked=False):
     page.wait_for_timeout(700)
     ok(tag + "관리자 콘솔 열림", page.evaluate("() => (document.querySelector('.screen.is-active') || {}).id === 'screen-admin'"))
     admin_tab(page, "cs")
+    adm_open(page, "cs")
     ok(tag + "관리자 고객센터가 화면에 보임", page.evaluate("() => { const e = document.getElementById('adminCs87'); return !!e && e.offsetParent !== null; }"))
     ok(tag + "관리자 고객센터 구역(상담·후기·알림톡)", page.evaluate("() => !!document.getElementById('adminCs87') && document.querySelectorAll('#adminCsSeg87 [data-cseg87]').length === 3"))
     page.evaluate("() => window.__ttSeg87 && window.__ttSeg87.show('cs')")

@@ -346,8 +346,14 @@ def seg88(page, key, name, wait=320):
 
 
 def admin_tab(page, name, wait=320):
-    """v88 · 관리자 구역 탭(오늘·일정·정산·상담·도구)."""
+    """v88 · 관리자 구역 탭(오늘·배정·정산·상담·더보기)."""
     seg88(page, "admin", name, wait)
+
+
+def admin_card(page, key, wait=320):
+    """v104 · 관리자 탭 카드 → 상세 화면(드릴다운)."""
+    page.evaluate("(k) => { const b = document.querySelector('[data-a104-open=\"' + k + '\"]'); if (b) b.click(); }", key)
+    page.wait_for_timeout(wait)
 
 
 def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=None, theme=None):
@@ -772,18 +778,25 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     audit(page, "admin", tag, buckets)
     ok(tag + "관리자 콘솔 가로 넘침 없음", not [x for x in buckets['overflow'] if x.startswith('admin ::')],
        [x for x in buckets['overflow'] if x.startswith('admin ::')][:3])
+    ok(tag + "관리자 첫 화면 = 상태 카드 3장", page.eval_on_selector_all("#a104First .a104-card", "els => els.length") == 3)
+    admin_card(page, "received")
     ok(tag + "관리자 예약 큐 렌더", page.is_visible("#adminResvSec"))
     admin_tab(page, "tools")
+    admin_card(page, "tools")
     ok(tag + "관리자 백업 카드 렌더", page.is_visible("#adminBackupSec"))
     admin_tab(page, "sched")
+    admin_card(page, "callback")
     ok(tag + "v60 관리자 콜백 큐 렌더(행·상태 칩)", page.is_visible("#adminCallbackSec") and
        page.eval_on_selector_all("#adminCallbackQueue [data-cb]", "els => els.length") >= 1 and
        "대기" in page.inner_text("#adminCallbackCounts"))
     ok(tag + "v60 콜백 번호는 가려서 표시", "010-****" in page.inner_text("#adminCallbackQueue"))
+    admin_tab(page, "tools")
+    admin_card(page, "notice")
     ok(tag + "v27 관리자 리마인드 미리보기 보드 렌더",
        page.is_visible("#adminReminderSec") and page.eval_on_selector_all("#adminReminderQueue [data-reminder]", "els => els.length") >= 1)
     # v28 · 운영 지표 대시보드(기간 칩·KPI·지역·SLA)
     admin_tab(page, "settle")
+    admin_card(page, "metrics")
     ok(tag + "v28 운영 지표 섹션·KPI 6장", page.is_visible("#adminMetricsSec") and
        page.eval_on_selector_all("#adminMetricsKpis [data-kpi]", "els => els.length") == 6 and
        page.eval_on_selector_all("#adminMetricsPeriods [data-metrics-period]", "els => els.length") == 3)
