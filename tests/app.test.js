@@ -203,7 +203,8 @@ function helpers(win, doc) {
   ok('A25 시·군·구 초기 비활성', $('#bookDistrict').disabled);
 
   click($('#bookNextFoot103'));
-  ok('A26 미입력 다음 차단(시·도 오류)', $('#f-bookProvince').classList.contains('is-error'));
+  /* v103 · 1단계 첫 칸은 눈에 보이는 방문 주소 — 숨은 시·도 칸이 아니라 여기에 오류가 뜬다 */
+  ok('A26 미입력 다음 차단(방문 주소 오류)', $('#f-bookAddress').classList.contains('is-error'));
   ok('A27 1단계 유지', $('#wstep-1').classList.contains('is-active'));
 
   setSel($('#bookProvince'), '서울');

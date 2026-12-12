@@ -144,6 +144,12 @@ async function run() {
   bd.querySelector('#bookAddress').value = '우동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
   click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
+  /* v103 · 날짜·시간까지 1단계에서 골라야 넘어간다 */
+  if (bd.querySelector('#bookDates .date-chip')) click(bd.querySelector('#bookDates .date-chip'));
+  await sleep(80);
+  const _sl77 = bd.querySelector('#bookSlots .slot:not([disabled])');
+  if (_sl77) click(_sl77);
+  await sleep(80);
   click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   ok('C10 비수도권도 예약 진행은 막지 않는다(2단계로)', bd.querySelector('#wstep-2').classList.contains('is-active'),
@@ -180,8 +186,9 @@ async function run() {
   ok('E1 768px 이상 회차권 목록은 두 열', /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF),
     CSSF.slice(CSSF.indexOf('#passList{display:grid'), CSSF.indexOf('#passList{display:grid') + 120));
   ok('E2 두 열 카드는 줄 높이를 맞춘다', /#passList\.pass\{margin-bottom:0;height:100%\}/.test(CSSF));
-  /* v101 · 1단계는 주소 하나 — 시·도 두 열 폼 대신 주소 검색 두 버튼 */
-  ok('E3 1단계 주소 검색·현재 위치 두 버튼', /\.b101-addr-actions\{display:grid;grid-template-columns:1fr1fr/.test(CSSF));
+  /* v103 · 1단계는 주소 한 줄 카드(현재 위치·변경 두 조작) — 시·도 두 열 폼은 숨은 값 */
+  ok('E3 1단계 주소 카드에 현재 위치·변경 두 조작', /\.d3-addr\{[^}]*\}/.test(CSSF) && /\.d3-addr\.d3-act\{[^}]*\}/.test(CSSF) &&
+    /\.b101-hide\{position:absolute/.test(CSSF));
   ok('E4 선택한 시·도·시군구는 읽기 전용 한 줄', /\.b101-region\{/.test(CSSF) && /\.b101-legacy\{/.test(CSSF));
   ok('E5 지역 안내·알림 상자 클래스', /\.b101-scolead\{/.test(CSSF) && /\.scope-note\{display:flex/.test(CSSF) && /\.scope-note\.btn\{flex:00auto;width:auto/.test(CSSF));
   ok('E6 지역 태그 줄은 클래스(굵기·여백 인라인 0)', /\.sheet-tagrow\{flex-wrap:wrap;margin-bottom:6px\}/.test(CSSF));

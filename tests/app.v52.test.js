@@ -93,24 +93,30 @@ async function run() {
   await sleep(260);
   click($('#bookNextFoot103'));
   await sleep(120);
-  ok('B1 빈 1단계 → 시·도로 초점', doc.activeElement && doc.activeElement.id === 'bookProvince',
+  /* v103 · 1단계의 첫 칸은 눈에 보이는 '방문 주소' — 숨은 시·도 칸이 아니라 여기로 초점이 간다 */
+  ok('B1 빈 1단계 → 방문 주소로 초점', doc.activeElement && doc.activeElement.id === 'bookAddress',
     doc.activeElement && (doc.activeElement.id || doc.activeElement.className));
-  ok('B2 시·도 aria-invalid', $('#bookProvince').getAttribute('aria-invalid') === 'true');
-  ok('B3 오류 문구 연결', ($('#bookProvince').getAttribute('aria-describedby') || '').indexOf('bookProvinceErr') !== -1,
-    $('#bookProvince').getAttribute('aria-describedby'));
+  ok('B2 방문 주소 aria-invalid', $('#bookAddress').getAttribute('aria-invalid') === 'true',
+    $('#bookAddress').getAttribute('aria-invalid'));
+  ok('B3 오류 문구 연결', ($('#bookAddress').getAttribute('aria-describedby') || '').indexOf('bookAddress') !== -1,
+    $('#bookAddress').getAttribute('aria-describedby'));
   /* v53: 여러 칸이 비면 토스트는 '몇 곳'을 먼저 말한다(항목 목록은 단계 위 안내 상자) */
-  /* v101 · 1단계는 주소 하나라 빈 칸이 시·도·시·군·구·주소 세 곳 */
-  ok('B4 토스트는 몇 곳인지 먼저 말한다', /필수 3곳을 확인해 주세요/.test($('#toast').textContent), $('#toast').textContent);
+  /* v103 · 1단계 빈 칸은 방문 주소·불편한 부위·방문 날짜·방문 시간 네 곳 */
+  ok('B4 토스트는 몇 곳인지 먼저 말한다', /필수 4곳을 확인해 주세요/.test($('#toast').textContent), $('#toast').textContent);
 
-  /* 시·도만 고르고 다시 → 시·군·구로 */
+  /* 주소를 채우고 다시 → 다음 빈 칸(불편한 부위)으로 */
+  const addr52 = $('#bookAddress');
+  addr52.value = '대치동 123-4, 101동 1203호';
+  addr52.dispatchEvent(new w.Event('input', { bubbles: true }));
   const prov = $('#bookProvince');
   prov.value = '서울';
   prov.dispatchEvent(new w.Event('change', { bubbles: true }));
   await sleep(80);
   click($('#bookNextFoot103'));
   await sleep(120);
-  ok('B5 다음 빈 칸(주소)이 아니라 시·군·구로 간다', doc.activeElement && doc.activeElement.id === 'bookDistrict',
-    doc.activeElement && doc.activeElement.id);
+  ok('B5 다음 빈 칸(불편한 부위)으로 간다',
+    doc.activeElement && (doc.activeElement.id === 'bookSyms' || doc.activeElement.closest('#bookSyms')),
+    doc.activeElement && (doc.activeElement.id || doc.activeElement.className));
 
   /* ── 3) 단계 전환: 낭독 + 제목 초점 ──────────────────────────── */
   const dist = $('#bookDistrict');

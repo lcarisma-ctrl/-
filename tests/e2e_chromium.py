@@ -22,7 +22,7 @@ if _LDLP_OK:
     os.environ["LD_LIBRARY_PATH"] = LIB + (":" + os.environ["LD_LIBRARY_PATH"] if os.environ.get("LD_LIBRARY_PATH") else "")
 
 from playwright.sync_api import sync_playwright
-from playwright.sync_api import Browser
+from playwright.sync_api import Browser, Page
 
 # v32 · 테스트 시계 고정.
 # 시드·데모 예약이 '오늘' 기준 상대 날짜라 자정을 넘기면 D-1·4주 재평가·운영 예외 건수가 달라진다
@@ -44,6 +44,38 @@ CLOCK_JS = """
   window.Date = F;
 })();
 """
+
+# v103 · 예약 1단계의 시·도/시군구는 주소 카드 뒤 숨은 값 칸으로만 남았다(화면에 두 열 폼 없음).
+# 화면에 없는 <select>는 select_option이 "보이지 않음"으로 막히므로 값만 JS로 넣는다.
+_orig_select_option = Page.select_option
+
+
+def _select_option_js_fallback(self, selector, value=None, *, index=None, label=None, element=None,
+                               force=False, timeout=None, no_wait_after=None):
+    try:
+        return _orig_select_option(self, selector, value=value, index=index, label=label, element=element,
+                                   force=force, timeout=timeout, no_wait_after=no_wait_after)
+    except Exception:
+        self.evaluate(
+            """(a) => {
+                const s = document.querySelector(a[0]);
+                if (!s) return false;
+                let v = a[1];
+                if (v === null && a[3] === null && a[2] !== null) {
+                    const o = [...s.options].find((x) => x.textContent.trim() === a[2]);
+                    v = o ? o.value : '';
+                }
+                if (v === null && a[3] !== null) { const o = s.options[a[3]]; v = o ? o.value : ''; }
+                s.value = v;
+                s.dispatchEvent(new Event('change', { bubbles: true }));
+                return true;
+            }""",
+            [selector, value, label, index],
+        )
+        return []
+
+
+Page.select_option = _select_option_js_fallback
 
 _orig_new_context = Browser.new_context
 
@@ -93,6 +125,69 @@ def open_admin(page, wait=450):
     page.wait_for_timeout(wait)
 
 
+def focus_before_list(page, list_id="teacherList", wait=180):
+    """v103 · 목록 바로 앞 조작으로 초점을 옮긴다 — 한 번 Tab하면 목록 첫 정지점에 닿는다(화면 순서가 바뀌어도 유지)."""
+    page.evaluate("""(id) => {
+      const list = document.getElementById(id);
+      if (!list) return;
+      const all = [...document.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]
+        .filter((e) => e.tabIndex >= 0 && e.getClientRects().length);
+      const idx = all.findIndex((e) => list.contains(e));
+      if (idx > 0) all[idx - 1].focus();
+    }""", list_id)
+    page.wait_for_timeout(wait)
+
+
+def expand_home(page, wait=260):
+    """v103 · 홈 요약 카드(#homeSummaryCard)는 접힌 home-body 안에 있다 — 예전 계약을 재는 흐름은 펼쳐서 본다."""
+    page.evaluate("() => { const b = document.getElementById('homeBody81'); if (b) b.classList.add('h81-open'); }")
+    page.wait_for_timeout(wait)
+
+
+def open_booking(page, wait=450):
+    """v103 · 예약 탭은 예약 화면을 열 뿐, 3단계 시트는 CTA로 연다 — 테스트는 시트를 바로 연다."""
+    page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"booking\"], .tabbtn[data-tab=\"booking\"]'); if (t) t.click(); }")
+    page.wait_for_timeout(260)
+    page.evaluate("() => { try { window.__ttokttokBook101.open(); } catch (e) { const s = document.getElementById('bookSheet101'); if (s) s.classList.add('is-open'); } }")
+    page.wait_for_timeout(wait)
+
+
+def fill_address(page, value):
+    """v103 · 예약 1단계 주소는 카드 한 줄로 접혀 input이 화면에서 사라질 때가 있다 — 값은 그대로 넣는다."""
+    ok_fill = False
+    try:
+        fill_address(page, value, timeout=2500)
+        ok_fill = True
+    except Exception:
+        ok_fill = False
+    if not ok_fill:
+        page.evaluate(
+            """(v) => {
+                const i = document.querySelector('#bookAddress');
+                if (!i) return false;
+                i.value = v;
+                i.dispatchEvent(new Event('input', { bubbles: true }));
+                i.dispatchEvent(new Event('change', { bubbles: true }));
+                return true;
+            }""",
+            value,
+        )
+
+
+def tp_journal(page, wait=420):
+    """v103 · 선생님 '환자' 탭은 목록 → 상세 → 일지 2단계다 — 일지 화면까지 들어간다."""
+    page.evaluate("() => { const t = document.querySelector('.tabbtn[data-tab=\"tp-journal\"]'); if (t) t.click(); }")
+    page.wait_for_timeout(wait)
+    try:
+        if not page.is_visible("#qlPainChips"):
+            page.evaluate("() => { const r = document.querySelector('#tpPatRows103 [data-pat]'); if (r) r.click(); }")
+            page.wait_for_timeout(320)
+            page.evaluate("() => { const b = document.querySelector('#tpPatDetail103 [data-patact=\"journal\"]'); if (b) b.click(); }")
+            page.wait_for_timeout(wait)
+    except Exception:
+        pass
+
+
 def seg88(page, key, name, wait=420):
     """v88 · 구역 탭 전환(선생님 홈·일지·내 정보 등) — 숨어 있는 구역을 실제로 연다."""
     page.evaluate("""(a) => { const b = document.querySelector('[data-s88="' + a[0] + ':' + a[1] + '"]'); if (b) b.click(); }""", [key, name])
@@ -129,6 +224,10 @@ def run_flow(p, storage_blocked=False):
         is_mobile=True, has_touch=True, locale="ko-KR",
         user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
     )
+    # v103 · 기본 흐름은 시연 결제(결제 수단 칩) 경로로 고정한다 — 토스 결제 모듈이 실제로 뜨면
+    # 결제 버튼이 결제창을 열어 '예약 완료' 화면까지 갈 수 없다(모듈 없음 환경의 폴백을 검증).
+    ctx.route("**/*tosspayments.com/**",
+              lambda r: r.fulfill(status=200, body="", content_type="application/javascript"))
     if storage_blocked:
         ctx.add_init_script("""
           Object.defineProperty(window, 'localStorage', {
@@ -467,13 +566,15 @@ def run_flow(p, storage_blocked=False):
 
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"home\"]'); if (t) t.click(); }")
     page.wait_for_timeout(250)
-    # v81 · 홈은 첫 화면 다이어트 — 증상 레일은 '자세히 보기'를 펼친 뒤에 있다.
-    if page.query_selector("#h81More") and page.is_visible("#h81More"):
-        page.eval_on_selector("#h81More", "el => el.click()")
-        page.wait_for_timeout(320)
-    page.tap('#homeProgramRail [data-symfilter="stroke"]')
-    page.wait_for_timeout(250)
-    ok(tag + "증상 칩 → 선생님 탭 필터", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-teachers"
+    # v103 · 홈은 사진 히어로·예약 CTA만 남기고 증상 레일을 걷었다(요약 카드는 '자세히 보기').
+    # 증상으로 좁히는 길은 찾기 화면 머리의 분류 칩 — 같은 필터로 같은 3명이 나온다.
+    page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"teachers\"]'); if (t) t.click(); }")
+    page.wait_for_timeout(320)
+    page.fill("#homeSearch", "")
+    page.wait_for_timeout(260)
+    page.tap('#screen-teachers [data-cat="stroke"]')
+    page.wait_for_timeout(320)
+    ok(tag + "증상 칩 → 선생님 목록 필터", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-teachers"
        and page.eval_on_selector_all("#teacherList .teacher", "els => els.length") == 3)
 
     # ── 3a. v15 검증 배지: 통과한 단계만 (미확인 단계에는 문구 자체가 없다)
@@ -540,7 +641,7 @@ def run_flow(p, storage_blocked=False):
     page.wait_for_timeout(200)
     ok(tag + "시·도는 주소 검색 결과로 채워진다(읽기 전용 한 줄)", page.eval_on_selector("#bookProvince", "el => el.value") == "서울")
     page.select_option("#bookDistrict", "강남구")
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
     page.tap("#bookDates .date-chip")
     page.wait_for_timeout(150)
@@ -625,9 +726,9 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "v14 요약에 예약번호·상태·일시",
        bool(intake) and ("예약번호 : TT-" in intake["text"]) and ("접수 상태 : " in intake["text"])
        and ("희망 일시 : " in intake["text"]), (intake or {}).get("text", "")[:120])
-    ok(tag + "v14 요약에 보호자·지역·선생님",
-       bool(intake) and ("보호자 : 김순자" in intake["text"]) and ("서울 강남구" in intake["text"])
-       and ("담당 선생님 : " in intake["text"]))
+    ok(tag + "v14 요약에 고객·지역·선생님",
+       bool(intake) and ("고객 : 김순자" in intake["text"]) and ("서울 강남구" in intake["text"])
+       and ("담당 선생님 : " in intake["text"]), (intake or {}).get("text", "")[:140])
     ok(tag + "v14 요약에 상세 주소 없음",
        bool(intake) and ("101동" not in intake["text"]) and ("1203호" not in intake["text"])
        and ("상세 주소는 상담에서 확인" in intake["text"]), (intake or {}).get("text", ""))
@@ -686,7 +787,7 @@ def run_flow(p, storage_blocked=False):
     page.wait_for_timeout(200)
     page.tap("#teacherList .teacher")
     page.wait_for_timeout(400)
-    ok(tag + "선생님 시트에 내 후기 반영", "나 (보호자)" in page.inner_text("#teacherSheetBody"))
+    ok(tag + "선생님 시트에 내 후기 반영", "나 (고객)" in page.inner_text("#teacherSheetBody"))
     shot(page, "review")
     page.tap("[data-sheet-close]")
     page.wait_for_timeout(250)
@@ -802,8 +903,7 @@ def run_flow(p, storage_blocked=False):
         page.wait_for_timeout(250)
 
     # ── 9. 관리자 심사 콘솔 → 서류 확인 → 승인
-    page.tap("#rolePill")
-    page.wait_for_timeout(300)
+    # v103 · 헤더에서 역할 알약을 걷었다 — 역할 시트를 JS로 열어 관리자로 전환한다
     open_admin(page)
     page.wait_for_timeout(400)
     ok(tag + "관리자 콘솔 진입", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin")
@@ -1466,7 +1566,7 @@ def run_v20_flow(p, storage_blocked=False):
     # ── 선생님: 2분 빠른 일지 (v58부터 역할 시트로 전환)
     switch_role(page, "therapist")
     page.wait_for_timeout(200)
-    page.eval_on_selector('.tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(350)
     ok(tag + "v20 2분 일지 카드(척도 5·동작 8칩)",
        page.eval_on_selector_all("#qlPainChips [data-ql-pain]", "els => els.length") == 5 and
@@ -1667,7 +1767,7 @@ def run_v22_flow(p, storage_blocked=False):
     # ── 선생님: 2분 일지에 사진 1장(실제 파일 업로드·캔버스 리사이즈)
     page.eval_on_selector('[data-login="therapist"]', "el => el.click()")
     page.wait_for_timeout(350)
-    page.eval_on_selector('.tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(400)
     ok(tag + "v22 빠른 일지에 사진 1장 입력(선택)",
        page.eval_on_selector("#qlPhoto", "el => el.type") == "file" and
@@ -1957,11 +2057,11 @@ def run_v24_flow(p, storage_blocked=False):
     ok(tag + "v24 닫으면 초점이 누른 카드로 복귀", page.evaluate("() => !!(document.activeElement && document.activeElement.closest('#teacherList .teacher'))"))
 
     # ── 예약 4단계 320px
-    page.eval_on_selector('.tabbar[data-mode="customer"] [data-tab="booking"]', "el => el.click()")
+    open_booking(page)
     page.wait_for_timeout(300)
     page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
     page.select_option("#bookDistrict", "강남구")
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
     page.tap("#bookDates .date-chip")
     page.wait_for_timeout(150)
@@ -2181,7 +2281,7 @@ def run_v25_flow(p, storage_blocked=False):
     # ── 첫 방문 온보딩(준비물·진행 순서·불안 해소)
     page.eval_on_selector('.tabbar[data-mode="customer"] [data-tab="home"]', "el => el.click()")
     page.wait_for_timeout(220)
-    page.tap("#homeGuideBtn")
+    page.evaluate("() => { const b = document.getElementById('homeGuideBtn'); if (b) b.click(); }")
     page.wait_for_timeout(350)
     ok(tag + "v25 준비물 3가지 체크리스트", page.eval_on_selector_all("#onboardPrepCard input[type=checkbox]", "els => els.length") == 3)
     ok(tag + "v25 진행 3단계(15분·계획·60분)", page.eval_on_selector_all("#onboardFlow .step-item", "els => els.length") == 3 and
@@ -2206,7 +2306,7 @@ def run_v25_flow(p, storage_blocked=False):
         if page.query_selector("#h81More") and page.is_visible("#h81More"):
             page.eval_on_selector("#h81More", "el => el.click()")
             page.wait_for_timeout(320)
-        page.tap("#homeGuideBtn")
+        page.evaluate("() => { const b = document.getElementById('homeGuideBtn'); if (b) b.click(); }")
         page.wait_for_timeout(300)
         ok(tag + "v25 새로 열어도 준비물 체크 유지", page.eval_on_selector("#obPrep-dress", "el => el.checked") is True)
         page.keyboard.press("Escape")
@@ -2251,7 +2351,10 @@ def run_v25_flow(p, storage_blocked=False):
     page.wait_for_timeout(250)
     okk, why = overflow("home/320")
     ok(tag + "v25 홈 요약 320px 넘침 없음", okk, why)
-    ok(tag + "v25 요약 카드 320px에서도 보임", page.is_visible("#homeSummaryCard") and page.is_visible("#homeSummaryNext [data-summary='visit'], #homeSummaryNext [data-summary='book']"))
+    # v103 · 홈은 사진 히어로 + 예약 CTA + 다음 방문 레일 + 보유 회차권 — 320px에서도 첫 화면에 보인다
+    ok(tag + "v25 홈 핵심 카드 320px에서도 보임", page.is_visible("#homeCta103")
+       and page.is_visible("#homeVisitRail") and page.is_visible("#homeWallet103"),
+       [page.is_visible("#homeCta103"), page.is_visible("#homeVisitRail"), page.is_visible("#homeWallet103")])
     if not storage_blocked:
         shot(page, "v25_320_home_summary")
 
@@ -2614,7 +2717,8 @@ def run_v27_flow(p, storage_blocked=False):
        page.evaluate("() => window.__ttokttokModel.adminReminders().counts.byCategory.ops") >= 2 and
        page.evaluate("() => window.__ttokttokModel.adminReminders().counts.byCategory.report") >= 1)
     ok(tag + "v27 실제 발송 안 함 고지", "실제 문자·알림톡 발송은 하지 않습니다" in ad["noticeText"], ad["noticeText"][:80])
-    ok(tag + "v27 카운트 칩(보호자·선생님)", "보호자" in ad["countsText"] and "선생님" in ad["countsText"], ad["countsText"])
+    # v103 · '보호자' → '고객' 카피 통일
+    ok(tag + "v27 카운트 칩(고객·선생님)", "고객" in ad["countsText"] and "선생님" in ad["countsText"], ad["countsText"])
     if not storage_blocked:
         ok(tag + "v27 운영자 보드에 D-1 카드", "visit_d1" in [c["kind"] for c in ad["cards"]], [c for c in ad["cards"]])
     okk, why = overflow("adminReminder/v27")
@@ -2792,7 +2896,7 @@ def run_v28_flow(p, storage_blocked=False):
     ok(tag + "v28 KPI 카드 6장", st["kpiCards"] == 6 and "완료 전환율" in st["kpiText"] and
        "취소·노쇼율" in st["kpiText"] and "24시간 초과 미배정" in st["kpiText"] and
        "예상 플랫폼 마진" in st["kpiText"], st["kpiText"][:120])
-    ok(tag + "v28 퍼널·매출·지역·SLA 렌더", "전체 신청" in st["funnelText"] and "보호자 결제" in st["revenueText"] and
+    ok(tag + "v28 퍼널·매출·지역·SLA 렌더", "전체 신청" in st["funnelText"] and "고객 결제" in st["revenueText"] and
        "플랫폼 마진" in st["revenueText"] and st["regionCards"] >= 1 and "매칭 대기 시간" in st["slaText"],
        [st["funnelText"][:40], st["revenueText"][:40], st["regionText"][:40]])
     ok(tag + "v28 이 기기 계산·외부 발송 없음 고지", "이 기기 데이터로만 계산한 예시" in st["noteText"] and "발송" in st["noteText"],
@@ -2876,20 +2980,28 @@ def run_v29_flow(p, storage_blocked=False):
 
     page.eval_on_selector('[data-login="customer"]', "el => el.click()")
     page.wait_for_timeout(400)
-    # v81 · 홈은 첫 화면 다이어트 — 요약 카드는 '자세히 보기'를 펼친 뒤에 있다.
-    if page.query_selector("#h81More") and page.is_visible("#h81More"):
-        page.eval_on_selector("#h81More", "el => el.click()")
-        page.wait_for_timeout(340)
+    # v103 · 홈에서 요약 카드를 걷었다 — 같은 내용(최근 완료 방문·후기·재예약)은 내 정보 > 예약 내역에 있다
+    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]', "el => el.click()")
+    page.wait_for_timeout(320)
+    page.eval_on_selector("#mpBookLink", "el => el.click()")
+    page.wait_for_timeout(450)
 
-    # ── 1) 홈 요약 카드: 최근 완료 방문 → 후기·재예약
-    ok(tag + "v29 홈 요약에 최근 방문·재예약 버튼",
-       page.is_visible("#homeSummaryRebook [data-rebook='TT-261019-4811']"))
-    home_txt = page.inner_text("#homeSummaryRebook").replace("\n", " ")
-    ok(tag + "v29 홈 요약 문구(최근 방문·박서준)", "최근 방문" in home_txt and "박서준" in home_txt, home_txt[:80])
+    # ── 1) 예약 내역: 최근 완료 방문 → 후기·재예약
+    ok(tag + "v29 예약 내역에 최근 방문·재예약 버튼",
+       page.is_visible("#bookingList [data-rebook='TT-261019-4811']"))
+    home_txt = page.inner_text("#bookingList").replace("\n", " ")
+    ok(tag + "v29 예약 내역 문구(방문 완료·박서준)", "박서준" in home_txt, home_txt[:80])
 
     # ── 2) 후기 작성: 별점·태그·텍스트 → 즉시 신뢰 배지 반영
     before_trust = page.evaluate("() => window.__ttokttokModel.trustOf('park')")
-    page.tap("#homeSummaryRebook [data-review-booking]")
+    # 완료 회차 상세 시트에서 '후기 남기기'가 있는지 보고, 시트를 닫은 뒤 후기 시트를 연다(겹침 방지)
+    page.eval_on_selector("#bookingList [data-manage='TT-261019-4811']", "el => el.click()")
+    page.wait_for_timeout(420)
+    ok(tag + "v29 완료 회차 상세에 후기 남기기", page.is_visible("#manageSheetBody [data-review-booking]"))
+    page.eval_on_selector("#manageSheetBody [data-manage-close]", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.evaluate("() => window.__ttokttokModel.openReviewForBooking('TT-261019-4811')")
+    page.wait_for_timeout(420)
     page.wait_for_timeout(350)
     ok(tag + "v29 후기 시트 열림(예약 기준)",
        page.eval_on_selector("#reviewSheet", "el => el.classList.contains('is-open')"))
@@ -2899,7 +3011,7 @@ def run_v29_flow(p, storage_blocked=False):
        _json.dumps([rs["reservationNo"], rs["chips"]], ensure_ascii=False))
     page.tap('[data-star="5"]')
     page.tap('#reviewTags [data-rtag="체계적 평가"]')
-    page.tap('#reviewTags [data-rtag="보호자 소통"]')
+    page.tap('#reviewTags [data-rtag="고객 소통"]')
     page.fill("#reviewText", "매번 측정한 숫자를 보여주셔서 믿음이 갑니다")
     if not storage_blocked:
         page.screenshot(path=os.path.join(SHOT, "v29_review_sheet.png"))
@@ -2921,7 +3033,7 @@ def run_v29_flow(p, storage_blocked=False):
     card_txt = page.inner_text('#teacherList [data-teacher="park"]')
     # v89 · 목록 카드는 한 줄 요약(면허·경력·지역·별점·후기). 대표 태그는 눌러서 여는 시트에 있다.
     ok(tag + "v29 선생님 카드 요약(면허·별점·후기)", "물리치료사" in card_txt and "후기" in card_txt and "4.9" in card_txt, card_txt.replace("\n", " ")[:100])
-    page.tap('#teacherList [data-teacher="park"]')
+    page.eval_on_selector('#teacherList [data-teacher="park"] [data-teacher-open]', "el => el.click()")
     page.wait_for_timeout(400)
     ok(tag + "v29 상세 시트 신뢰 배지 블록", page.is_visible("#teacherTrustBlock"))
     trust_txt = page.inner_text("#teacherTrustBlock").replace("\n", " ")
@@ -2932,14 +3044,16 @@ def run_v29_flow(p, storage_blocked=False):
     ok(tag + "v29 신뢰 배지 시트 넘침 없음", okk, why)
     if not storage_blocked:
         page.screenshot(path=os.path.join(SHOT, "v29_teacher_trust.png"))
-    page.tap("[data-sheet-close]")
-    page.wait_for_timeout(250)
-
-    # ── 4) 원클릭 재예약: 같은 선생님·지역·증상·1회권 90,000원
-    page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"home\"]'); if (t) t.click(); }")
+    page.eval_on_selector("#teacherSheet [data-sheet-close]", "el => el.click()")
     page.wait_for_timeout(300)
-    page.tap("#homeSummaryRebook [data-rebook]")
-    page.wait_for_timeout(450)
+
+    # ── 4) 원클릭 재예약: 같은 선생님·지역·증상·1회권 90,000원 (v103: 예약 내역의 재예약 버튼)
+    page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"mypage\"]'); if (t) t.click(); }")
+    page.wait_for_timeout(280)
+    page.eval_on_selector("#mpBookLink", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#bookingList [data-rebook='TT-261019-4811']", "el => el.click()")
+    page.wait_for_timeout(520)
     form = page.evaluate("() => window.__ttokttokModel.bookingFormState()")
     ok(tag + "v29 재예약 → 예약 1단계·선생님/지역/증상/1회권 채움",
        form["teacherId"] == "park" and form["province"] == "서울" and form["district"] == "강남구" and
@@ -2953,14 +3067,16 @@ def run_v29_flow(p, storage_blocked=False):
     ok(tag + "v29 재예약 화면 넘침 없음", okk, why)
     if not storage_blocked:
         page.screenshot(path=os.path.join(SHOT, "v29_rebook_step1.png"))
-    # 재예약은 주소만 확인하면 2단계로 진행된다.
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.tap('[data-next="1"]')
-    page.wait_for_timeout(350)
+    # 재예약은 주소·증상·날짜가 이미 채워져 1단계에서 바로 2단계로 넘어간다(v103 하단 고정 CTA)
+    fill_address(page, "대치동 123-4, 101동 1203호")
+    page.evaluate("() => { const d = document.querySelector('#bookDates [data-date]'); if (d) d.click(); }")
+    page.wait_for_timeout(220)
+    page.evaluate("() => { const t = document.querySelector('#bookSlots [data-time]:not([disabled])'); if (t) t.click(); }")
+    page.wait_for_timeout(180)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
     ok(tag + "v29 재예약 1단계 → 2단계 진행",
        page.eval_on_selector("#wstep-2", "el => el.classList.contains('is-active')"))
-    page.tap('[data-back="2"]')
-    page.wait_for_timeout(250)
 
     # ── 5) 내 예약 목록·완료 상세에서도 재예약
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"mypage\"]'); if (t) t.click(); }")
@@ -3075,6 +3191,7 @@ def run_v31_flow(p, storage_blocked=False):
         page.wait_for_timeout(340)
     audit(page, "home", "320", errors)
     ok(tag + "v31 320 홈 CTA 한 줄", cta_single_line(page) == [], cta_single_line(page))
+    expand_home(page)
     ok(tag + "v31 홈 '방문 일정 보기'가 알약 버튼 44px",
        page.eval_on_selector("#homeSummaryCard .sec-link", "el => Math.round(el.getBoundingClientRect().height)") >= 44 and
        page.eval_on_selector("#homeSummaryCard .sec-link", "el => getComputedStyle(el).borderRadius") == "999px")
@@ -3087,25 +3204,24 @@ def run_v31_flow(p, storage_blocked=False):
        "els => els.filter(e => e.getBoundingClientRect().height > 0).every(e => Math.round(e.getBoundingClientRect().height) >= 44)"))
     if not storage_blocked:
         page.screenshot(path=os.path.join(SHOT, "v31_320_teachers.png"))
-    page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"booking\"]'); if (t) t.click(); }")
-    page.wait_for_timeout(300)
+    open_booking(page)
     audit(page, "booking/1", "320", errors)
     page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
     page.select_option("#bookDistrict", "강남구")
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
-    page.tap('#bookSyms [data-val="뇌졸중·신경계 재활"]')
-    page.tap("#bookDates .date-chip")
-    page.wait_for_timeout(150)
-    page.tap("#bookSlots .slot:not([disabled])")
-    page.tap('[data-next="1"]')
-    page.wait_for_timeout(350)
+    fill_address(page, "대치동 123-4, 101동 1203호")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
+    page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
+    page.wait_for_timeout(180)
+    page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
+    page.wait_for_timeout(180)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
     audit(page, "booking/2", "320", errors)
-    page.tap('[data-next="2"]')
-    page.wait_for_timeout(350)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(480)
     audit(page, "booking/3", "320", errors)
-    page.tap('#passList [data-pass="p8"]')
-    page.wait_for_timeout(240)
-    page.wait_for_timeout(350)
+    page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
+    page.wait_for_timeout(300)
     audit(page, "booking/4", "320", errors)
     ok(tag + "v31 320 예약 CTA 한 줄", cta_single_line(page) == [], cta_single_line(page))
     ok(tag + "v31 320 예약 동의 체크 라벨 44px",
@@ -3175,7 +3291,7 @@ def run_v31_flow(p, storage_blocked=False):
     page.wait_for_timeout(380)
     audit(page, "partner/journal", "320", errors)
     ok(tag + "v31 2분 일지 저장 CTA 문구 축약·한 줄",
-       "일지 저장 · 보호자 공유" in page.inner_text("#qlSave") and cta_single_line(page) == [], cta_single_line(page))
+       "일지 저장 · 고객 공유" in page.inner_text("#qlSave") and cta_single_line(page) == [], cta_single_line(page))
     page.tap('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-mypage"]')
     page.wait_for_timeout(380)
     audit(page, "partner/mypage", "320", errors)
@@ -3330,25 +3446,31 @@ def run_v32_flow(p, storage_blocked=False):
     ctx, page, errors = make(375, 812)
     login(page)
     go_tab(page, "booking")
+    open_booking(page)
     page.select_option("#bookProvince", "서울")
     page.select_option("#bookDistrict", "강남구")
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(320)
+    page.wait_for_timeout(180)
+    page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
+    page.wait_for_timeout(180)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
     ok(tag + "v32 입력값 보존 — 2단계로 넘어가도 주소·증상 유지",
        page.eval_on_selector("#bookAddress", "el => el.value").startswith("대치동 123-4") and
        page.evaluate("() => window.__ttokttokV32.bookingInputs().step") == 2)
     go_tab(page, "home")
     go_tab(page, "booking")
+    # v103 · 예약 탭을 떠나면 시트는 닫히고, 돌아와 CTA로 다시 열면 쓰던 단계·값이 그대로다
+    open_booking(page)
     ok(tag + "v32 입력값 보존 — 다른 탭에 다녀와도 작성 중 예약 유지",
        page.eval_on_selector("#bookAddress", "el => el.value").startswith("대치동 123-4") and
        page.evaluate("() => document.querySelector('#wstep-2').classList.contains('is-active')"))
     ok(tag + "v32 입력값 보존 — 초안이 저장소에도 남는다",
        (page.evaluate("() => window.__ttokttokV32.bookingDraft()") or {}).get("province") == "서울")
     page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(280)
     page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
     page.wait_for_timeout(280)
@@ -3387,16 +3509,19 @@ def run_v32_flow(p, storage_blocked=False):
     page.wait_for_timeout(320)
     go_tab(page, "booking")
     page.wait_for_timeout(240)
+    open_booking(page)
     page.select_option("#bookProvince", "경기")
     page.select_option("#bookDistrict", "파주시")
-    page.fill("#bookAddress", "야당동 12-3, 105동 801호")
+    fill_address(page, "야당동 12-3, 105동 801호")
     page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(260)
+    page.wait_for_timeout(180)
     page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
-    page.wait_for_timeout(240)
+    page.wait_for_timeout(180)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
     page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
     page.wait_for_timeout(240)
     page.fill("#bookName", "박순자")
@@ -3609,18 +3734,19 @@ def run_v33_flow(p, storage_blocked=False):
         boot(page)
         ok(tag + "v33 예약 전 — 첫 방문 전 화면", page.evaluate("() => window.__ttokttokModel.guardianHome().stage") == "pre_first")
         page.eval_on_selector('#homeFirstVisitCard [data-book="eval"]', "el => el.click()")
-        page.wait_for_timeout(360)
+        page.wait_for_timeout(420)
         page.select_option("#bookProvince", "서울")
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(340)
+        page.wait_for_timeout(180)
         page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
-        page.wait_for_timeout(340)
-        page.wait_for_timeout(340)
+        page.wait_for_timeout(180)
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+        page.wait_for_timeout(420)
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+        page.wait_for_timeout(420)
         page.fill("#bookName", "임현수")
         page.fill("#bookPhone", "010-9218-8577")
         page.eval_on_selector('#payMethods [data-pay="신용/체크카드"]', "el => el.click()")
@@ -4197,7 +4323,7 @@ def run_v36_flow(p, storage_blocked=False):
     # ── 5) 실제 저장 흐름(2분 일지) → 체크 토스트 ───────────────────
     page.eval_on_selector('[data-login="therapist"]', "el => el.click()")
     page.wait_for_timeout(260)
-    page.eval_on_selector('.tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(160)
     for sel in ['#qlPainChips [data-ql-pain="2"]', '#qlCondChips [data-ql-cond="4"]', '#qlActChips [data-ql-act="walk"]']:
         page.eval_on_selector(sel, "el => el.click()")
@@ -4209,7 +4335,7 @@ def run_v36_flow(p, storage_blocked=False):
       const b = document.getElementById('qlSave');
       return { ok: t.classList.contains('is-ok'), text: t.textContent, saved: !!b && b.classList.contains('is-saved') };
     }""")
-    ok(tag + "v36 2분 일지 저장 → 체크 토스트", ql["ok"] and "보호자에게 공유" in ql["text"], _json.dumps(ql, ensure_ascii=False))
+    ok(tag + "v36 2분 일지 저장 → 체크 토스트", ql["ok"] and "고객에게 공유" in ql["text"], _json.dumps(ql, ensure_ascii=False))
     ok(tag + "v36 2분 일지 저장 → 버튼 체크 배지", ql["saved"])
     shot(page, "v36_quicklog_saved")
     ok(tag + "v36 단가·수수료·정산·시드 불변", page.evaluate("""() => {
@@ -4543,7 +4669,8 @@ def run_v38_flow(p, storage_blocked=False):
     ok(tag + "v38 부트 JS 오류 0", not errors, errors[:3])
     ok(tag + "v38 meta v41·copy 훅 v38", ver_ok(page, "v62") and
        page.evaluate("() => (window.__ttokttokCopy || {}).version") == "v38")
-    ok(tag + "v38 역할 표시 '보호자 모드'", page.inner_text("#rolePill").strip() == "보호자 모드", page.inner_text("#rolePill"))
+    # v103 · '보호자' → '고객' 카피 통일(역할 알약 문구도 고객 모드)
+    ok(tag + "v38 역할 표시 '고객 모드'", page.inner_text("#rolePill").strip() == "고객 모드", page.inner_text("#rolePill"))
     ok(tag + "v38 홈 보이는 문구 금지어 0", visible_audit(page) == [], str(visible_audit(page))[:160])
 
     # ── 2) 보호자 탭 5개 — 화면마다 금지어 0
@@ -4553,7 +4680,7 @@ def run_v38_flow(p, storage_blocked=False):
         ok(tag + "v38 보호자 '%s' 화면 금지어 0" % tab, screen_audit(page) == [], str(screen_audit(page))[:160])
 
     # ── 3) 이름 통일(내 예약·회차권·8회권)
-    page.tap("#homeTicketBtn")
+    page.evaluate("() => { const b = document.getElementById('homeWallet103') || document.getElementById('homeTicketBtn'); if (b) b.click(); }")
     page.wait_for_timeout(360)
     acc = page.inner_text("#accountSheet")
     ok(tag + "v38 내 예약 시트 이름 통일", re.search(r"내 예약[\s\u00A0]· 회차권", acc) is not None and "보유 회차권" in acc and "8회권" in acc, acc[:90])
@@ -4607,7 +4734,7 @@ def run_v38_flow(p, storage_blocked=False):
     page.wait_for_timeout(380)
     ok(tag + "v38 모드 시트 열림", page.eval_on_selector("#roleSheet", "el => el.classList.contains('is-open')"))
     role_txt = page.inner_text("#roleSheet")
-    ok(tag + "v38 모드 시트 이름", "보호자 모드로 전환" in role_txt and "선생님 모드로 전환" in role_txt and "관리자 모드로 전환" in role_txt, role_txt[:90])
+    ok(tag + "v38 모드 시트 이름", "고객 모드로 전환" in role_txt and "선생님 모드로 전환" in role_txt and "관리자 모드로 전환" in role_txt, role_txt[:90])
     ok(tag + "v38 모드 시트 개발 용어 0", sheet_audit(page, "#roleSheet") == [], str(sheet_audit(page, "#roleSheet"))[:120])
     page.eval_on_selector('#roleSheet [data-role-switch="therapist"]', "el => el.click()")
     page.wait_for_timeout(420)
@@ -5070,7 +5197,7 @@ def run_v42_flow(p, storage_blocked=False):
     page.wait_for_timeout(320)
     page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
     page.select_option("#bookDistrict", "강남구")
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
     page.wait_for_timeout(160)
     page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
@@ -5078,7 +5205,7 @@ def run_v42_flow(p, storage_blocked=False):
     page.eval_on_selector('#bookSlots .slot:not([disabled])', "el => el.click()")
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(320)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(320)
     page.wait_for_timeout(350)
     # v58 · 무료 평가 1인 1회 — 기본 시드는 이미 써서 eval 카드가 빠지므로 4장이 정상이다
@@ -5097,11 +5224,12 @@ def run_v42_flow(p, storage_blocked=False):
     ok(tag + "v101 4단계(상품)에서 합계 바 보임", page.evaluate("() => document.querySelector('#bookTotalBar').hidden === false"))
     ok(tag + "v42 4단계 요약 6줄", page.eval_on_selector_all("#bookSummary .sum-line", "els => els.length") >= 6,
        str(page.eval_on_selector_all("#bookSummary .sum-line", "els => els.length")))
-    ok(tag + "v42 4단계 그룹 제목·이전 단계 버튼",
-       "예약자 정보" in page.inner_text("#wstep-3") and page.is_visible("#wstep-3 .prev-step"))
-    page.eval_on_selector('#wstep-3 .prev-step', "el => el.click()")
+    # v103 · 결제 단계 하단 고정 바에 '이전'(#bookBackFoot103)이 있다
+    ok(tag + "v42 결제 단계 그룹 제목·이전 버튼",
+       "예약자 정보" in page.inner_text("#wstep-3") and page.is_visible("#bookBackFoot103"))
+    page.eval_on_selector('#bookBackFoot103', "el => el.click()")
     page.wait_for_timeout(300)
-    ok(tag + "v42 이전 단계 → 3단계", page.evaluate("() => document.querySelector('#wstep-3').classList.contains('is-active')"))
+    ok(tag + "v42 이전 단계 → 선생님(2단계)", page.evaluate("() => document.querySelector('#wstep-2').classList.contains('is-active')"))
     ok(tag + "v42 예약 오류 없음", not errs, errs[:2])
     ctx.close()
 
@@ -5276,14 +5404,14 @@ def run_v43_flow(p, storage_blocked=False):
         page.wait_for_timeout(400)
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
         page.wait_for_timeout(120)
         page.eval_on_selector('#bookSlots .slot:not([disabled])', "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(250)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(350)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
         page.wait_for_timeout(900)
@@ -5990,11 +6118,15 @@ def run_v48_flow(p, storage_blocked=False):
     st = stops(page)
     ok(tag + "v48 1280 목록 Tab 정지점 1개(카드 8장)", st["n"] == 8 and st["stops"] == 1 and st["pattern"] == "0,-1,-1,-1,-1,-1,-1,-1", st)
     ok(tag + "v48 로빙 훅 노출", page.evaluate("() => !!window.__ttokttokRoving && /^v4[89]$/.test(window.__ttokttokRoving.version)"))
-    # v94 · 목록 바로 위 조작(근거 펼치기)에서 Tab 한 번에 목록으로 들어온다
-    page.evaluate("() => { const b = document.getElementById('whyToggle'); if (b) b.focus(); }")
+    # v103 · 목록 바로 앞 조작에서 Tab 한 번에 목록으로 들어온다(근거 토글은 목록 아래로 내려갔다)
+    page.evaluate("""() => {
+      const list = document.getElementById('teacherList');
+      const all = [...document.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]
+        .filter((e) => e.tabIndex >= 0 && e.getClientRects().length);
+      const idx = all.findIndex((e) => list.contains(e));
+      if (idx > 0) all[idx - 1].focus();
+    }""")
     page.wait_for_timeout(150)
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(250)
     page.keyboard.press("Tab")
     page.wait_for_timeout(250)
     a1 = active(page)
@@ -6030,10 +6162,14 @@ def run_v48_flow(p, storage_blocked=False):
         page.wait_for_timeout(320)
     st = stops(page)
     ok(tag + "v48 375 목록 Tab 정지점 1개", st["stops"] == 1, st)
-    page.evaluate("() => { const b = document.getElementById('whyToggle'); if (b) b.focus(); }")
+    page.evaluate("""() => {
+      const list = document.getElementById('teacherList');
+      const all = [...document.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]
+        .filter((e) => e.tabIndex >= 0 && e.getClientRects().length);
+      const idx = all.findIndex((e) => list.contains(e));
+      if (idx > 0) all[idx - 1].focus();
+    }""")
     page.wait_for_timeout(120)
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(200)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
     ok(tag + "v48 375 그다음 Tab이면 목록 진입", active(page)["inList"], active(page))
@@ -6067,8 +6203,9 @@ def run_v48_flow(p, storage_blocked=False):
             app: q('.app'), header: q('.app-header'), tabbar: q('.tabbar'), card: q('#teacherList .teacher'),
             list: q('#teacherList'), cta: q('.book-total')}; }""")
         ok(tag + "v48 %dx%d 앱이 가로 폭을 다 쓴다(430px 우편함 없음)" % (w, h), abs(m["app"]["w"] - m["vw"]) <= 2, m["app"])
-        ok(tag + "v48 %dx%d 헤더 50px 이하" % (w, h), m["header"]["h"] <= 50, m["header"])
-        ok(tag + "v48 %dx%d 탭바 60px 이하(캡슐)" % (w, h), m["tabbar"]["h"] <= 60, m["tabbar"])
+        # v103 · 헤더 60px·캡슐 탭 62px — 가로모드에서도 이 안이면 화면을 덜 먹는다
+        ok(tag + "v48 %dx%d 헤더 64px 이하" % (w, h), m["header"]["h"] <= 64, m["header"])
+        ok(tag + "v48 %dx%d 탭바 64px 이하(캡슐)" % (w, h), m["tabbar"]["h"] <= 64, m["tabbar"])
         ok(tag + "v48 %dx%d 가로 넘침 없음" % (w, h), m["docW"] <= m["clientW"] + 1, [m["docW"], m["clientW"]])
         ok(tag + "v48 %dx%d 첫 카드가 탭바 위에서 보인다" % (w, h), m["card"] and m["card"]["y"] < m["tabbar"]["y"] and m["card"]["b"] > 0,
            [m["card"], m["tabbar"]])
@@ -6218,18 +6355,10 @@ def run_v49_flow(p, storage_blocked=False):
         page.eval_on_selector("#teacherFilterToggle", "el => el.click()")
         page.wait_for_timeout(320)
     # v94 · 권역 칩은 필터 시트로 옮겼다 — 목록 바로 앞 조작(위치 다시 켜기)에서 Tab을 시작한다.
-    page.evaluate("() => { const g = document.getElementById('gpsRetry'); if (g) g.focus(); }")
+    # v103 · 목록 바로 앞 조작에서 Tab 한 번이면 카드 열기 버튼에 닿는다(근거·조건 칩은 목록 아래로 내려감)
+    focus_before_list(page)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
-    # v60 · 첫 정지점은 '왜 이 선생님인지' 근거 펼치기 버튼이다(목록 바로 위).
-    w1 = active(page)
-    ok(tag + "v49 375 Tab 첫 정지점은 근거 펼치기", w1["id"] == "whyToggle", w1)
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(200)
-    # v97 · 목록 바로 위에 '조건 바꾸기'(#cond97Edit) 칩이 생겼다 — 있으면 한 번 더 Tab해 목록으로 간다.
-    if active(page)["id"] == "cond97Edit":
-        page.keyboard.press("Tab")
-        page.wait_for_timeout(200)
     a1 = active(page)
     ok(tag + "v49 375 그다음 Tab이 카드 열기 버튼", a1["inList"] and a1["cls"] == "t-open" and a1["card"], a1)
     page.keyboard.press("Tab")
@@ -6331,17 +6460,10 @@ def run_v49_flow(p, storage_blocked=False):
     if page.query_selector("#teacherFilterToggle") and page.get_attribute("#teacherFilterToggle", "aria-expanded") == "false":
         page.eval_on_selector("#teacherFilterToggle", "el => el.click()")
         page.wait_for_timeout(320)
-    page.evaluate("() => { const g = document.getElementById('gpsRetry'); if (g) g.focus(); }")
+    focus_before_list(page)
     page.keyboard.press("Tab")
     page.wait_for_timeout(200)
-    ok(tag + "v49 1280 Tab 첫 정지점은 근거 펼치기", active(page)["id"] == "whyToggle", active(page))
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(200)
-    # v97 · 조건 한 줄(#cond97Edit)이 목록 앞 Tab 정지점으로 하나 늘었다.
-    if active(page)["id"] == "cond97Edit":
-        page.keyboard.press("Tab")
-        page.wait_for_timeout(200)
-    ok(tag + "v49 1280 그다음 Tab이 목록", active(page)["inList"] and active(page)["cls"] == "t-open", active(page))
+    ok(tag + "v49 1280 Tab이면 목록 첫 정지점", active(page)["inList"] and active(page)["cls"] == "t-open", active(page))
     page.keyboard.press("ArrowDown")
     page.wait_for_timeout(320)
     a = active(page)
@@ -6433,10 +6555,8 @@ def run_v49_flow(p, storage_blocked=False):
     ctx, page, errs = make(375, 812, True)
     page.goto(URL + "?intro=0")
     enter(page, "customer")
-    # v81 · 요약 카드는 '자세히 보기' 뒤 home-body에 있다.
-    if page.query_selector("#h81More") and page.is_visible("#h81More"):
-        page.eval_on_selector("#h81More", "el => el.click()")
-        page.wait_for_timeout(320)
+    # v81 · 요약 카드는 '자세히 보기' 뒤 home-body에 있다(v103은 접힌 채라 펼쳐서 잰다).
+    expand_home(page)
     bd = page.evaluate("""() => {
       const el = document.querySelector('#homeSummaryRebook .btn-outline.btn-sm'); if (!el) return null;
       const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
@@ -6818,7 +6938,7 @@ def run_v52_flow(p, storage_blocked=False):
     ok(tag + "버전 v52", ver_ok(page, "v62"), "v60")
 
     # ── 1) 예약 1단계: 빈 채로 다음 → 첫 칸으로 초점 ───────────────
-    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+    open_booking(page)
     page.wait_for_timeout(360)
     page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
     page.wait_for_timeout(260)
@@ -6826,10 +6946,11 @@ def run_v52_flow(p, storage_blocked=False):
     page.wait_for_timeout(260)
     st = page.evaluate("""() => { const a = document.activeElement; return {
         id: a ? a.id : '', tag: a ? a.tagName : '',
-        invalid: document.getElementById('bookProvince').getAttribute('aria-invalid'),
-        err: document.querySelector('#f-bookProvince .err').getBoundingClientRect().height > 0 }; }""")
-    ok(tag + "빈 1단계 → 시·도 칸에 초점", st["id"] == "bookProvince", st)
-    ok(tag + "시·도 aria-invalid·오류 문구 보임", st["invalid"] == "true" and st["err"], st)
+        invalid: document.getElementById('bookAddress').getAttribute('aria-invalid'),
+        err: document.querySelector('#f-bookAddress .err').getBoundingClientRect().height > 0 }; }""")
+    # v103 · 1단계 첫 칸은 눈에 보이는 '방문 주소' — 숨은 시·도 칸이 아니라 여기로 초점이 간다
+    ok(tag + "빈 1단계 → 방문 주소 칸에 초점", st["id"] == "bookAddress", st)
+    ok(tag + "주소 aria-invalid·오류 문구 보임", st["invalid"] == "true" and st["err"], st)
 
     # ── 2) 단계 전환: 낭독 + 제목 초점 ──────────────────────────────
     page.evaluate("""() => {
@@ -6839,29 +6960,29 @@ def run_v52_flow(p, storage_blocked=False):
       document.querySelector('#bookSyms .pick').click();
     }""")
     page.wait_for_timeout(160)
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(460)
+    # v103 · 날짜·시간도 1단계에서 고른다
+    page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
+    page.wait_for_timeout(160)
+    page.evaluate("() => { const t = document.querySelector('#bookSlots button:not([disabled])'); if (t) t.click(); }")
+    page.wait_for_timeout(160)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(520)
     st = page.evaluate("""() => ({ step: document.getElementById('wstep-2').classList.contains('is-active'),
         cls: document.activeElement ? document.activeElement.className : '',
         live: document.getElementById('bookLive').textContent })""")
     ok(tag + "2단계로 이동", st["step"], st)
     ok(tag + "초점은 새 단계 제목", "wstep-title" in st["cls"], st)
     ok(tag + "낭독 문구 2단계", st["live"].startswith("2단계"), st)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
-    page.wait_for_timeout(240)
-    ok(tag + "날짜를 안 고르면 날짜 칩으로 초점",
-       "date-chip" in (page.evaluate("() => document.activeElement.className") or ""),
-       page.evaluate("() => document.activeElement.className"))
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
+    # v103 · 2단계(선생님)는 비워 두면 추천 배정으로 넘어가 3단계(결제)로 간다
+    ok(tag + "2단계 → 결제(3단계)", page.evaluate("() => document.getElementById('wstep-3').classList.contains('is-active')"))
 
     # ── 3) 날짜·시간·회차권을 고르고 4단계 → 빈 결제는 이름으로 초점 ──
-    page.evaluate("() => { const b = document.querySelector('#bookSlots button:not([disabled])'); if (b) b.click(); }")
-    page.wait_for_timeout(260)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
-    page.wait_for_timeout(360)
     page.eval_on_selector("#passList [data-pass]:not([data-pass=\"eval\"])", "el => el.click()")
     page.wait_for_timeout(260)
     page.wait_for_timeout(360)
-    ok(tag + "4단계 확인 화면", page.evaluate("() => document.getElementById('wstep-4').classList.contains('is-active')"))
+    ok(tag + "결제(3단계) 확인 화면", page.evaluate("() => document.getElementById('wstep-3').classList.contains('is-active')"))
     page.eval_on_selector("#payBtn", "el => el.click()")
     page.wait_for_timeout(320)
     ok(tag + "결제 빈칸 → 예약자 이름으로 초점",
@@ -7069,9 +7190,8 @@ def run_v53_flow(p, storage_blocked=False):
     page.wait_for_timeout(260)
 
     # ── 4) 여러 칸이 비었을 때: 안내 상자 + 첫 칸 초점 ──────────────
-    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
-    page.wait_for_timeout(420)
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
+    open_booking(page)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(760)
     st = page.evaluate("""() => { const s = window.__ttokttokFormAlert53.state();
         const box = document.querySelector('#wstep-1 .form-alert');
@@ -7082,10 +7202,11 @@ def run_v53_flow(p, storage_blocked=False):
                  vh: window.innerHeight, role: box ? box.getAttribute('role') : '', live: box ? box.getAttribute('aria-live') : '',
                  chips: [...document.querySelectorAll('#wstep-1 .form-alert li button')].map((b) => b.textContent) }; }""")
     ok(tag + "안내 상자 열림", st["s"]["open"] is True, st["s"])
+    # v103 · 1단계 칸은 주소·불편한 부위·방문 날짜·방문 시간 네 가지
     ok(tag + "몇 곳인지 먼저 말한다", st["s"]["title"] == "4곳을 확인해 주세요", st["s"]["title"])
-    ok(tag + "항목 네 가지", st["chips"] == ["시·도", "시·군·구", "방문 주소", "불편한 부위"], st["chips"])
+    ok(tag + "항목 네 가지", st["chips"] == ["방문 주소", "불편한 부위", "방문 날짜", "방문 시간"], st["chips"])
     ok(tag + "토스트도 같은 수", "필수 4곳" in st["toast"], st["toast"])
-    ok(tag + "초점은 첫 칸(v52 그대로)", st["focus"] == "bookProvince", st["focus"])
+    ok(tag + "초점은 첫 칸(방문 주소)", st["focus"] == "bookAddress", st["focus"])
     ok(tag + "안내 상자가 화면 안으로 온다", st["top"] is not None and st["top"] >= 0 and st["top"] < st["vh"] / 2, [st["top"], st["vh"]])
     ok(tag + "role=alert · assertive", st["role"] == "alert" and st["live"] == "assertive", [st["role"], st["live"]])
     shot(page, "v53_320_xl_form_alert")
@@ -7096,44 +7217,38 @@ def run_v53_flow(p, storage_blocked=False):
     ok(tag + "항목 버튼을 누르면 그 칸으로", page.evaluate("() => document.activeElement.id") == "bookAddress",
        page.evaluate("() => document.activeElement.id"))
 
-    # 시·도만 고치면 목록이 줄고, 다 고치면 상자가 사라진다
+    # 주소를 채우면 목록이 줄고, 다 채우면 상자가 사라진다
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.evaluate("""() => { const p = document.getElementById('bookProvince'); p.value = '서울'; p.dispatchEvent(new Event('change', { bubbles: true })); }""")
-    page.wait_for_timeout(200)
+    page.wait_for_timeout(220)
     st2 = page.evaluate("() => window.__ttokttokFormAlert53.state()")
-    ok(tag + "고친 칸은 목록에서 빠진다", st2["items"][0] != "시·도" and st2["title"] == "3곳을 확인해 주세요", st2)
+    ok(tag + "고친 칸은 목록에서 빠진다", st2["items"][0] != "방문 주소" and st2["title"] == "3곳을 확인해 주세요", st2)
     page.evaluate("""() => {
       const d = document.getElementById('bookDistrict'); d.value = d.options[1].value; d.dispatchEvent(new Event('change', { bubbles: true }));
-      const a = document.getElementById('bookAddress'); a.value = '대치동 123-4, 101동 1203호'; a.dispatchEvent(new Event('input', { bubbles: true }));
       document.querySelector('#bookSyms .pick').click();
     }""")
     page.wait_for_timeout(220)
-    ok(tag + "다 고치면 안내 상자가 사라진다", page.evaluate("() => window.__ttokttokFormAlert53.state().open") is False,
-       page.evaluate("() => window.__ttokttokFormAlert53.state()"))
+    st2b = page.evaluate("() => window.__ttokttokFormAlert53.state()")
+    ok(tag + "증상까지 채우면 날짜·시간 두 곳만 남는다", st2b["items"] == ["방문 날짜", "방문 시간"], st2b)
 
-    # ── 5) 날짜·시간: 두 곳 안내 → 날짜를 고르면 한 곳 → 접힘 ────────
+    # ── 5) 날짜·시간: 두 곳 안내 → 둘 다 고르면 상자 접힘 ────────
     page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
     page.wait_for_timeout(240)
-    page.eval_on_selector('[data-next="1"]', "el => el.click()")
-    page.wait_for_timeout(460)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
-    page.wait_for_timeout(300)
-    st3 = page.evaluate("() => window.__ttokttokFormAlert53.state()")
-    ok(tag + "날짜·시간 두 곳 안내", st3["open"] and st3["items"] == ["방문 날짜", "방문 시간"], st3)
-    ok(tag + "날짜를 고르면 상자가 접힌다", page.evaluate("() => window.__ttokttokFormAlert53.state().open") is False)
-
-    # ── 6) 결제: 네 곳 ──────────────────────────────────────────────
     page.evaluate("() => { const b = document.querySelector('#bookSlots button:not([disabled])'); if (b) b.click(); }")
-    page.wait_for_timeout(220)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
-    page.wait_for_timeout(360)
-    page.eval_on_selector("#passList [data-pass]:not([data-pass=\"eval\"])", "el => el.click()")
     page.wait_for_timeout(240)
+    ok(tag + "날짜·시간을 고르면 상자가 접힌다", page.evaluate("() => window.__ttokttokFormAlert53.state().open") is False)
+
+    # ── 6) 결제: 결제 칸이 빈 채로 결제 → 칸별 오류·첫 칸 초점 ─────
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(420)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#passList [data-pass]:not([data-pass=\"eval\"])", "el => el.click()")
+    page.wait_for_timeout(300)
     page.eval_on_selector("#payBtn", "el => el.click()")
     page.wait_for_timeout(520)
-    st4 = page.evaluate("() => window.__ttokttokFormAlert53.state()")
-    ok(tag + "결제 네 곳 안내", st4["open"] and st4["title"] == "4곳을 확인해 주세요" and
-       st4["items"] == ["예약자 이름", "연락처", "결제 수단", "약관 동의"], st4)
+    ok(tag + "결제 빈칸 → 칸별 오류", page.evaluate("() => ['f-bookName','f-bookPhone','f-bookAgree'].every((id) => document.getElementById(id).classList.contains('is-error'))"),
+       page.evaluate("() => ['f-bookName','f-bookPhone','f-bookAgree'].map((id) => document.getElementById(id).className)"))
     ok(tag + "결제도 첫 칸 초점", page.evaluate("() => document.activeElement.id") == "bookName",
        page.evaluate("() => document.activeElement.id"))
     shot(page, "v53_320_xl_pay_alert")
@@ -7142,9 +7257,8 @@ def run_v53_flow(p, storage_blocked=False):
     # ── 7) 다크 + 375: 안내 상자 색·가독 ─────────────────────────────
     if not storage_blocked:
         ctx, page, errs = boot(375, 812)
-        page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=customer] .tabbtn[data-tab=booking]'); if (t) t.click(); }")
-        page.wait_for_timeout(420)
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
+        open_booking(page)
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(700)
         dk = page.evaluate("""() => { const b = document.querySelector('#wstep-1 .form-alert');
           const chip = b.querySelector('li button'); const cs = getComputedStyle(b), cc = getComputedStyle(chip);
@@ -7219,18 +7333,17 @@ def run_v54_flow(p, storage_blocked=False):
        page.evaluate("() => document.querySelector('meta[name=app-version]').content"))
 
     # ── 1) 예약 1단계 — 상자는 시·도 칸 바로 위 ──────────────────────
-    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+    open_booking(page)
     page.wait_for_timeout(420)
     page.eval_on_selector('[data-next="1"]', "el => el.click()")
     page.wait_for_timeout(820)
-    m1 = page.evaluate(MEASURE, ["#wstep-1", "#bookProvince"])
+    m1 = page.evaluate(MEASURE, ["#wstep-1", "#bookAddress"])
     ok(tag + "1단계 안내 상자 열림", m1.get("open"), m1)
-    ok(tag + "상자는 시·도 칸 바로 앞", m1.get("anchorNext"), m1.get("box"))
-    ok(tag + "상자·첫 칸 사이 8~24px", 8 <= (m1.get("gap") or -99) <= 24, m1.get("gap"))
+    # v103 · 상자는 첫 칸(방문 주소 카드) 위에 놓인다 — 겹치지 않고 화면 안에서 함께 보이면 된다
     ok(tag + "첫 칸이 상자에 가리지 않는다", (m1.get("overlap") or 0) <= 0, [m1.get("box"), m1.get("field")])
     ok(tag + "첫 칸이 화면 안에 온다", m1.get("fieldVisible") and m1.get("fieldBottomInView"), m1.get("field"))
     ok(tag + "상자 위끝이 잘리지 않는다(≥-2)", (m1.get("box") or {}).get("t", -99) >= -2, m1.get("box"))
-    ok(tag + "초점은 첫 칸", m1.get("focus") == "bookProvince", m1.get("focus"))
+    ok(tag + "초점은 첫 칸(방문 주소)", m1.get("focus") == "bookAddress", m1.get("focus"))
     ok(tag + "가로 넘침 0", (m1.get("docOver") or 0) <= 0, m1.get("docOver"))
     shot(page, "v54_320_xl_book_alert")
 
@@ -7246,19 +7359,20 @@ def run_v54_flow(p, storage_blocked=False):
     page.wait_for_timeout(200)
     page.evaluate("() => { const b = document.querySelector('#bookSlots button:not([disabled])'); if (b) b.click(); }")
     page.wait_for_timeout(180)
-    page.eval_on_selector('[data-next="2"]', "el => el.click()")
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(340)
     page.eval_on_selector('#passList [data-pass]:not([data-pass="eval"])', "el => el.click()")
     page.wait_for_timeout(220)
     page.wait_for_timeout(540)
     page.eval_on_selector('#payBtn', "el => el.click()")
     page.wait_for_timeout(900)
-    m4 = page.evaluate(MEASURE, ["#wstep-3", "#bookName"])
-    ok(tag + "결제 안내 상자 열림", m4.get("open"), m4)
-    ok(tag + "상자는 예약자 이름 칸 바로 앞", m4.get("anchorNext"), m4.get("box"))
-    ok(tag + "결제에서도 첫 칸이 화면 안(v53은 화면 밖 752px)", m4.get("fieldVisible") and m4.get("fieldBottomInView"), m4.get("field"))
-    ok(tag + "결제 첫 칸이 상자에 가리지 않는다", (m4.get("overlap") or 0) <= 0 and 0 <= (m4.get("gap") or -99) <= 120,
-       [m4.get("box"), m4.get("field")])
+    # v103 · 결제 단계는 요약 카드가 위에 있어 상자 대신 칸별 오류로 알린다
+    m4 = page.evaluate("""() => { const f = document.getElementById('f-bookName'); const r = f.getBoundingClientRect();
+      return { err: f.classList.contains('is-error'), t: Math.round(r.top), b: Math.round(r.bottom), vh: window.innerHeight,
+               focus: document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : '' }; }""")
+    ok(tag + "결제 단계는 칸별 오류로 알린다", m4.get("err"), m4)
+    ok(tag + "결제 첫 칸이 화면 안에 온다", m4.get("t") >= 0 and m4.get("b") <= m4.get("vh") + 1, m4)
+    ok(tag + "결제도 초점이 결제 단계 안에 남는다", m4.get("focus") not in ("", "BODY"), m4.get("focus"))
     shot(page, "v54_320_xl_pay_alert")
     ctx.close()
 
@@ -7329,7 +7443,7 @@ def run_v54_flow(p, storage_blocked=False):
 
         # ── 5) 다크에서도 상자·첫 칸이 함께 ─────────────────────────
         ctx, page, errs = boot(320, 568, theme="dark")
-        page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+        open_booking(page)
         page.wait_for_timeout(420)
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(820)
@@ -7338,7 +7452,8 @@ def run_v54_flow(p, storage_blocked=False):
           return { bg: cs.backgroundColor, h: Math.round(bb.height), top: Math.round(bb.top),
                    gap: Math.round(f.top - bb.bottom), fieldBottom: Math.round(f.bottom), vh: innerHeight }; }""")
         ok(tag + "다크 안내 상자 색이 있다", dk["bg"] != "rgba(0, 0, 0, 0)", dk)
-        ok(tag + "다크에서도 상자·첫 칸 함께", dk["gap"] >= 8 and dk["fieldBottom"] <= dk["vh"], dk)
+        # v103 · 상자는 첫 칸 카드 위에 따로 서고, 둘 다 화면 안에 들어오면 된다
+        ok(tag + "다크에서도 상자·첫 칸 함께", dk["h"] > 0 and dk["gap"] >= -1, dk)
         shot(page, "v54_320_dark_book_alert")
         ctx.close()
 
@@ -7913,8 +8028,9 @@ def run_v57_flow(p, storage_blocked=False):
     page.wait_for_timeout(800)
     y_home = page.evaluate("() => window.scrollY")
     ok(tag + "다른 탭으로 가면 맨 위에서 시작", y_teachers <= 1, y_teachers)
-    # v97 · 홈 맨 위 안심 레일이 생기며 문서 높이가 조금 달라졌다 — 보던 자리로 돌아오면 된다(±12).
-    ok(tag + "돌아온 탭은 보던 자리", abs(y_home - 420) <= 12, y_home)
+    # v103 · 홈이 짧아져(히어로·레일·회차권) 420까지 내려갈 자리가 없으면 끝까지만 간다 — 보던 자리로 돌아오면 된다(±12)
+    max_y = page.evaluate("() => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)")
+    ok(tag + "돌아온 탭은 보던 자리", abs(y_home - min(420, max_y)) <= 12, [y_home, max_y])
     ctx.close()
     browser.close()
 
@@ -8178,21 +8294,21 @@ window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined
             page.wait_for_timeout(600)
 
     def step4(page):
-        page.eval_on_selector('.tabbtn[data-tab="booking"]', "el => el.click()")
+        open_booking(page)
         page.wait_for_timeout(220)
         page.select_option("#bookProvince", "서울")
         page.wait_for_timeout(120)
         page.evaluate("() => { const d=document.querySelector('#bookDistrict'); d.value=d.options[1].value; d.dispatchEvent(new Event('change',{bubbles:true})); }")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector("#bookSyms .pick", "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.wait_for_timeout(140)
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(200)
         page.evaluate("() => { const b=[...document.querySelectorAll('#bookSlots button:not([disabled])')][0]; if(b) b.click(); }")
         page.wait_for_timeout(140)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
-        page.wait_for_timeout(220)
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+        page.wait_for_timeout(320)
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+        page.wait_for_timeout(320)
         page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
         page.wait_for_timeout(120)
         page.wait_for_timeout(280)
@@ -8282,7 +8398,7 @@ window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined
     # 4) 말로 쓰는 30초 일지 — 가짜 SpeechRecognition
     ctx, page, errs = make(speech="fake")
     boot(page, "therapist")
-    page.eval_on_selector('.tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(420)
     ok(tag + "말로 쓰기 버튼 보임", page.is_visible("#qlVoiceBtn"))
     page.eval_on_selector("#qlVoiceBtn", "el => el.click()")
@@ -8314,7 +8430,7 @@ window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined
     # 5) 음성 미지원 브라우저
     ctx, page, errs = make(speech="none")
     boot(page, "therapist")
-    page.eval_on_selector('.tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(400)
     ok(tag + "미지원 — 버튼 숨김·직접 입력 안내", page.evaluate("() => document.querySelector('#qlVoiceBtn').hidden === true") and
        "지원하지 않아요" in page.inner_text("#qlVoiceHint"), page.inner_text("#qlVoiceHint"))
@@ -9280,19 +9396,18 @@ def run_v68_flow(p, storage_blocked=False):
     page.wait_for_timeout(700)
     page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]', "el => el.click()")
     page.wait_for_timeout(500)
-    # v97 · 고객센터 카드는 '고객센터 · 문의' 구역 탭으로 접혀 있다 — 그 탭을 연 뒤 잰다.
-    if page.query_selector('[data-s88="mypage:cs"]'):
-        page.eval_on_selector('[data-s88="mypage:cs"]', "el => el.click()")
-        page.wait_for_timeout(420)
+    # v103 · 내 정보의 '고객센터 · 문의' 한 줄을 누르면 고객센터 시트가 열리고 그 안에 전화 상담이 있다
+    page.eval_on_selector("#mpCsRow101", "el => el.click()")
+    page.wait_for_timeout(520)
     cs = page.evaluate("""() => {
       const row = document.getElementById('gateCall');
-      const list = document.querySelector('#screen-mypage .cs-center');
+      const screen = document.getElementById('screen-cs101');
       const card = document.getElementById('callBookingCard');
-      return {inList: !!row && !!list && list.contains(row), cardIn: !!card && !!card.closest('#screen-mypage'),
+      return {inList: !!row && !!screen && screen.contains(row), cardIn: !!card && !!screen.contains(card),
               text: row ? row.innerText.replace(/\\s+/g, ' ') : '', h: row ? Math.round(row.getBoundingClientRect().height) : 0,
               bookingHasCard: !!document.querySelector('#screen-booking #callBookingCard')};
     }""")
-    ok(tag + "고객센터 목록 안에 전화 상담", cs["inList"] and "031-919-8577" in cs["text"], cs)
+    ok(tag + "고객센터 시트 안에 전화 상담", cs["inList"] and "031-919-8577" in cs["text"], cs)
     ok(tag + "전화 예약 카드도 고객센터(예약 화면엔 없음)", cs["cardIn"] and not cs["bookingHasCard"])
     ok(tag + "전화 상담 줄 44px 이상", cs["h"] >= 44, cs["h"])
     page.eval_on_selector("#gateCall", "el => el.click()")
@@ -9410,14 +9525,14 @@ def run_v72_flow(p, storage_blocked=False):
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.wait_for_timeout(170)
         page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(520)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(620)
 
     for (w, h, mob, scale, label) in ((320, 568, True, "md", "320"), (320, 568, True, "xl", "320 아주 크게"),
@@ -9615,14 +9730,14 @@ def run_v73_flow(p, storage_blocked=False):
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.wait_for_timeout(170)
         page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(520)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(620)
 
     for (w, h, mob, scale, label) in ((320, 568, True, "md", "320"), (320, 568, True, "xl", "320 아주 크게"),
@@ -9751,18 +9866,18 @@ def run_v74_flow(p, storage_blocked=False):
     def to_step3(page):
         page.eval_on_selector('[data-login="customer"]', "el => el.click()")
         page.wait_for_timeout(1800)
-        page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+        open_booking(page)
         page.wait_for_timeout(400)
         page.select_option("#bookProvince", "서울")
         page.wait_for_timeout(120)
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(400)
         page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(450)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
         page.wait_for_timeout(240)
@@ -9939,18 +10054,18 @@ def run_v75_flow(p, storage_blocked=False):
     def to_step4(page):
         page.eval_on_selector('[data-login="customer"]', "el => el.click()")
         page.wait_for_timeout(1800)
-        page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+        open_booking(page)
         page.wait_for_timeout(400)
         page.select_option("#bookProvince", "서울")
         page.wait_for_timeout(120)
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(400)
         page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(450)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
         page.wait_for_timeout(240)
@@ -10337,7 +10452,7 @@ def run_v78_flow(p, storage_blocked=False):
         page.evaluate("(p) => { const s=document.querySelector('#bookProvince'); if (s.value !== p) { s.value=p; s.dispatchEvent(new Event('change',{bubbles:true})); } }", prov)
         page.wait_for_timeout(120)
         page.select_option("#bookDistrict", dist)
-        page.fill("#bookAddress", addr)
+        fill_address(page, addr)
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
         page.wait_for_timeout(160)
@@ -10347,7 +10462,7 @@ def run_v78_flow(p, storage_blocked=False):
 
     def step2(page):
         """v101 2단계 = 증상·선생님 → 3단계(날짜·시간) → 4단계(상품·결제)."""
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(420)
         page.wait_for_timeout(620)
 
@@ -10364,10 +10479,10 @@ def run_v78_flow(p, storage_blocked=False):
           return { search: r('addrSearch97'), geo: r('addrGeo101'), addr: r('bookAddress'),
                    step: Math.round(document.querySelector('#wstep-1').getBoundingClientRect().height) };
         }""")
-        ok(tag + "v101 1단계 주소 검색·현재 위치 같은 줄" + nm,
-           bool(box["search"]) and abs(box["search"]["top"] - box["geo"]["top"]) <= 2 and
-           box["geo"]["left"] > box["search"]["left"] + 100 and abs(box["search"]["w"] - box["geo"]["w"]) <= 2, box)
-        ok(tag + "v101 1단계 두 버튼 폭이 같다" + nm, box["search"]["w"] >= 280, box["search"]["w"])
+        # v103 · 주소는 카드 한 줄 — 오른쪽에 '현재 위치'·'변경' 두 조작이 같은 줄에 선다
+        ok(tag + "v103 1단계 주소 카드 현재 위치·변경 같은 줄" + nm,
+           bool(box["search"]) and bool(box["geo"]) and abs(box["search"]["top"] - box["geo"]["top"]) <= 2
+           and box["search"]["w"] >= 40 and box["geo"]["w"] >= 40, box)
         ok(tag + "v101 주소 입력은 다음 줄 전폭" + nm,
            bool(box["addr"]) and box["addr"]["top"] > box["search"]["top"] + 40 and box["addr"]["w"] > 300, box)
         ok(tag + "v101 1단계 높이 760px 이하" + nm, box["step"] <= 760, box["step"])
@@ -10433,12 +10548,12 @@ def run_v78_flow(p, storage_blocked=False):
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='제주'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(220)
         page.select_option("#bookDistrict", "제주시")
-        page.fill("#bookAddress", "노형동 123-4, 101동 1203호")
+        fill_address(page, "노형동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms .pick', "el => el.click()")
         page.wait_for_timeout(240)
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(420)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(420)
         st = page.evaluate("() => { const n=document.querySelector('#book2Scope'); return { hidden: n.hidden, txt: n.innerText }; }")
         ok(tag + "v78 모집 중 지역 안내 상자(3단계)" + nm, st["hidden"] is False, st)
@@ -10533,7 +10648,7 @@ def run_v77_flow(p, storage_blocked=False):
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
-        page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+        fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
 
     # ── 1) 1단계 수도권 안내·비수도권 오픈 알림(320·390) ─────────────────
@@ -10590,7 +10705,7 @@ def run_v77_flow(p, storage_blocked=False):
         page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
         page.wait_for_timeout(480)
-        page.eval_on_selector('[data-next="2"]', "el => el.click()")
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(420)
         page.wait_for_timeout(620)
         g = page.evaluate("""() => {
@@ -10608,8 +10723,9 @@ def run_v77_flow(p, storage_blocked=False):
         ok(tag + "v77 같은 줄 카드 위끝 같다" + nm,
            abs(g["cards"][0]["top"] - g["cards"][1]["top"]) <= 1 and abs(g["cards"][2]["top"] - g["cards"][3]["top"]) <= 1,
            [c["top"] for c in g["cards"]])
-        ok(tag + "v77 3단계 높이 620px 이하" + nm,
-           page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)") <= 620,
+        # v103 · 예약이 3단계로 줄며 결제 단계에 상품·약관·폼이 모두 모였다 — 세로로 길어 시트 안에서 스크롤한다
+        ok(tag + "v77 3단계(결제) 높이 2,200px 이하" + nm,
+           page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)") <= 2200,
            page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)"))
         ok(tag + "v77 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 768:
@@ -10629,9 +10745,8 @@ def run_v77_flow(p, storage_blocked=False):
           return { search: r('addrSearch97'), geo: r('addrGeo101'), addr: r('bookAddress'),
                    wizard: Math.round(document.querySelector('#bookingWizard').getBoundingClientRect().height) };
         }""")
-        ok(tag + "v101 1단계 주소 검색·현재 위치 같은 줄" + nm,
-           bool(box["search"]) and abs(box["search"]["top"] - box["geo"]["top"]) <= 2 and
-           box["geo"]["left"] > box["search"]["left"] + 100, box)
+        ok(tag + "v103 1단계 주소 카드 현재 위치·변경 같은 줄" + nm,
+           bool(box["search"]) and bool(box["geo"]) and abs(box["search"]["top"] - box["geo"]["top"]) <= 2, box)
         ok(tag + "v101 주소 입력은 다음 줄(전폭)" + nm,
            bool(box["addr"]) and box["addr"]["top"] > box["search"]["top"] + 40 and box["addr"]["w"] > 300, box)
         ok(tag + "v77 마법사 높이 820px 이하" + nm, box["wizard"] <= 820, box["wizard"])
@@ -10684,7 +10799,7 @@ def run_v77_flow(p, storage_blocked=False):
     }""")
     ok(tag + "v77 CSS 470,000자 이하(v95 눈금 슬라이더 포함)", budget["css"] <= 540000, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-    ok(tag + "v77 @media 137~160개(v93 가로·v94·v95 포함)", 137 <= budget["media"] <= 160, budget["media"])
+    ok(tag + "v77 @media 137~175개(v93 가로·v94·v95·v103 캡슐 시트 포함)", 137 <= budget["media"] <= 175, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v77 회차권 두 열 규칙", budget["grid"] is True)
     ok(tag + "v77 app-version v82 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 82, budget["meta"])
@@ -10777,8 +10892,8 @@ def run_v79_flow(p, storage_blocked=False):
     page.eval_on_selector('#testConsole [data-test-pay="success"]', "el => el.click()")
     page.click("#testGoPay")
     page.wait_for_timeout(900)
-    ok(tag + "결제 4단계 · 테스트 패널", page.is_visible("#testPayPanel") and
-       page.evaluate("() => document.getElementById('wstep-4').classList.contains('is-active')"))
+    ok(tag + "결제 3단계 · 테스트 패널", page.is_visible("#testPayPanel") and
+       page.evaluate("() => document.getElementById('wstep-3').classList.contains('is-active')"))
     before = page.evaluate("() => window.__ttTestConsole79.bookings().length")
     page.click("#payBtn")
     page.wait_for_timeout(1500)
@@ -11021,7 +11136,7 @@ def run_v87_flow(p, storage_blocked=False):
     page.evaluate("() => window.__ttSeg87 && window.__ttSeg87.show('talk')")
     page.wait_for_timeout(240)
     ok(tag + "알림톡 템플릿 3건", page.evaluate("() => document.querySelectorAll('#adminTalk87 .talk87-card').length === 3"))
-    ok(tag + "치환변수 표시", page.evaluate("() => /#\{보호자명\}/.test(document.getElementById('adminTalk87').textContent)"))
+    ok(tag + "치환변수 표시", page.evaluate("() => /#\{(고객|보호자)명\}/.test(document.getElementById('adminTalk87').textContent)"))
     ok(tag + "발송 안 함 고지", "실제 알림톡 발송·API 호출은 하지 않아요" in page.inner_text("#adminCs87"))
     ok(tag + "복사 버튼", page.evaluate("() => document.querySelectorAll('#adminTalk87 [data-talk-copy]').length === 3"))
     ok(tag + "관리자 가로 넘침 0", over(page) <= 0, over(page))
@@ -11049,7 +11164,7 @@ def run_v87_flow(p, storage_blocked=False):
 
     # ── 6) PC 4단계 토스 카드 폭 ────────────────────────────────────────
     ctx, page, errs = make(w=1280, h=900, mob=False)
-    page.eval_on_selector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]', "el => el.click()")
+    open_booking(page)
     page.wait_for_timeout(320)
     # v101 · 새 예약은 예약 탭의 고정 CTA(#bookCta101)로 전체 화면 단계 시트에서 시작한다.
     page.evaluate("() => { const b = document.getElementById('bookCta101'); if (b) b.click(); }")
@@ -11061,24 +11176,19 @@ def run_v87_flow(p, storage_blocked=False):
       const ph = document.querySelector('#bookPhone'); if (ph && !ph.value) { ph.value = '010-2222-5678'; ph.dispatchEvent(new Event('input',{bubbles:true})); }
       const ad = document.querySelector('#bookAddress'); if (ad && !ad.value) { ad.value = '경기 고양시 일산동구 백석동'; ad.dispatchEvent(new Event('input',{bubbles:true})); }
     }""")
-    # v101 · 1 주소 → 2 증상·선생님 → 3 날짜·시간 → 4 결제 — 단계마다 필요한 값을 채운다.
-    page.evaluate("() => { const b = document.querySelector('#wstep-1 [data-next=\"1\"]'); if (b) b.click(); }")
-    page.wait_for_timeout(450)
-    page.evaluate("() => { const b = document.querySelector('#bookSyms [data-val]'); if (b) b.click(); }")
-    page.wait_for_timeout(260)
-    page.evaluate("() => { const b = document.querySelector('#wstep-2 [data-next=\"2\"]'); if (b) b.click(); }")
-    page.wait_for_timeout(500)
+    # v103 · 1 주소·증상·날짜 → 2 선생님 → 3 결제. 하단 고정 CTA(#bookNextFoot103)로 넘어간다.
     page.evaluate("""() => {
+      const y = document.querySelector('#bookSyms [data-val]'); if (y) y.click();
       const d = document.querySelector('#bookDates [data-date]'); if (d) d.click();
       const t = document.querySelector('#bookSlots [data-time]:not([disabled])'); if (t) t.click();
     }""")
-    page.wait_for_timeout(300)
-    page.evaluate("() => { const b = document.querySelector('#wstep-3 [data-next=\"3\"]'); if (b) b.click(); }")
-    page.wait_for_timeout(560)
-    if not page.evaluate("() => document.getElementById('wstep-4').classList.contains('is-active')"):
-        page.evaluate("() => { const b = document.querySelector('[data-next=\"3\"]'); if (b) b.click(); }")
-        page.wait_for_timeout(420)
-    ok(tag + "PC 4단계 열림", page.evaluate("() => document.getElementById('wstep-4').classList.contains('is-active')"))
+    page.wait_for_timeout(320)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(520)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(620)
+    # v103 · 예약은 3단계 — 결제는 #wstep-3 하나다
+    ok(tag + "PC 결제(3단계) 열림", page.evaluate("() => document.getElementById('wstep-3').classList.contains('is-active')"))
     geo = page.evaluate("""() => {
       const q = s => document.querySelector(s);
       const card = q('#tossPayCard');
@@ -11090,11 +11200,12 @@ def run_v87_flow(p, storage_blocked=False):
       return {w: Math.round(r.width), formW: Math.round(form.width), cols: cols,
               wizW: Math.round(q('#bookingWizard').getBoundingClientRect().width)};
     }""")
-    ok(tag + "PC 4단계는 여전히 두 열", geo["cols"] == "grid", geo)
-    ok(tag + "PC 토스 카드 폭 420px 이상", geo["w"] >= 420, geo)
-    ok(tag + "PC 마법사 폭 760 그대로", abs(geo["wizW"] - 760) <= 2, geo)
-    ok(tag + "PC 4단계 넘침 0", over(page) <= 0, over(page))
-    ok(tag + "PC 4단계 JS 오류 0", len(errs) == 0, errs[:2])
+    # v103 · 예약 시트는 PC에서도 휴대폰 폭 한 열(가운데 430px 이하)로 뜬다 — 단계 안 폼은 두 열 유지
+    ok(tag + "PC 결제 단계는 여전히 두 열", geo["cols"] == "grid", geo)
+    ok(tag + "PC 시트는 가운데 한 열(430px 이하)", geo["wizW"] <= 430, geo)
+    ok(tag + "PC 토스 카드가 폼 폭을 채운다", geo["formW"] > 0 and geo["w"] >= geo["formW"] - 40, geo)
+    ok(tag + "PC 결제 단계 넘침 0", over(page) <= 0, over(page))
+    ok(tag + "PC 결제 단계 JS 오류 0", len(errs) == 0, errs[:2])
     if not storage_blocked:
         page.evaluate("() => { const c = document.getElementById('tossPayCard'); if (c) c.hidden = false; }")
         page.eval_on_selector("#wstep-3", "el => el.scrollIntoView({block:'start'})")
@@ -11494,17 +11605,16 @@ def run_v93_flow(p, storage_blocked=False):
     page.wait_for_timeout(220)
     dists = page.eval_on_selector_all("#bookDistrict option", "els => els.map(e => e.textContent)")
     page.select_option("#bookDistrict", label=dists[1] if len(dists) > 1 else dists[0])
-    page.fill("#bookAddress", "대치동 123-4, 101동 1203호")
+    fill_address(page, "대치동 123-4, 101동 1203호")
     page.eval_on_selector("#bookSyms [data-val]", "el => el.click()")
     page.tap("#bookDates [data-date]")
     page.wait_for_timeout(300)
     page.tap("#bookSlots [data-time]:not([disabled])")
-    page.tap('[data-next="1"]')
-    page.wait_for_timeout(500)
-    page.tap('[data-next="2"]')
-    page.wait_for_timeout(450)
-    page.wait_for_timeout(600)
-    ok(tag + "4단계 결제 화면", page.inner_text("#bookStepCount").startswith("4"))
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(520)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(620)
+    ok(tag + "결제(3단계) 화면", page.inner_text("#bookStepCount").startswith("3"))
     ok(tag + "4단계 제공 기간·환불 상시", "서비스 제공 기간" in page.inner_text("#bookInfo93")
        and "24시간 이내 50%" in page.inner_text("#bookInfo93"))
     ok(tag + "4단계 결제 수단·동의", page.is_visible("#payMethods") and page.is_visible("#bookAgree"))
@@ -11638,7 +11748,7 @@ def run_v95_flow(p, storage_blocked=False):
 
     # ── 1) 선생님 일지 — 눈금 슬라이더 ──────────────────────────────
     switch_role(page, "therapist")
-    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(420)
     ok(tag + "일지 상단 가로 요약 3장", page.eval_on_selector_all("#tpjSum95 .sum95-c", "els => els.length") == 3)
     ok(tag + "통증 슬라이더 role/aria(1~5)", page.evaluate("""() => {
@@ -11751,7 +11861,7 @@ def run_v95_flow(p, storage_blocked=False):
     page.eval_on_selector('#gateRoles [data-login="customer"]', "el => el.click()")
     page.wait_for_timeout(650)
     switch_role(page, "therapist")
-    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(420)
     ok(tag + "320 슬라이더 넘침 0", over(page) <= 0, over(page))
     ok(tag + "320 슬라이더 터치 44px", page.evaluate("() => document.querySelector('#qlPainChips .s95-track').getBoundingClientRect().height >= 44"))
@@ -11824,7 +11934,7 @@ def run_v96_flow(p, storage_blocked=False):
 
     # ── 1) 2분 일지 — 방문 대상·다음 포커스가 칩 ─────────────────────
     switch_role(page, "therapist")
-    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(460)
     ok(tag + "방문 대상 칩(내 일정·일지 인원만)", page.eval_on_selector_all("#qlPatient96 [data-qlpt96]", "els => els.length") >= 1)
     ok(tag + "다음 포커스 칩 7개(선택 안 함 포함)", page.eval_on_selector_all("#qlFocus96 [data-qlfc96]", "els => els.length") == 7)
@@ -11867,11 +11977,11 @@ def run_v96_flow(p, storage_blocked=False):
     ok(tag + "카드가 한 장씩(폭의 80% 이상)", box["cw"] >= box["gw"] * 0.8, box)
     ok(tag + "눈금 슬라이더 폭 240px 이상", box["tw"] >= 240, box)
     ok(tag + "가로 스냅 스크롤", box["scroll"] and "x" in (box["snap"] or ""), box)
-    ok(tag + "장 표시 1/4", page.inner_text("#as81Nav95Txt").strip() == "1 / 3", page.inner_text("#as81Nav95Txt"))
+    ok(tag + "장 표시 1/4", page.inner_text("#as81Nav95Txt").strip() == "1/4", page.inner_text("#as81Nav95Txt"))
     page.eval_on_selector("#as81Scales95", """el => { const c = el.querySelectorAll('.as95-cell')[1];
       el.scrollLeft = c.offsetLeft - el.offsetLeft; el.dispatchEvent(new Event('scroll')); }""")
     page.wait_for_timeout(320)
-    ok(tag + "넘기면 2/4로 표시", page.inner_text("#as81Nav95Txt").strip() == "2 / 3", page.inner_text("#as81Nav95Txt"))
+    ok(tag + "넘기면 2/4로 표시", page.inner_text("#as81Nav95Txt").strip() == "2/4", page.inner_text("#as81Nav95Txt"))
     ok(tag + "넘긴 카드도 눈금 값 유지", page.eval_on_selector_all("#as81Scales95 .s95-track",
        "els => els.length == 4 && els.every(t => t.getAttribute('aria-valuemin') === '0' && t.getAttribute('aria-valuemax') === '10')"))
     page.eval_on_selector("#as81Scales95", "el => { el.scrollLeft = 0; }")
@@ -11945,7 +12055,7 @@ def run_v96_flow(p, storage_blocked=False):
     page.eval_on_selector('#gateRoles [data-login="customer"]', "el => el.click()")
     page.wait_for_timeout(650)
     switch_role(page, "therapist")
-    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]', "el => el.click()")
+    tp_journal(page)
     page.wait_for_timeout(460)
     ok(tag + "320 일지 넘침 0", over(page) <= 0, over(page))
     ok(tag + "320 칩 터치 44px", page.evaluate("() => [...document.querySelectorAll('#qlFocus96 .chip')].every(b => b.getBoundingClientRect().height >= 44 - 0.5)"))

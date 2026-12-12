@@ -135,6 +135,10 @@ body.on-home #kakaoFab94,#screen-home .fab94{display:none!important}
   .tabbar{left:calc(50% - 203px);right:auto;width:406px;bottom:26px;border-radius:var(--r-pill)}
   .tabbar[data-mode="therapist"]{left:calc(50% - 203px)}
 }
+/* v103 · 태블릿·PC에서 캡슐 탭바가 작업면을 넘어 늘어나던 것 — 예전 !important 규칙보다 세게 한 번 더 못 박는다 */
+@media(min-width:520px){
+  nav.tabbar.tabbar94{left:calc(50% - 203px)!important;right:auto!important;width:406px!important;max-width:406px!important;transform:none!important;height:62px!important}
+}
 .tabbar .tabbtn{
   min-height:0;height:62px;padding:0;border-radius:0;gap:3px;
   font-size:var(--fs-11);font-weight:600;color:var(--ink-2);letter-spacing:-.01em;
@@ -155,11 +159,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 #screen-teachers .page-head{display:none}
 #screen-teachers .t94-head{display:none}
 #screen-teachers .t94-head-row{display:none}
-.d3-find-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 2px}
-.d3-find-head h1{margin:0;font-size:var(--fs-20);line-height:1.4;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
-.d3-count{display:flex;align-items:baseline;gap:6px;margin:22px 2px 4px}
-.d3-count b{font-size:var(--fs-32);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.d3-count span{font-size:var(--fs-14);font-weight:600;color:var(--ink-2-strong)}
 
 /* ---------- E. 시트 공통 ---------- */
 .sheet,.sheet.gate-sheet{border-radius:var(--d3-sheet) var(--d3-sheet) 0 0}
@@ -200,21 +199,8 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 .bsheet101 .bk-progress{display:none}
 .bsheet101-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 20px 0}
 .bsheet101 .wstep.is-active{padding-bottom:0}
-.bsheet101 .wstep-title{display:none}
+.bsheet101 .wstep-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .bsheet101 .wstep-sub{display:none}
-.wstep-foot{
-  flex:none;display:flex;gap:8px;padding:12px 20px calc(20px + env(safe-area-inset-bottom));
-  background:var(--surface);
-}
-.wstep-foot .d3-next{
-  flex:1 1 auto;height:56px;border:0;border-radius:var(--d3-btn);background:var(--cta);color:var(--on-dark);
-  font-size:var(--fs-17);font-weight:800;letter-spacing:-.02em;
-}
-.wstep-foot .d3-back{
-  flex:0 0 84px;height:56px;border:0;border-radius:var(--d3-btn);background:var(--bg);
-  color:var(--ink-2-strong);font-size:var(--fs-15);font-weight:700;
-}
-.wstep-foot .d3-next:disabled{opacity:.4}
 .d3-sec{margin:22px 2px 10px;font-size:var(--fs-16);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .d3-addr{
   display:flex;align-items:center;gap:12px;width:100%;padding:15px;border:0;border-radius:var(--d3-btn);
@@ -254,7 +240,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 /* ---------- G. 예약 3단계 — 남은 조각 ---------- */
 .d3-card-flat{background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important}
 .d3-datecard{padding:0}
-.d3-fine{margin:10px 2px 0;font-size:var(--fs-12);color:var(--ink-2-strong)}
 #wstep-1 #bookScopeNote{margin-top:10px}
 #wstep-1 .b101-saved{margin-top:10px}
 #wstep-1 .b101-addrfield{margin-top:12px}
@@ -262,12 +247,7 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
   min-height:48px;border:0;border-radius:var(--d3-btn);background:var(--bg);
   font-size:var(--fs-15);color:var(--ink);padding:0 14px;
 }
-#wstep-1 .b101-addr-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .is-hidden103{display:none!important}
-#wstep-1 .b101-addr-actions .btn{
-  min-height:44px;border:0;border-radius:var(--d3-chip);background:var(--surface);box-shadow:var(--d3-shadow);
-  font-size:var(--fs-14);font-weight:600;color:var(--ink-2-strong);
-}
 #wstep-1 .b101-mapfold{margin-top:10px}
 .d3-tlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .d3-trow{
@@ -301,7 +281,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 #wstep-1 .b101-scolead{display:none}
 #wstep-1 .b101-mapfold{display:none}
 #wstep-1 .b101-region{margin:8px 2px 0}
-#wstep-1 .b101-addr-actions .btn{background:transparent;box-shadow:none;min-height:40px;color:var(--brand-ink);font-weight:700}
 #wstep-1 .b101-saved{margin-top:6px}
 #wstep-1 #bookScopeNote{margin-top:8px}
 
@@ -379,6 +358,8 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 .d3-preview.is-warn b,.d3-preview.is-warn span{color:var(--ink-amber-2)}
 
 /* 탭·필터 선택 = 검정(시안) — 파랑 알약 금지 */
+#tpPatFilter103{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+#tpPatFilter103 .chip{width:100%;padding:0 6px}
 #tpPatFilter103 .chip.is-on{background:var(--ink)!important;color:var(--on-dark)!important;border-color:var(--ink)!important}
 nav.tabbar .tabbtn.is-active .tab-ico{background:none!important}
 

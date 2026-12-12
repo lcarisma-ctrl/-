@@ -158,7 +158,11 @@ async function run() {
   ad.value = '대치동 123-4 101동 1203호'; ad.dispatchEvent(new w.Event('input', { bubbles: true }));
   const pick = $('#bookSyms .pick'); if (pick) click(pick);
   await sleep(80);
-  click($('button[data-next="1"]'));
+  /* v103 · 1단계에서 날짜·시간까지 골라야 넘어간다 */
+  if ($('#bookDates .date-chip')) click($('#bookDates .date-chip'));
+  await sleep(80);
+  if ($$('#bookSlots .slot').filter((b) => !b.disabled)[0]) click($$('#bookSlots .slot').filter((b) => !b.disabled)[0]);
+  click($('#bookNextFoot103'));
   await sleep(200);
   ok('I3 2단계로 넘어간다(2/4)', $('#bookStepCount').textContent.trim() === '2 / 3', $('#bookStepCount').textContent);
   ok('I4 앞으로 방향 표시', G().stepDir() === 'fwd', G().stepDir());
@@ -179,7 +183,7 @@ async function run() {
     [PR && PR.settlementConfirmDays, M && M.settlementRuleText]);
   ok('J3 시드 예약 그대로', $$('[data-resv-no], #homeSummaryNext').some((el) => (el.textContent || '').indexOf('TT-261021-7302') > -1) ||
     (doc.body.innerHTML.indexOf('TT-261021-7302') > -1));
-  ok('J4 결제·예약 기능 그대로(예약 다음 버튼 3개·단계 4개)', $$('#bookSheet101 [data-next]').length === 3 && $$("#bookingWizard .wstep").length === 4, $$('#bookSheet101 [data-next]').length);
+  ok('J4 결제·예약 기능 그대로(예약 3단계·하단 다음 버튼)', $$("#bookingWizard .wstep").length === 3 && !!$('#bookNextFoot103') && $$('#bookNextFoot103').length === 1, $$('#bookSheet101 [data-next]').length);
 
   /* ── 11) 설정 — 톱니바퀴 진입점과 한곳에 모은 화면 표시·계정·안내 ───────── */
   const gear = $('#mpSettings');

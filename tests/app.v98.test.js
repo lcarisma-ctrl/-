@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v102/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v103/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');

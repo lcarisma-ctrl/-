@@ -101,7 +101,7 @@ async function run() {
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   ok('B2 예산 여유 5,000자 이상(v99 상한 540,000)', 540000 - STYLE.length >= 5000, 540000 - STYLE.length);
   // v92 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~160)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=160;})(),
+  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~170 · v103 캡슐 시트 대응)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=170;})(),
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',

@@ -112,6 +112,9 @@ async function run() {
   bd.querySelector('#bookAddress').value = '노형동 123-4';
   bd.querySelector('#bookAddress').dispatchEvent(new bd.defaultView.Event('input', { bubbles: true }));
   click(bd.querySelector('#bookSyms [data-val="뇌졸중·신경계 재활"]'));
+  bd.querySelector('#bookDates .date-chip') && click(bd.querySelector('#bookDates .date-chip'));
+  await sleep(80);
+  const _sl = bd.querySelector('#bookSlots .slot:not([disabled])'); if (_sl) click(_sl);
   click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   const s2 = B.window.__ttokttokModel.step2Scope();
@@ -125,6 +128,8 @@ async function run() {
       click(bd.querySelector('#bookDates .date-chip'));
       await sleep(60);
       click(bd.querySelector('#bookSlots .slot:not([disabled])'));
+      click(bd.querySelector('#bookNextFoot103'));
+      await sleep(180);
       click(bd.querySelector('#bookNextFoot103'));
       await sleep(180);
       return bd.querySelector('#wstep-3').classList.contains('is-active');

@@ -8,3 +8,6 @@ preview/
 __pycache__/
 .DS_Store
 .deploy85/
+
+.qa/
+tests/ui_rules_report.json

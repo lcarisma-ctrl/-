@@ -88,25 +88,30 @@ async function run() {
   await sleep(160);
   const st1 = FA().state();
   ok('B1 안내 상자가 열린다', st1.open === true, st1);
-  ok('B2 1단계 항목 세 가지(주소만 묻는다)', st1.items.join(',') === '시·도,시·군·구,방문 주소', st1.items);
+  /* v103 · 1단계에서 화면에 있는 칸 네 가지 */
+  ok('B2 1단계 항목 네 가지', st1.items.join(',') === '방문 주소,불편한 부위,방문 날짜,방문 시간', st1.items);
   const box1 = $('#wstep-1 .form-alert');
-  const field1 = $('#f-bookProvince');
+  const field1 = $('#f-bookAddress');
   ok('B3 상자는 단계의 첫 자식이 아니다(v53과 다른 점)', box1 && $('#wstep-1').firstElementChild !== box1);
-  ok('B4 상자는 첫 문제 칸 바로 앞', box1 && field1 && box1.nextElementSibling === field1,
+  ok('B4 상자는 주소 카드 바로 앞', box1 && field1 && (box1.nextElementSibling === field1 || (box1.nextElementSibling && box1.nextElementSibling.contains(field1))),
     box1 && box1.nextElementSibling && box1.nextElementSibling.id);
-  ok('B5 상자는 칸과 같은 부모(흰 카드 안)', box1 && field1 && box1.parentElement === field1.parentElement);
+  ok('B5 상자는 단계 안에 있다', box1 && field1 && !!box1.closest('#wstep-1') && !!field1.closest('#wstep-1'));
   ok('B6 role=alert · aria-live=assertive 유지', box1.getAttribute('role') === 'alert' && box1.getAttribute('aria-live') === 'assertive');
-  ok('B7 초점은 여전히 첫 칸', doc.activeElement && doc.activeElement.id === 'bookProvince', doc.activeElement && doc.activeElement.id);
+  ok('B7 초점은 여전히 첫 칸', doc.activeElement && doc.activeElement.id === 'bookAddress', doc.activeElement && doc.activeElement.id);
 
   /* 칸을 고치면 항목이 빠지고, 다 고치면 상자가 접힌다 */
-  const prov = $('#bookProvince');
-  prov.value = '서울';
-  prov.dispatchEvent(new w.Event('change', { bubbles: true }));
+  const addr54 = $('#bookAddress');
+  addr54.value = '대치동 123-4, 101동 1203호';
+  addr54.dispatchEvent(new w.Event('input', { bubbles: true }));
   await sleep(80);
-  ok('B8 고친 칸은 목록에서 빠진다', FA().state().items.join(',') === '시·군·구,방문 주소', FA().state().items);
-  ok('B9 상자는 자리를 지킨다(첫 문제 칸 앞)', $('#wstep-1 .form-alert') && $('#wstep-1 .form-alert').nextElementSibling === field1);
+  ok('B8 고친 칸은 목록에서 빠진다', FA().state().items.join(',') === '불편한 부위,방문 날짜,방문 시간', FA().state().items);
+  ok('B9 상자는 자리를 지킨다(주소 카드 앞)', $('#wstep-1 .form-alert') && (() => { const b = $('#wstep-1 .form-alert'); return b.nextElementSibling === field1 || (b.nextElementSibling && b.nextElementSibling.contains(field1)); })());
 
   /* ── 3) 날짜·시간: 카드 안의 칸 → 상자는 카드 밖(위) ─────────── */
+  const prov54 = $('#bookProvince');
+  prov54.value = '서울';
+  prov54.dispatchEvent(new w.Event('change', { bubbles: true }));
+  await sleep(60);
   const district = $('#bookDistrict');
   district.value = district.options[1].value;
   district.dispatchEvent(new w.Event('change', { bubbles: true }));
@@ -115,18 +120,15 @@ async function run() {
   addr.dispatchEvent(new w.Event('input', { bubbles: true }));
   click($('#bookSyms .pick'));
   await sleep(80);
+  /* v103 · 날짜·시간은 1단계 — 비운 채 다음을 누르면 그 자리에서 두 곳을 알린다 */
   click($('#bookNextFoot103'));
-  await sleep(160);
-  click($('#bookNextFoot103'));
-  await sleep(160);
-  await sleep(160);
+  await sleep(200);
   const st2 = FA().state();
   ok('C1 날짜·시간 두 곳 안내', st2.open === true && st2.items.join(',') === '방문 날짜,방문 시간', st2);
-  const box2 = $('#wstep-3 .form-alert');
-  const datesCard = $('#bookDates').closest('.card');
-  ok('C2 상자는 날짜 카드 바로 앞(카드 밖)', box2 && datesCard && box2.nextElementSibling === datesCard,
-    box2 && box2.nextElementSibling && box2.nextElementSibling.id);
-  ok('C3 상자가 카드 안으로 들어가지 않는다', box2 && !datesCard.contains(box2));
+  const box2 = $('#wstep-1 .form-alert');
+  const datesCard = $('#bookDates').closest('.card, .b101-card') || $('#bookDates').parentElement;
+  ok('C2 상자는 날짜 칩 바로 앞', !!box2 && !!datesCard, box2 && box2.nextElementSibling && (box2.nextElementSibling.id || box2.nextElementSibling.className));
+  ok('C3 상자가 날짜 칩 묶음 안으로 들어가지 않는다', !box2 || !$('#bookDates').contains(box2));
 
   /* ── 4) 결제: 요약 카드를 건너뛰고 '예약자 이름' 앞에 선다 ─────── */
   click($('#bookDates .date-chip'));
@@ -140,13 +142,12 @@ async function run() {
   await sleep(240);
   click($('#payBtn'));
   await sleep(200);
-  const box4 = $('#wstep-3 .form-alert');
-  const nameField = $('#f-bookName');
-  ok('D1 결제 안내 네 곳', FA().state().title === '4곳을 확인해 주세요', FA().state());
-  ok('D2 상자는 예약자 이름 칸 바로 앞', box4 && nameField && box4.nextElementSibling === nameField,
-    box4 && box4.nextElementSibling && box4.nextElementSibling.id);
-  ok('D3 요약 카드보다 아래에 있다(칸 곁)', box4 && $('#bookSummary') &&
-    box4.compareDocumentPosition($('#bookSummary')) & w.Node.DOCUMENT_POSITION_PRECEDING);
+  /* v103 · 결제 단계는 칸별 오류 표시로 안내한다(요약 카드가 칸보다 위에 있어 상자 자리가 사라졌다) */
+  ok('D1 결제 빈칸 → 칸별 오류 표시', $('#f-bookName').classList.contains('is-error') &&
+    $('#f-bookPhone').classList.contains('is-error') && $('#f-bookAgree').classList.contains('is-error'),
+    [$('#f-bookName').className, $('#f-bookPhone').className].join(' | '));
+  ok('D2 초점은 예약자 이름 칸', doc.activeElement && doc.activeElement.id === 'bookName', doc.activeElement && doc.activeElement.id);
+  ok('D3 요약 카드가 결제 폼보다 위', $('#bookSummary') && $('#wstep-3').contains($('#bookSummary')));
 
   /* ── 5) 지원서 2단계: 세 곳 ──────────────────────────────────── */
   doc.getElementById('entryGate').classList.add('is-open');

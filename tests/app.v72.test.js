@@ -131,7 +131,7 @@ async function run() {
   ok('C4 3단계 아래 여백이 합계 바보다 크다', Math.max.apply(null, (CSS.match(/#wstep-3\{padding-bottom:(\d+)px\}/g) || ['0']).map((s) => parseInt(s.replace(/\D/g, ''), 10)) || [0]) >= 84);
   ok('C5 합계 바가 떠 있을 때 화면 아래 214px 확보', /#screen-booking\.has-total\{padding-bottom:214px\}/.test(CSS));
   /* v101 · 단계 순서가 바뀌어(1 주소→2 증상·선생님→3 날짜·시간→4 상품·결제) 합계 바는 상품·결제 단계인 4단계에서만 뜬다. */
-  ok('C6 합계 바는 상품·결제 단계(4단계)에서만', /var showBar = !!\(p && bk\.step === 4\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML));
+  ok('C6 합계 바는 결제 단계(3단계)에서만', /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML));
 
   /* 실제로 회차권을 골랐을 때의 화면 동작(보정·바 노출)은 실브라우저 E2E(v72)가 본다.
      여기서는 회차권 4종의 금액이 그대로인지만 고정한다. */

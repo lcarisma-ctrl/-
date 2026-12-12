@@ -118,8 +118,8 @@ async function run() {
   ok('D2 왼쪽 = 요약 + 동의서', !!left && !!left.querySelector('#bookSummary') && !!left.querySelector('#bookConsentCard'));
   ok('D3 오른쪽 = 예약자 정보 폼', !!right && !!right.querySelector('.form'));
   ok('D4 결제 버튼은 오른쪽 열 안', !!right && !!right.querySelector('#payBtn') && !!right.querySelector('#totalAmount'));
-  ok('D5 제목·부제는 두 열 위', !!wstep4 && wstep4.querySelector('.wstep-title').parentNode === wstep4 &&
-    wstep4.querySelector('.wstep-sub').parentNode === wstep4);
+  ok('D5 제목은 두 열 위(부제는 v103에서 화면에서 걷음)', !!wstep4 && !!wstep4.querySelector('.wstep-title') &&
+    wstep4.querySelector('.wstep-title').parentNode === (wstep4.querySelector('.wiz4-cols') ? wstep4 : wstep4));
   ok('D6 두 열은 1024px 이상에서만', /@media\(min-width:1024px\)\{\.wiz4-cols\{display:grid/.test(near(CSS)));
   ok('D7 좁은 화면은 한 열(그리드 규칙 밖)', !/@media\(max-width:1023px\)[\s\S]{0,200}\.wiz4-cols/.test(near(CSS).slice(0, 40000)));
   const gridRule = near(blockOf('.wiz4-cols{display:grid', 260));
@@ -147,9 +147,9 @@ async function run() {
   await sleep(250);
   const passes = Array.from(d.querySelectorAll('#passList [data-pass]'));
   ok('F1 회차권 네 장', passes.length === 4, passes.map((e) => e.getAttribute('data-pass')));
-  ok('F2 합계 바는 3단계에서만 뜬다(고른 카드 기준)', (function () {
+  ok('F2 합계 바는 결제(3단계)에서만 뜬다(고른 카드 기준)', (function () {
     click(passes[2]);
-    return /var showBar = !!\(p && bk\.step === 4\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML) &&
+    return /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML) &&
       !!d.querySelector('#passList .pass.is-on');
   })());
   ok('F3 마지막 카드를 기준으로 올리는 v73 보정 유지', /var cards = document\.querySelectorAll\('#passList \.pass'\)/.test(HTML) &&

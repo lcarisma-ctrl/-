@@ -2613,9 +2613,8 @@ p,h1,h2,h3,li,span,b,strong,small,button,label,td,th{
 #bookSummary .sum-line > b{flex:1;font-size:var(--t-body);line-height:1.45;font-variant-numeric:tabular-nums}
 .form-group-title{font-size:var(--t-meta);font-weight:800;color:var(--text-caption);
   letter-spacing:.01em;margin:0 0 8px}
-#wstep-4 .field > label{font-size:var(--t-meta)}
-#wstep-4 .total b{font-variant-numeric:tabular-nums}
-.prev-step{margin-top:12px;min-height:46px;font-size:var(--t-meta);border-radius:13px}
+#wstep-3 .field > label{font-size:var(--t-meta)}
+#wstep-3 .total b{font-variant-numeric:tabular-nums}
 
 /* ───
    v42 · 3. 관리자 콘솔 표 — 열 폭 고정·숫자 우측 정렬·배지 한 줄
@@ -3630,10 +3629,10 @@ html,body{min-height:100vh;min-height:100dvh}
 }
 
 /* 27-5. 다듬기 — 예약 4단계·일지 카드의 위계(여백·구분선만, 색·글자 크기 불변) */
-#wstep-4 .sum-card{border:1px solid var(--card-line);box-shadow:none}
-#wstep-4 .form-group-title{position:relative;margin-top:16px;padding-top:14px}
-#wstep-4 .form-group-title::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--divider)}
-#wstep-4 .total{margin-top:14px;padding-top:13px;border-top:1px solid var(--divider)}
+#wstep-3 .sum-card{border:1px solid var(--card-line);box-shadow:none}
+#wstep-3 .form-group-title{position:relative;margin-top:16px;padding-top:14px}
+#wstep-3 .form-group-title::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--divider)}
+#wstep-3 .total{margin-top:14px;padding-top:13px;border-top:1px solid var(--divider)}
 #bookConsentCard + .form{margin-top:14px}
 #journalSideCol > .card + .card,#journalSideCol > .card + #journalReeval{margin-top:10px}
 #weeklyCard .card-head,#journalLatestCard .card-head{padding-bottom:8px;border-bottom:1px solid var(--divider)}
@@ -4750,10 +4749,10 @@ html[data-textsize] .sheet-head.has-rate .sheet-rating{grid-row:3}
   .wiz4-right .form>*{grid-column:1/-1;min-width:0}
   .wiz4-right .form>#f-bookName{grid-column:1/2;grid-row:2}
   .wiz4-right .form>#f-bookPhone{grid-column:2/3;grid-row:2}
-  #wstep-4 .wiz4-right .form-group-title{margin-top:0;padding-top:0}
-  #wstep-4 .wiz4-right .form-group-title::before{display:none}
-  #wstep-4 .wiz4-right .field{margin-bottom:14px}
-  #wstep-4.is-active > .wstep-sub{margin-bottom:16px}
+  #wstep-3 .wiz4-right .form-group-title{margin-top:0;padding-top:0}
+  #wstep-3 .wiz4-right .form-group-title::before{display:none}
+  #wstep-3 .wiz4-right .field{margin-bottom:14px}
+  #wstep-3.is-active > .wstep-sub{margin-bottom:16px}
 }
 /* 40-3·4. 320·큰 글씨에서 평점이 다음 줄로 내려가면 회색 상자를 벗고(빈 상자·넘침),
            카드 꼬리는 링크 한 줄 + 안내 다음 줄.
@@ -5682,11 +5681,11 @@ body.mode-guest .guest-bar .btn{background:var(--v83-cta-bg)!important;color:var
 /* 6) PC(1024px 이상) 4단계 — 오른쪽 열을 넓혀 토스 위젯이 답답하지 않게.
       마법사 폭(760)은 그대로 두고 두 열 비율만 바꾼다(왼쪽 요약·동의 / 오른쪽 예약자·결제). */
 @media(min-width:1024px){
-  #wstep-4 .wiz4-cols{grid-template-columns:minmax(0,.54fr) minmax(0,1fr)}
-  #wstep-4 .t85-wrap{padding:0}
+  #wstep-3 .wiz4-cols{grid-template-columns:minmax(0,.54fr) minmax(0,1fr)}
+  #wstep-3 .t85-wrap{padding:0}
 }
 @media(min-width:1200px){
-  #wstep-4 .wiz4-cols{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
+  #wstep-3 .wiz4-cols{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
 }
 
 /* ═══ */
@@ -6940,24 +6939,23 @@ body.on-mypage .fab94{display:none}
 #screen-booking #wstep-2 .fine{font-size:var(--fs-11h);color:var(--ink-caption)}
 
 /* 8) 4단계 — 요약·동의·예약자 정보를 흰 카드로 나누고, 안내 문단은 작게 */
-#screen-booking #wstep-4 .sum-card{padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card);font-size:var(--fs-13)}
-#screen-booking #wstep-4 .fee-preview{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
-#screen-booking #wstep-4 .consent-card{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
-#screen-booking #wstep-4 .consent-card .card-head h2{font-size:var(--fs-15);font-weight:600}
-#screen-booking #wstep-4 .cc-line{font-size:var(--fs-12);color:var(--ink-caption)}
-#screen-booking #wstep-4 .wiz4-right>.form{padding:16px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
-#screen-booking #wstep-4 .form-group-title{font-size:var(--fs-15);font-weight:600;margin-bottom:2px}
-#screen-booking #wstep-4 .field label{font-size:var(--fs-12);font-weight:600;color:var(--ink-caption)}
-#screen-booking #wstep-4 .input{min-height:50px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-15)}
-#screen-booking #wstep-4 .pays{gap:6px}
-#screen-booking #wstep-4 .pay{min-height:48px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-13);font-weight:600}
-#screen-booking #wstep-4 .pay.is-on{background:var(--ink);color:var(--on-dark)}
-#screen-booking #wstep-4 .as81-opt-block{margin:12px 0 4px;padding:12px 12px 2px;border:0;border-radius:14px;background:var(--surface-2)}
-#screen-booking #wstep-4 .total{margin:14px 0 4px;padding-top:12px;border-top:0}
-#screen-booking #wstep-4 .total b{font-size:var(--fs-24);font-weight:700;letter-spacing:-.03em}
-#screen-booking #wstep-4 .pay-note{margin-top:8px;font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption)}
-#screen-booking #wstep-4 .prev-step{margin-top:8px}
-
+#screen-booking #wstep-3 .sum-card{padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card);font-size:var(--fs-13)}
+#screen-booking #wstep-3 .fee-preview{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-3 .consent-card{margin-top:8px;padding:14px 16px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-3 .consent-card .card-head h2{font-size:var(--fs-15);font-weight:600}
+#screen-booking #wstep-3 .cc-line{font-size:var(--fs-12);color:var(--ink-caption)}
+#screen-booking #wstep-3 .wiz4-right>.form{padding:16px;border-radius:20px;background:var(--surface);box-shadow:var(--sh-card)}
+#screen-booking #wstep-3 .form-group-title{font-size:var(--fs-15);font-weight:600;margin-bottom:2px}
+#screen-booking #wstep-3 .field label{font-size:var(--fs-12);font-weight:600;color:var(--ink-caption)}
+#screen-booking #wstep-3 .input{min-height:50px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-15)}
+#screen-booking #wstep-3 .pays{gap:6px}
+#screen-booking #wstep-3 .pay{min-height:48px;border:0;border-radius:12px;background:var(--surface-3);font-size:var(--fs-13);font-weight:600}
+#screen-booking #wstep-3 .pay.is-on{background:var(--ink);color:var(--on-dark)}
+#screen-booking #wstep-3 .as81-opt-block{margin:12px 0 4px;padding:12px 12px 2px;border:0;border-radius:14px;background:var(--surface-2)}
+#screen-booking #wstep-3 .total{margin:14px 0 4px;padding-top:12px;border-top:0}
+#screen-booking #wstep-3 .total b{font-size:var(--fs-24);font-weight:700;letter-spacing:-.03em}
+#screen-booking #wstep-3 .pay-note{margin-top:8px;font-size:var(--fs-11h);line-height:1.5;color:var(--ink-caption)}
+#screen-booking #wstep-3 
 /* 보조 안내는 화면 아래 작은 글씨로 — 카드 두 장이 본문을 덮지 않게 */
 #screen-booking #bookInfo93{margin-top:var(--sp-3)}
 #screen-booking #bookingNotice{margin-top:8px;min-height:48px;padding:8px 12px;border:0;border-radius:14px;background:var(--surface)}
@@ -7092,8 +7090,6 @@ body.bookflow101 .tabbar[data-mode="customer"],body.bookflow101 .tabback100,body
 .bsheet101 .wstep-sub{font-size:var(--fs-13);color:var(--ink-caption);margin-bottom:12px}
 .bsheet101 .b101-card{margin-bottom:10px}
 .b101-scolead{margin:0 0 8px;text-align:left;font-size:var(--fs-11h);line-height:1.45}
-.b101-addr-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
-.b101-addr-actions .btn{width:100%;min-height:48px;border-radius:12px;font-size:var(--fs-13);font-weight:700;gap:5px;white-space:nowrap;padding:0 8px}
 #callBookingOpen{white-space:nowrap}
 .b101-region{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:var(--fs-12);color:var(--ink-caption)}
 .b101-region b{padding:3px 8px;border-radius:var(--r-pill);background:var(--surface-3);font-weight:600;color:var(--ink-2)}
@@ -7350,6 +7346,10 @@ body.on-home #kakaoFab94,#screen-home .fab94{display:none!important}
   .tabbar{left:calc(50% - 203px);right:auto;width:406px;bottom:26px;border-radius:var(--r-pill)}
   .tabbar[data-mode="therapist"]{left:calc(50% - 203px)}
 }
+/* v103 · 태블릿·PC에서 캡슐 탭바가 작업면을 넘어 늘어나던 것 — 예전 !important 규칙보다 세게 한 번 더 못 박는다 */
+@media(min-width:520px){
+  nav.tabbar.tabbar94{left:calc(50% - 203px)!important;right:auto!important;width:406px!important;max-width:406px!important;transform:none!important;height:62px!important}
+}
 .tabbar .tabbtn{
   min-height:0;height:62px;padding:0;border-radius:0;gap:3px;
   font-size:var(--fs-11);font-weight:600;color:var(--ink-2);letter-spacing:-.01em;
@@ -7370,11 +7370,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 #screen-teachers .page-head{display:none}
 #screen-teachers .t94-head{display:none}
 #screen-teachers .t94-head-row{display:none}
-.d3-find-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 2px}
-.d3-find-head h1{margin:0;font-size:var(--fs-20);line-height:1.4;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
-.d3-count{display:flex;align-items:baseline;gap:6px;margin:22px 2px 4px}
-.d3-count b{font-size:var(--fs-32);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.d3-count span{font-size:var(--fs-14);font-weight:600;color:var(--ink-2-strong)}
 
 /* ---------- E. 시트 공통 ---------- */
 .sheet,.sheet.gate-sheet{border-radius:var(--d3-sheet) var(--d3-sheet) 0 0}
@@ -7415,21 +7410,8 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 .bsheet101 .bk-progress{display:none}
 .bsheet101-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 20px 0}
 .bsheet101 .wstep.is-active{padding-bottom:0}
-.bsheet101 .wstep-title{display:none}
+.bsheet101 .wstep-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .bsheet101 .wstep-sub{display:none}
-.wstep-foot{
-  flex:none;display:flex;gap:8px;padding:12px 20px calc(20px + env(safe-area-inset-bottom));
-  background:var(--surface);
-}
-.wstep-foot .d3-next{
-  flex:1 1 auto;height:56px;border:0;border-radius:var(--d3-btn);background:var(--cta);color:var(--on-dark);
-  font-size:var(--fs-17);font-weight:800;letter-spacing:-.02em;
-}
-.wstep-foot .d3-back{
-  flex:0 0 84px;height:56px;border:0;border-radius:var(--d3-btn);background:var(--bg);
-  color:var(--ink-2-strong);font-size:var(--fs-15);font-weight:700;
-}
-.wstep-foot .d3-next:disabled{opacity:.4}
 .d3-sec{margin:22px 2px 10px;font-size:var(--fs-16);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .d3-addr{
   display:flex;align-items:center;gap:12px;width:100%;padding:15px;border:0;border-radius:var(--d3-btn);
@@ -7469,7 +7451,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 /* ---------- G. 예약 3단계 — 남은 조각 ---------- */
 .d3-card-flat{background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important}
 .d3-datecard{padding:0}
-.d3-fine{margin:10px 2px 0;font-size:var(--fs-12);color:var(--ink-2-strong)}
 #wstep-1 #bookScopeNote{margin-top:10px}
 #wstep-1 .b101-saved{margin-top:10px}
 #wstep-1 .b101-addrfield{margin-top:12px}
@@ -7477,12 +7458,7 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
   min-height:48px;border:0;border-radius:var(--d3-btn);background:var(--bg);
   font-size:var(--fs-15);color:var(--ink);padding:0 14px;
 }
-#wstep-1 .b101-addr-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .is-hidden103{display:none!important}
-#wstep-1 .b101-addr-actions .btn{
-  min-height:44px;border:0;border-radius:var(--d3-chip);background:var(--surface);box-shadow:var(--d3-shadow);
-  font-size:var(--fs-14);font-weight:600;color:var(--ink-2-strong);
-}
 #wstep-1 .b101-mapfold{margin-top:10px}
 .d3-tlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .d3-trow{
@@ -7516,7 +7492,6 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 #wstep-1 .b101-scolead{display:none}
 #wstep-1 .b101-mapfold{display:none}
 #wstep-1 .b101-region{margin:8px 2px 0}
-#wstep-1 .b101-addr-actions .btn{background:transparent;box-shadow:none;min-height:40px;color:var(--brand-ink);font-weight:700}
 #wstep-1 .b101-saved{margin-top:6px}
 #wstep-1 #bookScopeNote{margin-top:8px}
 
@@ -7594,6 +7569,8 @@ nav.tabbar .tabbtn.is-active{color:var(--ink);font-weight:700;background:none!im
 .d3-preview.is-warn b,.d3-preview.is-warn span{color:var(--ink-amber-2)}
 
 /* 탭·필터 선택 = 검정(시안) — 파랑 알약 금지 */
+#tpPatFilter103{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}
+#tpPatFilter103 .chip{width:100%;padding:0 6px}
 #tpPatFilter103 .chip.is-on{background:var(--ink)!important;color:var(--on-dark)!important;border-color:var(--ink)!important}
 nav.tabbar .tabbtn.is-active .tab-ico{background:none!important}
 
@@ -11587,7 +11564,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="chip" type="button" data-test-pay="unpaid" aria-pressed="false">미입금</button>
         </div>
         <p class="tc-note" id="testPayNote">성공이면 결제가 끝나고 예약이 확정돼요. 실패·취소는 예약을 만들지 않고, 미입금은 가상계좌 대기로 접수해요. 실제 PG 호출은 하지 않아요.</p>
-        <div class="tc-actions"><button class="btn btn-outline" type="button" id="testGoPay">결제 화면(4단계) 열기</button></div>
+        <div class="tc-actions"><button class="btn btn-outline" type="button" id="testGoPay">결제 화면(3단계) 열기</button></div>
       </section>
 
       <section class="tc-sec" aria-labelledby="tcOtpH">
@@ -20264,8 +20241,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
          v98: 10회권·설정 추가 뒤 다시 재보니 카드가 4~14px 더 높아져 있던 폭·글자 크기를 바로잡았다
               (320 보통 +4 · 360 크게 +4 · 1024 크게 +11 · 375·390 아주 크게 +4 · 768 아주 크게 +14 · 1280 아주 크게 +5). */
       /* v99: 카드 꼬리를 한 줄로 정리(이동비 문구 제거·예약 버튼 40px) — 폭·글자 크기별 재실측 */
-      320: [212, 241, 258], 340: [200, 228, 258], 360: [200, 227, 253], 375: [145, 214, 243],
-      390: [143, 205, 243], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 242],
+      /* v103: 찾기 카드가 토스급 목록으로 바뀌며 320 보통 +4 · 360 크게 +4 · 375·390 아주 크게 +4 재실측 */
+      320: [219, 241, 258], 340: [200, 228, 258], 360: [200, 236, 253], 375: [145, 214, 252],
+      390: [143, 205, 252], 414: [143, 196, 219], 430: [139, 196, 209], 768: [143, 212, 242],
       1024: [143, 226, 241], 1100: [146, 155, 180], 1200: [146, 155, 180], 1280: [134, 141, 151]
     };
     function bucketOf(width) {
@@ -23009,12 +22987,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return couponStore.filter(function (c) { return couponAppliesTo(c, p) && (c.amount || 0) > 0; });
   }
 
+  function isGuestRole() {
+    try { if (window.__ttokttokRole && window.__ttokttokRole.role) return window.__ttokttokRole.role === 'guest'; } catch (e) {}
+    return !!(D.body && D.body.classList && D.body.classList.contains('mode-guest'));
+  }
   function renderCouponChips() {
     var wrap = $('#couponPick');
     var chips = $('#couponChips');
     if (!wrap || !chips) return;
     var p = passById(bk.passId);
-    var list = (p && p.price > 0) ? paidCoupons(p) : [];
+    var list = (!isGuestRole() && p && p.price > 0) ? paidCoupons(p) : [];
     if (!list.length) {
       wrap.hidden = true;
       chips.innerHTML = '';
@@ -23149,8 +23131,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       back.setAttribute('data-back', String(n));
       back.hidden = n <= 1;
     }
+    /* v103 · 결제 단계에서도 '이전'으로 선생님 단계로 돌아갈 수 있게 바를 남긴다(다음 버튼만 숨김) */
     var foot = $('#bookFoot103');
-    if (foot) foot.hidden = n >= 3;
+    if (foot) {
+      foot.hidden = false;
+      foot.classList.toggle('is-last', n >= 3);
+    }
   }
 
   function goStep(n) {
@@ -23552,43 +23538,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var dw = $('#bookDates');
         if (dw && !dw.querySelector('.date-chip')) { renderDates(); renderSlots(); }
       } catch (e103d) {}
-      /* v103 · 1단계 = 주소 + 불편한 곳 + 방문 날짜·시간 (한 화면에서 다 고른다) */
-      var errs = [];
-      if (!bk.province) errs.push('f-bookProvince');
-      if (!bk.district) errs.push('f-bookDistrict');
-      if (bk.address.length < 5) errs.push('f-bookAddress');
-      if (errs.length) {
-        errs.forEach(function (id) { setFieldError(id); });
-        var labels = { 'f-bookProvince': '시·도', 'f-bookDistrict': '시·군·구', 'f-bookAddress': '방문 주소' };
-        var line = TtFormAlert.show(document.getElementById('wstep-1'), errs.map(function (id) {
-          return { id: id, label: labels[id] };
-        }));
-        toast(line || (errs.indexOf('f-bookAddress') !== -1
-          ? '주소 검색으로 방문 주소를 채워 주세요.'
-          : '주소 검색으로 시·도·시·군·구를 채워 주세요.'));
-        focusField(errs[0]);
-        TtFormAlert.revealLater(document.getElementById('wstep-1'));
-        return false;
-      }
-      if (!bk.syms.length) {
-        setFieldError('f-bookSyms');
-        var line2 = TtFormAlert.show(document.getElementById('wstep-1'), [{ id: 'f-bookSyms', label: '불편한 곳' }]);
-        toast(line2 || '불편한 곳을 하나 이상 선택해 주세요.');
-        focusField('f-bookSyms');
-        TtFormAlert.revealLater(document.getElementById('wstep-1'));
-        return false;
-      }
-      var miss3 = [];
+      /* v103 · 1단계 = 주소 + 불편한 곳 + 방문 날짜·시간. 화면에 있는 칸이 비면 한 상자에 모아 알린다.
+         (시·도·시군구는 주소 검색이 채우는 값이라 안내 목록에 올리지 않는다 — 눌러도 갈 곳이 없는 칸) */
       var dateSel = '#bookDates [role="tab"]:not([disabled]), #bookDates button:not([disabled])';
       var slotSel = '#bookSlots [role="tab"]:not([disabled]), #bookSlots button:not([disabled])';
-      if (!bk.dateIso) miss3.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel });
-      if (!bk.time) miss3.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel });
-      if (miss3.length) {
-        if (!bk.dateIso) markPickerError('bookDates');
-        if (!bk.time) markPickerError('bookSlots');
-        var line3 = TtFormAlert.show(document.getElementById('wstep-1'), miss3);
-        toast(line3 || (bk.dateIso ? '방문 시간을 선택해 주세요.' : '방문 날짜를 선택해 주세요.'));
-        focusPicker(miss3[0].sel);
+      var miss = [];
+      if (bk.address.length < 5) miss.push({ id: 'f-bookAddress', label: '방문 주소', focus: 'f-bookAddress' });
+      if (!bk.syms.length) miss.push({ id: 'f-bookSyms', label: '불편한 부위', focus: 'f-bookSyms' });
+      if (!bk.dateIso) miss.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel, picker: 'bookDates' });
+      if (!bk.time) miss.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel, picker: 'bookSlots' });
+      if (miss.length) {
+        miss.forEach(function (m) {
+          if (m.id === 'bookAddress' || m.focus === 'f-bookAddress') return; /* id는 f-bookAddress */ 
+          if (m.picker) markPickerError(m.picker);
+          else setFieldError(m.id);
+        });
+        if (miss.some(function (m) { return m.focus === 'f-bookAddress'; })) setFieldError('f-bookAddress');
+        var line = TtFormAlert.show(document.getElementById('wstep-1'), miss.map(function (m) {
+          return { id: m.id, label: m.label };
+        }));
+        toast(line || (miss[0].label + '을(를) 확인해 주세요.'));
+        if (miss[0].picker) focusPicker(miss[0].sel);
+        else focusField(miss[0].focus || miss[0].id);
         TtFormAlert.revealLater(document.getElementById('wstep-1'));
         return false;
       }
@@ -23652,7 +23623,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderFeePreview() {
     var box = $('#bookFeePreview');
     if (!box) return;
-    if (bk.step !== 4) { box.innerHTML = ''; return; }
+    if (bk.step !== 3) { box.innerHTML = ''; return; }
     var p = passById(bk.passId);
     if (!p) { box.innerHTML = ''; return; }
     var q = TT_FEES.quote({ passId: p.id, coupon: couponDiscountFor(p), loyaltySessions: loyaltySessions() });
@@ -37852,7 +37823,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (pay) pay.click();
       if ($('#bookAgree')) $('#bookAgree').checked = true;
       syncForm();
-      goStep(4);
+      goStep(3);
       var note = $('#testPayWizardNote');
       if (note) note.textContent = '지금 고른 결과: ' + (TEST_PAY_LABEL[TEST_PAY_BRANCH] || '성공') + ' — ' + (TEST_PAY_NOTE[TEST_PAY_BRANCH] || '');
     } catch (e) {}
@@ -40240,9 +40211,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function cardHtml(b) {
       var iso = isoOf(b), st = statusOf(b), wd = '';
       try { wd = TtModel.weekdayOf(iso); } catch (e) {}
-      var time = ((wd ? wd + ' ' : '') + String(b.time || '')).trim();
+      var time = String(b.time || '').trim();
+      /* v103 · 날짜 표기 규칙(11.28 (금)) — 레일 카드에도 요일을 붙인다 */
+      var dl = TtModel.dateLabelOf(iso) || '';
+      if (dl && wd && !/\(/.test(dl)) dl += ' (' + wd + ')';
       return '<article class="d3-visit" role="listitem">' +
-        '<p class="d3-v-d">' + esc(TtModel.dateLabelOf(iso) || '') + '</p>' +
+        '<p class="d3-v-d">' + esc(dl) + '</p>' +
         '<p class="d3-v-t">' + esc(time) + '</p>' +
         '<p class="d3-v-who">' + esc(teacherLine(b)) + '</p>' +
         '<span class="d3-v-st' + st.cls + '">' + esc(st.label) + '</span>' +
@@ -41283,7 +41257,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (s3) s3.textContent = guest ? '1:1 방문 운동 60분 지도 · 90,000원 (VAT 포함)' : '첫 평가 무료 · 회당 90,000원 (VAT 포함)';
       var cp = $('#couponPick');
       if (cp && guest) cp.hidden = true;
-      var pn = document.querySelector('#wstep-4 .b101-passnote');
+      var pn = document.querySelector('#wstep-3 .b101-passnote');
       if (pn) pn.innerHTML = (guest
         ? '결제가 끝나면 예약이 접수돼요. 가입하면 예약 내역·회차권을 <b>내 정보</b>에서 관리할 수 있어요.'
         : '결제한 회차권은 <b>내 정보 &gt; 보유 회차권</b>에 저장되고, 방문마다 1회씩 차감돼요.') +
