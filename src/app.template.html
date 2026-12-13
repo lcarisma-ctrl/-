@@ -7697,79 +7697,43 @@ body.mode-admin.is-subpage nav.tabbar.a104-nav{display:grid}
 }
 /* v103:END */
 
-/* ---------- L. v106 · 긴 화면 접기 (390) ----------
-   v105까지 남은 R6(문서 높이)는 전부 목록·이력이 긴 화면이었다. 390px에서는
-   목록을 3~4개만 먼저 보여 주고 `더 보기 (전체 N건)`으로 펼친다. 값·DOM은 그대로 두고
-   화면에서만 감춘다(hidden 속성 — [hidden]{display:none!important} 규칙을 그대로 쓴다).
-   431px 이상에서는 접지 않는다(한 화면에 다 보이는 폭). */
-.f106-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;
-  margin-top:10px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-field);
-  background:var(--surface);color:var(--ink-2-strong);font-size:var(--fs-13h);font-weight:700;
-  letter-spacing:-.02em;cursor:pointer}
-.f106-more .ic{width:16px;height:16px;stroke-width:1.8}
+/* ---------- L. v106 · 긴 화면 접기 (390) — 목록·이력은 3~4개만, 나머지는 '더 보기' ---------- */
+.f106-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:10px;
+  padding:0 14px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--surface);color:var(--ink-2-strong);
+  font-size:var(--fs-13h);font-weight:700;letter-spacing:-.02em;cursor:pointer}
 .f106-more.is-compact{min-height:44px;margin-top:4px;background:var(--surface-3);border-color:transparent;font-size:var(--fs-12)}
 .f106-more[hidden]{display:none!important}
-.f106-t{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:auto;padding:0 12px;
-  border:0;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2-strong);
+.f106-t{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;
+  padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--surface-3);color:var(--ink-2-strong);
   font-size:var(--fs-12);font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
-.f106-t .ic{width:14px;height:14px;stroke-width:2}
 .f106-t[hidden]{display:none!important}
-.f106-open-note{font-size:var(--fs-12);font-weight:600;color:var(--ink-3);letter-spacing:-.01em}
 @media(min-width:431px){ .f106-more,.f106-t{display:none!important} }
-/* 접은 요소는 어떤 카드 규칙(.rail88{display:flex!important} 같은)보다 세게 감춘다 */
 [hidden][data-f106]{display:none!important}
-/* 390 · 최근 회차 레일을 접으면 점 인디케이터도 함께 숨긴다(레일을 다시 그리는 코드가 hidden을 풀어도 CSS가 막는다) */
 #journalRail89[hidden] ~ #journalDots89{display:none!important}
-/* 390 · 찾기 화면: 카드마다 이미 별점·후기를 찍고 있어, 합계 띠(#trustStrip)는 390에서 접는다.
-   목록·필터·안내가 한 화면에 들어오게 하는 쪽을 택했다(문서 높이 1,200px 아래). */
 @media(max-width:430px){
-  #screen-teachers #trustStrip{display:none}
-  #screen-teachers #gpsBar{display:none}          /* '내 주변' 탭이 같은 일을 한다 */
-  /* 위 '시연용 예시' 고지가 보일 때만 아래 같은 문장을 접는다(로그인 사용자는 고지를 남긴다) */
+  .empty-v7{padding:18px 16px 16px}
+  .empty-v7 .empty-art{display:none}
+  #screen-teachers #trustStrip,#screen-teachers #gpsBar{display:none}
   #screen-teachers:has(#teacherDemo92:not([hidden])) .t94-fine{display:none}
   #screen-teachers #teacherSearchWrap94{padding-bottom:2px}
   #screen-teachers .t88-more{margin-top:2px;margin-bottom:2px}
   #screen-teachers #teacherFilters button{min-height:40px}
   #screen-teachers #teacherDemo92{padding-top:5px;padding-bottom:5px;margin-top:4px}
-  #screen-teachers .t94-fine{margin-top:10px}
-  #screen-teachers .t88-more{margin-top:6px}
-  #screen-teachers .t94-gps{margin-top:8px}
-  #screen-teachers .why-card{margin-top:8px}
-}
-/* 390 · 일정 화면의 설명 두 줄(휴무 마감 안내)은 접는다 — 버튼은 그대로 남긴다 */
-@media(max-width:430px){
-  #tpCalCloseBox .cal93-hint{display:none}
-  #tpCalCloseBox .cal93-closeline{display:none}
+  #tpCalCloseBox .cal93-hint,#tpCalCloseBox .cal93-closeline,#tpCalFine{display:none}
   #tpCalCloseBox .cal93-closebar{justify-content:flex-start}
-  /* 점 표기 설명 한 줄은 390에서 접는다 — 달력 칸에 이미 점과 숫자가 있다 */
-  #tpCalFine{display:none}
-  /* 일지: 머리 설명 한 줄은 390에서 접는다(제목·시점 전환은 그대로) */
   #screen-journal .page-head p{display:none}
-  /* 접힌 카드는 머리 한 줄만 남으므로 위아래 여백도 줄인다 */
   #screen-journal .card.is-fold106{padding-top:6px;padding-bottom:6px}
   #screen-journal .card.is-fold106 > .card-head{margin-bottom:0}
   #screen-journal .dday-card.d88{padding-top:6px;padding-bottom:6px}
   #screen-journal .report-cta .rc-sub{display:none}
   #screen-journal .mt-12{margin-top:8px}
   #screen-journal .mt-10{margin-top:6px}
-  /* 평가 비교: 그래프 높이만 줄인다(값·축은 그대로) */
-  #screen-journal .chart-card .chart-wrap{height:116px}
-  #screen-journal .chart-card .chart-wrap svg{height:116px}
-  /* 상품 안내: 사진은 낮추고, 페이지 안 아코디언과 겹치는 '상품 상세 보기'·10회권 상세 카드는 접는다 */
-  #screen-product .p101-hero{height:100px}
-  #screen-product .p101-hero img{height:100px;object-fit:cover}
-  #screen-product #p97Pass{display:none}
-  #screen-product .p101-buy-sub .btn{min-height:44px}
-  /* 선생님 내 정보: v97 헤더와 같은 내용을 되풀이하던 옛 히어로는 390에서 감춘다 */
+  #screen-journal .chart-card .chart-wrap,#screen-journal .chart-card .chart-wrap svg{height:116px}
+  #screen-product .p101-hero,#screen-product .p101-hero img{height:100px;object-fit:cover}
+  #screen-product #p97Pass,#screen-product .p101-buy-sub .p101-fix{display:none}
   #screen-tp-mypage #tpHero{display:none}
   #screen-tp-mypage .sec.mt-20{margin-top:12px}
   #screen-tp-mypage .page-head p{display:none}
-}
-/* 390 · 빈 상태는 그림을 빼고 한 줄로 — 목록이 비었다는 사실만 알린다 */
-@media(max-width:430px){
-  .empty-v7{padding:18px 16px 16px}
-  .empty-v7 .empty-art{display:none}
-  .empty-v7 p{margin-bottom:10px}
 }
 /* v106:END */
 </style>
@@ -45694,6 +45658,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       b.type = 'button';
       b.className = 'f106-t';
       b.setAttribute('data-f106-t', f.key);
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', (f.label || '내용') + ' 접기·펼치기');
       head.appendChild(b);
     }
     return b;
