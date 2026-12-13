@@ -45646,6 +45646,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       b.type = 'button';
       b.className = 'f106-more';
       b.setAttribute('data-f106-more', f.key);
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', (f.label || '목록') + ' 더 보기');
       root.appendChild(b);
     }
     return b;
@@ -45745,6 +45747,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         bi.type = 'button';
         bi.className = 'f106-more';
         bi.setAttribute('data-f106-more', f.key);
+        bi.setAttribute('aria-expanded', 'false');
+        bi.setAttribute('aria-label', (f.label || '목록') + ' 더 보기');
         anchorEl.appendChild(bi);
       }
       if (!narrow() || restI <= 0) {
