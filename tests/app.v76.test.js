@@ -91,9 +91,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v105',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v106',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v105">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v106">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
@@ -167,8 +167,8 @@ async function run() {
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 2760 * 1024, bytes);
   /* v99 · v97~v98(쏘카식 마이페이지·10회권·카카오·설정)에서 파일이 커져 기준을 700KB로 올린다. */
-  /* v105 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
-  ok('F2 index.html v78(1,903,813B) 대비 +820KB 이내(v97~v105 포함)', bytes - 1903813 < 820000, bytes - 1903813);
+  /* v106 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
+  ok('F2 index.html v78(1,903,813B) 대비 +820KB 이내(v97~v106 포함)', bytes - 1903813 < 820000, bytes - 1903813);
   ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 540000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

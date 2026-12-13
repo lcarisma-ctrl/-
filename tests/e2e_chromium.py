@@ -2416,10 +2416,18 @@ def run_v26_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-login="therapist"]', "el => el.click()")
     page.wait_for_timeout(320)
 
-    # ── 파트너 홈 카드 → 정산 명세서 화면
-    ok(tag + "v26 파트너 홈에 정산 명세서 링크", page.is_visible('#tpSettle [data-tab="tp-settle"]'))
-    page.tap('#tpSettle [data-tab="tp-settle"]')
-    page.wait_for_timeout(320)
+    # ── 파트너 홈 카드 → 정산 명세서 시트 (v106 · 하단 '정산' 탭과 같은 목적지 중복을 없앴다)
+    ok(tag + "v26 파트너 홈에 정산 명세서 링크", page.is_visible('#tpMini91 [data-stl-open106]'))
+    page.tap('#tpMini91 [data-stl-open106]')
+    page.wait_for_timeout(420)
+    ok(tag + "v106 홈 요약 카드 → 정산 명세서 시트",
+       page.eval_on_selector("#settlementPrintSheet", "el => el.classList.contains('is-open')") and
+       "똑똑쌤 정산 명세서" in page.inner_text("#settlementPrintBody"),
+       page.inner_text("#settlementPrintBody")[:60])
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(260)
+    page.eval_on_selector('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-settle"]', "el => el.click()")
+    page.wait_for_timeout(360)
     ok(tag + "v26 정산 탭 화면 전환",
        page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-tp-settle" and
        "정산 명세서" in page.inner_text("#screen-tp-settle .page-head h1"))
@@ -9837,6 +9845,9 @@ def run_v73_flow(p, storage_blocked=False):
         ctx, page, errs = make(w, h, mob, scale, "light")
         login(page, "therapist")
         tab(page, "therapist", "tp-mypage", 800)
+        # v106 · 390 이하에서는 프로필 카드가 접힌 채로 뜬다 — 계약을 재기 전에 펼친다
+        page.evaluate("() => { const b = document.querySelector('[data-f106-t=\"t-profile\"]'); if (b && b.getAttribute('aria-expanded') === 'false') b.click(); }")
+        page.wait_for_timeout(300)
         r = page.evaluate(PROFILE)
         ok(tag + label + " 아바타 글자 가운데", r.get("missing") is not True and abs(r.get("centreOff", 99)) <= 2, r)
         ok(tag + label + " 이름 한 줄", r.get("nameLines") == 1, r)
@@ -11291,7 +11302,8 @@ def run_v89_flow(p, storage_blocked=False):
     page.wait_for_timeout(320)
     v89_teacher_h = sh(page)
     ok(tag + "찾기 화면 390px 세로 " + str(v89_teacher_h) + "px (v88 2,803 → 35% 이상 감소)", v89_teacher_h <= 1900, v89_teacher_h)
-    ok(tag + "목록은 5명만 보이고 DOM은 8장", page.evaluate("() => { const cs = [...document.querySelectorAll('#teacherList .teacher')]; return cs.length === 8 && cs.filter(c => c.getBoundingClientRect().height > 0).length === 5; }"))
+    # v106 · 390px에서는 3명만 먼저 보인다(문서 높이 1,200px 아래) — 넓은 화면은 그대로 5명
+    ok(tag + "목록은 3명만 보이고 DOM은 8장(v106 390 미리보기 3)", page.evaluate("() => { const cs = [...document.querySelectorAll('#teacherList .teacher')]; return cs.length === 8 && cs.filter(c => c.getBoundingClientRect().height > 0).length === 3; }"))
     ok(tag + "한 줄 요약 카드 높이 152px 이하(v97 사진·자격 배지·예약 버튼)", page.evaluate("() => Math.round(document.querySelector('#teacherList .teacher').getBoundingClientRect().height)") <= 152)
     page.eval_on_selector('#teacherMore88', "el => el.click()")
     page.wait_for_timeout(400)

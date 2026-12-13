@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V104-01 meta v105', /<meta name="app-version" content="v105">/.test(HTML));
+  ok('V104-01 meta v106', /<meta name="app-version" content="v106">/.test(HTML));
 
   /* ── 1) 관리자 하단 5탭 — 이름·순서·캡슐 탭바 ─────────────── */
   const nav = HTML.slice(HTML.indexOf('id="adminSeg88"') - 300, HTML.indexOf('id="adminSeg88"') + 2600);
