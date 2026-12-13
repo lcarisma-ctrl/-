@@ -7725,7 +7725,8 @@ body.mode-admin.is-subpage nav.tabbar.a104-nav{display:grid}
 @media(max-width:430px){
   #screen-teachers #trustStrip{display:none}
   #screen-teachers #gpsBar{display:none}          /* '내 주변' 탭이 같은 일을 한다 */
-  #screen-teachers .t94-fine{display:none}        /* 위 '시연용 예시' 고지와 같은 문장 */
+  /* 위 '시연용 예시' 고지가 보일 때만 아래 같은 문장을 접는다(로그인 사용자는 고지를 남긴다) */
+  #screen-teachers:has(#teacherDemo92:not([hidden])) .t94-fine{display:none}
   #screen-teachers #teacherSearchWrap94{padding-bottom:2px}
   #screen-teachers .t88-more{margin-top:2px;margin-bottom:2px}
   #screen-teachers #teacherFilters button{min-height:40px}
