@@ -33319,6 +33319,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         el.classList.toggle('is-on', on);
         el.hidden = !on;
       });
+      /* v107 · 위 extras는 data-jx만 보므로 '읽기' 전용 블록(후기 등)을 다시 펼친다 —
+         일지 쓰기 화면에서는 읽기 블록을 도로 감춘다. */
+      if (isRec) sub107(name === 'write' ? 'write' : 'read');
       /* v102 · 고른 구역에 카드가 있는 열만 남긴다(빈 열이 절반을 차지하지 않게) */
       setTimeout(function () { try { syncJournalCols102(); } catch (e) {} }, 0);
       return r;
