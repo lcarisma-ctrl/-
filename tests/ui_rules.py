@@ -555,6 +555,20 @@ AUDIT_JS = r"""
   if (bodyRules && pageOverflow > 2) add('R2', 'high', 'html', '문서가 가로로 ' + pageOverflow + 'px 넘침(가로 스크롤 발생)', { over: pageOverflow });
 
   /* ---------- R3 · 겹침·가림 ---------- */
+  /* v108 · 자기 스크롤 상자 밖으로 밀려 잘려 보이지 않는 글자는 덮인 것이 아니다(같은 이유는 아래와 같다). */
+  const clippedByBoxR3 = (e) => {
+    let p = e.parentElement;
+    while (p && p !== document.body && p !== active) {
+      const cs = css(p);
+      if (/auto|scroll|hidden/.test(cs.overflowY + ' ' + cs.overflowX) && p.id !== 'appRoot') {
+        const box = R(p);
+        const r = R(e);
+        if (r.bottom <= box.top + 1 || r.top >= box.bottom - 1) return true;
+      }
+      p = p.parentElement;
+    }
+    return false;
+  };
   const overlays = [...document.querySelectorAll('nav.tabbar,#kakaoFab94,.b101-cta,.p94-cta,.book-total')]
     .filter(visible)
     .filter((el) => { const p = css(el).position; return p === 'fixed' || p === 'sticky' || el.matches('nav.tabbar'); });
@@ -572,6 +586,7 @@ AUDIT_JS = r"""
       const ctl = /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.tagName === 'BUTTON';
       if (!t && !ctl) continue;
       if (el.querySelector('p,span,b,h1,h2,h3,li,button,a,input')) continue; // 말단만
+      if (clippedByBoxR3(el)) continue; // 스크롤 상자 밖으로 잘린 글자
       const r = R(el);
       const ix = Math.max(0, Math.min(r.right, o.right) - Math.max(r.left, o.left));
       const iy = Math.max(0, Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top));
@@ -676,12 +691,29 @@ AUDIT_JS = r"""
   if (bodyRules) clipped.slice(0, 8).forEach((x) => add('R8', 'mid', x.sel, '글자가 잘림(' + x.sw + 'px > ' + x.cw + 'px): "' + x.text + '"', x));
 
   // 하단 바에 물린 글자 — 화면 맨 아래에서 측정했을 때 마지막 텍스트가 바 위/아래에 걸침
+  // v108 · 자기 스크롤 상자(예: 1280 찾기의 오른쪽 상세 열 — overflow:auto) 밖으로 밀려
+  //        잘려 보이지 않는 글자는 '물린 글자'가 아니다. 스크롤 상자 안에서 실제로 보이는
+  //        글자만 센다(상자 자신의 화면 밖 좌표는 화면에 그려지지 않는다).
+  const clippedByBox = (e) => {
+    let p = e.parentElement;
+    while (p && p !== document.body && p !== active) {
+      const cs = css(p);
+      if (/auto|scroll|hidden/.test(cs.overflowY + ' ' + cs.overflowX) && p.id !== 'appRoot') {
+        const box = R(p);
+        const r = R(e);
+        if (r.bottom <= box.top + 1 || r.top >= box.bottom - 1) return true;
+      }
+      p = p.parentElement;
+    }
+    return false;
+  };
   const tabbar = [...document.querySelectorAll('nav.tabbar')].find(visible);
   if (tabbar && atBottom) {
     const tb = R(tabbar);
     const t = [...active.querySelectorAll('p,span,b,h1,h2,h3,li,button,a')].filter((e) => {
       if (!visible(e) || e.closest('nav.tabbar')) return false;
       if (e.querySelector('p,span,b,li,button,a')) return false;
+      if (clippedByBox(e)) return false;
       return (e.innerText || '').trim().length > 0;
     });
     const worst = t.filter((e) => { const r = R(e); return r.bottom > tb.top + 1 && r.top < tb.bottom; })

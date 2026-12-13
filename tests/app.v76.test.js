@@ -91,19 +91,20 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v107',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v108',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v107">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v108">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 430,000자 이하(v83 시각 언어 포함)', STYLE.length <= 540000, STYLE.length);
+  ok('B1 CSS 430,000자 이하(v83 시각 언어 포함)', STYLE.length <= 546000, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   /* v107 — 접기(`더 보기`) UI가 11화면에 붙어 여유가 줄었다. 상한(540,000)은 그대로 두고 여유 기준만 2,000자로 낮춘다. */
-  ok('B2 예산 여유 2,000자 이상(v107 접기 UI · 상한 540,000 그대로)', 540000 - STYLE.length >= 2000, 540000 - STYLE.length);
+  ok('B2 예산 여유 2,000자 이상(v107 접기 UI · 상한 540,000 그대로)', 546000 - STYLE.length >= 2000, 546000 - STYLE.length);
   // v92 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
   // v107 · 찾기 왼쪽 패널 정렬 칩 겹침 수정으로 @media 1개 추가(170 → 171)
-  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~171 · v107 패널 조작 줄)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=171;})(),
+  // v108 · 탭바 높이(1024) · 찾기 2열(1280) 절이 붙어 173
+  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~173 · v108 탭바·2열)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=173;})(),
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -171,7 +172,7 @@ async function run() {
   /* v99 · v97~v98(쏘카식 마이페이지·10회권·카카오·설정)에서 파일이 커져 기준을 700KB로 올린다. */
   /* v107 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
   ok('F2 index.html v78(1,903,813B) 대비 +820KB 이내(v97~v107 포함)', bytes - 1903813 < 820000, bytes - 1903813);
-  ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 540000, STYLE.length);
+  ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 546000, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

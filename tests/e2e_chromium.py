@@ -5685,7 +5685,7 @@ def run_v46_flow(p, storage_blocked=False):
     ok(tag + "v46 선생님 화면 2단(레일이 결과 왼쪽)", side and main and side["r"] <= main["x"] + 2, [side, main])
     ok(tag + "v46 레일 폭 288px(상세 열을 둔 3칸)", abs(side["w"] - 288) <= 2, side)
     cols_t = rows_of(page, "#teacherList .teacher")
-    ok(tag + "v46 데스크톱 선생님 목록은 한 줄에 하나(상세 열 옆)", len(cols_t) == 1, cols_t)
+    ok(tag + "v46 데스크톱 선생님 목록은 2열(상세 열은 오른쪽 고정 패널)", len(cols_t) == 2, cols_t)
     ok(tag + "v46 선생님 화면 가로 넘침 없음", no_overflow(page, "teachers")[0], no_overflow(page, "teachers")[1])
     page.eval_on_selector("#appRoot", "el => { el.scrollTop = 420; }")
     page.wait_for_timeout(320)
@@ -5910,7 +5910,7 @@ def run_v47_flow(p, storage_blocked=False):
        page.evaluate("() => document.getElementById('teacherPane').hidden") and
        page.evaluate("() => getComputedStyle(document.getElementById('teacherPaneEmpty')).display") == "flex")
     ok(tag + "v47 빈 자리 안내 문구", "프로필이 여기에 열려요" in page.inner_text("#teacherPaneEmpty"))
-    ok(tag + "v47 목록은 한 칸(390~460px)", 320 <= (geo(page, "#teacherList") or {"w": 0})["w"] <= 470, geo(page, "#teacherList"))
+    ok(tag + "v47 목록은 두 칸(상세 열 자리를 비운 전폭)", 620 <= (geo(page, "#teacherList") or {"w": 0})["w"] <= 830, geo(page, "#teacherList"))
 
     names = page.evaluate("() => [...document.querySelectorAll('#teacherList .teacher')].map(e => e.getAttribute('data-teacher'))")
     page.eval_on_selector("#teacherList .teacher .t-open", "el => el.focus()")
@@ -11390,7 +11390,7 @@ def run_v89_flow(p, storage_blocked=False):
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="teachers"]', "el => el.click()")
     page.wait_for_timeout(800)
     # v100 · v99에서 카드 꼬리·제목이 바뀌며 1,628로 늘었다(v99 빌드에서도 같은 값 — v100 무관)
-    ok(tag + "1280 찾기 세로 1,900px 이하(v107 카드 높이 반영)", sh(page) <= 1900, sh(page))
+    ok(tag + "1280 찾기 세로 1,660px 이하(v108 목록 2열)", sh(page) <= 1660, sh(page))
     ok(tag + "1280 찾기 가로 넘침 0", over(page) <= 0, over(page))
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="journal"]', "el => el.click()")
     page.wait_for_timeout(700)

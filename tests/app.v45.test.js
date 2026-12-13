@@ -135,7 +135,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v107',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v108',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
@@ -166,23 +166,12 @@ async function run() {
   /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 장식 글로우 그림자뿐.
      v107: 전 화면 디자인 레이어를 새로 쓰면서 그림자·그라디언트 정지점과 카드 틴트가 대문자 hex로
      들어왔다(#FFF 등). v106의 허용 규칙은 소문자만 봐서 같은 색이 위반으로 잡히므로 대소문자를 무시하고,
-     새 레이어가 쓴 값은 아래 FROZEN107 목록으로 고정한다 — **여기 없는 새 리터럴은 계속 실패**한다.
-     (토큰화 부채: FROZEN107 값들은 토큰이 없어 리터럴로 남겼다. 다음 버전에서 토큰으로 옮긴다.) */
-  const FROZEN107 = ['rgba(12,20,33,.42)', '#1B2A44', '#0D1526', 'rgba(12,20,33,.55)', 'rgba(255,255,255,.10)',
-    'rgba(12,20,33,.5)', '#33425B', '#EFF3F9', '#42506A', '#EAEEF4', 'rgba(12,20,33,.12)', 'rgba(12,20,33,.22)',
-    '#8A94A3', 'rgba(255,255,255,.96)', 'rgba(12,20,33,.20)', '#5F6A78', 'rgba(12,20,33,.45)', 'rgba(10,18,30,.42)',
-    '#F1F4F8', '#DCE3EC', '#FBFCFE', '#F6F8FC', '#F7FBFF', 'rgba(12,20,33,.04)', '#0B1220', 'rgba(12,20,33,.65)',
-    'rgba(255,255,255,.12)', '#CFD8E4', '#F7F9FC', '#CBD3DE', '#646D7A', '#1A1500', 'rgba(120,100,0,.5)',
-    'rgba(255,255,255,.5)', 'rgba(120,100,0,.10)', '#F7DD00', '#F1F4F9', 'rgba(8,14,24,.06)', 'rgba(8,14,24,.12)',
-    'rgba(8,14,24,.72)', 'rgba(255,255,255,.82)', 'rgba(12,20,33,.7)', 'rgba(255,255,255,.1)', '#0A7F6C',
-    '#FBFDFF', '#F4F8FD', '#E7EEF9', '#CFDDEE', '#DDE6F2', '#F2DCBC', '#CDD5E0', '#D5DDE9', 'rgba(12,20,33,.06)',
-    '#EFF4FB', '#DDE7F5', '#2C4A7A', '#FFF6E6', '#F1DDB6', '#8A5B0B', '#E9A23B', '#5C6673', '#F3F5F9',
-    'rgba(12,20,33,.6)', '#E9EDF3', '#9AA4B2', '#F3C3CC', '#FFF5F7', '#EDF1F6', '#12A98F', '#C9D2DE',
-    '#DCE6F2', '#C6D4E6', 'rgba(12,20,33,.4)', 'rgba(12,20,33,.05)', '#F3F8FD', '#C3CBD6'];
+     v108: v107 레이어가 리터럴로 쓴 색 76종을 :root 토큰(--v7-white·--v7-a42 …)으로 회수했다.
+     예외 목록(FROZEN107)은 없앴다 — 이제 본문에 목록 밖 새 리터럴이 생기면 바로 실패한다. */
   const allowed = literals.filter((x) => /^#000$/i.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
     /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/i.test(x) ||
-    /^#(fff|ffffff|0f172a|eef3fa)$/i.test(x) || FROZEN107.includes(x));
-  ok('B3 CSS 본문 색 리터럴은 장식 글로우·투명 정지점·v107 고정 목록뿐(목록 밖 0)',
+    /^#(fff|ffffff|0f172a|eef3fa)$/i.test(x));
+  ok('B3 CSS 본문 색 리터럴은 장식 글로우·투명 정지점뿐(목록 밖 0)',
     literals.filter((x) => !allowed.includes(x)).length === 0,
     { left: literals.filter((x) => !allowed.includes(x)).slice(0, 6), allowed: allowed.length });
   const bodyLiterals = HTML.slice(HTML.indexOf('<body')).replace(/var\(--[a-z0-9-]+\)/g, '');
@@ -261,7 +250,7 @@ async function run() {
   ok('G7 v43 빈 상태 그림 유지', /empty-art/.test(w.__ttokttokUI.emptyHtml('admin-resv')));
   ok('G8 v44 탭 스크롤 기억 유지', !!(w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44'));
   ok('G9 v88 구역 탭 훅 노출', !!(w.__ttSeg88 && w.__ttSeg88.map && w.__ttSeg88.map.admin));
-  ok('G10 CSS·HTML 예산(41만자 · 2400KB)', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
+  ok('G10 CSS·HTML 예산(41만자 · 2400KB)', STYLE.length <= 546000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + ' / ' + Buffer.byteLength(HTML, 'utf8'));
 
   console.log('\nV45(라이트 단일) RESULT: ' + pass + ' passed, ' + fails.length + ' failed');

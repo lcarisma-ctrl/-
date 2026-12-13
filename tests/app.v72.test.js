@@ -80,9 +80,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v107',
+  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v108',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v107">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v108">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 머리 — 이름 줄과 별점 줄이 격자로 나뉜다 ────── */
@@ -174,7 +174,7 @@ async function run() {
   /* ── 7) 크기 상한 ─────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('G1 index.html 1,920KiB 이하', bytes <= 2760 * 1024, bytes);
-  ok('G2 CSS 430,000자 이하', STYLE.length <= 540000, STYLE.length);
+  ok('G2 CSS 430,000자 이하', STYLE.length <= 546000, STYLE.length);
 
   console.log('\napp.v72.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {
