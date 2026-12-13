@@ -7724,6 +7724,12 @@ body.mode-admin.is-subpage nav.tabbar.a104-nav{display:grid}
    목록·필터·안내가 한 화면에 들어오게 하는 쪽을 택했다(문서 높이 1,200px 아래). */
 @media(max-width:430px){
   #screen-teachers #trustStrip{display:none}
+  #screen-teachers #gpsBar{display:none}          /* '내 주변' 탭이 같은 일을 한다 */
+  #screen-teachers .t94-fine{display:none}        /* 위 '시연용 예시' 고지와 같은 문장 */
+  #screen-teachers #teacherSearchWrap94{padding-bottom:2px}
+  #screen-teachers .t88-more{margin-top:2px;margin-bottom:2px}
+  #screen-teachers #teacherFilters button{min-height:40px}
+  #screen-teachers #teacherDemo92{padding-top:5px;padding-bottom:5px;margin-top:4px}
   #screen-teachers .t94-fine{margin-top:10px}
   #screen-teachers .t88-more{margin-top:6px}
   #screen-teachers .t94-gps{margin-top:8px}
@@ -45599,7 +45605,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* kind: list = 자식 n개만 / card = 머리만 */
   var FOLDS = [
-    /* ── 고객 · 선생님 찾기: 목록은 기존 v89 미리보기(390에서 3명)가 맡는다 ── */
+    /* ── 고객 · 선생님 찾기: 목록은 기존 v89 미리보기(390에서 3명)가 맡는다(근거 카드는 자체 접기가 있다) ── */
 
     /* ── 고객 · 방문 일지 ─────────────────────────────────────────── */
     { key: 'j-rail', kind: 'head', head: '#screen-journal .jr89-head', hide: ['#journalRail89'], label: '최근 회차' },
@@ -45713,7 +45719,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!root) return;
 
     if (f.kind === 'card') {
-      var headEl = root.querySelector(':scope > .card-head, :scope > .sec-head, :scope > .settle-top, :scope > .nrs-head');
+      var headEl = root.querySelector(':scope > .card-head, :scope > .sec-head, :scope > .settle-top, :scope > .nrs-head, :scope > .why-head');
       if (!headEl) {
         headEl = document.createElement('div');
         headEl.className = 'card-head f106-head';
