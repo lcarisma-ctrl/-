@@ -33833,7 +33833,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v26 · 정산 명세서(월 선택·미리보기·복사·JSON·인쇄) */
     var stlMonth = e.target.closest('[data-stl-month]');
     if (stlMonth) { setSettlementMonth(stlMonth.getAttribute('data-stl-month')); return; }
-    if (e.target.closest('[data-stl-preview]') || e.target.closest('[data-stl-open106]')) { openSettlementPrint(); return; }
+    if (e.target.closest('[data-stl-open106]')) {
+      /* v106 · 홈 요약 카드는 '이번 달 정산 98만원'을 보여 준다 — 이번 달에 내역이 없으면
+         내역이 있는 가장 최근 달의 명세서를 연다(빈 12월이 열리면 숫자가 어긋나 보인다). */
+      try {
+        var cur0 = currentStatement();
+        if (!cur0.counts || !cur0.counts.completed) {
+          var ms0 = cur0.months || [];
+          for (var i0 = 0; i0 < ms0.length; i0++) {
+            var cand0 = currentStatement(ms0[i0]);
+            if (cand0.counts && cand0.counts.completed) {
+              statementMonth = ms0[i0];
+              try { SafeStorage.setItem(STATEMENT_MONTH_KEY, ms0[i0]); } catch (e0) {}
+              break;
+            }
+          }
+        }
+      } catch (e00) {}
+      openSettlementPrint(); return;
+    }
+    if (e.target.closest('[data-stl-preview]')) { openSettlementPrint(); return; }
     if (e.target.closest('[data-stl-copy]') || e.target.closest('#stlCopyBtn')) { copySettlementText(); return; }
     if (e.target.closest('[data-stl-json]') || e.target.closest('#stlJsonBtn')) { downloadSettlementJson(); return; }
     if (e.target.closest('#stlPrintBtn')) { printSettlement(); return; }
