@@ -102,7 +102,8 @@ async function run() {
   /* v107 — 접기(`더 보기`) UI가 11화면에 붙어 여유가 줄었다. 상한(540,000)은 그대로 두고 여유 기준만 2,000자로 낮춘다. */
   ok('B2 예산 여유 2,000자 이상(v107 접기 UI · 상한 540,000 그대로)', 540000 - STYLE.length >= 2000, 540000 - STYLE.length);
   // v92 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~170 · v103 캡슐 시트 대응)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=170;})(),
+  // v107 · 찾기 왼쪽 패널 정렬 칩 겹침 수정으로 @media 1개 추가(170 → 171)
+  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~171 · v107 패널 조작 줄)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=171;})(),
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
