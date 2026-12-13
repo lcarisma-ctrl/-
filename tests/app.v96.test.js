@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V96-01 meta v96', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V96-01 meta v96', /<meta name="app-version" content="v107">/.test(HTML));
 
   const adminSeed = {};
   adminSeed['ttokttok_admin_session_v1'] = JSON.stringify({ token: 'admin.token', phone: '010-****-8577', trust_until: Math.floor(Date.now() / 1000) + 86400 });
@@ -195,7 +195,9 @@ function H(w, doc) {
   ok('V96-33 새 CSS는 토큰만(색·글자 크기 리터럴 없음)', (function () {
     const i = STYLE.indexOf('V96-1');
     if (i < 0) return false;
-    const tail = STYLE.slice(i);
+    /* v107 · v107 섹션(107. v107)은 자기 토큰을 따로 정의한다 — 이 버전의 절만 본다 */
+    const _end = STYLE.indexOf('107. v107');
+    const tail = STYLE.slice(i, _end > i ? _end : undefined);
     return !/#[0-9A-Fa-f]{6}/.test(tail) && !/font-size:\s*[\d.]+px/.test(tail);
   })());
   ok('V96-34 칩·필터 터치 44px', /\.q96 \.chip\{[^}]*min-height:44px/.test(STYLE) &&

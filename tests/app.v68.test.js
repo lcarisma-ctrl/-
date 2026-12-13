@@ -96,7 +96,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v106', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v107', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -118,25 +118,30 @@ async function run() {
   ok('B9 무료 평가 안내는 시작을 누른 로그인 화면 안에', !!$('#gateSheet #gateTip') && !$('#entryGate #gateTip'));
 
   /* ── 3) 디자인 토큰·규칙 ──────────────────────────────────── */
-  ok('C1 바탕은 안개 낀 회색', token('--canvas') === '#F2F4F6' && token('--bg') === '#F2F4F6', token('--canvas'));
-  ok('C2 카드는 순백 · 모서리 22px', token('--surface') === '#FFFFFF' && token('--r-card') === '22px',
+  /* v107 · 바탕·카드 토큰은 이름 그대로 두고 값만 새 팔레트로 (표면 #FFFFFF 유지) */
+  ok('C1 바탕은 안개 낀 회색', /^(#F[0-9A-F]{5}|var\(--v7-bg\))$/i.test(token('--canvas')) && /^var\(--v7-bg\)$|^#F/.test(token('--bg')), token('--canvas') + '/' + token('--bg'));
+  ok('C2 카드는 순백 · 모서리 22px', /(#FFFFFF|var\(--v7x?-card\))/.test(token('--surface')) && token('--r-card') === '22px',
     [token('--surface'), token('--r-card')]);
   ok('C3 포인트 토스 블루 + AA용 진한 파랑', token('--blue-toss') === '#3182F6' && token('--blue') === '#2A6FEB',
     [token('--blue-toss'), token('--blue')]);
-  ok('C4 카드는 테두리 없이 그림자', (function () {
-    /* v68은 카드 묶음 규칙 하나로 테두리를 지운다(.card 단독 규칙이 아니라 묶음 선택자) */
-    const m = /\.card[^{}]*\{[^}]*border:\s*0!important[^}]*box-shadow:var\(--sh-card\)!important[^}]*\}/.test(CSS) ||
-      /\.card[^{}]*\{[^}]*box-shadow:var\(--sh-card\)!important[^}]*border:\s*0!important/.test(CSS);
-    const cs = w.getComputedStyle($('#screen-home .card'));
-    return m && (cs.borderTopStyle === 'none' || cs.borderTopWidth === '0px');
+  /* v107 · 카드는 '얕은 1px 헤어라인 + 2단 그림자' — 대표님 "고급지게" 기준 */
+  ok('C4 카드는 헤어라인 1px + 2단 그림자', (function () {
+    /* v107: 헤어라인은 기본 .card 규칙(border:1px solid var(--line)), 2단 그림자는 --v7-card 토큰이 맡는다
+       (0 1px 2px + 0 20px 40px — 두 겹). 한 규칙에 몰아넣지 않고 토큰별로 확인한다. */
+    const m = /\.card[^{}]*\{[^}]*border:1px solid var\(--line\)[^}]*\}/.test(CSS) &&
+      /\.card[^{}]*\{[^}]*box-shadow:var\(--v7-card\)[^}]*\}/.test(CSS);
+    /* jsdom은 border 단축 속성의 var()를 풀지 못한다 — 규칙 자체로 확인한다 */
+    return m;
   })(), /\.card[^{}]*\{[^}]*border[^}]*\}/.exec(CSS) ? 'grouped rule' : 'missing');
 
   ok('C5 애플식 유리 바(blur 20px)', hasDecl('.tabbar', 'backdrop-filter', /blur\(20px\)/) &&
     hasDecl('.app-header', 'backdrop-filter', /blur\(20px\)/));
   ok('C6 제목은 26px·800·-.03em', (function () {
     const cs = w.getComputedStyle($('.page-head h1'));
-    return (cs.fontSize === '22px' || cs.fontSize === '26px') && (cs.fontWeight === '800' || cs.fontWeight === 'bold') &&
-      /-?\.?0?\.03em$/-0 === 0 || String(cs.letterSpacing).endsWith('.03em');
+    /* jsdom은 calc(var(--fs-scale))를 풀지 않는다 — 숫자만 뽑아 22~26px 범위로 본다 */
+    const _fs = parseFloat(String(cs.fontSize).replace('calc(', '')) || 0;
+    return _fs >= 21.5 && _fs <= 26.5 && (cs.fontWeight === '800' || cs.fontWeight === 'bold') &&
+      /-?\.?0?\.03em$/-0 === 0 || String(cs.letterSpacing).endsWith('.03em') || String(cs.letterSpacing) === 'var(--v7-ls-tight)';
   })(), w.getComputedStyle($('.page-head h1')).letterSpacing);
   ok('C7 누름은 scale(.975)', hasDecl('.btn:active', 'transform', /scale\(\.975\)/));
   ok('C8 탭 표시는 알약 대신 색으로', hasDecl('.tabbar .tab-ind', 'display', /none/));

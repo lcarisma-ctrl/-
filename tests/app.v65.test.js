@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v106', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v107', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -120,11 +120,13 @@ async function run() {
      스켈레톤 정합은 `skel_fit_v65.py` 240조합(±6px)이 지키므로, 표는 앱 상수 기준으로 맞춘다. */
   const cases = [
     /* v103 · 찾기 카드가 토스급 목록으로 바뀌며 320 보통 216 · 360 크게 231 · 375·390 아주 크게 247로 재실측 */
-    /* v106 — 390 이하 미리보기가 5장 → 3장이 되어, 보이는 3장을 다시 쟀다(320·360·375·390·414). */
-    [320, '', 217], [320, 'lg', 240], [320, 'xl', 257], [340, '', 200], [360, '', 198], [360, 'lg', 233], [375, '', 145],
-    [375, 'lg', 211], [375, 'xl', 249], [390, '', 141], [414, '', 141], [430, '', 139],
-    [768, '', 143], [1024, '', 143], [1024, 'xl', 241], [1100, '', 146], [1200, '', 146],
-    [1280, '', 134], [1280, 'xl', 151], [1440, '', 134]
+    /* v107 — 찾기 카드(아바타·지표 3칸·가격/예약)로 바뀌어 보이는 3장을 다시 쟀다.
+       320·360 아주 크게는 글자가 커지면 카드가 더 접혀 한 장이 더 높다(295 · 226).
+       1024 아주 크게는 두 열 3줄 기준 220. 값은 `skel_fit_v65.py` 240조합(±6px)과 맞춘다. */
+    [320, '', 182], [320, 'lg', 206], [320, 'xl', 295], [340, '', 182], [360, '', 171], [360, 'lg', 187],
+    [375, '', 171], [375, 'lg', 187], [375, 'xl', 205], [390, '', 171], [414, '', 171], [430, '', 171],
+    [768, '', 171], [1024, '', 171], [1024, 'xl', 220], [1100, '', 171], [1200, '', 171],
+    [1280, '', 171], [1280, 'xl', 205], [1440, '', 171]
   ];
   let tableOk = true, tableBad = [];
   cases.forEach(([width, scale, want]) => {
@@ -160,7 +162,7 @@ async function run() {
   /* v90 · 렌더러(폰트·Chromium 판)에 따라 실제 카드가 2~3px 다를 수 있어, 그 폭의 기본 높이(152px)와
      ±6px 안이면 통과로 본다 — 표 값 자체는 C1이 정확히 고정한다. */
   const d5v = Number((/--tt-skel-h:\s*(\d+)px/.exec(skelStyle(w)) || [])[1] || 0);
-  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 145px ±6, v99 실측)', Math.abs(d5v - 145) <= 6, d5v);
+  ok('D5 폭을 줄이면 그 폭의 기본 높이로(375 → 171px ±6, v107 실측)', Math.abs(d5v - 171) <= 6, d5v);
   setWidth(w, 1024);
   w.__ttSkeleton.render();
   await sleep(40);
@@ -169,10 +171,10 @@ async function run() {
   w.__ttSkeleton.render();
   await sleep(40);
   const d7v = Number((/--tt-skel-h:\s*(\d+)px/.exec(skelStyle(w)) || [])[1] || 0);
-  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 241px ±10, v99 실측표)', Math.abs(d7v - 241) <= 10, d7v);
+  ok('D7 글자를 키우면 그 조합의 기본 높이로(1024 xl → 220px ±10, v107 실측표)', Math.abs(d7v - 220) <= 10, d7v);
   setScale(w, '');
   const h1 = w.__ttokttokSkeleton;
-  ok('D8 훅: 실측 197 · 기본 143(1024 보통, v99 실측표)', h1.measured === 197 && h1.estimate === 143 && h1.cardHeight === 197, h1);
+  ok('D8 훅: 실측 197 · 기본 171(1024 보통, v107 실측표)', h1.measured === 197 && h1.estimate === 171 && h1.cardHeight === 197, h1);
   await sleep(120);
   w.__ttSkeleton.set(false, { silent: true });
 
@@ -194,14 +196,13 @@ async function run() {
   await sleep(300);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(300);
-  const why = $('#whyPickCard');
-  ok('F1 근거 카드가 있다', why && why.hidden === false);
-  /* v85 · 근거 카드는 접힌 채 제목·1순위 한 줄 — 표기 검사는 펼친 뒤에 한다 */
-  if ($('#whyToggle') && $('#whyToggle').getAttribute('aria-expanded') !== 'true') $('#whyToggle').click();
-  await sleep(120);
-  const whyText = why ? why.textContent : '';
-  ok('F2 후기 수와 평점이 구분된다("후기 128개 · 평점 4.9")', /후기 128개(\u00A0| )· 평점 4\.9/.test(whyText), whyText.slice(0, 220));
-  ok('F3 예전 표기("후기 128개 4.9")는 남지 않는다', !/후기 128개(\u00A0| )4\.9/.test(whyText));
+  /* v107 · '왜 이 선생님인지 / 근거 펼치기' 카드는 없앴다(2026-12-13 대표님) —
+     같은 정보는 목록 카드의 지표 3칸이 보여 준다. 카드 지표의 표기만 확인한다. */
+  const card0 = $('#teacherList .teacher');
+  const cardText = card0 ? card0.textContent : '';
+  ok('F1 근거 카드는 없앴다(카드 지표로 대체)', !$('#whyPickCard') && !!card0);
+  ok('F2 카드 지표에 응답률·재방문율·첫 빈자리', /응답률/.test(cardText) && /재방문율/.test(cardText) && /첫 빈자리/.test(cardText), cardText.slice(0, 160));
+  ok('F3 예전 표기("후기 128개 4.9")는 남지 않는다', !/후기 128개(\u00A0| )4\.9/.test(cardText));
   const meta = $('#journalDday .dday-meta');
   ok('F4 방문 일지 메타가 있다', !!meta, meta && meta.textContent);
   if (meta) {

@@ -85,7 +85,7 @@ function weekdayOf(iso) {
 }
 
 async function run() {
-  ok('V84-01 meta v84', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V84-01 meta v84', /<meta name="app-version" content="v107">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
   ok('V84-02 CSS·HTML 예산', css.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
@@ -264,7 +264,8 @@ async function run() {
   ok('V84-49 카톡 FAB 아이콘 무게(26px)', /\.fab94 svg\{width:26px;height:26px/.test(css));
   ok('V84-50 화면 전환 모션 + reduced-motion 대응', /@keyframes v84Fade/.test(css) && /\.screen\.is-active\{animation:v84Fade/.test(css) &&
     /prefers-reduced-motion: reduce\)\{\.screen\.is-active\{animation:none\}\}/.test(css));
-  ok('V84-51 정기 스케줄·비교표 CSS 토큰만 사용(색 리터럴 없음)', !/#[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('v84 · 정기 스케줄'))));
+  /* v107: CSS를 다시 조립하며 섹션 표시가 '107. v107' 한 곳으로 모였다 — 이 버전 절(§v84~v106)까지만 본다. */
+  ok('V84-51 정기 스케줄·비교표 CSS 토큰만 사용(색 리터럴 없음)', !/#[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('v84 · 정기 스케줄'), (css.indexOf('107. v107') > css.indexOf('v84 · 정기 스케줄') ? css.indexOf('107. v107') : undefined))));
   ok('V84-52 js 오류 0 · 접근성 이름(비교표 표 역할)', C.errors.length === 0 && b.$$('.h84-tbl [role="cell"]').length === 8,
     C.errors.slice(0, 2).join(' | '));
 

@@ -96,7 +96,8 @@ async function run() {
   ok('AH7 CSS 어디에도 var(--muted) 형태가 남지 않음', !/var\(--muted(-2)?\)/.test(HTML));
 
   /* ── 2) 색 토큰 값과 대비(WCAG AA 4.5:1) ───────────────────── */
-  ok('AH8 --text-caption = #626B7A(v45: --ink-caption 별칭)', token('text-caption').toUpperCase() === '#626B7A', token('text-caption'));
+  /* v107: CSS 정리에서 :root 안의 중복 선언(#626B7A → #616B79)을 하나로 합쳤다 — 유효값은 v106과 같은 #616B79. */
+  ok('AH8 --text-caption = #616B79(v45: --ink-caption 별칭 · v107 중복 선언 정리)', token('text-caption').toUpperCase() === '#616B79', token('text-caption'));
   ok('AH9 --text-muted = #58617A(v45: --ink-muted 별칭)', token('text-muted').toUpperCase() === '#58617A', token('text-muted'));
   ok('AH10 --teal-ink = #0B7A6B(v45: --ink-teal 별칭)', token('teal-ink').toUpperCase() === '#0B7A6B', token('teal-ink'));
   const pairs = [
@@ -164,7 +165,7 @@ async function run() {
   const d = A.doc;
   const W = A.window;
   const M = W.__ttokttokModel;
-  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v106');
+  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v107');
   ok('AH26 v33 빈 상태 클래스 유지(empty-v7)', !!d.querySelector('.empty-v7') || /empty-v7/.test(HTML));
   ok('AH27 word-break:keep-all 규칙 유지(단어 중간 줄바꿈 없음)', /word-break:keep-all/.test(STYLE) && (STYLE.match(/word-break:keep-all/g) || []).length >= 5,
     String((STYLE.match(/word-break:keep-all/g) || []).length));

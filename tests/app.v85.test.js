@@ -68,7 +68,7 @@ async function toTherapist(h, w) {
 }
 
 async function run() {
-  ok('V85-01 meta v85', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V85-01 meta v85', /<meta name="app-version" content="v107">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
   ok('V85-02 CSS·HTML 예산(430,000자 · 2,400KiB)', css.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
@@ -213,8 +213,10 @@ async function run() {
     /#homeSimple81 > section,#homeSimple81 > nav\{animation:v85Rise \.14s/.test(css) &&
     /\.sheet-backdrop\.is-open \.sheet\{animation:v85SheetIn \.18s/.test(css) &&
     /prefers-reduced-motion: reduce\)\{#homeSimple81 > section,#homeSimple81 > nav,\.sheet-backdrop\.is-open \.sheet\{animation:none\}\}/.test(css));
-  ok('V85-41 새 CSS는 토큰만 쓴다(색·글자 크기 리터럴 없음)', !/#[0-9A-Fa-f]{6}/.test(css.slice(css.indexOf('v85 · 디자인 위계'))) &&
-    !/font-size:\s*[\d.]+px/.test(css.slice(css.indexOf('v85 · 디자인 위계'))));
+  /* v107: CSS를 다시 조립하며 섹션 표시가 '107. v107' 한 곳으로 모였다 — 이 버전 절(§v85~v106)까지만 본다. */
+  const _v85seg = css.slice(css.indexOf('v85 · 디자인 위계'), (css.indexOf('107. v107') > css.indexOf('v85 · 디자인 위계') ? css.indexOf('107. v107') : undefined));
+  ok('V85-41 새 CSS는 토큰만 쓴다(색·글자 크기 리터럴 없음)', !/#[0-9A-Fa-f]{6}/.test(_v85seg) &&
+    !/font-size:\s*[\d.]+px/.test(_v85seg));
 
   /* ---------- 5. 안전 가이드: 낙상·고위험 환자 ---------- */
   d.click(d.$('[data-safety-open]') || d.$('#safetySheet [data-safety-close]'));

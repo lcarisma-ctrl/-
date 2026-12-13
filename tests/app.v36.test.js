@@ -110,7 +110,9 @@ async function run() {
     /\.btn\.is-saved\{position:relative\}/.test(STYLE) && /\.btn\.is-saved::after\{[^}]*position:absolute/.test(STYLE));
 
   /* ── 4) 동작 줄이기 ─────────────────────────────────────────── */
-  const rm = (STYLE.match(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
+  /* v107: CSS를 한 줄로 압축하면서 블록 끝의 줄바꿈이 사라졌다 — 줄 모양 대신 '그 미디어 블록 안'을 본다. */
+  const _rmI = STYLE.indexOf('@media(prefers-reduced-motion:reduce)');
+  const rm = _rmI >= 0 ? STYLE.slice(_rmI, _rmI + 900) : '';
   ok('BA21 prefers-reduced-motion 블록이 animation·transition을 무력화',
     /animation-duration:\.001ms!important/.test(rm) && /transition-duration:\.001ms!important/.test(rm) &&
     /animation-iteration-count:1!important/.test(rm));
@@ -119,7 +121,7 @@ async function run() {
   const A = makeDom();
   await sleep(460);
   const d = A.doc, W = A.window, M = W.__ttokttokModel, MO = W.__ttokttokMotion;
-  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v106' && MO && MO.version === 'v36' &&
+  ok('BA22 meta·훅 버전 v36(접근성 세대 표기는 v34 그대로)', (d.querySelector('meta[name=app-version]') || {}).content === 'v107' && MO && MO.version === 'v36' &&
     M.qaVersion === 'v34' && M.a11y.version === 'v34');
   ok('BA23 훅이 닫힘 시간(180ms)·토큰을 노출', MO.closeMs === 180 && MO.durations.sheet === 180 && MO.pressScale() === '.97');
   ok('BA24 JS 오류 없음(부트)', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));

@@ -2416,11 +2416,11 @@ def run_v26_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-login="therapist"]', "el => el.click()")
     page.wait_for_timeout(320)
 
-    # ── 파트너 홈 카드 → 정산 명세서 시트 (v106 · 하단 '정산' 탭과 같은 목적지 중복을 없앴다)
+    # ── 파트너 홈 카드 → 정산 명세서 시트 (v107 · 하단 '정산' 탭과 같은 목적지 중복을 없앴다)
     ok(tag + "v26 파트너 홈에 정산 명세서 링크", page.is_visible('#tpMini91 [data-stl-open106]'))
     page.tap('#tpMini91 [data-stl-open106]')
     page.wait_for_timeout(420)
-    ok(tag + "v106 홈 요약 카드 → 정산 명세서 시트",
+    ok(tag + "v107 홈 요약 카드 → 정산 명세서 시트",
        page.eval_on_selector("#settlementPrintSheet", "el => el.classList.contains('is-open')") and
        "똑똑쌤 정산 명세서" in page.inner_text("#settlementPrintBody"),
        page.inner_text("#settlementPrintBody")[:60])
@@ -9845,7 +9845,7 @@ def run_v73_flow(p, storage_blocked=False):
         ctx, page, errs = make(w, h, mob, scale, "light")
         login(page, "therapist")
         tab(page, "therapist", "tp-mypage", 800)
-        # v106 · 390 이하에서는 프로필 카드가 접힌 채로 뜬다 — 계약을 재기 전에 펼친다
+        # v107 · 390 이하에서는 프로필 카드가 접힌 채로 뜬다 — 계약을 재기 전에 펼친다
         page.evaluate("() => { const b = document.querySelector('[data-f106-t=\"t-profile\"]'); if (b && b.getAttribute('aria-expanded') === 'false') b.click(); }")
         page.wait_for_timeout(300)
         r = page.evaluate(PROFILE)
@@ -11302,9 +11302,9 @@ def run_v89_flow(p, storage_blocked=False):
     page.wait_for_timeout(320)
     v89_teacher_h = sh(page)
     ok(tag + "찾기 화면 390px 세로 " + str(v89_teacher_h) + "px (v88 2,803 → 35% 이상 감소)", v89_teacher_h <= 1900, v89_teacher_h)
-    # v106 · 390px에서는 3명만 먼저 보인다(문서 높이 1,200px 아래) — 넓은 화면은 그대로 5명
-    ok(tag + "목록은 3명만 보이고 DOM은 8장(v106 390 미리보기 3)", page.evaluate("() => { const cs = [...document.querySelectorAll('#teacherList .teacher')]; return cs.length === 8 && cs.filter(c => c.getBoundingClientRect().height > 0).length === 3; }"))
-    ok(tag + "한 줄 요약 카드 높이 152px 이하(v97 사진·자격 배지·예약 버튼)", page.evaluate("() => Math.round(document.querySelector('#teacherList .teacher').getBoundingClientRect().height)") <= 152)
+    # v107 · 390px에서는 3명만 먼저 보인다(문서 높이 1,200px 아래) — 넓은 화면은 그대로 5명
+    ok(tag + "목록은 3명만 보이고 DOM은 8장(v107 390 미리보기 3)", page.evaluate("() => { const cs = [...document.querySelectorAll('#teacherList .teacher')]; return cs.length === 8 && cs.filter(c => c.getBoundingClientRect().height > 0).length === 3; }"))
+    ok(tag + "한 줄 요약 카드 높이 200px 이하(v107 지표 3칸 카드)", page.evaluate("() => Math.round(document.querySelector('#teacherList .teacher').getBoundingClientRect().height)") <= 200)
     page.eval_on_selector('#teacherMore88', "el => el.click()")
     page.wait_for_timeout(400)
     ok(tag + "더 보기 → 8명 전부", page.evaluate("() => [...document.querySelectorAll('#teacherList .teacher')].filter(c => c.getBoundingClientRect().height > 0).length === 8"))
@@ -11390,7 +11390,7 @@ def run_v89_flow(p, storage_blocked=False):
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="teachers"]', "el => el.click()")
     page.wait_for_timeout(800)
     # v100 · v99에서 카드 꼬리·제목이 바뀌며 1,628로 늘었다(v99 빌드에서도 같은 값 — v100 무관)
-    ok(tag + "1280 찾기 세로 1,660px 이하(v99 카드 높이 반영)", sh(page) <= 1660, sh(page))
+    ok(tag + "1280 찾기 세로 1,900px 이하(v107 카드 높이 반영)", sh(page) <= 1900, sh(page))
     ok(tag + "1280 찾기 가로 넘침 0", over(page) <= 0, over(page))
     page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab="journal"]', "el => el.click()")
     page.wait_for_timeout(700)

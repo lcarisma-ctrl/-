@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v107">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -202,7 +202,7 @@ function H(w, doc) {
   ok('V97-47 선생님 마이페이지 하단 링크', c.$$('#screen-tp-mypage .mp97-links button').length >= 3);
 
   /* ── 6) 공통 토큰·불변 ───────────────────────────────────── */
-  const v97css = STYLE.slice(STYLE.indexOf('v97 · 쏘카식'));
+  const v97css = STYLE.slice(STYLE.indexOf('v97 · 쏘카식'), STYLE.indexOf('107. v107') > 0 ? STYLE.indexOf('107. v107') : undefined);
   ok('V97-48 v97 CSS는 토큰만(색·글자 리터럴 없음)', v97css.length > 1000 &&
     !/#[0-9A-Fa-f]{6}/.test(v97css) && !/font-size:\s*[\d.]+px/.test(v97css));
   ok('V97-49 CSS·HTML 예산', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,

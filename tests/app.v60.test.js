@@ -71,7 +71,7 @@ async function run() {
   const V = A.window.__ttokttokV60;
   const h = helpers(A.window, A.doc);
 
-  ok('A1 앱 버전 v60', /<meta name="app-version" content="v106">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v106');
+  ok('A1 앱 버전 v60', /<meta name="app-version" content="v107">/.test(HTML) && A.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v107');
   ok('A2 v60 훅 노출', !!V && V.version === 'v60');
   ok('A3 목표 최대 3개·제목 20자', M.goalMax === 3 && M.goalTitleMax === 20);
   ok('A4 목표 점수 0~4 다섯 단계', M.goalScale.length === 5 && M.goalScale[0].score === 0 && M.goalScale[4].score === 4 &&
@@ -242,54 +242,30 @@ async function run() {
     before !== after.map((x) => x.count).join(','), before + ' → ' + after.map((x) => x.count).join(','));
   ok('C7 일지 저장 뒤 점수 선택은 비워진다', h.$$('#qlGoals .pick.is-on').length === 0);
 
-  /* ── 4) '왜 이 선생님인지' 근거 카드 ─────────────────────── */
+  /* ── 4) v107 · '왜 이 선생님인지 / 근거 펼치기' 카드는 없앴다(2026-12-13 대표님).
+        같은 정보는 목록 카드의 지표 3칸(응답률·첫 빈자리·재방문율)이 이미 보여 준다. ── */
   await login(A.window, A.doc, 'customer');
   await goTab(A.window, A.doc, 'teachers');
-  ok('D1 선생님 찾기에 근거 카드(접힌 채 제목·1순위 한 줄) — v85',
-    !h.$('#whyPickCard').hidden && h.$$('#whyPickCard .why-row').length === 0 &&
-    /후보 3명/.test(h.text('#whyPickCard')) && /1순위 박서준/.test(h.text('#whyPickCard')),
-    h.text('#whyPickCard').slice(0, 120));
-  ok('D2 접힌 상태에서는 펼치기 버튼(aria-expanded=false)', h.$('#whyToggle').getAttribute('aria-expanded') === 'false' &&
-    !h.$('#whyPickCard').textContent.includes('추천 순서는'));
-  h.click(h.$('#whyToggle'));
-  await sleep(120);
-  ok('D3 펼치면 후보 3명·1순위 박서준(대치동)', h.$$('#whyPickCard .why-row').length === 3 &&
-    h.$$('#whyPickCard .why-row')[0].getAttribute('data-why') === 'park' &&
-    /대치동/.test(h.text('#whyPickCard .why-row')) && /우리 동네/.test(h.text('#whyPickCard')));
-  ok('D4 근거 — 지역·전문분야·경력·후기·재방문', (function () {
-    const t = h.text('#whyPickCard');
-    return /대치동/.test(t) && /뇌졸중/.test(t) && /경력 18년/.test(t) && /후기 128개/.test(t) && /재방문 96%/.test(t);
-  })(), h.text('#whyPickCard').slice(0, 160));
-  ok('D5 경력 확인 배지는 확인된 선생님만', (function () {
-    const rows = h.$$('#whyPickCard .why-row');
-    const park = rows.filter((r) => r.getAttribute('data-why') === 'park')[0];
-    const lee = rows.filter((r) => r.getAttribute('data-why') === 'lee')[0];
-    return !!park && /경력 확인/.test(park.textContent) && (!lee || !/경력 확인/.test(lee.textContent));
-  })(), h.text('#whyPickCard').slice(0, 200));
-  ok('D6 펼치면 후보별 최근 후기 1줄·프로필 버튼', h.$$('#whyPickCard .why-review').length === 3 &&
-    h.$$('#whyPickCard [data-teacher-open]').length === 3 && h.$('#whyToggle').getAttribute('aria-expanded') === 'true');
-  ok('D7 순위 번호 1·2·3', h.$$('#whyPickCard .why-rank').map((x) => x.textContent).join('') === '123');
-  ok('D8 추천 기준 고지 — 진단·치료 효과 아님·최종 배정은 운영자', /진단·치료 효과와 관계없고/.test(h.text('#whyPickCard')) && /운영자가 확정/.test(h.text('#whyPickCard')));
-  ok('D9 과장·효능 표현 없음', !/(완치|치료 효과가|보장합니다|최고의|1위)/.test(h.text('#whyPickCard')));
-  h.click(h.$('#whyToggle'));
-  await sleep(100);
-  ok('D10 다시 접으면 근거 줄·후기 줄이 사라지고 한 줄만', h.$$('#whyPickCard .why-review').length === 0 &&
-    h.$$('#whyPickCard .why-row').length === 0 && h.$('#whyToggle').getAttribute('aria-expanded') === 'false');
+  ok('D1 v107 근거 카드 없음(요소 자체가 사라짐)', !h.$('#whyPickCard') && !h.$('#whyToggle') && !/왜 이 선생님인지/.test(h.text('#screen-teachers')));
+  ok('D2 v107 카드 지표 3칸이 같은 정보를 보여 준다', (function () {
+    const card = h.$('#teacherList .teacher');
+    if (!card) return false;
+    const t = card.textContent;
+    return /응답률/.test(t) && /재방문율/.test(t) && /첫 빈자리/.test(t);
+  })(), h.text('#teacherList .teacher').slice(0, 120));
+  ok('D3 v107 목록은 카드 → 선생님 더 보기 한 줄만', !!h.$('#teacherMore88') && !/근거 펼치기/.test(h.text('#screen-teachers')));
 
   h.click(h.$('#teacherFilters [data-cat="stroke"]'));
   await sleep(150);
-  if (h.$('#whyToggle') && h.$('#whyToggle').getAttribute('aria-expanded') !== 'true') h.click(h.$('#whyToggle'));
-  await sleep(120);
-  ok('D13 분야 필터를 고르면 근거도 그 분야 기준', /지금 고른 분야\(뇌졸중\)/.test(h.text('#whyPickCard')) &&
-    h.$$('#whyPickCard .why-row').every((r) => /뇌졸중·보행 분야|뇌졸중 분야/.test(r.textContent)), h.text('#whyPickCard .why-sub'));
+  ok('D13 v107 분야 필터는 목록만 거른다(근거 카드 없음)', h.$$('#teacherList .teacher').length >= 1 && !h.$('#whyPickCard'));
   h.click(h.$('#teacherFilters [data-cat="all"]'));
   await sleep(120);
   h.click(h.$('#teacherViewTabs [data-view="near"]'));
   await sleep(200);
-  ok('D14 내 주변 보기에서는 근거 카드 숨김', h.$('#whyPickCard').hidden === true);
+  ok('D14 내 주변 보기 — 근거 카드 없이 동네 묶음만', !h.$('#whyPickCard') && !h.$('#nearPanel').hidden);
   h.click(h.$('#teacherViewTabs [data-view="list"]'));
   await sleep(150);
-  ok('D15 목록으로 돌아오면 다시 보인다', h.$('#whyPickCard').hidden === false);
+  ok('D15 목록으로 돌아오면 카드 목록', !h.$('#teacherList').hidden);
 
   /* ── 5) 전화 예약 콜백 큐 ────────────────────────────────── */
   await goTab(A.window, A.doc, 'booking');

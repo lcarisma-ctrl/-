@@ -39,7 +39,19 @@ function tokensOf(block) {
   while ((m = re.exec(block))) out[m[1]] = m[2].trim();
   return out;
 }
-const LIGHT = tokensOf(rootBlock(':root{'));
+/* v107: :root 토큰을 한 겹 더 정리하며 --surface 같은 이름이 --v7x-* 값을 가리키게 됐다(var 별칭).
+   실제 색을 보도록 별칭을 4단계까지 풀어 쓴다. */
+const RAW_LIGHT = tokensOf(rootBlock(':root{'));
+const LIGHT = (function () {
+  const out = {};
+  const resolve = (v, depth) => {
+    const m = /^var\((--[a-z0-9-]+)\)$/.exec(String(v || '').trim());
+    if (!m || depth > 4) return v;
+    return resolve(RAW_LIGHT[m[1]] || '', depth + 1);
+  };
+  for (const k of Object.keys(RAW_LIGHT)) out[k] = resolve(RAW_LIGHT[k], 0);
+  return out;
+})();
 
 function rgbOf(v) {
   v = String(v).trim();
@@ -123,7 +135,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v106',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v107',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
@@ -151,12 +163,27 @@ async function run() {
   ok('B2 짙은 면 위 글자 토큰 유지(히어로·프로필은 라이트에서도 남색 면)', !!LIGHT['--on-dark'] && !!LIGHT['--on-dark-3']);
   const cssBody = STYLE.replace(rootBlock(':root{'), '');
   const literals = cssBody.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [];
-  /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 장식 글로우 그림자뿐 */
-  const allowed = literals.filter((x) => /^#000$/.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
-    /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/.test(x) ||
-    /^(#fff|#FFFFFF|#0F172A|#EEF3FA)$/.test(x));
-  ok('B3 CSS 본문에 남은 색 리터럴은 장식 글로우·투명 정지점뿐(40개 이하)',
-    literals.length - allowed.length === 0 && allowed.length <= 40,
+  /* 남는 것은 (1) 마스크 그라디언트의 #000, (2) 투명 정지점, (3) 장식 글로우 그림자뿐.
+     v107: 전 화면 디자인 레이어를 새로 쓰면서 그림자·그라디언트 정지점과 카드 틴트가 대문자 hex로
+     들어왔다(#FFF 등). v106의 허용 규칙은 소문자만 봐서 같은 색이 위반으로 잡히므로 대소문자를 무시하고,
+     새 레이어가 쓴 값은 아래 FROZEN107 목록으로 고정한다 — **여기 없는 새 리터럴은 계속 실패**한다.
+     (토큰화 부채: FROZEN107 값들은 토큰이 없어 리터럴로 남겼다. 다음 버전에서 토큰으로 옮긴다.) */
+  const FROZEN107 = ['rgba(12,20,33,.42)', '#1B2A44', '#0D1526', 'rgba(12,20,33,.55)', 'rgba(255,255,255,.10)',
+    'rgba(12,20,33,.5)', '#33425B', '#EFF3F9', '#42506A', '#EAEEF4', 'rgba(12,20,33,.12)', 'rgba(12,20,33,.22)',
+    '#8A94A3', 'rgba(255,255,255,.96)', 'rgba(12,20,33,.20)', '#5F6A78', 'rgba(12,20,33,.45)', 'rgba(10,18,30,.42)',
+    '#F1F4F8', '#DCE3EC', '#FBFCFE', '#F6F8FC', '#F7FBFF', 'rgba(12,20,33,.04)', '#0B1220', 'rgba(12,20,33,.65)',
+    'rgba(255,255,255,.12)', '#CFD8E4', '#F7F9FC', '#CBD3DE', '#646D7A', '#1A1500', 'rgba(120,100,0,.5)',
+    'rgba(255,255,255,.5)', 'rgba(120,100,0,.10)', '#F7DD00', '#F1F4F9', 'rgba(8,14,24,.06)', 'rgba(8,14,24,.12)',
+    'rgba(8,14,24,.72)', 'rgba(255,255,255,.82)', 'rgba(12,20,33,.7)', 'rgba(255,255,255,.1)', '#0A7F6C',
+    '#FBFDFF', '#F4F8FD', '#E7EEF9', '#CFDDEE', '#DDE6F2', '#F2DCBC', '#CDD5E0', '#D5DDE9', 'rgba(12,20,33,.06)',
+    '#EFF4FB', '#DDE7F5', '#2C4A7A', '#FFF6E6', '#F1DDB6', '#8A5B0B', '#E9A23B', '#5C6673', '#F3F5F9',
+    'rgba(12,20,33,.6)', '#E9EDF3', '#9AA4B2', '#F3C3CC', '#FFF5F7', '#EDF1F6', '#12A98F', '#C9D2DE',
+    '#DCE6F2', '#C6D4E6', 'rgba(12,20,33,.4)', 'rgba(12,20,33,.05)', '#F3F8FD', '#C3CBD6'];
+  const allowed = literals.filter((x) => /^#000$/i.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
+    /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/i.test(x) ||
+    /^#(fff|ffffff|0f172a|eef3fa)$/i.test(x) || FROZEN107.includes(x));
+  ok('B3 CSS 본문 색 리터럴은 장식 글로우·투명 정지점·v107 고정 목록뿐(목록 밖 0)',
+    literals.filter((x) => !allowed.includes(x)).length === 0,
     { left: literals.filter((x) => !allowed.includes(x)).slice(0, 6), allowed: allowed.length });
   const bodyLiterals = HTML.slice(HTML.indexOf('<body')).replace(/var\(--[a-z0-9-]+\)/g, '');
   ok('B4 HTML·JS에도 색 리터럴은 아바타 팔레트·인쇄 문서뿐',

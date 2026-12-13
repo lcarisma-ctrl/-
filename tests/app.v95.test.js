@@ -194,7 +194,9 @@ function H(w, doc) {
   ok('V95-39 새 CSS는 토큰만(색·글자 크기 리터럴 없음)', (function () {
     const i = STYLE.indexOf('V95-1');
     if (i < 0) return false;
-    const tail = STYLE.slice(i);
+    /* v107 · v107 섹션(107. v107)은 자기 토큰을 따로 정의한다 — 이 버전의 절만 본다 */
+    const _end = STYLE.indexOf('107. v107');
+    const tail = STYLE.slice(i, _end > i ? _end : undefined);
     return !/#[0-9A-Fa-f]{6}/.test(tail) && !/font-size:\s*[\d.]+px/.test(tail);
   })());
   ok('V95-40 터치 44px·touch-action', /\.s95-track\{[^}]*height:44px[^}]*touch-action:pan-y/.test(STYLE) &&

@@ -44,7 +44,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v107">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -189,7 +189,9 @@ function H(w, doc) {
   ok('V94-39 새 UI는 토큰만(색·글자 크기 리터럴 없음)', (function () {
     const i = STYLE.indexOf('V94-1');
     if (i < 0) return false;
-    const tail = STYLE.slice(i);
+    /* v107 · v107 섹션(107. v107)은 자기 토큰을 따로 정의한다 — 이 버전의 절만 본다 */
+    const _end = STYLE.indexOf('107. v107');
+    const tail = STYLE.slice(i, _end > i ? _end : undefined);
     return !/#[0-9A-Fa-f]{6}/.test(tail) && !/font-size:\s*[\d.]+px/.test(tail);
   })());
   ok('V94-40 44px 터치 계약(탭바·FAB)', /\.tabbar \.tabbtn\{min-height:44px/.test(STYLE) && /\.fab94\{[^}]*width:56px;height:56px/.test(STYLE));

@@ -49,7 +49,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v106">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v107">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -135,7 +135,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v106/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v107/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');
@@ -267,7 +267,7 @@ function H(w, doc) {
     /225-05-54959/.test(HTML) && /제 2026-경기파주-4962 호/.test(HTML));
   ok('V98-52 수케어 표기 0건', (HTML.match(/수케어/g) || []).length === 0);
   ok('V98-53 실결제·실발송 하지 않는다', !/실제로 결제되었습니다|발송했습니다/.test(HTML));
-  const v98css = STYLE.slice(STYLE.indexOf('v98 · 카카오 로그인'));
+  const v98css = STYLE.slice(STYLE.indexOf('v98 · 카카오 로그인'), STYLE.indexOf('107. v107') > 0 ? STYLE.indexOf('107. v107') : undefined);
   ok('V98-54 v98 CSS는 토큰만(색·글자 리터럴 없음)', v98css.length > 800 &&
     !/#[0-9A-Fa-f]{6}/.test(v98css) && !/font-size:\s*[\d.]+px/.test(v98css));
   ok('V98-55 CSS·HTML 예산', STYLE.length <= 540000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
