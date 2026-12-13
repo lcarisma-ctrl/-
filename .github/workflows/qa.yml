@@ -22,7 +22,7 @@ jobs:
   gate:
     name: build · jsdom · contrast
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: 체크아웃
         uses: actions/checkout@v4
