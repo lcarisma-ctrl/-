@@ -102,6 +102,17 @@ def main():
     a, b = style_span(text)
     css = text[a:b]
     whole = text  # 참조 확인은 템플릿 전체(마크업·스크립트 포함)에서
+    # 검증 스위트가 '글자 그대로' 검사하는 토큰·선택자는 지우지 않는다
+    # (예: app.v35 AH18 --shadow-hero · app.v48 B14 body .teacher.is-selected{…}).
+    testtext = ""
+    tdir = os.path.join(ROOT, "tests")
+    for fn in sorted(os.listdir(tdir)):
+        if fn.endswith((".js", ".py")):
+            try:
+                testtext += open(os.path.join(tdir, fn), encoding="utf-8", errors="ignore").read()
+            except Exception:
+                pass
+
     cuts = []      # (start, end, 이유)
 
     def on(cat):
@@ -116,7 +127,7 @@ def main():
         pat = re.compile(r"var\(\s*" + re.escape(name) + r"\s*[,)]")
         refs = len(pat.findall(whole))
         js = (whole.count("'" + name + "'") + whole.count('"' + name + '"'))
-        if refs == 0 and js == 0:
+        if refs == 0 and js == 0 and name not in testtext:
             cuts.append((s, e, "미참조 변수 " + name))
             removed_vars.append(name)
 
@@ -174,6 +185,9 @@ def main():
                     covered = False
                     break
             if covered:
+                if r["sel"] in testtext:
+                    survivors.append((r, dm))
+                    continue
                 cuts.append((r["start"], r["end"], "뒤 규칙에 덮인 규칙 " + key[1][:60]))
                 removed_dupes.append(key[1][:60])
             else:
