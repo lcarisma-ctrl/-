@@ -3,6 +3,8 @@
  * 똑똑쌤 v111 — PC 예약 3단계 상품 선택 시트 · 상품 페이지 취소·환불 우측 잘림 jsdom
  * 실행: cd tests && node --max-old-space-size=800 app.v111.test.js
  *
+ * ※ 버전 표기는 v112로 올라갔다(현재 빌드) — 아래 검사 대상은 v111에서 고친 동작 그대로다.
+ *
  * 이 스위트가 고정하는 것
  *   · 회차권 목록은 예약 단계 시트(폭 430px) 안에만 있다 — 뷰포트가 768px 이상이어도 두 열을 쓰지 않는다.
  *     (v77·v78의 두 열 규칙이 남아 있으면 카드가 173px로 쪼개져 설명이 한 글자씩 세로로 섰다)
@@ -20,6 +22,14 @@ const HTML = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const TPL = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.template.html'), 'utf8');
 const STYLE = (HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1];
 const CSSF = (STYLE || '').replace(/\s+/g, '');
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* 부팅(__ttokttokBooted)을 기다린다 — jsdom은 스크립트를 다 읽은 뒤에 앱이 초기화된다. */
+async function bootWait(w) {
+  const until = Date.now() + 20000;
+  while (w && !w.__ttokttokBooted && Date.now() < until) await sleep(20);
+  return !!(w && w.__ttokttokBooted);
+}
 
 let pass = 0;
 const fails = [];
@@ -46,14 +56,16 @@ function makeDom() {
   return { dom, window: dom.window, doc: dom.window.document, errors };
 }
 
-function run() {
+async function run() {
   const A = makeDom();
   const doc = A.doc;
+  const win = A.window;
+  const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta v111', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v111',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v111">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v112">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
@@ -62,7 +74,27 @@ function run() {
     !CSSF.includes('#passList>.pass:first-child:nth-last-child(odd){grid-column:1/-1}'));
   const passList = doc.querySelector('#passList');
   ok('B3 회차권 목록은 예약 시트 안에 있다', !!passList && !!passList.closest('#bookSheet101'));
-  ok('B4 회차권 카드 5장(평가권 + 1·4·8·12회권)', passList && passList.querySelectorAll('.pass').length >= 4,
+  /* 예약 3단계까지 실제로 몰아 회차권 카드를 센다(정적 HTML에는 목록이 비어 있다 — renderPasses가 단계에서 그린다). */
+  ok('B3b 부팅 완료', booted);
+  try {
+    win.__ttokttokBook101.open();
+    const prov = doc.querySelector('#bookProvince');
+    prov.value = '서울'; prov.dispatchEvent(new win.Event('change', { bubbles: true }));
+    const dist = doc.querySelector('#bookDistrict');
+    if (dist && dist.options.length > 1) { dist.value = dist.options[1].value; dist.dispatchEvent(new win.Event('change', { bubbles: true })); }
+    const addr = doc.querySelector('#bookAddress');
+    addr.value = '대치동 123-4'; addr.dispatchEvent(new win.Event('input', { bubbles: true }));
+    const sym = doc.querySelector('#bookSyms [data-val]'); if (sym) sym.click();
+    await sleep(60);
+    const chip = doc.querySelector('#bookDates .date-chip'); if (chip) chip.click();
+    await sleep(60);
+    const slot = doc.querySelector('#bookSlots .slot:not([disabled])'); if (slot) slot.click();
+    const next1 = doc.querySelector('[data-next="1"]'); if (next1) next1.click();
+    await sleep(120);
+    const next2 = doc.getElementById('bookNextFoot103'); if (next2) next2.click();
+    await sleep(200);
+  } catch (e) { fails.push('B4 3단계 이동 실패 :: ' + e.message); }
+  ok('B4 회차권 카드 4장(1·4·8·12·10회권 중 마법사 목록)', !!passList && passList.querySelectorAll('.pass').length === 4,
     passList && passList.querySelectorAll('.pass').length);
 
   /* ── 3) 합계 바 — 시트 안 자기 줄 ─────────────────────────────────── */

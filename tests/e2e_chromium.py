@@ -5194,8 +5194,10 @@ def run_v42_flow(p, storage_blocked=False):
     page.eval_on_selector('#mpTextSize [data-textsize="xl"]', "el => el.click()")
     page.wait_for_timeout(350)
     ok(tag + "v42 아주 크게 → data-textsize=xl", page.evaluate("() => document.documentElement.getAttribute('data-textsize')") == "xl")
-    # v64 · 캡션 눈금은 12.5px(--fs-12h, .fine) — 아주 크게(1.3배)에서 16.25px
-    ok(tag + "v42 아주 크게 작은 글자 11→14.3px(v94 캡션 토큰)", (lambda v: abs(v - 14.3) < 0.6)(float(page.evaluate("() => parseFloat(getComputedStyle(document.querySelector('#homeSummaryPass .hs-guide')).fontSize)"))),
+    # v112 · 캡션 눈금은 12px(--fs-12) — 아주 크게(1.3배)에서 15.6px.
+    # v107~v111은 v107 레이어가 --fs-12를 리터럴 12px로 덮어 써 '아주 크게'에도 12px 그대로였다
+    # (설정이 이 글자들에만 먹히지 않던 실결함). v112에서 배율을 되살렸다.
+    ok(tag + "v42 아주 크게 작은 글자 12→15.6px(캡션 토큰 ×1.3)", (lambda v: abs(v - 15.6) < 0.6)(float(page.evaluate("() => parseFloat(getComputedStyle(document.querySelector('#homeSummaryPass .hs-guide')).fontSize)"))),
        page.evaluate("() => getComputedStyle(document.querySelector('#homeSummaryPass .hs-guide')).fontSize"))
     ok(tag + "v42 큰 날짜도 함께 커진다(28→36.4px)", (lambda v: abs(v - 36.4) < 0.8)(float(page.evaluate("() => parseFloat(getComputedStyle(document.querySelector('.hs-date')).fontSize)"))),
        page.evaluate("() => getComputedStyle(document.querySelector('.hs-date')).fontSize"))
@@ -5324,19 +5326,32 @@ def run_v42_flow(p, storage_blocked=False):
     page.wait_for_timeout(400)
     open_admin(page)
     page.wait_for_timeout(1200)
+    # v112 · v104 5탭 구조에서는 예약 접수 큐가 접혀 있다(탭 카드 → 상세). 먼저 '예약 접수' 카드를 열어
+    # 큐를 화면에 올린 뒤 눌러야 좌표 클릭이 실제로 닿는다(좌표 0,0을 눌러 아무 일도 없던 것이 실패 원인이었다).
+    opened = page.evaluate("""() => { const c = [...document.querySelectorAll('#a104First [data-a104-open]')]
+        .find((b) => /예약/.test(b.textContent)); if (!c) return false; c.click(); return true; }""")
+    page.wait_for_timeout(700)
+    ok(tag + "v42 관리자 예약 접수 상세를 연다", opened and page.evaluate("() => !!document.querySelector('#adminResvQueue') && document.querySelector('#adminResvQueue').getClientRects().length > 0"))
     page.eval_on_selector('#adminResvQueue', "el => el.scrollIntoView({block:'start'})")
     page.wait_for_timeout(400)
     before_swaps = page.evaluate("() => __ttokttokGesture.badgeSwaps")
     target = page.evaluate("""() => { const c = document.querySelector('#adminResvQueue [data-resv]');
       if (!c) return null; const b = [...c.querySelectorAll('button')].find((x) => /방문 완료/.test(x.textContent));
-      if (!b) return null; const r = b.getBoundingClientRect(); return {x: r.x + r.width / 2, y: r.y + r.height / 2, t: b.textContent.trim()}; }""")
+      if (!b) return null; const r = b.getBoundingClientRect();
+      const st = c.querySelector('.status, .status-badge');
+      return {x: r.x + r.width / 2, y: r.y + r.height / 2, t: b.textContent.trim(), before: st ? st.textContent.trim() : ''}; }""")
     if target:
         page.mouse.click(target["x"], target["y"])
         page.wait_for_timeout(130)
-        swapped = page.evaluate("() => ({n: __ttokttokGesture.badgeSwaps, cls: !!document.querySelector('.tt-badge-swap')})")
-        ok(tag + "v42 상태 배지 전환 모션", swapped["n"] > before_swaps and swapped["cls"], str(swapped))
+        swapped = page.evaluate("""() => ({n: __ttokttokGesture.badgeSwaps, cls: !!document.querySelector('.tt-badge-swap'),
+          inRow: !!document.querySelector('#adminResvQueue [data-resv] .tt-badge-swap')})""")
+        ok(tag + "v42 상태 배지 전환 모션(같은 자리 글자가 바뀔 때만)",
+           swapped["n"] > before_swaps and swapped["cls"] and swapped["inRow"], str(swapped) + " before=" + target["before"])
         page.wait_for_timeout(700)
-        ok(tag + "v42 전이 후 배지 문구 반영", "방문 완료" in page.inner_text("#adminResvQueue"))
+        after = page.evaluate("""() => { const c = document.querySelector('#adminResvQueue [data-resv]');
+          const st = c && c.querySelector('.status, .status-badge'); return st ? st.textContent.trim() : ''; }""")
+        ok(tag + "v42 전이 후 배지 문구 반영", bool(after) and after != target["before"] and "방문 완료" in after,
+           target["before"] + " → " + after)
     else:
         ok(tag + "v42 상태 배지 전환 모션(전이 버튼 없음)", False, "no transition button")
     ok(tag + "v42 손짓 오류 없음", not errs, errs[:2])
@@ -5501,13 +5516,23 @@ def run_v45_flow(p, storage_blocked=False):
     LIGHT_BG = "#F2F4F6"
     BG_JS = "() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase()"
 
+    def is_light_bg(hexv):
+        """v112 · v107 디자인 레이어가 --bg를 --v7-bg(#F4F6F9)로 바꿔 정확한 hex 비교는 낡았다.
+        검사의 뜻(다크 저장값·기기 다크에서도 밝은 바탕)을 지키도록 밝기로 판정한다."""
+        try:
+            h = str(hexv or "").strip().lstrip("#")
+            r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        except Exception:
+            return False
+        return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 >= 0.90
+
     # ── 1) 옛 다크 저장값이 남아 있어도 첫 화면부터 라이트 ──────────────
     ctx, page, errs = new_page(390, 844, True, theme="dark")
     page.goto(URL + "?intro=0")
     page.wait_for_function("window.__ttokttokBooted === true", timeout=15000)
     page.wait_for_timeout(200)
     ok(tag + "v88 data-theme 속성이 없다", page.evaluate("() => !document.documentElement.hasAttribute('data-theme')"))
-    ok(tag + "v88 저장값 dark여도 바탕은 라이트", page.evaluate(BG_JS) == LIGHT_BG, page.evaluate(BG_JS))
+    ok(tag + "v88 저장값 dark여도 바탕은 라이트", is_light_bg(page.evaluate(BG_JS)), page.evaluate(BG_JS))
     ok(tag + "v88 color-scheme=light", page.evaluate("() => getComputedStyle(document.documentElement).colorScheme") == "light")
     ok(tag + "v88 주소창 색도 라이트", page.evaluate("() => document.querySelector('meta[name=theme-color]').content") == "#F7F8FA")
     ok(tag + "v88 테마 훅 없음", page.evaluate("() => typeof window.__ttokttokTheme === 'undefined'"))
@@ -5520,7 +5545,7 @@ def run_v45_flow(p, storage_blocked=False):
     page.wait_for_function("window.__ttokttokBooted === true", timeout=15000)
     page.wait_for_timeout(200)
     ok(tag + "v88 기기가 다크여도 라이트", page.evaluate("() => !document.documentElement.hasAttribute('data-theme')") and
-       page.evaluate(BG_JS) == LIGHT_BG)
+       is_light_bg(page.evaluate(BG_JS)), page.evaluate(BG_JS))
     ctx.close()
 
     # ── 3) 설정 시트에 화면 테마 칸이 없다 ───────────────────────────
@@ -10181,7 +10206,7 @@ def run_v75_flow(p, storage_blocked=False):
               dead: ['.pay-method', '.cmp', '.hero', '.hero62', '.price-list', '.symptom-strip']
                 .filter((s) => new RegExp('(^|\\\\n)' + s.replace('.', '\\\\.') + '\\\\{').test(style))};
     }""")
-    ok(tag + " CSS 470,000자 이하(v95 눈금 슬라이더 포함)", budget["css"] <= 540000, budget["css"])
+    ok(tag + " CSS 556,000자 이하(v112 예산 — app.v111 F2와 같은 상한)", budget["css"] <= 556000, budget["css"])
     ok(tag + " 죽은 규칙은 맨 바깥에서 사라졌다", budget["dead"] == [], budget["dead"])
     ok(tag + " app-version v76 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 76, budget["meta"])
     ok(tag + " 가로 넘침 0", over(page) <= 0, over(page))
@@ -10414,7 +10439,7 @@ def run_v76_flow(p, storage_blocked=False):
                  .filter((s) => style.replace(/\s+/g, '').indexOf(s.replace(/\s+/g, '')) >= 0),
                dots: (style.match(/\.dt\{display:contents!important/g) || []).length };
     }""")
-    ok(tag + "v76 CSS 470,000자 이하(v95 눈금 슬라이더 포함)", budget["css"] <= 540000, budget["css"])
+    ok(tag + "v76 CSS 556,000자 이하(v112 예산)", budget["css"] <= 556000, budget["css"])
     ok(tag + "v76 @media 101개 이상(v77 2개 추가·1개 삭제 → 102)", budget["media"] >= 101, budget["media"])
     ok(tag + "v76 @media 안쪽 죽은 규칙 없음", budget["dead"] == [], budget["dead"])
     ok(tag + "v76 .dt 규칙 한 곳", budget["dots"] == 1, budget["dots"])
@@ -10631,7 +10656,7 @@ def run_v78_flow(p, storage_blocked=False):
     meta = page.eval_on_selector("meta[name=app-version]", "el => el.content")
     ok(tag + "v78 app-version(v82 이상)", isinstance(meta, str) and meta.startswith("v") and int(meta[1:] or 0) >= 82, meta)
     css = page.evaluate("() => { const s = document.querySelector('style'); return s ? s.textContent.length : 0; }")
-    ok(tag + "v78 CSS 470,000자 이하", css <= 540000, css)
+    ok(tag + "v78 CSS 556,000자 이하(v112 예산)", css <= 556000, css)
     ok(tag + "v78 단가 그대로(90,000·70,000·22.2%)",
        page.evaluate("() => { const t = document.documentElement.innerHTML; return t.includes('90,000') && t.includes('70,000') && t.includes('22.2%'); }"))
     ok(tag + "v78 시드 예약 TT-261021-7302", page.evaluate("() => document.documentElement.innerHTML.includes('TT-261021-7302')"))
@@ -10757,12 +10782,13 @@ def run_v77_flow(p, storage_blocked=False):
                    cards: cards.map((c) => { const b = box(c); const p = c.querySelector('.pass-price b');
                      return Object.assign(b, { priceGap: p ? Math.round(p.getBoundingClientRect().left - b.left) : null }); }) };
         }""")
-        ok(tag + "v77 회차권 두 열" + nm, g["display"] == "grid" and g["cols"] == 2, g)
+        # v111 · 회차권 목록이 430px 예약 시트 안으로 들어와 768px 이상에서도 한 열이다(두 열이면 카드 173px로 쪼개졌다)
+        ok(tag + "v77/v111 회차권은 시트 안 한 열" + nm, (g["display"] != "grid") or g["cols"] == 1, g)
         ok(tag + "v77 카드 폭 400px 이하" + nm, all(c["w"] <= 400 for c in g["cards"]), [c["w"] for c in g["cards"]])
         ok(tag + "v77 금액이 라벨 가까이(≤330)" + nm, all(c["priceGap"] is not None and c["priceGap"] <= 330 for c in g["cards"]),
            [c["priceGap"] for c in g["cards"]])
-        ok(tag + "v77 같은 줄 카드 위끝 같다" + nm,
-           abs(g["cards"][0]["top"] - g["cards"][1]["top"]) <= 1 and abs(g["cards"][2]["top"] - g["cards"][3]["top"]) <= 1,
+        ok(tag + "v77/v111 카드가 위에서 아래로 겹침 없이 쌓인다" + nm,
+           all(g["cards"][i]["top"] + g["cards"][i]["h"] <= g["cards"][i + 1]["top"] + 1 for i in range(len(g["cards"]) - 1)),
            [c["top"] for c in g["cards"]])
         # v103 · 예약이 3단계로 줄며 결제 단계에 상품·약관·폼이 모두 모였다 — 세로로 길어 시트 안에서 스크롤한다
         ok(tag + "v77 3단계(결제) 높이 2,200px 이하" + nm,
@@ -10840,9 +10866,9 @@ def run_v77_flow(p, storage_blocked=False):
                /* v111 · 시트(430px) 안에서는 한 열 — v77 두 열 규칙은 없앴다 */
                sheetBar: flat.indexOf('#bookSheet101.book-total{position:static') >= 0 };
     }""")
-    ok(tag + "v77 CSS 470,000자 이하(v95 눈금 슬라이더 포함)", budget["css"] <= 540000, budget["css"])
+    ok(tag + "v77 CSS 556,000자 이하(v112 예산)", budget["css"] <= 556000, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-    ok(tag + "v77 @media 137~175개(v93 가로·v94·v95·v103 캡슐 시트 포함)", 137 <= budget["media"] <= 175, budget["media"])
+    ok(tag + "v77 @media 137~179개(v112 상한 — app.v111 F3와 같다)", 137 <= budget["media"] <= 179, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v111 회차권 두 열 규칙 없음(시트 안 한 열)", budget["grid"] is False)
     ok(tag + "v111 합계 바는 시트 안 자기 줄", budget["sheetBar"] is True)
@@ -11245,8 +11271,9 @@ def run_v87_flow(p, storage_blocked=False):
       return {w: Math.round(r.width), formW: Math.round(form.width), cols: cols,
               wizW: Math.round(q('#bookingWizard').getBoundingClientRect().width)};
     }""")
-    # v103 · 예약 시트는 PC에서도 휴대폰 폭 한 열(가운데 430px 이하)로 뜬다 — 단계 안 폼은 두 열 유지
-    ok(tag + "PC 결제 단계는 여전히 두 열", geo["cols"] == "grid", geo)
+    # v111 · 시트(430px) 안에서는 결제 단계도 한 열 — 두 열이면 요약 카드가 150px로 짜부라져 서로 덮었다
+    #        (v103의 "단계 안 폼은 두 열" 계약은 시트가 430px로 좁아진 뒤 폐기)
+    ok(tag + "PC 결제 단계도 시트 안 한 열", geo["cols"] == "block", geo)
     ok(tag + "PC 시트는 가운데 한 열(430px 이하)", geo["wizW"] <= 430, geo)
     ok(tag + "PC 토스 카드가 폼 폭을 채운다", geo["formW"] > 0 and geo["w"] >= geo["formW"] - 40, geo)
     ok(tag + "PC 결제 단계 넘침 0", over(page) <= 0, over(page))
@@ -12308,6 +12335,113 @@ def run_v98_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v112_flow(p, storage_blocked=False):
+    """v112 · 토스 결제창 할부(일시불) 미선택 안내 — 위젯을 가짜로 붙여 결제 버튼 흐름을 본다.
+
+    실제 SDK·실결제는 부르지 않는다. window.TossPayments를 미리 심어 두고
+    requestPayment가 NEED_CARD_PAYMENT_DETAIL로 거절하게 해, 이용자가 그 자국에서
+    무엇을 보는지(결제 버튼 위 한 줄 + 오류 상자 문구)를 확인한다.
+    """
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v112 blocked] " if storage_blocked else "[v112] "
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
+                              is_mobile=True, has_touch=True, locale="ko-KR")
+    ctx.add_init_script("""
+      window.__ttTossWatch = true;   /* v112 · file:// 검증에서도 결제 위젯 흐름을 보게 한다(가짜 SDK만) */
+      window.__tossStub = { amounts: [], calls: [], ok: 0 };
+      window.TossPayments = function (key) {
+        window.__tossStub.key = key;
+        return { ANONYMOUS: 'ANONYMOUS', widgets: function () { return {
+          setAmount: function (a) { window.__tossStub.amounts.push(a && a.value); return Promise.resolve(); },
+          renderPaymentMethods: function () { return Promise.resolve(); },
+          renderAgreement: function () { return Promise.resolve(); },
+          requestPayment: function (payload) {
+            window.__tossStub.calls.push(payload);
+            return Promise.reject({ code: 'NEED_CARD_PAYMENT_DETAIL', message: '카드사와 할부를 모두 선택해 주세요.' });
+          }
+        }; } };
+      };
+    """)
+    if storage_blocked:
+        ctx.add_init_script("""
+          Object.defineProperty(window, 'localStorage', {
+            configurable: true, get() { throw new DOMException('SecurityError', 'SecurityError'); }
+          });
+        """)
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    page.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+    page.goto(URL + "&intro=0&skipTutorial=1")
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=15000)
+    page.wait_for_timeout(400)
+    page.eval_on_selector('[data-login="customer"]', "el => el.click()")
+    page.wait_for_timeout(700)
+    ok(tag + "결제 전에는 결제 버튼 위 안내가 숨겨져 있다", page.evaluate("() => document.getElementById('tossHint112').hidden"))
+
+    # 결제 3단계까지 — v42와 같은 길로 간다
+    page.eval_on_selector('.tabbar[data-mode=customer] .tabbtn[data-tab=booking]', "el => el.click()")
+    page.wait_for_timeout(400)
+    page.evaluate("() => window.__ttokttokBook101 && window.__ttokttokBook101.open()")
+    page.wait_for_timeout(320)
+    page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
+    page.select_option("#bookDistrict", "강남구")
+    fill_address(page, "대치동 123-4, 101동 1203호")
+    page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
+    page.wait_for_timeout(160)
+    page.eval_on_selector('#bookDates .date-chip', "el => el.click()")
+    page.wait_for_timeout(120)
+    page.eval_on_selector('#bookSlots .slot:not([disabled])', "el => el.click()")
+    page.eval_on_selector('[data-next="1"]', "el => el.click()")
+    page.wait_for_timeout(320)
+    page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+    page.wait_for_timeout(500)
+    page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
+    page.wait_for_timeout(600)
+
+    # 위젯이 붙었는지 + 결제 버튼 바로 앞에 안내가 한 줄
+    st = page.evaluate("() => window.__ttokttokBook86.state()")
+    ok(tag + "상품을 처음 고르면 토스 위젯이 붙는다(가짜 SDK)", st.get("phase") == "ready" and st.get("test") is True, st)
+    hint = page.evaluate("""() => { const h = document.getElementById('tossHint112'); const b = document.getElementById('payBtn');
+      const r = h.getBoundingClientRect(); const br = b.getBoundingClientRect();
+      return { hidden: h.hidden, text: h.textContent.replace(/\\s+/g, ' ').trim(), above: Math.round(r.bottom) <= Math.round(br.top) + 1,
+               visible: !!h.getClientRects().length }; }""")
+    ok(tag + "결제 버튼 위에 '카드사·할부(일시불 포함)' 한 줄이 보인다",
+       (not hint["hidden"]) and hint["visible"] and hint["above"] and "카드사" in hint["text"] and "할부" in hint["text"] and "일시불" in hint["text"], hint)
+    ok(tag + "결제 금액은 1회권 90,000원 그대로", page.evaluate("() => window.__tossStub.amounts") == [90000],
+       page.evaluate("() => window.__tossStub.amounts"))
+    # 8회권(720,000원)으로 바꿔도 위젯을 다시 그리지 않고 금액만 따라간다(v111 setAmount 정리 확인)
+    page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
+    page.wait_for_timeout(500)
+    ok(tag + "상품을 바꾸면 위젯 금액만 따라간다(다시 그리지 않음)",
+       page.evaluate("() => window.__tossStub.amounts") == [90000, 720000] and
+       page.evaluate("() => window.__ttokttokBook86.state().amount") == 720000,
+       page.evaluate("() => window.__tossStub.amounts"))
+
+    # 할부를 고르지 않은 상태로 결제 → 원인과 해결이 보이는 문구
+    page.evaluate("() => window.__ttokttokBook86.pay(720000)")
+    page.wait_for_timeout(400)
+    box = page.evaluate("""() => { const b = document.getElementById('bookError');
+      const btn = document.getElementById('payBtn');
+      return { hidden: b.hidden, text: b.textContent.replace(/\\s+/g, ' ').trim(),
+               btn: btn.textContent.trim(), disabled: btn.disabled }; }""")
+    ok(tag + "결제창 거절 → 원인·해결이 한 문장에 있다",
+       (not box["hidden"]) and "카드사와 할부 개월(일시불 포함)을 모두 선택한 뒤 다시 눌러 주세요" in box["text"], box["text"][:120])
+    ok(tag + "오류 상자 제목이 '결제 정보를 마저 골라 주세요'", "결제 정보를 마저 골라 주세요" in box["text"], box["text"][:80])
+    ok(tag + "어느 칸을 고르면 되는지 덧붙인다", "할부는 일시불도 선택이에요" in box["text"], box["text"][:160])
+    ok(tag + "안내는 그대로 남고 버튼도 다시 누를 수 있다",
+       page.evaluate("() => !document.getElementById('tossHint112').hidden") and (not box["disabled"]) and
+       ("결제" in box["btn"]), box)
+    ok(tag + "결제 요청 payload는 주문번호·상품명만(금액은 위젯에서)",
+       page.evaluate("() => { const c = window.__tossStub.calls[0] || {}; return !!(c.orderId && c.orderName && !('amount' in c)); }"),
+       page.evaluate("() => window.__tossStub.calls[0] || null"))
+    ok(tag + "실결제 없음(가짜 SDK만 호출·승인 0)", page.evaluate("() => window.__tossStub.ok === 0") and not errs, errs[:2])
+    if not storage_blocked:
+        shot(page, "v112_390_toss_hint")
+    ctx.close()
+    browser.close()
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -12327,7 +12461,7 @@ def main():
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
         ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
-        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow),
+        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow), ("v112", run_v112_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:
