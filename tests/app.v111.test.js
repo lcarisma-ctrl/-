@@ -3,7 +3,7 @@
  * 똑똑쌤 v111 — PC 예약 3단계 상품 선택 시트 · 상품 페이지 취소·환불 우측 잘림 jsdom
  * 실행: cd tests && node --max-old-space-size=800 app.v111.test.js
  *
- * ※ 버전 표기는 v112로 올라갔다(현재 빌드) — 아래 검사 대상은 v111에서 고친 동작 그대로다.
+ * ※ 버전 표기는 v113으로 올라갔다(현재 빌드) — 아래 검사 대상은 v111에서 고친 동작 그대로다.
  *
  * 이 스위트가 고정하는 것
  *   · 회차권 목록은 예약 단계 시트(폭 430px) 안에만 있다 — 뷰포트가 768px 이상이어도 두 열을 쓰지 않는다.
@@ -63,9 +63,9 @@ async function run() {
   const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v113',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v112">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v113">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
@@ -135,8 +135,8 @@ async function run() {
 
   /* ── 6) CSS 예산·균형 ────────────────────────────────────────────── */
   ok('F1 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
-  ok('F2 CSS 556,000자 이하', STYLE.length <= 556000, STYLE.length);
-  ok('F3 @media 179개 이하', (STYLE.match(/@media/g) || []).length <= 179, (STYLE.match(/@media/g) || []).length);
+  ok('F2 CSS 550,500자 이하', STYLE.length <= 550500, STYLE.length);
+  ok('F3 @media 180개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('F4 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   if (fails.length) {

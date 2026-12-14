@@ -83,18 +83,18 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v113',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v112">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v113">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
   /* v99 · 홈 3단·찾기 상단 슬림화·타이포 축소로 규칙이 늘어 상한을 4,000자 올린다(죽은 규칙은 함께 걷어냈다). */
-  ok('B1 CSS 상한(v83 시각 언어 + v99 토스·애플 정돈 + v110 상단 내비 포함)', STYLE.length <= 556000, STYLE.length);
+  ok('B1 CSS 상한(v83 시각 언어 + v99 토스·애플 정돈 + v110 상단 내비 포함)', STYLE.length <= 550500, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유가 줄어 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   /* v107 — 접기(`더 보기`) UI로 여유가 줄어 기준을 2,000자로. v108 — 색 리터럴 76종을 토큰으로 회수하며
      선언 71줄(+2.5KB)이 늘어 상한을 540,000 → 546,000으로 올린다(리터럴 제거로 규칙 자체는 줄었다). */
-  ok('B2 예산 여유 2,000자 이상(v110 상단 내비·작은 화면 시작 화면 · 상한 556,000)', 556000 - STYLE.length >= 2000, 556000 - STYLE.length);
+  ok('B2 예산 여유 2,000자 이상(v110 상단 내비·작은 화면 시작 화면 · 상한 550,500)', 550500 - STYLE.length >= 2000, 550500 - STYLE.length);
   /* 공용 터치 규칙(`.btn,.chip,…,이름,…`)처럼 다른 클래스와 함께 살아 있는 것은 지울 수 없다 —
      '그 이름만 가진 규칙'이 사라졌는지만 본다. */
   const pruned = ['.pay-method', '.cmp', '.gate-brand', '.gate-region', '.gate-point', '.quick-chip',
@@ -177,7 +177,7 @@ async function run() {
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('F1 index.html 1,920KiB 이하', bytes <= 2760 * 1024, bytes);
   ok('F2 index.html 2,600KiB 이하(v96 일지 칩·평가지 가로 카드 포함)', bytes <= 2760 * 1024, bytes);
-  ok('F3 CSS 430,000자 이하', STYLE.length <= 556000, STYLE.length);
+  ok('F3 CSS 430,000자 이하', STYLE.length <= 550500, STYLE.length);
 
   console.log('\napp.v75.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

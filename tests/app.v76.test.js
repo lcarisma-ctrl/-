@@ -91,24 +91,24 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v113',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v112">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v113">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
-  ok('B1 CSS 430,000자 이하(v83 시각 언어 포함)', STYLE.length <= 556000, STYLE.length);
+  ok('B1 CSS 430,000자 이하(v83 시각 언어 포함)', STYLE.length <= 550500, STYLE.length);
   /* v82 · 등급 배지·구역 탭·게이지 추가로 여유 기준을 18,000자로 낮춘다(상한 420,000 유지). */
   /* v107 — 접기(`더 보기`) UI가 11화면에 붙어 여유가 줄었다. 상한(540,000)은 그대로 두고 여유 기준만 2,000자로 낮춘다. */
   // v110 · 상한 546,000 → 550,000(상단 내비·작은 화면 시작 화면 절). 여유 2,000자는 그대로 본다.
-  // v110 · 상한 550,000 → 556,000(시작 화면 높이 수납 2단·찾기 상세 열 높이·낮은 화면 여백). 여유 2,000자 유지.
-  ok('B2 예산 여유 2,000자 이상(v110 상단 내비 · 상한 556,000)', 556000 - STYLE.length >= 2000, 556000 - STYLE.length);
+  // v110 · 상한 550,000 → 549,000(시작 화면 높이 수납 2단·찾기 상세 열 높이·낮은 화면 여백). 여유 2,000자 유지.
+  ok('B2 예산 여유 2,000자 이상(v110 상단 내비 · 상한 550,500)', 550500 - STYLE.length >= 2000, 550500 - STYLE.length);
   // v92 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
   // v107 · 찾기 왼쪽 패널 정렬 칩 겹침 수정으로 @media 1개 추가(170 → 171)
   // v108 · 탭바 높이(1024) · 찾기 2열(1280) 절이 붙어 173
   // v110 · 데스크톱 상단 내비(1024) + 작은 화면 시작 화면(max-height:660)으로 @media 2개 추가(173 → 175)
   // v110 · 시작 화면 높이 수납 2단(≤800·≤760) + 찾기 상세 열 높이(1280)·낮은 화면 여백(≤820)으로 4개 추가(175 → 179)
-  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~179 · v110 높이 수납)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=179;})(),
+  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~180 · v113 평점 자리 규칙 1개)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=180;})(),
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -176,7 +176,7 @@ async function run() {
   /* v99 · v97~v98(쏘카식 마이페이지·10회권·카카오·설정)에서 파일이 커져 기준을 700KB로 올린다. */
   /* v107 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
   ok('F2 index.html v78(1,903,813B) 대비 +820KB 이내(v97~v107 포함)', bytes - 1903813 < 820000, bytes - 1903813);
-  ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 556000, STYLE.length);
+  ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 550500, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
   if (fails.length) {

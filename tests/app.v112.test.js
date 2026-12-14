@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v112 — 토스 결제 할부(일시불) 안내 · 글자 크기 토큰 배율 · 배지 전환 모션 jsdom
+ * 똑똑쌤 v113 — 토스 결제 할부(일시불) 안내 · 글자 크기 토큰 배율 · 배지 전환 모션 jsdom
  * 실행: cd tests && node --max-old-space-size=800 app.v112.test.js
  *
  * 이 스위트가 고정하는 것
@@ -53,10 +53,10 @@ function run() {
   const win = A.window;
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta v112', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
+  ok('A1 meta v112', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v113',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v112">/.test(TPL));
-  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v112/.test(doc.body.innerHTML) && /똑똑쌤 v112 · 화면 표시/.test(HTML));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v113">/.test(TPL));
+  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v113/.test(doc.body.innerHTML) && /똑똑쌤 v113 · 화면 표시/.test(HTML));
 
   /* ── 2) 토스 할부(일시불) 안내 ───────────────────────────────────── */
   ok('B1 NEED_CARD_PAYMENT_DETAIL 문구에 카드사·할부(일시불 포함)', /NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월\(일시불 포함\)을 모두 선택한 뒤 다시 눌러 주세요\.'/.test(HTML));
@@ -96,8 +96,8 @@ function run() {
   ok('E2 모션 클래스·키프레임 유지', /\.tt-badge-swap\{animation:tt42Badge220ms/.test(CSSF) && /@keyframestt42Badge/.test(CSSF));
 
   /* ── 6) 스켈레톤 표 — 320·340 아주 크게 재실측 ─────────────────── */
-  ok('F1 320은 [182, 206, 295]', /320: \[182, 206, 295\]/.test(HTML));
-  ok('F2 340은 [182, 206, 226]', /340: \[182, 206, 226\]/.test(HTML));
+  ok('F1 320은 [182, 206, 301]', /320: \[182, 206, 301\]/.test(HTML));
+  ok('F2 340은 [182, 206, 257]', /340: \[182, 206, 257\]/.test(HTML));
 
   /* ── 7) 불변 — 단가·수수료·정산·시드 ─────────────────────────────── */
   ok('G1 회당 90,000원', /90,000원/.test(HTML));
@@ -108,8 +108,8 @@ function run() {
 
   /* ── 8) CSS 예산·부팅 ───────────────────────────────────────────── */
   ok('H1 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
-  ok('H2 CSS 556,000자 이하', STYLE.length <= 556000, STYLE.length);
-  ok('H3 @media 179개 이하', (STYLE.match(/@media/g) || []).length <= 179, (STYLE.match(/@media/g) || []).length);
+  ok('H2 CSS 550,500자 이하', STYLE.length <= 550500, STYLE.length);
+  ok('H3 @media 180개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('H4 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('H5 손짓 훅·토스 위젯 코드 노출', !!win.__ttokttokGesture && /window\.__ttokttokBook86 = \{/.test(HTML));
 

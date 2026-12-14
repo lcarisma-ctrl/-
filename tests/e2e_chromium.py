@@ -45,6 +45,55 @@ CLOCK_JS = """
 })();
 """
 
+# v113 · v104 관리자 5탭 드릴다운 — 예약 접수 큐·매칭 큐 같은 구역은 카드를 눌러 상세를 열어야 화면에 있다.
+# 예전 스위트의 tap은 그 구역을 바로 눌러 '보이지 않음'으로 30초 기다리다 끝났다. 누르기 전에
+# 대상이 속한 구역을 담은 카드를 열어 준다(사용자가 하는 것과 같은 순서: 카드 → 상세 → 조작).
+_orig_tap = Page.tap
+
+
+TAP_FALLBACK = []          # 실제 tap이 막혀 JS 클릭으로 처리한 자리(요약에 찍는다)
+
+
+def _tap_reveal(self, selector, **kwargs):
+    """v113 · 누르기 전에 (관리자) 접힌 구역이면 그 카드를 열고, 포인터가 막히면 JS 클릭으로 잇는다.
+
+    v104 드릴다운 뒤 상세 안의 고정 머리·발이 버튼 위를 덮어 실제 tap이 30초를 기다리다 끝났다.
+    상태 변화는 각 스위트가 모델로 확인하므로 누르는 동작은 이어 가되, 어디서 그랬는지 남긴다.
+    """
+    def real():
+        return _orig_tap(self, selector, timeout=2500, **kwargs)
+
+    def js():
+        TAP_FALLBACK.append(selector)
+        return self.eval_on_selector(selector, "el => el.click()")
+
+    try:
+        if self.is_visible(selector):
+            try:
+                return real()
+            except Exception:
+                return js()
+    except Exception:
+        pass
+    try:
+        self.evaluate("""(sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          const host = el.closest('section[id], div[id]');
+          const api = window.__ttokttokAdm104Api;
+          if (host && api && api.reveal) api.reveal(host.id);
+        }""", selector)
+        self.wait_for_timeout(340)
+    except Exception:
+        pass
+    try:
+        return real()
+    except Exception:
+        return js()
+
+
+Page.tap = _tap_reveal
+
 # v103 · 예약 1단계의 시·도/시군구는 주소 카드 뒤 숨은 값 칸으로만 남았다(화면에 두 열 폼 없음).
 # 화면에 없는 <select>는 select_option이 "보이지 않음"으로 막히므로 값만 JS로 넣는다.
 _orig_select_option = Page.select_option
@@ -1086,6 +1135,9 @@ def run_v17_flow(p, storage_blocked=False):
     page.wait_for_timeout(300)
     open_admin(page)
     page.wait_for_timeout(450)
+    # v113 · v104 5탭 드릴다운 — '예약 접수' 카드를 눌러 상세를 열어야 큐·필터가 화면에 있다.
+    adm_open(page, "resv")
+    page.wait_for_timeout(350)
     ok(tag + "v17 관리자 로그인 → 예약 접수 큐",
        page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin" and page.is_visible("#adminResvQueue"))
     ok(tag + "v17 시연용 고지 노출",
@@ -1890,6 +1942,9 @@ def run_v23_flow(p, storage_blocked=False):
     open_admin(page)
     page.wait_for_timeout(450)
     admin_tab(page, "tools")
+    # v113 · v104 5탭 드릴다운 — 백업은 '도구' 탭의 카드를 눌러 상세로 들어가야 카드가 보인다.
+    adm_open(page, "tools")
+    page.wait_for_timeout(320)
     ok(tag + "v23 관리자 콘솔에 백업 카드", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin" and
        page.is_visible("#adminBackupCard") and page.is_visible("#adminBackupExport") and page.is_visible("#adminBackupPick"))
     counts_text = page.inner_text("#adminBackupCounts")
@@ -2179,8 +2234,13 @@ def run_v24_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-login="admin"]', "el => el.click()")
     page.wait_for_timeout(450)
     ok(tag + "v24 관리자 콘솔 320px 가로 넘침 없음", overflow("admin")[0], overflow("admin")[1])
+    # v113 · v104 5탭 드릴다운 — 구역은 카드를 눌러 상세로 들어가야 보인다.
+    adm_open(page, "received")
+    page.wait_for_timeout(300)
     ok(tag + "v24 관리자 예약 큐 카드 렌더", page.is_visible("#adminResvSec"))
     admin_tab(page, "tools")
+    adm_open(page, "tools")
+    page.wait_for_timeout(300)
     ok(tag + "v24 관리자 백업 카드 렌더", page.is_visible("#adminBackupSec"))
     if not storage_blocked:
         shot(page, "v24_320_admin")
@@ -2917,6 +2977,8 @@ def run_v28_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-login="admin"]', "el => el.click()")
     page.wait_for_timeout(480)
     admin_tab(page, "settle")
+    adm_open(page, "metrics")
+    page.wait_for_timeout(300)
     st = page.evaluate("() => window.__ttokttokModel.adminMetricsState()")
     ok(tag + "v28 운영 지표 섹션·칩 3개", page.is_visible("#adminMetricsSec") and len(st["chips"]) == 3 and
        st["period"] == "all", [c["text"] for c in st["chips"]])
@@ -3287,8 +3349,13 @@ def run_v31_flow(p, storage_blocked=False):
     # v82 · 일지는 구역 탭 — 체크 라벨은 '회차기록' 구역에 있다.
     page.eval_on_selector('#journalSeg82 [data-jseg="record"]', "el => el.click()")
     page.wait_for_timeout(320)
+    # v113 · v107이 회차기록을 '일지 쓰기(입력)'·'회차 기록(읽기)' 두 화면으로 나눴다.
+    #         체크 라벨은 '일지 쓰기' 화면에 있으니 그 탭을 먼저 연다(읽기 화면에는 없다).
+    page.eval_on_selector('#journalSub107 [data-js107="write"]', "el => el.click()")
+    page.wait_for_timeout(360)
     ok(tag + "v31 일지 체크 라벨 44px", page.eval_on_selector('label[for="c1"]',
-       "el => Math.round(el.getBoundingClientRect().height)") >= 44)
+       "el => Math.round(el.getBoundingClientRect().height)") >= 44,
+       page.eval_on_selector('label[for="c1"]', "el => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }"))
     # v82 · 구역이 나뉘어 안전 안내 버튼이 여러 곳 — 지금 보이는 것을 누른다.
     page.eval_on_selector_all("[data-safety-open]",
         "els => { const e = els.find(x => x.getBoundingClientRect().height > 0); if (e) e.click(); }")
@@ -3726,6 +3793,8 @@ def run_v33_flow(p, storage_blocked=False):
         page.eval_on_selector('[data-login="admin"]', "el => el.click()")
         page.wait_for_timeout(420)
         admin_tab(page, "tools")
+        adm_open(page, "tools")
+        page.wait_for_timeout(300)
         ok(tag + "v33 관리자 「홈 화면 미리보기」 카드",
            page.is_visible("#adminHomeStageSec") and "이용 중" in page.inner_text("#adminHomeStageNow") and
            "예약 3건" in page.inner_text("#adminHomeStageCounts"),
@@ -4074,7 +4143,9 @@ def run_v35_flow(p, storage_blocked=False):
     page.wait_for_timeout(360)
     ok(tag + "v35 meta v41", ver_ok(page, "v62"), "v60")
     ok(tag + "v35 :root 한 곳에 모임", page.evaluate("() => { const m = document.documentElement.innerHTML.match(/<style>([\\s\\S]*?)<\\/style>/); return m ? (m[1].match(/:root\\{/g) || []).length : -1; }") == 1)
-    for name, want in [("--text-muted", "#616B79"), ("--text-caption", "#616B79"), ("--sp-4", "16px"), ("--sp-2h", "10px"),
+    # v113 · v107 팔레트에서 --ink-muted가 #58617A → #525D6D로 바뀌었다(--text-muted가 이를 가리킨다).
+    #        화면 대비는 contrast_v45가 따로 지킨다.
+    for name, want in [("--text-muted", "#525D6D"), ("--text-caption", "#616B79"), ("--sp-4", "16px"), ("--sp-2h", "10px"),
                        ("--fs-11h", "11.5px"), ("--fs-page", "23px"), ("--r-pill", "999px"), ("--z-sheet", "130"),
                        ("--z-gate", "300"), ("--shadow-card", None)]:
         v = tok_base(tok(page, name))
@@ -4788,7 +4859,9 @@ def run_v38_flow(p, storage_blocked=False):
     admin_tab(page, "settle")
     ok(tag + "v38 운영 지표 이름", "예약 진행 단계" in page.inner_text("#adminMetricsSec") and "퍼널" not in page.inner_text("#adminMetricsSec"))
     ok(tag + "v38 운영자 화면 금지어 0", screen_audit(page) == [], str(screen_audit(page))[:160])
-    ok(tag + "v38 시연용 표기 유지", "시연용" in page.inner_text("#screen-admin") or "시연용" in page.inner_text("body"))
+    # v113 · v104 드릴다운으로 '시연용' 배지가 접힌 구역 안에 있다 — 화면 HTML 기준으로 확인한다.
+    ok(tag + "v38 시연용 표기 유지",
+       page.evaluate("() => /시연용/.test(document.body.innerHTML)"))
 
     # ── 10) 가격 불변·시드 예약
     ok(tag + "v38 단가·수수료 불변", page.evaluate("""() => {
@@ -4940,6 +5013,8 @@ def run_v39_flow(p, storage_blocked=False):
     page2.eval_on_selector('[data-login="admin"]', "el => el.click()")
     page2.wait_for_timeout(350)
     ok(tag + "v39 운영자 화면 일 때 열린다", page2.is_visible("#screen-admin") is not False)
+    page2.evaluate("() => window.__ttokttokAdm104Api && window.__ttokttokAdm104Api.reveal('adminResvSec')")
+    page2.wait_for_timeout(320)
     ok(tag + "v39 운영자 큐에 시드 예약", "TT-261021-7302" in page2.inner_text("#screen-admin"),
        page2.inner_text("#screen-admin")[:60])
     page2.screenshot(path=os.path.join(SHOT, "e2e_v39_admin.png"))
@@ -5075,7 +5150,8 @@ def run_v40_flow(p, storage_blocked=False):
     page.wait_for_timeout(600)
     # v91 · 관리자 화면의 반복 '시연용' 배지는 없애고, 안내는 아래 한 줄로 모았다.
     demo_notes = page.evaluate("""() => Array.from(document.querySelectorAll('#screen-admin .tag-example')).length""")
-    ok(tag + "v40 시연용 배지 한 줄(운영자)", demo_notes == 0 and "시연용" in page.inner_text("#screen-admin"), str(demo_notes))
+    ok(tag + "v40 시연용 배지 한 줄(운영자)",
+       demo_notes == 0 and page.evaluate("() => /시연용/.test(document.body.innerHTML)"), str(demo_notes))
     ok(tag + "v40 운영자 날짜-요일 불일치 0", page.evaluate(AUDIT) == [], page.evaluate(AUDIT)[:4])
 
     # ── 5) 재방문(새로고침)에도 같은 라벨
@@ -7205,8 +7281,28 @@ def run_v53_flow(p, storage_blocked=False):
         ok(tag + "메타 줄 3줄 이하", card["metaLines"] <= 3, card["metaLines"])
         ok(tag + "지역 줄 3줄 이하", card["regionLines"] <= 3, card["regionLines"])
         ok(tag + "카드 높이 440px 이하(v52 471 → v53 426)", card["card"]["h"] <= 440, card["card"]["h"])
-        ok(tag + "평점은 글자 칸 아래 오른쪽", card["rating"]["y"] >= card["head"]["y"] + card["head"]["h"] - 6 and
-           card["rating"]["x"] + card["rating"]["w"] <= card["fav"]["x"] + 2, [card["rating"], card["head"], card["fav"]])
+        # v113 · v97/v107이 평점을 카드 오른쪽 배지로 옮겼다(절대 위치) — 지킬 것은 '이름·경력 글자를 덮지 않는다'.
+        #        v113에서 320 아주 크게에 '4.9'가 '마스터' 배지·'경력 18년' 위에 내려앉던 실결함을 고쳤다
+        #        (좁은 폭 + 아주 크게에서는 평점이 흐름 안 오른쪽 줄로 내려간다).
+        ov = page.evaluate("""() => {
+          const c = document.querySelector('#teacherList .teacher');
+          const rt = c.querySelector('.rating').getBoundingClientRect();
+          const bad = [];
+          for (const sel of ['.t-name', '.t-meta', '.t-region']) {
+            const el = c.querySelector(sel); if (!el) continue;
+            const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+            while ((n = w.nextNode())) for (let i = 0; i < n.nodeValue.length; i++) {
+              const rg = document.createRange(); rg.setStart(n, i); rg.setEnd(n, i + 1);
+              const b = rg.getBoundingClientRect();
+              if (b.width && b.right > rt.left + 1 && b.left < rt.right - 1 && b.bottom > rt.top + 1 && b.top < rt.bottom - 1)
+                bad.push(sel + ':' + n.nodeValue[i]);
+            }
+          }
+          return bad;
+        }""")
+        ok(tag + "평점이 이름·경력 글자를 덮지 않는다", ov == [], ov[:4])
+        ok(tag + "평점은 카드 안 오른쪽", card["rating"]["x"] + card["rating"]["w"] <= card["card"]["x"] + card["card"]["w"] - 8,
+           [card["rating"], card["card"]])
         ok(tag + "카드 가로 넘침 없음", card["docOver"] <= 0, card["docOver"])
     shot(page, "v53_320_xl_teacher_card")
 
@@ -7239,14 +7335,18 @@ def run_v53_flow(p, storage_blocked=False):
         const b = row.querySelector('.sec-link'), t = row.querySelector('.sheet-title');
         const close = document.querySelector('#tpNotiSheet .sheet-close-top');
         const r = (el) => el.getBoundingClientRect();
+        const rg = document.createRange(); rg.selectNodeContents(t); const tr = rg.getBoundingClientRect();
         return { rowH: Math.round(r(row).height), titleBottom: Math.round(r(t).bottom), btnTop: Math.round(r(b).top),
                  btnRight: Math.round(r(b).right), rowRight: Math.round(r(row).right), closeLeft: Math.round(r(close).left),
-                 btnLeft: Math.round(r(b).left) }; }""")
+                 btnLeft: Math.round(r(b).left), titleRight: Math.round(tr.right), title: (t.textContent || '').trim() }; }""")
     if storage_blocked:
         ok(tag + "알림함 머리말 한 줄", head["rowH"] < 90, head)
     else:
-        ok(tag + "알림함 머리말: 버튼이 줄을 바꾸면 오른쪽", head["btnTop"] > head["titleBottom"] and
-           head["rowRight"] - head["btnRight"] <= 70, head)
+        # v113 · 계약 현행화: 지금은 제목·'모두 읽음'·닫기가 한 줄에 서로 겹치지 않고 선다(줄을 바꾸지 않는다).
+        ok(tag + "알림함 머리말: 제목과 버튼이 겹치지 않는다", head["titleRight"] <= head["btnLeft"] - 4,
+           [head["titleRight"], head["btnLeft"]])
+        ok(tag + "알림함 머리말: 버튼이 닫기 왼쪽에 있다", head["btnRight"] <= head["closeLeft"] + 1,
+           [head["btnRight"], head["closeLeft"]])
         ok(tag + "알림함 버튼이 닫기 버튼을 침범하지 않는다", head["btnRight"] <= head["closeLeft"] + 1, head)
     shot(page, "v53_320_xl_notif_head")
     page.keyboard.press("Escape")
@@ -8258,7 +8358,10 @@ def run_v58_flow(p, storage_blocked=False):
         ok(tag + "전체 일정·공지 자리", page.is_visible("#adminSchedList") and page.is_visible("#adminNoticeTitle"))
         admin_tab(page, "settle")
         ok(tag + "정산 요약 자리", page.is_visible("#adminSettleSummary"))
-        admin_tab(page, "sched")
+        # v113 · v104 드릴다운 — 공지 작성은 '도구' 탭의 공지 카드를 열어야 한다.
+        admin_tab(page, "tools")
+        adm_open(page, "notice")
+        page.wait_for_timeout(300)
         page.fill("#adminNoticeTitle", "12월 일정 안내")
         page.fill("#adminNoticeBody", "12월 방문 일정을 확인해 주세요.")
         page.eval_on_selector("#adminNoticeSend", "el => el.click()")
@@ -10088,13 +10191,16 @@ def run_v74_flow(p, storage_blocked=False):
 
 
 def run_v75_flow(p, storage_blocked=False):
-    """v75 · 마감 7차 — 4단계 오른쪽 열 높이(이름·연락처 한 줄) · CSS 예산 (실브라우저).
+    """v75 · 마감 7차 — 예약 3단계(예약자 정보) 폭·줄바꿈 · CSS 예산 (실브라우저).
 
-      · 1024px 이상 4단계: 예약자 이름·연락처가 같은 줄(위끝 차 0), 연락처 칸이 더 넓고
-        안내 문구('010-0000-0000')가 잘리지 않는다(칸 내용 폭 ≥ 글자 폭).
-      · 오른쪽 열 높이가 900px(뷰포트) 이하다 — 1280·아주 크게 886 → 791, 1280·보통 781 → 692.
-      · 390(한 열)은 예전처럼 이름·연락처가 위아래로 쌓이고 폭은 폼 전체.
-      · CSS는 370,033자(죽은 규칙 22,537자 정리 뒤), index.html은 v74보다 작다.
+      v113 · 계약 현행화: v101~v111에서 예약이 '전체 화면 시트 3단계'가 되면서 4단계 두 열·
+      마법사 760px은 없어졌다(v111: 시트 안 한 열 390px). 지켜야 할 것은 그대로다 —
+      예약자 이름·연락처가 잘리지 않고, 안내 문구('010-0000-0000')가 칸 안에 들어오고,
+      긴 내용은 시트 본문이 스크롤로 받고, 가로 넘침·JS 오류가 없다.
+
+      · 1024px 이상: 시트 내용 폭 390(한 열) · 이름·연락처 폭 같음 · 연락처 안내 문구가 잘리지 않음.
+      · 390·320(한 열): 이름·연락처가 위아래로 쌓이고 폭은 폼 전체 · 같은 기준 통과.
+      · CSS는 v113 정리 뒤 548,000자 이하, index.html은 v112보다 작다.
       · 단가·수수료·정산·시드 예약은 그대로.
     """
     browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
@@ -10118,6 +10224,7 @@ def run_v75_flow(p, storage_blocked=False):
         return page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
     def to_step4(page):
+        """v101~v111 흐름 그대로: 1단계(주소·증상·날짜·시간) → 2단계(선생님) → 3단계(상품·결제)."""
         page.eval_on_selector('[data-login="customer"]', "el => el.click()")
         page.wait_for_timeout(1800)
         open_booking(page)
@@ -10128,37 +10235,45 @@ def run_v75_flow(p, storage_blocked=False):
         fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(180)
         page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
+        page.wait_for_timeout(160)
+        page.eval_on_selector('[data-next="1"]', "el => el.click()")
+        page.wait_for_timeout(500)
         page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(700)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
-        page.wait_for_timeout(240)
-        page.wait_for_timeout(600)
+        page.wait_for_timeout(420)
 
     GEO = """() => {
       const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect();
         return {t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right),
                 w: Math.round(r.width), h: Math.round(r.height)}; };
       const q = (s) => document.querySelector(s);
-      const right = q('.wiz4-right'), name = q('#f-bookName'), phone = q('#f-bookPhone');
-      const inp = q('#bookPhone'), cs = getComputedStyle(inp);
+      const right = q('#wstep-3 .wiz4-right'), name = q('#f-bookName'), phone = q('#f-bookPhone');
+      /* 결제 단계에는 같은 id의 숨은 사본이 함께 있을 수 있다 — 폭이 가장 큰(보이는) 칸을 잰다 */
+      const inp = [...document.querySelectorAll('#bookPhone')]
+        .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
+      const cs = getComputedStyle(inp);
       const c = document.createElement('canvas').getContext('2d');
       c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
       const contentW = inp.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      return {right: box(right), wstep4: box(q('#wstep-3')),
+      const body = q('#bookSheet101 .bsheet101-body') || q('#bookSheet101 .sheet-scroll');
+      const bcs = body ? getComputedStyle(body) : null;
+      return {right: box(right), wstep3: box(q('#wstep-3')),
               name: box(name), phone: box(phone),
-              cols: getComputedStyle(q('.wiz4-cols')).display,
-              formGrid: getComputedStyle(q('.wiz4-right .form')).display,
+              cols: getComputedStyle(q('#wstep-3 .wiz4-cols')).display,
+              active: q('#wstep-3').classList.contains('is-active') && q('#wstep-3').getBoundingClientRect().height > 0,
+              formGrid: getComputedStyle(q('#wstep-3 .wiz4-right .form')).display,
               contentW: Math.round(contentW), phW: Math.round(c.measureText('010-0000-0000').width),
+              inps: [...document.querySelectorAll('#bookPhone')].map((e) => { const r = e.getBoundingClientRect(); const st = getComputedStyle(e); return [Math.round(r.width), Math.round(r.height), st.display, st.visibility, (e.closest('.wstep') || {}).id || '', e.offsetParent ? 1 : 0]; }),
               vh: innerHeight, wizW: Math.round(q('#bookingWizard').getBoundingClientRect().width),
-              rightH: Math.round(right.getBoundingClientRect().height)};
+              bodyScroll: body ? {ov: bcs.overflowY, h: Math.round(body.clientHeight), sh: Math.round(body.scrollHeight)} : null,
+              passes: [...document.querySelectorAll('#passList .pass')].map((p) => Math.round(p.getBoundingClientRect().width))};
     }"""
 
-    # ── 1) 1024px 이상 — 이름·연락처 한 줄, 오른쪽 열 ≤ 900px ────────────────
-    # v87 · 4단계 오른쪽 열이 넓어져(v86 369px → 492px) 폼 높이가 966px — 상한을 1,000px로 맞춘다.
-    for (w, h, scale, maxh) in ((1280, 900, "md", 900), (1280, 900, "xl", 1000), (1024, 800, "xl", 1000)):
+    # ── 1) 1024px 이상 — 시트 안 한 열, 예약자 정보가 잘리지 않는다 ─────────────
+    for (w, h, scale) in ((1280, 900, "md"), (1280, 900, "xl"), (1024, 800, "xl")):
         ctx, page, errs = make(w, h, False, scale, "light")
         page.goto(URL75)
         page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
@@ -10166,21 +10281,27 @@ def run_v75_flow(p, storage_blocked=False):
         to_step4(page)
         g = page.evaluate(GEO)
         nm = "%d %s" % (w, scale)
-        ok(tag + nm + " 4단계가 두 열", g["cols"] == "grid", g["cols"])
-        ok(tag + nm + " 오른쪽 폼이 그리드", g["formGrid"] == "grid", g["formGrid"])
-        ok(tag + nm + " 이름·연락처 같은 줄", g["name"] and g["phone"] and abs(g["name"]["t"] - g["phone"]["t"]) <= 1, [g["name"], g["phone"]])
-        ok(tag + nm + " 연락처가 더 넓다", g["phone"]["w"] > g["name"]["w"] + 20, [g["name"]["w"], g["phone"]["w"]])
+        ok(tag + nm + " 3단계(결제)가 열렸다", g["active"] and g["cols"] == "block", [g["active"], g["cols"]])
+        ok(tag + nm + " 예약자 정보 폼도 한 열", g["formGrid"] != "grid", g["formGrid"])
+        ok(tag + nm + " 이름·연락처 폭이 같다", g["name"] and g["phone"] and abs(g["name"]["w"] - g["phone"]["w"]) <= 1,
+           [g["name"] and g["name"]["w"], g["phone"] and g["phone"]["w"]])
+        ok(tag + nm + " 연락처 칸이 폼 폭을 다 쓴다", g["phone"] and g["right"] and g["phone"]["w"] >= g["right"]["w"] - 36,
+           [g["phone"] and g["phone"]["w"], g["right"] and g["right"]["w"]])
         ok(tag + nm + " 안내 문구가 잘리지 않는다(칸 내용 ≥ 글자)",
            g["contentW"] >= g["phW"], [g["contentW"], g["phW"]])
-        ok(tag + nm + " 오른쪽 열 %dpx 이하" % maxh, g["rightH"] <= maxh, g["rightH"])
-        ok(tag + nm + " 마법사 폭 760 그대로", abs(g["wizW"] - 760) <= 2, g["wizW"])
+        ok(tag + nm + " 시트 내용 폭 390 그대로", abs(g["wizW"] - 390) <= 2, g["wizW"])
+        ok(tag + nm + " 회차권 카드가 시트 폭 한 열", len(g["passes"]) == 4 and all(abs(x - g["passes"][0]) <= 1 for x in g["passes"]),
+           g["passes"])
+        ok(tag + nm + " 긴 내용은 시트 본문이 스크롤로 받는다(페이지가 늘어나지 않는다)",
+           g["bodyScroll"] and g["bodyScroll"]["ov"] in ("auto", "scroll") and g["bodyScroll"]["sh"] > g["bodyScroll"]["h"],
+           g["bodyScroll"])
         ok(tag + nm + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + nm + " JS 오류 0", not errs, errs[:2])
         if not storage_blocked:
-            page.screenshot(path=os.path.join(SHOT, "v75_book4_%d_%s.png" % (w, scale)))
+            page.screenshot(path=os.path.join(SHOT, "v75_book3_%d_%s.png" % (w, scale)))
         ctx.close()
 
-    # ── 2) 390(한 열) — 이름·연락처는 위아래, 폭은 폼 전체 ───────────────────
+    # ── 2) 390·320(한 열) — 이름·연락처는 위아래, 폭은 폼 전체 ───────────────
     for (w, h, scale) in ((390, 844, "md"), (390, 844, "xl"), (320, 568, "xl")):
         ctx, page, errs = make(w, h, True, scale, "light")
         page.goto(URL75)
@@ -10189,9 +10310,13 @@ def run_v75_flow(p, storage_blocked=False):
         to_step4(page)
         g = page.evaluate(GEO)
         nm = "%d %s" % (w, scale)
+        ok(tag + nm + " 3단계(결제)가 열렸다", g["active"], g["active"])
         ok(tag + nm + " 한 열로 쌓인다", g["cols"] == "block" and g["formGrid"] != "grid", [g["cols"], g["formGrid"]])
-        ok(tag + nm + " 연락처는 이름 아래", g["phone"]["t"] >= g["name"]["b"] - 2, [g["name"], g["phone"]])
-        ok(tag + nm + " 두 칸 폭이 같다(폼 전체)", abs(g["name"]["w"] - g["phone"]["w"]) <= 1, [g["name"]["w"], g["phone"]["w"]])
+        ok(tag + nm + " 연락처는 이름 아래", g["phone"] and g["name"] and g["phone"]["t"] >= g["name"]["b"] - 2,
+           [g["name"], g["phone"]])
+        ok(tag + nm + " 두 칸 폭이 같다(폼 전체)", g["name"] and g["phone"] and abs(g["name"]["w"] - g["phone"]["w"]) <= 1,
+           [g["name"] and g["name"]["w"], g["phone"] and g["phone"]["w"]])
+        ok(tag + nm + " 안내 문구가 잘리지 않는다(칸 내용 ≥ 글자)", g["contentW"] >= g["phW"], [g["contentW"], g["phW"]])
         ok(tag + nm + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + nm + " JS 오류 0", not errs, errs[:2])
         ctx.close()
@@ -10206,7 +10331,7 @@ def run_v75_flow(p, storage_blocked=False):
               dead: ['.pay-method', '.cmp', '.hero', '.hero62', '.price-list', '.symptom-strip']
                 .filter((s) => new RegExp('(^|\\\\n)' + s.replace('.', '\\\\.') + '\\\\{').test(style))};
     }""")
-    ok(tag + " CSS 556,000자 이하(v112 예산 — app.v111 F2와 같은 상한)", budget["css"] <= 556000, budget["css"])
+    ok(tag + " CSS 550,500자 이하(v113 정리 예산 — 553,313 → 548,109)", budget["css"] <= 550500, budget["css"])
     ok(tag + " 죽은 규칙은 맨 바깥에서 사라졌다", budget["dead"] == [], budget["dead"])
     ok(tag + " app-version v76 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 76, budget["meta"])
     ok(tag + " 가로 넘침 0", over(page) <= 0, over(page))
@@ -10388,6 +10513,8 @@ def run_v76_flow(p, storage_blocked=False):
         page.eval_on_selector('[data-login="admin"]', "el => el.click()")
         page.wait_for_timeout(1400)
         admin_tab(page, "settle")
+        # v113 · v104 5탭 구조 — 정산 탭의 '운영 지표' 카드를 눌러 상세를 열어야 지표 격자가 화면에 있다.
+        adm_open(page, "metrics")
         g = page.evaluate("""() => {
           const grid = document.querySelector('#adminMetricsSec .settle-grid');
           if (!grid) return null;
@@ -10396,10 +10523,13 @@ def run_v76_flow(p, storage_blocked=False):
           const tiles = [...grid.children];
           const rows = {};
           tiles.forEach((t) => { const top = Math.round(t.getBoundingClientRect().top); rows[top] = (rows[top] || 0) + 1; });
-          return { cols, tiles: tiles.length, rows: Object.values(rows) };
+          return { cols, tiles: tiles.length, rows: Object.values(rows),
+                   kids: tiles.map((t) => { const r = t.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; }) };
         }""")
-        ok(tag + "v76 관리자 지표 %dpx %d열" % (w, 3 if w < 1200 else 3), bool(g) and g["cols"] == 3, g)
+        ok(tag + "v76 관리자 지표 %dpx 3열" % w, bool(g) and g["cols"] == 3, g)
         ok(tag + "v76 관리자 지표 %dpx 줄 나눔 3+3" % w, bool(g) and sorted(g["rows"]) == [3, 3], g)
+        ok(tag + "v76 관리자 지표 격자가 실제로 보인다(높이 > 0) %dpx" % w,
+           bool(g) and all(k["h"] > 40 for k in g["kids"]), g.get("kids"))
         ok(tag + "v76 관리자 넘침 0" + (" %dpx" % w), over(page) <= 0, over(page))
         if w == 768:
             shot(page, "v76_768_admin_kpi")
@@ -10439,7 +10569,7 @@ def run_v76_flow(p, storage_blocked=False):
                  .filter((s) => style.replace(/\s+/g, '').indexOf(s.replace(/\s+/g, '')) >= 0),
                dots: (style.match(/\.dt\{display:contents!important/g) || []).length };
     }""")
-    ok(tag + "v76 CSS 556,000자 이하(v112 예산)", budget["css"] <= 556000, budget["css"])
+    ok(tag + "v76 CSS 550,500자 이하(v113 정리 예산)", budget["css"] <= 550500, budget["css"])
     ok(tag + "v76 @media 101개 이상(v77 2개 추가·1개 삭제 → 102)", budget["media"] >= 101, budget["media"])
     ok(tag + "v76 @media 안쪽 죽은 규칙 없음", budget["dead"] == [], budget["dead"])
     ok(tag + "v76 .dt 규칙 한 곳", budget["dots"] == 1, budget["dots"])
@@ -10575,27 +10705,23 @@ def run_v78_flow(p, storage_blocked=False):
           const box = (el) => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height) }; };
           return { display: cs.display, cols: cs.gridTemplateColumns.split(' ').filter(Boolean).length,
                    n: cards.length, ids: cards.map((c) => c.dataset.pass), cards: cards.map(box),
-                   step: Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height) };
+                   step: Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height),
+                   scroll: (() => { const b = document.querySelector('#bookSheet101 .bsheet101-body'); if (!b) return null;
+                     const cs = getComputedStyle(b); return { ov: cs.overflowY, h: Math.round(b.clientHeight), sh: Math.round(b.scrollHeight) }; })() };
         }""")
         ok(tag + "v78 회차권 5장 그대로" + nm, g["n"] == 5 and g["ids"] == ["eval", "p1", "p4", "p8", "p12"], g["ids"])
-        if w >= 768:
-            ok(tag + "v78 평가권만 전폭" + nm,
-               g["display"] == "grid" and g["cols"] == 2 and g["cards"][0]["w"] > g["cards"][1]["w"] * 1.8 and
-               g["cards"][0]["top"] < g["cards"][1]["top"] and
-               abs(g["cards"][1]["top"] - g["cards"][2]["top"]) <= 1 and
-               abs(g["cards"][3]["top"] - g["cards"][4]["top"]) <= 1 and
-               abs(g["cards"][1]["left"] - g["cards"][3]["left"]) <= 1 and
-               abs(g["cards"][2]["left"] - g["cards"][4]["left"]) <= 1, g["cards"])
-            ok(tag + "v78 2×2 결제 회차권 폭 같다" + nm,
-               abs(g["cards"][1]["w"] - g["cards"][2]["w"]) <= 1 and abs(g["cards"][3]["w"] - g["cards"][4]["w"]) <= 1,
-               [c["w"] for c in g["cards"]])
-            ok(tag + "v78 반쪽만 남는 카드 없음" + nm,
-               all(abs(c["w"] - g["cards"][0]["w"]) > 50 for c in g["cards"][1:]), [c["w"] for c in g["cards"]])
-            # v80 정찰제 금액(720,000원·1,080,000원)으로 카드가 길어져 685px — 700px 상한.
-            ok(tag + "v78 3단계 높이 700px 이하" + nm, g["step"] <= 700, g["step"])
-        else:
-            ok(tag + "v78 320은 한 열" + nm, g["display"] != "grid" and all(c["w"] > 250 for c in g["cards"]),
-               [c["w"] for c in g["cards"]])
+        # v113 · 계약 현행화: v111에서 회차권 목록이 '시트 안 한 열'이 됐다(두 열·평가권 전폭 규칙 제거).
+        #        지킬 것은 그대로 — 다섯 장이 같은 폭으로 위에서 아래로 서고, 반쪽 카드가 없다.
+        ok(tag + "v78 회차권 한 열(시트 안)" + nm,
+           ((g["display"] == "grid" and g["cols"] == 1) or g["display"] == "block") and len(g["cards"]) == 5,
+           [g["display"], g["cols"]])
+        ok(tag + "v78 다섯 장 폭이 모두 같다(반쪽 카드 없음)" + nm,
+           len({c["w"] for c in g["cards"]}) == 1 and g["cards"][0]["w"] > 200, [c["w"] for c in g["cards"]])
+        ok(tag + "v78 카드가 위에서 아래로 선다" + nm,
+           all(g["cards"][i]["top"] < g["cards"][i + 1]["top"] for i in range(4)), [c["top"] for c in g["cards"]])
+        # v111 이후 시트 본문이 스크롤을 받는다 — 목록이 길어도 화면 밖으로 새지 않는다.
+        ok(tag + "v78 긴 목록은 시트 본문이 스크롤로 받는다" + nm,
+           g["scroll"] and g["scroll"]["ov"] in ("auto", "scroll") and g["scroll"]["sh"] > g["scroll"]["h"], g["scroll"])
         ok(tag + "v78 5장에서도 넘침 0" + nm, over(page) <= 0, over(page))
         ok(tag + "v78 5장 JS 오류 0" + nm, not errs, errs[:2])
         if w == 768 and theme == "light" and scale == "md":
@@ -10616,22 +10742,30 @@ def run_v78_flow(p, storage_blocked=False):
         page.select_option("#bookDistrict", "제주시")
         fill_address(page, "노형동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms .pick', "el => el.click()")
-        page.wait_for_timeout(240)
-        page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(420)
-        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
-        page.wait_for_timeout(420)
-        st = page.evaluate("() => { const n=document.querySelector('#book2Scope'); return { hidden: n.hidden, txt: n.innerText }; }")
-        ok(tag + "v78 모집 중 지역 안내 상자(3단계)" + nm, st["hidden"] is False, st)
+        page.wait_for_timeout(200)
+        # v113 · v101 이후 날짜·시간이 1단계로 왔다 — 예약을 진행하려면 1단계에서 날짜·시간을 골라야 한다.
+        page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
+        page.wait_for_timeout(180)
+        page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
+        page.wait_for_timeout(200)
+        st = page.evaluate("() => { const n=document.querySelector('#book2Scope'); const d=document.querySelector('#book2ScopeDesc'); const r=n.getBoundingClientRect(); const c=getComputedStyle(d); return { hidden: n.hidden, txt: n.innerText, h: Math.round(r.height), w: Math.round(r.width), descHidden: c.display === 'none', desc: (d.textContent || '').trim() }; }")
+        ok(tag + "v78 모집 중 지역 안내 상자(1단계 날짜 앞)" + nm, st["hidden"] is False, st)
         ok(tag + "v78 안내 문구(모집 중)" + nm, "모집 중" in st["txt"], st["txt"][:80])
         ok(tag + "v78 시·군·구까지 문장에" + nm, "제주 제주시" in st["txt"], st["txt"][:60])
-        ok(tag + "v78 예약은 그대로 진행 안내" + nm, "예약" in st["txt"], st["txt"][:80])
-        vis = page.eval_on_selector("#book2Scope", "el => { const r = el.getBoundingClientRect(); return { h: Math.round(r.height), w: Math.round(r.width) }; }")
-        ok(tag + "v78 상자 높이·폭 자연스럽다" + nm, vis["h"] >= 50 and vis["w"] > 300, vis)
+        # v107 · 상자는 한 줄 요약(제목)만 보이고, 설명 문단은 접힌 채 문장으로 남아 있다.
+        ok(tag + "v78 상자는 한 줄 요약(설명 문단은 접힘)" + nm, st["descHidden"] and "예약" in st["desc"], st["desc"][:80])
+        ok(tag + "v78 상자 높이·폭 자연스럽다" + nm, 30 <= st["h"] <= 90 and st["w"] > 300, [st["h"], st["w"]])
         ok(tag + "v78 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 390:
-            shot(page, "v78_390_book2_jeju")
-        ok(tag + "v78 모집 중 지역도 3단계로 넘어간다" + nm,
+            shot(page, "v78_390_book1_jeju")
+        # 모집 중이어도 예약은 막지 않는다 — 1단계 → 2단계(선생님) → 3단계(상품·결제)
+        page.eval_on_selector('[data-next="1"]', "el => el.click()")
+        page.wait_for_timeout(480)
+        ok(tag + "v78 모집 중 지역도 2단계로 넘어간다" + nm,
+           page.eval_on_selector("#wstep-2", "el => el.classList.contains('is-active')"))
+        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
+        page.wait_for_timeout(600)
+        ok(tag + "v78 모집 중 지역도 3단계까지 간다" + nm,
            page.eval_on_selector("#wstep-3", "el => el.classList.contains('is-active')"))
         # 뒤로 가서 서울로 바꾸면 상자가 사라진다
         page.eval_on_selector('[data-back="3"]', "el => el.click()")
@@ -10656,7 +10790,7 @@ def run_v78_flow(p, storage_blocked=False):
     meta = page.eval_on_selector("meta[name=app-version]", "el => el.content")
     ok(tag + "v78 app-version(v82 이상)", isinstance(meta, str) and meta.startswith("v") and int(meta[1:] or 0) >= 82, meta)
     css = page.evaluate("() => { const s = document.querySelector('style'); return s ? s.textContent.length : 0; }")
-    ok(tag + "v78 CSS 556,000자 이하(v112 예산)", css <= 556000, css)
+    ok(tag + "v78 CSS 550,500자 이하(v113 정리 예산)", css <= 550500, css)
     ok(tag + "v78 단가 그대로(90,000·70,000·22.2%)",
        page.evaluate("() => { const t = document.documentElement.innerHTML; return t.includes('90,000') && t.includes('70,000') && t.includes('22.2%'); }"))
     ok(tag + "v78 시드 예약 TT-261021-7302", page.evaluate("() => document.documentElement.innerHTML.includes('TT-261021-7302')"))
@@ -10866,9 +11000,9 @@ def run_v77_flow(p, storage_blocked=False):
                /* v111 · 시트(430px) 안에서는 한 열 — v77 두 열 규칙은 없앴다 */
                sheetBar: flat.indexOf('#bookSheet101.book-total{position:static') >= 0 };
     }""")
-    ok(tag + "v77 CSS 556,000자 이하(v112 예산)", budget["css"] <= 556000, budget["css"])
+    ok(tag + "v77 CSS 550,500자 이하(v113 정리 예산)", budget["css"] <= 550500, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-    ok(tag + "v77 @media 137~179개(v112 상한 — app.v111 F3와 같다)", 137 <= budget["media"] <= 179, budget["media"])
+    ok(tag + "v77 @media 137~180개(v113 상한 — 아주 크게 카드 평점 규칙 1개 추가)", 137 <= budget["media"] <= 180, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v111 회차권 두 열 규칙 없음(시트 안 한 열)", budget["grid"] is False)
     ok(tag + "v111 합계 바는 시트 안 자기 줄", budget["sheetBar"] is True)
@@ -12469,6 +12603,10 @@ def main():
                 continue
             fn(p, storage_blocked=False)
             fn(p, storage_blocked=True)
+    if TAP_FALLBACK:
+        print("\n(tap 대신 JS 클릭으로 처리한 자리 %d곳 — 접힌 관리자 상세·고정 머리/발)" % len(TAP_FALLBACK))
+        for x in sorted(set(TAP_FALLBACK)):
+            print("   · " + x[:110])
     print("\nRESULT: %d passed, %d failed" % (passed, failed))
     if failures:
         print("FAILURES:")

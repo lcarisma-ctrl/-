@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v112',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v113',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
@@ -288,7 +288,7 @@ async function run() {
   ok('K6 v45 색 토큰 215쌍 유지', (STYLE.match(/--[a-z0-9-]+:/g) || []).length >= 215);
 
   /* ── 11) 예산·구조 위생 ────────────────────────────────────── */
-  ok('L1 CSS 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 556000, String(STYLE.length));
+  ok('L1 CSS 41만자 이하(v63 전 화면 통일 절 포함)', STYLE.length <= 550500, String(STYLE.length));
   ok('L2 HTML 1.81MB 이하', Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, String(Buffer.byteLength(HTML, 'utf8')));
   const ids = $$('[id]').map((e) => e.id);
   const dup = ids.filter((v, i) => v && ids.indexOf(v) !== i);
