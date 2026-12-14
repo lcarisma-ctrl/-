@@ -39,8 +39,8 @@
 |---|---|
 | 제목 | `--fs-24` / 800 / -.04em / 왼쪽 정렬 (`문자로 온 6자리를 입력해 주세요`) |
 | 부제 | `--fs-15` / 500 / `#6B7684` 한 줄 (`010-••••-8577로 보냈어요`) |
-| OTP 6칸 | `display:grid` 6열 · gap 8(320 이하 5) · 최대 386px 가운데 · 높이 56px · radius 14 · `background:#F2F4F6` · 테두리 투명 → 포커스 `#191F28` 1.5px |
-| CTA | 56px 풀폭 · radius 14 · `margin-top:auto`로 화면 아래(안전 영역 위) · 입력 전 `#E5E8EB`/`#8B95A1` → 6자리 완성 즉시 `#191F28`/흰색 |
+| OTP 6칸 | `display:grid` 6열 · gap 8(320 이하 5) · 최대 386px 가운데 · 높이 56px · radius 14 · `background:#F2F4F6` · 테두리 투명 → 포커스 검정(`var(--ink)`) 1.5px |
+| CTA | 56px 풀폭 · radius 14 · `margin-top:auto`로 화면 아래(안전 영역 위) · 입력 전 `#E5E8EB`/`#8B95A1` → 6자리 완성 즉시 검정(`var(--ink)`, v107 팔레트에서 #191F28 → #0C1421)/흰색 |
 | 입력칸(번호·이름) | 56px · `#F2F4F6` · radius 14 · 포커스 `#191F28` 1.5px + 흰 바탕 |
 
 - 3단계(이름+동의)도 같은 톤: 동의 카드 `1px #E5E8EB / radius 14`, 광고성 수신 동의는 카드 밖 한 줄, 약관 안내문은 **버튼 위**로 올려 CTA를 화면 맨 아래에 둔다.
@@ -101,3 +101,11 @@
 
 - **E2E 대조(회귀 아님 확인)**: `v66`을 v113 빌드(`git show HEAD:index.html`)로 돌리면 **60 / 12** — 이번 판이 66 / 6으로 줄었다. 남은 6건은 같은 값(첫 화면 아주 크게 sh 950 · 1280 sh 926 · GPS textW 0)이라 v114와 무관한 v110~v112 드리프트다. `STRUCTURE-BACKLOG.md`에 남겼다.
 - 불변: 단가 90,000원/선생님 70,000원 · 10회권 900,000원(5% 45,000P) · 수수료 22.2% · 정산 D+3·15일/말일 · 시드 `TT-261021-7302` · 테스트 키 · **실결제 0 · 실문자 0 · 외부 메일 0**(`window.__TTSMS_LIVE`는 코드 어디에서도 대입하지 않는다).
+
+## 6. 배포 (2026-12-15 새벽)
+
+- `main` **`56ee863`** → origin/main, `gh-pages` **`911bd02`** → origin/gh-pages.
+- 라이브 `https://lcarisma-ctrl.github.io/-/?v=114` — **HTTP 200 · 2,710,122 bytes · md5 `a80db7c2a96aef6b04f495cb18484591`(로컬 `index.html`과 동일) · `<meta name="app-version" content="v114">`**.
+- GitHub Actions **QA `49397264964` success**(build · jsdom 64+4 · 대비 4폭) · Pages `49397305368` success.
+- 라이브 실화면(`tests/_live_v114.py`, 390): 진행 바 52~54(2px · 전체 폭 390) · 제목 `문자로 온 6자리를 입력해 주세요` · 부제 `010-••••-8577로 보냈어요.` · 칩 `다시 받기 1:00`·`번호 바꾸기` · CTA 56px(입력 전 `rgb(229,232,235)` → 6자리 후 `rgb(12,20,33)`, `disabled false`) · **JS 오류 0 · 가로 넘침 0**. 캡처 `downloads/ttokttok-v114/live-390-0{1,2,3}-*.png`.
+- `auth=demo`로 열면 `#signupFlow[hidden]` → 진행 바 `display:none`(시연 경로에 남지 않음).
