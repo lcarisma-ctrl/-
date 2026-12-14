@@ -221,6 +221,11 @@ html{--nav109-top:60px;--nav109-h:0px;--nav109-stop:calc(var(--nav109-top) + var
 #bookSheet101 .book-total[hidden]{display:none}
 /* 111 · 예약 단계 시트 위 토스트는 시트 폭(390px)에 맞춘다 — 1024px부터 520px로 넓어져 시트 밖으로 삐져나왔다. */
 body.bookflow101 .toast{max-width:390px}
+/* 111 · 3단계 결제 화면의 1024px 두 열(요약 | 예약자 정보 폼)도 시트(430px) 안에서는 한 열.
+   두 열이 걸리면 요약 카드가 150px로 짜부라져 '방문 지역/경기 파주시'와 폼이 서로 덮었다. */
+#bookSheet101 .wiz4-cols{display:block}
+#bookSheet101 .wiz4-right .form{display:block;margin-top:10px!important}
+#bookSheet101 .wiz4-right .form>*{grid-column:auto;grid-row:auto;min-width:0}
 /* 111 · 상품 페이지 — 1024px부터 한 줄이 1140px로 늘어나 취소·환불 값이 카드 오른쪽 끝에 붙었다.
    본문 폭을 예약 마법사와 같은 760px로 두고 가운데로 모은다. */
 @media (min-width:1024px){
