@@ -10836,13 +10836,16 @@ def run_v77_flow(p, storage_blocked=False):
                meta: document.querySelector('meta[name=app-version]').content,
                dead: ['.side-card', '.side-label', '.side-list', '.sc-title', '.hero62', '.hero64-img',
                       '.gate-cta2', '.hero64-cap.gate64-tip'].filter((s) => flat.indexOf(s) >= 0),
-               grid: flat.indexOf('#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') >= 0 };
+               grid: flat.indexOf('#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') >= 0,
+               /* v111 · 시트(430px) 안에서는 한 열 — v77 두 열 규칙은 없앴다 */
+               sheetBar: flat.indexOf('#bookSheet101.book-total{position:static') >= 0 };
     }""")
     ok(tag + "v77 CSS 470,000자 이하(v95 눈금 슬라이더 포함)", budget["css"] <= 540000, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
     ok(tag + "v77 @media 137~175개(v93 가로·v94·v95·v103 캡슐 시트 포함)", 137 <= budget["media"] <= 175, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
-    ok(tag + "v77 회차권 두 열 규칙", budget["grid"] is True)
+    ok(tag + "v111 회차권 두 열 규칙 없음(시트 안 한 열)", budget["grid"] is False)
+    ok(tag + "v111 합계 바는 시트 안 자기 줄", budget["sheetBar"] is True)
     ok(tag + "v77 app-version v82 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 82, budget["meta"])
     ok(tag + "v77 넘침 0", over(page) <= 0, over(page))
     ctx.close()

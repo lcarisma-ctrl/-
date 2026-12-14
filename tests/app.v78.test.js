@@ -68,9 +68,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v110',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v111',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v110">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v111">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -192,10 +192,11 @@ async function run() {
   ok('E2 1024px부터 간격 18px', /@media\(min-width:1024px\)\{#wstep-1\.form\{column-gap:18px\}\}/.test(CSSF));
   ok('E3 주소·증상·담당 선생님·알림 상자는 전폭',
     /#wstep-1\.form>#f-bookAddress,#wstep-1\.form>#f-bookSyms,#wstep-1\.form>\.field\.mb-0,#wstep-1\.form>#bookScopeNote\{grid-column:1\/-1\}/.test(CSSF));
-  ok('E4 768px 이상 회차권 두 열 그대로',
-    /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF));
-  ok('E5 홀수(5장)일 때 첫 카드만 전폭',
-    /@media\(min-width:768px\)\{#passList>\.pass:first-child:nth-last-child\(odd\)\{grid-column:1\/-1\}\}/.test(CSSF),
+  /* v111 · 시트(430px) 안에서는 언제나 한 열 — v77 두 열 규칙과 v78 홀수 전폭 규칙을 없앴다. */
+  ok('E4 v111 회차권 두 열 규칙 없음',
+    !CSSF.includes('#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'));
+  ok('E5 v111 홀수 전폭 규칙 없음',
+    !CSSF.includes('#passList>.pass:first-child:nth-last-child(odd){grid-column:1/-1}'),
     CSSF.slice(CSSF.indexOf('nth-last-child'), CSSF.indexOf('nth-last-child') + 120));
   ok('E6 2단계 상자 여백 규칙', /#book2Scope\{margin:0012px\}/.test(CSSF));
   ok('E7 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);

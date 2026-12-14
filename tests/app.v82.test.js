@@ -67,7 +67,7 @@ async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokB
 function ges(v) { return v; }
 
 async function run() {
-  ok('V82-01 meta v89', /<meta name="app-version" content="v110">/.test(HTML));
+  ok('V82-01 meta v89', /<meta name="app-version" content="v111">/.test(HTML));
   const cssLen = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].length;
   ok('V82-02 CSS·HTML 예산(v82 절 포함)', cssLen <= 556000 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024, cssLen + '/' + Buffer.byteLength(HTML, 'utf8'));
 

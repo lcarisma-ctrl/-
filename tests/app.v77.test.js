@@ -70,9 +70,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v110',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v111',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v110">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v111">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -183,9 +183,13 @@ async function run() {
   await sleep(120);
 
   /* ── 5) CSS — 768 회차권 2열 · 1024 1단계 두 열 · 죽은 규칙 0 ───────── */
-  ok('E1 768px 이상 회차권 목록은 두 열', /@media\(min-width:768px\)\{#passList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px12px\}/.test(CSSF),
-    CSSF.slice(CSSF.indexOf('#passList{display:grid'), CSSF.indexOf('#passList{display:grid') + 120));
-  ok('E2 두 열 카드는 줄 높이를 맞춘다', /#passList\.pass\{margin-bottom:0;height:100%\}/.test(CSSF));
+  /* v111 · 회차권 목록은 예약 단계 시트(폭 430px) 안에만 있다 — 768px 이상 두 열 규칙은 없앴다.
+     (두 열이 걸리면 카드가 173px로 쪼개져 설명이 한 글자씩 세로로 서고 이름·금액이 겹쳤다) */
+  ok('E1 v111 시트 안 회차권은 한 열(두 열 규칙 없음)',
+    !CSSF.includes('#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'),
+    CSSF.slice(CSSF.indexOf('#passList'), CSSF.indexOf('#passList') + 120));
+  ok('E2 v111 두 열 카드 높이 고정 규칙도 없음', !CSSF.includes('#passList .pass{margin-bottom:0;height:100%}'));
+  ok('E2b v111 합계 바는 시트 안 자기 줄(position:static)', /#bookSheet101\.book-total\{position:static/.test(CSSF));
   /* v103 · 1단계는 주소 한 줄 카드(현재 위치·변경 두 조작) — 시·도 두 열 폼은 숨은 값 */
   ok('E3 1단계 주소 카드에 현재 위치·변경 두 조작', /\.d3-addr\{[^}]*\}/.test(CSSF) && /\.d3-addr\.d3-act\{[^}]*\}/.test(CSSF) &&
     /\.b101-hide\{position:absolute/.test(CSSF));
