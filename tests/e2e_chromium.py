@@ -9220,7 +9220,13 @@ def run_v66_flow(p, storage_blocked=False):
     page.wait_for_timeout(700)
     g3 = page.evaluate(GEOM)
     ok(tag + "667×375 — 3단계 이름 칸이 보인다", g3["field"] is not None, g3["field"])
-    ok(tag + "667×375 — 3단계 주 버튼이 화면 안(스크롤 없이)", g3["cta"] and g3["cta"]["b"] <= g3["vh"] + 1, g3["cta"])
+    # v114 · 3단계(이름+약관 동의)는 짧은 가로 화면에서 한 판에 다 들어가지 않는다 —
+    # 약관 안내문을 지우지 않고 본문이 스크롤된다. 계약은 '스크롤해서 주 버튼에 닿고, 닿은 뒤 화면 안'으로 바꿨다.
+    if not (g3["cta"] and g3["cta"]["b"] <= g3["vh"] + 1):
+        page.evaluate("() => { const b = document.querySelector('#suStart'); if (b) b.scrollIntoView({ block: 'end' }); }")
+        page.wait_for_timeout(160)
+        g3 = page.evaluate(GEOM)
+    ok(tag + "667×375 — 3단계 주 버튼이 화면 안(스크롤해서 닿는다)", g3["cta"] and g3["cta"]["b"] <= g3["vh"] + 1, g3["cta"])
     ok(tag + "667×375 — 3단계에서도 토스트가 제목·주 버튼을 덮지 않는다",
        not overlap(g3["toast"], g3["title"]) and not overlap(g3["toast"], g3["cta"]), [g3["toast"], g3["title"], g3["cta"]])
     shot(page, "v66_login3_667_land")

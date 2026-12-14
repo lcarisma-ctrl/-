@@ -1,0 +1,76 @@
+/* 114. v114 로그인·인증 — 카드 박스 없이 흰 바탕 한 장, 토스·당근 톤 */
+#gateSheet.auth64{--su-fill:var(--fill-ctl);--su-fill-2:var(--fill-ctl-2);--su-ink:var(--ink);--su-sub:var(--ink-2);--su-hint:var(--ink-hint);--su-line:var(--line-ctl-2);background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+#gateSheet.auth64 .auth64-panel{background:var(--surface);border:0;border-radius:0;box-shadow:none;max-width:460px}
+#gateSheet.auth64 .auth64-head{min-height:48px;padding:calc(4px + env(safe-area-inset-top)) 12px 4px;gap:0}
+#gateSheet.auth64 .auth64-back{width:44px;height:44px;margin:0;border:0;background:none;box-shadow:none;color:var(--su-ink)}
+#gateSheet.auth64 .auth64-back:active{background:var(--su-fill)}
+#gateSheet.auth64 .auth64-wordmark{font-size:var(--fs-15h);font-weight:700;color:var(--su-ink);letter-spacing:-.03em}
+#gateSheet.auth64 .auth64-step{margin-left:auto;padding:0 8px 0 0;border:0;background:none;border-radius:0;font-size:var(--fs-13);font-weight:600;color:var(--su-hint);letter-spacing:0}
+#gateSheet.auth64 .auth64-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-width:460px;padding:0 24px calc(20px + env(safe-area-inset-bottom))}
+#gateSheet.auth64 .auth64-lead{padding-top:22px}
+#gateSheet.auth64 .auth64-mark{width:44px;height:44px;margin:0 0 16px}
+#gateSheet.auth64 .auth64-mark img{width:44px;height:44px;border-radius:13px;box-shadow:none}
+#gateSheet.auth64 .auth64-title{font-size:var(--fs-26);font-weight:800;line-height:1.3;letter-spacing:-.04em;color:var(--su-ink)}
+#gateSheet.auth64 .auth64-desc{margin-top:8px;max-width:none;font-size:var(--fs-15);line-height:1.5;color:var(--su-sub);letter-spacing:-.01em}
+#gateSheet.auth64 .auth64-desc b{color:var(--su-ink);font-weight:700}
+#gateSheet.auth64 .gate64-tip{margin-top:10px;font-size:var(--fs-13);font-weight:600;color:var(--ink-teal)}
+#gateSheet.auth64 .kk98-btn{min-height:54px;margin-top:24px;border-radius:14px;border:0;box-shadow:none;font-size:var(--fs-16);font-weight:700;letter-spacing:-.02em}
+#gateSheet.auth64 .kk98-or{gap:12px;margin:18px 0 0;font-size:var(--fs-13);font-weight:500;color:var(--su-hint)}
+#gateSheet.auth64 .kk98-or::before,#gateSheet.auth64 .kk98-or::after{height:1px;background:var(--su-line)}
+#gateSheet.auth64 .ph107{margin-top:20px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;flex:1 1 auto}
+#gateSheet.auth64 #signupFlow{display:flex;flex-direction:column;flex:1 1 auto;width:100%;padding-top:0}
+#gateSheet.auth64 .auth64-prog{flex:0 0 auto;margin:0;padding:0}
+#gateSheet.auth64 .auth64-prog .su-prog{display:flex;gap:0;margin:0;border-radius:0}
+#gateSheet.auth64 .auth64-prog .su-prog i{flex:1 1 0;height:2px;border-radius:0;background:var(--su-line)}
+#gateSheet.auth64 .auth64-prog .su-prog i.on{background:var(--su-ink)}
+#gateSheet.auth64:has(#signupFlow[hidden]) .auth64-prog{display:none}
+#gateSheet.auth64 #signupFlow [data-su-step]{display:flex;flex-direction:column;flex:1 1 auto;gap:14px;padding-top:24px}
+#gateSheet.auth64 .su-title{font-size:var(--fs-24);font-weight:800;line-height:1.32;letter-spacing:-.04em;color:var(--su-ink);margin:0}
+#gateSheet.auth64 .su-desc{font-size:var(--fs-17);margin:0;line-height:1.5;color:var(--su-sub);letter-spacing:-.01em}
+#gateSheet.auth64 .su-desc b{color:var(--su-ink);font-weight:700}
+#gateSheet.auth64 .su-field{margin:0;display:flex;flex-direction:column;gap:8px}
+#gateSheet.auth64 .su-field label{margin:0;font-size:var(--fs-13h);font-weight:600;color:var(--su-sub);letter-spacing:-.01em}
+#gateSheet.auth64 .su-input{min-height:56px;padding:0 16px;border:1.5px solid transparent!important;border-radius:14px;background:var(--su-fill);box-shadow:none;font-size:var(--fs-19);font-weight:600;color:var(--su-ink);letter-spacing:0}
+#gateSheet.auth64 .su-input::placeholder{font-size:var(--fs-17);font-weight:500;color:var(--su-hint)}
+#gateSheet.auth64 .su-input:focus{border-color:var(--su-ink)!important;background:var(--surface);box-shadow:none;outline:none}
+#gateSheet.auth64 .su-input.is-error,#gateSheet.auth64 .su-field.is-error .su-input{border-color:var(--danger-ink)!important;background:var(--surface)}
+#gateSheet.auth64 .su-note{margin:0;font-size:var(--fs-13);line-height:1.5;color:var(--su-hint);letter-spacing:-.01em}
+#gateSheet.auth64 .su-err{margin:0;font-size:var(--fs-13h);font-weight:600;color:var(--danger-ink);line-height:1.45}
+#gateSheet.auth64 .su-code{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:386px;width:100%;margin:2px auto 0}
+#gateSheet.auth64 .su-code input{width:100%;min-width:0;height:56px;padding:0;border:1.5px solid transparent!important;border-radius:14px;background:var(--su-fill);box-shadow:none;color:var(--su-ink);font-size:var(--fs-22);font-weight:700;text-align:center}
+#gateSheet.auth64 .su-code input:focus{border-color:var(--su-ink)!important;background:var(--surface);box-shadow:none;outline:none}
+#gateSheet.auth64 .su-code input.is-filled{border-color:transparent!important;background:var(--su-fill);color:var(--su-ink)}
+#gateSheet.auth64 .su-code.is-complete input{border-color:var(--su-line)!important;background:var(--surface)}
+#gateSheet.auth64 .su-code.is-complete input:last-child{animation:ttOtpPop .22s var(--ease) both}
+#gateSheet.auth64 .su-code input.is-error{border-color:var(--danger-ink)!important}
+#gateSheet.auth64 .su-timer{margin:0;font-size:var(--fs-13h);font-weight:500;color:var(--su-hint);text-align:left;letter-spacing:-.01em}
+#gateSheet.auth64 .su-timer b{color:var(--su-sub);font-weight:700;font-variant-numeric:tabular-nums}
+#gateSheet.auth64 .su-links{display:flex;justify-content:flex-start;gap:8px;margin:0;flex-wrap:wrap}
+#gateSheet.auth64 .su-links .gate-sep{display:none}
+#gateSheet.auth64 .su-link{min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--su-fill);color:var(--su-sub);font-size:var(--fs-14);font-weight:600;text-decoration:none;letter-spacing:-.01em}
+#gateSheet.auth64 .su-link:active{background:var(--su-line)}
+#gateSheet.auth64 .su-link[disabled]{background:var(--su-fill-2);color:var(--su-hint);opacity:1}
+#gateSheet.auth64 .su-cta{min-height:56px;margin:auto 0 0;border:0;border-radius:14px;background:var(--su-ink)!important;color:var(--on-dark)!important;font-size:var(--fs-17);font-weight:700;letter-spacing:-.02em;box-shadow:none!important}
+#gateSheet.auth64 .su-cta:active{transform:none;filter:brightness(.96)}
+#gateSheet.auth64 .su-cta[disabled]{background:var(--su-line)!important;color:var(--su-hint)!important;opacity:1}
+#gateSheet.auth64 .su-consent{margin:0;border:1px solid var(--su-line);border-radius:14px;background:var(--surface)}
+#gateSheet.auth64 .su-consent-head{min-height:52px;padding:10px 14px;font-size:var(--fs-15);font-weight:600;letter-spacing:-.02em}
+#gateSheet.auth64 .su-opt{margin:0;padding:0;border:0}
+#gateSheet.auth64 .su-opt-body{flex:1;font-size:var(--fs-15);line-height:1.45;color:var(--su-ink);letter-spacing:-.01em}
+#gateSheet.auth64 .su-opt-body small{display:block;margin-top:2px;font-size:var(--fs-13);font-weight:600;color:var(--su-hint)}
+#gateSheet.auth64 .saved-card{border:1px solid var(--su-line);box-shadow:none}
+#gateSheet.auth64 #demoLoginBlock{margin-top:20px}
+@media(orientation:landscape) and (max-height:520px){
+#gateSheet.auth64 .auth64-head{min-height:44px;padding-top:calc(2px + env(safe-area-inset-top))}
+#gateSheet.auth64 #signupFlow [data-su-step]{gap:6px;padding-top:8px}
+#gateSheet.auth64 .su-title{font-size:var(--fs-19);line-height:1.2}
+#gateSheet.auth64 .su-desc{font-size:var(--fs-13)}
+#gateSheet.auth64 .su-code input{height:40px}
+#gateSheet.auth64 .su-timer{font-size:var(--fs-12)}
+#gateSheet.auth64 .su-cta{margin:8px 0 0;font-size:var(--fs-15)}
+#gateSheet.auth64 .auth64-body{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:340px){#gateSheet.auth64 .su-code{gap:5px}#gateSheet.auth64 .auth64-body{padding:0 18px calc(16px + env(safe-area-inset-bottom))}}
+/* 알림 띠(토스트)가 두 줄로 커지는 아주 크게에서도 주 버튼을 덮지 않게 본문 아래 여백을 넉넉히 */
+body.auth64-open.toast-on #gateSheet.auth64 .auth64-body{padding-bottom:calc(108px + var(--kb-inset,0px) + env(safe-area-inset-bottom))}
+@media(min-width:560px) and (max-width:719px){#gateSheet.auth64 .auth64-body{max-width:460px}}
