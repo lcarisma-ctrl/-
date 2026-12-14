@@ -91,8 +91,10 @@ R3는 *화면 아래에 떠 있는 탭바가 본문을 덮는지* 보는 규칙�
 
 ## 5. 배포
 
-- `main`·`gh-pages` 커밋·푸시, 라이브 `https://lcarisma-ctrl.github.io/-/?v=109` HTTP 200 · 로컬 `index.html`과 MD5 일치 · `app-version v109`.
-- GitHub Actions QA(빌드 → jsdom → 대비) 결과는 `NIGHT-PROGRESS.md` v109 항목에 적었다.
+- `main` **`e24d4e5`** · `gh-pages` **`7bd4b85`**.
+- 라이브 `https://lcarisma-ctrl.github.io/-/?v=109` — **HTTP 200**, **2,705,388 bytes**, **md5 `a58ba06d2f862f4b0b0e040b5edb51d5`**(로컬 `index.html`과 일치), `<meta app-version="v109">`. Pages 빌드·배포 성공(`49190844170`).
+- GitHub Actions QA **`49190706763` success**(24분 4초) — 빌드 · jsdom · 대비(WCAG AA) 전부 통과.
+- 라이브 실브라우저(1280·390·320 × 3역할): 1024+ 내비 세 역할 모두 `[앱 폭 1,180 × 높이 57]` sticky(헤더 64/60 바로 아래), 390·320은 하단 캡슐 `366×62`/`296×62` fixed, 320 시작 화면 `568/568`(법적 고지 547), `--nav109-top` 64/60·`--nav109-h` 57, JS 오류 **0**. 캡처 `downloads/ttokttok-v109/`(final 34장 · before 15장 · probe).
 
 ## 6. 남은 것 · 부채
 
