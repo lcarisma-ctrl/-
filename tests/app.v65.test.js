@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v109', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v110', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -123,7 +123,7 @@ async function run() {
     /* v107 — 찾기 카드(아바타·지표 3칸·가격/예약)로 바뀌어 보이는 3장을 다시 쟀다.
        320·360 아주 크게는 글자가 커지면 카드가 더 접혀 한 장이 더 높다(295 · 226).
        1024 아주 크게는 두 열 3줄 기준 220. 값은 `skel_fit_v65.py` 240조합(±6px)과 맞춘다. */
-    /* v109 — 320 아주 크게는 보이는 3장의 평균(226·295·226 → 249)으로 잡는다. 295는 가장 높은 한 장의
+    /* v110 — 320 아주 크게는 보이는 3장의 평균(226·295·226 → 249)으로 잡는다. 295는 가장 높은 한 장의
        값이라 스켈레톤이 137px 과하게 예약했다(`skel_fit_v65.py` 320 xl 4건). */
     [320, '', 182], [320, 'lg', 206], [320, 'xl', 249], [340, '', 182], [360, '', 171], [360, 'lg', 187],
     [375, '', 171], [375, 'lg', 187], [375, 'xl', 205], [390, '', 171], [414, '', 171], [430, '', 171],
