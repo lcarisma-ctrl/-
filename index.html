@@ -34753,7 +34753,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (bk.name) payload.customerName = String(bk.name).slice(0, 100);
       var ph = digits(bk.phone || '');
       if (ph.length >= 8 && ph.length <= 15) payload.customerMobilePhone = ph;
-      T86.widgets.setAmount({ currency: 'KRW', value: total }).then(function () {
+      var prevAmount = T86.amount;
+      T86.amount = total;
+      /* v111 · 금액이 그대로면 setAmount를 다시 부르지 않는다 — 위젯이 다시 그려지며 이용자가 고른
+         카드사·할부 선택이 지워져, 결제창이 NEED_CARD_PAYMENT_DETAIL(‘카드사를 고르고…’)로 열리지 않았다. */
+      var prep = (prevAmount === total)
+        ? Promise.resolve()
+        : T86.widgets.setAmount({ currency: 'KRW', value: total });
+      prep.then(function () {
         return T86.widgets.requestPayment(payload);
       }).catch(function (err) {
         var code = (err && (err.code || err.message)) || 'PAY_REQUEST_FAILED';
