@@ -219,7 +219,7 @@ def main():
             if not ts or not any(t in dead_tok for t in ts) or any(t.startswith(PROTECT) for t in ts):
                 okall = False
                 break
-        if okall and norm(r["sel"]) in allow:
+        if okall and norm(r["sel"]) in allow and r["sel"] not in testtext:
             cuts.append((r["start"], r["end"], "죽은 클래스 규칙 " + norm(r["sel"])[:60]))
             removed_dead.append(norm(r["sel"])[:60])
 
