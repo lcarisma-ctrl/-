@@ -107,9 +107,9 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v108', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v67', ($('meta[name="app-version"]') || {}).content === 'v109', ($('meta[name="app-version"]') || {}).content);
   ok('A2 템플릿과 빌드 결과의 버전 표기가 같다',
-    /<meta name="app-version" content="v108">/.test(TPL) && /<meta name="app-version" content="v108">/.test(HTML));
+    /<meta name="app-version" content="v109">/.test(TPL) && /<meta name="app-version" content="v109">/.test(HTML));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 계약 — 띠 안의 버튼은 글자 폭만큼 ────────────────── */
@@ -180,10 +180,15 @@ async function run() {
     (() => { click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
       const s = $('#screen-teachers');
       return s && s.classList.contains('is-active'); })(), ($('#screen-teachers') || {}).className);
-  ok('D8 띠는 머리말 바로 아래·본문 바로 위에 있다(스크롤과 무관한 자리)',
-    gb.previousElementSibling && gb.previousElementSibling.id === 'appHeader' &&
-    gb.nextElementSibling && gb.nextElementSibling.tagName === 'MAIN',
-    [gb.previousElementSibling && gb.previousElementSibling.id, gb.nextElementSibling && gb.nextElementSibling.tagName]);
+  /* v109 · 하단 탭바 세 벌을 헤더 아래(본문 앞)로 옮겨 상단 내비가 되었다 — 띠는 그 상단 영역의
+     머리말 아래·본문 앞이라는 성질(스크롤과 무관한 자리)만 그대로 본다. */
+  ok('D8 띠는 머리말 아래·본문 앞(스크롤과 무관한 자리)에 있다',
+    (() => {
+      const hdr = $('#appHeader'), mn = w.document.querySelector('.app > main');
+      const follows = (a, b) => !!(a.compareDocumentPosition(b) & 4); // b가 a 뒤에 있다
+      return hdr && mn && follows(hdr, gb) && follows(gb, mn) && w.getComputedStyle(gb).position !== 'fixed';
+    })(),
+    [gb.previousElementSibling && gb.previousElementSibling.tagName, gb.nextElementSibling && gb.nextElementSibling.tagName]);
 
   /* ── 5) 가입하기 → 가입 흐름 ─────────────────────────────────── */
   click(gbBtn);

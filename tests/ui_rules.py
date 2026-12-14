@@ -569,8 +569,13 @@ AUDIT_JS = r"""
     }
     return false;
   };
+  /* v109 · 상단 헤더 내비(1024+)는 '하단에 떠 있는 바'가 아니다 — 헤더(#appHeader)와 같은 이유로
+     R3 대상에서 뺀다(스크롤하는 본문 위에 놓이는 것이 헤더의 정상 동작). 390 모바일의 하단 캡슐
+     탭바는 지금처럼 센다. */
+  const isHeaderNavR3 = (el) => el.matches('nav.tabbar') && R(el).top < innerHeight * 0.4;
   const overlays = [...document.querySelectorAll('nav.tabbar,#kakaoFab94,.b101-cta,.p94-cta,.book-total')]
     .filter(visible)
+    .filter((el) => !isHeaderNavR3(el))
     .filter((el) => { const p = css(el).position; return p === 'fixed' || p === 'sticky' || el.matches('nav.tabbar'); });
   const overlayInfo = [];
   overlays.forEach((ov) => {
@@ -708,7 +713,8 @@ AUDIT_JS = r"""
     return false;
   };
   const tabbar = [...document.querySelectorAll('nav.tabbar')].find(visible);
-  if (tabbar && atBottom) {
+  /* v109 · 상단 헤더 내비는 R3(하단 바에 글자가 물림) 대상이 아니다(위 overlays와 같은 이유). */
+  if (tabbar && atBottom && !isHeaderNavR3(tabbar)) {
     const tb = R(tabbar);
     const t = [...active.querySelectorAll('p,span,b,h1,h2,h3,li,button,a')].filter((e) => {
       if (!visible(e) || e.closest('nav.tabbar')) return false;

@@ -5724,6 +5724,10 @@ def run_v46_flow(p, storage_blocked=False):
     # v82 · 일지는 구역 탭 — 공유 버튼은 '회차기록' 구역에 있다.
     page.eval_on_selector('#journalSeg82 [data-jseg="record"]', "el => el.click()")
     page.wait_for_timeout(320)
+    # v109 · v107에서 회차 기록이 '일지 쓰기'(입력)와 '회차 기록'(읽기) 두 화면으로 나뉘었다.
+    #        공유 버튼은 입력 화면에 있으므로 먼저 그 화면을 연다(기본은 읽기).
+    page.eval_on_selector('#journalSub107 [data-js107="write"]', "el => el.click()")
+    page.wait_for_timeout(320)
     share = box(page, "#shareBtn")
     # v82 · 구역 탭 뒤에서는 공유 버튼이 오른쪽 열 안에서 그 열 폭을 쓴다.
     ok(tag + "v46 공유 버튼은 열 폭 전체", share and b and share["w"] >= b["w"] - 40, [share, b])
@@ -5736,16 +5740,22 @@ def run_v46_flow(p, storage_blocked=False):
     page.eval_on_selector('[data-login="admin"]', "el => el.click()")
     page.wait_for_timeout(800)
     # v88 · 구역 탭 — 지표는 '정산', 처리는 '오늘' 구역에서 각각 열 폭을 잰다(같은 두 열 구조).
+    # v109 · v104에서 관리자 첫 화면이 'KPI 카드 3장 → 카드 상세'로 바뀌어, 지표·처리 구역은
+    #        카드를 눌러 연 상세(820px 본문) 안에 있다. 카드를 열고 그 구역이 본문 폭을 쓰는지 본다.
     admin_tab(page, "settle")
+    adm_open(page, "metrics")
+    page.wait_for_timeout(300)
     met = box(page, "#adminMetricsSec")
-    # v91 · 관리자도 균형 2열 — 지표 열은 고정 456px 대신 화면 폭의 절반 안팎을 쓴다.
-    ok(tag + "v46 관리자 지표 열은 2열의 절반", met and 480 <= met["w"] <= 620, met)
+    dbody = box(page, "#admDetail104 .a104-body")
+    ok(tag + "v46 관리자 지표 열이 상세 본문 폭(±24px)", met and dbody and met["w"] >= dbody["w"] - 48, [met, dbody])
     admin_tab(page, "today")
+    adm_open(page, "ops")
+    page.wait_for_timeout(300)
     ops = box(page, "#adminOpsSec")
-    ver = box(page, "#adminVerifySec")
-    ok(tag + "v46 관리자 처리 열은 남은 폭 전체 사용", ops and ops["w"] >= 480, ops)
-    ok(tag + "v46 관리자 오늘도 두 열(오늘 할 일 | 심사 대기)", ops and ver and ver["x"] > ops["x"] + ops["w"] - 2,
-       [ops, ver])
+    dbody2 = box(page, "#admDetail104 .a104-body")
+    ok(tag + "v46 관리자 처리 구역이 상세 본문 폭(±24px)", ops and dbody2 and ops["w"] >= dbody2["w"] - 48, [ops, dbody2])
+    ok(tag + "v46 관리자 상세는 한 열(카드마다 한 구역)", page.evaluate(
+        "() => getComputedStyle(document.querySelector('#admDetail104 .a104-body .tt46-cols')).flexDirection") == "column")
     ok(tag + "v46 관리자 화면 가로 넘침 없음", no_overflow(page, "admin")[0], no_overflow(page, "admin")[1])
     if not storage_blocked:
         shot(page, "v46_desktop_admin")
@@ -5989,7 +5999,8 @@ def run_v47_flow(p, storage_blocked=False):
       return {fineY: f ? Math.round(f.getBoundingClientRect().y) : null,
         h: window.__ttokttokSkeleton && window.__ttokttokSkeleton.cardHeight}; }""")
     # v97 · 카드에 PT/OT 배지·바로 예약 버튼이 붙어 143px — 한 줄 카드 범위를 그에 맞춘다.
-    ok(tag + "v47 카드 높이를 기억한다(80~160px 한 줄 카드)", 75 <= (after_all["h"] or 0) <= 160, after_all)
+    # v109 · 1280 찾기 목록이 2열(카드 406px)로 바뀌어 카드가 171~175px — 상한을 180px로 올린다.
+    ok(tag + "v47 카드 높이를 기억한다(80~180px 한 줄 카드)", 75 <= (after_all["h"] or 0) <= 180, after_all)
 
     # 프로필 열 스켈레톤
     page.evaluate("() => { window.__ttSkeleton.delay(600); }")
