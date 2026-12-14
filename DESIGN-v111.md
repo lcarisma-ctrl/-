@@ -15,6 +15,7 @@ PC(1024px 이상)에서 예약 3단계 '상품 선택' 시트가 깨지던 원�
 | 상품·환불 행 오른쪽 여백 | 0px(값이 카드 끝에 붙어 잘림) | **16px** (행 136~888 / 카드 120~904) |
 | 접힌 취소·환불 | 제목만 | **제목 + 방문 24시간 전 100% 환불** |
 | 상품 페이지 본문(1024+) | 1140px 늘어짐 | **760px 가운데** |
+| 3단계 결제(요약·예약자 정보) | 2열(요약 150px) — 서로 덮음 | **1열 390px** |
 
 ## 2. 항목별로 한 것
 
@@ -22,6 +23,7 @@ PC(1024px 이상)에서 예약 3단계 '상품 선택' 시트가 깨지던 원�
 - v77 `@media(min-width:768px){#passList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}}`와 v78 `@media(min-width:768px){#passList > .pass:first-child:nth-last-child(odd){grid-column:1/-1}}`는 **회차권 목록이 예약 화면 안에 있던 시절**의 규칙이다. v101에서 목록이 폭 430px 예약 시트 안으로 들어오면서, 뷰포트가 768px 이상이면 시트 안에서도 두 열이 걸려 카드가 173px로 쪼개졌다(설명 폭 7~8px → 한 글자씩 세로로, 이름·금액 겹침).
 - 두 규칙을 없앴다 → 기본 `block` 한 열. 1024·1280 카드 358px, 설명 1줄, 이름·금액이 좌우로 갈린다.
 - `#wstep-1 .form` 두 열 규칙은 그대로 두었다(1단계 주소 폼은 카드 안에서 한 줄 입력만 쓰고, 두 열이 되는 항목이 없다).
+- 같은 날 라이브 캡처에서 **한 가지를 더 찾았다**: 3단계 결제 화면의 `@media(min-width:1024px){.wiz4-cols{grid-template-columns:.54fr 1fr}}`(요약 | 예약자 정보)도 시트 안에서 걸려, 1280에서 요약 카드가 150px로 짜부라져 '방문 지역 / 경기 파주시'와 '예약자 정보'가 서로 덮었다. `#bookSheet101 .wiz4-cols{display:block}` · `#bookSheet101 .wiz4-right .form{display:block}`으로 시트 안은 한 열(390px)로 되돌렸다(실측: cols·left·right 모두 317~707 / 445~835, form `block`).
 
 ### (2) 합계 바 — 시트 안 자기 줄
 - v110까지 `#bookTotalBar`는 `#screen-booking`(시트 밖) 안의 `position:fixed`였다. 1024px부터 `.book-total{max-width:760px;bottom:100px}`가 걸려 **시트(430px)보다 넓은 760px로 떠서** 시트 본문과 '이전' 버튼을 덮었다.
