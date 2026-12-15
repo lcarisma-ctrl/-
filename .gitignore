@@ -11,3 +11,7 @@ __pycache__/
 
 .qa/
 tests/ui_rules_report.json
+
+# v116 · 라이브 대조용 임시 내려받기(커밋 금지)
+_l*.html
+_live*.html
