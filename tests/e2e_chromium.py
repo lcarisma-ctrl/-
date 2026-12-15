@@ -9278,9 +9278,17 @@ def run_v66_flow(p, storage_blocked=False):
       const btn = b.querySelector('.btn');
       const rb = b.getBoundingClientRect(), tb = t.getBoundingClientRect(), bb = btn.getBoundingClientRect();
       return {textW: Math.round(tb.width), textH: Math.round(tb.height), btnTop: Math.round(bb.top),
-              textBottom: Math.round(tb.bottom), barH: Math.round(rb.height)}; }""")
+              textBottom: Math.round(tb.bottom), barH: Math.round(rb.height), textRight: Math.round(tb.right),
+              btnLeft: Math.round(bb.left), btnH: Math.round(bb.height), barW: Math.round(rb.width),
+              disp: getComputedStyle(b).display, txt: (t.innerText || '').replace(/\\s+/g, ' ').trim()}; }""")
+    # v115 · v106이 430px 이하에서 위치 안내 띠를 접었고(같은 일을 '내 주변' 탭이 했다), 아주 크게에서는
+    #        안내 문구를 읽을 수 없어(폭 0) v115에 xl 한정으로 한 줄 띠를 되살렸다. 지금 모양은 아이콘 없이
+    #        안내 문구 + '위치 켜기'가 한 줄(좁으면 아래 줄)이다 — '버튼이 반드시 아래 줄'은 옛 쌓임 배치 계약이라
+    #        '문구·버튼이 화면 안에서 겹치지 않고 함께 보인다'로 바꿨다.
     ok(tag + "320 아주 크게 위치 안내 — 글자 칸이 150px 이상", gps["textW"] >= 150, gps)
-    ok(tag + "320 아주 크게 위치 안내 — 버튼이 안내 아래 줄", gps["btnTop"] >= gps["textBottom"] - 2, gps)
+    ok(tag + "320 아주 크게 위치 안내 — 안내 문구가 보인다", gps["disp"] != "none" and gps["barH"] >= 44 and "위치" in gps["txt"], gps)
+    ok(tag + "320 아주 크게 위치 안내 — 위치 켜기 버튼이 안내와 겹치지 않는다",
+       (gps["btnH"] >= 44 and gps["btnLeft"] >= gps["textRight"] - 2) or gps["btnTop"] >= gps["textBottom"] - 2, gps)
     # v94 · 검색바가 고정형으로 바뀌며 안내 문구가 길어졌다 — 입력 칸 폭(150px 이상)과 안내 문구를 확인한다.
     ok(tag + "320 아주 크게 — 검색 입력 칸이 잘리지 않는다", page.evaluate(
         """() => { const i = document.getElementById('homeSearch');
