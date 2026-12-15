@@ -90,7 +90,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v115', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v49', ($('meta[name="app-version"]') || {}).content === 'v116', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v48 로빙·인쇄 훅 유지(v50)', !!w.__ttokttokRoving && w.__ttokttokRoving.version === 'v49' &&
     !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.runner === 'function');
@@ -103,10 +103,10 @@ async function run() {
   await sleep(320);
   const cards = () => $$('#teacherList .teacher');
   const openers = () => $$('#teacherList .teacher .t-open');
-  ok('B1 카드 8명', cards().length === 8, cards().length);
+  ok('B1 카드 14명', cards().length === 14, cards().length);
   ok('B2 카드는 role=button이 아니다', cards().every((c) => !c.hasAttribute('role')), cards()[0].getAttribute('role'));
   ok('B3 카드 자체는 Tab 정지점이 아니다', cards().every((c) => !c.hasAttribute('tabindex')));
-  ok('B4 카드마다 열기 버튼이 있다', openers().length === 8 && openers().every((b) => b.tagName === 'BUTTON'));
+  ok('B4 카드마다 열기 버튼이 있다', openers().length === 14 && openers().every((b) => b.tagName === 'BUTTON'));
   ok('B5 열기 버튼에 이름이 있다', openers().every((b) => /선생님 상세 프로필 보기$/.test(b.getAttribute('aria-label') || '')),
     openers()[0].getAttribute('aria-label'));
   ok('B6 열기 버튼은 장식 없이 빈 버튼(카드 전체를 덮는다)', openers().every((b) => b.textContent.trim() === ''));

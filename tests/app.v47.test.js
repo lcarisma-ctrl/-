@@ -92,7 +92,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v115', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v116', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -153,7 +153,7 @@ async function run() {
   await sleep(300);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(250);
-  ok('D1 스켈레톤이 꺼져 있으면 바로 카드', $$('#teacherList .teacher').length === 8 && !$('#teacherList .is-skel'),
+  ok('D1 스켈레톤이 꺼져 있으면 바로 카드', $$('#teacherList .teacher').length === 14 && !$('#teacherList .is-skel'),
     $$('#teacherList .teacher').length);
   /* jsdom은 레이아웃이 없어 카드 높이가 0 — 높이를 알려 주고 예약 방식을 본다 */
   ok('D2 잰 높이가 없으면 기본 높이로 그린다', w.__ttSkeleton.state().height === null, w.__ttSkeleton.state());
@@ -167,7 +167,7 @@ async function run() {
   w.__ttSkeleton.render();
   await sleep(30);
   const skels = $$('#teacherList .teacher.is-skel');
-  ok('D6 목록이 스켈레톤으로 바뀐다(결과 수만큼)', skels.length === 8, skels.length);
+  ok('D6 목록이 스켈레톤으로 바뀐다(결과 수만큼)', skels.length === 14, skels.length);
   ok('D7 스켈레톤은 누를 수 있는 카드가 아니다', $$('#teacherList [data-teacher]').length === 0);
   ok('D8 스켈레톤 중에는 aria-busy', $('#teacherList').getAttribute('aria-busy') === 'true');
   ok('D9 스켈레톤은 낭독에서 빠진다', skels.every((el) => el.getAttribute('aria-hidden') === 'true'));
@@ -176,16 +176,16 @@ async function run() {
   ok('D10b 예약한 높이는 카드 한 장의 실제 높이와 같다', realH === 197);
   ok('D11 불러오는 중을 낭독한다', /불러오는 중/.test($('#teacherNavLive').textContent), $('#teacherNavLive').textContent);
   await sleep(180);
-  ok('D12 지연 뒤 실제 카드로 채운다', $$('#teacherList .teacher').length === 8 && $$('#teacherList .is-skel').length === 0);
+  ok('D12 지연 뒤 실제 카드로 채운다', $$('#teacherList .teacher').length === 14 && $$('#teacherList .is-skel').length === 0);
   ok('D13 채운 뒤 aria-busy 해제', $('#teacherList').getAttribute('aria-busy') === 'false');
   ok('D14 첫 카드 이름이 보인다', /박서준/.test($('#teacherList').textContent));
 
   /* 필터를 바꾸면 그 결과 수만큼 스켈레톤을 그린다 */
   click($('#teacherFilters [data-cat="stroke"]'));
   await sleep(30);
-  ok('D15 필터 결과 수만큼 스켈레톤', $$('#teacherList .is-skel').length === 3, $$('#teacherList .is-skel').length);
+  ok('D15 필터 결과 수만큼 스켈레톤', $$('#teacherList .is-skel').length === 6, $$('#teacherList .is-skel').length);
   await sleep(160);
-  ok('D16 필터 뒤 실제 카드 3명', $$('#teacherList .teacher').length === 3, $$('#teacherList .teacher').length);
+  ok('D16 필터 뒤 실제 카드 6명', $$('#teacherList .teacher').length === 6, $$('#teacherList .teacher').length);
   click($('#teacherFilters [data-cat="all"]'));
   await sleep(160);
 
@@ -193,7 +193,7 @@ async function run() {
   w.__ttSkeleton.set(false);
   w.__ttSkeleton.render();
   await sleep(20);
-  ok('D17 끄면 스켈레톤 없이 바로 카드', $$('#teacherList .teacher').length === 8 && $$('#teacherList .is-skel').length === 0);
+  ok('D17 끄면 스켈레톤 없이 바로 카드', $$('#teacherList .teacher').length === 14 && $$('#teacherList .is-skel').length === 0);
 
   /* ── 5) 키보드 이동 — 좁은 화면(시트) ────────────────────────── */
   const cards = $$('#teacherList .teacher');
@@ -247,7 +247,7 @@ async function run() {
   await sleep(250);
   const bc = b$$('#teacherList .teacher');
   const bop = (i) => bc[i].querySelector('.t-open');
-  ok('F2 카드 8명', bc.length === 8, bc.length);
+  ok('F2 카드 14명', bc.length === 14, bc.length);
   ok('F3 처음에는 상세 열이 닫혀 있다', b$('#teacherPane').hidden === true);
   bop(0).focus();
   key(bop(0), 'ArrowDown');

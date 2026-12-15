@@ -61,7 +61,7 @@ function helpers(w, doc) {
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 (async () => {
-  ok('V90-01 meta v90', /<meta name="app-version" content="v115">/.test(HTML));
+  ok('V90-01 meta v90', /<meta name="app-version" content="v116">/.test(HTML));
   ok('V90-02 신뢰 지표는 시드 값만 쓴다(응답률·재방문율 시드 확인)',
     /RESPONSE_RATES82/.test(HTML) && /revisit: '9\d%'/.test(HTML));
 
@@ -91,7 +91,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* ── 2) 목록 한 줄 카드 ────────────────────────────────────── */
   const cards = a.$$('#teacherList .teacher');
-  ok('V90-11 목록 카드 8장', cards.length === 8, String(cards.length));
+  ok('V90-11 목록 카드 14장', cards.length === 14, String(cards.length));
   const listTrust = cards.map((c) => c.querySelector('.trust90.t-trust90'));
   ok('V90-12 목록 카드마다 신뢰 줄이 있다', listTrust.every(Boolean));
   ok('V90-13 목록 카드도 세 지표', listTrust.every((r) => r && r.querySelectorAll('.t90-i').length === 3));
@@ -208,7 +208,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
   ok('V90-36 1280: 오른쪽 상세 열에 신뢰 지표 블록',
     !w.$('#teacherPane').hidden && !!w.$('#teacherPane #teacherTrust90') && !!w.$('#teacherPane #teacherTrustHow90'));
   ok('V90-37 1280: 시트를 겹쳐 띄우지 않는다', !w.$('#teacherSheet').classList.contains('is-open'));
-  ok('V90-38 1280: 카드에도 신뢰 줄이 있다', w.$$('#teacherList .t-trust90').length === 8);
+  ok('V90-38 1280: 카드에도 신뢰 줄이 있다', w.$$('#teacherList .t-trust90').length === 14);
 
   /* ── 8) 불변 — 단가·수수료·시드·외부 요청 ─────────────────────── */
   const F = A.window.__ttokttokFees80 || null;

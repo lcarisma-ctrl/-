@@ -65,7 +65,7 @@ async function run() {
   const eClick = (el) => el.dispatchEvent(new we.MouseEvent('click', { bubbles: true, cancelable: true }));
   ok('AD0 v32 JS 오류 없음(빈 계정 부팅)', ADE.errors.length === 0 && de.documentElement.getAttribute('data-js-error') === null,
     ADE.errors.slice(0, 3).join(' | '));
-  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('AD1 v32 메타·공통 UI 훅 노출', de.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!we.__ttokttokV32 && we.__ttokttokV32.version === 'v32' && we.__ttokttokModel.qaVersion === 'v34',
     we.__ttokttokV32 && we.__ttokttokV32.version);
   ok('AD2 빈 계정 — 이용권·예약·결제 내역·타임라인 4곳 모두 통일 빈 상태', (function () {
@@ -170,16 +170,16 @@ async function run() {
     const empty = a$('#searchResults [data-empty="search-teacher"]');
     return !!empty && /선생님이 없어요/.test(empty.textContent) && !!empty.querySelector('[data-teacher-reset]');
   })(), aText('#searchResults').slice(0, 80));
-  ok('AD17 검색어 지우기 CTA → 필터 초기화·목록 8명 복귀', (function () {
+  ok('AD17 검색어 지우기 CTA → 필터 초기화·목록 14명 복귀', (function () {
     aClick(a$('#searchResults [data-teacher-reset]'));
-    return a$$('#teacherList .teacher').length === 8 && !a$('#searchResults').classList.contains('is-open');
+    return a$$('#teacherList .teacher').length === 14 && !a$('#searchResults').classList.contains('is-open');
   })(), String(a$$('#teacherList .teacher').length));
   ok('AD18 찜 필터 0명 → 그림 유지 + 통일 구조(teachers-fav)', (function () {
     aClick(a$('#favFilter'));
     const el = a$('#teacherList [data-empty="teachers-fav"]');
     const okAll = !!el && !!el.querySelector('.empty-art') && !!el.querySelector('[data-fav-clear]') && !!el.querySelector('p');
     aClick(a$('#teacherList [data-fav-clear]'));
-    return okAll && a$$('#teacherList .teacher').length === 8;
+    return okAll && a$$('#teacherList .teacher').length === 14;
   })());
   ok('AD19 FAQ 0건 → 통일 빈 상태 + 검색 초기화 CTA', (function () {
     aVal(a$('#faqSearch'), '없는질문zzz');

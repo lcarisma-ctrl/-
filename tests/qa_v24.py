@@ -821,8 +821,19 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
     page.wait_for_timeout(200)
     menu_keys = page.eval_on_selector_all(
         "#a104First .a104-menu [data-a104-open]", "els => els.map(e => e.getAttribute('data-a104-open'))")
-    ok(tag + "v105 더보기 메뉴 7구역(요금·등급·지역·포인트·예치금·계약·전체)",
-       menu_keys == ["fee", "grade", "region", "point", "deposit", "contract", "all"], menu_keys)
+    # v116 · '대표 프로필' 구역이 더해져 8줄이다(대표 소개·활동 시간을 관리자 화면에서 바꾼다).
+    ok(tag + "v105 더보기 메뉴 8구역(요금·등급·지역·포인트·예치금·계약·전체·대표)",
+       menu_keys == ["fee", "grade", "region", "point", "deposit", "contract", "all", "owner"], menu_keys)
+    # v116 · 대표 프로필 상세는 그 편집 칸 하나만 연다
+    admin_card(page, "owner")
+    owner_only = page.evaluate("""() => {
+      const own = document.querySelector('#adminOwner116');
+      const vis = (e) => !!e && !e.classList.contains('a104-hide') && !e.classList.contains('s88-off') && !e.hasAttribute('hidden');
+      return { own: vis(own), input: !!document.querySelector('#adOwnerHours116'),
+               others: ['#adminAll80','#adminCs87','#adminSettleSec','#adminBackupSec'].filter((s) => vis(document.querySelector(s))) };
+    }""")
+    ok(tag + "v116 대표 프로필 상세 = 그 구역만(활동 시간 칸 포함)",
+       owner_only["own"] and owner_only["input"] and not owner_only["others"], owner_only)
     for key, pane, blocks in [("fee", "fee", "fee"), ("grade", "fee", "grade"), ("region", "overview", "region"),
                               ("point", "point", ""), ("deposit", "deposit", ""), ("contract", "contract", ""),
                               ("all", "overview", "stats")]:

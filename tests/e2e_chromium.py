@@ -547,7 +547,7 @@ def run_flow(p, storage_blocked=False):
     # ── 1b. v7: 찜하기(하트) · 찜한 선생님 모아보기 · 일지 D-day
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"teachers\"]'); if (t) t.click(); }")
     page.wait_for_timeout(350)
-    ok(tag + "v7 선생님 카드마다 하트 8개", page.eval_on_selector_all("#teacherList [data-fav]", "els => els.length") == 8)
+    ok(tag + "v7 선생님 카드마다 하트 14개", page.eval_on_selector_all("#teacherList [data-fav]", "els => els.length") == 14)
     page.tap("#teacherList [data-fav]")
     page.wait_for_timeout(300)
     ok(tag + "v7 하트 탭 → 찜 상태", page.eval_on_selector("#teacherList [data-fav]", "el => el.classList.contains('is-on') && el.getAttribute('aria-pressed') === 'true'"))
@@ -560,15 +560,15 @@ def run_flow(p, storage_blocked=False):
     shot(page, "teachers_fav")
     page.tap("#favFilter")
     page.wait_for_timeout(350)
-    ok(tag + "v7 찜 필터 해제 → 전체 8명", page.eval_on_selector_all("#teacherList .teacher", "els => els.length") == 8)
+    ok(tag + "v7 찜 필터 해제 → 전체 14명", page.eval_on_selector_all("#teacherList .teacher", "els => els.length") == 14)
 
     # ── v9: 선생님 일러스트 아바타 (파스텔 배경 + 청진기)
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(300)
-    ok(tag + "v9 선생님 8명 모두 SVG 일러스트 아바타",
-       page.eval_on_selector_all("#teacherList .t-avatar svg.ava-art", "els => els.length") == 8)
+    ok(tag + "v9 선생님 14명 모두 SVG 일러스트 아바타",
+       page.eval_on_selector_all("#teacherList .t-avatar svg.ava-art", "els => els.length") == 14)
     ok(tag + "v9 아바타에 청진기 디테일",
-       page.eval_on_selector_all("#teacherList .t-avatar .ava-steth", "els => els.length") == 8)
+       page.eval_on_selector_all("#teacherList .t-avatar .ava-steth", "els => els.length") == 14)
     ava_bgs = page.eval_on_selector_all("#teacherList .t-avatar", "els => els.map(e => e.style.background)")
     ok(tag + "v9 파스텔 배경 4종 이상 로테이션", len(set(ava_bgs)) >= 4, len(set(ava_bgs)))
     ok(tag + "v9 아바타가 카드 안에서 원형으로 보임(v94 40px)",
@@ -642,7 +642,7 @@ def run_flow(p, storage_blocked=False):
     page.tap('#screen-teachers [data-cat="stroke"]')
     page.wait_for_timeout(320)
     ok(tag + "증상 칩 → 선생님 목록 필터", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-teachers"
-       and page.eval_on_selector_all("#teacherList .teacher", "els => els.length") == 3)
+       and page.eval_on_selector_all("#teacherList .teacher", "els => els.length") == 6)
 
     # ── 3a. v15 검증 배지: 통과한 단계만 (미확인 단계에는 문구 자체가 없다)
     chips = page.eval_on_selector_all("#teacherList .lic", "els => els.map(e => e.textContent.replace(/\\s+/g, ' ').trim())")

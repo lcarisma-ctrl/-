@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v115">
+<meta name="app-version" content="v116">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -301,6 +301,13 @@ body.bookflow101 .toast{max-width:390px}
 /* 알림 띠(토스트)가 두 줄로 커지는 아주 크게에서도 주 버튼을 덮지 않게 본문 아래 여백을 넉넉히 */
 body.auth64-open.toast-on #gateSheet.auth64 .auth64-body{padding-bottom:calc(108px + var(--kb-inset,0px) + env(safe-area-inset-bottom))}
 @media(min-width:560px) and (max-width:719px){#gateSheet.auth64 .auth64-body{max-width:460px}}
+.pf116{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;border-radius:6px;padding:2px 6px;font-size:var(--fs-12);font-weight:800;white-space:nowrap}
+.pf116 .ic{width:10px;height:10px}
+.pf116.is-owner{background:var(--blue-50);color:var(--ink-blue)}
+.pf116.is-sample{background:var(--amber-50);color:var(--ink-amber-2)}
+.rating.is-new b,.sheet-rating.is-new b{color:var(--text-caption);font-weight:700}
+.of-field116{margin:10px 0 0}.of-btns116{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.of-note116{margin:8px 0 0}
+.t-avatar img.ph116,.sheet-av img.ph116{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -1438,7 +1445,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v115</span>
+        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v116</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
       <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
@@ -2698,6 +2705,33 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                   <div class="mt-10" id="adminBackupError"></div>
                 </div>
               </section>
+        <!-- v116 · 대표 프로필 — 사진·활동 시간·소개 문구를 이 화면에서 바꿔 이 기기에 저장한다(실서비스 서버 붙기 전까지). -->
+        <section class="sec mt-20" id="adminOwner116" aria-label="대표 프로필 편집">
+          <div class="sec-head mb-10">
+            <div>
+              <h2 class="sec-title">대표 프로필</h2>
+              <p class="sec-sub">선생님 찾기에 보이는 대표(운영자) 프로필의 이름·활동 시간·소개·사진을 바꿔요. 저장하면 이 기기의 선생님 목록·상세·예약에 바로 반영돼요.</p>
+            </div>
+          </div>
+          <div class="admin-card of116" id="adminOwnerCard116">
+            <div class="sum-row"><span>이름</span><b>임현수</b></div>
+            <div class="field of-field116"><label for="adOwnerHours116">활동 시간</label>
+              <input class="input" type="text" id="adOwnerHours116" maxlength="40" autocomplete="off" placeholder="예: 평일 09:00~19:00">
+            </div>
+            <div class="field of-field116"><label for="adOwnerIntro116">소개 문구</label>
+              <textarea class="input" id="adOwnerIntro116" rows="4" maxlength="300" placeholder="대표 프로필 소개에 보일 문구"></textarea>
+            </div>
+            <div class="field of-field116"><label for="adOwnerPhoto116">사진 주소(선택)</label>
+              <input class="input" type="text" id="adOwnerPhoto116" maxlength="200" autocomplete="off" placeholder="비워 두면 기본 아바타">
+            </div>
+            <div class="of-btns116">
+              <button class="btn btn-navy btn-sm" type="button" id="adOwnerSave116">대표 프로필 저장</button>
+              <button class="btn btn-outline btn-sm" type="button" id="adOwnerReset116">기본값 복원</button>
+            </div>
+            <p class="fine of-note116" id="adOwnerNote116" role="status" aria-live="polite"></p>
+            <p class="fine of-note116">소개에 없는 경력·자격은 넣지 않아요. 사진을 넣기 전에는 기본 일러스트 아바타가 나옵니다.</p>
+          </div>
+        </section>
       <p class="fine mb-6" id="adminFine88">* 실제 면허 진위 조회·범죄경력조회·송금은 하지 않아요. 이 기기의 데이터로만 계산해요.</p>
       </div><!-- /tt46-col -->
       </div><!-- /tt46-cols -->
@@ -4479,7 +4513,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v115 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v116 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -12533,6 +12567,144 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   ];
 
+  /* ===================================================================
+     v116 · 대표(운영자) 프로필 + 샘플 선생님 프로필
+     ─ 대표님이 사진·활동 시간·소개 최종 문구를 보내 주시면 **아래 TT_OWNER116 한 곳만**
+       고치면 된다(화면·예약·관리자 편집이 모두 이 값을 읽는다).
+     ─ 관리자 콘솔에서 바꾼 값(활동 시간·소개·사진)은 이 기기에 저장되어 이 값보다 먼저 쓰인다.
+     ─ 없는 경력·자격·학력·평점은 만들지 않는다: 대표 프로필은 소개에 적힌 사실만,
+       샘플 프로필은 이름에 '(샘플)'과 '샘플' 배지를 붙이고 후기는 0건('리뷰 없음')으로 둔다.
+     ─ 사진은 아직 없다 — 앱 기본 아바타(일러스트)를 쓰고 사진 자리(photo)는 비워 둔다.
+     =================================================================== */
+  var TT_OWNER116 = {
+    id: 'owner',                       /* 화면·예약이 쓰는 id — 바꾸지 않는다 */
+    name: '임현수',
+    occupation: '작업치료사',
+    photo: '',                         /* 사진 파일 주소 — 비어 있으면 기본 아바타 */
+    hoursText: '평일 09:00~19:00',      /* 활동 시간 — 관리자 콘솔에서 바꿀 수 있다 */
+    intro: '작업치료사로 신경재활 임상과 재활센터 운영을 해왔습니다. 뇌졸중·파킨슨처럼 몸의 움직임이 달라진 분의 일상 동작과 보행을 집에서 함께 연습합니다.',
+    facts: [
+      '신경재활 임상 경력',
+      '재활센터 운영',
+      '특허 제10-2490501호 보유',
+      '지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신'
+    ],
+    regions: '경기 파주 · 고양',
+    regionDetail: '경기 파주시 야당동 · 와동동 · 금촌동 · 고양시 일산동구',
+    tags: ['뇌졸중', '파킨슨', '일상동작', '보행'],
+    cats: ['stroke', 'parkinson', 'nerve', 'gait'],
+    days: ['월', '화', '수', '목', '금'],
+    slots: ['09:30', '11:00', '14:00', '16:30'],
+    maxWeeklyVisits: 10,
+    transport: '차량'
+  };
+
+  /* 샘플 프로필 — 카드·상세·예약 목록에 '샘플' 배지와 '샘플 프로필' 안내를 붙인다(실제 인물 오인 금지).
+     이름은 배지가 대신 알리므로 그대로 두고, 후기·별점은 0건('리뷰 없음')으로 둔다. */
+  var SAMPLES116 = [
+    {
+      id: 's_kimseoyeon', name: '김서연', occupation: '작업치료사', years: 9,
+      tags: ['뇌졸중', '상지기능', '일상동작'], cats: ['stroke', 'nerve'],
+      regions: '경기 파주', regionDetail: '경기 파주시 야당동 · 와동동',
+      quote: '팔을 다시 쓰는 과정을, 집 안 동작부터 함께합니다.',
+      highlights: ['신경계 작업치료 9년', '뇌졸중 상지·일상생활동작 훈련'],
+      days: ['월', '수', '금'], slots: ['10:00', '13:30', '15:30'], maxWeeklyVisits: 9, transport: '차량'
+    },
+    {
+      id: 's_leejunho', name: '이준호', occupation: '물리치료사', years: 12,
+      tags: ['파킨슨', '보행재활', '균형'], cats: ['parkinson', 'gait'],
+      regions: '경기 고양 · 일산', regionDetail: '경기 고양시 일산동구 장항동 · 마두동',
+      quote: '걸음이 느려져도, 넘어지지 않게 함께 걸어 봅니다.',
+      highlights: ['신경계 물리치료 12년', '파킨슨 보행·균형 훈련'],
+      days: ['화', '목', '토'], slots: ['09:30', '11:30', '14:30'], maxWeeklyVisits: 10, transport: '차량'
+    },
+    {
+      id: 's_park_sora', name: '박소라', occupation: '간호조무사', years: 7,
+      tags: ['방문요양', '일상생활', '식사'], cats: ['nerve'],
+      regions: '경기 파주', regionDetail: '경기 파주시 금촌동 · 야당동',
+      quote: '식사하고 씻는 일상부터 편안하게 돕습니다.',
+      highlights: ['방문요양 7년', '일상생활동작 보조·식사 지도'],
+      days: ['월', '화', '수', '목', '금'], slots: ['10:00', '14:00', '16:00'], maxWeeklyVisits: 12, transport: '대중교통'
+    },
+    {
+      id: 's_choedoyun', name: '최도윤', occupation: '물리치료사', years: 6,
+      tags: ['척추수술 후', '허리', '근력'], cats: ['ortho', 'spine'],
+      regions: '경기 고양 · 일산', regionDetail: '경기 고양시 일산서구 대화동 · 일산동구 식사동',
+      quote: '수술 뒤 첫 석 달, 다시 앉고 서는 순서를 잡아 드립니다.',
+      highlights: ['정형·척추 수술 후 재활 6년', '허리 안정화·근력 운동 지도'],
+      days: ['화', '수', '금'], slots: ['11:00', '15:00', '17:30'], maxWeeklyVisits: 8, transport: '차량'
+    },
+    {
+      id: 's_hanjiwon', name: '한지원', occupation: '작업치료사', years: 4,
+      tags: ['일상생활동작 훈련', '인지', '손 기능'], cats: ['stroke', 'nerve'],
+      regions: '경기 파주', regionDetail: '경기 파주시 동패동 · 와동동',
+      quote: '작은 동작 하나를 스스로 해내는 날을 목표로 합니다.',
+      highlights: ['작업치료 4년', '일상생활동작·인지 훈련'],
+      days: ['월', '목', '토'], slots: ['10:30', '13:00', '16:30'], maxWeeklyVisits: 7, transport: '대중교통'
+    }
+  ];
+
+  /* 관리자 콘솔에서 고친 대표 프로필 값(이 기기에만 저장) */
+  var OWNER116_KEY = 'ttokttok_owner116_v1';
+  function ownerOverride116() {
+    try {
+      var raw = SafeStorage.getItem(ttDataKey(OWNER116_KEY));
+      var o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function ownerField116(k) {
+    var o = ownerOverride116();
+    var v = o[k];
+    if (v == null) v = TT_OWNER116[k];
+    return String(v == null ? '' : v).trim();
+  }
+  /* 대표 프로필 한 건 — 소개·활동 시간은 저장값이 먼저, 없으면 TT_OWNER116 */
+  function ownerTeacher116() {
+    var hours = ownerField116('hoursText');
+    var intro = ownerField116('intro');
+    var facts = TT_OWNER116.facts.slice(0);
+    return {
+      id: TT_OWNER116.id, name: ownerField116('name') || TT_OWNER116.name, license: TT_OWNER116.occupation,
+      occupation: TT_OWNER116.occupation, years: null,
+      meta: TT_OWNER116.occupation + ' · 재활센터 운영',
+      tags: TT_OWNER116.tags.slice(0), cats: TT_OWNER116.cats.slice(0),
+      regions: TT_OWNER116.regions, zone: '수도권', rating: 0, reviews: 0,
+      quote: intro,
+      licenseNo: '', licenseYear: null,
+      verification: { identity: 'pending', license: 'pending', career: 'pending' },
+      careerHighlights: facts,
+      availableSummary: hours, availableDays: TT_OWNER116.days.slice(0), availableTimes: ['오전', '오후'],
+      firstAvailable: '', maxWeeklyVisits: TT_OWNER116.maxWeeklyVisits, transport: TT_OWNER116.transport,
+      regionDetail: TT_OWNER116.regionDetail, photo: ownerField116('photo'),
+      profileKind: 'owner', ownerIntro: intro, ownerHours: hours
+    };
+  }
+  function sampleTeacher116(s) {
+    return {
+      id: s.id, name: s.name, license: s.occupation, occupation: s.occupation, years: s.years,
+      meta: s.occupation + ' ' + s.years + '년 · ' + s.tags[0],
+      tags: s.tags.slice(0), cats: s.cats.slice(0),
+      regions: s.regions, zone: '수도권', rating: 0, reviews: 0,
+      quote: s.quote,
+      licenseNo: '', licenseYear: null,
+      verification: { identity: 'pending', license: 'pending', career: 'pending' },
+      careerHighlights: s.highlights.slice(0),
+      availableSummary: '평일 방문', availableDays: s.days.slice(0), availableTimes: ['오전', '오후'],
+      firstAvailable: '', maxWeeklyVisits: s.maxWeeklyVisits, transport: s.transport,
+      regionDetail: s.regionDetail, profileKind: 'sample'
+    };
+  }
+  function rebuildProfiles116() {
+    /* 대표·샘플은 배열 끝에 붙인다 — 이미 자리 잡은 시드 8명의 순서·id는 그대로 둔다. */
+    for (var i = teachers.length - 1; i >= 0; i--) {
+      if (teachers[i] && (teachers[i].profileKind === 'owner' || teachers[i].profileKind === 'sample')) teachers.splice(i, 1);
+    }
+    teachers.push(ownerTeacher116());
+    SAMPLES116.forEach(function (s) { teachers.push(sampleTeacher116(s)); });
+  }
+  rebuildProfiles116();
+
   /* 마스킹된 면허번호는 원본에서 파생해 시드에도 필드로 채워 둔다(화면은 이 값을 쓰지 않고 항상 maskLicenseNo를 다시 적용). */
   teachers.forEach(function (t) { t.licenseMasked = TtModel.maskLicenseNo(t.licenseNo); });
   try { window.__ttGetTeachers82 = function () { return teachers; }; } catch (e) {}
@@ -12715,6 +12887,62 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   try { window.__ttGrade82 = TT_GRADE; window.__renderGradeConsole82 = renderAdminGrade82; } catch (e) {}
 
 
+  /* ===================================================================
+     v116 · 대표 프로필 편집(관리자) — 이름은 그대로 두고 활동 시간·소개·사진만 바꾼다.
+     ─ 저장값은 이 기기(ttokttok_owner116_v1)에만 들어가고, 선생님 목록·상세·예약에 바로 반영된다.
+     ─ 사진 주소가 비어 있으면 기본 일러스트 아바타를 쓴다(외부 인물 사진을 만들지 않는다).
+     =================================================================== */
+  function renderOwnerAdmin116() {
+    var hours = $('#adOwnerHours116'), intro = $('#adOwnerIntro116'), photo = $('#adOwnerPhoto116'), note = $('#adOwnerNote116');
+    if (!hours) return;
+    if (document.activeElement !== hours) hours.value = ownerField116('hoursText');
+    if (document.activeElement !== intro) intro.value = ownerField116('intro');
+    if (document.activeElement !== photo) photo.value = ownerField116('photo');
+    if (note) {
+      var saved = ownerOverride116();
+      note.textContent = Object.keys(saved).length
+        ? '이 기기에 저장된 값으로 보여 주고 있어요. ' + (saved.at ? String(saved.at).replace('T', ' ').slice(0, 16) + ' 저장' : '')
+        : '아직 바꾼 값이 없어 기본값을 쓰고 있어요.';
+    }
+  }
+  function saveOwnerAdmin116() {
+    var hours = $('#adOwnerHours116'), intro = $('#adOwnerIntro116'), photo = $('#adOwnerPhoto116');
+    var o = {
+      hoursText: String((hours && hours.value) || '').trim(),
+      intro: String((intro && intro.value) || '').trim(),
+      photo: String((photo && photo.value) || '').trim(),
+      at: new Date().toISOString()
+    };
+    if (!o.intro) { toast('소개 문구를 비우면 기본 소개로 돌아가요. 저장하려면 한 줄 넣어 주세요.'); return; }
+    try { SafeStorage.setItem(ttDataKey(OWNER116_KEY), JSON.stringify(o)); } catch (e) { toast('이 기기에 저장하지 못했어요.'); return; }
+    rebuildProfiles116();
+    teachers.forEach(function (t) { t.licenseMasked = TtModel.maskLicenseNo(t.licenseNo); });
+    syncProfileDetails116();
+    try { renderOwnerAdmin116(); } catch (e2) {}
+    try { renderTeachers(true); } catch (e3) {}
+    try { renderTeacherList103(); } catch (e4) {}
+    try { renderGuestHome(); } catch (e5) {}
+    toast('대표 프로필을 저장했어요. 선생님 찾기와 예약에 바로 반영됐어요.', { ok: true });
+  }
+  function resetOwnerAdmin116() {
+    try { SafeStorage.removeItem(ttDataKey(OWNER116_KEY)); } catch (e) {}
+    rebuildProfiles116();
+    teachers.forEach(function (t) { t.licenseMasked = TtModel.maskLicenseNo(t.licenseNo); });
+    syncProfileDetails116();
+    try { renderOwnerAdmin116(); } catch (e2) {}
+    try { renderTeachers(true); } catch (e3) {}
+    try { renderTeacherList103(); } catch (e4) {}
+    toast('대표 프로필을 기본값으로 되돌렸어요.', { ok: true });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#adOwnerSave116')) { e.preventDefault(); saveOwnerAdmin116(); return; }
+    if (t.closest('#adOwnerReset116')) { e.preventDefault(); resetOwnerAdmin116(); return; }
+  });
+  try { renderOwnerAdmin116(); } catch (e) {}
+  try { window.__ttOwner116 = { teacher: ownerTeacher116, save: saveOwnerAdmin116, reset: resetOwnerAdmin116, key: OWNER116_KEY }; } catch (e) {}
+
   /* v9 · 선생님 일러스트 아바타 (파스텔 배경 + 플랫 인물 SVG, 외부 이미지 없음) */
   var AVA_THEMES = [
     { bg: 'linear-gradient(150deg,#DCE9FB 0%,#BCD3F6 100%)', skin: '#F2C9A7', shade: '#E4B491', hair: '#33405A', scrub: '#149C8C' },
@@ -12855,6 +13083,55 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function teacherById(id) {
     return teachers.filter(function (t) { return t.id === id; })[0] || null;
+  }
+
+  /* v116 · 대표·샘플 프로필의 상세(경력 요약·가능 요일·시간) — 문구는 TT_OWNER116·SAMPLES116 한 곳에서 온다.
+     대표 프로필의 소개·활동 시간을 관리자 콘솔에서 고치면 이 함수를 다시 불러 상세도 함께 바뀐다. */
+  function syncProfileDetails116() {
+    teacherDetails[TT_OWNER116.id] = {
+      career: ownerField116('intro'), reviews: [],
+      days: TT_OWNER116.days.slice(0), slots: TT_OWNER116.slots.slice(0),
+      hospital: TT_OWNER116.facts.join(' · ')
+    };
+    SAMPLES116.forEach(function (s) {
+      teacherDetails[s.id] = {
+        career: s.quote + ' ' + s.highlights.join(' · '), reviews: [],
+        days: s.days.slice(0), slots: s.slots.slice(0), hospital: s.highlights[0]
+      };
+    });
+  }
+  syncProfileDetails116();
+
+  /* v116 · 프로필 종류 배지 — 대표는 '대표', 샘플은 '샘플'. 그 밖의 시드는 배지 없음(빈 문자열). */
+  function ownerName116() { return ownerField116('name') || TT_OWNER116.name; }
+  function isOwner116(t) { return !!(t && t.id === TT_OWNER116.id); }
+  function profileTagHtml116(t) {
+    if (!t) return '';
+    if (isOwner116(t)) return '<span class="pf116 is-owner" title="똑똑쌤 대표 · 운영자">' + icon('shield-check') + '대표</span>';
+    if (t.profileKind === 'sample') return '<span class="pf116 is-sample" title="실제 선생님이 아닌 샘플 프로필이에요">샘플</span>';
+    return '';
+  }
+  function profileKindOf116(t) { return (!t) ? '' : (isOwner116(t) ? 'owner' : (t.profileKind === 'sample' ? 'sample' : '')); }
+  /* 경력 연수 표기 — 대표는 경력 연수를 만들지 않는다(없는 숫자를 지어내지 않는다). */
+  /* 사진 주소가 있으면 그 사진을, 없으면 기본 일러스트 아바타를 보여 준다(사진이 깨지면 일러스트가 남는다). */
+  function avatarHtml116(t) {
+    var svg = avaSvg(t.id);
+    var ph = String(t.photo || '').trim();
+    if (!ph) return svg;
+    return '<img class="ph116" src="' + esc(ph) + '" alt="" loading="lazy" onerror="this.remove()">' + svg;
+  }
+  function yearsLabel116(t) {
+    var y = Number(t && t.years);
+    return (isFinite(y) && y > 0) ? '경력 ' + y + '년' : '';
+  }
+  function hasReviews116(t) { return !!(t && Number(t.reviews) > 0 && Number(t.rating) > 0); }
+  /* 샘플·대표 프로필의 예약 목록 문구 — 이름·직종·지역(경력은 있을 때만) */
+  /* 예약 목록·선택지에 쓰는 한 줄 — 글자만 돌려준다(esc해서 넣는 자리라 HTML을 섞지 않는다). */
+  function profileSub116(t) {
+    var bits = [String(t.license || '')];
+    if (yearsLabel116(t)) bits.push(yearsLabel116(t));
+    if (t.regions) bits.push(String(t.regions));
+    return bits.filter(Boolean).join(' · ');
   }
 
   /* ================= 찜한 선생님 (하트) ================= */
@@ -13686,23 +13963,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
        자세한 내용(검증 근거·후기·자격·슬롯)은 카드를 눌러 시트에서 본다. */
     var slot = firstSlot90(t);
     var regionShort = String(t.regions || '').split(' · ')[0];
-    var metaLine = esc(t.license) + '&nbsp;<span class="dt">·</span> 경력 ' + Number(t.years || 0) + '년' +
+    /* v116 · 경력 연수를 모르는 프로필(대표)은 '경력 N년'을 만들지 않고 직종·지역만 적는다. */
+    var yearsTxt = yearsLabel116(t);
+    var metaLine = esc(t.license) + (yearsTxt ? '&nbsp;<span class="dt">·</span> ' + esc(yearsTxt) : '') +
       (regionShort ? '&nbsp;<span class="dt">·</span> ' + esc(regionShort) : '');
+    var ratingHtml = hasReviews116(t)
+      ? '<div class="rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '</span></div>'
+      : '<div class="rating is-new"><b>리뷰 없음</b></div>';
     /* v49 · 카드 열기와 찜(하트)은 '형제' 버튼 — role=button 안에 버튼을 넣지 않는다.
        열기 버튼(.t-open)이 카드 전체를 덮고, 하트는 그 위(z-index)에 따로 선다. */
     return '' +
       '<article class="teacher t94c' + (isFav(t.id) ? ' is-fav' : '') + '" data-teacher="' + t.id + '">' +
         '<button class="t-open" type="button" data-teacher-open="' + t.id + '" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기"></button>' +
         '<div class="t-top">' +
-          '<div class="t-avatar t97-avwrap" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) +
+          '<div class="t-avatar t97-avwrap" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avatarHtml116(t) +
             '<span class="t97-lic">' + (t97LicenseCode(t)) + '</span></div>' +
           '<div class="t-head">' +
-            '<p class="t-name">' + esc(t.name) + teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + '</p>' +
+            '<p class="t-name">' + esc(t.name) + teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + profileTagHtml116(t) + '</p>' +
             '<p class="t-meta">' + metaLine + '</p>' +
             '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span>' +
               (km != null ? '<span class="t-dist" data-dist="' + km + '">' + fmtKm(km) + '</span>' : '') + '</p>' +
           '</div>' +
-          '<div class="rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '</span></div>' +
+          ratingHtml +
         '</div>' +
         trustRowHtml90(t, 't-trust90', { withTime: true }) +
         '<div class="t94-foot">' +
@@ -14475,6 +14757,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return '<span class="' + cls + '" title="' + esc(g.desc || '') + '">' + icon('shield-check') + esc(g.label) + '</span>';
   }
   function teacherGradeBadgeHtml(t) {
+    /* v116 · 대표·샘플 카드는 '대표'/'샘플' 배지만 — 등급은 관리자가 부여할 때(등급 칸) 정해진다. */
+    if (profileKindOf116(t)) return '';
     var e = TT_GRADE.of(t);
     return gradeBadgeHtml(e.grade, { cls: 'gb82-card' });
   }
@@ -14519,14 +14803,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* v82 · 등급 · 인증 사유 블록 — 환자 화면에 신뢰 정보로 보여 준다(수당은 노출하지 않는다). */
   function gradeBlock82(t, occ) {
     var e = TT_GRADE.of(t);
+    var unassigned = !!profileKindOf116(t) && !e.saved;
     var reason = e.reason
       ? '<p class="sheet-copy" id="teacherGradeReason">' + esc(e.reason) + '</p>'
       : '<p class="sheet-note">등급 사유는 관리자가 정리해 표시해요.</p>';
     return '<div class="sheet-block" id="teacherGradeBlock82">' +
       '<p class="sheet-label">' + icon('shield-check') + '등급 · 인증 사유</p>' +
-      '<div class="gb82-row">' + gradeBadgeHtml(e.grade) + '<b>' + esc(e.label) + ' 등급</b></div>' +
+      '<div class="gb82-row">' + gradeBadgeHtml(e.grade) + '<b>' + (unassigned ? '아직 등급을 부여하지 않았어요' : esc(e.label) + ' 등급') + '</b></div>' +
       reason +
-      '<div class="sum-row"><span>경력 연수</span><b>' + Number(t.years || 0) + '년</b></div>' +
+      '<div class="sum-row"><span>경력 연수</span><b>' + (yearsLabel116(t) ? Number(t.years) + '년' : '미기재') + '</b></div>' +
       '<div class="sum-row"><span>면허·자격</span><b>' + esc(occ || t.license || '') +
         (TtModel.isVerified(t, 'license') ? ' · 면허 확인' : ' · 심사 진행 중') + '</b></div>' +
       '<div class="sum-row"><span>응답률(최근 30일)</span><b>' + (t.responseRate != null ? Number(t.responseRate) + '%' : '집계 중') + '</b></div>' +
@@ -14534,7 +14819,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</div>';
   }
 
-  /* v94 · 상세 시트에서 바로 예약 — 가까운 빈 시간 3개를 버튼으로 */
+  /* v116 · 대표·샘플 프로필 안내 — 상세 시트 맨 위 신뢰 블록 앞에 한 줄로 붙인다. */
+  function profileNotice116(t) {
+    var k = profileKindOf116(t);
+    if (k === 'owner') {
+      return '<div class="sheet-quiet" id="profileNotice116">' + icon('shield-check') +
+        '<span><b>대표 프로필</b> · 똑똑쌤을 운영하는 대표가 직접 방문해요. 예약·결제는 다른 선생님과 똑같이 진행되고, 금액도 회당 90,000원 그대로예요.</span></div>';
+    }
+    if (k === 'sample') {
+      return '<div class="sheet-quiet" id="profileNotice116">' + icon('info') +
+        '<span><b>샘플 프로필</b> · 실제 선생님이 아니라 화면을 보여 드리기 위한 예세요. 지역을 고르면 지금 배정할 수 있는 선생님을 안내해 드려요.</span></div>';
+    }
+    return '';
+  }
+
   function day94(iso) {
     try { var d = new Date(String(iso).slice(0, 10) + 'T00:00:00'); return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] || ''; } catch (e) { return ''; }
   }
@@ -14602,7 +14900,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var masked = TtModel.maskLicenseNo(t.licenseNo);
     var licenseLine = occ + (year ? ' · ' + year + '년 취득' : '') + (masked ? ' · ' + masked : '');
     var certRows = [{ label: licenseLine, icon: 'shield-check' }];
-    (t.careerHighlights || []).slice(0, 2).forEach(function (c) {
+    (t.careerHighlights || []).slice(0, isOwner116(t) ? 4 : 2).forEach(function (c) {
       certRows.push({ label: String(c), icon: 'check-circle' });
     });
     var certs = certRows.map(function (c) {
@@ -14648,8 +14946,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var trust = teacherTrustOf(id);
     var trustHtml = '<div class="sheet-block" id="teacherTrustBlock">' +
       '<p class="sheet-label">' + icon('sparkle') + '신뢰 배지</p>' +
-      '<div class="sum-row"><span>평균 별점</span><b>' + trust.rating.toFixed(1) + '점 · 후기 ' + trust.reviewCount + '개</b></div>' +
-      '<div class="sum-row"><span>경력</span><b>' + Number(t.years || 0) + '년</b></div>' +
+      '<div class="sum-row"><span>평균 별점</span><b>' + (hasReviews116(t) ? trust.rating.toFixed(1) + '점 · 후기 ' + trust.reviewCount + '개' : '리뷰 없음') + '</b></div>' +
+      '<div class="sum-row"><span>경력</span><b>' + (yearsLabel116(t) || '미기재') + '</b></div>' +
       '<div class="sum-row"><span>응답률(최근 30일)</span><b>' + (t.responseRate != null ? Number(t.responseRate) + '%' : '집계 중') + '</b></div>' +
       '<div class="sum-row"><span>등급</span><b>' + esc(TT_GRADE.of(t).label) + ' · ' + esc(TT_FEES.gradeOf(TT_GRADE.of(t).grade).desc || '') + '</b></div>' +
       '<div class="sum-row"><span>완료 방문</span><b>' + trust.completedVisits + '회</b></div>' +
@@ -14662,15 +14960,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</div>';
 
     var sheetHtml =
-      '<div class="sheet-mini" id="teacherMini" aria-hidden="true"><b>' + esc(t.name) + '</b><span>' + esc(t.license) + ' · 경력 ' + t.years + '년</span></div>' +
+      '<div class="sheet-mini" id="teacherMini" aria-hidden="true"><b>' + esc(t.name) + '</b><span>' + esc(t.license) + (yearsLabel116(t) ? ' · ' + esc(yearsLabel116(t)) : '') + '</span></div>' +
       '<div class="sheet-head has-rate">' +
-        '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</div>' +
+        '<div class="sheet-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avatarHtml116(t) + '</div>' +
         '<div class="sheet-head-main">' +
-          '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + '</p>' +
-          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + ' · 경력 ' + t.years + '년</span><span class="dt">·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
+          '<p class="sheet-name" id="sheetName">' + esc(t.name) + teacherLicenseChipHtml(t) + profileTagHtml116(t) + '</p>' +
+          '<p class="sheet-sub"><span class="nw">' + esc(t.license) + (yearsLabel116(t) ? ' · ' + esc(yearsLabel116(t)) : '') + '</span><span class="dt">·</span> <span class="nw">' + dotText(t.regions) + '</span></p>' +
         '</div>' +
         heartHtml(t.id, 'sheet-fav') +
-        '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>' +
+        (hasReviews116(t)
+          ? '<div class="sheet-rating"><b>' + icon('star', 'ic-fill') + t.rating.toFixed(1) + '</b><span>후기 ' + t.reviews + '개</span><span class="sep"></span><span>' + esc(trust.rebookLabel) + '</span></div>'
+          : '<div class="sheet-rating is-new"><b>리뷰 없음</b></div>') +
       '</div>' +
       '<div class="t94-pricebar"><b>1회 60분 ' + won(TT_FEES.get('consumerUnit', 90000)) + '</b><span>이동비 0원 · 등급 무관 정찰제</span></div>' +
       '<div class="t94-jump" role="group" aria-label="프로필 구역 바로가기">' +
@@ -14679,6 +14979,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<button type="button" data-ts94="teacherSlots94">예약 가능 시간</button>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>금액과 회차권은 <b>예약 단계</b>에서 다시 확인해요.</span></div>' +
+      profileNotice116(t) +
       (role === 'guest'
         ? '<div class="sheet-quiet g92-demo">' + icon('info') + '<span><b>예시 프로필</b> · 시연용 예시예요. 가입하고 지역을 고르면 실제 배정 선생님을 안내해 드려요.</span></div>'
         : '') +
@@ -14704,7 +15005,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       trustHtml +
       '<div class="sheet-block" id="teacherReviews94">' +
         '<p class="sheet-label">' + icon('message') + '고객 후기 ' + t.reviews + ' <span class="fs-micro c-cap fw-600">최근 2건</span></p>' +
-        reviews +
+        (reviews || '<p class="sheet-note">아직 받은 후기가 없어요. 방문이 끝난 회차에 한해 1회 1후기로만 받아요.</p>') +
       '</div>' +
       '<div class="sheet-block">' +
         '<p class="sheet-label">' + icon('calendar') + '가능 요일·시간</p>' +
@@ -15150,7 +15451,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   teachers.forEach(function (t) {
     var opt = document.createElement('option');
     opt.value = t.id;
-    opt.textContent = t.name + ' ' + t.license + ' (' + t.regions + ')';
+    opt.textContent = t.name + ' ' + t.license + ' (' + t.regions + ')' + (profileKindOf116(t) === 'sample' ? ' · 샘플' : (profileKindOf116(t) === 'owner' ? ' · 대표' : ''));
     bookTeacher.appendChild(opt);
   });
 
@@ -16180,7 +16481,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var lab = $('#bookTeacherLabel101');
       if (lab) {
         var tt2 = id ? teacherById(id) : null;
-        lab.textContent = tt2 ? tt2.name + ' ' + (tt2.license || '') : '추천 배정';
+        lab.textContent = tt2 ? tt2.name + ' ' + (tt2.license || '') + (profileKindOf116(tt2) === 'sample' ? ' · 샘플' : (profileKindOf116(tt2) === 'owner' ? ' · 대표' : '')) : '추천 배정';
       }
       closeSheetEl('#bookTeacherSheet101');
       try { renderTeacherList103(); } catch (e103) {}
@@ -16188,18 +16489,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (t.closest('[data-tpick-close101]') || t.id === 'bookTeacherSheet101') { e.preventDefault(); closeSheetEl('#bookTeacherSheet101'); return; }
   });
+  /* v116 · 예약 단계의 선생님 순서 — 대표·샘플 프로필을 먼저 보여 주고 나머지 시드를 뒤에 둔다.
+     (예약 1단계 목록은 6줄까지만 보이는 자리라, 대표와 지역 샘플이 먼저 보여야 고를 수 있다.) */
+  function teachersForPick116() {
+    var head = [], rest = [];
+    teachers.forEach(function (t) {
+      if (!t) return;
+      if (t.id === TT_OWNER116.id || t.profileKind === 'sample') head.push(t); else rest.push(t);
+    });
+    return head.concat(rest);
+  }
   /* v103 · 2단계 선생님 목록 — 행을 누르면 그 선생님으로 정해진다(시트와 같은 data-tp101) */
   function renderTeacherList103() {
     var box = $('#bookTeacherList103');
     if (!box) return;
     var cur = bookTeacher.value || '';
-    var rows = teachers.slice(0, 6).map(function (t) {
+    var rows = teachersForPick116().slice(0, 6).map(function (t) {
       var on = cur === t.id;
       var mono = String(t.name || '').slice(0, 1);
       return '<button class="d3-trow' + (on ? ' is-on' : '') + '" type="button" role="listitem" data-tp101="' + esc(t.id) + '" aria-pressed="' + on + '">' +
         '<span class="d3-mono" aria-hidden="true">' + esc(mono) + '</span>' +
-        '<span class="d3-trow-b"><b>' + esc(t.name) + ' 선생님</b>' +
-          '<small>' + esc((t.license || '') + ' · 경력 ' + Number(t.years || 0) + '년') + '</small></span>' +
+        '<span class="d3-trow-b"><b>' + esc(t.name) + ' 선생님' + profileTagHtml116(t) + '</b>' +
+          '<small>' + esc(profileSub116(t)) + '</small></span>' +
         '<span class="d3-trow-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
       '</button>';
     }).join('');
@@ -16217,13 +16528,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     el.textContent = addr ? (region ? region + ' · ' : '') + addr : '주소를 검색해 주세요';
   }
 
+  /* v116 · 담당 선생님 한 줄 카드의 이름표 — 지금 고른 선생님(추천 배정이면 그대로) */
+  function syncTeacherLabel116() {
+    var lab = $('#bookTeacherLabel101');
+    if (!lab) return;
+    var id = bookTeacher.value || '';
+    var t = id ? teacherById(id) : null;
+    lab.textContent = t ? t.name + ' ' + (t.license || '') +
+      (profileKindOf116(t) === 'sample' ? ' · 샘플' : (profileKindOf116(t) === 'owner' ? ' · 대표' : '')) : '추천 배정';
+  }
   function openTeacherPick101() {
     var body = $('#bookTeacherList101');
     if (body) {
       var cur = bookTeacher.value || '';
       body.innerHTML = '<button class="b101-pick' + (!cur ? ' is-on' : '') + '" type="button" data-tp101=""><b>추천 배정</b><span>가장 맞는 선생님을 배정해 드려요</span></button>' +
-        teachers.map(function (t) {
-          return '<button class="b101-pick' + (cur === t.id ? ' is-on' : '') + '" type="button" data-tp101="' + esc(t.id) + '"><b>' + esc(t.name) + '</b><span>' + esc((t.license || '') + ' · ' + (t.regions || '')) + '</span></button>';
+        teachersForPick116().map(function (t) {
+          return '<button class="b101-pick' + (cur === t.id ? ' is-on' : '') + '" type="button" data-tp101="' + esc(t.id) + '"><b>' + esc(t.name) + profileTagHtml116(t) + '</b><span>' + esc(profileSub116(t)) + '</span></button>';
         }).join('');
     }
     var sheet = $('#bookTeacherSheet101');
@@ -16810,6 +17130,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (opts.teacherId) {
       bk.teacherId = opts.teacherId;
       bookTeacher.value = opts.teacherId;
+      /* v116 · 카드에서 선생님을 고르고 예약으로 들어오면 그 이름이 한 줄 카드에도 보인다(대표·샘플 표시 포함). */
+      try { syncTeacherLabel116(); } catch (e116) {}
       renderSlots();
     }
     var symList = Array.isArray(opts.syms) ? opts.syms : (opts.sym ? [opts.sym] : []);
@@ -33803,7 +34125,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '#adminSettleSec', '#adminRecentSec', '#adminSkelSec', '#adminVerifySec', '#adminResvSec',
       '#adminNoticeSec', '#adminReminderSec', '#adminAll80', '#adminHomeStageSec', '#adminBackupSec', '#adminSms104',
       /* v105 · 전체 현황 안쪽 구역 — 카드가 고른 블록만 남긴다 */
-      '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80'];
+      '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80', '#adminOwner116'];
     /* v105 · 카드가 고른 구역이 탭 구역 밖(더보기의 전체 현황)에 있어도 상세에 보이게 만든다 */
     function unlock(c) {
       (c.sel || []).forEach(function (sel) {
@@ -33930,7 +34252,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ['point', 'gift', '포인트 원장'],
         ['deposit', 'bank', '예치금 대사'],
         ['contract', 'signature', '전자 위탁계약'],
-        ['all', 'chart', '전체 현황 · 접수']
+        ['all', 'chart', '전체 현황 · 접수'],
+        ['owner', 'user-check', '대표 프로필']
       ];
       return '<ul class="a104-menu" aria-label="전체 현황 구역">' + MENU.map(function (m) {
         return '<li><button type="button" data-a104-open="' + m[0] + '">' + icon(m[1]) + m[2] + '<small>보기</small></button></li>';
@@ -33982,7 +34305,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         point: { tab: 'tools', kind: '더보기 · 포인트', title: '포인트 원장', sel: ['#adminAll80'], aseg: 'point' },
         deposit: { tab: 'tools', kind: '더보기 · 예치금', title: '예치금 대사', sel: ['#adminAll80'], aseg: 'deposit' },
         contract: { tab: 'tools', kind: '더보기 · 계약', title: '전자 위탁계약', sel: ['#adminAll80'], aseg: 'contract' },
-        all: { tab: 'tools', kind: '더보기 · 전체', title: '전체 현황 · 접수', sel: ['#adminAll80', '#admAllStats80', '#admAllIntake80'], aseg: 'overview' }
+        all: { tab: 'tools', kind: '더보기 · 전체', title: '전체 현황 · 접수', sel: ['#adminAll80', '#admAllStats80', '#admAllIntake80'], aseg: 'overview' },
+        owner: { tab: 'tools', kind: '더보기 · 대표', title: '대표 프로필', sel: ['#adminOwner116'] }
       };
       /* v104 호환 — 옛 'ledger'(포인트·예치금·계약 묶음)는 포인트 원장으로 연다 */
       MENU.ledger = MENU.point;
@@ -34017,6 +34341,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         } catch (e3) {}
       }
       LAST = key;
+      try { if (typeof renderOwnerAdmin116 === 'function') renderOwnerAdmin116(); } catch (e16) {}
       /* 상세 바 제목과 같은 섹션 제목은 한 번만 — 첫 보이는 섹션의 h2만 감춘다 */
       try {
         var visSec = null;

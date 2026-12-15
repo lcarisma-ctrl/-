@@ -108,7 +108,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v115', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v116', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -201,11 +201,11 @@ async function run() {
   /* v49 · 정지점은 카드가 아니라 카드 전체를 덮는 열기 버튼(.t-open)에 있다 */
   const openers = () => $$('#teacherList .teacher .t-open');
   const tabStops = () => openers().filter((c) => c.getAttribute('tabindex') === '0');
-  ok('E3 카드 8명', cards().length === 8, cards().length);
+  ok('E3 카드 14명', cards().length === 14, cards().length);
   ok('E4 Tab 정지점은 목록 전체 1개', tabStops().length === 1, tabStops().length);
   ok('E5 첫 열기 버튼이 정지점', openers()[0].getAttribute('tabindex') === '0');
   ok('E6 나머지 열기 버튼은 -1', openers().slice(1).every((c) => c.getAttribute('tabindex') === '-1'));
-  ok('E7 훅도 1개로 센다', w.__ttokttokRoving.tabStops() === 1 && w.__ttokttokRoving.count() === 8,
+  ok('E7 훅도 1개로 센다', w.__ttokttokRoving.tabStops() === 1 && w.__ttokttokRoving.count() === 14,
     [w.__ttokttokRoving.tabStops(), w.__ttokttokRoving.count()]);
 
   /* 방향키로 옮기면 정지점도 따라온다 */
@@ -226,11 +226,11 @@ async function run() {
   /* 필터로 목록이 다시 그려져도 정지점은 1개 */
   click($('#teacherFilters [data-cat="stroke"]'));
   await sleep(260);
-  ok('E15 필터 뒤 카드 3명', cards().length === 3, cards().length);
+  ok('E15 필터 뒤 카드 6명', cards().length === 6, cards().length);
   ok('E16 다시 그려도 정지점 1개', tabStops().length === 1, tabStops().length);
   click($('#teacherFilters [data-cat="all"]'));
   await sleep(260);
-  ok('E17 전체로 돌아와도 정지점 1개', cards().length === 8 && tabStops().length === 1);
+  ok('E17 전체로 돌아와도 정지점 1개', cards().length === 14 && tabStops().length === 1);
 
   /* 카드에서 나가면 다음 칸으로 (jsdom은 Tab 이동을 흉내내지 않으므로 DOM 순서로 확인) */
   const mainCol = $('#teacherMainCol');

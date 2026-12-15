@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v115 — 토스 결제 할부(일시불) 안내 · 글자 크기 토큰 배율 · 배지 전환 모션 jsdom
+ * 똑똑쌤 v116 — 토스 결제 할부(일시불) 안내 · 글자 크기 토큰 배율 · 배지 전환 모션 jsdom
  * 실행: cd tests && node --max-old-space-size=800 app.v112.test.js
  *
  * 이 스위트가 고정하는 것
@@ -53,10 +53,10 @@ function run() {
   const win = A.window;
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta v112', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v115',
+  ok('A1 meta v112', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v116',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v115">/.test(TPL));
-  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v115/.test(doc.body.innerHTML) && /똑똑쌤 v115 · 화면 표시/.test(HTML));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v116">/.test(TPL));
+  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v116/.test(doc.body.innerHTML) && /똑똑쌤 v116 · 화면 표시/.test(HTML));
 
   /* ── 2) 토스 할부(일시불) 안내 ───────────────────────────────────── */
   ok('B1 NEED_CARD_PAYMENT_DETAIL 문구에 카드사·할부(일시불 포함)', /NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월\(일시불 포함\)을 모두 선택한 뒤 다시 눌러 주세요\.'/.test(HTML));

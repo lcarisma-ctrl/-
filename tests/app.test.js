@@ -175,7 +175,7 @@ function helpers(win, doc) {
   ok('A9e 보조 카드(선생님 지원)', /선생님으로 지원하기/.test(text('#homePartnerCard')));
   ok('A10 지역 한정 표현 제거(20년 수석)', !/20년 수석/.test(doc.body.textContent));
   ok('A11 일산 직영 표현 제거', !/일산 직영/.test(doc.body.textContent));
-  ok('A12 선생님 카드 8명', $$('#teacherList .teacher').length === 8, String($$('#teacherList .teacher').length));
+  ok('A12 선생님 카드 14명(대표 1 + 샘플 5)', $$('#teacherList .teacher').length === 14, String($$('#teacherList .teacher').length));
   ok('A13 국가면허 검증 배지 8개', $$('#teacherList .lic').length === 8);
   ok('A14 다른 권역 선생님 포함(부산)', /부산 해운대/.test(text('#teacherList')));
   ok('A15 경력 다양성(4년)', /경력 4년|물리치료사 4년/.test(text('#teacherList')));
@@ -188,12 +188,12 @@ function helpers(win, doc) {
 
   // 선생님 필터
   click($('#teacherFilters [data-cat="stroke"]'));
-  ok('A19 뇌졸중 필터 3명', $$('#teacherList .teacher').length === 3, String($$('#teacherList .teacher').length));
+  ok('A19 뇌졸중 필터 6명', $$('#teacherList .teacher').length === 6, String($$('#teacherList .teacher').length));
   click($('#teacherFilters [data-cat="all"]'));
   click($('#regionFilters [data-reg="영남"]'));
   ok('A20 영남 권역 필터 2명', $$('#teacherList .teacher').length === 2, String($$('#teacherList .teacher').length));
   click($('#regionFilters [data-reg="all"]'));
-  ok('A21 필터 초기화 8명', $$('#teacherList .teacher').length === 8);
+  ok('A21 필터 초기화 14명', $$('#teacherList .teacher').length === 14);
 
   // 예약: 무료 평가권
   click($('#homeBookBtn'));
@@ -483,7 +483,7 @@ function helpers(win, doc) {
   const C = makeDom({ ttokttok_account_v3: '{broken json', ttokttok_partner_v1: 'null' });
   await sleep(30);
   ok('C1 손상 데이터에서도 오류 없음', C.errors.length === 0, C.errors.slice(0, 2).join(' | '));
-  ok('C2 선생님 목록 복구 렌더', C.doc.querySelectorAll('#teacherList .teacher').length === 8);
+  ok('C2 선생님 목록 복구 렌더', C.doc.querySelectorAll('#teacherList .teacher').length === 14);
   ok('C3 게이트 정상 표시', C.doc.querySelector('#entryGate').classList.contains('is-open'));
   ok('C4 파트너 홈 렌더(시드 복원)', /박서준/.test(C.doc.querySelector('#tpHero').textContent));
 
@@ -551,15 +551,15 @@ function helpers(win, doc) {
   ok('D18 검색 실행 → 선생님 탭', hD.$('#screen-teachers').classList.contains('is-active'));
   ok('D19 검색 결과 0명', hD.$$('#teacherList .teacher').length === 0);
   hD.click(hD.$('[data-query-clear]'));
-  ok('D20 검색어 초기화 8명', hD.$$('#teacherList .teacher').length === 8, String(hD.$$('#teacherList .teacher').length));
+  ok('D20 검색어 초기화 14명', hD.$$('#teacherList .teacher').length === 14, String(hD.$$('#teacherList .teacher').length));
   hD.click(hD.$('.tabbtn[data-tab="home"]'));
   hD.click(hD.$('#homeProgramRail [data-symfilter="stroke"]'));
   ok('D21 증상 칩 → 선생님 탭', hD.$('#screen-teachers').classList.contains('is-active'));
   ok('D22 뇌졸중 필터 선택', hD.$('#teacherFilters [data-cat="stroke"]').classList.contains('is-on'));
-  ok('D23 뇌졸중 3명', hD.$$('#teacherList .teacher').length === 3, String(hD.$$('#teacherList .teacher').length));
+  ok('D23 뇌졸중 6명', hD.$$('#teacherList .teacher').length === 6, String(hD.$$('#teacherList .teacher').length));
   hD.click(hD.$('.tabbtn[data-tab="home"]'));
   hD.click(hD.$('#homeProgramRail [data-symfilter="spine"]'));
-  ok('D24 허리·디스크 필터 2명', hD.$$('#teacherList .teacher').length === 2, String(hD.$$('#teacherList .teacher').length));
+  ok('D24 허리·디스크 필터 3명', hD.$$('#teacherList .teacher').length === 3, String(hD.$$('#teacherList .teacher').length));
   ok('D25 카드에 회당 단가 없음(결제 창에서만)', !/회당/.test(hD.text('#teacherList')) && !/\d{3},\d{3}원/.test(hD.text('#teacherList')) && /프로필 · 후기 보기/.test(hD.text('#teacherList')), hD.text('#teacherList').replace(/\s+/g, ' ').slice(0, 120));
   ok('D25b 카드 태그 최대 3개', $$('#teacherList .teacher')[0].querySelectorAll('.t-tags .tag').length <= 3, String($$('#teacherList .teacher')[0].querySelectorAll('.t-tags .tag').length));
 
@@ -687,7 +687,7 @@ function helpers(win, doc) {
   await sleep(30);
   ok('G0 JS 오류 없음', G.errors.length === 0, G.errors.slice(0, 3).join(' | '));
   hG.click(hG.$('[data-login="customer"]'));
-  ok('G1 선생님 카드마다 하트 8개', hG.$$('#teacherList [data-fav]').length === 8, String(hG.$$('#teacherList [data-fav]').length));
+  ok('G1 선생님 카드마다 하트 14개', hG.$$('#teacherList [data-fav]').length === 14, String(hG.$$('#teacherList [data-fav]').length));
   ok('G2 하트 초기 상태는 해제', hG.$$('#teacherList [data-fav].is-on').length === 0);
   ok('G3 찜 필터 기본 꺼짐 · 0명', hG.$('#favFilter').getAttribute('aria-pressed') === 'false' && hG.text('#favCount') === '0', hG.text('#favCount'));
 
@@ -711,7 +711,7 @@ function helpers(win, doc) {
   ok('G13 모두 해제 → 빈 일러스트', hG.$$('#teacherList .teacher').length === 0 && !!hG.$('#teacherList .empty-v7 svg'), hG.text('#teacherList').slice(0, 50));
   ok('G14 빈 상태 안내 문구', /아직 찜한 선생님이 없어요/.test(hG.text('#teacherList')));
   hG.click(hG.$('#teacherList [data-fav-clear]'));
-  ok('G15 전체 보기 복귀 8명', hG.$$('#teacherList .teacher').length === 8 && hG.$('#favFilter').getAttribute('aria-pressed') === 'false', String(hG.$$('#teacherList .teacher').length));
+  ok('G15 전체 보기 복귀 14명', hG.$$('#teacherList .teacher').length === 14 && hG.$('#favFilter').getAttribute('aria-pressed') === 'false', String(hG.$$('#teacherList .teacher').length));
 
   hG.click(hG.$('#teacherList [data-teacher="park"]'));
   ok('G16 상세 시트에 하트', !!hG.$('#teacherSheet [data-fav="park"]'));
@@ -756,7 +756,7 @@ function helpers(win, doc) {
   ok('G33 복원 후 찜 개수 2', hG2.text('#favCount') === '2', hG2.text('#favCount'));
   const G3 = makeDom({ ttokttok_favs_v1: '{broken' });
   await sleep(30);
-  ok('G34 손상 찜 데이터에서도 오류 없음', G3.errors.length === 0 && G3.doc.querySelectorAll('#teacherList .teacher').length === 8, G3.errors.slice(0, 2).join(' | '));
+  ok('G34 손상 찜 데이터에서도 오류 없음', G3.errors.length === 0 && G3.doc.querySelectorAll('#teacherList .teacher').length === 14, G3.errors.slice(0, 2).join(' | '));
 
   /* ============================================================
      H. v8 — 고객 공유 리포트 · 매칭 트래커 · PWA 메타 · 터치 손맛
@@ -858,8 +858,8 @@ function helpers(win, doc) {
   hI.click(hI.$('[data-login="customer"]'));
 
   const avas = hI.$$('#teacherList .t-avatar svg.ava-art');
-  ok('I1 선생님 8명 모두 SVG 일러스트 아바타', avas.length === 8, String(avas.length));
-  ok('I2 아바타가 선생님 ID별로 구분', avas.map((s) => s.getAttribute('data-ava')).join(',') === 'park,lee,jung,choi,kim,yoon,oh,han', avas.map((s) => s.getAttribute('data-ava')).join(','));
+  ok('I1 선생님 14명 모두 SVG 일러스트 아바타', avas.length === 14, String(avas.length));
+  ok('I2 아바타가 선생님 ID별로 구분', avas.map((s) => s.getAttribute('data-ava')).join(',') === 'park,lee,jung,choi,kim,yoon,oh,han,owner,s_kimseoyeon,s_leejunho,s_park_sora,s_choedoyun,s_hanjiwon', avas.map((s) => s.getAttribute('data-ava')).join(','));
   const avaStyles = hI.$$('#teacherList .t-avatar').map((el) => el.getAttribute('style') || '');
   ok('I3 파스텔 그라데이션 배경 4종 이상 로테이션', avaStyles.every((s) => /linear-gradient/.test(s)) && new Set(avaStyles).size >= 4, String(new Set(avaStyles).size));
   ok('I4 인물 SVG에 얼굴·눈·미소·청진기', avas.every((s) => s.querySelector('.ava-steth') && s.querySelectorAll('circle').length >= 4 && s.querySelectorAll('path').length >= 6));
@@ -1112,7 +1112,7 @@ function helpers(win, doc) {
   const hK = helpers(K2.window, K2.doc);
   await sleep(30);
   ok('K0 JS 오류 없음', K2.errors.length === 0, K2.errors.slice(0, 3).join(' | '));
-  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115');
+  ok('K1 앱 버전 v39', K2.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116');
   const M = K2.window.__ttokttokModel;
   ok('K2 모델 노출(modelVersion 13)', !!M && M.modelVersion === 13, M && String(M.modelVersion));
   ok('K3 상태 enum 11종 정의', !!M && ['region', 'user', 'teacher', 'teacherRegion', 'timeSlot', 'reservation', 'review', 'coupon', 'userCoupon', 'notification', 'settlement'].every((k) => Array.isArray(M.statuses[k])));
@@ -1609,7 +1609,7 @@ function helpers(win, doc) {
 
   /* ----- 시드 데이터: 3단계 완료 / 일부만 / 미확인 ----- */
   const seedTeachers = MP.teachers();
-  ok('N3 시드 선생님 8명 모두 verification 3키', seedTeachers.length === 8 && seedTeachers.every((t) => {
+  ok('N3 시드 선생님 14명 모두 verification 3키', seedTeachers.length === 14 && seedTeachers.every((t) => {
     const v = MP.verificationOf(t);
     return v.identity && v.license && v.career && ['identity', 'license', 'career'].every((k) => MP.verificationStatuses.indexOf(v[k]) !== -1);
   }), JSON.stringify(seedTeachers.map((t) => t.id + ':' + JSON.stringify(t.verification))).slice(0, 200));
@@ -1638,7 +1638,7 @@ function helpers(win, doc) {
 
   /* ----- 카드: 통과 배지만, 미확인 선생님 카드에 배지 미노출 ----- */
   const cardChips = hP.$$('#teacherList .lic').map((el) => el.textContent.replace(/\s+/g, ' ').trim());
-  ok('N13 카드 배지 8개(모든 선생님 면허 통과)', cardChips.length === 8 && hP.$$('#teacherList .teacher').length === 8, String(cardChips.length));
+  ok('N13 카드 배지 8개(면허 확인한 시드 8명만 · 대표·샘플은 심사 전)', cardChips.length === 8 && hP.$$('#teacherList .teacher').length === 14, String(cardChips.length));
   ok('N14 카드 배지는 공개 단계만(면허·경력)', cardChips.every((t) => !/신분/.test(t)) && /면허 확인/.test(cardChips[0]) && /경력 확인/.test(cardChips[0]), cardChips.join(' | '));
   ok('N15 경력 미확인 선생님 카드에 경력 배지 없음', (function () {
     const leeCard = hP.$('#teacherList [data-teacher="lee"]');
@@ -1652,8 +1652,9 @@ function helpers(win, doc) {
   ok('N18 이름 마스킹 경계값', MP.maskTeacherName('') === '' && MP.maskTeacherName(null) === '' && MP.maskTeacherName('박') === '박' && MP.maskTeacherName(' 박 서 준 ') === '박서O');
   ok('N19 면허번호 마스킹 제○○-○○○○호', MP.maskLicenseNo('11-2019-004821') === '제○○-○○○○호' && MP.maskLicenseNo('제11-2019-004821호') === '제○○-○○○○호' && MP.maskLicenseNo('12-2017-003918') === '제○○-○○○○호');
   ok('N20 면허번호 아닌 값은 빈 문자열', MP.maskLicenseNo('') === '' && MP.maskLicenseNo(null) === '' && MP.maskLicenseNo('abc') === '' && MP.maskLicenseNo('1234') === '');
-  ok('N21 마스킹 결과에 원본 숫자 없음', seedTeachers.every((t) => MP.maskLicenseNo(t.licenseNo).indexOf(t.licenseNo.slice(-4)) === -1));
-  ok('N21b 시드에도 마스킹 면허번호 필드', seedTeachers.every((t) => t.licenseMasked === '제○○-○○○○호'));
+  /* v116 · 면허번호를 받지 않은 프로필(대표·샘플)은 빈 값 — 원본 숫자를 만들지 않는다. */
+  ok('N21 마스킹 결과에 원본 숫자 없음', seedTeachers.every((t) => !t.licenseNo || MP.maskLicenseNo(t.licenseNo).indexOf(t.licenseNo.slice(-4)) === -1));
+  ok('N21b 시드에도 마스킹 면허번호 필드', seedTeachers.every((t) => t.licenseMasked === (t.licenseNo ? '제○○-○○○○호' : '')));
 
   /* ----- 상세 시트: 마스킹·배지·가능 시간·활동 지역 ----- */
   hP.click(hP.$('[data-login="customer"]'));
@@ -1739,7 +1740,7 @@ function helpers(win, doc) {
   /* ----- export·무결성 ----- */
   const bundle = MP.export();
   const tRows = bundle.tables.teachers || [];
-  ok('N46 export 선생님 행에 검증 3단계·직종·마스킹', tRows.length === 8 && tRows.every((t) => t.verification && t.occupation && t.licenseMasked === '제○○-○○○○호' && Array.isArray(t.careerHighlights) && t.availableSummary && t.firstAvailable && t.maxWeeklyVisits > 0 && t.transport), JSON.stringify(tRows[0]).slice(0, 240));
+  ok('N46 export 선생님 행에 검증 3단계·직종·마스킹', tRows.length === 14 && tRows.every((t) => t.verification && t.occupation && t.licenseMasked === (t.licenseNo ? '제○○-○○○○호' : '') && Array.isArray(t.careerHighlights) && t.availableSummary && typeof t.firstAvailable === 'string' && t.maxWeeklyVisits > 0 && t.transport), JSON.stringify(tRows[0]).slice(0, 240));
   ok('N47 export 지원서 행도 pending 유지', bundle.tables.teacher_applications.some((a) => a.id === 'adm-1' && MP.verificationOf(a).license === 'pending') && bundle.tables.teacher_applications.every((a) => !!a.verification));
   ok('N48 export 무결성 ok', MP.integrity().ok === true, JSON.stringify(MP.integrity().issues).slice(0, 200));
   const brokenPartner = makeDom({ ttokttok_partner_v1: JSON.stringify({ name: '이상한', status: 'approved', verification: 'nope' }) });
@@ -2230,7 +2231,7 @@ function helpers(win, doc) {
   const QVM = D18.window.__ttokttokModel;
   ok('Q0 JS 오류 없음', D18.errors.length === 0, D18.errors.slice(0, 3).join(' | '));
   ok('Q1 v18 모델 노출(scalingVersion)', !!QVM && QVM.scalingVersion === 'v18', QVM && QVM.scalingVersion);
-  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v115">/.test(HTML));
+  ok('Q2 v39 meta 표기', /<meta name="app-version" content="v116">/.test(HTML));
 
   /* ----- 지역 마스터 3단계 ----- */
   const counts18 = QVM.regionMasterCounts();
@@ -2360,7 +2361,7 @@ function helpers(win, doc) {
   const RVM = D19.window.__ttokttokModel;
   ok('R0 v19 JS 오류 없음', D19.errors.length === 0, D19.errors.slice(0, 3).join(' | '));
   ok('R1 앱 버전 v19 이상(meta)', /<meta name="app-version" content="v(19|2[0-9]|[3-9][0-9]|1[0-9][0-9])">/.test(HTML) &&
-    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103', 'v105', 'v110', 'v111', 'v113', 'v115'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
+    ['v19', 'v20', 'v21', 'v22', 'v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v80', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103', 'v105', 'v110', 'v111', 'v113', 'v116'].indexOf(D19.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1);
   ok('R2 v19 운영 도구 노출(opsVersion·취소 사유·알림함·가용시간)', !!RVM && RVM.opsVersion === 'v19' &&
     typeof RVM.opsBoard === 'function' && typeof RVM.savePartnerAvailability === 'function' && typeof RVM.teacherNotifs === 'function', RVM && RVM.opsVersion);
 
@@ -2677,8 +2678,8 @@ function helpers(win, doc) {
   await sleep(40);
   const SVM = D20.window.__ttokttokModel;
   ok('S0 v20 JS 오류 없음', D20.errors.length === 0, D20.errors.slice(0, 3).join(' | '));
-  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v115">/.test(HTML) &&
-    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
+  ok('S1 v31 메타·모델 노출(visitLogVersion 20)', /<meta name="app-version" content="v116">/.test(HTML) &&
+    D20.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' && !!SVM && SVM.visitLogVersion === 20, SVM && SVM.visitLogVersion);
   ok('S2 2분 일지 어휘(척도 5 · 동작 8 · 포커스 6)', SVM.quickScale.length === 5 && SVM.quickActivities.length === 8 && SVM.quickFocus.length === 6 &&
     SVM.quickScale[0].score === 1 && SVM.quickScale[4].score === 5);
 
@@ -2969,7 +2970,7 @@ function helpers(win, doc) {
   const M21 = D21.window.__ttokttokModel;
 
   ok('T1 v31 meta·정산 규칙 노출',
-    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+    D21.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     M21.settlementRule.confirmDays === 3 && JSON.stringify(M21.settlementRule.payDays) === '[15,"end"]',
     JSON.stringify(M21.settlementRule));
   ok('T2 정산 규칙 문구가 D+3·15일·말일로 통일',
@@ -3051,7 +3052,7 @@ function helpers(win, doc) {
 
   ok('U0 v22 JS 오류 없음', D22.errors.length === 0, D22.errors.slice(0, 3).join(' | '));
   ok('U1 v31 메타·모델 노출',
-    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+    D22.doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M22 && M22.nearVersion === 'v22' && M22.photoVersion === 'v22' && M22.dongImmediateDays === 3,
     M22 && M22.nearVersion + '/' + M22.photoVersion);
 
@@ -3071,10 +3072,10 @@ function helpers(win, doc) {
   /* ----- 동네 클러스터 계산 ----- */
   const clusters22 = M22.buildDongClusters(M22.teachers(), { todayIso: M22.todayIsoKst() });
   ok('U5 동네 클러스터 생성(동·구 혼합)', clusters22.length >= 8 && clusters22.some((c) => c.level === 'dong') && clusters22.some((c) => c.level === 'district'), String(clusters22.length));
-  ok('U6 클러스터가 8명 전부를 덮는다', (function () {
+  ok('U6 클러스터가 14명 전부를 덮는다', (function () {
     const ids = {};
     clusters22.forEach((c) => c.teacherIds.forEach((id) => { ids[id] = 1; }));
-    return Object.keys(ids).length === 8;
+    return Object.keys(ids).length === 14;
   })(), JSON.stringify(clusters22.map((c) => c.name + ':' + c.teacherCount)));
   ok('U7 대치동 카드 요약(활동 1명·3일 내 1명·전문분야)', (function () {
     const c = clusters22.filter((x) => x.name === '대치동')[0];
@@ -3097,7 +3098,7 @@ function helpers(win, doc) {
   await sleep(40);
   ok('U11 보기 탭 2개(목록·내 주변)', h22.$$('#teacherViewTabs [data-view]').length === 2 &&
     /내 주변/.test(h22.text('#teacherViewTabs')) && h22.$('#teacherViewTabs [data-view="list"]').getAttribute('aria-selected') === 'true');
-  ok('U12 기본은 목록(내 주변 패널 숨김·카드 8명)', h22.$('#nearPanel').hidden === true && h22.$$('#teacherList .teacher').length === 8);
+  ok('U12 기본은 목록(내 주변 패널 숨김·카드 14명)', h22.$('#nearPanel').hidden === true && h22.$$('#teacherList .teacher').length === 14);
   h22.click(h22.$('#teacherViewTabs [data-view="near"]'));
   await sleep(40);
   const near = D22.window.__ttokttokNear;
@@ -3128,9 +3129,9 @@ function helpers(win, doc) {
     const bar = h22.text('#teacherQueryBar');
     return okPick && rows.length === 1 && rows[0] === 'park' && /대치동 1명/.test(bar) && D22.window.__ttokttokModel.teacherView() === 'list';
   })(), h22.text('#teacherQueryBar') + ' / ' + h22.$$('#teacherList .teacher').map((el) => el.getAttribute('data-teacher')).join(','));
-  ok('U18 동네 필터 해제 → 다시 8명', (function () {
+  ok('U18 동네 필터 해제 → 다시 14명', (function () {
     h22.click(h22.$('[data-dong-clear]'));
-    return h22.$$('#teacherList .teacher').length === 8 && !D22.window.__ttokttokModel.dongFilter();
+    return h22.$$('#teacherList .teacher').length === 14 && !D22.window.__ttokttokModel.dongFilter();
   })(), String(h22.$$('#teacherList .teacher').length));
 
   /* ----- 일지 사진: 검증·메타 ----- */
@@ -3229,7 +3230,7 @@ function helpers(win, doc) {
 
   ok('V0 v23 JS 오류 없음', D23.errors.length === 0, D23.errors.slice(0, 3).join(' | '));
   ok('V1 v23 메타·모델 노출',
-    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103', 'v105', 'v110', 'v111', 'v113', 'v115'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
+    ['v23', 'v24', 'v25', 'v26', 'v27', 'v28', 'v29', 'v30', 'v31', 'v32', 'v33', 'v34', 'v35', 'v36', 'v37', 'v38', 'v39', 'v40', 'v41', 'v42', 'v43', 'v44', 'v45', 'v46', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'v54', 'v55', 'v57', 'v58', 'v59', 'v60', 'v61', 'v62', 'v63', 'v65', 'v66', 'v67', 'v68', 'v69', 'v70', 'v71', 'v72', 'v73', 'v74', 'v76', 'v77', 'v78', 'v79', 'v81', 'v82', 'v84', 'v85', 'v86', 'v87', 'v88', 'v89', 'v90', 'v91', 'v95', 'v96', 'v97', 'v98', 'v102', 'v103', 'v105', 'v110', 'v111', 'v113', 'v116'].indexOf(D23.doc.querySelector('meta[name="app-version"]').getAttribute('content')) !== -1 &&
     !!M23 && M23.backupVersion === 'v23' && M23.snapshotSchema === 'ttokttok.v23' && M23.snapshotMaxChars === 8000000,
     M23 && M23.backupVersion + '/' + M23.snapshotSchema);
 
@@ -3474,7 +3475,7 @@ function helpers(win, doc) {
   const openOf = (id) => doc24.getElementById(id).classList.contains('is-open');
 
   ok('W0 v24 JS 오류 없음', D24.errors.length === 0, D24.errors.slice(0, 3).join(' | '));
-  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('W1 v31 메타·QA 훅 노출', doc24.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M24 && M24.qaVersion === 'v34' && M24.a11y.version === 'v34' && M24.a11y.dialogOrder.length >= 15,
     M24 && [M24.qaVersion, M24.a11y && M24.a11y.version, M24.a11y && M24.a11y.dialogOrder.length].join('/'));
 
@@ -3636,7 +3637,7 @@ function helpers(win, doc) {
   const doc25 = D25.doc;
 
   ok('X0 v25 JS 오류 없음', D25.errors.length === 0, D25.errors.slice(0, 3).join(' | '));
-  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('X1 v31 메타·요약 모델 노출', doc25.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M25 && M25.guardianVersion === 'v25' && M25.qaVersion === 'v34' && M25.guardianReportDays === 28 &&
     typeof M25.buildGuardianSummary === 'function' && Array.isArray(M25.faqCategories), M25 && M25.guardianVersion);
   ok('X2 홈 요약 카드가 홈 본문 첫 요소', (function () {
@@ -3828,7 +3829,7 @@ function helpers(win, doc) {
   const doc26 = D26.doc;
 
   ok('Y0 v26 JS 오류 없음', D26.errors.length === 0, D26.errors.slice(0, 3).join(' | '));
-  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('Y1 v31 메타·명세서 모델 노출', doc26.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M26 && M26.statementVersion === 'v26' && M26.qaVersion === 'v34' &&
     typeof M26.buildTeacherSettlementStatement === 'function' && M26.withholdingRate === 0.033, M26 && M26.statementVersion);
 
@@ -4038,7 +4039,7 @@ function helpers(win, doc) {
   const doc27 = D27.doc;
 
   ok('Z0 v27 JS 오류 없음', D27.errors.length === 0, D27.errors.slice(0, 3).join(' | '));
-  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('Z1 v31 메타·리마인드 모델 노출', doc27.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M27 && M27.qaVersion === 'v34' && M27.reminderQueueVersion === 'v27' &&
     Array.isArray(M27.reminderCategories) && M27.reminderCategories.length === 4 &&
     Array.isArray(M27.reminderKinds) && M27.reminderKinds.length === 7 &&
@@ -4291,7 +4292,7 @@ function helpers(win, doc) {
   const doc28 = D28.doc;
 
   ok('AA0 v28 JS 오류 없음', D28.errors.length === 0, D28.errors.slice(0, 3).join(' | '));
-  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('AA1 v31 메타·지표 모델 노출', doc28.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M28 && M28.qaVersion === 'v34' && M28.adminMetricsVersion === 'v28' &&
     typeof M28.buildAdminMetrics === 'function' && typeof M28.adminMetricsText === 'function' &&
     typeof M28.adminMetricsCsv === 'function', M28 && [M28.qaVersion, M28.adminMetricsVersion].join('/'));
@@ -4567,7 +4568,7 @@ function helpers(win, doc) {
   const doc29 = D29.doc;
 
   ok('AB0 v29 JS 오류 없음', D29.errors.length === 0, D29.errors.slice(0, 3).join(' | '));
-  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('AB1 v31 메타·신뢰 모델 노출', doc29.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M29 && M29.qaVersion === 'v34' && M29.trustVersion === 'v29' &&
     typeof M29.canReviewReservation === 'function' && typeof M29.buildTeacherTrustSummary === 'function' &&
     typeof M29.buildRebookDraft === 'function', M29 && [M29.trustVersion, M29.qaVersion].join('/'));
@@ -4797,7 +4798,7 @@ function helpers(win, doc) {
   const T31 = w31.__ttokttokTouch;
   ok('AC0 v31 JS 오류 없음', V31.errors.length === 0 && d31.documentElement.getAttribute('data-js-error') === null,
     V31.errors.slice(0, 3).join(' | '));
-  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('AC1 v31 메타·터치 훅 노출(최소 44px·간격 8px)', d31.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     !!M31 && M31.qaVersion === 'v34' && !!T31 && T31.version === 'v31' && T31.min === 44 && T31.gapMin === 8,
     M31 && [M31.qaVersion, T31 && T31.version, T31 && T31.min].join('/'));
   /* jsdom은 렌더 타이머가 느려 부트 스캔이 끝나기 전에 검사될 수 있다.

@@ -85,7 +85,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v115' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v116' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -110,7 +110,7 @@ async function run() {
   ok('B7 부팅 중 화면 스크롤 없음(v39 booting 플래그)', scrollCalls === 0, String(scrollCalls));
 
   /* 2) 유휴 렌더 결과 — 예전(동기 부팅)과 같은 화면이 나오는지 */
-  ok('C0 선생님 목록 8명', doc.querySelectorAll('#teacherList [data-teacher]').length === 8,
+  ok('C0 선생님 목록 14명', doc.querySelectorAll('#teacherList [data-teacher]').length === 14,
     String(doc.querySelectorAll('#teacherList [data-teacher]').length));
   ok('C1 선생님 목록 첫 카드 이름(박서준)', /박서준/.test(textOf(doc, '#teacherList')), textOf(doc, '#teacherList').slice(0, 40));
   ok('C2 내 주변 탭 패널 렌더(동네 카드)', (function () {
@@ -149,8 +149,9 @@ async function run() {
      v47 키보드 안내·낭독 영역·빈 자리 안내·로딩 시연 절(+22)이 더해져 4,322 — 상한만 4,360으로. */
   /* v60 · 목표 카드(그래프 3장)·추천 근거 3행·콜백 2건이 부팅 뒤 한 번 그려져 노드가 ~200개 늘었다. */
   /* v105 · 관리자 전체 현황 6구역 블록(#admAllStats80·#admAllRegion80·#admAllIntake80·#admFeeForm80·#admFeeGrade80 등)이 더해져 8,036 — 상한만 8,200으로 올린다. */
-  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~8,200 · v97 마이페이지 헤더·홈 레일·1:1 목록 포함)', doc.getElementsByTagName('*').length >= 4071 &&
-    doc.getElementsByTagName('*').length <= 8200, String(doc.getElementsByTagName('*').length));
+  /* v116 · 대표·샘플 프로필 6장과 관리자 대표 편집 칸이 늘어 상한을 8,900으로 올렸다(중복 렌더 감시는 그대로). */
+  ok('D1 DOM 노드 수가 v38 규모 그대로(4,071~8,900 · v116 프로필 14장 포함)', doc.getElementsByTagName('*').length >= 4071 &&
+    doc.getElementsByTagName('*').length <= 8900, String(doc.getElementsByTagName('*').length));
   ok('D2 홈 요약 카드 한 번만 그려짐(중복 렌더 없음)', doc.querySelectorAll('#homeSummaryCard').length === 1 &&
     doc.querySelectorAll('#homePassCard').length === 1 &&
     doc.querySelectorAll('#homeSummaryCard .sum-row').length >= 2 &&
@@ -218,7 +219,7 @@ async function run() {
   const BP = B.window.__ttokttokPerf.stats();
   ok('H2 저장 차단에서도 유휴 렌더 전부 완료', BP.deferredRendered === BP.deferredTotal && BP.pending === 0,
     BP.deferredRendered + '/' + BP.deferredTotal);
-  ok('H3 저장 차단에서도 선생님 목록·알림함 렌더', B.doc.querySelectorAll('#teacherList [data-teacher]').length === 8 &&
+  ok('H3 저장 차단에서도 선생님 목록·알림함 렌더', B.doc.querySelectorAll('#teacherList [data-teacher]').length === 14 &&
     B.doc.querySelectorAll('#notifList .notif').length >= 1,
     B.doc.querySelectorAll('#teacherList [data-teacher]').length + '/' + B.doc.querySelectorAll('#notifList .notif').length);
   ok('H4 저장 차단에서도 오류 0', B.errors.length === 0, B.errors.slice(0, 3).join(' | '));

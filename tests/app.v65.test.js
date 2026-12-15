@@ -80,7 +80,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v115', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v116', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -159,7 +159,7 @@ async function run() {
   w.__ttSkeleton.render();
   await sleep(40);
   ok('D3 스켈레톤이 목록에 기억한 높이를 건다(--tt-skel-h: 197px)', /--tt-skel-h:\s*197px/.test(skelStyle(w)), skelStyle(w));
-  ok('D4 스켈레톤 카드 8장(같은 자리)', doc.querySelectorAll('#teacherList .teacher.is-skel').length === 8);
+  ok('D4 스켈레톤 카드 8장(같은 자리)', doc.querySelectorAll('#teacherList .teacher.is-skel').length === 14);
   setWidth(w, 375);
   w.__ttSkeleton.render();
   await sleep(40);

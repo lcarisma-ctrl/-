@@ -86,7 +86,7 @@ async function run() {
   const pos = (a, b) => !!(a && b) && (a.compareDocumentPosition(b) & 4) !== 0; // a가 b보다 앞
 
   /* ── 1) 버전·기본 상태 ─────────────────────────────────────── */
-  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v115',
+  ok('A1 meta v46', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v116',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
@@ -175,7 +175,7 @@ async function run() {
   await sleep(400);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(250);
-  ok('G1 선생님 카드 8명 그대로', $$('#teacherList .teacher').length === 8, $$('#teacherList .teacher').length);
+  ok('G1 선생님 카드 14명 그대로', $$('#teacherList .teacher').length === 14, $$('#teacherList .teacher').length);
   click($('#teacherList .teacher'));
   await sleep(250);
   ok('G2 카드를 누르면 상세 시트가 열린다(2단에서도 동작)', $('#teacherSheet').classList.contains('is-open'));
@@ -185,7 +185,7 @@ async function run() {
   ok('G4 시트 닫힘', !$('#teacherSheet').classList.contains('is-open'));
   click($('#teacherFilters [data-cat="stroke"]'));
   await sleep(200);
-  ok('G5 레일 필터가 결과에 그대로 적용', $$('#teacherList .teacher').length === 3, $$('#teacherList .teacher').length);
+  ok('G5 레일 필터가 결과에 그대로 적용', $$('#teacherList .teacher').length === 6, $$('#teacherList .teacher').length);
   click($('#teacherFilters [data-cat="all"]'));
   await sleep(150);
 

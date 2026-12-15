@@ -67,7 +67,7 @@ function helpers(w, doc) {
 }
 
 (async () => {
-  ok('V89-01 meta v89', /<meta name="app-version" content="v115">/.test(HTML));
+  ok('V89-01 meta v89', /<meta name="app-version" content="v116">/.test(HTML));
 
   const A = await boot();
   const a = helpers(A.window, A.doc);
@@ -85,16 +85,16 @@ function helpers(w, doc) {
 
   /* ── 2) 목록 미리보기 5명 + 더 보기 ─────────────────────────── */
   const cards = a.$$('#teacherList .teacher');
-  ok('V89-06 목록 DOM은 8장 그대로', cards.length === 8, String(cards.length));
+  ok('V89-06 목록 DOM은 14장 그대로', cards.length === 14, String(cards.length));
   ok('V89-07 처음엔 5명만 보인다(t88-collapsed)',
     a.$('#teacherList').classList.contains('t88-collapsed') &&
     /#teacherList\.t88-collapsed>:nth-child\(n\+6\)\{display:none\}/.test(STYLE.replace(/\s/g, '')),
     a.$('#teacherList').className);
   const more = a.$('#teacherMore88');
-  ok('V89-08 더 보기 버튼: 남은 3명 안내', !!more && more.hidden === false && /8명 모두 보기/.test(more.textContent), more && more.textContent);
+  ok('V89-08 더 보기 버튼: 남은 9명 안내', !!more && more.hidden === false && /14명 모두 보기/.test(more.textContent), more && more.textContent);
   a.click(more);
   await sleep(220);
-  ok('V89-09 더 보기 → 8명 전부', !a.$('#teacherList').classList.contains('t88-collapsed') &&
+  ok('V89-09 더 보기 → 14명 전부', !a.$('#teacherList').classList.contains('t88-collapsed') &&
     a.$('#teacherMore88').getAttribute('aria-expanded') === 'true');
   a.click(a.$('#teacherMore88'));
   await sleep(220);
