@@ -109,14 +109,17 @@
 | CSS · `@media` · `index.html` | **548,409자**(여유 2,091) · **179** · **2,732,119B** |
 | 실측(390·320xl·1280) | 카드 14장 · 대표 배지 1 · 샘플 배지 5 · 리뷰 없음 6 · **배지 잘림 0 · 가로 넘침 0** |
 | 라이브 `_live_v116.py` | **25 / 0** (14장·배지·상세·예약 2단계·v116·수케어 0) |
+| GitHub Actions QA `49468415313` | **success**(build · jsdom 65+4 · 대비 WCAG AA) |
 
 - 캡처: `downloads/ttoktok-v116/` — `v116-390-teachers.png`(+`-owner-card`·`-sample-card`) · `v116-320xl-teachers.png` · `v116-1280-teachers.png` · `v116-390-owner-detail.png` · `v116-390-sample-detail.png` · `v116-390-book-step2.png` · `v116-390-guest-teachers.png` · `v116-390-admin-owner.png` · 라이브 `live-390-teachers.png` · `live-390-owner-detail.png` · `live-390-book-step2.png` · `live-320xl-teachers.png` · `live-1280-teachers.png`.
 
 ## 8. 배포 (2026-12-15 낮)
 
-- `main` **`68243f3`** → origin/main, `gh-pages` **`67e6b2f`** → origin/gh-pages.
-- 라이브 `https://lcarisma-ctrl.github.io/-/?v=116` — **HTTP 200 · 2,732,119 bytes · md5 `d34b2e29443509ae8b8ed7da00b50189`(로컬 `index.html`과 동일) · `<meta name="app-version" content="v116">`**.
-- GitHub Actions **QA `49463853500`** — 결과는 아래 「배포 기록」 참고.
+- `main` **`202d702`** → origin/main(코드 커밋 흐름 `68243f3` → `2b34196` → `2bf6e3c` → `202d702`), `gh-pages` **`0af8e48`** → origin/gh-pages.
+- 라이브 `https://lcarisma-ctrl.github.io/-/?v=116` — **HTTP 200 · 2,732,145 bytes · md5 `5b3514f30d6f3977679ef4848d650bfb`(로컬 `index.html`과 동일) · `<meta name="app-version" content="v116">`**.
+- GitHub Actions **QA `49468415313` success**(커밋 `202d702` — build · jsdom 65스위트 + app.test 4파트 · 대비 WCAG AA) · Pages `pages-build-deployment` success.
+- 라이브 실화면(`tests/_live_v116.py`) — **25 / 0**: 390 목록 14장 · 대표 배지 1 · 샘플 배지 5 · 리뷰 없음 6 · 배지 잘림 0 · 가로 넘침 0, 대표 상세(대표 배지·평일 09:00~19:00·대표 프로필 안내·리뷰 없음), 예약 2단계 6줄(첫 줄 임현수 + 샘플 5), 320xl·1280 카드 14장, 모든 폭 `app-version v116`, '수케어' 0건, JS 오류 0.
+- CI jsdom 묶음(`tests/qa_gate.py`)에 `app.v116.test.js`를 추가했다.
 
 ## 9. 남은 일 / 대표님께 받을 것
 
