@@ -82,3 +82,11 @@ v114가 남긴 **E2E 회귀 6건**(`v66` 묶음)을 원인까지 닫았다. ① 
 | CSS · `@media` · `index.html` | **547,767자**(여유 2,733) · **179** · **2,711,184B** |
 
 - 캡처: `downloads/ttokttok-v115/` — `v115-390-xl-gate.png` · `v115-1280-xl-gate.png` · `v115-320-xl-gate.png` · `v115-390-md-gate.png`(기본 크기 대조) · `v115-320-xl-gpsbar.png`(위치 안내 띠 확대) · `v115-{320,390}-xl-gps-context.png`.
+
+## 6. 배포 (2026-12-15 오전)
+
+- `main` **`f48fb28`** → origin/main, `gh-pages` **`68a996d`** → origin/gh-pages.
+- 라이브 `https://lcarisma-ctrl.github.io/-/?v=115` — **HTTP 200 · 2,711,184 bytes · md5 `fa6e4d3b60608b3a346e124191ecae5d`(로컬 `index.html`과 동일) · `<meta name="app-version" content="v115">`**.
+- GitHub Actions **QA `49426173989` success**(build · jsdom 64+4 · 대비 4폭) · Pages `49426656161` success.
+- 라이브 실화면(`tests/_live_v115.py`): 390 아주 크게 **844/844** · 1280 아주 크게 **900/900** · 390 기본 844/844(내용 845, v114와 같은 값) · 320 아주 크게(찾기) 위치 안내 띠 `display:grid` 60px · 문구 폭 **178px**(`위치를 켜면 가까운 선생님부터`) · 버튼 44px · 겹침 0 · 가로 넘침 0 · **JS 오류 0** · 모든 폭에서 `app-version v115`. 캡처 `downloads/ttokttok-v115/live-390-xl-gate.png` · `live-1280-xl-gate.png` · `live-320-xl-teachers-gps.png` · `live-390-md-gate.png`.
+- 법적 고지·사업자 정보 문구는 라이브에서도 그대로(`똑똑쌤은 의료기관이 아니며 …`) — 실측으로 확인.
