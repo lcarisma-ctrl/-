@@ -242,7 +242,7 @@ function H(w, doc) {
     /031-/.test(t.text('#setPhone')) && /8577/.test(t.text('#setPhone')), t.text('#setWho98') + ' / ' + t.text('#setName') + ' / ' + t.text('#setPhone'));
   /* v102 · 채팅 탭의 공지·안내는 내 정보 > 고객센터로 모았다 — 설정의 공지 줄은 알림함으로 이어진다. */
   ok('V98-46 공지사항 줄이 알림함/채팅으로 이어진다', !!t.$('#setNotice98') &&
-    /data-tab="chat"/.test(HTML) && !/chat94Notices/.test(HTML));
+    !/chat94Notices/.test(HTML) && /id="screen-chat"/.test(HTML) && /data-chat-teacher/.test(HTML));
 
   /* ── 5) 10회권 정식 등록(TT_FEES) ─────────────────────────── */
   const fee = A.window.__ttokttokFees98 || {};

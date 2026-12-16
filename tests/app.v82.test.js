@@ -213,7 +213,9 @@ async function run() {
   ok('V82-57 가격은 상품 페이지에서만 노출', !/90,000원/.test(h.text('.h81-sub')) && /90,000원/.test(h.text('#screen-product')));
   h.click(h.$('[data-h87-consult]') || h.$('#h94QuickChat'));
   await sleep(80);
-  ok('V82-58 상담 진입점은 채팅 탭·카톡 FAB', !!h.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="chat"]') && !!h.$('#kakaoFab94'));
+  /* v119 · 채팅 탭은 없앴다 — 상담은 예약 상세·담당 선생님 화면의 대화 버튼과 카톡 FAB */
+  ok('V82-58 상담 진입점은 대화 버튼·카톡 FAB', !h.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="chat"]') && !!h.$('#kakaoFab94') &&
+    /data-chat-teacher/.test(HTML));
   h.click(h.$$('#callSheet [data-call-close]')[0]);
   await sleep(80);
   

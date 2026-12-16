@@ -117,7 +117,7 @@ async function run() {
   click(bd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(260);
   const lead = bd.querySelector('#bookScopeLead');
-  ok('C1 1단계 전국 안내 한 줄', !!lead && /전국/.test(lead.textContent) && /매칭/.test(lead.textContent),
+  ok('C1 1단계 지역 안내 한 줄(v119 고양·파주)', !!lead && /고양·파주/.test(lead.textContent) && /대기 신청/.test(lead.textContent),
     lead && lead.textContent);
   /* v101 · 칩은 없앴다 — 시·도는 주소 검색 결과가 채우고, 목록 순서는 수도권이 먼저다 */
   const provs = Array.from(bd.querySelectorAll('#bookProvince option')).map((o) => o.value).filter(Boolean);
@@ -165,8 +165,8 @@ async function run() {
   click(cd.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(500);
   const zone = Array.from(cd.querySelectorAll('#regionFilters [data-reg]')).map((b) => b.textContent.trim());
-  ok('D1 권역 칩 — 전국·수도권 먼저', zone[0] === '전국' && zone[1] === '수도권', zone);
-  ok('D2 전국 안내 한 줄', /전국/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
+  ok('D1 권역 칩 — 전체·수도권 먼저(v119 표기)', zone[0] === '전체' && zone[1] === '수도권', zone);
+  ok('D2 지역 안내 한 줄(v119)', /고양·파주/.test((cd.querySelector('#regionScopeHint') || {}).textContent || ''));
   const first = cd.querySelector('#teacherList .teacher');
   const foot = first ? first.querySelector('.t-avail') : null;
   ok('D3 카드 꼬리에 가능 시간(요일·시간대)', !!foot && /월·수·금 오전·오후/.test(foot.textContent), foot && foot.textContent);
@@ -176,7 +176,7 @@ async function run() {
   click(first.querySelector('[data-teacher-open]'));
   await sleep(220);
   const rt = Array.from(cd.querySelectorAll('#teacherRegionTags .tag')).map((x) => x.textContent);
-  ok('D6 시트 지역 태그 — 전국·강남구·서초구', rt.join(',') === '전국,강남구,서초구', rt);
+  ok('D6 시트 지역 태그 — 방문 가능·강남구·서초구(v119 표기)', rt.join(',') === '방문 가능,강남구,서초구', rt);
   ok('D7 시트 지역 문장은 그대로 남는다', /서울 강남구 대치동/.test((cd.querySelector('#teacherSheetBody') || {}).textContent || ''));
   ok('D8 시트에 지역 태그 줄 클래스(인라인 스타일 아님)',
     !!cd.querySelector('#teacherRegionTags') && !/(style=)/.test(cd.querySelector('#teacherRegionTags').outerHTML));

@@ -101,13 +101,15 @@ const SEED_HISTORY = JSON.stringify({
   const a = helpers(A.window, A.doc);
   const M = A.window.__ttokttokModel;
   ok('V92-08 JS 오류 없음', A.errors.length === 0, A.errors.slice(0, 2).join(' | '));
-  ok('V92-09 게이트 지역 표기는 전국', /전국/.test(a.text('#gateRegionText')) && !/서북부/.test(a.text('#gateRegionText')), a.text('#gateRegionText'));
+  /* v119 · 실제 방문 지역으로 표기(전국 즉시 방문처럼 읽히지 않게) */
+  ok('V92-09 게이트 지역 표기는 고양·파주', /고양·파주/.test(a.text('#gateRegionText')) && !/서북부|전국/.test(a.text('#gateRegionText')), a.text('#gateRegionText'));
   ok('V92-10 게이트 신뢰 한 줄(특허·국책 연구)', /10-2490501/.test(a.text('#gateTrust92')) && /지식경제부/.test(a.text('#gateTrust92')) && !/수케어/.test(a.text('#gateTrust92')), a.text('#gateTrust92'));
 
   A.window.__ttokttokModel && (function () {
     const faqText = a.text('#faqList');
-    ok('V92-11 FAQ 지역 답변 = 전국 신청 + 즉시 배정 지역 + 모집 중',
-      /전국 어디서든 신청/.test(faqText) && /파주·일산·고양/.test(faqText) && /선생님 모집 중/.test(faqText) && !/1차 오픈 권역/.test(faqText),
+    /* v119 · 전국 즉시 방문처럼 읽히지 않게 — 실제 배정 지역 + 대기 신청 */
+    ok('V92-11 FAQ 지역 답변 = 파주·일산·고양 즉시 배정 + 그 밖은 대기 신청',
+      /파주·일산·고양/.test(faqText) && /선생님 모집 중/.test(faqText) && !/전국 어디서든 신청/.test(faqText) && !/1차 오픈 권역/.test(faqText),
       faqText.slice(0, 120));
   })();
 
@@ -199,11 +201,12 @@ const SEED_HISTORY = JSON.stringify({
   c.click(c.$('[data-login="demo"]'));
   await sleep(80);
   ok('V92-36 둘러보기 진입', C.window.__ttokttokRole.role === 'guest');
-  ok('V92-37 둘러보기 홈 제목이 예시 프로필', /예시 선생님 프로필/.test(c.text('#guestNearbyTitle')), c.text('#guestNearbyTitle'));
-  ok('V92-38 둘러보기 홈 안내에 시연용 예시 배지', /시연용 예시/.test(c.text('.g68-demo92')) && /실제 배정 선생님이 아니/.test(c.text('.g68-demo92')));
+  /* v119 · 둘러보기에도 실제 프로필만 — 예시 배지 없음 */
+  ok('V92-37 둘러보기 홈 제목 = 지금 방문하는 선생님', /지금 방문하는 선생님/.test(c.text('#guestNearbyTitle')), c.text('#guestNearbyTitle'));
+  ok('V92-38 둘러보기 안내에 예시·시연 배지 없음', !/시연용 예시|예시 프로필/.test(c.text('.g68-demo92')) && /배정 가능한 선생님/.test(c.text('.g68-demo92')));
   const rows = c.$$('#guestTeacherList .g68-row');
-  ok('V92-39 시드 3행 모두 예시 배지', rows.length === 3 && rows.every((r) => /예시/.test(r.textContent)), rows.length);
-  ok('V92-40 둘러보기 선생님 찾기에도 예시 안내', c.$('#teacherDemo92').hidden === false && /시연용 예시/.test(c.text('#teacherDemo92')));
+  ok('V92-39 둘러보기 목록에 예시 배지 0', rows.every((r) => !/예시/.test(r.textContent)), rows.length);
+  ok('V92-40 둘러보기 선생님 찾기에도 예시 배지 없음', !/시연용 예시/.test(c.text('#teacherDemo92')) && !/예시 프로필/.test(c.text('#teacherDemo92')));
   c.click(rows[0]);
   await sleep(60);
   ok('V92-41 둘러보기 선생님 상세에도 예시 표시', c.$('#teacherSheet').classList.contains('is-open') && !!c.$('#teacherSheet .g92-demo') &&

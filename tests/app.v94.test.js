@@ -84,7 +84,8 @@ function H(w, doc) {
     visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,teachers,booking,journal,mypage');
   /* v119 · 채팅은 탭이 아니라 예약 상세·담당 선생님 화면 시트에서 연다(화면은 딥링크용으로 남김) */
   ok('V94-13 채팅·일지는 탭이 아니라 딥링크·시트로 연다', !a.$('.tabbtn.is-active[data-tab="chat"]') && !!a.$('#screen-chat') && !!a.$('.tabbtn[data-tab="journal"]'));
-  a.click(a.$('.tabbtn[data-tab="chat"]'));
+  /* v119 · 탭 버튼이 없으므로 앱 내부 이동 훅으로 화면을 연다 */
+  A.window.__ttokNav.go('chat');
   await sleep(120);
   /* v102 · 채팅 탭은 담당 선생님 1:1 대화만 — 카톡·상담 접수·공지는 내 정보 > 고객센터로 옮겼다. */
   ok('V94-14 채팅 탭이 열리고 담당 선생님 1:1 목록만 남는다', a.$('#screen-chat').classList.contains('is-active') &&

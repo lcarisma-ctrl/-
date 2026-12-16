@@ -147,7 +147,8 @@ function helpers(win, doc) {
   /* v103 · 헤더 브랜드 마크는 인라인 SVG(i-mark) — 게이트 로고는 그대로 PNG */
   ok('A5 게이트 로고 · 헤더 브랜드 마크 존재', !!$('#gateLogo').src && $('#brandMark').tagName.toLowerCase() === 'svg');
   /* v82 · 전국 서비스 — 헤더도 전국 기준 */
-  ok('A6 헤더 문구 전국', /전국/.test(text('.brand-sub')));
+  /* v119 · 전국 즉시 방문으로 읽히던 헤더 문구를 실제 방문 지역으로 */
+  ok('A6 헤더 문구 고양·파주', /고양·파주/.test(text('.brand-sub')), text('.brand-sub'));
   ok('A7 홈 히어로 카피(똑똑쌤과 건강한 회복)', /똑똑쌤과/.test(text('#homeHeroTitle')) && /건강한 회복/.test(text('#homeHeroTitle')), text('#homeHeroTitle'));
   ok('A8 홈 인사말에 로그인 이름', /현수/.test(text('#homeGreetName')) && /반가워요/.test(text('.hh-greet')), text('.hh-greet'));
   ok('A8a 홈 공지 띠(무료 평가 또는 다음 방문)', /(첫 1:1 방문 평가 무료|다음 방문 예약)/.test(text('#homeNotice')), text('#homeNotice'));
@@ -599,7 +600,7 @@ function helpers(win, doc) {
   ok('E13b 고객 모드로 복귀', hE.$('#screen-home').classList.contains('is-active') && !hE.doc.body.classList.contains('is-subpage'));
   hE.click(hE.$('.tabbtn[data-tab="mypage"]'));
   hE.click(hE.$('#mpRoleRow'));
-  hE.click(hE.$('#roleSheet [data-role-switch="admin"]'));
+  hE.w.__ttokttokSetRole('admin');
   ok('E14 내 정보에서 관리자 콘솔', hE.$('#screen-admin').classList.contains('is-active'));
 
   const E2 = makeDom();
@@ -611,7 +612,7 @@ function helpers(win, doc) {
   ok('E15 지원서 접수 pending', pE.status === 'pending' && pE.name === '김현수');
   h2e.click(h2e.$('#partnerDone [data-role-switch="therapist"]'));
   h2e.click(h2e.$('.tabbtn[data-tab="tp-mypage"]'));
-  h2e.click(h2e.$('#screen-tp-mypage [data-role-switch="admin"]'));
+  h2e.w.__ttokttokSetRole('admin');
   ok('E16 내 지원서가 심사 큐에 표시', h2e.$$('#adminQueue .admin-card').length === 3 && /김현수/.test(h2e.text('#adminQueue')), String(h2e.$$('#adminQueue .admin-card').length));
   ok('E17 내 지원 표시', /내 지원/.test(h2e.text('#adminQueue')));
   h2e.click(h2e.$('#adminQueue [data-app-open="me"]'));
@@ -643,7 +644,7 @@ function helpers(win, doc) {
   ok('E25 보완 후 재제출 pending', pE.status === 'pending' && !pE.reviewNote, pE.status);
   h2e.click(h2e.$('#partnerDone [data-role-switch="therapist"]'));
   h2e.click(h2e.$('.tabbtn[data-tab="tp-mypage"]'));
-  h2e.click(h2e.$('#screen-tp-mypage [data-role-switch="admin"]'));
+  h2e.w.__ttokttokSetRole('admin');
   h2e.click(h2e.$('#adminQueue [data-app-open="me"]'));
   h2e.click(h2e.$('[data-admin-doc-all="me"]'));
   h2e.click(h2e.$('[data-admin-approve="me"]'));
@@ -1720,7 +1721,7 @@ function helpers(win, doc) {
   /* ----- 관리자: 확인 절차 3단계 · 승인 시 단계별 통과 ----- */
   hP.click(hP.$('#partnerDone [data-role-switch="therapist"]'));
   hP.click(hP.$('.tabbtn[data-tab="tp-mypage"]'));
-  hP.click(hP.$('#screen-tp-mypage [data-role-switch="admin"]'));
+  hP.w.__ttokttokSetRole('admin');
   hP.click(hP.$('#adminQueue [data-app-open="me"]'));
   const myAppSheet = hP.text('#appSheetBody');
   ok('N40 관리자 확인 절차 3단계 표시', /확인 절차 3단계/.test(myAppSheet) && /신분 확인/.test(myAppSheet) && /면허 확인/.test(myAppSheet) && /경력 확인/.test(myAppSheet));
@@ -2830,7 +2831,7 @@ function helpers(win, doc) {
     return before === after;
   })());
   h20.click(h20.$('#rolePill'));
-  h20.click(h20.$('#roleSheet [data-role-switch="admin"]'));
+  h20.w.__ttokttokSetRole('admin');
   await sleep(40);
   ok('S29 관리자 보드에 4주 재평가 칩·카드(배지·첫 방문·안내 복사)', (function () {
     const counts = h20.text('#adminOpsCounts');

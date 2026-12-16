@@ -249,12 +249,13 @@ async function run() {
   const cmp = b.text('.h84-cmp');
   ok('V84-43 비교 4항목(이동비 0원·대기 없음·동행 부담 없음·매회 평가 공유)',
     /이동비/.test(cmp) && /0원/.test(cmp) && /대기/.test(cmp) && /동행/.test(cmp) && /평가 공유/.test(cmp) && /매회 앱으로/.test(cmp), cmp.slice(0, 120));
-  ok('V84-44 불만족 시 100% 환불·교체 보장 배지', /불만족 시 100% 환불/.test(cmp) && /교체 보장/.test(cmp));
+  /* v119 · 근거 없는 '불만족 시 100% 환불' 대신 실제 정책(방문 24시간 전 100% 환불·교체 1회)만 */
+  ok('V84-44 환불 정책 배지(v119 실제 기준)', /방문 24시간 전까지 100% 환불/.test(cmp) && /선생님 교체/.test(cmp), cmp.slice(0, 120));
   ok('V84-45 비의료 건강관리 운동 서비스 고지', /비의료 건강관리 운동 서비스/.test(cmp) && /진단·처방·치료를 하지 않는/.test(cmp));
   b.click(b.$('[data-guide-open], #homeGuideBtn'));
   await sleep(200);
-  ok('V84-46 이용안내 시트에도 비교표·환불 보장·고지', /이동비 0원/.test(b.text('#guideCompare')) &&
-    /불만족 시 100% 환불/.test(b.text('#guideCompare')) && /비의료 건강관리 운동 서비스/.test(b.text('#guideNonMedical')),
+  ok('V84-46 이용안내 시트에도 비교표·환불 기준·고지', /이동비 0원/.test(b.text('#guideCompare')) &&
+    /방문 24시간 전 100% 환불/.test(b.text('#guideCompare')) && /비의료 건강관리 운동 서비스/.test(b.text('#guideNonMedical')),
     b.text('#guideCompare').slice(0, 80));
 
   /* ---------- 6. 디자인 마감 ---------- */
