@@ -70,7 +70,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v117' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v118' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -187,7 +187,7 @@ async function run() {
     M.auditCopy(JSON.stringify(M.notices)).slice(0, 3).map((x) => x.term).join(','));
   ok('DF4 약관·개인정보는 합니다체 유지(v93 직접 판매·제공)', /1:1 방문 운동 60분 프로그램을 직접 판매·제공하는 사업자입니다/.test(TERMS_BLOCK) &&
     /5년 보관합니다/.test(TERMS_BLOCK) && /파기하며/.test(TERMS_BLOCK));
-  ok('DF5 개인정보 — 앱 탈퇴는 즉시 파기, 전화·메일 요청은 30일 안에 파기(v117)', /회원 탈퇴하면[^<]*즉시 파기하며/.test(TERMS_BLOCK) && /30일 안에 파기/.test(TERMS_BLOCK));
+  ok('DF5 개인정보 — 앱 탈퇴는 즉시 파기, 전화·메일 요청은 30일 안에 파기(v118)', /회원 탈퇴하면[^<]*즉시 파기하며/.test(TERMS_BLOCK) && /30일 안에 파기/.test(TERMS_BLOCK));
   ok('DF6 의료 범위 고지 유지', /똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다/.test(bodyText));
   ok('DF7 응급 안내 — 119 먼저·센터 번호', /먼저 119/.test(textOf(doc, '#safetySheet')) &&
     M.safetyContacts.map((c) => c.tel).join(',').indexOf('031-919-8577') !== -1 &&

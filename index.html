@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v117">
+<meta name="app-version" content="v118">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1446,7 +1446,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v117</span>
+        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v118</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
       <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
@@ -4448,9 +4448,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="set-list">
           <div class="set-row is-static"><span>예약 알림</span><button class="set-switch" type="button" role="switch" aria-checked="true" data-set-noti="booking" aria-label="예약 알림"><i aria-hidden="true"></i></button></div>
           <div class="set-row is-static"><span>1:1 채팅 알림</span><button class="set-switch" type="button" role="switch" aria-checked="true" data-set-noti="chat" aria-label="1:1 채팅 알림"><i aria-hidden="true"></i></button></div>
-          <div class="set-row is-static"><span>공지·혜택 알림</span><button class="set-switch" type="button" role="switch" aria-checked="false" data-set-noti="notice" aria-label="공지·혜택 알림"><i aria-hidden="true"></i></button></div>
+          <div class="set-row is-static"><span>혜택·쿠폰 알림</span><button class="set-switch" type="button" role="switch" aria-checked="false" data-set-noti="notice" aria-label="혜택·쿠폰 알림"><i aria-hidden="true"></i></button></div>
         </div>
-        <p class="set-note">앱 안 알림함에 쌓이는 안내를 고르는 설정이에요.</p>
+        <p class="set-note">앱 안 알림함에 새로 쌓이는 안내를 골라요. 운영 공지는 꺼도 받고, 이미 쌓인 알림은 그대로 남아요.</p>
       </section>
 
       <!-- v100 · 모드·파트너 — 마이페이지 목록에서 걷어내고 설정 한 곳에 모았다(같은 id·같은 동작) -->
@@ -4517,7 +4517,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v117 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v118 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -9553,13 +9553,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var NOTIF_KIND_CATEGORY = {
       visit: 'visit', remind: 'visit', schedule_change: 'visit', cancel: 'visit', substitute: 'visit',
       report: 'report', reeval: 'report',
-      coupon: 'ops', system: 'ops', settle: 'ops', settlement: 'ops'
+      coupon: 'ops', system: 'ops', settle: 'ops', settlement: 'ops',
+      chat: 'visit'
     };
     /* 알림함 kind의 짧은 이름(미리보기 머리말에만 쓴다). */
     var NOTIF_KIND_LABEL = {
       visit: '방문 일정', remind: '리마인드', schedule_change: '일정 변경', cancel: '방문 취소',
       substitute: '대체·재배정', report: '리포트', reeval: '4주 재평가',
-      coupon: '쿠폰', system: '안내', settle: '정산', settlement: '정산'
+      coupon: '쿠폰', system: '안내', settle: '정산', settlement: '정산', chat: '1:1 채팅'
     };
     function reminderCategoryLabel(key) {
       var k = String(key == null ? '' : key);
@@ -19579,7 +19580,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       alerts.items.forEach(function (it) {
         var keySlug = String(it.key).replace(/[^0-9A-Za-z가-힣]+/g, '-');
         var tId = 'ntf-reeval-' + it.dueIso + '-' + keySlug;
-        if (!notifStore.some(function (n) { return n && n.id === tId; })) {
+        if (notiAllowed118('remind') && !notifStore.some(function (n) { return n && n.id === tId; })) {
           notifStore.unshift(TtModel.normalizeNotification({
             id: tId, audience: 'teacher', userId: 'tch-' + (partner.teacherId || 'me'), kind: 'remind',
             title: '4주 재평가 시점이에요',
@@ -19589,7 +19590,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           changed = true;
         }
         var cId = 'ntf-reeval-c-' + it.dueIso;
-        if (!notifStore.some(function (n) { return n && n.id === cId; })) {
+        if (notiAllowed118('report') && !notifStore.some(function (n) { return n && n.id === cId; })) {
           notifStore.unshift(TtModel.normalizeNotification({
             id: cId, audience: 'customer', userId: ttCustomerId(), kind: 'report',
             title: '4주 재평가 시점이에요',
@@ -27138,6 +27139,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderChat();
     var sheet = $('#chatSheet');
     if (sheet) { sheet.classList.add('is-open'); syncBodyState(); }
+    /* v118 · 이 대화방을 열었으면 그 선생님의 새 메시지 알림은 읽음으로 바꾼다. */
+    try { if (chatCtx.as !== 'teacher' && !chatCtx.support) markChatNotifsRead118(chatCtx.teacherId); } catch (eMk118) {}
     var input = $('#chatInput');
     if (input) setTimeout(function () { try { input.focus(); } catch (e) {} }, 120);
   }
@@ -27226,6 +27229,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (chatSheetOpen() && chatThreadKey() === key) {
         renderChat();
         toast('새 메시지가 도착했어요.');
+      } else if (mySide !== 'teacher') {
+        /* v118 · 보고 있지 않은 대화방에 새 메시지가 오면 알림함에 쌓는다(1:1 채팅 알림 설정). */
+        try { pushChatNotif118(key, reply); } catch (eCn118) {}
       }
     }, 700);
   }
@@ -27878,7 +27884,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     visit: { ico: 'calendar', cls: '' },
     remind: { ico: 'bell', cls: 'is-remind' },
     report: { ico: 'chart', cls: 'is-report' },
-    coupon: { ico: 'gift', cls: 'is-coupon' }
+    coupon: { ico: 'gift', cls: 'is-coupon' },
+    chat: { ico: 'message', cls: '' }
   };
 
   function seedNotifs() {
@@ -27904,6 +27911,89 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   /* ===================================================================
+     v118 · 알림 설정 3종을 알림함에 연결
+     ─ 설정 > 알림 설정 스위치(booking/chat/notice)가 알림함에 새로 쌓이는 알림을 고른다.
+     ─ 이미 쌓인 알림은 끄더라도 지우지 않는다(앞으로 들어올 알림만 막는다).
+     ─ 운영 공지(관리자 발송, kind 'notice')는 거래·서비스 안내라 설정과 관계없이 항상 쌓는다.
+     =================================================================== */
+  var NOTI_PREF_KIND118 = {
+    visit: 'booking', remind: 'booking', schedule_change: 'booking', cancel: 'booking',
+    substitute: 'booking', report: 'booking', reeval: 'booking',
+    chat: 'chat',
+    coupon: 'notice', event: 'notice', benefit: 'notice'
+  };
+  function notiPrefs118() {
+    var out = { booking: true, chat: true, notice: false };
+    var p = null;
+    try { if (window.__ttSettings98 && typeof window.__ttSettings98.noti === 'function') p = window.__ttSettings98.noti(); } catch (e) { p = null; }
+    if (!p) {
+      try {
+        var raw = (window.localStorage && window.localStorage.getItem('ttokttok_notif_prefs_v1')) || '';
+        if (raw) p = JSON.parse(raw);
+      } catch (e2) { p = null; }
+    }
+    if (p && typeof p === 'object') {
+      ['booking', 'chat', 'notice'].forEach(function (k) { if (typeof p[k] === 'boolean') out[k] = p[k]; });
+    }
+    return out;
+  }
+  function notiPrefKeyOf118(kind) {
+    return NOTI_PREF_KIND118[String(kind || '')] || null;
+  }
+  function notiAllowed118(kind) {
+    var key = notiPrefKeyOf118(kind);
+    if (!key) return true;
+    return notiPrefs118()[key] !== false;
+  }
+  /* v118 · 1:1 채팅 알림 — 보고 있지 않은 대화방에 새 메시지가 오면 알림함에 한 줄 쌓는다(같은 선생님 것은 최신 문구로 갱신). */
+  function pushChatNotif118(threadKey, text) {
+    if (!notiAllowed118('chat')) return null;
+    var tid = String(threadKey || '').replace(/^th_/, '').split('#')[0] || 'park';
+    var t = teacherById(tid);
+    var body = (t ? t.name + ' 선생님' : '담당 선생님') + ' · ' + String(text || '').slice(0, 60);
+    var existing = notifStore.filter(function (n) {
+      return n && !n.read && n.kind === 'chat' && n.audience !== 'teacher' && n.chatTeacherId === tid;
+    })[0];
+    if (existing) {
+      existing.title = '새 메시지가 도착했어요';
+      existing.body = body;
+      existing.when = '오늘 ' + clockLabel();
+      existing.sentAt = TtModel.nowIso();
+      existing.updatedAt = existing.sentAt;
+      saveJson(NOTIF_KEY, notifStore);
+      try { renderNotifs(); } catch (e0) {}
+      return existing;
+    }
+    var n = TtModel.normalizeNotification({
+      id: TtModel.newId('notification'), audience: 'customer', userId: ttCustomerId(), kind: 'chat',
+      title: '새 메시지가 도착했어요', body: body,
+      linkTarget: 'chat', go: 'chat', chatTeacherId: tid,
+      status: 'unread', when: '오늘 ' + clockLabel(), sentAt: TtModel.nowIso()
+    });
+    notifStore.unshift(n);
+    saveJson(NOTIF_KEY, notifStore);
+    try { renderNotifs(); } catch (e1) {}
+    return n;
+  }
+  function markChatNotifsRead118(teacherId) {
+    var tid = String(teacherId || '');
+    if (!tid) return 0;
+    var hit = 0, ts = TtModel.nowIso();
+    notifStore.forEach(function (n) {
+      if (n && n.kind === 'chat' && !n.read && n.audience !== 'teacher' && String(n.chatTeacherId || '') === tid) {
+        n.read = true; n.status = 'read'; n.readAt = ts; n.updatedAt = ts; hit++;
+      }
+    });
+    if (hit) { saveJson(NOTIF_KEY, notifStore); try { renderNotifs(); } catch (e) {} }
+    return hit;
+  }
+  /* v118 · 알림 설정 → 알림함 연결(검증 훅). TTMain 안에서 노출한다. */
+  try {
+    window.__ttNotiPrefs118 = { version: 'v118', prefs: notiPrefs118, keyOf: notiPrefKeyOf118, allows: notiAllowed118,
+      pushChat: pushChatNotif118, markChatRead: markChatNotifsRead118 };
+  } catch (eNp118) {}
+
+  /* ===================================================================
      v13 · 상태기계 효과 수신 (고객·선생님 알림, 슬롯 재계산, 정산 원장)
      TtModel.transitionReservation이 상태를 바꾸면 여기서 저장소에 반영한다.
      =================================================================== */
@@ -27911,6 +28001,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return (account.profile && account.profile.id) || 'usr-demo';
   }
   function pushReservationNotif(audience, kind, title, body) {
+    /* v118 · 예약 알림 설정을 끄면 새 예약·방문 알림을 쌓지 않는다. */
+    if (!notiAllowed118(kind || 'visit')) return null;
     var n = TtModel.normalizeNotification({
       id: TtModel.newId('notification'),
       audience: audience,
@@ -28573,6 +28665,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     renderCoupons();
     updateTotal();
     toast(amount.toLocaleString('ko-KR') + '원 할인 쿠폰이 발급됐어요.');
+    /* v118 · 쿠폰 발급을 알림함에도 남긴다(혜택·쿠폰 알림 설정을 따른다). */
+    try {
+      if (notiAllowed118('coupon')) {
+        notifStore.unshift(TtModel.normalizeNotification({
+          id: TtModel.newId('notification'), audience: 'customer', userId: ttCustomerId(), kind: 'coupon',
+          title: '쿠폰이 발급됐어요', body: amount.toLocaleString('ko-KR') + '원 추가 할인 쿠폰 · 쿠폰함에서 확인해 보세요.',
+          go: 'coupon', linkTarget: 'coupon', status: 'unread', when: '오늘 ' + clockLabel(), sentAt: TtModel.nowIso()
+        }));
+        saveJson(NOTIF_KEY, notifStore);
+        renderNotifs();
+      }
+    } catch (eCp118) {}
   }
 
   /* ----- 결제수단 관리 ----- */
@@ -28892,9 +28996,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       else if (n.go === 'account') { closeSheetEl('#notifSheet'); openAccountSheet(); }
       else if (n.go === 'report') { closeSheetEl('#notifSheet'); showTab('journal'); openReport(); }
       else if (n.go === 'settle') { closeSheetEl('#notifSheet'); setRole('therapist'); showTab('tp-settle'); }
+      /* v118 · 새 메시지 알림 → 채팅 탭에서 그 선생님 대화방을 연다. */
+      else if (n.go === 'chat') { closeSheetEl('#notifSheet'); showTab('chat'); openChat(n.chatTeacherId || 'park', {}); }
       else { closeSheetEl('#notifSheet'); }
-      /* v27 · 해당 화면으로 이동한 뒤 발송 전 문구를 같이 보여준다(쿠폰은 문구 미리보기 없음). */
-      if (n.kind !== 'coupon') openNotifPreview(n);
+      /* v27 · 해당 화면으로 이동한 뒤 발송 전 문구를 같이 보여준다(쿠폰·채팅 알림은 문구 미리보기 없음). */
+      if (n.kind !== 'coupon' && n.kind !== 'chat') openNotifPreview(n);
       return;
     }
 
@@ -38818,7 +38924,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       o[key] = !o[key];
       writeNoti(o);
       paintNoti();
-      try { toast((key === 'booking' ? '예약 알림' : key === 'chat' ? '1:1 채팅 알림' : '공지·혜택 알림') + (o[key] ? '을 켰어요.' : '을 껐어요.')); } catch (er) {}
+      try { toast((key === 'booking' ? '예약 알림' : key === 'chat' ? '1:1 채팅 알림' : '혜택·쿠폰 알림') + (o[key] ? '을 켰어요.' : '을 껐어요.')); } catch (er) {}
       return;
     }
     if (t.closest('#setKakaoRow')) {

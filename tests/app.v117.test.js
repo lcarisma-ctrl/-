@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v117 — 회원 탈퇴 서버 API 연동(ttWipe98 → POST /api/account/delete) · 카카오 알림톡 7종 매핑(dry_run)
+ * 똑똑쌤 v118 — 회원 탈퇴 서버 API 연동(ttWipe98 → POST /api/account/delete) · 카카오 알림톡 7종 매핑(dry_run)
  * 실행: cd tests && node --max-old-space-size=2600 app.v117.test.js
  *
  * 이 스위트가 고정하는 것
@@ -107,11 +107,11 @@ async function openLeaveForReal(o) {
 
 (async () => {
   /* ── 0) 버전·불변 ─────────────────────────────────────────────── */
-  ok('A1 meta v117', /<meta name="app-version" content="v117">/.test(HTML));
-  ok('A2 템플릿도 v117', /<meta name="app-version" content="v117">/.test(TPL));
+  ok('A1 meta v118', /<meta name="app-version" content="v118">/.test(HTML));
+  ok('A2 템플릿도 v118', /<meta name="app-version" content="v118">/.test(TPL));
   ok('A3 앱 코드에 수케어 상호 없음', !/수케어/.test(HTML));
   ok('A4 실발송 스위치 미대입(__TTSMS_LIVE)', !/__TTSMS_LIVE\s*=(?!=)/.test(HTML) && /__TTSMS_LIVE === true/.test(HTML));
-  ok('A5 마이페이지 푸터·설정 시트 버전 v117', /똑똑쌤 v117/.test(HTML) && /똑똑쌤 v117 · 화면 표시/.test(HTML));
+  ok('A5 마이페이지 푸터·설정 시트 버전 v118', /똑똑쌤 v118/.test(HTML) && /똑똑쌤 v118 · 화면 표시/.test(HTML));
   ok('A6 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('A7 CSS 550,500자 이하', STYLE.length <= 550500, STYLE.length);
   ok('A8 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
@@ -338,5 +338,5 @@ async function openLeaveForReal(o) {
     fails.forEach((f) => console.log(' - ' + f));
     process.exit(1);
   }
-  console.log('=== v117 jsdom: ' + pass + ' 통과 / 0 실패 ===');
+  console.log('=== v118 jsdom: ' + pass + ' 통과 / 0 실패 ===');
 })();

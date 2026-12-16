@@ -12763,6 +12763,123 @@ def run_v117_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v118_flow(p, storage_blocked=False):
+    """v118 · 알림 설정 3종을 알림함에 실제로 연결 — 예약 알림을 끄면 새 예약 알림이 쌓이지 않고,
+       1:1 채팅 답장은 보고 있지 않은 대화방이면 알림함에 쌓여 누르면 대화방이 열린다.
+       혜택·쿠폰 알림은 켜야 쿠폰 등록 알림이 쌓이고, 운영 공지는 설정과 관계없이 쌓인다."""
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v118 blocked] " if storage_blocked else "[v118] "
+
+    def over(pg):
+        return pg.evaluate("() => Math.round(document.documentElement.scrollWidth - window.innerWidth)")
+
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+    page.goto(URL + "&intro=0&skipTutorial=1")
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    page.evaluate("""() => { const b = document.querySelector('[data-login="customer"]'); if (b) b.click(); }""")
+    page.wait_for_timeout(520)
+
+    st = page.evaluate("""() => { const N = window.__ttNotiPrefs118;
+      const sw = [...document.querySelectorAll('#settingsSheet [data-set-noti]')];
+      const noteEl = document.getElementById('setNotiTitle98') ? document.getElementById('setNotiTitle98').parentElement.querySelector('.set-note') : null;
+      return { has: !!N, ver: N && N.version, prefs: N && N.prefs(),
+               n: window.__ttokttokModel.notifs().length,
+               sw: sw.map(b => b.getAttribute('data-set-noti')),
+               label: (document.querySelector('#settingsSheet [data-set-noti="notice"]') || {}).getAttribute('aria-label'),
+               note: noteEl ? noteEl.textContent : '' }; }""")
+    ok(tag + "알림 설정 훅·기본값(예약·채팅 켜짐, 혜택 꺼짐)", st["has"] and st["ver"] == "v118" and
+       st["prefs"] == {"booking": True, "chat": True, "notice": False} and st["sw"] == ["booking", "chat", "notice"], st["prefs"])
+    ok(tag + "스위치 이름·안내 문구(혜택·쿠폰 알림 · 새로 쌓이는 안내)", st["label"] == "혜택·쿠폰 알림" and
+       "새로 쌓이는 안내를 골라요" in st["note"] and "운영 공지는 꺼도 받고" in st["note"], st["note"])
+    base_n = st["n"]
+
+    # ── 예약 알림 끄기 → 전이해도 새 알림이 쌓이지 않는다 ──────────────
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(320)
+    page.eval_on_selector('#settingsSheet [data-set-noti="booking"]', "el => el.click()")
+    page.wait_for_timeout(180)
+    p1 = page.evaluate("() => window.__ttNotiPrefs118.prefs()")
+    ok(tag + "예약 알림 끄기 → booking:false", p1["booking"] is False, p1)
+    if not storage_blocked:
+        page.evaluate("() => { const s = document.getElementById('settingsSheet'); if (s && s.scrollTo) s.scrollTo(0, 0); }")
+        page.wait_for_timeout(200)
+        shot(page, "v118_390_notif_settings")
+    tr = page.evaluate("""() => { const r = window.__ttokttokModel.transition('TT-261021-7302', 'rescheduled', { actor: 'customer', reason: '고객 요청' });
+      return { ok: r && r.ok, n: window.__ttokttokModel.notifs().length }; }""")
+    ok(tag + "예약 알림을 끄면 새 예약 알림이 안 쌓인다(상태 전이는 그대로)", tr["ok"] and tr["n"] == base_n, tr)
+
+    # ── 다시 켜기 → 전이하면 새 알림이 쌓인다 ─────────────────────────
+    page.eval_on_selector('#settingsSheet [data-set-noti="booking"]', "el => el.click()")
+    page.wait_for_timeout(180)
+    tr2 = page.evaluate("""() => { const r = window.__ttokttokModel.transition('TT-261021-7302', 'confirmed', { actor: 'customer' });
+      const ns = window.__ttokttokModel.notifs();
+      return { ok: r && r.ok, n: ns.length, con: ns.filter(n => /확정됐어요/.test(n.title || '')).length,
+               dot: (document.getElementById('notifDot') || {}).textContent }; }""")
+    ok(tag + "다시 켜면 새 예약 알림이 쌓인다(고객·선생님)", tr2["ok"] and tr2["n"] > base_n and tr2["con"] >= 2, tr2)
+
+    # ── 혜택·쿠폰 알림: 꺼져 있으면 쿠폰 등록 알림이 안 쌓인다 ────────
+    page.evaluate("() => { const b = document.getElementById('mpCouponRow'); if (b) b.click(); }")
+    page.wait_for_timeout(280)
+    page.evaluate("() => { const i = document.getElementById('couponCode'); if (i) i.value = 'WELCOME'; const b = document.getElementById('couponRegister'); if (b) b.click(); }")
+    page.wait_for_timeout(220)
+    c1 = page.evaluate("""() => ({ n: window.__ttokttokModel.notifs().length,
+      cp: window.__ttokttokModel.notifs().filter(n => n.kind === 'coupon').length })""")
+    ok(tag + "혜택·쿠폰 알림이 꺼져 있으면 쿠폰 등록 알림이 안 쌓인다", c1["n"] == tr2["n"], c1)
+
+    page.eval_on_selector('#settingsSheet [data-set-noti="notice"]', "el => el.click()")
+    page.wait_for_timeout(180)
+    page.evaluate("() => { const i = document.getElementById('couponCode'); if (i) i.value = 'TTOKTTOK'; const b = document.getElementById('couponRegister'); if (b) b.click(); }")
+    page.wait_for_timeout(220)
+    c2 = page.evaluate("""() => ({ n: window.__ttokttokModel.notifs().length,
+      mine: window.__ttokttokModel.notifs().filter(n => n.title === '쿠폰이 발급됐어요').map(n => n.go) })""")
+    ok(tag + "켜면 쿠폰 등록이 알림함에 쌓인다(go:coupon)", c2["n"] == tr2["n"] + 1 and c2["mine"] == ["coupon"], c2)
+
+    # ── 1:1 채팅 알림: 대화방을 닫아 둔 사이 답장이 오면 알림함에 쌓인다 ──
+    page.evaluate("() => { const s = window.__ttokttokSheets; if (s && s.close) { s.close('#couponSheet'); s.close('#settingsSheet'); } }")
+    page.wait_for_timeout(260)
+    page.evaluate("() => { if (window.__ttokNav) window.__ttokNav.go('chat'); }")
+    page.wait_for_timeout(320)
+    page.evaluate("() => { const r = document.querySelector('#chat97People .ch97-row'); if (r) r.click(); }")
+    page.wait_for_timeout(380)
+    ok(tag + "채팅 대화방 열림", page.evaluate("() => document.getElementById('chatSheet').classList.contains('is-open')"))
+    page.fill("#chatInput", "다음 방문 때 계단 연습도 같이 해 주세요.")
+    page.evaluate("() => { const f = document.getElementById('chatForm'); if (f) f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }")
+    page.wait_for_timeout(160)
+    page.evaluate("() => { const b = document.querySelector('[data-chat-close]'); if (b) b.click(); }")
+    page.wait_for_timeout(950)
+    chat = page.evaluate("""() => { const ns = window.__ttokttokModel.notifs().filter(n => n.kind === 'chat');
+      return { n: ns.length, title: ns[0] && ns[0].title, read: ns[0] && ns[0].read, tid: ns[0] && ns[0].chatTeacherId,
+               dot: (document.getElementById('notifDot') || {}).textContent }; }""")
+    ok(tag + "보고 있지 않은 대화방 답장 → 알림함에 새 메시지 알림", chat["n"] == 1 and chat["title"] == "새 메시지가 도착했어요" and
+       chat["read"] is False and bool(chat["tid"]), chat)
+
+    page.evaluate("() => { const b = document.getElementById('mpNotifRow'); if (b) b.click(); }")
+    page.wait_for_timeout(420)
+    ok(tag + "알림함에 새 메시지 알림 한 줄", "새 메시지가 도착했어요" in page.inner_text("#notifList"))
+    ok(tag + "가로 넘침 0(알림함)", over(page) <= 0, over(page))
+    if not storage_blocked:
+        shot(page, "v118_390_notif_chat")
+
+    page.evaluate("""() => { const b = [...document.querySelectorAll('#notifList .notif')].find(x => /새 메시지가 도착했어요/.test(x.textContent || '')); if (b) b.click(); }""")
+    page.wait_for_timeout(420)
+    after = page.evaluate("""() => ({ open: document.getElementById('chatSheet').classList.contains('is-open'),
+      name: (document.getElementById('chatName') || {}).textContent || '',
+      pv: document.getElementById('notifPreviewSheet').classList.contains('is-open'),
+      read: window.__ttokttokModel.notifs().filter(n => n.kind === 'chat')[0].read })""")
+    ok(tag + "알림을 누르면 그 선생님 대화방이 열리고 읽음 처리", after["open"] and "선생님" in after["name"] and
+       after["read"] is True and after["pv"] is False, after)
+
+    # ── 1280 — 알림함·설정 넘침 0 ────────────────────────────────────
+    ok(tag + "JS 오류 0", not errs, errs[:2])
+    ctx.close()
+    browser.close()
+
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -12782,7 +12899,7 @@ def main():
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
         ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
-        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow), ("v112", run_v112_flow), ("v117", run_v117_flow),
+        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow), ("v112", run_v112_flow), ("v117", run_v117_flow), ("v118", run_v118_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

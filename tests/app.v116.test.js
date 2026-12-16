@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v117 — 선생님 목록의 대표(운영자) 프로필 + 샘플 선생님 프로필 jsdom
+ * 똑똑쌤 v118 — 선생님 목록의 대표(운영자) 프로필 + 샘플 선생님 프로필 jsdom
  * 실행: cd tests && node --max-old-space-size=2600 app.v116.test.js
  *
  * 이 스위트가 고정하는 것
@@ -64,8 +64,8 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·금지어 ─────────────────────────────────────────────── */
-  ok('A1 meta v116', /<meta name="app-version" content="v117">/.test(HTML));
-  ok('A2 템플릿도 v116', /<meta name="app-version" content="v117">/.test(TPL));
+  ok('A1 meta v116', /<meta name="app-version" content="v118">/.test(HTML));
+  ok('A2 템플릿도 v116', /<meta name="app-version" content="v118">/.test(TPL));
   ok('A3 앱 코드에 수케어 상호 없음(2026-12-10 지시)', !/수케어/.test(HTML), (HTML.match(/.{0,20}수케어.{0,20}/) || [''])[0]);
   ok('A4 실결제·실문자 스위치 미대입', !/__TTSMS_LIVE\s*=(?!=)/.test(HTML));
 
