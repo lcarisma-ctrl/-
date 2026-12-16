@@ -135,6 +135,12 @@ def _new_context_with_clock(self, **kwargs):
         ctx.add_init_script(CLOCK_JS)
     except Exception:
         pass
+    try:
+        # v119 · 시연(?auth=demo)·테스트 콘솔(?test=1)은 개발 도구 플래그가 있어야 열린다.
+        #   검증 하네스가 그 플래그를 세운다(스토어 앱에는 이 경로가 없다).
+        ctx.add_init_script("window.__TT_DEVTOOLS__ = true;")
+    except Exception:
+        pass
     return ctx
 
 
@@ -166,10 +172,14 @@ def shot(page, name):
 def open_admin(page, wait=450):
     """v58에서 관리자 진입이 역할 시트로 옮겨졌다 — 보호자 화면에서 관리자 콘솔을 연다."""
     page.evaluate("""() => {
-      const pill = document.querySelector('#rolePill');
-      if (pill) pill.click();
-      const b = document.querySelector('#roleSheet [data-role-switch="admin"]');
-      if (b) b.click();
+      /* v119 · 앱에는 관리자 진입점이 없다 — 검증 하네스는 개발 훅으로 전환한다. */
+      if (typeof window.__ttokttokSetRole === 'function') window.__ttokttokSetRole('admin');
+      else {
+        const pill = document.querySelector('#rolePill');
+        if (pill) pill.click();
+        const b = document.querySelector('#roleSheet [data-role-switch="admin"]');
+        if (b) b.click();
+      }
     }""")
     page.wait_for_timeout(wait)
 
@@ -536,9 +546,10 @@ def run_flow(p, storage_blocked=False):
     page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"home\"]'); if (t) t.click(); }")
     page.wait_for_timeout(200)
 
-    # 하단 탭 전환 — v94는 보이는 탭 4개(홈·예약·채팅·내 정보), 선생님·일지는 딥링크 버튼으로 확인
+    # 하단 탭 전환 — v119 고객 탭은 5개(홈·선생님·예약·기록·내 정보). 채팅은 탭이 아니라
+    #   예약 상세·담당 선생님 화면의 '선생님과 대화' 버튼/내부 이동으로 연다.
     for tab, want in [("teachers", "screen-teachers"), ("booking", "screen-booking"),
-                      ("chat", "screen-chat"), ("journal", "screen-journal"), ("mypage", "screen-mypage"), ("home", "screen-home")]:
+                      ("journal", "screen-journal"), ("mypage", "screen-mypage"), ("home", "screen-home")]:
         page.evaluate("() => { const t = document.querySelector('.tabbar[data-mode=\"customer\"] .tabbtn[data-tab=\"%s\"]'); if (t) t.click(); }" % tab)
         page.wait_for_timeout(120)
         got = page.eval_on_selector(".screen.is-active", "el => el.id")
