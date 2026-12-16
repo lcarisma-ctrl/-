@@ -20,6 +20,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function boot(seed, opts) {
   const o = opts || {};
   const dom = new JSDOM(HTML, {
+    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: o.url || 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });
@@ -221,7 +222,7 @@ function H(w, doc) {
 
   const T = await boot();
   const t = H(T.window, T.doc);
-  const role = (r) => { t.click(t.$('#rolePill')); t.click(t.$('#roleSheet [data-role-switch="' + r + '"]')); };
+  const role = (r) => { if (T.window.__ttokttokSetRole) T.window.__ttokttokSetRole(r); };
   role('therapist');
   await sleep(220);
   t.click(t.$('#tpHomeGear98'));

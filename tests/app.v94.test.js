@@ -19,6 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function boot() {
   const dom = new JSDOM(HTML, {
+    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });
@@ -78,10 +79,11 @@ function H(w, doc) {
   a.click(a.$('[data-login="customer"]'));
   await sleep(240);
   const tabs = a.$$('.tabbar[data-mode="customer"] .tabbtn');
-  const visible = tabs.filter((b) => !b.classList.contains('is-legacy94'));
-  ok('V94-12 v101 고객 탭바는 홈·찾기·예약·채팅·내 정보 5개', visible.length === 5 &&
-    visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,teachers,booking,chat,mypage');
-  ok('V94-13 일지는 딥링크용으로 남는다', !!a.$('.tabbtn[data-tab="journal"]'));
+  const visible = tabs.filter((b) => !b.classList.contains('is-legacy94') && !b.hidden);
+  ok('V94-12 v119 고객 탭바는 홈·선생님·예약·기록·내 정보 5개', visible.length === 5 &&
+    visible.map((b) => b.getAttribute('data-tab')).join(',') === 'home,teachers,booking,journal,mypage');
+  /* v119 · 채팅은 탭이 아니라 예약 상세·담당 선생님 화면 시트에서 연다(화면은 딥링크용으로 남김) */
+  ok('V94-13 채팅·일지는 탭이 아니라 딥링크·시트로 연다', !a.$('.tabbtn.is-active[data-tab="chat"]') && !!a.$('#screen-chat') && !!a.$('.tabbtn[data-tab="journal"]'));
   a.click(a.$('.tabbtn[data-tab="chat"]'));
   await sleep(120);
   /* v102 · 채팅 탭은 담당 선생님 1:1 대화만 — 카톡·상담 접수·공지는 내 정보 > 고객센터로 옮겼다. */

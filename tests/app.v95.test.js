@@ -19,6 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function boot(seed) {
   const dom = new JSDOM(HTML, {
+    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });
@@ -58,8 +59,7 @@ function H(w, doc) {
   /* ── 1) 2분 일지 — 통증·컨디션이 눈금 슬라이더 ───────────────── */
   A.window.__ttokttokModel && A.window.__ttokttokModel.__noop;
   const M = A.window.__ttokttokModel || {};
-  a.click(a.$('#rolePill'));
-  a.click(a.$('#roleSheet [data-role-switch="therapist"]'));
+  A.window.__ttokttokSetRole('therapist');
   await sleep(260);
   a.click(a.$('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]'));
   await sleep(220);
@@ -147,8 +147,7 @@ function H(w, doc) {
   ok('V95-23 평가 항목이 세로로 4줄이 아니다(v96: 한 장씩 넘기는 가로 카드)', /\.as95-grid\{display:grid;grid-auto-flow:column;grid-auto-columns:88%/.test(STYLE));
 
   /* ── 3) 관리자 가로 요약 카드 + 드릴다운 시트 ─────────────────── */
-  a.click(a.$('#rolePill'));
-  a.click(a.$('#roleSheet [data-role-switch="admin"]'));
+  A.window.__ttokttokSetRole('admin');
   await sleep(520);
   ok('V95-24 요약 카드 6장(v96: 정산 대기·승인 대기 후기 추가)', a.$$('#adminSum95Rail .sum95-c').length === 6);
   const railTxt = a.text('#adminSum95Rail');

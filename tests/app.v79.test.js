@@ -52,6 +52,7 @@ function makeDom(seed, opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       window.fetch = makeFetch(state);
       window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
       if (seed) Object.keys(seed).forEach((k) => window.localStorage.setItem(k, seed[k]));

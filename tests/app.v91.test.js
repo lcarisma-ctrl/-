@@ -39,6 +39,7 @@ function makeDom(opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(w) {
+      w.__TT_DEVTOOLS__ = true;
       w.matchMedia = (q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.onWindow) o.onWindow(w);
     }
@@ -124,8 +125,7 @@ function helpers(w, doc) {
   ok('V91-27 카카오톡 채널은 알림톡 구역으로', !!a.$('#adminCs87 [data-cp="talk"] #adminKakao87'));
 
   /* ── 4) 선생님 홈 — 프로필·심사 상세는 내 정보로 ──────────────── */
-  a.click(a.$('#rolePill'));
-  a.click(a.$('#roleSheet [data-role-switch="therapist"]'));
+  A.window.__ttokttokSetRole('therapist');
   await sleep(200);
   ok('V91-28 선생님 홈에 프로필 카드가 없다', !a.$('#screen-tp-home #tpHero') && !a.$('#screen-tp-home #tpStatusCard'));
   ok('V91-29 프로필·심사 상세는 내 정보에 있다', !!a.$('#screen-tp-mypage #tpHero') && !!a.$('#screen-tp-mypage #tpStatusCard'));

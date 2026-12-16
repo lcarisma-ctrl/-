@@ -39,6 +39,7 @@ function makeDom(seedStorage) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       const FIXED = new Date('2026-11-26T13:00:00.000Z').getTime();
       const RealDate = window.Date;
       function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED); }

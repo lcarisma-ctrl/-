@@ -32,6 +32,7 @@ function makeDom() {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       const RealDate = window.Date;
       function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED_NOW); }
       FixedDate.prototype = RealDate.prototype;
@@ -115,10 +116,11 @@ async function run() {
      3) 화면 이름 — 고객·선생님·관리자
      ============================================================ */
   ok('DC1 역할 표시 "고객 모드"', textOf(doc, '#rolePill') === '고객 모드', textOf(doc, '#rolePill'));
-  ok('DC2 모드 전환 시트 — 역할 3종·닫기', /고객 모드로 전환/.test(textOf(doc, '#roleSheet')) &&
-    /선생님 모드로 전환/.test(textOf(doc, '#roleSheet')) && /닫기/.test(textOf(doc, '#roleSheet')));
-  ok('DC3 모드 전환 시트에 개발 용어 없음(DEMO 배지 → 시연용)', !/DEMO/.test(textOf(doc, '#roleSheet')) &&
-    /시연용/.test(textOf(doc, '#roleSheet')), textOf(doc, '#roleSheet').slice(0, 80));
+  /* v119 · 고객 화면에는 역할 전환·운영자 진입이 없다 — 시트에는 고객/선생님 계정 로그인만 */
+  ok('DC2 모드 전환 시트 — 고객·선생님 계정 2종·닫기', /고객 모드로 전환/.test(textOf(doc, '#roleSheet')) &&
+    /선생님 계정으로 로그인/.test(textOf(doc, '#roleSheet')) && /닫기/.test(textOf(doc, '#roleSheet')));
+  ok('DC3 모드 전환 시트에 시연·데모·관리자 진입 없음', !/DEMO|시연|데모|관리자 모드로 전환/.test(textOf(doc, '#roleSheet')),
+    textOf(doc, '#roleSheet').slice(0, 80));
   ok('DC4 선생님 탭 라벨·화면 제목', textOf(doc, '[data-tab="tp-home"]').trim() === '선생님 홈' &&
     textOf(doc, '#screen-tp-home h1') === '선생님 홈' && textOf(doc, '#screen-tp-mypage h1') === '선생님 내 정보');
   ok('DC5 심사 카드 제목 "선생님 심사 상태"', (doc.body.textContent.match(/선생님 심사 상태/g) || []).length >= 1 &&

@@ -52,6 +52,7 @@ function makeDom(seedStorage) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       /* v32 · 시계 고정 — 시드 데이터가 '오늘' 기준 상대 날짜라, 자정을 넘기면
          D-1·4주 재평가·정산 확정 건수가 달라져 같은 코드가 실패한다(2026-11-27 00:1x 실제 발생).
          앱이 보는 '오늘'을 2026-11-26 22:00 KST로 고정해 실행 시각과 무관하게 만든다. */

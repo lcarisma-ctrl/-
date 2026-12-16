@@ -20,6 +20,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function boot(opts) {
   const o = opts || {};
   const dom = new JSDOM(HTML, {
+    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: o.url || 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });

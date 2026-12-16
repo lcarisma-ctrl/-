@@ -40,6 +40,7 @@ function makeDom(seed) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       const FIXED = new Date('2026-11-26T13:00:00.000Z').getTime();
       const RealDate = window.Date;
       function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED); }
@@ -191,7 +192,7 @@ async function run() {
     return anyBtn.classList.contains('is-saved');
   })());
   await sleep(1100);
-  ok('BA38 저장 배지 자동 해제(문구 변화 없음)', !anyBtn.classList.contains('is-saved') && anyBtn.textContent.indexOf('찾기') > -1);
+  ok('BA38 저장 배지 자동 해제(문구 변화 없음)', !anyBtn.classList.contains('is-saved') && anyBtn.textContent.indexOf('선생님') > -1);
 
   /* 실제 저장 흐름: 2분 일지 저장 → 체크 토스트 + 버튼 배지 */
   d.querySelector('[data-login="therapist"]').click();

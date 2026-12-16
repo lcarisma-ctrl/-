@@ -40,6 +40,7 @@ function makeDom(seedStorage) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       if (seedStorage) Object.keys(seedStorage).forEach((k) => window.localStorage.setItem(k, seedStorage[k]));
     }
   });

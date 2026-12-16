@@ -40,6 +40,7 @@ function makeDom(o) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(w) {
+      w.__TT_DEVTOOLS__ = true;
       w.matchMedia = (q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.seed) Object.keys(o.seed).forEach((k) => { try { w.localStorage.setItem(k, o.seed[k]); } catch (e) {} });
     }

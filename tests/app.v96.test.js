@@ -21,6 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function boot(seed, opts) {
   const o = opts || {};
   const dom = new JSDOM(HTML, {
+    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: o.url || 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });
@@ -59,8 +60,7 @@ function H(w, doc) {
   ok('V96-02 부팅 오류 없음', A.errors.length === 0, A.errors.slice(0, 2).join(' | '));
 
   /* ── 1) 2분 일지 — 방문 대상·다음 포커스가 칩 (select는 숨은 값 원천) ── */
-  a.click(a.$('#rolePill'));
-  a.click(a.$('#roleSheet [data-role-switch="therapist"]'));
+  A.window.__ttokttokSetRole('therapist');
   await sleep(280);
   a.click(a.$('.tabbar[data-mode="therapist"] .tabbtn[data-tab="tp-journal"]'));
   await sleep(240);
@@ -120,8 +120,7 @@ function H(w, doc) {
   ok('V96-16 종이에서는 2열로 펼침', /@media print\{[\s\S]*?\.as95-grid\{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;overflow:visible/.test(STYLE));
 
   /* ── 3) 관리자 '오늘' 요약 — 6장 + 새 드릴 ─────────────────────── */
-  a.click(a.$('#rolePill'));
-  a.click(a.$('#roleSheet [data-role-switch="admin"]'));
+  A.window.__ttokttokSetRole('admin');
   await sleep(560);
   ok('V96-17 요약 카드 6장', a.$$('#adminSum95Rail .sum95-c').length === 6);
   const railTxt = a.text('#adminSum95Rail');

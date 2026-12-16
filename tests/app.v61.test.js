@@ -62,6 +62,7 @@ function makeDom(seed, opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       window.fetch = makeFetch(state);
       /* v79 · 기존 회원은 서버가 아니라 이 기기의 사용자 기록에 있다. */
       if (o.existingUser) {

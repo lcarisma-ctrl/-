@@ -46,6 +46,7 @@ function makeDom(opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(w) {
+      w.__TT_DEVTOOLS__ = true;
       w.matchMedia = (q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.onWindow) o.onWindow(w);
     }

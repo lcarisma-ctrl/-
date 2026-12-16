@@ -23,6 +23,7 @@ function makeDom(seed) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       const FIXED = new Date('2026-11-30T10:00:00.000Z').getTime();
       const RealDate = window.Date;
       function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED); }
@@ -82,8 +83,13 @@ async function run() {
 
   /* 2) 역할 가드 */
   ok('V58-20 고객는 선생님 화면 차단', (function () { A.window.__ttokttokModel.role(); a.click(a.$('.tabbtn[data-tab="tp-settle"]')); return A.window.__ttokttokRoleGuard && A.window.__ttokttokRoleGuard.blocked === 'tp-settle'; })());
-  ok('V58-21 고객는 관리자 화면 차단', (function () { a.click(a.$('#rolePill')); a.click(a.$('#roleSheet [data-role-switch="admin"]')); return A.window.__ttokttokRole.role === 'admin'; })());
-  ok('V58-22 관리자 로그인 랜딩', a.$('#screen-admin').classList.contains('is-active'));
+  ok('V58-21 고객는 관리자 화면 차단(운영 콘솔 분리)', (function () {
+    a.click(a.$('#rolePill'));
+    var item = a.$('#roleSheet [data-role-switch="admin"]');
+    if (item) a.click(item);
+    return !item && A.window.__ttokttokRole.role === 'customer';
+  })());
+  ok('V58-22 관리자 화면은 앱에서 열리지 않는다', !a.$('#screen-admin').classList.contains('is-active'));
 
   /* 3) 같은 번호의 계정 — 유효 회권 있는 최신 1개만 카드 */
   const list = [

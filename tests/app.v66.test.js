@@ -40,6 +40,7 @@ function makeDom(opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       const RealDate = window.Date;
       function FixedDate(...args) { return args.length ? new RealDate(...args) : new RealDate(FIXED_NOW); }
       FixedDate.prototype = RealDate.prototype;

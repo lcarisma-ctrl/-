@@ -34,6 +34,7 @@ function makeDom(opts) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
       window.fetch = function (url, init) {
         const u = String(url);
         const body = init && init.body ? JSON.parse(init.body) : null;
