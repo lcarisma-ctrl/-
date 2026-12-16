@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 물리·작업치료사가 전국 어디든 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v116">
+<meta name="app-version" content="v117">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -308,6 +308,7 @@ body.auth64-open.toast-on #gateSheet.auth64 .auth64-body{padding-bottom:calc(108
 .rating.is-new b,.sheet-rating.is-new b{color:var(--text-caption);font-weight:700}
 .of-field116{margin:10px 0 0}.of-btns116{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.of-note116{margin:8px 0 0}
 .t-avatar img.ph116,.sheet-av img.ph116{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tt117-a{color:var(--ink-link);font-weight:700;text-decoration:underline}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -1445,7 +1446,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v116</span>
+        <span>검증된 재활 선생님이 집으로 · 똑똑쌤 v117</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 고객센터 탭·이용 가이드·자주 묻는 질문·약관으로 -->
       <nav class="mp97-links mp100-links" aria-label="고객센터·이용 가이드·자주 묻는 질문·약관">
@@ -2580,9 +2581,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <p class="fine" id="sms104Note" role="status" aria-live="polite" style="margin:10px 0 0">서버 연결 확인은 읽기(GET)만 해요. 문자를 보내지 않아요.</p>
             <div class="mt-10" id="sms104Log"></div>
           </div>
-          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">보내는 문자 10종</h3><p class="sec-sub">예약 접수·배정·확정·변경·취소, 채팅 오프라인 알림, 관리자 즉시 알림이에요. 문구는 미리보기로만 확인해요.</p></div></div>
+          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">보내는 문자 12종</h3><p class="sec-sub">예약 접수·배정·확정·변경·취소, 채팅 2종, 방문 전날 안내, 관리자 즉시 알림 3종이에요. 문구는 미리보기로만 확인해요.</p></div></div>
           <div id="sms104Templates"></div>
           <p class="fine">* 발송 키는 국내 서버(49.247.132.133)에만 있고 앱에는 두지 않아요. 실제 발송은 대표님 확인 뒤 운영 전환 때부터예요.</p>
+          <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">카카오 알림톡 7종 (검수 진행 중)</h3><p class="sec-sub">발신프로필(PFID) KA01PF2612160125465117VIwgdYkvP3 · 템플릿 검수가 끝나기 전에는 발송하지 않아요.</p></div></div>
+          <div id="sms104Alimtalk"></div>
         </section>
         <section class="sec mt-20" id="adminAll80" aria-label="대표 전체 현황" hidden>
                 <div class="sec-head mb-10" id="admAllHead80">
@@ -2963,7 +2966,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <h4>이용약관 (필수)</h4>
               <p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>
               <h4>개인정보 수집·이용 (필수)</h4>
-              <p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 탈퇴하거나 목적을 다하면 30일 안에 지웁니다.</p>
+              <p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>
+              <p class="sheet-note">전문 안내: <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
             </div>
           </div>
 
@@ -4470,7 +4474,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-logout><span>로그아웃</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row set-danger" type="button" id="setLeave98"><span>회원 탈퇴</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
-        <p class="set-note" id="setAcctNote98">이 기기에서는 30일 동안 다시 로그인하지 않아요. 다른 기기에서는 다시 인증해요.</p>
+        <p class="set-note" id="setAcctNote98">이 기기에서는 30일 동안 다시 로그인하지 않아요. 다른 기기에서는 다시 인증해요.<br><a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
       </section>
 
       <section class="set-sec" aria-labelledby="setViewTitle">
@@ -4513,7 +4517,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v116 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v117 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4531,6 +4535,35 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-outline" type="button" id="confirmCancel98" data-confirm-cancel>취소</button>
         <button class="btn btn-navy" type="button" id="confirmOk98">확인</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- v117 · 회원 탈퇴 확인 — 국내 서버 탈퇴 API(POST /api/account/delete)를 문자 인증으로 확인한 뒤에만 기기 기록을 지운다. -->
+<div class="sheet-backdrop is-front" id="leaveSheet117" role="dialog" aria-modal="true" aria-labelledby="leaveTitle117">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-leave-close117 aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="leaveTitle117">회원 탈퇴</h2>
+      <p class="sheet-desc" id="leaveDesc117">탈퇴하면 이 기기에 저장된 예약·회차권·일지·상담 기록과 서버에 접수된 예약·지원서·문자 알림 기록이 함께 삭제돼요. 삭제는 되돌릴 수 없어요.</p>
+      <p class="cf98-note">결제한 회차권의 남은 횟수와 환불은 고객센터(031-919-8577)로 문의해 주세요.</p>
+      <div class="set-form" id="leaveOtpForm117" hidden>
+        <label for="leavePhone117">휴대폰 번호</label>
+        <input id="leavePhone117" type="tel" inputmode="numeric" readonly>
+        <div id="leaveCodeRow117" hidden>
+          <label for="leaveCode117" class="mt-8">인증번호 6자리</label>
+          <input id="leaveCode117" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+          <button class="btn btn-outline btn-sm mt-8" type="button" id="leaveSend117">인증번호 받기</button>
+        </div>
+      </div>
+      <p class="cf98-note" id="leaveModeNote117" role="status" aria-live="polite" hidden></p>
+      <p class="su-err" id="leaveErr117" role="alert" aria-live="assertive"></p>
+      <div class="cf98-acts">
+        <button class="btn btn-outline" type="button" data-leave-close117>취소</button>
+        <button class="btn is-danger" type="button" id="leaveGo117">탈퇴하기</button>
+      </div>
+      <p class="sheet-note">자세한 내용은 <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 확인할 수 있어요.</p>
     </div>
   </div>
 </div>
@@ -23621,7 +23654,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v24 · 모든 시트·모달을 Escape로 닫는다(맨 위 레이어부터 하나씩) */
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#testConsole', '#confirmSheet', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#testConsole', '#confirmSheet', '#leaveSheet117', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -25189,8 +25222,74 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       afterProfile: kakaoAfterProfile98, showRole: kakaoShowRole98, reset: kakaoReset98
     };
   } catch (e) {}
-  /* 회원 탈퇴 — 이 기기의 똑똑쌤 키만 지운다(다른 사이트 데이터는 건드리지 않는다). */
-  function ttWipe98() {
+  /* ===================================================================
+     v117 · 회원 탈퇴 — 서버 탈퇴 API(POST /api/account/delete) 연동
+     · ttWipe98()                     : 이 기기의 똑똑쌤 키만 지운다(기존 동작).
+     · ttWipe98({phone, token|code})  : 서버 기록(예약·지원서·알림)을 먼저 지우고 ok:true 일 때만
+       이 기기 기록을 지운다. 실패하면 기기 기록은 그대로 둔다.
+     =================================================================== */
+  var TT_ACCT117 = (function () {
+    var BASE = (typeof TT_AUTH !== 'undefined' && TT_AUTH && TT_AUTH.config && TT_AUTH.config.base) || 'https://49-247-132-133.sslip.io';
+    function nowSec() { return Math.floor(Date.now() / 1000); }
+    function phoneOf(v) { return TT_AUTH ? TT_AUTH.phone(v || '') : String(v || '').replace(/[^0-9]/g, ''); }
+    function accountPhone() {
+      try { var s = TT_AUTH.session(); if (s && s.phone) return phoneOf(s.phone); } catch (e) {}
+      try { if (typeof currentAccountPhone98 === 'function') { var p = currentAccountPhone98(); if (p) return phoneOf(p); } } catch (e2) {}
+      try { var sg = readSignup(); if (sg && sg.phone) return phoneOf(sg.phone); } catch (e3) {}
+      return '';
+    }
+    function freshToken() {
+      try {
+        var s = TT_AUTH.session();
+        if (!s || !s.token) return '';
+        var until = Number(s.token_expires_at || 0);
+        if (until && until - nowSec() > 15) return String(s.token);
+      } catch (e) {}
+      return '';
+    }
+    function serverDelete(o) {
+      var opts = o || {}, phone = phoneOf(opts.phone), body = { phone: phone };
+      if (opts.token) body.token = String(opts.token);
+      else if (opts.code) body.code = String(opts.code);
+      var f = null;
+      try { f = (typeof window.fetch === 'function') ? window.fetch : null; } catch (e) { f = null; }
+      if (!f) { var e0 = new Error('network'); e0.code = 'network'; return Promise.reject(e0); }
+      return Promise.resolve(f.call(window, BASE.replace(/\/$/, '') + '/api/account/delete', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      })).then(function (res) {
+        return res.text().then(function (t) {
+          var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!res.ok || !j || j.ok !== true) {
+            var err = new Error((j && j.error) || ('HTTP ' + res.status));
+            err.status = res.status; err.code = (j && j.error) || '';
+            err.attemptsLeft = (j && j.attempts_left != null) ? Number(j.attempts_left) : null;
+            err.retryAfter = (j && j.retry_after != null) ? Number(j.retry_after) : null;
+            throw err;
+          }
+          return j;
+        });
+      });
+    }
+    function errorText(err) {
+      var code = String((err && (err.code || err.message)) || '');
+      var msg = String((err && err.message) || '');
+      if (code === 'auth_required' || code === 'auth_failed') return '문자 인증이 만료됐어요. 인증번호를 다시 받아 주세요.';
+      if (code === 'invalid_code') return '인증번호 6자리를 입력해 주세요.';
+      if (code === 'mass_delete_blocked') return '기록이 너무 많아 앱에서 바로 처리할 수 없어요. 031-919-8577로 연락 주세요.';
+      if (code === 'store_failed' || code === 'bad_json' || Number(err && err.status) >= 500) return '탈퇴 처리 중 문제가 생겼어요. 잠시 후 다시 시도하거나 031-919-8577로 연락 주세요.';
+      if (code === 'network' || (!Number(err && err.status) && /Failed to fetch|NetworkError|Load failed/i.test(msg))) return '인터넷 연결을 확인하고 다시 시도해 주세요.';
+      if (typeof suAuthErrorText === 'function' && /^(invalid_phone|code_mismatch|code_expired|no_code|too_many_attempts|ip_rate_limited|daily_cap_reached|phone_daily_limit|too_soon)$/.test(code)) return suAuthErrorText(err, 'verify');
+      return '탈퇴하지 못했어요. 잠시 후 다시 시도하거나 031-919-8577로 연락 주세요.';
+    }
+    return { version: 'v117', endpoint: BASE.replace(/\/$/, '') + '/api/account/delete', phone: accountPhone, freshToken: freshToken, serverDelete: serverDelete, errorText: errorText,
+      isReal: function () { return typeof authReal === 'function' && authReal(); },
+      requestOtp: function (p) { return TT_AUTH.requestOtp(p); },
+      verifyOtp: function (p, c) { return TT_AUTH.verifyOtp(p, c); } };
+  })();
+  try { window.__ttAccount117 = TT_ACCT117; } catch (e) {}
+
+  /* 이 기기의 똑똑쌤 키만 지운다(다른 사이트 데이터는 건드리지 않는다). */
+  function ttWipeLocal98() {
     var removed = 0;
     try {
       var ls = window.localStorage;
@@ -25210,6 +25309,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     KAKAO98.link = null;
     try { window.__ttokttokWipe98 = { removed: removed, at: Date.now() }; } catch (e) {}
     return removed;
+  }
+  function ttWipe98(opts) {
+    if (opts && typeof opts === 'object' && opts.phone && (opts.token || opts.code)) {
+      return TT_ACCT117.serverDelete(opts).then(function (server) {
+        var removed = ttWipeLocal98();
+        try { window.__ttokttokWipe98 = { removed: removed, at: Date.now(), server: { id: server.id || '', total: server.total || 0, via: server.via || '' } }; } catch (e) {}
+        return { ok: true, removed: removed, server: server };
+      });
+    }
+    return ttWipeLocal98();
   }
 
   /* ================= 시작 화면 시트 · 서비스 지역 ================= */
@@ -28635,8 +28744,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       items: [
         '<b>수집 항목</b> 이름·연락처·방문 주소·불편 부위, 결제 수단의 끝 4자리와 유효기간.',
         '<b>이용 목적</b> 방문 매칭, 일정 안내, 회복 일지와 고객 리포트 제공.',
-        '<b>보유 기간</b> 회원 탈퇴 후 30일 안에 파기하며, 전자 영수증은 관계 법령에 따라 5년 보관합니다.',
-        '<b>제3자 제공</b> 담당 선생님에게 방문에 필요한 최소 정보만 전달하고, 고객 리포트는 이용자가 직접 공유합니다.'
+        '<b>보유 기간</b> 앱에서 회원 탈퇴하면 이 기기에 저장된 기록과 서버에 접수된 예약·지원서·알림 기록을 즉시 파기하며, 전화·이메일로 요청한 경우 접수 후 30일 안에 파기합니다. 전자 영수증은 관계 법령에 따라 5년 보관합니다.',
+        '<b>제3자 제공</b> 담당 선생님에게 방문에 필요한 최소 정보만 전달하고, 고객 리포트는 이용자가 직접 공유합니다.',
+        '<b>전문 안내</b> <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침 전문</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 전체 내용을 확인할 수 있습니다.'
       ]
     },
     policy: TtModel.policyDocs.policy
@@ -34463,8 +34573,42 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       'chat.offline': { to: 'other', title: '채팅 알림(상대)', text: '[똑똑쌤] {from} 님이 메시지를 보냈어요. 앱에서 확인해 주세요.' },
       'admin.new': { to: 'admin', title: '신규 예약(관리자)', text: '[똑똑쌤] 새 예약 {no} · {region} · {date} {time}' },
       'admin.teacher': { to: 'admin', title: '선생님 심사 신청(관리자)', text: '[똑똑쌤] 선생님 심사 신청 · {name} ({license})' },
-      'admin.cancel': { to: 'admin', title: '취소 요청(관리자)', text: '[똑똑쌤] 취소 요청 {no} · {customer} · {date} {time}' }
+      'admin.cancel': { to: 'admin', title: '취소 요청(관리자)', text: '[똑똑쌤] 취소 요청 {no} · {customer} · {date} {time}' },
+      'visit.remind': { to: 'customer', title: '방문 전날 안내(고객)', text: '[똑똑쌤] 내일 {date} {time} {teacher} 선생님이 방문할 예정이에요. {address}' },
+      'chat.reply': { to: 'customer', title: '상담 답변 등록(고객)', text: '[똑똑쌤] 문의하신 내용에 답변이 등록됐어요. 카카오톡 채널 똑똑쌤 1:1 채팅에서 확인해 주세요.' }
     };
+    /* v117 · 카카오 알림톡 7종 — 2026-12-16 PFID 발급 · 템플릿 검수 신청(전부 검수진행중).
+       실발송 플래그(window.__TTSMS_LIVE)는 그대로 끈다(dry_run). 페이로드에만 규격을 싣는다. */
+    var ALIMTALK = {
+      pfid: 'KA01PF2612160125465117VIwgdYkvP3',
+      channel: '똑똑쌤',
+      status: 'review',
+      templates: {
+        'book.received': { name: '예약 접수', code: 'AHixdUlxeT', variables: ['고객명', '접수번호', '희망일시', '지역'] },
+        'book.confirmed': { name: '예약 확정', code: 'HspbWI87Fw', variables: ['고객명', '방문일시', '선생님명', '방문주소', '회차'] },
+        'book.changed': { name: '예약 변경', code: '0dEFteVmYh', variables: ['고객명', '변경전일시', '변경후일시', '선생님명', '방문주소'] },
+        'book.canceled': { name: '예약 취소', code: 'vAoSCXytsa', variables: ['고객명', '취소일시', '방문일시', '처리내용'] },
+        'visit.remind': { name: '방문 전날 안내', code: 'PdUyb9NBkc', variables: ['고객명', '방문일시', '선생님명', '방문주소'] },
+        'chat.reply': { name: '상담 답변 등록', code: 's5wpS6Ngwz', variables: ['고객명', '문의요약'] },
+        'admin.new': { name: '관리자 신규 접수', code: 'I7Xqbrw9N1', variables: ['접수번호', '고객명', '연락처', '희망일시', '지역', '유입경로'] }
+      }
+    };
+    function alimtalkFor(key, ctx) {
+      var t = ALIMTALK.templates[key];
+      if (!t) return null;
+      var c = ctx || {};
+      var dt = String(c.datetime || ((c.date || '') + ' ' + (c.time || ''))).replace(/\s+/g, ' ').trim();
+      var v = {
+        '고객명': c.customer || c.name || '', '접수번호': c.no || '', '희망일시': dt, '지역': c.region || '',
+        '방문일시': dt, '선생님명': c.teacher || '', '방문주소': c.address || c.region || '',
+        '회차': c.round || c.passName || '', '변경전일시': c.before || '', '변경후일시': dt,
+        '취소일시': c.canceledAt || c.now || '', '처리내용': c.result || c.refund || '',
+        '문의요약': c.summary || '', '연락처': c.phone || c.to || '', '유입경로': c.source || ''
+      };
+      var vars = {};
+      t.variables.forEach(function (k) { vars[k] = String(v[k] == null ? '' : v[k]); });
+      return { pfid: ALIMTALK.pfid, templateCode: t.code, templateName: t.name, status: ALIMTALK.status, variables: vars };
+    }
 
     function forcedDemo() {
       try {
@@ -34499,7 +34643,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var t = TPL[key];
       if (!t) return null;
       var to = t.to === 'admin' ? ADMIN_PHONE : ((ctx && ctx.to) || '');
-      return { key: key, title: t.title, to: to, text: fill(t.text, ctx) };
+      return { key: key, title: t.title, to: to, text: fill(t.text, ctx), alimtalk: alimtalkFor(key, ctx) };
     }
     function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
 
@@ -34514,7 +34658,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* 실제 전송은 live + 허용 이벤트에서만. demo·test는 기록만 하고 끝난다. */
     function deliver(entry) {
       var m = mode();
-      var base = { key: entry.key, title: entry.title, to: maskPhone(entry.to), text: entry.text, at: new Date().toISOString(), mode: m };
+      var base = { key: entry.key, title: entry.title, to: maskPhone(entry.to), text: entry.text, at: new Date().toISOString(), mode: m, alimtalk: entry.alimtalk || null };
       if (m !== 'live') {
         return record(Object.assign(base, { status: 'blocked', reason: m === 'demo' ? '시연 모드 — 발송하지 않음' : '점검 모드 — 발송하지 않음' }));
       }
@@ -34524,7 +34668,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try {
         fetch(BASE.replace(/\/$/, '') + '/api/notify/send', {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Notify-Token': NOTIFY_TOKEN },
-          body: JSON.stringify({ to: digits(entry.to), text: entry.text, template: entry.key, ref: entry.ref || '' })
+          body: JSON.stringify({ to: digits(entry.to), text: entry.text, template: entry.key, ref: entry.ref || '', alimtalk: entry.alimtalk || undefined })
         }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
             record(Object.assign(base, { status: (x.ok && x.j && x.j.ok) ? 'sent' : 'failed', reason: (x.j && (x.j.error || x.j.message)) || '' }));
@@ -34639,7 +34783,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (badge) { badge.textContent = s.label; badge.className = 'status-badge ' + (s.mode === 'live' ? 'is-on' : 'is-wait'); }
       host.innerHTML =
         '<div class="sum-row"><span>지금 모드</span><b>' + esc(s.label) + ' · 실제 발송 안 함</b></div>' +
-        '<div class="sum-row"><span>보낼 문자</span><b>' + s.templates + '종 · 예약 5 · 채팅 1 · 관리자 3</b></div>' +
+        '<div class="sum-row"><span>보낼 문자</span><b>' + s.templates + '종 · 카카오 알림톡 7종(검수 중)</b></div>' +
+        '<div class="sum-row"><span>카카오 발신프로필</span><b>' + esc(ALIMTALK.pfid) + '</b></div>' +
         '<div class="sum-row"><span>오늘 기록</span><b>' + s.log.length + '건 (발송 0)</b></div>' +
         '<div class="sum-row"><span>관리자 알림</span><b>' + esc(maskPhone(ADMIN_PHONE)) + '</b></div>';
       var tpl = $('#sms104Templates');
@@ -34649,6 +34794,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           return '<div class="admin-card"><p class="admin-name" style="display:block">' + esc(t.title) + '</p>' +
             '<p class="admin-meta">' + esc(p ? p.text : '') + '</p>' +
             '<p class="fine" style="margin:6px 0 0">받는 사람 ' + esc(t.to === 'admin' ? '관리자' : (t.to === 'teacher' ? '선생님' : (t.to === 'other' ? '대화 상대' : '고객'))) + ' · 실제 발송 전 미리보기</p></div>';
+        }).join('');
+      }
+      var talk = $('#sms104Alimtalk');
+      if (talk) {
+        talk.innerHTML = Object.keys(ALIMTALK.templates).map(function (k) {
+          var t = ALIMTALK.templates[k];
+          return '<div class="admin-card"><p class="admin-name" style="display:block">' + esc(t.name) + ' <span class="fine">' + esc(t.code) + '</span></p>' +
+            '<p class="admin-meta">변수: ' + esc(t.variables.join(' · ')) + ' · 검수 진행 중(발송 안 함)</p></div>';
         }).join('');
       }
       var log = $('#sms104Log');
@@ -34663,7 +34816,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
 
     return { mode: mode, modeLabel: modeLabel, state: state, compose: compose, preview: preview, event: event,
-      chatPing: chatPing, health: health, render: render, log: readLog, templates: TPL, adminPhone: ADMIN_PHONE };
+      chatPing: chatPing, health: health, render: render, log: readLog, templates: TPL, adminPhone: ADMIN_PHONE,
+      alimtalk: ALIMTALK, alimtalkFor: alimtalkFor };
   })();
   try { window.__ttokttokSms104 = TT_SMS104; } catch (e) {}
 
@@ -34679,7 +34833,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       date: (b && b.date) || '', time: (b && b.time) || '', region: (b && b.region) || '',
       customer: (function () { try { return currentAccountName() || '고객'; } catch (e4) { return '고객'; } })(),
       teacher: t ? t.name : String((b && b.teacher) || ''),
-      teacherPhone: (partner && partner.phone) || ''
+      teacherPhone: (partner && partner.phone) || '',
+      address: String((b && (b.address || b.region)) || ''),
+      round: String((b && (b.round || b.passName)) || ''),
+      before: String((b && (b.before || b.prevDateTime)) || ''),
+      canceledAt: String((b && b.canceledAt) || ''),
+      result: String((b && (b.refundText || b.reason)) || ''),
+      summary: String((b && (b.summary || b.title)) || ''),
+      phone: phone, source: String((b && b.source) || '')
     };
   }
 
@@ -38507,15 +38668,135 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!c) return;
     c.ask({
       title: '회원 탈퇴할까요?',
-      desc: '이 기기에 저장된 예약·회차권·일지·상담 기록이 모두 지워져요. 탈퇴 후에는 되돌릴 수 없어요.',
+      desc: '이 기기에 저장된 예약·회차권·일지·상담 기록과 서버에 접수된 예약·지원서·문자 알림 기록이 모두 지워져요. 탈퇴 후에는 되돌릴 수 없어요.',
       note: '결제한 회차권의 남은 횟수와 환불은 고객센터(031-919-8577)로 문의해 주세요.',
       ok: '탈퇴하기',
       danger: true,
       onOk: function () {
+        if (leaveReal()) { openLeave117(); return; }
         try { if (window.__ttWipe98) window.__ttWipe98(); } catch (e) {}
         try { history.replaceState(null, '', location.pathname + '?bye=1&fresh=1'); } catch (e) { location.href = location.pathname + '?bye=1&fresh=1'; return; }
         location.reload();
       }
+    });
+  }
+
+  /* v117 · 회원 탈퇴 진행 시트 — 실서비스(문자 인증)에서는 서버 탈퇴 API를 먼저 부른다. */
+  function leaveReal() { try { return !!(window.__ttAccount117 && window.__ttAccount117.isReal && window.__ttAccount117.isReal()); } catch (e) { return false; } }
+  var LV117 = { busy: false, phone: '', token: '', timer: null };
+  function lvErr(msg) { var e = $('leaveErr117'); if (e) e.textContent = msg || ''; }
+  function lvStatus(msg) { var e = $('leaveModeNote117'); if (e) { e.textContent = msg || ''; e.hidden = !msg; } }
+  function lvClose() {
+    try { if (LV117.timer) { clearInterval(LV117.timer); LV117.timer = null; } } catch (e) {}
+    LV117.busy = false; LV117.token = '';
+    try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#leaveSheet117'); } catch (e) {}
+  }
+  function lvSync() {
+    var real = leaveReal(), code = $('leaveCode117'), go = $('leaveGo117');
+    if (!go) return;
+    if (!real) { go.disabled = LV117.busy; return; }
+    var needCode = !LV117.token;
+    go.disabled = LV117.busy || !LV117.phone || (needCode && String((code && code.value) || '').replace(/[^0-9]/g, '').length !== 6);
+  }
+  function lvFinish() {
+    try { if (LV117.timer) { clearInterval(LV117.timer); LV117.timer = null; } } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + '?bye=1&fresh=1'); } catch (e) { location.href = location.pathname + '?bye=1&fresh=1'; return; }
+    try { location.reload(); } catch (e2) {}
+  }
+  function openLeave117() {
+    var acct = window.__ttAccount117;
+    if (!acct) return;
+    var real = leaveReal();
+    LV117.busy = false; LV117.token = ''; LV117.phone = '';
+    lvErr('');
+    var form = $('leaveOtpForm117'), row = $('leaveCodeRow117'), go = $('leaveGo117'), send = $('leaveSend117'), code = $('leaveCode117'), ph = $('leavePhone117');
+    if (form) form.hidden = !real;
+    if (go) { go.textContent = '탈퇴하기'; go.disabled = false; }
+    if (send) { send.disabled = false; send.textContent = '인증번호 받기'; }
+    if (code) { code.value = ''; code.disabled = false; code.classList.remove('is-error'); }
+    if (!real) {
+      lvStatus('시연·점검 모드에서는 이 기기의 똑똑쌤 기록만 지워요. 실제 서버 기록 삭제는 로그인한 뒤에 할 수 있어요.');
+    } else {
+      LV117.phone = acct.phone ? acct.phone() : '';
+      if (ph) ph.value = LV117.phone ? maskPhone(LV117.phone) : '';
+      if (!LV117.phone) {
+        if (form) form.hidden = true;
+        if (row) row.hidden = true;
+        lvStatus('휴대폰 번호를 찾지 못했어요. 031-919-8577로 연락 주시면 본인 확인 후 계정을 삭제해 드려요.');
+        if (go) go.disabled = true;
+      } else {
+        LV117.token = acct.freshToken ? acct.freshToken() : '';
+        var needCode = !LV117.token;
+        if (row) row.hidden = !needCode;
+        lvStatus(needCode ? '가입할 때 인증한 번호로 본인 확인을 한 뒤 탈퇴해요.' : '방금 확인한 휴대폰 인증으로 바로 탈퇴할 수 있어요.');
+        if (go) go.textContent = needCode ? '인증하고 탈퇴하기' : '탈퇴하기';
+      }
+    }
+    lvSync();
+    try {
+      if (window.__ttokttokSheets) { window.__ttokttokSheets.close('#settingsSheet'); window.__ttokttokSheets.open('#leaveSheet117'); }
+      else { var el = $('leaveSheet117'); if (el) el.classList.add('is-open'); }
+    } catch (e) {}
+  }
+  function leaveSendCode117() {
+    if (LV117.busy || !LV117.phone) return;
+    var acct = window.__ttAccount117; if (!acct) return;
+    LV117.busy = true; lvErr(''); lvSync();
+    var send = $('leaveSend117'); if (send) send.disabled = true;
+    acct.requestOtp(LV117.phone).then(function (res) {
+      LV117.busy = false;
+      lvStatus('인증번호를 ' + maskPhone(LV117.phone) + '로 보냈어요. ' + (res && res.expires_in ? Math.round(res.expires_in / 60) + '분 안에' : '3분 안에') + ' 입력해 주세요.');
+      try { toast('인증번호를 보냈어요. 문자를 확인해 주세요.'); } catch (e) {}
+      var left = Math.max(1, Number((res && res.resend_in) || 60));
+      if (send) { send.disabled = true; send.textContent = '다시 받기 (' + left + ')'; }
+      try { if (LV117.timer) clearInterval(LV117.timer); } catch (e2) {}
+      LV117.timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { clearInterval(LV117.timer); LV117.timer = null; if (send) { send.disabled = false; send.textContent = '다시 받기'; } return; }
+        if (send) send.textContent = '다시 받기 (' + left + ')';
+      }, 1000);
+      lvSync();
+    }).catch(function (err) {
+      LV117.busy = false;
+      if (send) send.disabled = false;
+      lvErr(acct.errorText(err));
+      lvSync();
+    });
+  }
+  function leaveGo117() {
+    if (LV117.busy) return;
+    var acct = window.__ttAccount117; if (!acct) return;
+    lvErr('');
+    if (!leaveReal()) {
+      try { if (window.__ttWipe98) window.__ttWipe98(); } catch (e) {}
+      lvFinish();
+      return;
+    }
+    if (!LV117.phone) { lvErr('휴대폰 번호를 찾지 못했어요. 031-919-8577로 연락 주세요.'); return; }
+    var code = String(($('leaveCode117') && $('leaveCode117').value) || '').replace(/[^0-9]/g, '');
+    var tokenP;
+    if (LV117.token) tokenP = Promise.resolve(LV117.token);
+    else if (code.length === 6) tokenP = acct.verifyOtp(LV117.phone, code).then(function (sess) { return (sess && sess.token) || ''; });
+    else { var er0 = new Error('invalid_code'); er0.code = 'invalid_code'; tokenP = Promise.reject(er0); }
+    LV117.busy = true; lvSync();
+    tokenP.then(function (tok) {
+      if (!tok) { var er = new Error('auth_required'); er.code = 'auth_required'; throw er; }
+      return window.__ttWipe98({ phone: LV117.phone, token: tok });
+    }).then(function (res) {
+      LV117.busy = false;
+      try { window.__ttokttokLeave117 = { ok: true, removed: (res && res.removed) || 0, total: (res && res.server && res.server.total) || 0, at: Date.now() }; } catch (e) {}
+      lvFinish();
+    }).catch(function (err) {
+      LV117.busy = false;
+      lvErr(acct.errorText(err));
+      var c2 = String((err && err.code) || '');
+      if (c2 === 'auth_failed' || c2 === 'auth_required' || c2 === 'code_expired' || c2 === 'no_code' || c2 === 'too_many_attempts') {
+        LV117.token = '';
+        var row = $('leaveCodeRow117'); if (row) row.hidden = false;
+        var ci = $('leaveCode117'); if (ci) ci.value = '';
+        var go = $('leaveGo117'); if (go) go.textContent = '인증하고 탈퇴하기';
+      }
+      lvSync();
     });
   }
 
@@ -38556,6 +38837,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return;
     }
     if (t.closest('#setLeave98')) { askLeave(); return; }
+    if (t.closest('[data-leave-close117]') || t.id === 'leaveSheet117') { lvClose(); return; }
+    if (t.closest('#leaveSend117')) { leaveSendCode117(); return; }
+    if (t.closest('#leaveGo117')) { leaveGo117(); return; }
     if (t.closest('#setNotice98')) {
       try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#settingsSheet'); } catch (er) {}
       /* v102 · 채팅 탭의 공지·안내를 걷어냈으니 설정의 '공지사항'은 알림함을 연다. */
@@ -38574,6 +38858,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!el || !el.id) return;
     if (el.id === 'setInputPhone98') { el.value = fmtPhoneInput(el.value); el.classList.remove('is-error'); }
     if (el.id === 'setInputName98') el.classList.remove('is-error');
+    if (el.id === 'leaveCode117') { el.value = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 6); lvErr(''); lvSync(); }
   }, true);
   window.addEventListener('load', function () {
     try { sync(); } catch (e) {}
@@ -38584,6 +38869,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     } catch (e) {}
   });
   try { window.__ttSettings98 = { sync: sync, openEdit: openEdit, saveEdit: saveEdit, noti: readNoti, version: 'v98' }; } catch (e) {}
+  try { window.__ttLeave117 = { open: openLeave117, send: leaveSendCode117, go: leaveGo117, close: lvClose, version: 'v117' }; } catch (e) {}
 })();
 </script>
 <script>

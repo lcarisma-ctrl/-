@@ -15,7 +15,7 @@ v46에서 만든 이유
 
 단계:
   build     템플릿 → index.html (python3 build.py) + 버전 표기 확인
-  jsdom     app.test.js(APP_PART=1~4) + app.v32~v116 (node)
+  jsdom     app.test.js(APP_PART=1~4) + app.v32~v117 (node)
   e2e       Chromium E2E 흐름 (E2E_ONLY 묶음)
   qa        qa_v24.py 전수 QA (QA_PART=1~7 — 6은 v46 태블릿 768, 7은 v47 1024·1280 다크)
   contrast  contrast_v45.py 라이트·다크 × 375·768·1024·1280
@@ -71,7 +71,8 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v91.test.js", "app.v92.test.js", "app.v93.test.js",
                 "app.v94.test.js", "app.v95.test.js", "app.v96.test.js", "app.v97.test.js",
                 "app.v98.test.js", "app.v104.test.js", "app.v111.test.js", "app.v112.test.js",
-                "app.v116.test.js"]
+                "app.v116.test.js",
+                "app.v117.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",

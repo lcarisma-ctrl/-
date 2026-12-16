@@ -12590,6 +12590,179 @@ def run_v112_flow(p, storage_blocked=False):
     browser.close()
 
 
+def run_v117_flow(p, storage_blocked=False):
+    """v117 · 회원 탈퇴 서버 API 연동(문자 인증 → POST /api/account/delete → 기기 정리) ·
+       카카오 알림톡 7종 매핑(dry_run 유지) · 공개 페이지 링크. 실서버 호출은 page.fetch 스텁으로 가로챈다."""
+    browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
+    tag = "[v117 blocked] " if storage_blocked else "[v117] "
+    base = "file://" + os.path.join(ROOT, "index.html")
+    STUB = r"""() => {
+      window.__calls117 = [];
+      function res(status, obj) { return Promise.resolve({ ok: status < 400, status, text: function () { return Promise.resolve(JSON.stringify(obj)); } }); }
+      window.fetch = function (url, opts) {
+        var u = String(url), rec = { url: u, method: (opts && opts.method) || 'GET', body: (opts && opts.body) || '' };
+        window.__calls117.push(rec);
+        try { sessionStorage.setItem('e2e_calls117', JSON.stringify(window.__calls117)); } catch (e) {}
+        if (u.indexOf('/api/otp/send') !== -1) return res(200, { ok: true, expires_in: 180, resend_in: 60 });
+        if (u.indexOf('/api/otp/verify') !== -1) return res(200, { ok: true, verified: true, token: 'tok_new', expires_in: 1800 });
+        if (u.indexOf('/api/account/delete') !== -1) return res(200, { ok: true, id: 'DL-E2E', total: 3, via: 'token' });
+        return res(404, { ok: false, error: 'not_found' });
+      };
+    }"""
+    SESSION = """(expired) => {
+      const now = Math.floor(Date.now() / 1000);
+      localStorage.setItem('ttokttok_auth_session_v1', JSON.stringify({
+        token: expired ? 'tok_old' : 'tok_fresh', provider: 'otp', phone: '01012345678',
+        user: { id: 'usr_otp_x', phone: '01012345678' },
+        token_expires_at: now + (expired ? -10 : 1800), trust_until: now + 30 * 86400,
+        saved_at: new Date().toISOString()
+      }));
+      localStorage.setItem('other_site_key', 'keep');
+    }"""
+
+    def over(pg):
+        return pg.evaluate("() => Math.round(document.documentElement.scrollWidth - window.innerWidth)")
+
+    # ── 1) 시연 모드 — 설정 계약·공개 페이지 링크·관리자 알림톡 카드 ──
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+    page.goto(URL + "&intro=0&skipTutorial=1")
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    page.evaluate("""() => { const b = document.querySelector('[data-login="customer"]'); if (b) b.click(); }""")
+    page.wait_for_timeout(520)
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(420)
+    note = page.evaluate("""() => { const n = document.getElementById('setAcctNote98'); const as = [...n.querySelectorAll('a')];
+      return { links: as.map(a => a.getAttribute('href')), rows: document.querySelectorAll('#settingsSheet .set-row').length }; }""")
+    ok(tag + "설정 계정 안내에 개인정보·계정삭제 링크(공개 pages/)", note["links"] == [
+        "https://lcarisma-ctrl.github.io/-/pages/privacy.html",
+        "https://lcarisma-ctrl.github.io/-/pages/account-deletion.html"] and note["rows"] == 21, note)
+    page.eval_on_selector("#mpFaqRow", "el => el.click()") if page.is_visible("#mpFaqRow") else page.eval_on_selector("#settingsSheet [data-set-open='#mpFaqRow']", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector('#faqTabs [data-terms="privacy"]', "el => el.click()")
+    page.wait_for_timeout(260)
+    terms = page.inner_text("#termsBody")
+    ok(tag + "약관 요약 개인정보 — 즉시 파기·30일·5년", "즉시 파기하며" in terms and "30일 안에 파기" in terms and "5년 보관합니다" in terms, terms[:120])
+    ok(tag + "약관 요약에 공개 페이지 링크 2개", page.evaluate("""() => [...document.querySelectorAll('#termsBody a')].map(a => a.getAttribute('href')).join(',')""").find("pages/privacy.html") != -1)
+    page.evaluate("() => { window.__ttokttokSheets && window.__ttokttokSheets.close('#faqSheet'); }")
+    page.wait_for_timeout(220)
+    # 관리자 — 문자·알림 화면에 알림톡 7종 카드
+    page.evaluate("""() => { const pill = document.querySelector('#rolePill'); if (pill) pill.click();
+      const b = document.querySelector('#roleSheet [data-role-switch="admin"]'); if (b) b.click(); }""")
+    page.wait_for_timeout(520)
+    page.evaluate("""() => { const a = window.__ttokttokAdm104Api; if (a) { a.tab('tools'); a.open('talk-alert'); } }""")
+    page.wait_for_timeout(420)
+    talk = page.evaluate("""() => { const h = document.getElementById('sms104Alimtalk');
+      return { n: h ? h.querySelectorAll('.admin-card').length : -1, txt: h ? h.textContent : '', all: document.getElementById('adminSms104').textContent }; }""")
+    ok(tag + "관리자 알림톡 7종 카드·PFID·코드", talk["n"] == 7 and "KA01PF2612160125465117VIwgdYkvP3" in talk["all"] and
+       all(c in talk["txt"] for c in ["AHixdUlxeT", "HspbWI87Fw", "0dEFteVmYh", "vAoSCXytsa", "PdUyb9NBkc", "s5wpS6Ngwz", "I7Xqbrw9N1"]), talk["n"])
+    ok(tag + "가로 넘침 0(관리자 알림톡)", over(page) <= 0, over(page))
+    if not storage_blocked:
+        shot(page, "v117_390_admin_alimtalk")
+    ok(tag + "시연 모드 오류 0", not errs, errs[:2])
+    ctx.close()
+
+    if storage_blocked:
+        browser.close()
+        return
+
+    # ── 2) 실서비스 — 유효 토큰이면 문자 인증 없이 서버 삭제 → 기기 정리 ──
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+    real = base + "?intro=0&skipTutorial=1"
+    page.goto(real)
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(320)
+    page.evaluate(SESSION, False)
+    page.reload()
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    ok(tag + "실서비스 세션 복원(로그인 유지)", page.evaluate("() => window.__ttAccount117 && window.__ttAccount117.isReal() && window.__ttAccount117.phone() === '01012345678'"))
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#setLeave98", "el => el.click()")
+    page.wait_for_timeout(360)
+    ok(tag + "탈퇴 확인 시트 — 서버 기록 동반 삭제 안내", page.evaluate("() => document.getElementById('confirmSheet').classList.contains('is-open')") and
+       "서버에 접수된 예약·지원서·문자 알림 기록" in page.inner_text("#confirmDesc") and "되돌릴 수 없어요" in page.inner_text("#confirmDesc"))
+    page.evaluate(STUB)
+    page.eval_on_selector("#confirmOk98", "el => el.click()")
+    page.wait_for_timeout(420)
+    ls = page.evaluate("""() => { const s = document.getElementById('leaveSheet117');
+      return { open: s.classList.contains('is-open'), phone: document.getElementById('leavePhone117').value,
+               codeHidden: document.getElementById('leaveCodeRow117').hidden, go: document.getElementById('leaveGo117').textContent,
+               goOn: !document.getElementById('leaveGo117').disabled }; }""")
+    ok(tag + "탈퇴 진행 시트 — 유효 토큰이면 인증번호 생략", ls["open"] and ls["phone"] == "010-••••-5678" and ls["codeHidden"] and ls["goOn"] and ls["go"] == "탈퇴하기", ls)
+    ok(tag + "가로 넘침 0(탈퇴 시트)", over(page) <= 0, over(page))
+    shot(page, "v117_390_leave_sheet")
+    page.eval_on_selector("#leaveGo117", "el => el.click()")
+    page.wait_for_timeout(700)
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    after = page.evaluate("""() => { const keys = []; for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      return { keys: keys, other: localStorage.getItem('other_site_key'), search: location.search,
+               gate: document.getElementById('entryGate').classList.contains('is-open') || document.getElementById('gateSheet').classList.contains('is-open'),
+               calls: JSON.parse(sessionStorage.getItem('e2e_calls117') || '[]') }; }""")
+    call = after["calls"][0] if after["calls"] else {}
+    ok(tag + "POST /api/account/delete {phone, token}", len(after["calls"]) == 1 and call.get("url", "").endswith("/api/account/delete") and
+       call.get("method") == "POST" and json.loads(call.get("body") or "{}") == {"phone": "01012345678", "token": "tok_fresh"}, after["calls"])
+    personal = ["ttokttok_auth_session_v1", "ttokttok_signup_v1", "ttokttok_saved_accounts_v1", "ttokttok_local_users_v1", "ttokttok_kakao_v1", "ttokttok_phone_v1"]
+    ok(tag + "성공 뒤 기기 정리·로그아웃·bye 화면", not any(k in after["keys"] for k in personal) and
+       after["other"] == "keep" and "bye=1" in after["search"] and after["gate"], [after["keys"], after["search"], after["gate"]])
+    ok(tag + "실서비스 흐름 오류 0", not errs, errs[:2])
+    ctx.close()
+
+    # ── 3) 실서비스 — 만료 토큰이면 문자 인증 → 서버 삭제 ──────────────
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    page = ctx.new_page()
+    errs = []
+    page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
+    page.goto(real)
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(320)
+    page.evaluate(SESSION, True)
+    page.reload()
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#mpSettings", "el => el.click()")
+    page.wait_for_timeout(420)
+    page.eval_on_selector("#setLeave98", "el => el.click()")
+    page.wait_for_timeout(360)
+    page.evaluate(STUB)
+    page.eval_on_selector("#confirmOk98", "el => el.click()")
+    page.wait_for_timeout(420)
+    otp = page.evaluate("""() => ({ row: !document.getElementById('leaveCodeRow117').hidden,
+      goOff: document.getElementById('leaveGo117').disabled, go: document.getElementById('leaveGo117').textContent })""")
+    ok(tag + "만료 토큰 → 인증번호 칸·버튼 잠김", otp["row"] and otp["goOff"] and otp["go"] == "인증하고 탈퇴하기", otp)
+    page.eval_on_selector("#leaveSend117", "el => el.click()")
+    page.wait_for_timeout(420)
+    ok(tag + "인증번호 보냄 안내", "인증번호를 010-••••-5678로 보냈어요" in page.inner_text("#leaveModeNote117"))
+    page.fill("#leaveCode117", "123456")
+    page.wait_for_timeout(160)
+    ok(tag + "6자리 입력 → 버튼 열림", not page.evaluate("() => document.getElementById('leaveGo117').disabled"))
+    page.eval_on_selector("#leaveGo117", "el => el.click()")
+    page.wait_for_timeout(700)
+    page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
+    page.wait_for_timeout(420)
+    after2 = page.evaluate("""() => { const keys = []; for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      return { keys: keys, other: localStorage.getItem('other_site_key'), search: location.search,
+               gate: document.getElementById('entryGate').classList.contains('is-open') || document.getElementById('gateSheet').classList.contains('is-open'),
+               calls: JSON.parse(sessionStorage.getItem('e2e_calls117') || '[]') }; }""")
+    seq = [c.get("url", "").split("/api/")[-1] for c in after2["calls"]]
+    ok(tag + "otp/send → otp/verify → account/delete 순서", seq == ["otp/send", "otp/verify", "account/delete"], seq)
+    ok(tag + "verify 코드·delete 새 토큰", json.loads(after2["calls"][1].get("body") or "{}").get("code") == "123456" and
+       json.loads(after2["calls"][2].get("body") or "{}").get("token") == "tok_new", after2["calls"])
+    ok(tag + "문자 인증 탈퇴 뒤 기기 정리·로그아웃", not any(k in after2["keys"] for k in personal) and
+       after2["other"] == "keep" and "bye=1" in after2["search"] and after2["gate"], [after2["keys"], after2["gate"]])
+    ok(tag + "문자 인증 흐름 오류 0", not errs, errs[:2])
+    ctx.close()
+    browser.close()
+
+
 def main():
     """E2E 전 흐름. E2E_ONLY=v29,v31 처럼 쉼표로 골라 실행할 수 있다(개발·부분 재실행용)."""
     only = [x.strip() for x in os.environ.get("E2E_ONLY", "").split(",") if x.strip()]
@@ -12609,7 +12782,7 @@ def main():
         ("v58", run_v58_flow), ("v59", run_v59_flow), ("v60", run_v60_flow),
         ("v65", run_v65_flow), ("v66", run_v66_flow), ("v67", run_v67_flow), ("v68", run_v68_flow),
         ("v72", run_v72_flow), ("v73", run_v73_flow), ("v74", run_v74_flow), ("v75", run_v75_flow), ("v76", run_v76_flow), ("v77", run_v77_flow), ("v78", run_v78_flow), ("v79", run_v79_flow), ("v87", run_v87_flow), ("v89", run_v89_flow), ("v90", run_v90_flow), ("v93", run_v93_flow),
-        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow), ("v112", run_v112_flow),
+        ("v95", run_v95_flow), ("v96", run_v96_flow), ("v98", run_v98_flow), ("v112", run_v112_flow), ("v117", run_v117_flow),
     ]
     with sync_playwright() as p:
         for name, fn in flows:

@@ -91,9 +91,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v116',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v117',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v116">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v117">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
@@ -176,7 +176,8 @@ async function run() {
   /* v99 · v97~v98(쏘카식 마이페이지·10회권·카카오·설정)에서 파일이 커져 기준을 700KB로 올린다. */
   /* v107 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
   /* v116 · 대표·샘플 프로필 6건(한국어 문구)과 관리자 대표 편집 칸으로 +19KB — 상한을 840KB로 올린다(F1 2,760KiB 안). */
-  ok('F2 index.html v78(1,903,813B) 대비 +840KB 이내(v97~v107·v116 포함)', bytes - 1903813 < 840000, bytes - 1903813);
+  /* v117 · 회원 탈퇴 서버 API 연동(문자 인증 시트)과 카카오 알림톡 7종 매핑으로 +20KB — 상한을 860KB로 올린다(F1 2,760KiB 안). */
+  ok('F2 index.html v78(1,903,813B) 대비 +860KB 이내(v97~v107·v116·v117 포함)', bytes - 1903813 < 860000, bytes - 1903813);
   ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 550500, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');
