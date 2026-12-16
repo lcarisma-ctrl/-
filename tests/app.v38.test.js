@@ -156,8 +156,8 @@ async function run() {
   ok('DD5 내 예약 시트 — "내 예약 · 회차권"·"보유 회차권"', /내 예약 · 회차권/.test(textOf(doc, '#accountSheet')) &&
     /보유 회차권/.test(textOf(doc, '#accountSheet')));
   ok('DD6 내 정보 요약 — "보유 회차권 5회"(v97 2열 요약)', /보유 회차권/.test(textOf(doc, '#screen-mypage')) && (doc.querySelector('#mpPassLeft') || {}).textContent === '5');
-  ok('DD7 일지 진행 "전체 12회차 중 5회차"', /전체 12회차 중 5회차 진행/.test(cleanText(doc)) &&
-    !/회기/.test(cleanText(doc)));
+  /* v119 · 진행률은 예시 숫자(12회차 중 5회차)가 아니라 실제 회차권으로 채운다 */
+  ok('DD7 일지 진행은 회차 표기(예시 숫자 없음)', /회차/.test(cleanText(doc)) && !/회기/.test(cleanText(doc)) && !/12회차 중 5회차/.test(cleanText(doc)));
   ok('DD8 회복 추이 라벨도 회차(누적·전체·최근 5회차)', /<span>누적 회차<\/span>/.test(HTML) &&
     /최근 5회차 · /.test(HTML) && /회복 추이 \(최근 5회차\)/.test(HTML));
   ok('DD9 시드 회차권 이름 "8회권"', /8회권/.test(cleanText(doc)) && !/방문권/.test(cleanText(doc)));
