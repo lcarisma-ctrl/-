@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v119">
+<meta name="app-version" content="v120">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -309,6 +309,7 @@ body.auth64-open.toast-on #gateSheet.auth64 .auth64-body{padding-bottom:calc(108
 .of-field116{margin:10px 0 0}.of-btns116{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.of-note116{margin:8px 0 0}
 .t-avatar img.ph116,.sheet-av img.ph116{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tt117-a{color:var(--ink-link);font-weight:700;text-decoration:underline}
+.as81-histpane{display:none}.as81-histpane.is-open{display:block}.reject-pane{display:none}#rejectSheet.is-open{display:block;position:absolute;inset:0;z-index:3;background:var(--surface);border-radius:26px 26px 0 0;padding:18px 20px;overflow-y:auto}
 </style>
 <body>
 <!-- v49 · 인쇄 머리·꼬리 — 종이에만 보이고, 페이지마다 반복된다(beforeprint에서 문구를 채운다) -->
@@ -1100,19 +1101,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
     </section>
 
-    <!-- ================= 일지 (고객) ================= -->
-    <section class="screen" id="screen-journal" aria-label="일지">
+    <!-- ================= 기록 (고객) ================= -->
+    <section class="screen" id="screen-journal" aria-label="기록">
       <!-- v102 · 머리 한 줄에 제목 + 시점 전환(같은 세그먼트 컴포넌트). 구역 세그먼트는 그 아래 한 줄만 —
            회색 트랙 + 흰 활성인 세그먼트가 두 줄로 쌓여 레이어가 깨지던 것을 없앴다. -->
       <div class="page-head jr102">
         <div class="jr102-row">
-          <h1>방문 일지</h1>
+          <h1>기록</h1>
           <div class="segmented role-switch" id="journalRoleSeg" role="tablist" aria-label="보기 전환">
             <button class="is-on" type="button" data-role="teacher" role="tab" aria-selected="true">선생님 시점</button>
             <button type="button" data-role="guardian" role="tab" aria-selected="false">고객 관점</button>
           </div>
         </div>
-        <p>선생님과 고객이 같은 기록을 봅니다.</p>
+        <p>방문 일지와 회복 기록을 한곳에서 봅니다.</p>
       </div>
 
       <div class="dday-wrap" id="journalDday"></div>
@@ -2753,56 +2754,52 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
    data-kakao87="chat" aria-label="카카오톡 상담" title="카카오톡 상담">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.4 1.45 4.53 3.68 5.88L6 20l3.2-1.9c.9.24 1.84.37 2.8.37 4.97 0 9-3.13 9-7.47S16.97 4 12 4z"/></svg>
 </a>
-<!-- v103 · 환자 상세 — 일정 변경 시트 -->
-<div class="sheet-backdrop" id="tpPatSched103" role="dialog" aria-modal="true" aria-labelledby="tpPatSchedTitle103">
+<!-- v120 · 환자 상세 — 일정 변경 + 고정 스케줄을 한 시트의 두 탭으로 통합(중복 시트 2→1) -->
+<div class="sheet-backdrop" id="tpPat103" role="dialog" aria-modal="true" aria-labelledby="tpPatSchedTitle103">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
     <button class="sheet-close sheet-close-top" type="button" data-tp103-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
-      <p class="d3-step" id="tpPatSchedStep103">일정 변경</p>
-      <h2 class="sheet-title" id="tpPatSchedTitle103">방문 일정</h2>
-      <p class="sheet-desc" id="tpPatSchedCur103">—</p>
-      <h3 class="d3-sec">날짜</h3>
-      <div class="d3-dates" id="tpPatSchedDates103" role="tablist" aria-label="방문 날짜"></div>
-      <h3 class="d3-sec">시간</h3>
-      <div class="d3-slots" id="tpPatSchedSlots103" role="tablist" aria-label="방문 시간"></div>
-      <p class="sheet-note" id="tpPatSchedNote103">일정 변경은 서버 연결 뒤 실제 반영돼요.</p>
+      <div class="segmented seg82" id="tpPat103Tabs" role="tablist" aria-label="일정 변경 · 고정 스케줄">
+        <button class="chip is-on" type="button" data-tp103tab="sched" role="tab" aria-selected="true">일정 변경</button>
+        <button class="chip" type="button" data-tp103tab="repeat" role="tab" aria-selected="false">고정 스케줄</button>
+      </div>
+      <section id="tpPatSchedPane103" data-tp103pane="sched">
+        <p class="d3-step" id="tpPatSchedStep103">일정 변경</p>
+        <h2 class="sheet-title" id="tpPatSchedTitle103">방문 일정</h2>
+        <p class="sheet-desc" id="tpPatSchedCur103">—</p>
+        <h3 class="d3-sec">날짜</h3>
+        <div class="d3-dates" id="tpPatSchedDates103" role="tablist" aria-label="방문 날짜"></div>
+        <h3 class="d3-sec">시간</h3>
+        <div class="d3-slots" id="tpPatSchedSlots103" role="tablist" aria-label="방문 시간"></div>
+        <p class="sheet-note" id="tpPatSchedNote103">일정 변경은 서버 연결 뒤 실제 반영돼요.</p>
+      </section>
+      <section id="tpPatRepeatPane103" data-tp103pane="repeat" hidden>
+        <p class="d3-step">고정 스케줄</p>
+        <h2 class="sheet-title" id="tpPatRepeatTitle103">매주 같은 시간에 방문</h2>
+        <p class="sheet-desc" id="tpPatRepeatWho103">—</p>
+        <h3 class="d3-sec">요일</h3>
+        <div class="d3-week" id="tpPatWeek103" role="group" aria-label="방문 요일">
+          <button type="button" data-wd="1">월</button><button type="button" data-wd="2">화</button>
+          <button type="button" data-wd="3">수</button><button type="button" data-wd="4">목</button>
+          <button type="button" data-wd="5">금</button><button type="button" data-wd="6">토</button>
+          <button type="button" data-wd="0">일</button>
+        </div>
+        <h3 class="d3-sec">시간</h3>
+        <div class="d3-slots" id="tpPatRepeatTimes103" role="tablist" aria-label="방문 시간"></div>
+        <h3 class="d3-sec">회차</h3>
+        <div class="d3-slots" id="tpPatRepeatCount103" role="tablist" aria-label="반복 회차">
+          <button class="slot is-on" type="button" data-rc="4">4회</button>
+          <button class="slot" type="button" data-rc="8">8회</button>
+          <button class="slot" type="button" data-rc="12">12회</button>
+        </div>
+        <div class="d3-preview" id="tpPatRepeatPreview103"></div>
+        <p class="sheet-note">고정 스케줄은 실제 일정에 반영되지 않고, 이미 잡힌 예약과 겹치는지만 확인해요.</p>
+      </section>
     </div>
     <div class="bsheet101-foot">
-      <button class="d3-next" type="button" id="tpPatSchedSave103">이 일정으로 변경</button>
-    </div>
-  </div>
-</div>
-
-<!-- v103 · 환자 상세 — 고정 스케줄(반복 예약) 시트 -->
-<div class="sheet-backdrop" id="tpPatRepeat103" role="dialog" aria-modal="true" aria-labelledby="tpPatRepeatTitle103">
-  <div class="sheet">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <button class="sheet-close sheet-close-top" type="button" data-tp103-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="sheet-scroll">
-      <p class="d3-step">고정 스케줄</p>
-      <h2 class="sheet-title" id="tpPatRepeatTitle103">매주 같은 시간에 방문</h2>
-      <p class="sheet-desc" id="tpPatRepeatWho103">—</p>
-      <h3 class="d3-sec">요일</h3>
-      <div class="d3-week" id="tpPatWeek103" role="group" aria-label="방문 요일">
-        <button type="button" data-wd="1">월</button><button type="button" data-wd="2">화</button>
-        <button type="button" data-wd="3">수</button><button type="button" data-wd="4">목</button>
-        <button type="button" data-wd="5">금</button><button type="button" data-wd="6">토</button>
-        <button type="button" data-wd="0">일</button>
-      </div>
-      <h3 class="d3-sec">시간</h3>
-      <div class="d3-slots" id="tpPatRepeatTimes103" role="tablist" aria-label="방문 시간"></div>
-      <h3 class="d3-sec">회차</h3>
-      <div class="d3-slots" id="tpPatRepeatCount103" role="tablist" aria-label="반복 회차">
-        <button class="slot is-on" type="button" data-rc="4">4회</button>
-        <button class="slot" type="button" data-rc="8">8회</button>
-        <button class="slot" type="button" data-rc="12">12회</button>
-      </div>
-      <div class="d3-preview" id="tpPatRepeatPreview103"></div>
-      <p class="sheet-note">시연 화면이에요. 실제 예약은 만들지 않고, 이미 잡힌 예약과 겹치는지만 확인해요.</p>
-    </div>
-    <div class="bsheet101-foot">
-      <button class="d3-next" type="button" id="tpPatRepeatSave103">고정 스케줄 저장</button>
+      <button class="d3-next" type="button" id="tpPatSchedSave103" data-tp103foot="sched">이 일정으로 변경</button>
+      <button class="d3-next" type="button" id="tpPatRepeatSave103" data-tp103foot="repeat" hidden>고정 스케줄 저장</button>
     </div>
   </div>
 </div>
@@ -3140,13 +3137,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-app-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll" id="appSheetBody"></div>
     <div class="sheet-foot" id="appSheetFoot"></div>
-  </div>
-</div>
+  <!-- v120 · 보완 요청 사유를 지원서 상세(appSheet) 안 패널로 통합(별도 시트 1→0) -->
+  <section id="rejectSheet" class="reject-pane" aria-label="보완 요청 사유">
+    <button class="sheet-close sheet-close-top" type="button" data-reject-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
 
-<div class="sheet-backdrop is-front" id="rejectSheet" role="dialog" aria-modal="true" aria-labelledby="rejectTitle" aria-label="보완 요청 사유">
-  <div class="sheet">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-scroll">
       <h2 class="sheet-title" id="rejectTitle">보완 요청 사유</h2>
       <p class="sheet-desc" id="rejectDesc">어떤 서류를 보완해야 하는지 알려주세요.<br>선생님 모드에 사유가 바로 표시돼요.</p>
       <div class="reject-reasons" id="rejectReasons">
@@ -3162,7 +3156,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-navy" type="button" id="rejectConfirm">보완 요청 보내기</button>
       </div>
       <p class="sheet-note">* 보완 요청을 받은 선생님은 내 정보에서 지원서를 수정해 다시 제출할 수 있어요.</p>
-    </div>
+    
+  </section>
   </div>
 </div>
 
@@ -3348,10 +3343,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <div class="sheet-handle" aria-hidden="true"></div>
     <button class="sheet-close sheet-close-top" type="button" data-as81-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
-      <p class="as81-doc-meta" id="assessKind">첫 방문 · 초기</p>
-      <h2 class="sheet-title" id="assessTitle">초기 평가지</h2>
-      <p class="sheet-desc" id="assessDesc">체크와 슬라이드만으로 1~2분에 끝나요.</p>
-      <div id="as81Form">
+      <div class="segmented seg82 as81-tabs" id="as81Tabs" role="tablist" aria-label="평가지 · 평가 기록">
+        <button class="chip is-on" type="button" data-as81tab="form" role="tab" aria-selected="true">평가지</button>
+        <button class="chip" type="button" data-as81tab="hist" role="tab" aria-selected="false">평가 기록</button>
+      </div>
+      <div id="as81FormPane">
+        <p class="as81-doc-meta" id="assessKind">첫 방문 · 초기</p>
+        <h2 class="sheet-title" id="assessTitle">초기 평가지</h2>
+        <p class="sheet-desc" id="assessDesc">체크와 슬라이드만으로 1~2분에 끝나요.</p>
+<div id="as81Form">
         <div class="field mb-0" id="f-as81Patient">
           <label for="assessPatient">방문 대상</label>
           <select id="assessPatient"></select>
@@ -3429,24 +3429,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-teal" type="button" id="assessSave81">저장하고 고객에게 공유</button>
         <button class="btn btn-ghost" type="button" data-as81-close>나중에</button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- v81 · 평가 기록 · 변화 비교 (고객·선생님) -->
-<div class="sheet-backdrop is-front" id="assessHistorySheet" role="dialog" aria-modal="true" aria-labelledby="assessHistoryTitle">
-  <div class="sheet report-sheet">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <button class="sheet-close sheet-close-top" type="button" data-as81-hist-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="sheet-scroll">
-      <h2 class="sheet-title" id="assessHistoryTitle">평가 기록</h2>
-      <p class="sheet-desc">초기 평가와 추후 평가를 같은 항목으로 비교해요.</p>
-      <div id="as81HistoryBody"></div>
-      <div class="rc-actions">
-        <button class="btn btn-navy" type="button" id="as81HistPrint">인쇄 / PDF 저장</button>
-        <button class="btn btn-ghost" type="button" data-as81-hist-close>닫기</button>
       </div>
-      <p class="sheet-note">가족에게만 공유해 주세요.</p>
+      <section id="assessHistorySheet" class="as81-histpane" aria-label="평가 기록">
+        <h2 class="sheet-title" id="assessHistoryTitle">평가 기록</h2>
+        <p class="sheet-desc">초기 평가와 추후 평가를 같은 항목으로 비교해요.</p>
+        <div id="as81HistoryBody"></div>
+        <div class="rc-actions">
+          <button class="btn btn-navy" type="button" id="as81HistPrint">인쇄 / PDF 저장</button>
+          <button class="btn btn-ghost" type="button" data-as81-hist-close>닫기</button>
+        </div>
+        <p class="sheet-note">가족에게만 공유해 주세요.</p>
+        <div class="mp-list mt-12">
+          <button class="mp-row" type="button" id="mpContractRow81">
+            <span>전자 동의 · 위탁계약</span>
+            <span class="mp-badge" id="mpContractBadge81">서명 전</span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -4147,30 +4147,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 </div>
 
 <!-- v100 · 평가·동의 기록 시트 — 마이페이지 목록은 네 줄로 두고, 두 기록은 여기서 한 번에 -->
-<div class="sheet-backdrop" id="mpRec100Sheet" role="dialog" aria-modal="true" aria-labelledby="mpRec100Title">
-  <div class="sheet">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <button class="sheet-close sheet-close-top" type="button" data-mp100-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="sheet-scroll">
-      <h2 class="sheet-title" id="mpRec100Title">평가 · 동의 기록</h2>
-      <p class="sheet-desc">방문 전후 평가 기록과 전자 동의·위탁계약 서명 상태를 확인해요.</p>
-      <div class="mp-list">
-        <button class="mp-row" type="button" id="mpAssessRow81">
-          <span>평가 기록</span>
-          <span class="mp-badge" id="mpAssessBadge81">0회</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-        <button class="mp-row" type="button" id="mpContractRow81">
-          <span>전자 동의 · 위탁계약</span>
-          <span class="mp-badge" id="mpContractBadge81">서명 전</span>
-          <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
-        </button>
-      </div>
-      <p class="sheet-note">서명한 동의서는 이 기기에 보관되고, 방문 때 선생님이 확인해요.</p>
-    </div>
-  </div>
-</div>
-
 <!-- 알림함 시트 -->
 <div class="sheet-backdrop" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
   <div class="sheet">
@@ -4519,7 +4495,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v119 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v120 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -17192,6 +17168,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     lastBooking = {
       no: no,
+      localNo: no,
       name: bk.name || '',
       phone: bk.phone || '',
       dateIso: bk.dateIso || '',
@@ -17231,10 +17208,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       TT_INTAKE.sendBooking({
         name: bk.name, phone: bk.phone, region: (bk.province + ' ' + bk.district).trim(),
         symptoms: (bk.syms || []).join(', '), wishTime: bk.dateIso ? (bk.dateLabel + ' ' + bk.time) : '',
-        passName: p.name, note: [bk.address || '', (prefObs ? '라이브 참관 희망(추후 오픈)' : ''), (prefShare ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
-      }).then(function (r) { var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; })
+        passName: p.name, localNo: no, dateIso: bk.dateIso || '', time: bk.time || '',
+        note: [bk.address || '', (prefObs ? '라이브 참관 희망(추후 오픈)' : ''), (prefShare ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
+      }).then(function (r) {
+        var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id;
+        /* v120 · 서버 접수번호를 이 기기 예약에 남긴다 — 뒤의 상태 조회·변경 요청이 같은 행을 가리킨다. */
+        try {
+          var rb = (account && account.bookings || []).filter(function (x) { return x && x.no === no; })[0] || account.bookings[0];
+          if (rb && r && r.id) { rb.serverId = r.id; rb.serverStatus = 'received'; rb.serverSyncedAt = TtModel.nowIso(); saveAccount(); }
+        } catch (eSync) {}
+      })
         .catch(function (err) {
           var v = $('#doneServerVal'); if (v) v.textContent = '전송 실패';
+          try { var rbf = (account && account.bookings || []).filter(function (x) { return x && x.no === no; })[0]; if (rbf) { rbf.serverSyncFailed = true; saveAccount(); } } catch (eSyncF) {}
           var box = document.createElement('div');
           box.className = 'intake-fail'; box.id = 'intakeFail80';
           box.innerHTML = '<b>서버로 전송하지 못했어요.</b><p>이 기기에는 저장됐지만 접수는 아직 안 됐어요. 문자로 보내 주세요.</p>' +
@@ -18420,6 +18406,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var staff = (role === 'therapist' || role === 'admin');
     if (seg) seg.hidden = !staff;
     if (journal) journal.classList.toggle('is-guardian', !staff);
+    /* v120 · 고객 화면에는 선생님 입력용 '일지 쓰기' 탭을 두지 않는다 — 읽기 전용 기록으로 연다. */
+    var wtab = $('#journalSub107 [data-js107="write"]');
+    if (wtab) wtab.hidden = !staff;
+    if (!staff) { try { var jb = $('#journalSub107'); if (jb) jb.setAttribute('data-sub', 'read'); } catch (e120) {} }
     $$('.role-switch button').forEach(function (b) {
       var on = staff ? b.getAttribute('data-role') === 'teacher' : b.getAttribute('data-role') === 'guardian';
       b.classList.toggle('is-on', on);
@@ -23459,7 +23449,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var rejectReason = '';
 
   function openRejectSheet(id) {
-    closeAppSheet();
+    /* v120 · 보완 요청은 #appSheet 안 패널이다 — 지원서 시트는 닫지 않고 그 안에 겹쳐 띄운다. */
+    var ap = $('#appSheet');
+    if (ap && !ap.classList.contains('is-open')) { try { openAppSheet(id); } catch (e0) {} }
     rejectTarget = id;
     rejectReason = '';
     var memo = $('#rejectMemo');
@@ -23476,7 +23468,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $('#rejectSheet').classList.remove('is-open');
     syncBodyState();
   }
-
   function confirmReject() {
     if (!rejectTarget) return;
     var reason = rejectReason || ($('#rejectMemo') ? $('#rejectMemo').value.trim() : '');
@@ -23580,6 +23571,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function closeAppSheet() {
     var sh = $('#appSheet');
     if (!sh) return;
+    var rj = $('#rejectSheet'); if (rj) rj.classList.remove('is-open');
     sh.classList.remove('is-open');
     syncBodyState();
   }
@@ -23698,7 +23690,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (e.target.closest('#rejectCancel')) { closeRejectSheet(); return; }
     if (e.target.closest('#rejectConfirm')) { confirmReject(); return; }
-    if (e.target.id === 'rejectSheet') closeRejectSheet();
+    if (e.target.closest('[data-reject-close]')) { closeRejectSheet(); return; }
   });
 
   /* v17 · 배정 후보 선생님 선택값 기억(카드가 다시 그려져도 유지) */
@@ -23868,7 +23860,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
-    '#accountSheet', '#roleSheet', '#settingsSheet', '#guideSheet', '#teacherSheet', '#gateSheet', '#regionSheet'];
+    '#accountSheet', '#roleSheet', '#settingsSheet', '#guideSheet', '#teacherSheet', '#gateSheet', '#regionSheet', '#tpPat103', '#assessSheet'];
   function topOpenDialog() {
     for (var i = 0; i < DIALOG_ORDER.length; i++) {
       var el = $(DIALOG_ORDER[i]);
@@ -24641,6 +24633,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       setTimeout(function () { try { startBooking(resume); } catch (e) {} }, 260);
     }
     try { window.__ttokttokAuth61 = { loggedIn: true, phone: phone, name: name, role: rk, uid: (SU.session && SU.session.user && SU.session.user.id) || '' }; } catch (e) {}
+    /* v120 · 로그인 직후 서버에서 내 접수·예약 상태를 받아 이 기기 예약에 맞춘다. */
+    setTimeout(function () { try { if (window.__ttIntakeSync120) window.__ttIntakeSync120(); } catch (eSyncL) {} }, 800);
   }
   /* 새로고침·재방문 — 저장한 세션을 확인하고, 만료됐으면 조용히 갱신한다. */
   /* 모드에 맞게 시트 안 칸을 정리한다 — 시연 경로와 문자 인증 경로의 초점 대상이 겹치지 않게. */
@@ -27972,6 +27966,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     saveAccount();
     renderAccount();
     renderManage();
+    /* v120 · 서버에 접수된 예약이면 일정 변경을 서버에도 알린다(같은 행을 유지) */
+    try { if (b.serverId) TT_INTAKE.change(b.serverId, 'reschedule', { date: b.dateIso, time: b.time, wishTime: (b.date || '') + ' ' + (b.time || '') }); } catch (eChg) {}
     var key = chatKeyOf(b.teacherId || 'park');
     var thread = chatStore[key] || (chatStore[key] = []);
     thread.push({ id: TtModel.newId('chatMessage'), from: 'teacher', text: '[일정 변경] ' + dt.label + ' (' + dt.day + ') ' + manageCtx.time + '로 변경되었습니다.', at: nowHM(), createdAt: TtModel.nowIso() });
@@ -28042,6 +28038,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!tr.ok) { toast(tr.message); return; }
     applyCancelEffects(b, q);
     saveAccount();
+    /* v120 · 서버에 접수된 예약이면 취소도 서버에 알린다 */
+    try { if (b.serverId) TT_INTAKE.change(b.serverId, 'cancel', { reason: q.label }); } catch (eChc) {}
     renderAccount();
     renderManage();
     toast(refund > 0 ? '예약을 취소했어요. ' + won(refund) + ' 환불 예정' : '예약을 취소했어요.');
@@ -28064,7 +28062,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { nb = bcalNextBooking(); } catch (e) { nb = null; }
     if (nb) {
       var tl = bcalTeacherLine(nb);
-      if (meta) meta.textContent = [nb.date || '', nb.time || '', tl.name ? (tl.name + ' 선생님') : '선생님 배정 전', nb.region || ''].filter(Boolean).join(' · ');
+      /* v120 · 날짜는 요일을 붙여 표기한다(11.28 (토)) — v51 표기 규칙 */
+      var dtxt = '';
+      try { dtxt = (nb.dateIso && TtModel.fmt && TtModel.fmt.dateShort) ? TtModel.fmt.dateShort(nb.dateIso) : [nb.date || '', nb.day ? '(' + nb.day + ')' : ''].filter(Boolean).join(' '); } catch (eD119) { dtxt = nb.date || ''; }
+      if (meta) meta.textContent = [dtxt, nb.time || '', tl.name ? (tl.name + ' 선생님') : '선생님 배정 전', nb.region || ''].filter(Boolean).join(' · ');
     } else {
       var done = 0;
       try { done = (account.bookings || []).filter(function (b) { return bcalStatus(b) === 'done'; }).length; } catch (e) { done = 0; }
@@ -32939,9 +32940,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         : '같은 항목으로 다시 재어 초기 평가와 변화를 비교해요. 1~2분이면 끝나요.';
       if (k) k.textContent = effective === 'init' ? '첫 방문 · 초기' : '추후 평가 · ' + (records().filter(function (r) { return samePatient(r.patient, name); }).length + 1) + '회차';
       renderForm();
+      showAssessPane81('form');
       openSheetEl('#assessSheet');
       try { window.__ttokttokAssess81open = { kind: effective, patient: name }; } catch (e) {}
       return st;
+    }
+    /* v120 · 평가지 입력과 평가 기록을 한 시트(#assessSheet)의 두 탭으로 통합 */
+    function showAssessPane81(which) {
+      var hist = which === 'hist';
+      var tabs = $('#as81Tabs');
+      if (tabs) Array.prototype.forEach.call(tabs.querySelectorAll('[data-as81tab]'), function (b) {
+        var on = b.getAttribute('data-as81tab') === (hist ? 'hist' : 'form');
+        b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var fp = $('#as81FormPane'); if (fp) fp.hidden = hist;
+      var hp = $('#assessHistorySheet'); if (hp) hp.classList.toggle('is-open', hist);
+    }
+    function closeAssessSheet81() {
+      var hp = $('#assessHistorySheet'); if (hp) hp.classList.remove('is-open');
+      closeSheetEl('#assessSheet');
     }
     function chipHtml(label, on, attr, val) {
       return '<button class="pick' + (on ? ' is-on' : '') + '" type="button" ' + attr + '="' + esc(val) + '" aria-pressed="' + (!!on) + '">' + esc(label) + '</button>';
@@ -33020,7 +33037,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       list.unshift(rec);
       write(AS_KEY, list);
       st = null;
-      closeSheetEl('#assessSheet');
+      closeAssessSheet81();
       renderAll();
       toast(got > 0 ? ('평가지 저장 · 고객에게 공유했어요. ' + pts(got) + ' 적립') : '평가지 저장 · 고객에게 공유했어요.');
       var out = { ok: true, id: rec.id, kind: kind, round: rec.round, patient: name, scores: rec.scores, points: got };
@@ -33155,9 +33172,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* ----- 평가 기록 시트 ----- */
     var histPatient = '';
     function openHistory(name) {
-      histPatient = name || currentPatient();
+      histPatient = name || (records()[0] && records()[0].patient) || currentPatient();
       renderHistory(histPatient);
-      openSheetEl('#assessHistorySheet');
+      showAssessPane81('hist');
+      openSheetEl('#assessSheet');
       try { window.__ttokttokAssess81history = { patient: DEMO_PATIENT, count: records().length }; } catch (e) {}
     }
     function renderHistory(name) {
@@ -33558,8 +33576,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest('[data-as81-close]')) { e.preventDefault(); closeSheetEl('#assessSheet'); return; }
-      if (t.closest('[data-as81-hist-close]')) { e.preventDefault(); closeSheetEl('#assessHistorySheet'); return; }
+      if (t.closest('#as81Tabs [data-as81tab]')) { e.preventDefault(); showAssessPane81(t.closest('[data-as81tab]').getAttribute('data-as81tab')); if (t.closest('[data-as81tab]').getAttribute('data-as81tab') === 'hist') renderHistory(histPatient); return; }
+      if (t.closest('[data-as81-close]')) { e.preventDefault(); closeAssessSheet81(); return; }
+      if (t.closest('[data-as81-hist-close]')) { e.preventDefault(); closeAssessSheet81(); return; }
       if (t.closest('[data-as81-ct-close]')) { e.preventDefault(); closeSheetEl('#contractSheet'); return; }
 
       var zone = t.closest('[data-as81-zone]');
@@ -34115,9 +34134,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       return out;
     }
+    /* v120 · 일정 변경·고정 스케줄을 한 시트(#tpPat103)의 두 탭으로 통합했다. */
+    function showTab103(which) {
+      var on = which === 'repeat' ? 'repeat' : 'sched';
+      var tabs = $('#tpPat103Tabs');
+      if (tabs) Array.prototype.forEach.call(tabs.querySelectorAll('[data-tp103tab]'), function (b) {
+        var v = b.getAttribute('data-tp103tab') === on;
+        b.classList.toggle('is-on', v); b.setAttribute('aria-selected', v ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#tpPat103 [data-tp103pane]'), function (el) { el.hidden = el.getAttribute('data-tp103pane') !== on; });
+      Array.prototype.forEach.call(document.querySelectorAll('#tpPat103 [data-tp103foot]'), function (el) { el.hidden = el.getAttribute('data-tp103foot') !== on; });
+    }
     function openSched() {
-      var sheet = $('#tpPatSched103');
+      var sheet = $('#tpPat103');
       if (!sheet) return;
+      showTab103('sched');
       var r = rows().filter(function (x) { return x.name === cur; })[0] || {};
       var curEl = $('#tpPatSchedCur103');
       if (curEl) curEl.textContent = mask(cur || '') + ' · 다음 방문 ' + nextText(r);
@@ -34150,8 +34181,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       box.classList.toggle('is-warn', !!conflicts);
     }
     function openRepeat() {
-      var sheet = $('#tpPatRepeat103');
+      var sheet = $('#tpPat103');
       if (!sheet) return;
+      showTab103('repeat');
       var who = $('#tpPatRepeatWho103');
       if (who) who.textContent = mask(cur || '') + ' 님 고정 스케줄';
       var wv = $('#tpPatWeek103');
@@ -34202,7 +34234,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           return;
         }
       }
-      if (t.closest('[data-tp103-close]') || t.id === 'tpPatSched103' || t.id === 'tpPatRepeat103') {
+      var tab103 = t.closest('[data-tp103tab]');
+      if (tab103) {
+        e.preventDefault();
+        showTab103(tab103.getAttribute('data-tp103tab'));
+        if (tab103.getAttribute('data-tp103tab') === 'repeat') repeatPreview();
+        return;
+      }
+      if (t.closest('[data-tp103-close]') || t.id === 'tpPat103') {
         e.preventDefault();
         var sh = t.closest('.sheet-backdrop');
         if (sh) sh.classList.remove('is-open');
@@ -34246,14 +34285,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (t.closest('#tpPatSchedSave103')) {
         e.preventDefault();
         toast('시연 화면이라 실제 일정은 바뀌지 않아요. (' + mask(cur || '') + ' · ' + st.date.slice(5).replace('-', '.') + ' ' + (st.time || '시간 미선택') + ')');
-        var s1 = $('#tpPatSched103'); if (s1) s1.classList.remove('is-open');
+        var s1 = $('#tpPat103'); if (s1) s1.classList.remove('is-open');
         return;
       }
       if (t.closest('#tpPatRepeatSave103')) {
         e.preventDefault();
         var wdName = st.wd.slice().sort().map(function (n2) { return ['일', '월', '화', '수', '목', '금', '토'][n2]; }).join('·');
         toast('시연 화면이라 실제 예약은 만들지 않아요. (매주 ' + (wdName || '-') + ' ' + st.time2 + ' · ' + st.count + '회)');
-        var s2 = $('#tpPatRepeat103'); if (s2) s2.classList.remove('is-open');
+        var s2 = $('#tpPat103'); if (s2) s2.classList.remove('is-open');
         return;
       }
     }, true);
@@ -34874,7 +34913,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return CUR;
     }
 
-    return { render: render, open: open, close: close, tab: tab, current: function () { return CUR; }, isOpen: isOpen, data: data };
+    /* v120 · 옛 E2E·검증 스크립트 호환 — 구역 id 가 속한 카드를 열어 준다(없으면 false) */
+    function reveal(sel) {
+      if (!sel) return false;
+      var id = String(sel).charAt(0) === '#' ? String(sel) : ('#' + String(sel));
+      var tabs = ['today', 'sched', 'cs', 'settle', 'tools'];
+      var d = data();
+      for (var ti = 0; ti < tabs.length; ti++) {
+        var list = cards(tabs[ti], d);
+        for (var i = 0; i < list.length; i++) {
+          if ((list[i].sel || []).indexOf(id) !== -1) {
+            if (tabs[ti] !== CUR) { try { SEG88.apply('admin', tabs[ti]); } catch (e1) {} CUR = tabs[ti]; render(CUR); }
+            return open(list[i].k).ok !== false;
+          }
+        }
+      }
+      return false;
+    }
+
+    return { render: render, open: open, close: close, tab: tab, current: function () { return CUR; }, isOpen: isOpen, data: data, reveal: reveal };
   })();
   try { window.__ttokttokAdm104Api = ADM104; } catch (e) {}
 
@@ -37136,8 +37193,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('#mpBell97') || t.closest('#tp97Bell')) { e.preventDefault(); try { $('#mpNotifRow').click(); } catch (er) {} return; }
     if (t.closest('#tp97Settings')) { e.preventDefault(); try { $('#mpSettings').click(); } catch (er) {} return; }
     if (t.closest('#mpProfile97') || t.closest('#tp97Profile') || t.closest('#tp97Name')) { e.preventDefault(); return; }
-    if (t.closest('#mpRec100')) { e.preventDefault(); try { openSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
-    if (t.closest('[data-mp100-close]') || t.id === 'mpRec100Sheet') { e.preventDefault(); try { closeSheetEl('#mpRec100Sheet'); } catch (er) {} return; }
+    /* v120 · 중간 메뉴 시트(mpRec100Sheet)를 없앴다 — 바로 평가 기록(계약 행 포함)을 연다 */
+    if (t.closest('#mpRec100')) { e.preventDefault(); try { if (window.__ttokttokV81 && window.__ttokttokV81.openHistory) window.__ttokttokV81.openHistory(); } catch (er) {} return; }
     if (t.closest('#mp97Cs') || t.closest('#mpCsRow101')) { e.preventDefault(); try { showTab('cs'); window.scrollTo(0, 0); } catch (er) {} return; }
     if (t.closest('#csBack101')) { e.preventDefault(); try { showTab('mypage'); } catch (er2) {} return; }
     if (t.closest('#mp97Notice') || t.closest('#tp97Notice')) { e.preventDefault(); try { toast('공지는 채팅 탭의 공지·안내에서 볼 수 있어요.'); showTab('chat'); } catch (er) {} return; }
@@ -37375,6 +37432,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         .then(function (d) { try { window.__ttokttokIntake80 = { ok: true, id: d.id, kind: kind }; } catch (e) {} return d; });
     }
     function adminToken() { try { return (TT_ADMIN.stored() || {}).token || ''; } catch (e) { return ''; } }
+    /* v120 · 본인 세션(OTP 로그인)으로 내 접수·예약 상태를 서버에서 읽고, 취소·일정 변경을 서버에 보낸다. */
+    function userToken() { try { return (TT_AUTH && TT_AUTH.token) ? String(TT_AUTH.token() || '') : ''; } catch (e) { return ''; } }
+    function userPhone() {
+      try { var s = (TT_AUTH && TT_AUTH.session) ? TT_AUTH.session() : null; if (s && s.phone) return String(s.phone); } catch (e) {}
+      try { if (window.__ttGetAccount82) { var a = window.__ttGetAccount82(); if (a && a.profile && a.profile.phone) return String(a.profile.phone); } } catch (e2) {}
+      return '';
+    }
+    function mine() {
+      var tok = userToken(), ph = userPhone();
+      if (!tok || !ph) return Promise.resolve({ ok: false, items: [] });
+      if (isTestEnv()) return Promise.resolve({ ok: true, synthetic: true, items: [], count: 0 });
+      return post('/api/intake/mine', { phone: ph, token: tok }).catch(function () { return { ok: false, items: [] }; });
+    }
+    function change(id, action, opts) {
+      opts = opts || {};
+      var tok = userToken(), ph = userPhone();
+      if (!tok || !ph || !id) return Promise.resolve({ ok: false, error: 'no_session' });
+      if (isTestEnv()) return Promise.resolve({ ok: true, synthetic: true, id: id, status: action === 'cancel' ? 'canceled' : 'rescheduled' });
+      return post('/api/intake/change', Object.assign({ phone: ph, token: tok, id: id, action: action }, opts)).catch(function () { return { ok: false }; });
+    }
     function list() {
       var t = adminToken();
       if (!t) return Promise.resolve({ ok: false, items: [] });
@@ -37386,8 +37463,60 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!t) return Promise.resolve({ ok: false });
       return post('/api/intake/status', { kind: kind, id: id, status: status }, { 'X-Admin-Token': t }).catch(function () { return { ok: false }; });
     }
-    return { sendBooking: function (p) { return send('booking', p); }, sendTeacher: function (p) { return send('teacher', p); }, list: list, setStatus: setStatus, isTestEnv: isTestEnv };
+    return { sendBooking: function (p) { return send('booking', p); }, sendTeacher: function (p) { return send('teacher', p); }, list: list, setStatus: setStatus, isTestEnv: isTestEnv,
+      mine: mine, change: change, syncMine: function () { try { return window.__ttIntakeSync120 ? window.__ttIntakeSync120() : Promise.resolve({ ok: false }); } catch (e) { return Promise.resolve({ ok: false }); } } };
   })();
+
+  /* v120 · 서버 접수 상태를 이 기기 예약에 반영한다(로그인 직후·앱 시작 때).
+     서버 행은 localNo(앱 예약번호) 또는 serverId 로 찾고, 상태가 다르면 상태기계로 옮긴다(actor=operator). */
+  function mapServerStatus120(s) {
+    return ({ received: 'received', contacted: 'received', assigned: 'assigned', confirmed: 'confirmed',
+      rescheduled: 'rescheduled', canceled: 'canceled', done: 'completed', completed: 'completed', no_show: 'no_show' })[String(s || '')] || '';
+  }
+  var __ttIntakeSyncing120 = false;
+  window.__ttIntakeSync120 = function () {
+    if (__ttIntakeSyncing120) return Promise.resolve({ ok: false, busy: true });
+    __ttIntakeSyncing120 = true;
+    return TT_INTAKE.mine().then(function (d) {
+      __ttIntakeSyncing120 = false;
+      if (!d || !d.ok || !Array.isArray(d.items) || !d.items.length) return { ok: false, updated: 0, count: 0 };
+      var list = (account && account.bookings) || [];
+      var updated = 0;
+      d.items.forEach(function (it) {
+        if (!it || it.kind !== 'booking') return;
+        var b = list.filter(function (x) {
+          if (!x) return false;
+          if (x.serverId && x.serverId === it.id) return true;
+          return !!(x.no && it.localNo && x.no === it.localNo);
+        })[0];
+        if (!b) return;
+        var before = [b.status, b.dateIso || '', b.time || '', b.teacher || ''].join('|');
+        b.serverId = it.id;
+        b.serverStatus = it.status;
+        b.serverUpdatedAt = it.updatedAt || it.receivedAt || '';
+        var mapped = mapServerStatus120(it.status);
+        if (mapped && mapped !== b.status) {
+          var tr = null;
+          try { tr = TtModel.transitionReservation(b, mapped, { actor: 'operator', reason: '서버 접수 상태 반영' }); } catch (eT) { tr = null; }
+          if (!tr || !tr.ok) b.status = mapped;
+        }
+        if (it.date && it.time && (b.dateIso !== it.date || b.time !== it.time)) {
+          var dd = String(it.date).split('-');
+          if (dd.length === 3) { b.dateIso = it.date; b.date = Number(dd[1]) + '.' + dd[2]; }
+          b.time = it.time;
+        }
+        if (it.teacher) b.teacher = it.teacher;
+        if (before !== [b.status, b.dateIso || '', b.time || '', b.teacher || ''].join('|')) updated++;
+      });
+      if (updated) {
+        try { saveAccount(); } catch (eS) {}
+        try { renderAccount(); } catch (eR) {}
+        try { if (window.__ttokttokHome81) window.__ttokttokHome81.render(); } catch (eH) {}
+      }
+      try { window.__ttIntakeSyncResult120 = { at: new Date().toISOString(), updated: updated, count: d.items.length }; } catch (eW) {}
+      return { ok: true, updated: updated, count: d.items.length };
+    }).catch(function () { __ttIntakeSyncing120 = false; return { ok: false, updated: 0 }; });
+  };
 
   /* ===================================================================
      v80 · 대표 관리자 모드 (TT_ADMIN) — OTP 서버가 서명한 admin_token 으로만
@@ -37585,7 +37714,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   /* v105 · 역할 전환(setRole)에서도 콘솔을 다시 그린다 — 이 함수는 이 블록 안에 있어 밖에서 보이지 않는다 */
   try { window.__renderAdminAll80_105 = renderAdminAll80; } catch (e105x) {}
-  var INTAKE_STATUS_LABEL80 = { received: '접수', contacted: '연락 완료', assigned: '배정 완료', done: '처리 완료', canceled: '취소' };
+  var INTAKE_STATUS_LABEL80 = { received: '접수', contacted: '연락 완료', assigned: '배정 완료', done: '처리 완료', canceled: '취소', confirmed: '확정', rescheduled: '변경 요청', completed: '방문 완료', no_show: '노쇼' };
   function renderIntake80() {
     var box = $('#adminIntake80'); if (!box) return;
     var sub = $('#adminIntakeSub80');
@@ -37656,8 +37785,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (t.closest('#retryIntake80')) {
       e.preventDefault();
       var lb = lastBooking || {};
-      TT_INTAKE.sendBooking({ name: lb.name || '', phone: lb.phone || '', region: lb.region || '', symptoms: '', wishTime: (lb.dateLabel || '') + ' ' + (lb.time || ''), passName: lb.passName || '', note: '' })
-        .then(function (r) { var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; var box = $('#intakeFail80'); if (box) box.remove(); toast('예약이 서버로 접수됐어요.'); })
+      TT_INTAKE.sendBooking({ name: lb.name || '', phone: lb.phone || '', region: lb.region || '', symptoms: '', wishTime: (lb.dateLabel || '') + ' ' + (lb.time || ''), passName: lb.passName || '', localNo: lb.no || lb.localNo || '', dateIso: lb.dateIso || '', time: lb.time || '', note: '' })
+        .then(function (r) {
+          var v = $('#doneServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; var box = $('#intakeFail80'); if (box) box.remove(); toast('예약이 서버로 접수됐어요.');
+          try { var rb = (account && account.bookings || []).filter(function (x) { return x && (x.no === (lb.no || lb.localNo)); })[0] || account.bookings[0]; if (rb && r && r.id) { rb.serverId = r.id; rb.serverStatus = 'received'; rb.serverSyncedAt = TtModel.nowIso(); delete rb.serverSyncFailed; saveAccount(); } } catch (eSR) {}
+        })
         .catch(function () { toast('다시 전송하지 못했어요. 문자로 보내 주세요.'); });
       return;
     }
@@ -37686,11 +37818,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { window.__ttGrade82 = TT_GRADE; } catch (e) {}
     window.__ttokttokRules80open = TT_RULES.open;
     window.__ttokttokAdmin80 = { isAdmin: TT_ADMIN.isAdmin, state: TT_ADMIN.state, adopt: TT_ADMIN.adopt, verify: TT_ADMIN.verify, leave: TT_ADMIN.leave };
-    window.__ttokttokIntake80api = { booking: TT_INTAKE.sendBooking, teacher: TT_INTAKE.sendTeacher, list: TT_INTAKE.list };
+    window.__ttokttokIntake80api = { booking: TT_INTAKE.sendBooking, teacher: TT_INTAKE.sendTeacher, list: TT_INTAKE.list,
+      mine: TT_INTAKE.mine, change: TT_INTAKE.change, syncMine: TT_INTAKE.syncMine };
   } catch (e) { try { window.__ttokttokHookError80 = String(e && e.message || e); } catch (x) {} }
   try {
     setTimeout(function () { try { TT_ADMIN.verify(); } catch (e) {} }, 900);
     setTimeout(function () { try { TT_ADMIN.syncUI(); } catch (e) {} }, 1200);
+    setTimeout(function () { try { if (TT_AUTH && TT_AUTH.token && TT_AUTH.token() && window.__ttIntakeSync120) window.__ttIntakeSync120(); } catch (e) {} }, 1600);
   } catch (e) {}
 
 

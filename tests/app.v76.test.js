@@ -92,9 +92,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v119',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v120',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v119">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v120">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
@@ -103,7 +103,7 @@ async function run() {
   /* v107 — 접기(`더 보기`) UI가 11화면에 붙어 여유가 줄었다. 상한(540,000)은 그대로 두고 여유 기준만 2,000자로 낮춘다. */
   // v110 · 상한 546,000 → 550,000(상단 내비·작은 화면 시작 화면 절). 여유 2,000자는 그대로 본다.
   // v110 · 상한 550,000 → 549,000(시작 화면 높이 수납 2단·찾기 상세 열 높이·낮은 화면 여백). 여유 2,000자 유지.
-  ok('B2 예산 여유 2,000자 이상(v110 상단 내비 · 상한 550,500)', 550500 - STYLE.length >= 2000, 550500 - STYLE.length);
+  ok('B2 예산 여유 1,500자 이상(v110 상단 내비 · v120 통합 시트 CSS · 상한 550,500)', 550500 - STYLE.length >= 1500, 550500 - STYLE.length);
   // v92 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
   // v107 · 찾기 왼쪽 패널 정렬 칩 겹침 수정으로 @media 1개 추가(170 → 171)
   // v108 · 탭바 높이(1024) · 찾기 2열(1280) 절이 붙어 173
@@ -178,7 +178,7 @@ async function run() {
   /* v107 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
   /* v116 · 대표·샘플 프로필 6건(한국어 문구)과 관리자 대표 편집 칸으로 +19KB — 상한을 840KB로 올린다(F1 2,760KiB 안). */
   /* v118 · 회원 탈퇴·알림톡 매핑 +20KB, v119 · 개인정보 보관 기간 모듈·보안 정리 +7KB — 상한을 870KB로 올린다(F1 2,780KiB 안). */
-  ok('F2 index.html v78(1,903,813B) 대비 +870KB 이내(v97~v107·v116~v119 포함)', bytes - 1903813 < 870000, bytes - 1903813);
+  ok('F2 index.html v78(1,903,813B) 대비 +890KB 이내(v97~v107·v116~v120 포함)', bytes - 1903813 < 890000, bytes - 1903813);
   ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 550500, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

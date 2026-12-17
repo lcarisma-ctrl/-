@@ -67,7 +67,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v119">/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v120">/.test(HTML));
   ok('V81-02 규칙 페이지 v82 표기', /요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */
@@ -88,7 +88,7 @@ async function run() {
   ok('V81-16 초기 대비 변화 표시(통증 -3·움직임 +3)', /통증 정도4\/10-3/.test(gtext) && /움직임·관절가동6\/10\+3/.test(gtext), gtext.slice(0, 90));
   ok('V81-17 기록 횟수 표시', /기록 2회/.test(gtext));
   ok('V81-18 선생님 평가지 카드 목록', /최근 기록/.test(a.text('#as81TeacherList')));
-  ok('V81-19 내 정보 평가·계약 행', !!a.$('#mpAssessRow81') && !!a.$('#mpContractRow81') && /2회/.test(a.text('#mpAssessBadge81')));
+  ok('V81-19 내 정보 평가·계약 행', !!a.$('#mpRec100') && !!a.$('#mpContractRow81') && /2회/.test(a.text('#mpRec100State') || a.text('#mpRec100')));
 
   /* ── 2) 입력 → 저장 → 포인트 ──────────────────────────────── */
   a.click(a.$('#as81FollowBtn'));

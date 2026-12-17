@@ -139,7 +139,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v119', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v51', ($('meta[name="app-version"]') || {}).content === 'v120', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 표기 훅 있음', !!w.__ttokttokModel.fmt && w.__ttokttokModel.fmt.version === 'v51');
   ok('A4 제스처 훅 있음', !!w.__ttokttokSheets51 && w.__ttokttokSheets51.version === 'v51');
@@ -296,7 +296,7 @@ async function run() {
   ok('D18 시트가 없을 때 기록 0', w.__ttokttokSheets51.history().pushed === 0, w.__ttokttokSheets51.history());
 
   /* 모든 시트·모달: 바깥 탭이면 닫히고, 시트 안을 누르면 닫히지 않는다 */
-  const ALL_SHEETS = ['#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#rejectSheet', '#appSheet',
+  const ALL_SHEETS = ['#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#chatSheet', '#appSheet',
     '#reviewSheet', '#manageSheet', '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet',
     '#paySheet', '#notifSheet', '#couponSheet', '#accountSheet', '#roleSheet', '#guideSheet', '#teacherSheet',
     '#gateSheet', '#regionSheet'];
@@ -313,7 +313,7 @@ async function run() {
     await sleep(90);
     if (el.classList.contains('is-open')) notClosed.push(id);
   }
-  ok('D19 검사한 시트·모달 22종이 모두 있다', missing.length === 0, missing);
+  ok('D19 검사한 시트·모달 21종이 모두 있다', missing.length === 0, missing);
   ok('D20 시트 안을 눌러 닫힌 곳 0', closedByInside.length === 0, closedByInside);
   ok('D21 바깥 탭으로 닫히지 않은 시트 0', notClosed.length === 0, notClosed);
   ok('D22 검사 뒤 시트가 모두 닫혀 있다', $$('.sheet-backdrop.is-open, .backdrop.is-open').length === 0,
