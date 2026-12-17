@@ -8846,6 +8846,10 @@ def run_v60_flow(p, storage_blocked=False):
     open_admin(page)
     page.wait_for_timeout(400)
     admin_tab(page, "sched")
+    # v121 · 계약 현행화: v104 관리자 5탭 드릴다운 뒤 콜백 큐는 '전체 일정' 카드를 열어야 화면에 있다.
+    # 옛 계약은 카드를 열지 않고 is_visible만 봐서 늘 실패했다(행은 3개로 정상).
+    page.evaluate("() => { try { window.__ttokttokAdm104Api.reveal('adminCallbackSec'); } catch (e) {} }")
+    page.wait_for_timeout(450)
     ok(tag + "관리자 콜백 섹션·행 3개", page.is_visible("#adminCallbackSec") and
        page.eval_on_selector_all("#adminCallbackQueue [data-cb]", "els => els.length") == 3)
     ok(tag + "상태별 건수 칩", "대기" in page.inner_text("#adminCallbackCounts") and "예약 전환" in page.inner_text("#adminCallbackCounts"))
@@ -9697,37 +9701,47 @@ def run_v72_flow(p, storage_blocked=False):
         ctx.close()
 
     # ── 2) 예약 3단계 — 마지막 회차권을 골라도 합계 바가 덮지 않는다 ─────
+    # v121 · 계약 현행화: v111부터 합계 바는 시트 안 자기 줄(고정 발판 바로 위)에 있고,
+    # 결제 단계는 3단계 하나다. 지켜야 할 것은 그대로다 — 바가 고른 카드를 덮지 않고,
+    # 금액이 회차권 값과 같고(1원도 다르지 않다), 가로 넘침·JS 오류가 없다.
     BOOK = """() => {
       const bar = document.getElementById('bookTotalBar');
       const br = (bar && !bar.hidden) ? bar.getBoundingClientRect() : null;
-      const last = document.querySelector('#passList [data-pass="p12"]');
+      const foot = document.getElementById('bookFoot103').getBoundingClientRect();
+      const cards = [...document.querySelectorAll('#passList .pass')];
+      const last = cards[cards.length - 1];
       const lr = last ? last.getBoundingClientRect() : null;
-      return {barShown: !!(br), barTop: br ? Math.round(br.top) : null,
+      const sel = document.querySelector('#passList .pass.is-on');
+      const sr = sel ? sel.getBoundingClientRect() : null;
+      return {barShown: !!(br), barTop: br ? Math.round(br.top) : null, barBottom: br ? Math.round(br.bottom) : null,
+              footTop: Math.round(foot.top),
               lastBottom: lr ? Math.round(lr.bottom) : null,
-              lastTop: lr ? Math.round(lr.top) : null,
               clear: (br && lr) ? Math.round(br.top - lr.bottom) : null,
-              sel: !!document.querySelector('#passList .pass.is-on'),
-              nudge: window.__ttokttokPassNudge || null,
-              inView: lr ? (lr.top >= 0 && lr.bottom <= innerHeight + 1) : null};
+              sel: (sel && sel.getAttribute) ? sel.getAttribute('data-pass') : null,
+              selInView: sr ? (sr.top >= -1 && sr.bottom <= innerHeight + 1) : null,
+              total: (document.getElementById('bookTotalAmount') || {}).textContent,
+              sheetOpen: document.getElementById('bookSheet101').classList.contains('is-open'),
+              steps: (document.getElementById('bookStepCount') || {}).textContent};
     }"""
 
     def to_step3(page):
-        tab(page, "customer", "booking", 700)
+        # v121 · 3단계는 예약 화면이 아니라 예약 시트(#bookSheet101) 안에 있다 — 실제로 시트를 열고 들어간다.
+        # (v101~v120까지는 탭만 눌러 시트가 닫힌 채였고, 그래서 2절 계약이 0×0 좌표를 재고 실패했다.)
+        open_booking(page)
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
         fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-        page.wait_for_timeout(170)
-        page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
+        page.wait_for_timeout(220)
+        page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
+        page.wait_for_timeout(180)
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(520)
-        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
-        page.wait_for_timeout(520)
-        # v120 · v104 결제 시트 개편 뒤 단계가 하나 늘었다 — 선생님 선택(2단계) → 결제·동의(3단계)로 한 번 더 넘긴다
+        page.wait_for_timeout(620)
+        # 2단계(선생님) → 3단계(상품·동의·결제)
         page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b && !b.hidden) b.click(); }")
-        page.wait_for_timeout(520)
+        page.wait_for_timeout(700)
 
     for (w, h, mob, scale, label) in ((320, 568, True, "md", "320"), (320, 568, True, "xl", "320 아주 크게"),
                                       (390, 844, True, "md", "390"), (1280, 900, False, "md", "1280"),
@@ -9742,32 +9756,40 @@ def run_v72_flow(p, storage_blocked=False):
         page.eval_on_selector('#passList [data-pass="p12"]', "el => el.click()")
         page.wait_for_timeout(1000)
         b = page.evaluate(BOOK)
-        ok(tag + label + " 12회권 선택됨", b.get("sel") is True, b)
+        ok(tag + label + " 예약 시트가 열린 3단계", b.get("sheetOpen") is True and b.get("steps") == "3 / 3", b)
+        ok(tag + label + " 12회권 선택됨", b.get("sel") == "p12", b)
         ok(tag + label + " 합계 바가 떴다", b.get("barShown") is True, b)
+        ok(tag + label + " 합계 금액 1,080,000원", (b.get("total") or "").strip() == "1,080,000원", b.get("total"))
+        ok(tag + label + " 바는 고정 발판 바로 위(같은 줄)", b.get("barTop") is not None and b.get("barBottom") <= b.get("footTop") + 1, b)
         ok(tag + label + " 고른 카드를 합계 바가 덮지 않는다", b.get("clear") is not None and b.get("clear") >= 6, b)
-        ok(tag + label + " 고른 카드가 화면 안", b.get("inView") is True, b)
-        ok(tag + label + " 보정이 실제 스크롤 대상에 걸렸다(또는 올릴 필요 없음)",
-           (b.get("nudge") or {}).get("host") in ("appRoot", "window") or (b.get("clear") is not None and b.get("clear") >= 6),
-           b.get("nudge"))
+        ok(tag + label + " 고른 카드가 화면 안", b.get("selInView") is True, b)
         ok(tag + label + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + label + " JS 오류 0", not errs, errs[:2])
         if not storage_blocked:
             page.screenshot(path=os.path.join(SHOT, "v72_book3_p12_%d_%s.png" % (w, scale)))
         ctx.close()
 
-    # ── 3) 예약 4단계 — 동의 라벨 누름 영역 44px ─────────────────────
+    # ── 3) 전자 동의서 — 항목 누름 영역 44px ──────────────────────
+    # v121 · 계약 현행화: v59 동의서는 결제 단계의 '동의서 작성'으로 여는 별도 시트(#consentSheet)다.
+    # 옛 계약은 없어진 4단계의 label.consent를 쟀다. 지금은 동의 항목(label.consent-item) 5개를 잰다.
     for (w, h, mob, scale) in ((320, 568, True, "md"), (390, 844, True, "md"), (1280, 900, False, "md")):
         ctx, page, errs = make(w, h, mob, scale, "light")
         login(page)
         to_step3(page)
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
-        page.wait_for_timeout(300)
-        page.wait_for_timeout(650)
-        g = page.evaluate("""() => { const l = document.querySelector('label.consent');
-          if (!l) return {missing: true};
-          const r = l.getBoundingClientRect(); return {h: Math.round(r.height), w: Math.round(r.width)}; }""")
-        ok(tag + "%d 동의 라벨 누름 영역 44px 이상" % w, (g.get("h") or 0) >= 43.5, g)
-        ok(tag + "%d 4단계 오류 0" % w, not errs, errs[:2])
+        page.wait_for_timeout(350)
+        page.evaluate("() => { const b = document.getElementById('bookConsentOpen'); if (b) b.click(); }")
+        page.wait_for_timeout(700)
+        g = page.evaluate("""() => {
+          const rows = [...document.querySelectorAll('#consentList label.consent-item')];
+          const hs = rows.map((r) => Math.round(r.getBoundingClientRect().height));
+          return {n: rows.length, min: hs.length ? Math.min(...hs) : 0, hs: hs,
+                  open: document.getElementById('consentSheet').classList.contains('is-open')};
+        }""")
+        ok(tag + "%d 동의서 시트가 열린다" % w, g.get("open") is True, g)
+        ok(tag + "%d 동의 항목 5개" % w, g.get("n") == 5, g)
+        ok(tag + "%d 동의 항목 누름 영역 44px 이상" % w, (g.get("min") or 0) >= 43.5, g)
+        ok(tag + "%d 동의서 오류 0" % w, not errs, errs[:2])
         ctx.close()
 
     # ── 4) 1280 레일 묶음 머리글 / 휴대폰에서는 숨김 ────────────────────
@@ -9906,12 +9928,14 @@ def run_v73_flow(p, storage_blocked=False):
     BOOK = """() => {
       const bar = document.getElementById('bookTotalBar');
       const br = (bar && !bar.hidden) ? bar.getBoundingClientRect() : null;
+      const footR = document.getElementById('bookFoot103').getBoundingClientRect();
       const sel = document.querySelector('#passList .pass.is-on');
       const cards = [...document.querySelectorAll('#passList .pass')];
       const last = cards[cards.length - 1];
       const sr = sel ? sel.getBoundingClientRect() : null;
       const lr = last ? last.getBoundingClientRect() : null;
       return {barShown: !!br, barTop: br ? Math.round(br.top) : null,
+              barBottom: br ? Math.round(br.bottom) : null, footTop: Math.round(footR.top),
               clear: (br && lr) ? Math.round(br.top - lr.bottom) : null,
               sel: !!sel, selId: sel ? sel.getAttribute('data-pass') : null,
               selInView: sr ? (sr.top >= -1 && sr.bottom <= innerHeight + 1) : null,
@@ -9920,22 +9944,21 @@ def run_v73_flow(p, storage_blocked=False):
     }"""
 
     def to_step3(page):
-        tab(page, "customer", "booking", 700)
+        # v121 · 3단계는 예약 시트 안에 있다 — 시트를 실제로 연다(옛 계약은 닫힌 화면에서 0×0을 쟀다).
+        open_booking(page)
         page.evaluate("() => { const s=document.querySelector('#bookProvince'); s.value='서울'; s.dispatchEvent(new Event('change',{bubbles:true})); }")
         page.wait_for_timeout(160)
         page.select_option("#bookDistrict", "강남구")
         fill_address(page, "대치동 123-4, 101동 1203호")
         page.eval_on_selector('#bookSyms [data-val="뇌졸중·신경계 재활"]', "el => el.click()")
         page.eval_on_selector("#bookDates .date-chip", "el => el.click()")
-        page.wait_for_timeout(170)
-        page.eval_on_selector("#bookSlots .slot:not([disabled])", "el => el.click()")
+        page.wait_for_timeout(220)
+        page.evaluate("() => { const b = [...document.querySelectorAll('#bookSlots .slot')].find(x => !x.disabled); if (b) b.click(); }")
+        page.wait_for_timeout(180)
         page.eval_on_selector('[data-next="1"]', "el => el.click()")
-        page.wait_for_timeout(520)
-        page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
-        page.wait_for_timeout(520)
-        # v120 · v104 결제 시트 개편 뒤 단계가 하나 늘었다 — 선생님 선택(2단계) → 결제·동의(3단계)로 한 번 더 넘긴다
+        page.wait_for_timeout(620)
         page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b && !b.hidden) b.click(); }")
-        page.wait_for_timeout(520)
+        page.wait_for_timeout(700)
 
     for (w, h, mob, scale, label) in ((320, 568, True, "md", "320"), (320, 568, True, "xl", "320 아주 크게"),
                                       (390, 844, True, "md", "390"), (390, 844, True, "xl", "390 아주 크게"),
@@ -9953,11 +9976,8 @@ def run_v73_flow(p, storage_blocked=False):
         ok(tag + label + " 합계 바가 떴다", b.get("barShown") is True, b)
         ok(tag + label + " 아래 12회권 카드가 가려지지 않는다(6px 이상)", (b.get("clear") or -1) >= 6, b)
         ok(tag + label + " 고른 카드도 화면 안", b.get("selInView") is True, b)
-        ok(tag + label + " 보정이 실제 스크롤 대상에 걸렸다(또는 올릴 필요 없음)",
-           (b.get("nudge") or {}).get("host") in ("appRoot", "window") or (b.get("clear") is not None and b.get("clear") >= 6),
-           b.get("nudge"))
-        ok(tag + label + " 보정 기준이 마지막 카드(또는 올릴 필요 없음)",
-           (b.get("nudge") or {}).get("last") == "p12" or (b.get("clear") is not None and b.get("clear") >= 6), b.get("nudge"))
+        # v121 · 합계 바는 v111부터 시트 안 자기 줄(고정 발판 위)에 있다 — 덮는지가 아니라 '같은 줄인지'를 잰다.
+        ok(tag + label + " 바는 고정 발판 바로 위", (b.get("barBottom") or -1) <= (b.get("footTop") or 0) + 1, b)
         ok(tag + label + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + label + " JS 오류 0", not errs, errs[:2])
         if not storage_blocked:
@@ -9969,7 +9989,9 @@ def run_v73_flow(p, storage_blocked=False):
         ok(tag + label + " 12회권 선택 후에도 가로 넘침 0", over(page) <= 0, over(page))
         ctx.close()
 
-    # ── 3) 1024px 이상 — 마법사가 합계 바와 같은 축 ────────────────────────
+    # ── 3) 1024px 이상 — 예약 시트가 한 열로 가운데, 바가 같은 축 ────────────
+    # v121 · 계약 현행화: v111부터 예약은 430px 시트 안 한 열(내용 390)이다. 760px 마법사·두 열은 없다.
+    # 지켜야 할 것은 그대로다 — 넓은 화면에서도 시트가 가운데 한 열이고, 머리·단계 바·합계 바가 같은 축이다.
     for (w, h, mob) in ((1280, 900, False), (1024, 800, False)):
         ctx, page, errs = make(w, h, mob, "md", "light")
         login(page)
@@ -9977,19 +9999,23 @@ def run_v73_flow(p, storage_blocked=False):
         page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
         page.wait_for_timeout(900)
         g = page.evaluate("""() => {
-          const wiz = document.getElementById('bookingWizard').getBoundingClientRect();
-          const bar = document.getElementById('bookTotalBar').getBoundingClientRect();
-          const head = document.querySelector('#screen-booking .page-head').getBoundingClientRect();
-          return {wizL: Math.round(wiz.left), wizR: Math.round(wiz.right),
-                  barL: Math.round(bar.left), barR: Math.round(bar.right),
-                  headL: Math.round(head.left), headR: Math.round(head.right),
-                  wizW: Math.round(wiz.width)};
+          const box = (el) => { const r = el.getBoundingClientRect();
+            return {l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), t: Math.round(r.top)}; };
+          const sheet = box(document.querySelector('#bookSheet101 .bsheet101-in'));
+          const wiz = box(document.getElementById('bookingWizard'));
+          const bar = box(document.getElementById('bookTotalBar'));
+          const foot = box(document.getElementById('bookFoot103'));
+          const head = box(document.querySelector('.bsheet101-head'));
+          return {sheet: sheet, wiz: wiz, bar: bar, foot: foot, head: head,
+                  cols: getComputedStyle(document.querySelector('#wstep-3 .wiz4-cols')).display,
+                  centred: Math.abs((sheet.l + sheet.r) / 2 - innerWidth / 2) <= 2};
         }""")
-        ok(tag + "%d 마법사 760px" % w, abs(g["wizW"] - 760) <= 2, g)
-        ok(tag + "%d 마법사와 합계 바가 같은 축" % w,
-           abs(g["wizL"] - g["barL"]) <= 2 and abs(g["wizR"] - g["barR"]) <= 2, g)
-        ok(tag + "%d 머리도 같은 축" % w,
-           abs(g["headL"] - g["barL"]) <= 2 and abs(g["headR"] - g["barR"]) <= 2, g)
+        ok(tag + "%d 예약 시트 430px 한 열" % w, abs(g["sheet"]["w"] - 430) <= 2, g["sheet"])
+        ok(tag + "%d 시트가 화면 가운데" % w, g["centred"] is True, g["sheet"])
+        ok(tag + "%d 내용 폭 390 그대로" % w, abs(g["wiz"]["w"] - 390) <= 2, g["wiz"])
+        ok(tag + "%d 결제 단계는 한 열" % w, g["cols"] == "block", g["cols"])
+        ok(tag + "%d 머리·합계 바·발판이 시트 폭과 같은 축" % w,
+           g["head"]["w"] == g["sheet"]["w"] and g["bar"]["w"] >= g["wiz"]["w"] and g["foot"]["w"] == g["sheet"]["w"], g)
         ok(tag + "%d 가로 넘침 0" % w, over(page) <= 0, over(page))
         ok(tag + "%d JS 오류 0" % w, not errs, errs[:2])
         if not storage_blocked:
@@ -10088,10 +10114,13 @@ def run_v74_flow(p, storage_blocked=False):
     STEP3 = """() => {
       const cards = [...document.querySelectorAll('#passList .pass')].map(c => {
         const r = c.getBoundingClientRect();
-        return {id: c.getAttribute('data-pass'), top: r.top, bottom: r.bottom, h: r.height};
+        return {id: c.getAttribute('data-pass'), top: r.top, bottom: r.bottom, h: r.height, w: Math.round(r.width)};
       });
+      const sel = document.querySelector('#passList .pass.is-on');
+      const sr = sel ? sel.getBoundingClientRect() : null;
       const bar = document.querySelector('#bookTotalBar');
       const barTop = bar && !bar.hidden ? bar.getBoundingClientRect().top : innerHeight;
+      const sheet = document.querySelector('#bookSheet101 .bsheet101-in').getBoundingClientRect();
       /* 스크롤 위치와 무관하게 '목록 첫 카드 위끝부터 합계 바까지'에 온전히 들어오는 장수 */
       const top0 = cards.length ? cards[0].top : 0;
       const room = barTop - top0;
@@ -10099,15 +10128,17 @@ def run_v74_flow(p, storage_blocked=False):
       for (const c of cards) { if (c.bottom - top0 <= room + 1) full++; else break; }
       return {n: cards.length, barTop: Math.round(barTop), room: Math.round(room),
               listH: Math.round(document.querySelector('#passList').getBoundingClientRect().height),
-              full: full,
+              full: full, widths: cards.map(c => c.w), sheetW: Math.round(sheet.width),
               clear: cards.length ? Math.round(barTop - cards[cards.length - 1].bottom) : null,
-              selId: (document.querySelector('#passList .pass.is-on') || {}).getAttribute
-                ? document.querySelector('#passList .pass.is-on').getAttribute('data-pass') : null,
-              selBottom: (() => { const on = document.querySelector('#passList .pass.is-on');
-                return on ? Math.round(on.getBoundingClientRect().bottom) : null; })()};
+              selId: sel ? sel.getAttribute('data-pass') : null,
+              selInView: sr ? (sr.top >= -1 && sr.bottom <= innerHeight + 1) : null,
+              selBottom: sr ? Math.round(sr.bottom) : null};
     }"""
 
-    # ── 1) 3단계 목록 밀도 ────────────────────────────────────────────────
+    # ── 1) 3단계 목록 밀도 ────────────────────────────
+    # v121 · 계약 현행화: v111부터 회차권 목록은 시트 본문 스크롤 안에 있다 — '537px 안에 네 장'은
+    # 없어진 4단계 두 열 시절 기준이다. 지금 지킬 것은 카드가 시트 폭 한 열이고, 합계 바 위에
+    # 두 장 이상 온전히 보이고, 고른 카드가 화면 안에 남는 것이다.
     for (w, h, scale, want) in ((320, 568, "md", 4), (320, 568, "xl", 3)):
         ctx, page, errs = make(w, h, True, scale, "light")
         page.goto(URL74)
@@ -10121,11 +10152,11 @@ def run_v74_flow(p, storage_blocked=False):
         g = page.evaluate(STEP3)
         nm = "%d %s" % (w, scale)
         ok(tag + nm + " 회차권 네 장", g["n"] == 4, g)
-        # v80 정찰제(회당 90,000원)로 카드 금액 줄이 길어져 320 아주 크게에서는 2장이 한계다.
-        ok(tag + nm + " 합계 바 위에 온전히 보이는 카드 %d장 이상" % (max(2, want - 1) if w <= 320 else want), g["full"] >= (max(2, want - 1) if w <= 320 else want), g)
-        # 보정 뒤에도 8px 안쪽이면 손가락으로 가리지 않는다(320 아주 크게).
-        ok(tag + nm + " 고른 카드(8회권)가 합계 바 위에 남는다", g["selId"] == "p8" and g["selBottom"] is not None and g["selBottom"] <= g["barTop"] + 12, g)
-        ok(tag + nm + " 목록 높이 537px 이하", g["listH"] <= 537, g["listH"])
+        # v80 정찰제(회당 90,000원)로 카드 금액 줄이 길어져 320에서는 두 장이 한계다(나머지는 시트 본문 스크롤).
+        want_full = 2 if w <= 320 else 3
+        ok(tag + nm + " 합계 바 위에 온전히 보이는 카드 %d장 이상" % want_full, g["full"] >= want_full, g)
+        ok(tag + nm + " 고른 카드(8회권)가 화면 안", g["selId"] == "p8" and g["selInView"] is True, g)
+        ok(tag + nm + " 카드가 시트 폭 한 열", len(set(g["widths"])) == 1 and g["widths"][0] <= g["sheetW"], g)
         ok(tag + nm + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + nm + " JS 오류 0", not errs, errs[:2])
         if not storage_blocked:
@@ -10145,8 +10176,10 @@ def run_v74_flow(p, storage_blocked=False):
               stacked: form.t >= sum.b - 2};
     }"""
 
-    # ── 2) 4단계 — 1024px 이상 두 열, 390은 한 열 ─────────────────────────
-    for (w, h, mob, cols) in ((1024, 900, False, "grid"), (1280, 900, False, "grid"), (390, 844, True, "block")):
+    # ── 2) 결제 단계는 어느 폭에서나 한 열 ─────────────────────────
+    # v121 · 계약 현행화: v111부터 1024px 이상에서도 예약 시트는 430px 한 열(내용 390)이다.
+    # 4단계 두 열(.wiz4-cols grid)은 없어졌다 — 지금은 요약 → 동의서 → 예약자 정보가 위에서 아래로 쌓인다.
+    for (w, h, mob) in ((1024, 900, False), (1280, 900, False), (390, 844, True)):
         ctx, page, errs = make(w, h, mob, "md", "light")
         page.goto(URL74)
         page.wait_for_function("window.__ttokttokBooted === true", timeout=20000)
@@ -10155,15 +10188,12 @@ def run_v74_flow(p, storage_blocked=False):
         page.wait_for_timeout(600)
         g = page.evaluate(STEP4)
         nm = "%d" % w
-        ok(tag + nm + " 4단계가 열렸다", g["active"], g)
-        ok(tag + nm + " 4단계 배치 " + cols, g["cols"] == cols, g["cols"])
-        if cols == "grid":
-            ok(tag + nm + " 요약·예약자 정보가 같은 줄", g["sameRow"], g)
-            ok(tag + nm + " 예약자 정보가 오른쪽 열", g["formRight"], g)
-            ok(tag + nm + " 마법사 폭 760 그대로", abs(g["wiz"]["w"] - 760) <= 2, g["wiz"])
-            ok(tag + nm + " 4단계 높이 1,060px 이하", g["wiz"]["b"] - g["wiz"]["t"] <= 1060, g["wiz"])
-        else:
-            ok(tag + nm + " 한 열로 쌓인다", g["stacked"], g)
+        ok(tag + nm + " 3단계(결제)가 열렸다", g["active"], g)
+        ok(tag + nm + " 결제 단계는 한 열(block)", g["cols"] == "block", g["cols"])
+        ok(tag + nm + " 요약 → 동의서 → 예약자 정보 순서로 쌓인다", g["stacked"] and g["con"]["t"] >= g["sum"]["b"] - 2, g)
+        ok(tag + nm + " 세 덩어리가 같은 왼쪽·같은 폭",
+           g["sum"]["l"] == g["con"]["l"] == g["form"]["l"] and g["sum"]["w"] == g["con"]["w"] == g["form"]["w"], g)
+        ok(tag + nm + " 내용 폭 한 열(%d)" % (390 if w >= 1024 else w - 40), abs(g["wiz"]["w"] - (390 if w >= 1024 else w - 40)) <= 2, g["wiz"])
         ok(tag + nm + " 가로 넘침 0", over(page) <= 0, over(page))
         ok(tag + nm + " JS 오류 0", not errs, errs[:2])
         if not storage_blocked:
