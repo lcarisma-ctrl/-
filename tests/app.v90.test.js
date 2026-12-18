@@ -62,7 +62,7 @@ function helpers(w, doc) {
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 (async () => {
-  ok('V90-01 meta v90', /<meta name="app-version" content="v123">/.test(HTML));
+  ok('V90-01 meta v90', /<meta name="app-version" content="v124">/.test(HTML));
   ok('V90-02 신뢰 지표는 시드 값만 쓴다(응답률·재방문율 시드 확인)',
     /RESPONSE_RATES82/.test(HTML) && /revisit: '9\d%'/.test(HTML));
 
@@ -95,7 +95,12 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
   ok('V90-11 목록 카드 14장', cards.length === 14, String(cards.length));
   const listTrust = cards.map((c) => c.querySelector('.trust90.t-trust90'));
   ok('V90-12 목록 카드마다 신뢰 줄이 있다', listTrust.every(Boolean));
-  ok('V90-13 목록 카드도 세 지표', listTrust.every((r) => r && r.querySelectorAll('.t90-i').length === 3));
+  /* v124 · 근거 없는 '표본 부족' 지표는 카드에서 뺐다 — 시드 8명(실제 지표)은 3지표, 대표·샘플 6명은 첫 빈자리 1지표 */
+  ok('V90-13 목록 카드 신뢰 줄: 시드 8명 3지표 · 대표·샘플 6명 첫 빈자리 1지표',
+    listTrust.every(Boolean) &&
+    listTrust.slice(0, 8).every((r) => r.querySelectorAll('.t90-i').length === 3) &&
+    listTrust.slice(8).every((r) => r.querySelectorAll('.t90-i').length === 1 && /첫 빈자리/.test(r.textContent)),
+    listTrust.map((r) => r.querySelectorAll('.t90-i').length));
   ok('V90-14 목록 카드 신뢰 줄은 별점 줄 바로 아래(지역 줄 다음)',
     cards.every((c) => {
       const trust = c.querySelector('.t-trust90');

@@ -69,9 +69,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v123',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v124',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v123">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v124">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -131,8 +131,8 @@ async function run() {
       click(bd.querySelector('#bookSlots .slot:not([disabled])'));
       click(bd.querySelector('#bookNextFoot103'));
       await sleep(180);
-      click(bd.querySelector('#bookNextFoot103'));
-      await sleep(180);
+      /* v124 · 3단계 기본 상품이 선택되므로(무료 평가 → 1회권) 3단계에서 한 번 더 누르지 않는다 —
+         실제 화면에서도 3단계의 '다음'(#bookNextFoot103)은 숨겨진다. */
       return bd.querySelector('#wstep-3').classList.contains('is-active');
     })()) === true, bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);
   /* 뒤로 가서 수도권으로 바꾸면 상자가 사라진다 */

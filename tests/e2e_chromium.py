@@ -10989,8 +10989,9 @@ def run_v77_flow(p, storage_blocked=False):
            all(g["cards"][i]["top"] + g["cards"][i]["h"] <= g["cards"][i + 1]["top"] + 1 for i in range(len(g["cards"]) - 1)),
            [c["top"] for c in g["cards"]])
         # v103 · 예약이 3단계로 줄며 결제 단계에 상품·약관·폼이 모두 모였다 — 세로로 길어 시트 안에서 스크롤한다
-        ok(tag + "v77 3단계(결제) 높이 2,200px 이하" + nm,
-           page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)") <= 2200,
+        # v124 · 3단계 기본 상품(무료 평가 → 1회권)이 선택되며 합계 바가 보이는 만큼 높이가 늘었다 → 2,300px 상한
+        ok(tag + "v77 3단계(결제) 높이 2,300px 이하" + nm,
+           page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)") <= 2300,
            page.evaluate("() => Math.round(document.querySelector('#wstep-3').getBoundingClientRect().height)"))
         ok(tag + "v77 넘침 0" + nm, over(page) <= 0, over(page))
         if w == 768:
@@ -11706,7 +11707,12 @@ def run_v90_flow(p, storage_blocked=False):
                h: Math.round(c.getBoundingClientRect().height),
                after: !!(tr && c.querySelector('.t-region') && (c.querySelector('.t-region').compareDocumentPosition(tr) & 4)) };
     })""")
-    ok(tag + "목록 14장 모두 신뢰 줄(3지표)", len(cards) == 14 and all(x["n"] == 3 for x in cards), [x["n"] for x in cards])
+    # v124 · 근거 없는 '표본 부족' 지표는 카드에서 뺐다 — 시드 8명(실제 지표)은 3지표, 대표·샘플 카드는 첫 빈자리 1지표
+    ok(tag + "목록 14장 신뢰 줄: 시드 8명 3지표 · 대표·샘플 6명 첫 빈자리 1지표",
+       len(cards) == 14 and [x["n"] for x in cards[:8]] == [3] * 8 and all(x["n"] == 1 for x in cards[8:]),
+       [x["n"] for x in cards])
+    ok(tag + "목록 카드에 표본 부족 반복 없음",
+       page.evaluate("() => !/표본 부족/.test(document.getElementById('teacherList').innerText)"))
     ok(tag + "목록 신뢰 줄은 지역 줄 아래", all(x["after"] for x in cards))
     ok(tag + "목록 카드 높이 180px 이하(한 줄 카드 + 신뢰 줄, 내용에 따라 1~2줄)", all(x["h"] <= 180 for x in cards), sorted({x["h"] for x in cards}))
     ok(tag + "목록 카드 다섯 지표가 한 카드에 다 보인다",

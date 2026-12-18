@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v123 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
+ * 똑똑쌤 v124 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
  * 실행: cd tests && node --max-old-space-size=2000 app.v123.test.js
  *
  * 이 스위트가 고정하는 것
@@ -73,10 +73,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v123', metaVer === 'v123', metaVer);
-  ok('A2 템플릿도 v123', /<meta name="app-version" content="v123">/.test(TPL));
-  ok('A3 마이페이지 푸터 v123', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v123</.test(HTML));
-  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v123 ·/.test(HTML));
+  ok('A1 meta v123', metaVer === 'v124', metaVer);
+  ok('A2 템플릿도 v123', /<meta name="app-version" content="v124">/.test(TPL));
+  ok('A3 마이페이지 푸터 v123', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v124</.test(HTML));
+  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v124 ·/.test(HTML));
 
   /* ── B. 강조색 하나 — 토스 블루 ───────────────────────────────────── */
   ok('B1 브랜드 강조 토큰 = 토스 블루', /--brand:#3182F6/.test(TPL) && /--brand-ink:#1B64DA/.test(TPL));
@@ -158,7 +158,7 @@ function bootedLogin(w, doc, role) {
   ok('G5 다시 확인 버튼은 연결 상태를 다시 본다', !!off && W.__ttokttokNet123.online === true);
 
   /* ── H. 스켈레톤 현행화 ─────────────────────────────────────────── */
-  ok('H1 실제 카드 높이 표(159·168·184)', /1280: \[159, 168, 184\]/.test(HTML) && /320: \[159, 168, 234\]/.test(HTML));
+  ok('H1 실제 카드 높이 표(159·168·184)', /1280: \[159, 168, 184\]/.test(HTML) && /320: \[159, 168, 256\]/.test(HTML));
   ok('H2 훅이 실제 보여 줄 선생님 수를 알려 준다', /expected: \(function \(\) \{ try \{ return patientTeachers\(\)\.length/.test(HTML));
   ok('H3 스켈레톤 동안 더 보기 자리를 비우지 않는다', /v123 · 스켈레톤 동안 '더 보기' 자리를 미리 비우지 않는다/.test(HTML));
 

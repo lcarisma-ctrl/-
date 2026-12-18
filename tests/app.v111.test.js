@@ -64,9 +64,9 @@ async function run() {
   const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v123',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v124',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v123">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v124">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
@@ -109,7 +109,9 @@ async function run() {
   ok('C4 합계 바는 시트 안에서 position:static(떠 있지 않음)',
     /#bookSheet101\.book-total\{position:static/.test(CSSF));
   ok('C5 합계 바 숨김 규칙 유지', /#bookSheet101\.book-total\[hidden\]\{display:none\}/.test(CSSF));
-  ok('C6 합계 바는 기본 숨김(3단계 선택 전)', !!bar && bar.hidden === true);
+  /* v124 · 3단계 기본 상품(무료 평가 → 1회권)이 선택되며 합계 바가 그 상태로 보인다 */
+  ok('C6 합계 바는 3단계에서 기본 상품과 함께 보인다', !!bar && bar.hidden === false && !!passList.querySelector('.pass.is-on'),
+    { hidden: bar && bar.hidden, on: passList.querySelector('.pass.is-on') && passList.querySelector('.pass.is-on').getAttribute('data-pass') });
 
   /* ── 4) 상품 페이지 취소·환불 — 안쪽 여백·접힌 요약 ────────────────── */
   ok('D1 회차권 카드 안 행만 여백 0(상품 페이지 전체 아님)',

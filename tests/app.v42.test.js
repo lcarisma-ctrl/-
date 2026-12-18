@@ -77,7 +77,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v123',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v124',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -201,9 +201,10 @@ async function run() {
      합계 바는 상품을 고르는 **4단계**에서만 뜨고, 3단계(날짜·시간)에서는 숨는다. */
   click(doc.querySelector('#bookNextFoot103'));
   await sleep(90);
-  ok('A29b 3단계 진입(날짜·시간) — 합계 바는 숨김', $('#wstep-3').classList.contains('is-active') &&
-    $('#bookTotalBar').hidden === true && !$('#screen-booking').classList.contains('has-total'),
-    JSON.stringify({ hidden: $('#bookTotalBar').hidden, step3: $('#wstep-3').classList.contains('is-active') }));
+  /* v124 · 결제 3단계에 들어오면 기본 상품(무료 평가 → 1회권)이 선택되어 합계 바가 보인다(대표님 확정) */
+  ok('A29b 3단계 진입(결제) — 기본 상품이 선택되고 합계 바가 뜬다', $('#wstep-3').classList.contains('is-active') &&
+    $('#bookTotalBar').hidden === false && !!$('#passList .pass.is-on') && $('#screen-booking').classList.contains('has-total'),
+    JSON.stringify({ hidden: $('#bookTotalBar').hidden, step3: $('#wstep-3').classList.contains('is-active'), on: ($('#passList .pass.is-on') || {}).getAttribute && $('#passList .pass.is-on').getAttribute('data-pass') }));
   const dchip = $('#bookDates .date-chip');
   if (dchip) click(dchip);
   await sleep(50);
@@ -212,13 +213,14 @@ async function run() {
   await sleep(50);
   await sleep(120);
   ok('A30 3단계 → 4단계', $('#wstep-3').classList.contains('is-active'));
-  ok('A31 4단계에서 회차권을 고르면 합계 바가 뜬다', (function () {
+  ok('A31 회차권을 고르면 그 상품으로 합계 바가 바뀐다', (function () {
     const bar = $('#bookTotalBar');
     const before = bar.hidden;
     const p8b = $('#passList [data-pass="p8"]');
     if (p8b) click(p8b);
-    return before === true && bar.hidden === false && $('#screen-booking').classList.contains('has-total');
-  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden, hasTotal: $('#screen-booking').classList.contains('has-total') }));
+    return before === false && bar.hidden === false && $('#passList [data-pass="p8"]').classList.contains('is-on') &&
+      $('#screen-booking').classList.contains('has-total') && /720,000원/.test(textOf(doc, '#bookTotalAmount'));
+  })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden, hasTotal: $('#screen-booking').classList.contains('has-total'), amt: textOf(doc, '#bookTotalAmount') }));
   ok('A32 4단계 요약 표 라벨·값 구조', $$('#bookSummary .sum-line').length >= 5 &&
     /방문 지역/.test(textOf(doc, '#bookSummary')) && /서울 강남구/.test(textOf(doc, '#bookSummary')),
     textOf(doc, '#bookSummary').slice(0, 80));

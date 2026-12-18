@@ -81,7 +81,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v123', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v65', ($('meta[name="app-version"]') || {}).content === 'v124', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const hook = w.__ttokttokSkeleton || {};
   ok('A3 스켈레톤 훅(v47 표기 유지)', hook.version === 'v47' && hook.on === false, hook.version);
@@ -130,7 +130,8 @@ async function run() {
        v113 — 좁은 폭 아주 크게는 평점 자리를 비워 두어 320 347 · 340 257 · 360~414 226. */
     /* v123 — 목록이 실제 배정 가능한 선생님(대표 1명) 카드로 바뀌어 한 장이 낮아졌다(보통 159·크게 168·아주 크게 184).
        표 값은 skel_fit_v65가 폭 12 × 글자 크기 3을 실측해 맞춘 값 그대로다. */
-    [320, '', 159], [320, 'lg', 168], [320, 'xl', 234], [340, 'xl', 205], [340, '', 159], [360, '', 159], [360, 'lg', 168],
+    /* v124 — 카드 신뢰 줄의 '표본 부족' 반복을 빼며 320 아주 크게 실측이 234 → 256. */
+    [320, '', 159], [320, 'lg', 168], [320, 'xl', 256], [340, 'xl', 205], [340, '', 159], [360, '', 159], [360, 'lg', 168],
     [375, '', 159], [375, 'lg', 168], [375, 'xl', 184], [390, '', 159], [414, '', 159], [430, '', 159],
     [768, '', 159], [1024, '', 159], [1024, 'xl', 184], [1100, '', 159], [1200, '', 159],
     [1280, '', 159], [1280, 'xl', 184], [1440, '', 159]
