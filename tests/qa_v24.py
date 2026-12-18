@@ -777,6 +777,10 @@ def run_viewport(p, label, w, h, mobile=True, storage_blocked=False, textsize=No
 
     # ────────────────────────────────────────
     # 관리자
+    # v122 · v119에서 '관리자(시연용)' 역할은 개발 도구 플래그(window.__TT_DEVTOOLS__)가 있을 때만
+    #   열린다(스토어 앱에 운영 화면 진입점 0). 계측기도 같은 개발 도구로 들어가야 관리자 화면을 잰다.
+    #   이 시점부터는 관리자 화면만 보므로 환자 화면의 예시 프로필 노출과는 무관하다.
+    page.evaluate("() => { window.__TT_DEVTOOLS__ = true; }")
     page.evaluate("() => document.getElementById('entryGate').classList.add('is-open')")
     page.wait_for_timeout(120)
     page.eval_on_selector('[data-login="admin"]', "el => el.click()")

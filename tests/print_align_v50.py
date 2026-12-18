@@ -102,6 +102,9 @@ def settle_screen(page):
     page.wait_for_timeout(500)
 
 def admin(page):
+    # v122 · v119에서 '관리자(시연용)' 역할은 개발 도구 플래그가 있어야 열린다 — 계측기도 개발 도구로 들어간다
+    #   (플래그가 없으면 역할 전환이 거절돼 고객 홈이 인쇄됐고, 그래서 머리말·꼬리말 정렬이 어긋났다).
+    page.evaluate("() => { window.__TT_DEVTOOLS__ = true; }")
     enter(page, "admin")
 
 def journal(page):
