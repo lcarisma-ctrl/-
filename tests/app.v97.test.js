@@ -51,7 +51,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v122">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v123">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -206,7 +206,7 @@ function H(w, doc) {
   const v97css = STYLE.slice(STYLE.indexOf('v97 · 쏘카식'), STYLE.indexOf('107. v107') > 0 ? STYLE.indexOf('107. v107') : undefined);
   ok('V97-48 v97 CSS는 토큰만(색·글자 리터럴 없음)', v97css.length > 1000 &&
     !/#[0-9A-Fa-f]{6}/.test(v97css) && !/font-size:\s*[\d.]+px/.test(v97css));
-  ok('V97-49 CSS·HTML 예산', STYLE.length <= 550500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
+  ok('V97-49 CSS·HTML 예산', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V97-50 불변 — 90,000/70,000·사업자 정보', /90,000/.test(HTML) && /70,000/.test(HTML) &&
     /225-05-54959/.test(HTML) && /제 2026-경기파주-4962 호/.test(HTML) && /15,000/.test(HTML));

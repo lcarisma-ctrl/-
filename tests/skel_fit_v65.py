@@ -60,6 +60,7 @@ MEASURE = """() => {
     skelH: skh[0] || null, afterY: ar ? Math.round(ar.top) : null,
     var: l.style.getPropertyValue('--tt-skel-h'),
     hook: window.__ttokttokSkeleton ? window.__ttokttokSkeleton.cardHeight : null,
+    expected: window.__ttokttokSkeleton ? window.__ttokttokSkeleton.expected : null,
     busy: l.getAttribute('aria-busy')
   };
 }"""
@@ -99,7 +100,12 @@ def main():
                     page.wait_for_timeout(2400)
                     real = page.evaluate(MEASURE)
                     tag = "%d %s %s" % (w, theme, scale)
-                    ok(tag + " — 스켈레톤 8장 이상 그려진다", sk["skel"] >= 8, sk)
+                    # v123 · v119부터 목록은 '실제 배정 가능한 선생님' 수대로 그린다(대표 1명이면 1장).
+                    #   스켈레톤도 같은 수를 그려야 목록이 밀리지 않는다 — 8장 고정 계약은 끝났다.
+                    exp = sk.get("expected")
+                    ok(tag + " — 스켈레톤 장수 = 실제 보여 줄 선생님 수",
+                       bool(sk["skel"]) and sk["skel"] >= 1 and (exp is None or sk["skel"] == exp),
+                       (sk["skel"], exp))
                     ok(tag + " — 스켈레톤 카드 높이가 그 화면 값(1~400px)", bool(sk["skelH"]) and 60 < sk["skelH"] < 460,
                        (sk["skelH"], sk["var"], sk["hook"]))
                     diff = abs(real["listH"] - sk["listH"])

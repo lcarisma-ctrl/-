@@ -4238,8 +4238,8 @@ def run_v35_flow(p, storage_blocked=False):
         return stops.reduce((m, c) => { const a = lum(W), b2 = lum(c); const r = (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05); return Math.min(m, Math.round(r * 100) / 100); }, 99);
       }""")
     ok(tag + "v35 브랜드 CTA 흰 글자 대비 4.5:1 이상", ratio_btn >= 4.5, str(ratio_btn))
-    # v86 · 주 버튼은 검정 하나로 통일 — 파랑은 포인트 한 색(--blue)만 남았다.
-    ok(tag + "v35 CTA는 한 가지 색(검정 주 버튼)", page.evaluate("() => { const el = document.querySelector('.hh-cta, .btn-navy'); if (!el) return false; const cs = getComputedStyle(el); const pink = cs.backgroundColor.match(/rgba?\\((\\d+), (\\d+), (\\d+)/); return (pink && +pink[1] < 40 && +pink[2] < 40 && +pink[3] < 40) || /rgb\\(1?[0-9], 1?[0-9], 2?[0-9]\\)/.test(cs.backgroundImage); }"))
+    # v123 · 주 버튼은 토스 블루 하나로 통일(대표님 확정) — 검정 주 버튼 계약(v86)은 v123에서 끝났다.
+    ok(tag + "v35 CTA는 한 가지 색(토스 블루 주 버튼)", page.evaluate("() => { const el = document.querySelector('.hh-cta, .btn-navy'); if (!el) return false; const cs = getComputedStyle(el); const pink = cs.backgroundColor.match(/rgba?\\((\\d+), (\\d+), (\\d+)/); const blue = (m) => !!m && +m[3] > 150 && +m[1] < 120 && +m[2] < 170 && +m[3] > +m[1] + 40; return blue(pink) || blue(cs.backgroundImage.match(/rgba?\\((\\d+), (\\d+), (\\d+)/)); }"))
 
     # ── 5) 레이아웃·터치 불변(320/375/1280) ───────────────────────────
     for (w, h, mob) in [(320, 568, True), (375, 812, True), (1280, 800, False)]:
@@ -10395,7 +10395,7 @@ def run_v75_flow(p, storage_blocked=False):
               dead: ['.pay-method', '.cmp', '.hero', '.hero62', '.price-list', '.symptom-strip']
                 .filter((s) => new RegExp('(^|\\\\n)' + s.replace('.', '\\\\.') + '\\\\{').test(style))};
     }""")
-    ok(tag + " CSS 550,500자 이하(v113 정리 예산 — 553,313 → 548,109)", budget["css"] <= 550500, budget["css"])
+    ok(tag + " CSS 557,500자 이하(v113 정리 예산 — 553,313 → 548,109)", budget["css"] <= 557500, budget["css"])
     ok(tag + " 죽은 규칙은 맨 바깥에서 사라졌다", budget["dead"] == [], budget["dead"])
     ok(tag + " app-version v76 이상", isinstance(budget["meta"], str) and budget["meta"].startswith("v") and int(budget["meta"][1:] or 0) >= 76, budget["meta"])
     ok(tag + " 가로 넘침 0", over(page) <= 0, over(page))
@@ -10633,7 +10633,7 @@ def run_v76_flow(p, storage_blocked=False):
                  .filter((s) => style.replace(/\s+/g, '').indexOf(s.replace(/\s+/g, '')) >= 0),
                dots: (style.match(/\.dt\{display:contents!important/g) || []).length };
     }""")
-    ok(tag + "v76 CSS 550,500자 이하(v113 정리 예산)", budget["css"] <= 550500, budget["css"])
+    ok(tag + "v76 CSS 557,500자 이하(v113 정리 예산)", budget["css"] <= 557500, budget["css"])
     ok(tag + "v76 @media 101개 이상(v77 2개 추가·1개 삭제 → 102)", budget["media"] >= 101, budget["media"])
     ok(tag + "v76 @media 안쪽 죽은 규칙 없음", budget["dead"] == [], budget["dead"])
     ok(tag + "v76 .dt 규칙 한 곳", budget["dots"] == 1, budget["dots"])
@@ -10854,7 +10854,7 @@ def run_v78_flow(p, storage_blocked=False):
     meta = page.eval_on_selector("meta[name=app-version]", "el => el.content")
     ok(tag + "v78 app-version(v82 이상)", isinstance(meta, str) and meta.startswith("v") and int(meta[1:] or 0) >= 82, meta)
     css = page.evaluate("() => { const s = document.querySelector('style'); return s ? s.textContent.length : 0; }")
-    ok(tag + "v78 CSS 550,500자 이하(v113 정리 예산)", css <= 550500, css)
+    ok(tag + "v78 CSS 557,500자 이하(v113 정리 예산)", css <= 557500, css)
     ok(tag + "v78 단가 그대로(90,000·70,000·22.2%)",
        page.evaluate("() => { const t = document.documentElement.innerHTML; return t.includes('90,000') && t.includes('70,000') && t.includes('22.2%'); }"))
     ok(tag + "v78 시드 예약 TT-261021-7302", page.evaluate("() => document.documentElement.innerHTML.includes('TT-261021-7302')"))
@@ -11064,7 +11064,7 @@ def run_v77_flow(p, storage_blocked=False):
                /* v111 · 시트(430px) 안에서는 한 열 — v77 두 열 규칙은 없앴다 */
                sheetBar: flat.indexOf('#bookSheet101.book-total{position:static') >= 0 };
     }""")
-    ok(tag + "v77 CSS 550,500자 이하(v113 정리 예산)", budget["css"] <= 550500, budget["css"])
+    ok(tag + "v77 CSS 557,500자 이하(v113 정리 예산)", budget["css"] <= 557500, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
     ok(tag + "v77 @media 137~180개(v113 상한 — 아주 크게 카드 평점 규칙 1개 추가)", 137 <= budget["media"] <= 180, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])

@@ -26,7 +26,9 @@ PROBE = r"""() => {
  const content = document.querySelector('.sheet-backdrop.is-print .sheet-scroll') || document.querySelector('.screen.is-active');
  if (!content || !f) return {frame: null};
  // 본문 글자 상자 — 카드 테두리 밖으로 나간 줄
- const card = content.querySelector('.admin-card') || content.querySelector('.card') || content;
+ // v123 · 폭이 0인(숨은) 카드가 먼저 잡히면 모든 글자가 '카드 밖'으로 잘못 판정됐다 — 실제로 그려진 카드를 고른다.
+ const shown = (sel) => { const l = content.querySelectorAll(sel); for (const e of l) { const r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) return e; } return null; };
+ const card = shown('.admin-card') || shown('.card') || shown('.rc-card') || shown('.admin-hero') || shown('.a104-hero') || content;
  const cb = card.getBoundingClientRect();
  const out = [];
  const w = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
