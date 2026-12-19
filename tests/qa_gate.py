@@ -80,7 +80,7 @@ JSDOM_SUITES = ["app.v32.test.js", "app.v33.test.js", "app.v34.test.js", "app.v3
                 "app.v128.test.js",
                 "app.v129.test.js", "app.v130.test.js", "app.v131.test.js", "app.v132.test.js",
                 "app.v133.test.js",
-                "app.v134.test.js"]
+                "app.v134.test.js", "app.v135.test.js"]
 
 E2E_CHUNKS = [
     "base,v17,v18",
