@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v131 — 무료 방문 평가 휴대폰 번호 1회 제한(서버 409 연동) · PC 선생님 1명 화면 정돈 · 모바일 미세 마감
- * 실행: cd tests && node --max-old-space-size=2000 app.v131.test.js
+ * 똑똑쌤 v132 — 무료 방문 평가 휴대폰 번호 1회 제한(서버 409 연동) · PC 선생님 1명 화면 정돈 · 모바일 미세 마감
+ * 실행: cd tests && node --max-old-space-size=2000 app.v132.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v131)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
+ *   · 버전 표기(v132)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
  *   · 무료 평가 1회 제한: 서버 확인(eval-check)으로 이미 쓴 번호면 무료 평가를 빼고
  *     1회권(90,000원)을 선택한 상태로 안내 배너를 띄운다(접수 전 확인·제출 직전 확인·409 되돌림).
  *   · 시연·개발 도구·jsdom 에서는 서버 확인을 건너뛰어 기존 시연 흐름이 그대로다.
@@ -150,10 +150,10 @@ function preparePay(h, w, opts) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v131', metaVer === 'v131', metaVer);
-  ok('A2 템플릿도 v131', /<meta name="app-version" content="v131">/.test(TPL));
-  ok('A3 마이페이지 푸터 v131', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v131</.test(HTML));
-  ok('A4 설정 시트 v131', /id="setVer98">똑똑쌤 v131 ·/.test(HTML));
+  ok('A1 meta v132', metaVer === 'v132', metaVer);
+  ok('A2 템플릿도 v132', /<meta name="app-version" content="v132">/.test(TPL));
+  ok('A3 마이페이지 푸터 v132', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v132</.test(HTML));
+  ok('A4 설정 시트 v132', /id="setVer98">똑똑쌤 v132 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -317,7 +317,7 @@ function preparePay(h, w, opts) {
   ok('L2 환불 정책(24시간 전 100% / 이내 50%)·dry_run 그대로', /24시간 전/.test(HTML) && /100%/.test(HTML) && /50%/.test(HTML) && /dry_run/.test(HTML));
   ok('L3 단일 파일 구조(템플릿 → index.html) 그대로', fs.existsSync(path.join(__dirname, '..', 'src', 'app.template.html')) && fs.existsSync(path.join(__dirname, '..', 'index.html')));
 
-  console.log('\n=== v131 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v132 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));
