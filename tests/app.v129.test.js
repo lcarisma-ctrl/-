@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v129 — PC 헤더 흔들림 0 · 공지사항 상시 안내 카드 · 무료 평가 완료 10회권 브릿지 (v128 이어서)
- * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v129.test.js
+ * 똑똑쌤 v130 — PC 헤더 흔들림 0 · 공지사항 상시 안내 카드 · 무료 평가 완료 10회권 브릿지 (v128 이어서)
+ * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v130.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v129)와 CSS 예산(558,000자 이하 · 여유 5,000자 이상, @media 180개 이하, 중괄호 균형).
+ *   · 버전 표기(v130)와 CSS 예산(558,000자 이하 · 여유 5,000자 이상, @media 180개 이하, 중괄호 균형).
  *   · PC(1024+) #appHeader 높이 고정 — 홈(64) ↔ 다른 탭(60) 높이 차 4px 를 없앤다:
  *     .app-header{min-height:64px} · .ah-brand{min-height:48px} · .app{scrollbar-gutter:stable}
  *     이 마지막 1024 미디어 블록(post-nav109) 안에 있어야 한다(@media 개수는 늘리지 않는다).
@@ -116,10 +116,10 @@ function preparePay(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v129', metaVer === 'v129', metaVer);
-  ok('A2 템플릿도 v129', /<meta name="app-version" content="v129">/.test(TPL));
-  ok('A3 마이페이지 푸터 v129', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v129</.test(HTML));
-  ok('A4 설정 시트 v129', /id="setVer98">똑똑쌤 v129 ·/.test(HTML));
+  ok('A1 meta v130', metaVer === 'v130', metaVer);
+  ok('A2 템플릿도 v130', /<meta name="app-version" content="v130">/.test(TPL));
+  ok('A3 마이페이지 푸터 v130', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v130</.test(HTML));
+  ok('A4 설정 시트 v130', /id="setVer98">똑똑쌤 v130 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -167,7 +167,7 @@ function preparePay(h, w) {
     /방문 24시간 전까지 100% 환불, 24시간 이내 50% 환불/.test(sheetHtml) &&
     /첫 1:1 방문 평가는 무료예요/.test(sheetHtml) &&
     /비의료 방문 운동 서비스/.test(sheetHtml) &&
-    /평일·토 09:00~19:00 · 010-9218-8577/.test(sheetHtml));
+    /평일·토 09:00~19:00 · (?:<span class="n129-tel">)?010-9218-8577/.test(sheetHtml));
   ok('D5 상세 링크: data-open-rules (요금·환불 규정 자세히 보기)', /<button class="n129-more" type="button" data-open-rules>요금·환불 규정 자세히 보기/.test(sheetHtml));
   ok('D6 CSS — 44px 터치 요약 줄 · 펼침 화살표 회전 · 본문 글자',
     /\.n129-pin>summary\{[^}]*min-height:44px/.test(STYLE) && /\.n129-pin\[open\] \.n129-chev\{transform:rotate\(180deg\)\}/.test(STYLE) &&
@@ -256,7 +256,7 @@ function preparePay(h, w) {
   ok('F3 단일 파일 구조(템플릿 → index.html) 그대로', fs.existsSync(path.join(__dirname, '..', 'src', 'app.template.html')) && fs.existsSync(path.join(__dirname, '..', 'index.html')));
   ok('F4 첫 방문 평가 무료(0원) 기본 선택 문구 그대로', /첫 1:1 방문 평가권/.test(HTML) && /무료로 예약 완료/.test(HTML));
 
-  console.log('\n=== v129 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v130 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

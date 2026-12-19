@@ -65,8 +65,8 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·금지어 ─────────────────────────────────────────────── */
-  ok('A1 meta v116', /<meta name="app-version" content="v129">/.test(HTML));
-  ok('A2 템플릿도 v116', /<meta name="app-version" content="v129">/.test(TPL));
+  ok('A1 meta v116', /<meta name="app-version" content="v130">/.test(HTML));
+  ok('A2 템플릿도 v116', /<meta name="app-version" content="v130">/.test(TPL));
   ok('A3 앱 코드에 수케어 상호 없음(2026-12-10 지시)', !/수케어/.test(HTML), (HTML.match(/.{0,20}수케어.{0,20}/) || [''])[0]);
   ok('A4 실결제·실문자 스위치 미대입', !/__TTSMS_LIVE\s*=(?!=)/.test(HTML));
 

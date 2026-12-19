@@ -86,7 +86,7 @@ function weekdayOf(iso) {
 }
 
 async function run() {
-  ok('V84-01 meta v84', /<meta name="app-version" content="v129">/.test(HTML));
+  ok('V84-01 meta v84', /<meta name="app-version" content="v130">/.test(HTML));
   const css = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
   ok('V84-02 CSS·HTML 예산', css.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     css.length + '/' + Buffer.byteLength(HTML, 'utf8'));
