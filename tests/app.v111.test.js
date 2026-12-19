@@ -64,9 +64,9 @@ async function run() {
   const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v135',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v136',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v135">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v136">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
