@@ -97,7 +97,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v127', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v128', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -123,7 +123,7 @@ async function run() {
   ok('C1 바탕은 안개 낀 회색', /^(#F[0-9A-F]{5}|var\(--v7-bg\))$/i.test(token('--canvas')) && /^var\(--v7-bg\)$|^#F/.test(token('--bg')), token('--canvas') + '/' + token('--bg'));
   ok('C2 카드는 순백 · 모서리 22px', /(#FFFFFF|var\(--v7x?-card\))/.test(token('--surface')) && token('--r-card') === '22px',
     [token('--surface'), token('--r-card')]);
-  ok('C3 포인트 토스 블루 + AA용 진한 파랑', token('--blue-toss') === '#3182F6' && token('--blue') === '#2A6FEB',
+  ok('C3 포인트 토스 블루 + AA용 진한 파랑', token('--blue-toss') === '#3182F6' && token('--blue') === '#3182F6',
     [token('--blue-toss'), token('--blue')]);
   /* v107 · 카드는 '얕은 1px 헤어라인 + 2단 그림자' — 대표님 "고급지게" 기준 */
   ok('C4 카드는 헤어라인 1px + 2단 그림자', (function () {

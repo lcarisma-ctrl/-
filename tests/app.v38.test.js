@@ -71,7 +71,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v127' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v128' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -171,7 +171,7 @@ async function run() {
     hits.slice(0, 4).map((x) => x.term + '@' + x.context).join(' | '));
   ok('DE2 보이는 화면 금지어 0', C.audit(C.visibleText()).length === 0,
     C.audit(C.visibleText()).slice(0, 3).map((x) => x.term).join(','));
-  ok('DE3 이 기기 저장 고지 유지', /이 기기에만 저장 · 서버 미연결\(이 브라우저에만 반영\)/.test(bodyText));
+  ok('DE3 서버 저장·문자 시연 모드 고지 유지', /예약·지원 접수는 국내 서버에 저장/.test(bodyText) && /문자·알림톡은 시연 모드/.test(bodyText));
   ok('DE4 시연용 고지 3곳 이상', (bodyText.match(/시연용/g) || []).length >= 3,
     String((bodyText.match(/시연용/g) || []).length));
   ok('DE5 과장 문구 제거 — "증상으로 바로 찾기"', /증상으로 바로 찾기/.test(bodyText) && !/누르면 바로 매칭/.test(bodyText));
@@ -202,7 +202,7 @@ async function run() {
   /* ============================================================
      7) 운영자 화면 문구
      ============================================================ */
-  ok('DG1 예약 큐 고지 — 이 기기에만 저장', /이 기기에만 저장 · 서버 미연결/.test(textOf(doc, '#adminResvDemoNotice')));
+  ok('DG1 예약 큐 고지 — 국내 서버 저장·문자 시연 모드', /예약·지원 접수는 국내 서버에 저장/.test(textOf(doc, '#adminResvDemoNotice')));
   ok('DG2 지표 고지 — 예시 수치·서버 미연결', /이 기기 데이터로만 계산한 예시 수치예요/.test(textOf(doc, '#adminMetricsNote')));
   ok('DG3 오늘 처리할 일 안내 해요체', /예외를 먼저 모았어요/.test(HTML) &&
     /배정할 수 있어요/.test(textOf(doc, '#adminOpsSub')), textOf(doc, '#adminOpsSub'));

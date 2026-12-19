@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v127 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
+ * 똑똑쌤 v128 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
  * 실행: cd tests && node --max-old-space-size=2000 app.v123.test.js
  *
  * 이 스위트가 고정하는 것
@@ -73,14 +73,14 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v123', metaVer === 'v127', metaVer);
-  ok('A2 템플릿도 v123', /<meta name="app-version" content="v127">/.test(TPL));
-  ok('A3 마이페이지 푸터 v123', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v127</.test(HTML));
-  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v127 ·/.test(HTML));
+  ok('A1 meta v123', metaVer === 'v128', metaVer);
+  ok('A2 템플릿도 v123', /<meta name="app-version" content="v128">/.test(TPL));
+  ok('A3 마이페이지 푸터 v123', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v128</.test(HTML));
+  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v128 ·/.test(HTML));
 
   /* ── B. 강조색 하나 — 토스 블루 ───────────────────────────────────── */
   ok('B1 브랜드 강조 토큰 = 토스 블루', /--brand:#3182F6/.test(TPL) && /--brand-ink:#1B64DA/.test(TPL));
-  ok('B2 v7 CTA 토큰 = 토스 블루', /--v7-cta:#1B64DA/.test(TPL) && /--v7-cta-2:#2A6FEB/.test(TPL));
+  ok('B2 v7 CTA 토큰 = 토스 블루', /--v7-cta:#1B64DA/.test(TPL) && /--v7-cta-2:#1B64DA/.test(TPL));
   ok('B3 v83 CTA(검정 버튼) = 토스 블루', /--v83-cta-bg:#1B64DA/.test(TPL));
   ok('B4 옛 청록 브랜드색은 남아 있지 않다', !/0DBF9D/.test(TPL) && !/--brand-wash:#E9F7F4/.test(TPL) && !/--brand-ink:#0A6B5D/.test(TPL));
   ok('B5 상태색은 따로 남는다(완료 초록·경고 주황·오류 빨강)',
@@ -89,7 +89,7 @@ function bootedLogin(w, doc, role) {
     /nav\.tabbar\[data-mode\] \.tabbtn\[aria-selected="true"\][\s\S]{0,200}background:var\(--blue-strong\)/.test(TPL) &&
     /@media \(max-width:1023px\)\{[\s\S]{0,400}background:none!important;color:var\(--blue-strong\)/.test(TPL));
   ok('B7 확정·완료 배지는 초록(강조 파랑과 구분)', /\.d3-v-st\{background:var\(--ok-bg\)!important;color:var\(--ok-ink\)!important\}/.test(TPL));
-  ok('B8 주 행동 버튼은 파랑 그라디언트', /--blue-grad:linear-gradient\(180deg,#2A6FEB 0%,#1B64DA 100%\)/.test(TPL) && /background:var\(--blue-grad\)!important/.test(TPL));
+  ok('B8 주 행동 버튼은 파랑 그라디언트', /--blue-grad:linear-gradient\(180deg,#1B64DA 0%,#1B64DA 100%\)/.test(TPL) && /background:var\(--blue-grad\)!important/.test(TPL));
 
   /* ── C. PC 폭 통일 · 2열 (CSS) ───────────────────────────────────── */
   ok('C1 게스트 홈 최대 폭 = 1140(앱 1180 − 좌우 20)',

@@ -136,7 +136,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v127',
+  ok('A1 meta v88', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v128',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 html에 data-theme 속성이 없다(테마 전환 없음)', !doc.documentElement.hasAttribute('data-theme') &&
@@ -170,7 +170,7 @@ async function run() {
      v108: v107 레이어가 리터럴로 쓴 색 76종을 :root 토큰(--v7-white·--v7-a42 …)으로 회수했다.
      예외 목록(FROZEN107)은 없앴다 — 이제 본문에 목록 밖 새 리터럴이 생기면 바로 실패한다. */
   const allowed = literals.filter((x) => /^#000$/i.test(x) || /rgba\([^)]*,0\)$/.test(x) ||
-    /^rgba\((13,148,136|37,99,235|95,227,201|27,125,232|0,0,0)[,\.]/.test(x) || /^#E9B45B$/i.test(x) ||
+    /^rgba\((13,148,136|49,130,246|95,227,201|0,0,0)[,\.]/.test(x) || /^#E9B45B$/i.test(x) ||
     /^#(fff|ffffff|0f172a|eef3fa)$/i.test(x));
   ok('B3 CSS 본문 색 리터럴은 장식 글로우·투명 정지점뿐(목록 밖 0)',
     literals.filter((x) => !allowed.includes(x)).length === 0,
@@ -193,7 +193,7 @@ async function run() {
     ['--ink-2-strong', '--tint-teal'], ['--ink-amber-2', '--tint-amber'], ['--ink-rose-3', '--tint-rose'],
     ['--ink-title', '--bg'], ['--ink-v7', '--surface'], ['--brand-ink', '--brand-wash']
   ];
-  const whiteOn = [['--on-dark', '--blue'], ['--on-dark', '--blue-strong'], ['--on-dark', '--teal-fill'],
+  const whiteOn = [['--on-dark', '--blue-strong'], ['--on-dark', '--blue-deep'], ['--on-dark', '--teal-fill'],
     ['--on-dark', '--teal-fill-2'], ['--on-dark', '--teal-badge'], ['--on-dark', '--amber'],
     ['--on-dark', '--rose'], ['--on-dark', '--navy-800'], ['--on-dark', '--navy-600'],
     ['--on-kakao', '--kakao']];

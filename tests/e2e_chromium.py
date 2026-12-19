@@ -1152,7 +1152,7 @@ def run_v17_flow(p, storage_blocked=False):
     ok(tag + "v17 관리자 로그인 → 예약 접수 큐",
        page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin" and page.is_visible("#adminResvQueue"))
     ok(tag + "v17 시연용 고지 노출",
-       "이 기기에만 저장 · 서버 미연결(이 브라우저에만 반영)" in page.inner_text("#adminResvDemoNotice"))
+       "예약·지원 접수는 국내 서버에 저장" in page.inner_text("#adminResvDemoNotice"))
     ok(tag + "v17 데모 고지가 화면 폭 안에 들어옴",
        page.eval_on_selector("#adminResvDemoNotice", "el => el.scrollWidth <= el.clientWidth + 1"))
     ok(tag + "v17 필터 칩 6개(v92 4단계)", page.eval_on_selector_all("#adminResvFilters .chip", "els => els.length") == 6)
@@ -4869,7 +4869,7 @@ def run_v38_flow(p, storage_blocked=False):
     open_admin(page)
     page.wait_for_timeout(520)
     ok(tag + "v38 운영자 화면 진입", page.eval_on_selector(".screen.is-active", "el => el.id") == "screen-admin")
-    ok(tag + "v38 운영자 고지 이름", "이 기기에만 저장 · 서버 미연결" in page.inner_text("#adminResvDemoNotice"))
+    ok(tag + "v38 운영자 고지 이름", "예약·지원 접수는 국내 서버에 저장" in page.inner_text("#adminResvDemoNotice"))
     admin_tab(page, "settle")
     ok(tag + "v38 운영 지표 이름", "예약 진행 단계" in page.inner_text("#adminMetricsSec") and "퍼널" not in page.inner_text("#adminMetricsSec"))
     ok(tag + "v38 운영자 화면 금지어 0", screen_audit(page) == [], str(screen_audit(page))[:160])

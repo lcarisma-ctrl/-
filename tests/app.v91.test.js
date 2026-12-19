@@ -63,7 +63,7 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V91-01 meta v92', /<meta name="app-version" content="v127">/.test(HTML));
+  ok('V91-01 meta v92', /<meta name="app-version" content="v128">/.test(HTML));
   ok('V91-02 통신판매업 신고번호 정식 표기', /통신판매업 신고 제 2026-경기파주-4962 호/.test(HTML));
   ok('V91-03 임시 표기 제거(발급 예정·신고 접수)', !/신고번호 발급 예정/.test(HTML) && !/통신판매업 신고 접수 2026\.12\.08/.test(HTML));
   ok('V91-04 사업자 문의 번호 031-919-8577', /031-919-8577/.test(HTML));
@@ -90,7 +90,7 @@ function helpers(w, doc) {
     a.text('#adminStats'));
   ok('V91-13 KPI는 누를 수 있는 버튼', a.$$('#adminStats [data-a91jump]').length >= 1);
   ok('V91-14 반복 안내 힌트 문구 제거', !/한 번에 한 구역만 보여요/.test(a.text('#screen-admin')));
-  ok('V91-15 기기 저장 고지는 헤더 한 곳에만', a.$$('#screen-admin #adminResvDemoNotice').length === 1 && /이 기기에만 저장/.test(a.text('#adminResvDemoNotice')));
+  ok('V91-15 서버 저장·문자 시연 모드 고지는 헤더 한 곳에만', a.$$('#screen-admin #adminResvDemoNotice').length === 1 && /국내 서버에 저장/.test(a.text('#adminResvDemoNotice')));
   ok('V91-16 관리자 화면에 버전·시연용 배지 없음', a.$$('#screen-admin .tag-example').length === 0);
   ok('V91-17 상담 탭 숫자 칩은 접근성용(화면 밖)', a.$('#adminCsStat87').classList.contains('sr-only'));
 

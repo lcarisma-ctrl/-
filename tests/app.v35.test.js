@@ -111,7 +111,7 @@ async function run() {
     const v = token(name);
     ok('AH11 ' + label + ' ' + name + ' 대비 4.5:1 이상 (' + bg + ')', contrast(v, bg) >= 4.5, name + '=' + v + ' ' + contrast(v, bg).toFixed(2));
   }
-  const grads = { '--grad-brand': ['#2E72CE', '#1E5FB8'], '--grad-mint': ['#0B7A6B', '#0A6E60'] };
+  const grads = { '--grad-brand': ['#1B64DA', '#1B64DA'], '--grad-mint': ['#0B7A6B', '#0A6E60'] };
   for (const t of Object.keys(grads)) {
     ok('AH12 ' + t + ' 두 정지점 모두 흰 글자 4.5:1 이상', grads[t].every((c) => contrast(c, '#FFFFFF') >= 4.5) && (/var\(--/.test(tokenRaw(t)) || token(t).indexOf(grads[t][0]) > -1),
       token(t));
@@ -166,7 +166,7 @@ async function run() {
   const d = A.doc;
   const W = A.window;
   const M = W.__ttokttokModel;
-  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v127');
+  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v128');
   ok('AH26 v33 빈 상태 클래스 유지(empty-v7)', !!d.querySelector('.empty-v7') || /empty-v7/.test(HTML));
   ok('AH27 word-break:keep-all 규칙 유지(단어 중간 줄바꿈 없음)', /word-break:keep-all/.test(STYLE) && (STYLE.match(/word-break:keep-all/g) || []).length >= 5,
     String((STYLE.match(/word-break:keep-all/g) || []).length));
