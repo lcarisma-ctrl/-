@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v128 — 추천 레일 실데이터 정리 · 결제 시트 머리 경계 · 1280 필터/카드 간격
+ * 똑똑쌤 v129 — 추천 레일 실데이터 정리 · 결제 시트 머리 경계 · 1280 필터/카드 간격
  * 실행: cd tests && node --max-old-space-size=2000 app.v122.test.js
  *
  * 이 스위트가 고정하는 것
@@ -64,10 +64,10 @@ const FAKE = /박서준|최영호|정민아|이하늘|김도현|윤지수|오세
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v122', metaVer === 'v128', metaVer);
-  ok('A2 템플릿도 v122', /<meta name="app-version" content="v128">/.test(TPL));
-  ok('A3 마이페이지 푸터 표기도 v122', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v128</.test(HTML));
-  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v128 ·/.test(HTML));
+  ok('A1 meta v122', metaVer === 'v129', metaVer);
+  ok('A2 템플릿도 v122', /<meta name="app-version" content="v129">/.test(TPL));
+  ok('A3 마이페이지 푸터 표기도 v122', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v129</.test(HTML));
+  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v129 ·/.test(HTML));
   ok('A5 옛 표기(v121) 남지 않음', !/똑똑쌤 v121/.test(HTML) && !/똑똑쌤 v121/.test(TPL));
 
   /* ── 1) 레일이 읽는 데이터 출처(소스 계약) ─────────────────────── */

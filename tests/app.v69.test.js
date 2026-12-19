@@ -91,7 +91,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v128', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v69', ($('meta[name="app-version"]') || {}).content === 'v129', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 유리 바 — 뒤 내용이 비치지 않는다 ──────────────────── */
@@ -158,7 +158,7 @@ async function run() {
   ok('F1 v100 · 이용 가이드는 맨 아래 작은 링크 줄로', !!$2('#screen-mypage .mp100-links #mpGuideLink') && !$2('#screen-mypage .mp-top #mpGuideLink'));
   ok('F2 v100 · 목록은 네 줄(결제·쿠폰·평가·동의·방문 일지)', $$2('#screen-mypage .mp-list > .mp-row').length === 4,
     $$2('#screen-mypage .mp-list > .mp-row').length);
-  ok('F3 v128 · 하단 링크 줄의 중복 고객센터는 공지사항으로 바뀐다', !!$2('#screen-mypage .mp100-links #mp97Notice') && !$2('#screen-mypage .mp100-links #mp97Cs'));
+  ok('F3 v129 · 하단 링크 줄의 중복 고객센터는 공지사항으로 바뀐다', !!$2('#screen-mypage .mp100-links #mp97Notice') && !$2('#screen-mypage .mp100-links #mp97Cs'));
   ok('F4 조작 오류 0', errorsClean(B.errors), B.errors.slice(0, 2));
 
   /* ── 7) 넓은 화면 — 카드는 내용만큼 ───────────────────────── */
