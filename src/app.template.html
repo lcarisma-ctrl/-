@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v133">
+<meta name="app-version" content="v134">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1201,7 +1201,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v133</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v134</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 공지사항·이용 가이드·자주 묻는 질문·약관으로.
            v127 · 고객센터는 바로 위 '고객센터 · 문의' 카드 하나로 두고, 중복이던 링크는 '공지사항'으로 바꿨다. -->
@@ -4279,7 +4279,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v133 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v134 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -12290,7 +12290,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (rpText) rpText.textContent = name === 'admin' ? '관리자 모드' : (role === 'therapist' ? '선생님 모드' : '고객 모드');
     if (name === 'mypage') { try { screens.mypage.removeAttribute('data-s88-tab'); } catch (e0) {} renderAccount(); try { TT97.mypage(); } catch (e) {} }
     if (name === 'home' || name === 'mypage') { renderCustomerHeader(); if (name === 'home') { try { renderHomeSummary(); } catch (e) {} try { updateHomeGps(); } catch (e) {} try { TT97.homeRail(); } catch (e) {} } }
-    if (name === 'journal') { try { syncPatientCard119(); } catch (ePC) {} renderChart(currentMetric); renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} try { syncJournalCols102(); } catch (e) {} }
+    if (name === 'journal') { try { syncPatientCard119(); } catch (ePC) {} renderChart(currentMetric); try { syncChartCard134(); } catch (eCh134) {} renderJournalTimeline(); renderDday(); try { renderJournalRail89(); } catch (e) {} try { renderJournalV20(); } catch (e) {} try { syncJournalCols102(); } catch (e) {} }
     if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} try { renderBookCal101(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} try { TT97.cond(); } catch (e) {} }
     if (name === 'chat') { try { TT97.people(); } catch (e) {} }
@@ -17630,9 +17630,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { return /[?&]fresh=1\b/.test(String(location.search || '')); } catch (e) { return false; }
   })();
   function freshAccount() {
-    return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], consents: [], sessions: defaultSessions(), myReviews: [] };
+    /* v134 · 빈 계정에는 시드 회차(박서준 선생님·8회권)가 들어가지 않게 sessions 도 비운다. */
+    return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], consents: [], sessions: [], myReviews: [] };
   }
-  var account = normalizeAccount(loadAccount() || (freshAccountMode ? freshAccount() : seedAccount()));
+  /* v134 · 시작할 때 이 기기에 저장된 계정이 없어 시드로 열었는지 기억한다.
+     실제 신규 고객이 가입을 마치면(ttFinishLogin existing=false) 시드 예약·회차권이 남지 않게 빈 계정으로 바꾼다. */
+  var bootStoredAccount134 = loadAccount();
+  var accountFromSeed134 = !bootStoredAccount134 && !freshAccountMode;
+  var account = normalizeAccount(bootStoredAccount134 || (freshAccountMode ? freshAccount() : seedAccount()));
+  /* v134 · 실제 신규 가입을 마친 기기인지 — 시연·시드 환자(김순자 님)의 일지·평가지·목표가 고객 화면에 섞이지 않게 한다.
+     개발 도구(__TT_DEVTOOLS__) 검증 모드와 기존 시드 계정 계약은 그대로 둔다. */
+  var REAL_SIGNUP134_KEY = 'ttokttok_real_signup_v1';
+  function realSignup134() {
+    try { if (window.__TT_DEVTOOLS__ === true) return false; } catch (e) {}
+    try { return SafeStorage.getItem(REAL_SIGNUP134_KEY) === '1'; } catch (e) { return false; }
+  }
+  function customerJournals134() {
+    var list = (typeof sharedJournals === 'function') ? sharedJournals() : [];
+    if (!realSignup134()) return list;
+    var nm = String(customerName() || '').replace(/\s*(님|고객님)$/, '').trim();
+    if (!nm) return list;
+    return list.filter(function (j) {
+      var p = String((j && j.patient) || '').replace(/\s*(님|고객님)$/, '').trim();
+      return !!p && (p === nm || p.indexOf(nm) === 0 || nm.indexOf(p) === 0);
+    });
+  }
+  /* v134 · 실제 신규 가입 고객에게 아직 회차가 없으면 '회차별 변화' 카드(시연 수치)를 감춘다. */
+  function syncChartCard134() {
+    var card = document.querySelector('#screen-journal .chart-card');
+    if (!card) return;
+    var show = true;
+    try { if (realSignup134()) show = customerJournals134().length > 0; } catch (e) { show = true; }
+    card.hidden = !show;
+  }
   /* v82 · 관리자 블록(뒤쪽 스코프)이 계정·선생님 데이터를 읽을 수 있게 getter만 노출한다. */
   try { window.__ttGetAccount82 = function () { return account; }; } catch (e) {}
   /* v98 · 검증용 — 요금 파라미터(10회권 정식 등록)를 화면 없이 확인한다. */
@@ -17808,6 +17838,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var bl = $('#bookingList');
     if (!account.bookings.length) {
       TtUI.fill(bl, 'booking-list', { style: 'box-shadow:none' });
+      /* v134 · 빈 계정으로 바뀔 때 시드 시절 예약 건수 배지·기간 안내가 남지 않게 비운다. */
+      var bc101 = $('#bookingCount101'); if (bc101) bc101.textContent = '';
+      var em101 = $('#acctEmpty101'); if (em101) em101.setAttribute('hidden', '');
     } else {
       bl.innerHTML = account.bookings.map(function (b) {
         var st = TtModel.reservationStatus(b.status);
@@ -17952,7 +17985,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return TtModel.buildGuardianSummary({
       bookings: account.bookings || [],
       passes: account.passes || [],
-      journals: sharedJournals(),
+      journals: customerJournals134(),
       todayIso: TtModel.todayIsoKst()
     });
   }
@@ -17972,7 +18005,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return TtModel.buildGuardianHomePlan({
       bookings: account.bookings || [],
       passes: account.passes || [],
-      journals: sharedJournals(),
+      journals: customerJournals134(),
       memberName: customerName(),
       todayIso: TtModel.todayIsoKst(),
       stageOverride: homeStagePreview
@@ -18327,8 +18360,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var host = $('#journalRail89');
     if (!host) return;
     var list = sessionsDone().slice(0, 6);
+    /* v134 · 회차가 없을 때 빈 안내가 레일 카드(흰 상자)로 보이지 않게 글자만 둔다. */
     host.innerHTML = list.map(journalRail89Card).join('') ||
-      '<p class="fine" style="margin:0">아직 완료된 방문이 없어요.</p>';
+      '<p class="fine" style="margin:0;width:auto;background:none;border:0;box-shadow:none;overflow:visible">아직 완료된 방문이 없어요.</p>';
     var cnt = $('#jr89Count');
     if (cnt) cnt.textContent = list.length ? '최근 ' + list.length + '회' : '기록 없음';
     try { dotDangle(host); } catch (e) {}
@@ -19667,7 +19701,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return (partner.journals || []).filter(function (j) { return j && j.status !== 'archived'; });
   }
   function weeklyReportData() {
-    return TtModel.buildWeeklyReport(sharedJournals(), { todayIso: TtModel.todayIsoKst() });
+    return TtModel.buildWeeklyReport(customerJournals134(), { todayIso: TtModel.todayIsoKst() });
   }
   function trendRowHtml(label, tr, unit) {
     if (tr.first == null) return '';
@@ -19762,7 +19796,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var iso = TtModel.dateLabelToIso(s.date);
       if (iso) recs.push({ dateIso: iso, status: 'completed', teacherId: s.teacherId, patient: DEMO_PATIENT });
     });
-    sharedJournals().forEach(function (j) {
+    customerJournals134().forEach(function (j) {
       var iso = TtModel.journalIsoOf(j);
       if (iso) recs.push({ dateIso: iso, status: 'completed', teacherId: j.teacherId, patient: j.patient || DEMO_PATIENT });
     });
@@ -19850,7 +19884,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   /* v22 · 최근 방문 일지 상세(고객 화면) — 선생님이 2분 일지에 올린 사진 1장을 보여준다. */
   function latestSharedJournal() {
-    var list = sharedJournals().slice();
+    var list = customerJournals134().slice();
     list.sort(function (a, b) {
       var ka = String(TtModel.journalIsoOf(a) || '') + '|' + String((a && a.createdAt) || '');
       var kb = String(TtModel.journalIsoOf(b) || '') + '|' + String((b && b.createdAt) || '');
@@ -19862,7 +19896,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var card = $('#journalLatestCard');
     if (!card) return;
     var j = latestSharedJournal();
-    if (!j) { card.hidden = true; return; }
+    if (!j) { card.hidden = true; var lb134 = $('#journalLatestBody'); if (lb134) lb134.innerHTML = ''; return; }
     card.hidden = false;
     var iso = TtModel.journalIsoOf(j);
     var dateEl = $('#journalLatestDate');
@@ -19887,7 +19921,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!card) return;
     var nv = null;
     try { nv = nextVisit(); } catch (e) { nv = null; }
-    if (!nv || !nv.b) { card.hidden = true; return; }
+    if (!nv || !nv.b) {
+      card.hidden = true;
+      /* v134 · 빈 계정이 된 뒤 예전 시드 방문 메타(박서준 선생님·8회권)가 DOM 에 남지 않게 비운다. */
+      var tm134 = $('#todayMeta'); if (tm134) tm134.textContent = '';
+      var tt134 = $('#todayTime'); if (tt134) tt134.textContent = '';
+      return;
+    }
     card.hidden = false;
     var b = nv.b;
     var iso = String(b.dateIso || '').slice(0, 10);
@@ -24643,6 +24683,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         try { if (window.console) console.warn('[똑똑썜] 가입 저장 실패', err && err.status, err && err.message); } catch (e) {}
       });
   }
+  function devTools134() { try { return window.__TT_DEVTOOLS__ === true; } catch (e) { return false; } }
   function ttFinishLogin(name, phone, roleKey, existing) {
     var rk = ROLE_DEF[roleKey] ? roleKey : 'customer';
     /* v98 · 카카오로 시작한 사람 — 계정에 카카오 연결을 남긴다(이 기기, 30일 신뢰). */
@@ -24658,7 +24699,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         KAKAO98.pending = null;
       }
     } catch (e) {}
-    try { if (account && account.profile && name) { account.profile.name = name; saveAccount(); } } catch (e) {}
+    /* v134 · 시드로 열린 기기에서 실제 신규 고객(existing=false)이 가입을 마치면 빈 계정(freshAccount)으로 초기화한다.
+       기존 회원(existing=true)·이미 저장된 계정이 있던 기기·개발 도구(__TT_DEVTOOLS__) 검증 모드는 기존 계약을 그대로 둔다. */
+    var freshAfterSignup134 = !existing && accountFromSeed134 && !devTools134();
+    if (freshAfterSignup134) {
+      account = normalizeAccount(freshAccount());
+      if (name) account.profile.name = name;
+      try { SafeStorage.setItem(REAL_SIGNUP134_KEY, '1'); } catch (eK134) {}
+      saveAccount();
+      try { renderAccount(); } catch (eR134) {}
+      try { renderPasses(); } catch (eP134) {}
+      try { renderReviews(); } catch (eRv134) {}
+      try { renderJournalV20(); } catch (eJv134) {}
+      try { syncChartCard134(); } catch (eC134) {}
+      try { if (window.__ttokttokV81) window.__ttokttokV81.render(); } catch (eV81a) {}
+      try { if (window.__ttokttokHome81) window.__ttokttokHome81.render(); } catch (eH134) {}
+      try { if (window.__ttokttokHome103) window.__ttokttokHome103.render(); } catch (eH1034) {}
+    } else {
+      try { if (account && account.profile && name) { account.profile.name = name; saveAccount(); } } catch (e) {}
+    }
     if (phone) { try { SafeStorage.setItem(PHONE_KEY, phone); } catch (e) {} }
     saveSignup(phone || '', rk);
     try { upsertSavedAccount(phone || '', rk); } catch (e) {}
@@ -29966,7 +30025,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   TtPerf.defer('terms', function () { renderTerms('terms'); });
   TtPerf.defer('journalTimeline', renderJournalTimeline);
   TtPerf.defer('journalV20', function () { renderJournalV20(); try { renderJournalRail89(); } catch (e) {} });
-  TtPerf.defer('journalChart', function () { renderChart('gait'); });
+  TtPerf.defer('journalChart', function () { renderChart('gait'); try { syncChartCard134(); } catch (eCh134b) {} });
   TtPerf.defer('checklist', updateChecklist);
   TtPerf.defer('partner', renderPartner);
   TtPerf.defer('admin', renderAdmin);
@@ -30707,7 +30766,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       buildGuardianSummary: function (ctx) { return TtModel.buildGuardianSummary(ctx || {}); },
       normalizeOnboarding: function (raw) { return TtModel.normalizeOnboarding(raw); },
       guardianSummary: function (ctx) {
-        var c = ctx || { bookings: account.bookings, passes: account.passes, journals: sharedJournals(), todayIso: TtModel.todayIsoKst() };
+        var c = ctx || { bookings: account.bookings, passes: account.passes, journals: customerJournals134(), todayIso: TtModel.todayIsoKst() };
         return TtModel.buildGuardianSummary(c);
       },
       /* v33 · 첫 방문 전 / 이용 중 홈 분기 */
@@ -32310,8 +32369,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderGoalCard() {
     var card = $('#goalCard');
     if (!card || !goalStore) return;
-    var board = goalBoardOf(DEMO_PATIENT);
-    if (!board || !board.items.length) { card.hidden = true; return; }
+    var board = goalBoardOf(realSignup134() ? customerName() : DEMO_PATIENT);
+    if (!board || !board.items.length) { card.hidden = true; var gb134 = $('#goalCardBody'); if (gb134) gb134.innerHTML = ''; return; }
     card.hidden = false;
     var maxCount = 0;
     board.items.forEach(function (it) { if (it.count > maxCount) maxCount = it.count; });
@@ -33198,7 +33257,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function renderGuardianCard() {
       var card = $('#as81GuardianCard');
       if (!card) return;
-      var list = records().filter(function (r) { return samePatient(r.patient, DEMO_PATIENT); });
+      var list = records().filter(function (r) { return samePatient(r.patient, realSignup134() ? customerName() : DEMO_PATIENT); });
       if (!list.length) { card.hidden = true; card.innerHTML = ''; return; }
       card.hidden = false;
       var base = list.filter(function (r) { return r.kind === 'init'; })[0] || list[list.length - 1];
@@ -33595,7 +33654,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* ----- 내 정보 행 상태 ----- */
     function renderMyRows() {
       var a = $('#mpAssessRow81'), c = $('#mpContractRow81');
-      var cnt = records().filter(function (r) { return samePatient(r.patient, DEMO_PATIENT); }).length;
+      var who81 = DEMO_PATIENT;
+      try { if (realSignup134()) who81 = customerName(); } catch (eWho81) {}
+      var cnt = records().filter(function (r) { return samePatient(r.patient, who81); }).length;
       if (a) { var b = a.querySelector('.mp-badge'); if (b) b.textContent = cnt + '회'; }
       if (c) { var s = c.querySelector('.mp-badge'); if (s) s.textContent = latestContract('guardian') ? '서명 완료' : '서명 전'; }
       /* v100 · 목록의 한 줄 배지에 평가 건수·서명 상태를 함께 */
@@ -33651,7 +33712,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return;
       }
       if (t.closest('#as81FollowBtn')) { e.preventDefault(); open('follow'); return; }
-      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(DEMO_PATIENT); return; }
+      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(realSignup134() ? customerName() : DEMO_PATIENT); return; }
       if (t.closest('#assessSave81')) { e.preventDefault(); save(); return; }
       if (t.closest('#as81HistPrint')) { e.preventDefault(); printAssessment(); return; }
 
@@ -33980,7 +34041,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try {
         plan = TtModel.buildGuardianHomePlan({
           bookings: account.bookings || [], passes: account.passes || [],
-          journals: sharedJournals(), memberName: customerName(), todayIso: todayIso()
+          journals: customerJournals134(), memberName: customerName(), todayIso: todayIso()
         });
       } catch (e) { plan = null; }
       var p = plan && plan.summary && plan.summary.passes;
