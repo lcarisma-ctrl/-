@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v144">
+<meta name="app-version" content="v145">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,6 +26,18 @@ body.bookflow101:not(.sheet-open) .toast.is-on{transform:translate(-50%,0)}
 body:not(.is-test) #wstep-3 #payBtn{display:none}
 #entryGate .g68-quiet{flex-wrap:wrap;row-gap:0}
 #suSwitch144{margin-top:4px;text-align:center}
+/* v145 · P1-1 주소 요약 — 지역명 중복 제거 · 두 줄 허용 · 시·도/시군구 상시 노출 */
+#wstep-1 .d3-addr{flex-wrap:wrap;row-gap:4px}
+#wstep-1 .d3-addr .d3-ad{display:contents}
+#wstep-1 .d3-addr .d3-ad b{flex:1 1 auto;min-width:0;order:0}
+#wstep-1 .d3-addr .d3-act{order:1}
+#wstep-1 #bookAddrLine103{order:2;flex:1 0 100%;min-width:0;margin-top:0;line-height:1.45;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;white-space:normal;overflow:visible;text-overflow:clip}
+#wstep-1 #bookRegionLine101{display:flex}
+#wstep-1 #bookRegionLine101.is-empty b{background:var(--surface-3);color:var(--ink-caption);font-weight:600}
+#wstep-1 #bookRegionLine101.is-empty span{color:var(--ink-caption)}
+/* v145 · P1-2 예약 시간 칩 터치 영역 44px · 간격 8px */
+#bookSlots.d3-slots{gap:8px}
+#bookSlots.d3-slots .slot{min-height:44px;height:auto;padding:0 16px;line-height:1.2}
 </style>
 <body>
 
@@ -1190,7 +1202,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v144</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v145</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -4248,7 +4260,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v144 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v145 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -14739,7 +14751,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<p class="sheet-label">' + icon('shield-check') + '등급 안내</p>' +
       '<div class="gb82-row">' + gradeBadgeHtml(e.grade) + '<b>' + (unassigned ? '등급 산정 전이에요' : esc(e.label) + ' 등급') + '</b></div>' +
       reason +
-      '<div class="sum-row"><span>경력 연수</span><b>' + (yearsLabel116(t) ? Number(t.years) + '년' : '미기재') + '</b></div>' +
+      /* v145 · P1-4 경력 연수를 모르면 '미기재' 행을 적지 않는다 */
+      (yearsLabel116(t) ? '<div class="sum-row"><span>경력 연수</span><b>' + Number(t.years) + '년</b></div>' : '') +
       '<div class="sum-row"><span>면허·자격</span><b>' + esc(occ || t.license || '') +
         (TtModel.isVerified(t, 'license') ? ' · 면허 확인' : ' · 심사 진행 중') + '</b></div>' +
       '<div class="sum-row"><span>응답률(최근 30일)</span><b>' + (t.responseRate != null ? Number(t.responseRate) + '%' : '집계 중') + '</b></div>' +
@@ -14874,8 +14887,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var trust = teacherTrustOf(id);
     var trustHtml = '<div class="sheet-block" id="teacherTrustBlock">' +
       '<p class="sheet-label">' + icon('sparkle') + '신뢰 배지</p>' +
-      '<div class="sum-row"><span>평균 별점</span><b>' + (hasReviews116(t) ? trust.rating.toFixed(1) + '점 · 후기 ' + trust.reviewCount + '개' : '리뷰 없음') + '</b></div>' +
-      '<div class="sum-row"><span>경력</span><b>' + (yearsLabel116(t) || '미기재') + '</b></div>' +
+      /* v145 · P1-4 빈 상태 반복 축소 — 후기 0 이면 머리의 '리뷰 없음' 하나로 충분(별점 행 숨김), 경력 연수 모르면 행 자체를 적지 않는다 */
+      (hasReviews116(t) ? '<div class="sum-row"><span>평균 별점</span><b>' + trust.rating.toFixed(1) + '점 · 후기 ' + trust.reviewCount + '개</b></div>' : '') +
+      (yearsLabel116(t) ? '<div class="sum-row"><span>경력</span><b>' + yearsLabel116(t) + '</b></div>' : '') +
       '<div class="sum-row"><span>응답률(최근 30일)</span><b>' + (t.responseRate != null ? Number(t.responseRate) + '%' : '집계 중') + '</b></div>' +
       '<div class="sum-row"><span>등급</span><b>' + esc(TT_GRADE.of(t).label) + ' · ' + esc(TT_FEES.gradeOf(TT_GRADE.of(t).grade).desc || '') + '</b></div>' +
       '<div class="sum-row"><span>완료 방문</span><b>' + trust.completedVisits + '회</b></div>' +
@@ -14932,7 +14946,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '</div>' +
       trustHtml +
       '<div class="sheet-block" id="teacherReviews94">' +
-        '<p class="sheet-label">' + icon('message') + '고객 후기 ' + t.reviews + ' <span class="fs-micro c-cap fw-600">최근 2건</span></p>' +
+        '<p class="sheet-label">' + icon('message') + '고객 후기 ' + t.reviews + (hasReviews116(t) ? ' <span class="fs-micro c-cap fw-600">최근 2건</span>' : '') + '</p>' +
         (reviews || '<p class="sheet-note">아직 받은 후기가 없어요. 방문이 끝난 회차에 한해 1회 1후기로만 받아요.</p>') +
       '</div>' +
       '<div class="sheet-block">' +
@@ -14975,6 +14989,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $('#teacherSheetBody').innerHTML = sheetHtml;
     try { glueMetaDots($('#teacherSheetBody')); } catch (e) {} /* v71 · 시트 본문의 가운뎃점 규칙 */
     $('#teacherSheet').classList.add('is-open');
+    /* v145 · P1-3 닫았다가 같은/다른 선생님을 다시 열어도 이전 스크롤 위치가 남지 않는다 */
+    try { $('#teacherSheetBody').scrollTop = 0; } catch (eS145) {}
     syncBodyState();
   }
 
@@ -15339,6 +15355,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         $('#teacherSheetBody').innerHTML = lastTeacherHtml;
         try { glueMetaDots($('#teacherSheetBody')); } catch (e) {} /* v71 */
         $('#teacherSheet').classList.add('is-open');
+        try { $('#teacherSheetBody').scrollTop = 0; } catch (eS145b) {}
         syncBodyState();
       }
       return;
@@ -16509,13 +16526,43 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<span class="d3-trow-b"><b>추천 배정</b><small>지역·증상에 가장 맞는 선생님</small></span>' +
         '<span class="d3-trow-chk" aria-hidden="true">' + (!cur ? '✓' : '') + '</span></button>' + rows;
   }
-  /* v103 · 주소 한 줄 카드의 요약 줄 — 주소를 고르면 '파주시 와동동 / 운정로 515 …'로 바뀐다 */
+  /* v145 · 주소 앞머리의 시·도·시군구(방문 지역과 같은 부분)를 덜어 내 도로명 이하만 남긴다 —
+     '경기 파주시 · 경기도 파주시 와석순환로…'처럼 지역명이 두 번 보이던 줄을 정리한다. */
+  function addrDetail145(addr, region) {
+    var a = String(addr || '').replace(/\s+/g, ' ').trim();
+    if (!a) return '';
+    var reg = String(region || '').replace(/\s+/g, ' ').trim();
+    if (!reg) return a;
+    var PROV_FULL = { '서울': ['서울특별시', '서울시'], '부산': ['부산광역시', '부산시'], '대구': ['대구광역시', '대구시'],
+      '인천': ['인천광역시', '인천시'], '광주': ['광주광역시', '광주시'], '대전': ['대전광역시', '대전시'],
+      '울산': ['울산광역시', '울산시'], '세종': ['세종특별자치시', '세종시'], '경기': ['경기도'],
+      '강원': ['강원특별자치도', '강원도'], '충북': ['충청북도'], '충남': ['충청남도'], '전북': ['전라북도'],
+      '전남': ['전라남도'], '경북': ['경상북도'], '경남': ['경상남도'], '제주': ['제주특별자치도', '제주도'] };
+    var parts = reg.split(' ');
+    var heads = [reg].concat(parts);
+    (PROV_FULL[parts[0]] || []).forEach(function (f) { heads.push(f); });
+    heads = heads.filter(function (x, i, arr) { return x && arr.indexOf(x) === i; })
+      .sort(function (x, y) { return y.length - x.length; });
+    var out = a, moved = true, guard = 0;
+    while (moved && guard++ < 8) {
+      moved = false;
+      for (var k = 0; k < heads.length; k++) {
+        var h = heads[k];
+        if (h && out.indexOf(h) === 0) { out = out.slice(h.length).replace(/^[\s,·]+/, ''); moved = true; break; }
+      }
+    }
+    return out || a;
+  }
+  /* v103 · 주소 한 줄 카드의 요약 줄 — v145: 지역은 한 번만, 주소는 지역을 덜어 낸 도로명 이하로 */
   function syncAddrLine103() {
     var el = $('#bookAddrLine103');
     if (!el) return;
     var region = [String(bookProvince.value || ''), String(bookDistrict.value || '')].filter(Boolean).join(' ');
     var addr = String(bookAddress.value || '').trim();
-    el.textContent = addr ? (region ? region + ' · ' : '') + addr : '주소를 검색해 주세요';
+    if (!addr) { el.textContent = '주소를 검색해 주세요'; return; }
+    var detail = addrDetail145(addr, region);
+    /* v145 · 지역은 바로 아래 시·도/시군구 배지 줄이 맡는다 — 요약 줄은 도로명 이하만 적어 지역명이 겹치지 않는다 */
+    el.textContent = region ? (detail || addr) : addr;
   }
 
   /* v116 · 담당 선생님 한 줄 카드의 이름표 — 지금 고른 선생님(추천 배정이면 그대로) */
@@ -16663,11 +16710,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var line = $('#bookRegionLine101');
     if (!line) return;
     var p = bookProvince.value || '', d = bookDistrict.value || '';
-    if (!p && !d) { line.hidden = true; return; }
+    /* v145 · 시·도/시군구 상시 노출 — 정해지기 전에는 옅은 자리표시를 보여 주고, 주소에서 읽히면 바로 채운다 */
     line.hidden = false;
+    line.classList.toggle('is-empty', !p && !d);
     var pe = $('#bookRegionProv101'), de = $('#bookRegionDist101');
-    if (pe) pe.textContent = p;
-    if (de) de.textContent = d;
+    if (pe) pe.textContent = p || '시·도';
+    if (de) de.textContent = d || '시·군·구';
   }
   (function bindRegionSync101() {
     ['#bookProvince', '#bookDistrict'].forEach(function (sel) {

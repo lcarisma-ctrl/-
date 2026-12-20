@@ -1,0 +1,902 @@
+{
+ "shots": [
+  "v145_360_01_gate.png",
+  "v145_360_02_home_guest.png",
+  "v145_360_03_teachers.png",
+  "v145_360_04_teacher_sheet.png",
+  "v145_360_05_teacher_sheet_scrolled.png",
+  "v145_360_05b_teacher_sheet_trust.png",
+  "v145_360_06_teacher_sheet_reopen.png",
+  "v145_360_07_step1_addr_empty.png",
+  "v145_360_08_step1_addr.png",
+  "v145_360_09_step1_slots.png",
+  "v145_360_10_step1_toast.png",
+  "v145_360_11_step2_teacher.png",
+  "v145_360_12_step3.png",
+  "v145_360_13_step3_scrolled.png",
+  "v145_360_14_guest_cs.png",
+  "v145_390_01_gate.png",
+  "v145_390_02_home_guest.png",
+  "v145_390_03_teachers.png",
+  "v145_390_04_teacher_sheet.png",
+  "v145_390_05_teacher_sheet_scrolled.png",
+  "v145_390_05b_teacher_sheet_trust.png",
+  "v145_390_06_teacher_sheet_reopen.png",
+  "v145_390_07_step1_addr_empty.png",
+  "v145_390_08_step1_addr.png",
+  "v145_390_09_step1_slots.png",
+  "v145_390_10_step1_toast.png",
+  "v145_390_11_step2_teacher.png",
+  "v145_390_12_step3.png",
+  "v145_390_13_step3_scrolled.png",
+  "v145_390_14_guest_cs.png",
+  "v145_375_01_step1_toast.png"
+ ],
+ "errors": [],
+ "net": [],
+ "checks": {
+  "budget": {
+   "version": "v145",
+   "index_bytes": 2808522,
+   "index_limit": 2826240,
+   "css_chars": 541307,
+   "css_limit": 558000,
+   "css_headroom": 16693,
+   "braces": [
+    5751,
+    5751
+   ],
+   "media": 179,
+   "font_size": 1563,
+   "phone_010": 2,
+   "phone_031": 27,
+   "live_secret": false
+  },
+  "layout": {
+   "360": {
+    "gate": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "home_guest": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "teachers": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "teacher_sheet": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "step1_empty": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_addr": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_slots_scrolled": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_toast": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step2": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3_scrolled": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "guest_cs": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-cs101"
+     ]
+    }
+   },
+   "390": {
+    "gate": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "home_guest": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "teachers": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "teacher_sheet": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "step1_empty": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_addr": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_slots_scrolled": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_toast": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step2": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3_scrolled": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "guest_cs": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-cs101"
+     ]
+    }
+   }
+  },
+  "address": {
+   "360": {
+    "empty": {
+     "lineText": "주소를 검색해 주세요",
+     "lineRect": {
+      "l": 50,
+      "t": 496,
+      "r": 310,
+      "b": 515,
+      "w": 260,
+      "h": 19
+     },
+     "lineVisible": true,
+     "lineLines": 1,
+     "lineClipped": false,
+     "lineWS": "normal",
+     "cardRect": {
+      "l": 36,
+      "t": 436,
+      "r": 324,
+      "b": 527,
+      "w": 288,
+      "h": 91
+     },
+     "regionVisible": true,
+     "regionRect": {
+      "l": 38,
+      "t": 535,
+      "r": 322,
+      "b": 560,
+      "w": 284,
+      "h": 25
+     },
+     "regionB": "시·도",
+     "regionS": "시·군·구",
+     "regionEmpty": true,
+     "prov": "",
+     "dist": "",
+     "addrVal": "",
+     "cardOver": 0
+    },
+    "filled": {
+     "lineText": "와석순환로515번길 10, 111동 4603호",
+     "lineRect": {
+      "l": 50,
+      "t": 496,
+      "r": 310,
+      "b": 515,
+      "w": 260,
+      "h": 19
+     },
+     "lineVisible": true,
+     "lineLines": 1,
+     "lineClipped": false,
+     "lineWS": "normal",
+     "cardRect": {
+      "l": 36,
+      "t": 436,
+      "r": 324,
+      "b": 527,
+      "w": 288,
+      "h": 91
+     },
+     "regionVisible": true,
+     "regionRect": {
+      "l": 38,
+      "t": 535,
+      "r": 322,
+      "b": 560,
+      "w": 284,
+      "h": 25
+     },
+     "regionB": "경기",
+     "regionS": "파주시",
+     "regionEmpty": false,
+     "prov": "경기",
+     "dist": "파주시",
+     "addrVal": "경기도 파주시 와석순환로515번길 10, 111동 4603호",
+     "cardOver": 0
+    }
+   },
+   "390": {
+    "empty": {
+     "lineText": "주소를 검색해 주세요",
+     "lineRect": {
+      "l": 50,
+      "t": 490,
+      "r": 340,
+      "b": 509,
+      "w": 290,
+      "h": 19
+     },
+     "lineVisible": true,
+     "lineLines": 1,
+     "lineClipped": false,
+     "lineWS": "normal",
+     "cardRect": {
+      "l": 36,
+      "t": 430,
+      "r": 354,
+      "b": 521,
+      "w": 318,
+      "h": 91
+     },
+     "regionVisible": true,
+     "regionRect": {
+      "l": 38,
+      "t": 529,
+      "r": 352,
+      "b": 554,
+      "w": 314,
+      "h": 25
+     },
+     "regionB": "시·도",
+     "regionS": "시·군·구",
+     "regionEmpty": true,
+     "prov": "",
+     "dist": "",
+     "addrVal": "",
+     "cardOver": 0
+    },
+    "filled": {
+     "lineText": "와석순환로515번길 10, 111동 4603호",
+     "lineRect": {
+      "l": 50,
+      "t": 490,
+      "r": 340,
+      "b": 509,
+      "w": 290,
+      "h": 19
+     },
+     "lineVisible": true,
+     "lineLines": 1,
+     "lineClipped": false,
+     "lineWS": "normal",
+     "cardRect": {
+      "l": 36,
+      "t": 430,
+      "r": 354,
+      "b": 521,
+      "w": 318,
+      "h": 91
+     },
+     "regionVisible": true,
+     "regionRect": {
+      "l": 38,
+      "t": 529,
+      "r": 352,
+      "b": 554,
+      "w": 314,
+      "h": 25
+     },
+     "regionB": "경기",
+     "regionS": "파주시",
+     "regionEmpty": false,
+     "prov": "경기",
+     "dist": "파주시",
+     "addrVal": "경기도 파주시 와석순환로515번길 10, 111동 4603호",
+     "cardOver": 0
+    }
+   }
+  },
+  "slots": {
+   "360": {
+    "count": 6,
+    "heights": [
+     44,
+     44,
+     44,
+     44,
+     44,
+     44
+    ],
+    "widths": [
+     70,
+     70,
+     70,
+     70,
+     69,
+     69
+    ],
+    "minH": 44,
+    "minW": 69,
+    "gapX": 8,
+    "gapY": 8,
+    "rows": 2,
+    "rowInfo": [
+     {
+      "y": 412,
+      "n": 4,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 323
+     },
+     {
+      "y": 464,
+      "n": 2,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 166
+     }
+    ],
+    "chipOverlap": 0,
+    "containerW": 320,
+    "containerOver": 0,
+    "fs": "13px",
+    "padL": "16px",
+    "dateMinH": 72,
+    "disabled": 1,
+    "over": 0
+   },
+   "390": {
+    "count": 6,
+    "heights": [
+     44,
+     44,
+     44,
+     44,
+     44,
+     44
+    ],
+    "widths": [
+     70,
+     70,
+     70,
+     70,
+     69,
+     69
+    ],
+    "minH": 44,
+    "minW": 69,
+    "gapX": 8,
+    "gapY": 8,
+    "rows": 2,
+    "rowInfo": [
+     {
+      "y": 441,
+      "n": 4,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 323
+     },
+     {
+      "y": 493,
+      "n": 2,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 166
+     }
+    ],
+    "chipOverlap": 0,
+    "containerW": 350,
+    "containerOver": 0,
+    "fs": "13px",
+    "padL": "16px",
+    "dateMinH": 72,
+    "disabled": 1,
+    "over": 0
+   },
+   "375": {
+    "count": 6,
+    "heights": [
+     44,
+     44,
+     44,
+     44,
+     44,
+     44
+    ],
+    "widths": [
+     70,
+     70,
+     70,
+     70,
+     69,
+     69
+    ],
+    "minH": 44,
+    "minW": 69,
+    "gapX": 8,
+    "gapY": 8,
+    "rows": 2,
+    "rowInfo": [
+     {
+      "y": 755,
+      "n": 4,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 323
+     },
+     {
+      "y": 807,
+      "n": 2,
+      "minH": 44,
+      "maxH": 44,
+      "left": 20,
+      "right": 166
+     }
+    ],
+    "chipOverlap": 0,
+    "containerW": 335,
+    "containerOver": 0,
+    "fs": "13px",
+    "padL": "16px",
+    "dateMinH": 72,
+    "disabled": 1,
+    "over": 0
+   }
+  },
+  "scroll": {
+   "360": {
+    "open": 0,
+    "scrolled": 500,
+    "reopen_same": 0,
+    "scrollH": 2420,
+    "clientH": 625,
+    "sheetOpen": true,
+    "name": "임현수\n대표"
+   },
+   "390": {
+    "open": 0,
+    "scrolled": 500,
+    "reopen_same": 0,
+    "scrollH": 2330,
+    "clientH": 665,
+    "sheetOpen": true,
+    "name": "임현수\n대표"
+   }
+  },
+  "texts": {
+   "360": {
+    "listReviewNone": 1,
+    "listMissing": 0,
+    "sheetReviewNone": 1,
+    "sheetMissing": 0,
+    "sheetAvgRow": 0,
+    "sheetRecent2": 0,
+    "sheetRatingBadge": "리뷰 없음"
+   },
+   "390": {
+    "listReviewNone": 1,
+    "listMissing": 0,
+    "sheetReviewNone": 1,
+    "sheetMissing": 0,
+    "sheetAvgRow": 0,
+    "sheetRecent2": 0,
+    "sheetRatingBadge": "리뷰 없음"
+   }
+  },
+  "p01_layers": {
+   "360": {
+    "toast_step1": {
+     "vw": 360,
+     "vh": 800,
+     "toastOn": true,
+     "toastText": "방문 시간을(를) 확인해 주세요.",
+     "R": {
+      "head": {
+       "l": 0,
+       "t": 224,
+       "r": 360,
+       "b": 292,
+       "w": 360,
+       "h": 68
+      },
+      "body": {
+       "l": 0,
+       "t": 292,
+       "r": 360,
+       "b": 711,
+       "w": 360,
+       "h": 419
+      },
+      "foot": {
+       "l": 0,
+       "t": 711,
+       "r": 360,
+       "b": 800,
+       "w": 360,
+       "h": 89
+      },
+      "total": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "toast": {
+       "l": 28,
+       "t": 90,
+       "r": 332,
+       "b": 131,
+       "w": 304,
+       "h": 41
+      }
+     },
+     "gaps": {
+      "toast_to_sheet": 93,
+      "head_to_body": 0,
+      "body_to_total": null,
+      "total_to_foot": null
+     },
+     "overlaps": {
+      "toast_head": 0,
+      "toast_body": 0,
+      "toast_total": 0,
+      "toast_foot": 0,
+      "toast_chips": 0,
+      "toast_slots": 0,
+      "head_body": 0,
+      "total_body": 0,
+      "foot_body": 0,
+      "total_foot": 0
+     },
+     "bodyScrolledClass": true,
+     "bodyScrollTop": 600
+    }
+   },
+   "390": {
+    "toast_step1": {
+     "vw": 390,
+     "vh": 844,
+     "toastOn": true,
+     "toastText": "방문 시간을(를) 확인해 주세요.",
+     "R": {
+      "head": {
+       "l": 0,
+       "t": 236,
+       "r": 390,
+       "b": 304,
+       "w": 390,
+       "h": 68
+      },
+      "body": {
+       "l": 0,
+       "t": 304,
+       "r": 390,
+       "b": 755,
+       "w": 390,
+       "h": 451
+      },
+      "foot": {
+       "l": 0,
+       "t": 755,
+       "r": 390,
+       "b": 844,
+       "w": 390,
+       "h": 89
+      },
+      "total": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "toast": {
+       "l": 28,
+       "t": 96,
+       "r": 362,
+       "b": 137,
+       "w": 334,
+       "h": 41
+      }
+     },
+     "gaps": {
+      "toast_to_sheet": 99,
+      "head_to_body": 0,
+      "body_to_total": null,
+      "total_to_foot": null
+     },
+     "overlaps": {
+      "toast_head": 0,
+      "toast_body": 0,
+      "toast_total": 0,
+      "toast_foot": 0,
+      "toast_chips": 0,
+      "toast_slots": 0,
+      "head_body": 0,
+      "total_body": 0,
+      "foot_body": 0,
+      "total_foot": 0
+     },
+     "bodyScrolledClass": true,
+     "bodyScrollTop": 565
+    }
+   },
+   "375": {
+    "toast_step1": {
+     "vw": 375,
+     "vh": 667,
+     "toastOn": true,
+     "toastText": "필수 2곳을 확인해 주세요",
+     "R": {
+      "head": {
+       "l": 0,
+       "t": 147,
+       "r": 375,
+       "b": 215,
+       "w": 375,
+       "h": 68
+      },
+      "body": {
+       "l": 0,
+       "t": 215,
+       "r": 375,
+       "b": 578,
+       "w": 375,
+       "h": 363
+      },
+      "foot": {
+       "l": 0,
+       "t": 578,
+       "r": 375,
+       "b": 667,
+       "w": 375,
+       "h": 89
+      },
+      "total": {
+       "l": 0,
+       "t": 0,
+       "r": 0,
+       "b": 0,
+       "w": 0,
+       "h": 0
+      },
+      "toast": {
+       "l": 28,
+       "t": 52,
+       "r": 347,
+       "b": 92,
+       "w": 319,
+       "h": 41
+      }
+     },
+     "gaps": {
+      "toast_to_sheet": 55,
+      "head_to_body": 0,
+      "body_to_total": null,
+      "total_to_foot": null
+     },
+     "overlaps": {
+      "toast_head": 0,
+      "toast_body": 0,
+      "toast_total": 0,
+      "toast_foot": 0,
+      "toast_chips": 0,
+      "toast_slots": 0,
+      "head_body": 0,
+      "total_body": 0,
+      "foot_body": 0,
+      "total_foot": 0
+     },
+     "bodyScrolledClass": true,
+     "bodyScrollTop": 244
+    }
+   }
+  }
+ },
+ "ok": true,
+ "verdict": {
+  "layout": true,
+  "address": true,
+  "slots": true,
+  "scroll": true,
+  "texts": true,
+  "toast": true,
+  "errors": 0
+ }
+}

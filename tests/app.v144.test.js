@@ -109,14 +109,14 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v144', /<meta name="app-version" content="v144">/.test(HTML) && /<meta name="app-version" content="v144">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v144', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v144</.test(HTML) && /id="setVer98">똑똑쌤 v144 ·/.test(HTML));
-  ok('A3 옛 표기(똑똑쌤 v143) 없음', !/똑똑쌤 v143/.test(HTML) && !/content="v143"/.test(TPL));
-  ok('A4 CSS 540,469자(v143 539,761 + v144 규칙 708) · 여유 17,531 · 중괄호 5,741 · @media 179',
-    STYLE.length === 540469 && 558000 - STYLE.length === 17531 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5741 && (STYLE.match(/\}/g) || []).length === 5741 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
+  ok('A1 meta v145', /<meta name="app-version" content="v145">/.test(HTML) && /<meta name="app-version" content="v145">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v145', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v145</.test(HTML) && /id="setVer98">똑똑쌤 v145 ·/.test(HTML));
+  ok('A3 옛 표기(똑똑쌤 v144) 없음', !/똑똑쌤 v144/.test(HTML) && !/content="v144"/.test(TPL));
+  ok('A4 CSS 541,307자(v144 540,469 + v145 규칙 838) · 여유 16,693 · 중괄호 5,751 · @media 179',
+    STYLE.length === 541307 && 558000 - STYLE.length === 16693 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5751 && (STYLE.match(/\}/g) || []).length === 5751 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,804,841 bytes(주석 정리로 21,399 여유)', bytes <= 2760 * 1024 && bytes === 2804841, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,808,522 bytes(여유 17,718)', bytes <= 2760 * 1024 && bytes === 2808522, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -211,9 +211,10 @@ function helpers(w, doc) {
   /* 주소 입력 → 방문 지역 */
   g.type(g.$('#bookAddress'), '경기도 파주시 와석순환로515번길 10, 111동 4603호');
   await sleep(80);
-  ok('C12 주소 입력 → 방문 지역 경기·파주시 자동 선택 · 주소 줄 표기',
+  ok('C12 주소 입력 → 방문 지역 경기·파주시 자동 선택 · 주소 줄은 도로명 이하(v145 지역명 중복 제거)',
     g.$('#bookProvince').value === '경기' && g.$('#bookDistrict').value === '파주시' &&
-    /경기 파주시 ·/.test(g.text('#bookAddrLine103')), [g.$('#bookProvince').value, g.$('#bookDistrict').value, g.text('#bookAddrLine103')]);
+    g.text('#bookAddrLine103') === '와석순환로515번길 10, 111동 4603호' &&
+    !/경기도 파주시|경기 파주시/.test(g.text('#bookAddrLine103')), [g.$('#bookProvince').value, g.$('#bookDistrict').value, g.text('#bookAddrLine103')]);
   /* 이미 고른 지역 + 동 이름 주소는 덮어쓰지 않는다(v103 경로 유지) */
   g.setSel(g.$('#bookProvince'), '서울');
   await sleep(30);

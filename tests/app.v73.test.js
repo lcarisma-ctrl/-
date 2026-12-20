@@ -82,9 +82,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v144',
+  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v145',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v144">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v145">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 부제 — 두 덩어리로만 끊는다 ─────────────────── */
@@ -140,7 +140,7 @@ async function run() {
     /#screen-booking\.has-total\{padding-bottom:214px\}/.test(CSS));
 
   /* ── 3b) 회차권 설명의 가운뎃점 — 붙여 쓴 덩어리는 줄이지 않는다 ────── */
-  /* v144 · live 목록엔 1회권만 — 설명 점 규칙은 test 모드로 되돌려 12회권 카드를 그려 확인한다 */
+  /* v145 · live 목록엔 1회권만 — 설명 점 규칙은 test 모드로 되돌려 12회권 카드를 그려 확인한다 */
   try { if (A.window.__ttokttokPay141) A.window.__ttokttokPay141.config.mode = 'test'; const pb0 = A.doc.querySelector('#passList .pass'); if (pb0) pb0.click(); } catch (e0) {}
   const sub12 = A.doc.querySelector('#passList [data-pass="p12"] .pass-sub');
   ok('C10 붙여 쓴 가운뎃점 덩어리는 .nw로 묶인다', !!sub12 && !!sub12.querySelector('.nw') &&
