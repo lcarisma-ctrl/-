@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v138 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
+ * 똑똑쌤 v139 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
  * 실행: cd tests && node --max-old-space-size=2000 app.v124.test.js
  *
  * 이 스위트가 고정하는 것
@@ -109,10 +109,10 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v138', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v138">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v138</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v138 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v139', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v139">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v139</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v139 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);

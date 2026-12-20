@@ -83,11 +83,20 @@ function hasDecl(sel, prop, re, css) {
 }
 /* 같은 이름이 여러 번 정의되면(원래 팔레트 → v68 덮어쓰기) 마지막 값이 이긴다 */
 const CSS_LIGHT = CSS;   /* v88 · 라이트 단일 — 다크 절이 없으므로 전체가 라이트 */
-function token(name) {
+function rawToken(name) {
   const re = new RegExp('\\' + name + '\\s*:\\s*([^;}]+)', 'g');
   let m, last = '';
   while ((m = re.exec(CSS_LIGHT))) last = m[1].trim();
   return last;
+}
+/* v139 · 파랑 별칭 통합 — --blue-toss 같은 이름이 var(--blue)를 가리키므로 실제 색 값까지 풀어 본다. */
+function token(name) {
+  const resolve = (v, depth) => {
+    const mm = /^var\((--[a-z0-9-]+)\)$/.exec(String(v || '').trim());
+    if (!mm || depth > 8) return String(v || '').trim();
+    return resolve(rawToken(mm[1]), depth + 1);
+  };
+  return resolve(rawToken(name), 0);
 }
 
 async function run() {
@@ -97,7 +106,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v138', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v139', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */

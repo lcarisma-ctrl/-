@@ -69,7 +69,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v138', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v139', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
@@ -110,7 +110,7 @@ async function run() {
     /el\.closest\('\.su-code'\)\) \{ el\.style\.minHeight = TOUCH_MIN \+ 'px'; return; \}/.test(HTML));
 
   /* ── 3) 문구 — 좁은 화면에서 잘리지 않는 길이 ────────────────── */
-  ok('C1 검색 안내는 짧게(지역·증상·이름 검색 · v138)', /placeholder="지역·증상·이름 검색"/.test(HTML));
+  ok('C1 검색 안내는 짧게(지역·증상·이름 검색 · v139)', /placeholder="지역·증상·이름 검색"/.test(HTML));
   ok('C2 시·도 고르는 칸의 안내는 짧게(옵션 문구가 잘리지 않게)',
     !/<option[^>]*>시·도를 먼저 선택해 주세요/.test(HTML) && /<option value="">시·도를 먼저 선택<\/option>/.test(HTML));
   ok('C3 6칸은 숫자 키패드·한 자리·다음 칸 힌트',
