@@ -1,0 +1,106 @@
+{
+ "shots": [
+  "v142_390_01_rules.png",
+  "v142_390_05_book_step3_p1.png",
+  "v142_390_02_guest_booking.png",
+  "v142_390_03_region_sheet.png",
+  "v142_390_04_region_teachers.png",
+  "v142_390_07_login_first.png",
+  "v142_390_06_kakao_role.png"
+ ],
+ "errors": [],
+ "net": [],
+ "checks": {
+  "version": "v142",
+  "config": {
+   "mode": "live",
+   "isLive": true,
+   "key": "live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG",
+   "allowed": [
+    "p1",
+    "p10"
+   ]
+  },
+  "rules": {
+   "hasNaN": false,
+   "text90": true,
+   "text900": true,
+   "has4": false,
+   "tables": 4,
+   "wrapStyle": "auto",
+   "wrapClient": 324,
+   "wrapScroll": 390,
+   "gradeWraps": true,
+   "snippet": "지도 수당을 지급합니다. 환자 결제액은 어느 등급이든 90,000원으로 같고, 똑똑쌤 정산 기준(플랫폼 몫)"
+  },
+  "rules_over": {
+   "over": 0,
+   "clipped": []
+  },
+  "book_step3": {
+   "step": "wstep is-active",
+   "state": {
+    "phase": "ready",
+    "amount": 90000,
+    "key": "live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG",
+    "test": false,
+    "error": "",
+    "mode": "payment"
+   },
+   "cardHidden": false,
+   "note": "토스페이먼츠로 안전하게 결제돼요.",
+   "noteHidden": false,
+   "badgeHidden": true,
+   "subText": "토스 결제창에서 결제 수단을 골라요.",
+   "bankHidden": false,
+   "errHidden": true,
+   "errInsideCard": false,
+   "payBtn": "토스로 결제하고 예약 완료",
+   "passOn": "p1",
+   "passCount": 2
+  },
+  "step3_over": {
+   "over": 0,
+   "clipped": []
+  },
+  "guest_booking": {
+   "nextHidden": true,
+   "dots": 0,
+   "hasSeed": false,
+   "dayText": "12.20 (일) 이 날은 예약이 없어요.",
+   "text": "예약 2026년 12월 오늘 예정 완료 노쇼 일 월 화 수 목 금 토 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 12.20 (일) 이 날은 예약이 없어요. 방문 예약하기"
+  },
+  "guest_booking_over": {
+   "over": 0,
+   "clipped": []
+  },
+  "region_open": {
+   "open": true,
+   "lead": "지금 1개 지역에서 방문할 수 있어요. 다른 지역은 대기 신청을 받아 선생님이 준비되면 연락드려요.",
+   "quick": [
+    "경기"
+   ],
+   "devtools": false
+  },
+  "region_seoul": "선생님 모집 중 서울 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+  "region_gyeonggi": "바로 매칭 가능 바로 매칭 가능 지역입니다 경기 · 선생님 1명 활동중 이 지역 선생님 보기",
+  "region_list": {
+   "toast": "경기 선생님 1명을 보여드려요.",
+   "rows": 1,
+   "screen": "screen-teachers"
+  },
+  "login_first": {
+   "title": "똑똑쌤 시작하기",
+   "desc": "카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.",
+   "tip": "지금 시작하면 첫 1:1 방문 평가는 무료",
+   "open": true
+  },
+  "kakao_role": {
+   "open": true,
+   "text": "어떤 화면으로 시작할까요? 카카오의 현수 님, 반가워요. 역할을 고르면 휴대폰 본인확인 한 번으로 끝나요. 고객으로 시작 선생님 찾기 · 예약 · 방문 일지 선생님으로 시작 방문 요청 · 일정 · 정산 · 일지 작성",
+   "hasTypo": false,
+   "hasFixed": true
+  }
+ },
+ "ok": true
+}

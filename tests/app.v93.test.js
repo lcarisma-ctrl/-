@@ -65,7 +65,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v141">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v142">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
@@ -120,11 +120,11 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   /* ── 2) 상품 고지가 고른 상품을 따른다 ────────────────────────── */
   const B = await boot({ search: '?auth=demo&intro=0&skipTutorial=1' });
   const b = helpers(B.window, B.doc);
-  b.click(b.$('[data-book="p8"]'));
+  b.click(b.$('[data-book="p1"]'));
   await sleep(150);
-  ok('V93-22 회차권을 고르면 고지도 그 상품(90일·잔여 회차 환불)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
-    /720,000원/.test(b.text('#bookInfoPrice93')) && /90일/.test(b.text('#bookInfoTerm93')) &&
-    /잔여 회차/.test(b.text('#bookInfoRefund93')), b.text('#bookInfo93'));
+  ok('V93-22 회차권을 고르면 고지도 그 상품(live 1회권: 90,000원·30일)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
+    /90,000원/.test(b.text('#bookInfoPrice93')) && /30일/.test(b.text('#bookInfoTerm93')) &&
+    /24시간 전/.test(b.text('#bookInfoRefund93')), b.text('#bookInfo93'));
 
   /* ── 3) 선생님 달력 ───────────────────────────────────────────── */
   const rule = { teacherId: 'park', rules: [{ id: 'sch93', weekdays: ['일', '월', '화', '수', '목', '금', '토'], blocks: [{ start: '09:00', end: '12:00' }], slotMin: 60, maxPerDay: 3, exceptions: [], enabled: true }] };

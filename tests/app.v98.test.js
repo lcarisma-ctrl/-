@@ -50,7 +50,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V98-01 meta v98', /<meta name="app-version" content="v141">/.test(HTML));
+  ok('V98-01 meta v98', /<meta name="app-version" content="v142">/.test(HTML));
 
   /* ── 1) 카카오 로그인 — 버튼·키·시크릿 ─────────────────────── */
   const kb = HTML.slice(HTML.indexOf('id="suKakao"') - 400, HTML.indexOf('id="suKakao"') + 700);
@@ -88,7 +88,7 @@ function H(w, doc) {
     /카카오로 시작하기/.test(a.text('#gateSheetTitle')) && /역할/.test(a.text('#gateSheetDesc')),
     a.text('#gateSheetTitle') + ' / ' + a.text('#gateSheetDesc'));
   ok('V98-13 역할 2개(고객·선생님) + 닉네임 인사', a.$$('#kakaoRole98 [data-kakao-role]').length === 2 &&
-    /고객로 시작/.test(a.text('#kakaoRole98')) && /선생님으로 시작/.test(a.text('#kakaoRole98')) &&
+    /고객으로 시작/.test(a.text('#kakaoRole98')) && /선생님으로 시작/.test(a.text('#kakaoRole98')) &&
     /현수/.test(a.text('#kr98Lead')));
   ok('V98-14 역할을 고르는 동안 카카오 버튼·번호 안내는 숨긴다', a.$('#suKakao').hidden &&
     /30일/.test(a.text('#kakaoRole98')));
@@ -136,7 +136,7 @@ function H(w, doc) {
     !!s.$('#setLeave98') && s.$('#setLeave98').classList.contains('set-danger'));
   ok('V98-26 앱 정보 — 알림함·공지사항·고객센터·약관·버전', /알림함/.test(s.text('#settingsSheet')) &&
     /공지사항/.test(s.text('#setNotice98')) && /문의·건의/.test(s.text('#settingsSheet')) &&
-    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v141/.test(s.text('#setVer98')), s.text('#setVer98'));
+    /개인정보처리방침/.test(s.text('#settingsSheet')) && /v142/.test(s.text('#setVer98')), s.text('#setVer98'));
 
   /* 옛 시연용 문구 정리 */
   const setTxt = s.text('#settingsSheet');
@@ -261,7 +261,7 @@ function H(w, doc) {
     /return \['p1', 'p4', 'p8', 'p10', 'p12'\]\.map/.test(HTML));
   ok('V98-49b 10회권 구매 시트는 TT_FEES의 p10 값을 그대로 쓴다', /var f = TT_FEES\.passOf\('p10'\)/.test(HTML) &&
     /passId: 'p10', name: f\.name, sessions: f\.sessions, price: f\.price, per: f\.perValue/.test(HTML));
-  ok('V98-50 요금 안내 표에도 10회권', /function priceTable\(\)[\s\S]{0,200}TT_FEES\.passList\(\)/.test(HTML));
+  ok('V98-50 요금 안내 표에도 10회권(live: 1·10회권)', /function priceTable\(\)[\s\S]{0,200}livePassList142\(\)/.test(HTML) && /function livePassList142\(\) \{ var l = TT_FEES\.passList\(\)/.test(HTML));
 
   /* ── 6) 불변·예산 ─────────────────────────────────────────── */
   ok('V98-51 불변 — 90,000/70,000/15,000·사업자 정보', /90,000/.test(HTML) && /70,000/.test(HTML) && /15,000/.test(HTML) &&

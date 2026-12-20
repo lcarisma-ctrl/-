@@ -41,6 +41,14 @@ function makeDom(opts) {
     pretendToBeVisual: true,
     beforeParse(w) {
       w.__TT_DEVTOOLS__ = true;
+      /* v142 · v86 은 토스 테스트 결제(위젯) 계약 스위트 — test 모드 주입으로 유지한다(live 계약은 v141·v142 스위트). */
+      try {
+        Object.defineProperty(w, '__ttokttokPay141', {
+          configurable: true,
+          get() { return undefined; },
+          set(v) { try { if (v && v.config) v.config.mode = 'test'; } catch (e) {} Object.defineProperty(w, '__ttokttokPay141', { value: v, writable: true, configurable: true }); }
+        });
+      } catch (e) {}
       w.matchMedia = (q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.onWindow) o.onWindow(w);
     }

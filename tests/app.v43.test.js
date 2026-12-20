@@ -66,7 +66,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -179,9 +179,9 @@ async function run() {
     $('#bookStepCount').textContent.replace(/\s+/g, ' ').trim() === '3 / 3', $('#bookStepCount').textContent);
   await sleep(80);
   ok('H2 4단계 회차권 선택 시 오류 없이 합계 바', (function () {
-    click($('#passList [data-pass="p8"]'));
+    click($('#passList [data-pass="p1"]'));
     return $('#wstep-3').classList.contains('is-active') && $('#bookTotalBar').hidden === false &&
-      !!$('#passList .pass.is-on') && w.__ttokttokModel.bookingFormState().passId === 'p8';
+      !!$('#passList .pass.is-on') && w.__ttokttokModel.bookingFormState().passId === 'p1';
   })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden }));
 
   /* ── 8) 정책·수치 불변 ────────────────────────────────────── */

@@ -87,9 +87,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) app.test.js 네 묶음 — 로컬 메모리 상한에서도 돈다 ─────────── */
@@ -147,9 +147,9 @@ async function run() {
   click(d.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(250);
   const passes = Array.from(d.querySelectorAll('#passList [data-pass]'));
-  ok('F1 회차권 네 장', passes.length === 4, passes.map((e) => e.getAttribute('data-pass')));
+  ok('F1 회차권 카드 live 1장(1회권)', passes.length === 1 && passes[0].getAttribute('data-pass') === 'p1', passes.map((e) => e.getAttribute('data-pass')));
   ok('F2 합계 바는 결제(3단계)에서만 뜬다(고른 카드 기준)', (function () {
-    click(passes[2]);
+    click(passes[0]);
     return /var showBar = !!\(p && bk\.step === 3\)/.test(HTML) && /bar\.hidden = !showBar/.test(HTML) &&
       !!d.querySelector('#passList .pass.is-on');
   })());
@@ -159,7 +159,7 @@ async function run() {
   /* ── 7) 계약 그대로 — 단가·수수료·정산·시드 ─────────────────────────── */
   const passText = passes.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
   ok('G1 회당 90,000원', /90,000원/.test(passText[0]), passText[0]);
-  ok('G2 4·8·12회권 금액', /360,000원/.test(passText[1]) && /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
+  ok('G2 live — 4·8·12회권 카드 없음(1회권 90,000원)', passText.length === 1 && /90,000원/.test(passText[0]) && !/360,000원/.test(passText.join(' ')), passText);
   ok('G3 선생님 70,000원', /70,000원/.test(B.doc.documentElement.innerHTML));
   ok('G4 수수료 22.2%', /고정 15,000원/.test(B.doc.documentElement.innerHTML));
   ok('G5 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));

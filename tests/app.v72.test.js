@@ -81,9 +81,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v72', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 머리 — 이름 줄과 별점 줄이 격자로 나뉜다 ────── */
@@ -138,10 +138,10 @@ async function run() {
      여기서는 회차권 4종의 금액이 그대로인지만 고정한다. */
   const passBtns = Array.from(A.doc.querySelectorAll('#passList [data-pass]'));
   const passText = passBtns.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
-  ok('C7 회차권 4종(1·4·8·12회)', passBtns.length === 4 && passBtns.map((e) => e.getAttribute('data-pass')).join(',') === 'p1,p4,p8,p12',
+  ok('C7 회차권 live 1종(1회권) — 4·8·12회권은 미판매', passBtns.length === 1 && passBtns.map((e) => e.getAttribute('data-pass')).join(',') === 'p1',
     passBtns.map((e) => e.getAttribute('data-pass')));
-  ok('C8 회차권 금액 그대로(90,000 / 360,000 / 720,000 / 1,080,000)',
-    /90,000원/.test(passText[0]) && /360,000원/.test(passText[1]) && /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
+  ok('C8 회차권 금액 그대로(1회권 90,000원)',
+    /90,000원/.test(passText[0]) && !/360,000원/.test(passText.join(' ')), passText);
 
   /* ── 4) 1280 선생님 찾기 레일 — 묶음 머리글 2개 ─────────────────── */
   const labels = Array.from(A.doc.querySelectorAll('#teacherSideCol .rail-label'));

@@ -84,9 +84,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v75', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) CSS 정리 — 지운 것은 죽은 규칙뿐, 상태 클래스는 그대로 ───────── */
@@ -161,10 +161,10 @@ async function run() {
   click(d.querySelector('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));
   await sleep(250);
   const passes = Array.from(d.querySelectorAll('#passList [data-pass]'));
-  ok('D1 회차권 네 장', passes.length === 4, passes.map((e) => e.getAttribute('data-pass')));
+  ok('D1 회차권 live 1장(1회권)', passes.length === 1 && passes[0].getAttribute('data-pass') === 'p1', passes.map((e) => e.getAttribute('data-pass')));
   const passText = passes.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
   ok('D2 회당 90,000원', /90,000원/.test(passText[0]));
-  ok('D3 4·8·12회권 금액', /360,000원/.test(passText[1]) && /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]));
+  ok('D3 live — 4·8·12회권 카드 없음(90,000원만)', passText.length === 1 && /90,000원/.test(passText[0]) && !/360,000원/.test(passText.join(' ')));
   ok('D4 결제 버튼은 오른쪽 열 안', !!right.querySelector('#payBtn') && !!right.querySelector('#totalAmount'));
 
   /* ── 5) 계약 그대로 — 선생님 단가·수수료·정산·시드 ────────────────── */

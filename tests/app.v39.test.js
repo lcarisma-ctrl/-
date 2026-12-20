@@ -86,7 +86,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v141' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v142' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -125,7 +125,7 @@ async function run() {
   ok('C3 예약 1단계 날짜 7일·시간 안내 렌더', doc.querySelectorAll('#bookDates [data-date]').length === 7 &&
     textOf(doc, '#bookSlots').length > 0,
     doc.querySelectorAll('#bookDates [data-date]').length + '/' + textOf(doc, '#bookSlots').slice(0, 20));
-  ok('C4 회차권 카드 렌더', doc.querySelectorAll('#passList [data-pass]').length >= 3,
+  ok('C4 회차권 카드 렌더(live 1회권)', doc.querySelectorAll('#passList [data-pass]').length >= 1,
     String(doc.querySelectorAll('#passList [data-pass]').length));
   ok('C5 내 정보(고객) 렌더', textOf(doc, '#screen-mypage').length > 200, String(textOf(doc, '#screen-mypage').length));
   ok('C6 알림함 4건·배지 4', doc.querySelectorAll('#notifList .notif').length === 4 &&

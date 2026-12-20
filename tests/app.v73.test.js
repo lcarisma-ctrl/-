@@ -82,9 +82,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v73', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) 선생님 시트 부제 — 두 덩어리로만 끊는다 ─────────────────── */
@@ -140,6 +140,8 @@ async function run() {
     /#screen-booking\.has-total\{padding-bottom:214px\}/.test(CSS));
 
   /* ── 3b) 회차권 설명의 가운뎃점 — 붙여 쓴 덩어리는 줄이지 않는다 ────── */
+  /* v142 · live 목록엔 1회권만 — 설명 점 규칙은 test 모드로 되돌려 12회권 카드를 그려 확인한다 */
+  try { if (A.window.__ttokttokPay141) A.window.__ttokttokPay141.config.mode = 'test'; const pb0 = A.doc.querySelector('#passList .pass'); if (pb0) pb0.click(); } catch (e0) {}
   const sub12 = A.doc.querySelector('#passList [data-pass="p12"] .pass-sub');
   ok('C10 붙여 쓴 가운뎃점 덩어리는 .nw로 묶인다', !!sub12 && !!sub12.querySelector('.nw') &&
     /보행·관절/.test(sub12.querySelector('.nw').textContent), sub12 && sub12.innerHTML.slice(0, 90));
@@ -170,10 +172,9 @@ async function run() {
   ok('F3 수수료 22.2%', /고정 15,000원/.test(HTML));
   ok('F4 정산 D+3 · 15일/말일', /D\+3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('F5 시드 예약 번호', /TT-261021-7302/.test(HTML));
-  const passBtns = Array.from(A.doc.querySelectorAll('#passList [data-pass]'));
+  const passBtns = Array.from(A.doc.querySelectorAll('#passList [data-pass="p1"]'));
   const passText = passBtns.map((e) => e.textContent.replace(/\s+/g, ' ').trim());
-  ok('F6 회차권 4종 금액 그대로', passBtns.length === 4 && /90,000원/.test(passText[0]) && /360,000원/.test(passText[1]) &&
-    /720,000원/.test(passText[2]) && /1,080,000원/.test(passText[3]), passText);
+  ok('F6 회차권 금액 그대로(1회권 90,000원)', passBtns.length === 1 && /90,000원/.test(passText[0]), passText);
 
   /* ── 7) 크기 상한 ─────────────────────────────────────────────── */
   const bytes = Buffer.byteLength(HTML, 'utf8');

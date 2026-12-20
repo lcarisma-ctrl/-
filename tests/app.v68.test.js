@@ -89,7 +89,7 @@ function rawToken(name) {
   while ((m = re.exec(CSS_LIGHT))) last = m[1].trim();
   return last;
 }
-/* v141 · 파랑 별칭 통합 — --blue-toss 같은 이름이 var(--blue)를 가리키므로 실제 색 값까지 풀어 본다. */
+/* v142 · 파랑 별칭 통합 — --blue-toss 같은 이름이 var(--blue)를 가리키므로 실제 색 값까지 풀어 본다. */
 function token(name) {
   const resolve = (v, depth) => {
     const mm = /^var\((--[a-z0-9-]+)\)$/.exec(String(v || '').trim());
@@ -106,7 +106,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v141', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v142', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */

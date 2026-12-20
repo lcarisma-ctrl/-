@@ -21,7 +21,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function boot(seed, opts) {
   const o = opts || {};
   const dom = new JSDOM(HTML, {
-    beforeParse(window) { window.__TT_DEVTOOLS__ = true; },
+    beforeParse(window) {
+      window.__TT_DEVTOOLS__ = true;
+      /* v142 · v97 은 10회권 로컬 즉시 적립(테스트 계약) 스위트 — test 모드 주입으로 유지한다. */
+      try {
+        Object.defineProperty(window, '__ttokttokPay141', {
+          configurable: true,
+          get() { return undefined; },
+          set(v) { try { if (v && v.config) v.config.mode = 'test'; } catch (e) {} Object.defineProperty(window, '__ttokttokPay141', { value: v, writable: true, configurable: true }); }
+        });
+      } catch (e) {}
+    },
     runScripts: 'dangerously', pretendToBeVisual: true,
     url: o.url || 'http://localhost/?auth=demo&intro=0&skipTutorial=1'
   });
@@ -51,7 +61,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v141">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v142">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -127,7 +137,7 @@ function H(w, doc) {
     /보유 회차권/.test(a.text('#mpPassLink')) && /적립 포인트/.test(a.text('#mpPoint97')));
   ok('V97-27 이용내역 한 줄 바', !!a.$('#mpBookLink') && /이용내역/.test(a.text('#mpBookLink')) && /회/.test(a.text('#mpBookLink')));
   ok('V97-28 내 장소·주소 관리 카드', !!a.$('#mpRegionRow') && /주소 관리/.test(a.text('#mpRegionRow')));
-  ok('V97-29 하단 공지사항·이용 가이드·자주 묻는 질문·약관 한 줄(v141)', !!a.$('#mp97Notice') && !a.$('#mp97Cs') && !!a.$('#mpGuideLink') &&
+  ok('V97-29 하단 공지사항·이용 가이드·자주 묻는 질문·약관 한 줄(v142)', !!a.$('#mp97Notice') && !a.$('#mp97Cs') && !!a.$('#mpGuideLink') &&
     !!a.$('#mpFaqRow') && !!a.$('#mp97Terms') && a.$('.mp100-links').querySelectorAll('span[aria-hidden]').length === 3);
   A.window.__ttokNav.go('mypage');
   await sleep(160);

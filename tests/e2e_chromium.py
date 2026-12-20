@@ -733,22 +733,32 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "2단계 → 3단계(날짜·시간)", page.eval_on_selector("#wstep-3", "el => el.classList.contains('is-active')"))
     page.wait_for_timeout(300)
     ok(tag + "3단계 → 4단계(상품·결제)", page.eval_on_selector("#wstep-3", "el => el.classList.contains('is-active')"))
-    page.tap('#passList [data-pass="p8"]')
+    # v142 · live 는 1회권만 판매(p1). 4·8·12회권 카드·쿠폰 칩은 test/시연 모드에서만 뜬다.
+    pay_live = page.evaluate("() => !!(window.__ttokttokPay141 && window.__ttokttokPay141.isLive())")
+    page.tap('#passList [data-pass="p1"]' if pay_live else '#passList [data-pass="p8"]')
     page.wait_for_timeout(200)
-    ok(tag + "총액·회차 구성이 스크롤 없이 보임(합계 바)",
-       page.is_visible("#bookTotalBar") and "720,000원" in page.inner_text("#bookTotalAmount")
-       and "8회" in page.inner_text("#bookTotalMeta"))
-    # ── v10: 쿠폰을 고르면 총액에서 바로 차감
-    ok(tag + "v10 결제 창 쿠폰 칩 3개",
-       page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length") == 3,
-       page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length"))
-    page.tap('#couponChips [data-coupon-pick="cp-10000"]')
-    page.wait_for_timeout(300)
-    ok(tag + "v10 쿠폰 선택 즉시 710,000원",
-       "710,000원" in page.inner_text("#bookTotalAmount") and "710,000원" in page.inner_text("#totalAmount"),
-       page.inner_text("#bookTotalAmount"))
-    ok(tag + "v10 합계 바 할인 문구", "쿠폰 10,000원 할인" in page.inner_text("#bookTotalMeta"), page.inner_text("#bookTotalMeta"))
-    shot(page, "v10_pay_discount")
+    if pay_live:
+        ok(tag + "총액·회차 구성이 스크롤 없이 보임(합계 바·live 1회권)",
+           page.is_visible("#bookTotalBar") and "90,000원" in page.inner_text("#bookTotalAmount")
+           and "1회권" in page.inner_text("#bookTotalMeta"))
+        ok(tag + "v142 live — 쿠폰 칩 없음(미판매)",
+           page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length") == 0,
+           page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length"))
+    else:
+        ok(tag + "총액·회차 구성이 스크롤 없이 보임(합계 바)",
+           page.is_visible("#bookTotalBar") and "720,000원" in page.inner_text("#bookTotalAmount")
+           and "8회" in page.inner_text("#bookTotalMeta"))
+        # ── v10: 쿠폰을 고르면 총액에서 바로 차감
+        ok(tag + "v10 결제 창 쿠폰 칩 3개",
+           page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length") == 3,
+           page.eval_on_selector_all("#couponChips .coupon-chip", "els => els.length"))
+        page.tap('#couponChips [data-coupon-pick="cp-10000"]')
+        page.wait_for_timeout(300)
+        ok(tag + "v10 쿠폰 선택 즉시 710,000원",
+           "710,000원" in page.inner_text("#bookTotalAmount") and "710,000원" in page.inner_text("#totalAmount"),
+           page.inner_text("#bookTotalAmount"))
+        ok(tag + "v10 합계 바 할인 문구", "쿠폰 10,000원 할인" in page.inner_text("#bookTotalMeta"), page.inner_text("#bookTotalMeta"))
+        shot(page, "v10_pay_discount")
     shot(page, "booking_pass")
     page.fill("#bookName", "김순자")
     page.fill("#bookPhone", "01012345678")

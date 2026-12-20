@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v141 — 선생님 1명일 때 찾기 필터 정리 · 홈 첫 화면 밀도 · 최소 11px 글자 · 동선 점검 (v130 이어서)
+ * 똑똑쌤 v142 — 선생님 1명일 때 찾기 필터 정리 · 홈 첫 화면 밀도 · 최소 11px 글자 · 동선 점검 (v130 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v131.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v141)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · 버전 표기(v142)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
  *   · 배정 가능한 선생님이 1명(2명 미만)일 때 #screen-teachers.is-solo131 —
  *     필터 칩·정렬·보기 전환·바로 예약·2열·조건 줄을 CSS로 접고 검색창 + 선생님 카드만 남긴다.
  *     patientTeachers() 데이터 건수 기반 분기라 2명 이상이 되면 자동으로 기존 필터·정렬이 돌아온다(스위치로 확인).
@@ -79,10 +79,10 @@ function toTeachers(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v141', metaVer === 'v141', metaVer);
-  ok('A2 템플릿도 v141', /<meta name="app-version" content="v141">/.test(TPL));
-  ok('A3 마이페이지 푸터 v141', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML));
-  ok('A4 설정 시트 v141', /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
+  ok('A1 meta v142', metaVer === 'v142', metaVer);
+  ok('A2 템플릿도 v142', /<meta name="app-version" content="v142">/.test(TPL));
+  ok('A3 마이페이지 푸터 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
+  ok('A4 설정 시트 v142', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 15000, STYLE.length);
@@ -91,7 +91,7 @@ function toTeachers(h, w) {
   ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
 
-  /* v141 · 1명 모드 필터 접기 규칙 */
+  /* v142 · 1명 모드 필터 접기 규칙 */
   ok('B5 is-solo131 규칙 — 필터 칩·보기 전환·정렬·바로 예약·2열·조건 줄을 접는다',
     /#screen-teachers\.is-solo131 \.t94-tool,/.test(STYLE) &&
     /#screen-teachers\.is-solo131 \.t94-tool2,/.test(STYLE) &&
@@ -105,7 +105,7 @@ function toTeachers(h, w) {
     !/#screen-teachers\.is-solo131 #teacherResultCount94/.test(STYLE) &&
     !/#screen-teachers\.is-solo131 #teacherList/.test(STYLE));
 
-  /* v141 · 390 홈 첫 화면 밀도 (≤430px에서만 — 1024+ PC 히어로 392px 유지) */
+  /* v142 · 390 홈 첫 화면 밀도 (≤430px에서만 — 1024+ PC 히어로 392px 유지) */
   ok('B7 390 홈 밀도 규칙 — ≤430px에서 히어로 204px · 장식 캡션 숨김 · 여백 축소',
     /@media\(max-width:430px\)\{/.test(STYLE) &&
     /#homeSimple81 \.d3-hero\{height:204px\}/.test(STYLE) &&
@@ -118,7 +118,7 @@ function toTeachers(h, w) {
     /#homeSimple81 \.d3-hero\{height:auto;min-height:392px;/.test(STYLE) &&
     /#homeSimple81 \.d3-hero img\{height:100%!important;min-height:392px\}/.test(STYLE));
 
-  /* v141 · 12px 미만 글자 바닥 11px */
+  /* v142 · 12px 미만 글자 바닥 11px */
   ok('B9 글자 토큰 바닥 11px — --fs-9 · --fs-9h · --fs-10 · --fs-10h',
     /--fs-9:calc\(11px \* var\(--fs-scale\)\)/.test(STYLE) &&
     /--fs-9h:calc\(11px \* var\(--fs-scale\)\)/.test(STYLE) &&
@@ -288,7 +288,7 @@ function toTeachers(h, w) {
   ok('H4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
   ok('H5 고객센터 번호는 그대로(대표님 지시로 미변경) — 010-9218-8577 / 031-919-8577', /010-9218-8577/.test(HTML) && /031-919-8577/.test(HTML));
 
-  console.log('\n=== v141 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v142 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

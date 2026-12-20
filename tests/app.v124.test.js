@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v141 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
+ * 똑똑쌤 v142 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
  * 실행: cd tests && node --max-old-space-size=2000 app.v124.test.js
  *
  * 이 스위트가 고정하는 것
@@ -109,10 +109,10 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v141', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v141">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v142', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v142">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -196,7 +196,7 @@ function passState(h) {
   await fillToStep3(F.window, F.doc, f);
   let st = passState(f);
   ok('H1 3단계 진입 시 첫 방문 평가 무료(eval)가 선택된다', st.on === 'eval', st.on);
-  ok('H2 상품목록에 무료 평가 포함 5종(10회권은 구매 시트)', st.count === 5, String(st.count));
+  ok('H2 상품목록은 live 판매 2종(무료 평가·1회권)', st.count === 2, String(st.count));
   ok('H3 총액·바 금액 = 무료', st.total === '무료' && st.barAmount === '무료', [st.total, st.barAmount]);
   ok('H4 바 이름표·회당 = 무료 평가', /첫 1:1 방문 평가권/.test(st.barMeta) && st.barPer === '무료', [st.barMeta, st.barPer]);
   ok('H5 결제 버튼(폼·하단 바) = 무료로 예약 완료', st.payBtn === '무료로 예약 완료' && st.payFoot === '무료로 예약 완료', [st.payBtn, st.payFoot]);
@@ -210,12 +210,9 @@ function passState(h) {
   pick('p1'); await sleep(60); st = passState(f);
   ok('H9 1회권 90,000원 선택 유지', st.on === 'p1' && st.total === '90,000원' && st.payFoot === '결제하고 예약 완료', [st.on, st.total, st.payFoot]);
   ok('H10 유료면 결제수단 칸이 보인다', st.methods === 'grid', st.methods);
-  pick('p4'); await sleep(60); st = passState(f);
-  ok('H11 4회권 360,000원', st.on === 'p4' && st.total === '360,000원', [st.on, st.total]);
-  pick('p8'); await sleep(60); st = passState(f);
-  ok('H12 8회권 720,000원', st.on === 'p8' && st.total === '720,000원', [st.on, st.total]);
-  pick('p12'); await sleep(60); st = passState(f);
-  ok('H13 12회권 1,080,000원', st.on === 'p12' && st.total === '1,080,000원' && st.barAmount === '1,080,000원', [st.on, st.total]);
+  ok('H11 live — 4회권 카드 없음', !f.$('#passList [data-pass="p4"]'));
+  ok('H12 live — 8회권 카드 없음', !f.$('#passList [data-pass="p8"]'));
+  ok('H13 live — 12회권 카드 없음', !f.$('#passList [data-pass="p12"]'));
   pick('eval'); await sleep(60); st = passState(f);
   ok('H14 다시 무료 평가로 돌아온다', st.on === 'eval' && st.total === '무료' && st.payFoot === '무료로 예약 완료', [st.on, st.total]);
   ok('H15 토스 결제 경로는 그대로 있다', !!(F.window.__ttokttokBook86 && typeof F.window.__ttokttokBook86.pay === 'function'));
@@ -264,7 +261,7 @@ function passState(h) {
   await sleep(200);
   await fillToStep3(U.window, U.doc, u);
   st = passState(u);
-  ok('K1 무료 평가를 쓴 계정은 무료 평가 선택지가 없다(1·4·8·12회권 4장)', st.count === 4 && !u.$('#passList [data-pass="eval"]'), String(st.count));
+  ok('K1 무료 평가를 쓴 계정은 무료 평가 선택지가 없다(live 1회권 1장)', st.count === 1 && !u.$('#passList [data-pass="eval"]'), String(st.count));
   ok('K2 그 계정의 기본은 1회권 90,000원', st.on === 'p1' && st.total === '90,000원' && st.payFoot === '결제하고 예약 완료', [st.on, st.total, st.payFoot]);
   U.dom.window.close();
 

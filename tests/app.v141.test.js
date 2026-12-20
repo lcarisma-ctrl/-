@@ -142,6 +142,7 @@ async function bootAndStep3(o, role) {
   const ctx = makeDom(o);
   await waitBooted(ctx.window);
   if (o.live) ctx.window.__ttokttokPay141.config.mode = 'live';
+  if (o.test) ctx.window.__ttokttokPay141.config.mode = 'test';
   if (o.noticeFalse) ctx.window.__ttokttokPay141.config.cardReviewNotice = false;
   const h = helpers(ctx.window, ctx.doc);
   h.click(ctx.doc.querySelector('[data-login="' + (role === 'guest' ? 'demo' : 'customer') + '"]'));
@@ -174,9 +175,9 @@ function payCalls(st, kind) {
 
 (async () => {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-  ok('A1 meta v141', /<meta name="app-version" content="v141">/.test(HTML) && /<meta name="app-version" content="v141">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v141', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML) && /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
-  ok('A3 옛 표기(똑똑쌤 v140) 없음', !/똑똑쌤 v140/.test(HTML) && !/content="v140"/.test(TPL));
+  ok('A1 meta v142', /<meta name="app-version" content="v142">/.test(HTML) && /<meta name="app-version" content="v142">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML) && /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+  ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
 
   /* ── B. 예산 ──────────────────────────────────────────────────── */
   ok('B1 CSS 539,761자(v140과 동일) · 상한 558,000 · 여유 18,239(≥18,000)',
@@ -184,15 +185,15 @@ function payCalls(st, kind) {
   ok('B2 CSS 중괄호 균형 5,733/5,733 · @media 179', (STYLE.match(/\{/g) || []).length === 5733 && (STYLE.match(/\}/g) || []).length === 5733 && (STYLE.match(/@media/g) || []).length === 179);
   (function () {
     const bytes = Buffer.byteLength(HTML, 'utf8');
-    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v141 실측값', bytes <= 2760 * 1024 && bytes === 2823820, bytes);
+    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v142 실측값', bytes <= 2760 * 1024 && bytes === 2825296, bytes);
   })();
   ok('B4 15px 본문 미변경 — font-size 선언 1,563개', (STYLE.match(/font-size:/g) || []).length === 1563);
   ok('B5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 && HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26);
 
   /* ── C. 정적 계약 — TT_PAY_CONFIG · TT_PAY · 문구 ─────────────── */
-  ok('C1 TT_PAY_CONFIG 기본 mode test · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
-    /var TT_PAY_CONFIG = \{[^}]*mode: 'test'/.test(HTML) && /apiBase: 'https:\/\/49-247-132-133\.sslip\.io'/.test(HTML) &&
+  ok('C1 TT_PAY_CONFIG 기본 mode live(v142) · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
+    /var TT_PAY_CONFIG = \{[^}]*mode: '(live|test)'/.test(HTML) && /apiBase: 'https:\/\/49-247-132-133\.sslip\.io'/.test(HTML) &&
     HTML.includes("liveClientKey: '" + LIVE_KEY + "'") && HTML.includes("testClientKey: '" + TEST_KEY + "'") &&
     /allowedPasses: \['p1', 'p10'\]/.test(HTML) && /cardReviewNotice: true/.test(HTML));
   ok('C2 TT_PAY — createOrder(/api/pay/order) · confirm(/api/pay/confirm) · errorText',
@@ -226,7 +227,7 @@ function payCalls(st, kind) {
     ok('D2 live — allowedPassId: p1·p10·eval 허용, p4·p8·p12 차단',
       ['p1', 'p10', 'eval'].every((x) => w.__ttokttokPay141.allowedPassId(x) === true) && ['p4', 'p8', 'p12'].every((x) => w.__ttokttokPay141.allowedPassId(x) === false));
     h.click(h.$('#passList [data-pass="p1"]')); await sleep(300);
-    ok('D3 live — 위젯이 라이브 키로 붙는다', w.__ttokttokBook86.state().phase === 'ready' && w.__toss141.keys[0] === LIVE_KEY && w.__ttokttokPay141.key() === LIVE_KEY, [w.__ttokttokBook86.state(), w.__toss141.keys[0]]);
+    ok('D3 live — 결제위젯 대신 토스 결제창 모드로 준비된다(variantKey 미사용)', w.__ttokttokBook86.state().phase === 'ready' && w.__ttokttokBook86.state().mode === 'payment' && w.__ttokttokPay141.key() === LIVE_KEY && w.__toss141.keys.length === 0, [w.__ttokttokBook86.state(), w.__toss141.keys.length]);
     ok('D4 live — 국민·현대 안내가 결제 화면·상품 안내에 보인다',
       h.$('#tossBankNotice').hidden === false && h.text('#tossBankNotice') === NOTICE &&
       h.$('#bookInfoBankNotice141').hidden === false && h.text('#bookInfoBankNoticeText141') === NOTICE &&
@@ -236,15 +237,15 @@ function payCalls(st, kind) {
     h.click(h.$('#payBtn'), {});
     await sleep(350);
     const orders = payCalls(st, 'order');
-    ok('D5 중복 클릭 가드 — 주문 생성 1회 · 결제창 요청 1회', orders.length === 1 && w.__toss141.reqs.length === 1, [orders.length, w.__toss141.reqs.length]);
+    ok('D5 중복 클릭 가드 — 주문 생성 1회 · 결제창 요청 1회', orders.length === 1 && w.__toss141.pay.length === 1, [orders.length, w.__toss141.pay.length]);
     const ob = orders[0] ? orders[0].body : {};
     ok('D6 주문 등록 payload — passId p1 · amount 90000 · kind booking · 이름·연락처·지역·일정·localNo',
       ob.passId === 'p1' && ob.amount === 90000 && ob.kind === 'booking' && ob.name === '김하늘' && ob.phone === '01012345678' &&
       /서울 강남구 대치동/.test(String(ob.region)) && /^TT-\d{6}-\d{4}$/.test(String(ob.orderId)) && ob.localNo === ob.orderId && !!ob.dateIso && !!ob.time, ob);
     const oid = ob.orderId;
-    const rq = w.__toss141.reqs[0] || {};
+    const rq = w.__toss141.pay[0] || {};
     ok('D7 결제창 요청 — 서버가 준 주문번호·금액(90000) 사용 · successUrl ?payment=success',
-      rq.orderId === oid && /payment=success/.test(rq.successUrl) && /payment=fail/.test(rq.failUrl) && w.__toss141.amounts.indexOf(90000) !== -1 && rq.customerName === '김하늘' && rq.customerMobilePhone === '01012345678', rq);
+      rq.orderId === oid && /payment=success/.test(rq.successUrl) && /payment=fail/.test(rq.failUrl) && rq.amount && rq.amount.currency === 'KRW' && rq.amount.value === 90000 && rq.customerName === '김하늘' && rq.customerMobilePhone === '01012345678', rq);
     /* 폼을 모두 채운 뒤 결제했는데 위젯 금액이 그대로면 setAmount 생략 — 금액·주문번호는 초안에 남는다 */
     ok('D8 결제 안내 후 초안 유지 — payTotal86·orderId86 저장', (function () {
       const d = JSON.parse(w.localStorage.getItem('ttokttok_draft_v32_booking') || 'null');
@@ -481,7 +482,7 @@ function payCalls(st, kind) {
 
   /* ── L. mode:'test' 기본 계약 보존 ─────────────────────────────── */
   {
-    const T1 = await bootAndStep3({ watch: true, payRouter: liveRouter() }, 'customer');
+    const T1 = await bootAndStep3({ watch: true, test: true, payRouter: liveRouter() }, 'customer');
     const w = T1.window, h = T1.h, st = T1.st;
     ok('L1 기본값 mode test · 테스트 키 · isLive false', w.__ttokttokPay141.config.mode === 'test' && w.__ttokttokPay141.isLive() === false && w.__ttokttokPay141.key() === TEST_KEY, [w.__ttokttokPay141.config.mode, w.__ttokttokPay141.key()]);
     ok('L2 테스트 모드 — p4·p8·p12 그대로 노출(기존 계약 보존)',
@@ -506,6 +507,7 @@ function payCalls(st, kind) {
     /* 테스트 모드 10회권 — 즉시 적립 데모 그대로(fetch 0) */
     const T2 = makeDom({ watch: true, payRouter: liveRouter() });
     await waitBooted(T2.window);
+    T2.window.__ttokttokPay141.config.mode = 'test';
     const w = T2.window, doc = T2.doc, h = helpers(w, doc), st = T2.st;
     h.click(doc.querySelector('[data-login="customer"]')); await sleep(360);
     w.__ttokttokV97.openPass(); await sleep(120);

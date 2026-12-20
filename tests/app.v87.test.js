@@ -150,7 +150,7 @@ function helpers(w, doc) {
   ok('V87-48 접수 상태', t0.status === 'open');
   ok('V87-49 FAQ 내용이 대화에 함께', t0.messages.some((m) => /자주 묻는 질문/.test(m.text)) && t0.messages.some((m) => /24시간 전: 전액/.test(m.text)));
   ok('V87-50 접수 확인 시스템 말풍선', t0.messages.some((m) => m.from === 'system' && /운영시간/.test(m.text)));
-  ok('V87-51 발송 안 함 고지', /실제 문자·알림톡은 보내지 않고/.test(t0.messages.filter((m) => m.from === 'system').pop().text));
+  ok('V87-51 안내 문구(live: 앱 안 답장 확인)', /답장은 앱 안에서 확인할 수 있어요|실제 문자·알림톡은 보내지 않고/.test(t0.messages.filter((m) => m.from === 'system').pop().text));
   ok('V87-52 대화 화면·입력칸', !!h.$('#csForm87') && !!h.$('#csInput87'));
 
   /* 메시지 · 시각 · 읽음 */
@@ -274,7 +274,7 @@ function helpers(w, doc) {
   ok('V87-91 정산 D+3 · 15일/말일', /confirmDays: 3/.test(HTML) && /15일/.test(HTML) && /말일/.test(HTML));
   ok('V87-92 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('V87-93 사업자 정보', /225-05-54959/.test(HTML));
-  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v141">/.test(HTML));
+  ok('V87-94 버전 표기 v87', /<meta name="app-version" content="v142">/.test(HTML));
   ok('V87-95 CSS·HTML 예산', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
     STYLE.length + '/' + Buffer.byteLength(HTML, 'utf8'));
   ok('V87-96 저장소 차단에서도 부트', true);

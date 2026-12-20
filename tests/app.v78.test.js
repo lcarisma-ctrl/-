@@ -69,9 +69,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -171,17 +171,15 @@ async function run() {
   click(fd.querySelector('#bookNextFoot103'));
   await sleep(220);
   const cards = Array.from(fd.querySelectorAll('#passList .pass'));
-  ok('D1 신규 계정 회차권 5장(평가권 포함)', cards.length === 5, cards.length);
+  ok('D1 신규 계정 회차권 2장(live: 무료 평가·1회권)', cards.length === 2, cards.map((c) => c.getAttribute('data-pass')));
   ok('D2 첫 카드는 첫 방문 평가권(무료)', cards[0].getAttribute('data-pass') === 'eval' &&
     /무료/.test(cards[0].textContent), cards[0].getAttribute('data-pass'));
-  ok('D3 나머지 4장 순서 그대로(1·4·8·12회권)',
-    cards.slice(1).map((c) => c.getAttribute('data-pass')).join(',') === 'p1,p4,p8,p12',
+  ok('D3 4·8·12회권 카드 없음(live 미판매) — 다음 카드는 1회권',
+    cards.slice(1).map((c) => c.getAttribute('data-pass')).join(',') === 'p1' &&
+    !fd.querySelector('#passList [data-pass="p4"]') && !fd.querySelector('#passList [data-pass="p8"]') && !fd.querySelector('#passList [data-pass="p12"]'),
     cards.map((c) => c.getAttribute('data-pass')));
-  ok('D4 가격 그대로 — 90,000·360,000(360,000)·720,000(720,000)·1,080,000(1,080,000)',
-    /90,000원/.test(cards[1].textContent) && /360,000원/.test(cards[2].textContent) &&
-    /360,000원/.test(cards[2].textContent) && /720,000원/.test(cards[3].textContent) &&
-    /720,000원/.test(cards[3].textContent) && /1,080,000원/.test(cards[4].textContent) &&
-    /1,080,000원/.test(cards[4].textContent),
+  ok('D4 가격 그대로 — 1회권 90,000원',
+    /90,000원/.test(cards[1].textContent),
     cards.map((c) => c.textContent.replace(/\s+/g, ' ').trim()));
   ok('D5 회차권 5장에서도 넘침 없음(스크롤 폭 ≤ 클라이언트 폭)',
     fd.documentElement.scrollWidth <= fd.documentElement.clientWidth + 1);

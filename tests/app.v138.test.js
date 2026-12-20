@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v141 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v141 예산 반영
+ * 똑똑쌤 v142 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v142 예산 반영
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v138.test.js
  *
  * DESIGN-SYSTEM-AUDIT-v137.md §4-1 "미사용 29개" 와 §2 "모서리 894선언" 을 v138 에서 실제로 정리한 판이다.
- * v141: 파랑 별칭 통합(값 변경 0)으로 CSS 540,176 → 540,153자(−23), 여유 17,847.
+ * v142: 파랑 별칭 통합(값 변경 0)으로 CSS 540,176 → 540,153자(−23), 여유 17,847.
  * 화면·문구·정책·15px 본문은 건드리지 않았다(font-size 선언 1,563개 그대로).
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v141) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
+ *   · 버전 표기(v142) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000) ·
  *     @media 179 · 중괄호 5,733/5,733 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 미사용 변수 재검증 — 감사는 CSS var() 만 세어 29개라 했지만, 그중 18개는 HTML/SVG 속성·JS 문자열의
@@ -49,10 +49,10 @@ function lastToken(name) { /* 같은 :root 안 마지막(유효) 정의 */
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v141', /<meta name="app-version" content="v141">/.test(HTML));
-ok('A2 템플릿도 v141', /<meta name="app-version" content="v141">/.test(TPL));
-ok('A3 마이페이지 푸터 v141', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML));
-ok('A4 설정 시트 v141', /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
+ok('A1 meta v142', /<meta name="app-version" content="v142">/.test(HTML));
+ok('A2 템플릿도 v142', /<meta name="app-version" content="v142">/.test(TPL));
+ok('A3 마이페이지 푸터 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
+ok('A4 설정 시트 v142', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v138) 남지 않음', !/똑똑쌤 v138/.test(HTML) && !/똑똑쌤 v138/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
@@ -62,7 +62,7 @@ ok('B2 CSS 중괄호 균형 5,733/5,733', (STYLE.match(/\{/g) || []).length === 
 ok('B3 @media 179개(≤180)', (STYLE.match(/@media/g) || []).length === 179, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,823,820 bytes · 2,760KiB(2,826,240) 이하', bytes === 2823820 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,825,296 bytes · 2,760KiB(2,826,240) 이하', bytes === 2825296 && bytes <= 2760 * 1024, bytes);
 })();
 (function () {
   const i = STYLE.indexOf(':root{'); let d = 0, root = '';
@@ -142,7 +142,7 @@ ok('D3 테스트 계약 때문에 남긴 원 정의 보존 — --r-lg:24px(app.t
     /'--bg-2'/.test(v45) && /'--blue-deep'/.test(v45) && /token\('--blue-deep'\)/.test(v128));
 })();
 ok('E3 가격·환불·dry_run 그대로 — 90,000원 · 900,000원 · 45,000P · 24시간 전 100% / 이내 50%', /90,000원/.test(HTML) && /900,000원/.test(HTML) && /45,000P/.test(HTML) && /24시간 전/.test(HTML) && /100%/.test(HTML) && /50%/.test(HTML) && /dry_run/.test(HTML));
-ok('E4 첫 방문 평가 무료 기본 · 수케어 없음 · 비교하기 없음 · 토스 블루 한 쌍(v141 별칭)', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML) && /--blue:#3182F6/.test(STYLE) && /--blue-ink:#1B64DA/.test(STYLE) && /--brand-ink:var\(--blue-ink\)/.test(STYLE) && /--cta:var\(--blue-ink\)/.test(STYLE));
+ok('E4 첫 방문 평가 무료 기본 · 수케어 없음 · 비교하기 없음 · 토스 블루 한 쌍(v142 별칭)', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML) && /--blue:#3182F6/.test(STYLE) && /--blue-ink:#1B64DA/.test(STYLE) && /--brand-ink:var\(--blue-ink\)/.test(STYLE) && /--cta:var\(--blue-ink\)/.test(STYLE));
 (function () {
   const a = (HTML.match(/010-9218-8577/g) || []).length;
   const b = (HTML.match(/031-919-8577/g) || []).length;
@@ -164,7 +164,7 @@ ok('E8 DESIGN-v138.md — 전후 수치·7개 제거·426선언·예외·캡처 
     need.filter((f) => !fs.existsSync(path.join(dir, f))));
 })();
 
-console.log('\n=== v141 jsdom(v138 계약): ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+console.log('\n=== v142 jsdom(v138 계약): ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
 if (fails.length) {
   console.log('FAILURES:');
   fails.forEach((f) => console.log(' - ' + f));

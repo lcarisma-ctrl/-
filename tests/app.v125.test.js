@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v141 — 무료 방문 평가 휴대폰 번호 1회 제한(서버 409 연동) · PC 선생님 1명 화면 정돈 · 모바일 미세 마감
+ * 똑똑쌤 v142 — 무료 방문 평가 휴대폰 번호 1회 제한(서버 409 연동) · PC 선생님 1명 화면 정돈 · 모바일 미세 마감
  * 실행: cd tests && node --max-old-space-size=2000 app.v125.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v141)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
+ *   · 버전 표기(v142)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
  *   · 무료 평가 1회 제한: 서버 확인(eval-check)으로 이미 쓴 번호면 무료 평가를 빼고
  *     1회권(90,000원)을 선택한 상태로 안내 배너를 띄운다(접수 전 확인·제출 직전 확인·409 되돌림).
  *   · 시연·개발 도구·jsdom 에서는 서버 확인을 건너뛰어 기존 시연 흐름이 그대로다.
@@ -150,10 +150,10 @@ function preparePay(h, w, opts) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v141', metaVer === 'v141', metaVer);
-  ok('A2 템플릿도 v141', /<meta name="app-version" content="v141">/.test(TPL));
-  ok('A3 마이페이지 푸터 v141', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML));
-  ok('A4 설정 시트 v141', /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
+  ok('A1 meta v142', metaVer === 'v142', metaVer);
+  ok('A2 템플릿도 v142', /<meta name="app-version" content="v142">/.test(TPL));
+  ok('A3 마이페이지 푸터 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
+  ok('A4 설정 시트 v142', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -232,7 +232,7 @@ function preparePay(h, w, opts) {
   const checkCalls = R1.state.calls.filter((c) => /\/api\/intake\/eval-check$/.test(c.url));
   ok('F2 번호를 벗어나면 서버에 사용 여부를 묻는다', checkCalls.length === 1 && checkCalls[0].body.phone === '010-1234-5678', JSON.stringify(checkCalls.map((c) => c.body)));
   ok('F3 이미 쓴 번호면 1회권(90,000원)으로 자동 전환', st.on === 'p1' && st.total === '90,000원' && st.payFoot === '결제하고 예약 완료', [st.on, st.total, st.payFoot]);
-  ok('F4 무료 평가 선택지는 목록에서 빠진다', st.evalShown === false && st.count === 4, [st.evalShown, st.count]);
+  ok('F4 무료 평가 선택지는 목록에서 빠진다(live 1회권 1장)', st.evalShown === false && st.count === 1, [st.evalShown, st.count]);
   ok('F5 안내 배너가 보인다', r1.$('#freeEvalUsedBanner').hidden === false && /이미 사용/.test(r1.text('#freeEvalUsedBanner')) && /1회권\(90,000원\)/.test(r1.text('#freeEvalUsedBanner')));
   ok('F6 예약은 아직 만들어지지 않는다', (R1.window.__ttGetAccount82().bookings || []).length === 0);
   ok('F7 검증 훅에 사용 전환 기록', R1.window.__ttokttokFreeEval125 && R1.window.__ttokttokFreeEval125.used === true);
@@ -308,7 +308,7 @@ function preparePay(h, w, opts) {
   ok('K1 환자 카드 메타가 조각별 nowrap 스팬으로 나뉜다', metaKids.length >= 3 && metaKids.some((el) => /서울 강남구 대치동|서울/.test(el.textContent)), metaKids.map((el) => el.textContent));
   ok('K2 지역 이름은 한 조각으로 통째로 둔다', metaKids.some((el) => /서울 강남구 대치동/.test(el.textContent)), metaKids.map((el) => el.textContent));
   const jrHead = m.$('#screen-journal .jr89-head');
-  /* v141 · 고정 sleep(900)이 CI 느린 러너에서 렌더·디바운스(90ms)보다 먼저 끝나 K3가 간헐 실패했다(로컬은 통과).
+  /* v142 · 고정 sleep(900)이 CI 느린 러너에서 렌더·디바운스(90ms)보다 먼저 끝나 K3가 간헐 실패했다(로컬은 통과).
      펼치기 버튼(.f106-t)이 실제로 붙을 때까지 최대 8초까지 기다린 뒤 계약을 확인한다. */
   let foldBtn = jrHead ? jrHead.querySelector('.f106-t') : null;
   for (let i = 0; i < 160 && !foldBtn; i++) { await sleep(50); foldBtn = m.$('#screen-journal .jr89-head .f106-t'); }
@@ -322,7 +322,7 @@ function preparePay(h, w, opts) {
   ok('L2 환불 정책(24시간 전 100% / 이내 50%)·dry_run 그대로', /24시간 전/.test(HTML) && /100%/.test(HTML) && /50%/.test(HTML) && /dry_run/.test(HTML));
   ok('L3 단일 파일 구조(템플릿 → index.html) 그대로', fs.existsSync(path.join(__dirname, '..', 'src', 'app.template.html')) && fs.existsSync(path.join(__dirname, '..', 'index.html')));
 
-  console.log('\n=== v141 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v142 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

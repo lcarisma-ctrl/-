@@ -64,9 +64,9 @@ async function run() {
   const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v142">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
@@ -95,7 +95,7 @@ async function run() {
     const next2 = doc.getElementById('bookNextFoot103'); if (next2) next2.click();
     await sleep(200);
   } catch (e) { fails.push('B4 3단계 이동 실패 :: ' + e.message); }
-  ok('B4 회차권 카드 4장(1·4·8·12·10회권 중 마법사 목록)', !!passList && passList.querySelectorAll('.pass').length === 4,
+  ok('B4 회차권 카드 live 1장(1회권)', !!passList && passList.querySelectorAll('.pass').length === 1 && !!passList.querySelector('.pass[data-pass="p1"]'),
     passList && passList.querySelectorAll('.pass').length);
 
   /* ── 3) 합계 바 — 시트 안 자기 줄 ─────────────────────────────────── */

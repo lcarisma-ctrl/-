@@ -77,7 +77,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v141',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -178,11 +178,11 @@ async function run() {
   await sleep(80);
   const passCards = $$('#passList .pass');
   /* v98 · 10회권은 구매 시트 전용 — 예약 마법사 목록은 1·4·8·12회권 4장 그대로 */
-  ok('A26 회차권 카드 4장(무료 평가 사용 계정)', passCards.length === 4, String(passCards.length));
-  const p8 = $('#passList [data-pass="p8"]');
-  ok('A27 가격 열 구조(회당 em · 가짜 정가 없음)', !!p8 && !p8.querySelector('.pass-price s') &&
-    !!p8.querySelector('.pass-per') && /90,000원\/회/.test(p8.querySelector('.pass-per').textContent),
-    p8 && p8.querySelector('.pass-per') && p8.querySelector('.pass-per').textContent);
+  ok('A26 회차권 카드 live 1장(1회권)', passCards.length === 1, String(passCards.length));
+  const p8 = $('#passList [data-pass="p1"]');
+  ok('A27 가격 열 구조(live 1회권: 90,000원 · 가짜 정가 없음)', !!p8 && !p8.querySelector('.pass-price s') &&
+    !!p8.querySelector('.pass-price b') && /90,000원/.test(p8.querySelector('.pass-price b').textContent),
+    p8 && p8.querySelector('.pass-price') && p8.querySelector('.pass-price').textContent);
   ok('A28 설명에서 회당 가격을 분리(중복 없음)', !/90,000원\/회/.test(p8.querySelector('.pass-sub').textContent),
     p8.querySelector('.pass-sub').textContent);
 
@@ -216,10 +216,10 @@ async function run() {
   ok('A31 회차권을 고르면 그 상품으로 합계 바가 바뀐다', (function () {
     const bar = $('#bookTotalBar');
     const before = bar.hidden;
-    const p8b = $('#passList [data-pass="p8"]');
+    const p8b = $('#passList [data-pass="p1"]');
     if (p8b) click(p8b);
-    return before === false && bar.hidden === false && $('#passList [data-pass="p8"]').classList.contains('is-on') &&
-      $('#screen-booking').classList.contains('has-total') && /720,000원/.test(textOf(doc, '#bookTotalAmount'));
+    return before === false && bar.hidden === false && $('#passList [data-pass="p1"]').classList.contains('is-on') &&
+      $('#screen-booking').classList.contains('has-total') && /90,000원/.test(textOf(doc, '#bookTotalAmount'));
   })(), JSON.stringify({ hidden: $('#bookTotalBar').hidden, hasTotal: $('#screen-booking').classList.contains('has-total'), amt: textOf(doc, '#bookTotalAmount') }));
   ok('A32 4단계 요약 표 라벨·값 구조', $$('#bookSummary .sum-line').length >= 5 &&
     /방문 지역/.test(textOf(doc, '#bookSummary')) && /서울 강남구/.test(textOf(doc, '#bookSummary')),

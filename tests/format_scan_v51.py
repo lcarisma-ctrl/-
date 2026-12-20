@@ -206,7 +206,8 @@ def run():
         page.eval_on_selector('#bookNextFoot103', "el => el.click()")
         page.wait_for_timeout(320)
         collect(page, "booking/step3", found, counts)
-        page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
+        # v142 · live 판매 상품(1회권)으로 선택 — 4·8·12회권은 live 목록에서 빠졌다
+        page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
         page.wait_for_timeout(220)
         collect(page, "booking/step3-pass", found, counts)
 
