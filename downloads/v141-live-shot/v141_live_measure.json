@@ -1,0 +1,71 @@
+{
+ "shots": [
+  "v141_live_390_01_home.png",
+  "v141_live_390_02_pass10_sheet.png",
+  "v141_live_390_03_book_step3.png",
+  "v141_live_390_04_book_info_notice.png"
+ ],
+ "errors": [],
+ "apiCalls": [],
+ "checks": {
+  "version": "v141",
+  "config": {
+   "mode": "live",
+   "isLive": true,
+   "allowedPasses": [
+    "p1",
+    "p10"
+   ],
+   "cardReviewNotice": true,
+   "key": "live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG"
+  },
+  "home": {
+   "over": 0,
+   "clipped": []
+  },
+  "pass10": {
+   "open": true,
+   "bodyText": "10회권 · 방문 운동 60분 × 10회900,000원VAT 포함회당 금액90,000원 (정가 · 할인 없음)고객 적립45,000P (5%)포인트 사용다음 결제에 1P=1원사용 기간결제일로부터 90일선생님 수당회당 70,000원 (그대로)토스페이먼츠로 결제하면 승인 뒤 10회권 10회와 45,000P가 등록돼요.국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.10회권 결제하기 · 900,000원",
+   "bankNoticeShown": true,
+   "bankNoticeText": "국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.",
+   "bankNoticeMatches": true,
+   "buyText": "10회권 결제하기 · 900,000원",
+   "buyHas900000": true,
+   "demoWording": false,
+   "ov": {
+    "over": 0,
+    "clipped": []
+   }
+  },
+  "bookStep3": {
+   "step": "3 / 3",
+   "passIds": [
+    "eval",
+    "p1"
+   ],
+   "hiddenPasses": [],
+   "bankNoticeShown": true,
+   "bankNoticeText": "국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.",
+   "bankNoticeMatches": true,
+   "passText": "첫 1:1 방문 평가권신규 1회걸음·관절·통증 평가 + 맞춤 재활 계획무료50,000원1회권평가 후 바로 시작하는 단건 방문90,000원",
+   "totalText": "무료",
+   "ov": {
+    "over": 0,
+    "clipped": []
+   }
+  },
+  "bookInfo": {
+   "inView": true,
+   "text": "1:1 방문 평가 (첫 방문 무료) 무료 첫 방문 1회 서비스 제공 기간예약 확정일로부터 30일 이내 1회 15분 평가 취소·환불방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가 결제 수단국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.",
+   "bankShown": true,
+   "bankText": "국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.",
+   "bankMatches": true,
+   "ov": {
+    "over": 0,
+    "clipped": []
+   }
+  }
+ },
+ "tossStub": null,
+ "errorCount": 0
+}

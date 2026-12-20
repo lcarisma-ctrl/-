@@ -35535,7 +35535,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var GUEST86_KEY = 'ttokttok_guest_bookings_v1';
   var T86 = { phase: 'idle', widgets: null, amount: -1, error: '', promise: null, orderName: '', paying: false };
   var TT_PAY_BANK_NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
-  var TT_PAY_CONFIG = { mode: 'test', apiBase: 'https://49-247-132-133.sslip.io', liveClientKey: 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG', testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm', allowedPasses: ['p1', 'p10'], cardReviewNotice: true };
+  var TT_PAY_CONFIG = { mode: 'live', apiBase: 'https://49-247-132-133.sslip.io', liveClientKey: 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG', testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm', allowedPasses: ['p1', 'p10'], cardReviewNotice: true };
   var TT_BLOCK141 = '실결제 기간에는 1회권(90,000원)만 결제할 수 있어요.';
   function ttPayIsLive() { try { return String(TT_PAY_CONFIG.mode || 'test').toLowerCase() === 'live'; } catch (e) { return false; } }
   function ttPayNoticeOn() { return ttPayIsLive() && TT_PAY_CONFIG.cardReviewNotice === true; }
