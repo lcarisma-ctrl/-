@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v142 — 중복 정리·선생님/관리자 마감 (v126 이어서)
+ * 똑똑쌤 v143 — 중복 정리·선생님/관리자 마감 (v126 이어서)
  * 실행: cd tests && node --max-old-space-size=2000 app.v127.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v142)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
+ *   · 버전 표기(v143)와 CSS 예산(558,000자 이하, @media 180개 이하, 중괄호 균형).
  *   · 내 정보 하단 링크 줄: 중복이던 '고객센터'(#mp97Cs)를 걷어내고 '공지사항'(#mp97Notice)으로 바꿨다.
  *     고객센터는 위 '고객센터 · 문의' 카드(#mpCsRow101) 하나로만 열고, 공지사항은 알림함(#notifSheet)을 연다.
  *   · PC(1280) 내 정보: 다른 탭처럼 상단 똑똑쌤 워드마크 헤더(#appHeader)를 보인다(390은 그대로 숨김).
@@ -75,10 +75,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v142', metaVer === 'v142', metaVer);
-  ok('A2 템플릿도 v142', /<meta name="app-version" content="v142">/.test(TPL));
-  ok('A3 마이페이지 푸터 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
-  ok('A4 설정 시트 v142', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+  ok('A1 meta v143', metaVer === 'v143', metaVer);
+  ok('A2 템플릿도 v143', /<meta name="app-version" content="v143">/.test(TPL));
+  ok('A3 마이페이지 푸터 v143', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v143</.test(HTML));
+  ok('A4 설정 시트 v143', /id="setVer98">똑똑쌤 v143 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -212,7 +212,7 @@ function bootedLogin(w, doc, role) {
   ok('J3 단일 파일 구조(템플릿 → index.html) 그대로', fs.existsSync(path.join(__dirname, '..', 'src', 'app.template.html')) && fs.existsSync(path.join(__dirname, '..', 'index.html')));
   ok('J4 첫 방문 평가 무료(0원) 기본 선택 문구 그대로', /첫 1:1 방문 평가권/.test(HTML) && /무료로 예약 완료/.test(HTML));
 
-  console.log('\n=== v142 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v143 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

@@ -62,7 +62,7 @@ function helpers(w, doc) {
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
 (async () => {
-  ok('V90-01 meta v90', /<meta name="app-version" content="v142">/.test(HTML));
+  ok('V90-01 meta v90', /<meta name="app-version" content="v143">/.test(HTML));
   ok('V90-02 신뢰 지표는 시드 값만 쓴다(응답률·재방문율 시드 확인)',
     /RESPONSE_RATES82/.test(HTML) && /revisit: '9\d%'/.test(HTML));
 
@@ -174,7 +174,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
   ok('V90-25 검증 근거 1단락이 있다', !!how && how.textContent.length > 120, how && how.textContent.length);
   ok('V90-26 근거: 면허 확인(국시원)·1회 1후기·집계 원칙',
     !!how && /한국보건의료인국가시험원/.test(how.textContent) && /1회 1후기/.test(how.textContent) &&
-    /응답률/.test(how.textContent) && /재방문율/.test(how.textContent) && /표본 부족/.test(how.textContent));
+    /응답률/.test(how.textContent) && /재방문율/.test(how.textContent) && /아직 없음/.test(how.textContent));
   const link = block && block.querySelector('a');
   ok('V90-27 국시원 조회 링크는 새 창·noopener',
     !!link && link.getAttribute('href') === 'https://www.q-net.or.kr' && link.getAttribute('target') === '_blank' &&
@@ -188,12 +188,12 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* ── 6) 거짓 신뢰 지표 금지 — 표본 부족·0건 숨김 ───────────────── */
   const thin = T.items({ id: '__none', name: '새 선생님', rating: 0, reviews: 0, responseRate: null });
-  ok('V90-31 근거 없는 응답률은 표본 부족', thin.some((i) => i.key === 'response' && i.value === '표본 부족' && i.thin === true),
+  ok('V90-31 근거 없는 응답률은 아직 없음(v143 문구)', thin.some((i) => i.key === 'response' && i.value === '아직 없음' && i.thin === true),
     thin);
   ok('V90-32 후기 0건이면 별점·후기를 아예 표시하지 않는다',
     !thin.some((i) => i.key === 'rating' || i.key === 'reviews'), thin);
-  ok('V90-33 방문 기록이 없으면 재방문율 0%가 아니라 표본 부족',
-    thin.some((i) => i.key === 'rebook' && i.value === '표본 부족'), thin);
+  ok('V90-33 방문 기록이 없으면 재방문율 0%가 아니라 아직 없음(v143 문구)',
+    thin.some((i) => i.key === 'rebook' && i.value === '아직 없음'), thin);
   const withReviews = T.items({ id: '__none2', name: '후기 있는 선생님', rating: 4.6, reviews: 12, responseRate: 88 });
   ok('V90-34 값이 있으면 그대로 보여 준다', withReviews.some((i) => i.key === 'rating' && i.value === '4.6') &&
     withReviews.some((i) => i.key === 'reviews' && i.value === '12개') &&

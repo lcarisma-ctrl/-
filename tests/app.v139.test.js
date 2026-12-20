@@ -60,10 +60,10 @@ function resolveTok(v, depth) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v142', /<meta name="app-version" content="v142">/.test(HTML));
-ok('A2 템플릿도 v142', /<meta name="app-version" content="v142">/.test(TPL));
-ok('A3 마이페이지 푸터 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
-ok('A4 설정 시트 v142', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+ok('A1 meta v143', /<meta name="app-version" content="v143">/.test(HTML));
+ok('A2 템플릿도 v143', /<meta name="app-version" content="v143">/.test(TPL));
+ok('A3 마이페이지 푸터 v143', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v143</.test(HTML));
+ok('A4 설정 시트 v143', /id="setVer98">똑똑쌤 v143 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v139) 남지 않음', !/똑똑쌤 v139/.test(HTML) && !/똑똑쌤 v139/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
@@ -74,7 +74,7 @@ ok('B2 CSS 중괄호 균형 5,733/5,733', (STYLE.match(/\{/g) || []).length === 
 ok('B3 @media 179개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 179, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,825,296 bytes · 2,760KiB(2,826,240) 이하', bytes === 2825296 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,825,489 bytes · 2,760KiB(2,826,240) 이하', bytes === 2825489 && bytes <= 2760 * 1024, bytes);
 })();
 ok('B5 :root 한 블록 · 대표 토큰 --blue:#3182F6 · --blue-ink:#1B64DA · --grad-brand 원 정의',
   (STYLE.match(/:root\{/g) || []).length === 1 && ROOT_CSS.length > 1000 &&
@@ -176,7 +176,7 @@ ok('D7 별칭 26개 끝까지 풀면 실제 색 값 그대로 — 5+19 → #3182
     [...usedCss].every((u) => defNames.has(u)),
     { names: defNames.size, decls: (STYLE.match(declRe) || []).length, unusedAny, undef: [...usedCss].filter((u) => !defNames.has(u)).slice(0, 4) });
 })();
-/* v142 · 파랑 틴트(--blue-50)·라인(--blue-ring)·밝은 파랑(--blue-bright) 별칭이 합류 — 이름은 유지, 해석값 그대로.
+/* v143 · 파랑 틴트(--blue-50)·라인(--blue-ring)·밝은 파랑(--blue-bright) 별칭이 합류 — 이름은 유지, 해석값 그대로.
    rgba 파생(P2)은 이번에도 값 그대로. */
 ok('D9 파랑 틴트·밝은 파랑 별칭 해석값 그대로 · rgba 파생(P2)은 범위 밖 — 값 그대로',
   resolveTok(DEFS['--tint-blue']) === '#E8F3FF' && DEFS['--blue-50'] === '#E8F3FF' && DEFS['--blue-ring'] === '#CFE3FF' &&

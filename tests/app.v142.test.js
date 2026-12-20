@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v142 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
- * 실행: cd tests && /workspace/.tools/node20/bin/node app.v142.test.js
+ * 똑똑쌤 v143 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
+ * 실행: cd tests && /workspace/.tools/node20/bin/node app.v143.test.js
  *
  * 이 스위트가 고정하는 것
  *   · P0-1 결제: live 1회권도 위젯(variantKey 404) 대신 토스 결제창(payment().requestPayment)으로 연다.
@@ -150,8 +150,8 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v142', /<meta name="app-version" content="v142">/.test(HTML) && /<meta name="app-version" content="v142">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML) && /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+  ok('A1 meta v143', /<meta name="app-version" content="v143">/.test(HTML) && /<meta name="app-version" content="v143">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v143', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v143</.test(HTML) && /id="setVer98">똑똑쌤 v143 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
   ok('A4 CSS 539,761자(무변경) · 여유 18,239 · 중괄호 5,733 · @media 179',
     STYLE.length === 539761 && 558000 - STYLE.length === 18239 &&
@@ -459,14 +459,14 @@ async function bootToStep3(o) {
   }
 
   /* ── K. 등록·문서 ──────────────────────────────────────────────── */
-  ok('K1 qa_gate 에 app.v142.test.js 등록 · DESIGN-v142.md · downloads/v142-shot 캡처',
-    /"app\.v142\.test\.js"/.test(QAGATE) && /"app\.v141\.test\.js"/.test(QAGATE) &&
-    fs.existsSync(path.join(ROOT, 'DESIGN-v142.md')) &&
-    fs.existsSync(path.join(ROOT, 'downloads', 'v142-shot', 'v142_measure.json')) &&
-    fs.readdirSync(path.join(ROOT, 'downloads', 'v142-shot')).filter((f) => /\.png$/.test(f)).length >= 5,
-    fs.existsSync(path.join(ROOT, 'DESIGN-v142.md')));
+  ok('K1 qa_gate 에 app.v143.test.js 등록 · DESIGN-v143.md · downloads/v143-shot 캡처',
+    /"app\.v143\.test\.js"/.test(QAGATE) && /"app\.v141\.test\.js"/.test(QAGATE) &&
+    fs.existsSync(path.join(ROOT, 'DESIGN-v143.md')) &&
+    fs.existsSync(path.join(ROOT, 'downloads', 'v143-shot', 'v143_measure.json')) &&
+    fs.readdirSync(path.join(ROOT, 'downloads', 'v143-shot')).filter((f) => /\.png$/.test(f)).length >= 5,
+    fs.existsSync(path.join(ROOT, 'DESIGN-v143.md')));
 
-  console.log('\n=== v142 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v143 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

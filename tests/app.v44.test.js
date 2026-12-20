@@ -55,7 +55,7 @@ async function run() {
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
 
-  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v142',
+  ok('A1 meta v44', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v143',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
@@ -67,7 +67,7 @@ async function run() {
     /오늘도 집에서/.test($('#gateTitle').textContent) && /건강하게/.test($('#gateTitle').textContent) &&
     /면허를 확인한 선생님/.test($('.g94-sub').textContent) && /방문 60분/.test($('.g94-sub').textContent));
   ok('B2 브랜드 심볼 + 시작 버튼 하나', !!$('#gateLogo') && !!$('.g68-word') &&
-    $('#gateCta').textContent.trim() === '방문 운동 예약하기' && !!$('#gateTitle') && !!$('.g94-sub'));
+    $('#gateCta').textContent.trim() === '방문 재활 예약하기' && !!$('#gateTitle') && !!$('.g94-sub'));
   ok('B3 낮은 화면에서는 헤드라인·버튼이 줄어든다', /@media\(max-height:700px\)[\s\S]{0,160}\.gate68 \.g68-hero\{margin-top/.test(STYLE));
   ok('B4 시작 화면 필수 요소(시작·로그인·둘러보기·지역) — 전화 버튼은 게이트에서 걷어냄',
     !!$('#gateCta') && !!$('#gateRegionBtn') && !!$('#gateSignupLink') &&

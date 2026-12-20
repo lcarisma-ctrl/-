@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v142 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
+ * 똑똑쌤 v143 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
  * 실행: cd tests && node --max-old-space-size=2000 app.v124.test.js
  *
  * 이 스위트가 고정하는 것
@@ -109,10 +109,10 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v142', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v142">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v143', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v143">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v143</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v143 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -161,18 +161,18 @@ function passState(h) {
   ok('F1 일반 방문 선생님 카드 1장(대표)', prodCards.length === 1, String(prodCards.length));
   const listTrustTxt = h.text('#teacherList .t-trust90');
   const pickTrustTxt = h.text('#teacherPick88Track .pick88-trust');
-  ok('F2 목록 카드 신뢰 줄에 표본 부족이 없다', listTrustTxt.length > 0 && !/표본 부족/.test(listTrustTxt), listTrustTxt);
-  ok('F3 추천 레일 카드 신뢰 줄에도 표본 부족이 없다', pickTrustTxt.length > 0 && !/표본 부족/.test(pickTrustTxt), pickTrustTxt);
+  ok('F2 목록 카드 신뢰 줄에 표본 부족·아직 없음이 없다', listTrustTxt.length > 0 && !/표본 부족|아직 없음/.test(listTrustTxt), listTrustTxt);
+  ok('F3 추천 레일 카드 신뢰 줄에도 표본 부족·아직 없음이 없다', pickTrustTxt.length > 0 && !/표본 부족|아직 없음/.test(pickTrustTxt), pickTrustTxt);
   ok('F4 두 카드 모두 첫 빈자리는 그대로 보인다', /첫 빈자리/.test(listTrustTxt) && /첫 빈자리/.test(pickTrustTxt));
-  ok('F5 카드 전체 문구에 표본 부족 0건', !/표본 부족/.test(h.text('#teacherList')) && !/표본 부족/.test(h.text('#teacherPick88Track')));
+  ok('F5 카드 전체 문구에 표본 부족·아직 없음 0건', !/표본 부족|아직 없음/.test(h.text('#teacherList')) && !/표본 부족|아직 없음/.test(h.text('#teacherPick88Track')));
   ok('F6 허위 숫자 없음(없는 응답률·재방문율 %를 만들지 않는다)', !/응답률 \d+%/.test(h.text('#teacherList')) && !/재방문율 \d+%/.test(h.text('#teacherList')));
   h.click(h.$('#teacherList [data-teacher-open]'));
   await sleep(300);
   const chips = h.$$('#teacherSheetBody #teacherTrust90 .t90-chip').map((x) => h.text(x));
   ok('F7 상세 시트 신뢰 지표 칩(리뷰 0건이라 별점·후기는 숨기고 응답률·첫 빈자리·재방문율 3칩)', chips.length === 3, chips);
-  ok('F8 상세 시트에서 표본 부족 원칙을 알려 준다(응답률·재방문율 칩 + 근거 문단)',
-    chips.some((c) => /응답률/.test(c) && /표본 부족/.test(c)) && chips.some((c) => /재방문율/.test(c) && /표본 부족/.test(c)) &&
-    /표본 부족/.test(h.text('#teacherTrustHow90')));
+  ok('F8 상세 시트에서 아직 없음 원칙을 알려 준다(응답률·재방문율 칩 + 근거 문단, v143 문구)',
+    chips.some((c) => /응답률/.test(c) && /아직 없음/.test(c)) && chips.some((c) => /재방문율/.test(c) && /아직 없음/.test(c)) &&
+    /아직 없음/.test(h.text('#teacherTrustHow90')));
   h.click(h.$('#teacherSheet [data-sheet-close]'));
   await sleep(120);
 
@@ -185,7 +185,7 @@ function passState(h) {
   ok('G1 개발 도구에서 선생님 카드 14장', devCards.length === 14, String(devCards.length));
   const devFull = devCards.filter((c) => c.querySelectorAll('.t-trust90 .t90-i').length === 3).length;
   ok('G2 실제 지표가 있는 시드 선생님 8명 카드는 지표 3개를 그대로 보여 준다', devFull === 8, String(devFull));
-  ok('G3 시드 카드에도 표본 부족이 새지 않는다', !/표본 부족/.test(d.text('#teacherList')));
+  ok('G3 시드 카드에도 표본 부족·아직 없음이 새지 않는다', !/표본 부족|아직 없음/.test(d.text('#teacherList')));
   DEV.dom.window.close();
 
   /* ── H. 예약 3단계 기본 선택 = 첫 방문 평가 무료(0원) — 새 계정 ── */

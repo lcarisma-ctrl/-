@@ -149,6 +149,15 @@ Browser.new_context = _new_context_with_clock
 # v61 · 이 검증 묶음은 시연(데모) 가입 경로를 본다 — 문자 인증 경로는 ?auth=demo 로 끄고
 #       기존 역할 카드 3개 흐름을 그대로 확인한다(문자 인증 화면은 app.v61.test.js·live_check_v61 이 본다).
 URL = "file://" + os.path.join(ROOT, "index.html") + "?auth=demo"
+
+# v143 · index.html 기본 결제 모드가 live(v141~)라, 시연 결제 칩·4·8·12회권 카드 계약을 검사하는
+#   기존 흐름(v32·v33·v38·v42·v59·v72~v78·v93·v112)은 런타임 플래그로 test 모드로 돌린다.
+#   live 결제 계약은 base 흐름과 jsdom v141·v142·v143 스위트가 지킨다.
+PAY_TEST_INIT = """
+  try { Object.defineProperty(window, '__ttokttokPay141', { configurable: true, get() { return undefined; },
+    set(v) { try { if (v && v.config) v.config.mode = 'test'; } catch (e) {}
+             Object.defineProperty(window, '__ttokttokPay141', { value: v, writable: true, configurable: true }); } }); } catch (e) {}
+"""
 SHOT = os.path.join(ROOT, "preview")
 
 passed, failed, failures = 0, 0, []
@@ -333,7 +342,7 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "시작 화면 사실 한 줄", "방문 60분" in page.inner_text(".hero64-cap"))
     ok(tag + "네 칩은 걷어냄", page.eval_on_selector_all(".gate-points .gate-point", "els => els.length") == 0)
     ok(tag + "툴팁 문구(무료 평가 또는 다음 예약)", ("무료" in page.inner_text("#gateTip")) or ("예약" in page.inner_text("#gateTip")))
-    ok(tag + "풀와이드 CTA 문구", "방문 운동 예약하기" in page.inner_text("#gateCta"))  # v94 · 홈다운 첫 화면
+    ok(tag + "풀와이드 CTA 문구", "방문 재활 예약하기" in page.inner_text("#gateCta"))  # v94 · 홈다운 첫 화면
     ok(tag + "CTA·링크가 첫 화면 안에",
        page.eval_on_selector("#gateCta", "el => el.getBoundingClientRect().bottom <= window.innerHeight") and
        page.eval_on_selector("#gateSignupLink", "el => el.getBoundingClientRect().bottom <= window.innerHeight"))
@@ -2172,7 +2181,7 @@ def run_v24_flow(p, storage_blocked=False):
             bad.append(why)
     page.tap('[data-next="2"]')
     page.wait_for_timeout(300)
-    page.tap('#passList [data-pass="p8"]')
+    page.tap('#passList [data-pass="p1"]')
     page.wait_for_timeout(200)
     okk, why = overflow("booking/step3")
     if not okk:
@@ -3332,7 +3341,7 @@ def run_v31_flow(p, storage_blocked=False):
     page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
     page.wait_for_timeout(480)
     audit(page, "booking/3", "320", errors)
-    page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
+    page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
     page.wait_for_timeout(300)
     audit(page, "booking/4", "320", errors)
     ok(tag + "v31 320 예약 CTA 한 줄", cta_single_line(page) == [], cta_single_line(page))
@@ -3473,6 +3482,7 @@ def run_v32_flow(p, storage_blocked=False):
             """)
         # v87 · 토스 결제 모듈은 이 환경에서 실제 결제창으로 넘어간다 — 오류·재시도 흐름은 시연 결제로 검사한다.
         ctx.route("**/*tosspayments.com/**", lambda r: r.fulfill(status=200, body="", content_type="application/javascript"))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -3719,6 +3729,7 @@ def run_v33_flow(p, storage_blocked=False):
                 get() { throw new DOMException('SecurityError', 'SecurityError'); }
               });
             """)
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
@@ -4751,6 +4762,7 @@ def run_v38_flow(p, storage_blocked=False):
                 get() { throw new DOMException('SecurityError', 'SecurityError'); }
               });
             """)
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
@@ -5232,6 +5244,7 @@ def run_v42_flow(p, storage_blocked=False):
                 get() { throw new DOMException('SecurityError', 'SecurityError'); }
               });
             """)
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
@@ -5555,7 +5568,7 @@ def run_v43_flow(p, storage_blocked=False):
         page.wait_for_timeout(250)
         page.evaluate("() => { const b = document.getElementById('bookNextFoot103'); if (b) b.click(); }")
         page.wait_for_timeout(350)
-        page.eval_on_selector('#passList [data-pass="p8"]', "el => el.click()")
+        page.eval_on_selector('#passList [data-pass="p1"]', "el => el.click()")
         page.wait_for_timeout(900)
         geo = page.evaluate("""() => { const c = document.querySelector('#passList .pass.is-on').getBoundingClientRect();
           const b = document.querySelector('#bookTotalBar').getBoundingClientRect();
@@ -8470,6 +8483,7 @@ window.SpeechRecognition = undefined; window.webkitSpeechRecognition = undefined
             ctx.add_init_script(FAKE_SPEECH)
         elif speech == "none":
             ctx.add_init_script(NO_SPEECH)
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append(str(e)))
@@ -9543,7 +9557,7 @@ def run_v68_flow(p, storage_blocked=False):
         ok(tag + manual + " 게이트 열림·v68", g["open"] and "gate68" in g["cls"], g["cls"])
         ok(tag + manual + " 두 줄 헤드라인", "오늘도 집에서" in g["text"] and "건강하게" in g["text"] and g["lines"] == 2,
            [g["text"], g["lines"]])
-        ok(tag + manual + " 버튼 하나 — 방문 운동 예약하기", g["ctaText"] == "방문 운동 예약하기", g["ctaText"])
+        ok(tag + manual + " 버튼 하나 — 방문 재활 예약하기", g["ctaText"] == "방문 재활 예약하기", g["ctaText"])
         ok(tag + manual + " 풀와이드 버튼(게이트 기둥 폭의 80% 이상)", g["ctaW"] >= int(g["innerW"] * 0.8), [g["ctaW"], g["innerW"]])
         ok(tag + manual + " 버튼이 첫 화면 안", g["ctaIn"] and g["ctaH"] >= 44, [g["ctaIn"], g["ctaH"]])
         ok(tag + manual + " 전화 버튼·사진 히어로는 게이트에 없음", not g["phoneInGate"] and not g["hero"])
@@ -9646,6 +9660,7 @@ def run_v72_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -9861,6 +9876,7 @@ def run_v73_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -10090,6 +10106,7 @@ def run_v74_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -10288,6 +10305,7 @@ def run_v75_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -10506,6 +10524,7 @@ def run_v76_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttoktok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -10690,6 +10709,7 @@ def run_v78_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -10893,6 +10913,7 @@ def run_v77_flow(p, storage_blocked=False):
             "try{localStorage.setItem('ttokttok_theme_v1','%s');"
             "localStorage.setItem('ttokttok_textsize_v1','%s');"
             "localStorage.setItem('ttokttok_tutorial_v1','1');}catch(e){}" % (theme, scale))
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -11286,7 +11307,8 @@ def run_v87_flow(p, storage_blocked=False):
     ok(tag + "상담 목록 제목·운영시간", "고객센터 1:1 상담" in page.inner_text("#csSheetBody") and "월~토 09:00~19:00" in page.inner_text("#csSheetBody"))
     ok(tag + "상담 내역 2건(예시)", page.evaluate("() => document.querySelectorAll('#csSheetBody [data-cs-thread]').length === 2"))
     ok(tag + "시트 안 카카오 채널 버튼", page.evaluate("() => !!document.querySelector('#csSheetBody a[data-kakao87=\"chat\"]')"))
-    ok(tag + "가짜 발송 금지 안내", "실제 문자·알림톡은 보내지 않아요" in page.inner_text("#csSheetBody"))
+    # v143 · live 실서비스 문구(v142 P1-10)에서는 발송 안내 대신 운영시간 응대 문구가 보인다
+    ok(tag + "가짜 발송 금지 안내", ("실제 문자·알림톡은 보내지 않아요" in page.inner_text("#csSheetBody")) or ("운영시간 안에 순서대로 확인해 답변드려요" in page.inner_text("#csSheetBody")), page.inner_text("#csSheetBody")[:80])
     ok(tag + "390 가로 넘침 0", over(page) <= 0, over(page))
     ok(tag + "390 JS 오류 0", len(errs) == 0, errs[:2])
 
@@ -11313,7 +11335,7 @@ def run_v87_flow(p, storage_blocked=False):
     page.wait_for_timeout(320)
     ok(tag + "보낸 메시지가 말풍선으로", "11시로 바꿀 수 있을까요" in page.inner_text("#csLog87"))
     ok(tag + "보낸 시각 표시", page.evaluate("() => /\d{2}:\d{2}/.test(document.querySelector('#csLog87 .bubble.me .b-when').textContent)"))
-    ok(tag + "앱에만 저장 안내", "실제 문자·알림톡은 보내지 않아요" in page.inner_text("#csSheetBody"))
+    ok(tag + "앱에만 저장 안내", ("실제 문자·알림톡은 보내지 않아요" in page.inner_text("#csSheetBody")) or ("답장은 앱 안에서 확인할 수 있어요" in page.inner_text("#csSheetBody")))
 
     page.eval_on_selector("#csSheetBody [data-cs-attach-toggle]", "el => el.click()")
     page.wait_for_timeout(200)
@@ -11721,8 +11743,8 @@ def run_v90_flow(p, storage_blocked=False):
     ok(tag + "목록 14장 신뢰 줄: 시드 8명 3지표 · 대표·샘플 6명 첫 빈자리 1지표",
        len(cards) == 14 and [x["n"] for x in cards[:8]] == [3] * 8 and all(x["n"] == 1 for x in cards[8:]),
        [x["n"] for x in cards])
-    ok(tag + "목록 카드에 표본 부족 반복 없음",
-       page.evaluate("() => !/표본 부족/.test(document.getElementById('teacherList').innerText)"))
+    ok(tag + "목록 카드에 표본 부족·아직 없음 반복 없음",
+       page.evaluate("() => !/표본 부족|아직 없음/.test(document.getElementById('teacherList').innerText)"))
     ok(tag + "목록 신뢰 줄은 지역 줄 아래", all(x["after"] for x in cards))
     ok(tag + "목록 카드 높이 180px 이하(한 줄 카드 + 신뢰 줄, 내용에 따라 1~2줄)", all(x["h"] <= 180 for x in cards), sorted({x["h"] for x in cards}))
     ok(tag + "목록 카드 다섯 지표가 한 카드에 다 보인다",
@@ -11779,8 +11801,8 @@ def run_v90_flow(p, storage_blocked=False):
     ok(tag + "시트 지표 순서: 별점·후기·응답률·첫 빈자리·재방문율",
        all(k in (sheet["chips"][i] if i < len(sheet["chips"]) else "") for i, k in enumerate(["별점", "후기", "응답률", "첫 빈자리", "재방문율"])), sheet["chips"])
     ok(tag + "검증 근거 1단락(120자 이상)", sheet["how"] >= 120, sheet["how"])
-    ok(tag + "근거에 국시원·1회 1후기·표본 부족 원칙",
-       all(k in sheet["text"] for k in ["한국보건의료인국가시험원", "1회 1후기", "표본 부족"]), sheet["text"][:120])
+    ok(tag + "근거에 국시원·1회 1후기·아직 없음 원칙(v143 문구)",
+       all(k in sheet["text"] for k in ["한국보건의료인국가시험원", "1회 1후기", "아직 없음"]), sheet["text"][:120])
     ok(tag + "국시원 조회 링크는 새 창 noopener · 44px 터치 영역",
        sheet["link"][:1] == ["https://www.q-net.or.kr"] and sheet["link"][1] == "_blank" and "noopener" in sheet["link"][2]
        and sheet["linkH"] >= 44 and not sheet["linkInHow"], sheet["link"])
@@ -11845,6 +11867,7 @@ def run_v93_flow(p, storage_blocked=False):
                 get() { throw new DOMException('SecurityError', 'SecurityError'); }
               });
             """)
+        ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드)
         page = ctx.new_page()
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)))
@@ -12538,7 +12561,10 @@ def run_v98_flow(p, storage_blocked=False):
     page.evaluate("() => window.__ttokNav.go('booking')")
     page.wait_for_timeout(520)
     names = page.evaluate("() => [...document.querySelectorAll('#passList .pass')].map(e => e.textContent.replace(/\\s+/g, ' ').trim())")
-    ok(tag + "예약 마법사 목록은 4종(10회권은 구매 시트 전용)", len(names) == 4 and not any("10회권" in n for n in names), names)
+    # v143 · live 판매 상품은 1회권·10회권뿐 — 예약 마법사 목록은 1회권 1장(test/시연은 4종). 10회권은 구매 시트 전용.
+    pay_live98 = page.evaluate("() => !!(window.__ttokttokPay141 && window.__ttokttokPay141.isLive())")
+    ok(tag + "예약 마법사 목록은 " + ("live 1종(1회권)" if pay_live98 else "4종") + "(10회권은 구매 시트 전용)",
+       (len(names) == 1 if pay_live98 else len(names) == 4) and not any("10회권" in n for n in names), names)
     prod = page.evaluate("() => document.getElementById('p97Pass') ? document.getElementById('p97Pass').textContent.replace(/\\s+/g, ' ') : ''")
     ok(tag + "10회권 900,000원 · 45,000P 적립이 상품 화면에 있다", "10회권" in prod and "900,000" in prod and "45,000" in prod, prod[:80])
     fees = page.evaluate("() => window.__ttokttokFees98.passes().map(p => [p.id, p.price, p.perValue])")
@@ -12580,6 +12606,7 @@ def run_v112_flow(p, storage_blocked=False):
             configurable: true, get() { throw new DOMException('SecurityError', 'SecurityError'); }
           });
         """)
+    ctx.add_init_script(PAY_TEST_INIT)  # v143 · 시연 결제 계약(test 모드) — storage_blocked 와 무관하게 항상
     page = ctx.new_page()
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))

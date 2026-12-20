@@ -175,8 +175,8 @@ function payCalls(st, kind) {
 
 (async () => {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-  ok('A1 meta v142', /<meta name="app-version" content="v142">/.test(HTML) && /<meta name="app-version" content="v142">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v142', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v142</.test(HTML) && /id="setVer98">똑똑쌤 v142 ·/.test(HTML));
+  ok('A1 meta v143', /<meta name="app-version" content="v143">/.test(HTML) && /<meta name="app-version" content="v143">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v143', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v143</.test(HTML) && /id="setVer98">똑똑쌤 v143 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
 
   /* ── B. 예산 ──────────────────────────────────────────────────── */
@@ -185,14 +185,14 @@ function payCalls(st, kind) {
   ok('B2 CSS 중괄호 균형 5,733/5,733 · @media 179', (STYLE.match(/\{/g) || []).length === 5733 && (STYLE.match(/\}/g) || []).length === 5733 && (STYLE.match(/@media/g) || []).length === 179);
   (function () {
     const bytes = Buffer.byteLength(HTML, 'utf8');
-    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v142 실측값', bytes <= 2760 * 1024 && bytes === 2825296, bytes);
+    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v143 실측값', bytes <= 2760 * 1024 && bytes === 2825489, bytes);
   })();
   ok('B4 15px 본문 미변경 — font-size 선언 1,563개', (STYLE.match(/font-size:/g) || []).length === 1563);
   ok('B5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 && HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26);
 
   /* ── C. 정적 계약 — TT_PAY_CONFIG · TT_PAY · 문구 ─────────────── */
-  ok('C1 TT_PAY_CONFIG 기본 mode live(v142) · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
+  ok('C1 TT_PAY_CONFIG 기본 mode live(v143) · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
     /var TT_PAY_CONFIG = \{[^}]*mode: '(live|test)'/.test(HTML) && /apiBase: 'https:\/\/49-247-132-133\.sslip\.io'/.test(HTML) &&
     HTML.includes("liveClientKey: '" + LIVE_KEY + "'") && HTML.includes("testClientKey: '" + TEST_KEY + "'") &&
     /allowedPasses: \['p1', 'p10'\]/.test(HTML) && /cardReviewNotice: true/.test(HTML));
