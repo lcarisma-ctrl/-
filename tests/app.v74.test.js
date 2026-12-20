@@ -87,9 +87,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v137',
+  ok('A1 meta v74', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v138',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v137">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v138">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) app.test.js 네 묶음 — 로컬 메모리 상한에서도 돈다 ─────────── */
@@ -109,7 +109,7 @@ async function run() {
   ok('C2 줄 높이도 한 단', /#passList\.pass-name\{line-height:1\.22\}/.test(density) && /#passList\.pass-sub\{line-height:1\.32\}/.test(density));
   ok('C3 보통 크기 카드 여백은 v42 그대로', /#passList \.pass\{padding:14px 15px;gap:11px;margin-bottom:10px/.test(CSS), (CSS.match(/#passList \.pass\{[^}]*\}/) || [''])[0]);
   ok('C4 3단계 합계 바 자리·아래 여백 그대로', /#wstep-3\{padding-bottom:84px\}/.test(CSS) &&
-    /\.book-total\{padding:9px 13px;border-radius:18px;bottom:86px\}/.test(CSS));
+    /\.book-total\{padding:9px 13px;border-radius:var\(--r-md\);bottom:86px\}/.test(CSS));
 
   /* ── 4) 4단계 두 열 — 1024px 이상에서만 ─────────────────────────── */
   const wstep4 = A.doc.querySelector('#wstep-3');

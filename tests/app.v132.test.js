@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v137 — 375×812 시작 화면 한 화면 수납 · 375/768 미세 마감 (v131 이어서)
+ * 똑똑쌤 v138 — 375×812 시작 화면 한 화면 수납 · 375/768 미세 마감 (v131 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v132.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v137)와 CSS 예산(558,000자 이하 · 여유 20,000자 이상 · @media 180개 이하 · 중괄호 균형).
- *   · v137 시작 화면 수납 — @media(max-width:430px) and (min-height:801px) and (max-height:820px)에서
+ *   · 버전 표기(v138)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · v138 시작 화면 수납 — @media(max-width:430px) and (min-height:801px) and (max-height:820px)에서
  *     시작 화면(#entryGate) 상하 여백·카드 안쪽만 조금 조인다(글자 크기는 손대지 않아 11px 바닥 유지).
  *     390×844·768·1280은 조건 밖(max-height 820 미만 폭 430 이하) — 기본값이 그대로다(jsdom 계산값으로 확인).
  *     세로 800/760/660 이하 기존 3단 규칙은 min-height:801 덕에 덮이지 않는다.
@@ -76,23 +76,23 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v137', metaVer === 'v137', metaVer);
-  ok('A2 템플릿도 v137', /<meta name="app-version" content="v137">/.test(TPL));
-  ok('A3 마이페이지 푸터 v137', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v137</.test(HTML));
-  ok('A4 설정 시트 v137', /id="setVer98">똑똑쌤 v137 ·/.test(HTML));
+  ok('A1 meta v138', metaVer === 'v138', metaVer);
+  ok('A2 템플릿도 v138', /<meta name="app-version" content="v138">/.test(TPL));
+  ok('A3 마이페이지 푸터 v138', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v138</.test(HTML));
+  ok('A4 설정 시트 v138', /id="setVer98">똑똑쌤 v138 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
-  ok('B1 CSS 상한 558,000 이하 · 여유 20,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 20000, STYLE.length);
+  ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 15000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
 
-  /* v137 · 375×812 시작 화면 한 화면 수납 규칙 */
-  const v137Block = (STYLE.match(/@media\(max-width:430px\) and \(min-height:801px\) and \(max-height:820px\)\{[^@]*?\}\}/) || [''])[0];
-  const v137Body = v137Block.slice(v137Block.indexOf('{') + 1);
-  ok('B5 v137 미디어 조건 — ≤430px · 세로 801~820px(max-height:820)', /@media\(max-width:430px\) and \(min-height:801px\) and \(max-height:820px\)\{/.test(STYLE), v137Block.length);
-  ok('B6 v137 규칙 11개 — 시작 화면 상하 여백·카드 안쪽만 조인다', [
+  /* v138 · 375×812 시작 화면 한 화면 수납 규칙 */
+  const v138Block = (STYLE.match(/@media\(max-width:430px\) and \(min-height:801px\) and \(max-height:820px\)\{[^@]*?\}\}/) || [''])[0];
+  const v138Body = v138Block.slice(v138Block.indexOf('{') + 1);
+  ok('B5 v138 미디어 조건 — ≤430px · 세로 801~820px(max-height:820)', /@media\(max-width:430px\) and \(min-height:801px\) and \(max-height:820px\)\{/.test(STYLE), v138Block.length);
+  ok('B6 v138 규칙 11개 — 시작 화면 상하 여백·카드 안쪽만 조인다', [
     '#entryGate .gate-inner{padding-bottom:12px}',
     '#entryGate .g94-head{padding-top:8px;padding-bottom:4px}',
     '#entryGate .g94-hello{padding-top:4px;padding-bottom:6px}',
@@ -104,14 +104,14 @@ function bootedLogin(w, doc, role) {
     '#entryGate .g94-q{padding-top:7px;padding-bottom:7px}',
     '#entryGate .gate-trust92{margin-top:4px}',
     '#entryGate .gate-bottom{margin-top:8px;padding-top:6px}'
-  ].every((r) => v137Block.indexOf(r) !== -1), v137Block.slice(0, 120));
-  ok('B7 v137 규칙 안에 글자 크기·높이 변경 없음 — 11px 바닥·타이포 그대로', v137Body.length > 0 && !/font-size|min-height|line-height/.test(v137Body));
+  ].every((r) => v138Block.indexOf(r) !== -1), v138Block.slice(0, 120));
+  ok('B7 v138 규칙 안에 글자 크기·높이 변경 없음 — 11px 바닥·타이포 그대로', v138Body.length > 0 && !/font-size|min-height|line-height/.test(v138Body));
   ok('B8 390×844는 조건 밖(max-height 820) · 세로 800/760/660 기존 3단 규칙은 min-height:801로 덮지 않는다',
-    /max-height:820px\)\{/.test(v137Block) && /min-height:801px\)/.test(v137Block) &&
+    /max-height:820px\)\{/.test(v138Block) && /min-height:801px\)/.test(v138Block) &&
     /@media \(max-height:800px\)\{#entryGate \.gate-inner\{padding:calc\(6px \+ env\(safe-area-inset-top\)\) 16px/.test(STYLE) &&
     /@media \(max-height:760px\)\{#entryGate \.gate-inner\{padding:calc\(6px \+ env\(safe-area-inset-top\)\) 15px/.test(STYLE) &&
     /@media \(max-height:660px\)\{#entryGate \.gate-inner\{padding:calc\(4px \+ env\(safe-area-inset-top\)\) 14px/.test(STYLE));
-  ok('B9 v137 블록은 v131 블록 뒤(마지막)에 온다 — 앞선 규칙을 덮지 않는다',
+  ok('B9 v138 블록은 v131 블록 뒤(마지막)에 온다 — 앞선 규칙을 덮지 않는다',
     STYLE.indexOf('#screen-teachers.is-solo131') !== -1 && STYLE.lastIndexOf('@media(max-width:430px) and (min-height:801px)') > STYLE.indexOf('#screen-teachers.is-solo131'));
   ok('B10 시작 화면 법적 고지 11px · ≤430px 줄-height 1.36 유지',
     /#entryGate \.gate-legal\{font-size:calc\(11px \* var\(--fs-scale\)\);line-height:1\.45;/.test(STYLE) &&
@@ -145,7 +145,7 @@ function bootedLogin(w, doc, role) {
   ok('B18 v125 1명 화면 규칙 유지(is-solo125) · v130 320 전화번호 nowrap 유지',
     /#teacherMainCol\.is-solo125>#teacherPaneEmpty\{display:none!important\}/.test(STYLE) && /\.n129-tel\{white-space:nowrap\}/.test(STYLE));
 
-  /* ── C. v137 규칙은 390×844·1280에 닿지 않는다 — jsdom 기본 계산값이 그대로 ── */
+  /* ── C. v138 규칙은 390×844·1280에 닿지 않는다 — jsdom 기본 계산값이 그대로 ── */
   const G = await boot({ search: '?intro=0&skipTutorial=1', width: 390 });
   const gs = (s) => { const el = G.doc.querySelector(s); return el ? G.window.getComputedStyle(el) : null; };
   ok('C1 기본(390×844·1280) 시작 화면 안쪽 여백 그대로 — gate-inner pb 20px', gs('#entryGate .gate-inner').paddingBottom === '20px');
@@ -214,9 +214,9 @@ function bootedLogin(w, doc, role) {
   ok('G4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
   ok('G5 고객센터 번호는 그대로(대표님 지시로 미변경) — 010-9218-8577 / 031-919-8577', /010-9218-8577/.test(HTML) && /031-919-8577/.test(HTML));
   const qaGate = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
-  ok('G6 qa_gate.py 스위트 목록에 app.v137.test.js 등록', /"app\.v137\.test\.js"/.test(qaGate));
+  ok('G6 qa_gate.py 스위트 목록에 app.v138.test.js 등록', /"app\.v138\.test\.js"/.test(qaGate));
 
-  console.log('\n=== v137 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v138 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

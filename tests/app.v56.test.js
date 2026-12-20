@@ -69,7 +69,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v137', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v138', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
@@ -85,7 +85,7 @@ async function run() {
   ok('B4 기능 아이콘(.gate-point-ico) 죽은 규칙도 지웠다', !/\.gate-point-ico \.ic\{width:21px;height:21px/.test(flat));
 
   /* ── 3) 로그인 시트 호흡 ────────────────────────────────────── */
-  ok('C1 휴대폰 묶음 여백 16px', /\.gate-phone\{margin-top:20px;padding:16px 16px 14px;border-radius:18px\}/.test(flat));
+  ok('C1 휴대폰 묶음 여백 16px', /\.gate-phone\{margin-top:20px;padding:16px 16px 14px;border-radius:var\(--r-md\)\}/.test(flat));
   ok('C2 라벨→칸 9px', /\.gate-phone label\{margin-bottom:9px/.test(flat));
   ok('C3 칸→안내 10px', /\.gate-demo\{margin-top:10px\}/.test(flat));
   ok('C4 역할 묶음 24px·카드 68px', /\.gate-roles\{margin-top:24px;gap:10px\}/.test(flat) && /\.role-card\{min-height:68px/.test(flat));
@@ -94,7 +94,7 @@ async function run() {
   ok('C6 로그인 시트 구조 그대로(번호·역할 3개)', !!$('#gatePhone') && $$('#gateRoles .role-card').length === 3, sheetHost ? 'ok' : 'none');
 
   /* ── 4) 경계(헤어라인) ─────────────────────────────────────── */
-  /* v137 · v132에서 <style> 이 개행 없는 한 줄로 빌드돼 `:root{...\n}` 정규식이 빈 문자열을 돌려줬다.
+  /* v138 · v132에서 <style> 이 개행 없는 한 줄로 빌드돼 `:root{...\n}` 정규식이 빈 문자열을 돌려줬다.
      중괄호 짝으로 :root 블록을 꺼내고, v128에서 --divider 가 var(--v7x-line) 토큰으로 옮겨간 현행 정의를 고정한다. */
   const rootBlock = (src, key) => {
     const i = src.indexOf(key);
@@ -146,7 +146,7 @@ async function run() {
 
   /* ── 8) 좌우 안내: 세그먼트 썸 ─────────────────────────────── */
   ok('H1 안내 훅 노출', !!G() && G().version === 'v58' && typeof G().rail === 'function', G() && G().version);
-  ok('H2 썸 CSS(움직이는 선택 표시)', /\.seg-thumb\{position:absolute;left:0;top:0;border-radius:10px;background:var\(--surface\)/.test(flat));
+  ok('H2 썸 CSS(움직이는 선택 표시)', /\.seg-thumb\{position:absolute;left:0;top:0;border-radius:var\(--r-sm\);background:var\(--surface\)/.test(flat));
   ok('H3 썸은 동작 줄이기에서 멈춘다', /@media\(prefers-reduced-motion:reduce\)\{ \.wstep\.is-active\{animation:none!important\} \.seg-thumb,\.rail-dots i\{transition:none!important\}/.test(flat));
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="mypage"]'));
   await sleep(260);
@@ -220,7 +220,7 @@ async function run() {
   ok('K8 기기 신뢰 30일을 숨기지 않는다', /30일 동안 다시 로그인하지 않아요/.test($('#settingsSheet').textContent) &&
     !/실제 인증 문자는 보내지 않아요/.test($('#settingsSheet').textContent));
   ok('K9 설정 줄은 54px·헤어라인 구분선', /\.set-row\{[^}]*min-height:54px;[^}]*border-bottom:1px solid var\(--divider\)/.test(flat));
-  ok('K10 설정 목록은 한 덩어리 경계', /\.set-list\{background:var\(--surface\);border:1px solid var\(--line-strong\);border-radius:16px;overflow:hidden\}/.test(flat));
+  ok('K10 설정 목록은 한 덩어리 경계', /\.set-list\{background:var\(--surface\);border:1px solid var\(--line-strong\);border-radius:var\(--r-md\);overflow:hidden\}/.test(flat));
   ok('K11 설정은 Escape 순서표에 들어 있다', (STYLE + HTML).indexOf("'#settingsSheet'") > -1);
 
   click(gear);
