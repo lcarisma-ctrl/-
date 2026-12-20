@@ -1,0 +1,228 @@
+{
+ "375_01_start": {
+  "w": "375",
+  "screen": "01_start",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_02_home": {
+  "w": "375",
+  "screen": "02_home",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_03_teachers": {
+  "w": "375",
+  "screen": "03_teachers",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_04_mypage": {
+  "w": "375",
+  "screen": "04_mypage",
+  "diffPct": 0.1865,
+  "diffPx": 2272,
+  "bbox": [
+   192,
+   1302,
+   557,
+   1321
+  ],
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_05_book_sheet1": {
+  "w": "375",
+  "screen": "05_book_sheet1",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_06_book_sheet2": {
+  "w": "375",
+  "screen": "06_book_sheet2",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "375_07_book_sheet3": {
+  "w": "375",
+  "screen": "07_book_sheet3",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 750,
+  "height": 1624,
+  "dpr2": true
+ },
+ "390_01_start": {
+  "w": "390",
+  "screen": "01_start",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_02_home": {
+  "w": "390",
+  "screen": "02_home",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_03_teachers": {
+  "w": "390",
+  "screen": "03_teachers",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_04_mypage": {
+  "w": "390",
+  "screen": "04_mypage",
+  "diffPct": 0.1726,
+  "diffPx": 2272,
+  "bbox": [
+   207,
+   1302,
+   572,
+   1321
+  ],
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_05_book_sheet1": {
+  "w": "390",
+  "screen": "05_book_sheet1",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_06_book_sheet2": {
+  "w": "390",
+  "screen": "06_book_sheet2",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "390_07_book_sheet3": {
+  "w": "390",
+  "screen": "07_book_sheet3",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 780,
+  "height": 1688,
+  "dpr2": true
+ },
+ "1280_01_start": {
+  "w": "1280",
+  "screen": "01_start",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_02_home": {
+  "w": "1280",
+  "screen": "02_home",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_03_teachers": {
+  "w": "1280",
+  "screen": "03_teachers",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_04_mypage": {
+  "w": "1280",
+  "screen": "04_mypage",
+  "diffPct": 0.0555,
+  "diffPx": 2272,
+  "bbox": [
+   1087,
+   1548,
+   1452,
+   1567
+  ],
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_05_book_sheet1": {
+  "w": "1280",
+  "screen": "05_book_sheet1",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_06_book_sheet2": {
+  "w": "1280",
+  "screen": "06_book_sheet2",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "1280_07_book_sheet3": {
+  "w": "1280",
+  "screen": "07_book_sheet3",
+  "diffPct": 0.0,
+  "diffPx": 0,
+  "bbox": null,
+  "width": 2560,
+  "height": 1600,
+  "dpr2": true
+ },
+ "_note": "before = v139(109ecd0) index.html 캡처(375·390·1280 × 7화면, DPR2), after = v140. 04_mypage 의 차이는 푸터 버전 글자(v139→v140) 영역뿐."
+}

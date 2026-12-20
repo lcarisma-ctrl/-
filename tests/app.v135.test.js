@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v139 — 신규 가입 알림·쿠폰 시연 저장소 분리 + 잔여 시연 노출 차단 (v134 이어서)
+ * 똑똑쌤 v140 — 신규 가입 알림·쿠폰 시연 저장소 분리 + 잔여 시연 노출 차단 (v134 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v135.test.js
  *
  * v134 에서 실제 신규 가입 계정·고객 화면의 시연 환자 데이터는 빈 상태로 바꿨지만, 기기에 공용으로
@@ -11,8 +11,8 @@
  *   3) 기록 > 회차 기록의 '일지 쓰기' 하위 탭 정적 시연 폼 — 고객 화면 노출 여부 점검
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v139)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
- *   · v137 은 CSS 를 한 글자도 늘리지 않았다(v134 와 같은 537,021자) · v138 은 모서리 토큰 수렴으로 540,176자(+2,990) · v139 파랑 별칭 통합으로 540,153자(−23). v129 C3 의 'scrollbar-gutter:stable 2개'는
+ *   · 버전 표기(v140)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · v137 은 CSS 를 한 글자도 늘리지 않았다(v134 와 같은 537,021자) · v138 은 모서리 토큰 수렴으로 540,176자(+2,990) · v140 파랑 별칭 통합으로 540,153자(−23). v129 C3 의 'scrollbar-gutter:stable 2개'는
  *     중복 선언이 아니라 CSS 주석 안의 같은 글자열이었다 — 주석 표기만 'scrollbar-gutter stable' 로 바꿔
  *     선언 1개(길이 동일)로 정리했다.
  *   · 실제 신규 가입(__TT_DEVTOOLS__ 없음, existing=false)을 마치면 알림 0건 · 헤더/내 정보 벨 배지 숨김 ·
@@ -152,19 +152,19 @@ async function signupFlow(ctx, name, phone) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v139', metaVer === 'v139', metaVer);
-  ok('A2 템플릿도 v139', /<meta name="app-version" content="v139">/.test(TPL));
-  ok('A3 마이페이지 푸터 v139', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v139</.test(HTML));
-  ok('A4 설정 시트 v139', /id="setVer98">똑똑쌤 v139 ·/.test(HTML));
+  ok('A1 meta v140', metaVer === 'v140', metaVer);
+  ok('A2 템플릿도 v140', /<meta name="app-version" content="v140">/.test(TPL));
+  ok('A3 마이페이지 푸터 v140', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v140</.test(HTML));
+  ok('A4 설정 시트 v140', /id="setVer98">똑똑쌤 v140 ·/.test(HTML));
   ok('A5 화면에 옛 표기(v134) 남지 않음', !/똑똑쌤 v134/.test(HTML) && !/똑똑쌤 v134/.test(TPL));
 
-  /* ── B. CSS 예산·정적 계약 (v138 은 CSS 를 늘리지 않았다 · v139 는 −23자) ───────── */
+  /* ── B. CSS 예산·정적 계약 (v138 은 CSS 를 늘리지 않았다 · v140 는 −23자) ───────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 15000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
-  ok('B5 v139 CSS — v138 540,176자 − 23자(파랑 별칭 정리·주석/공백 정리) = 540,153자', STYLE.length === 540153, STYLE.length);
+  ok('B5 v140 CSS — v139 540,153자 − 392자(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 539,761자', STYLE.length === 539761, STYLE.length);
   ok('B6 v129 C3 — scrollbar-gutter:stable 선언은 1개(주석 표기와 분리, 데스크톱 1024+ 블록 안)', (STYLE.slice(0, STYLE.indexOf('@media')).match(/scrollbar-gutter/g) || []).length === 0 &&
     (STYLE.match(/scrollbar-gutter:stable/g) || []).length === 1 && /scrollbar-gutter stable \*\/\.app\{scrollbar-gutter:stable\}/.test(STYLE),
     (STYLE.match(/scrollbar-gutter:stable/g) || []).length);
@@ -408,7 +408,7 @@ async function signupFlow(ctx, name, phone) {
   ok('F4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
   ok('F5 고객센터 번호는 그대로(대표님 지시로 미변경) — 010-9218-8577 / 031-919-8577', /010-9218-8577/.test(HTML) && /031-919-8577/.test(HTML));
   const qaGate = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
-  ok('F6 qa_gate.py 스위트 목록에 app.v139.test.js 등록', /"app\.v139\.test\.js"/.test(qaGate) && /"app\.v134\.test\.js"/.test(qaGate));
+  ok('F6 qa_gate.py 스위트 목록에 app.v140.test.js 등록', /"app\.v140\.test\.js"/.test(qaGate) && /"app\.v134\.test\.js"/.test(qaGate));
   const design = fs.readFileSync(path.join(__dirname, '..', 'DESIGN-v136.md'), 'utf8');
   ok('F7 DESIGN-v136.md — 원인(seedNotifs·couponStore 6건/2장)·분리(realSignup134)·기존 계약·캡처 기록',
     /seedNotifs/.test(design) && /couponStore/.test(design) && /realSignup134/.test(design) && /freshAfterSignup134/.test(design) &&
@@ -420,7 +420,7 @@ async function signupFlow(ctx, name, phone) {
     fs.existsSync(shotDir) && shots.every((f) => fs.existsSync(path.join(shotDir, f)) && fs.statSync(path.join(shotDir, f)).size > 1000),
     shots.filter((f) => !fs.existsSync(path.join(shotDir, f))));
 
-  console.log('\n=== v139 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v140 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

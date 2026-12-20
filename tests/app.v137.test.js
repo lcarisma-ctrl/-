@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v139 — 원격 CI 실패 2건 복구(v56 D1 · v125 K3) · 뮤즈 v135 디자인 구조 감사 문서 (v136 이어서)
- * 실행: cd tests && /workspace/.tools/node20/bin/node app.v139.test.js
+ * 똑똑쌤 v140 — 원격 CI 실패 2건 복구(v56 D1 · v125 K3) · 뮤즈 v135 디자인 구조 감사 문서 (v136 이어서)
+ * 실행: cd tests && /workspace/.tools/node20/bin/node app.v140.test.js
  *
  * v135·v136 원격 QA 런이 실패한 두 항목을 고치고, 뮤즈 피드백(id 98)을 실측 감사 문서로 남긴 판이다.
  * v137은 화면·CSS 를 바꾸지 않았고(v136 CSS 537,186자 그대로), 버전 표기와 아래 두 결함만 정리했다.
- * v138에서 모서리 토큰 수렴(+2,990자)으로 CSS 는 540,176자가 됐고, v139 파랑 별칭 통합으로 540,153자(여유 17,847)가 됐다(이 스위트 B1 갱신).
+ * v138에서 모서리 토큰 수렴(+2,990자)으로 CSS 는 540,176자가 됐고, v140 파랑 별칭 통합으로 540,153자(여유 17,847)가 됐다(이 스위트 B1 갱신).
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v139) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v136) 없음.
+ *   · 버전 표기(v140) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v136) 없음.
  *   · D1(v56): <style> 한 줄 압축 뒤에도 :root 블록을 중괄호 짝으로 꺼내 --divider 가
  *     v128 토큰 var(--v7x-line)(#E7EBF1) 하나로 정의되고 라이트 단일(color-scheme:light, 다크 없음)임을 확인.
  *   · K3(v125): 일지 머리 '펼치기' 버튼(.f106-t)과 왼쪽 정렬 규칙이 있고,
@@ -33,14 +33,14 @@ function ok(name, cond, extra) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v139', /<meta name="app-version" content="v139">/.test(HTML));
-ok('A2 템플릿도 v139', /<meta name="app-version" content="v139">/.test(TPL));
-ok('A3 마이페이지 푸터 v139', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v139</.test(HTML));
-ok('A4 설정 시트 v139', /id="setVer98">똑똑쌤 v139 ·/.test(HTML));
+ok('A1 meta v140', /<meta name="app-version" content="v140">/.test(HTML));
+ok('A2 템플릿도 v140', /<meta name="app-version" content="v140">/.test(TPL));
+ok('A3 마이페이지 푸터 v140', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v140</.test(HTML));
+ok('A4 설정 시트 v140', /id="setVer98">똑똑쌤 v140 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v136) 남지 않음', !/똑똑쌤 v136/.test(HTML) && !/똑똑쌤 v136/.test(TPL));
 
 /* ── B. CSS 예산·라이트 단일·--divider (v56 D1 복구) ──────────────── */
-ok('B1 CSS 예산 — v139 540,153자(v138 540,176 − 23 · 상한 558,000 · 여유 17,847)', STYLE.length === 540153 && STYLE.length <= 558000, STYLE.length);
+ok('B1 CSS 예산 — v140 539,761자(v139 540,153 − 392 · 상한 558,000 · 여유 18,239)', STYLE.length === 539761 && STYLE.length <= 558000, STYLE.length);
 ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
 ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
 (function () {
@@ -104,7 +104,7 @@ ok('E5 단일 파일 구조 유지(템플릿 → index.html)', fs.existsSync(pat
 ok('E6 qa_gate.py 스위트 목록에 app.v137.test.js · app.v136.test.js 등록',
   /"app\.v137\.test\.js"/.test(QAGATE) && /"app\.v136\.test\.js"/.test(QAGATE) && /"app\.v135\.test\.js"/.test(QAGATE));
 
-console.log('\n=== v139 정적 감사: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+console.log('\n=== v140 정적 감사: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
 if (fails.length) {
   console.log('FAILURES:');
   fails.forEach((f) => console.log(' - ' + f));
