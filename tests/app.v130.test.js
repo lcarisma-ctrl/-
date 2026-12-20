@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v140 — 레거시 CSS 예산 정리 · 320 좁은 화면 미세 마감 (v129 이어서)
+ * 똑똑쌤 v141 — 레거시 CSS 예산 정리 · 320 좁은 화면 미세 마감 (v129 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v130.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v140)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
- *   · v140 CSS 정리 — 죽은 선택자(존재하지 않는 클래스/ID)·뒤 규칙이 덮는 중복·같은 :root 중복·같은 규칙 중복을
- *     지워 CSS 552,362 → 537,225자(15,137자 감량). v140 추가분(+742자) 포함 537,967자. 쓰이는 규칙(동적 클래스 t90-* · h83-band · v129 PC 헤더)은 그대로.
+ *   · 버전 표기(v141)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · v141 CSS 정리 — 죽은 선택자(존재하지 않는 클래스/ID)·뒤 규칙이 덮는 중복·같은 :root 중복·같은 규칙 중복을
+ *     지워 CSS 552,362 → 537,225자(15,137자 감량). v141 추가분(+742자) 포함 537,967자. 쓰이는 규칙(동적 클래스 t90-* · h83-band · v129 PC 헤더)은 그대로.
  *   · 320 좁은 화면 — 상시 안내 카드(#notifPin129)의 고객센터 전화번호가 '010-' 에서 끊기지 않게 .n129-tel nowrap.
  *   · 정책 불변(가격·환불·dry_run·단일 파일 구조).
  */
@@ -70,17 +70,17 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v140', metaVer === 'v140', metaVer);
-  ok('A2 템플릿도 v140', /<meta name="app-version" content="v140">/.test(TPL));
-  ok('A3 마이페이지 푸터 v140', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v140</.test(HTML));
-  ok('A4 설정 시트 v140', /id="setVer98">똑똑쌤 v140 ·/.test(HTML));
+  ok('A1 meta v141', metaVer === 'v141', metaVer);
+  ok('A2 템플릿도 v141', /<meta name="app-version" content="v141">/.test(TPL));
+  ok('A3 마이페이지 푸터 v141', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</.test(HTML));
+  ok('A4 설정 시트 v141', /id="setVer98">똑똑쌤 v141 ·/.test(HTML));
 
   /* ── B. CSS 예산·감량·정리 계약 ──────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 15000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length, [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 180개 이하(새 미디어 블록을 늘리지 않는다)', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
-  /* v140 모서리 토큰 수렴(+2,990자)을 반영해 540,500 이하 — 11,500자 이상 감량 유지(상한 558,000·여유 15,000 계약은 B1) */
-  ok('B4 v140 CSS 11,500자 이상 감량 유지(552,362 → 540,500 이하)', STYLE.length <= 540500, STYLE.length);
+  /* v141 모서리 토큰 수렴(+2,990자)을 반영해 540,500 이하 — 11,500자 이상 감량 유지(상한 558,000·여유 15,000 계약은 B1) */
+  ok('B4 v141 CSS 11,500자 이상 감량 유지(552,362 → 540,500 이하)', STYLE.length <= 540500, STYLE.length);
   ok('B5 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
 
   // 죽은 토큰 — 정리 뒤 CSS에서 완전히 사라진 선택자(없는 클래스·ID)
@@ -134,7 +134,7 @@ function bootedLogin(w, doc, role) {
   ok('E3 단일 파일 구조(템플릿 → index.html) 그대로', fs.existsSync(path.join(__dirname, '..', 'src', 'app.template.html')) && fs.existsSync(path.join(__dirname, '..', 'index.html')));
   ok('E4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
 
-  console.log('\n=== v140 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v141 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

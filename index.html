@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v140">
+<meta name="app-version" content="v141">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1201,7 +1201,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v140</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v141</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 공지사항·이용 가이드·자주 묻는 질문·약관으로.
            v127 · 고객센터는 바로 위 '고객센터 · 문의' 카드 하나로 두고, 중복이던 링크는 '공지사항'으로 바꿨다. -->
@@ -3656,6 +3656,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <span class="toss86-badge">테스트 결제</span>
               </div>
               <p class="toss86-sub">카드사와 할부를 고르고 약관에 동의하면 토스 결제창이 열려요. 할부는 '일시불'도 선택이에요. 테스트 키라 실제 금액은 청구되지 않아요.</p>
+              <p class="toss86-sub" id="tossBankNotice" hidden></p>
               <div class="toss86-mount" id="tossPayMethods"></div>
               <div class="toss86-mount" id="tossAgreement"></div>
               <p class="toss86-err" id="tossError" role="alert" hidden></p>
@@ -3730,6 +3731,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
         <p class="pinfo93-line"><b>서비스 제공 기간</b><span id="bookInfoTerm93">예약 확정일로부터 30일 이내 1회 60분 방문 완료</span></p>
         <p class="pinfo93-line"><b>취소·환불</b><span id="bookInfoRefund93">방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가</span></p>
+        <p class="pinfo93-line" id="bookInfoBankNotice141" hidden><b>결제 수단</b><span id="bookInfoBankNoticeText141"></span></p>
       </section>
 
       <!-- v89 · 안내는 한 줄로 접어 둔다(기본 접힘) — 펼치면 전체 안내 -->
@@ -4279,7 +4281,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v140 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v141 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4308,7 +4310,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-leave-close117 aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="leaveTitle117">회원 탈퇴</h2>
-      <p class="sheet-desc" id="leaveDesc117">탈퇴하면 이 기기에 저장된 예약·회차권·일지·상담 기록과 서버에 접수된 예약·지원서·문자 알림 기록이 함께 삭제돼요. 삭제는 되돌릴 수 없어요.</p>
+      <p class="sheet-desc" id="leaveDesc117">탈퇴하면 이 기기에 저장된 예약·회차권·일지·상담 기록과 서버에 접수된 예약·지원서·문자 알림 기록이 함께 삭제돼요. 결제·취소 기록은 전자상거래법에 따라 5년 보관해요(마스킹된 주문 기록). 삭제는 되돌릴 수 없어요.</p>
       <p class="cf98-note">결제한 회차권의 남은 횟수와 환불은 고객센터(031-919-8577)로 문의해 주세요.</p>
       <div class="set-form" id="leaveOtpForm117" hidden>
         <label for="leavePhone117">휴대폰 번호</label>
@@ -10941,17 +10943,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* v51 · 표기 한 곳을 화면 코드에서도 같은 이름으로 쓴다(모델 안팎이 같은 객체). */
   var TtFmt = TtModel.fmt;
 
-  /* ===================================================================
-     v23 · 저장소 어댑터(StorageAdapter)
-     ─ 화면 코드는 TtStorage 한 곳만 본다. 지금은 localStorage(SafeStorage) 구현체.
-     ─ 서버(L1)로 옮길 때는 remote 어댑터를 만들어 TtStorage.use()로 갈아 끼우면
-       화면·계산 코드는 그대로 둔다(기존 동작 100% 호환).
-     ─ 계약(계약 문서: API-CONTRACT.md §2):
-         kind: 'local' | 'memory' | 'remote'
-         available() → bool, getRaw(key) → string|null, setRaw(key, text) → bool,
-         get(key, dflt) → 값, set(key, value) → bool, remove(key) → bool, keys() → string[]
-       값은 JSON으로 직렬화해 저장한다(문자열 키·값만 쓰는 저장소 공통 규칙).
-     =================================================================== */
+  /* v23 · 저장소 어댑터(StorageAdapter) */
   var TtStorage = (function () {
     var ADAPTER_VERSION = 'ttokttok.storage.v23';
 
@@ -11176,19 +11168,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   } catch (e) {}
 
-  /* ===================================================================
-     v32 · 빈 상태 · 로딩 · 오류 · 입력 보존 공통 UI (TtUI)
-     ─ 화면마다 흩어져 있던 빈 상태를 한 곳(PRESETS)에 모아
-       「짧은 제목 + 한 줄 설명 + 다음 행동 CTA」 구조로 통일한다.
-     ─ 로딩: 실제로 기다리는 구간(결제·일지 저장·사진 처리·백업 파일 읽기/복원·
-       인쇄·목록 다시 불러오기)에만 같은 모양의 로딩 블록과 버튼 잠금(busy)을 건다.
-     ─ 오류: 원인 문구 + 「다시 시도」 버튼. 재시도는 onRetry(key)로 등록한 함수를
-       그대로 다시 부른다(성공하면 alert/오류 블록을 지운다).
-     ─ 입력 보존: 저장·제출이 실패하거나 화면이 다시 그려져도 폼 값이 남도록
-       draft 스냅샷을 저장소 어댑터(TtStorage)에 둔다.
-     ─ <style>은 건드리지 않는다(디자인 토큰 정리는 v35 범위). 기존 클래스
-       (empty·empty-v7·btn·fine)와 인라인 스타일만 쓴다.
-     =================================================================== */
+  /* v32 · 빈 상태 · 로딩 · 오류 · 입력 보존 공통 UI (TtUI) */
   var TtUI = (function () {
     var VERSION = 'v32';
 
@@ -12524,15 +12504,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
   ];
 
-  /* ===================================================================
-     v116 · 대표(운영자) 프로필 + 샘플 선생님 프로필
-     ─ 대표님이 사진·활동 시간·소개 최종 문구를 보내 주시면 **아래 TT_OWNER116 한 곳만**
-       고치면 된다(화면·예약·관리자 편집이 모두 이 값을 읽는다).
-     ─ 관리자 콘솔에서 바꾼 값(활동 시간·소개·사진)은 이 기기에 저장되어 이 값보다 먼저 쓰인다.
-     ─ 없는 경력·자격·학력·평점은 만들지 않는다: 대표 프로필은 소개에 적힌 사실만,
-       샘플 프로필은 이름 옆 '샘플' 배지와 상세 '샘플 프로필' 안내로 구분하고 후기는 0건('리뷰 없음')으로 둔다.
-     ─ 사진은 아직 없다 — 앱 기본 아바타(일러스트)를 쓰고 사진 자리(photo)는 비워 둔다.
-     =================================================================== */
+  /* v116 · 대표(운영자) 프로필 + 샘플 선생님 프로필 */
   var TT_OWNER116 = {
     id: 'owner',                       /* 화면·예약이 쓰는 id — 바꾸지 않는다 */
     name: '임현수',
@@ -15448,7 +15420,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return row;
   }));
   function passById(id) {
-    return passes.filter(function (p) { return p.id === id; })[0] || null;
+    var hit = passes.filter(function (p) { return p.id === id; })[0] || null;
+    return (hit && ttPayIsLive() && Number(hit.price) > 0 && !ttPayAllowedPass141(hit.id)) ? null : hit;
   }
 
   /* ================= 예약 상태 ================= */
@@ -15545,14 +15518,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return true;
   }
 
-  /* ===================================================================
-     v53 · 여러 칸이 비었을 때 — 몇 곳인지 한눈에
-     ─ v52까지는 첫 오류 칸으로 초점을 옮기고 토스트에 그 칸의 문구 한 줄만 보였다.
-       결제처럼 네 곳이 동시에 비면 사용자는 첫 칸을 고친 뒤 다시 눌러야 나머지를 알았다.
-     ─ 단계(.wstep) 맨 위에 안내 상자를 두고, 비어 있는 칸의 이름을 버튼으로 세운다.
-       버튼을 누르면 그 칸으로 초점이 간다. 칸을 고치면 그 항목만 빠지고, 다 고치면 상자가 사라진다.
-     ─ role=alert · aria-live=assertive — 초점은 v52대로 첫 칸에 그대로 둔다(읽어 준다).
-     =================================================================== */
+  /* v53 · 여러 칸이 비었을 때 — 몇 곳인지 한눈에 */
   var TtFormAlert = (function () {
     var last = null;
     var noScrollOnce = false;
@@ -15994,6 +15960,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var guestMode86 = (role === 'guest');
     var list = passes.filter(function (p) {
       if (!openEval && p.id === 'eval') return false;
+      if (ttPayIsLive() && Number(p.price) > 0 && !ttPayAllowedPass141(p.id)) return false;
       if (guestMode86 && p.id !== 'p1' && p.id !== 'eval') return false;
       return true;
     });
@@ -16136,8 +16103,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var t = tier ? TT_FEES.config().loyalty[tier] : null;
     return { sessions: n, tier: tier, pct: t ? Number(t.pct) || 0 : 0, badge: t ? t.badge : '', label: t ? t.label : '' };
   }
-  function loyaltyDiscountFor(p) { if (!p || !(p.price > 0)) return 0; var li = loyaltyInfo(); return li.pct ? Math.round(p.price * li.pct) : 0; }
-  function couponDiscountFor(p) { var c = selectedCoupon(p); if (!c || !p) return 0; return Math.min(c.amount || 0, p.price); }
+  function loyaltyDiscountFor(p) { if (ttPayIsLive() || !p || !(p.price > 0)) return 0; var li = loyaltyInfo(); return li.pct ? Math.round(p.price * li.pct) : 0; }
+  function couponDiscountFor(p) { if (ttPayIsLive()) return 0; var c = selectedCoupon(p); if (!c || !p) return 0; return Math.min(c.amount || 0, p.price); }
   function discountFor(p) { return couponDiscountFor(p) + loyaltyDiscountFor(p); }
 
   function paidCoupons(p) {
@@ -16153,7 +16120,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var chips = $('#couponChips');
     if (!wrap || !chips) return;
     var p = passById(bk.passId);
-    var list = (!isGuestRole() && p && p.price > 0) ? paidCoupons(p) : [];
+    var list = (!ttPayIsLive() && !isGuestRole() && p && p.price > 0) ? paidCoupons(p) : [];
     if (!list.length) {
       wrap.hidden = true;
       chips.innerHTML = '';
@@ -16194,6 +16161,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ? '방문 24시간 전 100%(1회 복구) · 24시간 이내 1회 차감 · 잔여 회차는 정상가 공제 후 환불'
         : '방문 24시간 전 100% 환불 · 24시간 이내 50% · 방문 시각 이후 환불 불가';
     }
+    var bn1 = $('#bookInfoBankNotice141'), bt1 = $('#bookInfoBankNoticeText141');
+    if (bn1) { bn1.hidden = !ttPayNoticeOn(); if (bt1) bt1.textContent = ttPayNoticeOn() ? TT_PAY_BANK_NOTICE : ''; }
   }
   function updateTotal() {
     var p = passById(bk.passId);
@@ -16883,6 +16852,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   $('#payBtn').addEventListener('click', function () {
     if (paying) return;
     syncForm();
+    if (ttPayIsLive() && bk.passId !== 'eval' && !passById(bk.passId)) { showPayResult141('blocked', '지금은 결제할 수 없는 상품이에요.', TT_BLOCK141, ''); toast(TT_BLOCK141); return; }
     var errs = [];
     if (bk.name.length < 2) errs.push('f-bookName');
     if (digits(bk.phone).length < 9) errs.push('f-bookPhone');
@@ -16976,13 +16946,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function completeBooking() {
     if (v32ForceBookingError) { v32ForceBookingError = false; throw new Error('접수 저장 실패(검증용 시뮬레이션)'); }
+    if (ttPayIsLive() && bk.passId !== 'eval' && !passById(bk.passId)) { showPayResult141('blocked', '지금은 결제할 수 없는 상품이에요.', TT_BLOCK141, ''); return null; }
     /* v86 · 비회원 예약은 회원 계정(시연 데이터)을 건드리지 않고 따로 보관한다. */
     if (role === 'guest') return completeGuestBooking86(!!window.__ttokttokToss86);
     var toss86 = window.__ttokttokToss86 || null;
+    var live86 = !!(toss86 && toss86.live === true && toss86.approved === true);
+    if (live86) {
+      var dupB = (account.bookings || []).filter(function (b) { return b && (b.no === toss86.orderId || b.tossOrderId === toss86.orderId); })[0];
+      if (dupB) { showPayResult141('already_done', '이미 결제가 완료된 주문이에요.', '예약번호 ' + dupB.no + '으로 접수돼 있어요.', '주문번호 ' + toss86.orderId); return dupB.no; }
+    }
     if (!passById(bk.passId) || (bk.passId === 'eval' && !freeAssessmentOpen())) bk.passId = defaultBookingPass();
     var p = passById(bk.passId);
     /* v14 · 예약번호는 저장된 기존 예약과 겹치지 않게 발급한다. */
-    var no = TtModel.generateReservationId(account.bookings);
+    var no = live86 ? String(toss86.orderId) : TtModel.generateReservationId(account.bookings);
     var listTotal = p.price;
     var usedCoupon = selectedCoupon(p);
     var couponAmt = usedCoupon ? Math.min(usedCoupon.amount || 0, listTotal) : 0;
@@ -17024,8 +17000,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         amountDiscount: discount,
         /* v79 · 테스트 '미입금'은 가상계좌 대기로 접수한다(관리자 화면 입금 대기 배지). */
         paymentStatus: toss86 ? 'paid' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? 'unpaid' : 'paid'),
-        payMethod: toss86 ? '토스페이먼츠(테스트)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌' : (total === 0 ? '무료' : bk.pay)),
-        tossTest: toss86 ? { paymentKey: toss86.paymentKey || '', orderId: toss86.orderId || '', amount: toss86.amount || total, at: nowTs } : undefined,
+        payMethod: toss86 ? (live86 ? '토스페이먼츠' : '토스페이먼츠(테스트)') : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌' : (total === 0 ? '무료' : bk.pay)),
+        tossTest: (toss86 && !live86) ? { paymentKey: toss86.paymentKey || '', orderId: toss86.orderId || '', amount: toss86.amount || total, at: nowTs } : undefined,
+        tossLive: live86 ? tossLiveInfo141(toss86) : undefined,
+        serverId: live86 ? (toss86.intakeId || undefined) : undefined,
         testSeed: TEST_MODE ? true : undefined,
         /* v59 · 결제·확정 시점의 동의 기록을 예약에 붙여 둔다(문서 버전·시각·선택 2항목) */
         consent: consentSnapshot(),
@@ -17072,7 +17050,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       listAmount: listTotal,
       discount: discount,
       coupon: usedCoupon ? usedCoupon.title : '',
-      method: total === 0 ? '무료' : (toss86 ? '토스페이먼츠(테스트)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌(입금 대기)' : bk.pay)),
+      method: total === 0 ? '무료' : (toss86 ? (live86 ? '토스페이먼츠' : '토스페이먼츠(테스트)') : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌(입금 대기)' : bk.pay)),
+      orderId: live86 ? toss86.orderId : undefined, receiptUrl: live86 ? (toss86.receiptUrl || '') : undefined,
       status: (TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? 'unpaid' : 'paid'
     }));
     if (usedCoupon) {
@@ -17116,7 +17095,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ['담당 선생님', bk.teacherId ? teacherName(bk.teacherId) : '추천 배정 (평가 후 확정)'],
       ['방문 지역', regionText],
       ['회차권', p.name],
-      ['결제 금액', won(total) + (total > 0 ? ' · ' + (toss86 ? '토스페이먼츠 테스트 결제(실제 청구 없음)' : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌 입금 대기' : bk.pay)) : '')]
+      ['결제 금액', won(total) + (total > 0 ? ' · ' + (toss86 ? (live86 ? '토스페이먼츠 결제 완료' : '토스페이먼츠 테스트 결제(실제 청구 없음)') : ((TEST_MODE && TEST_PAY_BRANCH === 'unpaid') ? '가상계좌 입금 대기' : bk.pay)) : '')]
     ];
     if (remaining !== null) rows.push(['회차권 잔여', remaining + '회 (첫 방문 1회 차감)']);
     /* v59 · 동의서는 한 장으로 끝났는지·언제 했는지를 완료 화면에 남긴다 */
@@ -17133,7 +17112,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $('#doneSummary').innerHTML = rows.map(function (r) {
       return '<div class="sum-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>';
     }).join('') + '<div class="sum-row" id="doneServerRow"><span>서버 접수</span><b id="doneServerVal">전송 중…</b></div>';
-    try {
+    if (live86) {
+      var svL = $('#doneServerVal'); if (svL) svL.textContent = '접수 완료' + (toss86.intakeId ? ' · ' + toss86.intakeId : '');
+      try { var rbL = (account.bookings || []).filter(function (x) { return x && x.no === no; })[0] || account.bookings[0]; if (rbL) { rbL.serverId = toss86.intakeId || ''; rbL.serverStatus = 'received'; rbL.serverSyncedAt = TtModel.nowIso(); saveAccount(); } } catch (eLS) {}
+    } else try {
       TT_INTAKE.sendBooking({
         name: bk.name, phone: bk.phone, region: (bk.province + ' ' + bk.district).trim(),
         symptoms: (bk.syms || []).join(', '), wishTime: bk.dateIso ? (bk.dateLabel + ' ' + bk.time) : '',
@@ -21129,14 +21111,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '</div>';
   }
 
-  /* ===================================================================
-     v93 · 선생님 일정 — 월간 달력(예약·대기·휴무 점) + 그날 상세 + 예약·마감 통합
-     ─ 달력: 이전·다음 달 이동, 오늘로 돌아오기. 날짜를 누르면 달력 바로 아래에 그날 상세.
-     ─ 점: 예약(청록) · 대기(호박) · 휴무(빈 원). 색만으로 구분하지 않도록 범례·aria-label에 함께 적는다.
-     ─ 상세: 그날 대기 요청(수락·거절) + 확정 방문(체크인·방문 시작·종료·일지) + 마감.
-     ─ 마감: 날짜 통소 휴무(규칙 예외일과 동기화) 또는 정기 스케줄의 시간대별 마감.
-       고객 예약 화면(renderSlots)에 즉시 반영되고, 이미 잠힌 예약은 건드리지 않는다.
-     =================================================================== */
+  /* v93 · 선생님 일정 — 월간 달력(예약·대기·휴무 점) + 그날 상세 + 예약·마감 통합 */
   var calCursor = null;
   var calDate = '';
 
@@ -25148,7 +25123,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="sum-row"><span>판매·제공</span><b>똑똑쌤</b></div>' +
         '<div class="sum-row"><span>금액</span><b>' + won(90000) + ' <span class="fine">VAT 포함 · 회당</span></b></div>' +
         '<div class="sum-row"><span>서비스 제공 기간</span><b>예약 확정일로부터 30일 이내 1회 60분 방문 완료</b></div>' +
-        '<div class="sum-row"><span>제공 방법</span><b>선생님이 가정으로 방문</b></div>';
+        '<div class="sum-row"><span>제공 방법</span><b>선생님이 가정으로 방문</b></div>' + (ttPayNoticeOn() ? '<div class="sum-row" id="productBankRow141"><span>결제 수단</span><b>' + esc(TT_PAY_BANK_NOTICE) + '</b></div>' : '');
     }
     var det = $('#productDetail93');
     if (det) det.innerHTML = productRows93();
@@ -25645,7 +25620,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (opts && typeof opts === 'object' && opts.phone && (opts.token || opts.code)) {
       return TT_ACCT117.serverDelete(opts).then(function (server) {
         var removed = ttWipeLocal98();
-        try { window.__ttokttokWipe98 = { removed: removed, at: Date.now(), server: { id: server.id || '', total: server.total || 0, via: server.via || '' } }; } catch (e) {}
+        try { window.__ttokttokWipe98 = { removed: removed, at: Date.now(), server: { id: server.id || '', total: server.total || 0, via: server.via || '', legalRetention: server.legalRetention || null } }; } catch (e) {}
         return { ok: true, removed: removed, server: server };
       });
     }
@@ -29254,7 +29229,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       items: [
         '<b>수집 항목</b> 이름·연락처·방문 주소·불편 부위, 결제 수단의 끝 4자리와 유효기간.',
         '<b>이용 목적</b> 방문 매칭, 일정 안내, 회복 일지와 고객 리포트 제공.',
-        '<b>보유 기간</b> 앱에서 회원 탈퇴하면 이 기기에 저장된 기록과 서버에 접수된 예약·지원서·알림 기록을 즉시 파기하며, 전화·이메일로 요청한 경우 접수 후 30일 안에 파기합니다. 전자 영수증은 관계 법령에 따라 5년 보관합니다.',
+        '<b>보유 기간</b> 앱에서 회원 탈퇴하면 이 기기에 저장된 기록과 서버에 접수된 예약·지원서·알림 기록을 즉시 파기하며, 전화·이메일로 요청한 경우 접수 후 30일 안에 파기합니다. 결제·취소 기록은 전자상거래법에 따라 5년 보관합니다(마스킹된 주문 기록).',
         '<b>제3자 제공</b> 담당 선생님에게 방문에 필요한 최소 정보만 전달하고, 고객 리포트는 이용자가 직접 공유합니다.',
         '<b>전문 안내</b> <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침 전문</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 전체 내용을 확인할 수 있습니다.'
       ]
@@ -29490,6 +29465,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       dateIso: bk.dateIso || '', dateLabel: bk.dateLabel || '', dateDay: bk.dateDay || '', time: bk.time || '',
       passId: bk.passId || '', name: bk.name || '', phone: bk.phone || '',
       pay: bk.pay || '', couponId: bk.couponId || '',
+      payTotal86: Number(bk.payTotal86) || 0, orderId86: bk.orderId86 || '', payKind141: bk.payKind141 || '',
       agree: !!(bookAgree && bookAgree.checked)
     };
   }
@@ -29554,6 +29530,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     bk.couponId = d.couponId || '';
+    bk.payTotal86 = Number(d.payTotal86) || 0; bk.orderId86 = d.orderId86 || ''; bk.payKind141 = d.payKind141 || '';
     if (bookAgree) bookAgree.checked = !!d.agree;
     syncProvinceChips();
     renderDates(); renderSlots(); renderPasses(); renderCouponChips(); updateTotal();
@@ -29912,18 +29889,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   })();
   try { window.__ttokttokInput = TtInput; } catch (e) {}
 
-  /* ===================================================================
-     v39 · 성능·첫 화면 (TtPerf)
-     ─ 부팅 렌더를 두 단계로 나눈다. ① 지금 보이는 화면(시작 게이트와 그 뒤의 홈)에
-       필요한 것만 동기로 그려 첫 페인트·DOMContentLoaded를 앞당기고, ② 탭·시트 뒤에
-       있는 화면(선생님 목록·예약·일지·내 정보·알림·선생님 모드·운영자)은 첫 페인트 뒤
-       유휴 시간에 그린다. 데이터·이벤트 바인딩·동작은 이전과 같다.
-     ─ 화면을 여는 동작(showTab·open*)은 예전처럼 그 자리에서 다시 그리고, 유휴 렌더가
-       끝나기 전에 열어도 결과가 같다(렌더는 같은 상태에서 다시 계산된다).
-     ─ requestIdleCallback 이 없는 환경(jsdom 단위 테스트)은 setTimeout(0) 한 번에 모두
-       그린다 — "부팅 직후 화면이 이미 다 그려져 있다"는 기존 검증 계약을 지킨다.
-     ─ __ttokttokBooted 는 모든 렌더가 끝난 뒤에 true 가 된다(기존 E2E 대기 지점 유지).
-     =================================================================== */
+  /* v39 · 성능·첫 화면 (TtPerf) */
   var TtPerf = (function () {
     var VERSION = 'v39';
     var BUDGET_MS = 6;
@@ -31774,15 +31740,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }, 60000);
   } catch (e) {}
 
-  /* ===================================================================
-     v59 · ① 방문 전 전자 동의서 · ② 방문 확인서(영수증) · ③ 말로 쓰는 30초 일지
-     ─ 법적 경계
-       · 진단·처방·치료 표현 금지 — 동의서는 '서비스 범위 안내'이지 치료 동의가 아니다.
-       · 민감정보(건강·기능 상태)는 **기본 꺼짐인 별도 체크**로만 받고, 철회 방법을 화면에 둔다.
-       · 음성은 브라우저 인식 결과(글자)만 받는다 — 오디오 원본·파일을 만들지도 저장하지도 않는다.
-       · 확인서는 세금계산서·현금영수증이 아니라는 고지를 종이에도 남긴다.
-     ─ 숫자(90,000/70,000원·22.2%·D+3·15일/말일)는 건드리지 않는다.
-     =================================================================== */
+  /* v59 · ① 방문 전 전자 동의서 · ② 방문 확인서(영수증) · ③ 말로 쓰는 30초 일지 */
 
   /* ── ① 전자 동의서 ─────────────────────────────────────────── */
   var CONSENT_VERSION = 'consent.v1';
@@ -32319,15 +32277,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   try { renderConsentCard(); } catch (e) {}
   try { renderVoice(); } catch (e) {}
 
-  /* ===================================================================
-     v60 · ④ 재활 목표 3개 · ⑤ '왜 이 선생님인지' 근거 · ⑥ 전화 예약 콜백 큐
-     ─ 법적 경계
-       · 목표 점수·달성률은 **기록 요약**이다. 진단·처방·치료 효과 표현 금지.
-       · 추천 근거는 프로필 사실(지역·전문분야·경력·후기·재방문)만 보여 준다.
-       · 콜백은 이름·번호·선호 시간·짧은 메모만 이 기기에 저장하고,
-         실제 전화·문자 발송은 하지 않는다(큐만 관리).
-     ─ 정책 숫자(90,000/70,000원·22.2%·D+3·15일/말일)는 건드리지 않는다.
-     =================================================================== */
+  /* v60 · ④ 재활 목표 3개 · ⑤ '왜 이 선생님인지' 근거 · ⑥ 전화 예약 콜백 큐 */
   var GOAL_KEY = 'ttokttok_goals_v1';
   var CALLBACK_KEY = 'ttokttok_callbacks_v1';
   var goalStore = null;
@@ -34591,16 +34541,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   })();
   try { window.__ttSeg82 = TT_SEG82; } catch (e) {}
 
-  /* ===================================================================
-     v88 · 구역 탭 — "모든 페이지가 너무 스크롤 많은 것보다는 버튼형, 슬라이드,
-     한눈에 보는 구조로"(2026-12-08 20:33 대표님 지시).
-
-     화면 구조(두 열·카드 순서)는 그대로 두고, 고른 구역의 섹션만 보여 준다.
-     - 구역 정의: MAP[key].groups[tab] = 섹션 선택자 목록
-     - 잠근 구역은 class s88-off(display:none!important)로 접는다
-     - 탭 버튼은 data-s88="key:tab" — role=tab / aria-selected 동기화
-     - v89: 고른 구역을 이 기기에 기억한다(새로 고쳐도 마지막 구역, 12시간)
-     =================================================================== */
+  /* v88 · 구역 탭 — "모든 페이지가 너무 스크롤 많은 것보다는 버튼형, 슬라이드, */
   var SEG88 = (function () {
     var MAP = {
       /* v99 · 홈은 3단으로 짧아져 구역 탭이 없다 — 남은 구역은 그대로 보이게 둔다 */
@@ -35127,15 +35068,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }, 90);
   }, true);
 
-  /* ===================================================================
-     v104 · 문자(SMS) 실서비스 알림 — 1단계 연동 엔진 (실발송 금지 게이트)
-     ─ 경로: 이 앱 → 국내 고정 IP 서버(49.247.132.133) /api/notify/send → 솔라피
-       서버에만 키가 있고 브라우저에는 비밀값을 두지 않는다.
-     ─ 모드: demo(시연)·test(점검)에서는 **어떤 경우에도 전송하지 않고** 큐에 기록만 한다.
-       live는 운영 전환 플래그(window.__TTSMS_LIVE === true)와 대표님 확인이 있을 때만.
-     ─ 트리거: 실제 운영 이벤트(예약 접수·배정·확정·변경·취소, 채팅 오프라인 묶음,
-       관리자 즉시 알림)에서만 큐에 들어간다. 화면 렌더·미리보기는 큐를 만들지 않는다.
-     =================================================================== */
+  /* v104 · 문자(SMS) 실서비스 알림 — 1단계 연동 엔진 (실발송 금지 게이트) */
   var TT_SMS104 = (function () {
     var BASE = (typeof TT_AUTH !== 'undefined' && TT_AUTH && TT_AUTH.config && TT_AUTH.config.base) || 'https://49-247-132-133.sslip.io';
     var ADMIN_PHONE = '010-9218-8577';
@@ -35600,7 +35533,65 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var TOSS86_DOC_KEY = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
   var TOSS86_KEY_LS = 'ttokttok_toss_client_key_v1';
   var GUEST86_KEY = 'ttokttok_guest_bookings_v1';
-  var T86 = { phase: 'idle', widgets: null, amount: -1, error: '', promise: null, orderName: '' };
+  var T86 = { phase: 'idle', widgets: null, amount: -1, error: '', promise: null, orderName: '', paying: false };
+  var TT_PAY_BANK_NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
+  var TT_PAY_CONFIG = { mode: 'test', apiBase: 'https://49-247-132-133.sslip.io', liveClientKey: 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG', testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm', allowedPasses: ['p1', 'p10'], cardReviewNotice: true };
+  var TT_BLOCK141 = '실결제 기간에는 1회권(90,000원)만 결제할 수 있어요.';
+  function ttPayIsLive() { try { return String(TT_PAY_CONFIG.mode || 'test').toLowerCase() === 'live'; } catch (e) { return false; } }
+  function ttPayNoticeOn() { return ttPayIsLive() && TT_PAY_CONFIG.cardReviewNotice === true; }
+  function ttPayAllowedPass141(id) { return !ttPayIsLive() || String(id) === 'eval' || TT_PAY_CONFIG.allowedPasses.indexOf(String(id)) !== -1; }
+  var TT_PAY = (function () {
+    var B = String(TT_PAY_CONFIG.apiBase).replace(/\/$/, ''), inf = {}, dn = {}, st = { o: 0, c: 0, b: 0 };
+    function M(c, x) { var e = new Error(c); e.code = c; if (x) for (var k in x) e[k] = x[k]; return e; }
+    function errorText(e) {
+      var c = String((e && e.code) || ''), s = Number(e && e.status) || 0;
+      if (c === 'confirm_timeout' || c === 'toss_timeout' || s === 504) return '결제가 아직 확인되지 않았어요. 잠시 뒤 다시 시도해 주세요. 주문번호는 그대로예요.';
+      if (c === 'amount_mismatch') return '결제 금액을 확인하지 못해 확정하지 않았어요.';
+      if (c === 'network' || c === 'order_timeout') return '결제 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+      if (c === 'confirm_in_progress') return '결제 승인을 확인하고 있어요. 잠시만 기다려 주세요.';
+      if (c === 'pay_disabled' || c === 'pay_not_configured') return '지금은 카드 결제를 잠시 받지 않아요.';
+      if (c === 'toss_error') return '카드 결제가 완료되지 않았어요. 금액은 청구되지 않았어요.';
+      return '결제를 마치지 못했어요. 다시 시도해 주세요.';
+    }
+    function req(path, body, ms, tc) {
+      var f = window.fetch; if (typeof f !== 'function') return Promise.reject(M('network'));
+      var ctrl = null; try { if (window.AbortController) ctrl = new window.AbortController(); } catch (e) {}
+      var o = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), cache: 'no-store' };
+      if (ctrl) o.signal = ctrl.signal;
+      var oid = (body && body.orderId) || '';
+      return new Promise(function (ok, no) {
+        var end = false, tm = setTimeout(function () { if (end) return; end = true; try { if (ctrl) ctrl.abort(); } catch (e) {} no(M(tc || 'confirm_timeout', { timeout: true, orderId: oid })); }, ms);
+        Promise.resolve().then(function () { return f.call(window, B + path, o); }).then(function (r) {
+          if (end) return;
+          var s = Number(r && r.status) || 0;
+          return Promise.resolve().then(function () { return (r && r.json) ? r.json() : {}; }).catch(function () { return {}; }).then(function (d) {
+            if (end) return; end = true; clearTimeout(tm);
+            d = (d && typeof d === 'object') ? d : {};
+            if (s >= 200 && s < 300 && d.ok === true) { ok(d); return; }
+            if (s === 504 || d.error === 'toss_timeout') { no(M('toss_timeout', { status: s || 504, orderId: oid, body: d })); return; }
+            no(M(String(d.error || ('http_' + s)), { status: s, body: d, tossCode: String(d.code || ''), orderId: oid }));
+          });
+        }).catch(function (e) { if (end) return; end = true; clearTimeout(tm); no(M('network', { orderId: oid })); });
+      });
+    }
+    function createOrder(p) { st.o += 1; return req('/api/pay/order', p || {}, 15000, 'order_timeout').then(function (d) { if (!d || !d.orderId) throw M('network'); return d; }); }
+    function confirm(p) {
+      p = p || {}; var k = String(p.paymentKey || ''), oid = String(p.orderId || ''), amt = Number(p.amount);
+      if (!oid || k.length < 6 || k.length > 200 || !(amt > 0) || Math.floor(amt) !== amt) return Promise.reject(M('bad_request', { orderId: oid }));
+      var key = oid + '|' + k + '|' + amt;
+      if (dn[oid]) { st.b += 1; return dn[oid].key === key ? Promise.resolve(dn[oid].result) : Promise.reject(M('order_already_used', { orderId: oid })); }
+      if (inf[oid]) { st.b += 1; return inf[oid].key === key ? inf[oid].promise : Promise.reject(M('confirm_in_progress', { orderId: oid })); }
+      st.c += 1;
+      var pr = req('/api/pay/confirm', { paymentKey: k, orderId: oid, amount: amt }, 25000, 'confirm_timeout').then(function (d) {
+        if (!d || d.status !== 'DONE') throw M('toss_error', { orderId: oid });
+        if (d.amount != null && Number(d.amount) !== amt) throw M('amount_mismatch', { orderId: oid });
+        dn[oid] = { key: key, result: d }; delete inf[oid]; return d;
+      }).catch(function (e) { delete inf[oid]; if (e && e.orderId == null) e.orderId = oid; throw e; });
+      inf[oid] = { key: key, promise: pr }; return pr;
+    }
+    return { createOrder: createOrder, confirm: confirm, errorText: errorText, state: function () { return { base: B, inflight: Object.keys(inf).length, done: Object.keys(dn).length, orderCalls: st.o, confirmCalls: st.c, confirmBlocked: st.b }; } };
+  })();
+  try { window.__ttokttokPay141 = { config: TT_PAY_CONFIG, pay: TT_PAY, isLive: ttPayIsLive, noticeOn: ttPayNoticeOn, notice: TT_PAY_BANK_NOTICE, allowedPassId: ttPayAllowedPass141, key: function () { return tossKey86(); } }; } catch (e) {}
 
   /* ---- 비회원 예약 보관(회원 계정·시연 데이터와 분리) ---- */
   function readGuest86() {
@@ -35626,7 +35617,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var k = '';
     try { k = new URLSearchParams(location.search).get('tosskey') || ''; } catch (e) {}
     if (!k) { try { k = localStorage.getItem(TOSS86_KEY_LS) || ''; } catch (e) {} }
-    if (!/^(test|live)_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TOSS86_DOC_KEY;
+    if (ttPayIsLive()) return /^test_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k) ? k : TT_PAY_CONFIG.liveClientKey;
+    if (!/^(test|live)_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TT_PAY_CONFIG.testClientKey;
     return k;
   }
   function tossIsTest86() { return /^test_/.test(tossKey86()); }
@@ -35703,6 +35695,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         T86.amount = total;
         T86.phase = 'ready';
         card.hidden = false;
+        var bn0 = $('#tossBankNotice'); if (bn0) { bn0.hidden = !ttPayNoticeOn(); if (!bn0.hidden) bn0.textContent = TT_PAY_BANK_NOTICE; }
         var note = $('#tossPayNote'); if (note) note.hidden = false;
         tossHint112(true);
         var field = $('#f-pays'); if (field) field.hidden = true;
@@ -35722,6 +35715,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function tossReset86() {
     T86.phase = 'idle'; T86.widgets = null; T86.amount = -1; T86.error = ''; T86.promise = null;
     var card = $('#tossPayCard'); if (card) card.hidden = true;
+    var bn0 = $('#tossBankNotice'); if (bn0) bn0.hidden = true;
+    T86.paying = false;
     tossHint112(false);
     var note = $('#tossPayNote'); if (note) note.hidden = true;
     var field = $('#f-pays'); if (field) field.hidden = false;
@@ -35736,7 +35731,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var p = passById(bk.passId) || passById('p1') || { name: '1:1 방문 운동 60분 지도', price: 90000, sessions: 1 };
     var total = Math.max(0, Number(p.price) || 0);
     var toss = hasToss ? (window.__ttokttokToss86 || null) : null;
+    var live86 = !!(toss && toss.live === true && toss.approved === true);
     var no = (toss && toss.orderId) || TtModel.generateReservationId([]);
+    if (live86) {
+      var dupG = readGuest86().filter(function (g) { return g && (g.no === toss.orderId || g.tossOrderId === toss.orderId); })[0];
+      if (dupG) { showPayResult141('already_done', '이미 결제가 완료된 주문이에요.', '예약번호 ' + dupG.no + '으로 접수돼 있어요.', '주문번호 ' + toss.orderId); return dupG.no; }
+      total = Number(toss.amount) || total;
+    }
     var nowTs = TtModel.nowIso();
     guestSave86({
       no: no, name: bk.name || '', phone: bk.phone || '',
@@ -35745,9 +35746,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       passId: p.id || 'p1', passName: p.name || '', amount: total,
       province: bk.province || '', district: bk.district || '',
       symptomCodes: TtModel.symptomCodesOf(bk.syms || []),
-      payMethod: toss ? '토스페이먼츠(테스트)' : (total === 0 ? '무료' : '비회원 접수(결제 전)'),
+      payMethod: toss ? (live86 ? '토스페이먼츠' : '토스페이먼츠(테스트)') : (total === 0 ? '무료' : '비회원 접수(결제 전)'),
       paymentStatus: toss ? 'paid' : 'unpaid',
-      tossTest: toss ? { paymentKey: toss.paymentKey || '', orderId: toss.orderId || '', amount: toss.amount || total } : null,
+      tossTest: (toss && !live86) ? { paymentKey: toss.paymentKey || '', orderId: toss.orderId || '', amount: toss.amount || total } : null,
+      tossLive: live86 ? tossLiveInfo141(toss) : undefined,
+      serverId: live86 ? (toss.intakeId || '') : undefined,
       createdAt: nowTs
     });
 
@@ -35757,15 +35760,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ['방문 지역', (bk.province + ' ' + bk.district).trim() || '-'],
       ['방문 주소', bk.address || '-'],
       ['상품', (p.id === 'eval' ? '첫 방문 평가 (무료)' : '1:1 방문 운동 60분 지도') + (total > 0 ? ' · ' + won(total) + ' (VAT 포함)' : '')],
-      ['결제', toss ? '토스페이먼츠 테스트 결제 · 실제 청구 없음' : (total === 0 ? '무료' : '결제 전(비회원 접수)')],
+      ['결제', live86 ? '토스페이먼츠 결제 완료' : (toss ? '토스페이먼츠 테스트 결제 · 실제 청구 없음' : (total === 0 ? '무료' : '결제 전(비회원 접수)'))],
       ['예약자', (bk.name || '-') + ' · ' + fmtPhone86(bk.phone)]
     ];
+    if (live86) rows.push(['서버 접수', '접수 완료' + (toss.intakeId ? ' · ' + toss.intakeId : '')]);
     var sum = $('#doneSummary');
     if (sum) sum.innerHTML = rows.map(function (r) {
       return '<div class="sum-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
     }).join('') + '<div class="toss86-done" id="toss86DoneNote">' +
-      (toss ? '<b>테스트 결제예요.</b> 토스페이먼츠 테스트 키로 결제창만 확인했고, 실제 카드 청구·승인은 없었어요.' :
-        '비회원으로 접수했어요. 선생님 배정을 위해 곧 연락드릴게요.') + '</div>';
+      (live86 ? '<b>결제가 완료됐어요.</b> 토스페이먼츠 승인과 예약 접수가 끝났어요.' :
+        (toss ? '<b>테스트 결제예요.</b> 토스페이먼츠 테스트 키로 결제창만 확인했고, 실제 카드 청구·승인은 없었어요.' :
+          '비회원으로 접수했어요. 선생님 배정을 위해 곧 연락드릴게요.')) + '</div>';
 
     var dt = $('#doneTracker');
     if (dt) dt.innerHTML = '<div class="mtk86"><span>접수</span><i aria-hidden="true"></i><span>선생님 배정</span><i aria-hidden="true"></i><span>방문 확정</span></div>' +
@@ -35791,8 +35796,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var sc = $('#screen-booking'); if (sc) sc.classList.remove('has-total');
     clearBookingDraft();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-    toast(toss ? '토스 테스트 결제로 예약을 접수했어요. 실제 청구는 없어요.' : (total === 0 ? '무료 방문 평가 예약이 접수됐어요.' : '비회원 예약이 접수됐어요.'));
-    try { window.__ttokttokGuest86 = { saved: true, no: no, total: total, toss: !!toss }; } catch (e) {}
+    toast(live86 ? '결제가 완료되고 예약이 접수됐어요.' : (toss ? '토스 테스트 결제로 예약을 접수했어요. 실제 청구는 없어요.' : (total === 0 ? '무료 방문 평가 예약이 접수됐어요.' : '비회원 예약이 접수됐어요.')));
+    try { window.__ttokttokGuest86 = { saved: true, no: no, total: total, toss: !!toss, live: live86, intakeId: live86 ? (toss.intakeId || '') : '' }; } catch (e) {}
     return no;
   }
   function fmtPhone86(v) {
@@ -35802,15 +35807,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return String(v || '-');
   }
 
+  var PASS_ORDER141_KEY = 'ttokttok_pass_order_v1';
+  function readPassOrder141() { try { var o = JSON.parse(SafeStorage.getItem(PASS_ORDER141_KEY) || 'null'); return (o && o.orderId) ? o : null; } catch (e) { return null; } }
+  function savePassOrder141(o) { try { SafeStorage.setItem(PASS_ORDER141_KEY, JSON.stringify(o)); } catch (e) {} }
+  function tossLiveInfo141(t) { return { orderId: t.orderId || '', paymentKey: t.paymentKey || '', amount: Number(t.amount) || 0, status: t.status || 'DONE', method: t.method || '', easyPay: t.easyPay || '', approvedAt: t.approvedAt || '', receiptUrl: t.receiptUrl || '', intakeId: t.intakeId || '' }; }
+  function tossPayErr86(code) {
+    var h = { NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월(일시불 포함)을 모두 선택한 뒤 다시 눌러 주세요.', PAY_PROCESS_CANCELED: '결제를 취소했어요. 다시 시도할 수 있어요.', PAY_PROCESS_ABORTED: '결제가 중단되었어요. 다시 시도해 주세요.', REJECT_CARD_COMPANY: '카드사가 결제를 거절했어요. 다른 카드로 시도해 주세요.' }[code] || '결제 수단을 고르고 약관에 동의했는지 확인해 주세요. 계속되면 잠시 뒤 다시 시도해 주세요.';
+    return h + ((code === 'REJECT_CARD_COMPANY' && ttPayNoticeOn()) ? ' ' + TT_PAY_BANK_NOTICE : '');
+  }
+  function showPayResult141(state, title, body, sub) {
+    var b = $('#bookError');
+    if (b) { b.innerHTML = '<div class="toss86-fail" id="payResult141" data-state="' + esc(String(state || '')) + '"><b>' + esc(title) + '</b><p>' + esc(body) + '</p>' + (sub ? '<p class="toss86-fail-n">' + esc(sub) + '</p>' : '') + '</div>'; b.hidden = false; }
+  }
+  function payState141(err) {
+    var c = String((err && err.code) || ''), s = Number(err && err.status) || 0;
+    var to = c === 'toss_timeout' || c === 'confirm_timeout' || c === 'network' || s === 504;
+    return { state: to ? 'timeout' : (c === 'amount_mismatch' ? 'mismatch' : 'failed'),
+      title: to ? '결제가 아직 확인되지 않았어요.' : (c === 'amount_mismatch' ? '결제 금액을 확인하지 못해 확정하지 않았어요.' : '결제를 확정하지 못했어요.'),
+      body: TT_PAY.errorText(err) + ((c === 'toss_error' && err && err.tossCode === 'REJECT_CARD_COMPANY' && ttPayNoticeOn()) ? ' ' + TT_PAY_BANK_NOTICE : ''), code: c };
+  }
+
   /* ---- 결제 결과(?payment=success|fail) 처리 ---- */
   function tossReturn86() {
     var ps;
     try { ps = new URLSearchParams(location.search); } catch (e) { return false; }
     var res = ps.get('payment');
     if (res !== 'success' && res !== 'fail') return false;
-    var keepV = ps.get('v');
+    var keepV = ps.get('v'), failOid = ps.get('orderId') || '', passOrder = readPassOrder141();
     try { history.replaceState(null, '', location.origin + location.pathname + (keepV ? '?v=' + encodeURIComponent(keepV) : '')); } catch (e) {}
 
+    if (ttPayIsLive() && res === 'fail' && passOrder && String(passOrder.orderId) === String(failOid)) {
+      try { window.__ttokttokV97.passResult141('failed', { orderId: passOrder.orderId, message: ps.get('message') || '결제가 취소되었거나 실패했어요.', code: ps.get('code') || 'PAY_FAIL' }); } catch (eP) {}
+      return true;
+    }
     showTab('booking', false);
     var d = null;
     try { d = TtUI.readDraft(BK_DRAFT_KEY, 24 * 60 * 60 * 1000); } catch (e) { d = null; }
@@ -35822,7 +35851,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var msg = ps.get('message') || '결제가 취소되었거나 실패했어요.';
       var box = $('#bookError');
       if (box) {
-        box.innerHTML = '<div class="toss86-fail"><b>결제가 끝나지 않았어요.</b><p>' + esc(msg) + (code ? ' (' + esc(code) + ')' : '') + '</p><p class="toss86-fail-n">입력한 내용은 그대로 남아 있어요. 결제 수단을 다시 고르고 시도해 주세요.</p></div>';
+        box.innerHTML = '<div class="toss86-fail"><b>결제가 끝나지 않았어요.</b><p>' + esc(msg) + (code ? ' (' + esc(code) + ')' : '') + '</p>' + ((ttPayIsLive() && code === 'REJECT_CARD_COMPANY' && ttPayNoticeOn()) ? '<p>' + esc(TT_PAY_BANK_NOTICE) + '</p>' : '') + '<p class="toss86-fail-n">입력한 내용은 그대로 남아 있어요. 결제 수단을 다시 고르고 시도해 주세요.</p></div>';
         box.hidden = false;
       }
       toast('결제가 취소되었어요. 다시 시도할 수 있어요.');
@@ -35830,9 +35859,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return true;
     }
 
-    var amount = Number(ps.get('amount') || 0);
-    var orderId = ps.get('orderId') || '';
-    var paymentKey = ps.get('paymentKey') || '';
+    var amount = Number(ps.get('amount') || 0), orderId = ps.get('orderId') || '', paymentKey = ps.get('paymentKey') || '';
+    /* v141 실결제(live) — 클라이언트 금액 대조만으로 완료하지 않고 서버 승인(DONE) 뒤에만 완료 */
+    if (ttPayIsLive()) return tossLiveReturn141((passOrder && String(passOrder.orderId) === String(orderId)) ? passOrder : null, paymentKey, orderId, amount, d);
+
     var expect = Number((d && (d.payTotal86 || (passById(d.passId) || {}).price)) || 0);
     if (!paymentKey || !orderId || amount <= 0 || amount !== expect) {
       goStep(4);
@@ -35844,11 +35874,70 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { window.__ttokttokToss86State = { phase: 'return_mismatch', amount: amount, expect: expect, orderId: orderId }; } catch (e) {}
       return true;
     }
-
     window.__ttokttokToss86 = { paymentKey: paymentKey, orderId: orderId, amount: amount, at: Date.now() };
     try { window.__ttokttokToss86State = { phase: 'return_success', amount: amount, orderId: orderId }; } catch (e) {}
-    /* 금액이 맞으면 예약을 만든다 — 게스트는 completeBooking이 비회원 경로로 보낸다. */
     try { completeBooking(); } catch (e) { try { showBookingError(e); } catch (e2) {} }
+    return true;
+  }
+
+  function tossLiveReturn141(po, pk, oid, amount, d) {
+    var isPass = !!po, expect = isPass ? (Number(po.amount) || 0) : Number((d && d.payTotal86) || bk.payTotal86 || (passById((d && d.passId) || bk.passId) || {}).price || 0);
+    if (isPass) { try { window.__ttokttokV97.openPass(); } catch (e) {} } else goStep(3);
+    if (isPass && po.done) { try { window.__ttokttokV97.passResult141('done', { orderId: oid }); } catch (e00) {} return true; }
+    if (!pk || !oid || !(amount > 0) || amount !== expect) {
+      if (isPass) { try { window.__ttokttokV97.passResult141('mismatch', { orderId: oid, message: '결제 금액을 확인하지 못해 확정하지 않았어요.' }); } catch (e1) {} return true; }
+      showPayResult141('mismatch', '결제 금액을 확인하지 못해 확정하지 않았어요.', '결제 요청 금액 ' + won(expect) + ' · 돌아온 금액 ' + won(amount), '주문번호 ' + (oid || '-') + ' · 금액이 다르면 결제를 확정하지 않습니다.');
+      return true;
+    }
+    if (isPass) { try { window.__ttokttokV97.passResult141('confirming', { orderId: oid }); } catch (e2) {} }
+    else showPayResult141('confirming', '결제를 확인하고 있어요…', '카드를 닫지 마세요. 잠시만 기다려 주세요.', '주문번호 ' + oid);
+    TT_PAY.confirm({ paymentKey: pk, orderId: oid, amount: amount }).then(function (res) {
+      if (!res || res.ok !== true || res.status !== 'DONE') { var e = new Error('confirm_not_done'); e.code = 'toss_error'; throw e; }
+      if (isPass) {
+        savePassOrder141({ orderId: oid, amount: Number(res.amount) || amount, passId: 'p10', done: true, at: Date.now() });
+        try { window.__ttokttokV97.completePassPayment141({ orderId: oid, amount: Number(res.amount) || amount, method: res.method || '', approvedAt: res.approvedAt || '', receiptUrl: res.receiptUrl || '' }); } catch (e3) {}
+        try { window.__ttokttokToss86State = { phase: 'live_pass_done', orderId: oid, status: 'DONE' }; } catch (e4) {}
+        return;
+      }
+      window.__ttokttokToss86 = { paymentKey: pk, orderId: oid, amount: Number(res.amount) || amount, at: Date.now(), approved: true, live: true, status: 'DONE', method: res.method || '', easyPay: res.easyPay || '', approvedAt: res.approvedAt || '', receiptUrl: res.receiptUrl || '', intakeId: res.intakeId || '' };
+      try { window.__ttokttokToss86State = { phase: 'live_done', orderId: oid, amount: amount, intakeId: res.intakeId || '' }; } catch (e5) {}
+      try { completeBooking(); } catch (e6) { try { showBookingError(e6); } catch (e7) {} }
+    }).catch(function (err) {
+      var st = payState141(err);
+      if (isPass) { try { window.__ttokttokV97.passResult141(st.state, { orderId: oid, message: st.body, code: st.code }); } catch (e8) {} try { window.__ttokttokToss86State = { phase: 'live_pass_' + st.state, orderId: oid }; } catch (e9) {} }
+      else { showPayResult141(st.state, st.title, st.body, '주문번호 ' + oid + '은(는) 그대로 남아 있어요. 잠시 뒤 다시 결제하거나 고객센터로 연락해 주세요.'); try { window.__ttokttokToss86State = { phase: 'live_' + st.state, orderId: oid, code: st.code }; } catch (e10) {} toast(st.title); }
+    });
+    return true;
+  }
+  function tossBookPayLive141(total) {
+    if (T86.paying) return true;
+    T86.paying = true;
+    var btn = $('#payBtn'); try { TtUI.busy(btn, '결제창 여는 중…'); } catch (e) {}
+    var p = passById(bk.passId) || {};
+    if (!p.id) { T86.paying = false; try { TtUI.idle(btn); } catch (e1) {} showPayResult141('blocked', '지금은 결제할 수 없는 상품이에요.', TT_BLOCK141, ''); return true; }
+    var oid = TtModel.generateReservationId(role === 'guest' ? readGuest86() : (account.bookings || []));
+    bk.orderId86 = oid; bk.payTotal86 = total; bk.payKind141 = 'booking'; try { saveBookingDraft(); } catch (e2) {}
+    TT_PAY.createOrder({ orderId: oid, passId: p.id, amount: total, kind: 'booking', name: String(bk.name || '').slice(0, 40), phone: digits(bk.phone || ''), region: String((bk.province + ' ' + bk.district + ' ' + (bk.address || '')).trim()).slice(0, 120), symptoms: (bk.syms || []).join(', ').slice(0, 120), wishTime: bk.dateIso ? (bk.dateLabel + ' ' + bk.time) : '', dateIso: bk.dateIso || '', time: bk.time || '', localNo: oid, note: String(bk.address || '').slice(0, 200) }).then(function (resp) {
+      var o2 = String((resp && resp.orderId) || oid), amt = Number(resp && resp.amount) || total;
+      bk.orderId86 = o2; bk.payTotal86 = amt; try { saveBookingDraft(); } catch (e3) {}
+      return tossLoad86().then(function (TP) {
+        if (!TP) throw new Error('SDK_NOT_READY');
+        var req = { orderId: o2, orderName: '1:1 방문 운동 60분 지도', successUrl: tossBase86() + '?payment=success', failUrl: tossBase86() + '?payment=fail' };
+        if (bk.name) req.customerName = String(bk.name).slice(0, 100);
+        var ph = digits(bk.phone || ''); if (ph.length >= 8 && ph.length <= 15) req.customerMobilePhone = ph;
+        var prep = (T86.amount === amt) ? Promise.resolve() : Promise.resolve(T86.widgets.setAmount({ currency: 'KRW', value: amt }));
+        T86.amount = amt;
+        return prep.then(function () { return T86.widgets.requestPayment(req); });
+      });
+    }).then(function () { T86.paying = false; try { TtUI.idle(btn); } catch (e4) {} }).catch(function (err) {
+      T86.paying = false; try { TtUI.idle(btn); } catch (e5) {}
+      var code = String((err && (err.code || err.message)) || 'PAY_REQUEST_FAILED');
+      var known = ['NEED_CARD_PAYMENT_DETAIL', 'PAY_PROCESS_CANCELED', 'PAY_PROCESS_ABORTED', 'REJECT_CARD_COMPANY'];
+      var human = known.indexOf(code) !== -1 ? tossPayErr86(code) : TT_PAY.errorText(err);
+      var title = code === 'NEED_CARD_PAYMENT_DETAIL' ? '결제 정보를 마저 골라 주세요.' : (known.indexOf(code) !== -1 ? '결제창을 열지 못했어요.' : '결제를 시작하지 못했어요.');
+      showPayResult141(code === 'NEED_CARD_PAYMENT_DETAIL' ? 'need_detail' : 'order_failed', title, human, (bk.orderId86 ? '주문번호 ' + bk.orderId86 + ' · ' : '') + '입력한 내용은 그대로 남아 있어요.');
+      toast(human);
+    });
     return true;
   }
 
@@ -35918,6 +36007,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     tossReady: function () { return T86.phase === 'ready' && !!T86.widgets; },
     pay: function (total) {
       if (T86.phase !== 'ready' || !T86.widgets) return false;
+      if (ttPayIsLive()) return tossBookPayLive141(total);
       var btn = $('#payBtn');
       var orderId = TtModel.generateReservationId((role === 'guest' ? readGuest86() : (account.bookings || [])));
       bk.orderId86 = orderId;
@@ -35945,13 +36035,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }).catch(function (err) {
         var code = (err && (err.code || err.message)) || 'PAY_REQUEST_FAILED';
         try { TtUI.idle(btn); } catch (e2) {}
-        var human = {
-          /* v112 · 카드사만 고르고 할부(일시불)를 고르지 않으면 토스가 이 코드로 막는다 — 원인과 해결을 한 문장에. */
-          NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월(일시불 포함)을 모두 선택한 뒤 다시 눌러 주세요.',
-          PAY_PROCESS_CANCELED: '결제를 취소했어요. 다시 시도할 수 있어요.',
-          PAY_PROCESS_ABORTED: '결제가 중단되었어요. 다시 시도해 주세요.',
-          REJECT_CARD_COMPANY: '카드사가 결제를 거절했어요. 다른 카드로 시도해 주세요.'
-        }[code] || '결제 수단을 고르고 약관에 동의했는지 확인해 주세요. 계속되면 잠시 뒤 다시 시도해 주세요.';
+        var human = tossPayErr86(code);
         var box = $('#bookError');
         var needDetail = code === 'NEED_CARD_PAYMENT_DETAIL';
         if (box) {
@@ -36874,7 +36958,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   var TT97 = (function () {
     var PTS_KEY = 'ttokttok_points97_v1';
-    var ST = { method: 'transfer', done: false, idx: 0 };
+    var ST = { method: 'transfer', done: false, idx: 0, busy: false, confirming: false, state: '', fail: '', failOrder: '', lastOrder: '' };
 
     function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
     function won97(n) { return num(n) + '원'; }
@@ -37000,6 +37084,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function renderPassSheet() {
       var body = $('#pass97Body');
       if (!body) return;
+      if (ttPayIsLive()) {
+        var h = passRowsHtml(), N = TT97_PASS.name, P = num(TT97_PASS.points), W = num(TT97_PASS.price);
+        if (ST.done) h += '<div class="ps97-done" role="status" id="pass97Result" data-state="done">' + icon('check-circle') + '<span>' + esc(N) + ' 등록 완료 · ' + P + 'P 적립</span></div>' + (ST.lastOrder ? '<p class="ps97-note">주문번호 ' + esc(ST.lastOrder) + ' · 토스페이먼츠 결제 완료</p>' : '') + '<button class="btn btn-navy mt-14" type="button" id="ps97GoMypage">마이페이지에서 확인</button>';
+        else if (ST.confirming) h += '<div class="ps97-note" id="pass97Result" data-state="confirming" role="status">결제를 확인하고 있어요… 잠시만 기다려 주세요.</div>';
+        else h += '<p class="ps97-note">토스페이먼츠로 결제하면 승인 뒤 ' + N + ' ' + TT97_PASS.sessions + '회와 ' + P + 'P가 등록돼요.</p>' + (ttPayNoticeOn() ? '<p class="ps97-note" id="pass97BankNotice">' + esc(TT_PAY_BANK_NOTICE) + '</p>' : '') + (ST.fail ? '<div class="ps97-note" id="pass97Result" data-state="' + esc(ST.state || 'failed') + '" role="alert">' + esc(ST.fail) + (ST.failOrder ? ' (주문번호 ' + esc(ST.failOrder) + ')' : '') + '</div>' : '') + '<button class="btn btn-navy mt-14" type="button" id="ps97Buy">' + esc(N) + ' 결제하기 · ' + W + '원</button>';
+        body.innerHTML = h;
+        return;
+      }
       body.innerHTML = passRowsHtml() +
         (ST.done
           ? '<div class="ps97-done" role="status">' + icon('check-circle') +
@@ -37017,7 +37109,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             '<p class="ps97-note">가격을 낮추는 대신 고객에게만 5%를 포인트로 드려요. 선생님 수당은 회당 70,000원 그대로예요.</p>');
     }
     function openPassSheet() {
-      ST.done = false;
+      ST.done = false; ST.busy = false; ST.confirming = false; ST.state = ''; ST.fail = ''; ST.failOrder = '';
       renderPassSheet();
       var sheet = $('#pass97Sheet');
       if (sheet) { sheet.classList.add('is-open'); try { syncBodyState(); } catch (e) {} }
@@ -37031,7 +37123,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ST.method = m === 'consult' ? 'consult' : 'transfer';
       renderPassSheet();
     }
-    function buyPass() {
+    function buyPass(res) {
+      if (ttPayIsLive() && !res) { payPassLive141(); return; }
+      var lv = !!res, loid = lv ? String(res.orderId || '') : '';
       if (!Array.isArray(account.passes)) account.passes = [];
       if (!Array.isArray(account.receipts)) account.receipts = [];
       var today = todayIso();
@@ -37039,12 +37133,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       account.passes.unshift({
         id: 'pass97-' + Date.now(), userId: 'usr-demo', passId: TT97_PASS.passId, name: TT97_PASS.name,
         total: TT97_PASS.sessions, remaining: TT97_PASS.sessions,
-        purchased: today.replace(/-/g, '.'), expire: expire.replace(/-/g, '.'), status: 'active'
+        purchased: today.replace(/-/g, '.'), expire: expire.replace(/-/g, '.'), status: 'active',
+        orderId: lv ? loid : undefined
       });
       account.receipts.unshift({
-        id: 'pay97-' + Date.now(), no: 'TT-P10-' + today.replace(/-/g, ''),
-        date: today.replace(/-/g, '.'), item: TT97_PASS.name, amount: TT97_PASS.price,
-        method: ST.method === 'transfer' ? '계좌이체' : '상담 후 결제', status: 'paid'
+        id: 'pay97-' + Date.now(), no: (lv && loid) ? loid : ('TT-P10-' + today.replace(/-/g, '')), orderId: lv ? loid : undefined,
+        date: today.replace(/-/g, '.'), item: TT97_PASS.name, amount: lv ? (Number(res.amount) || TT97_PASS.price) : TT97_PASS.price,
+        method: lv ? '토스페이먼츠' : (ST.method === 'transfer' ? '계좌이체' : '상담 후 결제'),
+        approvedAt: lv ? String(res.approvedAt || '') : undefined, receiptUrl: lv ? String(res.receiptUrl || '') : undefined, status: 'paid'
       });
       saveAccount();
       var ps = pointsState();
@@ -37057,7 +37153,42 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { renderCustomerHeader(); } catch (e) {}
       try { renderHomeSummary(); } catch (e) {}
       renderAll();
-      try { toast(TT97_PASS.name + ' 등록 완료 · ' + num(TT97_PASS.points) + 'P 적립했어요.'); } catch (e) {}
+      try { toast(lv ? ('결제가 완료됐어요. ' + TT97_PASS.name + ' · ' + num(TT97_PASS.points) + 'P 적립했어요.') : (TT97_PASS.name + ' 등록 완료 · ' + num(TT97_PASS.points) + 'P 적립했어요.')); } catch (e) {}
+      if (lv) { try { window.__ttokttokPass97Live = { done: true, orderId: loid, remaining: TT97_PASS.sessions, points: ps.balance, at: Date.now() }; } catch (e2) {} }
+    }
+
+    function payPassLive141() {
+      if (ST.busy || ST.confirming) return;
+      ST.busy = true; ST.fail = ''; ST.failOrder = '';
+      var btn = $('#ps97Buy'); try { if (btn) { btn.disabled = true; btn.textContent = '결제창 여는 중…'; } } catch (e) {}
+      TT_PAY.createOrder({ passId: 'p10', amount: TT97_PASS.price, kind: 'pass' }).then(function (resp) {
+        var oid = String((resp && resp.orderId) || ''), amt = Number(resp && resp.amount) || TT97_PASS.price;
+        if (!oid) { var e0 = new Error('no_order'); e0.code = 'network'; throw e0; }
+        savePassOrder141({ orderId: oid, amount: amt, passId: 'p10', at: Date.now() }); ST.lastOrder = oid;
+        return tossLoad86().then(function (TP) {
+          if (!TP) throw new Error('SDK_NOT_READY');
+          return TP(tossKey86()).payment({ customerKey: TP.ANONYMOUS }).requestPayment({ orderId: oid, orderName: '똑똑쌤 10회권 · 방문 운동 60분 × 10회', successUrl: tossBase86() + '?payment=success', failUrl: tossBase86() + '?payment=fail', amount: { currency: 'KRW', value: amt } });
+        }).then(function () { ST.busy = false; try { renderPassSheet(); } catch (e1) {} });
+      }).catch(function (err) {
+        ST.busy = false; ST.fail = TT_PAY.errorText(err); ST.failOrder = ST.lastOrder || '';
+        if (/SDK_/.test(String((err && (err.code || err.message)) || ''))) ST.fail = '결제 모듈을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+        try { renderPassSheet(); } catch (e2) {}
+      });
+    }
+    function completePassPayment141(res) {
+      if (ST.done) return false;
+      res = res || {}; ST.confirming = false; ST.fail = ''; ST.failOrder = ''; ST.lastOrder = String(res.orderId || ''); ST.busy = false;
+      buyPass(res);
+      return true;
+    }
+    function passResult141(state, info) {
+      info = info || {}; ST.busy = false;
+      if (state === 'confirming') { ST.done = false; ST.confirming = true; ST.state = ''; ST.fail = ''; ST.failOrder = ''; ST.lastOrder = String(info.orderId || ''); }
+      else if (state === 'done') { ST.done = true; ST.confirming = false; ST.state = ''; ST.fail = ''; ST.failOrder = ''; ST.lastOrder = String(info.orderId || ''); }
+      else { ST.done = false; ST.confirming = false; ST.state = String(state || 'failed'); ST.fail = String(info.message || '결제를 확정하지 못했어요.'); ST.failOrder = ST.lastOrder = String(info.orderId || ''); }
+      try { var sh = $('#pass97Sheet'); if (sh && !sh.classList.contains('is-open')) { sh.classList.add('is-open'); syncBodyState(); } } catch (e) {}
+      renderPassSheet();
+      return true;
     }
 
     /* ---------- 마이페이지 ---------- */
@@ -37305,7 +37436,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return { render: renderAll, homeRail: renderHomeRail, mypage: renderMypage, tpHead: renderTpHead,
       people: renderPeople, cond: renderCond, openPass: openPassSheet, closePass: closePassSheet,
       setMethod: setMethod, buy: buyPass, points: pointBalance, pass: TT97_PASS, goRail: goRail,
-      addrSearch: openAddrSearch };
+      addrSearch: openAddrSearch, completePassPayment141: completePassPayment141, passResult141: passResult141 };
   })();
   try { window.__ttokttokV97 = TT97; } catch (e) {}
 
@@ -38622,15 +38753,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
 
 <script>
-/* ============================================================
-   v48 · 목록 로빙 탭인덱스(roving tabindex) + 인쇄 대상 표시
-   ─ 카드 8장이 모두 Tab 정지점이면 목록에 들어가려고 Tab을 8번 눌러야 했다.
-     이제 목록 전체가 정지점 1개: Tab 한 번으로 목록에 들어오고(마지막에 보던 카드),
-     ↑↓·Home/End로 카드를 옮기고, Tab 한 번으로 다음 칸(넓은 화면은 우측 프로필 열,
-     좁은 화면은 아래 안내문)으로 넘어간다.
-   ─ 인쇄: beforeprint에서 '가장 위에 열린 시트' 하나만 .is-print로 표시한다.
-     CSS(@media print)는 그 시트만 종이에 올리고 헤더·탭바·버튼은 숨긴다.
-   ============================================================ */
+/* v48 · 목록 로빙 탭인덱스(roving tabindex) + 인쇄 대상 표시 */
 (function () {
   var D = document, W = window;
   var list = D.getElementById('teacherList');
@@ -39603,18 +39726,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 })();
 </script>
 <script>
-/* ===================================================================
-   v106 · 긴 화면 접기 — 390px에서 목록·이력을 3~4개만 보여 주고 `더 보기`로 펼친다.
-
-   v105까지 남은 UI 규칙 R6(390px 문서 높이 1,200px 초과) 14화면은 전부 "목록이 길다"였다.
-   내용을 지우지 않고 화면에서만 감춘다(hidden). 431px 이상에서는 접지 않는다 —
-   한 화면에 다 들어가는 폭에서 굳이 한 번 더 누르게 만들지 않는다.
-
-   두 가지 모양만 쓴다.
-     list : 목록의 앞 n개만 남김 (아래에 `더 보기 (전체 N건)` 버튼을 붙인다)
-     card : 카드 머리(제목 줄)만 남김 (머리 오른쪽에 `펼치기` 버튼을 붙인다)
-   상태는 keys에 기억해서 화면을 다시 그려도(render) 펼친 채면 펼친 채로 둔다.
-   =================================================================== */
+/* v106 · 긴 화면 접기 — 390px에서 목록·이력을 3~4개만 보여 주고 `더 보기`로 펼친다. */
 (function () {
   var MAXW = 430;
   var open = {};
