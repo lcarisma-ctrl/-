@@ -149,7 +149,8 @@ async function run() {
     $('#adminSkelToggle [data-skel-opt="on"]').getAttribute('aria-checked') === 'false');
 
   /* ── 4) 스켈레톤 동작(켜면 자리를 잡고 채운다) ────────────────── */
-  w.__ttSkeleton.delay(90);
+  /* v139 · 지연 90ms는 느린 CI에서 sleep(30)보다 먼저 끝나 D15가 간헐 실패(0)했다 — 600ms로 늘려 대기 여유 확보 */
+  w.__ttSkeleton.delay(600);
   click($('[data-login="customer"]'));
   await sleep(300);
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
@@ -176,7 +177,7 @@ async function run() {
     $('#teacherList').getAttribute('style'));
   ok('D10b 예약한 높이는 카드 한 장의 실제 높이와 같다', realH === 197);
   ok('D11 불러오는 중을 낭독한다', /불러오는 중/.test($('#teacherNavLive').textContent), $('#teacherNavLive').textContent);
-  await sleep(180);
+  await sleep(650);
   ok('D12 지연 뒤 실제 카드로 채운다', $$('#teacherList .teacher').length === 14 && $$('#teacherList .is-skel').length === 0);
   ok('D13 채운 뒤 aria-busy 해제', $('#teacherList').getAttribute('aria-busy') === 'false');
   ok('D14 첫 카드 이름이 보인다', /박서준/.test($('#teacherList').textContent));
@@ -185,10 +186,11 @@ async function run() {
   click($('#teacherFilters [data-cat="stroke"]'));
   await sleep(30);
   ok('D15 필터 결과 수만큼 스켈레톤', $$('#teacherList .is-skel').length === 6, $$('#teacherList .is-skel').length);
-  await sleep(160);
+  await sleep(650);
   ok('D16 필터 뒤 실제 카드 6명', $$('#teacherList .teacher').length === 6, $$('#teacherList .teacher').length);
   click($('#teacherFilters [data-cat="all"]'));
   await sleep(160);
+  w.__ttSkeleton.delay(90);
 
   /* 끄면 곧바로 돌아온다 */
   w.__ttSkeleton.set(false);
@@ -285,14 +287,14 @@ async function run() {
   ok('F17 닫기 버튼도 열을 닫는다', b$('#teacherPane').hidden === true);
 
   /* 넓은 화면 스켈레톤: 프로필 열도 자리를 잡고 채운다 */
-  bw.__ttSkeleton.delay(90);
+  bw.__ttSkeleton.delay(600);
   bw.__ttSkeleton.set(true, { silent: true });
   b$$('#teacherList .teacher')[0].focus();
   key(b$$('#teacherList .teacher')[0], 'Enter');
   await sleep(30);
   ok('F18 프로필 열 스켈레톤', !!b$('#teacherPane .pane-skel') && b$('#teacherPane').getAttribute('aria-busy') === 'true');
   ok('F19 스켈레톤 중에도 열은 열려 있다', b$('#teacherPane').hidden === false);
-  await sleep(180);
+  await sleep(650);
   ok('F20 지연 뒤 실제 프로필', !b$('#teacherPane .pane-skel') && /박서준/.test(b$('#teacherPane').textContent));
   ok('F21 채운 뒤 aria-busy 해제', b$('#teacherPane').getAttribute('aria-busy') === 'false');
 
