@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v136">
+<meta name="app-version" content="v137">
 <!-- iOS 홈 화면 앱(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1201,7 +1201,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v136</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v137</span>
       </div>
       <!-- v100 · 맨 아래 작은 회색 글씨 한 줄 — 각각 공지사항·이용 가이드·자주 묻는 질문·약관으로.
            v127 · 고객센터는 바로 위 '고객센터 · 문의' 카드 하나로 두고, 중복이던 링크는 '공지사항'으로 바꿨다. -->
@@ -4279,7 +4279,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v136 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v137 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -39834,10 +39834,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     apply();
   }, true);
 
-  var timer = null, mo = null;
+  var timer = null, mo = null, maxTimer = null;
   function schedule() {
     if (timer) clearTimeout(timer);
-    timer = setTimeout(function () { timer = null; apply(); }, 90);
+    timer = setTimeout(function () { timer = null; if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; } apply(); }, 90);
+    /* v137 · DOM 변경이 잇달아 디바운스(90ms)를 계속 밀어내도 첫 요청 뒤 360ms 안에는 한 번 적용한다.
+       느린 실행 환경(CI)에서 일지 '펼치기' 버튼이 누락되던 간헐 실패(K3)를 막는다. */
+    if (!maxTimer) maxTimer = setTimeout(function () {
+      maxTimer = null;
+      if (applying) { schedule(); return; }
+      if (timer) { clearTimeout(timer); timer = null; }
+      apply();
+    }, 360);
   }
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);

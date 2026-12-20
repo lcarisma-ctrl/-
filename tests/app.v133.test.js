@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v136 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
+ * 똑똑쌤 v137 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v133.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v136)와 CSS 예산(558,000자 이하 · 여유 20,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · 버전 표기(v137)와 CSS 예산(558,000자 이하 · 여유 20,000자 이상 · @media 180개 이하 · 중괄호 균형).
  *   · 선생님 카드(목록 .t94c) 신뢰 줄 마지막 지표의 라벨(.t90-k)과 값(b)을 같은 왼쪽 기준선에 맞춘다 —
  *     `#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:flex-start;text-align:left}`.
  *     예전 규칙(`#teacherList .t94c .t90-i:last-child…text-align:right;align-items:flex-end`)보다
@@ -77,10 +77,10 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v136', metaVer === 'v136', metaVer);
-  ok('A2 템플릿도 v136', /<meta name="app-version" content="v136">/.test(TPL));
-  ok('A3 마이페이지 푸터 v136', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v136</.test(HTML));
-  ok('A4 설정 시트 v136', /id="setVer98">똑똑쌤 v136 ·/.test(HTML));
+  ok('A1 meta v137', metaVer === 'v137', metaVer);
+  ok('A2 템플릿도 v137', /<meta name="app-version" content="v137">/.test(TPL));
+  ok('A3 마이페이지 푸터 v137', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v137</.test(HTML));
+  ok('A4 설정 시트 v137', /id="setVer98">똑똑쌤 v137 ·/.test(HTML));
   ok('A5 옛 표기(v132) 남지 않음', !/똑똑쌤 v132/.test(HTML) && !/똑똑쌤 v132/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
@@ -90,18 +90,18 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
   ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
 
-  /* v136 · '첫 빈자리' 줄 정렬 보정 규칙 */
-  ok('B5 v136 규칙 존재 — 마지막 지표 라벨·값 왼쪽 기준선', STYLE.indexOf(V133_RULE) !== -1);
-  ok('B6 v136 규칙 본문은 정렬 두 선언뿐 — 글자 크기·여백·높이·색 변경 없음',
+  /* v137 · '첫 빈자리' 줄 정렬 보정 규칙 */
+  ok('B5 v137 규칙 존재 — 마지막 지표 라벨·값 왼쪽 기준선', STYLE.indexOf(V133_RULE) !== -1);
+  ok('B6 v137 규칙 본문은 정렬 두 선언뿐 — 글자 크기·여백·높이·색 변경 없음',
     /#teacherList \.t94c \.t-trust90>\.t90-i:last-child\{align-items:flex-start;text-align:left\}/.test(STYLE) &&
     !/#teacherList \.t94c \.t-trust90>\.t90-i:last-child\{[^}]*(font-size|line-height|padding|margin|height|color)/.test(STYLE));
-  ok('B7 예전 우측 정렬 규칙은 그대로 남아 있고(다른 카드 계약) v136 규칙이 선택자 등급으로 이긴다',
+  ok('B7 예전 우측 정렬 규칙은 그대로 남아 있고(다른 카드 계약) v137 규칙이 선택자 등급으로 이긴다',
     STYLE.indexOf('#teacherList .t94c .t90-i:last-child{padding-right:0;text-align:right;align-items:flex-end}') !== -1 &&
     V133_RULE.indexOf('#teacherList .t94c .t-trust90>.t90-i:last-child') === 0);
-  ok('B8 v136 규칙은 v132 미디어 블록 뒤(마지막)에 온다 — 앞선 규칙을 덮지 않는다',
+  ok('B8 v137 규칙은 v132 미디어 블록 뒤(마지막)에 온다 — 앞선 규칙을 덮지 않는다',
     STYLE.indexOf('@media(max-width:430px) and (min-height:801px) and (max-height:820px)') !== -1 &&
     STYLE.indexOf(V133_RULE) > STYLE.indexOf('@media(max-width:430px) and (min-height:801px) and (max-height:820px)'));
-  ok('B9 v136 규칙은 미디어 블록 밖 — 375·390·768·1280 모든 폭에 같은 정렬', (function () {
+  ok('B9 v137 규칙은 미디어 블록 밖 — 375·390·768·1280 모든 폭에 같은 정렬', (function () {
     const before = STYLE.slice(0, STYLE.indexOf(V133_RULE));
     const opens = (before.match(/\{/g) || []).length, closes = (before.match(/\}/g) || []).length;
     return opens === closes;
@@ -175,7 +175,7 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
   ok('D6 홈 조작 중 JS 오류 0', H.state.errors.length === 0, H.state.errors.slice(0, 2));
   H.dom.window.close();
 
-  /* ── E. v136 문서 ─────────────────────────────────────────────── */
+  /* ── E. v137 문서 ─────────────────────────────────────────────── */
   const design = fs.readFileSync(path.join(__dirname, '..', 'DESIGN-v136.md'), 'utf8');
   ok('E1 DESIGN-v136.md에 시드 예약 보류 근거(TT-261021-7302·계약) 있음', /TT-261021-7302/.test(design) && /보류/.test(design));
   ok('E2 DESIGN-v136.md에 첫 빈자리 정렬 보정 규칙 기록', /t90-i:last-child/.test(design) && /첫 빈자리/.test(design));
@@ -187,9 +187,9 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
   ok('F4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
   ok('F5 고객센터 번호는 그대로(대표님 지시로 미변경) — 010-9218-8577 / 031-919-8577', /010-9218-8577/.test(HTML) && /031-919-8577/.test(HTML));
   const qaGate = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
-  ok('F6 qa_gate.py 스위트 목록에 app.v136.test.js 등록', /"app\.v136\.test\.js"/.test(qaGate) && /"app\.v132\.test\.js"/.test(qaGate));
+  ok('F6 qa_gate.py 스위트 목록에 app.v137.test.js 등록', /"app\.v137\.test\.js"/.test(qaGate) && /"app\.v132\.test\.js"/.test(qaGate));
 
-  console.log('\n=== v136 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v137 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

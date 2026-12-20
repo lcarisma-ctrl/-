@@ -69,7 +69,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v136', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v137', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
@@ -94,9 +94,24 @@ async function run() {
   ok('C6 로그인 시트 구조 그대로(번호·역할 3개)', !!$('#gatePhone') && $$('#gateRoles .role-card').length === 3, sheetHost ? 'ok' : 'none');
 
   /* ── 4) 경계(헤어라인) ─────────────────────────────────────── */
-  const lightRoot = (STYLE.match(/:root\{[\s\S]*?\n\}/) || [''])[0];
-  ok('D1 --divider 라이트 정의(v88 라이트 단일)', /--divider:rgba\(15,23,42,.095\)/.test(lightRoot) &&
-    !/\[data-theme="dark"\]/.test(STYLE));
+  /* v137 · v132에서 <style> 이 개행 없는 한 줄로 빌드돼 `:root{...\n}` 정규식이 빈 문자열을 돌려줬다.
+     중괄호 짝으로 :root 블록을 꺼내고, v128에서 --divider 가 var(--v7x-line) 토큰으로 옮겨간 현행 정의를 고정한다. */
+  const rootBlock = (src, key) => {
+    const i = src.indexOf(key);
+    if (i < 0) return '';
+    let d = 0;
+    for (let p = i; p < src.length; p++) {
+      if (src[p] === '{') d++;
+      else if (src[p] === '}') { d--; if (!d) return src.slice(i, p + 1); }
+    }
+    return '';
+  };
+  const lightRoot = rootBlock(STYLE, ':root{');
+  const lastDivider = (lightRoot.match(/--divider:[^;}]+/g) || []).pop() || '';
+  ok('D1 --divider 라이트 정의(v88 라이트 단일·v128 토큰)', lightRoot.length > 0 &&
+    /^--divider:var\(--v7x-line\)$/.test(lastDivider) && /--v7x-line:#E7EBF1/.test(lightRoot) &&
+    /color-scheme:light/.test(lightRoot) && (STYLE.match(/:root\{/g) || []).length === 1 &&
+    !/\[data-theme="dark"\]/.test(STYLE), lastDivider);
   ok('D2 내 정보 목록 줄에 헤어라인', /\.mp-row::after\{content:"";position:absolute;left:20px;right:0;bottom:0;height:1px;background:var\(--divider\)\}/.test(flat));
   ok('D3 목록 줄 높이 52px(44 인라인 최소를 덮는다)', /\.mp-row\{border-bottom:0;position:relative;min-height:52px!important\}/.test(flat));
   ok('D4 표 행(심사·일정·체크)도 같은 선', /\.list-item,\.search-hit,\.tp-sched,\.check,\.tp-detail \.row\{border-bottom-color:var\(--divider\)\}/.test(flat));
