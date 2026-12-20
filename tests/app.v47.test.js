@@ -93,7 +93,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v143', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v47', ($('meta[name="app-version"]') || {}).content === 'v144', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v88 라이트 단일 — 테마 훅 없음', typeof w.__ttokttokTheme === 'undefined');
   ok('A4 v44 탭 스크롤 훅 유지', !!w.__ttokttokTabScroll && w.__ttokttokTabScroll.version === 'v44');
@@ -149,7 +149,7 @@ async function run() {
     $('#adminSkelToggle [data-skel-opt="on"]').getAttribute('aria-checked') === 'false');
 
   /* ── 4) 스켈레톤 동작(켜면 자리를 잡고 채운다) ────────────────── */
-  /* v143 · 지연 90ms는 느린 CI에서 sleep(30)보다 먼저 끝나 D15가 간헐 실패(0)했다 — 600ms로 늘려 대기 여유 확보 */
+  /* v144 · 지연 90ms는 느린 CI에서 sleep(30)보다 먼저 끝나 D15가 간헐 실패(0)했다 — 600ms로 늘려 대기 여유 확보 */
   w.__ttSkeleton.delay(600);
   click($('[data-login="customer"]'));
   await sleep(300);

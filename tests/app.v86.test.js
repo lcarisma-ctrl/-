@@ -41,7 +41,7 @@ function makeDom(opts) {
     pretendToBeVisual: true,
     beforeParse(w) {
       w.__TT_DEVTOOLS__ = true;
-      /* v143 · v86 은 토스 테스트 결제(위젯) 계약 스위트 — test 모드 주입으로 유지한다(live 계약은 v141·v143 스위트). */
+      /* v144 · v86 은 토스 테스트 결제(위젯) 계약 스위트 — test 모드 주입으로 유지한다(live 계약은 v141·v144 스위트). */
       try {
         Object.defineProperty(w, '__ttokttokPay141', {
           configurable: true,
@@ -103,7 +103,7 @@ async function toGuestStep4(w, doc) {
 
 (async () => {
   /* ── 1) 정적 계약 — 토스 테스트 키만, 시크릿 없음, 정적 스크립트 없음 ── */
-  ok('V86-01 게스트 예약 화면이 열려 있다(ROLE_DEF)', /guest: \{ key: 'guest',[^}]*screens: \['home', 'teachers', 'booking'(?:, 'product')?\]/.test(HTML));
+  ok('V86-01 게스트 예약 화면이 열려 있다(ROLE_DEF)', /guest: \{ key: 'guest',[^}]*screens: \['home', 'teachers', 'booking'(?:, 'product')?(?:, 'partner')?(?:, 'cs')?\]/.test(HTML));
   ok('V86-02 비회원 예약 안내 띠', /id="guestBookBar"/.test(HTML) && /비회원 예약/.test(HTML));
   ok('V86-03 토스 결제 카드·마운트 자리', /id="tossPayCard"/.test(HTML) && /id="tossPayMethods"/.test(HTML) && /id="tossAgreement"/.test(HTML));
   ok('V86-04 공개 테스트 클라이언트 키만', /test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm/.test(HTML) && !/(test|live)_(sk|gsk)_[A-Za-z0-9]/.test(HTML));

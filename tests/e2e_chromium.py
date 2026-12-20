@@ -773,7 +773,7 @@ def run_flow(p, storage_blocked=False):
     page.fill("#bookPhone", "01012345678")
     page.tap('#payMethods [data-pay="카카오페이"]')
     page.check("#bookAgree")
-    page.tap("#payBtn")
+    page.tap("#bookPayFoot103")  # v144 · 3단계 결제 버튼은 하단 바 하나(#payBtn 은 숨김)
     page.wait_for_timeout(1500)
     ok(tag + "결제 완료 화면", page.eval_on_selector("#bookingDone", "el => !el.hidden"))
     ok(tag + "예약번호 표시", "TT-" in page.inner_text("#doneSummary"))
@@ -11195,7 +11195,7 @@ def run_v79_flow(p, storage_blocked=False):
     ok(tag + "결제 3단계 · 테스트 패널", page.is_visible("#testPayPanel") and
        page.evaluate("() => document.getElementById('wstep-3').classList.contains('is-active')"))
     before = page.evaluate("() => window.__ttTestConsole79.bookings().length")
-    page.click("#payBtn")
+    page.click("#bookPayFoot103")  # v144 · 3단계 결제 버튼은 하단 바 하나(#payBtn 은 숨김)
     page.wait_for_timeout(1500)
     after = page.evaluate("() => window.__ttTestConsole79.bookings()")
     ok(tag + "결제 성공 → 예약 확정·입금 완료", len(after) == before + 1 and after[0]["status"] == "confirmed" and after[0]["pay"] == "paid",
