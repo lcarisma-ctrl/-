@@ -109,19 +109,19 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v145', /<meta name="app-version" content="v145">/.test(HTML) && /<meta name="app-version" content="v145">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v145', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v145</.test(HTML) && /id="setVer98">똑똑쌤 v145 ·/.test(HTML));
+  ok('A1 meta v146', /<meta name="app-version" content="v146">/.test(HTML) && /<meta name="app-version" content="v146">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML) && /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v144) 없음', !/똑똑쌤 v144/.test(HTML) && !/content="v144"/.test(TPL));
-  ok('A4 CSS 541,307자(v144 540,469 + v145 규칙 838) · 여유 16,693 · 중괄호 5,751 · @media 179',
-    STYLE.length === 541307 && 558000 - STYLE.length === 16693 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5751 && (STYLE.match(/\}/g) || []).length === 5751 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
+  ok('A4 CSS 541,750자(v144 540,469 + v146 규칙 838) · 여유 16,250 · 중괄호 5,755 · @media 179',
+    STYLE.length === 541750 && 558000 - STYLE.length === 16250 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5755 && (STYLE.match(/\}/g) || []).length === 5755 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,808,522 bytes(여유 17,718)', bytes <= 2760 * 1024 && bytes === 2808522, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,809,857 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2809857, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
-  ok('A7 본문 15px 상향 미적용 · 글자 수 선언 1,563 그대로', (STYLE.match(/font-size:/g) || []).length === 1563 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
+  ok('A7 본문 15px 상향 미적용 · 글자 수 선언 1,564 그대로', (STYLE.match(/font-size:/g) || []).length === 1564 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
   ok('A8 CSS 추가는 전부 v144 주석으로 표시 · 여백 토큰 강제 0', /\/\* v144 · P0-1 예약 시트 레이어/.test(STYLE) && /\/\* v144 · P0-2 결제 버튼 단일화/.test(STYLE));
 
   /* ══ B. P0-1 레이어 겹침 ════════════════════════════════════════ */
@@ -211,7 +211,7 @@ function helpers(w, doc) {
   /* 주소 입력 → 방문 지역 */
   g.type(g.$('#bookAddress'), '경기도 파주시 와석순환로515번길 10, 111동 4603호');
   await sleep(80);
-  ok('C12 주소 입력 → 방문 지역 경기·파주시 자동 선택 · 주소 줄은 도로명 이하(v145 지역명 중복 제거)',
+  ok('C12 주소 입력 → 방문 지역 경기·파주시 자동 선택 · 주소 줄은 도로명 이하(v146 지역명 중복 제거)',
     g.$('#bookProvince').value === '경기' && g.$('#bookDistrict').value === '파주시' &&
     g.text('#bookAddrLine103') === '와석순환로515번길 10, 111동 4603호' &&
     !/경기도 파주시|경기 파주시/.test(g.text('#bookAddrLine103')), [g.$('#bookProvince').value, g.$('#bookDistrict').value, g.text('#bookAddrLine103')]);

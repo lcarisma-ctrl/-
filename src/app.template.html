@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v145">
+<meta name="app-version" content="v146">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,6 +38,13 @@ body:not(.is-test) #wstep-3 #payBtn{display:none}
 /* v145 · P1-2 예약 시간 칩 터치 영역 44px · 간격 8px */
 #bookSlots.d3-slots{gap:8px}
 #bookSlots.d3-slots .slot{min-height:44px;height:auto;padding:0 16px;line-height:1.2}
+/* v146 · 날짜 칩 — 원형 알약 대신 둥근 카드(--d3-chip) · 폭 57px · 날짜 15px로 좌우 여백 확보 */
+#bookDates.d3-dates .date-chip{width:57px;border-radius:var(--d3-chip)!important;padding:5px 4px!important}
+#bookDates.d3-dates .date-chip b{font-size:var(--fs-15);letter-spacing:-.03em}
+/* v146 · 첫 화면 조용한 링크 — CSS 자체가 터치 높이 44px */
+#entryGate .g68-quiet button{min-height:44px}
+/* v146 · 예약 3단계 "방문 상품" 라벨이 두 줄로 끊기지 않게 */
+#b101PassT{white-space:nowrap;flex:0 0 auto}
 </style>
 <body>
 
@@ -1202,7 +1209,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v145</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -4260,7 +4267,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v145 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v146 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4499,11 +4506,22 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return '상호 ' + TT_BIZ.company + ' · 대표 ' + TT_BIZ.ceo + ' · 사업자등록번호 ' + TT_BIZ.bizNo +
       ' · 사업장 ' + TT_BIZ.address + ' · 문의 ' + TT_BIZ.phone + ' · ' + TT_BIZ.email + ' · ' + TT_BIZ.mailOrder;
   }
+  /* v146 · 첫 화면 푸터 줄바꿈 — 사업자번호·주소·문의 번호·신고번호가 중간(하이픈)에서 끊기지 않도록 .nb(줄바꿈 금지)로 감싼다 */
+  function bizInfoHtml146() {
+    var t = bizInfoText();
+    [TT_BIZ.bizNo, TT_BIZ.address, TT_BIZ.phone].forEach(function (v) {
+      t = t.replace(v, '<span class="nb">' + v + '</span>');
+    });
+    var m = TT_BIZ.mailOrder.match(/^(.*?신고)\s+(.*?)\s+(\(.*\))$/);
+    if (m) t = t.replace(TT_BIZ.mailOrder, m[1] + ' <span class="nb">' + m[2] + '</span> <span class="nb">' + m[3] + '</span>');
+    return t;
+  }
   function applyBizInfo() {
     ['#gateBizInfo', '#faqBizInfo', '#printFoot'].forEach(function (sel) {
       var el = document.querySelector(sel);
       if (!el) return;
       if (sel === '#printFoot') el.textContent = bizInfoText() + ' · 서버·정산 시스템과 연결되지 않은 시연용 예시입니다.';
+      else if (sel === '#gateBizInfo') el.innerHTML = bizInfoHtml146();
       else el.textContent = bizInfoText();
     });
     try { window.__ttokttokBiz82 = { text: bizInfoText(), bizNo: TT_BIZ.bizNo, phone: TT_BIZ.phone }; } catch (e) {}
@@ -23942,7 +23960,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (chatT) {
       var ctid = chatT.getAttribute('data-chat-teacher') || '';
       if (ctid) { try { openChat(ctid, { as: 'customer' }); } catch (ec) { toast('대화를 열 수 없어요. 고객센터로 문의해 주세요.'); } }
-      else toast('담당 선생님이 배정되면 대화를 열 수 었어요.');
+      else toast('담당 선생님이 배정되면 대화를 열 수 있어요.');
       return;
     }
     /* v19 · 일정 변경(rescheduled) → 재확정(confirmed): 고객이 새 일정을 직접확인 */
@@ -36179,7 +36197,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var t3 = document.querySelector('#b101PassT');
       var s3 = document.querySelector('#b101PassSub');
       if (t3) t3.textContent = guest ? '방문 상품' : '상품 선택';
-      if (s3) s3.textContent = guest ? '1:1 방문 운동 60분 지도 · 90,000원 (VAT 포함)' : '첫 평가 무료 · 회당 90,000원 (VAT 포함)';
+      if (s3) s3.innerHTML = guest ? '1:1 방문 운동 60분 지도 · 90,000원 <span class="nb">(VAT 포함)</span>' : '첫 평가 무료 · 회당 90,000원 <span class="nb">(VAT 포함)</span>'; /* v146 · (VAT 포함) 중간 줄바꿈 금지 */
       var cp = $('#couponPick');
       if (cp && guest) cp.hidden = true;
       var pn = document.querySelector('#wstep-3 .b101-passnote');

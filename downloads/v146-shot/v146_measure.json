@@ -1,0 +1,1325 @@
+{
+ "shots": [
+  "v146_360_01_gate.png",
+  "v146_360_02_home_guest.png",
+  "v146_360_03_teachers.png",
+  "v146_360_04_step1_dates.png",
+  "v146_360_05_step1_dates_on.png",
+  "v146_360_06_step1_slots.png",
+  "v146_360_07_step2_teacher.png",
+  "v146_360_08_step3.png",
+  "v146_360_09_guest_cs.png",
+  "v146_390_01_gate.png",
+  "v146_390_02_home_guest.png",
+  "v146_390_03_teachers.png",
+  "v146_390_04_step1_dates.png",
+  "v146_390_05_step1_dates_on.png",
+  "v146_390_06_step1_slots.png",
+  "v146_390_07_step2_teacher.png",
+  "v146_390_08_step3.png",
+  "v146_390_09_guest_cs.png",
+  "v146_375_01_gate.png",
+  "v146_375_04_step1_dates.png"
+ ],
+ "errors": [],
+ "net": [],
+ "checks": {
+  "budget": {
+   "version": "v146",
+   "index_bytes": 2809857,
+   "index_limit": 2826240,
+   "css_chars": 541750,
+   "css_limit": 558000,
+   "css_headroom": 16250,
+   "braces": [
+    5755,
+    5755
+   ],
+   "media": 179,
+   "font_size": 1564,
+   "phone_010": 2,
+   "phone_031": 27,
+   "phone_031_lines": 26,
+   "live_secret": false,
+   "live_gck": 1,
+   "typo_eoss": false
+  },
+  "layout": {
+   "360": {
+    "gate": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "home_guest": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "teachers": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "step1_dates": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_slots": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step2": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "guest_cs": {
+     "vw": 360,
+     "vh": 800,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-cs101"
+     ]
+    }
+   },
+   "390": {
+    "gate": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "home_guest": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-home"
+     ]
+    },
+    "teachers": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-teachers"
+     ]
+    },
+    "step1_dates": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step1_slots": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step2": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "step3": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-booking"
+     ]
+    },
+    "guest_cs": {
+     "vw": 390,
+     "vh": 844,
+     "over": 0,
+     "clipped": [],
+     "touchViolCount": 0,
+     "touchViol": [],
+     "active": [
+      "screen-cs101"
+     ]
+    }
+   }
+  },
+  "gate": {
+   "360": {
+    "vw": 360,
+    "vh": 800,
+    "nav": {
+     "rect": {
+      "l": 16,
+      "t": 669.2,
+      "r": 344,
+      "b": 713.2,
+      "w": 328,
+      "h": 44
+     },
+     "scrollW": 328,
+     "clientW": 328,
+     "flexWrap": "wrap",
+     "gap": "0px 2px",
+     "rowGap": "0px"
+    },
+    "btns": [
+     {
+      "id": "gateSignupLink",
+      "txt": "로그인",
+      "rect": {
+       "l": 46.1,
+       "t": 669.2,
+       "r": 94.2,
+       "b": 713.2,
+       "w": 48,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "",
+      "txt": "둘러보기",
+      "rect": {
+       "l": 96.2,
+       "t": 669.2,
+       "r": 154.9,
+       "b": 713.2,
+       "w": 58.7,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLogin144",
+      "txt": "선생님 로그인",
+      "rect": {
+       "l": 156.9,
+       "t": 669.2,
+       "r": 239.7,
+       "b": 713.2,
+       "w": 82.8,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLink",
+      "txt": "선생님 지원",
+      "rect": {
+       "l": 241.7,
+       "t": 669.2,
+       "r": 313.9,
+       "b": 713.2,
+       "w": 72.2,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     }
+    ],
+    "dots": [
+     {
+      "disp": "none",
+      "w": 0
+     },
+     {
+      "disp": "none",
+      "w": 0
+     },
+     {
+      "disp": "none",
+      "w": 0
+     }
+    ],
+    "navRows": 1,
+    "legal": {
+     "rect": {
+      "l": 16,
+      "t": 715.2,
+      "r": 344,
+      "b": 792,
+      "w": 328,
+      "h": 76.8
+     },
+     "fs": "11px",
+     "h": 76.8
+    },
+    "legalLines": [
+     "똑똑쌤은의료기관이아니며의료행위를제공하지않습니다.",
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·사업장",
+     "경기도파주시와석순환로515번길10,111동4603호·문의",
+     "031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizLines": [
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·사업장",
+     "경기도파주시와석순환로515번길10,111동4603호·문의",
+     "031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizTextHasSpans": 5,
+    "bizIntact": {
+     "bizNo": true,
+     "phone": true,
+     "mailOrder": true,
+     "agency": true
+    },
+    "bizBrokenHyphen": false,
+    "trust": {
+     "rect": {
+      "l": 16,
+      "t": 564.4,
+      "r": 344,
+      "b": 598.9,
+      "w": 328,
+      "h": 34.5
+     },
+     "text": "특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발",
+     "h": 34.5,
+     "fs": "11.5px",
+     "lines": 2
+    },
+    "bottom": {
+     "l": 16,
+     "t": 616.2,
+     "r": 344,
+     "b": 792,
+     "w": 328,
+     "h": 175.8
+    },
+    "gateInnerH": 800,
+    "gateInnerScroll": 800,
+    "gateOver": 0,
+    "docOver": 0
+   },
+   "390": {
+    "vw": 390,
+    "vh": 844,
+    "nav": {
+     "rect": {
+      "l": 18,
+      "t": 696.5,
+      "r": 372,
+      "b": 740.5,
+      "w": 354,
+      "h": 44
+     },
+     "scrollW": 354,
+     "clientW": 354,
+     "flexWrap": "wrap",
+     "gap": "0px 2px",
+     "rowGap": "0px"
+    },
+    "btns": [
+     {
+      "id": "gateSignupLink",
+      "txt": "로그인",
+      "rect": {
+       "l": 53.3,
+       "t": 696.5,
+       "r": 101.3,
+       "b": 740.5,
+       "w": 48,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "",
+      "txt": "둘러보기",
+      "rect": {
+       "l": 108.6,
+       "t": 696.5,
+       "r": 167.3,
+       "b": 740.5,
+       "w": 58.7,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLogin144",
+      "txt": "선생님 로그인",
+      "rect": {
+       "l": 174.5,
+       "t": 696.5,
+       "r": 257.3,
+       "b": 740.5,
+       "w": 82.8,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLink",
+      "txt": "선생님 지원",
+      "rect": {
+       "l": 264.5,
+       "t": 696.5,
+       "r": 336.7,
+       "b": 740.5,
+       "w": 72.2,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     }
+    ],
+    "dots": [
+     {
+      "disp": "block",
+      "w": 3.2
+     },
+     {
+      "disp": "block",
+      "w": 3.2
+     },
+     {
+      "disp": "block",
+      "w": 3.2
+     }
+    ],
+    "navRows": 1,
+    "legal": {
+     "rect": {
+      "l": 18,
+      "t": 746.5,
+      "r": 372,
+      "b": 823.3,
+      "w": 354,
+      "h": 76.8
+     },
+     "fs": "11px",
+     "h": 76.8
+    },
+    "legalLines": [
+     "똑똑쌤은의료기관이아니며의료행위를제공하지않습니다.",
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·",
+     "사업장경기도파주시와석순환로515번길10,111동4603호·",
+     "문의031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizLines": [
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·",
+     "사업장경기도파주시와석순환로515번길10,111동4603호·",
+     "문의031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizTextHasSpans": 5,
+    "bizIntact": {
+     "bizNo": true,
+     "phone": true,
+     "mailOrder": true,
+     "agency": true
+    },
+    "bizBrokenHyphen": false,
+    "trust": {
+     "rect": {
+      "l": 18,
+      "t": 588,
+      "r": 372,
+      "b": 622.5,
+      "w": 354,
+      "h": 34.5
+     },
+     "text": "특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발",
+     "h": 34.5,
+     "fs": "11.5px",
+     "lines": 2
+    },
+    "bottom": {
+     "l": 18,
+     "t": 639.5,
+     "r": 372,
+     "b": 823.3,
+     "w": 354,
+     "h": 183.8
+    },
+    "gateInnerH": 844,
+    "gateInnerScroll": 844,
+    "gateOver": 0,
+    "docOver": 0
+   },
+   "375": {
+    "vw": 375,
+    "vh": 812,
+    "nav": {
+     "rect": {
+      "l": 18,
+      "t": 656.5,
+      "r": 357,
+      "b": 700.5,
+      "w": 339,
+      "h": 44
+     },
+     "scrollW": 339,
+     "clientW": 339,
+     "flexWrap": "wrap",
+     "gap": "0px 2px",
+     "rowGap": "0px"
+    },
+    "btns": [
+     {
+      "id": "gateSignupLink",
+      "txt": "로그인",
+      "rect": {
+       "l": 53.6,
+       "t": 656.5,
+       "r": 101.7,
+       "b": 700.5,
+       "w": 48,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "",
+      "txt": "둘러보기",
+      "rect": {
+       "l": 103.7,
+       "t": 656.5,
+       "r": 162.4,
+       "b": 700.5,
+       "w": 58.7,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLogin144",
+      "txt": "선생님 로그인",
+      "rect": {
+       "l": 164.4,
+       "t": 656.5,
+       "r": 247.2,
+       "b": 700.5,
+       "w": 82.8,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     },
+     {
+      "id": "gateTeacherLink",
+      "txt": "선생님 지원",
+      "rect": {
+       "l": 249.2,
+       "t": 656.5,
+       "r": 321.4,
+       "b": 700.5,
+       "w": 72.2,
+       "h": 44
+      },
+      "minH": "44px",
+      "fs": "12.5px",
+      "padL": "8px",
+      "padR": "8px",
+      "ws": "nowrap",
+      "scrollOver": 0
+     }
+    ],
+    "dots": [
+     {
+      "disp": "none",
+      "w": 0
+     },
+     {
+      "disp": "none",
+      "w": 0
+     },
+     {
+      "disp": "none",
+      "w": 0
+     }
+    ],
+    "navRows": 1,
+    "legal": {
+     "rect": {
+      "l": 18,
+      "t": 706.5,
+      "r": 357,
+      "b": 783.3,
+      "w": 339,
+      "h": 76.8
+     },
+     "fs": "11px",
+     "h": 76.8
+    },
+    "legalLines": [
+     "똑똑쌤은의료기관이아니며의료행위를제공하지않습니다.",
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·",
+     "사업장경기도파주시와석순환로515번길10,111동4603호·",
+     "문의031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizLines": [
+     "상호똑똑쌤·대표임현수·사업자등록번호225-05-54959·",
+     "사업장경기도파주시와석순환로515번길10,111동4603호·",
+     "문의031-919-8577·lcarisma@naver.com·통신판매업신고",
+     "제2026-경기파주-4962호(신고기관:경기도파주시)"
+    ],
+    "bizTextHasSpans": 5,
+    "bizIntact": {
+     "bizNo": true,
+     "phone": true,
+     "mailOrder": true,
+     "agency": true
+    },
+    "bizBrokenHyphen": false,
+    "trust": {
+     "rect": {
+      "l": 18,
+      "t": 552,
+      "r": 357,
+      "b": 586.5,
+      "w": 339,
+      "h": 34.5
+     },
+     "text": "특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발",
+     "h": 34.5,
+     "fs": "11.5px",
+     "lines": 2
+    },
+    "bottom": {
+     "l": 18,
+     "t": 601.5,
+     "r": 357,
+     "b": 783.3,
+     "w": 339,
+     "h": 181.8
+    },
+    "gateInnerH": 812,
+    "gateInnerScroll": 812,
+    "gateOver": 0,
+    "docOver": 0
+   }
+  },
+  "dates": {
+   "360": {
+    "vw": 360,
+    "wrap": {
+     "rect": {
+      "l": 20,
+      "t": 382.3,
+      "r": 340,
+      "b": 456.3,
+      "w": 320,
+      "h": 74
+     },
+     "scrollW": 447,
+     "clientW": 320,
+     "gap": "8px",
+     "scrollable": true
+    },
+    "chips": [
+     {
+      "txt": "12.22 화요일 내일",
+      "rect": {
+       "l": 20,
+       "t": 382.3,
+       "r": 77,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.23 수요일 2일 후",
+      "rect": {
+       "l": 85,
+       "t": 382.3,
+       "r": 142,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.24 목요일 3일 후",
+      "rect": {
+       "l": 150,
+       "t": 382.3,
+       "r": 207,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.25 금요일 4일 후",
+      "rect": {
+       "l": 215,
+       "t": 382.3,
+       "r": 272,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.26 토요일 5일 후",
+      "rect": {
+       "l": 280,
+       "t": 382.3,
+       "r": 337,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.28 월요일 6일 후",
+      "rect": {
+       "l": 345,
+       "t": 382.3,
+       "r": 402,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.29 화요일 7일 후",
+      "rect": {
+       "l": 410,
+       "t": 382.3,
+       "r": 467,
+       "b": 454.3,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     }
+    ],
+    "fullyVisible": 5,
+    "pageOver": 0
+   },
+   "390": {
+    "vw": 390,
+    "wrap": {
+     "rect": {
+      "l": 20,
+      "t": 413.1,
+      "r": 370,
+      "b": 487.1,
+      "w": 350,
+      "h": 74
+     },
+     "scrollW": 447,
+     "clientW": 350,
+     "gap": "8px",
+     "scrollable": true
+    },
+    "chips": [
+     {
+      "txt": "12.22 화요일 내일",
+      "rect": {
+       "l": 20,
+       "t": 413.1,
+       "r": 77,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.23 수요일 2일 후",
+      "rect": {
+       "l": 85,
+       "t": 413.1,
+       "r": 142,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.24 목요일 3일 후",
+      "rect": {
+       "l": 150,
+       "t": 413.1,
+       "r": 207,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.25 금요일 4일 후",
+      "rect": {
+       "l": 215,
+       "t": 413.1,
+       "r": 272,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.26 토요일 5일 후",
+      "rect": {
+       "l": 280,
+       "t": 413.1,
+       "r": 337,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.28 월요일 6일 후",
+      "rect": {
+       "l": 345,
+       "t": 413.1,
+       "r": 402,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.29 화요일 7일 후",
+      "rect": {
+       "l": 410,
+       "t": 413.1,
+       "r": 467,
+       "b": 485.1,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     }
+    ],
+    "fullyVisible": 5,
+    "pageOver": 0
+   },
+   "375": {
+    "vw": 375,
+    "wrap": {
+     "rect": {
+      "l": 20,
+      "t": 868.9,
+      "r": 355,
+      "b": 942.9,
+      "w": 335,
+      "h": 74
+     },
+     "scrollW": 447,
+     "clientW": 335,
+     "gap": "8px",
+     "scrollable": true
+    },
+    "chips": [
+     {
+      "txt": "12.22 화요일 내일",
+      "rect": {
+       "l": 20,
+       "t": 868.9,
+       "r": 77,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.23 수요일 2일 후",
+      "rect": {
+       "l": 85,
+       "t": 868.9,
+       "r": 142,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.24 목요일 3일 후",
+      "rect": {
+       "l": 150,
+       "t": 868.9,
+       "r": 207,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.25 금요일 4일 후",
+      "rect": {
+       "l": 215,
+       "t": 868.9,
+       "r": 272,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.26 토요일 5일 후",
+      "rect": {
+       "l": 280,
+       "t": 868.9,
+       "r": 337,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.28 월요일 6일 후",
+      "rect": {
+       "l": 345,
+       "t": 868.9,
+       "r": 402,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 7.9,
+      "gapR": 7.9,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     },
+     {
+      "txt": "12.29 화요일 7일 후",
+      "rect": {
+       "l": 410,
+       "t": 868.9,
+       "r": 467,
+       "b": 940.9,
+       "w": 57,
+       "h": 72
+      },
+      "gapL": 8.2,
+      "gapR": 8.2,
+      "gapLspan": 14.2,
+      "gapRspan": 14.2,
+      "padL": "4px",
+      "padR": "4px",
+      "radius": "12px",
+      "fsB": "15px",
+      "fontVar": "tabular-nums",
+      "lsB": "-0.45px",
+      "scrollOverX": 0,
+      "scrollOverY": 0,
+      "disabled": false
+     }
+    ],
+    "fullyVisible": 5,
+    "pageOver": 0
+   }
+  },
+  "step3": {
+   "360": {
+    "label": "방문 상품",
+    "lines": 1,
+    "ws": "nowrap",
+    "h": 24
+   },
+   "390": {
+    "label": "방문 상품",
+    "lines": 1,
+    "ws": "nowrap",
+    "h": 24
+   }
+  }
+ },
+ "ok": true,
+ "verdict": {
+  "layout": true,
+  "gate": true,
+  "dates": true,
+  "step3": true,
+  "budget": true,
+  "errors": 0
+ }
+}

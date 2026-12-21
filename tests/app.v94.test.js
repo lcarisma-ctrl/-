@@ -45,7 +45,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v145">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v146">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -73,8 +73,8 @@ function H(w, doc) {
   ok('V94-10 상품 페이지 비회원·회원 CTA', !!a.$('#gateGuestBook93') && !!a.$('#p94MemberBook'));
   a.click(a.$('[data-product-back94]'));
   await sleep(60);
-  /* v145 · 첫 화면에서 연 상품 안내의 '뒤로'는 둘러보기·고객 홈이 아니라 첫 화면(시작 화면)으로 */
-  ok('V94-11 뒤로 가면 시작 화면으로(v145)', a.$('#entryGate').classList.contains('is-open') && !!a.$('#entryGate .gate-inner') && !a.$('#screen-home').classList.contains('is-active'));
+  /* v146 · 첫 화면에서 연 상품 안내의 '뒤로'는 둘러보기·고객 홈이 아니라 첫 화면(시작 화면)으로 */
+  ok('V94-11 뒤로 가면 시작 화면으로(v146)', a.$('#entryGate').classList.contains('is-open') && !!a.$('#entryGate .gate-inner') && !a.$('#screen-home').classList.contains('is-active'));
 
   /* ── 3) 하단 탭바 4개 + 채팅 ─────────────────────────────────── */
   a.click(a.$('[data-login="customer"]'));

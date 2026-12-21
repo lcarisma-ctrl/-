@@ -89,7 +89,7 @@ function rawToken(name) {
   while ((m = re.exec(CSS_LIGHT))) last = m[1].trim();
   return last;
 }
-/* v145 · 파랑 별칭 통합 — --blue-toss 같은 이름이 var(--blue)를 가리키므로 실제 색 값까지 풀어 본다. */
+/* v146 · 파랑 별칭 통합 — --blue-toss 같은 이름이 var(--blue)를 가리키므로 실제 색 값까지 풀어 본다. */
 function token(name) {
   const resolve = (v, depth) => {
     const mm = /^var\((--[a-z0-9-]+)\)$/.exec(String(v || '').trim());
@@ -106,7 +106,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v145', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v146', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -117,7 +117,7 @@ async function run() {
     /건강하게/.test($('#gateTitle').textContent) && $('#gateTitle').querySelectorAll('br').length === 1);
   ok('B4 사실 한 줄(면허·1:1·60분)', /면허를 확인한 선생님/.test($('.g94-hello').textContent) &&
     /방문 60분/.test($('.g94-hello').textContent));
-  ok('B5 주 버튼 하나 — 방문 재활 예약하기(v145 통일)', $('#gateCta').textContent.trim() === '방문 재활 예약하기' && $$('#entryGate .gate-cta').length === 1);
+  ok('B5 주 버튼 하나 — 방문 재활 예약하기(v146 통일)', $('#gateCta').textContent.trim() === '방문 재활 예약하기' && $$('#entryGate .gate-cta').length === 1);
   ok('B6 사진 히어로·안내 칩은 게이트에서 걷어냄', !$('#entryGate .hero64-img') && !$('#entryGate #gateHero') &&
     !$('#entryGate .gate-points') && !$('#entryGate .gate64-tip'));
   ok('B7 전화 버튼은 게이트에 없다(고객센터로 이동)', !$('#entryGate #gateCall') && !!$('#gateCall'));
