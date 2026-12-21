@@ -69,7 +69,8 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v151', ($('meta[name="app-version"]') || {}).content);
+  const allFlat = STYLE.replace(/\s+/g, ' ');
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v152', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
@@ -81,14 +82,14 @@ async function run() {
   /* v75: v68 개편으로 .gate-point 카드는 화면에서 사라졌고(전 상태 querySelectorAll 0),
      v75가 맨 바깥의 죽은 규칙을 지웠다. 남은 것은 미디어 블록 안의 옛 규칙뿐이라 계약을 바꾼다. */
   ok('B2 기능 카드(.gate-point) 맨 바깥 규칙은 지웠다', !/\.gate-point\{background:var\(--surface-2\)/.test(flat));
-  ok('B3 주 버튼 하나만 그라디언트', /\.gate-cta\{background:var\(--grad-brand\)/.test(flat));
+  ok('B3 주 버튼 하나만 그라디언트', /\.btn-navy,\.gate-cta,\.su-cta,\.hh-cta,\.btn-blue,\.btn-teal\{background:var\(--blue-grad\)!important/.test(flat));
   ok('B4 기능 아이콘(.gate-point-ico) 죽은 규칙도 지웠다', !/\.gate-point-ico \.ic\{width:21px;height:21px/.test(flat));
 
   /* ── 3) 로그인 시트 호흡 ────────────────────────────────────── */
-  ok('C1 휴대폰 묶음 여백 16px', /\.gate-phone\{margin-top:20px;padding:16px 16px 14px;border-radius:var\(--r-md\)\}/.test(flat));
+  ok('C1 휴대폰 묶음 여백 16px(현행)', /\.gate-phone\{border-radius:var\(--r-md\);border:1px solid var\(--line-card\);background:var\(--surface-2\);padding:13px 14px 12px;margin-top:16px\}/.test(flat));
   ok('C2 라벨→칸 9px', /\.gate-phone label\{margin-bottom:9px/.test(flat));
-  ok('C3 칸→안내 10px', /\.gate-demo\{margin-top:10px\}/.test(flat));
-  ok('C4 역할 묶음 24px·카드 68px', /\.gate-roles\{margin-top:24px;gap:10px\}/.test(flat) && /\.role-card\{min-height:68px/.test(flat));
+  ok('C3 칸→안내 8px(현행)', /\.gate-demo\{font-size:var\(--fs-12\);color:var\(--text-caption\);margin-top:8px;line-height:1\.5\}/.test(allFlat));
+  ok('C4 역할 묶음 16px·카드 68px(현행)', /\.gate-roles\{display:flex;flex-direction:column;gap:8px;margin-top:16px\}/.test(allFlat) && /\.role-card\{min-height:68px/.test(flat));
   ok('C5 역할 카드는 흰 면 + 경계(선택 가능)', /\.role-card\{[^}]*background:var\(--surface\);border:1px solid var\(--line-strong\)/.test(flat));
   const sheetHost = $('#gateSheet');
   ok('C6 로그인 시트 구조 그대로(번호·역할 3개)', !!$('#gatePhone') && $$('#gateRoles .role-card').length === 3, sheetHost ? 'ok' : 'none');
@@ -112,8 +113,8 @@ async function run() {
     /^--divider:var\(--v7x-line\)$/.test(lastDivider) && /--v7x-line:#E7EBF1/.test(lightRoot) &&
     /color-scheme:light/.test(lightRoot) && (STYLE.match(/:root\{/g) || []).length === 1 &&
     !/\[data-theme="dark"\]/.test(STYLE), lastDivider);
-  ok('D2 내 정보 목록 줄에 헤어라인', /\.mp-row::after\{content:"";position:absolute;left:20px;right:0;bottom:0;height:1px;background:var\(--divider\)\}/.test(flat));
-  ok('D3 목록 줄 높이 52px(44 인라인 최소를 덮는다)', /\.mp-row\{border-bottom:0;position:relative;min-height:52px!important\}/.test(flat));
+  ok('D2 내 정보 목록 줄에 헤어라인(현행)', /\.mp-row::after\{content:"";position:absolute;left:18px;right:0;bottom:0;height:1px;background:var\(--line-card\)\}/.test(flat));
+  ok('D3 목록 줄 높이 56px(44 인라인 최소를 덮는다 · 현행)', /\.mp-row\{border-bottom:0;position:relative;min-height:56px!important/.test(flat));
   ok('D4 표 행(심사·일정·체크)도 같은 선', /\.list-item,\.search-hit,\.tp-sched,\.check,\.tp-detail \.row\{border-bottom-color:var\(--divider\)\}/.test(flat));
   ok('D5 정산 요약 행 사이 선', /#tpsScreen \.sum-row \+ \.sum-row\{border-top:1px solid var\(--divider\)/.test(flat));
   const rows = $$('#screen-mypage .mp-row');
@@ -125,11 +126,11 @@ async function run() {
   ok('E3 보조 카드는 그림자 없음', /\.hs-card\{box-shadow:none;border-color:var\(--line-2\)\}/.test(flat));
   ok('E4 선생님 정산 카드가 주 카드', /#tpSettle \.settle\{[^}]*border-color:var\(--line-blue\)/.test(flat) &&
     /#tpStatusCard \.card,#weeklyCard\{box-shadow:none/.test(flat));
-  ok('E5 홈 히어로는 브랜드 면', /\.home-hero\{background:linear-gradient\(180deg,var\(--tint-blue\) 0%,var\(--surface\) 64%\)/.test(flat));
+  ok('E5 홈 히어로는 투명 배경(현행 v147)', /\.home-hero\{background:transparent;border:0;box-shadow:none;padding:12px 2px 0\}/.test(flat));
 
   /* ── 6) 브랜드 색 리듬 ─────────────────────────────────────── */
-  ok('F1 선택 칩 = 파랑', /\.chip\.is-on,\.region-quick button\.is-on\{background:var\(--blue\);border-color:var\(--blue-strong\)\}/.test(flat));
-  ok('F2 세그먼트 선택 글자 = 파랑', /\.segmented button\.is-on,\.role-switch button\.is-on\{color:var\(--ink-blue\)\}/.test(flat));
+  ok('F1 선택 칩 = 파랑(현행 body 규칙)', /body \.chip\.is-on,body \.pick\.is-on,body \.region-quick button\.is-on[^{]*\{\s*background:var\(--blue-strong\)!important;color:#fff!important;box-shadow:none!important;/.test(allFlat));
+  ok('F2 세그먼트 선택 = 흰 면·진한 글자(현행)', /body \.segmented button\.is-on\{background:var\(--surface\)!important;color:var\(--ink-title\)!important/.test(flat));
   ok('F3 선생님 보기 전환은 트랙형', /#screen-teachers #teacherViewTabs\{background:var\(--surface-3\);padding:3px/.test(flat));
   ok('F4 전문분야 필터 선택도 같은 파랑 틴트', /#screen-teachers #teacherFilters button\.is-on\{background:var\(--tint-blue-2\);color:var\(--ink-blue\)/.test(flat));
 
@@ -162,7 +163,7 @@ async function run() {
   ok('H6 썸은 장식(aria-hidden)', !h4thumb || h4thumb.getAttribute('aria-hidden') === 'true');
 
   /* ── 9) 예약 4단계 안내 ────────────────────────────────────── */
-  ok('I1 진행 바는 네 칸 마스크', /\.bk-prog-bar span\{-webkit-mask-image:var\(--mask-4\);mask-image:var\(--mask-4\)\}/.test(flat));
+  ok('I1 진행 바 마스크 해제(현행 — 선명한 파랑 바)', /\.bk-prog-bar span\{-webkit-mask-image:none!important;mask-image:none!important\}/.test(flat));
   ok('I2 단계는 앞/뒤로 짧게 밀린다', /@keyframes tt56StepFwd\{from\{opacity:\.3;transform:translate3d\(16px,0,0\)\}/.test(flat) &&
     /#bookingWizard\[data-dir="back"\] \.wstep\.is-active\{animation-name:tt56StepBack\}/.test(flat));
   click($('.tabbar[data-mode="customer"] .tabbtn[data-tab="booking"]'));

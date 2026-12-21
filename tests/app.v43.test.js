@@ -66,7 +66,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v151',
+  ok('A1 meta v43', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v152',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 이전 세대 훅 유지(손짓 v42·글자 크기 v42)', w.__ttokttokGesture.version === 'v42' &&
@@ -113,7 +113,7 @@ async function run() {
   /* ── 4) 합계 바·토스트 레이어 ─────────────────────────────── */
   ok('E1 합계 바가 얇아짐(9px·16px 토큰·bottom 86px)', /\.book-total\{padding:9px 13px;border-radius:var\(--r-md\);bottom:86px\}/.test(STYLE) &&
     /\.book-total \.bt-main b\{font-size:var\(--fs-20\)/.test(STYLE));
-  ok('E2 3단계 아래 여백 = 합계 바 높이', /#wstep-3\{padding-bottom:76px\}/.test(STYLE));
+  ok('E2 3단계 아래 여백 = 합계 바 높이(현행 84px)', /#wstep-3\{padding-bottom:84px\}/.test(STYLE));
   ok('E3 고른 회차권을 가리지 않게 올리는 함수', /function keepSelectedPassVisible\(\)/.test(HTML) &&
     /keepSelectedPassVisible\(\);\s*\n\s*\}\);/.test(HTML));
   ok('E4 토스트는 320px·13px로 얇게', /max-width:320px/.test(STYLE) && /font-size:var\(--t-meta\)/.test(STYLE) &&

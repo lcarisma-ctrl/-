@@ -9,7 +9,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v140) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(똑똑쌤 v139) 없음.
  *   · CSS 예산 — 539,761자(v139 540,153 − 392) · 여유 18,239(상한 558,000, 목표 18,000 이상) ·
- *     @media 184 · 중괄호 5,733/5,733 · index.html 2,809,945 bytes(2,760KiB 상한 안).
+ *     @media 181 · 중괄호 5,733/5,733 · index.html 2,809,945 bytes(2,760KiB 상한 안).
  *   · 파랑 틴트·라인·밝은 파랑 별칭 15개 — 대표 토큰 --blue-50(#E8F3FF) · --blue-ring(#CFE3FF) ·
  *     --blue-bright(#7FB2FF) 를 옅은 틴트 5 · 선 6 · 밝은 파랑 4 별칭이 var() 로 가리킨다.
  *     기존 테스트가 이름을 단언하던 변수 이름은 전부 그대로, 실제 계산 색 값 변경 0 · 브라우저 계산값 487개 중 변화 0.
@@ -61,21 +61,21 @@ function resolveTok(v, depth) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v151">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v151">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v152">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v140) 남지 않음', !/똑똑쌤 v140/.test(HTML) && !/똑똑쌤 v140/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
 ok('B1 CSS 539,761자(v139 540,153 − 392) · 상한 558,000 · 여유 18,239(≥18,000)',
-  STYLE.length === 551508 && 558000 - STYLE.length === 6492 && STYLE.length <= 558000, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,857/5,857', (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857,
+  STYLE.length === 538161 && 558000 - STYLE.length === 19839 && STYLE.length <= 558000, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,676/5,676', (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
-ok('B3 @media 184개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 184, (STYLE.match(/@media/g) || []).length);
+ok('B3 @media 181개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,738,426 bytes · 2,760KiB(2,826,240) 이하', bytes === 2738426 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,728,939 bytes · 2,760KiB(2,826,240) 이하', bytes === 2728939 && bytes <= 2760 * 1024, bytes);
 })();
 ok('B5 :root 한 블록 · 대표 토큰 --blue-50:#E8F3FF · --blue-ring:#CFE3FF · --blue-bright:#7FB2FF 원 정의',
   (STYLE.match(/:root\{/g) || []).length === 1 && ROOT_CSS.length > 1000 &&
@@ -119,9 +119,9 @@ ok('C7 기존 테스트 계약 변수 이름 유지 — 18개 이름(--tint-blue
   const usedCss = new Set((STYLE.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const usedAny = new Set((HTML.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const unusedAny = [...defNames].filter((d) => !usedAny.has(d)).sort();
-  ok('C8 변수 고유 이름 508 · 정의 582 · 미사용 4(--bg-2·--blue-deep·--shadow-hero·--sp-7) · 미정의 0',
+  ok('C8 변수 고유 이름 508 · 정의 582 · 미사용 10(v152 해제 6 포함) · 미정의 0',
     defNames.size === 508 && (STYLE.match(/--[A-Za-z0-9_-]+\s*:/g) || []).length === 582 &&
-    unusedAny.join(',') === '--bg-2,--blue-deep,--shadow-hero,--sp-7' &&
+    unusedAny.join(',') === '--bg-2,--blue-deep,--canvas-2,--fs-page,--gap-section,--grad-mint,--shadow-hero,--sp-7,--t-sec,--v11-card-raise' &&
     [...usedCss].every((u) => defNames.has(u)),
     { names: defNames.size, decls: (STYLE.match(/--[A-Za-z0-9_-]+\s*:/g) || []).length, unusedAny, undef: [...usedCss].filter((u) => !defNames.has(u)).slice(0, 4) });
 })();
@@ -193,7 +193,7 @@ ok('C10 P2 rgba 파생은 이번 범위 밖 — 값 그대로(--line-blue·--lin
   ok('E1 v128 별칭 해석기·C4~C6 그대로 통과 — 이름 유지, var() 체인을 풀어 실제 색 값을 단언',
     /const RESOLVED = /.test(v128) && /token\('--tint-blue'\) === '#E8F3FF'/.test(v128) && /token\('--art-blue'\) === '#7FB2FF'/.test(v128));
   ok('E2 v139 테스트 D9 — 틴트 별칭 해석값으로 갱신 · 예산 539,761/18,239 · v134/v138 예산 갱신',
-    /resolveTok\(DEFS\['--tint-blue'\]\) === '#E8F3FF'/.test(v139) && /551508/.test(v139) && /551508/.test(v134) && /551508/.test(v138) && /2738426/.test(v138));
+    /resolveTok\(DEFS\['--tint-blue'\]\) === '#E8F3FF'/.test(v139) && /538161/.test(v139) && /538161/.test(v134) && /538161/.test(v138) && /2728939/.test(v138));
 })();
 ok('E3 가격·환불·dry_run 그대로 — 90,000원 · 900,000원 · 45,000P · 24시간 전 100% / 이내 50%',
   /90,000원/.test(HTML) && /900,000원/.test(HTML) && /45,000P/.test(HTML) && /24시간 전/.test(HTML) && /100%/.test(HTML) && /50%/.test(HTML) && /dry_run/.test(HTML));
@@ -207,10 +207,10 @@ ok('E4 첫 방문 평가 무료 기본 · 수케어 없음 · 비교하기 없�
   ok('E5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)', a === 2 && b === 27 && lines === 26, [a, b, lines]);
 })();
 ok('E6 타이포 미변경(15px 승인 대기) — font-size 선언 1,580개 · --fs-13 13px 그대로',
-  (STYLE.match(/font-size:/g) || []).length === 1581 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
-ok('E7 모서리 토큰 수렴 유지 — border-radius 906선언 · 토큰 사용 699(77.4%)',
-  (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 906 &&
-  (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 699,
+  (STYLE.match(/font-size:/g) || []).length === 1540 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
+ok('E7 모서리 토큰 수렴 유지 — border-radius 866선언 · 토큰 사용 666(76.9%)',
+  (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 &&
+  (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666,
   [(STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length, (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length]);
 ok('E8 단일 파일 구조 · qa_gate 에 app.v140.test.js 등록(v139·v138 유지)',
   fs.existsSync(path.join(ROOT, 'src', 'app.template.html')) && fs.existsSync(path.join(ROOT, 'index.html')) &&

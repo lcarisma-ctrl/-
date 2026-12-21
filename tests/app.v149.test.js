@@ -86,16 +86,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v150', /<meta name="app-version" content="v151">/.test(HTML) && /<meta name="app-version" content="v151">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML) && /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+  ok('A1 meta v150', /<meta name="app-version" content="v152">/.test(HTML) && /<meta name="app-version" content="v152">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML) && /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v148) 없음', !/똑똑쌤 v148/.test(HTML) && !/content="v148"/.test(TPL));
-  ok('A4 CSS 551,508자 · 여유 6,492 · 중괄호 5,857 · @media 184 · 글자 선언 1,581 · 모서리 906/699',
-    STYLE.length === 551508 && 558000 - STYLE.length === 6492 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857 &&
-    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1581 &&
-    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 906 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 699, STYLE.length);
+  ok('A4 CSS 538,161자 · 여유 19,839 · 중괄호 5,676 · @media 181 · 글자 선언 1,540 · 모서리 866/666',
+    STYLE.length === 538161 && 558000 - STYLE.length === 19839 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1540 &&
+    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,738,426 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2738426, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,728,939 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2728939, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -108,7 +108,7 @@ function helpers(w, doc) {
   ok('B2 크림·딥네이비·코랄 토큰 + 홈(첫 화면 포함) 크림 배경 · 카드 순백 유지',
     /--cream149:#FFF8EF;--navy149:#14213D;--coral149:#FF6B6B/.test(STYLE) &&
     /body\.on-home \.app,#entryGate\{background:var\(--cream149\)\}/.test(STYLE) &&
-    /--v7x-card:#FFFFFF/.test(STYLE) && /\.card\{background:var\(--surface\)/.test(STYLE));
+    /--v7x-card:#FFFFFF/.test(STYLE) && /\.card,[^{}]*\{background:var\(--v7x-card\)/.test(STYLE));
   ok('B3 주요 제목 딥 네이비 — 첫 화면 제목·게스트 홈 제목·홈 섹션 제목', /#entryGate \.g94-title/.test(STYLE) && /#entryGate \.g94-book-head b\{color:var\(--navy149\)\}/.test(STYLE) && /#guestHome \.g68-hero h1/.test(STYLE) && /body\.on-home #screen-home \.hh-title/.test(STYLE));
   ok('B4 코랄은 최소 포인트만 — 찜(하트)·오늘 표시 (+ 첫 화면 한 줄 점) · 다른 곳 사용 0',
     /\.t-fav\.is-on \.ic\{fill:var\(--coral149\);stroke:var\(--coral149\)\}/.test(STYLE) &&

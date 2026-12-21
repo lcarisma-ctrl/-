@@ -109,7 +109,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v151', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v48', ($('meta[name="app-version"]') || {}).content === 'v152', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v47 스켈레톤 훅 유지', !!w.__ttokttokSkeleton && w.__ttokttokSkeleton.version === 'v47');
   ok('A4 v48 로빙 훅 노출', !!w.__ttokttokRoving && /^v4[89]$/.test(w.__ttokttokRoving.version), w.__ttokttokRoving);
@@ -150,7 +150,7 @@ async function run() {
     /body \.home-program-card,body \.h-mini-card,body \.report-cta\{border-color:transparent!important\}/.test(STYLE));
   ok('B13 표면 규칙은 테두리 폭을 남긴다(레이아웃 불변)', !/border:\s*0/.test((STYLE.match(/body \.card,body \.teacher[^}]*\}/) || [''])[0]));
   ok('B14 상태(선택·찜·호버) 테두리는 되살린다', /body \.pass\.is-on\{border-color:var\(--ink-title\)!important\}/.test(STYLE) &&
-    /body \.teacher\.is-selected\{border-color:var\(--line-blue\)!important\}/.test(STYLE) &&
+    /body \.teacher\.is-selected\{[^}]*border-color:var\(--line-blue\)!important\}/.test(STYLE) &&
     /body \.teacher\.is-fav\{border-color:var\(--line-rose\)!important\}/.test(STYLE));
   ok('B15 구분선 토큰(v103 --line #E5E8EB)', /--line:#E5E8EB/.test(STYLE) && /--line-2:#F0F2F4/.test(STYLE));
   ok('B16 v88 라이트 단일 — :root 색 토큰 한 벌로 카드·바탕을 구분한다',

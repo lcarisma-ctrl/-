@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v151 — 토스 블루(#3182F6) 파랑 톤 단일화 · 관리자 상단 고지 1줄 정리 · 미세 마감 (v127 이어서)
+ * 똑똑쌤 v152 — 토스 블루(#3182F6) 파랑 톤 단일화 · 관리자 상단 고지 1줄 정리 · 미세 마감 (v127 이어서)
  * 실행: cd tests && node --max-old-space-size=2000 app.v128.test.js
  *
  * 이 스위트가 고정하는 것
@@ -114,10 +114,10 @@ function ratio(a, b) { const l1 = lum(a), l2 = lum(b); const hi = Math.max(l1, l
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v151', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v151">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v152', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);

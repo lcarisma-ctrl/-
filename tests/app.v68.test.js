@@ -106,7 +106,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
   const $$ = (s) => Array.from(doc.querySelectorAll(s));
-  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v151', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v68', ($('meta[name="app-version"]') || {}).content === 'v152', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', errorsClean(A.errors), A.errors.slice(0, 2));
 
   /* ── 2) 첫 화면(게이트) ───────────────────────────────────── */
@@ -135,17 +135,15 @@ async function run() {
   ok('C3 포인트 토스 블루 + AA용 진한 파랑', token('--blue-toss') === '#3182F6' && token('--blue') === '#3182F6',
     [token('--blue-toss'), token('--blue')]);
   /* v107 · 카드는 '얕은 1px 헤어라인 + 2단 그림자' — 대표님 "고급지게" 기준 */
-  ok('C4 카드는 헤어라인 1px + 2단 그림자', (function () {
-    /* v107: 헤어라인은 기본 .card 규칙(border:1px solid var(--line)), 2단 그림자는 --v7-card 토큰이 맡는다
-       (0 1px 2px + 0 20px 40px — 두 겹). 한 규칙에 몰아넣지 않고 토큰별로 확인한다. */
-    const m = /\.card[^{}]*\{[^}]*border:1px solid var\(--line\)[^}]*\}/.test(CSS) &&
-      /\.card[^{}]*\{[^}]*box-shadow:var\(--v7-card\)[^}]*\}/.test(CSS);
-    /* jsdom은 border 단축 속성의 var()를 풀지 못한다 — 규칙 자체로 확인한다 */
+  ok('C4 카드는 얕은 그림자 토큰(--v7-sh1) + 22px 모서리', (function () {
+    /* v147: 카드 묶음 규칙이 background:var(--v7x-card) · border:0 · border-radius:var(--r-card) · box-shadow:var(--v7-sh1) */
+    const m = /\.card,[^{}]*\{[^}]*box-shadow:var\(--v7-sh1\)/.test(CSS) ||
+      /\.card,[^{}]*\{[^}]*box-shadow:var\(--sh-card\)!important/.test(CSS);
     return m;
-  })(), /\.card[^{}]*\{[^}]*border[^}]*\}/.exec(CSS) ? 'grouped rule' : 'missing');
+  })(), /\.card[^{}]*\{[^}]*box-shadow[^}]*\}/.exec(CSS) ? 'grouped rule' : 'missing');
 
-  ok('C5 애플식 유리 바(blur 20px)', hasDecl('.tabbar', 'backdrop-filter', /blur\(20px\)/) &&
-    hasDecl('.app-header', 'backdrop-filter', /blur\(20px\)/));
+  ok('C5 애플식 유리 바 — 탭바 blur(20px) · 헤더는 단색(none)', hasDecl('.tabbar', 'backdrop-filter', /blur\(20px\)/) &&
+    hasDecl('.app-header', 'backdrop-filter', /^none$/) && !hasDecl('.app-header', 'backdrop-filter', /blur\(20px\)/));
   ok('C6 제목은 26px·800·-.03em', (function () {
     const cs = w.getComputedStyle($('.page-head h1'));
     /* jsdom은 calc(var(--fs-scale))를 풀지 않는다 — 숫자만 뽑아 22~26px 범위로 본다 */

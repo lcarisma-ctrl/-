@@ -1,0 +1,217 @@
+{
+ "shots": [
+  "v152_390_01_gate_bizlink44.png",
+  "v152_390_02_guest_journal.png",
+  "v152_390_02b_guest_mypage.png",
+  "v152_390_03_search_typed.png",
+  "v152_390_04_product_info_p10.png",
+  "v152_390_05_product_sheet_p10.png",
+  "v152_360_04_product_info_p10.png",
+  "v152_360_03_search_typed.png",
+  "v152_430_04_product_info_p10.png",
+  "v152_430_03_search_typed.png"
+ ],
+ "errors": [],
+ "net": [],
+ "checks": {
+  "gate": {
+   "h": 44,
+   "w": 85,
+   "minH": "44px",
+   "text": "사업자 정보 보기",
+   "line": "의료기관이 아니에요 사업자 정보 보기",
+   "touch": 0
+  },
+  "guest": {
+   "role": "guest",
+   "journal": {
+    "on": true,
+    "text": "기록(일지·사진)은 가입하면 볼 수 있어요. 예약은 가입 없이도 할 수 있어요.",
+    "gate": true,
+    "active": [
+     "screen-home"
+    ]
+   },
+   "mypage": {
+    "on": true,
+    "text": "내 정보·회차권 내역은 가입하면 볼 수 있어요. 예약은 가입 없이도 할 수 있어요.",
+    "gate": true,
+    "active": [
+     "screen-home"
+    ]
+   }
+  },
+  "toast": {
+   "before": true,
+   "afterSwitch": {
+    "on": false,
+    "body": false,
+    "active": [
+     "screen-teachers"
+    ]
+   }
+  },
+  "search": {
+   "panelOpen": true,
+   "hits": 1,
+   "teacher": true,
+   "task": true,
+   "cards": 1,
+   "belowField": true,
+   "bodyOverflow": 0,
+   "rehab": false
+  },
+  "product": {
+   "p1": {
+    "price": "90,000원 (VAT 포함)",
+    "term": "예약 확정일로부터 30일 이내 1회 60분 방문 완료",
+    "sum": "90,000원",
+    "cta": "비회원으로 바로 예약 · 카드결제"
+   },
+   "p10": {
+    "price": "900,000원 (VAT 포함)",
+    "term": "결제일로부터 90일 이내 10회 방문 완료",
+    "sum": "900,000원",
+    "cta": "10회권 구매하기 · 900,000원",
+    "member": "회원으로 10회권 구매",
+    "top": "900,000원 VAT 포함 · 1회 60분 × 10회"
+   },
+   "sheet": {
+    "open": true,
+    "text": "상품명 1:1 방문 운동 60분 프로그램 판매·제공 똑똑쌤 금액 900,000원 VAT 포함 · 10회 서비스 제공 기간 결제일로부터 90일 이내 10회 방문 완료 제공 방법 선생님이 가정으로 방문 결제 수단 국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요."
+   },
+   "back_p1": {
+    "price": "90,000원 (VAT 포함)",
+    "term": "예약 확정일로부터 30일 이내 1회 60분 방문 완료",
+    "sum": "90,000원"
+   }
+  },
+  "w360": {
+   "gateTouch": 0,
+   "gateH": 44,
+   "p10": {
+    "price": "900,000원 (VAT 포함)",
+    "term": "결제일로부터 90일 이내 10회 방문 완료",
+    "sum": "900,000원",
+    "overflow": 0
+   },
+   "search": {
+    "open": true,
+    "hits": 1,
+    "overflow": 0,
+    "touch": 0
+   }
+  },
+  "w430": {
+   "gateTouch": 0,
+   "gateH": 44,
+   "p10": {
+    "price": "900,000원 (VAT 포함)",
+    "term": "결제일로부터 90일 이내 10회 방문 완료",
+    "sum": "900,000원",
+    "overflow": 0
+   },
+   "search": {
+    "open": true,
+    "hits": 1,
+    "overflow": 0,
+    "touch": 0
+   }
+  },
+  "perf": {
+   "base": {
+    "throttle": 1,
+    "bootMs": 775.2,
+    "dclMs": 187.1,
+    "loadMs": 199.8,
+    "typingHandlerMs": [
+     0.7,
+     0.5,
+     0.5,
+     0.4,
+     0.7,
+     0.6
+    ],
+    "typingListAfterDebounceMs": [
+     184.3
+    ],
+    "singleInputHandlerMs": [
+     0.6
+    ],
+    "singleListAfterDebounceMs": [
+     183.6
+    ],
+    "enterSyncMs": 6.6,
+    "sheetOpenMs": [
+     10.1
+    ],
+    "sheetFrameMs": 20.5,
+    "touchApplyFullScanMs": 4.6
+   },
+   "cpu4x": {
+    "throttle": 4,
+    "bootMs": 1673.5,
+    "dclMs": 832,
+    "loadMs": 891.4,
+    "typingHandlerMs": [
+     2.8,
+     2.4,
+     2.6,
+     2,
+     2.7,
+     2.3
+    ],
+    "typingListAfterDebounceMs": [
+     197.7
+    ],
+    "singleInputHandlerMs": [
+     2.1
+    ],
+    "singleListAfterDebounceMs": [
+     195.9
+    ],
+    "enterSyncMs": 30.3,
+    "sheetOpenMs": [
+     43.7
+    ],
+    "sheetFrameMs": 81.4,
+    "touchApplyFullScanMs": 23.5
+   }
+  },
+  "budget": {
+   "version": "v152",
+   "index_bytes": 2728939,
+   "index_limit": 2826240,
+   "index_headroom": 97301,
+   "css_chars": 538161,
+   "css_limit": 558000,
+   "css_headroom": 19839,
+   "braces": [
+    5676,
+    5676
+   ],
+   "media": 181,
+   "font_size": 1540,
+   "radius_decls": 866,
+   "phone_010": 2,
+   "phone_031": 27,
+   "phone_031_lines": 26,
+   "live_secret": false,
+   "live_gck": 1,
+   "task_therapist": 26,
+   "rehab_therapist": 0
+  }
+ },
+ "verdict": {
+  "gate44": true,
+  "guest": true,
+  "toastClear": true,
+  "search": true,
+  "product": true,
+  "widths": true,
+  "perf": true,
+  "errors": 0,
+  "budget": true
+ },
+ "ok": true
+}

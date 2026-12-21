@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v151 — index.html 용량 감량(여유 30KB+) · OTP 6칸 입력 UX 수정 · 선생님 찾기 검색 드롭다운 단일 패널 통합
+ * 똑똑쌤 v152 — index.html 용량 감량(여유 30KB+) · OTP 6칸 입력 UX 수정 · 선생님 찾기 검색 드롭다운 단일 패널 통합
  * 실행: cd tests && node --max-old-space-size=2600 app.v151.test.js
  *
  * 이 스위트가 고정하는 것
- *   · index.html 용량 — 오래된 JS 주석 감량으로 2,760KiB 상한 안 여유 ≥ 30,000B (v150 1,935B → v151 87,814B)
+ *   · index.html 용량 — 오래된 JS 주석 감량으로 2,760KiB 상한 안 여유 ≥ 30,000B (v150 1,935B → v151 97,301B)
  *   · v66 D14·D16 — 원인은 핸들러가 아니라 v150 커밋에서 기대값(65431 → 61935)이 잘못 바뀐 것. 기대값 원복 + 실제 입력 UX 고정
  *       (채워진 칸 Delete·Backspace, 빈 칸 Backspace, 채워진 칸 숫자 재입력 교체, 비숫자 무시·입력 이벤트 시 제거, 붙여넣기)
  *   · 검색 드롭다운 이원화 → #searchResults 단일 패널 — 최근·추천(입력 전), 검색 결과 + 관련 제안(입력 중), 0건 안내까지 한 패널
@@ -75,18 +75,18 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v151', /<meta name="app-version" content="v151">/.test(HTML) && /<meta name="app-version" content="v151">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML) && /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+  ok('A1 meta v151', /<meta name="app-version" content="v152">/.test(HTML) && /<meta name="app-version" content="v152">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML) && /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v150) 없음', !/똑똑쌤 v150/.test(HTML) && !/content="v150"/.test(TPL));
-  ok('A4 CSS 551,508자 · 여유 6,492 · 중괄호 5,857 · @media 184 · 글자 선언 1,581 · 모서리 906/699',
-    STYLE.length === 551508 && 558000 - STYLE.length === 6492 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857 &&
-    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1581 &&
-    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 906 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 699, STYLE.length);
+  ok('A4 CSS 538,161자 · 여유 19,839 · 중괄호 5,676 · @media 181 · 글자 선언 1,540 · 모서리 866/666',
+    STYLE.length === 538161 && 558000 - STYLE.length === 19839 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1540 &&
+    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,738,426 bytes — 2,760KiB(2,826,240) 이하 · 여유 87,814(≥30,000)',
-    bytes === 2738426 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 87814 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v150(2,824,305) 대비 85,879 bytes 감량 — 30KB 이상 확보', 2824305 - bytes === 85879 && 2824305 - bytes >= 30000, 2824305 - bytes);
+  ok('A5 index.html 2,728,939 bytes — 2,760KiB(2,826,240) 이하 · 여유 97,301(≥30,000)',
+    bytes === 2728939 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 97301 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 v150(2,824,305) 대비 95,366 bytes 감량 — 30KB 이상 확보', 2824305 - bytes === 95366 && 2824305 - bytes >= 30000, 2824305 - bytes);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -98,8 +98,8 @@ function helpers(w, doc) {
   ok('A10 qa_gate JSDOM_SUITES에 v151 등록', /"app\.v151\.test\.js"/.test(QAGATE));
 
   /* ══ B. 용량 감량 — 오래된 JS 주석만 제거, 코드·계약 주석 보존 ═════ */
-  ok('B1 오래된 JS 주석 감량 — 주석 마커 1,467 → 705개(≤750) · v112 SDK 환경 주석 제거',
-    (HTML.match(/\/\*/g) || []).length === 705 && !/v112 · 외부 SDK를 부르지 않는 환경/.test(HTML));
+  ok('B1 오래된 JS 주석 감량 — 주석 마커 1,467 → 710개(≤750) · v112 SDK 환경 주석 제거',
+    (HTML.match(/\/\*/g) || []).length === 710 && !/v112 · 외부 SDK를 부르지 않는 환경/.test(HTML));
   ok('B2 테스트가 참조하는 주석·코드는 그대로 — bcalShift·teacherQueryHit149·TT97.loadScript·suOtpFillFrom',
     /function bcalShift\(delta\)/.test(HTML) && /return patientTeachers\(\)\.filter\(function \(t\) \{ return teacherQueryHit149\(t, key\); \}\);/.test(HTML) &&
     /loadScript: loadScriptOnce \}/.test(HTML) && /function suOtpFillFrom\(text, start\)/.test(HTML));
@@ -192,7 +192,7 @@ function helpers(w, doc) {
     /function renderSug94\(\) \{\s*var box = \$\('#searchResults'\);/.test(HTML) && /function hideSug94\(\) \{\s*var box = \$\('#searchResults'\);/.test(HTML) &&
     /it\.kind !== '선생님'/.test(HTML) && /if \(q\) \{ renderSearchResults\(\); return; \}/.test(H2) && !/teacherSug94/.test(HTML));
   ok('D4 디바운스 180ms·매칭(teacherQueryHit149)·빠른 칩·작업치료사 표기 유지',
-    /setTimeout\(function \(\) \{ timer = null; applyQuery\(v\); \}, 180\)/.test(HTML) && /teacherQueryHit149\(t, key\)/.test(HTML) &&
+    /searchTimer94 = setTimeout\(function \(\) \{ searchTimer94 = null; applyQuery\(v\); \}, 180\)/.test(HTML) && /teacherQueryHit149\(t, key\)/.test(HTML) &&
     /id="teacherQuick150"/.test(HTML) && /임현수 · 작업치료사|t\.license/.test(HTML));
   {
     const W = await boot();

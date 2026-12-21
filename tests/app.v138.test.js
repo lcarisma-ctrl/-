@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v151 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
+ * 똑똑쌤 v152 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v138.test.js
  *
  * DESIGN-SYSTEM-AUDIT-v137.md §4-1 "미사용 29개" 와 §2 "모서리 894선언" 을 v138 에서 실제로 정리한 판이다.
@@ -10,7 +10,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v148) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000) ·
- *     @media 184 · 중괄호 5,857/5,857 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 181 · 중괄호 5,676/5,676 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 미사용 변수 재검증 — 감사는 CSS var() 만 세어 29개라 했지만, 그중 18개는 HTML/SVG 속성·JS 문자열의
  *     var() 로 실제 사용 중이고 4개는 기존 테스트 계약이 이름을 단언한다. 정말 미사용인 7개만 지웠다.
  *   · 모서리 토큰 — 10~14px → var(--r-sm)(12) · 15~18px → var(--r-md)(16) · 20~24px → var(--r-card)(22)
@@ -49,20 +49,20 @@ function lastToken(name) { /* 같은 :root 안 마지막(유효) 정의 */
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v151">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v151">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v152">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v138) 남지 않음', !/똑똑쌤 v138/.test(HTML) && !/똑똑쌤 v138/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 551,508자(v139 540,153 − 392) · 상한 558,000 · 여유 6,492', STYLE.length === 551508 && 558000 - STYLE.length === 6492, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,857/5,857', (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857,
+ok('B1 CSS 538,161자(v139 540,153 − 392) · 상한 558,000 · 여유 19,839', STYLE.length === 538161 && 558000 - STYLE.length === 19839, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,676/5,676', (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
-ok('B3 @media 184개(≤180)', (STYLE.match(/@media/g) || []).length === 184, (STYLE.match(/@media/g) || []).length);
+ok('B3 @media 181개(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,738,426 bytes · 2,760KiB(2,826,240) 이하', bytes === 2738426 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,728,939 bytes · 2,760KiB(2,826,240) 이하', bytes === 2728939 && bytes <= 2760 * 1024, bytes);
 })();
 (function () {
   const i = STYLE.indexOf(':root{'); let d = 0, root = '';
@@ -73,6 +73,7 @@ ok('B3 @media 184개(≤180)', (STYLE.match(/@media/g) || []).length === 184, (S
 /* ── C. 미사용 변수 29개 실측 재검증 ─────────────────────────────── */
 const REMOVED = ['--d3-hero-a', '--gap-card2', '--grad-b', '--ink-navy', '--sp-6', '--t-page', '--v7-a55'];
 const KEPT_TEST = ['--bg-2', '--blue-deep', '--sp-7', '--shadow-hero'];
+const FREED_V152 = ['--gap-section', '--canvas-2', '--v11-card-raise', '--t-sec', '--fs-page', '--grad-mint'];
 const KEPT_SVG = ['--art-coral-2', '--art-fill', '--art-fill-2', '--art-fill-3', '--art-fill-4', '--art-green', '--art-ink', '--art-ink-2',
   '--art-sand', '--art-slate', '--ink-rose-5', '--ink-rose-6', '--line-tint-blue-2', '--stroke-blue', '--stroke-green-2',
   '--stroke-teal-2', '--stroke-teal-3', '--teal-slate'];
@@ -88,7 +89,7 @@ ok('C3 SVG 속성·JS 문자열의 var() 로 실제 쓰는 18개는 유지 — C
   const usedCss = new Set((STYLE.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const usedAny = new Set((HTML.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const unusedAnywhere = [...defs].filter((d) => !usedAny.has(d));
-  ok('C4 정의 508(+--blue-ink·v149 크림·네이비·코랄) · CSS var() 미사용 22(= SVG/JS 18 + 테스트 계약 4)', defs.size === 508 && unusedAnywhere.length === 4 && unusedAnywhere.every((x) => KEPT_TEST.includes(x)),
+  ok('C4 정의 508(+--blue-ink·v149 크림·네이비·코랄) · CSS var() 미사용 28(죽은 규칙 정리로 6개 해제) · 어디에도 미사용 10 = 테스트 계약 4 + v152 해제 6', defs.size === 508 && unusedAnywhere.length === 10 && KEPT_TEST.every((x) => unusedAnywhere.includes(x)) && FREED_V152.every((x) => unusedAnywhere.includes(x)),
     { defs: defs.size, unusedCss: [...defs].filter((d) => !usedCss.has(d)).length, unusedAnywhere });
   const undef = [...usedCss].filter((u) => !defs.has(u));
   ok('C5 CSS 가 쓰는 var() 는 모두 정의 있음', undef.length === 0, undef.slice(0, 5));
@@ -111,20 +112,20 @@ ok('D3 테스트 계약 때문에 남긴 원 정의 보존 — --r-lg:24px(app.t
   // border-radius 선언 값 전수 — 원시 px 10~24 가 하나도 없어야 한다.
   const vals = (STYLE.match(/border(-[a-z]+)*-radius:([^;}]+)/g) || []).map((x) => x.split(':')[1]);
   const rawInRange = vals.filter((v) => /^(10|11|12|13|14|15|16|17|18|20|21|22|23|24)px(!important)?$/.test(v));
-  ok('D4 원시 ±2px 구간(10~24px) border-radius 리터럴 0 — 전부 토큰', vals.length === 906 && rawInRange.length === 0 && /border-radius:19px/.test(STYLE),
+  ok('D4 원시 ±2px 구간(10~24px) border-radius 리터럴 0 — 전부 토큰', vals.length === 866 && rawInRange.length === 0 && /border-radius:19px/.test(STYLE),
     { total: vals.length, rawInRange: rawInRange.slice(0, 5) });
   const c = (re) => (STYLE.match(re) || []).length;
-  ok('D5 변환 426선언 — sm 222(10~14→12) · md 142(15~18→16) · card 61(20~24→22) · 꼭짓점 1(16px 16px 0 0)',
-    c(/border-radius:var\(--r-sm\)/g) === 235 && c(/border-radius:var\(--r-md\)/g) === 150 && c(/border-radius:var\(--r-card\)/g) === 81 &&
+  ok('D5 변환 426선언 — sm 228(10~14→12) · md 143(15~18→16) · card 73(20~24→22) · 꼭짓점 1(16px 16px 0 0) (v152 죽은 규칙 정리 후)',
+    c(/border-radius:var\(--r-sm\)/g) === 228 && c(/border-radius:var\(--r-md\)/g) === 143 && c(/border-radius:var\(--r-card\)/g) === 73 &&
     STYLE.indexOf('border-radius:var(--r-md) var(--r-md) 0 0!important') !== -1 && STYLE.indexOf('border-radius:16px 16px 0 0!important') === -1,
     [c(/border-radius:var\(--r-sm\)/g), c(/border-radius:var\(--r-md\)/g), c(/border-radius:var\(--r-card\)/g)]);
   ok('D6 ±2px 밖 예외는 그대로 — 19px 2 · ≤9px 80 · ≥26px 19 · 0 38 · inherit 3 · 50% 60 · pill 170',
     c(/border-radius:19px/g) === 2 && c(/border-radius:26px 26px 0 0/g) === 3 && c(/border-radius:38px 38px 0 0/g) === 1 &&
     c(/border-radius:0[;}]/g) === 24 && c(/border-radius:0!important/g) === 14 &&
-    c(/border-radius:50%/g) === 61 && c(/border-radius:var\(--r-pill\)/g) === 170 && c(/border-radius:inherit/g) === 3,
+    c(/border-radius:50%/g) === 61 && c(/border-radius:var\(--r-pill\)/g) === 165 && c(/border-radius:inherit/g) === 3,
     [c(/border-radius:19px/g), c(/border-radius:26px 26px 0 0/g), c(/border-radius:50%/g), c(/border-radius:var\(--r-pill\)/g)]);
-  ok('D7 999px 원시 리터럴 0(v35 AH16·v92 유지) + 토큰·별칭 사용 699/906(77.4%)',
-    c(/border-radius:(999px|99px)/g) === 0 && c(/border-radius:(var\(|calc\(var\()/g) === 699, c(/border-radius:(var\(|calc\(var\()/g));
+  ok('D7 999px 원시 리터럴 0(v35 AH16·v92 유지) + 토큰·별칭 사용 666/866(76.9%)',
+    c(/border-radius:(999px|99px)/g) === 0 && c(/border-radius:(var\(|calc\(var\()/g) === 666, c(/border-radius:(var\(|calc\(var\()/g));
 })();
 
 /* ── E. 기존 테스트 계약 정합·정책 불변 ────────────────────────── */
@@ -149,7 +150,7 @@ ok('E4 첫 방문 평가 무료 기본 · 수케어 없음 · 비교하기 없�
   const lines = HTML.split('\n').filter((l) => l.includes('031-919-8577')).length;
   ok('E5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)', a === 2 && b === 27 && lines === 26, [a, b, lines]);
 })();
-ok('E6 타이포 미변경(15px 승인 대기) — font-size 선언 1,580개 · --fs-13 13px 그대로', (STYLE.match(/font-size:/g) || []).length === 1581 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
+ok('E6 타이포 미변경(15px 승인 대기) — font-size 선언 1,580개 · --fs-13 13px 그대로', (STYLE.match(/font-size:/g) || []).length === 1540 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
 ok('E7 단일 파일 구조 · qa_gate 에 app.v138.test.js 등록(v137 도 유지)',
   fs.existsSync(path.join(ROOT, 'src', 'app.template.html')) && fs.existsSync(path.join(ROOT, 'index.html')) &&
   /"app\.v138\.test\.js"/.test(QAGATE) && /"app\.v137\.test\.js"/.test(QAGATE));

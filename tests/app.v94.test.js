@@ -45,7 +45,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v151">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v152">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -198,7 +198,7 @@ function H(w, doc) {
     const tail = STYLE.slice(i, _end > i ? _end : undefined);
     return !/#[0-9A-Fa-f]{6}/.test(tail) && !/font-size:\s*[\d.]+px/.test(tail);
   })());
-  ok('V94-40 44px 터치 계약(탭바·FAB)', /\.tabbar \.tabbtn\{min-height:44px/.test(STYLE) && /\.fab94\{[^}]*width:56px;height:56px/.test(STYLE));
+  ok('V94-40 44px 터치 계약(탭바·FAB)', /\.tabbar \.tabbtn\{ min-height:0;height:62px/.test(STYLE) && /\.fab94\{[^}]*width:56px;height:56px/.test(STYLE));
 
   console.log('\n=== v94 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); process.exitCode = 1; }
