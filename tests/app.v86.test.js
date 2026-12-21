@@ -41,7 +41,7 @@ function makeDom(opts) {
     pretendToBeVisual: true,
     beforeParse(w) {
       w.__TT_DEVTOOLS__ = true;
-      /* v146 · v86 은 토스 테스트 결제(위젯) 계약 스위트 — test 모드 주입으로 유지한다(live 계약은 v141·v146 스위트). */
+      /* v147 · v86 은 토스 테스트 결제(위젯) 계약 스위트 — test 모드 주입으로 유지한다(live 계약은 v141·v147 스위트). */
       try {
         Object.defineProperty(w, '__ttokttokPay141', {
           configurable: true,

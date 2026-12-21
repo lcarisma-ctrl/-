@@ -54,10 +54,10 @@ function run() {
   const win = A.window;
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta v119', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v146',
+  ok('A1 meta v119', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v147',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v146/.test(doc.body.innerHTML) && /똑똑쌤 v146 · 화면 표시/.test(HTML));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v147/.test(doc.body.innerHTML) && /똑똑쌤 v147 · 화면 표시/.test(HTML));
 
   /* ── 2) 토스 할부(일시불) 안내 ───────────────────────────────────── */
   ok('B1 NEED_CARD_PAYMENT_DETAIL 문구에 카드사·할부(일시불 포함)', /NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월\(일시불 포함\)을 모두 선택한 뒤 다시 눌러 주세요\.'/.test(HTML));
@@ -111,7 +111,7 @@ function run() {
   /* ── 8) CSS 예산·부팅 ───────────────────────────────────────────── */
   ok('H1 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('H2 CSS 550,500자 이하', STYLE.length <= 557500, STYLE.length);
-  ok('H3 @media 180개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('H3 @media 190개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('H4 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('H5 손짓 훅·토스 위젯 코드 노출', !!win.__ttokttokGesture && /window\.__ttokttokBook86 = \{/.test(HTML));
 

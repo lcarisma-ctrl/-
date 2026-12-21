@@ -64,9 +64,9 @@ async function run() {
   const booted = await bootWait(win);
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v146',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v147',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v146">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v147">/.test(TPL));
 
   /* ── 2) 회차권 목록 — 시트 안에서는 한 열 ─────────────────────────── */
   ok('B1 768px 이상 회차권 두 열 규칙 없음',
@@ -139,7 +139,7 @@ async function run() {
   /* ── 6) CSS 예산·균형 ────────────────────────────────────────────── */
   ok('F1 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('F2 CSS 550,500자 이하', STYLE.length <= 557500, STYLE.length);
-  ok('F3 @media 180개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('F3 @media 190개 이하(v113)', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('F4 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   if (fails.length) {

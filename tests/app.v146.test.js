@@ -80,15 +80,15 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v146', /<meta name="app-version" content="v146">/.test(HTML) && /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML) && /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
-  ok('A3 옛 표기(똑똑쌤 v145) 없음', !/똑똑쌤 v145/.test(HTML) && !/content="v145"/.test(TPL));
-  ok('A4 CSS 541,750자(v145 541,307 + v146 규칙 443) · 여유 16,250 · 중괄호 5,755 · @media 179 · 글자 선언 1,564(15px 상향 미적용)',
-    STYLE.length === 541750 && 558000 - STYLE.length === 16250 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5755 && (STYLE.match(/\}/g) || []).length === 5755 &&
-    (STYLE.match(/@media/g) || []).length === 179 && (STYLE.match(/font-size:/g) || []).length === 1564, STYLE.length);
+  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A3 옛 표기(똑똑쌤 v146) 없음', !/똑똑쌤 v146/.test(HTML) && !/content="v146"/.test(TPL));
+  ok('A4 CSS 548,570자(v147 규칙 +6,224) · 여유 9,430 · 중괄호 5,830 · @media 183 · 글자 선언 1,580(15px 상향 미적용)',
+    STYLE.length === 548570 && 558000 - STYLE.length === 9430 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 &&
+    (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1580, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,809,857 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2809857, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,822,873 bytes(여유 3,367)', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&

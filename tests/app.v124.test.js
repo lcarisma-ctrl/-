@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v146 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
+ * 똑똑쌤 v147 — 카드 '표본 부족' 중복 제거 · PC 홈/선생님 여백·히어로 비율 · CSS 여유 · 결제 3단계 기본 선택(무료 평가)
  * 실행: cd tests && node --max-old-space-size=2000 app.v124.test.js
  *
  * 이 스위트가 고정하는 것
@@ -10,7 +10,7 @@
  *     허위 숫자는 만들지 않는다.
  *   · PC(≥1024) 홈 히어로 사진이 카드 높이를 꽉 채운다(244px 사진 + 빈 그라데이션 박스 없음).
  *   · PC 홈·선생님 화면의 푸터(사업자 정보 · 요금 · 이용 규칙)가 앱 프레임 바닥에 앉는다.
- *   · CSS는 558,000자 상한에서 5,000자 이상 여유가 있고 @media 180개 이하·중괄호 균형을 지킨다.
+ *   · CSS는 558,000자 상한에서 5,000자 이상 여유가 있고 @media 190개 이하·중괄호 균형을 지킨다.
  *   · 예약 3단계의 기본 상품은 '첫 방문 평가 무료(0원)'다 — 무료 평가를 쓴 계정만 1회권(90,000원)으로 연다.
  *     총액 바·하단 결제 버튼·요약 문구도 무료에 맞춰지고, 1회권·4·8·12회권 선택과 토스 결제 경로는 그대로다.
  */
@@ -109,16 +109,16 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v146', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v147', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
-  ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('B4 덮어쓰이던 옛 규칙 정리(빈 v124 블록 정리 흔적)', /v124 · 카드 문구 중복 제거/.test(STYLE));
 
   /* ── C. v124 CSS 규칙(정적) ───────────────────────────────────── */
@@ -170,7 +170,7 @@ function passState(h) {
   await sleep(300);
   const chips = h.$$('#teacherSheetBody #teacherTrust90 .t90-chip').map((x) => h.text(x));
   ok('F7 상세 시트 신뢰 지표 칩(리뷰 0건이라 별점·후기는 숨기고 응답률·첫 빈자리·재방문율 3칩)', chips.length === 3, chips);
-  ok('F8 상세 시트에서 아직 없음 원칙을 알려 준다(응답률·재방문율 칩 + 근거 문단, v146 문구)',
+  ok('F8 상세 시트에서 아직 없음 원칙을 알려 준다(응답률·재방문율 칩 + 근거 문단, v147 문구)',
     chips.some((c) => /응답률/.test(c) && /아직 없음/.test(c)) && chips.some((c) => /재방문율/.test(c) && /아직 없음/.test(c)) &&
     /아직 없음/.test(h.text('#teacherTrustHow90')));
   h.click(h.$('#teacherSheet [data-sheet-close]'));

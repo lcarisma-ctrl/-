@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 검증된 재활 선생님이 집으로</title>
-<meta name="app-version" content="v146">
+<meta name="app-version" content="v147">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,6 +45,72 @@ body:not(.is-test) #wstep-3 #payBtn{display:none}
 #entryGate .g68-quiet button{min-height:44px}
 /* v146 · 예약 3단계 "방문 상품" 라벨이 두 줄로 끊기지 않게 */
 #b101PassT{white-space:nowrap;flex:0 0 auto}
+/* v147 · 홈 화면 앱 셸 레이어 개편 — 첫 화면 탭바·사업자 정보 접힘·게스트 홈·헤더 고정·처음 안내·고객센터 */
+.app{overflow-x:clip}
+.g147t{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;max-width:none!important;height:62px!important;z-index:5}
+#entryGate .gate-inner{justify-content:space-between;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+#entryGate .g94-grid147{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#entryGate .g94-grid147 .g94-q{flex-direction:column;align-items:flex-start;gap:0;min-height:74px;height:auto;padding:9px 10px;border-radius:var(--r-sm)}
+#entryGate .g94-grid147 .g94-q-ico{width:26px;height:26px;border-radius:8px;margin:0 0 6px}
+#entryGate .g94-grid147 .g94-q-ico .ic{width:15px;height:15px}
+#entryGate .g94-grid147 .g94-q b{display:block;width:100%;font-size:calc(13px * var(--fs-scale));line-height:1.25;white-space:normal;word-break:keep-all}
+#entryGate .g94-grid147 .g94-q>span:last-child{display:block;max-width:100%;font-size:calc(11px * var(--fs-scale));line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#entryGate .gate-biz147{margin:2px 0 0}
+#entryGate .gate-biz147>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 8px;font-size:calc(12px * var(--fs-scale));font-weight:700;color:var(--v7x-ink-2);cursor:pointer}
+#entryGate .gate-biz147>summary::-webkit-details-marker{display:none}
+#entryGate .gate-biz147>summary::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .16s var(--ease)}
+#entryGate .gate-biz147[open]>summary::after{transform:rotate(-135deg)}
+#entryGate .gate-biz147 .gate-legal{margin-top:0;padding:0 2px 4px}
+@media(min-width:520px){#entryGate .gate-inner{justify-content:flex-start;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.g147t{left:calc(50% - 203px)!important;right:auto!important;width:406px!important}}
+@media(min-width:1024px){#entryGate .gate-inner{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+body.mode-guest .guest-bar{margin:8px 16px 0;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-card);gap:8px}
+body.mode-guest .guest-bar .gb-ico{width:20px;height:20px;flex:0 0 20px}
+body.mode-guest .guest-bar .btn{padding:0 12px;border-radius:var(--r-sm)}
+#guestHome.g68-guest{padding:12px 16px 10px}
+#guestHome .g68-hero{padding:2px 2px 0}
+#guestHome .g68-hero h1{margin-top:4px;font-size:calc(23px * var(--fs-scale));line-height:1.28}
+#guestHome .g68-hero .g68-sub{margin-top:6px;font-size:calc(14px * var(--fs-scale))}
+#guestHome .g68-eval{margin-top:16px;padding:16px 16px 14px}
+#guestHome .g68-eval h2{margin-top:8px;font-size:calc(18px * var(--fs-scale))}
+#guestHome .g68-eval p{margin-top:6px;font-size:calc(13.5px * var(--fs-scale));line-height:1.55}
+#guestHome .g68-eval .btn{margin-top:12px}
+#guestHome .g68-sub-btn{margin-top:6px}
+#guestHome .g68-nearby{margin-top:22px}
+#guestHome .g68-sec-head h2{font-size:calc(18px * var(--fs-scale))}
+#guestHome .g68-rows{margin-top:8px}
+#guestHome .g68-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#guestHome .g68-fact{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px * var(--fs-scale));font-weight:700;color:var(--ink-muted);background:var(--surface-3);border-radius:8px;padding:4px 8px;white-space:nowrap}
+#guestHome .g68-fact .ic{width:12px;height:12px}
+#guestHome .g68-steps{margin-top:24px}
+#guestHome .g68-sec-note{font-size:calc(12.5px * var(--fs-scale));font-weight:600;color:var(--ink-caption)}
+#guestHome .g68-step-list{list-style:none;margin:8px 0 0;padding:0;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);overflow:hidden}
+#guestHome .g68-step-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;position:relative}
+#guestHome .g68-step-list li>div,#guestHome .g68-trust-row>div{flex:1 1 auto;min-width:0}
+#guestHome .g68-step-list li+li::before{content:'';position:absolute;left:52px;right:0;top:0;height:1px;background:var(--line-2)}
+#guestHome .g68-step-n{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--blue-50);color:var(--ink-link);font-size:calc(12.5px * var(--fs-scale));font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#guestHome .g68-step-list b{display:block;font-size:calc(14px * var(--fs-scale));font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#guestHome .g68-step-list div>span{display:block;margin-top:2px;font-size:calc(12.5px * var(--fs-scale));line-height:1.5;color:var(--ink-caption);word-break:keep-all}
+#guestHome .g68-trust{margin-top:14px;padding:4px 16px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card)}
+#guestHome .g68-trust-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0}
+#guestHome .g68-trust-row+.g68-trust-row{border-top:1px solid var(--line-2)}
+#guestHome .g68-trust-ico{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:var(--tint-teal);color:var(--ink-teal);display:flex;align-items:center;justify-content:center}
+#guestHome .g68-trust-ico .ic{width:15px;height:15px}
+#guestHome .g68-trust-row b{display:block;font-size:calc(13.5px * var(--fs-scale));font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#guestHome .g68-trust-row div>span{display:block;margin-top:2px;font-size:calc(12px * var(--fs-scale));line-height:1.5;color:var(--ink-caption);word-break:keep-all}
+#guestHome .g68-fine{margin-top:16px}
+#screen-cs101 .cb100 .callbook-top{align-items:center;gap:10px}
+#screen-cs101 .cb100 .callbook-ico{flex:0 0 36px;width:36px;height:36px}
+#screen-cs101 .cb100 .cb100-t{flex:1 1 auto;min-width:0}
+#screen-cs101 .cb100 .cb100-t b{display:block;line-height:1.3;word-break:keep-all}
+#screen-cs101 .cb100 .cb100-t p{line-height:1.45;word-break:keep-all}
+#screen-cs101 .cb100 .cb100-btn{margin-top:0;width:auto;flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:var(--r-sm);font-size:var(--fs-13);font-weight:700;white-space:nowrap}
+#tutorial{align-items:flex-start;overflow-y:auto}
+#tutorial .tut{height:auto;min-height:0;flex:0 0 auto}
+#tutorial .tut-view{flex:0 0 auto}
+#tutorial .tut-step{max-height:none}
+#tutorial .tut-bottom{padding-top:12px}
+@media(min-width:720px){#tutorial{align-items:center;overflow:visible}#tutorial .tut-view{flex:0 1 auto}#tutorial .tut-step{max-height:100%}}
+@media(max-height:700px) and (max-width:719px){#tutorial{align-items:stretch;overflow:hidden}#tutorial .tut{height:100%}#tutorial .tut-view{flex:1 1 auto;min-height:0}#tutorial .tut-step{max-height:100%;overflow-y:auto}}
 </style>
 <body>
 
@@ -244,6 +310,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   </script>
 
   
+  
+
   <nav class="tabbar tabbar94" data-mode="customer" aria-label="고객 메뉴">
     <button class="tabbtn is-active" type="button" data-tab="home" aria-selected="true" aria-label="홈">
       <span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></span>
@@ -345,7 +413,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="g68-guest" id="guestHome" hidden>
         <div class="g68-hero">
           <p class="g68-eyebrow">가입 없이 둘러보기</p>
-          <h1>우리 집 근처<br>재활 선생님</h1>
+          <h1>우리 집 근처 재활 선생님</h1>
           <p class="g68-sub">면허를 확인한 선생님이 방문&nbsp;60분 · 첫&nbsp;평가&nbsp;무료</p>
         </div>
 
@@ -364,6 +432,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </div>
           <p class="g68-demo92">지금 배정 가능한 선생님만 보여 드려요. 가입하고 지역을 고르면 방문 가능 여부를 바로 알려드려요.</p>
           <div class="g68-rows" id="guestTeacherList"></div>
+          <div class="g68-facts" id="guestFacts147" aria-label="방문 정보"></div>
+        </section>
+
+        <section class="g68-steps" id="guestSteps147" aria-labelledby="guestStepsTitle">
+          <div class="g68-sec-head">
+            <h2 id="guestStepsTitle">이용 방법</h2>
+            <span class="g68-sec-note">3단계면 시작돼요</span>
+          </div>
+          <ol class="g68-step-list">
+            <li><span class="g68-step-n" aria-hidden="true">1</span><div><b>방문 예약</b><span>지역·불편한 곳·시간만 고르면 1분이면 끝나요.</span></div></li>
+            <li><span class="g68-step-n" aria-hidden="true">2</span><div><b>집에서 1:1 평가</b><span>선생님이 걸음·관절·통증을 직접 확인해요. 첫 평가는 무료예요.</span></div></li>
+            <li><span class="g68-step-n" aria-hidden="true">3</span><div><b>회차권 고르고 시작</b><span>1회 60분 방문 · 회당 90,000원 · 이동비 없음</span></div></li>
+          </ol>
+        </section>
+
+        <section class="g68-trust" id="guestTrust147" aria-label="안심 안내">
+          <div class="g68-trust-row">
+            <span class="g68-trust-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+            <div><b>면허·경력을 확인한 선생님</b><span>국가면허와 경력을 확인한 선생님이 방문해요.</span></div>
+          </div>
+          <div class="g68-trust-row">
+            <span class="g68-trust-ico" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
+            <div><b>방문 24시간 전까지 100% 환불</b><span>일정이 어려우면 전액 환불되고, 선생님은 한 번 바꿀 수 있어요.</span></div>
+          </div>
+          <div class="g68-trust-row">
+            <span class="g68-trust-ico" aria-hidden="true"><svg class="ic"><use href="#i-tag"/></svg></span>
+            <div><b>투명한 정찰제 · 이동비 0원</b><span>회당 90,000원, 첫 1:1 방문 평가는 무료예요.</span></div>
+          </div>
         </section>
 
         <p class="g68-fine">고양·파주 방문 · 면허 확인 선생님 · 이동비 없음</p>
@@ -1209,7 +1305,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</span>
+        <span id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -2510,6 +2606,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 </div>
 
 
+
+
 <a class="fab94" id="kakaoFab94" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer"
    data-kakao87="chat" aria-label="카카오톡 상담" title="카카오톡 상담">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.4 1.45 4.53 3.68 5.88L6 20l3.2-1.9c.9.24 1.84.37 2.8.37 4.97 0 9-3.13 9-7.47S16.97 4 12 4z"/></svg>
@@ -2597,11 +2695,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <button class="gate-cta g94-cta" type="button" id="gateCta">방문 재활 예약하기</button>
     </section>
 
-    <nav class="g94-grid" aria-label="바로 가기">
-      <button class="g94-q" type="button" id="g94QuickBook">
-        <span class="g94-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-calendar"/></svg></span>
-        <b>방문 재활 예약</b><span>3분이면 끝</span>
-      </button>
+    <nav class="g94-grid g94-grid147" aria-label="바로 가기">
       <button class="g94-q" type="button" id="g94QuickTeachers">
         <span class="g94-q-ico" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
         <b>선생님 찾기</b><span>면허·경력 비교</span>
@@ -2628,7 +2722,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button type="button" id="gateTeacherLogin144">선생님 로그인</button><span class="q-dot" aria-hidden="true">·</span>
         <button type="button" id="gateTeacherLink">선생님 지원</button>
       </nav>
-      <p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</span></p>
+      <details class="gate-biz147" id="gateBiz147"><summary>사업자 정보 · 법적 안내</summary><p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</span></p></details>
     </div>
   </div>
 </div>
@@ -4267,7 +4361,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v146 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v147 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -12264,6 +12358,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       r = readSignup() ? 'customer' : 'guest'; tab = tab || 'home';
     }
     role = ROLE_DEF[r] ? r : 'customer';
+    try { if (typeof renderCallBookingCard === 'function') renderCallBookingCard(); } catch (eCb147) {}
     try { setTimeout(function () { if (window.__ttokttokHome81) window.__ttokttokHome81.render(); }, 40); } catch (homeErr) {}
     var roleSheet = $('#roleSheet');
     if (roleSheet) { roleSheet.classList.remove('is-open'); syncBodyState(); }
@@ -18201,6 +18296,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '</button>';
     }).join('');
     list.innerHTML = rows || '<p class="fine">지금은 지역별 선생님이 준비 중이에요. 가입하고 지역을 고르면 방문 가능 여부를 알려드려요.</p>';
+    /* v147 · 방문 정보 칩 — 선생님 데이터의 활동 지역·가능 시간과 1회 가격을 그대로 보여 준다 */
+    var facts147 = $('#guestFacts147');
+    if (facts147) {
+      var lead147 = patientTeachers()[0] || {};
+      var fh147 = '';
+      if (lead147.regions) fh147 += '<span class="g68-fact"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg>' + esc(lead147.regions) + '</span>';
+      if (lead147.availableSummary) fh147 += '<span class="g68-fact"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>' + esc(lead147.availableSummary) + '</span>';
+      fh147 += '<span class="g68-fact"><svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg>1회 60분</span>';
+      facts147.innerHTML = fh147;
+      facts147.hidden = !fh147;
+    }
     try { window.__ttokttokGuest68 = { version: 'v119', rows: patientTeachers().slice(0, 3).length }; } catch (e) {}
   }
 
@@ -19054,6 +19160,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       } catch (e) {}
     }
   }
+
+  /* v147 · 첫 화면 앱 셸 — 게이트 안에 고객 하단 탭과 같은 모양의 탭 막대(#gateTabbar147)를 둔다.
+     #appRoot 는 그대로 inert 로 잠기므로 v34 접근성 계약(배경 잠금·포커스 트랩)은 그대로다. */
+  (function initGateTabbar147() {
+    var gate = document.getElementById('entryGate');
+    var tb = document.querySelector('#appRoot .tabbar[data-mode="customer"]');
+    if (!gate || !tb || document.getElementById('gateTabbar147')) return;
+    var c = tb.cloneNode(true);
+    c.id = 'gateTabbar147';
+    c.className = 'tabbar tabbar94 g147t';
+    c.removeAttribute('data-mode');
+    c.setAttribute('aria-label', '첫 화면 메뉴');
+    var bs = c.querySelectorAll('.tabbtn');
+    for (var i = 0; i < bs.length; i++) {
+      var name = bs[i].getAttribute('data-tab') || '';
+      bs[i].removeAttribute('data-tab');
+      bs[i].setAttribute('data-gatetab', name);
+      var on = name === 'home';
+      bs[i].classList.toggle('is-active', on);
+      bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    gate.appendChild(c);
+  })();
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('#reportOpen')) { openReport(); return; }
@@ -25034,9 +25163,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (tip) tip.textContent = freeAssessmentOpen() ? '지금 시작하면 첫 1:1 방문 평가는 무료' : '다음 방문은 원하는 날짜와 시간으로 예약할 수 있어요';
     syncGateRegion();
     $('#entryGate').classList.add('is-open');
+    /* v147 · 첫 화면을 앱 셸로 — 게이트 안 하단 탭(#gateTabbar147)의 홈 탭을 선택 상태로 되돌린다 */
+    try {
+      document.body.classList.add('gate-open');
+      $$('#gateTabbar147 .tabbtn').forEach(function (b) {
+        var on = b.getAttribute('data-gatetab') === 'home';
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    } catch (eGate147) {}
   }
   function closeGate() {
     $('#entryGate').classList.remove('is-open');
+    try { document.body.classList.remove('gate-open'); } catch (eGate147b) {}
     closeGateSheet();
     closeRegionSheet();
   }
@@ -27360,6 +27499,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var bookBtn = e.target.closest('[data-book]');
     if (bookBtn) {
       startBooking({ passId: bookBtn.getAttribute('data-book') });
+      return;
+    }
+
+    /* v147 · 첫 화면(앱 셸) 하단 탭(#gateTabbar147) — 홈은 머무르고, 선생님은 둘러보기로, 예약·기록·내 정보는 가입/로그인 시트로 */
+    var gateTab147 = e.target.closest('#gateTabbar147 [data-gatetab]');
+    if (gateTab147) {
+      var gateTabName147 = gateTab147.getAttribute('data-gatetab');
+      if (gateTabName147 === 'teachers') {
+        closeGate();
+        if (!readSignup() && role !== 'guest') { try { enterGuest(); } catch (eGT147) {} }
+        showTab('teachers');
+        return;
+      }
+      if (gateTabName147 === 'home') {
+        try { $('#entryGate').scrollTop = 0; } catch (eGS147) {}
+        return;
+      }
+      openGateSheet('signup');
       return;
     }
 
@@ -32925,6 +33082,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var state = $('#callBookingState');
     if (!state) return;
     var mine = cbStore.items.filter(function (c) { return c.source === 'guardian'; });
+    /* v147 · 게스트(비로그인)에게는 시드 콜백(CB-… · cb-demo-1)을 보여 주지 않는다 */
+    if (role === 'guest') mine = mine.filter(function (c) { return String(c.id || '').indexOf('cb-demo') !== 0; });
     if (!mine.length) {
       state.textContent = '이름과 번호만 남기면 운영자가 직접 전화드려요. 예약이 확정되면 결제는 앱에서 해요.';
       return;
@@ -39412,6 +39571,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     return !tutSeen();
   }
   function tutStepsEl() { return D.querySelectorAll('#tutTrack .tut-step'); }
+  /* v147 · 모바일은 지금 단계 높이만큼만 차지하게 — 카드와 점·버튼 사이 빈 공간을 없앤다 */
+  function tutFitHeight() {
+    var viewEl = q('tutView');
+    if (!viewEl) return;
+    var el = q('tutorial');
+    if (!el || !el.classList.contains('is-open') || (W.innerWidth || 0) >= 720 || (W.innerHeight || 0) < 700) { viewEl.style.height = ''; return; }
+    var act = tutStepsEl()[tutIdx];
+    viewEl.style.height = (act && act.offsetHeight > 0) ? (act.offsetHeight + 'px') : '';
+  }
   function tutSync() {
     var el = D.documentElement;
     var ts = el.getAttribute('data-textsize') || 'md';
@@ -39471,6 +39639,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     /* v57 · 닫힌 채(display:none) 잰 알약은 0px이었다 — 열린 뒤·단계가 바뀔 때 다시 잰다. */
     var s1 = q('tutTextSize');
     if (s1) segSync(s1);
+    tutFitHeight();
   }
   function tutOpen(markOnClose) {
     var el = q('tutorial');
@@ -39488,6 +39657,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
       var s1 = q('tutTextSize');
       if (s1) segSync(s1);
+      tutFitHeight();
     }, 80);
     el.__tutMark = !!markOnClose;
     return true;
@@ -39531,6 +39701,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
     tutGo(tutIdx + (dx < 0 ? 1 : -1));
   }, true);
+  on(W, 'resize', function () { try { tutFitHeight(); } catch (eTH147) {} });
   on(D, 'keydown', function (e) {
     var el = q('tutorial');
     if (!el || !el.classList.contains('is-open')) return;
@@ -39556,6 +39727,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var btn = D.querySelector('#mpTextSize [data-textsize="' + v + '"]');
       if (btn) btn.click();
       tutSync();
+      setTimeout(tutFitHeight, 70);
       return;
     }
     if (t.closest('[data-login]') && tutShouldShow()) {

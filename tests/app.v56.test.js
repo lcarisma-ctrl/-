@@ -69,7 +69,7 @@ async function run() {
   const V_AT = STYLE.indexOf('24. v56');
   const V = V_AT > 0 ? STYLE.slice(V_AT) : '';
   const flat = V.replace(/\s+/g, ' ');
-  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v146', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v56', ($('meta[name="app-version"]') || {}).content === 'v147', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 v56 CSS 절이 v55 다음에 있다', V_AT > 0 && V_AT > STYLE.indexOf('23. v55'), V_AT);
   ok('A4 CSS·HTML 예산(41만자·1.81MB — v63 전 화면 통일 절)', STYLE.length <= 557500 && Buffer.byteLength(HTML, 'utf8') <= 2760 * 1024,
@@ -94,7 +94,7 @@ async function run() {
   ok('C6 로그인 시트 구조 그대로(번호·역할 3개)', !!$('#gatePhone') && $$('#gateRoles .role-card').length === 3, sheetHost ? 'ok' : 'none');
 
   /* ── 4) 경계(헤어라인) ─────────────────────────────────────── */
-  /* v146 · v132에서 <style> 이 개행 없는 한 줄로 빌드돼 `:root{...\n}` 정규식이 빈 문자열을 돌려줬다.
+  /* v147 · v132에서 <style> 이 개행 없는 한 줄로 빌드돼 `:root{...\n}` 정규식이 빈 문자열을 돌려줬다.
      중괄호 짝으로 :root 블록을 꺼내고, v128에서 --divider 가 var(--v7x-line) 토큰으로 옮겨간 현행 정의를 고정한다. */
   const rootBlock = (src, key) => {
     const i = src.indexOf(key);

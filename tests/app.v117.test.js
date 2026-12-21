@@ -108,14 +108,14 @@ async function openLeaveForReal(o) {
 
 (async () => {
   /* ── 0) 버전·불변 ─────────────────────────────────────────────── */
-  ok('A1 meta v119', /<meta name="app-version" content="v146">/.test(HTML));
-  ok('A2 템플릿도 v119', /<meta name="app-version" content="v146">/.test(TPL));
+  ok('A1 meta v119', /<meta name="app-version" content="v147">/.test(HTML));
+  ok('A2 템플릿도 v119', /<meta name="app-version" content="v147">/.test(TPL));
   ok('A3 앱 코드에 수케어 상호 없음', !/수케어/.test(HTML));
   ok('A4 실발송 스위치 미대입(__TTSMS_LIVE)', !/__TTSMS_LIVE\s*=(?!=)/.test(HTML) && /__TTSMS_LIVE === true/.test(HTML));
-  ok('A5 마이페이지 푸터·설정 시트 버전 v119', /똑똑쌤 v146/.test(HTML) && /똑똑쌤 v146 · 화면 표시/.test(HTML));
+  ok('A5 마이페이지 푸터·설정 시트 버전 v119', /똑똑쌤 v147/.test(HTML) && /똑똑쌤 v147 · 화면 표시/.test(HTML));
   ok('A6 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('A7 CSS 550,500자 이하', STYLE.length <= 557500, STYLE.length);
-  ok('A8 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('A8 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
 
   /* ── 1) 탈퇴 API 정적 계약 ─────────────────────────────────────── */
   ok('B1 서버 탈퇴 API 경로·호스트 상수', HTML.indexOf('/api/account/delete') !== -1 && HTML.indexOf('49-247-132-133.sslip.io') !== -1);

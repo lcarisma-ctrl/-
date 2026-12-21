@@ -45,7 +45,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v146">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v147">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -53,9 +53,9 @@ function H(w, doc) {
 
   /* ── 1) 첫 화면(게이트) = 홈다운 구성 · 가격 없음 ─────────────── */
   const gate = a.$('#entryGate');
-  ok('V94-03 첫 화면이 앱 홈 구조(로고·지역·인사·예약 CTA·바로가기)', !!gate &&
+  ok('V94-03 첫 화면이 앱 홈 구조(로고·지역·인사·예약 CTA·v147 바로가기 3칸)', !!gate &&
     !!a.$('#gateLogo') && !!a.$('#gateRegionBtn') && !!a.$('#gateTitle') && !!a.$('#gateCta') &&
-    a.$$('#entryGate .g94-q').length === 4);
+    a.$$('#entryGate .g94-q').length === 3 && !a.$('#g94QuickBook'));
   ok('V94-04 첫 화면에 90,000원 가격 표기 없음', !/90,000원/.test(a.text(gate)) && !/90,000원/.test(gate.innerHTML));
   ok('V94-05 상품 카드·구매 버튼은 첫 화면에서 빠짐', !a.$('#entryGate #gateProd93') && !a.$('#entryGate #gateGuestBook93'));
   ok('V94-06 신뢰 문구 2종 유지(수케어 0)', /10-2490501/.test(a.text('#gateTrust92')) &&
@@ -73,8 +73,8 @@ function H(w, doc) {
   ok('V94-10 상품 페이지 비회원·회원 CTA', !!a.$('#gateGuestBook93') && !!a.$('#p94MemberBook'));
   a.click(a.$('[data-product-back94]'));
   await sleep(60);
-  /* v146 · 첫 화면에서 연 상품 안내의 '뒤로'는 둘러보기·고객 홈이 아니라 첫 화면(시작 화면)으로 */
-  ok('V94-11 뒤로 가면 시작 화면으로(v146)', a.$('#entryGate').classList.contains('is-open') && !!a.$('#entryGate .gate-inner') && !a.$('#screen-home').classList.contains('is-active'));
+  /* v147 · 첫 화면에서 연 상품 안내의 '뒤로'는 둘러보기·고객 홈이 아니라 첫 화면(시작 화면)으로 */
+  ok('V94-11 뒤로 가면 시작 화면으로(v147)', a.$('#entryGate').classList.contains('is-open') && !!a.$('#entryGate .gate-inner') && !a.$('#screen-home').classList.contains('is-active'));
 
   /* ── 3) 하단 탭바 4개 + 채팅 ─────────────────────────────────── */
   a.click(a.$('[data-login="customer"]'));

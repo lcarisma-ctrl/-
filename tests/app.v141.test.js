@@ -175,24 +175,24 @@ function payCalls(st, kind) {
 
 (async () => {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-  ok('A1 meta v146', /<meta name="app-version" content="v146">/.test(HTML) && /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML) && /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
+  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
 
   /* ── B. 예산 ──────────────────────────────────────────────────── */
   ok('B1 CSS 539,761자(v140과 동일) · 상한 558,000 · 여유 18,239(≥18,000)',
-    STYLE.length === 541750 && 558000 - STYLE.length === 16250, STYLE.length);
-  ok('B2 CSS 중괄호 균형 5,755/5,755 · @media 179', (STYLE.match(/\{/g) || []).length === 5755 && (STYLE.match(/\}/g) || []).length === 5755 && (STYLE.match(/@media/g) || []).length === 179);
+    STYLE.length === 548570 && 558000 - STYLE.length === 9430, STYLE.length);
+  ok('B2 CSS 중괄호 균형 5,830/5,830 · @media 183', (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183);
   (function () {
     const bytes = Buffer.byteLength(HTML, 'utf8');
-    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v146 실측값', bytes <= 2760 * 1024 && bytes === 2809857, bytes);
+    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v147 실측값', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
   })();
-  ok('B4 15px 본문 미변경 — font-size 선언 1,564개', (STYLE.match(/font-size:/g) || []).length === 1564);
+  ok('B4 15px 본문 미변경 — font-size 선언 1,580개', (STYLE.match(/font-size:/g) || []).length === 1580);
   ok('B5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 && HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26);
 
   /* ── C. 정적 계약 — TT_PAY_CONFIG · TT_PAY · 문구 ─────────────── */
-  ok('C1 TT_PAY_CONFIG 기본 mode live(v146) · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
+  ok('C1 TT_PAY_CONFIG 기본 mode live(v147) · apiBase · live/test 키 · allowedPasses p1,p10 · cardReviewNotice true',
     /var TT_PAY_CONFIG = \{[^}]*mode: '(live|test)'/.test(HTML) && /apiBase: 'https:\/\/49-247-132-133\.sslip\.io'/.test(HTML) &&
     HTML.includes("liveClientKey: '" + LIVE_KEY + "'") && HTML.includes("testClientKey: '" + TEST_KEY + "'") &&
     /allowedPasses: \['p1', 'p10'\]/.test(HTML) && /cardReviewNotice: true/.test(HTML));

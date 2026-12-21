@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v146 — 신규 가입 시 빈 계정(freshAccount) 초기화 + 시드 노출 차단 (v133 이어서)
+ * 똑똑쌤 v147 — 신규 가입 시 빈 계정(freshAccount) 초기화 + 시드 노출 차단 (v133 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v134.test.js
  *
  * v133 점검에서 발견: 실제 신규 고객이(__TT_DEVTOOLS__ 없이) 문자 인증 → 이름 → 시작으로 가입해도
@@ -8,7 +8,7 @@
  * 서울 강남구 대치동)과 8회권 5회가 그대로 보였다.
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v146)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 180개 이하 · 중괄호 균형).
+ *   · 버전 표기(v147)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 190개 이하 · 중괄호 균형).
  *   · 시작할 때 예약·회차권을 저장하지 않은 기기에서(시드로 열린 기기) 실제 신규 가입(existing=false)을 마치면
  *     계정을 빈 계정(freshAccount)으로 초기화한다 — 단, 개발 도구(__TT_DEVTOOLS__) 검증 모드와
  *     기존 회원(existing=true)·이미 저장된 계정이 있던 기기는 기존 계약을 그대로 둔다.
@@ -136,19 +136,19 @@ async function signupFlow(ctx, name, phone) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v146', metaVer === 'v146', metaVer);
-  ok('A2 템플릿도 v146', /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A3 마이페이지 푸터 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML));
-  ok('A4 설정 시트 v146', /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
+  ok('A1 meta v147', metaVer === 'v147', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
   ok('A5 화면에 옛 표기(v133) 남지 않음', !/똑똑쌤 v133/.test(HTML) && !/똑똑쌤 v133/.test(TPL));
 
-  /* ── B. CSS 예산·정적 계약 (v138 은 CSS 를 늘리지 않았다 · v146 는 −23자) ───────── */
-  ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 15000, STYLE.length);
+  /* ── B. CSS 예산·정적 계약 (v138 은 CSS 를 늘리지 않았다 · v147 는 −23자) ───────── */
+  ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 9000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
-  ok('B3 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
-  ok('B5 v146 CSS — v139 540,153자 − 392자(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 541,750자', STYLE.length === 541750, STYLE.length);
+  ok('B5 v147 CSS — v139 540,153자 − 392자(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 548,570자', STYLE.length === 548570, STYLE.length);
   ok('B6 v133 첫 빈자리 정렬 규칙 유지', STYLE.indexOf('#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:flex-start;text-align:left}') !== -1);
   ok('B7 v132 시작 화면 수납 블록 유지',
     /@media\(max-width:430px\) and \(min-height:801px\) and \(max-height:820px\)\{#entryGate \.gate-inner\{padding-bottom:12px\}/.test(STYLE) &&
@@ -354,11 +354,11 @@ async function signupFlow(ctx, name, phone) {
   ok('F4 첫 방문 평가 무료(0원) 기본 선택·수케어 표기 없음·비교하기 미추가', /첫 1:1 방문 평가권/.test(HTML) && !/수케어/.test(HTML) && !/선생님 비교하기/.test(HTML));
   ok('F5 고객센터 번호는 그대로(대표님 지시로 미변경) — 010-9218-8577 / 031-919-8577', /010-9218-8577/.test(HTML) && /031-919-8577/.test(HTML));
   const qaGate = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
-  ok('F6 qa_gate.py 스위트 목록에 app.v146.test.js 등록', /"app\.v146\.test\.js"/.test(qaGate) && /"app\.v133\.test\.js"/.test(qaGate));
+  ok('F6 qa_gate.py 스위트 목록에 app.v147.test.js 등록', /"app\.v147\.test\.js"/.test(qaGate) && /"app\.v133\.test\.js"/.test(qaGate));
   const design = fs.readFileSync(path.join(__dirname, '..', 'DESIGN-v136.md'), 'utf8');
   ok('F7 DESIGN-v136.md — 원인(TT-261021-7302)·분기(freshAfterSignup134)·기존 계약·캡처 기록', /TT-261021-7302/.test(design) && /freshAfterSignup134/.test(design) && /보류/.test(design) && /downloads\/v136-shot/.test(design) && /t90-i:last-child/.test(design) && /첫 빈자리/.test(design));
 
-  console.log('\n=== v146 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v147 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

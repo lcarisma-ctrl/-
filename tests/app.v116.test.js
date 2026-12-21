@@ -65,8 +65,8 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·금지어 ─────────────────────────────────────────────── */
-  ok('A1 meta v116', /<meta name="app-version" content="v146">/.test(HTML));
-  ok('A2 템플릿도 v116', /<meta name="app-version" content="v146">/.test(TPL));
+  ok('A1 meta v116', /<meta name="app-version" content="v147">/.test(HTML));
+  ok('A2 템플릿도 v116', /<meta name="app-version" content="v147">/.test(TPL));
   ok('A3 앱 코드에 수케어 상호 없음(2026-12-10 지시)', !/수케어/.test(HTML), (HTML.match(/.{0,20}수케어.{0,20}/) || [''])[0]);
   ok('A4 실결제·실문자 스위치 미대입', !/__TTSMS_LIVE\s*=(?!=)/.test(HTML));
 
@@ -236,7 +236,7 @@ function helpers(w, doc) {
   ok('I5 시드 예약 TT-261021-7302', /TT-261021-7302/.test(HTML));
   ok('I6 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('I7 CSS 550,500자 이하', STYLE.length <= 557500, STYLE.length);
-  ok('I8 @media 180개 이하', (STYLE.match(/@media/g) || []).length <= 180, (STYLE.match(/@media/g) || []).length);
+  ok('I8 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('I9 대표 프로필 값은 한 곳(TT_OWNER116)에 모여 있다', /var TT_OWNER116 = \{/.test(HTML) && /var SAMPLES116 = \[/.test(HTML));
 
   if (fails.length) {

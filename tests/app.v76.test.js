@@ -92,9 +92,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v146',
+  ok('A1 meta v76(현재 v77)', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v147',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v146">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v147">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
 
   /* ── 2) @media 안쪽 죽은 규칙 정리 ─────────────────────────────── */
@@ -109,7 +109,7 @@ async function run() {
   // v108 · 탭바 높이(1024) · 찾기 2열(1280) 절이 붙어 173
   // v110 · 데스크톱 상단 내비(1024) + 작은 화면 시작 화면(max-height:660)으로 @media 2개 추가(173 → 175)
   // v110 · 시작 화면 높이 수납 2단(≤800·≤760) + 찾기 상세 열 높이(1280)·낮은 화면 여백(≤820)으로 4개 추가(175 → 179)
-  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~180 · v113 평점 자리 규칙 1개)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=180;})(),
+  ok('B3 @media 블록 수(v94 최소 스크롤 포함 137~190 · v113 평점 자리 규칙 1개 · v147 +2)', (function(){var n=(STYLE.match(/@media/g)||[]).length; return n>=137 && n<=190;})(),
     (STYLE.match(/@media/g) || []).length);
   const deadMedia = ['.gate-point', '.gate-points', '.gate-point-ico', '.gate-brand', '.gate-brand-row',
     '.gate-logo', '.gate-region', '.gate-tip', '.gate-note', '.gate-q', '.gate-quiet', '.gate-teacher',
@@ -178,7 +178,7 @@ async function run() {
   /* v107 · v104 문자(SMS) 1단계 + 관리자 전체 현황 6구역 블록으로 +796KB — 상한을 820KB로 올린다(F1 2,760KiB 안). */
   /* v116 · 대표·샘플 프로필 6건(한국어 문구)과 관리자 대표 편집 칸으로 +19KB — 상한을 840KB로 올린다(F1 2,760KiB 안). */
   /* v118 · 회원 탈퇴·알림톡 매핑 +20KB, v119 · 개인정보 보관 기간 모듈·보안 정리 +7KB — 상한을 870KB로 올린다(F1 2,780KiB 안). */
-  ok('F2 index.html v78(1,903,813B) 대비 +930KB 이내(v97~v107·v116~v123·v141·v146 포함 — v146 P0·P1 수정 +5KB, 2,760KiB 상한 안)', bytes - 1903813 < 930000 && bytes <= 2760 * 1024, bytes - 1903813);
+  ok('F2 index.html v78(1,903,813B) 대비 +930KB 이내(v97~v107·v116~v123·v141·v147 포함 — v147 P0·P1 수정 +5KB, 2,760KiB 상한 안)', bytes - 1903813 < 930000 && bytes <= 2760 * 1024, bytes - 1903813);
   ok('F3 CSS 상한 이하(v99 540,000)', STYLE.length <= 557500, STYLE.length);
 
   console.log('\napp.v76.test.js — ' + pass + ' passed, ' + fails.length + ' failed');

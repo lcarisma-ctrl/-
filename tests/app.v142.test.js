@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v146 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
- * 실행: cd tests && /workspace/.tools/node20/bin/node app.v146.test.js
+ * 똑똑쌤 v147 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
+ * 실행: cd tests && /workspace/.tools/node20/bin/node app.v147.test.js
  *
  * 이 스위트가 고정하는 것
  *   · P0-1 결제: live 1회권도 위젯(variantKey 404) 대신 토스 결제창(payment().requestPayment)으로 연다.
@@ -150,12 +150,12 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v146', /<meta name="app-version" content="v146">/.test(HTML) && /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML) && /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
+  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
-  ok('A4 CSS 541,750자(v146 P0 레이어 규칙 +708) · 여유 16,250 · 중괄호 5,755 · @media 179',
-    STYLE.length === 541750 && 558000 - STYLE.length === 16250 &&
-    (STYLE.match(/\{/g) || []).length === 5755 && (STYLE.match(/\}/g) || []).length === 5755 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
+  ok('A4 CSS 548,570자(v147 P0 레이어 규칙 +708) · 여유 9,430 · 중괄호 5,830 · @media 183',
+    STYLE.length === 548570 && 558000 - STYLE.length === 9430 &&
+    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('A5 index.html 2,760KiB(2,826,240) 이하', bytes <= 2760 * 1024, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
@@ -459,14 +459,14 @@ async function bootToStep3(o) {
   }
 
   /* ── K. 등록·문서 ──────────────────────────────────────────────── */
-  ok('K1 qa_gate 에 app.v146.test.js 등록 · DESIGN-v146.md · downloads/v146-shot 캡처',
-    /"app\.v146\.test\.js"/.test(QAGATE) && /"app\.v141\.test\.js"/.test(QAGATE) &&
-    fs.existsSync(path.join(ROOT, 'DESIGN-v146.md')) &&
-    fs.existsSync(path.join(ROOT, 'downloads', 'v146-shot', 'v146_measure.json')) &&
-    fs.readdirSync(path.join(ROOT, 'downloads', 'v146-shot')).filter((f) => /\.png$/.test(f)).length >= 5,
-    fs.existsSync(path.join(ROOT, 'DESIGN-v146.md')));
+  ok('K1 qa_gate 에 app.v147.test.js 등록 · DESIGN-v147.md · downloads/v147-shot 캡처',
+    /"app\.v147\.test\.js"/.test(QAGATE) && /"app\.v141\.test\.js"/.test(QAGATE) &&
+    fs.existsSync(path.join(ROOT, 'DESIGN-v147.md')) &&
+    fs.existsSync(path.join(ROOT, 'downloads', 'v147-shot', 'v147_measure.json')) &&
+    fs.readdirSync(path.join(ROOT, 'downloads', 'v147-shot')).filter((f) => /\.png$/.test(f)).length >= 5,
+    fs.existsSync(path.join(ROOT, 'DESIGN-v147.md')));
 
-  console.log('\n=== v146 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v147 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

@@ -69,14 +69,14 @@ function helpers(w, doc) {
 
 (async function main() {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v146', /<meta name="app-version" content="v146">/.test(HTML) && /<meta name="app-version" content="v146">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v146', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v146</.test(HTML) && /id="setVer98">똑똑쌤 v146 ·/.test(HTML));
+  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v143) 없음', !/똑똑쌤 v143/.test(HTML) && !/content="v143"/.test(TPL));
-  ok('A4 CSS 541,750자(v146 P0 레이어 규칙 +708) · 여유 16,250 · 중괄호 5,755 · @media 179',
-    STYLE.length === 541750 && 558000 - STYLE.length === 16250 &&
-    (STYLE.match(/\{/g) || []).length === 5755 && (STYLE.match(/\}/g) || []).length === 5755 && (STYLE.match(/@media/g) || []).length === 179, STYLE.length);
+  ok('A4 CSS 548,570자(v147 P0 레이어 규칙 +708) · 여유 9,430 · 중괄호 5,830 · @media 183',
+    STYLE.length === 548570 && 558000 - STYLE.length === 9430 &&
+    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,809,857 bytes', bytes <= 2760 * 1024 && bytes === 2809857, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,822,873 bytes', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/live_sk_|live_gsk_/.test(HTML));
@@ -119,9 +119,9 @@ function helpers(w, doc) {
   {
     const G = await boot({ search: '?intro=0&skipTutorial=1' });
     const h = helpers(G.window, G.doc);
-    ok('C1 첫 화면 CTA = 방문 재활 예약하기(홈과 같은 이름)',
-      h.text('#gateCta') === '방문 재활 예약하기' && h.text('#g94BookTitle') === '방문 재활 예약' && /방문 재활 예약/.test(h.text('#g94QuickBook')),
-      [h.text('#gateCta'), h.text('#g94BookTitle'), h.text('#g94QuickBook')]);
+    ok('C1 첫 화면 CTA = 방문 재활 예약하기(홈과 같은 이름) · v147 중복 예약 타일 대신 예약 카드 하나',
+      h.text('#gateCta') === '방문 재활 예약하기' && h.text('#g94BookTitle') === '방문 재활 예약' && !h.$('#g94QuickBook') && h.$$('#entryGate .g94-q').length === 3,
+      [h.text('#gateCta'), h.text('#g94BookTitle'), h.$$('#entryGate .g94-q').length]);
     ok('C2 옛 첫 화면 CTA(방문 운동 예약하기) 0건 · 상품명은 그대로',
       !/방문 운동 예약하기/.test(HTML) && /1:1 방문 운동 60분 프로그램/.test(HTML));
     G.dom.window.close();
