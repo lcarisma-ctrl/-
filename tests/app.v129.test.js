@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v148 — PC 헤더 흔들림 0 · 공지사항 상시 안내 카드 · 무료 평가 완료 10회권 브릿지 (v128 이어서)
+ * 똑똑쌤 v149 — PC 헤더 흔들림 0 · 공지사항 상시 안내 카드 · 무료 평가 완료 10회권 브릿지 (v128 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v129.test.js
  *
  * 이 스위트가 고정하는 것
@@ -116,10 +116,10 @@ function preparePay(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v148', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v148">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v149', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v149">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);

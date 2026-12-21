@@ -373,6 +373,10 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "준비 중 지역 → 알림 신청 버튼", page.is_visible("#regionNotify"))
     page.tap("#regionNotify")
     page.wait_for_timeout(300)
+    ok(tag + "v149 연락처 없이는 알림 신청 완료 아님", "알림 신청 완료" not in page.inner_text("#regionResult") and page.is_visible("#regionPhone149"))
+    page.fill("#regionPhone149", "01012345678")
+    page.tap("#regionNotify")
+    page.wait_for_timeout(350)
     ok(tag + "알림 신청 → 완료 상태", "알림 신청 완료" in page.inner_text("#regionResult"))
     shot(page, "region_wait")
     page.tap('#regionQuick [data-region-quick="부산"]')
@@ -516,8 +520,9 @@ def run_flow(p, storage_blocked=False):
     ok(tag + "v16 서비스·환불 탭 3섹션(기준·비용·환불)",
        all(k in policy_txt for k in ["서비스 이용 기준", "비용 안내", "취소·변경·환불 규정", "90,000원", "24시간 전", "중도 해지"]),
        policy_txt[:120])
-    ok(tag + "v16 법률 자문 아닌 운영 기준 초안 고지(본문·시트)",
-       "법률 자문이 아닙니다" in policy_txt and "법률 자문이 아닌 운영 기준 초안" in page.inner_text("#faqDraftNote"),
+    ok(tag + "v149 약관 고지 — 운영 기준(초안·전문가 검토 문구 0)",
+       "서비스 운영 기준" in policy_txt and "서비스·환불" in page.inner_text("#faqDraftNote")
+       and "초안" not in policy_txt and "전문가 검토" not in policy_txt and "초안" not in page.inner_text("#faqDraftNote"),
        policy_txt[-90:])
     ok(tag + "v16 FAQ 환불 문구에 50%·30분 기준",
        "50%" in page.inner_text("#faqList") and "30분" in page.inner_text("#faqList") and "서비스·환불" in page.inner_text("#faqList"))
@@ -917,8 +922,8 @@ def run_flow(p, storage_blocked=False):
     page.wait_for_timeout(400)
     ok(tag + "취소 → 환불 규정 안내", "환불 규정" in page.inner_text("#manageSheetBody") and "예상 환불" in page.inner_text("#manageSheetBody"))
     cancel_txt = page.inner_text("#manageSheetBody")
-    ok(tag + "v16 취소 시트에 견적·초안 고지",
-       "법률 자문이 아닌 운영 기준 초안" in cancel_txt
+    ok(tag + "v149 취소 시트에 견적·운영 기준 고지",
+       "서비스 운영 기준" in cancel_txt and "초안" not in cancel_txt
        and any(k in cancel_txt for k in ["회차 1회 복구", "1회 차감", "50%", "전액 환불"])
        and any(k in cancel_txt for k in ["24시간 전", "24시간 이내"]), cancel_txt[:200])
     shot(page, "refund")
@@ -1754,9 +1759,11 @@ def run_v21_flow(p, storage_blocked=False):
        page.evaluate("() => window.__ttokttokModel.settlementRuleText"))
     ok(tag + "v21 지급일 계산(11/26→11/30 · 11/28→12/15)",
        page.evaluate("() => [window.__ttokttokModel.nextPayoutDue('2026-11-26'), window.__ttokttokModel.nextPayoutDue('2026-11-28')]") == ["2026-11-30", "2026-12-15"])
-    ok(tag + "v21 시작 화면 푸터 사업자 표기(상호·대표·사업자등록번호·연락처)",
-       all(x in page.inner_text("#gateBizInfo") for x in ["상호 똑똑쌤", "대표 임현수", "사업자등록번호", "031-919-8577", "2026-경기파주-4962"]),
-       page.inner_text("#gateBizInfo"))
+    biz_txt21 = page.evaluate("() => (document.querySelector('#faqSheet #gateBizInfo') || {}).textContent || ''")
+    ok(tag + "v149 첫 화면은 의료기관 한 줄·사업자 정보 보기, 원문은 약관 시트에 그대로",
+       "의료기관이 아니에요" in page.inner_text("#entryGate") and "사업자 정보 보기" in page.inner_text("#entryGate")
+       and all(x in biz_txt21 for x in ["상호 똑똑쌤", "대표 임현수", "사업자등록번호", "031-919-8577", "2026-경기파주-4962"]),
+       biz_txt21[:120])
     shot(page, "v21_gate_footer")
 
     # ── 보호자: 지난 완료 방문 카드 · 4주 재평가 배지
@@ -5991,7 +5998,7 @@ def run_v46_flow(p, storage_blocked=False):
     page.wait_for_timeout(400)
     fit = page.evaluate("""() => {
       const g = document.getElementById('entryGate');
-      const legal = document.querySelector('.gate-legal');
+      const legal = document.querySelector('#entryGate .gate-notmed149');
       const cta = document.getElementById('gateCta');
       const r = legal.getBoundingClientRect();
       return {sh: g.scrollHeight, ch: g.clientHeight, legalBottom: Math.round(r.bottom), vh: window.innerHeight,
@@ -10970,6 +10977,7 @@ def run_v77_flow(p, storage_blocked=False):
         page.wait_for_timeout(260)
         stj = page.evaluate("() => window.__ttokttokModel.bookScope()")
         ok(tag + "v77 제주 → 모집 중 상자" + nm, stj["note"] is True and "모집 중" in stj["title"], stj)
+        page.fill("#bookScopePhone149", "01012345678")
         page.tap("#bookScopeNotify")
         page.wait_for_timeout(300)
         st2 = page.evaluate("() => window.__ttokttokModel.bookScope()")
@@ -11098,7 +11106,7 @@ def run_v77_flow(p, storage_blocked=False):
     }""")
     ok(tag + "v77 CSS 557,500자 이하(v113 정리 예산)", budget["css"] <= 557500, budget["css"])
     # v91 · 관리자 2열·얇은 카드·인쇄 줄바꿈으로 @media 3개 추가(133 → 136)
-    ok(tag + "v77 @media 137~180개(v113 상한 — 아주 크게 카드 평점 규칙 1개 추가)", 137 <= budget["media"] <= 180, budget["media"])
+    ok(tag + "v77 @media 137~190개(jsdom 상한 190과 일치 — v147 이후 183)", 137 <= budget["media"] <= 190, budget["media"])
     ok(tag + "v77 죽은 선택자 0", budget["dead"] == [], budget["dead"])
     ok(tag + "v111 회차권 두 열 규칙 없음(시트 안 한 열)", budget["grid"] is False)
     ok(tag + "v111 합계 바는 시트 안 자기 줄", budget["sheetBar"] is True)

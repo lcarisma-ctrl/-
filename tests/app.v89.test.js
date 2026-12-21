@@ -68,7 +68,7 @@ function helpers(w, doc) {
 }
 
 (async () => {
-  ok('V89-01 meta v89', /<meta name="app-version" content="v148">/.test(HTML));
+  ok('V89-01 meta v89', /<meta name="app-version" content="v149">/.test(HTML));
 
   const A = await boot();
   const a = helpers(A.window, A.doc);

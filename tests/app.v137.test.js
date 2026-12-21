@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v148 — 원격 CI 실패 2건 복구(v56 D1 · v125 K3) · 뮤즈 v135 디자인 구조 감사 문서 (v136 이어서)
+ * 똑똑쌤 v149 — 원격 CI 실패 2건 복구(v56 D1 · v125 K3) · 뮤즈 v135 디자인 구조 감사 문서 (v136 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v147.test.js
  *
  * v135·v136 원격 QA 런이 실패한 두 항목을 고치고, 뮤즈 피드백(id 98)을 실측 감사 문서로 남긴 판이다.
@@ -33,14 +33,14 @@ function ok(name, cond, extra) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v148">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v149">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v149">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v136) 남지 않음', !/똑똑쌤 v136/.test(HTML) && !/똑똑쌤 v136/.test(TPL));
 
 /* ── B. CSS 예산·라이트 단일·--divider (v56 D1 복구) ──────────────── */
-ok('B1 CSS 예산 — v147 549,189자(v139 540,153 − 392 · 상한 558,000 · 여유 8,811)', STYLE.length === 549189 && STYLE.length <= 558000, STYLE.length);
+ok('B1 CSS 예산 — v147 550,571자(v139 540,153 − 392 · 상한 558,000 · 여유 7,429)', STYLE.length === 550571 && STYLE.length <= 558000, STYLE.length);
 ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
 ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
 (function () {

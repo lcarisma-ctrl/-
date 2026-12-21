@@ -71,9 +71,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v148',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v149',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v149">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -130,6 +130,7 @@ async function run() {
   ok('C5 부산은 바로 매칭 — 조사까지 맞게', /부산은 바로 매칭할 수 있어요/.test(st1.title), st1.title);
   ok('C6 매칭 가능한 곳은 알림 버튼을 숨긴다', st1.buttonHidden === true, String(st1.buttonHidden));
   ok('C7 시·도 기본옵션 17개+안내 유지(전국 구조 그대로)', bd.querySelectorAll('#bookProvince option').length === 18);
+  const bsn77 = bd.querySelector('#bookScopePhone149'); if (bsn77) { bsn77.value = '010-1234-5678'; bsn77.dispatchEvent(new B.window.Event('input', { bubbles: true })); }
   click(bd.querySelector('#bookScopeNotify'));
   await sleep(80);
   const st2 = B.window.__ttokttokModel.bookScope();

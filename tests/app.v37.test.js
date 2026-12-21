@@ -105,12 +105,13 @@ async function run() {
   const A = makeDom();
   await sleep(520);
   const dA = A.doc, WA = A.window, M = WA.__ttokttokModel, I = WA.__ttokttokInput;
-  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v148' &&
+  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v149' &&
     !!I && I.version === 'v37' && M.qaVersion === 'v34' && M.a11y.version === 'v34' && M.inputVersion === 'v37');
   ok('CA17 부트 JS 오류 0', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개.
      v61 · 가입 1단계 휴대폰(suPhone)이 합류해 13개. */
-  ok('CA18 규칙 입력란 13개가 바인딩됨', M.inputState().bound === 13 && M.inputState().fields === 13, JSON.stringify(M.inputState()));
+  /* v149 · 오픈 알림 연락처 두 칸(bookScopePhone149·regionPhone149) 합류해 14개. */
+  ok('CA18 규칙 입력란 14개가 바인딩됨', M.inputState().bound === 14 && M.inputState().fields === 14, JSON.stringify(M.inputState()));
 
   ok('CA19 휴대폰 포맷 — 010 3-4-4', M.formatInput('phone', '01012345678') === '010-1234-5678', M.formatInput('phone', '01012345678'));
   ok('CA20 휴대폰 포맷 — 011 3-3-4', M.formatInput('phone', '0111234567') === '011-123-4567', M.formatInput('phone', '0111234567'));

@@ -72,10 +72,10 @@ function helpers(w, doc) {
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v122', metaVer === 'v148', metaVer);
-  ok('A2 템플릿도 v122', /<meta name="app-version" content="v148">/.test(TPL));
-  ok('A3 마이페이지 푸터에 버전 자리(#mpVer121)', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML));
-  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
+  ok('A1 meta v122', metaVer === 'v149', metaVer);
+  ok('A2 템플릿도 v122', /<meta name="app-version" content="v149">/.test(TPL));
+  ok('A3 마이페이지 푸터에 버전 자리(#mpVer121)', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
+  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
   ok('A5 옛 표기(v118) 남지 않음', !/똑똑쌤 v118/.test(HTML) && !/똑똑쌤 v118/.test(TPL));
   ok('A6 하단 바에 결제 버튼(#bookPayFoot103) 존재', /<button class="d3-next" type="button" id="bookPayFoot103" hidden>/.test(HTML));
   ok('A7 3단계 이전 버튼은 84px(전체 폭 아님)', /\.bsheet101-foot\.is-last \.d3-back\{flex:0 0 84px\}/.test(HTML) &&
@@ -89,7 +89,7 @@ function helpers(w, doc) {
   ok('B0 부팅', !!w.__ttokttokBooted);
   c.click(c.$('[data-login="customer"]'));
   await sleep(200);
-  ok('B1 푸터 버전 = meta', c.text('#mpVer121') === '검증된 재활 선생님이 집으로 · 똑똑쌤 ' + metaVer, c.text('#mpVer121'));
+  ok('B1 푸터 버전 = meta', c.text('#mpVer121') === '재활 선생님이 집으로 · 똑똑쌤 ' + metaVer, c.text('#mpVer121'));
 
   c.click(c.$('#homeBookBtn'));
   await sleep(150);
