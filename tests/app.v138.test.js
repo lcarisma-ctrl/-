@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v152 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
+ * 똑똑쌤 v153 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v138.test.js
  *
  * DESIGN-SYSTEM-AUDIT-v137.md §4-1 "미사용 29개" 와 §2 "모서리 894선언" 을 v138 에서 실제로 정리한 판이다.
@@ -10,7 +10,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v148) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000) ·
- *     @media 181 · 중괄호 5,676/5,676 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 181 · 중괄호 5,677/5,677 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 미사용 변수 재검증 — 감사는 CSS var() 만 세어 29개라 했지만, 그중 18개는 HTML/SVG 속성·JS 문자열의
  *     var() 로 실제 사용 중이고 4개는 기존 테스트 계약이 이름을 단언한다. 정말 미사용인 7개만 지웠다.
  *   · 모서리 토큰 — 10~14px → var(--r-sm)(12) · 15~18px → var(--r-md)(16) · 20~24px → var(--r-card)(22)
@@ -49,20 +49,20 @@ function lastToken(name) { /* 같은 :root 안 마지막(유효) 정의 */
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v152">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v153">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v153">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v138) 남지 않음', !/똑똑쌤 v138/.test(HTML) && !/똑똑쌤 v138/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 538,161자(v139 540,153 − 392) · 상한 558,000 · 여유 19,839', STYLE.length === 538161 && 558000 - STYLE.length === 19839, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,676/5,676', (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676,
+ok('B1 CSS 537,876자(v139 540,153 − 392) · 상한 558,000 · 여유 20,124', STYLE.length === 537876 && 558000 - STYLE.length === 20124, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,677/5,677', (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
 ok('B3 @media 181개(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,728,939 bytes · 2,760KiB(2,826,240) 이하', bytes === 2728939 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,731,224 bytes · 2,760KiB(2,826,240) 이하', bytes === 2731224 && bytes <= 2760 * 1024, bytes);
 })();
 (function () {
   const i = STYLE.indexOf(':root{'); let d = 0, root = '';
@@ -89,12 +89,12 @@ ok('C3 SVG 속성·JS 문자열의 var() 로 실제 쓰는 18개는 유지 — C
   const usedCss = new Set((STYLE.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const usedAny = new Set((HTML.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const unusedAnywhere = [...defs].filter((d) => !usedAny.has(d));
-  ok('C4 정의 508(+--blue-ink·v149 크림·네이비·코랄) · CSS var() 미사용 28(죽은 규칙 정리로 6개 해제) · 어디에도 미사용 10 = 테스트 계약 4 + v152 해제 6', defs.size === 508 && unusedAnywhere.length === 10 && KEPT_TEST.every((x) => unusedAnywhere.includes(x)) && FREED_V152.every((x) => unusedAnywhere.includes(x)),
+  ok('C4 정의 502(v153 미사용 변수 6개 정리) · CSS var() 미사용 23 · 어디에도 미사용 5 = 테스트 계약 4 + --grad-mint 제거로 참조가 끊긴 --teal-fill-2(v45 계약 유지) · v152 해제 6개 이름은 HTML·STYLE·TPL 어디에도 없음', defs.size === 502 && unusedAnywhere.length === 5 && KEPT_TEST.every((x) => unusedAnywhere.includes(x)) && FREED_V152.every((x) => { const rx = new RegExp(x.replace(/[-]/g, '\\-') + '(?![A-Za-z0-9_-])'); return !defs.has(x) && !rx.test(STYLE) && !rx.test(HTML) && !rx.test(TPL); }),
     { defs: defs.size, unusedCss: [...defs].filter((d) => !usedCss.has(d)).length, unusedAnywhere });
   const undef = [...usedCss].filter((u) => !defs.has(u));
   ok('C5 CSS 가 쓰는 var() 는 모두 정의 있음', undef.length === 0, undef.slice(0, 5));
   const defDecls = (STYLE.match(/--[A-Za-z0-9_-]+\s*:/g) || []).length;
-  ok('C6 변수 재정의 포함 선언 582회(586 → 579, v149 +3)', defDecls === 582, defDecls);
+  ok('C6 변수 재정의 포함 선언 572회(v152 582 − 미사용 6개 정의 10회)', defDecls === 572, defDecls);
 })();
 
 /* ── D. 모서리 토큰 수렴 (±2px) ───────────────────────────────── */

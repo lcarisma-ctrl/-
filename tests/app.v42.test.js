@@ -77,7 +77,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v152',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v153',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -87,7 +87,7 @@ async function run() {
     JSON.stringify(w.__ttokttokTextSize));
 
   /* ── 1) 타입 토큰이 사용자 배율 하나를 곱한다 ────────────────── */
-  const tokenNames = ['fs-11h', 'fs-13', 'fs-22', 'fs-page', 't-hero', 't-body', 't-meta', 't-micro'];
+  const tokenNames = ['fs-11h', 'fs-13', 'fs-22', 'fs-title', 't-hero', 't-body', 't-meta', 't-micro'];
   const tokenOf = (name) => {
     const m = STYLE.match(new RegExp('--' + name + '\\s*:\\s*([^;}]+)'));
     return m ? m[1].trim() : '';
@@ -99,7 +99,7 @@ async function run() {
   ok('A7 크게 1.15 · 아주 크게 1.3', /html\[data-textsize="lg"\]\{--fs-scale:1\.15\}/.test(STYLE) &&
     /html\[data-textsize="xl"\]\{--fs-scale:1\.3\}/.test(STYLE));
   ok('A8 토큰 기준 픽셀값 유지(v41과 같다)', /calc\(11\.5px \* var\(--fs-scale\)\)/.test(tokenOf('fs-11h')) &&
-    /calc\(23px \* var\(--fs-scale\)\)/.test(tokenOf('fs-page')) &&
+    /calc\(20px \* var\(--fs-scale\)\)/.test(tokenOf('fs-title')) &&
     /calc\(28px \* var\(--fs-scale\)\)/.test(tokenOf('t-hero')));
 
   /* ── 2) 글자 크기 화면 ──────────────────────────────────────── */

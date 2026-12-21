@@ -92,7 +92,7 @@ async function run() {
   ok('AH3 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
   ok('AH4 토큰 이름이 의미 단위로 정리(색)', ['--text-caption', '--text-muted', '--text-on-brand', '--surface', '--line', '--grad-brand'].every((t) => defs.has(t)));
   ok('AH5 토큰 이름이 의미 단위로 정리(여백·타이포·모서리·그림자·겹침)',
-    ['--sp-1', '--sp-2h', '--sp-7', '--pad-x', '--fs-cap', '--fs-page', '--r-pill', '--shadow-card', '--z-sheet', '--z-gate'].every((t) => defs.has(t)));
+    ['--sp-1', '--sp-2h', '--sp-7', '--pad-x', '--fs-cap', '--fs-title', '--r-pill', '--shadow-card', '--z-sheet', '--z-gate'].every((t) => defs.has(t)));
   ok('AH6 예전 두 이름(--muted/--muted-2)은 사라짐', !defs.has('--muted') && !defs.has('--muted-2'));
   ok('AH7 CSS 어디에도 var(--muted) 형태가 남지 않음', !/var\(--muted(-2)?\)/.test(HTML));
 
@@ -111,7 +111,7 @@ async function run() {
     const v = token(name);
     ok('AH11 ' + label + ' ' + name + ' 대비 4.5:1 이상 (' + bg + ')', contrast(v, bg) >= 4.5, name + '=' + v + ' ' + contrast(v, bg).toFixed(2));
   }
-  const grads = { '--grad-brand': ['#1B64DA', '#1B64DA'], '--grad-mint': ['#0B7A6B', '#0A6E60'] };
+  const grads = { '--grad-brand': ['#1B64DA', '#1B64DA'] };
   for (const t of Object.keys(grads)) {
     ok('AH12 ' + t + ' 두 정지점 모두 흰 글자 4.5:1 이상', grads[t].every((c) => contrast(c, '#FFFFFF') >= 4.5) && (/var\(--/.test(tokenRaw(t)) || token(t).indexOf(grads[t][0]) > -1),
       token(t));
@@ -130,14 +130,14 @@ async function run() {
     const m = v.match(/^calc\(([0-9.]+)px \* var\(--fs-scale\)\)$/);
     return m ? m[1] + 'px' : v;
   };
-  ok('AH15 글자 크기 토큰이 실제 값과 일치(--fs-11h=11.5px, --fs-page=23px)',
-    basePx('fs-11h') === '11.5px' && basePx('fs-page') === '23px', token('fs-11h') + '/' + token('fs-page'));
+  ok('AH15 글자 크기 토큰이 실제 값과 일치(--fs-11h=11.5px, --fs-title=20px)',
+    basePx('fs-11h') === '11.5px' && basePx('fs-title') === '20px', token('fs-11h') + '/' + token('fs-title'));
   ok('AH16 알약 모서리는 --r-pill로', (STYLE.match(/border-radius:(999px|99px)/g) || []).length === 0 &&
     (STYLE.match(/border-radius:var\(--r-pill\)/g) || []).length >= 50);
   ok('AH17 z-index 주요 층이 토큰으로(시트 130·게이트 300·토스트 400)',
     token('z-sheet') === '130' && token('z-gate') === '300' && token('z-toast') === '400' &&
     (STYLE.match(/z-index:\s*\d{3}/g) || []).length === 0, (STYLE.match(/z-index:\s*\d{3}/g) || []).join(','));
-  ok('AH18 그림자 토큰 8종이 :root에 모임', ['--shadow-card', '--shadow-float', '--shadow-hero', '--v7-card', '--v9-shadow', '--v9-shadow-raise', '--v11-card', '--v11-card-raise'].every((t) => defs.has(t)));
+  ok('AH18 그림자 토큰 7종이 :root에 모임(v153 --v11-card-raise 정리)', ['--shadow-card', '--shadow-float', '--shadow-hero', '--v7-card', '--v9-shadow', '--v9-shadow-raise', '--v11-card'].every((t) => defs.has(t)));
 
   /* ── 4) 인라인 스타일 회수 ─────────────────────────────────── */
   const statics = (HTML.match(/style="([^"]*)"/g) || []).map((x) => x.slice(7, -1)).filter((x) => x.indexOf("' +") < 0);
@@ -166,7 +166,7 @@ async function run() {
   const d = A.doc;
   const W = A.window;
   const M = W.__ttokttokModel;
-  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v152');
+  ok('AH25 meta v35', (d.querySelector('meta[name=app-version]') || {}).content === 'v153');
   ok('AH26 v33 빈 상태 클래스 유지(empty-v7)', !!d.querySelector('.empty-v7') || /empty-v7/.test(HTML));
   ok('AH27 word-break:keep-all 규칙 유지(단어 중간 줄바꿈 없음)', /word-break:keep-all/.test(STYLE) && (STYLE.match(/word-break:keep-all/g) || []).length >= 5,
     String((STYLE.match(/word-break:keep-all/g) || []).length));

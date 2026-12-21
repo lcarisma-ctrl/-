@@ -9,7 +9,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v139) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(똑똑쌤 v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000, 목표 17,500 이상) ·
- *     @media 181 · 중괄호 5,676/5,676 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 181 · 중괄호 5,677/5,677 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 예약 시트 머리 — 진행 표시가 닫기 버튼 왼쪽(시각 순서 제목 → 1 / 3 → ×), 세로 중심선 오차 0px,
  *     닫기 버튼 44×44px 이상. 375×812 · 390×844 · 1280×800 × 1/2/3단계 실측(v139_measure.json).
  *   · 파랑 별칭 토큰 통합 — 대표 토큰 --blue(#3182F6) · --blue-ink(#1B64DA) · --grad-brand 한 쌍.
@@ -60,21 +60,21 @@ function resolveTok(v, depth) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v152">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v153">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v153">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v139) 남지 않음', !/똑똑쌤 v139/.test(HTML) && !/똑똑쌤 v139/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 538,161자(v139 540,153 − 392) · 상한 558,000 · 여유 19,839(≥18,000)',
-  STYLE.length === 538161 && 558000 - STYLE.length === 19839 && STYLE.length <= 558000, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,676/5,676', (STYLE.match(/\{/g) || []).length === 5676 && (STYLE.match(/\}/g) || []).length === 5676,
+ok('B1 CSS 537,876자(v139 540,153 − 392) · 상한 558,000 · 여유 20,124(≥18,000)',
+  STYLE.length === 537876 && 558000 - STYLE.length === 20124 && STYLE.length <= 558000, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,677/5,677', (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
 ok('B3 @media 181개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,728,939 bytes · 2,760KiB(2,826,240) 이하', bytes === 2728939 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,731,224 bytes · 2,760KiB(2,826,240) 이하', bytes === 2731224 && bytes <= 2760 * 1024, bytes);
 })();
 ok('B5 :root 한 블록 · 대표 토큰 --blue:#3182F6 · --blue-ink:#1B64DA · --grad-brand 원 정의',
   (STYLE.match(/:root\{/g) || []).length === 1 && ROOT_CSS.length > 1000 &&
@@ -170,9 +170,9 @@ ok('D7 별칭 26개 끝까지 풀면 실제 색 값 그대로 — 5+19 → #3182
   const usedCss = new Set((STYLE.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const usedAny = new Set((HTML.match(/var\(\s*(--[A-Za-z0-9_-]+)/g) || []).map((x) => x.replace(/^var\(\s*/, '')));
   const unusedAny = [...defNames].filter((d) => !usedAny.has(d)).sort();
-  ok('D8 변수 고유 이름 508(504+--blue-ink+v149 3) · 정의 582 · 미사용 10(v152 죽은 규칙 정리로 6개 해제) · 미정의 0',
-    defNames.size === 508 && (STYLE.match(declRe) || []).length === 582 &&
-    unusedAny.join(',') === '--bg-2,--blue-deep,--canvas-2,--fs-page,--gap-section,--grad-mint,--shadow-hero,--sp-7,--t-sec,--v11-card-raise' &&
+  ok('D8 변수 고유 이름 502(v153 미사용 6개 정리) · 정의 572 · 미사용 5(계약 4 + --teal-fill-2) · 미정의 0',
+    defNames.size === 502 && (STYLE.match(declRe) || []).length === 572 &&
+    unusedAny.join(',') === '--bg-2,--blue-deep,--shadow-hero,--sp-7,--teal-fill-2' &&
     [...usedCss].every((u) => defNames.has(u)),
     { names: defNames.size, decls: (STYLE.match(declRe) || []).length, unusedAny, undef: [...usedCss].filter((u) => !defNames.has(u)).slice(0, 4) });
 })();

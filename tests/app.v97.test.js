@@ -61,7 +61,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V97-01 meta v97', /<meta name="app-version" content="v152">/.test(HTML));
+  ok('V97-01 meta v97', /<meta name="app-version" content="v153">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);

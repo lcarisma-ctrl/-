@@ -4187,7 +4187,7 @@ def run_v35_flow(p, storage_blocked=False):
     # v113 · v107 팔레트에서 --ink-muted가 #58617A → #525D6D로 바뀌었다(--text-muted가 이를 가리킨다).
     #        화면 대비는 contrast_v45가 따로 지킨다.
     for name, want in [("--text-muted", "#525D6D"), ("--text-caption", "#616B79"), ("--sp-4", "16px"), ("--sp-2h", "10px"),
-                       ("--fs-11h", "11.5px"), ("--fs-page", "23px"), ("--r-pill", "999px"), ("--z-sheet", "130"),
+                       ("--fs-11h", "11.5px"), ("--t-h1", "26px"), ("--r-pill", "999px"), ("--z-sheet", "130"),
                        ("--z-gate", "300"), ("--shadow-card", None)]:
         v = tok_base(tok(page, name))
         ok(tag + "v35 토큰 %s = %s" % (name, want or "값 있음"), (v == want) if want else bool(v), v)

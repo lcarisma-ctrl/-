@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v152 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
+ * 똑똑쌤 v153 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v133.test.js
  *
  * 이 스위트가 고정하는 것
@@ -77,10 +77,10 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v152', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v152">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v152</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v152 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v153', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v153">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
   ok('A5 옛 표기(v132) 남지 않음', !/똑똑쌤 v132/.test(HTML) && !/똑똑쌤 v132/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */

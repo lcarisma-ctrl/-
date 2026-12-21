@@ -54,10 +54,10 @@ function run() {
   const win = A.window;
 
   /* ── 1) 버전 ─────────────────────────────────────────────────────── */
-  ok('A1 meta v119', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v152',
+  ok('A1 meta v119', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v153',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v152">/.test(TPL));
-  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v152/.test(doc.body.innerHTML) && /똑똑쌤 v152 · 화면 표시/.test(HTML));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v153">/.test(TPL));
+  ok('A3 마이페이지 푸터·설정 시트 표기', /똑똑쌤 v153/.test(doc.body.innerHTML) && /똑똑쌤 v153 · 화면 표시/.test(HTML));
 
   /* ── 2) 토스 할부(일시불) 안내 ───────────────────────────────────── */
   ok('B1 NEED_CARD_PAYMENT_DETAIL 문구에 카드사·할부(일시불 포함)', /NEED_CARD_PAYMENT_DETAIL: '카드사와 할부 개월\(일시불 포함\)을 모두 선택한 뒤 다시 눌러 주세요\.'/.test(HTML));
@@ -85,7 +85,7 @@ function run() {
   ok('C5 금액이 그대로면 setAmount를 다시 부르지 않는다(v111)', /prevAmount === total/.test(HTML));
 
   /* ── 4) 글자 크기 토큰 배율 ─────────────────────────────────────── */
-  [['fs-page', '23'], ['fs-title', '20'], ['fs-16h', '16'], ['fs-13', '13'], ['fs-12', '12']].forEach(([k, px], i) => {
+  [['fs-title', '20'], ['fs-16h', '16'], ['fs-13', '13'], ['fs-12', '12']].forEach(([k, px], i) => {
     ok('D' + (i + 1) + ' --' + k + '가 배율을 따른다(' + px + 'px × fs-scale)',
       new RegExp('--' + k + ':calc\\(' + px + 'px\\*var\\(--fs-scale\\)\\)').test(CSSF));
   });
