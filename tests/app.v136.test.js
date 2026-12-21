@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v150 — 알림함 헤더 정렬(모두 읽음 ↔ ×) + 신규 가입 실사용 문구 마감 (v135 이어서)
+ * 똑똑쌤 v151 — 알림함 헤더 정렬(모두 읽음 ↔ ×) + 신규 가입 실사용 문구 마감 (v135 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v147.test.js
  *
  * v135 실제 신규 가입 캡처(v135_390_02_notif_sheet.png · v135_390_04_coupon_sheet.png)에서 남은 두 가지 흠:
@@ -153,10 +153,10 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v150', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v150">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v151', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v151">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
   ok('A5 화면에 옛 표기(v135) 남지 않음', !/똑똑쌤 v135/.test(HTML) && !/똑똑쌤 v135/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ─────────────────────────────────────── */
@@ -165,7 +165,7 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
-  ok('B5 v147 CSS = v139 540,153 − 392(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 551,224 (여유 6,776)', STYLE.length === 551224, STYLE.length);
+  ok('B5 v147 CSS = v139 540,153 − 392(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 551,508 (여유 6,492)', STYLE.length === 551508, STYLE.length);
   ok('B6 헤더 줄 — 위 여백 0 · 오른쪽 여백 pad-x+52 (× 닫기 버튼과 10px 간격)', STYLE.indexOf('.sheet-scroll > .sheet-head-row{position:sticky;top:0;z-index:3;margin:0 calc(var(--pad-x) * -1);padding:0 calc(var(--pad-x) + 52px) 8px var(--pad-x);') !== -1);
   ok('B7 데스크톱(1024+) — 핸들이 없으므로 위 여백 14px 로 × 닫기와 세로 중심 일치', STYLE.indexOf('@media(min-width:1024px){.sheet-scroll > .sheet-head-row{padding-top:14px}}') !== -1);
   ok('B8 v129 C3 — scrollbar-gutter:stable 선언 1개 유지', (STYLE.match(/scrollbar-gutter:stable/g) || []).length === 1);
@@ -241,7 +241,7 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
   h.tab('mypage');
   await sleep(420);
   const mpVis = visibleText(D.window, h.$('#screen-mypage'));
-  ok('D15 내 정보 — 김신규 · 쿠폰 0 · 시연 표현 0건 · 푸터 v147', h.text('#mpName') === '김신규' && h.text('#mpCouponCount') === '0' && !DEMO_WORDS.test(mpVis) && /똑똑쌤 v150/.test(mpVis) && !FORBIDDEN.test(mpVis));
+  ok('D15 내 정보 — 김신규 · 쿠폰 0 · 시연 표현 0건 · 푸터 v147', h.text('#mpName') === '김신규' && h.text('#mpCouponCount') === '0' && !DEMO_WORDS.test(mpVis) && /똑똑쌤 v151/.test(mpVis) && !FORBIDDEN.test(mpVis));
   h.tab('journal');
   await sleep(420);
   h.click(h.$('#journalSeg82 [data-jseg="record"]'));

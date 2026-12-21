@@ -1,0 +1,283 @@
+{
+ "shots": [
+  "v151_360_03_search_typed_single.png",
+  "v151_390_01_teachers_default.png",
+  "v151_390_02_search_suggest_panel.png",
+  "v151_390_03_search_typed_single.png",
+  "v151_390_04_search_empty_single.png",
+  "v151_430_03_search_typed_single.png",
+  "v151_390_05_otp_six.png",
+  "v151_390_06_otp_after_paste.png"
+ ],
+ "errors": [],
+ "net": [
+  "https://49-247-132-133.sslip.io/api/otp/send"
+ ],
+ "checks": {
+  "otp": {
+   "step1": true,
+   "step2": true,
+   "typed": {
+    "value": "654321",
+    "complete": true,
+    "partial": false,
+    "filled": 6,
+    "verifyDisabled": false,
+    "focused": "6"
+   },
+   "backspaceFilled": {
+    "value": "65432",
+    "complete": false,
+    "partial": true,
+    "filled": 5,
+    "verifyDisabled": true,
+    "focused": "6"
+   },
+   "retype": {
+    "value": "654321",
+    "complete": true,
+    "partial": false,
+    "filled": 6,
+    "verifyDisabled": false,
+    "focused": "6"
+   },
+   "replaceDigit": {
+    "value": "654391",
+    "complete": true,
+    "partial": false,
+    "filled": 6,
+    "verifyDisabled": false,
+    "focused": "6"
+   },
+   "nonDigit": {
+    "value": "654391",
+    "complete": true,
+    "partial": false,
+    "filled": 6,
+    "verifyDisabled": false,
+    "focused": "6"
+   },
+   "delete": {
+    "value": "65439",
+    "complete": false,
+    "partial": true,
+    "filled": 5,
+    "verifyDisabled": true,
+    "focused": "6"
+   },
+   "backspaceEmpty": {
+    "value": "6543",
+    "complete": false,
+    "partial": true,
+    "filled": 4,
+    "verifyDisabled": true,
+    "focused": "5"
+   },
+   "paste": {
+    "value": "654321",
+    "complete": true,
+    "partial": false,
+    "filled": 6,
+    "verifyDisabled": false,
+    "focused": "6"
+   },
+   "nonDigitInput": {
+    "value": "65431",
+    "complete": false,
+    "partial": true,
+    "filled": 5,
+    "verifyDisabled": true,
+    "focused": "6"
+   },
+   "labelTask": true
+  },
+  "search": {
+   "360": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "n": 6,
+     "rows": 1,
+     "ov": "auto",
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "visible": true
+    },
+    "focus": {
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "chips": 5,
+     "text": "추천 검색어 일산 방문재활 뇌졸중 재활 파킨슨 무릎 수술 후 수술 후 근력",
+     "top": 221,
+     "bottom": 369
+    },
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "resHits": 1,
+     "txt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHasTeacher": true,
+     "resHasTask": true,
+     "resNoEmpty": true,
+     "dupTeacher": 1,
+     "panelTop": 221,
+     "fieldBottom": 215,
+     "panelBelowField": true,
+     "panelOverQuick": true,
+     "rehabInBody": false
+    },
+    "empty": {
+     "panelOpen": true,
+     "hasEmpty": true,
+     "hasReset": true,
+     "noSug": true
+    }
+   },
+   "390": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "n": 6,
+     "rows": 1,
+     "ov": "auto",
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "visible": true
+    },
+    "focus": {
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "chips": 5,
+     "text": "추천 검색어 일산 방문재활 뇌졸중 재활 파킨슨 무릎 수술 후 수술 후 근력",
+     "top": 221,
+     "bottom": 369
+    },
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "resHits": 1,
+     "txt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHasTeacher": true,
+     "resHasTask": true,
+     "resNoEmpty": true,
+     "dupTeacher": 1,
+     "panelTop": 221,
+     "fieldBottom": 215,
+     "panelBelowField": true,
+     "panelOverQuick": true,
+     "rehabInBody": false
+    },
+    "empty": {
+     "panelOpen": true,
+     "hasEmpty": true,
+     "hasReset": true,
+     "noSug": true
+    }
+   },
+   "430": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "n": 6,
+     "rows": 1,
+     "ov": "auto",
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "visible": true
+    },
+    "focus": {
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "chips": 5,
+     "text": "추천 검색어 일산 방문재활 뇌졸중 재활 파킨슨 무릎 수술 후 수술 후 근력",
+     "top": 221,
+     "bottom": 369
+    },
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "panelOpen": true,
+     "panelCount": 1,
+     "sugAbsent": true,
+     "resHits": 1,
+     "txt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHasTeacher": true,
+     "resHasTask": true,
+     "resNoEmpty": true,
+     "dupTeacher": 1,
+     "panelTop": 221,
+     "fieldBottom": 215,
+     "panelBelowField": true,
+     "panelOverQuick": true,
+     "rehabInBody": false
+    },
+    "empty": {
+     "panelOpen": true,
+     "hasEmpty": true,
+     "hasReset": true,
+     "noSug": true
+    }
+   }
+  },
+  "budget": {
+   "version": "v151",
+   "index_bytes": 2738426,
+   "index_limit": 2826240,
+   "index_headroom": 87814,
+   "css_chars": 551508,
+   "css_limit": 558000,
+   "css_headroom": 6492,
+   "braces": [
+    5857,
+    5857
+   ],
+   "media": 184,
+   "font_size": 1581,
+   "phone_010": 2,
+   "phone_031": 27,
+   "phone_031_lines": 26,
+   "live_secret": false,
+   "live_gck": 1
+  }
+ },
+ "verdict": {
+  "search": true,
+  "otp": true,
+  "errors": 0,
+  "budget": true
+ },
+ "ok": true
+}

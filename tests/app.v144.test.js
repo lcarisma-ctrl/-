@@ -109,14 +109,14 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v150">/.test(HTML) && /<meta name="app-version" content="v150">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML) && /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v151">/.test(HTML) && /<meta name="app-version" content="v151">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML) && /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v144) 없음', !/똑똑쌤 v144/.test(HTML) && !/content="v144"/.test(TPL));
-  ok('A4 CSS 551,224자(v144 540,469 + v147 규칙 838) · 여유 6,776 · 중괄호 5,854 · @media 184',
-    STYLE.length === 551224 && 558000 - STYLE.length === 6776 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5854 && (STYLE.match(/\}/g) || []).length === 5854 && (STYLE.match(/@media/g) || []).length === 184, STYLE.length);
+  ok('A4 CSS 551,508자(v144 540,469 + v147 규칙 838) · 여유 6,492 · 중괄호 5,857 · @media 184',
+    STYLE.length === 551508 && 558000 - STYLE.length === 6492 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857 && (STYLE.match(/@media/g) || []).length === 184, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,824,305 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2824305, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,738,426 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2738426, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -398,7 +398,7 @@ function helpers(w, doc) {
   T2.dom.window.close();
 
   /* F6 — 이 기기에 이미 있는 선생님 계정: 이름·동의 없이 바로 선생님 홈 */
-  let T3 = await boot({ seed: { ttokttok_local_users_v1: JSON.stringify([{ id: 'usr_t1', auth_uid: 'u1', name: '박서준', role: 'therapist', phone: '010-5519-4534' }]) } });
+  let T3 = await boot({ seed: { ttokttok_local_users_v1: JSON.stringify([{ id: 'usr_t1', auth_uid: 'u1', name: '박서준', role: 'therapist', phone: '010-5519-3534' }]) } });
   let t3 = helpers(T3.window, T3.doc);
   t3.click(t3.$('#gateTeacherLogin144'));
   await sleep(120);

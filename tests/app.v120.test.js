@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v150 — 시트·모달 통합 정리 + 환자 5탭 흐름 + 서버 예약 연동(본인 조회·변경)
+ * 똑똑쌤 v151 — 시트·모달 통합 정리 + 환자 5탭 흐름 + 서버 예약 연동(본인 조회·변경)
  * 실행: cd tests && node --max-old-space-size=2600 app.v120.test.js
  *
  * 이 스위트가 고정하는 것
@@ -57,8 +57,8 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
-  ok('A1 meta v120', /<meta name="app-version" content="v150">/.test(HTML));
-  ok('A2 템플릿도 v120', /<meta name="app-version" content="v150">/.test(TPL));
+  ok('A1 meta v120', /<meta name="app-version" content="v151">/.test(HTML));
+  ok('A2 템플릿도 v120', /<meta name="app-version" content="v151">/.test(TPL));
   const dia = (HTML.match(/class="(?:sheet-backdrop|backdrop)[^"]*"/g) || []).length;
   ok('A3 시트·모달 40개 이하(통합 전 44)', dia <= 40 && dia >= 30, dia);
   ok('A4 제거한 중복 시트 id 없음', !/id="mpRec100Sheet"/.test(HTML) && !/id="tpPatSched103"/.test(HTML) && !/id="tpPatRepeat103"/.test(HTML));

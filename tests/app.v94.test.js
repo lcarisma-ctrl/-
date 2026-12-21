@@ -45,7 +45,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v150">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v151">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -112,17 +112,17 @@ function H(w, doc) {
   /* ── 6) 선생님 검색 재설계 ─────────────────────────────────── */
   a.click(a.$('.tabbtn[data-tab="teachers"]'));
   await sleep(520);
-  ok('V94-21 상단 고정 검색바·추천/자동완성 상자', !!a.$('#teacherSearchWrap94') && !!a.$('#homeSearch') &&
-    !!a.$('#teacherSug94') && !!a.$('#teacherSearchClear94'));
+  ok('V94-21 상단 고정 검색바·단일 드롭다운(#searchResults, v151 통합)', !!a.$('#teacherSearchWrap94') && !!a.$('#homeSearch') &&
+    !!a.$('#searchResults') && !a.$('#teacherSug94') && !!a.$('#teacherSearchClear94'));
   const total = a.$$('#teacherList .teacher').length;
   const input = a.$('#homeSearch');
   input.dispatchEvent(new A.window.Event('focus'));
   await sleep(40);
-  ok('V94-22 입력 전에는 추천 검색어 칩', a.$('#teacherSug94').hidden === false && a.$$('#teacherSug94 [data-s94-q]').length >= 4);
+  ok('V94-22 입력 전에는 추천 검색어 칩(단일 패널 #searchResults)', a.$('#searchResults').classList.contains('is-open') && a.$$('#searchResults [data-s94-q]').length >= 4);
   input.value = '박';
   input.dispatchEvent(new A.window.Event('input', { bubbles: true }));
   await sleep(320);
-  ok('V94-23 입력하면 자동완성(선생님 이름)', a.$('#teacherSug94').hidden === false && /박서준/.test(a.text('#teacherSug94')), a.text('#teacherSug94').slice(0, 60));
+  ok('V94-23 입력하면 자동완성(선생님 이름)', a.$('#searchResults').classList.contains('is-open') && /박서준/.test(a.text('#searchResults')), a.text('#searchResults').slice(0, 60));
   input.value = '박서준';
   input.dispatchEvent(new A.window.KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }));
   await sleep(420);

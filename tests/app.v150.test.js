@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v150 — 약관 시트 × 겹침 0 · 게스트 홈 페이드 크림 · 찾기 빠른 필터 칩·카드 균형 · 토스트 여백 · P1 잔여(FAQ 번호·달력 월 이동·주소 현재 위치)
+ * 똑똑쌤 v151 — 약관 시트 × 겹침 0 · 게스트 홈 페이드 크림 · 찾기 빠른 필터 칩·카드 균형 · 토스트 여백 · P1 잔여(FAQ 번호·달력 월 이동·주소 현재 위치)
  * 실행: cd tests && /workspace/.tools/node-v22.14.0-linux-x64/bin/node app.v150.test.js
  *
  * 이 스위트가 고정하는 것
@@ -91,16 +91,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v150', /<meta name="app-version" content="v150">/.test(HTML) && /<meta name="app-version" content="v150">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML) && /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
-  ok('A3 옛 표기(똑똑쌤 v149) 없음', !/똑똑쌤 v149/.test(HTML) && !/content="v149"/.test(TPL));
-  ok('A4 CSS 551,224자 · 여유 6,776 · 중괄호 5,854 · @media 184 · 글자 선언 1,581 · 모서리 906/699',
-    STYLE.length === 551224 && 558000 - STYLE.length === 6776 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5854 && (STYLE.match(/\}/g) || []).length === 5854 &&
+  ok('A1 meta v151', /<meta name="app-version" content="v151">/.test(HTML) && /<meta name="app-version" content="v151">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v151</.test(HTML) && /id="setVer98">똑똑쌤 v151 ·/.test(HTML));
+  ok('A3 옛 표기(똑똑쌤 v150) 없음', !/똑똑쌤 v150/.test(HTML) && !/content="v150"/.test(TPL));
+  ok('A4 CSS 551,508자(v151 통합 규칙 +284) · 여유 6,492 · 중괄호 5,857 · @media 184 · 글자 선언 1,581 · 모서리 906/699',
+    STYLE.length === 551508 && 558000 - STYLE.length === 6492 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5857 && (STYLE.match(/\}/g) || []).length === 5857 &&
     (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1581 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 906 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 699, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,824,305 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2824305, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,738,426 bytes(여유 87,814)', bytes <= 2760 * 1024 && bytes === 2738426, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -170,10 +170,11 @@ function helpers(w, doc) {
     w.setVal(inp, '뇌졸중 재활'); await sleep(360);
     const cards = w.$$('#teacherList .teacher').filter((c) => c.style.display !== 'none');
     ok('D6 입력만으로(Enter 없이) 필터 — "뇌졸중 재활" → 임현수 1명', cards.length === 1 && /임현수/.test(cards[0].textContent) && !w.$('#teacherEmpty94'), cards.length);
-    ok('D7 자동완성(#teacherSug94)·검색 결과(#searchResults)도 임현수 · "검색 결과 없음" 없음',
-      /임현수/.test(w.text('#teacherSug94')) && !/검색 결과 없음/.test(w.text('#teacherSug94')) &&
-      w.$$('#searchResults .search-hit').length === 1 && /임현수/.test(w.text('#searchResults')) && !/맞는 선생님이 없어요/.test(w.text('#searchResults')) &&
-      !/경력 null년|경력 undefined년/.test(w.text('#searchResults')), [w.text('#teacherSug94').slice(0, 60), w.text('#searchResults').slice(0, 80)]);
+    ok('D7 단일 드롭다운(#searchResults, v151)만 — 임현수 · 작업치료사 · "검색 결과 없음/맞는 선생님이 없어요" 없음 · #teacherSug94 제거',
+      !w.$('#teacherSug94') &&
+      w.$$('#searchResults .search-hit').length === 1 && /임현수/.test(w.text('#searchResults')) && /작업치료사/.test(w.text('#searchResults')) &&
+      !/맞는 선생님이 없어요/.test(w.text('#searchResults')) && !/검색 결과 없음/.test(w.text('#searchResults')) &&
+      !/경력 null년|경력 undefined년/.test(w.text('#searchResults')), w.text('#searchResults').slice(0, 80));
     // 빠른 필터 칩 — 증상 선택·해제·빈 상태·초기화
     w.click(w.$('#teacherSearchClear94')); await sleep(220);
     w.click(w.$('#teacherQuick150 [data-qcat="stroke"]')); await sleep(200);

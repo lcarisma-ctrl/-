@@ -69,7 +69,7 @@ async function run() {
   await waitBooted(A.window);
   const w = A.window, doc = A.doc;
   const $ = (s) => doc.querySelector(s);
-  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v150', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v66', ($('meta[name="app-version"]') || {}).content === 'v151', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 단가 90,000 · 선생님 70,000 · 수수료 22.2% 그대로',
     w.__ttokttokModel && w.__ttokttokModel.pricing.consumerPrice === 90000 &&
@@ -159,13 +159,13 @@ async function run() {
   ok('D13 왼쪽 화살표로 앞 칸', doc.activeElement === cells[4]);
   key(cells[4], 'Delete');
   st = Otp.state();
-  ok('D14 Delete는 그 칸을 비우고 버튼을 잠근다', st.value === '61935' && st.filled === 5 && st.verifyDisabled === true, st);
+  ok('D14 Delete는 그 칸을 비우고 버튼을 잠근다', st.value === '65431' && st.filled === 5 && st.verifyDisabled === true, st);
   ok('D15 한 칸이 비면 완성 표시가 풀린다', st.complete === false && st.partial === true);
   /* 숫자가 아닌 글자는 버린다 */
   cells[4].value = 'a';
   fire(cells[4], 'input');
   st = Otp.state();
-  ok('D16 숫자가 아닌 글자는 남지 않는다', st.value === '61935', st);
+  ok('D16 숫자가 아닌 글자는 남지 않는다', st.value === '65431', st);
   /* 초기화 */
   click($('#suBack'));
   await sleep(120);
