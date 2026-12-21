@@ -69,9 +69,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v147',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v148',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v147">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v148">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -87,7 +87,7 @@ async function run() {
   const jeju = n2 ? n2('제주', '', 0) : null;
   ok('B4 제주(0명) → 모집 중 상자', !!jeju && /모집 중/.test(jeju.title) && jeju.state === 'recruiting', jeju);
   ok('B5 "신청은 그대로 받고 매칭되는 대로 연락"', !!jeju && /매칭되는 대로 연락/.test(jeju.desc), jeju && jeju.desc);
-  ok('B6 예약을 막지 않는다는 한 줄', !!jeju && /예약은 그대로 진행할 수 있어요/.test(jeju.desc), jeju && jeju.desc);
+  ok('B6 v148 모집 중 안내 — 매칭 소식 신청 안내(예약 진행 문구 없음)', !!jeju && /매칭 소식을 신청하면/.test(jeju.desc) && !/예약은 그대로/.test(jeju.desc), jeju && jeju.desc);
   ok('B7 조사 은/는 — 제주는', !!jeju && /제주는 /.test(jeju.title), jeju && jeju.title);
   const jejuSeo = n2 ? n2('제주', '제주시', 0) : null;
   ok('B8 시·군·구까지 — "제주 제주시"', !!jejuSeo && /제주 제주시/.test(jejuSeo.title), jejuSeo && jejuSeo.title);
@@ -119,34 +119,35 @@ async function run() {
   click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
   const s2 = B.window.__ttokttokModel.step2Scope();
-  ok('C2 제주로 2단계 진입 → 모집 중 안내 보임', s2.note === true && s2.step === 2, s2);
-  ok('C3 제목·설명이 모델 문구와 같다', /모집 중/.test(s2.title) && /신청은 그대로 받고/.test(s2.desc), s2);
+  ok('C2 v148 제주(공급 0) → 1단계에서 다음 버튼 비활성 · 모집 중 안내', s2.note === true && s2.step === 1 &&
+    bd.querySelector('#bookNextFoot103').disabled === true && bd.querySelector('#bookNextFoot103').getAttribute('aria-disabled') === 'true' &&
+    bd.querySelector('#bookScopeTitle').textContent.indexOf('선생님 모집 중') !== -1, s2);
+  ok('C3 제목·설명이 모델 문구와 같다', /모집 중/.test(s2.title) && /매칭 소식을 신청하면/.test(s2.desc) && !/예약은 그대로/.test(s2.desc), s2);
   ok('C4 상자는 낭독기에도 알린다(role=status·aria-live)',
     bd.querySelector('#book2Scope').getAttribute('role') === 'status' &&
     bd.querySelector('#book2Scope').getAttribute('aria-live') === 'polite');
-  ok('C5 예약은 막지 않는다 — 날짜·시간을 고르면 3단계로',
+  ok('C5 v148 모집 중 지역은 다음이 막힌다 — 눌러도 1단계 유지',
     (await (async () => {
       click(bd.querySelector('#bookDates .date-chip'));
       await sleep(60);
       click(bd.querySelector('#bookSlots .slot:not([disabled])'));
       click(bd.querySelector('#bookNextFoot103'));
       await sleep(180);
-      /* v124 · 3단계 기본 상품이 선택되므로(무료 평가 → 1회권) 3단계에서 한 번 더 누르지 않는다 —
-         실제 화면에서도 3단계의 '다음'(#bookNextFoot103)은 숨겨진다. */
-      return bd.querySelector('#wstep-3').classList.contains('is-active');
+      return bd.querySelector('#wstep-1').classList.contains('is-active') && !bd.querySelector('#wstep-2').classList.contains('is-active');
     })()) === true, bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);
-  /* 뒤로 가서 수도권으로 바꾸면 상자가 사라진다 */
-  click(bd.querySelector('[data-back="3"]'));
-  await sleep(160);
-  click(bd.querySelector('[data-back="2"]'));
-  await sleep(160);
+  /* 수도권(공급 > 0)으로 바꾸면 상자가 사라지고 다음이 활성화된다 */
   setSel(bd, bd.querySelector('#bookProvince'), '서울');
   await sleep(60);
-  ok('C6 서울로 바꾸면 상자 숨김', B.window.__ttokttokModel.step2Scope().note === false);
+  ok('C6 서울로 바꾸면 상자 숨김 · 다음 버튼 활성', B.window.__ttokttokModel.step2Scope().note === false &&
+    bd.querySelector('#bookNextFoot103').disabled === false, bd.querySelector('#bookNextFoot103').disabled);
   setSel(bd, bd.querySelector('#bookDistrict'), '강남구');
+  await sleep(60);
+  click(bd.querySelector('#bookDates .date-chip'));
+  await sleep(60);
+  click(bd.querySelector('#bookSlots .slot:not([disabled])'));
   click(bd.querySelector('#bookNextFoot103'));
   await sleep(200);
-  ok('C7 수도권 2단계에는 상자가 없다', B.window.__ttokttokModel.step2Scope().note === false);
+  ok('C7 수도권은 2단계 진입 · 상자가 없다', bd.querySelector('#wstep-2').classList.contains('is-active') && B.window.__ttokttokModel.step2Scope().note === false);
   ok('C8 상자는 한 줄짜리 문단(버튼 없음)', bd.querySelectorAll('#book2Scope button').length === 0);
 
   /* ── 4) 회차권 5장 — 첫 평가권만 전폭, 4장은 2×2 ─────────────────────── */

@@ -69,14 +69,14 @@ function helpers(w, doc) {
 
 (async function main() {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML) && /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML) && /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v143) 없음', !/똑똑쌤 v143/.test(HTML) && !/content="v143"/.test(TPL));
-  ok('A4 CSS 548,570자(v147 P0 레이어 규칙 +708) · 여유 9,430 · 중괄호 5,830 · @media 183',
-    STYLE.length === 548570 && 558000 - STYLE.length === 9430 &&
-    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
+  ok('A4 CSS 549,189자(v147 P0 레이어 규칙 +708) · 여유 8,811 · 중괄호 5,832 · @media 183',
+    STYLE.length === 549189 && 558000 - STYLE.length === 8811 &&
+    (STYLE.match(/\{/g) || []).length === 5832 && (STYLE.match(/\}/g) || []).length === 5832 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,822,873 bytes', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,823,032 bytes', bytes <= 2760 * 1024 && bytes === 2823032, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/live_sk_|live_gsk_/.test(HTML));

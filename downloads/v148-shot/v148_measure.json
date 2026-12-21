@@ -1,0 +1,763 @@
+{
+ "shots": [
+  "v148_360_02_partner_error.png",
+  "v148_360_01_step1_top.png",
+  "v148_360_01b_step1_mid.png",
+  "v148_360_01c_step1_bot.png",
+  "v148_360_01d_step1_back.png",
+  "v148_360_04_seoul_recruit.png",
+  "v148_360_05_step3_empty.png",
+  "v148_360_05b_step3_ready.png",
+  "v148_360_03_amount_product.png",
+  "v148_360_03b_amount_product_p10.png",
+  "v148_360_06_eval_step3.png",
+  "v148_360_06b_eval_done.png",
+  "v148_390_02_partner_error.png",
+  "v148_390_01_step1_top.png",
+  "v148_390_01b_step1_mid.png",
+  "v148_390_01c_step1_bot.png",
+  "v148_390_01d_step1_back.png",
+  "v148_390_04_seoul_recruit.png",
+  "v148_390_05_step3_empty.png",
+  "v148_390_05b_step3_ready.png",
+  "v148_390_03_amount_product.png",
+  "v148_390_03b_amount_product_p10.png",
+  "v148_390_03c_rules_amount.png",
+  "v148_390_06_eval_step3.png",
+  "v148_390_06b_eval_done.png",
+  "v148_390_04c_seoul_devtools_step2.png",
+  "v148_430_02_partner_error.png",
+  "v148_430_01_step1_top.png",
+  "v148_430_01b_step1_mid.png",
+  "v148_430_01c_step1_bot.png",
+  "v148_430_01d_step1_back.png",
+  "v148_430_04_seoul_recruit.png",
+  "v148_430_05_step3_empty.png",
+  "v148_430_05b_step3_ready.png",
+  "v148_430_03_amount_product.png",
+  "v148_430_03b_amount_product_p10.png",
+  "v148_430_06_eval_step3.png",
+  "v148_430_06b_eval_done.png"
+ ],
+ "errors": [],
+ "net": [
+  "https://49-247-132-133.sslip.io/api/intake/booking",
+  "https://49-247-132-133.sslip.io/api/intake/booking",
+  "https://49-247-132-133.sslip.io/api/intake/booking"
+ ],
+ "checks": {
+  "rules_ws": "nowrap",
+  "p01": {
+   "360": {
+    "top": {
+     "top": 0,
+     "sh": 916,
+     "ch": 419,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 292,
+      "r": 360,
+      "b": 711
+     },
+     "meanLum": 247.5,
+     "blackFrac": 0.0,
+     "shot": "v148_360_01_step1_top.png"
+    },
+    "mid": {
+     "top": 249,
+     "sh": 916,
+     "ch": 419,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 292,
+      "r": 360,
+      "b": 711
+     },
+     "meanLum": 245.3,
+     "blackFrac": 0.0,
+     "shot": "v148_360_01b_step1_mid.png"
+    },
+    "bot": {
+     "top": 497,
+     "sh": 916,
+     "ch": 419,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 292,
+      "r": 360,
+      "b": 711
+     },
+     "meanLum": 243.0,
+     "blackFrac": 0.0,
+     "shot": "v148_360_01c_step1_bot.png"
+    },
+    "back": {
+     "top": 0,
+     "sh": 916,
+     "ch": 419,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 292,
+      "r": 360,
+      "b": 711
+     },
+     "meanLum": 247.5,
+     "blackFrac": 0.0,
+     "shot": "v148_360_01d_step1_back.png"
+    }
+   },
+   "390": {
+    "top": {
+     "top": 0,
+     "sh": 897,
+     "ch": 451,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 304,
+      "r": 390,
+      "b": 755
+     },
+     "meanLum": 246.8,
+     "blackFrac": 0.0,
+     "shot": "v148_390_01_step1_top.png"
+    },
+    "mid": {
+     "top": 223,
+     "sh": 897,
+     "ch": 451,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 304,
+      "r": 390,
+      "b": 755
+     },
+     "meanLum": 246.1,
+     "blackFrac": 0.0,
+     "shot": "v148_390_01b_step1_mid.png"
+    },
+    "bot": {
+     "top": 446,
+     "sh": 897,
+     "ch": 451,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 304,
+      "r": 390,
+      "b": 755
+     },
+     "meanLum": 243.6,
+     "blackFrac": 0.0,
+     "shot": "v148_390_01c_step1_bot.png"
+    },
+    "back": {
+     "top": 0,
+     "sh": 897,
+     "ch": 451,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 304,
+      "r": 390,
+      "b": 755
+     },
+     "meanLum": 246.8,
+     "blackFrac": 0.0,
+     "shot": "v148_390_01d_step1_back.png"
+    }
+   },
+   "430": {
+    "top": {
+     "top": 0,
+     "sh": 897,
+     "ch": 514,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 329,
+      "r": 430,
+      "b": 843
+     },
+     "meanLum": 246.7,
+     "blackFrac": 0.0,
+     "shot": "v148_430_01_step1_top.png"
+    },
+    "mid": {
+     "top": 192,
+     "sh": 897,
+     "ch": 514,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 329,
+      "r": 430,
+      "b": 843
+     },
+     "meanLum": 246.6,
+     "blackFrac": 0.0,
+     "shot": "v148_430_01b_step1_mid.png"
+    },
+    "bot": {
+     "top": 383,
+     "sh": 897,
+     "ch": 514,
+     "mask": "none",
+     "cls": "bsheet101-body is-scrolled101",
+     "headScrolled": true,
+     "rect": {
+      "l": 0,
+      "t": 329,
+      "r": 430,
+      "b": 843
+     },
+     "meanLum": 244.1,
+     "blackFrac": 0.0,
+     "shot": "v148_430_01c_step1_bot.png"
+    },
+    "back": {
+     "top": 0,
+     "sh": 897,
+     "ch": 514,
+     "mask": "none",
+     "cls": "bsheet101-body",
+     "headScrolled": false,
+     "rect": {
+      "l": 0,
+      "t": 329,
+      "r": 430,
+      "b": 843
+     },
+     "meanLum": 246.7,
+     "blackFrac": 0.0,
+     "shot": "v148_430_01d_step1_back.png"
+    }
+   }
+  },
+  "p02": {
+   "360": {
+    "name": {
+     "l": 37,
+     "t": 400.8,
+     "w": 139,
+     "h": 52
+    },
+    "phone": {
+     "l": 184,
+     "t": 400.8,
+     "w": 139,
+     "h": 52
+    },
+    "box": {
+     "l": 37,
+     "t": 261.6,
+     "w": 286,
+     "h": 98.4
+    },
+    "two": {
+     "l": 37,
+     "t": 372,
+     "w": 286,
+     "h": 139.2
+    },
+    "boxParent": "form",
+    "boxNext": "w95-two",
+    "boxOn": true,
+    "text": "2곳을 확인해 주세요이름연락처"
+   },
+   "390": {
+    "name": {
+     "l": 37,
+     "t": 444.8,
+     "w": 154,
+     "h": 52
+    },
+    "phone": {
+     "l": 199,
+     "t": 444.8,
+     "w": 154,
+     "h": 52
+    },
+    "box": {
+     "l": 37,
+     "t": 305.6,
+     "w": 316,
+     "h": 98.4
+    },
+    "two": {
+     "l": 37,
+     "t": 416,
+     "w": 316,
+     "h": 139.2
+    },
+    "boxParent": "form",
+    "boxNext": "w95-two",
+    "boxOn": true,
+    "text": "2곳을 확인해 주세요이름연락처"
+   },
+   "430": {
+    "name": {
+     "l": 37,
+     "t": 542.8,
+     "w": 174,
+     "h": 52
+    },
+    "phone": {
+     "l": 219,
+     "t": 542.8,
+     "w": 174,
+     "h": 52
+    },
+    "box": {
+     "l": 37,
+     "t": 403.6,
+     "w": 356,
+     "h": 98.4
+    },
+    "two": {
+     "l": 37,
+     "t": 514,
+     "w": 356,
+     "h": 129.2
+    },
+    "boxParent": "form",
+    "boxNext": "w95-two",
+    "boxOn": true,
+    "text": "2곳을 확인해 주세요이름연락처"
+   }
+  },
+  "p04": {
+   "360": {
+    "prov": "서울",
+    "dist": "강남구",
+    "scopeTitle": "서울은 선생님 모집 중이에요",
+    "scopeDesc": "지금은 활동 중인 선생님이 없어요. 매칭 소식을 신청하면 매칭되는 대로 연락드려요.",
+    "nextDisabled": true,
+    "nextAria": "true",
+    "nextCls": "d3-next is-off",
+    "nextBg": "rgb(243, 245, 249)",
+    "hintHidden": true,
+    "stayedStep1": true,
+    "ready": {
+     "scopeTitle": "경기는 바로 매칭할 수 있어요",
+     "nextDisabled": false,
+     "nextAria": null
+    },
+    "step2": {
+     "step2": true,
+     "rows": [
+      "추추천 배정지역·증상에 가장 맞는 선생님✓",
+      "임임현수 선생님대표작업치료사 · 경기 파주 · 고양"
+     ]
+    }
+   },
+   "390": {
+    "prov": "서울",
+    "dist": "강남구",
+    "scopeTitle": "서울은 선생님 모집 중이에요",
+    "scopeDesc": "지금은 활동 중인 선생님이 없어요. 매칭 소식을 신청하면 매칭되는 대로 연락드려요.",
+    "nextDisabled": true,
+    "nextAria": "true",
+    "nextCls": "d3-next is-off",
+    "nextBg": "rgb(243, 245, 249)",
+    "hintHidden": true,
+    "stayedStep1": true,
+    "ready": {
+     "scopeTitle": "경기는 바로 매칭할 수 있어요",
+     "nextDisabled": false,
+     "nextAria": null
+    },
+    "step2": {
+     "step2": true,
+     "rows": [
+      "추추천 배정지역·증상에 가장 맞는 선생님✓",
+      "임임현수 선생님대표작업치료사 · 경기 파주 · 고양"
+     ]
+    }
+   },
+   "430": {
+    "prov": "서울",
+    "dist": "강남구",
+    "scopeTitle": "서울은 선생님 모집 중이에요",
+    "scopeDesc": "지금은 활동 중인 선생님이 없어요. 매칭 소식을 신청하면 매칭되는 대로 연락드려요.",
+    "nextDisabled": true,
+    "nextAria": "true",
+    "nextCls": "d3-next is-off",
+    "nextBg": "rgb(243, 245, 249)",
+    "hintHidden": true,
+    "stayedStep1": true,
+    "ready": {
+     "scopeTitle": "경기는 바로 매칭할 수 있어요",
+     "nextDisabled": false,
+     "nextAria": null
+    },
+    "step2": {
+     "step2": true,
+     "rows": [
+      "추추천 배정지역·증상에 가장 맞는 선생님✓",
+      "임임현수 선생님대표작업치료사 · 경기 파주 · 고양"
+     ]
+    }
+   }
+  },
+  "p05": {
+   "360": {
+    "empty": {
+     "step3": true,
+     "off": true,
+     "aria": "true",
+     "disabled": false,
+     "bg": "rgb(243, 245, 249)",
+     "txt": "토스로 결제하고 예약 완료",
+     "hintHidden": false,
+     "hint": "이름 · 연락처 · 약관 동의 · 전자 동의서 미완료 — 마치면 결제할 수 있어요",
+     "payAria": "true"
+    },
+    "beforeConsent": {
+     "off": true,
+     "aria": "true",
+     "hint": "전자 동의서 미완료 — 마치면 결제할 수 있어요"
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "bg": "rgb(27, 100, 218)",
+     "hintHidden": true,
+     "hint": "",
+     "payAria": "false",
+     "consentChip": "동의 완료"
+    }
+   },
+   "390": {
+    "empty": {
+     "step3": true,
+     "off": true,
+     "aria": "true",
+     "disabled": false,
+     "bg": "rgb(243, 245, 249)",
+     "txt": "토스로 결제하고 예약 완료",
+     "hintHidden": false,
+     "hint": "이름 · 연락처 · 약관 동의 · 전자 동의서 미완료 — 마치면 결제할 수 있어요",
+     "payAria": "true"
+    },
+    "beforeConsent": {
+     "off": true,
+     "aria": "true",
+     "hint": "전자 동의서 미완료 — 마치면 결제할 수 있어요"
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "bg": "rgb(27, 100, 218)",
+     "hintHidden": true,
+     "hint": "",
+     "payAria": "false",
+     "consentChip": "동의 완료"
+    }
+   },
+   "430": {
+    "empty": {
+     "step3": true,
+     "off": true,
+     "aria": "true",
+     "disabled": false,
+     "bg": "rgb(243, 245, 249)",
+     "txt": "토스로 결제하고 예약 완료",
+     "hintHidden": false,
+     "hint": "이름 · 연락처 · 약관 동의 · 전자 동의서 미완료 — 마치면 결제할 수 있어요",
+     "payAria": "true"
+    },
+    "beforeConsent": {
+     "off": true,
+     "aria": "true",
+     "hint": "전자 동의서 미완료 — 마치면 결제할 수 있어요"
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "bg": "rgb(27, 100, 218)",
+     "hintHidden": true,
+     "hint": "",
+     "payAria": "false",
+     "consentChip": "동의 완료"
+    }
+   }
+  },
+  "p06": {
+   "360": {
+    "sum": "900,000원",
+    "priceB": "900,000원",
+    "priceS": "VAT 포함 · 1회 60분 × 10회",
+    "facts": "가정 방문 · 이동비 0원제공 기간 결제일로부터 90일 이내 10회 방문취소·환불 방문 24시간 전 100% 환불",
+    "cta": "10회권 구매하기 · 900,000원",
+    "memberBtn": "회원으로 10회권 구매",
+    "passOn": true,
+    "passSheetOpen": true
+   },
+   "eval_360": {
+    "step3": {
+     "step3": true,
+     "onPass": "eval",
+     "total": "무료",
+     "barAmount": "무료",
+     "payFoot": "무료로 예약 완료",
+     "payBtn": "무료로 예약 완료",
+     "methodsDisp": "none",
+     "feePreview": "요금 미리보기요금·이용 규칙회차권첫 1:1 방문 평가권 · 1회정가무료결제 예정 금액무료첫 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료예요. 조건은 없어요.숨은 비용 없는 회당 90,000원 정찰제예요. 이 금액에 방문 운동 지도·이동·결제·고객지원이 모두 포함되어 있고, 환자가 따로 더 내는 비용은 없어요.",
+     "infoPrice": "무료 첫 방문 1회",
+     "off": true
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "txt": "무료로 예약 완료"
+    },
+    "done": {
+     "done": true,
+     "summary": "예약번호TT-261221-9049방문 일정12.22 (화) 10:30담당 선생님추천 배정 (평가 후 확정)방문 지역경기 파주시회차권첫 1:1 방문 평가권결제 금액무료전자 동의서동의 완료 · 2026.12.21 (월) 16:20 (문서 consent.v1)라이브 참관희망 안 함사진·일지 공유동의 안 함서버 접수접수 완료 · BK-V148-1",
+     "payTxt": [
+      "회차권첫 1:1 방문 평가권",
+      "결제 금액무료"
+     ]
+    }
+   },
+   "390": {
+    "sum": "900,000원",
+    "priceB": "900,000원",
+    "priceS": "VAT 포함 · 1회 60분 × 10회",
+    "facts": "가정 방문 · 이동비 0원제공 기간 결제일로부터 90일 이내 10회 방문취소·환불 방문 24시간 전 100% 환불",
+    "cta": "10회권 구매하기 · 900,000원",
+    "memberBtn": "회원으로 10회권 구매",
+    "passOn": true,
+    "passSheetOpen": true
+   },
+   "eval_390": {
+    "step3": {
+     "step3": true,
+     "onPass": "eval",
+     "total": "무료",
+     "barAmount": "무료",
+     "payFoot": "무료로 예약 완료",
+     "payBtn": "무료로 예약 완료",
+     "methodsDisp": "none",
+     "feePreview": "요금 미리보기요금·이용 규칙회차권첫 1:1 방문 평가권 · 1회정가무료결제 예정 금액무료첫 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료예요. 조건은 없어요.숨은 비용 없는 회당 90,000원 정찰제예요. 이 금액에 방문 운동 지도·이동·결제·고객지원이 모두 포함되어 있고, 환자가 따로 더 내는 비용은 없어요.",
+     "infoPrice": "무료 첫 방문 1회",
+     "off": true
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "txt": "무료로 예약 완료"
+    },
+    "done": {
+     "done": true,
+     "summary": "예약번호TT-261221-7115방문 일정12.22 (화) 10:30담당 선생님추천 배정 (평가 후 확정)방문 지역경기 파주시회차권첫 1:1 방문 평가권결제 금액무료전자 동의서동의 완료 · 2026.12.21 (월) 16:20 (문서 consent.v1)라이브 참관희망 안 함사진·일지 공유동의 안 함서버 접수접수 완료 · BK-V148-1",
+     "payTxt": [
+      "회차권첫 1:1 방문 평가권",
+      "결제 금액무료"
+     ]
+    }
+   },
+   "430": {
+    "sum": "900,000원",
+    "priceB": "900,000원",
+    "priceS": "VAT 포함 · 1회 60분 × 10회",
+    "facts": "가정 방문 · 이동비 0원제공 기간 결제일로부터 90일 이내 10회 방문취소·환불 방문 24시간 전 100% 환불",
+    "cta": "10회권 구매하기 · 900,000원",
+    "memberBtn": "회원으로 10회권 구매",
+    "passOn": true,
+    "passSheetOpen": true
+   },
+   "eval_430": {
+    "step3": {
+     "step3": true,
+     "onPass": "eval",
+     "total": "무료",
+     "barAmount": "무료",
+     "payFoot": "무료로 예약 완료",
+     "payBtn": "무료로 예약 완료",
+     "methodsDisp": "none",
+     "feePreview": "요금 미리보기요금·이용 규칙회차권첫 1:1 방문 평가권 · 1회정가무료결제 예정 금액무료첫 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료예요. 조건은 없어요.숨은 비용 없는 회당 90,000원 정찰제예요. 이 금액에 방문 운동 지도·이동·결제·고객지원이 모두 포함되어 있고, 환자가 따로 더 내는 비용은 없어요.",
+     "infoPrice": "무료 첫 방문 1회",
+     "off": true
+    },
+    "ready": {
+     "off": false,
+     "aria": "false",
+     "txt": "무료로 예약 완료"
+    },
+    "done": {
+     "done": true,
+     "summary": "예약번호TT-261221-9121방문 일정12.22 (화) 10:30담당 선생님추천 배정 (평가 후 확정)방문 지역경기 파주시회차권첫 1:1 방문 평가권결제 금액무료전자 동의서동의 완료 · 2026.12.21 (월) 16:21 (문서 consent.v1)라이브 참관희망 안 함사진·일지 공유동의 안 함서버 접수접수 완료 · BK-V148-1",
+     "payTxt": [
+      "회차권첫 1:1 방문 평가권",
+      "결제 금액무료"
+     ]
+    }
+   }
+  },
+  "devtools": {
+   "360": {
+    "step2": true,
+    "title": "서울은 바로 매칭할 수 있어요",
+    "rows": [
+     "추추천 배정지역·증상에 가장 맞는 선생님✓",
+     "박박서준 선생님물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정정민아 선생님작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ],
+    "picks": [
+     "추천 배정가장 맞는 선생님을 배정해 드려요",
+     "박서준물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정민아작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ]
+   },
+   "390": {
+    "step2": true,
+    "title": "서울은 바로 매칭할 수 있어요",
+    "rows": [
+     "추추천 배정지역·증상에 가장 맞는 선생님✓",
+     "박박서준 선생님물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정정민아 선생님작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ],
+    "picks": [
+     "추천 배정가장 맞는 선생님을 배정해 드려요",
+     "박서준물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정민아작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ]
+   },
+   "430": {
+    "step2": true,
+    "title": "서울은 바로 매칭할 수 있어요",
+    "rows": [
+     "추추천 배정지역·증상에 가장 맞는 선생님✓",
+     "박박서준 선생님물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정정민아 선생님작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ],
+    "picks": [
+     "추천 배정가장 맞는 선생님을 배정해 드려요",
+     "박서준물리치료사 · 경력 18년 · 서울 강남 · 서초",
+     "정민아작업치료사 · 경력 7년 · 서울 마포 · 은평 · 서대문"
+    ]
+   }
+  },
+  "amount": {
+   "360": {
+    "amount_wrap_step3": [],
+    "amount_wrap_product": [],
+    "amount_wrap_p10": [],
+    "amount_wrap_rules": [],
+    "ws": {
+     "total": "nowrap",
+     "bar": "nowrap",
+     "info": "nowrap",
+     "pass": "nowrap",
+     "priceS": "nowrap",
+     "bookTotal": "nowrap"
+    },
+    "prod_ws": {
+     "price": "nowrap",
+     "p101": "nowrap",
+     "p101s": "nowrap",
+     "sum": "nowrap"
+    }
+   },
+   "390": {
+    "amount_wrap_step3": [],
+    "amount_wrap_product": [],
+    "amount_wrap_p10": [],
+    "amount_wrap_rules": [],
+    "ws": {
+     "total": "nowrap",
+     "bar": "nowrap",
+     "info": "nowrap",
+     "pass": "nowrap",
+     "priceS": "nowrap",
+     "bookTotal": "nowrap"
+    },
+    "prod_ws": {
+     "price": "nowrap",
+     "p101": "nowrap",
+     "p101s": "nowrap",
+     "sum": "nowrap"
+    }
+   },
+   "430": {
+    "amount_wrap_step3": [],
+    "amount_wrap_product": [],
+    "amount_wrap_p10": [],
+    "amount_wrap_rules": [],
+    "ws": {
+     "total": "nowrap",
+     "bar": "nowrap",
+     "info": "nowrap",
+     "pass": "nowrap",
+     "priceS": "nowrap",
+     "bookTotal": "nowrap"
+    },
+    "prod_ws": {
+     "price": "nowrap",
+     "p101": "nowrap",
+     "p101s": "nowrap",
+     "sum": "nowrap"
+    }
+   }
+  },
+  "budget": {
+   "version": "v148",
+   "index_bytes": 2823032,
+   "index_limit": 2826240,
+   "index_headroom": 3208,
+   "css_chars": 549189,
+   "css_limit": 558000,
+   "css_headroom": 8811,
+   "braces": [
+    5832,
+    5832
+   ],
+   "media": 183,
+   "font_size": 1580,
+   "phone_010": 2,
+   "phone_031": 27,
+   "phone_031_lines": 26,
+   "live_secret": false,
+   "live_gck": 1
+  }
+ },
+ "verdict": {
+  "p01": true,
+  "p02": true,
+  "p04": true,
+  "p05": true,
+  "amount": true,
+  "p06": true,
+  "devtools_region": true,
+  "errors": 0,
+  "budget": true
+ },
+ "ok": true
+}

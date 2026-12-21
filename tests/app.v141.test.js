@@ -175,17 +175,17 @@ function payCalls(st, kind) {
 
 (async () => {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML) && /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML) && /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
 
   /* ── B. 예산 ──────────────────────────────────────────────────── */
   ok('B1 CSS 539,761자(v140과 동일) · 상한 558,000 · 여유 18,239(≥18,000)',
-    STYLE.length === 548570 && 558000 - STYLE.length === 9430, STYLE.length);
-  ok('B2 CSS 중괄호 균형 5,830/5,830 · @media 183', (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183);
+    STYLE.length === 549189 && 558000 - STYLE.length === 8811, STYLE.length);
+  ok('B2 CSS 중괄호 균형 5,832/5,832 · @media 183', (STYLE.match(/\{/g) || []).length === 5832 && (STYLE.match(/\}/g) || []).length === 5832 && (STYLE.match(/@media/g) || []).length === 183);
   (function () {
     const bytes = Buffer.byteLength(HTML, 'utf8');
-    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v147 실측값', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
+    ok('B3 index.html 2,760KiB(2,826,240) 이하 · v147 실측값', bytes <= 2760 * 1024 && bytes === 2823032, bytes);
   })();
   ok('B4 15px 본문 미변경 — font-size 선언 1,580개', (STYLE.match(/font-size:/g) || []).length === 1580);
   ok('B5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)',

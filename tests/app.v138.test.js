@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v147 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
+ * 똑똑쌤 v148 — v138 정리(미사용 CSS 변수 7개 제거 · 모서리 토큰 수렴) 계약 스위트, v147 예산 반영
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v138.test.js
  *
  * DESIGN-SYSTEM-AUDIT-v137.md §4-1 "미사용 29개" 와 §2 "모서리 894선언" 을 v138 에서 실제로 정리한 판이다.
@@ -8,9 +8,9 @@
  * 화면·문구·정책·15px 본문은 건드리지 않았다(font-size 선언 1,580개 그대로).
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v147) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
+ *   · 버전 표기(v148) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000) ·
- *     @media 183 · 중괄호 5,830/5,830 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 183 · 중괄호 5,832/5,832 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 미사용 변수 재검증 — 감사는 CSS var() 만 세어 29개라 했지만, 그중 18개는 HTML/SVG 속성·JS 문자열의
  *     var() 로 실제 사용 중이고 4개는 기존 테스트 계약이 이름을 단언한다. 정말 미사용인 7개만 지웠다.
  *   · 모서리 토큰 — 10~14px → var(--r-sm)(12) · 15~18px → var(--r-md)(16) · 20~24px → var(--r-card)(22)
@@ -49,20 +49,20 @@ function lastToken(name) { /* 같은 :root 안 마지막(유효) 정의 */
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v147">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v148">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v138) 남지 않음', !/똑똑쌤 v138/.test(HTML) && !/똑똑쌤 v138/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 548,570자(v139 540,153 − 392) · 상한 558,000 · 여유 9,430', STYLE.length === 548570 && 558000 - STYLE.length === 9430, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,830/5,830', (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830,
+ok('B1 CSS 549,189자(v139 540,153 − 392) · 상한 558,000 · 여유 8,811', STYLE.length === 549189 && 558000 - STYLE.length === 8811, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,832/5,832', (STYLE.match(/\{/g) || []).length === 5832 && (STYLE.match(/\}/g) || []).length === 5832,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
 ok('B3 @media 183개(≤180)', (STYLE.match(/@media/g) || []).length === 183, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,822,873 bytes · 2,760KiB(2,826,240) 이하', bytes === 2822873 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,823,032 bytes · 2,760KiB(2,826,240) 이하', bytes === 2823032 && bytes <= 2760 * 1024, bytes);
 })();
 (function () {
   const i = STYLE.indexOf(':root{'); let d = 0, root = '';

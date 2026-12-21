@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v147 — 검색창 placeholder·UI 경계 대비·화면 마감 (v125 이어서)
+ * 똑똑쌤 v148 — 검색창 placeholder·UI 경계 대비·화면 마감 (v125 이어서)
  * 실행: cd tests && node --max-old-space-size=2000 app.v126.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v147)와 CSS 예산(558,000자 이하, @media 190개 이하, 중괄호 균형).
+ *   · 버전 표기(v148)와 CSS 예산(558,000자 이하, @media 190개 이하, 중괄호 균형).
  *   · PC(1280) 찾기 왼쪽 레일 검색창: placeholder '지역·증상·이름 검색' + ≥1024 레일 패딩(우측 4px·간격 6px).
  *   · UI 경계 대비 토큰 --v7-line-check 를 #7E8592(흰 바탕 3.71:1)로 보강 — 체크리스트 체크박스 테두리.
  *   · 예약 1단계 날짜 칩 줄(#bookDates) 이 넘칠 때만 오른쪽 페이드(can-r) — HSCROLL_ALL 에 #bookDates 포함.
@@ -78,10 +78,10 @@ function contrast(a, b) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v147', metaVer === 'v147', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v147">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v148', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);

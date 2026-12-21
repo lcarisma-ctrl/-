@@ -109,14 +109,14 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML) && /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML) && /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v144) 없음', !/똑똑쌤 v144/.test(HTML) && !/content="v144"/.test(TPL));
-  ok('A4 CSS 548,570자(v144 540,469 + v147 규칙 838) · 여유 9,430 · 중괄호 5,830 · @media 183',
-    STYLE.length === 548570 && 558000 - STYLE.length === 9430 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
+  ok('A4 CSS 549,189자(v144 540,469 + v147 규칙 838) · 여유 8,811 · 중괄호 5,832 · @media 183',
+    STYLE.length === 549189 && 558000 - STYLE.length === 8811 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5832 && (STYLE.match(/\}/g) || []).length === 5832 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,822,873 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2822873, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,823,032 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2823032, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -128,9 +128,10 @@ function helpers(w, doc) {
   ok('B1 예약 시트 토스트는 시트 위 배경에(고정 하단 88px 대신) — bookflow101·비시트 상태에서만',
     /body\.bookflow101:not\(\.sheet-open\) \.toast\{top:max\(8px,calc\(\(100vh - max\(72vh,520px\) - 44px\) \/ 2\)\);bottom:auto;transform:translate\(-50%,-6px\)\}/.test(STYLE) &&
     /body\.bookflow101:not\(\.sheet-open\) \.toast\.is-on\{transform:translate\(-50%,0\)\}/.test(STYLE));
-  ok('B2 본문은 머리 아래에서 시작 — scroll-padding-top 12 · 맨아래 여백 28 · 스크롤 시 머리 경계 14px 페이드',
+  ok('B2 본문은 머리 아래에서 시작 — scroll-padding-top 12 · 맨아래 여백 28 · v148 검은 화면 원인인 스크롤 본문 mask-image 제거(머리 그림자만)',
     /#bookSheet101 \.bsheet101-body\{scroll-padding-top:12px;padding-bottom:28px\}/.test(STYLE) &&
-    /#bookSheet101 \.bsheet101-body\.is-scrolled101\{-webkit-mask-image:linear-gradient\(180deg,transparent 0,#000 14px\);mask-image:linear-gradient\(180deg,transparent 0,#000 14px\)\}/.test(STYLE));
+    !/#bookSheet101 \.bsheet101-body\.is-scrolled101\{[^}]*mask-image/.test(STYLE) &&
+    /\/\* v148 · 뮤즈 P0/.test(STYLE));
   ok('B3 합계 바는 본문 바로 아래 자기 줄 — margin-top 10 · 스크롤 클래스는 머리·본문에 함께',
     /#bookSheet101 \.book-total\{margin-top:10px\}/.test(STYLE) &&
     /head\.classList\.toggle\('is-scrolled101', top > 1\);\s*body\.classList\.toggle\('is-scrolled101', top > 1\);/.test(HTML));

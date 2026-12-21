@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v147 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
+ * 똑똑쌤 v148 — 라이브 QA P0 3건 + P1 결함 수정 (jsdom)
  * 실행: cd tests && /workspace/.tools/node20/bin/node app.v147.test.js
  *
  * 이 스위트가 고정하는 것
@@ -150,12 +150,12 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v147', /<meta name="app-version" content="v147">/.test(HTML) && /<meta name="app-version" content="v147">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v147</.test(HTML) && /id="setVer98">똑똑쌤 v147 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v148">/.test(HTML) && /<meta name="app-version" content="v148">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">검증된 재활 선생님이 집으로 · 똑똑쌤 v148</.test(HTML) && /id="setVer98">똑똑쌤 v148 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
-  ok('A4 CSS 548,570자(v147 P0 레이어 규칙 +708) · 여유 9,430 · 중괄호 5,830 · @media 183',
-    STYLE.length === 548570 && 558000 - STYLE.length === 9430 &&
-    (STYLE.match(/\{/g) || []).length === 5830 && (STYLE.match(/\}/g) || []).length === 5830 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
+  ok('A4 CSS 549,189자(v147 P0 레이어 규칙 +708) · 여유 8,811 · 중괄호 5,832 · @media 183',
+    STYLE.length === 549189 && 558000 - STYLE.length === 8811 &&
+    (STYLE.match(/\{/g) || []).length === 5832 && (STYLE.match(/\}/g) || []).length === 5832 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('A5 index.html 2,760KiB(2,826,240) 이하', bytes <= 2760 * 1024, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
