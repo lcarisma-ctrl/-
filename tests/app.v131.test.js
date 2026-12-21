@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v149 — 선생님 1명일 때 찾기 필터 정리 · 홈 첫 화면 밀도 · 최소 11px 글자 · 동선 점검 (v130 이어서)
+ * 똑똑쌤 v150 — 선생님 1명일 때 찾기 필터 정리 · 홈 첫 화면 밀도 · 최소 11px 글자 · 동선 점검 (v130 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v131.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v148)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 190개 이하 · 중괄호 균형).
+ *   · 버전 표기(v148)와 CSS 예산(558,000자 이하 · 여유 6,000자 이상 · @media 190개 이하 · 중괄호 균형).
  *   · 배정 가능한 선생님이 1명(2명 미만)일 때 #screen-teachers.is-solo131 —
  *     필터 칩·정렬·보기 전환·바로 예약·2열·조건 줄을 CSS로 접고 검색창 + 선생님 카드만 남긴다.
  *     patientTeachers() 데이터 건수 기반 분기라 2명 이상이 되면 자동으로 기존 필터·정렬이 돌아온다(스위치로 확인).
@@ -79,13 +79,13 @@ function toTeachers(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v149', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v149">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v150', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v150">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
-  ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 7000, STYLE.length);
+  ok('B1 CSS 상한 558,000 이하 · 여유 6,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 6000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);

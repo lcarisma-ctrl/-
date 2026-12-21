@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v149 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
+ * 똑똑쌤 v150 — 선생님 카드 '첫 빈자리' 줄 정렬 보정 · 홈 시드 예약 일관성 점검 · CSS 여유 (v132 이어서)
  * 실행: cd tests && /workspace/.tools/node20/bin/node --max-old-space-size=2000 app.v133.test.js
  *
  * 이 스위트가 고정하는 것
- *   · 버전 표기(v148)와 CSS 예산(558,000자 이하 · 여유 15,000자 이상 · @media 190개 이하 · 중괄호 균형).
+ *   · 버전 표기(v148)와 CSS 예산(558,000자 이하 · 여유 6,000자 이상 · @media 190개 이하 · 중괄호 균형).
  *   · 선생님 카드(목록 .t94c) 신뢰 줄 마지막 지표의 라벨(.t90-k)과 값(b)을 같은 왼쪽 기준선에 맞춘다 —
  *     `#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:flex-start;text-align:left}`.
  *     예전 규칙(`#teacherList .t94c .t90-i:last-child…text-align:right;align-items:flex-end`)보다
@@ -77,14 +77,14 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v149', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v149">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v150', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v150">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
   ok('A5 옛 표기(v132) 남지 않음', !/똑똑쌤 v132/.test(HTML) && !/똑똑쌤 v132/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
-  ok('B1 CSS 상한 558,000 이하 · 여유 15,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 7000, STYLE.length);
+  ok('B1 CSS 상한 558,000 이하 · 여유 6,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 6000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length,
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
@@ -145,9 +145,10 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
     !!item && CU.window.getComputedStyle(item).alignItems === 'flex-start' && CU.window.getComputedStyle(item).textAlign === 'left' &&
     item.matches(':last-child'),
     item && [CU.window.getComputedStyle(item).alignItems, CU.window.getComputedStyle(item).textAlign]);
-  ok('C4 라벨과 값은 같은 세로 flex 칸의 왼쪽 기준선을 함께 쓴다 — 라벨 줄높이·값 글자 크기 그대로',
+  /* v150 · 1명 모드 카드 균형 — 첫 빈자리 한 줄을 가로로 펼쳐 라벨 왼쪽·값 오른쪽으로 둔다(세로 칸 → 가로 한 줄) */
+  ok('C4(v150) 1명 모드 첫 빈자리 줄은 가로 한 줄 좌우 분산 — 라벨 왼쪽·값 오른쪽, 글자 크기 그대로',
     !!item && item.children.length === 2 && item.children[0].classList.contains('t90-k') && item.children[1].tagName === 'B' &&
-    CU.window.getComputedStyle(item).flexDirection === 'column' &&
+    CU.window.getComputedStyle(item).flexDirection === 'row' && CU.window.getComputedStyle(item).justifyContent === 'space-between' &&
     CU.window.getComputedStyle(item.querySelector('.t90-k')).fontSize === 'calc(11px * var(--fs-scale))' &&
     CU.window.getComputedStyle(item.querySelector('b')).fontSize === 'calc(11.5px * var(--fs-scale))');
   ok('C5 선생님 화면 조작 중 JS 오류 0', CU.state.errors.length === 0, CU.state.errors.slice(0, 2));

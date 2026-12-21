@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v149 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
+ * 똑똑쌤 v150 — 상용화 디자인 통일 · PC 폭/2열 · 강조색 하나 · 반복 문구 축소 · 시드 분리 · 오프라인 안내
  * 실행: cd tests && node --max-old-space-size=2000 app.v123.test.js
  *
  * 이 스위트가 고정하는 것
@@ -73,10 +73,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v123', metaVer === 'v149', metaVer);
-  ok('A2 템플릿도 v123', /<meta name="app-version" content="v149">/.test(TPL));
-  ok('A3 마이페이지 푸터 v123', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML));
-  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
+  ok('A1 meta v123', metaVer === 'v150', metaVer);
+  ok('A2 템플릿도 v123', /<meta name="app-version" content="v150">/.test(TPL));
+  ok('A3 마이페이지 푸터 v123', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML));
+  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
 
   /* ── B. 강조색 하나 — 토스 블루 ───────────────────────────────────── */
   ok('B1 브랜드 강조 토큰 = 토스 블루', /--blue:#3182F6/.test(TPL) && /--blue-ink:#1B64DA/.test(TPL) && /--brand:var\(--blue\)/.test(TPL) && /--brand-ink:var\(--blue-ink\)/.test(TPL));
@@ -135,7 +135,7 @@ function bootedLogin(w, doc, role) {
   ok('F2 샘플 프로필도 개발 도구에서만', /if \(TT_SEED123\) SAMPLES116\.forEach/.test(HTML));
   ok('F3 등급 시드의 "재방문 92%"·"완주율 96%"는 사라졌다', !/재방문 92%/.test(HTML) && !/완주율 96%/.test(HTML));
   ok('F4 응답률 시드도 개발 도구에서만', /if \(devSeed123\(\)\) teachers\.forEach\(function \(t\) \{ if \(RESPONSE_RATES82/.test(HTML));
-  ok('F5 검색도 실제 배정 가능한 선생님만', /return patientTeachers\(\)\.filter\(function \(t\) \{ return teacherHaystack\(t\)/.test(HTML));
+  ok('F5 검색도 실제 배정 가능한 선생님만(v150 낱말 매칭으로 교체)', /return patientTeachers\(\)\.filter\(function \(t\) \{ return teacherQueryHit149\(t, key\); \}\);/.test(HTML));
   const all = (W.__ttGetTeachers82 && W.__ttGetTeachers82()) || [];
   const visible = all.filter((t) => t && !t.demoSeed && t.profileKind !== 'sample');
   ok('F6 일반 화면 목록은 실제 프로필만(대표 1명)', visible.length === 1 && visible[0].profileKind === 'owner',

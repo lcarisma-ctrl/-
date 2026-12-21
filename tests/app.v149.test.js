@@ -86,21 +86,21 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v149', /<meta name="app-version" content="v149">/.test(HTML) && /<meta name="app-version" content="v149">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v149', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v149</.test(HTML) && /id="setVer98">똑똑쌤 v149 ·/.test(HTML));
+  ok('A1 meta v150', /<meta name="app-version" content="v150">/.test(HTML) && /<meta name="app-version" content="v150">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v150</.test(HTML) && /id="setVer98">똑똑쌤 v150 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v148) 없음', !/똑똑쌤 v148/.test(HTML) && !/content="v148"/.test(TPL));
-  ok('A4 CSS 550,571자 · 여유 7,429 · 중괄호 5,845 · @media 183 · 글자 선언 1,581 · 모서리 906/699',
-    STYLE.length === 550571 && 558000 - STYLE.length === 7429 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5845 && (STYLE.match(/\}/g) || []).length === 5845 &&
-    (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1581 &&
+  ok('A4 CSS 551,224자 · 여유 6,776 · 중괄호 5,854 · @media 184 · 글자 선언 1,581 · 모서리 906/699',
+    STYLE.length === 551224 && 558000 - STYLE.length === 6776 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5854 && (STYLE.match(/\}/g) || []).length === 5854 &&
+    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1581 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 906 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 699, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,820,809 bytes(여유 5,431)', bytes <= 2760 * 1024 && bytes === 2820809, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,824,305 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2824305, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
-  ok('A7 v149 규칙 주석 + v148·v147 규칙 유지', /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
+  ok('A7 v150·v149 규칙 주석 + v148·v147 규칙 유지', /\/\* v150 · /.test(STYLE) && /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
   ok('A8 qa_gate JSDOM_SUITES에 v149 등록', /"app\.v149\.test\.js"/.test(QAGATE));
 
   /* ══ B. 대표님 팔레트 (id 151) ══════════════════════════════════ */

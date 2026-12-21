@@ -1,0 +1,958 @@
+{
+ "shots": [
+  "v150_360_04_terms.png",
+  "v150_360_02_guest_home.png",
+  "v150_360_03_search.png",
+  "v150_360_03b_search_typed.png",
+  "v150_390_04_terms.png",
+  "v150_390_04b_terms_top.png",
+  "v150_390_02_guest_home.png",
+  "v150_390_03_search.png",
+  "v150_390_03b_search_typed.png",
+  "v150_390_03c_search_toast.png",
+  "v150_390_03d_quick_empty.png",
+  "v150_390_03e_quick_region.png",
+  "v150_390_05_calendar_month.png",
+  "v150_430_04_terms.png",
+  "v150_430_02_guest_home.png",
+  "v150_430_03_search.png",
+  "v150_430_03b_search_typed.png",
+  "v150_390_06_addr_geo.png"
+ ],
+ "errors": [],
+ "net": [],
+ "checks": {
+  "faqNumbers": {
+   "all": [
+    {
+     "id": "faq-diff",
+     "n": "Q1"
+    },
+    {
+     "id": "faq-first",
+     "n": "Q2"
+    },
+    {
+     "id": "faq-prepare",
+     "n": "Q3"
+    },
+    {
+     "id": "faq-change",
+     "n": "Q4"
+    },
+    {
+     "id": "faq-region",
+     "n": "Q5"
+    },
+    {
+     "id": "faq-pass",
+     "n": "Q6"
+    },
+    {
+     "id": "faq-refund",
+     "n": "Q7"
+    },
+    {
+     "id": "faq-license",
+     "n": "Q8"
+    },
+    {
+     "id": "faq-teacher-change",
+     "n": "Q9"
+    },
+    {
+     "id": "faq-safety",
+     "n": "Q10"
+    }
+   ],
+   "filtered": [
+    {
+     "id": "faq-change",
+     "n": "Q4"
+    },
+    {
+     "id": "faq-refund",
+     "n": "Q7"
+    }
+   ]
+  },
+  "geo": {
+   "addr": "경기도 파주시 와석순환로 10",
+   "toast": "현재 위치로 주소를 채웠어요. 동·호수를 붙여 주세요.",
+   "errs": []
+  },
+  "terms": {
+   "360": {
+    "top": {
+     "close": {
+      "x": 300,
+      "y": 96,
+      "w": 44,
+      "h": 44,
+      "r": 344,
+      "b": 140
+     },
+     "clip": {
+      "top": 142,
+      "bottom": 800
+     },
+     "tabs": {
+      "x": 18,
+      "y": 1065,
+      "w": 324,
+      "h": 52,
+      "r": 342,
+      "b": 1117
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 1069,
+       "w": 103,
+       "h": 44,
+       "r": 125,
+       "b": 1113,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 129,
+       "y": 1069,
+       "w": 103,
+       "h": 44,
+       "r": 231,
+       "b": 1113,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 235,
+       "y": 1069,
+       "w": 103,
+       "h": 44,
+       "r": 338,
+       "b": 1113,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 0
+    },
+    "scrolled": {
+     "close": {
+      "x": 300,
+      "y": 96,
+      "w": 44,
+      "h": 44,
+      "r": 344,
+      "b": 140
+     },
+     "clip": {
+      "top": 142,
+      "bottom": 800
+     },
+     "tabs": {
+      "x": 18,
+      "y": 144,
+      "w": 324,
+      "h": 52,
+      "r": 342,
+      "b": 196
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 148,
+       "w": 103,
+       "h": 44,
+       "r": 125,
+       "b": 192,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 129,
+       "y": 148,
+       "w": 103,
+       "h": 44,
+       "r": 231,
+       "b": 192,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 235,
+       "y": 148,
+       "w": 103,
+       "h": 44,
+       "r": 338,
+       "b": 192,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 921
+    }
+   },
+   "_cal": {
+    "360": {
+     "start": {
+      "title": "2026년 12월",
+      "sel": "2026-12-21",
+      "dayTxt": "12.21 (월) 이 날은 예약이 없어요."
+     },
+     "next": {
+      "title": "2027년 1월",
+      "sel": "2027-01-21",
+      "inMonth": 31,
+      "dayTxt": "1.21 (목) 이 날은 예약이 없어요."
+     },
+     "back": {
+      "title": "2026년 12월",
+      "sel": "2026-12-21"
+     }
+    },
+    "390": {
+     "start": {
+      "title": "2026년 12월",
+      "sel": "2026-12-22",
+      "dayTxt": "12.22 (화) 이 날은 예약이 없어요."
+     },
+     "next": {
+      "title": "2027년 1월",
+      "sel": "2027-01-22",
+      "inMonth": 31,
+      "dayTxt": "1.22 (금) 이 날은 예약이 없어요."
+     },
+     "back": {
+      "title": "2026년 12월",
+      "sel": "2026-12-22"
+     }
+    },
+    "430": {
+     "start": {
+      "title": "2026년 12월",
+      "sel": "2026-12-22",
+      "dayTxt": "12.22 (화) 이 날은 예약이 없어요."
+     },
+     "next": {
+      "title": "2027년 1월",
+      "sel": "2027-01-22",
+      "inMonth": 31,
+      "dayTxt": "1.22 (금) 이 날은 예약이 없어요."
+     },
+     "back": {
+      "title": "2026년 12월",
+      "sel": "2026-12-22"
+     }
+    }
+   },
+   "390": {
+    "top": {
+     "close": {
+      "x": 330,
+      "y": 100,
+      "w": 44,
+      "h": 44,
+      "r": 374,
+      "b": 144
+     },
+     "clip": {
+      "top": 146,
+      "bottom": 844
+     },
+     "tabs": {
+      "x": 18,
+      "y": 1049,
+      "w": 354,
+      "h": 52,
+      "r": 372,
+      "b": 1101
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 1053,
+       "w": 113,
+       "h": 44,
+       "r": 135,
+       "b": 1097,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 139,
+       "y": 1053,
+       "w": 113,
+       "h": 44,
+       "r": 251,
+       "b": 1097,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 255,
+       "y": 1053,
+       "w": 113,
+       "h": 44,
+       "r": 368,
+       "b": 1097,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 0
+    },
+    "scrolled": {
+     "close": {
+      "x": 330,
+      "y": 100,
+      "w": 44,
+      "h": 44,
+      "r": 374,
+      "b": 144
+     },
+     "clip": {
+      "top": 146,
+      "bottom": 844
+     },
+     "tabs": {
+      "x": 18,
+      "y": 148,
+      "w": 354,
+      "h": 52,
+      "r": 372,
+      "b": 200
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 152,
+       "w": 113,
+       "h": 44,
+       "r": 135,
+       "b": 196,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 139,
+       "y": 152,
+       "w": 113,
+       "h": 44,
+       "r": 251,
+       "b": 196,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 255,
+       "y": 152,
+       "w": 113,
+       "h": 44,
+       "r": 368,
+       "b": 196,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 901
+    }
+   },
+   "430": {
+    "top": {
+     "close": {
+      "x": 370,
+      "y": 109,
+      "w": 44,
+      "h": 44,
+      "r": 414,
+      "b": 153
+     },
+     "clip": {
+      "top": 155,
+      "bottom": 932
+     },
+     "tabs": {
+      "x": 18,
+      "y": 1058,
+      "w": 394,
+      "h": 52,
+      "r": 412,
+      "b": 1110
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 1062,
+       "w": 126,
+       "h": 44,
+       "r": 148,
+       "b": 1106,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 152,
+       "y": 1062,
+       "w": 126,
+       "h": 44,
+       "r": 278,
+       "b": 1106,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 282,
+       "y": 1062,
+       "w": 126,
+       "h": 44,
+       "r": 408,
+       "b": 1106,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 0
+    },
+    "scrolled": {
+     "close": {
+      "x": 370,
+      "y": 109,
+      "w": 44,
+      "h": 44,
+      "r": 414,
+      "b": 153
+     },
+     "clip": {
+      "top": 155,
+      "bottom": 932
+     },
+     "tabs": {
+      "x": 18,
+      "y": 157,
+      "w": 394,
+      "h": 52,
+      "r": 412,
+      "b": 209
+     },
+     "tabsOverlap": 0,
+     "titleOverlap": 0,
+     "buttons": [
+      {
+       "t": "이용약관",
+       "x": 22,
+       "y": 161,
+       "w": 126,
+       "h": 44,
+       "r": 148,
+       "b": 205,
+       "overlap": 0
+      },
+      {
+       "t": "서비스·환불",
+       "x": 152,
+       "y": 161,
+       "w": 126,
+       "h": 44,
+       "r": 278,
+       "b": 205,
+       "overlap": 0
+      },
+      {
+       "t": "개인정보처리방침",
+       "x": 282,
+       "y": 161,
+       "w": 126,
+       "h": 44,
+       "r": 408,
+       "b": 205,
+       "overlap": 0
+      }
+     ],
+     "scrollTop": 901
+    }
+   }
+  },
+  "guest": {
+   "360": {
+    "role": "guest",
+    "appBg": "rgb(255, 248, 239)",
+    "tabback": {
+     "top": 718,
+     "h": 82,
+     "bg": "linear-gradient(rgba(255, 248, 239, 0) 0px, rgb(255, 248, 239) 10px)"
+    },
+    "bar": {
+     "top": 728,
+     "bottom": 790,
+     "h": 62
+    },
+    "stepsTitle": {
+     "top": 750,
+     "bottom": 773,
+     "h": 23
+    },
+    "scrollH": 1387,
+    "bottom": {
+     "barTop": 728,
+     "maxBottomAboveBar": 694,
+     "gap": 34
+    }
+   },
+   "390": {
+    "role": "guest",
+    "appBg": "rgb(255, 248, 239)",
+    "tabback": {
+     "top": 762,
+     "h": 82,
+     "bg": "linear-gradient(rgba(255, 248, 239, 0) 0px, rgb(255, 248, 239) 10px)"
+    },
+    "bar": {
+     "top": 772,
+     "bottom": 834,
+     "h": 62
+    },
+    "stepsTitle": {
+     "top": 750,
+     "bottom": 773,
+     "h": 23
+    },
+    "scrollH": 1369,
+    "bottom": {
+     "barTop": 772,
+     "maxBottomAboveBar": 738,
+     "gap": 34
+    }
+   },
+   "430": {
+    "role": "guest",
+    "appBg": "rgb(255, 248, 239)",
+    "tabback": {
+     "top": 850,
+     "h": 82,
+     "bg": "linear-gradient(rgba(255, 248, 239, 0) 0px, rgb(255, 248, 239) 10px)"
+    },
+    "bar": {
+     "top": 860,
+     "bottom": 922,
+     "h": 62
+    },
+    "stepsTitle": {
+     "top": 750,
+     "bottom": 773,
+     "h": 23
+    },
+    "scrollH": 1350,
+    "bottom": {
+     "barTop": 860,
+     "maxBottomAboveBar": 826,
+     "gap": 34
+    }
+   }
+  },
+  "search": {
+   "360": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "rows": 1,
+     "n": 6,
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "ov": "auto",
+     "w": 316,
+     "sw": 464,
+     "allInside": true
+    },
+    "oldHidden": true,
+    "demoNote": {
+     "txt": "지금 배정 가능한 선생님만 보여 드려요.",
+     "h": 29,
+     "lines": 2
+    },
+    "card": {
+     "x": 20,
+     "y": 307,
+     "w": 320,
+     "h": 140,
+     "r": 340,
+     "b": 447
+    },
+    "slot": {
+     "x": 34,
+     "y": 364,
+     "w": 292,
+     "h": 16,
+     "r": 326,
+     "b": 380,
+     "wRel": 91,
+     "labelLeft": 34,
+     "valRight": 326
+    },
+    "now": {
+     "x": 99,
+     "y": 400,
+     "w": 121,
+     "h": 22,
+     "r": 220,
+     "b": 421
+    },
+    "book": {
+     "x": 279,
+     "y": 389,
+     "w": 47,
+     "h": 44,
+     "r": 326,
+     "b": 433
+    },
+    "foot": {
+     "x": 34,
+     "y": 384,
+     "w": 292,
+     "h": 49,
+     "r": 326,
+     "b": 433
+    },
+    "cardTitle": "OT 임현수 대표 작업치료사 · 경기 파주 리뷰 없음 첫 빈자리 12.22 (화) 09:30 1회 60분 90,000원 12.22 (화) 예약 접수 예약",
+    "ot": true,
+    "rehab": false,
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "count": "1명의 선생님",
+     "sugTxt": "추천 선생님 임현수 · 작업치료사",
+     "sugHasTeacher": true,
+     "resTxt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHits": 1,
+     "resHasTeacher": true
+    },
+    "clicks": {
+     "stroke": {
+      "cards": 1,
+      "on": true,
+      "hiddenSync": true
+     },
+     "spinal": {
+      "cards": 0,
+      "empty": true,
+      "txt": "조건에 맞는 선생님이 없어요 조건을 줄이면 더 많은 선생님을 볼 수 있어요. 뇌졸중 관절·수술 후 일반 통증 필터 초기화"
+     },
+     "reset": {
+      "cards": 1,
+      "anyOn": false
+     },
+     "region": {
+      "open": true,
+      "label": "고양·파주"
+     }
+    }
+   },
+   "390": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "rows": 1,
+     "n": 6,
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "ov": "auto",
+     "w": 346,
+     "sw": 464,
+     "allInside": true
+    },
+    "oldHidden": true,
+    "demoNote": {
+     "txt": "지금 배정 가능한 선생님만 보여 드려요.",
+     "h": 29,
+     "lines": 2
+    },
+    "card": {
+     "x": 20,
+     "y": 307,
+     "w": 350,
+     "h": 140,
+     "r": 370,
+     "b": 447
+    },
+    "slot": {
+     "x": 34,
+     "y": 364,
+     "w": 322,
+     "h": 16,
+     "r": 356,
+     "b": 380,
+     "wRel": 92,
+     "labelLeft": 34,
+     "valRight": 356
+    },
+    "now": {
+     "x": 99,
+     "y": 400,
+     "w": 89,
+     "h": 22,
+     "r": 188,
+     "b": 421
+    },
+    "book": {
+     "x": 309,
+     "y": 389,
+     "w": 47,
+     "h": 44,
+     "r": 356,
+     "b": 433
+    },
+    "foot": {
+     "x": 34,
+     "y": 384,
+     "w": 322,
+     "h": 49,
+     "r": 356,
+     "b": 433
+    },
+    "cardTitle": "OT 임현수 대표 작업치료사 · 경기 파주 리뷰 없음 첫 빈자리 오늘 09:30 1회 60분 90,000원 오늘 예약 접수 예약",
+    "ot": true,
+    "rehab": false,
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "count": "1명의 선생님",
+     "sugTxt": "추천 선생님 임현수 · 작업치료사",
+     "sugHasTeacher": true,
+     "resTxt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHits": 1,
+     "resHasTeacher": true
+    },
+    "clicks": {
+     "stroke": {
+      "cards": 1,
+      "on": true,
+      "hiddenSync": true
+     },
+     "spinal": {
+      "cards": 0,
+      "empty": true,
+      "txt": "조건에 맞는 선생님이 없어요 조건을 줄이면 더 많은 선생님을 볼 수 있어요. 뇌졸중 관절·수술 후 일반 통증 필터 초기화"
+     },
+     "reset": {
+      "cards": 1,
+      "anyOn": false
+     },
+     "region": {
+      "open": true,
+      "label": "고양·파주"
+     }
+    }
+   },
+   "430": {
+    "solo": true,
+    "quick": {
+     "display": "flex",
+     "rows": 1,
+     "n": 6,
+     "labels": [
+      "고양·파주",
+      "뇌졸중",
+      "파킨슨",
+      "척수",
+      "관절·수술 후",
+      "일반 통증"
+     ],
+     "ov": "auto",
+     "w": 386,
+     "sw": 464,
+     "allInside": true
+    },
+    "oldHidden": true,
+    "demoNote": {
+     "txt": "지금 배정 가능한 선생님만 보여 드려요.",
+     "h": 29,
+     "lines": 2
+    },
+    "card": {
+     "x": 20,
+     "y": 307,
+     "w": 390,
+     "h": 140,
+     "r": 410,
+     "b": 447
+    },
+    "slot": {
+     "x": 34,
+     "y": 364,
+     "w": 362,
+     "h": 16,
+     "r": 396,
+     "b": 380,
+     "wRel": 93,
+     "labelLeft": 34,
+     "valRight": 396
+    },
+    "now": {
+     "x": 99,
+     "y": 400,
+     "w": 89,
+     "h": 22,
+     "r": 188,
+     "b": 421
+    },
+    "book": {
+     "x": 349,
+     "y": 389,
+     "w": 47,
+     "h": 44,
+     "r": 396,
+     "b": 433
+    },
+    "foot": {
+     "x": 34,
+     "y": 384,
+     "w": 362,
+     "h": 49,
+     "r": 396,
+     "b": 433
+    },
+    "cardTitle": "OT 임현수 대표 작업치료사 · 경기 파주 리뷰 없음 첫 빈자리 오늘 09:30 1회 60분 90,000원 오늘 예약 접수 예약",
+    "ot": true,
+    "rehab": false,
+    "typed": {
+     "cards": 1,
+     "names": [
+      "임현수대표"
+     ],
+     "count": "1명의 선생님",
+     "sugTxt": "추천 선생님 임현수 · 작업치료사",
+     "sugHasTeacher": true,
+     "resTxt": "임현수 · 작업치료사 경기 파주 · 고양 지역·분야 필터에서 전체 보기",
+     "resHits": 1,
+     "resHasTeacher": true
+    },
+    "clicks": {
+     "stroke": {
+      "cards": 1,
+      "on": true,
+      "hiddenSync": true
+     },
+     "spinal": {
+      "cards": 0,
+      "empty": true,
+      "txt": "조건에 맞는 선생님이 없어요 조건을 줄이면 더 많은 선생님을 볼 수 있어요. 뇌졸중 관절·수술 후 일반 통증 필터 초기화"
+     },
+     "reset": {
+      "cards": 1,
+      "anyOn": false
+     },
+     "region": {
+      "open": true,
+      "label": "고양·파주"
+     }
+    }
+   }
+  },
+  "toast": {
+   "360": {
+    "toast": {
+     "top": 663,
+     "bottom": 704,
+     "h": 41,
+     "on": true,
+     "txt": "“뇌졸중 재활” 검색 결과 1명을 보여드려요.",
+     "op": "1"
+    },
+    "bar": {
+     "top": 728,
+     "bottom": 790,
+     "h": 62
+    }
+   },
+   "390": {
+    "toast": {
+     "top": 707,
+     "bottom": 748,
+     "h": 41,
+     "on": true,
+     "txt": "“뇌졸중 재활” 검색 결과 1명을 보여드려요.",
+     "op": "1"
+    },
+    "bar": {
+     "top": 772,
+     "bottom": 834,
+     "h": 62
+    }
+   },
+   "430": {
+    "toast": {
+     "top": 795,
+     "bottom": 836,
+     "h": 41,
+     "on": true,
+     "txt": "“뇌졸중 재활” 검색 결과 1명을 보여드려요.",
+     "op": "1"
+    },
+    "bar": {
+     "top": 860,
+     "bottom": 922,
+     "h": 62
+    }
+   }
+  },
+  "budget": {
+   "version": "v150",
+   "index_bytes": 2824305,
+   "index_limit": 2826240,
+   "index_headroom": 1935,
+   "css_chars": 551224,
+   "css_limit": 558000,
+   "css_headroom": 6776,
+   "braces": [
+    5854,
+    5854
+   ],
+   "media": 184,
+   "font_size": 1581,
+   "phone_010": 2,
+   "phone_031": 27,
+   "phone_031_lines": 26,
+   "live_secret": false,
+   "live_gck": 1
+  }
+ },
+ "verdict": {
+  "terms": true,
+  "guest": true,
+  "search": true,
+  "toast": true,
+  "calendar": true,
+  "faqNumbers": true,
+  "geo": true,
+  "errors": 0,
+  "budget": true
+ },
+ "ok": true
+}
