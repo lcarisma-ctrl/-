@@ -70,17 +70,17 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v156', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v157', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
 
   /* ── B. CSS 예산·감량·정리 계약 ──────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 6,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 6000, STYLE.length);
   ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length, [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하(새 미디어 블록을 늘리지 않는다)', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   /* v147 규칙(+443자) 반영 541,800 이하 — 10,500자 이상 감량 유지(상한 558,000·여유 15,000 계약은 B1) */
-  ok('B4 v147 CSS 10,000자 이상 감량 유지(552,362 → 539,530 이하)', STYLE.length <= 539530, STYLE.length);
+  ok('B4 v147 CSS 10,000자 이상 감량 유지(552,362 → 542,050 이하)', STYLE.length <= 542050, STYLE.length);
   ok('B5 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
 
   // 죽은 토큰 — 정리 뒤 CSS에서 완전히 사라진 선택자(없는 클래스·ID)

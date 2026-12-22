@@ -80,7 +80,7 @@ async function run() {
   const w = A.window, doc = A.doc;
   const $ = (s, r) => (r || doc).querySelector(s);
   const $$ = (s, r) => Array.from((r || doc).querySelectorAll(s));
-  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v156', ($('meta[name="app-version"]') || {}).content);
+  ok('A1 meta v50', ($('meta[name="app-version"]') || {}).content === 'v157', ($('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 인쇄 훅 v50 · frame()', !!w.__ttokttokPrint && w.__ttokttokPrint.version === 'v50' && typeof w.__ttokttokPrint.frame === 'function',
     w.__ttokttokPrint && w.__ttokttokPrint.version);
@@ -119,7 +119,7 @@ async function run() {
     fines[1] && fines[1].textContent);
   ok('D4 규칙줄은 절마다 nowrap span', fines.length > 1 && fines[1].querySelectorAll('.nw').length >= 2,
     fines[1] && fines[1].querySelectorAll('.nw').length);
-  ok('D5 발급줄은 절마다 nowrap span', fines.length > 0 && fines[0].querySelectorAll('.nw').length === 2,
+  ok('D5 발급줄은 절마다 nowrap span (v157 운영·결제 절 추가)', fines.length > 0 && fines[0].querySelectorAll('.nw').length === 3,
     fines[0] && fines[0].querySelectorAll('.nw').length);
   const rows = $$('#settlementPrintBody [data-print-row]');
   ok('D6 회차 줄이 있다', rows.length > 0, rows.length);

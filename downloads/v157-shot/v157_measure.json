@@ -1,0 +1,191 @@
+{
+ "version": "v157",
+ "ok": true,
+ "errors": [],
+ "checks": {
+  "quick": {
+   "390": {
+    "mask": "none",
+    "wrap": "wrap",
+    "overflowX": "visible",
+    "count": 6,
+    "top": true,
+    "hscroll": false,
+    "h": 98
+   },
+   "360": {
+    "mask": "none",
+    "wrap": "wrap",
+    "overflowX": "visible",
+    "count": 6,
+    "top": true,
+    "hscroll": false,
+    "h": 98
+   },
+   "430": {
+    "mask": "none",
+    "wrap": "wrap",
+    "overflowX": "visible",
+    "count": 6,
+    "top": true,
+    "hscroll": false,
+    "h": 98
+   },
+   "1280": {
+    "mask": "none",
+    "wrap": "wrap",
+    "overflowX": "visible",
+    "count": 6,
+    "top": true,
+    "hscroll": false,
+    "h": 98
+   }
+  },
+  "quickOk": true,
+  "guestMypage": {
+   "mypage": {
+    "active": "screen-mypage",
+    "guide": "block",
+    "cols": "none",
+    "gateOpen": false,
+    "head": "내 정보는 가입하면 볼 수 있어요",
+    "btns": [
+     "가입 · 로그인",
+     "선생님 로그인"
+    ]
+   },
+   "teacherLogin": {
+    "open": true,
+    "title": "선생님 로그인",
+    "active": "screen-mypage",
+    "bg": "rgb(255, 255, 255)",
+    "backdrop": "none",
+    "afterEsc": {
+     "open": false,
+     "active": "screen-mypage"
+    }
+   },
+   "ok": true
+  },
+  "region": {
+   "open": true,
+   "lead": "지금 2개 지역(일산동구·파주시)에서 바로 매칭할 수 있어요. 다른 지역은 대기 신청을 받아 선생님이 준비되면 연락드려요.",
+   "provOnly": "시·군·구 선택경기 시·군·구까지 골라 주세요시·도만으로는 바로 매칭 가능 여부를 알 수 없어요. 아래에서 시·군·구를 선택해 주세요.",
+   "provOnlyOk": true,
+   "paju": "바로 매칭 가능바로 매칭 가능 지역입니다경기 파주시 · 선생님 1명 활동중이 지역 선생님 보기",
+   "pajuOk": true,
+   "ilsanOk": true,
+   "quickCount": 1
+  },
+  "regionOk": true,
+  "consult": {
+   "390": {
+    "open": true,
+    "title": "지금은 상담 신청만 받고 있어요",
+    "titleTextRight": 283,
+    "titleBoxRight": 372,
+    "closeLeft": 330,
+    "overlap": false,
+    "clipped": false,
+    "ctxHidden": false,
+    "ctx": "임현수 선생님 · 12.23 (수) 09:30 희망으로 상담 신청을 남겨요.",
+    "btn": "상담 신청 남기기",
+    "note": "남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 전화 상담을 이용해 주세요.",
+    "desc": "선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 바로 상담이 필요하면 전화 상담을 이용해 주세요.",
+    "toast": "지금은 상담 신청만 받고 있어요. 12.23 (수) 09:30 희망으로 상담 신청에 담아 둘게요.",
+    "toastOn": true,
+    "bookSheet": false,
+    "afterEsc": {
+     "open": false,
+     "active": "screen-teachers"
+    }
+   },
+   "360": {
+    "open": true,
+    "title": "지금은 상담 신청만 받고 있어요",
+    "titleTextRight": 260,
+    "titleBoxRight": 342,
+    "closeLeft": 300,
+    "overlap": false,
+    "clipped": false,
+    "ctxHidden": false,
+    "ctx": "임현수 선생님 · 12.23 (수) 09:30 희망으로 상담 신청을 남겨요.",
+    "btn": "상담 신청 남기기",
+    "note": "남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 전화 상담을 이용해 주세요.",
+    "desc": "선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 바로 상담이 필요하면 전화 상담을 이용해 주세요.",
+    "toast": "지금은 상담 신청만 받고 있어요. 12.23 (수) 09:30 희망으로 상담 신청에 담아 둘게요.",
+    "toastOn": true,
+    "bookSheet": false,
+    "afterEsc": {
+     "open": false,
+     "active": "screen-teachers"
+    }
+   }
+  },
+  "consultOk": true,
+  "rules": {
+   "360": {
+    "open": true,
+    "scW": 294,
+    "scSW": 294,
+    "tbW": 294,
+    "tbSW": 294,
+    "hscroll": false,
+    "cols": 5,
+    "clippedCells": 0,
+    "rows": [
+     "1회권90,000원90,000원90,000원-",
+     "10회권900,000원900,000원90,000원-"
+    ]
+   },
+   "390": {
+    "open": true,
+    "scW": 324,
+    "scSW": 324,
+    "tbW": 324,
+    "tbSW": 324,
+    "hscroll": false,
+    "cols": 5,
+    "clippedCells": 0,
+    "rows": [
+     "1회권90,000원90,000원90,000원-",
+     "10회권900,000원900,000원90,000원-"
+    ]
+   }
+  },
+  "rulesOk": true,
+  "csNotice": {
+   "row": true,
+   "sheet": {
+    "open": true,
+    "title": "공지사항 · 안내",
+    "desc": "서비스 공지와 이용 안내를 모았어요.",
+    "pin": true
+   },
+   "ok": true
+  }
+ },
+ "verdict": {
+  "errors": 0,
+  "quick": true,
+  "guest_mypage": true,
+  "region": true,
+  "consult": true,
+  "rules": true,
+  "cs_notice": true
+ },
+ "shots": [
+  "v157_390_01_teachers_quick.png",
+  "v157_360_01_teachers_quick.png",
+  "v157_430_01_teachers_quick.png",
+  "v157_1280_01_teachers_quick.png",
+  "v157_390_02_guest_mypage.png",
+  "v157_390_03_region_sheet.png",
+  "v157_390_04_consult_sheet_ctx.png",
+  "v157_360_04_consult_sheet_ctx.png",
+  "v157_360_05_rules_price_table.png",
+  "v157_390_05_rules_price_table.png",
+  "v157_390_06_guest_cs_notice.png"
+ ],
+ "measuredAt": "2026-12-22 19:56:07"
+}

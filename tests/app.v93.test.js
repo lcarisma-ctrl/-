@@ -65,7 +65,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v156">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v157">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
@@ -73,7 +73,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) && !/인증\s*방문재활\s*기관/.test(HTML) && !/국내 최초/.test(HTML));
   ok('V93-05 상품 페이지(이미지·금액·제공 기간·환불)',
     /id="screen-product"/.test(HTML) && /assets\/hero-v62\.jpg/.test(HTML) && /90,000원/.test(HTML) &&
-    /30일 이내 1회/.test(HTML) && /방문 24시간 전/.test(HTML));
+    /90일 이내 1회/.test(HTML) && /방문 24시간 전/.test(HTML));
   ok('V93-06 상품 페이지 비회원 예약·카드결제 버튼', /id="gateGuestBook93"[^>]*>비회원으로 바로 예약 · 카드결제/.test(HTML));
   const gateBlock = (HTML.match(/<div class="gate gate64 gate68 g94"[\s\S]*?<!-- v64 · 로그인/) || [''])[0];
   ok('V93-06b 첫 화면 게이트에는 가격·상품 카드가 없다', gateBlock.length > 1000 &&
@@ -107,7 +107,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   a.click(a.$('#gateProduct93'));
   ok('V93-17 상품 상세 시트가 열린다', a.$('#productSheet93').classList.contains('is-open'));
   ok('V93-18 상세에 제공 기간·환불·판매자', /서비스 제공 기간/.test(a.text('#productSum93')) &&
-    /30일/.test(a.text('#productSum93')) && /24시간 전/.test(a.text('#productDetail93')) &&
+    /90일/.test(a.text('#productSum93')) && /24시간 전/.test(a.text('#productDetail93')) &&
     /환불/.test(a.text('#productDetail93')) && /똑똑쌤/.test(a.text('#productSum93')));
   ok('V93-19 상세 이미지 alt', /alt="선생님이 집에서 1:1 방문 운동을 지도하는 모습"/.test(HTML));
   a.click(a.$('#productBuy93'));
@@ -122,8 +122,8 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   const b = helpers(B.window, B.doc);
   b.click(b.$('[data-book="p1"]'));
   await sleep(150);
-  ok('V93-22 회차권을 고르면 고지도 그 상품(live 1회권: 90,000원·30일)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
-    /90,000원/.test(b.text('#bookInfoPrice93')) && /30일/.test(b.text('#bookInfoTerm93')) &&
+  ok('V93-22 회차권을 고르면 고지도 그 상품(live 1회권: 90,000원·90일, v157 통일)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
+    /90,000원/.test(b.text('#bookInfoPrice93')) && /90일/.test(b.text('#bookInfoTerm93')) &&
     /24시간 전/.test(b.text('#bookInfoRefund93')), b.text('#bookInfo93'));
 
   /* ── 3) 선생님 달력 ───────────────────────────────────────────── */

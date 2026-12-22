@@ -117,10 +117,10 @@ function preparePay(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v156', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v157', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -174,7 +174,7 @@ function preparePay(h, w) {
     /\.n129-pin>summary\{[^}]*min-height:44px/.test(STYLE) && /\.n129-pin\[open\] \.n129-chev\{transform:rotate\(180deg\)\}/.test(STYLE) &&
     /\.n129-more\{[^}]*min-height:44px/.test(STYLE));
   ok('D7 시트를 열 때마다 접힘으로 시작한다(openNotifSheet → p129.open = false)',
-    /function openNotifSheet\(\) \{ renderNotifs\(\); var p129 = \$\('#notifPin129'\); if \(p129\) p129\.open = false; openSheetEl\('#notifSheet'\); \}/.test(HTML));
+    /function openNotifSheet\(\) \{[\s\S]*?renderNotifs\(\); var p129 = \$\('#notifPin129'\); if \(p129\) p129\.open = false; openSheetEl\('#notifSheet'\);/.test(HTML));
 
   const D = await boot({ width: 390 });
   const d = bootedLogin(D.window, D.doc, 'customer');

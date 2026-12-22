@@ -45,7 +45,7 @@ function H(w, doc) {
 }
 
 (async () => {
-  ok('V94-01 meta v94', /<meta name="app-version" content="v156">/.test(HTML));
+  ok('V94-01 meta v94', /<meta name="app-version" content="v157">/.test(HTML));
 
   const A = await boot();
   const a = H(A.window, A.doc);
@@ -68,7 +68,7 @@ function H(w, doc) {
   const prod = a.$('#screen-product');
   ok('V94-08 첫 화면에서 상품 페이지로 1탭', !!prod && prod.classList.contains('is-active'));
   ok('V94-09 상품 페이지 필수 항목', /1:1 방문 운동 60분 프로그램/.test(a.text(prod)) && /90,000원/.test(a.text(prod)) &&
-    /30일 이내/.test(a.text(prod)) && /취소·환불/.test(a.text(prod)) && /225-05-54959/.test(a.text(prod)) &&
+    /90일 이내/.test(a.text(prod)) && /취소·환불/.test(a.text(prod)) && /225-05-54959/.test(a.text(prod)) &&
     /제 2026-경기파주-4962 호/.test(a.text(prod)) && /이동비 0원/.test(a.text(prod)));
   ok('V94-10 상품 페이지 비회원·회원 CTA', !!a.$('#gateGuestBook93') && !!a.$('#p94MemberBook'));
   a.click(a.$('[data-product-back94]'));

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v156 — 시연 미리보기(demo.html) · 단골등급 10회 완주 45,000P 단일화 · 지원 폼 검증 · 잔여 버그 마감
+ * 똑똑쌤 v157 — 시연 미리보기(demo.html) · 단골등급 10회 완주 45,000P 단일화 · 지원 폼 검증 · 잔여 버그 마감
  *   · [id:214] 별도 시연 파일 demo.html — 고객/선생님/관리자 바로 보기 · 결제·문자·알림톡·sslip 외부 전송 코드레벨 차단 · 배지
  *   · [id:235] 단골 4·8·12 등급·선생님 유지보상 삭제 · 10회 완주 45,000P 단일화 · 10,000원P/v82 표기 정리
  *   · [id:241] 고객 매칭은 고양시 일산동구·파주시만 / 선생님 모집은 고양 전체(덕양구·일산동구·일산서구) / 덕양구·일산서구 고객 '모집 중'
@@ -80,16 +80,16 @@ function helpers(w, doc) {
   const bytes = Buffer.byteLength(HTML, 'utf8');
 
   /* ══ A. 버전 · 예산 · 불변 ══════════════════════════════════════ */
-  ok('A1 meta v156 (HTML·TPL)', /<meta name="app-version" content="v156">/.test(HTML) && /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v156', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML) && /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v157 (HTML·TPL)', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v157', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v155) 없음', !/똑똑쌤 v155/.test(HTML) && !/content="v155"/.test(TPL));
-  ok('A4 CSS 539,530자 · 여유 18,470(≥12,000) · 중괄호 5,698 · @media 183 · 글자 1,542 · 모서리 866/666', (function () {
+  ok('A4 CSS 542,050자 · 여유 15,950(≥12,000) · 중괄호 5,723 · @media 184 · 글자 1,548 · 모서리 868/668', (function () {
     const br = (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length;
     const brVar = (STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length;
-    return STYLE.length === 539530 && 558000 - STYLE.length === 18470 && STYLE.length <= 558000 && (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698 &&
-      (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1542 && br === 866 && brVar === 666;
+    return STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 && (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
+      (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 && br === 868 && brVar === 668;
   })(), STYLE.length);
-  ok('A5 index.html 2,757,567 bytes — 2,760KiB(2,826,240) 이하 · 여유 68,673(≥30,000)', bytes === 2757567 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 68673 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A5 index.html 2,771,992 bytes — 2,760KiB(2,826,240) 이하 · 여유 54,248(≥30,000)', bytes === 2771992 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 54248 && 2760 * 1024 - bytes >= 30000, bytes);
   ok('A6 호칭 — 작업치료사 유지 · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
   ok('A7 전화번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳', (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
@@ -98,7 +98,7 @@ function helpers(w, doc) {
   ok('A10 DESIGN-v156.md — 시연·단골·지역 기준(고객 매칭 일산동구·파주시 / 선생님 모집 고양 전체 / 덕양구·일산서구 모집 중) 기록',
     !!DESIGN && /demo\.html/.test(DESIGN) && /10회 완주 혜택 `45,000P`/.test(DESIGN) && /고객 매칭/.test(DESIGN) && /고양시 일산동구 · 파주시/.test(DESIGN) &&
     /고양시 덕양구 · 고양시 일산동구 · 고양시 일산서구/.test(DESIGN) && /덕양구 · 일산서구 고객 화면/.test(DESIGN) && /모집 중/.test(DESIGN) && /알림 신청/.test(DESIGN));
-  ok('A11 JS/HTML 주석 마커 734개(≤750) · CSS 주석 97 · https:// 34곳 이상 · 인라인 style 229(v155와 동일 · 증가 0)', (HTML.match(/\/\*/g) || []).length === 734 && (STYLE.match(/\/\*/g) || []).length === 97 &&
+  ok('A11 JS/HTML 주석 마커 748개(≤750) · CSS 주석 98 · https:// 34곳 이상 · 인라인 style 229(v155와 동일 · 증가 0)', (HTML.match(/\/\*/g) || []).length === 748 && (STYLE.match(/\/\*/g) || []).length === 98 &&
     (HTML.match(/https:\/\//g) || []).length >= 30 && (HTML.match(/\sstyle="/g) || []).length === 229);
 
   /* ══ B. [id:214] 시연 미리보기 demo.html ═══════════════════════ */
@@ -151,10 +151,10 @@ function helpers(w, doc) {
     /loyalty: \{ keepMonths: 3 \},/.test(HTML) && !/loyalty\.p12|p12: \{ pct: 0\.08/.test(HTML) && !/teacherReward/.test(HTML) &&
     /function tierOf\(n\) \{ return ''; \}/.test(HTML) && /function loyaltyOf\(n\) \{ return null; \}/.test(HTML) &&
     !/단골 등급 할인|단골 할인|단골·무료/.test(HTML_NC) && !/단골/.test(HTML_NC));
-  ok('C2 정적 — 규칙 10회 완주 45,000P 단일 · 사과 포인트 10,000P · v82/10,000원P/v82.1 0건 · 계약 v156.1',
+  ok('C2 정적 — 규칙 10회 완주 45,000P 단일 · 사과 포인트 10,000P · v82/10,000원P/v82.1 0건 · 계약 v157.1',
     /10회 완주 혜택은 45,000P 하나/.test(HTML) && /추가 혜택은 없습니다/.test(HTML) && /pts\(tn\.apologyPoints\)/.test(HTML) &&
     !/요금·이용 규칙 v82/.test(HTML) && !/10,000원P/.test(HTML) && HTML_NC.indexOf('v82') === -1 && !/version: 'v82\.1'/.test(HTML) &&
-    (HTML.match(/version: 'v156\.1'/g) || []).length === 2 && /요금·이용 규칙 v156/.test(HTML));
+    (HTML.match(/version: 'v157\.1'/g) || []).length === 2 && /요금·이용 규칙 v157/.test(HTML));
   ok('C3 정적 — FAQ 회차권 단가 인하 제거 → 10회권 회당 90,000원 · 45,000P · 자동답변 12회권 0 · 80,000원 가격표 0',
     /10회권도 회당 90,000원인가요\?/.test(HTML) && /10회권\(900,000원\)도 회당 90,000원으로 1회권과 같은 단가예요\. 대신 결제액의 5%\(45,000P\)를 포인트로 적립해 드려요\./.test(HTML) &&
     !/회당 단가가 조금 낮아져요/.test(HTML) && !/12회권\(1,080,000원\)/.test(HTML) && !/[^0-9]80,000원/.test(HTML_NC));
@@ -175,10 +175,10 @@ function helpers(w, doc) {
     const q10 = F.quote({ passId: 'p10' });
     ok('C6 jsdom — 단골 등급·할인 0(p4 4회·p12 12회 모두) · 10회권 45,000P 유지', !!F && cfg.loyalty && cfg.loyalty.p4 === undefined && cfg.loyalty.p8 === undefined && cfg.loyalty.p12 === undefined && cfg.loyalty.teacherReward === undefined &&
       F.tierOf(4) === '' && F.tierOf(12) === '' && q4.loyalty.amount === 0 && q12.loyalty.amount === 0 && q10.pointEarn === 45000 && F.pointRateOf('p10') === 0.05, JSON.stringify([cfg.loyalty, q4.loyalty, q10.pointEarn]));
-    ok('C7 jsdom — 요금 규칙 렌더: 10회 완주 45,000P 하나 · 단골/v82/10,000원P 0 · 사과 포인트 10,000P · v156', (function () {
+    ok('C7 jsdom — 요금 규칙 렌더: 10회 완주 45,000P 하나 · 단골/v82/10,000원P 0 · 사과 포인트 10,000P · v157', (function () {
       w.click(w.$('#mpRoleRow')); w.click(w.$('#bookSheet101 [data-open-rules]'));
       const rt = w.text('#rulesBody');
-      return /10회 완주 혜택은 45,000P 하나/.test(rt) && /추가 혜택은 없습니다/.test(rt) && /사과 포인트 10,000P/.test(rt) && !/단골/.test(rt) && !/v82/.test(rt) && !/10,000원P/.test(rt) && /요금·이용 규칙 v156/.test(rt) && /시행일 2026-12-22/.test(rt);
+      return /10회 완주 혜택은 45,000P 하나/.test(rt) && /추가 혜택은 없습니다/.test(rt) && /사과 포인트 10,000P/.test(rt) && !/단골/.test(rt) && !/v82/.test(rt) && !/10,000원P/.test(rt) && /요금·이용 규칙 v157/.test(rt) && /시행일 2026-12-22/.test(rt);
     })());
     W.dom.window.close();
   }
@@ -346,7 +346,7 @@ function helpers(w, doc) {
     MEASURE.checks.cal390.cal.todayBg === 'rgb(27, 100, 218)' && MEASURE.checks.cal360.all44 === true && MEASURE.checks.partnerEmail.err === true &&
     MEASURE.checks.rules.has45000 === true && MEASURE.checks.rules.has단골 === false && MEASURE.checks.home1280.sheet === true && MEASURE.checks.budget.v82_left === 0);
 
-  console.log('\n=== v156 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v157 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

@@ -105,7 +105,7 @@ async function run() {
   const A = makeDom();
   await sleep(520);
   const dA = A.doc, WA = A.window, M = WA.__ttokttokModel, I = WA.__ttokttokInput;
-  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v156' &&
+  ok('CA16 부트·훅 노출(meta v37, qaVersion v34 유지)', dA.querySelector('meta[name=app-version]').content === 'v157' &&
     !!I && I.version === 'v37' && M.qaVersion === 'v34' && M.a11y.version === 'v34' && M.inputVersion === 'v37');
   ok('CA17 부트 JS 오류 0', A.errors.length === 0, A.errors.slice(0, 3).join(' | '));
   /* v60 · 전화 예약 연락처(callPhone)가 규칙 입력란에 합류해 12개.
@@ -140,7 +140,7 @@ async function run() {
     M.validateInput('email', 'abc').ok === false && M.validateInput('email', 'a@b.co').ok === true);
   ok('CA30 단가·취득연도 범위 검증', M.validateInput('rate', '72000').ok === true && M.validateInput('rate', '30000').ok === false &&
     M.validateInput('year', '2021').ok === true && M.validateInput('year', '1899').ok === false && M.validateInput('year', '').ok === true);
-  ok('CA31 v156 면허번호 검증(형식 · 연도) — 11-2019-004821 통과 · abcd/11-20/11 미통과', M.validateInput('license', '11-2019-004821').ok === true && M.validateInput('license', 'abcd').ok === false && M.validateInput('license', '11-20').ok === false && M.validateInput('license', '11').ok === false);
+  ok('CA31 v157 면허번호 검증(형식 · 연도) — 11-2019-004821 통과 · abcd/11-20/11 미통과', M.validateInput('license', '11-2019-004821').ok === true && M.validateInput('license', 'abcd').ok === false && M.validateInput('license', '11-20').ok === false && M.validateInput('license', '11').ok === false);
   ok('CA32 규칙·문구는 모델 한 곳에 있다(화면과 테스트가 같은 문구)', M.inputKinds.length === 8 && !!M.inputMessages.phoneInvalid &&
     M.inputMessages.yearInvalid.indexOf('올해') > -1);
 

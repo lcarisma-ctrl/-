@@ -64,10 +64,10 @@ const FAKE = /박서준|최영호|정민아|이하늘|김도현|윤지수|오세
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v122', metaVer === 'v156', metaVer);
-  ok('A2 템플릿도 v122', /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A3 마이페이지 푸터 표기도 v122', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
-  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v122', metaVer === 'v157', metaVer);
+  ok('A2 템플릿도 v122', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A3 마이페이지 푸터 표기도 v122', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML));
+  ok('A4 설정 시트 버전 표기도 v122', /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
   ok('A5 옛 표기(v121) 남지 않음', !/똑똑쌤 v121/.test(HTML) && !/똑똑쌤 v121/.test(TPL));
 
   /* ── 1) 레일이 읽는 데이터 출처(소스 계약) ─────────────────────── */

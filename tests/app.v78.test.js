@@ -69,9 +69,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v156',
+  ok('A1 meta v78', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v157',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v157">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -137,8 +137,10 @@ async function run() {
     })()) === true, bd.querySelector('.wstep.is-active') && bd.querySelector('.wstep.is-active').id);
   /* 수도권(공급 > 0)으로 바꾸면 상자가 사라지고 다음이 활성화된다 */
   setSel(bd, bd.querySelector('#bookProvince'), '서울');
+  await sleep(40);
+  setSel(bd, bd.querySelector('#bookDistrict'), '강남구');
   await sleep(60);
-  ok('C6 서울로 바꾸면 상자 숨김 · 다음 버튼 활성', B.window.__ttokttokModel.step2Scope().note === false &&
+  ok('C6 서울 강남구로 바꾸면 상자 숨김 · 다음 버튼 활성', B.window.__ttokttokModel.step2Scope().note === false &&
     bd.querySelector('#bookNextFoot103').disabled === false, bd.querySelector('#bookNextFoot103').disabled);
   setSel(bd, bd.querySelector('#bookDistrict'), '강남구');
   await sleep(60);

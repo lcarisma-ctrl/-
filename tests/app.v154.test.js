@@ -72,27 +72,27 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v154', /<meta name="app-version" content="v156">/.test(HTML) && /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v154', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML) && /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v154', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v154', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v153) 없음', !/똑똑쌤 v153/.test(HTML) && !/content="v153"/.test(TPL));
-  ok('A4 CSS 539,530자 · 여유 18,470(≥12,000) · 중괄호 5,698 · @media 183 · 글자 선언 1,542 · 모서리 866/666',
-    STYLE.length === 539530 && 558000 - STYLE.length === 18470 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698 &&
-    (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
-    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && ((STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length) === 666, STYLE.length);
+  ok('A4 CSS 542,050자 · 여유 15,950(≥12,000) · 중괄호 5,723 · @media 184 · 글자 선언 1,548 · 모서리 868/668',
+    STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
+    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 &&
+    (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 868 && ((STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length) === 668, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,757,567 bytes — 2,760KiB(2,826,240) 이하 · 여유 68,673(≥30,000)',
-    bytes === 2757567 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 68673 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v155(2,751,429) 대비 6,138 bytes 증가(v156) — 예산 여유 유지', bytes - 2751429 === 6138, bytes - 2751429);
+  ok('A5 index.html 2,771,992 bytes — 2,760KiB(2,826,240) 이하 · 여유 54,248(≥30,000)',
+    bytes === 2771992 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 54248 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 v155(2,751,429) 대비 20,563 bytes 증가(v157) — 예산 여유 유지', bytes - 2751429 === 20563, bytes - 2751429);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
   ok('A8 호칭 — 똑똑쌤 앱 작업치료사 유지(26+) · 물리치료사 37+ · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && (HTML.match(/물리치료사/g) || []).length >= 37 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
-  ok('A9 CSS 주석 97개(v154 1 추가) · v154~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 97 && /\/\* v154 · 상품 구매 카드/.test(STYLE) && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
+  ok('A9 CSS 주석 98개(v154 1 추가) · v154~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 98 && /\/\* v154 · 상품 구매 카드/.test(STYLE) && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
     /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
   ok('A10 qa_gate JSDOM_SUITES에 v154 등록', /"app\.v154\.test\.js"/.test(QAGATE));
-  ok('A11 JS 주석 마커 734개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 734 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
+  ok('A11 JS 주석 마커 748개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 748 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
   ok('A12 운영시간 문구 5곳 그대로(대표님 결정 대기)', (HTML.match(/운영시간|09:00|18:00|평일/g) || []).length > 0);
   (function () {
     const defs = new Set((STYLE.match(/--[A-Za-z0-9_-]+\s*:/g) || []).map((x) => x.replace(/\s*:$/, '')));

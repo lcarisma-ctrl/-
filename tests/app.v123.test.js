@@ -73,10 +73,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v123', metaVer === 'v156', metaVer);
-  ok('A2 템플릿도 v123', /<meta name="app-version" content="v156">/.test(TPL));
-  ok('A3 마이페이지 푸터 v123', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
-  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
+  ok('A1 meta v123', metaVer === 'v157', metaVer);
+  ok('A2 템플릿도 v123', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A3 마이페이지 푸터 v123', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML));
+  ok('A4 설정 시트 v123', /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
 
   /* ── B. 강조색 하나 — 토스 블루 ───────────────────────────────────── */
   ok('B1 브랜드 강조 토큰 = 토스 블루', /--blue:#3182F6/.test(TPL) && /--blue-ink:#1B64DA/.test(TPL) && /--brand:var\(--blue\)/.test(TPL) && /--brand-ink:var\(--blue-ink\)/.test(TPL));

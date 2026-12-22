@@ -71,9 +71,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v156',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v157',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v157">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -126,19 +126,27 @@ async function run() {
   setSel(bd, bd.querySelector('#bookProvince'), '부산');
   await sleep(60);
   const st1 = B.window.__ttokttokModel.bookScope();
-  ok('C4 부산 선택 → 오픈 알림 상자', st1.note === true && /부산/.test(st1.title), st1);
-  ok('C5 부산은 바로 매칭 — 조사까지 맞게', /부산은 바로 매칭할 수 있어요/.test(st1.title), st1.title);
-  ok('C6 매칭 가능한 곳은 알림 버튼을 숨긴다', st1.buttonHidden === true, String(st1.buttonHidden));
+  ok('C4 부산(시·도만) 선택 → 시·군·구 선택 안내 상자', st1.note === true && /부산 시·군·구까지 선택해 주세요/.test(st1.title), st1);
+  ok('C5 v157 시·도만 고른 상태는 바로 매칭 가능이라고 하지 않는다', !/바로 매칭/.test(st1.title), st1.title);
+  ok('C6 시·도만일 때는 알림 버튼을 숨긴다', st1.buttonHidden === true, String(st1.buttonHidden));
   ok('C7 시·도 기본옵션 17개+안내 유지(전국 구조 그대로)', bd.querySelectorAll('#bookProvince option').length === 18);
+  /* v157 · 시·군·구까지 골라야 모집 중/바로 매칭을 판정한다 — 제주(선생님 0) → 모집 중 + 알림 신청 */
+  setSel(bd, bd.querySelector('#bookProvince'), '제주');
+  await sleep(40);
+  setSel(bd, bd.querySelector('#bookDistrict'), '제주시');
+  await sleep(60);
+  const stj = B.window.__ttokttokModel.bookScope();
   const bsn77 = bd.querySelector('#bookScopePhone149'); if (bsn77) { bsn77.value = '010-1234-5678'; bsn77.dispatchEvent(new B.window.Event('input', { bubbles: true })); }
   click(bd.querySelector('#bookScopeNotify'));
   await sleep(80);
   const st2 = B.window.__ttokttokModel.bookScope();
-  ok('C8 알림 신청 → 완료 상태·기기에 기록', /알림 신청 완료/.test(st2.button) && st2.disabled === true &&
-    st2.notified.some((k) => k.indexOf('부산|') === 0), st2);
+  ok('C8 알림 신청 → 완료 상태·기기에 기록', /제주/.test(stj.title) && /모집 중/.test(stj.title) && /알림 신청 완료/.test(st2.button) && st2.disabled === true &&
+    st2.notified.some((k) => k.indexOf('제주|') === 0), st2);
   setSel(bd, bd.querySelector('#bookProvince'), '서울');
+  await sleep(40);
+  setSel(bd, bd.querySelector('#bookDistrict'), '강남구');
   await sleep(60);
-  ok('C9 서울 선택 → 바로 매칭 안내로 바뀐다', /서울은 바로 매칭할 수 있어요/.test(B.window.__ttokttokModel.bookScope().title));
+  ok('C9 서울 강남구 선택 → 바로 매칭 안내로 바뀐다', /서울 강남구는 바로 매칭할 수 있어요/.test(B.window.__ttokttokModel.bookScope().title));
   /* 비수도권이어도 예약은 막지 않는다 — 필수 항목을 채우면 2단계로 간다 */
   setSel(bd, bd.querySelector('#bookProvince'), '부산');
   await sleep(40);
