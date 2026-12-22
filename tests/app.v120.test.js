@@ -57,8 +57,8 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
-  ok('A1 meta v120', /<meta name="app-version" content="v155">/.test(HTML));
-  ok('A2 템플릿도 v120', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A1 meta v120', /<meta name="app-version" content="v156">/.test(HTML));
+  ok('A2 템플릿도 v120', /<meta name="app-version" content="v156">/.test(TPL));
   const dia = (HTML.match(/class="(?:sheet-backdrop|backdrop)[^"]*"/g) || []).length;
   ok('A3 시트·모달 41개 이하(통합 전 44 · v155 상담 신청 시트 1 추가)', dia <= 41 && dia >= 30, dia);
   ok('A4 제거한 중복 시트 id 없음', !/id="mpRec100Sheet"/.test(HTML) && !/id="tpPatSched103"/.test(HTML) && !/id="tpPatRepeat103"/.test(HTML));

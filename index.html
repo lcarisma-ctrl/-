@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v155">
+<meta name="app-version" content="v156">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -118,8 +118,8 @@ body.mode-guest .guest-bar .btn{padding:0 12px;border-radius:var(--r-sm)}
 body.on-home .app,#entryGate{background:var(--cream149)}
 body.on-home #screen-home .sec-title,body.on-home #screen-home .sec-head h2,body.on-home #screen-home .hh-title,#guestHome .g68-hero h1,#guestHome .g68-eval h2,#entryGate .g94-title,#entryGate .g94-book-head b{color:var(--navy149)}
 .t-fav.is-on .ic{fill:var(--coral149);stroke:var(--coral149)}
-.cal93-day.is-today{background:var(--coral149)!important;color:var(--navy149)!important}
-.cal93-day.is-today em{color:var(--navy149)!important}
+.cal93-day.is-today{background:var(--blue-ink)!important;color:#fff!important;box-shadow:none!important}
+.cal93-day.is-today em{color:#fff!important}
 #entryGate .gate-notmed149{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;flex-wrap:wrap;font-size:calc(12px * var(--fs-scale));font-weight:700;color:var(--navy149)}
 #entryGate .gate-notmed149 i{width:6px;height:6px;border-radius:50%;background:var(--coral149);flex:0 0 auto}
 #entryGate .gate-bizlink149{min-height:44px!important;min-width:0!important;padding:0 4px;font-weight:800;color:var(--ink-link);text-decoration:underline;text-underline-offset:2px}
@@ -146,6 +146,12 @@ body.on-home .tabback100{height:82px;background:linear-gradient(180deg,rgba(255,
 .sheet-backdrop.is-front.is-top155{z-index:calc(var(--z-front) + 5)}.sheet-backdrop.is-front.is-top155 .sheet{z-index:calc(var(--z-front-sheet) + 5)}.kk98-btn:disabled{opacity:.55;cursor:default}.is-off155{opacity:.55}
 .addr-mismatch155{color:var(--ink-rose-4);font-size:var(--fs-13);font-weight:700;margin:6px 1px 0;line-height:1.4}
 .rules-scroll155{overflow-x:auto;-webkit-overflow-scrolling:touch}.rules-body.pc-embed155{padding:0;max-width:none;overflow-y:auto}
+
+/* v156 · PC 둘러보기 프로필 패널이 가입하기를 가리지 않게 · 360 달력 셀 44px · 지난 날짜 흐림 */
+@media(min-width:1280px){body.mode-guest #teacherMainCol>#teacherPane{top:calc(var(--nav109-stop) + 62px);height:calc(100vh - var(--nav109-stop) - 78px)}}
+#screen-booking .b101-cal .cal93-day{min-height:44px}
+#screen-booking .b101-cal .cal93-day.is-past{opacity:.35;cursor:default}
+@media(max-width:380px){#screen-booking .b101-cal{padding-left:4px;padding-right:4px}#screen-booking .b101-cal .cal93-row{gap:1px}#screen-booking .b101-cal .cal93-day{min-height:44px}}
 </style>
 <body>
 
@@ -1350,7 +1356,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1983,7 +1989,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10" hidden>10회권 구매</button>
         </div>
         <p class="p94-fine" id="p94GateNote155" hidden>지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림을 남기면 준비되는 대로 먼저 연락드려요.</p>
-        <p class="p94-fine" id="p94Fine154">결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
+        <p class="p94-fine" id="p94Fine154">결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
       </div>
     </section>
 
@@ -2022,9 +2028,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <p class="err">연락 가능한 번호를 정확히 입력해 주세요.</p>
               </div>
             </div>
-            <div class="field mb-0">
+            <div class="field mb-0" id="f-pEmail">
               <label for="pEmail">이메일 <span class="hint">선택</span></label>
               <input class="input" id="pEmail" type="email" placeholder="therapist@example.com" autocomplete="email" inputmode="email" enterkeyhint="done" spellcheck="false" data-tt-rule="email">
+              <p class="err">이메일 형식을 확인해 주세요. (예: name@example.com)</p>
             </div>
           </div>
           <div class="wiz-nav">
@@ -2108,6 +2115,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <div class="field" id="f-pLicenseYear">
               <label for="pLicenseYear">면허 취득 연도 <span class="hint">선택</span></label>
               <input class="input num" id="pLicenseYear" type="number" inputmode="numeric" min="1960" max="2026" step="1" placeholder="예: 2013" autocomplete="off" enterkeyhint="next" data-tt-rule="year" data-next="#pYears">
+              <p class="err">취득연도를 1960~올해 사이로 입력해 주세요. 임상 경력과 맞지 않으면 함께 확인해 주세요.</p>
             </div>
             
             <div class="field" id="f-pYears">
@@ -2150,13 +2158,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         
         <div class="wstep" id="pstep-4">
           <p class="wstep-title">서류 · 희망 단가</p>
-          <p class="wstep-sub">심사에 필요한 서류를 준비해 주세요. 파일 업로드는 시연용 화면이라 생략했어요.</p>
+          <p class="wstep-sub">심사에 필요한 서류 4종을 모두 확인해 주세요. 접수한 서류는 심사 단계에서 확인해요.</p>
           <div class="form">
             <div class="field" id="f-pRate">
               <label for="pRate">희망 단가 <span class="hint">참고</span></label>
               <input class="input num" id="pRate" type="number" inputmode="numeric" step="1000" min="40000" max="150000" placeholder="예: 70000" autocomplete="off" enterkeyhint="done" data-tt-rule="rate">
-              <p class="err">40,000~150,000원 사이로 입력해 주세요.</p>
-              <p class="fine mt-6">* 지급액은 플랫폼 확정 단가로 정산돼요 — 고객 부담 회당 90,000원, 선생님 지급 회당 70,000원. 희망 단가는 배정할 때 참고해요.</p>
+              <p class="err">희망 단가는 40,000~150,000원 사이로 입력해 주세요.</p>
+              <p class="fine mt-6">* 지급액은 플랫폼 확정 단가로 정산돼요 — 고객 부담 회당 90,000원 = 선생님 지급 70,000원 + 플랫폼 수수료 15,000원 + 운영·결제 5,000원. 희망 단가는 배정할 때 참고해요.</p>
             </div>
 
             <div class="field" id="f-pDocs">
@@ -2187,6 +2195,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                 <input type="checkbox" id="pAgree">
                 <span>선생님 이용약관, 개인정보 수집·이용(자격 심사), 수수료 고정 15,000원 정산 정책에 동의합니다. <span class="req-mark">*</span></span>
               </label>
+              <button class="sec-link mt-6" type="button" data-as81-ct="teacher">위탁계약·정산 기준 약관 전문 보기</button>
               <p class="err">필수 약관에 동의해 주세요.</p>
             </div>
           </div>
@@ -2213,7 +2222,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <button class="btn btn-navy" type="button" data-role-switch="therapist">선생님 모드로 이동</button>
             <button class="btn btn-outline" type="button" data-tp-approve>시연용: 심사 승인 처리</button>
           </div>
-          <p class="pay-note">시연용 화면이에요. 실제 서류 심사는 이루어지지 않아요.</p>
+          <p class="pay-note">접수한 서류는 영업일 기준 2~3일 안에 차례로 확인해요. 제출 후 문의는 고객센터로 해 주세요.</p>
         </div>
       </div>
     </section>
@@ -3883,7 +3892,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <button class="btn btn-teal" type="button" id="payBtn">결제하고 예약 완료</button>
             <!-- 토스페이먼츠 결제 링크 -->
             <button class="btn btn-outline mt-10" type="button" id="payLinkBtn" hidden disabled aria-disabled="true">결제 링크로 보내기 <span class="fs-micro pl-note">· 준비 중</span></button>
-            <p class="pay-note">앱 결제분에만 포인트·단골·무료 교체가 적용돼요. 취소·환불은 방문 24시간 전까지 무료이며, 기준은 「요금·이용 규칙」과 서비스·환불 안내에 있어요.</p>
+            <p class="pay-note">앱 결제분에만 포인트·무료 교체 혜택이 적용돼요. 취소·환불은 방문 24시간 전까지 무료이며, 기준은 「요금·이용 규칙」과 서비스·환불 안내에 있어요.</p>
             
           </div>
           </div>
@@ -4446,7 +4455,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v155 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v156 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4707,7 +4716,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v82', updatedAt: '2026-12-07', visitMinutes: 60,
+      version: 'v156', updatedAt: '2026-12-22', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 60000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -4723,11 +4732,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       points: { p4: 0.03, p8: 0.05, p10: 0.05, p12: 0.08, delayDays: 7, useMaxPct: 0.30,
         teacherPayHalfAt: 0.5, teacherWithdrawMin: 5000, teacherWithdrawUnit: 5000,
         teacherWithdrawPerMonth: 1, expireMonths: 12, expireNoticeDays: 30, depositBackingPct: 1.0 },
-      loyalty: { keepMonths: 3,
-        p4: { pct: 0.03, badge: '🌱4', label: '새싹 4회', enabled: true },
-        p8: { pct: 0.05, badge: '🌿8', label: '잎새 8회', enabled: true },
-        p12: { pct: 0.08, badge: '🌳12', label: '큰나무 12회', enabled: false },
-        teacherReward: { 8: 30000, 12: 60000 } },
+      loyalty: { keepMonths: 3 },
       replace: { freePerPass: 1, consultFrom: 2, reassignFrom: 3, endFrom: 5 },
       noShow: { waitMinutes: 10, contactTries: 2, leaveMinutes: 30, teacherComp: 20000,
         patientDeduct: 1, freeNoticeHours: 2, blockAfter: 3 },
@@ -4774,7 +4779,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, patch);
-      next.version = 'v82'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v156'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -4812,14 +4817,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (passId === 'p12') return Number(c.points.p12) || 0;
       return 0;
     }
-    function tierOf(n) {
-      var c = config().loyalty;
-      if (n >= 12 && c.p12.enabled) return 'p12';
-      if (n >= 8 && c.p8.enabled) return 'p8';
-      if (n >= 4 && c.p4.enabled) return 'p4';
-      return '';
-    }
-    function loyaltyOf(n) { var t = tierOf(n); return t ? config().loyalty[t] : null; }
+    function tierOf(n) { return ''; }
+    function loyaltyOf(n) { return null; }
     function dateAfter(days) {
       var d = new Date(); d.setDate(d.getDate() + Number(days || 0));
       return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
@@ -4829,10 +4828,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!p) return null;
       var list = Number(p.price) || 0;
       var loyalty = { pct: 0, amount: 0, badge: '', label: '' };
-      if (list > 0 && o.loyaltySessions >= 4) {
-        var t = loyaltyOf(o.loyaltySessions);
-        if (t) { loyalty.pct = Number(t.pct) || 0; loyalty.amount = Math.round(list * loyalty.pct); loyalty.badge = t.badge; loyalty.label = t.label; }
-      }
       var afterLoyalty = Math.max(0, list - loyalty.amount);
       var coupon = Math.min(Math.max(0, Number(o.coupon) || 0), afterLoyalty);
       var beforePoints = Math.max(0, afterLoyalty - coupon);
@@ -10440,7 +10435,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       rateInvalid: '희망 단가를 40,000~150,000원 사이로 입력해 주세요.',
       yearInvalid: '취득연도를 1960~올해 사이로 입력해 주세요.',
       licenseEmpty: '면허번호를 입력해 주세요.',
-      licenseShort: '면허번호를 4자 이상 입력해 주세요.'
+      licenseInvalid: '면허번호를 정확히 입력해 주세요. (예: 11-2019-004821)'
     };
     var INPUT_KINDS = ['name', 'phone', 'email', 'card4', 'expiry', 'rate', 'year', 'license'];
 
@@ -10539,7 +10534,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (kind === 'expiry') return formatCardExpiryKR(raw);
       if (kind === 'card4') return digits(raw).slice(0, 4);
       if (kind === 'year') return digits(raw).slice(0, 4);
-      if (kind === 'rate') return digits(raw).slice(0, 6);
+      if (kind === 'rate') { var rr = String(raw == null ? '' : raw).replace(/[^\d-]/g, ''); return (/^-/.test(rr) ? '-' : '') + digits(rr).slice(0, 9); }
       return raw;
     }
     
@@ -10577,7 +10572,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       if (kind === 'email') {
         if (!text) return res; 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) return fail(INPUT_MESSAGES.emailInvalid);
+        var em156 = /^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(text) && !/\.\./.test(text) && !/^\./.test(text.split('@')[0]) && !/\.$/.test(text.split('@')[0]);
+        if (!em156) return fail(INPUT_MESSAGES.emailInvalid);
         return res;
       }
       if (kind === 'card4') {
@@ -10593,8 +10589,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       if (kind === 'rate') {
         if (!text) return fail(INPUT_MESSAGES.rateEmpty);
-        var r = parseInt(digits(raw), 10);
-        if (!(r >= 40000 && r <= 150000)) return fail(INPUT_MESSAGES.rateInvalid);
+        var rtxt = text.replace(/[^0-9-]/g, '');
+        var r = parseInt(rtxt, 10);
+        if (!isFinite(r) || r < 40000 || r > 150000) return fail(INPUT_MESSAGES.rateInvalid);
         return res;
       }
       if (kind === 'year') {
@@ -10606,7 +10603,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       if (kind === 'license') {
         if (!text) return fail(INPUT_MESSAGES.licenseEmpty);
-        if (text.length < 4) return fail(INPUT_MESSAGES.licenseShort);
+        var lm156 = text.match(/^(\d{2})\s*[-–]?\s*(\d{4})\s*[-–]?\s*(\d{4,6})$/);
+        if (!lm156) return fail(INPUT_MESSAGES.licenseInvalid);
+        var lyr156 = parseInt(lm156[2], 10);
+        if (lyr156 < 1960 || lyr156 > new Date().getFullYear()) return fail(INPUT_MESSAGES.licenseInvalid);
         return res;
       }
       return res;
@@ -11809,7 +11809,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     '대전': ['유성구', '서구', '중구'],
     '울산': ['남구', '울주군', '중구'],
     '세종': ['세종시'],
-    '경기': ['고양시 일산동구', '성남시 분당구', '용인시 수지구', '수원시 영통구', '부천시', '남양주시', '파주시'],
+    '경기': ['고양시 일산동구', '고양시 덕양구', '고양시 일산서구', '성남시 분당구', '용인시 수지구', '수원시 영통구', '부천시', '남양주시', '파주시'],
     '강원': ['원주시', '춘천시', '강릉시'],
     '충북': ['청주시', '충주시'],
     '충남': ['천안시', '아산시'],
@@ -14564,8 +14564,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     syncTeacherFilterChips();
     try { syncInstant94(); } catch (e) {}
     try { syncF94Chips(); } catch (e) {}
+    try { hideSug94(); } catch (eH156) {}
     renderTeachers();
     syncTeacherCount94();
+    try { syncResultCount94(filteredTeachers().length); } catch (eR156) {}
     syncApplied94();
   }
   document.addEventListener('click', function (e) {
@@ -15025,7 +15027,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (parts[0] && parts[1]) {
       bk.dateIso = parts[0];
       bk.time = parts[1];
-      try { bk.dateLabel = TtFmt.dateShort(parts[0]); bk.dateDay = day94(parts[0]); } catch (e) {}
+      try { bk.dateLabel = TtFmt.md(parts[0]); bk.dateDay = day94(parts[0]); } catch (e) {}
     }
     bk.step = 1;
     try { openBookFlow101(); renderDates(); renderSlots(); } catch (e149b) {}
@@ -15194,7 +15196,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     lastTeacherHtml = sheetHtml;
     /* v46 · 1280px 이상은 오른쪽 상세 열에 열린다(시트 대신) — 모달을 겹쳐 띄우지 않는다.
        v47 · 시연 모드에서는 열 높이 모양의 스켈레톤을 먼저 보여주고 같은 자리에 채운다. */
-    if (deskWide() && $('#teacherPane')) {
+    if (deskWide() && $('#teacherPane') && currentTab === 'teachers') {
       var pane = $('#teacherPane');
       selectTeacherCard(id);
       if (teacherPaneSkelTimer) { clearTimeout(teacherPaneSkelTimer); teacherPaneSkelTimer = null; }
@@ -15264,13 +15266,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!solo) {
       if (soloAutoRef125.id) {
         if (soloAutoRef125.auto) { try { closeTeacherPane(); } catch (eS0) {} }
-        soloAutoRef125 = { id: '', auto: false, dismissed: false };
+        soloAutoRef125 = { id: '', auto: false, dismissed: !!soloAutoRef125.dismissed };
       }
       return;
     }
     var id = rows[0].id || '';
-    if (soloAutoRef125.id !== id) soloAutoRef125 = { id: id, auto: false, dismissed: false };
-    if (!deskWide() || soloAutoRef125.dismissed) return;
+    if (soloAutoRef125.id !== id) soloAutoRef125 = { id: id, auto: false, dismissed: !!soloAutoRef125.dismissed };
+    if (!deskWide() || soloAutoRef125.dismissed || currentTab !== 'teachers') return;
     var pane = $('#teacherPane');
     if (pane && pane.hidden) {
       soloAutoRef125.auto = true;
@@ -16111,10 +16113,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return diff + '일 후';
     } catch (e) { return ''; }
   }
+  function slotPast156(iso, t) {
+    try {
+      var td = todayIsoLocal();
+      if (!iso) return false;
+      if (iso < td) return true;
+      if (iso > td) return false;
+      var m156 = String(t || '').match(/^(\d{1,2}):(\d{2})$/);
+      if (!m156) return false;
+      var now = new Date();
+      return (Number(m156[1]) * 60 + Number(m156[2])) <= (now.getHours() * 60 + now.getMinutes());
+    } catch (e) { return false; }
+  }
   function bookDateOpts149() {
     var opts = dateOptions.slice();
     if (!bk.dateIso) return opts;
     for (var i = 0; i < opts.length; i++) if (opts[i].iso === bk.dateIso) return opts;
+    if (bk.dateIso < todayIsoLocal()) { bk.dateIso = ''; bk.dateLabel = ''; bk.dateDay = ''; bk.time = ''; return opts; }
     var mm = Number(String(bk.dateIso).slice(5, 7)), dd = Number(String(bk.dateIso).slice(8, 10));
     var wd = bk.dateDay || ''; if (!wd) { try { wd = TtModel.weekdayOf(bk.dateIso) || ''; } catch (e149w) {} }
     opts.unshift({ iso: bk.dateIso, label: mm + '.' + pad2(dd), day: wd, idx: 0, extra: true });
@@ -16166,10 +16181,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }
       wrap.innerHTML = sch.times.map(function (x) {
         var on = bk.time === x.time;
-        var dis = x.status !== 'open';
+        var past156 = slotPast156(bk.dateIso, x.time);
+        var dis = x.status !== 'open' || past156;
         if (dis && on) bk.time = '';
         return '<button class="slot' + (bk.time === x.time ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.time === x.time) + '" data-time="' + x.time + '"' + (dis ? ' disabled' : '') +
-          ' aria-label="' + x.time + (x.status === 'booked' ? ' 예약됨' : ((x.status === 'maxed' || x.status === 'blocked') ? ' 마감' : ' 가능')) + '">' + x.time + '</button>';
+          ' aria-label="' + x.time + (past156 ? ' 지난 시간' : (x.status === 'booked' ? ' 예약됨' : ((x.status === 'maxed' || x.status === 'blocked') ? ' 마감' : ' 가능'))) + '">' + x.time + '</button>';
       }).join('') +
         (sch.reason === 'max_per_day' ? '<p class="fine ta-c m-0 slot-note is-tight">이 날은 예약이 마감됐어요(하루 ' + sch.maxPerDay + '건). 다른 날짜를 골라 주세요.</p>' : '');
       return;
@@ -16178,11 +16194,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!d) return;
     var slotTimes = times.slice();
     if (bk.time && slotTimes.indexOf(bk.time) === -1) slotTimes.push(bk.time);
+    slotTimes.sort(function (a, b) { return String(a).localeCompare(String(b)); });
+    if (bk.time && slotPast156(bk.dateIso, bk.time)) bk.time = '';
     wrap.innerHTML = slotTimes.map(function (t, i) {
       var closed = !d.extra && times.indexOf(t) !== -1 && ((d.idx + i) % 6 === 0);
-      
+      var past156 = slotPast156(bk.dateIso, t);
       var taken = !!TtModel.slotConflict(account.bookings || [], bk.teacherId, bk.dateIso, t, null);
-      return '<button class="slot' + (bk.time === t ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.time === t) + '" data-time="' + t + '"' + (closed || taken ? ' disabled' : '') + '>' + t + '</button>';
+      return '<button class="slot' + (bk.time === t ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (bk.time === t) + '" data-time="' + t + '"' + (closed || taken || past156 ? ' disabled' : '') + (past156 ? ' aria-label="' + t + ' 지난 시간"' : '') + '>' + t + '</button>';
     }).join('');
   }
 
@@ -16341,27 +16359,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!m) return null;
     return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59);
   }
-  function loyaltySessions() {
-    var c = TT_FEES.config().loyalty, months = Number(c.keepMonths) || 3;
-    var limit = new Date(); limit.setMonth(limit.getMonth() - months);
-    var best = 0;
-    ((account && account.passes) || []).forEach(function (pass) {
-      var total = Number(pass.total || pass.sessions || 0);
-      if (total < 4 || Number(pass.remaining) !== 0) return;
-      var exp = parseYmd(pass.expire);
-      if (exp && exp.getTime() < Date.now()) return;
-      var bought = parseYmd(pass.purchased);
-      if (bought && bought.getTime() < limit.getTime()) return;
-      if (total > best) best = total;
-    });
-    return best;
-  }
-  function loyaltyInfo() {
-    var n = loyaltySessions(), tier = TT_FEES.tierOf(n);
-    var t = tier ? TT_FEES.config().loyalty[tier] : null;
-    return { sessions: n, tier: tier, pct: t ? Number(t.pct) || 0 : 0, badge: t ? t.badge : '', label: t ? t.label : '' };
-  }
-  function loyaltyDiscountFor(p) { if (ttPayIsLive() || !p || !(p.price > 0)) return 0; var li = loyaltyInfo(); return li.pct ? Math.round(p.price * li.pct) : 0; }
+  function loyaltySessions() { return 0; }
+  function loyaltyInfo() { return { sessions: 0, tier: '', pct: 0, badge: '', label: '' }; }
+  function loyaltyDiscountFor(p) { return 0; }
   function couponDiscountFor(p) { if (ttPayIsLive()) return 0; var c = selectedCoupon(p); if (!c || !p) return 0; return Math.min(c.amount || 0, p.price); }
   function discountFor(p) { return couponDiscountFor(p) + loyaltyDiscountFor(p); }
 
@@ -16435,7 +16435,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       note.hidden = !discount;
       if (discount) {
         var bits = [];
-        if (loyalty) bits.push('단골 ' + TT_FEES.pct0(loyalty / listTotal) + ' 할인 ' + won(loyalty));
         if (coupon) bits.push('쿠폰 ' + won(coupon) + ' 할인');
         note.textContent = bits.join(' · ') + ' 적용 · 정가 ' + won(listTotal);
       }
@@ -16753,7 +16752,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         if (hasDone) dots += '<i class="is-done"></i>';
         if (hasNo) dots += '<i class="is-noshow"></i>';
         var isToday = iso === today;
+        var isPast156 = iso < today;
         var aria = bpad2(m) + '.' + bpad2(dayNum) + ' (' + TtModel.weekdayOf(iso) + ')' + (list.length ? ', 예약 ' + list.length + '건' : ', 예약 없음');
+        if (isPast156) {
+          html += '<div class="cal93-day is-past' + (isToday ? ' is-today' : '') + '" role="gridcell" tabindex="-1" aria-disabled="true"' +
+            ' data-bcal-past="' + iso + '" aria-label="' + esc(aria + ', 지난 날짜') + '">' +
+            '<em>' + dayNum + '</em><span class="cal93-dots" aria-hidden="true">' + dots + '</span>' +
+          '</div>';
+          continue;
+        }
         html += '<div class="cal93-day' + (isToday ? ' is-today' : '') + (bcal101.sel === iso ? ' is-sel' : '') + '" role="gridcell" tabindex="' + (bcal101.sel === iso ? '0' : '-1') + '"' +
           ' data-bcal-day="' + iso + '" aria-selected="' + (bcal101.sel === iso) + '" aria-label="' + esc(aria) + '">' +
           '<em>' + dayNum + '</em><span class="cal93-dots" aria-hidden="true">' + dots + '</span>' +
@@ -16776,6 +16783,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var tp = String(today).split('-');
       if (Number(tp[0]) === y && Number(tp[1]) === m) bcal101.sel = today;
       else bcal101.sel = ym + '-' + bpad2(Math.min(Number(sel.slice(8, 10)) || 1, new Date(y, m, 0).getDate()));
+      if (bcal101.sel < today) bcal101.sel = today;
     }
     renderBookCal101();
   }
@@ -16810,10 +16818,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!t || !t.closest) return;
     if (t.closest('[data-book-close101]') || t.id === 'bookSheet101') { e.preventDefault(); closeBookFlow101(); return; }
     if (t.closest('#bookCta101') || t.closest('#bookNew101') || t.closest('#bookDayCta101')) {
-      e.preventDefault(); startBooking({ passId: freeAssessmentOpen() ? 'eval' : 'p1' }); return;
+      e.preventDefault();
+      if (t.closest('#bookCta101') && bcal101.sel && bcal101.sel < TtModel.todayIsoKst()) { toast('지난 날짜는 예약할 수 없어요. 오늘 이후 날짜를 골라 주세요.'); return; }
+      startBooking({ passId: freeAssessmentOpen() ? 'eval' : 'p1' }); return;
     }
     var day = t.closest('[data-bcal-day]');
-    if (day) { bcal101.sel = day.getAttribute('data-bcal-day'); renderBookCal101(); return; }
+    if (day) {
+      var dayIso156 = day.getAttribute('data-bcal-day');
+      if (!dayIso156 || dayIso156 < TtModel.todayIsoKst()) { toast('지난 날짜는 선택할 수 없어요. 오늘 이후 날짜를 골라 주세요.'); return; }
+      bcal101.sel = dayIso156; renderBookCal101(); return;
+    }
     if (t.closest('#bookCalPrev101')) { e.preventDefault(); bcalShift(-1); return; }
     if (t.closest('#bookCalNext101')) { e.preventDefault(); bcalShift(1); return; }
     if (t.closest('#bookCalToday101')) { bcalInit(); bcal101.sel = TtModel.todayIsoKst(); var tt = bcal101.sel.split('-'); bcal101.y = +tt[0]; bcal101.m = +tt[1]; renderBookCal101(); return; }
@@ -17095,7 +17109,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     });
     syncRegionLine101();
   })();
-  try { window.__ttokttokBook101 = { open: openBookFlow101, close: closeBookFlow101, cal: renderBookCal101, setRegion: setRegion101 }; } catch (e) {}
+  try { window.__ttokttokBook101 = { open: openBookFlow101, close: closeBookFlow101, cal: renderBookCal101, setRegion: setRegion101, slotPast: slotPast156 }; } catch (e) {}
 
   /* ═════ v122 · 결제 시트 머리 경계 ═════
      v121 캡처(390)에서 본문을 내리면 '상품 선택' 줄이 시트 머리 밑에서 반쯤 잘려 보였다.
@@ -17182,8 +17196,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var miss = [];
       if (bk.address.length < 5) miss.push({ id: 'f-bookAddress', label: '방문 주소', focus: 'f-bookAddress' });
       if (!bk.syms.length) miss.push({ id: 'f-bookSyms', label: '불편한 부위', focus: 'f-bookSyms' });
-      if (!bk.dateIso) miss.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel, picker: 'bookDates' });
-      if (!bk.time) miss.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel, picker: 'bookSlots' });
+      if (!bk.dateIso || bk.dateIso < todayIsoLocal()) miss.push({ id: 'bookDates', label: '방문 날짜', sel: dateSel, picker: 'bookDates' });
+      if (!bk.time || slotPast156(bk.dateIso, bk.time)) miss.push({ id: 'bookSlots', label: '방문 시간', sel: slotSel, picker: 'bookSlots' });
       if (miss.length) {
         miss.forEach(function (m) {
           if (m.id === 'bookAddress' || m.focus === 'f-bookAddress') return; /* id는 f-bookAddress */ 
@@ -17250,18 +17264,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ['방문 지역', regionLabel144()],
       ['방문 주소', bk.address || '-'],
       ['불편 부위', bk.syms.length ? bk.syms.join(', ') : '-'],
-      ['방문 일정', bk.dateIso ? bk.dateLabel + ' (' + bk.dateDay + ') ' + bk.time : '-'],
+      ['방문 일정', bk.dateIso ? String(bk.dateLabel || '').replace(/\s*\([^)]*\)\s*$/, '') + ' (' + bk.dateDay + ') ' + bk.time : '-'],
       ['담당 선생님', (bk.teacherId || (bookTeacher && bookTeacher.value)) ? teacherName(bk.teacherId || bookTeacher.value) : '추천 배정'],
       ['회차권', p ? p.name : '-']
     ];
     if (p && p.price > 0) {
       var cp = selectedCoupon(p), ly = loyaltyDiscountFor(p), cd = couponDiscountFor(p);
       if (cp || ly) rows.push(['정가', won(p.price)]);
-      if (ly) rows.push([loyaltyInfo().badge + ' 단골 할인', '-' + won(ly)]);
       if (cp) { rows.push(['사용 쿠폰', cp.title]); rows.push(['쿠폰 할인', '-' + won(cd)]); }
     }
     $('#bookSummary').innerHTML = rows.map(function (r) {
-      var isDc = r[0] === '쿠폰 할인' || /단골 할인/.test(r[0]);
+      var isDc = r[0] === '쿠폰 할인';
       return '<div class="sum-line' + (isDc ? ' is-discount' : '') + '"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
     }).join('');
     updateTotal();
@@ -17279,7 +17292,6 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var c = TT_FEES.config(), rows = [];
     rows.push('<div class="fp-row"><span>회차권</span><b>' + esc(q.name) + ' · ' + q.sessions + '회</b></div>');
     rows.push('<div class="fp-row"><span>정가</span><b>' + won(q.list) + '</b></div>');
-    if (q.loyalty.amount) rows.push('<div class="fp-row is-minus"><span>' + esc(q.loyalty.badge + ' ' + q.loyalty.label) + '</span><b>-' + won(q.loyalty.amount) + '</b></div>');
     if (q.coupon) rows.push('<div class="fp-row is-minus"><span>쿠폰</span><b>-' + won(q.coupon) + '</b></div>');
     rows.push('<div class="fp-row is-total"><span>결제 예정 금액</span><b>' + won(q.total) + '</b></div>');
     if (p.id === 'eval') {
@@ -17551,7 +17563,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var rows = [
       ['예약번호', no],
-      ['방문 일정', bk.dateLabel + ' (' + bk.dateDay + ') ' + bk.time],
+      ['방문 일정', String(bk.dateLabel || '').replace(/\s*\([^)]*\)\s*$/, '') + ' (' + bk.dateDay + ') ' + bk.time],
       ['담당 선생님', bk.teacherId ? teacherName(bk.teacherId) : '추천 배정 (평가 후 확정)'],
       ['방문 지역', regionText],
       ['회차권', p.name],
@@ -22469,6 +22481,39 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   
+  var PARTNER_DRAFT_KEY = 'partner_v156';
+  var partnerDraftTimer = null;
+  function partnerDraftData156() {
+    syncPartnerForm();
+    return { step: p.step || 1, name: p.name, phone: p.phone, email: p.email, provinces: p.provinces.slice(), picks: p.picks.map(function (x) { return { province: x.province, district: x.district }; }), days: p.days.slice(), times: p.times.slice(), transport: p.transport, license: p.license, licenseNo: p.licenseNo, licenseYear: p.licenseYear, years: p.years, fields: p.fields.slice(), intro: p.intro, rate: p.rate, docs: p.docs.slice() };
+  }
+  function savePartnerDraft156() {
+    try {
+      if (!newApplication || !$('#partnerWizard') || $('#partnerWizard').hidden) return;
+      var d = partnerDraftData156();
+      if (!d.name && !d.phone && !d.email && !d.provinces.length) return;
+      TtUI.saveDraft(PARTNER_DRAFT_KEY, d);
+    } catch (e) {}
+  }
+  function schedulePartnerDraft156() {
+    if (partnerDraftTimer) clearTimeout(partnerDraftTimer);
+    partnerDraftTimer = setTimeout(function () { partnerDraftTimer = null; savePartnerDraft156(); }, 120);
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.id === 'pAgree' && t.checked) { try { clearFieldError('f-pAgree'); } catch (e1) {} }
+    if (t.closest('#partnerWizard')) schedulePartnerDraft156();
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#partnerWizard')) schedulePartnerDraft156();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#partnerWizard')) schedulePartnerDraft156();
+  }, true);
+
   function renderPartnerProvinces() {
     var wrap = $('#pProvinces');
     if (!wrap) return;
@@ -22598,6 +22643,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (n === 1) {
       if (p.name.length < 2) errs.push('f-pName');
       if (digits(p.phone).length < 9) errs.push('f-pPhone');
+      if (p.email && !TtModel.validateInput('email', p.email).ok) errs.push('f-pEmail');
     }
     if (n === 2) {
       if (!p.provinces.length) errs.push('f-pProvince');
@@ -22606,8 +22652,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (n === 3) {
       if (!p.license) errs.push('f-pLicense');
-      if (p.licenseNo.length < 4) errs.push('f-pLicenseNo');
+      if (!p.licenseNo || !TtModel.validateInput('license', p.licenseNo).ok) errs.push('f-pLicenseNo');
       if (!p.years) errs.push('f-pYears');
+      var lyRaw156 = String(p.licenseYear || '').trim();
+      if (lyRaw156) {
+        var lyNum156 = parseInt(lyRaw156, 10), curY156 = new Date().getFullYear();
+        var yrBad156 = !TtModel.validateInput('year', lyRaw156).ok;
+        var minYrs156 = { '1': 0, '2': 1, '4': 4, '7': 7, '11': 11, '18': 16, '21': 20 };
+        var yc156 = $('#pYears') ? $('#pYears').value : '';
+        var minExp156 = minYrs156[yc156] || 0;
+        if (!yrBad156 && minExp156 > 0 && lyNum156 > curY156 - minExp156) yrBad156 = true;
+        if (yrBad156) errs.push('f-pLicenseYear');
+      }
       if (!p.fields.length) errs.push('f-pFields');
     }
     if (n === 4) {
@@ -22615,7 +22671,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
          적었을 때만 40,000~150,000원 사이인지 본다(예전에는 비우면 신청이 막혔다). */
       var rateRaw = String(p.rate == null ? '' : p.rate).trim();
       var rate = parseInt(rateRaw, 10);
-      if (rateRaw && (!isFinite(rate) || rate < 40000 || rate > 150000)) errs.push('f-pRate');
+      var rateNum156 = parseInt(String(rateRaw).replace(/[^0-9-]/g, ''), 10);
+      if (rateRaw && (!isFinite(rateNum156) || rateNum156 < 40000 || rateNum156 > 150000)) errs.push('f-pRate');
       if (p.docs.length < 4) errs.push('f-pDocs');
       if (!p.agree) errs.push('f-pAgree');
     }
@@ -22624,11 +22681,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       errs.forEach(function (id) { setFieldError(id); });
       var msgs = {        'f-pName': '이름을 2자 이상 입력해 주세요.',
         'f-pPhone': '연락 가능한 번호를 정확히 입력해 주세요.',
+        'f-pEmail': '이메일 형식을 확인해 주세요. (예: name@example.com)',
         'f-pProvince': '활동할 시·도를 선택해 주세요.',
         'f-pDistricts': '활동할 시·군·구를 하나 이상 선택해 주세요.',
         'f-pDays': '방문 가능 요일을 하나 이상 선택해 주세요.',
         'f-pLicense': '면허 종류를 선택해 주세요.',
-        'f-pLicenseNo': '면허번호를 입력해 주세요.',
+        'f-pLicenseNo': '면허번호를 정확히 입력해 주세요. (예: 11-2019-004821)',
+        'f-pLicenseYear': '취득연도를 확인해 주세요. 임상 경력과 맞아야 해요.',
         'f-pYears': '임상 경력을 선택해 주세요.',
         'f-pFields': '주요 분야를 하나 이상 선택해 주세요.',
         'f-pRate': '희망 단가를 40,000~150,000원 사이로 입력해 주세요.',
@@ -22637,9 +22696,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       };
       
       var pLabels = {
-        'f-pName': '이름', 'f-pPhone': '연락처', 'f-pProvince': '시·도', 'f-pDistricts': '시·군·구',
+        'f-pName': '이름', 'f-pPhone': '연락처', 'f-pEmail': '이메일', 'f-pProvince': '시·도', 'f-pDistricts': '시·군·구',
         'f-pDays': '가능 요일', 'f-pLicense': '면허 종류', 'f-pLicenseNo': '면허번호', 'f-pYears': '경력',
-        'f-pFields': '주요 분야', 'f-pRate': '희망 단가', 'f-pDocs': '서류 4종', 'f-pAgree': '약관 동의'
+        'f-pLicenseYear': '면허 취득 연도', 'f-pFields': '주요 분야', 'f-pRate': '희망 단가', 'f-pDocs': '서류 4종', 'f-pAgree': '약관 동의'
       };
       var pLine = TtFormAlert.show(document.getElementById('pstep-' + n), errs.map(function (id) {
         return { id: id, label: pLabels[id] || id };
@@ -22656,7 +22715,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function openPartner(mode) {
     partnerEdit = mode === 'edit';
     newApplication = mode !== 'edit';
-    if (partnerEdit) fillPartnerForm(partner); else resetPartnerForm();
+    var draftRestored156 = false, startStep156 = 1;
+    if (partnerEdit) fillPartnerForm(partner);
+    else {
+      resetPartnerForm();
+      var pd156 = null;
+      try { pd156 = TtUI.readDraft(PARTNER_DRAFT_KEY, 7 * 86400000); } catch (ePD156) { pd156 = null; }
+      if (pd156 && (pd156.name || pd156.phone || pd156.email || (pd156.provinces && pd156.provinces.length))) {
+        fillPartnerForm(pd156);
+        startStep156 = Math.min(4, Math.max(1, parseInt(pd156.step, 10) || 1));
+        draftRestored156 = true;
+      }
+    }
     if (partnerFrom144) { partnerOrigin144 = partnerFrom144; partnerFrom144 = ''; }
     else partnerOrigin144 = role === 'therapist' ? 'tp-mypage' : (role === 'guest' ? 'guest' : 'mypage');
     lastPartnerFrom = role === 'therapist' ? 'tp-mypage' : 'mypage';
@@ -22664,7 +22734,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $('#partnerWizard').hidden = false;
     $$('#partnerWizard .field').forEach(function (f) { f.classList.remove('is-error'); });
     showTab('partner');
-    pstep(1);
+    pstep(startStep156);
+    if (draftRestored156) toast('작성 중이던 지원서를 이어서 불러왔어요.');
   }
 
   function submitPartner() {
@@ -22720,6 +22791,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     savePartner();
     renderPartner();
+    try { if (newApplication) TtUI.clearDraft(PARTNER_DRAFT_KEY); } catch (ePDC156) {}
     
     try { if (!wasApproved) TT_SMS104.event('admin.teacher', { name: partner.name, license: partner.license }); } catch (eSms104t) {}
 
@@ -27254,7 +27326,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (e.target.closest('#p94MemberBook')) { if (p101Pick148 === 'p10') { e.preventDefault(); TT97.openPass(); return; } prodBackGate143 = false; showTab('product'); openGateSheet('signup'); return; }
     if (e.target.closest('#gateRegionBtn')) { openRegionSheet(); return; }
-    if (e.target.closest('#gateBizLink149')) { openFaqSheet(); return; }
+    if (e.target.closest('#gateBizLink149')) { openFaqSheet(); try { var bd156 = document.getElementById('gateBiz147'); if (bd156) bd156.open = true; var bg156 = document.getElementById('gateBizInfo'); if (bg156 && bg156.scrollIntoView) setTimeout(function () { try { bg156.scrollIntoView({ block: 'center' }); } catch (eB156) {} }, 80); } catch (eBiz156) {} return; }
     
     if (e.target.closest('#suBack')) {
       if (authReal() && !$('#signupFlow').hidden && SU.step > 1) { suShow(SU.step - 1); return; }
@@ -30471,6 +30543,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!isRuleField(el)) return;
       var kind = el.getAttribute('data-tt-rule');
       format(el);
+      if (kind === 'rate' && el.value !== '' && (/^-/.test(el.value) || el.value.length >= 6)) {
+        var rv156 = TtModel.validateInput('rate', el.value);
+        if (!rv156.ok) applyValidity(el, rv156);
+      }
       var complete = TtModel.isInputComplete(kind, el.value);
       /* 실제로 그 칸에 커서가 있을 때만 다음 칸으로 넘긴다.
          (초안 복원·프로그램 입력처럼 값만 넣는 경우에 초점이 튀지 않게) */
@@ -32442,7 +32518,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     { key: 'photo', required: false, title: '사진 촬영·활용', optional: true,
       body: '운동 부위·자세 확인을 위해 방문 일지에 사진 1장을 남길 수 있습니다. 얼굴·집 안 내부가 나오지 않게 찍고, 고객과 담당 선생님만 봅니다.' },
     { key: 'sensitive', required: false, title: '민감정보(건강·기능 상태) 처리', optional: true,
-      body: '통증·관절가동범위·보행 같은 건강 정보를 기록해 방문 일지와 리포트에 씁니다. 목적을 이루면 파기하고, 결제 기록만 법정 기간 보관합니다.' }
+      body: '선택 항목이에요. 동의하면 통증·관절가동범위·보행 같은 건강 정보를 기록해 방문 일지와 리포트에 쓰고, 동의하지 않아도 예약·방문은 할 수 있으며 이 경우 건강 기록을 리포트로 공유하지 않아요. 목적을 이루면 파기하고, 결제 기록만 법정 기간 보관합니다.' }
   ];
   /* v144 · P0-2 게스트(비로그인) 동의는 이 방문 기억에만 — 시연 계정의 미리 동의된 기록을 물려받지 않는다 */
   var guestConsents144 = [];
@@ -32527,7 +32603,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return '<label class="consent-item' + (on ? ' is-on' : '') + '" for="consentChk-' + it.key + '">' +
         '<input type="checkbox" id="consentChk-' + it.key + '" data-consent-key="' + it.key + '"' + (on ? ' checked' : '') + '>' +
         '<span class="ci-body"><span class="ci-head"><b>' + esc(it.title) + '</b>' +
-          (it.required ? '<em class="ci-req">필수</em>' : '<em class="ci-opt">선택 · 기본 꺼짐</em>') + '</span>' +
+          (it.required ? '<em class="ci-req">필수</em>' : '<em class="ci-opt">선택 · 동의 안 해도 돼요</em>') + '</span>' +
         '<p>' + esc(it.body) + '</p></span></label>';
     }).join('');
     var meta = $('#consentMeta');
@@ -34205,7 +34281,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     
     function contractDocs() {
       return {
-        teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v82.1', items: [
+        teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v156.1', items: [
           '똑똑쌤은 회당 결제액 90,000원(부가세 포함) 중 등급별 수당(일반 60,000원 · 인증·마스터 70,000원, 관리자 설정값)을 지급하고, 플랫폼 수수료는 회당 15,000원 고정입니다. 환자 결제액은 등급과 무관하게 90,000원입니다.',
           '운영·세무·결제 비용 5,000원은 똑똑쌤이 부담합니다. 등급이 바뀌어도 이미 완료한 회차의 정산은 소급해 바뀌지 않습니다.',
           '정산은 회차 완료 D+3일에 확정되고, 매월 15일과 말일에 지급합니다.',
@@ -34215,7 +34291,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '환자 노쇼 시 이동·대기비 20,000원을 지급하고, 선생님 노쇼 시 해당 회차 수당은 0원이며 경고·배정 정지 기준을 따릅니다.',
           '치료 기록·사진은 고객 동의 범위에서 공유하며, 개인정보는 서비스 제공 목적 범위에서만 처리하고 계약 종료 시 관련 법령에 따라 보관·파기합니다.'
         ] },
-        guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '고객', version: 'v82.1', items: [
+        guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '고객', version: 'v156.1', items: [
           '방문재활 서비스는 1회 60분을 기준으로 하며, 회당 90,000원(부가세 포함)입니다.',
           '첫 1:1 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료입니다.',
           '치료 일지·사진·다음 방문 계획은 고객 동의 범위에서 공유하며, 동의는 언제든 철회할 수 있습니다.',
@@ -36460,7 +36536,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     var rows = [
       ['예약번호', no],
-      ['방문 일정', (bk.dateLabel || '-') + (bk.dateDay ? ' (' + bk.dateDay + ')' : '') + ' ' + (bk.time || '')],
+      ['방문 일정', String(bk.dateLabel || '-').replace(/\s*\([^)]*\)\s*$/, '') + (bk.dateDay ? ' (' + bk.dateDay + ')' : '') + ' ' + (bk.time || '')],
       ['방문 지역', (bk.province + ' ' + bk.district).trim() || '-'],
       ['방문 주소', bk.address || '-'],
       ['상품', (p.id === 'eval' ? '첫 방문 평가 (무료)' : '1:1 방문 운동 60분 지도') + (total > 0 ? ' · ' + won(total) + ' (VAT 포함)' : '')],
@@ -36918,7 +36994,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         a: '방문 60분 지도·평가·일지 공유가 포함돼요. 이동비는 0원이고 관리비·재료비 같은 숨은 비용은 없어요.',
         subs: [
           { label: '평가는 따로 돈을 내나요?', a: '첫 방문 1:1 평가는 무료예요(1인 1회). 평가 뒤에 이어서 할지 정하시면 돼요.' },
-          { label: '회차권이 더 싼가요?', a: '회차권은 회당 단가가 조금 낮아져요. 결제 전에 화면에서 총액과 회당 금액을 함께 보여 드려요.' }
+          { label: '10회권도 회당 90,000원인가요?', a: '네. 10회권(900,000원)도 회당 90,000원으로 1회권과 같은 단가예요. 대신 결제액의 5%(45,000P)를 포인트로 적립해 드려요.' }
         ] },
       { id: 'method', label: '결제 수단·영수증',
         a: '카드·카카오페이·네이버페이·계좌이체로 결제할 수 있어요. 영수증은 [내 정보 > 결제 수단·영수증]에서 볼 수 있어요.',
@@ -38209,7 +38285,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         if (!bookGateOpen155()) { fine.hidden = true; }
         else { fine.hidden = false; fine.textContent = isP10
           ? '결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.'
-          : '결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.'; }
+          : '결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.'; }
       }
       return;
     }
@@ -38386,7 +38462,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<li>선생님 과실이 반복되면 경고 뒤 배정 정지·계약 해지 기준을 적용합니다.</li></ul>');
       out += '<h2>5. 포인트</h2>' + card('', pointTable() +
         '<ul><li>1P = 1원. 적립은 <b>결제 확정 ' + c.points.delayDays + '일 뒤</b>입니다(취소·환불 대비).</li>' +
-        '<li>10회권을 결제하면 결제액의 ' + pct(c.points.p10) + '를 포인트로 드립니다. 1회권은 적립이 없습니다.</li>' +
+        '<li><b>10회 완주 혜택은 45,000P 하나</b>예요. 10회권(900,000원)을 결제하면 결제액의 ' + pct(c.points.p10) + '를 포인트로 적립해 드리고, 1회권은 적립이 없어요. 추가 혜택은 없습니다.</li>' +
         '<li>포인트는 회차권 결제에 1P=1원, <b>결제액의 최대 ' + pct(c.points.useMaxPct) + '</b>까지 사용할 수 있습니다. 현금 환급은 되지 않습니다.</li>' +
         '<li>포인트는 적립일로부터 <b>' + c.points.expireMonths + '개월</b> 뒤 소멸하며, 소멸 ' + c.points.expireNoticeDays + '일 전에 안내합니다.</li></ul>');
       out += '<h2>6. 같은 선생님 유지</h2>' + card('',
@@ -38394,7 +38470,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       out += '<h2>7. 노쇼</h2>' + card('환자 노쇼',
         '<p>도착 후 <b>' + no.waitMinutes + '분 대기 + ' + no.contactTries + '회 연락</b>, ' + no.leaveMinutes + '분 뒤 철수합니다. 환자 회차는 <b>' + no.patientDeduct + '회 차감</b>됩니다.</p>') +
         card('선생님 노쇼',
-        '<p>환자 회차는 차감하지 않고, <b>사과 포인트 ' + w(tn.apologyPoints) + 'P</b>와 대체 배정을 드립니다. 선생님에게는 경고 → 배정 정지 → 계약 해지 기준이 적용됩니다.</p>');
+        '<p>환자 회차는 차감하지 않고, <b>사과 포인트 ' + pts(tn.apologyPoints) + '</b>와 대체 배정을 드립니다. 선생님에게는 경고 → 배정 정지 → 계약 해지 기준이 적용됩니다.</p>');
       out += '<h2>8. 교체 · 환불</h2>' + card('',
         '<ul><li>회차권은 선생님에게 귀속되지 않고 <b>똑똑쌤에 귀속</b>됩니다. 교체해도 남은 회차는 위약금 없이 그대로 이관되고, 새 선생님은 평가를 생략하되 인수인계 노트를 반드시 남깁니다.</li>' +
         '<li>무료 교체는 회차권 1장당 <b>' + c.replace.freePerPass + '회</b>입니다. ' + c.replace.consultFrom + '회째부터 사유 상담, ' + c.replace.reassignFrom + '회 이상은 선생님 재배정과 고객 상담, ' + c.replace.endFrom + '회부터는 환불 안내를 드립니다.</li>' +
@@ -38404,12 +38480,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p>상담·매칭 중에는 환자와 선생님 서로의 <b>개인 전화번호를 공개하지 않습니다</b>. 예약이 확정된 뒤 <b>방문 당일 현장 소통</b>(공동현관·주차·도착 안내) 목적으로만 제한적으로 연결합니다. 향후 <b>050 안심번호</b>로 전환할 예정이며, 전환 전까지는 똑똑쌤 고객센터(031-919-8577)를 통해 연락을 중계합니다.</p>' +
         '<p class="mt-6">현장 소통 외의 연락, 개인 번호 저장·공유, 상담 목적 외 연락은 금지합니다.</p>');
       out += '<h2>10. 직거래 금지 · 앱 결제 혜택</h2>' + card('',
-        '<p><b>똑똑쌤 앱에서 결제한 회차에만</b> 포인트 적립·단골 등급 할인·선생님 무료 교체 보장이 적용됩니다. 현장에서 따로 결제한 경우에는 보장 대상이 아니에요.</p>' +
-        '<ul><li>직거래가 확인되면 해당 회차의 포인트·단골 할인·무료 교체 혜택이 배제되고, 선생님은 계약 해지 및 재등록 제한 대상이 될 수 있습니다.</li>' +
+        '<p><b>똑똑쌤 앱에서 결제한 회차에만</b> 포인트 적립·선생님 무료 교체 보장이 적용됩니다. 현장에서 따로 결제한 경우에는 보장 대상이 아니에요.</p>' +
+        '<ul><li>직거래가 확인되면 해당 회차의 포인트·무료 교체 혜택이 배제되고, 선생님은 계약 해지 및 재등록 제한 대상이 될 수 있습니다.</li>' +
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-07')) + ' · 똑똑쌤 요금·이용 규칙 v82<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v156<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }

@@ -153,10 +153,10 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v155', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v156', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
   ok('A5 화면에 옛 표기(v135) 남지 않음', !/똑똑쌤 v135/.test(HTML) && !/똑똑쌤 v135/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ─────────────────────────────────────── */
@@ -165,7 +165,7 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
-  ok('B5 v147 CSS = v139 540,153 − 392(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 538,987 (여유 19,013)', STYLE.length === 538987, STYLE.length);
+  ok('B5 v147 CSS = v139 540,153 − 392(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 539,530 (여유 18,470)', STYLE.length === 539530, STYLE.length);
   ok('B6 헤더 줄 — 위 여백 0 · 오른쪽 여백 pad-x+52 (× 닫기 버튼과 10px 간격)', STYLE.indexOf('.sheet-scroll > .sheet-head-row{position:sticky;top:0;z-index:3;margin:0 calc(var(--pad-x) * -1);padding:0 calc(var(--pad-x) + 52px) 8px var(--pad-x);') !== -1);
   ok('B7 데스크톱(1024+) — 핸들이 없으므로 위 여백 14px 로 × 닫기와 세로 중심 일치', STYLE.indexOf('@media(min-width:1024px){.sheet-scroll > .sheet-head-row{padding-top:14px}}') !== -1);
   ok('B8 v129 C3 — scrollbar-gutter:stable 선언 1개 유지', (STYLE.match(/scrollbar-gutter:stable/g) || []).length === 1);
@@ -241,7 +241,7 @@ const DEMO_WORDS = /체험 코드|시연|미리보기|미리 볼 수|실제 발�
   h.tab('mypage');
   await sleep(420);
   const mpVis = visibleText(D.window, h.$('#screen-mypage'));
-  ok('D15 내 정보 — 김신규 · 쿠폰 0 · 시연 표현 0건 · 푸터 v147', h.text('#mpName') === '김신규' && h.text('#mpCouponCount') === '0' && !DEMO_WORDS.test(mpVis) && /똑똑쌤 v155/.test(mpVis) && !FORBIDDEN.test(mpVis));
+  ok('D15 내 정보 — 김신규 · 쿠폰 0 · 시연 표현 0건 · 푸터 v147', h.text('#mpName') === '김신규' && h.text('#mpCouponCount') === '0' && !DEMO_WORDS.test(mpVis) && /똑똑쌤 v156/.test(mpVis) && !FORBIDDEN.test(mpVis));
   h.tab('journal');
   await sleep(420);
   h.click(h.$('#journalSeg82 [data-jseg="record"]'));

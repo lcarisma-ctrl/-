@@ -110,10 +110,10 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v155', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v155">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v156', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);

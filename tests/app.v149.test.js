@@ -86,16 +86,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v150', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+  ok('A1 meta v150', /<meta name="app-version" content="v156">/.test(HTML) && /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML) && /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v148) 없음', !/똑똑쌤 v148/.test(HTML) && !/content="v148"/.test(TPL));
-  ok('A4 CSS 538,987자 · 여유 19,013 · 중괄호 5,690 · @media 181 · 글자 선언 1,542 · 모서리 866/666',
-    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
+  ok('A4 CSS 539,530자 · 여유 18,470 · 중괄호 5,698 · @media 183 · 글자 선언 1,542 · 모서리 866/666',
+    STYLE.length === 539530 && 558000 - STYLE.length === 18470 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698 &&
+    (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,751,429 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2751429, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,757,567 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2757567, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -110,10 +110,11 @@ function helpers(w, doc) {
     /body\.on-home \.app,#entryGate\{background:var\(--cream149\)\}/.test(STYLE) &&
     /--v7x-card:#FFFFFF/.test(STYLE) && /\.card,[^{}]*\{background:var\(--v7x-card\)/.test(STYLE));
   ok('B3 주요 제목 딥 네이비 — 첫 화면 제목·게스트 홈 제목·홈 섹션 제목', /#entryGate \.g94-title/.test(STYLE) && /#entryGate \.g94-book-head b\{color:var\(--navy149\)\}/.test(STYLE) && /#guestHome \.g68-hero h1/.test(STYLE) && /body\.on-home #screen-home \.hh-title/.test(STYLE));
-  ok('B4 코랄은 최소 포인트만 — 찜(하트)·오늘 표시 (+ 첫 화면 한 줄 점) · 다른 곳 사용 0',
+  ok('B4 v156 코랄은 찜(하트)·첫 화면 한 줄 점만 · 오늘 셀은 브랜드 파랑(노쇼 오인 제거)',
     /\.t-fav\.is-on \.ic\{fill:var\(--coral149\);stroke:var\(--coral149\)\}/.test(STYLE) &&
-    /\.cal93-day\.is-today\{background:var\(--coral149\)!important;color:var\(--navy149\)!important\}/.test(STYLE) &&
-    (STYLE.match(/var\(--coral149\)/g) || []).length === 4 && (STYLE.match(/var\(--navy149\)/g) || []).length === 4 && /\.cal93-day\.is-today em\{color:var\(--navy149\)!important\}/.test(STYLE));
+    /\.cal93-day\.is-today\{background:var\(--blue-ink\)!important;color:#fff!important/.test(STYLE) &&
+    !/\.cal93-day\.is-today\{background:var\(--coral149\)/.test(STYLE) &&
+    (STYLE.match(/var\(--coral149\)/g) || []).length === 3 && (STYLE.match(/var\(--navy149\)/g) || []).length === 2);
 
   /* ══ C. 법적 고지 이동 (id 151) ═════════════════════════════════ */
   const gateHtml = (HTML.match(/<div class="gate gate64 gate68 g94" id="entryGate"[\s\S]*?<div class="sheet-backdrop is-gate auth64" id="gateSheet"/) || [''])[0];
@@ -124,7 +125,7 @@ function helpers(w, doc) {
     /<details class="gate-biz147" id="gateBiz147"><summary>사업자 정보 · 법적 안내<\/summary><p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다\.<br><span id="gateBizInfo">/.test(HTML) &&
     !/<details[^>]*id="gateBiz147"[^>]*\bopen\b/.test(HTML) && /<span class="nb">225-05-54959<\/span>/.test(HTML) && /<span class="nb">031-919-8577<\/span>/.test(HTML) &&
     /<div class="sheet-backdrop is-gate" id="faqSheet"[\s\S]*?id="gateBiz147"/.test(HTML));
-  ok('C3 JS — #gateBizLink149 → 약관 시트 열기', /if \(e\.target\.closest\('#gateBizLink149'\)\) \{ openFaqSheet\(\); return; \}/.test(HTML));
+  ok('C3 JS — #gateBizLink149 → 약관 시트 열고 사업자 정보(#gateBiz147) 펼침', /if \(e\.target\.closest\('#gateBizLink149'\)\) \{ openFaqSheet\(\); try \{ var bd156 = document\.getElementById\('gateBiz147'\); if \(bd156\) bd156\.open = true;/.test(HTML));
   {
     const W = await boot();
     const w = helpers(W.window, W.doc);

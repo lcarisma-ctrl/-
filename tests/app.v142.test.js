@@ -150,12 +150,12 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v156">/.test(HTML) && /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML) && /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
-  ok('A4 CSS 538,987자(v147 P0 레이어 규칙 +708) · 여유 19,013 · 중괄호 5,690 · @media 181',
-    STYLE.length === 538987 && 558000 - STYLE.length === 19013 &&
-    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 && (STYLE.match(/@media/g) || []).length === 181, STYLE.length);
+  ok('A4 CSS 539,530자(v147 P0 레이어 규칙 +708) · 여유 18,470 · 중괄호 5,698 · @media 183',
+    STYLE.length === 539530 && 558000 - STYLE.length === 18470 &&
+    (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698 && (STYLE.match(/@media/g) || []).length === 183, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('A5 index.html 2,760KiB(2,826,240) 이하', bytes <= 2760 * 1024, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',

@@ -1309,8 +1309,8 @@ def run_v18_flow(p, storage_blocked=False):
     ok(tag + "현재 앱 버전 메타(v19 이상)", ver_ok(page, "v18"))
     ok(tag + "v18 매칭 엔진 노출", page.evaluate("() => window.__ttokttokModel.scalingVersion") == "v18")
     counts = page.evaluate("() => window.__ttokttokModel.regionMasterCounts()")
-    ok(tag + "v18 지역 마스터 3단계(17/53/42)",
-       counts.get("province") == 17 and counts.get("district") == 53 and counts.get("dong") == 42, counts)
+    ok(tag + "v18 지역 마스터 3단계(17/55/42 · v156 고양 덕양구·일산서구)",
+       counts.get("province") == 17 and counts.get("district") == 55 and counts.get("dong") == 42, counts)
     ok(tag + "v18 파주·서대문 마스터 등록", page.evaluate("""() => {
         const m = window.__ttokttokModel.regionMaster;
         return m.some(r => r.id === 'reg-경기-파주시') && m.some(r => r.id === 'reg-서울-서대문구');

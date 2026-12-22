@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v155 — P0 전수 마감
+ * 똑똑쌤 v156 — P0 전수 마감
  *   · [승인] 면허 심사·배상책임보험 준비 중 예약·결제 차단 → 상담 신청·오픈 알림만(#consult155Sheet)
  *   · [승인] 사업장 주소 동·호수(111동 4603호) 제거
  *   · 카카오 우편번호 t1.kakaocdn.net 교체 + embed 레이어(빈 새 탭 제거) + 주소↔시군구 불일치 경고
@@ -76,16 +76,16 @@ function helpers(w, doc) {
   const cssLen = STYLE.length;
 
   /* ══ A. 버전 · 예산 · 불변 ══════════════════════════════════════ */
-  ok('A1 meta v155 (HTML·TPL)', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v155', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+  ok('A1 meta v155 (HTML·TPL)', /<meta name="app-version" content="v156">/.test(HTML) && /<meta name="app-version" content="v156">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v155', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML) && /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v154) 없음', !/똑똑쌤 v154/.test(HTML) && !/content="v154"/.test(TPL));
-  ok('A4 CSS 538,987자 · 여유 19,013(≥12,000) · 중괄호 5,690 · @media 181 · 글자 1,542 · 모서리 866/666', (function () {
+  ok('A4 CSS 539,530자 · 여유 18,470(≥12,000) · 중괄호 5,698 · @media 183 · 글자 1,542 · 모서리 866/666', (function () {
     const br = (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length;
     const brVar = (STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length;
-    return cssLen === 538987 && 558000 - cssLen === 19013 && cssLen <= 558000 && (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
-      (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542 && br === 866 && brVar === 666;
+    return cssLen === 539530 && 558000 - cssLen === 18470 && cssLen <= 558000 && (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698 &&
+      (STYLE.match(/@media/g) || []).length === 183 && (STYLE.match(/font-size:/g) || []).length === 1542 && br === 866 && brVar === 666;
   })(), cssLen);
-  ok('A5 index.html 2,751,429 bytes — 2,760KiB(2,826,240) 이하 · 여유 74,811(≥30,000)', bytes === 2751429 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 74811 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A5 index.html 2,757,567 bytes — 2,760KiB(2,826,240) 이하 · 여유 68,673(≥30,000)', bytes === 2757567 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 68673 && 2760 * 1024 - bytes >= 30000, bytes);
   ok('A6 호칭 — 작업치료사 유지 · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
   ok('A7 전화번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&

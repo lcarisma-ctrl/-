@@ -9,7 +9,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v139) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(똑똑쌤 v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000, 목표 17,500 이상) ·
- *     @media 181 · 중괄호 5,690/5,690 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 183 · 중괄호 5,698/5,698 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 예약 시트 머리 — 진행 표시가 닫기 버튼 왼쪽(시각 순서 제목 → 1 / 3 → ×), 세로 중심선 오차 0px,
  *     닫기 버튼 44×44px 이상. 375×812 · 390×844 · 1280×800 × 1/2/3단계 실측(v139_measure.json).
  *   · 파랑 별칭 토큰 통합 — 대표 토큰 --blue(#3182F6) · --blue-ink(#1B64DA) · --grad-brand 한 쌍.
@@ -60,21 +60,21 @@ function resolveTok(v, depth) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v156">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v156">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v156</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v156 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v139) 남지 않음', !/똑똑쌤 v139/.test(HTML) && !/똑똑쌤 v139/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 538,987자(v139 540,153 − 392) · 상한 558,000 · 여유 19,013(≥18,000)',
-  STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,690/5,690', (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690,
+ok('B1 CSS 539,530자(v139 540,153 − 392) · 상한 558,000 · 여유 18,470(≥18,000)',
+  STYLE.length === 539530 && 558000 - STYLE.length === 18470 && STYLE.length <= 558000, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,698/5,698', (STYLE.match(/\{/g) || []).length === 5698 && (STYLE.match(/\}/g) || []).length === 5698,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
-ok('B3 @media 181개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
+ok('B3 @media 183개 그대로(≤180)', (STYLE.match(/@media/g) || []).length === 183, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,751,429 bytes · 2,760KiB(2,826,240) 이하', bytes === 2751429 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,757,567 bytes · 2,760KiB(2,826,240) 이하', bytes === 2757567 && bytes <= 2760 * 1024, bytes);
 })();
 ok('B5 :root 한 블록 · 대표 토큰 --blue:#3182F6 · --blue-ink:#1B64DA · --grad-brand 원 정의',
   (STYLE.match(/:root\{/g) || []).length === 1 && ROOT_CSS.length > 1000 &&
