@@ -109,19 +109,19 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v153">/.test(HTML) && /<meta name="app-version" content="v153">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML) && /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v144) 없음', !/똑똑쌤 v144/.test(HTML) && !/content="v144"/.test(TPL));
-  ok('A4 CSS 537,876자(v144 540,469 + v147 규칙 838) · 여유 20,124 · 중괄호 5,677 · @media 181',
-    STYLE.length === 537876 && 558000 - STYLE.length === 20124 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677 && (STYLE.match(/@media/g) || []).length === 181, STYLE.length);
+  ok('A4 CSS 538,435자(v144 540,469 + v147 규칙 838) · 여유 19,565 · 중괄호 5,683 · @media 181',
+    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 && (STYLE.match(/@media/g) || []).length === 181, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,731,224 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2731224, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 16,383)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
-  ok('A7 본문 15px 상향 미적용 · 글자 수 선언 1,540 그대로', (STYLE.match(/font-size:/g) || []).length === 1540 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
+  ok('A7 본문 15px 상향 미적용 · 글자 수 선언 1,541 그대로', (STYLE.match(/font-size:/g) || []).length === 1541 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
   ok('A8 CSS 추가는 전부 v144 주석으로 표시 · 여백 토큰 강제 0', /\/\* v144 · P0-1 예약 시트 레이어/.test(STYLE) && /\/\* v144 · P0-2 결제 버튼 단일화/.test(STYLE));
 
   /* ══ B. P0-1 레이어 겹침 ════════════════════════════════════════ */

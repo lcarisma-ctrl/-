@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v153 — 상품 하단 구매 버튼 겹침 해소(탭바 위 고정 12px) · 전 화면 하단 가림 0px² 교차 감사 · 미사용 CSS 변수 6개 정리
+ * 똑똑쌤 v154 — 상품 하단 구매 버튼 겹침 해소(탭바 위 고정 12px) · 전 화면 하단 가림 0px² 교차 감사 · 미사용 CSS 변수 6개 정리
  * 실행: cd tests && node --max-old-space-size=2600 app.v153.test.js
  *
  * 이 스위트가 고정하는 것
@@ -77,27 +77,27 @@ function rect(top, bottom, left, right) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v153', /<meta name="app-version" content="v153">/.test(HTML) && /<meta name="app-version" content="v153">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v153', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML) && /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
+  ok('A1 meta v153', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v153', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v152) 없음', !/똑똑쌤 v152/.test(HTML) && !/content="v152"/.test(TPL));
-  ok('A4 CSS 537,876자 · 여유 20,124(≥12,000) · 중괄호 5,677 · @media 181 · 글자 선언 1,540 · 모서리 866/666',
-    STYLE.length === 537876 && 558000 - STYLE.length === 20124 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1540 &&
+  ok('A4 CSS 538,435자 · 여유 19,565(≥12,000) · 중괄호 5,683 · @media 181 · 글자 선언 1,541 · 모서리 866/666',
+    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && ((STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length) === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,731,224 bytes — 2,760KiB(2,826,240) 이하 · 여유 95,016(≥30,000)',
-    bytes === 2731224 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 95016 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v152(2,728,939) 대비 2,285 bytes 증가(상품 구매 카드 고정 스크립트) — 예산 여유 유지', bytes - 2728939 === 2285, bytes - 2728939);
+  ok('A5 index.html 2,732,603 bytes — 2,760KiB(2,826,240) 이하 · 여유 93,637(≥30,000)',
+    bytes === 2732603 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 93637 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 v152(2,728,939) 대비 3,664 bytes 증가(상품 구매 카드 고정 스크립트) — 예산 여유 유지', bytes - 2728939 === 3664, bytes - 2728939);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
   ok('A8 호칭 — 똑똑쌤 앱 작업치료사 유지(26+) · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && (HTML.match(/물리치료사/g) || []).length >= 37 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
-  ok('A9 CSS 주석 94개(v153 1 추가) · v153~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 94 && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
+  ok('A9 CSS 주석 95개(v153 1 추가) · v153~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 95 && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
     /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
   ok('A10 qa_gate JSDOM_SUITES에 v153 등록', /"app\.v153\.test\.js"/.test(QAGATE));
-  ok('A11 JS 주석 마커 712개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 712 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
+  ok('A11 JS 주석 마커 715개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 715 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
   ok('A12 운영시간 문구 5곳 그대로(대표님 결정 대기)', (HTML.match(/운영시간|09:00|18:00|평일/g) || []).length > 0);
 
   /* ══ B. 미사용 CSS 변수 6개 정리 ═══════════════════════════════════ */

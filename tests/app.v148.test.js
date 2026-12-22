@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v153 — 뮤즈 P0 5건 + 개편안 핵심(무료 평가 일관·10회권 동기화) (jsdom + 실측 v148_measure.json)
+ * 똑똑쌤 v154 — 뮤즈 P0 5건 + 개편안 핵심(무료 평가 일관·10회권 동기화) (jsdom + 실측 v148_measure.json)
  * 실행: cd tests && /workspace/.tools/node-v22.14.0-linux-x64/bin/node app.v148.test.js
  *
  * 이 스위트가 고정하는 것
@@ -94,15 +94,15 @@ async function toStep3(h, prov, dist, addr) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v153">/.test(HTML) && /<meta name="app-version" content="v153">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML) && /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v147) 없음', !/똑똑쌤 v147/.test(HTML) && !/content="v147"/.test(TPL));
-  ok('A4 CSS 537,876자(v147 548,570 + v148 규칙 619) · 여유 20,124 · 중괄호 5,677 · @media 181 · 글자 선언 1,540',
-    STYLE.length === 537876 && 558000 - STYLE.length === 20124 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1540, STYLE.length);
+  ok('A4 CSS 538,435자(v147 548,570 + v148 규칙 619) · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541',
+    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,731,224 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2731224, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -314,13 +314,13 @@ async function toStep3(h, prov, dist, addr) {
     q.click(q.$('[data-p101-opt="p10"]')); await sleep(160);
     const p10 = q.text('#p101Sum') === '900,000원' && q.text('#screen-product .p94-price b') === '900,000원' &&
       /1회 60분 × 10회/.test(q.text('#screen-product .p94-price span')) && /90일 이내 10회 방문/.test(q.text('#screen-product .p101-facts')) &&
-      q.text('#gateGuestBook93') === '10회권 구매하기 · 900,000원' && q.text('#p94MemberBook') === '회원으로 10회권 구매' && q.$('#p97Pass').classList.contains('is-on');
+      q.text('#gateGuestBook93') === '10회권 구매하기 · 900,000원' && q.$('.p101-buy').getAttribute('data-p101-pick') === 'p10' && q.text('#p94MemberBook') === '회원으로 예약하기' && q.$('#p97Pass').classList.contains('is-on');
     q.click(q.$('#gateGuestBook93')); await sleep(220);
     const sheet = q.$('#pass97Sheet');
     const opened = !!(sheet && (sheet.classList.contains('is-open') || !sheet.hidden));
     q.click(q.$('[data-p101-opt="p1"]')); await sleep(120);
     const back = q.text('#p101Sum') === '90,000원' && q.text('#screen-product .p94-price b') === '90,000원' &&
-      q.text('#gateGuestBook93') === '비회원으로 바로 예약 · 카드결제' && !q.$('#p97Pass').classList.contains('is-on');
+      q.text('#gateGuestBook93') === '비회원으로 바로 예약 · 카드결제' && q.$('.p101-buy').getAttribute('data-p101-pick') === 'p1' && !q.$('#p97Pass').classList.contains('is-on');
     ok('G2 jsdom — 10회권 선택: 합계·상단 금액·기간·주 버튼·회원 버튼 일괄 동기화 · 주 버튼 → 10회권 구매 시트 · 1회권 복귀 원복',
       p10 && opened && back && Q.st.errors.length === 0, [p10, opened, back, Q.st.errors.slice(0, 2)]);
     Q.dom.window.close();

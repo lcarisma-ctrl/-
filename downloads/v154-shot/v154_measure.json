@@ -1,0 +1,3703 @@
+{
+ "ok": true,
+ "version": "v154",
+ "shots": [
+  "v154_360_02_product_p10_bottom.png",
+  "v154_390_02_product_p1_bottom.png",
+  "v154_390_01_product_p10_bottom.png",
+  "v154_390_04_product_p10_open_bottom.png",
+  "v154_390_03_product_p10_guest_pinned.png",
+  "v154_430_02_product_p10_bottom.png",
+  "v154_768_03_gate.png",
+  "v154_768_04_teachers.png",
+  "v154_768_05_product_p1.png",
+  "v154_768_01_product_p10.png",
+  "v154_768_06_product_p10_open.png",
+  "v154_768_08_book_step3.png",
+  "v154_1024_05_product_p1.png",
+  "v154_1024_01_product_p10.png",
+  "v154_1024_08_book_step3.png",
+  "v154_1280_05_product_p1.png",
+  "v154_1280_01_product_p10.png",
+  "v154_1280_06_cust_home.png",
+  "v154_1280_07_mypage.png",
+  "v154_390_05_p10_pass_sheet.png",
+  "v154_390_06_p1_book_step1.png",
+  "v154_390_07_p1_member_sheet.png"
+ ],
+ "errors": [],
+ "checks": {
+  "product": {
+   "360": {
+    "p1_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 209
+    },
+    "p1_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 209
+    },
+    "p10_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 155
+    },
+    "p10_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 155
+    },
+    "liveshot_state": {
+     "scrollY": 376,
+     "maxScroll": 530,
+     "card": {
+      "t": 541.8,
+      "b": 696.4,
+      "l": 20,
+      "r": 340
+     },
+     "tb": {
+      "t": 708,
+      "b": 770
+     },
+     "dodge": "108",
+     "overlap": 0,
+     "gap": 12,
+     "cut": false,
+     "cutBtns": [],
+     "h": 155
+    },
+    "buttons": {
+     "p1": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "pick": "p1",
+      "fine": "결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.",
+      "passVis": false
+     },
+     "p10": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "pick": "p10",
+      "fine": "결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.",
+      "passVis": false
+     }
+    }
+   },
+   "390": {
+    "p1_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 193
+    },
+    "p1_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 193
+    },
+    "p10_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 139
+    },
+    "p10_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 139
+    },
+    "liveshot_state": {
+     "scrollY": 330,
+     "maxScroll": 436,
+     "card": {
+      "t": 621.8,
+      "b": 760.5,
+      "l": 20,
+      "r": 370
+     },
+     "tb": {
+      "t": 772,
+      "b": 834
+     },
+     "dodge": "60",
+     "overlap": 0,
+     "gap": 12,
+     "cut": false,
+     "cutBtns": [],
+     "h": 139
+    },
+    "buttons": {
+     "p1": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "pick": "p1",
+      "fine": "결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.",
+      "passVis": false
+     },
+     "p10": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "pick": "p10",
+      "fine": "결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.",
+      "passVis": false
+     }
+    }
+   },
+   "430": {
+    "p1_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 193
+    },
+    "p1_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 193
+    },
+    "p10_closed": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 139
+    },
+    "p10_open": {
+     "cutStates": 0,
+     "bottomGap": 58,
+     "bottomOverlap": 0,
+     "bottomCut": false,
+     "cardH": 139
+    },
+    "liveshot_state": {
+     "scrollY": 286,
+     "maxScroll": 348,
+     "card": {
+      "t": 709.8,
+      "b": 848.5,
+      "l": 20,
+      "r": 410
+     },
+     "tb": {
+      "t": 860,
+      "b": 922
+     },
+     "dodge": "16",
+     "overlap": 0,
+     "gap": 12,
+     "cut": false,
+     "cutBtns": [],
+     "h": 139
+    },
+    "buttons": {
+     "p1": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "비회원으로 바로 예약 · 카드결제",
+        "h": 54
+       },
+       {
+        "id": "p94MemberBook",
+        "txt": "회원으로 예약하기",
+        "h": 52
+       }
+      ],
+      "pick": "p1",
+      "fine": "결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.",
+      "passVis": false
+     },
+     "p10": {
+      "card": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "all": [
+       {
+        "id": "gateGuestBook93",
+        "txt": "10회권 구매하기 · 900,000원",
+        "h": 54
+       }
+      ],
+      "pick": "p10",
+      "fine": "결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.",
+      "passVis": false
+     }
+    }
+   }
+  },
+  "wide": {
+   "768": {
+    "gate_top": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 84,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "gate_bottom": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 84,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 340,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 84,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 340,
+     "scrollMax": 340,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_top": {
+     "root": "screen-teachers",
+     "scrollY": 0,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 80,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_bottom": {
+     "root": "screen-teachers",
+     "scrollY": 40,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 60,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "product_p1_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 200,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 80,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "122",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 200,
+     "scrollMax": 200,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 60,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 700,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 1,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 25172,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 80,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 700,
+     "scrollMax": 700,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 60,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 359,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 4,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 8907,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      },
+      {
+       "el": "summary",
+       "ov": 8907,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      },
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 14641,
+       "txt": "상세 내용"
+      },
+      {
+       "el": "summary",
+       "ov": 14641,
+       "txt": "상세 내용"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 80,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 359,
+     "scrollMax": 359,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 60,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 859,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 1,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 25172,
+       "txt": "상품 정보 상품명 1:1 방문 운"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 80,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 859,
+     "scrollMax": 859,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 60,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "cust_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 84,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 40,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 952,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_top": {
+     "root": "screen-mypage",
+     "scrollY": 0,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_bottom": {
+     "root": "screen-mypage",
+     "scrollY": 40,
+     "scrollMax": 40,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "fixed",
+      "r": {
+       "l": 181,
+       "r": 587,
+       "t": 952,
+       "b": 1014,
+       "w": 406,
+       "h": 62
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 303,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 303,
+     "scrollMax": 303,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 592,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 592,
+     "scrollMax": 592,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 592,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 592,
+     "scrollMax": 592,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 24,
+      "r": 744,
+      "w": 720,
+      "vw": 768,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    }
+   },
+   "1024": {
+    "gate_top": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "gate_bottom": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 505,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 505,
+     "scrollMax": 505,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 1,
+     "hits": [
+      {
+       "el": "button.g68-more",
+       "ov": 2067,
+       "txt": "전체 보기"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_top": {
+     "root": "screen-teachers",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_bottom": {
+     "root": "screen-teachers",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "product_p1_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 369,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 369,
+     "scrollMax": 369,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 1,
+     "hits": [
+      {
+       "el": "#gateProduct93",
+       "ov": 2032,
+       "txt": "상품 상세 보기"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 869,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 869,
+     "scrollMax": 869,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 2,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 29853,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      },
+      {
+       "el": "summary",
+       "ov": 16637,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 510,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 510,
+     "scrollMax": 510,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 3,
+     "hits": [
+      {
+       "el": "section.b101-card.tt-rise",
+       "ov": 39914,
+       "txt": "상품 선택 VAT 포함 · 할인 "
+      },
+      {
+       "el": "button.p101-opt",
+       "ov": 26722,
+       "txt": "1회권 1회 60분 방문 · 첫 "
+      },
+      {
+       "el": "#p97PickRow",
+       "ov": 8907,
+       "txt": "10회권 1회 60분 × 10회 "
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 1011,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 1011,
+     "scrollMax": 1011,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 3,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 26128,
+       "txt": "상품 정보 상품명 1:1 방문 운"
+      },
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 10985,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      },
+      {
+       "el": "summary",
+       "ov": 10985,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "cust_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_top": {
+     "root": "screen-mypage",
+     "scrollY": 0,
+     "scrollMax": 91,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_bottom": {
+     "root": "screen-mypage",
+     "scrollY": 91,
+     "scrollMax": 91,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 0,
+       "r": 1014,
+       "t": 64,
+       "b": 121,
+       "w": 1014,
+       "h": 57
+      }
+     },
+     "hitCount": 3,
+     "hits": [
+      {
+       "el": "#mpProfile97",
+       "ov": 1936,
+       "txt": ""
+      },
+      {
+       "el": "#mpBell97",
+       "ov": 1936,
+       "txt": "6"
+      },
+      {
+       "el": "#mpSettings",
+       "ov": 1936,
+       "txt": ""
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 487,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 487,
+     "scrollMax": 487,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 776,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 776,
+     "scrollMax": 776,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 776,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 776,
+     "scrollMax": 776,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 0,
+      "r": 1024,
+      "w": 1024,
+      "vw": 1024,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    }
+   },
+   "1280": {
+    "gate_top": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "gate_bottom": {
+     "root": "gate",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 473,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 473,
+     "scrollMax": 473,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 2,
+     "hits": [
+      {
+       "el": "section.card.g68-eval",
+       "ov": 7664,
+       "txt": "가입 없이 결제까지 1:1 방문 "
+      },
+      {
+       "el": "button.g68-more",
+       "ov": 1434,
+       "txt": "전체 보기"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_top": {
+     "root": "screen-teachers",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "guest_teachers_bottom": {
+     "root": "screen-teachers",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "product_p1_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 337,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 337,
+     "scrollMax": 337,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 837,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p1_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 837,
+     "scrollMax": 837,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 3,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 8257,
+       "txt": "상품 정보 상품명 1:1 방문 운"
+      },
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 19501,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      },
+      {
+       "el": "summary",
+       "ov": 19501,
+       "txt": "취소·환불 정책 방문 24시간 전"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "비회원으로 바로 예약 · 카드결제",
+       "h": 54
+      },
+      {
+       "id": "p94MemberBook",
+       "txt": "회원으로 예약하기",
+       "h": 52
+      }
+     ],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 478,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_closed_bottom": {
+     "root": "screen-product",
+     "scrollY": 478,
+     "scrollMax": 478,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 2,
+     "hits": [
+      {
+       "el": "section.b101-card.tt-rise",
+       "ov": 39914,
+       "txt": "상품 선택 VAT 포함 · 할인 "
+      },
+      {
+       "el": "button.p101-opt",
+       "ov": 36060,
+       "txt": "1회권 1회 60분 방문 · 첫 "
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_top": {
+     "root": "screen-product",
+     "scrollY": 0,
+     "scrollMax": 979,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "product_p10_open_bottom": {
+     "root": "screen-product",
+     "scrollY": 979,
+     "scrollMax": 979,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 1,
+     "hits": [
+      {
+       "el": "details.p101-acc.tt-rise",
+       "ov": 39914,
+       "txt": "상품 정보 상품명 1:1 방문 운"
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [
+      {
+       "id": "gateGuestBook93",
+       "txt": "10회권 구매하기 · 900,000원",
+       "h": 54
+      }
+     ],
+     "passVis": true,
+     "pick": "p10",
+     "dodge": "0",
+     "wideCut": 0,
+     "dodgeBad": 0
+    },
+    "cust_home_top": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_home_bottom": {
+     "root": "screen-home",
+     "scrollY": 0,
+     "scrollMax": 0,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_top": {
+     "root": "screen-mypage",
+     "scrollY": 0,
+     "scrollMax": 59,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "cust_mypage_bottom": {
+     "root": "screen-mypage",
+     "scrollY": 59,
+     "scrollMax": 59,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": {
+      "sel": "nav.tabbar.tabbar94",
+      "pos": "sticky",
+      "r": {
+       "l": 50,
+       "r": 1220,
+       "t": 64,
+       "b": 121,
+       "w": 1170,
+       "h": 57
+      }
+     },
+     "hitCount": 3,
+     "hits": [
+      {
+       "el": "#mpProfile97",
+       "ov": 1096,
+       "txt": ""
+      },
+      {
+       "el": "#mpBell97",
+       "ov": 1096,
+       "txt": "6"
+      },
+      {
+       "el": "#mpSettings",
+       "ov": 1096,
+       "txt": ""
+      }
+     ],
+     "footHit": 0,
+     "hdrNav": {
+      "hdrBottom": 64,
+      "navTop": 64,
+      "overlap": 0
+     },
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 464,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step1_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 464,
+     "scrollMax": 464,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 753,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step2_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 753,
+     "scrollMax": 753,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_top": {
+     "root": "bookSheet101",
+     "scrollY": 0,
+     "scrollMax": 753,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    },
+    "book_step3_bottom": {
+     "root": "bookSheet101",
+     "scrollY": 753,
+     "scrollMax": 753,
+     "docOver": 0,
+     "appOver": 0,
+     "app": {
+      "l": 50,
+      "r": 1230,
+      "w": 1180,
+      "vw": 1280,
+      "centerDelta": 0
+     },
+     "overCount": 0,
+     "overEls": [],
+     "textOverCount": 0,
+     "textOver": [],
+     "bar": null,
+     "hitCount": 0,
+     "hits": [],
+     "footHit": 0,
+     "hdrNav": null,
+     "buyBtns": [],
+     "passVis": false,
+     "pick": "p1",
+     "dodge": "0"
+    }
+   }
+  },
+  "clicks": {
+   "guest_p10_main": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "guest_p1_main": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "bookSheet101"
+     ],
+     "book": true,
+     "pass": false,
+     "gate": false
+    }
+   },
+   "guest_p1_member": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "gateSheet"
+     ],
+     "book": false,
+     "pass": false,
+     "gate": true
+    }
+   },
+   "guest_p1_old_10pass_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "guest_p10_old_member_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "guest_p10_old_sub_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "guest_p10_passcard_btn_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "customer_p10_main": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "customer_p1_main": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "bookSheet101"
+     ],
+     "book": true,
+     "pass": false,
+     "gate": false
+    }
+   },
+   "customer_p1_member": {
+    "visible": true,
+    "opened": {
+     "open": [
+      "gateSheet"
+     ],
+     "book": false,
+     "pass": false,
+     "gate": true
+    }
+   },
+   "customer_p1_old_10pass_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "customer_p10_old_member_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "customer_p10_old_sub_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   },
+   "customer_p10_passcard_btn_hidden": {
+    "visible": false,
+    "opened": {
+     "open": [
+      "pass97Sheet"
+     ],
+     "book": false,
+     "pass": true,
+     "gate": false
+    }
+   }
+  },
+  "budget": {
+   "version": "v154",
+   "index_bytes": 2732603,
+   "index_limit": 2826240,
+   "index_headroom": 93637,
+   "css_chars": 538435,
+   "css_limit": 558000,
+   "css_headroom": 19565,
+   "braces": [
+    5683,
+    5683
+   ],
+   "media": 181,
+   "font_size": 1541,
+   "radius_decls": 866,
+   "css_comments": 95,
+   "js_comments": 715,
+   "phone_010": 2,
+   "phone_031": 27,
+   "live_secret": false,
+   "live_gck": 1,
+   "task_therapist": 26,
+   "physio_therapist": 37,
+   "rehab_therapist": 0,
+   "removed_vars_absent": true,
+   "p101_pick_attr": 3
+  }
+ },
+ "verdict": {
+  "product": true,
+  "liveshot": true,
+  "buttons": true,
+  "clicks": true,
+  "wide_overflow0": true,
+  "wide_text0": true,
+  "wide_hdrnav0": true,
+  "wide_center0": true,
+  "wide_bottom_hits0": true,
+  "wide_top_hits0": true,
+  "wide_cut768": 0,
+  "wide_dodge1024_1280": 0,
+  "book_foot_hits": 0,
+  "budget": true,
+  "errors": 0
+ }
+}

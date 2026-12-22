@@ -80,15 +80,15 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v153">/.test(HTML) && /<meta name="app-version" content="v153">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v153</.test(HTML) && /id="setVer98">똑똑쌤 v153 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v147) 없음', !/똑똑쌤 v147/.test(HTML) && !/content="v147"/.test(TPL));
-  ok('A4 CSS 537,876자(v147 548,570 + v148 규칙 619) · 여유 20,124 · 중괄호 5,677 · @media 181 · 글자 선언 1,540',
-    STYLE.length === 537876 && 558000 - STYLE.length === 20124 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5677 && (STYLE.match(/\}/g) || []).length === 5677 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1540, STYLE.length);
+  ok('A4 CSS 538,435자(v147 548,570 + v148 규칙 619) · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541',
+    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,731,224 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2731224, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -301,7 +301,7 @@ function helpers(w, doc) {
     MEASURE.checks.budget.version === 'v147' &&
     MEASURE.verdict && ['layout', 'gate', 'guest', 'tutorial', 'guest_cs', 'tabflow', 'budget'].every((k) => MEASURE.verdict[k] === true) &&
     MEASURE.verdict.errors === 0, MEASURE && MEASURE.verdict);
-  ok('F2 예산 실측 — index 2,822,873(여유 3,367) · CSS 548,570(여유 9,430) · 중괄호 5,830 · @media 183 · 글자 1,540',
+  ok('F2 예산 실측 — index 2,822,873(여유 3,367) · CSS 548,570(여유 9,430) · 중괄호 5,830 · @media 183 · 글자 1,541',
     !!MEASURE && MEASURE.checks.budget.index_bytes === 2822873 && MEASURE.checks.budget.css_chars === 548570 &&
     MEASURE.checks.budget.css_headroom === 9430 && MEASURE.checks.budget.braces[0] === 5830 && MEASURE.checks.budget.braces[1] === 5830 &&
     MEASURE.checks.budget.media === 183 && MEASURE.checks.budget.font_size === 1580 &&
