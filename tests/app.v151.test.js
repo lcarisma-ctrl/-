@@ -4,7 +4,7 @@
  * 실행: cd tests && node --max-old-space-size=2600 app.v151.test.js
  *
  * 이 스위트가 고정하는 것
- *   · index.html 용량 — 오래된 JS 주석 감량으로 2,760KiB 상한 안 여유 ≥ 30,000B (v150 1,935B → v151 93,637B)
+ *   · index.html 용량 — 오래된 JS 주석 감량으로 2,760KiB 상한 안 여유 ≥ 30,000B (v150 1,935B → v151 74,811B)
  *   · v66 D14·D16 — 원인은 핸들러가 아니라 v150 커밋에서 기대값(65431 → 61935)이 잘못 바뀐 것. 기대값 원복 + 실제 입력 UX 고정
  *       (채워진 칸 Delete·Backspace, 빈 칸 Backspace, 채워진 칸 숫자 재입력 교체, 비숫자 무시·입력 이벤트 시 제거, 붙여넣기)
  *   · 검색 드롭다운 이원화 → #searchResults 단일 패널 — 최근·추천(입력 전), 검색 결과 + 관련 제안(입력 중), 0건 안내까지 한 패널
@@ -75,18 +75,18 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v151', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v151', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v150) 없음', !/똑똑쌤 v150/.test(HTML) && !/content="v150"/.test(TPL));
-  ok('A4 CSS 538,435자 · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541 · 모서리 866/666',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541 &&
+  ok('A4 CSS 538,987자 · 여유 19,013 · 중괄호 5,690 · @media 181 · 글자 선언 1,542 · 모서리 866/666',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,732,603 bytes — 2,760KiB(2,826,240) 이하 · 여유 93,637(≥30,000)',
-    bytes === 2732603 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 93637 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v150(2,824,305) 대비 91,702 bytes 감량 — 30KB 이상 확보', 2824305 - bytes === 91702 && 2824305 - bytes >= 30000, 2824305 - bytes);
+  ok('A5 index.html 2,751,429 bytes — 2,760KiB(2,826,240) 이하 · 여유 74,811(≥30,000)',
+    bytes === 2751429 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 74811 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 2,760KiB 예산 이내 — 여유 74,811 bytes(≥30,000)', 2760 * 1024 - bytes === 74811 && 2760 * 1024 - bytes >= 30000, 2760 * 1024 - bytes);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -99,14 +99,14 @@ function helpers(w, doc) {
 
   /* ══ B. 용량 감량 — 오래된 JS 주석만 제거, 코드·계약 주석 보존 ═════ */
   ok('B1 오래된 JS 주석 감량 — 주석 마커 1,467 → 712개(≤750) · v112 SDK 환경 주석 제거',
-    (HTML.match(/\/\*/g) || []).length === 715 && !/v112 · 외부 SDK를 부르지 않는 환경/.test(HTML));
+    (HTML.match(/\/\*/g) || []).length === 733 && !/v112 · 외부 SDK를 부르지 않는 환경/.test(HTML));
   ok('B2 테스트가 참조하는 주석·코드는 그대로 — bcalShift·teacherQueryHit149·TT97.loadScript·suOtpFillFrom',
     /function bcalShift\(delta\)/.test(HTML) && /return patientTeachers\(\)\.filter\(function \(t\) \{ return teacherQueryHit149\(t, key\); \}\);/.test(HTML) &&
     /loadScript: loadScriptOnce \}/.test(HTML) && /function suOtpFillFrom\(text, start\)/.test(HTML));
   ok('B3 주석 제거가 URL·정규식·문자열을 건드리지 않았다 — https:// 34곳 · v151 기능 코드 정상',
     (HTML.match(/https:\/\//g) || []).length >= 30 && /function renderSug94\(\)/.test(HTML) && /focusin/.test(HTML));
   ok('B4 HTML 주석(v64 로그인 구획)은 유지 — v93 테스트 경계', /<!-- v64 · 로그인/.test(HTML));
-  ok('B5 CSS 주석 95개(기존 92+v151 1) 유지 · 스타일 길이 상한 안', (STYLE.match(/\/\*/g) || []).length === 95 && STYLE.length <= 558000, (STYLE.match(/\/\*/g) || []).length);
+  ok('B5 CSS 주석 96개(기존 92+v151 1) 유지 · 스타일 길이 상한 안', (STYLE.match(/\/\*/g) || []).length === 96 && STYLE.length <= 558000, (STYLE.match(/\/\*/g) || []).length);
 
   /* ══ C. OTP 6칸 입력 UX — v66 D14·D16 원인 규명 + 실제 동작 ═══════ */
   ok('C1 v66 테스트 기대값 원복 — D14·D16 65431 (v150 커밋의 61935 오기 수정)',

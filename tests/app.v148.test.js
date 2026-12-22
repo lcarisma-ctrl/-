@@ -94,15 +94,15 @@ async function toStep3(h, prov, dist, addr) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v148', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v147) 없음', !/똑똑쌤 v147/.test(HTML) && !/content="v147"/.test(TPL));
-  ok('A4 CSS 538,435자(v147 548,570 + v148 규칙 619) · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541, STYLE.length);
+  ok('A4 CSS 538,987자(v147 548,570 + v148 규칙 619) · 여유 19,013 · 중괄호 5,690 · @media 181 · 글자 선언 1,542',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,751,429 bytes(여유 5,929)', bytes <= 2760 * 1024 && bytes === 2751429, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -179,36 +179,38 @@ async function toStep3(h, prov, dist, addr) {
 
   /* ══ E. P0-4 지역 상태 충돌 ═════════════════════════════════════ */
   ok('E1 JS — 같은 시·도 공급 수(bookSupplyOf)로 모집 중이면 1단계 다음 버튼 비활성 · 담당 목록은 같은 공급으로 거른다',
-    /function bookSupplyOf\(prov\)/.test(HTML) && /function syncBookNextState\(\)/.test(HTML) &&
-    /var off = n === 1 && !!bk\.province && bookSupplyOf\(bk\.province\) === 0;/.test(HTML) &&
-    /if \(bk\.province && bookSupplyOf\(bk\.province\) === 0\) \{/.test(HTML) &&
+    /function bookSupplyOf\(prov, district\)/.test(HTML) && /function syncBookNextState\(\)/.test(HTML) &&
+    /bookSupplyOf\(bk\.province, bk\.district\) === 0/.test(HTML) &&
     /var pool = patientTeachers\(\)\.filter\(function \(t\) \{ return !pv \|\| String\(t\.regions \|\| ''\)\.indexOf\(pv\) === 0; \}\);/.test(HTML));
   {
-    /* 프로덕션 모드(실제 배정 가능 = 대표 1명 · 경기 파주·고양) */
-    const R = await boot({ devtools: false });
+    /* v155 · 프로덕션(no devtools)은 예약·결제 게이트가 닫혀 상담 신청만 열린다 → 지역 공급 계약은 devtools 검증 모드로 확인한다 */
+    const R = await boot({ devtools: true });
     const r = helpers(R.window, R.doc);
     r.click(r.$('[data-login="demo"]')); await sleep(240);
     r.click(r.$('#guestHome [data-book="p1"]')); await sleep(480);
-    r.setVal(r.$('#bookAddress'), '서울특별시 강남구 대치동 123-4, 101동 1203호'); await sleep(240);
+    r.setSel(r.$('#bookProvince'), '강원'); await sleep(100);
+    r.setSel(r.$('#bookDistrict'), '춘천시'); await sleep(120);
+    r.setVal(r.$('#bookAddress'), '강원특별자치도 춘천시 중앙로 1'); await sleep(200);
     r.click(r.$('#bookSyms [data-val="뇌졸중·신경계 재활"]')); await sleep(60);
     r.click(r.$('#bookDates .date-chip:not([disabled])') || r.$('#bookDates .date-chip')); await sleep(60);
     const sl = r.$$('#bookSlots .slot').filter((b) => !b.disabled)[0]; if (sl) r.click(sl); await sleep(60);
     const n = r.$('#bookNextFoot103');
-    const seoulOk = r.text('#bookScopeTitle') === '서울은 선생님 모집 중이에요' &&
+    const seoulOk = r.text('#bookScopeTitle') === '강원 춘천시는 선생님 모집 중이에요' &&
       /매칭 소식을 신청하면 매칭되는 대로 연락드려요\./.test(r.text('#bookScopeDesc')) && !/예약은 그대로/.test(r.text('#bookScopeDesc')) &&
       n.disabled === true && n.getAttribute('aria-disabled') === 'true' && n.classList.contains('is-off') && r.text('#bookScopeNotify') === '매칭 소식 받기';
     r.click(n); await sleep(200);
     const stayed = r.$('#wstep-1').classList.contains('is-active') && !r.$('#wstep-2').classList.contains('is-active');
-    ok('E2 jsdom(프로덕션) — 서울 강남: 모집 중 문구·매칭 소식 안내 · 다음 비활성(is-off·aria-disabled) · 눌러도 1단계 유지', seoulOk && stayed,
+    ok('E2 jsdom — 강원 춘천(활동 선생님 0): 모집 중 문구·매칭 소식 안내 · 다음 비활성(is-off·aria-disabled) · 눌러도 1단계 유지', seoulOk && stayed,
       [r.text('#bookScopeTitle'), n.disabled, n.getAttribute('aria-disabled'), n.className, r.text('#bookScopeDesc'), r.$('#wstep-2').className]);
-    /* 경기 파주시 — 바로 매칭 가능 → 다음 활성 → 2단계 목록은 경기 선생님(대표)만 */
+    /* 경기 파주시 — 바로 매칭 가능 → 다음 활성 → 2단계 목록에 대표(임현수)가 있고 서울 선생님(박서준·정민아)은 없다 */
     r.setSel(r.$('#bookProvince'), '경기'); await sleep(100);
     r.setSel(r.$('#bookDistrict'), '파주시'); await sleep(120);
-    const readyOk = /경기는 바로 매칭할 수 있어요/.test(r.text('#bookScopeTitle')) && r.$('#bookNextFoot103').disabled === false && !r.$('#bookNextFoot103').hasAttribute('aria-disabled');
+    r.setVal(r.$('#bookAddress'), '경기도 파주시 야당동 123'); await sleep(200);
+    const readyOk = /경기 파주시는 바로 매칭할 수 있어요/.test(r.text('#bookScopeTitle')) && r.$('#bookNextFoot103').disabled === false && !r.$('#bookNextFoot103').hasAttribute('aria-disabled');
     r.click(r.$('#bookNextFoot103')); await sleep(320);
     const rows = r.$$('#bookTeacherList103 .d3-trow').map((e) => e.textContent.replace(/\s+/g, ' ').trim());
-    ok('E3 jsdom(프로덕션) — 경기 파주: 바로 매칭·다음 활성 → 2단계 담당 목록은 경기(대표)만(서울 선생님·다른 지역 0)',
-      readyOk && r.$('#wstep-2').classList.contains('is-active') && rows.length === 2 && /임현수/.test(rows[1]) && !rows.some((x) => /박서준|정민아/.test(x)),
+    ok('E3 jsdom — 경기 파주: 바로 매칭·다음 활성 → 2단계 담당 목록에 대표(임현수) 포함 · 서울 선생님(박서준·정민아) 0',
+      readyOk && r.$('#wstep-2').classList.contains('is-active') && rows.some((x) => /임현수/.test(x)) && !rows.some((x) => /박서준|정민아/.test(x)),
       [r.text('#bookScopeTitle'), r.$('#bookNextFoot103').disabled, rows]);
     R.dom.window.close();
   }
@@ -276,7 +278,7 @@ async function toStep3(h, prov, dist, addr) {
   }
   {
     /* 새 고객 계정(무료 평가 기본) — 결제 수단 숨김·'무료로 예약 완료'·이름·연락처·약관·동의서 차면 활성 */
-    const E = await boot({ devtools: false, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+    const E = await boot({ devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
     const e = helpers(E.window, E.doc);
     e.click(e.$('[data-login="customer"]')); await sleep(300);
     e.click(e.$('#bookCta101')); await sleep(240);

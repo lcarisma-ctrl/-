@@ -86,16 +86,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v150', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v150', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v148) 없음', !/똑똑쌤 v148/.test(HTML) && !/content="v148"/.test(TPL));
-  ok('A4 CSS 538,435자 · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541 · 모서리 866/666',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541 &&
+  ok('A4 CSS 538,987자 · 여유 19,013 · 중괄호 5,690 · @media 181 · 글자 선언 1,542 · 모서리 866/666',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,751,429 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2751429, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -136,7 +136,8 @@ function helpers(w, doc) {
 
   /* ══ D. P0-2 선생님 프로필 시간 → 예약 폼 ══════════════════════ */
   {
-    const W = await boot();
+    /* v155 · 프로덕션은 예약·결제 게이트(상담 신청만)라 예약 폼 계약은 devtools 검증 모드로 확인 */
+    const W = await boot({ devtools: true });
     const w = helpers(W.window, W.doc);
     w.click(w.$('[data-login="demo"]')); await sleep(220);
     w.click(w.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]')); await sleep(220);
@@ -191,7 +192,8 @@ function helpers(w, doc) {
 
   /* ══ F. P0-5 오픈 알림 연락처 검증 ══════════════════════════════ */
   {
-    const W = await boot();
+    /* v155 · 예약 1단계(모집 중 지역 알림) 계약 — devtools 검증 모드에서 예약 폼을 연다 */
+    const W = await boot({ devtools: true });
     const w = helpers(W.window, W.doc);
     w.click(w.$('[data-login="demo"]')); await sleep(200);
     w.click(w.$('#guestHome [data-book="p1"]')); await sleep(320);
@@ -293,7 +295,7 @@ function helpers(w, doc) {
 
   /* ══ K. P1 — 3단계 규칙 버튼·채팅 가격·상담 5자 ════════════════ */
   ok('K1 3단계 요금·이용 규칙 버튼 nowrap · 안내 여백', /#wstep-3 \.b101-passnote \.sec-link\{white-space:nowrap\}/.test(STYLE) && /#wstep-3 \.b101-passnote\{padding-bottom:12px\}/.test(STYLE));
-  ok('K2 채팅 자동답장 가격 — 회당 90,000원 · 12회권 1,080,000원(7만원 아님)', /12회권\(1,080,000원\)도 회당 90,000원/.test(HTML) && !/회당 7만원/.test(HTML));
+  ok('K2 채팅 자동답장 가격 — 회당 90,000원 · 10회권 900,000원(구 12회권 문구 없음)', /10회권\(900,000원\)도 회당 90,000원/.test(HTML) && !/12회권\(1,080,000원\)도/.test(HTML) && !/회당 7만원/.test(HTML));
   ok('K3 상담 5자 검증 — 5자 미만 거부', /if \(text\.length < 5\) \{\n      if \(note\) note\.textContent = '내용을 5자 이상 적어 주세요\.';/.test(HTML) && /code: 'short'/.test(HTML));
   {
     const W = await boot();

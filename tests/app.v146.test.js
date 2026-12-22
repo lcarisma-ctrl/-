@@ -80,15 +80,15 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v146) 없음', !/똑똑쌤 v146/.test(HTML) && !/content="v146"/.test(TPL));
-  ok('A4 CSS 538,435자(v147 규칙 +6,224) · 여유 19,565 · 중괄호 5,683 · @media 181 · 글자 선언 1,541(15px 상향 미적용)',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541, STYLE.length);
+  ok('A4 CSS 538,987자(v147 규칙 +6,224) · 여유 19,013 · 중괄호 5,690 · @media 181 · 글자 선언 1,542(15px 상향 미적용)',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,732,603 bytes(여유 3,367)', bytes <= 2760 * 1024 && bytes === 2732603, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,751,429 bytes(여유 3,367)', bytes <= 2760 * 1024 && bytes === 2751429, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -176,9 +176,9 @@ function helpers(w, doc) {
   const bizNbs = bizEl ? Array.from(bizEl.querySelectorAll('.nb')).map((x) => x.textContent) : [];
   ok('C7 jsdom — 첫 화면 #gateBizInfo 에 .nb 5개(사업자번호·주소·전화·신고번호·신고기관) · 문구는 원문 그대로(바뀐 글자 0)',
     bizEl && bizNbs.length === 5 && bizNbs.indexOf('225-05-54959') >= 0 && bizNbs.indexOf('031-919-8577') >= 0 &&
-    bizNbs.some((x) => /경기도 파주시 와석순환로515번길 10, 111동 4603호/.test(x)) &&
+    bizNbs.some((x) => x === '경기도 파주시 와석순환로515번길 10') && !/111동|4603호/.test(bizTxt) &&
     bizNbs.some((x) => x === '제 2026-경기파주-4962 호') && bizNbs.some((x) => x === '(신고기관: 경기도 파주시)') &&
-    /^상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 사업장 경기도 파주시 와석순환로515번길 10, 111동 4603호 · 문의 031-919-8577 · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 \(신고기관: 경기도 파주시\)$/.test(bizTxt) &&
+    /^상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 사업장 경기도 파주시 와석순환로515번길 10 · 문의 031-919-8577 · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 \(신고기관: 경기도 파주시\)$/.test(bizTxt) &&
     G.window.__ttokttokBiz82 && G.window.__ttokttokBiz82.text === bizTxt, [bizNbs, bizTxt.slice(0, 60)]);
   const qbtns = g.$$('#entryGate .g68-quiet button');
   ok('C8 jsdom — 조용한 링크 4개 라벨 그대로(로그인·둘러보기·선생님 로그인·선생님 지원) · 신뢰줄 원문 그대로',

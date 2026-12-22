@@ -150,12 +150,12 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
-  ok('A4 CSS 538,435자(v147 P0 레이어 규칙 +708) · 여유 19,565 · 중괄호 5,683 · @media 181',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 && (STYLE.match(/@media/g) || []).length === 181, STYLE.length);
+  ok('A4 CSS 538,987자(v147 P0 레이어 규칙 +708) · 여유 19,013 · 중괄호 5,690 · @media 181',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 && (STYLE.match(/@media/g) || []).length === 181, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('A5 index.html 2,760KiB(2,826,240) 이하', bytes <= 2760 * 1024, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
@@ -188,11 +188,11 @@ async function bootToStep3(o) {
     /function bcalNextBooking\(\) \{\s*if \(role === 'guest'\) return null;/.test(HTML));
   ok('C2 P0-3 지역 선생님 수 — teachersInProvince 가 patientTeachers() 기준',
     /function teachersInProvince\(province\) \{\s*return patientTeachers\(\)\.filter\(/.test(HTML));
-  ok('C3 NaN 제거 — 지도 수당 문장 연산자("+" 단독) · TPL 에 " + +" 없음',
-    TPL.indexOf(' + +') === -1 && TPL.indexOf("지도 수당을 지급합니다. ' +\n") !== -1);
-  ok('C4 정산 기준 표 가로 스크롤 래퍼(인라인 overflow-x:auto) · CSS 무변경',
-    /<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="rules-table"><thead><tr><th>등급<\/th>/.test(HTML) &&
-    /우수 인센티브<\/th><\/tr><\/thead><tbody>' \+ rows \+ '<\/tbody><\/table><\/div>'/.test(HTML));
+  ok('C3 NaN 제거 — TPL 에 " + +" 없음 · 내부 정산 문장(지도 수당) 없음',
+    TPL.indexOf(' + +') === -1 && TPL.indexOf('지도 수당을 지급합니다') === -1 && !/gradeTable\(\)/.test(TPL));
+  ok('C4 가격표 가로 스크롤 래퍼(.rules-scroll155) · 내부 정산표(등급·수당·인센티브) 없음',
+    /class="rules-scroll155"/.test(HTML) && /\.rules-scroll155\{overflow-x:auto;-webkit-overflow-scrolling:touch\}/.test(STYLE) &&
+    !/우수 인센티브<\/th>/.test(HTML) && !/기본 수당<\/th>/.test(HTML));
   ok('C5 TT_BLOCK141 — 1회권과 10회권 문구',
     (HTML.split("var TT_BLOCK141 = '실결제 기간에는 1회권(90,000원)과 10회권(900,000원)만 결제할 수 있어요.';").length - 1) === 1);
   ok('C6 live 회차권 문구 — livePassList142 · 정책 비용 안내 함수 항목 · FAQ faq-pass 분기',
@@ -218,9 +218,10 @@ async function bootToStep3(o) {
     /후기와 신뢰 배지는 실제 방문·후기 기록을 바탕으로 계산해요\./.test(HTML) &&
     /ttPayIsLive\(\) \? '운영시간 안에 순서대로 확인해 답변드려요\.' : '앱 상담은 접수까지만 저장되고 실제 문자·알림톡은 보내지 않아요\.'/.test(HTML) &&
     /ttPayIsLive\(\) \? ' 답장은 앱 안에서 확인할 수 있어요\.' : ' 실제 문자·알림톡은 보내지 않고 이 앱에서만 알려드려요\.'/.test(HTML));
-  ok('C11 예약 초안 — closeBookFlow101 저장 · startBooking(p1/eval) 되살림 · 홈 신청(fresh142)은 새로',
+  ok('C11 예약 초안 — closeBookFlow101 저장 · startBooking(p1/eval)은 말없이 채우지 않고 「이어서 작성」 카드 제안 · 홈 신청(fresh142)은 새로',
     /function closeBookFlow101\(\) \{[\s\S]{0,260}if \(hasBookingProgress\(\) && \$\('#bookingDone'\)\.hidden !== false\) saveBookingDraft\(\);/.test(HTML) &&
-    /var dr142 = null; try \{ dr142 = TtUI\.readDraft\(BK_DRAFT_KEY, 24 \* 60 \* 60 \* 1000\); \} catch \(eDr\) \{\}[\s\S]{0,200}applyBookingDraft\(dr142\)/.test(HTML) &&
+    /var dr155 = null; try \{ dr155 = TtUI\.readDraft\(BK_DRAFT_KEY, 24 \* 60 \* 60 \* 1000\); \} catch \(eDr\) \{\}[\s\S]{0,300}hasDraftProgress155\(dr155\)[\s\S]{0,200}resetWizard\(true\)[\s\S]{0,200}paintBookingDraftNotice\(\)/.test(HTML) &&
+    !/startBooking\(opts\)\{[\s\S]{0,2000}applyBookingDraft\(dr142\)/.test(HTML) &&
     /#homeBookBtn'\)\) \{ startBooking\(\{ passId: 'eval', fresh142: true \}\); return; \}/.test(HTML));
 
   /* ── D. jsdom P0-1 — live 결제창 흐름 ─────────────────────────── */
@@ -407,13 +408,14 @@ async function bootToStep3(o) {
     h.click(h.$('#mpRoleRow')); await sleep(40);
     h.click(h.$('#bookSheet101 [data-open-rules]')); await sleep(60);
     const rt = h.text('#rulesBody');
-    ok('I1 규칙 페이지 — NaN 없음 · 지도 수당 문장 정상 · live 판매 1·10회권만',
-      /규칙|요금/.test(rt) && !/NaN/.test(h.$('#rulesBody').innerHTML) && /지도 수당을 지급합니다\. /.test(rt) &&
+    /* v155 · 고객 화면 규칙에서 내부 정산(수당·수수료·정산율)을 지우고 1회권·10회권 기준으로 정리 */
+    ok('I1 규칙 페이지 — NaN 없음 · 고객용 문구 · 내부 정산 정보(수당·수수료·정산) 0 · live 판매 1·10회권만',
+      /규칙|요금/.test(rt) && !/NaN/.test(h.$('#rulesBody').innerHTML) && !/수당|수수료|정산/.test(rt) && !/4회권|8회권|12회권/.test(rt) &&
       /90,000원/.test(rt) && /900,000원/.test(rt) && !/360,000원/.test(rt) && !/720,000원/.test(rt) && !/1,080,000원/.test(rt),
-      rt.slice(0, 80));
-    ok('I2 정산 기준 표 — 가로 스크롤 래퍼(overflow-x:auto) 안에 있음',
-      h.$$('#rulesBody table.rules-table').some((t) => t.parentElement && t.parentElement.style.overflowX === 'auto') &&
-      /우수 인센티브/.test(rt));
+      rt.slice(0, 120));
+    ok('I2 가격표 — 가로 스크롤 래퍼(.rules-scroll155) 안에 있음 · 내부 정산표/인센티브 없음',
+      h.$$('#rulesBody table.rules-table').some((t) => t.parentElement && t.parentElement.classList.contains('rules-scroll155')) &&
+      !/우수 인센티브/.test(rt));
     h.click(h.$('#homeTicketBtn')); await sleep(40);
     h.click(h.$('#mpFaqRow')); await sleep(60);
     h.click(h.$('#faqTabs [data-terms="policy"]')); await sleep(40);
@@ -441,10 +443,19 @@ async function bootToStep3(o) {
       (function () { const d = w.__ttokttokV32.bookingDraft(); return !!d && /대치동 123-4/.test(d.address) && d.step === 3; })());
     h.click(h.$('#bookCta101'));
     await sleep(240);
-    ok('J3 다시 열면 주소·단계가 그대로 되살아난다',
-      h.$('#bookSheet101').classList.contains('is-open') && h.$('#wstep-3').classList.contains('is-active') &&
-      /대치동 123-4/.test(h.$('#bookAddress').value) && /서울/.test(h.$('#bookProvince').value) &&
-      !!h.$('#passList .pass.is-on'), [h.$('#bookAddress').value, h.$('#bookProvince').value]);
+    /* v155 · 저장된 초안을 말없이 채우지 않는다 — 빈 1단계로 열고 「이어서 작성」 카드로 고르게 한다 */
+    ok('J3 다시 열면 — 빈 1단계 + 「이어서 작성」 카드 · 카드를 누르면 주소·단계가 되살아난다',
+      (function () {
+        const box = h.$('#bookResume');
+        const opened = h.$('#bookSheet101').classList.contains('is-open') && h.$('#wstep-1').classList.contains('is-active');
+        const offered = !!box && box.hidden === false && /작성 중이던 예약/.test(box.textContent);
+        const empty = h.$('#bookAddress').value === '';
+        h.click(h.$('[data-book-resume]'));
+        const restored = h.$('#wstep-3').classList.contains('is-active') &&
+          /대치동 123-4/.test(h.$('#bookAddress').value) && /서울/.test(h.$('#bookProvince').value) &&
+          !!h.$('#passList .pass.is-on');
+        return opened && offered && empty && restored;
+      })(), [h.$('#bookAddress').value, h.$('#bookProvince').value, h.$('#bookResume').hidden]);
     prepPay(h, w);
     h.click(h.$('#payBtn'));
     await sleep(1500);

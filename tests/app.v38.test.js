@@ -71,7 +71,7 @@ async function run() {
      1) 표준이 코드에 있다 — 버전·용어·금지어·검사기
      ============================================================ */
   ok('DA0 v38 부트 JS 오류 0', errors.length === 0, errors.slice(0, 3).join(' | '));
-  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v154' &&
+  ok('DA1 meta v38 · copyVersion v38', doc.querySelector('meta[name="app-version"]').content === 'v155' &&
     M.copyVersion === 'v38' && C && C.version === 'v38');
   ok('DA2 검사 훅 노출(audit·visibleText·toneOf)', typeof C.audit === 'function' &&
     typeof C.visibleText === 'function' && typeof C.toneOf === 'function');
@@ -197,7 +197,7 @@ async function run() {
   ok('DF8 화면 안내문에 "~하십시오" 없음', !/하십시오/.test(bodyText));
   ok('DF9 FAQ 검색은 옛 표현(이용권)도 찾는다', M.faqFilter('이용권', 'all').indexOf('faq-pass') !== -1,
     JSON.stringify(M.faqFilter('이용권', 'all')));
-  ok('DF10 FAQ는 회차권으로 답한다', /회차권은 어떻게 쓰나요/.test(FAQ_BLOCK) && /1회권·4회권·8회권·12회권/.test(FAQ_BLOCK));
+  ok('DF10 FAQ는 회차권으로 답한다', /회차권은 어떻게 쓰나요/.test(FAQ_BLOCK) && /1회권·10회권/.test(FAQ_BLOCK));
 
   /* ============================================================
      7) 운영자 화면 문구

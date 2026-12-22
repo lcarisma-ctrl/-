@@ -77,10 +77,10 @@ const V133_RULE = '#teacherList .t94c .t-trust90>.t90-i:last-child{align-items:f
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A5 옛 표기(v132) 남지 않음', !/똑똑쌤 v132/.test(HTML) && !/똑똑쌤 v132/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */

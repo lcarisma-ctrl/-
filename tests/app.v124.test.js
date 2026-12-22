@@ -110,10 +110,10 @@ function passState(h) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v124', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v124', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v124', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v124', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v124', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v124', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v124', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 
   /* ── B. CSS 예산·여유·정리 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -190,7 +190,7 @@ function passState(h) {
   DEV.dom.window.close();
 
   /* ── H. 예약 3단계 기본 선택 = 첫 방문 평가 무료(0원) — 새 계정 ── */
-  const F = await boot({ search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+  const F = await boot({ devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
   const f = bootedLogin(F.window, F.doc, 'customer');
   f.click(f.$('#bookCta101'));
   await sleep(200);
@@ -227,7 +227,7 @@ function passState(h) {
   F.dom.window.close();
 
   /* ── I. 선생님 카드 예약 버튼 경로도 같은 기본값 ──────────────── */
-  const T = await boot({ search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+  const T = await boot({ devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
   const t2 = bootedLogin(T.window, T.doc, 'customer');
   t2.click(t2.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(400);
@@ -242,7 +242,7 @@ function passState(h) {
   T.dom.window.close();
 
   /* ── J. 선생님 상세 시트 CTA 경로 ─────────────────────────────── */
-  const S = await boot({ search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+  const S = await boot({ devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
   const s2 = bootedLogin(S.window, S.doc, 'customer');
   s2.click(s2.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(400);
@@ -256,7 +256,7 @@ function passState(h) {
   S.dom.window.close();
 
   /* ── K. 무료 평가를 이미 쓴 시연 계정 — 1회권(90,000원)으로 연다 ── */
-  const U = await boot({});
+  const U = await boot({ devtools: true }); /* v155 · 예약·결제 게이트 — devtools 검증 모드 */
   const u = bootedLogin(U.window, U.doc, 'customer');
   u.click(u.$('#bookCta101'));
   await sleep(200);

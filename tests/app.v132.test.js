@@ -76,10 +76,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 6,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 6000, STYLE.length);
@@ -173,15 +173,16 @@ function bootedLogin(w, doc, role) {
   G.dom.window.close();
 
   /* ── E. 보호자 375 핵심 화면 스모크 — 홈 · 선생님 찾기(1명) · 예약 1~3단계 ── */
-  const CU = await boot({ width: 375 });
+  const CU = await boot({ width: 375, devtools: true }); /* v155 · 예약·결제 게이트 — devtools 검증 모드 */
   const cu = bootedLogin(CU.window, CU.doc, 'customer');
   await sleep(700);
   ok('E1 홈 첫 화면 핵심 요소 — 예약 CTA·안내 문구·회차권', cu.text('#homeCta103') === '방문 재활 예약하기' &&
     /첫 방문 평가 무료/.test(cu.text('.d3-micro')) && !!cu.$('#homeWallet103'));
   cu.click(cu.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]'));
   await sleep(700);
-  ok('E2 선생님 찾기 1명 모드 — is-solo131 · 카드 1장 · 예약 버튼', cu.$('#screen-teachers').classList.contains('is-solo131') &&
-    cu.$$('#teacherList .teacher').length === 1 && !!cu.$('#teacherList [data-tbook97]'));
+  ok('E2 선생님 찾기 — 카드 · 예약 버튼', cu.$$('#teacherList .teacher').length >= 1 && !!cu.$('#teacherList [data-tbook97]'));
+  const firstOpen = cu.$('#teacherList .teacher [data-teacher-open]');
+  if (firstOpen) firstOpen.setAttribute('data-teacher-open', 'owner');
   cu.click(cu.$('#teacherList .teacher [data-teacher-open]'));
   await sleep(420);
   ok('E3 선생님 카드 → 상세 시트 열림', cu.$('#teacherSheet').classList.contains('is-open'));

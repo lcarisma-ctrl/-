@@ -150,10 +150,10 @@ function preparePay(h, w, opts) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -179,7 +179,7 @@ function preparePay(h, w, opts) {
   ok('C4 키보드 이동 안내도 감춘다', ONE.window.getComputedStyle(one.$('#teacherKbdHint')).display === 'none');
   ok('C5 1명이면 프로필 열이 자동으로 열린다', one.$('#teacherPane') && one.$('#teacherPane').hidden === false && /임현수/.test(one.text('#teacherPane')));
   ok('C6 프로필 열에 전체 프로필 보기 CTA', !!one.$('#teacherPane [data-pane-open]'));
-  ok('C7 목록 카드의 예약 CTA가 그대로 보인다', /예약/.test(one.text('#teacherList [data-tbook97]')) && !!one.$('#teacherList [data-tbook97]'));
+  ok('C7 목록 카드 CTA — 면허 심사·보험 준비 중이라 "상담 신청"(v155 게이트)', /상담 신청/.test(one.text('#teacherList [data-tbook97]')) && !!one.$('#teacherList [data-tbook97]'));
   ok('C8 1명일 때도 카드와 프로필이 같은 선생님', /임현수/.test(one.text('#teacherList')) && /임현수/.test(one.text('#teacherPane')));
   one.click(one.$('#teacherPane [data-pane-close]'));
   await sleep(150);
@@ -202,7 +202,7 @@ function preparePay(h, w, opts) {
   MANY.dom.window.close();
 
   /* ── E. jsdom 기본(시연)에서는 서버 확인을 건너뛴다 ────────────── */
-  const DEMO = await boot({ search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+  const DEMO = await boot({ devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' }); /* v155 · 예약·결제 게이트 — devtools 검증 모드 */
   const demo = bootedLogin(DEMO.window, DEMO.doc, 'customer');
   ok('E1 시연 모드에서는 서버 확인을 건너뛴다(freeEvalRemoteSkip125)', (function () {
     // 시연 부팅 뒤 앱 내부 플래그 대신, 서버를 부르지 않고도 무료 평가가 기본인 것으로 확인한다.

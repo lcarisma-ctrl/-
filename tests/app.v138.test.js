@@ -10,7 +10,7 @@
  * 이 스위트가 고정하는 것
  *   · 버전 표기(v148) — meta·템플릿·마이페이지 푸터·설정 시트, 옛 표기(v138) 없음.
  *   · CSS 예산 — 540,153자(v138 540,176 − 23) · 여유 17,847(상한 558,000) ·
- *     @media 181 · 중괄호 5,683/5,683 · index.html 2,810,337 bytes(2,760KiB 상한 안).
+ *     @media 181 · 중괄호 5,690/5,690 · index.html 2,810,337 bytes(2,760KiB 상한 안).
  *   · 미사용 변수 재검증 — 감사는 CSS var() 만 세어 29개라 했지만, 그중 18개는 HTML/SVG 속성·JS 문자열의
  *     var() 로 실제 사용 중이고 4개는 기존 테스트 계약이 이름을 단언한다. 정말 미사용인 7개만 지웠다.
  *   · 모서리 토큰 — 10~14px → var(--r-sm)(12) · 15~18px → var(--r-md)(16) · 20~24px → var(--r-card)(22)
@@ -49,20 +49,20 @@ function lastToken(name) { /* 같은 :root 안 마지막(유효) 정의 */
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v138) 남지 않음', !/똑똑쌤 v138/.test(HTML) && !/똑똑쌤 v138/.test(TPL));
 
 /* ── B. CSS 예산·구조 ─────────────────────────────────────────── */
-ok('B1 CSS 538,435자(v139 540,153 − 392) · 상한 558,000 · 여유 19,565', STYLE.length === 538435 && 558000 - STYLE.length === 19565, STYLE.length);
-ok('B2 CSS 중괄호 균형 5,683/5,683', (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683,
+ok('B1 CSS 538,987자(v139 540,153 − 392) · 상한 558,000 · 여유 19,013', STYLE.length === 538987 && 558000 - STYLE.length === 19013, STYLE.length);
+ok('B2 CSS 중괄호 균형 5,690/5,690', (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690,
   [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
 ok('B3 @media 181개(≤180)', (STYLE.match(/@media/g) || []).length === 181, (STYLE.match(/@media/g) || []).length);
 (function () {
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('B4 index.html 2,732,603 bytes · 2,760KiB(2,826,240) 이하', bytes === 2732603 && bytes <= 2760 * 1024, bytes);
+  ok('B4 index.html 2,751,429 bytes · 2,760KiB(2,826,240) 이하', bytes === 2751429 && bytes <= 2760 * 1024, bytes);
 })();
 (function () {
   const i = STYLE.indexOf(':root{'); let d = 0, root = '';
@@ -150,7 +150,7 @@ ok('E4 첫 방문 평가 무료 기본 · 수케어 없음 · 비교하기 없�
   const lines = HTML.split('\n').filter((l) => l.includes('031-919-8577')).length;
   ok('E5 고객센터 번호 미변경 — 010 2회 / 031 27회(26줄)', a === 2 && b === 27 && lines === 26, [a, b, lines]);
 })();
-ok('E6 타이포 미변경(15px 승인 대기) — font-size 선언 1,580개 · --fs-13 13px 그대로', (STYLE.match(/font-size:/g) || []).length === 1541 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
+ok('E6 타이포 미변경(15px 승인 대기) — font-size 선언 1,580개 · --fs-13 13px 그대로', (STYLE.match(/font-size:/g) || []).length === 1542 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
 ok('E7 단일 파일 구조 · qa_gate 에 app.v138.test.js 등록(v137 도 유지)',
   fs.existsSync(path.join(ROOT, 'src', 'app.template.html')) && fs.existsSync(path.join(ROOT, 'index.html')) &&
   /"app\.v138\.test\.js"/.test(QAGATE) && /"app\.v137\.test\.js"/.test(QAGATE));

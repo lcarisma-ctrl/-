@@ -67,7 +67,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v154">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v155">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
   ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /031-919-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));
@@ -102,7 +102,7 @@ async function run() {
   ok('V80-20 규칙 페이지 열림', A.doc.body.classList.contains('rules-open') && !a.$('#rulesSheet').hidden);
   const rt = a.text('#rulesBody');
   ok('V80-21 첫 줄 숨은 비용 없음', /숨은 비용은 없습니다/.test(rt));
-  ok('V80-22 가격표·고정 수수료·평가 무료(live 판매 1·10회권)', /90,000원/.test(rt) && /900,000원/.test(rt) && !/360,000원/.test(rt) && !/720,000원/.test(rt) && /고정 15,000원/.test(rt) && /평생 1회 무료/.test(rt));
+  ok('V80-22 가격표·평가 무료(live 판매 1·10회권) — 내부 수수료 문구 없음', /90,000원/.test(rt) && /900,000원/.test(rt) && !/360,000원/.test(rt) && !/720,000원/.test(rt) && !/고정 15,000원/.test(rt) && !/수수료/.test(rt) && /평생 1회 무료/.test(rt));
   ok('V80-23 포인트·단골·노쇼·교체·환불 규칙', /포인트/.test(rt) && /단골/.test(rt) && /노쇼/.test(rt) && /교체/.test(rt) && /환불/.test(rt));
   ok('V80-24 노출 순서 원칙(가격 미반영)', /노출 순서는 가격이 아니라 재구매율·완주율·권역 일치/.test(rt));
   ok('V80-25 인쇄·공유 버튼', !!a.$('#rulesPrint') && !!a.$('#rulesShare'));

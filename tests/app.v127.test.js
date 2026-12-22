@@ -42,6 +42,7 @@ function makeDom(o) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(w) {
+      if (o.devtools) w.__TT_DEVTOOLS__ = true;
       w.matchMedia = (q) => ({ media: q, matches: !!(o.wide && /min-width:\s*1280px/.test(q)), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.width) {
         Object.defineProperty(w, 'innerWidth', { value: o.width, configurable: true, writable: true });
@@ -75,10 +76,10 @@ function bootedLogin(w, doc, role) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -131,7 +132,7 @@ function bootedLogin(w, doc, role) {
   ok('E3 하단 고정 CTA(#bookCta101 방문 예약하기)는 그대로', /<button class="btn btn-navy" type="button" id="bookCta101">방문 예약하기<\/button>/.test(HTML));
   ok('E4 옛 마크업 호환 핸들러 분기는 남아 있다', /t\.closest\('#bookCta101'\) \|\| t\.closest\('#bookNew101'\) \|\| t\.closest\('#bookDayCta101'\)/.test(HTML));
 
-  const E = await boot({ width: 390 });
+  const E = await boot({ width: 390, devtools: true }); /* v155 · 예약·결제 게이트 — devtools 검증 모드 */
   const e = bootedLogin(E.window, E.doc, 'customer');
   await sleep(120);
   E.window.__ttokNav.go('booking');

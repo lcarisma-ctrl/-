@@ -33,14 +33,14 @@ function ok(name, cond, extra) {
 }
 
 /* ── A. 버전 표기 ─────────────────────────────────────────────── */
-ok('A1 meta v148', /<meta name="app-version" content="v154">/.test(HTML));
-ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+ok('A1 meta v148', /<meta name="app-version" content="v155">/.test(HTML));
+ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 ok('A5 화면에 옛 표기(똑똑쌤 v136) 남지 않음', !/똑똑쌤 v136/.test(HTML) && !/똑똑쌤 v136/.test(TPL));
 
 /* ── B. CSS 예산·라이트 단일·--divider (v56 D1 복구) ──────────────── */
-ok('B1 CSS 예산 — v147 538,435자(v139 540,153 − 392 · 상한 558,000 · 여유 19,565)', STYLE.length === 538435 && STYLE.length <= 558000, STYLE.length);
+ok('B1 CSS 예산 — v147 538,987자(v139 540,153 − 392 · 상한 558,000 · 여유 19,013)', STYLE.length === 538987 && STYLE.length <= 558000, STYLE.length);
 ok('B2 CSS 중괄호 균형', (STYLE.match(/\{/g) || []).length === (STYLE.match(/\}/g) || []).length);
 ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
 (function () {

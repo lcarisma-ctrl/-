@@ -77,7 +77,7 @@ async function run() {
   const M = w.__ttokttokModel;
 
   /* ── 0) 버전·부팅 ───────────────────────────────────────────── */
-  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v154',
+  ok('A1 meta(현재 빌드)', (doc.querySelector('meta[name="app-version"]') || {}).content === 'v155',
     (doc.querySelector('meta[name="app-version"]') || {}).content);
   ok('A2 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   ok('A3 손짓 훅 v42', !!w.__ttokttokGesture && w.__ttokttokGesture.version === 'v42',
@@ -147,8 +147,8 @@ async function run() {
     /5회 \/ 8회/.test(textOf(doc, '#homeSummaryPass')) && /2027\.01\.27/.test(textOf(doc, '#homeSummaryPass')) &&
     /8회권/.test(textOf(doc, '#homePassCount') + textOf(doc, '#homePassRows')),
     textOf(doc, '#homeSummaryPass'));
-  ok('A21 회차권 안내 문구 유지(1·4·8·12회권)', /1회권/.test(textOf(doc, '#homeSummaryPass')) &&
-    /12회권/.test(textOf(doc, '#homeSummaryPass')));
+  ok('A21 회차권 안내 문구 유지(1·10회권)', /1회권/.test(textOf(doc, '#homeSummaryPass')) &&
+    /10회권/.test(textOf(doc, '#homeSummaryPass')));
   ok('A22 최근 4주 카드(방문 횟수·재평가)', /최근 4주 방문/.test(textOf(doc, '#homeSummaryReport')) &&
     /재평가/.test(textOf(doc, '#homeSummaryReport')) && /최근 4주 방문 2회/.test(textOf(doc, '#homeReportRange')),
     textOf(doc, '#homeReportRange'));

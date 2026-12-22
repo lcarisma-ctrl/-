@@ -33,7 +33,7 @@ function ok(name, cond, extra) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function makeDom() {
+function makeDom(o) {
   const st = { errors: [] };
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) st.errors.push(e.message); });
@@ -47,13 +47,14 @@ function makeDom() {
       window.fetch = function () { return Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve('{"ok":true}'), json: () => Promise.resolve({ ok: true }) }); };
       window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
       window.scrollTo = function () {};
+      if (o && o.devtools) window.__TT_DEVTOOLS__ = true;
       if (window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = function () {};
     }
   });
   return { dom, window: dom.window, doc: dom.window.document, st };
 }
-async function boot() {
-  const ctx = makeDom();
+async function boot(o) {
+  const ctx = makeDom(o);
   const until = Date.now() + 40000;
   while (!ctx.window.__ttokttokBooted && Date.now() < until) await sleep(30);
   await sleep(300);
@@ -71,27 +72,27 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v154', /<meta name="app-version" content="v154">/.test(HTML) && /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v154', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML) && /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v154', /<meta name="app-version" content="v155">/.test(HTML) && /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v154', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML) && /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v153) 없음', !/똑똑쌤 v153/.test(HTML) && !/content="v153"/.test(TPL));
-  ok('A4 CSS 538,435자 · 여유 19,565(≥12,000) · 중괄호 5,683 · @media 181 · 글자 선언 1,541 · 모서리 866/666',
-    STYLE.length === 538435 && 558000 - STYLE.length === 19565 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5683 && (STYLE.match(/\}/g) || []).length === 5683 &&
-    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1541 &&
+  ok('A4 CSS 538,987자 · 여유 19,013(≥12,000) · 중괄호 5,690 · @media 181 · 글자 선언 1,542 · 모서리 866/666',
+    STYLE.length === 538987 && 558000 - STYLE.length === 19013 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5690 && (STYLE.match(/\}/g) || []).length === 5690 &&
+    (STYLE.match(/@media/g) || []).length === 181 && (STYLE.match(/font-size:/g) || []).length === 1542 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 866 && ((STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length) === 666, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,732,603 bytes — 2,760KiB(2,826,240) 이하 · 여유 93,637(≥30,000)',
-    bytes === 2732603 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 93637 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v153(2,731,224) 대비 1,379 bytes 증가(상품 구매 카드 정돈·10회권 gating) — 예산 여유 유지', bytes - 2731224 === 1379, bytes - 2731224);
+  ok('A5 index.html 2,751,429 bytes — 2,760KiB(2,826,240) 이하 · 여유 74,811(≥30,000)',
+    bytes === 2751429 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 74811 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 v154(2,732,603) 대비 18,826 bytes 증가(상품 구매 카드 정돈·10회권 gating) — 예산 여유 유지', bytes - 2732603 === 18826, bytes - 2731224);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
   ok('A8 호칭 — 똑똑쌤 앱 작업치료사 유지(26+) · 물리치료사 37+ · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && (HTML.match(/물리치료사/g) || []).length >= 37 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
-  ok('A9 CSS 주석 95개(v154 1 추가) · v154~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 95 && /\/\* v154 · 상품 구매 카드/.test(STYLE) && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
+  ok('A9 CSS 주석 96개(v154 1 추가) · v154~v147 규칙 주석 유지', (STYLE.match(/\/\*/g) || []).length === 96 && /\/\* v154 · 상품 구매 카드/.test(STYLE) && /\/\* v153 · 상품 화면 바닥 여백/.test(STYLE) && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
     /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
   ok('A10 qa_gate JSDOM_SUITES에 v154 등록', /"app\.v154\.test\.js"/.test(QAGATE));
-  ok('A11 JS 주석 마커 715개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 715 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
+  ok('A11 JS 주석 마커 733개(≤750) · https:// 34곳 이상 유지', (HTML.match(/\/\*/g) || []).length === 733 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
   ok('A12 운영시간 문구 5곳 그대로(대표님 결정 대기)', (HTML.match(/운영시간|09:00|18:00|평일/g) || []).length > 0);
   (function () {
     const defs = new Set((STYLE.match(/--[A-Za-z0-9_-]+\s*:/g) || []).map((x) => x.replace(/\s*:$/, '')));
@@ -133,9 +134,10 @@ function helpers(w, doc) {
   ok('B6 주 버튼·보조 버튼 터치 ≥44px — 주 54(.p101-buy .btn min 52) · 보조 52(전역 #screen-product .p101-buy .btn{min-height:52px})',
     /#screen-product \.p101-buy \.btn\{min-height:52px\}/.test(STYLE) && /\.p101-buy \.btn\{width:100%;min-height:52px;border-radius:var\(--r-md\);font-size:var\(--fs-16\);font-weight:700\}/.test(STYLE));
 
-  /* ══ C. jsdom 동작 — 1회권 ↔ 10회권 · 클릭 경로 · 숨긴 버튼 핸들러 유지 ══ */
+  /* ══ C. jsdom 동작 — 1회권 ↔ 10회권 · 클릭 경로 · 숨긴 버튼 핸들러 유지 ══
+     (v155 · 예약·결제 게이트가 프로덕션에서는 상담 신청만 열므로, 이 흐름 계약은 devtools 검증 모드로 고정한다) */
   {
-    const W = await boot();
+    const W = await boot({ devtools: true });
     const w = helpers(W.window, W.doc);
     w.click(w.$('#entryGate [data-login="demo"]')); await sleep(260);
     W.window.__ttokNav.go('product'); await sleep(260);

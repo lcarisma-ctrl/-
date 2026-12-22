@@ -43,6 +43,7 @@ function makeDom(o) {
     virtualConsole: vc,
     pretendToBeVisual: true,
     beforeParse(w) {
+      if (o.devtools) w.__TT_DEVTOOLS__ = true;
       w.matchMedia = (q) => ({ media: q, matches: !!(o.wide && /min-width:\s*1280px/.test(q)), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
       if (o.width) {
         Object.defineProperty(w, 'innerWidth', { value: o.width, configurable: true, writable: true });
@@ -116,10 +117,10 @@ function preparePay(h, w) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v154', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v154">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v154</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v154 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v155', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v155">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v155</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v155 ·/.test(HTML));
 
   /* ── B. CSS 예산·정적 계약 ────────────────────────────────────── */
   ok('B1 CSS 상한 558,000 이하 · 여유 5,000자 이상', STYLE.length <= 558000 && 558000 - STYLE.length >= 5000, STYLE.length);
@@ -224,7 +225,7 @@ function preparePay(h, w) {
     /\.done-bridge129\{[^}]*background:var\(--blue-50\);border:1px solid var\(--blue-ring\)/.test(STYLE) &&
     /\.db129-btn\{[^}]*min-height:44px/.test(STYLE));
 
-  const B = await boot({ width: 390, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' });
+  const B = await boot({ width: 390, devtools: true, search: '?auth=demo&intro=0&skipTutorial=1&fresh=1' }); /* v155 · 예약·결제 게이트 — devtools 검증 모드 */
   const b = bootedLogin(B.window, B.doc, 'customer');
   await sleep(140);
   ok('E8 처음에는 브릿지 숨김', b.$('#doneBridge129').hidden === true);

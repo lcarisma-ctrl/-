@@ -176,6 +176,7 @@ def run():
         browser = p.chromium.launch(args=["--no-sandbox", "--allow-file-access-from-files", "--font-render-hinting=none"])
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="ko-KR")
         page = ctx.new_page()
+        page.add_init_script("try{window.__TT_DEVTOOLS__=true;}catch(e){}")  # v155 · 예약·결제 게이트 뒤 예약 화면 스캔(검증 모드)
         page.goto(URL)
         page.wait_for_function("window.__ttokttokBooted === true", timeout=8000)
         page.wait_for_timeout(400)

@@ -1,0 +1,115 @@
+{
+ "version": "v155",
+ "ok": true,
+ "errors": [],
+ "checks": {
+  "biz": {
+   "text": "상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 사업장 경기도 파주시 와석순환로515번길 10 · 문의 031-919-8577 lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)",
+   "masked": true
+  },
+  "region": {
+   "고양시 일산동구": {
+    "text": "바로 매칭 가능 바로 매칭 가능 지역입니다 경기 고양시 일산동구 · 선생님 1명 활동중 이 지역 선생님 보기",
+    "ready": true,
+    "recruiting": false
+   },
+   "파주시": {
+    "text": "바로 매칭 가능 바로 매칭 가능 지역입니다 경기 파주시 · 선생님 1명 활동중 이 지역 선생님 보기",
+    "ready": true,
+    "recruiting": false
+   },
+   "성남시 분당구": {
+    "text": "선생님 모집 중 경기 성남시 분당구 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+    "ready": false,
+    "recruiting": true
+   },
+   "용인시 수지구": {
+    "text": "선생님 모집 중 경기 용인시 수지구 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+    "ready": false,
+    "recruiting": true
+   },
+   "수원시 영통구": {
+    "text": "선생님 모집 중 경기 수원시 영통구 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+    "ready": false,
+    "recruiting": true
+   },
+   "부천시": {
+    "text": "선생님 모집 중 경기 부천시 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+    "ready": false,
+    "recruiting": true
+   },
+   "남양주시": {
+    "text": "선생님 모집 중 경기 남양주시 선생님 모집 중이에요 지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요. 매칭 소식을 알려드릴까요? 매칭 소식 신청하기",
+    "ready": false,
+    "recruiting": true
+   }
+  },
+  "teacher": {
+   "cardBtn": "상담 신청",
+   "pending": true,
+   "insurance": true,
+   "gateNote": true
+  },
+  "product": {
+   "btn": "상담 신청 · 오픈 알림 받기",
+   "fine": "결제 전 예약 1~4단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.",
+   "note": true,
+   "sum": "900,000원"
+  },
+  "consult": {
+   "opened": true,
+   "sent": {
+    "btn": "상담 신청 완료",
+    "notices": [
+     "consult155|01012345678"
+    ]
+   }
+  },
+  "overlay": {
+   "sheetOpen": false,
+   "pe": "auto",
+   "op": "1",
+   "clicked": true,
+   "totalHidden": true
+  },
+  "home": {
+   "notice": true,
+   "hasSeed": false,
+   "head": "지금은 상담 신청만 받고 있어요 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 지금은 상담 신청·오픈 알림만 받아요. 상담 신청 · 오픈 알림 받기 가입 없이 둘러보기 우리 집 근처 재활 선생님 면허를 확인한 선생님이 방문 60분 · 첫 평가 무료 가입 없이 결제까지 1:1 방문 운동 60분 지도 지역·불편한 곳·방문 시간만 고르면 1분이면 끝나요. 이름과 연락처만 넣고 비회원으로 결제할 수 있어요. 상담 신청 · 오픈 알림 받기 상담 신청하기 지금 방문하는 선생님 전체 보기 지금 배정 가능한 선생님만 보여 드"
+  },
+  "budget": {
+   "css": 538987,
+   "cssHeadroom": 19013,
+   "bytes": 2751429,
+   "headroom": 74811,
+   "braces": 5690,
+   "media": 181,
+   "fontSize": 1542,
+   "phone_010": 2,
+   "phone_031": 27,
+   "masked_111": 0,
+   "old_daumcdn": 0,
+   "new_kakao": 1
+  }
+ },
+ "verdict": {
+  "errors": 0,
+  "biz_masked": true,
+  "region_ready_only_goyang_paju": true,
+  "teacher_gate": true,
+  "product_gate": true,
+  "consult": true,
+  "overlay": true,
+  "home_clean": true,
+  "budget": true
+ },
+ "shots": [
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_01_gate_biz_masked.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_02_region_modal.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_03_teacher_pending_consult.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_04_product_p10.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_06_consult_sheet.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_05_book_closed_clickable.png",
+  "/workspace/work/ttokttok-v80/downloads/v155-shot/v155_390_07_home_gate_notice.png"
+ ]
+}
