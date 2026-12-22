@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허를 확인한 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v157">
+<meta name="app-version" content="v158">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -177,6 +177,18 @@ body.mode-guest #mpGuestGuide{display:block}
 #gateSheet.auth64 .auth64-panel{background:var(--surface)!important}
 .notif-guest-empty{padding:24px 12px;text-align:center;color:var(--text-muted);font-size:var(--fs-13h);line-height:1.6;margin:0}
 #gateSheet.auth64 .su-note,#gateSheet.auth64 #suSwitchLead144{color:var(--su-sub)}
+/* v158 · 상담 시트 PC 첫 줄 × 가림 해소 · 지역 선택 · 카카오 상담 · 선생님 FAQ */
+@media(min-width:1024px){#consult155Sheet .sheet-scroll{padding-top:64px}}
+#consult155Desc{margin-top:18px}
+.c158-region{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:380px){.c158-region{grid-template-columns:1fr}}
+#consult155RegionNote{margin-top:6px;line-height:1.5}
+#consult155RegionNote.is-ok{color:var(--ink-teal);font-weight:700}
+#consult155Kakao{background:var(--kakao)!important;border-color:var(--kakao)!important;color:var(--on-kakao)!important;text-decoration:none}
+.tpfaq158-item{border-top:1px solid var(--line-2);padding:12px 0}
+.tpfaq158-item:first-child{border-top:0}
+.tpfaq158-q{font-weight:800;color:var(--ink);margin:0 0 4px}
+.tpfaq158-a{font-size:var(--fs-13h);color:var(--text-muted);margin:0;line-height:1.6}
 </style>
 <body>
 <style id="demo156Style">
@@ -629,9 +641,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
 
         <section class="card g68-eval" aria-labelledby="guestEvalTitle">
-          <span class="g68-pill" id="g68Pill157">가입 없이 결제까지</span>
+          <span class="g68-pill" id="g68Pill157" data-gate-open-text="가입 없이 결제까지">지금은 상담 신청만 받아요</span>
           <h2 id="guestEvalTitle">1:1 방문 운동 60분 지도</h2>
-          <p id="g68EvalDesc157">지역·불편한 곳·방문 시간만 고르면 1분이면 끝나요. 이름과 연락처만 넣고 비회원으로 결제할 수 있어요.</p>
+          <p id="g68EvalDesc157" data-gate-open-text="지역·불편한 곳·방문 시간만 고르면 1분이면 끝나요. 이름과 연락처만 넣고 비회원으로 결제할 수 있어요.">지역·불편한 곳만 남기면 상담 신청이 끝나요. 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.</p>
           <button class="btn btn-navy" type="button" data-book="p1">1:1 방문 운동 예약 · 90,000원</button>
           <button class="btn btn-ghost btn-sm g68-sub-btn" type="button" data-book="eval">1:1 방문 평가 무료로 예약하기</button>
         </section>
@@ -1531,7 +1543,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1995,6 +2007,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="sec-link" type="button" data-partner="edit">지원서 수정</button>
         </div>
         <div class="list" id="tpDocsList"></div>
+        <div class="card mt-10" id="tpInsure158">
+          <div class="sum-row"><span>배상책임보험</span><b>회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용</b></div>
+          <p class="fine mt-6">회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.</p>
+        </div>
       </section>
       </div>
       <div class="tt46-col">
@@ -2022,6 +2038,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="list-item" type="button" data-open-rules>
             <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
             <span class="li-main"><b>요금 · 이용 규칙</b><span>수수료 고정 15,000원 · 포인트 · 노쇼·교체 규칙</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </button>
+          <button class="list-item" type="button" id="tpFaq158Btn">
+            <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span>
+            <span class="li-main"><b>선생님 자주 묻는 질문</b><span>배상책임보험 · 수수료·정산 · 면허 심사</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
           <button class="list-item" type="button" data-tut-open>
@@ -2168,7 +2189,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-ghost" type="button" id="p94MemberBook">회원으로 예약하기</button>
           <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10" hidden>10회권 구매</button>
         </div>
-        <p class="p94-fine" id="p94GateNote155" hidden>지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림을 남기면 준비되는 대로 먼저 연락드려요.</p>
+        <p class="p94-fine" id="p94GateNote155" hidden>지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.</p>
         <p class="p94-fine" id="p94Fine154">결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
       </div>
     </section>
@@ -2190,11 +2211,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="step-dot" type="button" data-pstep="4" aria-label="4단계 서류·단가"><b>4</b><span>서류·단가</span></button>
         </div>
         <div class="wiz-progress" aria-hidden="true"><span id="partnerProgress"></span></div>
+        <div class="card mt-12" id="partnerInsure158">
+          <div class="sum-row"><span>배상책임보험</span><b>회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용</b></div>
+          <p class="fine mt-6">회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.</p>
+          <button class="sec-link mt-6" type="button" id="partnerFaq158Btn">선생님 FAQ 자세히 보기</button>
+        </div>
 
         
         <div class="wstep is-active" id="pstep-1">
           <p class="wstep-title">기본 정보</p>
           <p class="wstep-sub">본인 확인에 사용할 정보를 입력해 주세요.</p>
+          <p class="fine wstep-insure158">배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>
           <div class="form">
             <div class="w95-two">
               <div class="field" id="f-pName">
@@ -2223,6 +2250,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="wstep" id="pstep-2">
           <p class="wstep-title">활동 지역</p>
           <p class="wstep-sub">방문이 가능한 지역을 최대 3곳까지 선택해 주세요. 시·도는 여러 곳을 고를 수 있어요.</p>
+          <p class="fine wstep-insure158">배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>
           <div class="form">
             
             <div class="field" id="f-pProvince">
@@ -2275,6 +2303,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="wstep" id="pstep-3">
           <p class="wstep-title">면허 · 경력</p>
           <p class="wstep-sub">국가면허 정보와 임상 경력을 입력해 주세요. 면허 진위는 심사 단계에서 확인해요.</p>
+          <p class="fine wstep-insure158">배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>
           <div class="form">
             <p class="fine" style="margin:0 0 2px">주민등록번호·건강정보는 받지 않아요. 계좌·정산 정보는 계약 단계에서 따로 받아요.</p>
             <div class="field" id="f-pLicense">
@@ -2339,6 +2368,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="wstep" id="pstep-4">
           <p class="wstep-title">서류 · 희망 단가</p>
           <p class="wstep-sub">심사에 필요한 서류 4종을 모두 확인해 주세요. 접수한 서류는 심사 단계에서 확인해요.</p>
+          <p class="fine wstep-insure158">배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>
           <div class="form">
             <div class="field" id="f-pRate">
               <label for="pRate">희망 단가 <span class="hint">참고</span></label>
@@ -3786,20 +3816,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-consult155-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="consult155Title">지금은 상담 신청만 받고 있어요</h2>
-      <p class="sheet-desc" id="consult155Desc">선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 바로 상담이 필요하면 전화 상담을 이용해 주세요.</p>
+      <p class="sheet-desc" id="consult155Desc">선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 전화 또는 카카오톡 채널로 도와드려요.</p>
       <div class="sheet-quiet mt-10" id="consult155Ctx" hidden></div>
       <div class="promise-card mt-12" id="consult155Why">
         <div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span><div><b>면허 확인 선생님</b><p>국가면허와 경력 확인을 마친 선생님만 예약·결제를 열어요.</p></div></div>
-        <div class="promise-row"><span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>상담은 전화로 바로</b><p>준비 현황과 오픈 일정은 전화 상담으로 바로 안내해 드려요.</p></div></div>
+        <div class="promise-row"><span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>상담은 전화로 바로</b><p>준비 현황과 오픈 일정은 전화 상담이나 카카오톡 채널로 바로 안내해 드려요.</p></div></div>
+        <div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span><div><b>카카오톡 상담도 바로</b><p>카카오톡 채널 1:1 채팅으로도 같은 안내를 받을 수 있어요.</p></div></div>
       </div>
-      <div class="field mt-14" id="f-consult155Phone">
+      <div class="field mt-14" id="f-consult155Region">
+        <label for="consult155Province">방문 희망 지역 <span class="hint">선택</span></label>
+        <div class="c158-region">
+          <select class="input" id="consult155Province" aria-label="방문 희망 시·도"><option value="">시·도 선택</option></select>
+          <select class="input" id="consult155District" aria-label="방문 희망 시·군·구" disabled><option value="">시·군·구 선택</option></select>
+        </div>
+        <p class="fine" id="consult155RegionNote" role="status" aria-live="polite">시·도를 고르면 지금 바로 매칭 가능한 지역인지 알려드려요.</p>
+      </div>
+      <div class="field mt-10" id="f-consult155Phone">
         <label for="consult155Phone">연락처 <span class="req-mark">*</span></label>
         <input class="input" id="consult155Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" placeholder="010-0000-0000">
         <p class="err" id="consult155PhoneErr" role="alert">연락처를 정확히 입력해 주세요.</p>
       </div>
       <button class="btn btn-navy" type="button" id="consult155Send">상담 신청 남기기</button>
       <button class="btn btn-outline mt-8" type="button" id="consult155Call">전화로 상담하기</button>
-      <p class="sheet-note" id="consult155Note">남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 전화 상담을 이용해 주세요.</p>
+      <a class="btn btn-outline mt-8" id="consult155Kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 상담하기</a>
+      <p class="sheet-note" id="consult155Note">남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 전화 상담 또는 카카오톡 채널로 상담해 주세요.</p>
     </div>
   </div>
 </div>
@@ -4425,6 +4465,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 </div>
 
 
+<div class="sheet-backdrop" id="tpFaq158Sheet" role="dialog" aria-modal="true" aria-labelledby="tpFaq158Title">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-tpfaq158-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <h2 class="sheet-title" id="tpFaq158Title">선생님 자주 묻는 질문</h2>
+      <p class="sheet-desc">지원·활동 전에 자주 묻는 내용을 모았어요.</p>
+      <div class="mt-14" id="tpFaq158List">
+        <div class="tpfaq158-item" id="tpFaq158Insure"><p class="tpfaq158-q">배상책임보험은 누가 가입하나요?</p><p class="tpfaq158-a">회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요. 초기는 연 단위 소규모 단체보험으로 운영해요.</p></div>
+        <div class="tpfaq158-item"><p class="tpfaq158-q">수수료와 정산은 어떻게 계산되나요?</p><p class="tpfaq158-a">고객 결제 90,000원 = 선생님 지급 70,000원 + 플랫폼 수수료 15,000원 + 운영·결제 5,000원입니다. 회차 완료 D+3 정산 확정, 월 2회(15일·말일) 지급이에요.</p></div>
+        <div class="tpfaq158-item"><p class="tpfaq158-q">면허·서류 심사는 어떻게 하나요?</p><p class="tpfaq158-a">면허증 사본·경력증명서·범죄경력조회 동의서·신분증 사본 4종을 확인하고, 면허 진위는 한국보건의료인국가시험원 조회와 보건복지부 면허 신고 기록으로 대조해요. 영업일 기준 2~3일 안에 결과를 안내해요.</p></div>
+        <div class="tpfaq158-item"><p class="tpfaq158-q">활동 지역은 어디까지 가능한가요?</p><p class="tpfaq158-a">지원은 고양시 전체·파주시로 받아요. 고객 방문 매칭은 지금 고양시 일산동구·파주시에서 바로 가능해요.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-backdrop" id="roleSheet" role="dialog" aria-modal="true" aria-labelledby="roleTitle">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
@@ -4636,7 +4693,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v157 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v158 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4897,7 +4954,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v157', updatedAt: '2026-12-22', visitMinutes: 60,
+      version: 'v158', updatedAt: '2026-12-22', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 60000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -4960,7 +5017,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, patch);
-      next.version = 'v157'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v158'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -12495,6 +12552,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (name === 'booking') { try { if (window.__ttokttokBook86) window.__ttokttokBook86.apply(); } catch (e) {} try { renderBookCal101(); } catch (e) {} }
     if (name === 'teachers') { renderTeachers(); try { maybeRequestGps(); } catch (e) {} try { TT97.cond(); } catch (e) {} }
     if (name === 'chat') { try { TT97.people(); } catch (e) {} }
+    try { if (name === 'product') applyP101Pick158(p101Pick148 === 'p10'); } catch (eP158) {}
     try { syncFab94(name); } catch (e) {}
     if (name === 'admin') renderAdmin();
     if (name === 'tp-home' || name === 'tp-schedule' || name === 'tp-journal' || name === 'tp-settle' || name === 'tp-mypage') { renderPartner(); try { TT97.tpHead(); } catch (e) {} }
@@ -12909,9 +12967,49 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!TT_INSURANCE_READY155) return '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.';
     return '선생님 면허 심사가 끝나면 예약·결제를 열어요.';
   }
-  var GATE155_FINE = '지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림을 남기면 준비되는 대로 먼저 연락드려요.';
+  var GATE155_FINE = '지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.';
   function consult155Done() {
     try { return regionNotices().some(function (k) { return String(k).indexOf('consult155|') === 0; }); } catch (e) { return false; }
+  }
+  function syncConsultRegion158() {
+    var prov = document.getElementById('consult155Province');
+    var dist = document.getElementById('consult155District');
+    var note = document.getElementById('consult155RegionNote');
+    if (!prov || !dist || !note) return;
+    var p = prov.value || '';
+    if (!p) {
+      dist.innerHTML = '<option value="">시·군·구 선택</option>'; dist.disabled = true;
+      note.classList.remove('is-ok');
+      note.textContent = '시·도를 고르면 지금 바로 매칭 가능한 지역인지 알려드려요.';
+      return;
+    }
+    var opts = (typeof REGIONS !== 'undefined' && REGIONS[p]) ? REGIONS[p] : [];
+    if (dist.getAttribute('data-prov158') !== p) {
+      var keep = dist.value;
+      dist.innerHTML = '<option value="">시·군·구 선택</option>';
+      opts.forEach(function (d) { var o = document.createElement('option'); o.value = d; o.textContent = d; dist.appendChild(o); });
+      dist.setAttribute('data-prov158', p);
+      dist.disabled = false;
+      if (keep && opts.indexOf(keep) !== -1) dist.value = keep;
+    }
+    var d = dist.value || '';
+    note.classList.remove('is-ok');
+    if (!d) { note.textContent = p + ' 시·군·구까지 골라 주세요.'; return; }
+    var r = null; try { r = regionMatch(p, d); } catch (eR) { r = null; }
+    if (r && r.available) {
+      note.classList.add('is-ok');
+      note.textContent = p + ' ' + d + ' — 지금 바로 매칭 가능한 지역이에요. 준비 현황은 전화나 카카오톡 상담으로 안내해 드려요.';
+    } else {
+      note.textContent = p + ' ' + d + ' — 지금은 선생님 모집 중이에요. 전화나 카카오톡 상담으로 준비 현황을 안내해 드려요.';
+    }
+  }
+  function initConsultRegion158() {
+    var prov = document.getElementById('consult155Province');
+    if (!prov) return;
+    if (prov.options.length <= 1 && typeof PROVINCES !== 'undefined') {
+      PROVINCES.forEach(function (p) { var o = document.createElement('option'); o.value = p; o.textContent = p; prov.appendChild(o); });
+    }
+    syncConsultRegion158();
   }
   function openConsult155(ctx) {
     var sh = document.getElementById('consult155Sheet');
@@ -12920,7 +13018,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (ph && !ph.value) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
     var fld = document.getElementById('f-consult155Phone'); if (fld) fld.classList.remove('is-error');
     var desc = document.getElementById('consult155Desc');
-    if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 이 기기에만 저장되고, 바로 상담이 필요하면 전화 상담을 이용해 주세요.';
+    if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 전화 또는 카카오톡 채널로 도와드려요.';
+    try { initConsultRegion158(); } catch (eR158) {}
     /* v157 · 프로필 시간 슬롯 등에서 넘어온 맥락(선생님·희망 시간)을 잃지 않게 시트 안에 남긴다 */
     var cx = document.getElementById('consult155Ctx');
     if (cx) {
@@ -12950,9 +13049,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     if (fld) fld.classList.remove('is-error');
     try { SafeStorage.setItem(PHONE_KEY, v); } catch (e2) {}
-    try { addNotice('consult155|' + digits(v)); } catch (e3) {}
+    var p158 = document.getElementById('consult155Province'), d158 = document.getElementById('consult155District');
+    var reg158 = ((p158 && p158.value) ? p158.value + ' ' : '') + ((d158 && d158.value) ? d158.value : '');
+    try { addNotice('consult155|' + digits(v) + (reg158 ? '|' + reg158 : '')); } catch (e3) {}
     var b = document.getElementById('consult155Send'); if (b) b.textContent = '상담 신청 완료';
-    toast('상담 신청을 이 기기에 남겨 두었어요. 구체적인 안내는 전화 상담으로 도와드려요.');
+    toast('연락처를 이 기기에만 저장했어요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.');
     try { window.__ttConsult155 = { open: true, sent: true, phone: v, at: Date.now() }; } catch (e4) {}
     return true;
   }
@@ -12975,7 +13076,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var gn = document.getElementById('homeGateNotice155');
     if (gn) gn.hidden = !closed;
     var gnt = document.getElementById('homeGateNoticeText155');
-    if (gnt) gnt.textContent = closed ? (bookGateReason155() + ' 지금은 상담 신청·오픈 알림만 받아요.') : '';
+    if (gnt) gnt.textContent = closed ? (bookGateReason155() + ' 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.') : '';
     var gp = document.getElementById('p94GateNote155');
     if (gp) gp.hidden = !closed;
     function setText(el, txt) {
@@ -13011,6 +13112,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $$('#guestHome [data-book="p1"]').forEach(function (el) { setText(el, '상담 신청 · 오픈 알림 받기'); });
     $$('#guestHome [data-book="eval"], #homeFirstVisitCard [data-book="eval"], .h82-card.is-primary[data-book="eval"]').forEach(function (el) { setText(el, '상담 신청하기'); });
     $$('[data-tbook97]').forEach(function (el) { setText(el, '상담 신청'); });
+    var gbt158 = document.querySelector('#guestBookBar .gb86-text');
+    if (gbt158) {
+      if (!gbt158.hasAttribute('data-gate-open-html')) gbt158.setAttribute('data-gate-open-html', gbt158.innerHTML);
+      if (closed) gbt158.innerHTML = '<b>비회원 상담 신청</b>지금은 예약·결제를 열기 전이라 상담 신청·오픈 알림만 받아요. 남긴 연락처는 이 기기에만 저장돼요.';
+      else gbt158.innerHTML = gbt158.getAttribute('data-gate-open-html');
+    }
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -13024,7 +13131,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { if (typeof openCallSheet === 'function') openCallSheet(); else location.href = 'tel:0319198577'; } catch (er2) { try { location.href = 'tel:0319198577'; } catch (er3) {} }
       return;
     }
+    if (t.closest('#tpFaq158Btn') || t.closest('#partnerFaq158Btn')) { e.preventDefault(); try { openSheetEl('#tpFaq158Sheet'); } catch (erF158) {} return; }
+    if (t.closest('[data-tpfaq158-close]') || t.id === 'tpFaq158Sheet') { e.preventDefault(); try { closeSheetEl('#tpFaq158Sheet'); } catch (erF158b) {} return; }
   }, true);
+  document.addEventListener('change', function (e) {
+    var t158 = e.target;
+    if (!t158 || !t158.id) return;
+    if (t158.id === 'consult155Province' || t158.id === 'consult155District') { try { syncConsultRegion158(); } catch (eR158c) {} }
+  });
 
   
   teachers.forEach(function (t) { t.licenseMasked = TtModel.maskLicenseNo(t.licenseNo); });
@@ -14317,7 +14431,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="t94-foot">' +
           '<span class="t94-price"><small>1회 60분</small><b>' + won(TT_FEES.get('consumerUnit', 90000)) + '</b></span>' +
           (slot
-            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + (TtModel.isVerified(t, 'license') ? ' 예약 가능' : ' 예약 접수') + '</span>'
+            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + (TtModel.isVerified(t, 'license') ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
             : '<span class="t94-now is-none">' + icon('calendar') + '3일 안 빈 시간 없음</span>') +
           '<button class="t97-book" type="button" data-tbook97="' + esc(t.id) + '"' + (slot ? '' : ' disabled aria-disabled="true"') + '>예약</button>' +
         '</div>' +
@@ -15352,7 +15466,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="t94-jump" role="group" aria-label="프로필 구역 바로가기">' +
         '<button type="button" data-ts94="teacherTrust90">자격 안내</button>' +
         '<button type="button" data-ts94="teacherReviews94">후기 ' + Number(t.reviews || 0) + '</button>' +
-        '<button type="button" data-ts94="teacherSlots94">' + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '예약 접수 시간') + '</button>' +
+        '<button type="button" data-ts94="teacherSlots94">' + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + '</button>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>금액과 회차권은 <b>예약 단계</b>에서 다시 확인해요.</span></div>' +
       profileNotice116(t) +
@@ -15371,9 +15485,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="sheet-block" id="as81SafetyBlock">' +
         '<p class="sheet-label">' + icon('shield-check') + '안전 · 자격 안내</p>' +
         '<div class="sum-row"><span>면허 확인</span><b>' + (TtModel.verificationOf(t).license === 'verified' ? '확인 완료 · ' + esc(t.license) : '심사 진행 중') + '</b></div>' +
-        '<div class="sum-row"><span>배상책임보험</span><b>가입 준비 중</b></div>' +
+        '<div class="sum-row"><span>배상책임보험</span><b>회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용</b></div>' +
         '<div class="sum-row"><span>치료 기록</span><b>매 회차 일지·사진 공유</b></div>' +
-        '<p class="sheet-note">면허 진위는 <a class="as81-link" href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">한국보건의료인국가시험원 자격·면허 조회</a>와 보건복지부 의료인 면허 신고 기록으로 확인합니다. 배상책임보험은 가입 즉시 이 화면에 표시합니다.</p>' +
+        '<p class="sheet-note">면허 진위는 <a class="as81-link" href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">한국보건의료인국가시험원 자격·면허 조회</a>와 보건복지부 의료인 면허 신고 기록으로 확인합니다. 배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>' +
       '</div>' +
       '<div class="sheet-block">' +
         '<p class="sheet-label">' + icon('shield-check') + '자격·면허</p>' +
@@ -15394,7 +15508,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p class="sheet-note">실제 방문 시간은 예약 단계에서 날짜를 골라 확정합니다.</p>' +
       '</div>' +
       '<div class="sheet-block" id="teacherSlots94">' +
-        '<p class="sheet-label">' + icon('calendar') + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '예약 접수 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
+        '<p class="sheet-label">' + icon('calendar') + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
         slotsBook94(t) +
         '<p class="sheet-note">' + (bookGateOpen155() ? '시간을 고르면 그 시간으로 예약을 준비해요. 주소만 확인하면 끝나요.' : '시간을 고르면 그 시간으로 상담 신청을 남길 수 있어요.') + '</p>' +
       '</div>' +
@@ -19810,9 +19924,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       firstAvailable: '2026-11-27',
       years: '18년',
       fields: ['뇌졸중·편마비', '보행·균형'],
-      province: '서울',
-      districts: ['강남구', '서초구', '송파구'],
-      currentDong: '서울 서초구 반포동',
+      province: '경기',
+      districts: ['고양시 일산동구', '파주시'],
+      currentDong: '파주시 야당동',
       days: ['월', '수', '금'],
       rate: 70000,
       docs: ['면허증 사본', '경력증명서', '범죄경력조회 동의', '신분증 사본'],
@@ -19820,14 +19934,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       approvedAt: '2026.10.18',
       settlement: { visits: 14, gross: 1260000, fee: 280000, net: 980000, due: '2026.11.30', month: '11월' },
       requests: [
-        { id: 'r1', patient: '김순자 님', symptom: '뇌졸중·신경계 재활', region: '서울 강남구 대치동', date: TtModel.mdSlashOf(nextIso(5)) + ' (' + TtModel.weekdayOf(nextIso(5)) + ')', time: '10:30', pass: '12회권', payout: 54444, ago: '12분 전' },
-        { id: 'r2', patient: '이만복 님', symptom: '무릎·고관절 수술 후', region: '서울 서초구 반포동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '4회권', payout: 62222, ago: '38분 전' }
+        { id: 'r1', patient: '김순자 님', symptom: '뇌졸중·신경계 재활', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(5)) + ' (' + TtModel.weekdayOf(nextIso(5)) + ')', time: '10:30', pass: '10회권', payout: 70000, ago: '12분 전' },
+        { id: 'r2', patient: '이만복 님', symptom: '무릎·고관절 수술 후', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '1회권', payout: 70000, ago: '38분 전' }
       ],
       schedule: [
-        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김순자 님', region: '서울 강남구 대치동', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '12회권 · 5회차', checked: false },
-        { id: 's2', patient: '박정호 님', region: '서울 서초구 반포동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '8회권 · 3회차', checked: false },
-        { id: 's3', patient: '최은자 님', region: '서울 송파구 잠실동', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '4회권 · 2회차', checked: false },
-        { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '서울 마포구 합정동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '8회권 · 6회차', checked: false }
+        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김순자 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 5회차', checked: false },
+        { id: 's2', patient: '박정호 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 3회차', checked: false },
+        { id: 's3', patient: '최은자 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 2회차', checked: false },
+        { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '10회권 · 6회차', checked: false }
       ],
       journals: [
         { id: 'jnl-2026-11-25-1', date: '2026.11.25', patient: '김순자 님', gait: '0.66', rom: '118', pain: 3, memo: '무릎 안쪽 붕괴 패턴 감소. 다음 회차 계단 훈련 추가.' },
@@ -21710,7 +21824,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<div class="settle-grid">' +
           '<div class="settle-cell"><b>' + s.visits + '회</b><span>완료 방문</span></div>' +
           '<div class="settle-cell"><b>' + s.gross.toLocaleString('ko-KR') + '</b><span>환자 결제 합계</span></div>' +
-          '<div class="settle-cell"><b>고정 15,000원</b><span>플랫폼 수수료 (+ 운영·결제 5,000원)</span></div>' +
+          '<div class="settle-cell"><b>-' + s.fee.toLocaleString('ko-KR') + '원</b><span>수수료·운영 · 회당 고정 15,000원 플랫폼 수수료 (+ 운영·결제 5,000원)</span></div>' +
         '</div>' +
         settleChartHtml() +
         
@@ -23038,7 +23152,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         ['경력', partner.years],
         ['활동 지역', partner.regionText || partnerRegionText() || (partner.province ? partner.province + ' ' + partner.districts.join('·') : '')],
         ['등급 수당(참고)', '등급은 서류·교육 확인 뒤 관리자 부여 · 인증·마스터 ' + won(TT_FEES.gradePayOf('master')) + ' · 일반 ' + won(TT_FEES.gradePayOf('standard')) + ' / 회 (관리자 설정) · 똑똑쌤 수수료 고정 ' + won(TT_FEES.get('platformFee')) + ' · 환자 결제액 ' + won(TT_FEES.get('consumerUnit')) + ' 정찰제'],
-        ['제출 서류', partner.docs.length + '종 접수']
+        ['제출 서류', partner.docs.length + '종 접수'],
+        ['배상책임보험', '회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용']
       ].map(function (r) { return '<div class="sum-row"><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('');
     }
     var title = $('#partnerDoneTitle');
@@ -24736,7 +24851,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var DIALOG_ORDER = ['#testConsole', '#rulesSheet', '#confirmSheet', '#leaveSheet117', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
-    '#consult155Sheet', '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
+    '#tpFaq158Sheet', '#consult155Sheet', '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
     '#accountSheet', '#roleSheet', '#settingsSheet', '#guideSheet', '#teacherSheet', '#gateSheet', '#regionSheet', '#tpPat103', '#assessSheet'];
   function topOpenDialog() {
     for (var i = 0; i < DIALOG_ORDER.length; i++) {
@@ -30254,6 +30369,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       a: '네. 맞지 않으면 1:1 문의로 <b>언제든 교체를 요청</b>할 수 있어요. 새 선생님이 배정될 때까지 남은 회차는 그대로 유지되고, 교체 때문에 추가 결제가 생기지 않아요.'
     },
     {
+      id: 'faq-insurance', cat: 'safety', keys: '배상책임보험 보험 가입 활동 시작',
+      q: '방문 중 사고는 보험으로 보장되나요?',
+      a: '똑똑쌤은 <b>배상책임보험</b>에 <b>회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다</b>. 선생님 개인 가입은 필요 없고, 승인된 선생님은 활동을 시작하기 전부터 보장받아요.'
+    },
+    {
       id: 'faq-safety', cat: 'safety', keys: '응급 다치면 119 안전',
       q: '방문 중 다치거나 몸이 나빠지면 어떻게 하나요?',
       a: '먼저 <b>119</b>에 연락하고, 이어서 똑똑쌤 고객센터(031-919-8577)로 알려 주세요. 앱의 <b>긴급 연락 · 안전 안내</b>에 응급 4단계와 연락처가 있어요. 선생님은 진단·처치가 아니라 운동 지도만 하고, 통증이 심해지면 병원 진료를 먼저 권해요.'
@@ -34570,7 +34690,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     
     function contractDocs() {
       return {
-        teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v157.1', items: [
+        teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v158.1', items: [
           '똑똑쌤은 회당 결제액 90,000원(부가세 포함) 중 등급별 수당(일반 60,000원 · 인증·마스터 70,000원, 관리자 설정값)을 지급하고, 플랫폼 수수료는 회당 15,000원 고정입니다. 환자 결제액은 등급과 무관하게 90,000원입니다.',
           '고객 결제 90,000원 = 선생님 지급(기본 70,000원) + 플랫폼 수수료 15,000원 + 운영·결제 5,000원입니다. 운영·세무·결제 비용 5,000원은 똑똑쌤이 부담합니다. 등급이 바뀌어도 이미 완료한 회차의 정산은 소급해 바뀌지 않습니다.',
           '정산은 회차 완료 D+3일에 확정되고, 매월 15일과 말일에 지급합니다.',
@@ -34580,7 +34700,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '환자 노쇼 시 이동·대기비 20,000원을 지급하고, 선생님 노쇼 시 해당 회차 수당은 0원이며 경고·배정 정지 기준을 따릅니다.',
           '치료 기록·사진은 고객 동의 범위에서 공유하며, 개인정보는 서비스 제공 목적 범위에서만 처리하고 계약 종료 시 관련 법령에 따라 보관·파기합니다.'
         ] },
-        guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '고객', version: 'v157.1', items: [
+        guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '고객', version: 'v158.1', items: [
           '방문재활 서비스는 1회 60분을 기준으로 하며, 회당 90,000원(부가세 포함)입니다.',
           '첫 1:1 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료입니다.',
           '치료 일지·사진·다음 방문 계획은 고객 동의 범위에서 공유하며, 동의는 언제든 철회할 수 있습니다.',
@@ -34910,7 +35030,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       slides.push(slideHtml('보유 회차권', left + '회', left > 0 ? '남음' : '', left > 0 ? '사용 가능' : '시작 전', left > 0 ? 'is-teal' : 'is-gray',
         left > 0 ? '앱 결제분 · 잔여 회차' : '첫 방문 평가로 시작해요', 'data-summary="pass"', '회차권 보기'));
       slides.push(slideHtml('안심하고 받으세요', '면허 확인', '', '안심', 'is-teal',
-        '배상책임보험 준비 중 · 매 회차 일지 공유', 'data-go="teachers"', '선생님 보기'));
+        '배상책임보험 회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용 · 매 회차 일지 공유', 'data-go="teachers"', '선생님 보기'));
       track.innerHTML = slides.join('');
       if (dots) {
         dots.innerHTML = slides.map(function (_, i) {
@@ -37318,7 +37438,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       { id: 'safety', label: '안전하게 진행되나요?',
         a: '똑똑쌤은 진단·처방을 하지 않는 비의료 건강관리 운동 서비스예요. 낙상·응급 상황 기준을 정해 두고, 위험하면 운동을 멈추고 고객님께 알려요.',
         subs: [
-          { label: '보험은 들어 있나요?', a: '배상책임보험 가입을 준비하고 있어요. 가입이 끝나면 앱에 표시해 드려요.' }
+          { label: '보험은 들어 있나요?', a: '회사(똑똑쌤)가 배상책임보험을 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' }
         ] }
     ] },
     { id: 'howto', label: '이용 방법', q: '앱 이용에서 어떤 점이 궁금하세요?', opts: [
@@ -38531,6 +38651,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   try { window.__ttokttokV97 = TT97; } catch (e) {}
 
   var p101Pick148 = 'p1';
+  /* v158 · 상품 선택(1회권/10회권) UI 를 한 곳에서 맞춘다 — 진입 경로(랜딩·홈)와 무관하게 금액·상품 정보·주 버튼이 선택과 같은지 보장 */
+  function applyP101Pick158(isP10) {
+    $$('#screen-product [data-p101-opt]').forEach(function (b) {
+      var on = b.getAttribute('data-p101-opt') === (isP10 ? 'p10' : 'p1');
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var sumEl = $('#p101Sum');
+    if (sumEl) sumEl.textContent = isP10 ? '900,000원' : '90,000원';
+    var passEl = $('#p97Pass');
+    if (passEl) passEl.classList.toggle('is-on', isP10);
+    var pb = document.querySelector('#screen-product .p94-price b');
+    if (pb) pb.textContent = isP10 ? '900,000원' : '90,000원';
+    var ps = document.querySelector('#screen-product .p94-price span');
+    if (ps) ps.textContent = isP10 ? 'VAT 포함 · 1회 60분 × 10회' : 'VAT 포함 · 1회 60분';
+    var pf = document.querySelector('#screen-product .p101-facts');
+    if (pf) pf.innerHTML = isP10
+      ? '가정 방문 · 이동비 0원<br>제공 기간 결제일로부터 90일 이내 10회 방문<br>취소·환불 방문 24시간 전 100% 환불'
+      : '가정 방문 · 이동비 0원<br>제공 기간 결제일로부터 90일 이내 1회 60분<br>취소·환불 방문 24시간 전 100% 환불';
+    var ip = $('#p101InfoPrice');
+    if (ip) ip.textContent = isP10 ? '900,000원 (VAT 포함)' : '90,000원 (VAT 포함)';
+    var it = $('#p101InfoTerm');
+    if (it) it.textContent = isP10 ? '결제일로부터 90일 이내 10회 방문 완료' : '결제일로부터 90일 이내 1회 60분 방문 완료';
+    var gb = $('#gateGuestBook93');
+    if (gb) gb.textContent = !bookGateOpen155() ? '상담 신청 · 오픈 알림 받기' : (isP10 ? '10회권 구매하기 · 900,000원' : '비회원으로 바로 예약 · 카드결제');
+    var buyBox = document.querySelector('#screen-product .p101-buy');
+    if (buyBox) buyBox.setAttribute('data-p101-pick', isP10 ? 'p10' : 'p1');
+    var fine = $('#p94Fine154');
+    if (fine) {
+      if (!bookGateOpen155()) { fine.hidden = true; }
+      else { fine.hidden = false; fine.textContent = isP10
+        ? '결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.'
+        : '결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.'; }
+    }
+  }
   /* v157 · 상품 선택 라디오(무료 평가·1회권·10회권 / #p101-opts) 화살표 키 이동 */
   (function bindPickArrows157() {
     function step(e, sel, rootSel) {
@@ -38568,44 +38723,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var opt = t.closest('[data-p101-opt]');
     if (opt) {
       e.preventDefault();
-      var optId = opt.getAttribute('data-p101-opt');
-      var isP10 = optId === 'p10';
-      p101Pick148 = isP10 ? 'p10' : 'p1';
-      $$('#screen-product [data-p101-opt]').forEach(function (b) {
-        var on = b === opt;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-checked', on ? 'true' : 'false');
-      });
-      var sumEl = $('#p101Sum');
-      if (sumEl) sumEl.textContent = isP10 ? '900,000원' : '90,000원';
-      var passEl = $('#p97Pass');
-      if (passEl) passEl.classList.toggle('is-on', isP10);
-      /* v148 · 10회권을 고르면 상단 금액·제공 기간·주 버튼도 10회권 기준으로 맞춘다 */
-      var pb = document.querySelector('#screen-product .p94-price b');
-      if (pb) pb.textContent = isP10 ? '900,000원' : '90,000원';
-      var ps = document.querySelector('#screen-product .p94-price span');
-      if (ps) ps.textContent = isP10 ? 'VAT 포함 · 1회 60분 × 10회' : 'VAT 포함 · 1회 60분';
-      var pf = document.querySelector('#screen-product .p101-facts');
-      if (pf) pf.innerHTML = isP10
-        ? '가정 방문 · 이동비 0원<br>제공 기간 결제일로부터 90일 이내 10회 방문<br>취소·환불 방문 24시간 전 100% 환불'
-        : '가정 방문 · 이동비 0원<br>제공 기간 결제일로부터 90일 이내 1회 60분<br>취소·환불 방문 24시간 전 100% 환불';
-      /* v152 · 상품 정보 펼침(금액·제공 기간)도 고른 회차권 기준으로 맞춘다 */
-      var ip = $('#p101InfoPrice');
-      if (ip) ip.textContent = isP10 ? '900,000원 (VAT 포함)' : '90,000원 (VAT 포함)';
-      var it = $('#p101InfoTerm');
-      if (it) it.textContent = isP10 ? '결제일로부터 90일 이내 10회 방문 완료' : '결제일로부터 90일 이내 1회 60분 방문 완료';
-      var gb = $('#gateGuestBook93');
-      if (gb) gb.textContent = !bookGateOpen155() ? '상담 신청 · 오픈 알림 받기' : (isP10 ? '10회권 구매하기 · 900,000원' : '비회원으로 바로 예약 · 카드결제');
-      /* v154 · 구매 카드 — 10회권을 고르면 같은 일을 하던 보조 버튼(#p94MemberBook·#p97BuyBottom)을 CSS로 숨겨 주 버튼 하나만 남긴다 */
-      var buyBox = document.querySelector('#screen-product .p101-buy');
-      if (buyBox) buyBox.setAttribute('data-p101-pick', isP10 ? 'p10' : 'p1');
-      var fine = $('#p94Fine154');
-      if (fine) {
-        if (!bookGateOpen155()) { fine.hidden = true; }
-        else { fine.hidden = false; fine.textContent = isP10
-          ? '결제 전 회차권 구매 시트에서 금액·사용 기간·결제 방법을 다시 보여 드려요.'
-          : '결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.'; }
-      }
+      p101Pick148 = opt.getAttribute('data-p101-opt') === 'p10' ? 'p10' : 'p1';
+      applyP101Pick158(p101Pick148 === 'p10');
       return;
     }
     if (t.closest('[data-buy97]')) { e.preventDefault(); TT97.openPass(); return; }
@@ -38809,7 +38928,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v157<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v158<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }

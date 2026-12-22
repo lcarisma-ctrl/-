@@ -4,8 +4,8 @@
  * 실행: cd tests && node --max-old-space-size=2600 app.v152.test.js
  *
  * 이 스위트가 고정하는 것
- *   · CSS 용량 — 뒤 규칙에 완전히 덮인 죽은 규칙 178개(13,272자) + 빈 @media 3개(75자) 제거 → 542,050자(여유 15,950 ≥ 12,000)
- *       렌더 영향 0 (computed style 11상태×2폭 대조 0건) · CSS 주석 98개·v14x~v151 규칙 주석 보존 · 빈 @media 0
+ *   · CSS 용량 — 뒤 규칙에 완전히 덮인 죽은 규칙 178개(13,272자) + 빈 @media 3개(75자) 제거 → 542,865자(여유 15,135 ≥ 12,000)
+ *       렌더 영향 0 (computed style 11상태×2폭 대조 0건) · CSS 주석 99개·v14x~v151 규칙 주석 보존 · 빈 @media 0
  *   · 성능 — 입력마다 문서 전체(7,400여 요소)를 다시 훑던 toucApplyAll(document) → 추가된 노드만(dirty queue + MutationObserver)
  *       · #homeSearch Enter keydown 중복 리스너 2개 → 1개(Enter 1번에 renderTeachers 2번 돌던 것 정리)
  *       · 실측 390px: 입력 처리 0.4~0.7ms · 디바운스 목록 갱신 ~184ms(180ms+4ms) · 시트 열기 10.1ms · Enter 6.6ms (4x 스로틀 포함)
@@ -79,27 +79,27 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v152', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v152', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
+  ok('A1 meta v152', /<meta name="app-version" content="v158">/.test(HTML) && /<meta name="app-version" content="v158">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v152', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML) && /id="setVer98">똑똑쌤 v158 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v151) 없음', !/똑똑쌤 v151/.test(HTML) && !/content="v151"/.test(TPL));
-  ok('A4 CSS 542,050자 · 여유 15,950(≥12,000) · 중괄호 5,723 · @media 184 · 글자 선언 1,548 · 모서리 868/668',
-    STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
-    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 &&
+  ok('A4 CSS 542,865자 · 여유 15,135(≥12,000) · 중괄호 5,736 · @media 186 · 글자 선언 1,549 · 모서리 868/668',
+    STYLE.length === 542865 && 558000 - STYLE.length === 15135 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5736 && (STYLE.match(/\}/g) || []).length === 5736 &&
+    (STYLE.match(/@media/g) || []).length === 186 && (STYLE.match(/font-size:/g) || []).length === 1549 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 868 && ((STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length) === 668, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,771,992 bytes — 2,760KiB(2,826,240) 이하 · 여유 54,248(≥30,000)',
-    bytes === 2771992 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 54248 && 2760 * 1024 - bytes >= 30000, bytes);
-  ok('A6 v151(2,738,426)·v150(2,824,305) 대비 — v155 예산 이내(여유 54,248 ≥ 30,000)', 2760 * 1024 - bytes === 54248 && bytes <= 2760 * 1024, bytes);
+  ok('A5 index.html 2,782,658 bytes — 2,760KiB(2,826,240) 이하 · 여유 43,582(≥30,000)',
+    bytes === 2782658 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 43582 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A6 v151(2,738,426)·v150(2,824,305) 대비 — v155 예산 이내(여유 43,582 ≥ 30,000)', 2760 * 1024 - bytes === 43582 && bytes <= 2760 * 1024, bytes);
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
   ok('A8 호칭 — 똑똑쌤 앱 작업치료사 유지(26+) · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && (HTML.match(/물리치료사/g) || []).length >= 37 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
-  ok('A9 v14x~v151 규칙 주석 유지(CSS 주석 98개 보존)', (STYLE.match(/\/\*/g) || []).length === 98 && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
+  ok('A9 v14x~v151 규칙 주석 유지(CSS 주석 99개 보존)', (STYLE.match(/\/\*/g) || []).length === 99 && /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) &&
     /\/\* v149 · 대표님 팔레트/.test(STYLE) && /\/\* v148 · 뮤즈 P0/.test(STYLE) && /\/\* v147 · 홈 화면 앱 셸 레이어 개편/.test(STYLE));
   ok('A10 qa_gate JSDOM_SUITES에 v152 등록', /"app\.v152\.test\.js"/.test(QAGATE));
-  ok('A11 JS 주석 마커 748개(≤750) · https:// 34곳 유지', (HTML.match(/\/\*/g) || []).length === 748 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
+  ok('A11 JS 주석 마커 747개(≤750) · https:// 34곳 유지', (HTML.match(/\/\*/g) || []).length === 747 && (HTML.match(/https:\/\//g) || []).length >= 30, (HTML.match(/\/\*/g) || []).length);
 
   /* ══ B. CSS 죽은 규칙 정리 계약 ═══════════════════════════════════ */
   ok('B1 빈 @media 블록 0 (520px 빈 블록 3개 제거)', !/@media[^{}]*\{\s*\}/.test(STYLE));
@@ -137,7 +137,7 @@ function helpers(w, doc) {
     w.click(w.$('#entryGate [data-login="demo"]')); await sleep(220);
     w.click(w.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="home"]')); await sleep(120);
     W.window.__ttokNav.go('product'); await sleep(200);
-    ok('D3 1회권 기본 — 상품 정보 금액 90,000원 · 제공 기간 90일·1회(v157 통일)', w.text('#p101InfoPrice') === '90,000원 (VAT 포함)' &&
+    ok('D3 1회권 기본 — 상품 정보 금액 90,000원 · 제공 기간 90일·1회(v158 통일)', w.text('#p101InfoPrice') === '90,000원 (VAT 포함)' &&
       w.text('#p101InfoTerm') === '결제일로부터 90일 이내 1회 60분 방문 완료' && w.text('#p101Sum') === '90,000원');
     w.click(w.$('[data-p101-opt="p10"]')); await sleep(80);
     ok('D4 10회권 선택 — 상품 정보 금액 900,000원 · 제공 기간 90일·10회 · 합계·주 버튼 동기화',
@@ -154,7 +154,7 @@ function helpers(w, doc) {
       w.text('#p101InfoTerm') === '결제일로부터 90일 이내 1회 60분 방문 완료' && w.text('#p101Sum') === '90,000원');
     w.click(w.$('#gateProduct93')); await sleep(120);
     const st1 = w.text('#productSum93');
-    ok('D7 상품 상세 시트(1회권) — 90,000원 · VAT 포함 · 회당 · 90일 1회 60분(v157 통일)', /90,000/.test(st1) && /회당/.test(st1) && /결제일로부터 90일 이내 1회 60분 방문 완료/.test(st1), st1.slice(0, 140));
+    ok('D7 상품 상세 시트(1회권) — 90,000원 · VAT 포함 · 회당 · 90일 1회 60분(v158 통일)', /90,000/.test(st1) && /회당/.test(st1) && /결제일로부터 90일 이내 1회 60분 방문 완료/.test(st1), st1.slice(0, 140));
     W.dom.window.close();
   }
 
@@ -170,7 +170,7 @@ function helpers(w, doc) {
       w.$('#screen-home').classList.contains('is-active'), w.text('.toast'));
     w.$('#gateSheet').classList.remove('is-open');
     w.$('.tabbar .tabbtn[data-tab="mypage"]').dispatchEvent(new W.window.MouseEvent('click', { bubbles: true, cancelable: true })); await sleep(140);
-    ok('E3 게스트 내 정보 탭 — 고객용 내 정보·로그인 안내 화면(선생님 로그인 아님 · v157)', w.$('#screen-mypage').classList.contains('is-active') &&
+    ok('E3 게스트 내 정보 탭 — 고객용 내 정보·로그인 안내 화면(선생님 로그인 아님 · v158)', w.$('#screen-mypage').classList.contains('is-active') &&
       /내 정보는 가입하면 볼 수 있어요/.test(w.text('#mpGuestGuide')) && /가입 · 로그인/.test(w.text('#mpGuestGuide')) && !w.$('#gateSheet').classList.contains('is-open'),
       w.text('#mpGuestGuide').slice(0, 60));
     /* 토스트 정리 — 탭 이동 시 남아 있던 토스트가 사라진다 */

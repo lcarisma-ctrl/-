@@ -81,7 +81,7 @@ const SEED_HISTORY = JSON.stringify({
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V92-01 meta v92', /<meta name="app-version" content="v157">/.test(HTML));
+  ok('V92-01 meta v92', /<meta name="app-version" content="v158">/.test(HTML));
   ok('V92-02 옛 1차 권역 표기 없음', !/고양·파주·서울 서북부/.test(HTML) && !/서울 서북부/.test(HTML));
   ok('V92-03 금지 문구 없음(허가·지정·인증 기관·국내 최초)',
     !/경기도 방문재활 허가/.test(HTML) && !/지정\s*방문재활/.test(HTML) &&
@@ -108,7 +108,7 @@ const SEED_HISTORY = JSON.stringify({
   A.window.__ttokttokModel && (function () {
     const faqText = a.text('#faqList');
     /* v119 · 전국 즉시 방문처럼 읽히지 않게 — 실제 배정 지역 + 대기 신청 */
-    ok('V92-11 FAQ 지역 답변 = 고양시 일산동구·파주시 바로 매칭 + 그 밖은 모집 중(v157)',
+    ok('V92-11 FAQ 지역 답변 = 고양시 일산동구·파주시 바로 매칭 + 그 밖은 모집 중(v158)',
       /고양시 일산동구·파주시/.test(faqText) && /선생님 모집 중/.test(faqText) && !/전국 어디서든 신청/.test(faqText) && !/1차 오픈 권역/.test(faqText),
       faqText.slice(0, 120));
   })();

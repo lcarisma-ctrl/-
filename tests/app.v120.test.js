@@ -57,10 +57,10 @@ function helpers(w, doc) {
 
 (async () => {
   /* ── 0) 버전·정적 계약 ─────────────────────────────────────────── */
-  ok('A1 meta v120', /<meta name="app-version" content="v157">/.test(HTML));
-  ok('A2 템플릿도 v120', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A1 meta v120', /<meta name="app-version" content="v158">/.test(HTML));
+  ok('A2 템플릿도 v120', /<meta name="app-version" content="v158">/.test(TPL));
   const dia = (HTML.match(/class="(?:sheet-backdrop|backdrop)[^"]*"/g) || []).length;
-  ok('A3 시트·모달 41개 이하(통합 전 44 · v155 상담 신청 시트 1 추가)', dia <= 41 && dia >= 30, dia);
+  ok('A3 시트·모달 42개 이하(통합 전 44 · v155 상담 신청 시트 + v158 선생님 FAQ 1 추가)', dia <= 42 && dia >= 30, dia);
   ok('A4 제거한 중복 시트 id 없음', !/id="mpRec100Sheet"/.test(HTML) && !/id="tpPatSched103"/.test(HTML) && !/id="tpPatRepeat103"/.test(HTML));
   ok('A5 통합 시트 #tpPat103 존재', /class="sheet-backdrop" id="tpPat103"/.test(HTML) && /data-tp103tab="sched"/.test(HTML) && /data-tp103tab="repeat"/.test(HTML));
   ok('A6 평가 기록은 #assessSheet 안 패널', /<section id="assessHistorySheet" class="as81-histpane"/.test(HTML) && !/class="sheet-backdrop[^"]*" id="assessHistorySheet"/.test(HTML));

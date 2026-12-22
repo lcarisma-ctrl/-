@@ -67,7 +67,7 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v157">/.test(HTML));
+  ok('V80-01 meta v82(v80 스위트 유지)', /<meta name="app-version" content="v158">/.test(HTML));
   ok('V80-02 숨은 비용 문구가 앱에 있다', /숨은 비용은 없습니다/.test(HTML));
   /* v82 · 대표가 공개를 승인한 사업자 문의 번호(010-9218-8577)로 바뀌었다 — 관리자 판정은 여전히 서버 토큰. */
   ok('V80-03 사업자 문의 번호는 공개 값(관리자 판정은 서버)', /031-919-8577/.test(HTML) && /\/api\/admin\/session/.test(HTML));
@@ -86,13 +86,13 @@ async function run() {
   /* v82 · 정찰제(회당 90,000 = 수수료 15,000 + 운영 5,000 + 수당)라 수당 상한은 70,000이다. */
   ok('V80-13 선생님 수당 범위 60,000~70,000', F.get('payoutMin') === 60000 && F.get('payoutMax') === 70000, JSON.stringify([F.get('payoutMin'), F.get('payoutMax')]));
   ok('V80-14 포인트 3·5·8%', F.pointRateOf('p4') === 0.03 && F.pointRateOf('p8') === 0.05 && F.pointRateOf('p12') === 0.08);
-  ok('V80-15 v157 — 단골 4·8·12 등급·선생님 유지보상 금액 제거', F.get('loyalty.p4') === undefined && F.get('loyalty.p8') === undefined && F.get('loyalty.p12') === undefined && F.get('loyalty.teacherReward') === undefined, JSON.stringify(F.get('loyalty')));
+  ok('V80-15 v158 — 단골 4·8·12 등급·선생님 유지보상 금액 제거', F.get('loyalty.p4') === undefined && F.get('loyalty.p8') === undefined && F.get('loyalty.p12') === undefined && F.get('loyalty.teacherReward') === undefined, JSON.stringify(F.get('loyalty')));
   const q4 = F.quote({ passId: 'p4', loyaltySessions: 0 });
   ok('V80-16 4회권 적립 3%·7일 뒤', q4.pointEarn === Math.round(q4.total * 0.03) && /^\d{4}\.\d{2}\.\d{2}$/.test(q4.pointEarnAt), JSON.stringify(q4));
   const q12 = F.quote({ passId: 'p12', loyaltySessions: 0 });
   ok('V80-17 역마진 방지(양측 적립이 마진 안)', q12.pointEarn * 2 <= q12.margin && q12.margin > 0, JSON.stringify([q12.pointEarn, q12.margin]));
   const ql = F.quote({ passId: 'p4', loyaltySessions: 4 });
-  ok('V80-18 v157 — 단골 할인 없음(4회여도 0)', ql.loyalty.pct === 0 && ql.loyalty.amount === 0 && F.tierOf(4) === '' && F.tierOf(12) === '');
+  ok('V80-18 v158 — 단골 할인 없음(4회여도 0)', ql.loyalty.pct === 0 && ql.loyalty.amount === 0 && F.tierOf(4) === '' && F.tierOf(12) === '');
 
   /* 규칙 페이지 */
   a.click(a.$('#mpRoleRow'));
@@ -103,7 +103,7 @@ async function run() {
   const rt = a.text('#rulesBody');
   ok('V80-21 첫 줄 숨은 비용 없음', /숨은 비용은 없습니다/.test(rt));
   ok('V80-22 가격표·평가 무료(live 판매 1·10회권) — 내부 수수료 문구 없음', /90,000원/.test(rt) && /900,000원/.test(rt) && !/360,000원/.test(rt) && !/720,000원/.test(rt) && !/고정 15,000원/.test(rt) && !/수수료/.test(rt) && /평생 1회 무료/.test(rt));
-  ok('V80-23 포인트·노쇼·교체·환불 규칙 — v157 단골 등급 문구 0 · 10회 완주 45,000P 단일', /포인트/.test(rt) && !/단골/.test(rt) && /10회 완주 혜택은 45,000P 하나/.test(rt) && /노쇼/.test(rt) && /교체/.test(rt) && /환불/.test(rt));
+  ok('V80-23 포인트·노쇼·교체·환불 규칙 — v158 단골 등급 문구 0 · 10회 완주 45,000P 단일', /포인트/.test(rt) && !/단골/.test(rt) && /10회 완주 혜택은 45,000P 하나/.test(rt) && /노쇼/.test(rt) && /교체/.test(rt) && /환불/.test(rt));
   ok('V80-24 노출 순서 원칙(가격 미반영)', /노출 순서는 가격이 아니라 재구매율·완주율·권역 일치/.test(rt));
   ok('V80-25 인쇄·공유 버튼', !!a.$('#rulesPrint') && !!a.$('#rulesShare'));
   a.key('Escape');

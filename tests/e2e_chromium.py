@@ -507,7 +507,7 @@ def run_flow(p, storage_blocked=False):
 
     page.tap("#mpFaqRow")
     page.wait_for_timeout(450)
-    ok(tag + "FAQ 10문항(v25에서 5문항 추가)", page.eval_on_selector_all("#faqList .faq-item", "els => els.length") == 10)
+    ok(tag + "FAQ 11문항(v158 배상책임보험 추가)", page.eval_on_selector_all("#faqList .faq-item", "els => els.length") == 11)
     page.tap('#faqList [data-faq="faq-refund"]')
     page.wait_for_timeout(350)
     ok(tag + "v10 FAQ 아코디언 펼침",
@@ -5009,7 +5009,7 @@ def run_v39_flow(p, storage_blocked=False):
        str(page.eval_on_selector_all("#teacherList [data-teacher]", "els => els.length")))
     ok(tag + "v39 알림함 4건·배지 4", page.eval_on_selector_all("#notifList .notif", "els => els.length") == 4 and
        page.inner_text("#notifDot").strip() == "4")
-    ok(tag + "v39 FAQ 10문항", page.eval_on_selector_all("#faqList .faq-item", "els => els.length") == 10,
+    ok(tag + "v39 FAQ 11문항(v158)", page.eval_on_selector_all("#faqList .faq-item", "els => els.length") == 11,
        str(page.eval_on_selector_all("#faqList .faq-item", "els => els.length")))
     ok(tag + "v39 예약 1단계 날짜 7일", page.eval_on_selector_all("#bookDates [data-date]", "els => els.length") == 7)
     ok(tag + "v39 내 정보·방문 일지 렌더", len(page.inner_text("#screen-mypage")) > 200 and

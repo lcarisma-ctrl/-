@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 똑똑쌤 v157 — 뮤즈 P0·UI·접근성 마감 (id 244·246·248·249·251·253·259 + v156 검수)
+ * 똑똑쌤 v158 — 뮤즈 P0·UI·접근성 마감 (id 244·246·248·249·251·253·259 + v156 검수)
  *   · [P0 id:244] 선생님 찾기 퀵필터 가림(검은 띠/마스크) 해소 · 게스트 '내 정보' 탭 → 고객용 안내 화면(선생님 로그인 아님)
  *   · [P1 id:244·259] 시·도만 고른 '바로 매칭 가능' 금지 · 지역 시트 '지금 2개 지역(일산동구·파주시)' 동적 계산
  *   · [P1 id:259] 무료상담신청 시트(#consult155Sheet) Esc 닫힘 · 제목 × 버튼 여백
@@ -89,24 +89,24 @@ const CUSTOMER_SEED = {
   const bytes = Buffer.byteLength(HTML, 'utf8');
 
   /* ══ A. 버전 · 예산 · 불변 ══════════════════════════════════════ */
-  ok('A1 meta v157 (HTML·TPL) · 푸터 v157 · 옛 v156 표기 0',
-    /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL) &&
-    /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML) &&
+  ok('A1 meta v158 (HTML·TPL) · 푸터 v158 · 옛 v156 표기 0',
+    /<meta name="app-version" content="v158">/.test(HTML) && /<meta name="app-version" content="v158">/.test(TPL) &&
+    /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML) && /id="setVer98">똑똑쌤 v158 ·/.test(HTML) &&
     !/똑똑쌤 v156/.test(HTML) && !/content="v156"/.test(TPL));
-  ok('A2 CSS 542,050자 · 여유 15,950(≥12,000) · 중괄호 5,723 · @media 184 · 글자 1,548 · 모서리 868/668', (function () {
+  ok('A2 CSS 542,865자 · 여유 15,135(≥12,000) · 중괄호 5,736 · @media 186 · 글자 1,549 · 모서리 868/668', (function () {
     const br = (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length;
     const brVar = (STYLE.match(/border-radius:var\(/g) || []).length + (STYLE.match(/border-radius:calc\(var\(/g) || []).length;
-    return STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 && (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
-      (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 && br === 868 && brVar === 668;
+    return STYLE.length === 542865 && 558000 - STYLE.length === 15135 && STYLE.length <= 558000 && (STYLE.match(/\{/g) || []).length === 5736 && (STYLE.match(/\}/g) || []).length === 5736 &&
+      (STYLE.match(/@media/g) || []).length === 186 && (STYLE.match(/font-size:/g) || []).length === 1549 && br === 868 && brVar === 668;
   })(), STYLE.length);
-  ok('A3 index.html 2,771,992 bytes — 2,760KiB(2,826,240) 이하 · 여유 54,248(≥30,000)', bytes === 2771992 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 54248 && 2760 * 1024 - bytes >= 30000, bytes);
+  ok('A3 index.html 2,782,658 bytes — 2,760KiB(2,826,240) 이하 · 여유 43,582(≥30,000)', bytes === 2782658 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 43582 && 2760 * 1024 - bytes >= 30000, bytes);
   ok('A4 호칭·전화·금지 유지 — 작업치료사 유지/재활치료사 0 · 010 2회 · 031 27회·26줄 · 111동/4603/daumcdn 0',
     (HTML.match(/작업치료사/g) || []).length >= 26 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL) &&
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/111동|4603/.test(HTML) && !/t1\.daumcdn\.net/.test(HTML) &&
     !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
-  ok('A5 JS/HTML 주석 마커 748개(≤750) · CSS 주석 98 · https:// 34곳 · 인라인 style 229(증가 0)',
-    (HTML.match(/\/\*/g) || []).length === 748 && (STYLE.match(/\/\*/g) || []).length === 98 &&
+  ok('A5 JS/HTML 주석 마커 747개(≤750) · CSS 주석 99 · https:// 34곳 · 인라인 style 229(증가 0)',
+    (HTML.match(/\/\*/g) || []).length === 747 && (STYLE.match(/\/\*/g) || []).length === 99 &&
     (HTML.match(/https:\/\//g) || []).length >= 30 && (HTML.match(/\sstyle="/g) || []).length === 229);
   ok('A6 qa_gate JSDOM_SUITES 에 app.v157.test.js 등록 · 105개', /"app\.v157\.test\.js"/.test(QAGATE) && (QAGATE.match(/app\.v\d+\.test\.js/g) || []).length >= 105);
   ok('A7 DESIGN-v157.md — 뮤즈·v157·퀵필터·게스트 내 정보·지역 시트·운영·결제 5,000원·90일·가격표·downloads/v157-shot 기록',
@@ -404,7 +404,7 @@ const CUSTOMER_SEED = {
     W.dom.window.close();
   }
 
-  console.log('\n=== v157 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  console.log('\n=== v158 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
   if (fails.length) {
     console.log('FAILURES:');
     fails.forEach((f) => console.log(' - ' + f));

@@ -67,8 +67,8 @@ function H(w, d) {
 async function boot(w) { const until = Date.now() + 20000; while (!w.__ttokttokBooted && Date.now() < until) await sleep(20); return !!w.__ttokttokBooted; }
 
 async function run() {
-  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v157">/.test(HTML));
-  ok('V81-02 규칙 페이지 v157 표기(구 v82 제거)', /요금·이용 규칙 v157/.test(HTML) && !/요금·이용 규칙 v82/.test(HTML));
+  ok('V81-01 meta v82(v81 스위트 유지)', /<meta name="app-version" content="v158">/.test(HTML));
+  ok('V81-02 규칙 페이지 v158 표기(구 v82 제거)', /요금·이용 규칙 v158/.test(HTML) && !/요금·이용 규칙 v82/.test(HTML));
 
   /* ── 1) 평가지 데이터·화면 ─────────────────────────────────── */
   const A = makeDom();
@@ -185,7 +185,7 @@ async function run() {
   b.click(b.$('#as81SignBtn'));
   await sleep(30);
   const sg = B.window.__ttokttokContract81 || {};
-  ok('V81-53 서명 기록(이름·확인번호·버전)', sg.ok === true && sg.name === '박서준' && /^TT81-\d{8}$/.test(sg.code || '') && sg.version === 'v157.1', JSON.stringify(sg));
+  ok('V81-53 서명 기록(이름·확인번호·버전)', sg.ok === true && sg.name === '박서준' && /^TT81-\d{8}$/.test(sg.code || '') && sg.version === 'v158.1', JSON.stringify(sg));
   ok('V81-54 서명 스탬프 표시', /서명 완료 · 박서준/.test(b.text('#as81ContractBody')));
   ok('V81-55 저장된 서명 확인', VB.latestContract('teacher') && VB.latestContract('teacher').signedName === '박서준');
   ok('V81-56 관리자 계약 목록에 서명 상태', /서명/.test(b.text('#adminContract81')));
@@ -244,7 +244,7 @@ async function run() {
   await sleep(60);
   const sheet = dd.text('#teacherSheetBody');
   ok('V81-70 선생님 시트 안전·자격 안내', /안전 · 자격 안내/.test(sheet) && /면허 확인/.test(sheet), sheet.slice(0, 80));
-  ok('V81-71 배상책임보험 준비 중 표기', /배상책임보험/.test(sheet) && /가입 준비 중/.test(sheet));
+  ok('V81-71 배상책임보험 회사 일괄 가입 표기(v158)', /배상책임보험/.test(sheet) && /회사\(똑똑쌤\) 일괄 가입 · 활동 시작 전 적용/.test(sheet));
   ok('V81-72 매 회차 기록 공유 안내', /매 회차 일지·사진 공유/.test(sheet));
   ok('V81-73 국가시험원 자격·면허 조회 링크', !!dd.$('#teacherSheetBody a[href*="q-net.or.kr"]'));
   ok('V81-74 면허 확인 문구는 확인 완료 또는 심사 진행 중만', /면허 확인(심사 진행 중|확인 완료 · (물리치료사|작업치료사|간호조무사))/.test(sheet) && !/검증 완료/.test(sheet));
@@ -267,7 +267,7 @@ async function run() {
   const s1 = e.$$('#h81Track .h81-slide').map((x) => x.textContent.replace(/\s+/g, ' '));
   ok('V81-92 카드 1: 다음 방문(날짜·상태)', /다음 방문/.test(s1[0]) && /\d{2}\.\d{2} \([월화수목금토일]\)/.test(s1[0]) && /(확정|배정 중|예정)/.test(s1[0]), s1[0]);
   ok('V81-93 카드 2: 잔여 회차 큰 숫자', /보유 회차권/.test(s1[1]) && /\d+회/.test(s1[1]), s1[1]);
-  ok('V81-94 카드 3: 안심(면허·보험·기록)', /면허 확인/.test(s1[2]) && /배상책임보험/.test(s1[2]) && /일지 공유/.test(s1[2]), s1[2]);
+  ok('V81-94 카드 3: 안심(면허·보험·기록)', /면허 확인/.test(s1[2]) && /배상책임보험/.test(s1[2]) && /회사\(똑똑쌤\) 일괄 가입 · 활동 시작 전 적용/.test(s1[2]) && /일지 공유/.test(s1[2]), s1[2]);
   /* v101 · 선생님 찾기는 하단 '찾기' 탭으로 옮겼다 — 홈에는 내 예약 한 칸만 */
   ok('V81-95 퀵 메뉴 1개(내 예약·10회권) · 찾기는 탭', E.doc.querySelectorAll('.h81-quick .h81-q').length === 1 && !/선생님 찾기/.test(e.text('.h81-quick')) && /내 예약·10회권/.test(e.text('.h81-quick')) && !!E.doc.querySelector('.tabbar[data-mode="customer"] [data-tab="teachers"]'));
   ok('V81-96 상세 화면은 접혀 있다', E.doc.body.classList.contains('h81-simple') && !e.$('#homeBody81').classList.contains('h81-open'));

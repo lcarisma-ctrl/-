@@ -150,12 +150,12 @@ async function bootToStep3(o) {
 
 (async () => {
   /* ── A. 버전·예산 ─────────────────────────────────────────────── */
-  ok('A1 meta v148', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
+  ok('A1 meta v148', /<meta name="app-version" content="v158">/.test(HTML) && /<meta name="app-version" content="v158">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML) && /id="setVer98">똑똑쌤 v158 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v141) 없음', !/똑똑쌤 v141/.test(HTML) && !/content="v141"/.test(TPL));
-  ok('A4 CSS 542,050자(v147 P0 레이어 규칙 +708) · 여유 15,950 · 중괄호 5,723 · @media 184',
-    STYLE.length === 542050 && 558000 - STYLE.length === 15950 &&
-    (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 && (STYLE.match(/@media/g) || []).length === 184, STYLE.length);
+  ok('A4 CSS 542,865자(v147 P0 레이어 규칙 +708) · 여유 15,135 · 중괄호 5,736 · @media 186',
+    STYLE.length === 542865 && 558000 - STYLE.length === 15135 &&
+    (STYLE.match(/\{/g) || []).length === 5736 && (STYLE.match(/\}/g) || []).length === 5736 && (STYLE.match(/@media/g) || []).length === 186, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
   ok('A5 index.html 2,760KiB(2,826,240) 이하', bytes <= 2760 * 1024, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건',
@@ -315,7 +315,7 @@ async function bootToStep3(o) {
       /지금 2개 지역\(일산동구·파주시\)에서 바로 매칭할 수 있어요/.test(h.text('#regionLead')), [h.text('#regionLead'), h.$$('#regionQuick [data-region-quick]').map((b) => b.textContent)]);
     h.setSel(h.$('#regionProvince'), '서울');
     await sleep(50);
-    ok('F2 서울(시·도만) 선택 — 바로 매칭 아님 · 시·군·구 선택 안내(v157)',
+    ok('F2 서울(시·도만) 선택 — 바로 매칭 아님 · 시·군·구 선택 안내(v158)',
       /시·군·구까지 골라 주세요/.test(h.text('#regionResult')) && !h.$('#regionResult').classList.contains('is-ok') && !/바로 매칭 가능 지역/.test(h.text('#regionResult')) && !/활동중/.test(h.text('#regionResult')), h.text('#regionResult').slice(0, 120));
     h.setSel(h.$('#regionDistrict'), '강남구');
     await sleep(50);
@@ -323,7 +323,7 @@ async function bootToStep3(o) {
       /모집 중/.test(h.text('#regionResult')) && !/활동중/.test(h.text('#regionResult')), h.text('#regionResult').slice(0, 120));
     h.setSel(h.$('#regionProvince'), '경기');
     await sleep(50);
-    ok('F3 경기(시·도만) 선택 — 시·군·구 선택 안내 · 바로 매칭 문구 없음(v157)',
+    ok('F3 경기(시·도만) 선택 — 시·군·구 선택 안내 · 바로 매칭 문구 없음(v158)',
       /시·군·구까지 골라 주세요/.test(h.text('#regionResult')) && !h.$('#regionResult').classList.contains('is-ok') && !/바로 매칭 가능 지역/.test(h.text('#regionResult')), h.text('#regionResult').slice(0, 120));
     h.setSel(h.$('#regionDistrict'), '파주시');
     await sleep(50);

@@ -65,7 +65,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
 
 (async () => {
   /* ── 0) 정적 계약 ─────────────────────────────────────────────── */
-  ok('V93-01 meta v93', /<meta name="app-version" content="v157">/.test(HTML));
+  ok('V93-01 meta v93', /<meta name="app-version" content="v158">/.test(HTML));
   ok('V93-02 앱 전체에 수케어 0건(코드·주석 포함)', HTML.indexOf('수케어') === -1, HTML.indexOf('수케어'));
   ok('V93-03 허용 신뢰 문구 2개', /특허 제10-2490501호 보유/.test(HTML) &&
     /지식경제부\(현 산업통상자원부\) 국가 R&D 사업 연구원 출신이 직접 개발/.test(HTML));
@@ -122,7 +122,7 @@ const addDays = (iso, n) => { const p = iso.split('-').map(Number); const d = ne
   const b = helpers(B.window, B.doc);
   b.click(b.$('[data-book="p1"]'));
   await sleep(150);
-  ok('V93-22 회차권을 고르면 고지도 그 상품(live 1회권: 90,000원·90일, v157 통일)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
+  ok('V93-22 회차권을 고르면 고지도 그 상품(live 1회권: 90,000원·90일, v158 통일)', /1:1 방문 운동 60분 프로그램/.test(b.text('#bookInfoName93')) &&
     /90,000원/.test(b.text('#bookInfoPrice93')) && /90일/.test(b.text('#bookInfoTerm93')) &&
     /24시간 전/.test(b.text('#bookInfoRefund93')), b.text('#bookInfo93'));
 

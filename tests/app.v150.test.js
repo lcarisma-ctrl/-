@@ -91,16 +91,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v151', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
+  ok('A1 meta v151', /<meta name="app-version" content="v158">/.test(HTML) && /<meta name="app-version" content="v158">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v151', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML) && /id="setVer98">똑똑쌤 v158 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v150) 없음', !/똑똑쌤 v150/.test(HTML) && !/content="v150"/.test(TPL));
-  ok('A4 CSS 542,050자(v151 통합 규칙 +284) · 여유 15,950 · 중괄호 5,723 · @media 184 · 글자 선언 1,548 · 모서리 868/668',
-    STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
-    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 &&
+  ok('A4 CSS 542,865자(v151 통합 규칙 +284) · 여유 15,135 · 중괄호 5,736 · @media 186 · 글자 선언 1,549 · 모서리 868/668',
+    STYLE.length === 542865 && 558000 - STYLE.length === 15135 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5736 && (STYLE.match(/\}/g) || []).length === 5736 &&
+    (STYLE.match(/@media/g) || []).length === 186 && (STYLE.match(/font-size:/g) || []).length === 1549 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 868 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 668, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,771,992 bytes(여유 54,248)', bytes <= 2760 * 1024 && bytes === 2771992, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,782,658 bytes(여유 43,582)', bytes <= 2760 * 1024 && bytes === 2782658, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -267,7 +267,7 @@ function helpers(w, doc) {
       gu.tabback && /255, 248, 239/.test(gu.tabback.bg) && se.quick && se.quick.rows === 1 && se.typed.cards === 1 &&
       to.toast.on === true && to.bar.top - to.toast.bottom >= 20;
   }));
-  ok('L3 예산 실측 — v150 · 2,824,305 / 551,224 / 여유 1,935 · 6,776 · 중괄호 5,854 · @media 181 · 글자 1,548 · 비밀 0', !!MEASURE && (function () {
+  ok('L3 예산 실측 — v150 · 2,824,305 / 551,224 / 여유 1,935 · 6,776 · 중괄호 5,854 · @media 184 · 글자 1,581 · 비밀 0', !!MEASURE && (function () {
     const b = MEASURE.checks.budget;
     return b.version === 'v150' && b.index_bytes === 2824305 && b.css_chars === 551224 && b.index_headroom === 1935 && b.css_headroom === 6776 &&
       b.braces[0] === 5854 && b.braces[1] === 5854 && b.media === 184 && b.font_size === 1581 && b.live_secret === false && b.phone_010 === 2 && b.phone_031 === 27;

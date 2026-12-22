@@ -1,0 +1,173 @@
+{
+ "ok": true,
+ "errors": [],
+ "shots": [
+  "v158_390_01_teacher_card.png",
+  "v158_390_02_consult_sheet.png",
+  "v158_390_03_product_p10.png",
+  "v158_1280_04_consult_pc.png",
+  "v158_demo_05_teacher_home.png",
+  "v158_390_06_partner_insure.png",
+  "v158_390_07_teacher_faq.png"
+ ],
+ "checks": {
+  "card": {
+   "text": "12.23 (수) 상담 신청 가능",
+   "ok": true
+  },
+  "consult": {
+   "open": true,
+   "note": "경기 파주시 — 지금 바로 매칭 가능한 지역이에요. 준비 현황은 전화나 카카오톡 상담으로 안내해 드려요.",
+   "okCls": true,
+   "kakao": true,
+   "kakaoHref": "https://pf.kakao.com/_RiTxmX/chat",
+   "fields": true,
+   "noJup": true,
+   "btn": "상담 신청 남기기",
+   "toast": "연락처를 이 기기에만 저장했어요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.",
+   "saved": [
+    "consult155|01012345678|경기 파주시"
+   ],
+   "ok": true
+  },
+  "product": {
+   "active": "screen-product",
+   "sum": "900,000원",
+   "price": "900,000원",
+   "info": "900,000원 (VAT 포함)",
+   "term": "결제일로부터 90일 이내 10회 방문 완료",
+   "pick": "p10",
+   "btn": "상담 신청 · 오픈 알림 받기",
+   "ok": true
+  },
+  "overlap": {
+   "pc": {
+    "1280": {
+     "x": [
+      880,
+      82,
+      924,
+      126
+     ],
+     "items": [
+      {
+       "s": "#consult155Title",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Desc",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Why",
+       "overlap": false
+      }
+     ],
+     "overlap": false
+    },
+    "390": {
+     "x": [
+      330,
+      100,
+      374,
+      144
+     ],
+     "items": [
+      {
+       "s": "#consult155Title",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Desc",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Why",
+       "overlap": false
+      }
+     ],
+     "overlap": false
+    },
+    "360": {
+     "x": [
+      300,
+      94,
+      344,
+      138
+     ],
+     "items": [
+      {
+       "s": "#consult155Title",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Desc",
+       "overlap": false
+      },
+      {
+       "s": "#consult155Why",
+       "overlap": false
+      }
+     ],
+     "overlap": false
+    }
+   },
+   "ok": true
+  },
+  "demo": {
+   "active": "screen-tp-home",
+   "text": "시연용 미리보기 · 실결제/실발송 차단 고객 선생님 관리자 똑똑쌤 선생님 홈 일정 환자 정산 내 정보 선생님 홈 오늘 방문과 이번 달 정산을 확인하세요. 오늘 방문 요청 이번 주 일정 상태 활동중 면허·심사 완료 오늘 방문 1건 다음 14:00 이번 달 정산 98만원 2026.11.30 (월) 지급 예정 · 명세서 활동 지역 2곳 고양시 일산동구·파주시 오늘 방문 1건 14:00 오늘 김순자 님 경기 고양시 일산동구 · 10회권 · 5회차 출발 전 출발 일지 쓰기 출발·도착을 누르면 고객 화면에 이동 중·도착이 표시돼요. 동네 기준 거리만 보여요. 이번 달 예상 정산 11월 980,000원 14회 완료 방문 1,260,000 환자 결제 합계 -280,000원 수수료·운영 회당 고정 15,000원 플랫폼 수수료 (+ 운영·결제 5,000원) 수수료·운영 280,000원 차감(회당 20,000원 = 플랫폼 수수료 15,000원 + 운영·결제 5,000원) 2026.11.30 (월) 지급 예정 회차 완료 D+3 정산 확정 · 월 2회(15일·말일) 지급",
+   "flags": [
+    [
+     "12회권",
+     false
+    ],
+    [
+     "강남",
+     false
+    ],
+    [
+     "대치동",
+     false
+    ],
+    [
+     "서초",
+     false
+    ],
+    [
+     "송파",
+     false
+    ]
+   ],
+   "has10": true,
+   "hasRegion": true,
+   "hasFee": true,
+   "ok": true
+  },
+  "partner": {
+   "active": "screen-partner",
+   "exact": 2,
+   "steps": 4,
+   "notice": true,
+   "faqBtn": true,
+   "hasPrep": false,
+   "ok": true
+  },
+  "tpfaq": {
+   "open": true,
+   "text": "선생님 자주 묻는 질문 지원·활동 전에 자주 묻는 내용을 모았어요. 배상책임보험은 누가 가입하나요? 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요. 초기는 연 단위 소규모 단체보험으로 운영해요. 수수료와 정산은 어떻게 계산되나요? 고객 결제 90,000원 = 선생님 지급 70,000원 + 플랫폼 수수료 15,00",
+   "ok": true,
+   "afterEsc": false
+  }
+ },
+ "verdict": {
+  "card": true,
+  "consult": true,
+  "product": true,
+  "overlap": true,
+  "demo": true,
+  "partner": true,
+  "tpfaq": true,
+  "errors": 0
+ }
+}

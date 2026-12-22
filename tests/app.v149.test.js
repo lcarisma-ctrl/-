@@ -86,16 +86,16 @@ function helpers(w, doc) {
   const MEASURE = fs.existsSync(MEASURE_PATH) ? JSON.parse(fs.readFileSync(MEASURE_PATH, 'utf8')) : null;
 
   /* ══ A. 버전·예산·불변 ══════════════════════════════════════════ */
-  ok('A1 meta v150', /<meta name="app-version" content="v157">/.test(HTML) && /<meta name="app-version" content="v157">/.test(TPL));
-  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML) && /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
+  ok('A1 meta v150', /<meta name="app-version" content="v158">/.test(HTML) && /<meta name="app-version" content="v158">/.test(TPL));
+  ok('A2 마이페이지 푸터·설정 시트 v150', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML) && /id="setVer98">똑똑쌤 v158 ·/.test(HTML));
   ok('A3 옛 표기(똑똑쌤 v148) 없음', !/똑똑쌤 v148/.test(HTML) && !/content="v148"/.test(TPL));
-  ok('A4 CSS 542,050자 · 여유 15,950 · 중괄호 5,723 · @media 184 · 글자 선언 1,548 · 모서리 868/668',
-    STYLE.length === 542050 && 558000 - STYLE.length === 15950 && STYLE.length <= 558000 &&
-    (STYLE.match(/\{/g) || []).length === 5723 && (STYLE.match(/\}/g) || []).length === 5723 &&
-    (STYLE.match(/@media/g) || []).length === 184 && (STYLE.match(/font-size:/g) || []).length === 1548 &&
+  ok('A4 CSS 542,865자 · 여유 15,135 · 중괄호 5,736 · @media 186 · 글자 선언 1,549 · 모서리 868/668',
+    STYLE.length === 542865 && 558000 - STYLE.length === 15135 && STYLE.length <= 558000 &&
+    (STYLE.match(/\{/g) || []).length === 5736 && (STYLE.match(/\}/g) || []).length === 5736 &&
+    (STYLE.match(/@media/g) || []).length === 186 && (STYLE.match(/font-size:/g) || []).length === 1549 &&
     (STYLE.match(/border(-[a-z]+)*-radius:/g) || []).length === 868 && (STYLE.match(/border-radius:(var\(|calc\(var\()/g) || []).length === 668, STYLE.length);
   const bytes = Buffer.byteLength(HTML, 'utf8');
-  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,771,992 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2771992, bytes);
+  ok('A5 index.html 2,760KiB(2,826,240) 이하 · 2,782,658 bytes(여유 1,935)', bytes <= 2760 * 1024 && bytes === 2782658, bytes);
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
@@ -110,7 +110,7 @@ function helpers(w, doc) {
     /body\.on-home \.app,#entryGate\{background:var\(--cream149\)\}/.test(STYLE) &&
     /--v7x-card:#FFFFFF/.test(STYLE) && /\.card,[^{}]*\{background:var\(--v7x-card\)/.test(STYLE));
   ok('B3 주요 제목 딥 네이비 — 첫 화면 제목·게스트 홈 제목·홈 섹션 제목', /#entryGate \.g94-title/.test(STYLE) && /#entryGate \.g94-book-head b\{color:var\(--navy149\)\}/.test(STYLE) && /#guestHome \.g68-hero h1/.test(STYLE) && /body\.on-home #screen-home \.hh-title/.test(STYLE));
-  ok('B4 v157 코랄은 찜(하트)·첫 화면 한 줄 점만 · 오늘 셀은 브랜드 파랑(노쇼 오인 제거)',
+  ok('B4 v158 코랄은 찜(하트)·첫 화면 한 줄 점만 · 오늘 셀은 브랜드 파랑(노쇼 오인 제거)',
     /\.t-fav\.is-on \.ic\{fill:var\(--coral149\);stroke:var\(--coral149\)\}/.test(STYLE) &&
     /\.cal93-day\.is-today\{background:var\(--blue-ink\)!important;color:#fff!important/.test(STYLE) &&
     !/\.cal93-day\.is-today\{background:var\(--coral149\)/.test(STYLE) &&
@@ -144,7 +144,7 @@ function helpers(w, doc) {
     w.click(w.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]')); await sleep(220);
     w.click(w.$('#teacherList [data-teacher-open="owner"]')); await sleep(260);
     const btns = w.$$('#teacherSheetBody [data-book-slot]');
-    ok('D1 대표 프로필 예약 시간 버튼 ≥3 · 라벨은 면허 확인 전이라 "예약 접수 시간"', btns.length >= 3 && /예약 접수 시간/.test(w.text('#teacherSheetBody')) && !/예약 가능 시간/.test(w.text('#teacherSheetBody')) && !/검증·자격/.test(w.text('#teacherSheetBody')));
+    ok('D1 대표 프로필 예약 시간 버튼 ≥3 · 라벨은 면허 확인 전이라 "상담 신청 시간"(v158)', btns.length >= 3 && /상담 신청 시간/.test(w.text('#teacherSheetBody')) && !/예약 가능 시간/.test(w.text('#teacherSheetBody')) && !/검증·자격/.test(w.text('#teacherSheetBody')));
     const cand = btns.map((b) => b.getAttribute('data-book-slot'));
     const todayIso = String(cand[0] || '').split('|')[0];
     const pick = (function () { const t = btns.filter((b) => /^오늘/.test(b.textContent.trim()))[0]; return t || btns[0]; })();
@@ -252,14 +252,14 @@ function helpers(w, doc) {
     ok('H1 고객 헤더 기본 문구에 "검증 선생님" 없음', !/검증/.test(w.text('#headerUserLine')));
     w.click(w.$('.tabbar[data-mode="customer"] .tabbtn[data-tab="teachers"]')); await sleep(240);
     const card = w.$('#teacherList [data-teacher="owner"]');
-    ok('H2 대표 카드 — "예약 접수"(예약 가능 아님) · 검증 배지 없음', !!card && /예약 접수/.test(card.textContent) && !/예약 가능/.test(card.textContent) && !card.querySelector('.lic') && !/검증/.test(card.textContent), card && card.textContent.replace(/\s+/g, ' ').slice(0, 120));
+    ok('H2 대표 카드 — "상담 신청 가능"(예약 가능 아님 · v158) · 검증 배지 없음', !!card && /상담 신청 가능/.test(card.textContent) && !/예약 가능/.test(card.textContent) && !card.querySelector('.lic') && !/검증/.test(card.textContent), card && card.textContent.replace(/\s+/g, ' ').slice(0, 120));
     w.click(w.$('#teacherList [data-teacher-open="owner"]')); await sleep(260);
     const sheet = w.text('#teacherSheetBody');
-    ok('H3 대표 상세 — 면허·자격 "심사 진행 중" 유지 · "예약 접수 시간" · 검증 문구 0', /심사 진행 중/.test(sheet) && /예약 접수 시간/.test(sheet) && !/검증된|검증·자격|국가면허 검증|예약 가능 시간/.test(sheet));
+    ok('H3 대표 상세 — 면허·자격 "심사 진행 중" 유지 · "상담 신청 시간"(v158) · 검증 문구 0', /심사 진행 중/.test(sheet) && /상담 신청 시간/.test(sheet) && !/검증된|검증·자격|국가면허 검증|예약 가능 시간/.test(sheet));
     W.dom.window.close();
   }
   ok('H4 정적 문구 — 검증된 선생님·검증된 재활·검증·자격 없음(국가면허 검증 선생님은 verified일 때만)', !/검증된 선생님|검증된 재활|검증된 쌤|검증·자격|· 검증 선생님/.test(HTML) && /TtModel\.isVerified\(t, 'license'\)\) \? '국가면허 검증 선생님' : '방문재활 선생님'/.test(HTML));
-  ok('H5 카드 칩·상세 라벨은 면허 verified일 때만 "예약 가능"', /TtModel\.isVerified\(t, 'license'\) \? ' 예약 가능' : ' 예약 접수'/.test(HTML) && /TtModel\.isVerified\(t, 'license'\) \? '예약 가능 시간' : '예약 접수 시간'/.test(HTML));
+  ok('H5 카드 칩·상세 라벨은 면허 verified일 때만 "예약 가능"(v158: 아니면 상담 신청)', /TtModel\.isVerified\(t, 'license'\) \? ' 예약 가능' : ' 상담 신청 가능'/.test(HTML) && /TtModel\.isVerified\(t, 'license'\) \? '예약 가능 시간' : '상담 신청 시간'/.test(HTML));
 
   /* ══ I. P0-9 약관 — 초안·전문가 검토 0 · 유효기간 90일 ═══════════ */
   ok('I1 약관 문구에서 초안·전문가 검토 제거', !/법률 자문이 아닌 운영 기준 초안|전문가 검토|v16 운영 기준 초안/.test(HTML) && /id="faqDraftNote">\* 약관 요약본입니다\. 서비스 기준·비용·환불 규정은 <b>서비스·환불<\/b> 탭에서 확인할 수 있어요\./.test(HTML) && !/운영 기준 초안/.test((HTML.match(/POLICY_DOCS[\s\S]*?TERMS_DOCS/) || [''])[0]));

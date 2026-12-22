@@ -152,10 +152,10 @@ async function signupFlow(ctx, name, phone) {
 (async function main() {
   /* ── A. 버전 표기 ─────────────────────────────────────────────── */
   const metaVer = (HTML.match(/<meta name="app-version" content="([^"]+)">/) || [])[1];
-  ok('A1 meta v148', metaVer === 'v157', metaVer);
-  ok('A2 템플릿도 v147', /<meta name="app-version" content="v157">/.test(TPL));
-  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v157</.test(HTML));
-  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v157 ·/.test(HTML));
+  ok('A1 meta v148', metaVer === 'v158', metaVer);
+  ok('A2 템플릿도 v147', /<meta name="app-version" content="v158">/.test(TPL));
+  ok('A3 마이페이지 푸터 v147', /id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</.test(HTML));
+  ok('A4 설정 시트 v147', /id="setVer98">똑똑쌤 v158 ·/.test(HTML));
   ok('A5 화면에 옛 표기(v134) 남지 않음', !/똑똑쌤 v134/.test(HTML) && !/똑똑쌤 v134/.test(TPL));
 
   /* ── B. CSS 예산·정적 계약 (v138 은 CSS 를 늘리지 않았다 · v147 는 −23자) ───────── */
@@ -164,7 +164,7 @@ async function signupFlow(ctx, name, phone) {
     [(STYLE.match(/\{/g) || []).length, (STYLE.match(/\}/g) || []).length]);
   ok('B3 @media 190개 이하', (STYLE.match(/@media/g) || []).length <= 190, (STYLE.match(/@media/g) || []).length);
   ok('B4 빈 @media 블록 없음', !/@media[^{}]*\{\s*\}/.test(STYLE));
-  ok('B5 v147 CSS — v139 540,153자 − 392자(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 542,050자', STYLE.length === 542050, STYLE.length);
+  ok('B5 v147 CSS — v139 540,153자 − 392자(파랑 틴트·밝은 파랑 별칭 15개 + :root 공백 정리) = 542,865자', STYLE.length === 542865, STYLE.length);
   ok('B6 v129 C3 — scrollbar-gutter:stable 선언은 1개(주석 표기와 분리, 데스크톱 1024+ 블록 안)', (STYLE.slice(0, STYLE.indexOf('@media')).match(/scrollbar-gutter/g) || []).length === 0 &&
     (STYLE.match(/scrollbar-gutter:stable/g) || []).length === 1 && /scrollbar-gutter stable \*\/\.app\{scrollbar-gutter:stable\}/.test(STYLE),
     (STYLE.match(/scrollbar-gutter:stable/g) || []).length);

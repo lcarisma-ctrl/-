@@ -71,9 +71,9 @@ async function run() {
   /* ── 1) 버전·부팅 ───────────────────────────────────────────────── */
   const A = makeDom();
   await waitBooted(A.window);
-  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v157',
+  ok('A1 meta v77', (A.doc.querySelector('meta[name="app-version"]') || {}).content === 'v158',
     (A.doc.querySelector('meta[name="app-version"]') || {}).content);
-  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v157">/.test(TPL));
+  ok('A2 템플릿과 빌드 버전 일치', /<meta name="app-version" content="v158">/.test(TPL));
   ok('A3 부팅 오류 0', !A.errors.length, A.errors.slice(0, 2));
   const M = A.window.__ttokttokModel || {};
   const SC = M.serviceScope ? M.serviceScope() : null;
@@ -127,10 +127,10 @@ async function run() {
   await sleep(60);
   const st1 = B.window.__ttokttokModel.bookScope();
   ok('C4 부산(시·도만) 선택 → 시·군·구 선택 안내 상자', st1.note === true && /부산 시·군·구까지 선택해 주세요/.test(st1.title), st1);
-  ok('C5 v157 시·도만 고른 상태는 바로 매칭 가능이라고 하지 않는다', !/바로 매칭/.test(st1.title), st1.title);
+  ok('C5 v158 시·도만 고른 상태는 바로 매칭 가능이라고 하지 않는다', !/바로 매칭/.test(st1.title), st1.title);
   ok('C6 시·도만일 때는 알림 버튼을 숨긴다', st1.buttonHidden === true, String(st1.buttonHidden));
   ok('C7 시·도 기본옵션 17개+안내 유지(전국 구조 그대로)', bd.querySelectorAll('#bookProvince option').length === 18);
-  /* v157 · 시·군·구까지 골라야 모집 중/바로 매칭을 판정한다 — 제주(선생님 0) → 모집 중 + 알림 신청 */
+  /* v158 · 시·군·구까지 골라야 모집 중/바로 매칭을 판정한다 — 제주(선생님 0) → 모집 중 + 알림 신청 */
   setSel(bd, bd.querySelector('#bookProvince'), '제주');
   await sleep(40);
   setSel(bd, bd.querySelector('#bookDistrict'), '제주시');

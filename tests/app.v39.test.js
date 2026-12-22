@@ -86,7 +86,7 @@ async function run() {
   const M = A.window.__ttokttokModel;
   const doc = A.doc;
 
-  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v157' &&
+  ok('A2 meta v40 · perf 훅 v39(기능 세대 표기 유지)', doc.querySelector('meta[name="app-version"]').getAttribute('content') === 'v158' &&
     P && P.version === 'v39');
   ok('A3 stats 필드(dcl·fcp·marks·deferred)', (function () {
     const s = P.stats();
@@ -131,7 +131,7 @@ async function run() {
   ok('C6 알림함 4건·배지 4', doc.querySelectorAll('#notifList .notif').length === 4 &&
     String((doc.querySelector('#notifDot') || {}).textContent) === '4',
     doc.querySelectorAll('#notifList .notif').length + '/' + String((doc.querySelector('#notifDot') || {}).textContent));
-  ok('C7 FAQ 10문항', doc.querySelectorAll('#faqList .faq-item').length === 10,
+  ok('C7 FAQ 11문항(v158)', doc.querySelectorAll('#faqList .faq-item').length === 11,
     String(doc.querySelectorAll('#faqList .faq-item').length));
   ok('C8 약관 렌더', textOf(doc, '#termsBody').length > 200, String(textOf(doc, '#termsBody').length));
   ok('C9 운영자 큐(시드 예약) 렌더', /TT-261021-7302/.test(textOf(doc, '#screen-admin')),
