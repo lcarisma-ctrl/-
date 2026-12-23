@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v163">
+  <meta name="app-version" content="v164">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -958,44 +958,42 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 @keyframes tt41Fade{0%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro{display:none!important}}
 
-/* ---------- 2) 시작 게이트 (v158 #entryGate 계승) ---------- */
-.gate{position:fixed;inset:0;z-index:900;background:var(--cream,#FFF8EF);overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* ---------- 2) 시작 게이트 (v164 미니멀 로그인 첫 화면 — 순백 배경 · 3D 집 아이콘 · 2버튼) ---------- */
+.gate{position:fixed;inset:0;z-index:900;background:#FFFFFF;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .gate[hidden]{display:none}
-.gate-inner{max-width:430px;margin:0 auto;padding:18px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:100vh;display:flex;flex-direction:column}
-.gate-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px}
-.gate-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:-.03em}
-.gate-brand img{width:36px;height:36px;border-radius:11px}
-.gate-brand em{font-style:normal;color:var(--blue-d)}
-.gate-region{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 11px;white-space:nowrap}
-.gate-region svg{width:15px;height:15px;color:var(--blue-d)}
-.gate-region b{font-weight:800}
-.gate-hello{padding:26px 2px 0}
-.gate-hello .eyebrow{font-size:.8rem;font-weight:800;color:var(--blue-d);letter-spacing:.02em;margin:0 0 8px}
-.gate-hello h1{font-size:2.05rem;line-height:1.28;letter-spacing:-.04em;font-weight:800;color:var(--navy);margin:0 0 10px;word-break:keep-all}
-.gate-hello .sub{font-size:.95rem;color:var(--sub);line-height:1.6;margin:0;word-break:keep-all}
-.gate-card{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px}
-.gate-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.gate-card-head b{font-size:1.05rem;font-weight:800;color:var(--navy)}
-.gate-card-head span{font-size:.79rem;color:var(--faint);font-weight:600}
-.gate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.gate-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 11px;min-height:82px;transition:transform .12s var(--ease)}
-.gate-grid button:active{transform:scale(.97)}
-.gate-grid b{font-size:.88rem;font-weight:800;color:var(--navy);word-break:keep-all}
-.gate-grid span{font-size:.7rem;color:var(--faint);font-weight:600;word-break:keep-all}
-.gate-login{display:grid;gap:8px;margin-top:14px}
-.gate-login .btn{min-height:54px;font-size:1.02rem}
+.gate-inner{max-width:430px;margin:0 auto;padding:0 22px calc(16px + env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.gate-main{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,7vh,64px) 0 10px}
+.gate-house{display:block;width:176px;height:176px;margin:0 auto 4px;flex:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.gate-h1{margin:8px 0 0;font-size:1.6rem;line-height:1.36;letter-spacing:-.04em;font-weight:800;color:#0F1F3D;word-break:keep-all}
+.gate-sub{margin:10px 0 0;font-size:.95rem;font-weight:600;color:#64748B;letter-spacing:-.01em;word-break:keep-all}
+.gate-cta{width:100%;display:grid;gap:10px;margin-top:clamp(30px,6vh,50px)}
+.gate-cta .gate-btn{min-height:56px;border-radius:16px;padding:13px 16px;font-size:1.03rem;font-weight:800;letter-spacing:-.02em}
+.gate-btn.line{background:#FFFFFF;border:1.5px solid #E2E8F0;color:#0F1F3D}
+.gate-btn.line:active{background:#F8FAFC}
+.gate-kk-wrap{position:relative}
+.gate-badge{position:absolute;top:-13px;right:10px;z-index:1;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:#D23A1C;color:#FFFFFF;font-size:.74rem;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;pointer-events:none;
+  box-shadow:0 3px 8px rgba(210,58,28,.28)}
+.gate-badge::after{content:"";position:absolute;left:16px;bottom:-4px;width:9px;height:9px;border-radius:2px;background:#D23A1C;transform:rotate(45deg)}
+.gate-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px;margin-top:12px;max-width:100%}
+.gate-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font-size:.85rem;font-weight:600;color:#64748B;letter-spacing:-.01em;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(100,116,139,.5)}
+.gate-links button:active{color:#0F1F3D}
+.gate-links > span{color:#CBD5E1;font-size:.8rem;line-height:1;user-select:none}
+.gate-foot{flex:none;margin-top:auto;padding:14px 0 2px;text-align:center}
+.gate-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.83rem;font-weight:600;color:#64748B}
+.gate-legal button,.gate-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:.83rem;font-weight:600;color:#64748B;text-decoration:none}
+.gate-legal a{color:#475569}
+.gate-legal > span{color:#CBD5E1}
+.gate-notmed{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 3px;margin:0;font-size:.78rem;color:#64748B}
+.gate-notmed > span:first-child{display:inline-flex;align-items:center;min-height:44px}
+.gate-notmed > span[aria-hidden]{color:#CBD5E1}
+.gate-notmed button{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;font-size:.78rem;font-weight:700;color:#475569;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(71,85,105,.5)}
 .kk-sym{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
 .kk-sym svg{width:20px;height:20px;display:block}
 .btn.kk{background:#FEE500;color:#191600}
 .btn.kk:active{background:#F4DA00}
-.gate-trust{margin:16px 2px 0;font-size:.74rem;line-height:1.6;color:var(--faint);word-break:keep-all}
-.gate-bottom{margin-top:auto;padding-top:22px;text-align:center}
-.gate-quiet{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;color:var(--faint);font-size:.82rem}
-.gate-quiet button{font-size:.82rem;font-weight:700;color:var(--sub);padding:8px 4px;min-height:40px}
-.gate-quiet span{color:var(--mute)}
-.gate-notmed{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font-size:.76rem;color:var(--faint)}
-.gate-notmed i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
-.gate-notmed button{font-size:.76rem;font-weight:700;color:var(--blue-d);text-decoration:underline;padding:6px 2px;min-height:36px}
 html.gate-open,html.gate-open body{overflow:hidden}
 
 /* ---------- 3) 로그인·가입 시트 (v158 auth64 이식) ---------- */
@@ -1189,41 +1187,33 @@ html.gate-open,html.gate-open body{overflow:hidden}
     </div>
   </div>
 
-  <!-- v161 · 첫 화면 시작 게이트 (v158 #entryGate 계승) -->
+  <!-- v164 · 시작 게이트 — 미니멀 로그인 첫 화면(순백 배경 · 3D 집 아이콘 · 카카오/휴대폰 2버튼) -->
   <div class="gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
     <div class="gate-inner">
-      <header class="gate-top">
-        <div class="gate-brand"><img src="assets/logo-180.png" alt="똑똑쌤 로고" width="36" height="36"><span>똑똑<em>쌤</em></span></div>
-        <span class="gate-region"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>고양·파주</b> 방문</span>
-      </header>
-      <div class="gate-hello">
-        <p class="eyebrow">집으로 찾아오는 방문 재활</p>
-        <h1 id="gateTitle">오늘도 집에서,<br>건강하게</h1>
-        <p class="sub">면허를 확인한 선생님이 우리 집에서 1:1 · 방문 60분</p>
-      </div>
-      <section class="gate-card" aria-label="방문 재활 예약">
-        <div class="gate-card-head"><b>방문 재활 예약</b><span>지역·증상만 고르면 3분</span></div>
-        <button class="btn" type="button" data-gate="book">방문 재활 예약하기</button>
-      </section>
-      <nav class="gate-grid" aria-label="바로 가기">
-        <button type="button" data-gate="find"><b>선생님 찾기</b><span>면허·경력 비교</span></button>
-        <button type="button" data-gate="my"><b>내 예약·회차권</b><span>예약·잔여 확인</span></button>
-        <button type="button" data-gate="consult"><b>상담·문의</b><span>카톡·1:1</span></button>
-      </nav>
-      <div class="gate-login">
-        <button class="btn kk" type="button" data-gate="kakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
-        <button class="btn line" type="button" data-gate="phone">휴대폰 번호로 시작하기</button>
-      </div>
-      <p class="gate-trust">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-      <div class="gate-bottom">
-        <nav class="gate-quiet" aria-label="그 밖의 안내">
-          <button type="button" data-gate="login">로그인</button><span aria-hidden="true">·</span>
-          <button type="button" data-gate="browse">둘러보기</button><span aria-hidden="true">·</span>
-          <button type="button" data-gate="teacherLogin">선생님 로그인</button><span aria-hidden="true">·</span>
+      <div class="gate-main">
+        <img class="gate-house" src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" fetchpriority="high" draggable="false">
+        <h1 class="gate-h1" id="gateTitle">오늘도 집에서,<br>건강하게 시작해요</h1>
+        <p class="gate-sub">1:1 방문 재활, 똑똑쌤</p>
+        <div class="gate-cta">
+          <div class="gate-kk-wrap">
+            <button class="btn kk gate-btn" type="button" data-gate="kakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
+            <span class="gate-badge">3초면 OK</span>
+          </div>
+          <button class="btn line gate-btn" type="button" data-gate="phone">휴대폰 번호로 시작하기</button>
+        </div>
+        <nav class="gate-links" aria-label="더 알아보기">
+          <button type="button" data-gate="browse">둘러보기</button><span aria-hidden="true">|</span>
+          <button type="button" data-gate="teacherLogin">선생님 로그인</button><span aria-hidden="true">|</span>
           <button type="button" data-gate="teacherApply">선생님 지원</button>
         </nav>
-        <p class="gate-notmed"><i aria-hidden="true"></i><span>의료기관이 아니에요</span><button type="button" data-gate="biz">사업자 정보 보기</button></p>
       </div>
+      <footer class="gate-foot">
+        <nav class="gate-legal" aria-label="약관 안내">
+          <button type="button" data-gate="terms">이용약관</button><span aria-hidden="true">·</span>
+          <a href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+        </nav>
+        <p class="gate-notmed"><span>의료기관이 아니에요</span><span aria-hidden="true">·</span><button type="button" data-gate="biz">사업자 정보 보기</button></p>
+      </footer>
     </div>
   </div>
 
@@ -6460,9 +6450,9 @@ return { title, html, mount };
 })());
 
 __def('core/gate', (function() {
-// 똑똑쌤 v3 — v161 첫 화면(인트로 · 시작 게이트 · 로그인/가입 시트) · 처음 안내(튜토리얼)
+// 똑똑쌤 v3 — v164 시작 게이트(미니멀 로그인 첫 화면) · v161 인트로 · 로그인/가입 시트 · 처음 안내(튜토리얼)
 //   · 인트로: v158 runIntro() 이식 — 세션당 1회, ?intro=1 강제 / ?intro=0 끔, prefers-reduced-motion 시 숨김
-//   · 게이트: v158 #entryGate 계승 — 로그인 전 시작 화면(카카오로 시작하기·휴대폰 번호로 시작하기·둘러보기·선생님 로그인·지원)
+//   · 게이트: v158 #entryGate 계승 → v164 미니멀(흰 배경 · 3D 집 아이콘 · 카카오·휴대폰 2버튼 + 둘러보기/선생님/약관 점선 링크)
 //   · 로그인 시트: v158 auth64·signupFlow 이식 — 카카오(인가코드 리다이렉트 → /api/kakao/token → 프로필) + 휴대폰 OTP 3단계 + 약관 동의 기록
 const { icon } = __imp('icons');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, accountRole, sessionToken, sessionPhone, readSession, readSignup, saveSignup, readSavedAccounts, upsertSavedAccount, readKakao, saveKakao, kakaoIntentTake, startKakaoAuthorize, exchangeKakaoCode, appendConsent, currentSession } = __imp('core/auth');
@@ -6975,7 +6965,8 @@ function initGate(ctx) {
       if (a === 'kakao') { openAuth(ctxRef, { intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 30); return; }
       if (a === 'teacherLogin') { openAuth(ctxRef, { intent: 'teacher' }); return; }
       if (a === 'teacherApply') { try { location.href = 'ops.html#screen=partner'; } catch (_) {} return; }
-      if (a === 'biz') { hideGate(true); if (ctxRef) { ctxRef.go('my'); ctxRef.sheets.openBiz(ctxRef); } return; }
+      if (a === 'terms') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openTerms(ctxRef); } catch (_) {} }, 80); } return; }
+      if (a === 'biz') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openBiz(ctxRef); } catch (_) {} }, 80); } return; }
     });
   }
   const auth = document.getElementById('authSheet');
@@ -7610,7 +7601,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v163',
+  version: 'v164',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
