@@ -281,7 +281,9 @@ def _legacy_index():
             yield
             return
         head = open(idx, encoding="utf-8", errors="ignore").read(4000)
-        if 'name="app-version" content="v159"' not in head:
+        # v161: v159 이후 모든 버전(v159~)에서 환자 앱(v3)이 index.html 이므로 레거시 스위트는 ops.html(v158 원본)로 돌린다.
+        mv = re.search(r'<meta name="app-version" content="v(\d+)">', head)
+        if not mv or int(mv.group(1)) < 159:
             yield
             return
         bak = idx + ".v159.bak"

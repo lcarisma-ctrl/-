@@ -1,7 +1,33 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, daysLabel, won } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won } from '../data.js';
+import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function haversine(a, b) {
+  const rad = (d) => (d * Math.PI) / 180;
+  const R = 6371; const dLat = rad(b.lat - a.lat); const dLng = rad(b.lng - a.lng);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+}
+export function distanceKm(ctx, p) {
+  const g = ctx.state.gps;
+  if (!g || !(g.lat || g.lng)) return null;
+  let best = null;
+  (p.areas || []).forEach((a) => {
+    const c = REGION_CENTER[a];
+    if (!c) return;
+    const d = haversine({ lat: g.lat, lng: g.lng }, c);
+    if (best === null || d < best) best = d;
+  });
+  return best;
+}
+
+function reviewsOf(ctx, p) {
+  return reviewsForTeacher(ctx.serverReviews(), p);
+}
 
 export function filtered(ctx) {
   const f = ctx.state.find;
@@ -10,94 +36,135 @@ export function filtered(ctx) {
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (f.cond !== '전체') list = list.filter((p) => p.field === f.cond);
   const q = (f.q || '').trim();
-  if (q) list = list.filter((p) => `${p.name} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')}`.includes(q));
-  // 성별·경력·요일·시간대 값은 면허·경력 검증 후 공개 — 고른 필터가 있으면 검증 전 안내
-  const unverified = f.gender !== '전체' || f.career !== '전체' || f.day !== '전체' || f.time !== '전체';
-  if (unverified) return { list: [], unverified: true };
+  if (q) list = list.filter((p) => `${p.name} ${p.shortName || ''} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')} ${p.areas.join(' ')}`.includes(q));
+  if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
+  if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
+  if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
+  if (f.time !== '전체') list = list.filter((p) => (p.times || []).includes(f.time));
   if (f.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  if (f.sort === 'distance') {
+    const dOf = (p) => { const d = distanceKm(ctx, p); return d === null ? 99999 : d; };
+    list.sort((a, b) => dOf(a) - dOf(b));
+  }
   return { list, unverified: false };
 }
 
-function card(p, ctx) {
+function card(p, ctx, twoCol) {
   const fav = ctx.state.favs.has(p.id);
+  const sum = reviewSummaryOf(reviewsOf(ctx, p));
+  const dist = f2(ctx, p);
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
-      <span class="ph"><span class="avabox" style="width:92px;height:116px;border-radius:16px">${bustSVG()}</span></span>
+      <span class="ph"><span class="avabox" style="width:${twoCol ? '72px' : '92px'};height:${twoCol ? '92px' : '116px'};border-radius:16px">${bustSVG()}</span></span>
       <div class="who">
-        <div class="name">${p.name}<span class="badge">${p.license}</span></div>
+        <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}면허 검증 · 배상책임보험 가입</div>
+        ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
       </div>
       <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${p.name} 찜하기">${icon('heart', { size: 22, stroke: 2 })}</button>
     </div>
-    <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+    ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>프로필 심사   중· 심사 완료 후 예약 가능</span>
+      <span class="next"><i></i>프로필 심사 중 · 심사 완료 후 예약 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
 }
+function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
 
 export function html(ctx) {
   const f = ctx.state.find;
-  const { list, unverified } = filtered(ctx);
+  const { list } = filtered(ctx);
+  const shown = f.showAll ? list : list.slice(0, 5);
   const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
+  const recent = ctx.state.recentSearch || [];
+  const qEmpty = !(f.q || '').trim();
 
   const regionChips = REGIONS.map((r) => `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${r.sub ? `<small>${r.sub}</small>` : ''}</button>`).join('');
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
 
   let listHTML = '';
-  if (unverified) {
-    listHTML = `<div class="empty-box"><h3>검증 후 공개되는 조건이에요</h3>`
-      + '<p>성별·경력·가능 요일 조건은 선생님의 면허와 경력을 검증한 뒤 공개돼요. 지금은 지역과 분야로 찾아보세요.</p>'
-      + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
-  } else if (!list.length) {
+  if (!list.length) {
     const msg = f.cond === '소아 재활'
       ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
       : '필터를 줄이거나 다른 지역을 골라 보세요.';
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
       + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
   } else {
-    listHTML = list.map((p) => card(p, ctx)).join('');
+    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
+      + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
   }
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
+
+  const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
+    ? `<div class="recent-chips" aria-label="추천·최근 검색어">`
+      + recent.slice(0, 4).map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">최근 · ${esc(q)}</button>`).join('')
+      + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
+      + '</div>' : '';
 
   return `
   <div class="topbar">
     <span class="ttl">선생님 찾기</span>
     <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="gps" aria-label="내 주변 거리순 정렬" aria-pressed="${f.sort === 'distance'}" style="${f.sort === 'distance' ? 'color:var(--blue-d)' : ''}">${icon('pin', { size: 22, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
   </div>
   <div class="pad" style="padding-top:6px">
     <label class="search">${icon('search', { size: 20, stroke: 2 })}
-      <input id="findQ" type="search" placeholder="선생님 이름, 분야로 검색" aria-label="선생님 검색" value="${f.q.replace(/"/g, '&quot;')}">
+      <input id="findQ" type="search" placeholder="선생님 이름, 분야로 검색" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
+      <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
-    <div style="height:16px"></div>
+    ${suggestHtml}
+    <div style="height:14px"></div>
     <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
+      ${(activeFilters || (f.q || '').trim() || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
+      <button class="sort-btn" type="button" data-act="view" aria-pressed="${f.twoCol}">${f.twoCol ? '1열' : '2열'}</button>
     </div>
-    <div id="teacherList" style="margin-top:12px">${listHTML}</div>
+    ${listHTML}
     <p class="notice" style="margin-top:18px">일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
   </div>`;
 }
 
+function saveRecent(ctx, q) {
+  const v = String(q || '').trim();
+  if (v.length < 1) return;
+  const list = (ctx.state.recentSearch || []).filter((x) => x !== v);
+  list.unshift(v);
+  ctx.state.recentSearch = list.slice(0, 5);
+}
+
 export function mount(el, ctx) {
+  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached) ctx.rerender(); });
   const q = el.querySelector('#findQ');
   if (q) {
     q.addEventListener('input', () => {
       ctx.state.find.q = q.value;
+      ctx.state.find.showAll = false;
       clearTimeout(mount._t);
       mount._t = setTimeout(() => ctx.rerender(), 180);
+    });
+    q.addEventListener('change', () => {
+      if ((q.value || '').trim().length >= 2) { saveRecent(ctx, q.value); ctx.save(); }
     });
   }
 
   el.addEventListener('click', (e) => {
+    const sug = e.target.closest('[data-sugg]');
+    if (sug) {
+      ctx.state.find.q = sug.dataset.sugg;
+      saveRecent(ctx, sug.dataset.sugg);
+      ctx.save();
+      ctx.rerender();
+      return;
+    }
     const fav = e.target.closest('[data-fav]');
     if (fav) {
       e.stopPropagation();
@@ -114,10 +181,26 @@ export function mount(el, ctx) {
       if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
       else if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'sort') ctx.sheets.openSort(ctx);
-      else if (a === 'reset') {
+      else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
+      else if (a === 'more') { ctx.state.find.showAll = true; ctx.rerender(); }
+      else if (a === 'gps') {
+        if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
+        ctx.toast('내 위치를 확인하고 있어요');
+        navigator.geolocation.getCurrentPosition((pos) => {
+          ctx.state.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
+          ctx.state.find.sort = 'distance';
+          ctx.save();
+          ctx.rerender();
+          ctx.toast('가까운 지역 순으로 정렬했어요');
+        }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+      } else if (a === 'reset') {
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
         ctx.rerender();
-      } else if (a === 'tcard') ctx.go(`detail/${act.dataset.id}`, { push: true });
+      } else if (a === 'tcard') {
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
+        ctx.go(`detail/${act.dataset.id}`, { push: true });
+      }
       return;
     }
     const chip = e.target.closest('[data-region],[data-cond]');

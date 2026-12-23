@@ -2608,6 +2608,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
                     <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">접수 목록 · 서버</h3><p class="sec-sub" id="adminIntakeSub80">서버에 저장된 예약·지원서를 불러와요.</p></div></div>
                     <div class="admin-queue" id="adminIntake80"></div>
                   </div>
+                  <div id="adminReviews161">
+                    <div class="sec-head mt-16 mb-6"><div><h3 class="sec-title">후기 승인 · 서버</h3><p class="sec-sub" id="adminReviewsSub161">방문 완료 환자가 남긴 후기예요. 승인해야 환자 앱 선생님 소개·홈에 표시돼요.</p></div></div>
+                    <div class="admin-queue" id="adminReviewsList161"></div>
+                  </div>
                 </div>
 
                 <div class="ag82-pane" data-ap="fee">
@@ -20293,6 +20297,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var names = [];
     (partner.schedule || []).forEach(function (s) { if (s.patient && names.indexOf(s.patient) === -1) names.push(s.patient); });
     (partner.journals || []).forEach(function (j) { if (j.patient && names.indexOf(j.patient) === -1) names.push(j.patient); });
+    try { TT_COMM161.patientNames().forEach(function (n) { if (n && names.indexOf(n) === -1) names.push(n); }); if (TT_COMM161.canServer && TT_COMM161.canServer() && !renderTpQuickLog._srvPending) { renderTpQuickLog._srvPending = true; TT_COMM161.refreshBookings().then(function (r) { renderTpQuickLog._srvPending = false; if (r && r.ok && !r.cached) renderTpQuickLog(); }); } } catch (eNm161) {}
     ['#qlPatient', '#tpPatient'].forEach(function (sel) {
       var el = $(sel);
       if (!el || !names.length) return;
@@ -20422,6 +20427,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         hasPhoto: !!res.hasPhoto, photoChars: res.journal.photo ? res.journal.photo.chars : 0, at: Date.now()
       };
     } catch (e) {}
+    try { TT_COMM161.saveJournal(res.journal, patient); } catch (eCommJ) {}
     return res;
   }
 
@@ -28450,15 +28456,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     chatCtx.as = opts.as === 'teacher' ? 'teacher' : 'customer';
     chatCtx.patient = opts.patient || '';
     chatCtx.support = !!opts.support;
-    var key = chatThreadKey();
-    if (!chatStore[key] || !chatStore[key].length) {
-      var hello = chatCtx.support
-        ? '안녕하세요, 똑똑쌤 고객센터입니다. 궁금한 점을 남겨주시면 평일 09~20시에 답변드릴게요.'
-        : (chatCtx.as === 'teacher'
-          ? '고객님 안녕하세요. 방문 일정이나 궁금한 점 편하게 남겨주세요.'
-          : '안녕하세요, ' + teacherName(chatCtx.teacherId).replace(' 선생님', '') + ' 선생님입니다. 편하게 물어보세요.');
-      chatStore[key] = [{ id: TtModel.newId('chatMessage'), from: 'teacher', text: hello, at: nowHM(), createdAt: TtModel.nowIso() }];
-      saveChats();
+    chatCtx.bookingId = null; chatCtx.serverMsgs = []; chatCtx.serverErr = '';
+    /* v161 · 담당 환자의 확정·완료 예약이 있으면 서버 1:1 스레드(/api/chat/messages)를 불러온다 */
+    if (chatCtx.as === 'teacher' && chatCtx.patient) {
+      try {
+        TT_COMM161.refreshBookings().then(function () {
+          var bk = TT_COMM161.matchBooking(chatCtx.patient, '');
+          if (bk && (bk.status === 'confirmed' || bk.status === 'completed')) {
+            chatCtx.bookingId = bk.id;
+            TT_COMM161.getThread(bk.id).then(function (d) {
+              chatCtx.serverMsgs = d.messages || []; chatCtx.serverErr = '';
+              if (chatSheetOpen() && chatCtx.bookingId === bk.id) renderChat();
+            }).catch(function (e) {
+              chatCtx.serverErr = (e && e.code) || 'error';
+              if (chatSheetOpen() && chatCtx.bookingId === bk.id) renderChat();
+            });
+          }
+        });
+      } catch (eC161) {}
     }
     renderChat();
     var sheet = $('#chatSheet');
@@ -28475,14 +28490,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var id = chatCtx.teacherId;
     var t = teacherById(id);
     var d = teacherDetails[id] || {};
-    var msgs = chatStore[chatThreadKey()] || [];
+    var usingServer161 = !!chatCtx.bookingId;
+    var msgs = usingServer161
+      ? (chatCtx.serverMsgs || []).map(function (m) { return { from: m.from === 'patient' ? 'customer' : 'teacher', who: m.from, text: m.text, at: String(m.at || '').slice(11, 16), createdAt: m.at }; })
+      : (chatStore[chatThreadKey()] || []);
     var mySide = chatCtx.as === 'teacher' ? 'teacher' : 'customer';
     var title = chatCtx.support
       ? '똑똑쌤 고객센터'
       : (mySide === 'teacher' ? (chatCtx.patient || '고객') : (t ? t.name + ' 선생님' : '선생님'));
-    var sub = chatCtx.support
-      ? '1:1 문의 · 평일 09:00~20:00 · 시연용'
-      : (mySide === 'teacher' ? '고객과의 1:1 메시지 · 시연용' : '보통 5분 내 답장 · 평일 09~20시');
+    var sub = usingServer161
+      ? '방문 1:1 채팅 · 서버에 저장돼요'
+      : (chatCtx.support
+        ? '1:1 문의 · 평일 09:00~20:00'
+        : (mySide === 'teacher' ? (chatCtx.patient ? '확정된 예약이 연결되면 환자 앱과 서버로 이어져요' : '고객과의 1:1 메시지') : '보통 5분 내 답장 · 평일 09~20시'));
     var av = chatCtx.support
       ? '똑'
       : (mySide === 'teacher' ? (chatCtx.patient ? chatCtx.patient.charAt(0) : '보') : (t ? t.name.charAt(0) : '쌤'));
@@ -28494,6 +28514,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var mine = m.from === mySide;
       return '<div class="bubble ' + (mine ? 'me' : 'you') + '">' + esc(m.text) + '<span class="b-when">' + esc(m.at || '') + '</span></div>';
     }).join('');
+    if (usingServer161 && chatCtx.serverErr) log = '<p class="mini-note" style="padding:8px 4px">서버 대화를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>' + log;
     body.innerHTML =
       '<div class="chat-head">' +
         headAv +
@@ -28526,6 +28547,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var input = $('#chatInput');
     var msg = (rawText != null ? rawText : (input ? input.value : '')).trim();
     if (!msg) { if (input) input.focus(); return; }
+    if (chatCtx.bookingId) {
+      /* v161 · 서버 1:1 채팅으로 전송 */
+      if (chatCtx._sending) return;
+      chatCtx._sending = true;
+      TT_COMM161.sendThread(chatCtx.bookingId, msg).then(function () {
+        if (input) input.value = '';
+        return TT_COMM161.getThread(chatCtx.bookingId);
+      }).then(function (d) {
+        chatCtx._sending = false; chatCtx.serverMsgs = d.messages || []; chatCtx.serverErr = '';
+        renderChat();
+      }).catch(function (err) {
+        chatCtx._sending = false;
+        var c = (err && err.code) || '';
+        try { toast(c === 'auth_required' ? '로그인이 필요해요. 다시 로그인해 주세요.' : (c === 'chat_locked' ? '확정된 예약에만 채팅할 수 있어요.' : '메시지를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.')); } catch (e0) {}
+      });
+      return;
+    }
     var key = chatThreadKey();
     var thread = chatStore[key] || (chatStore[key] = []);
     var mySide = chatCtx.as === 'teacher' ? 'teacher' : 'customer';
@@ -28533,31 +28571,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     saveChats();
     if (input) input.value = '';
     renderChat();
-    
-    try {
-      TT_SMS104.chatPing({
-        thread: key, to: (chatCtx && chatCtx.phone) || '',
-        from: mySide === 'teacher' ? ((partner && partner.name) || '담당 선생님') : (currentAccountName() || '고객')
-      });
-    } catch (eSms104c) {}
-    scheduleDemoReply(key, mySide, msg);
+    /* 시연 답장(scheduleDemoReply)은 v161에서 꺼졌어요. 예약이 서버에 연결되지 않은 대화는 이 기기에만 남아요. */
   }
 
   function scheduleDemoReply(key, mySide, msg) {
-    var from = mySide === 'teacher' ? 'customer' : 'teacher';
-    var reply = mySide === 'teacher' ? '네, 확인했습니다. 감사합니다.' : pickDemoReply(msg);
-    setTimeout(function () {
-      var thread = chatStore[key] || (chatStore[key] = []);
-      thread.push({ id: TtModel.newId('chatMessage'), from: from, text: reply, at: nowHM(), createdAt: TtModel.nowIso() });
-      saveChats();
-      if (chatSheetOpen() && chatThreadKey() === key) {
-        renderChat();
-        toast('새 메시지가 도착했어요.');
-      } else if (mySide !== 'teacher') {
-        /* v118 · 보고 있지 않은 대화방에 새 메시지가 오면 알림함에 쌓는다(1:1 채팅 알림 설정). */
-        try { pushChatNotif118(key, reply); } catch (eCn118) {}
-      }
-    }, 700);
+    /* v161 · 가짜(시연) 답장 금지 — 답장은 실제 담당 선생님·운영팀이 환자 앱에서 보내야만 표시된다. */
+    return;
   }
 
   function closeChat() {
@@ -34227,6 +34246,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       toast(got > 0 ? ('평가지 저장 · 고객에게 공유했어요. ' + pts(got) + ' 적립') : '평가지 저장 · 고객에게 공유했어요.');
       var out = { ok: true, id: rec.id, kind: kind, round: rec.round, patient: name, scores: rec.scores, points: got };
       try { window.__ttokttokAssess81 = out; } catch (e) {}
+    try { TT_COMM161.saveAssessment(rec); } catch (eCommA81) {}
       return { ok: true, record: rec, points: got };
     }
 
@@ -39215,6 +39235,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { adminAllHtml80(); } catch (e) {}
     try { if (window.__renderGradeConsole82) window.__renderGradeConsole82(); } catch (e) {}
     try { renderIntake80(); } catch (e) {}
+    try { if (window.__renderAdminReviews161) window.__renderAdminReviews161(); } catch (e) {}
     try { if (window.__ttokttokV81) window.__ttokttokV81.render(); } catch (e) {}
   }
   
@@ -39237,9 +39258,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         if (it.field) bits.push(it.field);
         if (it.wishTime) bits.push('희망 ' + it.wishTime);
         if (it.career) bits.push('경력 ' + it.career);
-        var acts = ['contacted', 'assigned', 'done'].map(function (k) {
+        var keys161 = isT ? ['contacted', 'assigned', 'done'] : ['contacted', 'assigned', 'confirmed', 'completed', 'canceled'];
+        var acts = keys161.map(function (k) {
           return '<button class="chip' + (it.status === k ? ' is-on' : '') + '" type="button" data-intake-status="' + k + '" data-intake-kind="' + (isT ? 'teacher' : 'booking') + '" data-intake-id="' + esc(it.id) + '" aria-pressed="' + (it.status === k) + '">' + INTAKE_STATUS_LABEL80[k] + '</button>';
         }).join('');
+        if (!isT && (it.status === 'confirmed' || it.status === 'completed')) acts += '<button class="chip is-on" type="button" data-chat161="' + esc(it.id) + '" data-chat161-name="' + esc(it.name || '') + '">1:1 채팅</button>';
         return '<div class="intake-row" data-intake-item="' + esc(it.id) + '">' +
           '<div class="intake-top"><b>' + esc(label) + ' · ' + esc(it.name || '') + '</b><span>' + esc(when) + '</span></div>' +
           '<div class="intake-meta">' + esc(String(it.phone || '').replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3')) + ' · ' + esc(it.id) + ' · ' + esc(INTAKE_STATUS_LABEL80[it.status] || it.status) + '</div>' +
@@ -39263,7 +39286,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       st.disabled = true;
       TT_INTAKE.setStatus(st.getAttribute('data-intake-kind'), st.getAttribute('data-intake-id'), st.getAttribute('data-intake-status')).then(function (r) {
         st.disabled = false;
-        if (r && r.ok) { try { toast('접수 상태를 바꿨어요.'); } catch (err) {} renderIntake80(); }
+        if (r && r.ok) { try { toast('접수 상태를 바꿨어요.'); } catch (err) {} renderIntake80(); try { TT_COMM161.refreshBookings(true); } catch (eBr161) {} }
         else { try { toast('상태를 바꾸지 못했어요.'); } catch (err) {} }
       });
       return;
@@ -39334,6 +39357,81 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     window.__ttokttokIntake80api = { booking: TT_INTAKE.sendBooking, teacher: TT_INTAKE.sendTeacher, list: TT_INTAKE.list,
       mine: TT_INTAKE.mine, change: TT_INTAKE.change, checkEval: TT_INTAKE.checkEval, syncMine: TT_INTAKE.syncMine };
   } catch (e) { try { window.__ttokttokHookError80 = String(e && e.message || e); } catch (x) {} }
+  /* ===================================================================
+     v161 · 서버 커뮤니티 API (relay v2.7) — 채팅·방문기록·후기·포인트 연동
+     · 2분 일지·평가지 → /api/records 로 보내 환자 앱 "기록" 탭에 실제 반영
+     · 1:1 채팅 → /api/chat/messages (예약 확정·완료 건) · 가짜 답장 없음
+     · 후기 승인(/api/reviews/status)은 관리자 콘솔 #adminReviews161 에서 처리
+     =================================================================== */
+  var TT_COMM161 = (function () {
+    var BASE = 'https://49-247-132-133.sslip.io';
+    var bookingsCache = { at: 0, items: [] };
+    function adminToken() { try { var st = TT_ADMIN.stored ? TT_ADMIN.stored() : null; if (st && st.token) return st.token; } catch (e) {} try { var a = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null'); return (a && a.token) || (TT_ADMIN.state && TT_ADMIN.state().token) || ''; } catch (e) { return ''; } }
+    function session() { try { var s = TT_AUTH && TT_AUTH.session ? TT_AUTH.session() : null; return { token: (TT_AUTH.token && TT_AUTH.token()) || (s && (s.token || s.access_token)) || '', phone: (s && s.phone) || '' }; } catch (e) { return { token: '', phone: '' }; } }
+    function headers() {
+      var h = { 'Content-Type': 'application/json' };
+      var a = adminToken(); if (a) h['X-Admin-Token'] = a;
+      var s2 = session(); if (s2.token) { h['X-User-Token'] = String(s2.token); if (s2.phone) h['X-User-Phone'] = String(s2.phone).replace(/[^0-9]/g, ''); }
+      return h;
+    }
+    function req(method, path, body, params) {
+      var url = BASE + path;
+      if (params) { var qs = Object.keys(params).filter(function (k) { return params[k] != null && params[k] !== ''; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&'); if (qs) url += '?' + qs; }
+      var opt = { method: method, headers: headers(), cache: 'no-store' };
+      if (method !== 'GET') opt.body = JSON.stringify(body || {});
+      return fetch(url, opt).then(function (r) { return r.text().then(function (t) { var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {} d = d || {}; if (!r.ok || d.ok === false) { var er = new Error(d.error || ('http_' + r.status)); er.code = d.error || ('http_' + r.status); er.status = r.status; er.body = d; throw er; } return d; }); });
+    }
+    function canServer() { var s3 = session(); return !!(adminToken() || s3.token); }
+    function refreshBookings(force) {
+      if (!canServer()) return Promise.resolve({ ok: false, items: bookingsCache.items || [] });
+      if (!force && bookingsCache.items.length && Date.now() - bookingsCache.at < 30000) return Promise.resolve({ ok: true, items: bookingsCache.items, cached: true });
+      return req('GET', '/api/bookings').then(function (d) { bookingsCache = { at: Date.now(), items: d.items || [] }; return { ok: true, items: bookingsCache.items }; })
+        .catch(function () { return { ok: false, items: bookingsCache.items || [] }; });
+    }
+    function normName(n) { return String(n || '').replace(/\s*님\s*$/, '').trim(); }
+    function matchBooking(patientName, reservationNo) {
+      var list = bookingsCache.items || [];
+      var rid = String(reservationNo || '').trim();
+      if (rid) { for (var i = 0; i < list.length; i++) { if (list[i].id === rid || (list[i].localNo && list[i].localNo === rid)) return list[i]; } }
+      var nm = normName(patientName);
+      if (!nm) return null;
+      for (var j = 0; j < list.length; j++) { var bn = normName(list[j].name); if (bn && (bn === nm || bn.indexOf(nm) === 0 || nm.indexOf(bn) === 0)) return list[j]; }
+      return null;
+    }
+    function patientNames() { return (bookingsCache.items || []).map(function (b) { return (b && ((b.status === 'confirmed' || b.status === 'completed')) && b.name) ? String(b.name) : ''; }).filter(Boolean); }
+    function saveJournal(rec, patient) {
+      if (!rec) return Promise.resolve({ ok: false, error: 'no_record' });
+      return refreshBookings(true).then(function () {
+        var bk = matchBooking(patient, rec.reservationId);
+        if (!bk) { try { toast('서버 예약과 연결되지 않아 일지가 이 기기에만 저장됐어요.'); } catch (e) {} return { ok: false, error: 'booking_not_found' }; }
+        var acts = (rec.activities || []).map(function (a) { try { if (TtModel && TtModel.quickActivityLabel) return TtModel.quickActivityLabel(a); } catch (e) {} return String(a); });
+        return req('POST', '/api/records', { bookingId: bk.id, kind: 'journal', date: rec.date || '', visitDate: rec.visitDate || rec.date || '', pain: rec.pain5, condition: rec.condition5, activities: acts, note: rec.note || '', nextFocus: rec.nextFocus || '', teacherName: (partner && partner.name) || '', startedAt: rec.startedAt || '', endedAt: rec.endedAt || '' })
+          .then(function (d) { try { toast('방문 일지가 환자 기록 탭에 올라갔어요.' + (d && d.pointsAwarded ? ' 10회 완주 45,000P도 적립됐어요.' : '')); } catch (e2) {} return { ok: true, id: d.id, bookingId: bk.id, pointsAwarded: d.pointsAwarded || null }; })
+          .catch(function (err) {
+            var c = (err && err.code) || '';
+            try { toast(c === 'auth_required' ? '로그인 후 일지를 서버에 올릴 수 있어요. (이 기기에는 저장됨)' : (c === 'booking_not_confirmed' || c === 'record_locked' ? '확정된 예약에만 일지를 올릴 수 있어요. (이 기기에는 저장됨)' : '서버에 일지를 올리지 못했어요. (이 기기에는 저장됨)')); } catch (e3) {}
+            return { ok: false, error: c || 'network' };
+          });
+      });
+    }
+    function saveAssessment(rec) {
+      if (!rec) return Promise.resolve({ ok: false, error: 'no_record' });
+      return refreshBookings(true).then(function () {
+        var bk = matchBooking(rec.patient, '');
+        if (!bk) return { ok: false, error: 'booking_not_found' };
+        return req('POST', '/api/records', { bookingId: bk.id, kind: 'assessment', date: rec.date || '', phase: rec.kind === 'follow' ? 'follow' : 'init', round: rec.round || 1, scores: rec.scores || {}, zones: rec.zones || [], flags: rec.flags || [], goals: rec.goals || [], memo: rec.memo || '', teacherName: rec.teacherName || (partner && partner.name) || '' })
+          .then(function (d) { try { toast('평가지가 환자 기록 탭에 올라갔어요.'); } catch (e) {} return { ok: true, id: d.id, bookingId: bk.id }; })
+          .catch(function (err) { var c = (err && err.code) || ''; try { toast(c === 'auth_required' ? '로그인 후 평가지가 서버로 전해져요.' : '평가지가 서버에 올라가지 않았어요. (이 기기에 저장됨)'); } catch (e2) {} return { ok: false, error: c || 'network' }; });
+      });
+    }
+    function getThread(bookingId) { return req('GET', '/api/chat/messages', null, { bookingId: bookingId }); }
+    function sendThread(bookingId, text) { return req('POST', '/api/chat/messages', { bookingId: bookingId, text: text }); }
+    function adminReviews() { return req('GET', '/api/reviews').then(function (d) { return d.items || []; }); }
+    function moderateReview(id, status) { return req('POST', '/api/reviews/status', { id: id, status: status }); }
+    return { refreshBookings: refreshBookings, bookings: function () { return bookingsCache.items || []; }, matchBooking: matchBooking, patientNames: patientNames, saveJournal: saveJournal, saveAssessment: saveAssessment, getThread: getThread, sendThread: sendThread, adminReviews: adminReviews, moderateReview: moderateReview, canServer: canServer, req: req };
+  })();
+  try { window.__ttokttokComm161 = TT_COMM161; } catch (e) {}
+
   try {
     setTimeout(function () { try { TT_ADMIN.verify(); } catch (e) {} }, 900);
     setTimeout(function () { try { TT_ADMIN.syncUI(); } catch (e) {} }, 1200);
@@ -41203,6 +41301,96 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', schedule); else schedule();
   } catch (e) {}
   try { W.__ttokttokBuyDodge153 = { sync: apply, version: 'v153' }; } catch (e) {}
+})();
+</script>
+<script>
+/* v161 · 관리자 콘솔 — 후기 승인 + 예약 1:1 채팅 (relay v2.7 /api/reviews · /api/chat/messages) */
+(function(){
+  var BASE='https://49-247-132-133.sslip.io';
+  function adminTok(){ try { var a=JSON.parse(localStorage.getItem('ttokttok_admin_session_v1')||'null'); if(a&&a.token&&(!Number(a.trust_until||0)||Number(a.trust_until)>Math.floor(Date.now()/1000))) return a.token; } catch(e){} return ''; }
+  function hdr(){ var h={'Content-Type':'application/json'}; var t=adminTok(); if(t) h['X-Admin-Token']=t; return h; }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function api(method,path,body,params){ var url=BASE+path; if(params){var q=Object.keys(params).filter(function(k){return params[k]!=null&&params[k]!=='';}).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]);}).join('&'); if(q) url+='?'+q;} var o={method:method,headers:hdr(),cache:'no-store'}; if(method!=='GET') o.body=JSON.stringify(body||{}); return fetch(url,o).then(function(r){return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){} d=d||{}; if(!r.ok||d.ok===false){var er=new Error(d.error||('http_'+r.status)); er.code=d.error||('http_'+r.status); throw er;} return d;});}); }
+  window.__renderAdminReviews161 = function(){
+    var box=document.getElementById('adminReviewsList161'); if(!box) return;
+    if(!adminTok()){ box.innerHTML='<div class="intake-row"><div class="intake-meta">관리자 인증 후 후기 승인 목록을 불러올 수 있어요.</div></div>'; return; }
+    if(box.getAttribute('data-loading')==='1') return;
+    box.setAttribute('data-loading','1');
+    api('GET','/api/reviews').then(function(d){
+      box.setAttribute('data-loading','0');
+      var items=d.items||[];
+      if(!items.length){ box.innerHTML='<div class="intake-row"><div class="intake-meta">아직 등록된 후기가 없어요. 방문 완료 환자가 후기를 남기고 승인하면 표시돼요.</div></div>'; return; }
+      box.innerHTML=items.map(function(r){
+        var st=r.status||'pending'; var pill=st==='approved'?'승인됨':(st==='rejected'?'거절됨':'승인 대기');
+        return '<div class="intake-row" data-review161="'+esc(r.id)+'">'
+          +'<div class="intake-top"><b>별점 '+Number(r.stars||0)+' / 5 · '+esc(r.maskedName||'환자')+'</b><span>'+esc(String(r.at||'').replace('T',' ').slice(0,16))+'</span></div>'
+          +'<div class="intake-meta">'+esc(r.teacherName||r.teacherId||'선생님 미지정')+' · '+pill+'</div>'
+          +'<div class="intake-meta" style="white-space:pre-wrap">'+esc(r.text||'')+'</div>'
+          +((r.tags&&r.tags.length)?'<div class="intake-meta">#'+r.tags.map(esc).join(' #')+'</div>':'')
+          +'<div class="intake-acts">'
+          +'<button class="chip'+(st==='approved'?' is-on':'')+'" type="button" data-review161-status="approved" data-review161-id="'+esc(r.id)+'">승인</button>'
+          +'<button class="chip'+(st==='rejected'?' is-on':'')+'" type="button" data-review161-status="rejected" data-review161-id="'+esc(r.id)+'">거절</button>'
+          +'<button class="chip'+(st==='pending'?' is-on':'')+'" type="button" data-review161-status="pending" data-review161-id="'+esc(r.id)+'">대기로</button>'
+          +'</div></div>';
+      }).join('');
+    }).catch(function(e){ box.setAttribute('data-loading','0'); box.innerHTML='<div class="intake-row"><div class="intake-meta">후기를 불러오지 못했어요. ('+esc((e&&e.code)||'network')+')</div></div>'; });
+  };
+  var chat={ bookingId:'', name:'', msgs:[], busy:false, timer:null };
+  function ensureModal(){
+    var m=document.getElementById('adminChat161');
+    if(m) return m;
+    m=document.createElement('div'); m.id='adminChat161'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.hidden=true;
+    m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,18,36,.5);display:flex;align-items:flex-end;justify-content:center';
+    m.innerHTML='<div style="width:100%;max-width:430px;background:#fff;border-radius:22px 22px 0 0;max-height:86vh;display:flex;flex-direction:column;padding-bottom:14px">'
+      +'<div class="sheet-handle" aria-hidden="true"></div>'
+      +'<button class="sheet-close sheet-close-top" type="button" data-chat161-close aria-label="닫기">✕</button>'
+      +'<div class="sheet-scroll" style="padding:10px 18px 16px;overflow-y:auto">'
+      +'<h2 class="sheet-title" id="adminChat161Title">1:1 채팅</h2><p class="sheet-desc" id="adminChat161Sub">예약 확정된 방문의 실제 대화예요. 메시지는 서버에 저장되고 환자 앱에 표시돼요.</p>'
+      +'<div id="adminChat161Log" style="display:flex;flex-direction:column;gap:8px;margin:10px 0;min-height:120px"></div>'
+      +'<div style="display:flex;gap:6px"><input id="adminChat161Input" class="input" type="text" maxlength="500" placeholder="환자에게 보낼 메시지" style="flex:1;min-height:46px;border:1px solid #d7dce2;border-radius:12px;padding:0 12px"><button class="btn btn-navy btn-sm" type="button" data-chat161-send style="width:auto;min-height:46px">보내기</button></div>'
+      +'</div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function(e){
+      if(e.target===m||e.target.closest('[data-chat161-close]')){ closeChat(); return; }
+      if(e.target.closest('[data-chat161-send]')) sendAdminChat();
+    });
+    var inp=m.querySelector('#adminChat161Input');
+    if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendAdminChat(); } });
+    return m;
+  }
+  function paintChat(){
+    var m=document.getElementById('adminChat161'); if(!m) return;
+    var t=m.querySelector('#adminChat161Title'); if(t) t.textContent='1:1 채팅 · '+(chat.name||chat.bookingId);
+    var log=m.querySelector('#adminChat161Log'); if(!log) return;
+    log.innerHTML=chat.msgs.length?chat.msgs.map(function(x){ var mine=x.from!=='patient'; return '<div style="align-self:'+(mine?'flex-end':'flex-start')+';max-width:82%"><div style="background:'+(mine?'#1B4079':'#F2F4F7')+';color:'+(mine?'#fff':'#111')+';border-radius:14px;padding:9px 12px;font-size:.9rem;white-space:pre-wrap">'+esc(x.text)+'</div><div style="font-size:.7rem;color:#7c8ca3;margin-top:2px;text-align:'+(mine?'right':'left')+'">'+(mine?(x.from==='teacher'?'선생님':'운영팀'):'환자')+' · '+esc(String(x.at||'').replace('T',' ').slice(5,16))+'</div></div>'; }).join('')
+      :'<p class="intake-meta" style="text-align:center;margin:22px 0;color:#7c8ca3">아직 대화가 없어요. 첫 메시지를 보내 보세요.</p>';
+  }
+  function loadChat(){ if(!chat.bookingId) return; api('GET','/api/chat/messages',null,{bookingId:chat.bookingId}).then(function(d){ chat.msgs=d.messages||[]; paintChat(); }).catch(function(){}); }
+  function openChat(bookingId,name){
+    chat.bookingId=bookingId; chat.name=name||''; chat.msgs=[];
+    var m=ensureModal(); m.hidden=false; paintChat(); loadChat();
+    if(chat.timer) clearInterval(chat.timer);
+    chat.timer=setInterval(function(){ var mm=document.getElementById('adminChat161'); if(!mm||mm.hidden){ clearInterval(chat.timer); chat.timer=null; return; } loadChat(); }, 5000);
+  }
+  function closeChat(){ var m=document.getElementById('adminChat161'); if(m) m.hidden=true; if(chat.timer){ clearInterval(chat.timer); chat.timer=null; } }
+  function sendAdminChat(){
+    var m=document.getElementById('adminChat161'); if(!m||chat.busy) return;
+    var inp=m.querySelector('#adminChat161Input'); var text=((inp&&inp.value)||'').trim(); if(!text||!chat.bookingId) return;
+    chat.busy=true;
+    api('POST','/api/chat/messages',{bookingId:chat.bookingId,text:text}).then(function(){ if(inp) inp.value=''; chat.busy=false; return api('GET','/api/chat/messages',null,{bookingId:chat.bookingId}); })
+      .then(function(d){ chat.msgs=d.messages||[]; paintChat(); })
+      .catch(function(e){ chat.busy=false; try{ alert('메시지를 보내지 못했어요. ('+((e&&e.code)||'network')+')'); }catch(x){} });
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var c=t.closest('[data-chat161]'); if(c){ e.preventDefault(); openChat(c.getAttribute('data-chat161'), c.getAttribute('data-chat161-name')); return; }
+    var rs=t.closest('[data-review161-status]');
+    if(rs){ e.preventDefault(); var id=rs.getAttribute('data-review161-id'), st=rs.getAttribute('data-review161-status'); rs.disabled=true;
+      api('POST','/api/reviews/status',{id:id,status:st}).then(function(){ window.__renderAdminReviews161(); }).catch(function(e2){ rs.disabled=false; try{ alert('후기 상태를 바꾸지 못했어요. ('+((e2&&e2.code)||'network')+')'); }catch(x){} });
+      return; }
+    if(t.closest('#adminOpen80')||t.closest('#adminBadge80')){ setTimeout(function(){ try{ window.__renderAdminReviews161(); }catch(x){} }, 60); }
+  });
+  window.__adminChat161 = { open: openChat, close: closeChat };
 })();
 </script>
 </body>

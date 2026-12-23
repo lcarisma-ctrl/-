@@ -90,6 +90,10 @@ export function html(ctx) {
       <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="tools"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>자가 측정 기록<span class="val">${toolsText}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${(ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${(ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${(ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 예약 요청<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
 
     <p class="menu-head">설정</p>
@@ -111,6 +115,8 @@ export function html(ctx) {
     <p class="menu-head">도움말</p>
     <div class="menu-card menu">
       <button type="button" data-act="guide"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>이용 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="notifpreview"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 문구 미리보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="safety"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>긴급 연락 · 안전 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
 
@@ -168,7 +174,13 @@ export function mount(host, ctx) {
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);
     else if (a === 'addresses') ctx.sheets.openAddresses(ctx);
-    else if (a === 'login') ctx.sheets.openLogin(ctx);
+    else if (a === 'coupons') ctx.sheets.openCoupons(ctx);
+    else if (a === 'cards') ctx.sheets.openCards(ctx);
+    else if (a === 'consent') ctx.sheets.openConsentSheet(ctx);
+    else if (a === 'callbacks') ctx.sheets.openCallback(ctx);
+    else if (a === 'tutorial') ctx.openTutorial();
+    else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
+    else if (a === 'login') ctx.openAuth({ intent: 'login' });
     else if (a === 'account') ctx.sheets.openAccount(ctx);
     else if (a === 'sync') ctx.syncMine(true);
     else if (a === 'notiset') ctx.sheets.openNotiSet(ctx);

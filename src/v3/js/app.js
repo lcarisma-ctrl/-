@@ -16,6 +16,8 @@ import { api } from './core/api.js';
 import * as auth from './core/auth.js';
 import * as store from './core/store.js';
 import * as pay from './core/pay.js';
+import * as live from './core/live.js';
+import * as Gate from './core/gate.js';
 
 const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
 const TABS = ['home', 'find', 'records', 'consult', 'my'];
@@ -60,6 +62,20 @@ const state = {
   notifPrefs: { booking: true, chat: true, promo: false },
   consents: [],
   payReturn: null,
+  /* v161 — 서버 캐시·기능 기억 */
+  recordsCache: null,
+  reviewsCache: null,
+  pointsLedger: null,
+  tutorialSeen: false,
+  recentSearch: [],
+  coupons: [],
+  cards: [],
+  draft: null,
+  visitTrack: [],
+  consentSheet: null,
+  bookmark: null,
+  callbacks: [],
+  chatServer: { bookingId: '', messages: [] },
 };
 
 let stack = [];
@@ -176,7 +192,14 @@ const ctx = {
   },
   setFixed(html) { fixedEl.innerHTML = html; },
   rerender() { render(); },
-  save() { return store.saveV3State(state); },
+  save() {
+    const ok = store.saveV3State(state);
+    if (!ok && !state._storageWarned) {
+      state._storageWarned = true;
+      try { setTimeout(() => { try { toast('이 기기에 저장하지 못했어요. 저장 공간이 부족하면 브라우저 데이터를 정리해 주세요'); } catch (_) {} }, 30); } catch (_) {}
+    }
+    return ok;
+  },
   region(id) { return REGIONS.find((x) => x.id === id) || REGIONS[0]; },
   regionShort(id) { const r = REGIONS.find((x) => x.id === id); return r ? r.short : ''; },
   partner(id) { return PARTNERS.find((p) => p.id === id) || PARTNERS[0]; },
@@ -235,6 +258,17 @@ const ctx = {
     state.notifPrefs = { booking: true, chat: true, promo: false };
     state.consents = [];
     state.payReturn = null;
+    state.recordsCache = null;
+    state.reviewsCache = null;
+    state.pointsLedger = null;
+    state.recentSearch = [];
+    state.coupons = [];
+    state.cards = [];
+    state.draft = null;
+    state.visitTrack = [];
+    state.consentSheet = null;
+    state.chatServer = { bookingId: '', messages: [] };
+    state.booking = freshBooking();
     ctx.go('home');
     render();
   },
@@ -251,6 +285,7 @@ const ctx = {
       ctx.save();
       if (updated) render();
       if (manual) ctx.toast(updated ? '예약 상태를 최신으로 맞췄어요' : '새로 바뀐 예약 상태가 없어요');
+      if (updated || manual) { live.refreshServerState(ctx).then((r) => { if (r) render(); }).catch(() => {}); }
       return { ok: true, updated, count: (d.items || []).length };
     }).catch((err) => {
       if (manual) ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약 상태를 불러오지 못했어요');
@@ -260,6 +295,14 @@ const ctx = {
   fontScale: currentFontScale,
   setFontScale(v) { return applyFontScale(v); },
   onLeave(fn) { leaveHooks.push(fn); },
+  /* v161 — 게이트·로그인 시트·서버 실데이터 도우미 */
+  openAuth(opts) { return Gate.openAuth(ctx, opts); },
+  openTutorial() { return Gate.openTutorial(ctx); },
+  refreshServer(force) {
+    return live.refreshServerState(ctx).then((r) => { if (r) render(); return r; }).catch(() => null);
+  },
+  serverRecords() { return (state.recordsCache && state.recordsCache.records) || []; },
+  serverReviews() { return (live.live.reviews.items && live.live.reviews.items.length ? live.live.reviews.items : ((state.reviewsCache && state.reviewsCache.items) || [])); },
 };
 
 /* ---------- 라우터 ---------- */
@@ -378,6 +421,18 @@ function loadSaved() {
     if (Array.isArray(s.addresses)) state.addresses = s.addresses;
     if (s.notifPrefs && typeof s.notifPrefs === 'object') state.notifPrefs = Object.assign(state.notifPrefs, s.notifPrefs);
     if (Array.isArray(s.consents)) state.consents = s.consents;
+    if (s.recordsCache && typeof s.recordsCache === 'object') state.recordsCache = s.recordsCache;
+    if (s.reviewsCache && typeof s.reviewsCache === 'object') state.reviewsCache = s.reviewsCache;
+    if (s.pointsLedger && typeof s.pointsLedger === 'object') state.pointsLedger = s.pointsLedger;
+    state.tutorialSeen = !!s.tutorialSeen;
+    if (Array.isArray(s.recentSearch)) state.recentSearch = s.recentSearch;
+    if (Array.isArray(s.coupons)) state.coupons = s.coupons;
+    if (Array.isArray(s.cards)) state.cards = s.cards;
+    if (s.draft && typeof s.draft === 'object') state.draft = s.draft;
+    if (Array.isArray(s.visitTrack)) state.visitTrack = s.visitTrack;
+    if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
+    if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
+    if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
   } catch (_) {}
 }
 
@@ -448,6 +503,12 @@ function handlePayReturn() {
     store.upsertBooking(state, booking);
     state.reservation = Object.assign({}, booking);
     store.addPass(state, pending.passId, orderId, paidAmount);
+    try {
+      const cs = state.consents || (state.consents = []);
+      cs.unshift({ id: 'cs-' + Date.now(), kind: 'booking', at: new Date().toISOString(), bookingId: booking.id, orderId, refundPolicy: true });
+      state.consents = cs.slice(0, 30);
+      state.draft = null;
+    } catch (_) {}
     state.booking = freshBooking();
     state.payReturn = null;
     store.clearPendingPay();
@@ -455,6 +516,7 @@ function handlePayReturn() {
     app.dataset.payPhase = 'done';
     location.hash = '#/done';
     setTimeout(() => ctx.toast('결제가 완료되고 예약 요청을 보냈어요'), 80);
+    if (auth.sessionToken()) setTimeout(() => ctx.refreshServer(true), 600);
   }).catch((err) => {
     const e = err || {};
     const c = String(e.code || '');
@@ -474,12 +536,18 @@ applyFontScale(currentFontScale());
 window.addEventListener('hashchange', render);
 if (!location.hash) history.replaceState(null, '', '#/home');
 window.addEventListener('popstate', () => { setTimeout(render, 0); });
+Gate.initGate(ctx);
 render();
+Gate.runIntro();
+const kakaoBoot = Gate.handleKakaoRedirect(ctx);
+if (!kakaoBoot) Gate.maybeShowGate(ctx);
 const payHandled = handlePayReturn();
 if (payHandled && !location.hash) location.hash = '#/home';
-// 로그인 세션이 있으면 내 예약 상태를 서버와 맞춘다 (조용히)
-if (auth.sessionToken() && auth.sessionPhone()) setTimeout(() => { ctx.syncMine(false); }, 300);
-window.addEventListener('load', () => { if (auth.sessionToken()) setTimeout(() => ctx.syncMine(false), 400); });
+// 로그인 세션이 있으면 내 예약 상태를 서버와 맞춘다 (조용히) + 후기·기록·포인트 최신화
+if (auth.sessionToken() && auth.sessionPhone()) setTimeout(() => { ctx.syncMine(false); ctx.refreshServer(); }, 300);
+else setTimeout(() => { live.loadReviews(ctx, false).then((d) => { if (d && d.ok && !d.cached) render(); }).catch(() => {}); }, 350);
+if (!state.tutorialSeen && ctx.user().loggedIn && !kakaoBoot && !Gate.gateSkipped()) setTimeout(() => { try { ctx.openTutorial(); } catch (_) {} }, 700);
+window.addEventListener('load', () => { if (auth.sessionToken()) setTimeout(() => { ctx.syncMine(false); ctx.refreshServer(); }, 400); });
 
 // 바깥(검증·선생님/관리자 연동)에서 읽을 수 있는 상태 조회 창구
 window.__ttokttok = {
@@ -494,6 +562,11 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v160',
+  version: 'v161',
   brand: BRAND,
+  /* v161 QA·검증용 창구 */
+  gate: { show: () => Gate.showGate(), hide: () => Gate.hideGate(true), open: () => Gate.maybeShowGate(ctx),
+    authOpen: (opts) => Gate.openAuth(ctx, opts || {}), authState: () => Gate.authState(), tutorial: () => Gate.openTutorial(ctx) },
+  live,
+  refreshServer: (f) => ctx.refreshServer(f),
 };

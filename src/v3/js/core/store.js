@@ -90,6 +90,19 @@ export function saveV3State(state) {
       addresses: state.addresses || [],
       notifPrefs: state.notifPrefs || {},
       consents: state.consents || [],
+      /* v161 — 서버 응답 캐시·기능 기억(오프라인일 때 마지막으로 받은 값만 정직하게 보여준다) */
+      recordsCache: state.recordsCache || null,
+      reviewsCache: state.reviewsCache || null,
+      pointsLedger: state.pointsLedger || null,
+      tutorialSeen: !!state.tutorialSeen,
+      recentSearch: state.recentSearch || [],
+      coupons: state.coupons || [],
+      cards: state.cards || [],
+      draft: state.draft || null,
+      visitTrack: state.visitTrack || [],
+      consentSheet: state.consentSheet || null,
+      bookmark: state.bookmark || null,
+      callbacks: state.callbacks || [],
     };
     localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
     return true;

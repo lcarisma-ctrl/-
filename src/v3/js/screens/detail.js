@@ -1,5 +1,9 @@
 import { icon, bustSVG } from '../icons.js';
 import { BRAND, PARTNERS, daysLabel, won } from '../data.js';
+import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
+import { reviewCardHtml } from './home.js';
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 export const title = '선생님 소개 — 똑똑쌤';
 
@@ -12,6 +16,8 @@ const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="
 
 export function html(ctx, id) {
   const p = partnerOf(id);
+  const revs = reviewsForTeacher(ctx.serverReviews(), p);
+  const rsum = reviewSummaryOf(revs);
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -78,9 +84,22 @@ export function html(ctx, id) {
 
     <div class="sec">
       <div class="sec-head"><div><h3>보호자 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
-      <div class="rec-empty">
+      ${revs.length
+    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
+      + revs.slice(0, 5).map(reviewCardHtml).join('')
+    : `<div class="rec-empty">
         <h3>첫 방문 후기가 곧 쌓여요</h3>
         <p>평가와 회차 기록이 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
+      </div>`}
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>검증된 정보만으로 정리했어요</p></div></div>
+      <div class="card">
+        ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, '선택하신 방문 지역과 일치해요')}
+        ${credRow('activity', `${p.fieldLabel} 전문`, '선택하신 재활 분야와 맞아요')}
+        ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, '예약할 때 가능한 요일만 열려요')}
+        ${credRow('badge-check', `${p.license} 국가면허`, '면허 원본 확인 · 배상책임보험 가입')}
       </div>
     </div>
 
@@ -91,6 +110,7 @@ export function html(ctx, id) {
 }
 
 export function mount(el, ctx, id) {
+  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached) ctx.rerender(); });
   const p = partnerOf(id);
   const fav0 = ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();

@@ -24,6 +24,7 @@ MODULES = [
     "js/core/auth.js",
     "js/core/store.js",
     "js/core/pay.js",
+    "js/core/live.js",
     "js/sheets.js",
     "js/screens/home.js",
     "js/screens/find.js",
@@ -34,9 +35,10 @@ MODULES = [
     "js/screens/records.js",
     "js/screens/my.js",
     "js/screens/chat.js",
+    "js/core/gate.js",
     "js/app.js",
 ]
-CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css"]
+CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css"]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\s\S]*?)\s+from\s+['\"]([^'\"]+)['\"];?\s*$", re.M)
 EXPORT_DECL_RE = re.compile(r"^export\s+(async\s+function|function|const|let|var|class)\s+([A-Za-z0-9_$]+)", re.M)

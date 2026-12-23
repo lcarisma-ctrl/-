@@ -2,6 +2,7 @@ import { icon, bustSVG } from '../icons.js';
 import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
+import { live } from '../core/live.js';
 
 export const title = '상담 — 똑똑쌤';
 
@@ -18,13 +19,19 @@ export function html(ctx) {
   const c = ctx.state.consult;
   const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
 
+  const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
+  const fcat = ctx.state.faqCat || '전체';
+  const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
+  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fq.trim() || `${f.q} ${f.a}`.includes(fq.trim())));
   let chatBlock = '';
-  if (r.status === 'confirmed') {
+  if (ctx.chatOpen()) {
+    const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
+    const lastText = srvMsgs.length ? srvMsgs[srvMsgs.length - 1].text : (ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.');
     chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 채팅하기">
       <span class="ava">${bustSVG()}</span>
       <span class="body">
         <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
-        <span class="last">${ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.'}</span>
+        <span class="last">${String(lastText).replace(/</g, '&lt;')}</span>
       </span>
       <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
     </button>`;
@@ -119,9 +126,18 @@ export function html(ctx) {
       ${done}
     </div>
     <div class="sec" id="faq">
-      <div class="sec-head"><div><h3>자주 묻는 질문</h3></div></div>
+      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>궁금한 내용을 검색해 보세요</p></div></div>
+      <label class="search">${icon('search', { size: 20, stroke: 2 })}
+        <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
+      </label>
+      <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
       <div class="faq">
-        ${FAQ.map((f) => `<details><summary>${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><p>${f.a}</p></details>`).join('')}
+        ${faqList.length ? faqList.map((f) => `<details><summary>${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><p>${f.a}</p></details>`).join('')
+    : '<p class="notice" style="padding:12px 4px">검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>'}
+      </div>
+      <div style="display:grid;gap:8px;margin-top:14px">
+        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
+        <button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>
       </div>
     </div>
   </div>`;
@@ -138,6 +154,13 @@ export function mount(el, ctx) {
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
+  });
+  el.addEventListener('input', (e) => {
+    if (e.target.id === 'faqQ') {
+      ctx.state.find.faqQ = e.target.value;
+      clearTimeout(mount._faqT);
+      mount._faqT = setTimeout(() => { const v = e.target.value; ctx.rerender(); const f = document.getElementById('faqQ'); if (f) { f.focus(); f.value = v; } }, 220);
+    }
   });
 
   const validate = (wrapId, inputId, test) => {
@@ -164,8 +187,14 @@ export function mount(el, ctx) {
       }
       return;
     }
+    const fcatB = e.target.closest('[data-faq-cat]');
+    if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }
     const type = e.target.closest('[data-inq-type]');
     if (type) { c.type = type.dataset.inqType; ctx.rerender(); return; }
+    const cb = e.target.closest('[data-act="callback"]');
+    if (cb) { ctx.sheets.openCallback(ctx); return; }
+    const np = e.target.closest('[data-act="notifpreview"]');
+    if (np) { ctx.sheets.openNotifPreview(ctx); return; }
     const agree = e.target.closest('#inqAgree');
     if (agree) {
       c.agree = !c.agree;

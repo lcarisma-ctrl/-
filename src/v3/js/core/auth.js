@@ -1,4 +1,5 @@
-// 똑똑쌤 v3 — 휴대폰 문자 인증(OTP) 세션. v158과 같은 저장 키를 써서 선생님·관리자 앱(ops.html)과 로그인이 이어진다.
+// 똑똑쌤 v3 — 휴대폰 문자 인증(OTP) 세션 · 카카오 로그인 연결 · 저장된 계정·동의 기록.
+// v158과 같은 저장 키를 써서 선생님·관리자 앱(ops.html)과 로그인이 이어진다.
 import { api } from './api.js';
 
 export const AUTH_KEY = 'ttokttok_auth_session_v1';
@@ -128,6 +129,117 @@ export function verifyOtp(phone, code) {
 export function logout() {
   try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
   clearSignup();
+}
+
+/* ---------- v161 · 저장된 계정 카드(A5) · 카카오 연결(A4) · 동의 기록(A3) ---------- */
+export const SAVED_ACCOUNTS_KEY = 'ttokttok_saved_accounts_v1';
+export const KAKAO_KEY = 'ttokttok_kakao_v1';
+export const KAKAO_INTENT_KEY = 'ttokttok_kakao_intent';
+export const KAKAO_CFG = {
+  key: 'd1425671c21567acb70343849b59d492',   /* JavaScript 키(공개·도메인 제한) — v158 과 같은 값 */
+  sdk: 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js',
+};
+
+export function readSavedAccounts() {
+  try {
+    const a = JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || '[]');
+    return Array.isArray(a) ? a.filter((x) => x && x.phone).slice(0, 5) : [];
+  } catch (_) { return []; }
+}
+export function upsertSavedAccount(phone, name, role) {
+  const p = normPhone(phone || '');
+  if (!p) return;
+  const list = readSavedAccounts().filter((x) => normPhone(x.phone) !== p);
+  list.unshift({ phone: p, name: String(name || '').slice(0, 20), role: String(role || 'customer'), at: new Date().toISOString() });
+  try { localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list.slice(0, 5))); } catch (_) {}
+}
+export function removeSavedAccount(phone) {
+  const p = normPhone(phone || '');
+  try { localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(readSavedAccounts().filter((x) => normPhone(x.phone) !== p))); } catch (_) {}
+}
+
+export function readKakao() {
+  try { const k = JSON.parse(localStorage.getItem(KAKAO_KEY) || 'null'); return (k && k.id) ? k : null; } catch (_) { return null; }
+}
+export function saveKakao(link) {
+  try {
+    if (link) localStorage.setItem(KAKAO_KEY, JSON.stringify(link));
+    else localStorage.removeItem(KAKAO_KEY);
+  } catch (_) {}
+}
+export function kakaoRedirectUri() { return location.origin + location.pathname; }
+export function kakaoIntentSet(v) { try { sessionStorage.setItem(KAKAO_INTENT_KEY, v || 'login'); } catch (_) {} }
+export function kakaoIntentTake() {
+  let v = 'login';
+  try { v = sessionStorage.getItem(KAKAO_INTENT_KEY) || 'login'; sessionStorage.removeItem(KAKAO_INTENT_KEY); } catch (_) {}
+  return v === 'teacher' ? 'teacher' : (v === 'signup' ? 'signup' : 'login');
+}
+/* 카카오 JS SDK 2.7 — 팝업 로그인 없이 인가코드 리다이렉트만 쓴다. */
+let _kakaoLoading = null;
+export function loadKakaoSdk() {
+  if (typeof window !== 'undefined' && window.Kakao && window.Kakao.init) return Promise.resolve(true);
+  if (_kakaoLoading) return _kakaoLoading;
+  _kakaoLoading = new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; _kakaoLoading = null; resolve(!!ok); };
+    try {
+      const old = document.getElementById('kakaoSdk161');
+      if (old) { old.addEventListener('load', () => finish(true)); old.addEventListener('error', () => finish(false)); return; }
+      const sc = document.createElement('script');
+      sc.id = 'kakaoSdk161';
+      sc.src = KAKAO_CFG.sdk;
+      sc.addEventListener('load', () => finish(true));
+      sc.addEventListener('error', () => finish(false));
+      (document.head || document.body).appendChild(sc);
+      setTimeout(() => finish(false), 8000);
+    } catch (_) { finish(false); }
+  });
+  return _kakaoLoading;
+}
+export function startKakaoAuthorize(intent) {
+  kakaoIntentSet(intent || 'login');
+  return loadKakaoSdk().then((ok) => {
+    if (!ok || !window.Kakao || !window.Kakao.init) return { ok: false, error: 'sdk_unavailable' };
+    try {
+      if (!window.Kakao.isInitialized || !window.Kakao.isInitialized()) window.Kakao.init(KAKAO_CFG.key);
+      window.Kakao.Auth.authorize({ redirectUri: kakaoRedirectUri(), scope: 'profile_nickname' });
+      return { ok: true, redirectUri: kakaoRedirectUri() };
+    } catch (_) { return { ok: false, error: 'authorize_failed' }; }
+  });
+}
+/* 돌아온 ?code= 를 국내 서버(/api/kakao/token)에서 토큰 교환·프로필 조회로 바꾼다. */
+export function exchangeKakaoCode(code) {
+  return api.kakaoToken(code, kakaoRedirectUri()).then((d) => {
+    if (!d || d.ok !== true || !d.id) { const e = new Error('kakao_failed'); e.code = (d && d.error) || 'kakao_failed'; throw e; }
+    return { id: String(d.id), nickname: String(d.nickname || '') };
+  });
+}
+
+/* 가입 동의 기록 — 이용약관·개인정보(필수), 광고성 정보(선택)를 시각·버전과 함께 남긴다. */
+export function appendConsent(state, kind, extra) {
+  if (!state) return null;
+  const now = new Date().toISOString();
+  const row = Object.assign({ id: `cs-${Date.now()}`, kind, at: now, termsVersion: 'v1', privacyVersion: 'v1' }, extra || {});
+  const list = Array.isArray(state.consents) ? state.consents : (state.consents = []);
+  list.unshift(row);
+  state.consents = list.slice(0, 30);
+  return row;
+}
+
+/* 이 기기의 똑똑쌤 저장 키만 지운다 — 서버 기록은 회원 탈퇴(/api/account/delete)로만 지운다. */
+export function wipeDeviceStorage() {
+  const removed = [];
+  try {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i += 1) { const k = localStorage.key(i); if (k && k.indexOf('ttokttok') === 0) keys.push(k); }
+    keys.forEach((k) => { try { localStorage.removeItem(k); removed.push(k); } catch (_) {} });
+  } catch (_) {}
+  try {
+    const keys = [];
+    for (let i = 0; i < sessionStorage.length; i += 1) { const k = sessionStorage.key(i); if (k && k.indexOf('ttokttok') === 0) keys.push(k); }
+    keys.forEach((k) => { try { sessionStorage.removeItem(k); } catch (_) {} });
+  } catch (_) {}
+  return removed;
 }
 
 /* 관리자(대표) 세션 — ops.html TT_ADMIN 과 같은 키·같은 모양 */

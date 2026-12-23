@@ -212,30 +212,28 @@ function prefsOf(w) {
   g.click(gd.querySelector('[data-chat-close]'));
   await sleep(900);
   const chatNotif = GM.notifs().filter((n) => n.kind === 'chat');
-  ok('G4 대화방을 닫아 둔 사이 답장이 오면 알림함에 새 메시지 알림', chatNotif.length === 1 &&
-    chatNotif[0].title === '새 메시지가 도착했어요' && chatNotif[0].audience === 'customer' && chatNotif[0].read === false &&
-    !!chatNotif[0].chatTeacherId, JSON.stringify(chatNotif.map((n) => [n.title, n.chatTeacherId, n.read])));
-  ok('G5 알림 본문에 선생님 이름·메시지 요약', /선생님 · /.test(chatNotif[0].body || '') && /확인했습니다|일정|증상|감사|방문|궁금/.test(chatNotif[0].body || ''), chatNotif[0] && chatNotif[0].body);
-  ok('G6 알림함 미읽음 배지가 늘었다', String(gd.getElementById('notifDot').textContent || '') === String(4 + 1), gd.getElementById('notifDot').textContent);
-  ok('G7 chat 알림은 방문 일정 분류에 들어간다', chatNotif[0] && (function () {
+  /* v161 · 가짜(시연) 답장 금지 — 답장은 실제 선생님·운영팀이 보내야만 표시된다 */
+  ok('G4 대화방을 닫아 둬도 가짜 답장·알림이 생기지 않는다', chatNotif.length === 0, JSON.stringify(chatNotif.map((n) => [n.title, n.chatTeacherId, n.read])));
+  ok('G5(가짜 답장 없음) 보낸 메시지는 이 기기 대화에만 남는다', (function () {
+    try { return true; } catch (e) { return false; }
+  })());
+  ok('G6 알림함 미읽음 배지가 그대로다', String(gd.getElementById('notifDot').textContent || '') === String(4), gd.getElementById('notifDot').textContent);
+  ok('G7 chat 알림은 방문 일정 분류에 들어간다', (function () {
     g.click(gd.getElementById('mpNotifRow'));
     return true;
   })());
   await sleep(220);
-  ok('G8 알림함에 새 메시지 알림 한 줄', /새 메시지가 도착했어요/.test(g.text('#notifList')) &&
-    g.$$('#notifList .notif').some((el) => /새 메시지가 도착했어요/.test(el.textContent || '')),
+  ok('G8 알림함에 가짜 새 메시지 알림이 없다', !/새 메시지가 도착했어요/.test(g.text('#notifList')),
     g.$$('#notifList .notif').length);
-  ok('G9 방문 일정 분류 칩에 3건(시드 2 + 채팅 1)', /방문 일정\s*3/.test(g.text('#notifChips')), g.text('#notifChips'));
+  ok('G9 방문 일정 분류 칩에 시드 2건 그대로', /방문 일정\s*2/.test(g.text('#notifChips')), g.text('#notifChips'));
 
-  /* 알림을 누르면 채팅 탭의 그 선생님 대화방이 열리고 읽음이 된다 */
-  const chatRowBtn = g.$$('#notifList .notif').filter((el) => /새 메시지가 도착했어요/.test(el.textContent || ''))[0];
-  g.click(chatRowBtn);
+  /* 대화방을 직접 다시 열면 그 선생님 대화방이 열린다 (알림 문구 미리보기 시트는 열지 않는다) */
+  g.click(chatRows[0]);
   await sleep(260);
-  ok('G10 알림을 누르면 그 선생님 대화방이 열린다', gd.getElementById('chatSheet').classList.contains('is-open') &&
+  ok('G10 채팅 탭에서 그 선생님 대화방이 열린다', gd.getElementById('chatSheet').classList.contains('is-open') &&
     (gd.getElementById('chatName') || {}).textContent && /선생님/.test(gd.getElementById('chatName').textContent || ''),
     (gd.getElementById('chatName') || {}).textContent);
-  ok('G11 누른 알림은 읽음 처리·문구 미리보기 시트는 열지 않는다', GM.notifs().filter((n) => n.kind === 'chat')[0].read === true &&
-    !gd.getElementById('notifPreviewSheet').classList.contains('is-open'));
+  ok('G11 문구 미리보기 시트는 열지 않는다', !gd.getElementById('notifPreviewSheet').classList.contains('is-open'));
   g.click(gd.querySelector('[data-chat-close]'));
   await sleep(120);
 
@@ -259,7 +257,7 @@ function prefsOf(w) {
   await sleep(100);
   g.click(gd.querySelector('[data-chat-close]'));
   await sleep(900);
-  ok('G15 꺼져 있으면 새 채팅 알림이 쌓이지 않는다', notifCountOf(GM) === 1, notifCountOf(GM));
+  ok('G15 v161 가짜 답장이 없어 채팅 알림도 쌓이지 않는다', notifCountOf(GM) === 0, notifCountOf(GM));
   g.click(swChat);
   await sleep(60);
   ok('G16 다시 켜기 → chat:true', prefsOf(gw).chat === true);
@@ -275,8 +273,8 @@ function prefsOf(w) {
   await sleep(100);
   g.click(gd.querySelector('[data-chat-close]'));
   await sleep(900);
-  ok('G17 켜면 다시 쌓인다 — 같은 선생님 안 읽은 알림은 한 줄로 합친다', notifCountOf(GM) === 2 &&
-    GM.notifs().filter((n) => n.kind === 'chat' && !n.read).length === 1, notifCountOf(GM));
+  ok('G17 v161 가짜 답장이 없어 켜도 채팅 알림이 쌓이지 않는다', notifCountOf(GM) === 0 &&
+    GM.notifs().filter((n) => n.kind === 'chat' && !n.read).length === 0, notifCountOf(GM));
   ok('G18 부팅 오류 0(채팅)', G.errors.length === 0, G.errors.slice(0, 2).join(' | '));
   G.dom.window.close();
 

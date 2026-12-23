@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -80,12 +80,20 @@ function planListHTML(b, ctx) {
     + `${p.note ? `<span>${p.note}</span>` : ''}</span></button>`).join('');
 }
 
-function sumRowsHTML(plan) {
+function couponOf(ctx, id) {
+  if (!id) return null;
+  const c = (ctx.state.coupons || []).find((x) => x && x.id === id && !x.used);
+  return c || null;
+}
+function sumRowsHTML(plan, coupon) {
+  const cp = (plan.price > 0 && coupon) ? coupon : null;
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
+    + (cp ? `<div class="sum-row"><span>${cp.title} (대표님 확인 후 환불)</span><b style="color:var(--blue-d)">-${won(cp.amount)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
     + `<div class="sum-row total"><span>총 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(plan.price)}원`}</b></div>`
+    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(plan.price)}원으로 이뤄지고, 쿠폰 할인 ${won(cp.amount)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요.</p>` : '')
     + '<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일</p>';
 }
 
@@ -123,6 +131,12 @@ function ctaHTML(ctx) {
 export function html(ctx) {
   const b = ctx.state.booking;
   const p = partnerOf(b.partnerId);
+  const dr = ctx.state.draft && ctx.state.draft.booking && ctx.state.draft.at && (Date.now() - ctx.state.draft.at < 86400000) ? ctx.state.draft.booking : null;
+  const resumeBanner = (b.step === 1 && dr && !b._fromDraft && (dr.dateIso || dr.step === 2) && !b.dateIso)
+    ? `<div class="card" id="draftBanner" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft);padding:14px 15px"><b style="display:block;font-size:.92rem;color:var(--navy)">작성 중인 예약이 있어요</b>`
+      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" type="button" data-act="draftResume">이어서 하기</button><button class="btn line sm" type="button" data-act="draftDiscard">지우기</button></div></div>'
+    : '';
   if (b.step === 2) {
     const plan = planInfo(ctx, b.product);
     const pf = ctx.state.profile || {};
@@ -150,8 +164,20 @@ export function html(ctx) {
           <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${b.addr}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
         ${saved.length ? `<div class="chips" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${a.addr.replace(/"/g, '&quot;')}" aria-pressed="${b.addr === a.addr}">${a.label}</button>`).join('')}</div>` : ''}
+        <div style="display:flex;gap:6px;margin:-4px 0 14px">
+          <button class="btn soft sm" type="button" data-act="addrSearch">주소 검색</button>
+          <button class="btn line sm" type="button" data-act="addrNow">현재 위치로 찾기</button>
+        </div>
+        <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
+          <div class="chips" style="padding:0;flex-wrap:wrap" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
         <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
-          <textarea id="inMemo" rows="3" placeholder="예) 뇌줄중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
+          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
+      </div>
+      <div class="book-card">
+        <h3>안심 옵션 <span class="badge gray">선택</span></h3>
+        <p class="hint">나중에 바꿀 수 있어요.</p>
+        ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
+        <button class="btn line sm" type="button" data-act="consent" style="margin-top:10px">방문 전 전자 동의서 5항목 확인</button>
       </div>
       <div class="book-card" id="payCard" ${plan.price === 0 ? 'hidden' : ''}>
         <h3>결제 수단</h3>
@@ -164,7 +190,11 @@ export function html(ctx) {
       </div>
       <div class="book-card">
         <h3>결제 금액</h3>
-        <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan)}</div>
+        <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
+        <div class="chips" style="padding:2px 0 0;flex-wrap:wrap" role="group" aria-label="쿠폰 선택">
+          ${(ctx.state.coupons || []).filter((c) => c && !c.used).map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${b.couponId === c.id}">${c.title} -${won(c.amount)}원</button>`).join('')}
+          <button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>
+        </div>
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
@@ -180,6 +210,7 @@ export function html(ctx) {
     <span class="ttl">예약하기</span>
   </div>
   <div class="pad" style="padding-top:4px">
+    ${resumeBanner}
     <div class="progress" aria-label="예약 단계 1 / 2">${progressHTML(1)}</div>
     <div class="book-card">
       <h3>담당 선생님</h3>
@@ -217,6 +248,12 @@ function finalizeEval(ctx, b, d, localNo) {
   store.upsertBooking(ctx.state, booking);
   ctx.state.reservation = Object.assign({}, booking);
   ctx.state.evalUsed = true;
+  try {
+    const cs = ctx.state.consents || (ctx.state.consents = []);
+    cs.unshift({ id: 'cs-' + Date.now(), kind: 'booking', at: new Date().toISOString(), bookingId: localNo, refundPolicy: true });
+    ctx.state.consents = cs.slice(0, 30);
+    ctx.state.draft = null;
+  } catch (_) {}
   ctx.state.booking = {
     step: 1, partnerId: b.partnerId, product: 'eval', dateIso: '', time: null,
     name: '', phone: '', addr: '', memo: '', pay: '토스페이먼츠', agree: false,
@@ -233,10 +270,10 @@ function submitEval(ctx, b) {
   const p = partnerOf(b.partnerId);
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: (b.memo || '').trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
     wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
     passId: 'eval', passName: '첫 방문 평가',
-    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300),
     localNo, source: 'web',
   };
   return api.intakeBooking(payload).then((d) => {
@@ -280,9 +317,9 @@ function submitPay(ctx, b) {
   return pay.PAY.createOrder({
     orderId, passId: plan.passId, amount, kind: 'booking',
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: (b.memo || '').trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
     wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
-    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300), localNo: orderId,
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300), localNo: orderId,
   }).then((resp) => {
     const oid = String((resp && resp.orderId) || orderId);
     const amt = Number(resp && resp.amount) || amount;
@@ -323,7 +360,7 @@ function submitPass(ctx, b) {
   ctx.rerender();
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: (b.memo || '').trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
     wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
     passId: 'pass', passName: `${p.name} 사용`,
     dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
@@ -345,6 +382,7 @@ function submitPass(ctx, b) {
       name: '', phone: '', addr: '', memo: '', pay: '토스페이먼츠', agree: false,
     };
     ctx.state.payReturn = null;
+    try { const cs = ctx.state.consents || (ctx.state.consents = []); cs.unshift({ id: 'cs-' + Date.now(), kind: 'booking', at: new Date().toISOString(), bookingId: localNo, refundPolicy: true }); ctx.state.consents = cs.slice(0, 30); ctx.state.draft = null; } catch (_) {}
     ctx.save();
     ctx.go('done');
     ctx.toast('이용권 1회를 사용해 예약 요청을 보냈어요');
@@ -361,6 +399,14 @@ function submitPass(ctx, b) {
 
 export function mount(el, ctx) {
   const b = ctx.state.booking;
+  const saveDraft = () => {
+    try {
+      if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length)) {
+        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: true })), at: Date.now() };
+        ctx.save();
+      }
+    } catch (_) {}
+  };
   // 무료 평가를 이미 사용한 번호면 이용권(있으면) 또는 1회권으로 바꿔 둔다
   if (b.step === 1 && b.product === 'eval' && ctx.state.evalUsed) b.product = store.activePass(ctx.state) ? 'pass' : 'once';
   if (b.step === 1 && b.product === 'pass' && !store.activePass(ctx.state)) b.product = ctx.state.evalUsed ? 'once' : 'eval';
@@ -413,6 +459,7 @@ export function mount(el, ctx) {
     return ok;
   }
 
+  ctx.onLeave(saveDraft);
   ctx.setFixed(`<div class="cta-bar">${ctaHTML(ctx)}</div>`);
   bindNext();
 
@@ -420,7 +467,31 @@ export function mount(el, ctx) {
     const act = e.target.closest('[data-act]');
     if (act) {
       if (act.dataset.act === 'back') {
-        if (b.step === 2) { b.step = 1; ctx.rerender(); } else ctx.back('home');
+        if (b.step === 2) { b.step = 1; saveDraft(); ctx.rerender(); } else ctx.back('home');
+      } else if (act.dataset.act === 'addrSearch') {
+        ctx.sheets.openPostcode(ctx, (addr) => {
+          b.addr = addr.slice(0, 120);
+          const inp = el.querySelector('#inAddr'); if (inp) inp.value = b.addr;
+          saveDraft();
+        });
+      } else if (act.dataset.act === 'addrNow') {
+        ctx.sheets.openCurrentLocation(ctx, (addr) => {
+          b.addr = addr.slice(0, 120);
+          const inp = el.querySelector('#inAddr'); if (inp) inp.value = b.addr;
+          saveDraft();
+        });
+      } else if (act.dataset.act === 'consent') {
+        ctx.sheets.openConsentSheet(ctx);
+      } else if (act.dataset.act === 'coupons') {
+        ctx.sheets.openCoupons(ctx);
+      } else if (act.dataset.act === 'draftResume') {
+        const dr = ctx.state.draft && ctx.state.draft.booking;
+        if (dr) {
+          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: dr.agree !== false });
+          ctx.rerender();
+        }
+      } else if (act.dataset.act === 'draftDiscard') {
+        ctx.state.draft = null; ctx.save(); ctx.rerender();
       } else if (act.dataset.act === 'change') {
         ctx.sheets.openPartnerPick(ctx, (id) => {
           b.partnerId = id; b.dateIso = ''; b.time = null;
@@ -437,8 +508,37 @@ export function mount(el, ctx) {
       const payCard = el.querySelector('#payCard');
       if (payCard) payCard.hidden = plan.price === 0;
       const sumHost = el.querySelector('[data-sum-host]');
-      if (sumHost) sumHost.innerHTML = sumRowsHTML(plan);
+      if (sumHost) sumHost.innerHTML = sumRowsHTML(plan, couponOf(ctx, b.couponId));
+      saveDraft();
       syncCta();
+      return;
+    }
+    const sym = e.target.closest('[data-symp]');
+    if (sym) {
+      const sy = sym.dataset.symp;
+      const list = b.symptoms || (b.symptoms = []);
+      const i = list.indexOf(sy);
+      if (i >= 0) list.splice(i, 1); else list.push(sy);
+      sym.setAttribute('aria-pressed', String(i < 0));
+      saveDraft();
+      return;
+    }
+    const safe = e.target.closest('[data-safe]');
+    if (safe) {
+      b.safe = b.safe || {};
+      b.safe[safe.dataset.safe] = !b.safe[safe.dataset.safe];
+      safe.setAttribute('aria-pressed', String(!!b.safe[safe.dataset.safe]));
+      saveDraft();
+      return;
+    }
+    const cpn = e.target.closest('[data-coupon-pick]');
+    if (cpn) {
+      b.couponId = b.couponId === cpn.dataset.couponPick ? '' : cpn.dataset.couponPick;
+      const plan2 = planInfo(ctx, b.product);
+      const sumHost2 = el.querySelector('[data-sum-host]');
+      if (sumHost2) sumHost2.innerHTML = sumRowsHTML(plan2, couponOf(ctx, b.couponId));
+      el.querySelectorAll('[data-coupon-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.couponPick === b.couponId)));
+      saveDraft();
       return;
     }
     const addrPick = e.target.closest('[data-addr-pick]');
@@ -454,6 +554,7 @@ export function mount(el, ctx) {
       el.querySelectorAll('#dateRow .date-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === dateBtn)));
       const tg = el.querySelector('#timeGrid');
       if (tg) tg.innerHTML = timeGridHTML(b);
+      saveDraft();
       syncCta();
       return;
     }
@@ -461,6 +562,7 @@ export function mount(el, ctx) {
     if (timeBtn && !timeBtn.disabled) {
       b.time = timeBtn.dataset.time;
       el.querySelectorAll('#timeGrid .time-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === timeBtn)));
+      saveDraft();
       syncCta();
       return;
     }

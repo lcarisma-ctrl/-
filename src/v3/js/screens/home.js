@@ -1,5 +1,6 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, won } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won } from '../data.js';
+import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
 
@@ -11,8 +12,19 @@ function recoList(ctx) {
   return list;
 }
 
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+export function reviewCardHtml(r) {
+  return `<div class="review-card" data-review-id="${esc(r.id || '')}">`
+    + `<div class="rc-top"><span class="rc-stars">별점 ${Number(r.stars) || 0} / 5</span><span class="rc-who">${esc(r.maskedName || '방문 완료 고객')}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
+    + `<p>${esc(r.text || '')}</p>`
+    + ((r.tags && r.tags.length) ? `<div class="tags">${r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : '')
+    + '</div>';
+}
+
 export function html(ctx) {
+  const u = ctx.user();
   const reg = ctx.region(ctx.state.homeRegion);
+  const reviews = ctx.serverReviews().slice(0, 3);
   const r = ctx.state.reservation;
   const hasNext = !!r.id && (r.status === 'requested' || r.status === 'confirmed');
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
@@ -46,6 +58,16 @@ export function html(ctx) {
       </span>
     </button>`).join('');
 
+  const loginBanner = !u.loggedIn ? `
+  <div class="login-banner" id="homeLoginBanner">
+    <b>로그인하고 예약·기록·채팅을 이어서</b>
+    <p>예약 상태·이용권·선생님 기록·1:1 채팅이 한 곳에 모여요. 첫 방문 평가는 무료예요.</p>
+    <div class="lb-btns">
+      <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
+      <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
+    </div>
+  </div>` : '';
+
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -56,13 +78,15 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <div class="hello">
+  ${loginBanner}
+
+  <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>돼야 하니까요</h1>
     <p>국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.<br>첫 방문 평가는 무료로 시작하세요.</p>
   </div>
 
   <button class="hero-card" type="button" data-act="book" data-plan="eval" aria-label="첫 방문 무료 평가 예약하기">
-    <img src="./assets/hero-home.jpg"  onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg' width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
+    <img src="assets/hero-home.jpg" onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg'" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
     <span class="shade" aria-hidden="true"></span>
     <span class="cap">
       <span class="badge coral">첫 방문 한정</span>
@@ -134,6 +158,21 @@ export function html(ctx) {
       </div>
     </div>
 
+    ${reviews.length ? `<div class="sec" id="homeReviews">
+      <div class="sec-head"><div><h3>확인된 후기</h3><p>실제 방문을 마친 분들이 남긴 후기만 보여드려요</p></div>
+        <button class="more" type="button" data-act="find">선생님 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
+      ${reviews.map(reviewCardHtml).join('')}
+      <p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>
+    </div>` : ''}
+
+    <div class="sec">
+      <div class="cmp-card">
+        <div class="cmp-head"><h3>병원 통원 vs 똑똑쌤</h3><p>왜 집에서 할까요</p></div>
+        <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+        ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
+      </div>
+    </div>
+
     <div class="sec">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
@@ -160,16 +199,20 @@ export function html(ctx) {
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
+      <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
     </div>
   </div>`;
 }
 
 export function mount(el, ctx) {
+  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached) ctx.rerender(); });
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act;
-    if (act === 'noti') ctx.sheets.openNotifs(ctx);
+    if (act === 'loginKakao') { ctx.openAuth({ intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 40); }
+    else if (act === 'loginPhone') ctx.openAuth({ intent: 'login', mode: 'phone' });
+    else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'cond') {

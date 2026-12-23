@@ -3,10 +3,12 @@ import { icon, bustSVG } from './icons.js';
 import {
   BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR,
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
+  COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS,
 } from './data.js';
-import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole } from './core/auth.js';
+import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
 import * as store from './core/store.js';
+import { live, loadReviews, loadPoints, submitReview } from './core/live.js';
 
 const wrap = document.getElementById('sheetWrap');
 const dim = document.getElementById('sheetDim');
@@ -62,7 +64,7 @@ export function openRegion(ctx) {
 /* ---------- 오픈 알림 신청 ---------- */
 export function openNotify(ctx, regionName) {
   openSheet(`${regionName} 오픈 알림 신청`,
-    `<p class="sheet-lead">${regionName}는 아직 예약 오픈 전이에요. 휴대폰 번호를 남겨 주시면 예약이 열리는 즉시 가장 먼저 알려드릴게요. 남긴 번호는 이 기기에만 저장돼요.</p>`
+    `<p class="sheet-lead">${regionName}는 아직 예약 오픈 전이에요. 휴대폰 번호를 남겨 주시면 예약이 열리는 즉시 가장 먼저 알려드릴게요. 남긴 번호는 대표님 문의함으로 전달되고 이 기기에도 저장돼요.</p>`
     + '<div class="field" id="fNotify"><label for="inNotify">휴대폰 번호</label>'
     + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
     + '<button class="btn" type="button" id="notifySubmit">오픈 알림 신청하기</button>');
@@ -72,12 +74,24 @@ export function openNotify(ctx, regionName) {
     const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
     wrapEl.classList.toggle('invalid', !ok);
     if (!ok) return;
+    const phone = normPhone(v);
     const list = ctx.state.regionNotice || (ctx.state.regionNotice = []);
-    list.unshift({ region: regionName, phone: normPhone(v), at: new Date().toISOString() });
+    list.unshift({ region: regionName, phone, at: new Date().toISOString() });
     ctx.state.regionNotice = list.slice(0, 20);
     ctx.save();
-    closeSheet();
-    ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+    const btn = bodyEl.querySelector('#notifySubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
+    api.intakeBooking({
+      name: '오픈 알림 신청', phone, region: regionName, symptoms: `[오픈 알림] ${regionName} 예약 오픈 알림 신청`,
+      wishTime: regionName, passId: 'consult', passName: '오픈 알림', field: '오픈 알림 신청', note: `${regionName} 오픈 알림 신청`, source: 'region-notice',
+    }).then(() => {
+      closeSheet();
+      ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+    }).catch(() => {
+      closeSheet();
+      ctx.toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요');
+      ctx.rerender();
+    });
   });
 }
 
@@ -127,9 +141,12 @@ export function openPartnerPick(ctx, onPick) {
 /* ---------- 사진·영상 보내기 안내 ---------- */
 export function openAttach(ctx) {
   openSheet('사진·영상 보내기',
-    '<p class="sheet-lead">운동 자세 영상이나 집 안 동선 사진을 선생님께 보내는 기능은 준비 중이에요. 급한 사진이 있으면 카카오톡 채널로 보내 주세요.</p>'
-    + '<button class="btn soft" type="button" id="attachClose">확인했어요</button>');
+    '<p class="sheet-lead">운동 자세 영상이나 집 안 동선 사진은 앱 채팅에 아직 첨부할 수 없어요. 지금은 카카오톡 채널로 보내 주시면 담당 선생님이 확인해요.</p>'
+    + `<a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오톡 채널로 보내기</a>`
+    + '<button class="btn line" type="button" id="attachCopy" style="margin-top:9px">채팅에 글로 설명하기</button>'
+    + '<button class="btn soft" type="button" id="attachClose" style="margin-top:9px">확인했어요</button>');
   bodyEl.querySelector('#attachClose').addEventListener('click', () => closeSheet());
+  bodyEl.querySelector('#attachCopy').addEventListener('click', () => { closeSheet(); ctx.toast('채팅 입력창에 어떤 사진인지 글로 적어 보내 주세요'); });
 }
 
 /* ---------- 채팅 안내 ---------- */
@@ -176,8 +193,13 @@ export function openNotices(ctx) {
 /* ---------- 약관 · 정책 요약 ---------- */
 export function openTerms(ctx) {
   const rows = TERMS.map((t) => `<div class="row"><span class="k" style="flex:0 0 84px">${t.k}</span><span class="v" style="text-align:left">${t.v}</span></div>`).join('');
+  const PAGES = 'https://lcarisma-ctrl.github.io/-/pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
-    + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`);
+    + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
+    + `<div class="card rows" style="margin-top:6px">`
+    + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
+    + `<a class="row" href="${PAGES}account-deletion.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">계정 삭제 안내</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
+    + '</div>');
 }
 
 /* ---------- 사업자 정보 ---------- */
@@ -232,6 +254,8 @@ function bookingCard(ctx, b, active) {
   if (canRefund) actions.push(`<button class="btn line sm" type="button" data-bk-refund="${b.id}">환불 신청</button>`);
   if (canManage) actions.push(`<button class="btn line sm" type="button" data-bk-manage="${b.id}">일정 변경·취소</button>`);
   if (b.status === 'canceled' || b.status === 'completed' || b.status === 'noshow') actions.push(`<button class="btn soft sm" type="button" data-bk-again="${b.id}">다시 예약</button>`);
+  if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-review="${b.id}">${b.reviewed ? '후기 등록됨' : '후기 작성'}</button>`);
+  if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-visitdoc="${b.id}">방문 확인서</button>`);
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
     + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
@@ -262,6 +286,12 @@ export function openBookings(ctx) {
     ctx.state.booking = { ...ctx.state.booking, partnerId: b.partnerId || 'A', product: ctx.state.evalUsed ? 'once' : prod, step: 1, dateIso: '', time: null, name: b.name || '', phone: b.phone || '', addr: b.addr || '', memo: b.memo || '', agree: false };
     closeSheet();
     ctx.go('booking');
+  }));
+  bodyEl.querySelectorAll('[data-bk-review]').forEach((el) => el.addEventListener('click', () => {
+    const b = findBk(el.dataset.bkReview); if (b) openReview(ctx, b);
+  }));
+  bodyEl.querySelectorAll('[data-bk-visitdoc]').forEach((el) => el.addEventListener('click', () => {
+    const b = findBk(el.dataset.bkVisitdoc); if (b) printVisitDoc(ctx, b);
   }));
   const sb = bodyEl.querySelector('#bookingsSync');
   if (sb) sb.addEventListener('click', () => { ctx.syncMine(true).then(() => { closeSheet(); }); });
@@ -296,126 +326,31 @@ export function openPasses(ctx) {
 
 export function openPoints(ctx) {
   const pts = Number(ctx.state.points) || 0;
+  const led = (live.points.loaded && live.points.ledger && live.points.ledger.length ? live.points.ledger : ((ctx.state.pointsLedger && ctx.state.pointsLedger.ledger) || []));
+  const cached = !live.points.loaded && !!(ctx.state.pointsLedger && ctx.state.pointsLedger.ledger);
+  const rows = led.slice().reverse().map((r) => {
+    const amt = Number(r.amount) || 0;
+    const when = String(r.at || '').slice(0, 10).replace(/-/g, '.');
+    return `<div class="card" style="padding:13px 15px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">`
+      + `<b style="font-size:.9rem;color:var(--navy)">${r.reason === 'p10_complete' ? '10회 이용권 완주 적립' : (r.type === 'adjust' ? '관리자 조정' : '포인트 적립')}</b>`
+      + `<b style="color:${amt >= 0 ? 'var(--blue-d)' : 'var(--red)'}">${amt >= 0 ? '+' : ''}${won(amt)}P</b></div>`
+      + `<p style="margin:5px 0 0;font-size:.76rem;color:var(--faint)">${escHtml(r.note || r.reason || '')}${when ? ` · ${when}` : ''}</p></div>`;
+  }).join('');
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
     + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 시 45,000P</span></div></div>'
-    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 포인트는 다음 방문 예약 결제에 사용할 수 있어요.</p>');
+    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
+    + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
+    + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 마치면 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
+  if (sessionToken()) loadPoints(ctx, true).then((r) => { if (r && r.ok) { ctx.rerender(); } });
 }
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-/* ---------- 로그인 (휴대폰 문자 인증 — relay /api/otp/*) ---------- */
+/* ---------- 로그인 (v161 — v158 auth64·signupFlow 이식: 카카오 + 휴대폰 3단계 + 약관 동의) ---------- */
 export function openLogin(ctx, opts = {}) {
-  const L = { step: 1, phone: '', code: '', name: ctx.state.profileName || '', busy: false, err: '', sentAt: 0 };
-
-  function draw() {
-    let body = '';
-    if (L.step === 1) {
-      body = '<p class="sheet-lead">휴대폰 번호로 인증번호를 보내 드려요. 가입과 로그인이 한 번에 돼요.</p>'
-        + '<div class="field" id="fLgPhone"><label for="lgPhone">휴대폰 번호</label>'
-        + `<input id="lgPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="${L.phone ? fmtPhone(L.phone) : ''}">`
-        + '<p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
-        + `<p class="err" id="lgErr" role="alert" style="min-height:18px;font-size:.82rem;color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
-        + `<button class="btn" type="button" id="lgSend" ${L.busy ? 'disabled' : ''}>${L.busy ? '인증번호 보내는 중…' : '인증번호 받기'}</button>`;
-    } else if (L.step === 2) {
-      body = `<p class="sheet-lead"><b>${maskPhone(L.phone)}</b>로 6자리 인증번호를 보냈어요. 문자를 확인해 주세요.</p>`
-        + '<div class="field" id="fLgCode"><label for="lgCode">인증번호 6자리</label>'
-        + '<input id="lgCode" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">'
-        + '<p class="err">6자리 인증번호를 입력해 주세요</p></div>'
-        + `<p class="err" id="lgErr" role="alert" style="min-height:18px;font-size:.82rem;color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
-        + `<button class="btn" type="button" id="lgVerify" ${L.busy ? 'disabled' : ''}>${L.busy ? '확인 중…' : '인증하고 계속하기'}</button>`
-        + '<button class="btn line" type="button" id="lgBack" style="margin-top:9px">번호 다시 입력</button>'
-        + '<button class="btn line" type="button" id="lgResend" style="margin-top:9px">인증번호 다시 받기</button>';
-    } else {
-      body = '<p class="sheet-lead">인증이 끝났어요. 예약 안내에 쓸 이름을 알려 주세요.</p>'
-        + '<div class="field" id="fLgName"><label for="lgName">이름</label>'
-        + `<input id="lgName" type="text" autocomplete="name" placeholder="예) 홍보호" value="${L.name}">`
-        + '<p class="err">이름을 2자 이상 입력해 주세요</p></div>'
-        + '<button class="btn" type="button" id="lgNameDone">로그인 마치기</button>';
-    }
-    titleEl.textContent = opts.title || '로그인 · 회원가입';
-    bodyEl.innerHTML = body;
-    bodyEl.scrollTop = 0;
-
-    if (L.step === 1) {
-      const btn = bodyEl.querySelector('#lgSend');
-      btn.addEventListener('click', () => {
-        const inp = bodyEl.querySelector('#lgPhone');
-        const v = (inp.value || '').trim();
-        const d = normPhone(v);
-        const ok = /^01[0-9]\d{8,9}$/.test(d);
-        bodyEl.querySelector('#fLgPhone').classList.toggle('invalid', !ok);
-        if (!ok) return;
-        L.phone = d; L.busy = true; L.err = ''; draw();
-        requestOtp(d).then(() => {
-          L.busy = false; L.step = 2; L.sentAt = Date.now(); L.err = ''; draw();
-          const c = bodyEl.querySelector('#lgCode'); if (c) c.focus();
-          ctx.toast('인증번호를 보냈어요. 문자를 확인해 주세요');
-        }).catch((err) => {
-          L.busy = false; L.err = otpErrorText(err, 'send'); draw();
-        });
-      });
-    } else if (L.step === 2) {
-      const btn = bodyEl.querySelector('#lgVerify');
-      btn.addEventListener('click', () => {
-        const inp = bodyEl.querySelector('#lgCode');
-        const code = String((inp && inp.value) || '').replace(/\D/g, '');
-        const ok = code.length === 6;
-        bodyEl.querySelector('#fLgCode').classList.toggle('invalid', !ok);
-        if (!ok) return;
-        L.busy = true; L.err = ''; draw();
-        verifyOtp(L.phone, code).then((sess) => {
-          L.busy = false;
-          L.session = sess || null;
-          if (L.name && L.name.trim().length >= 2) finish();
-          else { L.step = 3; draw(); const n = bodyEl.querySelector('#lgName'); if (n) n.focus(); }
-        }).catch((err) => {
-          L.busy = false; L.err = otpErrorText(err, 'verify'); draw();
-        });
-      });
-      bodyEl.querySelector('#lgBack').addEventListener('click', () => { L.step = 1; L.err = ''; draw(); });
-      bodyEl.querySelector('#lgResend').addEventListener('click', () => {
-        L.busy = true; L.err = ''; draw();
-        requestOtp(L.phone).then(() => { L.busy = false; L.err = ''; draw(); ctx.toast('인증번호를 다시 보냈어요'); })
-          .catch((err) => { L.busy = false; L.err = otpErrorText(err, 'send'); draw(); });
-      });
-    } else {
-      bodyEl.querySelector('#lgNameDone').addEventListener('click', () => {
-        const inp = bodyEl.querySelector('#lgName');
-        const v = String((inp && inp.value) || '').trim();
-        bodyEl.querySelector('#fLgName').classList.toggle('invalid', v.length < 2);
-        if (v.length < 2) return;
-        L.name = v;
-        finish();
-      });
-    }
-  }
-
-  function finish() {
-    ctx.state.profileName = (L.name || '').trim() || ctx.state.profileName || '회원';
-    const role = accountRole(L.phone, L.session);
-    const signupRole = role === 'teacher' ? 'therapist' : role;
-    try { localStorage.setItem('ttokttok_signup_v1', JSON.stringify({ phone: L.phone, role: signupRole, name: ctx.state.profileName, at: new Date().toISOString() })); } catch (_) {}
-    ctx.save();
-    closeSheet();
-    /* v160 · 계정 역할 분기 — 선생님이면 ops.html 선생님 홈, 관리자면 ops.html 운영 콘솔로 바로 이동 */
-    if (role === 'admin') {
-      ctx.syncMine(false);
-      ctx.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html#screen=admin'; } catch (_) {} }, 500);
-      return;
-    }
-    if (role === 'teacher') {
-      ctx.syncMine(false);
-      ctx.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html#screen=tp-home'; } catch (_) {} }, 500);
-      return;
-    }
-    ctx.toast('로그인됐어요');
-    ctx.syncMine(false);
-    ctx.rerender();
-  }
-
-  openSheet(opts.title || '로그인 · 회원가입', '');
-  draw();
+  closeSheet();
+  if (ctx.openAuth) return ctx.openAuth(Object.assign({ intent: 'login' }, opts));
+  return null;
 }
 
 /* ---------- 내 정보(수정·주소·결제·로그아웃·회원 탈퇴) ---------- */
@@ -435,14 +370,21 @@ export function openAccount(ctx) {
     + '<button class="btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
     + '<button class="btn soft" type="button" id="accAddr" style="margin-top:9px">내 주소 관리</button>'
     + '<button class="btn soft" type="button" id="accPay" style="margin-top:9px">결제 내역 · 영수증</button>'
+    + '<button class="btn soft" type="button" id="accConsent" style="margin-top:9px">동의 이력 · 전자 동의서</button>'
+    + '<button class="btn soft" type="button" id="accPoints" style="margin-top:9px">포인트 원장</button>'
     + '<button class="btn line" type="button" id="accSync" style="margin-top:9px">예약 상태 새로고침</button>'
     + '<button class="btn line" type="button" id="accLogout" style="margin-top:9px;color:var(--red)">로그아웃</button>'
+    + `<a class="btn line" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:9px;text-decoration:none">계정 삭제 안내 페이지</a>`
+    + '<button class="btn line" type="button" id="accWipe" style="margin-top:9px">이 기기 기록 지우기</button>'
     + '<button class="link-danger" type="button" id="accLeave" style="margin-top:16px">회원 탈퇴</button>');
   bodyEl.querySelector('#accEdit').addEventListener('click', () => openProfileEdit(ctx));
   bodyEl.querySelector('#accAddr').addEventListener('click', () => openAddresses(ctx));
   bodyEl.querySelector('#accPay').addEventListener('click', () => openPayments(ctx));
+  bodyEl.querySelector('#accConsent').addEventListener('click', () => openConsentHistory(ctx));
+  bodyEl.querySelector('#accPoints').addEventListener('click', () => openPoints(ctx));
   bodyEl.querySelector('#accSync').addEventListener('click', () => ctx.syncMine(true));
   bodyEl.querySelector('#accLogout').addEventListener('click', () => { ctx.logout(); closeSheet(); ctx.toast('로그아웃했어요'); ctx.rerender(); });
+  bodyEl.querySelector('#accWipe').addEventListener('click', () => openWipe(ctx));
   bodyEl.querySelector('#accLeave').addEventListener('click', () => openLeave(ctx));
 }
 
@@ -594,32 +536,82 @@ export function openSafety(ctx) {
     + '<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>');
 }
 
-/* ---------- 보호자 리포트 (실제 기록만) ---------- */
-export function openReport(ctx) {
+/* ---------- 보호자 리포트 (실제 기록만) · 인쇄(L5) ---------- */
+function reportData(ctx) {
   const t = ctx.state.tools;
   const self = [t.fall ? `낙상 위험 ${t.fall}` : '', t.chair ? `의자 일어나기 ${t.chair}` : ''].filter(Boolean).join(' · ');
   const bookings = ctx.state.bookings || [];
   const done = bookings.filter((b) => b && b.status === 'completed');
   const pass = store.activePass(ctx.state);
+  const recs = ctx.serverRecords();
+  const assessments = recs.filter((r) => r.kind === 'assessment').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+  const journals = recs.filter((r) => r.kind === 'journal');
+  const latest = assessments.length ? assessments[assessments.length - 1] : null;
+  return { t, self, bookings, done, pass, assessments, journals, latest };
+}
+export function openReport(ctx) {
+  const d = reportData(ctx);
   const rows = [
-    ['예약', `${bookings.filter((b) => b && b.status !== 'canceled').length}건`],
-    ['방문 완료', `${done.length}건`],
-    ['남은 이용권', pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
-    ['자가 측정', self || '측정 전'],
+    ['예약', `${d.bookings.filter((b) => b && b.status !== 'canceled').length}건`],
+    ['방문 완료', `${d.done.length}건`],
+    ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
+    ['자가 측정', d.self || '측정 전'],
+    ['방문 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
+    ['최근 평가', d.latest ? `${d.latest.phase === 'eval' ? '첫 평가' : '재평가'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
-  const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 재활 기록 요약]`, `· 예약 ${bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${done.length}건`,
-    `· 남은 이용권 ${pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${self || '측정 전'}`];
-  if (done.length) lines.push('· 방문 완료: ' + done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
+  const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 재활 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
+    `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
+  if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
+  if (d.journals.length) lines.push(`· 방문 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 평가 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
   openSheet('보호자 리포트',
-    '<p class="sheet-lead">이 기기에 저장된 실제 예약·이용권·자가 측정 기록만 정리했어요. 선생님 평가·세션 기록은 방문이 쌓이면 함께 표시돼요.</p>'
+    '<p class="sheet-lead">실제 예약·이용권·자가 측정과 선생님이 남긴 방문 일지·평가 기록만 정리했어요. 가짜 기록은 넣지 않아요.</p>'
     + `<div class="card rows">${rows}</div>`
-    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">가족에게 공유하기</button>');
+    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">가족에게 공유하기</button>'
+    + '<button class="btn soft" type="button" id="recPrintBtn" style="margin-top:9px">인쇄 · PDF 저장</button>');
   bodyEl.querySelector('#recShareBtn').addEventListener('click', () => {
     const text = lines.join('\n');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => { ctx.toast('요약을 복사했어요. 가족에게 붙여넣어 보내세요'); closeSheet(); }).catch(() => ctx.toast('복사하지 못했어요'));
     } else ctx.toast('복사하지 못했어요');
   });
+  bodyEl.querySelector('#recPrintBtn').addEventListener('click', () => {
+    const u = ctx.user();
+    const jrows = d.journals.slice(0, 8).map((j) => `<tr><th>${escHtml(String(j.visitDate || j.date || '').slice(0, 10))}</th><td>통증 ${j.pain ?? '-'}/5 · 컨디션 ${j.condition ?? '-'}/5${j.note ? ' · ' + escHtml(j.note) : ''}</td></tr>`).join('');
+    const arows = d.assessments.map((r) => `<tr><th>${r.phase === 'eval' ? '첫 평가' : `재평가 ${r.round || ''}회`} (${escHtml(String(r.date || r.at || '').slice(0, 10))})</th><td>통증 ${r.scores.pain ?? '-'} · 움직임 ${r.scores.motion ?? '-'} · 균형 ${r.scores.balance ?? '-'} · 일상동작 ${r.scores.adl ?? '-'} (0~10)</td></tr>`).join('');
+    printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
+      + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
+      + (arows ? `<h2>평가 · 재평가 기록</h2><table>${arows}</table>` : '')
+      + (jrows ? `<h2>방문 일지</h2><table>${jrows}</table>` : '')
+      + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);
+  });
+}
+
+/* 문서 인쇄 — 인쇄 전용 루트(#printRoot)에 넣고 window.print() → 대화상자가 닫히면 치운다. */
+export function printDoc(title, html) {
+  try { closeSheet(true); } catch (_) {}
+  let root = document.getElementById('printRoot');
+  if (!root) { root = document.createElement('div'); root.id = 'printRoot'; document.body.appendChild(root); }
+  root.innerHTML = `<div class="print-doc">${html}</div>`;
+  try { document.title = title + ' — 똑똑쌤'; } catch (_) {}
+  const cleanup = () => { try { root.innerHTML = ''; } catch (_) {} };
+  try { window.addEventListener('afterprint', cleanup, { once: true }); } catch (_) {}
+  setTimeout(() => { try { window.print(); } catch (_) {} }, 60);
+  return true;
+}
+
+/* 방문 확인서 (D22 · 인쇄/PDF) */
+export function printVisitDoc(ctx, b) {
+  const p = ctx.partner(b.partnerId); const plan = ctx.plan(b.planId);
+  const rows = [
+    ['예약번호', b.id || '-'], ['상품', plan.name], ['선생님', `${p.name} · ${p.license}`],
+    ['방문 일정', `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim()], ['방문 주소', b.addr || '-'],
+    ['이용자', b.name || '-'], ['상태', STATUS_KO[b.status] || b.status],
+    ['결제', b.paymentStatus === 'paid' ? `${won(Number(b.amount) || 0)}원 (토스페이먼츠)` : (b.paymentStatus === 'pass' ? '이용권 1회 사용' : '무료')],
+  ].map(([k, v]) => `<tr><th>${escHtml(k)}</th><td>${escHtml(v)}</td></tr>`).join('');
+  const visits = (ctx.state.visitTrack || []).filter((v) => v.bookingId === b.id);
+  const tr = visits.map((v) => `<tr><th>${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</th><td>${new Date(v.at).toLocaleString('ko-KR')}</td></tr>`).join('');
+  printDoc('방문 확인서', `<h1>방문 확인서</h1><p class="pd-meta">똑똑쌤 · ${new Date().toLocaleDateString('ko-KR')}</p><table>${rows}${tr}</table>`
+    + `<p class="pd-foot">똑똑쌤은 의료기관이 아니며 진단·처방·치료를 대신하지 않는 1:1 방문 재활 운동 서비스입니다. 이 확인서는 방문 사실 확인용입니다.</p>`);
 }
 
 /* ---------- 똑똑쌤 선생님 지원하기 → v158 선생님 지원(ops.html) ---------- */
@@ -1086,4 +1078,323 @@ export function openLeave(ctx) {
     bodyEl.querySelector('#lvBack').addEventListener('click', () => closeSheet());
   }
   draw();
+}
+
+
+/* ==========================================================================
+   v161 — 후기 작성(F9) · 주소검색(D2/D3) · 쿠폰함(E8/D10) · 카드 등록(E6) · 알림 미리보기(G13)
+         · 전화 예약 요청(D21) · 전자 동의서(D11) · 동의 이력(A3) · 이 기기 기록 지우기(H9)
+   ========================================================================== */
+
+/* ---------- 후기 작성 — 방문 완료 환자만, 서버 승인 대기로 등록 ---------- */
+export function openReview(ctx, b) {
+  if (!b) return;
+  if (b.reviewed) { ctx.toast('이 방문의 후기는 이미 등록됐어요. 관리자 확인 후 표시돼요'); return; }
+  if (b.status !== 'completed') { ctx.toast('방문 완료 후에만 후기를 남길 수 있어요'); return; }
+  if (!b.serverId) { ctx.toast('예약 정보를 서버에서 확인한 뒤 후기를 남길 수 있어요. 예약 상태 새로고침을 눌러 주세요'); return; }
+  if (!sessionToken()) { ctx.openAuth({ intent: 'login' }); return; }
+  const R = { stars: 0, text: '', tags: [] };
+  const p = ctx.partner(b.partnerId);
+  function draw() {
+    openSheet(`${p.name} 후기 작성`,
+      '<p class="sheet-lead">실제 방문을 마친 분만 후기를 남길 수 있어요. 운영 확인(승인)을 거쳐 선생님 소개·찾기·홈에 표시돼요.</p>'
+      + '<div style="text-align:center;margin:4px 0 10px"><div class="stars-row" role="group" aria-label="별점 선택" id="rvStars">'
+      + [1, 2, 3, 4, 5].map((n) => `<button type="button" data-rv-star="${n}" class="${R.stars >= n ? 'on' : ''}" aria-label="별점 ${n}점" aria-pressed="${R.stars === n}">&#9733;</button>`).join('') + '</div>'
+      + `<p class="notice" style="text-align:center">${R.stars ? `별점 ${R.stars} / 5` : '별점을 골라 주세요'}</p></div>`
+      + '<div class="field" id="fRvText"><label for="rvText">후기 내용</label><textarea id="rvText" rows="4" maxlength="500" placeholder="예) 어머니가 계단을 오를 때 훨씬 편해지셨어요. 설명도 쉽게 해 주셨어요.">' + escHtml(R.text) + '</textarea><p class="err">후기를 5자 이상 적어 주세요</p></div>'
+      + `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px">${REVIEW_TAGS.map((t) => `<button class="chip" type="button" data-rv-tag="${t}" aria-pressed="${R.tags.includes(t)}">${t}</button>`).join('')}</div>`
+      + '<p class="notice" style="margin-bottom:12px">선생님 실명·전화번호 등 개인정보는 적지 말아 주세요. 남겨 주신 후기는 운영 확인 후 표시돼요.</p>'
+      + `<button class="btn" type="button" id="rvSubmit">${R.busy ? '등록 중…' : '후기 등록하기'}</button>`);
+    bodyEl.querySelectorAll('[data-rv-star]').forEach((el) => el.addEventListener('click', () => { R.stars = Number(el.dataset.rvStar); draw(); }));
+    bodyEl.querySelectorAll('[data-rv-tag]').forEach((el) => el.addEventListener('click', () => {
+      const t = el.dataset.rvTag; const i = R.tags.indexOf(t);
+      if (i >= 0) R.tags.splice(i, 1); else if (R.tags.length < 5) R.tags.push(t);
+      draw();
+    }));
+    const ta = bodyEl.querySelector('#rvText');
+    if (ta) ta.addEventListener('input', () => { R.text = ta.value; });
+    const sb = bodyEl.querySelector('#rvSubmit');
+    if (sb) sb.addEventListener('click', submit);
+  }
+  function submit() {
+    if (R.busy) return;
+    const text = String((bodyEl.querySelector('#rvText') || {}).value || R.text || '').trim();
+    const okStars = R.stars >= 1 && R.stars <= 5;
+    const okText = text.length >= 5;
+    const fw = bodyEl.querySelector('#fRvText'); if (fw) fw.classList.toggle('invalid', !okText);
+    if (!okStars) { ctx.toast('별점을 골라 주세요'); return; }
+    if (!okText) { ctx.toast('후기를 5자 이상 적어 주세요'); return; }
+    R.busy = true; draw();
+    submitReview({ bookingId: b.serverId, stars: R.stars, text, tags: R.tags.slice(), teacherId: b.partnerId }).then((d) => {
+      R.busy = false;
+      b.reviewed = true; b.reviewId = (d && d.id) || ''; b.reviewStatus = (d && d.status) || 'pending';
+      ctx.save();
+      closeSheet();
+      ctx.toast('후기가 등록됐어요. 관리자 확인 후 선생님 소개에 표시돼요');
+      loadReviews(ctx, true).then((r) => { if (r && r.ok) ctx.rerender(); });
+      ctx.rerender();
+    }).catch((err) => {
+      R.busy = false; draw();
+      const c = (err && err.code) || '';
+      if (c === 'review_exists') { b.reviewed = true; ctx.save(); closeSheet(); ctx.toast('이 방문의 후기는 이미 등록됐어요'); ctx.rerender(); return; }
+      if (c === 'visit_required') ctx.toast('방문 완료 후에만 후기를 남길 수 있어요');
+      else if (c === 'auth_required') ctx.toast('로그인이 만료됐어요. 다시 로그인해 주세요');
+      else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 후기가 등록되지 않았어요');
+      else ctx.toast('후기를 등록하지 못했어요. 잠시 뒤 다시 시도해 주세요');
+    });
+  }
+  draw();
+}
+
+/* ---------- 카카오(다음) 우편번호 주소 검색 (D2) ---------- */
+let _pcLoading = null;
+function loadPostcodeScript() {
+  if (window.daum && window.daum.Postcode) return Promise.resolve(true);
+  if (_pcLoading) return _pcLoading;
+  _pcLoading = new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; _pcLoading = null; resolve(!!ok); };
+    try {
+      const sc = document.createElement('script');
+      sc.id = 'daumPostcode161';
+      sc.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+      sc.addEventListener('load', () => finish(true));
+      sc.addEventListener('error', () => finish(false));
+      (document.head || document.body).appendChild(sc);
+      setTimeout(() => finish(false), 8000);
+    } catch (_) { finish(false); }
+  });
+  return _pcLoading;
+}
+export function openPostcode(ctx, onPick) {
+  openSheet('주소 검색', '<div class="pc-embed" id="pcEmbed161"></div><p class="sheet-lead" style="margin-top:12px">주소 검색을 불러오지 못하면 주소를 직접 입력해 주세요.</p>');
+  loadPostcodeScript().then((ok) => {
+    const host = bodyEl.querySelector('#pcEmbed161');
+    if (!ok || !window.daum || !window.daum.Postcode || !host) {
+      const lead = bodyEl.querySelector('.sheet-lead');
+      if (lead) lead.textContent = '주소 검색을 불러오지 못했어요. 주소를 직접 입력해 주세요.';
+      ctx.toast('주소 검색을 불러오지 못했어요. 주소를 직접 입력해 주세요');
+      return;
+    }
+    try {
+      new window.daum.Postcode({
+        oncomplete: (data) => {
+          const addr = data.roadAddress || data.jibunAddress || '';
+          const bname = String(data.bname || '').trim();
+          const extra = (bname && addr.indexOf(bname) === -1) ? ` ${bname}` : '';
+          const full = (addr + extra).trim();
+          closeSheet();
+          if (full && onPick) onPick(full);
+        },
+      }).embed(host);
+    } catch (_) {
+      ctx.toast('주소 검색을 열지 못했어요. 주소를 직접 입력해 주세요');
+    }
+  });
+}
+
+/* ---------- 현재 위치로 주소 찾기 (D3) — 브라우저 위치 + 카카오맵 좌표→주소 ---------- */
+let _mapsLoading = null;
+function loadKakaoMaps() {
+  if (window.kakao && window.kakao.maps && window.kakao.maps.services) return Promise.resolve(true);
+  if (_mapsLoading) return _mapsLoading;
+  _mapsLoading = new Promise((resolve) => {
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; _mapsLoading = null; resolve(!!ok); };
+    try {
+      const sc = document.createElement('script');
+      sc.id = 'kakaoMaps161';
+      sc.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=d1425671c21567acb70343849b59d492&libraries=services&autoload=false';
+      sc.addEventListener('load', () => {
+        try { if (window.kakao && window.kakao.maps && window.kakao.maps.load) window.kakao.maps.load(() => finish(true)); else finish(true); } catch (_) { finish(true); }
+      });
+      sc.addEventListener('error', () => finish(false));
+      (document.head || document.body).appendChild(sc);
+      setTimeout(() => finish(false), 8000);
+    } catch (_) { finish(false); }
+  });
+  return _mapsLoading;
+}
+export function openCurrentLocation(ctx, onPick) {
+  if (!navigator.geolocation) { ctx.toast('이 기기에서는 현재 위치를 사용할 수 없어요'); return; }
+  ctx.toast('현재 위치를 확인하고 있어요');
+  navigator.geolocation.getCurrentPosition((pos) => {
+    const lat = pos.coords.latitude; const lng = pos.coords.longitude;
+    ctx.state.gps = { lat, lng, at: Date.now() };
+    ctx.save();
+    loadKakaoMaps().then((ok) => {
+      if (!ok || !window.kakao || !window.kakao.maps || !window.kakao.maps.services) {
+        ctx.toast('현재 위치를 확인했어요. 주소는 직접 입력해 주세요');
+        return;
+      }
+      try {
+        const geocoder = new window.kakao.maps.services.Geocoder();
+        geocoder.coord2Address(lng, lat, (result, status) => {
+          if (status === window.kakao.maps.services.Status.OK && result && result[0]) {
+            const r = result[0];
+            const addr = (r.roadAddress && r.roadAddress.address_name) || (r.address && r.address.address_name) || '';
+            if (addr && onPick) { onPick(addr); ctx.toast('현재 위치 주소를 채웠어요. 동·호수를 붙여 주세요'); return; }
+          }
+          ctx.toast('현재 위치 주소를 찾지 못했어요. 주소를 직접 입력해 주세요');
+        });
+      } catch (_) { ctx.toast('현재 위치 주소를 찾지 못했어요. 주소를 직접 입력해 주세요'); }
+    });
+  }, () => { ctx.toast('위치 권한을 허용하면 현재 위치로 주소를 찾을 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+}
+
+/* ---------- 쿠폰함 · 체험 코드 (E8/D10) ---------- */
+export function openCoupons(ctx) {
+  const list = ctx.state.coupons || (ctx.state.coupons = []);
+  function draw() {
+    const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-coupon-id="${c.id}">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--navy)">${escHtml(c.title)}</b><b style="color:var(--blue-d)">${won(c.amount)}원</b></div>
+        <p style="margin:5px 0 0;font-size:.82rem;color:var(--sub)">${escHtml(c.desc)} · ${c.used ? '사용됨' : '사용 가능'}</p></div>`).join('')
+      : '<p class="sheet-lead">아직 받은 쿠폰이 없어요. 체험 코드를 등록해 보세요.</p>';
+    openSheet('쿠폰함',
+      '<p class="sheet-lead">받은 쿠폰을 확인해요. 체험 코드를 넣으면 5,000원 할인 쿠폰이 발급돼요.</p>'
+      + '<div class="field" id="fCoupon"><label for="couponCode">체험 코드</label><input id="couponCode" type="text" maxlength="20" autocomplete="off" placeholder="예) WELCOME" value=""><p class="err">코드를 확인해 주세요</p></div>'
+      + '<p class="mini-note" style="margin:0 0 10px">체험 코드: WELCOME · TTOKTTOK</p>'
+      + '<button class="btn" type="button" id="couponRegister">코드 등록하기</button>'
+      + `<p class="menu-head" style="margin:18px 4px 8px">보유 쿠폰 ${list.filter((c) => !c.used).length}장</p>${cards}`
+      + '<p class="notice" style="margin-top:8px">쿠폰은 1회용이에요. 카드 결제는 정가로 결제되고, 쿠폰 할인은 대표님 확인 후 카드 취소(환불)로 적용해 드려요.</p>');
+    const rb = bodyEl.querySelector('#couponRegister');
+    if (rb) rb.addEventListener('click', () => {
+      const inp = bodyEl.querySelector('#couponCode'); const code = String((inp && inp.value) || '').trim().toUpperCase();
+      const def = COUPON_CODES[code];
+      const ok = !!def;
+      bodyEl.querySelector('#fCoupon').classList.toggle('invalid', !ok);
+      if (!ok) { ctx.toast('사용할 수 없는 코드예요. WELCOME · TTOKTTOK 코드를 넣어 보세요'); return; }
+      if (list.some((c) => c.code === code && !c.used)) { ctx.toast('이미 보유한 쿠폰이에요'); return; }
+      const prev = list.find((c) => c.code === code);
+      if (prev && prev.used) { ctx.toast('이미 사용한 코드예요'); return; }
+      list.unshift({ id: 'cp-' + Date.now(), code, title: def.title, desc: def.desc, amount: def.amount, used: false, at: new Date().toISOString() });
+      ctx.save(); closeSheet(); ctx.toast(`${def.title}(${won(def.amount)}원)을 받았어요`); ctx.rerender();
+    });
+  }
+  draw();
+}
+
+/* ---------- 카드 등록 — 끝 4자리만 (E6 · 실제 결제는 토스 결제창) ---------- */
+export function openCards(ctx) {
+  const list = ctx.state.cards || (ctx.state.cards = []);
+  const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.95rem;color:var(--navy)">${escHtml(c.label || '내 카드')}</b><b>•••• ${escHtml(c.last4)}</b></div><p style="margin:5px 0 0;font-size:.78rem;color:var(--faint)">${escHtml(c.brand || '카드')} · ${escHtml(String(c.at || '').slice(0, 10))} 등록 · 이 기기에만 저장</p></div>`).join('')
+    : '<p class="sheet-lead">등록된 카드가 없어요. 결제할 때 토스페이먼츠 결제창에서 카드를 골라요.</p>';
+  openSheet('내 카드',
+    '<p class="sheet-lead">카드 끝 4자리만 이 기기에 적어 두고 결제 수단을 기억해요. 카드 번호 전체는 저장하지 않아요.</p>'
+    + cards
+    + '<div class="card" style="padding:15px 16px;margin-top:6px">'
+    + '<div class="field"><label for="cdLabel">이름 (선택)</label><input id="cdLabel" type="text" maxlength="20" placeholder="예) 집 카드"></div>'
+    + '<div class="field"><label for="cdBrand">카드사 (선택)</label><input id="cdBrand" type="text" maxlength="20" placeholder="예) 신한카드"></div>'
+    + '<div class="field" id="fCdLast"><label for="cdLast4">카드 끝 4자리</label><input id="cdLast4" type="tel" inputmode="numeric" maxlength="4" placeholder="1234"><p class="err">숫자 4자리를 입력해 주세요</p></div>'
+    + '<button class="btn" type="button" id="cdSave">카드 등록</button></div>');
+  bodyEl.querySelector('#cdSave').addEventListener('click', () => {
+    const last4 = digits((bodyEl.querySelector('#cdLast4') || {}).value || '').slice(0, 4);
+    const ok = /^\d{4}$/.test(last4);
+    bodyEl.querySelector('#fCdLast').classList.toggle('invalid', !ok);
+    if (!ok) return;
+    list.unshift({ id: 'cd-' + Date.now(), label: String((bodyEl.querySelector('#cdLabel') || {}).value || '').trim().slice(0, 20) || '내 카드', brand: String((bodyEl.querySelector('#cdBrand') || {}).value || '').trim().slice(0, 20), last4, at: new Date().toISOString() });
+    ctx.save(); closeSheet(); ctx.toast('카드를 등록했어요 (끝 4자리 · 이 기기에만 저장)'); ctx.rerender();
+  });
+}
+
+/* ---------- 알림 문구 미리보기 (G13 · 실제 발송 없음) ---------- */
+export function openNotifPreview(ctx) {
+  const T = NOTIF_TEMPLATES;
+  openSheet('알림 문구 미리보기',
+    '<p class="sheet-lead">문자·알림톡으로 나갈 문구를 발송 전에 확인하는 화면이에요. 지금은 문자·알림톡 발송이 연결되어 있지 않아 이 화면에서 외부로 발송되지 않아요.</p>'
+    + T.map((t) => `<div class="card" style="padding:14px 15px;margin-bottom:9px"><b style="font-size:.84rem;color:var(--blue-d)">${escHtml(t.label)}</b>`
+      + `<p style="margin:6px 0 0;font-size:.86rem;font-weight:800;color:var(--navy)">${escHtml(t.title)}</p>`
+      + `<p style="margin:4px 0 0;font-size:.84rem;color:var(--sub);line-height:1.6">${escHtml(t.body)}</p>`
+      + `<button class="btn soft sm" type="button" data-notif-copy="${t.id}" style="margin-top:9px">문구 복사</button></div>`).join('')
+    + '<p class="notice">예약·확정 안내 문자는 대표님이 발송 설정을 켜면 이 문구로 나가요.</p>');
+  bodyEl.querySelectorAll('[data-notif-copy]').forEach((el) => el.addEventListener('click', () => {
+    const t = T.find((x) => x.id === el.dataset.notifCopy); if (!t) return;
+    const text = `${t.title}\n${t.body}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => ctx.toast('알림 문구를 복사했어요')).catch(() => ctx.toast('복사하지 못했어요'));
+    else ctx.toast('복사하지 못했어요');
+  }));
+}
+
+/* ---------- 전화 예약 요청 (D21 · 콜백 큐 — 이 기기 저장) ---------- */
+export function openCallback(ctx) {
+  const list = ctx.state.callbacks || (ctx.state.callbacks = []);
+  const u = ctx.user();
+  openSheet('전화 예약 요청',
+    '<p class="sheet-lead">통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 지금은 이 기기에 저장돼요.</p>'
+    + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`
+    + `<div class="field"><label for="cbPhone">휴대폰 번호</label><input id="cbPhone" type="tel" inputmode="numeric" value="${u.loggedIn ? fmtPhone(u.phone) : ''}" placeholder="010-0000-0000"></div>`
+    + `<div class="field"><label for="cbTime">통화 희망 시간</label><select id="cbTime">${INQ_TIMES.map((t) => `<option>${t}</option>`).join('')}</select></div>`
+    + '<button class="btn" type="button" id="cbSubmit">전화 예약 요청 남기기</button>'
+    + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size:.82rem;color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
+  bodyEl.querySelector('#cbSubmit').addEventListener('click', () => {
+    const name = String((bodyEl.querySelector('#cbName') || {}).value || '').trim();
+    const phone = normPhone((bodyEl.querySelector('#cbPhone') || {}).value || '');
+    if (name.length < 2) { ctx.toast('이름을 2자 이상 입력해 주세요'); return; }
+    if (!/^01[0-9]\d{8,9}$/.test(phone)) { ctx.toast('휴대폰 번호를 정확히 입력해 주세요'); return; }
+    const time = (bodyEl.querySelector('#cbTime') || {}).value || '아무 때나 괜찮아요';
+    list.unshift({ id: 'cb-' + Date.now(), name, phone, time, at: new Date().toISOString() });
+    ctx.state.callbacks = list.slice(0, 10);
+    ctx.save(); closeSheet(); ctx.toast('전화 예약 요청을 남겼어요 (이 기기에 저장). 대표님이 확인 후 전화드려요');
+    ctx.rerender();
+  });
+}
+
+/* ---------- 방문 전 전자 동의서 5항목 (D11) ---------- */
+export function openConsentSheet(ctx) {
+  const cur = ctx.state.consentSheet || { agreed: {}, at: '' };
+  const agreed = cur.agreed || {};
+  const items = CONSENT_ITEMS.map((it) => {
+    const on = agreed[it.key] !== undefined ? !!agreed[it.key] : (it.required ? false : false);
+    return `<label class="consent-row" style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line2)">`
+      + `<input type="checkbox" data-consent-key="${it.key}" ${on ? 'checked' : ''} style="width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue-d)">`
+      + `<span><b style="display:block;font-size:.88rem;color:var(--navy)">${escHtml(it.title)} <em style="font-style:normal;font-size:.72rem;color:${it.required ? 'var(--blue-d)' : 'var(--faint)'}">${it.required ? '필수' : '선택'}</em></b>`
+      + `<span style="display:block;margin-top:3px;font-size:.78rem;color:var(--sub);line-height:1.6">${escHtml(it.body)}</span></span></label>`;
+  }).join('');
+  openSheet('방문 전 전자 동의서',
+    '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 방문이 확정되고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
+    + `<div class="card" style="padding:6px 16px">${items}</div>`
+    + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
+    + '<button class="btn" type="button" id="consentSave" style="margin-top:14px">모두 확인하고 동의</button>'
+    + '<p class="notice" style="margin-top:10px">이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다.</p>');
+  bodyEl.querySelector('#consentSave').addEventListener('click', () => {
+    const next = {};
+    bodyEl.querySelectorAll('[data-consent-key]').forEach((c) => { next[c.dataset.consentKey] = !!c.checked; });
+    const missing = CONSENT_ITEMS.filter((it) => it.required && !next[it.key]);
+    if (missing.length) { ctx.toast(`필수 항목에 동의해 주세요: ${missing[0].title}`); return; }
+    ctx.state.consentSheet = { agreed: next, at: new Date().toISOString() };
+    appendConsent(ctx.state, 'visit_consent', { agreed: next, at: ctx.state.consentSheet.at });
+    ctx.save(); closeSheet(); ctx.toast('전자 동의서를 확인했어요');
+    ctx.rerender();
+  });
+}
+
+/* ---------- 동의 이력 (A3) ---------- */
+export function openConsentHistory(ctx) {
+  const list = (ctx.state.consents || []).slice();
+  const rows = list.length ? list.map((c) => {
+    const kind = c.kind === 'signup' ? '회원가입 동의' : (c.kind === 'visit_consent' ? '방문 전 전자 동의서' : (c.kind === 'booking' ? '예약 정책 확인' : c.kind));
+    const detail = c.kind === 'signup'
+      ? `이용약관·개인정보 필수 동의 · 광고성 정보 ${c.marketing ? '동의' : '거부'}${c.channel === 'kakao' ? ' · 카카오 로그인' : ''}`
+      : (c.kind === 'visit_consent' ? Object.keys(c.agreed || {}).filter((k) => c.agreed[k]).length + '개 항목 동의' : '취소·환불 정책 확인');
+    return `<div class="card" style="padding:13px 15px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.88rem;color:var(--navy)">${escHtml(kind)}</b><span style="font-size:.74rem;color:var(--faint)">${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</span></div><p style="margin:5px 0 0;font-size:.8rem;color:var(--sub)">${escHtml(detail)}</p></div>`;
+  }).join('') : '<p class="sheet-lead">아직 동의 기록이 없어요. 회원가입이나 방문 전 전자 동의서를 확인하면 여기에 남아요.</p>';
+  openSheet('동의 이력',
+    '<p class="sheet-lead">이 기기에 남은 동의 기록이에요. 이용약관·개인정보 수집·이용(필수)과 광고성 정보(선택)를 따로 남겨요.</p>'
+    + rows
+    + '<button class="btn soft" type="button" id="consentOpenBtn" style="margin-top:10px">방문 전 전자 동의서 확인</button>');
+  const b = bodyEl.querySelector('#consentOpenBtn'); if (b) b.addEventListener('click', () => openConsentSheet(ctx));
+}
+
+/* ---------- 이 기기 기록 지우기 (H9) ---------- */
+export function openWipe(ctx) {
+  openSheet('이 기기 기록 지우기',
+    '<p class="sheet-lead">이 기기에 저장된 똑똑쌤 기록(예약 내역·이용권·포인트·동의 이력·로그인)을 지워요. 서버에 저장된 예약·기록은 그대로 남고, 회원 탈퇴는 별도로 해 주세요. 되돌릴 수 없어요.</p>'
+    + '<button class="btn line" type="button" id="wipeNo">취소</button>'
+    + '<button class="btn" type="button" id="wipeYes" style="margin-top:9px;background:var(--red)">이 기기 기록 지우기</button>');
+  bodyEl.querySelector('#wipeNo').addEventListener('click', () => closeSheet());
+  bodyEl.querySelector('#wipeYes').addEventListener('click', () => {
+    wipeDeviceStorage();
+    closeSheet();
+    try { window.location.reload(); } catch (_) { ctx.resetAll(); }
+  });
 }

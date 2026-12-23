@@ -1,19 +1,187 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS } from '../data.js';
+import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS } from '../data.js';
+import { sessionToken } from '../core/auth.js';
+import { live, loadRecords } from '../core/live.js';
+import * as store from '../core/store.js';
 
 export const title = '기록 — 똑똑쌤';
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
+const SCORE_LABEL = { pain: '통증', motion: '움직임·관절', balance: '균형·보행', adl: '일상동작' };
 
 function tl(cls, ic, title, body, when) {
   return `<div class="tl-item ${cls}"><span class="tl-dot">${icon(ic, { size: 16, stroke: 2 })}</span><div class="tl-body">`
     + `${when ? `<span class="when">${when}</span>` : ''}<b>${title}</b><p>${body}</p></div></div>`;
 }
-
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 function whenOf(ctx, b) {
   const p = PARTNERS.find((x) => x.id === b.partnerId) || PARTNERS[0];
   const plan = PLANS.find((x) => x.id === b.planId) || PLANS[0];
   return `${plan.name} · ${b.dateIso ? `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim() : '일정 확인 중'} · ${p.name}`;
+}
+function dLabel(iso) {
+  const s = String(iso || '').slice(0, 10);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return m ? `${Number(m[2])}.${Number(m[3])}` : (s || '');
+}
+function deltaClass(key, d) {
+  if (!d) return '';
+  const better = key === 'pain' ? d < 0 : d > 0;
+  return better ? 'delta-up' : 'delta-down';
+}
+function fmtDelta(d) { return d > 0 ? `+${d}` : `${d}`; }
+
+function chartHtml(assessments) {
+  const list = assessments.slice(-6);
+  if (!list.length) return '';
+  const W = 320; const H = 150; const PL = 26; const PR = 10; const PT = 12; const PB = 22;
+  const colors = { pain: '#E8506F', motion: '#3182F6', balance: '#0D9488', adl: '#B45309' };
+  const n = list.length;
+  const x = (i) => (n === 1 ? (PL + W - PR) / 2 : PL + (i * (W - PL - PR)) / (n - 1));
+  const y = (v) => PT + (1 - Math.max(0, Math.min(10, v)) / 10) * (H - PT - PB);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 평가 점수 변화 그래프">`;
+  [0, 5, 10].forEach((v) => {
+    svg += `<line x1="${PL}" y1="${y(v)}" x2="${W - PR}" y2="${y(v)}" stroke="#E6ECF5" stroke-width="1"/>`;
+    svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size="9" fill="#7C8CA3" text-anchor="end">${v}</text>`;
+  });
+  list.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 6}" font-size="9" fill="#7C8CA3" text-anchor="middle">${r.phase === 'eval' ? '초기' : `${r.round || i + 1}회`}</text>`; });
+  Object.keys(SCORE_LABEL).forEach((k) => {
+    const pts = [];
+    list.forEach((r, i) => { const v = r.scores && r.scores[k]; if (v != null) pts.push(`${x(i)},${y(v)}`); });
+    if (!pts.length) return;
+    if (pts.length > 1) svg += `<polyline points="${pts.join(' ')}" fill="none" stroke="${colors[k]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    list.forEach((r, i) => { const v = r.scores && r.scores[k]; if (v != null) svg += `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${colors[k]}"/>`; });
+  });
+  svg += '</svg>';
+  const legend = Object.keys(SCORE_LABEL).map((k) => `<span><i style="background:${colors[k]}"></i>${SCORE_LABEL[k]}</span>`).join('');
+  return `<div class="chart-wrap"><div class="chart-legend">${legend}</div>${svg}</div>`;
+}
+
+function recordsSection(ctx) {
+  const logged = !!sessionToken();
+  const recs = ctx.serverRecords();
+  const err = live.records.error;
+  const cachedAt = ctx.state.recordsCache && ctx.state.recordsCache.at;
+  const assessments = recs.filter((r) => r.kind === 'assessment').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+  const journals = recs.filter((r) => r.kind === 'journal').sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  const goals = recs.filter((r) => r.kind === 'goal');
+
+  let head = '<div class="sec-head"><div><h3>선생님 기록</h3><p>방문 일지 · 평가 · 재평가 · 목표</p></div>'
+    + `<button class="more" type="button" data-act="recrefresh">${icon('refresh', { size: 15, stroke: 2 })}새로고침</button></div>`;
+
+  if (!logged) {
+    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card" style="padding:20px"><h4>로그인하면 선생님 기록을 볼 수 있어요</h4><p>선생님이 남긴 방문 일지·평가·재평가·목표와 보호자 리포트가 이곳에 표시돼요.</p><div class="lk-btns"><button class="btn soft" type="button" data-act="login">로그인하기</button></div></div></div>`;
+  }
+
+  let note = '';
+  if (err) {
+    note = cachedAt
+      ? `<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 기록(${dLabel(new Date(cachedAt).toISOString())})만 보여드려요.</p>`
+      : '<p class="notice" style="margin-bottom:10px">선생님 기록을 불러오지 못했어요. 잠시 뒤 새로고침을 눌러 주세요.</p>';
+  }
+
+  if (!recs.length) {
+    return `<div class="sec records-srv" id="recordsServer">${head}${note}`
+      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 일지를 남기면 이곳에 표시돼요.</p></div></div>';
+  }
+
+  const items = [];
+  // 평가·재평가 카드 (직전 평가와 점수 비교)
+  assessments.forEach((r, i) => {
+    const prev = i > 0 ? assessments[i - 1] : null;
+    const sc = r.scores || {};
+    const rows = Object.keys(SCORE_LABEL).map((k) => {
+      const v = sc[k]; if (v == null) return '';
+      const d = prev && prev.scores && prev.scores[k] != null ? Number(v) - Number(prev.scores[k]) : null;
+      return `<dt>${SCORE_LABEL[k]}</dt><dd>${v}/10${d != null && d !== 0 ? ` <span class="${deltaClass(k, d)}">(${fmtDelta(d)})</span>` : ''}</dd>`;
+    }).join('');
+    items.push(`<div class="rcard" data-record-kind="assessment"><div class="rh"><b>${r.phase === 'eval' ? '첫 평가' : `재평가 ${r.round || ''}회`}</b><span>${esc(dLabel(r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
+      + `<dl class="kv">${rows}</dl>`
+      + (r.goals && r.goals.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${r.goals.map((g) => `<span class="tag">${esc(g)}</span>`).join('')}</div>` : '')
+      + (r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6">${esc(r.memo)}</p>` : '')
+      + '</div>');
+  });
+  // 방문 일지
+  journals.forEach((r) => {
+    const bits = [];
+    if (r.pain != null) bits.push(`통증 ${r.pain}/5`);
+    if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
+    items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
+      + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:800;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
+      + (r.activities && r.activities.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${r.activities.map((a) => `<span class="tag">${esc(a)}</span>`).join('')}</div>` : '')
+      + (r.note ? `<p style="margin:8px 0 0;font-size:.86rem;color:var(--ink);line-height:1.65">${esc(r.note)}</p>` : '')
+      + (r.nextFocus ? `<p style="margin:6px 0 0;font-size:.78rem;color:var(--sub)">다음 목표 · ${esc(r.nextFocus)}</p>` : '')
+      + '</div>');
+  });
+  // 목표
+  goals.forEach((r) => {
+    const g = (r.goals || []).map((x) => `<span class="tag">${esc(x.title)}${x.score != null ? ` · ${x.score}/4` : ''}</span>`).join('');
+    items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>재활 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
+  });
+
+  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 변화</h3><p>평가 점수(0~10) 추이</p></div></div>${chartHtml(assessments)}</div>` : '';
+
+  const latestGoals = assessments.length && assessments[assessments.length - 1].goals ? assessments[assessments.length - 1].goals : [];
+  const goalBox = latestGoals.length
+    ? `<div class="card" style="margin-top:12px;padding:15px 16px"><p class="menu-head" style="margin:0 0 8px">재활 목표</p><div style="display:flex;flex-wrap:wrap;gap:6px">${latestGoals.map((g) => `<span class="goal-chip" aria-pressed="true">${esc(g)}</span>`).join('')}</div>`
+      + (assessments.length ? `<p class="mini-note">최근 평가 점수로 달성 변화를 확인해요 — 통증 ${assessments[assessments.length - 1].scores.pain ?? '-'} → 목표 달성 여부는 선생님과 함께 확인해요.</p>` : '') + '</div>'
+    : '';
+
+  // 최근 4주 리포트 (B3/F3) — 서버 기록·예약에서 실제 값만 계산
+  const now = Date.now();
+  const in28 = (iso) => { const t = new Date(iso || 0).getTime(); return t && now - t <= 28 * 86400000; };
+  const j28 = journals.filter((r) => in28(r.at));
+  const a28 = assessments.filter((r) => in28(r.at));
+  const painVals = j28.map((r) => r.pain).filter((v) => v != null);
+  const week = j28.length;
+  const monthly = `<div class="card" style="margin-top:12px;padding:16px">
+    <p class="menu-head" style="margin:0 0 8px">최근 4주 리포트</p>
+    <div class="card rows" style="box-shadow:none;border:0;padding:0">
+      <div class="row"><span class="k">방문 일지</span><span class="v">${j28.length}회</span></div>
+      <div class="row"><span class="k">평가·재평가</span><span class="v">${a28.length}회</span></div>
+      <div class="row"><span class="k">평균 통증(일지)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
+    </div>
+    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 일지가 아직 없어요.'}</p>
+  </div>`;
+
+  return `<div class="sec records-srv" id="recordsServer">${head}${note}
+    <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap">
+      <button class="btn soft sm" type="button" data-act="report" style="width:auto">보호자 리포트</button>
+      <button class="btn line sm" type="button" data-act="today" style="width:auto">오늘의 운동·통증</button>
+      <button class="btn line sm" type="button" data-act="checkin" style="width:auto">도착 체크인</button>
+    </div>
+    ${items.join('')}
+    ${chart}
+    ${goalBox}
+    ${monthly}
+  </div>`;
+}
+
+function todaySection(ctx) {
+  const t = ctx.state.tools;
+  const today = store.isoToday();
+  const checks = (t.checks && t.checks.date === today) ? t.checks.done || {} : {};
+  const done = Object.keys(checks).filter((k) => checks[k]).length;
+  const tp = (t.todayPain && t.todayPain.date === today) ? t.todayPain : { pain: null, memo: '' };
+  const checkRows = EXERCISE_CHECKS.map((label, i) => `<label class="check-row"><input type="checkbox" data-check="${i}" ${checks[i] ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('');
+  const painBtns = [1, 2, 3, 4, 5].map((n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${tp.pain === n}">${n}</button>`).join('');
+  const track = (ctx.state.visitTrack || []).slice(0, 4).map((v) => `<div class="row"><span class="k">${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</span><span class="v">${new Date(v.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
+  return `<div class="sec" id="todayBox">
+    <div class="sec-head"><div><h3>오늘의 운동</h3><p>선생님과 함께 한 오늘의 운동을 체크해요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
+    <div class="card" style="padding:14px 16px">
+      <div class="progress"><span style="width:${(done / EXERCISE_CHECKS.length) * 100}%"></span></div>
+      <div class="check-list">${checkRows}</div>
+    </div>
+    <div class="card" style="padding:14px 16px;margin-top:10px">
+      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (1~5)</p>
+      <div class="chips" style="padding:0">${painBtns}</div>
+      <div class="field" style="margin:10px 0 0"><label for="todayMemo">선생님께 한마디·메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
+      <button class="btn soft sm" type="button" data-act="today-save" style="margin-top:8px">오늘 기록 저장</button>
+      ${track ? `<div class="card rows" style="box-shadow:none;border:0;padding:6px 0 0;margin-top:8px">${track}</div>` : ''}
+    </div>
+  </div>`;
 }
 
 export function html(ctx) {
@@ -86,6 +254,8 @@ export function html(ctx) {
   </div>
   <div class="pad" style="padding-top:26px">
     <div id="recBody">${body}</div>
+    ${recordsSection(ctx)}
+    ${todaySection(ctx)}
     <div class="sec">
       <div class="sec-head"><div><h3>내 자가 측정</h3><p>홈에서 측정한 결과가 여기에 쌓여요</p></div></div>
       <div class="metric-row">
@@ -99,7 +269,37 @@ export function html(ctx) {
 }
 
 export function mount(el, ctx) {
+  if (sessionToken()) {
+    loadRecords(ctx, false).then((r) => { if (r && r.ok && !r.cached) { /* 새 기록이 있으면 다시 그린다 */ ctx.rerender(); } });
+  }
+  el.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t && t.dataset && t.dataset.check != null) {
+      const today = store.isoToday();
+      const tools = ctx.state.tools;
+      const cur = (tools.checks && tools.checks.date === today) ? tools.checks : (tools.checks = { date: today, done: {} });
+      cur.done[t.dataset.check] = !!t.checked;
+      ctx.save();
+      ctx.rerender();
+    }
+  });
+  el.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'todayMemo') {
+      const today = store.isoToday();
+      const tools = ctx.state.tools;
+      tools.todayPain = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {}, { memo: e.target.value });
+    }
+  });
   el.addEventListener('click', (e) => {
+    const pain = e.target.closest('[data-today-pain]');
+    if (pain) {
+      const today = store.isoToday();
+      const tools = ctx.state.tools;
+      tools.todayPain = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {}, { pain: Number(pain.dataset.todayPain) });
+      ctx.save();
+      ctx.rerender();
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
@@ -114,5 +314,29 @@ export function mount(el, ctx) {
     } else if (a === 'report') ctx.sheets.openReport(ctx);
     else if (a === 'fall') ctx.sheets.openFallCheck(ctx);
     else if (a === 'chair') ctx.sheets.openChairCheck(ctx);
+    else if (a === 'recrefresh') {
+      if (!sessionToken()) { ctx.openAuth({ intent: 'login' }); return; }
+      loadRecords(ctx, true).then((r) => {
+        ctx.toast(r && r.ok ? (r.records && r.records.length ? '선생님 기록을 새로 불러왔어요' : '새로 올라온 기록이 없어요') : '기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요');
+        ctx.rerender();
+      });
+    } else if (a === 'today') {
+      const t = document.getElementById('todayBox'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (a === 'today-save') {
+      const today = store.isoToday();
+      const tools = ctx.state.tools;
+      const cur = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {});
+      cur.memo = String((document.getElementById('todayMemo') || {}).value || '').trim().slice(0, 200);
+      tools.todayPain = cur;
+      ctx.save();
+      ctx.toast('오늘의 운동·통증 기록을 이 기기에 저장했어요');
+    } else if (a === 'checkin') {
+      const bk = (ctx.state.bookings || []).find((x) => x && x.id === ctx.state.reservation.id && (x.status === 'confirmed' || x.status === 'completed'));
+      if (!bk) { ctx.toast('확정된 예약이 있을 때 도착 체크인을 할 수 있어요'); return; }
+      ctx.state.visitTrack = [{ type: 'checkin', at: new Date().toISOString(), bookingId: bk.id }, ...(ctx.state.visitTrack || [])].slice(0, 20);
+      ctx.save();
+      ctx.toast('도착 체크인을 기록했어요 (이 기기에 저장)');
+      ctx.rerender();
+    } else if (a === 'login') ctx.openAuth({ intent: 'login' });
   });
 }
