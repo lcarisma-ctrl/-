@@ -86,6 +86,10 @@ export function saveV3State(state) {
       tools: state.tools,
       consult: state.consult,
       regionNotice: state.regionNotice || [],
+      profile: state.profile || {},
+      addresses: state.addresses || [],
+      notifPrefs: state.notifPrefs || {},
+      consents: state.consents || [],
     };
     localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
     return true;
@@ -141,6 +145,35 @@ export function addPass(state, passId, orderId, amount) {
 
 export function remainingSessions(state) {
   return (state.passes || []).reduce((n, p) => n + (p && p.status === 'active' && Number(p.remaining) > 0 ? Number(p.remaining) : 0), 0);
+}
+
+/* 이용권 사용 — 예약에 쓸 수 있는(잔여 > 0 · 유효기간 남음) 가장 빠른 만료의 이용권 1장 */
+export function activePass(state) {
+  const today = isoToday();
+  const list = (state.passes || []).filter((p) => p && p.status === 'active' && Number(p.remaining) > 0 && (!p.expire || String(p.expire) >= today));
+  list.sort((a, b) => String(a.expire || '9999').localeCompare(String(b.expire || '9999')));
+  return list[0] || null;
+}
+
+export function usePass(state, passId) {
+  const list = state.passes || [];
+  const p = list.find((x) => x && x.id === passId && Number(x.remaining) > 0);
+  if (!p) return null;
+  p.remaining = Number(p.remaining) - 1;
+  p.used = (Number(p.used) || 0) + 1;
+  p.status = p.remaining > 0 ? 'active' : 'exhausted';
+  p.lastUsedAt = new Date().toISOString();
+  return p;
+}
+
+export function restorePass(state, passId) {
+  const list = state.passes || [];
+  const p = list.find((x) => x && x.id === passId);
+  if (!p) return null;
+  p.remaining = Number(p.remaining) + 1;
+  p.used = Math.max(0, (Number(p.used) || 0) - 1);
+  p.status = 'active';
+  return p;
 }
 
 /* ---------- 예약 ---------- */

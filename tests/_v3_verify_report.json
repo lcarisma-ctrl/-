@@ -1,9 +1,29 @@
 {
  "checks": [
   {
-   "name": "index.html v159 · 저장소 v158 원본과 분리",
+   "name": "index.html v160 · 저장소 v158 원본과 분리",
    "ok": true,
    "detail": null
+  },
+  {
+   "name": "홈 히어로 새 사진(assets/hero-home.jpg) · object-position top · 스크림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "hero-home.jpg = 후보 3안 크롭(700×712 JPEG)",
+   "ok": true,
+   "detail": "(700, 712) JPEG"
+  },
+  {
+   "name": "시안 흔적 제거(스테이지 문구)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v160 신규 기능 문구 포함",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "name": "실결제 설정 유지: mode live · live_gck_ 공개키 · p1/p10만",
@@ -36,17 +56,22 @@
    "detail": null
   },
   {
-   "name": "ops.html = v158 원본과 md5 일치 (선생님·관리자 앱 무수정)",
-   "ok": true,
-   "detail": "b0edfe56ecd5af44e8cbc175e753f768"
-  },
-  {
-   "name": "demo.html = v158 데모와 md5 일치 (별도 유지)",
+   "name": "ops.html v158 기능 유지(지원·보험·운영 콘솔)",
    "ok": true,
    "detail": null
   },
   {
-   "name": "ops.html 선생님 지원·보험·운영 콘솔 포함",
+   "name": "ops.html v160 브리지: 환자 화면(index.html) 복귀 동선",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v160 해시 직행: #screen=partner 게이트 건너뜀 · 관리자 자동 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "demo.html = v158 데모와 md5 일치 (별도 유지)",
    "ok": true,
    "detail": null
   },
@@ -198,7 +223,7 @@
   {
    "name": "무료 평가 → /api/intake/booking 전송(passId eval)",
    "ok": true,
-   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'passId': 'eval', 'passName': '첫 방문 평가', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-1149', 'source': 'web'}"
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'passId': 'eval', 'passName': '첫 방문 평가', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-8203', 'source': 'web'}"
   },
   {
    "name": "완료 화면: 무료 평가 요청을 보냈어요 · 상태 requested",
@@ -233,17 +258,17 @@
   {
    "name": "/api/pay/order 호출(p1·90000·booking)",
    "ok": true,
-   "detail": "{'orderId': 'TT-261223-5321', 'passId': 'p1', 'amount': 90000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-5321'}"
+   "detail": "{'orderId': 'TT-261223-3824', 'passId': 'p1', 'amount': 90000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-3824'}"
   },
   {
    "name": "TossPayments.requestPayment 호출(라이브 공개키·successUrl·금액)",
    "ok": true,
-   "detail": "{'orderId': 'TT-261223-5321', 'orderName': '똑똑쌤 방문 재활 1회 (60분)', 'successUrl': 'http://127.0.0.1:8811/?payment=success', 'failUrl': 'http://127.0.0.1:8811/?payment=fail', 'amount': {'currency': 'KRW', 'value': 90000}, 'customerName': '홍길동', 'customerMobilePhone': '01012345678'}"
+   "detail": "{'orderId': 'TT-261223-3824', 'orderName': '똑똑쌤 방문 재활 1회 (60분)', 'successUrl': 'http://127.0.0.1:8811/?payment=success', 'failUrl': 'http://127.0.0.1:8811/?payment=fail', 'amount': {'currency': 'KRW', 'value': 90000}, 'customerName': '홍길동', 'customerMobilePhone': '01012345678'}"
   },
   {
    "name": "/api/pay/confirm 호출(paymentKey·orderId·amount)",
    "ok": true,
-   "detail": "{'paymentKey': 'pk_test_1234567890', 'orderId': 'TT-261223-5321', 'amount': 90000}"
+   "detail": "{'paymentKey': 'pk_test_1234567890', 'orderId': 'TT-261223-3824', 'amount': 90000}"
   },
   {
    "name": "결제 완료 복귀 → 완료 화면",
@@ -253,12 +278,12 @@
   {
    "name": "결제 예약 저장: requested · paid · serverId(intakeId)",
    "ok": true,
-   "detail": "{'id': 'TT-261223-5321', 'serverId': 'BK261223000777', 'orderId': 'TT-261223-5321', 'status': 'requested', 'partnerId': 'A', 'planId': 'once', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'name': '홍길동', 'phone': '01012345678', 'addr': '고양시 일산동구 중앙로 1080', 'memo': '', 'pay': '토스페이먼츠', 'amount': 90000"
+   "detail": "{'id': 'TT-261223-3824', 'serverId': 'BK261223000777', 'orderId': 'TT-261223-3824', 'status': 'requested', 'partnerId': 'A', 'planId': 'once', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'name': '홍길동', 'phone': '01012345678', 'addr': '고양시 일산동구 중앙로 1080', 'memo': '', 'pay': '토스페이먼츠', 'amount': 90000"
   },
   {
    "name": "이용권 적립: 1회권 1회 · 유효기간 90일",
    "ok": true,
-   "detail": "[{'id': 'pass-TT-261223-5321', 'passId': 'p1', 'name': '방문 재활 1회', 'total': 1, 'remaining': 1, 'purchased': '2026-12-23', 'expire': '2027-03-23', 'amount': 90000, 'status': 'active'}]"
+   "detail": "[{'id': 'pass-TT-261223-3824', 'passId': 'p1', 'name': '방문 재활 1회', 'total': 1, 'remaining': 1, 'purchased': '2026-12-23', 'expire': '2027-03-23', 'amount': 90000, 'status': 'active'}]"
   },
   {
    "name": "10회권 CTA 라벨: 900,000원 결제하고 예약 요청하기",
@@ -268,7 +293,7 @@
   {
    "name": "/api/pay/order 호출(p10·900000)",
    "ok": true,
-   "detail": "{'orderId': 'TT-261223-4772', 'passId': 'p10', 'amount': 900000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-4772'}"
+   "detail": "{'orderId': 'TT-261223-2766', 'passId': 'p10', 'amount': 900000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-2766'}"
   },
   {
    "name": "결제 실패 복귀 → 예약 2단계 + 오류 안내",
@@ -288,7 +313,7 @@
   {
    "name": "로그인 세션 저장(token·phone)",
    "ok": true,
-   "detail": "{'token': 'tok.test.123', 'provider': 'otp', 'phone': '01012345678', 'user': {'id': 'usr_otp_17mbn7g', 'phone': '01012345678'}, 'token_expires_at': 1798026600, 'trust_until': 1800616800, 'saved_at': '2026-12-23T11:20:00.405Z'}"
+   "detail": "{'token': 'tok.test.123', 'provider': 'otp', 'phone': '01012345678', 'user': {'id': 'usr_otp_17mbn7g', 'phone': '01012345678'}, 'token_expires_at': 1798028279, 'trust_until': 1800618479, 'saved_at': '2026-12-23T11:47:59.888Z', 'admin': False, 'role': 'user'}"
   },
   {
    "name": "로그인 후 내 예약 동기화(/api/intake/mine)",
@@ -343,7 +368,7 @@
   {
    "name": "예약 내역 시트: 저장된 예약 표시",
    "ok": true,
-   "detail": "방문 재활 1회\n예약 확정\n\n파트너 선생님 A · 오늘 12월 23일 (수) 오전 10:00\n고양시 일산동구 중앙로 1080\n\n예약번호 TT-261223-5321 · 결제 90,000원\n\n첫 방문 평가\n예약 요청 · 선생님 확인 대기\n\n파트너 선생님 A · 오늘 12월 23일 (수) 오"
+   "detail": "방문 재활 1회\n예약 확정\n\n파트너 선생님 A · 오늘 12월 23일 (수) 오전 10:00\n고양시 일산동구 중앙로 1080\n\n예약번호 TT-261223-3824 · 결제 90,000원\n\n영수증\n환불 신청\n일정 변경·취소\n첫 방문 평가\n예약 요청 · 선생님 확인 대기\n\n파트너 선생님 A"
   },
   {
    "name": "이용권 시트: 1회권 1/1회",
@@ -391,7 +416,7 @@
    "detail": "[]"
   },
   {
-   "name": "기록 탭: 타임라인·자가 측정",
+   "name": "기록 탭: 실제 예약 타임라인·자가 측정",
    "ok": true,
    "detail": null
   },
@@ -448,10 +473,230 @@
   {
    "name": "ops.html: 운영 콘솔 항목(오늘·배정·상담·정산·예약·선생님 심사)",
    "ok": true,
-   "detail": "테스트 모드\n관리자 화면\n테스트 콘솔\n똑똑쌤\n오늘\n2\n배정\n1\n상담\n1\n정산\n더보기\n\n관리자\n\n운영 콘솔\n돌아가기\n처음 안내\n\n* 예약·지원 접수는 국내 서버에 저장 · 문자·알림톡은 시연 모드라 실제로 보내지 않습"
+   "detail": "테스트 모드\n관리자 화면\n테스트 콘솔\n똑똑쌤\n오늘\n2\n배정\n1\n상담\n1\n정산\n더보기\n\n관리자\n\n운영 콘솔\n환자 화면\n돌아가기\n처음 안내\n\n* 예약·지원 접수는 국내 서버에 저장 · 문자·알림톡은 시연 모드라 실제로 "
   },
   {
    "name": "ops.html: 서버 접수(문의함) 영역 존재",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 1회권 결제 완료 → 이용권 1회 적립",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 완료 화면: 캘린더 추가(.ics)·내용 복사 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 캘린더(.ics) 내려받기 동작",
+   "ok": true,
+   "detail": "캘린더 파일을 내려받았어요"
+  },
+  {
+   "name": "D. 홈 다음 방문 카드(실예약 연결)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 결제 내역 시트: 결제 1건·금액·영수증 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 영수증: 금액·수단·전자영수증 링크·5년 보관 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 환불 신청 → /api/intake/booking(field=환불 신청·주문번호)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '', 'symptoms': '[환불 신청] 방문 재활 1회 90,000원 · 주문 TT-261223-3624 · 사유: 일정이 어려워 환불 신청합니다', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'passId': 'consult', 'passName': '전화 문의', 'field': '환불 신청', 'note': '환불 신청 · 예약 TT-261223-3624 · 일정이 어려워 환불 신청합니다', 'localNo"
+  },
+  {
+   "name": "D. 환불 신청 완료 패널(문의 번호)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경·취소 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경: 날짜 10칩·시간 8칸·제출 비활성(변경 전)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경 → /api/intake/change(action=reschedule·date·time·id)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'token': 'tok.test.123', 'id': 'BK261223000777', 'action': 'reschedule', 'date': '2026-12-25', 'time': '오전 10:00', 'wishTime': '모레 12월 25일 (금) 오전 10:00', 'reason': '고객 일정 변경'}"
+  },
+  {
+   "name": "D. 일정 변경 반영: 날짜/시간 바뀜 · status requested",
+   "ok": true,
+   "detail": "2026-12-25 오전 10:00"
+  },
+  {
+   "name": "D. 이용권 있으면 예약 1단계에 이용권 사용 상품",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 이용권 사용 CTA 라벨",
+   "ok": true,
+   "detail": "이용권 1회 사용하고 예약 요청하기"
+  },
+  {
+   "name": "D. 이용권 사용 예약 → /api/intake/booking(passId=pass)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '오늘 12월 23일 (수) 오전 10:00', 'passId': 'pass', 'passName': '방문 재활 1회 사용', 'dateIso': '2026-12-23', 'time': '오전 10:00', 'note': '', 'localNo': 'TT-261223-5055', 'source': 'web'}"
+  },
+  {
+   "name": "D. 이용권 1회 차감 → 잔여 0·exhausted·예약 paymentStatus=pass",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 취소 확인 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 예약 취소 → /api/intake/change(action=cancel)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'token': 'tok.test.123', 'id': 'BK261223000555', 'action': 'cancel', 'reason': '고객 취소'}"
+  },
+  {
+   "name": "D. 취소 후 이용권 1회 복구·상태 none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 기록 탭: 실제 예약 이력(취소 포함)·자가 측정",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 낙상 위험 체크 완료 → 결과 저장",
+   "ok": true,
+   "detail": "0 / 10점|낙상 위험도: 낮음||지금처럼 근력을 유지하는 게 중요해요. 무료 평가에서 현재 상태를 정확히 확인해 보세요.||이 결과는 자가 "
+  },
+  {
+   "name": "D. 기록 탭 자가 측정 이력 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 알림 설정 토글 3종",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 알림 설정 새로고침 유지(promo=true)",
+   "ok": true,
+   "detail": "{'booking': True, 'chat': True, 'promo': True}"
+  },
+  {
+   "name": "D. 알림함: 내 소식·상시 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 내 정보 수정 저장(이름·보호자·기본 주소)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'guardianName': '홍보호', 'guardianPhone': '01022223333', 'email': '', 'addr': '고양시 일산동구 중앙로 1080'}"
+  },
+  {
+   "name": "D. 주소 추가 저장",
+   "ok": true,
+   "detail": "[{'id': 'addr-1798026538990', 'label': '부모님 댁', 'addr': '파주시 야당동 123 101동 202호'}]"
+  },
+  {
+   "name": "D. 예약 2단계: 기본 주소 프리필·저장 주소 칩",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 저장 주소 칩 누르면 주소 칸 교체",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 회원 탈퇴 안내(되돌릴 수 없음)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 탈퇴 OTP 발송",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 회원 탈퇴 → /api/account/delete(phone·code)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'code': '123456'}"
+  },
+  {
+   "name": "D. 탈퇴 후 기기 상태·세션 삭제 · 게스트 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=partner 비로그인 직행 → 게이트 없이 선생님 지원 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 지원 화면에 환자 화면 복귀 링크(index.html)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 관리자 로그인 상태 마이 → 관리자 콘솔로 가기 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=admin 관리자 세션 직행 → 게이트 없이 운영 콘솔",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 운영 콘솔에 환자 화면(index.html) 복귀 링크",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 선생님 로그인 상태 마이 → 선생님 홈으로 가기 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=tp-home 선생님 세션 직행 → 게이트 없이 선생님 홈",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 환자 앱 OTP 로그인(role=admin) → ops.html 운영 콘솔로 이동",
+   "ok": true,
+   "detail": "http://127.0.0.1:8811/ops.html#screen=admin"
+  },
+  {
+   "name": "E. 로그인 직후 게이트 없이 운영 콘솔",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 환자 앱 OTP 로그인(role=teacher) → ops.html 선생님 홈으로 이동",
+   "ok": true,
+   "detail": "http://127.0.0.1:8811/ops.html#screen=tp-home"
+  },
+  {
+   "name": "E. 로그인 직후 게이트 없이 선생님 홈",
    "ok": true,
    "detail": null
   },
@@ -468,80 +713,124 @@
  ],
  "shots": [
   {
-   "file": "v159_390_01_home.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_01_home.png"
+   "file": "v160_390_01_home.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_01_home.png"
   },
   {
-   "file": "v159_390_02_find.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_02_find.png"
+   "file": "v160_390_02_find.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_02_find.png"
   },
   {
-   "file": "v159_390_07_consult_locked.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_07_consult_locked.png"
+   "file": "v160_390_07_consult_locked.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_07_consult_locked.png"
   },
   {
-   "file": "v159_390_03_detail.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_03_detail.png"
+   "file": "v160_390_03_detail.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_03_detail.png"
   },
   {
-   "file": "v159_390_04_booking_step1.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_04_booking_step1.png"
+   "file": "v160_390_04_booking_step1.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_04_booking_step1.png"
   },
   {
-   "file": "v159_390_05_booking_step2.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_05_booking_step2.png"
+   "file": "v160_390_05_booking_step2.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_05_booking_step2.png"
   },
   {
-   "file": "v159_390_06_done_requested.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_06_done_requested.png"
+   "file": "v160_390_06_done_requested.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_06_done_requested.png"
   },
   {
-   "file": "v159_390_05b_pay_failed.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_05b_pay_failed.png"
+   "file": "v160_390_05b_pay_failed.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_05b_pay_failed.png"
   },
   {
-   "file": "v159_390_09_my_guest.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_09_my_guest.png"
+   "file": "v160_390_09_my_guest.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_09_my_guest.png"
   },
   {
-   "file": "v159_390_10_my_confirmed.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_10_my_confirmed.png"
+   "file": "v160_390_10_my_confirmed.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_10_my_confirmed.png"
   },
   {
-   "file": "v159_390_11_consult_confirmed.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_11_consult_confirmed.png"
+   "file": "v160_390_11_consult_confirmed.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_11_consult_confirmed.png"
   },
   {
-   "file": "v159_390_12_chat_confirmed.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_12_chat_confirmed.png"
+   "file": "v160_390_12_chat_confirmed.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_12_chat_confirmed.png"
   },
   {
-   "file": "v159_390_08_consult_inquiry_done.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_08_consult_inquiry_done.png"
+   "file": "v160_390_08_consult_inquiry_done.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_08_consult_inquiry_done.png"
   },
   {
-   "file": "v159_390_13_my_font_lg.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_13_my_font_lg.png"
+   "file": "v160_390_13_my_font_lg.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_13_my_font_lg.png"
   },
   {
-   "file": "v159_390_14_records.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_14_records.png"
+   "file": "v160_390_14_records.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_14_records.png"
   },
   {
-   "file": "v159_1280_15_home_pc.png",
-   "path": "/workspace/downloads/v159-shot/v159_1280_15_home_pc.png"
+   "file": "v160_1280_15_home_pc.png",
+   "path": "/workspace/downloads/v160-shot/v160_1280_15_home_pc.png"
   },
   {
-   "file": "v159_390_16_ops_partner.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_16_ops_partner.png"
+   "file": "v160_390_16_ops_partner.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_16_ops_partner.png"
   },
   {
-   "file": "v159_390_17_ops_teacher_home.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_17_ops_teacher_home.png"
+   "file": "v160_390_17_ops_teacher_home.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_17_ops_teacher_home.png"
   },
   {
-   "file": "v159_390_18_ops_admin.png",
-   "path": "/workspace/downloads/v159-shot/v159_390_18_ops_admin.png"
+   "file": "v160_390_18_ops_admin.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_18_ops_admin.png"
+  },
+  {
+   "file": "v160_390_19_home_next.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_19_home_next.png"
+  },
+  {
+   "file": "v160_390_20_receipt.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_20_receipt.png"
+  },
+  {
+   "file": "v160_390_21_refund.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_21_refund.png"
+  },
+  {
+   "file": "v160_390_22_reschedule.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_22_reschedule.png"
+  },
+  {
+   "file": "v160_390_23_done_pass.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_23_done_pass.png"
+  },
+  {
+   "file": "v160_390_24_records_real.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_24_records_real.png"
+  },
+  {
+   "file": "v160_390_25_booking_prefill.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_25_booking_prefill.png"
+  },
+  {
+   "file": "v160_390_26_ops_partner_direct.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_26_ops_partner_direct.png"
+  },
+  {
+   "file": "v160_390_27_my_admin.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_27_my_admin.png"
+  },
+  {
+   "file": "v160_390_28_ops_admin_direct.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_28_ops_admin_direct.png"
+  },
+  {
+   "file": "v160_390_29_ops_teacher_direct.png",
+   "path": "/workspace/downloads/v160-shot/v160_390_29_ops_teacher_direct.png"
   }
  ],
  "console_errors": [],
@@ -552,8 +841,8 @@
   "js.tosspayments.com"
  ],
  "summary": {
-  "ok": 93,
-  "total": 93,
+  "ok": 142,
+  "total": 142,
   "failed": []
  }
 }

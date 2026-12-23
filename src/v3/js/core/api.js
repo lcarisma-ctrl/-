@@ -54,6 +54,7 @@ export const api = {
     return apiPost('/api/intake/change', Object.assign({ phone, token, id, action }, opts || {}));
   },
   evalCheck(phone) { return apiPost('/api/intake/eval-check', { phone }); },
+  accountDelete(payload) { return apiPost('/api/account/delete', payload || {}, { timeout: 20000 }); },
   payOrder(payload) { return apiPost('/api/pay/order', payload, { timeout: 15000 }); },
   payConfirm(payload) { return apiPost('/api/pay/confirm', payload, { timeout: 25000 }); },
 };

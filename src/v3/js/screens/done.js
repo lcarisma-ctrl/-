@@ -5,6 +5,41 @@ export const title = '예약 요청 완료 — 똑똑쌤';
 
 const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
 
+/* 방문 시간 → Date (오전/오후 표기) */
+function visitStart(iso, time) {
+  const p = String(iso || '').split('-').map(Number);
+  const m = /(오전|오후)\s*(\d{1,2}):(\d{2})/.exec(String(time || ''));
+  if (p.length !== 3 || !p[0] || !m) return null;
+  let h = Number(m[2]);
+  if (m[1] === '오후' && h < 12) h += 12;
+  if (m[1] === '오전' && h === 12) h = 0;
+  return new Date(p[0], p[1] - 1, p[2], h, Number(m[3]), 0);
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function icsStamp(d) {
+  return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+}
+function buildIcs(r, p, plan) {
+  const st = visitStart(r.dateIso, r.time);
+  if (!st) return '';
+  const mins = r.planId === 'eval' ? 40 : 60;
+  const en = new Date(st.getTime() + mins * 60000);
+  const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ttokttok//v160//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    `UID:${esc(r.id || r.orderId || Date.now())}@ttokttok`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(st)}`, `DTEND:${icsStamp(en)}`,
+    `SUMMARY:${esc(`똑똑쌤 ${plan.name} — ${p.name}`)}`, `LOCATION:${esc(r.addr || '')}`, `DESCRIPTION:${esc(`방문 재활 ${plan.name} · ${r.time} · 예약번호 ${r.id || ''}`)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+function downloadFile(name, text, type) {
+  try {
+    const blob = new Blob([text], { type: type || 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (_) {} }, 400);
+    return true;
+  } catch (_) { return false; }
+}
+
 export function html(ctx) {
   const r = ctx.state.reservation;
   const stale = ctx.state.payReturn && ctx.state.payReturn.type === 'stale';
@@ -43,9 +78,14 @@ export function html(ctx) {
       ${row('상품', plan.name)}
       ${row('일정', `${ctx.dateLabelIso(r.dateIso)} ${r.time}`)}
       ${row('방문 주소', r.addr)}
-      ${row('결제 금액', plan.price === 0 ? '무료' : `${won(plan.price)}원`)}
+      ${row('결제 금액', plan.price === 0 ? (r.paymentStatus === 'pass' ? '이용권 1회 사용' : '무료') : `${won(plan.price)}원`)}
       ${paid ? row('결제', `토스페이먼츠${r.method ? ` · ${r.method}` : ''}`) : ''}
       ${r.id ? row('예약번호', r.id) : ''}
+    </div>
+
+    <div class="done-tools" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+      <button class="btn soft sm" type="button" data-act="ics">${icon('calendar', { size: 17, stroke: 2 })}캘린더에 추가</button>
+      <button class="btn soft sm" type="button" data-act="copy">${icon('doc', { size: 17, stroke: 2 })}내용 복사</button>
     </div>
 
     <p class="notice" style="margin-bottom:18px">방문 전 준비물은 없어요. 편한 옷차림으로 기다려 주세요.<br>일정 변경·취소는 마이에서 할 수 있어요.</p>
@@ -73,5 +113,20 @@ export function mount(el, ctx) {
     else if (a === 'bookings') ctx.sheets.openBookings(ctx);
     else if (a === 'sync') ctx.syncMine(true);
     else if (a === 'login') ctx.sheets.openLogin(ctx);
+    else if (a === 'ics') {
+      const r = ctx.state.reservation;
+      const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
+      const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
+      const ics = buildIcs(r, p, plan);
+      if (ics && downloadFile(`ttokttok-${r.dateIso || 'visit'}.ics`, ics)) ctx.toast('캘린더 파일을 내려받았어요');
+      else ctx.toast('캘린더 일정을 만들지 못했어요');
+    } else if (a === 'copy') {
+      const r = ctx.state.reservation;
+      const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
+      const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
+      const text = `[똑똑쌤 예약] ${plan.name} · ${ctx.dateLabelIso(r.dateIso)} ${r.time} · ${p.name} · ${r.addr || ''} · 예약번호 ${r.id || ''}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => ctx.toast('예약 내용을 복사했어요')).catch(() => ctx.toast('복사하지 못했어요'));
+      else ctx.toast('복사하지 못했어요');
+    }
   });
 }

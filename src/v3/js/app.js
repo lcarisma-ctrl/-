@@ -28,8 +28,7 @@ const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'recor
 const FONT_KEY = 'ttokttok.fontScale';
 const FONT_VALUES = ['sm', 'md', 'lg'];
 
-const app = document.getElementById('app');
-const scrollEl = document.getElementById('scroll');
+const app = document.getElementById('app');const scrollEl = document.getElementById('scroll');
 const screenEl = document.getElementById('screen');
 const fixedEl = document.getElementById('fixed');
 const tabbar = document.getElementById('tabbar');
@@ -56,6 +55,10 @@ const state = {
   consult: { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' },
   regionNotice: [],
   profileName: '',
+  profile: { name: '', guardianName: '', guardianPhone: '', email: '' },
+  addresses: [],
+  notifPrefs: { booking: true, chat: true, promo: false },
+  consents: [],
   payReturn: null,
 };
 
@@ -133,6 +136,23 @@ function teacherAnd(p) {
   return label + (hasBatchim(last) ? '과' : '와');
 }
 
+/* 선생님 계정 여부 — v158 과 같은 기준(세션 역할 · 가입기록 therapist · 승인된 선생님 프로필) */
+function teacherRoleOf() {
+  try {
+    const s = auth.currentSession();
+    const ph = s ? auth.normPhone(s.phone || '') : '';
+    const r = String((s && s.role) || '').toLowerCase();
+    if (r === 'teacher' || r === 'therapist' || r === 'partner') return true;
+    const sg = auth.readSignup();
+    if (sg && sg.role === 'therapist' && (!ph || auth.normPhone(sg.phone || '') === ph)) return true;
+    if (ph) {
+      const pt = JSON.parse(localStorage.getItem('ttokttok_partner_v1') || 'null');
+      if (pt && auth.normPhone(pt.phone || '') === ph && /^(approved|active|verified)$/.test(String(pt.status || pt.activity || ''))) return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
 /* ---------- ctx ---------- */
 const ctx = {
   state,
@@ -182,15 +202,41 @@ const ctx = {
   /* 로그인 상태 */
   user() {
     const s = auth.currentSession();
-    if (!s) return { loggedIn: false, phone: '', name: '', masked: '' };
+    const admin = auth.isAdmin();
+    const teacher = teacherRoleOf();
+    if (!s) return { loggedIn: false, phone: '', name: '', masked: '', admin, teacher };
     const phone = auth.normPhone(s.phone || '');
-    const name = state.profileName || (auth.readSignup() || {}).name || '회원';
-    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || '') };
+    const profileName = (state.profile && state.profile.name) || state.profileName;
+    const name = profileName || (auth.readSignup() || {}).name || '회원';
+    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || ''), admin, teacher };
   },
   logout() {
     auth.logout();
     state.profileName = '';
     ctx.save();
+  },
+  /* 회원 탈퇴 직후 — 이 기기의 앱 상태를 처음(게스트)으로 되돌린다 */
+  resetAll() {
+    state.favs = new Set();
+    state.homeRegion = 'ilsandong';
+    state.booking = freshBooking();
+    state.reservation = { id: '', status: 'none', partnerId: null, planId: null, dateIso: '', time: '', name: '', phone: '', addr: '', memo: '', pay: '' };
+    state.bookings = [];
+    state.passes = [];
+    state.points = 0;
+    state.evalUsed = false;
+    state.chat = { messages: [] };
+    state.tools = { fall: null, chair: null, history: [] };
+    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
+    state.regionNotice = [];
+    state.profileName = '';
+    state.profile = { name: '', guardianName: '', guardianPhone: '', email: '' };
+    state.addresses = [];
+    state.notifPrefs = { booking: true, chat: true, promo: false };
+    state.consents = [];
+    state.payReturn = null;
+    ctx.go('home');
+    render();
   },
   /* 내 예약 상태를 서버와 맞춘다 (로그인 필요) */
   syncMine(manual) {
@@ -328,6 +374,10 @@ function loadSaved() {
     if (s.consult) state.consult = Object.assign(state.consult, s.consult);
     if (Array.isArray(s.regionNotice)) state.regionNotice = s.regionNotice;
     if (s.profileName) state.profileName = s.profileName;
+    if (s.profile && typeof s.profile === 'object') state.profile = Object.assign(state.profile, s.profile);
+    if (Array.isArray(s.addresses)) state.addresses = s.addresses;
+    if (s.notifPrefs && typeof s.notifPrefs === 'object') state.notifPrefs = Object.assign(state.notifPrefs, s.notifPrefs);
+    if (Array.isArray(s.consents)) state.consents = s.consents;
   } catch (_) {}
 }
 
@@ -438,11 +488,12 @@ window.__ttokttok = {
   statusLabels: Object.fromEntries(Object.values(RESERVATION_STATUS).map((s) => [s.id, s.label])),
   syncMine: (m) => ctx.syncMine(m),
   user: () => ctx.user(),
+  isAdmin: () => auth.isAdmin(),
   payConfig: pay.TT_PAY_CONFIG,
   payIsLive: pay.payIsLive,
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v159',
+  version: 'v160',
   brand: BRAND,
 };

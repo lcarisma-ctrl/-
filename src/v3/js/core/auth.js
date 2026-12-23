@@ -4,6 +4,8 @@ import { api } from './api.js';
 export const AUTH_KEY = 'ttokttok_auth_session_v1';
 export const SIGNUP_KEY = 'ttokttok_signup_v1';
 export const LOCAL_USERS_KEY = 'ttokttok_local_users_v1';
+// v158 선생님·관리자 앱(ops.html)과 같은 관리자 세션 키 — OTP 응답의 admin_token 을 저장하면 ops.html이 관리자로 인식한다.
+export const ADMIN_KEY = 'ttokttok_admin_session_v1';
 const TRUST_SEC = 30 * 24 * 3600;
 
 export const digits = (v) => String(v == null ? '' : v).replace(/[^0-9]/g, '');
@@ -105,7 +107,18 @@ export function verifyOtp(phone, code) {
       token_expires_at: nowSec() + Number(d.expires_in || 1800),
       trust_until: nowSec() + TRUST_SEC,
       saved_at: new Date().toISOString(),
+      admin: d.admin === true,
+      role: String(d.role || 'user'),
     };
+    if (d.admin === true && d.admin_token) {
+      s.admin_token = String(d.admin_token);
+      try {
+        localStorage.setItem(ADMIN_KEY, JSON.stringify({
+          token: String(d.admin_token), phone: p,
+          saved_at: new Date().toISOString(), trust_until: nowSec() + TRUST_SEC,
+        }));
+      } catch (_) {}
+    }
     if (!s.token) { const e = new Error('verify_failed'); e.code = 'verify_failed'; throw e; }
     writeSession(s);
     return s;
@@ -115,6 +128,40 @@ export function verifyOtp(phone, code) {
 export function logout() {
   try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
   clearSignup();
+}
+
+/* 관리자(대표) 세션 — ops.html TT_ADMIN 과 같은 키·같은 모양 */
+export function adminSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem(ADMIN_KEY) || 'null');
+    if (!s || !s.token) return null;
+    if (Number(s.trust_until || 0) && Number(s.trust_until) <= nowSec()) return null;
+    return s;
+  } catch (_) { return null; }
+}
+export function isAdmin() {
+  const s = currentSession();
+  if (s && s.admin === true) return true;
+  return !!adminSession();
+}
+
+/* 로그인 직후 계정 역할 분기 — v158 과 같은 기준(관리자 토큰 · 선생님 가입기록 · 선생님 프로필)으로
+   customer / teacher / admin 을 정한다. */
+export function accountRole(phone, sess) {
+  const p = normPhone(phone || '');
+  const s = sess || currentSession();
+  const r = String((s && s.role) || '').toLowerCase();
+  if ((s && s.admin === true) || r === 'admin' || (s && s.admin_token)) return 'admin';
+  const as = adminSession();
+  if (as && p && normPhone(as.phone || '') === p) return 'admin';
+  if (r === 'teacher' || r === 'therapist' || r === 'partner') return 'teacher';
+  const sg = readSignup();
+  if (sg && sg.role === 'therapist' && p && normPhone(sg.phone || '') === p) return 'teacher';
+  try {
+    const pt = JSON.parse(localStorage.getItem('ttokttok_partner_v1') || 'null');
+    if (pt && p && normPhone(pt.phone || '') === p && /^(approved|active|verified)$/.test(String(pt.status || pt.activity || ''))) return 'teacher';
+  } catch (_) {}
+  return 'customer';
 }
 
 /* 인증 오류 → 사용자 문구 (v158 기준) */

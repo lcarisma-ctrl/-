@@ -125,3 +125,21 @@
 .sheet-wrap.on{display:block}
 .detail-photo .avabox{display:block;width:100%;height:392px}
 .detail-photo .shade{background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.22) 40%,transparent 63%)}
+
+/* ==========================================================================
+   v160 — 일정 변경 · 영수증 · 환불 · 알림 토글 · 주소 · 회원 탈퇴
+   ========================================================================== */
+.btn.sm{min-height:44px;font-size:.85rem;padding:9px 10px;border-radius:13px;gap:5px}
+.btn.sm svg{width:16px;height:16px}
+.set-list{padding:4px 18px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
+.set-row:last-child{border-bottom:0}
+.set-row b{display:block;font-size:.95rem;font-weight:800;color:var(--navy)}
+.set-row span{display:block;margin-top:3px;font-size:.79rem;color:var(--sub);line-height:1.5;word-break:keep-all}
+.switch{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .18s}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.25);transition:transform .18s var(--ease)}
+.switch[aria-checked="true"]{background:var(--blue-d)}
+.switch[aria-checked="true"] i{transform:translateX(20px)}
+.link-danger{display:block;margin-left:auto;margin-right:auto;padding:8px 12px;min-height:44px;font-size:.85rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.ops-link{text-decoration:none}
+.ops-link .val{color:var(--blue-d)}

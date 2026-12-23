@@ -1,11 +1,9 @@
 import { icon } from '../icons.js';
 import { BRAND, FONT_SCALES, PARTNERS, PLANS, won } from '../data.js';
-import { api } from '../core/api.js';
-import { sessionToken, sessionPhone } from '../core/auth.js';
 
 export const title = '마이 — 똑똑쌤';
 
-const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료' };
+const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 export function html(ctx) {
   const cur = ctx.fontScale();
@@ -20,6 +18,7 @@ export function html(ctx) {
   const points = Number(ctx.state.points) || 0;
   const favCount = ctx.state.favs.size;
   const bkCount = (ctx.state.bookings || []).filter((b) => b && b.status !== 'canceled').length;
+  const payCount = (ctx.state.bookings || []).filter((b) => b && (b.paymentStatus === 'paid' || Number(b.amount) > 0)).length;
   const toolsText = [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ');
 
   const nextCard = has
@@ -47,7 +46,7 @@ export function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨</p></div>
+          <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨${u.admin ? ' · 관리자' : ''}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
@@ -74,7 +73,7 @@ export function html(ctx) {
   <div class="topbar">
     <span class="ttl">마이</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="notices" aria-label="공지사항">${icon('bell', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn" type="button" data-act="notifs" aria-label="알림함">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
   ${profile}
@@ -85,10 +84,12 @@ export function html(ctx) {
     <div class="menu-card menu">
       <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="records"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>재활 기록 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="tools"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>자가 측정 기록<span class="val">${toolsText}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${(ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
 
     <p class="menu-head">설정</p>
@@ -107,7 +108,19 @@ export function html(ctx) {
       <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
 
-    <button class="btn line my-apply" type="button" data-act="apply">${icon('user-plus', { size: 19, stroke: 2 })}똑똑쌤 선생님 지원하기</button>
+    <p class="menu-head">도움말</p>
+    <div class="menu-card menu">
+      <button type="button" data-act="guide"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>이용 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="safety"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>긴급 연락 · 안전 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+    </div>
+
+    <p class="menu-head">선생님이신가요?</p>
+    <div class="menu-card menu">
+      <button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      ${u.admin ? `<a href="ops.html#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>관리자 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
+      ${u.teacher ? `<a href="ops.html#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
+      ${!u.admin && !u.teacher ? `<a href="ops.html" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
+    </div>
 
     <p class="menu-head">도움이 필요하세요?</p>
     <div class="contact-row">
@@ -125,26 +138,6 @@ export function html(ctx) {
   </div>`;
 }
 
-function cancelCurrent(host, ctx) {
-  const r = ctx.state.reservation;
-  const bk = (ctx.state.bookings || []).find((b) => b && b.id === r.id);
-  const done = () => {
-    if (bk) { bk.status = 'canceled'; bk.updatedAt = new Date().toISOString(); if (bk.planId === 'eval') ctx.state.evalUsed = false; }
-    ctx.state.reservation = { id: '', status: 'none', partnerId: null, planId: null, dateIso: '', time: '', name: '', phone: '', addr: '', memo: '', pay: '' };
-    ctx.state.chat.messages = [];
-    ctx.save();
-    ctx.rerender();
-    ctx.toast('예약을 취소했어요');
-  };
-  const tok = sessionToken(); const ph = sessionPhone();
-  if (tok && ph && bk && bk.serverId) {
-    api.intakeChange(tok, ph, bk.serverId, 'cancel', { reason: '고객 취소' }).then(done).catch((err) => {
-      if (err && err.code === 'not_found') { done(); return; }
-      ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약을 취소하지 못했어요. 카카오 채널로 알려 주세요');
-    });
-  } else done();
-}
-
 export function mount(host, ctx) {
   host.addEventListener('click', (e) => {
     const fsBtn = e.target.closest('#fsSeg button');
@@ -158,7 +151,8 @@ export function mount(host, ctx) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
-    if (a === 'noti' || a === 'notices') ctx.sheets.openNotices(ctx);
+    if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
+    else if (a === 'notices') ctx.sheets.openNotices(ctx);
     else if (a === 'book') {
       ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null, agree: false };
       ctx.go('booking');
@@ -166,37 +160,25 @@ export function mount(host, ctx) {
       if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (a === 'bookings') ctx.sheets.openBookings(ctx);
+    else if (a === 'payments') ctx.sheets.openPayments(ctx);
     else if (a === 'passes') ctx.sheets.openPasses(ctx);
     else if (a === 'points') ctx.sheets.openPoints(ctx);
     else if (a === 'favs') { ctx.state.find.favOnly = true; ctx.go('find'); }
     else if (a === 'records') ctx.go('records');
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);
+    else if (a === 'addresses') ctx.sheets.openAddresses(ctx);
     else if (a === 'login') ctx.sheets.openLogin(ctx);
     else if (a === 'account') ctx.sheets.openAccount(ctx);
     else if (a === 'sync') ctx.syncMine(true);
-    else if (a === 'notiset') {
-      ctx.sheets.openSheet('알림 설정',
-        '<p class="sheet-lead">예약 확정·일정 안내는 예약 화면의 상태와 카카오톡 채널로 알려드려요. 이 기기의 문자·알림톡 수신에 동의하신 경우에만 발송돼요.</p>'
-        + '<div class="card rows"><div class="row"><span class="k">예약 상태</span><span class="v">앱 예약 화면에서 확인</span></div>'
-        + '<div class="row"><span class="k">문의 답변</span><span class="v">카카오 채널 · 대표님 전화</span></div></div>');
-    } else if (a === 'policy') ctx.sheets.openPolicy(ctx);
+    else if (a === 'notiset') ctx.sheets.openNotiSet(ctx);
+    else if (a === 'policy') ctx.sheets.openPolicy(ctx);
     else if (a === 'terms') ctx.sheets.openTerms(ctx);
     else if (a === 'biz') ctx.sheets.openBiz(ctx);
+    else if (a === 'guide') ctx.sheets.openGuide(ctx);
+    else if (a === 'safety') ctx.sheets.openSafety(ctx);
     else if (a === 'apply') ctx.sheets.openApply(ctx);
     else if (a === 'ask') ctx.go('consult', { anchor: 'inquiry' });
-    else if (a === 'manage') {
-      ctx.sheets.openSheet('일정 변경·취소',
-        '<p class="sheet-lead">방문 24시간 전까지는 수수료 없이 취소·변경할 수 있어요. 일정 변경은 카카오 채널이나 상담 탭의 전화 문의 남기기로 요청해 주세요.</p>'
-        + '<button class="btn line" type="button" id="doCancel" style="color:var(--red)">예약 취소하기</button>'
-        + '<button class="btn soft" type="button" id="doAskChange" style="margin-top:9px">일정 변경 문의 남기기</button>');
-      const body = document.getElementById('sheetBody');
-      body.querySelector('#doCancel').addEventListener('click', () => { ctx.sheets.closeSheet(); cancelCurrent(host, ctx); });
-      body.querySelector('#doAskChange').addEventListener('click', () => {
-        ctx.state.consult.type = '일정 변경·취소';
-        ctx.sheets.closeSheet();
-        ctx.go('consult', { anchor: 'inquiry' });
-      });
-    }
+    else if (a === 'manage') ctx.sheets.openManage(ctx);
   });
 }

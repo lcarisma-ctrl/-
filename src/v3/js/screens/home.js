@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, won } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, won } from '../data.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
 
@@ -13,6 +13,10 @@ function recoList(ctx) {
 
 export function html(ctx) {
   const reg = ctx.region(ctx.state.homeRegion);
+  const r = ctx.state.reservation;
+  const hasNext = !!r.id && (r.status === 'requested' || r.status === 'confirmed');
+  const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
+  const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
   const trust = TRUST.map((t) => `
     <div role="listitem">
@@ -58,7 +62,7 @@ export function html(ctx) {
   </div>
 
   <button class="hero-card" type="button" data-act="book" data-plan="eval" aria-label="첫 방문 무료 평가 예약하기">
-    <img src="assets/hero-home.jpg" width="1176" height="784" alt="집에서 어르신의 다리 움직임을 살펴보는 선생님">
+    <img src="assets/hero-home.jpg" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
     <span class="shade" aria-hidden="true"></span>
     <span class="cap">
       <span class="badge coral">첫 방문 한정</span>
@@ -69,6 +73,13 @@ export function html(ctx) {
   </button>
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+
+  ${hasNext ? `<button class="next-card" type="button" data-act="my" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
+    <p class="eyebrow">다음 방문</p>
+    <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
+    <p style="margin-bottom:6px">${nextPlan} · ${r.addr || ''}</p>
+    <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
+  </button>` : ''}
 
   <div class="pad">
     <div class="sec">
@@ -158,7 +169,8 @@ export function mount(el, ctx) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act;
-    if (act === 'noti') ctx.toast('새 알림이 없어요');
+    if (act === 'noti') ctx.sheets.openNotifs(ctx);
+    else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'cond') {
       ctx.state.find.cond = b.dataset.cond;

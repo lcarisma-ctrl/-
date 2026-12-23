@@ -152,7 +152,7 @@ export function mount(el, ctx) {
     const b = e.target.closest('[data-act]');
     if (b) {
       const a = b.dataset.act;
-      if (a === 'noti') ctx.toast('새 알림이 없어요');
+      if (a === 'noti') ctx.sheets.openNotifs(ctx);
       else if (a === 'openchat') ctx.go('chat', { push: true });
       else if (a === 'toInquiry') {
         const t = el.querySelector('#inquiry');
