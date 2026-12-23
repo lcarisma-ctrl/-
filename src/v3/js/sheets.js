@@ -818,7 +818,18 @@ export function openReschedule(ctx, bk0) {
   const bk = bk0 || (ctx.state.bookings || []).find((b) => b && b.id === ctx.state.reservation.id);
   if (!bk) return;
   const p = ctx.partner(bk.partnerId);
+  /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full) · 예약 가능(open) */
+  function dateStateOf(dIso, d) {
+    if (dIso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
+    if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
+    if (!TIMES.some((t) => !slotTaken160(bk.partnerId, dIso, t))) return { key: 'full', label: '마감', disabled: true };
+    return { key: 'open', label: '예약 가능', disabled: false };
+  }
   let iso = bk.dateIso || '';
+  if (iso) {
+    const d0 = store.dateFromIso(iso);
+    if (!d0 || dateStateOf(iso, d0).disabled) iso = '';
+  }
   let tm = bk.time || '';
   let busy = false;
 
@@ -827,11 +838,12 @@ export function openReschedule(ctx, bk0) {
     for (let i = 0; i < 10; i += 1) {
       const dIso = ctx.isoOf(i);
       const d = store.dateFromIso(dIso);
-      const ok = p.days.includes(d.getDay());
+      const st = dateStateOf(dIso, d);
       const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-      html += `<button class="date-pick${cls}" type="button" data-iso="${dIso}" aria-pressed="${iso === dIso}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${ok ? '예약 가능' : '휴무'}" ${ok ? '' : 'disabled'}>`
+      const off = st.disabled ? ' off' : '';
+      html += `<button class="date-pick${cls}${off}" type="button" data-iso="${dIso}" data-state="${st.key}" aria-pressed="${!st.disabled && iso === dIso}" aria-disabled="${st.disabled}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.label}" ${st.disabled ? 'disabled' : ''}>`
         + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-        + `<span class="avail">${ok ? '예약 가능' : '휴무'}</span></button>`;
+        + `<span class="avail">${st.label}</span></button>`;
     }
     return html;
   }

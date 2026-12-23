@@ -42,17 +42,28 @@ function progressHTML(step) {
     : `<span class="pstep done"><i>${icon('check', { size: 13, stroke: 2.6 })}</i>선생님·날짜</span><span class="bar"></span><span class="pstep on"><i>2</i>정보 확인</span>`;
 }
 
+/* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open) */
+function dateStateOf(partnerId, iso) {
+  const p = partnerOf(partnerId);
+  const d = dateAtIso(iso);
+  if (!d) return { key: 'closed', label: '휴무', disabled: true };
+  if (iso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
+  if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
+  if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true };
+  return { key: 'open', label: '예약 가능', disabled: false };
+}
+
 function dateRowHTML(b, ctx) {
-  const p = partnerOf(b.partnerId);
   let html = '';
   for (let i = 0; i < 10; i += 1) {
     const iso = ctx.isoOf(i);
     const d = dateAtIso(iso);
-    const ok = p.days.includes(d.getDay());
+    const st = dateStateOf(b.partnerId, iso);
     const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-    html += `<button class="date-pick${cls}" type="button" data-iso="${iso}" aria-pressed="${b.dateIso === iso}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${ok ? '예약 가능' : '휴무'}" ${ok ? '' : 'disabled'}>`
+    const off = st.disabled ? ' off' : '';
+    html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}" aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.label}" ${st.disabled ? 'disabled' : ''}>`
       + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${ok ? '예약 가능' : '휴무'}</span></button>`;
+      + `<span class="avail">${st.label}</span></button>`;
   }
   return html;
 }
@@ -130,6 +141,8 @@ function ctaHTML(ctx) {
 
 export function html(ctx) {
   const b = ctx.state.booking;
+  /* v163 · 지난·휴무·마감으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
+  if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
   const dr = ctx.state.draft && ctx.state.draft.booking && ctx.state.draft.at && (Date.now() - ctx.state.draft.at < 86400000) ? ctx.state.draft.booking : null;
   const resumeBanner = (b.step === 1 && dr && !b._fromDraft && (dr.dateIso || dr.step === 2) && !b.dateIso)
@@ -431,6 +444,7 @@ export function mount(el, ctx) {
     if (!btn) return;
     btn.addEventListener('click', () => {
       if (b.step === 1) {
+        if (b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; ctx.toast('날짜와 시간을 골라 주세요'); ctx.rerender(); return; }
         if (!b.dateIso || !b.time) { ctx.toast('날짜와 시간을 골라 주세요'); return; }
         b.step = 2;
         ctx.rerender();
@@ -548,7 +562,7 @@ export function mount(el, ctx) {
       return;
     }
     const dateBtn = e.target.closest('#dateRow .date-pick');
-    if (dateBtn && !dateBtn.disabled) {
+    if (dateBtn && !dateBtn.disabled && dateBtn.getAttribute('aria-disabled') !== 'true' && !dateBtn.classList.contains('off')) {
       b.dateIso = dateBtn.dataset.iso; b.time = null;
       el.querySelectorAll('#dateRow .date-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === dateBtn)));
       const tg = el.querySelector('#timeGrid');

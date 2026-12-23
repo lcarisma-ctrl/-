@@ -227,11 +227,18 @@
 .date-pick[aria-pressed="true"] b{color:#fff}
 .date-pick[aria-pressed="true"] span{color:#a9c6f5}
 .date-pick[aria-pressed="true"] .avail{color:#7ee2c0}
+/* v163 · 지난·휴무·마감(예약 불가) 날짜 — 회색 음영(배경 #E2E8F0·테두리 #CBD5E1·글자 #475569, 대비 6.15:1) */
+.date-pick.off,.date-pick:disabled,.date-pick[aria-disabled="true"]{background:var(--date-off-bg);border-color:var(--date-off-line);cursor:not-allowed}
+.date-pick.off span,.date-pick.off b,.date-pick.off .avail,
+.date-pick:disabled span,.date-pick:disabled b,.date-pick:disabled .avail,
+.date-pick[aria-disabled="true"] span,.date-pick[aria-disabled="true"] b,.date-pick[aria-disabled="true"] .avail{color:var(--date-off-ink)}
+.date-pick.off.sun b,.date-pick.off.sat b,
+.date-pick:disabled.sun b,.date-pick:disabled.sat b{color:var(--date-off-ink)}
 .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .time-pick{background:var(--m-bg);border:1.5px solid transparent;border-radius:14px;min-height:53px;
   font-size:0.9062rem;font-weight:700;color:var(--navy);transition:all .16s}
 .time-pick[aria-pressed="true"]{background:var(--blue-d);color:#fff}
-.time-pick:disabled{color:#c3ccd5;text-decoration:line-through;cursor:default}
+.time-pick:disabled{background:var(--date-off-bg);color:var(--date-off-ink);text-decoration:line-through;cursor:not-allowed}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:0.8438rem;font-weight:800;color:var(--sub);margin-bottom:8px}
 .field input,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--m-bg);border-radius:15px;
