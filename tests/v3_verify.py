@@ -61,7 +61,7 @@ REQUIRED = [
     '똑똑쌤', '선생님 찾기', '선생님 소개', '똑똑쌤 선생님 지원하기', '파트너 선생님 A', '파트너 선생님 B', '파트너 선생님 C', '파트너 선생님 D',
     '프로필 심사 중', '물리치료사·작업치료사', '40분 무료 평가', '40분 무료 평가부터', '방문 24시간 전까지 100% 환불',
     '90,000원', '900,000원', '45,000P', '유효기간 90일', '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다',
-    '병원 밖에서도,', '계속', '어떤 재활이 필요하세요?', '1분 자가 측정', '낙상 위험', '30초 의자', '지금 예약 가능한 선생님',
+    '병원 밖에서도,', '계속', '어떤 재활이 필요하세요?', '1분 자가 측정', '낙상 위험', '30초 의자', '심사 중인 선생님',
     '이렇게 시작해요', '평가에서 끝나지 않아요', '가격, 숨기지 않아요', '전화 상담은 운영하지 않아요', '전화 문의 남기기',
     '문의 남기기', '카카오톡 채널 상담', '예약 확정 후 선생님 채팅이 열려요', '선생님과 채팅하기', '예약 상태',
     'requested', 'confirmed', '_RiTxmX', '무료 평가 요청하기', '정보 확인', '다음 단계로', '첫 방문 평가', '방문 재활 1회', '10회 이용권',
@@ -83,7 +83,7 @@ def static_checks():
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     chk('index.html v160 · 저장소 v158 원본과 분리', '<meta name="app-version" content="v160">' in s and '__TT_DEMO156__' not in s)
     chk('홈 히어로 새 사진(assets/hero-home.jpg) · object-position top · 스크림',
-        'src="assets/hero-home.jpg"' in s and 'object-position:center top' in s and '.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.95)' in s)
+        'src="./assets/hero-home.jpg"' in s and 'object-position:center top' in s and '.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.95)' in s)
     try:
         from PIL import Image
         him = Image.open(os.path.join(ROOT, 'assets', 'hero-home.jpg'))
@@ -243,7 +243,7 @@ async def main():
             await snap(page, 'v160_390_01_home.png')
             home = await page.evaluate("document.getElementById('app').innerText")
             chk('홈: 히어로·신뢰바·6상태·자가측정·가격카드', all(s in home for s in ['병원 밖에서도,', '40분 무료 평가부터', '첫 방문 한정', '면허 검증', '배상책임보험', '100% 환불',
-                                                                     '어떤 재활이 필요하세요?', '낙상 위험', '30초 의자', '지금 예약 가능한 선생님', '이렇게 시작해요', '가격, 숨기지 않아요', '90,000원', '900,000원', '45,000P']))
+                                                                     '어떤 재활이 필요하세요?', '낙상 위험', '30초 의자', '심사 중인 선생님', '이렇게 시작해요', '가격, 숨기지 않아요', '90,000원', '900,000원', '45,000P']))
             chk('홈 상태 타일 6종', await page.locator('.cond-grid .cond').count() == 6, await page.locator('.cond-grid .cond').all_inner_texts())
             tbg = await page.evaluate("() => [getComputedStyle(document.querySelector('.tool.a')).backgroundColor, getComputedStyle(document.querySelector('.tool.b')).backgroundColor]")
             chk('자가 측정 파스텔 블루/민트 유지', tbg == ['rgb(237, 245, 255)', 'rgb(232, 250, 242)'], tbg)
