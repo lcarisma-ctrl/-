@@ -110,7 +110,7 @@ export function html(ctx, id) {
 }
 
 export function mount(el, ctx, id) {
-  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached) ctx.rerender(); });
+  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
   const fav0 = ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();

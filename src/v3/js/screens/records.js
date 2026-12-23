@@ -270,7 +270,7 @@ export function html(ctx) {
 
 export function mount(el, ctx) {
   if (sessionToken()) {
-    loadRecords(ctx, false).then((r) => { if (r && r.ok && !r.cached) { /* 새 기록이 있으면 다시 그린다 */ ctx.rerender(); } });
+    loadRecords(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) { /* 새 기록이 있으면 다시 그린다 */ ctx.rerenderSoon(); } });
   }
   el.addEventListener('change', (e) => {
     const t = e.target;
@@ -317,7 +317,7 @@ export function mount(el, ctx) {
     else if (a === 'recrefresh') {
       if (!sessionToken()) { ctx.openAuth({ intent: 'login' }); return; }
       loadRecords(ctx, true).then((r) => {
-        ctx.toast(r && r.ok ? (r.records && r.records.length ? '선생님 기록을 새로 불러왔어요' : '새로 올라온 기록이 없어요') : '기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요');
+        ctx.toast(r && r.ok && !r.loading ? (r.records && r.records.length ? '선생님 기록을 새로 불러왔어요' : '새로 올라온 기록이 없어요') : (r && r.loading ? '기록을 불러오는 중이에요' : '기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요'));
         ctx.rerender();
       });
     } else if (a === 'today') {

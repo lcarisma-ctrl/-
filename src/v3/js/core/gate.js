@@ -365,7 +365,7 @@ function finishAuth(role, sess, opts) {
   closeAuth();
   if (ctxRef) {
     ctxRef.syncMine(false);
-    refreshServerState(ctxRef).then(() => { try { ctxRef.rerender(); } catch (_) {} }).catch(() => {});
+    refreshServerState(ctxRef).then((r) => { if (r && r.fresh) { try { ctxRef.rerenderSoon ? ctxRef.rerenderSoon() : ctxRef.rerender(); } catch (_) {} } }).catch(() => {});
     ctxRef.rerender();
   }
   if (role === 'admin') {

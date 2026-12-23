@@ -20297,7 +20297,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var names = [];
     (partner.schedule || []).forEach(function (s) { if (s.patient && names.indexOf(s.patient) === -1) names.push(s.patient); });
     (partner.journals || []).forEach(function (j) { if (j.patient && names.indexOf(j.patient) === -1) names.push(j.patient); });
-    try { TT_COMM161.patientNames().forEach(function (n) { if (n && names.indexOf(n) === -1) names.push(n); }); if (TT_COMM161.canServer && TT_COMM161.canServer() && !renderTpQuickLog._srvPending) { renderTpQuickLog._srvPending = true; TT_COMM161.refreshBookings().then(function (r) { renderTpQuickLog._srvPending = false; if (r && r.ok && !r.cached) renderTpQuickLog(); }); } } catch (eNm161) {}
+    try { TT_COMM161.patientNames().forEach(function (n) { if (n && names.indexOf(n) === -1) names.push(n); }); if (TT_COMM161.canServer && TT_COMM161.canServer() && !renderTpQuickLog._srvPending) { renderTpQuickLog._srvPending = true; TT_COMM161.refreshBookings().then(function (r) { renderTpQuickLog._srvPending = false; if (r && r.ok && !r.cached && !r.loading) renderTpQuickLog(); }); } } catch (eNm161) {}
     ['#qlPatient', '#tpPatient'].forEach(function (sel) {
       var el = $(sel);
       if (!el || !names.length) return;
@@ -39384,9 +39384,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function canServer() { var s3 = session(); return !!(adminToken() || s3.token); }
     function refreshBookings(force) {
       if (!canServer()) return Promise.resolve({ ok: false, items: bookingsCache.items || [] });
-      if (!force && bookingsCache.items.length && Date.now() - bookingsCache.at < 30000) return Promise.resolve({ ok: true, items: bookingsCache.items, cached: true });
-      return req('GET', '/api/bookings').then(function (d) { bookingsCache = { at: Date.now(), items: d.items || [] }; return { ok: true, items: bookingsCache.items }; })
-        .catch(function () { return { ok: false, items: bookingsCache.items || [] }; });
+      /* v162 P0 핫픽스: 빈 목록도 30초 캐시(이전에는 items.length 조건 때문에 빈 목록이면 renderTpQuickLog 가 끝없이 다시 불렀다) + 진행 중 요청 공유 */
+      if (!force && bookingsCache.at && Date.now() - bookingsCache.at < 30000) return Promise.resolve({ ok: true, items: bookingsCache.items, cached: true });
+      if (bookingsCache.loading && bookingsCache.promise) return bookingsCache.promise;
+      bookingsCache.loading = true;
+      var p = req('GET', '/api/bookings').then(function (d) {
+        var items = (d && d.items) || [];
+        if (bookingsCache.promise === p) bookingsCache = { at: Date.now(), items: items, loading: false, promise: null };
+        return { ok: true, fresh: true, items: items };
+      }).catch(function () {
+        if (bookingsCache.promise === p) { bookingsCache.loading = false; bookingsCache.promise = null; }
+        return { ok: false, items: bookingsCache.items || [] };
+      });
+      bookingsCache.promise = p;
+      return p;
     }
     function normName(n) { return String(n || '').replace(/\s*님\s*$/, '').trim(); }
     function matchBooking(patientName, reservationNo) {

@@ -142,7 +142,7 @@ function saveRecent(ctx, q) {
 }
 
 export function mount(el, ctx) {
-  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached) ctx.rerender(); });
+  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const q = el.querySelector('#findQ');
   if (q) {
     q.addEventListener('input', () => {

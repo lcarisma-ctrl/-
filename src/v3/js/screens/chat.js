@@ -195,7 +195,7 @@ export function mount(host, ctx) {
     loadChat(bookingId, false).then(() => { paint(); scrollBottom(); });
     const timer = setInterval(() => {
       loadChat(bookingId, true).then((r) => {
-        if (r && r.ok) paint();
+        if (r && r.ok && !r.loading) paint();
       });
     }, 5000);
     ctx.onLeave(() => { clearInterval(timer); });

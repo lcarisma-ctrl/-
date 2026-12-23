@@ -86,6 +86,20 @@ let pendingAnchor = null;
 let leaveHooks = [];
 let toastTimer = null;
 
+/* ---------- v162 P0 핫픽스 — 렌더 폭주 안전장치 ----------
+   · renderCount/requestRender: 비동기 로더 응답으로 인한 재렌더를 한 마이크로태스크 틱에 1회로 합친다(디듀프).
+   · 렌더 가드: 500ms 안에 40회를 넘기면 런어웨이 루프로 보고 그 wave 를 끊는다(최후 방어선). */
+let renderCount = 0;
+let renderGuarded = 0;
+let renderQueue = [];
+let renderQueued = false;
+function requestRender() {
+  if (renderQueued) return;
+  renderQueued = true;
+  const run = () => { renderQueued = false; render(); };
+  if (typeof Promise !== 'undefined') Promise.resolve().then(run); else setTimeout(run, 0);
+}
+
 /* ---------- 글자 크기 (루트 폰트 스케일) ---------- */
 function currentFontScale() {
   const v = document.documentElement.getAttribute('data-font-scale');
@@ -192,6 +206,7 @@ const ctx = {
   },
   setFixed(html) { fixedEl.innerHTML = html; },
   rerender() { render(); },
+  rerenderSoon() { requestRender(); },
   save() {
     const ok = store.saveV3State(state);
     if (!ok && !state._storageWarned) {
@@ -272,7 +287,7 @@ const ctx = {
     ctx.go('home');
     render();
   },
-  /* 내 예약 상태를 서버와 맞춘다 (로그인 필요) */
+  /* 내 예약 상태를 서버와 맞춘다 (로그인 필요) — 자동(비수동) 호출은 진행 중이면 같은 요청을 공유한다 */
   syncMine(manual) {
     const tok = auth.sessionToken();
     const ph = auth.sessionPhone();
@@ -280,17 +295,22 @@ const ctx = {
       if (manual) ctx.toast('로그인하면 예약 확정 상태를 확인할 수 있어요');
       return Promise.resolve({ ok: false, reason: 'guest' });
     }
-    return api.intakeMine(tok, ph).then((d) => {
+    if (ctx._syncMineP && !manual) return ctx._syncMineP;
+    const p = api.intakeMine(tok, ph).then((d) => {
+      if (ctx._syncMineP === p) ctx._syncMineP = null;
       const updated = store.applyMine(state, d.items || [], d.freeEvalUsed === true);
       ctx.save();
       if (updated) render();
       if (manual) ctx.toast(updated ? '예약 상태를 최신으로 맞췄어요' : '새로 바뀐 예약 상태가 없어요');
-      if (updated || manual) { live.refreshServerState(ctx).then((r) => { if (r) render(); }).catch(() => {}); }
+      if (updated || manual) { live.refreshServerState(ctx).then((r) => { if (r && r.fresh) requestRender(); }).catch(() => {}); }
       return { ok: true, updated, count: (d.items || []).length };
     }).catch((err) => {
+      if (ctx._syncMineP === p) ctx._syncMineP = null;
       if (manual) ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약 상태를 불러오지 못했어요');
       return { ok: false, error: (err && err.code) || 'network' };
     });
+    ctx._syncMineP = p;
+    return p;
   },
   fontScale: currentFontScale,
   setFontScale(v) { return applyFontScale(v); },
@@ -299,7 +319,7 @@ const ctx = {
   openAuth(opts) { return Gate.openAuth(ctx, opts); },
   openTutorial() { return Gate.openTutorial(ctx); },
   refreshServer(force) {
-    return live.refreshServerState(ctx).then((r) => { if (r) render(); return r; }).catch(() => null);
+    return live.refreshServerState(ctx).then((r) => { if (r && r.fresh) requestRender(); return r; }).catch(() => null);
   },
   serverRecords() { return (state.recordsCache && state.recordsCache.records) || []; },
   serverReviews() { return (live.live.reviews.items && live.live.reviews.items.length ? live.live.reviews.items : ((state.reviewsCache && state.reviewsCache.items) || [])); },
@@ -315,6 +335,12 @@ function parseHash() {
 }
 
 function render() {
+  /* v162 런어웨이 가드 — 같은 wave(500ms) 안에 40회를 넘기면 마이크로태스크 폭주로 보고 끊는다 */
+  const _now = Date.now();
+  while (renderQueue.length && _now - renderQueue[0] > 500) renderQueue.shift();
+  if (renderQueue.length >= 40) { renderGuarded += 1; return; }
+  renderQueue.push(_now);
+  renderCount += 1;
   leaveHooks.forEach((fn) => { try { fn(); } catch (_) {} });
   leaveHooks = [];
   const sameRoute = location.hash === lastHash;
@@ -544,10 +570,18 @@ if (!kakaoBoot) Gate.maybeShowGate(ctx);
 const payHandled = handlePayReturn();
 if (payHandled && !location.hash) location.hash = '#/home';
 // 로그인 세션이 있으면 내 예약 상태를 서버와 맞춘다 (조용히) + 후기·기록·포인트 최신화
-if (auth.sessionToken() && auth.sessionPhone()) setTimeout(() => { ctx.syncMine(false); ctx.refreshServer(); }, 300);
-else setTimeout(() => { live.loadReviews(ctx, false).then((d) => { if (d && d.ok && !d.cached) render(); }).catch(() => {}); }, 350);
+// v162 — 300ms(타이머)·400ms(load) 중복 호출을 한 번만 실행하도록 가드(이전에는 syncMine·refreshServer 가 두 번 나갔다)
+let bootSyncStarted = false;
+function bootServerSync() {
+  if (bootSyncStarted) return;
+  bootSyncStarted = true;
+  ctx.syncMine(false);
+  ctx.refreshServer();
+}
+if (auth.sessionToken() && auth.sessionPhone()) setTimeout(bootServerSync, 300);
+else setTimeout(() => { live.loadReviews(ctx, false).then((d) => { if (d && d.ok && !d.cached && !d.loading) requestRender(); }).catch(() => {}); }, 350);
 if (!state.tutorialSeen && ctx.user().loggedIn && !kakaoBoot && !Gate.gateSkipped()) setTimeout(() => { try { ctx.openTutorial(); } catch (_) {} }, 700);
-window.addEventListener('load', () => { if (auth.sessionToken()) setTimeout(() => { ctx.syncMine(false); ctx.refreshServer(); }, 400); });
+window.addEventListener('load', () => { if (auth.sessionToken()) setTimeout(bootServerSync, 400); });
 
 // 바깥(검증·선생님/관리자 연동)에서 읽을 수 있는 상태 조회 창구
 window.__ttokttok = {
@@ -562,8 +596,10 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v161',
+  version: 'v162',
   brand: BRAND,
+  /* v162 QA 계기판 — 렌더 폭주 검증용 */
+  renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
   /* v161 QA·검증용 창구 */
   gate: { show: () => Gate.showGate(), hide: () => Gate.hideGate(true), open: () => Gate.maybeShowGate(ctx),
     authOpen: (opts) => Gate.openAuth(ctx, opts || {}), authState: () => Gate.authState(), tutorial: () => Gate.openTutorial(ctx) },

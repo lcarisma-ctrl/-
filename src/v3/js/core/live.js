@@ -1,6 +1,10 @@
-// 똑똑쌤 v3 — v161 서버 실데이터 캐시·로더 (relay v2.7)
+// 똑똑쌤 v3 — v162 서버 실데이터 캐시·로더 (relay v2.7)
 //   · 채팅(/api/chat/messages) · 기록(/api/records) · 후기(/api/reviews) · 포인트(/api/points)
 //   · 성공하면 state 에 마지막 응답을 캐시로 남기고, 실패(오프라인)하면 캐시만 정직하게 보여준다. 가짜 데이터는 만들지 않는다.
+//   · v162 P0 핫픽스: 진행 중(in-flight) 요청은 하나만 두고 모든 호출자가 그 Promise 를 공유한다(디듀프).
+//     loading 중 반환값에는 항상 cached:true · loading:true 를 포함하고, 성공 반환에는 fresh:true 를 붙여
+//     호출부의 `r.ok && !r.cached → rerender` 가 렌더 폭주(무한 마이크로태스크 루프)로 번지지 않게 한다.
+//     (v161: loading 반환에 cached 가 없어 render→mount→loadReviews→rerender 폭주 → 약 14초 뒤 렌더러 크래시)
 import { api } from './api.js';
 import { sessionToken } from './auth.js';
 
@@ -10,6 +14,9 @@ export const live = {
   points: { at: 0, balance: 0, ledger: [], loaded: false, loading: false, error: '' },
   chat: { bookingId: '', at: 0, msgs: [], loaded: false, loading: false, error: '' },
 };
+
+/* 진행 중인 요청 1개 — mount()·타이머·수동 새로고침이 같은 fetch 를 중복 호출하지 않도록 공유한다. */
+const inflight = { reviews: null, records: null, points: null, chat: null };
 
 export function reviewsForTeacher(items, p) {
   if (!p) return [];
@@ -30,57 +37,69 @@ export function reviewSummaryOf(items) {
 }
 
 export function loadReviews(ctx, force) {
-  if (!force && live.reviews.loaded && Date.now() - live.reviews.at < 60000) return Promise.resolve({ ok: true, cached: true, items: live.reviews.items, summary: live.reviews.summary });
-  if (live.reviews.loading) return Promise.resolve({ ok: true, loading: true, items: live.reviews.items, summary: live.reviews.summary });
-  live.reviews.loading = true;
-  return api.reviews({}, { auth: false }).then((d) => {
+  const cur = live.reviews;
+  if (!force && cur.loaded && Date.now() - cur.at < 60000) return Promise.resolve({ ok: true, cached: true, items: cur.items, summary: cur.summary });
+  if (cur.loading) return inflight.reviews || Promise.resolve({ ok: true, cached: true, loading: true, items: cur.items, summary: cur.summary });
+  cur.loading = true;
+  const p = api.reviews({}, { auth: false }).then((d) => {
+    if (inflight.reviews === p) inflight.reviews = null;
     live.reviews = { at: Date.now(), items: d.items || [], summary: d.summary || { count: 0, avgStars: 0 }, loaded: true, loading: false, error: '' };
     if (ctx && ctx.state) { ctx.state.reviewsCache = { at: live.reviews.at, items: live.reviews.items, summary: live.reviews.summary }; ctx.save(); }
-    return { ok: true, items: live.reviews.items, summary: live.reviews.summary };
+    return { ok: true, fresh: true, items: live.reviews.items, summary: live.reviews.summary };
   }).catch((err) => {
-    live.reviews.loading = false;
-    live.reviews.error = (err && err.code) || 'network';
+    if (inflight.reviews === p) inflight.reviews = null;
+    cur.loading = false;
+    cur.error = (err && err.code) || 'network';
     let cached = false;
-    if (ctx && ctx.state && ctx.state.reviewsCache && !live.reviews.items.length) {
-      live.reviews.items = ctx.state.reviewsCache.items || [];
-      live.reviews.summary = ctx.state.reviewsCache.summary || { count: 0, avgStars: 0 };
-      live.reviews.loaded = true;
+    if (ctx && ctx.state && ctx.state.reviewsCache && !cur.items.length) {
+      cur.items = ctx.state.reviewsCache.items || [];
+      cur.summary = ctx.state.reviewsCache.summary || { count: 0, avgStars: 0 };
+      cur.loaded = true;
       cached = true;
     }
-    return { ok: false, error: live.reviews.error, items: live.reviews.items, summary: live.reviews.summary, cached };
+    return { ok: false, error: cur.error, items: cur.items, summary: cur.summary, cached };
   });
+  inflight.reviews = p;
+  return p;
 }
 
 /* 선생님 기록 — 로그인(OTP 토큰) 필요. 실패하면 마지막으로 받은 기록만 보여준다. */
 export function loadRecords(ctx, force) {
   if (!sessionToken()) return Promise.resolve({ ok: false, error: 'guest', records: (ctx && ctx.state.recordsCache && ctx.state.recordsCache.records) || [] });
-  if (!force && live.records.loaded && Date.now() - live.records.at < 30000) return Promise.resolve({ ok: true, cached: true, records: live.records.records });
-  if (live.records.loading) return Promise.resolve({ ok: true, loading: true, records: live.records.records });
-  live.records.loading = true;
-  return api.records(null, { auth: true }).then((d) => {
+  const cur = live.records;
+  if (!force && cur.loaded && Date.now() - cur.at < 30000) return Promise.resolve({ ok: true, cached: true, records: cur.records });
+  if (cur.loading) return inflight.records || Promise.resolve({ ok: true, cached: true, loading: true, records: cur.records });
+  cur.loading = true;
+  const p = api.records(null, { auth: true }).then((d) => {
+    if (inflight.records === p) inflight.records = null;
     live.records = { at: Date.now(), records: d.records || [], loaded: true, loading: false, error: '' };
     if (ctx && ctx.state) { ctx.state.recordsCache = { at: live.records.at, records: live.records.records }; ctx.save(); }
-    return { ok: true, records: live.records.records };
+    return { ok: true, fresh: true, records: live.records.records };
   }).catch((err) => {
-    live.records.loading = false;
-    live.records.error = (err && err.code) || 'network';
+    if (inflight.records === p) inflight.records = null;
+    cur.loading = false;
+    cur.error = (err && err.code) || 'network';
     let cached = false;
     const c = ctx && ctx.state && ctx.state.recordsCache;
-    if (c && c.records && !(live.records.records && live.records.records.length)) {
-      live.records.records = c.records;
+    if (c && c.records && !(cur.records && cur.records.length)) {
+      cur.records = c.records;
       cached = true;
     }
-    return { ok: false, error: live.records.error, records: live.records.records || [], cached };
+    return { ok: false, error: cur.error, records: cur.records || [], cached };
   });
+  inflight.records = p;
+  return p;
 }
 
 /* 포인트 원장 — 로그인 필요. 잔액은 서버 원장 합계가 기준이다. */
 export function loadPoints(ctx, force) {
   if (!sessionToken()) return Promise.resolve({ ok: false, error: 'guest', balance: (ctx && ctx.state.points) || 0, ledger: [] });
-  if (!force && live.points.loaded && Date.now() - live.points.at < 30000) return Promise.resolve({ ok: true, cached: true, balance: live.points.balance, ledger: live.points.ledger });
-  if (live.points.loading) return Promise.resolve({ ok: true, loading: true, balance: live.points.balance, ledger: live.points.ledger });
-  live.points.loading = true;
-  return api.points({ auth: true }).then((d) => {
+  const cur = live.points;
+  if (!force && cur.loaded && Date.now() - cur.at < 30000) return Promise.resolve({ ok: true, cached: true, balance: cur.balance, ledger: cur.ledger });
+  if (cur.loading) return inflight.points || Promise.resolve({ ok: true, cached: true, loading: true, balance: cur.balance, ledger: cur.ledger });
+  cur.loading = true;
+  const p = api.points({ auth: true }).then((d) => {
+    if (inflight.points === p) inflight.points = null;
     const ledger = d.ledger || [];
     live.points = { at: Date.now(), balance: Number(d.balance) || 0, ledger, loaded: true, loading: false, error: '' };
     if (ctx && ctx.state) {
@@ -88,41 +107,57 @@ export function loadPoints(ctx, force) {
       ctx.state.pointsLedger = { at: live.points.at, balance: live.points.balance, ledger };
       ctx.save();
     }
-    return { ok: true, balance: live.points.balance, ledger };
+    return { ok: true, fresh: true, balance: live.points.balance, ledger };
   }).catch((err) => {
-    live.points.loading = false;
-    live.points.error = (err && err.code) || 'network';
+    if (inflight.points === p) inflight.points = null;
+    cur.loading = false;
+    cur.error = (err && err.code) || 'network';
     let cached = false;
     const c = ctx && ctx.state && ctx.state.pointsLedger;
     if (c && Array.isArray(c.ledger)) {
-      live.points.ledger = c.ledger; live.points.balance = Number(c.balance) || 0; cached = true;
+      cur.ledger = c.ledger; cur.balance = Number(c.balance) || 0; cached = true;
     }
-    return { ok: false, error: live.points.error, balance: live.points.balance, ledger: live.points.ledger || [], cached };
+    return { ok: false, error: cur.error, balance: cur.balance, ledger: cur.ledger || [], cached };
   });
+  inflight.points = p;
+  return p;
 }
 
 /* 1:1 채팅 — 예약 확정(또는 완료) 건의 bookingId(서버 BK…) 기준. */
 export function loadChat(bookingId, force) {
   if (!bookingId) return Promise.resolve({ ok: false, error: 'no_booking', msgs: [] });
-  if (live.chat.bookingId !== bookingId) live.chat = { bookingId, at: 0, msgs: [], loaded: false, loading: false, error: '' };
-  if (live.chat.loading) return Promise.resolve({ ok: true, loading: true, msgs: live.chat.msgs });
-  if (!force && live.chat.loaded && Date.now() - live.chat.at < 2500) return Promise.resolve({ ok: true, cached: true, msgs: live.chat.msgs });
-  live.chat.loading = true;
-  return api.chatMessages(bookingId, { auth: true }).then((d) => {
-    live.chat = { bookingId, at: Date.now(), msgs: d.messages || [], loaded: true, loading: false, error: '' };
-    return { ok: true, msgs: live.chat.msgs };
+  if (live.chat.bookingId !== bookingId) { live.chat = { bookingId, at: 0, msgs: [], loaded: false, loading: false, error: '' }; inflight.chat = null; }
+  const cur = live.chat;
+  if (cur.loading) return inflight.chat || Promise.resolve({ ok: true, cached: true, loading: true, msgs: cur.msgs });
+  if (!force && cur.loaded && Date.now() - cur.at < 2500) return Promise.resolve({ ok: true, cached: true, msgs: cur.msgs });
+  cur.loading = true;
+  const p = api.chatMessages(bookingId, { auth: true }).then((d) => {
+    if (inflight.chat === p) inflight.chat = null;
+    const same = live.chat.bookingId === bookingId;
+    if (same) live.chat = { bookingId, at: Date.now(), msgs: d.messages || [], loaded: true, loading: false, error: '' };
+    return { ok: true, fresh: true, msgs: same ? live.chat.msgs : (d.messages || []) };
   }).catch((err) => {
-    live.chat.loading = false;
-    live.chat.error = (err && err.code) || 'network';
-    return { ok: false, error: live.chat.error, msgs: live.chat.msgs };
+    if (inflight.chat === p) inflight.chat = null;
+    const same = live.chat.bookingId === bookingId;
+    if (same) { cur.loading = false; cur.error = (err && err.code) || 'network'; }
+    return { ok: false, error: (err && err.code) || 'network', msgs: same ? cur.msgs : [] };
   });
+  inflight.chat = p;
+  return p;
 }
 
 export function sendChat(bookingId, text) { return api.chatSend(bookingId, text); }
 export function submitReview(payload) { return api.reviewCreate(payload); }
 
+/* 서버 상태 새로고침 — 결과 배열 대신 요약({ ok, fresh, results })을 돌려준다.
+   fresh=true 인 항목(새로 받은 실데이터)이 있을 때만 호출부가 다시 그린다. */
 export function refreshServerState(ctx) {
   const jobs = [loadReviews(ctx, true)];
   if (sessionToken()) { jobs.push(loadRecords(ctx, true)); jobs.push(loadPoints(ctx, true)); }
-  return Promise.all(jobs);
+  return Promise.all(jobs).then((rs) => {
+    const list = Array.isArray(rs) ? rs : [];
+    const fresh = list.some((r) => r && r.ok && !r.cached && !r.loading);
+    const ok = list.some((r) => r && r.ok && !r.loading);
+    return { ok, fresh, results: list };
+  });
 }

@@ -342,7 +342,7 @@ export function openPoints(ctx) {
     + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
     + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 마치면 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
-  if (sessionToken()) loadPoints(ctx, true).then((r) => { if (r && r.ok) { ctx.rerender(); } });
+  if (sessionToken()) loadPoints(ctx, true).then((r) => { if (r && r.ok && !r.cached && !r.loading) { ctx.rerenderSoon(); } });
 }
 function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -1131,7 +1131,7 @@ export function openReview(ctx, b) {
       ctx.save();
       closeSheet();
       ctx.toast('후기가 등록됐어요. 관리자 확인 후 선생님 소개에 표시돼요');
-      loadReviews(ctx, true).then((r) => { if (r && r.ok) ctx.rerender(); });
+      loadReviews(ctx, true).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
       ctx.rerender();
     }).catch((err) => {
       R.busy = false; draw();
