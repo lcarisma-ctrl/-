@@ -107,7 +107,7 @@ export function html(ctx) {
 
     <div class="sec">
       <div class="sec-head">
-        <div><h3>지금 예약 가능한 선생님</h3><p data-reco-sub>${reg.id === 'all' ? '일산동구 · 파주 바로 예약' : `${reg.label} · 파주 바로 예약`}</p></div>
+        <div><h3>심사 중인 선생님</h3><p data-reco-sub>${reg.id === 'all' ? '일산동구 · 파주 바로 예약' : `${reg.label} · 파주 바로 예약`}</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>
