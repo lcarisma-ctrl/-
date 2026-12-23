@@ -1,0 +1,212 @@
+import { icon, bustSVG } from '../icons.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS } from '../data.js';
+import { api } from '../core/api.js';
+import { digits } from '../core/auth.js';
+
+export const title = '상담 — 똑똑쌤';
+
+const fmtPhone = (raw) => {
+  const d = digits(raw).slice(0, 11);
+  if (d.length > 7) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return d;
+};
+
+export function html(ctx) {
+  const r = ctx.state.reservation;
+  const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
+  const c = ctx.state.consult;
+  const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
+
+  let chatBlock = '';
+  if (r.status === 'confirmed') {
+    chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 채팅하기">
+      <span class="ava">${bustSVG()}</span>
+      <span class="body">
+        <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
+        <span class="last">${ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.'}</span>
+      </span>
+      <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
+    </button>`;
+  } else {
+    const requested = r.status === 'requested';
+    chatBlock = `<div class="locked-card">
+      <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
+      <h4>${requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요'}</h4>
+      <p>${requested
+    ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
+    : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.'}</p>
+      <div class="lk-btns">
+        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오톡 채널 상담</a>
+        <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
+      </div>
+    </div>`;
+  }
+
+  const typeChips = INQ_TYPES.map((t) => `<button class="chip" type="button" data-inq-type="${t}" aria-pressed="${c.type === t}">${t}</button>`).join('');
+  const timeOpts = INQ_TIMES.map((t) => `<option ${c.time === t ? 'selected' : ''}>${t}</option>`).join('');
+
+  const form = `
+    <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
+      ${teacher ? `<div class="inq-context" id="inqContext">
+        <p>${teacher.name} 관련 문의로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
+        <button type="button" data-act="clear-teacher">해제</button>
+      </div>` : ''}
+      <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
+      <div class="field" id="fInqName"><label for="inqName">이름</label>
+        <input id="inqName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${c.name}">
+        <p class="err">이름을 입력해 주세요</p></div>
+      <div class="field" id="fInqPhone"><label for="inqPhone">대표님 전화를 받을 휴대폰 번호</label>
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${c.phone}">
+        <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+      <div class="field"><label for="inqTime">통화 희망 시간</label>
+        <select id="inqTime">${timeOpts}</select></div>
+      <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
+        <textarea id="inqBody" rows="4" placeholder="예) 어머니가 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
+        <p class="err">문의 내용을 입력해 주세요</p></div>
+      <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
+        <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
+        <span>연락을 위한 개인정보 수집에 동의해요
+          <small>이름·휴대폰 번호는 문의 확인과 대표님 전화에만 사용합니다</small></span>
+      </button>
+      <button class="btn" type="button" id="inqSubmit">문의 남기기</button>
+      <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.</p>
+    </div>`;
+
+  const done = `
+    <div id="inqDone" ${c.done ? '' : 'hidden'}>
+      <div class="inq-done">
+        <div class="mark">${icon('check-lg', { size: 30, stroke: 2.6 })}</div>
+        <h3>문의를 남겼어요</h3>
+        <p>${c.type}${teacher ? ` · ${teacher.name} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${c.lastId}` : ''}</p>
+        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오로 바로 문의하기</a>
+        <button class="btn line" type="button" data-act="inqAgain" style="margin-top:9px">문의 내용 수정하기</button>
+      </div>
+    </div>`;
+
+  return `
+  <div class="topbar">
+    <span class="ttl">상담</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
+  </div>
+
+  <div class="chat-sec">
+    <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
+    ${chatBlock}
+    <p class="notice" style="margin-top:12px">예약 확정 전에는 카카오 채널과 전화 문의 남기기로 먼저 물어보세요. 예약 확정 후에는 이곳에서 담당 선생님과 1:1 채팅을 할 수 있어요.</p>
+  </div>
+
+  <div class="sec-head" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
+  <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
+    <p class="k-eyebrow">가장 빠른 문의</p>
+    <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>
+    <p>가격·지역·예약 가능 여부, 어떤 재활이 맞는지까지 편하게 물어보세요. 선생님이 여럿이어도 고객센터 문의 창구는 이곳 하나로 모입니다.</p>
+    <span class="k-btn">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의하기</span>
+    <p style="margin:10px 0 0;font-size:.75rem;font-weight:700;color:#4D4300;text-align:center">공식 채널 ${BRAND.kakaoId}</p>
+  </a>
+
+  <div class="callback-note">
+    <span class="ic">${icon('phone', { size: 20, stroke: 2 })}</span>
+    <div><b>전화 상담은 운영하지 않아요</b>
+    <p>대신 아래에 문의를 남겨 주시면, 대표님이 내용을 확인한 뒤 남겨주신 번호로 직접 전화드립니다.</p></div>
+  </div>
+
+  <div class="pad" style="padding-top:6px">
+    <div class="sec" id="inquiry">
+      <div class="sec-head"><div><h3>문의 남기기</h3><p>대표님이 확인 후 전화드릴게요</p></div></div>
+      ${form}
+      ${done}
+    </div>
+    <div class="sec" id="faq">
+      <div class="sec-head"><div><h3>자주 묻는 질문</h3></div></div>
+      <div class="faq">
+        ${FAQ.map((f) => `<details><summary>${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><p>${f.a}</p></details>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+export function mount(el, ctx) {
+  const c = ctx.state.consult;
+
+  el.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.id === 'inqName') c.name = t.value;
+    else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
+    else if (t.id === 'inqBody') c.body = t.value;
+  });
+  el.addEventListener('change', (e) => {
+    if (e.target.id === 'inqTime') c.time = e.target.value;
+  });
+
+  const validate = (wrapId, inputId, test) => {
+    const w = el.querySelector(`#${wrapId}`); const i = el.querySelector(`#${inputId}`);
+    if (!w || !i) return true;
+    const ok = test(i.value.trim());
+    w.classList.toggle('invalid', !ok);
+    return ok;
+  };
+
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (b) {
+      const a = b.dataset.act;
+      if (a === 'noti') ctx.toast('새 알림이 없어요');
+      else if (a === 'openchat') ctx.go('chat', { push: true });
+      else if (a === 'toInquiry') {
+        const t = el.querySelector('#inquiry');
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (a === 'clear-teacher') {
+        c.teacherId = null; ctx.toast('특정 선생님 지정을 해제했어요'); ctx.rerender();
+      } else if (a === 'inqAgain') {
+        c.done = false; ctx.save(); ctx.rerender();
+      }
+      return;
+    }
+    const type = e.target.closest('[data-inq-type]');
+    if (type) { c.type = type.dataset.inqType; ctx.rerender(); return; }
+    const agree = e.target.closest('#inqAgree');
+    if (agree) {
+      c.agree = !c.agree;
+      agree.setAttribute('aria-pressed', String(c.agree));
+      return;
+    }
+    if (e.target.closest('#inqSubmit')) {
+      if (ctx.state._inqBusy) return;
+      const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
+      const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
+      const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
+      if (!okName || !okPhone || !okBody) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
+      if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
+      const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${c.body.trim()}`;
+      const payload = {
+        name: c.name.trim().slice(0, 40), phone: digits(c.phone),
+        region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
+        passId: 'consult', passName: '전화 문의', field: c.type.slice(0, 80), note: bodyText.slice(0, 300),
+        localNo: '', source: 'consult',
+      };
+      ctx.state._inqBusy = true;
+      const btn = e.target.closest('#inqSubmit');
+      if (btn) { btn.disabled = true; btn.textContent = '문의 보내는 중…'; }
+      api.intakeBooking(payload).then((d) => {
+        ctx.state._inqBusy = false;
+        c.done = true; c.lastId = (d && d.id) || '';
+        ctx.save();
+        ctx.toast('문의를 남겼어요. 대표님이 확인 후 전화드려요');
+        ctx.rerender();
+        const t = document.getElementById('inquiry');
+        if (t) t.scrollIntoView({ block: 'start' });
+      }).catch((err) => {
+        ctx.state._inqBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = '문의 남기기'; }
+        const code = (err && err.code) || '';
+        if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');
+        else if (code === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');
+        else if (code === 'name_required') ctx.toast('이름을 2자 이상 입력해 주세요');
+        else ctx.toast('문의를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
+      });
+    }
+  });
+}

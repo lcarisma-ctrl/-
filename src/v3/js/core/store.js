@@ -1,0 +1,199 @@
+// 똑똑쌤 v3 — 실제 데이터 저장(localStorage) · 예약/이용권 모델
+//   예약 상태값: none → requested → confirmed (선생님·관리자 앱과 같은 기준값)
+import { digits, normPhone } from './auth.js';
+
+export const V3_STATE_KEY = 'ttokttok_v3_state_v1';
+export const PENDING_PAY_KEY = 'ttokttok_v3_pending_pay_v1';
+export const CHAT_KEY = 'ttokttok_chat_v1';
+
+export const pad2 = (n) => (n < 10 ? '0' : '') + n;
+
+export function isoToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+export function dateFromIso(iso) {
+  const p = String(iso || '').split('-').map(Number);
+  if (p.length !== 3 || !p[0]) return null;
+  return new Date(p[0], p[1] - 1, p[2], 12, 0, 0, 0);
+}
+export function isoOfOffset(idx) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + Number(idx || 0));
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+export function offsetOfIso(iso) {
+  const d = dateFromIso(iso);
+  if (!d) return null;
+  const t = new Date();
+  t.setHours(12, 0, 0, 0);
+  return Math.round((d.getTime() - t.getTime()) / 86400000);
+}
+export function expiryIso(fromIso, days = 90) {
+  const d = dateFromIso(fromIso) || new Date();
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+/* 상품(화면 id) ↔ 결제 passId (relay PAY_PASSES: p1 90,000 / p10 900,000) */
+export const PLAN_PASS = { eval: 'eval', once: 'p1', pack: 'p10' };
+export const PASS_PLAN = { eval: 'eval', p1: 'once', p10: 'pack' };
+
+export function genOrderId(existing) {
+  const d = new Date();
+  const head = `TT-${String(d.getFullYear()).slice(2)}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-`;
+  const used = new Set((existing || []).map((b) => String(b && (b.orderId || b.id) || '')));
+  for (let i = 0; i < 200; i += 1) {
+    const oid = head + String(Math.floor(1000 + Math.random() * 9000));
+    if (!used.has(oid)) return oid;
+  }
+  return head + String(Date.now()).slice(-5);
+}
+
+export function mapServerStatus(s) {
+  return ({
+    received: 'requested', contacted: 'requested', assigned: 'requested', rescheduled: 'requested',
+    confirmed: 'confirmed', canceled: 'canceled', cancel: 'canceled',
+    done: 'completed', completed: 'completed', no_show: 'noshow',
+  })[String(s || '')] || '';
+}
+
+/* ---------- v3 상태 저장/복원 ---------- */
+export function loadV3State() {
+  try {
+    const raw = localStorage.getItem(V3_STATE_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && typeof o === 'object') ? o : null;
+  } catch (_) { return null; }
+}
+
+export function saveV3State(state) {
+  try {
+    const out = {
+      v: 1,
+      savedAt: new Date().toISOString(),
+      favs: Array.from(state.favs || []),
+      homeRegion: state.homeRegion,
+      find: state.find,
+      reservation: state.reservation,
+      bookings: state.bookings || [],
+      passes: state.passes || [],
+      points: state.points || 0,
+      evalUsed: !!state.evalUsed,
+      chat: state.chat,
+      tools: state.tools,
+      consult: state.consult,
+      regionNotice: state.regionNotice || [],
+    };
+    localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
+    return true;
+  } catch (_) { return false; }
+}
+
+export function loadPendingPay() {
+  try {
+    const raw = sessionStorage.getItem(PENDING_PAY_KEY) || localStorage.getItem(PENDING_PAY_KEY);
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && o.orderId) ? o : null;
+  } catch (_) { return null; }
+}
+export function savePendingPay(p) {
+  try { sessionStorage.setItem(PENDING_PAY_KEY, JSON.stringify(p)); } catch (_) {}
+  try { localStorage.setItem(PENDING_PAY_KEY, JSON.stringify(p)); } catch (_) {}
+}
+export function clearPendingPay() {
+  try { sessionStorage.removeItem(PENDING_PAY_KEY); } catch (_) {}
+  try { localStorage.removeItem(PENDING_PAY_KEY); } catch (_) {}
+}
+
+/* ---------- 채팅 저장 (v158과 같은 키·같은 모양) ---------- */
+export function loadChatStore() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CHAT_KEY) || '{}');
+    return (o && typeof o === 'object') ? o : {};
+  } catch (_) { return {}; }
+}
+export function saveChatStore(store) {
+  try { localStorage.setItem(CHAT_KEY, JSON.stringify(store || {})); return true; } catch (_) { return false; }
+}
+
+/* ---------- 이용권 ---------- */
+export function addPass(state, passId, orderId, amount) {
+  const today = isoToday();
+  const isPack = passId === 'p10';
+  const pass = {
+    id: `pass-${orderId || Date.now()}`,
+    passId: isPack ? 'p10' : 'p1',
+    name: isPack ? '10회 이용권' : '방문 재활 1회',
+    total: isPack ? 10 : 1,
+    remaining: isPack ? 10 : 1,
+    purchased: today,
+    expire: expiryIso(today, 90),
+    amount: Number(amount) || (isPack ? 900000 : 90000),
+    status: 'active',
+  };
+  state.passes = [pass, ...(state.passes || [])];
+  return pass;
+}
+
+export function remainingSessions(state) {
+  return (state.passes || []).reduce((n, p) => n + (p && p.status === 'active' && Number(p.remaining) > 0 ? Number(p.remaining) : 0), 0);
+}
+
+/* ---------- 예약 ---------- */
+export function makeBooking(partial) {
+  const b = Object.assign({
+    id: '', serverId: '', orderId: '', status: 'requested',
+    partnerId: 'A', planId: 'eval', dateIso: '', time: '',
+    name: '', phone: '', addr: '', memo: '', pay: '카드 결제',
+    amount: 0, paymentStatus: '', receiptUrl: '', method: '', approvedAt: '',
+    createdAt: new Date().toISOString(), updatedAt: '',
+  }, partial || {});
+  b.phone = normPhone(b.phone || '') || digits(b.phone || '');
+  return b;
+}
+
+export function activeBooking(state) {
+  const r = state.reservation || {};
+  if (!r.id) return null;
+  return (state.bookings || []).find((b) => b.id === r.id) || null;
+}
+
+export function upsertBooking(state, booking) {
+  const list = state.bookings || (state.bookings = []);
+  const i = list.findIndex((b) => b && (b.id === booking.id || (booking.serverId && b.serverId === booking.serverId)));
+  if (i >= 0) list[i] = Object.assign({}, list[i], booking);
+  else list.unshift(booking);
+  return i >= 0 ? list[i] : booking;
+}
+
+/* 서버 /api/intake/mine 응답을 v3 상태에 반영 (로그인 세션 필요) */
+export function applyMine(state, items, freeEvalUsed) {
+  let updated = 0;
+  if (freeEvalUsed === true) state.evalUsed = true;
+  if (!Array.isArray(items)) return updated;
+  items.forEach((it) => {
+    if (!it || it.kind !== 'booking') return;
+    if (it.passId === 'consult') return; // 전화 문의 남기기는 예약이 아니다
+    const list = state.bookings || [];
+    const b = list.find((x) => x && ((it.id && x.serverId === it.id) || (it.localNo && x.id === it.localNo) || (it.localNo && x.orderId === it.localNo)));
+    if (!b) return;
+    const before = `${b.status}|${b.dateIso || ''}|${b.time || ''}`;
+    b.serverId = it.id || b.serverId;
+    b.serverStatus = it.status || '';
+    const mapped = mapServerStatus(it.status);
+    if (mapped && mapped !== b.status) b.status = mapped;
+    if (it.date && String(it.date).slice(0, 10) !== b.dateIso) b.dateIso = String(it.date).slice(0, 10);
+    if (it.time && it.time !== b.time) b.time = it.time;
+    if (it.paymentStatus && !b.paymentStatus) b.paymentStatus = it.paymentStatus;
+    b.updatedAt = it.updatedAt || it.receivedAt || b.updatedAt || '';
+    if (before !== `${b.status}|${b.dateIso || ''}|${b.time || ''}`) updated += 1;
+  });
+  const r = state.reservation || {};
+  const cur = (state.bookings || []).find((b) => b && b.id === r.id);
+  if (cur) state.reservation = Object.assign({}, r, cur);
+  return updated;
+}

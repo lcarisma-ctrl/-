@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko" data-font-scale="sm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
+  <meta name="app-version" content="v159">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="똑똑쌤">
+  <meta name="format-detection" content="telephone=no">
+  <title>똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요</title>
+  <link rel="icon" type="image/png" href="assets/logo-180.png">
+  <link rel="apple-touch-icon" href="assets/logo-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PretendardVariable.woff2" crossorigin>
+  <style>/*__V3_CSS__*/</style>
+  <script>
+    // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
+    try {
+      var fs = localStorage.getItem('ttokttok.fontScale');
+      document.documentElement.setAttribute('data-font-scale', (fs === 'sm' || fs === 'md' || fs === 'lg') ? fs : 'sm');
+    } catch (e) { document.documentElement.setAttribute('data-font-scale', 'sm'); }
+  </script>
+</head>
+<body>
+  <div class="stage">
+    <aside class="stage__copy" aria-hidden="true">
+      <div class="stage__brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>
+      <span class="stage__eyebrow">똑똑쌤 · 방문 재활 예약</span>
+      <h1 class="stage__title">하단 5탭(홈·찾기·기록·상담·마이)과<br><em>상세·예약·채팅</em> 화면으로<br>다시 짰어요</h1>
+      <p class="stage__lead">상담은 카카오 채널 기본·전화 문의 남기기·예약 확정 후 선생님 1:1 채팅으로 나눴어요. 예약은 실제로 서버에 저장되고, 토스페이먼츠로 결제해요.</p>
+      <ul class="stage__points">
+        <li>홈 — 사진 우선 히어로 · 6가지 재활 상태 타일 · 1분 자가 측정 2종(파스텔 블루·민트)</li>
+        <li>기록 탭 — 평가 → 회차 기록 → 재평가 → 보호자 리포트 타임라인</li>
+        <li>상담 탭 — 카카오 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 채팅 열림</li>
+        <li>예약 2단계 — 선생님·상품·날짜·시간 → 방문 정보 확인 → 토스페이먼츠 결제 · 예약 요청</li>
+      </ul>
+      <div class="stage__steps" id="stageSteps">
+        <span class="stage__step is-on" data-step="home"><i>01</i>홈</span>
+        <span class="stage__step" data-step="find"><i>02</i>찾기·상세</span>
+        <span class="stage__step" data-step="records"><i>03</i>기록</span>
+        <span class="stage__step" data-step="consult"><i>04</i>상담</span>
+        <span class="stage__step" data-step="booking"><i>05</i>예약</span>
+        <span class="stage__step" data-step="my"><i>06</i>마이</span>
+      </div>
+      <p class="stage__foot">선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. 선생님·관리자 앱은 <a href="ops.html" style="color:#1B64DA;font-weight:700;text-decoration:underline">선생님·운영 콘솔</a>에서 이어집니다.</p>
+    </aside>
+
+    <div class="phone">
+      <div class="app" id="app" data-reservation-status="none">
+        <div class="app__scroll" id="scroll">
+          <main class="app__screen" id="screen"></main>
+        </div>
+        <div class="fixed-layer" id="fixed"></div>
+        <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴"></nav>
+        <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+          <div class="sheet-dim" id="sheetDim"></div>
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+            <div class="grab" aria-hidden="true"></div>
+            <div class="sheet-head">
+              <h3 id="sheetTitle"></h3>
+              <button class="iconbtn" id="sheetClose" type="button" aria-label="닫기"></button>
+            </div>
+            <div class="sheet-body" id="sheetBody"></div>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>/*__V3_JS__*/</script>
+</body>
+</html>

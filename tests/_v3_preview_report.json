@@ -1,0 +1,47 @@
+{
+ "url": "https://49-247-132-133.sslip.io/ttokttok-next-v2/",
+ "console_errors": [],
+ "page_errors": [],
+ "failed_requests": [],
+ "http_errors": [],
+ "routes": {
+  "find": {
+   "doc": 390,
+   "iw": 390
+  },
+  "detail/A": {
+   "doc": 390,
+   "iw": 390
+  },
+  "booking": {
+   "doc": 390,
+   "iw": 390
+  },
+  "consult": {
+   "doc": 390,
+   "iw": 390
+  },
+  "records": {
+   "doc": 390,
+   "iw": 390
+  },
+  "my": {
+   "doc": 390,
+   "iw": 390
+  }
+ },
+ "status": 200,
+ "content_type": "text/html; charset=utf-8",
+ "title": "똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요",
+ "version": "v159",
+ "tabbar": [
+  "홈",
+  "찾기",
+  "기록",
+  "상담",
+  "마이"
+ ],
+ "ops_status": 200,
+ "ops_has_partner": true,
+ "ok": true
+}

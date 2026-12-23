@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v156 · 시연용 미리보기(demo.html) 생성기.
 
-공개 index.html 의 __TT_DEVTOOLS__ 보안 가드는 그대로 두고, 그 파일을 복사해
+공개 ops.html(v158 선생님·관리자 앱)의 __TT_DEVTOOLS__ 보안 가드는 그대로 두고, 그 파일을 복사해
 맨 앞에 시연 가드(결제·문자·알림톡·sslip.io 외부 전송 강제 차단 + 상단 배지 +
 고객/선생님/관리자 바로 보기 스위치)를 끼워 넣은 별도 정적 파일을 만든다.
 
@@ -10,7 +10,7 @@
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
-src = (ROOT / "index.html").read_text(encoding="utf-8")
+src = (ROOT / "ops.html").read_text(encoding="utf-8")
 
 BAR = '''<style id="demo156Style">
 #demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#14213D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}

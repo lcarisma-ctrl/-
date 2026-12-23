@@ -1,0 +1,448 @@
+// 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
+// 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
+import { icon } from './icons.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND } from './data.js';
+import * as sheets from './sheets.js';
+import * as Home from './screens/home.js';
+import * as Find from './screens/find.js';
+import * as Detail from './screens/detail.js';
+import * as Booking from './screens/booking.js';
+import * as Done from './screens/done.js';
+import * as Consult from './screens/consult.js';
+import * as Records from './screens/records.js';
+import * as My from './screens/my.js';
+import * as Chat from './screens/chat.js';
+import { api } from './core/api.js';
+import * as auth from './core/auth.js';
+import * as store from './core/store.js';
+import * as pay from './core/pay.js';
+
+const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
+const TABS = ['home', 'find', 'records', 'consult', 'my'];
+const TAB_LABEL = { home: '홈', find: '찾기', records: '기록', consult: '상담', my: '마이' };
+const TAB_ICON = { home: 'home', find: 'users', records: 'activity', consult: 'chat', my: 'user' };
+const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', my: 'my', booking: null, done: null };
+const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
+const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
+
+const FONT_KEY = 'ttokttok.fontScale';
+const FONT_VALUES = ['sm', 'md', 'lg'];
+
+const app = document.getElementById('app');
+const scrollEl = document.getElementById('scroll');
+const screenEl = document.getElementById('screen');
+const fixedEl = document.getElementById('fixed');
+const tabbar = document.getElementById('tabbar');
+const toastEl = document.getElementById('toast');
+
+const freshBooking = () => ({
+  step: 1, partnerId: 'A', product: 'eval', dateIso: '', time: null,
+  name: '', phone: '', addr: '', memo: '', pay: '토스페이먼츠', agree: false,
+});
+
+const state = {
+  favs: new Set(),
+  homeRegion: 'ilsandong',
+  find: { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', sort: 'recommend', favOnly: false },
+  booking: freshBooking(),
+  // 예약 상태값 (none / requested / confirmed) — 선생님·관리자 앱과 공유하는 기준값
+  reservation: { id: '', status: 'none', partnerId: null, planId: null, dateIso: '', time: '', name: '', phone: '', addr: '', memo: '', pay: '' },
+  bookings: [],
+  passes: [],
+  points: 0,
+  evalUsed: false,
+  chat: { messages: [] },
+  tools: { fall: null, chair: null },
+  consult: { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' },
+  regionNotice: [],
+  profileName: '',
+  payReturn: null,
+};
+
+let stack = [];
+let currentRoute = null;
+let currentName = 'home';
+let lastHash = null;
+let pendingAnchor = null;
+let leaveHooks = [];
+let toastTimer = null;
+
+/* ---------- 글자 크기 (루트 폰트 스케일) ---------- */
+function currentFontScale() {
+  const v = document.documentElement.getAttribute('data-font-scale');
+  return FONT_VALUES.includes(v) ? v : 'sm';
+}
+function applyFontScale(v) {
+  const val = FONT_VALUES.includes(v) ? v : 'sm';
+  document.documentElement.setAttribute('data-font-scale', val);
+  try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
+  return val;
+}
+
+/* ---------- 탭바 ---------- */
+tabbar.innerHTML = TABS.map((id) => `
+  <button class="tab" type="button" role="tab" data-tab="${id}" aria-label="${TAB_LABEL[id]}" aria-selected="false">
+    ${icon(TAB_ICON[id], { size: 24, stroke: 2 })}<span>${TAB_LABEL[id]}</span>
+  </button>`).join('');
+
+/* ---------- 날짜 ---------- */
+function dateAt(idx) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + idx);
+  return d;
+}
+function dateLabel(idx) {
+  if (idx === null || idx === undefined || idx === '') return '';
+  const d = dateAt(Number(idx));
+  const pre = Number(idx) === 0 ? '오늘' : Number(idx) === 1 ? '내일' : Number(idx) === 2 ? '모레' : '';
+  return `${pre ? `${pre} ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일 (${DAY_KO[d.getDay()]})`;
+}
+function dateLabelIso(iso) {
+  const off = store.offsetOfIso(iso);
+  if (off === null) return '';
+  return dateLabel(off);
+}
+function dayName(idx) { return DAY_KO[dateAt(idx).getDay()]; }
+
+/* ---------- 선생님 호칭 (중복 '선생님' 방지) ---------- */
+function hasBatchim(s) {
+  const t = String(s || '').trim();
+  if (!t) return false;
+  const c = t.charCodeAt(t.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;
+  return (c - 0xAC00) % 28 !== 0;
+}
+/* '파트너 선생님 A' → '파트너 선생님 A' (이미 '선생님'이 있으면 그대로) */
+function teacherLabel(p) {
+  const n = String((p && p.name) || '').trim();
+  if (!n) return '담당 선생님';
+  return n.includes('선생님') ? n : `${n} 선생님`;
+}
+/* 주어형: '파트너 선생님 A가' / '김하늘 선생님이' */
+function teacherSubject(p) {
+  const n = String((p && p.name) || '').trim();
+  const label = teacherLabel(p);
+  if (n.includes('선생님')) return label + (hasBatchim(n) ? '이' : '가');
+  return label + '이';
+}
+/* '…과/와' */
+function teacherAnd(p) {
+  const label = teacherLabel(p);
+  const last = label.slice(-1);
+  return label + (hasBatchim(last) ? '과' : '와');
+}
+
+/* ---------- ctx ---------- */
+const ctx = {
+  state,
+  sheets,
+  go(route, opts = {}) {
+    if (opts.push && currentRoute) stack.push(currentRoute);
+    pendingAnchor = opts.anchor || null;
+    const target = `#/${route}`;
+    if (location.hash === target) render();
+    else location.hash = target;
+  },
+  back(fallback = 'home') {
+    const prev = stack.pop();
+    location.hash = `#/${prev || fallback}`;
+  },
+  toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+  },
+  setFixed(html) { fixedEl.innerHTML = html; },
+  rerender() { render(); },
+  save() { return store.saveV3State(state); },
+  region(id) { return REGIONS.find((x) => x.id === id) || REGIONS[0]; },
+  regionShort(id) { const r = REGIONS.find((x) => x.id === id); return r ? r.short : ''; },
+  partner(id) { return PARTNERS.find((p) => p.id === id) || PARTNERS[0]; },
+  plan(id) { return PLANS.find((p) => p.id === id) || PLANS[0]; },
+  dateLabel,
+  dateLabelIso,
+  isoOf(idx) { return store.isoOfOffset(idx); },
+  offsetOf(iso) { return store.offsetOfIso(iso); },
+  teacherLabel,
+  teacherSubject,
+  teacherAnd,
+  reservationStatus() { return reservationStatusOf(state.reservation.status); },
+  chatOpen() { return reservationStatusOf(state.reservation.status).chatOpen; },
+  setReservationStatus(id) {
+    if (!RESERVATION_STATUS[id]) return false;
+    state.reservation.status = id;
+    app.dataset.reservationStatus = id;
+    const cur = (state.bookings || []).find((b) => b.id === state.reservation.id);
+    if (cur) cur.status = id;
+    ctx.save();
+    return true;
+  },
+  /* 로그인 상태 */
+  user() {
+    const s = auth.currentSession();
+    if (!s) return { loggedIn: false, phone: '', name: '', masked: '' };
+    const phone = auth.normPhone(s.phone || '');
+    const name = state.profileName || (auth.readSignup() || {}).name || '회원';
+    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || '') };
+  },
+  logout() {
+    auth.logout();
+    state.profileName = '';
+    ctx.save();
+  },
+  /* 내 예약 상태를 서버와 맞춘다 (로그인 필요) */
+  syncMine(manual) {
+    const tok = auth.sessionToken();
+    const ph = auth.sessionPhone();
+    if (!tok || !ph) {
+      if (manual) ctx.toast('로그인하면 예약 확정 상태를 확인할 수 있어요');
+      return Promise.resolve({ ok: false, reason: 'guest' });
+    }
+    return api.intakeMine(tok, ph).then((d) => {
+      const updated = store.applyMine(state, d.items || [], d.freeEvalUsed === true);
+      ctx.save();
+      if (updated) render();
+      if (manual) ctx.toast(updated ? '예약 상태를 최신으로 맞췄어요' : '새로 바뀐 예약 상태가 없어요');
+      return { ok: true, updated, count: (d.items || []).length };
+    }).catch((err) => {
+      if (manual) ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약 상태를 불러오지 못했어요');
+      return { ok: false, error: (err && err.code) || 'network' };
+    });
+  },
+  fontScale: currentFontScale,
+  setFontScale(v) { return applyFontScale(v); },
+  onLeave(fn) { leaveHooks.push(fn); },
+};
+
+/* ---------- 라우터 ---------- */
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const path = raw.split('?')[0];
+  const parts = path.split('/').filter(Boolean);
+  const name = SCREENS[parts[0]] ? parts[0] : 'home';
+  return { name, param: parts[1] ? decodeURIComponent(parts[1]) : null, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
+}
+
+function render() {
+  leaveHooks.forEach((fn) => { try { fn(); } catch (_) {} });
+  leaveHooks = [];
+  const sameRoute = location.hash === lastHash;
+  lastHash = location.hash;
+  if (!sameRoute && sheets.isOpen()) sheets.closeSheet(true);
+
+  const { name, param, sub } = parseHash();
+  const mod = SCREENS[name];
+  currentName = name;
+
+  if (name === 'booking' && param) {
+    if (!sameRoute || state.booking.partnerId !== param) {
+      state.booking.partnerId = param;
+      state.booking.step = 1;
+      state.booking.agree = false;
+    }
+  }
+  if (name === 'detail' && param) {
+    // 상세 진입 시 상담 맥락(특정 선생님)을 기록
+    state.consult.teacherId = param;
+  }
+  if (name === 'consult' && sub === 'inquiry') {
+    state.consult.done = state.consult.done && state.consult.keepDone ? state.consult.done : state.consult.done;
+  }
+
+  fixedEl.innerHTML = '';
+  app.dataset.screen = name;
+  app.dataset.reservationStatus = state.reservation.status;
+  app.classList.toggle('no-tabbar', STACK.has(name));
+  app.classList.toggle('has-actbar', name === 'detail' || name === 'booking' || name === 'chat');
+
+  const activeTab = TAB_OF[name];
+  tabbar.classList.toggle('on', !STACK.has(name));
+  tabbar.querySelectorAll('.tab').forEach((t) => {
+    const on = t.dataset.tab === activeTab;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+
+  document.querySelectorAll('#stageSteps .stage__step').forEach((s) => {
+    s.classList.toggle('is-on', s.dataset.step === STAGE_STEP[name]);
+  });
+
+  document.title = mod.title || '똑똑쌤';
+
+  screenEl.innerHTML = '';
+  const host = document.createElement('div');
+  host.className = 'screen';
+  host.dataset.screen = name;
+  host.innerHTML = mod.html(ctx, param);
+  screenEl.appendChild(host);
+  scrollEl.scrollTop = 0;
+
+  currentRoute = param ? `${name}/${param}` : name;
+  mod.mount?.(host, ctx, param);
+
+  if (pendingAnchor) {
+    const anchor = pendingAnchor;
+    pendingAnchor = null;
+    requestAnimationFrame(() => {
+      const target = document.getElementById(anchor);
+      if (target) target.scrollIntoView({ block: 'start' });
+    });
+  }
+}
+
+/* ---------- 탭바 클릭 ---------- */
+tabbar.addEventListener('click', (e) => {
+  const t = e.target.closest('.tab');
+  if (!t) return;
+  const tab = t.dataset.tab;
+  if (TAB_OF[currentName] === tab && currentName !== 'detail') {
+    scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  stack = [];
+  ctx.go(tab);
+});
+
+/* ---------- 키보드 ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sheets.isOpen()) sheets.closeSheet();
+});
+
+/* ---------- 상태 불러오기/저장 (기기에 실제 저장 · 새로고침 유지) ---------- */
+function loadSaved() {
+  const s = store.loadV3State();
+  if (!s) return;
+  try {
+    if (Array.isArray(s.favs)) state.favs = new Set(s.favs);
+    if (s.homeRegion) state.homeRegion = s.homeRegion;
+    if (s.find && typeof s.find === 'object') state.find = Object.assign(state.find, s.find);
+    if (s.reservation && RESERVATION_STATUS[s.reservation.status]) state.reservation = Object.assign(state.reservation, s.reservation);
+    if (Array.isArray(s.bookings)) state.bookings = s.bookings;
+    if (Array.isArray(s.passes)) state.passes = s.passes;
+    state.points = Number(s.points) || 0;
+    state.evalUsed = !!s.evalUsed;
+    if (s.chat && Array.isArray(s.chat.messages)) state.chat = { messages: s.chat.messages };
+    if (s.tools) state.tools = Object.assign(state.tools, s.tools);
+    if (s.consult) state.consult = Object.assign(state.consult, s.consult);
+    if (Array.isArray(s.regionNotice)) state.regionNotice = s.regionNotice;
+    if (s.profileName) state.profileName = s.profileName;
+  } catch (_) {}
+}
+
+/* ---------- 토스 결제 복귀 처리 (?payment=success|fail) ---------- */
+function cleanPayQuery() {
+  try {
+    const keep = location.hash || '#/home';
+    history.replaceState(null, '', location.pathname + keep);
+  } catch (_) {}
+}
+
+function restoreBookingFromPending(p) {
+  if (!p) return;
+  state.booking = {
+    step: 2, partnerId: p.partnerId || 'A', product: p.planId || 'once',
+    dateIso: p.dateIso || '', time: p.time || '',
+    name: p.name || '', phone: p.phone || '', addr: p.addr || '', memo: p.memo || '',
+    pay: '토스페이먼츠', agree: true,
+  };
+}
+
+function handlePayReturn() {
+  const ps = new URLSearchParams(location.search);
+  const res = ps.get('payment');
+  if (res !== 'success' && res !== 'fail') return false;
+  const paymentKey = ps.get('paymentKey') || '';
+  const orderId = ps.get('orderId') || '';
+  const amount = Number(ps.get('amount') || 0);
+  const code = ps.get('code') || '';
+  const message = ps.get('message') || '';
+  cleanPayQuery();
+
+  const pending = store.loadPendingPay();
+  if (!pending || (orderId && pending.orderId && String(orderId) !== String(pending.orderId))) {
+    state.payReturn = { type: 'stale', title: '결제 요청 정보를 찾지 못했어요.', body: '결제가 완료됐다면 예약 내역을 확인하거나 카카오 채널로 문의해 주세요.' };
+    location.hash = '#/done';
+    return true;
+  }
+  if (res === 'fail') {
+    store.clearPendingPay();
+    restoreBookingFromPending(pending);
+    state.payReturn = { type: 'fail', code, message: code ? `${message || '결제가 취소되었거나 실패했어요.'} (${code})` : (message || '결제가 취소되었거나 실패했어요.') };
+    location.hash = '#/booking';
+    setTimeout(() => ctx.toast('결제가 취소되었어요. 다시 시도할 수 있어요.'), 60);
+    return true;
+  }
+  if (!paymentKey || !orderId || !(amount > 0) || Number(pending.amount) !== amount) {
+    store.clearPendingPay();
+    restoreBookingFromPending(pending);
+    state.payReturn = { type: 'mismatch', code: 'amount_mismatch', message: `결제 요청 금액과 돌아온 금액이 달라 확정하지 않았어요. (요청 ${Number(pending.amount || 0).toLocaleString('ko-KR')}원 · 돌아온 금액 ${amount.toLocaleString('ko-KR')}원)` };
+    location.hash = '#/booking';
+    return true;
+  }
+
+  // 승인 확인 — 서버(/api/pay/confirm)가 토스에 승인 요청 후 예약 행까지 만든다.
+  state.payReturn = { type: 'confirming', orderId };
+  app.dataset.payPhase = 'confirming';
+  pay.PAY.confirm({ paymentKey, orderId, amount }).then((r) => {
+    if (!r || r.ok !== true || r.status !== 'DONE') { const e = new Error('toss_error'); e.code = 'toss_error'; throw e; }
+    const paidAmount = Number(r.amount) || amount;
+    const booking = store.makeBooking({
+      id: pending.localNo || orderId, orderId, serverId: r.intakeId || '',
+      status: 'requested', partnerId: pending.partnerId || 'A', planId: pending.planId || 'once',
+      dateIso: pending.dateIso, time: pending.time, name: pending.name, phone: pending.phone,
+      addr: pending.addr, memo: pending.memo, pay: '토스페이먼츠', amount: paidAmount,
+      paymentStatus: 'paid', receiptUrl: r.receiptUrl || '', method: r.method || '', approvedAt: r.approvedAt || '',
+    });
+    store.upsertBooking(state, booking);
+    state.reservation = Object.assign({}, booking);
+    store.addPass(state, pending.passId, orderId, paidAmount);
+    state.booking = freshBooking();
+    state.payReturn = null;
+    store.clearPendingPay();
+    ctx.save();
+    app.dataset.payPhase = 'done';
+    location.hash = '#/done';
+    setTimeout(() => ctx.toast('결제가 완료되고 예약 요청을 보냈어요'), 80);
+  }).catch((err) => {
+    const e = err || {};
+    const c = String(e.code || '');
+    restoreBookingFromPending(pending);
+    state.payReturn = { type: c === 'amount_mismatch' ? 'mismatch' : (c === 'toss_timeout' || c === 'timeout' || c === 'confirm_timeout' || c === 'network' ? 'timeout' : 'confirm_failed'), code: c, message: pay.payErrorText(e), orderId };
+    app.dataset.payPhase = 'confirm_failed';
+    location.hash = '#/booking';
+    ctx.save();
+    setTimeout(() => ctx.toast(state.payReturn.message), 80);
+  });
+  return true;
+}
+
+/* ---------- 시작 ---------- */
+loadSaved();
+applyFontScale(currentFontScale());
+window.addEventListener('hashchange', render);
+if (!location.hash) history.replaceState(null, '', '#/home');
+window.addEventListener('popstate', () => { setTimeout(render, 0); });
+render();
+const payHandled = handlePayReturn();
+if (payHandled && !location.hash) location.hash = '#/home';
+// 로그인 세션이 있으면 내 예약 상태를 서버와 맞춘다 (조용히)
+if (auth.sessionToken() && auth.sessionPhone()) setTimeout(() => { ctx.syncMine(false); }, 300);
+window.addEventListener('load', () => { if (auth.sessionToken()) setTimeout(() => ctx.syncMine(false), 400); });
+
+// 바깥(검증·선생님/관리자 연동)에서 읽을 수 있는 상태 조회 창구
+window.__ttokttok = {
+  state,
+  reservationStatus: () => state.reservation.status,
+  statusLabels: Object.fromEntries(Object.values(RESERVATION_STATUS).map((s) => [s.id, s.label])),
+  syncMine: (m) => ctx.syncMine(m),
+  user: () => ctx.user(),
+  payConfig: pay.TT_PAY_CONFIG,
+  payIsLive: pay.payIsLive,
+  allowedPass: pay.payAllowedPass,
+  apiBase: 'https://49-247-132-133.sslip.io',
+  opsUrl: 'ops.html',
+  version: 'v159',
+  brand: BRAND,
+};

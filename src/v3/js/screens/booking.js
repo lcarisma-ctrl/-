@@ -1,0 +1,394 @@
+import { icon, bustSVG } from '../icons.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel } from '../data.js';
+import { api } from '../core/api.js';
+import * as store from '../core/store.js';
+import * as pay from '../core/pay.js';
+import { digits } from '../core/auth.js';
+
+export const title = '예약하기 — 똑똑쌤';
+
+const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
+const planOf = (id) => PLANS.find((p) => p.id === id) || PLANS[0];
+const fmtPhone = (raw) => {
+  const d = digits(raw).slice(0, 11);
+  if (d.length > 7) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+  if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return d;
+};
+
+function dateAtIso(iso) { return store.dateFromIso(iso); }
+function slotTaken(partnerId, iso, time) {
+  const pi = PARTNERS.findIndex((p) => p.id === partnerId);
+  const off = store.offsetOfIso(iso) || 0;
+  const seed = (pi * 7 + off * 13 + TIMES.indexOf(time) * 5) % 9;
+  return seed === 0 || seed === 4;
+}
+
+function progressHTML(step) {
+  return step === 1
+    ? `<span class="pstep on"><i>1</i>선생님·날짜</span><span class="bar"></span><span class="pstep"><i>2</i>정보 확인</span>`
+    : `<span class="pstep done"><i>${icon('check', { size: 13, stroke: 2.6 })}</i>선생님·날짜</span><span class="bar"></span><span class="pstep on"><i>2</i>정보 확인</span>`;
+}
+
+function dateRowHTML(b, ctx) {
+  const p = partnerOf(b.partnerId);
+  let html = '';
+  for (let i = 0; i < 10; i += 1) {
+    const iso = ctx.isoOf(i);
+    const d = dateAtIso(iso);
+    const ok = p.days.includes(d.getDay());
+    const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
+    html += `<button class="date-pick${cls}" type="button" data-iso="${iso}" aria-pressed="${b.dateIso === iso}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${ok ? '예약 가능' : '휴무'}" ${ok ? '' : 'disabled'}>`
+      + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
+      + `<span class="avail">${ok ? '예약 가능' : '휴무'}</span></button>`;
+  }
+  return html;
+}
+
+function timeGridHTML(b) {
+  if (!b.dateIso) return '<p class="notice" style="grid-column:1/-1">날짜를 먼저 골라 주세요.</p>';
+  return TIMES.map((tm) => {
+    const taken = slotTaken(b.partnerId, b.dateIso, tm);
+    return `<button class="time-pick" type="button" data-time="${tm}" aria-pressed="${b.time === tm}" aria-label="${tm}${taken ? ' 마감' : ''}" ${taken ? 'disabled' : ''}>${tm}</button>`;
+  }).join('');
+}
+
+function planListHTML(b) {
+  return PLANS.map((p) => `<button class="plan" type="button" data-plan="${p.id}" aria-pressed="${b.product === p.id}">`
+    + `<span class="check">${icon('check', { size: 13, stroke: 3 })}</span>`
+    + `<span class="body"><span class="name">${p.name}${p.badge ? `<span class="badge ${p.badgeCls}">${p.badge}</span>` : ''}</span>`
+    + `<span class="meta">${p.meta}</span></span>`
+    + `<span class="amt"><b class="${p.free ? 'free' : ''}">${p.price === 0 ? '무료' : `${won(p.price)}원`}</b>`
+    + `${p.note ? `<span>${p.note}</span>` : ''}</span></button>`).join('');
+}
+
+function sumRowsHTML(plan) {
+  return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
+    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.price === 0 ? '<div class="sum-row"><span>첫 방문 평가 혜택</span><b style="color:var(--coral-ink)">무료</b></div>' : '')
+    + `<div class="sum-row total"><span>총 결제 금액</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
+    + '<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일</p>';
+}
+
+function payReturnHTML(ctx) {
+  const r = ctx.state.payReturn;
+  if (!r) return '';
+  if (r.type === 'confirming') {
+    return '<div class="card" id="payReturnBox" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft)"><b style="color:var(--ink-title)">결제를 확인하고 있어요…</b>'
+      + '<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">카드를 닫지 마세요. 잠시만 기다려 주세요.</p></div>';
+  }
+  const title = r.type === 'timeout' ? '결제가 아직 확인되지 않았어요.' : (r.type === 'mismatch' ? '결제 금액을 확인하지 못해 확정하지 않았어요.' : '결제를 마치지 못했어요.');
+  return `<div class="card" id="payReturnBox" role="alert" style="margin-bottom:12px;border:1px solid #F3C9C9;background:#FFF7F7">`
+    + `<b style="color:#B42318">${title}</b>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${r.message || ''}${r.orderId ? `<br>주문번호 ${r.orderId}` : ''}</p>`
+    + '<p style="margin-top:6px;font-size:.82rem;color:var(--sub)">금액이 청구되지 않았거나 자동으로 취소돼요. 다시 시도하거나 고객센터로 문의해 주세요.</p></div>';
+}
+
+function ctaHTML(ctx) {
+  const b = ctx.state.booking;
+  const p = partnerOf(b.partnerId);
+  const plan = planOf(b.product);
+  if (b.step === 1) {
+    const ready = !!b.dateIso && !!b.time;
+    const sum = ready
+      ? `${p.name} · ${plan.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}`
+      : `${p.name} · ${plan.name} · 날짜와 시간을 골라 주세요`;
+    return `<p class="cta-sum">${sum}</p><button class="btn" type="button" id="bookNext" ${ready ? '' : 'disabled'}>다음 단계로</button>`;
+  }
+  const busy = !!ctx.state._payBusy;
+  const label = plan.price === 0 ? '무료 평가 요청하기' : `${won(plan.price)}원 결제하고 예약 요청하기`;
+  return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
+    + `<button class="btn" type="button" id="bookNext" ${b.agree && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
+}
+
+export function html(ctx) {
+  const b = ctx.state.booking;
+  const p = partnerOf(b.partnerId);
+  if (b.step === 2) {
+    const plan = planOf(b.product);
+    return `
+    <div class="topbar">
+      <button class="iconbtn" type="button" data-act="back" aria-label="이전 단계">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+      <span class="ttl">예약하기</span>
+    </div>
+    <div class="pad" style="padding-top:4px">
+      ${payReturnHTML(ctx)}
+      <div class="progress" aria-label="예약 단계 2 / 2">${progressHTML(2)}</div>
+      <div class="book-card">
+        <h3>방문 정보</h3>
+        <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
+        <div class="field" id="fName"><label for="inName">보호자 이름</label>
+          <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${b.name}">
+          <p class="err">이름을 입력해 주세요</p></div>
+        <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
+          <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${b.phone}">
+          <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+        <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
+          <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${b.addr}">
+          <p class="err">방문 주소를 입력해 주세요</p></div>
+        <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
+          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
+      </div>
+      <div class="book-card" id="payCard" ${plan.price === 0 ? 'hidden' : ''}>
+        <h3>결제 수단</h3>
+        <p class="hint">토스페이먼츠 결제창에서 카드·계좌이체·간편결제를 골라요.</p>
+        <div class="card rows" style="margin-top:6px">
+          <div class="row"><span class="k">결제</span><span class="v">토스페이먼츠</span></div>
+          <div class="row"><span class="k">결제 금액</span><span class="v">${won(plan.price)}원 (VAT 포함)</span></div>
+        </div>
+        <p class="notice" style="margin-top:10px">${pay.TT_PAY_BANK_NOTICE}</p>
+      </div>
+      <div class="book-card">
+        <h3>결제 금액</h3>
+        <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan)}</div>
+      </div>
+      <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
+        <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
+        <span>취소·환불 정책을 확인했어요
+          <small>방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
+      </button>
+    </div>`;
+  }
+
+  return `
+  <div class="topbar">
+    <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+    <span class="ttl">예약하기</span>
+  </div>
+  <div class="pad" style="padding-top:4px">
+    <div class="progress" aria-label="예약 단계 1 / 2">${progressHTML(1)}</div>
+    <div class="book-card">
+      <h3>담당 선생님</h3>
+      <div class="teacher-mini">
+        <span class="avabox" style="width:56px;height:68px;border-radius:14px;flex:none">${bustSVG()}</span>
+        <div class="body">
+          <b data-bk-partner>${p.name} · ${p.license}</b>
+          <span data-bk-meta>${p.fieldLabel} · ${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</span>
+        </div>
+        <button class="chg" type="button" data-act="change">변경</button>
+      </div>
+    </div>
+    <div class="book-card">
+      <h3>무엇을 예약할까요?</h3>
+      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
+      <div id="planList">${planListHTML(b)}</div>
+    </div>
+    <div class="book-card">
+      <h3>날짜와 시간</h3>
+      <p class="hint">선생님이 가능한 요일만 열려 있어요.</p>
+      <div class="date-row" id="dateRow" role="group" aria-label="날짜 선택">${dateRowHTML(b, ctx)}</div>
+      <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택">${timeGridHTML(b)}</div>
+    </div>
+  </div>`;
+}
+
+function finalizeEval(ctx, b, d, localNo) {
+  const plan = planOf('eval');
+  const booking = store.makeBooking({
+    id: localNo, orderId: localNo, serverId: (d && d.id) || '', status: 'requested',
+    partnerId: b.partnerId, planId: 'eval', dateIso: b.dateIso, time: b.time,
+    name: b.name.trim(), phone: digits(b.phone), addr: b.addr.trim(), memo: (b.memo || '').trim(),
+    pay: '무료', amount: 0, paymentStatus: 'free',
+  });
+  store.upsertBooking(ctx.state, booking);
+  ctx.state.reservation = Object.assign({}, booking);
+  ctx.state.evalUsed = true;
+  ctx.state.booking = {
+    step: 1, partnerId: b.partnerId, product: 'eval', dateIso: '', time: null,
+    name: '', phone: '', addr: '', memo: '', pay: '토스페이먼츠', agree: false,
+  };
+  ctx.state.payReturn = null;
+  ctx.save();
+  ctx.go('done');
+}
+
+function submitEval(ctx, b) {
+  const localNo = store.genOrderId(ctx.state.bookings);
+  ctx.state._payBusy = true;
+  ctx.rerender();
+  const p = partnerOf(b.partnerId);
+  const payload = {
+    name: b.name.trim().slice(0, 40), phone: digits(b.phone),
+    region: b.addr.trim().slice(0, 80), symptoms: (b.memo || '').trim().slice(0, 200),
+    wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
+    passId: 'eval', passName: '첫 방문 평가',
+    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
+    localNo, source: 'web',
+  };
+  return api.intakeBooking(payload).then((d) => {
+    ctx.state._payBusy = false;
+    finalizeEval(ctx, b, d, localNo);
+    ctx.toast('무료 평가 요청을 보냈어요');
+  }).catch((err) => {
+    ctx.state._payBusy = false;
+    const c = (err && err.code) || '';
+    if (c === 'free_eval_used') {
+      ctx.toast('이 번호로는 무료 평가를 이미 사용했어요. 1회권 90,000원으로 바뀌었어요');
+      b.product = 'once';
+      ctx.rerender();
+      return;
+    }
+    ctx.rerender();
+    if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 요청이 전송되지 않았어요');
+    else if (c === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');
+    else if (c === 'name_required') ctx.toast('이름을 2자 이상 입력해 주세요');
+    else ctx.toast('예약 요청을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
+  });
+}
+
+function submitPay(ctx, b) {
+  const plan = planOf(b.product);
+  if (!pay.payAllowedPass(plan.passId)) {
+    ctx.toast('지금은 1회권(90,000원)과 10회권(900,000원)만 결제할 수 있어요');
+    return Promise.resolve();
+  }
+  const orderId = store.genOrderId(ctx.state.bookings);
+  const amount = plan.price;
+  store.savePendingPay({
+    orderId, localNo: orderId, passId: plan.passId, planId: plan.id, amount,
+    partnerId: b.partnerId, dateIso: b.dateIso, time: b.time,
+    name: b.name.trim(), phone: digits(b.phone), addr: b.addr.trim(), memo: (b.memo || '').trim(),
+    at: Date.now(),
+  });
+  ctx.state._payBusy = true;
+  ctx.rerender();
+  const orderName = plan.id === 'pack' ? '똑똑쌤 10회 이용권 (60분×10회)' : '똑똑쌤 방문 재활 1회 (60분)';
+  return pay.PAY.createOrder({
+    orderId, passId: plan.passId, amount, kind: 'booking',
+    name: b.name.trim().slice(0, 40), phone: digits(b.phone),
+    region: b.addr.trim().slice(0, 80), symptoms: (b.memo || '').trim().slice(0, 200),
+    wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
+    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300), localNo: orderId,
+  }).then((resp) => {
+    const oid = String((resp && resp.orderId) || orderId);
+    const amt = Number(resp && resp.amount) || amount;
+    const cur = store.loadPendingPay();
+    if (cur) { cur.orderId = oid; store.savePendingPay(cur); }
+    const req = {
+      orderId: oid, orderName,
+      successUrl: `${pay.payBaseUrl()}?payment=success`,
+      failUrl: `${pay.payBaseUrl()}?payment=fail`,
+      amount: { currency: 'KRW', value: amt },
+    };
+    if (b.name) req.customerName = b.name.trim().slice(0, 100);
+    const ph = digits(b.phone);
+    if (ph.length >= 8 && ph.length <= 15) req.customerMobilePhone = ph;
+    return pay.requestTossPayment(req);
+  }).then(() => {
+    // 토스 결제창으로 이동했다면 이 아래는 실행되지 않는다.
+    ctx.state._payBusy = false;
+    ctx.rerender();
+  }).catch((err) => {
+    ctx.state._payBusy = false;
+    store.clearPendingPay();
+    const c = String((err && err.code) || '');
+    const code = /^SDK/.test(c) ? 'SDK' : c;
+    const msg = code === 'SDK' ? '결제 모듈을 열지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'
+      : (/^PAY_|^NEED_|^REJECT_|^EXCEED_|^INVALID_|^NOT_SUPPORTED/.test(c) ? pay.tossPayErr(c) : pay.payErrorText(err));
+    ctx.state.payReturn = { type: 'failed', code: c, message: msg };
+    ctx.rerender();
+    ctx.toast('결제를 시작하지 못했어요. 다시 시도해 주세요');
+  });
+}
+
+export function mount(el, ctx) {
+  const b = ctx.state.booking;
+  // 무료 평가를 이미 사용한 번호면 첫 선택을 1회권으로 바꿔 둔다
+  if (b.step === 1 && b.product === 'eval' && ctx.state.evalUsed) b.product = 'once';
+  const syncCta = () => {
+    const bar = document.querySelector('#fixed .cta-bar');
+    if (bar) { bar.innerHTML = ctaHTML(ctx); bindNext(); }
+  };
+
+  const bindNext = () => {
+    const btn = document.querySelector('#bookNext');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (b.step === 1) {
+        if (!b.dateIso || !b.time) { ctx.toast('날짜와 시간을 골라 주세요'); return; }
+        b.step = 2;
+        ctx.rerender();
+        return;
+      }
+      const okName = validate('fName', 'inName', (v) => v.length >= 2);
+      const okPhone = validate('fPhone', 'inPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
+      const okAddr = validate('fAddr', 'inAddr', (v) => v.length >= 6);
+      if (!okName || !okPhone || !okAddr) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
+      if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
+      if (ctx.state._payBusy) return;
+      const plan = planOf(b.product);
+      if (plan.price === 0) submitEval(ctx, b);
+      else submitPay(ctx, b);
+    });
+  };
+
+  function validate(wrapId, inputId, test) {
+    const wrapEl = el.querySelector(`#${wrapId}`);
+    const input = el.querySelector(`#${inputId}`);
+    if (!wrapEl || !input) return true;
+    const ok = test(input.value.trim());
+    wrapEl.classList.toggle('invalid', !ok);
+    return ok;
+  }
+
+  ctx.setFixed(`<div class="cta-bar">${ctaHTML(ctx)}</div>`);
+  bindNext();
+
+  el.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-act]');
+    if (act) {
+      if (act.dataset.act === 'back') {
+        if (b.step === 2) { b.step = 1; ctx.rerender(); } else ctx.back('home');
+      } else if (act.dataset.act === 'change') {
+        ctx.sheets.openPartnerPick(ctx, (id) => {
+          b.partnerId = id; b.dateIso = ''; b.time = null;
+          ctx.rerender();
+        });
+      }
+      return;
+    }
+    const planBtn = e.target.closest('#planList .plan');
+    if (planBtn) {
+      b.product = planBtn.dataset.plan;
+      el.querySelectorAll('#planList .plan').forEach((x) => x.setAttribute('aria-pressed', String(x === planBtn)));
+      const plan = planOf(b.product);
+      const payCard = el.querySelector('#payCard');
+      if (payCard) payCard.hidden = plan.price === 0;
+      const sumHost = el.querySelector('[data-sum-host]');
+      if (sumHost) sumHost.innerHTML = sumRowsHTML(plan);
+      syncCta();
+      return;
+    }
+    const dateBtn = e.target.closest('#dateRow .date-pick');
+    if (dateBtn && !dateBtn.disabled) {
+      b.dateIso = dateBtn.dataset.iso; b.time = null;
+      el.querySelectorAll('#dateRow .date-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === dateBtn)));
+      const tg = el.querySelector('#timeGrid');
+      if (tg) tg.innerHTML = timeGridHTML(b);
+      syncCta();
+      return;
+    }
+    const timeBtn = e.target.closest('#timeGrid .time-pick');
+    if (timeBtn && !timeBtn.disabled) {
+      b.time = timeBtn.dataset.time;
+      el.querySelectorAll('#timeGrid .time-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === timeBtn)));
+      syncCta();
+      return;
+    }
+    const agree = e.target.closest('#agreeBtn');
+    if (agree) {
+      b.agree = !b.agree;
+      agree.setAttribute('aria-pressed', String(b.agree));
+      syncCta();
+    }
+  });
+
+  // 2단계 입력값 동기화
+  el.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.id === 'inName') { b.name = t.value; }
+    else if (t.id === 'inPhone') { b.phone = fmtPhone(t.value); t.value = b.phone; }
+    else if (t.id === 'inAddr') { b.addr = t.value; }
+    else if (t.id === 'inMemo') { b.memo = t.value; }
+  });
+}

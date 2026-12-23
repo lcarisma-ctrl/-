@@ -158,17 +158,22 @@ def run(cmd, env=None, cwd=None, label=""):
 
 
 def step_build():
+    """v159: index.html = 환자 앱(v3 틀 본체, src/v3) · ops.html = 선생님·관리자 앱(v158 원본 src/app.template.html).
+    두 산출물 모두 템플릿과 버전 표기가 같은지 확인한다."""
     code = run([sys.executable, "build.py"], label="build.py")
     if code:
         return code
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    m = re.search(r'<meta name="app-version" content="(v\d+)">', html)
-    tpl = open(os.path.join(ROOT, "src", "app.template.html"), encoding="utf-8").read()
-    mt = re.search(r'<meta name="app-version" content="(v\d+)">', tpl)
-    if not m or not mt or m.group(1) != mt.group(1):
-        print("  ✗ 템플릿과 빌드 결과의 버전 표기가 다릅니다", m and m.group(1), mt and mt.group(1))
-        return 1
-    print("  ✓ app-version " + m.group(1) + " · " + str(len(html.encode())) + " bytes")
+    pairs = [("index.html", os.path.join("src", "v3", "index.template.html")),
+             ("ops.html", os.path.join("src", "app.template.html"))]
+    for out_name, tpl_rel in pairs:
+        html = open(os.path.join(ROOT, out_name), encoding="utf-8").read()
+        m = re.search(r'<meta name="app-version" content="(v\d+)">', html)
+        tpl = open(os.path.join(ROOT, tpl_rel), encoding="utf-8").read()
+        mt = re.search(r'<meta name="app-version" content="(v\d+)">', tpl)
+        if not m or not mt or m.group(1) != mt.group(1):
+            print("  ✗ 템플릿과 빌드 결과의 버전 표기가 다릅니다:", out_name, m and m.group(1), mt and mt.group(1))
+            return 1
+        print("  ✓ " + out_name + " app-version " + m.group(1) + " · " + str(len(html.encode())) + " bytes")
     return 0
 
 
@@ -262,6 +267,32 @@ def step_format():
     return run([sys.executable, "format_scan_v51.py", "--gate"], cwd=HERE, label="format_scan_v51")
 
 
+
+def _legacy_index():
+    """v159: index.html은 환자 앱(v3 틀 본체)으로 교체됐다. v158 레거시 스위트(jsdom·e2e·qa·contrast·print·format)는
+    선생님·관리자 앱 원본 ops.html(= v158 index.html과 바이트 일치)을 대상으로 한다.
+    레거시 단계를 도는 동안에만 index.html 자리에 ops.html을 잠시 세우고, 끝나면 원래 index.html로 되돌린다."""
+    import contextlib
+    @contextlib.contextmanager
+    def cm():
+        idx = os.path.join(ROOT, "index.html")
+        ops = os.path.join(ROOT, "ops.html")
+        if not os.path.exists(ops) or not os.path.exists(idx):
+            yield
+            return
+        head = open(idx, encoding="utf-8", errors="ignore").read(4000)
+        if 'name="app-version" content="v159"' not in head:
+            yield
+            return
+        bak = idx + ".v159.bak"
+        shutil.copyfile(idx, bak)
+        shutil.copyfile(ops, idx)
+        try:
+            yield
+        finally:
+            shutil.move(bak, idx)
+    return cm()
+
 STEPS = {"build": step_build, "jsdom": step_jsdom, "e2e": step_e2e, "qa": step_qa, "skel": step_skel,
          "contrast": step_contrast,
          "print": step_print, "format": step_format}
@@ -287,7 +318,11 @@ def main():
     results = []
     t0 = time.time()
     for s in plan:
-        code = STEPS[s]()
+        if s == "build":
+            code = STEPS[s]()
+        else:
+            with _legacy_index():
+                code = STEPS[s]()
         results.append((s, code))
         if code:
             print("\n✗ %s 단계에서 실패 — 뒤 단계는 건너뜁니다." % s, flush=True)
