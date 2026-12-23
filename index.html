@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v164">
+  <meta name="app-version" content="v165">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -577,7 +577,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .stat-row div+div{border-left:1px solid var(--line2)}
 .stat-row b{display:block;font-size:1.125rem;font-weight:800;color:var(--navy);margin-bottom:3px}
 .stat-row span{font-size:0.75rem;color:var(--faint);font-weight:600}
-.intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
+.detail-intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
 .cred{display:flex;gap:14px;padding:17px 19px;border-bottom:1px solid var(--line2)}
 .cred:last-child{border-bottom:0}
@@ -2142,6 +2142,7 @@ __def('core/store', (function() {
 // 똑똑쌤 v3 — 실제 데이터 저장(localStorage) · 예약/이용권 모델
 //   예약 상태값: none → requested → confirmed (선생님·관리자 앱과 같은 기준값)
 const { digits, normPhone } = __imp('core/auth');
+const { CONSENT_ITEMS } = __imp('data');
 const V3_STATE_KEY = 'ttokttok_v3_state_v1';
 const PENDING_PAY_KEY = 'ttokttok_v3_pending_pay_v1';
 const CHAT_KEY = 'ttokttok_chat_v1';
@@ -2174,6 +2175,13 @@ function expiryIso(fromIso, days = 90) {
   const d = dateFromIso(fromIso) || new Date();
   d.setDate(d.getDate() + days);
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+/* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
+function requiredConsentOk(state) {
+  const ag = state && state.consentSheet && state.consentSheet.agreed;
+  if (!ag) return false;
+  return CONSENT_ITEMS.filter((it) => it.required).every((it) => ag[it.key] === true);
 }
 
 /* 상품(화면 id) ↔ 결제 passId (relay PAY_PASSES: p1 90,000 / p10 900,000) */
@@ -2243,6 +2251,8 @@ function saveV3State(state) {
       consentSheet: state.consentSheet || null,
       bookmark: state.bookmark || null,
       callbacks: state.callbacks || [],
+      /* v165 — 작성 중인 예약(상품·날짜·단계)을 새로고침·로그인 복귀 뒤에도 잃지 않게 저장 */
+      booking: state.booking ? (() => { const b = JSON.parse(JSON.stringify(state.booking || {})); delete b._fromDraft; delete b._payBusy; return b; })() : null,
     };
     localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
     return true;
@@ -2384,7 +2394,7 @@ function applyMine(state, items, freeEvalUsed) {
   return updated;
 }
 
-return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
+return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
 })());
 
 __def('core/pay', (function() {
@@ -2735,6 +2745,8 @@ function openRegion(ctx) {
     const r = ctx.region(c.dataset.loc);
     if (r.status !== 'open') { closeSheet(); openNotify(ctx, r.label); return; }
     ctx.state.homeRegion = c.dataset.loc;
+    /* v165 — 홈에서 고른 지역을 찾기 필터에도 그대로 잇는다 */
+    if (ctx.state.find) ctx.state.find.region = c.dataset.loc;
     ctx.save();
     closeSheet();
     ctx.rerender();
@@ -2805,10 +2817,17 @@ function openSort(ctx) {
   }));
 }
 
-/* ---------- 담당 선생님 변경 (예약) ---------- */
+/* ---------- 담당 선생님 변경 (예약) — 선택한 방문 지역이 가능한 선생님만 ---------- */
 function openPartnerPick(ctx, onPick) {
-  openSheet('담당 선생님 변경', '<div class="card rows">'
-    + PARTNERS.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
+  const regId = (ctx.state.find && ctx.state.find.region && ctx.state.find.region !== 'all') ? ctx.state.find.region : ctx.state.homeRegion;
+  const reg = REGIONS.find((r) => r.id === regId) || null;
+  const regLbl = reg && reg.status === 'open' ? reg.label : '';
+  let list = regLbl ? PARTNERS.filter((p) => p.areas.includes(regLbl)) : PARTNERS;
+  if (!list.length) list = PARTNERS;
+  openSheet('담당 선생님 변경',
+    (regLbl ? `<p class="sheet-lead">${regLbl} 방문이 가능한 선생님만 보여드려요.</p>` : '')
+    + '<div class="card rows">'
+    + list.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
       + `<span class="k" style="flex:1">${p.name}<br><small style="color:var(--sub);font-weight:500">${p.fieldLabel} · ${p.areas.join(' · ')}</small></span>`
       + `<span class="v">${p.id === ctx.state.booking.partnerId ? '선택됨' : '선택'}</span></button>`).join('')
     + '</div>');
@@ -4043,7 +4062,7 @@ function openConsentSheet(ctx) {
       + `<span style="display:block;margin-top:3px;font-size:.78rem;color:var(--sub);line-height:1.6">${escHtml(it.body)}</span></span></label>`;
   }).join('');
   openSheet('방문 전 전자 동의서',
-    '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 방문이 확정되고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
+    '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 예약을 요청할 수 있고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
     + `<div class="card" style="padding:6px 16px">${items}</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
     + '<button class="btn" type="button" id="consentSave" style="margin-top:14px">모두 확인하고 동의</button>'
@@ -4148,7 +4167,7 @@ function html(ctx) {
         <span class="nm">${p.name}</span>
         <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
         <span class="foot">
-          <span class="next"><i></i>프로필 심사 중</span>
+          <span class="next"><i></i>예약 요청 가능</span>
           <span class="pr">${won(BRAND.price)}원<small> /회</small></span>
         </span>
       </span>
@@ -4227,7 +4246,7 @@ function html(ctx) {
 
     <div class="sec">
       <div class="sec-head">
-        <div><h3>심사 중인 선생님</h3><p data-reco-sub>${reg.id === 'all' ? '일산동구 · 파주 바로 예약' : `${reg.label} · 파주 바로 예약`}</p></div>
+        <div><h3>파트너 선생님</h3><p data-reco-sub>${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} 바로 예약</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>
@@ -4398,7 +4417,7 @@ function card(p, ctx, twoCol) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>프로필 심사 중 · 심사 완료 후 예약 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
+      <span class="next"><i></i>프로필 심사 중 · 예약 요청 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -4417,11 +4436,16 @@ function html(ctx) {
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
 
   let listHTML = '';
+  const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
+  const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
   if (!list.length) {
-    const msg = f.cond === '소아 재활'
-      ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-      : '필터를 줄이거나 다른 지역을 골라 보세요.';
+    const msg = soonReg
+      ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
+      : (f.cond === '소아 재활'
+        ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
+        : '필터를 줄이거나 다른 지역을 골라 보세요.');
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
+      + (soonReg ? `<button class="btn" type="button" data-act="notify" style="margin-bottom:8px">${soonReg.label} 오픈 알림 신청하기</button>` : '')
       + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
   } else {
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
@@ -4526,7 +4550,11 @@ function mount(el, ctx) {
         }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       } else if (a === 'reset') {
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+        ctx.save();
         ctx.rerender();
+      } else if (a === 'notify') {
+        const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
+        if (r) ctx.sheets.openNotify(ctx, r.label);
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
@@ -4536,8 +4564,14 @@ function mount(el, ctx) {
     }
     const chip = e.target.closest('[data-region],[data-cond]');
     if (chip) {
-      if (chip.dataset.region) ctx.state.find.region = chip.dataset.region;
+      if (chip.dataset.region) {
+        ctx.state.find.region = chip.dataset.region;
+        /* v165 — 찾기에서 고른 지역을 홈 지역 칩과 잇는다(전체 지역은 홈 선택을 그대로 둔) */
+        const rr = ctx.region(chip.dataset.region);
+        if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
+      }
       if (chip.dataset.cond) ctx.state.find.cond = chip.dataset.cond;
+      ctx.save();
       ctx.rerender();
     }
   });
@@ -4599,7 +4633,7 @@ function html(ctx, id) {
   <div class="pad">
     <div class="sec" style="margin-top:30px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
-      <p class="intro">프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.</p>
+      <p class="detail-intro">프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.</p>
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
     </div>
@@ -4619,7 +4653,7 @@ function html(ctx, id) {
       <div class="card rows">
         ${row('방문 지역', `${p.areas.join(' · ')} (바로 예약)`)}
         ${row('가능 요일', `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', '프로필 심사 후 안내')}
+        ${row('가장 빠른 일정', '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
@@ -4672,7 +4706,7 @@ function mount(el, ctx, id) {
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
-    <button${p.status==='심사 중'?' disabled':''} class="btn" type="button" data-act="book">${p.status==='심사 중'?'심사 완료 후 예약 가능':'예약하기'}</button>
+    <button class="btn" type="button" data-act="book">예약하기</button>
   </div></div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
@@ -4715,7 +4749,7 @@ return { title, html, mount };
 
 __def('screens/booking', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS } = __imp('data');
+const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS } = __imp('data');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
 const pay = __imp('core/pay');
@@ -4724,6 +4758,14 @@ const title = '예약하기 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
 const planOf = (id) => PLANS.find((p) => p.id === id) || PLANS[0];
+const PAID_PRODUCTS = ['once', 'pack', 'pass'];
+const isPaidProduct = (id) => PAID_PRODUCTS.includes(String(id || ''));
+/* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
+function consentReady(ctx) {
+  const ag = ctx.state.consentSheet && ctx.state.consentSheet.agreed;
+  if (!ag) return false;
+  return CONSENT_ITEMS.filter((it) => it.required).every((it) => ag[it.key] === true);
+}
 /* 이용권 사용(pass)은 PLANS 밖의 동적 상품 — 잔여 이용권 1장을 1회 차감 */
 function planInfo(ctx, id) {
   if (id === 'pass') {
@@ -4849,20 +4891,25 @@ function ctaHTML(ctx) {
     return `<p class="cta-sum">${sum}</p><button class="btn" type="button" id="bookNext" ${ready ? '' : 'disabled'}>다음 단계로</button>`;
   }
   const busy = !!ctx.state._payBusy;
+  const consentOk = consentReady(ctx);
   const label = plan.isPass ? '이용권 1회 사용하고 예약 요청하기' : (plan.price === 0 ? '무료 평가 요청하기' : `${won(plan.price)}원 결제하고 예약 요청하기`);
   return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
-    + `<button class="btn" type="button" id="bookNext" ${b.agree && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
+    + (consentOk ? '' : '<p class="cta-sum" id="ctaConsentHint" style="margin:-4px 0 8px;color:var(--blue-d);font-weight:700">방문 전 전자 동의서 필수 3항목에 동의하면 예약할 수 있어요</p>')
+    + `<button class="btn" type="button" id="bookNext" ${b.agree && consentOk && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
 }
 
 function html(ctx) {
   const b = ctx.state.booking;
+  const consentOk = consentReady(ctx);
   /* v163 · 지난·휴무·마감으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
   const dr = ctx.state.draft && ctx.state.draft.booking && ctx.state.draft.at && (Date.now() - ctx.state.draft.at < 86400000) ? ctx.state.draft.booking : null;
-  const resumeBanner = (b.step === 1 && dr && !b._fromDraft && (dr.dateIso || dr.step === 2) && !b.dateIso)
+  const drPlan = dr ? planInfo(ctx, dr.product || 'eval') : null;
+  const drHas = !!(dr && (dr.dateIso || dr.step === 2 || isPaidProduct(dr.product)));
+  const resumeBanner = (b.step === 1 && dr && drHas && !b._fromDraft && !b.dateIso)
     ? `<div class="card" id="draftBanner" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft);padding:14px 15px"><b style="display:block;font-size:.92rem;color:var(--navy)">작성 중인 예약이 있어요</b>`
-      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
+      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${drPlan ? drPlan.name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" type="button" data-act="draftResume">이어서 하기</button><button class="btn line sm" type="button" data-act="draftDiscard">지우기</button></div></div>'
     : '';
   if (b.step === 2) {
@@ -4905,7 +4952,7 @@ function html(ctx) {
         <h3>안심 옵션 <span class="badge gray">선택</span></h3>
         <p class="hint">나중에 바꿀 수 있어요.</p>
         ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
-        <button class="btn line sm" type="button" data-act="consent" style="margin-top:10px">방문 전 전자 동의서 5항목 확인</button>
+        <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}" style="margin-top:10px;width:100%">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
       </div>
       <div class="book-card" id="payCard" ${plan.price === 0 ? 'hidden' : ''}>
         <h3>결제 수단</h3>
@@ -5128,8 +5175,9 @@ function mount(el, ctx) {
   const b = ctx.state.booking;
   const saveDraft = () => {
     try {
-      if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length)) {
-        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: true })), at: Date.now() };
+      /* v165 — 유료 상품 선택도 초안으로 저장(날짜를 고르기 전에 새로고침·이동해도 선택이 사라지지 않게) · agree 는 실제 체크값 그대로 */
+      if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length) || isPaidProduct(b.product)) {
+        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: !!b.agree })), at: Date.now() };
         ctx.save();
       }
     } catch (_) {}
@@ -5170,6 +5218,7 @@ function mount(el, ctx) {
       const okAddr = validate('fAddr', 'inAddr', (v) => v.length >= 6);
       if (!okName || !okPhone || !okAddr) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
       if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
+      if (!consentReady(ctx)) { ctx.toast('방문 전 전자 동의서 필수 3항목에 먼저 동의해 주세요'); ctx.sheets.openConsentSheet(ctx); return; }
       if (ctx.state._payBusy) return;
       const plan = planInfo(ctx, b.product);
       if (plan.isPass) submitPass(ctx, b);
@@ -5215,7 +5264,7 @@ function mount(el, ctx) {
       } else if (act.dataset.act === 'draftResume') {
         const dr = ctx.state.draft && ctx.state.draft.booking;
         if (dr) {
-          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: dr.agree !== false });
+          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: !!dr.agree });
           ctx.rerender();
         }
       } else if (act.dataset.act === 'draftDiscard') {
@@ -7256,6 +7305,12 @@ const ctx = {
   logout() {
     auth.logout();
     state.profileName = '';
+    /* v165 — 로그아웃 시 이름·번호·주소는 지우고, 고르던 상품·날짜는 남긴다 */
+    const bk = state.booking || {};
+    state.booking = Object.assign(freshBooking(), {
+      partnerId: bk.partnerId || 'A', product: bk.product || 'eval', step: bk.step === 2 ? 2 : 1,
+      dateIso: bk.dateIso || '', time: bk.time || null,
+    }, { name: '', phone: '', addr: '', memo: '', agree: false });
     ctx.save();
   },
   /* 회원 탈퇴 직후 — 이 기기의 앱 상태를 처음(게스트)으로 되돌린다 */
@@ -7357,11 +7412,16 @@ function render() {
   currentName = name;
 
   if (name === 'booking' && param) {
-    if (!sameRoute || state.booking.partnerId !== param) {
+    /* v165 — 새로고침·로그인 복귀로 되살린 작성 중 예약(같은 선생님)은 단계·날짜·동의를 그대로 이어간다 */
+    const kept = !!state._bookingRestored && state.booking.partnerId === param;
+    state._bookingRestored = false;
+    if (!kept && (!sameRoute || state.booking.partnerId !== param)) {
       state.booking.partnerId = param;
       state.booking.step = 1;
       state.booking.agree = false;
     }
+  } else {
+    state._bookingRestored = false;
   }
   if (name === 'detail' && param) {
     // 상세 진입 시 상담 맥락(특정 선생님)을 기록
@@ -7464,6 +7524,16 @@ function loadSaved() {
     if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
+    /* v165 — 작성 중이던 예약(상품·단계·날짜·시간) 복원 */
+    if (s.booking && typeof s.booking === 'object') {
+      const bk = Object.assign(freshBooking(), s.booking);
+      bk.step = bk.step === 2 ? 2 : 1;
+      bk.product = ['eval', 'once', 'pack', 'pass'].includes(bk.product) ? bk.product : 'eval';
+      bk.partnerId = PARTNERS.some((p) => p.id === bk.partnerId) ? bk.partnerId : 'A';
+      bk.agree = !!bk.agree;
+      state.booking = bk;
+      state._bookingRestored = true;
+    }
   } catch (_) {}
 }
 
@@ -7481,7 +7551,7 @@ function restoreBookingFromPending(p) {
     step: 2, partnerId: p.partnerId || 'A', product: p.planId || 'once',
     dateIso: p.dateIso || '', time: p.time || '',
     name: p.name || '', phone: p.phone || '', addr: p.addr || '', memo: p.memo || '',
-    pay: '토스페이먼츠', agree: true,
+    pay: '토스페이먼츠', agree: store.requiredConsentOk(state),
   };
 }
 
@@ -7601,7 +7671,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v164',
+  version: 'v165',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
