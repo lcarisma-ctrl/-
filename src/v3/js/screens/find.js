@@ -33,7 +33,7 @@ function card(p, ctx) {
     </div>
     <div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
     <div class="foot">
-      <span class="next"><i></i>프로필 심사 중 · 예약 상담 가능</span>
+      <span class="next"><i></i>프로필 심사   중· 심사 완료 후 예약 가능</span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
