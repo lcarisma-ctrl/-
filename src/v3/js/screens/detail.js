@@ -98,7 +98,7 @@ export function mount(el, ctx, id) {
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
-    <button class="btn" type="button" data-act="book">예약하기</button>
+    <button${p.status==='심사 중'?' disabled':''} class="btn" type="button" data-act="book">${p.status==='심사 중'?'심사 완료 후 예약 가능':'예약하기'}</button>
   </div></div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
