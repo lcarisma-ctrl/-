@@ -74,7 +74,7 @@ export function html(ctx) {
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span>연락을 위한 개인정보 수집에 동의해요
-          <small>이름·휴대폰 번호는 문의 확인과 대표님 전화에만 사용합니다</small></span>
+          <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
       <button class="btn" type="button" id="inqSubmit">문의 남기기</button>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.</p>
