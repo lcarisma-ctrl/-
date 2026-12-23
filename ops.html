@@ -39367,7 +39367,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var BASE = 'https://49-247-132-133.sslip.io';
     var bookingsCache = { at: 0, items: [] };
     function adminToken() { try { var st = TT_ADMIN.stored ? TT_ADMIN.stored() : null; if (st && st.token) return st.token; } catch (e) {} try { var a = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null'); return (a && a.token) || (TT_ADMIN.state && TT_ADMIN.state().token) || ''; } catch (e) { return ''; } }
-    function session() { try { var s = TT_AUTH && TT_AUTH.session ? TT_AUTH.session() : null; return { token: (TT_AUTH.token && TT_AUTH.token()) || (s && (s.token || s.access_token)) || '', phone: (s && s.phone) || '' }; } catch (e) { return { token: '', phone: '' }; } }
+    /* v163: TT_AUTH 는 TTMain() 안의 지역 변수라 이 스코프에서 보이지 않는다 → 저장된 세션 키를 TT_AUTH 와 같은 규칙(SafeStorage·ttDataKey)으로 직접 읽는다 */
+    function storedSession() {
+      try {
+        var raw = SafeStorage.getItem(ttDataKey('ttokttok_auth_session_v1'));
+        if (!raw) return null;
+        var s = JSON.parse(raw);
+        return (s && (s.token || s.access_token)) ? s : null;
+      } catch (e) { return null; }
+    }
+    function session() {
+      try {
+        var s = null;
+        try { if (typeof TT_AUTH !== 'undefined' && TT_AUTH && TT_AUTH.session) s = TT_AUTH.session(); } catch (e0) {}
+        if (!s || !(s.token || s.access_token)) s = storedSession();
+        return { token: (s && (s.token || s.access_token)) || '', phone: (s && s.phone) || '' };
+      } catch (e) { return { token: '', phone: '' }; }
+    }
     function headers() {
       var h = { 'Content-Type': 'application/json' };
       var a = adminToken(); if (a) h['X-Admin-Token'] = a;
