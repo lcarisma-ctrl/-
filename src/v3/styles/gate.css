@@ -37,44 +37,42 @@
 @keyframes tt41Fade{0%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro{display:none!important}}
 
-/* ---------- 2) 시작 게이트 (v158 #entryGate 계승) ---------- */
-.gate{position:fixed;inset:0;z-index:900;background:var(--cream,#FFF8EF);overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* ---------- 2) 시작 게이트 (v164 미니멀 로그인 첫 화면 — 순백 배경 · 3D 집 아이콘 · 2버튼) ---------- */
+.gate{position:fixed;inset:0;z-index:900;background:#FFFFFF;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .gate[hidden]{display:none}
-.gate-inner{max-width:430px;margin:0 auto;padding:18px 20px calc(28px + env(safe-area-inset-bottom,0px));min-height:100vh;display:flex;flex-direction:column}
-.gate-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px}
-.gate-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:-.03em}
-.gate-brand img{width:36px;height:36px;border-radius:11px}
-.gate-brand em{font-style:normal;color:var(--blue-d)}
-.gate-region{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 11px;white-space:nowrap}
-.gate-region svg{width:15px;height:15px;color:var(--blue-d)}
-.gate-region b{font-weight:800}
-.gate-hello{padding:26px 2px 0}
-.gate-hello .eyebrow{font-size:.8rem;font-weight:800;color:var(--blue-d);letter-spacing:.02em;margin:0 0 8px}
-.gate-hello h1{font-size:2.05rem;line-height:1.28;letter-spacing:-.04em;font-weight:800;color:var(--navy);margin:0 0 10px;word-break:keep-all}
-.gate-hello .sub{font-size:.95rem;color:var(--sub);line-height:1.6;margin:0;word-break:keep-all}
-.gate-card{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px}
-.gate-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.gate-card-head b{font-size:1.05rem;font-weight:800;color:var(--navy)}
-.gate-card-head span{font-size:.79rem;color:var(--faint);font-weight:600}
-.gate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.gate-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 11px;min-height:82px;transition:transform .12s var(--ease)}
-.gate-grid button:active{transform:scale(.97)}
-.gate-grid b{font-size:.88rem;font-weight:800;color:var(--navy);word-break:keep-all}
-.gate-grid span{font-size:.7rem;color:var(--faint);font-weight:600;word-break:keep-all}
-.gate-login{display:grid;gap:8px;margin-top:14px}
-.gate-login .btn{min-height:54px;font-size:1.02rem}
+.gate-inner{max-width:430px;margin:0 auto;padding:0 22px calc(16px + env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.gate-main{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,7vh,64px) 0 10px}
+.gate-house{display:block;width:176px;height:176px;margin:0 auto 4px;flex:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.gate-h1{margin:8px 0 0;font-size:1.6rem;line-height:1.36;letter-spacing:-.04em;font-weight:800;color:#0F1F3D;word-break:keep-all}
+.gate-sub{margin:10px 0 0;font-size:.95rem;font-weight:600;color:#64748B;letter-spacing:-.01em;word-break:keep-all}
+.gate-cta{width:100%;display:grid;gap:10px;margin-top:clamp(30px,6vh,50px)}
+.gate-cta .gate-btn{min-height:56px;border-radius:16px;padding:13px 16px;font-size:1.03rem;font-weight:800;letter-spacing:-.02em}
+.gate-btn.line{background:#FFFFFF;border:1.5px solid #E2E8F0;color:#0F1F3D}
+.gate-btn.line:active{background:#F8FAFC}
+.gate-kk-wrap{position:relative}
+.gate-badge{position:absolute;top:-13px;right:10px;z-index:1;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;
+  background:#D23A1C;color:#FFFFFF;font-size:.74rem;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;pointer-events:none;
+  box-shadow:0 3px 8px rgba(210,58,28,.28)}
+.gate-badge::after{content:"";position:absolute;left:16px;bottom:-4px;width:9px;height:9px;border-radius:2px;background:#D23A1C;transform:rotate(45deg)}
+.gate-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px;margin-top:12px;max-width:100%}
+.gate-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font-size:.85rem;font-weight:600;color:#64748B;letter-spacing:-.01em;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(100,116,139,.5)}
+.gate-links button:active{color:#0F1F3D}
+.gate-links > span{color:#CBD5E1;font-size:.8rem;line-height:1;user-select:none}
+.gate-foot{flex:none;margin-top:auto;padding:14px 0 2px;text-align:center}
+.gate-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.83rem;font-weight:600;color:#64748B}
+.gate-legal button,.gate-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:.83rem;font-weight:600;color:#64748B;text-decoration:none}
+.gate-legal a{color:#475569}
+.gate-legal > span{color:#CBD5E1}
+.gate-notmed{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 3px;margin:0;font-size:.78rem;color:#64748B}
+.gate-notmed > span:first-child{display:inline-flex;align-items:center;min-height:44px}
+.gate-notmed > span[aria-hidden]{color:#CBD5E1}
+.gate-notmed button{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;font-size:.78rem;font-weight:700;color:#475569;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(71,85,105,.5)}
 .kk-sym{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
 .kk-sym svg{width:20px;height:20px;display:block}
 .btn.kk{background:#FEE500;color:#191600}
 .btn.kk:active{background:#F4DA00}
-.gate-trust{margin:16px 2px 0;font-size:.74rem;line-height:1.6;color:var(--faint);word-break:keep-all}
-.gate-bottom{margin-top:auto;padding-top:22px;text-align:center}
-.gate-quiet{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;color:var(--faint);font-size:.82rem}
-.gate-quiet button{font-size:.82rem;font-weight:700;color:var(--sub);padding:8px 4px;min-height:40px}
-.gate-quiet span{color:var(--mute)}
-.gate-notmed{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 0;font-size:.76rem;color:var(--faint)}
-.gate-notmed i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
-.gate-notmed button{font-size:.76rem;font-weight:700;color:var(--blue-d);text-decoration:underline;padding:6px 2px;min-height:36px}
 html.gate-open,html.gate-open body{overflow:hidden}
 
 /* ---------- 3) 로그인·가입 시트 (v158 auth64 이식) ---------- */

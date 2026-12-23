@@ -1,6 +1,6 @@
-// 똑똑쌤 v3 — v161 첫 화면(인트로 · 시작 게이트 · 로그인/가입 시트) · 처음 안내(튜토리얼)
+// 똑똑쌤 v3 — v164 시작 게이트(미니멀 로그인 첫 화면) · v161 인트로 · 로그인/가입 시트 · 처음 안내(튜토리얼)
 //   · 인트로: v158 runIntro() 이식 — 세션당 1회, ?intro=1 강제 / ?intro=0 끔, prefers-reduced-motion 시 숨김
-//   · 게이트: v158 #entryGate 계승 — 로그인 전 시작 화면(카카오로 시작하기·휴대폰 번호로 시작하기·둘러보기·선생님 로그인·지원)
+//   · 게이트: v158 #entryGate 계승 → v164 미니멀(흰 배경 · 3D 집 아이콘 · 카카오·휴대폰 2버튼 + 둘러보기/선생님/약관 점선 링크)
 //   · 로그인 시트: v158 auth64·signupFlow 이식 — 카카오(인가코드 리다이렉트 → /api/kakao/token → 프로필) + 휴대폰 OTP 3단계 + 약관 동의 기록
 import { icon } from '../icons.js';
 import {
@@ -519,7 +519,8 @@ export function initGate(ctx) {
       if (a === 'kakao') { openAuth(ctxRef, { intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 30); return; }
       if (a === 'teacherLogin') { openAuth(ctxRef, { intent: 'teacher' }); return; }
       if (a === 'teacherApply') { try { location.href = 'ops.html#screen=partner'; } catch (_) {} return; }
-      if (a === 'biz') { hideGate(true); if (ctxRef) { ctxRef.go('my'); ctxRef.sheets.openBiz(ctxRef); } return; }
+      if (a === 'terms') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openTerms(ctxRef); } catch (_) {} }, 80); } return; }
+      if (a === 'biz') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openBiz(ctxRef); } catch (_) {} }, 80); } return; }
     });
   }
   const auth = document.getElementById('authSheet');
