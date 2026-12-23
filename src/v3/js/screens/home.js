@@ -62,7 +62,7 @@ export function html(ctx) {
   </div>
 
   <button class="hero-card" type="button" data-act="book" data-plan="eval" aria-label="첫 방문 무료 평가 예약하기">
-    <img src="assets/hero-home.jpg" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
+    <img src="./assets/hero-home.jpg"  onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg' width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
     <span class="shade" aria-hidden="true"></span>
     <span class="cap">
       <span class="badge coral">첫 방문 한정</span>
