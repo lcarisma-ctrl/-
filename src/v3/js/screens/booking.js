@@ -198,8 +198,7 @@ export function html(ctx) {
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span>취소·환불 정책을 확인했어요
-          <small>방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
+        <span>개인정보 수집·이용과 취소·환불 정책에 동의해요          <small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
       </button>
     </div>`;
   }
