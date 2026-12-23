@@ -1883,6 +1883,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
       <section class="sec mt-20 mb-6" id="tpMenuSec">
         <div class="list">
+          <a class="list-item ops-to-patient" href="index.html" data-ops-to-patient="teacher" style="text-decoration:none">
+            <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-home"/></svg></span>
+            <span class="li-main"><b>환자 화면으로 가기</b><span>똑똑쌤 환자 앱 홈으로 이동</span></span>
+            <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
+          </a>
           <button class="list-item" type="button" data-role-switch="customer">
             <span class="li-ico" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
             <span class="li-main"><b>고객 모드로 전환</b><span>고객 화면으로 이동</span></span>
@@ -2054,6 +2059,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
     <section class="screen" id="screen-partner" aria-label="선생님 지원">
       <button class="back-link" type="button" data-partner-back>‹ 돌아가기</button>
+      <a class="back-link" href="index.html" data-ops-to-patient="partner" style="text-decoration:none;margin-left:8px">환자 화면으로 가기</a>
       <div class="page-head">
         <h1>선생님 지원하기</h1>
         <p>면허·경력·서류 심사를 통과한 선생님만 활동할 수 있어요.<br>접수 후 2~3영업일 내에 결과를 알려드려요.</p>
@@ -2304,6 +2310,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <h1>운영 콘솔</h1>
           </div>
           <div class="a91-hero-tools">
+            <a class="back-link ops-to-patient" href="index.html" data-ops-to-patient="admin" style="text-decoration:none" aria-label="고객 앱으로 돌아가기">
+              <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>환자 화면
+            </a>
             <button class="back-link" type="button" data-admin-back aria-label="돌아가기">
               <svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg>돌아가기
             </button>
@@ -2803,6 +2812,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span id="gateRegionText"><b>고양·파주</b> 방문</span>
       </button>
     </div>
+    <a class="ops-patient-link" href="index.html" data-ops-to-patient="gate" style="align-self:flex-start;margin:2px 0 0;min-height:40px;display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);font-size:var(--fs-13);font-weight:700;color:var(--ink-link);text-decoration:none">환자 화면(똑똑쌤 홈)으로 가기 ›</a>
 
     <div class="g94-hello hero64-cap">
       <p class="g94-eyebrow">집으로 찾아오는 방문 재활</p>
@@ -24881,6 +24891,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       };
       if (!s.token) return null;
       write(s);
+      /* v160 · 관리자 번호로 로그인하면 서버가 준 admin_token 을 관리자 세션으로 보관한다(바로 운영 화면으로). */
+      try { if (d && d.admin === true && d.admin_token && typeof TT_ADMIN !== 'undefined' && TT_ADMIN && TT_ADMIN.adopt) TT_ADMIN.adopt(d); } catch (eAdm160) {}
       return s;
     }
     
@@ -25476,6 +25488,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function devTools134() { try { return window.__TT_DEVTOOLS__ === true; } catch (e) { return false; } }
   function ttFinishLogin(name, phone, roleKey, existing) {
     var rk = ROLE_DEF[roleKey] ? roleKey : 'customer';
+    /* v160 · 관리자 토큰이 있으면 로그인 직후 바로 운영 콘솔로 */
+    try { if (typeof TT_ADMIN !== 'undefined' && TT_ADMIN && TT_ADMIN.isAdmin && TT_ADMIN.isAdmin()) rk = 'admin'; } catch (eAdm160b) {}
     /* v98 · 카카오로 시작한 사람 — 계정에 카카오 연결을 남긴다(이 기기, 30일 신뢰). */
     try {
       if (KAKAO98.pending && KAKAO98.pending.profile && KAKAO98.pending.profile.id) {
@@ -32723,6 +32737,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var forceGate = false;
     try { forceGate = /[?&]gate=1\b/.test(String(location.search || '')); } catch (e) {}
     var signup = readSignup();
+    /* v160 · #screen=partner(선생님 지원서)로 직접 들어오면 게이트를 건너뛰고 지원 화면을 바로 연다. */
+    var hashScreen160 = '';
+    try { hashScreen160 = String(location.hash || '').replace(/^#/, '').replace(/^screen=/, '').replace(/^screen-/, ''); } catch (e160) {}
+    if (hashScreen160 === 'partner' && !forceGate) {
+      closeGate();
+      var rk160 = (signup && signup.role && ROLE_DEF[signup.role]) ? signup.role : 'customer';
+      if (rk160 === 'admin') rk160 = 'customer';
+      setRole(rk160, 'partner');
+      return;
+    }
+    /* v160 · 관리자 세션(ttokttok_admin_session_v1)이 있고 #screen=admin 이면 게이트를 건너뛰고,
+       아래 autoAdmin160 이 TT_ADMIN 정의 직후 운영 콘솔로 열어 준다. */
+    var adminOk160 = false;
+    try {
+      var as160 = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null');
+      adminOk160 = !!(as160 && as160.token && (!as160.trust_until || Number(as160.trust_until) > Math.floor(Date.now() / 1000)));
+    } catch (e160a) {}
+    if (adminOk160 && hashScreen160 === 'admin' && !forceGate) {
+      closeGate();
+      try { document.querySelectorAll('.screen.is-active').forEach(function (s) { s.classList.remove('is-active'); }); } catch (e160b) {}
+      return;
+    }
     /* v79 · 테스트 모드(?test=1)는 로그인·가입 없이 고객 화면으로 바로 연다.
        실사용 가입·세션 저장소는 건드리지 않는다. */
     if (TEST_MODE && !forceGate) {
@@ -32750,6 +32786,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!h) return false;
     h = h.replace(/^screen=/, '').replace(/^screen-/, '');
     if (!screens[h]) return false;
+    /* v160 · 관리자 세션(OTP admin_token)이 있으면 #screen=admin 으로 들어올 때 관리자 역할로 바로 연다. */
+    if (h === 'admin' && typeof TT_ADMIN !== 'undefined' && TT_ADMIN && TT_ADMIN.isAdmin && TT_ADMIN.isAdmin() && role !== 'admin') {
+      setRole('admin', 'admin');
+      return true;
+    }
+    if (h === 'admin') {
+      var as160h = null;
+      try { as160h = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null'); } catch (e160h) {}
+      if (as160h && as160h.token) return true; /* autoAdmin160 이 TT_ADMIN 정의 직후 setRole('admin','admin') 로 연다 */
+    }
     if (!guardScreen(h)) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       return false;
@@ -39277,6 +39323,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { window.__ttGrade82 = TT_GRADE; } catch (e) {}
     window.__ttokttokRules80open = TT_RULES.open;
     window.__ttokttokAdmin80 = { isAdmin: TT_ADMIN.isAdmin, state: TT_ADMIN.state, adopt: TT_ADMIN.adopt, verify: TT_ADMIN.verify, leave: TT_ADMIN.leave };
+    /* v160 · 저장된 관리자 세션이 있으면 #screen=admin(또는 해시 없음)에서 표지 게이트 없이 바로 운영 콘솔로 */
+    (function autoAdmin160() {
+      try {
+        if (!TT_ADMIN.isAdmin()) return;
+        var h160 = String(location.hash || '').replace(/^#/, '').replace(/^screen=/, '').replace(/^screen-/, '');
+        if (h160 === 'admin' || h160 === '') { closeGate(); setRole('admin', 'admin'); }
+      } catch (eAA160) {}
+    })();
     window.__ttokttokIntake80api = { booking: TT_INTAKE.sendBooking, teacher: TT_INTAKE.sendTeacher, list: TT_INTAKE.list,
       mine: TT_INTAKE.mine, change: TT_INTAKE.change, checkEval: TT_INTAKE.checkEval, syncMine: TT_INTAKE.syncMine };
   } catch (e) { try { window.__ttokttokHookError80 = String(e && e.message || e); } catch (x) {} }
