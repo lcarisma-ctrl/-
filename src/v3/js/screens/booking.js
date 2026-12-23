@@ -27,7 +27,9 @@ const fmtPhone = (raw) => {
 };
 
 function dateAtIso(iso) { return store.dateFromIso(iso); }
+
 function slotTaken(partnerId, iso, time) {
+  const m=time.match(/(오전|오후) (\d+):(\d+)/);if(m){let h=+m[2]%12;if(m[1]==='오후')h+=12;const at=new Date(iso+'T00:00:00');at.setHours(h,+m[3],0,0);if(at.getTime()<=Date.now())return true;}
   const pi = PARTNERS.findIndex((p) => p.id === partnerId);
   const off = store.offsetOfIso(iso) || 0;
   const seed = (pi * 7 + off * 13 + TIMES.indexOf(time) * 5) % 9;
