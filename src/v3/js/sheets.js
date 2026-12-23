@@ -753,6 +753,7 @@ function hoursUntil(b) {
   return d ? (d.getTime() - Date.now()) / 3600000 : null;
 }
 function slotTaken160(partnerId, iso, time) {
+  const tm=parseTime24(time);if(tm&&new Date(iso+'T00:00:00').setHours(tm.h,tm.m,0,0)<=Date.now())return true;
   const pi = PARTNERS.findIndex((p) => p.id === partnerId);
   const off = store.offsetOfIso(iso) || 0;
   const seed = (pi * 7 + off * 13 + TIMES.indexOf(time) * 5) % 9;
