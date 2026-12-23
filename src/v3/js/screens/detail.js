@@ -45,7 +45,7 @@ export function html(ctx, id) {
   <div class="pad">
     <div class="sec" style="margin-top:30px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
-      <p class="intro">프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.</p>
+      <p class="detail-intro">프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.</p>
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
     </div>
@@ -65,7 +65,7 @@ export function html(ctx, id) {
       <div class="card rows">
         ${row('방문 지역', `${p.areas.join(' · ')} (바로 예약)`)}
         ${row('가능 요일', `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', '프로필 심사 후 안내')}
+        ${row('가장 빠른 일정', '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
@@ -118,7 +118,7 @@ export function mount(el, ctx, id) {
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
-    <button${p.status==='심사 중'?' disabled':''} class="btn" type="button" data-act="book">${p.status==='심사 중'?'심사 완료 후 예약 가능':'예약하기'}</button>
+    <button class="btn" type="button" data-act="book">예약하기</button>
   </div></div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');

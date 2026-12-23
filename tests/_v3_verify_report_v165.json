@@ -1,0 +1,2352 @@
+{
+ "checks": [
+  {
+   "name": "index.html v165 · 저장소 v158 원본과 분리",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v162: 로더 4종 loading 반환에 cached:true·loading:true (무한 루프 차단)",
+   "ok": true,
+   "detail": "(4, 4)"
+  },
+  {
+   "name": "v162: 성공 반환 fresh:true · 호출부는 !r.cached && !r.loading 일 때만 재렌더",
+   "ok": true,
+   "detail": "(4, 7)"
+  },
+  {
+   "name": "v162: 부팅 300/400ms syncMine·refreshServer 중복 호출 가드(bootServerSync)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v162: 렌더 폭주 가드·계기판(window.__ttokttok.renderStats)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v162: refreshServer·syncMine 이 fresh 일 때만 재렌더(if (r) render() 잔존 0)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v162: app 버전 v165 · window.__ttokttok.version",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v163: 날짜 비활성 토큰(#E2E8F0·#CBD5E1·#475569, 대비 6.15:1)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v163: 날짜 칩 비활성 회색 음영 CSS(:disabled·.off·aria-disabled)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v163: 날짜 상태 helper·aria-disabled·data-state·지난 날/마감 라벨",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 게이트 마크업 — 흰 배경 · 3D 집 아이콘(assets/gate-house.png) · alt 빈값",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 게이트 동작 버튼 = kakao·phone·browse·teacherLogin·teacherApply·terms·biz (가짜 버튼 0)",
+   "ok": true,
+   "detail": "['biz', 'browse', 'kakao', 'phone', 'teacherApply', 'teacherLogin', 'terms']"
+  },
+  {
+   "name": "v164: 게이트 문구 — 헤드라인 2줄 · 서브 · 3초면 OK · 카카오/휴대폰 · 링크 3 · 푸터",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 게이트에서 옛 카드·지역 칩·특허 문구·3칸 미니카드·가짜 소셜 로그인 제거",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 개인정보처리방침 = 기존 전문 페이지 링크(_blank·noopener)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 게이트 CSS — 순백 #FFFFFF · 헤드라인 #0F1F3D · 서브 #64748B · 흰 아웃라인 #E2E8F0 · 뱃지 #D23A1C",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v164: 버튼·뱃지·링크 대비 ≥ 4.5:1 (뱃지 흰글씨 on #D23A1C · 서브 #64748B · 카카오 #191600 on #FEE500)",
+   "ok": true,
+   "detail": "(4.81, 4.76, 14.2)"
+  },
+  {
+   "name": "v164: 게이트 이용약관 = 기존 약관 시트(openTerms) 연결",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 상세 검은 화면 — .intro 클래스 충돌 제거(detail-intro 사용 · p.intro 0)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 전자 동의서 게이트 — consentReady · CTA disabled(agree&&consentOk) · 클릭 차단 안내 · 힌트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 유료 상품 초안·영속 — isPaidProduct 초안 저장 · 실제 agree 저장 · booking 영속 · _bookingRestored",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 지역 연동 — 홈↔찾기 양방향 · 예약 담당 선생님 변경 지역 필터 · 오픈 알림 CTA",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 심사 중 문구 통일 — 심사 완료 후 예약 가능/프로필 심사 후 안내 0 · 예약 요청 가능 · 파트너 선생님",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165: 상세 예약 버튼 항상 활성(죽은 심사 중 분기 제거)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "gate-house.png = 520×520 PNG · 모서리 순백(255,255,255) · 지붕 블루 픽셀 존재 · 경량(≤200KB)",
+   "ok": true,
+   "detail": "((520, 520), 'PNG', [(255, 255, 255), (255, 255, 255), (255, 255, 255), (255, 255, 255)], 761, 117688)"
+  },
+  {
+   "name": "홈 히어로 새 사진(assets/hero-home.jpg) · object-position top · 스크림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "hero-home.jpg = 후보 3안 크롭(700×712 JPEG)",
+   "ok": true,
+   "detail": "(700, 712) JPEG"
+  },
+  {
+   "name": "시안 흔적 제거(스테이지 문구)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v160 신규 기능 문구 포함",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "실결제 설정 유지: mode live · live_gck_ 공개키 · p1/p10만",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "비밀 키 없음 (live_sk_/live_gsk_ 0)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "AI/서버 주소 = relay v2.6 도메인",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "금지어 15종 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "필수 문구 68종 존재",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "전화번호 CTA·tel: 링크 0건",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v158 기능 유지(지원·보험·운영 콘솔)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v161 서버 연동: 채팅·기록·후기 승인 훅",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v161: 시연 답장(scheduleDemoReply) 비활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v162: TT_COMM161 빈 목록 캐시·진행 중 요청 공유·!r.loading 조건(무한 재요청 차단)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v163: TT_COMM161 세션을 저장 키(ttokttok_auth_session_v1)에서 직접 읽음(TT_AUTH 스코프 밖 수정)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v160 브리지: 환자 화면(index.html) 복귀 동선",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html v160 해시 직행: #screen=partner 게이트 건너뜀 · 관리자 자동 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "demo.html = v158 데모와 md5 일치 (별도 유지)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "부팅: 제목·해시·상태 none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "하단 5탭: 홈·찾기·기록·상담·마이",
+   "ok": true,
+   "detail": "['홈', '찾기', '기록', '상담', '마이']"
+  },
+  {
+   "name": "Pretendard 로드",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "__ttokttok 노출: 상태 라벨 none/requested/confirmed(+completed/canceled/noshow)",
+   "ok": true,
+   "detail": "{'none': '무료 평가 신청 전', 'requested': '예약 요청 · 선생님 확인 대기', 'confirmed': '예약 확정', 'completed': '방문 완료', 'canceled': '취소됨', 'noshow': '노쇼'}"
+  },
+  {
+   "name": "홈: 히어로·신뢰바·6상태·자가측정·가격카드",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "홈 상태 타일 6종",
+   "ok": true,
+   "detail": "['뇌졸중·신경계', '수술 후 재활', '보행·낙상 예방', '일상생활 동작', '언어·연하', '소아 재활']"
+  },
+  {
+   "name": "자가 측정 파스텔 블루/민트 유지",
+   "ok": true,
+   "detail": "['rgb(237, 245, 255)', 'rgb(232, 250, 242)']"
+  },
+  {
+   "name": "홈 예약 가능 카드 3장(일산동구)",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "홈 가로 넘침 0",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "홈 렌더 텍스트 금지어 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "찾기: 선생님 카드 4명",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "찜 저장(localStorage)",
+   "ok": true,
+   "detail": "['A']"
+  },
+  {
+   "name": "새로고침 후 찜 유지",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "name": "찾기 검색(뇌졸중 → 1명)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "필터(경력 10년 이상) → 2명",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "조건 초기화 → 4명",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "상담(확정 전): 잠금 카드 · 카카오 · 전화 문의 남기기",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "상세 진입 + 하단 5탭 숨김",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "상세: 자격과 검증·방문 안내·후기 빈 상태·3지표",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "상세 채팅(확정 전) → 잠금 안내 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "잠금 시트 → 상담 탭 문의로 이동",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "상세 예약하기 → 예약 1단계",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "예약 상품 3종(평가·1회·10회)",
+   "ok": true,
+   "detail": "['첫 방문 평가\\n무료\\n40분 · 움직임·근력·균형 평가와 목표 상담\\n무료\\n휴대폰 번호 기준 1회', '방문 재활 1회\\n60분 · 맞춤 운동 1회 · 유효기간 90일\\n90,000원', '10회 이용권\\n45,000P 적립\\n60분 × 10회 · 유효기간 90일\\n900,000원\\n회당 90,000원']"
+  },
+  {
+   "name": "날짜 10칩 + 선생님 휴무일 비활성",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "날짜·시간 선택 → 다음 단계 활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "2단계: 방문 정보·정책 동의·CTA 비활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "무료 평가는 결제 수단 카드 숨김",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165. 동의만 체크(전자 동의서 없음): 무료 평가 CTA 비활성 + 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "빈 제출 → 입력 오류 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v165. 무료 평가: 동의만(전자 동의서 없음)으로는 CTA 비활성 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "무료 평가 CTA 라벨",
+   "ok": true,
+   "detail": "무료 평가 요청하기"
+  },
+  {
+   "name": "무료 평가 → /api/intake/booking 전송(passId eval)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '내일 12월 25일 (금) 오전 11:30', 'passId': 'eval', 'passName': '첫 방문 평가', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'note': '', 'localNo': 'TT-261224-1991', 'source': 'web'}"
+  },
+  {
+   "name": "완료 화면: 무료 평가 요청을 보냈어요 · 상태 requested",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "예약 저장(bookings): serverId·status·evalUsed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "예약 상태값 창구 requested",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "무료 평가 사용 후 1회권 자동 선택",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "1회권: 결제 수단 카드 노출(토스페이먼츠)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "유료 CTA 라벨: 90,000원 결제하고 예약 요청하기",
+   "ok": true,
+   "detail": "90,000원 결제하고 예약 요청하기"
+  },
+  {
+   "name": "/api/pay/order 호출(p1·90000·booking)",
+   "ok": true,
+   "detail": "{'orderId': 'TT-261224-7204', 'passId': 'p1', 'amount': 90000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '내일 12월 25일 (금) 오전 11:30', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'note': '', 'localNo': 'TT-261224-7204'}"
+  },
+  {
+   "name": "TossPayments.requestPayment 호출(라이브 공개키·successUrl·금액)",
+   "ok": true,
+   "detail": "{'orderId': 'TT-261224-7204', 'orderName': '똑똑쌤 방문 재활 1회 (60분)', 'successUrl': 'http://127.0.0.1:8815/index.html?payment=success', 'failUrl': 'http://127.0.0.1:8815/index.html?payment=fail', 'amount': {'currency': 'KRW', 'value': 90000}, 'customerName': '홍길동', 'customerMobilePhone': '01012345678'}"
+  },
+  {
+   "name": "/api/pay/confirm 호출(paymentKey·orderId·amount)",
+   "ok": true,
+   "detail": "{'paymentKey': 'pk_test_1234567890', 'orderId': 'TT-261224-7204', 'amount': 90000}"
+  },
+  {
+   "name": "결제 완료 복귀 → 완료 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "결제 예약 저장: requested · paid · serverId(intakeId)",
+   "ok": true,
+   "detail": "{'id': 'TT-261224-7204', 'serverId': 'BK261223000777', 'orderId': 'TT-261224-7204', 'status': 'requested', 'partnerId': 'A', 'planId': 'once', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'name': '홍길동', 'phone': '01012345678', 'addr': '고양시 일산동구 중앙로 1080', 'memo': '', 'pay': '토스페이먼츠', 'amount': 90000"
+  },
+  {
+   "name": "이용권 적립: 1회권 1회 · 유효기간 90일",
+   "ok": true,
+   "detail": "[{'id': 'pass-TT-261224-7204', 'passId': 'p1', 'name': '방문 재활 1회', 'total': 1, 'remaining': 1, 'purchased': '2026-12-24', 'expire': '2027-03-24', 'amount': 90000, 'status': 'active'}]"
+  },
+  {
+   "name": "10회권 CTA 라벨: 900,000원 결제하고 예약 요청하기",
+   "ok": true,
+   "detail": "900,000원 결제하고 예약 요청하기"
+  },
+  {
+   "name": "/api/pay/order 호출(p10·900000)",
+   "ok": true,
+   "detail": "{'orderId': 'TT-261224-5839', 'passId': 'p10', 'amount': 900000, 'kind': 'booking', 'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '내일 12월 25일 (금) 오전 11:30', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'note': '', 'localNo': 'TT-261224-5839'}"
+  },
+  {
+   "name": "결제 실패 복귀 → 예약 2단계 + 오류 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "OTP 발송(/api/otp/send)",
+   "ok": true,
+   "detail": "[('/api/otp/send', {'phone': '01012345678'})]"
+  },
+  {
+   "name": "OTP 확인(/api/otp/verify) → 이름·동의 단계",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "로그인 세션 저장(token·phone)",
+   "ok": true,
+   "detail": "{'token': 'tok.test.123', 'provider': 'otp', 'phone': '01012345678', 'user': {'id': 'usr_otp_17mbn7g', 'phone': '01012345678'}, 'token_expires_at': 1798046717, 'trust_until': 1800636917, 'saved_at': '2026-12-23T16:55:17.504Z', 'admin': False, 'role': 'user'}"
+  },
+  {
+   "name": "로그인 후 내 예약 동기화(/api/intake/mine)",
+   "ok": true,
+   "detail": "[('/api/intake/mine', {'phone': '01012345678', 'token': 'tok.test.123'})]"
+  },
+  {
+   "name": "마이: 로그인 이름·마스킹 번호",
+   "ok": true,
+   "detail": "마이\n홍길동\n\n010-••••-5678 · 로그인됨\n\n내 정보\n남은 이용권\n1 회\n포인트\n0 P\n무료 평가\n사용 완료\n\n다음 방문\n\n내일 12월 25일 (금) 오전 11:30\n파트너 선생님 A가 방문해요\n\n방문 재활"
+  },
+  {
+   "name": "예약 확정 동기화 → 상태 confirmed",
+   "ok": true,
+   "detail": "confirmed"
+  },
+  {
+   "name": "다음 방문 문구: 선생님 중복 없음",
+   "ok": true,
+   "detail": "내일 12월 25일 (금) 오전 11:30 파트너 선생님 A가 방문해요"
+  },
+  {
+   "name": "확정 후 상담 탭: 담당 선생님 채팅 카드 열림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "채팅방 열림: 입력창·빠른 질문·가짜 답변 없음",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "채팅 전송 → 서버 저장 후 내 말풍선 표시",
+   "ok": true,
+   "detail": "방문 시간 변경이 가능할까요?\n12.23 오후 8:00"
+  },
+  {
+   "name": "채팅방 가로 넘침 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "전화 문의 → /api/intake/booking 전송(passId consult·field·내용)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '', 'symptoms': '[전화 문의] [파트너 선생님 A 관련] 어머니가 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.', 'wishTime': '가격·이용권 · 아무 때나 괜찮아요', 'passId': 'consult', 'passName': '전화 문의', 'field': '가격·이용권', 'note': '[파트너 선생님 A 관련] 어머니가 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.'"
+  },
+  {
+   "name": "문의 완료 패널: 문의 번호 표시",
+   "ok": true,
+   "detail": "문의를 남겼어요\n\n가격·이용권 · 파트너 선생님 A 관련 문의예요.\n대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.\n문의 번호 BK26"
+  },
+  {
+   "name": "예약 내역 시트: 저장된 예약 표시",
+   "ok": true,
+   "detail": "방문 재활 1회\n예약 확정\n\n파트너 선생님 A · 내일 12월 25일 (금) 오전 11:30\n고양시 일산동구 중앙로 1080\n\n예약번호 TT-261224-7204 · 결제 90,000원\n\n영수증\n환불 신청\n일정 변경·취소\n첫 방문 평가\n예약 요청 · 선생님 확인 대기\n\n파트너 선생님 A"
+  },
+  {
+   "name": "이용권 시트: 1회권 1/1회",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "포인트 시트: 45,000P 적립 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "공지사항 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "이용약관 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "사업자 정보 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "취소·환불 정책 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "선생님 지원하기 → ops.html 지원서 연결",
+   "ok": true,
+   "detail": "ops.html#screen=partner"
+  },
+  {
+   "name": "글자 크기 lg 적용(루트 스케일)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "'아주 크게' 8개 라우트 가로 넘침 0px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "기록 탭: 실제 예약 타임라인·자가 측정",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "로그아웃 → 게스트 복귀",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "390 여정: 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "PC 1280×800 홈: 가로 넘침 0",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "PC 1280×800 찾기: 가로 넘침 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 선생님 지원 화면 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 배상책임보험 안내(회사 일괄 가입·활동 시작 전 적용)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 선생님 홈 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 선생님 정산 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 선생님 일정 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 운영 콘솔 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "ops.html: 운영 콘솔 항목(오늘·배정·상담·정산·예약·선생님 심사)",
+   "ok": true,
+   "detail": "테스트 모드\n관리자 화면\n테스트 콘솔\n똑똑쌤\n오늘\n2\n배정\n1\n상담\n1\n정산\n더보기\n\n관리자\n\n운영 콘솔\n환자 화면\n돌아가기\n처음 안내\n\n* 예약·지원 접수는 국내 서버에 저장 · 문자·알림톡은 시연 모드라 실제로 "
+  },
+  {
+   "name": "ops.html: 서버 접수(문의함) 영역 존재",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 1회권 결제 완료 → 이용권 1회 적립",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 완료 화면: 캘린더 추가(.ics)·내용 복사 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 캘린더(.ics) 내려받기 동작",
+   "ok": true,
+   "detail": "캘린더 파일을 내려받았어요"
+  },
+  {
+   "name": "D. 홈 다음 방문 카드(실예약 연결)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 결제 내역 시트: 결제 1건·금액·영수증 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 영수증: 금액·수단·전자영수증 링크·5년 보관 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 환불 신청 → /api/intake/booking(field=환불 신청·주문번호)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '', 'symptoms': '[환불 신청] 방문 재활 1회 90,000원 · 주문 TT-261224-9392 · 사유: 일정이 어려워 환불 신청합니다', 'wishTime': '내일 12월 25일 (금) 오전 11:30', 'passId': 'consult', 'passName': '전화 문의', 'field': '환불 신청', 'note': '환불 신청 · 예약 TT-261224-9392 · 일정이 어려워 환불 신청합니다', 'localNo"
+  },
+  {
+   "name": "D. 환불 신청 완료 패널(문의 번호)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경·취소 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경: 날짜 10칩·시간 8칸·제출 비활성(변경 전)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 일정 변경 → /api/intake/change(action=reschedule·date·time·id)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'token': 'tok.test.123', 'id': 'BK261223000777', 'action': 'reschedule', 'date': '2026-12-28', 'time': '오전 10:00', 'wishTime': '12월 28일 (월) 오전 10:00', 'reason': '고객 일정 변경'}"
+  },
+  {
+   "name": "D. 일정 변경 반영: 날짜/시간 바뀜 · status requested",
+   "ok": true,
+   "detail": "2026-12-28 오전 10:00"
+  },
+  {
+   "name": "D. 이용권 있으면 예약 1단계에 이용권 사용 상품",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 이용권 사용 CTA 라벨",
+   "ok": true,
+   "detail": "이용권 1회 사용하고 예약 요청하기"
+  },
+  {
+   "name": "D. 이용권 사용 예약 → /api/intake/booking(passId=pass)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'phone': '01012345678', 'region': '고양시 일산동구 중앙로 1080', 'symptoms': '', 'wishTime': '내일 12월 25일 (금) 오전 11:30', 'passId': 'pass', 'passName': '방문 재활 1회 사용', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'note': '', 'localNo': 'TT-261224-4386', 'source': 'web'}"
+  },
+  {
+   "name": "D. 이용권 1회 차감 → 잔여 0·exhausted·예약 paymentStatus=pass",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 취소 확인 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 예약 취소 → /api/intake/change(action=cancel)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'token': 'tok.test.123', 'id': 'BK261223000555', 'action': 'cancel', 'reason': '고객 취소'}"
+  },
+  {
+   "name": "D. 취소 후 이용권 1회 복구·상태 none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 기록 탭: 실제 예약 이력(취소 포함)·자가 측정",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 낙상 위험 체크 완료 → 결과 저장",
+   "ok": true,
+   "detail": "0 / 10점|낙상 위험도: 낮음||지금처럼 근력을 유지하는 게 중요해요. 무료 평가에서 현재 상태를 정확히 확인해 보세요.||이 결과는 자가 "
+  },
+  {
+   "name": "D. 기록 탭 자가 측정 이력 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 알림 설정 토글 3종",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 알림 설정 새로고침 유지(promo=true)",
+   "ok": true,
+   "detail": "{'booking': True, 'chat': True, 'promo': True}"
+  },
+  {
+   "name": "D. 알림함: 내 소식·상시 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 내 정보 수정 저장(이름·보호자·기본 주소)",
+   "ok": true,
+   "detail": "{'name': '홍길동', 'guardianName': '홍보호', 'guardianPhone': '01022223333', 'email': '', 'addr': '고양시 일산동구 중앙로 1080'}"
+  },
+  {
+   "name": "D. 주소 추가 저장",
+   "ok": true,
+   "detail": "[{'id': 'addr-1798044978539', 'label': '부모님 댁', 'addr': '파주시 야당동 123 101동 202호'}]"
+  },
+  {
+   "name": "D. 예약 2단계: 기본 주소 프리필·저장 주소 칩",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 저장 주소 칩 누르면 주소 칸 교체",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 회원 탈퇴 안내(되돌릴 수 없음)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 탈퇴 OTP 발송",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D. 회원 탈퇴 → /api/account/delete(phone·code)",
+   "ok": true,
+   "detail": "{'phone': '01012345678', 'code': '123456'}"
+  },
+  {
+   "name": "D. 탈퇴 후 기기 상태·세션 삭제 · 게스트 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=partner 비로그인 직행 → 게이트 없이 선생님 지원 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 지원 화면에 환자 화면 복귀 링크(index.html)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 관리자 로그인 상태 마이 → 관리자 콘솔로 가기 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=admin 관리자 세션 직행 → 게이트 없이 운영 콘솔",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 운영 콘솔에 환자 화면(index.html) 복귀 링크",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 선생님 로그인 상태 마이 → 선생님 홈으로 가기 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. ops.html#screen=tp-home 선생님 세션 직행 → 게이트 없이 선생님 홈",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 환자 앱 OTP 로그인(role=admin) → ops.html 운영 콘솔로 이동",
+   "ok": true,
+   "detail": "http://127.0.0.1:8815/ops.html#screen=admin"
+  },
+  {
+   "name": "E. 로그인 직후 게이트 없이 운영 콘솔",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E. 환자 앱 OTP 로그인(role=teacher) → ops.html 선생님 홈으로 이동",
+   "ok": true,
+   "detail": "http://127.0.0.1:8815/ops.html#screen=tp-home"
+  },
+  {
+   "name": "E. 로그인 직후 게이트 없이 선생님 홈",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "외부 요청은 relay·토스 SDK만 (실서버 쓰기·실결제 0건)",
+   "ok": true,
+   "detail": "['49-247-132-133.sslip.io', 'js.tosspayments.com']"
+  },
+  {
+   "name": "요청 실패 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "F1. ?intro=1 인트로 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 문구(똑똑쌤 · 재활 쌤이 집으로)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 2.1초 타이머 계획",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 카피 표시(똑똑쌤 · 재활 쌤이 집으로)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 종료 후 숨김",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 뒤 시작 게이트 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 게이트: 카카오로 시작하기 · 휴대폰 번호로 시작하기 · 3초면 OK · 둘러보기 · 선생님 로그인 · 지원 · 약관/고지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. v164 미니멀 게이트: 카드·지역 칩·특허 문구·미니카드·가짜 소셜 로그인 없음",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 게이트 3D 집 아이콘 로드(520px 원본)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 둘러보기 → 게이트 닫힘 · 홈 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 홈 첫 화면 로그인 배너: 카카오로 시작하기 · 휴대폰 번호로 시작하기",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 게스트 홈: 특허·비교표(병원 통원 vs 똑똑쌤)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 둘러보기 후 새로고침 → 게이트 안 뜸",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F1. 인트로 세션당 1회(ttokttok_intro_v41)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 로그인 시트(휴대폰 모드) 1단계",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 1단계: 카카오 버튼 없음 · 1/3 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 2단계: 인증번호 6칸",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. /api/otp/send 호출(phone)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 3단계: 이름·약관 동의",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 동의 체크 없이 시작 → 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 가입 완료 → 시트 닫힘·세션 저장",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 동의 기록: signup · terms/privacy true · marketing false",
+   "ok": true,
+   "detail": "[{'id': 'cs-1798045019970', 'kind': 'signup', 'at': '2026-12-23T16:56:59.970Z', 'termsVersion': 'v1', 'privacyVersion': 'v1', 'phone': '010-****-8888', 'terms': True, 'privacy': True, 'marketing': False, 'channel': 'phone'}]"
+  },
+  {
+   "name": "F2. 저장된 계정 카드(마스킹 번호)",
+   "ok": true,
+   "detail": "[{'phone': '01099998888', 'name': '테스트', 'role': 'customer', 'at': '2026-12-23T16:56:59.970Z'}]"
+  },
+  {
+   "name": "F2. 로그인 후 홈 배너 사라짐",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F2. 최근 로그인 계정 카드 표시",
+   "ok": true,
+   "detail": "최근 로그인 계정\n\n테스트\n010-••••-8888"
+  },
+  {
+   "name": "F2. 계정 카드 탭 → 번호 채움",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F3. 카카오 JS SDK init(key) · authorize(redirectUri·scope)",
+   "ok": true,
+   "detail": "{'key': 'd1425671c21567acb70343849b59d492', 'auth': {'redirectUri': 'http://127.0.0.1:8815/index.html', 'scope': 'profile_nickname'}, 'intent': 'login'}"
+  },
+  {
+   "name": "F3. /api/kakao/token 에 code·redirect_uri 전송",
+   "ok": true,
+   "detail": "[('POST', '/api/kakao/token', {'code': 'testcode', 'redirect_uri': 'http://127.0.0.1:8815/index.html'}, {'accept': '*/*', 'accept-language': 'ko-KR', 'content-type': 'application/json', 'origin': 'http://127.0.0.1:8815', 'referer': 'http://127.0.0.1:8815/', 'user-agent': 'Mozilla/5.0 (X11; Linux x86"
+  },
+  {
+   "name": "F3. 결과 URL 에서 code 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8815/index.html#/home"
+  },
+  {
+   "name": "F3. 첫 카카오 로그인 → 역할 선택 화면",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F3. 역할 선택 → 휴대폰 1단계(카카오 안내)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F3. 3단계 이름이 카카오 닉네임으로 프리필",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F3. 카카오 연결 저장(id·nickname·phone·role)",
+   "ok": true,
+   "detail": "{'id': 'kk_1', 'nickname': '카오', 'phone': '01077776666', 'role': 'customer', 'linkedAt': '2026-12-23T16:57:07.003Z'}"
+  },
+  {
+   "name": "F3. 동의 기록 channel=kakao",
+   "ok": true,
+   "detail": "[{'id': 'cs-1798045027003', 'kind': 'signup', 'at': '2026-12-23T16:57:07.003Z', 'termsVersion': 'v1', 'privacyVersion': 'v1', 'phone': '010-****-6666', 'terms': True, 'privacy': True, 'marketing': False, 'channel': 'kakao'}]"
+  },
+  {
+   "name": "F3. 카카오 코드 오류 → 안내 문구(실패해도 수동 로그인 가능)",
+   "ok": true,
+   "detail": "똑똑쌤 시작하기||카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.||지금 시작하면 첫 1:1 방문 평가는 무료||카카오로 시작하기||또는||휴대폰 번호로 시작하기||카카오 인가코드가 만료됐거나 이미 사용됐어요."
+  },
+  {
+   "name": "F3. 카카오 오류 시 휴대폰 시작 버튼 존재",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F4. 확정 예약 동기화 → 상담 탭 채팅 카드 열림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F4. 채팅: 서버 메시지 표시(선생님 실제 메시지)",
+   "ok": true,
+   "detail": "['안녕하세요, 내일 방문 전에 미끄럼 방지 양말만 준비해 주세요.\\n선생님 · 12.23 오후 7:10']"
+  },
+  {
+   "name": "F4. GET /api/chat/messages(bookingId)·X-User-Token 헤더",
+   "ok": true,
+   "detail": "[('GET', '/api/chat/messages?bookingId=BK261223000901', {}, {'accept': '*/*', 'accept-language': 'ko-KR', 'origin': 'http://127.0.0.1:8815', 'referer': 'http://127.0.0.1:8815/', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/5"
+  },
+  {
+   "name": "F4. 채팅 전송 → POST /api/chat/messages",
+   "ok": true,
+   "detail": "[('POST', '/api/chat/messages', {'bookingId': 'BK261223000901', 'text': '네, 양말 준비해 둘게요.'}, {'accept': '*/*', 'accept-language': 'ko-KR', 'content-type': 'application/json', 'origin': 'http://127.0.0.1:8815', 'referer': 'http://127.0.0.1:8815/', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWeb"
+  },
+  {
+   "name": "F4. 전송 후 내 메시지가 서버 응답으로 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F5. 기록 탭 서버 기록: 방문 일지·첫 평가·재평가·재활 목표",
+   "ok": true,
+   "detail": "기록||평가 → 회차 기록 → 재평가 → 리포트||파트너 선생님 A와|재활 기록이 시작됐어요||예약이 확정됐어요. 방문 후 선생님이 남기는 기록과 자가 측정이 이곳에 쌓입니다.||예약 확정|예약 요청 완료||방문 재활 1회 · 오늘 12월 24일 (목) 10:00 · 파트너 선생님 A|"
+  },
+  {
+   "name": "F5. 일지 내용·점수 비교(통증 2/5 → 재평가 +2 등)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F5. 회차별 변화 차트 SVG",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F5. 최근 4주 리포트(일지 1회·평가 2회)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F5. 기록 차트·리포트 스크린샷",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F5. 서버 오류 시 캐시 기록 + 안내",
+   "ok": true,
+   "detail": "기록||평가 → 회차 기록 → 재평가 → 리포트||파트너 선생님 A와|재활 기록이 시작됐어요||예약이 확정됐어요. 방문 후 선생님이 남기는 기록과 자가 측정이 이곳에 쌓입니다.||예약 확정|예약 요청 완료||방문 재"
+  },
+  {
+   "name": "F6. 홈 확인된 후기 노출(승인 후기)",
+   "ok": true,
+   "detail": "똑똑쌤||일산동구|병원 밖에서도,|재활은 계속돼야 하니까요||국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.|첫 방문 평가는 무료로 시작하세요.||첫 방문 한정|움직임·근력·균형,|40분 무료 평가부터||"
+  },
+  {
+   "name": "F6. 상세: 별점 요약·후기·왜 이 선생님인지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F6. 예약 내역: 방문 완료 건에 후기 작성·방문 확인서",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F6. 후기 작성 시트: 별점·후기·태그",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F6. 별점 없이 등록 → 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F6. POST /api/reviews(bookingId·stars 5·text·tags·teacherId)",
+   "ok": true,
+   "detail": "[('POST', '/api/reviews', {'bookingId': 'BK261223000902', 'stars': 5, 'text': '정말 친절하시고 집에서 편하게 받을 수 있었어요.', 'tags': ['꼼꼼해요'], 'teacherId': 'A'}, {'accept': '*/*', 'accept-language': 'ko-KR', 'content-type': 'application/json', 'origin': 'http://127.0.0.1:8815', 'referer': 'http://127.0.0.1:8815/', "
+  },
+  {
+   "name": "F6. 후기 등록 → 승인 대기 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F6. 예약에 reviewed 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F7. 마이 포인트 잔액(서버 45,000P)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F7. 포인트 원장: 적립 내역·불변 원장 안내",
+   "ok": true,
+   "detail": "보유 포인트|45,000P|적립 안내|10회 이용권 완주 시 45,000P||10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 "
+  },
+  {
+   "name": "F10. 전자 동의서 5항목(필수 3·선택 2)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F10. 필수 미동의 → 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F10. 전자 동의서 저장 → consents(visit_consent)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 쿠폰함: 체험 코드 WELCOME 등록 → 5,000원 쿠폰",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 잘못된 코드 → 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 카드 등록(끝 4자리만 저장)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 알림 문구 미리보기 4종 · 실제 발송 없음 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 전화 예약 요청 → 기기 콜백 큐 저장",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 튜토리얼 5단계 열림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 마지막 단계 버튼 “시작하기”",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 튜토리얼 종료 → tutorialSeen",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 동의 이력: 방문 전 전자 동의서 기록 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. 방문 확인서 인쇄(window.print) · 문서 내용",
+   "ok": true,
+   "detail": "{'n': 1, 't': '방문 확인서똑똑쌤 · 2026. 12. 24.예약번호bk-done-1상품방문 재활 1회선생님파트너 선생님 A · 물리치료사·작업치료사방문 일정12월 20일 (일) 10:00방문 주소고양시 일산동구이용자김환자상태방문 완료결제90,000원 (토스페이먼츠)똑똑쌤은 의료기관이 아니며 진단·처방·치료를 대신하지 않는 1:1 방문 재활 운동 서비스입니다. 이 확인서는 방문 사실 확인용입니다.'}"
+  },
+  {
+   "name": "F11. 보호자 리포트 인쇄 · 서버 기록 포함",
+   "ok": true,
+   "detail": "똑똑쌤 보호자 리포트김환자 님 · 2026. 12. 24.예약 2건 · 방문 완료 1건 · 남은 이용권 없음 · 자가 측정 측정 전평가 · 재평가 기록첫 평가 (2026-12-01)통증 6 · 움직임 4 · 균형 5 · 일상동작 4 (0~10)재평가 4회 (2026-12-22)통증 3 "
+  },
+  {
+   "name": "F11. 인쇄 전용 CSS(@media print)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F11. FAQ 검색(환불) → 결과 좁힘",
+   "ok": true,
+   "detail": "(7, 2)"
+  },
+  {
+   "name": "F11. FAQ 분류(지역) 필터",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 찾기: 추천·최근 검색어 칩",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 찾기 카드 별점 배지(승인 후기 있는 A)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 추천 검색어 탭 → 검색·최근 검색어 저장",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 필터(성별 여성) → 2명 · 필터 카운트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 필터(여성+오전) → 2명",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 조건 초기화 → 4명",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. 정렬 옵션에 거리순",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F12. GPS → 거리순 정렬·거리 표시",
+   "ok": true,
+   "detail": "파트너 선생님 A|물리치료사·작업치료사|뇌졸중·신경계 · 프로필 심사 중|일산동구 · 파주 · 월·수·금 가능|면허 검증 · 배상책임보험 가입|"
+  },
+  {
+   "name": "F12. 2열 보기 전환",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 2단계: 주소검색·현재 위치·증상·안심옵션·전자 동의서 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 우편번호 시트 열림",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 주소 선택 → 주소 입력창 채움(동 이름 보정)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 증상·안심옵션 선택 상태",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 쿠폰 적용 → 할인 표시·정가 결제 안내",
+   "ok": true,
+   "detail": "10회 이용권|900,000원|10회 완주 포인트|+45,000P|환영 쿠폰 (대표님 확인 후 환불)|-5,000원|총 결제 금액|900,000원||카드 결제는 정가 900,000원으로 이뤄지고, 쿠폰 할인 5,00"
+  },
+  {
+   "name": "F13. 작성 중 예약 초안 저장(draft)",
+   "ok": true,
+   "detail": "{'booking': {'step': 2, 'partnerId': 'A', 'product': 'pack', 'dateIso': '2026-12-25', 'time': '오전 11:30', 'name': '', 'phone': '', 'addr': '고양시 일산동구 중앙로 1080 장항동', 'memo': '', 'symptoms': ['보행 불편', '낙상 불안'], 'safe': {'recordShare': True}, 'couponId': 'cp-1', 'agree': False}, 'at': 1798045076567}"
+  },
+  {
+   "name": "F13. 작성 중 예약 이어서 배너",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F13. 이어서 하기 → 초안 복원(이름·주소)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 계정 삭제 안내 페이지 링크",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 이 기기 기록 지우기 확인 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 이 기기 기록 지우기 → 로그인·가입·저장 계정·상태 기록 삭제",
+   "ok": true,
+   "detail": "{'auth': False, 'signup': False, 'saved': False, 'st': {'v': 1, 'savedAt': '2026-12-23T16:58:01.726Z', 'favs': [], 'homeRegion': 'ilsandong', 'find': {'cond': '전체', 'region': 'all', 'gender': '전체', 'career': '전체', 'day': '전체', 'time': '전체', 'q': '', 'sort': 'recommend', 'favOnly': False}, 'reservati"
+  },
+  {
+   "name": "F14. 지운 뒤 새로 뜬 시작 게이트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 홈 지역 시트 열림(region 칩)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 오픈 전 지역 → 오픈 알림 시트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. 오픈 알림 신청 → 서버(/api/intake/booking source=region-notice)",
+   "ok": true,
+   "detail": "{'name': '오픈 알림 신청', 'phone': '01033332222', 'region': '덕양구', 'symptoms': '[오픈 알림] 덕양구 예약 오픈 알림 신청', 'wishTime': '덕양구', 'passId': 'consult', 'passName': '오픈 알림', 'field': '오픈 알림 신청', 'note': '덕양구 오픈 알림 신청', 'source': 'region-notice'}"
+  },
+  {
+   "name": "F14. 오픈 알림 신청 완료 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. ops.html: TT_COMM161·후기 승인·관리자 채팅 훅 노출",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "F14. ops.html: 가짜 답장 없음(함수 즉시 반환)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "D1. 지연 모의(0.8~1.2s) 비로그인 20초 체류: 크래시 0 · 응답 유지",
+   "ok": true,
+   "detail": "(True, [])"
+  },
+  {
+   "name": "D1. 20초 체류: 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D1. 렌더 카운트 폭발 0 (20초 총 렌더 ≤ 10 · 가드 발동 0)",
+   "ok": true,
+   "detail": "{'count': 2, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "D1. 후기 요청 중복 0 — mount·350ms 타이머가 같은 fetch 공유(/api/reviews ≤ 2회)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "D1. 지연 응답 뒤 후기 로드 완료·홈 정상 렌더",
+   "ok": true,
+   "detail": "(True, {'count': 2, 'guarded': 0, 'wave': 1})"
+  },
+  {
+   "name": "D1. 지연 응답 중 찾기→상세 이동 정상 · 렌더 누적 ≤ 20 · 가드 0",
+   "ok": true,
+   "detail": "{'count': 6, 'guarded': 0, 'wave': 2}"
+  },
+  {
+   "name": "D1. 이동 중 추가 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D2. 지연 모의 로그인(모의 세션) 20초 체류: 크래시 0 · 응답 유지",
+   "ok": true,
+   "detail": "(True, [])"
+  },
+  {
+   "name": "D2. 20초 체류: 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D2. 렌더 카운트 폭발 0 (20초 총 렌더 ≤ 12 · 가드 발동 0)",
+   "ok": true,
+   "detail": "{'count': 3, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "D2. 부팅 300/400ms syncMine 중복 호출 0 (/api/intake/mine = 1회)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "D2. 서버 새로고침 각 1회 (/api/reviews·/api/records·/api/points = 1회)",
+   "ok": true,
+   "detail": "(1, 1, 1)"
+  },
+  {
+   "name": "D2. 지연 응답 뒤 후기·기록·포인트 로드 완료 · 홈 정상 렌더",
+   "ok": true,
+   "detail": "(True, True, True)"
+  },
+  {
+   "name": "D2. 지연 응답(1.1s) 1:1 채팅 표시",
+   "ok": true,
+   "detail": "['내일 방문 전에 미끄럼 방지 양말만 준비해 주세요.\\n선생님 · 12.23 오후 7:10']"
+  },
+  {
+   "name": "D2. 지연 채팅 5초 폴링에도 렌더 누적 ≤ 20 · 가드 0",
+   "ok": true,
+   "detail": "{'count': 5, 'guarded': 0, 'wave': 2}"
+  },
+  {
+   "name": "D2. 채팅 체류 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D3. 실서버 GET /api/reviews 20초 체류(비로그인): 크래시 0 · 응답 유지",
+   "ok": true,
+   "detail": "(True, [])"
+  },
+  {
+   "name": "D3. 실서버 응답 200 수신 · 상태 loaded",
+   "ok": true,
+   "detail": "([('/api/reviews', 200)], True)"
+  },
+  {
+   "name": "D3. 20초 체류: 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D3. 렌더 카운트 폭발 0 (20초 총 렌더 ≤ 10 · 가드 발동 0)",
+   "ok": true,
+   "detail": "{'count': 2, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "D3. 실서버 /api/reviews 요청 ≤ 2회 · 홈 정상 렌더",
+   "ok": true,
+   "detail": "[('GET', '/api/reviews')]"
+  },
+  {
+   "name": "D4. 실서버 GET /api/reviews 20초 체류(로그인 모의 세션): 크래시 0 · 응답 유지",
+   "ok": true,
+   "detail": "(True, [])"
+  },
+  {
+   "name": "D4. 실서버 응답 200 수신 · 후기·기록·포인트 로드 완료",
+   "ok": true,
+   "detail": "([('/api/reviews', 200), ('/api/reviews', 200)], True, True, True)"
+  },
+  {
+   "name": "D4. 20초 체류: 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "D4. 렌더 카운트 폭발 0 (20초 총 렌더 ≤ 12 · 가드 발동 0)",
+   "ok": true,
+   "detail": "{'count': 3, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "D4. 부팅 중복 0 (/api/intake/mine = 1회 · 실서버 reviews ≤ 2회)",
+   "ok": true,
+   "detail": "[('GET', '/api/reviews'), ('GET', '/api/reviews'), ('POST', '/api/intake/mine'), ('GET', '/api/records'), ('GET', '/api/points')]"
+  },
+  {
+   "name": "D4. 실서버 모의 세션 체류: 홈 정상 렌더",
+   "ok": true,
+   "detail": "{'count': 3, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "D5. ops.html 선생님 홈 — 빈 /api/bookings(1s 지연) 8초 체류: 재요청 폭주 0 (1~2회)",
+   "ok": true,
+   "detail": "('screen-tp-home', 1)"
+  },
+  {
+   "name": "D5. ops.html 8초 체류 중 JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "E1. 예약 날짜 칩 10개 · 비활성(지난·휴무·마감) ≥1 · 예약 가능 ≥1",
+   "ok": true,
+   "detail": "(10, 6, 4)"
+  },
+  {
+   "name": "E1. 모든 날짜 칩: disabled == aria-disabled == .off 상태 일치",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "E1. 비활성 칩 state·라벨: 휴무/마감/지난 날 · 활성 칩: open/예약 가능",
+   "ok": true,
+   "detail": "([('closed', '휴무'), ('closed', '휴무'), ('closed', '휴무'), ('closed', '휴무'), ('closed', '휴무')], [('open', '예약 가능'), ('open', '예약 가능'), ('open', '예약 가능')])"
+  },
+  {
+   "name": "E1. 비활성 칩 회색 음영 계산 스타일: 배경 #E2E8F0 · 테두리 #CBD5E1 · 글자 #475569",
+   "ok": true,
+   "detail": "[('2026-12-24', 'rgb(226, 232, 240)', 'rgb(71, 85, 105)', 'rgb(71, 85, 105)'), ('2026-12-26', 'rgb(226, 232, 240)', 'rgb(71, 85, 105)', 'rgb(71, 85, 105)')]"
+  },
+  {
+   "name": "E1. 비활성 글자 대비 ≥ 4.5:1 (#475569 on #E2E8F0 = 6.15:1)",
+   "ok": true,
+   "detail": "6.15"
+  },
+  {
+   "name": "E1. 활성 칩 배경은 비활성 회색과 구분(≠ #E2E8F0 · #F4F7FB)",
+   "ok": true,
+   "detail": "['rgb(244, 247, 251)', 'rgb(244, 247, 251)']"
+  },
+  {
+   "name": "E1. 비활성 칩 cursor:not-allowed",
+   "ok": true,
+   "detail": "['not-allowed', 'not-allowed']"
+  },
+  {
+   "name": "E1. 비활성 날짜 클릭 차단(선택 0 · aria-pressed 0 · 다음 단계 비활성)",
+   "ok": true,
+   "detail": "{'n': 6, 'dateIso': '', 'pressed': 0, 'nextDisabled': True}"
+  },
+  {
+   "name": "E1. 지난 날짜(어제) 상태 초기화·선택 불가·다음 단계 비활성",
+   "ok": true,
+   "detail": "('2026-12-23', {'dateIso': '', 'time': None, 'pressed': 0, 'nextDisabled': True})"
+  },
+  {
+   "name": "E1. 초안 복원의 지난 날짜도 거부(선택 해제 · 다음 단계 비활성)",
+   "ok": true,
+   "detail": "{'dateIso': '', 'step': 1, 'nextDisabled': True}"
+  },
+  {
+   "name": "E1. 예약 날짜 화면 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "E2. 글자 크기 lg 적용 상태",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "E2. '아주 크게' 날짜 칩 10개 · 비활성 회색 음영 유지(#E2E8F0·#475569)",
+   "ok": true,
+   "detail": "(10, 6)"
+  },
+  {
+   "name": "E2. '아주 크게' 날짜 칩 내용 넘침·잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "E2. '아주 크게' 캡처 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "E3. 마감 날짜(오늘 23:59 고정): data-state=full · 라벨 마감 · disabled·aria-disabled",
+   "ok": true,
+   "detail": "{'state': 'full', 'label': '마감', 'disabled': True, 'ariaDis': 'true', 'bg': 'rgb(226, 232, 240)', 'ink': 'rgb(71, 85, 105)', 'dateIso': '', 'pressed': 'false'}"
+  },
+  {
+   "name": "E3. 마감 날짜 회색 음영(#E2E8F0·#475569) · 클릭 차단(선택 0 · aria-pressed false)",
+   "ok": true,
+   "detail": "{'state': 'full', 'label': '마감', 'disabled': True, 'ariaDis': 'true', 'bg': 'rgb(226, 232, 240)', 'ink': 'rgb(71, 85, 105)', 'dateIso': '', 'pressed': 'false'}"
+  },
+  {
+   "name": "E4. ops.html 선생님 전용 세션(관리자 세션 없음): canServer() true",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "E4. 선생님 홈 정상 진입 · /api/bookings 1회(빈 목록 30초 캐시) · 재호출 캐시",
+   "ok": true,
+   "detail": "('screen-tp-home', 1, {'ok': True, 'items': [], 'cached': True}, {'ok': True, 'items': [], 'cached': True})"
+  },
+  {
+   "name": "E4. /api/bookings 요청에 X-User-Token·X-User-Phone(선생님 세션) 헤더",
+   "ok": true,
+   "detail": "[('GET', '/api/bookings', 'tok-teacher-163', '01055556666')]"
+  },
+  {
+   "name": "E4. 선생님 세션으로 /api/chat/messages 정상(ok) · X-User-Token 헤더",
+   "ok": true,
+   "detail": "(None, [('GET', '/api/chat/messages', 'tok-teacher-163', '01055556666')])"
+  },
+  {
+   "name": "E4. 선생님 세션으로 /api/records 정상(ok) · X-User-Token 헤더",
+   "ok": true,
+   "detail": "(None, [('POST', '/api/records', 'tok-teacher-163', '01055556666')])"
+  },
+  {
+   "name": "E4. ops.html 선생님 홈 체류 중 JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G1. 게이트 표시 · 배경 순백 #FFFFFF",
+   "ok": true,
+   "detail": "rgb(255, 255, 255)"
+  },
+  {
+   "name": "G1. 3D 집 아이콘 로드(520px 원본 · 176px 표시) · alt 빈값(장식)",
+   "ok": true,
+   "detail": "(520, 176, 176, '')"
+  },
+  {
+   "name": "G1. 아이콘 네 모서리 순백(255,255,255) — 흰 배경에 경계 없이 녹아듦",
+   "ok": true,
+   "detail": "255,255,255|255,255,255|255,255,255|255,255,255"
+  },
+  {
+   "name": "G1. 헤드라인 2줄 · 딥 네이비 #0F1F3D · 800 · 중앙 정렬",
+   "ok": true,
+   "detail": "('오늘도 집에서, / 건강하게 시작해요', 'rgb(15, 31, 61)', '800', 'center')"
+  },
+  {
+   "name": "G1. 서브 1줄 \"1:1 방문 재활, 똑똑쌤\" · 차분한 회색 #64748B",
+   "ok": true,
+   "detail": "('1:1 방문 재활, 똑똑쌤', 'rgb(100, 116, 139)')"
+  },
+  {
+   "name": "G1. 콘텐츠 가운데 정렬(flex column center)",
+   "ok": true,
+   "detail": "('center', 'center')"
+  },
+  {
+   "name": "G1. 버튼 정확히 2개: 카카오로 시작하기 · 휴대폰 번호로 시작하기 (가짜 버튼 0)",
+   "ok": true,
+   "detail": "['카카오로 시작하기', '휴대폰 번호로 시작하기']"
+  },
+  {
+   "name": "G1. 카카오 버튼 #FEE500 · 56px · 둥근 16px",
+   "ok": true,
+   "detail": "{'txt': '카카오로 시작하기', 'h': 56, 'bg': 'rgb(254, 229, 0)', 'color': 'rgb(25, 22, 0)', 'border': 'rgb(25, 22, 0)', 'borderW': 0, 'radius': '16px'}"
+  },
+  {
+   "name": "G1. 휴대폰 버튼 흰 바탕 #FFFFFF · 테두리 #E2E8F0 1.5px · 56px",
+   "ok": true,
+   "detail": "{'txt': '휴대폰 번호로 시작하기', 'h': 56, 'bg': 'rgb(255, 255, 255)', 'color': 'rgb(15, 31, 61)', 'border': 'rgb(226, 232, 240)', 'borderW': 1, 'radius': '16px'}"
+  },
+  {
+   "name": "G1. \"3초면 OK\" 말풍선 뱃지 — 카카오 버튼 우측 상단에 겹침(버튼 위로 돌출)",
+   "ok": true,
+   "detail": "('3초면 OK', 455, 468, 358, 368)"
+  },
+  {
+   "name": "G1. 뱃지 오렌지레드 #D23A1C · 흰 글씨 대비 ≥ 4.5:1 · 글자 11px 이상",
+   "ok": true,
+   "detail": "('rgb(210, 58, 28)', 'rgb(255, 255, 255)', 4.81, 11.84)"
+  },
+  {
+   "name": "G1. 링크 줄 3개: 둘러보기 | 선생님 로그인 | 선생님 지원 · 회색 #64748B · 터치 영역 ≥ 44px",
+   "ok": true,
+   "detail": "[{'t': '둘러보기', 'h': 44, 'color': 'rgb(100, 116, 139)'}, {'t': '선생님 로그인', 'h': 44, 'color': 'rgb(100, 116, 139)'}, {'t': '선생님 지원', 'h': 44, 'color': 'rgb(100, 116, 139)'}]"
+  },
+  {
+   "name": "G1. 푸터: 이용약관 · 개인정보처리방침 · 의료기관이 아니에요 · 사업자 정보 보기 (≥ 44px)",
+   "ok": true,
+   "detail": "[{'t': '이용약관', 'h': 44}, {'t': '개인정보처리방침', 'h': 44}, {'t': '의료기관이 아니에요', 'h': 44}, {'t': '사업자 정보 보기', 'h': 44}]"
+  },
+  {
+   "name": "G1. 개인정보처리방침 = 기존 전문 페이지 새 창 링크",
+   "ok": true,
+   "detail": "('https://lcarisma-ctrl.github.io/-/pages/privacy.html', '_blank')"
+  },
+  {
+   "name": "G1. 390×844 한 화면에 스크롤 없이 들어옴 · 가로 넘침 0",
+   "ok": true,
+   "detail": "(844, 844, 390, [])"
+  },
+  {
+   "name": "G1. 기본 게이트 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G1. 선생님 로그인 클릭 → 로그인 시트(선생님 로그인) 열림",
+   "ok": true,
+   "detail": "선생님 로그인"
+  },
+  {
+   "name": "G1. 시트 닫으면 게이트 그대로 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G1. 휴대폰 번호로 시작하기 → 시작 시트(카카오/휴대폰 선택)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G1. 시트 안 휴대폰 1단계(번호 입력) 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G1. 시트 닫기 → 게이트 복귀",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G1. 이용약관 클릭 → 게이트 닫힘 · 기존 이용약관 시트",
+   "ok": true,
+   "detail": "('이용약관 · 정책', '서비스|똑똑쌤은 물리치료사·작업치료사 국가면허를 검증한 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치')"
+  },
+  {
+   "name": "G1. 약관 시트에 개인정보 처리방침 전문 링크 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G1. 이용약관 동작 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G2. 사업자 정보 보기 → 게이트 닫힘 · 사업자 정보 시트(등록번호·통신판매 신고)",
+   "ok": true,
+   "detail": "('사업자 정보', '상호|똑똑쌤|대표|임현수|사업자등록번호|225-05-54959|통신판매업 신고|제2026-경기파주-4962호|사업장 주소|경기도 파주시 와석순환')"
+  },
+  {
+   "name": "G2. 사업자 정보 시트에 \"의료기관이 아니며\" 고지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G2. 둘러보기 → 게이트 닫힘 · 게스트 홈(#/home)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G2. 사업자 정보·둘러보기 동작 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G2. 선생님 지원 → ops.html#screen=partner 지원 화면",
+   "ok": true,
+   "detail": "http://127.0.0.1:8815/ops.html#screen=partner"
+  },
+  {
+   "name": "G3. '아주 크게' 적용 상태로 게이트 표시",
+   "ok": true,
+   "detail": "('lg', 19.2)"
+  },
+  {
+   "name": "G3. '아주 크게' 게이트 가로 넘침·잘림 0 (문서·문구·링크·뱃지)",
+   "ok": true,
+   "detail": "(390, 390, [])"
+  },
+  {
+   "name": "G3. '아주 크게' 헤드라인 2줄 유지 · 버튼 2개 56px 이상 · 링크/푸터 터치 영역 ≥ 44px",
+   "ok": true,
+   "detail": "([56, 56], [44, 44, 44])"
+  },
+  {
+   "name": "G3. '아주 크게' 뱃지 화면 밖으로 나가지 않음 · 버튼 위에 겹침 유지",
+   "ok": true,
+   "detail": "(358, 390, 464, 477)"
+  },
+  {
+   "name": "G3. '아주 크게' 게이트 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G3. '아주 크게' 둘러보기 → 게스트 홈",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "G4. 360×740: 가로 넘침 0 · 버튼·링크·푸터 모두 화면 안",
+   "ok": true,
+   "detail": "(360, 360, [])"
+  },
+  {
+   "name": "G4. 360×740: 세로는 게이트 내부 스크롤로 접근(내용 잘림 없음)",
+   "ok": true,
+   "detail": "(740, 740)"
+  },
+  {
+   "name": "G4. 360×740 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "G5. 게이트 체류 + 지연 응답(1.2s) 20초: 크래시 0 · 게이트 유지 · JS 에러 0",
+   "ok": true,
+   "detail": "(True, [], [], [])"
+  },
+  {
+   "name": "G5. 지연 응답 20초 렌더 폭주 0 (총 렌더 ≤ 10 · 가드 0)",
+   "ok": true,
+   "detail": "{'count': 2, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "G5. 지연 응답 중에도 둘러보기 → 게스트 홈 정상 진입",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H1. 홈: 히어로 사진(assets/hero-home.jpg) 로드 완료(700×712) · 깨진 img 0",
+   "ok": true,
+   "detail": "[{'src': 'assets/hero-home.jpg', 'complete': True, 'nw': 700, 'nh': 712, 'w': 350}]"
+  },
+  {
+   "name": "H1. 홈: 선생님 아바타 밝은 일러스트 배경(#EAF3FF · rgb(234,243,255)) · 검은 박스 0",
+   "ok": true,
+   "detail": "['rgb(234, 243, 255)', 'rgb(234, 243, 255)', 'rgb(234, 243, 255)']"
+  },
+  {
+   "name": "H1. 찾기: 선생님 카드 4명 아바타 밝은 배경 · 깨진 이미지 0",
+   "ok": true,
+   "detail": "{'n': 4, 'avas': ['rgb(234, 243, 255)', 'rgb(234, 243, 255)', 'rgb(234, 243, 255)', 'rgb(234, 243, 255)'], 'imgs': 0}"
+  },
+  {
+   "name": "H1. 상세: 검은 전체 화면 오버레이 0(p.intro 없음 · detail-intro static · 배경 없음)",
+   "ok": true,
+   "detail": "{'hasP': True, 'pos': 'static', 'bg': 'none', 'h': 86, 'photoW': 350, 'photoH': 392, 'overlay': 0, 'topInPhoto': True, 'avaBg': 'rgb(234, 243, 255)', 'book': {'t': '예약하기', 'd': False}}"
+  },
+  {
+   "name": "H1. 상세: 사진 카드(350×392) 보임 · 화면 위 top 요소가 사진 카드 안 · 아바타 밝은 배경",
+   "ok": true,
+   "detail": "{'hasP': True, 'pos': 'static', 'bg': 'none', 'h': 86, 'photoW': 350, 'photoH': 392, 'overlay': 0, 'topInPhoto': True, 'avaBg': 'rgb(234, 243, 255)', 'book': {'t': '예약하기', 'd': False}}"
+  },
+  {
+   "name": "H1. 상세: 예약하기 버튼 활성(프로필 심사 중 문구로 막지 않음)",
+   "ok": true,
+   "detail": "{'t': '예약하기', 'd': False}"
+  },
+  {
+   "name": "H1. 예약 1단계: 선생님 아바타 밝은 배경 · 검은 영역 0",
+   "ok": true,
+   "detail": "{'ava': ['rgb(234, 243, 255)'], 'intro': 0, 'imgs': 0}"
+  },
+  {
+   "name": "H1. 홈·찾기·상세·예약 이미지 점검 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H2. 2단계: 전자 동의서 전에는 제출 버튼 disabled + 안내 문구",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H2. 정책 동의만 체크(전자 동의서 미동의): CTA 여전히 disabled",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H2. 강제 클릭도 차단: 결제/예약 요청 0 · 동의서 시트 열림/안내 토스트",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H2. 필수 3항목 미체크 저장 → 안내(필수 항목)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H2. 개인정보 동의 빠짐 → 여전히 저장 차단",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H2. 필수 3항목 동의 저장 → CTA 활성 · 동의 완료 표시",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H2. 동의서 완료 후 제출 → /api/pay/order(p1·90000) 정상 진행",
+   "ok": true,
+   "detail": "['/api/pay/order']"
+  },
+  {
+   "name": "H2b. 무료 평가도 전자 동의서 없으면 /api/intake/booking 전송 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H2b. 전자 동의서 완료 후 무료 평가 → /api/intake/booking(passId eval)",
+   "ok": true,
+   "detail": "['/api/intake/booking']"
+  },
+  {
+   "name": "H3. 10회권 선택 즉시 초안 저장(product=pack · agree=false 실제값)",
+   "ok": true,
+   "detail": "{'product': 'pack', 'draftProduct': 'pack', 'draftAgree': False}"
+  },
+  {
+   "name": "H3. 날짜 고르기 전 새로고침해도 10회권 선택 유지(무료로 되돌아감 0)",
+   "ok": true,
+   "detail": "{'product': 'pack', 'step': 1, 'pressed': ['pack']}"
+  },
+  {
+   "name": "H3. 2단계: 10회 이용권 900,000원 유지",
+   "ok": true,
+   "detail": "{'product': 'pack', 'step': 2, 'sum': '10회 이용권 900,000원 10회 완주 포인트 +45,000P 총 결제 금액 900,000원  방문 24시간 전까지 100% 환불 · 유효기간 90일'}"
+  },
+  {
+   "name": "H3. 2단계 새로고침: 단계·날짜·시간·10회권(900,000원) 그대로",
+   "ok": true,
+   "detail": "{'product': 'pack', 'step': 2, 'dateIso': '2026-12-25', 'time': '오전 11:30', 'sum': '10회 이용권 900,000원 10회 완주 포인트 +45,000P 총 결제 금액 900,000원  방문 24시간 전까지 100% 환불 · 유효기간 90일'}"
+  },
+  {
+   "name": "H3b. 1회권 선택 → 상세로 갔다가 다시 예약: 90,000원 1회권 유지",
+   "ok": true,
+   "detail": "({'product': 'once'}, {'product': 'once', 'pressed': ['once']})"
+  },
+  {
+   "name": "H3b. 로그인 복귀(세션+새로고침) 후에도 1회권 90,000원 2단계 유지",
+   "ok": true,
+   "detail": "{'product': 'once', 'step': 2, 'sum': '방문 재활 1회 90,000원 총 결제 금액 90,000원  방문 24시간 전까지 100% 환불 · 유효기간 90일'}"
+  },
+  {
+   "name": "H3c. 유료 상품만 고른 초안도 \"작성 중인 예약\" 배너에 10회 이용권 표시",
+   "ok": true,
+   "detail": "작성 중인 예약이 있어요\n\n파트너 선생님 A · 10회 이용권 · 날짜 미선택\n\n이어서 하기\n지우기"
+  },
+  {
+   "name": "H3c. 초안 이어하기 → 10회 이용권 복원 · 동의 체크는 자동으로 켜지지 않음",
+   "ok": true,
+   "detail": "{'product': 'pack', 'agree': False}"
+  },
+  {
+   "name": "H4. 홈 기본 지역 칩 = 일산동구 · 추천 카드 3명(A·B·D)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H4. 홈에서 파주 선택 → 칩 파주 · 추천 카드 A·C·D · 부제 \"파주 바로 예약\"",
+   "ok": true,
+   "detail": "파주 바로 예약"
+  },
+  {
+   "name": "H4. 홈 파주 → 찾기 필터도 파주(선택 활성 · 선생님 3명)",
+   "ok": true,
+   "detail": "{'region': 'paju', 'pressed': ['paju'], 'count': '선생님 3명'}"
+  },
+  {
+   "name": "H4. 예약 담당 선생님 변경: 파주 가능 선생님만(A·C·D · 일산동구 전용 B 제외) + 안내",
+   "ok": true,
+   "detail": "{'lead': '파주 방문이 가능한 선생님만 보여드려요.', 'opts': ['A', 'C', 'D']}"
+  },
+  {
+   "name": "H4. 찾기에서 일산동구 선택 → 홈 지역 칩·추천 카드(A·B·D)도 일산동구로 연동",
+   "ok": true,
+   "detail": "({'region': 'ilsandong', 'homeRegion': 'ilsandong'}, {'pill': '일산동구', 'cards': ['파트너 선생님 A', '파트너 선생님 B', '파트너 선생님 D']})"
+  },
+  {
+   "name": "H4. 찾기에서 덕양구(오픈 전) 선택 → 안내 + 오픈 알림 신청 버튼",
+   "ok": true,
+   "detail": "조건에 맞는 선생님이 없어요\n\n덕양구는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.\n\n덕양구 오픈 알림 신청"
+  },
+  {
+   "name": "H4. 오픈 알림 신청 시트 열림(덕양구)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H4. 지역 연동 점검 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H5. 찾기 카드: \"프로필 심사 중 · 예약 요청 가능\"(심사 완료 후 예약 가능 0)",
+   "ok": true,
+   "detail": "['프로필 심사 중 · 예약 요청 가능', '프로필 심사 중 · 예약 요청 가능', '프로필 심사 중 · 예약 요청 가능', '프로필 심사 중 · 예약 요청 가능']"
+  },
+  {
+   "name": "H5. 전 화면(홈·찾기·상세·예약·상담·기록·마이)에 \"심사 완료 후 예약 가능/프로필 심사 후 안내/심사 중인 선생님\" 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H5. 상세: \"가장 빠른 일정 = 예약 화면에서 날짜 선택\" · 예약하기 활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H5. 홈: 섹션 \"파트너 선생님\" · 카드 \"예약 요청 가능\" · \"심사 중인 선생님\" 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H5. 결제 수단 카드: 국민·현대카드 심사 중 안내 유지 · 다른 수단 결제 가능 문구 · CTA \"결제하고 예약 요청하기\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "H5. 문구 점검 중 콘솔·JS 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H6. 홈 + 지연 응답(1.2s) 20초 체류: 크래시 0 · JS/콘솔 에러 0 · 홈 유지",
+   "ok": true,
+   "detail": "(True, [], [], [])"
+  },
+  {
+   "name": "H6. 지연 응답 20초 렌더 폭주 0 (총 렌더 ≤ 20 · 가드 0)",
+   "ok": true,
+   "detail": "{'count': 2, 'guarded': 0, 'wave': 1}"
+  },
+  {
+   "name": "H6. 지연 응답 중 상세 이동: 검은 오버레이 0(detail-intro static) · 내용 표시",
+   "ok": true,
+   "detail": "{'pos': 'static', 'txt': True}"
+  }
+ ],
+ "shots": [
+  {
+   "file": "v162_390_01_home.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_01_home.png"
+  },
+  {
+   "file": "v162_390_02_find.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_02_find.png"
+  },
+  {
+   "file": "v162_390_07_consult_locked.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_07_consult_locked.png"
+  },
+  {
+   "file": "v162_390_03_detail.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_03_detail.png"
+  },
+  {
+   "file": "v162_390_04_booking_step1.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_04_booking_step1.png"
+  },
+  {
+   "file": "v162_390_05_booking_step2.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_05_booking_step2.png"
+  },
+  {
+   "file": "v162_390_06_done_requested.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_06_done_requested.png"
+  },
+  {
+   "file": "v162_390_05b_pay_failed.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_05b_pay_failed.png"
+  },
+  {
+   "file": "v162_390_09_my_guest.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_09_my_guest.png"
+  },
+  {
+   "file": "v162_390_10_my_confirmed.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_10_my_confirmed.png"
+  },
+  {
+   "file": "v162_390_11_consult_confirmed.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_11_consult_confirmed.png"
+  },
+  {
+   "file": "v162_390_12_chat_confirmed.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_12_chat_confirmed.png"
+  },
+  {
+   "file": "v162_390_08_consult_inquiry_done.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_08_consult_inquiry_done.png"
+  },
+  {
+   "file": "v162_390_13_my_font_lg.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_13_my_font_lg.png"
+  },
+  {
+   "file": "v162_390_14_records.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_14_records.png"
+  },
+  {
+   "file": "v162_1280_15_home_pc.png",
+   "path": "/workspace/downloads/v165-shot/v162_1280_15_home_pc.png"
+  },
+  {
+   "file": "v162_390_16_ops_partner.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_16_ops_partner.png"
+  },
+  {
+   "file": "v162_390_17_ops_teacher_home.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_17_ops_teacher_home.png"
+  },
+  {
+   "file": "v162_390_18_ops_admin.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_18_ops_admin.png"
+  },
+  {
+   "file": "v162_390_19_home_next.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_19_home_next.png"
+  },
+  {
+   "file": "v162_390_20_receipt.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_20_receipt.png"
+  },
+  {
+   "file": "v162_390_21_refund.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_21_refund.png"
+  },
+  {
+   "file": "v162_390_22_reschedule.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_22_reschedule.png"
+  },
+  {
+   "file": "v162_390_23_done_pass.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_23_done_pass.png"
+  },
+  {
+   "file": "v162_390_24_records_real.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_24_records_real.png"
+  },
+  {
+   "file": "v162_390_25_booking_prefill.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_25_booking_prefill.png"
+  },
+  {
+   "file": "v162_390_26_ops_partner_direct.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_26_ops_partner_direct.png"
+  },
+  {
+   "file": "v162_390_27_my_admin.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_27_my_admin.png"
+  },
+  {
+   "file": "v162_390_28_ops_admin_direct.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_28_ops_admin_direct.png"
+  },
+  {
+   "file": "v162_390_29_ops_teacher_direct.png",
+   "path": "/workspace/downloads/v165-shot/v162_390_29_ops_teacher_direct.png"
+  },
+  {
+   "file": "v162_01_intro.png",
+   "path": "/workspace/downloads/v165-shot/v162_01_intro.png"
+  },
+  {
+   "file": "v162_02_gate.png",
+   "path": "/workspace/downloads/v165-shot/v162_02_gate.png"
+  },
+  {
+   "file": "v162_03_home_login_banner.png",
+   "path": "/workspace/downloads/v165-shot/v162_03_home_login_banner.png"
+  },
+  {
+   "file": "v162_04_auth_consent.png",
+   "path": "/workspace/downloads/v165-shot/v162_04_auth_consent.png"
+  },
+  {
+   "file": "v162_05_kakao_redirect_click.png",
+   "path": "/workspace/downloads/v165-shot/v162_05_kakao_redirect_click.png"
+  },
+  {
+   "file": "v162_06_kakao_role.png",
+   "path": "/workspace/downloads/v165-shot/v162_06_kakao_role.png"
+  },
+  {
+   "file": "v162_07_consult_chat_open.png",
+   "path": "/workspace/downloads/v165-shot/v162_07_consult_chat_open.png"
+  },
+  {
+   "file": "v162_08_chat_server.png",
+   "path": "/workspace/downloads/v165-shot/v162_08_chat_server.png"
+  },
+  {
+   "file": "v162_09_records_server.png",
+   "path": "/workspace/downloads/v165-shot/v162_09_records_server.png"
+  },
+  {
+   "file": "v162_10_home_reviews.png",
+   "path": "/workspace/downloads/v165-shot/v162_10_home_reviews.png"
+  },
+  {
+   "file": "v162_11_detail_reviews.png",
+   "path": "/workspace/downloads/v165-shot/v162_11_detail_reviews.png"
+  },
+  {
+   "file": "v162_12_review_sheet.png",
+   "path": "/workspace/downloads/v165-shot/v162_12_review_sheet.png"
+  },
+  {
+   "file": "v162_13_points.png",
+   "path": "/workspace/downloads/v165-shot/v162_13_points.png"
+  },
+  {
+   "file": "v162_14_consent_sheet.png",
+   "path": "/workspace/downloads/v165-shot/v162_14_consent_sheet.png"
+  },
+  {
+   "file": "v162_15_notif_preview.png",
+   "path": "/workspace/downloads/v165-shot/v162_15_notif_preview.png"
+  },
+  {
+   "file": "v162_16_tutorial.png",
+   "path": "/workspace/downloads/v165-shot/v162_16_tutorial.png"
+  },
+  {
+   "file": "v162_17_consult_faq.png",
+   "path": "/workspace/downloads/v165-shot/v162_17_consult_faq.png"
+  },
+  {
+   "file": "v162_18_find_distance.png",
+   "path": "/workspace/downloads/v165-shot/v162_18_find_distance.png"
+  },
+  {
+   "file": "v162_19_find_two_col.png",
+   "path": "/workspace/downloads/v165-shot/v162_19_find_two_col.png"
+  },
+  {
+   "file": "v162_20_booking_step2_new.png",
+   "path": "/workspace/downloads/v165-shot/v162_20_booking_step2_new.png"
+  },
+  {
+   "file": "v162_21_booking_draft_resume.png",
+   "path": "/workspace/downloads/v165-shot/v162_21_booking_draft_resume.png"
+  },
+  {
+   "file": "v162_22_ops_admin_reviews.png",
+   "path": "/workspace/downloads/v165-shot/v162_22_ops_admin_reviews.png"
+  },
+  {
+   "file": "v162_23_delay_guest_home.png",
+   "path": "/workspace/downloads/v165-shot/v162_23_delay_guest_home.png"
+  },
+  {
+   "file": "v162_24_delay_chat.png",
+   "path": "/workspace/downloads/v165-shot/v162_24_delay_chat.png"
+  },
+  {
+   "file": "v162_25_live_guest_home.png",
+   "path": "/workspace/downloads/v165-shot/v162_25_live_guest_home.png"
+  },
+  {
+   "file": "v162_26_live_login_home.png",
+   "path": "/workspace/downloads/v165-shot/v162_26_live_login_home.png"
+  },
+  {
+   "file": "v163_booking_dates.png",
+   "path": "/workspace/downloads/v165-shot/v163_booking_dates.png"
+  },
+  {
+   "file": "v163_booking_dates_lg.png",
+   "path": "/workspace/downloads/v165-shot/v163_booking_dates_lg.png"
+  },
+  {
+   "file": "v164_gate.png",
+   "path": "/workspace/downloads/v165-shot/v164_gate.png"
+  },
+  {
+   "file": "v164_gate_lg.png",
+   "path": "/workspace/downloads/v165-shot/v164_gate_lg.png"
+  },
+  {
+   "file": "v165_home_images.png",
+   "path": "/workspace/downloads/v165-shot/v165_home_images.png"
+  },
+  {
+   "file": "v165_detail_fixed.png",
+   "path": "/workspace/downloads/v165-shot/v165_detail_fixed.png"
+  },
+  {
+   "file": "v165_consent_sheet.png",
+   "path": "/workspace/downloads/v165-shot/v165_consent_sheet.png"
+  },
+  {
+   "file": "v165_booking_consent_done.png",
+   "path": "/workspace/downloads/v165-shot/v165_booking_consent_done.png"
+  },
+  {
+   "file": "v165_booking_step2_restored.png",
+   "path": "/workspace/downloads/v165-shot/v165_booking_step2_restored.png"
+  },
+  {
+   "file": "v165_find_paju_synced.png",
+   "path": "/workspace/downloads/v165-shot/v165_find_paju_synced.png"
+  },
+  {
+   "file": "v165_booking_partner_pick_paju.png",
+   "path": "/workspace/downloads/v165-shot/v165_booking_partner_pick_paju.png"
+  },
+  {
+   "file": "v165_home_wording.png",
+   "path": "/workspace/downloads/v165-shot/v165_home_wording.png"
+  },
+  {
+   "file": "v165_delay20_detail.png",
+   "path": "/workspace/downloads/v165-shot/v165_delay20_detail.png"
+  }
+ ],
+ "console_errors": [
+  {
+   "type": "v162",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "type": "v162",
+   "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+   "type": "v162",
+   "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+   "type": "v162",
+   "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  }
+ ],
+ "page_errors": [],
+ "requests_failed": [],
+ "external_hosts": [
+  "49-247-132-133.sslip.io",
+  "js.tosspayments.com",
+  "t1.kakaocdn.net"
+ ],
+ "summary": {
+  "ok": 408,
+  "total": 408,
+  "failed": []
+ }
+}

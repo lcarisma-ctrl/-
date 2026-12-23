@@ -251,6 +251,12 @@ const ctx = {
   logout() {
     auth.logout();
     state.profileName = '';
+    /* v165 — 로그아웃 시 이름·번호·주소는 지우고, 고르던 상품·날짜는 남긴다 */
+    const bk = state.booking || {};
+    state.booking = Object.assign(freshBooking(), {
+      partnerId: bk.partnerId || 'A', product: bk.product || 'eval', step: bk.step === 2 ? 2 : 1,
+      dateIso: bk.dateIso || '', time: bk.time || null,
+    }, { name: '', phone: '', addr: '', memo: '', agree: false });
     ctx.save();
   },
   /* 회원 탈퇴 직후 — 이 기기의 앱 상태를 처음(게스트)으로 되돌린다 */
@@ -352,11 +358,16 @@ function render() {
   currentName = name;
 
   if (name === 'booking' && param) {
-    if (!sameRoute || state.booking.partnerId !== param) {
+    /* v165 — 새로고침·로그인 복귀로 되살린 작성 중 예약(같은 선생님)은 단계·날짜·동의를 그대로 이어간다 */
+    const kept = !!state._bookingRestored && state.booking.partnerId === param;
+    state._bookingRestored = false;
+    if (!kept && (!sameRoute || state.booking.partnerId !== param)) {
       state.booking.partnerId = param;
       state.booking.step = 1;
       state.booking.agree = false;
     }
+  } else {
+    state._bookingRestored = false;
   }
   if (name === 'detail' && param) {
     // 상세 진입 시 상담 맥락(특정 선생님)을 기록
@@ -459,6 +470,16 @@ function loadSaved() {
     if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
+    /* v165 — 작성 중이던 예약(상품·단계·날짜·시간) 복원 */
+    if (s.booking && typeof s.booking === 'object') {
+      const bk = Object.assign(freshBooking(), s.booking);
+      bk.step = bk.step === 2 ? 2 : 1;
+      bk.product = ['eval', 'once', 'pack', 'pass'].includes(bk.product) ? bk.product : 'eval';
+      bk.partnerId = PARTNERS.some((p) => p.id === bk.partnerId) ? bk.partnerId : 'A';
+      bk.agree = !!bk.agree;
+      state.booking = bk;
+      state._bookingRestored = true;
+    }
   } catch (_) {}
 }
 
@@ -476,7 +497,7 @@ function restoreBookingFromPending(p) {
     step: 2, partnerId: p.partnerId || 'A', product: p.planId || 'once',
     dateIso: p.dateIso || '', time: p.time || '',
     name: p.name || '', phone: p.phone || '', addr: p.addr || '', memo: p.memo || '',
-    pay: '토스페이먼츠', agree: true,
+    pay: '토스페이먼츠', agree: store.requiredConsentOk(state),
   };
 }
 
@@ -596,7 +617,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v164',
+  version: 'v165',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

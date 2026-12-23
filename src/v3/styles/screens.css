@@ -158,7 +158,7 @@
 .stat-row div+div{border-left:1px solid var(--line2)}
 .stat-row b{display:block;font-size:1.125rem;font-weight:800;color:var(--navy);margin-bottom:3px}
 .stat-row span{font-size:0.75rem;color:var(--faint);font-weight:600}
-.intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
+.detail-intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
 .cred{display:flex;gap:14px;padding:17px 19px;border-bottom:1px solid var(--line2)}
 .cred:last-child{border-bottom:0}

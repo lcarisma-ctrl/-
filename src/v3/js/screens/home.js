@@ -52,7 +52,7 @@ export function html(ctx) {
         <span class="nm">${p.name}</span>
         <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
         <span class="foot">
-          <span class="next"><i></i>프로필 심사 중</span>
+          <span class="next"><i></i>예약 요청 가능</span>
           <span class="pr">${won(BRAND.price)}원<small> /회</small></span>
         </span>
       </span>
@@ -131,7 +131,7 @@ export function html(ctx) {
 
     <div class="sec">
       <div class="sec-head">
-        <div><h3>심사 중인 선생님</h3><p data-reco-sub>${reg.id === 'all' ? '일산동구 · 파주 바로 예약' : `${reg.label} · 파주 바로 예약`}</p></div>
+        <div><h3>파트너 선생님</h3><p data-reco-sub>${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} 바로 예약</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>

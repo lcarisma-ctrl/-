@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -9,6 +9,14 @@ export const title = '예약하기 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
 const planOf = (id) => PLANS.find((p) => p.id === id) || PLANS[0];
+const PAID_PRODUCTS = ['once', 'pack', 'pass'];
+const isPaidProduct = (id) => PAID_PRODUCTS.includes(String(id || ''));
+/* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
+function consentReady(ctx) {
+  const ag = ctx.state.consentSheet && ctx.state.consentSheet.agreed;
+  if (!ag) return false;
+  return CONSENT_ITEMS.filter((it) => it.required).every((it) => ag[it.key] === true);
+}
 /* 이용권 사용(pass)은 PLANS 밖의 동적 상품 — 잔여 이용권 1장을 1회 차감 */
 function planInfo(ctx, id) {
   if (id === 'pass') {
@@ -134,20 +142,25 @@ function ctaHTML(ctx) {
     return `<p class="cta-sum">${sum}</p><button class="btn" type="button" id="bookNext" ${ready ? '' : 'disabled'}>다음 단계로</button>`;
   }
   const busy = !!ctx.state._payBusy;
+  const consentOk = consentReady(ctx);
   const label = plan.isPass ? '이용권 1회 사용하고 예약 요청하기' : (plan.price === 0 ? '무료 평가 요청하기' : `${won(plan.price)}원 결제하고 예약 요청하기`);
   return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
-    + `<button class="btn" type="button" id="bookNext" ${b.agree && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
+    + (consentOk ? '' : '<p class="cta-sum" id="ctaConsentHint" style="margin:-4px 0 8px;color:var(--blue-d);font-weight:700">방문 전 전자 동의서 필수 3항목에 동의하면 예약할 수 있어요</p>')
+    + `<button class="btn" type="button" id="bookNext" ${b.agree && consentOk && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
 }
 
 export function html(ctx) {
   const b = ctx.state.booking;
+  const consentOk = consentReady(ctx);
   /* v163 · 지난·휴무·마감으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
   const dr = ctx.state.draft && ctx.state.draft.booking && ctx.state.draft.at && (Date.now() - ctx.state.draft.at < 86400000) ? ctx.state.draft.booking : null;
-  const resumeBanner = (b.step === 1 && dr && !b._fromDraft && (dr.dateIso || dr.step === 2) && !b.dateIso)
+  const drPlan = dr ? planInfo(ctx, dr.product || 'eval') : null;
+  const drHas = !!(dr && (dr.dateIso || dr.step === 2 || isPaidProduct(dr.product)));
+  const resumeBanner = (b.step === 1 && dr && drHas && !b._fromDraft && !b.dateIso)
     ? `<div class="card" id="draftBanner" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft);padding:14px 15px"><b style="display:block;font-size:.92rem;color:var(--navy)">작성 중인 예약이 있어요</b>`
-      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
+      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${drPlan ? drPlan.name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" type="button" data-act="draftResume">이어서 하기</button><button class="btn line sm" type="button" data-act="draftDiscard">지우기</button></div></div>'
     : '';
   if (b.step === 2) {
@@ -190,7 +203,7 @@ export function html(ctx) {
         <h3>안심 옵션 <span class="badge gray">선택</span></h3>
         <p class="hint">나중에 바꿀 수 있어요.</p>
         ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
-        <button class="btn line sm" type="button" data-act="consent" style="margin-top:10px">방문 전 전자 동의서 5항목 확인</button>
+        <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}" style="margin-top:10px;width:100%">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
       </div>
       <div class="book-card" id="payCard" ${plan.price === 0 ? 'hidden' : ''}>
         <h3>결제 수단</h3>
@@ -413,8 +426,9 @@ export function mount(el, ctx) {
   const b = ctx.state.booking;
   const saveDraft = () => {
     try {
-      if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length)) {
-        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: true })), at: Date.now() };
+      /* v165 — 유료 상품 선택도 초안으로 저장(날짜를 고르기 전에 새로고침·이동해도 선택이 사라지지 않게) · agree 는 실제 체크값 그대로 */
+      if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length) || isPaidProduct(b.product)) {
+        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: !!b.agree })), at: Date.now() };
         ctx.save();
       }
     } catch (_) {}
@@ -455,6 +469,7 @@ export function mount(el, ctx) {
       const okAddr = validate('fAddr', 'inAddr', (v) => v.length >= 6);
       if (!okName || !okPhone || !okAddr) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
       if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
+      if (!consentReady(ctx)) { ctx.toast('방문 전 전자 동의서 필수 3항목에 먼저 동의해 주세요'); ctx.sheets.openConsentSheet(ctx); return; }
       if (ctx.state._payBusy) return;
       const plan = planInfo(ctx, b.product);
       if (plan.isPass) submitPass(ctx, b);
@@ -500,7 +515,7 @@ export function mount(el, ctx) {
       } else if (act.dataset.act === 'draftResume') {
         const dr = ctx.state.draft && ctx.state.draft.booking;
         if (dr) {
-          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: dr.agree !== false });
+          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: !!dr.agree });
           ctx.rerender();
         }
       } else if (act.dataset.act === 'draftDiscard') {

@@ -67,7 +67,7 @@ function card(p, ctx, twoCol) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>프로필 심사 중 · 심사 완료 후 예약 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
+      <span class="next"><i></i>프로필 심사 중 · 예약 요청 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -86,11 +86,16 @@ export function html(ctx) {
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
 
   let listHTML = '';
+  const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
+  const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
   if (!list.length) {
-    const msg = f.cond === '소아 재활'
-      ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-      : '필터를 줄이거나 다른 지역을 골라 보세요.';
+    const msg = soonReg
+      ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
+      : (f.cond === '소아 재활'
+        ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
+        : '필터를 줄이거나 다른 지역을 골라 보세요.');
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
+      + (soonReg ? `<button class="btn" type="button" data-act="notify" style="margin-bottom:8px">${soonReg.label} 오픈 알림 신청하기</button>` : '')
       + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
   } else {
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
@@ -195,7 +200,11 @@ export function mount(el, ctx) {
         }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       } else if (a === 'reset') {
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+        ctx.save();
         ctx.rerender();
+      } else if (a === 'notify') {
+        const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
+        if (r) ctx.sheets.openNotify(ctx, r.label);
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
@@ -205,8 +214,14 @@ export function mount(el, ctx) {
     }
     const chip = e.target.closest('[data-region],[data-cond]');
     if (chip) {
-      if (chip.dataset.region) ctx.state.find.region = chip.dataset.region;
+      if (chip.dataset.region) {
+        ctx.state.find.region = chip.dataset.region;
+        /* v165 — 찾기에서 고른 지역을 홈 지역 칩과 잇는다(전체 지역은 홈 선택을 그대로 둔) */
+        const rr = ctx.region(chip.dataset.region);
+        if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
+      }
       if (chip.dataset.cond) ctx.state.find.cond = chip.dataset.cond;
+      ctx.save();
       ctx.rerender();
     }
   });

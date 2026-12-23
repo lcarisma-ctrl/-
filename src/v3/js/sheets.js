@@ -55,6 +55,8 @@ export function openRegion(ctx) {
     const r = ctx.region(c.dataset.loc);
     if (r.status !== 'open') { closeSheet(); openNotify(ctx, r.label); return; }
     ctx.state.homeRegion = c.dataset.loc;
+    /* v165 — 홈에서 고른 지역을 찾기 필터에도 그대로 잇는다 */
+    if (ctx.state.find) ctx.state.find.region = c.dataset.loc;
     ctx.save();
     closeSheet();
     ctx.rerender();
@@ -125,10 +127,17 @@ export function openSort(ctx) {
   }));
 }
 
-/* ---------- 담당 선생님 변경 (예약) ---------- */
+/* ---------- 담당 선생님 변경 (예약) — 선택한 방문 지역이 가능한 선생님만 ---------- */
 export function openPartnerPick(ctx, onPick) {
-  openSheet('담당 선생님 변경', '<div class="card rows">'
-    + PARTNERS.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
+  const regId = (ctx.state.find && ctx.state.find.region && ctx.state.find.region !== 'all') ? ctx.state.find.region : ctx.state.homeRegion;
+  const reg = REGIONS.find((r) => r.id === regId) || null;
+  const regLbl = reg && reg.status === 'open' ? reg.label : '';
+  let list = regLbl ? PARTNERS.filter((p) => p.areas.includes(regLbl)) : PARTNERS;
+  if (!list.length) list = PARTNERS;
+  openSheet('담당 선생님 변경',
+    (regLbl ? `<p class="sheet-lead">${regLbl} 방문이 가능한 선생님만 보여드려요.</p>` : '')
+    + '<div class="card rows">'
+    + list.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
       + `<span class="k" style="flex:1">${p.name}<br><small style="color:var(--sub);font-weight:500">${p.fieldLabel} · ${p.areas.join(' · ')}</small></span>`
       + `<span class="v">${p.id === ctx.state.booking.partnerId ? '선택됨' : '선택'}</span></button>`).join('')
     + '</div>');
@@ -1363,7 +1372,7 @@ export function openConsentSheet(ctx) {
       + `<span style="display:block;margin-top:3px;font-size:.78rem;color:var(--sub);line-height:1.6">${escHtml(it.body)}</span></span></label>`;
   }).join('');
   openSheet('방문 전 전자 동의서',
-    '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 방문이 확정되고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
+    '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 예약을 요청할 수 있고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
     + `<div class="card" style="padding:6px 16px">${items}</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
     + '<button class="btn" type="button" id="consentSave" style="margin-top:14px">모두 확인하고 동의</button>'

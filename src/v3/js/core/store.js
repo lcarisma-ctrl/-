@@ -1,6 +1,7 @@
 // 똑똑쌤 v3 — 실제 데이터 저장(localStorage) · 예약/이용권 모델
 //   예약 상태값: none → requested → confirmed (선생님·관리자 앱과 같은 기준값)
 import { digits, normPhone } from './auth.js';
+import { CONSENT_ITEMS } from '../data.js';
 
 export const V3_STATE_KEY = 'ttokttok_v3_state_v1';
 export const PENDING_PAY_KEY = 'ttokttok_v3_pending_pay_v1';
@@ -34,6 +35,13 @@ export function expiryIso(fromIso, days = 90) {
   const d = dateFromIso(fromIso) || new Date();
   d.setDate(d.getDate() + days);
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+/* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
+export function requiredConsentOk(state) {
+  const ag = state && state.consentSheet && state.consentSheet.agreed;
+  if (!ag) return false;
+  return CONSENT_ITEMS.filter((it) => it.required).every((it) => ag[it.key] === true);
 }
 
 /* 상품(화면 id) ↔ 결제 passId (relay PAY_PASSES: p1 90,000 / p10 900,000) */
@@ -103,6 +111,8 @@ export function saveV3State(state) {
       consentSheet: state.consentSheet || null,
       bookmark: state.bookmark || null,
       callbacks: state.callbacks || [],
+      /* v165 — 작성 중인 예약(상품·날짜·단계)을 새로고침·로그인 복귀 뒤에도 잃지 않게 저장 */
+      booking: state.booking ? (() => { const b = JSON.parse(JSON.stringify(state.booking || {})); delete b._fromDraft; delete b._payBusy; return b; })() : null,
     };
     localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
     return true;
