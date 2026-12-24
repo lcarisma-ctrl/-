@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v165">
+  <meta name="app-version" content="v166">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1830,6 +1830,9 @@ const api = {
   points(opts) { return apiGet('/api/points', {}, opts); },
   /* 카카오 인가코드 → 토큰 교환(서버 kakao-auth 8123, nginx /api/kakao/) */
   kakaoToken(code, redirectUri) { return apiPost('/api/kakao/token', { code, redirect_uri: redirectUri }, { timeout: 12000 }); },
+  /* v166 — 카카오 proof 검증 세션(연결된 번호면 OTP 없이 토큰 발급) · OTP 통과 번호에 kakao_id 연결 */
+  kakaoSession(proof) { return apiPost('/api/kakao/session', { proof }, { timeout: 12000 }); },
+  kakaoLink(proof, token) { return apiPost('/api/kakao/link', { proof, token }, { timeout: 12000 }); },
 };
 
 return { API_BASE, authHeaders, apiPost, apiGet, api };
@@ -2044,12 +2047,75 @@ function startKakaoAuthorize(intent) {
     } catch (_) { return { ok: false, error: 'authorize_failed' }; }
   });
 }
-/* 돌아온 ?code= 를 국내 서버(/api/kakao/token)에서 토큰 교환·프로필 조회로 바꾼다. */
+/* 돌아온 ?code= 를 국내 서버(/api/kakao/token)에서 토큰 교환·프로필 조회로 바꾼다.
+   v166 — 서버가 HMAC 서명한 단기 kakao proof(24시간)도 함께 받아 연결·세션 확인에 쓴다. */
 function exchangeKakaoCode(code) {
   return api.kakaoToken(code, kakaoRedirectUri()).then((d) => {
     if (!d || d.ok !== true || !d.id) { const e = new Error('kakao_failed'); e.code = (d && d.error) || 'kakao_failed'; throw e; }
-    return { id: String(d.id), nickname: String(d.nickname || '') };
+    return { id: String(d.id), nickname: String(d.nickname || ''), proof: String(d.proof || '') };
   });
+}
+
+/* v166 — 카카오만 누르고 아직 휴대폰 번호가 연결되지 않은 상태(게스트와 구분) */
+function kakaoGuest() {
+  if (currentSession()) return null;
+  const k = readKakao();
+  if (!k || !k.id) return null;
+  if (k.linked && k.phone) return null;
+  return k;
+}
+/* 서버가 확인한 kakao 세션(OTP 검증 응답과 같은 모양)을 이 기기 로그인 세션으로 저장한다. */
+function writeKakaoSession(d, profile) {
+  if (!d || d.ok !== true || d.linked !== true || !d.token) return null;
+  const p = normPhone(d.phone || '');
+  if (!p) return null;
+  const role = String(d.role || 'user');
+  const signupRole = role === 'teacher' || role === 'therapist' || role === 'partner' ? 'therapist' : 'customer';
+  const s = {
+    token: String(d.token || ''),
+    provider: 'kakao',
+    phone: p,
+    user: { id: `usr_otp_${hashPhone(p)}`, phone: p },
+    token_expires_at: nowSec() + Number(d.expires_in || 1800),
+    trust_until: nowSec() + TRUST_SEC,
+    saved_at: new Date().toISOString(),
+    admin: d.admin === true,
+    role,
+  };
+  if (d.admin === true && d.admin_token) {
+    s.admin_token = String(d.admin_token);
+    try {
+      localStorage.setItem(ADMIN_KEY, JSON.stringify({
+        token: String(d.admin_token), phone: p,
+        saved_at: new Date().toISOString(), trust_until: nowSec() + TRUST_SEC,
+      }));
+    } catch (_) {}
+  }
+  writeSession(s);
+  const nickname = String((profile && profile.nickname) || d.nickname || '').slice(0, 20);
+  if (profile && profile.id) {
+    saveKakao({ id: String(profile.id), nickname, phone: p, role: signupRole, linked: true, linkedAt: new Date().toISOString() });
+  }
+  try {
+    localStorage.setItem(SIGNUP_KEY, JSON.stringify({ phone: p, role: signupRole, name: nickname || '회원', at: new Date().toISOString() }));
+  } catch (_) {}
+  upsertSavedAccount(p, nickname || '회원', signupRole);
+  return s;
+}
+/* OTP 인증을 통과한 번호에 보관 중인 kakao proof 를 서버로 보내 영속 연결한다(실패해도 조용히 넘어감). */
+function linkKakaoPending(token, phone) {
+  const k = readKakao();
+  if (!k || !k.id || !k.proof || !token) return Promise.resolve(null);
+  return api.kakaoLink(k.proof, token).then((d) => {
+    if (!d || d.ok !== true || d.linked !== true) return null;
+    const p = normPhone(phone || '');
+    const next = {
+      id: k.id, nickname: k.nickname || '', phone: p || '', role: k.role || 'customer',
+      linked: true, linkedAt: d.linkedAt || new Date().toISOString(),
+    };
+    saveKakao(next);
+    return next;
+  }).catch(() => null);
 }
 
 /* 가입 동의 기록 — 이용약관·개인정보(필수), 광고성 정보(선택)를 시각·버전과 함께 남긴다. */
@@ -2135,7 +2201,7 @@ function otpErrorText(err, stage) {
   return '인증을 마치지 못했어요. 잠시 뒤에 다시 시도해 주세요.';
 }
 
-return { AUTH_KEY, SIGNUP_KEY, LOCAL_USERS_KEY, ADMIN_KEY, digits, normPhone, fmtPhone, maskPhone, readSession, usableSession, currentSession, sessionPhone, sessionToken, readSignup, saveSignup, clearSignup, requestOtp, verifyOtp, logout, SAVED_ACCOUNTS_KEY, KAKAO_KEY, KAKAO_INTENT_KEY, KAKAO_CFG, readSavedAccounts, upsertSavedAccount, removeSavedAccount, readKakao, saveKakao, kakaoRedirectUri, kakaoIntentSet, kakaoIntentTake, loadKakaoSdk, startKakaoAuthorize, exchangeKakaoCode, appendConsent, wipeDeviceStorage, adminSession, isAdmin, accountRole, otpErrorText };
+return { AUTH_KEY, SIGNUP_KEY, LOCAL_USERS_KEY, ADMIN_KEY, digits, normPhone, fmtPhone, maskPhone, readSession, usableSession, currentSession, sessionPhone, sessionToken, readSignup, saveSignup, clearSignup, requestOtp, verifyOtp, logout, SAVED_ACCOUNTS_KEY, KAKAO_KEY, KAKAO_INTENT_KEY, KAKAO_CFG, readSavedAccounts, upsertSavedAccount, removeSavedAccount, readKakao, saveKakao, kakaoRedirectUri, kakaoIntentSet, kakaoIntentTake, loadKakaoSdk, startKakaoAuthorize, exchangeKakaoCode, kakaoGuest, writeKakaoSession, linkKakaoPending, appendConsent, wipeDeviceStorage, adminSession, isAdmin, accountRole, otpErrorText };
 })());
 
 __def('core/store', (function() {
@@ -4173,7 +4239,15 @@ function html(ctx) {
       </span>
     </button>`).join('');
 
-  const loginBanner = !u.loggedIn ? `
+  const kg = u.kakaoGuest;
+  const loginBanner = !u.loggedIn ? (kg ? `
+  <div class="login-banner" id="homeKakaoBanner">
+    <b>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨</b>
+    <p>카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+    <div class="lb-btns">
+      <button class="btn line" type="button" data-act="kakaoLink">휴대폰 번호 연결하기</button>
+    </div>
+  </div>` : `
   <div class="login-banner" id="homeLoginBanner">
     <b>로그인하고 예약·기록·채팅을 이어서</b>
     <p>예약 상태·이용권·선생님 기록·1:1 채팅이 한 곳에 모여요. 첫 방문 평가는 무료예요.</p>
@@ -4181,7 +4255,7 @@ function html(ctx) {
       <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
       <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
     </div>
-  </div>` : '';
+  </div>`) : '';
 
   return `
   <div class="home-head">
@@ -4327,6 +4401,7 @@ function mount(el, ctx) {
     const act = b.dataset.act;
     if (act === 'loginKakao') { ctx.openAuth({ intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 40); }
     else if (act === 'loginPhone') ctx.openAuth({ intent: 'login', mode: 'phone' });
+    else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
@@ -5220,12 +5295,24 @@ function mount(el, ctx) {
       if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
       if (!consentReady(ctx)) { ctx.toast('방문 전 전자 동의서 필수 3항목에 먼저 동의해 주세요'); ctx.sheets.openConsentSheet(ctx); return; }
       if (ctx.state._payBusy) return;
-      const plan = planInfo(ctx, b.product);
-      if (plan.isPass) submitPass(ctx, b);
-      else if (plan.price === 0) submitEval(ctx, b);
-      else submitPay(ctx, b);
+      /* v166 — 실제 예약 확정·결제 시점: 로그인(OTP) 세션이 없으면 휴대폰 본인확인을 한 번 받는다.
+         인증이 끝나면 finishAuth → 다시 그려질 때 _bookingResumeSubmit 으로 자동 이어간다. */
+      if (!ctx.user().loggedIn) {
+        ctx.state._bookingResumeSubmit = true;
+        ctx.openAuth({ intent: 'login', mode: 'phone', phone: digits(b.phone), purpose: 'booking' });
+        ctx.toast('예약을 마치려면 휴대폰 본인확인 한 번만 해 주세요');
+        return;
+      }
+      submitNow();
     });
   };
+
+  function submitNow() {
+    const plan = planInfo(ctx, b.product);
+    if (plan.isPass) submitPass(ctx, b);
+    else if (plan.price === 0) submitEval(ctx, b);
+    else submitPay(ctx, b);
+  }
 
   function validate(wrapId, inputId, test) {
     const wrapEl = el.querySelector(`#${wrapId}`);
@@ -5239,6 +5326,16 @@ function mount(el, ctx) {
   ctx.onLeave(saveDraft);
   ctx.setFixed(`<div class="cta-bar">${ctaHTML(ctx)}</div>`);
   bindNext();
+
+  /* v166 — 예약 본인확인(OTP)을 마치고 돌아오면 예약 제출을 자동으로 이어간다 */
+  if (ctx.state._bookingResumeSubmit) {
+    if (b.step === 2 && ctx.user().loggedIn) {
+      ctx.state._bookingResumeSubmit = false;
+      setTimeout(() => { try { if (!ctx.state._payBusy) submitNow(); } catch (_) {} }, 40);
+    } else if (!ctx.user().loggedIn) {
+      ctx.state._bookingResumeSubmit = false;
+    }
+  }
 
   el.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]');
@@ -6096,6 +6193,8 @@ const { icon } = __imp('icons');
 const { BRAND, FONT_SCALES, PARTNERS, PLANS, won } = __imp('data');
 const title = '마이 — 똑똑쌤';
 
+const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 function html(ctx) {
@@ -6135,6 +6234,7 @@ function html(ctx) {
         <button class="btn" type="button" data-act="book">무료 평가 예약하기</button>
       </div>`;
 
+  const kg = u.kakaoGuest;
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -6148,7 +6248,19 @@ function html(ctx) {
           <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
         </div>
       </div>`
-    : `<div class="profile">
+    : (kg ? `<div class="profile" id="myKakaoPending">
+        <div class="row1">
+          <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
+          <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
+          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">번호 연결</button>
+        </div>
+        <div class="wallet">
+          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
+          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${won(points)}<small> P</small></b></button>
+          <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
+        </div>
+        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+      </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
@@ -6160,7 +6272,7 @@ function html(ctx) {
           <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
         </div>
         <p class="notice" style="margin-top:12px">${ctx.state.bookings.length ? '예약 내역이 이 기기에 저장돼 있어요. 로그인하면 선생님 확인(확정) 상태를 이어서 받아볼 수 있어요.' : '로그인하면 예약 내역·이용권·포인트를 관리할 수 있어요. 로그인 전에도 예약과 결제는 할 수 있어요.'}</p>
-      </div>`;
+      </div>`);
 
   return `
   <div class="topbar">
@@ -6273,7 +6385,8 @@ function mount(host, ctx) {
     else if (a === 'callbacks') ctx.sheets.openCallback(ctx);
     else if (a === 'tutorial') ctx.openTutorial();
     else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
-    else if (a === 'login') ctx.openAuth({ intent: 'login' });
+    else if (a === 'login') ctx.openAuth(ctx.user().kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
+    else if (a === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (a === 'account') ctx.sheets.openAccount(ctx);
     else if (a === 'sync') ctx.syncMine(true);
     else if (a === 'notiset') ctx.sheets.openNotiSet(ctx);
@@ -6504,7 +6617,8 @@ __def('core/gate', (function() {
 //   · 게이트: v158 #entryGate 계승 → v164 미니멀(흰 배경 · 3D 집 아이콘 · 카카오·휴대폰 2버튼 + 둘러보기/선생님/약관 점선 링크)
 //   · 로그인 시트: v158 auth64·signupFlow 이식 — 카카오(인가코드 리다이렉트 → /api/kakao/token → 프로필) + 휴대폰 OTP 3단계 + 약관 동의 기록
 const { icon } = __imp('icons');
-const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, accountRole, sessionToken, sessionPhone, readSession, readSignup, saveSignup, readSavedAccounts, upsertSavedAccount, readKakao, saveKakao, kakaoIntentTake, startKakaoAuthorize, exchangeKakaoCode, appendConsent, currentSession } = __imp('core/auth');
+const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, accountRole, sessionToken, sessionPhone, readSession, readSignup, saveSignup, readSavedAccounts, upsertSavedAccount, readKakao, saveKakao, kakaoIntentTake, startKakaoAuthorize, exchangeKakaoCode, appendConsent, currentSession, writeKakaoSession, linkKakaoPending } = __imp('core/auth');
+const { api } = __imp('core/api');
 const { TUTORIAL_STEPS, BRAND, FONT_SCALES } = __imp('data');
 const { live, refreshServerState } = __imp('core/live');
 let ctxRef = null;
@@ -6580,8 +6694,10 @@ function maybeShowGate(ctx) {
 /* ---------- 3) 로그인/가입 시트 (v158 auth64 · signupFlow) ---------- */
 const A = {
   open: false, intent: 'login', mode: '', step: 1, phone: '', code: ['', '', '', '', '', ''],
-  name: '', busy: false, err: '', marketing: false, consentOpen: false,
+  name: '', busy: false, err: '', marketing: false, consentOpen: false, required: false,
   kakao: null, role: 'customer', errKakao: '', sentAt: 0, timer: null,
+  /* v166 — OTP 가 필요한 시점(예약 제출 · 번호 연결)을 구분한다 */
+  purpose: '', onVerified: null,
 };
 
 function setStepNo(txt) { const e = document.getElementById('authStepNo'); if (e) e.textContent = txt || ''; }
@@ -6605,8 +6721,8 @@ function renderAuth() {
   if (!body) return;
   const sheet = document.getElementById('authSheet');
   if (sheet) sheet.dataset.mode = A.mode || 'login';
-  const lead = (title, desc) => `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
-    + `<h2 id="authTitle">${title}</h2><p>${desc}</p><p class="auth-tip">지금 시작하면 첫 1:1 방문 평가는 무료</p></div>`;
+  const lead = (title, desc, tip) => `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
+    + `<h2 id="authTitle">${title}</h2><p>${desc}</p>${tip === false ? '' : '<p class="auth-tip">지금 시작하면 첫 1:1 방문 평가는 무료</p>'}</div>`;
 
   let html = '';
   if (A.mode === 'kakao-role') {
@@ -6622,8 +6738,14 @@ function renderAuth() {
       + '<button class="auth-link" type="button" data-auth="reset">다른 방법으로 시작</button>';
   } else if (A.mode === 'phone' && A.step === 1) {
     setStepNo('1 / 3'); paintBars(1);
-    const kakaoNote = A.kakao ? `<p class="auth-note">${A.kakao.nickname ? A.kakao.nickname + ' 님, ' : ''}휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.</p>` : '';
-    html = lead(A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기', A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')
+    const kk = A.kakao || readKakao();
+    const pTitle = A.purpose === 'booking' ? '휴대폰 본인확인 한 번만'
+      : (A.purpose === 'link' ? '휴대폰 번호 연결하기' : (A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기'));
+    const pDesc = A.purpose === 'booking' ? '예약을 마치려면 예약자 번호로 본인확인만 해 주세요. 다음부터는 카카오로 바로 로그인돼요.'
+      : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
+        : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.'));
+    const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
+    html = lead(pTitle, pDesc, !A.purpose)
       + kakaoNote
       + savedAccountsHtml()
       + `<div class="field${A.err ? ' invalid' : ''}" id="fAuthPhone"><label for="authPhone">휴대폰 번호</label>`
@@ -6632,7 +6754,7 @@ function renderAuth() {
       + `<p class="auth-err" id="authErr" role="alert">${A.err || ''}</p>`
       + `<button class="btn" type="button" id="authSend" ${A.busy ? 'disabled' : ''}>${A.busy ? '인증번호 보내는 중…' : '인증번호 받기'}</button>`
       + '<p class="auth-note">이미 쓰고 계신 번호라면 그대로 이어져요. 인증 문자는 1회만 보내 드려요.</p>'
-      + (A.intent === 'teacher' ? '' : '<p class="auth-note">선생님이신가요? <button class="auth-link" type="button" data-auth="teacher">선생님 로그인</button></p>');
+      + (A.intent === 'teacher' || A.purpose ? '' : '<p class="auth-note">선생님이신가요? <button class="auth-link" type="button" data-auth="teacher">선생님 로그인</button></p>');
   } else if (A.mode === 'phone' && A.step === 2) {
     setStepNo('2 / 3'); paintBars(2);
     const cells = A.code.map((d, i) => `<input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" spellcheck="false" data-otp-digit="${i}" value="${d}" aria-label="인증번호 ${i + 1}번째 자리">`).join('');
@@ -6808,6 +6930,17 @@ function resendOtp() {
   requestOtp(A.phone).then(() => { A.busy = false; A.sentAt = Date.now(); A.err = ''; renderAuth(); if (ctxRef) ctxRef.toast('인증번호를 다시 보냈어요'); })
     .catch((err) => { A.busy = false; A.err = otpErrorText(err, 'send'); renderAuth(); });
 }
+/* v166 — OTP 인증이 끝나면 보관 중인 kakao proof 로 서버에 kakao_id ↔ phone 연결을 자동 요청 */
+function linkKakaoAfterOtp(phone, sess) {
+  const k = readKakao();
+  if (!k || !k.id || !k.proof) return;
+  linkKakaoPending(sess && sess.token, phone).then((linked) => {
+    if (!linked) return;
+    try { window.__ttokttokKakao166 = Object.assign({}, window.__ttokttokKakao166 || {}, { linked: true, id: linked.id, phone: linked.phone }); } catch (_) {}
+    if (ctxRef) { try { ctxRef.toast('카카오 계정에 휴대폰 번호를 연결했어요'); } catch (_) {} }
+  });
+}
+
 function verifyAndContinue() {
   if (A.busy) return;
   const code = A.code.join('');
@@ -6816,10 +6949,17 @@ function verifyAndContinue() {
   verifyOtp(A.phone, code).then((sess) => {
     A.busy = false; stopTimer();
     const role = accountRole(A.phone, sess);
+    linkKakaoAfterOtp(A.phone, sess);
+    /* v166 — 예약 확정/결제 직전 본인확인: 이름·약관 단계 없이 인증만 마치고 예약을 이어간다 */
+    if (A.purpose === 'booking') {
+      if (!A.name) A.name = (A.kakao && A.kakao.nickname) || (readKakao() || {}).nickname || (ctxRef && ctxRef.state.profileName) || (ctxRef && ctxRef.state.booking && ctxRef.state.booking.name) || '회원';
+      finishAuth(role, sess, { stay: true, booking: true });
+      return;
+    }
     if (role === 'admin' || role === 'teacher') { finishAuth(role, sess); return; }
     A.role = 'customer';
     A.step = 3; A.err = '';
-    if (!A.name) A.name = (A.kakao && A.kakao.nickname) || (ctxRef && ctxRef.state.profileName) || '';
+    if (!A.name) A.name = (A.kakao && A.kakao.nickname) || (readKakao() || {}).nickname || (ctxRef && ctxRef.state.profileName) || '';
     renderAuth();
     const n = document.getElementById('authName'); if (n) { try { n.focus({ preventScroll: true }); } catch (_) {} }
   }).catch((err) => { A.busy = false; A.err = otpErrorText(err, 'verify'); renderAuth(); });
@@ -6852,7 +6992,14 @@ function finishAuth(role, sess, opts) {
       appendConsent(st, 'signup', { phone: authPhoneMask(A.phone), terms: true, privacy: true, marketing: !!A.marketing, channel: A.kakao ? 'kakao' : 'phone' });
     }
     if (A.kakao && A.kakao.id) {
-      saveKakao({ id: A.kakao.id, nickname: A.kakao.nickname || st.profileName, phone: A.phone, role: signupRole, linkedAt: new Date().toISOString() });
+      const cur = readKakao();
+      const same = !!(cur && cur.id === A.kakao.id);
+      saveKakao({ id: A.kakao.id, nickname: A.kakao.nickname || st.profileName, phone: A.phone, role: signupRole, linked: !!(same && cur.linked), linkedAt: (same && cur.linkedAt) || new Date().toISOString() });
+    }
+    if (o.booking && st.booking) {
+      /* v166 — 예약 본인확인에서 인증한 번호를 예약 번호로 맞춘다 */
+      st.booking.phone = fmtPhone(A.phone);
+      if (!st.booking.name && A.name) st.booking.name = A.name;
     }
     ctxRef.save();
   }
@@ -6862,6 +7009,10 @@ function finishAuth(role, sess, opts) {
     ctxRef.syncMine(false);
     refreshServerState(ctxRef).then((r) => { if (r && r.fresh) { try { ctxRef.rerenderSoon ? ctxRef.rerenderSoon() : ctxRef.rerender(); } catch (_) {} } }).catch(() => {});
     ctxRef.rerender();
+  }
+  if (o.stay) {
+    if (ctxRef) ctxRef.toast(o.booking ? '본인확인이 끝났어요. 예약을 이어서 진행할게요' : '인증됐어요');
+    return;
   }
   if (role === 'admin') {
     if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
@@ -6896,7 +7047,28 @@ function startKakao() {
   }).catch(() => { A.busy = false; A.errKakao = '카카오 로그인을 불러오지 못했어요. 휴대폰 번호로 시작해 주세요.'; renderAuth(); });
 }
 
-/* 돌아온 ?code= 처리 — 앱이 뜬 뒤 한 번만 */
+/* 돌아온 ?code= 처리 — 앱이 뜬 뒤 한 번만.
+   v166 — ① 서버가 코드를 교환해 kakao proof 를 주면 ② /api/kakao/session 으로 연결 여부 확인
+         · 연결된 카카오 계정: OTP 없이 바로 세션 발급(고객=홈, 선생님/관리자=역할 화면)
+         · 미연결 카카오 계정: 역할·OTP 화면 없이 바로 홈. proof 보관 → 실제 OTP 때 자동 연결 */
+function _kakaoNote(phase, extra) {
+  try { window.__ttokttokKakao166 = Object.assign({}, window.__ttokttokKakao166 || {}, { phase }, extra || {}); } catch (_) {}
+}
+
+function applyKakaoGuest(profile) {
+  A.busy = false; A.kakao = profile; A.errKakao = '';
+  saveKakao({ id: String(profile.id), nickname: String(profile.nickname || '').slice(0, 20), proof: String(profile.proof || ''), linked: false, at: new Date().toISOString() });
+  if (ctxRef) {
+    if (ctxRef.state) {
+      ctxRef.state.profileName = String(profile.nickname || ctxRef.state.profileName || '');
+      ctxRef.save();
+    }
+    hideGate(true);
+    closeAuth();
+    ctxRef.rerender();
+  }
+}
+
 function handleKakaoRedirect(ctx) {
   if (ctx) ctxRef = ctx;
   let code = '';
@@ -6909,32 +7081,74 @@ function handleKakaoRedirect(ctx) {
   if (!code) return false;
   const intent = kakaoIntentTake();
   try { history.replaceState(null, '', location.origin + location.pathname + location.hash); } catch (_) {}
-  openAuth(ctxRef, { intent: intent === 'teacher' ? 'teacher' : 'login', bootKakao: true });
+  _kakaoNote('exchanging');
   exchangeKakaoCode(code).then((profile) => {
+    _kakaoNote('session', { id: profile.id });
+    return api.kakaoSession(profile.proof || '').then((res) => ({ profile, res })).catch(() => ({ profile, res: null }));
+  }).then(({ profile, res }) => {
     A.busy = false; A.kakao = profile; A.errKakao = '';
-    const saved = readKakao();
-    if (saved && saved.id === profile.id && saved.phone && saved.role) {
-      A.phone = normPhone(saved.phone);
-      A.name = saved.nickname || profile.nickname || '';
-      A.role = saved.role === 'therapist' ? 'therapist' : 'customer';
-    }
+    const linked = !!(res && res.ok === true && res.linked === true && res.token);
+    const role = linked ? (res.role === 'admin' ? 'admin' : (res.role === 'teacher' ? 'teacher' : 'customer')) : 'customer';
+
     if (intent === 'teacher') {
-      A.role = 'therapist'; A.intent = 'teacher'; A.mode = 'phone'; A.step = 1;
-    } else if (saved && saved.id === profile.id && saved.phone) {
-      A.mode = 'phone'; A.step = 1; A.role = saved.role === 'therapist' ? 'therapist' : 'customer';
-    } else {
-      A.mode = 'kakao-role';
+      /* 선생님 로그인 의도 — 연결된 선생님/관리자 번호일 때만 OTP 없이 통과, 아니면 선생님 번호 OTP */
+      if (!linked || (role !== 'teacher' && role !== 'admin')) {
+        saveKakao({ id: String(profile.id), nickname: String(profile.nickname || '').slice(0, 20), proof: String(profile.proof || ''), linked: false, at: new Date().toISOString() });
+        _kakaoNote('teacher_otp', { id: profile.id });
+        openAuth(ctxRef, { intent: 'teacher', mode: 'phone', phone: '', kakao: profile });
+        if (ctxRef) ctxRef.toast('선생님 계정 번호로 본인확인을 해 주세요');
+        return;
+      }
     }
-    renderAuth();
-    if (ctxRef) ctxRef.toast('카카오 로그인을 확인했어요');
+
+    if (!linked) {
+      /* 미연결 카카오 — 바로 홈. 역할 선택·OTP 화면을 띄우지 않는다 */
+      applyKakaoGuest(profile);
+      _kakaoNote('guest_home', { id: profile.id, nickname: profile.nickname || '' });
+      if (ctxRef) ctxRef.toast(`${profile.nickname ? profile.nickname + ' 님, ' : ''}카카오 로그인됐어요`);
+      return;
+    }
+
+    /* 연결된 카카오 — OTP 없이 세션 발급 */
+    const sess = writeKakaoSession(res, profile);
+    if (!sess) { applyKakaoGuest(profile); return; }
+    const nickname = String(profile.nickname || res.nickname || '').slice(0, 20);
+    if (ctxRef && ctxRef.state) {
+      ctxRef.state.profileName = nickname || ctxRef.state.profileName || '회원';
+      ctxRef.save();
+    }
+    hideGate(true);
+    closeAuth();
+    _kakaoNote('linked_login', { id: profile.id, role: res.role || 'user', phone: sess.phone });
+    if (ctxRef) {
+      ctxRef.syncMine(false);
+      refreshServerState(ctxRef).then((r) => { if (r && r.fresh) { try { ctxRef.rerenderSoon ? ctxRef.rerenderSoon() : ctxRef.rerender(); } catch (_) {} } }).catch(() => {});
+      ctxRef.rerender();
+    }
+    if (role === 'admin') {
+      if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
+      setTimeout(() => { try { location.href = 'ops.html#screen=admin'; } catch (_) {} }, 500);
+      return;
+    }
+    if (role === 'teacher') {
+      if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
+      setTimeout(() => { try { location.href = 'ops.html#screen=tp-home'; } catch (_) {} }, 500);
+      return;
+    }
+    if (ctxRef) {
+      ctxRef.toast(`${nickname ? nickname + ' 님, ' : ''}카카오로 바로 로그인됐어요`);
+      try { if (!location.hash) ctxRef.go('home'); } catch (_) {}
+    }
   }).catch((err) => {
     A.busy = false;
     const c = String((err && err.code) || '');
-    A.errKakao = c === 'bad_code' || c === 'token_exchange_failed'
+    const msg = c === 'bad_code' || c === 'token_exchange_failed'
       ? '카카오 인가코드가 만료됐거나 이미 사용됐어요. 다시 시도해 주세요.'
       : (c === 'network' || c === 'timeout' ? '인터넷 연결을 확인하고 다시 시도해 주세요.' : '카카오 로그인을 마치지 못했어요. 휴대폰 번호로 시작해 주세요.');
-    A.mode = '';
-    if (A.open) renderAuth();
+    _kakaoNote('error', { code: c });
+    openAuth(ctxRef, { intent: intent === 'teacher' ? 'teacher' : 'login' });
+    A.errKakao = msg;
+    renderAuth();
   });
   return true;
 }
@@ -6944,6 +7158,8 @@ function openAuth(ctx, opts) {
   const o = opts || {};
   A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false;
   A.intent = o.intent || 'login';
+  A.purpose = o.purpose || '';
+  A.onVerified = typeof o.onVerified === 'function' ? o.onVerified : null;
   if (o.phone) { A.phone = normPhone(o.phone); A.mode = 'phone'; }
   if (o.mode === 'phone') { A.mode = 'phone'; A.step = 1; }
   if (o.kakao) A.kakao = o.kakao;
@@ -7046,7 +7262,7 @@ function initGate(ctx) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') A.busy = false; });
 }
 
-function authState() { return { open: A.open, mode: A.mode, step: A.step, intent: A.intent, kakao: A.kakao ? { id: A.kakao.id, nickname: A.kakao.nickname } : null, phone: A.phone, role: A.role }; }
+function authState() { return { open: A.open, mode: A.mode, step: A.step, intent: A.intent, purpose: A.purpose, kakao: A.kakao ? { id: A.kakao.id, nickname: A.kakao.nickname } : null, phone: A.phone, role: A.role }; }
 function openAuthFor(ctx, opts) { return openAuth(ctx, opts); }
 
 return { runIntro, gateSkipped, showGate, hideGate, maybeShowGate, handleKakaoRedirect, openAuth, closeAuth, openTutorial, initGate, authState, openAuthFor };
@@ -7296,11 +7512,15 @@ const ctx = {
     const s = auth.currentSession();
     const admin = auth.isAdmin();
     const teacher = teacherRoleOf();
-    if (!s) return { loggedIn: false, phone: '', name: '', masked: '', admin, teacher };
+    if (!s) {
+      /* v166 — 카카오만 누르고 번호 미연결 상태(kakaoGuest)를 게스트와 구분한다 */
+      const kg = auth.kakaoGuest();
+      return { loggedIn: false, phone: '', name: '', masked: '', admin, teacher, kakaoGuest: kg ? { id: kg.id, nickname: kg.nickname || '' } : null };
+    }
     const phone = auth.normPhone(s.phone || '');
     const profileName = (state.profile && state.profile.name) || state.profileName;
     const name = profileName || (auth.readSignup() || {}).name || '회원';
-    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || ''), admin, teacher };
+    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || ''), admin, teacher, kakao: auth.readKakao() || null };
   },
   logout() {
     auth.logout();
@@ -7671,7 +7891,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v165',
+  version: 'v166',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
