@@ -108,6 +108,8 @@ export function saveV3State(state) {
       cards: state.cards || [],
       draft: state.draft || null,
       visitTrack: state.visitTrack || [],
+      /* v175 — 관리 탭 세그먼트(일정 | 기록) */
+      manageTab: state.manageTab === 'logs' ? 'logs' : 'schedule',
       /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모)과 보고 있던 날짜 */
       selfLogs: state.selfLogs || {},
       recDate: state.recDate || '',

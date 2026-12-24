@@ -229,7 +229,8 @@ h1, h2, h3, h4, p { margin: 0; }
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     box-shadow: var(--shadow-1); border: 1px solid var(--line);
     font-size: .8125rem; font-weight: 700; color: var(--ink); cursor: pointer;
-    transition: background-color .3s, color .3s, border-color .3s;
+    /* v175 — 활성 단계 강조는 즉시 바뀐다(지연 0) */
+    transition: none;
   }
   .stage__step i { font-style: normal; font-size: .6875rem; font-weight: 700; color: var(--sub); }
   .stage__step.is-on { background: var(--navy); color: #fff; border-color: var(--navy); }

@@ -4,7 +4,7 @@ import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
 
-export const title = '기록 — 똑똑쌤';
+export const title = '관리 — 똑똑쌤';
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 const SCORE_LABEL = { pain: '통증', motion: '움직임·관절', balance: '균형·보행', adl: '일상동작' };
@@ -285,7 +285,91 @@ function todaySection(ctx) {
   </div>`;
 }
 
-export function html(ctx) {
+
+/* ==========================================================================
+   v175 — 관리 탭: 상단 세그먼트(일정 | 기록)
+   · 일정: 다음 방문 카드(일정 변경/예약 취소 바로 노출) · 다가오는 방문 목록 · 지난 방문(완료·취소·노쇼)
+   · 기록: 기존 기록 탭 내용(안전 안내 · 몸 상태 · 오늘의 운동 · 방문 일지 · 자가 측정 · 보호자 리포트)
+   ========================================================================== */
+const MANAGE_STATUS_CLS = { requested: 'requested', confirmed: 'confirmed', canceled: 'none', completed: 'confirmed', noshow: 'none' };
+function manageTabOf(ctx) { return ctx.state.manageTab === 'logs' ? 'logs' : 'schedule'; }
+function managePill(b) {
+  return `<span class="status-pill status-pill--${MANAGE_STATUS_CLS[b.status] || 'requested'}" data-status-pill="${b.status}"><i></i>${STATUS_KO[b.status] || b.status}</span>`;
+}
+function scheduleHtml(ctx) {
+  const u = ctx.user();
+  if (!u.loggedIn) {
+    const kk = u.kakaoGuest;
+    return `<div class="sec" id="manageSchedule">
+      <div class="locked-card" id="manageGuestLock" style="padding:22px 18px">
+        <h4>${kk ? '휴대폰 번호를 연결하면 방문 일정을 볼 수 있어요' : '로그인하면 방문 일정을 한눈에 볼 수 있어요'}</h4>
+        <p>다음 방문 날짜·시간·선생님과 예약 상태를 확인하고, 일정 변경·예약 취소까지 이 화면에서 바로 할 수 있어요.</p>
+        <div class="lk-btns">
+          <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
+          <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const list = (ctx.state.bookings || []).filter((b) => b && b.id);
+  const isUp = (b) => b.status === 'requested' || b.status === 'confirmed';
+  const whenOf = (b) => (b.dateIso ? `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim() : '일정 확인 중');
+  const up = list.filter(isUp).sort((a, b) => `${a.dateIso || '9999-99-99'} ${a.time || ''}`.localeCompare(`${b.dateIso || '9999-99-99'} ${b.time || ''}`));
+  const next = up.find((b) => b.id === ctx.state.reservation.id) || up[0] || null;
+  const past = list.filter((b) => !isUp(b))
+    .sort((a, b) => String(b.updatedAt || b.dateIso || '').localeCompare(String(a.updatedAt || a.dateIso || '')))
+    .slice(0, 12);
+  const actions = (b) => `<div class="bk-acts" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px">
+      <button class="btn line sm" type="button" data-mchg="${esc(b.id)}">일정 변경</button>
+      <button class="btn line sm" type="button" data-mcan="${esc(b.id)}" style="color:var(--red)">예약 취소</button>
+    </div>`;
+  const nextCard = next ? (() => {
+    const np = ctx.partner(next.partnerId);
+    const nplan = ctx.plan(next.planId);
+    return `<div class="next-card" id="manageNextCard">
+      <p class="eyebrow">다음 방문</p>
+      <h3>${whenOf(next)}<br>${ctx.teacherSubject(np)} 방문해요</h3>
+      <p>${nplan.name}${next.addr ? ` · ${esc(next.addr)}` : ''}</p>
+      <p style="margin-top:-6px">${managePill(next)}</p>
+      <div class="btns">
+        <button class="btn soft" type="button" data-mchg="${esc(next.id)}">${icon('calendar', { size: 17, stroke: 2 })}일정 변경</button>
+        <button class="btn line" type="button" data-mcan="${esc(next.id)}" style="color:var(--red)">예약 취소</button>
+      </div>
+      <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
+    </div>`;
+  })() : '';
+  const emptyCard = !next ? `<div class="next-card" id="manageEmptyCard">
+      <p class="eyebrow">첫 방문 평가 무료</p>
+      <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+    </div>` : '';
+  const upRows = up.map((b) => {
+    const bp = ctx.partner(b.partnerId);
+    const bplan = ctx.plan(b.planId);
+    return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
+      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${bp.name} 선생님${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      ${actions(b)}
+    </div>`;
+  }).join('');
+  const pastRows = past.map((b) => {
+    const bp = ctx.partner(b.partnerId);
+    const bplan = ctx.plan(b.planId);
+    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${bp.name} 선생님</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
+  }).join('');
+  return `<div class="sec" id="manageSchedule">
+    ${nextCard}${emptyCard}
+    ${up.length ? `<div class="sec-head" style="margin-top:18px"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div>${upRows}` : ''}
+    ${past.length ? `<div class="sec" id="managePast" style="margin-top:18px">
+      <div class="sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div>
+      <div class="card rows" style="padding:6px 16px">${pastRows}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+function logsHtml(ctx) {
   const loggedIn = ctx.user().loggedIn;
   /* v173 — 예약 타임라인은 로그인한 계정의 화면에만 보여준다(게스트·번호 미연결 카카오에는 이전 예약 정보를 남기지 않는다) */
   const bookings = loggedIn ? (ctx.state.bookings || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
@@ -345,11 +429,6 @@ export function html(ctx) {
   }).join('');
 
   return `
-  <div class="topbar">
-    <span class="ttl">기록</span>
-    <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
-  </div>
   <div class="rec-hero">
     <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
     <h2>${heroTitle}</h2>
@@ -372,6 +451,26 @@ export function html(ctx) {
       <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·어지러움·호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
     </div>` : ''}
   </div>`;
+}
+
+/* v175 — 관리 탭 껍데기: 제목 + 상단 세그먼트(일정 | 기록) */
+export function html(ctx) {
+  const seg = manageTabOf(ctx);
+  const onS = seg === 'schedule' ? 'true' : 'false';
+  const onL = seg === 'logs' ? 'true' : 'false';
+  return `
+  <div class="topbar">
+    <span class="ttl">관리</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
+  </div>
+  <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
+    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}">일정</button>
+    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}">기록</button>
+  </div>
+  ${seg === 'schedule'
+    ? `<div class="pad" id="manageSchedulePane" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
+    : `<div id="manageLogsPane">${logsHtml(ctx)}</div>`}`;
 }
 
 export function mount(el, ctx) {
@@ -414,6 +513,17 @@ export function mount(el, ctx) {
     }
   });
   el.addEventListener('click', (e) => {
+    /* v175 — 관리 상단 세그먼트(일정 | 기록) · 일정 카드의 일정 변경/예약 취소 */
+    const segBtn = e.target.closest('[data-mseg]');
+    if (segBtn) {
+      const v = segBtn.dataset.mseg === 'logs' ? 'logs' : 'schedule';
+      if (manageTabOf(ctx) !== v) { ctx.state.manageTab = v; ctx.save(); ctx.rerender(); }
+      return;
+    }
+    const mchg = e.target.closest('[data-mchg]');
+    if (mchg) { ctx.sheets.openManage(ctx, mchg.getAttribute('data-mchg')); return; }
+    const mcan = e.target.closest('[data-mcan]');
+    if (mcan) { ctx.sheets.openManage(ctx, mcan.getAttribute('data-mcan'), { cancel: true }); return; }
     /* v170 — 몸 상태 기록 조작 (날짜 칩 · 이전/다음 날 · 불편감 · 움직임 범위) */
     const dchip = e.target.closest('[data-sl-date]');
     if (dchip) { ctx.state.recDate = dchip.dataset.slDate; ctx.save(); rerenderKeep(); return; }
@@ -517,5 +627,6 @@ export function mount(el, ctx) {
       ctx.toast('도착 체크인을 기록했어요 (이 기기에 저장)');
       ctx.rerender();
     } else if (a === 'login') ctx.openAuth({ intent: 'login' });
+    else if (a === 'msync') ctx.syncMine(true);
   });
 }

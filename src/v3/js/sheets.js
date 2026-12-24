@@ -98,7 +98,7 @@ export function openNotify(ctx, regionName) {
       ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
     }).catch(() => {
       closeSheet();
-      ctx.toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요');
+      ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 신청해 주세요');
       ctx.rerender();
     });
   });
@@ -320,7 +320,8 @@ export function openBookings(ctx) {
     const prod = b.planId === 'pack' || b.planId === 'once' ? b.planId : 'eval';
     ctx.state.booking = { ...ctx.state.booking, partnerId: b.partnerId || 'A', product: ctx.state.evalUsed ? 'once' : prod, step: 1, dateIso: '', time: null, name: b.name || '', phone: b.phone || '', addr: b.addr || '', memo: b.memo || '', agree: false };
     closeSheet();
-    ctx.go('booking');
+    /* v175 — 다시 예약도 심사 중 선생님이면 상담으로 분기 */
+    ctx.bookOrConsult(ctx.state.evalUsed ? 'once' : prod);
   }));
   bodyEl.querySelectorAll('[data-bk-review]').forEach((el) => el.addEventListener('click', () => {
     const b = findBk(el.dataset.bkReview); if (b) openReview(ctx, b);
@@ -357,7 +358,7 @@ export function openPasses(ctx) {
     + '<button class="btn soft" type="button" id="passesPay" style="margin-top:9px">결제 내역 · 영수증</button>'
     + '<button class="btn line" type="button" id="passesGoFind" style="margin-top:9px">선생님 찾아보기</button>');
   const ub = bodyEl.querySelector('#passesUse');
-  if (ub) ub.addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'pass', step: 1, dateIso: '', time: null, agree: false }; ctx.go('booking'); });
+  if (ub) ub.addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, product: 'pass', agree: false }; ctx.bookOrConsult('pass'); });
   const pb = bodyEl.querySelector('#passesPay');
   if (pb) pb.addEventListener('click', () => openPayments(ctx));
   const b = bodyEl.querySelector('#passesGoFind');
@@ -776,7 +777,8 @@ export function openFallCheck(ctx) {
         + `<h4>낙상 위험도: ${lv.name}</h4><p>${lv.desc}<br><br>이 결과는 자가 체크일 뿐 의료 진단이 아니에요. 정확한 평가는 무료 방문 평가에서 확인하세요.</p>`
         + '<button class="btn" type="button" id="fallBook">무료 평가로 정확히 확인하기</button>'
         + '<button class="btn line" type="button" id="fallAgain" style="margin-top:9px">다시 측정하기</button></div>');
-      bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null }; ctx.go('booking'); });
+      /* v175 — 낙상 체크 결과의 무료 평가 CTA도 심사 중 선생님에게 배정되지 않게 bookOrConsult로 분기 */
+      bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
       bodyEl.querySelector('#fallAgain').addEventListener('click', () => { step = 0; score = 0; draw(); });
       ctx.rerender();
       return;
@@ -833,7 +835,7 @@ export function openChairCheck(ctx) {
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. 이 결과는 기기에만 저장돼요.</p>`
               + '<button class="btn" type="button" id="chairBook">무료 평가 예약하기</button></div>';
-            bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.go('booking'); });
+            bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
           }
           ctx.rerender();
         }
@@ -892,7 +894,7 @@ function reauthThen(ctx, retry) {
   ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
 }
 
-export function openManage(ctx, bkId) {
+export function openManage(ctx, bkId, opts) {
   const r = ctx.state.reservation || {};
   const list = ctx.state.bookings || [];
   const canM = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
@@ -919,8 +921,7 @@ export function openManage(ctx, bkId) {
     + '<p class="sheet-lead">방문 24시간 전까지는 수수료 없이 일정을 바꾸거나 취소할 수 있어요. 방문 24시간 이내 취소·노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고를 수 있어요.</p>'
     + '<button class="btn" type="button" id="mgChange">일정 변경하기</button>'
     + '<button class="btn line" type="button" id="mgCancel" style="margin-top:9px;color:var(--red)">예약 취소하기</button>');
-  bodyEl.querySelector('#mgChange').addEventListener('click', () => openReschedule(ctx, bk));
-  bodyEl.querySelector('#mgCancel').addEventListener('click', () => {
+  const openCancelStep = () => {
     openSheet('예약 취소',
       '<p class="sheet-lead">정말 이 예약을 취소할까요?</p>'
       + `<div class="card rows" style="margin-bottom:14px"><div class="row"><span class="k">일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div>`
@@ -930,7 +931,11 @@ export function openManage(ctx, bkId) {
       + '<button class="btn" type="button" id="mgCancelYes" style="margin-top:9px;background:var(--red)">예약 취소하기</button>');
     bodyEl.querySelector('#mgCancelNo').addEventListener('click', () => openManage(ctx, bk.id));
     bodyEl.querySelector('#mgCancelYes').addEventListener('click', () => cancelBooking(ctx, bk));
-  });
+  };
+  /* v175 — 관리 > 일정의 '예약 취소' 버튼은 확인 시트를 바로 연다 */
+  if (opts && opts.cancel) { openCancelStep(); return; }
+  bodyEl.querySelector('#mgChange').addEventListener('click', () => openReschedule(ctx, bk));
+  bodyEl.querySelector('#mgCancel').addEventListener('click', openCancelStep);
 }
 
 function cancelBooking(ctx, bk) {
@@ -1553,7 +1558,7 @@ export function openCallback(ctx) {
     }).catch(() => {
       cbBusy = false;
       saveLocal('');
-      closeSheet(); ctx.toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 대표님이 확인 후 전화드려요');
       ctx.rerender();
     });
   });

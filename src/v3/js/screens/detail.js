@@ -80,7 +80,7 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
-        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 기록 탭에 쌓여요')}
+        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
       </div>

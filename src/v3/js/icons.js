@@ -25,6 +25,8 @@ const PATHS = {
   help: `<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.3 1-1.3 1.9"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/>`,
   doc: `<path d="M7 3.6h7l4 4v12.8H7z"/><path d="M14 3.6v4h4"/><path d="M10 12h5M10 15.5h5"/>`,
   calendar: `<rect x="3.8" y="5.5" width="16.4" height="15" rx="2.6"/><path d="M3.8 10.2h16.4M8 3.4v4M16 3.4v4"/>`,
+  /* v175 — 관리 탭 아이콘(캘린더 + 체크) */
+  'cal-check': `<rect x="3.8" y="5.5" width="16.4" height="15" rx="2.6"/><path d="M3.8 10.2h16.4M8 3.4v4M16 3.4v4"/><path d="m8.4 14.7 2.3 2.3 4.5-4.6"/>`,
   'user-plus': `<circle cx="10" cy="8.2" r="3.6"/><path d="M3.6 20c.8-3.4 3.3-5.4 6.4-5.4 1 0 2 .2 2.8.5"/><path d="M18.6 13.8v5.4M15.9 16.5h5.4"/>`,
   'arrow-right': `<path d="M5 12h14M13.2 6l6 6-6 6"/>`,
   plus: `<path d="M12 5v14M5 12h14"/>`,

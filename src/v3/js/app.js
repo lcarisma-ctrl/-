@@ -21,8 +21,8 @@ import * as Gate from './core/gate.js';
 
 const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
 const TABS = ['home', 'find', 'records', 'consult', 'my'];
-const TAB_LABEL = { home: '홈', find: '찾기', records: '기록', consult: '상담', my: '마이' };
-const TAB_ICON = { home: 'home', find: 'users', records: 'activity', consult: 'chat', my: 'user' };
+const TAB_LABEL = { home: '홈', find: '찾기', records: '관리', consult: '상담', my: '마이' };
+const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', consult: 'chat', my: 'user' };
 const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', my: 'my', booking: null, done: null };
 const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
@@ -75,6 +75,8 @@ const state = {
   /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) · 기록 탭에서 보고 있는 날짜 */
   selfLogs: {},
   recDate: '',
+  /* v175 — 관리 탭 상단 세그먼트(일정 | 기록) */
+  manageTab: 'schedule',
   consentSheet: null,
   bookmark: null,
   callbacks: [],
@@ -196,11 +198,16 @@ const ctx = {
     if (opts.push && currentRoute) stack.push(currentRoute);
     pendingAnchor = opts.anchor || null;
     const target = `#/${route}`;
+    /* v175 — 왼쪽 패널 단계 타일·하단 탭 강조는 해시 변경을 기다리지 않고 누른 즉시 바꾼다 */
+    const rname = String(route || '').split('/')[0];
+    if (SCREENS[rname]) { syncStageSteps(rname); syncTabbar(rname); }
     if (location.hash === target) render();
     else location.hash = target;
   },
   back(fallback = 'home') {
     const prev = stack.pop();
+    const rname = String(prev || fallback).split('/')[0];
+    if (SCREENS[rname]) { syncStageSteps(rname); syncTabbar(rname); }
     location.hash = `#/${prev || fallback}`;
   },
   toast(msg) {
@@ -374,6 +381,24 @@ const ctx = {
   serverReviews() { return (live.live.reviews.items && live.live.reviews.items.length ? live.live.reviews.items : ((state.reviewsCache && state.reviewsCache.items) || [])); },
 };
 
+/* v175 — 왼쪽 패널 활성 단계 강조를 화면 전환과 같은 시점에 즉시 동기화한다 */
+function syncStageSteps(name) {
+  const step = STAGE_STEP[name] || '';
+  document.querySelectorAll('#stageSteps .stage__step').forEach((s) => {
+    const on = s.dataset.step === step;
+    s.classList.toggle('is-on', on);
+    if (on) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+  });
+}
+function syncTabbar(name) {
+  const activeTab = TAB_OF[name];
+  tabbar.querySelectorAll('.tab').forEach((t) => {
+    const on = t.dataset.tab === activeTab;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+}
+
 /* ---------- 라우터 ---------- */
 function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -420,7 +445,13 @@ function render() {
   const mod = SCREENS[name];
   currentName = name;
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
-  if (name === 'records' && prevScreenFor174 !== 'records') { state.recDate = store.isoToday(); ctx.save(); }
+  if (name === 'records' && prevScreenFor174 !== 'records') {
+    state.recDate = store.isoToday();
+    /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
+    if (state._manageSegKeep) state._manageSegKeep = false;
+    else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
+    ctx.save();
+  }
   if (name === 'find' && prevScreenFor174 !== 'find' && prevScreenFor174 !== 'detail') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
   }
@@ -460,9 +491,7 @@ function render() {
     t.setAttribute('aria-selected', String(on));
   });
 
-  document.querySelectorAll('#stageSteps .stage__step').forEach((s) => {
-    s.classList.toggle('is-on', s.dataset.step === STAGE_STEP[name]);
-  });
+  syncStageSteps(name);
 
   document.title = mod.title || '똑똑쌤';
 
@@ -548,6 +577,8 @@ function loadSaved() {
     /* v170 — 날짜별 몸 상태 기록·보고 있던 날짜 복원 */
     if (s.selfLogs && typeof s.selfLogs === 'object') state.selfLogs = s.selfLogs;
     if (typeof s.recDate === 'string') state.recDate = s.recDate;
+    /* v175 — 관리 탭 세그먼트(일정 | 기록) 복원 */
+    if (s.manageTab === 'logs' || s.manageTab === 'schedule') state.manageTab = s.manageTab;
     /* v174 — 전자 동의서 확인 상태는 로그인 세션이 있을 때만 복원한다(게스트 기본 동의 = 미동의) */
     if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
@@ -732,7 +763,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v174',
+  version: 'v175',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

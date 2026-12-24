@@ -628,7 +628,7 @@ export function initGate(ctx) {
       if (!b) return;
       const a = b.dataset.gate;
       if (a === 'browse') { hideGate(true); if (ctxRef) { ctxRef.go('home'); ctxRef.rerender(); } return; }
-      if (a === 'book') { hideGate(true); if (ctxRef) { ctxRef.state.booking = { ...ctxRef.state.booking, partnerId: ctxRef.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null, agree: false }; ctxRef.go('booking'); } return; }
+      if (a === 'book') { hideGate(true); if (ctxRef) ctxRef.bookOrConsult('eval'); return; }
       if (a === 'find') { hideGate(true); if (ctxRef) ctxRef.go('find'); return; }
       if (a === 'my') { hideGate(true); if (ctxRef) ctxRef.go(ctxRef.user().loggedIn ? 'my' : 'my'); if (!ctxRef.user().loggedIn) openAuth(ctxRef, { intent: 'login' }); return; }
       if (a === 'consult') { hideGate(true); if (ctxRef) ctxRef.go('consult'); return; }

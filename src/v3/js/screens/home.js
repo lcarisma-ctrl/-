@@ -142,7 +142,7 @@ export function html(ctx) {
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
-  ${hasNext ? `<button class="next-card" type="button" data-act="my" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
+  ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
     <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
     <p style="margin-bottom:6px">${nextPlan} · ${r.addr || ''}</p>
@@ -410,7 +410,8 @@ export function mount(el, ctx) {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
     else if (act === 'find') ctx.go('find');
-    else if (act === 'records') ctx.go('records');
+    else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
+    else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {

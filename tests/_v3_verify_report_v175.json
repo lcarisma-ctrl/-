@@ -1,0 +1,308 @@
+{
+ "checks": [
+  {
+   "name": "v175 마커 — index meta app-version v175 · __ttokttok.version v175 · 템플릿 v175",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리1] 하단 탭 라벨 관리 + 아이콘 cal-check · #/records 해시 유지(SCREENS.records)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리2] 상단 세그먼트(일정 | 기록) — records.js manageSeg·data-mseg·aria-selected · CSS .mseg",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리3] 일정 화면 — 다음 방문 카드 + 일정 변경/예약 취소 바로 노출 · 다가오는 방문 · 지난 방문 · 게스트 로그인 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리4] 기록 세그먼트는 기존 기록 내용 그대로(logsHtml) · 기본은 일정 · 진입 시 일정 리셋(_manageSegKeep)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리5] 기존 동선 연결 — 마이 예약 내역→관리·일정 / 재활 기록 보기→관리·기록 / 홈 다음 방문→관리·일정 / 튜토리얼·좌측 패널 문구",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [관리6] 예약 취소 확인 시트 바로 열기 — openManage(ctx, id, {cancel:true})",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [패널] 활성 단계 강조 즉시 동기화 — syncStageSteps 를 ctx.go·back·render 에서 호출 · transition none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [ops1] #screen=partner 부팅 — 가입 없으면 guest(데모 시드 계정 미노출) · 돌아가기 → 게이트 복귀",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [ops2] 지원서 제출 — 서버 결과 전에는 접수 완료라고 하지 않음 · 실패 시 \"아직 서버에 접수되지 않고 이 기기에만 저장됐어요\" 완료 화면·토스트",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [ops3] 오픈 알림(지역 시트·예약 범위) 서버 전송 notifyRegionServer175 + 실패 고지 · 상담/전화 실패 문구",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [index] 오픈 알림·전화 예약 실패 문구 통일 — \"아직 서버에 접수되지 않고 이 기기에만 저장됐어요\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [ops4] 서류 확인 항목 aria-pressed 동기화(토글 상태 일관)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [ops5] 게이트 CTA 닫힘 상태 — closeGate() 후 openConsult155 · #consult155Sheet z-index 340(게이트 300 위)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [분기] 무료평가 CTA 전부 bookOrConsult — 낙상/의자 결과·다시 예약·이용권·게이트 예약",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [계산1] 등급 수당 계산식 — 환자 회당 결제는 정찰제 consumerUnit(90,000) · 등급 차액 표기(60,000+15,000+5,000+10,000=90,000)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [계산2] 위탁계약서 문구 — 90,000 = 70,000 + 15,000 + 5,000 (인증·마스터) · 일반 60,000은 차액 10,000 똑똑쌤 몫",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175 [계산3] 확정 기준 숫자 정합 — 회당 90,000 · 10회권 900,000 · 원천징수 3.3%(WITHHOLDING_RATE 0.033) · demo 재빌드 반영",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v175① 관리 탭 진입 — 하단 탭 활성 \"관리\" · 제목 관리 · 상단 세그먼트(일정 | 기록) · 기본 일정 · 해시 #/records 유지",
+   "ok": true,
+   "detail": "{'tab': 'records', 'tabTxt': '관리', 'title': '관리', 'seg': True, 'sSel': 'true', 'lSel': 'false', 'segTxt': '일정\\n기록', 'next': True, 'nextTxt': '다음 방문\\n\\n모레 12월 26일 (토) 10:30\\n파트너 선생님 A가 방문해요\\n\\n첫 방문 평가 · 고양시 일산동구 중앙로 1080\\n\\n예약 확정\\n\\n일정 변경\\n예약 취소\\n예약 상태 새로고침', 'chg': 1, 'can': 1, 'upCards': 2, 'past': 2, 'pastTxt': '지난 방문\\n\\n완료·취소·노쇼 내역까지 모두 보여드려요\\n\\n첫 방문 평가\\n12월 10일 (목) 10:00 · 파트너 선생님 A 선생님\\n방문 완료\\n첫 방문 평가\\n12월 5일 (토) 11:00 · 파트너 선생님 A 선생님\\n취소됨', 'logsPane': False, 'recSafety': False, 'hash': '#/records'}"
+  },
+  {
+   "name": "v175② 일정 서브탭 — 다음 방문 카드(날짜·시간·선생님·상태) + 일정 변경·예약 취소 버튼 바로 노출 · 다가오는 방문 2건 · 지난 방문(완료·취소) 2건",
+   "ok": true,
+   "detail": "{'tab': 'records', 'tabTxt': '관리', 'title': '관리', 'seg': True, 'sSel': 'true', 'lSel': 'false', 'segTxt': '일정\\n기록', 'next': True, 'nextTxt': '다음 방문\\n\\n모레 12월 26일 (토) 10:30\\n파트너 선생님 A가 방문해요\\n\\n첫 방문 평가 · 고양시 일산동구 중앙로 1080\\n\\n예약 확정\\n\\n일정 변경\\n예약 취소\\n예약 상태 새로고침', 'chg': 1, 'can': 1, 'upCards': 2, 'past': 2, 'pastTxt': '지난 방문\\n\\n완료·취소·노쇼 내역까지 모두 보여드려요\\n\\n첫 방문 평가\\n12월 10일 (목) 10:00 · 파트너 선생님 A 선생님\\n방문 완료\\n첫 방문 평가\\n12월 5일 (토) 11:00 · 파트너 선생님 A 선생님\\n취소됨', 'logsPane': False, 'recSafety': False, 'hash': '#/records'}"
+  },
+  {
+   "name": "v175③ 일정 변경 버튼 → 일정 변경·취소 시트 열림(일정 변경하기·예약 취소하기)",
+   "ok": true,
+   "detail": "{'on': True, 'title': '일정 변경·취소', 'body': '선생님\\n파트너 선생님 A\\n상품\\n첫 방문 평가\\n일정\\n모레 12월 26일 (토) 10:30\\n상태\\n예약 확정\\n\\n방문 24시간 전까지는 수수료 없이 일정을 바꾸거나 취소할 수 있어요. 방문 24시간 이내 취소·노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고를 수 있어요.\\n\\n일정 변경하기\\n예약 취소하기', 'chg': True, 'can': True}"
+  },
+  {
+   "name": "v175④ 예약 취소 버튼 → 취소 확인 시트 바로 열림(예약 유지·예약 취소하기)",
+   "ok": true,
+   "detail": "{'on': True, 'title': '예약 취소', 'yes': True, 'no': True}"
+  },
+  {
+   "name": "v175⑤ 기록 세그먼트 — 기존 기록 내용 그대로(안전 안내·몸 상태 · 오늘의 운동 · 방문 일지 · 자가 측정) · 세그먼트 선택 상태 즉시",
+   "ok": true,
+   "detail": "{'sSel': 'false', 'lSel': 'true', 'logsPane': True, 'schedulePane': None, 'safety': True, 'selfLog': True, 'today': True, 'metric': True, 'state': 'logs', 'others': 4}"
+  },
+  {
+   "name": "v175①~⑤ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑥ 마이 예약 내역 클릭 → 관리 > 일정으로 연결",
+   "ok": true,
+   "detail": "{'hash': '#/records', 'sSel': 'true', 'next': True}"
+  },
+  {
+   "name": "v175⑦ 마이 재활 기록 보기 클릭 → 관리 > 기록으로 연결",
+   "ok": true,
+   "detail": "{'hash': '#/records', 'lSel': 'true', 'logs': True}"
+  },
+  {
+   "name": "v175⑧ 탭바로 관리 재진입 → 기본 세그먼트 일정",
+   "ok": true,
+   "detail": "{'sSel': 'true', 'next': True}"
+  },
+  {
+   "name": "v175⑥~⑧ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑨ 홈 다음 방문 카드 클릭 → 관리 > 일정으로 연결",
+   "ok": true,
+   "detail": "({'has': True, 'txt': '다음 방문\\n\\n모레 12월 26일 (토) 10:30\\n파트너 선생님 A가 방문해요\\n\\n첫 방문 평가 · 고양시 일산동구 중앙로 1080\\n\\n예약 확정'}, {'hash': '#/records', 'sSel': 'true', 'next': True})"
+  },
+  {
+   "name": "v175⑨ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑩ 게스트 관리 > 일정 — \"로그인하면 방문 일정을 한눈에 볼 수 있어요\" + 로그인 + 선생님 찾기 · 예약·데모 일정 비노출",
+   "ok": true,
+   "detail": "{'sSel': 'true', 'lock': True, 'txt': '로그인하면 방문 일정을 한눈에 볼 수 있어요\\n\\n다음 방문 날짜·시간·선생님과 예약 상태를 확인하고, 일정 변경·예약 취소까지 이 화면에서 바로 할 수 있어요.\\n\\n로그인하기\\n선생님 찾기', 'find': True, 'next': False, 'body': '관리\\n일정\\n기록\\n로그인하면 방문 일정을 한눈에 볼 수 있어요\\n\\n다음 방문 날짜·시간·선생님과 예약 상태를 확인하고, 일정 변경·예약 취소까지 이 화면에서 바로 할 수 있어요.\\n\\n로그인하기\\n선생님 찾기'}"
+  },
+  {
+   "name": "v175⑪ 게스트 기록 세그먼트 — 로그인 잠금 카드 유지(기본값 비노출)",
+   "ok": true,
+   "detail": "{'lint': True, 'lock': False, 'logs': True}"
+  },
+  {
+   "name": "v175⑫ 게스트 일정 카드 로그인 버튼 → 로그인 시트 열림",
+   "ok": true,
+   "detail": "{'authOpen': True}"
+  },
+  {
+   "name": "v175⑩~⑫ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑬ 왼쪽 패널 강조 즉시 동기화 — 탭 클릭 직후(같은 틱) is-on=find · 탭바 활성 즉시 · 단계 타일 클릭 직후 is-on=records · transition 0s · 라벨 관리",
+   "ok": true,
+   "detail": "{'rightAfterTab': ['find'], 'tabActiveAfter': 'find', 'afterRender': ['find'], 'rightAfterStep': ['records'], 'afterStepRender': ['records'], 'tr': '0s', 'dl': '03\\n관리', 'hash': '#/records', 'cur': 1}"
+  },
+  {
+   "name": "v175⑬ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑭ 낙상 위험 체크 중간 종료(X) — 미완료 상태가 완료 기록으로 저장되지 않음",
+   "ok": true,
+   "detail": "('3 / 5 질문\\n\\n집 안에서 벽이나 가구를 짚고 걷나요', {'st': {'fall': None, 'chair': None}, 'on': False})"
+  },
+  {
+   "name": "v175⑮ 낙상 체크 완료 → 무료 평가 CTA: 심사 중(예약 불가) 선생님 배정 없이 상담으로 분기",
+   "ok": true,
+   "detail": "{'hash': '#/consult', 'screen': 'consult', 'toast': '현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요', 'blocked': False, 'bookScreen': False}"
+  },
+  {
+   "name": "v175⑯ 홈 히어로 무료 평가 CTA — 심사 중 상태에서는 상담으로 분기(예약 화면 진입 0)",
+   "ok": true,
+   "detail": "({'cta': 'consult', 'ctab': '첫 방문 한정\\n움직임·근력·균형,\\n40분 무료 평가부터\\n\\n평가 결과를 보고 계속할지 결정하세요.\\n부담 없이, 강요 없이 시작합니다.\\n\\n상담으로 먼저 문의하기'}, {'hash': '#/consult', 'toast': '현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요'})"
+  },
+  {
+   "name": "v175⑰ 예약 화면 직행 — 심사 중 선생님 예약 차단 안내(상담 문의하기·선생님 찾기로 돌아가기)",
+   "ok": true,
+   "detail": "{'txt': '예약하기\\n프로필 심사 중\\n현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.\\n\\n파트너 선생님 A 선생님은 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.\\n\\n상담 문의하기\\n선생', 'hash': '#/booking'}"
+  },
+  {
+   "name": "v175⑭~⑰ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑱ 의자 일어나기 중간 종료(X) → 30초 경과 후에도 완료 기록 저장 0 · 다시 열면 처음 상태(준비·0회)",
+   "ok": true,
+   "detail": "({'st': {'fall': None, 'chair': None}, 'on': False}, {'fall': None, 'chair': None}, {'time': '준비되면 시작을 누르세요', 'count': '0', 'btn': '측정 시작하기'})"
+  },
+  {
+   "name": "v175⑱ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑲ 동의 철회 회귀 — 필수(개인정보)·선택(사진) 해제 저장 → agreed false·withdrawn true·토스트",
+   "ok": true,
+   "detail": "{'agreed': {'service': True, 'safety': True, 'privacy': False, 'photo': False, 'share': True}, 'withdrawn': True, 'toast': '동의를 철회해 저장했어요. 철회한 항목은 예약할 때 다시 동의받아요'}"
+  },
+  {
+   "name": "v175⑲ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175⑳ ops #screen=partner 직행(가입 없음) — 고객 데모 계정이 아니라 게스트로 지원서 열림",
+   "ok": true,
+   "detail": "{'screen': 'screen-partner', 'role': 'guest', 'header': '미가입 둘러보기', 'guestChip': True, 'signup': None}"
+  },
+  {
+   "name": "v175㉑ 지원서 돌아가기 → 게이트 복귀 · 데모 계정(현수·8회권 5회·박서준·이용내역 3회) 노출 0 · 마이 화면 아님",
+   "ok": true,
+   "detail": "{'gate': True, 'screen': 'screen-home', 'role': 'guest', 'txt': '똑똑쌤 | 홈 | 선생님 | 예약 | 기록 | 내 정보 | 미가입 둘러보기 | 가입하기 | 지금은 상담 신청만 받고 있어요 | 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요. | 상담 신청 · 오픈 알림 받기 | 가입 없이 둘러보기 | 우리 집 근처 재활 선생님 | 면허·경력 확인 후 활동하는 선생님이 방문\\xa060분\\xa0· 첫\\xa0평가\\xa0무료 | 지금은 상담 신청만 받아요 | 1:1 방문 운동 60분 지도 | 지역·불편한 곳만 남기면 상담 신청이 끝나요. 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. | 상담 신청 · 오픈 알림 받기 상담 신청하기 | 지금 방문하는 선생님 | 전체 보기 | 지금 배정 가능한 선생님만 보여 드려요. 가입하고 지역을 고르면 방문 가능 여부를 바로 알려드려요. | 임 | 임현수 선생님 | 작업치료사 ·'}"
+  },
+  {
+   "name": "v175㉒ 게이트 → 선생님 지원 → 돌아가기 → 게이트 복귀(게스트 유지) · 데모 계정 비노출",
+   "ok": true,
+   "detail": "({'screen': 'screen-partner', 'role': 'guest'}, {'gate': True, 'role': 'guest'})"
+  },
+  {
+   "name": "v175⑳~㉒ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175㉓ ops 선생님 로그인 시트 — 닫기·이전 화면 복귀·고객 앱 링크 보임 · 닫으면 게이트로 복귀(갇힘 없음)",
+   "ok": true,
+   "detail": "({'open': True, 'close': True, 'exit': True, 'link': True}, {'open': False, 'gate': True})"
+  },
+  {
+   "name": "v175㉔ 게이트 CTA(예약 닫힘) → 상담 시트가 게이트 위에 가시(elementFromPoint(195,640)가 consult155Sheet 내부) · 게이트 닫힘 · z-index 340",
+   "ok": true,
+   "detail": "({'txt': '상담 신청 · 오픈 알림 받기', 'gateOpen': True}, {'gateOpen': False, 'sheetOpen': True, 'z': '340', 'inside': True, 'elTag': 'DIV.c158-region', 'txt': '지금은 상담 신청만 받고 있어요\\n\\n선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 대표님 문의함으로 전달되고,'})"
+  },
+  {
+   "name": "v175㉓~㉔ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175㉕ 지원서 서류 4종 — 누른 항목만 켜지고 스스로 풀리지 않음 · aria-pressed 동기화 · 한 번 더 누르면 정확히 꺼짐/켜짐",
+   "ok": true,
+   "detail": "([['true:true', 'false:false', 'false:false', 'false:false'], ['true:true', 'true:true', 'false:false', 'false:false'], ['true:true', 'true:true', 'true:true', 'false:false'], ['true:true', 'true:true', 'true:true', 'true:true']], ['true:true', 'true:true', 'true:true', 'true:true'], False, True)"
+  },
+  {
+   "name": "v175㉖ 지원서 제출·서버 실패 — 완료 화면 제목 \"아직 서버에 접수되지 않았어요\" · \"이 기기에만 저장됐어요\" · 토스트 · 미전송 안내 박스",
+   "ok": true,
+   "detail": "{'title': '아직 서버에 접수되지 않았어요', 'desc': '아직 서버에 접수되지 않고 이 기기에만 저장됐어요.\\n아래 번호로 문자를 보내 주시면 바로 접수해 드려요.', 'toast': '아직 서버에 접수되지 않고 이 기기에만 저장됐어요', 'fail': True, 'failTxt': '아직 서버에 접수되지 않고 이 기기에만 저장됐어요.\\n\\n지원서는 이 기기에 남아 있어요. 문자로 보내 주시면 접수해 드려요.\\n\\n031-919-8577로 문자 보내기', 'sv': '미전송 · 이 기기에만 저장됨', 'done': True}"
+  },
+  {
+   "name": "v175㉕~㉖ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175㉗ 지원서 제출·서버 성공 — 제목 \"심사 접수 완료\" · 서버 접수 완료 id 표시 · 토스트 서버 접수 · 실패 박스 0 · POST /api/intake/teacher 1회",
+   "ok": true,
+   "detail": "({'title': '심사 접수 완료', 'desc': '지원서가 서버에 접수됐어요.\\n영업일 기준 2~3일 내에 결과를 알려드려요.', 'toast': '심사 신청이 서버에 접수됐어요. (승인 대기)', 'sv': '접수 완료 · TC-V175-1', 'fail': False}, [{'path': 'api/intake/teacher', 'method': 'POST', 'body': {'name': '홍길동', 'phone': '010-1234-5678', 'region': '서울 강남구', 'field': '정형·통증', 'career': '1년 미만', 'wishTime': '월', 'note': ''}}])"
+  },
+  {
+   "name": "v175㉗ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v175㉘ ops 오픈 알림 — 서버로 POST(/api/intake/booking · source region-notice) · 성공 토스트",
+   "ok": true,
+   "detail": "({'phone': True, 'notify': True}, {'toast': '오픈 알림을 신청했어요. 준비되면 가장 먼저 알려드릴게요.', 'txt': '선생님 모집 중\\n서울 강남구 선생님 모집 중이에요\\n\\n지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요.\\n매칭 소식을 알려드릴까요?\\n\\n알림 신청 완료'}, [{'path': 'api/intake/booking', 'method': 'POST', 'body': {'name': '오픈 알림 신청', 'phone': '01055556677', 'region': '서울 강남구', 'symptoms': '[오픈 알림] 서울 강남구 오픈 알림 신청', 'wishTime': '서울 강남구', 'passId': 'consult', 'passName': '오픈 알림', 'field': '오픈 알림 신청', 'note': '서울 강남구 오픈 알림 신청', 'source': 'region-notice'}}])"
+  },
+  {
+   "name": "v175㉙ ops 오픈 알림·서버 실패 — \"아직 서버에 접수되지 않고 이 기기에만 저장됐어요\" 고지",
+   "ok": true,
+   "detail": "({'phone': True, 'notify': True}, {'toast': '아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 신청해 주세요.', 'txt': '선생님 모집 중\\n서울 강남구 선생님 모집 중이에요\\n\\n지금은 이 지역에 활동 중인 선생님이 없어요. 신청은 그대로 받고, 매칭되는 대로 연락드려요.\\n매칭 소식을 알려드릴까요?\\n\\n알림 신청 완료'})"
+  }
+ ],
+ "ok": 59,
+ "total": 59,
+ "shots": [
+  "v175_manage_schedule.png",
+  "v175_manage_records.png",
+  "v175_ops_partner_back.png",
+  "v175_ops_gate_cta_consult.png",
+  "v175_ops_apply_server_fail.png"
+ ]
+}
