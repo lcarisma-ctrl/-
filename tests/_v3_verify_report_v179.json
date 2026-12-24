@@ -1,0 +1,102 @@
+{
+ "checks": [
+  {
+   "name": "v179 [1] ops/demo 가드 마커 — #gateSheet 무조건 차단(v179) + 기존 v178 가드 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v179 [2] index 무변경 — 환자 앱은 v177 그대로(이번 핫픽스는 ops 전용) · v176 게이트 Esc 가드 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v179 [3] ops Escape 핸들러 5곳 전수 — closeGate 를 부르는 Escape 핸들러 0",
+   "ok": true,
+   "detail": "{'escape_sites': 5, 'close_gate_hits': []}"
+  },
+  {
+   "name": "v179 [4] ops keydown 리스너 13곳 그대로(추가·중복 없음)",
+   "ok": true,
+   "detail": "{'keydown_listeners': 13}"
+  },
+  {
+   "name": "v179 [5] 메인 Escape 핸들러 순서 — v179 #gateSheet 차단 → v178 가드 → closeDialogById",
+   "ok": true,
+   "detail": "{'p179': 1791362, 'p178': 1791573, 'close': 1791708}"
+  },
+  {
+   "name": "v179⑥ ops 게이트 → 둘러보기 — #entryGate 닫힘·guest·guestBar 노출(튜토리얼은 따로 닫힘)",
+   "ok": true,
+   "detail": "{'role1': 'guest', 'gate1': {'open': False, 'vis': False}, 'guestBar': {'open': False, 'vis': True}, 'tut': True}"
+  },
+  {
+   "name": "v179⑦ ops 둘러보기 후 \"가입하기\"로 연 \"똑똑쌤 시작하기\" 시트(#gateSheet) — Esc 2회에도 시트 유지·게이트 닫힘 유지",
+   "ok": true,
+   "detail": "{'title': '똑똑쌤 시작하기', 'g0_top': '#gateSheet', 'g1': {'open': True, 'vis': True}, 'g2': {'open': True, 'vis': True}, 'gate2': {'open': False, 'vis': False}, 'role2': 'guest'}"
+  },
+  {
+   "name": "v179⑧ 시작하기 시트 닫기 버튼 — 시트 닫힘·게이트는 닫힌 채(guest 둘러보기 유지)",
+   "ok": true,
+   "detail": "{'gateSheet': {'open': False, 'vis': False}, 'gate': {'open': False, 'vis': False}, 'role': 'guest'}"
+  },
+  {
+   "name": "v179⑨ 다시 가입하기 → Esc 유지 → 뒤로 가기 버튼(#suBack)으로 정상 닫힘",
+   "ok": true,
+   "detail": "{'h0': {'open': True, 'vis': True}, 'h1': {'open': True, 'vis': True}, 'h2': {'open': False, 'vis': False}, 'gate2': {'open': False, 'vis': False}}"
+  },
+  {
+   "name": "v179⑩ 게이트 닫힌 상태 일반 시트(#guideSheet) — Esc로 시트만 닫히고 게스트 상태 유지",
+   "ok": true,
+   "detail": "{'n0': {'open': True, 'vis': True}, 'n1': {'open': False, 'vis': False}, 'gate1': {'open': False, 'vis': False}}"
+  },
+  {
+   "name": "v179⑥~⑩ ops 게스트 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v179⑪ 회귀: 게이트만 열림 Esc 2회 유지 · 로그인(#gateSignupLink) → #gateSheet Esc 2회 유지·게이트 유지",
+   "ok": true,
+   "detail": "{'k0': {'open': True, 'vis': True}, 'k1': {'open': True, 'vis': True}, 'k2': {'open': True, 'vis': True}, 'k3': {'open': True, 'vis': True}, 'gate3': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v179⑫ 회귀: 게이트 연 상태에서도 닫기 버튼으로 시트만 닫힘·게이트 유지",
+   "ok": true,
+   "detail": "{'gateSheet': {'open': False, 'vis': False}, 'gate': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v179⑪~⑫ ops 게이트 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v179⑬ demo.html — v179 가드 스크립트 로드(게이트·게스트바 비노출 진입)",
+   "ok": true,
+   "detail": "{'gate': {'open': False, 'vis': False}, 'guestBar': {'open': False, 'vis': False}}"
+  },
+  {
+   "name": "v179⑬ demo 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v179⑭ index 회귀 — 게이트 Esc 유지 · 시작하기(인증) 시트 Esc 유지(메인 v176 그대로)",
+   "ok": true,
+   "detail": "{'i0': {'open': False, 'vis': True}, 'i1': {'open': False, 'vis': True}, 'auth0': {'open': True, 'vis': True}, 'auth1': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v179⑭ index 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "ok": 18,
+ "total": 18,
+ "shots": [
+  "v179_ops_guest_home.png",
+  "v179_ops_guest_signup_sheet_open.png",
+  "v179_ops_guest_signup_sheet_after_esc.png",
+  "v179_ops_after_close_guest_home.png"
+ ]
+}
