@@ -1447,7 +1447,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
 
         <div class="card memo-card therapist-only mt-10">
-          <div class="card-head mb-2"><h2>선생님 메모</h2><span class="fs-micro c-cap">박서준</span></div>
+          <div class="card-head mb-2"><h2>선생님 메모</h2><span class="fs-micro c-cap">박○○</span></div>
           <p class="memo">오른발을 들 때 <b>무릎이 안쪽으로 무너지는 패턴</b>이 눈에 띄게 줄었습니다. 다음 회차에는 계단 오르내리기를 추가할 예정입니다. 고객님께서는 주중에 <b>앉았다 일어서기만 5회씩</b> 가볍게 도와주세요.</p>
         </div>
 
@@ -1872,9 +1872,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <p class="sheet-label" id="qlPatientLbl">방문 대상</p>
               <div class="q96" id="qlPatient96" role="radiogroup" aria-labelledby="qlPatientLbl"></div>
               <select class="s95-native q96-native" id="qlPatient" aria-label="방문 대상" tabindex="-1" aria-hidden="true">
-                <option value="김순자 님">김순자 님 (78세·뇌졸중)</option>
-                <option value="박정호 님">박정호 님 (72세·무릎 수술 후)</option>
-                <option value="최은자 님">최은자 님 (81세·보행 불안정)</option>
+                <option value="김○○ 님">김○○ 님 (78세·뇌졸중)</option>
+                <option value="박○○ 님">박○○ 님 (72세·무릎 수술 후)</option>
+                <option value="최○○ 님">최○○ 님 (81세·보행 불안정)</option>
               </select>
             </div>
             
@@ -1951,9 +1951,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <div class="full">
               <label for="tpPatient">방문 대상</label>
               <select id="tpPatient">
-                <option value="김순자 님 (78세·뇌졸중)">김순자 님 (78세·뇌졸중)</option>
-                <option value="박정호 님 (72세·무릎 수술 후)">박정호 님 (72세·무릎 수술 후)</option>
-                <option value="최은자 님 (81세·보행 불안정)">최은자 님 (81세·보행 불안정)</option>
+                <option value="김○○ 님 (78세·뇌졸중)">김○○ 님 (78세·뇌졸중)</option>
+                <option value="박○○ 님 (72세·무릎 수술 후)">박○○ 님 (72세·무릎 수술 후)</option>
+                <option value="최○○ 님 (81세·보행 불안정)">최○○ 님 (81세·보행 불안정)</option>
               </select>
             </div>
             <div>
@@ -2105,7 +2105,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </button>
           <button class="list-item" type="button" data-tp-reset>
             <span class="li-ico is-gray" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
-            <span class="li-main"><b>시연용: 선생님 데이터 초기화</b><span>예시 선생님(박서준·활동 중)으로 되돌리기</span></span>
+            <span class="li-main"><b>시연용: 선생님 데이터 초기화</b><span>예시 선생님(박○○·활동 중)으로 되돌리기</span></span>
             <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
           </button>
           <button class="list-item" type="button" data-role-switch="admin">
@@ -2479,7 +2479,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </div>
           <div class="done-btns">
             <button class="btn btn-navy" type="button" data-role-switch="therapist">선생님 모드로 이동</button>
-            <button class="btn btn-outline" type="button" data-tp-approve>시연용: 심사 승인 처리</button>
+            <button class="btn btn-outline" type="button" data-tp-approve data-demo-only hidden>시연용: 심사 승인 처리</button>
           </div>
           <p class="pay-note">접수한 서류는 영업일 기준 2~3일 안에 차례로 확인해요. 제출 후 문의는 고객센터로 해 주세요.</p>
         </div>
@@ -3125,7 +3125,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p class="su-desc">예약할 때 선생님이 뵐 이름이에요.</p>
           <div class="su-field">
             <label for="suName">이름</label>
-            <input class="su-input" id="suName" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자" enterkeyhint="done">
+            <input class="su-input" id="suName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" enterkeyhint="done">
           </div>
           <p class="su-err" id="suNameErr" role="alert" aria-live="assertive"></p>
 
@@ -3140,7 +3140,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>
               <h4>개인정보 수집·이용 (필수)</h4>
               <p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>
-              <p class="sheet-note">전문 안내: <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
+              <p class="sheet-note">전문 안내: <a class="tt117-a" href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
             </div>
           </div>
 
@@ -3177,7 +3177,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div id="savedAccounts" class="saved-accounts" hidden></div>
       <div class="gate-phone" id="gatePhoneBlock">
         <label for="gatePhone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>휴대폰 번호</label>
-        <input class="input" id="gatePhone" type="tel" inputmode="numeric" value="010-1234-5678" maxlength="13" autocomplete="tel" enterkeyhint="done" spellcheck="false" data-tt-rule="phone" data-autofocus>
+        <input class="input" id="gatePhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" enterkeyhint="done" spellcheck="false" data-tt-rule="phone" data-autofocus>
         <p class="gate-demo">* 본인 휴대폰 번호를 입력해 주세요.</p>
         <p class="err" id="gatePhoneErr" role="alert">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
       </div>
@@ -3193,13 +3193,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span class="role-body"><b>선생님</b><small>방문 요청 · 일정 · 정산</small></span>
           <span class="role-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
-        <button class="role-card is-admin" type="button" data-login="admin">
+        <button class="role-card is-admin" type="button" id="gateAdminCard176" data-login="admin">
           <span class="role-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
           <span class="role-body"><b>관리자 <span class="demo-badge">시연용</span></b><small>심사 콘솔 · 승인 · 보완</small></span>
           <span class="role-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
       </div>
-      <p class="region-hint" id="gateRoleNote">고객·선생님·관리자(시연용) 화면은 언제든 상단에서 바꿀 수 있어요.<br><button class="gate-link mt-6" type="button" data-login="demo">가입 없이 둘러보기</button></p>
+      <p class="region-hint" id="gateRoleNote">고객·선생님 화면은 로그인 후 상단에서 바꿀 수 있어요.<br><button class="gate-link mt-6" type="button" data-login="demo">가입 없이 둘러보기</button></p>
       <button class="gate-other" type="button" id="gateOtherPhone" hidden>다른 번호로 시작</button>
       </div>
       </div>
@@ -3491,7 +3491,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
         <div class="full">
           <label for="tpBankHolder">예금주</label>
-          <input class="input" id="tpBankHolder" type="text" maxlength="20" autocomplete="off" placeholder="예: 박서준">
+          <input class="input" id="tpBankHolder" type="text" maxlength="20" autocomplete="off" placeholder="예: 박○○">
         </div>
         <div class="full">
           <label for="tpBankNo">계좌번호</label>
@@ -3729,7 +3729,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="jr-form mt-14">
         <div class="full">
           <label for="callName">이름 <span class="req-mark">*</span></label>
-          <input class="input" id="callName" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자" data-autofocus enterkeyhint="next">
+          <input class="input" id="callName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" data-autofocus enterkeyhint="next">
         </div>
         <div class="full">
           <label for="callPhone">연락처 <span class="req-mark">*</span></label>
@@ -4125,7 +4125,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             <p class="form-group-title">예약자 정보</p>
             <div class="field" id="f-bookName">
               <label for="bookName">예약자 이름 <span class="req-mark">*</span></label>
-              <input class="input" id="bookName" type="text" placeholder="예: 김순자" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
+              <input class="input" id="bookName" type="text" placeholder="예: 홍길동" autocomplete="name" maxlength="20" enterkeyhint="next" data-tt-rule="name">
               <p class="err">이름을 2자 이상 입력해 주세요.</p>
             </div>
 
@@ -4690,7 +4690,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
         <form class="set-form" id="setEditForm" hidden>
           <label for="setInputName98">이름</label>
-          <input id="setInputName98" type="text" maxlength="20" autocomplete="name" placeholder="예: 김순자">
+          <input id="setInputName98" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동">
           <label for="setInputPhone98">연락처</label>
           <input id="setInputPhone98" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678">
           <label for="setInputAddr98" id="setInputAddrLabel98">기본 방문 주소</label>
@@ -4735,7 +4735,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="set-row" type="button" data-logout><span>로그아웃</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
           <button class="set-row set-danger" type="button" id="setLeave98"><span>회원 탈퇴</span><span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span></button>
         </div>
-        <p class="set-note" id="setAcctNote98">이 기기에서는 30일 동안 다시 로그인하지 않아요. 다른 기기에서는 다시 인증해요.<br><a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
+        <p class="set-note" id="setAcctNote98">이 기기에서는 30일 동안 다시 로그인하지 않아요. 다른 기기에서는 다시 인증해요.<br><a class="tt117-a" href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>
       </section>
 
       
@@ -4831,7 +4831,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <button class="btn btn-outline" type="button" data-leave-close117>취소</button>
         <button class="btn is-danger" type="button" id="leaveGo117">탈퇴하기</button>
       </div>
-      <p class="sheet-note">자세한 내용은 <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 확인할 수 있어요.</p>
+      <p class="sheet-note">자세한 내용은 <a class="tt117-a" href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a class="tt117-a" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 확인할 수 있어요.</p>
     </div>
   </div>
 </div>
@@ -5149,7 +5149,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       });
     }
     function passOf(id) {
-      if (id === 'eval') return { id: 'eval', name: '첫 1:1 방문 평가권', sessions: 1, price: 0, listPrice: 50000,
+      if (id === 'eval') return { id: 'eval', name: '첫 1:1 방문 평가권', sessions: 1, price: 0, listPrice: 0,
         per: '0원', tag: '신규 1회', sub: '걸음·관절·통증 평가 + 맞춤 재활 계획', note: '평가 후 정규 회차권을 안내드려요.', perValue: 0, off: 0 };
       var hit = passList().filter(function (p) { return p.id === id; })[0];
       return hit || null;
@@ -6903,7 +6903,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       passValidDays: TT_FEES.get('passValidDays', 90), freeEvalSessions: TT_FEES.get('eval.freePerAccount', 1),
       regularSinglePrice: TT_FEES.get('passes.p1.price', 90000),
       plans: (function () {
-        var ev = { id: 'eval', name: '첫 1:1 방문 평가권', sessions: 1, price: 0, listPrice: 50000 };
+        var ev = { id: 'eval', name: '첫 1:1 방문 평가권', sessions: 1, price: 0, listPrice: 0 };
         return [ev].concat(TT_FEES.passList().map(function (x) { return { id: x.id, name: x.name, sessions: x.sessions, price: x.price, listPrice: x.listPrice }; }));
       })()
     };
@@ -12882,7 +12882,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      ※ 검증 3단계가 verified가 아닌 단계는 어떤 화면에도 "검증" 문구를 붙이지 않는다. */
   var teachers = [
     {
-      id: 'park', name: '박서준', license: '물리치료사', occupation: '물리치료사', years: 18,
+      id: 'park', name: '박○○', license: '물리치료사', occupation: '물리치료사', years: 18,
       meta: '물리치료사 18년 · 뇌졸중 재활',
       tags: ['뇌졸중', '편마비', '보행재활', '균형'], cats: ['stroke', 'gait'],
       regions: '서울 강남 · 서초', zone: '수도권', rating: 4.9, reviews: 128,
@@ -12935,7 +12935,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       regionDetail: '경기 성남시 분당구 정자동 · 용인시 수지구 풍덕천동'
     },
     {
-      id: 'kim', name: '김도현', license: '물리치료사', occupation: '물리치료사', years: 4,
+      id: 'kim', name: '김○○', license: '물리치료사', occupation: '물리치료사', years: 4,
       meta: '물리치료사 4년 · 정형·수술 후 재활',
       tags: ['무릎', '어깨', '근력', '통증'], cats: ['ortho', 'pain'],
       regions: '부산 해운대 · 수영', zone: '영남', rating: 4.8, reviews: 43,
@@ -13016,7 +13016,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   
   var SAMPLES116 = [
     {
-      id: 's_kimseoyeon', name: '김서연', occupation: '작업치료사', years: 9,
+      id: 's_kimseoyeon', name: '김○○', occupation: '작업치료사', years: 9,
       tags: ['뇌졸중', '상지기능', '일상동작'], cats: ['stroke', 'nerve'],
       regions: '경기 파주', regionDetail: '경기 파주시 야당동 · 와동동',
       quote: '팔을 다시 쓰는 과정을, 집 안 동작부터 함께합니다.',
@@ -16222,7 +16222,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }));
       passes.length = 0; Array.prototype.push.apply(passes, list);
       try { renderPasses(); } catch (e1) {}
+      /* v176 — 가격이 바뀌면 쿠폰 적용 가능 여부·할인액·결제 예정 금액·환불 안내를 화면에 즉시 다시 그린다 */
+      try { if (typeof renderCouponChips === 'function') renderCouponChips(); } catch (eC176) {}
       try { updateTotal(); } catch (e2) {}
+      try { if (typeof renderSummary === 'function') renderSummary(); } catch (eS176) {}
       return true;
     };
   } catch (e0) {}
@@ -18587,7 +18590,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function seedAccount() {
     /* v169 · 시연 앱 고객 계정은 본 앱(v3)의 새 사용자와 같은 빈 상태로 연다
-       (예전 시드: 박서준 선생님 · 서울 강남구 · 8회권 — 본 앱과 다른 데이터라 맞춘다) */
+       (예전 시드: 박○○ 선생님 · 서울 강남구 · 8회권 — 본 앱과 다른 데이터라 맞춘다) */
     if (demo156()) return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: defaultSessions(), myReviews: [], consents: [] };
     /* v40 · 시드 날짜를 '오늘' 기준으로 계산한다 — 라벨·요일이 달력과 어긋나지 않게. */
     /* v71 · 예약 단계는 '일요일 휴무'로 일요일을 고를 수 없는데, +2일이 일요일이면
@@ -18603,7 +18606,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         { id: 'seed-pass-p1', userId: 'usr-demo', passId: 'p1', name: '1회권', total: 1, remaining: 0, purchased: '2026.10.12', expire: '2026.12.11', status: 'expired' }
       ],
       bookings: [
-        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박서준 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' },
+        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' },
         /* v21 · 4주 재평가 데모 — 36일 전 첫 방문(무료 평가)을 '방문 완료'로 남긴다.
            관리자 「오늘 처리할 일」의 4주 재평가 보드·알림이 기본 시드에서 바로 보인다. */
         demoPastVisit(),
@@ -18642,7 +18645,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       id: 'res-tt-261019-4811', no: 'TT-261019-4811', userId: 'usr-demo',
       memberName: '현수', firstVisitIso: iso,
       date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
-      teacher: '박서준 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
+      teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
       status: 'completed', passId: '', walletId: '', dateIso: iso,
       symptomCodes: ['stroke'],
       amount: 0, paymentStatus: 'paid', memo: '첫 1:1 방문 평가 (예시 데이터) · 뇌졸중·편마비 보행 평가'
@@ -18659,7 +18662,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       id: 'res-tt-261015-7742', no: 'TT-261015-7742', userId: 'usr-demo',
       memberName: '현수',
       date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
-      teacher: '박서준 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
+      teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
       status: 'completed', passId: 'p1', walletId: 'seed-pass-p1', dateIso: iso,
       symptomCodes: ['stroke'],
       amount: 90000, paymentStatus: 'paid', memo: '1회 방문 재활 (예시 데이터) · 보행·균형 훈련 60분'
@@ -18745,7 +18748,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var bootStoredAccount134 = loadAccount();
   var accountFromSeed134 = !bootStoredAccount134 && !freshAccountMode;
   var account = normalizeAccount(bootStoredAccount134 || (freshAccountMode ? freshAccount() : seedAccount()));
-  /* v134 · 실제 신규 가입을 마친 기기인지 — 시연·시드 환자(김순자 님)의 일지·평가지·목표가 고객 화면에 섞이지 않게 한다.
+  /* v134 · 실제 신규 가입을 마친 기기인지 — 시연·시드 환자(김○○ 님)의 일지·평가지·목표가 고객 화면에 섞이지 않게 한다.
      개발 도구(__TT_DEVTOOLS__) 검증 모드와 기존 시드 계정 계약은 그대로 둔다. */
   var REAL_SIGNUP134_KEY = 'ttokttok_real_signup_v1';
   function realSignup134() {
@@ -19836,7 +19839,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      v8 · 2) 고객용 회복 리포트 (카톡 공유 포맷)
      =================================================================== */
   var REPORT_PATIENT = {
-    name: '김순자 님', age: 78, dx: '뇌졸중 후 오른쪽 편마비',
+    name: '김○○ 님', age: 78, dx: '뇌졸중 후 오른쪽 편마비',
     teacherId: 'park', rounds: 5, totalRounds: 12, cycle: '주 2회 · 60분'
   };
   var REPORT_COMMENT = '오른발을 들 때 무릎이 안쪽으로 무너지는 패턴이 눈에 띄게 줄었습니다. 다음 회차에는 계단 오르내리기를 추가할게요.';
@@ -19861,7 +19864,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var nv = nextVisit();
     var t = teacherById(REPORT_PATIENT.teacherId);
     return {
-      teacher: (t ? t.name : '박서준') + ' 선생님',
+      teacher: (t ? t.name : '박○○') + ' 선생님',
       
       license: t ? (t.license + (TtModel.isVerified(t, 'license') ? ' · 국가면허' : '')) : '물리치료사 · 국가면허',
       rounds: REPORT_PATIENT.rounds,
@@ -20160,36 +20163,36 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var REG = 90000, PAY = 70000;
     
     add({ m: 10, d: 2, time: '10:00', no: 'TT-261002-1001', patient: '오명희 님', type: 'free_eval', gross: 0, payout: 0, status: 'paid', due: '2026-10-15', memo: '첫 방문 무료 평가' });
-    [['06', 10, 'TT-261006-1002', '김순자 님', '10:00', '2026-10-15'],
-      ['07', 7, 'TT-261007-1003', '박정호 님', '14:00', '2026-10-15'],
-      ['08', 8, 'TT-261008-1004', '최은자 님', '10:30', '2026-10-15'],
-      ['13', 13, 'TT-261013-1005', '정말순 님', '15:00', '2026-10-15'],
-      ['14', 14, 'TT-261014-1006', '김순자 님', '10:00', '2026-10-15'],
-      ['15', 15, 'TT-261015-1007', '한상우 님', '11:00', '2026-10-31'],
-      ['20', 20, 'TT-261020-1008', '박정호 님', '14:30', '2026-10-31'],
-      ['22', 22, 'TT-261022-1009', '최은자 님', '10:00', '2026-10-31'],
-      ['27', 27, 'TT-261027-1010', '정말순 님', '16:00', '2026-10-31'],
-      ['28', 28, 'TT-261028-1011', '한상우 님', '10:30', '2026-10-31'],
-      ['29', 29, 'TT-261029-1012', '김순자 님', '14:00', '2026-10-31']].forEach(function (x) {
+    [['06', 10, 'TT-261006-1002', '김○○ 님', '10:00', '2026-10-15'],
+      ['07', 7, 'TT-261007-1003', '박○○ 님', '14:00', '2026-10-15'],
+      ['08', 8, 'TT-261008-1004', '최○○ 님', '10:30', '2026-10-15'],
+      ['13', 13, 'TT-261013-1005', '정○○ 님', '15:00', '2026-10-15'],
+      ['14', 14, 'TT-261014-1006', '김○○ 님', '10:00', '2026-10-15'],
+      ['15', 15, 'TT-261015-1007', '한○○ 님', '11:00', '2026-10-31'],
+      ['20', 20, 'TT-261020-1008', '박○○ 님', '14:30', '2026-10-31'],
+      ['22', 22, 'TT-261022-1009', '최○○ 님', '10:00', '2026-10-31'],
+      ['27', 27, 'TT-261027-1010', '정○○ 님', '16:00', '2026-10-31'],
+      ['28', 28, 'TT-261028-1011', '한○○ 님', '10:30', '2026-10-31'],
+      ['29', 29, 'TT-261029-1012', '김○○ 님', '14:00', '2026-10-31']].forEach(function (x) {
       add({ m: 10, d: x[1], time: x[4], no: x[2], patient: x[3], gross: REG, payout: PAY, status: 'paid', due: x[5] });
     });
     
-    [['03', 3, 'TT-261103-1041', '한상우 님', '10:00', 'paid', '2026-11-15', ''],
-      ['04', 4, 'TT-261104-1042', '최은자 님', '14:00', 'paid', '2026-11-15', ''],
-      ['05', 5, 'TT-261105-1043', '김순자 님', '10:30', 'paid', '2026-11-15', ''],
-      ['06', 6, 'TT-261106-1044', '박정호 님', '15:00', 'paid', '2026-11-15', ''],
-      ['10', 10, 'TT-261110-1045', '정말순 님', '10:00', 'paid', '2026-11-15', ''],
+    [['03', 3, 'TT-261103-1041', '한○○ 님', '10:00', 'paid', '2026-11-15', ''],
+      ['04', 4, 'TT-261104-1042', '최○○ 님', '14:00', 'paid', '2026-11-15', ''],
+      ['05', 5, 'TT-261105-1043', '김○○ 님', '10:30', 'paid', '2026-11-15', ''],
+      ['06', 6, 'TT-261106-1044', '박○○ 님', '15:00', 'paid', '2026-11-15', ''],
+      ['10', 10, 'TT-261110-1045', '정○○ 님', '10:00', 'paid', '2026-11-15', ''],
       ['11', 11, 'TT-261111-1046', '오명희 님', '14:30', 'paid', '2026-11-15', ''],
-      ['12', 12, 'TT-261112-1047', '한상우 님', '10:00', 'paid', '2026-11-15', ''],
-      ['13', 13, 'TT-261113-1048', '김순자 님', '16:00', 'scheduled', '2026-11-30', ''],
-      ['17', 17, 'TT-261117-1049', '최은자 님', '10:30', 'scheduled', '2026-11-30', ''],
-      ['18', 18, 'TT-261118-1050', '박정호 님', '14:00', 'scheduled', '2026-11-30', ''],
-      ['19', 19, 'TT-261119-1051', '정말순 님', '10:00', 'scheduled', '2026-11-30', ''],
+      ['12', 12, 'TT-261112-1047', '한○○ 님', '10:00', 'paid', '2026-11-15', ''],
+      ['13', 13, 'TT-261113-1048', '김○○ 님', '16:00', 'scheduled', '2026-11-30', ''],
+      ['17', 17, 'TT-261117-1049', '최○○ 님', '10:30', 'scheduled', '2026-11-30', ''],
+      ['18', 18, 'TT-261118-1050', '박○○ 님', '14:00', 'scheduled', '2026-11-30', ''],
+      ['19', 19, 'TT-261119-1051', '정○○ 님', '10:00', 'scheduled', '2026-11-30', ''],
       ['20', 20, 'TT-261120-1052', '오명희 님', '15:30', 'scheduled', '2026-11-30', '']].forEach(function (x) {
       add({ m: 11, d: x[1], time: x[4], no: x[2], patient: x[3], gross: REG, payout: PAY, status: x[5], due: x[6] });
     });
-    add({ m: 11, d: 22, time: '10:00', no: 'TT-261122-1053', patient: '박정호 님', gross: REG, payout: PAY, status: 'scheduled', due: '2026-11-30', journalId: 'jnl-2026-11-22-2' });
-    add({ m: 11, d: 25, time: '09:30', no: 'TT-261125-1054', patient: '김순자 님', gross: REG, payout: PAY, status: 'pending', due: '2026-11-30', journalId: 'jnl-2026-11-25-1' });
+    add({ m: 11, d: 22, time: '10:00', no: 'TT-261122-1053', patient: '박○○ 님', gross: REG, payout: PAY, status: 'scheduled', due: '2026-11-30', journalId: 'jnl-2026-11-22-2' });
+    add({ m: 11, d: 25, time: '09:30', no: 'TT-261125-1054', patient: '김○○ 님', gross: REG, payout: PAY, status: 'pending', due: '2026-11-30', journalId: 'jnl-2026-11-25-1' });
     return rows;
   }
 
@@ -20199,7 +20202,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       teacherId: 'park',
       status: 'approved',
       appNo: 'TP-261015-4821',
-      name: '박서준',
+      name: '박○○',
       phone: '010-2451-7788',
       email: 'seojun.park@example.com',
       license: '물리치료사',
@@ -20227,18 +20230,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       approvedAt: '2026.10.18',
       settlement: { visits: 14, gross: 1260000, fee: 280000, net: 980000, due: '2026.11.30', month: '11월' },
       requests: [
-        { id: 'r1', patient: '김순자 님', symptom: '뇌졸중·신경계 재활', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(5)) + ' (' + TtModel.weekdayOf(nextIso(5)) + ')', time: '10:30', pass: '10회권', payout: 70000, ago: '12분 전' },
+        { id: 'r1', patient: '김○○ 님', symptom: '뇌졸중·신경계 재활', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(5)) + ' (' + TtModel.weekdayOf(nextIso(5)) + ')', time: '10:30', pass: '10회권', payout: 70000, ago: '12분 전' },
         { id: 'r2', patient: '이만복 님', symptom: '무릎·고관절 수술 후', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '1회권', payout: 70000, ago: '38분 전' }
       ],
       schedule: [
-        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김순자 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 5회차', checked: false },
-        { id: 's2', patient: '박정호 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 3회차', checked: false },
-        { id: 's3', patient: '최은자 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 2회차', checked: false },
+        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김○○ 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 5회차', checked: false },
+        { id: 's2', patient: '박○○ 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 3회차', checked: false },
+        { id: 's3', patient: '최○○ 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 2회차', checked: false },
         { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '10회권 · 6회차', checked: false }
       ],
       journals: [
-        { id: 'jnl-2026-11-25-1', date: '2026.11.25', patient: '김순자 님', gait: '0.66', rom: '118', pain: 3, memo: '무릎 안쪽 붕괴 패턴 감소. 다음 회차 계단 훈련 추가.' },
-        { id: 'jnl-2026-11-22-2', date: '2026.11.22', patient: '박정호 님', gait: '0.84', rom: '112', pain: 4, memo: '계단 오르내리기 3회 반복 수행. 좌측 무릎 부종 관찰.' }
+        { id: 'jnl-2026-11-25-1', date: '2026.11.25', patient: '김○○ 님', gait: '0.66', rom: '118', pain: 3, memo: '무릎 안쪽 붕괴 패턴 감소. 다음 회차 계단 훈련 추가.' },
+        { id: 'jnl-2026-11-22-2', date: '2026.11.22', patient: '박○○ 님', gait: '0.84', rom: '112', pain: 4, memo: '계단 오르내리기 3회 반복 수행. 좌측 무릎 부종 관찰.' }
       ],
       /* v26 · 정산 명세서용 회차별 원장(10월·11월). 일지 2건은 journalId로 연결된다. */
       ledger: seedPartnerLedger()
@@ -20502,7 +20505,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      ─ 디자인은 기존 클래스(card · pick · sym-chips · sum-row · jr-item · notif)만 재사용.
      =================================================================== */
   var QL_KEY = 'ttokttok_quicklog_v1';
-  var DEMO_PATIENT = '김순자 님';
+  var DEMO_PATIENT = '김○○ 님';
 
   
   var qlState = (function () {
@@ -21185,7 +21188,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { nv = nextVisit(); } catch (e) { nv = null; }
     if (!nv || !nv.b) {
       card.hidden = true;
-      /* v135 · 빈 계정이 된 뒤 예전 시드 방문 메타(박서준 선생님·8회권)가 DOM 에 남지 않게 비운다. */
+      /* v135 · 빈 계정이 된 뒤 예전 시드 방문 메타(박○○ 선생님·8회권)가 DOM 에 남지 않게 비운다. */
       var tm134 = $('#todayMeta'); if (tm134) tm134.textContent = '';
       var tt134 = $('#todayTime'); if (tt134) tt134.textContent = '';
       return;
@@ -22206,7 +22209,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             '<div class="mini-step"><span class="n">2</span><div><b>서류·면허 검증</b>면허 진위와 경력을 확인 중이에요.</div></div>' +
             '<div class="mini-step"><span class="n">3</span><div><b>승인 후 활동</b>승인되면 방문 요청을 받을 수 있어요.</div></div>' +
           '</div>' +
-          '<button class="btn btn-outline btn-sm mt-12" type="button" data-tp-approve>시연용: 심사 승인 처리</button>' +
+          (devTools() ? '<button class="btn btn-outline btn-sm mt-12" type="button" data-tp-approve>시연용: 심사 승인 처리</button>' : '') +
         '</div>';
     }
   }
@@ -22682,7 +22685,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var wrap = $('#tpJournalFormWrap');
     if (locked) {
       locked.hidden = isApproved();
-      if (!isApproved()) locked.innerHTML = '<div class="locked mt-14"><div class="lk-ico" aria-hidden="true">' + icon('lock') + '</div><p>심사 승인 후 방문 일지를 작성할 수 있어요.</p><button class="btn btn-outline btn-sm mt-12" type="button" data-tp-approve>시연용: 심사 승인 처리</button></div>';
+      if (!isApproved()) locked.innerHTML = '<div class="locked mt-14"><div class="lk-ico" aria-hidden="true">' + icon('lock') + '</div><p>심사 승인 후 방문 일지를 작성할 수 있어요.</p>' + (devTools() ? '<button class="btn btn-outline btn-sm mt-12" type="button" data-tp-approve>시연용: 심사 승인 처리</button>' : '') + '</div>';
     }
     if (wrap) wrap.hidden = !isApproved();
   }
@@ -25466,7 +25469,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var id = topOpenDialog();
-    if (!id) return;
+    if (!id) {
+      /* v176 — 시작 게이트(#entryGate)만 열려 있을 때 Esc로 게이트를 닫지 않는다. 시트가 열려 있으면 시트만 닫힌다 */
+      try { var eg176 = $('#entryGate'); if (eg176 && eg176.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); } } catch (eE176) {}
+      return;
+    }
     closeDialogById(id);
     e.preventDefault();
   });
@@ -30063,7 +30070,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function seedNotifs() {
     return [
-      { id: 'nt-visit', kind: 'visit', title: '방문이 확정됐어요', body: '박서준 선생님이 다가오는 방문을 확정했어요. 준비물과 집 안 동선을 확인해 주세요.', when: '오늘 ' + clockLabel(), read: false, go: 'account' },
+      { id: 'nt-visit', kind: 'visit', title: '방문이 확정됐어요', body: '박○○ 선생님이 다가오는 방문을 확정했어요. 준비물과 집 안 동선을 확인해 주세요.', when: '오늘 ' + clockLabel(), read: false, go: 'account' },
       { id: 'nt-d1', kind: 'remind', title: '방문 D-1 리마인드', body: '내일 방문이 예정되어 있어요. 편한 옷과 복용약 목록을 준비해 주세요.', when: '어제 18:00', read: false, go: '' },
       { id: 'nt-report', kind: 'report', title: '고객 회복 리포트 업데이트', body: '5회차 회복 리포트가 새로 올라왔어요. 보행 안정성이 조금씩 좋아지고 있어요.', when: '2일 전', read: false, go: 'report' },
       { id: 'nt-coupon', kind: 'coupon', title: '첫 방문 평가 무료 쿠폰 발급', body: '첫 1:1 방문 평가 무료 쿠폰이 도착했어요. 쿠폰함에서 확인해 보세요.', when: '3일 전', read: false, go: 'coupon' }
@@ -31080,7 +31087,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<b>이용 목적</b> 방문 매칭, 일정 안내, 회복 일지와 고객 리포트 제공.',
         '<b>보유 기간</b> 앱에서 회원 탈퇴하면 이 기기에 저장된 기록과 서버에 접수된 예약·지원서·알림 기록을 즉시 파기하며, 전화·이메일로 요청한 경우 접수 후 30일 안에 파기합니다. 결제·취소 기록은 전자상거래법에 따라 5년 보관합니다(마스킹된 주문 기록).',
         '<b>제3자 제공</b> 담당 선생님에게 방문에 필요한 최소 정보만 전달하고, 고객 리포트는 이용자가 직접 공유합니다.',
-        '<b>전문 안내</b> <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침 전문</a> · <a class="tt117-a" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 전체 내용을 확인할 수 있습니다.'
+        '<b>전문 안내</b> <a class="tt117-a" href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침 전문</a> · <a class="tt117-a" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a>에서 전체 내용을 확인할 수 있습니다.'
       ]
     },
     policy: TtModel.policyDocs.policy
@@ -33056,38 +33063,38 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var b4 = 'test-pass-p4', b8 = 'test-pass-p8';
     var bookings = [
       testBookingOf({
-        no: 'TT-261207-9001', name: '김순자', phone: '010-2222-1001',
+        no: 'TT-261207-9001', name: '김○○', phone: '010-2222-1001',
         province: '서울', district: '강남구', region: '서울 강남구 대치동',
         iso: nextIso(3), time: '10:30', passId: 'p4', walletId: '',
         amount: 320000, status: 'received', pay: 'unpaid', method: '가상계좌',
         memo: '접수 대기 · 입금 전'
       }),
       testBookingOf({
-        no: 'TT-261207-9002', name: '박정호', phone: '010-2222-1002',
+        no: 'TT-261207-9002', name: '박○○', phone: '010-2222-1002',
         province: '경기', district: '고양시 일산동구', region: '경기 고양시 일산동구 백석동',
         iso: nextIso(1), time: '14:00', passId: 'p8', walletId: b8,
-        amount: 592000, status: 'confirmed', pay: 'paid', teacher: '박서준 선생님', teacherId: 'park',
+        amount: 592000, status: 'confirmed', pay: 'paid', teacher: '박○○ 선생님', teacherId: 'park',
         memo: '확정 · 입금 완료'
       }),
       testBookingOf({
-        no: 'TT-261207-9003', name: '최은자', phone: '010-2222-1003',
+        no: 'TT-261207-9003', name: '최○○', phone: '010-2222-1003',
         province: '인천', district: '연수구', region: '인천 연수구 송도동',
         iso: nextIso(-7), time: '11:00', passId: 'p4', walletId: b4,
-        amount: 320000, status: 'completed', pay: 'paid', teacher: '박서준 선생님', teacherId: 'park',
+        amount: 320000, status: 'completed', pay: 'paid', teacher: '박○○ 선생님', teacherId: 'park',
         memo: '방문 완료 · 정산 원장 대기'
       }),
       testBookingOf({
-        no: 'TT-261207-9004', name: '한상우', phone: '010-2222-1004',
+        no: 'TT-261207-9004', name: '한○○', phone: '010-2222-1004',
         province: '서울', district: '송파구', region: '서울 송파구 잠실동',
         iso: nextIso(-2), time: '16:00', passId: 'p1', walletId: '',
-        amount: 90000, status: 'canceled', pay: 'refund_pending', teacher: '박서준 선생님', teacherId: 'park',
+        amount: 90000, status: 'canceled', pay: 'refund_pending', teacher: '박○○ 선생님', teacherId: 'park',
         memo: '고객 요청 취소 · 환불 대기'
       }),
       testBookingOf({
-        no: 'TT-261207-9005', name: '정말순', phone: '010-2222-1005',
+        no: 'TT-261207-9005', name: '정○○', phone: '010-2222-1005',
         province: '경기', district: '성남시 분당구', region: '경기 성남시 분당구 정자동',
         iso: nextIso(-3), time: '09:30', passId: 'p1', walletId: '',
-        amount: 90000, status: 'no_show', pay: 'paid', teacher: '박서준 선생님', teacherId: 'park',
+        amount: 90000, status: 'no_show', pay: 'paid', teacher: '박○○ 선생님', teacherId: 'park',
         memo: '노쇼 · 회차 차감'
       })
     ];
@@ -33133,7 +33140,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           intro: '무릎 수술 후 보행 회복을 함께하는 물리치료사입니다.'
         }),
         teacher({
-          id: 'test-tch-2', name: '김도현', licenseNo: '11-2018-009912', appNo: 'TP-261206-9088',
+          id: 'test-tch-2', name: '김○○', licenseNo: '11-2018-009912', appNo: 'TP-261206-9088',
           years: '9년', province: '서울', districts: ['강남구', '서초구'],
           status: 'approved', activity: 'verified', field: '뇌졸중·신경계',
           verification: { identity: 'verified', license: 'verified', career: 'verified' },
@@ -33149,7 +33156,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       ],
       verified: { 'test-tch-2': Object.assign({}, allDocs), 'test-tch-3': Object.assign({}, allDocs) },
       decisions: [
-        { id: 'test-dec-2', name: '김도현', action: 'approved', at: todayLabel(), decidedAt: TtModel.nowIso() },
+        { id: 'test-dec-2', name: '김○○', action: 'approved', at: todayLabel(), decidedAt: TtModel.nowIso() },
         { id: 'test-dec-3', name: '최민지', action: 'approved', at: todayLabel(), decidedAt: TtModel.nowIso() }
       ]
     });
@@ -33594,6 +33601,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
          하단 토스트가 320·390에서 카드 글자를 덮고 탭바에 걸쳐 잘렸다 → 낭독기 안내만 남긴다. */
       announceMode(label + ' 화면으로 이어서 시작합니다.');
     } else {
+      /* v176 — 가입·로그인 기록이 없는 방문자는 '고객'(시연 시드 계정)이 아니라 게스트로 열어,
+         게이트 뒤 화면·DOM 어디에도 시드 계정(현수·박○○·8회권·이용내역)이 드러나지 않게 한다. */
+      try { if (role !== 'guest') setRole('guest', 'home'); } catch (eG176) {}
+      try { if (!devTools()) { var gac176 = document.getElementById('gateAdminCard176'); if (gac176) gac176.hidden = true; } } catch (eA176) {}
+      try { if (!devTools()) { document.querySelectorAll('[data-demo-only]').forEach(function (el) { el.hidden = true; }); } } catch (eD176) {}
       openGate();
     }
   })();
@@ -34905,12 +34917,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (!list.length) {
         list = [
           { id: 'as81-seed-1', patient: DEMO_PATIENT, kind: 'init', round: 1, date: '2026.11.26',
-            at: '2026-11-26T10:20:00.000Z', teacherId: 'park', teacherName: '박서준',
+            at: '2026-11-26T10:20:00.000Z', teacherId: 'park', teacherName: '박○○',
             scores: { pain: 7, motion: 3, balance: 4, adl: 3 }, zones: ['무릎', '허리'],
             flags: ['낙상 위험'], goals: ['혼자 서기'],
             memo: '계단 내려올 때 무릎이 무너지고 통증 7점. 집 안 손잡이 설치를 권함.', pointAwarded: 500, source: 'seed' },
           { id: 'as81-seed-2', patient: DEMO_PATIENT, kind: 'follow', round: 2, date: '2026.12.05',
-            at: '2026-12-05T10:35:00.000Z', teacherId: 'park', teacherName: '박서준',
+            at: '2026-12-05T10:35:00.000Z', teacherId: 'park', teacherName: '박○○',
             scores: { pain: 4, motion: 6, balance: 6, adl: 5 }, zones: ['무릎'],
             flags: [], goals: ['혼자 서기', '계단 오르기'],
             memo: '계단에서 무릎 흔들림이 줄었고 통증 4점. 다음 회차는 계단 오르기를 늘림.', pointAwarded: 500, source: 'seed' }
@@ -35041,7 +35053,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var rec = {
         id: 'as81-' + Date.now(), patient: name, kind: kind, round: mine.length + 1,
         date: todayLabel(), at: nowIso(), teacherId: partner.teacherId || 'park',
-        teacherName: partner.name || '박서준',
+        teacherName: partner.name || '박○○',
         scores: { pain: st.scores.pain, motion: st.scores.motion, balance: st.scores.balance, adl: st.scores.adl },
         zones: st.zones.slice(), flags: st.flags.slice(), goals: st.goals.slice(0, 3),
         memo: String(memo).slice(0, 60), source: 'app'
@@ -36064,9 +36076,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
      =================================================================== */
   var TT_TPPAT103 = (function () {
     var PAT_META103 = {
-      '김순자 님': { age: 78, sex: '여', dx: '뇌졸중 후 오른쪽 편마비' },
-      '박정호 님': { age: 54, sex: '남', dx: '무릎·고관절 수술 후 재활' },
-      '최은자 님': { age: 81, sex: '여', dx: '보행 불안정 · 낙상 예방' },
+      '김○○ 님': { age: 78, sex: '여', dx: '뇌졸중 후 오른쪽 편마비' },
+      '박○○ 님': { age: 54, sex: '남', dx: '무릎·고관절 수술 후 재활' },
+      '최○○ 님': { age: 81, sex: '여', dx: '보행 불안정 · 낙상 예방' },
       '정하윤 님': { age: 29, sex: '여', dx: '발목 인대 재건 후 · 스포츠 복귀' }
     };
     var cur = null, filter = 'all';
@@ -38060,14 +38072,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* ---------- 상담 저장(이 기기에만) ---------- */
   function cs87Seed() {
     return [
-      { id: 'CS-261208-01', topic: '예약·일정', kind: 'inquiry', status: 'progress', role: '고객', name: '김순자', phone: '010-2222-5678',
+      { id: 'CS-261208-01', topic: '예약·일정', kind: 'inquiry', status: 'progress', role: '고객', name: '김○○', phone: '010-2222-5678',
         createdAt: cs87Iso(20 * 3600000), updatedAt: cs87Iso(3 * 3600000), readAt: cs87Iso(4 * 3600000), demo: true,
         messages: [
           { id: 'cs87m1', from: 'cust', text: '내일 방문 시간을 30분 늦출 수 있을까요?', at: '09:12', createdAt: cs87Iso(20 * 3600000), read: true },
           { id: 'cs87m2', from: 'agent', text: '네, 선생님께 확인했어요. 내일 10:30 → 11:00으로 바꿔 두었습니다.', at: '09:40', createdAt: cs87Iso(19 * 3600000), read: true },
           { id: 'cs87m3', from: 'cust', text: '감사합니다. 내일 뵙겠습니다.', at: '09:41', createdAt: cs87Iso(18.8 * 3600000), read: true }
         ] },
-      { id: 'CS-261205-02', topic: '환불·취소', kind: 'refund', status: 'done', role: '고객', name: '박정호', phone: '010-2222-1002',
+      { id: 'CS-261205-02', topic: '환불·취소', kind: 'refund', status: 'done', role: '고객', name: '박○○', phone: '010-2222-1002',
         createdAt: cs87Iso(72 * 3600000), updatedAt: cs87Iso(48 * 3600000), readAt: cs87Iso(48 * 3600000), resolvedAt: cs87Iso(48 * 3600000), demo: true,
         messages: [
           { id: 'cs87m4', from: 'cust', text: '12회권 중도 해지하면 환불이 얼마인가요?', at: '14:02', createdAt: cs87Iso(72 * 3600000), read: true },
@@ -39176,7 +39188,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var host = $('#tpHead97');
       if (!host) return;
       var p = partner || {};
-      var name = p.name || '박서준';
+      var name = p.name || '박○○';
       var occ = p.occupation || p.license || '물리치료사';
       var sch = Array.isArray(p.schedule) ? p.schedule : [];
       var st = p.settlement || {};
@@ -40078,6 +40090,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="af-grid">' +
       '<label>기준 수당(원)<input type="number" inputmode="numeric" autocomplete="off" id="afBase" value="' + Number(c.basePayout) + '" min="0" step="1000"></label>' +
       '<label>수수료(원)<input type="number" inputmode="numeric" autocomplete="off" id="afFee" value="' + Number(c.platformFee) + '" min="0" step="1000"></label>' +
+      '<label>1회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP1" value="' + Number(c.passes.p1.price) + '" min="0" step="1000"></label>' +
+      '<label>10회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP10" value="' + Number(c.passes.p10.price) + '" min="0" step="1000"></label>' +
       '<label>4회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP4" value="' + Number(c.passes.p4.price) + '" min="0" step="1000"></label>' +
       '<label>8회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP8" value="' + Number(c.passes.p8.price) + '" min="0" step="1000"></label>' +
       '<label>12회권(원)<input type="number" inputmode="numeric" autocomplete="off" id="afP12" value="' + Number(c.passes.p12.price) + '" min="0" step="1000"></label>' +
@@ -40172,6 +40186,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       var feeBad = feeCheckFields([
         ['#afBase', '기준 수당', { int: true, min: 0, max: 1000000 }],
         ['#afFee', '수수료', { int: true, min: 0, max: 1000000 }],
+        ['#afP1', '1회권 가격', { int: true, min: 0, max: 10000000 }],
+        ['#afP10', '10회권 가격', { int: true, min: 0, max: 10000000 }],
         ['#afP4', '4회권 가격', { int: true, min: 0, max: 10000000 }],
         ['#afP8', '8회권 가격', { int: true, min: 0, max: 10000000 }],
         ['#afP12', '12회권 가격', { int: true, min: 0, max: 10000000 }],
@@ -40188,7 +40204,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       TT_FEES.update({
         basePayout: Math.round(Number(($('#afBase') || {}).value)),
         platformFee: Math.round(Number(($('#afFee') || {}).value)),
-        passes: { p4: { price: Math.round(Number(($('#afP4') || {}).value)) }, p8: { price: Math.round(Number(($('#afP8') || {}).value)) }, p12: { price: Math.round(Number(($('#afP12') || {}).value)) } },
+        passes: { p1: { price: Math.round(Number(($('#afP1') || {}).value)) }, p10: { price: Math.round(Number(($('#afP10') || {}).value)) }, p4: { price: Math.round(Number(($('#afP4') || {}).value)) }, p8: { price: Math.round(Number(($('#afP8') || {}).value)) }, p12: { price: Math.round(Number(($('#afP12') || {}).value)) } },
         points: { p4: Number(($('#afPt4') || {}).value) / 100, p8: Number(($('#afPt8') || {}).value) / 100, p12: Number(($('#afPt12') || {}).value) / 100 }
       }, { actor: 'admin', reason: '대표 요금 설정 변경' });
       TT_FEES.reload(); refreshPasses80(); renderAdminAll80();
@@ -41629,7 +41645,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     txt($('setAddr'), P.address || '등록 안 함');
     txt($('setInputAddrLabel98'), P.label.address);
     txt($('setMeNote98'), P.note);
-    var inp = $('setInputName98'); if (inp) inp.placeholder = P.role === 'therapist' ? '예: 박서준' : '예: 김순자';
+    var inp = $('setInputName98'); if (inp) inp.placeholder = P.role === 'therapist' ? '예: 박○○' : '예: 홍길동';
     var stt = $('setPhoneState98');
     if (stt) txt(stt, P.phone ? '인증됨' : '인증 안 됨');
     var k = kakao().link ? kakao().link() : null;

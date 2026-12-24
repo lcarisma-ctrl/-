@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v175">
+  <meta name="app-version" content="v176">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -298,7 +298,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .tab:active{transform:scale(.94)}
 .tab{position:relative}
 .tab-badge{position:absolute;top:3px;right:calc(50% - 21px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;
-  background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1}
+  background:var(--red);color:#fff;font-size:.6875rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1}
 /* ---------- shared ---------- */
 /* v171 — 전역 버튼 슬림 기준: 15px / 600 / 48px (19px/800/57px에서 통일 · 히어로 .cap .btn만 강조 예외) */
 .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;padding:12px 16px;
@@ -556,7 +556,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .filter-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;
   background:#fff;border:1.5px solid var(--line);font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .filter-btn svg{width:16px;height:16px}
-.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 7px}
+.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:.75rem;font-weight:800;padding:2px 7px}
 .sort-btn{display:inline-flex;align-items:center;gap:3px;min-height:42px;padding:0 8px;font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .sort-btn svg{width:15px;height:15px}
 .tcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:22px;
@@ -857,7 +857,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size:0.8125rem;font-weight:700;color:var(--blue-d)}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .attach-btn{width:48px;height:48px;border-radius:50%;background:var(--m-bg);border:1.5px solid var(--line);
-  display:grid;place-items:center;color:var(--sub);flex:none;font-size:24px;font-weight:400;line-height:1}
+  display:grid;place-items:center;color:var(--sub);flex:none;font-size:1.5rem;font-weight:400;line-height:1}
 .chat-compose input{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;
   font-size:0.9688rem;outline:0;min-height:52px;min-width:0}
 .chat-compose input:focus{border-color:var(--blue)}
@@ -1025,6 +1025,9 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
 /* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게 2열+1열로 줄바꿈한다 */
 html[data-font-scale="lg"] .profile .wallet{flex-wrap:wrap}
 html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 40%;padding:13px 12px}
+
+/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
+.screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -1341,7 +1344,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <footer class="gate-foot">
         <nav class="gate-legal" aria-label="약관 안내">
           <button type="button" data-gate="terms">이용약관</button><span aria-hidden="true">·</span>
-          <a href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
+          <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>
         </nav>
         <p class="gate-notmed"><span>의료기관이 아니에요</span><span aria-hidden="true">·</span><button type="button" data-gate="biz">사업자 정보 보기</button></p>
       </footer>
@@ -1355,7 +1358,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
         <button class="auth-back" type="button" id="authBack" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <span class="auth-word" aria-hidden="true">똑똑쌤</span>
         <span class="auth-step" id="authStepNo"></span>
-        <button type="button" id="authCloseText" aria-label="닫기" style="margin-left:8px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--sub)">닫기</button>
+        <button type="button" id="authCloseText" aria-label="닫기" style="margin-left:8px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.8125rem;font-weight:700;color:var(--sub)">닫기</button>
       </header>
       <div class="auth-prog" aria-hidden="true"><div class="auth-bars"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div></div>
       <div class="auth-body" id="authBody"></div>
@@ -1623,6 +1626,8 @@ const PARTNERS = [
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
     tags: ['보행 훈련', '균형', '일상 동작'],
+    /* v176 — 추천 검색어(무릎·어깨 등)가 0건이 되지 않도록 분야·증상 키워드를 함께 검색한다 */
+    keywords: ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
     status: '프로필 심사 중',
     tone: 'blue',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
@@ -1633,6 +1638,7 @@ const PARTNERS = [
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
+    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -1643,6 +1649,7 @@ const PARTNERS = [
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
     tags: ['낙상 예방', '하지 근력', '자세 교정'],
+    keywords: ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절', '하지'],
     status: '프로필 심사 중',
     tone: 'mint',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
@@ -1653,11 +1660,27 @@ const PARTNERS = [
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
     tags: ['일상 동작', '상지 기능', '인지 운동'],
+    keywords: ['작업치료', '일상생활', '일상동작', '상지', '어깨', '손', '팔', '인지', '운동'],
     status: '프로필 심사 중',
     tone: 'blue',
     gender: '남성', career: '5–9년', times: ['오후'],
   },
 ];
+
+/* v176 — 선생님 검색 매칭 단일 기준.
+   이름·분야·면허·태그·지역 + keywords(무릎·어깨 등 증상)를 공백 무시·소문자로 정규화해
+   여러 낱말이면 모두 포함될 때만 맞춘다. 추천 검색어(무릎·어깨)가 0건이 되지 않게 한다. */
+const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+function partnerSearchText(p) {
+  if (!p) return '';
+  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+}
+function matchPartner(p, q) {
+  const tokens = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  if (!tokens.length) return true;
+  const hay = normalizeSearch(partnerSearchText(p));
+  return tokens.every((t) => hay.includes(t));
+}
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
@@ -1952,7 +1975,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, partnerSearchText, matchPartner, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -3062,14 +3085,15 @@ function openRegion(ctx) {
   openSheet('방문 지역을 골라 주세요',
     `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.filter((r) => r.id !== 'all').map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
+    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);
     if (r.status !== 'open') { closeSheet(); openNotify(ctx, r.label); return; }
+    /* v176 — 홈에서 고른 지역(전체 지역 포함)을 홈 헤더·추천 목록·찾기 필터에 한 번에 동기화 */
     ctx.state.homeRegion = c.dataset.loc;
-    /* v165 — 홈에서 고른 지역을 찾기 필터에도 그대로 잇는다 */
-    if (ctx.state.find) ctx.state.find.region = c.dataset.loc;
+    if (ctx.state.find) { ctx.state.find.region = c.dataset.loc; ctx.state.find.q = ''; ctx.state.find.showAll = false; }
+    ctx.state._findFavKeep = false;
     ctx.save();
     closeSheet();
     ctx.rerender();
@@ -3234,7 +3258,8 @@ function openNotices(ctx) {
 /* ---------- 약관 · 정책 요약 ---------- */
 function openTerms(ctx) {
   const rows = TERMS.map((t) => `<div class="row"><span class="k" style="flex:0 0 84px">${t.k}</span><span class="v" style="text-align:left">${t.v}</span></div>`).join('');
-  const PAGES = 'https://lcarisma-ctrl.github.io/-/pages/';
+  /* v176 — 개인정보 처리방침 등 안내 페이지는 같은 사이트의 pages/ 상대 경로로 통일 */
+  const PAGES = 'pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
     + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 컨디션(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
@@ -3437,7 +3462,7 @@ function openAccount(ctx) {
     + '<button class="btn soft acct-btn" type="button" id="accPoints" style="margin-top:8px">포인트 원장</button>'
     + '<button class="btn line acct-btn" type="button" id="accSync" style="margin-top:8px">예약 상태 새로고침</button>'
     + '<button class="btn line acct-btn" type="button" id="accLogout" style="margin-top:8px;color:var(--red)">로그아웃</button>'
-    + `<a class="btn line acct-btn" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
+    + `<a class="btn line acct-btn" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
     + '<button class="btn line acct-btn" type="button" id="accWipe" style="margin-top:8px">이 기기 기록 지우기</button>'
     + '<button class="link-danger" type="button" id="accLeave" style="margin-top:14px">회원 탈퇴</button>');
   bodyEl.querySelector('#accEdit').addEventListener('click', () => openProfileEdit(ctx));
@@ -4588,10 +4613,42 @@ function openConsentSheet(ctx) {
   }).join('');
   openSheet('방문 전 전자 동의서',
     '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 예약을 요청할 수 있고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
-    + `<div class="card" style="padding:6px 16px">${items}</div>`
+    + `<div class="card" style="padding:6px 16px">`
+    + `<button class="agree consent-all" type="button" id="consentAll" aria-pressed="false" style="margin:6px 0 4px;width:100%"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span><b style="font-size:.92rem;color:var(--navy)" id="consentAllLabel">모두 동의</b><small>필수 3항목 · 선택 2항목을 한 번에 고르기</small></span></button>`
+    + items + `</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
-    + `<button class="btn" type="button" id="consentSave" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '모두 확인하고 동의'}</button>`
+    + `<button class="btn" type="button" id="consentSave" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '동의하고 저장'}</button>`
+    + `<p class="mini-note" id="consentHint" style="margin-top:6px"></p>`
     + '<p class="notice" style="margin-top:10px">이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다.</p>');
+  /* v176 — '모두 동의' 버튼: 누르면 필수·선택 5항목을 한 번에 켜고, 이미 모두 켜져 있으면 '모두 동의됨'으로 표시.
+     항목을 하나라도 끄면 표시가 '모두 동의'로 돌아가고, 처음 동의일 때 필수 3항목이 비면 저장 버튼을 비활성화한다. */
+  const consentBoxes = () => Array.from(bodyEl.querySelectorAll('[data-consent-key]'));
+  const consentAllBtn = bodyEl.querySelector('#consentAll');
+  const consentSaveBtn = bodyEl.querySelector('#consentSave');
+  const consentHintEl = bodyEl.querySelector('#consentHint');
+  const syncConsentAll = () => {
+    const boxes = consentBoxes();
+    const allOn = boxes.length > 0 && boxes.every((c) => c.checked);
+    const requiredOk = CONSENT_ITEMS.filter((it) => it.required).every((it) => { const c = bodyEl.querySelector(`[data-consent-key="${it.key}"]`); return !!(c && c.checked); });
+    if (consentAllBtn) {
+      consentAllBtn.setAttribute('aria-pressed', String(allOn));
+      consentAllBtn.classList.toggle('is-on', allOn);
+      const lb = bodyEl.querySelector('#consentAllLabel');
+      if (lb) lb.textContent = allOn ? '모두 동의됨' : '모두 동의';
+    }
+    /* 처음 동의(철회 아닌 경우)에는 필수 3항목이 모두 체크돼야 저장할 수 있다 */
+    const canSave = !!cur.at || requiredOk;
+    if (consentSaveBtn) { consentSaveBtn.disabled = !canSave; consentSaveBtn.setAttribute('aria-disabled', String(!canSave)); }
+    if (consentHintEl) consentHintEl.textContent = requiredOk ? (allOn ? '필수·선택 항목에 모두 동의했어요' : '필수 항목에 동의했어요') : '필수 항목 3개에 동의하면 저장할 수 있어요';
+  };
+  if (consentAllBtn) consentAllBtn.addEventListener('click', () => {
+    const boxes = consentBoxes();
+    const allOn = boxes.length > 0 && boxes.every((c) => c.checked);
+    boxes.forEach((c) => { c.checked = !allOn; });
+    syncConsentAll();
+  });
+  bodyEl.querySelectorAll('[data-consent-key]').forEach((c) => c.addEventListener('change', syncConsentAll));
+  syncConsentAll();
   bodyEl.querySelector('#consentSave').addEventListener('click', () => {
     const next = {};
     bodyEl.querySelectorAll('[data-consent-key]').forEach((c) => { next[c.dataset.consentKey] = !!c.checked; });
@@ -4729,7 +4786,10 @@ function html(ctx) {
       cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
     },
   ];
-  const recoSub = `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
+  /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
+  const recoSub = reg.id !== 'all' && reg.status !== 'open'
+    ? `${reg.label}는 아직 예약 오픈 전이에요`
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -5043,18 +5103,26 @@ function mount(el, ctx) {
       /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
       const cond = normalizeCond(b.dataset.cond);
       const f = ctx.state.find;
-      const keepRegion = f.region;
-      ctx.state.find = Object.assign({}, f, { cond, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      /* v176 — 홈에서 고른 지역(homeRegion)을 기준으로 찾기 필터·목록을 함께 맞춘다 */
+      const keepRegion = ctx.state.homeRegion || f.region || 'all';
+      ctx.state.find = Object.assign({}, f, { cond, region: keepRegion, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
       const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
       const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
       const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
-      if (keepRegion !== 'all' && !inRegion && anywhere) ctx.state.find.region = 'all';
+      if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
       ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
-    else if (act === 'find') ctx.go('find');
+    else if (act === 'find') {
+      /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
+      ctx.state.homeRegion = 'all';
+      ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', q: '', favOnly: false, showAll: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      ctx.state._findFavKeep = false;
+      ctx.save();
+      ctx.go('find');
+    }
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {
@@ -5070,7 +5138,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -5114,7 +5182,8 @@ function filtered(ctx, override) {
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
-  if (q) list = list.filter((p) => `${p.name} ${p.shortName || ''} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')} ${p.areas.join(' ')}`.includes(q));
+  /* v176 — 이름·분야·태그·지역 + keywords(무릎·어깨 등) 정규화 매칭 — 추천 검색어 0건 방지 */
+  if (q) list = list.filter((p) => matchPartner(p, q));
   if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
   if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
   if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
@@ -5159,8 +5228,11 @@ function html(ctx) {
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
   const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
+  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => f[k] !== '전체');
+  const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
   const recent = ctx.state.recentSearch || [];
-  const qEmpty = !(f.q || '').trim();
+  const qTrim = (f.q || '').trim();
+  const qEmpty = !qTrim;
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
@@ -5172,18 +5244,42 @@ function html(ctx) {
   /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게 */
   const widerByRegion = !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
   if (!list.length) {
-    const msg = soonReg
-      ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
-      : (f.cond === '소아 재활'
-        ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-        : (widerByRegion ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.` : '필터를 줄이거나 다른 지역을 골라 보세요.'));
-    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · 오픈 알림 신청하기 */
+    /* v176 — 빈 결과 원인별로 정확한 안내(검색어 없음·찜 없음·지역 오픈 전·분야 0명·필터 조합)
+       · 오픈 알림 버튼은 오픈 전 지역을 골랐을 때만 — 열린 지역·검색 0건에 엉뚱한 알림 버튼을 붙이지 않는다 */
+    const condId = normalizeCond(f.cond);
+    let head = '조건에 맞는 선생님이 없어요';
+    let msg;
+    if (soonReg) {
+      head = '아직 예약 오픈 전이에요';
+      msg = `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`;
+    } else if (f.favOnly) {
+      head = '찜한 선생님이 없어요';
+      msg = '마음에 드는 선생님의 하트를 눌러 찜해 두면 여기서 모아 볼 수 있어요.';
+    } else if (qTrim) {
+      head = `'${esc(qTrim)}' 검색 결과가 없어요`;
+      msg = '다른 검색어로 찾아보거나 필터를 줄여 보세요.';
+    } else if (condId === '소아 재활') {
+      head = '소아 재활 선생님은 모집 중이에요';
+      msg = '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.';
+    } else if (condId !== '전체') {
+      head = `${esc(condId)} 선생님이 없어요`;
+      msg = widerByRegion
+        ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.`
+        : `${esc(condId)} 분야 선생님은 아직 없어요. 상담 탭에서 문의를 남겨 주세요.`;
+    } else if (widerByRegion) {
+      msg = `${ctx.region(f.region).label}에는 선생님이 없어요. 다른 지역에는 있어요.`;
+    } else if (hasExtraFilter) {
+      msg = '선택한 필터 조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+    } else {
+      msg = '조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+    }
+    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · (오픈 전 지역만) 오픈 알림 신청하기 */
     const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
     const afterReset = filtered(ctx, resetAll).list.length;
-    const notifyRegionName = soonReg ? soonReg.label : ctx.region(ctx.state.homeRegion).label;
-    listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
+    const notifyRegionName = soonReg ? soonReg.label : '';
+    listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
       + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
-      + `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>`
+      + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + (afterReset ? '<button class="btn line" type="button" data-act="reset">필터 초기화</button>' : '')
       + '</div>';
@@ -5218,7 +5314,7 @@ function html(ctx) {
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
-      ${(activeFilters || (f.q || '').trim() || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
+      ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${f.twoCol}">${f.twoCol ? '1열' : '2열'}</button>
@@ -5291,18 +5387,25 @@ function mount(el, ctx) {
           ctx.toast('가까운 지역 순으로 정렬했어요');
         }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       } else if (a === 'reset') {
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+        /* v176 — 필터 초기화는 지역·홈 선택까지 '전체 지역'으로 함께 맞춘다 */
+        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.homeRegion = 'all';
+        ctx.state._findFavKeep = false;
         ctx.save();
         ctx.rerender();
       } else if (a === 'allregion') {
         ctx.state.find.region = 'all';
         ctx.state.find.q = '';
         ctx.state.find.showAll = false;
+        ctx.state.homeRegion = 'all';
         ctx.save();
         ctx.rerender();
         ctx.toast('지역 전체에서 보여드려요');
       } else if (a === 'resetall') {
+        /* v176 — favOnly까지 확실히 꺼서 전체 4명이 보이게 · 홈 지역 선택도 전체 지역으로 동기화 */
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.homeRegion = 'all';
+        ctx.state._findFavKeep = false;
         ctx.save();
         ctx.rerender();
         ctx.toast('전체 선생님을 보여드려요');
@@ -5324,10 +5427,12 @@ function mount(el, ctx) {
       ctx.state.find.q = '';
       ctx.state.find.showAll = false;
       if (chip.dataset.region) {
+        /* v176 — 열린 지역(전체 지역 포함)은 홈 지역 선택과 같은 값으로 동기화한다.
+           오픈 전 지역(덕양구·일산서구)은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 바꾸지 않는다. */
         ctx.state.find.region = chip.dataset.region;
-        /* v165 — 찾기에서 고른 지역을 홈 지역 칩과 잇는다(전체 지역은 홈 선택을 그대로 둔) */
-        const rr = ctx.region(chip.dataset.region);
-        if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
+        const rr176 = ctx.region(chip.dataset.region);
+        if (rr176 && rr176.status === 'open') ctx.state.homeRegion = chip.dataset.region;
+        ctx.state._findFavKeep = false;
       }
       if (chip.dataset.cond) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
@@ -5335,6 +5440,7 @@ function mount(el, ctx) {
         ctx.state.find.cond = nextCond;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
+          ctx.state.homeRegion = 'all';
           ctx.toast('이 분야 선생님은 다른 지역에 있어요. 지역 전체로 보여드려요');
         }
       }
@@ -5499,13 +5605,14 @@ function mount(el, ctx, id) {
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
       ctx.state.consult.teacherId = p.id;
+      ctx.state._consultKeepTeacher = true;
       ctx.go('consult', { push: true, anchor: 'inquiry' });
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
+      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
       ctx.go('booking', { push: true });
     }
@@ -5639,15 +5746,32 @@ function couponOf(ctx, id) {
   return c || null;
 }
 function sumRowsHTML(plan, coupon) {
+  /* v176 — 상품(무료 평가·1회권·10회권)과 쿠폰이 바뀌면 할인액·카드 결제액·최종 부담·환불 안내를 한 번에 다시 계산한다.
+     쿠폰 할인액은 상품 금액을 넘지 않게 자르고(cap), 무료 평가처럼 0원 상품에는 쿠폰을 붙이지 않는다. */
   const cp = (plan.price > 0 && coupon) ? coupon : null;
+  const cpAmt = cp ? Math.min(Number(cp.amount) || 0, plan.price) : 0;
+  const payNow = plan.price;
+  const finalPay = Math.max(0, payNow - cpAmt);
+  const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
-    + (cp ? `<div class="sum-row"><span>${cp.title} (대표님 확인 후 환불)</span><b style="color:var(--blue-d)">-${won(cp.amount)}원</b></div>` : '')
+    + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
-    + `<div class="sum-row total"><span>총 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(plan.price)}원`}</b></div>`
-    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(plan.price)}원으로 이뤄지고, 쿠폰 할인 ${won(cp.amount)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요.</p>` : '')
-    + '<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일</p>';
+    + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
+    + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
+    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+}
+
+/* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
+function couponChipsHTML(ctx, b, plan) {
+  const usable = plan.price > 0 && !plan.isPass;
+  const list = (ctx.state.coupons || []).filter((c) => c && !c.used);
+  if (!list.length) return '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
+  return list.map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${usable && b.couponId === c.id}" ${usable ? '' : 'disabled aria-disabled="true"'}>${String(c.title || '쿠폰').replace(/</g, '&lt;')} -${won(Math.min(Number(c.amount) || 0, Math.max(0, plan.price)))}원</button>`).join('')
+    + (usable ? '' : '<span class="mini-note" style="flex-basis:100%">무료 평가·이용권 사용에는 쿠폰이 적용되지 않아요</span>')
+    + '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
 }
 
 function payReturnHTML(ctx) {
@@ -5691,7 +5815,7 @@ function ctaHTML(ctx) {
 }
 
 /* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다) */
-function blockedHTML(p) {
+function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -5701,7 +5825,7 @@ function blockedHTML(p) {
     <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
       <span class="badge">${p.status}</span>
       <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${p.name} 선생님은 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
+      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
       <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
       <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
     </div>
@@ -5711,7 +5835,7 @@ function blockedHTML(p) {
 function html(ctx) {
   const b = ctx.state.booking;
   const consentOk = consentReady(ctx);
-  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId));
+  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
   /* v163 · 지난·휴무·마감(공휴일 포함)으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
@@ -5781,8 +5905,7 @@ function html(ctx) {
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
-          ${(ctx.state.coupons || []).filter((c) => c && !c.used).map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${b.couponId === c.id}">${c.title} -${won(c.amount)}원</button>`).join('')}
-          <button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>
+          ${couponChipsHTML(ctx, b, plan)}
         </div>
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
@@ -5998,7 +6121,7 @@ function mount(el, ctx) {
       const act = e.target.closest('[data-act]');
       if (!act) return;
       const a = act.dataset.act;
-      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
+      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
       else if (a === 'back') ctx.back('home');
       else if (a === 'find') ctx.go('find');
     });
@@ -6182,6 +6305,7 @@ function mount(el, ctx) {
     }
     const cpn = e.target.closest('[data-coupon-pick]');
     if (cpn) {
+      if (cpn.disabled) return;
       b.couponId = b.couponId === cpn.dataset.couponPick ? '' : cpn.dataset.couponPick;
       const plan2 = planInfo(ctx, b.product);
       const sumHost2 = el.querySelector('[data-sum-host]');
@@ -6384,6 +6508,11 @@ const { digits } = __imp('core/auth');
 const { live } = __imp('core/live');
 const title = '상담 — 똑똑쌤';
 
+/* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
+const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+const faqTokens = (q) => String(q == null ? '' : q).trim().split(/\s+/).map(normFaq).filter(Boolean);
+const faqMatches = (f, tokens) => { const hay = normFaq(`${f.q} ${f.a}`); return tokens.every((t) => hay.includes(t)); };
+
 const fmtPhone = (raw) => {
   const d = digits(raw).slice(0, 11);
   if (d.length > 7) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
@@ -6400,7 +6529,8 @@ function html(ctx) {
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
   const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
-  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fq.trim() || `${f.q} ${f.a}`.includes(fq.trim())));
+  const fTokens = faqTokens(fq);
+  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens)));
   let chatBlock = '';
   if (ctx.chatOpen()) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
@@ -6516,9 +6646,9 @@ function html(ctx) {
         <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
-      <div class="faq">
-        ${faqList.length ? faqList.map((f, i) => `<details data-faq-i="${i}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')
-    : '<p class="notice" style="padding:12px 4px">검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>'}
+      <div class="faq" id="faqList">
+        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqList.length ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
         <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
@@ -6548,12 +6678,32 @@ function mount(el, ctx) {
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
   });
+  /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
+     질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
+  const applyFaqFilter = () => {
+    const q = (ctx.state.find && ctx.state.find.faqQ) || '';
+    const tokens = faqTokens(q);
+    const wrapEl = el.querySelector('#faqList');
+    if (!wrapEl) return;
+    let shown = 0;
+    wrapEl.querySelectorAll('details').forEach((d) => {
+      const idx = Number(d.dataset.faqI);
+      const f = FAQ[idx];
+      const ok = !!f && (!tokens.length || faqMatches(f, tokens));
+      d.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    const empty = el.querySelector('#faqEmpty');
+    if (empty) empty.hidden = shown > 0;
+  };
   el.addEventListener('input', (e) => {
     if (e.target.id === 'faqQ') {
       ctx.state.find.faqQ = e.target.value;
-      clearTimeout(mount._faqT);
-      mount._faqT = setTimeout(() => { const v = e.target.value; ctx.rerender(); const f = document.getElementById('faqQ'); if (f) { f.focus(); f.value = v; } }, 220);
+      applyFaqFilter();
     }
+  });
+  el.addEventListener('search', (e) => {
+    if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
   const validate = (wrapId, inputId, test) => {
@@ -6780,9 +6930,10 @@ function chartHtml(assessments) {
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 컨디션 점수 변화 그래프">`;
   [0, 5, 10].forEach((v) => {
     svg += `<line x1="${PL}" y1="${y(v)}" x2="${W - PR}" y2="${y(v)}" stroke="#E6ECF5" stroke-width="1"/>`;
-    svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size="9" fill="#7C8CA3" text-anchor="end">${v}</text>`;
+    /* v176 — SVG 축 글자도 글자 크기 설정(lg)을 따라 커지도록 상대 크기(em)로 쓴다 */
+    svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size=".6em" fill="#7C8CA3" text-anchor="end">${v}</text>`;
   });
-  list.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 6}" font-size="9" fill="#7C8CA3" text-anchor="middle">${r.phase === 'eval' ? '초기' : `${r.round || i + 1}회`}</text>`; });
+  list.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 6}" font-size=".6em" fill="#7C8CA3" text-anchor="middle">${r.phase === 'eval' ? '초기' : `${r.round || i + 1}회`}</text>`; });
   Object.keys(SCORE_LABEL).forEach((k) => {
     const pts = [];
     list.forEach((r, i) => { const v = r.scores && r.scores[k]; if (v != null) pts.push(`${x(i)},${y(v)}`); });
@@ -6991,14 +7142,14 @@ function scheduleHtml(ctx) {
     const bplan = ctx.plan(b.planId);
     return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
-      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${bp.name} 선생님${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
       ${actions(b)}
     </div>`;
   }).join('');
   const pastRows = past.map((b) => {
     const bp = ctx.partner(b.partnerId);
     const bplan = ctx.plan(b.planId);
-    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${bp.name} 선생님</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
+    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${ctx.teacherLabel(bp)}</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
   }).join('');
   return `<div class="sec" id="manageSchedule">
     ${nextCard}${emptyCard}
@@ -7468,7 +7619,7 @@ function mount(host, ctx) {
     else if (a === 'payments') ctx.sheets.openPayments(ctx);
     else if (a === 'passes') ctx.sheets.openPasses(ctx);
     else if (a === 'points') ctx.sheets.openPoints(ctx);
-    else if (a === 'favs') { ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true }); ctx.save(); ctx.go('find'); }
+    else if (a === 'favs') { ctx.state.homeRegion = 'all'; ctx.state._findFavKeep = true; ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true, showAll: false }); ctx.save(); ctx.go('find'); }
     else if (a === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);
@@ -7897,7 +8048,7 @@ function renderAuth() {
       + `<div class="auth-consent-body" id="authConsentBody" ${A.consentOpen ? '' : 'hidden'}>`
       + '<h4>이용약관 (필수)</h4><p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>'
       + '<h4>개인정보 수집·이용 (필수)</h4><p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>'
-      + '<p class="auth-note">전문 안내: <a href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
+      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
       + '</div></div>'
       + `<button class="auth-opt" type="button" id="authMarketing" aria-pressed="${A.marketing}"><span class="chk">${icon('check', { size: 13, stroke: 3 })}</span><span>광고성 정보 받기 (선택)<small>안 받아도 괜찮아요 · 언제든 끌 수 있어요</small></span></button>`
       + `<label class="auth-req" for="authRequired"><input type="checkbox" id="authRequired" ${A.required ? 'checked' : ''}><span>이용약관과 개인정보 수집·이용(필수 2개)에 동의해요 <em>만 14세 이상</em></span></label>`
@@ -7933,7 +8084,18 @@ function renderAuth() {
   } else if (A.mode === 'phone' && A.step === 1) {
     const inp = $('authPhone');
     if (inp) {
-      inp.addEventListener('input', () => { A.phone = digits(inp.value).slice(0, 11); inp.value = fmtPhone(inp.value); });
+      /* v176 — 번호를 고쳐 입력하면 이전 오류(필드 빨간 테두리·오류 문구)를 즉시 지운다 */
+      inp.addEventListener('input', () => {
+        A.phone = digits(inp.value).slice(0, 11);
+        inp.value = fmtPhone(inp.value);
+        const wrapEl = document.getElementById('fAuthPhone');
+        if (wrapEl && wrapEl.classList.contains('invalid')) wrapEl.classList.remove('invalid');
+        if (A.err) {
+          A.err = '';
+          const eEl = document.getElementById('authErr');
+          if (eEl) eEl.textContent = '';
+        }
+      });
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendOtp(); });
     }
     const send = $('authSend'); if (send) send.addEventListener('click', sendOtp);
@@ -8033,7 +8195,14 @@ function sendOtp() {
   const ok = /^01[0-9]\d{8,9}$/.test(p);
   const wrap = document.getElementById('fAuthPhone');
   if (wrap) wrap.classList.toggle('invalid', !ok);
-  if (!ok) return;
+  if (!ok) {
+    /* v176 — 형식 오류 문구가 오류 상태에 남지 않도록 상태를 분명히 하고 번호 칸으로 초점을 돌린다 */
+    A.err = '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)';
+    const eEl = document.getElementById('authErr');
+    if (eEl) eEl.textContent = A.err;
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (_) {} }
+    return;
+  }
   A.phone = p; A.busy = true; A.err = '';
   renderAuth();
   requestOtp(p).then(() => {
@@ -8283,10 +8452,13 @@ function openAuth(ctx, opts) {
   ctxRef = ctx || ctxRef;
   const o = opts || {};
   A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false;
+  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만) */
+  A.phone = o.phone ? normPhone(o.phone) : '';
+  A.code = ['', '', '', '', '', ''];
   A.intent = o.intent || 'login';
   A.purpose = o.purpose || '';
   A.onVerified = typeof o.onVerified === 'function' ? o.onVerified : null;
-  if (o.phone) { A.phone = normPhone(o.phone); A.mode = 'phone'; }
+  if (o.phone) { A.mode = 'phone'; }
   if (o.mode === 'phone') { A.mode = 'phone'; A.step = 1; }
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');
@@ -8556,6 +8728,13 @@ function teacherLabel(p) {
   if (!n) return '담당 선생님';
   return n.includes('선생님') ? n : `${n} 선생님`;
 }
+/* 주제형: '파트너 선생님 A는' / '김하늘 선생님은' */
+function teacherTopic(p) {
+  const n = String((p && p.name) || '').trim();
+  const label = teacherLabel(p);
+  if (n.includes('선생님')) return label + (hasBatchim(n) ? '은' : '는');
+  return label + '은';
+}
 /* 주어형: '파트너 선생님 A가' / '김하늘 선생님이' */
 function teacherSubject(p) {
   const n = String((p && p.name) || '').trim();
@@ -8646,6 +8825,7 @@ const ctx = {
   offsetOf(iso) { return store.offsetOfIso(iso); },
   teacherLabel,
   teacherSubject,
+  teacherTopic,
   teacherAnd,
   reservationStatus() { return reservationStatusOf(state.reservation.status); },
   /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약 확정 대화를 열지 않는다 */
@@ -8688,7 +8868,8 @@ const ctx = {
     state.tools = { fall: null, chair: null, history: [] };
     state.selfLogs = {};
     state.recDate = '';
-    state.consult = Object.assign({}, state.consult, { agree: false });
+    state.consult = Object.assign({}, state.consult, { agree: false, teacherId: null });
+    state._consultKeepTeacher = false;
     state.favs = new Set();
     ctx.save();
     /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
@@ -8707,6 +8888,8 @@ const ctx = {
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
     state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
+    state._consultKeepTeacher = false;
+    state._findFavKeep = false;
     state.regionNotice = [];
     state.profileName = '';
     state.profile = { name: '', guardianName: '', guardianPhone: '', email: '' };
@@ -8842,15 +9025,32 @@ function render() {
   const mod = SCREENS[name];
   currentName = name;
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
-  if (name === 'records' && prevScreenFor174 !== 'records') {
+  const prevName176 = prevScreenFor174;
+  if (name === 'records' && prevName176 !== 'records') {
     state.recDate = store.isoToday();
     /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
     if (state._manageSegKeep) state._manageSegKeep = false;
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
     ctx.save();
   }
-  if (name === 'find' && prevScreenFor174 !== 'find' && prevScreenFor174 !== 'detail') {
+  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
+    /* v176 — 전체 보기·탭으로 새로 들어오면 찜만 보기(favOnly)를 끈다(마이 > 찜한 선생님에서 온 경우만 유지) */
+    if (state._findFavKeep) state._findFavKeep = false;
+    else if (state.find.favOnly) { state.find.favOnly = false; ctx.save(); }
+    if (state.find.showAll) { state.find.showAll = false; ctx.save(); }
+  }
+  /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
+     오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
+  if (name === 'home' && prevName176 === 'find' && state.find && state.find.region && state.homeRegion !== state.find.region) {
+    const rr176 = ctx.region(state.find.region);
+    if (rr176 && rr176.status === 'open') { state.homeRegion = state.find.region; ctx.save(); }
+  }
+  /* v176 — 상담 맥락 오염 방지: 선생님 상세·예약의 '상담 문의하기'로 들어온 경우(_consultKeepTeacher)만
+     teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다 */
+  if (name === 'consult' && prevName176 !== 'consult') {
+    if (state._consultKeepTeacher) state._consultKeepTeacher = false;
+    else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -8866,12 +9066,8 @@ function render() {
   } else {
     state._bookingRestored = false;
   }
-  if (name === 'detail' && param) {
-    // 상세 진입 시 상담 맥락(특정 선생님)을 기록
-    state.consult.teacherId = param;
-  }
   if (name === 'consult' && sub === 'inquiry') {
-    state.consult.done = state.consult.done && state.consult.keepDone ? state.consult.done : state.consult.done;
+    /* 상담 문의 딥링크는 화면만 연다 — 특정 선생님 맥락은 '상담 문의하기'를 누를 때만 설정한다(v176) */
   }
 
   fixedEl.innerHTML = '';
@@ -8899,6 +9095,11 @@ function render() {
   host.innerHTML = mod.html(ctx, param);
   screenEl.appendChild(host);
   scrollEl.scrollTop = 0;
+  /* v176 — 화면(탭)이 바뀌면 상단(scrollTop=0)부터 시작하는 것을 레이아웃 뒤 한 번 더 보정한다.
+     anchor 이동(pendingAnchor)이나 같은 화면 재렌더(스크롤 유지)는 건드리지 않는다. */
+  if (!sameRoute && !pendingAnchor) {
+    requestAnimationFrame(() => { if (!pendingAnchor) { try { scrollEl.scrollTop = 0; } catch (_) {} } });
+  }
 
   currentRoute = param ? `${name}/${param}` : name;
   mod.mount?.(host, ctx, param);
@@ -8937,7 +9138,11 @@ document.getElementById('stageSteps')?.addEventListener('click', (e) => {
 
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && sheets.isOpen()) sheets.closeSheet();
+  if (e.key !== 'Escape') return;
+  /* v176 — Esc는 열린 시트만 닫는다. 시작 게이트(#entryGate)만 열려 있을 때는 게이트를 닫지 않는다 */
+  if (sheets.isOpen()) { sheets.closeSheet(); e.preventDefault(); return; }
+  const gate = document.getElementById('entryGate');
+  if (gate && !gate.hidden) { e.preventDefault(); e.stopPropagation(); }
 });
 
 /* ---------- 상태 불러오기/저장 (기기에 실제 저장 · 새로고침 유지) ---------- */
@@ -9160,7 +9365,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v175',
+  version: 'v176',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
