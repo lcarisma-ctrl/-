@@ -372,7 +372,7 @@ export function openAccount(ctx) {
   const rows = [
     ['이름', u.name],
     ['휴대폰', `${u.masked}${u.admin ? ' · 관리자' : ''}`],
-    pf.guardianName || pf.guardianPhone ? ['보호자 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
+    pf.guardianName || pf.guardianPhone ? ['가족 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
     pf.email ? ['이메일', pf.email] : null,
     ['기본 방문 주소', pf.addr || '등록 안 함'],
   ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
@@ -407,8 +407,8 @@ export function openProfileEdit(ctx) {
   openSheet('내 정보 수정',
     '<p class="sheet-lead">예약할 때 이 이름·연락처·기본 방문 주소를 불러와요.</p>'
     + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${(pf.name || u.name || '').replace(/"/g, '&quot;')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">보호자 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
-    + `<div class="field" id="fPfGPhone"><label for="epGPhone">보호자 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
+    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
+    + `<div class="field" id="fPfGPhone"><label for="epGPhone">가족 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
     + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${(pf.email || '').replace(/"/g, '&quot;')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
     + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err">주소를 6자 이상 입력해 주세요</p></div>`
     + '<p class="notice" style="margin-bottom:14px">휴대폰 번호는 로그인 번호예요. 바꾸려면 로그아웃 후 새 번호로 인증해 주세요.</p>'
@@ -544,7 +544,7 @@ export function openSafety(ctx) {
   openSheet('긴급 연락 · 안전 안내',
     '<p class="sheet-lead">방문 중 위급하면 먼저 119에 연락해 주세요.</p>'
     + '<div class="card">' + SAFETY_ITEMS.map(([b, s]) => `<div class="cred"><span class="ic">${icon('shield', { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('') + '</div>'
-    + '<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>');
+    + `<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>`);
 }
 
 /* ---------- 보호자 리포트 (실제 기록만) · 인쇄(L5) ---------- */
@@ -1145,7 +1145,7 @@ export function openReview(ctx, b) {
       + '<div style="text-align:center;margin:4px 0 10px"><div class="stars-row" role="group" aria-label="별점 선택" id="rvStars">'
       + [1, 2, 3, 4, 5].map((n) => `<button type="button" data-rv-star="${n}" class="${R.stars >= n ? 'on' : ''}" aria-label="별점 ${n}점" aria-pressed="${R.stars === n}">&#9733;</button>`).join('') + '</div>'
       + `<p class="notice" style="text-align:center">${R.stars ? `별점 ${R.stars} / 5` : '별점을 골라 주세요'}</p></div>`
-      + '<div class="field" id="fRvText"><label for="rvText">후기 내용</label><textarea id="rvText" rows="4" maxlength="500" placeholder="예) 어머니가 계단을 오를 때 훨씬 편해지셨어요. 설명도 쉽게 해 주셨어요.">' + escHtml(R.text) + '</textarea><p class="err">후기를 5자 이상 적어 주세요</p></div>'
+      + '<div class="field" id="fRvText"><label for="rvText">후기 내용</label><textarea id="rvText" rows="4" maxlength="500" placeholder="예) 계단을 오를 때 훨씬 편해지셨어요. 설명도 쉽게 해 주셨어요.">' + escHtml(R.text) + '</textarea><p class="err">후기를 5자 이상 적어 주세요</p></div>'
       + `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px">${REVIEW_TAGS.map((t) => `<button class="chip" type="button" data-rv-tag="${t}" aria-pressed="${R.tags.includes(t)}">${t}</button>`).join('')}</div>`
       + '<p class="notice" style="margin-bottom:12px">선생님 실명·전화번호 등 개인정보는 적지 말아 주세요. 남겨 주신 후기는 운영 확인 후 표시돼요.</p>'
       + `<button class="btn" type="button" id="rvSubmit">${R.busy ? '등록 중…' : '후기 등록하기'}</button>`);

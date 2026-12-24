@@ -212,7 +212,7 @@ export function html(ctx) {
       <div class="book-card">
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
-        <div class="field" id="fName"><label for="inName">보호자 이름</label>
+        <div class="field" id="fName"><label for="inName">이름</label>
           <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${b.name}">
           <p class="err">이름을 입력해 주세요</p></div>
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>

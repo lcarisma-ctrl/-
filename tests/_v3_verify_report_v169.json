@@ -1,0 +1,283 @@
+{
+ "checks": [
+  {
+   "name": "v169 index.html · app-version v169 · __ttokttok.version v169",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 ${BRAND.name} 리터럴 수정 — sheets.js 안전 안내가 백틱 템플릿",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 src/v3 전체 JS 토큰 스캔 — 작은따옴표 안 ${…} 리터럴 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "#1 index.html 빌드 — 안전 안내가 템플릿 리터럴로 들어가 있고 수정 전 작은따옴표 패턴 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 찾기 2열 CSS — 2열 그리드(minmax 0)·카드 세로형·min-width 0·foot 세로",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 히어로 폴백 — 카드 배경이 검정이 아닌 브랜드 파랑 그라데이션 · is-noimg 처리",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 투명 그라데이션 WebKit 검은 띠 제거 — detail-photo shade 가 rgba(10,22,48,0)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 demo/ops .d3-hero 폴백 — rgba(15,17,21,.62) 제거 · 브랜드 파랑 그라데이션 · is-noimg",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#4 demo.html — 시연 가드 유지 · v169 정합 마커(파트너 4·빈 시드·상담만·40분)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#4 demo 정합 규칙 — 시연 고객은 빈 계정·상담만(bookGateOpen155 false)·파트너 4명 심사 중",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#4 demo 히어로/비의료 고지 패치(build_demo.py) — 40분 무료 평가·프로필 심사 중·의료기관 아님",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#4 demo 예전 시드 잔재 — 시연 고객 계정에 박서준·8회권 시드 미사용",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#5 \"군형\" 오타 0 (index/ops/demo/src)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#5 히어로 제목 \"균형\" 글리프가 보이도록 28px(1.75rem) · letter-spacing -.02em",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#6 정산 명세서 2열 — #tpsSummary .sum95 grid 1fr 1fr · min-width 0 / 안내 한 문단",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#7 캐러셀 정적 — 슬라이드 3장(hero-home·promo-pain·promo-ortho) · hero-v103/v62 미사용 · 연령대 포용 문구",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#7 캐러셀 정적 — 점 표시기 · scroll-snap · touch-action pan-y · 자동 4.5초 · reduced-motion · 정리",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#7 자산 존재 assets/promo-pain.jpg",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#7 자산 존재 assets/promo-ortho.jpg",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#7 자산 존재 assets/hero-home.jpg",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "포용 톤 — v3에서 어르신·어머님·할머니 편중 표현 0 (노인·보행 재활 전용 분야명만 유지)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "포용 톤 — \"보호자 이름\" 단독 라벨 제거(예약 이름 · 가족 연락처로 중립화 · 보호자 후기 → 방문 후기)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "캐러셀: 슬라이드 3장 · 점 3개 · aria-label \"1 / 3 슬라이드\"",
+   "ok": true,
+   "detail": "['1 / 3 슬라이드 · 현재', '2 / 3 슬라이드', '3 / 3 슬라이드']"
+  },
+  {
+   "name": "캐러셀: 점 활성 상태 초기 0번(aria-selected true·is-on)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "캐러셀: 사진 3장 로드(hero-home 700×712 · promo-pain 895×1120 · promo-ortho 895×1120)",
+   "ok": true,
+   "detail": "[(700, 712), (895, 1120), (895, 1120)]"
+  },
+  {
+   "name": "캐러셀: 슬라이드별 배지·제목이 다름(첫 방문 한정 / 어깨·허리 통증 / 수술 후 재활)",
+   "ok": true,
+   "detail": "(['첫 방문 한정', '어깨·허리 통증', '수술 후 재활'], ['움직임·근력·균형,\\n40분 무료 평가부터', '오래 앉아 생긴 통증,\\n집에서 쉬며 고쳐요', '수술하고 나서가\\n정말 중요하니까요'])"
+  },
+  {
+   "name": "캐러셀: 하단 점 표시기 활성 점 강조(파랑 #3182F6 vs 비활성 회색) · 터치 높이 44px",
+   "ok": true,
+   "detail": "(['rgb(49, 130, 246)', 'rgb(197, 211, 230)', 'rgb(197, 211, 230)'], 44)"
+  },
+  {
+   "name": "캐러셀: scroll-snap x mandatory · touch-action pan-y · 트랙 scrollWidth = 3×clientWidth",
+   "ok": true,
+   "detail": "{'cw': 350, 'sw': 1050, 'snap': 'x mandatory', 'touch': 'pan-y'}"
+  },
+  {
+   "name": "캐러셀: 히어로 제목 \"균형\" 글리프 28px 렌더",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "name": "캐러셀: 점 2번 탭 → 2번 슬라이드로 이동 · 활성 점 이동",
+   "ok": true,
+   "detail": "{'st': {'index': 1, 'count': 3, 'autoplay': True}, 'sel': ['false', 'true', 'false'], 'on': [False, True, False], 'left': 350, 'cw': 350}"
+  },
+  {
+   "name": "캐러셀: 점 3번 탭 → 3번 슬라이드 · 활성 점 이동",
+   "ok": true,
+   "detail": "{'st': {'index': 2, 'count': 3, 'autoplay': True}, 'sel': ['false', 'false', 'true'], 'left': 700}"
+  },
+  {
+   "name": "캐러셀: 스와이프 뒤 클릭은 예약/상담으로 오인되지 않음",
+   "ok": true,
+   "detail": "{'prevented': True, 'hash': '#/home'}"
+  },
+  {
+   "name": "캐러셀: 다른 화면으로 이탈하면 자동 전환 타이머 정지",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "캐러셀: 자동 전환 4.5초 간격 — 2.5초엔 그대로, 5초 뒤 다음 슬라이드로 1칸만 이동(중복 타이머 0)",
+   "ok": true,
+   "detail": "({'index': 0, 'count': 3, 'autoplay': True}, {'index': 0, 'count': 3, 'autoplay': True}, {'index': 1, 'count': 3, 'autoplay': True})"
+  },
+  {
+   "name": "캐러셀: 화면 왕복(재렌더) 뒤에도 타이머 1개 — 한 간격에 정확히 1칸 이동",
+   "ok": true,
+   "detail": "({'index': 0, 'count': 3, 'autoplay': True}, {'index': 1, 'count': 3, 'autoplay': True})"
+  },
+  {
+   "name": "캐러셀: 슬라이드 탭 → data-act 분기(심사 중이면 상담 화면)",
+   "ok": true,
+   "detail": "#/consult"
+  },
+  {
+   "name": "22초 체류 renderStats(): guarded 0 (무한 렌더 없음) · 크래시 0",
+   "ok": true,
+   "detail": "{'count': 21, 'guarded': 0, 'wave': 4}"
+  },
+  {
+   "name": "#1 안전 안내 시트에 ${BRAND.name} 리터럴 0 · \"똑똑쌤은 의료기관이 아니며\" 노출",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 찾기 2열 390px: 두 열 모두 뷰포트 안 · 카드/가격/안내 글자 잘림 0 · 가로 넘침 0",
+   "ok": true,
+   "detail": "{'cls': 'two-col', 'vw': 390, 'listSW': 350, 'listCW': 350, 'cards': [{'x': 20, 'right': 190, 'w': 170, 'sw': 168, 'cw': 168, 'prRight': 132, 'nxRight': 177, 'whoR': 177}, {'x': 200, 'right': 370, 'w': 170, 'sw': 168, 'cw': 168, 'prRight': 312, 'nxRight': 357, 'whoR': 357}, {'x': 20, 'right': 190, '"
+  },
+  {
+   "name": "#2 찾기 2열 360px: 두 열 모두 뷰포트 안 · 카드/가격/안내 글자 잘림 0 · 가로 넘침 0",
+   "ok": true,
+   "detail": "{'cls': 'two-col', 'vw': 360, 'listSW': 320, 'listCW': 320, 'cards': [{'x': 20, 'right': 175, 'w': 155, 'sw': 153, 'cw': 153, 'prRight': 132, 'nxRight': 162, 'whoR': 162}, {'x': 185, 'right': 340, 'w': 155, 'sw': 153, 'cw': 153, 'prRight': 297, 'nxRight': 327, 'whoR': 327}, {'x': 20, 'right': 175, '"
+  },
+  {
+   "name": "#3 사진 로딩 실패 시 검은 히어로 0 — is-noimg · 브랜드 파랑 그라데이션 폴백",
+   "ok": true,
+   "detail": "{'cls': 'hero-card is-first is-noimg', 'bg': 'linear-gradient(135deg, rgb(46, 123, 240) 0%, rgb(27, 100, 218) 46%, rgb(20, 33, 61) 100%)', 'bgc': 'rgba(0, 0, 0, 0)', 'imgVis': 'hidden'}"
+  },
+  {
+   "name": "#6 정산 명세서 390: 지급완료/지급예정 2열 grid · 두 카드 모두 뷰포트 안(우측 잘림 0 · scrollWidth=clientWidth)",
+   "ok": true,
+   "detail": "({'x': 32, 'w': 326, 'right': 358, 'sw': 326, 'cw': 326, 'disp': 'grid', 'cols': '159px 159px'}, [{'txt': '지급완료|490,000원|7건', 'x': 32, 'w': 159, 'right': 191, 'sw': 157, 'cw': 157}, {'txt': '지급예정|490,000원|7건', 'x': 199, 'w': 159, 'right': 358, 'sw': 157, 'cw': 157}, {'txt': '정산대기|0원|0건', 'x': 32, 'w"
+  },
+  {
+   "name": "#6 정산 명세서 3.3% 안내: flex 3단 벌어짐 → 한 문단 block 자연 줄바꿈(2줄)",
+   "ok": true,
+   "detail": "{'txt': '3.3%는 사업소득 원천징수 참고 계산이에요. 실제 공제 여부·금액은 세무 확인이 필요합니다.', 'disp': 'block', 'h': 36, 'w': 326, 'right': 358, 'lines': 2}"
+  },
+  {
+   "name": "#4 demo 고객 홈: 프로필 심사 중 · 상담만 · 40분 무료 평가 · 비의료 고지 · 예전 시드 0",
+   "ok": true,
+   "detail": "시연용 미리보기 · 실결제/실발송 차단 | 고객 | 선생님 | 관리자 | 똑똑쌤 | 6 | 홈 | 선생님 | 예약 | 기록 | 내 정보 |  | 지금은 상담 신청만 받고 있어요 | 지금 있는 선생님은 프로필 심사 중이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요. |  | 상담 신청 · 오픈 알림 받기 | 프로필 심사 중 · 상담 가능 | 상담 신청하기 |  | 첫 방문 40분 무료 평가 ·"
+  },
+  {
+   "name": "#4 demo 선생님: 4명 모두 프로필 심사 중 · 상담 문의 가능 · 서류·경력 검증 중 · 보험 가입 준비 중 · 가짜 후기/별점 0",
+   "ok": true,
+   "detail": " |        |        |          |            |             뒤로 |            |           선생님 찾기 |           4명 |          |        |        |       지금 배정 가능한 선생님만 보여 드려요. |        |        |        |        |        |          |            |              |              |              |                | "
+  },
+  {
+   "name": "#4 demo 요금 규칙: 40분 무료 평가 · 24시간 전 100% 환불 · 1회 90,000 / 10회 900,000 · 4/8/12회권 0",
+   "ok": true,
+   "detail": "시연용 미리보기 · 실결제/실발송 차단 | 고객 | 선생님 | 관리자 | 똑똑쌤 | 6 | 홈 | 선생님 | 예약 | 기록 | 내 정보 |  | 지금은 상담 신청만 받고 있어요 | 지금 있는 선생님은 프로필 심사 중이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요"
+  }
+ ],
+ "shots": [
+  "/workspace/downloads/v169-shot/v169_hero_slide1.png",
+  "/workspace/downloads/v169-shot/v169_hero.png",
+  "/workspace/downloads/v169-shot/v169_hero_slide2.png",
+  "/workspace/downloads/v169-shot/v169_hero_slide3.png",
+  "/workspace/downloads/v169-shot/v169_find_grid2.png",
+  "/workspace/downloads/v169-shot/v169_tp_settlement.png"
+ ],
+ "console_errors": [
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "page_errors": [],
+ "summary": {
+  "ok": 46,
+  "total": 46,
+  "failed": []
+ }
+}

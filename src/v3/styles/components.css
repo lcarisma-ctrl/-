@@ -125,7 +125,7 @@
 .sheet-wrap{position:absolute;inset:0;z-index:70;display:none}
 .sheet-wrap.on{display:block}
 .detail-photo .avabox{display:block;width:100%;height:392px}
-.detail-photo .shade{background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.22) 40%,transparent 63%)}
+.detail-photo .shade{background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.22) 40%,rgba(10,22,48,0) 63%)}
 
 /* ==========================================================================
    v160 — 일정 변경 · 영수증 · 환불 · 알림 토글 · 주소 · 회원 탈퇴

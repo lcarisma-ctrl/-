@@ -10,13 +10,22 @@
 .hello h1{font-size:1.6875rem;line-height:1.42;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
 .hello h1 em{font-style:normal;color:var(--blue)}
 .hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
-.hero-card{margin:22px 20px 0;background:#0A1630;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg);
-  text-align:left;width:calc(100% - 40px);display:block;padding:0}
+/* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
+.hero-carousel{margin:22px 20px 0}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#2E7BF0 0%,#1B64DA 46%,#14213D 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
+  text-align:left;display:block;padding:0}
+.hero-dots{display:flex;justify-content:center;align-items:center;gap:0;margin-top:6px}
+.hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
+.hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
+.hero-dot.is-on::after{width:22px;background:var(--blue)}
 .hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top}
-.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.95) 0,rgba(10,22,48,.88) 26%,rgba(10,22,48,.74) 42%,rgba(10,22,48,.52) 52%,rgba(10,22,48,.14) 63%,rgba(10,22,48,0) 74%)}
+.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.92) 0,rgba(10,22,48,.82) 24%,rgba(10,22,48,.62) 40%,rgba(10,22,48,.34) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
+.hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
 .hero-card .cap{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
-.hero-card .cap h2{font-size:1.4375rem;line-height:1.4;font-weight:800;letter-spacing:-.03em;margin:0 0 5px;word-break:keep-all}
-.hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all}
+.hero-card .cap h2{font-size:1.75rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
+.hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.28)}
 .hero-card .cap .btn{min-height:52px}
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
@@ -153,7 +162,7 @@
 /* ---------- detail ---------- */
 .detail-photo{position:relative;background:#0A1630;margin:2px 20px 0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg)}
 .detail-photo img{width:100%;height:392px;object-fit:cover;object-position:center 12%}
-.detail-photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.88) 0,rgba(10,22,48,.28) 42%,transparent 66%)}
+.detail-photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.88) 0,rgba(10,22,48,.28) 42%,rgba(10,22,48,0) 66%)}
 .detail-photo .cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
 .detail-photo .cap h2{font-size:1.8125rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
 .detail-photo .cap p{margin:0;font-size:0.9062rem;color:#dbe9fd;line-height:1.58;word-break:keep-all}

@@ -60,6 +60,29 @@ export function html(ctx) {
 
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
+  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
+  const heroCta = bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기';
+  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
+  const heroSlides = [
+    {
+      img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
+      badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
+      desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
+      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+    },
+    {
+      img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
+      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 쉬며 고쳐요',
+      desc: '병원 잘 가기 어려우셨죠<br>퇴근 후나 주말에 집으로 방문해요',
+      cta: heroCta, aria: bookable ? '어깨·허리 통증 — 무료 평가 예약하기' : '어깨·허리 통증 — 상담으로 먼저 문의하기',
+    },
+    {
+      img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
+      badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
+      desc: '퇴원 후 집에서 이어지는 정형외과·어깨·무릎 재활<br>선생님이 1:1로 지도해요',
+      cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
+    },
+  ];
   const recoSub = `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
 
   const kg = u.kakaoGuest;
@@ -97,16 +120,24 @@ export function html(ctx) {
     <p>국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.<br>첫 방문 평가는 무료로 시작하세요.</p>
   </div>
 
-  <button class="hero-card" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" aria-label="${bookable ? '첫 방문 무료 평가 예약하기' : '상담으로 먼저 문의하기'}">
-    <img src="assets/hero-home.jpg" onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg'" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
-    <span class="shade" aria-hidden="true"></span>
-    <span class="cap">
-      <span class="badge coral">첫 방문 한정</span>
-      <h2>움직임·근력·균형,<br>40분 무료 평가부터</h2>
-      <p>평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.</p>
-      <span class="btn">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</span>
-    </span>
-  </button>
+  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
+    <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
+      ${heroSlides.map((s, i) => `
+      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
+        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}"${i === 0 ? '' : ' loading="lazy"'}>
+        <span class="shade" aria-hidden="true"></span>
+        <span class="cap">
+          <span class="badge coral">${s.badge}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          <span class="btn">${s.cta}</span>
+        </span>
+      </button>`).join('')}
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="홍보 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
+    </div>
+  </div>
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
@@ -216,7 +247,111 @@ export function html(ctx) {
   </div>`;
 }
 
+/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리 */
+let heroTimer = null;
+let heroCleanup = null;
+const HERO_INTERVAL = 4500;
+function stopHeroCarousel() {
+  if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+  if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
+  try { if (window.__ttHeroCarousel) window.__ttHeroCarousel.autoplay = false; } catch (_) {}
+}
+function setupHeroCarousel(el, ctx) {
+  const track = el.querySelector('#heroTrack');
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.hero-card'));
+  const dots = Array.from(el.querySelectorAll('.hero-dot'));
+  const n = slides.length;
+  if (!n) return;
+  let idx = 0;
+  let pausedUntil = 0;
+  let swiped = false;
+  let moved = false;
+  let down = null;
+  let raf = 0;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const step = () => Math.max(1, track.clientWidth || 1);
+  const setActive = (i) => {
+    idx = ((i % n) + n) % n;
+    dots.forEach((d, k) => {
+      const on = k === idx;
+      d.classList.toggle('is-on', on);
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+      d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
+    });
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer }; } catch (_) {}
+  };
+  const go = (i, smooth = true) => {
+    const to = ((i % n) + n) % n;
+    track.scrollTo({ left: to * step(), behavior: (!smooth || reduce) ? 'auto' : 'smooth' });
+    setActive(to);
+  };
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const i = Math.round(track.scrollLeft / step());
+      if (i !== idx && i >= 0 && i < n) setActive(i);
+    });
+  };
+  const onDot = (e) => {
+    const d = e.target.closest ? e.target.closest('[data-hero-dot]') : null;
+    if (!d) return;
+    e.preventDefault(); e.stopPropagation();
+    pausedUntil = Date.now() + 6000;
+    go(Number(d.dataset.heroDot));
+  };
+  const onDown = (e) => {
+    const p = e.touches && e.touches[0] ? e.touches[0] : e;
+    down = { x: p.clientX, y: p.clientY, t: Date.now() }; swiped = false; moved = false;
+  };
+  const onMove = (e) => {
+    if (!down) return;
+    const p = e.touches && e.touches[0] ? e.touches[0] : e;
+    const dx = Math.abs(p.clientX - down.x), dy = Math.abs(p.clientY - down.y);
+    if (dx > 8 && dx > dy) { swiped = true; moved = true; }
+  };
+  const onUp = () => { if (moved) pausedUntil = Date.now() + 6000; down = null; moved = false; setTimeout(() => { swiped = false; }, 350); };
+  const onClickCapture = (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; } };
+  track.addEventListener('scroll', onScroll, { passive: true });
+  const dotWrap = el.querySelector('.hero-dots');
+  if (dotWrap) dotWrap.addEventListener('click', onDot);
+  track.addEventListener('pointerdown', onDown, { passive: true });
+  track.addEventListener('pointermove', onMove, { passive: true });
+  track.addEventListener('pointerup', onUp, { passive: true });
+  track.addEventListener('pointercancel', onUp, { passive: true });
+  track.addEventListener('touchstart', onDown, { passive: true });
+  track.addEventListener('touchmove', onMove, { passive: true });
+  track.addEventListener('touchend', onUp, { passive: true });
+  track.addEventListener('click', onClickCapture, true);
+  heroCleanup = () => {
+    try { track.removeEventListener('scroll', onScroll); } catch (_) {}
+    try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
+    try {
+      track.removeEventListener('pointerdown', onDown); track.removeEventListener('pointermove', onMove);
+      track.removeEventListener('pointerup', onUp); track.removeEventListener('pointercancel', onUp);
+      track.removeEventListener('touchstart', onDown); track.removeEventListener('touchmove', onMove);
+      track.removeEventListener('touchend', onUp); track.removeEventListener('click', onClickCapture, true);
+    } catch (_) {}
+    try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
+  };
+  setActive(0);
+  if (!reduce) {
+    heroTimer = setInterval(() => {
+      if (document.hidden) return;
+      if (Date.now() < pausedUntil) return;
+      if (!document.body.contains(track)) { stopHeroCarousel(); return; }
+      if (!track.clientWidth) return;
+      go(idx + 1);
+    }, HERO_INTERVAL);
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true }; } catch (_) {}
+  }
+  if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
+}
+
 export function mount(el, ctx) {
+  stopHeroCarousel();
+  setupHeroCarousel(el, ctx);
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');

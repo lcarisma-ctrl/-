@@ -69,7 +69,7 @@ export function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
-        <textarea id="inqBody" rows="4" placeholder="예) 어머니가 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
+        <textarea id="inqBody" rows="4" placeholder="예) 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>

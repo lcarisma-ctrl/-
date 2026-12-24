@@ -202,8 +202,24 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .login-banner .btn{min-height:48px;font-size:.9rem;border-radius:13px}
 .recent-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
 .sugg-chip{font-size:.78rem;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;min-height:36px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.two-col .tcard{margin:0}
+/* v169 · 찾기 2열 — 두 열 모두 뷰포트 안에 들어오고 카드 내용이 잘리지 않는 세로형 카드 */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.two-col .tcard{margin:0;min-width:0;width:100%;padding:12px;border-radius:18px}
+.two-col .tcard .top{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.two-col .tcard .ph{display:block;width:100%;flex:none}
+.two-col .tcard .ph .avabox{width:100%!important;height:104px!important;border-radius:13px}
+.two-col .tcard .who{width:100%;min-width:0}
+.two-col .tcard .name{font-size:0.9375rem;line-height:1.35;gap:4px;letter-spacing:-.02em;word-break:keep-all}
+.two-col .tcard .field{font-size:0.7188rem;line-height:1.45;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.two-col .tcard .verify{font-size:0.6563rem;line-height:1.35;margin-top:5px;gap:3px;align-items:flex-start;word-break:keep-all}
+.two-col .tcard .verify svg{width:12px;height:12px;flex:none;margin-top:1px}
+.two-col .tcard .heart{position:absolute;top:6px;right:6px;margin:0;width:36px;height:36px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+.two-col .tcard .heart svg{width:19px;height:19px}
+.two-col .tcard .foot{flex-direction:column;align-items:flex-start;gap:3px;margin-top:9px;padding-top:9px;min-width:0}
+.two-col .tcard .next{font-size:0.6875rem;line-height:1.35;gap:4px;flex-wrap:wrap;word-break:keep-all}
+.two-col .tcard .next i{width:6px;height:6px}
+.two-col .tcard .price{text-align:left;font-size:0.875rem;white-space:nowrap}
+.two-col .tcard .price small{font-size:0.6563rem}
 .chart-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 8px;box-shadow:var(--shadow)}
 .chart-wrap svg{width:100%;height:auto;display:block}
 .chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--sub);font-weight:700;padding:4px 4px 6px}

@@ -87,7 +87,7 @@ export function html(ctx, id) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>보호자 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
+      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
       ${revs.length
     ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
       + revs.slice(0, 5).map(reviewCardHtml).join('')

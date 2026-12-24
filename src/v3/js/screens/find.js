@@ -57,7 +57,7 @@ function card(p, ctx, twoCol) {
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
-      <span class="ph"><span class="avabox" style="width:${twoCol ? '72px' : '92px'};height:${twoCol ? '92px' : '116px'};border-radius:16px">${bustSVG()}</span></span>
+      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:92px;height:116px;border-radius:16px"'}>${bustSVG()}</span></span>
       <div class="who">
         <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>

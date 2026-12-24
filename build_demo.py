@@ -140,12 +140,44 @@ body{padding-top:54px!important}
     return applyRole(roleFromHash());
   }
   var tries = 0;
+  /* v169 · 시연 앱 홈 문구를 본 앱(v3)과 맞춘다 — 프로필 심사 중 · 40분 무료 평가 · 비의료 고지 */
+  function patchCopy169() {
+    try {
+      var chip = document.querySelector('.d3-hero-chip');
+      if (chip && chip.getAttribute('data-demo169') !== '1') { chip.setAttribute('data-demo169', '1'); chip.innerHTML = '<i aria-hidden="true"></i>프로필 심사 중 · 상담 가능'; }
+      var micros = document.querySelectorAll('.d3-micro');
+      for (var i = 0; i < micros.length; i++) {
+        var m = micros[i];
+        if (m.hasAttribute('data-demo169-notmed')) continue;
+        if (m.getAttribute('data-demo169') !== '1') { m.setAttribute('data-demo169', '1'); m.textContent = '첫 방문 40분 무료 평가 · 방문 재활 60분 90,000원'; }
+      }
+      if (!document.querySelector('[data-demo169-notmed]')) {
+        var host = document.querySelector('#homeSimple81 .d3-biz') || document.querySelector('#homeSimple81');
+        if (host) {
+          var p = document.createElement('p');
+          p.className = 'd3-micro'; p.setAttribute('data-demo169-notmed', '1');
+          p.textContent = '똑똑쌤은 의료기관이 아니며, 안내되는 영역은 의학적 진단이나 치료가 아닌 1:1 방문 재활 운동·일상 기능 관리입니다.';
+          host.appendChild(p);
+        }
+      }
+      var fine = document.querySelector('#screen-teachers .t94-fine');
+      if (fine && fine.getAttribute('data-demo169') !== '1') { fine.setAttribute('data-demo169', '1'); fine.textContent = '* 지금은 프로필 심사 중인 선생님만 있어요. 상담 신청을 남기면 심사가 끝난 뒤 예약을 안내해 드려요.'; }
+      var inst = document.getElementById('teacherInstant94');
+      if (inst && inst.getAttribute('data-demo169') !== '1') {
+        inst.setAttribute('data-demo169', '1');
+        for (var k = 0; k < inst.childNodes.length; k++) {
+          if (inst.childNodes[k].nodeType === 3 && /바로 예약/.test(inst.childNodes[k].nodeValue)) { inst.childNodes[k].nodeValue = inst.childNodes[k].nodeValue.replace('바로 예약', '상담 가능'); }
+        }
+      }
+    } catch (e) {}
+  }
   var timer = setInterval(function () {
     tries++;
+    patchCopy169();
     if (bootRole()) clearInterval(timer);
     if (tries > 400) clearInterval(timer);
   }, 100);
-  window.addEventListener('hashchange', function () { bootRole(); });
+  window.addEventListener('hashchange', function () { bootRole(); setTimeout(patchCopy169, 300); });
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('#demo156Bar [data-dm156-role]') : null;
     if (!b) return;
