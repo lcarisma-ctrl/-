@@ -110,4 +110,7 @@ export const api = {
   points(opts) { return apiGet('/api/points', {}, opts); },
   /* 카카오 인가코드 → 토큰 교환(서버 kakao-auth 8123, nginx /api/kakao/) */
   kakaoToken(code, redirectUri) { return apiPost('/api/kakao/token', { code, redirect_uri: redirectUri }, { timeout: 12000 }); },
+  /* v166 — 카카오 proof 검증 세션(연결된 번호면 OTP 없이 토큰 발급) · OTP 통과 번호에 kakao_id 연결 */
+  kakaoSession(proof) { return apiPost('/api/kakao/session', { proof }, { timeout: 12000 }); },
+  kakaoLink(proof, token) { return apiPost('/api/kakao/link', { proof, token }, { timeout: 12000 }); },
 };

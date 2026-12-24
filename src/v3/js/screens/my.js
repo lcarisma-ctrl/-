@@ -3,6 +3,8 @@ import { BRAND, FONT_SCALES, PARTNERS, PLANS, won } from '../data.js';
 
 export const title = '마이 — 똑똑쌤';
 
+const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 export function html(ctx) {
@@ -42,6 +44,7 @@ export function html(ctx) {
         <button class="btn" type="button" data-act="book">무료 평가 예약하기</button>
       </div>`;
 
+  const kg = u.kakaoGuest;
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -55,7 +58,19 @@ export function html(ctx) {
           <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
         </div>
       </div>`
-    : `<div class="profile">
+    : (kg ? `<div class="profile" id="myKakaoPending">
+        <div class="row1">
+          <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
+          <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
+          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">번호 연결</button>
+        </div>
+        <div class="wallet">
+          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
+          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${won(points)}<small> P</small></b></button>
+          <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
+        </div>
+        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+      </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
@@ -67,7 +82,7 @@ export function html(ctx) {
           <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
         </div>
         <p class="notice" style="margin-top:12px">${ctx.state.bookings.length ? '예약 내역이 이 기기에 저장돼 있어요. 로그인하면 선생님 확인(확정) 상태를 이어서 받아볼 수 있어요.' : '로그인하면 예약 내역·이용권·포인트를 관리할 수 있어요. 로그인 전에도 예약과 결제는 할 수 있어요.'}</p>
-      </div>`;
+      </div>`);
 
   return `
   <div class="topbar">
@@ -180,7 +195,8 @@ export function mount(host, ctx) {
     else if (a === 'callbacks') ctx.sheets.openCallback(ctx);
     else if (a === 'tutorial') ctx.openTutorial();
     else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
-    else if (a === 'login') ctx.openAuth({ intent: 'login' });
+    else if (a === 'login') ctx.openAuth(ctx.user().kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
+    else if (a === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (a === 'account') ctx.sheets.openAccount(ctx);
     else if (a === 'sync') ctx.syncMine(true);
     else if (a === 'notiset') ctx.sheets.openNotiSet(ctx);

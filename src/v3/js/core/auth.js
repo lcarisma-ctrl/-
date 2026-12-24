@@ -207,12 +207,75 @@ export function startKakaoAuthorize(intent) {
     } catch (_) { return { ok: false, error: 'authorize_failed' }; }
   });
 }
-/* 돌아온 ?code= 를 국내 서버(/api/kakao/token)에서 토큰 교환·프로필 조회로 바꾼다. */
+/* 돌아온 ?code= 를 국내 서버(/api/kakao/token)에서 토큰 교환·프로필 조회로 바꾼다.
+   v166 — 서버가 HMAC 서명한 단기 kakao proof(24시간)도 함께 받아 연결·세션 확인에 쓴다. */
 export function exchangeKakaoCode(code) {
   return api.kakaoToken(code, kakaoRedirectUri()).then((d) => {
     if (!d || d.ok !== true || !d.id) { const e = new Error('kakao_failed'); e.code = (d && d.error) || 'kakao_failed'; throw e; }
-    return { id: String(d.id), nickname: String(d.nickname || '') };
+    return { id: String(d.id), nickname: String(d.nickname || ''), proof: String(d.proof || '') };
   });
+}
+
+/* v166 — 카카오만 누르고 아직 휴대폰 번호가 연결되지 않은 상태(게스트와 구분) */
+export function kakaoGuest() {
+  if (currentSession()) return null;
+  const k = readKakao();
+  if (!k || !k.id) return null;
+  if (k.linked && k.phone) return null;
+  return k;
+}
+/* 서버가 확인한 kakao 세션(OTP 검증 응답과 같은 모양)을 이 기기 로그인 세션으로 저장한다. */
+export function writeKakaoSession(d, profile) {
+  if (!d || d.ok !== true || d.linked !== true || !d.token) return null;
+  const p = normPhone(d.phone || '');
+  if (!p) return null;
+  const role = String(d.role || 'user');
+  const signupRole = role === 'teacher' || role === 'therapist' || role === 'partner' ? 'therapist' : 'customer';
+  const s = {
+    token: String(d.token || ''),
+    provider: 'kakao',
+    phone: p,
+    user: { id: `usr_otp_${hashPhone(p)}`, phone: p },
+    token_expires_at: nowSec() + Number(d.expires_in || 1800),
+    trust_until: nowSec() + TRUST_SEC,
+    saved_at: new Date().toISOString(),
+    admin: d.admin === true,
+    role,
+  };
+  if (d.admin === true && d.admin_token) {
+    s.admin_token = String(d.admin_token);
+    try {
+      localStorage.setItem(ADMIN_KEY, JSON.stringify({
+        token: String(d.admin_token), phone: p,
+        saved_at: new Date().toISOString(), trust_until: nowSec() + TRUST_SEC,
+      }));
+    } catch (_) {}
+  }
+  writeSession(s);
+  const nickname = String((profile && profile.nickname) || d.nickname || '').slice(0, 20);
+  if (profile && profile.id) {
+    saveKakao({ id: String(profile.id), nickname, phone: p, role: signupRole, linked: true, linkedAt: new Date().toISOString() });
+  }
+  try {
+    localStorage.setItem(SIGNUP_KEY, JSON.stringify({ phone: p, role: signupRole, name: nickname || '회원', at: new Date().toISOString() }));
+  } catch (_) {}
+  upsertSavedAccount(p, nickname || '회원', signupRole);
+  return s;
+}
+/* OTP 인증을 통과한 번호에 보관 중인 kakao proof 를 서버로 보내 영속 연결한다(실패해도 조용히 넘어감). */
+export function linkKakaoPending(token, phone) {
+  const k = readKakao();
+  if (!k || !k.id || !k.proof || !token) return Promise.resolve(null);
+  return api.kakaoLink(k.proof, token).then((d) => {
+    if (!d || d.ok !== true || d.linked !== true) return null;
+    const p = normPhone(phone || '');
+    const next = {
+      id: k.id, nickname: k.nickname || '', phone: p || '', role: k.role || 'customer',
+      linked: true, linkedAt: d.linkedAt || new Date().toISOString(),
+    };
+    saveKakao(next);
+    return next;
+  }).catch(() => null);
 }
 
 /* 가입 동의 기록 — 이용약관·개인정보(필수), 광고성 정보(선택)를 시각·버전과 함께 남긴다. */

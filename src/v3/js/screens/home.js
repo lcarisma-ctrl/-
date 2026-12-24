@@ -58,7 +58,15 @@ export function html(ctx) {
       </span>
     </button>`).join('');
 
-  const loginBanner = !u.loggedIn ? `
+  const kg = u.kakaoGuest;
+  const loginBanner = !u.loggedIn ? (kg ? `
+  <div class="login-banner" id="homeKakaoBanner">
+    <b>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨</b>
+    <p>카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+    <div class="lb-btns">
+      <button class="btn line" type="button" data-act="kakaoLink">휴대폰 번호 연결하기</button>
+    </div>
+  </div>` : `
   <div class="login-banner" id="homeLoginBanner">
     <b>로그인하고 예약·기록·채팅을 이어서</b>
     <p>예약 상태·이용권·선생님 기록·1:1 채팅이 한 곳에 모여요. 첫 방문 평가는 무료예요.</p>
@@ -66,7 +74,7 @@ export function html(ctx) {
       <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
       <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
     </div>
-  </div>` : '';
+  </div>`) : '';
 
   return `
   <div class="home-head">
@@ -212,6 +220,7 @@ export function mount(el, ctx) {
     const act = b.dataset.act;
     if (act === 'loginKakao') { ctx.openAuth({ intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 40); }
     else if (act === 'loginPhone') ctx.openAuth({ intent: 'login', mode: 'phone' });
+    else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);

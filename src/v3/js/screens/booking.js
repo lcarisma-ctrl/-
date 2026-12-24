@@ -471,12 +471,24 @@ export function mount(el, ctx) {
       if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
       if (!consentReady(ctx)) { ctx.toast('방문 전 전자 동의서 필수 3항목에 먼저 동의해 주세요'); ctx.sheets.openConsentSheet(ctx); return; }
       if (ctx.state._payBusy) return;
-      const plan = planInfo(ctx, b.product);
-      if (plan.isPass) submitPass(ctx, b);
-      else if (plan.price === 0) submitEval(ctx, b);
-      else submitPay(ctx, b);
+      /* v166 — 실제 예약 확정·결제 시점: 로그인(OTP) 세션이 없으면 휴대폰 본인확인을 한 번 받는다.
+         인증이 끝나면 finishAuth → 다시 그려질 때 _bookingResumeSubmit 으로 자동 이어간다. */
+      if (!ctx.user().loggedIn) {
+        ctx.state._bookingResumeSubmit = true;
+        ctx.openAuth({ intent: 'login', mode: 'phone', phone: digits(b.phone), purpose: 'booking' });
+        ctx.toast('예약을 마치려면 휴대폰 본인확인 한 번만 해 주세요');
+        return;
+      }
+      submitNow();
     });
   };
+
+  function submitNow() {
+    const plan = planInfo(ctx, b.product);
+    if (plan.isPass) submitPass(ctx, b);
+    else if (plan.price === 0) submitEval(ctx, b);
+    else submitPay(ctx, b);
+  }
 
   function validate(wrapId, inputId, test) {
     const wrapEl = el.querySelector(`#${wrapId}`);
@@ -490,6 +502,16 @@ export function mount(el, ctx) {
   ctx.onLeave(saveDraft);
   ctx.setFixed(`<div class="cta-bar">${ctaHTML(ctx)}</div>`);
   bindNext();
+
+  /* v166 — 예약 본인확인(OTP)을 마치고 돌아오면 예약 제출을 자동으로 이어간다 */
+  if (ctx.state._bookingResumeSubmit) {
+    if (b.step === 2 && ctx.user().loggedIn) {
+      ctx.state._bookingResumeSubmit = false;
+      setTimeout(() => { try { if (!ctx.state._payBusy) submitNow(); } catch (_) {} }, 40);
+    } else if (!ctx.user().loggedIn) {
+      ctx.state._bookingResumeSubmit = false;
+    }
+  }
 
   el.addEventListener('click', (e) => {
     const act = e.target.closest('[data-act]');

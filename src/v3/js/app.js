@@ -242,11 +242,15 @@ const ctx = {
     const s = auth.currentSession();
     const admin = auth.isAdmin();
     const teacher = teacherRoleOf();
-    if (!s) return { loggedIn: false, phone: '', name: '', masked: '', admin, teacher };
+    if (!s) {
+      /* v166 — 카카오만 누르고 번호 미연결 상태(kakaoGuest)를 게스트와 구분한다 */
+      const kg = auth.kakaoGuest();
+      return { loggedIn: false, phone: '', name: '', masked: '', admin, teacher, kakaoGuest: kg ? { id: kg.id, nickname: kg.nickname || '' } : null };
+    }
     const phone = auth.normPhone(s.phone || '');
     const profileName = (state.profile && state.profile.name) || state.profileName;
     const name = profileName || (auth.readSignup() || {}).name || '회원';
-    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || ''), admin, teacher };
+    return { loggedIn: true, phone, name, masked: auth.maskPhone(phone), token: String(s.token || ''), admin, teacher, kakao: auth.readKakao() || null };
   },
   logout() {
     auth.logout();
@@ -617,7 +621,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v165',
+  version: 'v166',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
