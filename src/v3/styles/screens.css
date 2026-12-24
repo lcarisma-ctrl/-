@@ -201,6 +201,8 @@
 .review .when{font-size:0.78125rem;color:var(--faint);margin-left:auto}
 .review p{margin:0;font-size:0.9062rem;line-height:1.72;color:var(--sub);word-break:keep-all}
 .detail-cta{display:grid;grid-template-columns:54px 1.05fr 1.35fr;gap:8px}
+/* v180 — 심사 중(찜 + 상담 문의하기 1버튼)일 때 남는 세 번째 열 빈 공간 제거 */
+.detail-cta.is-two{grid-template-columns:54px 1fr}
 .detail-cta .btn{white-space:nowrap;padding:12px 8px}
 .detail-cta .heartbtn{border:1.5px solid var(--line-strong);border-radius:14px;background:#fff;display:grid;place-items:center;color:#94A3B8;min-height:48px}
 .detail-cta .heartbtn svg{width:23px;height:23px}
@@ -585,7 +587,8 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
 .safety-note{margin:0 0 16px;padding:13px 15px;border-radius:14px;background:#FFF8F5;border:1px solid #F3D5C9}
 .safety-note b{display:flex;align-items:center;gap:6px;font-size:0.8125rem;font-weight:700;color:#14213D;line-height:1.5;letter-spacing:-.01em}
 .safety-note b svg{width:16px;height:16px;color:#B83227;flex:none}
-.safety-note p{margin:5px 0 0;font-size:0.8125rem;font-weight:500;color:#3F4A5A;line-height:1.6;word-break:keep-all}
+.safety-note p{margin:5px 0 0;font-size:0.8125rem;font-weight:500;color:#3F4A5A;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.sl-safety,.notice,.safety-note p{overflow-wrap:break-word}
 .safety-note p b{display:inline;color:#B83227;font-weight:700}
 .safety-note .sn-fine{font-size:0.78125rem;color:#475569}
 .sl-safety{margin:8px 0 0;font-size:0.8125rem;font-weight:600;color:#8A3A16;line-height:1.55;word-break:keep-all}
@@ -657,3 +660,10 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 .sheet-body .mcal{margin:0 -6px}
 @media (max-width:374px){.book-card.is-cal{padding-left:8px;padding-right:8px}}
 @media (max-width:344px){.mcal-cell{min-width:0}}
+
+/* v180 — 게스트 기록 안내 접이식('기록은 이렇게 쌓여요') */
+.rec-guide-details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:2px 16px 8px}
+.rec-guide-details > summary{list-style:none;cursor:pointer;padding:12px 0;font-size:0.875rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rec-guide-details > summary::-webkit-details-marker{display:none}
+.rec-guide-details > summary::after{content:'펼치기 ›';font-size:0.75rem;font-weight:700;color:var(--blue-d);flex:none}
+.rec-guide-details[open] > summary::after{content:'접기'}

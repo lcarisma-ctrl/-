@@ -1,7 +1,8 @@
 /* 똑똑쌤 v3 — 공통 컴포넌트 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
 }
-.pad{padding:0 20px 118px}
+/* v180 — 뜨는 하단 탭바(높이 62+아래 12+안전영역)가 본문 마지막 줄을 가리지 않도록 아래 여백을 안전영역까지 더한다 */
+.pad{padding:0 20px calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .topbar{display:flex;align-items:center;gap:2px;padding:10px 10px 6px;min-height:60px}
 .topbar .ttl{font-size:1.1875rem;font-weight:800;letter-spacing:-.03em;padding-left:8px}
 .iconbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;transition:background .15s}

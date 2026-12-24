@@ -110,7 +110,7 @@ export function html(ctx, id) {
     <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
   </div>
 
-  <div class="detail-end" aria-hidden="true" style="height:96px"></div>`;
+  <div class="detail-end" aria-hidden="true" style="height:88px"></div>`;
 }
 
 export function mount(el, ctx, id) {
@@ -121,7 +121,7 @@ export function mount(el, ctx, id) {
   const chatOpen = ctx.chatOpen();
 
   /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
-  ctx.setFixed(`<div class="cta-bar"><div class="detail-cta">
+  ctx.setFixed(`<div class="cta-bar"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
@@ -144,6 +144,7 @@ export function mount(el, ctx, id) {
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
       ctx.state.consult.teacherId = p.id;
+      ctx.state.consult.planId = '';
       ctx.state._consultKeepTeacher = true;
       ctx.go('consult', { push: true, anchor: 'inquiry' });
     } else if (act === 'chat') {

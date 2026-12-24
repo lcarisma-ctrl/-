@@ -210,7 +210,7 @@ function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">예약하기</span>
+    <span class="ttl">상담 안내</span>
   </div>
   <div class="pad" style="padding-top:8px">
     <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
@@ -512,7 +512,7 @@ export function mount(el, ctx) {
       const act = e.target.closest('[data-act]');
       if (!act) return;
       const a = act.dataset.act;
-      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
+      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.state.consult.planId = (b && b.product) || 'eval'; ctx.state.consult.type = (b && b.product && b.product !== 'eval') ? '가격·이용권' : '첫 방문 평가'; ctx.state._consultKeepTeacher = true; ctx.state._consultKeepPlan = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
       else if (a === 'back') ctx.back('home');
       else if (a === 'find') ctx.go('find');
     });

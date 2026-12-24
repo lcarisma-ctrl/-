@@ -1274,8 +1274,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           </div>
           <div class="progress"><span id="checkBar"></span></div>
           <div class="prog-label">고객과 함께 체크해 주세요</div>
-          <div class="check"><input type="checkbox" id="c1" checked><label for="c1">앉은 자세에서 일어서기 10회 × 3세트</label></div>
-          <div class="check"><input type="checkbox" id="c2" checked><label for="c2">발목 펌핑 20회 (부종 예방)</label></div>
+          <div class="check"><input type="checkbox" id="c1"><label for="c1">앉은 자세에서 일어서기 10회 × 3세트</label></div>
+          <div class="check"><input type="checkbox" id="c2"><label for="c2">발목 펌핑 20회 (부종 예방)</label></div>
           <div class="check"><input type="checkbox" id="c3"><label for="c3">지팡이 보행 10m × 2회</label></div>
           <div class="check"><input type="checkbox" id="c4"><label for="c4">무릎 펴기(쿼드셋) 15회 × 2세트</label></div>
           <div class="check"><input type="checkbox" id="c5"><label for="c5">어깨 관절가동범위 운동 10분</label></div>
@@ -1284,9 +1284,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="card pain-card">
           <div class="nrs-head">
             <h2>오늘의 통증</h2>
-            <span class="nrs-val" id="nrsVal">3<small> / 10</small></span>
+            <span class="nrs-val" id="nrsVal">0<small> / 10</small></span>
           </div>
-          <input type="range" id="nrsRange" min="0" max="10" step="1" value="3" aria-label="오늘의 통증 점수">
+          <input type="range" id="nrsRange" min="0" max="10" step="1" value="0" aria-label="오늘의 통증 점수">
           <div class="nrs-scale"><span>0 없음</span><span>5 보통</span><span>10 심함</span></div>
         </div>
 
@@ -1803,15 +1803,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             </div>
             <div>
               <label for="tpGait">10m 보행 속도 (m/s)</label>
-              <input class="input num" id="tpGait" type="number" inputmode="decimal" step="0.01" min="0.1" max="2.5" value="0.66" autocomplete="off" enterkeyhint="next">
+              <input class="input num" id="tpGait" type="number" inputmode="decimal" step="0.01" min="0.1" max="2.5" value="" placeholder="예: 0.66" autocomplete="off" enterkeyhint="next">
             </div>
             <div>
               <label for="tpRom">무릎 굽힘 ROM (°)</label>
-              <input class="input num" id="tpRom" type="number" inputmode="numeric" step="1" min="0" max="160" value="118" autocomplete="off" enterkeyhint="next">
+              <input class="input num" id="tpRom" type="number" inputmode="numeric" step="1" min="0" max="160" value="" placeholder="예: 118" autocomplete="off" enterkeyhint="next">
             </div>
             <div class="full">
-              <label for="tpPain">통증 (NRS 0~10) <b class="c-teal" id="tpPainVal">3</b></label>
-              <input type="range" id="tpPain" min="0" max="10" step="1" value="3">
+              <label for="tpPain">통증 (NRS 0~10) <b class="c-teal" id="tpPainVal">0</b></label>
+              <input type="range" id="tpPain" min="0" max="10" step="1" value="0">
             </div>
             <div class="full">
               <label for="tpMemo">방문 메모</label>
@@ -13063,6 +13063,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     syncConsultRegion158();
   }
+  /* v180 — 상품 안내·예약에서 상담으로 넘어올 때 선택한 상품·금액 맥락을 유지한다 */
+  function consult155PlanText(planId) {
+    var id = String(planId || '');
+    if (id === 'p10' || id === 'pack') return '10회 이용권(900,000원 · 회당 90,000원 · 45,000P 적립)';
+    if (id === 'p1' || id === 'once') return '방문 재활 1회(90,000원 · 60분)';
+    if (id === 'eval' || id === 'free') return '첫 방문 평가(40분 무료)';
+    if (id === 'p4' || id === 'p8' || id === 'p12') return '회차권(' + id.slice(1) + '회)';
+    if (id === 'pass') return '이용권 사용 예약';
+    return '';
+  }
   function openConsult155(ctx) {
     var sh = document.getElementById('consult155Sheet');
     if (!sh) return false;
@@ -13073,21 +13083,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var desc = document.getElementById('consult155Desc');
     if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 대표님 문의함으로 전달되고, 문자 발송은 하지 않아요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.';
     try { initConsultRegion158(); } catch (eR158) {}
-    /* v157 · 프로필 시간 슬롯 등에서 넘어온 맥락(선생님·희망 시간)을 잃지 않게 시트 안에 남긴다 */
+    /* v157 · 프로필 시간 슬롯 등에서 넘어온 맥락(선생님·희망 시간)을 잃지 않게 시트 안에 남긴다
+       v180 — 상품 안내·예약에서 넘어온 선택 상품(1회권·10회권) 금액 맥락도 함께 남긴다 */
+    var cWho = (ctx && ctx.teacherName) ? String(ctx.teacherName) + ' 선생님' : '';
+    var cWhen = (ctx && ctx.when) ? String(ctx.when) : '';
+    var cPlanText = consult155PlanText(ctx && ctx.plan);
     var cx = document.getElementById('consult155Ctx');
     if (cx) {
-      var cWho = (ctx && ctx.teacherName) ? String(ctx.teacherName) + ' 선생님' : '';
-      var cWhen = (ctx && ctx.when) ? String(ctx.when) : '';
       var cLine = [cWho, cWhen].filter(Boolean).join(' · ');
-      if (cLine) {
-        cx.innerHTML = icon('calendar') + '<span><b>' + esc(cLine) + '</b> 희망으로 상담 신청을 남겨요.</span>';
+      var cBits = [];
+      if (cLine) cBits.push('<b>' + esc(cLine) + '</b> 희망');
+      if (cPlanText) cBits.push('<b>' + esc(cPlanText) + '</b> 문의');
+      if (cBits.length) {
+        cx.innerHTML = icon('calendar') + '<span>' + cBits.join(' · ') + ' 상담 신청으로 남겨요.</span>';
         cx.hidden = false;
       } else { cx.innerHTML = ''; cx.hidden = true; }
     }
     var done = consult155Done();
     var b = document.getElementById('consult155Send'); if (b) b.textContent = done ? '상담 신청 완료' : '상담 신청 남기기';
     try { openSheetEl('#consult155Sheet'); } catch (e3) {}
-    try { window.__ttConsult155 = { open: true, at: Date.now(), done: done, ctx: ctx || null }; } catch (e4) {}
+    try { window.__ttConsult155 = { open: true, at: Date.now(), done: done, ctx: ctx || null, planText: cPlanText }; } catch (e4) {}
     return true;
   }
   function sendConsult155() {
@@ -13109,7 +13124,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { addNotice('consult155|' + digits(v) + (reg158 ? '|' + reg158 : '')); } catch (e3) {}
     var b = document.getElementById('consult155Send');
     if (b) { b.disabled = true; b.textContent = '보내는 중…'; }
-    var payload155 = { name: '상담 신청', phone: String(v).replace(/[^0-9]/g, ''), region: reg158, symptoms: '[상담 신청] 상담 신청 · 오픈 알림', wishTime: reg158 || '', passId: 'consult', passName: '상담 신청', field: '상담 신청', note: '상담 신청' + (reg158 ? ' · ' + reg158 : ''), localNo: '', source: 'consult155' };
+    var cPt180 = '';
+    try { cPt180 = (window.__ttConsult155 && window.__ttConsult155.planText) || ''; } catch (ePt180) { cPt180 = ''; }
+    var payload155 = { name: '상담 신청', phone: String(v).replace(/[^0-9]/g, ''), region: reg158, symptoms: '[상담 신청]' + (cPt180 ? ' [' + cPt180 + ' 문의]' : '') + ' 상담 신청 · 오픈 알림', wishTime: reg158 || '', passId: 'consult', passName: '상담 신청', field: '상담 신청', note: '상담 신청' + (cPt180 ? ' · ' + cPt180 + ' 문의' : '') + (reg158 ? ' · ' + reg158 : ''), localNo: '', source: 'consult155' };
     function done155(ok, sid) {
       if (b) { b.disabled = false; b.textContent = '상담 신청 완료'; }
       toast(ok ? '상담 신청을 보냈어요. 대표님이 확인 후 전화드려요.' : '아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 눌러 주세요.');
@@ -17043,7 +17060,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   function goStep(n) {
     /* v155 · 게이트가 닫혀 있으면 3단계(결제)로 넘어가지 않는다 */
-    if (n === 3 && !bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return; }
+    if (n === 3 && !bookGateOpen155()) { try { openConsult155({ plan: bk.passId || 'p1' }); } catch (eG155) {} return; }
     bk.step = n;
     $$('.wstep').forEach(function (s) {
       if (s.id.indexOf('pstep-') !== 0) s.classList.remove('is-active');
@@ -17269,7 +17286,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function openBookFlow101() {
     var sheet = $('#bookSheet101');
     if (!sheet) return;
-    if (!bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return; }
+    if (!bookGateOpen155()) { try { openConsult155({ plan: bk.passId || 'p1' }); } catch (eG155) {} return; }
     if (sheet.classList.contains('is-open')) return;
     sheet.classList.add('is-open');
     document.body.classList.add('bookflow101');
@@ -17710,7 +17727,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       /* v155 · 면허 심사·배상책임보험 준비 중이면 선생님 선택 단계에서 막고 상담 신청으로 안내한다 */
       if (!bookGateOpen155()) {
         toast('지금은 상담 신청만 받고 있어요.');
-        try { openConsult155(); } catch (eG155) {}
+        try { openConsult155({ plan: bk.passId || 'p1' }); } catch (eG155) {}
         return false;
       }
       /* v103 · 2단계는 담당 선생님 선택 — 고르지 않으면 추천 배정이라 필수 검사 없음 */
@@ -17806,7 +17823,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   })();
   $('#payBtn').addEventListener('click', function () {
     if (paying) return;
-    if (!bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return; }
+    if (!bookGateOpen155()) { try { openConsult155({ plan: bk.passId || 'p1' }); } catch (eG155) {} return; }
     syncForm();
     if (ttPayIsLive() && bk.passId && bk.passId !== 'eval' && !passById(bk.passId)) { showPayResult141('blocked', '지금은 결제할 수 없는 상품이에요.', TT_BLOCK141, ''); toast(TT_BLOCK141); return; }
     var errs = [];
@@ -18182,7 +18199,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function startBooking(opts) {
     opts = opts || {};
     /* v155 · 면허 심사·배상책임보험 준비 중에는 예약 대신 상담 신청·오픈 알림만 연다 */
-    if (!bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return; }
+    if (!bookGateOpen155()) { try { openConsult155({ plan: opts.passId || 'p1' }); } catch (eG155) {} return; }
     /* v86 · 비회원(게스트)도 가입 없이 예약 1~4단계와 토스 결제창까지 간다.
        가입은 예약 내역·회차권 관리를 위한 선택으로 남기고, 예약 자체를 막지 않는다. */
     if (role === 'guest' && !opts.passId) opts.passId = 'p1';
@@ -18436,7 +18453,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function seedAccount() {
     /* v169 · 시연 앱 고객 계정은 본 앱(v3)의 새 사용자와 같은 빈 상태로 연다
        (예전 시드: 박○○ 선생님 · 서울 강남구 · 8회권 — 본 앱과 다른 데이터라 맞춘다) */
-    if (demo156()) return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: defaultSessions(), myReviews: [], consents: [] };
+    if (demo156()) return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: [], myReviews: [], consents: [] };
     /* v40 · 시드 날짜를 '오늘' 기준으로 계산한다 — 라벨·요일이 달력과 어긋나지 않게. */
     /* v71 · 예약 단계는 '일요일 휴무'로 일요일을 고를 수 없는데, +2일이 일요일이면
        시드 '다음 방문'이 일요일에 잡혔다(금·토에 열면 첫 화면과 예약 달력이 모순).
@@ -18602,7 +18619,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function customerJournals134() {
     var list = (typeof sharedJournals === 'function') ? sharedJournals() : [];
-    if (!realSignup134()) return list;
+    /* v180 — 시연 앱 고객 계정도 빈 상태(현수)이므로 시드 선생님 일지(김○○ 님)가 섞이지 않게 한다 */
+    var scoped180 = false;
+    try { scoped180 = realSignup134() || demo156(); } catch (eS180) { scoped180 = realSignup134(); }
+    if (!scoped180) return list;
     var nm = String(customerName() || '').replace(/\s*(님|고객님)$/, '').trim();
     if (!nm) return list;
     return list.filter(function (j) {
@@ -18615,7 +18635,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var card = document.querySelector('#screen-journal .chart-card');
     if (!card) return;
     var show = true;
-    try { if (realSignup134()) show = customerJournals134().length > 0; } catch (e) { show = true; }
+    try { if (realSignup134() || demo156()) show = customerJournals134().length > 0; } catch (e) { show = true; }
     card.hidden = !show;
   }
   /* v136 · 실제 신규 가입 고객(realSignup134)에게는 쿠폰함 코드 안내·알림함 시연 문구를 보여주지 않는다.
@@ -20823,12 +20843,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!body) return;
     var r = weeklyReportData();
     if (range) range.textContent = r ? r.weekLabel : '';
-    if (!r) { body.innerHTML = ''; return; }
+    var wkActs180 = document.querySelector('#weeklyCard .wk89-acts');
+    if (!r) { body.innerHTML = ''; if (wkActs180) wkActs180.hidden = true; return; }
     if (!r.rounds) {
       body.innerHTML = '<div class="sum-row"><span>이번 주 방문</span><b>0회</b></div>' +
         '<p class="fine mt-6">이번 주 방문 일지가 아직 없어요. 방문 후 선생님이 2분 일지를 남기면 여기에 쌓여요.</p>';
+      if (wkActs180) wkActs180.hidden = true;
       return;
     }
+    if (wkActs180) wkActs180.hidden = false;
     var html = '<div class="sum-row"><span>이번 주 방문</span><b>' + r.rounds + '회 · ' + r.visitedDays + '일</b></div>';
     html += trendRowHtml('컨디션 (1~5)', r.condition, '점');
     html += trendRowHtml('통증 (1~5)', r.pain, '점');
@@ -20864,7 +20887,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }).join('') + '</div>';
     }
     var goalBoard = null;
-    try { goalBoard = goalBoardOf(DEMO_PATIENT); } catch (e) { goalBoard = null; }
+    try { goalBoard = goalBoardOf((realSignup134() || demo156()) ? customerName() : DEMO_PATIENT); } catch (e) { goalBoard = null; }
     if (goalBoard && goalBoard.items.length) {
       html += '<div class="mt-14"><p class="sheet-label">재활 목표 기록</p>' +
         goalBoard.items.map(function (gi) {
@@ -20880,6 +20903,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
   function openWeeklyReport() {
     var r = weeklyReportData();
+    if (!r || !r.rounds) { toast('이번 주 방문 일지가 아직 없어요.'); return r; }
     var body = $('#weeklySheetBody');
     if (body) body.innerHTML = weeklySheetHtml(r);
     openSheetEl('#weeklySheet');
@@ -20889,11 +20913,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function copyWeeklyReport() {
     var r = weeklyReportData();
     var text = r ? r.text : '';
-    if (!text) { toast('이번 주 일지가 아직 없어요.'); return false; }
-    var okCopy = copyToClipboard(text);
-    try { window.__ttokttokWeeklyCopy = { text: text, copied: okCopy, at: Date.now() }; } catch (e) {}
-    toast(okCopy ? '주간 리포트 요약을 복사했어요. 카카오톡에 붙여넣어 주세요.' : '복사가 막혀 있어요. 리포트를 길게 눌러 저장해 주세요.');
-    return okCopy;
+    if (!text || !r.rounds) { toast('이번 주 일지가 아직 없어요.'); return false; }
+    /* v180 — 실제 복사가 끝났을 때만 성공 토스트(클립보드 거부 시 textarea 방식으로 한 번 더 시도) */
+    var finish180 = function (ok) {
+      try { window.__ttokttokWeeklyCopy = { text: text, copied: !!ok, at: Date.now() }; } catch (e) {}
+      toast(ok ? '주간 리포트 요약을 복사했어요. 카카오톡에 붙여넣어 주세요.' : '복사가 막혀 있어요. 리포트를 길게 눌러 저장해 주세요.');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { finish180(true); }).catch(function () { finish180(legacyCopy(text)); });
+        return true;
+      }
+    } catch (e) {}
+    finish180(legacyCopy(text));
+    return true;
   }
 
   /* ----- 4주 재평가 ----- */
@@ -26603,7 +26636,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (det) det.innerHTML = productRows93();
   }
   function startGuestBook93() {
-    if (!bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return true; }
+    if (!bookGateOpen155()) { try { openConsult155({ plan: (typeof p101Pick148 !== 'undefined' && p101Pick148 === 'p10') ? 'p10' : 'p1' }); } catch (eG155) {} return true; }
     prodBackGate143 = false;
     try { if ($('#productSheet93') && $('#productSheet93').classList.contains('is-open')) closeSheetEl('#productSheet93'); } catch (e) {}
     try { if ($('#entryGate') && $('#entryGate').classList.contains('is-open')) closeGate(); } catch (e) {}
@@ -28175,7 +28208,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   document.addEventListener('click', function (e) {
     /* v174 — 예약 닫힘(심사 중) 상태의 게이트 CTA "상담 신청 · 오픈 알림 받기"는 로그인 시트가 아니라 상담 신청 시트를 연다 */
     /* v175 — 예약 닫힘(심사 중) 상태의 게이트 CTA는 게이트를 먼저 닫고 상담 시트를 연다(게이트 z300 뒤에 깔리지 않게) */
-    if (e.target.closest('#gateCta')) { if (typeof bookGateOpen155 === 'function' && !bookGateOpen155()) { try { closeGate(); } catch (egc175) {} try { openConsult155(); } catch (egc174) {} return; } openGateSheet('signup'); return; }
+    if (e.target.closest('#gateCta')) { if (typeof bookGateOpen155 === 'function' && !bookGateOpen155()) { try { closeGate(); } catch (egc175) {} try { openConsult155({ plan: 'eval' }); } catch (egc174) {} return; } openGateSheet('signup'); return; }
     /* v94 · 첫 화면 바로가기 — 로그인 시트를 거쳐 각 화면으로 */
     if (e.target.closest('#g94QuickBook')) { openGateSheet('signup'); return; }
     if (e.target.closest('#g94QuickTeachers')) { openGateSheet('signup'); return; }
@@ -34177,7 +34210,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function renderGoalCard() {
     var card = $('#goalCard');
     if (!card || !goalStore) return;
-    var board = goalBoardOf(realSignup134() ? customerName() : DEMO_PATIENT);
+    var goalPatient180 = (realSignup134() || demo156()) ? customerName() : DEMO_PATIENT;
+    var board = goalBoardOf(goalPatient180);
     if (!board || !board.items.length) { card.hidden = true; var gb134 = $('#goalCardBody'); if (gb134) gb134.innerHTML = ''; return; }
     card.hidden = false;
     var maxCount = 0;
@@ -35079,7 +35113,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     function renderGuardianCard() {
       var card = $('#as81GuardianCard');
       if (!card) return;
-      var list = records().filter(function (r) { return samePatient(r.patient, realSignup134() ? customerName() : DEMO_PATIENT); });
+      var list = records().filter(function (r) { return samePatient(r.patient, (realSignup134() || demo156()) ? customerName() : DEMO_PATIENT); });
       if (!list.length) { card.hidden = true; card.innerHTML = ''; return; }
       card.hidden = false;
       var base = list.filter(function (r) { return r.kind === 'init'; })[0] || list[list.length - 1];
@@ -35561,7 +35595,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         return;
       }
       if (t.closest('#as81FollowBtn')) { e.preventDefault(); open('follow'); return; }
-      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory(realSignup134() ? customerName() : DEMO_PATIENT); return; }
+      if (t.closest('#as81OpenHist') || t.closest('#mpAssessRow81')) { e.preventDefault(); openHistory((realSignup134() || demo156()) ? customerName() : DEMO_PATIENT); return; }
       if (t.closest('#assessSave81')) { e.preventDefault(); save(); return; }
       if (t.closest('#as81HistPrint')) { e.preventDefault(); printAssessment(); return; }
 
@@ -38347,6 +38381,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       }).join('') + '</div>';
   }
 
+  /* v180 — 시드/테스트 이름('현수')을 문의 폼에 미리 채우지 않는다. 실제 가입 이름이 있을 때만 채운다. */
+  function cs87DefaultName() {
+    try { var sg180 = (typeof readSignup === 'function') ? readSignup() : null; if (sg180 && sg180.name) return String(sg180.name); } catch (e180) {}
+    return '';
+  }
+
   function cs87FormHtml() {
     var kind = CS87.formKind === 'complaint' ? 'complaint' : 'suggestion';
     var isComplaint = kind === 'complaint';
@@ -38356,7 +38396,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           cs95Kinds(isComplaint ? '접수 유형' : '분류', isComplaint ? CS95_KINDS.complaint : CS95_KINDS.suggestion) + '</div>' +
         '<div class="field"><label for="csBody87">내용 <span class="req-mark">*</span></label><textarea class="review-in" id="csBody87" rows="4" maxlength="300" placeholder="' + (isComplaint ? '언제, 어떤 일이 있었는지 적어 주세요.' : '불편했던 점이나 바라는 점을 적어 주세요.') + '" aria-label="내용"></textarea></div>' +
         '<div class="cs95-two">' +
-          '<div class="field"><label for="csName87">이름</label><input class="input" id="csName87" type="text" maxlength="20" value="' + esc((account.profile && account.profile.name) || '현수') + '" autocomplete="name"></div>' +
+          '<div class="field"><label for="csName87">이름</label><input class="input" id="csName87" type="text" maxlength="20" placeholder="예: 홍길동" value="' + esc(cs87DefaultName()) + '" autocomplete="name"></div>' +
           '<div class="field"><label for="csPhone87">연락처</label><input class="input" id="csPhone87" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></div>' +
         '</div>' +
         (isComplaint
@@ -38424,7 +38464,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var t = {
       id: cs87NewId(), topic: opts.topic || cs87KindLabel(kind), kind: kind, status: 'open',
       role: role === 'therapist' ? '선생님' : (role === 'admin' ? '관리자' : '고객'),
-      name: opts.name || (account.profile && account.profile.name) || '현수', phone: opts.phone || '',
+      name: opts.name || cs87DefaultName() || '고객', phone: opts.phone || '',
       createdAt: TtModel.nowIso(), updatedAt: TtModel.nowIso(), messages: [], demo: false
     };
     if (opts.transcript && opts.transcript.length) {
@@ -38981,7 +39021,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
             '<p class="ps97-note">가격을 낮추는 대신 고객에게만 5%를 포인트로 드려요.</p>');
     }
     function openPassSheet() {
-      if (!bookGateOpen155()) { try { openConsult155(); } catch (eG155) {} return; }
+      if (!bookGateOpen155()) { try { openConsult155({ plan: 'p10' }); } catch (eG155) {} return; }
       ST.done = false; ST.busy = false; ST.confirming = false; ST.state = ''; ST.fail = ''; ST.failOrder = '';
       renderPassSheet();
       var sheet = $('#pass97Sheet');

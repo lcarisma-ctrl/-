@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS } from '../data.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
@@ -21,8 +21,12 @@ const fmtPhone = (raw) => {
 export function html(ctx) {
   const r = ctx.state.reservation;
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
+  const loggedInUser = ctx.user().loggedIn;
   const c = ctx.state.consult;
   const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
+  /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
+  const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
+  const ctxLine = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean).join(' · ');
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -42,7 +46,7 @@ export function html(ctx) {
       <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
     </button>`;
   } else {
-    const requested = r.status === 'requested';
+    const requested = loggedInUser && r.status === 'requested';
     chatBlock = `<div class="locked-card">
       <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
       <h4>${requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요'}</h4>
@@ -61,8 +65,8 @@ export function html(ctx) {
 
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
-      ${teacher ? `<div class="inq-context" id="inqContext">
-        <p>${teacher.name} 관련 문의로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
+      ${ctxLine ? `<div class="inq-context" id="inqContext">
+        <p>${ctxLine}로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <button type="button" data-act="clear-teacher">해제</button>
       </div>` : ''}
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
@@ -121,7 +125,7 @@ export function html(ctx) {
   <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
     <p class="k-eyebrow">가장 빠른 문의</p>
     <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>
-    <p>가격·지역·예약 가능 여부, 어떤 재활이 맞는지까지 편하게 물어보세요. 선생님이 여럿이어도 고객센터 문의 창구는 이곳 하나로 모입니다.</p>
+    <p>가격·지역·방문 가능 여부, 어떤 재활이 맞는지까지 편하게 물어보세요. 선생님이 여럿이어도 고객센터 문의 창구는 이곳 하나로 모입니다.</p>
     <span class="k-btn">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의하기</span>
     <p style="margin:10px 0 0;font-size:.75rem;font-weight:700;color:#4D4300;text-align:center">공식 채널 ${BRAND.kakaoId}</p>
   </a>
@@ -225,7 +229,7 @@ export function mount(el, ctx) {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (a === 'clear-teacher') {
-        c.teacherId = null; ctx.toast('특정 선생님 지정을 해제했어요'); ctx.rerender();
+        c.teacherId = null; c.planId = ''; ctx.toast('문의 맥락을 해제했어요'); ctx.rerender();
       } else if (a === 'inqAgain') {
         c.done = false; ctx.save(); ctx.rerender();
       }
@@ -253,7 +257,8 @@ export function mount(el, ctx) {
       if (!okName || !okPhone || !okBody) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${c.body.trim()}`;
+      const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),

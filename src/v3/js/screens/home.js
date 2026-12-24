@@ -174,7 +174,7 @@ export function html(ctx) {
           <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
         </button>
       </div>
-      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·어지러움·호흡곤란이 있으면 바로 멈추고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 119에 연락하세요.</p>
     </div>
 
     <div class="sec">
@@ -188,7 +188,7 @@ export function html(ctx) {
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3></div></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>무료 평가 예약</b><p>선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 예약' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
         <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 45,000P를 드려요.</p></div></div>
       </div>
@@ -426,6 +426,10 @@ export function mount(el, ctx) {
     else if (act === 'book') {
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
+      /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다 */
+      const pid = b.dataset.plan || 'eval';
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가' });
+      ctx.state._consultKeepPlan = true;
       ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
     }
   });

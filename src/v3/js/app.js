@@ -1,7 +1,7 @@
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 import { icon } from './icons.js';
-import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing } from './data.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, consultTypeForPlan } from './data.js';
 import * as sheets from './sheets.js';
 import * as Home from './screens/home.js';
 import * as Find from './screens/find.js';
@@ -54,7 +54,7 @@ const state = {
   evalUsed: false,
   chat: { messages: [] },
   tools: { fall: null, chair: null },
-  consult: { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' },
+  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' },
   regionNotice: [],
   profileName: '',
   profile: { name: '', guardianName: '', guardianPhone: '', email: '' },
@@ -230,7 +230,15 @@ const ctx = {
   bookOrConsult(planId) {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
-    if (!target) { ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요'); return false; }
+    if (!target) {
+      /* v180 — 심사 중이라 상담으로 보낼 때도 선택한 상품·금액 맥락을 상담 문의에 남긴다 */
+      const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
+      state.consult = Object.assign({}, state.consult, { planId: pid, type: consultTypeForPlan(pid) });
+      state._consultKeepPlan = true;
+      ctx.go('consult');
+      ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
+      return false;
+    }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
     ctx.go('booking');
     return true;
@@ -301,6 +309,16 @@ const ctx = {
     state.recDate = '';
     state.consult = Object.assign({}, state.consult, { agree: false, teacherId: null });
     state._consultKeepTeacher = false;
+    state._consultKeepPlan = false;
+    /* v180 — 게스트 화면에 이전 계정의 상담 폼 값·문의 완료·전화 요청·최근 검색이 남지 않게 비운다 */
+    state.consult = Object.assign({}, state.consult, {
+      agree: false, teacherId: null, planId: '', done: false, lastId: '',
+      name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
+    });
+    state.callbacks = [];
+    state.recentSearch = [];
+    state.regionNotice = [];
+    state.payReturn = null;
     state.favs = new Set();
     ctx.save();
     /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
@@ -318,8 +336,9 @@ const ctx = {
     state.evalUsed = false;
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
-    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
+    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
     state._consultKeepTeacher = false;
+    state._consultKeepPlan = false;
     state._findFavKeep = false;
     state.regionNotice = [];
     state.profileName = '';
@@ -478,10 +497,13 @@ function render() {
     if (rr176 && rr176.status === 'open') { state.homeRegion = state.find.region; ctx.save(); }
   }
   /* v176 — 상담 맥락 오염 방지: 선생님 상세·예약의 '상담 문의하기'로 들어온 경우(_consultKeepTeacher)만
-     teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다 */
+     teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다
+     v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
     if (state._consultKeepTeacher) state._consultKeepTeacher = false;
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
+    if (state._consultKeepPlan) state._consultKeepPlan = false;
+    else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -619,6 +641,12 @@ function loadSaved() {
     if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
+    if (!auth.sessionToken()) {
+      /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
+      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false });
+      state.callbacks = [];
+      state.recentSearch = [];
+    }
     /* v165 — 작성 중이던 예약(상품·단계·날짜·시간) 복원 */
     if (s.booking && typeof s.booking === 'object') {
       const bk = Object.assign(freshBooking(), s.booking);
@@ -799,7 +827,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v177',
+  version: 'v180',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

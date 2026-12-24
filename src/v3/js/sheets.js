@@ -355,8 +355,13 @@ export function openPasses(ctx) {
   }).join('')
     : '<p class="sheet-lead">아직 보유한 이용권이 없어요. 첫 방문 평가는 무료이고, 방문 재활은 1회 90,000원부터 시작해요.</p>';
   const active = store.activePass(ctx.state);
+  const canBook180 = ctx.hasBookable();
   openSheet('내 이용권', html
-    + (active ? `<button class="btn" type="button" id="passesUse">${won(0)}원 추가 결제 없이 이용권으로 예약하기</button>` : '')
+    + (active
+      ? (canBook180
+        ? `<button class="btn" type="button" id="passesUse">${won(0)}원 추가 결제 없이 이용권으로 예약하기</button>`
+        : '<p class="notice" id="passesUseWait180" style="margin-top:10px">지금은 선생님 프로필 심사 중이라 이용권 사용 예약은 심사가 끝난 뒤 열려요. 이용권은 그대로 남아 있어요.</p>')
+      : '')
     + '<button class="btn soft" type="button" id="passesPay" style="margin-top:9px">결제 내역 · 영수증</button>'
     + '<button class="btn line" type="button" id="passesGoFind" style="margin-top:9px">선생님 찾아보기</button>');
   const ub = bodyEl.querySelector('#passesUse');
@@ -659,9 +664,43 @@ function reportData(ctx) {
   const selfLogRecentText = selfLogRecent.filter((x) => x.text).map((x) => `${x.date.slice(5).replace('-', '.')} ${x.text}`).join(' · ');
   return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText, todayLog, selfLogTodayText, selfLogRecent, selfLogRecentText };
 }
+/* v180 — 가족 공유 복사: 비보안 컨텍스트·클립보드 거부 시 textarea 방식으로 한 번 더 시도하고,
+   실제로 복사가 끝났을 때만 성공 토스트를 띄운다 */
+function copyShareText180(ctx, text, okMsg) {
+  const done = (ok) => ctx.toast(ok ? okMsg : '복사하지 못했어요. 길게 눌러 직접 복사해 주세요');
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      const ok = typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+      document.body.removeChild(ta); return !!ok;
+    } catch (e) { return false; }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(legacy()));
+      return;
+    }
+  } catch (e) {}
+  done(legacy());
+}
 export function openReport(ctx) {
   if (loginBlocked(ctx, '보호자 리포트 · 기록 공유')) return;
   const d = reportData(ctx);
+  const hasAny = !!(d.bookings.length || d.done.length || d.pass || d.self || d.condText || d.selfLogTodayText || d.selfLogRecentText || d.condHistText || d.journals.length || d.assessments.length || d.latest || Object.keys(ctx.state.selfLogs || {}).length);
+  if (!hasAny) {
+    /* v180 — 기록이 없을 때는 0건 요약 대신 빈 상태 안내만 보여준다(공유·인쇄 버튼 없음) */
+    openSheet('보호자 리포트',
+      '<div class="locked-card" id="reportEmpty180" style="border-style:solid">'
+      + `<span class="lock-ic">${icon('doc', { size: 24, stroke: 2 })}</span>`
+      + '<h4>아직 가족과 공유할 기록이 없어요</h4>'
+      + '<p>첫 무료 평가와 방문 운동 일지, 자가 측정 기록이 쌓이면 실제 기록만 정리해 보호자 리포트로 공유할 수 있어요.</p>'
+      + '<div class="lk-btns"><button class="btn soft" type="button" id="reportEmptyGo180">상담으로 먼저 문의하기</button></div></div>');
+    const g = bodyEl.querySelector('#reportEmptyGo180');
+    if (g) g.addEventListener('click', () => { closeSheet(); ctx.go('consult'); });
+    return;
+  }
   const rows = [
     ['예약', `${d.bookings.filter((b) => b && b.status !== 'canceled').length}건`],
     ['방문 완료', `${d.done.length}건`],
@@ -689,9 +728,7 @@ export function openReport(ctx) {
     + '<button class="btn soft" type="button" id="recPrintBtn" style="margin-top:9px">인쇄 · PDF 저장</button>');
   bodyEl.querySelector('#recShareBtn').addEventListener('click', () => {
     const text = lines.join('\n');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => { ctx.toast('요약을 복사했어요. 가족에게 붙여넣어 보내세요'); closeSheet(); }).catch(() => ctx.toast('복사하지 못했어요'));
-    } else ctx.toast('복사하지 못했어요');
+    copyShareText180(ctx, text, '요약을 복사했어요. 가족에게 붙여넣어 보내세요');
   });
   bodyEl.querySelector('#recPrintBtn').addEventListener('click', () => {
     const u = ctx.user();
@@ -788,7 +825,7 @@ export function openFallCheck(ctx) {
     const item = FALL_Q[step];
     openSheet('낙상 위험 체크',
       /* v173 — 측정 시작 전에도 같은 안전 안내를 한 줄 둔다 */
-      (step === 0 ? '<p class="sl-safety" id="fallSafetyNote" style="margin:0 0 10px">측정 전 통증·어지러움·호흡곤란·가슴 통증이 있으면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 체크)</p>' : '')
+      (step === 0 ? '<p class="sl-safety" id="fallSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 있으면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 체크)</p>' : '')
       + `<p class="quiz-step">${step + 1} / ${FALL_Q.length} 질문</p>`
       + `<div class="quiz-bar"><i style="width:${(step / FALL_Q.length) * 100}%"></i></div>`
       + `<p class="quiz-q">${item.q}</p>`
@@ -810,7 +847,7 @@ export function openChairCheck(ctx) {
     + '<circle id="chairRing" cx="60" cy="60" r="54" fill="none" stroke="#1B64DA" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>'
     + '<div class="num"><b id="chairCount">0</b><span id="chairTime">준비되면 시작을 누르세요</span></div></div>'
     /* v173 — 측정 시작 버튼 바로 위에 안전 안내 한 줄 */
-    + '<p class="sl-safety" id="chairSafetyNote" style="margin:2px 0 10px">통증·어지러움·호흡곤란·가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 측정)</p>'
+    + '<p class="sl-safety" id="chairSafetyNote" style="margin:2px 0 10px">통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 측정)</p>'
     + '<button class="tap-btn" type="button" id="chairBtn">측정 시작하기</button><div id="chairResult"></div>');
   let count = 0; let left = CHAIR.seconds; let running = false;
   const btn = bodyEl.querySelector('#chairBtn');
@@ -836,7 +873,7 @@ export function openChairCheck(ctx) {
           const res = bodyEl.querySelector('#chairResult');
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. 이 결과는 기기에만 저장돼요.</p>`
-              + '<button class="btn" type="button" id="chairBook">무료 평가 예약하기</button></div>';
+              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button></div>`;
             bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
           }
           ctx.rerender();
@@ -1460,6 +1497,8 @@ export function openCurrentLocation(ctx, onPick) {
 
 /* ---------- 쿠폰함 · 쿠폰 코드 (E8/D10) ---------- */
 export function openCoupons(ctx) {
+  /* v180 — 쿠폰은 계정에 귀속되는 혜택이라 게스트에게는 이전 계정 쿠폰을 보여주지 않는다 */
+  if (loginBlocked(ctx, '쿠폰함')) return;
   const list = ctx.state.coupons || (ctx.state.coupons = []);
   function draw() {
     const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-coupon-id="${c.id}">
@@ -1535,8 +1574,9 @@ export function openNotifPreview(ctx) {
 
 /* ---------- 전화 예약 요청 (D21 · 콜백 큐 — 이 기기 저장) ---------- */
 export function openCallback(ctx) {
-  const list = ctx.state.callbacks || (ctx.state.callbacks = []);
   const u = ctx.user();
+  /* v180 — 게스트에게는 이전 계정의 전화 예약 요청 목록을 보여주지 않는다 */
+  const list = u.loggedIn ? (ctx.state.callbacks || (ctx.state.callbacks = [])) : [];
   openSheet('전화 예약 요청',
     '<p class="sheet-lead">통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 대표님 문의함으로 전달돼요.</p>'
     + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`

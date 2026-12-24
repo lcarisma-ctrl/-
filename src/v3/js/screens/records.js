@@ -71,7 +71,7 @@ function syncSelfLogHistory(ctx, date, log) {
 function safetyNote() {
   return `<div class="safety-note" id="recSafetyNote" role="note" aria-label="운동 안전 안내">`
     + `<b>${icon('shield', { size: 16, stroke: 2 })}운동 중 꼭 지켜 주세요</b>`
-    + '<p>통증·어지러움·호흡곤란·가슴 통증이 생기면 <b>즉시 중단</b>하고 전문의·병원에서 상담받으세요. 응급 상황이면 <b>119</b>에 연락해 주세요.</p>'
+    + '<p>통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 <b>즉시 중단</b>하고 전문의·병원에서 상담받으세요. 응급 상황이면 <b>119</b>에 연락해 주세요.</p>'
     + '<p class="sn-fine">이 기록은 진단이 아닌 참고용이고, 똑똑쌤은 의료기관이 아닌 방문 운동·일상 활동 보조 서비스예요.</p>'
     + '</div>';
 }
@@ -80,7 +80,7 @@ function safetyNote() {
 function guestRecordLock() {
   return `<div class="sec" id="guestRecordsLock">`
     + '<div class="sec-head"><div><h3>몸 상태 기록 · 오늘의 운동 · 자가 측정</h3><p>로그인 후 기록을 남길 수 있어요</p></div></div>'
-    + '<div class="locked-card" style="padding:20px"><h4>로그인 후 기록을 남길 수 있어요</h4>'
+    + '<div class="locked-card"><span class="lock-ic">' + icon('lock', { size: 24, stroke: 2 }) + '</span><h4>로그인 후 기록을 남길 수 있어요</h4>'
     + '<p>몸 상태 기록·오늘의 운동·자가 측정 결과는 로그인한 계정에만 보여드려요. 로그인하지 않은 상태에서는 기본값이나 이 기기에 남은 이전 기록을 표시하지 않아요.</p>'
     + '<div class="lk-btns"><button class="btn soft" type="button" data-act="login">로그인하기</button></div></div>'
     + '</div>';
@@ -108,7 +108,7 @@ function selfLogSection(ctx) {
   return `<div class="sec" id="selfLogBox">
     <div class="sec-head"><div><h3>몸 상태 기록</h3><p>그날 느낀 불편함과 움직임을 가볍게 남겨요</p></div><span class="badge">이 기기에 저장</span></div>
     <div class="card sl-card">
-      <p class="sl-safety" id="slSafetyTop" style="margin:0 0 10px">기록 전 통증·어지러움·호흡곤란·가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="slSafetyTop" style="margin:0 0 10px">기록 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요.</p>
       <div class="sl-date">
         <button class="sl-nav" type="button" data-act="sl-prev" aria-label="이전 날">${icon('chev-left', { size: 18, stroke: 2 })}</button>
         <div class="sl-day"><b>${dayLabel}</b><span>${rel}${has ? ' · 기록 있음' : ' · 아직 기록 없음'}</span></div>
@@ -171,7 +171,7 @@ function recordsSection(ctx) {
 
   if (!logged) {
     /* v167 — 게스트·미연결 카카오 잠금 문구를 한 기준으로 통일 */
-    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card" style="padding:20px"><h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인하면 선생님 기록을 볼 수 있어요'}</h4><p>선생님이 남긴 방문 운동 일지·컨디션 기록·운동 목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ''}</p><div class="lk-btns"><button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button></div></div></div>`;
+    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card"><span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span><h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인 후 선생님 기록을 볼 수 있어요'}</h4><p>선생님이 남긴 방문 운동 일지·컨디션 기록·운동 목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ''}</p><div class="lk-btns"><button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button></div></div></div>`;
   }
 
   let note = '';
@@ -310,8 +310,9 @@ function scheduleHtml(ctx) {
   if (!u.loggedIn) {
     const kk = u.kakaoGuest;
     return `<div class="sec" id="manageSchedule">
-      <div class="locked-card" id="manageGuestLock" style="padding:22px 18px">
-        <h4>${kk ? '휴대폰 번호를 연결하면 방문 일정을 볼 수 있어요' : '로그인하면 방문 일정을 한눈에 볼 수 있어요'}</h4>
+      <div class="locked-card" id="manageGuestLock">
+        <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+        <h4>${kk ? '휴대폰 번호를 연결하면 방문 일정을 볼 수 있어요' : '로그인 후 방문 일정을 볼 수 있어요'}</h4>
         <p>다음 방문 날짜·시간·선생님과 예약 상태를 확인하고, 일정 변경·예약 취소까지 이 화면에서 바로 할 수 있어요.</p>
         <div class="lk-btns">
           <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
@@ -425,6 +426,36 @@ function scheduleHtml(ctx) {
 
 function logsHtml(ctx) {
   const loggedIn = ctx.user().loggedIn;
+  /* v180 — 게스트에게는 로그인 안내를 한 번만 깔끔하게 보여준다(중복 카드·안전 안내로 3화면 늘어나던 것 축소) */
+  if (!loggedIn) {
+    const kk = ctx.user().kakaoGuest;
+    return `<div id="recBody">
+      <div class="rec-hero" style="padding-bottom:4px">
+        <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
+        <h2>운동의 변화,<br>기록으로 확인하세요</h2>
+      </div>
+      <div class="pad" style="padding-top:16px">
+        <div class="locked-card" id="guestRecordsLock">
+          <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+          <h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인 후 기록을 볼 수 있어요'}</h4>
+          <p>선생님이 남긴 방문 운동 일지·컨디션 기록·목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ' 예시나 가짜 기록은 보여드리지 않아요.'}</p>
+          <div class="lk-btns">
+            <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
+            <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 먼저 보기</button>
+          </div>
+        </div>
+        <details class="rec-guide-details" id="guestLogsGuideMore" style="margin-top:14px">
+          <summary>기록은 이렇게 쌓여요</summary>
+          <div class="timeline" style="padding-top:14px">
+            ${tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')}
+            ${tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')}
+            ${tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
+            ${tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')}
+          </div>
+        </details>
+      </div>
+    </div>`;
+  }
   /* v173 — 예약 타임라인은 로그인한 계정의 화면에만 보여준다(게스트·번호 미연결 카카오에는 이전 예약 정보를 남기지 않는다) */
   const bookings = loggedIn ? (ctx.state.bookings || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
   const active = bookings.find((b) => b && b.id === ctx.state.reservation.id && (b.status === 'requested' || b.status === 'confirmed')) || null;
@@ -454,8 +485,10 @@ function logsHtml(ctx) {
     const canceled = bookings.filter((b) => b && (b.status === 'canceled' || b.status === 'noshow')).slice(0, 3);
     canceled.forEach((b) => items.push(tl('', 'info', b.status === 'noshow' ? '노쇼 처리' : '예약 취소', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
     if (!doneShown.length) items.push(tl('', 'activity', '방문 운동 일지', '방문이 끝나면 선생님이 남기는 운동 일지가 여기에 쌓여요.', ''));
-    items.push(tl('', 'users', '보호자 리포트', doneShown.length || (t.fall || t.chair)
-      ? `지금까지 방문 ${doneShown.length}건 · 자가 측정 ${(t.history || []).length || (t.fall || t.chair ? 1 : 0)}회 기록을 리포트로 공유할 수 있어요.`
+    const doneTotal = completed.length;
+    const measureCount = ((t.history || []).filter((x) => x && (x.kind === 'fall' || x.kind === 'chair')).length) || ((t.fall || t.chair) ? 1 : 0);
+    items.push(tl('', 'users', '보호자 리포트', doneTotal || measureCount
+      ? `지금까지 방문 ${doneTotal}건 · 자가 측정 ${measureCount}회 기록을 리포트로 가족과 공유할 수 있어요.`
       : '컨디션 변화 리포트를 가족과 공유할 수 있어요.', ''));
 
     body = `<div class="card" style="padding:22px 20px 6px"><div class="timeline">${items.join('')}</div></div>`
@@ -496,13 +529,13 @@ function logsHtml(ctx) {
     ${loggedIn ? todaySection(ctx) : ''}
     ${loggedIn ? `<div class="sec">
       <div class="sec-head"><div><h3>내 자가 측정</h3><p>홈에서 측정한 결과가 여기에 쌓여요</p></div></div>
-      <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·어지러움·호흡곤란이 있으면 즉시 중단하고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 즉시 중단하고, 응급 시 119에 연락하세요.</p>
       <div class="metric-row">
         <button class="metric" type="button" data-act="fall"><span>낙상 위험 체크</span><b>${t.fall || '아직 측정 전'}</b><small>지금 측정하기</small></button>
         <button class="metric" type="button" data-act="chair"><span>30초 의자 일어나기</span><b>${t.chair || '아직 측정 전'}</b><small>지금 측정하기</small></button>
       </div>
       ${hist}
-      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·어지러움·호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
+      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·<wbr>어지러움·<wbr>호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
     </div>` : ''}
   </div>`;
 }

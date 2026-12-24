@@ -323,7 +323,17 @@ export const PAYS = [
 ];
 
 // 상담 문의 유형 · 통화 희망 시간
-export const INQ_TYPES = ['첫 방문 평가', '가격·이용권', '지역·예약 가능 여부', '선생님 관련', '일정 변경·취소', '환불 신청', '기타'];
+export const INQ_TYPES = ['첫 방문 평가', '가격·이용권', '지역·방문 가능 여부', '선생님 관련', '일정 변경·취소', '환불 신청', '기타'];
+
+/* v180 — 가격 버튼(홈 가격표 · 히어로 · 이용권 · 상세 · 예약)에서 상담으로 이어질 때 선택한 상품·금액 맥락을 잃지 않는다 */
+export const CONSULT_PLAN_LABEL = (id) => {
+  if (id === 'eval') return '첫 방문 평가(40분 무료)';
+  if (id === 'once') return `방문 재활 1회(${won(BRAND.price)}원)`;
+  if (id === 'pack') return `10회 이용권(${won(BRAND.pack10)}원 · 회당 ${won(BRAND.price)}원)`;
+  if (id === 'pass') return '이용권 사용 예약';
+  return '';
+};
+export const consultTypeForPlan = (id) => (id === 'eval' || !id ? '첫 방문 평가' : '가격·이용권');
 export const INQ_TIMES = ['아무 때나 괜찮아요', '오전이 좋아요', '오후가 좋아요', '저녁이 좋아요'];
 
 // 알림 설정 (기기 저장 · ops.html 알림함과 같은 기준)
