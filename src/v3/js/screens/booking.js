@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf, monthCalendarHTML } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -66,20 +66,46 @@ function dateStateOf(partnerId, iso) {
   return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
 }
 
-function dateRowHTML(b, ctx) {
-  let html = '';
-  for (let i = 0; i < 10; i += 1) {
-    const iso = ctx.isoOf(i);
-    const d = dateAtIso(iso);
-    const st = dateStateOf(b.partnerId, iso);
-    const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-    const off = st.disabled ? ' off' : '';
-    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
-    html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-      + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${st.label}</span></button>`;
-  }
-  return html;
+/* v177 — 예약 날짜 선택: 가로 날짜 줄 → 월간 달력 (이전 달·다음 달·오늘 · 일~토 7열 · 범례)
+   · 공휴일: 호박색 '공휴일' 표시만 남기고 예약 가능 상태 유지(프리랜서 자율 · 일괄 차단 안 함)
+   · 선생님 개별 휴무 요일 · 지난 날 · 마감: 회색 비활성 */
+const CAL_LEGEND = [
+  { cls: 'is-sel', label: '선택' },
+  { cls: 'is-open', label: '예약 가능' },
+  { cls: 'is-offbg', label: '휴무' },
+  { cls: 'is-hol', label: '공휴일' },
+];
+function calYmOfBooking(b) {
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(b.calYM || '')) ? String(b.calYM)
+    : (b.dateIso && /^\d{4}-\d{2}/.test(b.dateIso) ? b.dateIso.slice(0, 7) : store.isoToday().slice(0, 7));
+}
+function bookingCalHTML(b, ctx) {
+  const ym = calYmOfBooking(b);
+  const y = Number(ym.slice(0, 4));
+  const m = Number(ym.slice(5, 7)) - 1;
+  return monthCalendarHTML({
+    y, m, today: store.isoToday(), selected: b.dateIso || '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력',
+    legend: CAL_LEGEND,
+    cellOf: (iso, d) => {
+      const st = dateStateOf(b.partnerId, iso);
+      const cls = st.key === 'open' ? 'is-open' : (st.disabled ? 'is-off' : '');
+      const tag = st.holiday ? '공휴일' : (st.key === 'full' ? '마감' : '');
+      return {
+        disabled: st.disabled, cls, state: st.key, holiday: st.holiday || '',
+        dots: st.key === 'open' ? ['is-open'] : [],
+        tag, tagCls: st.holiday ? 'is-hol' : 'is-tag-off',
+        aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`,
+      };
+    },
+  });
+}
+function pickedDateHTML(b) {
+  if (!b.dateIso) return '<p class="mcal-picked" id="bookCalPicked">날짜를 골라 주세요</p>';
+  const d = dateAtIso(b.dateIso);
+  if (!d) return '';
+  const hol = holidayNameOf(b.dateIso);
+  const label = `${d.getMonth() + 1}월 ${d.getDate()}일 (${DAY_KO[d.getDay()]})${hol ? ` · ${hol}` : ''}`;
+  return `<p class="mcal-picked" id="bookCalPicked">고른 날짜 <b>${label}</b>${b.time ? ` · ${b.time}` : ''}</p>`;
 }
 
 function timeGridHTML(b) {
@@ -304,10 +330,10 @@ export function html(ctx) {
       <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
     </div>
-    <div class="book-card">
+    <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
-      <p class="hint">선생님이 가능한 요일만 열려 있어요.</p>
-      <div class="date-row" id="dateRow" role="group" aria-label="날짜 선택">${dateRowHTML(b, ctx)}</div>
+      <p class="hint">선생님이 가능한 요일만 열려 있어요. 공휴일도 선생님이 가능한 날이면 예약할 수 있어요.</p>
+      <div id="dateRow" role="group" aria-label="날짜 선택">${bookingCalHTML(b, ctx)}${pickedDateHTML(b)}</div>
       <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택">${timeGridHTML(b)}</div>
     </div>
   </div>`;
@@ -531,6 +557,15 @@ export function mount(el, ctx) {
     const bar = document.querySelector('#fixed .cta-bar');
     if (bar) { bar.innerHTML = ctaHTML(ctx); bindNext(); }
   };
+  /* v177 — 예약 날짜 달력만 다시 그린다(월 이동·날짜 선택 때 화면 스크롤 유지) */
+  const refreshCal = () => {
+    const host = el.querySelector('#dateRow');
+    if (host) host.innerHTML = bookingCalHTML(b, ctx) + pickedDateHTML(b);
+    const tg = el.querySelector('#timeGrid');
+    if (tg) tg.innerHTML = timeGridHTML(b);
+    saveDraft();
+    syncCta();
+  };
 
   const bindNext = () => {
     const btn = document.querySelector('#bookNext');
@@ -686,19 +721,36 @@ export function mount(el, ctx) {
       el.querySelectorAll('[data-addr-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === addrPick)));
       return;
     }
-    const dateBtn = e.target.closest('#dateRow .date-pick');
-    if (dateBtn && !dateBtn.disabled && dateBtn.getAttribute('aria-disabled') !== 'true' && !dateBtn.classList.contains('off')) {
-      b.dateIso = dateBtn.dataset.iso; b.time = null;
-      el.querySelectorAll('#dateRow .date-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === dateBtn)));
-      const tg = el.querySelector('#timeGrid');
-      if (tg) tg.innerHTML = timeGridHTML(b);
-      saveDraft();
-      syncCta();
+    const mcalEl = e.target.closest('[data-mcal-ns="book"]');
+    if (mcalEl) {
+      if (mcalEl.disabled) return;
+      if (mcalEl.hasAttribute('data-mcal-nav')) {
+        const [cy, cm] = calYmOfBooking(b).split('-').map(Number);
+        const nd = new Date(cy, cm - 1 + (Number(mcalEl.getAttribute('data-mcal-nav')) || 0), 1);
+        b.calYM = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+        ctx.save();
+        refreshCal();
+        return;
+      }
+      if (mcalEl.hasAttribute('data-mcal-today')) {
+        const today = store.isoToday();
+        b.calYM = today.slice(0, 7);
+        if (!dateStateOf(b.partnerId, today).disabled) { b.dateIso = today; b.time = null; }
+        refreshCal();
+        return;
+      }
+      const dIso = mcalEl.getAttribute('data-mcal-day');
+      if (dIso && !mcalEl.disabled && mcalEl.getAttribute('aria-disabled') !== 'true') {
+        b.dateIso = dIso; b.time = null; b.calYM = dIso.slice(0, 7);
+        refreshCal();
+      }
       return;
     }
     const timeBtn = e.target.closest('#timeGrid .time-pick');
     if (timeBtn && !timeBtn.disabled) {
       b.time = timeBtn.dataset.time;
+      const host = el.querySelector('#dateRow');
+      if (host) host.innerHTML = bookingCalHTML(b, ctx) + pickedDateHTML(b);
       el.querySelectorAll('#timeGrid .time-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === timeBtn)));
       saveDraft();
       syncCta();

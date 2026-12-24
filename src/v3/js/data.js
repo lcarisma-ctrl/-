@@ -208,8 +208,80 @@ export const KR_HOLIDAYS = {
   '2027-12-25': '성탄절', '2027-12-27': '성탄절 대체공휴일',
 };
 export const holidayNameOf = (iso) => KR_HOLIDAYS[String(iso || '').slice(0, 10)] || '';
+/* v177 — 달력 칸에 들어가는 짧은 공휴일 이름 (4글자 안 · '성탄절'·'설날' 등) */
+export const holidayShortOf = (iso) => {
+  const h = holidayNameOf(iso);
+  if (!h) return '';
+  return h.replace(/ 대체공휴일$/, '').replace(/ 연휴$/, '').replace('부처님오신날', '부처님').slice(0, 4);
+};
 
 export const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+/* v177 — 월간 달력 공통 마크업 (관리 일정 · 예약 날짜 선택 · 일정 변경 시트)
+   o = { y, m(0~11), today, selected, ns, id, titleId, ariaLabel, legend:[{cls,label}],
+         cellOf(iso, date) -> { disabled, cls, dots:[class], tag, tagCls, state, holiday, aria, attrs } }
+   이전 달·다음 달·오늘 버튼과 일~토 7열 월간 그리드를 그린다. 클릭·월 이동은 각 화면이
+   [data-mcal-ns] 와 [data-mcal-nav] · [data-mcal-today] · [data-mcal-day] 로 처리한다. */
+export function monthCalendarHTML(o) {
+  const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const y = Number(o.y);
+  const m = Number(o.m);
+  const p2 = (n) => (n < 10 ? '0' : '') + n;
+  const ns = escA(o.ns || 'mcal');
+  const today = o.today || '';
+  const sel = o.selected || '';
+  const cellOf = o.cellOf || (() => ({}));
+  const first = new Date(y, m, 1).getDay();
+  const dim = new Date(y, m + 1, 0).getDate();
+  const rows = Math.ceil((first + dim) / 7);
+  let h = `<div class="mcal" id="${escA(o.id || 'mcal')}" data-mcal-ns="${ns}" data-ym="${y}-${p2(m + 1)}">`;
+  h += '<div class="mcal-head">'
+    + `<button class="mcal-nav" type="button" data-mcal-nav="-1" data-mcal-ns="${ns}" aria-label="이전 달">‹</button>`
+    + `<b class="mcal-title" id="${escA(o.titleId || 'mcalTitle')}" aria-live="polite">${y}년 ${m + 1}월</b>`
+    + `<button class="mcal-nav" type="button" data-mcal-nav="1" data-mcal-ns="${ns}" aria-label="다음 달">›</button>`
+    + `<button class="mcal-todaybtn" type="button" data-mcal-today data-mcal-ns="${ns}">오늘</button>`
+    + '</div>';
+  h += '<div class="mcal-week" aria-hidden="true"><span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="is-sat">토</span></div>';
+  h += `<div class="mcal-grid" role="grid" aria-label="${escA(o.ariaLabel || `${y}년 ${m + 1}월 달력`)}">`;
+  for (let r = 0; r < rows; r += 1) {
+    h += '<div class="mcal-row" role="row">';
+    for (let c = 0; c < 7; c += 1) {
+      const idx = r * 7 + c;
+      const day = idx - first + 1;
+      if (day < 1 || day > dim) { h += '<div class="mcal-cell is-out" role="gridcell" aria-disabled="true"></div>'; continue; }
+      const iso = `${y}-${p2(m + 1)}-${p2(day)}`;
+      const d = new Date(y, m, day);
+      const st = cellOf(iso, d) || {};
+      const disabled = !!st.disabled;
+      const cls = ['mcal-cell'];
+      if (c === 0) cls.push('is-sun');
+      if (c === 6) cls.push('is-sat');
+      if (iso === today) cls.push('is-today');
+      if (iso === sel) cls.push('is-sel');
+      if (st.cls) cls.push(st.cls);
+      if (disabled) cls.push('is-disabled');
+      const attrBits = [];
+      if (st.state) attrBits.push(`data-state="${escA(st.state)}"`);
+      if (st.holiday) attrBits.push(`data-holiday="${escA(st.holiday)}"`);
+      if (st.attrs) Object.keys(st.attrs).forEach((k) => attrBits.push(`${escA(k)}="${escA(st.attrs[k])}"`));
+      const dots = (st.dots || []).map((x) => `<i class="${escA(x)}"></i>`).join('');
+      h += `<button class="${cls.join(' ')}" type="button" role="gridcell" data-mcal-day="${iso}" data-mcal-ns="${ns}"`
+        + ` aria-pressed="${iso === sel}" aria-label="${escA(st.aria || `${m + 1}월 ${day}일`)}"`
+        + `${disabled ? ' disabled aria-disabled="true"' : ''}${attrBits.length ? ' ' + attrBits.join(' ') : ''}>`
+        + `<span class="mcal-num">${day}</span>`
+        + `<span class="mcal-dots" aria-hidden="true">${dots}</span>`
+        + (st.tag ? `<span class="mcal-tag${st.tagCls ? ' ' + escA(st.tagCls) : ''}" aria-hidden="true">${escA(st.tag)}</span>` : '')
+        + '</button>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  if (o.legend && o.legend.length) {
+    h += '<div class="mcal-legend">' + o.legend.map((x) => `<span><i class="mcal-key ${escA(x.cls || '')}"></i>${escA(x.label)}</span>`).join('') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
 export const daysLabel = (days) => days.map((d) => DAY_KO[d]).join('·');
 
 // 필터 칩 옵션 — 성별·경력·요일·시간대 (성별·경력 값은 검증 후 공개)

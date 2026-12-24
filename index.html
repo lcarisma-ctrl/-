@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v176">
+  <meta name="app-version" content="v177">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1030,6 +1030,61 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 .screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
 
 /* ==========================================================================
+   v177 — 월간 달력 (관리 > 일정 · 예약 날짜 선택 · 일정 변경 시트)
+   · 이전 달/다음 달/오늘 · 일~토 7열 · 오늘 테두리 · 선택 파랑 채움
+   · 상태 점(예정·확정 파랑 / 완료 초록 / 취소 회색) · 공휴일 호박색 라벨(차단하지 않음)
+   · 360px에서도 셀 44px 이상 터치 타깃 (가로 넘침 0)
+   ========================================================================== */
+.mcal{margin:0 -8px}
+.mcal-head{display:flex;align-items:center;gap:2px;margin-bottom:4px}
+.mcal-nav{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;font-size:1.5rem;line-height:1;font-weight:700;color:var(--ink-2)}
+.mcal-nav:active{background:var(--surface-2)}
+.mcal-title{flex:1;min-width:0;text-align:center;font-size:1rem;font-weight:800;color:var(--ink-title);letter-spacing:-.02em;white-space:nowrap}
+.mcal-todaybtn{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong,var(--line));background:var(--surface);font-size:0.75rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.mcal-week,.mcal-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:2px}
+.mcal-week span{text-align:center;font-size:0.6875rem;font-weight:700;color:var(--sub);padding:2px 0}
+.mcal-week .is-sun,.mcal-cell.is-sun .mcal-num{color:var(--red)}
+.mcal-week .is-sat,.mcal-cell.is-sat .mcal-num{color:var(--blue-d)}
+.mcal-grid{display:flex;flex-direction:column;row-gap:3px}
+.mcal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:44px;min-height:46px;padding:5px 0 4px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--ink-title);transition:background .14s,border-color .14s,color .14s}
+.mcal-cell.is-out{min-width:0;border:0;pointer-events:none}
+.mcal-num{font-size:0.875rem;font-weight:700;line-height:1.15}
+.mcal-dots{display:flex;gap:3px;height:6px;align-items:center}
+.mcal-dots i{display:block;width:5px;height:5px;border-radius:50%}
+.mcal-dots i.is-up{background:var(--blue)}
+.mcal-dots i.is-done{background:var(--green)}
+.mcal-dots i.is-off{background:#B0B8C1}
+.mcal-dots i.is-open{background:var(--green)}
+.mcal-tag{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.5625rem;font-weight:700;line-height:1.2;color:#B45309}
+.mcal-tag.is-tag-off{color:var(--date-off-ink)}
+.mcal-cell.is-off,.mcal-cell.is-disabled{background:var(--date-off-bg);color:var(--date-off-ink);cursor:not-allowed}
+.mcal-cell.is-disabled .mcal-num,.mcal-cell.is-disabled.is-sun .mcal-num,.mcal-cell.is-disabled.is-sat .mcal-num{color:var(--date-off-ink)}
+.mcal-cell.is-today{border-color:var(--blue)}
+.mcal-cell.is-sel{background:var(--blue);border-color:var(--blue)}
+.mcal-cell.is-sel .mcal-num{color:#fff}
+.mcal-cell.is-sel .mcal-dots i{background:#fff}
+.mcal-cell.is-sel .mcal-tag{color:#FFE7B3}
+.mcal-cell:focus-visible{outline:2px solid var(--blue-ink);outline-offset:1px}
+.mcal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;margin:7px 0 0;font-size:0.6875rem;font-weight:600;color:var(--sub)}
+.mcal-legend span{display:inline-flex;align-items:center;gap:4px}
+.mcal-key{display:inline-block;width:9px;height:9px;border-radius:3px}
+.mcal-key.is-up{background:var(--blue);border-radius:50%}
+.mcal-key.is-done{background:var(--green);border-radius:50%}
+.mcal-key.is-off{background:#B0B8C1;border-radius:50%}
+.mcal-key.is-open{background:var(--green);border-radius:50%}
+.mcal-key.is-offbg{background:var(--date-off-bg);border:1px solid var(--date-off-line)}
+.mcal-key.is-hol{background:var(--amber-3,#F59E0B);border-radius:50%}
+.mcal-key.is-sel{background:var(--blue)}
+.mcal-picked{margin:8px 0 0;font-size:0.8125rem;font-weight:600;color:var(--sub);text-align:center}
+.mcal-picked b{color:var(--blue-d);font-weight:800}
+.mcal-card{padding:8px 6px 9px;margin-bottom:12px}
+/* 예약 날짜 카드 — 360px에서도 7열 셀이 44px 이상 되도록 좌우 여백을 줄인다 */
+.book-card.is-cal{margin-left:-12px;margin-right:-12px;padding-left:10px;padding-right:10px}
+.sheet-body .mcal{margin:0 -6px}
+@media (max-width:374px){.book-card.is-cal{padding-left:8px;padding-right:8px}}
+@media (max-width:344px){.mcal-cell{min-width:0}}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -1744,8 +1799,80 @@ const KR_HOLIDAYS = {
   '2027-12-25': '성탄절', '2027-12-27': '성탄절 대체공휴일',
 };
 const holidayNameOf = (iso) => KR_HOLIDAYS[String(iso || '').slice(0, 10)] || '';
+/* v177 — 달력 칸에 들어가는 짧은 공휴일 이름 (4글자 안 · '성탄절'·'설날' 등) */
+const holidayShortOf = (iso) => {
+  const h = holidayNameOf(iso);
+  if (!h) return '';
+  return h.replace(/ 대체공휴일$/, '').replace(/ 연휴$/, '').replace('부처님오신날', '부처님').slice(0, 4);
+};
 
 const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+/* v177 — 월간 달력 공통 마크업 (관리 일정 · 예약 날짜 선택 · 일정 변경 시트)
+   o = { y, m(0~11), today, selected, ns, id, titleId, ariaLabel, legend:[{cls,label}],
+         cellOf(iso, date) -> { disabled, cls, dots:[class], tag, tagCls, state, holiday, aria, attrs } }
+   이전 달·다음 달·오늘 버튼과 일~토 7열 월간 그리드를 그린다. 클릭·월 이동은 각 화면이
+   [data-mcal-ns] 와 [data-mcal-nav] · [data-mcal-today] · [data-mcal-day] 로 처리한다. */
+function monthCalendarHTML(o) {
+  const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const y = Number(o.y);
+  const m = Number(o.m);
+  const p2 = (n) => (n < 10 ? '0' : '') + n;
+  const ns = escA(o.ns || 'mcal');
+  const today = o.today || '';
+  const sel = o.selected || '';
+  const cellOf = o.cellOf || (() => ({}));
+  const first = new Date(y, m, 1).getDay();
+  const dim = new Date(y, m + 1, 0).getDate();
+  const rows = Math.ceil((first + dim) / 7);
+  let h = `<div class="mcal" id="${escA(o.id || 'mcal')}" data-mcal-ns="${ns}" data-ym="${y}-${p2(m + 1)}">`;
+  h += '<div class="mcal-head">'
+    + `<button class="mcal-nav" type="button" data-mcal-nav="-1" data-mcal-ns="${ns}" aria-label="이전 달">‹</button>`
+    + `<b class="mcal-title" id="${escA(o.titleId || 'mcalTitle')}" aria-live="polite">${y}년 ${m + 1}월</b>`
+    + `<button class="mcal-nav" type="button" data-mcal-nav="1" data-mcal-ns="${ns}" aria-label="다음 달">›</button>`
+    + `<button class="mcal-todaybtn" type="button" data-mcal-today data-mcal-ns="${ns}">오늘</button>`
+    + '</div>';
+  h += '<div class="mcal-week" aria-hidden="true"><span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="is-sat">토</span></div>';
+  h += `<div class="mcal-grid" role="grid" aria-label="${escA(o.ariaLabel || `${y}년 ${m + 1}월 달력`)}">`;
+  for (let r = 0; r < rows; r += 1) {
+    h += '<div class="mcal-row" role="row">';
+    for (let c = 0; c < 7; c += 1) {
+      const idx = r * 7 + c;
+      const day = idx - first + 1;
+      if (day < 1 || day > dim) { h += '<div class="mcal-cell is-out" role="gridcell" aria-disabled="true"></div>'; continue; }
+      const iso = `${y}-${p2(m + 1)}-${p2(day)}`;
+      const d = new Date(y, m, day);
+      const st = cellOf(iso, d) || {};
+      const disabled = !!st.disabled;
+      const cls = ['mcal-cell'];
+      if (c === 0) cls.push('is-sun');
+      if (c === 6) cls.push('is-sat');
+      if (iso === today) cls.push('is-today');
+      if (iso === sel) cls.push('is-sel');
+      if (st.cls) cls.push(st.cls);
+      if (disabled) cls.push('is-disabled');
+      const attrBits = [];
+      if (st.state) attrBits.push(`data-state="${escA(st.state)}"`);
+      if (st.holiday) attrBits.push(`data-holiday="${escA(st.holiday)}"`);
+      if (st.attrs) Object.keys(st.attrs).forEach((k) => attrBits.push(`${escA(k)}="${escA(st.attrs[k])}"`));
+      const dots = (st.dots || []).map((x) => `<i class="${escA(x)}"></i>`).join('');
+      h += `<button class="${cls.join(' ')}" type="button" role="gridcell" data-mcal-day="${iso}" data-mcal-ns="${ns}"`
+        + ` aria-pressed="${iso === sel}" aria-label="${escA(st.aria || `${m + 1}월 ${day}일`)}"`
+        + `${disabled ? ' disabled aria-disabled="true"' : ''}${attrBits.length ? ' ' + attrBits.join(' ') : ''}>`
+        + `<span class="mcal-num">${day}</span>`
+        + `<span class="mcal-dots" aria-hidden="true">${dots}</span>`
+        + (st.tag ? `<span class="mcal-tag${st.tagCls ? ' ' + escA(st.tagCls) : ''}" aria-hidden="true">${escA(st.tag)}</span>` : '')
+        + '</button>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  if (o.legend && o.legend.length) {
+    h += '<div class="mcal-legend">' + o.legend.map((x) => `<span><i class="mcal-key ${escA(x.cls || '')}"></i>${escA(x.label)}</span>`).join('') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
 const daysLabel = (days) => days.map((d) => DAY_KO[d]).join('·');
 
 // 필터 칩 옵션 — 성별·경력·요일·시간대 (성별·경력 값은 검증 후 공개)
@@ -1975,7 +2102,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, partnerSearchText, matchPartner, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, partnerSearchText, matchPartner, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -2580,6 +2707,9 @@ function saveV3State(state) {
       visitTrack: state.visitTrack || [],
       /* v175 — 관리 탭 세그먼트(일정 | 기록) */
       manageTab: state.manageTab === 'logs' ? 'logs' : 'schedule',
+      /* v177 — 관리 > 일정 월간 달력에서 보던 달·고른 날짜 */
+      manageCal: state.manageCal || '',
+      manageCalDate: state.manageCalDate || '',
       /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모)과 보고 있던 날짜 */
       selfLogs: state.selfLogs || {},
       recDate: state.recDate || '',
@@ -3040,7 +3170,7 @@ return { live, reviewsForTeacher, reviewSummaryOf, loadReviews, loadRecords, loa
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -4018,21 +4148,26 @@ function openReschedule(ctx, bk0) {
   }
   let tm = bk.time || '';
   let busy = false;
-
-  function dateRow() {
-    let html = '';
-    for (let i = 0; i < 10; i += 1) {
-      const dIso = ctx.isoOf(i);
-      const d = store.dateFromIso(dIso);
-      const st = dateStateOf(dIso, d);
-      const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-      const off = st.disabled ? ' off' : '';
-      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
-      html += `<button class="date-pick${cls}${off}" type="button" data-iso="${dIso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && iso === dIso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-        + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
-        + `<span class="avail">${st.label}</span></button>`;
-    }
-    return html;
+  /* v177 — 일정 변경도 예약 화면과 같은 월간 달력(이전·다음 달·오늘 · 일~토 7열 · 범례)을 쓴다 */
+  let calYm = (iso && /^\d{4}-\d{2}/.test(iso)) ? iso.slice(0, 7) : store.isoToday().slice(0, 7);
+  function calHtml() {
+    const y = Number(calYm.slice(0, 4));
+    const m = Number(calYm.slice(5, 7)) - 1;
+    return monthCalendarHTML({
+      y, m, today: store.isoToday(), selected: iso || '', ns: 'rsch', id: 'rsMcal', titleId: 'rsCalTitle', ariaLabel: '일정 변경 날짜 월간 달력',
+      legend: [{ cls: 'is-sel', label: '선택' }, { cls: 'is-open', label: '예약 가능' }, { cls: 'is-offbg', label: '휴무' }, { cls: 'is-hol', label: '공휴일' }],
+      cellOf: (dIso, d) => {
+        const st = dateStateOf(dIso, d);
+        const cls = st.key === 'open' ? 'is-open' : (st.disabled ? 'is-off' : '');
+        const tag = st.holiday ? '공휴일' : (st.key === 'full' ? '마감' : '');
+        return {
+          disabled: st.disabled, cls, state: st.key, holiday: st.holiday || '',
+          dots: st.key === 'open' ? ['is-open'] : [],
+          tag, tagCls: st.holiday ? 'is-hol' : 'is-tag-off',
+          aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`,
+        };
+      },
+    });
   }
   function timeGrid() {
     if (!iso) return '<p class="notice" style="grid-column:1/-1">날짜를 먼저 골라 주세요.</p>';
@@ -4047,13 +4182,29 @@ function openReschedule(ctx, bk0) {
       + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${p.name}</span></div>`
       + `<div class="row"><span class="k">지금 일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div></div>`
       + '<p class="flabel" style="margin:4px 0 8px">날짜</p>'
-      + `<div class="date-row" id="rsDateRow" role="group" aria-label="날짜 선택">${dateRow()}</div>`
+      + `<div id="rsDateRow" role="group" aria-label="날짜 선택">${calHtml()}</div>`
+      + (iso ? `<p class="mcal-picked">고른 날짜 <b>${ctx.dateLabelIso(iso)}</b></p>` : '')
       + '<p class="flabel" style="margin:14px 0 8px">시간</p>'
       + `<div class="time-grid" id="rsTimeGrid" role="group" aria-label="시간 선택">${timeGrid()}</div>`
       + `<button class="btn" type="button" id="rsSubmit" style="margin-top:16px" ${iso && tm && !busy ? '' : 'disabled'}>${busy ? '변경 요청 보내는 중…' : '이 일정으로 변경 요청'}</button>`);
-    bodyEl.querySelectorAll('#rsDateRow .date-pick').forEach((btn) => btn.addEventListener('click', () => {
+    bodyEl.querySelectorAll('#rsDateRow [data-mcal-ns="rsch"]').forEach((btn) => btn.addEventListener('click', () => {
       if (btn.disabled) return;
-      iso = btn.dataset.iso; tm = ''; draw();
+      if (btn.hasAttribute('data-mcal-nav')) {
+        const [cy, cm] = calYm.split('-').map(Number);
+        const nd = new Date(cy, cm - 1 + (Number(btn.getAttribute('data-mcal-nav')) || 0), 1);
+        calYm = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+        draw();
+        return;
+      }
+      if (btn.hasAttribute('data-mcal-today')) {
+        const today = store.isoToday();
+        calYm = today.slice(0, 7);
+        if (!dateStateOf(today, store.dateFromIso(today)).disabled) { iso = today; tm = ''; }
+        draw();
+        return;
+      }
+      const dIso = btn.getAttribute('data-mcal-day');
+      if (dIso) { iso = dIso; tm = ''; calYm = dIso.slice(0, 7); draw(); }
     }));
     bodyEl.querySelectorAll('#rsTimeGrid .time-pick').forEach((btn) => btn.addEventListener('click', () => {
       if (btn.disabled) return;
@@ -5635,7 +5786,7 @@ return { title, html, mount };
 
 __def('screens/booking', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf } = __imp('data');
+const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf, monthCalendarHTML } = __imp('data');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
 const pay = __imp('core/pay');
@@ -5701,20 +5852,46 @@ function dateStateOf(partnerId, iso) {
   return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
 }
 
-function dateRowHTML(b, ctx) {
-  let html = '';
-  for (let i = 0; i < 10; i += 1) {
-    const iso = ctx.isoOf(i);
-    const d = dateAtIso(iso);
-    const st = dateStateOf(b.partnerId, iso);
-    const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-    const off = st.disabled ? ' off' : '';
-    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
-    html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-      + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${st.label}</span></button>`;
-  }
-  return html;
+/* v177 — 예약 날짜 선택: 가로 날짜 줄 → 월간 달력 (이전 달·다음 달·오늘 · 일~토 7열 · 범례)
+   · 공휴일: 호박색 '공휴일' 표시만 남기고 예약 가능 상태 유지(프리랜서 자율 · 일괄 차단 안 함)
+   · 선생님 개별 휴무 요일 · 지난 날 · 마감: 회색 비활성 */
+const CAL_LEGEND = [
+  { cls: 'is-sel', label: '선택' },
+  { cls: 'is-open', label: '예약 가능' },
+  { cls: 'is-offbg', label: '휴무' },
+  { cls: 'is-hol', label: '공휴일' },
+];
+function calYmOfBooking(b) {
+  return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(b.calYM || '')) ? String(b.calYM)
+    : (b.dateIso && /^\d{4}-\d{2}/.test(b.dateIso) ? b.dateIso.slice(0, 7) : store.isoToday().slice(0, 7));
+}
+function bookingCalHTML(b, ctx) {
+  const ym = calYmOfBooking(b);
+  const y = Number(ym.slice(0, 4));
+  const m = Number(ym.slice(5, 7)) - 1;
+  return monthCalendarHTML({
+    y, m, today: store.isoToday(), selected: b.dateIso || '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력',
+    legend: CAL_LEGEND,
+    cellOf: (iso, d) => {
+      const st = dateStateOf(b.partnerId, iso);
+      const cls = st.key === 'open' ? 'is-open' : (st.disabled ? 'is-off' : '');
+      const tag = st.holiday ? '공휴일' : (st.key === 'full' ? '마감' : '');
+      return {
+        disabled: st.disabled, cls, state: st.key, holiday: st.holiday || '',
+        dots: st.key === 'open' ? ['is-open'] : [],
+        tag, tagCls: st.holiday ? 'is-hol' : 'is-tag-off',
+        aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`,
+      };
+    },
+  });
+}
+function pickedDateHTML(b) {
+  if (!b.dateIso) return '<p class="mcal-picked" id="bookCalPicked">날짜를 골라 주세요</p>';
+  const d = dateAtIso(b.dateIso);
+  if (!d) return '';
+  const hol = holidayNameOf(b.dateIso);
+  const label = `${d.getMonth() + 1}월 ${d.getDate()}일 (${DAY_KO[d.getDay()]})${hol ? ` · ${hol}` : ''}`;
+  return `<p class="mcal-picked" id="bookCalPicked">고른 날짜 <b>${label}</b>${b.time ? ` · ${b.time}` : ''}</p>`;
 }
 
 function timeGridHTML(b) {
@@ -5939,10 +6116,10 @@ function html(ctx) {
       <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
     </div>
-    <div class="book-card">
+    <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
-      <p class="hint">선생님이 가능한 요일만 열려 있어요.</p>
-      <div class="date-row" id="dateRow" role="group" aria-label="날짜 선택">${dateRowHTML(b, ctx)}</div>
+      <p class="hint">선생님이 가능한 요일만 열려 있어요. 공휴일도 선생님이 가능한 날이면 예약할 수 있어요.</p>
+      <div id="dateRow" role="group" aria-label="날짜 선택">${bookingCalHTML(b, ctx)}${pickedDateHTML(b)}</div>
       <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택">${timeGridHTML(b)}</div>
     </div>
   </div>`;
@@ -6166,6 +6343,15 @@ function mount(el, ctx) {
     const bar = document.querySelector('#fixed .cta-bar');
     if (bar) { bar.innerHTML = ctaHTML(ctx); bindNext(); }
   };
+  /* v177 — 예약 날짜 달력만 다시 그린다(월 이동·날짜 선택 때 화면 스크롤 유지) */
+  const refreshCal = () => {
+    const host = el.querySelector('#dateRow');
+    if (host) host.innerHTML = bookingCalHTML(b, ctx) + pickedDateHTML(b);
+    const tg = el.querySelector('#timeGrid');
+    if (tg) tg.innerHTML = timeGridHTML(b);
+    saveDraft();
+    syncCta();
+  };
 
   const bindNext = () => {
     const btn = document.querySelector('#bookNext');
@@ -6321,19 +6507,36 @@ function mount(el, ctx) {
       el.querySelectorAll('[data-addr-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === addrPick)));
       return;
     }
-    const dateBtn = e.target.closest('#dateRow .date-pick');
-    if (dateBtn && !dateBtn.disabled && dateBtn.getAttribute('aria-disabled') !== 'true' && !dateBtn.classList.contains('off')) {
-      b.dateIso = dateBtn.dataset.iso; b.time = null;
-      el.querySelectorAll('#dateRow .date-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === dateBtn)));
-      const tg = el.querySelector('#timeGrid');
-      if (tg) tg.innerHTML = timeGridHTML(b);
-      saveDraft();
-      syncCta();
+    const mcalEl = e.target.closest('[data-mcal-ns="book"]');
+    if (mcalEl) {
+      if (mcalEl.disabled) return;
+      if (mcalEl.hasAttribute('data-mcal-nav')) {
+        const [cy, cm] = calYmOfBooking(b).split('-').map(Number);
+        const nd = new Date(cy, cm - 1 + (Number(mcalEl.getAttribute('data-mcal-nav')) || 0), 1);
+        b.calYM = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+        ctx.save();
+        refreshCal();
+        return;
+      }
+      if (mcalEl.hasAttribute('data-mcal-today')) {
+        const today = store.isoToday();
+        b.calYM = today.slice(0, 7);
+        if (!dateStateOf(b.partnerId, today).disabled) { b.dateIso = today; b.time = null; }
+        refreshCal();
+        return;
+      }
+      const dIso = mcalEl.getAttribute('data-mcal-day');
+      if (dIso && !mcalEl.disabled && mcalEl.getAttribute('aria-disabled') !== 'true') {
+        b.dateIso = dIso; b.time = null; b.calYM = dIso.slice(0, 7);
+        refreshCal();
+      }
       return;
     }
     const timeBtn = e.target.closest('#timeGrid .time-pick');
     if (timeBtn && !timeBtn.disabled) {
       b.time = timeBtn.dataset.time;
+      const host = el.querySelector('#dateRow');
+      if (host) host.innerHTML = bookingCalHTML(b, ctx) + pickedDateHTML(b);
       el.querySelectorAll('#timeGrid .time-pick').forEach((x) => x.setAttribute('aria-pressed', String(x === timeBtn)));
       saveDraft();
       syncCta();
@@ -6791,7 +6994,7 @@ return { title, html, mount };
 
 __def('screens/records', (function() {
 const { icon } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } = __imp('data');
+const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML } = __imp('data');
 const { sessionToken, sessionPhone } = __imp('core/auth');
 const { live, loadRecords } = __imp('core/live');
 const store = __imp('core/store');
@@ -7085,6 +7288,14 @@ function todaySection(ctx) {
    ========================================================================== */
 const MANAGE_STATUS_CLS = { requested: 'requested', confirmed: 'confirmed', canceled: 'none', completed: 'confirmed', noshow: 'none' };
 function manageTabOf(ctx) { return ctx.state.manageTab === 'logs' ? 'logs' : 'schedule'; }
+/* v177 — 관리 > 일정 월간 달력: 보이는 달(YYYY-MM) · 고른 날짜(YYYY-MM-DD) */
+function mcalYmOf(v) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || '')) ? String(v) : ''; }
+function mcalShiftYm(ym, n) {
+  const [y, m] = String(ym).split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+}
+function isIsoDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
 function managePill(b) {
   return `<span class="status-pill status-pill--${MANAGE_STATUS_CLS[b.status] || 'requested'}" data-status-pill="${b.status}"><i></i>${STATUS_KO[b.status] || b.status}</span>`;
 }
@@ -7151,13 +7362,58 @@ function scheduleHtml(ctx) {
     const bplan = ctx.plan(b.planId);
     return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${ctx.teacherLabel(bp)}</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
   }).join('');
+  /* v177 — 상단 월간 달력: 방문 있는 날 상태 점 · 공휴일 라벨(차단하지 않음) · 날짜 클릭 시 그날 일정 필터 카드 */
+  const todayIso = store.isoToday();
+  const todayYm = todayIso.slice(0, 7);
+  const calYm = mcalYmOf(ctx.state.manageCal) || todayYm;
+  const calSel = isIsoDate(ctx.state.manageCalDate) ? String(ctx.state.manageCalDate) : '';
+  const byDate = {};
+  list.forEach((b) => { const iso = String(b.dateIso || '').slice(0, 10); if (isIsoDate(iso)) (byDate[iso] || (byDate[iso] = [])).push(b); });
+  const calY = Number(calYm.slice(0, 4)); const calM = Number(calYm.slice(5, 7)) - 1;
+  const calHtml = monthCalendarHTML({
+    y: calY, m: calM, today: todayIso, selected: calSel, ns: 'manage', id: 'manageCal', titleId: 'manageCalTitle', ariaLabel: '방문 일정 월간 달력',
+    legend: [{ cls: 'is-up', label: '예정·확정' }, { cls: 'is-done', label: '완료' }, { cls: 'is-off', label: '취소·노쇼' }, { cls: 'is-hol', label: '공휴일' }],
+    cellOf: (iso, d) => {
+      const bs = byDate[iso] || [];
+      const hol = holidayNameOf(iso);
+      const dots = [];
+      if (bs.some((b) => b.status === 'requested' || b.status === 'confirmed')) dots.push('is-up');
+      if (bs.some((b) => b.status === 'completed')) dots.push('is-done');
+      if (bs.some((b) => b.status === 'canceled' || b.status === 'noshow')) dots.push('is-off');
+      const bits = [`${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일`];
+      if (hol) bits.push(`공휴일 ${hol}`);
+      bits.push(bs.length ? `방문 ${bs.length}건` : '방문 없음');
+      return { dots, cls: hol ? 'is-hol' : '', holiday: hol, state: bs.length ? 'has' : 'none', tag: hol ? holidayShortOf(iso) : '', tagCls: 'is-hol', aria: bits.join(', ') };
+    },
+  });
+  const calCard = `<div class="card mcal-card" id="manageCalCard">${calHtml}</div>`;
+  const selDate = calSel ? store.dateFromIso(calSel) : null;
+  const selHol = calSel ? holidayNameOf(calSel) : '';
+  const dayList = calSel ? (byDate[calSel] || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))) : [];
+  const dayCard = selDate ? `<div class="card" id="manageDayCard" style="padding:16px;margin-bottom:10px" aria-live="polite">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <p class="eyebrow" style="margin:0;font-size:.78125rem;font-weight:800;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
+        <button class="btn line sm" type="button" data-mcal-all style="width:auto;min-height:36px;padding:0 12px">전체 보기</button>
+      </div>
+      <p class="mini-note" style="margin:5px 0 0">${DAY_KO[selDate.getDay()]}요일${selHol ? ` · 공휴일 ${esc(selHol)} — 선생님이 가능하면 방문할 수 있어요` : ''}${dayList.length ? ` · ${dayList.length}건` : ''}</p>
+      ${dayList.length ? dayList.map((b) => {
+        const bp = ctx.partner(b.partnerId); const bplan = ctx.plan(b.planId);
+        const act = b.status === 'requested' || b.status === 'confirmed';
+        return `<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:13px 14px;margin-top:9px" data-manage-day-bk="${esc(b.id)}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}${b.time ? ` · ${esc(b.time)}` : ''}</b>${managePill(b)}</div>
+          <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+          ${act ? actions(b) : ''}
+        </div>`;
+      }).join('') : '<p class="mini-note" style="margin:8px 0 0">이 날은 방문 일정이 없어요.</p>'}
+    </div>` : '';
   return `<div class="sec" id="manageSchedule">
-    ${nextCard}${emptyCard}
+    ${calCard}
+    ${calSel ? dayCard : `${nextCard}${emptyCard}
     ${up.length ? `<div class="sec-head" style="margin-top:18px"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div>${upRows}` : ''}
     ${past.length ? `<div class="sec" id="managePast" style="margin-top:18px">
       <div class="sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div>
       <div class="card rows" style="padding:6px 16px">${pastRows}</div>
-    </div>` : ''}
+    </div>` : ''}`}
   </div>`;
 }
 
@@ -7312,6 +7568,31 @@ function mount(el, ctx) {
       if (manageTabOf(ctx) !== v) { ctx.state.manageTab = v; ctx.save(); ctx.rerender(); }
       return;
     }
+    /* v177 — 관리 > 일정 월간 달력: 이전/다음 달 · 오늘 · 날짜 선택(다시 누르면 해제) · 전체 보기 */
+    const mcalEl = e.target.closest('[data-mcal-ns="manage"]');
+    if (mcalEl) {
+      const today = store.isoToday();
+      const curYm = mcalYmOf(ctx.state.manageCal) || today.slice(0, 7);
+      if (mcalEl.hasAttribute('data-mcal-nav')) {
+        const ny = mcalShiftYm(curYm, Number(mcalEl.getAttribute('data-mcal-nav')) || 0);
+        ctx.state.manageCal = ny;
+        ctx.state.manageCalDate = ny === today.slice(0, 7) ? today : '';
+        ctx.save(); rerenderKeep(); return;
+      }
+      if (mcalEl.hasAttribute('data-mcal-today')) {
+        ctx.state.manageCal = today.slice(0, 7);
+        ctx.state.manageCalDate = today;
+        ctx.save(); rerenderKeep(); return;
+      }
+      const day = mcalEl.getAttribute('data-mcal-day');
+      if (day) {
+        ctx.state.manageCal = day.slice(0, 7);
+        ctx.state.manageCalDate = ctx.state.manageCalDate === day ? '' : day;
+        ctx.save(); rerenderKeep(); return;
+      }
+    }
+    const mcalAll = e.target.closest('[data-mcal-all]');
+    if (mcalAll) { ctx.state.manageCalDate = ''; ctx.save(); rerenderKeep(); return; }
     const mchg = e.target.closest('[data-mchg]');
     if (mchg) { ctx.sheets.openManage(ctx, mchg.getAttribute('data-mchg')); return; }
     const mcan = e.target.closest('[data-mcan]');
@@ -9181,6 +9462,9 @@ function loadSaved() {
     if (typeof s.recDate === 'string') state.recDate = s.recDate;
     /* v175 — 관리 탭 세그먼트(일정 | 기록) 복원 */
     if (s.manageTab === 'logs' || s.manageTab === 'schedule') state.manageTab = s.manageTab;
+    /* v177 — 관리 > 일정 월간 달력에서 보던 달·고른 날짜 복원 */
+    if (/^\d{4}-(0[1-9]|1[0-2])$/.test(String(s.manageCal || ''))) state.manageCal = s.manageCal;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(s.manageCalDate || ''))) state.manageCalDate = s.manageCalDate; else if (s.manageCalDate === '') state.manageCalDate = '';
     /* v174 — 전자 동의서 확인 상태는 로그인 세션이 있을 때만 복원한다(게스트 기본 동의 = 미동의) */
     if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
@@ -9365,7 +9649,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v176',
+  version: 'v177',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

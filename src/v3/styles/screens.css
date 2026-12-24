@@ -602,3 +602,58 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 
 /* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
 .screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
+
+/* ==========================================================================
+   v177 — 월간 달력 (관리 > 일정 · 예약 날짜 선택 · 일정 변경 시트)
+   · 이전 달/다음 달/오늘 · 일~토 7열 · 오늘 테두리 · 선택 파랑 채움
+   · 상태 점(예정·확정 파랑 / 완료 초록 / 취소 회색) · 공휴일 호박색 라벨(차단하지 않음)
+   · 360px에서도 셀 44px 이상 터치 타깃 (가로 넘침 0)
+   ========================================================================== */
+.mcal{margin:0 -8px}
+.mcal-head{display:flex;align-items:center;gap:2px;margin-bottom:4px}
+.mcal-nav{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;font-size:1.5rem;line-height:1;font-weight:700;color:var(--ink-2)}
+.mcal-nav:active{background:var(--surface-2)}
+.mcal-title{flex:1;min-width:0;text-align:center;font-size:1rem;font-weight:800;color:var(--ink-title);letter-spacing:-.02em;white-space:nowrap}
+.mcal-todaybtn{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong,var(--line));background:var(--surface);font-size:0.75rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.mcal-week,.mcal-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:2px}
+.mcal-week span{text-align:center;font-size:0.6875rem;font-weight:700;color:var(--sub);padding:2px 0}
+.mcal-week .is-sun,.mcal-cell.is-sun .mcal-num{color:var(--red)}
+.mcal-week .is-sat,.mcal-cell.is-sat .mcal-num{color:var(--blue-d)}
+.mcal-grid{display:flex;flex-direction:column;row-gap:3px}
+.mcal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:44px;min-height:46px;padding:5px 0 4px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--ink-title);transition:background .14s,border-color .14s,color .14s}
+.mcal-cell.is-out{min-width:0;border:0;pointer-events:none}
+.mcal-num{font-size:0.875rem;font-weight:700;line-height:1.15}
+.mcal-dots{display:flex;gap:3px;height:6px;align-items:center}
+.mcal-dots i{display:block;width:5px;height:5px;border-radius:50%}
+.mcal-dots i.is-up{background:var(--blue)}
+.mcal-dots i.is-done{background:var(--green)}
+.mcal-dots i.is-off{background:#B0B8C1}
+.mcal-dots i.is-open{background:var(--green)}
+.mcal-tag{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:0.5625rem;font-weight:700;line-height:1.2;color:#B45309}
+.mcal-tag.is-tag-off{color:var(--date-off-ink)}
+.mcal-cell.is-off,.mcal-cell.is-disabled{background:var(--date-off-bg);color:var(--date-off-ink);cursor:not-allowed}
+.mcal-cell.is-disabled .mcal-num,.mcal-cell.is-disabled.is-sun .mcal-num,.mcal-cell.is-disabled.is-sat .mcal-num{color:var(--date-off-ink)}
+.mcal-cell.is-today{border-color:var(--blue)}
+.mcal-cell.is-sel{background:var(--blue);border-color:var(--blue)}
+.mcal-cell.is-sel .mcal-num{color:#fff}
+.mcal-cell.is-sel .mcal-dots i{background:#fff}
+.mcal-cell.is-sel .mcal-tag{color:#FFE7B3}
+.mcal-cell:focus-visible{outline:2px solid var(--blue-ink);outline-offset:1px}
+.mcal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;margin:7px 0 0;font-size:0.6875rem;font-weight:600;color:var(--sub)}
+.mcal-legend span{display:inline-flex;align-items:center;gap:4px}
+.mcal-key{display:inline-block;width:9px;height:9px;border-radius:3px}
+.mcal-key.is-up{background:var(--blue);border-radius:50%}
+.mcal-key.is-done{background:var(--green);border-radius:50%}
+.mcal-key.is-off{background:#B0B8C1;border-radius:50%}
+.mcal-key.is-open{background:var(--green);border-radius:50%}
+.mcal-key.is-offbg{background:var(--date-off-bg);border:1px solid var(--date-off-line)}
+.mcal-key.is-hol{background:var(--amber-3,#F59E0B);border-radius:50%}
+.mcal-key.is-sel{background:var(--blue)}
+.mcal-picked{margin:8px 0 0;font-size:0.8125rem;font-weight:600;color:var(--sub);text-align:center}
+.mcal-picked b{color:var(--blue-d);font-weight:800}
+.mcal-card{padding:8px 6px 9px;margin-bottom:12px}
+/* 예약 날짜 카드 — 360px에서도 7열 셀이 44px 이상 되도록 좌우 여백을 줄인다 */
+.book-card.is-cal{margin-left:-12px;margin-right:-12px;padding-left:10px;padding-right:10px}
+.sheet-body .mcal{margin:0 -6px}
+@media (max-width:374px){.book-card.is-cal{padding-left:8px;padding-right:8px}}
+@media (max-width:344px){.mcal-cell{min-width:0}}

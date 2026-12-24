@@ -4,7 +4,7 @@ import {
   BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR,
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
   couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL,
-  REGION_SHEET_LEAD, regionSubOf,
+  REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -984,21 +984,26 @@ export function openReschedule(ctx, bk0) {
   }
   let tm = bk.time || '';
   let busy = false;
-
-  function dateRow() {
-    let html = '';
-    for (let i = 0; i < 10; i += 1) {
-      const dIso = ctx.isoOf(i);
-      const d = store.dateFromIso(dIso);
-      const st = dateStateOf(dIso, d);
-      const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
-      const off = st.disabled ? ' off' : '';
-      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
-      html += `<button class="date-pick${cls}${off}" type="button" data-iso="${dIso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && iso === dIso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-        + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
-        + `<span class="avail">${st.label}</span></button>`;
-    }
-    return html;
+  /* v177 — 일정 변경도 예약 화면과 같은 월간 달력(이전·다음 달·오늘 · 일~토 7열 · 범례)을 쓴다 */
+  let calYm = (iso && /^\d{4}-\d{2}/.test(iso)) ? iso.slice(0, 7) : store.isoToday().slice(0, 7);
+  function calHtml() {
+    const y = Number(calYm.slice(0, 4));
+    const m = Number(calYm.slice(5, 7)) - 1;
+    return monthCalendarHTML({
+      y, m, today: store.isoToday(), selected: iso || '', ns: 'rsch', id: 'rsMcal', titleId: 'rsCalTitle', ariaLabel: '일정 변경 날짜 월간 달력',
+      legend: [{ cls: 'is-sel', label: '선택' }, { cls: 'is-open', label: '예약 가능' }, { cls: 'is-offbg', label: '휴무' }, { cls: 'is-hol', label: '공휴일' }],
+      cellOf: (dIso, d) => {
+        const st = dateStateOf(dIso, d);
+        const cls = st.key === 'open' ? 'is-open' : (st.disabled ? 'is-off' : '');
+        const tag = st.holiday ? '공휴일' : (st.key === 'full' ? '마감' : '');
+        return {
+          disabled: st.disabled, cls, state: st.key, holiday: st.holiday || '',
+          dots: st.key === 'open' ? ['is-open'] : [],
+          tag, tagCls: st.holiday ? 'is-hol' : 'is-tag-off',
+          aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`,
+        };
+      },
+    });
   }
   function timeGrid() {
     if (!iso) return '<p class="notice" style="grid-column:1/-1">날짜를 먼저 골라 주세요.</p>';
@@ -1013,13 +1018,29 @@ export function openReschedule(ctx, bk0) {
       + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${p.name}</span></div>`
       + `<div class="row"><span class="k">지금 일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div></div>`
       + '<p class="flabel" style="margin:4px 0 8px">날짜</p>'
-      + `<div class="date-row" id="rsDateRow" role="group" aria-label="날짜 선택">${dateRow()}</div>`
+      + `<div id="rsDateRow" role="group" aria-label="날짜 선택">${calHtml()}</div>`
+      + (iso ? `<p class="mcal-picked">고른 날짜 <b>${ctx.dateLabelIso(iso)}</b></p>` : '')
       + '<p class="flabel" style="margin:14px 0 8px">시간</p>'
       + `<div class="time-grid" id="rsTimeGrid" role="group" aria-label="시간 선택">${timeGrid()}</div>`
       + `<button class="btn" type="button" id="rsSubmit" style="margin-top:16px" ${iso && tm && !busy ? '' : 'disabled'}>${busy ? '변경 요청 보내는 중…' : '이 일정으로 변경 요청'}</button>`);
-    bodyEl.querySelectorAll('#rsDateRow .date-pick').forEach((btn) => btn.addEventListener('click', () => {
+    bodyEl.querySelectorAll('#rsDateRow [data-mcal-ns="rsch"]').forEach((btn) => btn.addEventListener('click', () => {
       if (btn.disabled) return;
-      iso = btn.dataset.iso; tm = ''; draw();
+      if (btn.hasAttribute('data-mcal-nav')) {
+        const [cy, cm] = calYm.split('-').map(Number);
+        const nd = new Date(cy, cm - 1 + (Number(btn.getAttribute('data-mcal-nav')) || 0), 1);
+        calYm = `${nd.getFullYear()}-${String(nd.getMonth() + 1).padStart(2, '0')}`;
+        draw();
+        return;
+      }
+      if (btn.hasAttribute('data-mcal-today')) {
+        const today = store.isoToday();
+        calYm = today.slice(0, 7);
+        if (!dateStateOf(today, store.dateFromIso(today)).disabled) { iso = today; tm = ''; }
+        draw();
+        return;
+      }
+      const dIso = btn.getAttribute('data-mcal-day');
+      if (dIso) { iso = dIso; tm = ''; calYm = dIso.slice(0, 7); draw(); }
     }));
     bodyEl.querySelectorAll('#rsTimeGrid .time-pick').forEach((btn) => btn.addEventListener('click', () => {
       if (btn.disabled) return;

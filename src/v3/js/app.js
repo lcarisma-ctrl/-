@@ -612,6 +612,9 @@ function loadSaved() {
     if (typeof s.recDate === 'string') state.recDate = s.recDate;
     /* v175 — 관리 탭 세그먼트(일정 | 기록) 복원 */
     if (s.manageTab === 'logs' || s.manageTab === 'schedule') state.manageTab = s.manageTab;
+    /* v177 — 관리 > 일정 월간 달력에서 보던 달·고른 날짜 복원 */
+    if (/^\d{4}-(0[1-9]|1[0-2])$/.test(String(s.manageCal || ''))) state.manageCal = s.manageCal;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(s.manageCalDate || ''))) state.manageCalDate = s.manageCalDate; else if (s.manageCalDate === '') state.manageCalDate = '';
     /* v174 — 전자 동의서 확인 상태는 로그인 세션이 있을 때만 복원한다(게스트 기본 동의 = 미동의) */
     if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
@@ -796,7 +799,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v176',
+  version: 'v177',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

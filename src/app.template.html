@@ -201,6 +201,24 @@ body.mode-guest #mpGuestGuide{display:block}
 .t-verify169{display:flex!important;align-items:center;gap:4px;margin:6px 0 0;font-size:var(--fs-12);font-weight:700;color:var(--blue-ink);line-height:1.4;word-break:keep-all}
 .t-verify169 .ic{width:13px;height:13px;flex:none}
 </style>
+<style id="v177Style">
+/* v177 · 선생님 월간 달력 — 공휴일 안내 라벨(일괄 차단 안 함) · v3 블루 톤·글자 크기 정합 */
+#tpCalGrid .cal93-row{gap:1px}
+#tpCalGrid .cal93-day{min-height:44px}
+#tpCalGrid .cal93-day em{font-size:var(--fs-14);line-height:1.2}
+.cal93-day.is-sel{background:var(--blue-ink)}
+.cal93-day.is-closed.is-sel{background:var(--blue-ink)}
+.cal93-hol{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.5625rem;font-weight:700;line-height:1.1;color:#B45309}
+.cal93-day.is-sel .cal93-hol,.cal93-day.is-today .cal93-hol{color:#FFE7B3}
+.cal93-dot.is-hol,.cal93-dots i.is-hol{background:var(--amber-3,#F59E0B)}
+.cal93-tag.is-hol{background:var(--tint-amber);border-color:var(--line-amber);color:var(--ink-amber-2)}
+.cal93-holnote{margin:6px 0 0;font-size:var(--fs-11h);font-weight:700;color:var(--ink-amber-2);line-height:1.45;word-break:keep-all}
+/* 360px — 7열 셀이 44px 이상 되도록 달력 카드 좌우 여백을 줄인다 */
+@media (max-width:380px){
+  #tpCalSec93{padding-left:3px;padding-right:3px}
+  #tpCalSec93 .cal93-head,#tpCalSec93 .cal93-legend{margin-left:8px;margin-right:8px}
+}
+</style>
 <body>
 
 <div id="printRunner" aria-hidden="true"><span id="printRunnerTitle">똑똑쌤</span><small id="printRunnerNote">방문 기록</small></div>
@@ -1566,6 +1584,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <span><i class="cal93-dot is-book"></i>예약</span>
           <span><i class="cal93-dot is-wait"></i>대기</span>
           <span><i class="cal93-dot is-off"></i>휴무</span>
+          <span><i class="cal93-dot is-hol"></i>공휴일</span>
         </div>
         <div class="cal93-week" aria-hidden="true">
           <span class="is-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
@@ -22206,6 +22225,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   }
 
   /* v93 · 선생님 일정 — 월간 달력(예약·대기·휴무 점) + 그날 상세 + 예약·마감 통합 */
+  /* v177 · 공휴일 안내 라벨 — 환자 앱(v3)과 같은 2026~2027 법정 공휴일. 공휴일도 일괄 차단하지 않는다 */
+  var KR_HOLIDAYS177 = {
+    '2026-01-01': '신정',
+    '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+    '2026-03-01': '삼일절', '2026-03-02': '삼일절 대체공휴일',
+    '2026-05-01': '노동절', '2026-05-05': '어린이날',
+    '2026-05-24': '부처님오신날', '2026-05-25': '부처님오신날 대체공휴일',
+    '2026-06-03': '지방선거일', '2026-06-06': '현충일', '2026-07-17': '제헌절',
+    '2026-08-15': '광복절', '2026-08-17': '광복절 대체공휴일',
+    '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
+    '2026-10-03': '개천절', '2026-10-05': '개천절 대체공휴일', '2026-10-09': '한글날',
+    '2026-12-25': '성탄절',
+    '2027-01-01': '신정',
+    '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '설날 대체공휴일',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절', '2027-05-03': '노동절 대체공휴일', '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
+    '2027-06-06': '현충일', '2027-07-17': '제헌절', '2027-07-19': '제헌절 대체공휴일',
+    '2027-08-15': '광복절', '2027-08-16': '광복절 대체공휴일',
+    '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
+    '2027-10-03': '개천절', '2027-10-04': '개천절 대체공휴일', '2027-10-09': '한글날', '2027-10-11': '한글날 대체공휴일',
+    '2027-12-25': '성탄절', '2027-12-27': '성탄절 대체공휴일'
+  };
+  function calHoliday177(iso) { return KR_HOLIDAYS177[String(iso || '').slice(0, 10)] || ''; }
+  function calHolidayShort177(iso) {
+    var h = calHoliday177(iso);
+    if (!h) return '';
+    return h.replace(/ 대체공휴일$/, '').replace(/ 연휴$/, '').replace('부처님오신날', '부처님').slice(0, 4);
+  }
   var calCursor = null;
   var calDate = '';
 
@@ -22338,6 +22385,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
     var bits = [(d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + TtModel.weekdayOf(iso) + '요일'];
     if (isToday) bits.push('오늘');
+    var hol = calHoliday177(iso);
+    if (hol) bits.push('공휴일 ' + hol);
     if (visits) bits.push('예약 ' + visits + '건');
     if (waits) bits.push('대기 ' + waits + '건');
     if (closed) bits.push('휴무');
@@ -22373,13 +22422,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         var waits = calRequestsOf(iso).length;
         var closed = calClosedOn(sch, iso);
         var isToday = iso === today;
+        var hol = calHoliday177(iso);
         var dots = '';
         if (visits) dots += '<i class="is-book"></i>';
         if (waits) dots += '<i class="is-wait"></i>';
         if (closed) dots += '<i class="is-off"></i>';
-        html += '<div class="cal93-day' + (isToday ? ' is-today' : '') + (calDate === iso ? ' is-sel' : '') + (closed ? ' is-closed' : '') + '" role="gridcell" tabindex="' + (calDate === iso || (!calDate && isToday) ? '0' : '-1') + '"' +
-          ' data-cal-day="' + iso + '" aria-selected="' + (calDate === iso) + '" aria-label="' + esc(calCellAria(iso, visits, waits, closed, isToday)) + '">' +
+        html += '<div class="cal93-day' + (isToday ? ' is-today' : '') + (calDate === iso ? ' is-sel' : '') + (closed ? ' is-closed' : '') + (hol ? ' is-hol' : '') + '" role="gridcell" tabindex="' + (calDate === iso || (!calDate && isToday) ? '0' : '-1') + '"' +
+          ' data-cal-day="' + iso + '"' + (hol ? ' data-holiday="' + esc(hol) + '"' : '') + ' aria-selected="' + (calDate === iso) + '" aria-label="' + esc(calCellAria(iso, visits, waits, closed, isToday)) + '">' +
           '<em>' + dayNum + '</em>' + (dots ? '<span class="cal93-dots" aria-hidden="true">' + dots + '</span>' : '<span class="cal93-dots" aria-hidden="true"></span>') +
+          (hol ? '<span class="cal93-hol" aria-hidden="true">' + esc(calHolidayShort177(iso)) + '</span>' : '') +
         '</div>';
       }
       html += '</div>';
@@ -22441,15 +22492,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var waits = calRequestsOf(iso);
     var closed = calClosedOn(sch, iso);
     var isToday = iso === todayIsoLocal();
+    var hol = calHoliday177(iso);
     var d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
     title.textContent = TtModel.fmt.dateShort(iso) + (isToday ? ' · 오늘' : '');
     casts.innerHTML = '<span class="cal93-tag' + (waits.length ? ' is-wait' : '') + '">대기 ' + waits.length + '</span>' +
       '<span class="cal93-tag">예약 ' + visits.length + '</span>' +
-      (closed ? '<span class="cal93-tag is-off">휴무</span>' : '');
+      (closed ? '<span class="cal93-tag is-off">휴무</span>' : '') +
+      (hol ? '<span class="cal93-tag is-hol">공휴일 · ' + esc(hol) + '</span>' : '');
     if (visits.length) {
-      listEl.innerHTML = visits.map(function (s) { return schedHtml(s, true); }).join('');
+      listEl.innerHTML = visits.map(function (s) { return schedHtml(s, true); }).join('') +
+        (hol ? '<p class="cal93-holnote">공휴일(' + esc(hol) + ')에도 선생님이 가능하면 고객 예약을 받을 수 있어요. 휴무는 날짜를 눌러 직접 마감해요.</p>' : '');
     } else {
-      listEl.innerHTML = '<div class="cal93-empty">' + (closed ? '이 날은 휴무로 마감돼 있어요.' : '이 날은 확정된 방문이 없어요.') + '</div>';
+      listEl.innerHTML = '<div class="cal93-empty">' + (closed ? '이 날은 휴무로 마감돼 있어요.' : '이 날은 확정된 방문이 없어요.') + '</div>' +
+        (hol ? '<p class="cal93-holnote">공휴일(' + esc(hol) + ')에도 선생님이 가능하면 고객 예약을 받을 수 있어요. 휴무는 날짜를 눌러 직접 마감해요.</p>' : '');
     }
     if (closed) {
       closeBox.innerHTML = '<div class="cal93-closebar">' +

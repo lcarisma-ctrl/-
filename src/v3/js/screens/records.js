@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } from '../data.js';
+import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML } from '../data.js';
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
@@ -294,6 +294,14 @@ function todaySection(ctx) {
    ========================================================================== */
 const MANAGE_STATUS_CLS = { requested: 'requested', confirmed: 'confirmed', canceled: 'none', completed: 'confirmed', noshow: 'none' };
 function manageTabOf(ctx) { return ctx.state.manageTab === 'logs' ? 'logs' : 'schedule'; }
+/* v177 — 관리 > 일정 월간 달력: 보이는 달(YYYY-MM) · 고른 날짜(YYYY-MM-DD) */
+function mcalYmOf(v) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v || '')) ? String(v) : ''; }
+function mcalShiftYm(ym, n) {
+  const [y, m] = String(ym).split('-').map(Number);
+  const d = new Date(y, m - 1 + n, 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+}
+function isIsoDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
 function managePill(b) {
   return `<span class="status-pill status-pill--${MANAGE_STATUS_CLS[b.status] || 'requested'}" data-status-pill="${b.status}"><i></i>${STATUS_KO[b.status] || b.status}</span>`;
 }
@@ -360,13 +368,58 @@ function scheduleHtml(ctx) {
     const bplan = ctx.plan(b.planId);
     return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${ctx.teacherLabel(bp)}</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
   }).join('');
+  /* v177 — 상단 월간 달력: 방문 있는 날 상태 점 · 공휴일 라벨(차단하지 않음) · 날짜 클릭 시 그날 일정 필터 카드 */
+  const todayIso = store.isoToday();
+  const todayYm = todayIso.slice(0, 7);
+  const calYm = mcalYmOf(ctx.state.manageCal) || todayYm;
+  const calSel = isIsoDate(ctx.state.manageCalDate) ? String(ctx.state.manageCalDate) : '';
+  const byDate = {};
+  list.forEach((b) => { const iso = String(b.dateIso || '').slice(0, 10); if (isIsoDate(iso)) (byDate[iso] || (byDate[iso] = [])).push(b); });
+  const calY = Number(calYm.slice(0, 4)); const calM = Number(calYm.slice(5, 7)) - 1;
+  const calHtml = monthCalendarHTML({
+    y: calY, m: calM, today: todayIso, selected: calSel, ns: 'manage', id: 'manageCal', titleId: 'manageCalTitle', ariaLabel: '방문 일정 월간 달력',
+    legend: [{ cls: 'is-up', label: '예정·확정' }, { cls: 'is-done', label: '완료' }, { cls: 'is-off', label: '취소·노쇼' }, { cls: 'is-hol', label: '공휴일' }],
+    cellOf: (iso, d) => {
+      const bs = byDate[iso] || [];
+      const hol = holidayNameOf(iso);
+      const dots = [];
+      if (bs.some((b) => b.status === 'requested' || b.status === 'confirmed')) dots.push('is-up');
+      if (bs.some((b) => b.status === 'completed')) dots.push('is-done');
+      if (bs.some((b) => b.status === 'canceled' || b.status === 'noshow')) dots.push('is-off');
+      const bits = [`${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일`];
+      if (hol) bits.push(`공휴일 ${hol}`);
+      bits.push(bs.length ? `방문 ${bs.length}건` : '방문 없음');
+      return { dots, cls: hol ? 'is-hol' : '', holiday: hol, state: bs.length ? 'has' : 'none', tag: hol ? holidayShortOf(iso) : '', tagCls: 'is-hol', aria: bits.join(', ') };
+    },
+  });
+  const calCard = `<div class="card mcal-card" id="manageCalCard">${calHtml}</div>`;
+  const selDate = calSel ? store.dateFromIso(calSel) : null;
+  const selHol = calSel ? holidayNameOf(calSel) : '';
+  const dayList = calSel ? (byDate[calSel] || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))) : [];
+  const dayCard = selDate ? `<div class="card" id="manageDayCard" style="padding:16px;margin-bottom:10px" aria-live="polite">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <p class="eyebrow" style="margin:0;font-size:.78125rem;font-weight:800;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
+        <button class="btn line sm" type="button" data-mcal-all style="width:auto;min-height:36px;padding:0 12px">전체 보기</button>
+      </div>
+      <p class="mini-note" style="margin:5px 0 0">${DAY_KO[selDate.getDay()]}요일${selHol ? ` · 공휴일 ${esc(selHol)} — 선생님이 가능하면 방문할 수 있어요` : ''}${dayList.length ? ` · ${dayList.length}건` : ''}</p>
+      ${dayList.length ? dayList.map((b) => {
+        const bp = ctx.partner(b.partnerId); const bplan = ctx.plan(b.planId);
+        const act = b.status === 'requested' || b.status === 'confirmed';
+        return `<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:13px 14px;margin-top:9px" data-manage-day-bk="${esc(b.id)}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}${b.time ? ` · ${esc(b.time)}` : ''}</b>${managePill(b)}</div>
+          <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+          ${act ? actions(b) : ''}
+        </div>`;
+      }).join('') : '<p class="mini-note" style="margin:8px 0 0">이 날은 방문 일정이 없어요.</p>'}
+    </div>` : '';
   return `<div class="sec" id="manageSchedule">
-    ${nextCard}${emptyCard}
+    ${calCard}
+    ${calSel ? dayCard : `${nextCard}${emptyCard}
     ${up.length ? `<div class="sec-head" style="margin-top:18px"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div>${upRows}` : ''}
     ${past.length ? `<div class="sec" id="managePast" style="margin-top:18px">
       <div class="sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div>
       <div class="card rows" style="padding:6px 16px">${pastRows}</div>
-    </div>` : ''}
+    </div>` : ''}`}
   </div>`;
 }
 
@@ -521,6 +574,31 @@ export function mount(el, ctx) {
       if (manageTabOf(ctx) !== v) { ctx.state.manageTab = v; ctx.save(); ctx.rerender(); }
       return;
     }
+    /* v177 — 관리 > 일정 월간 달력: 이전/다음 달 · 오늘 · 날짜 선택(다시 누르면 해제) · 전체 보기 */
+    const mcalEl = e.target.closest('[data-mcal-ns="manage"]');
+    if (mcalEl) {
+      const today = store.isoToday();
+      const curYm = mcalYmOf(ctx.state.manageCal) || today.slice(0, 7);
+      if (mcalEl.hasAttribute('data-mcal-nav')) {
+        const ny = mcalShiftYm(curYm, Number(mcalEl.getAttribute('data-mcal-nav')) || 0);
+        ctx.state.manageCal = ny;
+        ctx.state.manageCalDate = ny === today.slice(0, 7) ? today : '';
+        ctx.save(); rerenderKeep(); return;
+      }
+      if (mcalEl.hasAttribute('data-mcal-today')) {
+        ctx.state.manageCal = today.slice(0, 7);
+        ctx.state.manageCalDate = today;
+        ctx.save(); rerenderKeep(); return;
+      }
+      const day = mcalEl.getAttribute('data-mcal-day');
+      if (day) {
+        ctx.state.manageCal = day.slice(0, 7);
+        ctx.state.manageCalDate = ctx.state.manageCalDate === day ? '' : day;
+        ctx.save(); rerenderKeep(); return;
+      }
+    }
+    const mcalAll = e.target.closest('[data-mcal-all]');
+    if (mcalAll) { ctx.state.manageCalDate = ''; ctx.save(); rerenderKeep(); return; }
     const mchg = e.target.closest('[data-mchg]');
     if (mchg) { ctx.sheets.openManage(ctx, mchg.getAttribute('data-mchg')); return; }
     const mcan = e.target.closest('[data-mcan]');
