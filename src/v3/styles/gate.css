@@ -273,3 +273,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
   .auth-body{padding-top:6px;padding-bottom:16px}
   .auth-tip{margin-top:6px!important}
 }
+
+/* v182 — 입구 게이트 '휴대폰 번호로 시작하기'가 흰 배경·연회색 테두리라 비활성처럼 보이던 것 */
+#entryGate .btn.line{background:#F1F7FF;border:1.5px solid #BFD6F5;color:var(--navy)}
+#entryGate .btn.line:active{background:#E3EFFF}
