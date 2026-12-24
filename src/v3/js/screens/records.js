@@ -1,6 +1,6 @@
 import { icon } from '../icons.js';
 import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } from '../data.js';
-import { sessionToken } from '../core/auth.js';
+import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
 
@@ -98,6 +98,7 @@ function selfLogSection(ctx) {
   return `<div class="sec" id="selfLogBox">
     <div class="sec-head"><div><h3>몸 상태 기록</h3><p>그날 느낀 불편함과 움직임을 가볍게 남겨요</p></div><span class="badge">이 기기에 저장</span></div>
     <div class="card sl-card">
+      <p class="sl-safety" id="slSafetyTop" style="margin:0 0 10px">기록 전 통증·어지러움·호흡곤란·가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요.</p>
       <div class="sl-date">
         <button class="sl-nav" type="button" data-act="sl-prev" aria-label="이전 날">${icon('chev-left', { size: 18, stroke: 2 })}</button>
         <div class="sl-day"><b>${dayLabel}</b><span>${rel}${has ? ' · 기록 있음' : ' · 아직 기록 없음'}</span></div>
@@ -113,7 +114,6 @@ function selfLogSection(ctx) {
       <div class="field"><label for="slMemo">메모 (선택)</label><textarea id="slMemo" rows="2" maxlength="200" placeholder="예) 계단 내려갈 때 무릎이 조금 불편했어요.">${esc(log.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="sl-save">${has ? '수정해서 다시 저장' : '이 날 기록 저장'}</button>
       <p class="sl-hint" style="margin-top:8px">이 기록은 내가 남기는 참고 메모예요. 정확한 평가는 선생님과 함께 확인해요.</p>
-      <p class="sl-safety">운동 중 통증·어지러움·호흡곤란이 생기면 즉시 멈추고, 병원에서 상담받으세요. (응급 시 119)</p>
     </div>
   </div>`;
 }
@@ -165,9 +165,12 @@ function recordsSection(ctx) {
 
   let note = '';
   if (err) {
-    note = cachedAt
-      ? `<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 기록(${dLabel(new Date(cachedAt).toISOString())})만 보여드려요.</p>`
-      : '<p class="notice" style="margin-bottom:10px">선생님 기록을 불러오지 못했어요. 잠시 뒤 새로고침을 눌러 주세요.</p>';
+    const authErr = err === 'auth_required' || err === 'auth_failed';
+    note = authErr
+      ? '<p class="notice" id="recordsAuthNote" style="margin-bottom:10px">본인확인이 만료돼 선생님 기록을 불러오지 못했어요. 새로고침을 누르면 문자 인증 한 번으로 다시 불러와요.</p>'
+      : (cachedAt
+        ? `<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 기록(${dLabel(new Date(cachedAt).toISOString())})만 보여드려요.</p>`
+        : '<p class="notice" style="margin-bottom:10px">선생님 기록을 불러오지 못했어요. 잠시 뒤 새로고침을 눌러 주세요.</p>');
   }
 
   if (!recs.length) {
@@ -273,7 +276,9 @@ function todaySection(ctx) {
 }
 
 export function html(ctx) {
-  const bookings = (ctx.state.bookings || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+  const loggedIn = ctx.user().loggedIn;
+  /* v173 — 예약 타임라인은 로그인한 계정의 화면에만 보여준다(게스트·번호 미연결 카카오에는 이전 예약 정보를 남기지 않는다) */
+  const bookings = loggedIn ? (ctx.state.bookings || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
   const active = bookings.find((b) => b && b.id === ctx.state.reservation.id && (b.status === 'requested' || b.status === 'confirmed')) || null;
   const completed = bookings.filter((b) => b && b.status === 'completed');
   const r = ctx.state.reservation;
@@ -348,6 +353,7 @@ export function html(ctx) {
     ${todaySection(ctx)}
     <div class="sec">
       <div class="sec-head"><div><h3>내 자가 측정</h3><p>홈에서 측정한 결과가 여기에 쌓여요</p></div></div>
+      <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·어지러움·호흡곤란이 있으면 즉시 중단하고, 응급 시 119에 연락하세요.</p>
       <div class="metric-row">
         <button class="metric" type="button" data-act="fall"><span>낙상 위험 체크</span><b>${t.fall || '아직 측정 전'}</b><small>지금 측정하기</small></button>
         <button class="metric" type="button" data-act="chair"><span>30초 의자 일어나기</span><b>${t.chair || '아직 측정 전'}</b><small>지금 측정하기</small></button>
@@ -468,6 +474,12 @@ export function mount(el, ctx) {
     else if (a === 'recrefresh') {
       if (!sessionToken()) { ctx.openAuth({ intent: 'login' }); return; }
       loadRecords(ctx, true).then((r) => {
+        if (r && !r.ok && (r.error === 'auth_required' || r.error === 'auth_failed')) {
+          /* v173 — 서버 토큰(30분) 만료 401이면 재인증 후 같은 새로고침을 이어간다 */
+          ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { try { b.click(); } catch (_) {} } });
+          ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
+          return;
+        }
         ctx.toast(r && r.ok && !r.loading ? (r.records && r.records.length ? '선생님 기록을 새로 불러왔어요' : '새로 올라온 기록이 없어요') : (r && r.loading ? '기록을 불러오는 중이에요' : '기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요'));
         ctx.rerender();
       });

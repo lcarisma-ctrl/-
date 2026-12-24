@@ -26,7 +26,8 @@ export function html(ctx) {
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
   const r = ctx.state.reservation;
-  const hasNext = !!r.id && (r.status === 'requested' || r.status === 'confirmed');
+  /* v173 — 예약(주소 포함)은 로그인한 계정의 홈에만 보여준다 */
+  const hasNext = u.loggedIn && !!r.id && (r.status === 'requested' || r.status === 'confirmed');
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
@@ -124,7 +125,7 @@ export function html(ctx) {
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}"${i === 0 ? '' : ' loading="lazy"'}>
+        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
@@ -170,6 +171,7 @@ export function html(ctx) {
           <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
         </button>
       </div>
+      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·어지러움·호흡곤란이 있으면 바로 멈추고, 응급 시 119에 연락하세요.</p>
     </div>
 
     <div class="sec">

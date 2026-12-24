@@ -1623,7 +1623,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </a>
         <button class="cs-row" type="button" id="gateCall">
           <span class="cs-ico" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <span class="cs-main"><b>전화 상담</b><span>031-919-8577 · 평일 09:00~18:00</span></span>
+          <span class="cs-main"><b>전화 문의 남기기</b><span>이름·번호 남기면 확인 후 전화드려요</span></span>
           <span class="chev" aria-hidden="true"><svg class="ic"><use href="#i-chev-r"/></svg></span>
         </button>
         <button class="cs-row" type="button" id="mpComplaint87" data-cs-form="complaint">
@@ -1647,10 +1647,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <div class="callbook-top cb100-row">
           <span class="callbook-ico" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
           <div class="cb100-t">
-            <b>전화로 예약을 도와드려요</b>
-            <p>이름과 번호만 남기면 전화드려요.</p>
+            <b>전화 문의를 남겨 주세요</b>
+            <p>이름과 번호만 남기면 대표님이 확인 후 전화드려요.</p>
           </div>
-          <button class="btn btn-outline cb100-btn" type="button" id="callBookingOpen">전화 예약</button>
+          <button class="btn btn-outline cb100-btn" type="button" id="callBookingOpen">전화 문의</button>
         </div>
         <p class="callbook-state" id="callBookingState" role="status" aria-live="polite"></p>
       </div>
@@ -2234,7 +2234,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <button class="btn btn-ghost" type="button" id="p94MemberBook">회원으로 예약하기</button>
           <button class="btn btn-outline" type="button" id="p97BuyBottom" data-buy97="p10" hidden>10회권 구매</button>
         </div>
-        <p class="p94-fine" id="p94GateNote155" hidden>지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.</p>
+        <p class="p94-fine" id="p94GateNote155" hidden>지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.</p>
         <p class="p94-fine" id="p94Fine154">결제 전 예약 3단계에서 상품·제공 기간·환불 정책을 다시 보여 드려요.</p>
       </div>
     </section>
@@ -2442,7 +2442,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               </label>
               <label class="consent" for="pRecordShare" class="as81-mt10">
                 <input type="checkbox" id="pRecordShare">
-                <span>치료 사진·일지 고객 공유에 동의합니다 <span class="as81-soon">매 회차</span><br><span class="fs-micro c-cap">방문 일지·운동 사진·다음 계획을 고객 화면에 공유해요.</span></span>
+                <span>방문 사진·일지 고객 공유에 동의합니다 <span class="as81-soon">매 회차</span><br><span class="fs-micro c-cap">방문 일지·운동 사진·다음 계획을 고객 화면에 공유해요.</span></span>
               </label>
             </div>
 
@@ -3719,8 +3719,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <div class="sheet-handle" aria-hidden="true"></div>
     <button class="sheet-close sheet-close-top" type="button" data-call-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
-      <h2 class="sheet-title" id="callTitle">전화로 예약 도와드리기</h2>
-      <p class="sheet-desc">이름과 번호, 편한 시간대만 남겨 주세요. 운영자가 직접 전화드려 예약을 도와드려요.</p>
+      <h2 class="sheet-title" id="callTitle">전화 문의 남기기</h2>
+      <p class="sheet-desc">이름과 번호, 편한 시간대만 남겨 주세요. 대표님이 확인 후 직접 전화드려요.</p>
       <div class="jr-form mt-14">
         <div class="full">
           <label for="callName">이름 <span class="req-mark">*</span></label>
@@ -3740,6 +3740,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
       <p class="fine" id="callSheetError" role="alert" aria-live="assertive"></p>
+      <label class="consent" for="callAgree" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:13px;line-height:1.55"><input type="checkbox" id="callAgree" style="width:20px;height:20px;flex:none;margin-top:2px"><span>전화 안내를 위한 이름·연락처 수집·이용에 동의합니다. <span class="req-mark">*</span></span></label>
       <div class="rc-actions">
         <button class="btn btn-teal" type="button" id="callSubmit">전화 예약 요청 남기기</button>
         <button class="btn btn-ghost" type="button" data-call-close>닫기</button>
@@ -3836,7 +3837,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       </div>
       <p class="sheet-label mt-22">첫 방문 평가는 이렇게 진행돼요</p>
       <div class="steps" id="onboardFlow">
-        <div class="step-item"><span class="step-n">01</span><div><b>15분 평가</b><span>걸음·관절·통증과 집 안 동선을 선생님이 직접 확인해요.</span></div></div>
+        <div class="step-item"><span class="step-n">01</span><div><b>40분 평가</b><span>걸음·관절·통증과 집 안 동선을 선생님이 직접 확인해요.</span></div></div>
         <div class="step-item"><span class="step-n">02</span><div><b>맞춤 계획</b><span>주 몇 회, 어떤 동작부터 할지 함께 정해요.</span></div></div>
         <div class="step-item"><span class="step-n">03</span><div><b>60분 본 수업 또는 상담</b><span>바로 시작해도, 계획만 듣고 결정해도 괜찮아요.</span></div></div>
       </div>
@@ -3901,11 +3902,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     <button class="sheet-close sheet-close-top" type="button" data-consult155-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="consult155Title">지금은 상담 신청만 받고 있어요</h2>
-      <p class="sheet-desc" id="consult155Desc">선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 전화 또는 카카오톡 채널로 도와드려요.</p>
+      <p class="sheet-desc" id="consult155Desc">선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.</p>
       <div class="sheet-quiet mt-10" id="consult155Ctx" hidden></div>
       <div class="promise-card mt-12" id="consult155Why">
         <div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span><div><b>면허 확인 선생님</b><p>국가면허와 경력 확인을 마친 선생님만 예약·결제를 열어요.</p></div></div>
-        <div class="promise-row"><span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>상담은 전화로 바로</b><p>준비 현황과 오픈 일정은 전화 상담이나 카카오톡 채널로 바로 안내해 드려요.</p></div></div>
+        <div class="promise-row"><span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>상담은 카카오톡으로</b><p>준비 현황과 오픈 일정은 카카오톡 채널이나 전화 문의 남기기로 안내해 드려요.</p></div></div>
         <div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span><div><b>카카오톡 상담도 바로</b><p>카카오톡 채널 1:1 채팅으로도 같은 안내를 받을 수 있어요.</p></div></div>
       </div>
       <div class="field mt-14" id="f-consult155Region">
@@ -3921,10 +3922,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <input class="input" id="consult155Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" placeholder="010-0000-0000">
         <p class="err" id="consult155PhoneErr" role="alert">연락처를 정확히 입력해 주세요.</p>
       </div>
+      <label class="consent" for="consult155Agree" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:13px;line-height:1.55"><input type="checkbox" id="consult155Agree" style="width:20px;height:20px;flex:none;margin-top:2px"><span>상담 안내를 위한 연락처 저장·이용에 동의합니다. <span class="req-mark">*</span></span></label>
       <button class="btn btn-navy" type="button" id="consult155Send">상담 신청 남기기</button>
       <button class="btn btn-outline mt-8" type="button" id="consult155Call">전화로 상담하기</button>
       <a class="btn btn-outline mt-8" id="consult155Kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 상담하기</a>
-      <p class="sheet-note" id="consult155Note">남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 전화 상담 또는 카카오톡 채널로 상담해 주세요.</p>
+      <p class="sheet-note" id="consult155Note">남긴 연락처는 이 기기에만 저장되고, 이 화면은 실제 전송·문자 발송을 하지 않아요. 바로 답이 필요하면 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.</p>
     </div>
   </div>
 </div>
@@ -4167,11 +4169,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
               <div class="as81-opt-head"><b>안심 옵션 <span class="fs-micro fw-600">(선택)</span></b><span>나중에 바꿀 수 있어요</span></div>
               <label class="consent" for="bookObserve">
                 <input type="checkbox" id="bookObserve">
-                <span>치료 중 실시간 참관 희망 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 접수해요.</span></span>
+                <span>방문 중 실시간 참관 희망 <span class="as81-soon">추후 오픈 예정</span><br><span class="fs-micro c-cap">영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 접수해요.</span></span>
               </label>
               <label class="consent" for="bookRecordShare">
                 <input type="checkbox" id="bookRecordShare">
-                <span>치료 사진·일지 공유 동의 <span class="as81-soon">매 회차 공유</span><br><span class="fs-micro c-cap">선생님이 남긴 방문 일지·사진·다음 계획을 고객 화면에서 봐요.</span></span>
+                <span>방문 사진·일지 공유 동의 <span class="as81-soon">매 회차 공유</span><br><span class="fs-micro c-cap">선생님이 남긴 방문 일지·사진·다음 계획을 고객 화면에서 봐요.</span></span>
               </label>
             </div>
 
@@ -4424,7 +4426,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           <p><b>취소·환불</b>방문 24시간 전까지 100% 환불, 24시간 이내 50% 환불 (방문 시각 이후 환불 불가)</p>
           <p><b>첫 방문 평가</b>첫 1:1 방문 평가는 무료예요. 평가 뒤 원하실 때 회차권을 고르시면 됩니다.</p>
           <p><b>서비스 안내</b>진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.</p>
-          <p><b>고객센터</b>평일·토 09:00~19:00 · <span class="n129-tel">010-9218-8577</span></p>
+          <p><b>고객센터</b>월~토 09:00~19:00 · 카카오톡 채널 · 문의 남기기</p>
           <button class="n129-more" type="button" data-open-rules>요금·환불 규정 자세히 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
         </div>
       </details>
@@ -7914,7 +7916,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       { code: 'docs', label: '진단서·복약 메모', desc: '없으면 말씀만 해 주셔도 돼요' }
     ];
     var ONBOARDING_FLOW = [
-      { n: '01', title: '15분 평가', desc: '걸음·관절·통증과 집 안 동선을 선생님이 직접 확인해요.' },
+      { n: '01', title: '40분 평가', desc: '걸음·관절·통증과 집 안 동선을 선생님이 직접 확인해요.' },
       { n: '02', title: '맞춤 계획', desc: '주 몇 회, 어떤 동작부터 할지 함께 정해요.' },
       { n: '03', title: '60분 본 수업 또는 상담', desc: '바로 시작해도, 계획만 듣고 결정해도 괜찮아요.' }
     ];
@@ -13167,7 +13169,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (!TT_INSURANCE_READY155) return '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.';
     return '선생님 면허 심사가 끝나면 예약·결제를 열어요.';
   }
-  var GATE155_FINE = '지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.';
+  var GATE155_FINE = '지금은 선생님 면허 확인·배상책임보험 준비 중이라 예약·결제를 잠시 멈췄어요. 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.';
   function consult155Done() {
     try { return regionNotices().some(function (k) { return String(k).indexOf('consult155|') === 0; }); } catch (e) { return false; }
   }
@@ -13217,8 +13219,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var ph = document.getElementById('consult155Phone');
     if (ph && !ph.value) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
     var fld = document.getElementById('f-consult155Phone'); if (fld) fld.classList.remove('is-error');
+    var ag0 = document.getElementById('consult155Agree'); if (ag0) ag0.checked = false;
     var desc = document.getElementById('consult155Desc');
-    if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 전화 또는 카카오톡 채널로 도와드려요.';
+    if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.';
     try { initConsultRegion158(); } catch (eR158) {}
     /* v157 · 프로필 시간 슬롯 등에서 넘어온 맥락(선생님·희망 시간)을 잃지 않게 시트 안에 남긴다 */
     var cx = document.getElementById('consult155Ctx');
@@ -13248,12 +13251,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return false;
     }
     if (fld) fld.classList.remove('is-error');
+    var ag155 = document.getElementById('consult155Agree');
+    if (!ag155 || !ag155.checked) { toast('상담 안내를 위한 연락처 저장·이용 동의에 체크해 주세요.'); return false; }
     try { SafeStorage.setItem(PHONE_KEY, v); } catch (e2) {}
     var p158 = document.getElementById('consult155Province'), d158 = document.getElementById('consult155District');
     var reg158 = ((p158 && p158.value) ? p158.value + ' ' : '') + ((d158 && d158.value) ? d158.value : '');
     try { addNotice('consult155|' + digits(v) + (reg158 ? '|' + reg158 : '')); } catch (e3) {}
     var b = document.getElementById('consult155Send'); if (b) b.textContent = '상담 신청 완료';
-    toast('연락처를 이 기기에만 저장했어요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.');
+    toast('연락처를 이 기기에만 저장했어요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.');
     try { window.__ttConsult155 = { open: true, sent: true, phone: v, at: Date.now() }; } catch (e4) {}
     return true;
   }
@@ -13269,6 +13274,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var next = document.getElementById('bookNextFoot103');
     if (next) { next.disabled = true; next.setAttribute('aria-disabled', 'true'); next.classList.add('is-off'); }
   }
+  /* v173 — 안쪽 요소(svg)를 유지한 채 첫 텍스트 노드만 바꿨다 되돌린다(심사 중 = 예약 닫힘 상태 표기 통일) */
+  function setGateNodeText155(el, closedTxt) {
+    if (!el) return;
+    var txtNode = null;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      if (el.childNodes[i].nodeType === 3 && String(el.childNodes[i].nodeValue || '').trim()) { txtNode = el.childNodes[i]; break; }
+    }
+    if (!txtNode) return;
+    if (!el.hasAttribute('data-gate-node-open')) el.setAttribute('data-gate-node-open', txtNode.nodeValue);
+    var want = closedTxt !== null ? String(closedTxt) : el.getAttribute('data-gate-node-open');
+    if (txtNode.nodeValue !== want) txtNode.nodeValue = want;
+    if (closedTxt === null) el.removeAttribute('data-gate-node-open');
+  }
   function applyBookGate155() {
     var closed = !bookGateOpen155();
     try { window.__ttBookGate155 = { open: !closed, reason: bookGateReason155(), insuranceReady: TT_INSURANCE_READY155, readyCount: readyTeachers155().length, pendingCount: bookGatePending155().length }; } catch (e0) {}
@@ -13276,7 +13294,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var gn = document.getElementById('homeGateNotice155');
     if (gn) gn.hidden = !closed;
     var gnt = document.getElementById('homeGateNoticeText155');
-    if (gnt) gnt.textContent = closed ? (bookGateReason155() + ' 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 전화 상담 또는 카카오톡 채널로 도와드려요.') : '';
+    if (gnt) gnt.textContent = closed ? (bookGateReason155() + ' 상담 신청·오픈 알림은 이 기기에만 저장돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.') : '';
     var gp = document.getElementById('p94GateNote155');
     if (gp) gp.hidden = !closed;
     function setText(el, txt) {
@@ -13292,9 +13310,32 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     setText(document.getElementById('homeBookBtn'), '상담 신청하기');
     setText(document.getElementById('guideBook'), '상담 신청하기');
     setText(document.getElementById('sheetBook'), '상담 신청');
+    /* v172 — 프로필 심사 중(예약·결제 닫힘)에는 게이트 첫 화면 CTA도 '방문 재활 예약하기' 대신 상담으로 안내 */
+    setText(document.getElementById('gateCta'), '상담 신청 · 오픈 알림 받기');
+    setText(document.getElementById('g94BookTitle'), '상담 신청 · 오픈 알림');
     setText(document.getElementById('gateGuestBook93'), '상담 신청 · 오픈 알림 받기');
     setText(document.getElementById('p94MemberBook'), '로그인 · 가입하기');
     setText(document.getElementById('productBuy93'), '상담 신청 · 오픈 알림 받기');
+    /* v173 — 예약 화면 CTA·찾기 '바로 예약' 칩·필터의 '바로 예약 가능' 토글까지 심사 중에는 상담 문구로 통일 */
+    setText(document.getElementById('bookCta101'), '상담 신청 · 오픈 알림 받기');
+    setGateNodeText155(document.getElementById('teacherInstant94'), closed ? '상담 가능' : null);
+    if (closed) { try { teacherInstant94 = false; syncInstant94(); } catch (eT94) {} }
+    var tfi = document.getElementById('tf94Instant');
+    if (tfi) {
+      tfi.setAttribute('aria-disabled', closed ? 'true' : 'false');
+      var tfb = tfi.querySelector('b'), tfs = tfi.querySelector('small');
+      if (tfb) {
+        if (!tfb.hasAttribute('data-gate-open-text')) tfb.setAttribute('data-gate-open-text', tfb.textContent);
+        tfb.textContent = closed ? '상담 가능한 선생님만' : tfb.getAttribute('data-gate-open-text');
+        if (!closed) tfb.removeAttribute('data-gate-open-text');
+      }
+      if (tfs) {
+        if (!tfs.hasAttribute('data-gate-open-text')) tfs.setAttribute('data-gate-open-text', tfs.textContent);
+        tfs.textContent = closed ? '지금은 프로필 심사 중이라 상담만 받아요' : tfs.getAttribute('data-gate-open-text');
+        if (!closed) tfs.removeAttribute('data-gate-open-text');
+      }
+      if (closed) { try { f94.instant = false; syncF94Chips(); } catch (eF94) {} }
+    }
     setText(document.getElementById('g68Pill157'), '지금은 상담 신청만 받아요');
     setText(document.getElementById('g68EvalDesc157'), '지역·불편한 곳만 남기면 상담 신청이 끝나요. 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.');
     var f154 = document.getElementById('p94Fine154'); if (f154) f154.hidden = closed;
@@ -14646,7 +14687,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           (t.demoReviewing169
             ? '<span class="t94-now">' + icon('clock') + '프로필 심사 중 · 상담 문의 가능</span>'
             : (slot
-            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + (TtModel.isVerified(t, 'license') ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
+            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
             : '<span class="t94-now is-none">' + icon('calendar') + '3일 안 빈 시간 없음</span>')) +
           '<button class="t97-book" type="button" data-tbook97="' + esc(t.id) + '"' + (slot || t.demoReviewing169 ? '' : ' disabled aria-disabled="true"') + '>' + (t.demoReviewing169 ? '상담 신청' : '예약') + '</button>' +
         '</div>' +
@@ -14885,6 +14926,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var btn = $('#teacherInstant94');
     if (!btn) return;
     btn.addEventListener('click', function () {
+      if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eTI) {} return; }
       teacherInstant94 = !teacherInstant94;
       syncInstant94();
       renderTeachers();
@@ -15210,7 +15252,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         });
         syncF94Chips(); return;
       }
-      if (t.closest('#tf94Instant')) { f94.instant = !f94.instant; syncF94Chips(); return; }
+      if (t.closest('#tf94Instant')) {
+        if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eFI) {} return; }
+        f94.instant = !f94.instant; syncF94Chips(); return;
+      }
       if (t.closest('#tf94Reset')) { f94 = { years: 0, days: [], times: [], instant: false }; syncF94Chips(); return; }
       if (t.closest('#tf94Apply')) {
         closeSheetEl('#teacherFilterSheet94');
@@ -15681,7 +15726,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="t94-jump" role="group" aria-label="프로필 구역 바로가기">' +
         '<button type="button" data-ts94="teacherTrust90">자격 안내</button>' +
         '<button type="button" data-ts94="teacherReviews94">후기 ' + Number(t.reviews || 0) + '</button>' +
-        '<button type="button" data-ts94="teacherSlots94">' + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + '</button>' +
+        '<button type="button" data-ts94="teacherSlots94">' + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? '예약 가능 시간' : '상담 신청 시간') + '</button>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>금액과 회차권은 <b>예약 단계</b>에서 다시 확인해요.</span></div>' +
       profileNotice116(t) +
@@ -15701,7 +15746,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p class="sheet-label">' + icon('shield-check') + '안전 · 자격 안내</p>' +
         '<div class="sum-row"><span>면허 확인</span><b>' + (TtModel.verificationOf(t).license === 'verified' ? '확인 완료 · ' + esc(t.license) : '심사 진행 중') + '</b></div>' +
         '<div class="sum-row"><span>배상책임보험</span><b>회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용</b></div>' +
-        '<div class="sum-row"><span>치료 기록</span><b>매 회차 일지·사진 공유</b></div>' +
+        '<div class="sum-row"><span>방문 기록</span><b>매 회차 일지·사진 공유</b></div>' +
         '<p class="sheet-note">면허 진위는 <a class="as81-link" href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">한국보건의료인국가시험원 자격·면허 조회</a>와 보건복지부 의료인 면허 신고 기록으로 확인합니다. 배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다.</p>' +
       '</div>' +
       '<div class="sheet-block">' +
@@ -15723,7 +15768,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p class="sheet-note">실제 방문 시간은 예약 단계에서 날짜를 골라 확정합니다.</p>' +
       '</div>' +
       '<div class="sheet-block" id="teacherSlots94">' +
-        '<p class="sheet-label">' + icon('calendar') + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
+        '<p class="sheet-label">' + icon('calendar') + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? '예약 가능 시간' : '상담 신청 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
         slotsBook94(t) +
         '<p class="sheet-note">' + (bookGateOpen155() ? '시간을 고르면 그 시간으로 예약을 준비해요. 주소만 확인하면 끝나요.' : '시간을 고르면 그 시간으로 상담 신청을 남길 수 있어요.') + '</p>' +
       '</div>' +
@@ -16980,7 +17025,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var term = $('#bookInfoTerm93');
     if (term) {
       term.textContent = isEval
-        ? '예약 확정일로부터 30일 이내 1회 15분 평가'
+        ? '예약 확정일로부터 30일 이내 1회 40분 평가'
         : (isPass ? ('구매일로부터 90일 이내 사용 · ' + p.sessions + '회 · 1회 60분 방문')
           : '결제일로부터 90일 이내 1회 60분 방문 완료');
     }
@@ -25233,7 +25278,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           ? (nb.date || '') + (nb.day ? ' (' + nb.day + ')' : '') + ' ' + (nb.time || '') + ' · ' + (nb.teacher || '담당 선생님') + ' · ' + (nb.no || '')
           : '아직 잡힌 방문이 없어요. 원하는 날짜를 알려주시면 준비할게요.'));
       } else {
-        sendChat('[안내 카드] 첫 방문 준비물은 편한 옷·실내 공간 2m·복약 메모예요. 평가 15분 → 계획 → 60분 순서로 진행하고, 강제 결제는 없어요.');
+        sendChat('[안내 카드] 첫 방문 준비물은 편한 옷·실내 공간 2m·복약 메모예요. 평가 40분 → 계획 → 60분 순서로 진행하고, 강제 결제는 없어요.');
       }
       return;
     }
@@ -29107,7 +29152,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     price: '회당 단가는 1회 60분 90,000원(VAT 포함)으로 같아요. 10회권(900,000원)도 회당 90,000원이고 45,000P를 적립해 드려요. 이동비는 0원입니다.',
     symptom: '말씀하신 증상이면 보행·관절 평가를 먼저 봐요. 첫 방문 평가는 무료이니 부담 없이 받아보세요.',
     thanks: '감사합니다. 방문 전날 다시 연락드릴게요.',
-    base: '확인했습니다. 궁금한 점 있으시면 언제든 보내주세요. 평일 09~20시에 답장드려요.'
+    base: '확인했습니다. 궁금한 점 있으시면 언제든 보내주세요. 월~토 09~19시에 답장드려요.'
   };
 
   function pickDemoReply(msg) {
@@ -29170,8 +29215,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var sub = usingServer161
       ? '방문 1:1 채팅 · 서버에 저장돼요'
       : (chatCtx.support
-        ? '1:1 문의 · 평일 09:00~20:00'
-        : (mySide === 'teacher' ? (chatCtx.patient ? '확정된 예약이 연결되면 환자 앱과 서버로 이어져요' : '고객과의 1:1 메시지') : '보통 5분 내 답장 · 평일 09~20시'));
+        ? '1:1 문의 · 월~토 09:00~19:00'
+        : (mySide === 'teacher' ? (chatCtx.patient ? '확정된 예약이 연결되면 환자 앱과 서버로 이어져요' : '고객과의 1:1 메시지') : '보통 5분 내 답장 · 월~토 09~19시'));
     var av = chatCtx.support
       ? '똑'
       : (mySide === 'teacher' ? (chatCtx.patient ? chatCtx.patient.charAt(0) : '보') : (t ? t.name.charAt(0) : '쌤'));
@@ -30910,9 +30955,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       a: '병원 치료는 진단·검사·처치 중심이고, 방문재활은 이미 받은 진단을 바탕으로 <b>집에서 이어가는 기능 회복</b>에 집중해요. 선생님이 직접 방문해 걷기·계단·관절 가동범위를 확인하고, 집 구조에 맞는 운동을 알려드려요. 통증이 심해지거나 새 증상이 생기면 병원 진료를 먼저 권해드려요.'
     },
     {
-      id: 'faq-first', cat: 'reserve', keys: '첫 방문 무료 평가 15분 60분',
+      id: 'faq-first', cat: 'reserve', keys: '첫 방문 무료 평가 40분 60분',
       q: '첫 방문 무료 평가는 어떻게 진행되나요?',
-      a: '평가는 무료예요. 방문하면 <b>15분 동안</b> 걸음·관절·통증과 집 안 동선을 확인하고, 그 자리에서 주 몇 회·어떤 동작부터 할지 <b>맞춤 계획</b>을 함께 정해요. 이어서 <b>60분 본 수업</b>을 바로 시작할 수도 있고, 계획만 듣고 상담으로 마무리해도 돼요. 평가만 받고 결정하지 않아도 결제는 없어요.'
+      a: '평가는 무료예요. 방문하면 <b>40분 동안</b> 걸음·관절·통증과 집 안 동선을 확인하고, 그 자리에서 주 몇 회·어떤 동작부터 할지 <b>맞춤 계획</b>을 함께 정해요. 이어서 <b>60분 본 수업</b>을 바로 시작할 수도 있고, 계획만 듣고 상담으로 마무리해도 돼요. 평가만 받고 결정하지 않아도 결제는 없어요.'
     },
     {
       id: 'faq-prepare', cat: 'reserve', keys: '준비물 복장 공간 진단서 복약',
@@ -34528,6 +34573,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (name) name.value = '';
     if (phone) phone.value = '';
     if (memo) memo.value = '';
+    var cg0 = $('#callAgree'); if (cg0) cg0.checked = false;
     cbDraftTime = TtModel.callbackTimes[3];
     renderCallTimes();
     openSheetEl('#callSheet');
@@ -34546,6 +34592,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
     if (name.length < 2) return fail('이름을 2자 이상 적어 주세요.', nameEl);
     if (!TtModel.callbackPhoneOk(phone)) return fail('연락처를 정확히 적어 주세요.', phoneEl);
+    var cg1 = $('#callAgree');
+    if (!cg1 || !cg1.checked) return fail('이름·연락처 수집·이용 동의에 체크해 주세요.', cg1);
     var today = TtModel.todayIsoKst();
     var seq = cbStore.items.filter(function (c) { return String(c.createdAt).slice(0, 10) === today; }).length + 1;
     var item = TtModel.normalizeCallback({
@@ -35340,12 +35388,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           '평가지·일지 작성 보너스 포인트는 관리자 설정값(기본 500P, 최대 2,000P)을 따릅니다.',
           '회차권은 똑똑쌤에 귀속되며, 환자·선생님의 개인 연락처를 서로 공개하지 않고 직거래를 금지합니다. 위반 시 배정 제한·계약 해지 사유가 됩니다.',
           '환자 노쇼 시 이동·대기비 20,000원을 지급하고, 선생님 노쇼 시 해당 회차 수당은 0원이며 경고·배정 정지 기준을 따릅니다.',
-          '치료 기록·사진은 고객 동의 범위에서 공유하며, 개인정보는 서비스 제공 목적 범위에서만 처리하고 계약 종료 시 관련 법령에 따라 보관·파기합니다.'
+          '방문 기록·사진은 고객 동의 범위에서 공유하며, 개인정보는 서비스 제공 목적 범위에서만 처리하고 계약 종료 시 관련 법령에 따라 보관·파기합니다.'
         ] },
         guardian: { kind: 'guardian', title: '방문재활 서비스 위탁·기록 공유 동의서', who: '고객', version: 'v158.1', items: [
           '방문재활 서비스는 1회 60분을 기준으로 하며, 회당 90,000원(부가세 포함)입니다.',
           '첫 1:1 방문 평가는 계정(휴대폰 번호)당 평생 1회 무료입니다.',
-          '치료 일지·사진·다음 방문 계획은 고객 동의 범위에서 공유하며, 동의는 언제든 철회할 수 있습니다.',
+          '방문 일지·사진·다음 방문 계획은 고객 동의 범위에서 공유하며, 동의는 언제든 철회할 수 있습니다.',
           '라이브 참관(실시간 영상)은 추후 오픈 예정이며, 지금은 희망 여부만 접수합니다.',
           '회차권은 똑똑쌤에 귀속되고, 선생님 교체 시 남은 회차가 위약금 없이 이관됩니다.',
           '중도 환불은 받은 회차는 정가로 계산하고 남은 회차는 잔액을 환불합니다. 회차권 유효기간은 결제일로부터 90일입니다.',
@@ -38085,9 +38133,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     ] },
     { id: 'howto', label: '이용 방법', q: '앱 이용에서 어떤 점이 궁금하세요?', opts: [
       { id: 'easy', label: '앱 사용이 어려워요',
-        a: '전화로 예약을 도와드려요. [내 정보 > 고객센터 > 전화 상담]에서 이름과 번호를 남기면 운영자가 전화드려요.',
+        a: '[내 정보 > 고객센터 > 전화 문의 남기기]에서 이름과 번호를 남기면 대표님이 확인 후 전화드려요. 전화 상담은 운영하지 않아요.',
         subs: [
-          { label: '전화는 언제 받나요?', a: '평일 09:00~18:00에 전화 상담을 받아요. 그 밖의 시간에는 1:1 상담으로 남겨 주세요.' }
+          { label: '전화는 언제 받나요?', a: '전화 상담은 운영하지 않아요. 번호를 남기면 대표님이 확인 후 직접 전화드려요.' }
         ] },
       { id: 'journal', label: '일지·평가는 어디서 보나요?',
         a: '방문이 끝나면 [일지] 탭에서 그날 운동·상태 변화·다음 계획을 볼 수 있어요. 평가 기록은 [내 정보 > 평가 기록]에 쌓여요.',

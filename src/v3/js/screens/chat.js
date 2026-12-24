@@ -45,7 +45,13 @@ function bubblesHtml(ctx, serverMode) {
       return `<div class="msg ${mine ? 'me' : 'you'}" data-msg-from="${esc(m.from)}"><div class="bubble">${esc(m.text)}</div>`
         + `<span class="stamp">${who ? esc(who) + ' · ' : ''}${esc(atLabel(m.at))}</span></div>`;
     }).join('');
-    const errNote = live.chat.error ? '<div class="msg-sys"><span>서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</span></div>' : '';
+    const eCode = live.chat.error || '';
+    const authErr = eCode === 'auth_required' || eCode === 'auth_failed';
+    const errNote = live.chat.error
+      ? (authErr
+        ? '<div class="msg-sys" id="chatAuthNote"><span>본인확인이 만료됐어요. 문자 인증 한 번 하면 대화를 이어서 볼 수 있어요. <button class="auth-link" type="button" data-act="reauth">다시 인증하기</button></span></div>'
+        : '<div class="msg-sys"><span>서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</span></div>')
+      : '';
     const emptyNote = (!msgs.length && !live.chat.error)
       ? `<div class="msg-sys"><span>${ctx.teacherAnd(p)}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
       : '';
@@ -156,12 +162,13 @@ export function mount(host, ctx) {
         ctx.state._chatBusy = false;
         const c = (err && err.code) || '';
         if (c === 'chat_locked') ctx.toast('예약이 확정된 뒤 선생님 채팅이 열려요');
-        else if (c === 'auth_required') {
+        else if (c === 'auth_required' || c === 'auth_failed') {
           /* v172 — 서버 토큰(30분) 만료: 재인증 후 같은 메시지를 이어서 보낸다 */
           ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { try { send(text); } catch (_) {} } });
           ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
         }
         else if (c === 'text_too_long') ctx.toast('메시지는 500자까지 보낼 수 있어요');
+        else if (c === 'forbidden' || c === 'not_found') ctx.toast('이 예약의 대화만 볼 수 있어요. 예약 상태를 새로고침해 주세요');
         else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 메시지가 전송되지 않았어요');
         else ctx.toast('메시지를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
       });
@@ -193,6 +200,10 @@ export function mount(host, ctx) {
     if (!b) return;
     if (b.dataset.act === 'back') ctx.back('consult');
     else if (b.dataset.act === 'info') ctx.sheets.openChatInfo(ctx);
+    else if (b.dataset.act === 'reauth') {
+      ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { loadChat(bookingId, true).then(() => { live.chat.error = ''; paint(); scrollBottom(); }); } });
+      ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
+    }
     else if (b.dataset.act === 'login') ctx.openAuth((ctx.user() || {}).kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
   });
 

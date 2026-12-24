@@ -369,6 +369,8 @@ function submitPay(ctx, b) {
     orderId, localNo: orderId, passId: plan.passId, planId: plan.id, amount,
     partnerId: b.partnerId, dateIso: b.dateIso, time: b.time,
     name: b.name.trim(), phone: digits(b.phone), addr: b.addr.trim(), memo: (b.memo || '').trim(),
+    /* v173 — 결제 실패·취소·뒤로가기 복귀 때도 쿠폰·증상·안심 옵션을 그대로 복원한다 */
+    couponId: b.couponId || '', symptoms: Array.isArray(b.symptoms) ? b.symptoms.slice() : [], safe: Object.assign({}, b.safe || {}),
     at: Date.now(),
   });
   ctx.state._payBusy = true;

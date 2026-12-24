@@ -67,17 +67,22 @@ export function openRegion(ctx) {
 
 /* ---------- 오픈 알림 신청 ---------- */
 export function openNotify(ctx, regionName) {
+  let agreed = false;
   openSheet(`${regionName} 오픈 알림 신청`,
     `<p class="sheet-lead">${regionName}는 아직 예약 오픈 전이에요. 휴대폰 번호를 남겨 주시면 예약이 열리는 즉시 가장 먼저 알려드릴게요. 남긴 번호는 대표님 문의함으로 전달되고 이 기기에도 저장돼요.</p>`
     + '<div class="field" id="fNotify"><label for="inNotify">휴대폰 번호</label>'
     + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    /* v173 — 오픈 알림 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
+    + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
     + '<button class="btn" type="button" id="notifySubmit">오픈 알림 신청하기</button>');
+  bodyEl.querySelector('#notifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#notifyAgree').setAttribute('aria-pressed', String(agreed)); });
   bodyEl.querySelector('#notifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fNotify');
     const v = bodyEl.querySelector('#inNotify').value.trim();
     const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
     wrapEl.classList.toggle('invalid', !ok);
     if (!ok) return;
+    if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.regionNotice || (ctx.state.regionNotice = []);
     list.unshift({ region: regionName, phone, at: new Date().toISOString() });
@@ -125,7 +130,21 @@ export function openSort(ctx) {
     + SORTS.map((s) => `<button class="chip" type="button" data-sort="${s.id}" aria-pressed="${ctx.state.find.sort === s.id}">${s.label}</button>`).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-sort]').forEach((c) => c.addEventListener('click', () => {
-    ctx.state.find.sort = c.dataset.sort; ctx.save(); closeSheet(); ctx.rerender();
+    const s = c.dataset.sort;
+    /* v173 — 위치가 없는데 '거리순'을 고르면 아무 반응이 없던 문제: 위치 확인을 바로 요청하고, 허용되면 거리순으로 정렬한다 */
+    const g = ctx.state.gps;
+    if (s === 'distance' && !(g && (g.lat || g.lng))) {
+      if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
+      ctx.toast('내 위치를 확인하고 있어요');
+      navigator.geolocation.getCurrentPosition((pos) => {
+        ctx.state.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
+        ctx.state.find.sort = 'distance';
+        ctx.save(); closeSheet(); ctx.rerender();
+        ctx.toast('가까운 지역 순으로 정렬했어요');
+      }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+      return;
+    }
+    ctx.state.find.sort = s; ctx.save(); closeSheet(); ctx.rerender();
   }));
 }
 
@@ -277,6 +296,8 @@ function bookingCard(ctx, b, active) {
 }
 
 export function openBookings(ctx) {
+  /* v173 — 예약 내역에는 방문 주소·결제 정보가 들어가므로 비로그인(게스트·번호 미연결 카카오)에는 열지 않는다 */
+  if (loginBlocked(ctx, '예약 내역')) return;
   const list = (ctx.state.bookings || []);
   if (!list.length) { ctx.toast('아직 예약 내역이 없어요'); return; }
   const rows = list.map((b) => bookingCard(ctx, b, b.id === ctx.state.reservation.id)).join('');
@@ -359,7 +380,17 @@ export function openPoints(ctx) {
     + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
     + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 마치면 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
-  if (sessionToken()) loadPoints(ctx, true).then((r) => { if (r && r.ok && !r.cached && !r.loading) { ctx.rerenderSoon(); } });
+  if (sessionToken()) loadPoints(ctx, true).then((r) => {
+    if (r && r.ok && !r.cached && !r.loading) {
+      /* v173 — 포인트 원장 시트를 보고 있는 중에 새 원장이 오면 시트 내용도 바로 갱신한다 */
+      try { if (document.getElementById('sheetWrap').classList.contains('on') && (document.getElementById('sheetTitle') || {}).innerText === '포인트') openPoints(ctx); } catch (_) {}
+      ctx.rerenderSoon(); return;
+    }
+    /* v173 — 토큰 만료(401)면 조용히 지나가지 않고 재인증 후 포인트 원장을 다시 불러온다 */
+    if (r && (r.error === 'auth_required' || r.error === 'auth_failed')) {
+      reauthThen(ctx, () => { try { openPoints(ctx); } catch (_) {} });
+    }
+  });
 }
 function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -746,7 +777,9 @@ export function openFallCheck(ctx) {
     }
     const item = FALL_Q[step];
     openSheet('낙상 위험 체크',
-      `<p class="quiz-step">${step + 1} / ${FALL_Q.length} 질문</p>`
+      /* v173 — 측정 시작 전에도 같은 안전 안내를 한 줄 둔다 */
+      (step === 0 ? '<p class="sl-safety" id="fallSafetyNote" style="margin:0 0 10px">측정 전 통증·어지러움·호흡곤란·가슴 통증이 있으면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 체크)</p>' : '')
+      + `<p class="quiz-step">${step + 1} / ${FALL_Q.length} 질문</p>`
       + `<div class="quiz-bar"><i style="width:${(step / FALL_Q.length) * 100}%"></i></div>`
       + `<p class="quiz-q">${item.q}</p>`
       + '<div class="quiz-opts" style="margin-top:20px">'
@@ -765,6 +798,8 @@ export function openChairCheck(ctx) {
     + '<div class="counter-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#EEF2F8" stroke-width="9"/>'
     + '<circle id="chairRing" cx="60" cy="60" r="54" fill="none" stroke="#1B64DA" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>'
     + '<div class="num"><b id="chairCount">0</b><span id="chairTime">준비되면 시작을 누르세요</span></div></div>'
+    /* v173 — 측정 시작 버튼 바로 위에 안전 안내 한 줄 */
+    + '<p class="sl-safety" id="chairSafetyNote" style="margin:2px 0 10px">통증·어지러움·호흡곤란·가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 측정)</p>'
     + '<button class="tap-btn" type="button" id="chairBtn">측정 시작하기</button><div id="chairResult"></div>');
   let count = 0; let left = CHAIR.seconds; let running = false;
   const btn = bodyEl.querySelector('#chairBtn');
@@ -1092,14 +1127,19 @@ export function openRefund(ctx, b) {
     + `<div class="row"><span class="k">주문번호</span><span class="v">${b.orderId || b.id || '-'}</span></div></div>`
     + `<p class="sheet-lead">${policy}</p>`
     + '<div class="field" id="fRfReason"><label for="rfReason">환불 사유</label><textarea id="rfReason" rows="3" placeholder="예) 일정이 어려워 방문 전에 환불을 받고 싶어요."></textarea><p class="err">환불 사유를 5자 이상 적어 주세요</p></div>'
+    /* v173 — 환불 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
+    + '<button class="agree" type="button" id="rfAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>환불 처리·연락을 위한 개인정보 수집·이용에 동의해요<small>이름·휴대폰 번호를 환불 확인과 연락에만 사용해요</small></span></button>'
     + '<button class="btn" type="button" id="rfSubmit">환불 신청 보내기</button>'
     + '<p class="notice" style="margin-top:12px">신청을 보내면 대표님이 확인한 뒤 남겨주신 번호로 연락드려요. 카드 환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>');
+  let rfAgreed = false;
+  bodyEl.querySelector('#rfAgree').addEventListener('click', () => { rfAgreed = !rfAgreed; bodyEl.querySelector('#rfAgree').setAttribute('aria-pressed', String(rfAgreed)); });
   bodyEl.querySelector('#rfSubmit').addEventListener('click', () => {
     if (ctx.state._rfBusy) return;
     const reason = String(bodyEl.querySelector('#rfReason').value || '').trim();
     const w = bodyEl.querySelector('#fRfReason');
     w.classList.toggle('invalid', reason.length < 5);
     if (reason.length < 5) { ctx.toast('환불 사유를 5자 이상 적어 주세요'); return; }
+    if (!rfAgreed) { ctx.toast('환불 처리·연락을 위한 개인정보 동의가 필요해요'); return; }
     const u = ctx.user();
     const name = String(b.name || u.name || '').trim();
     const phone = digits(b.phone || u.phone || '');
@@ -1141,7 +1181,7 @@ export function openRefund(ctx, b) {
 /* ---------- 회원 탈퇴 (OTP 확인 후 /api/account/delete) ---------- */
 export function openLeave(ctx) {
   const u = ctx.user();
-  const L = { step: 1, phone: u.loggedIn ? u.phone : '', code: '', busy: false, err: '' };
+  const L = { step: 1, phone: u.loggedIn ? u.phone : '', code: '', busy: false, err: '', agree: false };
   function draw() {
     if (L.step === 1) {
       openSheet('회원 탈퇴',
@@ -1151,8 +1191,11 @@ export function openLeave(ctx) {
           ? `<div class="card rows" style="margin-bottom:14px"><div class="row"><span class="k">탈퇴 번호</span><span class="v">${u.masked}</span></div></div>`
           : '<div class="field" id="fLvPhone"><label for="lvPhone">휴대폰 번호</label><input id="lvPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>')
         + `<p class="err" id="lvErr" role="alert" style="min-height:18px;font-size:.82rem;color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
+        /* v173 — 삭제는 되돌릴 수 없으므로 확인·동의 체크 없이는 진행하지 않는다 */
+        + `<button class="agree" type="button" id="lvAgree" aria-pressed="${L.agree}" style="margin-bottom:12px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>삭제 내용을 확인했고, 되돌릴 수 없다는 데 동의해요<small>탈퇴하면 이 기기와 서버의 예약·문의·지원서 기록이 함께 삭제돼요</small></span></button>`
         + `<button class="btn" type="button" id="lvSend" style="background:var(--red)" ${L.busy ? 'disabled' : ''}>${L.busy ? '인증번호 보내는 중…' : '인증번호 받기'}</button>`
         + '<button class="btn line" type="button" id="lvNo" style="margin-top:9px">취소</button>');
+      bodyEl.querySelector('#lvAgree').addEventListener('click', () => { L.agree = !L.agree; bodyEl.querySelector('#lvAgree').setAttribute('aria-pressed', String(L.agree)); });
       bodyEl.querySelector('#lvSend').addEventListener('click', () => {
         let p = L.phone;
         if (!u.loggedIn) {
@@ -1163,6 +1206,7 @@ export function openLeave(ctx) {
           if (!ok) return;
           L.phone = p;
         }
+        if (!L.agree) { L.err = '탈퇴 안내 확인·동의에 체크해 주세요.'; draw(); return; }
         L.busy = true; L.err = ''; draw();
         requestOtp(p).then(() => { L.busy = false; L.step = 2; draw(); const c = bodyEl.querySelector('#lvCode'); if (c) c.focus(); ctx.toast('인증번호를 보냈어요. 문자를 확인해 주세요'); })
           .catch((err) => { L.busy = false; L.err = otpErrorText(err, 'send'); draw(); });
@@ -1198,8 +1242,10 @@ export function openLeave(ctx) {
         const c = String((err && err.code) || '');
         L.err = c === 'code_mismatch' || c === 'code_expired' || c === 'no_code' || c === 'too_many_attempts' ? otpErrorText(err, 'verify')
           : c === 'network' || c === 'timeout' ? '인터넷 연결을 확인하고 다시 시도해 주세요.'
+            : c === 'auth_required' || c === 'auth_failed' ? '본인확인이 만료됐어요. 인증번호를 다시 받아 주세요.'
             : c === 'mass_delete_blocked' ? '탈퇴 처리를 확인하고 있어요. 잠시 뒤 카카오 채널로 문의해 주세요.'
               : '지금은 탈퇴 처리에 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.';
+        if (c === 'auth_required' || c === 'auth_failed') { L.step = 1; L.code = ''; }
         draw();
       });
     });
@@ -1270,6 +1316,8 @@ export function openReview(ctx, b) {
         if (isAuthErr(err)) { closeSheet(); reauthThen(ctx, send); return; }
         draw();
         if (c === 'visit_required') ctx.toast('방문 완료 후에만 후기를 남길 수 있어요');
+        else if (c === 'patient_required' || c === 'forbidden') ctx.toast('방문 완료된 본인 예약에만 후기를 남길 수 있어요');
+        else if (c === 'text_too_long') ctx.toast('후기는 500자까지 적을 수 있어요');
         else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 후기가 등록되지 않았어요');
         else ctx.toast('후기를 등록하지 못했어요. 잠시 뒤 다시 시도해 주세요');
       });
@@ -1458,13 +1506,18 @@ export function openCallback(ctx) {
     + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`
     + `<div class="field"><label for="cbPhone">휴대폰 번호</label><input id="cbPhone" type="tel" inputmode="numeric" value="${u.loggedIn ? fmtPhone(u.phone) : ''}" placeholder="010-0000-0000"></div>`
     + `<div class="field"><label for="cbTime">통화 희망 시간</label><select id="cbTime">${INQ_TIMES.map((t) => `<option>${t}</option>`).join('')}</select></div>`
+    /* v173 — 전화 예약 요청에도 필수 개인정보 수집·이용 동의를 받는다 */
+    + '<button class="agree" type="button" id="cbAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>전화 안내를 위한 개인정보(이름·번호) 수집·이용에 동의해요<small>통화 안내에만 사용하고 이 기기에만 저장해요</small></span></button>'
     + '<button class="btn" type="button" id="cbSubmit">전화 예약 요청 남기기</button>'
     + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size:.82rem;color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
+  let cbAgreed = false;
+  bodyEl.querySelector('#cbAgree').addEventListener('click', () => { cbAgreed = !cbAgreed; bodyEl.querySelector('#cbAgree').setAttribute('aria-pressed', String(cbAgreed)); });
   bodyEl.querySelector('#cbSubmit').addEventListener('click', () => {
     const name = String((bodyEl.querySelector('#cbName') || {}).value || '').trim();
     const phone = normPhone((bodyEl.querySelector('#cbPhone') || {}).value || '');
     if (name.length < 2) { ctx.toast('이름을 2자 이상 입력해 주세요'); return; }
     if (!/^01[0-9]\d{8,9}$/.test(phone)) { ctx.toast('휴대폰 번호를 정확히 입력해 주세요'); return; }
+    if (!cbAgreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const time = (bodyEl.querySelector('#cbTime') || {}).value || '아무 때나 괜찮아요';
     list.unshift({ id: 'cb-' + Date.now(), name, phone, time, at: new Date().toISOString() });
     ctx.state.callbacks = list.slice(0, 10);

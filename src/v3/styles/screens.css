@@ -15,7 +15,7 @@
 /* v171 — 히어로 손가락 스와이프: 가로·세로 모두 허용(pan-x pan-y) · 이미지 드래그/선택/롱프레스가 스와이프를 삼키지 않게 */
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
 .hero-track::-webkit-scrollbar{display:none}
-.hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#2E7BF0 0%,#1B64DA 46%,#14213D 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
+.hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#4C8FF2 0%,#2F7BE8 52%,#1B64DA 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
   text-align:left;display:block;padding:0;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
 .hero-card .shade,.hero-card .cap,.hero-card img,.hero-card h2,.hero-card p,.hero-card .badge,.hero-card .btn{pointer-events:none}
 .hero-card img,.hero-card span{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
@@ -23,8 +23,9 @@
 .hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
 .hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
 .hero-dot.is-on::after{width:22px;background:var(--blue)}
-.hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top}
-.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.92) 0,rgba(10,22,48,.82) 24%,rgba(10,22,48,.62) 40%,rgba(10,22,48,.34) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
+.hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top;background:#DCE4EE}
+/* v173 — 히어로 로딩 중 빈(검은) 영역이 보이지 않게: 밝은 브랜드 배경 + 바닥 그라데이션을 약간 풀어 사진이 보이게 */
+.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.76) 24%,rgba(10,22,48,.58) 40%,rgba(10,22,48,.32) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
 .hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
 .hero-card .cap{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
 /* v171 — 대표님 12:11 피드백(IMG_8714 "글자도 크고") · 
@@ -370,7 +371,7 @@
 .counter-ring .num b{font-size:3.375rem;font-weight:800;color:var(--navy);line-height:1}
 .counter-ring .num span{font-size:0.8125rem;color:var(--faint);font-weight:700;margin-top:6px}
 .tap-btn{width:100%;min-height:72px;border-radius:20px;background:var(--blue-d);color:#fff;
-  font-size:1.1875rem;font-weight:800;transition:transform .1s var(--ease),background .15s}
+  font-size:0.9375rem;font-weight:600;transition:transform .1s var(--ease),background .15s}
 .tap-btn:active{transform:scale(.97);background:var(--blue-d)}
 .tap-btn:disabled{background:#c4ccd4}
 
@@ -492,6 +493,10 @@
 .faq summary .chev svg{width:18px;height:18px}
 .faq details[open] summary .chev{transform:rotate(90deg)}
 .faq details p{margin:0;padding:0 0 18px;font-size:0.9062rem;line-height:1.72;color:var(--sub);word-break:keep-all}
+/* v173 — FAQ 열림/닫힘 전환 애니메이션 */
+.faq details[open] .faq-a{animation:faqOpen .2s var(--ease) both}
+@keyframes faqOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.faq details[open] .faq-a{animation:none}}
 .inq-done{background:#fff;border:1.5px solid #bcd7fb;border-radius:22px;box-shadow:var(--shadow);padding:26px 22px;text-align:center}
 .inq-done .mark{width:64px;height:64px;border-radius:50%;background:var(--blue-bg);display:grid;place-items:center;margin:0 auto 17px}
 .inq-done .mark svg{width:30px;height:30px;color:var(--blue-d)}
@@ -578,3 +583,13 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
 .safety-note p b{display:inline;color:#B83227;font-weight:700}
 .safety-note .sn-fine{font-size:0.78125rem;color:#475569}
 .sl-safety{margin:8px 0 0;font-size:0.8125rem;font-weight:600;color:#8A3A16;line-height:1.55;word-break:keep-all}
+/* v173 — 360px 좌우에서 마이 지갑(포인트 45,000 P)이 칸을 넘지 않게 패딩·글자 크기를 살짝 줄인다 */
+@media (max-width:374px){
+  .profile .wallet{gap:6px}
+  .profile .wallet > div,.profile .wallet > button{padding:13px 9px;border-radius:14px}
+  .profile .wallet b{font-size:0.9375rem}
+  .profile .wallet span{font-size:0.75rem}
+}
+/* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게 2열+1열로 줄바꿈한다 */
+html[data-font-scale="lg"] .profile .wallet{flex-wrap:wrap}
+html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 40%;padding:13px 12px}

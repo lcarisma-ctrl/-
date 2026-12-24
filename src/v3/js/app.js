@@ -227,7 +227,7 @@ const ctx = {
     const ok = store.saveV3State(state);
     if (!ok && !state._storageWarned) {
       state._storageWarned = true;
-      try { setTimeout(() => { try { toast('이 기기에 저장하지 못했어요. 저장 공간이 부족하면 브라우저 데이터를 정리해 주세요'); } catch (_) {} }, 30); } catch (_) {}
+      try { setTimeout(() => { try { ctx.toast('이 기기에 저장하지 못했어요. 저장 공간이 부족하면 브라우저 데이터를 정리해 주세요'); } catch (_) {} }, 30); } catch (_) {}
     }
     return ok;
   },
@@ -243,7 +243,8 @@ const ctx = {
   teacherSubject,
   teacherAnd,
   reservationStatus() { return reservationStatusOf(state.reservation.status); },
-  chatOpen() { return reservationStatusOf(state.reservation.status).chatOpen; },
+  /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약 확정 대화를 열지 않는다 */
+  chatOpen() { return !!(ctx.user().loggedIn && reservationStatusOf(state.reservation.status).chatOpen); },
   setReservationStatus(id) {
     if (!RESERVATION_STATUS[id]) return false;
     state.reservation.status = id;
@@ -336,8 +337,15 @@ const ctx = {
       return { ok: true, updated, count: (d.items || []).length };
     }).catch((err) => {
       if (ctx._syncMineP === p) ctx._syncMineP = null;
-      if (manual) ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약 상태를 불러오지 못했어요');
-      return { ok: false, error: (err && err.code) || 'network' };
+      const c = String((err && err.code) || '');
+      /* v173 — 서버 토큰(30분) 만료 401이면 조용히 실패하지 않고 재인증 후 같은 새로고침을 이어간다 */
+      if (manual && (c === 'auth_required' || c === 'auth_failed')) {
+        ctx.openAuth({ intent: 'login', mode: 'phone', phone: auth.sessionPhone(), purpose: 'reauth', onVerified: () => { try { ctx.syncMine(true); } catch (_) {} } });
+        ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
+        return { ok: false, error: c };
+      }
+      if (manual) ctx.toast(c === 'network' || c === 'timeout' ? '인터넷 연결을 확인해 주세요' : '예약 상태를 불러오지 못했어요');
+      return { ok: false, error: c || 'network' };
     });
     ctx._syncMineP = p;
     return p;
@@ -387,6 +395,19 @@ function render() {
   lastHash = location.hash;
   if (!sameRoute && sheets.isOpen()) sheets.closeSheet(true);
 
+  /* v173 — 알 수 없는 해시 경로·없는 선생님 id 는 빈 화면 대신 홈으로 안전하게 돌려보낸다 */
+  const rawPath0 = location.hash.replace(/^#\/?/, '').split('?')[0];
+  const rawParts0 = rawPath0.split('/').filter(Boolean);
+  let badHash = '';
+  if (rawParts0[0] && !SCREENS[rawParts0[0]]) badHash = '알 수 없는 주소예요. 홈으로 이동했어요.';
+  else if ((rawParts0[0] === 'detail' || rawParts0[0] === 'booking') && rawParts0[1]) {
+    let pid0 = rawParts0[1]; try { pid0 = decodeURIComponent(pid0); } catch (_) {}
+    if (!PARTNERS.some((p) => p.id === pid0)) badHash = '선생님 정보를 찾을 수 없어요. 홈으로 이동했어요.';
+  }
+  if (badHash) {
+    try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (_) {}
+    setTimeout(() => { try { ctx.toast(badHash); } catch (_) {} }, 40);
+  }
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
   currentName = name;
@@ -530,12 +551,37 @@ function cleanPayQuery() {
 
 function restoreBookingFromPending(p) {
   if (!p) return;
+  /* v173 — 쿠폰·증상·안심 옵션까지 복원하고, 동의(agree)는 결제 복귀 시 항상 미동의(false)로 되돌린다 */
   state.booking = {
     step: 2, partnerId: p.partnerId || 'A', product: p.planId || 'once',
     dateIso: p.dateIso || '', time: p.time || '',
     name: p.name || '', phone: p.phone || '', addr: p.addr || '', memo: p.memo || '',
+    couponId: p.couponId || '', symptoms: Array.isArray(p.symptoms) ? p.symptoms.slice() : [], safe: Object.assign({}, p.safe || {}),
     pay: '토스페이먼츠', agree: false,
   };
+}
+
+/* v173 — 토스 결제창에서 결제하지 않고 뒤로가기·앱 복귀로 돌아온 경우(유효 30분 안의 pending 주문):
+   결제를 취소한 것으로 보고 동의 false · 쿠폰/상품 복원 · 중복 결제 방지를 위해 pending 주문을 비운다. */
+function handlePayBack() {
+  if (new URLSearchParams(location.search).get('payment')) return false;
+  const pending = store.loadPendingPay();
+  if (!pending) return false;
+  const fresh = pending.at && (Date.now() - Number(pending.at) < 30 * 60 * 1000);
+  store.clearPendingPay();
+  if (!fresh) return false;
+  restoreBookingFromPending(pending);
+  if (pending.confirming) {
+    /* 승인 확인 도중 새로고침·복귀 — 결과를 단정하지 않고 확인 안내를 남긴다 */
+    state.payReturn = { type: 'timeout', code: 'timeout', message: '결제가 아직 확인되지 않았어요. 결제가 완료됐다면 예약 내역을 확인하거나 카카오 채널로 문의해 주세요.', orderId: pending.orderId || '' };
+  } else {
+    state.payReturn = { type: 'fail', code: '', message: '결제를 취소했어요. 다시 시도할 수 있어요.' };
+  }
+  ctx.save();
+  if (location.hash === '#/booking') render();
+  else location.hash = '#/booking';
+  setTimeout(() => ctx.toast((state.payReturn && state.payReturn.message) || '결제를 취소했어요. 다시 시도할 수 있어요'), 60);
+  return true;
 }
 
 function handlePayReturn() {
@@ -574,6 +620,7 @@ function handlePayReturn() {
   // 승인 확인 — 서버(/api/pay/confirm)가 토스에 승인 요청 후 예약 행까지 만든다.
   state.payReturn = { type: 'confirming', orderId };
   app.dataset.payPhase = 'confirming';
+  try { const c0 = store.loadPendingPay(); if (c0 && String(c0.orderId) === String(orderId)) { c0.confirming = true; store.savePendingPay(c0); } } catch (_) {}
   pay.PAY.confirm({ paymentKey, orderId, amount }).then((r) => {
     if (!r || r.ok !== true || r.status !== 'DONE') { const e = new Error('toss_error'); e.code = 'toss_error'; throw e; }
     const paidAmount = Number(r.amount) || amount;
@@ -604,8 +651,12 @@ function handlePayReturn() {
   }).catch((err) => {
     const e = err || {};
     const c = String(e.code || '');
+    store.clearPendingPay();
     restoreBookingFromPending(pending);
-    state.payReturn = { type: c === 'amount_mismatch' ? 'mismatch' : (c === 'toss_timeout' || c === 'timeout' || c === 'confirm_timeout' || c === 'network' ? 'timeout' : 'confirm_failed'), code: c, message: pay.payErrorText(e), orderId };
+    /* v173 — 토스가 준 세부 코드(body.code)가 있으면 그에 맞는 안내를 쓴다 */
+    const tossCode = (e.body && e.body.code) ? String(e.body.code) : '';
+    const msg = (c === 'toss_error' && tossCode) ? pay.tossPayErr(tossCode) : pay.payErrorText(e);
+    state.payReturn = { type: c === 'amount_mismatch' ? 'mismatch' : (c === 'toss_timeout' || c === 'timeout' || c === 'confirm_timeout' || c === 'network' ? 'timeout' : 'confirm_failed'), code: c, message: msg, orderId };
     app.dataset.payPhase = 'confirm_failed';
     location.hash = '#/booking';
     ctx.save();
@@ -627,6 +678,9 @@ const kakaoBoot = Gate.handleKakaoRedirect(ctx);
 if (!kakaoBoot) Gate.maybeShowGate(ctx);
 const payHandled = handlePayReturn();
 if (payHandled && !location.hash) location.hash = '#/home';
+if (!payHandled) handlePayBack();
+/* 토스 결제창을 갔다가 브라우저 뒤로가기로 돌아온 경우(bfcache 복원) — 동의·쿠폰 복원을 한 번 더 확인한다 */
+window.addEventListener('pageshow', (ev) => { if (ev && ev.persisted) { try { handlePayBack(); } catch (_) {} } });
 // 로그인 세션이 있으면 내 예약 상태를 서버와 맞춘다 (조용히) + 후기·기록·포인트 최신화
 // v162 — 300ms(타이머)·400ms(load) 중복 호출을 한 번만 실행하도록 가드(이전에는 syncMine·refreshServer 가 두 번 나갔다)
 let bootSyncStarted = false;
@@ -654,7 +708,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v172',
+  version: 'v173',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

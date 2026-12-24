@@ -1,0 +1,1530 @@
+{
+ "360-sm": {
+  "#/home": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/find": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/detail/A": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/booking/A": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/records": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/consult": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/my": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/chat": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/done": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "find2col": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-account": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 정보"
+  },
+  "sheet-payments": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consenthist": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-points": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consent": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "방문 전 전자 동의서"
+  },
+  "sheet-bookings": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "예약 내역"
+  },
+  "sheet-passes": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 이용권"
+  },
+  "sheet-addresses": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 주소 관리"
+  },
+  "sheet-coupons": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "쿠폰함"
+  },
+  "sheet-report": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "보호자 리포트"
+  },
+  "sheet-notiset": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "알림 설정"
+  },
+  "sheet-notices": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "공지사항"
+  },
+  "sheet-terms": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용약관 · 정책"
+  },
+  "sheet-policy": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "취소·환불 정책"
+  },
+  "sheet-biz": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "사업자 정보"
+  },
+  "sheet-guide": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용 안내"
+  },
+  "sheet-safety": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "긴급 연락 · 안전 안내"
+  },
+  "sheet-tools": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "자가 측정 기록"
+  },
+  "sheet-callback": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "전화 예약 요청"
+  },
+  "sheet-apply": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "똑똑쌤 선생님 지원하기"
+  },
+  "sheet-manage": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경·취소"
+  },
+  "sheet-reschedule": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경"
+  },
+  "sheet-fallcheck": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "낙상 위험 체크"
+  },
+  "sheet-chaircheck": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "30초 의자 일어나기"
+  },
+  "guest-my": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-loginrequired": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "로그인하면 이용할 수 있어요"
+  },
+  "booking1": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "booking2": {
+   "overflow": false,
+   "docSW": 360,
+   "vw": 360,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  }
+ },
+ "390-sm": {
+  "#/home": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/find": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/detail/A": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/booking/A": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/records": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/consult": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/my": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/chat": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/done": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "find2col": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-account": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 정보"
+  },
+  "sheet-payments": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consenthist": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-points": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consent": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "방문 전 전자 동의서"
+  },
+  "sheet-bookings": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "예약 내역"
+  },
+  "sheet-passes": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 이용권"
+  },
+  "sheet-addresses": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 주소 관리"
+  },
+  "sheet-coupons": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "쿠폰함"
+  },
+  "sheet-report": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "보호자 리포트"
+  },
+  "sheet-notiset": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "알림 설정"
+  },
+  "sheet-notices": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "공지사항"
+  },
+  "sheet-terms": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용약관 · 정책"
+  },
+  "sheet-policy": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "취소·환불 정책"
+  },
+  "sheet-biz": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "사업자 정보"
+  },
+  "sheet-guide": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용 안내"
+  },
+  "sheet-safety": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "긴급 연락 · 안전 안내"
+  },
+  "sheet-tools": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "자가 측정 기록"
+  },
+  "sheet-callback": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "전화 예약 요청"
+  },
+  "sheet-apply": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "똑똑쌤 선생님 지원하기"
+  },
+  "sheet-manage": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경·취소"
+  },
+  "sheet-reschedule": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경"
+  },
+  "sheet-fallcheck": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "낙상 위험 체크"
+  },
+  "sheet-chaircheck": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "30초 의자 일어나기"
+  },
+  "guest-my": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-loginrequired": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "로그인하면 이용할 수 있어요"
+  },
+  "booking1": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "booking2": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  }
+ },
+ "430-sm": {
+  "#/home": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/find": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/detail/A": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/booking/A": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/records": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/consult": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/my": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/chat": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/done": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "find2col": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-account": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 정보"
+  },
+  "sheet-payments": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consenthist": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-points": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consent": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "방문 전 전자 동의서"
+  },
+  "sheet-bookings": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "예약 내역"
+  },
+  "sheet-passes": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 이용권"
+  },
+  "sheet-addresses": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 주소 관리"
+  },
+  "sheet-coupons": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "쿠폰함"
+  },
+  "sheet-report": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "보호자 리포트"
+  },
+  "sheet-notiset": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "알림 설정"
+  },
+  "sheet-notices": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "공지사항"
+  },
+  "sheet-terms": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용약관 · 정책"
+  },
+  "sheet-policy": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "취소·환불 정책"
+  },
+  "sheet-biz": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "사업자 정보"
+  },
+  "sheet-guide": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용 안내"
+  },
+  "sheet-safety": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "긴급 연락 · 안전 안내"
+  },
+  "sheet-tools": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "자가 측정 기록"
+  },
+  "sheet-callback": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "전화 예약 요청"
+  },
+  "sheet-apply": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "똑똑쌤 선생님 지원하기"
+  },
+  "sheet-manage": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경·취소"
+  },
+  "sheet-reschedule": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경"
+  },
+  "sheet-fallcheck": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "낙상 위험 체크"
+  },
+  "sheet-chaircheck": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "30초 의자 일어나기"
+  },
+  "guest-my": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-loginrequired": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "로그인하면 이용할 수 있어요"
+  },
+  "booking1": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "booking2": {
+   "overflow": false,
+   "docSW": 430,
+   "vw": 430,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  }
+ },
+ "390-lg": {
+  "#/home": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/find": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/detail/A": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/booking/A": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/records": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/consult": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/my": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/chat": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "#/done": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "find2col": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-account": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 정보"
+  },
+  "sheet-payments": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consenthist": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-points": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "결제 내역 · 영수증"
+  },
+  "sheet-consent": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "방문 전 전자 동의서"
+  },
+  "sheet-bookings": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "예약 내역"
+  },
+  "sheet-passes": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 이용권"
+  },
+  "sheet-addresses": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "내 주소 관리"
+  },
+  "sheet-coupons": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "쿠폰함"
+  },
+  "sheet-report": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "보호자 리포트"
+  },
+  "sheet-notiset": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "알림 설정"
+  },
+  "sheet-notices": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "공지사항"
+  },
+  "sheet-terms": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용약관 · 정책"
+  },
+  "sheet-policy": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "취소·환불 정책"
+  },
+  "sheet-biz": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "사업자 정보"
+  },
+  "sheet-guide": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "이용 안내"
+  },
+  "sheet-safety": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "긴급 연락 · 안전 안내"
+  },
+  "sheet-tools": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "자가 측정 기록"
+  },
+  "sheet-callback": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "전화 예약 요청"
+  },
+  "sheet-apply": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "똑똑쌤 선생님 지원하기"
+  },
+  "sheet-manage": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경·취소"
+  },
+  "sheet-reschedule": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "일정 변경"
+  },
+  "sheet-fallcheck": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "낙상 위험 체크"
+  },
+  "sheet-chaircheck": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "30초 의자 일어나기"
+  },
+  "guest-my": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "sheet-loginrequired": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": "로그인하면 이용할 수 있어요"
+  },
+  "booking1": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  },
+  "booking2": {
+   "overflow": false,
+   "docSW": 390,
+   "vw": 390,
+   "normBad": [],
+   "cut": [],
+   "clip": [],
+   "lowC": [],
+   "sheet": ""
+  }
+ }
+}

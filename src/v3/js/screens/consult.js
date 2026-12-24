@@ -131,7 +131,7 @@ export function html(ctx) {
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
       <div class="faq">
-        ${faqList.length ? faqList.map((f) => `<details><summary>${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><p>${f.a}</p></details>`).join('')
+        ${faqList.length ? faqList.map((f, i) => `<details data-faq-i="${i}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')
     : '<p class="notice" style="padding:12px 4px">검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>'}
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
@@ -144,6 +144,14 @@ export function html(ctx) {
 
 export function mount(el, ctx) {
   const c = ctx.state.consult;
+  /* v173 — FAQ 접이식 토글: aria-expanded 를 실제 열림 상태와 맞춘다(키보드·스크린리더 포함) */
+  el.querySelectorAll('#faq details').forEach((d) => {
+    const s = d.querySelector('summary');
+    if (!s) return;
+    const sync = () => s.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+    sync();
+    d.addEventListener('toggle', sync);
+  });
 
   el.addEventListener('input', (e) => {
     const t = e.target;
@@ -176,6 +184,9 @@ export function mount(el, ctx) {
       const a = b.dataset.act;
       if (a === 'noti') ctx.sheets.openNotifs(ctx);
       else if (a === 'openchat') ctx.go('chat', { push: true });
+      /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
+      else if (a === 'callback') ctx.sheets.openCallback(ctx);
+      else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
       else if (a === 'toInquiry') {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });

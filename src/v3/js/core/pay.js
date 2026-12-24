@@ -33,6 +33,16 @@ export function payErrorText(err) {
   if (c === 'order_already_used' || c === 'order_exists') return '이미 처리된 주문이에요. 예약 내역을 확인해 주세요.';
   if (c === 'toss_error') return '카드 결제가 완료되지 않았어요. 금액은 청구되지 않았어요.';
   if (c === 'ip_rate_limited') return '결제 요청이 잠시 많아요. 1분 뒤에 다시 시도해 주세요.';
+  /* v173 — relay.py 가 돌려주는 나머지 오류 코드도 사용자 문구로 맞춘다 */
+  if (c === 'not_payable') return '지금은 이 상품을 결제할 수 없어요. 상품을 다시 골라 주세요.';
+  if (c === 'order_not_found') return '결제 주문을 찾지 못했어요. 처음부터 다시 시도해 주세요.';
+  if (c === 'order_canceled') return '취소된 주문이에요. 다시 시도해 주세요.';
+  if (c === 'order_not_pending') return '이미 처리된 주문이에요. 예약 내역을 확인해 주세요.';
+  if (c === 'toss_invalid_response') return '결제 결과를 확인하지 못했어요. 잠시 뒤 예약 내역을 확인해 주세요.';
+  if (c === 'invalid_phone') return '휴대폰 번호를 다시 확인해 주세요.';
+  if (c === 'name_required') return '이름을 2자 이상 입력해 주세요.';
+  if (c === 'origin_not_allowed' || c === 'forbidden' || c === 'http_403') return '지금 열린 주소에서는 결제를 보낼 수 없어요. 공식 앱 주소에서 다시 시도해 주세요.';
+  if (c === 'bad_json' || c === 'bad_request') return '결제 정보를 확인하지 못했어요. 다시 시도해 주세요.';
   return '결제를 마치지 못했어요. 다시 시도해 주세요.';
 }
 

@@ -3566,6 +3566,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         </div>
       </div>
       <p class="fine" id="callSheetError" role="alert" aria-live="assertive"></p>
+      <label class="consent" for="callAgree" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:13px;line-height:1.55"><input type="checkbox" id="callAgree" style="width:20px;height:20px;flex:none;margin-top:2px"><span>전화 안내를 위한 이름·연락처 수집·이용에 동의합니다. <span class="req-mark">*</span></span></label>
       <div class="rc-actions">
         <button class="btn btn-teal" type="button" id="callSubmit">전화 예약 요청 남기기</button>
         <button class="btn btn-ghost" type="button" data-call-close>닫기</button>
@@ -3747,6 +3748,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <input class="input" id="consult155Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" placeholder="010-0000-0000">
         <p class="err" id="consult155PhoneErr" role="alert">연락처를 정확히 입력해 주세요.</p>
       </div>
+      <label class="consent" for="consult155Agree" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:13px;line-height:1.55"><input type="checkbox" id="consult155Agree" style="width:20px;height:20px;flex:none;margin-top:2px"><span>상담 안내를 위한 연락처 저장·이용에 동의합니다. <span class="req-mark">*</span></span></label>
       <button class="btn btn-navy" type="button" id="consult155Send">상담 신청 남기기</button>
       <button class="btn btn-outline mt-8" type="button" id="consult155Call">전화로 상담하기</button>
       <a class="btn btn-outline mt-8" id="consult155Kakao" href="https://pf.kakao.com/_RiTxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 상담하기</a>
@@ -13043,6 +13045,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var ph = document.getElementById('consult155Phone');
     if (ph && !ph.value) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
     var fld = document.getElementById('f-consult155Phone'); if (fld) fld.classList.remove('is-error');
+    var ag0 = document.getElementById('consult155Agree'); if (ag0) ag0.checked = false;
     var desc = document.getElementById('consult155Desc');
     if (desc) desc.textContent = (bookGateReason155() || '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.') + ' 남긴 연락처는 이 기기에만 저장되고, 실제 전송·문자 발송은 하지 않아요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.';
     try { initConsultRegion158(); } catch (eR158) {}
@@ -13074,6 +13077,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return false;
     }
     if (fld) fld.classList.remove('is-error');
+    var ag155 = document.getElementById('consult155Agree');
+    if (!ag155 || !ag155.checked) { toast('상담 안내를 위한 연락처 저장·이용 동의에 체크해 주세요.'); return false; }
     try { SafeStorage.setItem(PHONE_KEY, v); } catch (e2) {}
     var p158 = document.getElementById('consult155Province'), d158 = document.getElementById('consult155District');
     var reg158 = ((p158 && p158.value) ? p158.value + ' ' : '') + ((d158 && d158.value) ? d158.value : '');
@@ -13094,6 +13099,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $$('#bookTeacherList103 [data-tp101]').forEach(function (b) { b.setAttribute('aria-disabled', 'true'); b.classList.add('is-off155'); });
     var next = document.getElementById('bookNextFoot103');
     if (next) { next.disabled = true; next.setAttribute('aria-disabled', 'true'); next.classList.add('is-off'); }
+  }
+  /* v173 — 안쪽 요소(svg)를 유지한 채 첫 텍스트 노드만 바꿨다 되돌린다(심사 중 = 예약 닫힘 상태 표기 통일) */
+  function setGateNodeText155(el, closedTxt) {
+    if (!el) return;
+    var txtNode = null;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      if (el.childNodes[i].nodeType === 3 && String(el.childNodes[i].nodeValue || '').trim()) { txtNode = el.childNodes[i]; break; }
+    }
+    if (!txtNode) return;
+    if (!el.hasAttribute('data-gate-node-open')) el.setAttribute('data-gate-node-open', txtNode.nodeValue);
+    var want = closedTxt !== null ? String(closedTxt) : el.getAttribute('data-gate-node-open');
+    if (txtNode.nodeValue !== want) txtNode.nodeValue = want;
+    if (closedTxt === null) el.removeAttribute('data-gate-node-open');
   }
   function applyBookGate155() {
     var closed = !bookGateOpen155();
@@ -13124,6 +13142,26 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     setText(document.getElementById('gateGuestBook93'), '상담 신청 · 오픈 알림 받기');
     setText(document.getElementById('p94MemberBook'), '로그인 · 가입하기');
     setText(document.getElementById('productBuy93'), '상담 신청 · 오픈 알림 받기');
+    /* v173 — 예약 화면 CTA·찾기 '바로 예약' 칩·필터의 '바로 예약 가능' 토글까지 심사 중에는 상담 문구로 통일 */
+    setText(document.getElementById('bookCta101'), '상담 신청 · 오픈 알림 받기');
+    setGateNodeText155(document.getElementById('teacherInstant94'), closed ? '상담 가능' : null);
+    if (closed) { try { teacherInstant94 = false; syncInstant94(); } catch (eT94) {} }
+    var tfi = document.getElementById('tf94Instant');
+    if (tfi) {
+      tfi.setAttribute('aria-disabled', closed ? 'true' : 'false');
+      var tfb = tfi.querySelector('b'), tfs = tfi.querySelector('small');
+      if (tfb) {
+        if (!tfb.hasAttribute('data-gate-open-text')) tfb.setAttribute('data-gate-open-text', tfb.textContent);
+        tfb.textContent = closed ? '상담 가능한 선생님만' : tfb.getAttribute('data-gate-open-text');
+        if (!closed) tfb.removeAttribute('data-gate-open-text');
+      }
+      if (tfs) {
+        if (!tfs.hasAttribute('data-gate-open-text')) tfs.setAttribute('data-gate-open-text', tfs.textContent);
+        tfs.textContent = closed ? '지금은 프로필 심사 중이라 상담만 받아요' : tfs.getAttribute('data-gate-open-text');
+        if (!closed) tfs.removeAttribute('data-gate-open-text');
+      }
+      if (closed) { try { f94.instant = false; syncF94Chips(); } catch (eF94) {} }
+    }
     setText(document.getElementById('g68Pill157'), '지금은 상담 신청만 받아요');
     setText(document.getElementById('g68EvalDesc157'), '지역·불편한 곳만 남기면 상담 신청이 끝나요. 선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.');
     var f154 = document.getElementById('p94Fine154'); if (f154) f154.hidden = closed;
@@ -14475,7 +14513,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
           (t.demoReviewing169
             ? '<span class="t94-now">' + icon('clock') + '프로필 심사 중 · 상담 문의 가능</span>'
             : (slot
-            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + (TtModel.isVerified(t, 'license') ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
+            ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
             : '<span class="t94-now is-none">' + icon('calendar') + '3일 안 빈 시간 없음</span>')) +
           '<button class="t97-book" type="button" data-tbook97="' + esc(t.id) + '"' + (slot || t.demoReviewing169 ? '' : ' disabled aria-disabled="true"') + '>' + (t.demoReviewing169 ? '상담 신청' : '예약') + '</button>' +
         '</div>' +
@@ -14714,6 +14752,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var btn = $('#teacherInstant94');
     if (!btn) return;
     btn.addEventListener('click', function () {
+      if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eTI) {} return; }
       teacherInstant94 = !teacherInstant94;
       syncInstant94();
       renderTeachers();
@@ -15039,7 +15078,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         });
         syncF94Chips(); return;
       }
-      if (t.closest('#tf94Instant')) { f94.instant = !f94.instant; syncF94Chips(); return; }
+      if (t.closest('#tf94Instant')) {
+        if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eFI) {} return; }
+        f94.instant = !f94.instant; syncF94Chips(); return;
+      }
       if (t.closest('#tf94Reset')) { f94 = { years: 0, days: [], times: [], instant: false }; syncF94Chips(); return; }
       if (t.closest('#tf94Apply')) {
         closeSheetEl('#teacherFilterSheet94');
@@ -15510,7 +15552,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       '<div class="t94-jump" role="group" aria-label="프로필 구역 바로가기">' +
         '<button type="button" data-ts94="teacherTrust90">자격 안내</button>' +
         '<button type="button" data-ts94="teacherReviews94">후기 ' + Number(t.reviews || 0) + '</button>' +
-        '<button type="button" data-ts94="teacherSlots94">' + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + '</button>' +
+        '<button type="button" data-ts94="teacherSlots94">' + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? '예약 가능 시간' : '상담 신청 시간') + '</button>' +
       '</div>' +
       '<div class="sheet-quiet">' + icon('info') + '<span>금액과 회차권은 <b>예약 단계</b>에서 다시 확인해요.</span></div>' +
       profileNotice116(t) +
@@ -15552,7 +15594,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<p class="sheet-note">실제 방문 시간은 예약 단계에서 날짜를 골라 확정합니다.</p>' +
       '</div>' +
       '<div class="sheet-block" id="teacherSlots94">' +
-        '<p class="sheet-label">' + icon('calendar') + (TtModel.isVerified(t, 'license') ? '예약 가능 시간' : '상담 신청 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
+        '<p class="sheet-label">' + icon('calendar') + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? '예약 가능 시간' : '상담 신청 시간') + ' <span class="fs-micro c-cap fw-600">가까운 3개</span></p>' +
         slotsBook94(t) +
         '<p class="sheet-note">' + (bookGateOpen155() ? '시간을 고르면 그 시간으로 예약을 준비해요. 주소만 확인하면 끝나요.' : '시간을 고르면 그 시간으로 상담 신청을 남길 수 있어요.') + '</p>' +
       '</div>' +
@@ -34357,6 +34399,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (name) name.value = '';
     if (phone) phone.value = '';
     if (memo) memo.value = '';
+    var cg0 = $('#callAgree'); if (cg0) cg0.checked = false;
     cbDraftTime = TtModel.callbackTimes[3];
     renderCallTimes();
     openSheetEl('#callSheet');
@@ -34375,6 +34418,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     };
     if (name.length < 2) return fail('이름을 2자 이상 적어 주세요.', nameEl);
     if (!TtModel.callbackPhoneOk(phone)) return fail('연락처를 정확히 적어 주세요.', phoneEl);
+    var cg1 = $('#callAgree');
+    if (!cg1 || !cg1.checked) return fail('이름·연락처 수집·이용 동의에 체크해 주세요.', cg1);
     var today = TtModel.todayIsoKst();
     var seq = cbStore.items.filter(function (c) { return String(c.createdAt).slice(0, 10) === today; }).length + 1;
     var item = TtModel.normalizeCallback({
