@@ -69,6 +69,11 @@ export function showGate() {
   document.documentElement.classList.add('gate-open');
   try { window.__ttokttokGate161 = { open: true }; } catch (_) {}
 }
+/* v170 — 로그아웃 시 '이 세션은 게이트를 통과했다' 표시를 지워, 다음 화면에서 기본 로그인 첫 화면(#entryGate)이 다시 뜨게 한다 */
+export function resetGateSkip() {
+  try { sessionStorage.removeItem(GATE_KEY); } catch (_) {}
+  try { window.__ttokttokGate161 = { open: false, skipped: false }; } catch (_) {}
+}
 export function hideGate(markSkipped) {
   const el = document.getElementById('entryGate');
   if (el) el.hidden = true;

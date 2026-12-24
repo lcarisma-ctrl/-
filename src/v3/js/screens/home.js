@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
@@ -98,8 +98,8 @@ export function html(ctx) {
     <b>로그인하고 예약·기록·채팅을 이어서</b>
     <p>${GUEST_POLICY.guest}</p>
     <div class="lb-btns">
-      <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
-      <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
+      <button class="btn kk" type="button" data-act="loginKakao" aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작</button>
+      <button class="btn line" type="button" data-act="loginPhone" aria-label="휴대폰 번호로 시작하기">번호로 시작</button>
     </div>
   </div>`) : '';
 
@@ -364,7 +364,16 @@ export function mount(el, ctx) {
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'cond') {
-      ctx.state.find.cond = b.dataset.cond;
+      /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
+      const cond = normalizeCond(b.dataset.cond);
+      const f = ctx.state.find;
+      const keepRegion = f.region;
+      ctx.state.find = Object.assign({}, f, { cond, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
+      const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
+      const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
+      if (keepRegion !== 'all' && !inRegion && anywhere) ctx.state.find.region = 'all';
+      ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);

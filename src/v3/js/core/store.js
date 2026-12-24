@@ -108,6 +108,9 @@ export function saveV3State(state) {
       cards: state.cards || [],
       draft: state.draft || null,
       visitTrack: state.visitTrack || [],
+      /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모)과 보고 있던 날짜 */
+      selfLogs: state.selfLogs || {},
+      recDate: state.recDate || '',
       consentSheet: state.consentSheet || null,
       bookmark: state.bookmark || null,
       callbacks: state.callbacks || [],

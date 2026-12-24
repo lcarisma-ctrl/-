@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v169">
+  <meta name="app-version" content="v170">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -64,8 +64,8 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   /* Ink */
   --ink: #0F1F3D;
   --sub: #475569;        /* 보조·메타 텍스트 (흰바탕 7.6:1 · 앱 배경 7.0:1 — 40~60대 보호자·어르신 가독성) */
-  --cap: #7C8CA3;        /* 아이콘·장식 전용 */
-  --mute: #B6C2D4;
+  --cap: #5B6B80;        /* v170 · 캡션 범례 — 흰바탕 5.4:1 (예전 #7C8CA3 3.4:1은 대비 미달) */
+  --mute: #64748B;       /* v170 · 연한 회색 보조 — 흰바탕 4.76:1 */
 
   /* Brand — bright blue + deep navy */
   --brand: #3182F6;
@@ -289,7 +289,7 @@ h1, h2, h3, h4, p { margin: 0; }
   box-shadow:0 18px 44px rgba(20,33,61,.20),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar.on{display:grid;grid-template-columns:repeat(5,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;min-height:56px;border-radius:22px;
-  font-size:0.7188rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
+  font-size:0.78125rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-selected="true"]{color:var(--blue-d);font-weight:800;background:rgba(49,130,246,.13)}
 .tab:active{transform:scale(.94)}
@@ -403,7 +403,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ==========================================================================
    v160 — 일정 변경 · 영수증 · 환불 · 알림 토글 · 주소 · 회원 탈퇴
    ========================================================================== */
-.btn.sm{min-height:44px;font-size:.85rem;padding:9px 10px;border-radius:13px;gap:5px}
+.btn.sm{min-height:44px;font-size:.85rem;font-weight:700;padding:9px 12px;border-radius:13px;gap:5px}
 .btn.sm svg{width:16px;height:16px}
 .set-list{padding:4px 18px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
@@ -456,7 +456,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .trust div+div{border-left:1px solid var(--line2)}
 .trust svg{width:22px;height:22px;color:var(--blue-d);margin:0 auto 8px;display:block}
 .trust b{display:block;font-size:0.8438rem;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
-.trust span{font-size:0.7188rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
+.trust span{font-size:0.78125rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
 .cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cond{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 6px 15px;text-align:center;
   box-shadow:var(--shadow);transition:transform .15s var(--ease),border-color .15s;min-height:104px}
@@ -492,10 +492,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .ccard .txt .nm{display:flex;align-items:center;gap:7px;font-size:1.0312rem;font-weight:800;color:var(--navy)}
 .ccard .txt .meta{display:block;margin-top:5px;font-size:0.7812rem;color:var(--sub);line-height:1.55;word-break:keep-all}
 .ccard .txt .foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-.ccard .txt .next{font-size:0.75rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:5px}
+.ccard .txt .next{font-size:0.78125rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:5px}
 .ccard .txt .next i{width:6px;height:6px;border-radius:50%;background:var(--green);font-style:normal}
 .ccard .txt .pr{font-size:0.9062rem;font-weight:800;color:var(--navy)}
-.ccard .txt .pr small{font-size:0.7188rem;color:var(--faint);font-weight:600}
+.ccard .txt .pr small{font-size:0.78125rem;color:var(--faint);font-weight:600}
 .steps{display:grid;gap:0;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:6px 20px}
 .step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line2)}
 .step:last-child{border-bottom:0}
@@ -516,7 +516,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .price-row .r b{display:block;font-size:1.0625rem;font-weight:800}
 .price-row .r span{display:block;font-size:0.7188rem;color:#ffd9cc;font-weight:700;margin-top:2px}
 .legal{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
-.legal p{font-size:0.75rem;line-height:1.72;color:var(--faint);margin:0 0 7px;word-break:keep-all}
+.legal p{font-size:0.78125rem;line-height:1.72;color:var(--faint);margin:0 0 7px;word-break:keep-all}
 .legal b{color:var(--sub)}
 
 /* ---------- find ---------- */
@@ -535,14 +535,14 @@ h1, h2, h3, h4, p { margin: 0; }
 .chip{flex:none;min-height:42px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line);
   font-size:0.875rem;font-weight:600;color:var(--sub);transition:all .16s}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
-.chip small{font-size:0.6875rem;font-weight:700;opacity:.75;margin-left:4px}
+.chip small{font-size:0.75rem;font-weight:700;opacity:.8;margin-left:4px}
 .find-tools{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
 .result-count{font-size:0.8438rem;font-weight:600;color:var(--faint)}
 .result-count b{color:var(--blue-d)}
 .filter-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;
   background:#fff;border:1.5px solid var(--line);font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .filter-btn svg{width:16px;height:16px}
-.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:2px 7px}
+.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 7px}
 .sort-btn{display:inline-flex;align-items:center;gap:3px;min-height:42px;padding:0 8px;font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .sort-btn svg{width:15px;height:15px}
 .tcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:22px;
@@ -557,7 +557,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .tcard .field b{color:var(--ink)}
 .tcard .rate{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:0.8125rem;color:var(--sub)}
 .tcard .rate .rev{color:var(--faint)}
-.tcard .verify{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:0.75rem;font-weight:700;color:var(--blue-d)}
+.tcard .verify{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:0.78125rem;font-weight:700;color:var(--blue-d)}
 .tcard .verify svg{width:14px;height:14px}
 .heart{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#c3ccd5;margin:-8px -8px 0 0}
 .heart svg{width:22px;height:22px}
@@ -567,9 +567,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .tcard .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding-top:15px;border-top:1px solid var(--line2)}
 .tcard .next{font-size:0.8125rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:6px;word-break:keep-all}
 .tcard .next i{width:7px;height:7px;border-radius:50%;background:var(--green);font-style:normal;flex:none}
+.tcard .next .nx-t{min-width:0}
 .tcard .next.wait{color:var(--coral-ink)}.tcard .next.wait i{background:var(--coral)}
-.tcard .price{font-size:1.0312rem;font-weight:800;color:var(--navy);text-align:right;flex:none}
-.tcard .price small{font-size:0.75rem;color:var(--faint);font-weight:600}
+.tcard .price{font-size:1.0312rem;font-weight:800;color:var(--navy);text-align:right;flex:none;white-space:nowrap}
+.tcard .price small{font-size:0.78125rem;color:var(--faint);font-weight:600;white-space:nowrap}
 .empty-box{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:44px 26px;text-align:center;box-shadow:var(--shadow)}
 .empty-box h3{font-size:1.125rem;margin:0 0 9px;font-weight:800;color:var(--navy)}
 .empty-box p{margin:0 0 22px;color:var(--sub);font-size:0.9062rem;line-height:1.66;word-break:keep-all}
@@ -591,7 +592,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .stat-row div{padding:17px 6px 15px}
 .stat-row div+div{border-left:1px solid var(--line2)}
 .stat-row b{display:block;font-size:1.125rem;font-weight:800;color:var(--navy);margin-bottom:3px}
-.stat-row span{font-size:0.75rem;color:var(--faint);font-weight:600}
+.stat-row span{font-size:0.78125rem;color:var(--faint);font-weight:600}
 .detail-intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
 .cred{display:flex;gap:14px;padding:17px 19px;border-bottom:1px solid var(--line2)}
@@ -608,7 +609,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .review{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:19px;margin-bottom:11px}
 .review .head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .review .who{font-size:0.875rem;font-weight:800;color:var(--navy)}
-.review .when{font-size:0.75rem;color:var(--faint);margin-left:auto}
+.review .when{font-size:0.78125rem;color:var(--faint);margin-left:auto}
 .review p{margin:0;font-size:0.9062rem;line-height:1.72;color:var(--sub);word-break:keep-all}
 .detail-cta{display:grid;grid-template-columns:54px 1.05fr 1.35fr;gap:8px}
 .detail-cta .btn{white-space:nowrap;padding:13px 8px}
@@ -644,7 +645,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .plan .amt{text-align:right;flex:none}
 .plan .amt b{display:block;font-size:1.0312rem;font-weight:800;color:var(--navy)}
 .plan .amt .free{color:var(--coral-ink)}
-.plan .amt span{font-size:0.75rem;color:var(--faint);display:block;margin-top:2px}
+.plan .amt span{font-size:0.78125rem;color:var(--faint);display:block;margin-top:2px}
 .plan .check,.agree .check{width:25px;height:25px;border-radius:50%;border:1.5px solid #d1d6db;flex:none;display:grid;place-items:center;color:#fff;transition:all .15s}
 .plan .check svg,.agree .check svg{width:13px;height:13px;opacity:0}
 .plan[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
@@ -655,7 +656,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .date-pick{flex:0 0 62px;background:var(--m-bg);border:1.5px solid transparent;border-radius:16px;padding:13px 2px;text-align:center;transition:all .16s;min-height:78px}
 .date-pick span{display:block;font-size:0.7812rem;color:var(--sub);font-weight:600}
 .date-pick b{display:block;font-size:1.1875rem;margin:3px 0;color:var(--navy)}
-.date-pick .avail{display:block;font-size:0.6562rem;font-weight:700;color:var(--green)}
+.date-pick .avail{display:block;font-size:0.75rem;font-weight:700;color:var(--green)}
 .date-pick.sun b{color:var(--red)}.date-pick.sat b{color:var(--blue-d)}
 .date-pick[aria-pressed="true"]{background:var(--navy)}
 .date-pick[aria-pressed="true"] b{color:#fff}
@@ -714,23 +715,23 @@ h1, h2, h3, h4, p { margin: 0; }
 .profile p{margin:0;color:#b9cbe8;font-size:0.8438rem;line-height:1.58;word-break:keep-all}
 .profile .wallet{display:flex;gap:9px;margin-top:20px}
 .profile .wallet > div,.profile .wallet > button{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 15px;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
-.profile .wallet span{display:block;font-size:0.75rem;color:#a9c6f5;font-weight:700;margin-bottom:5px}
+.profile .wallet span{display:block;font-size:0.78125rem;color:#a9c6f5;font-weight:700;margin-bottom:5px}
 .profile .wallet b{display:block;font-size:1.0625rem;font-weight:800;white-space:nowrap;color:#fff}
 .profile .wallet b small{font-size:0.7812rem;color:#b9cbe8;font-weight:600}
 .next-card{background:#fff;border:1.5px solid #bcd7fb;border-radius:22px;box-shadow:var(--shadow);padding:21px;margin:16px 20px 0}
-.next-card .eyebrow{font-size:0.75rem;font-weight:800;letter-spacing:.09em;color:var(--blue-d);margin:0 0 9px}
+.next-card .eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.09em;color:var(--blue-d);margin:0 0 9px}
 .next-card h3{font-size:1.25rem;line-height:1.44;margin:0 0 7px;font-weight:800;color:var(--navy);word-break:keep-all}
 .next-card p{margin:0 0 17px;color:var(--sub);font-size:0.875rem;line-height:1.62;word-break:keep-all}
 .next-card .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.next-card .btn{min-height:51px;font-size:0.9375rem}
+.next-card .btn{min-height:50px;font-size:0.9375rem;font-weight:700}
 .menu-head{font-size:0.8125rem;font-weight:800;letter-spacing:.05em;color:var(--faint);margin:30px 4px 11px}
 .menu-card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:4px 19px}
-.menu button,.menu a{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 0;
-  font-size:1rem;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line2);min-height:65px}
+.menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;
+  font-size:0.9375rem;font-weight:600;letter-spacing:-.01em;color:var(--navy);border-bottom:1px solid var(--line2);min-height:56px}
 .menu button:last-child,.menu a:last-child{border-bottom:0}
-.menu .mic{width:41px;height:41px;border-radius:13px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none}
-.menu .mic svg{width:20px;height:20px}
-.menu .val{margin-left:auto;font-size:0.8438rem;color:var(--sub);font-weight:600;white-space:nowrap}
+.menu .mic{width:37px;height:37px;border-radius:12px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none}
+.menu .mic svg{width:19px;height:19px}
+.menu .val{margin-left:auto;font-size:0.8125rem;color:var(--sub);font-weight:600;white-space:nowrap}
 .menu .chev{margin-left:auto;color:#b0b8c1;flex:none;display:grid;place-items:center}
 .menu .chev svg{width:18px;height:18px}
 .menu .val + .chev{margin-left:3px}
@@ -739,8 +740,8 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size:0.8438rem;font-weight:600;color:var(--sub)}
 .menu .seg button[aria-pressed="true"]{background:#fff;color:var(--blue-d);font-weight:800;box-shadow:0 1px 6px rgba(20,33,61,.14)}
 .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.contact{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;
-  font-size:0.9688rem;font-weight:800;transition:transform .15s var(--ease)}
+.contact{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;
+  font-size:0.9375rem;font-weight:700;transition:transform .15s var(--ease)}
 .contact:active{transform:scale(.98)}
 .contact svg{width:20px;height:20px}
 .contact.call{background:var(--navy);color:#fff}
@@ -848,7 +849,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ---------- record ---------- */
 .rec-hero{margin:8px 20px 0;border-radius:24px;padding:24px 22px;color:#fff;box-shadow:var(--shadow-lg);
   background:linear-gradient(140deg,#14213d 0,#1b3a6b 58%,#1b64da 130%)}
-.rec-hero .eyebrow{font-size:0.75rem;font-weight:800;letter-spacing:.09em;color:#9cc4ff;margin:0 0 9px}
+.rec-hero .eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.09em;color:#9cc4ff;margin:0 0 9px}
 .rec-hero h2{font-size:1.375rem;line-height:1.45;font-weight:800;letter-spacing:-.03em;margin:0 0 8px;word-break:keep-all}
 .rec-hero p{margin:0;font-size:0.875rem;line-height:1.65;color:#c7dbfa;word-break:keep-all}
 .timeline{margin-top:6px}
@@ -864,20 +865,20 @@ h1, h2, h3, h4, p { margin: 0; }
 .tl-body{flex:1;min-width:0;padding-top:3px}
 .tl-body b{display:block;font-size:1rem;color:var(--navy);margin-bottom:4px;word-break:keep-all}
 .tl-body p{margin:0;font-size:0.8438rem;line-height:1.62;color:var(--sub);word-break:keep-all}
-.tl-body .when{font-size:0.75rem;font-weight:800;color:var(--blue-d);letter-spacing:.02em}
+.tl-body .when{font-size:0.78125rem;font-weight:800;color:var(--blue-d);letter-spacing:.02em}
 .rec-empty{background:#fff;border:1.5px dashed #c9d6e8;border-radius:22px;padding:30px 24px;text-align:center}
 .rec-empty h3{font-size:1.125rem;margin:0 0 9px;font-weight:800;color:var(--navy);word-break:keep-all}
 .rec-empty p{margin:0 0 20px;color:var(--sub);font-size:0.9062rem;line-height:1.66;word-break:keep-all}
 .metric-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .metric{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:19px 18px;text-align:left;width:100%}
-.metric span{display:block;font-size:0.7812rem;font-weight:700;color:var(--faint);margin-bottom:7px}
-.metric b{display:block;font-size:1.1875rem;font-weight:800;color:var(--navy);line-height:1.4;word-break:keep-all}
-.metric small{display:block;margin-top:6px;font-size:0.7812rem;color:var(--blue-d);font-weight:700}
+.metric span{display:block;font-size:0.78125rem;font-weight:600;color:var(--sub);margin-bottom:7px}
+.metric b{display:block;font-size:1.0625rem;font-weight:800;color:var(--navy);line-height:1.4;word-break:keep-all}
+.metric small{display:block;margin-top:6px;font-size:0.78125rem;color:var(--blue-d);font-weight:600}
 
 /* ---------- consult (문의) ---------- */
 .kakao-card{display:block;margin:8px 20px 0;background:#fee500;color:#191919;border-radius:24px;padding:23px 22px;box-shadow:var(--shadow-lg);transition:transform .15s var(--ease)}
 .kakao-card:active{transform:scale(.985)}
-.kakao-card .k-eyebrow{font-size:0.75rem;font-weight:800;letter-spacing:.08em;color:#7a5c00;margin:0 0 8px}
+.kakao-card .k-eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.08em;color:#7a5c00;margin:0 0 8px}
 .kakao-card h2{font-size:1.4375rem;line-height:1.42;font-weight:800;letter-spacing:-.03em;margin:0 0 7px;word-break:keep-all}
 .kakao-card p{margin:0 0 17px;font-size:0.875rem;line-height:1.62;color:#4d4300;word-break:keep-all}
 .kakao-card .k-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#191919;color:#fff;border-radius:15px;min-height:54px;font-size:1rem;font-weight:800}
@@ -934,6 +935,51 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 .menu .val{white-space:normal;max-width:50%;text-align:right;line-height:1.35}
 
 .seg button{white-space:nowrap}
+
+/* ==========================================================================
+   v170 — 내 정보 시트 슬림 버튼 · 기록 탭 버튼 무게 완화 · 몸 상태 기록
+   ========================================================================== */
+/* 내 정보 시트 버튼: 19px/800/54px → 15px/600/48px (토스·당근처럼 슬림하고 단정하게) */
+.sheet-body .btn.acct-btn{min-height:48px;padding:11px 16px;font-size:0.9375rem;font-weight:600;border-radius:14px;gap:6px;line-height:1.3}
+.sheet-body .btn.acct-btn.soft{font-weight:600}
+.sheet-body .btn.acct-btn.line{font-weight:600}
+/* 기록 탭 버튼: 한 단계 가볍게 */
+.records-srv .btn.sm,#todayBox .btn.sm,#selfLogBox .btn.sm{font-size:0.84375rem;font-weight:600;min-height:44px;padding:9px 12px}
+.rec-empty .btn{min-height:50px;font-size:1rem;font-weight:700}
+.rec-empty .btn.line{font-weight:600}
+.rec-empty .btn+.btn{min-height:48px;font-size:0.9375rem}
+/* 기록 탭 몸 상태 기록 카드 */
+.sl-card{padding:16px}
+.sl-date{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sl-nav{width:44px;height:44px;border-radius:50%;background:var(--m-bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);flex:none}
+.sl-nav svg{width:18px;height:18px}
+.sl-nav:disabled{opacity:.32;cursor:default}
+.sl-day{text-align:center;flex:1;min-width:0}
+.sl-day b{display:block;font-size:1rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.sl-day span{display:block;margin-top:2px;font-size:0.78125rem;color:var(--sub);font-weight:600}
+.sl-dates{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 12px;padding:0 2px 2px;scrollbar-width:none}
+.sl-dates::-webkit-scrollbar{display:none}
+.sl-datechip{flex:none;min-height:44px;padding:0 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:0.8125rem;font-weight:600;color:var(--sub);display:inline-flex;align-items:center;gap:5px}
+.sl-datechip i{width:6px;height:6px;border-radius:50%;background:var(--blue);font-style:normal}
+.sl-datechip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sl-datechip[aria-pressed="true"] i{background:#7ee2c0}
+.sl-note{display:flex;align-items:center;gap:5px;margin:0 0 10px;font-size:0.78125rem;color:var(--blue-d);font-weight:600;line-height:1.45}
+.sl-note svg{width:14px;height:14px;flex:none}
+.sl-label{display:flex;align-items:baseline;gap:5px;margin:12px 0 8px;font-size:0.875rem;font-weight:700;color:var(--navy)}
+.sl-label b{font-size:1.125rem;font-weight:800;color:var(--blue-d);margin-left:auto}
+.sl-label small{font-size:0.78125rem;color:var(--sub);font-weight:600}
+.sl-scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sl-scale button{min-width:0;min-height:44px;border-radius:12px;background:var(--m-bg);border:1.5px solid transparent;font-size:0.9375rem;font-weight:700;color:var(--navy);transition:background .15s,border-color .15s}
+.sl-scale button[aria-pressed="true"]{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.sl-hint{margin:7px 0 0;font-size:0.78125rem;color:var(--sub);line-height:1.55;word-break:keep-all}
+.sl-motion{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sl-motion button{min-height:46px;border-radius:13px;background:#fff;border:1.5px solid var(--line);font-size:0.875rem;font-weight:600;color:var(--sub)}
+.sl-motion button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);font-weight:700}
+.sl-card .field{margin:14px 0 0}
+.sl-card .field label{font-size:0.8125rem;font-weight:700;color:var(--sub);margin-bottom:6px}
+.sl-card .field textarea{min-height:64px;font-size:0.9375rem;font-weight:500;padding:12px 14px}
+.sl-card .btn{margin-top:12px}
+html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -1136,7 +1182,9 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .login-banner .lb-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .login-banner .lb-btns.single{grid-template-columns:1fr}
 .login-banner .lb-btns.single .btn{white-space:nowrap;padding:0 12px}
-.login-banner .btn{min-height:48px;font-size:.9rem;border-radius:13px}
+.login-banner .btn{min-height:48px;font-size:.875rem;font-weight:700;border-radius:13px;white-space:nowrap;padding:0 8px;gap:6px;letter-spacing:-.02em}
+.login-banner .btn .kk-sym{width:18px;height:18px}
+.login-banner .btn .kk-sym svg{width:17px;height:17px}
 .recent-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
 .sugg-chip{font-size:.78rem;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;min-height:36px}
 /* v169 · 찾기 2열 — 두 열 모두 뷰포트 안에 들어오고 카드 내용이 잘리지 않는 세로형 카드 */
@@ -1147,16 +1195,17 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .two-col .tcard .ph .avabox{width:100%!important;height:104px!important;border-radius:13px}
 .two-col .tcard .who{width:100%;min-width:0}
 .two-col .tcard .name{font-size:0.9375rem;line-height:1.35;gap:4px;letter-spacing:-.02em;word-break:keep-all}
-.two-col .tcard .field{font-size:0.7188rem;line-height:1.45;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
-.two-col .tcard .verify{font-size:0.6563rem;line-height:1.35;margin-top:5px;gap:3px;align-items:flex-start;word-break:keep-all}
+.two-col .tcard .field{font-size:0.78125rem;line-height:1.45;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.two-col .tcard .verify{font-size:0.75rem;line-height:1.35;margin-top:5px;gap:3px;align-items:flex-start;word-break:keep-all}
 .two-col .tcard .verify svg{width:12px;height:12px;flex:none;margin-top:1px}
 .two-col .tcard .heart{position:absolute;top:6px;right:6px;margin:0;width:36px;height:36px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,23,42,.14)}
 .two-col .tcard .heart svg{width:19px;height:19px}
 .two-col .tcard .foot{flex-direction:column;align-items:flex-start;gap:3px;margin-top:9px;padding-top:9px;min-width:0}
-.two-col .tcard .next{font-size:0.6875rem;line-height:1.35;gap:4px;flex-wrap:wrap;word-break:keep-all}
-.two-col .tcard .next i{width:6px;height:6px}
-.two-col .tcard .price{text-align:left;font-size:0.875rem;white-space:nowrap}
-.two-col .tcard .price small{font-size:0.6563rem}
+.two-col .tcard .next{font-size:0.78125rem;line-height:1.4;gap:5px;flex-wrap:nowrap;align-items:flex-start;word-break:keep-all;min-width:0}
+.two-col .tcard .next i{width:6px;height:6px;margin-top:5px;flex:none}
+.two-col .tcard .next .nx-t{flex:1;min-width:0}
+.two-col .tcard .price{text-align:left;font-size:0.84375rem;white-space:nowrap}
+.two-col .tcard .price small{font-size:0.75rem;white-space:nowrap}
 .chart-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 8px;box-shadow:var(--shadow)}
 .chart-wrap svg{width:100%;height:auto;display:block}
 .chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--sub);font-weight:700;padding:4px 4px 6px}
@@ -1173,7 +1222,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .records-srv .rcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin-bottom:9px;box-shadow:var(--shadow)}
 .records-srv .rcard .rh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .records-srv .rcard .rh b{font-size:.95rem;font-weight:800;color:var(--navy)}
-.records-srv .rcard .rh span{font-size:.74rem;color:var(--faint);font-weight:700}
+.records-srv .rcard .rh span{font-size:0.78125rem;color:var(--faint);font-weight:700}
 .records-srv .rcard .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:8px;font-size:.82rem}
 .records-srv .rcard .kv dt{color:var(--faint);font-weight:600}
 .records-srv .rcard .kv dd{margin:0;color:var(--ink);font-weight:600}
@@ -1480,6 +1529,15 @@ const TRUST = [
 ];
 
 // 홈 "어떤 재활이 필요하세요?" — 상태별 진입 6종 (v3)
+// v170 · 몸 상태 기록 — 움직임 범위 3단 (진단·처방 표현 없이 일상 느낌만)
+const SELF_MOTION = [
+  { id: 'limited', label: '제한됨' },
+  { id: 'normal', label: '보통' },
+  { id: 'easy', label: '편안함' },
+];
+const SELF_MOTION_LABEL = { limited: '제한됨', normal: '보통', easy: '편안함' };
+
+// 분야(상태) 키 정규화 — 저장된 값이 화면 라벨('수술 후 재활')이어도 CONDS id('근골격계·수술 후')로 맞춘다
 const CONDS = [
   { id: '뇌졸중·신경계', label: '뇌졸중·신경계', icon: 'brain' },
   { id: '근골격계·수술 후', label: '수술 후 재활', icon: 'bone' },
@@ -1488,6 +1546,14 @@ const CONDS = [
   { id: '언어·연하치료', label: '언어·연하', icon: 'speech' },
   { id: '소아 재활', label: '소아 재활', icon: 'baby' },
 ];
+const normalizeCond = (v) => {
+  const s = String(v == null ? '' : v).trim();
+  if (!s || s === '전체' || s === '전체 분야') return '전체';
+  if (CONDS.some((c) => c.id === s)) return s;
+  const byLabel = CONDS.find((c) => c.label === s);
+  if (byLabel) return byLabel.id;
+  return s;
+};
 
 // 지역 — 고객 매칭은 일산동구·파주, 덕양·일산서구는 오픈 준비 중
 const REGIONS = [
@@ -1823,7 +1889,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, CONDS, REGIONS, PARTNERS, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, COUPON_CODES, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, COUPON_CODES, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -2077,6 +2143,9 @@ function verifyOtp(phone, code) {
 
 function logout() {
   try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+  /* v170 — 로그아웃 뒤 '카카오 로그인됨'·관리자 세션이 남지 않게 함께 정리한다 */
+  try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+  try { localStorage.removeItem(KAKAO_KEY); } catch (_) {}
   clearSignup();
 }
 
@@ -2423,6 +2492,9 @@ function saveV3State(state) {
       cards: state.cards || [],
       draft: state.draft || null,
       visitTrack: state.visitTrack || [],
+      /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모)과 보고 있던 날짜 */
+      selfLogs: state.selfLogs || {},
+      recDate: state.recDate || '',
       consentSheet: state.consentSheet || null,
       bookmark: state.bookmark || null,
       callbacks: state.callbacks || [],
@@ -2870,7 +2942,7 @@ return { live, reviewsForTeacher, reviewSummaryOf, loadReviews, loadRecords, loa
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, REGION_SHEET_LEAD, regionSubOf } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -3242,23 +3314,24 @@ function openAccount(ctx) {
   ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('내 정보',
     `<div class="card rows">${rows}</div>`
-    + '<button class="btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
-    + '<button class="btn soft" type="button" id="accAddr" style="margin-top:9px">내 주소 관리</button>'
-    + '<button class="btn soft" type="button" id="accPay" style="margin-top:9px">결제 내역 · 영수증</button>'
-    + '<button class="btn soft" type="button" id="accConsent" style="margin-top:9px">동의 이력 · 전자 동의서</button>'
-    + '<button class="btn soft" type="button" id="accPoints" style="margin-top:9px">포인트 원장</button>'
-    + '<button class="btn line" type="button" id="accSync" style="margin-top:9px">예약 상태 새로고침</button>'
-    + '<button class="btn line" type="button" id="accLogout" style="margin-top:9px;color:var(--red)">로그아웃</button>'
-    + `<a class="btn line" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:9px;text-decoration:none">계정 삭제 안내 페이지</a>`
-    + '<button class="btn line" type="button" id="accWipe" style="margin-top:9px">이 기기 기록 지우기</button>'
-    + '<button class="link-danger" type="button" id="accLeave" style="margin-top:16px">회원 탈퇴</button>');
+    + '<button class="btn acct-btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accAddr" style="margin-top:8px">내 주소 관리</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accPay" style="margin-top:8px">결제 내역 · 영수증</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accConsent" style="margin-top:8px">동의 이력 · 전자 동의서</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accPoints" style="margin-top:8px">포인트 원장</button>'
+    + '<button class="btn line acct-btn" type="button" id="accSync" style="margin-top:8px">예약 상태 새로고침</button>'
+    + '<button class="btn line acct-btn" type="button" id="accLogout" style="margin-top:8px;color:var(--red)">로그아웃</button>'
+    + `<a class="btn line acct-btn" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
+    + '<button class="btn line acct-btn" type="button" id="accWipe" style="margin-top:8px">이 기기 기록 지우기</button>'
+    + '<button class="link-danger" type="button" id="accLeave" style="margin-top:14px">회원 탈퇴</button>');
   bodyEl.querySelector('#accEdit').addEventListener('click', () => openProfileEdit(ctx));
   bodyEl.querySelector('#accAddr').addEventListener('click', () => openAddresses(ctx));
   bodyEl.querySelector('#accPay').addEventListener('click', () => openPayments(ctx));
   bodyEl.querySelector('#accConsent').addEventListener('click', () => openConsentHistory(ctx));
   bodyEl.querySelector('#accPoints').addEventListener('click', () => openPoints(ctx));
   bodyEl.querySelector('#accSync').addEventListener('click', () => ctx.syncMine(true));
-  bodyEl.querySelector('#accLogout').addEventListener('click', () => { ctx.logout(); closeSheet(); ctx.toast('로그아웃했어요'); ctx.rerender(); });
+  /* v170 — 로그아웃하면 게이트 통과 표시를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
+  bodyEl.querySelector('#accLogout').addEventListener('click', () => { ctx.logout(); closeSheet(true); ctx.rerender(); ctx.toast('로그아웃했어요'); if (ctx.showGate) ctx.showGate(); });
   bodyEl.querySelector('#accWipe').addEventListener('click', () => openWipe(ctx));
   bodyEl.querySelector('#accLeave').addEventListener('click', () => openLeave(ctx));
 }
@@ -3434,7 +3507,23 @@ function reportData(ctx) {
   const condHistText = condHist.length
     ? condHist.map((h) => `${String(h.at || '').slice(5, 10).replace('-', '.')} ${h.value}${h.memo ? ' (' + h.memo + ')' : ''}`).join(' · ')
     : '';
-  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText };
+  /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위)을 리포트에 실제 값으로 반영 */
+  const selfLogs = ctx.state.selfLogs || {};
+  const selfLogValue = (log) => {
+    if (!log) return '';
+    const bits = [];
+    if (log.discomfort != null) bits.push(`불편감 ${Number(log.discomfort)}/10`);
+    if (log.motion) bits.push(`움직임 ${SELF_MOTION_LABEL[log.motion] || log.motion}`);
+    return bits.join(' · ');
+  };
+  const selfLogDates = Object.keys(selfLogs)
+    .filter((d) => selfLogs[d] && (selfLogs[d].discomfort != null || selfLogs[d].motion || String(selfLogs[d].memo || '').trim()))
+    .sort();
+  const todayLog = selfLogs[todayIso] || null;
+  const selfLogTodayText = todayLog ? selfLogValue(todayLog) : '';
+  const selfLogRecent = selfLogDates.slice(-4).reverse().map((d) => ({ date: d, text: selfLogValue(selfLogs[d]), memo: String((selfLogs[d] && selfLogs[d].memo) || '') }));
+  const selfLogRecentText = selfLogRecent.filter((x) => x.text).map((x) => `${x.date.slice(5).replace('-', '.')} ${x.text}`).join(' · ');
+  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText, todayLog, selfLogTodayText, selfLogRecent, selfLogRecentText };
 }
 function openReport(ctx) {
   const d = reportData(ctx);
@@ -3444,6 +3533,8 @@ function openReport(ctx) {
     ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
     ['자가 측정', d.self || '측정 전'],
     ['오늘의 컨디션', d.condText ? escHtml(d.condText) : '기록 없음'],
+    ['오늘의 몸 상태 (불편감 0~10)', d.selfLogTodayText ? escHtml(d.selfLogTodayText) : '기록 없음'],
+    ['최근 몸 상태 기록', d.selfLogRecentText ? escHtml(d.selfLogRecentText) : '기록 없음'],
     ['최근 컨디션 기록', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
     ['최근 컨디션 체크', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
@@ -3451,6 +3542,8 @@ function openReport(ctx) {
   const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
   if (d.condText) lines.push(`· 오늘의 컨디션 ${d.condText}`);
+  if (d.selfLogTodayText) lines.push(`· 오늘의 몸 상태 ${d.selfLogTodayText}`);
+  if (d.selfLogRecentText) lines.push(`· 최근 몸 상태 기록 ${d.selfLogRecentText}`);
   if (d.condHistText) lines.push(`· 최근 컨디션 기록 ${d.condHistText}`);
   if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
   if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
@@ -3472,6 +3565,7 @@ function openReport(ctx) {
     printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
       + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
       + ((d.condText || d.condHistText) ? `<h2>오늘의 컨디션 · 최근 컨디션 기록</h2><table><tr><th>오늘의 컨디션 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 컨디션 기록</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
+      + ((d.selfLogTodayText || d.selfLogRecent.length) ? `<h2>몸 상태 기록 (불편감 0~10 · 움직임 범위)</h2><table><tr><th>오늘의 몸 상태</th><td>${escHtml(d.selfLogTodayText || '기록 없음')}${d.todayLog && d.todayLog.memo ? ' · ' + escHtml(d.todayLog.memo) : ''}</td></tr>${d.selfLogRecent.filter((x) => x.text).map((x) => `<tr><th>${escHtml(x.date)}</th><td>${escHtml(x.text)}${x.memo ? ' · ' + escHtml(x.memo) : ''}</td></tr>`).join('')}</table>` : '')
       + (arows ? `<h2>컨디션 체크 기록</h2><table>${arows}</table>` : '')
       + (jrows ? `<h2>방문 운동 일지</h2><table>${jrows}</table>` : '')
       + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);
@@ -4312,7 +4406,7 @@ return { isOpen, openSheet, closeSheet, openRegion, openNotify, openFilter, open
 
 __def('screens/home', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY } = __imp('data');
+const { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
 
@@ -4410,8 +4504,8 @@ function html(ctx) {
     <b>로그인하고 예약·기록·채팅을 이어서</b>
     <p>${GUEST_POLICY.guest}</p>
     <div class="lb-btns">
-      <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
-      <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
+      <button class="btn kk" type="button" data-act="loginKakao" aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작</button>
+      <button class="btn line" type="button" data-act="loginPhone" aria-label="휴대폰 번호로 시작하기">번호로 시작</button>
     </div>
   </div>`) : '';
 
@@ -4676,7 +4770,16 @@ function mount(el, ctx) {
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'cond') {
-      ctx.state.find.cond = b.dataset.cond;
+      /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
+      const cond = normalizeCond(b.dataset.cond);
+      const f = ctx.state.find;
+      const keepRegion = f.region;
+      ctx.state.find = Object.assign({}, f, { cond, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
+      const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
+      const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
+      if (keepRegion !== 'all' && !inRegion && anywhere) ctx.state.find.region = 'all';
+      ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
@@ -4696,7 +4799,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -4725,12 +4828,20 @@ function reviewsOf(ctx, p) {
   return reviewsForTeacher(ctx.serverReviews(), p);
 }
 
-function filtered(ctx) {
-  const f = ctx.state.find;
+/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨) */
+function matchesCond(p, cond) {
+  const c = normalizeCond(cond);
+  if (c === '전체') return true;
+  return p.field === c || p.fieldLabel === c;
+}
+
+function filtered(ctx, override) {
+  const f = Object.assign({}, ctx.state.find, override || {});
+  const cond = normalizeCond(f.cond);
   let list = PARTNERS.slice();
   if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id));
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
-  if (f.cond !== '전체') list = list.filter((p) => p.field === f.cond);
+  if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
   if (q) list = list.filter((p) => `${p.name} ${p.shortName || ''} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')} ${p.areas.join(' ')}`.includes(q));
   if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
@@ -4764,7 +4875,7 @@ function card(p, ctx, twoCol) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
+      <span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -4773,6 +4884,7 @@ function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d
 
 function html(ctx) {
   const f = ctx.state.find;
+  f.cond = normalizeCond(f.cond);
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
   const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
@@ -4786,14 +4898,17 @@ function html(ctx) {
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
   const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
+  /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게 */
+  const widerByRegion = !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
   if (!list.length) {
     const msg = soonReg
       ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
       : (f.cond === '소아 재활'
         ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-        : '필터를 줄이거나 다른 지역을 골라 보세요.');
+        : (widerByRegion ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.` : '필터를 줄이거나 다른 지역을 골라 보세요.'));
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
       + (soonReg ? `<button class="btn" type="button" data-act="notify" style="margin-bottom:8px">${soonReg.label} 오픈 알림 신청하기</button>` : '')
+      + (widerByRegion ? '<button class="btn" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
   } else {
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
@@ -4902,6 +5017,11 @@ function mount(el, ctx) {
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
         ctx.save();
         ctx.rerender();
+      } else if (a === 'allregion') {
+        ctx.state.find.region = 'all';
+        ctx.save();
+        ctx.rerender();
+        ctx.toast('지역 전체에서 보여드려요');
       } else if (a === 'notify') {
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
         if (r) ctx.sheets.openNotify(ctx, r.label);
@@ -4920,7 +5040,15 @@ function mount(el, ctx) {
         const rr = ctx.region(chip.dataset.region);
         if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
       }
-      if (chip.dataset.cond) ctx.state.find.cond = chip.dataset.cond;
+      if (chip.dataset.cond) {
+        /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
+        const nextCond = normalizeCond(chip.dataset.cond);
+        ctx.state.find.cond = nextCond;
+        if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
+          ctx.state.find.region = 'all';
+          ctx.toast('이 분야 선생님은 다른 지역에 있어요. 지역 전체로 보여드려요');
+        }
+      }
       ctx.save();
       ctx.rerender();
     }
@@ -4933,7 +5061,7 @@ function mount(el, ctx) {
   });
 }
 
-return { title, distanceKm, filtered, html, mount };
+return { title, distanceKm, matchesCond, filtered, html, mount };
 })());
 
 __def('screens/detail', (function() {
@@ -6203,7 +6331,7 @@ return { title, html, mount };
 
 __def('screens/records', (function() {
 const { icon } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS } = __imp('data');
+const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } = __imp('data');
 const { sessionToken } = __imp('core/auth');
 const { live, loadRecords } = __imp('core/live');
 const store = __imp('core/store');
@@ -6235,6 +6363,81 @@ function deltaClass(key, d) {
   return better ? 'delta-up' : 'delta-down';
 }
 function fmtDelta(d) { return d > 0 ? `+${d}` : `${d}`; }
+
+/* ---------- v170 · 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function shiftIso(iso, delta) {
+  const d = store.dateFromIso(iso) || new Date();
+  d.setDate(d.getDate() + delta);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+/* 기록 탭에서 보고 있는 날짜 — 미래로는 가지 않고, 형식이 깨졌으면 오늘로 */
+function recDateOf(ctx) {
+  const today = store.isoToday();
+  const iso = String(ctx.state.recDate || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso > today) return today;
+  return iso;
+}
+function selfLogValue(log) {
+  if (!log) return '';
+  const bits = [];
+  if (log.discomfort != null) bits.push(`불편감 ${Number(log.discomfort)}/10`);
+  if (log.motion) { const m = SELF_MOTION.find((x) => x.id === log.motion); bits.push(`움직임 ${m ? m.label : log.motion}`); }
+  return bits.join(' · ');
+}
+function selfLogHas(log) {
+  return !!(log && (log.discomfort != null || log.motion || String(log.memo || '').trim()));
+}
+function syncSelfLogHistory(ctx, date, log) {
+  const tools = ctx.state.tools || (ctx.state.tools = {});
+  const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'selflog' && h.date === date));
+  const value = selfLogValue(log);
+  const memo = String((log && log.memo) || '').trim();
+  if (value || memo) {
+    hist.unshift({ kind: 'selflog', date, label: '몸 상태 기록', value: value || '메모', memo, at: (log && log.at) || new Date().toISOString() });
+  }
+  tools.history = hist.slice(0, 20);
+}
+function selfLogSection(ctx) {
+  const today = store.isoToday();
+  const cur = recDateOf(ctx);
+  const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+  const log = logs[cur] || {};
+  const has = selfLogHas(log);
+  const off = store.offsetOfIso(cur);
+  const full = ctx.dateLabelIso(cur);
+  const dayLabel = full.replace(/^(오늘|내일|모레)\s*/, '');
+  const rel = off === 0 ? '오늘' : (off === -1 ? '어제' : `${-(off || 0)}일 전`);
+  const dates = [0, -1, -2, -3, -4].map((d) => store.isoOfOffset(d));
+  const chips = dates.map((iso, i) => {
+    const on = iso === cur;
+    const dot = selfLogHas(logs[iso]);
+    const t = i === 0 ? '오늘' : (i === 1 ? '어제' : `${Number(iso.slice(5, 7))}.${Number(iso.slice(8, 10))}`);
+    return `<button class="sl-datechip" type="button" data-sl-date="${iso}" aria-pressed="${on}" aria-label="${t} 기록 보기">${t}${dot ? '<i aria-hidden="true"></i>' : ''}</button>`;
+  }).join('');
+  const nums = Array.from({ length: 11 }, (_, n) => `<button type="button" data-disc="${n}" aria-pressed="${log.discomfort != null && Number(log.discomfort) === n}" aria-label="불편감 ${n}점">${n}</button>`).join('');
+  const motions = SELF_MOTION.map((m) => `<button type="button" data-motion="${m.id}" aria-pressed="${log.motion === m.id}">${m.label}</button>`).join('');
+  return `<div class="sec" id="selfLogBox">
+    <div class="sec-head"><div><h3>몸 상태 기록</h3><p>그날 느낀 불편함과 움직임을 가볍게 남겨요</p></div><span class="badge">이 기기에 저장</span></div>
+    <div class="card sl-card">
+      <div class="sl-date">
+        <button class="sl-nav" type="button" data-act="sl-prev" aria-label="이전 날">${icon('chev-left', { size: 18, stroke: 2 })}</button>
+        <div class="sl-day"><b>${dayLabel}</b><span>${rel}${has ? ' · 기록 있음' : ' · 아직 기록 없음'}</span></div>
+        <button class="sl-nav" type="button" data-act="sl-next" aria-label="다음 날" ${cur === today ? 'disabled' : ''}>${icon('chev-right', { size: 18, stroke: 2 })}</button>
+      </div>
+      <div class="sl-dates" role="group" aria-label="최근 날짜">${chips}</div>
+      ${has ? `<p class="sl-note">${icon('check', { size: 14, stroke: 3 })}${off === 0 ? '오늘 기록' : '지난 기록'}을 불러왔어요. 고쳐서 다시 저장할 수 있어요.</p>` : ''}
+      <p class="sl-label">${off === 0 ? '오늘의 불편감' : '그날의 불편감'} <b>${log.discomfort != null ? log.discomfort : '-'}</b><small>/ 10</small></p>
+      <div class="sl-scale" role="group" aria-label="불편감 0부터 10까지">${nums}</div>
+      <p class="sl-hint">0은 불편 없음, 10은 많이 불편한 상태예요. 내가 느낀 그대로 골라 주세요.</p>
+      <p class="sl-label" style="margin-top:16px">움직임 범위</p>
+      <div class="sl-motion" role="group" aria-label="움직임 범위">${motions}</div>
+      <div class="field"><label for="slMemo">메모 (선택)</label><textarea id="slMemo" rows="2" maxlength="200" placeholder="예) 계단 내려갈 때 무릎이 조금 불편했어요.">${esc(log.memo || '')}</textarea></div>
+      <button class="btn soft sm" type="button" data-act="sl-save">${has ? '수정해서 다시 저장' : '이 날 기록 저장'}</button>
+      <p class="sl-hint" style="margin-top:8px">이 기록은 내가 남기는 참고 메모예요. 정확한 평가는 선생님과 함께 확인해요.</p>
+    </div>
+  </div>`;
+}
 
 function chartHtml(assessments) {
   const list = assessments.slice(-6);
@@ -6460,6 +6663,7 @@ function html(ctx) {
   </div>
   <div class="pad" style="padding-top:26px">
     <div id="recBody">${body}</div>
+    ${selfLogSection(ctx)}
     ${recordsSection(ctx)}
     ${todaySection(ctx)}
     <div class="sec">
@@ -6489,6 +6693,23 @@ function mount(el, ctx) {
       ctx.rerender();
     }
   });
+  /* v170 — 몸 상태 기록 조작 중에는 보던 위치를 유지한다(render 가 맨 위로 올리는 것을 되돌림) */
+  const rerenderKeep = () => {
+    const sc = document.getElementById('scroll');
+    const top = sc ? sc.scrollTop : 0;
+    ctx.rerender();
+    if (sc) sc.scrollTop = top;
+  };
+  /* v170 — 몸 상태 기록: 날짜 이동 · 불편감 0~10 · 움직임 범위 · 저장/수정 */
+  const writeLog = (cur, patch) => {
+    const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+    const log = Object.assign({ discomfort: null, motion: '', memo: '' }, logs[cur] || {});
+    Object.assign(log, patch || {});
+    log.updatedAt = new Date().toISOString();
+    logs[cur] = log;
+    ctx.save();
+    rerenderKeep();
+  };
   el.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'todayMemo') {
       const today = store.isoToday();
@@ -6497,6 +6718,23 @@ function mount(el, ctx) {
     }
   });
   el.addEventListener('click', (e) => {
+    /* v170 — 몸 상태 기록 조작 (날짜 칩 · 이전/다음 날 · 불편감 · 움직임 범위) */
+    const dchip = e.target.closest('[data-sl-date]');
+    if (dchip) { ctx.state.recDate = dchip.dataset.slDate; ctx.save(); rerenderKeep(); return; }
+    const disc = e.target.closest('[data-disc]');
+    if (disc) {
+      const cur = recDateOf(ctx);
+      const memoEl = document.getElementById('slMemo');
+      writeLog(cur, { discomfort: Number(disc.dataset.disc), ...(memoEl ? { memo: String(memoEl.value || '').trim().slice(0, 200) } : {}) });
+      return;
+    }
+    const mot = e.target.closest('[data-motion]');
+    if (mot) {
+      const cur = recDateOf(ctx);
+      const memoEl = document.getElementById('slMemo');
+      writeLog(cur, { motion: mot.dataset.motion, ...(memoEl ? { memo: String(memoEl.value || '').trim().slice(0, 200) } : {}) });
+      return;
+    }
     const pain = e.target.closest('[data-today-pain]');
     if (pain) {
       const today = store.isoToday();
@@ -6509,6 +6747,33 @@ function mount(el, ctx) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
+    if (a === 'sl-prev') {
+      ctx.state.recDate = shiftIso(recDateOf(ctx), -1);
+      ctx.save();
+      rerenderKeep();
+      return;
+    }
+    if (a === 'sl-next') {
+      const today = store.isoToday();
+      const next = shiftIso(recDateOf(ctx), 1);
+      if (next <= today) { ctx.state.recDate = next; ctx.save(); rerenderKeep(); }
+      return;
+    }
+    if (a === 'sl-save') {
+      const cur = recDateOf(ctx);
+      const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+      const log = Object.assign({ discomfort: null, motion: '', memo: '' }, logs[cur] || {});
+      log.memo = String((document.getElementById('slMemo') || {}).value || '').trim().slice(0, 200);
+      if (!selfLogHas(log)) { ctx.toast('불편감이나 움직임 범위를 먼저 골라 주세요'); return; }
+      log.at = new Date().toISOString();
+      logs[cur] = log;
+      syncSelfLogHistory(ctx, cur, log);
+      ctx.state.recDate = cur;
+      ctx.save();
+      ctx.toast(cur === store.isoToday() ? '오늘 몸 상태 기록을 저장했어요' : `${Number(cur.slice(5, 7))}.${Number(cur.slice(8, 10))} 몸 상태 기록을 저장했어요`);
+      rerenderKeep();
+      return;
+    }
     if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'book') {
       ctx.bookOrConsult('eval');
@@ -6671,9 +6936,9 @@ function html(ctx) {
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line2);min-height:65px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px">
         <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
-        <span style="font-size:1rem;font-weight:700;color:var(--navy)">글자 크기</span>
+        <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
         <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
           ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
         </span>
@@ -7045,6 +7310,11 @@ function showGate() {
   el.hidden = false;
   document.documentElement.classList.add('gate-open');
   try { window.__ttokttokGate161 = { open: true }; } catch (_) {}
+}
+/* v170 — 로그아웃 시 '이 세션은 게이트를 통과했다' 표시를 지워, 다음 화면에서 기본 로그인 첫 화면(#entryGate)이 다시 뜨게 한다 */
+function resetGateSkip() {
+  try { sessionStorage.removeItem(GATE_KEY); } catch (_) {}
+  try { window.__ttokttokGate161 = { open: false, skipped: false }; } catch (_) {}
 }
 function hideGate(markSkipped) {
   const el = document.getElementById('entryGate');
@@ -7634,7 +7904,7 @@ function initGate(ctx) {
 function authState() { return { open: A.open, mode: A.mode, step: A.step, intent: A.intent, purpose: A.purpose, kakao: A.kakao ? { id: A.kakao.id, nickname: A.kakao.nickname } : null, phone: A.phone, role: A.role }; }
 function openAuthFor(ctx, opts) { return openAuth(ctx, opts); }
 
-return { runIntro, gateSkipped, showGate, hideGate, maybeShowGate, handleKakaoRedirect, openAuth, closeAuth, openTutorial, initGate, authState, openAuthFor };
+return { runIntro, gateSkipped, showGate, resetGateSkip, hideGate, maybeShowGate, handleKakaoRedirect, openAuth, closeAuth, openTutorial, initGate, authState, openAuthFor };
 })());
 
 __def('app', (function() {
@@ -7711,6 +7981,9 @@ const state = {
   cards: [],
   draft: null,
   visitTrack: [],
+  /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) · 기록 탭에서 보고 있는 날짜 */
+  selfLogs: {},
+  recDate: '',
   consentSheet: null,
   bookmark: null,
   callbacks: [],
@@ -7914,6 +8187,8 @@ const ctx = {
       dateIso: bk.dateIso || '', time: bk.time || null,
     }, { name: '', phone: '', addr: '', memo: '', agree: false });
     ctx.save();
+    /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
+    Gate.resetGateSkip();
   },
   /* 회원 탈퇴 직후 — 이 기기의 앱 상태를 처음(게스트)으로 되돌린다 */
   resetAll() {
@@ -7943,6 +8218,8 @@ const ctx = {
     state.cards = [];
     state.draft = null;
     state.visitTrack = [];
+    state.selfLogs = {};
+    state.recDate = '';
     state.consentSheet = null;
     state.chatServer = { bookingId: '', messages: [] };
     state.booking = freshBooking();
@@ -7980,6 +8257,9 @@ const ctx = {
   /* v161 — 게이트·로그인 시트·서버 실데이터 도우미 */
   openAuth(opts) { return Gate.openAuth(ctx, opts); },
   openTutorial() { return Gate.openTutorial(ctx); },
+  /* v170 — 로그아웃 뒤 기본 로그인 첫 화면(#entryGate) 표시 */
+  showGate() { return Gate.showGate(); },
+  resetGateSkip() { return Gate.resetGateSkip(); },
   refreshServer(force) {
     return live.refreshServerState(ctx).then((r) => { if (r && r.fresh) requestRender(); return r; }).catch(() => null);
   },
@@ -8130,6 +8410,9 @@ function loadSaved() {
     if (Array.isArray(s.cards)) state.cards = s.cards;
     if (s.draft && typeof s.draft === 'object') state.draft = s.draft;
     if (Array.isArray(s.visitTrack)) state.visitTrack = s.visitTrack;
+    /* v170 — 날짜별 몸 상태 기록·보고 있던 날짜 복원 */
+    if (s.selfLogs && typeof s.selfLogs === 'object') state.selfLogs = s.selfLogs;
+    if (typeof s.recDate === 'string') state.recDate = s.recDate;
     if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
@@ -8280,7 +8563,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v169',
+  version: 'v170',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

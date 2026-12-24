@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -29,12 +29,20 @@ function reviewsOf(ctx, p) {
   return reviewsForTeacher(ctx.serverReviews(), p);
 }
 
-export function filtered(ctx) {
-  const f = ctx.state.find;
+/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨) */
+export function matchesCond(p, cond) {
+  const c = normalizeCond(cond);
+  if (c === '전체') return true;
+  return p.field === c || p.fieldLabel === c;
+}
+
+export function filtered(ctx, override) {
+  const f = Object.assign({}, ctx.state.find, override || {});
+  const cond = normalizeCond(f.cond);
   let list = PARTNERS.slice();
   if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id));
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
-  if (f.cond !== '전체') list = list.filter((p) => p.field === f.cond);
+  if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
   if (q) list = list.filter((p) => `${p.name} ${p.shortName || ''} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')} ${p.areas.join(' ')}`.includes(q));
   if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
@@ -68,7 +76,7 @@ function card(p, ctx, twoCol) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
+      <span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -77,6 +85,7 @@ function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d
 
 export function html(ctx) {
   const f = ctx.state.find;
+  f.cond = normalizeCond(f.cond);
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
   const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
@@ -90,14 +99,17 @@ export function html(ctx) {
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
   const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
+  /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게 */
+  const widerByRegion = !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
   if (!list.length) {
     const msg = soonReg
       ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
       : (f.cond === '소아 재활'
         ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-        : '필터를 줄이거나 다른 지역을 골라 보세요.');
+        : (widerByRegion ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.` : '필터를 줄이거나 다른 지역을 골라 보세요.'));
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
       + (soonReg ? `<button class="btn" type="button" data-act="notify" style="margin-bottom:8px">${soonReg.label} 오픈 알림 신청하기</button>` : '')
+      + (widerByRegion ? '<button class="btn" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
   } else {
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
@@ -206,6 +218,11 @@ export function mount(el, ctx) {
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
         ctx.save();
         ctx.rerender();
+      } else if (a === 'allregion') {
+        ctx.state.find.region = 'all';
+        ctx.save();
+        ctx.rerender();
+        ctx.toast('지역 전체에서 보여드려요');
       } else if (a === 'notify') {
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
         if (r) ctx.sheets.openNotify(ctx, r.label);
@@ -224,7 +241,15 @@ export function mount(el, ctx) {
         const rr = ctx.region(chip.dataset.region);
         if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
       }
-      if (chip.dataset.cond) ctx.state.find.cond = chip.dataset.cond;
+      if (chip.dataset.cond) {
+        /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
+        const nextCond = normalizeCond(chip.dataset.cond);
+        ctx.state.find.cond = nextCond;
+        if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
+          ctx.state.find.region = 'all';
+          ctx.toast('이 분야 선생님은 다른 지역에 있어요. 지역 전체로 보여드려요');
+        }
+      }
       ctx.save();
       ctx.rerender();
     }

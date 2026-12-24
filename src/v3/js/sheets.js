@@ -3,7 +3,7 @@ import { icon, bustSVG } from './icons.js';
 import {
   BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR,
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
-  COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf,
+  COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL,
   REGION_SHEET_LEAD, regionSubOf,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
@@ -378,23 +378,24 @@ export function openAccount(ctx) {
   ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('내 정보',
     `<div class="card rows">${rows}</div>`
-    + '<button class="btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
-    + '<button class="btn soft" type="button" id="accAddr" style="margin-top:9px">내 주소 관리</button>'
-    + '<button class="btn soft" type="button" id="accPay" style="margin-top:9px">결제 내역 · 영수증</button>'
-    + '<button class="btn soft" type="button" id="accConsent" style="margin-top:9px">동의 이력 · 전자 동의서</button>'
-    + '<button class="btn soft" type="button" id="accPoints" style="margin-top:9px">포인트 원장</button>'
-    + '<button class="btn line" type="button" id="accSync" style="margin-top:9px">예약 상태 새로고침</button>'
-    + '<button class="btn line" type="button" id="accLogout" style="margin-top:9px;color:var(--red)">로그아웃</button>'
-    + `<a class="btn line" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:9px;text-decoration:none">계정 삭제 안내 페이지</a>`
-    + '<button class="btn line" type="button" id="accWipe" style="margin-top:9px">이 기기 기록 지우기</button>'
-    + '<button class="link-danger" type="button" id="accLeave" style="margin-top:16px">회원 탈퇴</button>');
+    + '<button class="btn acct-btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accAddr" style="margin-top:8px">내 주소 관리</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accPay" style="margin-top:8px">결제 내역 · 영수증</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accConsent" style="margin-top:8px">동의 이력 · 전자 동의서</button>'
+    + '<button class="btn soft acct-btn" type="button" id="accPoints" style="margin-top:8px">포인트 원장</button>'
+    + '<button class="btn line acct-btn" type="button" id="accSync" style="margin-top:8px">예약 상태 새로고침</button>'
+    + '<button class="btn line acct-btn" type="button" id="accLogout" style="margin-top:8px;color:var(--red)">로그아웃</button>'
+    + `<a class="btn line acct-btn" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
+    + '<button class="btn line acct-btn" type="button" id="accWipe" style="margin-top:8px">이 기기 기록 지우기</button>'
+    + '<button class="link-danger" type="button" id="accLeave" style="margin-top:14px">회원 탈퇴</button>');
   bodyEl.querySelector('#accEdit').addEventListener('click', () => openProfileEdit(ctx));
   bodyEl.querySelector('#accAddr').addEventListener('click', () => openAddresses(ctx));
   bodyEl.querySelector('#accPay').addEventListener('click', () => openPayments(ctx));
   bodyEl.querySelector('#accConsent').addEventListener('click', () => openConsentHistory(ctx));
   bodyEl.querySelector('#accPoints').addEventListener('click', () => openPoints(ctx));
   bodyEl.querySelector('#accSync').addEventListener('click', () => ctx.syncMine(true));
-  bodyEl.querySelector('#accLogout').addEventListener('click', () => { ctx.logout(); closeSheet(); ctx.toast('로그아웃했어요'); ctx.rerender(); });
+  /* v170 — 로그아웃하면 게이트 통과 표시를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
+  bodyEl.querySelector('#accLogout').addEventListener('click', () => { ctx.logout(); closeSheet(true); ctx.rerender(); ctx.toast('로그아웃했어요'); if (ctx.showGate) ctx.showGate(); });
   bodyEl.querySelector('#accWipe').addEventListener('click', () => openWipe(ctx));
   bodyEl.querySelector('#accLeave').addEventListener('click', () => openLeave(ctx));
 }
@@ -570,7 +571,23 @@ function reportData(ctx) {
   const condHistText = condHist.length
     ? condHist.map((h) => `${String(h.at || '').slice(5, 10).replace('-', '.')} ${h.value}${h.memo ? ' (' + h.memo + ')' : ''}`).join(' · ')
     : '';
-  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText };
+  /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위)을 리포트에 실제 값으로 반영 */
+  const selfLogs = ctx.state.selfLogs || {};
+  const selfLogValue = (log) => {
+    if (!log) return '';
+    const bits = [];
+    if (log.discomfort != null) bits.push(`불편감 ${Number(log.discomfort)}/10`);
+    if (log.motion) bits.push(`움직임 ${SELF_MOTION_LABEL[log.motion] || log.motion}`);
+    return bits.join(' · ');
+  };
+  const selfLogDates = Object.keys(selfLogs)
+    .filter((d) => selfLogs[d] && (selfLogs[d].discomfort != null || selfLogs[d].motion || String(selfLogs[d].memo || '').trim()))
+    .sort();
+  const todayLog = selfLogs[todayIso] || null;
+  const selfLogTodayText = todayLog ? selfLogValue(todayLog) : '';
+  const selfLogRecent = selfLogDates.slice(-4).reverse().map((d) => ({ date: d, text: selfLogValue(selfLogs[d]), memo: String((selfLogs[d] && selfLogs[d].memo) || '') }));
+  const selfLogRecentText = selfLogRecent.filter((x) => x.text).map((x) => `${x.date.slice(5).replace('-', '.')} ${x.text}`).join(' · ');
+  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText, todayLog, selfLogTodayText, selfLogRecent, selfLogRecentText };
 }
 export function openReport(ctx) {
   const d = reportData(ctx);
@@ -580,6 +597,8 @@ export function openReport(ctx) {
     ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
     ['자가 측정', d.self || '측정 전'],
     ['오늘의 컨디션', d.condText ? escHtml(d.condText) : '기록 없음'],
+    ['오늘의 몸 상태 (불편감 0~10)', d.selfLogTodayText ? escHtml(d.selfLogTodayText) : '기록 없음'],
+    ['최근 몸 상태 기록', d.selfLogRecentText ? escHtml(d.selfLogRecentText) : '기록 없음'],
     ['최근 컨디션 기록', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
     ['최근 컨디션 체크', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
@@ -587,6 +606,8 @@ export function openReport(ctx) {
   const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
   if (d.condText) lines.push(`· 오늘의 컨디션 ${d.condText}`);
+  if (d.selfLogTodayText) lines.push(`· 오늘의 몸 상태 ${d.selfLogTodayText}`);
+  if (d.selfLogRecentText) lines.push(`· 최근 몸 상태 기록 ${d.selfLogRecentText}`);
   if (d.condHistText) lines.push(`· 최근 컨디션 기록 ${d.condHistText}`);
   if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
   if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
@@ -608,6 +629,7 @@ export function openReport(ctx) {
     printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
       + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
       + ((d.condText || d.condHistText) ? `<h2>오늘의 컨디션 · 최근 컨디션 기록</h2><table><tr><th>오늘의 컨디션 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 컨디션 기록</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
+      + ((d.selfLogTodayText || d.selfLogRecent.length) ? `<h2>몸 상태 기록 (불편감 0~10 · 움직임 범위)</h2><table><tr><th>오늘의 몸 상태</th><td>${escHtml(d.selfLogTodayText || '기록 없음')}${d.todayLog && d.todayLog.memo ? ' · ' + escHtml(d.todayLog.memo) : ''}</td></tr>${d.selfLogRecent.filter((x) => x.text).map((x) => `<tr><th>${escHtml(x.date)}</th><td>${escHtml(x.text)}${x.memo ? ' · ' + escHtml(x.memo) : ''}</td></tr>`).join('')}</table>` : '')
       + (arows ? `<h2>컨디션 체크 기록</h2><table>${arows}</table>` : '')
       + (jrows ? `<h2>방문 운동 일지</h2><table>${jrows}</table>` : '')
       + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);

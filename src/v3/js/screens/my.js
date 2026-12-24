@@ -113,9 +113,9 @@ export function html(ctx) {
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line2);min-height:65px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px">
         <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
-        <span style="font-size:1rem;font-weight:700;color:var(--navy)">글자 크기</span>
+        <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
         <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
           ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
         </span>

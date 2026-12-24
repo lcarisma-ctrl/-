@@ -47,6 +47,15 @@ export const TRUST = [
 ];
 
 // 홈 "어떤 재활이 필요하세요?" — 상태별 진입 6종 (v3)
+// v170 · 몸 상태 기록 — 움직임 범위 3단 (진단·처방 표현 없이 일상 느낌만)
+export const SELF_MOTION = [
+  { id: 'limited', label: '제한됨' },
+  { id: 'normal', label: '보통' },
+  { id: 'easy', label: '편안함' },
+];
+export const SELF_MOTION_LABEL = { limited: '제한됨', normal: '보통', easy: '편안함' };
+
+// 분야(상태) 키 정규화 — 저장된 값이 화면 라벨('수술 후 재활')이어도 CONDS id('근골격계·수술 후')로 맞춘다
 export const CONDS = [
   { id: '뇌졸중·신경계', label: '뇌졸중·신경계', icon: 'brain' },
   { id: '근골격계·수술 후', label: '수술 후 재활', icon: 'bone' },
@@ -55,6 +64,14 @@ export const CONDS = [
   { id: '언어·연하치료', label: '언어·연하', icon: 'speech' },
   { id: '소아 재활', label: '소아 재활', icon: 'baby' },
 ];
+export const normalizeCond = (v) => {
+  const s = String(v == null ? '' : v).trim();
+  if (!s || s === '전체' || s === '전체 분야') return '전체';
+  if (CONDS.some((c) => c.id === s)) return s;
+  const byLabel = CONDS.find((c) => c.label === s);
+  if (byLabel) return byLabel.id;
+  return s;
+};
 
 // 지역 — 고객 매칭은 일산동구·파주, 덕양·일산서구는 오픈 준비 중
 export const REGIONS = [

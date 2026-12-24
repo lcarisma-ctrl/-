@@ -128,6 +128,9 @@ export function verifyOtp(phone, code) {
 
 export function logout() {
   try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+  /* v170 — 로그아웃 뒤 '카카오 로그인됨'·관리자 세션이 남지 않게 함께 정리한다 */
+  try { localStorage.removeItem(ADMIN_KEY); } catch (_) {}
+  try { localStorage.removeItem(KAKAO_KEY); } catch (_) {}
   clearSignup();
 }
 

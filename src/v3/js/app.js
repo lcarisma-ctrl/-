@@ -72,6 +72,9 @@ const state = {
   cards: [],
   draft: null,
   visitTrack: [],
+  /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) · 기록 탭에서 보고 있는 날짜 */
+  selfLogs: {},
+  recDate: '',
   consentSheet: null,
   bookmark: null,
   callbacks: [],
@@ -275,6 +278,8 @@ const ctx = {
       dateIso: bk.dateIso || '', time: bk.time || null,
     }, { name: '', phone: '', addr: '', memo: '', agree: false });
     ctx.save();
+    /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
+    Gate.resetGateSkip();
   },
   /* 회원 탈퇴 직후 — 이 기기의 앱 상태를 처음(게스트)으로 되돌린다 */
   resetAll() {
@@ -304,6 +309,8 @@ const ctx = {
     state.cards = [];
     state.draft = null;
     state.visitTrack = [];
+    state.selfLogs = {};
+    state.recDate = '';
     state.consentSheet = null;
     state.chatServer = { bookingId: '', messages: [] };
     state.booking = freshBooking();
@@ -341,6 +348,9 @@ const ctx = {
   /* v161 — 게이트·로그인 시트·서버 실데이터 도우미 */
   openAuth(opts) { return Gate.openAuth(ctx, opts); },
   openTutorial() { return Gate.openTutorial(ctx); },
+  /* v170 — 로그아웃 뒤 기본 로그인 첫 화면(#entryGate) 표시 */
+  showGate() { return Gate.showGate(); },
+  resetGateSkip() { return Gate.resetGateSkip(); },
   refreshServer(force) {
     return live.refreshServerState(ctx).then((r) => { if (r && r.fresh) requestRender(); return r; }).catch(() => null);
   },
@@ -491,6 +501,9 @@ function loadSaved() {
     if (Array.isArray(s.cards)) state.cards = s.cards;
     if (s.draft && typeof s.draft === 'object') state.draft = s.draft;
     if (Array.isArray(s.visitTrack)) state.visitTrack = s.visitTrack;
+    /* v170 — 날짜별 몸 상태 기록·보고 있던 날짜 복원 */
+    if (s.selfLogs && typeof s.selfLogs === 'object') state.selfLogs = s.selfLogs;
+    if (typeof s.recDate === 'string') state.recDate = s.recDate;
     if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
@@ -641,7 +654,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v169',
+  version: 'v170',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

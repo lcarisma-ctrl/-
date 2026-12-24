@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS } from '../data.js';
+import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } from '../data.js';
 import { sessionToken } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
@@ -32,6 +32,81 @@ function deltaClass(key, d) {
   return better ? 'delta-up' : 'delta-down';
 }
 function fmtDelta(d) { return d > 0 ? `+${d}` : `${d}`; }
+
+/* ---------- v170 · 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function shiftIso(iso, delta) {
+  const d = store.dateFromIso(iso) || new Date();
+  d.setDate(d.getDate() + delta);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+/* 기록 탭에서 보고 있는 날짜 — 미래로는 가지 않고, 형식이 깨졌으면 오늘로 */
+function recDateOf(ctx) {
+  const today = store.isoToday();
+  const iso = String(ctx.state.recDate || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso > today) return today;
+  return iso;
+}
+function selfLogValue(log) {
+  if (!log) return '';
+  const bits = [];
+  if (log.discomfort != null) bits.push(`불편감 ${Number(log.discomfort)}/10`);
+  if (log.motion) { const m = SELF_MOTION.find((x) => x.id === log.motion); bits.push(`움직임 ${m ? m.label : log.motion}`); }
+  return bits.join(' · ');
+}
+function selfLogHas(log) {
+  return !!(log && (log.discomfort != null || log.motion || String(log.memo || '').trim()));
+}
+function syncSelfLogHistory(ctx, date, log) {
+  const tools = ctx.state.tools || (ctx.state.tools = {});
+  const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'selflog' && h.date === date));
+  const value = selfLogValue(log);
+  const memo = String((log && log.memo) || '').trim();
+  if (value || memo) {
+    hist.unshift({ kind: 'selflog', date, label: '몸 상태 기록', value: value || '메모', memo, at: (log && log.at) || new Date().toISOString() });
+  }
+  tools.history = hist.slice(0, 20);
+}
+function selfLogSection(ctx) {
+  const today = store.isoToday();
+  const cur = recDateOf(ctx);
+  const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+  const log = logs[cur] || {};
+  const has = selfLogHas(log);
+  const off = store.offsetOfIso(cur);
+  const full = ctx.dateLabelIso(cur);
+  const dayLabel = full.replace(/^(오늘|내일|모레)\s*/, '');
+  const rel = off === 0 ? '오늘' : (off === -1 ? '어제' : `${-(off || 0)}일 전`);
+  const dates = [0, -1, -2, -3, -4].map((d) => store.isoOfOffset(d));
+  const chips = dates.map((iso, i) => {
+    const on = iso === cur;
+    const dot = selfLogHas(logs[iso]);
+    const t = i === 0 ? '오늘' : (i === 1 ? '어제' : `${Number(iso.slice(5, 7))}.${Number(iso.slice(8, 10))}`);
+    return `<button class="sl-datechip" type="button" data-sl-date="${iso}" aria-pressed="${on}" aria-label="${t} 기록 보기">${t}${dot ? '<i aria-hidden="true"></i>' : ''}</button>`;
+  }).join('');
+  const nums = Array.from({ length: 11 }, (_, n) => `<button type="button" data-disc="${n}" aria-pressed="${log.discomfort != null && Number(log.discomfort) === n}" aria-label="불편감 ${n}점">${n}</button>`).join('');
+  const motions = SELF_MOTION.map((m) => `<button type="button" data-motion="${m.id}" aria-pressed="${log.motion === m.id}">${m.label}</button>`).join('');
+  return `<div class="sec" id="selfLogBox">
+    <div class="sec-head"><div><h3>몸 상태 기록</h3><p>그날 느낀 불편함과 움직임을 가볍게 남겨요</p></div><span class="badge">이 기기에 저장</span></div>
+    <div class="card sl-card">
+      <div class="sl-date">
+        <button class="sl-nav" type="button" data-act="sl-prev" aria-label="이전 날">${icon('chev-left', { size: 18, stroke: 2 })}</button>
+        <div class="sl-day"><b>${dayLabel}</b><span>${rel}${has ? ' · 기록 있음' : ' · 아직 기록 없음'}</span></div>
+        <button class="sl-nav" type="button" data-act="sl-next" aria-label="다음 날" ${cur === today ? 'disabled' : ''}>${icon('chev-right', { size: 18, stroke: 2 })}</button>
+      </div>
+      <div class="sl-dates" role="group" aria-label="최근 날짜">${chips}</div>
+      ${has ? `<p class="sl-note">${icon('check', { size: 14, stroke: 3 })}${off === 0 ? '오늘 기록' : '지난 기록'}을 불러왔어요. 고쳐서 다시 저장할 수 있어요.</p>` : ''}
+      <p class="sl-label">${off === 0 ? '오늘의 불편감' : '그날의 불편감'} <b>${log.discomfort != null ? log.discomfort : '-'}</b><small>/ 10</small></p>
+      <div class="sl-scale" role="group" aria-label="불편감 0부터 10까지">${nums}</div>
+      <p class="sl-hint">0은 불편 없음, 10은 많이 불편한 상태예요. 내가 느낀 그대로 골라 주세요.</p>
+      <p class="sl-label" style="margin-top:16px">움직임 범위</p>
+      <div class="sl-motion" role="group" aria-label="움직임 범위">${motions}</div>
+      <div class="field"><label for="slMemo">메모 (선택)</label><textarea id="slMemo" rows="2" maxlength="200" placeholder="예) 계단 내려갈 때 무릎이 조금 불편했어요.">${esc(log.memo || '')}</textarea></div>
+      <button class="btn soft sm" type="button" data-act="sl-save">${has ? '수정해서 다시 저장' : '이 날 기록 저장'}</button>
+      <p class="sl-hint" style="margin-top:8px">이 기록은 내가 남기는 참고 메모예요. 정확한 평가는 선생님과 함께 확인해요.</p>
+    </div>
+  </div>`;
+}
 
 function chartHtml(assessments) {
   const list = assessments.slice(-6);
@@ -257,6 +332,7 @@ export function html(ctx) {
   </div>
   <div class="pad" style="padding-top:26px">
     <div id="recBody">${body}</div>
+    ${selfLogSection(ctx)}
     ${recordsSection(ctx)}
     ${todaySection(ctx)}
     <div class="sec">
@@ -286,6 +362,23 @@ export function mount(el, ctx) {
       ctx.rerender();
     }
   });
+  /* v170 — 몸 상태 기록 조작 중에는 보던 위치를 유지한다(render 가 맨 위로 올리는 것을 되돌림) */
+  const rerenderKeep = () => {
+    const sc = document.getElementById('scroll');
+    const top = sc ? sc.scrollTop : 0;
+    ctx.rerender();
+    if (sc) sc.scrollTop = top;
+  };
+  /* v170 — 몸 상태 기록: 날짜 이동 · 불편감 0~10 · 움직임 범위 · 저장/수정 */
+  const writeLog = (cur, patch) => {
+    const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+    const log = Object.assign({ discomfort: null, motion: '', memo: '' }, logs[cur] || {});
+    Object.assign(log, patch || {});
+    log.updatedAt = new Date().toISOString();
+    logs[cur] = log;
+    ctx.save();
+    rerenderKeep();
+  };
   el.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'todayMemo') {
       const today = store.isoToday();
@@ -294,6 +387,23 @@ export function mount(el, ctx) {
     }
   });
   el.addEventListener('click', (e) => {
+    /* v170 — 몸 상태 기록 조작 (날짜 칩 · 이전/다음 날 · 불편감 · 움직임 범위) */
+    const dchip = e.target.closest('[data-sl-date]');
+    if (dchip) { ctx.state.recDate = dchip.dataset.slDate; ctx.save(); rerenderKeep(); return; }
+    const disc = e.target.closest('[data-disc]');
+    if (disc) {
+      const cur = recDateOf(ctx);
+      const memoEl = document.getElementById('slMemo');
+      writeLog(cur, { discomfort: Number(disc.dataset.disc), ...(memoEl ? { memo: String(memoEl.value || '').trim().slice(0, 200) } : {}) });
+      return;
+    }
+    const mot = e.target.closest('[data-motion]');
+    if (mot) {
+      const cur = recDateOf(ctx);
+      const memoEl = document.getElementById('slMemo');
+      writeLog(cur, { motion: mot.dataset.motion, ...(memoEl ? { memo: String(memoEl.value || '').trim().slice(0, 200) } : {}) });
+      return;
+    }
     const pain = e.target.closest('[data-today-pain]');
     if (pain) {
       const today = store.isoToday();
@@ -306,6 +416,33 @@ export function mount(el, ctx) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
+    if (a === 'sl-prev') {
+      ctx.state.recDate = shiftIso(recDateOf(ctx), -1);
+      ctx.save();
+      rerenderKeep();
+      return;
+    }
+    if (a === 'sl-next') {
+      const today = store.isoToday();
+      const next = shiftIso(recDateOf(ctx), 1);
+      if (next <= today) { ctx.state.recDate = next; ctx.save(); rerenderKeep(); }
+      return;
+    }
+    if (a === 'sl-save') {
+      const cur = recDateOf(ctx);
+      const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
+      const log = Object.assign({ discomfort: null, motion: '', memo: '' }, logs[cur] || {});
+      log.memo = String((document.getElementById('slMemo') || {}).value || '').trim().slice(0, 200);
+      if (!selfLogHas(log)) { ctx.toast('불편감이나 움직임 범위를 먼저 골라 주세요'); return; }
+      log.at = new Date().toISOString();
+      logs[cur] = log;
+      syncSelfLogHistory(ctx, cur, log);
+      ctx.state.recDate = cur;
+      ctx.save();
+      ctx.toast(cur === store.isoToday() ? '오늘 몸 상태 기록을 저장했어요' : `${Number(cur.slice(5, 7))}.${Number(cur.slice(8, 10))} 몸 상태 기록을 저장했어요`);
+      rerenderKeep();
+      return;
+    }
     if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'book') {
       ctx.bookOrConsult('eval');

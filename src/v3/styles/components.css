@@ -16,7 +16,7 @@
   box-shadow:0 18px 44px rgba(20,33,61,.20),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar.on{display:grid;grid-template-columns:repeat(5,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;min-height:56px;border-radius:22px;
-  font-size:0.7188rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
+  font-size:0.78125rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-selected="true"]{color:var(--blue-d);font-weight:800;background:rgba(49,130,246,.13)}
 .tab:active{transform:scale(.94)}
@@ -130,7 +130,7 @@
 /* ==========================================================================
    v160 — 일정 변경 · 영수증 · 환불 · 알림 토글 · 주소 · 회원 탈퇴
    ========================================================================== */
-.btn.sm{min-height:44px;font-size:.85rem;padding:9px 10px;border-radius:13px;gap:5px}
+.btn.sm{min-height:44px;font-size:.85rem;font-weight:700;padding:9px 12px;border-radius:13px;gap:5px}
 .btn.sm svg{width:16px;height:16px}
 .set-list{padding:4px 18px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
