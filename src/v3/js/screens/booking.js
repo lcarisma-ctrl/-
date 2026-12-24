@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -50,12 +50,15 @@ function progressHTML(step) {
     : `<span class="pstep done"><i>${icon('check', { size: 13, stroke: 2.6 })}</i>선생님·날짜</span><span class="bar"></span><span class="pstep on"><i>2</i>정보 확인</span>`;
 }
 
-/* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open) */
+/* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open)
+   v167 — 한국 법정 공휴일·대체공휴일은 휴무(closed)로 처리(예약 열림 방지) */
 function dateStateOf(partnerId, iso) {
   const p = partnerOf(partnerId);
   const d = dateAtIso(iso);
   if (!d) return { key: 'closed', label: '휴무', disabled: true };
   if (iso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
+  const hol = holidayNameOf(iso);
+  if (hol) return { key: 'closed', label: '휴무', disabled: true, holiday: hol };
   if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
   if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true };
   return { key: 'open', label: '예약 가능', disabled: false };
@@ -69,9 +72,10 @@ function dateRowHTML(b, ctx) {
     const st = dateStateOf(b.partnerId, iso);
     const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
     const off = st.disabled ? ' off' : '';
-    html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}" aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.label}" ${st.disabled ? 'disabled' : ''}>`
+    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) 휴무` : st.label}`;
+    html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
       + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${st.label}</span></button>`;
+      + `<span class="avail">${st.holiday ? '공휴일' : st.label}</span></button>`;
   }
   return html;
 }
@@ -144,15 +148,41 @@ function ctaHTML(ctx) {
   const busy = !!ctx.state._payBusy;
   const consentOk = consentReady(ctx);
   const label = plan.isPass ? '이용권 1회 사용하고 예약 요청하기' : (plan.price === 0 ? '무료 평가 요청하기' : `${won(plan.price)}원 결제하고 예약 요청하기`);
+  /* v167 — 왜 안 눌리지? 대신 무엇이 남았는지 직상단 안내 + 안내/버튼 탭으로 바로 동의 화면·동의 칸으로 이동 (제출 차단은 그대로) */
+  const canSubmit = b.agree && consentOk && !busy;
+  const keep = busy ? 'disabled' : '';
+  const hintKind = !consentOk ? 'consent' : (!b.agree ? 'agree' : '');
+  const hintText = hintKind === 'consent'
+    ? (b.agree ? '전자 동의서 필수 3항목 동의 필요 · 눌러서 동의하기' : '전자 동의서 필수 3항목 동의 필요 · 개인정보 동의 필요 · 눌러서 동의하기')
+    : (hintKind === 'agree' ? '개인정보 수집·이용·환불 정책 동의 필요 · 눌러서 동의하기' : '');
   return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
-    + (consentOk ? '' : '<p class="cta-sum" id="ctaConsentHint" style="margin:-4px 0 8px;color:var(--blue-d);font-weight:700">방문 전 전자 동의서 필수 3항목에 동의하면 예약할 수 있어요</p>')
-    + `<button class="btn" type="button" id="bookNext" ${b.agree && consentOk && !busy ? '' : 'disabled'}>${busy ? '처리 중…' : label}</button>`;
+    + (hintKind ? `<button class="cta-hint-btn" type="button" id="ctaConsentHint" data-hint="${hintKind}">${hintText}</button>` : '')
+    + `<button class="btn" type="button" id="bookNext" aria-disabled="${canSubmit ? 'false' : 'true'}" ${keep}>${busy ? '처리 중…' : label}</button>`;
+}
+
+/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다) */
+function blockedHTML(p) {
+  return `
+  <div class="topbar">
+    <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+    <span class="ttl">예약하기</span>
+  </div>
+  <div class="pad" style="padding-top:8px">
+    <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
+      <span class="badge">${p.status}</span>
+      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 프로필 심사 중인 선생님이에요. 먼저 상담으로 문의해 주세요.</h3>
+      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${p.name} 선생님은 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
+      <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
+      <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
+    </div>
+  </div>`;
 }
 
 export function html(ctx) {
   const b = ctx.state.booking;
   const consentOk = consentReady(ctx);
-  /* v163 · 지난·휴무·마감으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
+  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId));
+  /* v163 · 지난·휴무·마감(공휴일 포함)으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
   const dr = ctx.state.draft && ctx.state.draft.booking && ctx.state.draft.at && (Date.now() - ctx.state.draft.at < 86400000) ? ctx.state.draft.booking : null;
@@ -174,9 +204,9 @@ export function html(ctx) {
       <button class="iconbtn" type="button" data-act="back" aria-label="이전 단계">${icon('chev-left', { size: 23, stroke: 2 })}</button>
       <span class="ttl">예약하기</span>
     </div>
-    <div class="pad" style="padding-top:4px">
+    <div class="pad" style="padding-top:4px;padding-bottom:250px">
       ${payReturnHTML(ctx)}
-      <div class="progress" aria-label="예약 단계 2 / 2">${progressHTML(2)}</div>
+      <div class="psteps" aria-label="예약 단계 2 / 2">${progressHTML(2)}</div>
       <div class="book-card">
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
@@ -189,13 +219,13 @@ export function html(ctx) {
         <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
           <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${b.addr}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
-        ${saved.length ? `<div class="chips" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${a.addr.replace(/"/g, '&quot;')}" aria-pressed="${b.addr === a.addr}">${a.label}</button>`).join('')}</div>` : ''}
+        ${saved.length ? `<div class="chips inline" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${a.addr.replace(/"/g, '&quot;')}" aria-pressed="${b.addr === a.addr}">${a.label}</button>`).join('')}</div>` : ''}
         <div style="display:flex;gap:6px;margin:-4px 0 14px">
           <button class="btn soft sm" type="button" data-act="addrSearch">주소 검색</button>
           <button class="btn line sm" type="button" data-act="addrNow">현재 위치로 찾기</button>
         </div>
         <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
-          <div class="chips" style="padding:0;flex-wrap:wrap" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
+          <div class="chips inline" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
         <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
           <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
       </div>
@@ -203,7 +233,10 @@ export function html(ctx) {
         <h3>안심 옵션 <span class="badge gray">선택</span></h3>
         <p class="hint">나중에 바꿀 수 있어요.</p>
         ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
-        <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}" style="margin-top:10px;width:100%">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
+        <div class="consent-row">
+          <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
+          <span class="badge ${consentOk ? 'green' : 'coral'}" id="consentBadge">${consentOk ? '동의 완료 ✓' : '미동의 · 필수'}</span>
+        </div>
       </div>
       <div class="book-card" id="payCard" ${plan.price === 0 ? 'hidden' : ''}>
         <h3>결제 수단</h3>
@@ -217,14 +250,14 @@ export function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <div class="chips" style="padding:2px 0 0;flex-wrap:wrap" role="group" aria-label="쿠폰 선택">
+        <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${(ctx.state.coupons || []).filter((c) => c && !c.used).map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${b.couponId === c.id}">${c.title} -${won(c.amount)}원</button>`).join('')}
           <button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>
         </div>
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span>개인정보 수집·이용과 취소·환불 정책에 동의해요          <small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
+        <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>개인정보 수집·이용과 취소·환불 정책에 동의해요</span><span class="badge ${b.agree ? 'green' : 'coral'}" id="agreeBadge">${b.agree ? '동의 완료 ✓' : '미동의 · 필수'}</span></span><small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
       </button>
     </div>`;
   }
@@ -234,9 +267,9 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
     <span class="ttl">예약하기</span>
   </div>
-  <div class="pad" style="padding-top:4px">
+  <div class="pad" style="padding-top:4px;padding-bottom:180px">
     ${resumeBanner}
-    <div class="progress" aria-label="예약 단계 1 / 2">${progressHTML(1)}</div>
+    <div class="psteps" aria-label="예약 단계 1 / 2">${progressHTML(1)}</div>
     <div class="book-card">
       <h3>담당 선생님</h3>
       <div class="teacher-mini">
@@ -424,6 +457,21 @@ function submitPass(ctx, b) {
 
 export function mount(el, ctx) {
   const b = ctx.state.booking;
+  const p0 = partnerOf(b.partnerId);
+  /* v167 — 심사 중 선생님: 예약·결제 제출 경로 전체를 막고 상담으로 보낸다 */
+  if (isPartnerReviewing(p0)) {
+    ctx.state._bookingResumeSubmit = false;
+    ctx.setFixed('');
+    el.addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]');
+      if (!act) return;
+      const a = act.dataset.act;
+      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
+      else if (a === 'back') ctx.back('home');
+      else if (a === 'find') ctx.go('find');
+    });
+    return;
+  }
   const saveDraft = () => {
     try {
       /* v165 — 유료 상품 선택도 초안으로 저장(날짜를 고르기 전에 새로고침·이동해도 선택이 사라지지 않게) · agree 는 실제 체크값 그대로 */
@@ -448,6 +496,16 @@ export function mount(el, ctx) {
     fill('inPhone', 'phone', u.loggedIn ? fmtPhone(u.phone) : '');
     fill('inAddr', 'addr', pf.addr || '');
   }
+  const focusAgree = () => {
+    const ag = el.querySelector('#agreeBtn');
+    if (ag) {
+      ag.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ag.classList.add('is-need');
+      clearTimeout(mount._agT);
+      mount._agT = setTimeout(() => ag.classList.remove('is-need'), 2000);
+    }
+    ctx.toast('개인정보 수집·이용·취소·환불 정책 동의가 필요해요');
+  };
   const syncCta = () => {
     const bar = document.querySelector('#fixed .cta-bar');
     if (bar) { bar.innerHTML = ctaHTML(ctx); bindNext(); }
@@ -456,6 +514,11 @@ export function mount(el, ctx) {
   const bindNext = () => {
     const btn = document.querySelector('#bookNext');
     if (!btn) return;
+    const hint = document.querySelector('#ctaConsentHint');
+    if (hint) hint.addEventListener('click', () => {
+      if (hint.dataset.hint === 'consent') ctx.sheets.openConsentSheet(ctx);
+      else focusAgree();
+    });
     btn.addEventListener('click', () => {
       if (b.step === 1) {
         if (b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; ctx.toast('날짜와 시간을 골라 주세요'); ctx.rerender(); return; }
@@ -468,8 +531,9 @@ export function mount(el, ctx) {
       const okPhone = validate('fPhone', 'inPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
       const okAddr = validate('fAddr', 'inAddr', (v) => v.length >= 6);
       if (!okName || !okPhone || !okAddr) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
-      if (!b.agree) { ctx.toast('취소·환불 정책 확인이 필요해요'); return; }
+      /* v167 — 동의 전에는 제출을 막되, 탭하면 바로 동의서 시트를 열거나 동의 칸으로 안내한다 */
       if (!consentReady(ctx)) { ctx.toast('방문 전 전자 동의서 필수 3항목에 먼저 동의해 주세요'); ctx.sheets.openConsentSheet(ctx); return; }
+      if (!b.agree) { focusAgree(); return; }
       if (ctx.state._payBusy) return;
       /* v166 — 실제 예약 확정·결제 시점: 로그인(OTP) 세션이 없으면 휴대폰 본인확인을 한 번 받는다.
          인증이 끝나면 finishAuth → 다시 그려질 때 _bookingResumeSubmit 으로 자동 이어간다. */
@@ -484,6 +548,8 @@ export function mount(el, ctx) {
   };
 
   function submitNow() {
+    /* v167 — 버튼이 눌리는 UX 로 바뀌어도 제출 직전에 동의(전자 동의서 필수 3 + 정책 동의)를 다시 확인한다 */
+    if (!b.agree || !consentReady(ctx)) { ctx.rerender(); return; }
     const plan = planInfo(ctx, b.product);
     if (plan.isPass) submitPass(ctx, b);
     else if (plan.price === 0) submitEval(ctx, b);
@@ -620,6 +686,10 @@ export function mount(el, ctx) {
     if (agree) {
       b.agree = !b.agree;
       agree.setAttribute('aria-pressed', String(b.agree));
+      agree.classList.remove('is-need');
+      const ab = agree.querySelector('#agreeBadge');
+      if (ab) { ab.textContent = b.agree ? '동의 완료 ✓' : '미동의 · 필수'; ab.className = `badge ${b.agree ? 'green' : 'coral'}`; }
+      saveDraft();
       syncCta();
     }
   });

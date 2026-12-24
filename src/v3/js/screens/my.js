@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, FONT_SCALES, PARTNERS, PLANS, won } from '../data.js';
+import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY } from '../data.js';
 
 export const title = '마이 — 똑똑쌤';
 
@@ -41,7 +41,7 @@ export function html(ctx) {
         <p class="eyebrow">첫 방문 평가 무료</p>
         <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
         <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-        <button class="btn" type="button" data-act="book">무료 평가 예약하기</button>
+        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
       </div>`;
 
   const kg = u.kakaoGuest;
@@ -81,7 +81,7 @@ export function html(ctx) {
           <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${won(points)}<small> P</small></b></button>
           <div><span>무료 평가</span><b>${ctx.state.evalUsed ? '사용 완료' : '사용 가능'}</b></div>
         </div>
-        <p class="notice" style="margin-top:12px">${ctx.state.bookings.length ? '예약 내역이 이 기기에 저장돼 있어요. 로그인하면 선생님 확인(확정) 상태를 이어서 받아볼 수 있어요.' : '로그인하면 예약 내역·이용권·포인트를 관리할 수 있어요. 로그인 전에도 예약과 결제는 할 수 있어요.'}</p>
+        <p class="notice" style="margin-top:12px">${ctx.state.bookings.length ? '예약 내역이 이 기기에 저장돼 있어요. 로그인하면 선생님 확인(확정) 상태를 이어서 받아볼 수 있어요.' : GUEST_POLICY.guest}</p>
       </div>`);
 
   return `
@@ -175,8 +175,7 @@ export function mount(host, ctx) {
     if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
     else if (a === 'notices') ctx.sheets.openNotices(ctx);
     else if (a === 'book') {
-      ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null, agree: false };
-      ctx.go('booking');
+      ctx.bookOrConsult('eval');
     } else if (a === 'chat') {
       if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);

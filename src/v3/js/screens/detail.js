@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, daysLabel, won } from '../data.js';
+import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -16,8 +16,12 @@ const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="
 
 export function html(ctx, id) {
   const p = partnerOf(id);
+  const reviewing = isPartnerReviewing(p);
   const revs = reviewsForTeacher(ctx.serverReviews(), p);
   const rsum = reviewSummaryOf(revs);
+  const intro = reviewing
+    ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
+    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${p.areas.join(' · ')}에서 집으로 방문해 1:1 운동을 함께해요.`;
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -32,7 +36,7 @@ export function html(ctx, id) {
     <div class="cap">
       <span class="badge">${p.license} · ${p.status}</span>
       <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · 경력 검증 중 · ${p.areas.join(' · ')}</p>
+      <p>${p.fieldLabel} · ${reviewing ? '경력 검증 중' : '경력 검증 완료'} · ${p.areas.join(' · ')}</p>
     </div>
   </div>
 
@@ -45,7 +49,7 @@ export function html(ctx, id) {
   <div class="pad">
     <div class="sec" style="margin-top:30px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
-      <p class="detail-intro">프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.</p>
+      <p class="detail-intro">${intro}</p>
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
     </div>
@@ -53,19 +57,19 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
-        ${credRow('badge-check', `${p.license} 국가면허`, '등록 시 면허 원본을 확인해요')}
-        ${credRow('shield', '신원 · 배상책임보험', BRAND.insurance)}
-        ${credRow('users', '임상 경력', '경력·병원 정보는 면허·경력 검증 후 공개돼요')}
-        ${credRow('file', '전문 교육 이수', '교육 이수 내역은 검증 후 공개돼요')}
+        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '면허 원본 확인·검증 진행 중' : '등록 시 면허 원본을 확인해요')}
+        ${credRow('shield', '신원 · 배상책임보험', reviewing ? '보험 가입 준비 중 · 활동 시작 전 적용' : BRAND.insurance)}
+        ${credRow('users', '임상 경력', reviewing ? '경력·병원 정보는 면허·경력 검증 후 공개돼요' : '면허·경력 검증을 마친 정보만 표시해요')}
+        ${credRow('file', '전문 교육 이수', reviewing ? '교육 이수 내역은 검증 후 공개돼요' : '교육 이수 내역을 확인했어요')}
       </div>
     </div>
 
     <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
-        ${row('방문 지역', `${p.areas.join(' · ')} (바로 예약)`)}
+        ${row('방문 지역', reviewing ? `${p.areas.join(' · ')} (상담 후 안내)` : `${p.areas.join(' · ')} (바로 예약)`)}
         ${row('가능 요일', `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', '예약 화면에서 날짜 선택')}
+        ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
@@ -96,14 +100,14 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>검증된 정보만으로 정리했어요</p></div></div>
       <div class="card">
-        ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, '선택하신 방문 지역과 일치해요')}
-        ${credRow('activity', `${p.fieldLabel} 전문`, '선택하신 재활 분야와 맞아요')}
-        ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, '예약할 때 가능한 요일만 열려요')}
-        ${credRow('badge-check', `${p.license} 국가면허`, '면허 원본 확인 · 배상책임보험 가입')}
+        ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
+        ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
+        ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
+        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
       </div>
     </div>
 
-    <p class="notice" style="margin-top:18px">선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.</p>
+    <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
   </div>
 
   <div class="detail-end" aria-hidden="true" style="height:96px"></div>`;
@@ -112,13 +116,17 @@ export function html(ctx, id) {
 export function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
+  const reviewing = isPartnerReviewing(p);
   const fav0 = ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
+  /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
-    <button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
-    <button class="btn" type="button" data-act="book">예약하기</button>
+    ${reviewing
+    ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
+    : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
+    <button class="btn" type="button" data-act="book">예약하기</button>`}
   </div></div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
@@ -134,11 +142,15 @@ export function mount(el, ctx, id) {
       b.setAttribute('aria-pressed', String(on));
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
+    } else if (act === 'consult') {
+      ctx.state.consult.teacherId = p.id;
+      ctx.go('consult', { push: true, anchor: 'inquiry' });
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
+      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
       ctx.go('booking', { push: true });
     }

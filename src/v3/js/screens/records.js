@@ -41,7 +41,7 @@ function chartHtml(assessments) {
   const n = list.length;
   const x = (i) => (n === 1 ? (PL + W - PR) / 2 : PL + (i * (W - PL - PR)) / (n - 1));
   const y = (v) => PT + (1 - Math.max(0, Math.min(10, v)) / 10) * (H - PT - PB);
-  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 평가 점수 변화 그래프">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 컨디션 점수 변화 그래프">`;
   [0, 5, 10].forEach((v) => {
     svg += `<line x1="${PL}" y1="${y(v)}" x2="${W - PR}" y2="${y(v)}" stroke="#E6ECF5" stroke-width="1"/>`;
     svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size="9" fill="#7C8CA3" text-anchor="end">${v}</text>`;
@@ -60,7 +60,9 @@ function chartHtml(assessments) {
 }
 
 function recordsSection(ctx) {
-  const logged = !!sessionToken();
+  const u = ctx.user();
+  const logged = u.loggedIn;
+  const kk = u.kakaoGuest;
   const recs = ctx.serverRecords();
   const err = live.records.error;
   const cachedAt = ctx.state.recordsCache && ctx.state.recordsCache.at;
@@ -68,11 +70,12 @@ function recordsSection(ctx) {
   const journals = recs.filter((r) => r.kind === 'journal').sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
   const goals = recs.filter((r) => r.kind === 'goal');
 
-  let head = '<div class="sec-head"><div><h3>선생님 기록</h3><p>방문 일지 · 평가 · 재평가 · 목표</p></div>'
+  let head = '<div class="sec-head"><div><h3>선생님 기록</h3><p>방문 운동 일지 · 운동 가이드 · 컨디션 기록 · 목표</p></div>'
     + `<button class="more" type="button" data-act="recrefresh">${icon('refresh', { size: 15, stroke: 2 })}새로고침</button></div>`;
 
   if (!logged) {
-    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card" style="padding:20px"><h4>로그인하면 선생님 기록을 볼 수 있어요</h4><p>선생님이 남긴 방문 일지·평가·재평가·목표와 보호자 리포트가 이곳에 표시돼요.</p><div class="lk-btns"><button class="btn soft" type="button" data-act="login">로그인하기</button></div></div></div>`;
+    /* v167 — 게스트·미연결 카카오 잠금 문구를 한 기준으로 통일 */
+    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card" style="padding:20px"><h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인하면 선생님 기록을 볼 수 있어요'}</h4><p>선생님이 남긴 방문 운동 일지·컨디션 기록·운동 목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ''}</p><div class="lk-btns"><button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button></div></div></div>`;
   }
 
   let note = '';
@@ -84,11 +87,11 @@ function recordsSection(ctx) {
 
   if (!recs.length) {
     return `<div class="sec records-srv" id="recordsServer">${head}${note}`
-      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 일지를 남기면 이곳에 표시돼요.</p></div></div>';
+      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
   }
 
   const items = [];
-  // 평가·재평가 카드 (직전 평가와 점수 비교)
+  // 컨디션 체크 카드 (직전 체크와 점수 비교)
   assessments.forEach((r, i) => {
     const prev = i > 0 ? assessments[i - 1] : null;
     const sc = r.scores || {};
@@ -97,7 +100,7 @@ function recordsSection(ctx) {
       const d = prev && prev.scores && prev.scores[k] != null ? Number(v) - Number(prev.scores[k]) : null;
       return `<dt>${SCORE_LABEL[k]}</dt><dd>${v}/10${d != null && d !== 0 ? ` <span class="${deltaClass(k, d)}">(${fmtDelta(d)})</span>` : ''}</dd>`;
     }).join('');
-    items.push(`<div class="rcard" data-record-kind="assessment"><div class="rh"><b>${r.phase === 'eval' ? '첫 평가' : `재평가 ${r.round || ''}회`}</b><span>${esc(dLabel(r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
+    items.push(`<div class="rcard" data-record-kind="assessment"><div class="rh"><b>${r.phase === 'eval' ? '첫 컨디션 체크' : `컨디션 체크 ${r.round || ''}회`}</b><span>${esc(dLabel(r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
       + `<dl class="kv">${rows}</dl>`
       + (r.goals && r.goals.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${r.goals.map((g) => `<span class="tag">${esc(g)}</span>`).join('')}</div>` : '')
       + (r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6">${esc(r.memo)}</p>` : '')
@@ -108,7 +111,7 @@ function recordsSection(ctx) {
     const bits = [];
     if (r.pain != null) bits.push(`통증 ${r.pain}/5`);
     if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
-    items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
+    items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 운동 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
       + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:800;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
       + (r.activities && r.activities.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${r.activities.map((a) => `<span class="tag">${esc(a)}</span>`).join('')}</div>` : '')
       + (r.note ? `<p style="margin:8px 0 0;font-size:.86rem;color:var(--ink);line-height:1.65">${esc(r.note)}</p>` : '')
@@ -118,15 +121,15 @@ function recordsSection(ctx) {
   // 목표
   goals.forEach((r) => {
     const g = (r.goals || []).map((x) => `<span class="tag">${esc(x.title)}${x.score != null ? ` · ${x.score}/4` : ''}</span>`).join('');
-    items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>재활 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
+    items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
   });
 
-  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 변화</h3><p>평가 점수(0~10) 추이</p></div></div>${chartHtml(assessments)}</div>` : '';
+  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) 변화</p></div></div>${chartHtml(assessments)}</div>` : '';
 
   const latestGoals = assessments.length && assessments[assessments.length - 1].goals ? assessments[assessments.length - 1].goals : [];
   const goalBox = latestGoals.length
-    ? `<div class="card" style="margin-top:12px;padding:15px 16px"><p class="menu-head" style="margin:0 0 8px">재활 목표</p><div style="display:flex;flex-wrap:wrap;gap:6px">${latestGoals.map((g) => `<span class="goal-chip" aria-pressed="true">${esc(g)}</span>`).join('')}</div>`
-      + (assessments.length ? `<p class="mini-note">최근 평가 점수로 달성 변화를 확인해요 — 통증 ${assessments[assessments.length - 1].scores.pain ?? '-'} → 목표 달성 여부는 선생님과 함께 확인해요.</p>` : '') + '</div>'
+    ? `<div class="card" style="margin-top:12px;padding:15px 16px"><p class="menu-head" style="margin:0 0 8px">운동 목표</p><div style="display:flex;flex-wrap:wrap;gap:6px">${latestGoals.map((g) => `<span class="goal-chip" aria-pressed="true">${esc(g)}</span>`).join('')}</div>`
+      + (assessments.length ? `<p class="mini-note">최근 컨디션 점수로 변화를 확인해요 — 통증 ${assessments[assessments.length - 1].scores.pain ?? '-'} → 목표 달성 여부는 선생님과 함께 확인해요.</p>` : '') + '</div>'
     : '';
 
   // 최근 4주 리포트 (B3/F3) — 서버 기록·예약에서 실제 값만 계산
@@ -139,17 +142,17 @@ function recordsSection(ctx) {
   const monthly = `<div class="card" style="margin-top:12px;padding:16px">
     <p class="menu-head" style="margin:0 0 8px">최근 4주 리포트</p>
     <div class="card rows" style="box-shadow:none;border:0;padding:0">
-      <div class="row"><span class="k">방문 일지</span><span class="v">${j28.length}회</span></div>
-      <div class="row"><span class="k">평가·재평가</span><span class="v">${a28.length}회</span></div>
-      <div class="row"><span class="k">평균 통증(일지)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
+      <div class="row"><span class="k">방문 운동 일지</span><span class="v">${j28.length}회</span></div>
+      <div class="row"><span class="k">컨디션 체크</span><span class="v">${a28.length}회</span></div>
+      <div class="row"><span class="k">평균 통증(운동 일지)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
     </div>
-    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 일지가 아직 없어요.'}</p>
+    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'}</p>
   </div>`;
 
   return `<div class="sec records-srv" id="recordsServer">${head}${note}
     <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap">
       <button class="btn soft sm" type="button" data-act="report" style="width:auto">보호자 리포트</button>
-      <button class="btn line sm" type="button" data-act="today" style="width:auto">오늘의 운동·통증</button>
+      <button class="btn line sm" type="button" data-act="today" style="width:auto">오늘의 집 운동·컨디션</button>
       <button class="btn line sm" type="button" data-act="checkin" style="width:auto">도착 체크인</button>
     </div>
     ${items.join('')}
@@ -169,15 +172,15 @@ function todaySection(ctx) {
   const painBtns = [1, 2, 3, 4, 5].map((n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${tp.pain === n}">${n}</button>`).join('');
   const track = (ctx.state.visitTrack || []).slice(0, 4).map((v) => `<div class="row"><span class="k">${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</span><span class="v">${new Date(v.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
   return `<div class="sec" id="todayBox">
-    <div class="sec-head"><div><h3>오늘의 운동</h3><p>선생님과 함께 한 오늘의 운동을 체크해요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
+    <div class="sec-head"><div><h3>오늘의 집 운동</h3><p>집에서 해 본 오늘의 운동을 체크해요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
     <div class="card" style="padding:14px 16px">
       <div class="progress"><span style="width:${(done / EXERCISE_CHECKS.length) * 100}%"></span></div>
       <div class="check-list">${checkRows}</div>
     </div>
     <div class="card" style="padding:14px 16px;margin-top:10px">
-      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (1~5)</p>
-      <div class="chips" style="padding:0">${painBtns}</div>
-      <div class="field" style="margin:10px 0 0"><label for="todayMemo">선생님께 한마디·메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
+      <p class="menu-head" style="margin:0 0 8px">오늘의 컨디션 (1~5)</p>
+      <div class="chips inline">${painBtns}</div>
+      <div class="field" style="margin:10px 0 0"><label for="todayMemo">오늘 운동 메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="today-save" style="margin-top:8px">오늘 기록 저장</button>
       ${track ? `<div class="card rows" style="box-shadow:none;border:0;padding:6px 0 0;margin-top:8px">${track}</div>` : ''}
     </div>
@@ -193,12 +196,12 @@ export function html(ctx) {
   const has = bookings.length > 0;
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
 
-  const heroTitle = has ? `${ctx.teacherAnd(p)}<br>재활 기록이 시작됐어요` : '재활의 변화,<br>기록으로 확인하세요';
+  const heroTitle = has ? `${ctx.teacherAnd(p)}<br>운동 기록이 시작됐어요` : '운동의 변화,<br>기록으로 확인하세요';
   const heroSub = has
     ? (active && active.status === 'confirmed'
-      ? '예약이 확정됐어요. 방문 후 선생님이 남기는 기록과 자가 측정이 이곳에 쌓입니다.'
+      ? '예약이 확정됐어요. 방문 후 선생님이 남기는 운동 일지와 자가 측정이 이곳에 쌓입니다.'
       : '예약 요청을 보냈어요. 일정이 확정되고 방문이 끝나면 기록이 이곳에 쌓입니다.')
-    : '첫 무료 평가를 받으면 평가 결과가 이곳에 첫 기록으로 남아요. 가짜 기록은 만들지 않습니다.';
+    : '첫 무료 평가를 받으면 운동 가이드가 이곳에 첫 기록으로 남아요. 가짜 기록은 만들지 않습니다.';
 
   let body = '';
   if (has || t.fall || t.chair) {
@@ -212,10 +215,10 @@ export function html(ctx) {
     doneShown.forEach((b) => items.push(tl('done', 'activity', '방문 완료', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
     const canceled = bookings.filter((b) => b && (b.status === 'canceled' || b.status === 'noshow')).slice(0, 3);
     canceled.forEach((b) => items.push(tl('', 'info', b.status === 'noshow' ? '노쇼 처리' : '예약 취소', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
-    if (!doneShown.length) items.push(tl('', 'activity', '회차 기록', '방문이 끝나면 선생님이 남기는 회차 기록이 여기에 쌓여요.', ''));
+    if (!doneShown.length) items.push(tl('', 'activity', '방문 운동 일지', '방문이 끝나면 선생님이 남기는 운동 일지가 여기에 쌓여요.', ''));
     items.push(tl('', 'users', '보호자 리포트', doneShown.length || (t.fall || t.chair)
       ? `지금까지 방문 ${doneShown.length}건 · 자가 측정 ${(t.history || []).length || (t.fall || t.chair ? 1 : 0)}회 기록을 리포트로 공유할 수 있어요.`
-      : '재평가 후 변화 리포트를 가족과 공유할 수 있어요.', ''));
+      : '컨디션 변화 리포트를 가족과 공유할 수 있어요.', ''));
 
     body = `<div class="card" style="padding:22px 20px 6px"><div class="timeline">${items.join('')}</div></div>`
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">'
@@ -223,14 +226,14 @@ export function html(ctx) {
       + '<button class="btn line" type="button" data-act="report">리포트 미리보기</button></div>';
   } else {
     body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
-      + '<p>무료 평가부터 시작하면 평가 결과, 회차 기록, 재평가 리포트가 이 순서대로 쌓입니다.</p>'
-      + `<button class="btn" type="button" data-act="book">무료 평가 예약하기</button>`
+      + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 기록이 이 순서대로 쌓입니다.</p>'
+      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
       + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
       + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'
-      + tl('now', 'badge-check', '1. 첫 평가', '움직임·근력·균형 상태와 목표를 기록해요.', '무료 평가에서 시작')
-      + tl('', 'activity', '2. 회차 기록', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')
-      + tl('', 'timer', '3. 재평가', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')
+      + tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')
+      + tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')
+      + tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')
       + tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')
       + '</div></div></div>';
   }
@@ -248,7 +251,7 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
   </div>
   <div class="rec-hero">
-    <p class="eyebrow">평가 → 회차 기록 → 재평가 → 리포트</p>
+    <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
     <h2>${heroTitle}</h2>
     <p>${heroSub}</p>
   </div>
@@ -305,9 +308,9 @@ export function mount(el, ctx) {
     const a = b.dataset.act;
     if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'book') {
-      ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null, agree: false };
-      ctx.go('booking');
+      ctx.bookOrConsult('eval');
     } else if (a === 'find') ctx.go('find');
+    else if (a === 'kakaolink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (a === 'chat') {
       if (ctx.chatOpen()) ctx.go('chat');
       else ctx.sheets.openLockedChat(ctx);
@@ -329,7 +332,7 @@ export function mount(el, ctx) {
       cur.memo = String((document.getElementById('todayMemo') || {}).value || '').trim().slice(0, 200);
       tools.todayPain = cur;
       ctx.save();
-      ctx.toast('오늘의 운동·통증 기록을 이 기기에 저장했어요');
+      ctx.toast('오늘의 집 운동·컨디션 기록을 이 기기에 저장했어요');
     } else if (a === 'checkin') {
       const bk = (ctx.state.bookings || []).find((x) => x && x.id === ctx.state.reservation.id && (x.status === 'confirmed' || x.status === 'completed'));
       if (!bk) { ctx.toast('확정된 예약이 있을 때 도착 체크인을 할 수 있어요'); return; }

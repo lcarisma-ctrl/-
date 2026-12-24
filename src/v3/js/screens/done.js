@@ -95,7 +95,7 @@ export function html(ctx) {
     <button class="btn line" type="button" data-act="home" style="max-width:340px;margin-top:9px">홈으로 가기</button>
     ${u.loggedIn
     ? '<button class="btn line" type="button" data-act="sync" style="max-width:340px;margin-top:9px">예약 상태 새로고침</button>'
-    : '<button class="btn line" type="button" data-act="login" style="max-width:340px;margin-top:9px">로그인하고 예약 상태 받기</button>'}
+    : `<button class="btn line" type="button" data-act="login" style="max-width:340px;margin-top:9px">${u.kakaoGuest ? '번호 연결하고 예약 상태 받기' : '로그인하고 예약 상태 받기'}</button>`}
     <p class="notice" style="margin-top:16px">예약 상태는 <b>requested</b>(선생님 확인 대기) → <b>confirmed</b>(예약 확정)로 바뀌어요.<br>확정되면 선생님 채팅이 열립니다.</p>
   </div>`;
 }
@@ -112,7 +112,7 @@ export function mount(el, ctx) {
     else if (a === 'home') { ctx.state.payReturn = null; ctx.go('home'); }
     else if (a === 'bookings') ctx.sheets.openBookings(ctx);
     else if (a === 'sync') ctx.syncMine(true);
-    else if (a === 'login') ctx.sheets.openLogin(ctx);
+    else if (a === 'login') ctx.openAuth(ctx.user().kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
     else if (a === 'ics') {
       const r = ctx.state.reservation;
       const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];

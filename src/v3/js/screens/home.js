@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
@@ -43,7 +43,7 @@ export function html(ctx) {
     </button>`).join('');
 
   const cards = recoList(ctx).map((p) => `
-    <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" aria-label="${p.name} 상세 보기">
+    <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${p.name} 상세 보기">
       <span class="ph">
         <span class="avabox" style="height:212px">${bustSVG()}</span>
         <span class="badge">${p.status}</span>
@@ -52,24 +52,28 @@ export function html(ctx) {
         <span class="nm">${p.name}</span>
         <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
         <span class="foot">
-          <span class="next"><i></i>예약 요청 가능</span>
+          <span class="next"><i></i>${partnerNextLabel(p)}</span>
           <span class="pr">${won(BRAND.price)}원<small> /회</small></span>
         </span>
       </span>
     </button>`).join('');
+
+  /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
+  const bookable = ctx.hasBookable();
+  const recoSub = `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
   <div class="login-banner" id="homeKakaoBanner">
     <b>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨</b>
     <p>카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
-    <div class="lb-btns">
+    <div class="lb-btns single">
       <button class="btn line" type="button" data-act="kakaoLink">휴대폰 번호 연결하기</button>
     </div>
   </div>` : `
   <div class="login-banner" id="homeLoginBanner">
     <b>로그인하고 예약·기록·채팅을 이어서</b>
-    <p>예약 상태·이용권·선생님 기록·1:1 채팅이 한 곳에 모여요. 첫 방문 평가는 무료예요.</p>
+    <p>${GUEST_POLICY.guest}</p>
     <div class="lb-btns">
       <button class="btn kk" type="button" data-act="loginKakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
       <button class="btn line" type="button" data-act="loginPhone">휴대폰 번호로 시작하기</button>
@@ -93,14 +97,14 @@ export function html(ctx) {
     <p>국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.<br>첫 방문 평가는 무료로 시작하세요.</p>
   </div>
 
-  <button class="hero-card" type="button" data-act="book" data-plan="eval" aria-label="첫 방문 무료 평가 예약하기">
+  <button class="hero-card" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" aria-label="${bookable ? '첫 방문 무료 평가 예약하기' : '상담으로 먼저 문의하기'}">
     <img src="assets/hero-home.jpg" onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg'" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
     <span class="shade" aria-hidden="true"></span>
     <span class="cap">
       <span class="badge coral">첫 방문 한정</span>
       <h2>움직임·근력·균형,<br>40분 무료 평가부터</h2>
       <p>평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.</p>
-      <span class="btn">무료 평가 예약하기</span>
+      <span class="btn">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</span>
     </span>
   </button>
 
@@ -139,7 +143,7 @@ export function html(ctx) {
 
     <div class="sec">
       <div class="sec-head">
-        <div><h3>파트너 선생님</h3><p data-reco-sub>${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} 바로 예약</p></div>
+        <div><h3>파트너 선생님</h3><p data-reco-sub>${recoSub}</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>
@@ -233,8 +237,9 @@ export function mount(el, ctx) {
     else if (act === 'find') ctx.go('find');
     else if (act === 'records') ctx.go('records');
     else if (act === 'book') {
-      ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: b.dataset.plan || 'eval', step: 1, dateIso: '', time: null, agree: false };
-      ctx.go('booking');
+      ctx.bookOrConsult(b.dataset.plan || 'eval');
+    } else if (act === 'consult') {
+      ctx.go('consult'); ctx.toast('지금은 프로필 심사 중인 선생님이라 상담으로 먼저 안내해 드려요');
     }
   });
 }

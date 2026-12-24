@@ -1,7 +1,7 @@
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 import { icon } from './icons.js';
-import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND } from './data.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing } from './data.js';
 import * as sheets from './sheets.js';
 import * as Home from './screens/home.js';
 import * as Find from './screens/find.js';
@@ -85,6 +85,7 @@ let lastHash = null;
 let pendingAnchor = null;
 let leaveHooks = [];
 let toastTimer = null;
+let toastHash = null; // v167 — 토스트가 떠 있던 화면. 화면이 바뀌면 이전 토스트를 즉시 지운다
 
 /* ---------- v162 P0 핫픽스 — 렌더 폭주 안전장치 ----------
    · renderCount/requestRender: 비동기 로더 응답으로 인한 재렌더를 한 마이크로태스크 틱에 1회로 합친다(디듀프).
@@ -201,8 +202,20 @@ const ctx = {
   toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('is-show');
+    toastHash = location.hash;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastHash = null; }, 2600);
+  },
+  /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
+  isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
+  hasBookable() { return PARTNERS.some((p) => !isPartnerReviewing(p)); },
+  bookOrConsult(planId) {
+    const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
+    const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
+    if (!target) { ctx.go('consult'); ctx.toast('지금은 프로필 심사 중인 선생님이라 상담으로 먼저 안내해 드려요'); return false; }
+    state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
+    ctx.go('booking');
+    return true;
   },
   setFixed(html) { fixedEl.innerHTML = html; },
   rerender() { render(); },
@@ -354,6 +367,13 @@ function render() {
   leaveHooks.forEach((fn) => { try { fn(); } catch (_) {} });
   leaveHooks = [];
   const sameRoute = location.hash === lastHash;
+  /* v167 — 화면이 바뀌면 이전 화면에서 띄운 토스트를 즉시 정리한다(잔류 0) */
+  if (!sameRoute && toastHash !== null && toastHash !== location.hash) {
+    clearTimeout(toastTimer);
+    toastEl.classList.remove('is-show');
+    toastEl.textContent = '';
+    toastHash = null;
+  }
   lastHash = location.hash;
   if (!sameRoute && sheets.isOpen()) sheets.closeSheet(true);
 
@@ -621,7 +641,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v166',
+  version: 'v167',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

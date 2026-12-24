@@ -84,7 +84,9 @@ export function html(ctx) {
 
   let modeNote = '';
   if (!logged) {
-    modeNote = `<div class="msg-sys" id="chatModeNote"><span>로그인하면 메시지가 서버에 저장되어 선생님께 전달돼요. 지금은 이 기기에만 저장돼요. <button class="auth-link" type="button" data-act="login">로그인하기</button></span></div>`;
+    /* v167 — 게스트·미연결 카카오 모두 같은 기준: 로그인(번호 연결)하면 서버 저장 */
+    const kk = !!(ctx.user() || {}).kakaoGuest;
+    modeNote = `<div class="msg-sys" id="chatModeNote"><span>${kk ? '휴대폰 번호를 연결하면' : '로그인하면'} 메시지가 서버에 저장되어 선생님께 전달돼요. 지금은 이 기기에만 저장돼요. <button class="auth-link" type="button" data-act="login">${kk ? '번호 연결하기' : '로그인하기'}</button></span></div>`;
   } else if (!bookingId) {
     modeNote = '<div class="msg-sys" id="chatModeNote"><span>예약 번호가 서버와 아직 연결되지 않았어요. 마이의 “예약 상태 새로고침”을 누르면 서버에 연결돼요. 지금은 이 기기에만 저장돼요.</span></div>';
   }
@@ -187,7 +189,7 @@ export function mount(host, ctx) {
     if (!b) return;
     if (b.dataset.act === 'back') ctx.back('consult');
     else if (b.dataset.act === 'info') ctx.sheets.openChatInfo(ctx);
-    else if (b.dataset.act === 'login') ctx.openAuth({ intent: 'login' });
+    else if (b.dataset.act === 'login') ctx.openAuth((ctx.user() || {}).kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
   });
 
   scrollBottom();

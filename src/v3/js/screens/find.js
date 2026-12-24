@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -53,21 +53,22 @@ function card(p, ctx, twoCol) {
   const fav = ctx.state.favs.has(p.id);
   const sum = reviewSummaryOf(reviewsOf(ctx, p));
   const dist = f2(ctx, p);
+  const reviewing = isPartnerReviewing(p);
   return `
-  <article class="tcard" data-act="tcard" data-id="${p.id}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
+  <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
       <span class="ph"><span class="avabox" style="width:${twoCol ? '72px' : '92px'};height:${twoCol ? '92px' : '116px'};border-radius:16px">${bustSVG()}</span></span>
       <div class="who">
         <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
-        <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}면허 검증 · 배상책임보험 가입</div>
+        <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
       </div>
       <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${p.name} 찜하기">${icon('heart', { size: 22, stroke: 2 })}</button>
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i>프로필 심사 중 · 예약 요청 가능${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
+      <span class="next"><i></i>${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span>
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -134,7 +135,9 @@ export function html(ctx) {
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${f.twoCol}">${f.twoCol ? '1열' : '2열'}</button>
     </div>
     ${listHTML}
-    <p class="notice" style="margin-top:18px">일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
+    <p class="notice" style="margin-top:18px">${ctx.hasBookable()
+      ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
+      : '지금 있는 선생님은 프로필 심사 중이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하면 열리는 즉시 알려드립니다.'}</p>
   </div>`;
 }
 
