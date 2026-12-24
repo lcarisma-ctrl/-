@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v174">
+  <meta name="app-version" content="v175">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -247,7 +247,8 @@ h1, h2, h3, h4, p { margin: 0; }
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     box-shadow: var(--shadow-1); border: 1px solid var(--line);
     font-size: .8125rem; font-weight: 700; color: var(--ink); cursor: pointer;
-    transition: background-color .3s, color .3s, border-color .3s;
+    /* v175 — 활성 단계 강조는 즉시 바뀐다(지연 0) */
+    transition: none;
   }
   .stage__step i { font-style: normal; font-size: .6875rem; font-weight: 700; color: var(--sub); }
   .stage__step.is-on { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -956,6 +957,10 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 .menu .val{white-space:normal;max-width:50%;text-align:right;line-height:1.35}
 
 .seg button{white-space:nowrap}
+/* v175 · 관리 탭 상단 세그먼트(일정 | 기록) */
+.mseg{display:flex;width:calc(100% - 40px);margin:10px 20px 0;background:var(--surface-3,#EEF2F8);border-radius:14px;padding:4px;gap:4px}
+.mseg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;font-size:.9375rem;font-weight:700;color:var(--sub);letter-spacing:-.02em}
+.mseg button[aria-selected="true"]{background:#fff;color:var(--navy);font-weight:800;box-shadow:0 1px 6px rgba(20,33,61,.14)}
 
 /* ==========================================================================
    v170 — 내 정보 시트 슬림 버튼 · 기록 탭 버튼 무게 완화 · 몸 상태 기록
@@ -1381,13 +1386,13 @@ html.gate-open,html.gate-open body{overflow:hidden}
         <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 예약 가능한 선생님</li>
         <li>찾기 — 면허·경력 확인 선생님 · 지역·분야 필터 · 찜한 선생님</li>
         <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 토스페이먼츠 결제</li>
-        <li>기록 — 예약·이용권·자가 측정 기록 · 보호자 리포트 공유</li>
+        <li>관리 — 일정 변경·취소 · 몸 상태·자가 측정 기록 · 보호자 리포트 공유</li>
         <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
       </ul>
       <div class="stage__steps" id="stageSteps" role="navigation" aria-label="화면 바로가기">
         <button class="stage__step is-on" type="button" data-step="home"><i>01</i>홈</button>
         <button class="stage__step" type="button" data-step="find"><i>02</i>찾기·상세</button>
-        <button class="stage__step" type="button" data-step="records"><i>03</i>기록</button>
+        <button class="stage__step" type="button" data-step="records"><i>03</i>관리</button>
         <button class="stage__step" type="button" data-step="consult"><i>04</i>상담</button>
         <button class="stage__step" type="button" data-step="booking"><i>05</i>예약</button>
         <button class="stage__step" type="button" data-step="my"><i>06</i>마이</button>
@@ -1450,6 +1455,8 @@ const PATHS = {
   help: `<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.3 1-1.3 1.9"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/>`,
   doc: `<path d="M7 3.6h7l4 4v12.8H7z"/><path d="M14 3.6v4h4"/><path d="M10 12h5M10 15.5h5"/>`,
   calendar: `<rect x="3.8" y="5.5" width="16.4" height="15" rx="2.6"/><path d="M3.8 10.2h16.4M8 3.4v4M16 3.4v4"/>`,
+  /* v175 — 관리 탭 아이콘(캘린더 + 체크) */
+  'cal-check': `<rect x="3.8" y="5.5" width="16.4" height="15" rx="2.6"/><path d="M3.8 10.2h16.4M8 3.4v4M16 3.4v4"/><path d="m8.4 14.7 2.3 2.3 4.5-4.6"/>`,
   'user-plus': `<circle cx="10" cy="8.2" r="3.6"/><path d="M3.6 20c.8-3.4 3.3-5.4 6.4-5.4 1 0 2 .2 2.8.5"/><path d="M18.6 13.8v5.4M15.9 16.5h5.4"/>`,
   'arrow-right': `<path d="M5 12h14M13.2 6l6 6-6 6"/>`,
   plus: `<path d="M12 5v14M5 12h14"/>`,
@@ -1836,7 +1843,7 @@ const TUTORIAL_STEPS = [
   { tab: '홈', icon: 'home', title: '홈에서 시작해요', body: '어떤 재활이 필요한지 고르면 맞는 선생님을 보여드리고, 1분 자가 측정으로 지금 상태를 숫자로 확인할 수 있어요.' },
   { tab: '찾기', icon: 'users', title: '선생님을 비교해요', body: '면허·경력 검증이 끝난 물리치료사·작업치료사만 활동해요. 이름·분야 검색과 지역·분야 필터로 찾고, 찜해 둘 수 있어요.' },
   { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '첫 방문 평가는 무료예요. 1회 90,000원과 10회 이용권 900,000원(완주 시 45,000P)은 토스페이먼츠로 안전하게 결제해요.' },
-  { tab: '기록', icon: 'activity', title: '선생님 기록이 여기에', body: '방문 일지·평가·재평가·목표와 자가 측정이 쌓이고, 보호자 리포트로 가족과 공유해요.' },
+  { tab: '관리', icon: 'cal-check', title: '관리에서 일정과 기록을 한눈에', body: '관리 탭 위쪽에서 일정 | 기록을 오가요. 다음 방문 일정 변경·취소와 방문 일지·평가·목표·자가 측정 기록을 보고, 보호자 리포트로 가족과 공유해요.' },
   { tab: '상담', icon: 'chat', title: '예약 확정 후 1:1 채팅', body: '예약이 확정되면 담당 선생님과 앱에서 직접 이야기해요. 확정 전에는 카카오 채널이나 전화 문의 남기기를 이용해 주세요.' },
 ];
 
@@ -1882,7 +1889,7 @@ const COMPARE_ROWS = [
   ['대기', '등록·대기', '없음'],
   ['동행', '고객 동행', '부담 없음'],
   ['평가 공유', '구두 설명', '매회 앱으로'],
-  ['기록', '종이 제공', '기록 탭·리포트'],
+  ['관리', '종이 제공', '관리 탭·리포트'],
 ];
 
 // 알림 문구 미리보기 (G13 · 실제 발송 없음)
@@ -1890,7 +1897,7 @@ const NOTIF_TEMPLATES = [
   { id: 'booking_received', label: '예약 요청', title: '[똑똑쌤] 예약 요청이 도착했어요', body: '[똑똑쌤] 예약 요청이 도착했어요. 담당 선생님 배정 후 다시 안내드려요.' },
   { id: 'booking_confirmed', label: '예약 확정', title: '[똑똑쌤] 예약 확정', body: '[똑똑쌤] 예약이 확정됐어요. 앱에서 담당 선생님과 채팅할 수 있어요.' },
   { id: 'booking_changed', label: '일정 변경', title: '[똑똑쌤] 일정 변경', body: '[똑똑쌤] 요청하신 일정으로 변경·확인 요청드려요. 앱에서 상태를 확인해 주세요.' },
-  { id: 'visit_done', label: '방문 완료', title: '[똑똑쌤] 방문 완료', body: '[똑똑쌤] 오늘 방문 일지가 기록 탭에 올라왔어요.' },
+  { id: 'visit_done', label: '방문 완료', title: '[똑똑쌤] 방문 완료', body: '[똑똑쌤] 오늘 방문 일지가 관리 탭 기록에 올라왔어요.' },
 ];
 
 // 후기 태그 (F9)
@@ -2548,6 +2555,8 @@ function saveV3State(state) {
       cards: state.cards || [],
       draft: state.draft || null,
       visitTrack: state.visitTrack || [],
+      /* v175 — 관리 탭 세그먼트(일정 | 기록) */
+      manageTab: state.manageTab === 'logs' ? 'logs' : 'schedule',
       /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모)과 보고 있던 날짜 */
       selfLogs: state.selfLogs || {},
       recDate: state.recDate || '',
@@ -3100,7 +3109,7 @@ function openNotify(ctx, regionName) {
       ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
     }).catch(() => {
       closeSheet();
-      ctx.toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요');
+      ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 신청해 주세요');
       ctx.rerender();
     });
   });
@@ -3322,7 +3331,8 @@ function openBookings(ctx) {
     const prod = b.planId === 'pack' || b.planId === 'once' ? b.planId : 'eval';
     ctx.state.booking = { ...ctx.state.booking, partnerId: b.partnerId || 'A', product: ctx.state.evalUsed ? 'once' : prod, step: 1, dateIso: '', time: null, name: b.name || '', phone: b.phone || '', addr: b.addr || '', memo: b.memo || '', agree: false };
     closeSheet();
-    ctx.go('booking');
+    /* v175 — 다시 예약도 심사 중 선생님이면 상담으로 분기 */
+    ctx.bookOrConsult(ctx.state.evalUsed ? 'once' : prod);
   }));
   bodyEl.querySelectorAll('[data-bk-review]').forEach((el) => el.addEventListener('click', () => {
     const b = findBk(el.dataset.bkReview); if (b) openReview(ctx, b);
@@ -3359,7 +3369,7 @@ function openPasses(ctx) {
     + '<button class="btn soft" type="button" id="passesPay" style="margin-top:9px">결제 내역 · 영수증</button>'
     + '<button class="btn line" type="button" id="passesGoFind" style="margin-top:9px">선생님 찾아보기</button>');
   const ub = bodyEl.querySelector('#passesUse');
-  if (ub) ub.addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'pass', step: 1, dateIso: '', time: null, agree: false }; ctx.go('booking'); });
+  if (ub) ub.addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, product: 'pass', agree: false }; ctx.bookOrConsult('pass'); });
   const pb = bodyEl.querySelector('#passesPay');
   if (pb) pb.addEventListener('click', () => openPayments(ctx));
   const b = bodyEl.querySelector('#passesGoFind');
@@ -3778,7 +3788,8 @@ function openFallCheck(ctx) {
         + `<h4>낙상 위험도: ${lv.name}</h4><p>${lv.desc}<br><br>이 결과는 자가 체크일 뿐 의료 진단이 아니에요. 정확한 평가는 무료 방문 평가에서 확인하세요.</p>`
         + '<button class="btn" type="button" id="fallBook">무료 평가로 정확히 확인하기</button>'
         + '<button class="btn line" type="button" id="fallAgain" style="margin-top:9px">다시 측정하기</button></div>');
-      bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.state.booking = { ...ctx.state.booking, partnerId: ctx.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null }; ctx.go('booking'); });
+      /* v175 — 낙상 체크 결과의 무료 평가 CTA도 심사 중 선생님에게 배정되지 않게 bookOrConsult로 분기 */
+      bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
       bodyEl.querySelector('#fallAgain').addEventListener('click', () => { step = 0; score = 0; draw(); });
       ctx.rerender();
       return;
@@ -3835,7 +3846,7 @@ function openChairCheck(ctx) {
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. 이 결과는 기기에만 저장돼요.</p>`
               + '<button class="btn" type="button" id="chairBook">무료 평가 예약하기</button></div>';
-            bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.go('booking'); });
+            bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
           }
           ctx.rerender();
         }
@@ -3894,7 +3905,7 @@ function reauthThen(ctx, retry) {
   ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
 }
 
-function openManage(ctx, bkId) {
+function openManage(ctx, bkId, opts) {
   const r = ctx.state.reservation || {};
   const list = ctx.state.bookings || [];
   const canM = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
@@ -3921,8 +3932,7 @@ function openManage(ctx, bkId) {
     + '<p class="sheet-lead">방문 24시간 전까지는 수수료 없이 일정을 바꾸거나 취소할 수 있어요. 방문 24시간 이내 취소·노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고를 수 있어요.</p>'
     + '<button class="btn" type="button" id="mgChange">일정 변경하기</button>'
     + '<button class="btn line" type="button" id="mgCancel" style="margin-top:9px;color:var(--red)">예약 취소하기</button>');
-  bodyEl.querySelector('#mgChange').addEventListener('click', () => openReschedule(ctx, bk));
-  bodyEl.querySelector('#mgCancel').addEventListener('click', () => {
+  const openCancelStep = () => {
     openSheet('예약 취소',
       '<p class="sheet-lead">정말 이 예약을 취소할까요?</p>'
       + `<div class="card rows" style="margin-bottom:14px"><div class="row"><span class="k">일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div>`
@@ -3932,7 +3942,11 @@ function openManage(ctx, bkId) {
       + '<button class="btn" type="button" id="mgCancelYes" style="margin-top:9px;background:var(--red)">예약 취소하기</button>');
     bodyEl.querySelector('#mgCancelNo').addEventListener('click', () => openManage(ctx, bk.id));
     bodyEl.querySelector('#mgCancelYes').addEventListener('click', () => cancelBooking(ctx, bk));
-  });
+  };
+  /* v175 — 관리 > 일정의 '예약 취소' 버튼은 확인 시트를 바로 연다 */
+  if (opts && opts.cancel) { openCancelStep(); return; }
+  bodyEl.querySelector('#mgChange').addEventListener('click', () => openReschedule(ctx, bk));
+  bodyEl.querySelector('#mgCancel').addEventListener('click', openCancelStep);
 }
 
 function cancelBooking(ctx, bk) {
@@ -4555,7 +4569,7 @@ function openCallback(ctx) {
     }).catch(() => {
       cbBusy = false;
       saveLocal('');
-      closeSheet(); ctx.toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 대표님이 확인 후 전화드려요');
       ctx.rerender();
     });
   });
@@ -4773,7 +4787,7 @@ function html(ctx) {
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
-  ${hasNext ? `<button class="next-card" type="button" data-act="my" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
+  ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
     <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
     <p style="margin-bottom:6px">${nextPlan} · ${r.addr || ''}</p>
@@ -5041,7 +5055,8 @@ function mount(el, ctx) {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
     else if (act === 'find') ctx.go('find');
-    else if (act === 'records') ctx.go('records');
+    else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
+    else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
@@ -5420,7 +5435,7 @@ function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
-        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 기록 탭에 쌓여요')}
+        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
       </div>
@@ -6630,7 +6645,7 @@ const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION } = _
 const { sessionToken, sessionPhone } = __imp('core/auth');
 const { live, loadRecords } = __imp('core/live');
 const store = __imp('core/store');
-const title = '기록 — 똑똑쌤';
+const title = '관리 — 똑똑쌤';
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 const SCORE_LABEL = { pain: '통증', motion: '움직임·관절', balance: '균형·보행', adl: '일상동작' };
@@ -6911,7 +6926,91 @@ function todaySection(ctx) {
   </div>`;
 }
 
-function html(ctx) {
+
+/* ==========================================================================
+   v175 — 관리 탭: 상단 세그먼트(일정 | 기록)
+   · 일정: 다음 방문 카드(일정 변경/예약 취소 바로 노출) · 다가오는 방문 목록 · 지난 방문(완료·취소·노쇼)
+   · 기록: 기존 기록 탭 내용(안전 안내 · 몸 상태 · 오늘의 운동 · 방문 일지 · 자가 측정 · 보호자 리포트)
+   ========================================================================== */
+const MANAGE_STATUS_CLS = { requested: 'requested', confirmed: 'confirmed', canceled: 'none', completed: 'confirmed', noshow: 'none' };
+function manageTabOf(ctx) { return ctx.state.manageTab === 'logs' ? 'logs' : 'schedule'; }
+function managePill(b) {
+  return `<span class="status-pill status-pill--${MANAGE_STATUS_CLS[b.status] || 'requested'}" data-status-pill="${b.status}"><i></i>${STATUS_KO[b.status] || b.status}</span>`;
+}
+function scheduleHtml(ctx) {
+  const u = ctx.user();
+  if (!u.loggedIn) {
+    const kk = u.kakaoGuest;
+    return `<div class="sec" id="manageSchedule">
+      <div class="locked-card" id="manageGuestLock" style="padding:22px 18px">
+        <h4>${kk ? '휴대폰 번호를 연결하면 방문 일정을 볼 수 있어요' : '로그인하면 방문 일정을 한눈에 볼 수 있어요'}</h4>
+        <p>다음 방문 날짜·시간·선생님과 예약 상태를 확인하고, 일정 변경·예약 취소까지 이 화면에서 바로 할 수 있어요.</p>
+        <div class="lk-btns">
+          <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
+          <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const list = (ctx.state.bookings || []).filter((b) => b && b.id);
+  const isUp = (b) => b.status === 'requested' || b.status === 'confirmed';
+  const whenOf = (b) => (b.dateIso ? `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim() : '일정 확인 중');
+  const up = list.filter(isUp).sort((a, b) => `${a.dateIso || '9999-99-99'} ${a.time || ''}`.localeCompare(`${b.dateIso || '9999-99-99'} ${b.time || ''}`));
+  const next = up.find((b) => b.id === ctx.state.reservation.id) || up[0] || null;
+  const past = list.filter((b) => !isUp(b))
+    .sort((a, b) => String(b.updatedAt || b.dateIso || '').localeCompare(String(a.updatedAt || a.dateIso || '')))
+    .slice(0, 12);
+  const actions = (b) => `<div class="bk-acts" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px">
+      <button class="btn line sm" type="button" data-mchg="${esc(b.id)}">일정 변경</button>
+      <button class="btn line sm" type="button" data-mcan="${esc(b.id)}" style="color:var(--red)">예약 취소</button>
+    </div>`;
+  const nextCard = next ? (() => {
+    const np = ctx.partner(next.partnerId);
+    const nplan = ctx.plan(next.planId);
+    return `<div class="next-card" id="manageNextCard">
+      <p class="eyebrow">다음 방문</p>
+      <h3>${whenOf(next)}<br>${ctx.teacherSubject(np)} 방문해요</h3>
+      <p>${nplan.name}${next.addr ? ` · ${esc(next.addr)}` : ''}</p>
+      <p style="margin-top:-6px">${managePill(next)}</p>
+      <div class="btns">
+        <button class="btn soft" type="button" data-mchg="${esc(next.id)}">${icon('calendar', { size: 17, stroke: 2 })}일정 변경</button>
+        <button class="btn line" type="button" data-mcan="${esc(next.id)}" style="color:var(--red)">예약 취소</button>
+      </div>
+      <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
+    </div>`;
+  })() : '';
+  const emptyCard = !next ? `<div class="next-card" id="manageEmptyCard">
+      <p class="eyebrow">첫 방문 평가 무료</p>
+      <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+    </div>` : '';
+  const upRows = up.map((b) => {
+    const bp = ctx.partner(b.partnerId);
+    const bplan = ctx.plan(b.planId);
+    return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
+      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${bp.name} 선생님${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      ${actions(b)}
+    </div>`;
+  }).join('');
+  const pastRows = past.map((b) => {
+    const bp = ctx.partner(b.partnerId);
+    const bplan = ctx.plan(b.planId);
+    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${bp.name} 선생님</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
+  }).join('');
+  return `<div class="sec" id="manageSchedule">
+    ${nextCard}${emptyCard}
+    ${up.length ? `<div class="sec-head" style="margin-top:18px"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div>${upRows}` : ''}
+    ${past.length ? `<div class="sec" id="managePast" style="margin-top:18px">
+      <div class="sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div>
+      <div class="card rows" style="padding:6px 16px">${pastRows}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+function logsHtml(ctx) {
   const loggedIn = ctx.user().loggedIn;
   /* v173 — 예약 타임라인은 로그인한 계정의 화면에만 보여준다(게스트·번호 미연결 카카오에는 이전 예약 정보를 남기지 않는다) */
   const bookings = loggedIn ? (ctx.state.bookings || []).slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))) : [];
@@ -6971,11 +7070,6 @@ function html(ctx) {
   }).join('');
 
   return `
-  <div class="topbar">
-    <span class="ttl">기록</span>
-    <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
-  </div>
   <div class="rec-hero">
     <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
     <h2>${heroTitle}</h2>
@@ -6998,6 +7092,26 @@ function html(ctx) {
       <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·어지러움·호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
     </div>` : ''}
   </div>`;
+}
+
+/* v175 — 관리 탭 껍데기: 제목 + 상단 세그먼트(일정 | 기록) */
+function html(ctx) {
+  const seg = manageTabOf(ctx);
+  const onS = seg === 'schedule' ? 'true' : 'false';
+  const onL = seg === 'logs' ? 'true' : 'false';
+  return `
+  <div class="topbar">
+    <span class="ttl">관리</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
+  </div>
+  <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
+    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}">일정</button>
+    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}">기록</button>
+  </div>
+  ${seg === 'schedule'
+    ? `<div class="pad" id="manageSchedulePane" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
+    : `<div id="manageLogsPane">${logsHtml(ctx)}</div>`}`;
 }
 
 function mount(el, ctx) {
@@ -7040,6 +7154,17 @@ function mount(el, ctx) {
     }
   });
   el.addEventListener('click', (e) => {
+    /* v175 — 관리 상단 세그먼트(일정 | 기록) · 일정 카드의 일정 변경/예약 취소 */
+    const segBtn = e.target.closest('[data-mseg]');
+    if (segBtn) {
+      const v = segBtn.dataset.mseg === 'logs' ? 'logs' : 'schedule';
+      if (manageTabOf(ctx) !== v) { ctx.state.manageTab = v; ctx.save(); ctx.rerender(); }
+      return;
+    }
+    const mchg = e.target.closest('[data-mchg]');
+    if (mchg) { ctx.sheets.openManage(ctx, mchg.getAttribute('data-mchg')); return; }
+    const mcan = e.target.closest('[data-mcan]');
+    if (mcan) { ctx.sheets.openManage(ctx, mcan.getAttribute('data-mcan'), { cancel: true }); return; }
     /* v170 — 몸 상태 기록 조작 (날짜 칩 · 이전/다음 날 · 불편감 · 움직임 범위) */
     const dchip = e.target.closest('[data-sl-date]');
     if (dchip) { ctx.state.recDate = dchip.dataset.slDate; ctx.save(); rerenderKeep(); return; }
@@ -7143,6 +7268,7 @@ function mount(el, ctx) {
       ctx.toast('도착 체크인을 기록했어요 (이 기기에 저장)');
       ctx.rerender();
     } else if (a === 'login') ctx.openAuth({ intent: 'login' });
+    else if (a === 'msync') ctx.syncMine(true);
   });
 }
 
@@ -7338,12 +7464,12 @@ function mount(host, ctx) {
     } else if (a === 'chat') {
       if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
-    } else if (a === 'bookings') ctx.sheets.openBookings(ctx);
+    } else if (a === 'bookings') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (a === 'payments') ctx.sheets.openPayments(ctx);
     else if (a === 'passes') ctx.sheets.openPasses(ctx);
     else if (a === 'points') ctx.sheets.openPoints(ctx);
     else if (a === 'favs') { ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true }); ctx.save(); ctx.go('find'); }
-    else if (a === 'records') ctx.go('records');
+    else if (a === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);
     else if (a === 'addresses') ctx.sheets.openAddresses(ctx);
@@ -8221,7 +8347,7 @@ function initGate(ctx) {
       if (!b) return;
       const a = b.dataset.gate;
       if (a === 'browse') { hideGate(true); if (ctxRef) { ctxRef.go('home'); ctxRef.rerender(); } return; }
-      if (a === 'book') { hideGate(true); if (ctxRef) { ctxRef.state.booking = { ...ctxRef.state.booking, partnerId: ctxRef.state.booking.partnerId || 'A', product: 'eval', step: 1, dateIso: '', time: null, agree: false }; ctxRef.go('booking'); } return; }
+      if (a === 'book') { hideGate(true); if (ctxRef) ctxRef.bookOrConsult('eval'); return; }
       if (a === 'find') { hideGate(true); if (ctxRef) ctxRef.go('find'); return; }
       if (a === 'my') { hideGate(true); if (ctxRef) ctxRef.go(ctxRef.user().loggedIn ? 'my' : 'my'); if (!ctxRef.user().loggedIn) openAuth(ctxRef, { intent: 'login' }); return; }
       if (a === 'consult') { hideGate(true); if (ctxRef) ctxRef.go('consult'); return; }
@@ -8292,8 +8418,8 @@ const live = __imp('core/live');
 const Gate = __imp('core/gate');
 const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
 const TABS = ['home', 'find', 'records', 'consult', 'my'];
-const TAB_LABEL = { home: '홈', find: '찾기', records: '기록', consult: '상담', my: '마이' };
-const TAB_ICON = { home: 'home', find: 'users', records: 'activity', consult: 'chat', my: 'user' };
+const TAB_LABEL = { home: '홈', find: '찾기', records: '관리', consult: '상담', my: '마이' };
+const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', consult: 'chat', my: 'user' };
 const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', my: 'my', booking: null, done: null };
 const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
@@ -8346,6 +8472,8 @@ const state = {
   /* v170 — 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) · 기록 탭에서 보고 있는 날짜 */
   selfLogs: {},
   recDate: '',
+  /* v175 — 관리 탭 상단 세그먼트(일정 | 기록) */
+  manageTab: 'schedule',
   consentSheet: null,
   bookmark: null,
   callbacks: [],
@@ -8467,11 +8595,16 @@ const ctx = {
     if (opts.push && currentRoute) stack.push(currentRoute);
     pendingAnchor = opts.anchor || null;
     const target = `#/${route}`;
+    /* v175 — 왼쪽 패널 단계 타일·하단 탭 강조는 해시 변경을 기다리지 않고 누른 즉시 바꾼다 */
+    const rname = String(route || '').split('/')[0];
+    if (SCREENS[rname]) { syncStageSteps(rname); syncTabbar(rname); }
     if (location.hash === target) render();
     else location.hash = target;
   },
   back(fallback = 'home') {
     const prev = stack.pop();
+    const rname = String(prev || fallback).split('/')[0];
+    if (SCREENS[rname]) { syncStageSteps(rname); syncTabbar(rname); }
     location.hash = `#/${prev || fallback}`;
   },
   toast(msg) {
@@ -8645,6 +8778,24 @@ const ctx = {
   serverReviews() { return (live.live.reviews.items && live.live.reviews.items.length ? live.live.reviews.items : ((state.reviewsCache && state.reviewsCache.items) || [])); },
 };
 
+/* v175 — 왼쪽 패널 활성 단계 강조를 화면 전환과 같은 시점에 즉시 동기화한다 */
+function syncStageSteps(name) {
+  const step = STAGE_STEP[name] || '';
+  document.querySelectorAll('#stageSteps .stage__step').forEach((s) => {
+    const on = s.dataset.step === step;
+    s.classList.toggle('is-on', on);
+    if (on) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+  });
+}
+function syncTabbar(name) {
+  const activeTab = TAB_OF[name];
+  tabbar.querySelectorAll('.tab').forEach((t) => {
+    const on = t.dataset.tab === activeTab;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+}
+
 /* ---------- 라우터 ---------- */
 function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -8691,7 +8842,13 @@ function render() {
   const mod = SCREENS[name];
   currentName = name;
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
-  if (name === 'records' && prevScreenFor174 !== 'records') { state.recDate = store.isoToday(); ctx.save(); }
+  if (name === 'records' && prevScreenFor174 !== 'records') {
+    state.recDate = store.isoToday();
+    /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
+    if (state._manageSegKeep) state._manageSegKeep = false;
+    else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
+    ctx.save();
+  }
   if (name === 'find' && prevScreenFor174 !== 'find' && prevScreenFor174 !== 'detail') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
   }
@@ -8731,9 +8888,7 @@ function render() {
     t.setAttribute('aria-selected', String(on));
   });
 
-  document.querySelectorAll('#stageSteps .stage__step').forEach((s) => {
-    s.classList.toggle('is-on', s.dataset.step === STAGE_STEP[name]);
-  });
+  syncStageSteps(name);
 
   document.title = mod.title || '똑똑쌤';
 
@@ -8819,6 +8974,8 @@ function loadSaved() {
     /* v170 — 날짜별 몸 상태 기록·보고 있던 날짜 복원 */
     if (s.selfLogs && typeof s.selfLogs === 'object') state.selfLogs = s.selfLogs;
     if (typeof s.recDate === 'string') state.recDate = s.recDate;
+    /* v175 — 관리 탭 세그먼트(일정 | 기록) 복원 */
+    if (s.manageTab === 'logs' || s.manageTab === 'schedule') state.manageTab = s.manageTab;
     /* v174 — 전자 동의서 확인 상태는 로그인 세션이 있을 때만 복원한다(게스트 기본 동의 = 미동의) */
     if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
@@ -9003,7 +9160,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v174',
+  version: 'v175',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

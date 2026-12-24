@@ -143,7 +143,10 @@ body.on-home .tabback100{height:82px;background:linear-gradient(180deg,rgba(255,
 #searchResults .s94-sug-block+.s94-sug-block{border-top:1px solid var(--line-tint)}
 
 /* v155 · 겹친 앞단 시트(설정 위 고객센터 문의 등)는 나중에 연 쪽이 위에 · 준비 중 선생님 흐림 */
-.sheet-backdrop.is-front.is-top155{z-index:calc(var(--z-front) + 5)}.sheet-backdrop.is-front.is-top155 .sheet{z-index:calc(var(--z-front-sheet) + 5)}.kk98-btn:disabled{opacity:.55;cursor:default}.is-off155{opacity:.55}
+.sheet-backdrop.is-front.is-top155{z-index:calc(var(--z-front) + 5)}.sheet-backdrop.is-front.is-top155 .sheet{z-index:calc(var(--z-front-sheet) + 5)}
+/* v175 — 예약 닫힘 게이트 CTA 등에서 연 상담 시트가 게이트(z-index 300) 위에 보이게 */
+#consult155Sheet{z-index:340}
+#consult155Sheet .sheet{z-index:350}.kk98-btn:disabled{opacity:.55;cursor:default}.is-off155{opacity:.55}
 .addr-mismatch155{color:var(--ink-rose-4);font-size:var(--fs-13);font-weight:700;margin:6px 1px 0;line-height:1.4}
 .rules-scroll155{overflow-x:auto;-webkit-overflow-scrolling:touch}.rules-body.pc-embed155{padding:0;max-width:none;overflow-y:auto}
 
@@ -13264,7 +13267,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     var payload155 = { name: '상담 신청', phone: String(v).replace(/[^0-9]/g, ''), region: reg158, symptoms: '[상담 신청] 상담 신청 · 오픈 알림', wishTime: reg158 || '', passId: 'consult', passName: '상담 신청', field: '상담 신청', note: '상담 신청' + (reg158 ? ' · ' + reg158 : ''), localNo: '', source: 'consult155' };
     function done155(ok, sid) {
       if (b) { b.disabled = false; b.textContent = '상담 신청 완료'; }
-      toast(ok ? '상담 신청을 보냈어요. 대표님이 확인 후 전화드려요.' : '지금은 서버에 전달하지 못해 이 기기에만 저장했어요. 잠시 뒤 다시 눌러 주세요.');
+      toast(ok ? '상담 신청을 보냈어요. 대표님이 확인 후 전화드려요.' : '아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 눌러 주세요.');
       try { window.__ttConsult155 = { open: true, sent: true, phone: v, at: Date.now(), serverOk: ok, serverId: sid || '' }; } catch (e4) {}
     }
     try { window.__ttConsult155 = { open: true, sent: true, phone: v, at: Date.now(), pending: true }; } catch (e4b) {}
@@ -16679,7 +16682,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { SafeStorage.setItem(PHONE_KEY, ph); } catch (e1) {}
       addNotice(scopeNotifyKey(bk.province, bk.district));
       syncBookScope();
-      toast(bk.province + ' 매칭 소식을 신청해 두었어요. 매칭되는 대로 연락드려요.');
+      notifyRegionServer175(ph, bk.province + ' ' + (bk.district || ''));
     });
   })();
   bookAddress.addEventListener('input', function () {
@@ -22848,8 +22851,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     html += '<div class="sum-row"><span>등급 수당</span><b>' + won(ge.pay) + '</b></div>';
     html += '<div class="sum-row"><span>똑똑쌤 수수료</span><b>고정 ' + won(c.platformFee) + '</b></div>';
     html += '<div class="sum-row"><span>운영·결제 비용</span><b>' + won(c.operatingCost) + '</b></div>';
-    html += '<div class="sum-row"><span>환자 회당 결제</span><b>' + won(Number(ge.pay) + Number(c.platformFee) + Number(c.operatingCost)) + '</b></div>';
-    html += '<p class="payset-fine" id="tpFeeEq157">고객 결제 ' + won(Number(ge.pay) + Number(c.platformFee) + Number(c.operatingCost)) + '원 = 선생님 지급 ' + won(ge.pay) + '원 + 플랫폼 수수료 ' + won(c.platformFee) + '원 + 운영·결제 ' + won(c.operatingCost) + '원 (등급이 낮으면 그 차액도 똑똑쌤 몫)</p>';
+    /* v175 — 환자 회당 결제는 등급과 무관한 정찰제(90,000원). 등급 수당이 낮으면 남는 차액을 함께 적어 합계가 90,000원과 맞게 한다. */
+    var rest175 = Math.max(0, Number(c.consumerUnit) - Number(ge.pay) - Number(c.platformFee) - Number(c.operatingCost));
+    html += '<div class="sum-row"><span>환자 회당 결제</span><b>' + won(c.consumerUnit) + '</b></div>';
+    html += '<p class="payset-fine" id="tpFeeEq157">고객 결제 ' + won(c.consumerUnit) + '원 = 선생님 지급 ' + won(ge.pay) + '원 + 플랫폼 수수료 ' + won(c.platformFee) + '원 + 운영·결제 ' + won(c.operatingCost) + '원' + (rest175 > 0 ? ' + 등급 차액 ' + won(rest175) + '원(등급이 낮으면 그 차액도 똑똑쌤 몫)' : '') + '</p>';
     html += '<p class="payset-fine">일반 — 경력·활동 확인 후 기본 배정 · 인증 — 똑똑쌤 표준 평가·치료 교육 이수 + 경력 확인 · 마스터 — 인증 조건 + 재방문·완주율 상위, 우수 인센티브 월 ' + won(TT_FEES.gradeOf('master').incentive || 0) + '(똑똑쌤 몫에서 지급)</p>';
     html += '<p class="payset-fine">등급 조정은 서류·교육 확인 뒤 관리자가 하고, 바뀌면 알림으로 알려 드려요. 이미 완료한 회차의 정산은 소급해 바뀌지 않아요.</p>';
     html += '</div>';
@@ -23465,6 +23470,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     $$('#pDocs .doc-row').forEach(function (b) {
       var on = p.docs.indexOf(b.getAttribute('data-doc')) !== -1;
       b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     $$('#pProvinces .pick').forEach(function (b) {
       var on = p.provinces.indexOf(b.getAttribute('data-pprov')) !== -1;
@@ -23708,25 +23714,41 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       toast('선생님 정보가 수정됐어요.');
       return;
     }
-    if (title) title.textContent = '심사 접수 완료';
-    if (desc) desc.innerHTML = '제출하신 서류를 확인하고 있어요.<br>영업일 기준 2~3일 내에 결과를 알려드려요.';
+    /* v175 — 서버 접수 결과를 받기 전에는 '접수 완료'라고 말하지 않는다. 실패하면 기기에만 저장됐음을 완료 화면·토스트에 크게 알린다. */
+    if (title) title.textContent = '심사 신청 전송 중…';
+    if (desc) desc.innerHTML = '제출하신 지원서를 서버로 보내고 있어요. 잠시만 기다려 주세요.';
     $('#partnerWizard').hidden = true;
     $('#partnerDone').hidden = false;
+    function partnerReceipt175(ok, sid) {
+      var v = $('#partnerServerVal'); if (v) v.textContent = ok ? ('접수 완료' + (sid ? ' · ' + sid : '')) : '미전송 · 이 기기에만 저장됨';
+      var tEl = $('#partnerDoneTitle'), dEl = $('#partnerDoneDesc');
+      if (ok) {
+        if (tEl) tEl.textContent = '심사 접수 완료';
+        if (dEl) dEl.innerHTML = '지원서가 서버에 접수됐어요.<br>영업일 기준 2~3일 내에 결과를 알려드려요.';
+        toast('심사 신청이 서버에 접수됐어요. (승인 대기)');
+        return;
+      }
+      if (tEl) tEl.textContent = '아직 서버에 접수되지 않았어요';
+      if (dEl) dEl.innerHTML = '아직 서버에 접수되지 않고 <b>이 기기에만 저장됐어요</b>.<br>아래 번호로 문자를 보내 주시면 바로 접수해 드려요.';
+      var oldF = $('#partnerIntakeFail175'); if (oldF) oldF.remove();
+      var holder = document.querySelector('#partnerDone .pending-card') || $('#partnerDone');
+      if (holder) holder.insertAdjacentHTML('beforeend', '<div class="intake-fail" id="partnerIntakeFail175"><b>아직 서버에 접수되지 않고 이 기기에만 저장됐어요.</b><p>지원서는 이 기기에 남아 있어요. 문자로 보내 주시면 접수해 드려요.</p><a class="btn btn-outline btn-sm" href="tel:0319198577">031-919-8577로 문자 보내기</a></div>');
+      toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요');
+    }
     try {
       if (sum) sum.insertAdjacentHTML('beforeend', '<div class="sum-row" id="partnerServerRow"><span>서버 접수</span><b id="partnerServerVal">전송 중…</b></div>');
-      TT_INTAKE.sendTeacher({
-        name: partner.name, phone: partner.phone, region: partner.regionText || ((partner.province || '') + ' ' + (partner.districts || []).join('·')),
-        field: (partner.fields || []).join(', '), career: partner.years || '', wishTime: (partner.days || []).join('·'),
-        note: [(partner.intro || ''), ($('#pObserve') && $('#pObserve').checked ? '라이브 참관 협조 가능(추후 오픈)' : ''), ($('#pRecordShare') && $('#pRecordShare').checked ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
-      }).then(function (r) { var v = $('#partnerServerVal'); if (v) v.textContent = '접수 완료 · ' + r.id; })
-        .catch(function () {
-          var v = $('#partnerServerVal'); if (v) v.textContent = '전송 실패';
-          if (sum) sum.insertAdjacentHTML('afterend', '<div class="intake-fail"><b>서버로 전송하지 못했어요.</b><p>지원서는 이 기기에만 저장됐어요. 문자로 보내 주세요.</p><a class="btn btn-outline btn-sm" href="tel:0319198577">031-919-8577로 문자 보내기</a></div>');
-        });
-    } catch (e) {}
+      if (typeof TT_INTAKE === 'undefined' || !TT_INTAKE || !TT_INTAKE.sendTeacher) partnerReceipt175(false, '');
+      else {
+        TT_INTAKE.sendTeacher({
+          name: partner.name, phone: partner.phone, region: partner.regionText || ((partner.province || '') + ' ' + (partner.districts || []).join('·')),
+          field: (partner.fields || []).join(', '), career: partner.years || '', wishTime: (partner.days || []).join('·'),
+          note: [(partner.intro || ''), ($('#pObserve') && $('#pObserve').checked ? '라이브 참관 협조 가능(추후 오픈)' : ''), ($('#pRecordShare') && $('#pRecordShare').checked ? '사진·일지 공유 동의' : '')].filter(Boolean).join(' · ')
+        }).then(function (r) { partnerReceipt175(true, r && r.id); })
+          .catch(function () { partnerReceipt175(false, ''); });
+      }
+    } catch (e) { partnerReceipt175(false, ''); }
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     catch (e) { window.scrollTo(0, 0); }
-    toast('심사 신청이 접수됐어요. (승인 대기)');
   }
 
   function applyApproval() {
@@ -27226,6 +27248,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (list.indexOf(key) === -1) list.push(key);
     try { SafeStorage.setItem(REGION_NOTICE_KEY, JSON.stringify(list)); } catch (e) {}
   }
+  /* v175 — 오픈 알림도 서버 문의함으로 전송한다. 실패하면 이 기기에만 저장됐음을 분명히 알린다. */
+  function notifyRegionServer175(phone, region) {
+    var ph = String(phone || '').replace(/[^0-9]/g, '');
+    if (!ph) return;
+    var rg = String(region || '').trim();
+    function ok175() { toast('오픈 알림을 신청했어요. 준비되면 가장 먼저 알려드릴게요.'); }
+    function fail175() { toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 신청해 주세요.'); }
+    try {
+      if (typeof TT_INTAKE === 'undefined' || !TT_INTAKE || !TT_INTAKE.sendBooking) { fail175(); return; }
+      TT_INTAKE.sendBooking({ name: '오픈 알림 신청', phone: ph, region: rg, symptoms: '[오픈 알림] ' + rg + ' 오픈 알림 신청', wishTime: rg, passId: 'consult', passName: '오픈 알림', field: '오픈 알림 신청', note: rg + ' 오픈 알림 신청', source: 'region-notice' })
+        .then(function () { ok175(); }).catch(function () { fail175(); });
+    } catch (eN175) { fail175(); }
+  }
 
   function openGateSheet(intent) {
     var sheet = $('#gateSheet');
@@ -28231,7 +28266,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var prodBackGate143 = false;   
   document.addEventListener('click', function (e) {
     /* v174 — 예약 닫힘(심사 중) 상태의 게이트 CTA "상담 신청 · 오픈 알림 받기"는 로그인 시트가 아니라 상담 신청 시트를 연다 */
-    if (e.target.closest('#gateCta')) { if (typeof bookGateOpen155 === 'function' && !bookGateOpen155()) { try { openConsult155(); } catch (egc174) {} return; } openGateSheet('signup'); return; }
+    /* v175 — 예약 닫힘(심사 중) 상태의 게이트 CTA는 게이트를 먼저 닫고 상담 시트를 연다(게이트 z300 뒤에 깔리지 않게) */
+    if (e.target.closest('#gateCta')) { if (typeof bookGateOpen155 === 'function' && !bookGateOpen155()) { try { closeGate(); } catch (egc175) {} try { openConsult155(); } catch (egc174) {} return; } openGateSheet('signup'); return; }
     /* v94 · 첫 화면 바로가기 — 로그인 시트를 거쳐 각 화면으로 */
     if (e.target.closest('#g94QuickBook')) { openGateSheet('signup'); return; }
     if (e.target.closest('#g94QuickTeachers')) { openGateSheet('signup'); return; }
@@ -28301,7 +28337,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { SafeStorage.setItem(PHONE_KEY, rph); } catch (eRp2) {}
       addNotice((pv ? pv.value : '') + '|' + (dt ? (dt.value || '') : ''));
       renderRegionResult();
-      toast('오픈 알림을 신청했어요. 준비되면 가장 먼저 알려드릴게요.');
+      notifyRegionServer175(rph, ((pv ? pv.value : '') + ' ' + (dt ? (dt.value || '') : '')).trim());
       return;
     }
 
@@ -33516,9 +33552,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     try { hashScreen160 = String(location.hash || '').replace(/^#/, '').replace(/^screen=/, '').replace(/^screen-/, ''); } catch (e160) {}
     if (hashScreen160 === 'partner' && !forceGate) {
       closeGate();
-      var rk160 = (signup && signup.role && ROLE_DEF[signup.role]) ? signup.role : 'customer';
+      /* v175 — 가입·로그인 기록이 없는 방문자를 '고객'(시연 시드 계정)으로 열지 않는다.
+         게스트로 지원서를 열고, 돌아가면 게이트로 복귀해 데모 계정(마이·시드 회차권)이 드러나지 않게 한다. */
+      var rk160 = (signup && signup.role && ROLE_DEF[signup.role]) ? signup.role : 'guest';
       if (rk160 === 'admin') rk160 = 'customer';
+      partnerOrigin144 = rk160 === 'guest' ? 'gate' : (rk160 === 'therapist' ? 'tp-mypage' : 'mypage');
+      lastPartnerFrom = rk160 === 'therapist' ? 'tp-mypage' : 'mypage';
       setRole(rk160, 'partner');
+      /* v175 — 직행 진입도 신규 지원서(openPartner('apply'))로 초기화한다. 예전에는 openPartner 를 거치지 않아
+         newApplication=false 로 남아 제출이 '지원서 수정'으로 오인되고 서버 전송·접수 완료 화면이 뜨지 않았다. */
+      try { openPartner('apply'); } catch (eOP175) {}
+      if (rk160 === 'guest') partnerOrigin144 = 'gate';
       return;
     }
     /* v160 · 관리자 세션(ttokttok_admin_session_v1)이 있고 #screen=admin 이면 게이트를 건너뛰고,
@@ -34633,7 +34677,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       if (typeof TT_INTAKE !== 'undefined' && TT_INTAKE && TT_INTAKE.sendBooking) {
         TT_INTAKE.sendBooking({ name: name, phone: String(phone).replace(/[^0-9]/g, ''), region: '', symptoms: '[전화 예약 요청] ' + String(cbDraftTime || ''), wishTime: cbDraftTime || '', passId: 'consult', passName: '전화 예약 요청', field: '전화 예약 요청', note: (memo || '') + ' · ' + (cbDraftTime || ''), localNo: item.no, source: 'callback' })
           .then(function (d) { try { window.__ttokttokV60.callRequest = { id: item.id, no: item.no, status: item.status, at: Date.now(), serverOk: true, serverId: (d && d.id) || '' }; } catch (e2) {} })
-          .catch(function () { toast('지금은 서버에 전달하지 못해 이 기기에만 저장했어요. 대표님 확인 후 전화드려요.'); });
+          .catch(function () { toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 대표님이 확인 후 전화드려요.'); });
       }
     } catch (eSrv) {}
     return { ok: true, item: item };
@@ -35410,7 +35454,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       return {
         teacher: { kind: 'teacher', title: '선생님 위탁계약 동의서', who: '선생님', version: 'v158.1', items: [
           '똑똑쌤은 회당 결제액 90,000원(부가세 포함) 중 등급별 수당(일반 60,000원 · 인증·마스터 70,000원, 관리자 설정값)을 지급하고, 플랫폼 수수료는 회당 15,000원 고정입니다. 환자 결제액은 등급과 무관하게 90,000원입니다.',
-          '고객 결제 90,000원 = 선생님 지급(기본 70,000원) + 플랫폼 수수료 15,000원 + 운영·결제 5,000원입니다. 운영·세무·결제 비용 5,000원은 똑똑쌤이 부담합니다. 등급이 바뀌어도 이미 완료한 회차의 정산은 소급해 바뀌지 않습니다.',
+          '고객 결제 90,000원 = 선생님 지급(인증·마스터 70,000원) + 플랫폼 수수료 15,000원 + 운영·결제 5,000원입니다. 일반 등급(60,000원)처럼 지급액이 낮은 등급은 남는 차액(회당 10,000원)도 똑똑쌤 몫으로 남아 운영·세무·결제 비용과 마스터 우수 인센티브에 쓰입니다. 등급이 바뀌어도 이미 완료한 회차의 정산은 소급해 바뀌지 않습니다.',
           '정산은 회차 완료 D+3일에 확정되고, 매월 15일과 말일에 지급합니다.',
           '포인트는 결제 시 50%, 회차 8할 이상 완주 시 나머지 50%를 적립하며, 5,000P부터 월 1회 본인 계좌로 출금을 신청할 수 있습니다.',
           '평가지·일지 작성 보너스 포인트는 관리자 설정값(기본 500P, 최대 2,000P)을 따릅니다.',
