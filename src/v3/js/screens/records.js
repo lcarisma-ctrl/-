@@ -424,16 +424,25 @@ function scheduleHtml(ctx) {
   </div>`;
 }
 
+/* v181 — 기록이 어떻게 보이는지 미리 볼 수 있는 '예시' 미리보기(실제 기록이 아님을 분명히 표시) */
+function recordSampleHTML() {
+  return `<div class="rec-sample" id="recSamplePreview" aria-label="기록 예시 미리보기">
+    <span class="rs-tag">예시 미리보기 · 실제 기록 아님</span>
+    <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.84rem;color:var(--navy)">방문 운동 일지</b><span style="font-size:.76rem;color:var(--faint)">예) 12.20 · 선생님</span></div>
+    <p>통증 2/5 · 컨디션 4/5</p>
+    <p>보행 훈련 20분 · 균형 운동 10분<br>다음 목표 · 계단 오르내리기</p>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size:.84rem;color:var(--navy)">몸 상태 기록</b><span style="font-size:.76rem;color:var(--faint)">예) 오늘</span></div>
+    <p>불편감 3/10 · 움직임 조금 제한</p>
+  </div>`;
+}
+
 function logsHtml(ctx) {
   const loggedIn = ctx.user().loggedIn;
-  /* v180 — 게스트에게는 로그인 안내를 한 번만 깔끔하게 보여준다(중복 카드·안전 안내로 3화면 늘어나던 것 축소) */
+  /* v180 — 게스트에게는 로그인 안내를 한 번만 깔끔하게 보여준다(중복 카드·안전 안내로 3화면 늘어나던 것 축소)
+     v181 — 홍보 배너를 맨 앞에 두지 않고 잠금 안내(내 기록 자리)를 먼저 보여준다 */
   if (!loggedIn) {
     const kk = ctx.user().kakaoGuest;
     return `<div id="recBody">
-      <div class="rec-hero" style="padding-bottom:4px">
-        <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
-        <h2>운동의 변화,<br>기록으로 확인하세요</h2>
-      </div>
       <div class="pad" style="padding-top:16px">
         <div class="locked-card" id="guestRecordsLock">
           <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
@@ -452,6 +461,7 @@ function logsHtml(ctx) {
             ${tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
             ${tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')}
           </div>
+          ${recordSampleHTML()}
         </details>
       </div>
     </div>`;
@@ -465,12 +475,19 @@ function logsHtml(ctx) {
   const has = bookings.length > 0;
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
 
+  const hasTools = !!(t.fall || t.chair);
   const heroTitle = has ? `${ctx.teacherAnd(p)}<br>운동 기록이 시작됐어요` : '운동의 변화,<br>기록으로 확인하세요';
   const heroSub = has
     ? (active && active.status === 'confirmed'
       ? '예약이 확정됐어요. 방문 후 선생님이 남기는 운동 일지와 자가 측정이 이곳에 쌓입니다.'
-      : '예약 요청을 보냈어요. 일정이 확정되고 방문이 끝나면 기록이 이곳에 쌓입니다.')
+      : (active
+        ? '예약 요청을 보냈어요. 일정이 확정되고 방문이 끝나면 기록이 이곳에 쌓입니다.'
+        : (completed.length
+          ? '선생님이 남긴 방문 운동 일지와 자가 측정이 이곳에 쌓입니다.'
+          : '예약 요청을 보냈어요. 일정이 확정되고 방문이 끝나면 기록이 이곳에 쌓입니다.')))
     : '첫 무료 평가를 받으면 운동 가이드가 이곳에 첫 기록으로 남아요. 가짜 기록은 만들지 않습니다.';
+  /* v181 — 기록 홍보 배너는 내 기록(예약·자가 측정)이 있을 때만 맨 위에 둔다. 없으면 빈 상태 안내부터 시작 */
+  const showHero = has || hasTools;
 
   let body = '';
   if (has || t.fall || t.chair) {
@@ -506,7 +523,7 @@ function logsHtml(ctx) {
       + tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')
       + tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')
       + tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')
-      + '</div></div></div>';
+      + '</div>' + recordSampleHTML() + '</div></div>';
   }
 
   const hist = (t.history || []).slice(0, 5).map((h) => {
@@ -516,12 +533,12 @@ function logsHtml(ctx) {
   }).join('');
 
   return `
-  <div class="rec-hero">
+  ${showHero ? `<div class="rec-hero">
     <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
     <h2>${heroTitle}</h2>
     <p>${heroSub}</p>
-  </div>
-  <div class="pad" style="padding-top:26px">
+  </div>` : ''}
+  <div class="pad" style="padding-top:${showHero ? 26 : 16}px">
     <div id="recBody">${body}</div>
     ${safetyNote()}
     ${loggedIn ? selfLogSection(ctx) : guestRecordLock()}
@@ -552,18 +569,26 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
-    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}">일정</button>
-    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}">기록</button>
+    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="manageSchedulePane" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
+    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}" aria-controls="manageLogsPane" tabindex="${onL === 'true' ? '0' : '-1'}">기록</button>
   </div>
   ${seg === 'schedule'
-    ? `<div class="pad" id="manageSchedulePane" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
-    : `<div id="manageLogsPane">${logsHtml(ctx)}</div>`}`;
+    ? `<div class="pad" id="manageSchedulePane" role="tabpanel" aria-labelledby="msegSchedule" tabindex="0" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
+    : `<div id="manageLogsPane" role="tabpanel" aria-labelledby="msegLogs" tabindex="0">${logsHtml(ctx)}</div>`}`;
 }
 
 export function mount(el, ctx) {
   if (sessionToken()) {
     loadRecords(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) { /* 새 기록이 있으면 다시 그린다 */ ctx.rerenderSoon(); } });
   }
+  /* v170 — 몸 상태 기록 조작 중에는 보던 위치를 유지한다(render 가 맨 위로 올리는 것을 되돌림)
+     v181 — 기록 새로고침·체크·도착 체크인·오늘 컨디션처럼 '보던 화면에서 바뀌는' 동작도 같은 기준으로 위치 유지 */
+  const rerenderKeep = () => {
+    const sc = document.getElementById('scroll');
+    const top = sc ? sc.scrollTop : 0;
+    ctx.rerender();
+    if (sc) sc.scrollTop = top;
+  };
   el.addEventListener('change', (e) => {
     const t = e.target;
     if (t && t.dataset && t.dataset.check != null) {
@@ -572,16 +597,34 @@ export function mount(el, ctx) {
       const cur = (tools.checks && tools.checks.date === today) ? tools.checks : (tools.checks = { date: today, done: {} });
       cur.done[t.dataset.check] = !!t.checked;
       ctx.save();
-      ctx.rerender();
+      rerenderKeep();
     }
   });
-  /* v170 — 몸 상태 기록 조작 중에는 보던 위치를 유지한다(render 가 맨 위로 올리는 것을 되돌림) */
-  const rerenderKeep = () => {
-    const sc = document.getElementById('scroll');
-    const top = sc ? sc.scrollTop : 0;
-    ctx.rerender();
-    if (sc) sc.scrollTop = top;
-  };
+  /* v181 — 세그먼트(일정 | 기록) 키보드 접근성: 좌우 화살표·Home·End로 탭을 옮기고 초점도 함께 옮긴다 */
+  const segEl = el.querySelector('#manageSeg');
+  if (segEl) {
+    segEl.addEventListener('keydown', (e) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const btns = Array.from(segEl.querySelectorAll('[data-mseg]'));
+      const curI = btns.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+      let nextI = curI < 0 ? 0 : curI;
+      if (e.key === 'ArrowLeft') nextI = (curI - 1 + btns.length) % btns.length;
+      else if (e.key === 'ArrowRight') nextI = (curI + 1) % btns.length;
+      else if (e.key === 'Home') nextI = 0;
+      else if (e.key === 'End') nextI = btns.length - 1;
+      const want = btns[nextI] && btns[nextI].dataset.mseg === 'logs' ? 'logs' : 'schedule';
+      e.preventDefault();
+      if (manageTabOf(ctx) !== want) {
+        ctx.state.manageTab = want;
+        ctx.save();
+        ctx.rerender();
+        const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0;
+      }
+      const fresh = document.getElementById(want === 'logs' ? 'msegLogs' : 'msegSchedule');
+      if (fresh) { try { fresh.focus(); } catch (_) {} }
+    });
+  }
   /* v170 — 몸 상태 기록: 날짜 이동 · 불편감 0~10 · 움직임 범위 · 저장/수정 */
   const writeLog = (cur, patch) => {
     const logs = ctx.state.selfLogs || (ctx.state.selfLogs = {});
@@ -604,7 +647,10 @@ export function mount(el, ctx) {
     const segBtn = e.target.closest('[data-mseg]');
     if (segBtn) {
       const v = segBtn.dataset.mseg === 'logs' ? 'logs' : 'schedule';
-      if (manageTabOf(ctx) !== v) { ctx.state.manageTab = v; ctx.save(); ctx.rerender(); }
+      if (manageTabOf(ctx) !== v) {
+        ctx.state.manageTab = v; ctx.save(); ctx.rerender();
+        const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0;
+      }
       return;
     }
     /* v177 — 관리 > 일정 월간 달력: 이전/다음 달 · 오늘 · 날짜 선택(다시 누르면 해제) · 전체 보기 */
@@ -659,7 +705,7 @@ export function mount(el, ctx) {
       const tools = ctx.state.tools;
       tools.todayPain = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {}, { pain: Number(pain.dataset.todayPain) });
       ctx.save();
-      ctx.rerender();
+      rerenderKeep();
       return;
     }
     const b = e.target.closest('[data-act]');
@@ -713,7 +759,7 @@ export function mount(el, ctx) {
           return;
         }
         ctx.toast(r && r.ok && !r.loading ? (r.records && r.records.length ? '선생님 기록을 새로 불러왔어요' : '새로 올라온 기록이 없어요') : (r && r.loading ? '기록을 불러오는 중이에요' : '기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요'));
-        ctx.rerender();
+        rerenderKeep();
       });
     } else if (a === 'today') {
       const t = document.getElementById('todayBox'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -737,7 +783,7 @@ export function mount(el, ctx) {
       ctx.state.visitTrack = [{ type: 'checkin', at: new Date().toISOString(), bookingId: bk.id }, ...(ctx.state.visitTrack || [])].slice(0, 20);
       ctx.save();
       ctx.toast('도착 체크인을 기록했어요 (이 기기에 저장)');
-      ctx.rerender();
+      rerenderKeep();
     } else if (a === 'login') ctx.openAuth({ intent: 'login' });
     else if (a === 'msync') ctx.syncMine(true);
   });

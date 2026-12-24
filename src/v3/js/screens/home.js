@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
@@ -61,6 +61,9 @@ export function html(ctx) {
 
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
+  /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
+  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+    .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroCta = bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기';
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
@@ -122,6 +125,10 @@ export function html(ctx) {
   <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p>${bookable ? '국가면허와 경력을 검증한 물리치료사·작업치료사가 집으로 방문해요.' : '국가면허와 경력을 확인 중인 물리치료사·작업치료사예요. 프로필 심사가 끝나면 예약이 열려요.'}<br>첫 방문 평가는 무료로 시작하세요.</p>
+    <div class="hello-cta">
+      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn line" type="button" data-act="find">선생님 찾기</button>
+    </div>
   </div>
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
@@ -206,12 +213,21 @@ export function html(ctx) {
       </div>
     </div>
 
-    ${reviews.length ? `<div class="sec" id="homeReviews">
+    <div class="sec" id="homeReviews">
       <div class="sec-head"><div><h3>확인된 후기</h3><p>실제 방문을 마친 분들이 남긴 후기만 보여드려요</p></div>
         <button class="more" type="button" data-act="find">선생님 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
-      ${reviews.map(reviewCardHtml).join('')}
-      <p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>
-    </div>` : ''}
+      ${reviews.length
+    ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
+    : '<div class="review-empty"><b>아직 확인된 후기가 없어요</b><p>실제 방문을 마친 분이 남긴 후기만 운영 확인을 거쳤어요. 후기가 모이면 여기에 진짜 후기만 보여드립니다 — 가짜 후기·별점은 넣지 않아요.</p></div>'}
+    </div>
+
+    <div class="sec" id="homeFaq">
+      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>가격·환불·이용 방법을 먼저 확인해 보세요</p></div>
+        <button class="more" type="button" data-act="gofaq">상담 탭 Q&amp;A ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
+      <div class="home-faq">
+        ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+      </div>
+    </div>
 
     <div class="sec">
       <div class="cmp-card">
@@ -225,6 +241,7 @@ export function html(ctx) {
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
         <p>모든 상품 유효기간 90일 · 방문 24시간 전 100% 환불</p>
+        <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
           <button class="price-row" type="button" data-act="book" data-plan="eval">
             <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 평가와 목표 상담</span></span>
@@ -395,6 +412,8 @@ export function mount(el, ctx) {
     else if (act === 'loginPhone') ctx.openAuth({ intent: 'login', mode: 'phone' });
     else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
+    else if (act === 'policy') ctx.sheets.openPolicy(ctx);
+    else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'cond') {

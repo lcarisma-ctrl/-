@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v158">
+<meta name="app-version" content="v181">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -218,6 +218,18 @@ body.mode-guest #mpGuestGuide{display:block}
   #tpCalSec93{padding-left:3px;padding-right:3px}
   #tpCalSec93 .cal93-head,#tpCalSec93 .cal93-legend{margin-left:8px;margin-right:8px}
 }
+</style>
+<style id="v181Style">
+/* ==========================================================================
+   v181 — ops 로그인 시트(똑똑쌤 시작하기) 헤더 정렬 · 빈 공간 · 버튼 크기 통일
+   ========================================================================== */
+#gateSheet .auth64-head .auth64-sp{flex:1 1 auto}
+#gateSheet .auth64-head .auth64-step{margin-left:0}
+#gateSheet #gateSheetCloseText{margin-left:0}
+/* 인증번호 받기 버튼이 화면 하단에 고정(margin:auto)돼 생기던 큰 빈 공간 → 흐름대로 내용 바로 아래 */
+#gateSheet.auth64 .su-cta{margin:16px 0 0;min-height:54px!important;font-size:var(--fs-16);border-radius:var(--r-sm)}
+/* 로그인 시트의 카카오(54/16)와 인증번호 받기(56/17) 크기 차이 → 같은 기준 */
+#gateSheet.auth64 .kk98-btn{min-height:54px!important;height:54px;font-size:var(--fs-16)}
 </style>
 <body>
 
@@ -1430,7 +1442,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v158</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v181</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -2901,9 +2913,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <button class="auth64-back" type="button" id="suBack" data-gate-close aria-label="뒤로 가기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5"/></svg>
       </button>
+      <span class="auth64-sp" aria-hidden="true"></span>
       <span class="auth64-wordmark" aria-hidden="true">똑똑쌤</span>
       <span class="auth64-step" id="suStepNo">1 / 3</span>
-      <button type="button" id="gateSheetCloseText" data-gate-close style="margin-left:8px;padding:7px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-2);font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap">닫기</button>
+      <button type="button" id="gateSheetCloseText" data-gate-close style="padding:7px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-2);font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap">닫기</button>
     </header>
     <div class="auth64-prog" aria-hidden="true"><div class="su-prog"><i data-su-bar="1"></i><i data-su-bar="2"></i><i data-su-bar="3"></i></div></div>
     <div class="sheet-scroll auth64-body">
@@ -4630,7 +4643,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v158 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v181 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4891,7 +4904,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v158', updatedAt: '2026-12-22', visitMinutes: 60,
+      version: 'v181', updatedAt: '2026-12-24', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 60000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -4969,7 +4982,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v158'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v181'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -12464,28 +12477,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   /* v169 · 시연 앱(demo.html) 전용 — 본 앱(index.html v3)과 핵심 데이터를 맞춘다 */
   function demo156() { try { return window.__TT_DEMO156__ === true; } catch (e) { return false; } }
   var DEMO_PARTNERS169 = [
-    { id: 'demo-a', name: '파트너 선생님 A', license: '물리치료사·작업치료사', occupation: '물리치료사', years: 0,
+    { id: 'demo-a', name: '파트너 선생님 A', license: '물리치료사', occupation: '물리치료사', years: 0,
       meta: '뇌졸중·신경계 · 프로필 심사 중', tags: ['보행 훈련','균형','일상 동작'], cats: ['stroke','gait'],
       regions: '일산동구 · 파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '월·수·금 오전·오후', availableDays: ['월','수','금'], availableTimes: ['오전','오후'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '고양시 일산동구 · 파주시',
       status: '프로필 심사 중', demoReviewing169: true },
-    { id: 'demo-b', name: '파트너 선생님 B', license: '물리치료사·작업치료사', occupation: '물리치료사', years: 0,
+    { id: 'demo-b', name: '파트너 선생님 B', license: '물리치료사', occupation: '물리치료사', years: 0,
       meta: '근골격계·수술 후 · 프로필 심사 중', tags: ['관절 가동','보행 보조','통증 관리'], cats: ['ortho','pain'],
       regions: '일산동구', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '화·목·토 오후·저녁', availableDays: ['화','목','토'], availableTimes: ['오후','저녁'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '고양시 일산동구',
       status: '프로필 심사 중', demoReviewing169: true },
-    { id: 'demo-c', name: '파트너 선생님 C', license: '물리치료사·작업치료사', occupation: '물리치료사', years: 0,
+    { id: 'demo-c', name: '파트너 선생님 C', license: '물리치료사', occupation: '물리치료사', years: 0,
       meta: '노인·보행 재활 · 프로필 심사 중', tags: ['낙상 예방','하지 근력','자세 교정'], cats: ['gait'],
       regions: '파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '월·화·목 오전·오후', availableDays: ['월','화','목'], availableTimes: ['오전','오후'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '파주시',
       status: '프로필 심사 중', demoReviewing169: true },
-    { id: 'demo-d', name: '파트너 선생님 D', license: '물리치료사·작업치료사', occupation: '작업치료사', years: 0,
+    { id: 'demo-d', name: '파트너 선생님 D', license: '작업치료사', occupation: '작업치료사', years: 0,
       meta: '작업치료·일상생활 · 프로필 심사 중', tags: ['일상 동작','상지 기능','인지 운동'], cats: ['stroke','nerve'],
       regions: '일산동구 · 파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
@@ -28211,7 +28224,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     if (e.target.closest('#gateCta')) { if (typeof bookGateOpen155 === 'function' && !bookGateOpen155()) { try { closeGate(); } catch (egc175) {} try { openConsult155({ plan: 'eval' }); } catch (egc174) {} return; } openGateSheet('signup'); return; }
     /* v94 · 첫 화면 바로가기 — 로그인 시트를 거쳐 각 화면으로 */
     if (e.target.closest('#g94QuickBook')) { openGateSheet('signup'); return; }
-    if (e.target.closest('#g94QuickTeachers')) { openGateSheet('signup'); return; }
+    if (e.target.closest('#g94QuickTeachers')) {
+      /* v181 — '선생님 찾기 면허·경력 비교'는 로그인 시트가 아니라 둘러보기(선생님 목록)로 연다 */
+      try { closeGate(); } catch (eqc) {}
+      if (!readSignup() && role !== 'guest') { try { enterGuest(); } catch (eqg) {} }
+      showTab('teachers');
+      return;
+    }
     if (e.target.closest('#g94QuickBookings')) { openGateSheet('signup'); return; }
     /* v144 · P0-4 게스트 첫 화면 상담·문의 — 로그인 시트 대신 고객센터·FAQ 를 로그인 없이 연다 */
     if (e.target.closest('#g94QuickChat')) {
@@ -39650,7 +39669,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v158<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v181<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }

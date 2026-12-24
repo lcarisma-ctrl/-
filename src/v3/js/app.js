@@ -44,7 +44,7 @@ const freshBooking = () => ({
 const state = {
   favs: new Set(),
   homeRegion: 'ilsandong',
-  find: { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', sort: 'recommend', favOnly: false },
+  find: { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', sort: 'recommend', favOnly: false, twoCol: false },
   booking: freshBooking(),
   // 예약 상태값 (none / requested / confirmed) — 선생님·관리자 앱과 공유하는 기준값
   reservation: { id: '', status: 'none', partnerId: null, planId: null, dateIso: '', time: '', name: '', phone: '', addr: '', memo: '', pay: '' },
@@ -88,6 +88,9 @@ let currentRoute = null;
 let currentName = 'home';
 let lastHash = null;
 let pendingAnchor = null;
+/* v181 — anchor(예: 홈 FAQ → 상담 #faq)로 이동한 직후 데이터 도착 등으로 같은 화면이 다시 그려질 때
+   scrollTop=0 으로 되돌아가지 않게 잠깐 기억한다 */
+let anchorHold = null;
 let leaveHooks = [];
 let prevScreenFor174 = '';
 let toastTimer = null;
@@ -560,10 +563,20 @@ function render() {
   if (pendingAnchor) {
     const anchor = pendingAnchor;
     pendingAnchor = null;
+    anchorHold = { id: anchor, at: Date.now() };
     requestAnimationFrame(() => {
       const target = document.getElementById(anchor);
       if (target) target.scrollIntoView({ block: 'start' });
     });
+  } else if (sameRoute && anchorHold && Date.now() - anchorHold.at < 1500) {
+    const anchor = anchorHold.id;
+    requestAnimationFrame(() => {
+      const target = document.getElementById(anchor);
+      if (target) target.scrollIntoView({ block: 'start' });
+      else anchorHold = null;
+    });
+  } else if (sameRoute) {
+    anchorHold = null;
   }
 }
 
@@ -827,7 +840,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v180',
+  version: 'v181',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

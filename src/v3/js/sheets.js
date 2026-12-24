@@ -601,6 +601,8 @@ export function openNotifs(ctx) {
   bodyEl.querySelectorAll('[data-noti-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.notiAct;
     if (a === 'passes') { openPasses(ctx); return; }
+    /* v181 — '자가 측정 기록이 있어요' 알림은 관리 > 기록 세그먼트로 바로 연다(일정으로 떨어지던 것) */
+    if (a === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); }
     closeSheet(); ctx.go(a === 'my' ? 'my' : 'records');
   }));
   bodyEl.querySelector('#notiSetBtn').addEventListener('click', () => openNotiSet(ctx));
@@ -801,25 +803,33 @@ export function openLockedChat(ctx) {
 
 /* ---------- 자가 측정 1: 낙상 위험 체크 (5문항 × 3지선다 → /10점) ---------- */
 export function openFallCheck(ctx) {
-  if (loginBlocked(ctx, '자가 측정 · 낙상 위험 체크')) return;
+  /* v181 — 게스트도 로그인 없이 자가 측정을 바로 체험한다. 결과는 계정에 저장하지 않고(이전 기록·기본값 노출 없음),
+     로그인하면 기록에 남는다고 안내한다 — 첫 방문 전 '로그인 장벽'(자가측정 로그인 마찰) 해소 */
+  const guest = !ctx.user().loggedIn;
   let step = 0; let score = 0;
   const draw = () => {
     if (step >= FALL_Q.length) {
       const lv = FALL_LEVELS.find((l) => score <= l.max);
-      ctx.state.tools.fall = `${lv.name} · ${score}/10점`;
-      const hist = ctx.state.tools.history || (ctx.state.tools.history = []);
-      hist.unshift({ kind: 'fall', label: '낙상 위험 체크', value: `${lv.name} · ${score}/10점`, at: new Date().toISOString() });
-      ctx.state.tools.history = hist.slice(0, 20);
-      ctx.save();
+      if (!guest) {
+        ctx.state.tools.fall = `${lv.name} · ${score}/10점`;
+        const hist = ctx.state.tools.history || (ctx.state.tools.history = []);
+        hist.unshift({ kind: 'fall', label: '낙상 위험 체크', value: `${lv.name} · ${score}/10점`, at: new Date().toISOString() });
+        ctx.state.tools.history = hist.slice(0, 20);
+        ctx.save();
+      }
       openSheet('낙상 위험 체크 결과',
         `<div class="result-box"><div class="score">${score}<small> / 10점</small></div>`
         + `<h4>낙상 위험도: ${lv.name}</h4><p>${lv.desc}<br><br>이 결과는 자가 체크일 뿐 의료 진단이 아니에요. 정확한 평가는 무료 방문 평가에서 확인하세요.</p>`
+        + (guest ? '<p class="notice" id="fallGuestNote" style="margin:10px 0 0">로그인 전이라 결과는 계정에 저장되지 않아요. 로그인하면 기록에 남아요.</p>' : '')
         + '<button class="btn" type="button" id="fallBook">무료 평가로 정확히 확인하기</button>'
+        + (guest ? '<button class="btn soft" type="button" id="fallLogin" style="margin-top:9px">로그인하고 기록 남기기</button>' : '')
         + '<button class="btn line" type="button" id="fallAgain" style="margin-top:9px">다시 측정하기</button></div>');
       /* v175 — 낙상 체크 결과의 무료 평가 CTA도 심사 중 선생님에게 배정되지 않게 bookOrConsult로 분기 */
       bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
+      const fl = bodyEl.querySelector('#fallLogin');
+      if (fl) fl.addEventListener('click', () => { closeSheet(); ctx.openAuth({ intent: 'login' }); });
       bodyEl.querySelector('#fallAgain').addEventListener('click', () => { step = 0; score = 0; draw(); });
-      ctx.rerender();
+      if (!guest) ctx.rerender();
       return;
     }
     const item = FALL_Q[step];
@@ -840,7 +850,8 @@ export function openFallCheck(ctx) {
 
 /* ---------- 자가 측정 2: 30초 의자 일어나기 ---------- */
 export function openChairCheck(ctx) {
-  if (loginBlocked(ctx, '자가 측정 · 30초 의자 일어나기')) return;
+  /* v181 — 게스트도 로그인 없이 측정. 결과는 계정에 저장하지 않는다 */
+  const guest = !ctx.user().loggedIn;
   openSheet('30초 의자 일어나기',
     `<p class="sheet-lead">${CHAIR.guide}</p>`
     + '<div class="counter-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#EEF2F8" stroke-width="9"/>'
@@ -865,18 +876,23 @@ export function openChairCheck(ctx) {
         if (left <= 0) {
           clearInterval(timer); timer = null; running = false;
           btn.disabled = true; btn.textContent = '측정이 끝났어요';
-          ctx.state.tools.chair = `${count}회 (30초)`;
-          const hist = ctx.state.tools.history || (ctx.state.tools.history = []);
-          hist.unshift({ kind: 'chair', label: '30초 의자 일어나기', value: `${count}회 (30초)`, at: new Date().toISOString() });
-          ctx.state.tools.history = hist.slice(0, 20);
-          ctx.save();
+          if (!guest) {
+            ctx.state.tools.chair = `${count}회 (30초)`;
+            const hist = ctx.state.tools.history || (ctx.state.tools.history = []);
+            hist.unshift({ kind: 'chair', label: '30초 의자 일어나기', value: `${count}회 (30초)`, at: new Date().toISOString() });
+            ctx.state.tools.history = hist.slice(0, 20);
+            ctx.save();
+          }
           const res = bodyEl.querySelector('#chairResult');
           if (res) {
-            res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. 이 결과는 기기에만 저장돼요.</p>`
-              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button></div>`;
+            res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. ${guest ? '로그인 전이라 결과는 계정에 저장되지 않아요.' : '이 결과는 기기에만 저장돼요.'}</p>`
+              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
+              + (guest ? '<button class="btn soft" type="button" id="chairLogin" style="margin-top:9px">로그인하고 기록 남기기</button>' : '') + '</div>';
             bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
+            const cl = bodyEl.querySelector('#chairLogin');
+            if (cl) cl.addEventListener('click', () => { closeSheet(); ctx.openAuth({ intent: 'login' }); });
           }
-          ctx.rerender();
+          if (!guest) ctx.rerender();
         }
       }, 1000);
       return;

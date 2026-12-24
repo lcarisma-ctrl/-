@@ -247,3 +247,19 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .records-srv .rcard .kv dt{color:var(--faint);font-weight:600}
 .records-srv .rcard .kv dd{margin:0;color:var(--ink);font-weight:600}
 .delta-up{color:#047857;font-weight:800}.delta-down{color:#BE123C;font-weight:800}
+
+/* ==========================================================================
+   v181 — 인트로 글자 겹침/멈춘 느낌 · 데스크톱 로그인 모달 프레임 이탈 · 로그인 버튼 크기 통일
+   ========================================================================== */
+/* 가변폰트 800의 좁은 자간으로 '똑똑쌤' 글자가 겹쳐 보이던 것 보정 */
+.intro-word{letter-spacing:.035em}
+/* 진행선이 한 번 지나가고 멈춰 '멈춘 화면'처럼 보이던 것 → 인트로가 끝날 때까지 계속 흐르게 */
+.intro-line i{animation:tt41Line 1.2s .1s linear infinite}
+
+/* 데스크톱(≥960) — 로그인 시트가 휴대폰 프레임 밖(뷰포트 중앙)으로 이탈하지 않도록 폰 프레임 위치·크기에 맞춘다 */
+@media (min-width:960px){
+  .auth{top:50%;left:calc(50% + 63px);right:auto;bottom:auto;width:404px;height:min(820px,calc(100dvh - 40px));transform:translateY(-50%);border-radius:48px;overflow:hidden}
+  .auth-panel{max-width:none;width:100%}
+}
+/* 홈 로그인 배너 버튼을 로그인 시트 버튼과 같은 기준(15px/600·48px·14px)으로 통일 */
+.login-banner .btn{font-size:.9375rem;font-weight:600;border-radius:14px}

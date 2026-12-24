@@ -229,7 +229,10 @@ export function mount(el, ctx) {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (a === 'clear-teacher') {
-        c.teacherId = null; c.planId = ''; ctx.toast('문의 맥락을 해제했어요'); ctx.rerender();
+        c.teacherId = null; c.planId = '';
+        /* v181 — 상품(가격 카드) 맥락으로 바뀜 유형은 맥락을 해제할 때 기본 유형으로 되돌린다 */
+        if (c.type === '가격·이용권') c.type = '첫 방문 평가';
+        ctx.toast('문의 맥락을 해제했어요'); ctx.rerender();
       } else if (a === 'inqAgain') {
         c.done = false; ctx.save(); ctx.rerender();
       }

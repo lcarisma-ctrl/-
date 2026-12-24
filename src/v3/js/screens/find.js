@@ -73,7 +73,7 @@ function card(p, ctx, twoCol) {
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
       </div>
-      <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${p.name} 찜하기">${icon('heart', { size: 22, stroke: 2 })}</button>
+      <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
@@ -103,8 +103,9 @@ export function html(ctx) {
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
   const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
-  /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게 */
-  const widerByRegion = !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
+  /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게
+     v181 — 성별·경력·요일·시간 같은 추가 필터가 걸려 0명인 경우를 '지역에 선생님이 없다'로 오안내하지 않는다 */
+  const widerByRegion = !hasExtraFilter && !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
   if (!list.length) {
     /* v176 — 빈 결과 원인별로 정확한 안내(검색어 없음·찜 없음·지역 오픈 전·분야 0명·필터 조합)
        · 오픈 알림 버튼은 오픈 전 지역을 골랐을 때만 — 열린 지역·검색 0건에 엉뚱한 알림 버튼을 붙이지 않는다 */
@@ -131,11 +132,12 @@ export function html(ctx) {
     } else if (widerByRegion) {
       msg = `${ctx.region(f.region).label}에는 선생님이 없어요. 다른 지역에는 있어요.`;
     } else if (hasExtraFilter) {
-      msg = '선택한 필터 조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+      msg = '선택한 필터 조건에 맞는 선생님이 없어요. 필터를 줄여 보거나 필터 초기화를 눌러 주세요.';
     } else {
       msg = '조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
     }
-    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · (오픈 전 지역만) 오픈 알림 신청하기 */
+    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · (오픈 전 지역만) 오픈 알림 신청하기
+       v181 — 빈 결과 안내에서 동작이 같은 '전체 선생님 보기'와 '필터 초기화'를 중복으로 두지 않고 하나만 둔다 */
     const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
     const afterReset = filtered(ctx, resetAll).list.length;
     const notifyRegionName = soonReg ? soonReg.label : '';
@@ -143,17 +145,17 @@ export function html(ctx) {
       + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
       + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
-      + (afterReset ? '<button class="btn line" type="button" data-act="reset">필터 초기화</button>' : '')
       + '</div>';
   } else {
-    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
+    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol)).join('')}</div>`
       + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
   }
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
 
+  /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
-    ? `<div class="recent-chips" aria-label="추천·최근 검색어">`
+    ? `<div class="recent-chips" id="findSuggBox" hidden aria-label="추천·최근 검색어">`
       + recent.slice(0, 4).map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">최근 · ${esc(q)}</button>`).join('')
       + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
@@ -163,7 +165,7 @@ export function html(ctx) {
     <span class="ttl">선생님 찾기</span>
     <div class="spacer"></div>
     <button class="iconbtn" type="button" data-act="gps" aria-label="내 주변 거리순 정렬" aria-pressed="${f.sort === 'distance'}" style="${f.sort === 'distance' ? 'color:var(--blue-d)' : ''}">${icon('pin', { size: 22, stroke: 2 })}</button>
-    <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${!!f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
   </div>
   <div class="pad" style="padding-top:6px">
     <label class="search">${icon('search', { size: 20, stroke: 2 })}
@@ -179,7 +181,7 @@ export function html(ctx) {
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
-      <button class="sort-btn" type="button" data-act="view" aria-pressed="${f.twoCol}">${f.twoCol ? '1열' : '2열'}</button>
+      <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
     </div>
     ${listHTML}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
@@ -209,6 +211,11 @@ export function mount(el, ctx) {
     q.addEventListener('change', () => {
       if ((q.value || '').trim().length >= 2) { saveRecent(ctx, q.value); ctx.save(); }
     });
+    const suggBox = el.querySelector('#findSuggBox');
+    if (suggBox) {
+      q.addEventListener('focus', () => { suggBox.hidden = false; });
+      q.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== q) suggBox.hidden = true; }, 180); });
+    }
   }
 
   el.addEventListener('click', (e) => {

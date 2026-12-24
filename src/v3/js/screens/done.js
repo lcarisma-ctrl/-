@@ -108,7 +108,10 @@ export function mount(el, ctx) {
     if (a === 'chat') {
       if (ctx.chatOpen()) ctx.go('chat');
       else ctx.sheets.openLockedChat(ctx);
-    } else if (a === 'records') ctx.go('records');
+    } else if (a === 'records') {
+      /* v181 — '기록에서 확인하기'는 관리 > 기록 세그먼트로 바로 연다(일정으로 떨어지던 것) */
+      ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records');
+    }
     else if (a === 'home') { ctx.state.payReturn = null; ctx.go('home'); }
     else if (a === 'bookings') ctx.sheets.openBookings(ctx);
     else if (a === 'sync') ctx.syncMine(true);

@@ -86,7 +86,7 @@ export const REGIONS = [
 export const PARTNERS = [
   {
     id: 'A', name: '파트너 선생님 A', shortName: '선생님 A',
-    license: '물리치료사·작업치료사',
+    license: '물리치료사',
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
     tags: ['보행 훈련', '균형', '일상 동작'],
@@ -98,7 +98,7 @@ export const PARTNERS = [
   },
   {
     id: 'B', name: '파트너 선생님 B', shortName: '선생님 B',
-    license: '물리치료사·작업치료사',
+    license: '물리치료사',
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
@@ -109,7 +109,7 @@ export const PARTNERS = [
   },
   {
     id: 'C', name: '파트너 선생님 C', shortName: '선생님 C',
-    license: '물리치료사·작업치료사',
+    license: '물리치료사',
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
     tags: ['낙상 예방', '하지 근력', '자세 교정'],
@@ -120,7 +120,7 @@ export const PARTNERS = [
   },
   {
     id: 'D', name: '파트너 선생님 D', shortName: '선생님 D',
-    license: '물리치료사·작업치료사',
+    license: '작업치료사',
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
     tags: ['일상 동작', '상지 기능', '인지 운동'],

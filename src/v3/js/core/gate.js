@@ -654,7 +654,7 @@ export function initGate(ctx) {
       if (a === 'my') { hideGate(true); if (ctxRef) ctxRef.go(ctxRef.user().loggedIn ? 'my' : 'my'); if (!ctxRef.user().loggedIn) openAuth(ctxRef, { intent: 'login' }); return; }
       if (a === 'consult') { hideGate(true); if (ctxRef) ctxRef.go('consult'); return; }
       if (a === 'login') { openAuth(ctxRef, { intent: 'login' }); return; }
-      if (a === 'phone') { openAuth(ctxRef, { intent: 'login', phone: '' }); return; }
+      if (a === 'phone') { openAuth(ctxRef, { intent: 'login', mode: 'phone' }); return; }
       if (a === 'kakao') { openAuth(ctxRef, { intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 30); return; }
       if (a === 'teacherLogin') { openAuth(ctxRef, { intent: 'teacher' }); return; }
       if (a === 'teacherApply') { try { location.href = 'ops.html#screen=partner'; } catch (_) {} return; }
