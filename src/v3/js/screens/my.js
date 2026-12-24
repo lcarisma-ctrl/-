@@ -22,10 +22,14 @@ export function html(ctx) {
   const wPass = u.loggedIn ? `${passes}<small> 회</small>` : '로그인 후';
   const wPoints = u.loggedIn ? `${won(points)}<small> P</small>` : '로그인 후';
   const wEval = u.loggedIn ? (ctx.state.evalUsed ? '사용 완료' : '사용 가능') : '로그인 후';
-  const favCount = ctx.state.favs.size;
+  /* v174 — 실제 있는 선생님 id만 센다(찜 목록·개수 불일치 방지). 로그아웃·계정 전환 시 이전 찜은 지워진다. */
+  const favCount = [...ctx.state.favs].filter((id) => PARTNERS.some((p) => p.id === id)).length;
   const bkCount = (ctx.state.bookings || []).filter((b) => b && b.status !== 'canceled').length;
   const payCount = (ctx.state.bookings || []).filter((b) => b && (b.paymentStatus === 'paid' || Number(b.amount) > 0)).length;
-  const toolsText = [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ');
+  /* v174 — 게스트에게는 이 기기에 남은 자가 측정값을 보여주지 않는다 */
+  const toolsText = u.loggedIn
+    ? [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ')
+    : '로그인 후';
 
   const nextCard = has
     ? `<div class="next-card">
@@ -187,7 +191,7 @@ export function mount(host, ctx) {
     else if (a === 'payments') ctx.sheets.openPayments(ctx);
     else if (a === 'passes') ctx.sheets.openPasses(ctx);
     else if (a === 'points') ctx.sheets.openPoints(ctx);
-    else if (a === 'favs') { ctx.state.find.favOnly = true; ctx.go('find'); }
+    else if (a === 'favs') { ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true }); ctx.save(); ctx.go('find'); }
     else if (a === 'records') ctx.go('records');
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);

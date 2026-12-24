@@ -41,7 +41,7 @@ export const reservationStatusOf = (id) => RESERVATION_STATUS[id] || RESERVATION
 
 // 홈 히어로 아래 3칸 신뢰 바
 export const TRUST = [
-  { id: 'license', icon: 'badge-check', title: '면허 검증', sub: '국가면허 확인 후<br>활동 시작' },
+  { id: 'license', icon: 'badge-check', title: '면허 확인', sub: '국가면허·경력 확인 후<br>활동 시작' },
   { id: 'insurance', icon: 'shield', title: '배상책임보험', sub: '회사가 일괄 가입해<br>활동 전 적용' },
   { id: 'refund', icon: 'refund', title: '100% 환불', sub: '방문 24시간 전까지<br>전액 환불' },
 ];
@@ -314,17 +314,29 @@ export const TUTORIAL_STEPS = [
   { tab: '상담', icon: 'chat', title: '예약 확정 후 1:1 채팅', body: '예약이 확정되면 담당 선생님과 앱에서 직접 이야기해요. 확정 전에는 카카오 채널이나 전화 문의 남기기를 이용해 주세요.' },
 ];
 
-// 이전에 있던 기능들 — 쿠폰함·체험코드 (기기 저장 · v158 WELCOME/TTOKTTOK)
-export const COUPON_CODES = {
-  WELCOME: { title: '환영 쿠폰', desc: '첫 예약에 5,000원 할인', amount: 5000 },
-  TTOKTTOK: { title: '똑똑쌤 체험 쿠폰', desc: '예약에 5,000원 할인', amount: 5000 },
+// 쿠폰함·쿠폰 코드 (기기 저장 · v174)
+// v174 — 쿠폰 코드 문자열을 앱 소스에 그대로 두지 않는다(화면·소스 공개 방지).
+//   입력한 코드를 FNV-1a 32bit 해시로 바꿔 발급 쿠폰을 찾는다. 등록 동작은 이전과 같다.
+const COUPON_DEFS_BY_HASH = {
+  f67afdd3: { title: '환영 쿠폰', desc: '첫 예약에 5,000원 할인', amount: 5000 },
+  '767ac161': { title: '똑똑쌤 체험 쿠폰', desc: '예약에 5,000원 할인', amount: 5000 },
 };
+export function couponCodeHash(raw) {
+  const s = String(raw == null ? '' : raw).trim().toUpperCase().replace(/\s+/g, '');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i += 1) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+}
+export function couponDefOf(code) {
+  const key = couponCodeHash(code);
+  return Object.prototype.hasOwnProperty.call(COUPON_DEFS_BY_HASH, key) ? COUPON_DEFS_BY_HASH[key] : null;
+}
 
 // 방문 전 전자 동의서 5항목 — 필수 3 · 선택 2 (v158 consentSheet 계승)
 export const CONSENT_ITEMS = [
   { key: 'service', required: true, title: '방문재활 서비스 안내 확인', body: '똑똑쌤은 의료기관이 아니며 진단·처방·치료를 대신하지 않는 1:1 방문 재활 운동·일상 기능 관리 서비스입니다.' },
   { key: 'safety', required: true, title: '안전·응급 대응 안내 확인', body: '운동 중 통증이 심하거나 어지럼증·가슴 통증·호흡 곤란이 있으면 바로 멈추고, 응급 상황이면 119에 연락합니다.' },
-  { key: 'privacy', required: true, title: '개인정보 수집·이용 동의', body: '이름·휴대폰 번호·방문 주소는 방문 일정 확인과 방문재활 안내에만 씁니다.' },
+  { key: 'privacy', required: true, title: '개인정보 수집·이용 동의', body: '이름·휴대폰 번호·방문 주소·예약·상담 내역은 방문 일정 확인과 방문재활 안내에만 씁니다. 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션 등)은 이용자 참고 기록과 리포트에 쓰며, 카카오 로그인 시 닉네임·카카오 회원번호는 계정 연결에만 씁니다.' },
   { key: 'photo', required: false, title: '사진·일지 활용 동의', body: '선생님이 남긴 방문 일지·운동 사진을 고객 화면에서 보고 가족과 공유할 수 있어요.' },
   { key: 'share', required: false, title: '보호자 리포트 공유 동의', body: '재평가 결과와 회차별 변화를 선택한 보호자에게 요약해 공유할 수 있어요.' },
 ];
@@ -399,10 +411,10 @@ export const NOTICES = [
 
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 export const TERMS = [
-  { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허를 검증한 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
+  { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
   { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P)' },
   { k: '유효기간', v: '1회 이용권·10회 이용권 모두 결제일로부터 90일 이내에 사용해요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 방문 24시간 이내 취소·노쇼는 이용권 1회 차감. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
-  { k: '개인정보', v: '이름·휴대폰 번호·방문 주소는 예약 확인과 방문 안내에만 사용해요. 수집·이용 동의는 문의·예약 화면에서 받고, 문의 내용 수정·삭제나 회원 탈퇴를 요청하시면 지체 없이 처리해요.' },
+  { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 카카오 로그인 시 닉네임·카카오 회원번호를 계정 연결에만 써요. 수집·이용 동의는 문의·예약 화면에서 받고, 문의 내용 수정·삭제나 회원 탈퇴를 요청하시면 지체 없이 처리해요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];

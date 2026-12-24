@@ -98,7 +98,7 @@ export function html(ctx, id) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>검증된 정보만으로 정리했어요</p></div></div>
+      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
       <div class="card">
         ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}

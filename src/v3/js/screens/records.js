@@ -76,6 +76,16 @@ function safetyNote() {
     + '</div>';
 }
 
+/* v174 — 게스트(비로그인)에게는 자가 측정·몸 상태·오늘의 운동 기록을 기본값·이전 로컬 기록까지 포함해 보여주지 않는다 */
+function guestRecordLock() {
+  return `<div class="sec" id="guestRecordsLock">`
+    + '<div class="sec-head"><div><h3>몸 상태 기록 · 오늘의 운동 · 자가 측정</h3><p>로그인 후 기록을 남길 수 있어요</p></div></div>'
+    + '<div class="locked-card" style="padding:20px"><h4>로그인 후 기록을 남길 수 있어요</h4>'
+    + '<p>몸 상태 기록·오늘의 운동·자가 측정 결과는 로그인한 계정에만 보여드려요. 로그인하지 않은 상태에서는 기본값이나 이 기기에 남은 이전 기록을 표시하지 않아요.</p>'
+    + '<div class="lk-btns"><button class="btn soft" type="button" data-act="login">로그인하기</button></div></div>'
+    + '</div>';
+}
+
 function selfLogSection(ctx) {
   const today = store.isoToday();
   const cur = recDateOf(ctx);
@@ -348,10 +358,10 @@ export function html(ctx) {
   <div class="pad" style="padding-top:26px">
     <div id="recBody">${body}</div>
     ${safetyNote()}
-    ${selfLogSection(ctx)}
+    ${loggedIn ? selfLogSection(ctx) : guestRecordLock()}
     ${recordsSection(ctx)}
-    ${todaySection(ctx)}
-    <div class="sec">
+    ${loggedIn ? todaySection(ctx) : ''}
+    ${loggedIn ? `<div class="sec">
       <div class="sec-head"><div><h3>내 자가 측정</h3><p>홈에서 측정한 결과가 여기에 쌓여요</p></div></div>
       <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·어지러움·호흡곤란이 있으면 즉시 중단하고, 응급 시 119에 연락하세요.</p>
       <div class="metric-row">
@@ -360,7 +370,7 @@ export function html(ctx) {
       </div>
       ${hist}
       <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·어지러움·호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
-    </div>
+    </div>` : ''}
   </div>`;
 }
 

@@ -1,0 +1,487 @@
+{
+ "checks": [
+  {
+   "name": "v174 마커 — index meta app-version v174 · __ttokttok.version v174 · 템플릿 v174",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [쿠폰] WELCOME·TTOKTTOK 문자열 0 — index.html · ops.html · demo.html · src/v3 · src/app.template.html 전체",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [쿠폰] 화면 문구 — placeholder \"쿠폰 코드 입력\" · 안내 \"발급받은 쿠폰 코드를 입력해 주세요\" · 오류 \"사용할 수 없는 코드예요. 다시 확인해 주세요\" · \"체험 코드\" 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [쿠폰] 해시 대조 등록 기능 유지 — index couponDefOf(FNV-1a) · ops couponCodeHash174 + 5000원 해시 맵",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [쿠폰] ops 쿠폰함 안내문 — placeholder \"쿠폰 코드 입력\" · \"발급받은 쿠폰 코드를 입력해 주세요\" · 오류 \"사용할 수 없는 코드예요. 다시 확인해 주세요\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [게스트] 기록 탭 — 비로그인에는 몸 상태·오늘의 운동·자가 측정 섹션 대신 로그인 잠금(\"로그인 후 기록을 남길 수 있어요\")",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [게스트] 자가 측정·기록 시트 로그인 차단 — openTools · openFallCheck · openChairCheck loginBlocked / 마이는 게스트에 \"로그인 후\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [게스트] 알림함 — 비로그인에는 예약·이용권·자가 측정 알림 비노출(loggedIn 가드)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [동의] 로그아웃 시 consentSheet·tools·selfLogs·recDate·consult.agree 초기화",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [동의] loadSaved — consentSheet 는 로그인 세션(auth.sessionToken()) 있을 때만 복원 · booking.agree 항상 false",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [동의] 예약 초안·초안 복원에 agree 저장/복원 안 함 — saveDraft agree:false · draftResume agree:false",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [동의] 모든 동의 체크 기본 미체크 — notifyAgree·rfAgree·cbAgree·lvAgree·inqAgree·consentSheet(required false)·A.required false·ops consult155Agree/callAgree",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [문구] 홈 신뢰 바 \"면허 확인\" · 홈 히어로 심사 중이면 \"확인 중인 … 프로필 심사가 끝나면 예약이 열려요\" · \"국가면허를 검증한\" 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [문구] 상세 \"왜 이 선생님인지\" 부제 — 심사 중 \"프로필 심사 중 · 확정 전 안내\" (검증된 정보만으로 0) · 약관 \"국가면허와 경력을 확인하는 절차\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [문구] ops 면허·경력 단정 표현 정리 — \"면허·경력 확인 후 활동하는\" · \"검증한\" 0 · 첫 15분/처음 15분 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [찜] 마이 \"찜한 선생님\" 진입 시 다른 필터 초기화 + favOnly true + 저장 후 찾기 이동",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [문의] 전화 예약 요청(index) → api.intakeBooking POST(passId consult, source callback) · 실패 시 기기에만 저장 정직 안내",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [문의] ops 상담 신청·전화 예약 요청 → TT_INTAKE.sendBooking POST(source consult155/callback) · 서버 문의 문구 정정",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [예약] 심사 중 예약 차단 안내 — bookOrConsult·홈·예약 차단·상담 배너 \"현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요\"",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [숫자] 기준값 정합 — 90,000원 · 10회권 900,000원 · 3.3% · 40분 평가 · 1회 60분 (index/ops/demo)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [제목] \"계속돼야\" 오표시 수정 — 홈 제목·타이틀·메타·데스크톱 좌측 패널 모두 \"계속되어야\" · \"계속돼야\" 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [좌측 패널] 데스크톱 단계 타일이 실제 버튼(data-step) · 클릭 핸들러로 화면 이동 · 안내 영역 aria-hidden 해제",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [사업자 정보] 게이트 사업자 정보/약관 는 화면 이동 없이 시트만 연다(마이로 튀지 않음)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [운영자 문구] 고객 화면에 \"운영자가 직접 전화\" 0(대표님으로 통일) · index 고객 문구에 테스트 콘솔·시연용·TODO·내부경로 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [개인정보] pages/privacy.html 수집 범위 보강 — 카카오 닉네임·회원번호, 자가 측정·몸 상태 기록(불편감·움직임·컨디션·낙상·의자), 상담·문의(통화 희망·오픈 알림·전화 예약·채팅), 결제·이용권·포인트 · 버전 1.1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [개인정보] 앱 내 약관·동의서 시트에도 수집 항목 반영 — 개인정보 수집 항목 블록 · 동의서 개인정보 문구(카카오·자가 기록)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [찜 개수] 로그아웃 시 favs 초기화 · 마이 찜 개수는 실제 있는 선생님 id만 집계 · favs.size 직접 표시 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [빈 카테고리] 찾기 0명 — 전체 선생님 보기(resetall) · 필터 초기화 · 오픈 알림 신청(notifyRegion) 버튼 제공",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [ops 상담] 게이트 CTA \"상담 신청 · 오픈 알림 받기\" — 예약 닫힘 상태에서는 로그인 시트 대신 상담 신청 시트(openConsult155)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [알림 템플릿] 게스트에겐 \"알림 문구 미리보기\" 버튼 비노출(로그인 계정에만) · openNotifPreview 게스트 가드 · ops 게스트 알림함은 공지 빈 안내(템플릿 항목 0)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [제목 겹침] 히어로 카드 제목 line-height 1.34 · 데스크톱 타이틀 1.3 · 다줄 제목 여유 확보",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [하트] 찜 on/off 색·배경 구분 — off #94A3B8, on red + #FFF1F2 배경 + svg fill/stroke · 2열·상세 동일",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [기록 날짜] 기록 탭 진입 시 기본 날짜 오늘(KST)로 초기화(다른 화면→기록 전환) · 찾기 탭 재진입·지역/분야 전환 시 검색어 초기화",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [토스트] 탭바 위로 — index toast bottom 116px+safe·z-index 280(탭바 40보다 위) · ops toast 112px+safe·z-index 400",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [선생님 로그인] ops 게이트시트 헤더 \"닫기\" 버튼·하단 \"닫고 이전 화면으로\"·\"고객 앱으로 가기\" · index 인증시트 \"닫기\" 버튼 핸들러",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174 [동의 철회] 이미 동의한 뒤에는 필수 해제도 철회로 저장·localStorage 반영·동의 이력 표시 · 첫 동의는 필수 체크 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174① 쿠폰함 시트 — \"쿠폰 코드\" 입력칸 · placeholder \"쿠폰 코드 입력\" · \"발급받은 쿠폰 코드를 입력해 주세요\" · 체험 코드/코드 문자열 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174② 없는 코드 입력 → 토스트 \"사용할 수 없는 코드예요. 다시 확인해 주세요\" · 쿠폰 0 · 코드 안내 없음",
+   "ok": true,
+   "detail": "{'toast': '사용할 수 없는 코드예요. 다시 확인해 주세요', 'st': []}"
+  },
+  {
+   "name": "v174③ 코드 등록 기능 유지 — 해시 대조로 환영 쿠폰(5,000원) 발급 · 화면에 코드 문자열 노출 0",
+   "ok": true,
+   "detail": "환영 쿠폰(5,000원)을 받았어요"
+  },
+  {
+   "name": "v174①~③ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174④ 새 게스트 기록 탭 — 몸 상태·오늘의 운동·자가 측정 0 · 로그인 잠금 카드(\"로그인 후 기록을 남길 수 있어요\") · 기본값(\"- / 10\"·\"아직 측정 전\") 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174⑤ 새 게스트 — 전자 동의서 5항목 unchecked · 문의 동의 aria-pressed=false · 전화 예약 동의 false · 동의 체크 true 0",
+   "ok": true,
+   "detail": "([False, False, False, False, False], {'agree': ['false'], 'cb': None}, {'p': 'false', 'checked': []})"
+  },
+  {
+   "name": "v174⑥ 게스트 홈 \"1분 자가 측정\" → 로그인 안내 시트(퀴즈 0) · 마이 \"자가 측정 기록\" 값 \"로그인 후\" · 시트도 로그인 차단",
+   "ok": true,
+   "detail": "('로그인하면 이용할 수 있어요', ['자가 측정 기록 로그인 후'], '로그인하면 이용할 수 있어요')"
+  },
+  {
+   "name": "v174④~⑥ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑦ 로그인 상태 새로고침 — 예약 동의(agree)·초안 동의가 저장돼 있어도 항상 false 로 복원(기본 미동의)",
+   "ok": true,
+   "detail": "{'agree': False, 'draftAgree': True, 'consented': True}"
+  },
+  {
+   "name": "v174⑧ 로그아웃 직후 상태 — consentSheet null · tools 비움 · selfLogs {} · booking.agree false",
+   "ok": true,
+   "detail": "{'consent': None, 'tools': {'fall': None, 'chair': None, 'history': []}, 'selfLogs': {}, 'agree': False, 'draft': {'booking': {'step': 2, 'partnerId': 'A', 'product': 'once', 'dateIso': '2026-12-28', 'time': '오전 9:00', 'name': '', 'phone': '', 'addr': '', 'memo': '', 'agree': True}, 'at': 1798096865097}}"
+  },
+  {
+   "name": "v174⑨ 로그아웃 뒤 게스트 — 전자 동의서 \"확인 전\"·체크 5개 모두 false · 기록 탭 잠금 · 불편감 6/낙상 4점/의자 12회/허리 0",
+   "ok": true,
+   "detail": "(['방문 전 전자 동의서 확인 전'], [False, False, False, False, False])"
+  },
+  {
+   "name": "v174⑦~⑨ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑩ 찜 일치 — 찾기 하트 → 저장·aria true · 상세 하트 true · 상세에서 해제 false·저장 [] · 다시 등록 후 찾기 true",
+   "ok": true,
+   "detail": "({'ls': ['A'], 'p': 'true'}, 'true', {'p': 'false', 'ls': []}, 'true')"
+  },
+  {
+   "name": "v174⑪ 마이 찜한 선생님 — 다른 분야/검색 필터가 남아 있어도 초기화 후 찜 A 표시 · 마이 카운트 1명 · favOnly 저장",
+   "ok": true,
+   "detail": "({'hash': '#/find', 'count': '선생님 1명', 'cards': ['A'], 'found': True, 'favOnly': True, 'cond': '전체'}, ['찜한 선생님 1명'])"
+  },
+  {
+   "name": "v174⑫ 찜 새로고침 유지 — 상세 하트 true",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "name": "v174⑩~⑫ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑬ 홈(심사 중) — 신뢰 바 \"면허 확인\"(면허 검증 0) · 히어로 \"확인 중인 … 프로필 심사가 끝나면 예약이 열려요\" · \"국가면허를 검증한\" 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174⑭ 찾기·상세 — 심사 중 문구 통일(\"프로필 심사 중\" · \"서류·경력 검증 중 · 보험 가입 준비 중\") · \"검증된 정보만으로\" 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "v174⑮ 홈 \"첫 방문 평가\" 클릭 → 예약 대신 상담 이동 + 토스트·상담 배너 \"현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요\"",
+   "ok": true,
+   "detail": "{'hash': '#/consult', 'toast': '현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요', 'screen': 'consult', 'notice': '현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요\\n\\n프로필 심사가 끝나면 예약·결제가 열려요. 아래 문의 남기기나 카카오 채널로 먼저 문의해 주세요.'}"
+  },
+  {
+   "name": "v174⑯ #/booking 직행 — 차단 카드 \"현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.\" · 상담 문의하기 버튼",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v174⑬~⑯ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑰ index 전화 예약 요청 — 시트 안내 \"대표님 문의함으로 전달돼요\" · 제출 시 POST /api/intake/booking(passId consult·source callback) · 성공 토스트·로컬 기록 serverId",
+   "ok": true,
+   "detail": "('전화 예약 요청', [{'path': 'api/intake/booking', 'method': 'POST', 'body': {'name': '임현수', 'phone': '01012345678', 'region': '', 'symptoms': '[전화 예약 요청] 아무 때나 괜찮아요', 'wishTime': '아무 때나 괜찮아요', 'passId': 'consult', 'passName': '전화 예약 요청', 'field': '전화 예약 요청', 'note': '아무 때나 괜찮아요 통화 희망 · 전화 예약 요청', 'localNo': '', 'source': 'callback'}}], '전화 예약 요청을 남겼어요. 대표님이 확인 후 전화드려요')"
+  },
+  {
+   "name": "v174⑰ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑱ index 전화 예약 요청 서버 실패 — \"지금은 서버에 전달하지 못해 이 기기에만 저장했어요\" 안내 · 로컬 기록 유지(serverId 빈값)",
+   "ok": true,
+   "detail": "{'toast': '지금은 서버에 전달하지 못해 이 기기에만 저장했어요. 대표님이 확인 후 전화드려요', 'cb': [{'id': 'cb-1798096892823', 'name': '임현수', 'phone': '01012345678', 'time': '아무 때나 괜찮아요', 'at': '2026-12-24T07:21:32.823Z', 'serverId': ''}]}"
+  },
+  {
+   "name": "v174⑱ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174⑲ ops 게스트 — 상담신청·전화문의·예약·지원 동의 체크박스 모두 unchecked",
+   "ok": true,
+   "detail": "{'role': 'guest', 'consultAgree': False, 'callAgree': False, 'bookAgree': False, 'pAgree': False}"
+  },
+  {
+   "name": "v174⑳ ops 상담 신청 — 안내 \"대표님 문의함으로 전달\" · 시트 열 때 동의 unchecked · 제출 시 POST(passId consult·source consult155) · \"상담 신청을 보냈어요\" · serverOk",
+   "ok": true,
+   "detail": "({'open': True, 'agree': False, 'desc': '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요. 남긴 연락처는 대표님 문의함으로 전달되고, 문자 발송은 하지 않아요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.'}, [{'path': 'api/intake/booking', 'method': 'POST', 'body': {'name': '상담 신청', 'phone': '01012345678', 'region': '', 'symptoms': '[상담 신청] 상담 신청 · 오픈 알림', 'wishTime': '', 'passId': 'consult', 'passName': '상담 신청', 'field': '상담 신청', 'note': '상담 신청', 'localNo': '', 'source': 'consult155'}}], {'toast': '상담 신청을 보냈어요. 대표님이 확인 후 전화드려요.', 'st': {'open': True, 'sent': True, 'phone': '010-1234-5678', 'at': 1798096899139, 'serverOk': True, 'serverId"
+  },
+  {
+   "name": "v174㉑ ops 전화 예약 요청 — 열 때 동의 unchecked · 제출 시 POST(source callback·passId consult) · serverOk",
+   "ok": true,
+   "detail": "({'open': True, 'agree': False}, [{'path': 'api/intake/booking', 'method': 'POST', 'body': {'name': '임현수', 'phone': '01012345678', 'region': '', 'symptoms': '[전화 예약 요청] 아무 때나 괜찮아요', 'wishTime': '아무 때나 괜찮아요', 'passId': 'consult', 'passName': '전화 예약 요청', 'field': '전화 예약 요청', 'note': ' · 아무 때나 괜찮아요', 'localNo': 'CB-261224-02', 'source': 'callback'}}], {'toast': '전화 예약 요청을 남겼어요 · 접수번호 CB-261224-02. 대표님이 직접 전화드려요.', 'req': {'id': 'callback_my18gwgpwh1u3', 'no': 'CB-261224-02', 'status': 'waiting', 'at': 1798096901236, 'serverOk': True, 'serverId': 'BK-V174-1'}})"
+  },
+  {
+   "name": "v174㉒ ops 쿠폰함 — placeholder \"쿠폰 코드 입력\" · 안내 \"발급받은 쿠폰 코드를 입력해 주세요\" · 시트 HTML 코드 문자열 0 · 해시 등록으로 5,000원 발급",
+   "ok": true,
+   "detail": "* 발급받은 쿠폰 코드를 입력해 주세요."
+  },
+  {
+   "name": "v174⑲~㉒ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉓ 홈 제목 — \"재활은 계속되어야 하니까요\"(계속돼야 0) · 문서 제목도 동일",
+   "ok": true,
+   "detail": "{'txt': '병원 밖에서도,\\n재활은 계속되어야 하니까요', 'title': '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요'}"
+  },
+  {
+   "name": "v174㉓-2 index 고객 화면 홈 — 운영자·테스트·시연·데모·TODO 문구 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉔ 데스크톱 좌측 패널 단계 타일 버튼 — \"02 찾기·상세\" 클릭 → #/find(활성 타일 find) · \"03 기록\" 클릭 → #/records",
+   "ok": true,
+   "detail": "({'hash': '#/find', 'screen': 'find', 'on': 'find'}, '#/records')"
+  },
+  {
+   "name": "v174㉓~㉔ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉕ 게이트 \"사업자 정보 보기\" — 시트 열림(사업자 정보·대표 임현수·225-05-54959) · 화면은 home 유지(마이로 안 튀어) · \"약관\"도 시트만 열림",
+   "ok": true,
+   "detail": "({'gate': True, 'screen': 'home', 'hash': '#/home'}, {'on': True, 'title': '사업자 정보', 'body': '상호\\n똑똑쌤\\n대표\\n임현수\\n사업자등록번호\\n225-05-54959\\n통신판매업 신고\\n제2026-경기파주-4962호\\n사업장 주소\\n경기도 파주시 와석순환로515번길 10\\n문의 방식\\n카카오 채널 · 문의 남기기\\n전화 안내\\n문의 확인 후 대표님이 전화\\n\\n똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 안내되는 영역은 의학적 진단이나 치료가 아닌 1:1 방문 재활 운동·일상 기능 관리입니다.', 'screen': 'home', 'hash': '#/home', 'gateHidden': True}, {'on': True, 'title': '이용약관 · 정책', 'screen': 'home'})"
+  },
+  {
+   "name": "v174㉕ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉖ 가격 버튼 상품 맥락 — (심사 해제 시롤레이션) 무료 평가·1회권·10회권 클릭 → 예약 화면 해당 상품 선택 유지(재현 안 됨)",
+   "ok": true,
+   "detail": "{'eval': {'hash': '#/booking', 'pressed': ['eval'], 'st': 'eval'}, 'once': {'hash': '#/booking', 'pressed': ['once'], 'st': 'once'}, 'pack': {'hash': '#/booking', 'pressed': ['pack'], 'st': 'pack'}}"
+  },
+  {
+   "name": "v174㉗ 찜 개수 — favs [A,ZZZ]일 때 마이 1명(실제 선생님만) · 로그아웃 후 favs []",
+   "ok": true,
+   "detail": "(['찜한 선생님 1명'], {'favs': []})"
+  },
+  {
+   "name": "v174㉗ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉘ 찾기 0명 빈 화면 대안 — (소아/언어·연하) \"전체 선생님 보기\"·\"필터 초기화\"·\"오픈 알림 신청하기\" 버튼 · 전체 보기 클릭 → 4명 · 덕양구 오픈 알림 시트 열림(동의 기본 false)",
+   "ok": true,
+   "detail": "(['resetall', 'notify', 'reset'], {'cards': 4, 'count': '선생님 4명'}, [{'a': 'resetall', 't': '전체 선생님 보기', 'nr': ''}, {'a': 'notify', 't': '덕양구 오픈 알림 신청하기', 'nr': '덕양구'}, {'a': 'allregion', 't': '지역 전체에서 보기', 'nr': ''}, {'a': 'reset', 't': '필터 초기화', 'nr': ''}], {'on': True, 'title': '덕양구 오픈 알림 신청', 'agree': 'false'})"
+  },
+  {
+   "name": "v174㉘ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉙ 알림 문구 미리보기 — 게스트 상담 화면에는 버튼 0 · 로그인 계정에는 버튼·템플릿 시트 표시",
+   "ok": true,
+   "detail": "(False, {'btn': True}, {'on': True, 'title': '알림 문구 미리보기', 'cards': 4})"
+  },
+  {
+   "name": "v174㉚ ops 게스트 게이트 CTA \"상담 신청 · 오픈 알림 받기\" → consult155Sheet 열림(인증 gateSheet 아님)",
+   "ok": true,
+   "detail": "{'sheets': ['consult155Sheet'], 'consult': True, 'gateSheet': False, 'role': 'customer', 'cta': '상담 신청 · 오픈 알림 받기'}"
+  },
+  {
+   "name": "v174㉛ ops 게스트 알림함 — 공지 빈 안내만(알림 템플릿·미리보기 항목 0)",
+   "ok": true,
+   "detail": "{'on': True, 'items': 0, 'txt': '표시할 공지가 아직 없어요.\\n새 공지가 올라오면 여기에 보여 드려요.'}"
+  },
+  {
+   "name": "v174㉙~㉛ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉜ 찜 하트 구분 — off 회색 테두리(fill none·#94A3B8) · on 빨간 채움(fill/stroke red·#FFF1F2 배경) · 2열 카드도 빨간 채움+분홍 배경",
+   "ok": true,
+   "detail": "({'p': 'false', 'color': 'rgb(148, 163, 184)', 'fill': 'none', 'bg': 'rgba(0, 0, 0, 0)'}, {'p': 'true', 'color': 'rgb(217, 45, 32)', 'fill': 'rgb(217, 45, 32)', 'bg': 'rgb(255, 241, 242)'}, {'bg': 'rgb(255, 241, 242)', 'color': 'rgb(217, 45, 32)', 'fill': 'rgb(217, 45, 32)'})"
+  },
+  {
+   "name": "v174㉝ 검색어 상태 초기화 — 검색 후 지역 칩 클릭 시 검색어 \"\" · 다시 검색 후 홈 다녀오면 찾기 검색어 \"\"(빈 결과 잔류 0)",
+   "ok": true,
+   "detail": "({'q': '박서준', 'dom': '박서준'}, {'q': '', 'dom': ''}, {'hash': '#/find', 'q': '', 'dom': ''})"
+  },
+  {
+   "name": "v174㉜~㉝ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉞ 기록 기본 날짜 — 저장된 과거 날짜(2026-12-20) 무시하고 진입 기본값 오늘(KST) 선택 · 어제 봤다가 다시 들어와도 오늘",
+   "ok": true,
+   "detail": "('2026-12-24', {'state': '2026-12-24', 'on': '2026-12-24', 'day': '12월 24일 (목)', 'txt': '기록\\n\\n운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트\\n\\n운동의 변화,\\n기록으로 확인하세요\\n\\n첫 무료 평가를 받으면 운동 가이드가 이곳에 첫 기록으로 남아요. 가짜 기록은 만들지 않습니다.\\n\\n아직 기록이 '}, '2026-12-23', {'state': '2026-12-24', 'on': '2026-12-24'})"
+  },
+  {
+   "name": "v174㉞ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㉟ index 토스트가 탭바를 가리지 않는다 — 토스트 아래끝 < 탭바 위끝 · z-index 토스트 > 탭바",
+   "ok": true,
+   "detail": "{'tbBottom': 728, 'tabTop': 759, 'z': 280, 'tabZ': 40}"
+  },
+  {
+   "name": "v174㉟ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㊱ ops 선생님 로그인 — 헤더 \"닫기\" 버튼·하단 \"닫고 이전 화면으로\"·\"고객 앱으로 가기\" 보임 · \"닫기\" 누르면 시트 닫히고 게이트로 복귀",
+   "ok": true,
+   "detail": "({'open': True, 'title': '선생님 로그인', 'closeBtn': True, 'exitRow': True, 'exitLink': True}, {'open': False, 'gate': True})"
+  },
+  {
+   "name": "v174㊲ index 선생님 로그인 — 인증시트에 보이는 \"닫기\" 버튼 · 누르면 시트 닫힘",
+   "ok": true,
+   "detail": "({'open': True, 'close': True, 'title': '선생님 로그인'}, {'open': False})"
+  },
+  {
+   "name": "v174㊱~㊲ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v174㊳ 동의 철회 — 필수(개인정보)·선택(사진) 해제 후 저장 → localStorage agreed false·withdrawn true·토스트 · 새로고침 후에도 해제 상태 유지",
+   "ok": true,
+   "detail": "({'agreed': {'service': True, 'safety': True, 'privacy': False, 'photo': False, 'share': True}, 'withdrawn': True, 'toast': '동의를 철회해 저장했어요. 철회한 항목은 예약할 때 다시 동의받아요', 'last': {'id': 'cs-1798096953303', 'kind': 'visit_consent', 'at': '2026-12-24T07:22:33.303Z', 'termsVersion': 'v1', 'privacyVersion': 'v1', 'agreed': {'service': True, 'safety': True, 'privacy': False, 'photo': False, 'share': True}, 'withdrawn': True}}, {'privacy': False, 'photo': False, 'service': True})"
+  },
+  {
+   "name": "v174㊳ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "ok": 93,
+ "total": 93,
+ "shots": [
+  "v174_coupon_sheet.png",
+  "v174_guest_records_locked.png",
+  "v174_after_logout_records.png",
+  "v174_favs_from_my.png",
+  "v174_home_reviewing.png",
+  "v174_consult_review_notice.png",
+  "v174_booking_blocked.png",
+  "v174_title_glyph.png",
+  "v174_gate_biz.png",
+  "v174_find_empty_alt.png",
+  "v174_ops_gate_cta_consult.png",
+  "v174_heart_on.png",
+  "v174_heart_on_2col.png",
+  "v174_ops_teacher_login_exit.png"
+ ]
+}

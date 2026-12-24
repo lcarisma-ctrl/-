@@ -637,14 +637,15 @@ export function initGate(ctx) {
       if (a === 'kakao') { openAuth(ctxRef, { intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 30); return; }
       if (a === 'teacherLogin') { openAuth(ctxRef, { intent: 'teacher' }); return; }
       if (a === 'teacherApply') { try { location.href = 'ops.html#screen=partner'; } catch (_) {} return; }
-      if (a === 'terms') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openTerms(ctxRef); } catch (_) {} }, 80); } return; }
-      if (a === 'biz') { hideGate(true); if (ctxRef) { ctxRef.go('my'); setTimeout(() => { try { ctxRef.sheets.openBiz(ctxRef); } catch (_) {} }, 80); } return; }
+      if (a === 'terms') { hideGate(true); if (ctxRef) { setTimeout(() => { try { ctxRef.sheets.openTerms(ctxRef); } catch (_) {} }, 60); } return; }
+      if (a === 'biz') { hideGate(true); if (ctxRef) { setTimeout(() => { try { ctxRef.sheets.openBiz(ctxRef); } catch (_) {} }, 60); } return; }
     });
   }
   const auth = document.getElementById('authSheet');
   if (auth) {
     auth.addEventListener('click', (e) => {
       if (e.target === auth) { closeAuth(); return; }
+      if (e.target.closest('#authCloseText')) { closeAuth(); return; }
       if (e.target.closest('#authBack')) {
         if (A.mode === 'phone' && A.step > 1) { A.step -= 1; A.err = ''; renderAuth(); }
         else if (A.mode === 'phone' && A.step === 1) { A.mode = A.kakao ? '' : ''; A.err = ''; renderAuth(); }

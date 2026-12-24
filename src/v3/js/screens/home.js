@@ -2,7 +2,7 @@ import { icon, bustSVG } from '../icons.js';
 import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
-export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요';
+export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
 function recoList(ctx) {
   const reg = ctx.state.homeRegion;
@@ -117,8 +117,8 @@ export function html(ctx) {
   ${loginBanner}
 
   <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
-    <h1>병원 밖에서도,<br>재활은 <em>계속</em>돼야 하니까요</h1>
-    <p>국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.<br>첫 방문 평가는 무료로 시작하세요.</p>
+    <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
+    <p>${bookable ? '국가면허와 경력을 검증한 물리치료사·작업치료사가 집으로 방문해요.' : '국가면허와 경력을 확인 중인 물리치료사·작업치료사예요. 프로필 심사가 끝나면 예약이 열려요.'}<br>첫 방문 평가는 무료로 시작하세요.</p>
   </div>
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
@@ -414,7 +414,7 @@ export function mount(el, ctx) {
     else if (act === 'book') {
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
-      ctx.go('consult'); ctx.toast('지금은 프로필 심사 중인 선생님이라 상담으로 먼저 안내해 드려요');
+      ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
     }
   });
 }

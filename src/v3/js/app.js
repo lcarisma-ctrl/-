@@ -87,6 +87,7 @@ let currentName = 'home';
 let lastHash = null;
 let pendingAnchor = null;
 let leaveHooks = [];
+let prevScreenFor174 = '';
 let toastTimer = null;
 let toastHash = null; // v167 — 토스트가 떠 있던 화면. 화면이 바뀌면 이전 토스트를 즉시 지운다
 
@@ -215,7 +216,7 @@ const ctx = {
   bookOrConsult(planId) {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
-    if (!target) { ctx.go('consult'); ctx.toast('지금은 프로필 심사 중인 선생님이라 상담으로 먼저 안내해 드려요'); return false; }
+    if (!target) { ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요'); return false; }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
     ctx.go('booking');
     return true;
@@ -278,6 +279,13 @@ const ctx = {
       partnerId: bk.partnerId || 'A', product: bk.product || 'eval', step: bk.step === 2 ? 2 : 1,
       dateIso: bk.dateIso || '', time: bk.time || null,
     }, { name: '', phone: '', addr: '', memo: '', agree: false });
+    /* v174 — 로그아웃 뒤 게스트 화면에 이전 계정의 동의서·자가 측정값이 남지 않게 비운다 */
+    state.consentSheet = null;
+    state.tools = { fall: null, chair: null, history: [] };
+    state.selfLogs = {};
+    state.recDate = '';
+    state.consult = Object.assign({}, state.consult, { agree: false });
+    state.favs = new Set();
     ctx.save();
     /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
     Gate.resetGateSkip();
@@ -411,6 +419,12 @@ function render() {
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
   currentName = name;
+  /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
+  if (name === 'records' && prevScreenFor174 !== 'records') { state.recDate = store.isoToday(); ctx.save(); }
+  if (name === 'find' && prevScreenFor174 !== 'find' && prevScreenFor174 !== 'detail') {
+    if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
+  }
+  prevScreenFor174 = name;
 
   if (name === 'booking' && param) {
     /* v165 — 새로고침·로그인 복귀로 되살린 작성 중 예약(같은 선생님)은 단계·날짜·동의를 그대로 이어간다 */
@@ -486,6 +500,15 @@ tabbar.addEventListener('click', (e) => {
   ctx.go(tab);
 });
 
+/* v174 — 데스크톱 왼쪽 패널 단계 타일: 누르면 해당 화면으로 이동 */
+document.getElementById('stageSteps')?.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-step]');
+  if (!s) return;
+  const step = s.dataset.step;
+  if (step === 'booking') ctx.bookOrConsult('eval');
+  else if (['home', 'find', 'records', 'consult', 'my'].includes(step)) ctx.go(step);
+});
+
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && sheets.isOpen()) sheets.closeSheet();
@@ -525,7 +548,8 @@ function loadSaved() {
     /* v170 — 날짜별 몸 상태 기록·보고 있던 날짜 복원 */
     if (s.selfLogs && typeof s.selfLogs === 'object') state.selfLogs = s.selfLogs;
     if (typeof s.recDate === 'string') state.recDate = s.recDate;
-    if (s.consentSheet && typeof s.consentSheet === 'object') state.consentSheet = s.consentSheet;
+    /* v174 — 전자 동의서 확인 상태는 로그인 세션이 있을 때만 복원한다(게스트 기본 동의 = 미동의) */
+    if (s.consentSheet && typeof s.consentSheet === 'object' && auth.sessionToken()) state.consentSheet = s.consentSheet;
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     /* v165 — 작성 중이던 예약(상품·단계·날짜·시간) 복원 */
@@ -534,7 +558,7 @@ function loadSaved() {
       bk.step = bk.step === 2 ? 2 : 1;
       bk.product = ['eval', 'once', 'pack', 'pass'].includes(bk.product) ? bk.product : 'eval';
       bk.partnerId = PARTNERS.some((p) => p.id === bk.partnerId) ? bk.partnerId : 'A';
-      bk.agree = !!bk.agree;
+      bk.agree = false; /* v174 — 동의 체크는 새로고침·재방문 때도 항상 미동의로 시작한다 */
       state.booking = bk;
       state._bookingRestored = true;
     }
@@ -708,7 +732,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v173',
+  version: 'v174',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

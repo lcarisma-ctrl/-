@@ -91,6 +91,13 @@ export function html(ctx) {
       </div>
     </div>`;
 
+  /* v174 — 예약 진입이 막힌 이유(모든 선생님 프로필 심사 중)를 상담 화면 첫머리에 분명히 안내 */
+  const reviewNotice = !ctx.hasBookable()
+    ? `<div class="card" id="consultReviewNotice" role="note" style="margin:14px 20px 0;padding:14px 16px;border:1px solid var(--blue-ring);background:var(--blue-soft)">`
+      + '<b style="display:block;font-size:.9rem;color:var(--navy);line-height:1.5">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요</b>'
+      + '<p style="margin:5px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6">프로필 심사가 끝나면 예약·결제가 열려요. 아래 문의 남기기나 카카오 채널로 먼저 문의해 주세요.</p></div>'
+    : '';
+
   return `
   <div class="topbar">
     <span class="ttl">상담</span>
@@ -98,6 +105,7 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
+  ${reviewNotice}
   <div class="chat-sec">
     <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
     ${chatBlock}
@@ -136,7 +144,7 @@ export function html(ctx) {
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
         <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
-        <button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>
+        ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
       </div>
     </div>
   </div>`;

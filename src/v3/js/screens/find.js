@@ -107,10 +107,16 @@ export function html(ctx) {
       : (f.cond === '소아 재활'
         ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
         : (widerByRegion ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.` : '필터를 줄이거나 다른 지역을 골라 보세요.'));
+    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · 오픈 알림 신청하기 */
+    const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+    const afterReset = filtered(ctx, resetAll).list.length;
+    const notifyRegionName = soonReg ? soonReg.label : ctx.region(ctx.state.homeRegion).label;
     listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
-      + (soonReg ? `<button class="btn" type="button" data-act="notify" style="margin-bottom:8px">${soonReg.label} 오픈 알림 신청하기</button>` : '')
-      + (widerByRegion ? '<button class="btn" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
-      + '<button class="btn soft" type="button" data-act="reset">조건 초기화하기</button></div>';
+      + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
+      + `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>`
+      + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
+      + (afterReset ? '<button class="btn line" type="button" data-act="reset">필터 초기화</button>' : '')
+      + '</div>';
   } else {
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, f.twoCol)).join('')}</div>`
       + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
@@ -220,12 +226,21 @@ export function mount(el, ctx) {
         ctx.rerender();
       } else if (a === 'allregion') {
         ctx.state.find.region = 'all';
+        ctx.state.find.q = '';
+        ctx.state.find.showAll = false;
         ctx.save();
         ctx.rerender();
         ctx.toast('지역 전체에서 보여드려요');
+      } else if (a === 'resetall') {
+        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.save();
+        ctx.rerender();
+        ctx.toast('전체 선생님을 보여드려요');
       } else if (a === 'notify') {
+        const rn = act.dataset.notifyRegion || '';
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
-        if (r) ctx.sheets.openNotify(ctx, r.label);
+        if (rn) ctx.sheets.openNotify(ctx, rn);
+        else if (r) ctx.sheets.openNotify(ctx, r.label);
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
@@ -235,6 +250,9 @@ export function mount(el, ctx) {
     }
     const chip = e.target.closest('[data-region],[data-cond]');
     if (chip) {
+      /* v174 — 지역·분야를 새로 고르면 이전 검색어가 남아 빈 결과가 되지 않게 검색어를 비운다 */
+      ctx.state.find.q = '';
+      ctx.state.find.showAll = false;
       if (chip.dataset.region) {
         ctx.state.find.region = chip.dataset.region;
         /* v165 — 찾기에서 고른 지역을 홈 지역 칩과 잇는다(전체 지역은 홈 선택을 그대로 둔) */

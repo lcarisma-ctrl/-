@@ -172,7 +172,7 @@ function blockedHTML(p) {
   <div class="pad" style="padding-top:8px">
     <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
       <span class="badge">${p.status}</span>
-      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 프로필 심사 중인 선생님이에요. 먼저 상담으로 문의해 주세요.</h3>
+      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.</h3>
       <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${p.name} 선생님은 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
       <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
       <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
@@ -478,9 +478,10 @@ export function mount(el, ctx) {
   }
   const saveDraft = () => {
     try {
-      /* v165 — 유료 상품 선택도 초안으로 저장(날짜를 고르기 전에 새로고침·이동해도 선택이 사라지지 않게) · agree 는 실제 체크값 그대로 */
+      /* v165 — 유료 상품 선택도 초안으로 저장(날짜를 고르기 전에 새로고침·이동해도 선택이 사라지지 않게)
+         v174 — 동의 체크(agree)는 초안에 저장하지 않는다(재방문·새로고침 때 기본 미동의) */
       if (b.dateIso || b.step === 2 || b.addr || (b.symptoms && b.symptoms.length) || isPaidProduct(b.product)) {
-        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: !!b.agree })), at: Date.now() };
+        ctx.state.draft = { booking: JSON.parse(JSON.stringify({ step: b.step, partnerId: b.partnerId, product: b.product, dateIso: b.dateIso, time: b.time, name: b.name, phone: b.phone, addr: b.addr, memo: b.memo, symptoms: b.symptoms || [], safe: b.safe || {}, couponId: b.couponId || '', agree: false })), at: Date.now() };
         ctx.save();
       }
     } catch (_) {}
@@ -607,7 +608,7 @@ export function mount(el, ctx) {
       } else if (act.dataset.act === 'draftResume') {
         const dr = ctx.state.draft && ctx.state.draft.booking;
         if (dr) {
-          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: !!dr.agree });
+          Object.assign(ctx.state.booking, JSON.parse(JSON.stringify(dr)), { _fromDraft: true, agree: false });
           ctx.rerender();
         }
       } else if (act.dataset.act === 'draftDiscard') {

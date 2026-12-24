@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v173">
+  <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
+  <meta name="app-version" content="v174">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
   <meta name="format-detection" content="telephone=no">
-  <title>똑똑쌤 — 병원 밖에서도, 재활은 계속돼야 하니까요</title>
+  <title>똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요</title>
   <link rel="icon" type="image/png" href="assets/logo-180.png">
   <link rel="apple-touch-icon" href="assets/logo-180.png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PretendardVariable.woff2" crossorigin>
@@ -96,6 +96,7 @@
         <button class="auth-back" type="button" id="authBack" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <span class="auth-word" aria-hidden="true">똑똑쌤</span>
         <span class="auth-step" id="authStepNo"></span>
+        <button type="button" id="authCloseText" aria-label="닫기" style="margin-left:8px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--sub)">닫기</button>
       </header>
       <div class="auth-prog" aria-hidden="true"><div class="auth-bars"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div></div>
       <div class="auth-body" id="authBody"></div>
@@ -117,25 +118,25 @@
   </div>
 
   <div class="stage">
-    <aside class="stage__copy" aria-hidden="true">
+    <aside class="stage__copy" aria-label="앱 소개와 바로가기">
       <div class="stage__brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>
       <span class="stage__eyebrow">똑똑쌤 · 방문 재활 예약</span>
-      <h1 class="stage__title">병원 밖에서도,<br><em>재활은 계속</em>돼야<br>하니까요</h1>
-      <p class="stage__lead">국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요. 첫 방문 평가는 무료로 시작하세요.</p>
+      <h1 class="stage__title">병원 밖에서도,<br><em>재활은 계속</em>되어야<br>하니까요</h1>
+      <p class="stage__lead">국가면허와 경력 확인 후 활동하는 물리치료사·작업치료사가 집으로 방문해요. 첫 방문 평가는 무료로 시작하세요.</p>
       <ul class="stage__points">
         <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 예약 가능한 선생님</li>
-        <li>찾기 — 면허·경력 검증 선생님 · 지역·분야 필터 · 찜한 선생님</li>
+        <li>찾기 — 면허·경력 확인 선생님 · 지역·분야 필터 · 찜한 선생님</li>
         <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 토스페이먼츠 결제</li>
         <li>기록 — 예약·이용권·자가 측정 기록 · 보호자 리포트 공유</li>
         <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
       </ul>
-      <div class="stage__steps" id="stageSteps">
-        <span class="stage__step is-on" data-step="home"><i>01</i>홈</span>
-        <span class="stage__step" data-step="find"><i>02</i>찾기·상세</span>
-        <span class="stage__step" data-step="records"><i>03</i>기록</span>
-        <span class="stage__step" data-step="consult"><i>04</i>상담</span>
-        <span class="stage__step" data-step="booking"><i>05</i>예약</span>
-        <span class="stage__step" data-step="my"><i>06</i>마이</span>
+      <div class="stage__steps" id="stageSteps" role="navigation" aria-label="화면 바로가기">
+        <button class="stage__step is-on" type="button" data-step="home"><i>01</i>홈</button>
+        <button class="stage__step" type="button" data-step="find"><i>02</i>찾기·상세</button>
+        <button class="stage__step" type="button" data-step="records"><i>03</i>기록</button>
+        <button class="stage__step" type="button" data-step="consult"><i>04</i>상담</button>
+        <button class="stage__step" type="button" data-step="booking"><i>05</i>예약</button>
+        <button class="stage__step" type="button" data-step="my"><i>06</i>마이</button>
       </div>
       <p class="stage__foot">선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. 선생님·운영 콘솔은 <a href="ops.html" style="color:#1B64DA;font-weight:700;text-decoration:underline">선생님·운영 콘솔</a>에서 이어집니다.</p>
     </aside>
