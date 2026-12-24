@@ -111,15 +111,32 @@ function couponOf(ctx, id) {
   return c || null;
 }
 function sumRowsHTML(plan, coupon) {
+  /* v176 — 상품(무료 평가·1회권·10회권)과 쿠폰이 바뀌면 할인액·카드 결제액·최종 부담·환불 안내를 한 번에 다시 계산한다.
+     쿠폰 할인액은 상품 금액을 넘지 않게 자르고(cap), 무료 평가처럼 0원 상품에는 쿠폰을 붙이지 않는다. */
   const cp = (plan.price > 0 && coupon) ? coupon : null;
+  const cpAmt = cp ? Math.min(Number(cp.amount) || 0, plan.price) : 0;
+  const payNow = plan.price;
+  const finalPay = Math.max(0, payNow - cpAmt);
+  const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
-    + (cp ? `<div class="sum-row"><span>${cp.title} (대표님 확인 후 환불)</span><b style="color:var(--blue-d)">-${won(cp.amount)}원</b></div>` : '')
+    + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
-    + `<div class="sum-row total"><span>총 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(plan.price)}원`}</b></div>`
-    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(plan.price)}원으로 이뤄지고, 쿠폰 할인 ${won(cp.amount)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요.</p>` : '')
-    + '<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일</p>';
+    + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
+    + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
+    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+}
+
+/* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
+function couponChipsHTML(ctx, b, plan) {
+  const usable = plan.price > 0 && !plan.isPass;
+  const list = (ctx.state.coupons || []).filter((c) => c && !c.used);
+  if (!list.length) return '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
+  return list.map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${usable && b.couponId === c.id}" ${usable ? '' : 'disabled aria-disabled="true"'}>${String(c.title || '쿠폰').replace(/</g, '&lt;')} -${won(Math.min(Number(c.amount) || 0, Math.max(0, plan.price)))}원</button>`).join('')
+    + (usable ? '' : '<span class="mini-note" style="flex-basis:100%">무료 평가·이용권 사용에는 쿠폰이 적용되지 않아요</span>')
+    + '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
 }
 
 function payReturnHTML(ctx) {
@@ -163,7 +180,7 @@ function ctaHTML(ctx) {
 }
 
 /* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다) */
-function blockedHTML(p) {
+function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -173,7 +190,7 @@ function blockedHTML(p) {
     <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
       <span class="badge">${p.status}</span>
       <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${p.name} 선생님은 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
+      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
       <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
       <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
     </div>
@@ -183,7 +200,7 @@ function blockedHTML(p) {
 export function html(ctx) {
   const b = ctx.state.booking;
   const consentOk = consentReady(ctx);
-  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId));
+  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
   /* v163 · 지난·휴무·마감(공휴일 포함)으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
@@ -253,8 +270,7 @@ export function html(ctx) {
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
-          ${(ctx.state.coupons || []).filter((c) => c && !c.used).map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${b.couponId === c.id}">${c.title} -${won(c.amount)}원</button>`).join('')}
-          <button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>
+          ${couponChipsHTML(ctx, b, plan)}
         </div>
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
@@ -470,7 +486,7 @@ export function mount(el, ctx) {
       const act = e.target.closest('[data-act]');
       if (!act) return;
       const a = act.dataset.act;
-      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
+      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
       else if (a === 'back') ctx.back('home');
       else if (a === 'find') ctx.go('find');
     });
@@ -654,6 +670,7 @@ export function mount(el, ctx) {
     }
     const cpn = e.target.closest('[data-coupon-pick]');
     if (cpn) {
+      if (cpn.disabled) return;
       b.couponId = b.couponId === cpn.dataset.couponPick ? '' : cpn.dataset.couponPick;
       const plan2 = planInfo(ctx, b.product);
       const sumHost2 = el.querySelector('[data-sum-host]');

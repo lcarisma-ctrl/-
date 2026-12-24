@@ -159,6 +159,13 @@ function teacherLabel(p) {
   if (!n) return '담당 선생님';
   return n.includes('선생님') ? n : `${n} 선생님`;
 }
+/* 주제형: '파트너 선생님 A는' / '김하늘 선생님은' */
+function teacherTopic(p) {
+  const n = String((p && p.name) || '').trim();
+  const label = teacherLabel(p);
+  if (n.includes('선생님')) return label + (hasBatchim(n) ? '은' : '는');
+  return label + '은';
+}
 /* 주어형: '파트너 선생님 A가' / '김하늘 선생님이' */
 function teacherSubject(p) {
   const n = String((p && p.name) || '').trim();
@@ -249,6 +256,7 @@ const ctx = {
   offsetOf(iso) { return store.offsetOfIso(iso); },
   teacherLabel,
   teacherSubject,
+  teacherTopic,
   teacherAnd,
   reservationStatus() { return reservationStatusOf(state.reservation.status); },
   /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약 확정 대화를 열지 않는다 */
@@ -291,7 +299,8 @@ const ctx = {
     state.tools = { fall: null, chair: null, history: [] };
     state.selfLogs = {};
     state.recDate = '';
-    state.consult = Object.assign({}, state.consult, { agree: false });
+    state.consult = Object.assign({}, state.consult, { agree: false, teacherId: null });
+    state._consultKeepTeacher = false;
     state.favs = new Set();
     ctx.save();
     /* v170 — 게이트 통과 플래그를 지우고 기본 로그인 첫 화면(#entryGate)으로 돌아간다 */
@@ -310,6 +319,8 @@ const ctx = {
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
     state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
+    state._consultKeepTeacher = false;
+    state._findFavKeep = false;
     state.regionNotice = [];
     state.profileName = '';
     state.profile = { name: '', guardianName: '', guardianPhone: '', email: '' };
@@ -445,15 +456,32 @@ function render() {
   const mod = SCREENS[name];
   currentName = name;
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
-  if (name === 'records' && prevScreenFor174 !== 'records') {
+  const prevName176 = prevScreenFor174;
+  if (name === 'records' && prevName176 !== 'records') {
     state.recDate = store.isoToday();
     /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
     if (state._manageSegKeep) state._manageSegKeep = false;
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
     ctx.save();
   }
-  if (name === 'find' && prevScreenFor174 !== 'find' && prevScreenFor174 !== 'detail') {
+  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
+    /* v176 — 전체 보기·탭으로 새로 들어오면 찜만 보기(favOnly)를 끈다(마이 > 찜한 선생님에서 온 경우만 유지) */
+    if (state._findFavKeep) state._findFavKeep = false;
+    else if (state.find.favOnly) { state.find.favOnly = false; ctx.save(); }
+    if (state.find.showAll) { state.find.showAll = false; ctx.save(); }
+  }
+  /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
+     오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
+  if (name === 'home' && prevName176 === 'find' && state.find && state.find.region && state.homeRegion !== state.find.region) {
+    const rr176 = ctx.region(state.find.region);
+    if (rr176 && rr176.status === 'open') { state.homeRegion = state.find.region; ctx.save(); }
+  }
+  /* v176 — 상담 맥락 오염 방지: 선생님 상세·예약의 '상담 문의하기'로 들어온 경우(_consultKeepTeacher)만
+     teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다 */
+  if (name === 'consult' && prevName176 !== 'consult') {
+    if (state._consultKeepTeacher) state._consultKeepTeacher = false;
+    else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -469,12 +497,8 @@ function render() {
   } else {
     state._bookingRestored = false;
   }
-  if (name === 'detail' && param) {
-    // 상세 진입 시 상담 맥락(특정 선생님)을 기록
-    state.consult.teacherId = param;
-  }
   if (name === 'consult' && sub === 'inquiry') {
-    state.consult.done = state.consult.done && state.consult.keepDone ? state.consult.done : state.consult.done;
+    /* 상담 문의 딥링크는 화면만 연다 — 특정 선생님 맥락은 '상담 문의하기'를 누를 때만 설정한다(v176) */
   }
 
   fixedEl.innerHTML = '';
@@ -502,6 +526,11 @@ function render() {
   host.innerHTML = mod.html(ctx, param);
   screenEl.appendChild(host);
   scrollEl.scrollTop = 0;
+  /* v176 — 화면(탭)이 바뀌면 상단(scrollTop=0)부터 시작하는 것을 레이아웃 뒤 한 번 더 보정한다.
+     anchor 이동(pendingAnchor)이나 같은 화면 재렌더(스크롤 유지)는 건드리지 않는다. */
+  if (!sameRoute && !pendingAnchor) {
+    requestAnimationFrame(() => { if (!pendingAnchor) { try { scrollEl.scrollTop = 0; } catch (_) {} } });
+  }
 
   currentRoute = param ? `${name}/${param}` : name;
   mod.mount?.(host, ctx, param);
@@ -540,7 +569,11 @@ document.getElementById('stageSteps')?.addEventListener('click', (e) => {
 
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && sheets.isOpen()) sheets.closeSheet();
+  if (e.key !== 'Escape') return;
+  /* v176 — Esc는 열린 시트만 닫는다. 시작 게이트(#entryGate)만 열려 있을 때는 게이트를 닫지 않는다 */
+  if (sheets.isOpen()) { sheets.closeSheet(); e.preventDefault(); return; }
+  const gate = document.getElementById('entryGate');
+  if (gate && !gate.hidden) { e.preventDefault(); e.stopPropagation(); }
 });
 
 /* ---------- 상태 불러오기/저장 (기기에 실제 저장 · 새로고침 유지) ---------- */
@@ -763,7 +796,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v175',
+  version: 'v176',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

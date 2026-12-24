@@ -1,0 +1,282 @@
+{
+ "checks": [
+  {
+   "name": "v176 마커 — index meta app-version v176 · __ttokttok.version v176 · 템플릿 v176",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [4] matchPartner 키워드 정규화 — normalizeSearch·keywords·무릎/어깨 포함 · find.js 가 matchPartner 사용",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [5] 전체 보기·resetall favOnly 해제 — 진입 시 favOnly 리셋(_findFavKeep 예외) · resetall/homeRegion=all",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [14] 빈 결과 원인별 안내 — 찜 없음·검색어 없음·오픈 전·분야 0명 분기 · 오픈 알림 버튼은 오픈 전 지역만",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [6] 상담 하단 탭바 가림 방지 — .screen[data-screen=\"consult\"] padding-bottom 104px",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [7/17/23] 지역 동기화 — 찾기→홈 open 지역만 반영 · 홈 지역 선택은 찾기까지 · 전체 지역/초기화 동기화 · 오픈 전 지역은 homeRegion 미변경 · 홈 전체 보기는 전체 지역",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [8] 탭 전환 scrollTop=0 — render 에서 scrollTop=0 + 레이아웃 뒤 rAF 보정(같은 화면 재렌더·anchor 제외)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [9] 아주 크게(lg) — v3 CSS·템플릿 px 폰트 0(전부 rem) · SVG 축 글자 em · :root 스케일 19.2px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176 [10] \"파트너 선생님 A 선생님\" 중복 제거 — records.js teacherLabel · booking.js teacherTopic",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [12] 상담 맥락 오염 방지 — detail 자동 teacherId 제거 · 상담 문의하기만 _consultKeepTeacher · 일반 상담 진입 시 비움",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [15] 로그인 번호 오류 잔류 — 입력하면 invalid 해제·A.err 초기화 · 형식 오류 문구 표시 · 시트 열 때 번호/코드 초기화",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [16] 전자 동의서 \"모두 동의\" 버튼 — 5항목 일괄 체크/해제 · 모두 동의됨 표시 · 필수 3항목 전 저장 비활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [3] 예약 요약 — 쿠폰 할인 cap·카드 결제 금액·쿠폰 반영 최종 부담·환불 문구 동시 갱신 · 무료/이용권 쿠폰 비활성",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [3] 관리자 가격 저장 후 즉시 동기화(ops) — 1회·10회권 입력 추가 · 저장 후 쿠폰칩/요약/총액 재계산",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [1] ops 비로그인 게스트 부팅 — 시드 고객(현수·8회권·이용내역) 게이트 뒤 비노출 · 테스트 번호 010-1234-5678 제거 · 관리자(시연용) 카드 숨김",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [11] \"시연용: 심사 승인 처리\" 버튼 — devTools() 아니면 숨김(data-demo-only hidden · 동적 분기)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [18] 샘플 실명 마스킹 — 김순자·박정호·최은자·한상우·박서준·정말순→○○ · 예: 홍길동",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [22] 시작 게이트 Esc 우회 차단 — index/ops 모두 게이트만 열렸을 때 Esc 무시(시트만 닫힘)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [2/19] FAQ 검색 — consult.js 정규화(공백 무시·여러 낱말·질문+답변)·화면 재렌더 없이 목록만 필터·빈 결과 안내·지우기",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [20] 개인정보 방침 경로 통일 — index/ops/demo 모두 상대 경로 pages/privacy.html · 절대 URL 잔존 0 · 실제 파일 존재",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176 [13] 운영 콘솔 가격 파라미터 — 1회권·10회권 가격 입력 추가 · eval 정가 50,000원 표기 제거",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176 [21] 가격 표기 정합 — index/demo 핵심 정찰제 문구(90,000·900,000·40분 무료) 유지 · ops 첫 화면 90,000원·40분",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176① 추천 검색어 — 무릎 2명·어깨 2명(0건 아님) · 뇌졸중/보행/균형/파주도 유지",
+   "ok": true,
+   "detail": "{'무릎': {'n': 2, 'count': '선생님 2명'}, '어깨': {'n': 2, 'count': '선생님 2명'}, '뇌졸중': {'n': 1, 'count': '선생님 1명'}, '보행': {'n': 3, 'count': '선생님 3명'}, '균형': {'n': 1, 'count': '선생님 1명'}, '파주': {'n': 3, 'count': '선생님 3명'}}"
+  },
+  {
+   "name": "v176② 찜만 보기 0명 — \"찜한 선생님이 없어요\" + 오픈 알림 버튼 없음",
+   "ok": true,
+   "detail": "{'h': '찜한 선생님이 없어요', 'txt': '찜한 선생님이 없어요\\n\\n마음에 드는 선생님의 하트를 눌러 찜해 두면 여기서 모아 볼 수 있어요.\\n\\n전체 선생님 보기\\n필터 초기화', 'acts': ['resetall', 'reset']}"
+  },
+  {
+   "name": "v176③ 전체 선생님 보기(resetall) → favOnly=false · 선생님 4명",
+   "ok": true,
+   "detail": "{'cards': 4, 'favOnly': False, 'count': '선생님 4명'}"
+  },
+  {
+   "name": "v176④ 검색어 0건 — 검색어를 짚는 안내 · 오픈 알림 버튼 없음 · 전체 선생님 보기 제공",
+   "ok": true,
+   "detail": "{'h': \"'없는검색어' 검색 결과가 없어요\", 'txt': \"'없는검색어' 검색 결과가 없어요\\n\\n다른 검색어로 찾아보거나 필터를 줄여 보세요.\\n\\n전체 선생님 보기\\n필터 초기화\", 'acts': ['resetall', 'reset']}"
+  },
+  {
+   "name": "v176⑤ 찾기에서 파주 선택 → 칩·목록(3명)·상태 즉시 일치 · 홈 지역 칩도 파주·추천 A·C·D",
+   "ok": true,
+   "detail": "({'pressed': ['paju'], 'home': 'paju', 'region': 'paju', 'count': '선생님 3명'}, {'pill': '파주', 'recos': ['파트너 선생님 A', '파트너 선생님 C', '파트너 선생님 D']})"
+  },
+  {
+   "name": "v176⑥ 홈에서 일산동구 선택 → 찾기 진입 시 칩 일산동구·3명·상태 일치",
+   "ok": true,
+   "detail": "{'pressed': ['ilsandong'], 'count': '선생님 3명', 'home': 'ilsandong', 'region': 'ilsandong'}"
+  },
+  {
+   "name": "v176⑦ 지역 필터만 있어도 \"초기화\" 노출 · 초기화 → 전체 지역 칩·4명·홈 지역도 전체(4명)",
+   "ok": true,
+   "detail": "(True, {'pressed': ['all'], 'cards': 4, 'home': 'all', 'region': 'all'}, {'pill': '전체', 'recos': 4})"
+  },
+  {
+   "name": "v176⑧ 덕양구(오픈 전) 안내 + 오픈 알림 신청 완료 후 — 활성 지역(homeRegion=파주) 유지 · 홈 칩 파주 · 추천 3명",
+   "ok": true,
+   "detail": "({'home': 'paju', 'region': 'deogyang', 'h': '아직 예약 오픈 전이에요', 'acts': ['resetall', 'notify', 'allregion', 'reset']}, {'home': 'paju', 'region': 'deogyang', 'toast': '덕양구 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요'}, {'pill': '파주', 'recos': 3})"
+  },
+  {
+   "name": "v176⑨ 홈 \"전체 보기\" → 찜만 보기(favOnly) 해제 · 선생님 4명",
+   "ok": true,
+   "detail": "{'favOnly': False, 'cards': 4, 'count': '선생님 4명'}"
+  },
+  {
+   "name": "v176①~⑨ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176⑩ 다른 탭에서 스크롤 후 상담 탭 이동 → scrollTop=0 · 상담 스크롤 후 관리→상담도 0",
+   "ok": true,
+   "detail": "({'top': 0, 'hash': '#/consult', 'h': 2882}, {'top': 0, 'hash': '#/consult'})"
+  },
+  {
+   "name": "v176⑪ 상담 탭 최하단 버튼이 하단 탭바에 가리지 않음 — 버튼 bottom ≤ 탭바 top · 화면 padding-bottom ≥ 100",
+   "ok": true,
+   "detail": "{'lastBottom': 622, 'tabTop': 759, 'pad': 104, 'lastText': '알림 문구 미리보기'}"
+  },
+  {
+   "name": "v176⑫ FAQ \"환불\" 인라인 필터 — 2건(가격·환불) · \"환 불\" 공백 무시 2건 · \"가격 환불\" 모두 포함 1건 · 0건 안내 · 지우기 → 7건 · 입력 유지(재렌더 없음)",
+   "ok": true,
+   "detail": "({'shown': ['가격이 궁금해요', '환불·취소는 어떻게 되나요?'], 'empty': True, 'active': 'faqQ', 'val': '환불', 'top': 1598}, {'shown': 2, 'active': 'faqQ'}, {'shown': 1}, {'shown': 0, 'emptyShown': True, 'emptyTxt': '검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.'}, {'shown': 7, 'empty': True})"
+  },
+  {
+   "name": "v176⑬ 상담 맥락 — 상세 방문만으로는 teacherId 안 생김 · 상담 문의하기(A) → A 맥락 · 일반 상담 탭 → 맥락 비움 · 다른 선생님(B) 문의 → B 맥락",
+   "ok": true,
+   "detail": "({'tid': None}, {'hash': '#/consult', 'tid': 'A', 'ctx': '파트너 선생님 A 관련 문의로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.\\n\\n해제'}, {'tid': None, 'ctx': False}, {'tid': 'B', 'ctx': '파트너 선생님 B 관련 문의로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.\\n\\n해제'})"
+  },
+  {
+   "name": "v176⑩~⑬ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176⑭ 시작 게이트 Esc 우회 차단 — 게이트만 열린 상태에서 Esc 눌러도 게이트 유지",
+   "ok": true,
+   "detail": "({'open': True, 'gateOpen': True}, {'open': True, 'gateOpen': True})"
+  },
+  {
+   "name": "v176⑮ 로그인 번호 오류 잔류 — 잘못된 번호 오류 표시 → 고쳐 입력하면 빨간 테두리·문구 즉시 사라짐 · 시트 닫고 다시 열면 번호·오류 깨끗",
+   "ok": true,
+   "detail": "({'invalid': True, 'err': '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)', 'busy': False}, {'invalid': False, 'err': '', 'val': '010-1234-5678'}, {'invalid': False, 'err': '', 'val': ''})"
+  },
+  {
+   "name": "v176⑯ 전자 동의서 \"모두 동의\" — 처음엔 0/5·저장 비활성 → 누르면 5/5·\"모두 동의됨\"·저장 활성 → 하나 끄면 \"모두 동의\" → 다시 누르면 5/5 → 다시 누르면 0/5·저장 비활성",
+   "ok": true,
+   "detail": "({'all': 'false', 'label': '모두 동의', 'saveDisabled': True}, {'all': 'true', 'label': '모두 동의됨', 'checked': 5, 'saveDisabled': False}, {'all': 'false', 'label': '모두 동의', 'saveDisabled': False}, {'all': 'true', 'label': '모두 동의됨', 'checked': 5}, {'all': 'false', 'checked': 0, 'saveDisabled': True})"
+  },
+  {
+   "name": "v176⑯ 모두 동의 후 저장 → 5항목 모두 true 로 저장",
+   "ok": true,
+   "detail": "{'agreed': {'service': True, 'safety': True, 'privacy': True, 'photo': True, 'share': True}, 'toast': '전자 동의서를 확인했어요'}"
+  },
+  {
+   "name": "v176⑭~⑯ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176⑰ 아주 크게(lg) — 루트 19.2px(1.2×) · 홈 히어로·상태 버튼·탭바·카드 이름·상담 제목 모두 1.2×로 커짐",
+   "ok": true,
+   "detail": "[1.2, 1.2000029627873905, 1.2, 1.1999975756400312, 1.2]"
+  },
+  {
+   "name": "v176⑱ 관리 > 일정 다음 방문·지난 방문 카드 — \"파트너 선생님 A가\" · \"선생님 선생님\" 중복 0",
+   "ok": true,
+   "detail": "{'nxt': '다음 방문\\n\\n모레 12월 26일 (토) 10:30\\n파트너 선생님 A가 방문해요\\n\\n첫 방문 평가 · 고양시 일산동구 중앙로 1080\\n\\n예약 확정\\n\\n일정 변경\\n예약 취소\\n예약 상태 새로고침', 'past': '지난 방문\\n\\n완료·취소·노쇼 내역까지 모두 보여드려요\\n\\n방문 재활 1회\\n12월 10일 (목) 10:00 · 파트너 선생님 B\\n방문 완료', 'dup': []}"
+  },
+  {
+   "name": "v176⑲ 예약 요약 함수 정합 — 할인액 min(amount, price) cap · 카드 결제 금액=정가 · 최종 부담=정가-할인 · 0원 상품엔 쿠폰 미적용",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v176⑰~⑱ 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v176⑳ ops 비로그인(게이트) — 게스트 부팅 · 시드 계정(8회권·이용내역 3회·박○○) 비노출 · 테스트 번호 010-1234-5678 미입력 · 관리자(시연용) 카드 숨김",
+   "ok": true,
+   "detail": "{'gate': True, 'role': 'guest', 'seed': [], 'adminCard': True, 'phoneVal': '', 'approve': 0}"
+  },
+  {
+   "name": "v176㉑ ops 시작 게이트 Esc — 게이트 유지(닫히지 않음)",
+   "ok": true,
+   "detail": "{'gate': True, 'role': 'guest'}"
+  },
+  {
+   "name": "v176㉒ ops 지원자 화면 — \"시연용: 심사 승인 처리\" 버튼 비노출 · 게스트 유지 · 샘플 실명 없음",
+   "ok": true,
+   "detail": "{'approve': 0, 'txt': '똑똑쌤\\n미가입 둘러보기\\n가입하기\\n‹ 돌아가기 환자 화면으로 가기\\n선생님 지원하기\\n\\n면허·경력·서류 심사를 통과한 선생님만 활동할 수 있어요.\\n접수 후 2~3영업일 내에 결과를 알려드려요.\\n\\n1\\n기본 정보\\n2\\n활동 지역\\n3\\n면허·경력\\n4\\n서류·단가\\n배상책임보험\\n회사(똑똑쌤) 일괄 가입 · 활동 시작 전 적용\\n\\n회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.\\n\\n선생님 FAQ 자세히 보기\\n\\n기본 정보\\n\\n본인 확인에 사용할 정보를 입력해 주세요.\\n\\n배상책임보험은 회사(똑똑쌤)가 일괄 가입하며, ', 'priv': ['pages/privacy.html', 'pages/privacy.html', 'pages/privacy.html']}"
+  },
+  {
+   "name": "v176㉓ demo.html — __TT_DEVTOOLS__ true 유지 · 시연 승인 버튼(숨김 아님) 유지",
+   "ok": true,
+   "detail": "{'devtools': True, 'approveAnywhere': 1, 'adminCardHidden': False}"
+  },
+  {
+   "name": "v176㉔ ops FAQ \"환불\" 검색 — 환불 항목 2건 이상 노출 · \"환 불\" 공백 무시 동일 결과 · 지우면 전체 복귀",
+   "ok": true,
+   "detail": "(True, {'a': ['Q4\\n예약 시간을 바꾸고 싶어요.', 'Q7\\n환불과 일정 변경은 어떻게 하나요?'], 'b': 2, 'c': 11})"
+  },
+  {
+   "name": "v176㉕ demo 관리자 요금 파라미터 — 1회권(90,000)·10회권(900,000) 입력이 콘솔에 존재(정찰제 정합)",
+   "ok": true,
+   "detail": "{'on': True, 'p1': True, 'p10': True, 'p1v': '90000', 'p10v': '900000'}"
+  },
+  {
+   "name": "v176⑳~㉕ ops 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "ok": 53,
+ "total": 53,
+ "shots": [
+  "v176_find_empty_fav.png",
+  "v176_find_deogyang_empty.png",
+  "v176_consult_bottom.png",
+  "v176_consult_faq_refund.png",
+  "v176_consult_context.png",
+  "v176_auth_phone_error.png",
+  "v176_consent_all.png",
+  "v176_manage_schedule.png",
+  "v176_ops_gate_guest.png"
+ ]
+}

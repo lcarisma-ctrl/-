@@ -191,7 +191,7 @@ export function mount(host, ctx) {
     else if (a === 'payments') ctx.sheets.openPayments(ctx);
     else if (a === 'passes') ctx.sheets.openPasses(ctx);
     else if (a === 'points') ctx.sheets.openPoints(ctx);
-    else if (a === 'favs') { ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true }); ctx.save(); ctx.go('find'); }
+    else if (a === 'favs') { ctx.state.homeRegion = 'all'; ctx.state._findFavKeep = true; ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', favOnly: true, showAll: false }); ctx.save(); ctx.go('find'); }
     else if (a === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (a === 'share') ctx.sheets.openReport(ctx);
     else if (a === 'tools') ctx.sheets.openTools(ctx);

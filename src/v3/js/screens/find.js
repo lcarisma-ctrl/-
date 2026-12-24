@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -44,7 +44,8 @@ export function filtered(ctx, override) {
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
-  if (q) list = list.filter((p) => `${p.name} ${p.shortName || ''} ${p.field} ${p.fieldLabel} ${p.license} ${p.tags.join(' ')} ${p.areas.join(' ')}`.includes(q));
+  /* v176 — 이름·분야·태그·지역 + keywords(무릎·어깨 등) 정규화 매칭 — 추천 검색어 0건 방지 */
+  if (q) list = list.filter((p) => matchPartner(p, q));
   if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
   if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
   if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
@@ -89,8 +90,11 @@ export function html(ctx) {
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
   const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
+  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => f[k] !== '전체');
+  const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
   const recent = ctx.state.recentSearch || [];
-  const qEmpty = !(f.q || '').trim();
+  const qTrim = (f.q || '').trim();
+  const qEmpty = !qTrim;
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
@@ -102,18 +106,42 @@ export function html(ctx) {
   /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게 */
   const widerByRegion = !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
   if (!list.length) {
-    const msg = soonReg
-      ? `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`
-      : (f.cond === '소아 재활'
-        ? '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.'
-        : (widerByRegion ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.` : '필터를 줄이거나 다른 지역을 골라 보세요.'));
-    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · 오픈 알림 신청하기 */
+    /* v176 — 빈 결과 원인별로 정확한 안내(검색어 없음·찜 없음·지역 오픈 전·분야 0명·필터 조합)
+       · 오픈 알림 버튼은 오픈 전 지역을 골랐을 때만 — 열린 지역·검색 0건에 엉뚱한 알림 버튼을 붙이지 않는다 */
+    const condId = normalizeCond(f.cond);
+    let head = '조건에 맞는 선생님이 없어요';
+    let msg;
+    if (soonReg) {
+      head = '아직 예약 오픈 전이에요';
+      msg = `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`;
+    } else if (f.favOnly) {
+      head = '찜한 선생님이 없어요';
+      msg = '마음에 드는 선생님의 하트를 눌러 찜해 두면 여기서 모아 볼 수 있어요.';
+    } else if (qTrim) {
+      head = `'${esc(qTrim)}' 검색 결과가 없어요`;
+      msg = '다른 검색어로 찾아보거나 필터를 줄여 보세요.';
+    } else if (condId === '소아 재활') {
+      head = '소아 재활 선생님은 모집 중이에요';
+      msg = '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.';
+    } else if (condId !== '전체') {
+      head = `${esc(condId)} 선생님이 없어요`;
+      msg = widerByRegion
+        ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.`
+        : `${esc(condId)} 분야 선생님은 아직 없어요. 상담 탭에서 문의를 남겨 주세요.`;
+    } else if (widerByRegion) {
+      msg = `${ctx.region(f.region).label}에는 선생님이 없어요. 다른 지역에는 있어요.`;
+    } else if (hasExtraFilter) {
+      msg = '선택한 필터 조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+    } else {
+      msg = '조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+    }
+    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · 필터 초기화 · (오픈 전 지역만) 오픈 알림 신청하기 */
     const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
     const afterReset = filtered(ctx, resetAll).list.length;
-    const notifyRegionName = soonReg ? soonReg.label : ctx.region(ctx.state.homeRegion).label;
-    listHTML = `<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>${msg}</p>`
+    const notifyRegionName = soonReg ? soonReg.label : '';
+    listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
       + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
-      + `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>`
+      + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + (afterReset ? '<button class="btn line" type="button" data-act="reset">필터 초기화</button>' : '')
       + '</div>';
@@ -148,7 +176,7 @@ export function html(ctx) {
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
-      ${(activeFilters || (f.q || '').trim() || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
+      ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${f.twoCol}">${f.twoCol ? '1열' : '2열'}</button>
@@ -221,18 +249,25 @@ export function mount(el, ctx) {
           ctx.toast('가까운 지역 순으로 정렬했어요');
         }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       } else if (a === 'reset') {
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+        /* v176 — 필터 초기화는 지역·홈 선택까지 '전체 지역'으로 함께 맞춘다 */
+        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.homeRegion = 'all';
+        ctx.state._findFavKeep = false;
         ctx.save();
         ctx.rerender();
       } else if (a === 'allregion') {
         ctx.state.find.region = 'all';
         ctx.state.find.q = '';
         ctx.state.find.showAll = false;
+        ctx.state.homeRegion = 'all';
         ctx.save();
         ctx.rerender();
         ctx.toast('지역 전체에서 보여드려요');
       } else if (a === 'resetall') {
+        /* v176 — favOnly까지 확실히 꺼서 전체 4명이 보이게 · 홈 지역 선택도 전체 지역으로 동기화 */
         ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.homeRegion = 'all';
+        ctx.state._findFavKeep = false;
         ctx.save();
         ctx.rerender();
         ctx.toast('전체 선생님을 보여드려요');
@@ -254,10 +289,12 @@ export function mount(el, ctx) {
       ctx.state.find.q = '';
       ctx.state.find.showAll = false;
       if (chip.dataset.region) {
+        /* v176 — 열린 지역(전체 지역 포함)은 홈 지역 선택과 같은 값으로 동기화한다.
+           오픈 전 지역(덕양구·일산서구)은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 바꾸지 않는다. */
         ctx.state.find.region = chip.dataset.region;
-        /* v165 — 찾기에서 고른 지역을 홈 지역 칩과 잇는다(전체 지역은 홈 선택을 그대로 둔) */
-        const rr = ctx.region(chip.dataset.region);
-        if (rr && rr.status === 'open' && chip.dataset.region !== 'all') ctx.state.homeRegion = chip.dataset.region;
+        const rr176 = ctx.region(chip.dataset.region);
+        if (rr176 && rr176.status === 'open') ctx.state.homeRegion = chip.dataset.region;
+        ctx.state._findFavKeep = false;
       }
       if (chip.dataset.cond) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
@@ -265,6 +302,7 @@ export function mount(el, ctx) {
         ctx.state.find.cond = nextCond;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
+          ctx.state.homeRegion = 'all';
           ctx.toast('이 분야 선생님은 다른 지역에 있어요. 지역 전체로 보여드려요');
         }
       }

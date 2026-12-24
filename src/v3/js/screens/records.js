@@ -139,9 +139,10 @@ function chartHtml(assessments) {
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="회차별 컨디션 점수 변화 그래프">`;
   [0, 5, 10].forEach((v) => {
     svg += `<line x1="${PL}" y1="${y(v)}" x2="${W - PR}" y2="${y(v)}" stroke="#E6ECF5" stroke-width="1"/>`;
-    svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size="9" fill="#7C8CA3" text-anchor="end">${v}</text>`;
+    /* v176 — SVG 축 글자도 글자 크기 설정(lg)을 따라 커지도록 상대 크기(em)로 쓴다 */
+    svg += `<text x="${PL - 5}" y="${y(v) + 3}" font-size=".6em" fill="#7C8CA3" text-anchor="end">${v}</text>`;
   });
-  list.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 6}" font-size="9" fill="#7C8CA3" text-anchor="middle">${r.phase === 'eval' ? '초기' : `${r.round || i + 1}회`}</text>`; });
+  list.forEach((r, i) => { svg += `<text x="${x(i)}" y="${H - 6}" font-size=".6em" fill="#7C8CA3" text-anchor="middle">${r.phase === 'eval' ? '초기' : `${r.round || i + 1}회`}</text>`; });
   Object.keys(SCORE_LABEL).forEach((k) => {
     const pts = [];
     list.forEach((r, i) => { const v = r.scores && r.scores[k]; if (v != null) pts.push(`${x(i)},${y(v)}`); });
@@ -350,14 +351,14 @@ function scheduleHtml(ctx) {
     const bplan = ctx.plan(b.planId);
     return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
-      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${bp.name} 선생님${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
       ${actions(b)}
     </div>`;
   }).join('');
   const pastRows = past.map((b) => {
     const bp = ctx.partner(b.partnerId);
     const bplan = ctx.plan(b.planId);
-    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${bp.name} 선생님</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
+    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${ctx.teacherLabel(bp)}</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
   }).join('');
   return `<div class="sec" id="manageSchedule">
     ${nextCard}${emptyCard}

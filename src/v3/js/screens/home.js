@@ -84,7 +84,10 @@ export function html(ctx) {
       cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
     },
   ];
-  const recoSub = `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
+  /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
+  const recoSub = reg.id !== 'all' && reg.status !== 'open'
+    ? `${reg.label}는 아직 예약 오픈 전이에요`
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -398,18 +401,26 @@ export function mount(el, ctx) {
       /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
       const cond = normalizeCond(b.dataset.cond);
       const f = ctx.state.find;
-      const keepRegion = f.region;
-      ctx.state.find = Object.assign({}, f, { cond, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      /* v176 — 홈에서 고른 지역(homeRegion)을 기준으로 찾기 필터·목록을 함께 맞춘다 */
+      const keepRegion = ctx.state.homeRegion || f.region || 'all';
+      ctx.state.find = Object.assign({}, f, { cond, region: keepRegion, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
       const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
       const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
       const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
-      if (keepRegion !== 'all' && !inRegion && anywhere) ctx.state.find.region = 'all';
+      if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
       ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
-    else if (act === 'find') ctx.go('find');
+    else if (act === 'find') {
+      /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
+      ctx.state.homeRegion = 'all';
+      ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', q: '', favOnly: false, showAll: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
+      ctx.state._findFavKeep = false;
+      ctx.save();
+      ctx.go('find');
+    }
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {

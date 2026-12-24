@@ -144,13 +144,14 @@ export function mount(el, ctx, id) {
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
       ctx.state.consult.teacherId = p.id;
+      ctx.state._consultKeepTeacher = true;
       ctx.go('consult', { push: true, anchor: 'inquiry' });
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
+      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
       ctx.go('booking', { push: true });
     }

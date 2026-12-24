@@ -51,14 +51,15 @@ export function openRegion(ctx) {
   openSheet('방문 지역을 골라 주세요',
     `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.filter((r) => r.id !== 'all').map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
+    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);
     if (r.status !== 'open') { closeSheet(); openNotify(ctx, r.label); return; }
+    /* v176 — 홈에서 고른 지역(전체 지역 포함)을 홈 헤더·추천 목록·찾기 필터에 한 번에 동기화 */
     ctx.state.homeRegion = c.dataset.loc;
-    /* v165 — 홈에서 고른 지역을 찾기 필터에도 그대로 잇는다 */
-    if (ctx.state.find) ctx.state.find.region = c.dataset.loc;
+    if (ctx.state.find) { ctx.state.find.region = c.dataset.loc; ctx.state.find.q = ''; ctx.state.find.showAll = false; }
+    ctx.state._findFavKeep = false;
     ctx.save();
     closeSheet();
     ctx.rerender();
@@ -223,7 +224,8 @@ export function openNotices(ctx) {
 /* ---------- 약관 · 정책 요약 ---------- */
 export function openTerms(ctx) {
   const rows = TERMS.map((t) => `<div class="row"><span class="k" style="flex:0 0 84px">${t.k}</span><span class="v" style="text-align:left">${t.v}</span></div>`).join('');
-  const PAGES = 'https://lcarisma-ctrl.github.io/-/pages/';
+  /* v176 — 개인정보 처리방침 등 안내 페이지는 같은 사이트의 pages/ 상대 경로로 통일 */
+  const PAGES = 'pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
     + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 컨디션(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
@@ -426,7 +428,7 @@ export function openAccount(ctx) {
     + '<button class="btn soft acct-btn" type="button" id="accPoints" style="margin-top:8px">포인트 원장</button>'
     + '<button class="btn line acct-btn" type="button" id="accSync" style="margin-top:8px">예약 상태 새로고침</button>'
     + '<button class="btn line acct-btn" type="button" id="accLogout" style="margin-top:8px;color:var(--red)">로그아웃</button>'
-    + `<a class="btn line acct-btn" href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
+    + `<a class="btn line acct-btn" href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer" id="accDelPage" style="margin-top:8px;text-decoration:none">계정 삭제 안내 페이지</a>`
     + '<button class="btn line acct-btn" type="button" id="accWipe" style="margin-top:8px">이 기기 기록 지우기</button>'
     + '<button class="link-danger" type="button" id="accLeave" style="margin-top:14px">회원 탈퇴</button>');
   bodyEl.querySelector('#accEdit').addEventListener('click', () => openProfileEdit(ctx));
@@ -1577,10 +1579,42 @@ export function openConsentSheet(ctx) {
   }).join('');
   openSheet('방문 전 전자 동의서',
     '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 예약을 요청할 수 있고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
-    + `<div class="card" style="padding:6px 16px">${items}</div>`
+    + `<div class="card" style="padding:6px 16px">`
+    + `<button class="agree consent-all" type="button" id="consentAll" aria-pressed="false" style="margin:6px 0 4px;width:100%"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span><b style="font-size:.92rem;color:var(--navy)" id="consentAllLabel">모두 동의</b><small>필수 3항목 · 선택 2항목을 한 번에 고르기</small></span></button>`
+    + items + `</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
-    + `<button class="btn" type="button" id="consentSave" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '모두 확인하고 동의'}</button>`
+    + `<button class="btn" type="button" id="consentSave" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '동의하고 저장'}</button>`
+    + `<p class="mini-note" id="consentHint" style="margin-top:6px"></p>`
     + '<p class="notice" style="margin-top:10px">이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다.</p>');
+  /* v176 — '모두 동의' 버튼: 누르면 필수·선택 5항목을 한 번에 켜고, 이미 모두 켜져 있으면 '모두 동의됨'으로 표시.
+     항목을 하나라도 끄면 표시가 '모두 동의'로 돌아가고, 처음 동의일 때 필수 3항목이 비면 저장 버튼을 비활성화한다. */
+  const consentBoxes = () => Array.from(bodyEl.querySelectorAll('[data-consent-key]'));
+  const consentAllBtn = bodyEl.querySelector('#consentAll');
+  const consentSaveBtn = bodyEl.querySelector('#consentSave');
+  const consentHintEl = bodyEl.querySelector('#consentHint');
+  const syncConsentAll = () => {
+    const boxes = consentBoxes();
+    const allOn = boxes.length > 0 && boxes.every((c) => c.checked);
+    const requiredOk = CONSENT_ITEMS.filter((it) => it.required).every((it) => { const c = bodyEl.querySelector(`[data-consent-key="${it.key}"]`); return !!(c && c.checked); });
+    if (consentAllBtn) {
+      consentAllBtn.setAttribute('aria-pressed', String(allOn));
+      consentAllBtn.classList.toggle('is-on', allOn);
+      const lb = bodyEl.querySelector('#consentAllLabel');
+      if (lb) lb.textContent = allOn ? '모두 동의됨' : '모두 동의';
+    }
+    /* 처음 동의(철회 아닌 경우)에는 필수 3항목이 모두 체크돼야 저장할 수 있다 */
+    const canSave = !!cur.at || requiredOk;
+    if (consentSaveBtn) { consentSaveBtn.disabled = !canSave; consentSaveBtn.setAttribute('aria-disabled', String(!canSave)); }
+    if (consentHintEl) consentHintEl.textContent = requiredOk ? (allOn ? '필수·선택 항목에 모두 동의했어요' : '필수 항목에 동의했어요') : '필수 항목 3개에 동의하면 저장할 수 있어요';
+  };
+  if (consentAllBtn) consentAllBtn.addEventListener('click', () => {
+    const boxes = consentBoxes();
+    const allOn = boxes.length > 0 && boxes.every((c) => c.checked);
+    boxes.forEach((c) => { c.checked = !allOn; });
+    syncConsentAll();
+  });
+  bodyEl.querySelectorAll('[data-consent-key]').forEach((c) => c.addEventListener('change', syncConsentAll));
+  syncConsentAll();
   bodyEl.querySelector('#consentSave').addEventListener('click', () => {
     const next = {};
     bodyEl.querySelectorAll('[data-consent-key]').forEach((c) => { next[c.dataset.consentKey] = !!c.checked; });

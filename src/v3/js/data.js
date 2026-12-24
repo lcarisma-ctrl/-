@@ -90,6 +90,8 @@ export const PARTNERS = [
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
     tags: ['보행 훈련', '균형', '일상 동작'],
+    /* v176 — 추천 검색어(무릎·어깨 등)가 0건이 되지 않도록 분야·증상 키워드를 함께 검색한다 */
+    keywords: ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
     status: '프로필 심사 중',
     tone: 'blue',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
@@ -100,6 +102,7 @@ export const PARTNERS = [
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
+    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -110,6 +113,7 @@ export const PARTNERS = [
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
     tags: ['낙상 예방', '하지 근력', '자세 교정'],
+    keywords: ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절', '하지'],
     status: '프로필 심사 중',
     tone: 'mint',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
@@ -120,11 +124,27 @@ export const PARTNERS = [
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
     tags: ['일상 동작', '상지 기능', '인지 운동'],
+    keywords: ['작업치료', '일상생활', '일상동작', '상지', '어깨', '손', '팔', '인지', '운동'],
     status: '프로필 심사 중',
     tone: 'blue',
     gender: '남성', career: '5–9년', times: ['오후'],
   },
 ];
+
+/* v176 — 선생님 검색 매칭 단일 기준.
+   이름·분야·면허·태그·지역 + keywords(무릎·어깨 등 증상)를 공백 무시·소문자로 정규화해
+   여러 낱말이면 모두 포함될 때만 맞춘다. 추천 검색어(무릎·어깨)가 0건이 되지 않게 한다. */
+export const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+export function partnerSearchText(p) {
+  if (!p) return '';
+  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+}
+export function matchPartner(p, q) {
+  const tokens = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  if (!tokens.length) return true;
+  const hay = normalizeSearch(partnerSearchText(p));
+  return tokens.every((t) => hay.includes(t));
+}
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */

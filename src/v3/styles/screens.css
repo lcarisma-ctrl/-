@@ -130,7 +130,7 @@
 .filter-btn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:999px;
   background:#fff;border:1.5px solid var(--line);font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .filter-btn svg{width:16px;height:16px}
-.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 7px}
+.filter-btn .cnt{background:var(--blue-d);color:#fff;border-radius:99px;font-size:.75rem;font-weight:800;padding:2px 7px}
 .sort-btn{display:inline-flex;align-items:center;gap:3px;min-height:42px;padding:0 8px;font-size:0.8438rem;font-weight:700;color:var(--sub)}
 .sort-btn svg{width:15px;height:15px}
 .tcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:22px;
@@ -431,7 +431,7 @@
   font-size:0.8125rem;font-weight:700;color:var(--blue-d)}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .attach-btn{width:48px;height:48px;border-radius:50%;background:var(--m-bg);border:1.5px solid var(--line);
-  display:grid;place-items:center;color:var(--sub);flex:none;font-size:24px;font-weight:400;line-height:1}
+  display:grid;place-items:center;color:var(--sub);flex:none;font-size:1.5rem;font-weight:400;line-height:1}
 .chat-compose input{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 18px;
   font-size:0.9688rem;outline:0;min-height:52px;min-width:0}
 .chat-compose input:focus{border-color:var(--blue)}
@@ -599,3 +599,6 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
 /* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게 2열+1열로 줄바꿈한다 */
 html[data-font-scale="lg"] .profile .wallet{flex-wrap:wrap}
 html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 40%;padding:13px 12px}
+
+/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
+.screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}

@@ -178,7 +178,7 @@ function renderAuth() {
       + `<div class="auth-consent-body" id="authConsentBody" ${A.consentOpen ? '' : 'hidden'}>`
       + '<h4>이용약관 (필수)</h4><p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>'
       + '<h4>개인정보 수집·이용 (필수)</h4><p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>'
-      + '<p class="auth-note">전문 안내: <a href="https://lcarisma-ctrl.github.io/-/pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="https://lcarisma-ctrl.github.io/-/pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
+      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
       + '</div></div>'
       + `<button class="auth-opt" type="button" id="authMarketing" aria-pressed="${A.marketing}"><span class="chk">${icon('check', { size: 13, stroke: 3 })}</span><span>광고성 정보 받기 (선택)<small>안 받아도 괜찮아요 · 언제든 끌 수 있어요</small></span></button>`
       + `<label class="auth-req" for="authRequired"><input type="checkbox" id="authRequired" ${A.required ? 'checked' : ''}><span>이용약관과 개인정보 수집·이용(필수 2개)에 동의해요 <em>만 14세 이상</em></span></label>`
@@ -214,7 +214,18 @@ function renderAuth() {
   } else if (A.mode === 'phone' && A.step === 1) {
     const inp = $('authPhone');
     if (inp) {
-      inp.addEventListener('input', () => { A.phone = digits(inp.value).slice(0, 11); inp.value = fmtPhone(inp.value); });
+      /* v176 — 번호를 고쳐 입력하면 이전 오류(필드 빨간 테두리·오류 문구)를 즉시 지운다 */
+      inp.addEventListener('input', () => {
+        A.phone = digits(inp.value).slice(0, 11);
+        inp.value = fmtPhone(inp.value);
+        const wrapEl = document.getElementById('fAuthPhone');
+        if (wrapEl && wrapEl.classList.contains('invalid')) wrapEl.classList.remove('invalid');
+        if (A.err) {
+          A.err = '';
+          const eEl = document.getElementById('authErr');
+          if (eEl) eEl.textContent = '';
+        }
+      });
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendOtp(); });
     }
     const send = $('authSend'); if (send) send.addEventListener('click', sendOtp);
@@ -314,7 +325,14 @@ function sendOtp() {
   const ok = /^01[0-9]\d{8,9}$/.test(p);
   const wrap = document.getElementById('fAuthPhone');
   if (wrap) wrap.classList.toggle('invalid', !ok);
-  if (!ok) return;
+  if (!ok) {
+    /* v176 — 형식 오류 문구가 오류 상태에 남지 않도록 상태를 분명히 하고 번호 칸으로 초점을 돌린다 */
+    A.err = '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)';
+    const eEl = document.getElementById('authErr');
+    if (eEl) eEl.textContent = A.err;
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (_) {} }
+    return;
+  }
   A.phone = p; A.busy = true; A.err = '';
   renderAuth();
   requestOtp(p).then(() => {
@@ -564,10 +582,13 @@ export function openAuth(ctx, opts) {
   ctxRef = ctx || ctxRef;
   const o = opts || {};
   A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false;
+  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만) */
+  A.phone = o.phone ? normPhone(o.phone) : '';
+  A.code = ['', '', '', '', '', ''];
   A.intent = o.intent || 'login';
   A.purpose = o.purpose || '';
   A.onVerified = typeof o.onVerified === 'function' ? o.onVerified : null;
-  if (o.phone) { A.phone = normPhone(o.phone); A.mode = 'phone'; }
+  if (o.phone) { A.mode = 'phone'; }
   if (o.mode === 'phone') { A.mode = 'phone'; A.step = 1; }
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');

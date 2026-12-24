@@ -6,6 +6,11 @@ import { live } from '../core/live.js';
 
 export const title = '상담 — 똑똑쌤';
 
+/* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
+const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+const faqTokens = (q) => String(q == null ? '' : q).trim().split(/\s+/).map(normFaq).filter(Boolean);
+const faqMatches = (f, tokens) => { const hay = normFaq(`${f.q} ${f.a}`); return tokens.every((t) => hay.includes(t)); };
+
 const fmtPhone = (raw) => {
   const d = digits(raw).slice(0, 11);
   if (d.length > 7) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
@@ -22,7 +27,8 @@ export function html(ctx) {
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
   const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
-  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fq.trim() || `${f.q} ${f.a}`.includes(fq.trim())));
+  const fTokens = faqTokens(fq);
+  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens)));
   let chatBlock = '';
   if (ctx.chatOpen()) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
@@ -138,9 +144,9 @@ export function html(ctx) {
         <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
-      <div class="faq">
-        ${faqList.length ? faqList.map((f, i) => `<details data-faq-i="${i}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')
-    : '<p class="notice" style="padding:12px 4px">검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>'}
+      <div class="faq" id="faqList">
+        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqList.length ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
         <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
@@ -170,12 +176,32 @@ export function mount(el, ctx) {
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
   });
+  /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
+     질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
+  const applyFaqFilter = () => {
+    const q = (ctx.state.find && ctx.state.find.faqQ) || '';
+    const tokens = faqTokens(q);
+    const wrapEl = el.querySelector('#faqList');
+    if (!wrapEl) return;
+    let shown = 0;
+    wrapEl.querySelectorAll('details').forEach((d) => {
+      const idx = Number(d.dataset.faqI);
+      const f = FAQ[idx];
+      const ok = !!f && (!tokens.length || faqMatches(f, tokens));
+      d.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    const empty = el.querySelector('#faqEmpty');
+    if (empty) empty.hidden = shown > 0;
+  };
   el.addEventListener('input', (e) => {
     if (e.target.id === 'faqQ') {
       ctx.state.find.faqQ = e.target.value;
-      clearTimeout(mount._faqT);
-      mount._faqT = setTimeout(() => { const v = e.target.value; ctx.rerender(); const f = document.getElementById('faqQ'); if (f) { f.focus(); f.value = v; } }, 220);
+      applyFaqFilter();
     }
+  });
+  el.addEventListener('search', (e) => {
+    if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
   const validate = (wrapId, inputId, test) => {
