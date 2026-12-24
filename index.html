@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v170">
+  <meta name="app-version" content="v171">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -297,15 +297,16 @@ h1, h2, h3, h4, p { margin: 0; }
 .tab-badge{position:absolute;top:3px;right:calc(50% - 21px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;
   background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1}
 /* ---------- shared ---------- */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:57px;border-radius:16px;padding:13px 20px;
-  font-size:1.1875rem;font-weight:800;background:var(--blue-d);color:#fff;line-height:1.35;text-align:center;
+/* v171 — 전역 버튼 슬림 기준: 15px / 600 / 48px (19px/800/57px에서 통일 · 히어로 .cap .btn만 강조 예외) */
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;padding:12px 16px;
+  font-size:0.9375rem;font-weight:600;background:var(--blue-d);color:#fff;line-height:1.35;text-align:center;
   transition:transform .15s var(--ease),background .2s}
 .btn:active{transform:scale(.98);background:#1552B8}
-.btn.soft{background:var(--blue-bg);color:var(--blue-d);font-weight:800}
+.btn.soft{background:var(--blue-bg);color:var(--blue-d);font-weight:600}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.navy{background:var(--navy)}
 .btn:disabled{background:#c4ccd4;cursor:default;transform:none}
-.btn svg{width:19px;height:19px;flex:none}
+.btn svg{width:18px;height:18px;flex:none}
 .cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
@@ -357,13 +358,15 @@ h1, h2, h3, h4, p { margin: 0; }
 .status-pill--confirmed{background:#E6F9F1;color:#047857}
 .status-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;font-style:normal}
 
-.locked-card{background:#fff;border:1.5px dashed #C9D6E8;border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--shadow)}
-.locked-card .lock-ic{width:54px;height:54px;border-radius:18px;background:var(--line2);color:var(--sub);display:grid;place-items:center;margin:0 auto 14px}
-.locked-card .lock-ic svg{width:26px;height:26px}
-.locked-card h4{font-size:1.0625rem;font-weight:800;color:var(--navy);margin:0 0 7px;word-break:keep-all}
-.locked-card p{margin:0 0 18px;font-size:.84375rem;line-height:1.66;color:var(--sub);word-break:keep-all}
+/* v171 — 잠금 카드: 제목·본문·버튼 비율을 상용 앱 수준으로 균형 있게(제목 16/700 · 본문 14 · 버튼 15/600/48) */
+.locked-card{background:#fff;border:1.5px dashed #C9D6E8;border-radius:22px;padding:22px 20px 20px;text-align:center;box-shadow:var(--shadow)}
+.locked-card .lock-ic{width:46px;height:46px;border-radius:15px;background:var(--line2);color:var(--sub);display:grid;place-items:center;margin:0 auto 12px}
+.locked-card .lock-ic svg{width:22px;height:22px}
+.locked-card h4{font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--navy);margin:0 0 8px;word-break:keep-all}
+.locked-card p{margin:0 0 18px;font-size:.875rem;line-height:1.65;color:var(--sub);word-break:keep-all}
 .locked-card .lk-btns{display:grid;gap:8px}
-.locked-card .btn{min-height:52px}
+.locked-card .btn{min-height:48px;padding:12px 16px;font-size:0.9375rem;font-weight:600;border-radius:14px}
+.locked-card .btn svg{width:18px;height:18px}
 
 .chat-open-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1.5px solid #BCD7FB;border-radius:22px;box-shadow:var(--shadow);padding:16px 17px;transition:background .15s}
 .chat-open-card:active{background:var(--blue-soft)}
@@ -381,11 +384,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .avabox{overflow:hidden;background:var(--brand-tint);display:block}
 .avabox svg{width:100%;height:100%;display:block}
 
-.rec-empty .btn{min-height:54px}
+.rec-empty .btn{min-height:48px}
 .my-apply{margin-top:14px}
 .legal .biz-line{color:var(--sub)}
 .sheet-body .card{margin-bottom:12px}
-.sheet-body .btn{min-height:54px}
+.sheet-body .btn{min-height:48px}
 .sheet-lead{margin:0 0 16px;font-size:.84375rem;line-height:1.66;color:var(--sub);word-break:keep-all}
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 /* 상단 뒤로가기 바 (스택 화면) */
@@ -432,10 +435,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
 /* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
 .hero-carousel{margin:22px 20px 0}
-.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
+/* v171 — 히어로 손가락 스와이프: 가로·세로 모두 허용(pan-x pan-y) · 이미지 드래그/선택/롱프레스가 스와이프를 삼키지 않게 */
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
 .hero-track::-webkit-scrollbar{display:none}
 .hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#2E7BF0 0%,#1B64DA 46%,#14213D 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
-  text-align:left;display:block;padding:0}
+  text-align:left;display:block;padding:0;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
+.hero-card .shade,.hero-card .cap,.hero-card img,.hero-card h2,.hero-card p,.hero-card .badge,.hero-card .btn{pointer-events:none}
+.hero-card img,.hero-card span{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
 .hero-dots{display:flex;justify-content:center;align-items:center;gap:0;margin-top:6px}
 .hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
 .hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
@@ -444,18 +450,22 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.92) 0,rgba(10,22,48,.82) 24%,rgba(10,22,48,.62) 40%,rgba(10,22,48,.34) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
 .hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
 .hero-card .cap{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
-.hero-card .cap h2{font-size:1.75rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
+/* v171 — 대표님 12:11 피드백(IMG_8714 "글자도 크고") · 
+   히어로 제목 28px → 24px(1.5rem)/line-height 1.24 · "균" 두 다리 뭉침 없는지 캡처 확인 */
+.hero-card .cap h2{font-size:1.5rem;line-height:1.24;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
 .hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.28)}
-.hero-card .cap .btn{min-height:52px}
+/* v171 — 히어로 CTA도 전역 기준(15px/600)으로 슬림: 패딩 12px 18px · 높이 46px (강조 배너 예외 해제) */
+.hero-card .cap .btn{min-height:46px;padding:12px 18px;font-size:0.9375rem;font-weight:600;border-radius:14px}
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
 .hero-price .was{font-size:0.875rem;color:#b9cbe8;text-decoration:line-through}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
   border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.trust div{padding:17px 8px 15px;text-align:center}
+.trust div{padding:16px 8px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .trust div+div{border-left:1px solid var(--line2)}
 .trust svg{width:22px;height:22px;color:var(--blue-d);margin:0 auto 8px;display:block}
-.trust b{display:block;font-size:0.8438rem;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
+/* v171 — 신뢰 바 제목 14px/700 · 설명 12.5px · 세 칸 같은 기준선에 맞춤 */
+.trust b{display:block;font-size:0.875rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
 .trust span{font-size:0.78125rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
 .cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cond{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 6px 15px;text-align:center;
@@ -612,8 +622,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .review .when{font-size:0.78125rem;color:var(--faint);margin-left:auto}
 .review p{margin:0;font-size:0.9062rem;line-height:1.72;color:var(--sub);word-break:keep-all}
 .detail-cta{display:grid;grid-template-columns:54px 1.05fr 1.35fr;gap:8px}
-.detail-cta .btn{white-space:nowrap;padding:13px 8px}
-.detail-cta .heartbtn{border:1.5px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--sub);min-height:57px}
+.detail-cta .btn{white-space:nowrap;padding:12px 8px}
+.detail-cta .heartbtn{border:1.5px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--sub);min-height:48px}
 .detail-cta .heartbtn svg{width:23px;height:23px}
 .detail-cta .heartbtn[aria-pressed="true"]{color:var(--red);border-color:#ffd6da;background:#fff0f1}
 .detail-cta .heartbtn[aria-pressed="true"] svg{fill:var(--red)}
@@ -723,7 +733,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .next-card h3{font-size:1.25rem;line-height:1.44;margin:0 0 7px;font-weight:800;color:var(--navy);word-break:keep-all}
 .next-card p{margin:0 0 17px;color:var(--sub);font-size:0.875rem;line-height:1.62;word-break:keep-all}
 .next-card .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.next-card .btn{min-height:50px;font-size:0.9375rem;font-weight:700}
+.next-card .btn{min-height:48px;font-size:0.9375rem;font-weight:600}
 .menu-head{font-size:0.8125rem;font-weight:800;letter-spacing:.05em;color:var(--faint);margin:30px 4px 11px}
 .menu-card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:4px 19px}
 .menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;
@@ -790,6 +800,8 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ---------- teacher chat ---------- */
 .chat-sec{margin:8px 20px 0}
 .chat-sec .sec-head{margin-bottom:13px}
+/* v171 — 화면 제목(상담) 아래 섹션 제목은 한 단계 낮춰 균형: 20px/800 → 17px/700 (상담 탭의 선생님 채팅·고객센터) */
+.chat-sec .sec-head h3,.consult-sec.sec-head h3{font-size:1.0625rem;font-weight:700;letter-spacing:-.02em}
 .chat-list-card{background:#fff;border:1px solid var(--line2);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .chat-entry{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 17px;border-bottom:1px solid var(--line2);transition:background .15s}
 .chat-entry:last-child{border-bottom:0}
@@ -881,8 +893,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .kakao-card .k-eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.08em;color:#7a5c00;margin:0 0 8px}
 .kakao-card h2{font-size:1.4375rem;line-height:1.42;font-weight:800;letter-spacing:-.03em;margin:0 0 7px;word-break:keep-all}
 .kakao-card p{margin:0 0 17px;font-size:0.875rem;line-height:1.62;color:#4d4300;word-break:keep-all}
-.kakao-card .k-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#191919;color:#fff;border-radius:15px;min-height:54px;font-size:1rem;font-weight:800}
-.kakao-card .k-btn svg{width:20px;height:20px}
+.kakao-card .k-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:#191919;color:#fff;border-radius:14px;min-height:48px;font-size:0.9375rem;font-weight:600}
+.kakao-card .k-btn svg{width:18px;height:18px}
 .callback-note{display:flex;gap:13px;margin:14px 20px 0;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:18px 19px}
 .callback-note .ic{width:42px;height:42px;border-radius:14px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none}
 .callback-note .ic svg{width:20px;height:20px}
@@ -945,7 +957,8 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 .sheet-body .btn.acct-btn.line{font-weight:600}
 /* 기록 탭 버튼: 한 단계 가볍게 */
 .records-srv .btn.sm,#todayBox .btn.sm,#selfLogBox .btn.sm{font-size:0.84375rem;font-weight:600;min-height:44px;padding:9px 12px}
-.rec-empty .btn{min-height:50px;font-size:1rem;font-weight:700}
+/* v171 — 빈 상태 버튼도 전역 기준(15px/600/48px)으로 통일 */
+.rec-empty .btn{min-height:48px;font-size:0.9375rem;font-weight:600}
 .rec-empty .btn.line{font-weight:600}
 .rec-empty .btn+.btn{min-height:48px;font-size:0.9375rem}
 /* 기록 탭 몸 상태 기록 카드 */
@@ -1029,6 +1042,7 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
 .gate-h1{margin:8px 0 0;font-size:1.6rem;line-height:1.36;letter-spacing:-.04em;font-weight:800;color:#0F1F3D;word-break:keep-all}
 .gate-sub{margin:10px 0 0;font-size:.95rem;font-weight:600;color:#64748B;letter-spacing:-.01em;word-break:keep-all}
 .gate-cta{width:100%;display:grid;gap:10px;margin-top:clamp(30px,6vh,50px)}
+/* v171 — 첫 실행 게이트는 3D 집 히어로 아래 단일 CTA라 강조 유지(히어로 .cap .btn과 같은 예외) · 로그인 시트 버튼은 전역 15px/600/48px 기준 */
 .gate-cta .gate-btn{min-height:56px;border-radius:16px;padding:13px 16px;font-size:1.03rem;font-weight:800;letter-spacing:-.02em}
 .gate-btn.line{background:#FFFFFF;border:1.5px solid #E2E8F0;color:#0F1F3D}
 .gate-btn.line:active{background:#F8FAFC}
@@ -1081,7 +1095,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .auth-lead h2{font-size:1.32rem;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin:0 0 6px;word-break:keep-all}
 .auth-lead p{margin:0;font-size:.88rem;color:var(--sub);line-height:1.6;word-break:keep-all}
 .auth-lead .auth-tip{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:800;color:var(--blue-d);background:var(--blue-bg);border-radius:999px;padding:6px 12px}
-.kk-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;background:#FEE500;color:#191600;font-size:1.02rem;font-weight:800}
+.kk-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;background:#FEE500;color:#191600;font-size:0.9375rem;font-weight:600}
 .kk-btn:disabled{opacity:.6}
 .kk-or{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--faint);font-size:.78rem}
 .kk-or::before,.kk-or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -1134,7 +1148,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
 .tut-dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
 .tut-dots i.on{background:var(--blue-d);width:18px;border-radius:99px}
-.tut-card .btn{min-height:52px}
+.tut-card .btn{min-height:48px}
 .tut-card .btn.line{margin-top:8px}
 
 /* ---------- 5) 인쇄 (L5 · 확인서·리포트) ---------- */
@@ -4653,10 +4667,14 @@ function html(ctx) {
   </div>`;
 }
 
-/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리 */
+/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리
+   v171 — 대표님 12:01 실기기 피드백("아래 점을 슬라이드도 맞지만 사진을 스와이프 하면 넘어가게"):
+          touch-action pan-x pan-y + 명시적 터치/마우스 스와이프(|dx|≥38px · |dx|>|dy|×1.2) → 시작 슬라이드 기준 ±1장 이동 ·
+          스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
 let heroTimer = null;
 let heroCleanup = null;
 const HERO_INTERVAL = 4500;
+const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
@@ -4671,10 +4689,11 @@ function setupHeroCarousel(el, ctx) {
   if (!n) return;
   let idx = 0;
   let pausedUntil = 0;
-  let swiped = false;
-  let moved = false;
+  let ignoreClickUntil = 0;
+  let lockUntil = 0;
   let down = null;
   let raf = 0;
+  let settleTimer = 0;
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const step = () => Math.max(1, track.clientWidth || 1);
   const setActive = (i) => {
@@ -4689,13 +4708,24 @@ function setupHeroCarousel(el, ctx) {
   };
   const go = (i, smooth = true) => {
     const to = ((i % n) + n) % n;
-    track.scrollTo({ left: to * step(), behavior: (!smooth || reduce) ? 'auto' : 'smooth' });
+    const animate = !!(smooth && !reduce);
+    lockUntil = Date.now() + (animate ? 700 : 0);
+    track.scrollTo({ left: to * step(), behavior: animate ? 'smooth' : 'auto' });
     setActive(to);
+    /* v171 — 네이티브 스냅·관성 스크롤과 스크립트 스크롤이 겹칠 때 최종 위치를 한 번 더 빚어맞춘다 */
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      settleTimer = 0;
+      if (down || !document.body.contains(track)) return;
+      const want = to * step();
+      if (Math.abs(track.scrollLeft - want) > 2) track.scrollTo({ left: want, behavior: 'auto' });
+    }, 480);
   };
   const onScroll = () => {
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
+      if (Date.now() < lockUntil) return; /* 프로그램 이동 중에는 활성 점을 되돌리지 않는다 */
       const i = Math.round(track.scrollLeft / step());
       if (i !== idx && i >= 0 && i < n) setActive(i);
     });
@@ -4707,37 +4737,50 @@ function setupHeroCarousel(el, ctx) {
     pausedUntil = Date.now() + 6000;
     go(Number(d.dataset.heroDot));
   };
-  const onDown = (e) => {
-    const p = e.touches && e.touches[0] ? e.touches[0] : e;
-    down = { x: p.clientX, y: p.clientY, t: Date.now() }; swiped = false; moved = false;
-  };
-  const onMove = (e) => {
+  /* 스와이프 판정 — 시작 시점의 슬라이드(startIdx)를 붙잡아 네이티브 스크롤·scroll 이벤트와 겹쳐도 한 장만 넘어가게 한다 */
+  const startSwipe = (x, y) => { if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; } down = { x, y, t: Date.now(), startIdx: idx }; };
+  const endSwipe = (x, y) => {
     if (!down) return;
-    const p = e.touches && e.touches[0] ? e.touches[0] : e;
-    const dx = Math.abs(p.clientX - down.x), dy = Math.abs(p.clientY - down.y);
-    if (dx > 8 && dx > dy) { swiped = true; moved = true; }
+    const d = down; down = null;
+    const dx = x - d.x, dy = y - d.y;
+    if (Math.abs(dx) < HERO_SWIPE_MIN || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+    pausedUntil = Date.now() + 6000;      /* 자동 전환 일시 정지 후 재개 */
+    ignoreClickUntil = Date.now() + 350;   /* 스와이프 직후 click 무시(상담/예약 오인 이동 방지) */
+    go(d.startIdx + (dx < 0 ? 1 : -1));
   };
-  const onUp = () => { if (moved) pausedUntil = Date.now() + 6000; down = null; moved = false; setTimeout(() => { swiped = false; }, 350); };
-  const onClickCapture = (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; } };
+  const onTouchStart = (e) => { const t = e.touches && e.touches[0]; if (t) startSwipe(t.clientX, t.clientY); };
+  const onTouchEnd = (e) => {
+    const t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+    if (!t) { down = null; return; }
+    endSwipe(t.clientX, t.clientY);
+  };
+  const onTouchCancel = () => { down = null; };
+  const onPointerDown = (e) => { if (e.pointerType === 'touch') return; startSwipe(e.clientX, e.clientY); };
+  const onPointerUp = (e) => { if (e.pointerType === 'touch') return; endSwipe(e.clientX, e.clientY); };
+  const onPointerCancel = (e) => { if (e.pointerType === 'touch') return; down = null; };
+  const onClickCapture = (e) => {
+    if (Date.now() < ignoreClickUntil) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+  };
   track.addEventListener('scroll', onScroll, { passive: true });
   const dotWrap = el.querySelector('.hero-dots');
   if (dotWrap) dotWrap.addEventListener('click', onDot);
-  track.addEventListener('pointerdown', onDown, { passive: true });
-  track.addEventListener('pointermove', onMove, { passive: true });
-  track.addEventListener('pointerup', onUp, { passive: true });
-  track.addEventListener('pointercancel', onUp, { passive: true });
-  track.addEventListener('touchstart', onDown, { passive: true });
-  track.addEventListener('touchmove', onMove, { passive: true });
-  track.addEventListener('touchend', onUp, { passive: true });
+  track.addEventListener('touchstart', onTouchStart, { passive: true });
+  track.addEventListener('touchend', onTouchEnd, { passive: true });
+  track.addEventListener('touchcancel', onTouchCancel, { passive: true });
+  track.addEventListener('pointerdown', onPointerDown, { passive: true });
+  track.addEventListener('pointerup', onPointerUp, { passive: true });
+  track.addEventListener('pointercancel', onPointerCancel, { passive: true });
   track.addEventListener('click', onClickCapture, true);
   heroCleanup = () => {
     try { track.removeEventListener('scroll', onScroll); } catch (_) {}
     try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
     try {
-      track.removeEventListener('pointerdown', onDown); track.removeEventListener('pointermove', onMove);
-      track.removeEventListener('pointerup', onUp); track.removeEventListener('pointercancel', onUp);
-      track.removeEventListener('touchstart', onDown); track.removeEventListener('touchmove', onMove);
-      track.removeEventListener('touchend', onUp); track.removeEventListener('click', onClickCapture, true);
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+      track.removeEventListener('touchstart', onTouchStart); track.removeEventListener('touchend', onTouchEnd);
+      track.removeEventListener('touchcancel', onTouchCancel);
+      track.removeEventListener('pointerdown', onPointerDown); track.removeEventListener('pointerup', onPointerUp);
+      track.removeEventListener('pointercancel', onPointerCancel);
+      track.removeEventListener('click', onClickCapture, true);
     } catch (_) {}
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };
@@ -6130,7 +6173,7 @@ function html(ctx) {
     ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
     : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.'}</p>
       <div class="lk-btns">
-        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오톡 채널 상담</a>
+        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
         <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
       </div>
     </div>`;
@@ -6187,10 +6230,9 @@ function html(ctx) {
   <div class="chat-sec">
     <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
     ${chatBlock}
-    <p class="notice" style="margin-top:12px">예약 확정 전에는 카카오 채널과 전화 문의 남기기로 먼저 물어보세요. 예약 확정 후에는 이곳에서 담당 선생님과 1:1 채팅을 할 수 있어요.</p>
   </div>
 
-  <div class="sec-head" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
+  <div class="sec-head consult-sec" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
   <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
     <p class="k-eyebrow">가장 빠른 문의</p>
     <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>
@@ -6873,7 +6915,7 @@ function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨${u.admin ? ' · 관리자' : ''}</p></div>
-          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">내 정보</button>
+          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
@@ -6885,7 +6927,7 @@ function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
-          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">번호 연결</button>
+          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">번호 연결</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
@@ -6897,7 +6939,7 @@ function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
-          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">로그인</button>
+          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
@@ -8563,7 +8605,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v170',
+  version: 'v171',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
