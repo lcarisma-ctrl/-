@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속돼야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v167">
+  <meta name="app-version" content="v169">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -398,7 +398,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .sheet-wrap{position:absolute;inset:0;z-index:70;display:none}
 .sheet-wrap.on{display:block}
 .detail-photo .avabox{display:block;width:100%;height:392px}
-.detail-photo .shade{background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.22) 40%,transparent 63%)}
+.detail-photo .shade{background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.22) 40%,rgba(10,22,48,0) 63%)}
 
 /* ==========================================================================
    v160 — 일정 변경 · 영수증 · 환불 · 알림 토글 · 주소 · 회원 탈퇴
@@ -430,13 +430,22 @@ h1, h2, h3, h4, p { margin: 0; }
 .hello h1{font-size:1.6875rem;line-height:1.42;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
 .hello h1 em{font-style:normal;color:var(--blue)}
 .hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
-.hero-card{margin:22px 20px 0;background:#0A1630;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg);
-  text-align:left;width:calc(100% - 40px);display:block;padding:0}
+/* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
+.hero-carousel{margin:22px 20px 0}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#2E7BF0 0%,#1B64DA 46%,#14213D 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
+  text-align:left;display:block;padding:0}
+.hero-dots{display:flex;justify-content:center;align-items:center;gap:0;margin-top:6px}
+.hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
+.hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
+.hero-dot.is-on::after{width:22px;background:var(--blue)}
 .hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top}
-.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.95) 0,rgba(10,22,48,.88) 26%,rgba(10,22,48,.74) 42%,rgba(10,22,48,.52) 52%,rgba(10,22,48,.14) 63%,rgba(10,22,48,0) 74%)}
+.hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.92) 0,rgba(10,22,48,.82) 24%,rgba(10,22,48,.62) 40%,rgba(10,22,48,.34) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
+.hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
 .hero-card .cap{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
-.hero-card .cap h2{font-size:1.4375rem;line-height:1.4;font-weight:800;letter-spacing:-.03em;margin:0 0 5px;word-break:keep-all}
-.hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all}
+.hero-card .cap h2{font-size:1.75rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
+.hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.28)}
 .hero-card .cap .btn{min-height:52px}
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
@@ -573,7 +582,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ---------- detail ---------- */
 .detail-photo{position:relative;background:#0A1630;margin:2px 20px 0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg)}
 .detail-photo img{width:100%;height:392px;object-fit:cover;object-position:center 12%}
-.detail-photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.88) 0,rgba(10,22,48,.28) 42%,transparent 66%)}
+.detail-photo .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.88) 0,rgba(10,22,48,.28) 42%,rgba(10,22,48,0) 66%)}
 .detail-photo .cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
 .detail-photo .cap h2{font-size:1.8125rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
 .detail-photo .cap p{margin:0;font-size:0.9062rem;color:#dbe9fd;line-height:1.58;word-break:keep-all}
@@ -1130,8 +1139,24 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .login-banner .btn{min-height:48px;font-size:.9rem;border-radius:13px}
 .recent-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 2px 0}
 .sugg-chip{font-size:.78rem;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;min-height:36px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.two-col .tcard{margin:0}
+/* v169 · 찾기 2열 — 두 열 모두 뷰포트 안에 들어오고 카드 내용이 잘리지 않는 세로형 카드 */
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.two-col .tcard{margin:0;min-width:0;width:100%;padding:12px;border-radius:18px}
+.two-col .tcard .top{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.two-col .tcard .ph{display:block;width:100%;flex:none}
+.two-col .tcard .ph .avabox{width:100%!important;height:104px!important;border-radius:13px}
+.two-col .tcard .who{width:100%;min-width:0}
+.two-col .tcard .name{font-size:0.9375rem;line-height:1.35;gap:4px;letter-spacing:-.02em;word-break:keep-all}
+.two-col .tcard .field{font-size:0.7188rem;line-height:1.45;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.two-col .tcard .verify{font-size:0.6563rem;line-height:1.35;margin-top:5px;gap:3px;align-items:flex-start;word-break:keep-all}
+.two-col .tcard .verify svg{width:12px;height:12px;flex:none;margin-top:1px}
+.two-col .tcard .heart{position:absolute;top:6px;right:6px;margin:0;width:36px;height:36px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,23,42,.14)}
+.two-col .tcard .heart svg{width:19px;height:19px}
+.two-col .tcard .foot{flex-direction:column;align-items:flex-start;gap:3px;margin-top:9px;padding-top:9px;min-width:0}
+.two-col .tcard .next{font-size:0.6875rem;line-height:1.35;gap:4px;flex-wrap:wrap;word-break:keep-all}
+.two-col .tcard .next i{width:6px;height:6px}
+.two-col .tcard .price{text-align:left;font-size:0.875rem;white-space:nowrap}
+.two-col .tcard .price small{font-size:0.6563rem}
 .chart-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 8px;box-shadow:var(--shadow)}
 .chart-wrap svg{width:100%;height:auto;display:block}
 .chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--sub);font-weight:700;padding:4px 4px 6px}
@@ -1655,7 +1680,7 @@ const SAFETY_ITEMS = [
 const FAQ = [
   { cat: '이용방법', q: '전화 상담은 안 되나요?', a: '전화 상담은 운영하지 않아요. 대부분의 문의는 카카오 채널로 가장 빠르게 답해 드리고, 통화가 필요한 내용은 상담 탭에 문의를 남겨 주시면 대표님이 확인한 뒤 직접 전화드립니다.' },
   { cat: '이용방법', q: '선생님과 직접 이야기할 수 있나요?', a: '네. 예약이 확정되면 앱 안 선생님 채팅으로 담당 선생님과 직접 이야기해요. 예약 확정 전에는 카카오 채널이나 상담 탭의 전화 문의 남기기로 먼저 물어보세요. 개인 전화번호는 주고받지 않습니다.' },
-  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 보호자님이 결정하시면 돼요.' },
+  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
   { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료, 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 완주하시면 45,000P를 적립해 드립니다. 방문 24시간 전까지 100% 환불돼요.' },
@@ -3211,7 +3236,7 @@ function openAccount(ctx) {
   const rows = [
     ['이름', u.name],
     ['휴대폰', `${u.masked}${u.admin ? ' · 관리자' : ''}`],
-    pf.guardianName || pf.guardianPhone ? ['보호자 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
+    pf.guardianName || pf.guardianPhone ? ['가족 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
     pf.email ? ['이메일', pf.email] : null,
     ['기본 방문 주소', pf.addr || '등록 안 함'],
   ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
@@ -3246,8 +3271,8 @@ function openProfileEdit(ctx) {
   openSheet('내 정보 수정',
     '<p class="sheet-lead">예약할 때 이 이름·연락처·기본 방문 주소를 불러와요.</p>'
     + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${(pf.name || u.name || '').replace(/"/g, '&quot;')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">보호자 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
-    + `<div class="field" id="fPfGPhone"><label for="epGPhone">보호자 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
+    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
+    + `<div class="field" id="fPfGPhone"><label for="epGPhone">가족 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
     + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${(pf.email || '').replace(/"/g, '&quot;')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
     + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err">주소를 6자 이상 입력해 주세요</p></div>`
     + '<p class="notice" style="margin-bottom:14px">휴대폰 번호는 로그인 번호예요. 바꾸려면 로그아웃 후 새 번호로 인증해 주세요.</p>'
@@ -3383,7 +3408,7 @@ function openSafety(ctx) {
   openSheet('긴급 연락 · 안전 안내',
     '<p class="sheet-lead">방문 중 위급하면 먼저 119에 연락해 주세요.</p>'
     + '<div class="card">' + SAFETY_ITEMS.map(([b, s]) => `<div class="cred"><span class="ic">${icon('shield', { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('') + '</div>'
-    + '<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>');
+    + `<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>`);
 }
 
 /* ---------- 보호자 리포트 (실제 기록만) · 인쇄(L5) ---------- */
@@ -3984,7 +4009,7 @@ function openReview(ctx, b) {
       + '<div style="text-align:center;margin:4px 0 10px"><div class="stars-row" role="group" aria-label="별점 선택" id="rvStars">'
       + [1, 2, 3, 4, 5].map((n) => `<button type="button" data-rv-star="${n}" class="${R.stars >= n ? 'on' : ''}" aria-label="별점 ${n}점" aria-pressed="${R.stars === n}">&#9733;</button>`).join('') + '</div>'
       + `<p class="notice" style="text-align:center">${R.stars ? `별점 ${R.stars} / 5` : '별점을 골라 주세요'}</p></div>`
-      + '<div class="field" id="fRvText"><label for="rvText">후기 내용</label><textarea id="rvText" rows="4" maxlength="500" placeholder="예) 어머니가 계단을 오를 때 훨씬 편해지셨어요. 설명도 쉽게 해 주셨어요.">' + escHtml(R.text) + '</textarea><p class="err">후기를 5자 이상 적어 주세요</p></div>'
+      + '<div class="field" id="fRvText"><label for="rvText">후기 내용</label><textarea id="rvText" rows="4" maxlength="500" placeholder="예) 계단을 오를 때 훨씬 편해지셨어요. 설명도 쉽게 해 주셨어요.">' + escHtml(R.text) + '</textarea><p class="err">후기를 5자 이상 적어 주세요</p></div>'
       + `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px">${REVIEW_TAGS.map((t) => `<button class="chip" type="button" data-rv-tag="${t}" aria-pressed="${R.tags.includes(t)}">${t}</button>`).join('')}</div>`
       + '<p class="notice" style="margin-bottom:12px">선생님 실명·전화번호 등 개인정보는 적지 말아 주세요. 남겨 주신 후기는 운영 확인 후 표시돼요.</p>'
       + `<button class="btn" type="button" id="rvSubmit">${R.busy ? '등록 중…' : '후기 등록하기'}</button>`);
@@ -4347,6 +4372,29 @@ function html(ctx) {
 
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
+  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
+  const heroCta = bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기';
+  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
+  const heroSlides = [
+    {
+      img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
+      badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
+      desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
+      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+    },
+    {
+      img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
+      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 쉬며 고쳐요',
+      desc: '병원 잘 가기 어려우셨죠<br>퇴근 후나 주말에 집으로 방문해요',
+      cta: heroCta, aria: bookable ? '어깨·허리 통증 — 무료 평가 예약하기' : '어깨·허리 통증 — 상담으로 먼저 문의하기',
+    },
+    {
+      img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
+      badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
+      desc: '퇴원 후 집에서 이어지는 정형외과·어깨·무릎 재활<br>선생님이 1:1로 지도해요',
+      cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
+    },
+  ];
   const recoSub = `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
 
   const kg = u.kakaoGuest;
@@ -4384,16 +4432,24 @@ function html(ctx) {
     <p>국가면허를 검증한 물리치료사·작업치료사가 집으로 방문해요.<br>첫 방문 평가는 무료로 시작하세요.</p>
   </div>
 
-  <button class="hero-card" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" aria-label="${bookable ? '첫 방문 무료 평가 예약하기' : '상담으로 먼저 문의하기'}">
-    <img src="assets/hero-home.jpg" onerror="this.onerror=null;this.src='https://lcarisma-ctrl.github.io/-/assets/hero-home.jpg'" width="700" height="712" alt="집에서 어머님의 손목과 손을 살피며 이야기하는 선생님">
-    <span class="shade" aria-hidden="true"></span>
-    <span class="cap">
-      <span class="badge coral">첫 방문 한정</span>
-      <h2>움직임·근력·균형,<br>40분 무료 평가부터</h2>
-      <p>평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.</p>
-      <span class="btn">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</span>
-    </span>
-  </button>
+  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
+    <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
+      ${heroSlides.map((s, i) => `
+      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
+        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}"${i === 0 ? '' : ' loading="lazy"'}>
+        <span class="shade" aria-hidden="true"></span>
+        <span class="cap">
+          <span class="badge coral">${s.badge}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          <span class="btn">${s.cta}</span>
+        </span>
+      </button>`).join('')}
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="홍보 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
+    </div>
+  </div>
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
@@ -4503,7 +4559,111 @@ function html(ctx) {
   </div>`;
 }
 
+/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리 */
+let heroTimer = null;
+let heroCleanup = null;
+const HERO_INTERVAL = 4500;
+function stopHeroCarousel() {
+  if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+  if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
+  try { if (window.__ttHeroCarousel) window.__ttHeroCarousel.autoplay = false; } catch (_) {}
+}
+function setupHeroCarousel(el, ctx) {
+  const track = el.querySelector('#heroTrack');
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.hero-card'));
+  const dots = Array.from(el.querySelectorAll('.hero-dot'));
+  const n = slides.length;
+  if (!n) return;
+  let idx = 0;
+  let pausedUntil = 0;
+  let swiped = false;
+  let moved = false;
+  let down = null;
+  let raf = 0;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const step = () => Math.max(1, track.clientWidth || 1);
+  const setActive = (i) => {
+    idx = ((i % n) + n) % n;
+    dots.forEach((d, k) => {
+      const on = k === idx;
+      d.classList.toggle('is-on', on);
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+      d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
+    });
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer }; } catch (_) {}
+  };
+  const go = (i, smooth = true) => {
+    const to = ((i % n) + n) % n;
+    track.scrollTo({ left: to * step(), behavior: (!smooth || reduce) ? 'auto' : 'smooth' });
+    setActive(to);
+  };
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const i = Math.round(track.scrollLeft / step());
+      if (i !== idx && i >= 0 && i < n) setActive(i);
+    });
+  };
+  const onDot = (e) => {
+    const d = e.target.closest ? e.target.closest('[data-hero-dot]') : null;
+    if (!d) return;
+    e.preventDefault(); e.stopPropagation();
+    pausedUntil = Date.now() + 6000;
+    go(Number(d.dataset.heroDot));
+  };
+  const onDown = (e) => {
+    const p = e.touches && e.touches[0] ? e.touches[0] : e;
+    down = { x: p.clientX, y: p.clientY, t: Date.now() }; swiped = false; moved = false;
+  };
+  const onMove = (e) => {
+    if (!down) return;
+    const p = e.touches && e.touches[0] ? e.touches[0] : e;
+    const dx = Math.abs(p.clientX - down.x), dy = Math.abs(p.clientY - down.y);
+    if (dx > 8 && dx > dy) { swiped = true; moved = true; }
+  };
+  const onUp = () => { if (moved) pausedUntil = Date.now() + 6000; down = null; moved = false; setTimeout(() => { swiped = false; }, 350); };
+  const onClickCapture = (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; } };
+  track.addEventListener('scroll', onScroll, { passive: true });
+  const dotWrap = el.querySelector('.hero-dots');
+  if (dotWrap) dotWrap.addEventListener('click', onDot);
+  track.addEventListener('pointerdown', onDown, { passive: true });
+  track.addEventListener('pointermove', onMove, { passive: true });
+  track.addEventListener('pointerup', onUp, { passive: true });
+  track.addEventListener('pointercancel', onUp, { passive: true });
+  track.addEventListener('touchstart', onDown, { passive: true });
+  track.addEventListener('touchmove', onMove, { passive: true });
+  track.addEventListener('touchend', onUp, { passive: true });
+  track.addEventListener('click', onClickCapture, true);
+  heroCleanup = () => {
+    try { track.removeEventListener('scroll', onScroll); } catch (_) {}
+    try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
+    try {
+      track.removeEventListener('pointerdown', onDown); track.removeEventListener('pointermove', onMove);
+      track.removeEventListener('pointerup', onUp); track.removeEventListener('pointercancel', onUp);
+      track.removeEventListener('touchstart', onDown); track.removeEventListener('touchmove', onMove);
+      track.removeEventListener('touchend', onUp); track.removeEventListener('click', onClickCapture, true);
+    } catch (_) {}
+    try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
+  };
+  setActive(0);
+  if (!reduce) {
+    heroTimer = setInterval(() => {
+      if (document.hidden) return;
+      if (Date.now() < pausedUntil) return;
+      if (!document.body.contains(track)) { stopHeroCarousel(); return; }
+      if (!track.clientWidth) return;
+      go(idx + 1);
+    }, HERO_INTERVAL);
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true }; } catch (_) {}
+  }
+  if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
+}
+
 function mount(el, ctx) {
+  stopHeroCarousel();
+  setupHeroCarousel(el, ctx);
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
@@ -4593,7 +4753,7 @@ function card(p, ctx, twoCol) {
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
-      <span class="ph"><span class="avabox" style="width:${twoCol ? '72px' : '92px'};height:${twoCol ? '92px' : '116px'};border-radius:16px">${bustSVG()}</span></span>
+      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:92px;height:116px;border-radius:16px"'}>${bustSVG()}</span></span>
       <div class="who">
         <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
@@ -4865,7 +5025,7 @@ function html(ctx, id) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>보호자 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
+      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
       ${revs.length
     ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
       + revs.slice(0, 5).map(reviewCardHtml).join('')
@@ -5163,7 +5323,7 @@ function html(ctx) {
       <div class="book-card">
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
-        <div class="field" id="fName"><label for="inName">보호자 이름</label>
+        <div class="field" id="fName"><label for="inName">이름</label>
           <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${b.name}">
           <p class="err">이름을 입력해 주세요</p></div>
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
@@ -5867,7 +6027,7 @@ function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
-        <textarea id="inqBody" rows="4" placeholder="예) 어머니가 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
+        <textarea id="inqBody" rows="4" placeholder="예) 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
@@ -8120,7 +8280,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v167',
+  version: 'v169',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
