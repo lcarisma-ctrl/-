@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY } from '../data.js';
+import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewing } from '../data.js';
 
 export const title = '마이 — 똑똑쌤';
 
@@ -14,22 +14,26 @@ export function html(ctx) {
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
   const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
   const u = ctx.user();
-  /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약·이용권·포인트 같은 계정 정보를 보여주지 않는다 */
+  /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약·이용권·포인트 같은 계정 정보를 보여주지 않는다
+     v182 — 카카오 번호 미연결과 게스트를 같은 말(번호 연결 후 / 로그인 후)로 구분한다 */
+  const kg0 = ctx.user().kakaoGuest;
+  const lockWord = kg0 ? '번호 연결 후' : '로그인 후';
   const has = u.loggedIn && !!r.id && r.status !== 'canceled';
 
   const passes = (ctx.state.passes || []).reduce((n, x) => n + (x && x.status === 'active' && Number(x.remaining) > 0 ? Number(x.remaining) : 0), 0);
   const points = Number(ctx.state.points) || 0;
-  const wPass = u.loggedIn ? `${passes}<small> 회</small>` : '로그인 후';
-  const wPoints = u.loggedIn ? `${won(points)}<small> P</small>` : '로그인 후';
-  const wEval = u.loggedIn ? (ctx.state.evalUsed ? '사용 완료' : '사용 가능') : '로그인 후';
+  const wPass = u.loggedIn ? `${passes}<small> 회</small>` : lockWord;
+  const wPoints = u.loggedIn ? `${won(points)}<small> P</small>` : lockWord;
+  const wEval = u.loggedIn ? (ctx.state.evalUsed ? '사용 완료' : '사용 가능') : lockWord;
   /* v174 — 실제 있는 선생님 id만 센다(찜 목록·개수 불일치 방지). 로그아웃·계정 전환 시 이전 찜은 지워진다. */
-  const favCount = [...ctx.state.favs].filter((id) => PARTNERS.some((p) => p.id === id)).length;
+  /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니므로 개수에서 뺀다 */
+  const favCount = [...ctx.state.favs].filter((id) => PARTNERS.some((p) => p.id === id && !isPartnerReviewing(p))).length;
   const bkCount = (ctx.state.bookings || []).filter((b) => b && b.status !== 'canceled').length;
   const payCount = (ctx.state.bookings || []).filter((b) => b && (b.paymentStatus === 'paid' || Number(b.amount) > 0)).length;
   /* v174 — 게스트에게는 이 기기에 남은 자가 측정값을 보여주지 않는다 */
   const toolsText = u.loggedIn
     ? [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ')
-    : '로그인 후';
+    : lockWord;
 
   const nextCard = has
     ? `<div class="next-card">
@@ -57,7 +61,7 @@ export function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨${u.admin ? ' · 관리자' : ''}</p></div>
+          <div><h2>${u.name}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
@@ -72,24 +76,14 @@ export function html(ctx) {
           <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
           <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">번호 연결</button>
         </div>
-        <div class="wallet">
-          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
-          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${wPoints}</b></button>
-          <div><span>무료 평가</span><b>${wEval}</b></div>
-        </div>
-        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 되고, 번호를 연결하면 이용권·포인트·기록을 볼 수 있어요</p>
       </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
           <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
         </div>
-        <div class="wallet">
-          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
-          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${wPoints}</b></button>
-          <div><span>무료 평가</span><b>${wEval}</b></div>
-        </div>
-        <p class="notice" style="margin-top:12px">${GUEST_POLICY.guest}</p>
+        <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
       </div>`);
 
   return `
@@ -104,36 +98,53 @@ export function html(ctx) {
 
   <div class="pad" style="padding-top:2px">
     <p class="menu-head">내 재활</p>
-    <div class="menu-card menu">
-      <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${!u.loggedIn ? '로그인 후' : (ctx.chatOpen() ? '열림' : '예약 확정 후 열림')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${!u.loggedIn ? '로그인 후' : (bkCount ? `${bkCount}건` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${!u.loggedIn ? '로그인 후' : (payCount ? `${payCount}건` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+    ${!u.loggedIn ? `<div class="locked-card" id="myGuestLock">
+      <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+      <h4>${kg ? '휴대폰 번호를 연결하면 내 재활 메뉴가 열려요' : '로그인하면 내 재활 메뉴가 열려요'}</h4>
+      <p>예약 내역·결제 내역·이용권·가족 기록 공유·주소·쿠폰함·내 카드는 ${kg ? '번호를 연결하면' : '로그인하면'} 한곳에서 볼 수 있어요. 재활 기록 안내와 찜한 선생님은 ${kg ? '번호 연결 전에도' : '로그인 전에도'} 볼 수 있어요.</p>
+      <div class="lk-btns">
+        <button class="btn soft" type="button" data-act="${kg ? 'kakaoLink' : 'login'}">${kg ? '번호 연결하기' : '로그인하기'}</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <button class="btn line" type="button" data-act="favs">찜한 선생님</button>
+          <button class="btn line" type="button" data-act="records">재활 기록 보기</button>
+        </div>
+      </div>
+    </div>` : `<div class="menu-card menu">
+      <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="records"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>재활 기록 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="val">${!u.loggedIn ? '로그인 후' : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="tools"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>자가 측정 기록<span class="val">${toolsText}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${((ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 예약 요청<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-    </div>
+      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 문의 남기기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+    </div>`}
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px;flex-wrap:wrap">
         <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
         <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
         <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
           ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
         </span>
+        ${cur !== 'sm' ? '<button class="fs-reset" type="button" data-fs="sm" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
       </div>
       <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
+    <details class="menu-more" id="myMoreMenu" style="margin-top:9px">
+      <summary>공지사항 · 약관 · 사업자 정보</summary>
+      <div class="menu-card menu">
+        <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      </div>
+    </details>
 
     <p class="menu-head">도움말</p>
     <div class="menu-card menu">
@@ -169,12 +180,13 @@ export function html(ctx) {
 
 export function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    const fsBtn = e.target.closest('#fsSeg button');
+    const fsBtn = e.target.closest('[data-fs]');
     if (fsBtn) {
       const v = ctx.setFontScale(fsBtn.dataset.fs);
       host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
       const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[0]).label;
-      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요`);
+      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요. 마이 > 글자 크기에서 언제든 되돌릴 수 있어요`);
+      ctx.rerender();
       return;
     }
     const b = e.target.closest('[data-act]');

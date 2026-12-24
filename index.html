@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v181">
+  <meta name="app-version" content="v182">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -192,7 +192,7 @@ h1, h2, h3, h4, p { margin: 0; }
   height: 100%;
   background: var(--app-bg);
   overflow: hidden;
-  isolation: isolate;
+  /* v182 — isolation:isolate 를 두면 토스트(z 1100)가 앱 안에 갇혀 로그인 시트(z 950) 뒤로 숨는다 */
 }
 .app__scroll {
   position: absolute;
@@ -310,6 +310,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.navy{background:var(--navy)}
 .btn:disabled{background:#c4ccd4;cursor:default;transform:none}
+/* v182 — aria-disabled 버튼도 비활성처럼 보이게(누르면 안내는 유지) */
+.btn[aria-disabled="true"]{background:#c4ccd4;color:#fff;cursor:default;transform:none}
 .btn svg{width:18px;height:18px;flex:none}
 .cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
@@ -330,7 +332,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .tag{display:inline-flex;font-size:0.7812rem;font-weight:600;color:var(--sub);
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
-.toast{font-size:0.9062rem;position:absolute;left:50%;z-index:280;
+.toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
   bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
@@ -1134,6 +1136,47 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 .home-faq .faq-a{padding:0 0 12px;font-size:.84rem;color:var(--sub);line-height:1.65;word-break:keep-all}
 
 /* ==========================================================================
+   v182 — 딥링크 · 찾기 툴바/필터 · 공유 라벨 · 히어로 일시정지 · 기록 용어/척도 ·
+           자가측정 뒤로가기 · 상담 맥락 · 마이 정리
+   ========================================================================== */
+/* 찾기 툴바: 초기화 버튼이 생겨도 '선생님 N명'이 두 줄로 찢어지지 않게 — 자리가 모자라면 줄 전체가 자연스럽게 내려간다 */
+.find-tools{flex-wrap:wrap;row-gap:6px}
+.result-count{white-space:nowrap;flex:none}
+.filter-btn,.sort-btn{flex:none}
+/* 적용된 필터 요약(어떤 필터가 걸려 있는지 한눈에 + 하나씩 해제) */
+.af-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 2px}
+.af-chip{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--blue-ring);background:var(--blue-50,#E8F3FF);color:var(--blue-d);font-size:.78125rem;font-weight:700}
+.af-chip svg{width:13px;height:13px}
+/* 검색어가 왜 이 선생님에게 맞았는지(증상·분야 키워드) 카드에 한 줄로 */
+.search-why{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--blue-d);background:var(--blue-50,#E8F3FF);border-radius:8px;padding:4px 8px;line-height:1.35}
+/* 정렬 시트 위치 안내 */
+.sort-geo-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--blue-50,#E8F3FF);color:var(--sub);font-size:.8125rem;line-height:1.55}
+/* 상단 공유 버튼 — 아이콘만이 아니라 '가족 공유' 라벨을 함께 */
+.share-pill{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:.78125rem;font-weight:700;flex:none}
+.share-pill svg{width:18px;height:18px}
+/* 홈 히어로 캐러셀 일시정지/재생 (자동 넘김을 멈출 수 있는 컨트롤) */
+.hero-pause{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(10,20,40,.55);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.hero-pause svg{width:18px;height:18px}
+.hero-carousel{position:relative}
+/* 기록 용어·척도 표기 보조 */
+.rc-scale{font-size:.72rem;font-weight:600;color:var(--faint);margin-left:4px}
+.rec-sample .rs-scale{font-size:.7rem;color:var(--faint);font-weight:600}
+/* 전자 동의서 저장 오류 안내 */
+.consent-err{color:var(--red);font-size:.8125rem;font-weight:700;margin:8px 0 0;line-height:1.45}
+/* 마이 — 접어 두는 부가 메뉴(밀도 줄이기) */
+.menu-more{border-radius:20px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line2);margin-bottom:2px;overflow:hidden}
+.menu-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:0 18px;font-size:.9rem;font-weight:700;color:var(--ink)}
+.menu-more>summary::-webkit-details-marker{display:none}
+.menu-more>summary::after{content:'더 보기 ›';font-size:.78125rem;font-weight:700;color:var(--sub)}
+.menu-more[open]>summary::after{content:'접기'}
+.menu-more .menu{border:0;border-top:1px solid var(--line2);border-radius:0;box-shadow:none;margin:0}
+.menu-more .menu button,.menu-more .menu > div{padding-left:18px!important;padding-right:18px!important}
+/* 마이 글자 크기 되돌리기 버튼 */
+.fs-reset{margin-left:8px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.75rem;font-weight:700;color:var(--blue-d);white-space:nowrap}
+/* 30초 의자 일어나기 — 카운터 영역도 눌러서 셀 수 있게 */
+.counter-ring[data-chair-tap]{cursor:pointer}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -1398,6 +1441,16 @@ html.gate-open,html.gate-open body{overflow:hidden}
 }
 /* 홈 로그인 배너 버튼을 로그인 시트 버튼과 같은 기준(15px/600·48px·14px)으로 통일 */
 .login-banner .btn{font-size:.9375rem;font-weight:600;border-radius:14px}
+
+/* v182 — 짧은 화면·아주 크게에서 로그인 시트 하단이 잘리지 않도록 간격을 압축(스크롤 가능은 유지) */
+@media (max-height:720px){
+  .auth-lead{margin-bottom:10px}
+  .auth-mark{width:44px;height:44px;margin-bottom:4px}
+  .auth-lead h2{font-size:1.16rem}
+  .auth-note{margin-top:8px}
+  .auth-body{padding-top:6px;padding-bottom:16px}
+  .auth-tip{margin-top:6px!important}
+}
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -1620,6 +1673,8 @@ const PATHS = {
   hand: `<path d="M18 11V6.5a1.5 1.5 0 0 0-3 0V11m0-5.5v-2a1.5 1.5 0 0 0-3 0V11m0-7.5a1.5 1.5 0 0 0-3 0V12m6-1a1.5 1.5 0 0 1 3 0v3c0 3.5-2.5 7-7 7s-6-2-7.5-5L2.6 13c-.4-1 .8-2 1.7-1.4L6 13V6.5a1.5 1.5 0 0 1 3 0"/>`,
   speech: `<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>`,
   baby: `<path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>`,
+  pause: `<rect x="7" y="5.5" width="3.4" height="13" rx="1"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1"/>`,
+  play: `<path d="M8 5.2v13.6L19 12z"/>`,
 };
 
 function icon(name, opts = {}) {
@@ -2051,7 +2106,7 @@ const FALL_LEVELS = [
 
 const CHAIR = {
   seconds: 30,
-  guide: '등받이 없는 의자에 앉아 팔을 가슴에 교차하세요. 30초 동안 완전히 일어났다 앉은 횟수를 셉니다. 어지럽거나 아프면 바로 멈추세요.',
+  guide: '등받이 없는 의자에 앉아 30초 동안 완전히 일어났다 앉는 횟수를 셉니다. 일어날 때마다 화면의 버튼(또는 동그라미)을 한 손으로 누르며 세요. 어지럽거나 아프면 바로 멈추세요.',
   judge: (n) => (n >= 15 ? '하지 근력이 좋은 편이에요. 지금 수준을 유지하는 운동을 이어가세요.'
     : n >= 10 ? '평균 수준이에요. 조금만 더 훈련하면 계단과 외출이 훨씬 편해집니다.'
       : n >= 6 ? '하지 근력이 약한 편이에요. 낙상 예방을 위해 근력 훈련을 권합니다.'
@@ -2068,7 +2123,7 @@ const TUTORIAL_STEPS = [
   { tab: '홈', icon: 'home', title: '홈에서 시작해요', body: '어떤 재활이 필요한지 고르면 맞는 선생님을 보여드리고, 1분 자가 측정으로 지금 상태를 숫자로 확인할 수 있어요.' },
   { tab: '찾기', icon: 'users', title: '선생님을 비교해요', body: '면허·경력 검증이 끝난 물리치료사·작업치료사만 활동해요. 이름·분야 검색과 지역·분야 필터로 찾고, 찜해 둘 수 있어요.' },
   { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '첫 방문 평가는 무료예요. 1회 90,000원과 10회 이용권 900,000원(완주 시 45,000P)은 토스페이먼츠로 안전하게 결제해요.' },
-  { tab: '관리', icon: 'cal-check', title: '관리에서 일정과 기록을 한눈에', body: '관리 탭 위쪽에서 일정 | 기록을 오가요. 다음 방문 일정 변경·취소와 방문 일지·평가·목표·자가 측정 기록을 보고, 보호자 리포트로 가족과 공유해요.' },
+  { tab: '관리', icon: 'cal-check', title: '관리에서 일정과 기록을 한눈에', body: '관리 탭 위쪽에서 일정 | 기록을 오가요. 다음 방문 일정 변경·취소와 방문 운동 일지·평가·목표·자가 측정 기록을 보고, 보호자 리포트로 가족과 공유해요.' },
   { tab: '상담', icon: 'chat', title: '예약 확정 후 1:1 채팅', body: '예약이 확정되면 담당 선생님과 앱에서 직접 이야기해요. 확정 전에는 카카오 채널이나 전화 문의 남기기를 이용해 주세요.' },
 ];
 
@@ -2095,7 +2150,7 @@ const CONSENT_ITEMS = [
   { key: 'service', required: true, title: '방문재활 서비스 안내 확인', body: '똑똑쌤은 의료기관이 아니며 진단·처방·치료를 대신하지 않는 1:1 방문 재활 운동·일상 기능 관리 서비스입니다.' },
   { key: 'safety', required: true, title: '안전·응급 대응 안내 확인', body: '운동 중 통증이 심하거나 어지럼증·가슴 통증·호흡 곤란이 있으면 바로 멈추고, 응급 상황이면 119에 연락합니다.' },
   { key: 'privacy', required: true, title: '개인정보 수집·이용 동의', body: '이름·휴대폰 번호·방문 주소·예약·상담 내역은 방문 일정 확인과 방문재활 안내에만 씁니다. 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션 등)은 이용자 참고 기록과 리포트에 쓰며, 카카오 로그인 시 닉네임·카카오 회원번호는 계정 연결에만 씁니다.' },
-  { key: 'photo', required: false, title: '사진·일지 활용 동의', body: '선생님이 남긴 방문 일지·운동 사진을 고객 화면에서 보고 가족과 공유할 수 있어요.' },
+  { key: 'photo', required: false, title: '사진·방문 운동 일지 활용 동의', body: '선생님이 남긴 방문 운동 일지·운동 사진을 고객 화면에서 보고 가족과 공유할 수 있어요.' },
   { key: 'share', required: false, title: '보호자 리포트 공유 동의', body: '재평가 결과와 회차별 변화를 선택한 보호자에게 요약해 공유할 수 있어요.' },
 ];
 
@@ -2105,7 +2160,7 @@ const SYMPTOMS = ['통증', '움직임 제한', '근력 저하', '보행 불편'
 // 예약 안심 옵션 — D13
 const SAFE_OPTIONS = [
   { key: 'observe', title: '실시간 참관 희망', badge: '추후 오픈 예정', desc: '영상 중계가 열리면 먼저 안내드려요. 지금은 희망만 등록해요.' },
-  { key: 'recordShare', title: '방문 일지·사진 공유 동의', badge: '매 회차 공유', desc: '선생님이 남긴 방문 일지·사진·다음 계획을 고객 화면에서 봐요.' },
+  { key: 'recordShare', title: '방문 운동 일지·사진 공유 동의', badge: '매 회차 공유', desc: '선생님이 남긴 방문 운동 일지·사진·다음 계획을 고객 화면에서 봐요.' },
 ];
 
 // 병원 통원 vs 똑똑쌤 (B6)
@@ -2122,7 +2177,7 @@ const NOTIF_TEMPLATES = [
   { id: 'booking_received', label: '예약 요청', title: '[똑똑쌤] 예약 요청이 도착했어요', body: '[똑똑쌤] 예약 요청이 도착했어요. 담당 선생님 배정 후 다시 안내드려요.' },
   { id: 'booking_confirmed', label: '예약 확정', title: '[똑똑쌤] 예약 확정', body: '[똑똑쌤] 예약이 확정됐어요. 앱에서 담당 선생님과 채팅할 수 있어요.' },
   { id: 'booking_changed', label: '일정 변경', title: '[똑똑쌤] 일정 변경', body: '[똑똑쌤] 요청하신 일정으로 변경·확인 요청드려요. 앱에서 상태를 확인해 주세요.' },
-  { id: 'visit_done', label: '방문 완료', title: '[똑똑쌤] 방문 완료', body: '[똑똑쌤] 오늘 방문 일지가 관리 탭 기록에 올라왔어요.' },
+  { id: 'visit_done', label: '방문 완료', title: '[똑똑쌤] 방문 완료', body: '[똑똑쌤] 오늘 방문 운동 일지가 관리 탭 기록에 올라왔어요.' },
 ];
 
 // 후기 태그 (F9)
@@ -2146,7 +2201,7 @@ const FONT_SCALES = [
 
 const REPORT_ITEMS = [
   { k: '평가 기준', v: '움직임 · 근력 · 균형' },
-  { k: '회차 기록', v: '운동 내용 · 반응 · 다음 목표' },
+  { k: '방문 운동 일지', v: '운동 내용 · 반응 · 다음 목표' },
   { k: '자가 측정', v: '측정 후 표시' },
   { k: '다음 계획', v: '재평가 결과에 따라 안내' },
 ];
@@ -2598,9 +2653,11 @@ function appendConsent(state, kind, extra) {
 /* 이 기기의 똑똑쌤 저장 키만 지운다 — 서버 기록은 회원 탈퇴(/api/account/delete)로만 지운다. */
 function wipeDeviceStorage() {
   const removed = [];
+  /* v182 — 글자 크기 설정은 기록이 아니라 화면 보기 설정이라 '기기 기록 지우기'로 초기화하지 않는다 */
+  const KEEP = ['ttokttok.fontScale', 'ttokttok_textsize_v1'];
   try {
     const keys = [];
-    for (let i = 0; i < localStorage.length; i += 1) { const k = localStorage.key(i); if (k && k.indexOf('ttokttok') === 0) keys.push(k); }
+    for (let i = 0; i < localStorage.length; i += 1) { const k = localStorage.key(i); if (k && k.indexOf('ttokttok') === 0 && KEEP.indexOf(k) === -1) keys.push(k); }
     keys.forEach((k) => { try { localStorage.removeItem(k); removed.push(k); } catch (_) {} });
   } catch (_) {}
   try {
@@ -3245,7 +3302,7 @@ return { live, reviewsForTeacher, reviewSummaryOf, loadReviews, loadRecords, loa
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -3259,26 +3316,54 @@ closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 
 let timer = null;
 let closeTimer = null;
+let lastFocus = null;
 
 function isOpen() { return wrap.classList.contains('on'); }
+
+/* v182 — 시트가 열으면 포커스를 시트 안으로 들이고, Tab 포커스가 배경 화면으로 빠져나가지 않게 가둔다 */
+function sheetFocusables() {
+  return Array.from(wrap.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+    .filter((x) => !x.disabled && x.getAttribute('aria-hidden') !== 'true' && x.getClientRects().length > 0);
+}
+wrap.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab' || !isOpen()) return;
+  const list = sheetFocusables();
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey) {
+    if (i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+  } else if (i === -1 || i === list.length - 1) {
+    e.preventDefault(); list[0].focus();
+  }
+});
 
 function openSheet(title, html) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
   if (timer) { clearInterval(timer); timer = null; }
+  if (!wrap.classList.contains('on')) {
+    try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
+  }
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
   wrap.classList.add('on');
   wrap.setAttribute('aria-hidden', 'false');
   requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('show')));
   bodyEl.scrollTop = 0;
+  setTimeout(() => {
+    try { if (isOpen() && !wrap.contains(document.activeElement)) closeBtn.focus({ preventScroll: true }); } catch (_) {}
+  }, 40);
 }
 
 function closeSheet(instant = false) {
   if (timer) { clearInterval(timer); timer = null; }
   wrap.classList.remove('show');
   wrap.setAttribute('aria-hidden', 'true');
-  if (instant) { wrap.classList.remove('on'); return; }
-  closeTimer = setTimeout(() => { wrap.classList.remove('on'); closeTimer = null; }, 380);
+  const refocus = () => {
+    try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
+    lastFocus = null;
+  };
+  if (instant) { wrap.classList.remove('on'); refocus(); return; }
+  closeTimer = setTimeout(() => { wrap.classList.remove('on'); closeTimer = null; refocus(); }, 380);
 }
 
 dim.addEventListener('click', () => closeSheet());
@@ -3346,19 +3431,32 @@ function openNotify(ctx, regionName) {
 
 /* ---------- 찾기 필터 ---------- */
 function openFilter(ctx) {
+  /* v182 — 필터는 시트 안의 임시값(draft)으로 고르고, '선생님 보기'를 눌러야 실제로 적용한다.
+     닫기·배경 탭으로 닫으면 고르던 값이 남지 않고, 화면에도 걸어 둔 필터를 요약 칩으로 보여 준다. */
   const f = ctx.state.find;
-  const groups = Object.entries(FILTERS).map(([key, g]) => `<div class="fgroup"><p class="flabel">${g.label}</p><div class="opts">`
-    + g.options.map((o) => `<button class="chip" type="button" data-fkey="${key}" data-fval="${o}" aria-pressed="${f[key] === o}">${o}</button>`).join('')
+  const draft = {};
+  Object.keys(FILTERS).forEach((k) => { draft[k] = f[k]; });
+  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 심사 완료 선생님이 생기기 전에는 필터에 보여주지 않는다 */
+  const anyVerified = PARTNERS.some((p) => !isPartnerReviewing(p));
+  const visKeys = Object.keys(FILTERS).filter((k) => anyVerified || (k !== 'gender' && k !== 'career'));
+  if (!anyVerified) { draft.gender = '전체'; draft.career = '전체'; }
+  const groups = visKeys.map((key) => `<div class="fgroup"><p class="flabel">${FILTERS[key].label}</p><div class="opts">`
+    + FILTERS[key].options.map((o) => `<button class="chip" type="button" data-fkey="${key}" data-fval="${o}" aria-pressed="${draft[key] === o}">${o}</button>`).join('')
     + '</div></div>').join('');
   openSheet('필터', groups + '<button class="btn" type="button" id="filterApply">선생님 보기</button>'
     + '<button class="btn line" type="button" id="filterReset" style="margin-top:9px">필터 초기화</button>');
   bodyEl.querySelectorAll('[data-fkey]').forEach((c) => c.addEventListener('click', () => {
-    ctx.state.find[c.dataset.fkey] = c.dataset.fval;
+    draft[c.dataset.fkey] = c.dataset.fval;
     bodyEl.querySelectorAll(`[data-fkey="${c.dataset.fkey}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
   }));
-  bodyEl.querySelector('#filterApply').addEventListener('click', () => { ctx.save(); closeSheet(); ctx.rerender(); });
+  bodyEl.querySelector('#filterApply').addEventListener('click', () => {
+    visKeys.forEach((k) => { ctx.state.find[k] = draft[k]; });
+    ctx.state.find.showAll = false;
+    ctx.save(); closeSheet(); ctx.rerender();
+  });
   bodyEl.querySelector('#filterReset').addEventListener('click', () => {
-    Object.keys(FILTERS).forEach((k) => { ctx.state.find[k] = '전체'; });
+    visKeys.forEach((k) => { ctx.state.find[k] = '전체'; });
+    ctx.state.find.showAll = false;
     ctx.save();
     closeSheet(); ctx.rerender();
   });
@@ -3368,20 +3466,29 @@ function openFilter(ctx) {
 function openSort(ctx) {
   openSheet('정렬 기준', '<div class="fgroup"><div class="opts" id="sortOpts">'
     + SORTS.map((s) => `<button class="chip" type="button" data-sort="${s.id}" aria-pressed="${ctx.state.find.sort === s.id}">${s.label}</button>`).join('')
-    + '</div></div>');
+    + '</div></div><p class="sort-geo-note" id="sortGeoNote" hidden>거리순은 내 위치가 있어야 정렬돼요. 위치 권한을 허용하면 가까운 지역 순으로 보여드려요.</p>');
+  const geoNote = bodyEl.querySelector('#sortGeoNote');
   bodyEl.querySelectorAll('[data-sort]').forEach((c) => c.addEventListener('click', () => {
     const s = c.dataset.sort;
-    /* v173 — 위치가 없는데 '거리순'을 고르면 아무 반응이 없던 문제: 위치 확인을 바로 요청하고, 허용되면 거리순으로 정렬한다 */
+    /* v173 — 위치가 없는데 '거리순'을 고르면 아무 반응이 없던 문제: 위치 확인을 바로 요청하고, 허용되면 거리순으로 정렬한다
+       v182 — 거부·미지원이면 시트가 그대로 남았는데 아무 안내도 없이 막히지 않도록 시트 안에 이유와 다음 행동을 적는다 */
     const g = ctx.state.gps;
     if (s === 'distance' && !(g && (g.lat || g.lng))) {
-      if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
+      if (!navigator.geolocation) {
+        if (geoNote) { geoNote.hidden = false; geoNote.textContent = '이 기기에서는 위치를 사용할 수 없어요. 가나다순이나 추천순을 골라 주세요.'; }
+        ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return;
+      }
+      if (geoNote) { geoNote.hidden = false; geoNote.textContent = '내 위치를 확인하고 있어요…'; }
       ctx.toast('내 위치를 확인하고 있어요');
       navigator.geolocation.getCurrentPosition((pos) => {
         ctx.state.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
         ctx.state.find.sort = 'distance';
         ctx.save(); closeSheet(); ctx.rerender();
         ctx.toast('가까운 지역 순으로 정렬했어요');
-      }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
+      }, () => {
+        if (geoNote) { geoNote.hidden = false; geoNote.textContent = '위치 권한이 꺼져 있어 거리순으로 정렬하지 못했어요. 기기 설정에서 위치 권한을 허용하거나 다른 정렬을 골라 주세요.'; }
+        ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요');
+      }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       return;
     }
     ctx.state.find.sort = s; ctx.save(); closeSheet(); ctx.rerender();
@@ -3467,7 +3574,7 @@ function openTerms(ctx) {
   const PAGES = 'pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
-    + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 컨디션(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
+    + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
     + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
     + `<div class="card rows" style="margin-top:6px">`
     + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
@@ -3698,7 +3805,8 @@ function openProfileEdit(ctx) {
     + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
     + `<div class="field" id="fPfGPhone"><label for="epGPhone">가족 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
     + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${(pf.email || '').replace(/"/g, '&quot;')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
-    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err">주소를 6자 이상 입력해 주세요</p></div>`
+    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err" id="epAddrErr">주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.</p></div>`
+    + '<p class="mini-note" id="epAddrWarn" style="margin:-8px 0 10px" hidden></p>'
     + '<p class="notice" style="margin-bottom:14px">휴대폰 번호는 로그인 번호예요. 바꾸려면 로그아웃 후 새 번호로 인증해 주세요.</p>'
     + '<button class="btn" type="button" id="epSave">저장</button>');
   const v = (id) => String(bodyEl.querySelector('#' + id).value || '').trim();
@@ -3712,8 +3820,13 @@ function openProfileEdit(ctx) {
     const okName = name.length >= 2;
     const okG = !v('epGPhone') || /^01[0-9]\d{8,9}$/.test(gphone);
     const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const okAddr = !addr || addr.length >= 6;
+    const ac = addrCheck(addr);
+    const okAddr = !addr || ac.ok;
     bad('fPfName', !okName); bad('fPfGPhone', !okG); bad('fPfEmail', !okEmail); bad('fPfAddr', !okAddr);
+    const pw = bodyEl.querySelector('#epAddrWarn');
+    if (pw) { pw.textContent = ac.warn || ''; pw.hidden = !ac.warn; }
+    const ae = bodyEl.querySelector('#epAddrErr');
+    if (ae) ae.textContent = ac.err || "주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.";
     if (!okName || !okG || !okEmail || !okAddr) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
     ctx.state.profile = { name, guardianName: gname, guardianPhone: gphone ? normPhone(gphone) : '', email, addr };
     ctx.state.profileName = name;
@@ -3750,6 +3863,16 @@ function loginBlocked(ctx, what) {
 }
 
 /* ---------- 내 주소 관리 ---------- */
+/* v182 — 주소 안내: 형식이 이상하면 이유를 적어 막고, 방문 가능 지역 밖이면 막지 않되 안내를 남긴다 */
+function addrCheck(addr) {
+  const a = String(addr || '').trim();
+  if (!a) return { ok: true, err: '', warn: '' };
+  const structOk = a.length >= 6 && /[가-힣]/.test(a) && /(시|군|구|로|길|동|읍|면|리)/.test(a);
+  if (!structOk) return { ok: false, err: "주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요(예: 고양시 일산동구 중앙로 1080 101동 202호).", warn: '' };
+  const inArea = /(고양|일산|파주|덕양|탄현|교하|운정|금촌|문산|조리|법원|광탄|비전|백석|마두|장항|주엽|대화|정발산|중산|풍산|고봉)/.test(a);
+  return { ok: true, err: '', warn: inArea ? '' : '현재 방문 가능 지역은 일산동구·파주예요. 그 밖의 주소는 상담 후 방문 가능 여부를 안내해요.' };
+}
+
 function openAddresses(ctx) {
   if (loginBlocked(ctx, '내 주소 관리')) return;
   const pf = ctx.state.profile || {};
@@ -3763,7 +3886,7 @@ function openAddresses(ctx) {
     (cards || '<p class="sheet-lead">저장한 주소가 없어요. 자주 가는 방문 주소를 저장해 두면 예약할 때 바로 불러와요.</p>')
     + '<div class="card" style="padding:16px;margin-top:12px"><p class="flabel" style="margin-bottom:8px">주소 추가</p>'
     + '<div class="field" style="margin-bottom:10px"><label for="adLabel">이름</label><input id="adLabel" type="text" placeholder="예) 집, 부모님 댁" value=""></div>'
-    + '<div class="field" id="fAdAddr" style="margin-bottom:10px"><label for="adAddr">주소</label><input id="adAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080 101동 202호"><p class="err">주소를 6자 이상 입력해 주세요</p></div>'
+    + '<div class="field" id="fAdAddr" style="margin-bottom:10px"><label for="adAddr">주소</label><input id="adAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080 101동 202호"><p class="err">주소를 확인해 주세요. \'시·구·도로명·동·호수\'까지 적어 주세요.</p><p class="mini-note" id="adAddrWarn" hidden></p></div>'
     + '<button class="btn" type="button" id="adAdd">주소 저장</button></div>'
     + '<p class="notice" style="margin-top:12px">주소는 이 기기에만 저장되고 예약할 때 불러와요.</p>');
   const refresh = () => { ctx.save(); openAddresses(ctx); };
@@ -3781,12 +3904,16 @@ function openAddresses(ctx) {
   bodyEl.querySelector('#adAdd').addEventListener('click', () => {
     const label = String(bodyEl.querySelector('#adLabel').value || '').trim() || '방문 주소';
     const addr = String(bodyEl.querySelector('#adAddr').value || '').trim();
-    const ok = addr.length >= 6;
+    const chk = addrCheck(addr);
+    /* v182 — 잘못된 주소(글자·도로명 없음 등)는 이유를 보여 주고, 방문 가능 지역 밖 주소는 안내와 함께 저장 */
+    const ok = !!addr && chk.ok;
     bodyEl.querySelector('#fAdAddr').classList.toggle('invalid', !ok);
-    if (!ok) return;
+    const we = bodyEl.querySelector('#adAddrWarn');
+    if (we) { we.textContent = ok ? (chk.warn || '') : ''; we.hidden = !(ok && chk.warn); }
+    if (!ok) { if (!addr) ctx.toast('주소를 입력해 주세요'); return; }
     list.unshift({ id: 'addr-' + Date.now(), label: label.slice(0, 20), addr: addr.slice(0, 120) });
     if (!ctx.state.profile.addr) ctx.state.profile = Object.assign({}, ctx.state.profile, { addr });
-    ctx.toast('주소를 저장했어요'); refresh();
+    ctx.toast(chk.warn ? '주소를 저장했어요. 서비스 지역 밖이라 상담 후 방문 가능 여부를 안내해요' : '주소를 저장했어요'); refresh();
   });
 }
 
@@ -3799,7 +3926,8 @@ function openNotiSet(ctx) {
     '<p class="sheet-lead">앱 안 알림함에 쌓이는 안내를 골라요. 운영 공지와 예약·안전 안내는 꺼도 남아요.</p>'
     + `<div class="card set-list">${rows}</div>`
     + '<p class="notice" style="margin-top:12px">문자·알림톡 발송은 예약·문의 화면에서 동의하신 경우에만 이뤄져요.</p>'
-    + '<button class="btn soft" type="button" id="notisetOpen" style="margin-top:12px">알림함 보기</button>');
+    + '<button class="btn " type="button" id="notisetDone" style="margin-top:12px">완료</button>'
+    + '<button class="btn line" type="button" id="notisetOpen" style="margin-top:9px">알림함 보기</button>');
   bodyEl.querySelectorAll('[data-npref]').forEach((sw) => sw.addEventListener('click', () => {
     const id = sw.dataset.npref;
     prefs[id] = !prefs[id];
@@ -3807,6 +3935,8 @@ function openNotiSet(ctx) {
     ctx.save();
     ctx.toast(`${NOTIF_PREFS.find((p) => p.id === id).label}을 ${prefs[id] ? '켰어요' : '껐어요'}`);
   }));
+  const doneBtn = bodyEl.querySelector('#notisetDone');
+  if (doneBtn) doneBtn.addEventListener('click', () => { closeSheet(); ctx.rerender(); });
   bodyEl.querySelector('#notisetOpen').addEventListener('click', () => openNotifs(ctx));
 }
 
@@ -3834,8 +3964,8 @@ function openNotifs(ctx) {
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
   openSheet('알림함',
-    (live ? `<p class="menu-head" style="margin:2px 4px 10px">내 소식</p>${live}` : '<p class="sheet-lead">새 알림이 없어요. 예약 상태가 바뀌면 이곳에 알려드려요.</p>')
-    + `<p class="menu-head" style="margin:18px 4px 10px">상시 안내</p><div class="card">${always}</div>`
+    (live ? `<p class="menu-head" style="margin:2px 4px 10px">내 소식</p>${live}` : '<p class="sheet-lead">아직 새 알림이 없어요. 예약 상태가 바뀌면 이곳에 알려드려요.</p>')
+    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
     + '<button class="btn soft" type="button" id="notiSetBtn" style="margin-top:12px">알림 설정 바꾸기</button>');
   bodyEl.querySelectorAll('[data-noti-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.notiAct;
@@ -3875,13 +4005,13 @@ function reportData(ctx) {
   const assessments = recs.filter((r) => r.kind === 'assessment').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   const journals = recs.filter((r) => r.kind === 'journal');
   const latest = assessments.length ? assessments[assessments.length - 1] : null;
-  /* v168 · 사용자가 기록한 오늘의 컨디션(1~5)과 최근 컨디션 기록 — 보호자 리포트·공유·인쇄에 실제 값으로 반영 */
+  /* v168 · 사용자가 기록한 오늘의 통증(1~5)과 최근 기록 — 보호자 리포트·공유·인쇄에 실제 값으로 반영 */
   const todayIso = store.isoToday();
   const todayCond = (t.todayPain && t.todayPain.date === todayIso && t.todayPain.pain != null)
     ? { date: t.todayPain.date, pain: Number(t.todayPain.pain), memo: String(t.todayPain.memo || '') } : null;
   const condHist = (t.history || []).filter((h) => h && h.kind === 'condition' && h.value).slice(0, 5);
   if (todayCond && !condHist.some((h) => String(h.at || '').slice(0, 10) === todayIso)) {
-    condHist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${todayCond.pain}/5`, memo: todayCond.memo, at: new Date().toISOString() });
+    condHist.unshift({ kind: 'condition', label: '오늘의 통증', value: `${todayCond.pain}/5`, memo: todayCond.memo, at: new Date().toISOString() });
   }
   const condText = todayCond ? `${todayCond.pain}/5${todayCond.memo ? ' · ' + todayCond.memo : ''}` : (condHist.length ? `${condHist[0].value}${condHist[0].memo ? ' · ' + condHist[0].memo : ''}` : '');
   const condHistText = condHist.length
@@ -3926,10 +4056,21 @@ function copyShareText180(ctx, text, okMsg) {
   } catch (e) {}
   done(legacy());
 }
+/* v182 — 상세·완료·알림 문구 등 다른 화면의 복사도 같은 방식(대체 복사·정직한 성공 안내)으로 통일 */
+function copyText(ctx, text, okMsg) {
+  if (text == null || !String(text).trim()) return;
+  copyShareText180(ctx, String(text), okMsg || '복사했어요');
+}
 function openReport(ctx) {
   if (loginBlocked(ctx, '보호자 리포트 · 기록 공유')) return;
   const d = reportData(ctx);
-  const hasAny = !!(d.bookings.length || d.done.length || d.pass || d.self || d.condText || d.selfLogTodayText || d.selfLogRecentText || d.condHistText || d.journals.length || d.assessments.length || d.latest || Object.keys(ctx.state.selfLogs || {}).length);
+  /* v182 — 취소된 예약·내용 없는 기록만 있을 때는 공유할 기록이 없는 것으로 본다(빈 리포트 공유 방지) */
+  const liveBookings = d.bookings.filter((b) => b && b.status !== 'canceled');
+  const hasSelfLog = Object.keys(ctx.state.selfLogs || {}).some((k) => {
+    const log = ctx.state.selfLogs[k];
+    return !!(log && (log.discomfort != null || log.motion || String(log.memo || '').trim()));
+  });
+  const hasAny = !!(liveBookings.length || d.done.length || d.pass || d.self || d.condText || d.selfLogTodayText || d.selfLogRecentText || d.condHistText || d.journals.length || d.assessments.length || d.latest || hasSelfLog);
   if (!hasAny) {
     /* v180 — 기록이 없을 때는 0건 요약 대신 빈 상태 안내만 보여준다(공유·인쇄 버튼 없음) */
     openSheet('보호자 리포트',
@@ -3943,44 +4084,45 @@ function openReport(ctx) {
     return;
   }
   const rows = [
-    ['예약', `${d.bookings.filter((b) => b && b.status !== 'canceled').length}건`],
+    ['예약', `${liveBookings.length}건`],
     ['방문 완료', `${d.done.length}건`],
     ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
     ['자가 측정', d.self || '측정 전'],
-    ['오늘의 컨디션', d.condText ? escHtml(d.condText) : '기록 없음'],
-    ['오늘의 몸 상태 (불편감 0~10)', d.selfLogTodayText ? escHtml(d.selfLogTodayText) : '기록 없음'],
-    ['최근 몸 상태 기록', d.selfLogRecentText ? escHtml(d.selfLogRecentText) : '기록 없음'],
-    ['최근 컨디션 기록', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
+    ['오늘의 통증 (1~5)', d.condText ? escHtml(d.condText) : '기록 없음'],
+    ['오늘의 몸 상태 · 불편감 (0~10)', d.selfLogTodayText ? escHtml(d.selfLogTodayText) : '기록 없음'],
+    ['최근 몸 상태 기록 (0~10)', d.selfLogRecentText ? escHtml(d.selfLogRecentText) : '기록 없음'],
+    ['최근 오늘의 통증 기록 (1~5)', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
-    ['최근 컨디션 체크', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
+    ['최근 컨디션 체크 (0~10)', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
-  const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
+  const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${liveBookings.length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
-  if (d.condText) lines.push(`· 오늘의 컨디션 ${d.condText}`);
-  if (d.selfLogTodayText) lines.push(`· 오늘의 몸 상태 ${d.selfLogTodayText}`);
-  if (d.selfLogRecentText) lines.push(`· 최근 몸 상태 기록 ${d.selfLogRecentText}`);
-  if (d.condHistText) lines.push(`· 최근 컨디션 기록 ${d.condHistText}`);
+  if (d.condText) lines.push(`· 오늘의 통증(1~5) ${d.condText}`);
+  if (d.selfLogTodayText) lines.push(`· 오늘의 몸 상태 · 불편감(0~10) ${d.selfLogTodayText}`);
+  if (d.selfLogRecentText) lines.push(`· 최근 몸 상태 기록(0~10) ${d.selfLogRecentText}`);
+  if (d.condHistText) lines.push(`· 최근 오늘의 통증 기록(1~5) ${d.condHistText}`);
   if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
-  if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
+  if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크(0~10) 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
   openSheet('보호자 리포트',
-    '<p class="sheet-lead">실제 예약·이용권·자가 측정과 선생님이 남긴 방문 운동 일지·컨디션 기록만 정리했어요. 가짜 기록은 넣지 않아요.</p>'
+    '<p class="sheet-lead">실제 예약·이용권·자가 측정과 선생님이 남긴 방문 운동 일지·컨디션 체크만 정리했어요. 가짜 기록은 넣지 않아요.</p>'
     + `<div class="card rows">${rows}</div>`
-    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">가족에게 공유하기</button>'
+    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">가족에게 보낼 요약 복사하기</button>'
+    + '<p class="mini-note" style="margin-top:8px">공유 버튼은 요약 문구를 복사해요. 복사한 내용을 카카오톡·문자에 붙여넣어 가족에게 보내세요.</p>'
     + '<button class="btn soft" type="button" id="recPrintBtn" style="margin-top:9px">인쇄 · PDF 저장</button>');
   bodyEl.querySelector('#recShareBtn').addEventListener('click', () => {
     const text = lines.join('\n');
-    copyShareText180(ctx, text, '요약을 복사했어요. 가족에게 붙여넣어 보내세요');
+    copyShareText180(ctx, text, '요약을 복사했어요. 카카오톡·문자에 붙여넣어 가족에게 보내세요');
   });
   bodyEl.querySelector('#recPrintBtn').addEventListener('click', () => {
     const u = ctx.user();
     const jrows = d.journals.slice(0, 8).map((j) => `<tr><th>${escHtml(String(j.visitDate || j.date || '').slice(0, 10))}</th><td>통증 ${j.pain ?? '-'}/5 · 컨디션 ${j.condition ?? '-'}/5${j.note ? ' · ' + escHtml(j.note) : ''}</td></tr>`).join('');
     const arows = d.assessments.map((r) => `<tr><th>${r.phase === 'eval' ? '첫 컨디션 체크' : `컨디션 체크 ${r.round || ''}회`} (${escHtml(String(r.date || r.at || '').slice(0, 10))})</th><td>통증 ${r.scores.pain ?? '-'} · 움직임 ${r.scores.motion ?? '-'} · 균형 ${r.scores.balance ?? '-'} · 일상동작 ${r.scores.adl ?? '-'} (0~10)</td></tr>`).join('');
     printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
-      + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
-      + ((d.condText || d.condHistText) ? `<h2>오늘의 컨디션 · 최근 컨디션 기록</h2><table><tr><th>오늘의 컨디션 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 컨디션 기록</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
-      + ((d.selfLogTodayText || d.selfLogRecent.length) ? `<h2>몸 상태 기록 (불편감 0~10 · 움직임 범위)</h2><table><tr><th>오늘의 몸 상태</th><td>${escHtml(d.selfLogTodayText || '기록 없음')}${d.todayLog && d.todayLog.memo ? ' · ' + escHtml(d.todayLog.memo) : ''}</td></tr>${d.selfLogRecent.filter((x) => x.text).map((x) => `<tr><th>${escHtml(x.date)}</th><td>${escHtml(x.text)}${x.memo ? ' · ' + escHtml(x.memo) : ''}</td></tr>`).join('')}</table>` : '')
-      + (arows ? `<h2>컨디션 체크 기록</h2><table>${arows}</table>` : '')
-      + (jrows ? `<h2>방문 운동 일지</h2><table>${jrows}</table>` : '')
+      + `<p>예약 ${liveBookings.length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
+      + ((d.condText || d.condHistText) ? `<h2>오늘의 통증 (1~5) · 최근 기록</h2><table><tr><th>오늘의 통증 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 오늘의 통증 기록 (1~5)</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
+      + ((d.selfLogTodayText || d.selfLogRecent.length) ? `<h2>몸 상태 기록 (불편감 0~10 · 움직임 범위)</h2><table><tr><th>오늘의 몸 상태 · 불편감 (0~10)</th><td>${escHtml(d.selfLogTodayText || '기록 없음')}${d.todayLog && d.todayLog.memo ? ' · ' + escHtml(d.todayLog.memo) : ''}</td></tr>${d.selfLogRecent.filter((x) => x.text).map((x) => `<tr><th>${escHtml(x.date)}</th><td>${escHtml(x.text)}${x.memo ? ' · ' + escHtml(x.memo) : ''}</td></tr>`).join('')}</table>` : '')
+      + (arows ? `<h2>컨디션 체크 기록 (0~10)</h2><table>${arows}</table>` : '')
+      + (jrows ? `<h2>방문 운동 일지 (통증·컨디션 5점 기준)</h2><table>${jrows}</table>` : '')
       + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);
   });
 }
@@ -4046,6 +4188,7 @@ function openFallCheck(ctx) {
      로그인하면 기록에 남는다고 안내한다 — 첫 방문 전 '로그인 장벽'(자가측정 로그인 마찰) 해소 */
   const guest = !ctx.user().loggedIn;
   let step = 0; let score = 0;
+  const answers = [];
   const draw = () => {
     if (step >= FALL_Q.length) {
       const lv = FALL_LEVELS.find((l) => score <= l.max);
@@ -4067,7 +4210,7 @@ function openFallCheck(ctx) {
       bodyEl.querySelector('#fallBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
       const fl = bodyEl.querySelector('#fallLogin');
       if (fl) fl.addEventListener('click', () => { closeSheet(); ctx.openAuth({ intent: 'login' }); });
-      bodyEl.querySelector('#fallAgain').addEventListener('click', () => { step = 0; score = 0; draw(); });
+      bodyEl.querySelector('#fallAgain').addEventListener('click', () => { step = 0; score = 0; answers.length = 0; draw(); });
       if (!guest) ctx.rerender();
       return;
     }
@@ -4079,10 +4222,20 @@ function openFallCheck(ctx) {
       + `<div class="quiz-bar"><i style="width:${(step / FALL_Q.length) * 100}%"></i></div>`
       + `<p class="quiz-q">${item.q}</p>`
       + '<div class="quiz-opts" style="margin-top:20px">'
-      + item.opts.map((o, i) => `<button type="button" data-opt="${i}">${o[0]}</button>`).join('') + '</div>');
+      + item.opts.map((o, i) => `<button type="button" data-opt="${i}">${o[0]}</button>`).join('') + '</div>'
+      /* v182 — 잘못 골랐을 때 앞 질문으로 돌아갈 수 있게 '이전 질문' 버튼(점수도 되돌린다) */
+      + (step > 0 ? '<button class="btn line" type="button" id="fallBack" style="margin-top:12px">← 이전 질문</button>' : ''));
     bodyEl.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => {
-      score += item.opts[Number(b.dataset.opt)][1]; step += 1; draw();
+      const add = item.opts[Number(b.dataset.opt)][1];
+      answers.push(add); score += add; step += 1; draw();
     }));
+    const back = bodyEl.querySelector('#fallBack');
+    if (back) back.addEventListener('click', () => {
+      step -= 1;
+      const last = answers.pop();
+      if (last != null) score -= last;
+      draw();
+    });
   };
   draw();
 }
@@ -4092,8 +4245,8 @@ function openChairCheck(ctx) {
   /* v181 — 게스트도 로그인 없이 측정. 결과는 계정에 저장하지 않는다 */
   const guest = !ctx.user().loggedIn;
   openSheet('30초 의자 일어나기',
-    `<p class="sheet-lead">${CHAIR.guide}</p>`
-    + '<div class="counter-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#EEF2F8" stroke-width="9"/>'
+    `<p class="sheet-lead" id="chairGuide">${CHAIR.guide}</p>`
+    + '<div class="counter-ring" id="chairTapArea" role="button" tabindex="0" aria-label="일어났다 앉을 때마다 눌러 횟수 세기"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#EEF2F8" stroke-width="9"/>'
     + '<circle id="chairRing" cx="60" cy="60" r="54" fill="none" stroke="#1B64DA" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>'
     + '<div class="num"><b id="chairCount">0</b><span id="chairTime">준비되면 시작을 누르세요</span></div></div>'
     /* v173 — 측정 시작 버튼 바로 위에 안전 안내 한 줄 */
@@ -4101,10 +4254,19 @@ function openChairCheck(ctx) {
     + '<button class="tap-btn" type="button" id="chairBtn">측정 시작하기</button><div id="chairResult"></div>');
   let count = 0; let left = CHAIR.seconds; let running = false;
   const btn = bodyEl.querySelector('#chairBtn');
+  const tapArea = bodyEl.querySelector('#chairTapArea');
+  const addCount = () => {
+    if (!running) return;
+    count += 1;
+    bodyEl.querySelector('#chairCount').textContent = String(count);
+    if (btn) btn.textContent = `일어날 때마다 누르세요 (${count}회)`;
+  };
   btn.addEventListener('click', () => {
     if (!running && left === CHAIR.seconds) {
       running = true;
-      btn.textContent = '일어날 때마다 눌러 주세요';
+      btn.textContent = '일어날 때마다 누르세요 (0회)';
+      const guide = bodyEl.querySelector('#chairGuide');
+      if (guide) guide.innerHTML = '한 손으로 화면을 누르며 횟수를 세요. 30초 동안 일어났다 앉을 때마다 버튼이나 위 원을 누르면 숫자가 올라가요. 힘들거나 아프면 바로 멈추세요.';
       bodyEl.querySelector('#chairTime').textContent = `남은 시간 ${CHAIR.seconds}초`;
       timer = setInterval(() => {
         left -= 1;
@@ -4141,6 +4303,7 @@ function openChairCheck(ctx) {
       bodyEl.querySelector('#chairCount').textContent = String(count);
     }
   });
+  if (tapArea) tapArea.addEventListener('click', addCount);
 }
 
 /* ==========================================================================
@@ -4827,19 +4990,19 @@ function openNotifPreview(ctx) {
   }));
 }
 
-/* ---------- 전화 예약 요청 (D21 · 콜백 큐 — 이 기기 저장) ---------- */
+/* ---------- 전화 문의 남기기 (D21 · 콜백 큐 — 이 기기 저장) ---------- */
 function openCallback(ctx) {
   const u = ctx.user();
   /* v180 — 게스트에게는 이전 계정의 전화 예약 요청 목록을 보여주지 않는다 */
   const list = u.loggedIn ? (ctx.state.callbacks || (ctx.state.callbacks = [])) : [];
-  openSheet('전화 예약 요청',
-    '<p class="sheet-lead">통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 대표님 문의함으로 전달돼요.</p>'
+  openSheet('전화 문의 남기기',
+    '<p class="sheet-lead">전화 상담은 운영하지 않고, 통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 대표님 문의함으로 전달돼요.</p>'
     + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`
     + `<div class="field"><label for="cbPhone">휴대폰 번호</label><input id="cbPhone" type="tel" inputmode="numeric" value="${u.loggedIn ? fmtPhone(u.phone) : ''}" placeholder="010-0000-0000"></div>`
     + `<div class="field"><label for="cbTime">통화 희망 시간</label><select id="cbTime">${INQ_TIMES.map((t) => `<option>${t}</option>`).join('')}</select></div>`
     /* v173 — 전화 예약 요청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="cbAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>전화 안내를 위한 개인정보(이름·번호) 수집·이용에 동의해요<small>통화 안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="cbSubmit">전화 예약 요청 남기기</button>'
+    + '<button class="btn" type="button" id="cbSubmit">전화 문의 남기기</button>'
     + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size:.82rem;color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
   let cbAgreed = false;
   let cbBusy = false;
@@ -4865,13 +5028,13 @@ function openCallback(ctx) {
     const btn = bodyEl.querySelector('#cbSubmit');
     if (btn) { btn.disabled = true; btn.textContent = '보내는 중…'; }
     api.intakeBooking({
-      name: name.slice(0, 40), phone, region: '', symptoms: `[전화 예약 요청] ${time}`.slice(0, 200),
-      wishTime: time, passId: 'consult', passName: '전화 예약 요청', field: '전화 예약 요청',
-      note: `${time} 통화 희망 · 전화 예약 요청`, localNo: '', source: 'callback',
+      name: name.slice(0, 40), phone, region: '', symptoms: `[전화 문의] ${time}`.slice(0, 200),
+      wishTime: time, passId: 'consult', passName: '전화 문의', field: '전화 문의',
+      note: `${time} 통화 희망 · 전화 문의 남기기`, localNo: '', source: 'callback',
     }).then((d) => {
       cbBusy = false;
       saveLocal((d && d.id) || '');
-      closeSheet(); ctx.toast('전화 예약 요청을 남겼어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('전화 문의를 남겼어요. 대표님이 확인 후 전화드려요');
       ctx.rerender();
     }).catch(() => {
       cbBusy = false;
@@ -4899,7 +5062,8 @@ function openConsentSheet(ctx) {
     + `<button class="agree consent-all" type="button" id="consentAll" aria-pressed="false" style="margin:6px 0 4px;width:100%"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span><b style="font-size:.92rem;color:var(--navy)" id="consentAllLabel">모두 동의</b><small>필수 3항목 · 선택 2항목을 한 번에 고르기</small></span></button>`
     + items + `</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
-    + `<button class="btn" type="button" id="consentSave" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '동의하고 저장'}</button>`
+    + `<button class="btn" type="button" id="consentSave" aria-disabled="${cur.at ? 'false' : 'true'}" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '동의하고 저장'}</button>`
+    + `<p class="consent-err" id="consentErr" role="alert" hidden></p>`
     + `<p class="mini-note" id="consentHint" style="margin-top:6px"></p>`
     + '<p class="notice" style="margin-top:10px">이 동의서는 진단·처방·치료를 위한 문서가 아니며, 방문재활 서비스의 범위와 개인정보 처리 방법을 안내합니다.</p>');
   /* v176 — '모두 동의' 버튼: 누르면 필수·선택 5항목을 한 번에 켜고, 이미 모두 켜져 있으면 '모두 동의됨'으로 표시.
@@ -4918,9 +5082,12 @@ function openConsentSheet(ctx) {
       const lb = bodyEl.querySelector('#consentAllLabel');
       if (lb) lb.textContent = allOn ? '모두 동의됨' : '모두 동의';
     }
-    /* 처음 동의(철회 아닌 경우)에는 필수 3항목이 모두 체크돼야 저장할 수 있다 */
+    /* 처음 동의(철회 아닌 경우)에는 필수 3항목이 모두 체크돼야 저장할 수 있다.
+       v182 — disabled 대신 aria-disabled 로 '비활성처럼' 보이게 두고, 누르면 무엇이 빠졌는지 오류를 보여 준다(오류가 안 보이던 것 수정) */
     const canSave = !!cur.at || requiredOk;
-    if (consentSaveBtn) { consentSaveBtn.disabled = !canSave; consentSaveBtn.setAttribute('aria-disabled', String(!canSave)); }
+    if (consentSaveBtn) { consentSaveBtn.removeAttribute('disabled'); consentSaveBtn.setAttribute('aria-disabled', String(!canSave)); }
+    const errEl = bodyEl.querySelector('#consentErr');
+    if (errEl && canSave) { errEl.hidden = true; errEl.textContent = ''; }
     if (consentHintEl) consentHintEl.textContent = requiredOk ? (allOn ? '필수·선택 항목에 모두 동의했어요' : '필수 항목에 동의했어요') : '필수 항목 3개에 동의하면 저장할 수 있어요';
   };
   if (consentAllBtn) consentAllBtn.addEventListener('click', () => {
@@ -4938,7 +5105,13 @@ function openConsentSheet(ctx) {
     /* v174 — 이미 동의한 적이 있으면 필수 항목을 해제해 철회하는 것도 저장한다(철회는 언제든 가능, 예약은 다시 동의해야 열림) */
     const withdrawing = !!cur.at && missing.length > 0;
     const changed = !!cur.at && CONSENT_ITEMS.some((it) => !!agreed[it.key] !== !!next[it.key]);
-    if (missing.length && !cur.at) { ctx.toast(`필수 항목에 동의해 주세요: ${missing[0].title}`); return; }
+    if (missing.length && !cur.at) {
+      const errEl = bodyEl.querySelector('#consentErr');
+      const msg = `필수 항목에 아직 동의하지 않았어요: ${missing.map((it) => it.title).join(', ')}`;
+      if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+      ctx.toast(`필수 항목에 동의해 주세요: ${missing[0].title}`);
+      return;
+    }
     const at = new Date().toISOString();
     ctx.state.consentSheet = { agreed: next, at, withdrawn: withdrawing || undefined };
     appendConsent(ctx.state, 'visit_consent', { agreed: next, at, withdrawn: withdrawing || undefined });
@@ -4979,7 +5152,7 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, openSheet, closeSheet, openRegion, openNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, openSheet, closeSheet, openRegion, openNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('screens/home', (function() {
@@ -5132,6 +5305,7 @@ function html(ctx) {
     <div class="hero-dots" role="tablist" aria-label="홍보 슬라이드 선택">
       ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
     </div>
+    <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
@@ -5192,7 +5366,7 @@ function html(ctx) {
       </div>
       <div class="steps">
         <div class="step"><span class="n">평</span><div><b>평가 결과</b><p>움직임·근력·균형 상태와 목표가 첫 기록으로 남아요.</p></div></div>
-        <div class="step"><span class="n">회</span><div><b>회차 기록</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
+        <div class="step"><span class="n">회</span><div><b>방문 운동 일지</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
         <div class="step"><span class="n">리</span><div><b>보호자 리포트</b><p>재평가 결과와 변화를 가족이 한눈에 확인해요.</p></div></div>
       </div>
     </div>
@@ -5224,7 +5398,7 @@ function html(ctx) {
     <div class="sec">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
-        <p>모든 상품 유효기간 90일 · 방문 24시간 전 100% 환불</p>
+        <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
           <button class="price-row" type="button" data-act="book" data-plan="eval">
@@ -5233,11 +5407,11 @@ function html(ctx) {
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b></span>
+            <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="pack">
             <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P 적립</span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
         </div>
       </div>
@@ -5265,6 +5439,7 @@ function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
   try { if (window.__ttHeroCarousel) window.__ttHeroCarousel.autoplay = false; } catch (_) {}
+  try { delete window.__ttHeroPauseToggle; } catch (_) {}
 }
 function setupHeroCarousel(el, ctx) {
   const track = el.querySelector('#heroTrack');
@@ -5275,6 +5450,8 @@ function setupHeroCarousel(el, ctx) {
   if (!n) return;
   let idx = 0;
   let pausedUntil = 0;
+  let userPaused = false;
+  const pauseBtn = el.querySelector('#heroPause');
   let ignoreClickUntil = 0;
   let lockUntil = 0;
   let down = null;
@@ -5371,16 +5548,39 @@ function setupHeroCarousel(el, ctx) {
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };
   setActive(0);
-  if (!reduce) {
+  /* v182 — 자동 넘김을 멈추고 다시 시작할 수 있는 버튼(접근성: 자동 움직임 제어) */
+  const paintPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.hidden = !!reduce;
+    pauseBtn.setAttribute('aria-pressed', String(!!userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? '홍보 슬라이드 자동 넘김 다시 시작' : '홍보 슬라이드 자동 넘김 잠시 멈춤');
+    pauseBtn.innerHTML = icon(userPaused ? 'play' : 'pause', { size: 18, stroke: 2 });
+  };
+  const startTimer = () => {
+    if (reduce || userPaused) return;
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     heroTimer = setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || userPaused) return;
       if (Date.now() < pausedUntil) return;
       if (!document.body.contains(track)) { stopHeroCarousel(); return; }
       if (!track.clientWidth) return;
       go(idx + 1);
     }, HERO_INTERVAL);
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true }; } catch (_) {}
-  }
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false }; } catch (_) {}
+  };
+  window.__ttHeroPauseToggle = () => {
+    userPaused = !userPaused;
+    paintPause();
+    if (userPaused) {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true }; } catch (_) {}
+    } else {
+      pausedUntil = 0;
+      startTimer();
+    }
+  };
+  paintPause();
+  startTimer();
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
@@ -5397,6 +5597,7 @@ function mount(el, ctx) {
     else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
+    else if (act === 'heropause') { if (window.__ttHeroPauseToggle) window.__ttHeroPauseToggle(); }
     else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
@@ -5411,6 +5612,7 @@ function mount(el, ctx) {
       const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
       const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
       if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
+      ctx.state._findCondKeep = true; /* v182 — 홈에서 고른 분야로 들어가는 1회는 찾기 재진입 초기화를 건너뛴다 */
       ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {
@@ -5443,7 +5645,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -5483,14 +5685,16 @@ function filtered(ctx, override) {
   const f = Object.assign({}, ctx.state.find, override || {});
   const cond = normalizeCond(f.cond);
   let list = PARTNERS.slice();
-  if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id));
+  if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id) && !isPartnerReviewing(p));
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
   /* v176 — 이름·분야·태그·지역 + keywords(무릎·어깨 등) 정규화 매칭 — 추천 검색어 0건 방지 */
   if (q) list = list.filter((p) => matchPartner(p, q));
-  if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
-  if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
+  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 필터에 걸지 않는다(심사 완료 선생님이 생기기 전까지 성별·경력 필터는 숨김) */
+  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
+  if (verifiedAny && f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
+  if (verifiedAny && f.career !== '전체') list = list.filter((p) => p.career === f.career);
   if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
   if (f.time !== '전체') list = list.filter((p) => (p.times || []).includes(f.time));
   if (f.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
@@ -5501,11 +5705,22 @@ function filtered(ctx, override) {
   return { list, unverified: false };
 }
 
-function card(p, ctx, twoCol) {
-  const fav = ctx.state.favs.has(p.id);
+function card(p, ctx, twoCol, q) {
+  const reviewing = isPartnerReviewing(p);
+  const fav = !reviewing && ctx.state.favs.has(p.id);
   const sum = reviewSummaryOf(reviewsOf(ctx, p));
   const dist = f2(ctx, p);
-  const reviewing = isPartnerReviewing(p);
+  /* v182 — 검색어가 이름·분야·태그·지역이 아니라 증상·분야 키워드로 맞은 경우 그 근거를 카드에 한 줄 적는다 */
+  const why = (() => {
+    const qq = String(q || '').trim();
+    if (!qq) return '';
+    const toks = qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+    if (!toks.length) return '';
+    const basic = normalizeSearch(`${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')}`);
+    if (toks.every((t) => basic.includes(t))) return '';
+    const kwHit = (p.keywords || []).filter((k) => toks.some((t) => normalizeSearch(k).includes(t) || t.includes(normalizeSearch(k))));
+    return kwHit.length ? `<div class="search-why">검색어 '${esc(qq)}' 일치 · 증상·분야 키워드 ${kwHit.slice(0, 3).map(esc).join(', ')}</div>` : '';
+  })();
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
@@ -5515,8 +5730,11 @@ function card(p, ctx, twoCol) {
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
+        ${why}
       </div>
-      <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>
+      ${reviewing
+    ? `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
@@ -5532,8 +5750,9 @@ function html(ctx) {
   f.cond = normalizeCond(f.cond);
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
-  const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
-  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => f[k] !== '전체');
+  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
+  const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
+  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
   const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
   const recent = ctx.state.recentSearch || [];
   const qTrim = (f.q || '').trim();
@@ -5542,6 +5761,10 @@ function html(ctx) {
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
+  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
+  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
+    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
@@ -5585,12 +5808,13 @@ function html(ctx) {
     const afterReset = filtered(ctx, resetAll).list.length;
     const notifyRegionName = soonReg ? soonReg.label : '';
     listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
+      + (condId !== '전체' ? '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 탭에서 문의하기</button>' : '')
       + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
       + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '</div>';
   } else {
-    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol)).join('')}</div>`
+    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
       + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
   }
 
@@ -5619,6 +5843,7 @@ function html(ctx) {
     <div style="height:14px"></div>
     <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
@@ -5674,6 +5899,9 @@ function mount(el, ctx) {
     if (fav) {
       e.stopPropagation();
       const id = fav.dataset.fav;
+      const fp = PARTNERS.find((x) => x.id === id);
+      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다(찜 목록도 시드 데이터로 채우지 않는다) */
+      if (fp && isPartnerReviewing(fp)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
       if (ctx.state.favs.has(id)) { ctx.state.favs.delete(id); ctx.toast('찜을 해제했어요'); }
       else { ctx.state.favs.add(id); ctx.toast('찜한 선생님에 담았어요'); }
       ctx.save();
@@ -5730,7 +5958,17 @@ function mount(el, ctx) {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
         ctx.go(`detail/${act.dataset.id}`, { push: true });
+      } else if (a === 'toconsult') {
+        ctx.go('consult', { anchor: 'inquiry' });
       }
+      return;
+    }
+    const fclr = e.target.closest('[data-fclear]');
+    if (fclr) {
+      ctx.state.find[fclr.dataset.fclear] = '전체';
+      ctx.state.find.showAll = false;
+      ctx.save();
+      ctx.rerender();
       return;
     }
     const chip = e.target.closest('[data-region],[data-cond]');
@@ -5800,7 +6038,7 @@ function html(ctx, id) {
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
     <span class="ttl">선생님 소개</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="share" aria-label="공유">${icon('share', { size: 22, stroke: 2 })}</button>
+    <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
   <div class="detail-photo">
@@ -5838,6 +6076,17 @@ function html(ctx, id) {
     </div>
 
     <div class="sec">
+      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
+      ${revs.length
+    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
+      + revs.slice(0, 5).map(reviewCardHtml).join('')
+    : `<div class="rec-empty">
+        <h3>첫 방문 후기가 곧 쌓여요</h3>
+        <p>평가와 방문 운동 일지가 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
+      </div>`}
+    </div>
+
+    <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', reviewing ? `${p.areas.join(' · ')} (상담 후 안내)` : `${p.areas.join(' · ')} (바로 예약)`)}
@@ -5853,21 +6102,10 @@ function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
-        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 쌓여요')}
+        ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
       </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
-      ${revs.length
-    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
-      + revs.slice(0, 5).map(reviewCardHtml).join('')
-    : `<div class="rec-empty">
-        <h3>첫 방문 후기가 곧 쌓여요</h3>
-        <p>평가와 회차 기록이 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
-      </div>`}
     </div>
 
     <div class="sec">
@@ -5890,12 +6128,12 @@ function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
   const reviewing = isPartnerReviewing(p);
-  const fav0 = ctx.state.favs.has(p.id);
+  const fav0 = !reviewing && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
   /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta${reviewing ? ' is-two' : ''}">
-    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
+    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
@@ -5908,11 +6146,14 @@ function mount(el, ctx, id) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'fav') {
+      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다 */
+      if (isPartnerReviewing(p)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
       const on = !ctx.state.favs.has(p.id);
       if (on) ctx.state.favs.add(p.id); else ctx.state.favs.delete(p.id);
       ctx.save();
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', on ? '찜 해제' : '찜하기');
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
@@ -5936,9 +6177,10 @@ function mount(el, ctx, id) {
     if (!b) return;
     if (b.dataset.act === 'back') ctx.back('find');
     else if (b.dataset.act === 'share') {
-      const url = location.href;
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => ctx.toast('주소를 복사했어요')).catch(() => ctx.toast('주소를 복사하지 못했어요'));
-      else ctx.toast('주소를 복사하지 못했어요');
+      /* v182 — 다른 공유 버튼과 같은 방식(복사 실패 시 대체 복사, 실제 성공했을 때만 성공 안내)으로 통일 */
+      const text = `똑똑쌤 ${p.name} 선생님 소개\n${location.href}`;
+      if (ctx.sheets && ctx.sheets.copyText) ctx.sheets.copyText(ctx, text, '선생님 소개 주소를 복사했어요. 붙여넣어 보내 주세요');
+      else ctx.toast('선생님 소개 주소를 복사하지 못했어요');
     }
   });
 }
@@ -6902,7 +7144,10 @@ function html(ctx) {
   const fcat = ctx.state.faqCat || '전체';
   const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
   const fTokens = faqTokens(fq);
-  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens)));
+  /* v182 — FAQ는 항상 전체를 그려 두고(조건에 맞지 않는 것만 hidden) 검색어를 지웠을 때 사라졌던 질문이 돌아오게 한다 */
+  const faqVisible = (f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens));
+  const faqList = FAQ.slice();
+  const faqShownCount = faqList.filter(faqVisible).length;
   let chatBlock = '';
   if (ctx.chatOpen()) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
@@ -6917,12 +7162,15 @@ function html(ctx) {
     </button>`;
   } else {
     const requested = loggedInUser && r.status === 'requested';
+    const kg = ctx.user().kakaoGuest;
     chatBlock = `<div class="locked-card">
       <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
-      <h4>${requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요'}</h4>
-      <p>${requested
-    ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
-    : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.'}</p>
+      <h4>${kg ? '휴대폰 번호를 연결하면 선생님 채팅이 열려요' : (requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요')}</h4>
+      <p>${kg
+    ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.'
+    : (requested
+      ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
+      : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
       <div class="lk-btns">
         <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
         <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
@@ -6937,7 +7185,7 @@ function html(ctx) {
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
-        <button type="button" data-act="clear-teacher">해제</button>
+        <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
       </div>` : ''}
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">이름</label>
@@ -7019,11 +7267,11 @@ function html(ctx) {
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
       <div class="faq" id="faqList">
-        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
-        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqList.length ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
+        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
+        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
         ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
       </div>
     </div>
@@ -7055,19 +7303,21 @@ function mount(el, ctx) {
   const applyFaqFilter = () => {
     const q = (ctx.state.find && ctx.state.find.faqQ) || '';
     const tokens = faqTokens(q);
+    const cat = ctx.state.faqCat || '전체';
     const wrapEl = el.querySelector('#faqList');
     if (!wrapEl) return;
     let shown = 0;
     wrapEl.querySelectorAll('details').forEach((d) => {
       const idx = Number(d.dataset.faqI);
       const f = FAQ[idx];
-      const ok = !!f && (!tokens.length || faqMatches(f, tokens));
+      const ok = !!f && (cat === '전체' || f.cat === cat) && (!tokens.length || faqMatches(f, tokens));
       d.hidden = !ok;
       if (ok) shown += 1;
     });
     const empty = el.querySelector('#faqEmpty');
     if (empty) empty.hidden = shown > 0;
   };
+  applyFaqFilter();
   el.addEventListener('input', (e) => {
     if (e.target.id === 'faqQ') {
       ctx.state.find.faqQ = e.target.value;
@@ -7333,12 +7583,12 @@ function recordsSection(ctx) {
   const journals = recs.filter((r) => r.kind === 'journal').sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
   const goals = recs.filter((r) => r.kind === 'goal');
 
-  let head = '<div class="sec-head"><div><h3>선생님 기록</h3><p>방문 운동 일지 · 운동 가이드 · 컨디션 기록 · 목표</p></div>'
+  let head = '<div class="sec-head"><div><h3>선생님 기록</h3><p>방문 운동 일지 · 운동 가이드 · 컨디션 체크 · 목표</p></div>'
     + `<button class="more" type="button" data-act="recrefresh">${icon('refresh', { size: 15, stroke: 2 })}새로고침</button></div>`;
 
   if (!logged) {
     /* v167 — 게스트·미연결 카카오 잠금 문구를 한 기준으로 통일 */
-    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card"><span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span><h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인 후 선생님 기록을 볼 수 있어요'}</h4><p>선생님이 남긴 방문 운동 일지·컨디션 기록·운동 목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ''}</p><div class="lk-btns"><button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button></div></div></div>`;
+    return `<div class="sec records-srv" id="recordsServer">${head}<div class="locked-card"><span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span><h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인 후 선생님 기록을 볼 수 있어요'}</h4><p>선생님이 남긴 방문 운동 일지·컨디션 체크·운동 목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ''}</p><div class="lk-btns"><button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button></div></div></div>`;
   }
 
   let note = '';
@@ -7353,7 +7603,7 @@ function recordsSection(ctx) {
 
   if (!recs.length) {
     return `<div class="sec records-srv" id="recordsServer">${head}${note}`
-      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
+      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 방문 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
   }
 
   const items = [];
@@ -7410,7 +7660,7 @@ function recordsSection(ctx) {
     <div class="card rows" style="box-shadow:none;border:0;padding:0">
       <div class="row"><span class="k">방문 운동 일지</span><span class="v">${j28.length}회</span></div>
       <div class="row"><span class="k">컨디션 체크</span><span class="v">${a28.length}회</span></div>
-      <div class="row"><span class="k">평균 통증(운동 일지)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
+      <div class="row"><span class="k">평균 통증(운동 일지 · 5점 기준)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
     </div>
     <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'}</p>
   </div>`;
@@ -7444,7 +7694,7 @@ function todaySection(ctx) {
       <div class="check-list">${checkRows}</div>
     </div>
     <div class="card" style="padding:14px 16px;margin-top:10px">
-      <p class="menu-head" style="margin:0 0 8px">오늘의 컨디션 (1~5)</p>
+      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (1~5)</p>
       <div class="chips inline">${painBtns}</div>
       <div class="field" style="margin:10px 0 0"><label for="todayMemo">오늘 운동 메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="today-save" style="margin-top:8px">오늘 기록 저장</button>
@@ -7596,10 +7846,10 @@ function recordSampleHTML() {
   return `<div class="rec-sample" id="recSamplePreview" aria-label="기록 예시 미리보기">
     <span class="rs-tag">예시 미리보기 · 실제 기록 아님</span>
     <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.84rem;color:var(--navy)">방문 운동 일지</b><span style="font-size:.76rem;color:var(--faint)">예) 12.20 · 선생님</span></div>
-    <p>통증 2/5 · 컨디션 4/5</p>
+    <p>통증 2/5 · 컨디션 4/5 <span class="rs-scale">(운동 일지 5점 기준)</span></p>
     <p>보행 훈련 20분 · 균형 운동 10분<br>다음 목표 · 계단 오르내리기</p>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size:.84rem;color:var(--navy)">몸 상태 기록</b><span style="font-size:.76rem;color:var(--faint)">예) 오늘</span></div>
-    <p>불편감 3/10 · 움직임 조금 제한</p>
+    <p>불편감 3/10 <span class="rs-scale">(0~10)</span> · 움직임 조금 제한</p>
   </div>`;
 }
 
@@ -7614,7 +7864,7 @@ function logsHtml(ctx) {
         <div class="locked-card" id="guestRecordsLock">
           <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
           <h4>${kk ? '휴대폰 번호를 연결하면 선생님 기록을 볼 수 있어요' : '로그인 후 기록을 볼 수 있어요'}</h4>
-          <p>선생님이 남긴 방문 운동 일지·컨디션 기록·목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ' 예시나 가짜 기록은 보여드리지 않아요.'}</p>
+          <p>선생님이 남긴 방문 운동 일지·컨디션 체크·목표와 보호자 리포트가 이곳에 표시돼요.${kk ? ' 카카오 로그인됨 · 휴대폰 번호를 연결하면 이어서 볼 수 있어요.' : ' 예시나 가짜 기록은 실제 기록처럼 보여드리지 않아요. 기록이 어떻게 쌓이는지는 아래 예시로 안내해요.'}</p>
           <div class="lk-btns">
             <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
             <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 먼저 보기</button>
@@ -7625,7 +7875,7 @@ function logsHtml(ctx) {
           <div class="timeline" style="padding-top:14px">
             ${tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')}
             ${tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')}
-            ${tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
+            ${tl('', 'timer', '3. 컨디션 체크', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
             ${tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')}
           </div>
           ${recordSampleHTML()}
@@ -7646,7 +7896,7 @@ function logsHtml(ctx) {
   const heroTitle = has ? `${ctx.teacherAnd(p)}<br>운동 기록이 시작됐어요` : '운동의 변화,<br>기록으로 확인하세요';
   const heroSub = has
     ? (active && active.status === 'confirmed'
-      ? '예약이 확정됐어요. 방문 후 선생님이 남기는 운동 일지와 자가 측정이 이곳에 쌓입니다.'
+      ? '예약이 확정됐어요. 방문 후 선생님이 남기는 방문 운동 일지와 자가 측정이 이곳에 쌓입니다.'
       : (active
         ? '예약 요청을 보냈어요. 일정이 확정되고 방문이 끝나면 기록이 이곳에 쌓입니다.'
         : (completed.length
@@ -7668,7 +7918,7 @@ function logsHtml(ctx) {
     doneShown.forEach((b) => items.push(tl('done', 'activity', '방문 완료', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
     const canceled = bookings.filter((b) => b && (b.status === 'canceled' || b.status === 'noshow')).slice(0, 3);
     canceled.forEach((b) => items.push(tl('', 'info', b.status === 'noshow' ? '노쇼 처리' : '예약 취소', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
-    if (!doneShown.length) items.push(tl('', 'activity', '방문 운동 일지', '방문이 끝나면 선생님이 남기는 운동 일지가 여기에 쌓여요.', ''));
+    if (!doneShown.length) items.push(tl('', 'activity', '방문 운동 일지', '방문이 끝나면 선생님이 남기는 방문 운동 일지가 여기에 쌓여요.', ''));
     const doneTotal = completed.length;
     const measureCount = ((t.history || []).filter((x) => x && (x.kind === 'fall' || x.kind === 'chair')).length) || ((t.fall || t.chair) ? 1 : 0);
     items.push(tl('', 'users', '보호자 리포트', doneTotal || measureCount
@@ -7681,14 +7931,14 @@ function logsHtml(ctx) {
       + '<button class="btn line" type="button" data-act="report">리포트 미리보기</button></div>';
   } else {
     body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
-      + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 기록이 이 순서대로 쌓입니다.</p>'
+      + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 체크가 이 순서대로 쌓입니다.</p>'
       + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
       + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
       + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'
       + tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')
       + tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')
-      + tl('', 'timer', '3. 컨디션 기록', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')
+      + tl('', 'timer', '3. 컨디션 체크 (0~10)', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')
       + tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')
       + '</div>' + recordSampleHTML() + '</div></div>';
   }
@@ -7701,7 +7951,7 @@ function logsHtml(ctx) {
 
   return `
   ${showHero ? `<div class="rec-hero">
-    <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 기록 → 리포트</p>
+    <p class="eyebrow">운동 가이드 → 방문 운동 일지 → 컨디션 체크 → 보호자 리포트</p>
     <h2>${heroTitle}</h2>
     <p>${heroSub}</p>
   </div>` : ''}
@@ -7733,7 +7983,7 @@ function html(ctx) {
   <div class="topbar">
     <span class="ttl">관리</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 22, stroke: 2 })}</button>
+    <button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
     <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="manageSchedulePane" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
@@ -7768,6 +8018,9 @@ function mount(el, ctx) {
     }
   });
   /* v181 — 세그먼트(일정 | 기록) 키보드 접근성: 좌우 화살표·Home·End로 탭을 옮기고 초점도 함께 옮긴다 */
+  const clearRecordsDeepHash = () => {
+    try { if (/^#\/records(\/|\?)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/records'); } catch (_) {}
+  };
   const segEl = el.querySelector('#manageSeg');
   if (segEl) {
     segEl.addEventListener('keydown', (e) => {
@@ -7784,6 +8037,7 @@ function mount(el, ctx) {
       e.preventDefault();
       if (manageTabOf(ctx) !== want) {
         ctx.state.manageTab = want;
+        clearRecordsDeepHash();
         ctx.save();
         ctx.rerender();
         const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0;
@@ -7815,7 +8069,7 @@ function mount(el, ctx) {
     if (segBtn) {
       const v = segBtn.dataset.mseg === 'logs' ? 'logs' : 'schedule';
       if (manageTabOf(ctx) !== v) {
-        ctx.state.manageTab = v; ctx.save(); ctx.rerender();
+        ctx.state.manageTab = v; clearRecordsDeepHash(); ctx.save(); ctx.rerender();
         const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0;
       }
       return;
@@ -7939,11 +8193,11 @@ function mount(el, ctx) {
       /* v168 · 오늘의 컨디션(1~5)을 최근 컨디션 기록에도 남긴다 — 보호자 리포트·공유 리포트에 실제 값으로 반영 */
       if (cur.pain != null) {
         const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'condition' && String(h.at || '').slice(0, 10) === today));
-        hist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
+        hist.unshift({ kind: 'condition', label: '오늘의 통증', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
         tools.history = hist.slice(0, 20);
       }
       ctx.save();
-      ctx.toast('오늘의 집 운동·컨디션 기록을 이 기기에 저장했어요');
+      ctx.toast('오늘의 집 운동·통증 기록을 이 기기에 저장했어요');
     } else if (a === 'checkin') {
       const bk = (ctx.state.bookings || []).find((x) => x && x.id === ctx.state.reservation.id && (x.status === 'confirmed' || x.status === 'completed'));
       if (!bk) { ctx.toast('확정된 예약이 있을 때 도착 체크인을 할 수 있어요'); return; }
@@ -7961,7 +8215,7 @@ return { title, html, mount };
 
 __def('screens/my', (function() {
 const { icon } = __imp('icons');
-const { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY } = __imp('data');
+const { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewing } = __imp('data');
 const title = '마이 — 똑똑쌤';
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7975,22 +8229,26 @@ function html(ctx) {
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
   const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
   const u = ctx.user();
-  /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약·이용권·포인트 같은 계정 정보를 보여주지 않는다 */
+  /* v173 — 비로그인(게스트·번호 미연결 카카오)에는 예약·이용권·포인트 같은 계정 정보를 보여주지 않는다
+     v182 — 카카오 번호 미연결과 게스트를 같은 말(번호 연결 후 / 로그인 후)로 구분한다 */
+  const kg0 = ctx.user().kakaoGuest;
+  const lockWord = kg0 ? '번호 연결 후' : '로그인 후';
   const has = u.loggedIn && !!r.id && r.status !== 'canceled';
 
   const passes = (ctx.state.passes || []).reduce((n, x) => n + (x && x.status === 'active' && Number(x.remaining) > 0 ? Number(x.remaining) : 0), 0);
   const points = Number(ctx.state.points) || 0;
-  const wPass = u.loggedIn ? `${passes}<small> 회</small>` : '로그인 후';
-  const wPoints = u.loggedIn ? `${won(points)}<small> P</small>` : '로그인 후';
-  const wEval = u.loggedIn ? (ctx.state.evalUsed ? '사용 완료' : '사용 가능') : '로그인 후';
+  const wPass = u.loggedIn ? `${passes}<small> 회</small>` : lockWord;
+  const wPoints = u.loggedIn ? `${won(points)}<small> P</small>` : lockWord;
+  const wEval = u.loggedIn ? (ctx.state.evalUsed ? '사용 완료' : '사용 가능') : lockWord;
   /* v174 — 실제 있는 선생님 id만 센다(찜 목록·개수 불일치 방지). 로그아웃·계정 전환 시 이전 찜은 지워진다. */
-  const favCount = [...ctx.state.favs].filter((id) => PARTNERS.some((p) => p.id === id)).length;
+  /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니므로 개수에서 뺀다 */
+  const favCount = [...ctx.state.favs].filter((id) => PARTNERS.some((p) => p.id === id && !isPartnerReviewing(p))).length;
   const bkCount = (ctx.state.bookings || []).filter((b) => b && b.status !== 'canceled').length;
   const payCount = (ctx.state.bookings || []).filter((b) => b && (b.paymentStatus === 'paid' || Number(b.amount) > 0)).length;
   /* v174 — 게스트에게는 이 기기에 남은 자가 측정값을 보여주지 않는다 */
   const toolsText = u.loggedIn
     ? [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ')
-    : '로그인 후';
+    : lockWord;
 
   const nextCard = has
     ? `<div class="next-card">
@@ -8018,7 +8276,7 @@ function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨${u.admin ? ' · 관리자' : ''}</p></div>
+          <div><h2>${u.name}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
@@ -8033,24 +8291,14 @@ function html(ctx) {
           <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
           <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">번호 연결</button>
         </div>
-        <div class="wallet">
-          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
-          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${wPoints}</b></button>
-          <div><span>무료 평가</span><b>${wEval}</b></div>
-        </div>
-        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
+        <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 되고, 번호를 연결하면 이용권·포인트·기록을 볼 수 있어요</p>
       </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
           <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
         </div>
-        <div class="wallet">
-          <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
-          <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${wPoints}</b></button>
-          <div><span>무료 평가</span><b>${wEval}</b></div>
-        </div>
-        <p class="notice" style="margin-top:12px">${GUEST_POLICY.guest}</p>
+        <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
       </div>`);
 
   return `
@@ -8065,36 +8313,53 @@ function html(ctx) {
 
   <div class="pad" style="padding-top:2px">
     <p class="menu-head">내 재활</p>
-    <div class="menu-card menu">
-      <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${!u.loggedIn ? '로그인 후' : (ctx.chatOpen() ? '열림' : '예약 확정 후 열림')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${!u.loggedIn ? '로그인 후' : (bkCount ? `${bkCount}건` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${!u.loggedIn ? '로그인 후' : (payCount ? `${payCount}건` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+    ${!u.loggedIn ? `<div class="locked-card" id="myGuestLock">
+      <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+      <h4>${kg ? '휴대폰 번호를 연결하면 내 재활 메뉴가 열려요' : '로그인하면 내 재활 메뉴가 열려요'}</h4>
+      <p>예약 내역·결제 내역·이용권·가족 기록 공유·주소·쿠폰함·내 카드는 ${kg ? '번호를 연결하면' : '로그인하면'} 한곳에서 볼 수 있어요. 재활 기록 안내와 찜한 선생님은 ${kg ? '번호 연결 전에도' : '로그인 전에도'} 볼 수 있어요.</p>
+      <div class="lk-btns">
+        <button class="btn soft" type="button" data-act="${kg ? 'kakaoLink' : 'login'}">${kg ? '번호 연결하기' : '로그인하기'}</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+          <button class="btn line" type="button" data-act="favs">찜한 선생님</button>
+          <button class="btn line" type="button" data-act="records">재활 기록 보기</button>
+        </div>
+      </div>
+    </div>` : `<div class="menu-card menu">
+      <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="records"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>재활 기록 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="val">${!u.loggedIn ? '로그인 후' : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="share"><span class="mic">${icon('users', { size: 20, stroke: 2 })}</span>가족과 기록 공유<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="tools"><span class="mic">${icon('activity', { size: 20, stroke: 2 })}</span>자가 측정 기록<span class="val">${toolsText}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${!u.loggedIn ? '로그인 후' : ((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="addresses"><span class="mic">${icon('pin', { size: 20, stroke: 2 })}</span>내 주소 관리<span class="val">${((ctx.state.profile && ctx.state.profile.addr) ? '기본 주소 있음' : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 예약 요청<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-    </div>
+      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 문의 남기기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+    </div>`}
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px;flex-wrap:wrap">
         <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
         <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
         <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
           ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
         </span>
+        ${cur !== 'sm' ? '<button class="fs-reset" type="button" data-fs="sm" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
       </div>
       <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
+    <details class="menu-more" id="myMoreMenu" style="margin-top:9px">
+      <summary>공지사항 · 약관 · 사업자 정보</summary>
+      <div class="menu-card menu">
+        <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      </div>
+    </details>
 
     <p class="menu-head">도움말</p>
     <div class="menu-card menu">
@@ -8130,12 +8395,13 @@ function html(ctx) {
 
 function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    const fsBtn = e.target.closest('#fsSeg button');
+    const fsBtn = e.target.closest('[data-fs]');
     if (fsBtn) {
       const v = ctx.setFontScale(fsBtn.dataset.fs);
       host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
       const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[0]).label;
-      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요`);
+      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요. 마이 > 글자 크기에서 언제든 되돌릴 수 있어요`);
+      ctx.rerender();
       return;
     }
     const b = e.target.closest('[data-act]');
@@ -8531,7 +8797,7 @@ function renderAuth() {
     html = `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
       + `<h2 id="authTitle">어떤 화면으로 시작할까요?</h2><p>${nick}역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.</p></div>`
       + '<div class="kr-list">'
-      + '<button class="kr-btn" type="button" data-kakao-role="customer"><span class="kr-ico">' + icon('user', { size: 22, stroke: 2 }) + '</span><span><b>고객으로 시작</b><span>선생님 찾기 · 예약 · 방문 일지</span></span></button>'
+      + '<button class="kr-btn" type="button" data-kakao-role="customer"><span class="kr-ico">' + icon('user', { size: 22, stroke: 2 }) + '</span><span><b>고객으로 시작</b><span>선생님 찾기 · 예약 · 방문 운동 일지</span></span></button>'
       + '<button class="kr-btn" type="button" data-kakao-role="therapist"><span class="kr-ico">' + icon('verified', { size: 22, stroke: 2 }) + '</span><span><b>선생님으로 시작</b><span>방문 요청 · 일정 · 정산 · 일지 작성</span></span></button>'
       + '</div>'
       + '<p class="auth-note">이 기기에서는 30일 동안 다시 로그인하지 않아요.</p>'
@@ -8547,7 +8813,7 @@ function renderAuth() {
         : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
           : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')));
     const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
-    html = lead(pTitle, pDesc, !A.purpose)
+    html = lead(pTitle, pDesc, A.intent === 'teacher' ? false : !A.purpose)
       + kakaoNote
       + savedAccountsHtml()
       + `<div class="field${A.err ? ' invalid' : ''}" id="fAuthPhone"><label for="authPhone">휴대폰 번호</label>`
@@ -8590,7 +8856,7 @@ function renderAuth() {
   } else {
     // 카카오 + 휴대폰 첫 화면
     setStepNo(''); paintBars(0);
-    html = lead(A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기', '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')
+    html = lead(A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기', A.intent === 'teacher' ? '지원서에 등록한 휴대폰 번호나 카카오로 선생님 화면에 로그인하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.', A.intent === 'teacher' ? false : undefined)
       + `<button class="kk-btn" type="button" id="authKakao" ${A.busy ? 'disabled' : ''} aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span><span>카카오로 시작하기</span></button>`
       + `<p class="kk-or" aria-hidden="true"><span>또는</span></p>`
       + `<button class="btn line" type="button" id="authPhoneStart">휴대폰 번호로 시작하기</button>`
@@ -8981,22 +9247,56 @@ function handleKakaoRedirect(ctx) {
   return true;
 }
 
+let authOpener = null;
+/* v182 — 로그인 시트가 열려 있으면 Tab 포커스가 시트 뒤 배경 화면으로 빠지지 않게 가둔다 */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const sheet = document.getElementById('authSheet');
+  if (!sheet || !A.open) return;
+  const list = Array.from(sheet.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+    .filter((x) => !x.disabled && x.getClientRects().length > 0 && x.getAttribute('aria-hidden') !== 'true');
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey) {
+    if (i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+  } else if (i === -1 || i === list.length - 1) {
+    e.preventDefault(); list[0].focus();
+  }
+});
+
 function openAuth(ctx, opts) {
   ctxRef = ctx || ctxRef;
   const o = opts || {};
-  A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false;
-  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만) */
+  if (!A.open) { try { authOpener = document.activeElement; } catch (_) { authOpener = null; } }
+  A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false; A.consentOpen = false;
+  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만)
+     v182 — 번호뿐 아니라 카카오 결합·역할·이름·광고 동의도 함께 초기화해 다시 열 때 이전 상태가 남지 않는다 */
   A.phone = o.phone ? normPhone(o.phone) : '';
   A.code = ['', '', '', '', '', ''];
   A.intent = o.intent || 'login';
   A.purpose = o.purpose || '';
   A.onVerified = typeof o.onVerified === 'function' ? o.onVerified : null;
+  if (!o.kakao) { A.kakao = null; }
+  A.role = o.role === 'therapist' || o.role === 'teacher' ? 'therapist' : 'customer';
+  A.name = '';
+  A.marketing = false;
   if (o.phone) { A.mode = 'phone'; }
   if (o.mode === 'phone') { A.mode = 'phone'; A.step = 1; }
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');
   if (el) { el.hidden = false; requestAnimationFrame(() => el.classList.add('is-open')); }
   renderAuth();
+  setTimeout(() => {
+    try {
+      if (!A.open) return;
+      const t = document.activeElement;
+      const inside = el && el.contains(t) && t && t.id !== 'authSheet';
+      if (!inside) {
+        const first = document.getElementById(A.mode ? 'authBack' : 'authKakao') || document.getElementById('authBack') || document.getElementById('authCloseText');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      }
+    } catch (_) {}
+  }, 60);
   try { window.__ttokttokAuthSheet161 = { open: true, intent: A.intent }; } catch (_) {}
 }
 function closeAuth() {
@@ -9004,6 +9304,8 @@ function closeAuth() {
   A.open = false;
   const el = document.getElementById('authSheet');
   if (el) { el.classList.remove('is-open'); el.hidden = true; }
+  try { if (authOpener && authOpener.isConnected && typeof authOpener.focus === 'function') authOpener.focus({ preventScroll: true }); } catch (_) {}
+  authOpener = null;
   try { window.__ttokttokAuthSheet161 = { open: false }; } catch (_) {}
 }
 
@@ -9221,6 +9523,8 @@ function applyFontScale(v) {
   const val = FONT_VALUES.includes(v) ? v : 'sm';
   document.documentElement.setAttribute('data-font-scale', val);
   try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
+  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다 */
+  try { localStorage.setItem('ttokttok_textsize_v1', val === 'lg' ? 'xl' : (val === 'md' ? 'lg' : 'md')); } catch (_) {}
   return val;
 }
 
@@ -9323,11 +9627,13 @@ const ctx = {
     location.hash = `#/${prev || fallback}`;
   },
   toast(msg) {
-    toastEl.textContent = msg;
+    /* v182 — 빈 토스트 방지: 내용이 없으면 띄우지 않고, 사라질 때 문구도 비운다 */
+    if (msg == null || !String(msg).trim()) return;
+    toastEl.textContent = String(msg);
     toastEl.classList.add('is-show');
     toastHash = location.hash;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastHash = null; }, 2600);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastEl.textContent = ''; toastHash = null; }, 2600);
   },
   /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
   isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
@@ -9579,6 +9885,17 @@ function render() {
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
   currentName = name;
+  /* v182 — 기록 딥링크: #/records/logs · #/records/schedule · #/records?tab=logs 로 들어오면 그 세그먼트를 연다 */
+  if (name === 'records') {
+    let qtab = '';
+    try {
+      const hraw = location.hash.replace(/^#\/?/, '');
+      const qi = hraw.indexOf('?');
+      if (qi >= 0) { const qp = new URLSearchParams(hraw.slice(qi + 1)); qtab = qp.get('tab') || qp.get('seg') || ''; }
+    } catch (_) {}
+    const wantSeg = (param === 'logs' || param === 'schedule') ? param : ((qtab === 'logs' || qtab === 'schedule') ? qtab : (sub === 'logs' ? 'logs' : ''));
+    if (wantSeg) { state.manageTab = wantSeg; state._manageSegKeep = true; }
+  }
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
   const prevName176 = prevScreenFor174;
   if (name === 'records' && prevName176 !== 'records') {
@@ -9594,6 +9911,17 @@ function render() {
     if (state._findFavKeep) state._findFavKeep = false;
     else if (state.find.favOnly) { state.find.favOnly = false; ctx.save(); }
     if (state.find.showAll) { state.find.showAll = false; ctx.save(); }
+    /* v182 — 다른 탭에서 찾기로 다시 들어오면 이전 분야·지역·추가 필터 때문에 '0명'으로 시작하지 않게 초기화한다.
+       (홈에서 분야를 골라 들어온 경우는 _findCondKeep 로 한 번 유지) */
+    const keepCond = !!state._findCondKeep;
+    state._findCondKeep = false;
+    if (!keepCond) {
+      const stale = state.find.cond !== '전체' || state.find.region !== 'all' || ['gender', 'career', 'day', 'time'].some((k) => state.find[k] !== '전체');
+      if (stale) {
+        state.find = Object.assign({}, state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체' });
+        ctx.save();
+      }
+    }
   }
   /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
      오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
@@ -9942,7 +10270,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v181',
+  version: 'v182',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

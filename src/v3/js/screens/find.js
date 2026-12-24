@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -40,14 +40,16 @@ export function filtered(ctx, override) {
   const f = Object.assign({}, ctx.state.find, override || {});
   const cond = normalizeCond(f.cond);
   let list = PARTNERS.slice();
-  if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id));
+  if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id) && !isPartnerReviewing(p));
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
   const q = (f.q || '').trim();
   /* v176 — 이름·분야·태그·지역 + keywords(무릎·어깨 등) 정규화 매칭 — 추천 검색어 0건 방지 */
   if (q) list = list.filter((p) => matchPartner(p, q));
-  if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
-  if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
+  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 필터에 걸지 않는다(심사 완료 선생님이 생기기 전까지 성별·경력 필터는 숨김) */
+  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
+  if (verifiedAny && f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
+  if (verifiedAny && f.career !== '전체') list = list.filter((p) => p.career === f.career);
   if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
   if (f.time !== '전체') list = list.filter((p) => (p.times || []).includes(f.time));
   if (f.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
@@ -58,11 +60,22 @@ export function filtered(ctx, override) {
   return { list, unverified: false };
 }
 
-function card(p, ctx, twoCol) {
-  const fav = ctx.state.favs.has(p.id);
+function card(p, ctx, twoCol, q) {
+  const reviewing = isPartnerReviewing(p);
+  const fav = !reviewing && ctx.state.favs.has(p.id);
   const sum = reviewSummaryOf(reviewsOf(ctx, p));
   const dist = f2(ctx, p);
-  const reviewing = isPartnerReviewing(p);
+  /* v182 — 검색어가 이름·분야·태그·지역이 아니라 증상·분야 키워드로 맞은 경우 그 근거를 카드에 한 줄 적는다 */
+  const why = (() => {
+    const qq = String(q || '').trim();
+    if (!qq) return '';
+    const toks = qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+    if (!toks.length) return '';
+    const basic = normalizeSearch(`${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')}`);
+    if (toks.every((t) => basic.includes(t))) return '';
+    const kwHit = (p.keywords || []).filter((k) => toks.some((t) => normalizeSearch(k).includes(t) || t.includes(normalizeSearch(k))));
+    return kwHit.length ? `<div class="search-why">검색어 '${esc(qq)}' 일치 · 증상·분야 키워드 ${kwHit.slice(0, 3).map(esc).join(', ')}</div>` : '';
+  })();
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
@@ -72,8 +85,11 @@ function card(p, ctx, twoCol) {
         <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
+        ${why}
       </div>
-      <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>
+      ${reviewing
+    ? `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
@@ -89,8 +105,9 @@ export function html(ctx) {
   f.cond = normalizeCond(f.cond);
   const { list } = filtered(ctx);
   const shown = f.showAll ? list : list.slice(0, 5);
-  const activeFilters = Object.keys(FILTERS).filter((k) => f[k] !== '전체').length;
-  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => f[k] !== '전체');
+  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
+  const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
+  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
   const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
   const recent = ctx.state.recentSearch || [];
   const qTrim = (f.q || '').trim();
@@ -99,6 +116,10 @@ export function html(ctx) {
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
+  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
+  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
+    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
@@ -142,12 +163,13 @@ export function html(ctx) {
     const afterReset = filtered(ctx, resetAll).list.length;
     const notifyRegionName = soonReg ? soonReg.label : '';
     listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
+      + (condId !== '전체' ? '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 탭에서 문의하기</button>' : '')
       + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
       + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '</div>';
   } else {
-    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol)).join('')}</div>`
+    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
       + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
   }
 
@@ -176,6 +198,7 @@ export function html(ctx) {
     <div style="height:14px"></div>
     <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
@@ -231,6 +254,9 @@ export function mount(el, ctx) {
     if (fav) {
       e.stopPropagation();
       const id = fav.dataset.fav;
+      const fp = PARTNERS.find((x) => x.id === id);
+      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다(찜 목록도 시드 데이터로 채우지 않는다) */
+      if (fp && isPartnerReviewing(fp)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
       if (ctx.state.favs.has(id)) { ctx.state.favs.delete(id); ctx.toast('찜을 해제했어요'); }
       else { ctx.state.favs.add(id); ctx.toast('찜한 선생님에 담았어요'); }
       ctx.save();
@@ -287,7 +313,17 @@ export function mount(el, ctx) {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
         ctx.go(`detail/${act.dataset.id}`, { push: true });
+      } else if (a === 'toconsult') {
+        ctx.go('consult', { anchor: 'inquiry' });
       }
+      return;
+    }
+    const fclr = e.target.closest('[data-fclear]');
+    if (fclr) {
+      ctx.state.find[fclr.dataset.fclear] = '전체';
+      ctx.state.find.showAll = false;
+      ctx.save();
+      ctx.rerender();
       return;
     }
     const chip = e.target.closest('[data-region],[data-cond]');

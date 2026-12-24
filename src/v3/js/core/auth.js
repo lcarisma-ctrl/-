@@ -295,9 +295,11 @@ export function appendConsent(state, kind, extra) {
 /* 이 기기의 똑똑쌤 저장 키만 지운다 — 서버 기록은 회원 탈퇴(/api/account/delete)로만 지운다. */
 export function wipeDeviceStorage() {
   const removed = [];
+  /* v182 — 글자 크기 설정은 기록이 아니라 화면 보기 설정이라 '기기 기록 지우기'로 초기화하지 않는다 */
+  const KEEP = ['ttokttok.fontScale', 'ttokttok_textsize_v1'];
   try {
     const keys = [];
-    for (let i = 0; i < localStorage.length; i += 1) { const k = localStorage.key(i); if (k && k.indexOf('ttokttok') === 0) keys.push(k); }
+    for (let i = 0; i < localStorage.length; i += 1) { const k = localStorage.key(i); if (k && k.indexOf('ttokttok') === 0 && KEEP.indexOf(k) === -1) keys.push(k); }
     keys.forEach((k) => { try { localStorage.removeItem(k); removed.push(k); } catch (_) {} });
   } catch (_) {}
   try {

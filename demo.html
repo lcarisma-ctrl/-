@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v181">
+<meta name="app-version" content="v182">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -517,7 +517,7 @@ body{padding-top:54px!important}
 </aside>
 
 <script>/* v42 · 글자 크기 설정을 첫 페인트 전에 적용한다(깜빡임 없이). */
-try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='xl'){document.documentElement.setAttribute('data-textsize',_ts);}}catch(e){}</script>
+try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='xl'){var _fs=localStorage.getItem('ttokttok.fontScale');_ts=_fs==='lg'?'xl':(_fs==='md'?'lg':null);}if(_ts==='lg'||_ts==='xl'){document.documentElement.setAttribute('data-textsize',_ts);}}catch(e){}</script>
 
 <div class="app" id="appRoot">
 
@@ -1616,7 +1616,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v181</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v182</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -4817,7 +4817,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v181 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v182 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5078,7 +5078,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v181', updatedAt: '2026-12-24', visitMinutes: 60,
+      version: 'v182', updatedAt: '2026-12-24', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 60000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5156,7 +5156,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v181'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v182'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -27710,7 +27710,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   var TEXT_SIZE_LABEL = { md: '보통', lg: '크게', xl: '아주 크게' };
   function currentTextSize() {
     var v = 'md';
-    try { v = SafeStorage.getItem(TEXT_SIZE_KEY) || 'md'; } catch (e) { v = 'md'; }
+    try { v = SafeStorage.getItem(TEXT_SIZE_KEY) || ''; } catch (e) { v = ''; }
+    /* v182 — 운영 화면에서 따로 고른 적이 없으면 고객 앱(index)의 글자 크기 설정을 이어받는다 */
+    if (!TEXT_SIZE_LABEL[v]) {
+      try {
+        var fs = localStorage.getItem('ttokttok.fontScale');
+        v = fs === 'lg' ? 'xl' : (fs === 'md' ? 'lg' : 'md');
+      } catch (e) { v = 'md'; }
+    }
     return TEXT_SIZE_LABEL[v] ? v : 'md';
   }
   function renderTextSize() {
@@ -27734,6 +27741,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
   function setTextSize(size, announce) {
     var key = TEXT_SIZE_LABEL[size] ? size : 'md';
     try { SafeStorage.setItem(TEXT_SIZE_KEY, key); } catch (e) {}
+    /* v182 — 여기서 고른 크기를 고객 앱(index)과도 맞춘다 */
+    try { localStorage.setItem('ttokttok.fontScale', key === 'xl' ? 'lg' : (key === 'lg' ? 'md' : 'sm')); } catch (e) {}
     var root = document.documentElement;
     if (key === 'md') root.removeAttribute('data-textsize');
     else root.setAttribute('data-textsize', key);
@@ -39843,7 +39852,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v181<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v182<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }

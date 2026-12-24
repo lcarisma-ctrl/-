@@ -27,7 +27,7 @@ export function html(ctx, id) {
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
     <span class="ttl">선생님 소개</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="share" aria-label="공유">${icon('share', { size: 22, stroke: 2 })}</button>
+    <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
   <div class="detail-photo">
@@ -65,6 +65,17 @@ export function html(ctx, id) {
     </div>
 
     <div class="sec">
+      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
+      ${revs.length
+    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
+      + revs.slice(0, 5).map(reviewCardHtml).join('')
+    : `<div class="rec-empty">
+        <h3>첫 방문 후기가 곧 쌓여요</h3>
+        <p>평가와 방문 운동 일지가 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
+      </div>`}
+    </div>
+
+    <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', reviewing ? `${p.areas.join(' · ')} (상담 후 안내)` : `${p.areas.join(' · ')} (바로 예약)`)}
@@ -80,21 +91,10 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
-        ${credRow('activity', '평가 → 회차 기록', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 쌓여요')}
+        ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
       </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
-      ${revs.length
-    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
-      + revs.slice(0, 5).map(reviewCardHtml).join('')
-    : `<div class="rec-empty">
-        <h3>첫 방문 후기가 곧 쌓여요</h3>
-        <p>평가와 회차 기록이 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
-      </div>`}
     </div>
 
     <div class="sec">
@@ -117,12 +117,12 @@ export function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
   const reviewing = isPartnerReviewing(p);
-  const fav0 = ctx.state.favs.has(p.id);
+  const fav0 = !reviewing && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
   /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
   ctx.setFixed(`<div class="cta-bar"><div class="detail-cta${reviewing ? ' is-two' : ''}">
-    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="찜하기">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
+    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
@@ -135,11 +135,14 @@ export function mount(el, ctx, id) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'fav') {
+      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다 */
+      if (isPartnerReviewing(p)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
       const on = !ctx.state.favs.has(p.id);
       if (on) ctx.state.favs.add(p.id); else ctx.state.favs.delete(p.id);
       ctx.save();
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', on ? '찜 해제' : '찜하기');
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
@@ -163,9 +166,10 @@ export function mount(el, ctx, id) {
     if (!b) return;
     if (b.dataset.act === 'back') ctx.back('find');
     else if (b.dataset.act === 'share') {
-      const url = location.href;
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => ctx.toast('주소를 복사했어요')).catch(() => ctx.toast('주소를 복사하지 못했어요'));
-      else ctx.toast('주소를 복사하지 못했어요');
+      /* v182 — 다른 공유 버튼과 같은 방식(복사 실패 시 대체 복사, 실제 성공했을 때만 성공 안내)으로 통일 */
+      const text = `똑똑쌤 ${p.name} 선생님 소개\n${location.href}`;
+      if (ctx.sheets && ctx.sheets.copyText) ctx.sheets.copyText(ctx, text, '선생님 소개 주소를 복사했어요. 붙여넣어 보내 주세요');
+      else ctx.toast('선생님 소개 주소를 복사하지 못했어요');
     }
   });
 }

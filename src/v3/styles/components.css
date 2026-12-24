@@ -34,6 +34,8 @@
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.navy{background:var(--navy)}
 .btn:disabled{background:#c4ccd4;cursor:default;transform:none}
+/* v182 — aria-disabled 버튼도 비활성처럼 보이게(누르면 안내는 유지) */
+.btn[aria-disabled="true"]{background:#c4ccd4;color:#fff;cursor:default;transform:none}
 .btn svg{width:18px;height:18px;flex:none}
 .cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
@@ -54,7 +56,7 @@
 .tag{display:inline-flex;font-size:0.7812rem;font-weight:600;color:var(--sub);
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
-.toast{font-size:0.9062rem;position:absolute;left:50%;z-index:280;
+.toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
   bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);

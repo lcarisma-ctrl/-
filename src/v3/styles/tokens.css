@@ -174,7 +174,7 @@ h1, h2, h3, h4, p { margin: 0; }
   height: 100%;
   background: var(--app-bg);
   overflow: hidden;
-  isolation: isolate;
+  /* v182 — isolation:isolate 를 두면 토스트(z 1100)가 앱 안에 갇혀 로그인 시트(z 950) 뒤로 숨는다 */
 }
 .app__scroll {
   position: absolute;

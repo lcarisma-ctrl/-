@@ -148,6 +148,7 @@ export function html(ctx) {
     <div class="hero-dots" role="tablist" aria-label="홍보 슬라이드 선택">
       ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
     </div>
+    <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
 
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
@@ -208,7 +209,7 @@ export function html(ctx) {
       </div>
       <div class="steps">
         <div class="step"><span class="n">평</span><div><b>평가 결과</b><p>움직임·근력·균형 상태와 목표가 첫 기록으로 남아요.</p></div></div>
-        <div class="step"><span class="n">회</span><div><b>회차 기록</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
+        <div class="step"><span class="n">회</span><div><b>방문 운동 일지</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
         <div class="step"><span class="n">리</span><div><b>보호자 리포트</b><p>재평가 결과와 변화를 가족이 한눈에 확인해요.</p></div></div>
       </div>
     </div>
@@ -240,7 +241,7 @@ export function html(ctx) {
     <div class="sec">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
-        <p>모든 상품 유효기간 90일 · 방문 24시간 전 100% 환불</p>
+        <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
           <button class="price-row" type="button" data-act="book" data-plan="eval">
@@ -249,11 +250,11 @@ export function html(ctx) {
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b></span>
+            <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="pack">
             <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P 적립</span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
         </div>
       </div>
@@ -281,6 +282,7 @@ function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
   try { if (window.__ttHeroCarousel) window.__ttHeroCarousel.autoplay = false; } catch (_) {}
+  try { delete window.__ttHeroPauseToggle; } catch (_) {}
 }
 function setupHeroCarousel(el, ctx) {
   const track = el.querySelector('#heroTrack');
@@ -291,6 +293,8 @@ function setupHeroCarousel(el, ctx) {
   if (!n) return;
   let idx = 0;
   let pausedUntil = 0;
+  let userPaused = false;
+  const pauseBtn = el.querySelector('#heroPause');
   let ignoreClickUntil = 0;
   let lockUntil = 0;
   let down = null;
@@ -387,16 +391,39 @@ function setupHeroCarousel(el, ctx) {
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };
   setActive(0);
-  if (!reduce) {
+  /* v182 — 자동 넘김을 멈추고 다시 시작할 수 있는 버튼(접근성: 자동 움직임 제어) */
+  const paintPause = () => {
+    if (!pauseBtn) return;
+    pauseBtn.hidden = !!reduce;
+    pauseBtn.setAttribute('aria-pressed', String(!!userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? '홍보 슬라이드 자동 넘김 다시 시작' : '홍보 슬라이드 자동 넘김 잠시 멈춤');
+    pauseBtn.innerHTML = icon(userPaused ? 'play' : 'pause', { size: 18, stroke: 2 });
+  };
+  const startTimer = () => {
+    if (reduce || userPaused) return;
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     heroTimer = setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || userPaused) return;
       if (Date.now() < pausedUntil) return;
       if (!document.body.contains(track)) { stopHeroCarousel(); return; }
       if (!track.clientWidth) return;
       go(idx + 1);
     }, HERO_INTERVAL);
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true }; } catch (_) {}
-  }
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false }; } catch (_) {}
+  };
+  window.__ttHeroPauseToggle = () => {
+    userPaused = !userPaused;
+    paintPause();
+    if (userPaused) {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true }; } catch (_) {}
+    } else {
+      pausedUntil = 0;
+      startTimer();
+    }
+  };
+  paintPause();
+  startTimer();
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
@@ -413,6 +440,7 @@ export function mount(el, ctx) {
     else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
+    else if (act === 'heropause') { if (window.__ttHeroPauseToggle) window.__ttHeroPauseToggle(); }
     else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
@@ -427,6 +455,7 @@ export function mount(el, ctx) {
       const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
       const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
       if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
+      ctx.state._findCondKeep = true; /* v182 — 홈에서 고른 분야로 들어가는 1회는 찾기 재진입 초기화를 건너뛴다 */
       ctx.save();
       ctx.go('find');
     } else if (act === 'tool') {

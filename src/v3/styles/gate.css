@@ -263,3 +263,13 @@ html.gate-open,html.gate-open body{overflow:hidden}
 }
 /* 홈 로그인 배너 버튼을 로그인 시트 버튼과 같은 기준(15px/600·48px·14px)으로 통일 */
 .login-banner .btn{font-size:.9375rem;font-weight:600;border-radius:14px}
+
+/* v182 — 짧은 화면·아주 크게에서 로그인 시트 하단이 잘리지 않도록 간격을 압축(스크롤 가능은 유지) */
+@media (max-height:720px){
+  .auth-lead{margin-bottom:10px}
+  .auth-mark{width:44px;height:44px;margin-bottom:4px}
+  .auth-lead h2{font-size:1.16rem}
+  .auth-note{margin-top:8px}
+  .auth-body{padding-top:6px;padding-bottom:16px}
+  .auth-tip{margin-top:6px!important}
+}

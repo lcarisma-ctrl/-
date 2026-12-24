@@ -128,7 +128,7 @@ function renderAuth() {
     html = `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
       + `<h2 id="authTitle">어떤 화면으로 시작할까요?</h2><p>${nick}역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.</p></div>`
       + '<div class="kr-list">'
-      + '<button class="kr-btn" type="button" data-kakao-role="customer"><span class="kr-ico">' + icon('user', { size: 22, stroke: 2 }) + '</span><span><b>고객으로 시작</b><span>선생님 찾기 · 예약 · 방문 일지</span></span></button>'
+      + '<button class="kr-btn" type="button" data-kakao-role="customer"><span class="kr-ico">' + icon('user', { size: 22, stroke: 2 }) + '</span><span><b>고객으로 시작</b><span>선생님 찾기 · 예약 · 방문 운동 일지</span></span></button>'
       + '<button class="kr-btn" type="button" data-kakao-role="therapist"><span class="kr-ico">' + icon('verified', { size: 22, stroke: 2 }) + '</span><span><b>선생님으로 시작</b><span>방문 요청 · 일정 · 정산 · 일지 작성</span></span></button>'
       + '</div>'
       + '<p class="auth-note">이 기기에서는 30일 동안 다시 로그인하지 않아요.</p>'
@@ -144,7 +144,7 @@ function renderAuth() {
         : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
           : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')));
     const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
-    html = lead(pTitle, pDesc, !A.purpose)
+    html = lead(pTitle, pDesc, A.intent === 'teacher' ? false : !A.purpose)
       + kakaoNote
       + savedAccountsHtml()
       + `<div class="field${A.err ? ' invalid' : ''}" id="fAuthPhone"><label for="authPhone">휴대폰 번호</label>`
@@ -187,7 +187,7 @@ function renderAuth() {
   } else {
     // 카카오 + 휴대폰 첫 화면
     setStepNo(''); paintBars(0);
-    html = lead(A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기', '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')
+    html = lead(A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기', A.intent === 'teacher' ? '지원서에 등록한 휴대폰 번호나 카카오로 선생님 화면에 로그인하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.', A.intent === 'teacher' ? false : undefined)
       + `<button class="kk-btn" type="button" id="authKakao" ${A.busy ? 'disabled' : ''} aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span><span>카카오로 시작하기</span></button>`
       + `<p class="kk-or" aria-hidden="true"><span>또는</span></p>`
       + `<button class="btn line" type="button" id="authPhoneStart">휴대폰 번호로 시작하기</button>`
@@ -578,22 +578,56 @@ export function handleKakaoRedirect(ctx) {
   return true;
 }
 
+let authOpener = null;
+/* v182 — 로그인 시트가 열려 있으면 Tab 포커스가 시트 뒤 배경 화면으로 빠지지 않게 가둔다 */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const sheet = document.getElementById('authSheet');
+  if (!sheet || !A.open) return;
+  const list = Array.from(sheet.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+    .filter((x) => !x.disabled && x.getClientRects().length > 0 && x.getAttribute('aria-hidden') !== 'true');
+  if (!list.length) return;
+  const i = list.indexOf(document.activeElement);
+  if (e.shiftKey) {
+    if (i <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+  } else if (i === -1 || i === list.length - 1) {
+    e.preventDefault(); list[0].focus();
+  }
+});
+
 export function openAuth(ctx, opts) {
   ctxRef = ctx || ctxRef;
   const o = opts || {};
-  A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false;
-  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만) */
+  if (!A.open) { try { authOpener = document.activeElement; } catch (_) { authOpener = null; } }
+  A.open = true; A.mode = ''; A.step = 1; A.err = ''; A.errKakao = ''; A.busy = false; A.required = false; A.consentOpen = false;
+  /* v176 — 시트를 닫았다 다시 열면 이전 번호·오류 상태를 깨끗이 비운다(번호 지정은 opts.phone 으로만)
+     v182 — 번호뿐 아니라 카카오 결합·역할·이름·광고 동의도 함께 초기화해 다시 열 때 이전 상태가 남지 않는다 */
   A.phone = o.phone ? normPhone(o.phone) : '';
   A.code = ['', '', '', '', '', ''];
   A.intent = o.intent || 'login';
   A.purpose = o.purpose || '';
   A.onVerified = typeof o.onVerified === 'function' ? o.onVerified : null;
+  if (!o.kakao) { A.kakao = null; }
+  A.role = o.role === 'therapist' || o.role === 'teacher' ? 'therapist' : 'customer';
+  A.name = '';
+  A.marketing = false;
   if (o.phone) { A.mode = 'phone'; }
   if (o.mode === 'phone') { A.mode = 'phone'; A.step = 1; }
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');
   if (el) { el.hidden = false; requestAnimationFrame(() => el.classList.add('is-open')); }
   renderAuth();
+  setTimeout(() => {
+    try {
+      if (!A.open) return;
+      const t = document.activeElement;
+      const inside = el && el.contains(t) && t && t.id !== 'authSheet';
+      if (!inside) {
+        const first = document.getElementById(A.mode ? 'authBack' : 'authKakao') || document.getElementById('authBack') || document.getElementById('authCloseText');
+        if (first && first.focus) first.focus({ preventScroll: true });
+      }
+    } catch (_) {}
+  }, 60);
   try { window.__ttokttokAuthSheet161 = { open: true, intent: A.intent }; } catch (_) {}
 }
 export function closeAuth() {
@@ -601,6 +635,8 @@ export function closeAuth() {
   A.open = false;
   const el = document.getElementById('authSheet');
   if (el) { el.classList.remove('is-open'); el.hidden = true; }
+  try { if (authOpener && authOpener.isConnected && typeof authOpener.focus === 'function') authOpener.focus({ preventScroll: true }); } catch (_) {}
+  authOpener = null;
   try { window.__ttokttokAuthSheet161 = { open: false }; } catch (_) {}
 }
 

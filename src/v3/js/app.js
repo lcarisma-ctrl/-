@@ -119,6 +119,8 @@ function applyFontScale(v) {
   const val = FONT_VALUES.includes(v) ? v : 'sm';
   document.documentElement.setAttribute('data-font-scale', val);
   try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
+  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다 */
+  try { localStorage.setItem('ttokttok_textsize_v1', val === 'lg' ? 'xl' : (val === 'md' ? 'lg' : 'md')); } catch (_) {}
   return val;
 }
 
@@ -221,11 +223,13 @@ const ctx = {
     location.hash = `#/${prev || fallback}`;
   },
   toast(msg) {
-    toastEl.textContent = msg;
+    /* v182 — 빈 토스트 방지: 내용이 없으면 띄우지 않고, 사라질 때 문구도 비운다 */
+    if (msg == null || !String(msg).trim()) return;
+    toastEl.textContent = String(msg);
     toastEl.classList.add('is-show');
     toastHash = location.hash;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastHash = null; }, 2600);
+    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastEl.textContent = ''; toastHash = null; }, 2600);
   },
   /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
   isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
@@ -477,6 +481,17 @@ function render() {
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
   currentName = name;
+  /* v182 — 기록 딥링크: #/records/logs · #/records/schedule · #/records?tab=logs 로 들어오면 그 세그먼트를 연다 */
+  if (name === 'records') {
+    let qtab = '';
+    try {
+      const hraw = location.hash.replace(/^#\/?/, '');
+      const qi = hraw.indexOf('?');
+      if (qi >= 0) { const qp = new URLSearchParams(hraw.slice(qi + 1)); qtab = qp.get('tab') || qp.get('seg') || ''; }
+    } catch (_) {}
+    const wantSeg = (param === 'logs' || param === 'schedule') ? param : ((qtab === 'logs' || qtab === 'schedule') ? qtab : (sub === 'logs' ? 'logs' : ''));
+    if (wantSeg) { state.manageTab = wantSeg; state._manageSegKeep = true; }
+  }
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
   const prevName176 = prevScreenFor174;
   if (name === 'records' && prevName176 !== 'records') {
@@ -492,6 +507,17 @@ function render() {
     if (state._findFavKeep) state._findFavKeep = false;
     else if (state.find.favOnly) { state.find.favOnly = false; ctx.save(); }
     if (state.find.showAll) { state.find.showAll = false; ctx.save(); }
+    /* v182 — 다른 탭에서 찾기로 다시 들어오면 이전 분야·지역·추가 필터 때문에 '0명'으로 시작하지 않게 초기화한다.
+       (홈에서 분야를 골라 들어온 경우는 _findCondKeep 로 한 번 유지) */
+    const keepCond = !!state._findCondKeep;
+    state._findCondKeep = false;
+    if (!keepCond) {
+      const stale = state.find.cond !== '전체' || state.find.region !== 'all' || ['gender', 'career', 'day', 'time'].some((k) => state.find[k] !== '전체');
+      if (stale) {
+        state.find = Object.assign({}, state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체' });
+        ctx.save();
+      }
+    }
   }
   /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
      오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
@@ -840,7 +866,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v181',
+  version: 'v182',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

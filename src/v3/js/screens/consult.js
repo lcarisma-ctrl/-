@@ -32,7 +32,10 @@ export function html(ctx) {
   const fcat = ctx.state.faqCat || '전체';
   const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
   const fTokens = faqTokens(fq);
-  const faqList = FAQ.filter((f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens)));
+  /* v182 — FAQ는 항상 전체를 그려 두고(조건에 맞지 않는 것만 hidden) 검색어를 지웠을 때 사라졌던 질문이 돌아오게 한다 */
+  const faqVisible = (f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens));
+  const faqList = FAQ.slice();
+  const faqShownCount = faqList.filter(faqVisible).length;
   let chatBlock = '';
   if (ctx.chatOpen()) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
@@ -47,12 +50,15 @@ export function html(ctx) {
     </button>`;
   } else {
     const requested = loggedInUser && r.status === 'requested';
+    const kg = ctx.user().kakaoGuest;
     chatBlock = `<div class="locked-card">
       <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
-      <h4>${requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요'}</h4>
-      <p>${requested
-    ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
-    : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.'}</p>
+      <h4>${kg ? '휴대폰 번호를 연결하면 선생님 채팅이 열려요' : (requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요')}</h4>
+      <p>${kg
+    ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.'
+    : (requested
+      ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
+      : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
       <div class="lk-btns">
         <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
         <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
@@ -67,7 +73,7 @@ export function html(ctx) {
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
-        <button type="button" data-act="clear-teacher">해제</button>
+        <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
       </div>` : ''}
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">이름</label>
@@ -149,11 +155,11 @@ export function html(ctx) {
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
       <div class="faq" id="faqList">
-        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
-        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqList.length ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
+        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 예약 요청 남기기</button>
+        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
         ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
       </div>
     </div>
@@ -185,19 +191,21 @@ export function mount(el, ctx) {
   const applyFaqFilter = () => {
     const q = (ctx.state.find && ctx.state.find.faqQ) || '';
     const tokens = faqTokens(q);
+    const cat = ctx.state.faqCat || '전체';
     const wrapEl = el.querySelector('#faqList');
     if (!wrapEl) return;
     let shown = 0;
     wrapEl.querySelectorAll('details').forEach((d) => {
       const idx = Number(d.dataset.faqI);
       const f = FAQ[idx];
-      const ok = !!f && (!tokens.length || faqMatches(f, tokens));
+      const ok = !!f && (cat === '전체' || f.cat === cat) && (!tokens.length || faqMatches(f, tokens));
       d.hidden = !ok;
       if (ok) shown += 1;
     });
     const empty = el.querySelector('#faqEmpty');
     if (empty) empty.hidden = shown > 0;
   };
+  applyFaqFilter();
   el.addEventListener('input', (e) => {
     if (e.target.id === 'faqQ') {
       ctx.state.find.faqQ = e.target.value;
