@@ -12860,7 +12860,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   
   function toast(msg, opts) {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    /* v182 — 빈 토스트 방지: 내용이 없으면 띄우지 않고, 사라질 때 문구도 비운다 */
+    if (msg == null || !String(msg).trim()) return;
+    toastEl.textContent = String(msg);
     toastEl.classList.toggle('is-ok', !!(opts && opts.ok));
     toastEl.classList.add('is-on');
     /* v66 · 로그인 가로 화면에서는 토스트가 떠 있는 동안 본문이 그만큼 내려간다 */
@@ -12868,7 +12870,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       toastTimer = null;
-      toastEl.classList.remove('is-on'); toastEl.classList.remove('is-ok');
+      toastEl.classList.remove('is-on'); toastEl.classList.remove('is-ok'); toastEl.textContent = '';
       try { document.body.classList.remove('toast-on'); } catch (e) {}
     }, 2600);
   }
@@ -12876,7 +12878,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   function hideToastNow() {
     if (!toastEl) return;
     if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
-    toastEl.classList.remove('is-on'); toastEl.classList.remove('is-ok');
+    toastEl.classList.remove('is-on'); toastEl.classList.remove('is-ok'); toastEl.textContent = '';
     try { document.body.classList.remove('toast-on'); } catch (e) {}
   }
 
