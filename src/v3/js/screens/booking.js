@@ -51,17 +51,19 @@ function progressHTML(step) {
 }
 
 /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open)
-   v167 — 한국 법정 공휴일·대체공휴일은 휴무(closed)로 처리(예약 열림 방지) */
+   v168 — 대표님 결정(2026-12-24): "공휴일은 프리랜서니까 하고 싶으면 하는거지"
+   → 공휴일·대체공휴일도 일괄 차단하지 않는다. 선생님 가능 요일이면 open(예약 가능)으로 열고,
+     '공휴일' 표기(data-holiday · 라벨 · aria-label)만 남긴다. 선생님이 개별 휴무로 막은 날만 closed. */
 function dateStateOf(partnerId, iso) {
   const p = partnerOf(partnerId);
   const d = dateAtIso(iso);
   if (!d) return { key: 'closed', label: '휴무', disabled: true };
   if (iso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
   const hol = holidayNameOf(iso);
-  if (hol) return { key: 'closed', label: '휴무', disabled: true, holiday: hol };
-  if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
-  if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true };
-  return { key: 'open', label: '예약 가능', disabled: false };
+  const holTag = hol ? { holiday: hol } : {};
+  if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true, ...holTag };
+  if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true, ...holTag };
+  return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
 }
 
 function dateRowHTML(b, ctx) {
@@ -72,10 +74,10 @@ function dateRowHTML(b, ctx) {
     const st = dateStateOf(b.partnerId, iso);
     const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
     const off = st.disabled ? ' off' : '';
-    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) 휴무` : st.label}`;
+    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
     html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-      + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${st.holiday ? '공휴일' : st.label}</span></button>`;
+      + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
+      + `<span class="avail">${st.label}</span></button>`;
   }
   return html;
 }

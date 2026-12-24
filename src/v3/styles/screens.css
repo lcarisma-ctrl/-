@@ -483,6 +483,7 @@
 /* 날짜 칩 가로 스크롤 스냅 (대표님 승인 요소 유지) */
 .date-row{scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch}
 .date-pick{scroll-snap-align:start}
+.date-pick[data-holiday]>span:first-child{color:#B45309;font-weight:800}
 
 /* 아주 크게 — 마이 메뉴 줄바꿈 안정화 */
 html[data-font-scale="lg"] .menu .val{max-width:44%;white-space:normal;line-height:1.35;text-align:right}

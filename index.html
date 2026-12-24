@@ -903,6 +903,7 @@ h1, h2, h3, h4, p { margin: 0; }
 /* 날짜 칩 가로 스크롤 스냅 (대표님 승인 요소 유지) */
 .date-row{scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch}
 .date-pick{scroll-snap-align:start}
+.date-pick[data-holiday]>span:first-child{color:#B45309;font-weight:800}
 
 /* 아주 크게 — 마이 메뉴 줄바꿈 안정화 */
 html[data-font-scale="lg"] .menu .val{max-width:44%;white-space:normal;line-height:1.35;text-align:right}
@@ -1522,6 +1523,29 @@ const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
 /* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
 const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 검증 · 배상책임보험 가입');
 const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
+/* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
+   대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
+const hasBookablePartner = () => PARTNERS.some((p) => !isPartnerReviewing(p));
+const regionSubOf = (r) => {
+  if (!r) return '';
+  if (r.status !== 'open') return r.sub || '';
+  if (!r.sub) return '';
+  return hasBookablePartner() ? '바로 예약' : '상담 가능';
+};
+const regionPillOf = (r) => {
+  if (!r) return '';
+  if (r.status !== 'open') return r.pill || '';
+  return hasBookablePartner() ? (r.pill || `${r.label} 바로 예약`) : `${r.label} · 상담 가능`;
+};
+const REGION_SHEET_LEAD = () => (hasBookablePartner()
+  ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
+const REGION_FAQ_ANSWER = () => (hasBookablePartner()
+  ? '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
+const REGION_NOTICE_BODY = () => (hasBookablePartner()
+  ? '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
 
 /* v167 — 게스트 정책 한 기준(둘러보기 게스트 · 미연결 카카오 · 완전 로그인)
    · 둘러보기/미연결 카카오: 홈·찾기·상세·상담 문의는 열림, 선생님 기록·예약 상태 새로고침은 로그인(또는 번호 연결) 후
@@ -1638,6 +1662,12 @@ const FAQ = [
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
 ];
 
+/* v168 · 지역 FAQ·공지 본문은 활동 중 선생님 유무에 따라 달라진다(읽을 때 계산하는 getter) */
+(function () {
+  const faq = FAQ.find((f) => f.q === '우리 지역도 방문하나요?');
+  if (faq) Object.defineProperty(faq, 'a', { get() { return REGION_FAQ_ANSWER(); }, enumerable: true, configurable: true });
+})();
+
 // 1분 자가 측정 — 낙상 위험 체크 (5문항 × 3지선다, 0~10점)
 const FALL_Q = [
   { q: '지난 1년 동안 넘어진 적이 있나요?', opts: [['없어요', 0], ['1번 있어요', 1], ['2번 이상 있어요', 2]] },
@@ -1752,6 +1782,12 @@ const NOTICES = [
   { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
 
+/* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */
+(function () {
+  const notice = NOTICES.find((n) => n.title === '덕양구·일산서구는 준비 중');
+  if (notice) Object.defineProperty(notice, 'body', { get() { return REGION_NOTICE_BODY(); }, enumerable: true, configurable: true });
+})();
+
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허를 검증한 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
@@ -1762,7 +1798,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, CONDS, REGIONS, PARTNERS, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, COUPON_CODES, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, CONDS, REGIONS, PARTNERS, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, DAY_KO, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, COUPON_CODES, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -2809,7 +2845,7 @@ return { live, reviewsForTeacher, reviewSummaryOf, loadReviews, loadRecords, loa
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, REGION_SHEET_LEAD, regionSubOf } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -2850,10 +2886,11 @@ closeBtn.addEventListener('click', () => closeSheet());
 
 /* ---------- 지역 선택 (홈) ---------- */
 function openRegion(ctx) {
+  /* v168 · 활동 중 선생님이 없으면(모두 심사 중) '바로 예약' 대신 '상담 가능'으로 안내 */
   openSheet('방문 지역을 골라 주세요',
-    '<p class="sheet-lead">일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.</p>'
+    `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.filter((r) => r.id !== 'all').map((r) => `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${r.sub ? `<small>${r.sub}</small>` : ''}</button>`).join('')
+    + REGIONS.filter((r) => r.id !== 'all').map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);
@@ -3360,7 +3397,19 @@ function reportData(ctx) {
   const assessments = recs.filter((r) => r.kind === 'assessment').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   const journals = recs.filter((r) => r.kind === 'journal');
   const latest = assessments.length ? assessments[assessments.length - 1] : null;
-  return { t, self, bookings, done, pass, assessments, journals, latest };
+  /* v168 · 사용자가 기록한 오늘의 컨디션(1~5)과 최근 컨디션 기록 — 보호자 리포트·공유·인쇄에 실제 값으로 반영 */
+  const todayIso = store.isoToday();
+  const todayCond = (t.todayPain && t.todayPain.date === todayIso && t.todayPain.pain != null)
+    ? { date: t.todayPain.date, pain: Number(t.todayPain.pain), memo: String(t.todayPain.memo || '') } : null;
+  const condHist = (t.history || []).filter((h) => h && h.kind === 'condition' && h.value).slice(0, 5);
+  if (todayCond && !condHist.some((h) => String(h.at || '').slice(0, 10) === todayIso)) {
+    condHist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${todayCond.pain}/5`, memo: todayCond.memo, at: new Date().toISOString() });
+  }
+  const condText = todayCond ? `${todayCond.pain}/5${todayCond.memo ? ' · ' + todayCond.memo : ''}` : (condHist.length ? `${condHist[0].value}${condHist[0].memo ? ' · ' + condHist[0].memo : ''}` : '');
+  const condHistText = condHist.length
+    ? condHist.map((h) => `${String(h.at || '').slice(5, 10).replace('-', '.')} ${h.value}${h.memo ? ' (' + h.memo + ')' : ''}`).join(' · ')
+    : '';
+  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText };
 }
 function openReport(ctx) {
   const d = reportData(ctx);
@@ -3369,11 +3418,15 @@ function openReport(ctx) {
     ['방문 완료', `${d.done.length}건`],
     ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
     ['자가 측정', d.self || '측정 전'],
+    ['오늘의 컨디션', d.condText ? escHtml(d.condText) : '기록 없음'],
+    ['최근 컨디션 기록', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
     ['최근 컨디션 체크', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
+  if (d.condText) lines.push(`· 오늘의 컨디션 ${d.condText}`);
+  if (d.condHistText) lines.push(`· 최근 컨디션 기록 ${d.condHistText}`);
   if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
   if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
   openSheet('보호자 리포트',
@@ -3393,6 +3446,7 @@ function openReport(ctx) {
     const arows = d.assessments.map((r) => `<tr><th>${r.phase === 'eval' ? '첫 컨디션 체크' : `컨디션 체크 ${r.round || ''}회`} (${escHtml(String(r.date || r.at || '').slice(0, 10))})</th><td>통증 ${r.scores.pain ?? '-'} · 움직임 ${r.scores.motion ?? '-'} · 균형 ${r.scores.balance ?? '-'} · 일상동작 ${r.scores.adl ?? '-'} (0~10)</td></tr>`).join('');
     printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
       + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
+      + ((d.condText || d.condHistText) ? `<h2>오늘의 컨디션 · 최근 컨디션 기록</h2><table><tr><th>오늘의 컨디션 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 컨디션 기록</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
       + (arows ? `<h2>컨디션 체크 기록</h2><table>${arows}</table>` : '')
       + (jrows ? `<h2>방문 운동 일지</h2><table>${jrows}</table>` : '')
       + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);
@@ -3632,14 +3686,14 @@ function openReschedule(ctx, bk0) {
   if (!bk) return;
   const p = ctx.partner(bk.partnerId);
   /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full) · 예약 가능(open)
-     v167 — 공휴일·대체공휴일도 휴무(closed) */
+     v168 — 공휴일·대체공휴일도 일괄 차단하지 않는다(대표님 결정 · 프리랜서 자율). 선생님 가능 요일이면 open + '공휴일' 표기 */
   function dateStateOf(dIso, d) {
     if (dIso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
     const hol = holidayNameOf(dIso);
-    if (hol) return { key: 'closed', label: '휴무', disabled: true, holiday: hol };
-    if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
-    if (!TIMES.some((t) => !slotTaken160(bk.partnerId, dIso, t))) return { key: 'full', label: '마감', disabled: true };
-    return { key: 'open', label: '예약 가능', disabled: false };
+    const holTag = hol ? { holiday: hol } : {};
+    if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true, ...holTag };
+    if (!TIMES.some((t) => !slotTaken160(bk.partnerId, dIso, t))) return { key: 'full', label: '마감', disabled: true, ...holTag };
+    return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
   }
   let iso = bk.dateIso || '';
   if (iso) {
@@ -3657,10 +3711,10 @@ function openReschedule(ctx, bk0) {
       const st = dateStateOf(dIso, d);
       const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
       const off = st.disabled ? ' off' : '';
-      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) 휴무` : st.label}`;
+      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
       html += `<button class="date-pick${cls}${off}" type="button" data-iso="${dIso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && iso === dIso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-        + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-        + `<span class="avail">${st.holiday ? '공휴일' : st.label}</span></button>`;
+        + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
+        + `<span class="avail">${st.label}</span></button>`;
     }
     return html;
   }
@@ -4482,7 +4536,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -4565,7 +4619,8 @@ function html(ctx) {
   const recent = ctx.state.recentSearch || [];
   const qEmpty = !(f.q || '').trim();
 
-  const regionChips = REGIONS.map((r) => `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${r.sub ? `<small>${r.sub}</small>` : ''}</button>`).join('');
+  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
+  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
   const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
 
   let listHTML = '';
@@ -4947,17 +5002,19 @@ function progressHTML(step) {
 }
 
 /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open)
-   v167 — 한국 법정 공휴일·대체공휴일은 휴무(closed)로 처리(예약 열림 방지) */
+   v168 — 대표님 결정(2026-12-24): "공휴일은 프리랜서니까 하고 싶으면 하는거지"
+   → 공휴일·대체공휴일도 일괄 차단하지 않는다. 선생님 가능 요일이면 open(예약 가능)으로 열고,
+     '공휴일' 표기(data-holiday · 라벨 · aria-label)만 남긴다. 선생님이 개별 휴무로 막은 날만 closed. */
 function dateStateOf(partnerId, iso) {
   const p = partnerOf(partnerId);
   const d = dateAtIso(iso);
   if (!d) return { key: 'closed', label: '휴무', disabled: true };
   if (iso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
   const hol = holidayNameOf(iso);
-  if (hol) return { key: 'closed', label: '휴무', disabled: true, holiday: hol };
-  if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
-  if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true };
-  return { key: 'open', label: '예약 가능', disabled: false };
+  const holTag = hol ? { holiday: hol } : {};
+  if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true, ...holTag };
+  if (!TIMES.some((tm) => !slotTaken(partnerId, iso, tm))) return { key: 'full', label: '마감', disabled: true, ...holTag };
+  return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
 }
 
 function dateRowHTML(b, ctx) {
@@ -4968,10 +5025,10 @@ function dateRowHTML(b, ctx) {
     const st = dateStateOf(b.partnerId, iso);
     const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
     const off = st.disabled ? ' off' : '';
-    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) 휴무` : st.label}`;
+    const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
     html += `<button class="date-pick${cls}${off}" type="button" data-iso="${iso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && b.dateIso === iso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-      + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-      + `<span class="avail">${st.holiday ? '공휴일' : st.label}</span></button>`;
+      + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
+      + `<span class="avail">${st.label}</span></button>`;
   }
   return html;
 }
@@ -6317,6 +6374,12 @@ function mount(el, ctx) {
       const cur = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {});
       cur.memo = String((document.getElementById('todayMemo') || {}).value || '').trim().slice(0, 200);
       tools.todayPain = cur;
+      /* v168 · 오늘의 컨디션(1~5)을 최근 컨디션 기록에도 남긴다 — 보호자 리포트·공유 리포트에 실제 값으로 반영 */
+      if (cur.pain != null) {
+        const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'condition' && String(h.at || '').slice(0, 10) === today));
+        hist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
+        tools.history = hist.slice(0, 20);
+      }
       ctx.save();
       ctx.toast('오늘의 집 운동·컨디션 기록을 이 기기에 저장했어요');
     } else if (a === 'checkin') {

@@ -115,6 +115,29 @@ export const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 �
 /* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
 export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 검증 · 배상책임보험 가입');
 export const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
+/* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
+   대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
+export const hasBookablePartner = () => PARTNERS.some((p) => !isPartnerReviewing(p));
+export const regionSubOf = (r) => {
+  if (!r) return '';
+  if (r.status !== 'open') return r.sub || '';
+  if (!r.sub) return '';
+  return hasBookablePartner() ? '바로 예약' : '상담 가능';
+};
+export const regionPillOf = (r) => {
+  if (!r) return '';
+  if (r.status !== 'open') return r.pill || '';
+  return hasBookablePartner() ? (r.pill || `${r.label} 바로 예약`) : `${r.label} · 상담 가능`;
+};
+export const REGION_SHEET_LEAD = () => (hasBookablePartner()
+  ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
+export const REGION_FAQ_ANSWER = () => (hasBookablePartner()
+  ? '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
+export const REGION_NOTICE_BODY = () => (hasBookablePartner()
+  ? '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
+  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
 
 /* v167 — 게스트 정책 한 기준(둘러보기 게스트 · 미연결 카카오 · 완전 로그인)
    · 둘러보기/미연결 카카오: 홈·찾기·상세·상담 문의는 열림, 선생님 기록·예약 상태 새로고침은 로그인(또는 번호 연결) 후
@@ -231,6 +254,12 @@ export const FAQ = [
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
 ];
 
+/* v168 · 지역 FAQ·공지 본문은 활동 중 선생님 유무에 따라 달라진다(읽을 때 계산하는 getter) */
+(function () {
+  const faq = FAQ.find((f) => f.q === '우리 지역도 방문하나요?');
+  if (faq) Object.defineProperty(faq, 'a', { get() { return REGION_FAQ_ANSWER(); }, enumerable: true, configurable: true });
+})();
+
 // 1분 자가 측정 — 낙상 위험 체크 (5문항 × 3지선다, 0~10점)
 export const FALL_Q = [
   { q: '지난 1년 동안 넘어진 적이 있나요?', opts: [['없어요', 0], ['1번 있어요', 1], ['2번 이상 있어요', 2]] },
@@ -344,6 +373,12 @@ export const NOTICES = [
   { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
   { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
+
+/* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */
+(function () {
+  const notice = NOTICES.find((n) => n.title === '덕양구·일산서구는 준비 중');
+  if (notice) Object.defineProperty(notice, 'body', { get() { return REGION_NOTICE_BODY(); }, enumerable: true, configurable: true });
+})();
 
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 export const TERMS = [

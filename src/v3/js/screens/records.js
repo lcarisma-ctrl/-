@@ -331,6 +331,12 @@ export function mount(el, ctx) {
       const cur = Object.assign({ date: today, pain: null, memo: '' }, tools.todayPain && tools.todayPain.date === today ? tools.todayPain : {});
       cur.memo = String((document.getElementById('todayMemo') || {}).value || '').trim().slice(0, 200);
       tools.todayPain = cur;
+      /* v168 · 오늘의 컨디션(1~5)을 최근 컨디션 기록에도 남긴다 — 보호자 리포트·공유 리포트에 실제 값으로 반영 */
+      if (cur.pain != null) {
+        const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'condition' && String(h.at || '').slice(0, 10) === today));
+        hist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
+        tools.history = hist.slice(0, 20);
+      }
       ctx.save();
       ctx.toast('오늘의 집 운동·컨디션 기록을 이 기기에 저장했어요');
     } else if (a === 'checkin') {

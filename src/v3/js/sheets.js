@@ -4,6 +4,7 @@ import {
   BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR,
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
   COUPON_CODES, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf,
+  REGION_SHEET_LEAD, regionSubOf,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -46,10 +47,11 @@ closeBtn.addEventListener('click', () => closeSheet());
 
 /* ---------- 지역 선택 (홈) ---------- */
 export function openRegion(ctx) {
+  /* v168 · 활동 중 선생님이 없으면(모두 심사 중) '바로 예약' 대신 '상담 가능'으로 안내 */
   openSheet('방문 지역을 골라 주세요',
-    '<p class="sheet-lead">일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.</p>'
+    `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.filter((r) => r.id !== 'all').map((r) => `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${r.sub ? `<small>${r.sub}</small>` : ''}</button>`).join('')
+    + REGIONS.filter((r) => r.id !== 'all').map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);
@@ -556,7 +558,19 @@ function reportData(ctx) {
   const assessments = recs.filter((r) => r.kind === 'assessment').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   const journals = recs.filter((r) => r.kind === 'journal');
   const latest = assessments.length ? assessments[assessments.length - 1] : null;
-  return { t, self, bookings, done, pass, assessments, journals, latest };
+  /* v168 · 사용자가 기록한 오늘의 컨디션(1~5)과 최근 컨디션 기록 — 보호자 리포트·공유·인쇄에 실제 값으로 반영 */
+  const todayIso = store.isoToday();
+  const todayCond = (t.todayPain && t.todayPain.date === todayIso && t.todayPain.pain != null)
+    ? { date: t.todayPain.date, pain: Number(t.todayPain.pain), memo: String(t.todayPain.memo || '') } : null;
+  const condHist = (t.history || []).filter((h) => h && h.kind === 'condition' && h.value).slice(0, 5);
+  if (todayCond && !condHist.some((h) => String(h.at || '').slice(0, 10) === todayIso)) {
+    condHist.unshift({ kind: 'condition', label: '오늘의 컨디션', value: `${todayCond.pain}/5`, memo: todayCond.memo, at: new Date().toISOString() });
+  }
+  const condText = todayCond ? `${todayCond.pain}/5${todayCond.memo ? ' · ' + todayCond.memo : ''}` : (condHist.length ? `${condHist[0].value}${condHist[0].memo ? ' · ' + condHist[0].memo : ''}` : '');
+  const condHistText = condHist.length
+    ? condHist.map((h) => `${String(h.at || '').slice(5, 10).replace('-', '.')} ${h.value}${h.memo ? ' (' + h.memo + ')' : ''}`).join(' · ')
+    : '';
+  return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText };
 }
 export function openReport(ctx) {
   const d = reportData(ctx);
@@ -565,11 +579,15 @@ export function openReport(ctx) {
     ['방문 완료', `${d.done.length}건`],
     ['남은 이용권', d.pass ? `${store.remainingSessions(ctx.state)}회` : '없음'],
     ['자가 측정', d.self || '측정 전'],
+    ['오늘의 컨디션', d.condText ? escHtml(d.condText) : '기록 없음'],
+    ['최근 컨디션 기록', d.condHistText ? escHtml(d.condHistText) : '기록 없음'],
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
     ['최근 컨디션 체크', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
+  if (d.condText) lines.push(`· 오늘의 컨디션 ${d.condText}`);
+  if (d.condHistText) lines.push(`· 최근 컨디션 기록 ${d.condHistText}`);
   if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
   if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
   openSheet('보호자 리포트',
@@ -589,6 +607,7 @@ export function openReport(ctx) {
     const arows = d.assessments.map((r) => `<tr><th>${r.phase === 'eval' ? '첫 컨디션 체크' : `컨디션 체크 ${r.round || ''}회`} (${escHtml(String(r.date || r.at || '').slice(0, 10))})</th><td>통증 ${r.scores.pain ?? '-'} · 움직임 ${r.scores.motion ?? '-'} · 균형 ${r.scores.balance ?? '-'} · 일상동작 ${r.scores.adl ?? '-'} (0~10)</td></tr>`).join('');
     printDoc('보호자 리포트', `<h1>똑똑쌤 보호자 리포트</h1><p class="pd-meta">${escHtml(u.loggedIn ? u.name + ' 님' : '')} · ${new Date().toLocaleDateString('ko-KR')}</p>`
       + `<p>예약 ${d.bookings.filter((b) => b && b.status !== 'canceled').length}건 · 방문 완료 ${d.done.length}건 · 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'} · 자가 측정 ${escHtml(d.self || '측정 전')}</p>`
+      + ((d.condText || d.condHistText) ? `<h2>오늘의 컨디션 · 최근 컨디션 기록</h2><table><tr><th>오늘의 컨디션 (1~5)</th><td>${escHtml(d.condText || '기록 없음')}</td></tr>${d.condHist.length ? `<tr><th>최근 컨디션 기록</th><td>${escHtml(d.condHistText)}</td></tr>` : ''}</table>` : '')
       + (arows ? `<h2>컨디션 체크 기록</h2><table>${arows}</table>` : '')
       + (jrows ? `<h2>방문 운동 일지</h2><table>${jrows}</table>` : '')
       + `<p class="pd-foot">${escHtml(BRAND.disclaimer)} 이 리포트는 의료기관의 진단서·처방전이 아닙니다.</p>`);
@@ -828,14 +847,14 @@ export function openReschedule(ctx, bk0) {
   if (!bk) return;
   const p = ctx.partner(bk.partnerId);
   /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full) · 예약 가능(open)
-     v167 — 공휴일·대체공휴일도 휴무(closed) */
+     v168 — 공휴일·대체공휴일도 일괄 차단하지 않는다(대표님 결정 · 프리랜서 자율). 선생님 가능 요일이면 open + '공휴일' 표기 */
   function dateStateOf(dIso, d) {
     if (dIso < store.isoToday()) return { key: 'past', label: '지난 날', disabled: true };
     const hol = holidayNameOf(dIso);
-    if (hol) return { key: 'closed', label: '휴무', disabled: true, holiday: hol };
-    if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true };
-    if (!TIMES.some((t) => !slotTaken160(bk.partnerId, dIso, t))) return { key: 'full', label: '마감', disabled: true };
-    return { key: 'open', label: '예약 가능', disabled: false };
+    const holTag = hol ? { holiday: hol } : {};
+    if (!p.days.includes(d.getDay())) return { key: 'closed', label: '휴무', disabled: true, ...holTag };
+    if (!TIMES.some((t) => !slotTaken160(bk.partnerId, dIso, t))) return { key: 'full', label: '마감', disabled: true, ...holTag };
+    return { key: 'open', label: '예약 가능', disabled: false, ...holTag };
   }
   let iso = bk.dateIso || '';
   if (iso) {
@@ -853,10 +872,10 @@ export function openReschedule(ctx, bk0) {
       const st = dateStateOf(dIso, d);
       const cls = d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : '';
       const off = st.disabled ? ' off' : '';
-      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) 휴무` : st.label}`;
+      const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 ${st.holiday ? `공휴일(${st.holiday}) · ${st.label}` : st.label}`;
       html += `<button class="date-pick${cls}${off}" type="button" data-iso="${dIso}" data-state="${st.key}"${st.holiday ? ` data-holiday="${st.holiday}"` : ''} aria-pressed="${!st.disabled && iso === dIso}" aria-disabled="${st.disabled}" aria-label="${aria}" ${st.disabled ? 'disabled' : ''}>`
-        + `<span>${i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`}</span><b>${d.getDate()}</b>`
-        + `<span class="avail">${st.holiday ? '공휴일' : st.label}</span></button>`;
+        + `<span>${st.holiday ? '공휴일' : (i === 0 ? '오늘' : `${DAY_KO[d.getDay()]}요일`)}</span><b>${d.getDate()}</b>`
+        + `<span class="avail">${st.label}</span></button>`;
     }
     return html;
   }
