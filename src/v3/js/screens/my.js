@@ -50,7 +50,7 @@ export function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${u.name}</h2><p>${u.masked} · 로그인됨${u.admin ? ' · 관리자' : ''}</p></div>
-          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">내 정보</button>
+          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
@@ -62,7 +62,7 @@ export function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
-          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">번호 연결</button>
+          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">번호 연결</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>
@@ -74,7 +74,7 @@ export function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>게스트</h2><p>로그인 전이에요</p></div>
-          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:8px 12px;min-height:44px;font-size:.82rem;white-space:nowrap">로그인</button>
+          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${passes}<small> 회</small></b></button>

@@ -1,0 +1,229 @@
+{
+ "checks": [
+  {
+   "name": "v171 index.html · app-version v171 · __ttokttok.version v171",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 .hero-track touch-action: pan-x pan-y (pan-y 단독 제거) · scroll-snap 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 .hero-card/img/span — -webkit-user-drag:none · user-select:none · touch-action pan-x pan-y · 내부 pointer-events:none",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 스와이프 판정 — |dx|≥38px · |dx|>|dy|×1.2 · 시작 슬라이드 기준 ±1장 go(startIdx ± 1)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 터치/포인터 — touchstart·touchend·touchcancel · pointerdown·pointerup (마우스만, touch 중복 제외) · passive true",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 스와이프 직후 350ms click 무시 — 캡처 단계에서 preventDefault·stopPropagation(상담/예약 오인 이동 방지)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 자동 전환 일시 정지 후 재개 — pausedUntil = now + 6000 · 4.5초 간격 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#1 scroll 활성 점 동기화 유지 + 프로그램 이동 중 되돌림 방지(lockUntil) · onLeave 정리(타이머·리스너)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 .btn 전역 기준 — 15px(0.9375rem) · 600 · 48px · 반경 14px · 패딩 12px 16px · 아이콘 18px",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 잠금 카드 — 제목 16px/700 · 본문 14px · 버튼 15/600/48/14 · 아이콘 18px · 잠금 아이콘 46px",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 상담 탭 섹션 제목 — 20px/800 → 17px/700 (.chat-sec .sec-head h3 · .consult-sec 고객센터)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 consult.js — 카카오 채널 상담 아이콘 18px · 잠금 카드와 겹치던 중복 안내문 제거",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 히어로 CTA도 전역 기준 — 15px/600/46px/패딩 12px 18px/14px (강조 예외 해제) · 게이트 CTA만 첫 화면 예외",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#4 히어로 제목 28px → 24px(1.5rem)/line-height 1.24/-.02em · 신뢰 바 제목 14px/700 · 설명 12.5px · 세 칸 플렉스 정렬",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 나머지 .btn 오버라이드 슬림 — next-card 600/48 · rec-empty 15/600/48 · 시트 48 · tut 48 · detail-cta 패딩 12px",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 카카오 카드 k-btn · 로그인 시트 kk-btn — 15px/600/48px/14px",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#3 .btn 계열 전역 감사 — 17px 이상·800 잔존 0 (게이트 CTA·로그인 배너·sm 예외만)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "#1 히어로 트랙 computed touch-action = pan-x pan-y (iOS 가로 스와이프 허용) · scroll-snap x mandatory",
+   "ok": true,
+   "detail": "('pan-x pan-y', 'x mandatory')"
+  },
+  {
+   "name": "#1 히어로 카드/이미지 — touch-action pan-x pan-y · user-select none · -webkit-user-drag none · img pointer-events none",
+   "ok": true,
+   "detail": "{'cardTouch': 'pan-x pan-y', 'imgTouch': 'pan-x pan-y', 'cardSel': 'none', 'cardDrag': 'none', 'imgDrag': 'none', 'imgPE': 'none'}"
+  },
+  {
+   "name": "히어로 3장 · 처음 활성 점 1번 · 자동 전환 켜짐 · 해시 #/home",
+   "ok": true,
+   "detail": "{'index': 0, 'autoplay': True, 'h2': {'fs': 24, 'lh': 29.76, 'ls': -0.48, 'fw': '800', 'txt': '움직임·근력·균형, / 40분 무료 평가부터', 'h': 59.5}, 'capBtn': {'fs': 15, 'fw': '600', 'h': 46, 'pad': '12px 18px', 'rad': '14px', 'txt': '상담으로 먼저 문의하기'}, 'capTop': 604.1, 'capH': 190.5, 'cardH': 356, 'dots': [True, False, False], 'sel': ['true', 'false', 'false'], 'hash': '#/home', 'left': 0, 'cw': 350, 'rect': {'x':"
+  },
+  {
+   "name": "#4 히어로 제목 — 24px(1.5rem) · line-height 1.24(29.8px) · letter-spacing -.02em(-0.48px) · 800",
+   "ok": true,
+   "detail": "{'fs': 24, 'lh': 29.76, 'ls': -0.48, 'fw': '800', 'txt': '움직임·근력·균형, / 40분 무료 평가부터', 'h': 59.5}"
+  },
+  {
+   "name": "#4 히어로 CTA — 15px · 600 · 높이 46px · 패딩 12px 18px · 반경 14px (슬림)",
+   "ok": true,
+   "detail": "{'fs': 15, 'fw': '600', 'h': 46, 'pad': '12px 18px', 'rad': '14px', 'txt': '상담으로 먼저 문의하기'}"
+  },
+  {
+   "name": "#4 히어로 캡션이 카드 안에 여유 있게 들어감(넘침 없음) · 카드 높이 356px 유지",
+   "ok": true,
+   "detail": "(604.1, 190.5, {'x': 20, 'y': 454.6, 'w': 350, 'h': 356}, 356)"
+  },
+  {
+   "name": "#4 신뢰 바 — 3칸(면허 검증 · 배상책임보험 · 100% 환불) 제목 14px/700 한 줄 · 설명 12.5px · 세 칸 같은 높이·아이콘·글자 가운데 정렬",
+   "ok": true,
+   "detail": "[{'t': '면허 검증', 'fs': 14, 'fw': '700', 'sw': 50, 'cw': 50, 'lines': 1, 'sfs': 12.5, 'sLines': 2, 'h': 119.1, 'bTop': 687.6, 'sTop': 709.5, 'cx': 79, 'bx': 79}, {'t': '배상책임보험', 'fs': 14, 'fw': '700', 'sw': 71, 'cw': 71, 'lines': 1, 'sfs': 12.5, 'sLines': 2, 'h': 119.1, 'bTop': 687.6, 'sTop': 709.5, 'cx': 195, 'bx': 195.5}, {'t': '100% 환불', 'fs': 14, 'fw': '700', 'sw': 69, 'cw': 69, 'lines': 1, 'sfs"
+  },
+  {
+   "name": "#1 터치 스와이프 왼쪽(310→80) → 1번→2번 슬라이드 · 활성 점 2번 · 해시 #/home 유지(화면 이동 없음)",
+   "ok": true,
+   "detail": "{'index': 1, 'autoplay': True, 'h2': {'fs': 24, 'lh': 29.76, 'ls': -0.48, 'fw': '800', 'txt': '움직임·근력·균형, / 40분 무료 평가부터', 'h': 59.5}, 'capBtn': {'fs': 15, 'fw': '600', 'h': 46, 'pad': '12px 18px', 'rad': '14px', 'txt': '상담으로 먼저 문의하기'}, 'capTop': 368.1, 'capH': 190.5, 'cardH': 356, 'dots': [False, True, False], 'sel': ['false', 'true', 'false'], 'hash': '#/home', 'left': 350, 'cw': 350, 'rect': {'x"
+  },
+  {
+   "name": "#1 터치 스와이프 오른쪽(80→310) → 2번→1번 복귀 · 활성 점 1번 · 해시 #/home 유지",
+   "ok": true,
+   "detail": "{'index': 0, 'autoplay': True, 'h2': {'fs': 24, 'lh': 29.76, 'ls': -0.48, 'fw': '800', 'txt': '움직임·근력·균형, / 40분 무료 평가부터', 'h': 59.5}, 'capBtn': {'fs': 15, 'fw': '600', 'h': 46, 'pad': '12px 18px', 'rad': '14px', 'txt': '상담으로 먼저 문의하기'}, 'capTop': 368.1, 'capH': 190.5, 'cardH': 356, 'dots': [True, False, False], 'sel': ['true', 'false', 'false'], 'hash': '#/home', 'left': 0, 'cw': 350, 'rect': {'x':"
+  },
+  {
+   "name": "#1 단순 탭(이동 <5px) → 상담/예약 화면으로 정상 이동 (#/consult)",
+   "ok": true,
+   "detail": "#/consult"
+  },
+  {
+   "name": "#1 마우스 드래그(100px)도 다음 슬라이드로 이동 · 드래그 직후 click 무시(prevented) · 화면 이동 없음",
+   "ok": true,
+   "detail": "({'prevented': True, 'hash': '#/home', 'index': 1}, [False, True, False])"
+  },
+  {
+   "name": "22초 체류 renderStats(): guarded 0 (무한 렌더 없음) · 크래시 0",
+   "ok": true,
+   "detail": "({'count': 5, 'guarded': 0, 'wave': 2}, [])"
+  },
+  {
+   "name": "#2 상담 탭 잠금 카드 버튼 2개 — \"카카오톡 채널 상담\"(노랑) · \"전화 문의 남기기\"(연파랑) 15px/600/48px/14px/패딩 12 16 · 아이콘 18px",
+   "ok": true,
+   "detail": "[{'t': '카카오톡 채널 상담', 'fs': 15, 'fw': '600', 'h': 48, 'w': 308, 'rad': '14px', 'pad': '12px 16px', 'lh': '20.25px', 'icon': 18, 'bg': 'rgb(254, 229, 0)', 'color': 'rgb(25, 25, 25)', 'sw': 308, 'cw': 308}, {'t': '전화 문의 남기기', 'fs': 15, 'fw': '600', 'h': 48, 'w': 308, 'rad': '14px', 'pad': '12px 16px', 'lh': '20.25px', 'icon': 18, 'bg': 'rgb(234, 243, 255)', 'color': 'rgb(27, 100, 218)', 'sw': 308, 'c"
+  },
+  {
+   "name": "#2 잠금 카드 제목·본문 — 제목 \"예약 요청을 확인하고 있어요\" 16px/700 · 본문 14px · 좌우 넘침 0",
+   "ok": true,
+   "detail": "({'t': '예약 요청을 확인하고 있어요', 'fs': 16, 'fw': '700', 'color': 'rgb(20, 33, 61)'}, {'fs': 14, 'fw': '400', 'lh': '23.1px', 'color': 'rgb(71, 85, 105)'}, 46, 390)"
+  },
+  {
+   "name": "#2 상담 탭 제목 위계 — 화면 제목(\"상담\") 아래 섹션 제목 \"선생님 채팅\"·\"고객센터\" 17px/700 · 보조문구 13.5px 유지",
+   "ok": true,
+   "detail": "({'t': '선생님 채팅', 'fs': 17, 'fw': '700'}, {'t': '고객센터', 'fs': 17, 'fw': '700'}, {'fs': 13.5008, 'color': 'rgb(91, 107, 128)'})"
+  },
+  {
+   "name": "#2 잠금 카드와 겹치던 중복 안내문 제거 · 카드 안내문만 남음",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "#2 상담 탭 일반 버튼(문의 남기기·전화 예약 요청·알림 문구) 모두 15px/600/48px",
+   "ok": true,
+   "detail": "[{'t': '문의 남기기', 'fs': 15, 'fw': '600', 'h': 48, 'vis': True}, {'t': '전화 예약 요청 남기기', 'fs': 15, 'fw': '600', 'h': 48, 'vis': True}, {'t': '알림 문구 미리보기', 'fs': 15, 'fw': '600', 'h': 48, 'vis': True}]"
+  },
+  {
+   "name": "#2 채팅 화면 잠금 카드(\"예약 확정 후 선생님 채팅이 열려요\") — 제목 16/700 · 버튼 15/600/48/14",
+   "ok": true,
+   "detail": "{'h4': '예약 확정 후 선생님 채팅이 열려요', 'h4fs': 16, 'h4fw': '700', 't': '상담 탭으로 가기', 'fs': 15, 'fw': '600', 'h': 48, 'rad': '14px'}"
+  },
+  {
+   "name": "#3 전 화면 일반 .btn — 모두 15px · 600 · 48px(46~50) 기준 (로그인 배너·sm 제외 · 히어로 CTA 포함)",
+   "ok": true,
+   "detail": "15개 모두 통과"
+  },
+  {
+   "name": "#3 예외 확인 — 로그인 배너만 14px/700/48px (히어로 CTA는 이제 15/600/46 기준에 포함)",
+   "ok": true,
+   "detail": "[('#/home', '카카오로 시작', 14, '700', 48), ('#/home', '번호로 시작', 14, '700', 48), ('#/records', '이 날 기록 저장', 13.5, '600', 44), ('#/records', '오늘 기록 저장', 13.5, '600', 44)]"
+  },
+  {
+   "name": "#3 .btn 텍스트 한 줄 넘침 0 · 390px 가로 스크롤 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "#3 상세 하단 CTA — 하트 버튼·CTA 버튼 모두 48px 정렬 · CTA 15px/600 (57px 잔존 0)",
+   "ok": true,
+   "detail": "{'hb': 48, 'hbRad': '14px', 'b': 48, 'fs': 15, 'fw': '600'}"
+  },
+  {
+   "name": "#3 마이 프로필 로그인 버튼 — 13px/44px → 15px/600/48px",
+   "ok": true,
+   "detail": "{'t': '로그인', 'fs': 15, 'fw': '600', 'h': 48}"
+  },
+  {
+   "name": "#3 내 정보 시트 버튼 9개 — 15px/600/48px 유지(회귀 없음)",
+   "ok": true,
+   "detail": "[{'fs': 15, 'fw': '600', 'h': 48}, {'fs': 15, 'fw': '600', 'h': 48}, {'fs': 15, 'fw': '600', 'h': 48}]"
+  }
+ ],
+ "shots": [
+  "/workspace/downloads/v171-shot/v171_hero_slide1.png",
+  "/workspace/downloads/v171-shot/v171_hero_h2_glyph.png",
+  "/workspace/downloads/v171-shot/v171_trust_bar.png",
+  "/workspace/downloads/v171-shot/v171_hero_slide2_swiped.png",
+  "/workspace/downloads/v171-shot/v171_hero_slide1_back.png",
+  "/workspace/downloads/v171-shot/v171_chat_buttons.png",
+  "/workspace/downloads/v171-shot/v171_chat_locked.png",
+  "/workspace/downloads/v171-shot/v171_home.png",
+  "/workspace/downloads/v171-shot/v171_records.png",
+  "/workspace/downloads/v171-shot/v171_detail_A.png",
+  "/workspace/downloads/v171-shot/v171_my.png"
+ ],
+ "console_errors": [],
+ "page_errors": [],
+ "summary": {
+  "ok": 41,
+  "total": 41,
+  "failed": []
+ }
+}

@@ -247,10 +247,14 @@ export function html(ctx) {
   </div>`;
 }
 
-/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리 */
+/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리
+   v171 — 대표님 12:01 실기기 피드백("아래 점을 슬라이드도 맞지만 사진을 스와이프 하면 넘어가게"):
+          touch-action pan-x pan-y + 명시적 터치/마우스 스와이프(|dx|≥38px · |dx|>|dy|×1.2) → 시작 슬라이드 기준 ±1장 이동 ·
+          스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
 let heroTimer = null;
 let heroCleanup = null;
 const HERO_INTERVAL = 4500;
+const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
@@ -265,10 +269,11 @@ function setupHeroCarousel(el, ctx) {
   if (!n) return;
   let idx = 0;
   let pausedUntil = 0;
-  let swiped = false;
-  let moved = false;
+  let ignoreClickUntil = 0;
+  let lockUntil = 0;
   let down = null;
   let raf = 0;
+  let settleTimer = 0;
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const step = () => Math.max(1, track.clientWidth || 1);
   const setActive = (i) => {
@@ -283,13 +288,24 @@ function setupHeroCarousel(el, ctx) {
   };
   const go = (i, smooth = true) => {
     const to = ((i % n) + n) % n;
-    track.scrollTo({ left: to * step(), behavior: (!smooth || reduce) ? 'auto' : 'smooth' });
+    const animate = !!(smooth && !reduce);
+    lockUntil = Date.now() + (animate ? 700 : 0);
+    track.scrollTo({ left: to * step(), behavior: animate ? 'smooth' : 'auto' });
     setActive(to);
+    /* v171 — 네이티브 스냅·관성 스크롤과 스크립트 스크롤이 겹칠 때 최종 위치를 한 번 더 빚어맞춘다 */
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      settleTimer = 0;
+      if (down || !document.body.contains(track)) return;
+      const want = to * step();
+      if (Math.abs(track.scrollLeft - want) > 2) track.scrollTo({ left: want, behavior: 'auto' });
+    }, 480);
   };
   const onScroll = () => {
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
+      if (Date.now() < lockUntil) return; /* 프로그램 이동 중에는 활성 점을 되돌리지 않는다 */
       const i = Math.round(track.scrollLeft / step());
       if (i !== idx && i >= 0 && i < n) setActive(i);
     });
@@ -301,37 +317,50 @@ function setupHeroCarousel(el, ctx) {
     pausedUntil = Date.now() + 6000;
     go(Number(d.dataset.heroDot));
   };
-  const onDown = (e) => {
-    const p = e.touches && e.touches[0] ? e.touches[0] : e;
-    down = { x: p.clientX, y: p.clientY, t: Date.now() }; swiped = false; moved = false;
-  };
-  const onMove = (e) => {
+  /* 스와이프 판정 — 시작 시점의 슬라이드(startIdx)를 붙잡아 네이티브 스크롤·scroll 이벤트와 겹쳐도 한 장만 넘어가게 한다 */
+  const startSwipe = (x, y) => { if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; } down = { x, y, t: Date.now(), startIdx: idx }; };
+  const endSwipe = (x, y) => {
     if (!down) return;
-    const p = e.touches && e.touches[0] ? e.touches[0] : e;
-    const dx = Math.abs(p.clientX - down.x), dy = Math.abs(p.clientY - down.y);
-    if (dx > 8 && dx > dy) { swiped = true; moved = true; }
+    const d = down; down = null;
+    const dx = x - d.x, dy = y - d.y;
+    if (Math.abs(dx) < HERO_SWIPE_MIN || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+    pausedUntil = Date.now() + 6000;      /* 자동 전환 일시 정지 후 재개 */
+    ignoreClickUntil = Date.now() + 350;   /* 스와이프 직후 click 무시(상담/예약 오인 이동 방지) */
+    go(d.startIdx + (dx < 0 ? 1 : -1));
   };
-  const onUp = () => { if (moved) pausedUntil = Date.now() + 6000; down = null; moved = false; setTimeout(() => { swiped = false; }, 350); };
-  const onClickCapture = (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; return; } };
+  const onTouchStart = (e) => { const t = e.touches && e.touches[0]; if (t) startSwipe(t.clientX, t.clientY); };
+  const onTouchEnd = (e) => {
+    const t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+    if (!t) { down = null; return; }
+    endSwipe(t.clientX, t.clientY);
+  };
+  const onTouchCancel = () => { down = null; };
+  const onPointerDown = (e) => { if (e.pointerType === 'touch') return; startSwipe(e.clientX, e.clientY); };
+  const onPointerUp = (e) => { if (e.pointerType === 'touch') return; endSwipe(e.clientX, e.clientY); };
+  const onPointerCancel = (e) => { if (e.pointerType === 'touch') return; down = null; };
+  const onClickCapture = (e) => {
+    if (Date.now() < ignoreClickUntil) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
+  };
   track.addEventListener('scroll', onScroll, { passive: true });
   const dotWrap = el.querySelector('.hero-dots');
   if (dotWrap) dotWrap.addEventListener('click', onDot);
-  track.addEventListener('pointerdown', onDown, { passive: true });
-  track.addEventListener('pointermove', onMove, { passive: true });
-  track.addEventListener('pointerup', onUp, { passive: true });
-  track.addEventListener('pointercancel', onUp, { passive: true });
-  track.addEventListener('touchstart', onDown, { passive: true });
-  track.addEventListener('touchmove', onMove, { passive: true });
-  track.addEventListener('touchend', onUp, { passive: true });
+  track.addEventListener('touchstart', onTouchStart, { passive: true });
+  track.addEventListener('touchend', onTouchEnd, { passive: true });
+  track.addEventListener('touchcancel', onTouchCancel, { passive: true });
+  track.addEventListener('pointerdown', onPointerDown, { passive: true });
+  track.addEventListener('pointerup', onPointerUp, { passive: true });
+  track.addEventListener('pointercancel', onPointerCancel, { passive: true });
   track.addEventListener('click', onClickCapture, true);
   heroCleanup = () => {
     try { track.removeEventListener('scroll', onScroll); } catch (_) {}
     try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
     try {
-      track.removeEventListener('pointerdown', onDown); track.removeEventListener('pointermove', onMove);
-      track.removeEventListener('pointerup', onUp); track.removeEventListener('pointercancel', onUp);
-      track.removeEventListener('touchstart', onDown); track.removeEventListener('touchmove', onMove);
-      track.removeEventListener('touchend', onUp); track.removeEventListener('click', onClickCapture, true);
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
+      track.removeEventListener('touchstart', onTouchStart); track.removeEventListener('touchend', onTouchEnd);
+      track.removeEventListener('touchcancel', onTouchCancel);
+      track.removeEventListener('pointerdown', onPointerDown); track.removeEventListener('pointerup', onPointerUp);
+      track.removeEventListener('pointercancel', onPointerCancel);
+      track.removeEventListener('click', onClickCapture, true);
     } catch (_) {}
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };

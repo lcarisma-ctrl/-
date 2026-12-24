@@ -44,7 +44,7 @@ export function html(ctx) {
     ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
     : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.'}</p>
       <div class="lk-btns">
-        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오톡 채널 상담</a>
+        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
         <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
       </div>
     </div>`;
@@ -101,10 +101,9 @@ export function html(ctx) {
   <div class="chat-sec">
     <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
     ${chatBlock}
-    <p class="notice" style="margin-top:12px">예약 확정 전에는 카카오 채널과 전화 문의 남기기로 먼저 물어보세요. 예약 확정 후에는 이곳에서 담당 선생님과 1:1 채팅을 할 수 있어요.</p>
   </div>
 
-  <div class="sec-head" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
+  <div class="sec-head consult-sec" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
   <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
     <p class="k-eyebrow">가장 빠른 문의</p>
     <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>

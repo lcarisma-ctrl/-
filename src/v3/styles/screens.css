@@ -12,10 +12,13 @@
 .hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
 /* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
 .hero-carousel{margin:22px 20px 0}
-.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
+/* v171 — 히어로 손가락 스와이프: 가로·세로 모두 허용(pan-x pan-y) · 이미지 드래그/선택/롱프레스가 스와이프를 삼키지 않게 */
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
 .hero-track::-webkit-scrollbar{display:none}
 .hero-card{margin:0;flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:linear-gradient(135deg,#2E7BF0 0%,#1B64DA 46%,#14213D 100%);border-radius:24px;overflow:hidden;position:relative;box-shadow:none;
-  text-align:left;display:block;padding:0}
+  text-align:left;display:block;padding:0;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
+.hero-card .shade,.hero-card .cap,.hero-card img,.hero-card h2,.hero-card p,.hero-card .badge,.hero-card .btn{pointer-events:none}
+.hero-card img,.hero-card span{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}
 .hero-dots{display:flex;justify-content:center;align-items:center;gap:0;margin-top:6px}
 .hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
 .hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
@@ -24,18 +27,22 @@
 .hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.92) 0,rgba(10,22,48,.82) 24%,rgba(10,22,48,.62) 40%,rgba(10,22,48,.34) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
 .hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
 .hero-card .cap{position:absolute;left:22px;right:22px;bottom:16px;color:#fff}
-.hero-card .cap h2{font-size:1.75rem;line-height:1.34;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
+/* v171 — 대표님 12:11 피드백(IMG_8714 "글자도 크고") · 
+   히어로 제목 28px → 24px(1.5rem)/line-height 1.24 · "균" 두 다리 뭉침 없는지 캡처 확인 */
+.hero-card .cap h2{font-size:1.5rem;line-height:1.24;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;word-break:keep-all;text-shadow:0 1px 12px rgba(6,14,30,.32)}
 .hero-card .cap p{margin:0 0 12px;font-size:0.875rem;line-height:1.5;color:#dbe9fd;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.28)}
-.hero-card .cap .btn{min-height:52px}
+/* v171 — 히어로 CTA도 전역 기준(15px/600)으로 슬림: 패딩 12px 18px · 높이 46px (강조 배너 예외 해제) */
+.hero-card .cap .btn{min-height:46px;padding:12px 18px;font-size:0.9375rem;font-weight:600;border-radius:14px}
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
 .hero-price .was{font-size:0.875rem;color:#b9cbe8;text-decoration:line-through}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
   border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.trust div{padding:17px 8px 15px;text-align:center}
+.trust div{padding:16px 8px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .trust div+div{border-left:1px solid var(--line2)}
 .trust svg{width:22px;height:22px;color:var(--blue-d);margin:0 auto 8px;display:block}
-.trust b{display:block;font-size:0.8438rem;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
+/* v171 — 신뢰 바 제목 14px/700 · 설명 12.5px · 세 칸 같은 기준선에 맞춤 */
+.trust b{display:block;font-size:0.875rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
 .trust span{font-size:0.78125rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
 .cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cond{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 6px 15px;text-align:center;
@@ -192,8 +199,8 @@
 .review .when{font-size:0.78125rem;color:var(--faint);margin-left:auto}
 .review p{margin:0;font-size:0.9062rem;line-height:1.72;color:var(--sub);word-break:keep-all}
 .detail-cta{display:grid;grid-template-columns:54px 1.05fr 1.35fr;gap:8px}
-.detail-cta .btn{white-space:nowrap;padding:13px 8px}
-.detail-cta .heartbtn{border:1.5px solid var(--line);border-radius:16px;background:#fff;display:grid;place-items:center;color:var(--sub);min-height:57px}
+.detail-cta .btn{white-space:nowrap;padding:12px 8px}
+.detail-cta .heartbtn{border:1.5px solid var(--line);border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--sub);min-height:48px}
 .detail-cta .heartbtn svg{width:23px;height:23px}
 .detail-cta .heartbtn[aria-pressed="true"]{color:var(--red);border-color:#ffd6da;background:#fff0f1}
 .detail-cta .heartbtn[aria-pressed="true"] svg{fill:var(--red)}
@@ -303,7 +310,7 @@
 .next-card h3{font-size:1.25rem;line-height:1.44;margin:0 0 7px;font-weight:800;color:var(--navy);word-break:keep-all}
 .next-card p{margin:0 0 17px;color:var(--sub);font-size:0.875rem;line-height:1.62;word-break:keep-all}
 .next-card .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.next-card .btn{min-height:50px;font-size:0.9375rem;font-weight:700}
+.next-card .btn{min-height:48px;font-size:0.9375rem;font-weight:600}
 .menu-head{font-size:0.8125rem;font-weight:800;letter-spacing:.05em;color:var(--faint);margin:30px 4px 11px}
 .menu-card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:4px 19px}
 .menu button,.menu a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;
@@ -370,6 +377,8 @@
 /* ---------- teacher chat ---------- */
 .chat-sec{margin:8px 20px 0}
 .chat-sec .sec-head{margin-bottom:13px}
+/* v171 — 화면 제목(상담) 아래 섹션 제목은 한 단계 낮춰 균형: 20px/800 → 17px/700 (상담 탭의 선생님 채팅·고객센터) */
+.chat-sec .sec-head h3,.consult-sec.sec-head h3{font-size:1.0625rem;font-weight:700;letter-spacing:-.02em}
 .chat-list-card{background:#fff;border:1px solid var(--line2);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .chat-entry{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px 17px;border-bottom:1px solid var(--line2);transition:background .15s}
 .chat-entry:last-child{border-bottom:0}
@@ -461,8 +470,8 @@
 .kakao-card .k-eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.08em;color:#7a5c00;margin:0 0 8px}
 .kakao-card h2{font-size:1.4375rem;line-height:1.42;font-weight:800;letter-spacing:-.03em;margin:0 0 7px;word-break:keep-all}
 .kakao-card p{margin:0 0 17px;font-size:0.875rem;line-height:1.62;color:#4d4300;word-break:keep-all}
-.kakao-card .k-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#191919;color:#fff;border-radius:15px;min-height:54px;font-size:1rem;font-weight:800}
-.kakao-card .k-btn svg{width:20px;height:20px}
+.kakao-card .k-btn{display:flex;align-items:center;justify-content:center;gap:7px;background:#191919;color:#fff;border-radius:14px;min-height:48px;font-size:0.9375rem;font-weight:600}
+.kakao-card .k-btn svg{width:18px;height:18px}
 .callback-note{display:flex;gap:13px;margin:14px 20px 0;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:18px 19px}
 .callback-note .ic{width:42px;height:42px;border-radius:14px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none}
 .callback-note .ic svg{width:20px;height:20px}
@@ -525,7 +534,8 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 .sheet-body .btn.acct-btn.line{font-weight:600}
 /* 기록 탭 버튼: 한 단계 가볍게 */
 .records-srv .btn.sm,#todayBox .btn.sm,#selfLogBox .btn.sm{font-size:0.84375rem;font-weight:600;min-height:44px;padding:9px 12px}
-.rec-empty .btn{min-height:50px;font-size:1rem;font-weight:700}
+/* v171 — 빈 상태 버튼도 전역 기준(15px/600/48px)으로 통일 */
+.rec-empty .btn{min-height:48px;font-size:0.9375rem;font-weight:600}
 .rec-empty .btn.line{font-weight:600}
 .rec-empty .btn+.btn{min-height:48px;font-size:0.9375rem}
 /* 기록 탭 몸 상태 기록 카드 */

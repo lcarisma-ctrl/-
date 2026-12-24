@@ -46,6 +46,7 @@
 .gate-h1{margin:8px 0 0;font-size:1.6rem;line-height:1.36;letter-spacing:-.04em;font-weight:800;color:#0F1F3D;word-break:keep-all}
 .gate-sub{margin:10px 0 0;font-size:.95rem;font-weight:600;color:#64748B;letter-spacing:-.01em;word-break:keep-all}
 .gate-cta{width:100%;display:grid;gap:10px;margin-top:clamp(30px,6vh,50px)}
+/* v171 — 첫 실행 게이트는 3D 집 히어로 아래 단일 CTA라 강조 유지(히어로 .cap .btn과 같은 예외) · 로그인 시트 버튼은 전역 15px/600/48px 기준 */
 .gate-cta .gate-btn{min-height:56px;border-radius:16px;padding:13px 16px;font-size:1.03rem;font-weight:800;letter-spacing:-.02em}
 .gate-btn.line{background:#FFFFFF;border:1.5px solid #E2E8F0;color:#0F1F3D}
 .gate-btn.line:active{background:#F8FAFC}
@@ -98,7 +99,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .auth-lead h2{font-size:1.32rem;font-weight:800;letter-spacing:-.03em;color:var(--navy);margin:0 0 6px;word-break:keep-all}
 .auth-lead p{margin:0;font-size:.88rem;color:var(--sub);line-height:1.6;word-break:keep-all}
 .auth-lead .auth-tip{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:800;color:var(--blue-d);background:var(--blue-bg);border-radius:999px;padding:6px 12px}
-.kk-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:16px;background:#FEE500;color:#191600;font-size:1.02rem;font-weight:800}
+.kk-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;background:#FEE500;color:#191600;font-size:0.9375rem;font-weight:600}
 .kk-btn:disabled{opacity:.6}
 .kk-or{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--faint);font-size:.78rem}
 .kk-or::before,.kk-or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -151,7 +152,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
 .tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
 .tut-dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
 .tut-dots i.on{background:var(--blue-d);width:18px;border-radius:99px}
-.tut-card .btn{min-height:52px}
+.tut-card .btn{min-height:48px}
 .tut-card .btn.line{margin-top:8px}
 
 /* ---------- 5) 인쇄 (L5 · 확인서·리포트) ---------- */

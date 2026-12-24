@@ -24,15 +24,16 @@
 .tab-badge{position:absolute;top:3px;right:calc(50% - 21px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;
   background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1}
 /* ---------- shared ---------- */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:57px;border-radius:16px;padding:13px 20px;
-  font-size:1.1875rem;font-weight:800;background:var(--blue-d);color:#fff;line-height:1.35;text-align:center;
+/* v171 — 전역 버튼 슬림 기준: 15px / 600 / 48px (19px/800/57px에서 통일 · 히어로 .cap .btn만 강조 예외) */
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;padding:12px 16px;
+  font-size:0.9375rem;font-weight:600;background:var(--blue-d);color:#fff;line-height:1.35;text-align:center;
   transition:transform .15s var(--ease),background .2s}
 .btn:active{transform:scale(.98);background:#1552B8}
-.btn.soft{background:var(--blue-bg);color:var(--blue-d);font-weight:800}
+.btn.soft{background:var(--blue-bg);color:var(--blue-d);font-weight:600}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.navy{background:var(--navy)}
 .btn:disabled{background:#c4ccd4;cursor:default;transform:none}
-.btn svg{width:19px;height:19px;flex:none}
+.btn svg{width:18px;height:18px;flex:none}
 .cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
@@ -84,13 +85,15 @@
 .status-pill--confirmed{background:#E6F9F1;color:#047857}
 .status-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;font-style:normal}
 
-.locked-card{background:#fff;border:1.5px dashed #C9D6E8;border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--shadow)}
-.locked-card .lock-ic{width:54px;height:54px;border-radius:18px;background:var(--line2);color:var(--sub);display:grid;place-items:center;margin:0 auto 14px}
-.locked-card .lock-ic svg{width:26px;height:26px}
-.locked-card h4{font-size:1.0625rem;font-weight:800;color:var(--navy);margin:0 0 7px;word-break:keep-all}
-.locked-card p{margin:0 0 18px;font-size:.84375rem;line-height:1.66;color:var(--sub);word-break:keep-all}
+/* v171 — 잠금 카드: 제목·본문·버튼 비율을 상용 앱 수준으로 균형 있게(제목 16/700 · 본문 14 · 버튼 15/600/48) */
+.locked-card{background:#fff;border:1.5px dashed #C9D6E8;border-radius:22px;padding:22px 20px 20px;text-align:center;box-shadow:var(--shadow)}
+.locked-card .lock-ic{width:46px;height:46px;border-radius:15px;background:var(--line2);color:var(--sub);display:grid;place-items:center;margin:0 auto 12px}
+.locked-card .lock-ic svg{width:22px;height:22px}
+.locked-card h4{font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--navy);margin:0 0 8px;word-break:keep-all}
+.locked-card p{margin:0 0 18px;font-size:.875rem;line-height:1.65;color:var(--sub);word-break:keep-all}
 .locked-card .lk-btns{display:grid;gap:8px}
-.locked-card .btn{min-height:52px}
+.locked-card .btn{min-height:48px;padding:12px 16px;font-size:0.9375rem;font-weight:600;border-radius:14px}
+.locked-card .btn svg{width:18px;height:18px}
 
 .chat-open-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1.5px solid #BCD7FB;border-radius:22px;box-shadow:var(--shadow);padding:16px 17px;transition:background .15s}
 .chat-open-card:active{background:var(--blue-soft)}
@@ -108,11 +111,11 @@
 .avabox{overflow:hidden;background:var(--brand-tint);display:block}
 .avabox svg{width:100%;height:100%;display:block}
 
-.rec-empty .btn{min-height:54px}
+.rec-empty .btn{min-height:48px}
 .my-apply{margin-top:14px}
 .legal .biz-line{color:var(--sub)}
 .sheet-body .card{margin-bottom:12px}
-.sheet-body .btn{min-height:54px}
+.sheet-body .btn{min-height:48px}
 .sheet-lead{margin:0 0 16px;font-size:.84375rem;line-height:1.66;color:var(--sub);word-break:keep-all}
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 /* 상단 뒤로가기 바 (스택 화면) */
