@@ -136,11 +136,13 @@ function renderAuth() {
   } else if (A.mode === 'phone' && A.step === 1) {
     setStepNo('1 / 3'); paintBars(1);
     const kk = A.kakao || readKakao();
-    const pTitle = A.purpose === 'booking' ? '휴대폰 본인확인 한 번만'
-      : (A.purpose === 'link' ? '휴대폰 번호 연결하기' : (A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기'));
-    const pDesc = A.purpose === 'booking' ? '예약을 마치려면 예약자 번호로 본인확인만 해 주세요. 다음부터는 카카오로 바로 로그인돼요.'
-      : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
-        : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.'));
+    const pTitle = A.purpose === 'reauth' ? '본인확인을 한 번 더 해 주세요'
+      : (A.purpose === 'booking' ? '휴대폰 본인확인 한 번만'
+        : (A.purpose === 'link' ? '휴대폰 번호 연결하기' : (A.intent === 'teacher' ? '선생님 로그인' : '똑똑쌤 시작하기')));
+    const pDesc = A.purpose === 'reauth' ? '보안을 위해 일정 시간이 지나면 한 번 더 확인해요. 같은 번호로 인증번호를 받아 주세요.'
+      : (A.purpose === 'booking' ? '예약을 마치려면 예약자 번호로 본인확인만 해 주세요. 다음부터는 카카오로 바로 로그인돼요.'
+        : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
+          : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')));
     const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
     html = lead(pTitle, pDesc, !A.purpose)
       + kakaoNote
@@ -351,6 +353,14 @@ function verifyAndContinue() {
     if (A.purpose === 'booking') {
       if (!A.name) A.name = (A.kakao && A.kakao.nickname) || (readKakao() || {}).nickname || (ctxRef && ctxRef.state.profileName) || (ctxRef && ctxRef.state.booking && ctxRef.state.booking.name) || '회원';
       finishAuth(role, sess, { stay: true, booking: true });
+      return;
+    }
+    /* v172 — 서버 토큰(30분) 만료로 인증이 필요한 동작(일정 변경·취소·후기)이 401을 받으면
+       재인증 후 원래 동작을 이어서 실행한다 */
+    if (A.purpose === 'reauth') {
+      const cb = A.onVerified; A.onVerified = null;
+      finishAuth(role, sess, { stay: true });
+      if (cb) { try { cb(sess); } catch (_) {} }
       return;
     }
     if (role === 'admin' || role === 'teacher') { finishAuth(role, sess); return; }

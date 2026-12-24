@@ -1,6 +1,6 @@
 import { icon, bustSVG } from '../icons.js';
 import { PARTNERS, CHAT_QUICK } from '../data.js';
-import { sessionToken } from '../core/auth.js';
+import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadChat, sendChat } from '../core/live.js';
 
 export const title = '선생님 채팅 — 똑똑쌤';
@@ -156,7 +156,11 @@ export function mount(host, ctx) {
         ctx.state._chatBusy = false;
         const c = (err && err.code) || '';
         if (c === 'chat_locked') ctx.toast('예약이 확정된 뒤 선생님 채팅이 열려요');
-        else if (c === 'auth_required') ctx.toast('로그인이 만료됐어요. 다시 로그인해 주세요');
+        else if (c === 'auth_required') {
+          /* v172 — 서버 토큰(30분) 만료: 재인증 후 같은 메시지를 이어서 보낸다 */
+          ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { try { send(text); } catch (_) {} } });
+          ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
+        }
         else if (c === 'text_too_long') ctx.toast('메시지는 500자까지 보낼 수 있어요');
         else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 메시지가 전송되지 않았어요');
         else ctx.toast('메시지를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');

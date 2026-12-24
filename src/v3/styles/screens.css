@@ -570,3 +570,11 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 .sl-card .field textarea{min-height:64px;font-size:0.9375rem;font-weight:500;padding:12px 14px}
 .sl-card .btn{margin-top:12px}
 html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* v172 — 기록 탭 자가 측정·몸 상태 기록·운동 체크 안전 안내 (13px · 대비 4.5:1 이상) */
+.safety-note{margin:0 0 16px;padding:13px 15px;border-radius:14px;background:#FFF8F5;border:1px solid #F3D5C9}
+.safety-note b{display:flex;align-items:center;gap:6px;font-size:0.8125rem;font-weight:700;color:#14213D;line-height:1.5;letter-spacing:-.01em}
+.safety-note b svg{width:16px;height:16px;color:#B83227;flex:none}
+.safety-note p{margin:5px 0 0;font-size:0.8125rem;font-weight:500;color:#3F4A5A;line-height:1.6;word-break:keep-all}
+.safety-note p b{display:inline;color:#B83227;font-weight:700}
+.safety-note .sn-fine{font-size:0.78125rem;color:#475569}
+.sl-safety{margin:8px 0 0;font-size:0.8125rem;font-weight:600;color:#8A3A16;line-height:1.55;word-break:keep-all}

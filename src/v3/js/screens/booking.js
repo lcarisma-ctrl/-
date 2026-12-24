@@ -331,7 +331,7 @@ function submitEval(ctx, b) {
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
     region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
-    wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
+    wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'eval', passName: '첫 방문 평가',
     dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300),
     localNo, source: 'web',
@@ -378,7 +378,7 @@ function submitPay(ctx, b) {
     orderId, passId: plan.passId, amount, kind: 'booking',
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
     region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
-    wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
+    wishTime: `${b.dateIso} ${b.time}`.trim(),
     dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300), localNo: orderId,
   }).then((resp) => {
     const oid = String((resp && resp.orderId) || orderId);
@@ -421,7 +421,7 @@ function submitPass(ctx, b) {
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
     region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
-    wishTime: `${ctx.dateLabelIso(b.dateIso)} ${b.time}`.trim(),
+    wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'pass', passName: `${p.name} 사용`,
     dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
     localNo, source: 'web',

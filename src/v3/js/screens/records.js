@@ -67,6 +67,15 @@ function syncSelfLogHistory(ctx, date, log) {
   }
   tools.history = hist.slice(0, 20);
 }
+/* v172 — 자가 측정·몸 상태 기록·운동 체크 전에 보이는 안전 안내(짧고 읽기 쉽게 · 비의료 면책 포함) */
+function safetyNote() {
+  return `<div class="safety-note" id="recSafetyNote" role="note" aria-label="운동 안전 안내">`
+    + `<b>${icon('shield', { size: 16, stroke: 2 })}운동 중 꼭 지켜 주세요</b>`
+    + '<p>통증·어지러움·호흡곤란·가슴 통증이 생기면 <b>즉시 중단</b>하고 전문의·병원에서 상담받으세요. 응급 상황이면 <b>119</b>에 연락해 주세요.</p>'
+    + '<p class="sn-fine">이 기록은 진단이 아닌 참고용이고, 똑똑쌤은 의료기관이 아닌 방문 운동·일상 활동 보조 서비스예요.</p>'
+    + '</div>';
+}
+
 function selfLogSection(ctx) {
   const today = store.isoToday();
   const cur = recDateOf(ctx);
@@ -104,6 +113,7 @@ function selfLogSection(ctx) {
       <div class="field"><label for="slMemo">메모 (선택)</label><textarea id="slMemo" rows="2" maxlength="200" placeholder="예) 계단 내려갈 때 무릎이 조금 불편했어요.">${esc(log.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="sl-save">${has ? '수정해서 다시 저장' : '이 날 기록 저장'}</button>
       <p class="sl-hint" style="margin-top:8px">이 기록은 내가 남기는 참고 메모예요. 정확한 평가는 선생님과 함께 확인해요.</p>
+      <p class="sl-safety">운동 중 통증·어지러움·호흡곤란이 생기면 즉시 멈추고, 병원에서 상담받으세요. (응급 시 119)</p>
     </div>
   </div>`;
 }
@@ -247,7 +257,7 @@ function todaySection(ctx) {
   const painBtns = [1, 2, 3, 4, 5].map((n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${tp.pain === n}">${n}</button>`).join('');
   const track = (ctx.state.visitTrack || []).slice(0, 4).map((v) => `<div class="row"><span class="k">${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</span><span class="v">${new Date(v.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
   return `<div class="sec" id="todayBox">
-    <div class="sec-head"><div><h3>오늘의 집 운동</h3><p>집에서 해 본 오늘의 운동을 체크해요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
+    <div class="sec-head"><div><h3>오늘의 집 운동</h3><p>집에서 해 본 오늘의 운동을 체크해요 · 통증·어지러움이 생기면 바로 멈춰요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
     <div class="card" style="padding:14px 16px">
       <div class="progress"><span style="width:${(done / EXERCISE_CHECKS.length) * 100}%"></span></div>
       <div class="check-list">${checkRows}</div>
@@ -332,6 +342,7 @@ export function html(ctx) {
   </div>
   <div class="pad" style="padding-top:26px">
     <div id="recBody">${body}</div>
+    ${safetyNote()}
     ${selfLogSection(ctx)}
     ${recordsSection(ctx)}
     ${todaySection(ctx)}
@@ -342,7 +353,7 @@ export function html(ctx) {
         <button class="metric" type="button" data-act="chair"><span>30초 의자 일어나기</span><b>${t.chair || '아직 측정 전'}</b><small>지금 측정하기</small></button>
       </div>
       ${hist}
-      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
+      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·어지러움·호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
     </div>
   </div>`;
 }

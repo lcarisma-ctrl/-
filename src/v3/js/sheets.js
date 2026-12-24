@@ -290,7 +290,7 @@ export function openBookings(ctx) {
   bodyEl.querySelectorAll('[data-bk-refund]').forEach((el) => el.addEventListener('click', () => {
     const b = findBk(el.dataset.bkRefund); if (b) openRefund(ctx, b);
   }));
-  bodyEl.querySelectorAll('[data-bk-manage]').forEach((el) => el.addEventListener('click', () => openManage(ctx)));
+  bodyEl.querySelectorAll('[data-bk-manage]').forEach((el) => el.addEventListener('click', () => openManage(ctx, el.dataset.bkManage)));
   bodyEl.querySelectorAll('[data-bk-again]').forEach((el) => el.addEventListener('click', () => {
     const b = findBk(el.dataset.bkAgain); if (!b) return;
     const prod = b.planId === 'pack' || b.planId === 'once' ? b.planId : 'eval';
@@ -305,11 +305,16 @@ export function openBookings(ctx) {
     const b = findBk(el.dataset.bkVisitdoc); if (b) printVisitDoc(ctx, b);
   }));
   const sb = bodyEl.querySelector('#bookingsSync');
-  if (sb) sb.addEventListener('click', () => { ctx.syncMine(true).then(() => { closeSheet(); }); });
+  if (sb) sb.addEventListener('click', () => {
+    /* v172 — 예약 상태 새로고침은 로그인 후(GUEST_POLICY) */
+    if (!ctx.user().loggedIn) { openLoginRequired(ctx, '예약 상태 새로고침'); return; }
+    ctx.syncMine(true).then(() => { closeSheet(); });
+  });
 }
 
 /* ---------- 이용권 · 포인트 ---------- */
 export function openPasses(ctx) {
+  if (loginBlocked(ctx, '내 이용권')) return;
   const list = ctx.state.passes || [];
   const html = list.length ? list.map((p) => {
     const st = p.status === 'active' ? '사용 가능' : '모두 사용';
@@ -336,6 +341,7 @@ export function openPasses(ctx) {
 }
 
 export function openPoints(ctx) {
+  if (loginBlocked(ctx, '포인트')) return;
   const pts = Number(ctx.state.points) || 0;
   const led = (live.points.loaded && live.points.ledger && live.points.ledger.length ? live.points.ledger : ((ctx.state.pointsLedger && ctx.state.pointsLedger.ledger) || []));
   const cached = !live.points.loaded && !!(ctx.state.pointsLedger && ctx.state.pointsLedger.ledger);
@@ -438,8 +444,33 @@ export function openProfileEdit(ctx) {
   });
 }
 
+/* ---------- v172 — 로그인 필수 기능 안내(게스트 · 번호 미연결 카카오) ----------
+   GUEST_POLICY: 내 주소·결제 카드/내역·이용권·포인트·보호자 리포트는 로그인(또는 번호 연결) 후.
+   비로그인 접근이면 기능 화면을 열지 않고 로그인 안내 시트만 띄운다. */
+export function openLoginRequired(ctx, what) {
+  const kg = ctx.user().kakaoGuest;
+  openSheet(kg ? '휴대폰 번호를 연결하면 이용할 수 있어요' : '로그인하면 이용할 수 있어요',
+    `<div class="locked-card" id="loginRequiredCard" style="padding:20px"><span class="lock-ic">${icon('lock', { size: 22, stroke: 2 })}</span>`
+    + `<h4>${escHtml(what)} · 로그인 후 이용할 수 있어요</h4>`
+    + '<p>' + (kg ? '카카오 로그인은 됐어요. 휴대폰 번호를 한 번 연결하면 내 주소·결제 수단·보호자 리포트가 이 기기와 서버에 이어져요.' : '이름·주소·결제 수단·보호자 리포트 같은 개인 정보는 로그인한 계정에만 저장하고 보여드려요.') + '</p>'
+    + `<div class="lk-btns"><button class="btn soft" type="button" id="lrGo">${kg ? '번호 연결하기' : '로그인하기'}</button></div></div>`
+    + '<p class="notice" style="margin-top:12px">로그인하면 예약 상태·이용권·선생님 기록이 이 기기와 서버에 이어져요.</p>');
+  const b = bodyEl.querySelector('#lrGo');
+  if (b) b.addEventListener('click', () => {
+    closeSheet();
+    if (kg) ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
+    else ctx.openAuth({ intent: 'login' });
+  });
+}
+function loginBlocked(ctx, what) {
+  if (ctx.user().loggedIn) return false;
+  openLoginRequired(ctx, what);
+  return true;
+}
+
 /* ---------- 내 주소 관리 ---------- */
 export function openAddresses(ctx) {
+  if (loginBlocked(ctx, '내 주소 관리')) return;
   const pf = ctx.state.profile || {};
   const list = ctx.state.addresses || (ctx.state.addresses = []);
   const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${pf.addr}</p></div>` : '')
@@ -590,6 +621,7 @@ function reportData(ctx) {
   return { t, self, bookings, done, pass, assessments, journals, latest, todayCond, condHist, condText, condHistText, todayLog, selfLogTodayText, selfLogRecent, selfLogRecentText };
 }
 export function openReport(ctx) {
+  if (loginBlocked(ctx, '보호자 리포트 · 기록 공유')) return;
   const d = reportData(ctx);
   const rows = [
     ['예약', `${d.bookings.filter((b) => b && b.status !== 'canceled').length}건`],
@@ -810,13 +842,28 @@ function fmtDateTime(iso) {
 }
 
 /* ---------- 일정 변경·취소 (마이 > 다음 방문 카드 / 예약 내역) ---------- */
-export function openManage(ctx) {
-  const r = ctx.state.reservation;
-  const bk = (ctx.state.bookings || []).find((b) => b && b.id === r.id);
-  if (!bk || (bk.status !== 'requested' && bk.status !== 'confirmed')) {
+/* v172 — 서버 세션 토큰은 30분이면 만료되는데 앱은 30일을 기억한다. 일정 변경·취소·후기가
+   서버에서 401(auth_required)을 받으면 조용히 실패하지 않고, 같은 번호로 재인증한 뒤 하던 일을 이어서 보낸다. */
+function isAuthErr(err) { const c = String((err && err.code) || ''); return c === 'auth_required' || c === 'auth_failed'; }
+function reauthThen(ctx, retry) {
+  ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { try { retry(); } catch (_) {} } });
+  ctx.toast('본인확인이 만료됐어요. 문자 인증 한 번만 다시 해 주세요');
+}
+
+export function openManage(ctx, bkId) {
+  const r = ctx.state.reservation || {};
+  const list = ctx.state.bookings || [];
+  const canM = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
+  /* v172 — 예약 내역에서 누른 예약이 있으면 그 예약을 기준으로, 없으면 다음 방문 카드의 예약으로 */
+  const bk = (bkId && list.find((b) => b && b.id === bkId)) || list.find((b) => b && b.id === r.id) || list.find(canM) || null;
+  if (!canM(bk)) {
     openSheet('일정 변경·취소', '<p class="sheet-lead">변경하거나 취소할 예약이 없어요.</p><button class="btn soft" type="button" id="mgClose">확인</button>');
     bodyEl.querySelector('#mgClose').addEventListener('click', () => closeSheet());
     return;
+  }
+  if (bk.id !== r.id) {
+    ctx.state.reservation = Object.assign({}, ctx.state.reservation, { id: bk.id, status: bk.status, partnerId: bk.partnerId, planId: bk.planId, dateIso: bk.dateIso, time: bk.time });
+    ctx.save();
   }
   const p = ctx.partner(bk.partnerId);
   const plan = ctx.plan(bk.planId);
@@ -839,7 +886,7 @@ export function openManage(ctx) {
       + '<p class="notice" style="margin-bottom:14px">방문 24시간 전까지는 100% 환불되고, 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 첫 방문 평가를 취소하면 무료 평가를 다시 신청할 수 있어요.</p>'
       + '<button class="btn line" type="button" id="mgCancelNo">예약 유지</button>'
       + '<button class="btn" type="button" id="mgCancelYes" style="margin-top:9px;background:var(--red)">예약 취소하기</button>');
-    bodyEl.querySelector('#mgCancelNo').addEventListener('click', () => openManage(ctx));
+    bodyEl.querySelector('#mgCancelNo').addEventListener('click', () => openManage(ctx, bk.id));
     bodyEl.querySelector('#mgCancelYes').addEventListener('click', () => cancelBooking(ctx, bk));
   });
 }
@@ -854,13 +901,16 @@ function cancelBooking(ctx, bk) {
     ctx.state.chat.messages = [];
     ctx.save(); closeSheet(); ctx.rerender(); ctx.toast('예약을 취소했어요');
   };
-  const tok = sessionToken(); const ph = sessionPhone();
-  if (tok && ph && bk.serverId) {
+  const send = () => {
+    const tok = sessionToken(); const ph = sessionPhone();
+    if (!(tok && ph && bk.serverId)) { done(); return; }
     api.intakeChange(tok, ph, bk.serverId, 'cancel', { reason: '고객 취소' }).then(done).catch((err) => {
       if (err && err.code === 'not_found') { done(); return; }
+      if (isAuthErr(err)) { reauthThen(ctx, send); return; }
       ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '예약을 취소하지 못했어요. 카카오 채널로 알려 주세요');
     });
-  } else done();
+  };
+  send();
 }
 
 /* ---------- 일정 변경 — 날짜·시간 고르고 서버 action:'reschedule' ---------- */
@@ -946,30 +996,42 @@ export function openReschedule(ctx, bk0) {
   function submit() {
     if (busy || !iso || !tm) return;
     if (iso === bk.dateIso && tm === (bk.time || '')) { ctx.toast('지금과 같은 일정이에요'); return; }
-    const tok = sessionToken(); const ph = sessionPhone();
-    if (!(tok && ph && bk.serverId)) {
-      apply(iso, tm);
-      ctx.toast('일정 변경을 이 기기에 저장했어요. 로그인하면 선생님께 전달돼요');
-      return;
-    }
-    busy = true; draw();
-    api.intakeChange(tok, ph, bk.serverId, 'reschedule', {
-      date: iso, time: tm, wishTime: `${ctx.dateLabelIso(iso)} ${tm}`.trim(), reason: '고객 일정 변경',
-    }).then(() => {
-      busy = false;
-      apply(iso, tm);
-      ctx.toast('일정 변경을 요청했어요. 선생님 확인 후 확정돼요');
-    }).catch((err) => {
-      busy = false; draw();
-      if (err && err.code === 'not_found') { apply(iso, tm); ctx.toast('일정 변경을 저장했어요'); return; }
-      ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '일정 변경을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
-    });
+    const want = { iso, tm };
+    const send = (retry) => {
+      const tok = sessionToken(); const ph = sessionPhone();
+      if (!(tok && ph && bk.serverId)) {
+        apply(want.iso, want.tm);
+        ctx.toast('일정 변경을 이 기기에 저장했어요. 로그인하면 선생님께 전달돼요');
+        return;
+      }
+      busy = true; if (!retry) draw();
+      api.intakeChange(tok, ph, bk.serverId, 'reschedule', {
+        date: want.iso, time: want.tm, wishTime: `${want.iso} ${want.tm}`.trim(), reason: '고객 일정 변경',
+      }).then(() => {
+        busy = false;
+        apply(want.iso, want.tm);
+        ctx.toast('일정 변경을 요청했어요. 선생님 확인 후 확정돼요');
+      }).catch((err) => {
+        busy = false;
+        if (err && err.code === 'not_found') { apply(want.iso, want.tm); ctx.toast('일정 변경을 저장했어요'); return; }
+        if (isAuthErr(err)) {
+          /* v172 — 토큰 만료(401)면 시트를 닫고 재인증 → 같은 변경을 이어서 보낸다 */
+          closeSheet();
+          reauthThen(ctx, () => send(true));
+          return;
+        }
+        draw();
+        ctx.toast(err && err.code === 'network' ? '인터넷 연결을 확인해 주세요' : '일정 변경을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
+      });
+    };
+    send(false);
   }
   draw();
 }
 
 /* ---------- 결제 내역 · 영수증 ---------- */
 export function openPayments(ctx) {
+  if (loginBlocked(ctx, '결제 내역 · 영수증')) return;
   const paid = (ctx.state.bookings || []).filter((b) => b && (b.paymentStatus === 'paid' || Number(b.amount) > 0));
   const cards = paid.map((b) => {
     const plan = ctx.plan(b.planId);
@@ -1191,23 +1253,28 @@ export function openReview(ctx, b) {
     if (!okStars) { ctx.toast('별점을 골라 주세요'); return; }
     if (!okText) { ctx.toast('후기를 5자 이상 적어 주세요'); return; }
     R.busy = true; draw();
-    submitReview({ bookingId: b.serverId, stars: R.stars, text, tags: R.tags.slice(), teacherId: b.partnerId }).then((d) => {
-      R.busy = false;
-      b.reviewed = true; b.reviewId = (d && d.id) || ''; b.reviewStatus = (d && d.status) || 'pending';
-      ctx.save();
-      closeSheet();
-      ctx.toast('후기가 등록됐어요. 관리자 확인 후 선생님 소개에 표시돼요');
-      loadReviews(ctx, true).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
-      ctx.rerender();
-    }).catch((err) => {
-      R.busy = false; draw();
-      const c = (err && err.code) || '';
-      if (c === 'review_exists') { b.reviewed = true; ctx.save(); closeSheet(); ctx.toast('이 방문의 후기는 이미 등록됐어요'); ctx.rerender(); return; }
-      if (c === 'visit_required') ctx.toast('방문 완료 후에만 후기를 남길 수 있어요');
-      else if (c === 'auth_required') ctx.toast('로그인이 만료됐어요. 다시 로그인해 주세요');
-      else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 후기가 등록되지 않았어요');
-      else ctx.toast('후기를 등록하지 못했어요. 잠시 뒤 다시 시도해 주세요');
-    });
+    const payload = { bookingId: b.serverId, stars: R.stars, text, tags: R.tags.slice(), teacherId: b.partnerId };
+    const send = () => {
+      submitReview(payload).then((d) => {
+        R.busy = false;
+        b.reviewed = true; b.reviewId = (d && d.id) || ''; b.reviewStatus = (d && d.status) || 'pending';
+        ctx.save();
+        closeSheet();
+        ctx.toast('후기가 등록됐어요. 관리자 확인 후 선생님 소개에 표시돼요');
+        loadReviews(ctx, true).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
+        ctx.rerender();
+      }).catch((err) => {
+        R.busy = false;
+        const c = (err && err.code) || '';
+        if (c === 'review_exists') { b.reviewed = true; ctx.save(); closeSheet(); ctx.toast('이 방문의 후기는 이미 등록됐어요'); ctx.rerender(); return; }
+        if (isAuthErr(err)) { closeSheet(); reauthThen(ctx, send); return; }
+        draw();
+        if (c === 'visit_required') ctx.toast('방문 완료 후에만 후기를 남길 수 있어요');
+        else if (c === 'network' || c === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 후기가 등록되지 않았어요');
+        else ctx.toast('후기를 등록하지 못했어요. 잠시 뒤 다시 시도해 주세요');
+      });
+    };
+    send();
   }
   draw();
 }
@@ -1342,6 +1409,7 @@ export function openCoupons(ctx) {
 
 /* ---------- 카드 등록 — 끝 4자리만 (E6 · 실제 결제는 토스 결제창) ---------- */
 export function openCards(ctx) {
+  if (loginBlocked(ctx, '내 카드 · 결제 수단')) return;
   const list = ctx.state.cards || (ctx.state.cards = []);
   const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.95rem;color:var(--navy)">${escHtml(c.label || '내 카드')}</b><b>•••• ${escHtml(c.last4)}</b></div><p style="margin:5px 0 0;font-size:.78rem;color:var(--faint)">${escHtml(c.brand || '카드')} · ${escHtml(String(c.at || '').slice(0, 10))} 등록 · 이 기기에만 저장</p></div>`).join('')
     : '<p class="sheet-lead">등록된 카드가 없어요. 결제할 때 토스페이먼츠 결제창에서 카드를 골라요.</p>';
