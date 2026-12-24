@@ -25521,6 +25521,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
     else closeSheetEl(id);
     return true;
   }
+  /* v178 — Esc 가드(시작 게이트). 메인 앱(v176)과 같이, 시작 게이트가 열려 있으면 Esc로 시작 게이트도 시작하기 시트(#gateSheet)·시작 화면 시트(.is-gate)도 닫지 않는다.
+     열린 시트가 없을 때는 게이트를 절대 닫지 않고, 다른 시트는 Esc로 시트만 닫는다(게이트는 그대로). */
+  function escBlockedByGate178() {
+    var eg = null;
+    try { eg = $('#entryGate'); } catch (eA178) {}
+    return !!(eg && eg.classList.contains('is-open'));
+  }
+  function escGateOwnedSheet178(id) {
+    if (!id) return false;
+    if (id === '#gateSheet') return true;                 /* 똑똑쌤 시작하기(로그인·가입) 시트 */
+    try { var el = $(id); return !!(el && el.classList && el.classList.contains('is-gate')); } catch (eB178) { return false; }
+  }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var id = topOpenDialog();
@@ -25529,6 +25541,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { var eg176 = $('#entryGate'); if (eg176 && eg176.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); } } catch (eE176) {}
       return;
     }
+    /* v178 — 시작 게이트가 열린 채 떠 있는 시작하기 시트·시작 화면 시트(.is-gate)는 Esc로 닫지 않는다(메인 앱 v176 과 같은 동작) */
+    try {
+      if (escBlockedByGate178() && escGateOwnedSheet178(id)) { e.preventDefault(); e.stopPropagation(); return; }
+    } catch (eC178) {}
     closeDialogById(id);
     e.preventDefault();
   });

@@ -1,0 +1,91 @@
+{
+ "checks": [
+  {
+   "name": "v178 [1] ops/demo 가드 마커 — escBlockedByGate178 · escGateOwnedSheet178 · v176 가드 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v178 [2] index 무변경 — 환자 앱은 v177 그대로(이번 핫픽스는 ops 전용) · v176 게이트 Esc 가드 유지",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "v178 [3] ops Escape 핸들러 5곳 전수 — closeGate 를 부르는 Escape 핸들러 0(게이트 닫힘 경로는 v178 가드로 차단)",
+   "ok": true,
+   "detail": "{'escape_sites': 5, 'close_gate_hits': []}"
+  },
+  {
+   "name": "v178 [4] ops keydown 리스너 13곳 그대로(추가·중복 없음) — Esc 처리 순서/캡처 핸들러 변동 없음",
+   "ok": true,
+   "detail": "{'keydown_listeners': 13}"
+  },
+  {
+   "name": "v178⑤ ops #entryGate만 열린 상태 — Esc 2회에도 게이트 유지(is-open·가시·body.gate-open·guest)",
+   "ok": true,
+   "detail": "{'s0': {'open': True, 'vis': True}, 's1': {'open': True, 'vis': True}, 's2': {'open': True, 'vis': True}, 'role2': 'guest'}"
+  },
+  {
+   "name": "v178⑥ ops \"똑똑쌤 시작하기\" 시트(#gateSheet) — Esc 2회에도 시트 유지 · #entryGate 유지(메인 v176 과 같은 동작)",
+   "ok": true,
+   "detail": "{'title': '똑똑쌤 시작하기', 'g0_top': '#gateSheet', 'g1': {'open': True, 'vis': True}, 'g2': {'open': True, 'vis': True}, 'gate2': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑦ 시작하기 시트 닫기 버튼 — 시트만 닫히고 게이트 유지",
+   "ok": true,
+   "detail": "{'gateSheet': {'open': False, 'vis': False}, 'gate': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑧ ops 지역 시트(#regionSheet, .is-gate) — Esc로 닫히지 않고 게이트 유지",
+   "ok": true,
+   "detail": "{'r0': {'open': True, 'vis': True}, 'top': '#regionSheet', 'r1': {'open': True, 'vis': True}, 'gate': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑨ ops 사업자 정보 시트(#faqSheet, .is-gate) — Esc로 닫히지 않고 게이트 유지",
+   "ok": true,
+   "detail": "{'f0': {'open': True, 'vis': True}, 'top': '#faqSheet', 'f1': {'open': True, 'vis': True}, 'gate': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑩ ops 일반 시트(#guideSheet·#confirmSheet) — Esc로 시트만 닫히고 #entryGate는 그대로 유지",
+   "ok": true,
+   "detail": "{'n0': {'open': True, 'vis': True}, 'n1': {'open': False, 'vis': False}, 'n2': {'open': True, 'vis': True}, 'n3': {'open': False, 'vis': False}, 'gate3': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑪ ops 둘러보기 → 로그아웃으로 다시 열린 게이트 — Esc 2회에도 유지",
+   "ok": true,
+   "detail": "{'l0': {'open': True, 'vis': True}, 'l1': {'open': True, 'vis': True}, 'l2': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑤~⑪ ops 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v178⑫ demo.html — 게이트 비노출(시연 진입) · v178 가드 스크립트 로드",
+   "ok": true,
+   "detail": "{'open': False, 'vis': False}"
+  },
+  {
+   "name": "v178⑫ demo 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "v178⑬ index 회귀 — 게이트 Esc 유지 · 시작하기(인증) 시트 Esc 유지(메인 v176 그대로)",
+   "ok": true,
+   "detail": "{'i0': {'open': False, 'vis': True}, 'i1': {'open': False, 'vis': True}, 'auth0': {'open': True, 'vis': True}, 'auth1': {'open': True, 'vis': True}}"
+  },
+  {
+   "name": "v178⑬ index 흐름 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "ok": 16,
+ "total": 16,
+ "shots": [
+  "v178_ops_gate_after_esc.png",
+  "v178_ops_start_sheet_after_esc.png",
+  "v178_index_auth_after_esc.png"
+ ]
+}
