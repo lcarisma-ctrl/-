@@ -25367,6 +25367,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts==='lg'||_ts==='x
       try { var eg176 = $('#entryGate'); if (eg176 && eg176.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); } } catch (eE176) {}
       return;
     }
+    /* v179 — '똑똑쌤 시작하기' 시트(#gateSheet)는 #entryGate.is-open 여부와 무관하게 Esc로 닫지 않는다(뮤즈 id:483 — 둘러보기로 게이트가 닫힌 뒤 가입하기로 연 시트도 유지). 명시적 닫기 버튼만 닫는다. */
+    try {
+      if (id === '#gateSheet') { e.preventDefault(); e.stopPropagation(); return; }
+    } catch (eC179) {}
     /* v178 — 시작 게이트가 열린 채 떠 있는 시작하기 시트·시작 화면 시트(.is-gate)는 Esc로 닫지 않는다(메인 앱 v176 과 같은 동작) */
     try {
       if (escBlockedByGate178() && escGateOwnedSheet178(id)) { e.preventDefault(); e.stopPropagation(); return; }
