@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v184">
+<meta name="app-version" content="v185">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1616,7 +1616,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v184</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v185</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -4818,7 +4818,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v184 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v185 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5079,7 +5079,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v184', updatedAt: '2026-12-25', visitMinutes: 60,
+      version: 'v185', updatedAt: '2026-12-25', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5157,7 +5157,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v184'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v185'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -12706,6 +12706,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   function devTools() { try { return window.__TT_DEVTOOLS__ === true; } catch (e) { return false; } }
   /* v169 · 시연 앱(demo.html) 전용 — 본 앱(index.html v3)과 핵심 데이터를 맞춘다 */
   function demo156() { try { return window.__TT_DEMO156__ === true; } catch (e) { return false; } }
+  /* v185 — 시연(demo.html)은 외부 서버 전송이 모두 차단된 환경이다. 관리자 콘솔 상단 안내가
+     '예약·지원 접수는 국내 서버에 저장'이라고 해 시연 배지('외부 서버 전송 모두 차단')와 상충하던 문구를
+     시연 환경에서는 '국내 서버로 보내지 않고 이 화면에만 보여요'로 맞춘다(운영 ops.html 문구는 그대로). */
+  var ADMIN_RESV_NOTICE_LIVE185 = '* 예약·지원 접수는 국내 서버에 저장 · 문자·알림톡은 시연 모드라 실제로 보내지 않습니다.';
+  var ADMIN_RESV_NOTICE_DEMO185 = '* 시연용 미리보기라 예약·지원 접수도 국내 서버로 보내지 않고 이 화면에만 보여요 · 문자·알림톡도 실제로 보내지 않습니다.';
+  function syncAdminDemoNotice185() {
+    var el = document.getElementById('adminResvDemoNotice');
+    if (!el) return;
+    el.textContent = demo156() ? ADMIN_RESV_NOTICE_DEMO185 : ADMIN_RESV_NOTICE_LIVE185;
+    try { if (window.__TT_DEMO156__ === true) el.setAttribute('data-demo185', '1'); } catch (e) {}
+  }
+  try { window.__syncAdminDemoNotice185 = syncAdminDemoNotice185; } catch (e) {}
   var DEMO_PARTNERS169 = [
     { id: 'demo-a', name: '파트너 선생님 A', license: '물리치료사', occupation: '물리치료사', years: 0,
       meta: '뇌졸중·신경계 · 프로필 심사 중', tags: ['보행 훈련','균형','일상 동작'], cats: ['stroke','gait'],
@@ -18713,14 +18725,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         /* v70 · 유료 방문 완료 1건(1회권) — 방문 확인서·영수증에 결제수단·금액이 실제로
            찍히는 화면을 시연 계정에서 바로 열 수 있게 한다(무료 평가 문서만 있던 빈 곳). */
         demoPaidVisit()
-      ],
+      ].concat(seedP8Visits()),
       receipts: [
         { id: 'pay-tt-261028-4192', no: 'TT-261028-4192', date: '2026.10.28', item: '8회권', amount: 592000, method: '신용/체크카드', status: 'paid' },
         { id: 'pay-tt-261021-7302', no: 'TT-261021-7302', date: '2026.10.21', item: '첫 1:1 방문 평가권', amount: 0, method: '무료', status: 'paid' },
         
         demoPaidVisitReceipt()
       ],
-      sessions: defaultSessions(),
+      /* v185 — 최근 회차 기록도 8회권 사용 3회(위 seedP8Visits)에서 파생한다 — 따로 놀던 5회차(11.22)·8회차(11.08) 시드 제거 */
+      sessions: seedP8Sessions(),
       myReviews: [],
       /* v59 · 시연 계정은 이미 방문 전 전자 동의서를 낸 상태(2026.10.21)로 연다.
          신규 계정(?fresh=1)은 동의가 없어 결제 전에 동의서를 먼저 받는다. */
@@ -18772,6 +18785,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var iso = nextIso(-45);
     return { id: 'pay-tt-261015-7742', no: 'TT-261015-7742', date: iso.replace(/-/g, '.'), item: '1회권', amount: 90000, method: '신용/체크카드', status: 'paid' };
   }
+  /* v185 — 시연 계정 수치 단일 출처: 회차권 잔여(8회 중 5회 남음 = 3회 사용)에서 방문 완료 3건과 최근 회차 3건을
+     같은 날짜로 파생한다. '보유 5/8 · 진행 0/8 0% · 방문 완료 2회 · 최근 5회차/8회차'처럼 숫자가 서로 어긋나던 시드를 없앤다. */
+  var SEED_P8_USED185 = 3;
+  function seedP8Visits() {
+    var out = [];
+    for (var i = 1; i <= SEED_P8_USED185; i++) {
+      var iso = nextIso(-28 + i * 8);
+      out.push({
+        id: 'res-seed-p8-' + i, no: 'TT-' + iso.replace(/-/g, '').slice(2) + '-58' + i + '1', userId: 'usr-demo',
+        memberName: '현수',
+        date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
+        teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
+        status: 'completed', passId: 'p8', walletId: 'seed-pass', dateIso: iso,
+        symptomCodes: ['stroke'],
+        amount: 0, paymentStatus: 'paid', memo: i + '회차 방문 재활 (예시 데이터) · 8회권 1회 차감'
+      });
+    }
+    return out;
+  }
+  function seedP8Sessions() {
+    return seedP8Visits().map(function (b, idx) {
+      return { id: 'seed-session-' + (idx + 1), teacherId: 'park', date: String(b.dateIso || '').replace(/-/g, '.'), time: b.time, round: (idx + 1) + '회차', pass: '8회권', reviewed: false };
+    });
+  }
 
   function normalizeAccount(obj) {
     var o = (obj && typeof obj === 'object') ? obj : {};
@@ -18787,7 +18824,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (wdB) b.day = wdB;
       return b;
     });
-    if (!Array.isArray(o.sessions)) o.sessions = defaultSessions();
+    if (!Array.isArray(o.sessions)) o.sessions = [];  /* v185 — 없는 회차를 지어내지 않는다 */
     if (!Array.isArray(o.myReviews)) o.myReviews = [];
     if (!Array.isArray(o.consents)) o.consents = [];
     if (!o.profile || !o.profile.name) o.profile = { name: '현수' };
@@ -29662,15 +29699,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      =================================================================== */
   var reviewCtx = { sessionId: null, reservationNo: null, teacherId: '', stars: 0, tags: [] };
 
-  function defaultSessions() {
-    return [
-      { id: 'v1', teacherId: 'park', date: '2026.11.22', time: '10:30', round: '5회차', pass: '8회권', reviewed: false },
-      { id: 'v2', teacherId: 'lee', date: '2026.11.08', time: '15:00', round: '8회차', pass: '8회권', reviewed: false }
-    ];
-  }
+  /* v185 — 예전 defaultSessions(5회차 11.22 · 8회차 11.08)는 회차권 잔여와 무관한 예시 값이라 삭제했다.
+     회차 기록은 각 시드(seedP8Sessions · testSeedAccount 의 sessions)에서 실제 방문과 같은 값으로만 만든다. */
 
   function sessionsDone() {
-    if (!Array.isArray(account.sessions)) account.sessions = defaultSessions();
+    if (!Array.isArray(account.sessions)) account.sessions = [];  /* v185 — 없는 회차를 지어내지 않는다 */
     return account.sessions;
   }
 
@@ -30261,7 +30294,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var pass = null;
     try { pass = (account.passes || [])[0] || null; } catch (e) { pass = null; }
     if (pass && Number(pass.total) > 0 && prog) {
-      var total = Number(pass.total), used = Number(pass.used || 0);
+      var total = Number(pass.total);
+      /* v185 — 사용 회차는 '총 회차 − 잔여 회차' 한 곳에서만 계산한다(8회권 잔여 5회 → 3회차 진행 38%) */
+      var used = Math.max(0, Math.min(total, total - Number(pass.remaining != null ? pass.remaining : total)));
       var pct = Math.max(0, Math.min(100, Math.round(used / total * 100)));
       prog.hidden = false;
       var top = $('#patProgTop119'), pctEl = $('#patProgPct119'), bar = $('#patProgBar119');
@@ -33385,7 +33420,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       passes: [testPass('test-pass-p4', '4회권', 4, 3, 'p4'), testPass('test-pass-p8', '8회권', 8, 6, 'p8')],
       bookings: bookings,
       receipts: receipts,
-      sessions: defaultSessions(),
+      /* v185 — 테스트 시드 회차도 실제 방문 완료 1건(4회권 최○○ · 7일 전)과 같은 값으로만 둔다 */
+      sessions: [{ id: 'test-s-1', teacherId: 'park', date: nextIso(-7).replace(/-/g, '.'), time: '11:00', round: '1회차', pass: '4회권', reviewed: false }],
       myReviews: [],
       consents: [{
         id: 'consent-test-1', type: 'visit-service', version: 'consent.v1', docDate: '2026.12.07',
@@ -39931,6 +39967,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       try { glueTitleDots(document); } catch (e) {} 
       try { glueMetaDots(document); } catch (e) {} /* v71 · 메타 문구의 가운뎃점도 같은 규칙 */
       try { syncRegionLabel94(); syncTeacherCount94(); } catch (e) {} 
+      try { if (window.__syncAdminDemoNotice185) window.__syncAdminDemoNotice185(); } catch (e185n) {}
       try {
         if (window.__ttokttokPerf && window.__ttokttokPerf.schedule) window.__ttokttokPerf.schedule();
         else window.__ttokttokBooted = true;
@@ -40028,7 +40065,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 인증·마스터 배지는 신뢰 우대로 상위 노출에 우대해요. 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v184<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v185<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }
