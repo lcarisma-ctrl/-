@@ -579,6 +579,23 @@ export function handleKakaoRedirect(ctx) {
 }
 
 let authOpener = null;
+/* v185 — 로그인 시트도 모달처럼 뒤로가기·Esc 로 먼저 닫는다.
+   열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), 뒤로가기(popstate)가 오면
+   그 항목을 닫는 데만 쓴다 — 뒤 화면(마이→찾기 등)이 바뀌지 않는다.
+   닫기 버튼·Esc 로 닫을 때는 쌓아 둔 항목을 history.back() 으로 되돌려 히스토리를 깨끗하게 유지한다. */
+let authHistUrl = '';
+let authHistPushed = false;
+let authPopFromClose = false;
+function pushAuthHistoryEntry() {
+  if (authHistPushed) return;
+  try {
+    const prev = (history.state && typeof history.state === 'object') ? history.state : {};
+    const st = Object.assign({}, prev, { __ttAuthSheet: 1 });
+    history.pushState(st, '', location.href);
+    authHistUrl = location.href;
+    authHistPushed = true;
+  } catch (_) { authHistPushed = false; authHistUrl = ''; }
+}
 /* v182 — 로그인 시트가 열려 있으면 Tab 포커스가 시트 뒤 배경 화면으로 빠지지 않게 가둔다 */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Tab') return;
@@ -616,6 +633,7 @@ export function openAuth(ctx, opts) {
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');
   if (el) { el.hidden = false; requestAnimationFrame(() => el.classList.add('is-open')); }
+  pushAuthHistoryEntry();
   renderAuth();
   setTimeout(() => {
     try {
@@ -630,14 +648,38 @@ export function openAuth(ctx, opts) {
   }, 60);
   try { window.__ttokttokAuthSheet161 = { open: true, intent: A.intent }; } catch (_) {}
 }
-export function closeAuth() {
+export function closeAuth(fromBack) {
   stopTimer();
+  const wasOpen = A.open;
   A.open = false;
   const el = document.getElementById('authSheet');
   if (el) { el.classList.remove('is-open'); el.hidden = true; }
   try { if (authOpener && authOpener.isConnected && typeof authOpener.focus === 'function') authOpener.focus({ preventScroll: true }); } catch (_) {}
   authOpener = null;
   try { window.__ttokttokAuthSheet161 = { open: false }; } catch (_) {}
+  /* v185 — ×·닫기·Esc 로 닫았다면 쌓아 둔 히스토리 항목을 되돌린다(뒤로가기 한 번은 시트 닫기로만 쓴다) */
+  const hadEntry = authHistPushed;
+  const sameUrl = !!authHistUrl && location.href === authHistUrl;
+  const marker = !!(history.state && history.state.__ttAuthSheet);
+  authHistPushed = false;
+  authHistUrl = '';
+  if (fromBack || !wasOpen || !hadEntry) return;
+  if (sameUrl && marker) {
+    authPopFromClose = true;
+    try { history.back(); } catch (_) { authPopFromClose = false; }
+    /* popstate 가 오지 않는 예외에서도 다음 진짜 뒤로가기를 삼키지 않도록 잠시 뒤 풀어 둔다 */
+    setTimeout(() => { authPopFromClose = false; }, 600);
+  }
+}
+/* v185 — popstate 처리: ① closeAuth 가 부른 history.back() 이면 화면을 그대로 둔다
+   ② 시트가 열려 있으면 시트만 먼저 닫고 뒤 화면을 바꾸지 않는다 ③ 아니면 false(평소 화면 전환) */
+export function handleAuthPopstate() {
+  if (authPopFromClose) { authPopFromClose = false; return true; }
+  if (!A.open) return false;
+  const keep = authHistUrl;
+  closeAuth(true);
+  if (keep && location.href !== keep) { try { history.pushState(null, '', keep); } catch (_) {} }
+  return true;
 }
 
 /* ---------- 4) 처음 안내(튜토리얼) ---------- */

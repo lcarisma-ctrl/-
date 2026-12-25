@@ -264,15 +264,18 @@ html.gate-open,html.gate-open body{overflow:hidden}
 /* 홈 로그인 배너 버튼을 로그인 시트 버튼과 같은 기준(15px/600·48px·14px)으로 통일 */
 .login-banner .btn{font-size:.9375rem;font-weight:600;border-radius:14px}
 
-/* v182 — 짧은 화면·아주 크게에서 로그인 시트 하단이 잘리지 않도록 간격을 압축(스크롤 가능은 유지) */
+/* v182 — 짧은 화면·아주 크게에서 로그인 시트 하단이 잘리지 않도록 간격을 압축(스크롤 가능은 유지)
+   v185 — 제목 글자 크기는 줄이지 않는다. 시트 글자도 본문과 같은 루트 글자 크기 토큰(html[data-font-scale] rem)을
+   그대로 따라야 하는데, 1.16rem 으로 줄인 탓에 '아주 크게'에서도 기본 크기처럼 보였다(간격만 압축). */
 @media (max-height:720px){
   .auth-lead{margin-bottom:10px}
   .auth-mark{width:44px;height:44px;margin-bottom:4px}
-  .auth-lead h2{font-size:1.16rem}
   .auth-note{margin-top:8px}
   .auth-body{padding-top:6px;padding-bottom:16px}
   .auth-tip{margin-top:6px!important}
 }
+/* v185 — 로그인 시트 글자 크기 토큰: 시트 안 글자는 전부 루트 rem(기본 16px / 크게 17.6px / 아주 크게 19.2px)을 따른다 */
+.auth{font-size:1rem}
 
 /* v182 — 입구 게이트 '휴대폰 번호로 시작하기'가 흰 배경·연회색 테두리라 비활성처럼 보이던 것 */
 #entryGate .btn.line{background:#F1F7FF;border:1.5px solid #BFD6F5;color:var(--navy)}

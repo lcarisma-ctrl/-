@@ -490,7 +490,7 @@ function render() {
     const wantSeg = (param === 'logs' || param === 'schedule') ? param : ((qtab === 'logs' || qtab === 'schedule') ? qtab : (sub === 'logs' ? 'logs' : ''));
     if (wantSeg) { state.manageTab = wantSeg; state._manageSegKeep = true; }
   }
-  /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
+  /* v185 — 찾기 검색어·필터는 다른 탭을 다녀와도 그대로 둔다(상세→뒤로와 같음). 초기화 버튼·검색어 X 로만 해제한다 */
   const prevName176 = prevScreenFor174;
   if (name === 'records' && prevName176 !== 'records' && prevName176 !== '') {
     state.recDate = store.isoToday();
@@ -499,23 +499,11 @@ function render() {
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
     ctx.save();
   }
-  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail' && prevName176 !== '') {
-    if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
-    /* v176 — 전체 보기·탭으로 새로 들어오면 찜만 보기(favOnly)를 끈다(마이 > 찜한 선생님에서 온 경우만 유지) */
-    if (state._findFavKeep) state._findFavKeep = false;
-    else if (state.find.favOnly) { state.find.favOnly = false; ctx.save(); }
-    if (state.find.showAll) { state.find.showAll = false; ctx.save(); }
-    /* v182 — 다른 탭에서 찾기로 다시 들어오면 이전 분야·지역·추가 필터 때문에 '0명'으로 시작하지 않게 초기화한다.
-       (홈에서 분야를 골라 들어온 경우는 _findCondKeep 로 한 번 유지) */
-    const keepCond = !!state._findCondKeep;
+  /* v185 — 찾기에서 다른 탭(홈·관리·상담·마이)을 다녀와도 입력한 검색어·지역·분야·필터 결과를 그대로 유지한다.
+     (v174·v182 의 재진입 초기화 제거 — 해제는 찾기 화면의 '초기화' 버튼이나 검색창 X 로만) */
+  if (name === 'find' && prevName176 !== 'find') {
+    state._findFavKeep = false;
     state._findCondKeep = false;
-    if (!keepCond) {
-      const stale = state.find.cond !== '전체' || state.find.region !== 'all' || ['gender', 'career', 'day', 'time'].some((k) => state.find[k] !== '전체');
-      if (stale) {
-        state.find = Object.assign({}, state.find, { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체' });
-        ctx.save();
-      }
-    }
   }
   /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
      오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
@@ -629,6 +617,8 @@ document.getElementById('stageSteps')?.addEventListener('click', (e) => {
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  /* v185 — 로그인 시트(#authSheet)도 Esc 로 닫는다(다른 시트보다 위에 떠 있으므로 먼저 처리) */
+  if (Gate.authState().open) { Gate.closeAuth(); e.preventDefault(); return; }
   /* v176 — Esc는 열린 시트만 닫는다. 시작 게이트(#entryGate)만 열려 있을 때는 게이트를 닫지 않는다 */
   if (sheets.isOpen()) { sheets.closeSheet(); e.preventDefault(); return; }
   const gate = document.getElementById('entryGate');
@@ -826,7 +816,11 @@ loadSaved();
 applyFontScale(currentFontScale());
 window.addEventListener('hashchange', render);
 if (!location.hash) history.replaceState(null, '', '#/home');
-window.addEventListener('popstate', () => { setTimeout(render, 0); });
+window.addEventListener('popstate', () => {
+  /* v185 — 로그인 시트가 열린 채로 뒤로가기: 뒤 화면(마이→찾기 등)으로 넘어가지 않고 시트만 먼저 닫는다 */
+  if (Gate.handleAuthPopstate()) return;
+  setTimeout(render, 0);
+});
 Gate.initGate(ctx);
 render();
 Gate.runIntro();
@@ -864,7 +858,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v184',
+  version: 'v185',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
