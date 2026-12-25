@@ -1032,7 +1032,7 @@ export function openChairCheck(ctx) {
           const res = bodyEl.querySelector('#chairResult');
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. ${guest ? '로그인 전이라 결과는 계정에 저장되지 않아요.' : '이 결과는 기기에만 저장돼요.'}</p>`
-              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
+              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
               + (guest ? '<button class="btn soft" type="button" id="chairLogin" style="margin-top:9px">로그인하고 기록 남기기</button>' : '') + '</div>';
             bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
             const cl = bodyEl.querySelector('#chairLogin');

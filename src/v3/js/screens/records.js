@@ -368,7 +368,7 @@ function scheduleHtml(ctx) {
       <p class="eyebrow">첫 방문 평가 무료</p>
       <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
     </div>` : '';
   const upRows = up.map((b) => {
@@ -531,7 +531,7 @@ function logsHtml(ctx) {
   } else {
     body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
       + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 체크가 이 순서대로 쌓입니다.</p>'
-      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
+      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
       + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
       + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'

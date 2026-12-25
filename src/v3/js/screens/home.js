@@ -71,14 +71,14 @@ export function html(ctx) {
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
-  const heroCta = bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기';
+  const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
-      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담으로 먼저 문의하기',
       act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
@@ -142,7 +142,7 @@ export function html(ctx) {
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p>${subCopy}</p>
     <div class="hello-cta">
-      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기</button>
     </div>
   </div>
@@ -215,7 +215,7 @@ export function html(ctx) {
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3></div></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 예약' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
         <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 45,000P를 드려요.</p></div></div>
       </div>

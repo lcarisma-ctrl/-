@@ -8,8 +8,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v194';
-  } catch (_) { return 'v194'; }
+    return (m && m.getAttribute('content')) || 'v195';
+  } catch (_) { return 'v195'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -60,7 +60,7 @@ export function html(ctx) {
         <p class="eyebrow">첫 방문 평가 무료</p>
         <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
         <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       </div>`;
 
   const kg = u.kakaoGuest;

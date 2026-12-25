@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v194">
+<meta name="app-version" content="v195">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1669,7 +1669,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v194</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v195</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1683,7 +1683,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v194</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v195</p>
     </section>
 
     
@@ -5046,7 +5046,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v194 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v195 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5307,7 +5307,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v194', updatedAt: '2026-12-26', visitMinutes: 60,
+      version: 'v195', updatedAt: '2026-12-26', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5385,7 +5385,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v194'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v195'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -5395,6 +5395,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         list.unshift(row);
         SafeStorage.setItem(ttDataKey(HIST), JSON.stringify(list.slice(0, 200)));
       } catch (e) {}
+      /* v195 — 단일 감사 로그: 요금 변경 기록 */
+      try { if (typeof window.__ttAuditPush195 === 'function') window.__ttAuditPush195('요금 변경', 'TT_FEES', row.reason); } catch (eAudFee195) {}
       return next;
     }
     function history() { try { var raw = SafeStorage.getItem(ttDataKey(HIST)); return raw ? (JSON.parse(raw) || []) : []; } catch (e) { return []; } }
@@ -7622,6 +7624,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         var vIso = resvDateIsoOf(b);
         if (vIso && vIso < todayIsoKst()) {
           return { ok: false, error: 'past_reservation', message: '지난 날짜 예약은 체크인할 수 없어요. 오늘 예약만 체크인·방문 시작을 할 수 있어요.' };
+        }
+        /* v195 — 미래 날짜 예약도 체크인·방문 시작 불가(방문 당일부터) */
+        if (vIso && vIso > todayIsoKst()) {
+          return { ok: false, error: 'future_reservation', message: '방문일 전에는 체크인·방문 시작을 할 수 없어요. 방문 당일에 시작해 주세요.', dateIso: vIso };
         }
       }
       var at = isoOr(m.at, nowIso());
@@ -13433,7 +13439,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['뇌졸중', '편마비', '보행재활', '균형'], cats: ['stroke', 'gait'],
       regions: '경기 고양 · 일산 · 파주', zone: '수도권', rating: 4.9, reviews: 128,
       quote: '한 걸음이 힘들어도, 그 한 걸음을 같이 만들어 드립니다.',
-      licenseNo: '11-2008-004312', licenseYear: 2008,
+      licenseNo: '11-2008-004312', licenseYear: 2008, insuranceExpire: '2027-10-17',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['대학병원 재활의학과 뇌졸중 재활 12년', '보행분석·균형평가 심화과정 수료'],
       availableSummary: '평일 오전 · 주말 오후', availableDays: ['월', '수', '금'], availableTimes: ['오전', '오후'],
@@ -13446,7 +13452,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['무릎', '고관절', 'ROM', '근력'], cats: ['ortho', 'pain'],
       regions: '경기 일산 · 고양 · 파주', zone: '수도권', rating: 4.9, reviews: 94,
       quote: '수술 후 첫 3개월이 평생의 관절을 결정합니다.',
-      licenseNo: '11-2013-007745', licenseYear: 2013,
+      licenseNo: '11-2013-007745', licenseYear: 2013, insuranceExpire: '2027-01-10',
       /* 경력 확인은 진행 중(pending) — 카드에는 경력 배지가 붙지 않는다. */
       verification: { identity: 'verified', license: 'verified', career: 'pending' },
       careerHighlights: ['분당 재활센터 근골격팀 6년', '정형수술 후 재활 프로토콜 과정 수료'],
@@ -13460,7 +13466,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['파킨슨', '인지', '상지기능', 'ADL'], cats: ['nerve', 'stroke', 'parkinson'],
       regions: '서울 마포 · 은평 · 서대문', zone: '수도권', rating: 5.0, reviews: 76,
       quote: '손이 다시 일상으로 돌아오도록, 작은 동작부터 함께합니다.',
-      licenseNo: '12-2017-003918', licenseYear: 2017,
+      licenseNo: '12-2017-003918', licenseYear: 2017, insuranceExpire: '2026-12-20',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['서울 시립재활병원 작업치료팀 5년', '인지재활·ADL 평가 과정 수료'],
       availableSummary: '평일 오전 · 평일 저녁', availableDays: ['월', '화', '목'], availableTimes: ['오전', '저녁'],
@@ -13473,7 +13479,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['보행', '낙상예방', '근력'], cats: ['gait'],
       regions: '경기 분당 · 성남 · 용인', zone: '수도권', rating: 4.8, reviews: 61,
       quote: '천천히, 그러나 꾸준히. 오래 걸어온 경험으로 함께 걷겠습니다.',
-      licenseNo: '11-2001-001177', licenseYear: 2001,
+      licenseNo: '11-2001-001177', licenseYear: 2001, insuranceExpire: '2027-06-30',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['경기 재활전문센터 재활팀 15년', '운동처방지도사 1급'],
       availableSummary: '평일 오전', availableDays: ['월', '수', '토'], availableTimes: ['오전'],
@@ -13486,7 +13492,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['무릎', '어깨', '근력', '통증'], cats: ['ortho', 'pain'],
       regions: '부산 해운대 · 수영', zone: '영남', rating: 4.8, reviews: 43,
       quote: '젊은 감각으로, 매 회차 측정하고 바꿔 갑니다.',
-      licenseNo: '11-2022-011204', licenseYear: 2022,
+      licenseNo: '11-2022-011204', licenseYear: 2022, insuranceExpire: '2027-03-01',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['부산 정형외과 재활실 3년', '정형도수치료 기초과정 수료'],
       availableSummary: '평일 저녁 · 주말 오전', availableDays: ['화', '수', '금'], availableTimes: ['저녁', '오전'],
@@ -13499,7 +13505,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['상지', '일상동작', '인지', '편마비'], cats: ['stroke', 'nerve'],
       regions: '대전 유성 · 서구', zone: '충청', rating: 4.9, reviews: 58,
       quote: '식사하고 옷 입는 일부터 다시 해냅니다.',
-      licenseNo: '12-2016-006521', licenseYear: 2016,
+      licenseNo: '12-2016-006521', licenseYear: 2016, insuranceExpire: '2027-05-15',
       
       verification: { identity: 'verified', license: 'verified', career: 'pending' },
       careerHighlights: ['대전 대학병원 재활의학과 작업치료 6년', '뇌졸중 상지재활 전문교육 수료'],
@@ -13513,7 +13519,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['척수', '보행', '균형', '보조기'], cats: ['nerve', 'gait', 'spine', 'spinal'],
       regions: '대구 수성 · 달서', zone: '영남', rating: 4.7, reviews: 39,
       quote: '보조기부터 계단까지, 걸음의 순서를 다시 만듭니다.',
-      licenseNo: '11-2012-009310', licenseYear: 2012,
+      licenseNo: '11-2012-009310', licenseYear: 2012, insuranceExpire: '2027-08-20',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['대구 재활병원 척수재활팀 8년', '보조기·보행훈련 심화교육 수료'],
       availableSummary: '평일 오후 · 주말 오후', availableDays: ['수', '목', '토'], availableTimes: ['오후'],
@@ -13526,7 +13532,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       tags: ['허리', '어깨', '관절', '자세'], cats: ['ortho', 'gait', 'spine', 'pain'],
       regions: '광주 서구 · 북구', zone: '호남', rating: 4.8, reviews: 51,
       quote: '아픈 곳만 보지 않고, 움직임 전체를 봅니다.',
-      licenseNo: '11-2019-004821', licenseYear: 2019,
+      licenseNo: '11-2019-004821', licenseYear: 2019, insuranceExpire: '2027-09-30',
       verification: { identity: 'verified', license: 'verified', career: 'verified' },
       careerHighlights: ['광주 재활의학과 협진 4년', '관절가동술(MWM) 기초교육 수료'],
       availableSummary: '평일 저녁 · 주말 오전', availableDays: ['화', '목', '토'], availableTimes: ['저녁', '오전'],
@@ -18859,7 +18865,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (TEST_MODE && TEST_PAY_BRANCH === 'unpaid') {
       toast('가상계좌 입금 대기로 접수했어요. (테스트 · 입금 전)');
     } else {
-      toast(total === 0 ? '무료 방문 평가 예약이 완료됐어요.' : won(total) + ' 결제가 완료됐어요.');
+      toast(total === 0 ? '무료 평가 요청을 보냈어요.' : won(total) + ' 결제가 완료됐어요.');
     }
     
     try {
@@ -19210,7 +19216,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v194';
+  var SEED_VERSION186 = 'v195';
   var SEED_P8_TOTAL186 = 8;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -20104,7 +20110,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         nx.innerHTML =
           '<div class="hs-when"><b class="hs-date hs-none">예정 없음</b></div>' +
           '<p class="fine hs-guide">첫 방문 평가는 무료예요. 지역과 증상만 고르면 1분이면 끝나요.</p>' +
-          '<button class="btn btn-navy btn-sm mt-10" type="button" data-summary="book" style="width:100%">' + (freeAssessmentOpen() ? '무료 평가 예약' : '다음 방문 예약') + '</button>';
+          '<button class="btn btn-navy btn-sm mt-10" type="button" data-summary="book" style="width:100%">' + (freeAssessmentOpen() ? '무료 평가 요청' : '다음 방문 예약') + '</button>';
       } else {
         nx.innerHTML =
           '<div class="hs-when">' +
@@ -21121,6 +21127,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       docs: ['면허증 사본', '경력증명서', '범죄경력조회 동의', '신분증 사본'],
       submittedAt: '2026.10.15',
       approvedAt: '2026.10.18',
+      /* v195 — 배상책임보험 만료일(회사 일괄 가입 · 승인일+1년). 만료·임박은 배정·수락·표시에서 관리한다 */
+      insuranceExpire: '2027-10-17',
       settlement: { visits: 14, gross: 1260000, fee: 280000, net: 980000, due: '2026.11.30', month: '11월' },
       requests: [
         { id: 'r1', patient: '김○○ 님', symptom: '뇌졸중·신경계 재활', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(5)) + ' (' + TtModel.weekdayOf(nextIso(5)) + ')', time: '10:30', pass: '10회권', payout: 70000, ago: '12분 전' },
@@ -21140,6 +21148,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       /* v26 · 정산 명세서용 회차별 원장(10월·11월). 일지 2건은 journalId로 연결된다. */
       ledger: seedPartnerLedger()
     };
+  }
+
+  /* v195 — migrateSeedPartner194 조건(app-me·park·stl-seed-)보다 더 오래된 초구 시드(김순자 님·강남구 대치동·12회 집중 재활·12회권 등)가
+     이 기기의 partner 저장소에 남아 있는 경우를 감지한다. 실제 가입 선생님 데이터는 건드리지 않는다(시드 신원 조건 필수). */
+  function isLegacySeedPartner195(p) {
+    if (!p || typeof p !== 'object') return false;
+    var isSeedIdentity = String(p.id || '') === 'app-me' || String(p.teacherId || '') === 'park' || String(p.appNo || '') === 'TP-261015-4821' ||
+      (p.ledger || []).some(function (r) { return r && /^stl-seed-/.test(String(r.id || '')); });
+    if (!isSeedIdentity) return false;
+    var hay = '';
+    try { hay = JSON.stringify({ n: p.name || '', s: p.schedule || [], r: p.requests || [], j: p.journals || [], l: p.ledger || [] }); } catch (e195a) { hay = ''; }
+    if (/김순자|12회\s*집중|12회권|박서준|박정호|최은자|오명희|정말순|한상우|서초구|송파구/.test(hay)) return true;
+    /* v103 이전 초구 시드: 활동 지역이 서울 강남·서초·송파이고 대치동 주소가 남은 경우 */
+    if (String(p.province || '') === '서울' && /강남구|대치동/.test(hay)) return true;
+    return false;
   }
 
   /* v194 — 기존 브라우저 localStorage의 옛 시드(v186~v193)에 v190 고객 일지 3건·정산 원장 3행을 1회 안전 적용한다.
@@ -21200,9 +21223,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
 
   var partner = TtModel.normalizePartner(loadPartner() || seedPartner());
-  var seedPartnerMigrated194 = { applied: false, addedJournals: 0, addedLedger: 0, addressFixed: 0 };
-  try { seedPartnerMigrated194 = migrateSeedPartner194(partner); } catch (eMig194) {}
+  var seedPartnerMigrated194 = { applied: false, addedJournals: 0, addedLedger: 0, addressFixed: 0, reseeded: false };
+  var seedReseeded195 = false;
+  try {
+    if (isLegacySeedPartner195(partner)) {
+      /* v195 — 초구 시드(김순자·강남구 대치동·12회 집중 재활 등)는 현재 시드(v195)로 안전하게 재시드한다 */
+      partner = TtModel.normalizePartner(seedPartner());
+      seedPartnerMigrated194 = { applied: true, addedJournals: 0, addedLedger: 0, addressFixed: 0, reseeded: true };
+      seedReseeded195 = true;
+    } else {
+      seedPartnerMigrated194 = migrateSeedPartner194(partner);
+    }
+  } catch (eMig194) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
+  try { window.__ttSeed195 = { version: 'v195', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -21248,9 +21282,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      저장 키(ttokttok_account_v3 · ttokttok_partner_v1)는 그대로 두고 같은 예약번호로 잇는다.
      =================================================================== */
   var __roleSyncAt = 0;
+  /* v195 — 환자 실명 마스킹(기존 TT_TPPAT103.mask 와 같은 규칙: 김이복 → 이*복). 요청 카드·채팅 제목·예약 유입 이름에 공통 사용 */
+  function maskName195(n) {
+    var b = String(n == null ? '' : n).replace(/\s*님\s*$/, '').trim();
+    if (b.length <= 1) return b;
+    if (b.length === 2) return b.charAt(0) + '*';
+    return b.charAt(0) + new Array(b.length - 1).join('*') + b.charAt(b.length - 1);
+  }
+  function maskPatient195(n) {
+    var m = maskName195(n);
+    return m ? (m + ' 님') : '고객 님';
+  }
+  /* v195 — 감사 로그·확인 시각 표시용 짧은 날짜(로컬 기준 M.DD HH:MM) */
+  function fmtAuditAt195(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
   function bookingPatientName(b) {
     var raw = String((b && (b.name || b.patient || b.memberName || b.customerName || '')) || '').replace(/\s*님\s*$/, '').trim();
-    return raw ? (raw + ' 님') : '고객 님';
+    return raw ? maskPatient195(raw) : '고객 님';
   }
   function myTeacherBooking(b) {
     if (!b) return false;
@@ -22765,8 +22817,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var miss = rows.filter(function (r) { return !r.st.registered; });
     var line = function (r) {
       var badge = r.st.registered ? '<span class="status-badge is-on">등록</span>' : '<span class="status-badge">미등록</span>';
+      var ins195 = insuranceBadgeHtml195(r.t.insuranceExpire, 'data-tch-ins195');
       return '<div class="admin-card"><div class="admin-name sch-adm-name">' +
-        '<b>' + esc(r.t.name) + '</b> ' + badge +
+        '<b>' + esc(r.t.name) + '</b> ' + badge + (ins195 ? ' ' + ins195 : '') +
         '<span class="fine sch-adm-meta">' + (r.st.registered ? '규칙 ' + r.st.ruleCount + ' · 주 ' + r.st.weeklySlots + '칸' : '등록 필요') + '</span></div>' +
         '<p class="admin-meta">' + esc(r.st.registered ? r.st.text : '정기 스케줄을 등록하지 않으면 고객 화면에 기본 시간대가 열려요. 선생님께 등록을 안내해 주세요.') + '</p>' +
         (r.st.registered ? '' : '<button class="btn btn-outline btn-sm mt-6" type="button" data-sch-copy="' + esc(r.t.name) + '">등록 안내 문구 복사</button>') +
@@ -23155,11 +23208,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   /* v192 — 보호자 관계·예시 연락처(이름·관계·번호)를 분리하고 1탭 전화(tel:)로 연결한다.
      모든 번호는 010-0000-xxxx 형태의 시연용 예시 번호이며 실제 개인정보가 아니다. */
   var TP_PREP187 = {
-    '김○○': { addr: '경기 고양시 일산동구 중앙로 1275 · ○○아파트 103동 1202호', door: '103동 출입구 → 1202호 (현관 벨)', phone: '010-0000-1001', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2001' }, supplies: ['미끄럼 방지 양말', '팔걸이 의자 1개', '2m 매트 공간'], cautions: ['금기 · 오른쪽 어깨 90° 이상 거상 금지', '낙상 주의 · 서 있을 때 항상 옆에서 부축'], summary: '낙상 주의 · 어깨 거상 금지' },
-    '박○○': { addr: '경기 파주시 야당동 1042 · ○○빌라 3동 201호', door: '3동 공동현관 비밀번호는 방문 전 문자로 안내', phone: '010-0000-1002', guardian: { name: '박수민', relation: '배우자', phone: '010-0000-2002' }, supplies: ['계단 손잡이 확인', '냉찜질 팩', '무릎 펴기용 매트'], cautions: ['금기 · 무릎 완전 굽힘 90° 이상 금지', '낙상 주의 · 좌측 무릎 부종이 있으면 운동 중단'], summary: '무릎 굽힘 제한 · 부종 확인' },
-    '최○○': { addr: '경기 고양시 일산동구 무궁화로 21 · ○○주공 105동 801호', door: '105동 입구에서 경비실에 방문 선생님이라고 말씀해 주세요', phone: '010-0000-1003', guardian: { name: '최민수', relation: '자녀', phone: '010-0000-2003' }, supplies: ['지팡이', '요추 지지대', '장애물 없는 동선 확보'], cautions: ['금기 · 어지럼증을 호소하면 즉시 중단', '낙상 주의 · 일어설 때 30초 이상 서 있기'], summary: '낙상 위험 · 어지럼증 주의' },
-    '정하윤': { addr: '경기 파주시 야당동 880 · ○○아파트 101동 1503호', door: '101동 지하주차장 엘리베이터 이용', phone: '010-0000-1004', guardian: { name: '이정희', relation: '어머니', phone: '010-0000-2004' }, supplies: ['운동화', '발목 보조기', '탄성 밴드'], cautions: ['금기 · 발목 외전 시 통증이 심하면 중단', '낙상 주의 · 균형 훈련 때 벽을 짚게 하기'], summary: '발목 통증 확인 · 균형 훈련 보호' },
-    '이만복': { addr: '경기 파주시 야당동 1120 · ○○타운 2동 302호', door: '2동 302호 (현관 벨)', phone: '010-0000-1005', guardian: { name: '이순자', relation: '배우자', phone: '010-0000-2005' }, supplies: ['무릎 보조기', '냉찜질 팩', '침대 높이 확인'], cautions: ['금기 · 수술 부위 압박 금지', '낙상 주의 · 기립 시 혈압 변화 확인'], summary: '수술 부위 부종 · 낙상 주의' },
+    '김○○': { addr: '경기 고양시 일산동구 중앙로 1275 · ○○아파트 103동 1202호', door: '103동 출입구 → 1202호 (현관 벨)', phone: '010-0000-1001', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2001' }, supplies: ['미끄럼 방지 양말', '팔걸이 의자 1개', '2m 매트 공간'], cautions: ['금기 · 오른쪽 어깨 90° 이상 거상 금지', '낙상 주의 · 서 있을 때 항상 옆에서 부축'], doctorNote: '있음', doctorMemo: '담당 재활의학과 의사 소견 · 오른쪽 어깨 90° 이상 거상 금지, 보조기 착용 중', summary: '낙상 주의 · 어깨 거상 금지' },
+    '박○○': { addr: '경기 파주시 야당동 1042 · ○○빌라 3동 201호', door: '3동 공동현관 비밀번호는 방문 전 문자로 안내', phone: '010-0000-1002', guardian: { name: '박수민', relation: '배우자', phone: '010-0000-2002' }, supplies: ['계단 손잡이 확인', '냉찜질 팩', '무릎 펴기용 매트'], cautions: ['금기 · 무릎 완전 굽힘 90° 이상 금지', '낙상 주의 · 좌측 무릎 부종이 있으면 운동 중단'], doctorNote: '있음', doctorMemo: '담당 정형외과 의사 소견 · 무릎 완전 굽힘 90° 제한, 부종 관찰 후 강도 조절', summary: '무릎 굽힘 제한 · 부종 확인' },
+    '최○○': { addr: '경기 고양시 일산동구 무궁화로 21 · ○○주공 105동 801호', door: '105동 입구에서 경비실에 방문 선생님이라고 말씀해 주세요', phone: '010-0000-1003', guardian: { name: '최민수', relation: '자녀', phone: '010-0000-2003' }, supplies: ['지팡이', '요추 지지대', '장애물 없는 동선 확보'], cautions: ['금기 · 어지럼증을 호소하면 즉시 중단', '낙상 주의 · 일어설 때 30초 이상 서 있기'], doctorNote: '없음', doctorMemo: '', summary: '낙상 위험 · 어지럼증 주의' },
+    '정하윤': { addr: '경기 파주시 야당동 880 · ○○아파트 101동 1503호', door: '101동 지하주차장 엘리베이터 이용', phone: '010-0000-1004', guardian: { name: '이정희', relation: '어머니', phone: '010-0000-2004' }, supplies: ['운동화', '발목 보조기', '탄성 밴드'], cautions: ['금기 · 발목 외전 시 통증이 심하면 중단', '낙상 주의 · 균형 훈련 때 벽을 짚게 하기'], doctorNote: '있음', doctorMemo: '담당 정형외과 의사 소견 · 발목 외전 시 통증이 심하면 운동 중단', summary: '발목 통증 확인 · 균형 훈련 보호' },
+    '이만복': { addr: '경기 파주시 야당동 1120 · ○○타운 2동 302호', door: '2동 302호 (현관 벨)', phone: '010-0000-1005', guardian: { name: '이순자', relation: '배우자', phone: '010-0000-2005' }, supplies: ['무릎 보조기', '냉찜질 팩', '침대 높이 확인'], cautions: ['금기 · 수술 부위 압박 금지', '낙상 주의 · 기립 시 혈압 변화 확인'], doctorNote: '있음', doctorMemo: '수술 후 6주차 · 수술 부위 압박 금지, 기립 시 혈압 확인', summary: '수술 부위 부종 · 낙상 주의' },
     '현수': { addr: '경기 파주시 와동동 1234 · ○○아파트 101동 1001호', door: '101동 1001호 (현관 벨)', phone: '010-0000-1006', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2006' }, supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['금기 · 통증 7점 이상이면 운동 중단', '낙상 주의 · 계단 이용 시 부축'], summary: '통증 확인 · 계단 부축' }
   };
   function tpPrepKey187(name) { return String(name || '').replace(/\s*님\s*$/, '').trim(); }
@@ -23168,6 +23221,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (TP_PREP187[k]) return TP_PREP187[k];
     /* v192 — 매핑에 없는 환자도 '방문 전 확인' 문구만 두지 않고 보호자 관계·예시 번호를 보여 준다 */
     return { addr: '방문 전 주소를 확인해 주세요', door: '방문 전 연락으로 출입 방법을 확인해요', phone: '010-0000-0000', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-0000' }, supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['낙상 주의 · 서 있을 때 옆에서 부축', '통증 7점 이상이면 운동을 멈춰 주세요'], summary: '낙상 주의' };
+  }
+  /* v195 — 상담 선택 항목의 '담당 의사 안내 유무·메모'를 선생님 방문 준비에 구조화해 보여 준다.
+     시드(TP_PREP187)·요청/예약 문구·서버 접수 note 의 [참고 · … 담당 의사 안내 있음(메모)] 를 모두 읽는다. */
+  function tpDoctorOf195(name) {
+    var k = tpPrepKey187(name);
+    var p = TP_PREP187[k] || {};
+    var note = p.doctorNote || '', memo = p.doctorMemo || '';
+    if (!note) {
+      var texts = [];
+      try {
+        (partner.requests || []).forEach(function (r) { if (r && tpPrepKey187(r.patient) === k) texts.push(r.symptom || '', r.note || '', r.doctorMemo || ''); });
+        (partner.schedule || []).forEach(function (s) { if (s && tpPrepKey187(s.patient) === k) texts.push(s.symptom || '', s.note || '', s.doctorMemo || ''); });
+        if (typeof account !== 'undefined' && account) {
+          (account.bookings || []).forEach(function (b) { if (b && tpPrepKey187(b.name || b.patient || b.memberName || '') === k) texts.push(b.symptom || '', b.note || '', b.doctorMemo || ''); });
+        }
+        var intakes = (typeof window !== 'undefined' && window.__ttIntakeItems195) || [];
+        intakes.forEach(function (it) { if (!it) return; var t = String(it.note || '') + ' ' + String(it.symptoms || ''); if (t.indexOf(k) !== -1) texts.push(t); });
+      } catch (eDoc195) {}
+      for (var i = 0; i < texts.length; i++) {
+        var tt = String(texts[i] || '');
+        var mm = /담당 의사 안내 있음(?:\s*\(([^)]*)\))?/.exec(tt);
+        if (mm) { note = '있음'; memo = mm[1] || ''; break; }
+        if (/담당 의사 안내 없음/.test(tt)) { note = '없음'; memo = ''; break; }
+      }
+    }
+    if (!note) return null;
+    return { note: note, memo: memo };
+  }
+  function tpDoctorAckOf195(name) {
+    try {
+      var k = tpPrepKey187(name);
+      var s = (partner && partner.doctorAcks) ? partner.doctorAcks[k] : null;
+      return (s && s.at) ? s : null;
+    } catch (eAck195) { return null; }
   }
   /* v192 — 보호자 표시(이름·관계)와 전화 걸기 링크(tel:) */
   function tpGuardianObj187(g) {
@@ -23186,6 +23273,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var p = tpPrepOf187(name);
     var g = tpGuardianObj187(p.guardian);
     var gText = '보호자 ' + g.name + '(' + g.relation + ')';
+    /* v195 — 담당 의사 안내·소견이 있으면 방문 준비 4블록 안에 표시 + '방문 전 소견 확인' 체크 토글 */
+    var doc195 = tpDoctorOf195(name);
+    var docAck195 = tpDoctorAckOf195(name);
+    var docBlock195 = doc195 ? '<section class="prep187-b prep187-doc195" data-prep187="doctor" data-doctor-note195="' + esc(doc195.note) + '">' +
+        '<b>⑤ 담당 의사 안내·소견</b>' +
+        '<p><span class="adm188-chip ' + (doc195.note === '있음' ? 'is-service' : 'is-idle') + '">담당 의사 안내 ' + esc(doc195.note) + '</span>' + (doc195.memo ? ' <span class="prep187-docmemo195">' + esc(doc195.memo) + '</span>' : '') + '</p>' +
+        '<button class="btn btn-outline btn-sm' + (docAck195 ? ' is-on' : '') + '" type="button" data-tp-doctor-ack="' + esc(tpPrepKey187(name)) + '" aria-pressed="' + (docAck195 ? 'true' : 'false') + '">' + (docAck195 ? '방문 전 소견 확인 완료' : '방문 전 소견 확인') + '</button>' +
+        (docAck195 ? '<p class="fs-micro c-cap">확인 ' + esc(fmtAuditAt195(docAck195.at)) + '</p>' : '') +
+      '</section>' : '';
     return '<div class="card tp-prep187" data-tp-prep187="' + esc(tpPrepKey187(name)) + '">' +
       (o.head !== false ? '<div class="card-head prep-h mb-4"><h2>' + esc(o.title || '다음 방문 준비') + '</h2><span class="fs-micro c-cap">' + esc(o.when || '4가지만 확인하세요') + '</span></div>' : '') +
       '<div class="tp-prep-grid187">' +
@@ -23200,6 +23296,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '<p class="fs-micro c-cap">* 시연용 예시 번호예요. 실제 개인정보가 아니에요.</p></section>' +
         '<section class="prep187-b" data-prep187="supplies"><b>③ 준비물</b><ul>' + p.supplies.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
         '<section class="prep187-b prep187-caut" data-prep187="cautions"><b>④ 주의사항 (금기 · 낙상)</b><ul>' + p.cautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
+        docBlock195 +
       '</div></div>';
   }
   function schedIso187(s) {
@@ -23300,6 +23397,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
   function applyNoShow187(s) {
     if (!s) return false;
+    /* v195 — 미래 날짜 일정은 노쇼 처리 불가 */
+    var nsIso195 = '';
+    try { nsIso195 = schedIso187(s) || ''; } catch (eNS195) { nsIso195 = ''; }
+    if (nsIso195 && nsIso195 > todayIsoLocal()) {
+      toast('방문일 전에는 노쇼로 처리할 수 없어요.');
+      try { window.__ttFutureGuard195 = { action: 'noshow', ok: false, reason: 'future_reservation', id: s.id, iso: nsIso195, at: Date.now() }; } catch (eNSW195) {}
+      return false;
+    }
     var tr = TtModel.transitionReservation(s, 'no_show', { actor: 'teacher', reason: '노쇼 처리 — 방문 확인 불가' });
     if (!tr.ok) { toast(tr.message || '지금 상태에서는 노쇼로 바꿀 수 없어요.'); return false; }
     var lb = linkedBookingOf(s);
@@ -23555,7 +23660,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     /* v187 — 방문 요청 카드 정보 보강: 이동 거리·응답 기한·환자 주의 요약 */
     var prep187 = tpPrepOf187(r.patient);
     return '<div class="req req91" data-req187="' + esc(r.id) + '">' +
-      '<div class="req-top"><b>' + esc(r.patient) + '</b><span class="req-new">NEW</span><span class="req-time">' + esc(r.ago) + '</span></div>' +
+      '<div class="req-top"><b>' + esc(maskPatient195(r.patient)) + '</b><span class="req-new">NEW</span><span class="req-time">' + esc(r.ago) + '</span></div>' +
       '<p class="req-meta">' + esc(r.symptom) + ' · ' + esc(r.pass) + '<br>' + esc(r.region) + ' · ' + esc(fixShortDateWeekday(r.date)) + ' ' + esc(r.time) + '</p>' +
       '<p class="req-meta" data-req187-info="1">' + esc(reqEtaText187(r)) + '<br>응답 기한 ' + esc(requestRespondBy187(r)) + '<br>주의 · ' + esc(prep187.summary || (prep187.cautions || [])[0] || '특이사항 없음') + '</p>' +
       '<p class="req-pay">정산 예상 ' + reqPay.toLocaleString('ko-KR') + '원 <span class="req-pay-sub">· 회당 고정 · 수수료 15,000원 + 운영·결제 5,000원</span></p>' +
@@ -23567,9 +23672,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     '</div>';
   }
 
-  function pendingRequests() {
-    return (partner.requests || []).filter(function (r) { return r.status !== 'accepted' && r.status !== 'rejected'; });
+  /* v195 — 지난 날짜의 방문 요청은 만료로 분리한다(수락 불가) */
+  function isExpiredReq195(r) {
+    if (!r) return false;
+    var iso = '';
+    try { iso = calIsoOfReq(r) || ''; } catch (eEx195) { iso = ''; }
+    return !!(iso && iso < todayIsoLocal());
   }
+  function expiredRequests195() {
+    return (partner.requests || []).filter(function (r) { return r.status !== 'accepted' && r.status !== 'rejected' && isExpiredReq195(r); });
+  }
+  function pendingRequests() {
+    return (partner.requests || []).filter(function (r) { return r.status !== 'accepted' && r.status !== 'rejected' && !isExpiredReq195(r); });
+  }
+  function expiredRequestHtml195(r) {
+    return '<div class="req req91 is-expired195" data-req-expired195="' + esc(r.id) + '" data-req-expired-reason195="past_request">' +
+      '<div class="req-top"><b>' + esc(maskPatient195(r.patient)) + '</b><span class="status-badge">만료</span><span class="req-time">' + esc(r.ago || '') + '</span></div>' +
+      '<p class="req-meta">' + esc(r.symptom || '') + ' · ' + esc(r.pass || '') + '<br>' + esc(r.region || '') + ' · ' + esc(fixShortDateWeekday(r.date)) + ' ' + esc(r.time || '') + '</p>' +
+      '<p class="req-meta">지난 날짜의 방문 요청은 만료되어 수락할 수 없어요.</p>' +
+      '<div class="req-btns"><button class="btn btn-ghost" type="button" disabled aria-disabled="true">수락 불가 · 만료</button></div>' +
+    '</div>';
+  }
+  try { window.__ttOps195 = window.__ttOps195 || {}; window.__ttOps195.pending = pendingRequests; window.__ttOps195.expired = expiredRequests195; } catch (eExReq195) {}
 
   /* v187 — 방문 요청 거절: 1클릭 확정 금지 → 사유 선택 모달 → 확정 → 10초 되돌리기 토스트 */
   var TP_REJECT187 = { id: '', reason: '', undo: null, timer: null };
@@ -23587,7 +23711,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (!r) return false;
     TP_REJECT187.id = id; TP_REJECT187.reason = '';
     var who = $('#tpRejectWho187');
-    if (who) who.textContent = (r.patient || '환자') + ' · ' + fixShortDateWeekday(String(r.date || '')) + ' ' + (r.time || '') + ' 요청';
+    if (who) who.textContent = (r.patient ? maskPatient195(r.patient) : '환자') + ' · ' + fixShortDateWeekday(String(r.date || '')) + ' ' + (r.time || '') + ' 요청';
     var note = $('#tpRejectNote187'); if (note) note.value = '';
     paintRejectReasons187();
     openSheetEl('#tpRejectSheet187');
@@ -23665,13 +23789,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   function renderTpRequests() {
     var pending = pendingRequests();
+    var expired195 = expiredRequests195();
     var html;
     if (!isApproved()) {
       html = '<div class="locked"><div class="lk-ico" aria-hidden="true">' + icon('lock') + '</div><p>심사 승인 후 방문 요청을 받을 수 있어요.</p></div>';
-    } else if (!pending.length) {
+    } else if (!pending.length && !expired195.length) {
       html = TtUI.emptyHtml('tp-requests', { style: 'box-shadow:none' });
     } else {
-      html = pending.map(requestHtml).join('');
+      html = pending.map(requestHtml).join('') +
+        (expired195.length ? '<div class="req-exp195" data-req-expired-wrap195="1"><p class="fs-micro c-cap" style="margin:10px 2px 6px">만료된 요청 · 지난 날짜 ' + expired195.length + '건</p>' + expired195.map(expiredRequestHtml195).join('') + '</div>' : '');
     }
     var home = $('#tpReqList');
     if (home) home.innerHTML = html;
@@ -23683,7 +23809,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       } else {
         var iso = calDate || '';
         var list = iso ? pending.filter(function (r) { return calIsoOfReq(r) === iso; }) : [];
-        fullEl.innerHTML = list.map(requestHtml).join('');
+        var expIso195 = iso ? expired195.filter(function (r) { return calIsoOfReq(r) === iso; }) : [];
+        fullEl.innerHTML = list.map(requestHtml).join('') + expIso195.map(expiredRequestHtml195).join('');
       }
     }
     var cnt = $('#tpReqCount');
@@ -23729,6 +23856,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var sIsoNow = '';
     try { sIsoNow = calIsoOfSched(s) || ''; } catch (eIso184) {}
     var sPast184 = !!(sIsoNow && sIsoNow < todayIsoLocal());
+    /* v195 — 미래 날짜 일정에는 체크인·방문 시작·노쇼를 두지 않는다(방문 당일부터) */
+    var sFuture195 = !!(sIsoNow && sIsoNow > todayIsoLocal());
     var timeLine = '';
     if (win.state === 'in_progress') timeLine = '방문 중 · ' + win.startClock + ' 시작';
     else if (win.state === 'done') timeLine = '방문 완료 · ' + win.startClock + '~' + win.endClock + (win.minutes != null ? (win.minutes > 0 ? ' (' + win.minutes + '분)' : ' (1분 미만)') : '');
@@ -23748,6 +23877,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (withBtn) {
       if (sPast184 && win.state === 'before') {
         act = '<span class="status-badge">지난 일정</span>';
+      } else if (sFuture195 && win.state === 'before') {
+        act = '<span class="status-badge">방문 예정</span><span class="fs-micro c-cap" data-future-guard195="1">방문 당일에 체크인·방문 시작</span>';
       } else if (win.state === 'done') {
         act = '<span class="status-badge is-on">방문 완료</span>' +
           '<button class="btn btn-outline btn-sm" type="button" data-tpjournal="' + esc(s.patient) + '">일지 쓰기</button>';
@@ -23765,8 +23896,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       act = '<span class="status-badge ' + (win.state === 'done' || s.checked ? 'is-on' : '') + '">' +
         (win.state === 'done' ? '완료' : (win.state === 'in_progress' ? '방문 중' : (s.checked ? '체크인 완료' : '예정'))) + '</span>';
     }
-    /* v187 — 방문 카드에 지각 알림 · 당일 취소 · 노쇼 진입점 (예정 방문에만) */
-    if (withBtn && win.state === 'before' && !(sPast184) && s.status !== 'canceled' && s.status !== 'no_show') {
+    /* v187 — 방문 카드에 지각 알림 · 당일 취소 · 노쇼 진입점 (오늘 예정 방문에만) */
+    if (withBtn && win.state === 'before' && !(sPast184) && !(sFuture195) && s.status !== 'canceled' && s.status !== 'no_show') {
       act += visitMoreActions187(s);
     }
     return '<div class="tp-sched" data-sched="' + esc(s.id) + '" data-visit-state="' + esc(win.state) + '" data-track="' + esc(vst) + '">' +
@@ -23778,6 +23909,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '<div class="act">' + act + '</div>' +
     '</div>';
   }
+  try { window.__ttOps195 = window.__ttOps195 || {}; window.__ttOps195.schedHtml = schedHtml; } catch (eExSched195) {}
 
   /* v93 · 선생님 일정 — 월간 달력(예약·대기·휴무 점) + 그날 상세 + 예약·마감 통합 */
   /* v177 · 공휴일 안내 라벨 — 환자 앱(v3)과 같은 2026~2027 법정 공휴일. 공휴일도 일괄 차단하지 않는다 */
@@ -24148,14 +24280,47 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
     return Math.round((t - today) / 86400000);
   }
+  /* v195 — 배상책임보험 만료 관리(회사 일괄 가입). 만료 임박(30일 이내)·만료 D-day 배지와 신규 배정·수락 차단에 쓴다 */
+  function insuranceExpireOf195(obj) {
+    if (!obj) return '';
+    var iso = String(obj.insuranceExpire || '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    var base = String(obj.approvedAt || obj.submittedAt || '');
+    var m = /(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(base);
+    if (!m) return '';
+    var d = new Date(Number(m[1]) + 1, Number(m[2]) - 1, Number(m[3]));
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function insuranceBadge195(iso) {
+    var d = tpDdayOfIso187(iso);
+    if (d == null) return null;
+    if (d < 0) return { code: 'expired', cls: 'is-out', d: d, label: '보험 만료 ' + Math.abs(d) + '일 지남', short: '만료' };
+    if (d <= 30) return { code: 'soon', cls: 'is-recruit', d: d, label: '보험 만료 임박 D-' + d, short: 'D-' + d + ' 임박' };
+    return { code: 'ok', cls: 'is-service', d: d, label: '보험 유효 D-' + d, short: 'D-' + d };
+  }
+  function insuranceBadgeHtml195(iso, attrName) {
+    var b = insuranceBadge195(iso);
+    if (!b) return '';
+    var attr = attrName || 'data-ins195';
+    return '<span class="adm188-chip ' + b.cls + '" ' + attr + '="' + esc(b.code) + '" title="' + esc(iso) + '">' + esc(b.label) + '</span>';
+  }
+  function insuranceExpired195(iso) { var b = insuranceBadge195(iso); return !!(b && b.code === 'expired'); }
+  function partnerInsuranceBlock195() {
+    var iso = tpInsuranceExpiry187();
+    if (!iso) return null;
+    var b = insuranceBadge195(iso);
+    if (!b) return null;
+    return { iso: iso, code: b.code, d: b.d, text: '배상책임보험 기간이 만료됐어요(' + iso + '). 보험 갱신을 확인한 뒤 다시 시도해 주세요.' };
+  }
   function renderTpProfileSheet187() {
     var host = $('#tpProfileSheetBody187');
     if (!host) return false;
     var p = partner || {};
     var insureIso = tpInsuranceExpiry187();
     var insureD = tpDdayOfIso187(insureIso);
+    var insB195 = insuranceBadge195(insureIso);
     var insureTxt = insureIso
-      ? (TtModel.fmt.dateFull(insureIso) + (insureD != null ? (insureD < 0 ? ' · 만료 ' + Math.abs(insureD) + '일 지남' : ' · D-' + insureD + ' 유효') : ''))
+      ? (TtModel.fmt.dateFull(insureIso) + (insB195 ? (insB195.code === 'expired' ? ' · 만료 ' + Math.abs(insureD) + '일 지남' : (insB195.code === 'soon' ? ' · D-' + insureD + ' 만료 임박' : ' · D-' + insureD + ' 유효')) : ''))
       : '만료일 정보 없음';
     host.innerHTML =
       '<h2 class="sheet-title" id="tpProfileTitle187">선생님 프로필</h2>' +
@@ -24181,8 +24346,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '</section>' +
       '<section class="tp-pf187-sec" data-tp-pf187="insurance">' +
         '<h3>배상책임보험 상태</h3>' +
-        '<p>회사(똑똑쌤) 일괄 가입 · <b>' + esc(insureTxt) + '</b></p>' +
-        '<p>' + (insureD != null && insureD < 0 ? '만료되었어요. 활동 전에 보험 갱신을 확인해 주세요.' : '활동 중 유효해요. 만료 전 회사에서 갱신해요.') + '</p>' +
+        '<p>회사(똑똑쌤) 일괄 가입 · <b>' + esc(insureTxt) + '</b> ' + insuranceBadgeHtml195(insureIso, 'data-tp-ins195') + '</p>' +
+        '<p>' + (insB195 && insB195.code === 'expired' ? '만료되었어요. 활동 전에 보험 갱신을 확인해 주세요. 만료 상태에서는 새 방문 요청을 수락하거나 배정받을 수 없어요.' : (insB195 && insB195.code === 'soon' ? '곧 만료돼요. 회사에서 만료 전에 갱신하며, 만료 뒤에는 새 배정·수락이 막혀요.' : '활동 중 유효해요. 만료 전 회사에서 갱신해요.')) + '</p>' +
       '</section>' +
       '<p class="sheet-note">* 면허·보험 상태는 이 기기의 시연 데이터 기준이에요.</p>' +
       '<div class="rc-actions"><button class="btn btn-ghost" type="button" data-tp-profile-close187>닫기</button></div>';
@@ -25294,7 +25459,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     try {
       var vkey = (partner.id && partner.id !== 'app-me') ? partner.id : 'me';
       var vmap = verifiedOf(vkey);
-      var vdocs = ADMIN_DOCS.filter(function (d) { return !!vmap[d]; });
+      var vdocs = ADMIN_DOCS.filter(function (d) { return docChecked195(vmap[d]); });
       partner.verification = TtModel.verificationFromDocs(vdocs);
     } catch (e) {}
     var seed = seedPartner();
@@ -25340,7 +25505,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         {
           id: 'adm-1', name: '정하윤', license: '물리치료사', licenseNo: '11-2022-013772', appNo: 'TP-261124-7215',
           years: '7년', province: '경기', districts: ['성남시 분당구', '용인시 수지구'],
-          rate: 78000, submittedAt: '2026.11.24', status: 'pending', field: '무릎·고관절', ago: '어제',
+          rate: 78000, submittedAt: '2026.11.24', status: 'pending', field: '무릎·고관절', ago: '어제', insuranceExpire: '2027-01-05',
           
           verification: { identity: 'pending', license: 'pending', career: 'pending' },
           availableTimes: ['오전', '오후'], transport: '차량', intro: '수술 후 재활을 함께하는 물리치료사입니다.'
@@ -25348,7 +25513,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         {
           id: 'adm-2', name: '서지훈', license: '작업치료사', licenseNo: '12-2019-008114', appNo: 'TP-261123-6408',
           years: '11년', province: '부산', districts: ['해운대구', '수영구'],
-          rate: 74000, submittedAt: '2026.11.23', status: 'pending', field: '뇌졸중·신경계', ago: '2일 전',
+          rate: 74000, submittedAt: '2026.11.23', status: 'pending', field: '뇌졸중·신경계', ago: '2일 전', insuranceExpire: '2026-12-20',
           verification: { identity: 'pending', license: 'pending', career: 'pending' },
           availableTimes: ['오후'], transport: '대중교통', intro: '일상 동작부터 다시 시작하는 작업치료사입니다.'
         }
@@ -25378,6 +25543,60 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   var adminStore = TtModel.normalizeAdmin(loadAdmin() || seedAdmin());
   saveAdmin();
 
+  /* ===================================================================
+     v195 — 서류 확인 기록(확인 시각·확인자) + 단일 감사 로그
+     · adminStore.verified[id][문서] = { ok: true, at: ISO, by: '관리자' } (기존 불리언 true 호환 읽기)
+     · auditLog 한 배열에 로그인·조정·요금 변경·심사 결정·내보내기 기록 (누가·언제·무엇을)
+     =================================================================== */
+  function docChecked195(v) { return v === true || !!(v && typeof v === 'object' && v.ok === true); }
+  function adminActorLabel195() {
+    var ph = '';
+    try { if (typeof TT_ADMIN !== 'undefined' && TT_ADMIN && TT_ADMIN.phone) ph = String(TT_ADMIN.phone() || ''); } catch (eAct195) {}
+    var d = ph.replace(/[^0-9]/g, '');
+    return d.length >= 4 ? ('관리자 · ' + d.slice(-4)) : '관리자';
+  }
+  var AUDIT_KEY195 = 'ttokttok_audit_v1';
+  function auditStorageKey195() { try { return typeof ttDataKey === 'function' ? ttDataKey(AUDIT_KEY195) : AUDIT_KEY195; } catch (eAK195) { return AUDIT_KEY195; } }
+  function readAuditLog195() {
+    try {
+      var raw = null;
+      if (typeof TtStorage !== 'undefined' && TtStorage && TtStorage.get) raw = TtStorage.get(auditStorageKey195(), null);
+      else raw = JSON.parse((window.localStorage && window.localStorage.getItem(auditStorageKey195())) || 'null');
+      return Array.isArray(raw) ? raw : [];
+    } catch (eAR195) { return []; }
+  }
+  function writeAuditLog195(list) {
+    try {
+      if (typeof TtStorage !== 'undefined' && TtStorage && TtStorage.set) TtStorage.set(auditStorageKey195(), (list || []).slice(0, 300));
+    } catch (eAW195) {}
+  }
+  function auditPush195(action, target, detail, actor) {
+    try {
+      var list = readAuditLog195();
+      var at = (typeof TtModel !== 'undefined' && TtModel && TtModel.nowIso) ? TtModel.nowIso() : new Date().toISOString();
+      var row = { id: 'aud-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), at: at, actor: actor || adminActorLabel195(),
+        action: String(action || ''), target: String(target || '').slice(0, 80), detail: String(detail || '').slice(0, 160) };
+      list.unshift(row);
+      writeAuditLog195(list);
+      try { if (window.__ttAudit195) { window.__ttAudit195.last = row; window.__ttAudit195.count = list.length; } } catch (eAWH195) {}
+      return row;
+    } catch (eAP195) { return null; }
+  }
+  function renderAuditList195(host) {
+    var box = host || $('#admAuditList195');
+    if (!box) return [];
+    var list = readAuditLog195();
+    box.hidden = false;
+    box.innerHTML = '<b class="adm195-audit-h">감사 로그 · 최근 ' + list.length + '건</b>' +
+      (list.length ? list.slice(0, 12).map(function (a) {
+        return '<div class="admin-log" data-audit-item195="' + esc(a.action) + '"><div><b>' + esc(a.action) + '</b> · ' + esc(a.target) +
+          (a.detail ? ' · ' + esc(String(a.detail).slice(0, 60)) : '') +
+          '<br><span class="fine">' + esc(a.actor || '관리자') + ' · ' + esc(fmtAuditAt195(a.at)) + '</span></div></div>';
+      }).join('') : '<p class="fine" style="margin:0">아직 기록이 없어요.</p>');
+    return list;
+  }
+  try { window.__ttAudit195 = { list: readAuditLog195, push: auditPush195, render: renderAuditList195, last: null, count: 0 }; window.__ttAuditPush195 = auditPush195; } catch (eAudX195) {}
+
   function currentAdminApp() {
     if (!partner || !partner.appNo) return null;
     var st = partnerStatus();
@@ -25389,6 +25608,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       availableTimes: partner.availableTimes || [], transport: partner.transport || '', intro: partner.intro || '',
       years: partner.years, province: partner.province, districts: partner.districts || [],
       rate: partner.rate, submittedAt: partner.submittedAt || todayLabel(), status: st,
+      insuranceExpire: insuranceExpireOf195(partner),
       field: (partner.fields || []).join('·'), memo: partner.reviewNote || ''
     };
   }
@@ -25413,14 +25633,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   function allDocsVerified(id) {
     var st = verifiedOf(id);
-    return ADMIN_DOCS.every(function (d) { return !!st[d]; });
+    return ADMIN_DOCS.every(function (d) { return docChecked195(st[d]); });
   }
   /* v184 — 서류 확인 상태 단일 출처: 체크리스트(adminStore.verified[id])에서 확인 절차 3단계를 파생시켜
      '서류 4/4 확인'인데 '확인 절차 대기'처럼 보이는 모순을 없앤다. */
   function docsVerificationOf(app) {
     var id = app && app.id;
     var st = verifiedOf(id);
-    var docs = ADMIN_DOCS.filter(function (d) { return !!st[d]; });
+    var docs = ADMIN_DOCS.filter(function (d) { return docChecked195(st[d]); });
     return TtModel.verificationFromDocs(docs);
   }
   function syncAppVerification(id) {
@@ -25495,7 +25715,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
   function adminAppHtml(app) {
     var st = verifiedOf(app.id);
-    var done = ADMIN_DOCS.filter(function (d) { return !!st[d]; }).length;
+    var done = ADMIN_DOCS.filter(function (d) { return docChecked195(st[d]); }).length;
     var areas = (app.districts || []).slice(0, 2).join('·');
     var reg = appRegionInfo188(app), regChip = appRegionChip188(app);
     var dinfo = appDateInfo188(app);
@@ -25503,7 +25723,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '<button class="a91-row" type="button" data-app-open="' + app.id + '" aria-label="' + esc(app.name) + ' 지원서 상세">' +
         '<span class="admin-av" aria-hidden="true">' + esc(String(app.name || '신').charAt(0)) + '</span>' +
         '<span class="a91-row-main"><b>' + esc(app.name) +
-          ' <span class="status-badge ' + (app.status === 'needs_update' ? 'is-warn' : 'is-wait') + '">' + (app.status === 'needs_update' ? '보완 중' : '심사 대기') + (app.mine ? ' · 내 지원' : '') + '</span></b>' +
+          ' <span class="status-badge ' + (app.status === 'needs_update' ? 'is-warn' : 'is-wait') + '">' + (app.status === 'needs_update' ? '보완 중' : '심사 대기') + (app.mine ? ' · 내 지원' : '') + '</span> ' + insuranceBadgeHtml195(insuranceExpireOf195(app), 'data-app-ins195') + '</b>' +
           '<span>' + esc(app.license) + ' · 경력 ' + esc(app.years) + (areas ? ' · ' + esc(app.province) + ' ' + esc(areas) : '') + ' ' + regChip + '</span>' +
           '<span class="a91-row-sub">서류 확인 ' + done + '건 · ' + esc(ADMIN_DOCS_LABEL190) + ' · ' + esc(TtModel.fmt.anyFull(app.submittedAt)) + (dinfo ? ' · ' + esc(dinfo.text) : '') + '</span></span>' +
         '<span class="a91-row-chev" aria-hidden="true">' + icon('chev-r') + '</span>' +
@@ -26553,6 +26773,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (teacherId) adminAssignPick[no] = teacherId;
     return adminTransitionBooking(no, to);
   }
+  try { window.__ttOps195 = window.__ttOps195 || {}; window.__ttOps195.adminQuickTransition = adminQuickTransition; } catch (eExAQ195) {}
 
   /* 고객·선생님 안내 문구(복사용). 실제 발송은 하지 않는다. */  function adminResvNoticeKey(b) {
     var st = adminResvStatusOf(b);
@@ -26606,6 +26827,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (!pick) { toast('배정할 선생님을 먼저 선택해 주세요.'); return { ok: false, error: 'teacher_required' }; }
       var t = teacherById(pick);
       if (!t) { toast('선생님 정보를 찾을 수 없어요.'); return { ok: false, error: 'teacher_not_found' }; }
+      /* v195 — 배상책임보험 만료 선생님은 새로 배정할 수 없다 */
+      var tIns195 = insuranceExpireOf195(t);
+      if (insuranceExpired195(tIns195)) {
+        toast(t.name + ' 선생님은 배상책임보험 기간이 만료돼(' + tIns195 + ') 새로 배정할 수 없어요. 보험 갱신을 확인해 주세요.');
+        try { window.__ttInsGuard195 = { ok: false, reason: 'insurance_expired', scope: 'assign', teacherId: t.id, expire: tIns195, at: Date.now() }; } catch (eIG195) {}
+        return { ok: false, error: 'insurance_expired', teacherId: t.id, expire: tIns195 };
+      }
       var clash = TtModel.slotConflict(account.bookings || [], t.id, b.dateIso, b.time, b.no || b.id);
       if (clash) {
         toast('그 시간에는 ' + t.name + ' 선생님 방문이 이미 잡혀 있어요. 다른 선생님이나 시간을 골라 주세요.');
@@ -26675,6 +26903,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     adminStore.decisions.unshift({ id: TtModel.newId('application'), name: app.name, action: 'approved', at: todayLabel(), decidedAt: TtModel.nowIso() });
     saveAdmin();
+    try { window.__ttAuditPush195('심사 결정', app.name, '승인'); } catch (eAudApr195) {}
     renderAdmin();
     renderPartner();
     toast(app.name + ' 선생님을 승인했어요. 선생님 모드에 반영돼요.');
@@ -26720,6 +26949,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     adminStore.decisions.unshift({ id: TtModel.newId('application'), name: app.name, action: 'needs_update', reason: reason, at: todayLabel(), decidedAt: TtModel.nowIso() });
     saveAdmin();
+    try { window.__ttAuditPush195('심사 결정', app.name, '보완 요청 · ' + reason); } catch (eAudRej195) {}
     closeRejectSheet();
     renderAdmin();
     renderPartner();
@@ -26773,6 +27003,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     adminStore.decisions.unshift({ id: TtModel.newId('application'), name: app.name, action: 'rejected', reason: reason, at: todayLabel(), decidedAt: TtModel.nowIso() });
     saveAdmin();
+    try { window.__ttAuditPush195('심사 결정', app.name, '반려 · ' + reason); } catch (eAudRj195) {}
     closeAdmReject188();
     try { closeAppSheet(); } catch (e1) {}
     renderAdmin();
@@ -26788,12 +27019,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var app = adminAppById(id);
     if (!app) return;
     var st = verifiedOf(id);
-    var done = ADMIN_DOCS.filter(function (d) { return !!st[d]; }).length;
+    var done = ADMIN_DOCS.filter(function (d) { return docChecked195(st[d]); }).length;
     /* v91 · 서류 확인도 이 시트에서 바로 — 카드에서 들어와 4종 확인 후 승인한다. */
     var docRows = ADMIN_DOCS.map(function (d) {
-      var on = !!st[d];
-      return '<button class="admin-doc' + (on ? ' is-on' : '') + '" type="button" data-admin-doc="' + app.id + '|' + d + '" aria-pressed="' + on + '">' +
-        '<span class="ad-box">' + icon('check') + '</span>' + esc(d) + '<em>' + (on ? '확인' : '미확인') + '</em></button>';
+      var dv = st[d];
+      var on = docChecked195(dv);
+      var meta = on ? ('확인' + (dv && typeof dv === 'object' && dv.at ? ' · ' + fmtAuditAt195(dv.at) : '') + (dv && typeof dv === 'object' && dv.by ? ' · ' + dv.by : '')) : '미확인';
+      return '<button class="admin-doc' + (on ? ' is-on' : '') + '" type="button" data-admin-doc="' + app.id + '|' + d + '" aria-pressed="' + on + '" data-doc-at195="' + esc(on && dv && typeof dv === 'object' && dv.at ? dv.at : '') + '">' +
+        '<span class="ad-box">' + icon('check') + '</span>' + esc(d) + '<em>' + esc(meta) + '</em></button>';
     }).join('');
     
     var vOf = docsVerificationOf(app);
@@ -26820,7 +27053,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '<div style="flex:1;min-width:0">' +
           '<p class="sheet-name" id="appSheetName">' + esc(app.name) + ' <span class="status-badge ' + (app.status === 'needs_update' ? 'is-warn' : 'is-wait') + '">' + (app.status === 'needs_update' ? '보완 중' : '심사 대기') + '</span></p>' +
           '<p class="sheet-sub">' + esc(app.license) + ' · 경력 ' + esc(app.years) + '</p>' +
-          '<div class="sheet-rating"><span>' + esc(app.province) + ' ' + esc((app.districts || []).join('·')) + '</span> ' + appRegionChip188(app) + '</div>' +
+          '<div class="sheet-rating"><span>' + esc(app.province) + ' ' + esc((app.districts || []).join('·')) + '</span> ' + appRegionChip188(app) + ' ' + insuranceBadgeHtml195(insuranceExpireOf195(app), 'data-app-ins195') + '</div>' +
         '</div>' +
       '</div>' +
       (reg188.code !== 'service' ? '<p class="adm188-why" data-app-region-why188="' + reg188.code + '" style="margin:10px 0 0">' + esc(reg188.note) + '</p>' : '') +
@@ -26953,14 +27186,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var docAll = e.target.closest('[data-admin-doc-all]');
     if (docAll) {
       var allId = docAll.getAttribute('data-admin-doc-all');
-      var map = {};
-      ADMIN_DOCS.forEach(function (d) { map[d] = true; });
-      adminStore.verified[allId] = map;
-      syncAppVerification(allId);
-      saveAdmin();
-      renderAdmin();
-      try { if ($('#appSheet') && $('#appSheet').classList.contains('is-open')) openAppSheet(allId); } catch (e) {}
-      toast(ADMIN_DOCS_LABEL190 + ' 항목을 확인 처리했어요.');
+      /* v195 — 1클릭 일괄 확인 금지: 확인 모달(2단계)을 거친 뒤에만 반영한다 */
+      var applyAllDocs195 = function () {
+        var map = adminStore.verified[allId] || (adminStore.verified[allId] = {});
+        var at195 = TtModel.nowIso(), by195 = adminActorLabel195();
+        ADMIN_DOCS.forEach(function (d) { if (!docChecked195(map[d])) map[d] = { ok: true, at: at195, by: by195 }; });
+        syncAppVerification(allId);
+        saveAdmin();
+        renderAdmin();
+        try { if ($('#appSheet') && $('#appSheet').classList.contains('is-open')) openAppSheet(allId); } catch (eAll195) {}
+        try { window.__ttAuditPush195('서류 확인', (adminAppById(allId) || {}).name || allId, '전체 ' + ADMIN_DOCS_N188 + '종 확인'); } catch (eAA195) {}
+        try { window.__ttDocAll195 = { ok: true, id: allId, at: at195, by: by195, count: ADMIN_DOCS_N188, at_ms: Date.now() }; } catch (eAW195b) {}
+        toast(ADMIN_DOCS_LABEL190 + ' 항목을 확인 처리했어요.');
+      };
+      if (window.__ttConfirm98 && window.__ttConfirm98.ask) {
+        window.__ttConfirm98.ask({ title: '서류 ' + ADMIN_DOCS_N188 + '종을 모두 확인 처리할까요?',
+          desc: '확인한 뒤에는 항목별로 다시 해제할 수 있어요. 항목마다 확인 시각과 확인자가 기록되고 감사 로그에 남아요.',
+          ok: '전체 확인 처리', onOk: applyAllDocs195 });
+        try { window.__ttDocAll195 = { pending: true, confirmation: true, id: allId, at_ms: Date.now() }; } catch (eAP195b) {}
+      } else { applyAllDocs195(); }
       return;
     }
 
@@ -26970,11 +27214,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var docAppId = parts[0];
       var docName = parts.slice(1).join('|');
       var st = verifiedOf(docAppId);
-      st[docName] = !st[docName];
+      /* v195 — 불리언 대신 { ok: true, at: ISO, by: 확인자 } 로 기록(해제는 삭제) */
+      if (docChecked195(st[docName])) delete st[docName];
+      else st[docName] = { ok: true, at: TtModel.nowIso(), by: adminActorLabel195() };
       syncAppVerification(docAppId);
       saveAdmin();
       renderAdmin();
-      try { if ($('#appSheet') && $('#appSheet').classList.contains('is-open')) openAppSheet(docAppId); } catch (e) {}
+      try { if ($('#appSheet') && $('#appSheet').classList.contains('is-open')) openAppSheet(docAppId); } catch (eD195) {}
+      try { window.__ttDocCheck195 = { id: docAppId, doc: docName, ok: docChecked195(st[docName]), meta: st[docName] || null, at_ms: Date.now() }; } catch (eDW195b) {}
       return;
     }
 
@@ -27044,7 +27291,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     if (e.target.closest('[data-chat-close]') || e.target.id === 'chatSheet') { closeChat(); return; }
     var chatQuick = e.target.closest('[data-chat-quick]');
-    if (chatQuick) { sendChat(chatQuick.getAttribute('data-chat-quick')); return; }
+    if (chatQuick) {
+      /* v195 — 빠른 문구는 즉시 전송하지 않고 입력칸에 채우고 포커스만 준다(사용자 확인 뒤 전송) */
+      e.preventDefault();
+      var qText195 = chatQuick.getAttribute('data-chat-quick') || '';
+      var qInput195 = $('#chatInput');
+      if (qInput195) {
+        qInput195.value = qText195;
+        try { qInput195.focus(); } catch (eQF195) {}
+        try { qInput195.dispatchEvent(new Event('input', { bubbles: true })); } catch (eQI195) {}
+      }
+      try { window.__ttChatQuick195 = { filled: true, sent: false, text: qText195, at: Date.now() }; } catch (eQW195) {}
+      toast('문구를 입력칸에 넣었어요. 확인 후 보내 주세요.');
+      return;
+    }
     var chatAtt = e.target.closest('[data-chat-attach]');
     if (chatAtt) {
       e.preventDefault();
@@ -27638,11 +27898,15 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   var SU_INTENT = 'signup';
   function isReturning142() { try { return !!(bootStoredAccount134 || readSignup() || readSavedAccounts().length); } catch (e) { return false; } }
   function gateSheetIntent(intent) {
-    /* v144 · teacher — 기존 선생님 로그인 의도(P0-5) */
-    SU_INTENT = intent === 'login' ? 'login' : (intent === 'teacher' ? 'teacher' : 'signup');
+    /* v144 · teacher — 기존 선생님 로그인 의도(P0-5) · v195 · admin — 관리자 전용 인증 안내 */
+    SU_INTENT = intent === 'login' ? 'login' : (intent === 'teacher' ? 'teacher' : (intent === 'admin' ? 'admin' : 'signup'));
     var isLogin = SU_INTENT !== 'signup';
     var title = $('#gateSheetTitle'), desc = $('#gateSheetDesc'), tipEl = $('#gateTip');
-    if (SU_INTENT === 'teacher') {
+    if (SU_INTENT === 'admin') {
+      if (title) title.textContent = '관리자 인증';
+      if (desc) desc.innerHTML = '관리자(대표) 휴대폰 번호로 인증하면 <b>운영 콘솔</b>이 열려요. 고객·선생님과 같은 인증 문자로 본인을 확인해요.';
+      if (tipEl) tipEl.textContent = '관리자 전용 · 인증이 확인되면 운영 화면으로 바로 이동해요';
+    } else if (SU_INTENT === 'teacher') {
       if (title) title.textContent = '선생님 로그인';
       if (desc) desc.innerHTML = '등록한 휴대폰 번호나 카카오로 <b>선생님 화면</b>에 로그인하세요.';
       if (tipEl) tipEl.textContent = '선생님 계정으로 로그인하면 방문 요청·일정·정산을 볼 수 있어요';
@@ -27660,11 +27924,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (stepno) stepno.style.display = isLogin ? 'none' : '';
     var note = $('#suPhoneNote');
     if (note) {
-      note.innerHTML = SU_INTENT === 'teacher'
+      note.innerHTML = SU_INTENT === 'admin'
+        ? '관리자로 등록된 번호로 인증해 주세요. 인증되면 운영 콘솔로 바로 이동하고, 확인되지 않으면 관리자 모드를 열지 않아요.'
+        : (SU_INTENT === 'teacher'
         ? '등록한 선생님 번호로 로그인해요. 처음이면 이름·동의 후 선생님 화면으로 이어져요.'
         : (SU_INTENT === 'login'
           ? '처음이어도 괜찮아요. 이 번호로 처음이면 이름과 동의만 더 받고 바로 시작해요.'
-          : '이미 쓰고 계신 번호라면 그대로 이어져요. 인증 문자는 1회만 보내 드려요.');
+          : '이미 쓰고 계신 번호라면 그대로 이어져요. 인증 문자는 1회만 보내 드려요.'));
     }
     syncSheetSwitch144();
   }
@@ -28268,6 +28534,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       saveSignup(input ? input.value : '', 'admin');
       try { upsertSavedAccount(input ? input.value : '', 'admin'); } catch (e) {}
       setRole('admin');
+      try { window.__ttAuditPush195('로그인', '관리자 모드', '시연 관리자 진입'); } catch (eAudLg195) {}
       
       announceMode('관리자 모드(시연용)로 시작합니다.');
     } else if (kind === 'therapist') {
@@ -29063,8 +29330,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var sheet = $('#gateSheet');
     if (!sheet) return;
     try { kakaoReset98(); } catch (e) {}
-    if (authReal() && intent) gateSheetIntent(intent);
+    if (intent === 'admin') { try { gateSheetIntent('admin'); } catch (eAdminIn195) {} }
+    else if (authReal() && intent) gateSheetIntent(intent);
     else if (authReal() && !intent) gateSheetIntent(SU_INTENT);
+    else if (SU_INTENT === 'admin' && intent !== 'admin') { try { gateSheetIntent(intent || 'login'); } catch (eAdminOut195) {} }
     /* v61 · 문자 인증 모드에서는 3단계 가입 흐름을 먼저 보여 준다.
        시트를 열기(is-open) 전에 보이는 칸을 정해야 초점이 숨은 칸으로 가지 않는다. */
     if (authReal()) {
@@ -30173,8 +30442,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (e.target.closest('#gateProduct93') || e.target.closest('[data-product93-open]')) { renderProduct93(); openSheetEl('#productSheet93'); return; }
     if (e.target.closest('[data-product93-close]') || e.target.id === 'productSheet93') { closeSheetEl('#productSheet93'); return; }
     if (e.target.closest('#gateSignupLink')) { SU.step = 1; suReset(true); openGateSheet('login'); return; }
-    /* v184 — 관리자 진입점: 로그인 시트만 연다(권한은 서버 admin_token·대표 번호 인증 뒤에만 생긴다) */
-    if (e.target.closest('#gateAdminLogin184')) { SU.step = 1; try { suReset(true); } catch (erA184) {} openGateSheet('login'); return; }
+    /* v184 — 관리자 진입점: 관리자 전용 인증 안내로 로그인 시트를 연다(권한은 서버 admin_token·대표 번호 인증 뒤에만 생긴다) */
+    if (e.target.closest('#gateAdminLogin184')) {
+      SU.step = 1; try { suReset(true); } catch (erA184) {}
+      try { gateSheetIntent('admin'); } catch (erGA184) {}
+      openGateSheet('admin');
+      return;
+    }
     if (e.target.closest('#sheetTeacherLogin144')) {
       var nextIntent = SU_INTENT === 'teacher' ? 'login' : 'teacher';
       SU.step = 1; try { suReset(true); } catch (erS) {}
@@ -30463,6 +30737,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var rid = accept.getAttribute('data-tp-accept');
       var req = (partner.requests || []).filter(function (r) { return r.id === rid; })[0];
       if (req) {
+        /* v195 — 지난 날짜 방문 요청은 만료돼 수락할 수 없다 */
+        var rIso195 = '';
+        try { rIso195 = calIsoOfReq(req) || ''; } catch (eRI195) { rIso195 = ''; }
+        if (rIso195 && rIso195 < todayIsoLocal()) {
+          toast('지난 날짜의 방문 요청은 만료되어 수락할 수 없어요.');
+          try { window.__ttAcceptGuard195 = { ok: false, reason: 'past_request', id: rid, iso: rIso195, at: Date.now() }; } catch (eAG195) {}
+          return;
+        }
+        /* v195 — 배상책임보험 만료 상태에서는 새 방문 요청을 수락할 수 없다 */
+        var pIns195 = partnerInsuranceBlock195();
+        if (pIns195 && pIns195.code === 'expired') {
+          toast(pIns195.text);
+          try { window.__ttInsGuard195 = { ok: false, reason: 'insurance_expired', scope: 'accept', iso: pIns195.iso, at: Date.now() }; } catch (eIA195) {}
+          return;
+        }
         var linked = linkedBookingOf(req);
         var accTr = applyRequestTransition(req, 'confirmed', {
           actor: 'teacher', reason: '선생님 방문 요청 수락', noCustomerNotice: !linked
@@ -30515,7 +30804,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         saveAccount();
         try { syncRoleData(true); } catch (eSyncAcc) {}
         renderPartner();
-        toast(req.patient + ' 방문 요청을 수락했어요.');
+        toast(maskPatient195(req.patient) + ' 방문 요청을 수락했어요.');
       }
       return;
     }
@@ -30553,6 +30842,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       try { navOk = copyToClipboard(navAddr); } catch (eNav) { navOk = false; }
       toast(navOk ? '길찾기 · 주소를 복사했어요. 지도 앱에 붙여넣어 주세요.' : ('주소 · ' + navAddr));
       try { window.__ttPrepNav187 = { addr: navAddr, copied: navOk, at: Date.now() }; } catch (eNav2) {}
+      return;
+    }
+    var docAck195 = e.target.closest('[data-tp-doctor-ack]');
+    if (docAck195) {
+      e.preventDefault();
+      var ackKey195 = tpPrepKey187(docAck195.getAttribute('data-tp-doctor-ack') || '');
+      if (ackKey195) {
+        partner.doctorAcks = (partner && partner.doctorAcks && typeof partner.doctorAcks === 'object') ? partner.doctorAcks : {};
+        var ackOn195 = !partner.doctorAcks[ackKey195];
+        if (ackOn195) partner.doctorAcks[ackKey195] = { at: TtModel.nowIso(), by: 'teacher' };
+        else delete partner.doctorAcks[ackKey195];
+        savePartner();
+        /* 같은 환자의 방문 준비 카드(홈·환자 상세) 토글을 모두 동기화 */
+        $$('[data-tp-doctor-ack]').forEach(function (b) {
+          if (tpPrepKey187(b.getAttribute('data-tp-doctor-ack') || '') !== ackKey195) return;
+          b.setAttribute('aria-pressed', ackOn195 ? 'true' : 'false');
+          b.classList.toggle('is-on', ackOn195);
+          b.textContent = ackOn195 ? '방문 전 소견 확인 완료' : '방문 전 소견 확인';
+        });
+        try { renderTpNextPrep187(); } catch (eDR195) {}
+        try { window.__ttDoctorAck195 = { name: ackKey195, ok: ackOn195, at: partner.doctorAcks[ackKey195] ? partner.doctorAcks[ackKey195].at : null, at_ms: Date.now() }; } catch (eDW195) {}
+        toast(ackOn195 ? '방문 전 소견을 확인했어요.' : '소견 확인을 해제했어요.');
+      }
       return;
     }
     var lateBtn = e.target.closest('[data-tp-late]');
@@ -30620,7 +30932,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         var ev = TtModel.recordReservationEvent(sch, wasChecked ? 'check_in_cancel' : 'check_in', {
           actor: 'teacher', reason: wasChecked ? '도착 체크인 취소' : '도착 체크인'
         });
-        if (!ev.ok) { toast(ev.message); return; }
+        if (!ev.ok) { if (ev.error === 'future_reservation') { try { window.__ttFutureGuard195 = { action: 'check_in', ok: false, reason: 'future_reservation', id: sid, at: Date.now() }; } catch (eCF195) {} } toast(ev.message); return; }
         sch.checked = !wasChecked;
         sch.updatedAt = TtModel.nowIso();
         var linkedChk = linkedBookingOf(sch);
@@ -30643,8 +30955,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var vsId = vStart.getAttribute('data-tp-visit-start');
       var vSch = (partner.schedule || []).filter(function (x) { return x.id === vsId; })[0];
       if (vSch) {
+        /* v195 — 방문일 전(미래 날짜)에는 방문 시작·체크인 불가 */
+        var vsIso195 = '';
+        try { vsIso195 = schedIso187(vSch) || ''; } catch (eVS195) { vsIso195 = ''; }
+        if (vsIso195 && vsIso195 > todayIsoLocal()) {
+          toast('방문일 전에는 방문을 시작할 수 없어요. 방문 당일에 시작해 주세요.');
+          try { window.__ttFutureGuard195 = { action: 'visit_start', ok: false, reason: 'future_reservation', id: vSch.id, iso: vsIso195, at: Date.now() }; } catch (eVSW195) {}
+          return;
+        }
         var vr = TtModel.startVisit(vSch, { actor: 'teacher', reason: '방문 시작' });
-        if (!vr.ok) { toast(vr.message); return; }
+        if (!vr.ok) {
+          if (vr.error === 'future_reservation') { try { window.__ttFutureGuard195 = { action: 'visit_start', ok: false, reason: 'future_reservation', id: vSch.id, iso: vsIso195, at: Date.now() }; } catch (eVSE195) {} }
+          toast(vr.message); return;
+        }
         var vLinked = linkedBookingOf(vSch);
         if (vLinked) TtModel.startVisit(vLinked, { actor: 'teacher', reason: '방문 시작' });
         vSch.updatedAt = TtModel.nowIso();
@@ -31006,6 +31329,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       return same && (s.status === 'confirmed' || s.status === 'rescheduled');
     })[0];
     if (!target) return null;
+    /* v195 — 미래 날짜 방문은 일지 작성만으로 완료·정산 처리할 수 없다 */
+    var tIso195 = '';
+    try { tIso195 = (typeof schedIso187 === 'function' ? schedIso187(target) : '') || ''; } catch (eCT195) { tIso195 = ''; }
+    if (tIso195 && tIso195 > todayIsoLocal()) {
+      try { window.__ttFutureGuard195 = { action: 'complete', ok: false, reason: 'future_reservation', id: target.id, iso: tIso195, at: Date.now() }; } catch (eCTW195) {}
+      return null;
+    }
     /* v168 · 최소 유효 방문 시간 확인 — 1분 미만·미기록 방문은 완료·정산으로 넘기지 않는다 */
     var tw = TtModel.visitWindowOf(target);
     if (!TtModel.visitMinutesOk(tw.startedAt, tw.endedAt)) return null;
@@ -31021,6 +31351,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     saveAccount();
     return target;
   }
+  try { window.__ttOps195 = window.__ttOps195 || {}; window.__ttOps195.completeVisitFor = completeVisitFor; } catch (eExCmp195) {}
 
   /* ===================================================================
      1:1 인앱 채팅 (고객 ↔ 선생님)
@@ -31163,7 +31494,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       : (chatStore[chatThreadKey()] || []);
     var title = chatCtx.support
       ? '똑똑쌤 고객센터'
-      : (mySide === 'teacher' ? (chatCtx.patient || '고객') : (t ? t.name + ' 선생님' : '선생님'));
+      : (mySide === 'teacher' ? (chatCtx.patient ? maskPatient195(chatCtx.patient) : '고객') : (t ? t.name + ' 선생님' : '선생님'));
     var sub = usingServer161
       ? '방문 1:1 채팅 · 서버에 저장돼요'
       : (chatCtx.support
@@ -37344,6 +37675,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       list.unshift({ id: 'adj-' + Date.now(), at: nowIso(), ledgerId: ledgerId, no: row.reservationNo || row.no || '',
         patient: row.patient || '', amount: amt, reason: reason || '기타 조정', before: before, after: before + amt });
       write(ADJ_KEY, list.slice(0, 200));
+      /* v195 — 단일 감사 로그: 정산 조정 기록 */
+      try { window.__ttAuditPush195('정산 조정', row.reservationNo || row.no || ledgerId, (amt > 0 ? '+' : '') + amt + '원 · ' + (reason || '기타 조정')); } catch (eAudAdj195) {}
       renderAdmin();
       toast('정산 조정을 기록했어요 · ' + (amt > 0 ? '+' : '') + TT_FEES.won0(amt));
       try { window.__ttokttokAdj81 = { ok: true, ledgerId: ledgerId, amount: amt, after: before + amt }; } catch (e) {}
@@ -39398,7 +39731,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       }).join('') : '<p class="fine" style="margin:0">회차 기록이 없어요.</p>') + '</div>';
     html += '<div class="adm190-audit" id="admRecAudit190"><b>내보내기 · 권한과 감사 로그 안내</b>' +
       '환자 기록·리포트 내보내기(CSV/PDF)는 관리자 권한 확인 후 감사 로그(누가·언제·무엇을)가 남은 경우에만 열려요. 이 화면은 시연이라 실제 내보내기 파일을 만들지 않아요.' +
-      '<div class="mt-8"><button class="btn btn-outline btn-sm" type="button" id="admRecExportBtn190" aria-disabled="true" disabled style="width:auto">내보내기 (권한·감사 로그 필요)</button></div></div>';
+      '<div class="mt-8" style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-outline btn-sm" type="button" id="admRecExportBtn190" style="width:auto">내보내기 요청 (감사 로그 기록)</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="admAuditView195" style="width:auto">감사 로그 보기</button></div>' +
+      '<div id="admAuditList195" class="adm195-audit" hidden></div></div>';
     html += '<button class="btn btn-navy btn-sm mt-8" type="button" id="admRecReportBtn192" style="width:auto">리포트 본문 미리보기</button>';
     html += '<button class="btn btn-ghost btn-sm mt-8" type="button" data-admrec-close190 style="width:auto">목록으로</button>';
     d.innerHTML = html;
@@ -39409,7 +39744,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var row = t.closest('[data-admrec190]');
     if (row) { e.preventDefault(); renderAdminRecordDetail190(row.getAttribute('data-admrec190')); return; }
     if (t.closest('[data-admrec-close190]')) { e.preventDefault(); admRecSel190 = ''; var d = $('#admRecDetail190'); if (d) { d.hidden = true; d.innerHTML = ''; } return; }
-    if (t.closest('#admRecExportBtn190')) { e.preventDefault(); toast('내보내기는 관리자 권한 확인과 감사 로그 기록 뒤에만 열려요.'); return; }
+    if (t.closest('#admAuditView195')) { e.preventDefault(); try { renderAuditList195($('#admAuditList195')); } catch (eAV195) {} return; }
+    if (t.closest('#admRecExportBtn190')) {
+      e.preventDefault();
+      var admOk195 = false;
+      try { admOk195 = !!(typeof TT_ADMIN !== 'undefined' && TT_ADMIN && TT_ADMIN.isAdmin && TT_ADMIN.isAdmin()); } catch (eAX195) {}
+      var admRole195 = false; try { admRole195 = (typeof role !== 'undefined' && role === 'admin'); } catch (eAR195b) {}
+      if (!admOk195 && !admRole195) { toast('관리자 인증 후 내보내기를 요청할 수 있어요.'); return; }
+      var expName195 = admRecSel190 || '';
+      try { window.__ttAuditPush195('내보내기', expName195, '환자 기록·리포트 내보내기 요청(시연 · 파일 생성 안 함)'); } catch (eAE195) {}
+      toast('내보내기 요청을 감사 로그에 기록했어요. (시연 · 실제 파일은 만들지 않아요)');
+      try { renderAuditList195($('#admAuditList195')); } catch (eAR2_195) {}
+      return;
+    }
     /* v192 — v190 단일 소스 레코드로 리포트 본문 미리보기(시트) + 공유 대상 선택 */
     if (t.closest('#admRecReportBtn192')) {
       e.preventDefault();
@@ -40525,7 +40872,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var sc = $('#screen-booking'); if (sc) sc.classList.remove('has-total');
     clearBookingDraft();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-    toast(live86 ? '결제가 완료되고 예약이 접수됐어요.' : (toss ? '토스 테스트 결제로 예약을 접수했어요. 실제 청구는 없어요.' : (total === 0 ? '무료 방문 평가 예약이 접수됐어요.' : '비회원 예약이 접수됐어요.')));
+    toast(live86 ? '결제가 완료되고 예약이 접수됐어요.' : (toss ? '토스 테스트 결제로 예약을 접수했어요. 실제 청구는 없어요.' : (total === 0 ? '무료 평가 요청을 보냈어요.' : '비회원 예약이 접수됐어요.')));
     try { window.__ttokttokGuest86 = { saved: true, no: no, total: total, toss: !!toss, live: live86, intakeId: live86 ? (toss.intakeId || '') : '' }; } catch (e) {}
     return no;
   }
@@ -42416,7 +42763,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v194';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v195';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -42730,7 +43077,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     function adopt(sess) {
       if (!sess || !sess.admin || !sess.admin_token) return false;
       var s = { token: String(sess.admin_token), phone: String(sess.phone || ''), saved_at: new Date().toISOString(), trust_until: nowSec() + TRUST_SEC };
-      write(s); state.admin = true; state.checkedAt = Date.now(); state.phone = s.phone; syncUI(); return true;
+      write(s); state.admin = true; state.checkedAt = Date.now(); state.phone = s.phone; syncUI();
+      /* v195 — 단일 감사 로그: 관리자 로그인 */
+      try { window.__ttAuditPush195('로그인', '관리자 콘솔', 'OTP 인증' + (s.phone ? ' · ' + String(s.phone).replace(/\d(?=\d{4})/g, '*') : '')); } catch (eAudAdopt195) {}
+      return true;
     }
     function post(path, body) {
       try {
@@ -42738,16 +43088,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           .then(function (r) { return r.json(); });
       } catch (e) { return Promise.resolve(null); }
     }
+    /* v195 — fail-closed: 세션 확인에 실패하면(네트워크·응답 없음) 관리자 모드를 안전하게 해제하고 알린다 */
+    function verifyFailSafe195(reason) {
+      state.admin = false; state.checkedAt = Date.now(); clear(); syncUI();
+      try { window.__ttAdminVerify195 = { ok: false, reason: reason || 'network', admin: false, at: Date.now() }; } catch (eAF195) {}
+      try { if (typeof toast === 'function') toast('관리자 인증을 확인하지 못해 관리자 모드를 해제했어요. 다시 로그인해 주세요.'); } catch (eAT195) {}
+      return false;
+    }
     function verify() {
       var s = stored();
       if (!s) { state.admin = false; syncUI(); return Promise.resolve(false); }
       return post('/api/admin/session', { token: s.token }).then(function (d) {
         state.checkedAt = Date.now();
-        if (d && d.admin === true) { state.admin = true; state.phone = d.phone || s.phone || ''; }
-        else if (d && d.ok === true && d.admin === false) { state.admin = false; clear(); }
-        else { state.admin = !!(d === null); }
-        syncUI(); return state.admin;
-      }).catch(function () { state.admin = true; syncUI(); return true; });
+        if (d && d.admin === true) {
+          state.admin = true; state.phone = d.phone || s.phone || '';
+          try { window.__ttAdminVerify195 = { ok: true, admin: true, at: Date.now() }; } catch (eAVOK195) {}
+          syncUI(); return true;
+        }
+        if (d && d.ok === true && d.admin === false) {
+          state.admin = false; clear();
+          try { window.__ttAdminVerify195 = { ok: false, reason: 'not_admin', admin: false, at: Date.now() }; } catch (eAVNA195) {}
+          syncUI(); return false;
+        }
+        return verifyFailSafe195('no_response');
+      }).catch(function () { return verifyFailSafe195('network'); });
     }
     function isAdmin() { if (state.admin) return true; var s = stored(); return !!(s && s.token); }
     function leave() { clear(); state.admin = false; syncUI(); }
@@ -42953,6 +43317,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     TT_INTAKE.list().then(function (d) {
       if (!d || !d.ok) { box.innerHTML = '<div class="intake-row"><div class="intake-meta">접수 목록을 불러오지 못했어요. 서버 연결과 관리자 인증을 확인해 주세요.</div></div>'; if (sub) sub.textContent = '서버 연결 실패 · 대표 인증 필요'; return; }
       var items = d.items || [];
+      try { window.__ttIntakeItems195 = items; } catch (eII195) {}
       if (sub) sub.textContent = '서버에 저장된 접수 ' + items.length + '건 · 최신순';
       if (!items.length) { box.innerHTML = '<div class="intake-row"><div class="intake-meta">아직 서버로 들어온 접수가 없어요.</div></div>'; return; }
       box.innerHTML = items.map(function (it) {
@@ -43045,6 +43410,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     try { window.__ttGrade82 = TT_GRADE; } catch (e) {}
     window.__ttokttokRules80open = TT_RULES.open;
     window.__ttokttokAdmin80 = { isAdmin: TT_ADMIN.isAdmin, state: TT_ADMIN.state, adopt: TT_ADMIN.adopt, verify: TT_ADMIN.verify, leave: TT_ADMIN.leave };
+    /* v195 — 검증용 훅은 각 함수가 정의된 블록(window.__ttOps195)과 감사 로그(window.__ttAudit195)에 노출한다 */
     /* v160 · 저장된 관리자 세션이 있으면 #screen=admin(또는 해시 없음)에서 표지 게이트 없이 바로 운영 콘솔로 */
     (function autoAdmin160() {
       try {
