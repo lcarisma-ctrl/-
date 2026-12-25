@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v190">
+  <meta name="app-version" content="v191">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1246,6 +1246,41 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 /* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */
 .app-ver{margin:16px 0 2px;text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--faint);line-height:1.4}
 
+/* ---------- v191 — 정형외과·검색 동의어·회복 안내 ---------- */
+/* 찾기 검색 입력란: 긴 단어(전방십자인대 등)가 축약·잘림 없이 보이게 — 폰트 16px 이상, 브라우저 기본 지우기/화살표 숨김, 입력 여백 확보 */
+.find-search{padding:0 14px;gap:8px}
+#findQ{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;padding:0 4px;font-size:max(1rem,16px);letter-spacing:-.01em;text-overflow:clip}
+#findQ::-webkit-search-cancel-button,#findQ::-webkit-search-decoration,#findQ::-webkit-calendar-picker-indicator{-webkit-appearance:none;appearance:none;display:none}
+/* 홈 빠른 찾기 칩(어깨·무릎·허리 통증 / 스포츠·수술 후 복귀) */
+.home-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 20px 0}
+.home-quick .qchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border-radius:999px;background:#fff;border:1.5px solid #bcd7fb;color:var(--blue-d);font-size:0.8125rem;font-weight:700;line-height:1.28;word-break:keep-all;text-align:center}
+.home-quick .qchip svg{width:15px;height:15px;flex:none}
+/* 0건 화면 추천 동의어 칩 3개 */
+.zero-sugg{margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.zero-sugg .zs-label{font-size:0.8125rem;font-weight:700;color:var(--sub)}
+.zero-sugg .zs-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.find-secondary{margin-top:4px}
+/* 선생님 상세: 수술 후 운동·회복 일반 안내(접이식) */
+.recovery-guide{margin-top:14px}
+.recovery-guide .rg-lead{margin:2px 0 12px;font-size:.85rem;line-height:1.65;color:var(--sub);word-break:keep-all}
+.recovery-guide .rg-row{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}
+.recovery-guide .rg-k{flex:0 0 72px;font-size:.8125rem;font-weight:800;color:var(--navy);line-height:1.5;word-break:keep-all}
+.recovery-guide .rg-v{margin:0;flex:1;min-width:0;font-size:.8125rem;line-height:1.62;color:var(--sub);word-break:keep-all}
+.recovery-guide .rg-steps{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0}
+.recovery-guide .rg-step{display:inline-flex;align-items:center;border-radius:999px;background:var(--blue-bg);color:var(--blue-d);font-size:.75rem;font-weight:700;padding:5px 9px}
+.recovery-guide .rg-arrow{color:var(--faint);font-weight:800}
+.recovery-guide .rg-list{margin:0;padding-left:16px;display:grid;gap:4px}
+.recovery-guide .rg-notice{margin:2px 0 14px;padding-top:10px;border-top:1px solid var(--line2);font-size:.78rem;line-height:1.6;color:var(--faint);font-weight:600;word-break:keep-all}
+/* 상담 폼 선택(Optional) 참고 항목 */
+.inq-opt{border:1.5px solid var(--line2);border-radius:18px;padding:14px 14px 2px;margin:4px 0 14px;background:#fff}
+.inq-opt-h{margin:0 0 12px;font-size:0.875rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all}
+.inq-opt-h small{display:block;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--faint)}
+.inq-opt .field{margin-bottom:12px}
+.inq-chips{display:flex;flex-wrap:wrap;gap:7px}
+.inq-opt select{min-height:48px;padding:12px 14px;font-size:.9375rem}
+.inq-opt input{min-height:48px}
+.inq-opt-note{margin:0 0 12px;font-size:.75rem;font-weight:600;line-height:1.6;color:var(--faint);word-break:keep-all}
+
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
@@ -1858,9 +1893,13 @@ const CONDS = [
   { id: '언어·연하치료', label: '언어·연하', icon: 'speech' },
   { id: '소아 재활', label: '소아 재활', icon: 'baby' },
 ];
+/* v191 — 찾기 '근골격계·정형외과' 묶음 칩: 전문 분야 '근골격계·수술 후' 선생님을 1순위로 모은다 */
+const ORTHO_COND = '근골격계·정형외과';
+const isOrthoPartner = (p) => !!p && (p.field === '근골격계·수술 후' || p.fieldLabel === '근골격계·수술 후');
 const normalizeCond = (v) => {
   const s = String(v == null ? '' : v).trim();
   if (!s || s === '전체' || s === '전체 분야') return '전체';
+  if (s === ORTHO_COND) return ORTHO_COND;
   if (CONDS.some((c) => c.id === s)) return s;
   const byLabel = CONDS.find((c) => c.label === s);
   if (byLabel) return byLabel.id;
@@ -1897,7 +1936,8 @@ const PARTNERS = [
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
     /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
-    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
+    /* v191 — 정형외과 검색 동의어 사전(SEARCH_SYNONYMS)이 잇는 '신체 부위·분야' 앵커 */
+    keywords: ['무릎', '어깨', '허리', '목', '척추', '발목', '발', '손목', '팔', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -1932,6 +1972,7 @@ const PARTNERS = [
 const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
 /* v184 — 분야 라벨('수술 후 재활' 등 CONDS.label)도 검색 대상에 넣는다(field 는 '근골격계·수술 후'만 들어 있었음) */
 const condLabelOf = (id) => {
+  if (id === ORTHO_COND) return ORTHO_COND;
   const c = CONDS.find((x) => x.id === id || x.label === id);
   return c ? c.label : '';
 };
@@ -1939,18 +1980,49 @@ function partnerSearchText(p) {
   if (!p) return '';
   return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${condLabelOf(p.field)} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
 }
-/* v184 — 일상 검색어 → 실제 프로필 낱말(전문 분야·태그) 별칭. 모든 낱말이 맞을 때만 그 낱말을 인정해 거짓 결과를 만들지 않는다 */
-const SEARCH_ALIASES = {
-  전방십자인대: ['무릎', '수술'],
-  십자인대: ['무릎', '수술'],
-  acl: ['무릎', '수술'],
-  무릎수술: ['무릎', '수술'],
-  반월상연골: ['무릎', '수술'],
-  인공관절: ['무릎', '수술'],
+/* v191 — 검색 동의어 사전 7그룹 (젊은 정형외과·생활형 운동 검색어).
+   진단·치료가 아니라 '몸 부위·전문 분야' 앵커로만 잇는다: 동의어 → 실제 프로필의 부위·분야 낱말이 모두 있을 때만 인정한다. */
+const SEARCH_SYNONYM_GROUPS = [
+  { id: 'shoulder', label: '어깨', terms: ['회전근개', '오십견', '유착성관절낭염', '어깨충돌', '석회성건염'] },
+  { id: 'spine', label: '척추', terms: ['허리디스크', '목디스크', '디스크', '협착', '척추측만', '측만증', '허리통증', '목통증'] },
+  { id: 'knee', label: '무릎', terms: ['무릎수술', '인공관절', '전방십자인대', 'ACL', '십자인대', '반월상연골', '후방십자인대', 'PCL'] },
+  { id: 'foot', label: '발목·발', terms: ['족저근막염', '발목염좌', '발목', '아킬레스', '아킬레스건'] },
+  { id: 'arm', label: '팔·손목', terms: ['테니스엘보', '골프엘보', '엘보', '손목터널', '손목'] },
+  { id: 'hip', label: '고관절·골절', terms: ['고관절', '골절', '고관절수술'] },
+  { id: 'life', label: '생활형·운동', terms: ['스포츠재활', '도수치료', '거북목', '자세교정', '체형교정', '재활운동'] },
+];
+/* 동의어(소문자 정규화 키) → 실제 프로필에서 모두 있어야 할 앵커 낱말 */
+const SEARCH_SYNONYMS = {
+  /* 어깨 */
+  회전근개: ['어깨'], 오십견: ['어깨'], 유착성관절낭염: ['어깨'], 어깨충돌: ['어깨'], 석회성건염: ['어깨'],
+  /* 척추 */
+  허리디스크: ['허리'], 목디스크: ['목'], 디스크: ['척추'], 협착: ['척추'], 척추측만: ['척추'], 측만증: ['척추'], 허리통증: ['허리'], 목통증: ['목'],
+  /* 무릎 */
+  무릎수술: ['무릎', '수술'], 인공관절: ['무릎', '수술'], 전방십자인대: ['무릎', '수술'], acl: ['무릎', '수술'], 십자인대: ['무릎', '수술'],
+  반월상연골: ['무릎', '수술'], 후방십자인대: ['무릎', '수술'], pcl: ['무릎', '수술'],
+  /* 발목·발 */
+  족저근막염: ['발'], 발목염좌: ['발목'], 발목: ['발목'], 아킬레스: ['발목'], 아킬레스건: ['발목'],
+  /* 팔·손목 */
+  테니스엘보: ['팔'], 골프엘보: ['팔'], 엘보: ['팔'], 손목터널: ['손목'], 손목: ['손목'],
+  /* 고관절·골절 */
+  고관절: ['고관절'], 골절: ['골절'], 고관절수술: ['고관절', '수술'],
+  /* 생활형·운동 — 넓은 검색어: 근골격계·정형외과 선생님 1순위, 다른 분야는 보조 그룹 */
+  스포츠재활: ['근골격'], 도수치료: ['근골격'], 거북목: ['척추', '목'], 자세교정: ['근골격'], 체형교정: ['근골격'], 재활운동: ['근골격'],
 };
+/* v184 호환 — 예전 별칭 이름으로도 같은 사전을 읽는다 */
+const SEARCH_ALIASES = SEARCH_SYNONYMS;
+/* 넓은 검색어 — 근골격계·정형외과 선생님을 1순위로 두고 신경계·보행 등 다른 분야는 보조 그룹으로 분리 */
+const WIDE_SEARCH_TERMS = ['스포츠재활', '도수치료', '거북목', '자세교정', '체형교정', '재활운동'];
+/* 정형외과·근골격계 맥락의 낱말 — 이 낱말로 검색하면 근골격계 선생님을 1순위로 세운다 */
+const ORTHO_PLAIN_TERMS = ['어깨', '무릎', '허리', '목', '척추', '발', '발목', '손목', '팔', '고관절', '골절', '관절', '정형', '정형외과', '근골격', '근골격계', '통증', '수술', '수술후', '재활'];
+function isOrthoQuery(q) {
+  const toks = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  if (!toks.length) return false;
+  return toks.some((t) => Object.prototype.hasOwnProperty.call(SEARCH_SYNONYMS, t) || ORTHO_PLAIN_TERMS.includes(t));
+}
 function searchTokenHit(t, hay) {
   if (hay.includes(t)) return true;
-  const al = SEARCH_ALIASES[t];
+  const al = SEARCH_SYNONYMS[t];
   return !!(al && al.every((x) => hay.includes(x)));
 }
 function matchPartner(p, q) {
@@ -1958,6 +2030,16 @@ function matchPartner(p, q) {
   if (!tokens.length) return true;
   const hay = normalizeSearch(partnerSearchText(p));
   return tokens.every((t) => searchTokenHit(t, hay));
+}
+/* v191 — 0건 화면의 추천 동의어 제안 칩 3개: 같은 그룹의 다른 검색어를 먼저, 모자라면 대표 정형외과 검색어로 채운다 */
+const ZERO_SUGGEST_FALLBACK = ['회전근개', '무릎수술', '허리디스크'];
+function zeroSuggestions(q) {
+  const t = normalizeSearch(q);
+  const group = SEARCH_SYNONYM_GROUPS.find((g) => g.terms.some((x) => normalizeSearch(x) === t));
+  const out = [];
+  if (group) group.terms.forEach((x) => { if (out.length < 3 && normalizeSearch(x) !== t && !out.includes(x)) out.push(x); });
+  ZERO_SUGGEST_FALLBACK.forEach((x) => { if (out.length < 3 && normalizeSearch(x) !== t && !out.includes(x)) out.push(x); });
+  return out.slice(0, 3);
 }
 /* v184 — 상세 화면 '매칭 근거': 실제 프로필 태그·전문 분야와 검색어·선택 분야가 맞는 지점만 골라 돌려준다 */
 function partnerMatchBasis(p, q, cond) {
@@ -1972,7 +2054,7 @@ function partnerMatchBasis(p, q, cond) {
     tags.forEach((t) => { const nt = normalizeSearch(t); if (toks.some((x) => nt.includes(x) || x.includes(nt) || searchTokenHit(x, nt))) tagHits.push(t); });
     (p.keywords || []).forEach((k) => { const nk = normalizeSearch(k); if (toks.some((x) => nk.includes(x) || x.includes(nk) || searchTokenHit(x, nk))) kw.push(k); });
   }
-  const fieldHit = c !== '전체' && (p.field === c || p.fieldLabel === c);
+  const fieldHit = c !== '전체' && (c === ORTHO_COND ? isOrthoPartner(p) : (p.field === c || p.fieldLabel === c));
   return { field: p.fieldLabel || p.field || '', label: c !== '전체' ? condLabelOf(c) : '', fieldHit, tags, q: qq, kw: kw.filter((k) => !tagHits.includes(k)), tagHits };
 }
 
@@ -2166,6 +2248,39 @@ const CONSULT_PLAN_LABEL = (id) => {
 const consultTypeForPlan = (id) => (id === 'eval' || !id ? '첫 방문 평가' : '가격·이용권');
 const INQ_TIMES = ['아무 때나 괜찮아요', '오전이 좋아요', '오후가 좋아요', '저녁이 좋아요'];
 
+/* v191 — 상담 폼 선택(Optional) 참고 항목: 비의료 운동 상담 수준. 하나도 고르지 않아도 문의할 수 있다.
+   진단명·수술일 필수 입력이나 파일 업로드는 두지 않는다. */
+const CONSULT_PARTS = ['어깨', '무릎', '허리', '목', '발목', '팔', '기타'];
+const CONSULT_PHASES = ['선택 안 함', '1개월 미만', '1~3개월', '3개월 이상', '수술 없음'];
+const CONSULT_DOCTOR_OPTIONS = ['선택 안 함', '있음 · 메모로 간단히 공유', '없음'];
+const CONSULT_GOALS = ['통증 관리', '움직임 개선', '일상 복귀', '스포츠 복귀'];
+/* 검색어 → 상담 문의 문구 자동 프리필 (검색 → 상세 → 상담 맥락 유지) */
+const consultPrefillFor = (q) => {
+  const t = String(q == null ? '' : q).trim();
+  return t ? `[${t}] 수술 후 회복 운동 상담을 원해요.` : '';
+};
+
+/* v191 — 선생님 상세 '수술 후 운동·회복 일반 안내' (비의료 운동·회복 관리 참고 안내)
+   진단·처방·치료 효과를 말하지 않고, 담당 의사 안내를 따르도록 안내한다. */
+const RECOVERY_GUIDE = {
+  title: '수술 후 운동·회복 일반 안내',
+  lead: '수술 후 회복은 개인 상태와 담당 의사 안내에 따라 달라요. 아래는 일반적인 참고 안내예요.',
+  stages: ['초기 안정기', '가동·기초 근력', '일상·스포츠 복귀'],
+  stageNote: '단계는 사람마다 달라요. 통증과 움직임에 맞춰 천천히 조정해요.',
+  frequency: '주 1~2회 방문을 예시로 안내해요. 개인 상태에 따라 조정돼요.',
+  cautions: [
+    '담당 의사가 정한 제한 사항을 지켜 주세요.',
+    '체중부하·보조기 착용 여부를 담당 의사에게 확인해 주세요.',
+    '통증이 심해지거나 부종·어지럼이 있으면 바로 중단하고 진료를 받아 주세요.',
+  ],
+  prepare: [
+    '지금 착용 중인 보조기',
+    '담당 의사 안내 메모(있다면 선택으로 공유)',
+    '편한 운동복',
+  ],
+  notice: '의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.',
+};
+
 // 알림 설정 (기기 저장 · ops.html 알림함과 같은 기준)
 const NOTIF_PREFS = [
   { id: 'booking', label: '예약 알림', desc: '예약 요청·확정·일정 변경·취소 상태 안내' },
@@ -2308,8 +2423,8 @@ const GOAL_PRESETS = ['혼자 서기', '화장실 가기', '계단 오르기', '
 // 오늘의 운동 체크리스트 템플릿 (F7 · v158)
 const EXERCISE_CHECKS = ['앉은 자세에서 일어서기 10회 × 3세트', '발목 펌핑 20회 (다리 가볍게)', '지팡이 보행 10m × 2회', '무릎 펴기 15회 × 2세트', '어깨 움직임 운동 10분'];
 
-// 보통 진료 과목·검색 추천어 (C2)
-const SEARCH_SUGGEST = ['뇌졸중', '보행', '균형', '어깨', '무릎', '파주'];
+// 보통 진료 과목·검색 추천어 (C2 · v191 젊은 정형외과 수요 단어 포함)
+const SEARCH_SUGGEST = ['회전근개', '무릎수술', '허리디스크', '어깨', '무릎', '뇌졸중', '보행'];
 
 // 글자 크기 3단 (루트 폰트 스케일)
 const FONT_SCALES = [
@@ -2351,7 +2466,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_ALIASES, matchPartner, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -5276,7 +5391,7 @@ return { isOpen, openSheet, closeSheet, openRegion, openNotify, openFilter, open
 
 __def('screens/home', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ } = __imp('data');
+const { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
@@ -5299,6 +5414,12 @@ function reviewCardHtml(r) {
 
 function html(ctx) {
   const u = ctx.user();
+  /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
+  const QUICK_FINDS = [
+    { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
+    { id: 'sports', label: '스포츠·수술 후 복귀', q: '스포츠재활', cond: ORTHO_COND },
+  ];
+  const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
   const r = ctx.state.reservation;
@@ -5349,18 +5470,21 @@ function html(ctx) {
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
       cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+      act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
       img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
-      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 쉬며 고쳐요',
+      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어가요',
       desc: '병원 잘 가기 어려우셨죠<br>퇴근 후나 주말에 집으로 방문해요',
-      cta: heroCta, aria: bookable ? '어깨·허리 통증 — 무료 평가 예약하기' : '어깨·허리 통증 — 상담으로 먼저 문의하기',
+      cta: '어깨·허리 선생님 보기', aria: '어깨·허리 통증 — 관련 선생님 찾기',
+      act: 'quickfind', findCond: ORTHO_COND, findQ: '',
     },
     {
       img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
       badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
       desc: '퇴원 후 집에서 이어지는 정형외과·어깨·무릎 재활<br>선생님이 1:1로 지도해요',
-      cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
+      cta: '수술 후 재활 선생님 보기', aria: '수술 후 재활 — 관련 선생님 찾기',
+      act: 'quickfind', findCond: ORTHO_COND, findQ: '무릎수술',
     },
   ];
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
@@ -5414,13 +5538,15 @@ function html(ctx) {
     </div>
   </div>
 
+  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
-      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
+      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
         <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
@@ -5711,6 +5837,27 @@ function setupHeroCarousel(el, ctx) {
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
+/* v191 — 홈 칩·홈 배너 → 찾기 결과 직행(상담 화면으로 튀지 않는다)
+   지역 필터는 그대로 두고 분야·검색어를 맞추되, 고른 지역에 맞는 선생님이 없으면 지역 전체로 넓힌다 */
+function goQuickFind(ctx, cond, q) {
+  const c = normalizeCond(cond || ORTHO_COND);
+  const query = String(q || '').trim();
+  const f = ctx.state.find || {};
+  const keepRegion = ctx.state.homeRegion || f.region || 'all';
+  const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
+  const condHit = (p) => (c === '전체' || (c === ORTHO_COND ? isOrthoPartner(p) : (p.field === c || p.fieldLabel === c)));
+  const qHit = (p) => (!query || matchPartner(p, query));
+  ctx.state.find = Object.assign({}, f, {
+    cond: c, region: keepRegion, q: query, favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false,
+  });
+  const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || (p.areas || []).includes(regLabel)) && condHit(p) && qHit(p));
+  const anywhere = PARTNERS.some((p) => condHit(p) && qHit(p));
+  if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
+  ctx.state._findCondKeep = true;
+  ctx.save();
+  ctx.go('find');
+}
+
 function mount(el, ctx) {
   stopHeroCarousel();
   setupHeroCarousel(el, ctx);
@@ -5744,6 +5891,9 @@ function mount(el, ctx) {
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
+    } else if (act === 'quickfind') {
+      /* v191 — 홈 빠른 칩·홍보 배너 → 해당 찾기 결과로 직행 */
+      goQuickFind(ctx, b.dataset.fcond || ORTHO_COND, b.dataset.fq || '');
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
     else if (act === 'find') {
       /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
@@ -5772,7 +5922,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -5801,10 +5951,12 @@ function reviewsOf(ctx, p) {
   return reviewsForTeacher(ctx.serverReviews(), p);
 }
 
-/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨) */
+/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨)
+   v191 — '근골격계·정형외과' 묶음 칩은 전문 분야 '근골격계·수술 후' 선생님을 모은다 */
 function matchesCond(p, cond) {
   const c = normalizeCond(cond);
   if (c === '전체') return true;
+  if (c === ORTHO_COND) return isOrthoPartner(p);
   return p.field === c || p.fieldLabel === c;
 }
 
@@ -5829,7 +5981,16 @@ function filtered(ctx, override) {
     const dOf = (p) => { const d = distanceKm(ctx, p); return d === null ? 99999 : d; };
     list.sort((a, b) => dOf(a) - dOf(b));
   }
-  return { list, unverified: false };
+  /* v191 — 넓은 검색어(자세교정·거북목·스포츠재활·도수치료 등)·정형외과 칩에서는
+     근골격계·정형외과 전문 선생님을 1순위로 두고, 신경계·보행 등 다른 분야 선생님은 보조 그룹으로 분리한다 */
+  let primary = list;
+  let secondary = [];
+  if (list.length > 1 && (cond === ORTHO_COND || isOrthoQuery(q))) {
+    const ortho = list.filter((p) => isOrthoPartner(p));
+    const rest = list.filter((p) => !isOrthoPartner(p));
+    if (ortho.length) { primary = ortho; secondary = rest; }
+  }
+  return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
 function card(p, ctx, twoCol, q) {
@@ -5877,8 +6038,8 @@ function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d
 function html(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
-  const { list } = filtered(ctx);
-  const shown = f.showAll ? list : list.slice(0, 5);
+  const { list, primary, secondary } = filtered(ctx);
+  const shown = f.showAll ? primary : primary.slice(0, 5);
   const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
   const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
   const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
@@ -5889,7 +6050,8 @@ function html(ctx) {
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
-  const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
+  const condChips = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
@@ -5936,15 +6098,33 @@ function html(ctx) {
     const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
     const afterReset = filtered(ctx, resetAll).list.length;
     const notifyRegionName = soonReg ? soonReg.label : '';
+    /* v191 — 0건 화면에는 어떤 검색어든 추천 동의어 제안 칩 3개 + 검색어 초기화 버튼을 항상 둔다 */
+    const zeroSugg = qTrim ? zeroSuggestions(qTrim) : [];
+    const zeroBlock = qTrim
+      ? `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어">`
+        + '<span class="zs-label">이렇게 검색해 보세요</span>'
+        + `<div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
+        + '</div>'
+      : '';
     listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
+      + zeroBlock
+      + (qTrim ? '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 초기화</button>' : '')
       + (condId !== '전체' ? '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 탭에서 문의하기</button>' : '')
-      + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
+      + (afterReset ? '<button class="btn soft" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
       + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '</div>';
   } else {
+    /* v191 — 넓은 검색어·정형외과 칩에서는 근골격계 선생님을 1순위로, 다른 분야는 보조 그룹으로 분리해 보여 준다 */
+    const secondaryBlock = secondary.length
+      ? `<div class="find-secondary" id="findSecondary">`
+        + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
+        + `<div class="${f.twoCol ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
+        + '</div>'
+      : '';
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
-      + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
+      + (primary.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${primary.length - 5}명)</button>` : '')
+      + secondaryBlock;
   }
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
@@ -5970,8 +6150,8 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${!!f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
   </div>
   <div class="pad" style="padding-top:6px">
-    <label class="search">${icon('search', { size: 20, stroke: 2 })}
-      <input id="findQ" type="search" placeholder="선생님 이름, 분야로 검색" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
+    <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
+      <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
@@ -6085,6 +6265,12 @@ function mount(el, ctx) {
         ctx.save();
         ctx.rerender();
         ctx.toast('전체 선생님을 보여드려요');
+      } else if (a === 'clearq') {
+        /* v191 — 0건 화면의 '검색어 초기화': 검색어만 비우고 지역·분야 필터는 그대로 둔다 */
+        ctx.state.find.q = '';
+        ctx.state.find.showAll = false;
+        ctx.save();
+        ctx.rerender();
       } else if (a === 'notify') {
         const rn = act.dataset.notifyRegion || '';
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
@@ -6147,7 +6333,7 @@ return { title, distanceKm, matchesCond, filtered, html, mount };
 
 __def('screens/detail', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf } = __imp('data');
+const { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -6258,6 +6444,18 @@ function html(ctx, id) {
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
     </div>
 
+    <div class="sec" id="detailRecoverySec">
+      <details class="why-review recovery-guide" id="detailRecoveryGuide">
+        <summary>${esc(RECOVERY_GUIDE.title)}</summary>
+        <p class="rg-lead">${esc(RECOVERY_GUIDE.lead)}</p>
+        <div class="rg-row"><span class="rg-k">단계 예시</span><div class="rg-v"><div class="rg-steps">${RECOVERY_GUIDE.stages.map((s, i) => `${i ? '<span class="rg-arrow" aria-hidden="true">→</span>' : ''}<span class="rg-step">${esc(s)}</span>`).join('')}</div><p style="margin:7px 0 0">${esc(RECOVERY_GUIDE.stageNote)}</p></div></div>
+        <div class="rg-row"><span class="rg-k">권장 빈도</span><p class="rg-v">${esc(RECOVERY_GUIDE.frequency)}</p></div>
+        <div class="rg-row"><span class="rg-k">주의·중단</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="rg-row"><span class="rg-k">첫 방문 준비물</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.prepare.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <p class="rg-notice" id="detailRecoveryNotice">${esc(RECOVERY_GUIDE.notice)}</p>
+      </details>
+    </div>
+
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
@@ -6315,6 +6513,17 @@ function mount(el, ctx, id) {
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
+      /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다 */
+      const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
+      const prevQ = String(ctx.state.consult.contextQ || '');
+      const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
+      if (qctx) {
+        if (!ctx.state.consult.body || ctx.state.consult.body === prevPrefill) ctx.state.consult.body = consultPrefillFor(qctx);
+      } else if (prevQ) {
+        if (ctx.state.consult.body === prevPrefill) ctx.state.consult.body = '';
+      }
+      ctx.state.consult.contextQ = qctx;
+      ctx.state._consultKeepQ = !!qctx;
       ctx.state.consult.teacherId = p.id;
       ctx.state.consult.planId = '';
       ctx.state._consultKeepTeacher = true;
@@ -7291,11 +7500,13 @@ return { title, html, mount };
 
 __def('screens/consult', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL } = __imp('data');
+const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS } = __imp('data');
 const { api } = __imp('core/api');
 const { digits } = __imp('core/auth');
 const { live } = __imp('core/live');
 const title = '상담 — 똑똑쌤';
+
+const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
 const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
@@ -7317,7 +7528,11 @@ function html(ctx) {
   const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
   /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
   const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
-  const ctxLine = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean).join(' · ');
+  const contextQ = String(c.contextQ || '').trim();
+  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
+  if (contextQ) ctxBits.push(`검색어 '${escA(contextQ)}'`);
+  const ctxLine = ctxBits.join(' · ');
+  const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -7359,11 +7574,34 @@ function html(ctx) {
 
   const typeChips = INQ_TYPES.map((t) => `<button class="chip" type="button" data-inq-type="${t}" aria-pressed="${c.type === t}">${t}</button>`).join('');
   const timeOpts = INQ_TIMES.map((t) => `<option ${c.time === t ? 'selected' : ''}>${t}</option>`).join('');
+  /* v191 — 전부 선택(Optional)인 운동 상담 참고 항목. 진단명·수술일 필수 입력이나 파일 업로드는 두지 않는다 */
+  const partChips = CONSULT_PARTS.map((p) => `<button class="chip" type="button" data-inq-part="${p}" aria-pressed="${c.part === p}">${p}</button>`).join('');
+  const goalChips = CONSULT_GOALS.map((g) => `<button class="chip" type="button" data-inq-goal="${g}" aria-pressed="${c.goal === g}">${g}</button>`).join('');
+  const phaseOpts = [['', '선택 안 함'], ['1개월 미만', '1개월 미만'], ['1~3개월', '1~3개월'], ['3개월 이상', '3개월 이상'], ['수술 없음', '수술 없음']]
+    .map(([v, l]) => `<option value="${v}"${String(c.phase || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 메모로 간단히 공유'], ['없음', '없음']]
+    .map(([v, l]) => `<option value="${v}"${String(c.doctorNote || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  const optionalBlock = `
+      <div class="inq-opt" id="inqOptional">
+        <p class="inq-opt-h">선택 입력 <small>비의료 운동 상담 참고 · 하나도 고르지 않아도 문의할 수 있어요</small></p>
+        <div class="field"><label>관심 부위·상황 (선택)</label>
+          <div class="inq-chips" role="group" aria-label="관심 부위·상황">${partChips}</div></div>
+        <div class="field"><label for="inqPhase">운동 시작·수술 경과 시기 (선택)</label>
+          <select id="inqPhase">${phaseOpts}</select></div>
+        <div class="field"><label for="inqDoctor">담당 의사 안내·주의사항 유무 (선택)</label>
+          <select id="inqDoctor">${doctorOpts}</select>
+          <div id="inqDoctorMemoWrap" style="margin-top:8px"${c.doctorNote === '있음' ? '' : ' hidden'}>
+            <input id="inqDoctorMemo" type="text" maxlength="80" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
+        </div>
+        <div class="field"><label>희망 목표 (선택)</label>
+          <div class="inq-chips" role="group" aria-label="희망 목표">${goalChips}</div></div>
+        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
+      </div>`;
 
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
-        <p>${ctxLine}로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
+        <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
       </div>` : ''}
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
@@ -7376,8 +7614,9 @@ function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
-        <textarea id="inqBody" rows="4" placeholder="예) 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
+        <textarea id="inqBody" rows="4" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
+      ${optionalBlock}
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span>연락을 위한 개인정보 수집에 동의해요
@@ -7473,9 +7712,17 @@ function mount(el, ctx) {
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
     else if (t.id === 'inqBody') c.body = t.value;
+    else if (t.id === 'inqDoctorMemo') c.doctorMemo = t.value;
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
+    else if (e.target.id === 'inqPhase') c.phase = e.target.value;
+    else if (e.target.id === 'inqDoctor') {
+      c.doctorNote = e.target.value;
+      const w = el.querySelector('#inqDoctorMemoWrap');
+      if (w) w.hidden = c.doctorNote !== '있음';
+      if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
+    }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
      질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
@@ -7528,6 +7775,12 @@ function mount(el, ctx) {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (a === 'clear-teacher') {
+        /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) */
+        if (c.contextQ) {
+          const pre = `[${c.contextQ}] 수술 후 회복 운동 상담을 원해요.`;
+          if (c.body === pre) c.body = '';
+          c.contextQ = '';
+        }
         c.teacherId = null; c.planId = '';
         /* v181 — 상품(가격 카드) 맥락으로 바뀜 유형은 맥락을 해제할 때 기본 유형으로 되돌린다 */
         if (c.type === '가격·이용권') c.type = '첫 방문 평가';
@@ -7541,6 +7794,21 @@ function mount(el, ctx) {
     if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }
     const type = e.target.closest('[data-inq-type]');
     if (type) { c.type = type.dataset.inqType; ctx.rerender(); return; }
+    /* v191 — 선택(Optional) 참고 칩: 화면을 다시 그리지 않고 선택 상태만 바꿔 스크롤을 유지한다 */
+    const partChip = e.target.closest('[data-inq-part]');
+    if (partChip) {
+      const v = partChip.dataset.inqPart;
+      c.part = c.part === v ? '' : v;
+      el.querySelectorAll('[data-inq-part]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.inqPart === c.part)));
+      return;
+    }
+    const goalChip = e.target.closest('[data-inq-goal]');
+    if (goalChip) {
+      const v = goalChip.dataset.inqGoal;
+      c.goal = c.goal === v ? '' : v;
+      el.querySelectorAll('[data-inq-goal]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.inqGoal === c.goal)));
+      return;
+    }
     const cb = e.target.closest('[data-act="callback"]');
     if (cb) { ctx.sheets.openCallback(ctx); return; }
     const np = e.target.closest('[data-act="notifpreview"]');
@@ -7560,7 +7828,15 @@ function mount(el, ctx) {
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}`;
+      /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
+      const opts = [];
+      if (c.part) opts.push(`관심 부위 ${c.part}`);
+      if (c.phase) opts.push(`경과 시기 ${c.phase}`);
+      if (c.doctorNote === '있음') opts.push(`담당 의사 안내 있음${String(c.doctorMemo || '').trim() ? `(${String(c.doctorMemo).trim().slice(0, 40)})` : ''}`);
+      else if (c.doctorNote === '없음') opts.push('담당 의사 안내 없음');
+      if (c.goal) opts.push(`희망 목표 ${c.goal}`);
+      const optText = opts.length ? ` [참고 · ${opts.join(' · ')}]` : '';
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
@@ -8418,8 +8694,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v190';
-  } catch (_) { return 'v190'; }
+    return (m && m.getAttribute('content')) || 'v191';
+  } catch (_) { return 'v191'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9705,7 +9981,7 @@ const state = {
   evalUsed: false,
   chat: { messages: [] },
   tools: { fall: null, chair: null },
-  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' },
+  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' },
   regionNotice: [],
   profileName: '',
   profile: { name: '', guardianName: '', guardianPhone: '', email: '' },
@@ -9966,10 +10242,12 @@ const ctx = {
     state.consult = Object.assign({}, state.consult, { agree: false, teacherId: null });
     state._consultKeepTeacher = false;
     state._consultKeepPlan = false;
+    state._consultKeepQ = false;
     /* v180 — 게스트 화면에 이전 계정의 상담 폼 값·문의 완료·전화 요청·최근 검색이 남지 않게 비운다 */
     state.consult = Object.assign({}, state.consult, {
       agree: false, teacherId: null, planId: '', done: false, lastId: '',
       name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
+      part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '',
     });
     state.callbacks = [];
     state.recentSearch = [];
@@ -9992,9 +10270,10 @@ const ctx = {
     state.evalUsed = false;
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
-    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요' };
+    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' };
     state._consultKeepTeacher = false;
     state._consultKeepPlan = false;
+    state._consultKeepQ = false;
     state._findFavKeep = false;
     state.regionNotice = [];
     state.profileName = '';
@@ -10170,6 +10449,9 @@ function render() {
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
     else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
+    /* v191 — 검색어 맥락(contextQ)은 상세의 '상담 문의하기'로 들어온 1회만 유지한다 */
+    if (state._consultKeepQ) state._consultKeepQ = false;
+    else if (state.consult && state.consult.contextQ) { state.consult.contextQ = ''; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -10321,7 +10603,7 @@ function loadSaved() {
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     if (!auth.sessionToken()) {
       /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
-      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false });
+      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' });
       state.callbacks = [];
       state.recentSearch = [];
     }
@@ -10509,7 +10791,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v190',
+  version: 'v191',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
