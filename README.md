@@ -90,7 +90,7 @@
 | `tests/live_check_v67.py` | 둘러보기 띠 계약(문구 폭·버튼 폭·잠금 3탭·가입하기) 검증 + `preview/v67_guest_*` |
 | `supabase.config.json` | 앱이 쓸 Supabase URL·publishable 키(공개 값). 비밀값은 여기 넣지 않는다 |
 | `supabase/functions/send-sms-hook/` | Auth 「Send SMS Hook」 Edge Function — 솔라피로 인증번호 문자 발송 |
-| `.github/workflows/qa.yml` | 푸시·PR마다 빌드 → jsdom → 대비 자동 검증 |
+| `.github/workflows/qa.yml` | 푸시·PR마다 빌드 → jsdom(v183: `app.v183.test.js`) → 브라우저 검증(`v3_verify_v183.py`) 자동 검증 |
 
 ## 검증
 
@@ -98,7 +98,7 @@
 npm ci --prefix tests                      # jsdom
 pip install playwright && playwright install chromium   # 대비 검증용
 
-python3 tests/qa_gate.py                    # build → jsdom → e2e → qa → contrast 전부
+python3 tests/qa_gate.py                    # build → jsdom → verify 전부 (v183 CI 게이트)
 python3 tests/live_check_v74.py             # v74 계약 44 검증 + /workspace/downloads/ttokttok-v74 스크린샷
 python3 tests/live_check_v74.py https://lcarisma-ctrl.github.io/-/?v=74   # 같은 계약을 라이브에서
 python3 tests/live_check_v72.py             # v72 마감 4차 계약 87 검증(시트 머리·합계 바·레일) + preview/v72_* 스크린샷
@@ -112,10 +112,10 @@ python3 tests/live_check_v64.py             # v64 첫 화면·전체화면 로�
 python3 tests/live_check_v63.py             # v63 전 화면 통일 + 32 검증 + preview/v63_* 스크린샷
 python3 tests/live_check_v62.py             # v62 계약(한 판 수납·시트 분기·튜토리얼) 회귀 확인
 python3 tests/live_check_v61.py             # 문자 인증 화면 스크린샷 + 로그인 유지 확인(문자 안 보냄)
-python3 tests/qa_gate.py --only build,jsdom,contrast    # CI가 도는 세 단계
+python3 tests/qa_gate.py --only build,jsdom,verify      # CI가 도는 세 단계
 ```
 
-- `tests/qa_gate.py --only contrast`는 라이트·다크 × 375·768·1024·1280에서 WCAG AA 위반이 있으면 0이 아닌 코드로 끝납니다.
+- v159에서 환자 앱이 v3 틀로 바뀐 뒤 v158까지의 레거시 스위트(app.v32~v158·contrast_v45·e2e_chromium·qa_v24)는 CI 게이트에서 뺐습니다(파일은 기록용으로 남김). 레이아웃·대비 전수 감사는 `v3_verify_v173.py`(로컬)에서 봅니다.
 - `tests/e2e_chromium.py`(흐름 3,000여 검증)와 `tests/qa_v24.py`(전수 QA)는 로컬 전용입니다.
 
 ## 배포
