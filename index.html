@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v185">
+  <meta name="app-version" content="v186">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -333,7 +333,8 @@ h1, h2, h3, h4, p { margin: 0; }
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
 .toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
-  bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* v186 — 토스트를 하단 탭바(상단 85~89px) 바로 위 안전 영역에 고정 — 아주 크게에서도 본문 중앙을 가리지 않는다 */
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
   max-width:86%;text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}
@@ -1193,6 +1194,9 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
   html[data-font-scale="lg"] .hello h1 { font-size: 1.55rem; }
 }
 
+/* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */
+.app-ver{margin:16px 0 2px;text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--faint);line-height:1.4}
+
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
@@ -1272,10 +1276,13 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 html.gate-open,html.gate-open body{overflow:hidden}
 
 /* ---------- 3) 로그인·가입 시트 (v158 auth64 이식) ---------- */
-.auth{position:fixed;inset:0;z-index:950;background:rgba(10,18,36,.46);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
-.auth.is-open{opacity:1}
+/* v186 — 첫 오픈 때 시트 컨테이너 opacity 페이드(0→1)로 패널이 잠시 반투명해 뒤 화면이 겹쳐 보이던 것 수정:
+   컨테이너는 항상 불투명, 어두운 배경은 ::before 가 따로 페이드하고 흰 패널은 불투명 그대로 슬라이드한다. */
+.auth{position:fixed;inset:0;z-index:950;display:flex;align-items:flex-end;justify-content:center}
+.auth::before{content:"";position:absolute;inset:0;background:rgba(10,18,36,.46);opacity:0;transition:opacity .18s;pointer-events:none}
+.auth.is-open::before{opacity:1}
 .auth[hidden]{display:none}
-.auth-panel{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;max-height:92vh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),10px);transform:translateY(14px);transition:transform .2s var(--ease-out)}
+.auth-panel{position:relative;z-index:1;width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;max-height:92vh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),10px);transform:translateY(14px);transition:transform .2s var(--ease-out)}
 .auth.is-open .auth-panel{transform:none}
 .auth-head{display:flex;align-items:center;gap:6px;padding:14px 14px 6px}
 .auth-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--navy)}
@@ -6083,6 +6090,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 const title = '선생님 소개 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
+/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능 · 프로필 심사 중').
+   선생님별 세부 권역(p.areas)은 찾기·홈의 지역 필터에만 쓰고, 상세 안내는 고객에게 약속한 상담 가능 지역 한 가지로 쓴다. */
+const DETAIL_REGION = '일산동구·파주';
+const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능 · 프로필 심사 중` : `${DETAIL_REGION} 바로 예약`);
 
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
@@ -6096,7 +6107,7 @@ function html(ctx, id) {
   const rsum = reviewSummaryOf(revs);
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
-    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${p.areas.join(' · ')}에서 집으로 방문해 1:1 운동을 함께해요.`;
+    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
   /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
   const fState = (ctx.state && ctx.state.find) || {};
   const basis = partnerMatchBasis(p, fState.q, fState.cond);
@@ -6125,7 +6136,7 @@ function html(ctx, id) {
     <div class="cap">
       <span class="badge">${p.license} · ${p.status}</span>
       <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? '경력 검증 중' : '경력 검증 완료'} · ${p.areas.join(' · ')}</p>
+      <p>${p.fieldLabel} · ${reviewing ? `경력 검증 중 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
     </div>
   </div>
 
@@ -6167,7 +6178,7 @@ function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
-        ${row('방문 지역', reviewing ? `${p.areas.join(' · ')} (상담 후 안내)` : `${p.areas.join(' · ')} (바로 예약)`)}
+        ${row('방문 지역', detailRegionText(reviewing))}
         ${row('가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
@@ -6190,7 +6201,7 @@ function html(ctx, id) {
       <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
       ${basisCard}
       <div class="card">
-        ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
+        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '프로필 심사 중 · 상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
         ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
         ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
@@ -8314,6 +8325,13 @@ const { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewi
 const title = '마이 — 똑똑쌤';
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* v186 — 눈으로 확인하는 현재 버전 — index.html 의 meta app-version 을 그대로 읽는다(빌드마다 자동 갱신) */
+const appVersion = () => {
+  try {
+    const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
+    return (m && m.getAttribute('content')) || 'v186';
+  } catch (_) { return 'v186'; }
+};
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
@@ -8485,6 +8503,8 @@ function html(ctx) {
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
+    <!-- v186 — 마이 화면 하단 작은 버전 표기(meta app-version 에서 자동 갱신) -->
+    <p class="app-ver" id="myAppVer" data-app-ver>${esc(appVersion())}</p>
   </div>`;
 }
 
@@ -10400,7 +10420,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v185',
+  version: 'v186',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
