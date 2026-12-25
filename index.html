@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v192">
+  <meta name="app-version" content="v193">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1731,7 +1731,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <p class="stage__lead">국가면허와 경력 확인 후 활동하는 물리치료사·작업치료사가 집으로 방문해요. 첫 방문 평가는 무료로 시작하세요.</p>
       <ul class="stage__points">
         <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 상담 가능한 선생님</li>
-        <li>찾기 — 면허·경력 확인 선생님 · 지역·분야 필터 · 찜한 선생님</li>
+        <li>찾기 — 자격 검증 후 배정되는 방문 선생님 · 지역·분야 필터 · 찜한 선생님</li>
         <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 토스페이먼츠 결제</li>
         <li>관리 — 일정 변경·취소 · 몸 상태·자가 측정 기록 · 보호자 리포트 공유</li>
         <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
@@ -8929,8 +8929,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v192';
-  } catch (_) { return 'v192'; }
+    return (m && m.getAttribute('content')) || 'v193';
+  } catch (_) { return 'v193'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11030,7 +11030,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v192',
+  version: 'v193',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
