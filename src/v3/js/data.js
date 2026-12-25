@@ -67,9 +67,13 @@ export const CONDS = [
   { id: '언어·연하치료', label: '언어·연하', icon: 'speech' },
   { id: '소아 재활', label: '소아 재활', icon: 'baby' },
 ];
+/* v191 — 찾기 '근골격계·정형외과' 묶음 칩: 전문 분야 '근골격계·수술 후' 선생님을 1순위로 모은다 */
+export const ORTHO_COND = '근골격계·정형외과';
+export const isOrthoPartner = (p) => !!p && (p.field === '근골격계·수술 후' || p.fieldLabel === '근골격계·수술 후');
 export const normalizeCond = (v) => {
   const s = String(v == null ? '' : v).trim();
   if (!s || s === '전체' || s === '전체 분야') return '전체';
+  if (s === ORTHO_COND) return ORTHO_COND;
   if (CONDS.some((c) => c.id === s)) return s;
   const byLabel = CONDS.find((c) => c.label === s);
   if (byLabel) return byLabel.id;
@@ -106,7 +110,8 @@ export const PARTNERS = [
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
     /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
-    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
+    /* v191 — 정형외과 검색 동의어 사전(SEARCH_SYNONYMS)이 잇는 '신체 부위·분야' 앵커 */
+    keywords: ['무릎', '어깨', '허리', '목', '척추', '발목', '발', '손목', '팔', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -141,6 +146,7 @@ export const PARTNERS = [
 export const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
 /* v184 — 분야 라벨('수술 후 재활' 등 CONDS.label)도 검색 대상에 넣는다(field 는 '근골격계·수술 후'만 들어 있었음) */
 export const condLabelOf = (id) => {
+  if (id === ORTHO_COND) return ORTHO_COND;
   const c = CONDS.find((x) => x.id === id || x.label === id);
   return c ? c.label : '';
 };
@@ -148,18 +154,49 @@ export function partnerSearchText(p) {
   if (!p) return '';
   return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${condLabelOf(p.field)} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
 }
-/* v184 — 일상 검색어 → 실제 프로필 낱말(전문 분야·태그) 별칭. 모든 낱말이 맞을 때만 그 낱말을 인정해 거짓 결과를 만들지 않는다 */
-export const SEARCH_ALIASES = {
-  전방십자인대: ['무릎', '수술'],
-  십자인대: ['무릎', '수술'],
-  acl: ['무릎', '수술'],
-  무릎수술: ['무릎', '수술'],
-  반월상연골: ['무릎', '수술'],
-  인공관절: ['무릎', '수술'],
+/* v191 — 검색 동의어 사전 7그룹 (젊은 정형외과·생활형 운동 검색어).
+   진단·치료가 아니라 '몸 부위·전문 분야' 앵커로만 잇는다: 동의어 → 실제 프로필의 부위·분야 낱말이 모두 있을 때만 인정한다. */
+export const SEARCH_SYNONYM_GROUPS = [
+  { id: 'shoulder', label: '어깨', terms: ['회전근개', '오십견', '유착성관절낭염', '어깨충돌', '석회성건염'] },
+  { id: 'spine', label: '척추', terms: ['허리디스크', '목디스크', '디스크', '협착', '척추측만', '측만증', '허리통증', '목통증'] },
+  { id: 'knee', label: '무릎', terms: ['무릎수술', '인공관절', '전방십자인대', 'ACL', '십자인대', '반월상연골', '후방십자인대', 'PCL'] },
+  { id: 'foot', label: '발목·발', terms: ['족저근막염', '발목염좌', '발목', '아킬레스', '아킬레스건'] },
+  { id: 'arm', label: '팔·손목', terms: ['테니스엘보', '골프엘보', '엘보', '손목터널', '손목'] },
+  { id: 'hip', label: '고관절·골절', terms: ['고관절', '골절', '고관절수술'] },
+  { id: 'life', label: '생활형·운동', terms: ['스포츠재활', '도수치료', '거북목', '자세교정', '체형교정', '재활운동'] },
+];
+/* 동의어(소문자 정규화 키) → 실제 프로필에서 모두 있어야 할 앵커 낱말 */
+export const SEARCH_SYNONYMS = {
+  /* 어깨 */
+  회전근개: ['어깨'], 오십견: ['어깨'], 유착성관절낭염: ['어깨'], 어깨충돌: ['어깨'], 석회성건염: ['어깨'],
+  /* 척추 */
+  허리디스크: ['허리'], 목디스크: ['목'], 디스크: ['척추'], 협착: ['척추'], 척추측만: ['척추'], 측만증: ['척추'], 허리통증: ['허리'], 목통증: ['목'],
+  /* 무릎 */
+  무릎수술: ['무릎', '수술'], 인공관절: ['무릎', '수술'], 전방십자인대: ['무릎', '수술'], acl: ['무릎', '수술'], 십자인대: ['무릎', '수술'],
+  반월상연골: ['무릎', '수술'], 후방십자인대: ['무릎', '수술'], pcl: ['무릎', '수술'],
+  /* 발목·발 */
+  족저근막염: ['발'], 발목염좌: ['발목'], 발목: ['발목'], 아킬레스: ['발목'], 아킬레스건: ['발목'],
+  /* 팔·손목 */
+  테니스엘보: ['팔'], 골프엘보: ['팔'], 엘보: ['팔'], 손목터널: ['손목'], 손목: ['손목'],
+  /* 고관절·골절 */
+  고관절: ['고관절'], 골절: ['골절'], 고관절수술: ['고관절', '수술'],
+  /* 생활형·운동 — 넓은 검색어: 근골격계·정형외과 선생님 1순위, 다른 분야는 보조 그룹 */
+  스포츠재활: ['근골격'], 도수치료: ['근골격'], 거북목: ['척추', '목'], 자세교정: ['근골격'], 체형교정: ['근골격'], 재활운동: ['근골격'],
 };
-function searchTokenHit(t, hay) {
+/* v184 호환 — 예전 별칭 이름으로도 같은 사전을 읽는다 */
+export const SEARCH_ALIASES = SEARCH_SYNONYMS;
+/* 넓은 검색어 — 근골격계·정형외과 선생님을 1순위로 두고 신경계·보행 등 다른 분야는 보조 그룹으로 분리 */
+export const WIDE_SEARCH_TERMS = ['스포츠재활', '도수치료', '거북목', '자세교정', '체형교정', '재활운동'];
+/* 정형외과·근골격계 맥락의 낱말 — 이 낱말로 검색하면 근골격계 선생님을 1순위로 세운다 */
+export const ORTHO_PLAIN_TERMS = ['어깨', '무릎', '허리', '목', '척추', '발', '발목', '손목', '팔', '고관절', '골절', '관절', '정형', '정형외과', '근골격', '근골격계', '통증', '수술', '수술후', '재활'];
+export function isOrthoQuery(q) {
+  const toks = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  if (!toks.length) return false;
+  return toks.some((t) => Object.prototype.hasOwnProperty.call(SEARCH_SYNONYMS, t) || ORTHO_PLAIN_TERMS.includes(t));
+}
+export function searchTokenHit(t, hay) {
   if (hay.includes(t)) return true;
-  const al = SEARCH_ALIASES[t];
+  const al = SEARCH_SYNONYMS[t];
   return !!(al && al.every((x) => hay.includes(x)));
 }
 export function matchPartner(p, q) {
@@ -167,6 +204,16 @@ export function matchPartner(p, q) {
   if (!tokens.length) return true;
   const hay = normalizeSearch(partnerSearchText(p));
   return tokens.every((t) => searchTokenHit(t, hay));
+}
+/* v191 — 0건 화면의 추천 동의어 제안 칩 3개: 같은 그룹의 다른 검색어를 먼저, 모자라면 대표 정형외과 검색어로 채운다 */
+export const ZERO_SUGGEST_FALLBACK = ['회전근개', '무릎수술', '허리디스크'];
+export function zeroSuggestions(q) {
+  const t = normalizeSearch(q);
+  const group = SEARCH_SYNONYM_GROUPS.find((g) => g.terms.some((x) => normalizeSearch(x) === t));
+  const out = [];
+  if (group) group.terms.forEach((x) => { if (out.length < 3 && normalizeSearch(x) !== t && !out.includes(x)) out.push(x); });
+  ZERO_SUGGEST_FALLBACK.forEach((x) => { if (out.length < 3 && normalizeSearch(x) !== t && !out.includes(x)) out.push(x); });
+  return out.slice(0, 3);
 }
 /* v184 — 상세 화면 '매칭 근거': 실제 프로필 태그·전문 분야와 검색어·선택 분야가 맞는 지점만 골라 돌려준다 */
 export function partnerMatchBasis(p, q, cond) {
@@ -181,7 +228,7 @@ export function partnerMatchBasis(p, q, cond) {
     tags.forEach((t) => { const nt = normalizeSearch(t); if (toks.some((x) => nt.includes(x) || x.includes(nt) || searchTokenHit(x, nt))) tagHits.push(t); });
     (p.keywords || []).forEach((k) => { const nk = normalizeSearch(k); if (toks.some((x) => nk.includes(x) || x.includes(nk) || searchTokenHit(x, nk))) kw.push(k); });
   }
-  const fieldHit = c !== '전체' && (p.field === c || p.fieldLabel === c);
+  const fieldHit = c !== '전체' && (c === ORTHO_COND ? isOrthoPartner(p) : (p.field === c || p.fieldLabel === c));
   return { field: p.fieldLabel || p.field || '', label: c !== '전체' ? condLabelOf(c) : '', fieldHit, tags, q: qq, kw: kw.filter((k) => !tagHits.includes(k)), tagHits };
 }
 
@@ -375,6 +422,39 @@ export const CONSULT_PLAN_LABEL = (id) => {
 export const consultTypeForPlan = (id) => (id === 'eval' || !id ? '첫 방문 평가' : '가격·이용권');
 export const INQ_TIMES = ['아무 때나 괜찮아요', '오전이 좋아요', '오후가 좋아요', '저녁이 좋아요'];
 
+/* v191 — 상담 폼 선택(Optional) 참고 항목: 비의료 운동 상담 수준. 하나도 고르지 않아도 문의할 수 있다.
+   진단명·수술일 필수 입력이나 파일 업로드는 두지 않는다. */
+export const CONSULT_PARTS = ['어깨', '무릎', '허리', '목', '발목', '팔', '기타'];
+export const CONSULT_PHASES = ['선택 안 함', '1개월 미만', '1~3개월', '3개월 이상', '수술 없음'];
+export const CONSULT_DOCTOR_OPTIONS = ['선택 안 함', '있음 · 메모로 간단히 공유', '없음'];
+export const CONSULT_GOALS = ['통증 관리', '움직임 개선', '일상 복귀', '스포츠 복귀'];
+/* 검색어 → 상담 문의 문구 자동 프리필 (검색 → 상세 → 상담 맥락 유지) */
+export const consultPrefillFor = (q) => {
+  const t = String(q == null ? '' : q).trim();
+  return t ? `[${t}] 수술 후 회복 운동 상담을 원해요.` : '';
+};
+
+/* v191 — 선생님 상세 '수술 후 운동·회복 일반 안내' (비의료 운동·회복 관리 참고 안내)
+   진단·처방·치료 효과를 말하지 않고, 담당 의사 안내를 따르도록 안내한다. */
+export const RECOVERY_GUIDE = {
+  title: '수술 후 운동·회복 일반 안내',
+  lead: '수술 후 회복은 개인 상태와 담당 의사 안내에 따라 달라요. 아래는 일반적인 참고 안내예요.',
+  stages: ['초기 안정기', '가동·기초 근력', '일상·스포츠 복귀'],
+  stageNote: '단계는 사람마다 달라요. 통증과 움직임에 맞춰 천천히 조정해요.',
+  frequency: '주 1~2회 방문을 예시로 안내해요. 개인 상태에 따라 조정돼요.',
+  cautions: [
+    '담당 의사가 정한 제한 사항을 지켜 주세요.',
+    '체중부하·보조기 착용 여부를 담당 의사에게 확인해 주세요.',
+    '통증이 심해지거나 부종·어지럼이 있으면 바로 중단하고 진료를 받아 주세요.',
+  ],
+  prepare: [
+    '지금 착용 중인 보조기',
+    '담당 의사 안내 메모(있다면 선택으로 공유)',
+    '편한 운동복',
+  ],
+  notice: '의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.',
+};
+
 // 알림 설정 (기기 저장 · ops.html 알림함과 같은 기준)
 export const NOTIF_PREFS = [
   { id: 'booking', label: '예약 알림', desc: '예약 요청·확정·일정 변경·취소 상태 안내' },
@@ -517,8 +597,8 @@ export const GOAL_PRESETS = ['혼자 서기', '화장실 가기', '계단 오르
 // 오늘의 운동 체크리스트 템플릿 (F7 · v158)
 export const EXERCISE_CHECKS = ['앉은 자세에서 일어서기 10회 × 3세트', '발목 펌핑 20회 (다리 가볍게)', '지팡이 보행 10m × 2회', '무릎 펴기 15회 × 2세트', '어깨 움직임 운동 10분'];
 
-// 보통 진료 과목·검색 추천어 (C2)
-export const SEARCH_SUGGEST = ['뇌졸중', '보행', '균형', '어깨', '무릎', '파주'];
+// 보통 진료 과목·검색 추천어 (C2 · v191 젊은 정형외과 수요 단어 포함)
+export const SEARCH_SUGGEST = ['회전근개', '무릎수술', '허리디스크', '어깨', '무릎', '뇌졸중', '보행'];
 
 // 글자 크기 3단 (루트 폰트 스케일)
 export const FONT_SCALES = [

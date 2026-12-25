@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -29,10 +29,12 @@ function reviewsOf(ctx, p) {
   return reviewsForTeacher(ctx.serverReviews(), p);
 }
 
-/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨) */
+/* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨)
+   v191 — '근골격계·정형외과' 묶음 칩은 전문 분야 '근골격계·수술 후' 선생님을 모은다 */
 export function matchesCond(p, cond) {
   const c = normalizeCond(cond);
   if (c === '전체') return true;
+  if (c === ORTHO_COND) return isOrthoPartner(p);
   return p.field === c || p.fieldLabel === c;
 }
 
@@ -57,7 +59,16 @@ export function filtered(ctx, override) {
     const dOf = (p) => { const d = distanceKm(ctx, p); return d === null ? 99999 : d; };
     list.sort((a, b) => dOf(a) - dOf(b));
   }
-  return { list, unverified: false };
+  /* v191 — 넓은 검색어(자세교정·거북목·스포츠재활·도수치료 등)·정형외과 칩에서는
+     근골격계·정형외과 전문 선생님을 1순위로 두고, 신경계·보행 등 다른 분야 선생님은 보조 그룹으로 분리한다 */
+  let primary = list;
+  let secondary = [];
+  if (list.length > 1 && (cond === ORTHO_COND || isOrthoQuery(q))) {
+    const ortho = list.filter((p) => isOrthoPartner(p));
+    const rest = list.filter((p) => !isOrthoPartner(p));
+    if (ortho.length) { primary = ortho; secondary = rest; }
+  }
+  return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
 function card(p, ctx, twoCol, q) {
@@ -105,8 +116,8 @@ function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d
 export function html(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
-  const { list } = filtered(ctx);
-  const shown = f.showAll ? list : list.slice(0, 5);
+  const { list, primary, secondary } = filtered(ctx);
+  const shown = f.showAll ? primary : primary.slice(0, 5);
   const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
   const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
   const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
@@ -117,7 +128,8 @@ export function html(ctx) {
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
-  const condChips = [{ id: '전체', label: '전체 분야' }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
+  const condChips = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
@@ -164,15 +176,33 @@ export function html(ctx) {
     const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
     const afterReset = filtered(ctx, resetAll).list.length;
     const notifyRegionName = soonReg ? soonReg.label : '';
+    /* v191 — 0건 화면에는 어떤 검색어든 추천 동의어 제안 칩 3개 + 검색어 초기화 버튼을 항상 둔다 */
+    const zeroSugg = qTrim ? zeroSuggestions(qTrim) : [];
+    const zeroBlock = qTrim
+      ? `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어">`
+        + '<span class="zs-label">이렇게 검색해 보세요</span>'
+        + `<div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
+        + '</div>'
+      : '';
     listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
+      + zeroBlock
+      + (qTrim ? '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 초기화</button>' : '')
       + (condId !== '전체' ? '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 탭에서 문의하기</button>' : '')
-      + (afterReset ? '<button class="btn" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
+      + (afterReset ? '<button class="btn soft" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
       + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
       + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
       + '</div>';
   } else {
+    /* v191 — 넓은 검색어·정형외과 칩에서는 근골격계 선생님을 1순위로, 다른 분야는 보조 그룹으로 분리해 보여 준다 */
+    const secondaryBlock = secondary.length
+      ? `<div class="find-secondary" id="findSecondary">`
+        + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
+        + `<div class="${f.twoCol ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
+        + '</div>'
+      : '';
     listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
-      + (list.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${list.length - 5}명)</button>` : '');
+      + (primary.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${primary.length - 5}명)</button>` : '')
+      + secondaryBlock;
   }
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
@@ -198,8 +228,8 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${!!f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
   </div>
   <div class="pad" style="padding-top:6px">
-    <label class="search">${icon('search', { size: 20, stroke: 2 })}
-      <input id="findQ" type="search" placeholder="선생님 이름, 분야로 검색" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
+    <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
+      <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
@@ -313,6 +343,12 @@ export function mount(el, ctx) {
         ctx.save();
         ctx.rerender();
         ctx.toast('전체 선생님을 보여드려요');
+      } else if (a === 'clearq') {
+        /* v191 — 0건 화면의 '검색어 초기화': 검색어만 비우고 지역·분야 필터는 그대로 둔다 */
+        ctx.state.find.q = '';
+        ctx.state.find.showAll = false;
+        ctx.save();
+        ctx.rerender();
       } else if (a === 'notify') {
         const rn = act.dataset.notifyRegion || '';
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;

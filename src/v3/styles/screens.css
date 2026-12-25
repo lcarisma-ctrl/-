@@ -791,3 +791,38 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 
 /* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */
 .app-ver{margin:16px 0 2px;text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--faint);line-height:1.4}
+
+/* ---------- v191 — 정형외과·검색 동의어·회복 안내 ---------- */
+/* 찾기 검색 입력란: 긴 단어(전방십자인대 등)가 축약·잘림 없이 보이게 — 폰트 16px 이상, 브라우저 기본 지우기/화살표 숨김, 입력 여백 확보 */
+.find-search{padding:0 14px;gap:8px}
+#findQ{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;padding:0 4px;font-size:max(1rem,16px);letter-spacing:-.01em;text-overflow:clip}
+#findQ::-webkit-search-cancel-button,#findQ::-webkit-search-decoration,#findQ::-webkit-calendar-picker-indicator{-webkit-appearance:none;appearance:none;display:none}
+/* 홈 빠른 찾기 칩(어깨·무릎·허리 통증 / 스포츠·수술 후 복귀) */
+.home-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 20px 0}
+.home-quick .qchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border-radius:999px;background:#fff;border:1.5px solid #bcd7fb;color:var(--blue-d);font-size:0.8125rem;font-weight:700;line-height:1.28;word-break:keep-all;text-align:center}
+.home-quick .qchip svg{width:15px;height:15px;flex:none}
+/* 0건 화면 추천 동의어 칩 3개 */
+.zero-sugg{margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.zero-sugg .zs-label{font-size:0.8125rem;font-weight:700;color:var(--sub)}
+.zero-sugg .zs-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.find-secondary{margin-top:4px}
+/* 선생님 상세: 수술 후 운동·회복 일반 안내(접이식) */
+.recovery-guide{margin-top:14px}
+.recovery-guide .rg-lead{margin:2px 0 12px;font-size:.85rem;line-height:1.65;color:var(--sub);word-break:keep-all}
+.recovery-guide .rg-row{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}
+.recovery-guide .rg-k{flex:0 0 72px;font-size:.8125rem;font-weight:800;color:var(--navy);line-height:1.5;word-break:keep-all}
+.recovery-guide .rg-v{margin:0;flex:1;min-width:0;font-size:.8125rem;line-height:1.62;color:var(--sub);word-break:keep-all}
+.recovery-guide .rg-steps{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0}
+.recovery-guide .rg-step{display:inline-flex;align-items:center;border-radius:999px;background:var(--blue-bg);color:var(--blue-d);font-size:.75rem;font-weight:700;padding:5px 9px}
+.recovery-guide .rg-arrow{color:var(--faint);font-weight:800}
+.recovery-guide .rg-list{margin:0;padding-left:16px;display:grid;gap:4px}
+.recovery-guide .rg-notice{margin:2px 0 14px;padding-top:10px;border-top:1px solid var(--line2);font-size:.78rem;line-height:1.6;color:var(--faint);font-weight:600;word-break:keep-all}
+/* 상담 폼 선택(Optional) 참고 항목 */
+.inq-opt{border:1.5px solid var(--line2);border-radius:18px;padding:14px 14px 2px;margin:4px 0 14px;background:#fff}
+.inq-opt-h{margin:0 0 12px;font-size:0.875rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all}
+.inq-opt-h small{display:block;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--faint)}
+.inq-opt .field{margin-bottom:12px}
+.inq-chips{display:flex;flex-wrap:wrap;gap:7px}
+.inq-opt select{min-height:48px;padding:12px 14px;font-size:.9375rem}
+.inq-opt input{min-height:48px}
+.inq-opt-note{margin:0 0 12px;font-size:.75rem;font-weight:600;line-height:1.6;color:var(--faint);word-break:keep-all}

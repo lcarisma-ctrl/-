@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ } from '../data.js';
+import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
@@ -23,6 +23,12 @@ export function reviewCardHtml(r) {
 
 export function html(ctx) {
   const u = ctx.user();
+  /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
+  const QUICK_FINDS = [
+    { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
+    { id: 'sports', label: '스포츠·수술 후 복귀', q: '스포츠재활', cond: ORTHO_COND },
+  ];
+  const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
   const r = ctx.state.reservation;
@@ -73,18 +79,21 @@ export function html(ctx) {
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
       cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+      act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
       img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
-      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 쉬며 고쳐요',
+      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어가요',
       desc: '병원 잘 가기 어려우셨죠<br>퇴근 후나 주말에 집으로 방문해요',
-      cta: heroCta, aria: bookable ? '어깨·허리 통증 — 무료 평가 예약하기' : '어깨·허리 통증 — 상담으로 먼저 문의하기',
+      cta: '어깨·허리 선생님 보기', aria: '어깨·허리 통증 — 관련 선생님 찾기',
+      act: 'quickfind', findCond: ORTHO_COND, findQ: '',
     },
     {
       img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
       badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
       desc: '퇴원 후 집에서 이어지는 정형외과·어깨·무릎 재활<br>선생님이 1:1로 지도해요',
-      cta: heroCta, aria: bookable ? '수술 후 재활 — 무료 평가 예약하기' : '수술 후 재활 — 상담으로 먼저 문의하기',
+      cta: '수술 후 재활 선생님 보기', aria: '수술 후 재활 — 관련 선생님 찾기',
+      act: 'quickfind', findCond: ORTHO_COND, findQ: '무릎수술',
     },
   ];
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
@@ -138,13 +147,15 @@ export function html(ctx) {
     </div>
   </div>
 
+  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+
   <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
-      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
+      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
         <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
@@ -435,6 +446,27 @@ function setupHeroCarousel(el, ctx) {
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
+/* v191 — 홈 칩·홈 배너 → 찾기 결과 직행(상담 화면으로 튀지 않는다)
+   지역 필터는 그대로 두고 분야·검색어를 맞추되, 고른 지역에 맞는 선생님이 없으면 지역 전체로 넓힌다 */
+function goQuickFind(ctx, cond, q) {
+  const c = normalizeCond(cond || ORTHO_COND);
+  const query = String(q || '').trim();
+  const f = ctx.state.find || {};
+  const keepRegion = ctx.state.homeRegion || f.region || 'all';
+  const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
+  const condHit = (p) => (c === '전체' || (c === ORTHO_COND ? isOrthoPartner(p) : (p.field === c || p.fieldLabel === c)));
+  const qHit = (p) => (!query || matchPartner(p, query));
+  ctx.state.find = Object.assign({}, f, {
+    cond: c, region: keepRegion, q: query, favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false,
+  });
+  const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || (p.areas || []).includes(regLabel)) && condHit(p) && qHit(p));
+  const anywhere = PARTNERS.some((p) => condHit(p) && qHit(p));
+  if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
+  ctx.state._findCondKeep = true;
+  ctx.save();
+  ctx.go('find');
+}
+
 export function mount(el, ctx) {
   stopHeroCarousel();
   setupHeroCarousel(el, ctx);
@@ -468,6 +500,9 @@ export function mount(el, ctx) {
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
+    } else if (act === 'quickfind') {
+      /* v191 — 홈 빠른 칩·홍보 배너 → 해당 찾기 결과로 직행 */
+      goQuickFind(ctx, b.dataset.fcond || ORTHO_COND, b.dataset.fq || '');
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
     else if (act === 'find') {
       /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */

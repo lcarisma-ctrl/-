@@ -1,10 +1,12 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL } from '../data.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
 
 export const title = '상담 — 똑똑쌤';
+
+const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
 const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
@@ -26,7 +28,11 @@ export function html(ctx) {
   const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
   /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
   const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
-  const ctxLine = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean).join(' · ');
+  const contextQ = String(c.contextQ || '').trim();
+  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
+  if (contextQ) ctxBits.push(`검색어 '${escA(contextQ)}'`);
+  const ctxLine = ctxBits.join(' · ');
+  const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -68,11 +74,34 @@ export function html(ctx) {
 
   const typeChips = INQ_TYPES.map((t) => `<button class="chip" type="button" data-inq-type="${t}" aria-pressed="${c.type === t}">${t}</button>`).join('');
   const timeOpts = INQ_TIMES.map((t) => `<option ${c.time === t ? 'selected' : ''}>${t}</option>`).join('');
+  /* v191 — 전부 선택(Optional)인 운동 상담 참고 항목. 진단명·수술일 필수 입력이나 파일 업로드는 두지 않는다 */
+  const partChips = CONSULT_PARTS.map((p) => `<button class="chip" type="button" data-inq-part="${p}" aria-pressed="${c.part === p}">${p}</button>`).join('');
+  const goalChips = CONSULT_GOALS.map((g) => `<button class="chip" type="button" data-inq-goal="${g}" aria-pressed="${c.goal === g}">${g}</button>`).join('');
+  const phaseOpts = [['', '선택 안 함'], ['1개월 미만', '1개월 미만'], ['1~3개월', '1~3개월'], ['3개월 이상', '3개월 이상'], ['수술 없음', '수술 없음']]
+    .map(([v, l]) => `<option value="${v}"${String(c.phase || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 메모로 간단히 공유'], ['없음', '없음']]
+    .map(([v, l]) => `<option value="${v}"${String(c.doctorNote || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  const optionalBlock = `
+      <div class="inq-opt" id="inqOptional">
+        <p class="inq-opt-h">선택 입력 <small>비의료 운동 상담 참고 · 하나도 고르지 않아도 문의할 수 있어요</small></p>
+        <div class="field"><label>관심 부위·상황 (선택)</label>
+          <div class="inq-chips" role="group" aria-label="관심 부위·상황">${partChips}</div></div>
+        <div class="field"><label for="inqPhase">운동 시작·수술 경과 시기 (선택)</label>
+          <select id="inqPhase">${phaseOpts}</select></div>
+        <div class="field"><label for="inqDoctor">담당 의사 안내·주의사항 유무 (선택)</label>
+          <select id="inqDoctor">${doctorOpts}</select>
+          <div id="inqDoctorMemoWrap" style="margin-top:8px"${c.doctorNote === '있음' ? '' : ' hidden'}>
+            <input id="inqDoctorMemo" type="text" maxlength="80" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
+        </div>
+        <div class="field"><label>희망 목표 (선택)</label>
+          <div class="inq-chips" role="group" aria-label="희망 목표">${goalChips}</div></div>
+        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
+      </div>`;
 
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
-        <p>${ctxLine}로 전달돼요. 답변은 카카오 또는 대표님 전화로 드립니다.</p>
+        <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
       </div>` : ''}
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
@@ -85,8 +114,9 @@ export function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
-        <textarea id="inqBody" rows="4" placeholder="예) 뇌졸중 이후 보행이 어려우세요. 일산동구 방문이 가능한지 궁금합니다.">${c.body}</textarea>
+        <textarea id="inqBody" rows="4" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
+      ${optionalBlock}
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span>연락을 위한 개인정보 수집에 동의해요
@@ -182,9 +212,17 @@ export function mount(el, ctx) {
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
     else if (t.id === 'inqBody') c.body = t.value;
+    else if (t.id === 'inqDoctorMemo') c.doctorMemo = t.value;
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
+    else if (e.target.id === 'inqPhase') c.phase = e.target.value;
+    else if (e.target.id === 'inqDoctor') {
+      c.doctorNote = e.target.value;
+      const w = el.querySelector('#inqDoctorMemoWrap');
+      if (w) w.hidden = c.doctorNote !== '있음';
+      if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
+    }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
      질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
@@ -237,6 +275,12 @@ export function mount(el, ctx) {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (a === 'clear-teacher') {
+        /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) */
+        if (c.contextQ) {
+          const pre = `[${c.contextQ}] 수술 후 회복 운동 상담을 원해요.`;
+          if (c.body === pre) c.body = '';
+          c.contextQ = '';
+        }
         c.teacherId = null; c.planId = '';
         /* v181 — 상품(가격 카드) 맥락으로 바뀜 유형은 맥락을 해제할 때 기본 유형으로 되돌린다 */
         if (c.type === '가격·이용권') c.type = '첫 방문 평가';
@@ -250,6 +294,21 @@ export function mount(el, ctx) {
     if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }
     const type = e.target.closest('[data-inq-type]');
     if (type) { c.type = type.dataset.inqType; ctx.rerender(); return; }
+    /* v191 — 선택(Optional) 참고 칩: 화면을 다시 그리지 않고 선택 상태만 바꿔 스크롤을 유지한다 */
+    const partChip = e.target.closest('[data-inq-part]');
+    if (partChip) {
+      const v = partChip.dataset.inqPart;
+      c.part = c.part === v ? '' : v;
+      el.querySelectorAll('[data-inq-part]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.inqPart === c.part)));
+      return;
+    }
+    const goalChip = e.target.closest('[data-inq-goal]');
+    if (goalChip) {
+      const v = goalChip.dataset.inqGoal;
+      c.goal = c.goal === v ? '' : v;
+      el.querySelectorAll('[data-inq-goal]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.inqGoal === c.goal)));
+      return;
+    }
     const cb = e.target.closest('[data-act="callback"]');
     if (cb) { ctx.sheets.openCallback(ctx); return; }
     const np = e.target.closest('[data-act="notifpreview"]');
@@ -269,7 +328,15 @@ export function mount(el, ctx) {
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}`;
+      /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
+      const opts = [];
+      if (c.part) opts.push(`관심 부위 ${c.part}`);
+      if (c.phase) opts.push(`경과 시기 ${c.phase}`);
+      if (c.doctorNote === '있음') opts.push(`담당 의사 안내 있음${String(c.doctorMemo || '').trim() ? `(${String(c.doctorMemo).trim().slice(0, 40)})` : ''}`);
+      else if (c.doctorNote === '없음') opts.push('담당 의사 안내 없음');
+      if (c.goal) opts.push(`희망 목표 ${c.goal}`);
+      const optText = opts.length ? ` [참고 · ${opts.join(' · ')}]` : '';
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),

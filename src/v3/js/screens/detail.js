@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf } from '../data.js';
+import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -111,6 +111,18 @@ export function html(ctx, id) {
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
     </div>
 
+    <div class="sec" id="detailRecoverySec">
+      <details class="why-review recovery-guide" id="detailRecoveryGuide">
+        <summary>${esc(RECOVERY_GUIDE.title)}</summary>
+        <p class="rg-lead">${esc(RECOVERY_GUIDE.lead)}</p>
+        <div class="rg-row"><span class="rg-k">단계 예시</span><div class="rg-v"><div class="rg-steps">${RECOVERY_GUIDE.stages.map((s, i) => `${i ? '<span class="rg-arrow" aria-hidden="true">→</span>' : ''}<span class="rg-step">${esc(s)}</span>`).join('')}</div><p style="margin:7px 0 0">${esc(RECOVERY_GUIDE.stageNote)}</p></div></div>
+        <div class="rg-row"><span class="rg-k">권장 빈도</span><p class="rg-v">${esc(RECOVERY_GUIDE.frequency)}</p></div>
+        <div class="rg-row"><span class="rg-k">주의·중단</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="rg-row"><span class="rg-k">첫 방문 준비물</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.prepare.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <p class="rg-notice" id="detailRecoveryNotice">${esc(RECOVERY_GUIDE.notice)}</p>
+      </details>
+    </div>
+
     <div class="sec">
       <div class="sec-head"><h3>기록으로 이어져요</h3></div>
       <div class="card">
@@ -168,6 +180,17 @@ export function mount(el, ctx, id) {
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
+      /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다 */
+      const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
+      const prevQ = String(ctx.state.consult.contextQ || '');
+      const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
+      if (qctx) {
+        if (!ctx.state.consult.body || ctx.state.consult.body === prevPrefill) ctx.state.consult.body = consultPrefillFor(qctx);
+      } else if (prevQ) {
+        if (ctx.state.consult.body === prevPrefill) ctx.state.consult.body = '';
+      }
+      ctx.state.consult.contextQ = qctx;
+      ctx.state._consultKeepQ = !!qctx;
       ctx.state.consult.teacherId = p.id;
       ctx.state.consult.planId = '';
       ctx.state._consultKeepTeacher = true;
