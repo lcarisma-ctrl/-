@@ -88,9 +88,10 @@ export function html(ctx) {
     },
   ];
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
+  /* v184 — 지역 표기 통일: 열린 지역은 '상담 가능'(찾기 칩·지역 시트와 같은 말). 교사 상태는 '프로필 심사 중' */
   const recoSub = reg.id !== 'all' && reg.status !== 'open'
     ? `${reg.label}는 아직 예약 오픈 전이에요`
-    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `

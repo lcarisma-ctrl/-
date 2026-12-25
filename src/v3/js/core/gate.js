@@ -684,7 +684,8 @@ export function initGate(ctx) {
       const b = e.target.closest('[data-gate]');
       if (!b) return;
       const a = b.dataset.gate;
-      if (a === 'browse') { hideGate(true); if (ctxRef) { ctxRef.go('home'); ctxRef.rerender(); } return; }
+      /* v184 — 둘러보기로 게이트를 닫을 때 보던 딥링크(상세 등)를 홈으로 버리지 않는다 */
+      if (a === 'browse') { hideGate(true); if (ctxRef) ctxRef.rerender(); return; }
       if (a === 'book') { hideGate(true); if (ctxRef) ctxRef.bookOrConsult('eval'); return; }
       if (a === 'find') { hideGate(true); if (ctxRef) ctxRef.go('find'); return; }
       if (a === 'my') { hideGate(true); if (ctxRef) ctxRef.go(ctxRef.user().loggedIn ? 'my' : 'my'); if (!ctxRef.user().loggedIn) openAuth(ctxRef, { intent: 'login' }); return; }

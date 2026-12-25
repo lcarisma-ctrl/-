@@ -238,12 +238,10 @@ const ctx = {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
     if (!target) {
-      /* v180 — 심사 중이라 상담으로 보낼 때도 선택한 상품·금액 맥락을 상담 문의에 남긴다 */
+      /* v184 — 심사 중에는 상담 화면으로 몰래 넘기지 않고 예약 화면에서 '반응 없음(비활성) + 안내 배너'로 보여준다 */
       const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.consult = Object.assign({}, state.consult, { planId: pid, type: consultTypeForPlan(pid) });
-      state._consultKeepPlan = true;
-      ctx.go('consult');
-      ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
+      state.booking = { ...state.booking, partnerId: (PARTNERS[0] && PARTNERS[0].id) || 'A', product: pid, step: 1, dateIso: '', time: null, agree: false };
+      ctx.go('booking');
       return false;
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
@@ -494,14 +492,14 @@ function render() {
   }
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
   const prevName176 = prevScreenFor174;
-  if (name === 'records' && prevName176 !== 'records') {
+  if (name === 'records' && prevName176 !== 'records' && prevName176 !== '') {
     state.recDate = store.isoToday();
     /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
     if (state._manageSegKeep) state._manageSegKeep = false;
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
     ctx.save();
   }
-  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail') {
+  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail' && prevName176 !== '') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
     /* v176 — 전체 보기·탭으로 새로 들어오면 찜만 보기(favOnly)를 끈다(마이 > 찜한 선생님에서 온 경우만 유지) */
     if (state._findFavKeep) state._findFavKeep = false;
@@ -866,7 +864,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v183',
+  version: 'v184',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

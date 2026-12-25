@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing } from '../data.js';
+import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -22,6 +22,20 @@ export function html(ctx, id) {
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
     : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${p.areas.join(' · ')}에서 집으로 방문해 1:1 운동을 함께해요.`;
+  /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
+  const fState = (ctx.state && ctx.state.find) || {};
+  const basis = partnerMatchBasis(p, fState.q, fState.cond);
+  const basisHit = basis.fieldHit || basis.tagHits.length || basis.kw.length || (!!basis.q && (basis.tagHits.length || basis.kw.length));
+  const basisCard = basisHit
+    ? `<div class="card" id="detailBasis" style="margin-bottom:10px">`
+      + (basis.fieldHit ? credRow('activity', `선택한 분야 · ${esc(basis.label || p.fieldLabel)}`, `${esc(p.name)} 선생님의 전문 분야(${esc(p.fieldLabel)})와 맞아요`) : '')
+      + (basis.q ? credRow('search', `검색어 '${esc(basis.q)}' 매칭`, `프로필 ${[].concat(basis.tagHits, basis.kw).length ? [].concat(basis.tagHits, basis.kw).slice(0, 4).map(esc).join(' · ') : p.fieldLabel}`) : '')
+      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
+      + `</div>`
+    : `<div class="card" id="detailBasis" style="margin-bottom:10px">`
+      + credRow('activity', `전문 분야 · ${esc(p.fieldLabel)}`, reviewing ? '분야·경력은 검증 후 확정돼요' : `${esc(p.license)} 선생님이 직접 등록한 전문 분야예요`)
+      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
+      + `</div>`;
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -84,7 +98,7 @@ export function html(ctx, id) {
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
-        ${row('취소·환불', BRAND.refund)}
+        ${row('취소·환불', REFUND_FULL)}
       </div>
     </div>
 
@@ -99,6 +113,7 @@ export function html(ctx, id) {
 
     <div class="sec">
       <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
+      ${basisCard}
       <div class="card">
         ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}

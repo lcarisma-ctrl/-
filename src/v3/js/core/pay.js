@@ -11,7 +11,7 @@ export const TT_PAY_CONFIG = {
   allowedPasses: ['p1', 'p10'],
   cardReviewNotice: true,
 };
-export const TT_PAY_BANK_NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
+export const TT_PAY_BANK_NOTICE = '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
 
 export function payIsLive() {
   try { return String(TT_PAY_CONFIG.mode || 'test').toLowerCase() === 'live'; } catch (_) { return false; }

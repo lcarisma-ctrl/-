@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v183">
+  <meta name="app-version" content="v184">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1740,6 +1740,9 @@ const BRAND = {
 
 const won = (n) => n.toLocaleString('ko-KR');
 
+/* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
+const REFUND_FULL = '방문 24시간 전까지 100% 환불 · 방문 24시간 이내 취소·노쇼는 이용권 1회 차감';
+
 /* 예약 상태값 — 환자 앱 · 선생님 앱 · 관리자 앱이 그대로 공유하는 기준값
    none      : 무료 평가 신청 전 (기본) — 선생님 채팅 잠김, 카카오·전화 문의만
    requested : 예약 요청 보냄 · 선생님 확인 대기 — 선생님 채팅 잠김 유지
@@ -1817,7 +1820,8 @@ const PARTNERS = [
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
-    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행'],
+    /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
+    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -1850,15 +1854,50 @@ const PARTNERS = [
    이름·분야·면허·태그·지역 + keywords(무릎·어깨 등 증상)를 공백 무시·소문자로 정규화해
    여러 낱말이면 모두 포함될 때만 맞춘다. 추천 검색어(무릎·어깨)가 0건이 되지 않게 한다. */
 const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+/* v184 — 분야 라벨('수술 후 재활' 등 CONDS.label)도 검색 대상에 넣는다(field 는 '근골격계·수술 후'만 들어 있었음) */
+const condLabelOf = (id) => {
+  const c = CONDS.find((x) => x.id === id || x.label === id);
+  return c ? c.label : '';
+};
 function partnerSearchText(p) {
   if (!p) return '';
-  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${condLabelOf(p.field)} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+}
+/* v184 — 일상 검색어 → 실제 프로필 낱말(전문 분야·태그) 별칭. 모든 낱말이 맞을 때만 그 낱말을 인정해 거짓 결과를 만들지 않는다 */
+const SEARCH_ALIASES = {
+  전방십자인대: ['무릎', '수술'],
+  십자인대: ['무릎', '수술'],
+  acl: ['무릎', '수술'],
+  무릎수술: ['무릎', '수술'],
+  반월상연골: ['무릎', '수술'],
+  인공관절: ['무릎', '수술'],
+};
+function searchTokenHit(t, hay) {
+  if (hay.includes(t)) return true;
+  const al = SEARCH_ALIASES[t];
+  return !!(al && al.every((x) => hay.includes(x)));
 }
 function matchPartner(p, q) {
   const tokens = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
   if (!tokens.length) return true;
   const hay = normalizeSearch(partnerSearchText(p));
-  return tokens.every((t) => hay.includes(t));
+  return tokens.every((t) => searchTokenHit(t, hay));
+}
+/* v184 — 상세 화면 '매칭 근거': 실제 프로필 태그·전문 분야와 검색어·선택 분야가 맞는 지점만 골라 돌려준다 */
+function partnerMatchBasis(p, q, cond) {
+  if (!p) return { field: '', label: '', tags: [], q: '', kw: [], tagHits: [] };
+  const c = normalizeCond(cond);
+  const qq = String(q == null ? '' : q).trim();
+  const toks = qq ? qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean) : [];
+  const tags = Array.isArray(p.tags) ? p.tags.slice() : [];
+  const tagHits = [];
+  const kw = [];
+  if (toks.length) {
+    tags.forEach((t) => { const nt = normalizeSearch(t); if (toks.some((x) => nt.includes(x) || x.includes(nt) || searchTokenHit(x, nt))) tagHits.push(t); });
+    (p.keywords || []).forEach((k) => { const nk = normalizeSearch(k); if (toks.some((x) => nk.includes(x) || x.includes(nk) || searchTokenHit(x, nk))) kw.push(k); });
+  }
+  const fieldHit = c !== '전체' && (p.field === c || p.fieldLabel === c);
+  return { field: p.fieldLabel || p.field || '', label: c !== '전체' ? condLabelOf(c) : '', fieldHit, tags, q: qq, kw: kw.filter((k) => !tagHits.includes(k)), tagHits };
 }
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
@@ -2214,7 +2253,7 @@ const REPORT_ITEMS = [
 const NOTICES = [
   { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
-  { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
+  { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
   { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
   { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
@@ -2236,7 +2275,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, partnerSearchText, matchPartner, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, normalizeCond, REGIONS, PARTNERS, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_ALIASES, matchPartner, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -3011,7 +3050,7 @@ const TT_PAY_CONFIG = {
   allowedPasses: ['p1', 'p10'],
   cardReviewNotice: true,
 };
-const TT_PAY_BANK_NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
+const TT_PAY_BANK_NOTICE = '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
 
 function payIsLive() {
   try { return String(TT_PAY_CONFIG.mode || 'test').toLowerCase() === 'live'; } catch (_) { return false; }
@@ -5249,9 +5288,10 @@ function html(ctx) {
     },
   ];
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
+  /* v184 — 지역 표기 통일: 열린 지역은 '상담 가능'(찾기 칩·지역 시트와 같은 말). 교사 상태는 '프로필 심사 중' */
   const recoSub = reg.id !== 'all' && reg.status !== 'open'
     ? `${reg.label}는 아직 예약 오픈 전이에요`
-    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 문의 가능'}`;
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -5858,7 +5898,7 @@ function html(ctx) {
     ${listHTML}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
-      : '지금 있는 선생님은 프로필 심사 중이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하면 열리는 즉시 알려드립니다.'}</p>
+      : '지금 있는 선생님은 모두 프로필 심사 중이라 예약·결제 없이 상담만 가능해요. 상담 탭에서 문의를 남겨 주세요. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하면 열리는 즉시 알려드립니다.'}</p>
   </div>`;
 }
 
@@ -6015,7 +6055,7 @@ return { title, distanceKm, matchesCond, filtered, html, mount };
 
 __def('screens/detail', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing } = __imp('data');
+const { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -6037,6 +6077,20 @@ function html(ctx, id) {
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
     : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${p.areas.join(' · ')}에서 집으로 방문해 1:1 운동을 함께해요.`;
+  /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
+  const fState = (ctx.state && ctx.state.find) || {};
+  const basis = partnerMatchBasis(p, fState.q, fState.cond);
+  const basisHit = basis.fieldHit || basis.tagHits.length || basis.kw.length || (!!basis.q && (basis.tagHits.length || basis.kw.length));
+  const basisCard = basisHit
+    ? `<div class="card" id="detailBasis" style="margin-bottom:10px">`
+      + (basis.fieldHit ? credRow('activity', `선택한 분야 · ${esc(basis.label || p.fieldLabel)}`, `${esc(p.name)} 선생님의 전문 분야(${esc(p.fieldLabel)})와 맞아요`) : '')
+      + (basis.q ? credRow('search', `검색어 '${esc(basis.q)}' 매칭`, `프로필 ${[].concat(basis.tagHits, basis.kw).length ? [].concat(basis.tagHits, basis.kw).slice(0, 4).map(esc).join(' · ') : p.fieldLabel}`) : '')
+      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
+      + `</div>`
+    : `<div class="card" id="detailBasis" style="margin-bottom:10px">`
+      + credRow('activity', `전문 분야 · ${esc(p.fieldLabel)}`, reviewing ? '분야·경력은 검증 후 확정돼요' : `${esc(p.license)} 선생님이 직접 등록한 전문 분야예요`)
+      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
+      + `</div>`;
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -6099,7 +6153,7 @@ function html(ctx, id) {
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
-        ${row('취소·환불', BRAND.refund)}
+        ${row('취소·환불', REFUND_FULL)}
       </div>
     </div>
 
@@ -6114,6 +6168,7 @@ function html(ctx, id) {
 
     <div class="sec">
       <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
+      ${basisCard}
       <div class="card">
         ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
@@ -7452,6 +7507,20 @@ function deltaClass(key, d) {
   const better = key === 'pain' ? d < 0 : d > 0;
   return better ? 'delta-up' : 'delta-down';
 }
+/* v184 — 통증 척도 단일 기준: NRS 0(통증 없음)~10(매우 심함). 옛 일지의 1~5(5=없음)는 NRS로 환산한다 */
+const NRS_LABEL = '통증 NRS 0(없음)~10(매우 심함)';
+function painNrsOf(r) {
+  if (!r) return null;
+  if (r.painNrs != null && r.painNrs !== '') { const n = Number(r.painNrs); return isFinite(n) ? Math.max(0, Math.min(10, Math.round(n))) : null; }
+  if (r.painScale === 'nrs10' && r.pain != null && r.pain !== '') { const n = Number(r.pain); return isFinite(n) ? Math.max(0, Math.min(10, Math.round(n))) : null; }
+  if (r.pain != null && r.pain !== '') {
+    const n = Number(r.pain);
+    if (!isFinite(n)) return null;
+    if (n >= 1 && n <= 5) return Math.round((5 - n) * 2.5);
+    return Math.max(0, Math.min(10, Math.round(n)));
+  }
+  return null;
+}
 function fmtDelta(d) { return d > 0 ? `+${d}` : `${d}`; }
 
 /* ---------- v170 · 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) ---------- */
@@ -7629,7 +7698,8 @@ function recordsSection(ctx) {
   // 방문 일지
   journals.forEach((r) => {
     const bits = [];
-    if (r.pain != null) bits.push(`통증 ${r.pain}/5`);
+    const pn = painNrsOf(r);
+    if (pn != null) bits.push(`통증 NRS ${pn}/10`);
     if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
     items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 운동 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
       + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:800;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
@@ -7644,7 +7714,7 @@ function recordsSection(ctx) {
     items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
   });
 
-  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) 변화</p></div></div>${chartHtml(assessments)}</div>` : '';
+  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) · 통증은 0이 없음, 10이 매우 심함</p></div></div>${chartHtml(assessments)}</div>` : '';
 
   const latestGoals = assessments.length && assessments[assessments.length - 1].goals ? assessments[assessments.length - 1].goals : [];
   const goalBox = latestGoals.length
@@ -7657,16 +7727,16 @@ function recordsSection(ctx) {
   const in28 = (iso) => { const t = new Date(iso || 0).getTime(); return t && now - t <= 28 * 86400000; };
   const j28 = journals.filter((r) => in28(r.at));
   const a28 = assessments.filter((r) => in28(r.at));
-  const painVals = j28.map((r) => r.pain).filter((v) => v != null);
+  const painVals = j28.map(painNrsOf).filter((v) => v != null);
   const week = j28.length;
   const monthly = `<div class="card" style="margin-top:12px;padding:16px">
     <p class="menu-head" style="margin:0 0 8px">최근 4주 리포트</p>
     <div class="card rows" style="box-shadow:none;border:0;padding:0">
       <div class="row"><span class="k">방문 운동 일지</span><span class="v">${j28.length}회</span></div>
       <div class="row"><span class="k">컨디션 체크</span><span class="v">${a28.length}회</span></div>
-      <div class="row"><span class="k">평균 통증(운동 일지 · 5점 기준)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
+      <div class="row"><span class="k">평균 통증 (NRS 0~10)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/10' : '기록 없음'}</span></div>
     </div>
-    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'}</p>
+    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'} 통증은 NRS(0 없음~10 매우 심함) 기준이에요.</p>
   </div>`;
 
   return `<div class="sec records-srv" id="recordsServer">${head}${note}
@@ -7689,7 +7759,7 @@ function todaySection(ctx) {
   const done = Object.keys(checks).filter((k) => checks[k]).length;
   const tp = (t.todayPain && t.todayPain.date === today) ? t.todayPain : { pain: null, memo: '' };
   const checkRows = EXERCISE_CHECKS.map((label, i) => `<label class="check-row"><input type="checkbox" data-check="${i}" ${checks[i] ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('');
-  const painBtns = [1, 2, 3, 4, 5].map((n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${tp.pain === n}">${n}</button>`).join('');
+  const painBtns = Array.from({ length: 11 }, (_, n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${Number(tp.pain) === n}" aria-label="오늘의 통증 NRS ${n}점">${n}</button>`).join('');
   const track = (ctx.state.visitTrack || []).slice(0, 4).map((v) => `<div class="row"><span class="k">${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</span><span class="v">${new Date(v.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
   return `<div class="sec" id="todayBox">
     <div class="sec-head"><div><h3>오늘의 집 운동</h3><p>집에서 해 본 오늘의 운동을 체크해요 · 통증·어지러움이 생기면 바로 멈춰요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
@@ -7697,9 +7767,10 @@ function todaySection(ctx) {
       <div class="progress"><span style="width:${(done / EXERCISE_CHECKS.length) * 100}%"></span></div>
       <div class="check-list">${checkRows}</div>
     </div>
-    <div class="card" style="padding:14px 16px;margin-top:10px">
-      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (1~5)</p>
+    <div class="card" style="padding:14px 16px;margin-top:10px" id="todayPainCard">
+      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (NRS 0~10)</p>
       <div class="chips inline">${painBtns}</div>
+      <p class="sl-hint" style="margin-top:6px">0은 통증 없음, 10은 매우 심한 통증이에요. 오늘 느낀 그대로 골라 주세요.</p>
       <div class="field" style="margin:10px 0 0"><label for="todayMemo">오늘 운동 메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="today-save" style="margin-top:8px">오늘 기록 저장</button>
       ${track ? `<div class="card rows" style="box-shadow:none;border:0;padding:6px 0 0;margin-top:8px">${track}</div>` : ''}
@@ -7850,7 +7921,7 @@ function recordSampleHTML() {
   return `<div class="rec-sample" id="recSamplePreview" aria-label="기록 예시 미리보기">
     <span class="rs-tag">예시 미리보기 · 실제 기록 아님</span>
     <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.84rem;color:var(--navy)">방문 운동 일지</b><span style="font-size:.76rem;color:var(--faint)">예) 12.20 · 선생님</span></div>
-    <p>통증 2/5 · 컨디션 4/5 <span class="rs-scale">(운동 일지 5점 기준)</span></p>
+    <p>통증 NRS 3/10 <span class="rs-scale">(0 없음~10 매우 심함)</span> · 컨디션 4/5 <span class="rs-scale">(5점 기준)</span></p>
     <p>보행 훈련 20분 · 균형 운동 10분<br>다음 목표 · 계단 오르내리기</p>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size:.84rem;color:var(--navy)">몸 상태 기록</b><span style="font-size:.76rem;color:var(--faint)">예) 오늘</span></div>
     <p>불편감 3/10 <span class="rs-scale">(0~10)</span> · 움직임 조금 제한</p>
@@ -8197,7 +8268,7 @@ function mount(el, ctx) {
       /* v168 · 오늘의 컨디션(1~5)을 최근 컨디션 기록에도 남긴다 — 보호자 리포트·공유 리포트에 실제 값으로 반영 */
       if (cur.pain != null) {
         const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'condition' && String(h.at || '').slice(0, 10) === today));
-        hist.unshift({ kind: 'condition', label: '오늘의 통증', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
+        hist.unshift({ kind: 'condition', label: '오늘의 통증', value: `NRS ${cur.pain}/10`, memo: cur.memo || '', at: new Date().toISOString() });
         tools.history = hist.slice(0, 20);
       }
       ctx.save();
@@ -9357,7 +9428,8 @@ function initGate(ctx) {
       const b = e.target.closest('[data-gate]');
       if (!b) return;
       const a = b.dataset.gate;
-      if (a === 'browse') { hideGate(true); if (ctxRef) { ctxRef.go('home'); ctxRef.rerender(); } return; }
+      /* v184 — 둘러보기로 게이트를 닫을 때 보던 딥링크(상세 등)를 홈으로 버리지 않는다 */
+      if (a === 'browse') { hideGate(true); if (ctxRef) ctxRef.rerender(); return; }
       if (a === 'book') { hideGate(true); if (ctxRef) ctxRef.bookOrConsult('eval'); return; }
       if (a === 'find') { hideGate(true); if (ctxRef) ctxRef.go('find'); return; }
       if (a === 'my') { hideGate(true); if (ctxRef) ctxRef.go(ctxRef.user().loggedIn ? 'my' : 'my'); if (!ctxRef.user().loggedIn) openAuth(ctxRef, { intent: 'login' }); return; }
@@ -9646,12 +9718,10 @@ const ctx = {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
     if (!target) {
-      /* v180 — 심사 중이라 상담으로 보낼 때도 선택한 상품·금액 맥락을 상담 문의에 남긴다 */
+      /* v184 — 심사 중에는 상담 화면으로 몰래 넘기지 않고 예약 화면에서 '반응 없음(비활성) + 안내 배너'로 보여준다 */
       const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.consult = Object.assign({}, state.consult, { planId: pid, type: consultTypeForPlan(pid) });
-      state._consultKeepPlan = true;
-      ctx.go('consult');
-      ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
+      state.booking = { ...state.booking, partnerId: (PARTNERS[0] && PARTNERS[0].id) || 'A', product: pid, step: 1, dateIso: '', time: null, agree: false };
+      ctx.go('booking');
       return false;
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
@@ -9902,14 +9972,14 @@ function render() {
   }
   /* v174 — 기록 탭에 들어오면 날짜 기본값은 항상 실제 오늘(KST). 찾기 탭은 다른 탭에서 돌아오면 이전 검색어를 비운다(상세에서 돌아올 때는 유지) */
   const prevName176 = prevScreenFor174;
-  if (name === 'records' && prevName176 !== 'records') {
+  if (name === 'records' && prevName176 !== 'records' && prevName176 !== '') {
     state.recDate = store.isoToday();
     /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
     if (state._manageSegKeep) state._manageSegKeep = false;
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
     ctx.save();
   }
-  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail') {
+  if (name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail' && prevName176 !== '') {
     if ((state.find.q || '').trim()) { state.find.q = ''; state.find.showAll = false; ctx.save(); }
     /* v176 — 전체 보기·탭으로 새로 들어오면 찜만 보기(favOnly)를 끈다(마이 > 찜한 선생님에서 온 경우만 유지) */
     if (state._findFavKeep) state._findFavKeep = false;
@@ -10274,7 +10344,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v183',
+  version: 'v184',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

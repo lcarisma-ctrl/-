@@ -31,6 +31,20 @@ function deltaClass(key, d) {
   const better = key === 'pain' ? d < 0 : d > 0;
   return better ? 'delta-up' : 'delta-down';
 }
+/* v184 — 통증 척도 단일 기준: NRS 0(통증 없음)~10(매우 심함). 옛 일지의 1~5(5=없음)는 NRS로 환산한다 */
+const NRS_LABEL = '통증 NRS 0(없음)~10(매우 심함)';
+function painNrsOf(r) {
+  if (!r) return null;
+  if (r.painNrs != null && r.painNrs !== '') { const n = Number(r.painNrs); return isFinite(n) ? Math.max(0, Math.min(10, Math.round(n))) : null; }
+  if (r.painScale === 'nrs10' && r.pain != null && r.pain !== '') { const n = Number(r.pain); return isFinite(n) ? Math.max(0, Math.min(10, Math.round(n))) : null; }
+  if (r.pain != null && r.pain !== '') {
+    const n = Number(r.pain);
+    if (!isFinite(n)) return null;
+    if (n >= 1 && n <= 5) return Math.round((5 - n) * 2.5);
+    return Math.max(0, Math.min(10, Math.round(n)));
+  }
+  return null;
+}
 function fmtDelta(d) { return d > 0 ? `+${d}` : `${d}`; }
 
 /* ---------- v170 · 날짜별 몸 상태 기록(불편감 0~10 · 움직임 범위 · 메모) ---------- */
@@ -208,7 +222,8 @@ function recordsSection(ctx) {
   // 방문 일지
   journals.forEach((r) => {
     const bits = [];
-    if (r.pain != null) bits.push(`통증 ${r.pain}/5`);
+    const pn = painNrsOf(r);
+    if (pn != null) bits.push(`통증 NRS ${pn}/10`);
     if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
     items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 운동 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
       + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:800;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
@@ -223,7 +238,7 @@ function recordsSection(ctx) {
     items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
   });
 
-  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) 변화</p></div></div>${chartHtml(assessments)}</div>` : '';
+  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) · 통증은 0이 없음, 10이 매우 심함</p></div></div>${chartHtml(assessments)}</div>` : '';
 
   const latestGoals = assessments.length && assessments[assessments.length - 1].goals ? assessments[assessments.length - 1].goals : [];
   const goalBox = latestGoals.length
@@ -236,16 +251,16 @@ function recordsSection(ctx) {
   const in28 = (iso) => { const t = new Date(iso || 0).getTime(); return t && now - t <= 28 * 86400000; };
   const j28 = journals.filter((r) => in28(r.at));
   const a28 = assessments.filter((r) => in28(r.at));
-  const painVals = j28.map((r) => r.pain).filter((v) => v != null);
+  const painVals = j28.map(painNrsOf).filter((v) => v != null);
   const week = j28.length;
   const monthly = `<div class="card" style="margin-top:12px;padding:16px">
     <p class="menu-head" style="margin:0 0 8px">최근 4주 리포트</p>
     <div class="card rows" style="box-shadow:none;border:0;padding:0">
       <div class="row"><span class="k">방문 운동 일지</span><span class="v">${j28.length}회</span></div>
       <div class="row"><span class="k">컨디션 체크</span><span class="v">${a28.length}회</span></div>
-      <div class="row"><span class="k">평균 통증(운동 일지 · 5점 기준)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/5' : '기록 없음'}</span></div>
+      <div class="row"><span class="k">평균 통증 (NRS 0~10)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/10' : '기록 없음'}</span></div>
     </div>
-    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'}</p>
+    <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'} 통증은 NRS(0 없음~10 매우 심함) 기준이에요.</p>
   </div>`;
 
   return `<div class="sec records-srv" id="recordsServer">${head}${note}
@@ -268,7 +283,7 @@ function todaySection(ctx) {
   const done = Object.keys(checks).filter((k) => checks[k]).length;
   const tp = (t.todayPain && t.todayPain.date === today) ? t.todayPain : { pain: null, memo: '' };
   const checkRows = EXERCISE_CHECKS.map((label, i) => `<label class="check-row"><input type="checkbox" data-check="${i}" ${checks[i] ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('');
-  const painBtns = [1, 2, 3, 4, 5].map((n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${tp.pain === n}">${n}</button>`).join('');
+  const painBtns = Array.from({ length: 11 }, (_, n) => `<button class="chip" type="button" data-today-pain="${n}" aria-pressed="${Number(tp.pain) === n}" aria-label="오늘의 통증 NRS ${n}점">${n}</button>`).join('');
   const track = (ctx.state.visitTrack || []).slice(0, 4).map((v) => `<div class="row"><span class="k">${v.type === 'checkin' ? '도착 체크인' : '방문 기록'}</span><span class="v">${new Date(v.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span></div>`).join('');
   return `<div class="sec" id="todayBox">
     <div class="sec-head"><div><h3>오늘의 집 운동</h3><p>집에서 해 본 오늘의 운동을 체크해요 · 통증·어지러움이 생기면 바로 멈춰요</p></div><span class="badge">${done}/${EXERCISE_CHECKS.length} 완료</span></div>
@@ -276,9 +291,10 @@ function todaySection(ctx) {
       <div class="progress"><span style="width:${(done / EXERCISE_CHECKS.length) * 100}%"></span></div>
       <div class="check-list">${checkRows}</div>
     </div>
-    <div class="card" style="padding:14px 16px;margin-top:10px">
-      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (1~5)</p>
+    <div class="card" style="padding:14px 16px;margin-top:10px" id="todayPainCard">
+      <p class="menu-head" style="margin:0 0 8px">오늘의 통증 (NRS 0~10)</p>
       <div class="chips inline">${painBtns}</div>
+      <p class="sl-hint" style="margin-top:6px">0은 통증 없음, 10은 매우 심한 통증이에요. 오늘 느낀 그대로 골라 주세요.</p>
       <div class="field" style="margin:10px 0 0"><label for="todayMemo">오늘 운동 메모</label><textarea id="todayMemo" rows="2" placeholder="예) 계단을 오를 때 무릎이 덜 아팠어요.">${esc(tp.memo || '')}</textarea></div>
       <button class="btn soft sm" type="button" data-act="today-save" style="margin-top:8px">오늘 기록 저장</button>
       ${track ? `<div class="card rows" style="box-shadow:none;border:0;padding:6px 0 0;margin-top:8px">${track}</div>` : ''}
@@ -429,7 +445,7 @@ function recordSampleHTML() {
   return `<div class="rec-sample" id="recSamplePreview" aria-label="기록 예시 미리보기">
     <span class="rs-tag">예시 미리보기 · 실제 기록 아님</span>
     <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.84rem;color:var(--navy)">방문 운동 일지</b><span style="font-size:.76rem;color:var(--faint)">예) 12.20 · 선생님</span></div>
-    <p>통증 2/5 · 컨디션 4/5 <span class="rs-scale">(운동 일지 5점 기준)</span></p>
+    <p>통증 NRS 3/10 <span class="rs-scale">(0 없음~10 매우 심함)</span> · 컨디션 4/5 <span class="rs-scale">(5점 기준)</span></p>
     <p>보행 훈련 20분 · 균형 운동 10분<br>다음 목표 · 계단 오르내리기</p>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size:.84rem;color:var(--navy)">몸 상태 기록</b><span style="font-size:.76rem;color:var(--faint)">예) 오늘</span></div>
     <p>불편감 3/10 <span class="rs-scale">(0~10)</span> · 움직임 조금 제한</p>
@@ -776,7 +792,7 @@ export function mount(el, ctx) {
       /* v168 · 오늘의 컨디션(1~5)을 최근 컨디션 기록에도 남긴다 — 보호자 리포트·공유 리포트에 실제 값으로 반영 */
       if (cur.pain != null) {
         const hist = (tools.history || (tools.history = [])).filter((h) => !(h && h.kind === 'condition' && String(h.at || '').slice(0, 10) === today));
-        hist.unshift({ kind: 'condition', label: '오늘의 통증', value: `${cur.pain}/5`, memo: cur.memo || '', at: new Date().toISOString() });
+        hist.unshift({ kind: 'condition', label: '오늘의 통증', value: `NRS ${cur.pain}/10`, memo: cur.memo || '', at: new Date().toISOString() });
         tools.history = hist.slice(0, 20);
       }
       ctx.save();

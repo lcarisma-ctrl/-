@@ -25,6 +25,9 @@ export const BRAND = {
 
 export const won = (n) => n.toLocaleString('ko-KR');
 
+/* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
+export const REFUND_FULL = '방문 24시간 전까지 100% 환불 · 방문 24시간 이내 취소·노쇼는 이용권 1회 차감';
+
 /* 예약 상태값 — 환자 앱 · 선생님 앱 · 관리자 앱이 그대로 공유하는 기준값
    none      : 무료 평가 신청 전 (기본) — 선생님 채팅 잠김, 카카오·전화 문의만
    requested : 예약 요청 보냄 · 선생님 확인 대기 — 선생님 채팅 잠김 유지
@@ -102,7 +105,8 @@ export const PARTNERS = [
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
     tags: ['관절 가동', '보행 보조', '통증 관리'],
-    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행'],
+    /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
+    keywords: ['무릎', '어깨', '허리', '관절', '수술', '정형', '통증', '근력', '보행', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
     status: '프로필 심사 중',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
@@ -135,15 +139,50 @@ export const PARTNERS = [
    이름·분야·면허·태그·지역 + keywords(무릎·어깨 등 증상)를 공백 무시·소문자로 정규화해
    여러 낱말이면 모두 포함될 때만 맞춘다. 추천 검색어(무릎·어깨)가 0건이 되지 않게 한다. */
 export const normalizeSearch = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+/* v184 — 분야 라벨('수술 후 재활' 등 CONDS.label)도 검색 대상에 넣는다(field 는 '근골격계·수술 후'만 들어 있었음) */
+export const condLabelOf = (id) => {
+  const c = CONDS.find((x) => x.id === id || x.label === id);
+  return c ? c.label : '';
+};
 export function partnerSearchText(p) {
   if (!p) return '';
-  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+  return `${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${condLabelOf(p.field)} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')} ${(p.keywords || []).join(' ')}`;
+}
+/* v184 — 일상 검색어 → 실제 프로필 낱말(전문 분야·태그) 별칭. 모든 낱말이 맞을 때만 그 낱말을 인정해 거짓 결과를 만들지 않는다 */
+export const SEARCH_ALIASES = {
+  전방십자인대: ['무릎', '수술'],
+  십자인대: ['무릎', '수술'],
+  acl: ['무릎', '수술'],
+  무릎수술: ['무릎', '수술'],
+  반월상연골: ['무릎', '수술'],
+  인공관절: ['무릎', '수술'],
+};
+function searchTokenHit(t, hay) {
+  if (hay.includes(t)) return true;
+  const al = SEARCH_ALIASES[t];
+  return !!(al && al.every((x) => hay.includes(x)));
 }
 export function matchPartner(p, q) {
   const tokens = String(q == null ? '' : q).toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
   if (!tokens.length) return true;
   const hay = normalizeSearch(partnerSearchText(p));
-  return tokens.every((t) => hay.includes(t));
+  return tokens.every((t) => searchTokenHit(t, hay));
+}
+/* v184 — 상세 화면 '매칭 근거': 실제 프로필 태그·전문 분야와 검색어·선택 분야가 맞는 지점만 골라 돌려준다 */
+export function partnerMatchBasis(p, q, cond) {
+  if (!p) return { field: '', label: '', tags: [], q: '', kw: [], tagHits: [] };
+  const c = normalizeCond(cond);
+  const qq = String(q == null ? '' : q).trim();
+  const toks = qq ? qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean) : [];
+  const tags = Array.isArray(p.tags) ? p.tags.slice() : [];
+  const tagHits = [];
+  const kw = [];
+  if (toks.length) {
+    tags.forEach((t) => { const nt = normalizeSearch(t); if (toks.some((x) => nt.includes(x) || x.includes(nt) || searchTokenHit(x, nt))) tagHits.push(t); });
+    (p.keywords || []).forEach((k) => { const nk = normalizeSearch(k); if (toks.some((x) => nk.includes(x) || x.includes(nk) || searchTokenHit(x, nk))) kw.push(k); });
+  }
+  const fieldHit = c !== '전체' && (p.field === c || p.fieldLabel === c);
+  return { field: p.fieldLabel || p.field || '', label: c !== '전체' ? condLabelOf(c) : '', fieldHit, tags, q: qq, kw: kw.filter((k) => !tagHits.includes(k)), tagHits };
 }
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
@@ -499,7 +538,7 @@ export const REPORT_ITEMS = [
 export const NOTICES = [
   { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
-  { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
+  { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
   { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
   { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
