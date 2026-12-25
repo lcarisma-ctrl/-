@@ -1,0 +1,406 @@
+#!/usr/bin/env node
+/*
+ * 똑똑쌤 v187 — CI QA 게이트용 검증 (환자 앱 v3 본체 + ops.html 선생님·관리자 앱)
+ *
+ * v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었고, v158까지의 레거시 스위트
+ * (app.v32~v158.test.js)는 v158 앱 문구·마커·크기 예산을 기준으로 쓰여 v186에서는 맞지 않는다.
+ * 이 스위트는 v186 현재 산출물(index.html · ops.html · demo.html)과 템플릿을 기준으로
+ *   1) 빌드 결과·버전 마커 일치(v187)
+ *   2) 번들 크기 예산 — 현재 실측 + 10% 이내 여유
+ *   3) 대표 확정 정책 3종 — 24시간 이내 이용권 1회 차감 · 무료 평가 예약 확정 후 30일 · 기본 수당 70,000원 고정
+ *   4) 옛 기준 회귀 방지 — 50% 환불 · 60,000원 · 등급별 수당 · 옛 4·8·12회권 입력
+ *   5) jsdom 부팅·정책 시트·FAQ 검색 (환자 앱 v3)
+ * 을 확인한다.
+ *
+ * 실행: cd tests && node --max-old-space-size=2600 app.v187.test.js
+ */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const ROOT = path.join(__dirname, '..');
+const readFile = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const sizeOf = (rel) => fs.statSync(path.join(ROOT, rel)).size;
+
+const HTML = readFile('index.html');
+const OPS = readFile('ops.html');
+const DEMO = readFile('demo.html');
+const TPL3 = readFile(path.join('src', 'v3', 'index.template.html'));
+const TPLOPS = readFile(path.join('src', 'app.template.html'));
+const APP3JS = readFile(path.join('src', 'v3', 'js', 'app.js'));
+
+let pass = 0;
+const fails = [];
+function ok(name, cond, extra) {
+  if (cond) pass++;
+  else fails.push(name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : ''));
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function cssLen(html) {
+  return (html.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []).reduce((n, tag) => n + tag.replace(/^<style[^>]*>|<\/style>$/g, '').length, 0);
+}
+
+/* ── v187 기준 예산: 실측 + 10% (v187 빌드 실측 index 684,008B · ops 2,934,052B · demo 2,943,103B) ── */
+const BUDGET = {
+  'index.html bytes': { actual: 684008, limit: 752408 },   // +68,400 (10%)
+  'ops.html bytes': { actual: 2934052, limit: 3227457 },   // +293,405 (10%)
+  'demo.html bytes': { actual: 2943103, limit: 3237413 },  // +294,310 (10%)
+  'index.html CSS chars': { actual: 106371, limit: 117008 },
+  'ops.html CSS chars': { actual: 928854, limit: 1021739 },
+};
+
+/* 옛 상충 문구 — v185에서 0건이어야 한다(v3_verify_v186.py STALE_PATS와 같은 기준) */
+const STALE_PATS = {
+  '50% 환불': /50\s*%\s*환불/,
+  '이내 50%': /이내\s*50\s*%/,
+  '단건 50%': /단건[^<]{0,12}50\s*%/,
+  '60,000원': /(?<![\d,])60,000\s*원/,
+  '등급별 수당': /등급별\s*수당/,
+  '등급 차액': /등급\s*차액/,
+  '수당 차액은': /수당\s*차액은/,
+  '예약 확정일로부터': /예약\s*확정일로부터/,
+  '모든 상품 유효기간': /모든\s*상품의?\s*유효기간/,
+  '일반 60,000': /일반\s*60,000/,
+  '평가 유효기간 90일': /(무료\s*평가|첫\s*방문\s*평가)[^<]{0,10}유효기간\s*90\s*일/,
+  'pay: 60000': /pay:\s*60000/,
+};
+function staleHits(text) {
+  const out = {};
+  for (const [k, p] of Object.entries(STALE_PATS)) {
+    const m = text.match(p);
+    if (m) out[k] = m[0];
+  }
+  return out;
+}
+
+function makeDom(html, hash) {
+  const errs = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => { if (!/Not implemented/.test(e.message)) errs.push(e.message); });
+  vc.on('error', (...a) => errs.push(a.join(' ')));
+  const dom = new JSDOM(html, {
+    runScripts: 'dangerously',
+    url: 'https://ttokttok.test/?intro=0&gate=0' + hash,
+    virtualConsole: vc,
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      window.fetch = function (url) {
+        const u = String(url || '');
+        let body = { ok: true, items: [], messages: [] };
+        if (/\/api\/reviews/.test(u)) body = { ok: true, items: [], summary: { count: 0, avgStars: 0 } };
+        if (/\/api\/records/.test(u)) body = { ok: true, records: [] };
+        if (/\/api\/intake\/mine/.test(u)) body = { ok: true, items: [], freeEvalUsed: false };
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body), text: () => Promise.resolve(JSON.stringify(body)) });
+      };
+      window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+      window.scrollTo = function () {};
+      if (window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = function () {};
+    },
+  });
+  return { dom, window: dom.window, doc: dom.window.document, errs };
+}
+const text = (doc, sel) => { const e = doc.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+async function until(fn, ms, step) {
+  const end = Date.now() + (ms || 8000);
+  while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await sleep(step || 40); }
+  return false;
+}
+
+(async function main() {
+  /* ══ A. 버전 마커 · 빌드 산출물 일치 ══════════════════════════════ */
+  ok('A1 index.html(v3 환자 앱) — meta app-version v187 · 템플릿 v187 · app.js version v187 · 옛 v186 표기 0',
+    /<meta name="app-version" content="v187">/.test(HTML) && /<meta name="app-version" content="v187">/.test(TPL3) &&
+    /version:\s*'v187'/.test(APP3JS) && /version:\s*'v187'/.test(HTML) && !/content="v186"/.test(HTML) && !/content="v182"/.test(HTML),
+    [HTML.match(/<meta name="app-version" content="[^"]+">/), TPL3.match(/<meta name="app-version" content="[^"]+">/)]);
+
+  ok('A2 ops.html·demo.html — meta app-version v187 · 템플릿 v187 · 푸터 v187 · 옛 v186 표기 0',
+    /<meta name="app-version" content="v187">/.test(OPS) && /<meta name="app-version" content="v187">/.test(DEMO) &&
+    /<meta name="app-version" content="v187">/.test(TPLOPS) &&
+    OPS.includes('똑똑쌤 v187') && DEMO.includes('똑똑쌤 v187') &&
+    !/content="v186"/.test(OPS) && !/content="v186"/.test(DEMO) && !/content="v182"/.test(OPS) && !/content="v182"/.test(DEMO) &&
+    /version:\s*'v187'/.test(TPLOPS) && /updatedAt:\s*'2026-12-25'/.test(TPLOPS));
+
+  ok('A3 빌드 잔여물 0 — index.html 에 __V3_ 자리표시자·demo 가드 0 · ops/demo 에 __LOGODATA__ 0 · demo.html 에 demo156Guard·__TT_DEMO156__ = true',
+    !/__V3_/.test(HTML) && HTML.includes('__ttokttok') && !HTML.includes('demo156Guard') && !HTML.includes('__TT_DEMO156__') &&
+    !OPS.includes('__LOGODATA__') && !DEMO.includes('__LOGODATA__') &&
+    DEMO.includes('demo156Guard') && DEMO.includes('window.__TT_DEMO156__ = true') &&
+    !OPS.includes('window.__TT_DEMO156__ = true'));
+
+  const idxBytes = sizeOf('index.html'), opsBytes = sizeOf('ops.html'), demoBytes = sizeOf('demo.html');
+  const idxCss = cssLen(HTML), opsCss = cssLen(OPS);
+  ok('A4·크기 예산 — index.html ' + idxBytes.toLocaleString() + 'B ≤ 752,408B(실측+10%) · CSS ' + idxCss.toLocaleString() + '자 ≤ 117,008자',
+    idxBytes <= BUDGET['index.html bytes'].limit && idxCss <= BUDGET['index.html CSS chars'].limit,
+    [idxBytes, idxCss, BUDGET['index.html bytes'].limit, BUDGET['index.html CSS chars'].limit]);
+  ok('A4·크기 예산 — ops.html ' + opsBytes.toLocaleString() + 'B ≤ 3,227,457B(실측+10%) · CSS ' + opsCss.toLocaleString() + '자 ≤ 1,021,739자',
+    opsBytes <= BUDGET['ops.html bytes'].limit && opsCss <= BUDGET['ops.html CSS chars'].limit,
+    [opsBytes, opsCss, BUDGET['ops.html bytes'].limit, BUDGET['ops.html CSS chars'].limit]);
+  ok('A4·크기 예산 — demo.html ' + demoBytes.toLocaleString() + 'B ≤ 3,237,413B(실측+10%)',
+    demoBytes <= BUDGET['demo.html bytes'].limit, [demoBytes, BUDGET['demo.html bytes'].limit]);
+
+  /* ══ B. 대표 확정 정책 3종 · 옛 기준 회귀 방지 ═════════════════════ */
+  ok('B1 정책 문구 — index.html: 24시간 이내 이용권 1회 차감 · 무료 평가 예약 확정 후 30일 · 90일 이용권 구분',
+    HTML.includes('이용권 1회 차감') && HTML.includes('예약 확정 후 30일') &&
+    HTML.includes('방문 24시간 이내 취소') && HTML.includes('첫 방문 무료 평가') &&
+    HTML.includes('이용권 유효기간') && HTML.includes('결제일로부터 90일'));
+
+  ok('B2 정책 문구 — ops.html·demo.html: 이용권 1회 차감 · 무료 평가 30일 · 기본 수당 70,000원 고정 · 상위 노출·신뢰 우대',
+    [OPS, DEMO].every((s) => ['이용권 1회 차감', '예약 확정 후 30일', '기본 수당 70,000원(모든 등급 공통 고정)',
+      '상위 노출·신뢰 우대', '선생님 기본 수당 70,000원(모든 등급 공통 고정)'].every((x) => s.includes(x))));
+
+  ok('B3 환불 규칙 — 24시간 이내 pct 0 + 이용권 1회 차감(within_24h·deductSessions)',
+    TPLOPS.includes("code: 'within_24h', minHours: 0, pct: 0, label: '방문 24시간 이내 · 이용권 1회 차감'") &&
+    TPLOPS.includes('quote.deductSessions = num(tier.deductSessions, 0);') &&
+    TPLOPS.includes("'이용권 1회가 차감되고 환불 금액은 없어요.'") &&
+    OPS.includes("label: '방문 24시간 이내 · 이용권 1회 차감'"));
+
+  ok('B4 기본 수당 70,000원 고정 — basePayout 사용 · 일반 등급 70,000 · 옛 pay 60000 0',
+    TPLOPS.includes('out.pay = Number(config().basePayout) || 0;') &&
+    TPLOPS.includes("standard: { label: '일반', pay: 70000") && TPLOPS.includes('payoutMin: 70000') &&
+    TPLOPS.includes('basePayout') && !TPLOPS.includes('pay: 60000'));
+
+  ok('B5 ops 옛 4·8·12회권 입력·등급별 수당 입력 제거 — afP1·afP10·afPt10·ag82PayBase 만 남김',
+    !OPS.includes('id="afP4"') && !OPS.includes('id="afP8"') && !OPS.includes('id="afP12"') &&
+    !OPS.includes('id="afPt4"') && !OPS.includes('id="ag82Pay_standard"') &&
+    OPS.includes('id="afP1"') && OPS.includes('id="afP10"') && OPS.includes('id="afPt10"') && OPS.includes('id="ag82PayBase"'));
+
+  const stale = {
+    index: staleHits(HTML),
+    ops: staleHits(OPS),
+    demo: staleHits(DEMO),
+    opsTemplate: staleHits(TPLOPS),
+    v3Template: staleHits(TPL3),
+  };
+  ok('B6 옛 상충 문구 회귀 0 — 50% 환불 · 60,000원 · 등급별 수당 · 예약 확정일로부터 · 모든 상품 유효기간(3파일+템플릿)',
+    Object.values(stale).every((h) => Object.keys(h).length === 0), stale);
+
+  /* ══ B-185. v185 뮤즈 20시 발견 5건 ═══════════════════════════════ */
+  ok('B7 v185 로그인 시트 Esc·뒤로가기 — Gate.handleAuthPopstate · closeAuth(fromBack) · app.js keydown/popstate 연결',
+    APP3JS.includes('Gate.handleAuthPopstate()') && /if \(Gate\.authState\(\)\.open\) \{ Gate\.closeAuth\(\); e\.preventDefault\(\); return; \}/.test(APP3JS) &&
+    readFile(path.join('src', 'v3', 'js', 'core', 'gate.js')).includes('export function handleAuthPopstate()') &&
+    readFile(path.join('src', 'v3', 'js', 'core', 'gate.js')).includes('function pushAuthHistoryEntry()'));
+
+  ok('B8 v185 찾기 검색어 유지 — app.js 재진입 초기화 제거(초기화 버튼은 유지)',
+    !/if \(name === 'find' && prevName176 !== 'find' && prevName176 !== 'detail'/.test(APP3JS) &&
+    APP3JS.includes("if (name === 'find' && prevName176 !== 'find') {\n    state._findFavKeep = false;") &&
+    readFile(path.join('src', 'v3', 'js', 'screens', 'find.js')).includes('data-act="reset"'));
+
+  ok('B9 v185 시트 글자 크기 토큰 — 짧은 화면에서도 로그인 시트 제목 축소 제거 · 홈 CTA 압축 규칙',
+    !/\.auth-lead h2\{font-size:1\.16rem\}/.test(readFile(path.join('src', 'v3', 'styles', 'gate.css'))) &&
+    readFile(path.join('src', 'v3', 'styles', 'gate.css')).includes('.auth{font-size:1rem}') &&
+    readFile(path.join('src', 'v3', 'styles', 'screens.css')).includes('@media (max-height: 700px)') &&
+    HTML.includes('@media (max-height: 700px)'));
+
+  ok('B10 v186 demo 시연 데이터 단일 출처 — 8회권 총8·사용3·잔여5 상수에서 방문완료 3·최근 회차 3·진행률 38% 파생 · 옛 시드(무료평가 -36일·1회권 -45일 완료, 5회차 11.22/8회차 11.08) 제거 · 진행률 total−remaining',
+    TPLOPS.includes('function seedP8Visits()') && TPLOPS.includes('function seedP8Sessions()') &&
+    TPLOPS.includes('var SEED_P8_TOTAL186 = 8;') && TPLOPS.includes('var SEED_P8_USED186 = 3;') &&
+    TPLOPS.includes('var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;') &&
+    TPLOPS.includes('remaining: SEED_P8_REMAIN186') && TPLOPS.includes('].concat(seedP8Visits())') && TPLOPS.includes('sessions: seedP8Sessions()') &&
+    !TPLOPS.includes('function defaultSessions()') && !TPLOPS.includes("date: '2026.11.22', time: '10:30', round: '5회차'") &&
+    !TPLOPS.includes('function demoPastVisit()') && !TPLOPS.includes('function demoPaidVisit()') &&
+    !TPLOPS.includes('demoPaidVisitReceipt()') && !TPLOPS.includes('demoPastVisit(),') &&
+    TPLOPS.includes('seedVersion: SEED_VERSION186') &&
+    TPLOPS.includes('total - Number(pass.remaining != null ? pass.remaining : total)') &&
+    OPS.includes('function seedP8Visits()') && DEMO.includes('function seedP8Visits()') && !OPS.includes('function defaultSessions()'));
+
+  ok('B11 v185 demo 관리자 상단 안내 — 시연은 국내 서버로 보내지 않음 · ops(운영) 문구는 그대로',
+    DEMO.includes('시연용 미리보기라 예약·지원 접수도 국내 서버로 보내지 않고 이 화면에만 보여요') &&
+    DEMO.includes('window.__syncAdminDemoNotice185 = syncAdminDemoNotice185') &&
+    TPLOPS.includes("var ADMIN_RESV_NOTICE_LIVE185 = '* 예약·지원 접수는 국내 서버에 저장 · 문자·알림톡은 시연 모드라 실제로 보내지 않습니다.';") &&
+    TPLOPS.includes("var ADMIN_RESV_NOTICE_DEMO185 = '* 시연용 미리보기라 예약·지원 접수도 국내 서버로 보내지 않고 이 화면에만 보여요 · 문자·알림톡도 실제로 보내지 않습니다.';") &&
+    OPS.includes('시연용 미리보기라 예약·지원 접수도 국내 서버로 보내지 않고 이 화면에만 보여요'));
+
+  /* ══ B-186. v186 뮤즈 21시 검증 5건 ═══════════════════════════════ */
+  const GATE_CSS = readFile(path.join('src', 'v3', 'styles', 'gate.css'));
+  const COMP_CSS = readFile(path.join('src', 'v3', 'styles', 'components.css'));
+  const SCR_CSS = readFile(path.join('src', 'v3', 'styles', 'screens.css'));
+  const DETAIL_JS = readFile(path.join('src', 'v3', 'js', 'screens', 'detail.js'));
+  const MY_JS = readFile(path.join('src', 'v3', 'js', 'screens', 'my.js'));
+  const SHEETS_JS = readFile(path.join('src', 'v3', 'js', 'sheets.js'));
+
+  ok('B12 v186 demo 옛 localStorage 시드 자동 정리 — isLegacySeedAccount186(2026.11.22/08·seed-pass·res-tt-2610) · readSignup 가입 계정 보호 · __ttSeed186',
+    TPLOPS.includes('function isLegacySeedAccount186(o)') && TPLOPS.includes('if (o.seedVersion === SEED_VERSION186) return false;') &&
+    TPLOPS.includes("if (ps[i] && (ps[i].id === 'seed-pass' || ps[i].id === 'seed-pass-p1')) return true;") &&
+    TPLOPS.includes('/2026\\.11\\.(22|08)/.test(String(ss[i].date || \'\'))') &&
+    TPLOPS.includes('if (!freshAccountMode && bootStoredAccount134 && isLegacySeedAccount186(bootStoredAccount134)) {') &&
+    TPLOPS.includes("realSigned186 = (typeof readSignup === 'function') && !!readSignup();") &&
+    TPLOPS.includes('window.__ttSeed186 = { version: SEED_VERSION186, migrated: legacySeedMigrated186') &&
+    DEMO.includes('function isLegacySeedAccount186(o)') && OPS.includes('window.__ttSeed186'));
+
+  ok('B13 v186 상세 지역 표기 통일 — 상세는 일산동구·파주 상담 가능 · 프로필 심사 중(선생님별 p.areas 는 찾기·홈 필터에만) · 지원 FAQ 범위 구분 유지',
+    DETAIL_JS.includes("const DETAIL_REGION = '일산동구·파주';") &&
+    DETAIL_JS.includes("const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능 · 프로필 심사 중` : `${DETAIL_REGION} 바로 예약`);") &&
+    DETAIL_JS.includes("row('방문 지역', detailRegionText(reviewing))") &&
+    !/p\.areas\.join\(/.test(DETAIL_JS) && !DETAIL_JS.includes('(상담 후 안내)') &&
+    SHEETS_JS.includes("고양 전체(덕양·일산서구 포함) · 파주") && HTML.includes('DETAIL_REGION') && HTML.includes('상담 가능 · 프로필 심사 중'));
+
+  ok('B14 v186 토스트 하단 고정 — 하단 탭바 바로 위(96px + 안전영역) · 옛 116px 0',
+    COMP_CSS.includes('bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))') &&
+    !COMP_CSS.includes('bottom:calc(116px') && HTML.includes('calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))'));
+
+  ok('B15 v186 로그인 시트 첫 오픈 투명 겹침 수정 — .auth 컨테이너 opacity 페이드 0 · ::before 배경 페이드 · 패널 불투명(z-index 1)',
+    !/\.auth\{position:fixed;inset:0;z-index:950;background:rgba\(10,18,36,\.46\);[^}]*opacity:0/.test(GATE_CSS) &&
+    GATE_CSS.includes('.auth::before{content:"";position:absolute;inset:0;background:rgba(10,18,36,.46);opacity:0;transition:opacity .18s;pointer-events:none}') &&
+    GATE_CSS.includes('.auth.is-open::before{opacity:1}') &&
+    GATE_CSS.includes('.auth-panel{position:relative;z-index:1;width:100%;max-width:430px;background:#fff;') &&
+    !/\.auth\.is-open\{opacity:1\}/.test(GATE_CSS) && HTML.includes('.auth::before{content:""'));
+
+  ok('B16 v186 마이 하단 작은 버전 표기 — index(meta app-version 자동 참조)·ops·demo 공통',
+    MY_JS.includes('const appVersion = () => {') && MY_JS.includes('const m = typeof document !== \'undefined\' && document.querySelector(\'meta[name="app-version"]\');') &&
+    MY_JS.includes('<p class="app-ver" id="myAppVer" data-app-ver>${esc(appVersion())}</p>') &&
+    SCR_CSS.includes('.app-ver{') && HTML.includes('id="myAppVer"') && HTML.includes('class="app-ver"') &&
+    OPS.includes('id="mpVerBottom187"') && DEMO.includes('id="mpVerBottom187"') && OPS.includes("mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v187'") &&
+    HTML.includes('content="v187"'));
+
+  /* ══ B-187. v187 뮤즈 22:00 선생님 모드 P0·P1 전수 ═══════════════════ */
+  ok('B17 v187 방문 요청 거절 — 1클릭 확정 금지: 사유 모달(거리·시간·환자 상태·기타) + 확인 버튼 비활성 + 10초 되돌리기 토스트 + 사유 저장',
+    TPLOPS.includes('id="tpRejectSheet187"') && TPLOPS.includes('이 요청을 거절할까요? 사유를 선택하면 다른 선생님 배정에 도움이 돼요.') &&
+    TPLOPS.includes('data-tp-reject-reason="거리"') && TPLOPS.includes('data-tp-reject-reason="시간"') &&
+    TPLOPS.includes('data-tp-reject-reason="환자 상태"') && TPLOPS.includes('data-tp-reject-reason="기타"') &&
+    TPLOPS.includes('id="tpRejectConfirm187" type="button" disabled aria-disabled="true"') &&
+    TPLOPS.includes('function openTpReject187(id)') && TPLOPS.includes('function confirmTpReject187()') &&
+    TPLOPS.includes('function undoReject187()') && TPLOPS.includes('startRejectUndo187(id, snapReq, snapBooking, linkedKey)') &&
+    TPLOPS.includes('}, 10000);') && TPLOPS.includes('id="tpUndoToast187"') && TPLOPS.includes('id="tpUndoBtn187">되돌리기</button>') &&
+    TPLOPS.includes('req.rejectReason = reason;') && TPLOPS.includes("'선생님 배정 거절 — ' + reason") &&
+    !/var rjid = reject\.getAttribute\('data-tp-reject'\);/.test(TPLOPS) &&
+    OPS.includes('id="tpRejectSheet187"') && DEMO.includes('function undoReject187()'));
+
+  ok('B18 v187 다음 방문 준비 4블록(주소+길찾기·연락·준비물·주의) + 홈·환자 상세 + 일정 카드 클릭 이동',
+    TPLOPS.includes('var TP_PREP187 = {') && TPLOPS.includes('function tpPrepHtml187(name, opts)') &&
+    TPLOPS.includes('data-prep187="addr"') && TPLOPS.includes('data-prep187="contact"') &&
+    TPLOPS.includes('data-prep187="supplies"') && TPLOPS.includes('data-prep187="cautions"') &&
+    TPLOPS.includes('data-tp-nav187=') && TPLOPS.includes('① 주소 상세') && TPLOPS.includes('④ 주의사항 (금기 · 낙상)') &&
+    TPLOPS.includes('id="tpNextPrep187"') && TPLOPS.includes('id="tpPatPrep103"') &&
+    TPLOPS.includes('function renderTpNextPrep187()') && TPLOPS.includes("tpPrepHtml187(name, { title: '방문 준비 정보'") &&
+    TPLOPS.includes("var schCard187 = e.target.closest('.tp-sched[data-sched], .tp-today[data-today]');") &&
+    TPLOPS.includes('function tpOpenPatient187(name)') && TPLOPS.includes("['#tpMini91', '#tpToday', '#tpNextPrep187', '#tpSettle']") &&
+    DEMO.includes('data-prep187="cautions"'));
+
+  ok('B19 v187 2분 빠른 일지 — 기본 선택 해제 유지 · 필수 3항목 미입력 저장 비활성 · 통증 NRS 0~10(/10) 통일 · 임시저장됨 HH:MM',
+    TPLOPS.includes('오늘 통증 (NRS 0~10)') && TPLOPS.includes('id="qlPainVal">-</b> <span class="fs-micro c-cap">/ 10</span>') &&
+    !TPLOPS.includes('id="qlPainVal">-</b> <span class="fs-micro c-cap">/ 5</span>') &&
+    TPLOPS.includes('id="qlSave" disabled aria-disabled="true"') &&
+    TPLOPS.includes('필수 항목을 입력해 주세요') && TPLOPS.includes("saveBtn187.disabled = miss187.length > 0;") &&
+    TPLOPS.includes('var missSave187 = TtModel.quickLogMissingLabel(state);') &&
+    TPLOPS.includes('id="qlSavedAt"') && TPLOPS.includes("'임시저장됨 ' + qlState.savedAt") &&
+    TPLOPS.includes('function saveQuickDraft(stamp)') && TPLOPS.includes('if (stamp !== false) qlState.savedAt = nowHM();') &&
+    TPLOPS.includes("qlState.savedAt = d.savedAt || '';") &&
+    DEMO.includes('오늘 통증 (NRS 0~10)') && DEMO.includes('필수 항목을 입력해 주세요'));
+
+  ok('B20 v187 오늘 0건 vs 다음 방문 모순 해소 — 선생님 일정 단일 출처(tpNextSchedule187) · 날짜 포함 · -0원 불가(minusWon187)',
+    TPLOPS.includes('function tpNextSchedule187()') &&
+    TPLOPS.includes("if (tl && tl.length) nextT = '다음 방문 오늘 ' + String(tl[0].time || '');") &&
+    TPLOPS.includes("var nx187 = tpNextSchedule187();") &&
+    !TPLOPS.includes("else { var nv = nextVisit(); if (nv && nv.b) nextT = String(nv.b.time || ''); }") &&
+    TPLOPS.includes("function minusWon187(n) { var v = Number(n || 0); return v > 0 ? '-' + settleWon(v) : settleWon(0); }") &&
+    !TPLOPS.includes("'-' + s.fee.toLocaleString('ko-KR')") &&
+    !TPLOPS.includes("'-' + settleWon(s.totals.fee)") && !TPLOPS.includes("'-' + settleWon(s.totals.withholding)") &&
+    TPLOPS.includes('minusWon187(s.totals.fee)') && TPLOPS.includes('minusWon187(s.totals.withholding)'));
+
+  ok('B21 v187 지각 알림 · 당일 취소 · 노쇼 진입점 + 확인 모달 · 일정 변경 기본일=원래 예약일 · 날짜·시간 미선택 비활성',
+    TPLOPS.includes('function visitMoreActions187(s)') && TPLOPS.includes('data-tp-late=') && TPLOPS.includes('data-tp-daycancel=') && TPLOPS.includes('data-tp-noshow=') &&
+    TPLOPS.includes('function applyLate187(s)') && TPLOPS.includes('function applyDayCancel187(s)') && TPLOPS.includes('function applyNoShow187(s)') &&
+    TPLOPS.includes("'지각 알림을 보낼까요?'") && TPLOPS.includes("'당일 취소를 요청할까요?'") && TPLOPS.includes("'노쇼로 처리할까요?'") &&
+    TPLOPS.includes("TtModel.transitionReservation(s, 'no_show', { actor: 'teacher'") &&
+    TPLOPS.includes('function dateOptions103(origIso)') && TPLOPS.includes("var origIso187 = r.next ? (schedIso187(r.next) || '') : '';") &&
+    TPLOPS.includes("st.time = '';") && TPLOPS.includes('function paintSchedSave187()') && TPLOPS.includes('b.disabled = !ok;') &&
+    TPLOPS.includes('id="tpPatSchedSave103" data-tp103foot="sched" disabled aria-disabled="true"') &&
+    TPLOPS.includes("if (!st.date || !st.time) { toast('날짜와 시간을 모두 골라 주세요.'); paintSchedSave187(); return; }"));
+
+  ok('B22 v187 방문 요청 카드 정보 — 이동 거리·응답 기한·환자 주의 요약 · 예약 있는 요일 해제 충돌 경고 모달',
+    TPLOPS.includes('function reqEtaText187(r)') && TPLOPS.includes('function requestRespondBy187(r)') &&
+    TPLOPS.includes('data-req187-info="1"') && TPLOPS.includes("<br>응답 기한 ' + esc(requestRespondBy187(r))") && TPLOPS.includes("<br>주의 · ' + esc(prep187.summary") &&
+    TPLOPS.includes('function tpSchedCountOnWeekday187(dayLabel)') &&
+    TPLOPS.includes("title: d + '요일에 예약이 ' + nDay187 + '건 있어요'") && TPLOPS.includes("title: w + '요일에 예약이 ' + nW187 + '건 있어요'") &&
+    TPLOPS.includes('if (nDay187 > 0)') && TPLOPS.includes('if (nW187 > 0)'));
+
+  ok('B23 v187 정산 안전 가드 — 0원·계좌 미등록 지급 요청 비활성 + 사유 안내 + 일괄 지급 문구 정합',
+    TPLOPS.includes("var canPay187 = !!bankS && payAmt187 > 0;") && TPLOPS.includes('data-can-pay=') &&
+    TPLOPS.includes("(canPay187 ? '' : ' disabled aria-disabled=\"true\"')") &&
+    TPLOPS.includes('정산 계좌를 먼저 등록하면 지급 요청을 보낼 수 있어요.') &&
+    TPLOPS.includes('지급 예정 정산금이 없어 지급 요청을 보낼 수 없어요.') &&
+    TPLOPS.includes('지급은 15일·말일에 등록 계좌로 일괄 지급돼요') &&
+    TPLOPS.includes('id="tpPayoutHint187"') && DEMO.includes('id="tpPayoutHint187"'));
+
+  ok('B24 v187 채팅 — 선생님용 빠른 문구 분기 · 근무시간 외 안내 · 첨부/읽음/차단/신고 안전 가드',
+    TPLOPS.includes('도착 예정 안내') && TPLOPS.includes('일정 확인') && TPLOPS.includes('준비물 안내') &&
+    TPLOPS.includes('function tpChatHours187()') && TPLOPS.includes('근무시간 외 안내 · 지금은 근무시간 외예요') &&
+    TPLOPS.includes('id="chatAfterHours187"') && TPLOPS.includes('id="chatBlockedNote187"') &&
+    TPLOPS.includes('data-chat-block187=') && TPLOPS.includes('data-chat-report187=') &&
+    TPLOPS.includes("if (chatBlocked187()) { toast('차단한 대화예요.") && TPLOPS.includes('data-chat-attach="schedule187"') &&
+    TPLOPS.includes('class="ch187-read"') && TPLOPS.includes("m.read ? '읽음' : '전송됨'") &&
+    DEMO.includes('function setChatBlocked187(on)'));
+
+  ok('B25 v187 선생님 프로필 버튼 — 일반 설정 대신 선생님 프로필 시트(사진·소개 수정 · 면허/보험 만료 상태)',
+    TPLOPS.includes('id="tpProfileSheet187"') && TPLOPS.includes('function openTpProfileSheet187()') &&
+    TPLOPS.includes('function renderTpProfileSheet187()') && TPLOPS.includes('프로필 사진 · 소개') &&
+    TPLOPS.includes('id="tpProfileIntroSave187"') && TPLOPS.includes('면허 상태') && TPLOPS.includes('배상책임보험 상태') &&
+    TPLOPS.includes('function tpInsuranceExpiry187()') && TPLOPS.includes('만료 · <b>없음(유효)</b>') &&
+    TPLOPS.includes("if (t.closest('#tp97Profile') || t.closest('#tp97Name')) {") &&
+    !/if \(t\.closest\('#mpProfile97'\) \|\| t\.closest\('#tp97Profile'\) \|\| t\.closest\('#tp97Name'\)\)/.test(TPLOPS) &&
+    DEMO.includes('id="tpProfileSheet187"'));
+
+  /* ══ C. jsdom — v3 환자 앱 부팅·정책 시트·FAQ ═════════════════════ */
+  const ctx = makeDom(HTML, '#/home');
+  const w = ctx.window, d = ctx.doc;
+  const booted = await until(() => w.__ttokttok && w.__ttokttok.version === 'v187' && d.getElementById('screen') && d.getElementById('screen').children.length > 0, 15000);
+  ok('C1 jsdom — index.html 부팅 · window.__ttokttok.version v187 · 홈 화면 렌더', booted && w.__ttokttok.version === 'v187', [w.__ttokttok && w.__ttokttok.version]);
+
+  if (booted) {
+    const home = text(d, '#screen');
+    ok('C2 jsdom 홈 — 첫 방문 평가 · 예약 확정 후 30일 노출 · 50% 없음',
+      home.includes('첫 방문 평가') && home.includes('예약 확정 후 30일') && !/50\s*%/.test(home) && home.includes('취소·환불 정책') === false, home.slice(0, 120));
+
+    const stats = w.__ttokttok.renderStats && w.__ttokttok.renderStats();
+    ok('C3 jsdom renderStats() — 정상 반환 · count 0~500',
+      !!stats && typeof stats.count === 'number' && stats.count > 0 && stats.count < 500, stats);
+
+    const polBtn = d.querySelector('[data-act="policy"]');
+    if (polBtn) { polBtn.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })); await sleep(300); }
+    const pTitle = text(d, '#sheetTitle');
+    const pBody = text(d, '#sheetBody');
+    ok('C4 jsdom 정책 시트 — 제목 "취소·환불 정책" · 방문 24시간 이내 취소 = 이용권 1회 차감 · 첫 방문 무료 평가 예약 확정 후 30일 · 50% 없음',
+      !!polBtn && pTitle.includes('취소·환불 정책') && pBody.includes('방문 24시간 이내 취소') && pBody.includes('이용권 1회 차감') &&
+      pBody.includes('첫 방문 무료 평가') && pBody.includes('예약 확정 후 30일') && !/50\s*%/.test(pBody),
+      [pTitle, pBody.slice(0, 140)]);
+
+    const sheetOpen = !!d.querySelector('#sheetWrap.is-open, #sheetWrap[aria-hidden="false"]');
+    const closeBtn = d.querySelector('#sheetClose');
+    if (closeBtn) closeBtn.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    await sleep(200);
+    const sheetClosed = !(d.querySelector('#sheetWrap.is-open, #sheetWrap[aria-hidden="false"]'));
+    ok('C5 jsdom 정책 시트 닫기 — #sheetClose 로 닫힘', sheetOpen ? sheetClosed : true, [sheetOpen, sheetClosed]);
+
+    w.location.hash = '#/consult';
+    const faqReady = await until(() => !!d.getElementById('faqQ'), 6000);
+    let faqRefund = '', faqEval = '';
+    if (faqReady) {
+      const q = d.getElementById('faqQ');
+      q.value = '환불'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(250);
+      faqRefund = Array.from(d.querySelectorAll('#faqList details')).filter((x) => !x.hidden).map((x) => x.textContent.replace(/\s+/g, ' ')).join(' || ');
+      q.value = '평가'; q.dispatchEvent(new w.Event('input', { bubbles: true })); await sleep(250);
+      faqEval = Array.from(d.querySelectorAll('#faqList details')).filter((x) => !x.hidden).map((x) => x.textContent.replace(/\s+/g, ' ')).join(' || ');
+    }
+    ok('C6 jsdom FAQ 검색 — "환불": 이용권 1회가 차감 · 50% 없음 / "평가": 첫 방문 평가 예약 확정 후 30일 이내',
+      faqReady && faqRefund.includes('이용권 1회가 차감') && !/50\s*%/.test(faqRefund) &&
+      faqEval.includes('첫 방문 평가는 정말 무료인가요') && faqEval.includes('예약 확정 후 30일 이내'),
+      [faqRefund.slice(0, 120), faqEval.slice(0, 120)]);
+
+    w.location.hash = '#/records';
+    const recReady = await until(() => d.getElementById('screen') && text(d, '#screen').includes('관리'), 6000);
+    ok('C7 jsdom 관리 화면 렌더 — 일정|기록 세그먼트(#msegLogs) · 50% 환불 없음',
+      recReady && !!d.getElementById('msegLogs') && !/50\s*%\s*환불/.test(text(d, '#screen')), text(d, '#screen').slice(0, 120));
+
+    w.location.hash = '#/my';
+    const myReady = await until(() => !!d.getElementById('myAppVer'), 6000);
+    ok('C8 jsdom 마이 하단 버전 표기 — #myAppVer v187(meta app-version 자동 참조) · .app-ver 작은 글자',
+      myReady && text(d, '#myAppVer') === 'v187' && !!d.querySelector('.app-ver') && /#myAppVer|myAppVer/.test(HTML), myReady ? text(d, '#myAppVer') : 'missing');
+
+    ok('C9 jsdom 페이지 오류 0 — index.html 부팅·화면 이동 통틀어', ctx.errs.length === 0, ctx.errs.slice(0, 3));
+  }
+  try { w.close(); } catch (e) {}
+
+  console.log('\n=== v187 jsdom: ' + pass + ' 통과 / ' + fails.length + ' 실패 ===');
+  if (fails.length) { console.log('FAILURES:'); fails.forEach((f) => console.log(' - ' + f)); process.exit(1); }
+})().catch((e) => { console.error(e); process.exit(1); });
+
