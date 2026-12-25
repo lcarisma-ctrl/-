@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v187 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v188 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
 v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물과 맞지 않으므로 CI 게이트에서 뺐다.
 (레거시 스크립트·스위트 파일은 기록용으로 저장소에 그대로 둔다.)
 
-v187 CI 게이트 단계:
+v188 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v187.test.js — 버전 마커 · 크기 예산(실측+10%) · 핵심 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ · v187 선생님 모드 정적 검사
-  verify    v3_verify_v187.py — Playwright(Chromium): 정책 3종 · v187 선생님 모드 P0·P1 전수 클릭 검증(390/360px 콘솔 오류 0) · ops/demo 옛 문구 0
+  jsdom     app.v188.test.js — 버전 마커 · 크기 예산(실측+10%) · 핵심 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ · v188 관리자 모드 P0·P1 + v187 선생님 모드 정적 검사
+  verify    v3_verify_v188.py — Playwright(Chromium): 정책 3종 · v188 관리자 모드 P0·P1 + v187 선생님 모드 P0·P1 전수 클릭 검증(390/360px 콘솔 오류 0) · ops/demo 옛 문구 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
   python3 tests/qa_gate.py --only build     # 빌드만
-  python3 tests/qa_gate.py --only jsdom     # jsdom(v187)만
+  python3 tests/qa_gate.py --only jsdom     # jsdom(v188)만
   python3 tests/qa_gate.py --only verify    # 브라우저 검증만
   python3 tests/qa_gate.py --list           # 단계 목록
 """
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v187"
-JSDOM_SUITES = ["app.v187.test.js"]
-VERIFY_SCRIPT = "v3_verify_v187.py"
+EXPECTED_VERSION = "v188"
+JSDOM_SUITES = ["app.v188.test.js"]
+VERIFY_SCRIPT = "v3_verify_v188.py"
 
 steps_order = ["build", "jsdom", "verify"]
 
@@ -95,7 +95,7 @@ def step_build():
 
 
 def step_jsdom():
-    """jsdom — v187 기준 스위트(app.v187.test.js)를 실행한다. 실패하면 출력을 그대로 보여 준다."""
+    """jsdom — v187 기준 스위트(app.v188.test.js)를 실행한다. 실패하면 출력을 그대로 보여 준다."""
     node = node_bin()
     if not node:
         print("  ✗ node 실행 파일을 찾지 못했습니다 (NODE_BIN 환경변수로 지정)")
@@ -117,7 +117,7 @@ def step_jsdom():
 
 
 def step_verify():
-    """브라우저 검증 — v3_verify_v187.py (Playwright Chromium, 로컬 HTTP 서버·API 응답은 mock)."""
+    """브라우저 검증 — v3_verify_v188.py (Playwright Chromium, 로컬 HTTP 서버·API 응답은 mock)."""
     return run([sys.executable, VERIFY_SCRIPT], cwd=HERE, label=VERIFY_SCRIPT)
 
 
