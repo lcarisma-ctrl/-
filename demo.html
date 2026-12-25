@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v188">
+<meta name="app-version" content="v189">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1693,7 +1693,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v188</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v189</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1707,7 +1707,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v188</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v189</p>
     </section>
 
     
@@ -5031,7 +5031,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v188 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v189 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5292,7 +5292,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v188', updatedAt: '2026-12-25', visitMinutes: 60,
+      version: 'v189', updatedAt: '2026-12-26', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5370,7 +5370,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v188'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v189'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -29857,7 +29857,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var dSch = findSch187(dcBtn.getAttribute('data-tp-daycancel'));
       if (dSch) {
         var cfDc = window.__ttConfirm98;
-        if (cfDc && cfDc.ask) cfDc.ask({ title: '당일 취소를 요청할까요?', desc: '방문 24시간 이내 취소는 이용권 1회 차감 기준이에요. 요청을 남기면 운영팀이 고객 확인 후 취소를 처리해요.', ok: '당일 취소 요청', danger: true, onOk: function () { applyDayCancel187(dSch); } });
+        if (cfDc && cfDc.ask) cfDc.ask({ title: '당일 취소를 요청할까요?', desc: '24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 요청을 남기면 운영팀이 고객 확인 후 취소를 처리해요.', ok: '당일 취소 요청', danger: true, onOk: function () { applyDayCancel187(dSch); } });
       }
       return;
     }
@@ -34868,7 +34868,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     { key: 'emergency', required: true, title: '응급 상황 조치',
       body: '가슴 통증·호흡 곤란·의식 저하·낙상처럼 위험한 상황이면 운동을 멈추고 119에 먼저 연락합니다. 고객 연락처로 바로 알립니다.' },
     { key: 'cancel', required: true, title: '취소·변경 규정',
-      body: '방문 24시간 전까지 무료 취소·변경, 그 이후와 노쇼는 이용권 1회가 차감됩니다. 선생님·센터 사정이면 전액 환불 또는 대체 배정합니다.' },
+      body: '방문 24시간 전까지 무료 취소·변경, 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님·센터 사정이면 전액 환불 또는 대체 배정합니다.' },
     { key: 'photo', required: false, title: '사진 촬영·활용', optional: true,
       body: '운동 부위·자세 확인을 위해 방문 일지에 사진 1장을 남길 수 있습니다. 얼굴·집 안 내부가 나오지 않게 찍고, 고객과 담당 선생님만 봅니다.' },
     { key: 'sensitive', required: false, title: '민감정보(건강·기능 상태) 처리', optional: true,
@@ -41387,7 +41387,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v188';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v189';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 

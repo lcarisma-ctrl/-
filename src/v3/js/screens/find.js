@@ -79,10 +79,10 @@ function card(p, ctx, twoCol, q) {
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
-      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:92px;height:116px;border-radius:16px"'}>${bustSVG()}</span></span>
+      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:72px;height:72px;border-radius:20px"'}>${bustSVG()}</span></span>
       <div class="who">
         <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
-        <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
+        <div class="field"><b>${p.fieldLabel}</b><br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
         ${why}
@@ -93,7 +93,9 @@ function card(p, ctx, twoCol, q) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>
+      ${reviewing
+    ? `<span class="next"><span class="status-pill-review">심사 중 · 상담으로 먼저 문의하기</span>${dist !== null ? `<span class="nx-t" style="font-weight:600">약 ${dist.toFixed(1)}km</span>` : ''}</span>`
+    : `<span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>`}
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -182,6 +184,12 @@ export function html(ctx) {
       + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
 
+  /* v189 — '심사 중' 반복 정리: 안내는 화면 위쪽 한 문장으로, 카드에는 하단 앰버 배지 한 곳만 */
+  const allReviewing = !ctx.hasBookable();
+  const topNotice = allReviewing
+    ? '<p class="notice find-review-notice" id="findReviewNotice" style="margin:2px 0 10px">지금은 심사 중인 선생님만 있어요. 상담으로 문의하시면 심사 완료 후 우선 안내드려요.</p>'
+    : '';
+
   return `
   <div class="topbar">
     <span class="ttl">선생님 찾기</span>
@@ -199,6 +207,7 @@ export function html(ctx) {
     <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
+    ${topNotice}
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
@@ -209,7 +218,7 @@ export function html(ctx) {
     ${listHTML}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
-      : '지금 있는 선생님은 모두 프로필 심사 중이라 예약·결제 없이 상담만 가능해요. 상담 탭에서 문의를 남겨 주세요. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하면 열리는 즉시 알려드립니다.'}</p>
+      : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
   </div>`;
 }
 

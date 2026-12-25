@@ -1,17 +1,21 @@
 /* 똑똑쌤 v3 — 화면별 스타일 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
 /* ---------- home ---------- */
-.home-head{display:flex;align-items:center;gap:8px;padding:16px 20px 2px}
+.home-head{display:flex;align-items:center;gap:8px;padding:10px 20px 2px}
 .logo{font-size:1.375rem;font-weight:800;letter-spacing:-.045em;color:var(--navy);margin:0}
 .logo i{font-style:normal;color:var(--blue)}
-.loc-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem;font-weight:700;color:var(--sub);
-  background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px}
+/* v189 — P1 지역 칩: 높이 36 · radius 999 · 터치영역은 ::before 로 44px 확보(시각 높이는 36 유지) */
+.loc-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.875rem;font-weight:700;color:var(--sub);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 12px;height:36px;min-height:36px;white-space:nowrap;position:relative}
+.loc-pill::before{content:'';position:absolute;inset:-4px -4px;border-radius:999px}
 .loc-pill svg{width:14px;height:14px;color:var(--blue-d)}
-.hello{padding:20px 20px 0}
-.hello h1{font-size:1.6875rem;line-height:1.42;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
+.hello{padding:16px 20px 0}
+.hello h1{font-size:1.6875rem;line-height:1.32;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
+/* v189 — 아주 크게 홈 헤드라인 상한 30px */
+html[data-font-scale="lg"] .hello h1{font-size:30px}
 .hello h1 em{font-style:normal;color:var(--blue)}
-.hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
-/* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
-.hero-carousel{margin:22px 20px 0}
+.hello p{margin:8px 0 0;font-size:0.9375rem;line-height:1.55;color:var(--sub);word-break:keep-all}
+/* v189 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기. 프로모 카드는 신뢰 바 아래로 */
+.hero-carousel{margin:14px 20px 0}
 /* v171 — 히어로 손가락 스와이프: 가로·세로 모두 허용(pan-x pan-y) · 이미지 드래그/선택/롱프레스가 스와이프를 삼키지 않게 */
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
 .hero-track::-webkit-scrollbar{display:none}
@@ -23,7 +27,7 @@
 .hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
 .hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
 .hero-dot.is-on::after{width:22px;background:var(--blue)}
-.hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top;background:#DCE4EE}
+.hero-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;background:#DCE4EE}
 /* v173 — 히어로 로딩 중 빈(검은) 영역이 보이지 않게: 밝은 브랜드 배경 + 바닥 그라데이션을 약간 풀어 사진이 보이게 */
 .hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.76) 24%,rgba(10,22,48,.58) 40%,rgba(10,22,48,.32) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
 .hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
@@ -37,14 +41,15 @@
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
 .hero-price .was{font-size:0.875rem;color:#b9cbe8;text-decoration:line-through}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
-  border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.trust div{padding:16px 8px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+/* v189 — P2 신뢰 바: 높이 64 · radius 16 · 면허 검증 / 배상책임보험 / 100% 환불(24시간 전) */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 20px 0;background:#fff;border:1px solid var(--line2);
+  border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-height:64px}
+.trust div{padding:8px 6px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .trust div+div{border-left:1px solid var(--line2)}
-.trust svg{width:22px;height:22px;color:var(--blue-d);margin:0 auto 8px;display:block}
-/* v171 — 신뢰 바 제목 14px/700 · 설명 12.5px · 세 칸 같은 기준선에 맞춤 */
-.trust b{display:block;font-size:0.875rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
-.trust span{font-size:0.78125rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
+.trust svg{width:16px;height:16px;color:var(--blue-d);margin:0 auto 3px;display:block}
+/* v189 — 신뢰 바 제목 13px/700 · 설명 11px · 한 줄씩 */
+.trust b{display:block;font-size:0.8125rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:1px;word-break:keep-all;color:var(--navy)}
+.trust span{font-size:0.6875rem;color:var(--faint);line-height:1.3;display:block;word-break:keep-all}
 .cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cond{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 6px 15px;text-align:center;
   box-shadow:var(--shadow);transition:transform .15s var(--ease),border-color .15s;min-height:104px}
@@ -113,9 +118,11 @@
 .search:focus-within{border-color:var(--blue)}
 .search svg{width:20px;height:20px;color:var(--faint);flex:none}
 .search input{flex:1;border:0;outline:0;background:none;font-size:0.9688rem;min-width:0;min-height:52px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;
+  /* v189 — 마지막 칩이 잘릴 때 오른쪽 24px 페이드로 스크롤 가능함을 표시 */
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
 .chips::-webkit-scrollbar{display:none}
-.chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible}
+.chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .consent-row{display:flex;align-items:center;gap:8px;margin-top:10px}
 .consent-row .btn{flex:1;min-width:0;width:auto;margin:0}
 .consent-row .badge{flex:none}
@@ -140,6 +147,8 @@
 .tcard .ph{position:relative;flex:none}
 .tcard .ph img{width:92px;height:116px;border-radius:16px;object-fit:cover;object-position:center 14%}
 .tcard .who{flex:1;min-width:0}
+.tcard .status-pill-review{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem;font-weight:600;line-height:1.3;color:var(--amber-ink);background:var(--amber-bg);border-radius:999px;padding:6px 10px;word-break:keep-all}
+.tcard .next .status-pill-review i{display:none}
 .tcard .name{display:flex;align-items:center;gap:7px;font-size:1.125rem;font-weight:800;color:var(--navy);flex-wrap:wrap}
 .tcard .field{font-size:0.8438rem;color:var(--sub);margin-top:5px;line-height:1.55;word-break:keep-all}
 .tcard .field b{color:var(--ink)}
@@ -158,7 +167,7 @@
 .tcard .next i{width:7px;height:7px;border-radius:50%;background:var(--green);font-style:normal;flex:none}
 .tcard .next .nx-t{min-width:0}
 .tcard .next.wait{color:var(--coral-ink)}.tcard .next.wait i{background:var(--coral)}
-.tcard .price{font-size:1.0312rem;font-weight:800;color:var(--navy);text-align:right;flex:none;white-space:nowrap}
+.tcard .price{font-size:1rem;font-weight:800;color:var(--navy);text-align:right;flex:none;white-space:nowrap}
 .tcard .price small{font-size:0.78125rem;color:var(--faint);font-weight:600;white-space:nowrap}
 .empty-box{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:44px 26px;text-align:center;box-shadow:var(--shadow)}
 .empty-box h3{font-size:1.125rem;margin:0 0 9px;font-weight:800;color:var(--navy)}
@@ -176,12 +185,12 @@
 .detail-photo .cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
 .detail-photo .cap h2{font-size:1.8125rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
 .detail-photo .cap p{margin:0;font-size:0.9062rem;color:#dbe9fd;line-height:1.58;word-break:keep-all}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
-  border-radius:20px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
-.stat-row div{padding:17px 6px 15px}
-.stat-row div+div{border-left:1px solid var(--line2)}
-.stat-row b{display:block;font-size:1.125rem;font-weight:800;color:var(--navy);margin-bottom:3px}
-.stat-row span{font-size:0.78125rem;color:var(--faint);font-weight:600}
+/* v189 — 상세 가격 3칸(뮤즈): 간격 8px · 높이 72px · radius 16px · 라벨 12px/600 · 값 17px/800 */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 20px 0;text-align:center}
+.stat-row>div{min-height:72px;background:#fff;border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);
+  padding:12px 4px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stat-row b{display:block;font-size:1.0625rem;font-weight:800;line-height:1.25;color:var(--navy);white-space:nowrap}
+.stat-row span{font-size:0.75rem;font-weight:600;line-height:1.3;color:var(--sub2);display:block;word-break:keep-all}
 .detail-intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
 .cred{display:flex;gap:14px;padding:17px 19px;border-bottom:1px solid var(--line2)}
@@ -245,7 +254,7 @@
 .plan[aria-pressed="true"] .check svg,.agree[aria-pressed="true"] .check svg{opacity:1}
 .date-row{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 8px;margin:0 -20px;scrollbar-width:none}
 .date-row::-webkit-scrollbar{display:none}
-.date-pick{flex:0 0 62px;background:var(--m-bg);border:1.5px solid transparent;border-radius:16px;padding:13px 2px;text-align:center;transition:all .16s;min-height:78px}
+.date-pick{flex:0 0 56px;background:var(--m-bg);border:1.5px solid transparent;border-radius:16px;padding:10px 2px;text-align:center;transition:all .16s;min-height:64px}
 .date-pick span{display:block;font-size:0.7812rem;color:var(--sub);font-weight:600}
 .date-pick b{display:block;font-size:1.1875rem;margin:3px 0;color:var(--navy)}
 .date-pick .avail{display:block;font-size:0.75rem;font-weight:700;color:var(--green)}
@@ -262,7 +271,7 @@
 .date-pick.off.sun b,.date-pick.off.sat b,
 .date-pick:disabled.sun b,.date-pick:disabled.sat b{color:var(--date-off-ink)}
 .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.time-pick{background:var(--m-bg);border:1.5px solid transparent;border-radius:14px;min-height:53px;
+.time-pick{background:var(--m-bg);border:1.5px solid transparent;border-radius:12px;min-height:44px;
   font-size:0.9062rem;font-weight:700;color:var(--navy);transition:all .16s}
 .time-pick[aria-pressed="true"]{background:var(--blue-d);color:#fff}
 .time-pick:disabled{background:var(--date-off-bg);color:var(--date-off-ink);text-decoration:line-through;cursor:not-allowed}
@@ -299,16 +308,17 @@
 .done-card{width:100%;text-align:left;margin-bottom:14px}
 
 /* ---------- my ---------- */
-.profile{background:var(--navy);color:#fff;border-radius:24px;padding:25px 23px;box-shadow:var(--shadow-lg);margin:8px 20px 0}
+/* v189 — P7 지갑: 다크 카드 #14213D→#1B64DA · radius 24 · padding 20 · 라벨 12px · 값 20px/800 */
+.profile{background:linear-gradient(135deg,#14213D 0%,#1B64DA 100%);color:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-lg);margin:8px 20px 0}
 .profile .row1{display:flex;align-items:center;gap:15px}
 .profile .avatar{width:58px;height:58px;border-radius:19px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
 .profile .avatar svg{width:28px;height:28px;color:#9cc4ff}
 .profile h2{font-size:1.375rem;margin:0 0 4px;font-weight:800}
 .profile p{margin:0;color:#b9cbe8;font-size:0.8438rem;line-height:1.58;word-break:keep-all}
-.profile .wallet{display:flex;gap:9px;margin-top:20px}
-.profile .wallet > div,.profile .wallet > button{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 15px;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
-.profile .wallet span{display:block;font-size:0.78125rem;color:#a9c6f5;font-weight:700;margin-bottom:5px}
-.profile .wallet b{display:block;font-size:1.0625rem;font-weight:800;white-space:nowrap;color:#fff}
+.profile .wallet{display:flex;gap:8px;margin-top:16px}
+.profile .wallet > div,.profile .wallet > button{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 12px;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.profile .wallet span{display:block;font-size:0.75rem;color:#c5d8f7;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.profile .wallet b{display:block;font-size:min(1.25rem,20px);font-weight:800;white-space:nowrap;color:#fff}
 .profile .wallet b small{font-size:0.7812rem;color:#b9cbe8;font-weight:600}
 .next-card{background:#fff;border:1.5px solid #bcd7fb;border-radius:22px;box-shadow:var(--shadow);padding:21px;margin:16px 20px 0}
 .next-card .eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.09em;color:var(--blue-d);margin:0 0 9px}
@@ -519,7 +529,7 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 
 /* 터치 타깃 ≥ 44px 보정 (뮤즈 v3 칩 42px → 44px) */
 .chip{min-height:44px}
-.loc-pill{min-height:44px}
+/* v189 — .loc-pill 은 시각 높이 36 유지 + ::before 로 터치영역 44px 확보(아래 규칙에서 제외) */
 .filter-btn,.sort-btn{min-height:44px}
 .teacher-mini .chg{min-width:44px;padding:10px 8px;text-align:center}
 .inq-context button{min-width:44px;padding:9px 8px;text-align:center}
@@ -599,9 +609,12 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
   .profile .wallet b{font-size:0.9375rem}
   .profile .wallet span{font-size:0.75rem}
 }
-/* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게 2열+1열로 줄바꿈한다 */
-html[data-font-scale="lg"] .profile .wallet{flex-wrap:wrap}
-html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 40%;padding:13px 12px}
+/* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게
+   v189 — 3칸 한 줄 유지(값 글자 상한 20px · 긴 값은 어절 단위로 줄바꿈) → 지갑 높이를 낮춰 첫 화면 CTA가 탭바에 가리지 않게 */
+html[data-font-scale="lg"] .profile .wallet{flex-wrap:nowrap;gap:6px}
+html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 0;padding:8px 8px}
+html[data-font-scale="lg"] .profile .wallet b{font-size:min(1.25rem,20px);white-space:normal;word-break:keep-all;line-height:1.2}
+html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacing:-.02em}
 
 /* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
 .screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
@@ -678,9 +691,10 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 .ccard .txt .next{flex:1 1 auto;min-width:0;line-height:1.35}
 .ccard .txt .pr{flex:none;white-space:nowrap;margin-left:auto}
 
-/* 홈 첫 화면 행동 버튼 */
-.hello-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.hello-cta .btn{min-height:48px;font-size:.9375rem;font-weight:600;padding:0 10px}
+/* 홈 첫 화면 행동 버튼 — v189: 주요 CTA 52px 한 줄(전체 너비) · radius 16 */
+.hello-cta{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.hello-cta .btn{min-height:52px;font-size:min(0.9375rem,19px);font-weight:700;padding:14px 20px;border-radius:16px;line-height:1.35;word-break:keep-all}
+.hello-cta .btn.line{font-weight:700}
 
 /* 가격 카드 — 환불 정책·문의(취소·환불 정책 시트)로 이어지는 버튼 */
 .price-card>p{margin-bottom:6px}
@@ -756,12 +770,23 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
   .hello { padding-top: 8px; }
   .hello h1 { line-height: 1.32; }
   .hello p { margin-top: 6px; line-height: 1.45; }
-  .hello-cta { margin-top: 8px; }
-  .hello-cta .btn { min-height: 44px; }
+  .hello-cta { margin-top: 8px; gap: 6px; }
+  .hello-cta .btn { min-height: 52px; padding: 12px 16px; }
+  /* v189 — 짧은 화면(360×640 등)의 마이: 지갑 카드·다음 방문 카드 여백을 줄여 첫 화면 CTA가 탭바 위에 온전히 남는다 */
+  .topbar { min-height: 52px; padding-top: 6px; padding-bottom: 4px; }
+  .profile { padding: 15px 16px; margin-top: 4px; }
+  .profile .row1 { gap: 12px; }
+  .profile .wallet { margin-top: 10px; }
+  .profile .wallet > div, .profile .wallet > button { padding: 8px 10px; }
+  .profile .wallet b { font-size: min(1.25rem, 20px); }
+  .next-card { padding: 15px 16px; margin-top: 12px; }
+  .next-card h3 { margin-bottom: 5px; }
+  .next-card p { margin-bottom: 12px; }
 }
-@media (max-width: 390px) and (max-height: 700px) {
-  /* 아주 크게에서도 제목이 3줄로 넘쳐 CTA 를 밀지 않도록 두 줄 폭에 맞춘다 */
-  html[data-font-scale="lg"] .hello h1 { font-size: 1.55rem; }
+@media (max-height: 700px) and (max-width: 380px) {
+  /* 아주 크게 360px 폭: 헤드라인이 3줄로 넘쳐 CTA 를 밀지 않도록 30px 상한 안에서 맞춘다 */
+  html[data-font-scale="lg"] .hello h1 { font-size: 27px; }
+  html[data-font-scale="lg"] .hello p { line-height: 1.38; }
 }
 
 /* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */

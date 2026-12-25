@@ -1,8 +1,8 @@
 /* 똑똑쌤 v3 — 공통 컴포넌트 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
 }
-/* v180 — 뜨는 하단 탭바(높이 62+아래 12+안전영역)가 본문 마지막 줄을 가리지 않도록 아래 여백을 안전영역까지 더한다 */
-.pad{padding:0 20px calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* v189 — 하단 여백은 스크롤 컨테이너(.app__scroll padding-bottom 96px + 안전영역)로 옮긴다. 본문 좌우 20px만 */
+.pad{padding:0 20px 0}
 .topbar{display:flex;align-items:center;gap:2px;padding:10px 10px 6px;min-height:60px}
 .topbar .ttl{font-size:1.1875rem;font-weight:800;letter-spacing:-.03em;padding-left:8px}
 .iconbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;transition:background .15s}
@@ -10,13 +10,13 @@
 .iconbtn svg{width:23px;height:23px}
 .iconbtn .bdot{position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--m-bg)}
 .spacer{flex:1}
-.tabbar{position:absolute;left:14px;right:14px;z-index:40;display:none;
+.tabbar{position:absolute;left:16px;right:16px;z-index:40;display:none;height:64px;
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
-  border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:6px;
+  border:1px solid rgba(255,255,255,.75);border-radius:32px;padding:5px 6px;
   box-shadow:0 18px 44px rgba(20,33,61,.20),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar.on{display:grid;grid-template-columns:repeat(5,1fr)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;min-height:56px;border-radius:22px;
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0 3px;min-height:52px;border-radius:26px;
   font-size:0.78125rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-selected="true"]{color:var(--blue-d);font-weight:800;background:rgba(49,130,246,.13)}
@@ -37,7 +37,11 @@
 /* v182 — aria-disabled 버튼도 비활성처럼 보이게(누르면 안내는 유지) */
 .btn[aria-disabled="true"]{background:#c4ccd4;color:#fff;cursor:default;transform:none}
 .btn svg{width:18px;height:18px;flex:none}
-.cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+/* v189 — 주요 CTA(홈·마이·상세·예약) 기준: 52px · radius 16 · 14px 20px · 한글 어절 단위 줄바꿈 · 글자 상한 19px */
+.btn.cta-lg,.hello-cta .btn,.next-card .btn,.locked-card .btn,.detail-cta .btn{min-height:52px;padding:14px 20px;border-radius:16px;line-height:1.35;word-break:keep-all;font-size:min(0.9375rem,19px);font-weight:700}
+.hello-cta .btn{padding:14px 12px}
+.cta-bar .btn{min-height:52px;border-radius:16px;line-height:1.35;word-break:keep-all;font-size:min(0.9375rem,19px)}
+.cta-bar{padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
 .sec{margin-top:38px}
@@ -149,5 +153,12 @@
 .switch[aria-checked="true"]{background:var(--blue-d)}
 .switch[aria-checked="true"] i{transform:translateX(20px)}
 .link-danger{display:block;margin-left:auto;margin-right:auto;padding:8px 12px;min-height:44px;font-size:.85rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+/* v189 — 상세 '왜 심사 중인가요?' 접이식 안내(심사 중 사유는 이 한 곳과 히어로 배지에만 둔다) */
+.why-review{margin-top:14px;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:2px 18px}
+.why-review summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:.9rem;font-weight:800;color:var(--navy);word-break:keep-all}
+.why-review summary::-webkit-details-marker{display:none}
+.why-review summary::after{content:'+';font-size:1.05rem;color:var(--blue-d);flex:none}
+.why-review[open] summary::after{content:'−'}
+.why-review p{margin:0 0 14px;font-size:.85rem;line-height:1.65;color:var(--sub);word-break:keep-all}
 .ops-link{text-decoration:none}
 .ops-link .val{color:var(--blue-d)}

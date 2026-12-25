@@ -8,10 +8,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 export const title = '선생님 소개 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
-/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능 · 프로필 심사 중').
+/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능').
+   v189 — '심사 중' 반복 정리로 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만).
    선생님별 세부 권역(p.areas)은 찾기·홈의 지역 필터에만 쓰고, 상세 안내는 고객에게 약속한 상담 가능 지역 한 가지로 쓴다. */
 const DETAIL_REGION = '일산동구·파주';
-const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능 · 프로필 심사 중` : `${DETAIL_REGION} 바로 예약`);
+/* v189 — '심사 중' 반복 정리: 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만) */
+const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 바로 예약`);
 
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
@@ -64,6 +66,8 @@ export function html(ctx, id) {
     <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
   </div>
 
+  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력·배상책임보험 가입 서류를 확인하는 동안이에요. 심사가 끝나면 실제 사진과 경력이 표시되고 예약이 열려요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+
   <div class="pad">
     <div class="sec" style="margin-top:30px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
@@ -104,6 +108,7 @@ export function html(ctx, id) {
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
         ${row('취소·환불', REFUND_FULL)}
       </div>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
     </div>
 
     <div class="sec">
@@ -116,10 +121,10 @@ export function html(ctx, id) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
+      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
       ${basisCard}
       <div class="card">
-        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '프로필 심사 중 · 상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
+        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
         ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
         ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
@@ -127,9 +132,7 @@ export function html(ctx, id) {
     </div>
 
     <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
-  </div>
-
-  <div class="detail-end" aria-hidden="true" style="height:88px"></div>`;
+  </div>`;
 }
 
 export function mount(el, ctx, id) {
@@ -174,7 +177,8 @@ export function mount(el, ctx, id) {
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
+      /* v189 — 심사 중에는 몰래 상담 화면으로 넘기지 않고, 예약은 열리지 않았다고 알려 준다 */
+      if (isPartnerReviewing(p)) { ctx.toast('심사 완료 후 예약이 열려요'); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
       ctx.go('booking', { push: true });
     }

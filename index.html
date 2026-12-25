@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v188">
+  <meta name="app-version" content="v189">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -55,16 +55,16 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
 :root {
   --font: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, sans-serif;
 
-  /* Surfaces */
+  /* Surfaces — v189 뮤즈 토큰 통일(#F7F8FA) */
   --bg: #FFFFFF;
-  --app-bg: #F4F7FB;
-  --surface: #F4F7FB;
+  --app-bg: #F7F8FA;
+  --surface: #F7F8FA;
   --surface-2: #EDF2F9;
   --line: #E6ECF5;
   --line-strong: #D8E1EE;
 
-  /* Ink */
-  --ink: #0F1F3D;
+  /* Ink — v189 뮤즈 토큰 통일(#191F28) · 보조 #6B7684는 흰 카드 위 4.62:1(4.5 이상)에서만 */
+  --ink: #191F28;
   --sub: #475569;        /* 보조·메타 텍스트 (흰바탕 7.6:1 · 앱 배경 7.0:1 — 40~60대 보호자·어르신 가독성) */
   --cap: #5B6B80;        /* v170 · 캡션 범례 — 흰바탕 5.4:1 (예전 #7C8CA3 3.4:1은 대비 미달) */
   --mute: #64748B;       /* v170 · 연한 회색 보조 — 흰바탕 4.76:1 */
@@ -108,13 +108,23 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --ease-spring: cubic-bezier(.22, 1.14, .36, 1);
   --ease-std: cubic-bezier(.2, .8, .2, 1);
 
+  /* v189 — 뮤즈 00:00 디자인 패치 토큰 */
+  --sub2: #6B7684;
+  --amber-ink: #8A5A00;     /* 뮤즈 제안 #B7791F는 3.34:1(4.5 미달) → 같은 앰버 계열 5.44:1 */
+  --amber-bg: #FFF4E0;
+  --card-radius: 20px;
+  --card-pad: 18px;
+  --sec-gap: 28px;
+  --shadow-tok: 0 2px 12px rgba(25, 31, 40, .06);
+  --cta-h: 52px;
+
   /* Layout */
   --pad: 20px;
   --app-max: 480px;
-  --tabbar-h: 62px;
+  --tabbar-h: 64px;
 
   /* v3 호환 토큰 (뮤즈 v3 디자인 클래스명용) — 값은 우리 토큰과 동일한 팔레트 */
-  --m-bg: #F4F7FB;
+  --m-bg: #F7F8FA;
   --blue: #3182F6;
   --blue-d: #1B64DA;
   --blue-bg: #EAF3FF;
@@ -202,7 +212,8 @@ h1, h2, h3, h4, p { margin: 0; }
   overscroll-behavior: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0;
+  /* v189 — 뮤즈 00:00: 탭바(64) + 여백(16) + 숨(16) = 96 + 안전영역. 스크롤 끝에서 마지막 CTA가 탭바 위 16px 이상 남는다 */
+  padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
 .app__screen {
@@ -211,8 +222,10 @@ h1, h2, h3, h4, p { margin: 0; }
   margin: 0 auto;
   padding: 0;
 }
-.app.has-actbar .app__scroll { padding-bottom: 0; }
-.app.no-tabbar .app__scroll { padding-bottom: 0; }
+/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바(약 76px) 위로 본문 하단 88px + 안전영역 */
+.app.no-tabbar .app__scroll { padding-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+/* 예약 2단계는 동의 안내·버튼이 있는 고정 바가 더 높아 따로 여유를 둔다 */
+.app[data-screen="booking"] .app__scroll { padding-bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 상세·예약·완료·채팅(스택 화면): 하단 5탭 숨김 */
 .app.no-tabbar .tabbar { display: none; }
 
@@ -277,8 +290,8 @@ h1, h2, h3, h4, p { margin: 0; }
 /* 똑똑쌤 v3 — 공통 컴포넌트 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
 }
-/* v180 — 뜨는 하단 탭바(높이 62+아래 12+안전영역)가 본문 마지막 줄을 가리지 않도록 아래 여백을 안전영역까지 더한다 */
-.pad{padding:0 20px calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* v189 — 하단 여백은 스크롤 컨테이너(.app__scroll padding-bottom 96px + 안전영역)로 옮긴다. 본문 좌우 20px만 */
+.pad{padding:0 20px 0}
 .topbar{display:flex;align-items:center;gap:2px;padding:10px 10px 6px;min-height:60px}
 .topbar .ttl{font-size:1.1875rem;font-weight:800;letter-spacing:-.03em;padding-left:8px}
 .iconbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;transition:background .15s}
@@ -286,13 +299,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .iconbtn svg{width:23px;height:23px}
 .iconbtn .bdot{position:absolute;top:11px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--m-bg)}
 .spacer{flex:1}
-.tabbar{position:absolute;left:14px;right:14px;z-index:40;display:none;
+.tabbar{position:absolute;left:16px;right:16px;z-index:40;display:none;height:64px;
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
-  border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:6px;
+  border:1px solid rgba(255,255,255,.75);border-radius:32px;padding:5px 6px;
   box-shadow:0 18px 44px rgba(20,33,61,.20),inset 0 1px 0 rgba(255,255,255,.9)}
 .tabbar.on{display:grid;grid-template-columns:repeat(5,1fr)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;min-height:56px;border-radius:22px;
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0 3px;min-height:52px;border-radius:26px;
   font-size:0.78125rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
 .tab svg{width:24px;height:24px}
 .tab[aria-selected="true"]{color:var(--blue-d);font-weight:800;background:rgba(49,130,246,.13)}
@@ -313,7 +326,11 @@ h1, h2, h3, h4, p { margin: 0; }
 /* v182 — aria-disabled 버튼도 비활성처럼 보이게(누르면 안내는 유지) */
 .btn[aria-disabled="true"]{background:#c4ccd4;color:#fff;cursor:default;transform:none}
 .btn svg{width:18px;height:18px;flex:none}
-.cta-bar{padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+/* v189 — 주요 CTA(홈·마이·상세·예약) 기준: 52px · radius 16 · 14px 20px · 한글 어절 단위 줄바꿈 · 글자 상한 19px */
+.btn.cta-lg,.hello-cta .btn,.next-card .btn,.locked-card .btn,.detail-cta .btn{min-height:52px;padding:14px 20px;border-radius:16px;line-height:1.35;word-break:keep-all;font-size:min(0.9375rem,19px);font-weight:700}
+.hello-cta .btn{padding:14px 12px}
+.cta-bar .btn{min-height:52px;border-radius:16px;line-height:1.35;word-break:keep-all;font-size:min(0.9375rem,19px)}
+.cta-bar{padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
 .sec{margin-top:38px}
@@ -425,23 +442,34 @@ h1, h2, h3, h4, p { margin: 0; }
 .switch[aria-checked="true"]{background:var(--blue-d)}
 .switch[aria-checked="true"] i{transform:translateX(20px)}
 .link-danger{display:block;margin-left:auto;margin-right:auto;padding:8px 12px;min-height:44px;font-size:.85rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+/* v189 — 상세 '왜 심사 중인가요?' 접이식 안내(심사 중 사유는 이 한 곳과 히어로 배지에만 둔다) */
+.why-review{margin-top:14px;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:2px 18px}
+.why-review summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:.9rem;font-weight:800;color:var(--navy);word-break:keep-all}
+.why-review summary::-webkit-details-marker{display:none}
+.why-review summary::after{content:'+';font-size:1.05rem;color:var(--blue-d);flex:none}
+.why-review[open] summary::after{content:'−'}
+.why-review p{margin:0 0 14px;font-size:.85rem;line-height:1.65;color:var(--sub);word-break:keep-all}
 .ops-link{text-decoration:none}
 .ops-link .val{color:var(--blue-d)}
 
 /* 똑똑쌤 v3 — 화면별 스타일 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
 /* ---------- home ---------- */
-.home-head{display:flex;align-items:center;gap:8px;padding:16px 20px 2px}
+.home-head{display:flex;align-items:center;gap:8px;padding:10px 20px 2px}
 .logo{font-size:1.375rem;font-weight:800;letter-spacing:-.045em;color:var(--navy);margin:0}
 .logo i{font-style:normal;color:var(--blue)}
-.loc-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem;font-weight:700;color:var(--sub);
-  background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px}
+/* v189 — P1 지역 칩: 높이 36 · radius 999 · 터치영역은 ::before 로 44px 확보(시각 높이는 36 유지) */
+.loc-pill{display:inline-flex;align-items:center;gap:4px;font-size:0.875rem;font-weight:700;color:var(--sub);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 12px;height:36px;min-height:36px;white-space:nowrap;position:relative}
+.loc-pill::before{content:'';position:absolute;inset:-4px -4px;border-radius:999px}
 .loc-pill svg{width:14px;height:14px;color:var(--blue-d)}
-.hello{padding:20px 20px 0}
-.hello h1{font-size:1.6875rem;line-height:1.42;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
+.hello{padding:16px 20px 0}
+.hello h1{font-size:1.6875rem;line-height:1.32;font-weight:800;letter-spacing:-.035em;color:var(--navy);margin:0;word-break:keep-all}
+/* v189 — 아주 크게 홈 헤드라인 상한 30px */
+html[data-font-scale="lg"] .hello h1{font-size:30px}
 .hello h1 em{font-style:normal;color:var(--blue)}
-.hello p{margin:10px 0 0;font-size:0.9375rem;line-height:1.62;color:var(--sub);word-break:keep-all}
-/* v169 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기 */
-.hero-carousel{margin:22px 20px 0}
+.hello p{margin:8px 0 0;font-size:0.9375rem;line-height:1.55;color:var(--sub);word-break:keep-all}
+/* v189 · 홈 히어로 홍보 캐러셀 — 가로 스와이프(scroll-snap) + 아래 점 표시기. 프로모 카드는 신뢰 바 아래로 */
+.hero-carousel{margin:14px 20px 0}
 /* v171 — 히어로 손가락 스와이프: 가로·세로 모두 허용(pan-x pan-y) · 이미지 드래그/선택/롱프레스가 스와이프를 삼키지 않게 */
 .hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;border-radius:24px;box-shadow:var(--shadow-lg)}
 .hero-track::-webkit-scrollbar{display:none}
@@ -453,7 +481,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-dot{width:30px;height:44px;padding:0;display:grid;place-items:center;border-radius:999px}
 .hero-dot::after{content:'';display:block;width:8px;height:8px;border-radius:999px;background:#C5D3E6;transition:width .22s var(--ease),background .22s}
 .hero-dot.is-on::after{width:22px;background:var(--blue)}
-.hero-card img{width:100%;height:356px;object-fit:cover;object-position:center top;background:#DCE4EE}
+.hero-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center top;background:#DCE4EE}
 /* v173 — 히어로 로딩 중 빈(검은) 영역이 보이지 않게: 밝은 브랜드 배경 + 바닥 그라데이션을 약간 풀어 사진이 보이게 */
 .hero-card .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,48,.86) 0,rgba(10,22,48,.76) 24%,rgba(10,22,48,.58) 40%,rgba(10,22,48,.32) 52%,rgba(10,22,48,.08) 63%,rgba(10,22,48,0) 74%)}
 .hero-card.is-noimg .shade{background:linear-gradient(to top,rgba(10,22,48,.55) 0,rgba(10,22,48,.22) 45%,rgba(10,22,48,0) 78%)}
@@ -467,14 +495,15 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero-price{display:flex;align-items:baseline;gap:8px}
 .hero-price .free{font-size:1.3125rem;font-weight:800;color:#ffb59d}
 .hero-price .was{font-size:0.875rem;color:#b9cbe8;text-decoration:line-through}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
-  border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-.trust div{padding:16px 8px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+/* v189 — P2 신뢰 바: 높이 64 · radius 16 · 면허 검증 / 배상책임보험 / 100% 환불(24시간 전) */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 20px 0;background:#fff;border:1px solid var(--line2);
+  border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-height:64px}
+.trust div{padding:8px 6px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .trust div+div{border-left:1px solid var(--line2)}
-.trust svg{width:22px;height:22px;color:var(--blue-d);margin:0 auto 8px;display:block}
-/* v171 — 신뢰 바 제목 14px/700 · 설명 12.5px · 세 칸 같은 기준선에 맞춤 */
-.trust b{display:block;font-size:0.875rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:3px;word-break:keep-all;color:var(--navy)}
-.trust span{font-size:0.78125rem;color:var(--faint);line-height:1.45;display:block;word-break:keep-all}
+.trust svg{width:16px;height:16px;color:var(--blue-d);margin:0 auto 3px;display:block}
+/* v189 — 신뢰 바 제목 13px/700 · 설명 11px · 한 줄씩 */
+.trust b{display:block;font-size:0.8125rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:1px;word-break:keep-all;color:var(--navy)}
+.trust span{font-size:0.6875rem;color:var(--faint);line-height:1.3;display:block;word-break:keep-all}
 .cond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .cond{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:18px 6px 15px;text-align:center;
   box-shadow:var(--shadow);transition:transform .15s var(--ease),border-color .15s;min-height:104px}
@@ -543,9 +572,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .search:focus-within{border-color:var(--blue)}
 .search svg{width:20px;height:20px;color:var(--faint);flex:none}
 .search input{flex:1;border:0;outline:0;background:none;font-size:0.9688rem;min-width:0;min-height:52px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;
+  /* v189 — 마지막 칩이 잘릴 때 오른쪽 24px 페이드로 스크롤 가능함을 표시 */
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
 .chips::-webkit-scrollbar{display:none}
-.chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible}
+.chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .consent-row{display:flex;align-items:center;gap:8px;margin-top:10px}
 .consent-row .btn{flex:1;min-width:0;width:auto;margin:0}
 .consent-row .badge{flex:none}
@@ -570,6 +601,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .tcard .ph{position:relative;flex:none}
 .tcard .ph img{width:92px;height:116px;border-radius:16px;object-fit:cover;object-position:center 14%}
 .tcard .who{flex:1;min-width:0}
+.tcard .status-pill-review{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem;font-weight:600;line-height:1.3;color:var(--amber-ink);background:var(--amber-bg);border-radius:999px;padding:6px 10px;word-break:keep-all}
+.tcard .next .status-pill-review i{display:none}
 .tcard .name{display:flex;align-items:center;gap:7px;font-size:1.125rem;font-weight:800;color:var(--navy);flex-wrap:wrap}
 .tcard .field{font-size:0.8438rem;color:var(--sub);margin-top:5px;line-height:1.55;word-break:keep-all}
 .tcard .field b{color:var(--ink)}
@@ -588,7 +621,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .tcard .next i{width:7px;height:7px;border-radius:50%;background:var(--green);font-style:normal;flex:none}
 .tcard .next .nx-t{min-width:0}
 .tcard .next.wait{color:var(--coral-ink)}.tcard .next.wait i{background:var(--coral)}
-.tcard .price{font-size:1.0312rem;font-weight:800;color:var(--navy);text-align:right;flex:none;white-space:nowrap}
+.tcard .price{font-size:1rem;font-weight:800;color:var(--navy);text-align:right;flex:none;white-space:nowrap}
 .tcard .price small{font-size:0.78125rem;color:var(--faint);font-weight:600;white-space:nowrap}
 .empty-box{background:#fff;border:1px solid var(--line2);border-radius:22px;padding:44px 26px;text-align:center;box-shadow:var(--shadow)}
 .empty-box h3{font-size:1.125rem;margin:0 0 9px;font-weight:800;color:var(--navy)}
@@ -606,12 +639,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .detail-photo .cap{position:absolute;left:22px;right:22px;bottom:20px;color:#fff}
 .detail-photo .cap h2{font-size:1.8125rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
 .detail-photo .cap p{margin:0;font-size:0.9062rem;color:#dbe9fd;line-height:1.58;word-break:keep-all}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 20px 0;background:#fff;border:1px solid var(--line2);
-  border-radius:20px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
-.stat-row div{padding:17px 6px 15px}
-.stat-row div+div{border-left:1px solid var(--line2)}
-.stat-row b{display:block;font-size:1.125rem;font-weight:800;color:var(--navy);margin-bottom:3px}
-.stat-row span{font-size:0.78125rem;color:var(--faint);font-weight:600}
+/* v189 — 상세 가격 3칸(뮤즈): 간격 8px · 높이 72px · radius 16px · 라벨 12px/600 · 값 17px/800 */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 20px 0;text-align:center}
+.stat-row>div{min-height:72px;background:#fff;border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);
+  padding:12px 4px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stat-row b{display:block;font-size:1.0625rem;font-weight:800;line-height:1.25;color:var(--navy);white-space:nowrap}
+.stat-row span{font-size:0.75rem;font-weight:600;line-height:1.3;color:var(--sub2);display:block;word-break:keep-all}
 .detail-intro{font-size:1rem;line-height:1.8;word-break:keep-all;margin:0;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
 .cred{display:flex;gap:14px;padding:17px 19px;border-bottom:1px solid var(--line2)}
@@ -675,7 +708,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .plan[aria-pressed="true"] .check svg,.agree[aria-pressed="true"] .check svg{opacity:1}
 .date-row{display:flex;gap:8px;overflow-x:auto;padding:2px 20px 8px;margin:0 -20px;scrollbar-width:none}
 .date-row::-webkit-scrollbar{display:none}
-.date-pick{flex:0 0 62px;background:var(--m-bg);border:1.5px solid transparent;border-radius:16px;padding:13px 2px;text-align:center;transition:all .16s;min-height:78px}
+.date-pick{flex:0 0 56px;background:var(--m-bg);border:1.5px solid transparent;border-radius:16px;padding:10px 2px;text-align:center;transition:all .16s;min-height:64px}
 .date-pick span{display:block;font-size:0.7812rem;color:var(--sub);font-weight:600}
 .date-pick b{display:block;font-size:1.1875rem;margin:3px 0;color:var(--navy)}
 .date-pick .avail{display:block;font-size:0.75rem;font-weight:700;color:var(--green)}
@@ -692,7 +725,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .date-pick.off.sun b,.date-pick.off.sat b,
 .date-pick:disabled.sun b,.date-pick:disabled.sat b{color:var(--date-off-ink)}
 .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.time-pick{background:var(--m-bg);border:1.5px solid transparent;border-radius:14px;min-height:53px;
+.time-pick{background:var(--m-bg);border:1.5px solid transparent;border-radius:12px;min-height:44px;
   font-size:0.9062rem;font-weight:700;color:var(--navy);transition:all .16s}
 .time-pick[aria-pressed="true"]{background:var(--blue-d);color:#fff}
 .time-pick:disabled{background:var(--date-off-bg);color:var(--date-off-ink);text-decoration:line-through;cursor:not-allowed}
@@ -729,16 +762,17 @@ h1, h2, h3, h4, p { margin: 0; }
 .done-card{width:100%;text-align:left;margin-bottom:14px}
 
 /* ---------- my ---------- */
-.profile{background:var(--navy);color:#fff;border-radius:24px;padding:25px 23px;box-shadow:var(--shadow-lg);margin:8px 20px 0}
+/* v189 — P7 지갑: 다크 카드 #14213D→#1B64DA · radius 24 · padding 20 · 라벨 12px · 값 20px/800 */
+.profile{background:linear-gradient(135deg,#14213D 0%,#1B64DA 100%);color:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow-lg);margin:8px 20px 0}
 .profile .row1{display:flex;align-items:center;gap:15px}
 .profile .avatar{width:58px;height:58px;border-radius:19px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
 .profile .avatar svg{width:28px;height:28px;color:#9cc4ff}
 .profile h2{font-size:1.375rem;margin:0 0 4px;font-weight:800}
 .profile p{margin:0;color:#b9cbe8;font-size:0.8438rem;line-height:1.58;word-break:keep-all}
-.profile .wallet{display:flex;gap:9px;margin-top:20px}
-.profile .wallet > div,.profile .wallet > button{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 15px;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
-.profile .wallet span{display:block;font-size:0.78125rem;color:#a9c6f5;font-weight:700;margin-bottom:5px}
-.profile .wallet b{display:block;font-size:1.0625rem;font-weight:800;white-space:nowrap;color:#fff}
+.profile .wallet{display:flex;gap:8px;margin-top:16px}
+.profile .wallet > div,.profile .wallet > button{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 12px;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.profile .wallet span{display:block;font-size:0.75rem;color:#c5d8f7;font-weight:700;margin-bottom:4px;white-space:nowrap}
+.profile .wallet b{display:block;font-size:min(1.25rem,20px);font-weight:800;white-space:nowrap;color:#fff}
 .profile .wallet b small{font-size:0.7812rem;color:#b9cbe8;font-weight:600}
 .next-card{background:#fff;border:1.5px solid #bcd7fb;border-radius:22px;box-shadow:var(--shadow);padding:21px;margin:16px 20px 0}
 .next-card .eyebrow{font-size:0.78125rem;font-weight:800;letter-spacing:.09em;color:var(--blue-d);margin:0 0 9px}
@@ -949,7 +983,7 @@ html[data-font-scale="lg"] .menu .seg button{padding:0 8px}
 
 /* 터치 타깃 ≥ 44px 보정 (뮤즈 v3 칩 42px → 44px) */
 .chip{min-height:44px}
-.loc-pill{min-height:44px}
+/* v189 — .loc-pill 은 시각 높이 36 유지 + ::before 로 터치영역 44px 확보(아래 규칙에서 제외) */
 .filter-btn,.sort-btn{min-height:44px}
 .teacher-mini .chg{min-width:44px;padding:10px 8px;text-align:center}
 .inq-context button{min-width:44px;padding:9px 8px;text-align:center}
@@ -1029,9 +1063,12 @@ html[data-font-scale="lg"] .sl-scale{grid-template-columns:repeat(5,minmax(0,1fr
   .profile .wallet b{font-size:0.9375rem}
   .profile .wallet span{font-size:0.75rem}
 }
-/* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게 2열+1열로 줄바꿈한다 */
-html[data-font-scale="lg"] .profile .wallet{flex-wrap:wrap}
-html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 40%;padding:13px 12px}
+/* v173 — '아주 크게'(lg)에서도 지갑 숫자(45,000 P 등)가 칸을 넘지 않게
+   v189 — 3칸 한 줄 유지(값 글자 상한 20px · 긴 값은 어절 단위로 줄바꿈) → 지갑 높이를 낮춰 첫 화면 CTA가 탭바에 가리지 않게 */
+html[data-font-scale="lg"] .profile .wallet{flex-wrap:nowrap;gap:6px}
+html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .profile .wallet > button{flex:1 1 0;padding:8px 8px}
+html[data-font-scale="lg"] .profile .wallet b{font-size:min(1.25rem,20px);white-space:normal;word-break:keep-all;line-height:1.2}
+html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacing:-.02em}
 
 /* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
 .screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
@@ -1108,9 +1145,10 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 .ccard .txt .next{flex:1 1 auto;min-width:0;line-height:1.35}
 .ccard .txt .pr{flex:none;white-space:nowrap;margin-left:auto}
 
-/* 홈 첫 화면 행동 버튼 */
-.hello-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.hello-cta .btn{min-height:48px;font-size:.9375rem;font-weight:600;padding:0 10px}
+/* 홈 첫 화면 행동 버튼 — v189: 주요 CTA 52px 한 줄(전체 너비) · radius 16 */
+.hello-cta{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.hello-cta .btn{min-height:52px;font-size:min(0.9375rem,19px);font-weight:700;padding:14px 20px;border-radius:16px;line-height:1.35;word-break:keep-all}
+.hello-cta .btn.line{font-weight:700}
 
 /* 가격 카드 — 환불 정책·문의(취소·환불 정책 시트)로 이어지는 버튼 */
 .price-card>p{margin-bottom:6px}
@@ -1186,12 +1224,23 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
   .hello { padding-top: 8px; }
   .hello h1 { line-height: 1.32; }
   .hello p { margin-top: 6px; line-height: 1.45; }
-  .hello-cta { margin-top: 8px; }
-  .hello-cta .btn { min-height: 44px; }
+  .hello-cta { margin-top: 8px; gap: 6px; }
+  .hello-cta .btn { min-height: 52px; padding: 12px 16px; }
+  /* v189 — 짧은 화면(360×640 등)의 마이: 지갑 카드·다음 방문 카드 여백을 줄여 첫 화면 CTA가 탭바 위에 온전히 남는다 */
+  .topbar { min-height: 52px; padding-top: 6px; padding-bottom: 4px; }
+  .profile { padding: 15px 16px; margin-top: 4px; }
+  .profile .row1 { gap: 12px; }
+  .profile .wallet { margin-top: 10px; }
+  .profile .wallet > div, .profile .wallet > button { padding: 8px 10px; }
+  .profile .wallet b { font-size: min(1.25rem, 20px); }
+  .next-card { padding: 15px 16px; margin-top: 12px; }
+  .next-card h3 { margin-bottom: 5px; }
+  .next-card p { margin-bottom: 12px; }
 }
-@media (max-width: 390px) and (max-height: 700px) {
-  /* 아주 크게에서도 제목이 3줄로 넘쳐 CTA 를 밀지 않도록 두 줄 폭에 맞춘다 */
-  html[data-font-scale="lg"] .hello h1 { font-size: 1.55rem; }
+@media (max-height: 700px) and (max-width: 380px) {
+  /* 아주 크게 360px 폭: 헤드라인이 3줄로 넘쳐 CTA 를 밀지 않도록 30px 상한 안에서 맞춘다 */
+  html[data-font-scale="lg"] .hello h1 { font-size: 27px; }
+  html[data-font-scale="lg"] .hello p { line-height: 1.38; }
 }
 
 /* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */
@@ -1768,7 +1817,7 @@ const BRAND = {
 const won = (n) => n.toLocaleString('ko-KR');
 
 /* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
-const REFUND_FULL = '방문 24시간 전까지 100% 환불 · 방문 24시간 이내 취소·노쇼는 이용권 1회 차감';
+const REFUND_FULL = '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요.';
 
 /* 예약 상태값 — 환자 앱 · 선생님 앱 · 관리자 앱이 그대로 공유하는 기준값
    none      : 무료 평가 신청 전 (기본) — 선생님 채팅 잠김, 카카오·전화 문의만
@@ -1786,9 +1835,9 @@ const reservationStatusOf = (id) => RESERVATION_STATUS[id] || RESERVATION_STATUS
 
 // 홈 히어로 아래 3칸 신뢰 바
 const TRUST = [
-  { id: 'license', icon: 'badge-check', title: '면허 확인', sub: '국가면허·경력 확인 후<br>활동 시작' },
-  { id: 'insurance', icon: 'shield', title: '배상책임보험', sub: '회사가 일괄 가입해<br>활동 전 적용' },
-  { id: 'refund', icon: 'refund', title: '100% 환불', sub: '방문 24시간 전까지<br>전액 환불' },
+  { id: 'license', icon: 'badge-check', title: '면허 검증', sub: '국가면허 확인' },
+  { id: 'insurance', icon: 'shield', title: '배상책임보험', sub: '회사 일괄 가입' },
+  { id: 'refund', icon: 'refund', title: '100% 환불', sub: '24시간 전까지' },
 ];
 
 // 홈 "어떤 재활이 필요하세요?" — 상태별 진입 6종 (v3)
@@ -2151,7 +2200,7 @@ const FAQ = [
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
   { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 완주하시면 45,000P를 적립해 드립니다. 방문 24시간 전까지 100% 환불돼요.' },
-  { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
+  { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
 ];
 
 /* v168 · 지역 FAQ·공지 본문은 활동 중 선생님 유무에 따라 달라진다(읽을 때 계산하는 getter) */
@@ -2279,7 +2328,7 @@ const REPORT_ITEMS = [
 // 공지사항 — 상시 안내(실제 고지).
 const NOTICES = [
   { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
-  { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
+  { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
   { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
@@ -2297,7 +2346,7 @@ const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
   { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P)' },
   { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 첫 방문 무료 평가는 예약 확정 후 30일 이내에 받을 수 있어요.' },
-  { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 방문 24시간 이내 취소·노쇼는 이용권 1회 차감. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
+  { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
   { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 카카오 로그인 시 닉네임·카카오 회원번호를 계정 연결에만 써요. 수집·이용 동의는 문의·예약 화면에서 받고, 문의 내용 수정·삭제나 회원 탈퇴를 요청하시면 지체 없이 처리해요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
@@ -5338,12 +5387,18 @@ function html(ctx) {
     </div>
   </div>`) : '';
 
+  /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
+  const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
+  const subCopy = bookable
+    ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
+    : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
+
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
     <div class="spacer"></div>
     <button class="loc-pill" id="locPill" type="button" data-act="region" aria-label="방문 지역 선택">
-      ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${reg.short}</span>${icon('chev-down', { size: 14, stroke: 2 })}
+      ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}
     </button>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
@@ -5352,12 +5407,15 @@ function html(ctx) {
 
   <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
-    <p>${bookable ? '국가면허와 경력을 검증한 물리치료사·작업치료사가 집으로 방문해요.' : '국가면허와 경력을 확인 중인 물리치료사·작업치료사예요. 프로필 심사가 끝나면 예약이 열려요.'}<br>첫 방문 평가는 무료로 시작하세요.</p>
+    <p>${subCopy}</p>
     <div class="hello-cta">
       <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기</button>
     </div>
   </div>
+
+  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
@@ -5378,8 +5436,6 @@ function html(ctx) {
     </div>
     <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
-
-  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
@@ -5795,10 +5851,10 @@ function card(p, ctx, twoCol, q) {
   return `
   <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
     <div class="top">
-      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:92px;height:116px;border-radius:16px"'}>${bustSVG()}</span></span>
+      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:72px;height:72px;border-radius:20px"'}>${bustSVG()}</span></span>
       <div class="who">
         <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
-        <div class="field"><b>${p.fieldLabel}</b> · ${p.status}<br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
+        <div class="field"><b>${p.fieldLabel}</b><br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
         <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
         ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
         ${why}
@@ -5809,7 +5865,9 @@ function card(p, ctx, twoCol, q) {
     </div>
     ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
     <div class="foot">
-      <span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>
+      ${reviewing
+    ? `<span class="next"><span class="status-pill-review">심사 중 · 상담으로 먼저 문의하기</span>${dist !== null ? `<span class="nx-t" style="font-weight:600">약 ${dist.toFixed(1)}km</span>` : ''}</span>`
+    : `<span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>`}
       <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
     </div>
   </article>`;
@@ -5898,6 +5956,12 @@ function html(ctx) {
       + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
 
+  /* v189 — '심사 중' 반복 정리: 안내는 화면 위쪽 한 문장으로, 카드에는 하단 앰버 배지 한 곳만 */
+  const allReviewing = !ctx.hasBookable();
+  const topNotice = allReviewing
+    ? '<p class="notice find-review-notice" id="findReviewNotice" style="margin:2px 0 10px">지금은 심사 중인 선생님만 있어요. 상담으로 문의하시면 심사 완료 후 우선 안내드려요.</p>'
+    : '';
+
   return `
   <div class="topbar">
     <span class="ttl">선생님 찾기</span>
@@ -5915,6 +5979,7 @@ function html(ctx) {
     <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
+    ${topNotice}
     <div class="find-tools">
       <span class="result-count">선생님 <b>${list.length}명</b></span>
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
@@ -5925,7 +5990,7 @@ function html(ctx) {
     ${listHTML}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
-      : '지금 있는 선생님은 모두 프로필 심사 중이라 예약·결제 없이 상담만 가능해요. 상담 탭에서 문의를 남겨 주세요. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하면 열리는 즉시 알려드립니다.'}</p>
+      : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
   </div>`;
 }
 
@@ -6090,10 +6155,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 const title = '선생님 소개 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
-/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능 · 프로필 심사 중').
+/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능').
+   v189 — '심사 중' 반복 정리로 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만).
    선생님별 세부 권역(p.areas)은 찾기·홈의 지역 필터에만 쓰고, 상세 안내는 고객에게 약속한 상담 가능 지역 한 가지로 쓴다. */
 const DETAIL_REGION = '일산동구·파주';
-const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능 · 프로필 심사 중` : `${DETAIL_REGION} 바로 예약`);
+/* v189 — '심사 중' 반복 정리: 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만) */
+const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 바로 예약`);
 
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
@@ -6146,6 +6213,8 @@ function html(ctx, id) {
     <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
   </div>
 
+  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력·배상책임보험 가입 서류를 확인하는 동안이에요. 심사가 끝나면 실제 사진과 경력이 표시되고 예약이 열려요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+
   <div class="pad">
     <div class="sec" style="margin-top:30px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
@@ -6186,6 +6255,7 @@ function html(ctx, id) {
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
         ${row('취소·환불', REFUND_FULL)}
       </div>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
     </div>
 
     <div class="sec">
@@ -6198,10 +6268,10 @@ function html(ctx, id) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
+      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
       ${basisCard}
       <div class="card">
-        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '프로필 심사 중 · 상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
+        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
         ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
         ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
@@ -6209,9 +6279,7 @@ function html(ctx, id) {
     </div>
 
     <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
-  </div>
-
-  <div class="detail-end" aria-hidden="true" style="height:88px"></div>`;
+  </div>`;
 }
 
 function mount(el, ctx, id) {
@@ -6256,7 +6324,8 @@ function mount(el, ctx, id) {
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      if (isPartnerReviewing(p)) { ctx.state.consult.teacherId = p.id; ctx.state._consultKeepTeacher = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); return; }
+      /* v189 — 심사 중에는 몰래 상담 화면으로 넘기지 않고, 예약은 열리지 않았다고 알려 준다 */
+      if (isPartnerReviewing(p)) { ctx.toast('심사 완료 후 예약이 열려요'); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
       ctx.go('booking', { push: true });
     }
@@ -6485,20 +6554,40 @@ function ctaHTML(ctx) {
     + `<button class="btn" type="button" id="bookNext" aria-disabled="${canSubmit ? 'false' : 'true'}" ${keep}>${busy ? '처리 중…' : label}</button>`;
 }
 
-/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다) */
+/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다)
+   v189 — P6: 예약 화면 구조(달력·시간 칩)는 그대로 두고 모두 비활성 + 배너 '심사 완료 후 예약이 열려요'(몰래 상담 리다이렉트 없음) */
+function blockedCalHTML(b) {
+  const ym = calYmOfBooking(b);
+  const y = Number(ym.slice(0, 4));
+  const m = Number(ym.slice(5, 7)) - 1;
+  return monthCalendarHTML({
+    y, m, today: store.isoToday(), selected: '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력(심사 중 비활성)', legend: CAL_LEGEND,
+    cellOf: (iso, d) => ({
+      disabled: true, cls: 'is-off', state: 'off', holiday: holidayNameOf(iso) || '',
+      dots: [], tag: holidayNameOf(iso) ? '공휴일' : '', tagCls: holidayNameOf(iso) ? 'is-hol' : 'is-tag-off',
+      aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 · 심사 완료 후 예약 가능`,
+    }),
+  });
+}
 function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">상담 안내</span>
+    <span class="ttl">예약하기</span>
   </div>
   <div class="pad" style="padding-top:8px">
-    <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
-      <span class="badge">${p.status}</span>
-      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
+    <div class="card" id="bookingBlocked" role="alert" style="padding:20px 18px;border:1px solid var(--amber-bg);background:var(--amber-bg)">
+      <span class="badge" style="background:var(--amber-ink);color:#fff">${p.status}</span>
+      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">심사 완료 후 예약이 열려요</h3>
+      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 날짜·시간 선택과 예약·결제를 받지 않아요. 상담으로 문의해 주시면 심사 완료 후 우선 안내해 드려요.</p>
       <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
       <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
+    </div>
+    <div class="book-card is-cal" aria-disabled="true">
+      <h3>날짜와 시간</h3>
+      <p class="hint">심사 완료 후 예약이 열려요. 날짜와 시간은 심사가 끝나면 고를 수 있어요.</p>
+      <div id="dateRow" role="group" aria-label="날짜 선택" aria-disabled="true">${blockedCalHTML(ctx.state.booking)}<p class="mcal-picked" id="bookCalPicked">심사 완료 후 날짜를 고를 수 있어요</p></div>
+      <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택" aria-disabled="true">${TIMES.map((tm) => `<button class="time-pick" type="button" disabled aria-disabled="true">${tm}</button>`).join('')}</div>
     </div>
   </div>`;
 }
@@ -8329,8 +8418,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v187';
-  } catch (_) { return 'v187'; }
+    return (m && m.getAttribute('content')) || 'v189';
+  } catch (_) { return 'v189'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -10420,7 +10509,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v188',
+  version: 'v189',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

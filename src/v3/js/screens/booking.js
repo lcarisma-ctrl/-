@@ -205,20 +205,40 @@ function ctaHTML(ctx) {
     + `<button class="btn" type="button" id="bookNext" aria-disabled="${canSubmit ? 'false' : 'true'}" ${keep}>${busy ? '처리 중…' : label}</button>`;
 }
 
-/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다) */
+/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다)
+   v189 — P6: 예약 화면 구조(달력·시간 칩)는 그대로 두고 모두 비활성 + 배너 '심사 완료 후 예약이 열려요'(몰래 상담 리다이렉트 없음) */
+function blockedCalHTML(b) {
+  const ym = calYmOfBooking(b);
+  const y = Number(ym.slice(0, 4));
+  const m = Number(ym.slice(5, 7)) - 1;
+  return monthCalendarHTML({
+    y, m, today: store.isoToday(), selected: '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력(심사 중 비활성)', legend: CAL_LEGEND,
+    cellOf: (iso, d) => ({
+      disabled: true, cls: 'is-off', state: 'off', holiday: holidayNameOf(iso) || '',
+      dots: [], tag: holidayNameOf(iso) ? '공휴일' : '', tagCls: holidayNameOf(iso) ? 'is-hol' : 'is-tag-off',
+      aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 · 심사 완료 후 예약 가능`,
+    }),
+  });
+}
 function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">상담 안내</span>
+    <span class="ttl">예약하기</span>
   </div>
   <div class="pad" style="padding-top:8px">
-    <div class="card" id="bookingBlocked" role="alert" style="padding:22px 18px;border:1px solid var(--blue-ring);background:var(--blue-soft)">
-      <span class="badge">${p.status}</span>
-      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요.</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 예약·결제를 받지 않아요. 상담으로 문의해 주시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.</p>
+    <div class="card" id="bookingBlocked" role="alert" style="padding:20px 18px;border:1px solid var(--amber-bg);background:var(--amber-bg)">
+      <span class="badge" style="background:var(--amber-ink);color:#fff">${p.status}</span>
+      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">심사 완료 후 예약이 열려요</h3>
+      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 날짜·시간 선택과 예약·결제를 받지 않아요. 상담으로 문의해 주시면 심사 완료 후 우선 안내해 드려요.</p>
       <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
       <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
+    </div>
+    <div class="book-card is-cal" aria-disabled="true">
+      <h3>날짜와 시간</h3>
+      <p class="hint">심사 완료 후 예약이 열려요. 날짜와 시간은 심사가 끝나면 고를 수 있어요.</p>
+      <div id="dateRow" role="group" aria-label="날짜 선택" aria-disabled="true">${blockedCalHTML(ctx.state.booking)}<p class="mcal-picked" id="bookCalPicked">심사 완료 후 날짜를 고를 수 있어요</p></div>
+      <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택" aria-disabled="true">${TIMES.map((tm) => `<button class="time-pick" type="button" disabled aria-disabled="true">${tm}</button>`).join('')}</div>
     </div>
   </div>`;
 }

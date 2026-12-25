@@ -111,12 +111,18 @@ export function html(ctx) {
     </div>
   </div>`) : '';
 
+  /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
+  const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
+  const subCopy = bookable
+    ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
+    : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
+
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
     <div class="spacer"></div>
     <button class="loc-pill" id="locPill" type="button" data-act="region" aria-label="방문 지역 선택">
-      ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${reg.short}</span>${icon('chev-down', { size: 14, stroke: 2 })}
+      ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}
     </button>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
@@ -125,12 +131,15 @@ export function html(ctx) {
 
   <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
-    <p>${bookable ? '국가면허와 경력을 검증한 물리치료사·작업치료사가 집으로 방문해요.' : '국가면허와 경력을 확인 중인 물리치료사·작업치료사예요. 프로필 심사가 끝나면 예약이 열려요.'}<br>첫 방문 평가는 무료로 시작하세요.</p>
+    <p>${subCopy}</p>
     <div class="hello-cta">
       <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기</button>
     </div>
   </div>
+
+  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
@@ -151,8 +160,6 @@ export function html(ctx) {
     </div>
     <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
-
-  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>

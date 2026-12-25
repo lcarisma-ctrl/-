@@ -37,16 +37,16 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
 :root {
   --font: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, sans-serif;
 
-  /* Surfaces */
+  /* Surfaces — v189 뮤즈 토큰 통일(#F7F8FA) */
   --bg: #FFFFFF;
-  --app-bg: #F4F7FB;
-  --surface: #F4F7FB;
+  --app-bg: #F7F8FA;
+  --surface: #F7F8FA;
   --surface-2: #EDF2F9;
   --line: #E6ECF5;
   --line-strong: #D8E1EE;
 
-  /* Ink */
-  --ink: #0F1F3D;
+  /* Ink — v189 뮤즈 토큰 통일(#191F28) · 보조 #6B7684는 흰 카드 위 4.62:1(4.5 이상)에서만 */
+  --ink: #191F28;
   --sub: #475569;        /* 보조·메타 텍스트 (흰바탕 7.6:1 · 앱 배경 7.0:1 — 40~60대 보호자·어르신 가독성) */
   --cap: #5B6B80;        /* v170 · 캡션 범례 — 흰바탕 5.4:1 (예전 #7C8CA3 3.4:1은 대비 미달) */
   --mute: #64748B;       /* v170 · 연한 회색 보조 — 흰바탕 4.76:1 */
@@ -90,13 +90,23 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --ease-spring: cubic-bezier(.22, 1.14, .36, 1);
   --ease-std: cubic-bezier(.2, .8, .2, 1);
 
+  /* v189 — 뮤즈 00:00 디자인 패치 토큰 */
+  --sub2: #6B7684;
+  --amber-ink: #8A5A00;     /* 뮤즈 제안 #B7791F는 3.34:1(4.5 미달) → 같은 앰버 계열 5.44:1 */
+  --amber-bg: #FFF4E0;
+  --card-radius: 20px;
+  --card-pad: 18px;
+  --sec-gap: 28px;
+  --shadow-tok: 0 2px 12px rgba(25, 31, 40, .06);
+  --cta-h: 52px;
+
   /* Layout */
   --pad: 20px;
   --app-max: 480px;
-  --tabbar-h: 62px;
+  --tabbar-h: 64px;
 
   /* v3 호환 토큰 (뮤즈 v3 디자인 클래스명용) — 값은 우리 토큰과 동일한 팔레트 */
-  --m-bg: #F4F7FB;
+  --m-bg: #F7F8FA;
   --blue: #3182F6;
   --blue-d: #1B64DA;
   --blue-bg: #EAF3FF;
@@ -184,7 +194,8 @@ h1, h2, h3, h4, p { margin: 0; }
   overscroll-behavior: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 0;
+  /* v189 — 뮤즈 00:00: 탭바(64) + 여백(16) + 숨(16) = 96 + 안전영역. 스크롤 끝에서 마지막 CTA가 탭바 위 16px 이상 남는다 */
+  padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
 .app__screen {
@@ -193,8 +204,10 @@ h1, h2, h3, h4, p { margin: 0; }
   margin: 0 auto;
   padding: 0;
 }
-.app.has-actbar .app__scroll { padding-bottom: 0; }
-.app.no-tabbar .app__scroll { padding-bottom: 0; }
+/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바(약 76px) 위로 본문 하단 88px + 안전영역 */
+.app.no-tabbar .app__scroll { padding-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+/* 예약 2단계는 동의 안내·버튼이 있는 고정 바가 더 높아 따로 여유를 둔다 */
+.app[data-screen="booking"] .app__scroll { padding-bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 상세·예약·완료·채팅(스택 화면): 하단 5탭 숨김 */
 .app.no-tabbar .tabbar { display: none; }
 
