@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v194">
+  <meta name="app-version" content="v195">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -4641,7 +4641,7 @@ function openChairCheck(ctx) {
           const res = bodyEl.querySelector('#chairResult');
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. ${guest ? '로그인 전이라 결과는 계정에 저장되지 않아요.' : '이 결과는 기기에만 저장돼요.'}</p>`
-              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
+              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
               + (guest ? '<button class="btn soft" type="button" id="chairLogin" style="margin-top:9px">로그인하고 기록 남기기</button>' : '') + '</div>';
             bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
             const cl = bodyEl.querySelector('#chairLogin');
@@ -5582,14 +5582,14 @@ function html(ctx) {
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
-  const heroCta = bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기';
+  const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
-      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 예약하기' : '상담으로 먼저 문의하기',
+      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담으로 먼저 문의하기',
       act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
@@ -5653,7 +5653,7 @@ function html(ctx) {
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p>${subCopy}</p>
     <div class="hello-cta">
-      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기</button>
     </div>
   </div>
@@ -5726,7 +5726,7 @@ function html(ctx) {
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3></div></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 예약' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
         <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 45,000P를 드려요.</p></div></div>
       </div>
@@ -8475,7 +8475,7 @@ function scheduleHtml(ctx) {
       <p class="eyebrow">첫 방문 평가 무료</p>
       <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
     </div>` : '';
   const upRows = up.map((b) => {
@@ -8638,7 +8638,7 @@ function logsHtml(ctx) {
   } else {
     body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
       + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 체크가 이 순서대로 쌓입니다.</p>'
-      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>`
+      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
       + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
       + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'
@@ -8929,8 +8929,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v194';
-  } catch (_) { return 'v194'; }
+    return (m && m.getAttribute('content')) || 'v195';
+  } catch (_) { return 'v195'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -8981,7 +8981,7 @@ function html(ctx) {
         <p class="eyebrow">첫 방문 평가 무료</p>
         <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
         <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 예약하기' : '상담으로 먼저 문의하기'}</button>
+        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
       </div>`;
 
   const kg = u.kakaoGuest;
@@ -11030,7 +11030,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v194',
+  version: 'v195',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
