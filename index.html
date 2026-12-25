@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v182">
+  <meta name="app-version" content="v183">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -2022,7 +2022,7 @@ const REGION_CENTER = {
 // 예약 2단계 — 상품 (금액·혜택은 확정값)
 const PLANS = [
   { id: 'eval', passId: 'eval', name: '첫 방문 평가', badge: '무료', badgeCls: 'coral', price: 0, free: true,
-    meta: '40분 · 움직임·근력·균형 평가와 목표 상담', note: '휴대폰 번호 기준 1회' },
+    meta: '40분 · 예약 확정 후 30일 · 목표 상담', note: '휴대폰 번호 기준 1회' },
   { id: 'once', passId: 'p1', name: '방문 재활 1회', badge: '', badgeCls: '', price: 90000, free: false,
     meta: '60분 · 맞춤 운동 1회 · 유효기간 90일', note: '' },
   { id: 'pack', passId: 'p10', name: '10회 이용권', badge: '45,000P 적립', badgeCls: '', price: 900000, free: false,
@@ -2081,10 +2081,10 @@ const SAFETY_ITEMS = [
 const FAQ = [
   { cat: '이용방법', q: '전화 상담은 안 되나요?', a: '전화 상담은 운영하지 않아요. 대부분의 문의는 카카오 채널로 가장 빠르게 답해 드리고, 통화가 필요한 내용은 상담 탭에 문의를 남겨 주시면 대표님이 확인한 뒤 직접 전화드립니다.' },
   { cat: '이용방법', q: '선생님과 직접 이야기할 수 있나요?', a: '네. 예약이 확정되면 앱 안 선생님 채팅으로 담당 선생님과 직접 이야기해요. 예약 확정 전에는 카카오 채널이나 상담 탭의 전화 문의 남기기로 먼저 물어보세요. 개인 전화번호는 주고받지 않습니다.' },
-  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
+  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
-  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료, 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 완주하시면 45,000P를 적립해 드립니다. 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 완주하시면 45,000P를 적립해 드립니다. 방문 24시간 전까지 100% 환불돼요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
 ];
 
@@ -2212,7 +2212,7 @@ const REPORT_ITEMS = [
 
 // 공지사항 — 상시 안내(실제 고지).
 const NOTICES = [
-  { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
+  { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 그 이후 취소나 노쇼는 이용권 1회가 차감되고, 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
   { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
@@ -2229,8 +2229,8 @@ const NOTICES = [
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
-  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P)' },
-  { k: '유효기간', v: '1회 이용권·10회 이용권 모두 결제일로부터 90일 이내에 사용해요.' },
+  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P)' },
+  { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 첫 방문 무료 평가는 예약 확정 후 30일 이내에 받을 수 있어요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 방문 24시간 이내 취소·노쇼는 이용권 1회 차감. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
   { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 카카오 로그인 시 닉네임·카카오 회원번호를 계정 연결에만 써요. 수집·이용 동의는 문의·예약 화면에서 받고, 문의 내용 수정·삭제나 회원 탈퇴를 요청하시면 지체 없이 처리해요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
@@ -3550,10 +3550,10 @@ function openPolicy(ctx) {
     ['방문 24시간 이내 취소', '이용권 1회 차감'],
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 유효기간', '결제일로부터 90일'],
-    ['첫 방문 무료 평가', '휴대폰 번호 기준 1회'],
+    ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 모든 상품의 유효기간은 결제일로부터 90일이에요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -3963,7 +3963,7 @@ function openNotifs(ctx) {
   }
   const always = [
     ['refund', '취소·환불 규정', '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회 차감'],
-    ['badge-check', '첫 방문 평가 무료', '첫 1:1 방문 평가는 휴대폰 번호당 1회 무료예요.'],
+    ['badge-check', '첫 방문 평가 무료', '첫 1:1 방문 평가는 휴대폰 번호당 1회 무료예요. 예약 확정 후 30일 이내에 받을 수 있어요.'],
     ['info', '서비스 안내', '똑똑쌤은 진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
@@ -5406,7 +5406,7 @@ function html(ctx) {
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
           <button class="price-row" type="button" data-act="book" data-plan="eval">
-            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 평가와 목표 상담</span></span>
+            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 · 예약 확정 후 30일</span></span>
             <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="once">
@@ -6346,7 +6346,7 @@ function sumRowsHTML(plan, coupon) {
     + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
     + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
     + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
-    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : '유효기간 90일'}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
 }
 
 /* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
@@ -6495,7 +6495,7 @@ function html(ctx) {
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>개인정보 수집·이용과 취소·환불 정책에 동의해요</span><span class="badge ${b.agree ? 'green' : 'coral'}" id="agreeBadge">${b.agree ? '동의 완료 ✓' : '미동의 · 필수'}</span></span><small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
+        <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>개인정보 수집·이용과 취소·환불 정책에 동의해요</span><span class="badge ${b.agree ? 'green' : 'coral'}" id="agreeBadge">${b.agree ? '동의 완료 ✓' : '미동의 · 필수'}</span></span><small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · ${plan.price === 0 ? '무료 평가 예약 확정 후 30일' : '유효기간 90일'}</small></span>
       </button>
     </div>`;
   }
@@ -10274,7 +10274,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v182',
+  version: 'v183',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
