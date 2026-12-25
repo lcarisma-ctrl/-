@@ -234,7 +234,7 @@ export function html(ctx) {
     </label>
     ${suggestHtml}
     <div style="height:14px"></div>
-    <div class="chips" role="group" aria-label="지역 선택">${regionChips}</div>
+    <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
     <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}

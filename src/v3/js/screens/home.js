@@ -201,7 +201,7 @@ export function html(ctx) {
           <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
         </button>
       </div>
-      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
     </div>
 
     <div class="sec">

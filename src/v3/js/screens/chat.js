@@ -107,7 +107,7 @@ export function html(ctx) {
     </div>
     <button class="iconbtn" type="button" data-act="info" aria-label="채팅 안내">${icon('info', { size: 23, stroke: 2 })}</button>
   </div>
-  <div class="chat-notice"><b>채팅 안내</b> · 예약이 확정된 방문의 담당 선생님·운영팀과 1:1로 대화해요. 메시지는 서버에 저장되어 앱을 다시 열어도 이어져요. 방문 중에는 답변이 늦을 수 있고, 통증이 심하거나 응급 상황이면 채팅보다 의료기관·119가 먼저입니다.</div>
+  <div class="chat-notice"><b>채팅 안내</b> · 예약이 확정된 방문의 담당 선생님·운영팀과 1:1로 대화해요. 메시지는 서버에 저장되어 앱을 다시 열어도 이어져요. 방문 중에는 답변이 늦을 수 있고, 통증이 심하거나 응급 상황이면 채팅보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저입니다.</div>
   <div class="chat-room" aria-live="polite">
     <div class="chat-date"><span>오늘</span></div>
     ${modeNote}

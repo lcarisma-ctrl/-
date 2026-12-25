@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v191">
+<meta name="app-version" content="v192">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -441,6 +441,16 @@ html[data-textsize="xl"] #screen-journal .jr190-dday{height:26px;min-width:38px}
 .adm190-audit{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);font-size:.76rem;line-height:1.6;color:#8A5A00}
 .adm190-audit b{display:block;font-size:.8rem;color:#8A5A00;margin-bottom:2px}
 @media(max-width:359px){.jr190-kpi b{font-size:.92rem}}
+</style>
+<style id="v192Style">
+/* v192 — 보호자 연락 1탭 전화 · 리포트 공유 대상 선택 */
+.tel-link187{color:var(--blue-ink,#1B64DA);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.tp-call187{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tp-calbtn187{width:auto !important;display:inline-flex !important;align-items:center;min-height:38px !important;padding:4px 10px !important;font-size:.78rem !important;border-radius:999px !important}
+.rc-target192{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.rc-target192 .chip{min-height:40px;padding:6px 12px;font-size:.82rem}
+.rc-target192 .chip.is-on,.rc-target192 .chip[aria-pressed="true"]{background:var(--blue-ink,#1B64DA);border-color:var(--blue-ink,#1B64DA);color:#fff;font-weight:800}
+.rc-target-note192{margin:0 2px 10px;font-size:.8rem;line-height:1.55;color:var(--ink-2,#6B7684);font-weight:600}
 </style>
 
 <body>
@@ -1821,7 +1831,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v191</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v192</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1835,7 +1845,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v191</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v192</p>
     </section>
 
     
@@ -2049,6 +2059,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           <button class="d3-act-row" type="button" data-patact="repeat">
             <span class="d3-act-ic" aria-hidden="true"><svg class="ic"><use href="#i-refresh"/></svg></span>
             <span class="d3-act-t"><b>고정 스케줄</b><small>매주 같은 요일·시간으로 예약</small></span>
+            <svg class="ic d3-act-go" aria-hidden="true"><use href="#i-chev-r"/></svg>
+          </button>
+          <!-- v192 — 보호자 리포트: v190 단일 소스 요약으로 리포트 본문 미리보기(시트) + 공유 대상 선택 -->
+          <button class="d3-act-row" type="button" data-patact="report192" id="tpPatReport192">
+            <span class="d3-act-ic" aria-hidden="true"><svg class="ic"><use href="#i-doc"/></svg></span>
+            <span class="d3-act-t"><b>보호자 리포트</b><small>리포트 본문 미리보기 · 공유 대상 선택</small></span>
             <svg class="ic d3-act-go" aria-hidden="true"><use href="#i-chev-r"/></svg>
           </button>
         </div>
@@ -3689,6 +3705,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="reportSheetTitle">고객 공유 리포트</h2>
       <p class="sheet-desc">한 장으로 회복 상황을 전해 보세요.</p>
+      <!-- v192 — 공유 대상 선택(본인 / 보호자 / 본인·보호자 함께) 후 복사·공유 안내 -->
+      <div class="rc-target192" id="reportTarget" role="group" aria-label="공유 대상 선택">
+        <button type="button" class="chip" data-rptarget="self" aria-pressed="false">본인</button>
+        <button type="button" class="chip is-on" data-rptarget="guardian" aria-pressed="true">보호자</button>
+        <button type="button" class="chip" data-rptarget="both" aria-pressed="false">본인·보호자 함께</button>
+      </div>
+      <p class="rc-target-note192" id="reportTargetNote" data-rptarget-note>공유 대상 · 보호자 — 가족·보호자에게 전달하는 요약이에요. 원치 않으면 언제든 공유를 철회할 수 있어요.</p>
       <article class="rc-card" id="reportCard" aria-label="고객 공유용 회복 리포트"></article>
       <div class="rc-actions">
         <button class="btn btn-navy" id="reportCopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>요약 텍스트 복사</button>
@@ -3707,6 +3730,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="weeklyTitle">이번 주 고객 리포트</h2>
       <p class="sheet-desc">이번 주 방문 일지를 묶어 한 장으로 정리했어요.</p>
+      <div class="rc-target192" id="weeklyTarget" role="group" aria-label="공유 대상 선택">
+        <button type="button" class="chip" data-rptarget="self" aria-pressed="false">본인</button>
+        <button type="button" class="chip is-on" data-rptarget="guardian" aria-pressed="true">보호자</button>
+        <button type="button" class="chip" data-rptarget="both" aria-pressed="false">본인·보호자 함께</button>
+      </div>
+      <p class="rc-target-note192" id="weeklyTargetNote" data-rptarget-note>공유 대상 · 보호자 — 가족·보호자에게 전달하는 요약이에요. 원치 않으면 언제든 공유를 철회할 수 있어요.</p>
       <div id="weeklySheetBody"></div>
       <div class="rc-actions">
         <button class="btn btn-navy" id="weeklySheetCopy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>공유용 텍스트 복사</button>
@@ -5178,7 +5207,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v191 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v192 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5439,7 +5468,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v191', updatedAt: '2026-12-26', visitMinutes: 60,
+      version: 'v192', updatedAt: '2026-12-26', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5517,7 +5546,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v191'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v192'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -20786,6 +20815,25 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      기간·선생님·다음 방문·목표 달성도 한 화면, 공유 만료·철회 안내 포함.
      =================================================================== */
   var reportPatientOverride190 = '';
+  /* v192 — 공유 대상 선택(본인 / 보호자 / 본인·보호자 함께) + 복사·공유 안내 */
+  var SHARE_TARGET192 = 'guardian';
+  function shareTargetLabel192(v) { return v === 'self' ? '본인' : (v === 'both' ? '본인·보호자 함께' : '보호자'); }
+  function shareTargetNote192(v) {
+    if (v === 'self') return '공유 대상 · 본인 — 본인이 기록을 확인하는 용도예요.';
+    if (v === 'both') return '공유 대상 · 본인·보호자 함께 — 본인 확인과 보호자 공유에 함께 쓰는 요약이에요. 원치 않으면 언제든 공유를 철회할 수 있어요.';
+    return '공유 대상 · 보호자 — 가족·보호자에게 전달하는 요약이에요. 원치 않으면 언제든 공유를 철회할 수 있어요.';
+  }
+  function paintShareTarget192(v) {
+    if (v === 'self' || v === 'guardian' || v === 'both') SHARE_TARGET192 = v; else v = SHARE_TARGET192;
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-rptarget]'), function (b) {
+        var on = b.getAttribute('data-rptarget') === SHARE_TARGET192;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-rptarget-note]'), function (n) { n.textContent = shareTargetNote192(SHARE_TARGET192); });
+    } catch (e192pt) {}
+    return SHARE_TARGET192;
+  }
   /* v190 — 보호자 리포트는 선택 환자 기준: 선생님이 평가지 모달에서 다른 환자를 열면 그 환자 레코드로 만든다 */
   function reportRecord190() {
     if (reportPatientOverride190 && !samePatientName190(reportPatientOverride190, customerName())) {
@@ -20878,6 +20926,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var lines = [];
     lines.push('[똑똑쌤 회복 리포트]');
     lines.push(f.name + ' · ' + TtModel.fmt.dateFull(TtModel.todayIsoKst()) + ' 기준');
+    lines.push('공유 대상: ' + shareTargetLabel192(SHARE_TARGET192));
     lines.push(f.teacher + (f.license ? ' (' + f.license + ')' : ''));
     lines.push('');
     lines.push('· 누적 ' + rec.completed + '회차 / 전체 ' + rec.total + '회차 (' + rec.pct + '%)');
@@ -20982,6 +21031,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   function openReport() {
     renderReport();
+    paintShareTarget192(SHARE_TARGET192);
     openSheetEl('#reportSheet');
     var svg = $('#reportChart svg');
     if (svg) {
@@ -21021,7 +21071,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (e.target.closest('[data-report-close]') || e.target.id === 'reportSheet') { closeSheetEl('#reportSheet'); return; }
     if (e.target.closest('#reportCopy')) {
       var okCopy = copyToClipboard(reportCopyText());
-      toast(okCopy ? '고객 공유용 요약이 복사되었어요' : '복사가 안 되면 리포트를 길게 눌러 저장해 주세요.');
+      toast(okCopy ? shareTargetLabel192(SHARE_TARGET192) + ' 공유용 요약이 복사되었어요' : '복사가 안 되면 리포트를 길게 눌러 저장해 주세요.');
+      return;
+    }
+    /* v192 — 공유 대상 선택(본인 / 보호자 / 본인·보호자 함께) */
+    var rptBtn = e.target.closest ? e.target.closest('[data-rptarget]') : null;
+    if (rptBtn) {
+      paintShareTarget192(rptBtn.getAttribute('data-rptarget'));
+      toast('공유 대상을 ' + shareTargetLabel192(SHARE_TARGET192) + '(으)로 골랐어요');
       return;
     }
   });
@@ -22070,6 +22127,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (!r || !r.rounds) { toast('이번 주 방문 일지가 아직 없어요.'); return r; }
     var body = $('#weeklySheetBody');
     if (body) body.innerHTML = weeklySheetHtml(r);
+    paintShareTarget192(SHARE_TARGET192);
     openSheetEl('#weeklySheet');
     try { window.__ttokttokWeekly = { from: r && r.from, to: r && r.to, rounds: r ? r.rounds : 0, nextFocus: r ? r.nextFocus : '', text: r ? r.text : '', at: Date.now() }; } catch (e) {}
     return r;
@@ -22078,10 +22136,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var r = weeklyReportData();
     var text = r ? r.text : '';
     if (!text || !r.rounds) { toast('이번 주 일지가 아직 없어요.'); return false; }
+    /* v192 — 공유 대상(본인 / 보호자 / 본인·보호자 함께)을 요약에 함께 적어 보낸다 */
+    text = text + '\n\n· 공유 대상: ' + shareTargetLabel192(SHARE_TARGET192) + '\n* ' + shareTargetNote192(SHARE_TARGET192).replace('공유 대상 · ', '');
     /* v180 — 실제 복사가 끝났을 때만 성공 토스트(클립보드 거부 시 textarea 방식으로 한 번 더 시도) */
     var finish180 = function (ok) {
-      try { window.__ttokttokWeeklyCopy = { text: text, copied: !!ok, at: Date.now() }; } catch (e) {}
-      toast(ok ? '주간 리포트 요약을 복사했어요. 카카오톡에 붙여넣어 주세요.' : '복사가 막혀 있어요. 리포트를 길게 눌러 저장해 주세요.');
+      try { window.__ttokttokWeeklyCopy = { text: text, copied: !!ok, target: SHARE_TARGET192, at: Date.now() }; } catch (e) {}
+      toast(ok ? shareTargetLabel192(SHARE_TARGET192) + ' 공유용 주간 리포트 요약을 복사했어요. 카카오톡에 붙여넣어 주세요.' : '복사가 막혀 있어요. 리포트를 길게 눌러 저장해 주세요.');
     };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -23138,23 +23198,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      · 방문 요청 거절 사유 모달 + 10초 되돌리기 토스트
      · 일정 카드 → 환자 상세 이동, 지각·당일취소·노쇼 진입점
      =================================================================== */
+  /* v192 — 보호자 관계·예시 연락처(이름·관계·번호)를 분리하고 1탭 전화(tel:)로 연결한다.
+     모든 번호는 010-0000-xxxx 형태의 시연용 예시 번호이며 실제 개인정보가 아니다. */
   var TP_PREP187 = {
-    '김○○': { addr: '경기 고양시 일산동구 중앙로 1275 · ○○아파트 103동 1202호', door: '103동 출입구 → 1202호 (현관 벨)', phone: '010-0000-1001', guardian: '보호자(딸) 010-0000-2001', supplies: ['미끄럼 방지 양말', '팔걸이 의자 1개', '2m 매트 공간'], cautions: ['금기 · 오른쪽 어깨 90° 이상 거상 금지', '낙상 주의 · 서 있을 때 항상 옆에서 부축'], summary: '낙상 주의 · 어깨 거상 금지' },
-    '박○○': { addr: '경기 파주시 야당동 1042 · ○○빌라 3동 201호', door: '3동 공동현관 비밀번호는 방문 전 문자로 안내', phone: '010-0000-1002', guardian: '보호자(배우자) 010-0000-2002', supplies: ['계단 손잡이 확인', '냉찜질 팩', '무릎 펴기용 매트'], cautions: ['금기 · 무릎 완전 굽힘 90° 이상 금지', '낙상 주의 · 좌측 무릎 부종이 있으면 운동 중단'], summary: '무릎 굽힘 제한 · 부종 확인' },
-    '최○○': { addr: '경기 고양시 일산동구 무궁화로 21 · ○○주공 105동 801호', door: '105동 입구에서 경비실에 방문 선생님이라고 말씀해 주세요', phone: '010-0000-1003', guardian: '보호자(아들) 010-0000-2003', supplies: ['지팡이', '요추 지지대', '장애물 없는 동선 확보'], cautions: ['금기 · 어지럼증을 호소하면 즉시 중단', '낙상 주의 · 일어설 때 30초 이상 서 있기'], summary: '낙상 위험 · 어지럼증 주의' },
-    '정하윤': { addr: '경기 파주시 야당동 880 · ○○아파트 101동 1503호', door: '101동 지하주차장 엘리베이터 이용', phone: '010-0000-1004', guardian: '보호자(어머니) 010-0000-2004', supplies: ['운동화', '발목 보조기', '탄성 밴드'], cautions: ['금기 · 발목 외전 시 통증이 심하면 중단', '낙상 주의 · 균형 훈련 때 벽을 짚게 하기'], summary: '발목 통증 확인 · 균형 훈련 보호' },
-    '이만복': { addr: '경기 파주시 야당동 1120 · ○○타운 2동 302호', door: '2동 302호 (현관 벨)', phone: '010-0000-1005', guardian: '보호자(배우자) 010-0000-2005', supplies: ['무릎 보조기', '냉찜질 팩', '침대 높이 확인'], cautions: ['금기 · 수술 부위 압박 금지', '낙상 주의 · 기립 시 혈압 변화 확인'], summary: '수술 부위 부종 · 낙상 주의' },
-    '현수': { addr: '경기 파주시 와동동 1234 · ○○아파트 101동 1001호', door: '101동 1001호 (현관 벨)', phone: '010-0000-1006', guardian: '보호자 010-0000-2006', supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['금기 · 통증 7점 이상이면 운동 중단', '낙상 주의 · 계단 이용 시 부축'], summary: '통증 확인 · 계단 부축' }
+    '김○○': { addr: '경기 고양시 일산동구 중앙로 1275 · ○○아파트 103동 1202호', door: '103동 출입구 → 1202호 (현관 벨)', phone: '010-0000-1001', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2001' }, supplies: ['미끄럼 방지 양말', '팔걸이 의자 1개', '2m 매트 공간'], cautions: ['금기 · 오른쪽 어깨 90° 이상 거상 금지', '낙상 주의 · 서 있을 때 항상 옆에서 부축'], summary: '낙상 주의 · 어깨 거상 금지' },
+    '박○○': { addr: '경기 파주시 야당동 1042 · ○○빌라 3동 201호', door: '3동 공동현관 비밀번호는 방문 전 문자로 안내', phone: '010-0000-1002', guardian: { name: '박수민', relation: '배우자', phone: '010-0000-2002' }, supplies: ['계단 손잡이 확인', '냉찜질 팩', '무릎 펴기용 매트'], cautions: ['금기 · 무릎 완전 굽힘 90° 이상 금지', '낙상 주의 · 좌측 무릎 부종이 있으면 운동 중단'], summary: '무릎 굽힘 제한 · 부종 확인' },
+    '최○○': { addr: '경기 고양시 일산동구 무궁화로 21 · ○○주공 105동 801호', door: '105동 입구에서 경비실에 방문 선생님이라고 말씀해 주세요', phone: '010-0000-1003', guardian: { name: '최민수', relation: '자녀', phone: '010-0000-2003' }, supplies: ['지팡이', '요추 지지대', '장애물 없는 동선 확보'], cautions: ['금기 · 어지럼증을 호소하면 즉시 중단', '낙상 주의 · 일어설 때 30초 이상 서 있기'], summary: '낙상 위험 · 어지럼증 주의' },
+    '정하윤': { addr: '경기 파주시 야당동 880 · ○○아파트 101동 1503호', door: '101동 지하주차장 엘리베이터 이용', phone: '010-0000-1004', guardian: { name: '이정희', relation: '어머니', phone: '010-0000-2004' }, supplies: ['운동화', '발목 보조기', '탄성 밴드'], cautions: ['금기 · 발목 외전 시 통증이 심하면 중단', '낙상 주의 · 균형 훈련 때 벽을 짚게 하기'], summary: '발목 통증 확인 · 균형 훈련 보호' },
+    '이만복': { addr: '경기 파주시 야당동 1120 · ○○타운 2동 302호', door: '2동 302호 (현관 벨)', phone: '010-0000-1005', guardian: { name: '이순자', relation: '배우자', phone: '010-0000-2005' }, supplies: ['무릎 보조기', '냉찜질 팩', '침대 높이 확인'], cautions: ['금기 · 수술 부위 압박 금지', '낙상 주의 · 기립 시 혈압 변화 확인'], summary: '수술 부위 부종 · 낙상 주의' },
+    '현수': { addr: '경기 파주시 와동동 1234 · ○○아파트 101동 1001호', door: '101동 1001호 (현관 벨)', phone: '010-0000-1006', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2006' }, supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['금기 · 통증 7점 이상이면 운동 중단', '낙상 주의 · 계단 이용 시 부축'], summary: '통증 확인 · 계단 부축' }
   };
   function tpPrepKey187(name) { return String(name || '').replace(/\s*님\s*$/, '').trim(); }
   function tpPrepOf187(name) {
     var k = tpPrepKey187(name);
     if (TP_PREP187[k]) return TP_PREP187[k];
-    return { addr: '방문 전 주소를 확인해 주세요', door: '방문 전 연락으로 출입 방법을 확인해요', phone: '010-0000-0000', guardian: '보호자 연락처는 방문 전 확인', supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['낙상 주의 · 서 있을 때 옆에서 부축', '통증 7점 이상이면 운동을 멈춰 주세요'], summary: '낙상 주의' };
+    /* v192 — 매핑에 없는 환자도 '방문 전 확인' 문구만 두지 않고 보호자 관계·예시 번호를 보여 준다 */
+    return { addr: '방문 전 주소를 확인해 주세요', door: '방문 전 연락으로 출입 방법을 확인해요', phone: '010-0000-0000', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-0000' }, supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['낙상 주의 · 서 있을 때 옆에서 부축', '통증 7점 이상이면 운동을 멈춰 주세요'], summary: '낙상 주의' };
+  }
+  /* v192 — 보호자 표시(이름·관계)와 전화 걸기 링크(tel:) */
+  function tpGuardianObj187(g) {
+    if (g && typeof g === 'object') return { name: String(g.name || '김지연'), relation: String(g.relation || '보호자'), phone: String(g.phone || '010-0000-0000') };
+    var raw = String(g || '');
+    var m = raw.match(/(01[0-9][-0-9]{8,11})/);
+    return { name: raw.replace(/보호자\s*\(?|\(?[^()]*\)?|[0-9-]/g, '').trim() || '보호자', relation: (raw.match(/\(([^)]+)\)/) || [])[1] || '보호자', phone: m ? m[1] : '010-0000-0000' };
+  }
+  function tpTelHref187(v) { return 'tel:' + String(v == null ? '' : v).replace(/[^0-9+]/g, ''); }
+  function tpGuardianText187(g) {
+    var o = tpGuardianObj187(g);
+    return '보호자 ' + o.name + '(' + o.relation + ')';
   }
   function tpPrepHtml187(name, opts) {
     var o = opts || {};
     var p = tpPrepOf187(name);
+    var g = tpGuardianObj187(p.guardian);
+    var gText = '보호자 ' + g.name + '(' + g.relation + ')';
     return '<div class="card tp-prep187" data-tp-prep187="' + esc(tpPrepKey187(name)) + '">' +
       (o.head !== false ? '<div class="card-head prep-h mb-4"><h2>' + esc(o.title || '다음 방문 준비') + '</h2><span class="fs-micro c-cap">' + esc(o.when || '4가지만 확인하세요') + '</span></div>' : '') +
       '<div class="tp-prep-grid187">' +
@@ -23162,8 +23239,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '<p>' + esc(p.addr) + '</p><p class="fs-micro c-cap">' + esc(p.door) + '</p>' +
           '<button class="btn btn-outline btn-sm" type="button" data-tp-nav187="' + esc(p.addr) + '">길찾기 · 주소 복사</button></section>' +
         '<section class="prep187-b" data-prep187="contact"><b>② 환자 · 보호자 연락</b>' +
-          '<p>환자 ' + esc(p.phone) + '</p><p>' + esc(p.guardian) + '</p>' +
-          '<p class="fs-micro c-cap">* 시연용 예시 번호예요.</p></section>' +
+          '<p class="tp-call187" data-tp-call187-row="patient">환자 <a class="tel-link187" href="' + esc(tpTelHref187(p.phone)) + '">' + esc(p.phone) + '</a>' +
+            '<a class="btn btn-outline btn-sm tp-calbtn187" href="' + esc(tpTelHref187(p.phone)) + '" data-tp-call187="patient" aria-label="환자 ' + esc(p.phone) + '로 전화하기">전화하기</a></p>' +
+          '<p class="tp-call187" data-tp-call187-row="guardian" data-tp-guardian187="1">' + esc(gText) + ' · <a class="tel-link187" href="' + esc(tpTelHref187(g.phone)) + '">' + esc(g.phone) + '</a>' +
+            '<a class="btn btn-outline btn-sm tp-calbtn187" href="' + esc(tpTelHref187(g.phone)) + '" data-tp-call187="guardian" aria-label="' + esc(gText) + ' ' + esc(g.phone) + '로 전화하기">전화하기</a></p>' +
+          '<p class="fs-micro c-cap">* 시연용 예시 번호예요. 실제 개인정보가 아니에요.</p></section>' +
         '<section class="prep187-b" data-prep187="supplies"><b>③ 준비물</b><ul>' + p.supplies.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
         '<section class="prep187-b prep187-caut" data-prep187="cautions"><b>④ 주의사항 (금기 · 낙상)</b><ul>' + p.cautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
       '</div></div>';
@@ -38367,6 +38447,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (k === 'journal') return openJournal();
         if (k === 'schedule') return openSched();
         if (k === 'repeat') return openRepeat();
+        /* v192 — 보호자 리포트: 지금 보고 있는 환자의 v190 레코드로 리포트 본문 시트(#reportSheet)를 연다 */
+        if (k === 'report192') {
+          try {
+            if (typeof openGuardianReport190 === 'function') { openGuardianReport190(cur ? (cur + ' 님') : ''); }
+            else { reportPatientOverride190 = cur ? (cur + ' 님') : ''; openReport(); }
+          } catch (eRpt192) { toast('리포트를 열지 못했어요.'); }
+          return;
+        }
         if (k === 'message') {
           try { openChat((partner && partner.id) || 'park', { as: 'teacher', patient: cur }); }
           catch (e3) { toast('대화를 열지 못했어요.'); }
@@ -39265,6 +39353,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     html += '<div class="adm190-audit" id="admRecAudit190"><b>내보내기 · 권한과 감사 로그 안내</b>' +
       '환자 기록·리포트 내보내기(CSV/PDF)는 관리자 권한 확인 후 감사 로그(누가·언제·무엇을)가 남은 경우에만 열려요. 이 화면은 시연이라 실제 내보내기 파일을 만들지 않아요.' +
       '<div class="mt-8"><button class="btn btn-outline btn-sm" type="button" id="admRecExportBtn190" aria-disabled="true" disabled style="width:auto">내보내기 (권한·감사 로그 필요)</button></div></div>';
+    html += '<button class="btn btn-navy btn-sm mt-8" type="button" id="admRecReportBtn192" style="width:auto">리포트 본문 미리보기</button>';
     html += '<button class="btn btn-ghost btn-sm mt-8" type="button" data-admrec-close190 style="width:auto">목록으로</button>';
     d.innerHTML = html;
   }
@@ -39275,6 +39364,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (row) { e.preventDefault(); renderAdminRecordDetail190(row.getAttribute('data-admrec190')); return; }
     if (t.closest('[data-admrec-close190]')) { e.preventDefault(); admRecSel190 = ''; var d = $('#admRecDetail190'); if (d) { d.hidden = true; d.innerHTML = ''; } return; }
     if (t.closest('#admRecExportBtn190')) { e.preventDefault(); toast('내보내기는 관리자 권한 확인과 감사 로그 기록 뒤에만 열려요.'); return; }
+    /* v192 — v190 단일 소스 레코드로 리포트 본문 미리보기(시트) + 공유 대상 선택 */
+    if (t.closest('#admRecReportBtn192')) {
+      e.preventDefault();
+      try { reportPatientOverride190 = admRecSel190 || ''; openReport(); } catch (e192ar) { toast('리포트를 열지 못했어요.'); }
+      return;
+    }
   }, true);
   document.addEventListener('input', function (e) {
     if (e.target && e.target.id === 'admRecSearch190') renderAdminRecords190();
@@ -42275,7 +42370,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v191';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v192';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 

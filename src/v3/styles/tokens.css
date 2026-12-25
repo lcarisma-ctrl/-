@@ -196,6 +196,8 @@ h1, h2, h3, h4, p { margin: 0; }
   -webkit-overflow-scrolling: touch;
   /* v189 — 뮤즈 00:00: 탭바(64) + 여백(16) + 숨(16) = 96 + 안전영역. 스크롤 끝에서 마지막 CTA가 탭바 위 16px 이상 남는다 */
   padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  /* v192 — scrollIntoView·포커스 이동 시에도 하단 탭바 위로 올라오게 */
+  scroll-padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
 .app__screen {

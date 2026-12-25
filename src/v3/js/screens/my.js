@@ -8,8 +8,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v191';
-  } catch (_) { return 'v191'; }
+    return (m && m.getAttribute('content')) || 'v192';
+  } catch (_) { return 'v192'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -174,10 +174,10 @@ export function html(ctx) {
       <a class="contact kakao" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의</a>
       <button class="contact ask" type="button" data-act="ask">${icon('file', { size: 20, stroke: 2 })}문의 남기기</button>
     </div>
-    <p class="notice" style="margin-top:16px;text-align:center">전화 상담은 운영하지 않아요. 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
+    <p class="notice" style="margin-top:16px;text-align:center">전화 상담은 운영하지 않아요. 문의를 남기시면 대표님이 확인 후 전화드립니다.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
 
     <div class="legal">
-      <p><b>똑똑쌤</b> · 문의는 카카오 채널 또는 상담 탭 문의 남기기</p>
+      <p><b>똑똑쌤</b> · 문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>

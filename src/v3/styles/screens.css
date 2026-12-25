@@ -617,7 +617,7 @@ html[data-font-scale="lg"] .profile .wallet b{font-size:min(1.25rem,20px);white-
 html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacing:-.02em}
 
 /* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
-.screen[data-screen="consult"]{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
+.screen[data-screen="consult"]{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 
 /* ==========================================================================
    v177 — 월간 달력 (관리 > 일정 · 예약 날짜 선택 · 일정 변경 시트)
@@ -826,3 +826,57 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .inq-opt select{min-height:48px;padding:12px 14px;font-size:.9375rem}
 .inq-opt input{min-height:48px}
 .inq-opt-note{margin:0 0 12px;font-size:.75rem;font-weight:600;line-height:1.6;color:var(--faint);word-break:keep-all}
+
+/* ---------- v192 — 보호자 대리 신청·공유 대상·필수 표시·접근성(아주 크게) ---------- */
+/* 긴급 119·고객센터 031-919-8577 전화 링크 */
+.tel-link{color:var(--blue-d);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+/* 필수 항목 * 표시 */
+.req{color:var(--red);font-weight:800;margin-left:2px}
+/* 상담 화면 프로필 심사 안내(클래스 기반) */
+.consult-review-notice{margin:14px 20px 0;padding:14px 16px;border:1px solid var(--blue-ring);background:var(--blue-soft)}
+.consult-review-notice b{display:block;font-size:.9rem;color:var(--navy);line-height:1.5}
+.consult-review-notice p{margin:5px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
+/* v192 — 찾기 지역 칩: 360·390px 아주 크게에서도 잘리지 않고 모두 보이게 줄바꿈 허용 */
+.chips.region-chips{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+/* 상담 맥락 칩 — 맥락 해제·문구 넣기 버튼 묶음 */
+.inq-context .inq-ctx-acts{display:flex;flex:none;flex-direction:column;align-items:stretch;gap:2px}
+.inq-context .inq-ctx-acts button{min-height:40px;padding:6px 8px}
+.inq-context #inqCtxFill{background:var(--blue-d);color:#fff;border-radius:10px;font-weight:700}
+/* v192 — '가족이 대신 신청' 토글 스위치 */
+.inq-proxy-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px;min-height:56px}
+.inq-proxy-toggle .ipt-txt{flex:1;min-width:0}
+.inq-proxy-toggle b{display:block;font-size:0.9375rem;font-weight:800;color:var(--navy);line-height:1.35}
+.inq-proxy-toggle small{display:block;margin-top:2px;font-size:0.78125rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.inq-proxy-toggle .ipt-sw{flex:none;width:50px;height:30px;border-radius:999px;background:#d7dce2;position:relative;transition:background .15s}
+.inq-proxy-toggle .ipt-sw i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,33,61,.25);transition:transform .15s}
+.inq-proxy-toggle[aria-checked="true"]{border-color:var(--blue)}
+.inq-proxy-toggle[aria-checked="true"] .ipt-sw{background:var(--blue-d)}
+.inq-proxy-toggle[aria-checked="true"] .ipt-sw i{transform:translateX(20px)}
+/* v192 — 보호자 대리 신청 분리 입력 영역 */
+.inq-proxy{border:1.5px solid #bcd7fb;background:var(--blue-soft);border-radius:18px;padding:14px 14px 4px;margin:2px 0 14px}
+.inq-proxy-h{margin:0 0 10px;font-size:0.875rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all}
+.inq-proxy-h small{display:block;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--faint)}
+.inq-proxy .field{margin-bottom:12px}
+.inq-proxy select,.inq-proxy input{min-height:48px}
+/* v192 — 알림 설정 시트 '완료' 버튼 하단 여백(아주 크게·짧은 화면에서 잘림 방지) */
+.notiset-body{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+/* v192 — 보호자 리포트 공유 대상 선택·본문 미리보기 */
+.rec-target{display:flex;gap:4px;background:var(--m-bg);border-radius:999px;padding:3px;margin:0}
+.rec-target button{flex:1;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:none;font-size:0.8125rem;font-weight:700;color:var(--sub);white-space:nowrap;line-height:1.2}
+.rec-target button[aria-pressed="true"]{background:#fff;color:var(--blue-d);font-weight:800;box-shadow:0 1px 6px rgba(20,33,61,.14)}
+.report-preview .rp-line{margin:0 0 4px;font-size:.82rem;line-height:1.6;color:var(--ink);word-break:keep-all}
+.report-preview .rp-line:last-child{margin-bottom:0}
+/* v192 — 아주 크게 + 짧은 화면(360×640): 상담 첫 화면의 카카오 상담 버튼이 하단 탭바에 가리지 않게 위쪽 간격을 압축 */
+@media (max-height: 700px) {
+  html[data-font-scale="lg"] .consult-review-notice{margin:8px 16px 0;padding:10px 12px}
+  html[data-font-scale="lg"] .consult-review-notice b{font-size:0.8rem;line-height:1.35}
+  html[data-font-scale="lg"] .consult-review-notice p{font-size:0.72rem;line-height:1.4;margin-top:3px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .chat-sec .sec-head{margin-bottom:8px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .chat-sec .sec-head h3{font-size:0.95rem}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .chat-sec .sec-head p{font-size:0.75rem;line-height:1.35;margin-top:2px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card{padding:14px 14px 12px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card .lock-ic{width:36px;height:36px;border-radius:12px;margin-bottom:6px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card h4{font-size:0.86rem;margin-bottom:4px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card p{font-size:0.76rem;line-height:1.42;margin-bottom:10px}
+  html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card .btn{min-height:48px;padding:10px 12px;font-size:0.8rem}
+}

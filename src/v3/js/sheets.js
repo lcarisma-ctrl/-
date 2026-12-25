@@ -5,6 +5,7 @@ import {
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
   couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL,
   REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing,
+  REPORT_TARGETS, reportTargetOf, SUPPORT_TEL,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -235,7 +236,7 @@ export function openChatInfo(ctx) {
   const rows = [
     ['chat', '선생님과 직접 이야기해요', '예약이 확정된 뒤 방문 전후 궁금한 점, 운동 방법, 상태 변화를 담당 선생님과 나눠요.'],
     ['timer', '답변 시간', '방문 중에는 답변이 늦을 수 있어요. 보통 당일 안에 답해 드립니다.'],
-    ['shield', '안전 기준', '통증이 심하거나 응급 상황이면 채팅보다 의료기관·119가 먼저예요. 채팅은 진단·치료를 대신하지 않습니다.'],
+    ['shield', '안전 기준', '통증이 심하거나 응급 상황이면 채팅보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저예요. 채팅은 진단·치료를 대신하지 않습니다.'],
     ['users', '고객센터와 나눠요', '가격·결제·환불·일정 확정은 상담 탭의 카카오 문의나 전화 문의 남기기로 처리해요. 개인 전화번호는 주고받지 않습니다.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   openSheet('채팅 안내', `<div class="card">${rows}</div>`
@@ -297,6 +298,7 @@ export function openBiz(ctx) {
     + `<div class="row"><span class="k">통신판매업 신고</span><span class="v">${b.mailOrder}</span></div>`
     + `<div class="row"><span class="k">사업장 주소</span><span class="v">${b.addr}</span></div>`
     + `<div class="row"><span class="k">문의 방식</span><span class="v">카카오 채널 · 문의 남기기</span></div>`
+    + `<div class="row"><span class="k">고객센터</span><span class="v"><a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></span></div>`
     + `<div class="row"><span class="k">전화 안내</span><span class="v">문의 확인 후 대표님이 전화</span></div>`
     + '</div>'
     + `<p class="sheet-lead" style="margin-top:16px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. ${BRAND.disclaimer}</p>`);
@@ -626,12 +628,15 @@ export function openNotiSet(ctx) {
   const prefs = ctx.state.notifPrefs || (ctx.state.notifPrefs = { booking: true, chat: true, promo: false });
   const rows = NOTIF_PREFS.map((p) => `<div class="set-row"><div><b>${p.label}</b><span>${p.desc}</span></div>`
     + `<button class="switch" type="button" role="switch" data-npref="${p.id}" aria-checked="${!!prefs[p.id]}" aria-label="${p.label}"><i></i></button></div>`).join('');
+  /* v192 — 아주 크게·짧은 화면에서 '완료' 버튼이 시트 하단에 잘리지 않도록 충분한 하단 여백(96px + 안전영역)을 둔다 */
   openSheet('알림 설정',
-    '<p class="sheet-lead">앱 안 알림함에 쌓이는 안내를 골라요. 운영 공지와 예약·안전 안내는 꺼도 남아요.</p>'
+    '<div class="notiset-body">'
+    + '<p class="sheet-lead">앱 안 알림함에 쌓이는 안내를 골라요. 운영 공지와 예약·안전 안내는 꺼도 남아요.</p>'
     + `<div class="card set-list">${rows}</div>`
     + '<p class="notice" style="margin-top:12px">문자·알림톡 발송은 예약·문의 화면에서 동의하신 경우에만 이뤄져요.</p>'
     + '<button class="btn " type="button" id="notisetDone" style="margin-top:12px">완료</button>'
-    + '<button class="btn line" type="button" id="notisetOpen" style="margin-top:9px">알림함 보기</button>');
+    + '<button class="btn line" type="button" id="notisetOpen" style="margin-top:9px">알림함 보기</button>'
+    + '</div>');
   bodyEl.querySelectorAll('[data-npref]').forEach((sw) => sw.addEventListener('click', () => {
     const id = sw.dataset.npref;
     prefs[id] = !prefs[id];
@@ -692,10 +697,12 @@ export function openGuide(ctx) {
 }
 
 export function openSafety(ctx) {
+  /* v192 — 119·고객센터 번호를 글자가 아닌 전화 걸기(tel:) 링크로 안내 */
   openSheet('긴급 연락 · 안전 안내',
-    '<p class="sheet-lead">방문 중 위급하면 먼저 119에 연락해 주세요.</p>'
+    '<p class="sheet-lead" id="safetyLead">방문 중 위급하면 먼저 <a class="tel-link" href="tel:119">119</a>에 연락해 주세요.</p>'
     + '<div class="card">' + SAFETY_ITEMS.map(([b, s]) => `<div class="cred"><span class="ic">${icon('shield', { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('') + '</div>'
-    + `<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>`);
+    + `<p class="notice" style="margin-top:14px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>`
+    + `<p class="sheet-lead" id="safetySupport" style="margin-top:10px">긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>`);
 }
 
 /* ---------- 보호자 리포트 (실제 기록만) · 인쇄(L5) ---------- */
@@ -799,23 +806,57 @@ export function openReport(ctx) {
     ['방문 운동 일지', d.journals.length ? `${d.journals.length}회` : '기록 없음'],
     ['최근 컨디션 체크 (0~10)', d.latest ? `${d.latest.phase === 'eval' ? '첫 컨디션 체크' : '컨디션 체크'} · 통증 ${d.latest.scores.pain ?? '-'}/10 · 움직임 ${d.latest.scores.motion ?? '-'}/10` : '기록 없음'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
-  const lines = [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약]`, `· 예약 ${liveBookings.length}건 · 방문 완료 ${d.done.length}건`,
+  /* v192 — 리포트 본문 미리보기 + 공유 대상 선택(본인 / 보호자 / 본인·보호자 함께) 후 복사·공유 안내 */
+  const baseLines = [`· 예약 ${liveBookings.length}건 · 방문 완료 ${d.done.length}건`,
     `· 남은 이용권 ${d.pass ? store.remainingSessions(ctx.state) + '회' : '없음'}`, `· 자가 측정 ${d.self || '측정 전'}`];
-  if (d.condText) lines.push(`· 오늘의 통증(1~5) ${d.condText}`);
-  if (d.selfLogTodayText) lines.push(`· 오늘의 몸 상태 · 불편감(0~10) ${d.selfLogTodayText}`);
-  if (d.selfLogRecentText) lines.push(`· 최근 몸 상태 기록(0~10) ${d.selfLogRecentText}`);
-  if (d.condHistText) lines.push(`· 최근 오늘의 통증 기록(1~5) ${d.condHistText}`);
-  if (d.done.length) lines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
-  if (d.journals.length) lines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크(0~10) 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
+  if (d.condText) baseLines.push(`· 오늘의 통증(1~5) ${d.condText}`);
+  if (d.selfLogTodayText) baseLines.push(`· 오늘의 몸 상태 · 불편감(0~10) ${d.selfLogTodayText}`);
+  if (d.selfLogRecentText) baseLines.push(`· 최근 몸 상태 기록(0~10) ${d.selfLogRecentText}`);
+  if (d.condHistText) baseLines.push(`· 최근 오늘의 통증 기록(1~5) ${d.condHistText}`);
+  if (d.done.length) baseLines.push('· 방문 완료: ' + d.done.slice(0, 5).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${ctx.plan(b.planId).name}`).join(', '));
+  if (d.journals.length) baseLines.push(`· 방문 운동 일지 ${d.journals.length}건` + (d.latest ? ` · 최근 컨디션 체크(0~10) 통증 ${d.latest.scores.pain ?? '-'}/10, 움직임 ${d.latest.scores.motion ?? '-'}/10` : ''));
+  baseLines.push('* 이 리포트는 가족에게만 공유해 주세요. 공유는 30일 뒤 만료되거나 언제든 철회할 수 있어요.');
+  const linesForTarget = (tgt) => {
+    const t = reportTargetOf(tgt);
+    return [`[똑똑쌤 ${ctx.user().loggedIn ? ctx.user().name + ' 님' : ''} 운동 기록 요약 · ${t.label} 공유]`, `· 공유 대상: ${t.label}`, ...baseLines];
+  };
+  const tgt0 = ['self', 'guardian', 'both'].includes(ctx.state.reportTarget) ? ctx.state.reportTarget : 'guardian';
+  const targetBtns = REPORT_TARGETS.map((t) => `<button type="button" data-rec-target="${t.id}" aria-pressed="${t.id === tgt0}">${t.label}</button>`).join('');
   openSheet('보호자 리포트',
     '<p class="sheet-lead">실제 예약·이용권·자가 측정과 선생님이 남긴 방문 운동 일지·컨디션 체크만 정리했어요. 가짜 기록은 넣지 않아요.</p>'
     + `<div class="card rows">${rows}</div>`
-    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">가족에게 보낼 요약 복사하기</button>'
-    + '<p class="mini-note" style="margin-top:8px">공유 버튼은 요약 문구를 복사해요. 복사한 내용을 카카오톡·문자에 붙여넣어 가족에게 보내세요.</p>'
+    + '<p class="flabel" id="recTargetLabel" style="margin:14px 0 6px">공유 대상 선택</p>'
+    + `<div class="seg rec-target" id="recTargetSeg" role="group" aria-label="공유 대상">${targetBtns}</div>`
+    + '<p class="mini-note" id="recTargetNote" style="margin-top:8px"></p>'
+    + '<div class="card report-preview" id="recReportPreview" aria-label="리포트 본문 미리보기"></div>'
+    + '<button class="btn" type="button" id="recShareBtn" style="margin-top:16px">요약 복사하기</button>'
+    + '<p class="mini-note" id="recShareGuide" style="margin-top:8px"></p>'
     + '<button class="btn soft" type="button" id="recPrintBtn" style="margin-top:9px">인쇄 · PDF 저장</button>');
+  const paintReportTarget = (tgt) => {
+    const t = reportTargetOf(tgt);
+    const ls = linesForTarget(tgt);
+    bodyEl.querySelectorAll('#recTargetSeg [data-rec-target]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.recTarget === tgt)));
+    const note = bodyEl.querySelector('#recTargetNote');
+    if (note) note.textContent = `${t.label} · ${t.note}`;
+    const prev = bodyEl.querySelector('#recReportPreview');
+    if (prev) prev.innerHTML = '<b style="display:block;font-size:.8rem;color:var(--sub);margin-bottom:6px">리포트 본문 미리보기</b>' + ls.map((ln) => `<p class="rp-line">${escHtml(ln)}</p>`).join('');
+    const guide = bodyEl.querySelector('#recShareGuide');
+    if (guide) guide.textContent = `공유 대상은 ${t.label}이에요. 복사한 요약을 카카오톡·문자에 붙여넣어 보내 주세요. 원치 않으면 언제든 공유를 멈출 수 있고, 공유한 요약은 30일 뒤 만료돼요.`;
+    const sb = bodyEl.querySelector('#recShareBtn');
+    if (sb) sb.textContent = `${t.label} 공유용 요약 복사하기`;
+  };
+  paintReportTarget(tgt0);
+  bodyEl.querySelectorAll('#recTargetSeg [data-rec-target]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.recTarget;
+    ctx.state.reportTarget = v;
+    ctx.save();
+    paintReportTarget(v);
+  }));
   bodyEl.querySelector('#recShareBtn').addEventListener('click', () => {
-    const text = lines.join('\n');
-    copyShareText180(ctx, text, '요약을 복사했어요. 카카오톡·문자에 붙여넣어 가족에게 보내세요');
+    const tgt = ['self', 'guardian', 'both'].includes(ctx.state.reportTarget) ? ctx.state.reportTarget : tgt0;
+    const t = reportTargetOf(tgt);
+    const text = linesForTarget(tgt).join('\n');
+    copyShareText180(ctx, text, `${t.label} 공유용 요약을 복사했어요. 카카오톡·문자에 붙여넣어 보내 주세요`);
   });
   bodyEl.querySelector('#recPrintBtn').addEventListener('click', () => {
     const u = ctx.user();
@@ -921,7 +962,7 @@ export function openFallCheck(ctx) {
     const item = FALL_Q[step];
     openSheet('낙상 위험 체크',
       /* v173 — 측정 시작 전에도 같은 안전 안내를 한 줄 둔다 */
-      (step === 0 ? '<p class="sl-safety" id="fallSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 있으면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 체크)</p>' : '')
+      (step === 0 ? '<p class="sl-safety" id="fallSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 있으면 즉시 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요. (진단이 아닌 자가 체크)</p>' : '')
       + `<p class="quiz-step">${step + 1} / ${FALL_Q.length} 질문</p>`
       + `<div class="quiz-bar"><i style="width:${(step / FALL_Q.length) * 100}%"></i></div>`
       + `<p class="quiz-q">${item.q}</p>`
@@ -954,7 +995,7 @@ export function openChairCheck(ctx) {
     + '<circle id="chairRing" cx="60" cy="60" r="54" fill="none" stroke="#1B64DA" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>'
     + '<div class="num"><b id="chairCount">0</b><span id="chairTime">준비되면 시작을 누르세요</span></div></div>'
     /* v173 — 측정 시작 버튼 바로 위에 안전 안내 한 줄 */
-    + '<p class="sl-safety" id="chairSafetyNote" style="margin:2px 0 10px">통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요. (진단이 아닌 자가 측정)</p>'
+    + '<p class="sl-safety" id="chairSafetyNote" style="margin:2px 0 10px">통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요. (진단이 아닌 자가 측정)</p>'
     + '<button class="tap-btn" type="button" id="chairBtn">측정 시작하기</button><div id="chairResult"></div>');
   let count = 0; let left = CHAIR.seconds; let running = false;
   const btn = bodyEl.querySelector('#chairBtn');

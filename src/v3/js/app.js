@@ -54,7 +54,9 @@ const state = {
   evalUsed: false,
   chat: { messages: [] },
   tools: { fall: null, chair: null },
-  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' },
+  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false },
+  /* v192 — 보호자 리포트 공유 대상(본인 / 보호자 / 본인·보호자 함께) */
+  reportTarget: '',
   regionNotice: [],
   profileName: '',
   profile: { name: '', guardianName: '', guardianPhone: '', email: '' },
@@ -321,6 +323,7 @@ const ctx = {
       agree: false, teacherId: null, planId: '', done: false, lastId: '',
       name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
       part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '',
+      proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false,
     });
     state.callbacks = [];
     state.recentSearch = [];
@@ -343,7 +346,8 @@ const ctx = {
     state.evalUsed = false;
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
-    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' };
+    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false };
+    state.reportTarget = '';
     state._consultKeepTeacher = false;
     state._consultKeepPlan = false;
     state._consultKeepQ = false;
@@ -676,7 +680,7 @@ function loadSaved() {
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     if (!auth.sessionToken()) {
       /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
-      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '' });
+      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false });
       state.callbacks = [];
       state.recentSearch = [];
     }
@@ -864,7 +868,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v191',
+  version: 'v192',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

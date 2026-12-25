@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS } from '../data.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
@@ -29,10 +29,15 @@ export function html(ctx) {
   /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
   const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
   const contextQ = String(c.contextQ || '').trim();
+  /* v192 — 기존 문의 본문 보호: 검색어 프리필과 다른 본문이 이미 있으면 덮어쓰지 않고 맥락 칩·‘문구 넣기’로만 반영 */
+  const prefillQ = contextQ ? consultPrefillFor(contextQ) : '';
+  const bodyNow = String(c.body || '');
+  const ctxFillShown = !!contextQ && bodyNow.trim() !== prefillQ;
   const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
-  if (contextQ) ctxBits.push(`검색어 '${escA(contextQ)}'`);
+  if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
+  const proxyOn = !!c.proxy;
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -98,32 +103,72 @@ export function html(ctx) {
         <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
       </div>`;
 
+  /* v192 — 보호자 대리 신청('가족이 대신 신청') ON일 때만 보이는 신청자 관계·방문 대상자 정보·본인 동의 확인 */
+  const proxyFields = proxyOn ? `
+      <div class="inq-proxy" id="inqProxyFields">
+        <p class="inq-proxy-h">신청자(보호자) 정보 <small>위의 이름·연락처는 신청자(보호자) 기준이에요</small></p>
+        <div class="field" id="fInqRelation"><label for="inqRelation">보호자 관계 <span class="req" aria-hidden="true">*</span></label>
+          <select id="inqRelation" aria-required="true">
+            <option value="">관계를 선택해 주세요</option>
+            ${PROXY_RELATIONS.map((x) => `<option value="${x}"${c.relation === x ? ' selected' : ''}>${x}</option>`).join('')}
+          </select>
+          <p class="err">보호자 관계를 선택해 주세요</p></div>
+        <p class="inq-proxy-h" style="margin-top:6px">방문 대상자(어르신) 정보 <small>방문 대상자 정보는 상담과 방문 일정 안내에만 사용해요</small></p>
+        <div class="field" id="fInqTargetName"><label for="inqTargetName">방문 대상자 성함 <span class="req" aria-hidden="true">*</span></label>
+          <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" value="${escA(c.targetName || '')}">
+          <p class="err">방문 대상자 성함을 입력해 주세요</p></div>
+        <div class="field" id="fInqTargetAge"><label for="inqTargetAge">연령대 <span class="req" aria-hidden="true">*</span></label>
+          <select id="inqTargetAge" aria-required="true">
+            <option value="">선택해 주세요</option>
+            ${PROXY_AGE_BANDS.map((x) => `<option value="${x}"${c.targetAge === x ? ' selected' : ''}>${x}</option>`).join('')}
+          </select>
+          <p class="err">연령대를 선택해 주세요</p></div>
+        <div class="field" id="fInqTargetRegion"><label for="inqTargetRegion">거주 지역 <span class="req" aria-hidden="true">*</span></label>
+          <select id="inqTargetRegion" aria-required="true">
+            <option value="">선택해 주세요</option>
+            ${PROXY_TARGET_REGIONS.map((x) => `<option value="${x}"${c.targetRegion === x ? ' selected' : ''}>${x}</option>`).join('')}
+          </select>
+          <p class="err">거주 지역을 선택해 주세요</p></div>
+        <button class="agree" type="button" id="inqProxyConsent" aria-pressed="${!!c.proxyConsent}" aria-required="true" style="margin:2px 0 12px">
+          <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
+          <span><span class="req" aria-hidden="true">*</span> ${escA(PROXY_CONSENT_TEXT)}</span>
+        </button>
+      </div>` : '';
+
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
-        <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
+        <div class="inq-ctx-acts">
+          ${ctxFillShown ? `<button type="button" id="inqCtxFill" data-act="ctx-fill">문구 넣기</button>` : ''}
+          <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
+        </div>
       </div>` : ''}
+      <button class="inq-proxy-toggle" type="button" id="inqProxyToggle" role="switch" aria-checked="${proxyOn}" aria-label="가족이 대신 신청">
+        <span class="ipt-txt"><b>가족이 대신 신청</b><small>보호자·자녀가 어르신 대신 상담을 남길 수 있어요</small></span>
+        <span class="ipt-sw" aria-hidden="true"><i></i></span>
+      </button>
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
-      <div class="field" id="fInqName"><label for="inqName">이름</label>
-        <input id="inqName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${c.name}">
-        <p class="err">이름을 입력해 주세요</p></div>
-      <div class="field" id="fInqPhone"><label for="inqPhone">대표님 전화를 받을 휴대폰 번호</label>
-        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${c.phone}">
+      <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
+        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" value="${c.name}">
+        <p class="err">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
+      <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" value="${c.phone}">
         <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+      ${proxyFields}
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
-      <div class="field" id="fInqBody"><label for="inqBody">문의 내용</label>
-        <textarea id="inqBody" rows="4" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
+      <div class="field" id="fInqBody"><label for="inqBody">문의 내용 <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="inqBody" rows="4" aria-required="true" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
       ${optionalBlock}
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span>연락을 위한 개인정보 수집에 동의해요
+        <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
       <button class="btn" type="button" id="inqSubmit">문의 남기기</button>
-      <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.</p>
+      <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
   const done = `
@@ -138,10 +183,11 @@ export function html(ctx) {
     </div>`;
 
   /* v174 — 예약 진입이 막힌 이유(모든 선생님 프로필 심사 중)를 상담 화면 첫머리에 분명히 안내 */
+  /* v192 — 안내 카드는 클래스 기반(아주 크게·짧은 화면에서 첫 화면 카카오 상담 버튼이 탭바에 가리지 않게 간격 압축) */
   const reviewNotice = !ctx.hasBookable()
-    ? `<div class="card" id="consultReviewNotice" role="note" style="margin:14px 20px 0;padding:14px 16px;border:1px solid var(--blue-ring);background:var(--blue-soft)">`
-      + '<b style="display:block;font-size:.9rem;color:var(--navy);line-height:1.5">현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요</b>'
-      + '<p style="margin:5px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6">프로필 심사가 끝나면 예약·결제가 열려요. 아래 문의 남기기나 카카오 채널로 먼저 문의해 주세요.</p></div>'
+    ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
+      + '<b>현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요</b>'
+      + '<p>프로필 심사가 끝나면 예약·결제가 열려요. 아래 문의 남기기나 카카오 채널로 먼저 문의해 주세요.</p></div>'
     : '';
 
   return `
@@ -213,9 +259,13 @@ export function mount(el, ctx) {
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
     else if (t.id === 'inqBody') c.body = t.value;
     else if (t.id === 'inqDoctorMemo') c.doctorMemo = t.value;
+    else if (t.id === 'inqTargetName') c.targetName = t.value;
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
+    else if (e.target.id === 'inqRelation') c.relation = e.target.value;
+    else if (e.target.id === 'inqTargetAge') c.targetAge = e.target.value;
+    else if (e.target.id === 'inqTargetRegion') c.targetRegion = e.target.value;
     else if (e.target.id === 'inqPhase') c.phase = e.target.value;
     else if (e.target.id === 'inqDoctor') {
       c.doctorNote = e.target.value;
@@ -274,11 +324,37 @@ export function mount(el, ctx) {
       else if (a === 'toInquiry') {
         const t = el.querySelector('#inquiry');
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (a === 'ctx-fill') {
+        /* v192 — 사용자가 누르는 '문구 넣기'로만 검색어 프리필을 반영한다.
+           기존 본문이 있으면 교체 전 확인 모달을 띄우고, 비어 있거나 이미 같은 문구면 바로 넣는다. */
+        const pre = consultPrefillFor(c.contextQ);
+        if (!pre) return;
+        const cur = String(c.body || '').trim();
+        if (!cur) { c.body = pre; c._bodyPrefill = true; ctx.save(); ctx.rerender(); return; }
+        if (cur === pre) { ctx.toast('이미 검색어 문구가 들어가 있어요'); return; }
+        ctx.sheets.openSheet('문의 내용을 바꿀까요?',
+          '<p class="sheet-lead">이미 적어 둔 문의 내용이 있어요. 지금 내용을 지우고 검색어 문구로 바꿀지 골라 주세요. 그대로 두면 기존 내용은 바뀌지 않아요.</p>'
+          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size:.8rem;color:var(--sub)">지금 적어 둔 내용</b>'
+          + `<p id="inqCtxOldBody" style="margin:6px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink);white-space:pre-wrap">${escA(c.body)}</p></div>`
+          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size:.8rem;color:var(--sub)">검색어 문구</b>'
+          + `<p id="inqCtxNewBody" style="margin:6px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink)">${escA(pre)}</p></div>`
+          + '<button class="btn" type="button" id="inqCtxReplace">문구로 바꾸기</button>'
+          + '<button class="btn line" type="button" id="inqCtxKeep" style="margin-top:9px">기존 내용 그대로 두기</button>');
+        const sb = document.getElementById('sheetBody');
+        if (!sb) return;
+        const rep = sb.querySelector('#inqCtxReplace');
+        const keep = sb.querySelector('#inqCtxKeep');
+        if (rep) rep.addEventListener('click', () => {
+          c.body = pre; c._bodyPrefill = true;
+          ctx.save(); ctx.sheets.closeSheet(); ctx.toast('검색어 문구로 바꿨어요'); ctx.rerender();
+        });
+        if (keep) keep.addEventListener('click', () => ctx.sheets.closeSheet());
+        return;
       } else if (a === 'clear-teacher') {
-        /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) */
+        /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) · v192 — 사용자가 쓴 본문은 그대로 둔다 */
         if (c.contextQ) {
-          const pre = `[${c.contextQ}] 수술 후 회복 운동 상담을 원해요.`;
-          if (c.body === pre) c.body = '';
+          const pre = consultPrefillFor(c.contextQ);
+          if (String(c.body || '').trim() === pre) c.body = '';
           c.contextQ = '';
         }
         c.teacherId = null; c.planId = '';
@@ -313,6 +389,21 @@ export function mount(el, ctx) {
     if (cb) { ctx.sheets.openCallback(ctx); return; }
     const np = e.target.closest('[data-act="notifpreview"]');
     if (np) { ctx.sheets.openNotifPreview(ctx); return; }
+    /* v192 — '가족이 대신 신청' 토글: 켜면 신청자(보호자) 관계·방문 대상자 정보·본인 동의 확인 칸을 보여 준다 */
+    const proxyToggle = e.target.closest('#inqProxyToggle');
+    if (proxyToggle) {
+      c.proxy = !c.proxy;
+      if (!c.proxy) c.proxyConsent = false;
+      ctx.save();
+      ctx.rerender();
+      return;
+    }
+    const proxyConsent = e.target.closest('#inqProxyConsent');
+    if (proxyConsent) {
+      c.proxyConsent = !c.proxyConsent;
+      proxyConsent.setAttribute('aria-pressed', String(c.proxyConsent));
+      return;
+    }
     const agree = e.target.closest('#inqAgree');
     if (agree) {
       c.agree = !c.agree;
@@ -325,6 +416,16 @@ export function mount(el, ctx) {
       const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
       const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
       if (!okName || !okPhone || !okBody) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
+      /* v192 — '가족이 대신 신청' ON일 때만 신청자 관계·방문 대상자 정보·본인 동의 확인을 검사한다.
+         OFF(기본)일 때는 기존 상담 폼 흐름과 똑같이 가볍게 제출된다. */
+      if (c.proxy) {
+        const okRel = validate('fInqRelation', 'inqRelation', (v) => !!v);
+        const okTN = validate('fInqTargetName', 'inqTargetName', (v) => v.length >= 2);
+        const okTA = validate('fInqTargetAge', 'inqTargetAge', (v) => !!v);
+        const okTR = validate('fInqTargetRegion', 'inqTargetRegion', (v) => !!v);
+        if (!okRel || !okTN || !okTA || !okTR) { ctx.toast('방문 대상자 정보를 확인해 주세요'); return; }
+        if (!c.proxyConsent) { ctx.toast('방문 대상자 본인의 동의 확인이 필요해요'); return; }
+      }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
@@ -336,7 +437,13 @@ export function mount(el, ctx) {
       else if (c.doctorNote === '없음') opts.push('담당 의사 안내 없음');
       if (c.goal) opts.push(`희망 목표 ${c.goal}`);
       const optText = opts.length ? ` [참고 · ${opts.join(' · ')}]` : '';
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${c.body.trim()}${optText}`;
+      /* v192 — 보호자 대리 신청 정보는 전송 본문 앞에 분명히 남긴다 */
+      const proxyTag = c.proxy
+        ? `[가족이 대신 신청 · 신청자 보호자(${c.relation || '관계 미선택'}) · 방문 대상자 ${String(c.targetName || '').trim()}(${[c.targetAge, c.targetRegion].filter(Boolean).join(' · ') || '정보 미기재'}) · 본인 동의 확인] `
+        : '';
+      /* v192 — 본문을 덮어쓰지 않은 경우에도 검색어 맥락은 전송 내용에 함께 남긴다 */
+      const ctxTag = (c.contextQ && !String(c.body || '').includes(`[${c.contextQ}]`)) ? `[검색어 맥락: ${c.contextQ}] ` : '';
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),

@@ -180,16 +180,24 @@ export function mount(el, ctx, id) {
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
     } else if (act === 'consult') {
-      /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다 */
+      /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다
+         v192 — 기존 문의 본문이 이미 있으면 절대 덮어쓰지 않는다(데이터 유실 방지).
+                비어 있을 때만 자동 프리필하고, 본문이 있으면 맥락 칩 + '문구 넣기' 버튼으로만 반영한다. */
       const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
-      const prevQ = String(ctx.state.consult.contextQ || '');
+      const c0 = ctx.state.consult;
+      const prevQ = String(c0.contextQ || '');
       const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
+      const curBody = String(c0.body || '');
       if (qctx) {
-        if (!ctx.state.consult.body || ctx.state.consult.body === prevPrefill) ctx.state.consult.body = consultPrefillFor(qctx);
-      } else if (prevQ) {
-        if (ctx.state.consult.body === prevPrefill) ctx.state.consult.body = '';
+        if (!curBody.trim()) { c0.body = consultPrefillFor(qctx); c0._bodyPrefill = true; }
+        else if (curBody.trim() === consultPrefillFor(qctx)) { c0._bodyPrefill = true; }
+        else { c0._bodyPrefill = false; }
+      } else if (prevQ && curBody.trim() === prevPrefill) {
+        /* 검색 맥락이 사라지고 본문이 그 프리필뿐이면 비운다(v191 동작 유지) — 사용자가 쓴 본문은 건드리지 않는다 */
+        c0.body = '';
+        c0._bodyPrefill = false;
       }
-      ctx.state.consult.contextQ = qctx;
+      c0.contextQ = qctx;
       ctx.state._consultKeepQ = !!qctx;
       ctx.state.consult.teacherId = p.id;
       ctx.state.consult.planId = '';

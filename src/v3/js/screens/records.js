@@ -85,7 +85,7 @@ function syncSelfLogHistory(ctx, date, log) {
 function safetyNote() {
   return `<div class="safety-note" id="recSafetyNote" role="note" aria-label="운동 안전 안내">`
     + `<b>${icon('shield', { size: 16, stroke: 2 })}운동 중 꼭 지켜 주세요</b>`
-    + '<p>통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 <b>즉시 중단</b>하고 전문의·병원에서 상담받으세요. 응급 상황이면 <b>119</b>에 연락해 주세요.</p>'
+    + '<p>통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 <b>즉시 중단</b>하고 전문의·병원에서 상담받으세요. 응급 상황이면 <b><a class="tel-link" href="tel:119">119</a></b>에 연락해 주세요.</p>'
     + '<p class="sn-fine">이 기록은 진단이 아닌 참고용이고, 똑똑쌤은 의료기관이 아닌 방문 운동·일상 활동 보조 서비스예요.</p>'
     + '</div>';
 }
@@ -122,7 +122,7 @@ function selfLogSection(ctx) {
   return `<div class="sec" id="selfLogBox">
     <div class="sec-head"><div><h3>몸 상태 기록</h3><p>그날 느낀 불편함과 움직임을 가볍게 남겨요</p></div><span class="badge">이 기기에 저장</span></div>
     <div class="card sl-card">
-      <p class="sl-safety" id="slSafetyTop" style="margin:0 0 10px">기록 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="slSafetyTop" style="margin:0 0 10px">기록 전 통증·<wbr>어지러움·<wbr>호흡곤란·<wbr>가슴 통증이 생기면 즉시 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
       <div class="sl-date">
         <button class="sl-nav" type="button" data-act="sl-prev" aria-label="이전 날">${icon('chev-left', { size: 18, stroke: 2 })}</button>
         <div class="sl-day"><b>${dayLabel}</b><span>${rel}${has ? ' · 기록 있음' : ' · 아직 기록 없음'}</span></div>
@@ -562,13 +562,13 @@ function logsHtml(ctx) {
     ${loggedIn ? todaySection(ctx) : ''}
     ${loggedIn ? `<div class="sec">
       <div class="sec-head"><div><h3>내 자가 측정</h3><p>홈에서 측정한 결과가 여기에 쌓여요</p></div></div>
-      <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 즉시 중단하고, 응급 시 119에 연락하세요.</p>
+      <p class="sl-safety" id="metricSafetyNote" style="margin:0 0 10px">측정 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 즉시 중단하고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
       <div class="metric-row">
         <button class="metric" type="button" data-act="fall"><span>낙상 위험 체크</span><b>${t.fall || '아직 측정 전'}</b><small>지금 측정하기</small></button>
         <button class="metric" type="button" data-act="chair"><span>30초 의자 일어나기</span><b>${t.chair || '아직 측정 전'}</b><small>지금 측정하기</small></button>
       </div>
       ${hist}
-      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·<wbr>어지러움·<wbr>호흡곤란이 생기면 즉시 중단하고 응급 시 119에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
+      <p class="notice" style="margin-top:14px">자가 측정은 진단이 아니에요. 측정 중 통증·<wbr>어지러움·<wbr>호흡곤란이 생기면 즉시 중단하고 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요. 측정 결과는 무료 평가 때 선생님과 함께 해석하면 정확합니다.</p>
     </div>` : ''}
   </div>`;
 }
