@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v185">
+<meta name="app-version" content="v186">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1442,7 +1442,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v185</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v186</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1456,6 +1456,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
+      <p class="mp-ver186" id="mpVerBottom186" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v186</p>
     </section>
 
     
@@ -4644,7 +4645,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v185 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v186 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -4905,7 +4906,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v185', updatedAt: '2026-12-25', visitMinutes: 60,
+      version: 'v186', updatedAt: '2026-12-25', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -4983,7 +4984,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v185'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v186'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', before: before, after: clone(next) };
@@ -18527,9 +18528,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   var STORE_KEY = ttDataKey('ttokttok_account_v3');
 
   function seedAccount() {
-    /* v169 · 시연 앱 고객 계정은 본 앱(v3)의 새 사용자와 같은 빈 상태로 연다
-       (예전 시드: 박○○ 선생님 · 서울 강남구 · 8회권 — 본 앱과 다른 데이터라 맞춘다) */
-    if (demo156()) return { profile: { name: '현수' }, passes: [], bookings: [], receipts: [], sessions: [], myReviews: [], consents: [] };
+    /* v186 — 시연(demo.html)도 운영 화면(ops.html)과 같은 단일 출처 시드(8회권 5/8 · 3회차 진행 38% · 방문 완료 3회)로 연다.
+       v169 의 빈 계정 시드는 예전 localStorage 시드와 섞여 기록 숫자가 어긋났다(뮤즈 21:00 지적: 방문완료 2회 / 5회차 11.22 / 8회차 11.08).
+       빈 계정은 ?fresh=1(신규 가입)에서 그대로 열리고 빈 상태 안내도 유지한다. */
     /* v40 · 시드 날짜를 '오늘' 기준으로 계산한다 — 라벨·요일이 달력과 어긋나지 않게. */
     /* v71 · 예약 단계는 '일요일 휴무'로 일요일을 고를 수 없는데, +2일이 일요일이면
        시드 '다음 방문'이 일요일에 잡혔다(금·토에 열면 첫 화면과 예약 달력이 모순).
@@ -18537,28 +18538,23 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var seedIso = nextIso(2);
     if (TtModel.weekdayOf(seedIso) === '일') seedIso = nextIso(3);
     return {
+      seedVersion: SEED_VERSION186,
       profile: { name: '현수' },
       passes: [
-        { id: 'seed-pass', userId: 'usr-demo', passId: 'p8', name: '8회권', total: 8, remaining: 5, purchased: '2026.10.28', expire: '2027.01.27', status: 'active' },
+        /* v186 — 8회권 잔여 5/8 = 3회 사용. 방문 완료 3건·최근 회차 3건이 모두 이 값에서 파생한다 */
+        { id: 'seed-pass', userId: 'usr-demo', passId: 'p8', name: '8회권', total: SEED_P8_TOTAL186, remaining: SEED_P8_REMAIN186, purchased: '2026.10.28', expire: '2027.01.27', status: 'active' },
         
         { id: 'seed-pass-p1', userId: 'usr-demo', passId: 'p1', name: '1회권', total: 1, remaining: 0, purchased: '2026.10.12', expire: '2026.12.11', status: 'expired' }
       ],
       bookings: [
-        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' },
-        /* v21 · 4주 재평가 데모 — 36일 전 첫 방문(무료 평가)을 '방문 완료'로 남긴다.
-           관리자 「오늘 처리할 일」의 4주 재평가 보드·알림이 기본 시드에서 바로 보인다. */
-        demoPastVisit(),
-        /* v70 · 유료 방문 완료 1건(1회권) — 방문 확인서·영수증에 결제수단·금액이 실제로
-           찍히는 화면을 시연 계정에서 바로 열 수 있게 한다(무료 평가 문서만 있던 빈 곳). */
-        demoPaidVisit()
+        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' }
+      /* v186 — 방문 완료는 8회권 사용 3회에서만 파생한다. 따로 놀던 무료 평가(-36일)·1회권(-45일) 완료 시드를 없애
+         '방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(3)' 가 한 출처로 맞는다. */
       ].concat(seedP8Visits()),
       receipts: [
-        { id: 'pay-tt-261028-4192', no: 'TT-261028-4192', date: '2026.10.28', item: '8회권', amount: 592000, method: '신용/체크카드', status: 'paid' },
-        { id: 'pay-tt-261021-7302', no: 'TT-261021-7302', date: '2026.10.21', item: '첫 1:1 방문 평가권', amount: 0, method: '무료', status: 'paid' },
-        
-        demoPaidVisitReceipt()
+        { id: 'pay-tt-261028-4192', no: 'TT-261028-4192', date: '2026.10.28', item: '8회권', amount: 592000, method: '신용/체크카드', status: 'paid' }
       ],
-      /* v185 — 최근 회차 기록도 8회권 사용 3회(위 seedP8Visits)에서 파생한다 — 따로 놀던 5회차(11.22)·8회차(11.08) 시드 제거 */
+      /* v186 — 최근 회차 기록도 위 seedP8Visits(8회권 사용 3회)에서만 파생한다 */
       sessions: seedP8Sessions(),
       myReviews: [],
       /* v59 · 시연 계정은 이미 방문 전 전자 동의서를 낸 상태(2026.10.21)로 연다.
@@ -18578,46 +18574,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
 
   
-  function demoPastVisit() {
-    var iso = nextIso(-36);
-    return {
-      id: 'res-tt-261019-4811', no: 'TT-261019-4811', userId: 'usr-demo',
-      memberName: '현수', firstVisitIso: iso,
-      date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
-      teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
-      status: 'completed', passId: '', walletId: '', dateIso: iso,
-      symptomCodes: ['stroke'],
-      amount: 0, paymentStatus: 'paid', memo: '첫 1:1 방문 평가 (예시 데이터) · 뇌졸중·편마비 보행 평가'
-    };
-  }
-
-  /* v70 · 유료(1회권) 방문 완료 시드 — 무료 평가(36일 전)보다 앞선 45일 전 기록.
-     '가장 최근 방문'(후기·재예약 카드)은 무료 평가 그대로 두고, 결제가 찍히는 방문
-     확인서·영수증만 하나 더 보인다. 회차권(8회권 잔여 5회)은 건드리지 않는다 —
-     1회권은 따로 산 단건 결제다. */
-  function demoPaidVisit() {
-    var iso = nextIso(-45);
-    return {
-      id: 'res-tt-261015-7742', no: 'TT-261015-7742', userId: 'usr-demo',
-      memberName: '현수',
-      date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
-      teacher: '박○○ 선생님', teacherId: 'park', region: '서울 강남구 대치동', regionId: 'reg-서울-강남구',
-      status: 'completed', passId: 'p1', walletId: 'seed-pass-p1', dateIso: iso,
-      symptomCodes: ['stroke'],
-      amount: 90000, paymentStatus: 'paid', memo: '1회 방문 재활 (예시 데이터) · 보행·균형 훈련 60분'
-    };
-  }
-  function demoPaidVisitReceipt() {
-    var iso = nextIso(-45);
-    return { id: 'pay-tt-261015-7742', no: 'TT-261015-7742', date: iso.replace(/-/g, '.'), item: '1회권', amount: 90000, method: '신용/체크카드', status: 'paid' };
-  }
-  /* v185 — 시연 계정 수치 단일 출처: 회차권 잔여(8회 중 5회 남음 = 3회 사용)에서 방문 완료 3건과 최근 회차 3건을
-     같은 날짜로 파생한다. '보유 5/8 · 진행 0/8 0% · 방문 완료 2회 · 최근 5회차/8회차'처럼 숫자가 서로 어긋나던 시드를 없앤다. */
-  var SEED_P8_USED185 = 3;
+  /* v186 — 시연 계정 수치 단일 출처: 8회권 총 8회 중 3회 사용(잔여 5회)에서
+     방문 완료 3건 · 최근 회차 3건 · 진행률 38%(3/8)를 모두 같은 값으로 파생한다.
+     모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
+     첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
+  var SEED_VERSION186 = 'v186';
+  var SEED_P8_TOTAL186 = 8;
+  var SEED_P8_USED186 = 3;
+  var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
+  var SEED_P8_FIRST_OFFSET186 = -30;
+  var SEED_P8_STEP_DAYS186 = 13;
+  function seedP8VisitIso(i) { return nextIso(SEED_P8_FIRST_OFFSET186 + (i - 1) * SEED_P8_STEP_DAYS186); }
   function seedP8Visits() {
     var out = [];
-    for (var i = 1; i <= SEED_P8_USED185; i++) {
-      var iso = nextIso(-28 + i * 8);
+    for (var i = 1; i <= SEED_P8_USED186; i++) {
+      var iso = seedP8VisitIso(i);
       out.push({
         id: 'res-seed-p8-' + i, no: 'TT-' + iso.replace(/-/g, '').slice(2) + '-58' + i + '1', userId: 'usr-demo',
         memberName: '현수',
@@ -18634,6 +18605,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     return seedP8Visits().map(function (b, idx) {
       return { id: 'seed-session-' + (idx + 1), teacherId: 'park', date: String(b.dateIso || '').replace(/-/g, '.'), time: b.time, round: (idx + 1) + '회차', pass: '8회권', reviewed: false };
     });
+  }
+  /* v186 — localStorage 에 예전 시드(8회권 5/8 · 방문 완료 2회 · 최근 5회차 11.22/8회차 11.08)가 남아 있으면
+     demo.html·ops.html 로드 시 새 단일 출처 시드로 한 번 정리한다. 실제 가입 계정(readSignup)은 건드리지 않는다. */
+  function isLegacySeedAccount186(o) {
+    if (!o || typeof o !== 'object') return false;
+    if (o.seedVersion === SEED_VERSION186) return false;
+    var ps = o.passes || [], bs = o.bookings || [], ss = o.sessions || [];
+    var i;
+    for (i = 0; i < ps.length; i++) { if (ps[i] && (ps[i].id === 'seed-pass' || ps[i].id === 'seed-pass-p1')) return true; }
+    for (i = 0; i < bs.length; i++) { if (bs[i] && /^(res-tt-2610|res-tt-2612|res-seed-p8-)/.test(String(bs[i].id || ''))) return true; }
+    for (i = 0; i < ss.length; i++) { if (ss[i] && (ss[i].id === 'v1' || ss[i].id === 'v2' || /2026\.11\.(22|08)/.test(String(ss[i].date || '')))) return true; }
+    return false;
   }
 
   function normalizeAccount(obj) {
@@ -18709,8 +18692,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   /* v134 · 시작할 때 이 기기에 저장된 계정이 없어 시드로 열었는지 기억한다.
      실제 신규 고객이 가입을 마치면(ttFinishLogin existing=false) 시드 예약·회차권이 남지 않게 빈 계정으로 바꾼다. */
   var bootStoredAccount134 = loadAccount();
+  /* v186 — 예전 시드가 localStorage 에 남아 있으면(뮤즈 21:00: 방문완료 2회 · 5회차 11.22 · 8회차 11.08)
+     demo.html·ops.html 로드 시 새 단일 출처 시드로 자동 정리한다. 실제 가입 계정은 건드리지 않는다. */
+  var legacySeedMigrated186 = false;
+  if (!freshAccountMode && bootStoredAccount134 && isLegacySeedAccount186(bootStoredAccount134)) {
+    var realSigned186 = false;
+    try { realSigned186 = (typeof readSignup === 'function') && !!readSignup(); } catch (e186r) { realSigned186 = false; }
+    if (!realSigned186) {
+      bootStoredAccount134 = normalizeAccount(seedAccount());
+      legacySeedMigrated186 = true;
+    }
+  }
   var accountFromSeed134 = !bootStoredAccount134 && !freshAccountMode;
   var account = normalizeAccount(bootStoredAccount134 || (freshAccountMode ? freshAccount() : seedAccount()));
+  if (legacySeedMigrated186) { try { saveAccount(); } catch (e186s) {} }
+  try { window.__ttSeed186 = { version: SEED_VERSION186, migrated: legacySeedMigrated186, total: SEED_P8_TOTAL186, used: SEED_P8_USED186, remain: SEED_P8_REMAIN186 }; } catch (e186w) {}
   /* v134 · 실제 신규 가입을 마친 기기인지 — 시연·시드 환자(김○○ 님)의 일지·평가지·목표가 고객 화면에 섞이지 않게 한다.
      개발 도구(__TT_DEVTOOLS__) 검증 모드와 기존 시드 계정 계약은 그대로 둔다. */
   var REAL_SIGNUP134_KEY = 'ttokttok_real_signup_v1';
@@ -39788,6 +39784,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       try {
         var mpVer = document.getElementById('mpVer121'), verMeta = document.querySelector('meta[name="app-version"]');
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
+        /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
+        var mpVerB = document.getElementById('mpVerBottom186');
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v186';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -39891,7 +39890,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '<li>환자·선생님 모두 직거래 제안을 받으면 고객센터로 알려 주세요. 신고 내용은 비공개로 처리합니다.</li></ul>');
       out += '<h2>11. 선생님 노출 순서</h2>' + card('',
         '<p><b>노출 순서는 가격이 아니라 재구매율·완주율·권역 일치로 정합니다.</b> 인증·마스터 배지는 신뢰 우대로 상위 노출에 우대해요. 가격은 노출 정렬에 반영하지 않습니다. 더 비싼 선생님이 위에 오는 일은 없습니다.</p>');
-      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v185<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
+      out += '<div class="rules-foot">시행일 ' + esc(TT_FEES.get('updatedAt', '2026-12-22')) + ' · 똑똑쌤 요금·이용 규칙 v186<br>이 문서는 운영 기준이며 법률 자문이 아닙니다. 결제 전 최종 약관과 함께 안내합니다.<br>화면의 금액은 모두 원 단위이며 부가세를 포함합니다.</div>';
       return out;
     }
     function render() { var body = $('#rulesBody'); if (body) body.innerHTML = html(); }

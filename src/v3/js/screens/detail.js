@@ -8,6 +8,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 export const title = '선생님 소개 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
+/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능 · 프로필 심사 중').
+   선생님별 세부 권역(p.areas)은 찾기·홈의 지역 필터에만 쓰고, 상세 안내는 고객에게 약속한 상담 가능 지역 한 가지로 쓴다. */
+const DETAIL_REGION = '일산동구·파주';
+const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능 · 프로필 심사 중` : `${DETAIL_REGION} 바로 예약`);
 
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
@@ -21,7 +25,7 @@ export function html(ctx, id) {
   const rsum = reviewSummaryOf(revs);
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
-    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${p.areas.join(' · ')}에서 집으로 방문해 1:1 운동을 함께해요.`;
+    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
   /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
   const fState = (ctx.state && ctx.state.find) || {};
   const basis = partnerMatchBasis(p, fState.q, fState.cond);
@@ -50,7 +54,7 @@ export function html(ctx, id) {
     <div class="cap">
       <span class="badge">${p.license} · ${p.status}</span>
       <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? '경력 검증 중' : '경력 검증 완료'} · ${p.areas.join(' · ')}</p>
+      <p>${p.fieldLabel} · ${reviewing ? `경력 검증 중 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
     </div>
   </div>
 
@@ -92,7 +96,7 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
-        ${row('방문 지역', reviewing ? `${p.areas.join(' · ')} (상담 후 안내)` : `${p.areas.join(' · ')} (바로 예약)`)}
+        ${row('방문 지역', detailRegionText(reviewing))}
         ${row('가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
@@ -115,7 +119,7 @@ export function html(ctx, id) {
       <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '프로필 심사 중 · 확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
       ${basisCard}
       <div class="card">
-        ${credRow('pin', `${p.areas.join(' · ')} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
+        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '프로필 심사 중 · 상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
         ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
         ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
         ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}

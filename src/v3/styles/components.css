@@ -57,7 +57,8 @@
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
 .toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
-  bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* v186 — 토스트를 하단 탭바(상단 85~89px) 바로 위 안전 영역에 고정 — 아주 크게에서도 본문 중앙을 가리지 않는다 */
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
   max-width:86%;text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}

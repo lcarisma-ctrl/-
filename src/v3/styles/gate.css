@@ -77,10 +77,13 @@
 html.gate-open,html.gate-open body{overflow:hidden}
 
 /* ---------- 3) 로그인·가입 시트 (v158 auth64 이식) ---------- */
-.auth{position:fixed;inset:0;z-index:950;background:rgba(10,18,36,.46);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s}
-.auth.is-open{opacity:1}
+/* v186 — 첫 오픈 때 시트 컨테이너 opacity 페이드(0→1)로 패널이 잠시 반투명해 뒤 화면이 겹쳐 보이던 것 수정:
+   컨테이너는 항상 불투명, 어두운 배경은 ::before 가 따로 페이드하고 흰 패널은 불투명 그대로 슬라이드한다. */
+.auth{position:fixed;inset:0;z-index:950;display:flex;align-items:flex-end;justify-content:center}
+.auth::before{content:"";position:absolute;inset:0;background:rgba(10,18,36,.46);opacity:0;transition:opacity .18s;pointer-events:none}
+.auth.is-open::before{opacity:1}
 .auth[hidden]{display:none}
-.auth-panel{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;max-height:92vh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),10px);transform:translateY(14px);transition:transform .2s var(--ease-out)}
+.auth-panel{position:relative;z-index:1;width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;max-height:92vh;display:flex;flex-direction:column;padding-bottom:max(env(safe-area-inset-bottom,0px),10px);transform:translateY(14px);transition:transform .2s var(--ease-out)}
 .auth.is-open .auth-panel{transform:none}
 .auth-head{display:flex;align-items:center;gap:6px;padding:14px 14px 6px}
 .auth-back{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--navy)}

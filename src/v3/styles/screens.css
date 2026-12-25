@@ -763,3 +763,6 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
   /* 아주 크게에서도 제목이 3줄로 넘쳐 CTA 를 밀지 않도록 두 줄 폭에 맞춘다 */
   html[data-font-scale="lg"] .hello h1 { font-size: 1.55rem; }
 }
+
+/* v186 — 마이 화면 하단 작은 버전 표기(작고 은은하게) */
+.app-ver{margin:16px 0 2px;text-align:center;font-size:.7rem;font-weight:600;letter-spacing:.02em;color:var(--faint);line-height:1.4}

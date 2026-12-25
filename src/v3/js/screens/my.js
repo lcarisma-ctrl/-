@@ -4,6 +4,13 @@ import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReview
 export const title = '마이 — 똑똑쌤';
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* v186 — 눈으로 확인하는 현재 버전 — index.html 의 meta app-version 을 그대로 읽는다(빌드마다 자동 갱신) */
+const appVersion = () => {
+  try {
+    const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
+    return (m && m.getAttribute('content')) || 'v186';
+  } catch (_) { return 'v186'; }
+};
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
@@ -175,6 +182,8 @@ export function html(ctx) {
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
+    <!-- v186 — 마이 화면 하단 작은 버전 표기(meta app-version 에서 자동 갱신) -->
+    <p class="app-ver" id="myAppVer" data-app-ver>${esc(appVersion())}</p>
   </div>`;
 }
 
