@@ -152,7 +152,7 @@ function sumRowsHTML(plan, coupon) {
     + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
     + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
     + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
-    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · 유효기간 90일${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : '유효기간 90일'}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
 }
 
 /* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
@@ -301,7 +301,7 @@ export function html(ctx) {
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>개인정보 수집·이용과 취소·환불 정책에 동의해요</span><span class="badge ${b.agree ? 'green' : 'coral'}" id="agreeBadge">${b.agree ? '동의 완료 ✓' : '미동의 · 필수'}</span></span><small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · 유효기간 90일</small></span>
+        <span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>개인정보 수집·이용과 취소·환불 정책에 동의해요</span><span class="badge ${b.agree ? 'green' : 'coral'}" id="agreeBadge">${b.agree ? '동의 완료 ✓' : '미동의 · 필수'}</span></span><small>이름·휴대폰 번호·방문 주소는 예약 확인·방문 안내와 예약 관련 문자·알림톡 발송에만 사용해요  · 방문 24시간 전까지 100% 환불 · 이후 취소 시 1회 차감 · ${plan.price === 0 ? '무료 평가 예약 확정 후 30일' : '유효기간 90일'}</small></span>
       </button>
     </div>`;
   }

@@ -250,10 +250,10 @@ export function openPolicy(ctx) {
     ['방문 24시간 이내 취소', '이용권 1회 차감'],
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 유효기간', '결제일로부터 90일'],
-    ['첫 방문 무료 평가', '휴대폰 번호 기준 1회'],
+    ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 모든 상품의 유효기간은 결제일로부터 90일이에요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -663,7 +663,7 @@ export function openNotifs(ctx) {
   }
   const always = [
     ['refund', '취소·환불 규정', '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회 차감'],
-    ['badge-check', '첫 방문 평가 무료', '첫 1:1 방문 평가는 휴대폰 번호당 1회 무료예요.'],
+    ['badge-check', '첫 방문 평가 무료', '첫 1:1 방문 평가는 휴대폰 번호당 1회 무료예요. 예약 확정 후 30일 이내에 받을 수 있어요.'],
     ['info', '서비스 안내', '똑똑쌤은 진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');

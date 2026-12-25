@@ -245,7 +245,7 @@ export function html(ctx) {
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
           <button class="price-row" type="button" data-act="book" data-plan="eval">
-            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 평가와 목표 상담</span></span>
+            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 · 예약 확정 후 30일</span></span>
             <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
           <button class="price-row" type="button" data-act="book" data-plan="once">
