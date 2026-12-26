@@ -252,9 +252,10 @@ export function openPolicy(ctx) {
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 유효기간', '결제일로부터 90일'],
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
+    ['포인트', '10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용 · 12개월 유효'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 선생님 지급 70,000원과 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -280,9 +281,12 @@ export function openTerms(ctx) {
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
     + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
+    /* v197 — 개인정보 처리방침 v1.2(2026.12.26 시행): 민감정보 별도 선택 동의 · 가족 리포트 수신 동의·철회 */
+    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
+    + '<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 <b>별도 선택 동의</b>를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>'
     + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
     + `<div class="card rows" style="margin-top:6px">`
-    + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
+    + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">v1.2 열기</span></a>`
     + `<a class="row" href="${PAGES}account-deletion.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">계정 삭제 안내</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
     + '</div>');
 }
@@ -439,10 +443,10 @@ export function openPoints(ctx) {
   }).join('');
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
-    + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 시 45,000P</span></div></div>'
-    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
+    + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 · 결제 확정 7일 뒤 45,000P</span></div></div>'
+    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 회차권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
-    + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 마치면 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
+    + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 완주하면 결제 확정 7일 뒤에 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
   if (sessionToken()) loadPoints(ctx, true).then((r) => {
     if (r && r.ok && !r.cached && !r.loading) {
       /* v173 — 포인트 원장 시트를 보고 있는 중에 새 원장이 오면 시트 내용도 바로 갱신한다 */

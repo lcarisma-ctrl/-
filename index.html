@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v196">
+  <meta name="app-version" content="v197">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1288,6 +1288,9 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .tel-link{color:var(--blue-d);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* 필수 항목 * 표시 */
 .req{color:var(--red);font-weight:800;margin-left:2px}
+/* v197 — 상담 민감정보(선택) 동의: 3항목 중 하나라도 입력하면 필수로 표시 */
+.agree.is-req{border-color:var(--blue)}
+.agree.is-req small{color:var(--sub)}
 /* 상담 화면 프로필 심사 안내(클래스 기반) */
 .consult-review-notice{margin:14px 20px 0;padding:14px 16px;border:1px solid var(--blue-ring);background:var(--blue-soft)}
 .consult-review-notice b{display:block;font-size:.9rem;color:var(--navy);line-height:1.5}
@@ -2389,7 +2392,8 @@ const FAQ = [
   { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
-  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 완주하시면 45,000P를 적립해 드립니다. 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(회차권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 회차권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
   { cat: '이용방법', q: '가족·보호자가 어르신을 대신해 신청할 수 있나요?', a: '네. 자녀·배우자 등 가족·보호자가 어르신 대신 상담과 방문 신청을 남길 수 있어요. 상담 탭의 문의 남기기에서 ‘가족이 대신 신청’을 켜면 보호자 정보와 방문 대상자 정보를 나눠 적고, 방문 대상자 본인의 동의를 받았거나 의사표시가 어려운 경우 법정대리인·보호자로서 신청함을 확인해 주세요. 대리 신청도 진단·처방을 대신하지 않는 방문 운동·회복 관리 상담이에요.' },
@@ -2463,7 +2467,7 @@ function couponDefOf(code) {
 const CONSENT_ITEMS = [
   { key: 'service', required: true, title: '방문재활 서비스 안내 확인', body: '똑똑쌤은 의료기관이 아니며 진단·처방·치료를 대신하지 않는 1:1 방문 재활 운동·일상 기능 관리 서비스입니다.' },
   { key: 'safety', required: true, title: '안전·응급 대응 안내 확인', body: '운동 중 통증이 심하거나 어지럼증·가슴 통증·호흡 곤란이 있으면 바로 멈추고, 응급 상황이면 119에 연락합니다.' },
-  { key: 'privacy', required: true, title: '개인정보 수집·이용 동의', body: '이름·휴대폰 번호·방문 주소·예약·상담 내역은 방문 일정 확인과 방문재활 안내에만 씁니다. 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션 등)은 이용자 참고 기록과 리포트에 쓰며, 카카오 로그인 시 닉네임·카카오 회원번호는 계정 연결에만 씁니다.' },
+  { key: 'privacy', required: true, title: '개인정보 수집·이용 동의', body: '이름·휴대폰 번호·방문 주소·예약·상담 내역은 방문 일정 확인과 방문재활 안내에만 씁니다. 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션 등)은 이용자 참고 기록과 리포트에 쓰며, 카카오 로그인 시 닉네임·카카오 회원번호는 계정 연결에만 씁니다. 수술·진단 종류·시기·의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 처리해요(개인정보 처리방침 v1.2 · 2026.12.26 시행).' },
   { key: 'photo', required: false, title: '사진·방문 운동 일지 활용 동의', body: '선생님이 남긴 방문 운동 일지·운동 사진을 고객 화면에서 보고 가족과 공유할 수 있어요.' },
   { key: 'share', required: false, title: '보호자 리포트 공유 동의', body: '재평가 결과와 회차별 변화를 선택한 보호자에게 요약해 공유할 수 있어요.' },
 ];
@@ -2525,7 +2529,7 @@ const NOTICES = [
   { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
-  { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
+  { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
   { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
@@ -2539,10 +2543,11 @@ const NOTICES = [
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
-  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P)' },
+  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 회당 90,000원에는 선생님 지급 70,000원과 수수료 20,000원이 포함돼 있어요.' },
   { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 첫 방문 무료 평가는 예약 확정 후 30일 이내에 받을 수 있어요.' },
+  { k: '포인트', v: '10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립해요. 포인트는 회차권 결제에 결제액의 최대 30%까지 사용할 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금 환급은 되지 않아요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
-  { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 카카오 로그인 시 닉네임·카카오 회원번호를 계정 연결에만 써요. 수집·이용 동의는 문의·예약 화면에서 받고, 문의 내용 수정·삭제나 회원 탈퇴를 요청하시면 지체 없이 처리해요.' },
+  { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요 — 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정 또는 고객센터 031-919-8577로 언제든 철회할 수 있어요. 개인정보 처리방침 v1.2(2026.12.26 시행)에서 전문을 확인할 수 있어요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
@@ -2957,7 +2962,7 @@ function linkKakaoPending(token, phone) {
 function appendConsent(state, kind, extra) {
   if (!state) return null;
   const now = new Date().toISOString();
-  const row = Object.assign({ id: `cs-${Date.now()}`, kind, at: now, termsVersion: 'v1', privacyVersion: 'v1' }, extra || {});
+  const row = Object.assign({ id: `cs-${Date.now()}`, kind, at: now, termsVersion: 'v1', privacyVersion: 'v1.2' }, extra || {});
   const list = Array.isArray(state.consents) ? state.consents : (state.consents = []);
   list.unshift(row);
   state.consents = list.slice(0, 30);
@@ -3861,9 +3866,10 @@ function openPolicy(ctx) {
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 유효기간', '결제일로부터 90일'],
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
+    ['포인트', '10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용 · 12개월 유효'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 선생님 지급 70,000원과 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -3889,9 +3895,12 @@ function openTerms(ctx) {
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
     + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
+    /* v197 — 개인정보 처리방침 v1.2(2026.12.26 시행): 민감정보 별도 선택 동의 · 가족 리포트 수신 동의·철회 */
+    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
+    + '<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 <b>별도 선택 동의</b>를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>'
     + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
     + `<div class="card rows" style="margin-top:6px">`
-    + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
+    + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">v1.2 열기</span></a>`
     + `<a class="row" href="${PAGES}account-deletion.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">계정 삭제 안내</span><span class="v" style="color:var(--blue-d)">열기</span></a>`
     + '</div>');
 }
@@ -4048,10 +4057,10 @@ function openPoints(ctx) {
   }).join('');
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
-    + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 시 45,000P</span></div></div>'
-    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 마치면 45,000P가 적립돼요. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
+    + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 · 결제 확정 7일 뒤 45,000P</span></div></div>'
+    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 회차권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
-    + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 마치면 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
+    + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 완주하면 결제 확정 7일 뒤에 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
   if (sessionToken()) loadPoints(ctx, true).then((r) => {
     if (r && r.ok && !r.cached && !r.loading) {
       /* v173 — 포인트 원장 시트를 보고 있는 중에 새 원장이 오면 시트 내용도 바로 갱신한다 */
@@ -6831,7 +6840,7 @@ function sumRowsHTML(plan, coupon) {
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
     + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
@@ -7635,6 +7644,8 @@ const { live } = __imp('core/live');
 const title = '상담 — 똑똑쌤';
 
 const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* v197 — 선택 입력(민감정보 포함) 안전 처리: 태그 문자 제거·공백 정리·길이 제한 후에만 저장·전송한다 */
+const clean197 = (v, n) => String(v == null ? '' : v).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 40);
 
 /* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
 const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
@@ -7712,23 +7723,33 @@ function html(ctx) {
   const goalChips = CONSULT_GOALS.map((g) => `<button class="chip" type="button" data-inq-goal="${g}" aria-pressed="${c.goal === g}">${g}</button>`).join('');
   const phaseOpts = [['', '선택 안 함'], ['1개월 미만', '1개월 미만'], ['1~3개월', '1~3개월'], ['3개월 이상', '3개월 이상'], ['수술 없음', '수술 없음']]
     .map(([v, l]) => `<option value="${v}"${String(c.phase || '') === v ? ' selected' : ''}>${l}</option>`).join('');
-  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 메모로 간단히 공유'], ['없음', '없음']]
+  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 아래에 적어 주세요'], ['없음', '없음']]
     .map(([v, l]) => `<option value="${v}"${String(c.doctorNote || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  /* v197 — 상담 폼 선택(Optional) 3칸 신설: 수술·진단 종류 / 시기 / 의사 주의사항.
+     셋 중 하나라도 입력하면 민감정보(건강정보) 수집·이용 별도 선택 동의가 필수로 연결된다(미입력이면 동의 없이 제출 가능). */
+  const sensFilled197 = !!(String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
   const optionalBlock = `
       <div class="inq-opt" id="inqOptional">
         <p class="inq-opt-h">선택 입력 <small>비의료 운동 상담 참고 · 하나도 고르지 않아도 문의할 수 있어요</small></p>
         <div class="field"><label>관심 부위·상황 (선택)</label>
           <div class="inq-chips" role="group" aria-label="관심 부위·상황">${partChips}</div></div>
-        <div class="field"><label for="inqPhase">운동 시작·수술 경과 시기 (선택)</label>
+        <div class="field" id="fInqSurgeryKind"><label for="inqSurgeryKind">수술·진단 종류 (선택)</label>
+          <input id="inqSurgeryKind" type="text" maxlength="40" autocomplete="off" placeholder="예) 무릎 인공관절 수술, 허리디스크 (모르면 비워 두세요)" value="${escA(c.surgeryKind || '')}"></div>
+        <div class="field" id="fInqPhase"><label for="inqPhase">시기 (선택)</label>
           <select id="inqPhase">${phaseOpts}</select></div>
-        <div class="field"><label for="inqDoctor">담당 의사 안내·주의사항 유무 (선택)</label>
+        <div class="field" id="fInqDoctor"><label for="inqDoctor">의사 주의사항 (선택)</label>
           <select id="inqDoctor">${doctorOpts}</select>
           <div id="inqDoctorMemoWrap" style="margin-top:8px"${c.doctorNote === '있음' ? '' : ' hidden'}>
-            <input id="inqDoctorMemo" type="text" maxlength="80" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
+            <input id="inqDoctorMemo" type="text" maxlength="40" aria-label="의사 주의사항 내용" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
         </div>
+        <button class="agree${sensFilled197 ? ' is-req' : ''}" type="button" id="inqSensitiveConsent" aria-pressed="${!!c.sensitiveConsent}" aria-required="${sensFilled197 ? 'true' : 'false'}" style="margin:2px 0 12px">
+          <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
+          <span><span class="req" id="inqSensitiveReq"${sensFilled197 ? '' : ' hidden'} aria-hidden="true">*</span> 민감정보(건강정보) 수집·이용에 동의해요
+            <small>수술·진단 종류, 시기, 의사 주의사항은 건강에 관한 민감정보예요. 하나라도 적으면 동의가 필요하고, 적지 않으면 동의하지 않아도 문의할 수 있어요. 동의하지 않아도 상담·예약 이용에 제한이 없어요.</small></span>
+        </button>
         <div class="field"><label>희망 목표 (선택)</label>
           <div class="inq-chips" role="group" aria-label="희망 목표">${goalChips}</div></div>
-        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
+        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 수술·진단 종류·시기·의사 주의사항은 입력한 경우에만 별도 선택 동의와 함께 저장되고, 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
       </div>`;
 
   /* v192 — 보호자 대리 신청('가족이 대신 신청') ON일 때만 보이는 신청자 관계·방문 대상자 정보·본인 동의 확인 */
@@ -7881,12 +7902,31 @@ function mount(el, ctx) {
     d.addEventListener('toggle', sync);
   });
 
+  /* v197 — 민감정보 3항목(수술·진단 종류 / 시기 / 의사 주의사항) 중 하나라도 입력되면 동의 버튼을 필수(*)로 표시 */
+  const sensitiveFilled197 = () => {
+    const sk = el.querySelector('#inqSurgeryKind');
+    const ph = el.querySelector('#inqPhase');
+    const dc = el.querySelector('#inqDoctor');
+    const dm = el.querySelector('#inqDoctorMemo');
+    const dmw = el.querySelector('#inqDoctorMemoWrap');
+    return !!(String(sk && sk.value || '').trim() || String(ph && ph.value || '').trim() || String(dc && dc.value || '').trim() || (dmw && !dmw.hidden && String(dm && dm.value || '').trim()));
+  };
+  const syncSensitive197 = () => {
+    const on = sensitiveFilled197();
+    const btn = el.querySelector('#inqSensitiveConsent');
+    const st = el.querySelector('#inqSensitiveReq');
+    if (btn) { btn.classList.toggle('is-req', on); btn.setAttribute('aria-required', on ? 'true' : 'false'); }
+    if (st) st.hidden = !on;
+    try { window.__ttSensitive197 = { required: on, consent: !!c.sensitiveConsent }; } catch (_) {}
+  };
+  syncSensitive197();
   el.addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
     else if (t.id === 'inqBody') c.body = t.value;
-    else if (t.id === 'inqDoctorMemo') c.doctorMemo = t.value;
+    else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
+    else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
   });
   el.addEventListener('change', (e) => {
@@ -7894,12 +7934,13 @@ function mount(el, ctx) {
     else if (e.target.id === 'inqRelation') c.relation = e.target.value;
     else if (e.target.id === 'inqTargetAge') c.targetAge = e.target.value;
     else if (e.target.id === 'inqTargetRegion') c.targetRegion = e.target.value;
-    else if (e.target.id === 'inqPhase') c.phase = e.target.value;
+    else if (e.target.id === 'inqPhase') { c.phase = e.target.value; syncSensitive197(); }
     else if (e.target.id === 'inqDoctor') {
       c.doctorNote = e.target.value;
       const w = el.querySelector('#inqDoctorMemoWrap');
       if (w) w.hidden = c.doctorNote !== '있음';
       if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
+      syncSensitive197();
     }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
@@ -8038,6 +8079,14 @@ function mount(el, ctx) {
       agree.setAttribute('aria-pressed', String(c.agree));
       return;
     }
+    /* v197 — 민감정보(선택) 별도 동의 체크 */
+    const sensConsent = e.target.closest('#inqSensitiveConsent');
+    if (sensConsent) {
+      c.sensitiveConsent = !c.sensitiveConsent;
+      sensConsent.setAttribute('aria-pressed', String(c.sensitiveConsent));
+      try { window.__ttSensitive197 = { required: sensitiveFilled197(), consent: !!c.sensitiveConsent }; } catch (_) {}
+      return;
+    }
     if (e.target.closest('#inqSubmit')) {
       if (ctx.state._inqBusy) return;
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
@@ -8055,16 +8104,28 @@ function mount(el, ctx) {
         if (!c.proxyConsent) { ctx.toast('방문 대상자 본인의 동의 확인이 필요해요'); return; }
       }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
+      /* v197 — 수술·진단 종류·시기·의사 주의사항 중 하나라도 입력했으면 민감정보 수집·이용 동의가 필수.
+         셋 다 비어 있으면 동의 체크 없이 그대로 제출된다. */
+      const sensOn197 = sensitiveFilled197();
+      if (sensOn197 && !c.sensitiveConsent) {
+        ctx.toast('수술·진단 종류·시기·의사 주의사항을 입력했어요. 민감정보 수집·이용 동의에 체크해 주세요');
+        const sBtn = el.querySelector('#inqSensitiveConsent');
+        if (sBtn && sBtn.scrollIntoView) { try { sBtn.scrollIntoView({ block: 'center' }); } catch (_) {} }
+        return;
+      }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
       /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
       const opts = [];
       if (c.part) opts.push(`관심 부위 ${c.part}`);
-      if (c.phase) opts.push(`경과 시기 ${c.phase}`);
-      if (c.doctorNote === '있음') opts.push(`담당 의사 안내 있음${String(c.doctorMemo || '').trim() ? `(${String(c.doctorMemo).trim().slice(0, 40)})` : ''}`);
-      else if (c.doctorNote === '없음') opts.push('담당 의사 안내 없음');
+      /* v197 — 상담 폼 선택 3칸: 수술·진단 종류 / 시기 / 의사 주의사항(입력값은 정리·길이 제한 후 전송) */
+      if (String(c.surgeryKind || '').trim()) opts.push(`수술·진단 종류 ${clean197(c.surgeryKind, 40)}`);
+      if (c.phase) opts.push(`시기 ${c.phase}`);
+      if (c.doctorNote === '있음') opts.push(`의사 주의사항 있음${String(c.doctorMemo || '').trim() ? `(${clean197(c.doctorMemo, 40)})` : ''}`);
+      else if (c.doctorNote === '없음') opts.push('의사 주의사항 없음');
       if (c.goal) opts.push(`희망 목표 ${c.goal}`);
-      const optText = opts.length ? ` [참고 · ${opts.join(' · ')}]` : '';
+      const sensTag197 = sensOn197 ? ' [민감정보 선택 동의]' : '';
+      const optText = (opts.length ? ` [참고 · ${opts.join(' · ')}]` : '') + sensTag197;
       /* v192 — 보호자 대리 신청 정보는 전송 본문 앞에 분명히 남긴다 */
       const proxyTag = c.proxy
         ? `[가족이 대신 신청 · 신청자 보호자(${c.relation || '관계 미선택'}) · 방문 대상자 ${String(c.targetName || '').trim()}(${[c.targetAge, c.targetRegion].filter(Boolean).join(' · ') || '정보 미기재'}) · 본인 동의 확인] `
@@ -8929,8 +8990,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v196';
-  } catch (_) { return 'v196'; }
+    return (m && m.getAttribute('content')) || 'v197';
+  } catch (_) { return 'v197'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9562,7 +9623,7 @@ function renderAuth() {
       + `<div class="auth-consent-body" id="authConsentBody" ${A.consentOpen ? '' : 'hidden'}>`
       + '<h4>이용약관 (필수)</h4><p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>'
       + '<h4>개인정보 수집·이용 (필수)</h4><p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>'
-      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
+      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침(v1.2)</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
       + '</div></div>'
       + `<button class="auth-opt" type="button" id="authMarketing" aria-pressed="${A.marketing}"><span class="chk">${icon('check', { size: 13, stroke: 3 })}</span><span>광고성 정보 받기 (선택)<small>안 받아도 괜찮아요 · 언제든 끌 수 있어요</small></span></button>`
       + `<label class="auth-req" for="authRequired"><input type="checkbox" id="authRequired" ${A.required ? 'checked' : ''}><span>이용약관과 개인정보 수집·이용(필수 2개)에 동의해요 <em>만 14세 이상</em></span></label>`
@@ -10216,7 +10277,7 @@ const state = {
   evalUsed: false,
   chat: { messages: [] },
   tools: { fall: null, chair: null },
-  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false },
+  consult: { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false },
   /* v192 — 보호자 리포트 공유 대상(본인 / 보호자 / 본인·보호자 함께) */
   reportTarget: '',
   regionNotice: [],
@@ -10485,7 +10546,7 @@ const ctx = {
       agree: false, teacherId: null, planId: '', done: false, lastId: '',
       name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
       part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '',
-      proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false,
+      proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false,
     });
     state.callbacks = [];
     state.recentSearch = [];
@@ -10508,7 +10569,7 @@ const ctx = {
     state.evalUsed = false;
     state.chat = { messages: [] };
     state.tools = { fall: null, chair: null, history: [] };
-    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false };
+    state.consult = { type: '첫 방문 평가', agree: false, teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', time: '아무 때나 괜찮아요', part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false };
     state.reportTarget = '';
     state._consultKeepTeacher = false;
     state._consultKeepPlan = false;
@@ -10842,7 +10903,7 @@ function loadSaved() {
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     if (!auth.sessionToken()) {
       /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
-      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false });
+      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false });
       state.callbacks = [];
       state.recentSearch = [];
     }
@@ -11030,7 +11091,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v196',
+  version: 'v197',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

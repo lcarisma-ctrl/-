@@ -145,7 +145,7 @@ function sumRowsHTML(plan, coupon) {
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트</span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
     + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')

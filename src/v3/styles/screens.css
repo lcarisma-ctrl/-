@@ -832,6 +832,9 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .tel-link{color:var(--blue-d);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 /* 필수 항목 * 표시 */
 .req{color:var(--red);font-weight:800;margin-left:2px}
+/* v197 — 상담 민감정보(선택) 동의: 3항목 중 하나라도 입력하면 필수로 표시 */
+.agree.is-req{border-color:var(--blue)}
+.agree.is-req small{color:var(--sub)}
 /* 상담 화면 프로필 심사 안내(클래스 기반) */
 .consult-review-notice{margin:14px 20px 0;padding:14px 16px;border:1px solid var(--blue-ring);background:var(--blue-soft)}
 .consult-review-notice b{display:block;font-size:.9rem;color:var(--navy);line-height:1.5}

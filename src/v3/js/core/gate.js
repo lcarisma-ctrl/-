@@ -178,7 +178,7 @@ function renderAuth() {
       + `<div class="auth-consent-body" id="authConsentBody" ${A.consentOpen ? '' : 'hidden'}>`
       + '<h4>이용약관 (필수)</h4><p>똑똑쌤은 1:1 방문 운동 프로그램을 직접 판매·제공하는 사업자이며 의료기관이 아닙니다. 요금·취소·환불 기준은 예약 화면에 표시합니다.</p>'
       + '<h4>개인정보 수집·이용 (필수)</h4><p>이름·휴대폰 번호를 회원 확인과 예약 안내에 씁니다. 앱에서 탈퇴하면 이 기기와 서버에 남은 기록을 바로 지우며, 전화·이메일로 요청하면 30일 안에 지웁니다.</p>'
-      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
+      + '<p class="auth-note">전문 안내: <a href="pages/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침(v1.2)</a> · <a href="pages/account-deletion.html" target="_blank" rel="noopener noreferrer">계정 삭제 안내</a></p>'
       + '</div></div>'
       + `<button class="auth-opt" type="button" id="authMarketing" aria-pressed="${A.marketing}"><span class="chk">${icon('check', { size: 13, stroke: 3 })}</span><span>광고성 정보 받기 (선택)<small>안 받아도 괜찮아요 · 언제든 끌 수 있어요</small></span></button>`
       + `<label class="auth-req" for="authRequired"><input type="checkbox" id="authRequired" ${A.required ? 'checked' : ''}><span>이용약관과 개인정보 수집·이용(필수 2개)에 동의해요 <em>만 14세 이상</em></span></label>`

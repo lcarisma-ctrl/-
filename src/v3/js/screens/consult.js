@@ -7,6 +7,8 @@ import { live } from '../core/live.js';
 export const title = '상담 — 똑똑쌤';
 
 const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* v197 — 선택 입력(민감정보 포함) 안전 처리: 태그 문자 제거·공백 정리·길이 제한 후에만 저장·전송한다 */
+const clean197 = (v, n) => String(v == null ? '' : v).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 40);
 
 /* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
 const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
@@ -84,23 +86,33 @@ export function html(ctx) {
   const goalChips = CONSULT_GOALS.map((g) => `<button class="chip" type="button" data-inq-goal="${g}" aria-pressed="${c.goal === g}">${g}</button>`).join('');
   const phaseOpts = [['', '선택 안 함'], ['1개월 미만', '1개월 미만'], ['1~3개월', '1~3개월'], ['3개월 이상', '3개월 이상'], ['수술 없음', '수술 없음']]
     .map(([v, l]) => `<option value="${v}"${String(c.phase || '') === v ? ' selected' : ''}>${l}</option>`).join('');
-  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 메모로 간단히 공유'], ['없음', '없음']]
+  const doctorOpts = [['', '선택 안 함'], ['있음', '있음 · 아래에 적어 주세요'], ['없음', '없음']]
     .map(([v, l]) => `<option value="${v}"${String(c.doctorNote || '') === v ? ' selected' : ''}>${l}</option>`).join('');
+  /* v197 — 상담 폼 선택(Optional) 3칸 신설: 수술·진단 종류 / 시기 / 의사 주의사항.
+     셋 중 하나라도 입력하면 민감정보(건강정보) 수집·이용 별도 선택 동의가 필수로 연결된다(미입력이면 동의 없이 제출 가능). */
+  const sensFilled197 = !!(String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
   const optionalBlock = `
       <div class="inq-opt" id="inqOptional">
         <p class="inq-opt-h">선택 입력 <small>비의료 운동 상담 참고 · 하나도 고르지 않아도 문의할 수 있어요</small></p>
         <div class="field"><label>관심 부위·상황 (선택)</label>
           <div class="inq-chips" role="group" aria-label="관심 부위·상황">${partChips}</div></div>
-        <div class="field"><label for="inqPhase">운동 시작·수술 경과 시기 (선택)</label>
+        <div class="field" id="fInqSurgeryKind"><label for="inqSurgeryKind">수술·진단 종류 (선택)</label>
+          <input id="inqSurgeryKind" type="text" maxlength="40" autocomplete="off" placeholder="예) 무릎 인공관절 수술, 허리디스크 (모르면 비워 두세요)" value="${escA(c.surgeryKind || '')}"></div>
+        <div class="field" id="fInqPhase"><label for="inqPhase">시기 (선택)</label>
           <select id="inqPhase">${phaseOpts}</select></div>
-        <div class="field"><label for="inqDoctor">담당 의사 안내·주의사항 유무 (선택)</label>
+        <div class="field" id="fInqDoctor"><label for="inqDoctor">의사 주의사항 (선택)</label>
           <select id="inqDoctor">${doctorOpts}</select>
           <div id="inqDoctorMemoWrap" style="margin-top:8px"${c.doctorNote === '있음' ? '' : ' hidden'}>
-            <input id="inqDoctorMemo" type="text" maxlength="80" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
+            <input id="inqDoctorMemo" type="text" maxlength="40" aria-label="의사 주의사항 내용" placeholder="예) 계단 오르기 제한, 보조기 착용 중 (선택)" value="${escA(c.doctorMemo || '')}"></div>
         </div>
+        <button class="agree${sensFilled197 ? ' is-req' : ''}" type="button" id="inqSensitiveConsent" aria-pressed="${!!c.sensitiveConsent}" aria-required="${sensFilled197 ? 'true' : 'false'}" style="margin:2px 0 12px">
+          <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
+          <span><span class="req" id="inqSensitiveReq"${sensFilled197 ? '' : ' hidden'} aria-hidden="true">*</span> 민감정보(건강정보) 수집·이용에 동의해요
+            <small>수술·진단 종류, 시기, 의사 주의사항은 건강에 관한 민감정보예요. 하나라도 적으면 동의가 필요하고, 적지 않으면 동의하지 않아도 문의할 수 있어요. 동의하지 않아도 상담·예약 이용에 제한이 없어요.</small></span>
+        </button>
         <div class="field"><label>희망 목표 (선택)</label>
           <div class="inq-chips" role="group" aria-label="희망 목표">${goalChips}</div></div>
-        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
+        <p class="inq-opt-note">선택 항목은 운동 상담 참고용이에요. 수술·진단 종류·시기·의사 주의사항은 입력한 경우에만 별도 선택 동의와 함께 저장되고, 의료기관의 진단·처방을 대신하지 않는 방문 운동·회복 관리 서비스입니다.</p>
       </div>`;
 
   /* v192 — 보호자 대리 신청('가족이 대신 신청') ON일 때만 보이는 신청자 관계·방문 대상자 정보·본인 동의 확인 */
@@ -253,12 +265,31 @@ export function mount(el, ctx) {
     d.addEventListener('toggle', sync);
   });
 
+  /* v197 — 민감정보 3항목(수술·진단 종류 / 시기 / 의사 주의사항) 중 하나라도 입력되면 동의 버튼을 필수(*)로 표시 */
+  const sensitiveFilled197 = () => {
+    const sk = el.querySelector('#inqSurgeryKind');
+    const ph = el.querySelector('#inqPhase');
+    const dc = el.querySelector('#inqDoctor');
+    const dm = el.querySelector('#inqDoctorMemo');
+    const dmw = el.querySelector('#inqDoctorMemoWrap');
+    return !!(String(sk && sk.value || '').trim() || String(ph && ph.value || '').trim() || String(dc && dc.value || '').trim() || (dmw && !dmw.hidden && String(dm && dm.value || '').trim()));
+  };
+  const syncSensitive197 = () => {
+    const on = sensitiveFilled197();
+    const btn = el.querySelector('#inqSensitiveConsent');
+    const st = el.querySelector('#inqSensitiveReq');
+    if (btn) { btn.classList.toggle('is-req', on); btn.setAttribute('aria-required', on ? 'true' : 'false'); }
+    if (st) st.hidden = !on;
+    try { window.__ttSensitive197 = { required: on, consent: !!c.sensitiveConsent }; } catch (_) {}
+  };
+  syncSensitive197();
   el.addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
     else if (t.id === 'inqBody') c.body = t.value;
-    else if (t.id === 'inqDoctorMemo') c.doctorMemo = t.value;
+    else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
+    else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
   });
   el.addEventListener('change', (e) => {
@@ -266,12 +297,13 @@ export function mount(el, ctx) {
     else if (e.target.id === 'inqRelation') c.relation = e.target.value;
     else if (e.target.id === 'inqTargetAge') c.targetAge = e.target.value;
     else if (e.target.id === 'inqTargetRegion') c.targetRegion = e.target.value;
-    else if (e.target.id === 'inqPhase') c.phase = e.target.value;
+    else if (e.target.id === 'inqPhase') { c.phase = e.target.value; syncSensitive197(); }
     else if (e.target.id === 'inqDoctor') {
       c.doctorNote = e.target.value;
       const w = el.querySelector('#inqDoctorMemoWrap');
       if (w) w.hidden = c.doctorNote !== '있음';
       if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
+      syncSensitive197();
     }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
@@ -410,6 +442,14 @@ export function mount(el, ctx) {
       agree.setAttribute('aria-pressed', String(c.agree));
       return;
     }
+    /* v197 — 민감정보(선택) 별도 동의 체크 */
+    const sensConsent = e.target.closest('#inqSensitiveConsent');
+    if (sensConsent) {
+      c.sensitiveConsent = !c.sensitiveConsent;
+      sensConsent.setAttribute('aria-pressed', String(c.sensitiveConsent));
+      try { window.__ttSensitive197 = { required: sensitiveFilled197(), consent: !!c.sensitiveConsent }; } catch (_) {}
+      return;
+    }
     if (e.target.closest('#inqSubmit')) {
       if (ctx.state._inqBusy) return;
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
@@ -427,16 +467,28 @@ export function mount(el, ctx) {
         if (!c.proxyConsent) { ctx.toast('방문 대상자 본인의 동의 확인이 필요해요'); return; }
       }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
+      /* v197 — 수술·진단 종류·시기·의사 주의사항 중 하나라도 입력했으면 민감정보 수집·이용 동의가 필수.
+         셋 다 비어 있으면 동의 체크 없이 그대로 제출된다. */
+      const sensOn197 = sensitiveFilled197();
+      if (sensOn197 && !c.sensitiveConsent) {
+        ctx.toast('수술·진단 종류·시기·의사 주의사항을 입력했어요. 민감정보 수집·이용 동의에 체크해 주세요');
+        const sBtn = el.querySelector('#inqSensitiveConsent');
+        if (sBtn && sBtn.scrollIntoView) { try { sBtn.scrollIntoView({ block: 'center' }); } catch (_) {} }
+        return;
+      }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
       /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
       const opts = [];
       if (c.part) opts.push(`관심 부위 ${c.part}`);
-      if (c.phase) opts.push(`경과 시기 ${c.phase}`);
-      if (c.doctorNote === '있음') opts.push(`담당 의사 안내 있음${String(c.doctorMemo || '').trim() ? `(${String(c.doctorMemo).trim().slice(0, 40)})` : ''}`);
-      else if (c.doctorNote === '없음') opts.push('담당 의사 안내 없음');
+      /* v197 — 상담 폼 선택 3칸: 수술·진단 종류 / 시기 / 의사 주의사항(입력값은 정리·길이 제한 후 전송) */
+      if (String(c.surgeryKind || '').trim()) opts.push(`수술·진단 종류 ${clean197(c.surgeryKind, 40)}`);
+      if (c.phase) opts.push(`시기 ${c.phase}`);
+      if (c.doctorNote === '있음') opts.push(`의사 주의사항 있음${String(c.doctorMemo || '').trim() ? `(${clean197(c.doctorMemo, 40)})` : ''}`);
+      else if (c.doctorNote === '없음') opts.push('의사 주의사항 없음');
       if (c.goal) opts.push(`희망 목표 ${c.goal}`);
-      const optText = opts.length ? ` [참고 · ${opts.join(' · ')}]` : '';
+      const sensTag197 = sensOn197 ? ' [민감정보 선택 동의]' : '';
+      const optText = (opts.length ? ` [참고 · ${opts.join(' · ')}]` : '') + sensTag197;
       /* v192 — 보호자 대리 신청 정보는 전송 본문 앞에 분명히 남긴다 */
       const proxyTag = c.proxy
         ? `[가족이 대신 신청 · 신청자 보호자(${c.relation || '관계 미선택'}) · 방문 대상자 ${String(c.targetName || '').trim()}(${[c.targetAge, c.targetRegion].filter(Boolean).join(' · ') || '정보 미기재'}) · 본인 동의 확인] `

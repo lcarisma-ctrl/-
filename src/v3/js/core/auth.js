@@ -285,7 +285,7 @@ export function linkKakaoPending(token, phone) {
 export function appendConsent(state, kind, extra) {
   if (!state) return null;
   const now = new Date().toISOString();
-  const row = Object.assign({ id: `cs-${Date.now()}`, kind, at: now, termsVersion: 'v1', privacyVersion: 'v1' }, extra || {});
+  const row = Object.assign({ id: `cs-${Date.now()}`, kind, at: now, termsVersion: 'v1', privacyVersion: 'v1.2' }, extra || {});
   const list = Array.isArray(state.consents) ? state.consents : (state.consents = []);
   list.unshift(row);
   state.consents = list.slice(0, 30);
