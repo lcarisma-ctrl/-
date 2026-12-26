@@ -107,7 +107,7 @@ export function html(ctx, id) {
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립일로부터 12개월 유효')}
-        ${row('수수료', '회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함')}
+        ${row('수수료', '회당 90,000원 (수수료 20,000원 포함)')}
         ${row('취소·환불', REFUND_FULL)}
       </div>
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>

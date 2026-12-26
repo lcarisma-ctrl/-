@@ -279,7 +279,7 @@ export function html(ctx) {
         <!-- v198 — 비로그인 게스트도 결제 전에 바로 보이도록 포인트 규칙·수수료 20,000원 단일 표기를 가격 카드에 항상 노출 -->
         <div class="price-rule198" id="homeRules198">
           <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
-          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</p>
+          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
         </div>
       </div>
     </div>
