@@ -126,6 +126,8 @@ export function html(ctx) {
     ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
     : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
 
+  /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
+     로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소) */
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -136,9 +138,7 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  ${loginBanner}
-
-  <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
+  <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p>${subCopy}</p>
     <div class="hello-cta">
@@ -171,6 +171,8 @@ export function html(ctx) {
     </div>
     <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
+
+  ${loginBanner}
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>

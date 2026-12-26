@@ -35,6 +35,9 @@ export function html(ctx) {
   const prefillQ = contextQ ? consultPrefillFor(contextQ) : '';
   const bodyNow = String(c.body || '');
   const ctxFillShown = !!contextQ && bodyNow.trim() !== prefillQ;
+  /* v203 — 검색 맥락으로 자동 사전입력된 본문이면 '검색에서 자동으로 채워진 문구예요' 라벨 + 1탭 '비우기'를 보여 준다.
+     직접 수정하거나 비우면 라벨이 사라지고, 다시 같아지면 다시 보인다 */
+  const autoPrefill203 = !!contextQ && !!prefillQ && bodyNow.trim() === prefillQ;
   const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
   if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
@@ -171,6 +174,10 @@ export function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용 <span class="req" aria-hidden="true">*</span></label>
+        ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
+          <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
+          <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
+        </div>` : ''}
         <textarea id="inqBody" rows="4" aria-required="true" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
       ${optionalBlock}
@@ -288,7 +295,17 @@ export function mount(el, ctx) {
     const t = e.target;
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
-    else if (t.id === 'inqBody') c.body = t.value;
+    else if (t.id === 'inqBody') {
+      c.body = t.value;
+      /* v203 — 자동 사전입력 문구에서 벗어나면(직접 수정·비우기) 안내 라벨을 바로 숨긴다 */
+      const note203 = el.querySelector('#inqAutofill203');
+      if (note203) {
+        const pre203 = consultPrefillFor(c.contextQ);
+        const still203 = !!pre203 && t.value.trim() === pre203;
+        note203.hidden = !still203;
+        if (!still203) c._bodyPrefill = false;
+      }
+    }
     else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
     else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
@@ -384,6 +401,15 @@ export function mount(el, ctx) {
           ctx.save(); ctx.sheets.closeSheet(); ctx.toast('검색어 문구로 바꿨어요'); ctx.rerender();
         });
         if (keep) keep.addEventListener('click', () => ctx.sheets.closeSheet());
+        return;
+      } else if (a === 'prefill-clear') {
+        /* v203 — 자동으로 채워진 검색 맥락 문구 1탭 비우기: 본문만 비우고 검색 맥락 칩·'문구 넣기'는 남긴다 */
+        const pre203c = consultPrefillFor(c.contextQ);
+        if (String(c.body || '').trim() === pre203c) c.body = '';
+        c._bodyPrefill = false;
+        ctx.save(); ctx.rerender();
+        ctx.toast('문의 내용을 비웠어요. 직접 적어 주세요');
+        try { const tb203 = document.getElementById('inqBody'); if (tb203) tb203.focus(); } catch (_) {}
         return;
       } else if (a === 'clear-teacher') {
         /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) · v192 — 사용자가 쓴 본문은 그대로 둔다 */

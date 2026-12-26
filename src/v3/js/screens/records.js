@@ -573,24 +573,61 @@ function logsHtml(ctx) {
   </div>`;
 }
 
+/* v203 — 게스트 관리 화면: 일정·기록 두 탭에 같은 '로그인 후 …' 잠금 카드가 반복되던 것을 하나로 합친다.
+   기록 탭에서는 '기록은 이렇게 쌓여요' 접이식 예시 미리보기만 아래에 붙인다(로그인 안내는 한 번만). */
+function guestManagePane203(ctx, seg) {
+  const kk = ctx.user().kakaoGuest;
+  const guide = seg === 'logs' ? `
+        <details class="rec-guide-details" id="guestLogsGuideMore" style="margin-top:14px">
+          <summary>기록은 이렇게 쌓여요</summary>
+          <div class="timeline" style="padding-top:14px">
+            ${tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')}
+            ${tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')}
+            ${tl('', 'timer', '3. 컨디션 체크', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
+            ${tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')}
+          </div>
+          ${recordSampleHTML()}
+        </details>` : '';
+  return `<div class="pad" id="manageGuestPane" role="tabpanel" aria-labelledby="${seg === 'schedule' ? 'msegSchedule' : 'msegLogs'}" tabindex="0" style="padding-top:16px">
+        <div class="locked-card" id="manageGuestLock">
+          <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+          <h4>${kk ? '휴대폰 번호를 연결하면 일정·기록을 볼 수 있어요' : '로그인 후 일정·기록을 볼 수 있어요'}</h4>
+          <p>${kk ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 방문 일정과 선생님 기록을 이어서 볼 수 있어요.' : '방문 일정·선생님 기록·보호자 리포트는 로그인한 계정에만 보여드려요. 예시나 가짜 기록은 실제 기록처럼 보여드리지 않아요.'}</p>
+          <div class="lk-btns">
+            <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
+            <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 먼저 보기</button>
+          </div>
+        </div>${guide}
+      </div>`;
+}
+
 /* v175 — 관리 탭 껍데기: 제목 + 상단 세그먼트(일정 | 기록) */
 export function html(ctx) {
   const seg = manageTabOf(ctx);
   const onS = seg === 'schedule' ? 'true' : 'false';
   const onL = seg === 'logs' ? 'true' : 'false';
+  const guest = !ctx.user().loggedIn;
+  /* v203 — 게스트에게는 '가족 공유'가 클릭 후에야 로그인 모달이 뜨는 혼동을 없애기 위해 처음부터 잠금 표기를 붙인다 */
+  const sharePill = guest
+    ? `<button class="share-pill is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span><small class="sp-need203">로그인 필요</small></button>`
+    : `<button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>`;
+  const ctrlS = guest ? 'manageGuestPane' : 'manageSchedulePane';
+  const ctrlL = guest ? 'manageGuestPane' : 'manageLogsPane';
   return `
   <div class="topbar">
     <span class="ttl">관리</span>
     <div class="spacer"></div>
-    <button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>
+    ${sharePill}
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
-    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="manageSchedulePane" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
-    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}" aria-controls="manageLogsPane" tabindex="${onL === 'true' ? '0' : '-1'}">기록</button>
+    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="${ctrlS}" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
+    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}" aria-controls="${ctrlL}" tabindex="${onL === 'true' ? '0' : '-1'}">기록</button>
   </div>
-  ${seg === 'schedule'
-    ? `<div class="pad" id="manageSchedulePane" role="tabpanel" aria-labelledby="msegSchedule" tabindex="0" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
-    : `<div id="manageLogsPane" role="tabpanel" aria-labelledby="msegLogs" tabindex="0">${logsHtml(ctx)}</div>`}`;
+  ${guest
+    ? guestManagePane203(ctx, seg)
+    : (seg === 'schedule'
+      ? `<div class="pad" id="manageSchedulePane" role="tabpanel" aria-labelledby="msegSchedule" tabindex="0" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
+      : `<div id="manageLogsPane" role="tabpanel" aria-labelledby="msegLogs" tabindex="0">${logsHtml(ctx)}</div>`)}`;
 }
 
 export function mount(el, ctx) {
