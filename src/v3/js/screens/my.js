@@ -8,8 +8,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v203';
-  } catch (_) { return 'v203'; }
+    return (m && m.getAttribute('content')) || 'v204';
+  } catch (_) { return 'v204'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
