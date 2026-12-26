@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v199 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v200 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
 v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물과 맞지 않으므로 CI 게이트에서 뺐다.
 (레거시 스크립트·스위트 파일은 기록용으로 저장소에 그대로 둔다.)
 
-v199 CI 게이트 단계:
+v200 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v199.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194 회귀 + v198(A2-3 미래 방문·A2-3c 지난 요청 만료·A6-3 채팅 빠른 문구/마스킹·A1-1 확인 2단계/기록·A1-6 보험 만료·A6-1 fail-closed/감사 로그·A5-2 의사 소견·B-6 CTA 요청 통일·초구시드 재시드)
-  verify    v3_verify_v199.py — Playwright(Chromium): v193 회귀 + v198 3시나리오(신규·옛 localStorage v188·v192) — 정산 헤더=본문=상세 10건·700,000원 · 12월 원장 필터·12월 2건 140,000원 · 10월 다음 지급일 '지급 완료' · 강남구 대치동 0건 · 콘솔 오류 0
+  jsdom     app.v200.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194 회귀 + v198(A2-3 미래 방문·A2-3c 지난 요청 만료·A6-3 채팅 빠른 문구/마스킹·A1-1 확인 2단계/기록·A1-6 보험 만료·A6-1 fail-closed/감사 로그·A5-2 의사 소견·B-6 CTA 요청 통일·초구시드 재시드)
+  verify    v3_verify_v200.py — Playwright(Chromium): v193 회귀 + v198 3시나리오(신규·옛 localStorage v188·v192) — 정산 헤더=본문=상세 10건·700,000원 · 12월 원장 필터·12월 2건 140,000원 · 10월 다음 지급일 '지급 완료' · 강남구 대치동 0건 · 콘솔 오류 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
   python3 tests/qa_gate.py --only build     # 빌드만
-  python3 tests/qa_gate.py --only jsdom     # jsdom(v199)만
+  python3 tests/qa_gate.py --only jsdom     # jsdom(v200)만
   python3 tests/qa_gate.py --only verify    # 브라우저 검증만
   python3 tests/qa_gate.py --list           # 단계 목록
 """
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v199"
-JSDOM_SUITES = ["app.v199.test.js"]
-VERIFY_SCRIPT = "v3_verify_v199.py"
+EXPECTED_VERSION = "v200"
+JSDOM_SUITES = ["app.v200.test.js"]
+VERIFY_SCRIPT = "v3_verify_v200.py"
 
 steps_order = ["build", "jsdom", "verify"]
 
@@ -72,7 +72,7 @@ def _version_of(html):
 
 def step_build():
     """v198: build.py → index.html(v3 환자 앱)·ops.html(v158 원본 트리) + build_demo.py → demo.html.
-    세 산출물의 app-version이 템플릿과 같고 현재 버전(v199)인지 확인한다."""
+    세 산출물의 app-version이 템플릿과 같고 현재 버전(v200)인지 확인한다."""
     code = run([sys.executable, "build.py"], label="build.py")
     if code:
         return code
@@ -125,7 +125,7 @@ STEPS = {"build": step_build, "jsdom": step_jsdom, "verify": step_verify}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="똑똑쌤 배포 전 QA 게이트 (v199)")
+    ap = argparse.ArgumentParser(description="똑똑쌤 배포 전 QA 게이트 (v200)")
     ap.add_argument("--only", default="", help="이 단계만 (쉼표 구분): " + ",".join(steps_order))
     ap.add_argument("--skip", default="", help="이 단계는 건너뛴다: " + ",".join(steps_order))
     ap.add_argument("--list", action="store_true", help="단계 목록 출력")

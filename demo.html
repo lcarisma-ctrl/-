@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v199">
+<meta name="app-version" content="v200">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -482,6 +482,15 @@ html[data-textsize="xl"] #screen-journal .jr190-dday{height:26px;min-width:38px}
 .b101-cal .cal93-hol{display:block;font-size:.5625rem;line-height:1.1;font-weight:700;color:#B45309;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 
+<style id="v200Style">
+/* v200 — 상단 고정 머리말에 가리지 않게 스크롤 여백 · 내 정보 알림 배지(숫자) · 리포트 시트 제목 여백 */
+html{scroll-padding-top:84px}
+body{scroll-padding-top:84px}
+.sheet-scroll{scroll-padding-top:56px}
+.report-sheet .sheet-scroll{padding-top:12px}
+.mp97-dot{top:1px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--rose,#E8506F);color:#fff;font-size:11px;font-weight:800;line-height:14px;text-align:center;border:2px solid var(--bg,#F2F4F6);pointer-events:none;white-space:nowrap;letter-spacing:0}
+</style>
+
 <body>
 <style id="demo156Style">
 #demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#14213D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}
@@ -493,6 +502,7 @@ html[data-textsize="xl"] #screen-journal .jr190-dday{height:26px;min-width:38px}
 @media(min-width:640px){#demo156Bar .dm156-note{display:inline}}
 body{padding-top:54px!important}
 .app-header{top:52px!important}
+html{scroll-padding-top:132px!important}
 @media(min-width:520px){body{padding-top:48px!important}}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">
@@ -1864,7 +1874,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v199</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v200</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1878,7 +1888,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v199</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v200</p>
     </section>
 
     
@@ -5299,7 +5309,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v199 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v200 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5560,7 +5570,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v199', updatedAt: '2026-12-26', visitMinutes: 60,
+      version: 'v200', updatedAt: '2026-12-26', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5638,7 +5648,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v199'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v200'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -9351,14 +9361,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       /* 통증 — 평가지 통증 점수가 2회 이상이면 평가지(0~10 같은 눈금)를, 없으면 일지 NRS를 쓴다.
          두 값을 섞으면 눈금이 달라(옛 일지 1~5) 같은 환자의 통증이 화면마다 달라 보인다. */
       var painSeries = [];
-      if (assessments.length >= 2) {
+      /* v200 — 통증 추세는 완료된 회차(일지) 전체를 그린다. 일지 통증이 하나도 없을 때만 평가지 통증 점수로 대체 */
+      vis.forEach(function (v) { if (v.painNrs != null) painSeries.push({ date: v.iso, score: v.painNrs }); });
+      if (!painSeries.length) {
         assessments.forEach(function (a) {
           var iso = dateLabelToIso(a.date) || String(a.at || '').slice(0, 10);
           if (a.scores && a.scores.pain != null) painSeries.push({ date: iso, score: Math.round(num(a.scores.pain, 0)) });
         });
-      }
-      if (!painSeries.length) {
-        vis.forEach(function (v) { if (v.painNrs != null) painSeries.push({ date: v.iso, score: v.painNrs }); });
       }
       var pain = { first: null, last: null, delta: null, dir: 'none', label: '', tone: 'none', count: painSeries.length, series: painSeries };
       if (painSeries.length) {
@@ -13525,6 +13534,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   
   try { window.__ttokNav = { go: showTab, current: function () { return currentTab; }, has: function (n) { return !!screens[n]; } }; } catch (e) {}
 
+  /* v200 — 화면 전환·시트 닫기 뒤에는 이전 중간 스크롤을 남기지 않고 맨 위로 되돌린다(상단 고정 머리말이 카드 머리를 가리지 않게) */
+  function resetScrollTop200() {
+    try { window.scrollTo(0, 0); } catch (e0) {}
+    try { if (document.documentElement) document.documentElement.scrollTop = 0; } catch (e1) {}
+    try { if (document.body) document.body.scrollTop = 0; } catch (e2) {}
+  }
   function showTab(name, scroll, keepScroll) {
     if (!screens[name]) return;
     if (!guardScreen(name)) return;
@@ -13561,8 +13576,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (name === 'admin') { try { renderAdminNotice(); renderAdminSettle(); renderAdminSched(); } catch (e) {} }
     if (scroll !== false && !booting) {
       var backTo = keepScroll ? (tabScroll[name] || 0) : 0;
-      try { window.scrollTo({ top: backTo, behavior: keepScroll ? 'auto' : 'smooth' }); }
-      catch (e) { window.scrollTo(0, backTo); }
+      /* v200 — 기본은 즉시 맨 위로(부드러운 스크롤 중간에 멈춘 위치가 남지 않게) */
+      if (!backTo) resetScrollTop200();
+      else { try { window.scrollTo({ top: backTo, behavior: 'auto' }); } catch (e) { window.scrollTo(0, backTo); } }
     }
     try { window.__ttokttokTabScroll = { version: 'v44', current: name, saved: Object.assign({}, tabScroll) }; } catch (e) {}
     try { glueMetaDots(screens[name]); } catch (e) {} 
@@ -13670,12 +13686,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     document.body.classList.toggle('auth64-open', !!(gateEl && gateEl.classList.contains('is-open')));
     document.body.style.overflow = any ? 'hidden' : '';
     if (!any && sheetScrollY !== null) {
-      var backTo = sheetScrollY;
+      /* v200 — 시트(상담 모달·거절 사유 등)를 닫으면 열기 전 중간 스크롤로 되돌리지 않고 맨 위로 */
       sheetScrollY = null;
-      var now = (typeof window.scrollY === 'number') ? window.scrollY : 0;
-      if (Math.abs(now - backTo) > 1) {
-        try { window.scrollTo(0, backTo); } catch (e) {}
-      }
+      try { resetScrollTop200(); } catch (eSc200) {}
     }
     try { window.__ttokttokSheetScroll = { version: 'v49', open: sheetScrollY, y: (typeof window.scrollY === 'number') ? window.scrollY : 0 }; } catch (e) {}
   }
@@ -19516,7 +19529,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v199';
+  var SEED_VERSION186 = 'v200';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21396,6 +21409,37 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         quick: true, source: 'quick', status: 'shared', createdAt: '2026-12-22T10:50:00.000Z', updatedAt: '2026-12-22T10:50:00.000Z' }
     ];
   }
+  /* v200 — 선생님 환자(김○○·박○○·최○○·정하윤)의 회차별 일지.
+     이용권 회차 수(10회권 · N회차)와 완료 방문 기록 수가 같도록 채워, 보호자 리포트의 누적 회차·
+     이번 주 방문·통증 추세가 한 레코드(buildPatientRecord)에서 서로 어긋나지 않게 한다.
+     첫 방문일(김 11.25 · 박 11.22)과 이번 주(12.21~12.27) 방문을 포함한다. */
+  function seedTeacherJournals200() {
+    function mk(id, patient, iso, painNrs, cond5, note, nextFocus) {
+      var mm = Number(iso.slice(5, 7)), dd = Number(iso.slice(8, 10));
+      var label = iso.slice(0, 4) + '.' + (mm < 10 ? '0' + mm : mm) + '.' + (dd < 10 ? '0' + dd : dd);
+      return { id: id, date: label, visitDate: iso, patient: patient, teacherId: 'park',
+        painNrs: painNrs, pain5: Math.max(1, Math.min(5, 5 - Math.round(painNrs / 2.5))), painScale: 'nrs10', condition5: cond5,
+        activities: ['walk', 'balance'], note: note, nextFocus: nextFocus,
+        quick: true, source: 'quick', status: 'shared', noLedger200: true,
+        createdAt: iso + 'T10:50:00.000Z', updatedAt: iso + 'T10:50:00.000Z' };
+    }
+    return [
+      mk('jnl-200-kim-2', '김○○ 님', '2026-12-03', 6, 3, '계단 오르기를 손잡이 잡고 1층까지 했어요. 오른쪽 무릎이 덜 무너져요.', '계단 오르내리기'),
+      mk('jnl-200-kim-3', '김○○ 님', '2026-12-10', 5, 3, '앉았다 일어서기를 10회 두 세트 마쳤어요. 일어설 때 손을 덜 짚어요.', '보행 안정성'),
+      mk('jnl-200-kim-4', '김○○ 님', '2026-12-17', 4, 4, '집 안을 지팡이 없이 한 바퀴 걸었어요. 어깨 거상 90도까지 올라가요.', '어깨 거상·보행'),
+      mk('jnl-200-kim-5', '김○○ 님', '2026-12-22', 3, 4, '보행 15분을 쉬지 않고 걸었어요. 다음에는 실외 보행을 늘려요.', '실외 보행·계단'),
+      mk('jnl-200-park-2', '박○○ 님', '2026-12-06', 5, 3, '계단 오르내리기 5회 반복. 좌측 무릎 부종이 줄었어요.', '계단 오르내리기'),
+      mk('jnl-200-park-3', '박○○ 님', '2026-12-21', 3, 4, '계단을 손잡이 없이 오르내렸어요. 무릎 굽힘 100도까지 가능해요.', '실외 보행'),
+      mk('jnl-200-choi-1', '최○○ 님', '2026-12-07', 5, 3, '일어서기 30초 서기를 손을 잡고 했어요. 어지럼증은 없었어요.', '일어서기·균형'),
+      mk('jnl-200-choi-2', '최○○ 님', '2026-12-21', 3, 4, '지팡이를 짚고 거실과 주방을 왕복했어요. 흔들림이 줄었어요.', '실내 보행·낙상 예방'),
+      mk('jnl-200-jung-1', '정하윤 님', '2026-12-02', 6, 2, '발목 인대 재건 후 첫 방문. 발목 외전 시 통증이 있어 가동범위 운동만 했어요.', '발목 가동범위'),
+      mk('jnl-200-jung-2', '정하윤 님', '2026-12-06', 5, 3, '발목 펌핑과 밴드 저항 운동을 했어요. 부기가 줄었어요.', '발목 근력'),
+      mk('jnl-200-jung-3', '정하윤 님', '2026-12-10', 4, 3, '한 발 서기를 벽을 짚고 10초 버텼어요.', '균형·고유수용감각'),
+      mk('jnl-200-jung-4', '정하윤 님', '2026-12-14', 4, 4, '발목 밴드 운동 강도를 올렸어요. 통증 없이 마쳤어요.', '발목 근력·균형'),
+      mk('jnl-200-jung-5', '정하윤 님', '2026-12-18', 3, 4, '한 발 서기를 벽 없이 15초 버텼어요.', '점프 착지 안정'),
+      mk('jnl-200-jung-6', '정하윤 님', '2026-12-22', 2, 4, '가벼운 러닝 5분을 통증 없이 뛰었어요. 스포츠 복귀 단계로 올라가요.', '방향 전환·달리기')
+    ];
+  }
   function seedPartner() {
     return {
       id: 'app-me',
@@ -21438,16 +21482,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         { id: 'r2', patient: '이만복 님', symptom: '무릎·고관절 수술 후', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '1회권', payout: 70000, ago: '38분 전' }
       ],
       schedule: [
-        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김○○ 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 5회차', checked: false },
-        { id: 's2', patient: '박○○ 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 3회차', checked: false },
-        { id: 's3', patient: '최○○ 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 2회차', checked: false },
-        { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '10회권 · 6회차', checked: false }
+        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김○○ 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 6회차', checked: false },
+        { id: 's2', patient: '박○○ 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 4회차', checked: false },
+        { id: 's3', patient: '최○○ 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 3회차', checked: false },
+        { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '10회권 · 7회차', checked: false }
       ],
       journals: [
-        { id: 'jnl-2026-11-25-1', date: '2026.11.25', patient: '김○○ 님', gait: '0.66', rom: '118', pain: 3, memo: '무릎 안쪽 붕괴 패턴 감소. 다음 회차 계단 훈련 추가.' },
-        { id: 'jnl-2026-11-22-2', date: '2026.11.22', patient: '박○○ 님', gait: '0.84', rom: '112', pain: 4, memo: '계단 오르내리기 3회 반복 수행. 좌측 무릎 부종 관찰.' },
+        { id: 'jnl-2026-11-25-1', date: '2026.11.25', patient: '김○○ 님', gait: '0.66', rom: '118', pain: 3, painNrs: 7, painScale: 'nrs10', condition5: 2, nextFocus: '보행 안정성', memo: '무릎 안쪽 붕괴 패턴 감소. 다음 회차 계단 훈련 추가.' },
+        { id: 'jnl-2026-11-22-2', date: '2026.11.22', patient: '박○○ 님', gait: '0.84', rom: '112', pain: 4, painNrs: 6, painScale: 'nrs10', condition5: 3, nextFocus: '계단 오르내리기', memo: '계단 오르내리기 3회 반복 수행. 좌측 무릎 부종 관찰.' },
         /* v190 — 시드 고객(현수 님) 2분 일지 3건은 seedCustomerJournals190() 에서 붙인다 */
-      ].concat(seedCustomerJournals190()),
+        /* v200 — 선생님 환자 회차별 일지(seedTeacherJournals200)로 회차 수·방문 기록·통증 추세를 맞춘다 */
+      ].concat(seedCustomerJournals190()).concat(seedTeacherJournals200()),
       /* v26 · 정산 명세서용 회차별 원장(10월·11월). 일지 2건은 journalId로 연결된다. */
       ledger: seedPartnerLedger()
     };
@@ -21506,6 +21551,33 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     return out;
   }
 
+  /* v200 — 옛 localStorage 시드 선생님(app-me·park)에 회차별 일지 14건을 1회 더하고,
+     기존 김○○·박○○ 일지에 NRS 통증(painNrs)을 보강해 통증 추세가 전체 회차로 이어지게 한다. */
+  function migrateSeedPartnerV200(p) {
+    var out = { applied: false, addedJournals: 0, fixedPain: 0 };
+    if (!p || typeof p !== 'object') return out;
+    if (String(p.id || '') !== 'app-me' || String(p.teacherId || '') !== 'park') return out;
+    p.journals = Array.isArray(p.journals) ? p.journals : [];
+    var have = {};
+    p.journals.forEach(function (j) { if (j && j.id) have[String(j.id)] = 1; });
+    seedTeacherJournals200().forEach(function (j) {
+      if (!j || have[String(j.id)]) return;
+      p.journals.push(j); have[String(j.id)] = 1; out.addedJournals += 1; out.applied = true;
+    });
+    /* 다가오는 방문의 회차 번호를 완료 회차+1로 맞춘다(옛 라벨 5·3·2·6 → 6·4·3·7) */
+    (p.schedule || []).forEach(function (sc) {
+      if (!sc || !sc.pass) return;
+      var pair = { '김○○ 님': ['5회차', '6회차'], '박○○ 님': ['3회차', '4회차'], '최○○ 님': ['2회차', '3회차'], '정하윤 님': ['6회차', '7회차'] }[String(sc.patient || '')];
+      if (pair && String(sc.pass).indexOf(pair[0]) !== -1) { sc.pass = String(sc.pass).replace(pair[0], pair[1]); out.applied = true; }
+    });
+    p.journals.forEach(function (j) {
+      if (!j) return;
+      if (String(j.id || '') === 'jnl-2026-11-25-1' && j.painNrs == null) { j.painNrs = 7; j.painScale = 'nrs10'; if (j.condition5 == null) j.condition5 = 2; if (!j.nextFocus) j.nextFocus = '보행 안정성'; out.fixedPain += 1; out.applied = true; }
+      if (String(j.id || '') === 'jnl-2026-11-22-2' && j.painNrs == null) { j.painNrs = 6; j.painScale = 'nrs10'; if (j.condition5 == null) j.condition5 = 3; if (!j.nextFocus) j.nextFocus = '계단 오르내리기'; out.fixedPain += 1; out.applied = true; }
+    });
+    return out;
+  }
+
   function loadPartner() {
     try {
       var obj = TtStorage.get(P_KEY, null);   
@@ -21560,6 +21632,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       seedPartnerMigrated194 = migrateSeedPartner194(partner);
     }
   } catch (eMig194) {}
+  var seedV200Migrated = { applied: false, addedJournals: 0, fixedPain: 0 };
+  try { seedV200Migrated = migrateSeedPartnerV200(partner); } catch (eMig200) {}
+  try { window.__ttSeed200 = { version: 'v200', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21573,7 +21648,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v199', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v200', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -21826,6 +21901,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         at: Date.now()
       };
     } catch (e) {}
+    try { renderNotifBadge(); } catch (eBadgeTp200) {}
   }
   function readTeacherNotif(id) {
     var n = notifStore.filter(function (x) { return x.id === id && x.audience === 'teacher'; })[0];
@@ -22584,37 +22660,63 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '<button type="button" data-go="booking">재평가 예약</button></p>';
   }
   /* 재평가 알림은 같은 주기·같은 회원에 한 번만 만든다(멱등). */
+  /* v200 — 4주 재평가 알림을 단일 소스(buildReevalAlerts)로 맞춘다.
+     · 선생님 알림: 환자 1명당 1건, 저장된 옛 문구(D-day 부호·중복)는 현재 계산값으로 갱신하고 같은 환자 중복은 지운다.
+     · 고객 알림: 고객 자신의 기록(customerReevalAlerts) 기준 1건만 남긴다(예전엔 환자 수만큼 같은 문구가 쌓였다). */
   function syncReevalNotifs() {
     try {
       /* v135 · 실제 신규 가입 고객은 시연 파트너 일정에서 만든 4주 재평가 알림을 받지 않는다(고객 자신의 기록만 본다). */
       var real135 = false;
       try { real135 = realSignup134(); } catch (eR135) {}
-      var alerts = real135 ? customerReevalAlerts() : teacherReevalAlerts();
       var changed = false;
-      alerts.items.forEach(function (it) {
-        var keySlug = String(it.key).replace(/[^0-9A-Za-z가-힣]+/g, '-');
-        var tId = 'ntf-reeval-' + it.dueIso + '-' + keySlug;
-        if (!real135 && notiAllowed118('remind') && !notifStore.some(function (n) { return n && n.id === tId; })) {
-          notifStore.unshift(TtModel.normalizeNotification({
-            id: tId, audience: 'teacher', userId: 'tch-' + (partner.teacherId || 'me'), kind: 'remind',
-            title: '4주 재평가 시점이에요',
-            body: (window.__maskPatient195 ? window.__maskPatient195(it.label) : it.label) + ' · 첫 방문 ' + (TtModel.fmt.dateShort(it.firstVisitIso) || it.firstVisitIso) + ' · ' + it.badge + '. 다음 방문 때 재평가를 진행해 주세요.',
-            linkTarget: 'partner', status: 'unread', when: '오늘', sentAt: TtModel.nowIso()
-          }));
-          changed = true;
+      var tAlerts = real135 ? { items: [] } : teacherReevalAlerts();
+      if (notiAllowed118('remind')) {
+        var validT = {};
+        (tAlerts.items || []).forEach(function (it) {
+          validT['ntf-reeval-' + it.dueIso + '-' + String(it.key).replace(/[^0-9A-Za-z가-힣]+/g, '-')] = true;
+        });
+        for (var ri = notifStore.length - 1; ri >= 0; ri--) {
+          var rn = notifStore[ri];
+          if (rn && rn.audience === 'teacher' && /^ntf-reeval-/.test(String(rn.id || '')) && !validT[rn.id]) { notifStore.splice(ri, 1); changed = true; }
         }
-        var cId = 'ntf-reeval-c-' + it.dueIso;
-        if (notiAllowed118('report') && !notifStore.some(function (n) { return n && n.id === cId; })) {
-          notifStore.unshift(TtModel.normalizeNotification({
-            id: cId, audience: 'customer', userId: ttCustomerId(), kind: 'report',
-            title: '4주 재평가 시점이에요',
-            body: '첫 방문 기준 4주가 지났어요. 선생님과 재평가 일정을 잡고 다음 목표를 정해 보세요.',
-            linkTarget: 'journal', status: 'unread', when: '오늘', sentAt: TtModel.nowIso()
-          }));
-          changed = true;
-        }
-      });
+        (tAlerts.items || []).forEach(function (it) {
+          var keySlug = String(it.key).replace(/[^0-9A-Za-z가-힣]+/g, '-');
+          var tId = 'ntf-reeval-' + it.dueIso + '-' + keySlug;
+          var body = (window.__maskPatient195 ? window.__maskPatient195(it.label) : it.label) + ' · 첫 방문 ' + (TtModel.fmt.dateShort(it.firstVisitIso) || it.firstVisitIso) + ' · ' + it.badge + '. 다음 방문 때 재평가를 진행해 주세요.';
+          var ex = null;
+          for (var xi = 0; xi < notifStore.length; xi++) { if (notifStore[xi] && notifStore[xi].id === tId) { ex = notifStore[xi]; break; } }
+          if (ex) {
+            if (ex.body !== body || ex.title !== '4주 재평가 시점이에요') { ex.body = body; ex.title = '4주 재평가 시점이에요'; ex.updatedAt = TtModel.nowIso(); changed = true; }
+          } else if (!real135) {
+            notifStore.unshift(TtModel.normalizeNotification({
+              id: tId, audience: 'teacher', userId: 'tch-' + (partner.teacherId || 'me'), kind: 'remind',
+              title: '4주 재평가 시점이에요', body: body,
+              linkTarget: 'partner', status: 'unread', when: '오늘', sentAt: TtModel.nowIso()
+            }));
+            changed = true;
+          }
+        });
+      }
+      /* 고객 알림 1건 — 고객 자신의 첫 방문 기준 */
+      var cAlerts = null;
+      try { cAlerts = customerReevalAlerts(); } catch (eC200) { cAlerts = null; }
+      var cIt = (cAlerts && cAlerts.items && cAlerts.items[0]) ? cAlerts.items[0] : null;
+      var cId = cIt ? ('ntf-reeval-c-' + cIt.dueIso) : '';
+      for (var ci = notifStore.length - 1; ci >= 0; ci--) {
+        var cn = notifStore[ci];
+        if (cn && cn.audience !== 'teacher' && /^ntf-reeval-c-/.test(String(cn.id || '')) && cn.id !== cId) { notifStore.splice(ci, 1); changed = true; }
+      }
+      if (cIt && notiAllowed118('report') && !notifStore.some(function (n) { return n && n.id === cId; })) {
+        notifStore.unshift(TtModel.normalizeNotification({
+          id: cId, audience: 'customer', userId: ttCustomerId(), kind: 'report',
+          title: '4주 재평가 시점이에요',
+          body: '첫 방문 기준 4주가 지났어요. 선생님과 재평가 일정을 잡고 다음 목표를 정해 보세요.',
+          linkTarget: 'journal', status: 'unread', when: '오늘', sentAt: TtModel.nowIso()
+        }));
+        changed = true;
+      }
       if (changed) { saveJson(NOTIF_KEY, notifStore); renderNotifs(); }
+      else { try { renderNotifBadge(); } catch (eBadge200) {} }
       return changed;
     } catch (e) { return false; }
   }
@@ -25147,7 +25249,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       teacherId: partner.teacherId || '',
       teacherName: partner.name || '',
       ledger: partner.ledger || [],
-      journals: partner.journals || [],
+      /* v200 — 회차별 방문 기록 중 정산 원장에 없는 시드 일지(noLedger200)는 정산 명세서 행을 만들지 않는다(원장 단일 기준 유지) */
+      journals: (partner.journals || []).filter(function (j) { return !(j && j.noLedger200); }),
       reservations: resv,
       canceled: canceled
     };
@@ -28054,6 +28157,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      ─ 시작 화면 시트(.is-gate)는 앱의 입구라 뒤로가기·바깥 탭으로 닫지 않는다.
      =================================================================== */
   var sheetHist = { pushed: 0, expect: 0, fromPop: false, timer: null };
+  /* v200 — 시트 닫기(history.back) 뒤 브라우저의 옛 스크롤 복원을 끈다 */
+  try { if (window.history && 'scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; } catch (eSR200) {}
   function anySheetOpenNow() { return !!document.querySelector('.sheet-backdrop.is-open, .backdrop.is-open'); }
   function sheetCountsForHistory(el) {
     
@@ -28079,7 +28184,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }, 0);
   }
   window.addEventListener('popstate', function () {
-    if (sheetHist.expect > 0) { sheetHist.expect -= 1; return; }
+    if (sheetHist.expect > 0) {
+      sheetHist.expect -= 1;
+      /* v200 — 시트를 닫으며 history.back() 하면 브라우저가 열 때의 스크롤로 되돌리므로 다시 맨 위로 */
+      try { if (!anySheetOpenNow()) resetScrollTop200(); } catch (ePop200) {}
+      return;
+    }
     var id = topOpenDialog();
     if (!id) { sheetHist.pushed = 0; return; }
     /* 뒤로가기 한 번 = 시트 하나만 닫는다. 페이지는 그대로(이미 이전 항목으로 돌아온 상태). */
@@ -30131,6 +30241,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     } catch (eTop155) {}
     s.classList.add('is-open');
     syncBodyState();
+    /* v200 — 시트를 다시 열 때 지난번 스크롤 위치가 남아 제목이 위로 잘리지 않게 안쪽 스크롤을 맨 위로
+       (표시된 뒤에 해야 scrollTop 이 실제로 적용된다) */
+    try {
+      var scs200 = s.querySelectorAll('.sheet-scroll, .sheet-body, .sheet-list');
+      for (var si200 = 0; si200 < scs200.length; si200++) { scs200[si200].scrollTop = 0; }
+      try { if (s.scrollTop) s.scrollTop = 0; } catch (eScOwn) {}
+    } catch (eScOpen200) {}
   }
   /* v55 · 시트 제목 속 가운뎃점("긴급 연락 · 안전 안내")도 카드와 같은 규칙을 따른다.
      좁은 화면·큰 글자에서 제목이 두 줄로 접히면 점이 "· 안전 안내"처럼 줄을 열어 목록 기호처럼 보였다. */
@@ -31656,8 +31773,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if (tabBtn) {
       var tabName = tabBtn.getAttribute('data-tab');
       if (tabName === 'booking' && $('#bookingDone').hidden === false) resetWizard();
-      /* v100 · 내 정보는 늘 맨 위에서 연다 — 지난 스크롤 위치로 열리면 인앱 브라우저 상단 바에 이름이 잘렸다 */
-      showTab(tabName, true, tabName !== 'mypage');
+      /* v100 · 내 정보는 늘 맨 위에서 연다 — 지난 스크롤 위치로 열리면 인앱 브라우저 상단 바에 이름이 잘렸다
+         v200 — 다른 탭도 늘 맨 위에서 연다(기록→홈 이동 뒤 이전 중간 스크롤이 남지 않게) */
+      showTab(tabName, true, false);
       return;
     }
 
@@ -32850,12 +32968,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     chat: { ico: 'message', cls: '' }
   };
 
+  /* v200 — 시연 알림에도 실제 보낸 시각(sentAt)을 넣는다. 표시 시각(when)은 저장 글자가 아니라 이 시각을
+     지금과 견주어 다시 만들므로, 다시 열어도 '오늘 23:01'처럼 미래 시각이 뜨지 않는다. */
   function seedNotifs() {
+    var nowD = new Date();
+    function ago200(daysBack, hh, mm) {
+      var t = new Date(nowD.getTime() + 9 * 3600 * 1000);
+      var y = t.getUTCFullYear(), m = t.getUTCMonth(), d = t.getUTCDate();
+      var H = hh == null ? t.getUTCHours() : hh, M = mm == null ? t.getUTCMinutes() : mm;
+      return new Date(Date.UTC(y, m, d - daysBack, H, M) - 9 * 3600 * 1000).toISOString();
+    }
     return [
-      { id: 'nt-visit', kind: 'visit', title: '방문이 확정됐어요', body: '박○○ 선생님이 다가오는 방문을 확정했어요. 준비물과 집 안 동선을 확인해 주세요.', when: '오늘 ' + clockLabel(), read: false, go: 'account' },
-      { id: 'nt-d1', kind: 'remind', title: '방문 D-1 리마인드', body: '내일 방문이 예정되어 있어요. 편한 옷과 복용약 목록을 준비해 주세요.', when: '어제 18:00', read: false, go: '' },
-      { id: 'nt-report', kind: 'report', title: '고객 회복 리포트 업데이트', body: '5회차 회복 리포트가 새로 올라왔어요. 보행 안정성이 조금씩 좋아지고 있어요.', when: '2일 전', read: false, go: 'report' },
-      { id: 'nt-coupon', kind: 'coupon', title: '첫 방문 평가 무료 쿠폰 발급', body: '첫 1:1 방문 평가 무료 쿠폰이 도착했어요. 쿠폰함에서 확인해 보세요.', when: '3일 전', read: false, go: 'coupon' }
+      { id: 'nt-visit', kind: 'visit', title: '방문이 확정됐어요', body: '박○○ 선생님이 다가오는 방문을 확정했어요. 준비물과 집 안 동선을 확인해 주세요.', when: '오늘 ' + clockLabel(), read: false, go: 'account', sentAt: nowD.toISOString() },
+      { id: 'nt-d1', kind: 'remind', title: '방문 D-1 리마인드', body: '내일 방문이 예정되어 있어요. 편한 옷과 복용약 목록을 준비해 주세요.', when: '어제 18:00', read: false, go: '', sentAt: ago200(1, 18, 0) },
+      { id: 'nt-report', kind: 'report', title: '고객 회복 리포트 업데이트', body: '5회차 회복 리포트가 새로 올라왔어요. 보행 안정성이 조금씩 좋아지고 있어요.', when: '2일 전', read: false, go: 'report', sentAt: ago200(2, null, null) },
+      { id: 'nt-coupon', kind: 'coupon', title: '첫 방문 평가 무료 쿠폰 발급', body: '첫 1:1 방문 평가 무료 쿠폰이 도착했어요. 쿠폰함에서 확인해 보세요.', when: '3일 전', read: false, go: 'coupon', sentAt: ago200(3, null, null) }
     ];
   }
 
@@ -33069,17 +33196,30 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     } catch (e) {}
   });
 
+  /* v200 — 알림 배지 숫자는 목록과 같은 함수(notifListOf)에서 센다.
+     머리말 벨(#notifDot)은 그 역할이 여는 알림함(선생님이면 선생님 알림함, 고객이면 고객 알림함)의 안 읽음 수,
+     내 정보 벨(#mpBell97n)·설정 알림함 행(#setNotifCount)은 고객 알림함의 안 읽음 수로 맞춘다. */
+  function notifBadgeCounts200() {
+    var c = 0, t = 0;
+    try { c = notifListOf('customer').filter(function (x) { return x && !x.read; }).length; } catch (eC) { c = 0; }
+    try { t = notifListOf('teacher').filter(function (x) { return x && !x.read; }).length; } catch (eT) { t = 0; }
+    return { customer: c, teacher: t };
+  }
   function renderNotifBadge() {
-    var n = unreadNotifs();
-    
+    var cnt = notifBadgeCounts200();
     var guest = role === 'guest' || document.body.classList.contains('mode-guest');
+    var isTeacher = (role === 'therapist');
+    var mainN = isTeacher ? cnt.teacher : cnt.customer;
     var dot = $('#notifDot');
-    if (dot) { dot.hidden = n === 0 || guest; dot.textContent = String(n); }
-    /* v100 · 내 정보의 알림함 행 배지는 사라지고 프로필 줄의 벨 아이콘 점으로 모인다 */
+    if (dot) { dot.hidden = mainN === 0 || guest; dot.textContent = mainN > 9 ? '9+' : String(mainN); }
+    /* v100 · 내 정보의 알림함 행 배지는 사라지고 프로필 줄의 벨 아이콘 점으로 모인다 (v200 · 숫자 배지로 읽히게 CSS 보강) */
     var mp = $('#mpBell97n');
-    if (mp) { mp.hidden = n === 0 || guest; mp.textContent = n > 9 ? '9+' : String(n); }
+    if (mp) { mp.hidden = cnt.customer === 0 || guest; mp.textContent = cnt.customer > 9 ? '9+' : String(cnt.customer); }
+    var setN = $('#setNotifCount');
+    if (setN) setN.textContent = String(cnt.customer);
     var all = $('#notifReadAll');
-    if (all) all.disabled = n === 0;
+    if (all) all.disabled = cnt.customer === 0;
+    try { window.__ttNotifBadge200 = { customer: cnt.customer, teacher: cnt.teacher, shown: mainN, at: Date.now() }; } catch (eN200) {}
   }
 
   /* ===================================================================
@@ -33118,6 +33258,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         esc(c.label) + ' <span class="fw-800">' + c.unread + '</span></button>';
     }).join('');
   }
+  /* v200 — 알림 시각은 저장된 문구('오늘 23:01'처럼 굳은 글자)를 그대로 쓰지 않고
+     sentAt(보낸 시각)을 지금 시각과 견주어 다시 만든다. 미래로 보이는 값은 오늘/방금으로 보정한다. */
+  function kstYmdhm200(d) {
+    var t = new Date(d.getTime() + 9 * 3600 * 1000);
+    var y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, dd = t.getUTCDate(), hh = t.getUTCHours(), mi = t.getUTCMinutes();
+    return { ymd: y + '-' + pad2(m) + '-' + pad2(dd), hm: pad2(hh) + ':' + pad2(mi), day: Date.UTC(y, m - 1, dd), mins: hh * 60 + mi };
+  }
+  function notifWhenLabel200(n) {
+    if (!n) return '';
+    var now = new Date();
+    var nowK = kstYmdhm200(now);
+    var raw = n.sentAt || n.createdAt;
+    var d = raw ? new Date(raw) : null;
+    if (d && !isNaN(d.getTime())) {
+      var a = kstYmdhm200(d);
+      var diff = Math.round((nowK.day - a.day) / 86400000);
+      if (diff <= 0) {
+        if (d.getTime() > now.getTime() + 60000) return '방금';
+        return (diff < 0 ? '오늘 ' : '오늘 ') + a.hm;
+      }
+      if (diff === 1) return '어제 ' + a.hm;
+      if (diff >= 2 && diff <= 6) return diff + '일 전';
+      var ps = a.ymd.split('-');
+      return Number(ps[1]) + '.' + Number(ps[2]);
+    }
+    var w = String(n.when || '').trim();
+    var m = w.match(/^오늘\s+(\d{1,2}):(\d{2})$/);
+    if (m) {
+      var mins = Number(m[1]) * 60 + Number(m[2]);
+      /* 저장된 '오늘 HH:MM'이 지금보다 뒤(미래)면 어제로 보정한다 */
+      if (mins > nowK.mins) return '어제 ' + pad2(Number(m[1])) + ':' + m[2];
+    }
+    return w;
+  }
   function notifRowHtml(n, scope) {
     var m = NOTIF_META[n.kind] || NOTIF_META.visit;
     var catLabel = TtModel.reminderCategoryLabel(TtModel.notificationCategoryOf(n));
@@ -33125,7 +33299,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     return '<button class="notif' + (n.read ? ' is-read' : '') + (m.cls ? ' ' + m.cls : '') + '" type="button"' + attr + esc(n.id) + '">' +
       '<span class="n-ico" aria-hidden="true">' + icon(m.ico) + '</span>' +
       '<span class="notif-main"><b>' + esc(maskPatientText199(n.title)) + '</b><p>' + esc(maskPatientText199(n.body)) + '</p>' +
-      '<span class="notif-when">' + esc(n.when || '') + ' · ' + esc(catLabel) + '</span></span>' +
+      '<span class="notif-when">' + esc(notifWhenLabel200(n)) + ' · ' + esc(catLabel) + '</span></span>' +
       (n.read ? '' : '<span class="notif-dot" aria-hidden="true"></span>') +
     '</button>';
   }
@@ -33988,6 +34162,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (role === 'guest') { toast('알림은 가입 후 받을 수 있어요.'); openGateSheet('signup'); return; }
       /* v100 · 알림함은 설정 시트 안에 있으니, 설정을 먼저 닫고 연다 */
       if (e.target.closest('#settingsSheet')) closeSheetEl('#settingsSheet');
+      /* v200 — 선생님 모드의 머리말 벨은 선생님 알림함을 연다(배지 숫자 = 그 목록의 안 읽음 수) */
+      if (role === 'therapist') { openTpNotiSheet(); return; }
       openNotifSheet(); return;
     }
     if (e.target.closest('[data-notif-close]') || e.target.id === 'notifSheet') { closeSheetEl('#notifSheet'); return; }
@@ -37036,6 +37212,40 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         createdAt: '2026-11-26T00:30:00.000Z', updatedAt: '2026-12-22T02:00:00.000Z' }
     ];
   }
+  /* v200 — 선생님 환자(박○○·최○○·정하윤)의 재활 목표 3개씩.
+     보호자 리포트의 '목표 달성도'가 '목표 없음'으로 비지 않고 회차 기록·통증 추세와 같은 시기로 맞춰진다. */
+  function seedPatientGoals200() {
+    function e(dates, scores) { return dates.map(function (d, i) { return { dateIso: d, score: scores[i], journalId: '' }; }); }
+    return [
+      { id: 'goal-p200-park-stair', patient: '박○○ 님', title: '계단 손잡이 없이 오르내리기', note: '1층까지',
+        start: 1, active: true, entries: e(['2026-12-06', '2026-12-21'], [2, 4]),
+        createdAt: '2026-11-22T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-park-knee', patient: '박○○ 님', title: '무릎 100도까지 굽히기', note: '계단 내려갈 때',
+        start: 1, active: true, entries: e(['2026-12-06', '2026-12-21'], [2, 4]),
+        createdAt: '2026-11-22T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-park-walk', patient: '박○○ 님', title: '지팡이 없이 10분 걷기', note: '동네 한 바퀴',
+        start: 0, active: true, entries: e(['2026-11-22', '2026-12-06', '2026-12-21'], [1, 2, 3]),
+        createdAt: '2026-11-22T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-choi-stand', patient: '최○○ 님', title: '일어설 때 30초 서 있기', note: '손 잡고 시작',
+        start: 1, active: true, entries: e(['2026-12-07', '2026-12-21'], [1, 3]),
+        createdAt: '2026-12-07T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-choi-walk', patient: '최○○ 님', title: '지팡이 없이 거실 걷기', note: '10걸음부터',
+        start: 0, active: true, entries: e(['2026-12-07', '2026-12-21'], [1, 3]),
+        createdAt: '2026-12-07T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-choi-night', patient: '최○○ 님', title: '밤에 혼자 화장실 가기', note: '복도 불 켜고',
+        start: 1, active: true, entries: e(['2026-12-07', '2026-12-21'], [1, 2]),
+        createdAt: '2026-12-07T00:30:00.000Z', updatedAt: '2026-12-21T02:00:00.000Z' },
+      { id: 'goal-p200-jung-balance', patient: '정하윤 님', title: '한 발 서기 15초', note: '벽 없이',
+        start: 1, active: true, entries: e(['2026-12-02', '2026-12-10', '2026-12-22'], [1, 2, 4]),
+        createdAt: '2026-12-02T00:30:00.000Z', updatedAt: '2026-12-22T02:00:00.000Z' },
+      { id: 'goal-p200-jung-run', patient: '정하윤 님', title: '가벼운 러닝 10분', note: '통증 없이',
+        start: 0, active: true, entries: e(['2026-12-02', '2026-12-14', '2026-12-22'], [0, 2, 3]),
+        createdAt: '2026-12-02T00:30:00.000Z', updatedAt: '2026-12-22T02:00:00.000Z' },
+      { id: 'goal-p200-jung-jump', patient: '정하윤 님', title: '제자리 점프 착지', note: '한 발씩',
+        start: 0, active: true, entries: e(['2026-12-10', '2026-12-22'], [1, 3]),
+        createdAt: '2026-12-02T00:30:00.000Z', updatedAt: '2026-12-22T02:00:00.000Z' }
+    ];
+  }
   function seedGoalStore() {
     var dates = ['2026-10-21', '2026-10-28', '2026-11-04', '2026-11-11', '2026-11-18', '2026-11-25'];
     function entries(scores) {
@@ -37053,7 +37263,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         { id: 'goal-demo-dress', patient: DEMO_PATIENT, title: '혼자 옷 입기', note: '상의 단추까지',
           start: 2, active: true, entries: entries([2, 2, 3, 3, 3, 4]),
           createdAt: '2026-10-21T00:30:00.000Z', updatedAt: '2026-11-25T02:00:00.000Z' }
-      ].concat(seedCustomerGoals190())
+      ].concat(seedCustomerGoals190()).concat(seedPatientGoals200())
     };
   }
   function loadGoalStore() {
@@ -37577,6 +37787,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   
   goalStore = loadGoalStore();
+  /* v200 — 옛 localStorage 목표 저장소에 선생님 환자(박○○·최○○·정하윤) 목표 9개를 1회 보강 */
+  (function ensureSeedGoals200() {
+    try { if (realSignup134()) return; } catch (eG200r) {}
+    try {
+      if (!goalStore || !Array.isArray(goalStore.items)) return;
+      var have = {};
+      goalStore.items.forEach(function (g) { if (g && g.id) have[String(g.id)] = 1; });
+      var added = 0;
+      seedPatientGoals200().forEach(function (g) {
+        if (!g || have[String(g.id)]) return;
+        goalStore.items.push(TtModel.normalizeGoal(g)); have[String(g.id)] = 1; added += 1;
+      });
+      try { window.__ttGoals200 = { added: added }; } catch (eG200w) {}
+    } catch (eG200) {}
+  })();
   saveGoalStore();
   cbStore = loadCallbackStore();
   saveCallbackStore();
@@ -37742,6 +37967,49 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
 
     
+    /* v200 — 선생님 환자(박○○·최○○·정하윤)의 초기·추후 평가지.
+       보호자 리포트의 기능 변화(균형·보행)·목표 달성도가 회차 기록·통증 추세와 같은 시기로 이어진다. */
+    function seedV200Records() {
+      return [
+        { id: 'as81-seed-p200-1', patient: '박○○ 님', kind: 'init', round: 1, date: '2026.11.22',
+          at: '2026-11-22T10:20:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 6, motion: 3, balance: 4, adl: 3 }, zones: ['무릎', '고관절'], flags: ['수술 부위'], goals: ['계단 오르기'],
+          memo: '무릎·고관절 수술 후 초기 평가. 계단에서 좌측 무릎 부종과 통증 6점.', pointAwarded: 0, source: 'seed' },
+        { id: 'as81-seed-p200-2', patient: '박○○ 님', kind: 'follow', round: 2, date: '2026.12.21',
+          at: '2026-12-21T10:30:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 3, motion: 5, balance: 6, adl: 5 }, zones: ['무릎'], flags: [], goals: ['계단 오르기'],
+          memo: '계단을 손잡이 없이 오르내림. 통증 3점, 무릎 굽힘 100도.', pointAwarded: 0, source: 'seed' },
+        { id: 'as81-seed-p200-3', patient: '최○○ 님', kind: 'init', round: 1, date: '2026.12.07',
+          at: '2026-12-07T16:20:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 5, motion: 3, balance: 2, adl: 3 }, zones: ['허리'], flags: ['낙상 위험', '어지럼'], goals: ['혼자 서기'],
+          memo: '보행 불안정·낙상 예방 초기 평가. 일어설 때 30초 서기 어려움, 통증 5점.', pointAwarded: 0, source: 'seed' },
+        { id: 'as81-seed-p200-4', patient: '최○○ 님', kind: 'follow', round: 2, date: '2026.12.21',
+          at: '2026-12-21T16:30:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 3, motion: 4, balance: 4, adl: 4 }, zones: [], flags: ['낙상 위험'], goals: ['혼자 서기'],
+          memo: '지팡이를 짚고 거실·주방 왕복. 흔들림이 줄어 통증 3점.', pointAwarded: 0, source: 'seed' },
+        { id: 'as81-seed-p200-5', patient: '정하윤 님', kind: 'init', round: 1, date: '2026.12.02',
+          at: '2026-12-02T19:20:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 6, motion: 2, balance: 4, adl: 4 }, zones: ['발목·발'], flags: ['수술 부위'], goals: ['계단 오르기'],
+          memo: '발목 인대 재건 후 초기 평가. 발목 외전 시 통증 6점, 가동범위 제한.', pointAwarded: 0, source: 'seed' },
+        { id: 'as81-seed-p200-6', patient: '정하윤 님', kind: 'follow', round: 2, date: '2026.12.22',
+          at: '2026-12-22T19:30:00.000Z', teacherId: 'park', teacherName: '박○○',
+          scores: { pain: 2, motion: 6, balance: 6, adl: 6 }, zones: [], flags: [], goals: ['계단 오르기', '산책 30분'],
+          memo: '한 발 서기 15초 버팀. 가벼운 러닝 5분 통증 없이 가능, 통증 2점.', pointAwarded: 0, source: 'seed' }
+      ];
+    }
+    /* v200 — 옛 localStorage 평가 저장소에도 위 6건이 없으면 1회 더한다(저장된 다른 기록은 그대로). */
+    function ensureV200Assess() {
+      try { if (realSignup134()) return 0; } catch (eV200r) {}
+      var cur = read(AS_KEY, []);
+      if (!Array.isArray(cur)) cur = [];
+      var have = {};
+      cur.forEach(function (r) { if (r && r.id) have[String(r.id)] = 1; });
+      var add = seedV200Records().filter(function (r) { return !have[r.id]; });
+      if (!add.length) return 0;
+      write(AS_KEY, cur.concat(add));
+      try { window.__ttAssess200 = { added: add.length }; } catch (eV200w) {}
+      return add.length;
+    }
     function seedOnce() {
       var done = false;
       try { done = !!SafeStorage.getItem(ttDataKey(SEED_KEY)); } catch (e) { done = false; }
@@ -37781,6 +38049,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
             ];
           })()
         ].flat();
+        list = list.concat(seedV200Records());
         write(AS_KEY, list);
         write(PT_KEY, [
           { id: 'pt-seed-1', at: '2026-11-26T10:20:00.000Z', who: 'teacher', kind: 'assessment', points: 500, ref: 'as81-seed-1', note: '초기 평가지 · ' + DEMO_PATIENT },
@@ -38662,6 +38931,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
     
     try { seedOnce(); } catch (e) {}
+    try { ensureV200Assess(); } catch (eV200b) {}
     try { renderAll(); } catch (e) {}
 
     function patientAssessCount199(name) {
@@ -39041,7 +39311,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     sch.forEach(function (x) { if (!passStr && /회권/.test(String(x.pass || ''))) passStr = String(x.pass || ''); });
     var mTot = passStr.match(/(\d+)\s*회권/); var mDone = passStr.match(/(\d+)\s*회차/);
     var total = mTot ? Number(mTot[1]) : 0;
-    var done = mDone ? Number(mDone[1]) : journals.length;
+    /* v200 — 일정의 'N회차'는 다가오는 방문의 회차 번호(5회 완료 뒤 다음이 6회차)다.
+       완료 회차는 회차별 일지(완료 방문 기록) 수와 같은 값으로 센다(회차와 방문 기록의 자기모순 제거). */
+    var done = journals.length ? journals.length : (mDone ? Math.max(0, Number(mDone[1]) - 1) : 0);
     var passes = total ? [{ id: 'tp-pass', name: mTot ? mTot[1] + '회권' : '', total: total, remaining: Math.max(0, total - done) }] : [];
     var bookings = [];
     journals.forEach(function (j) {
@@ -42875,13 +43147,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (pv) pv.textContent = num(pointBalance());
       var place = $('#mpPlace97');
       if (place) place.textContent = regionText();
-      var bell = $('#mpBell97n');
-      if (bell) {
-        var n = 0;
-        try { n = notifListOf('customer').filter(function (x) { return !x.read; }).length; } catch (e) { n = 0; }
-        bell.hidden = !n;
-        bell.textContent = n > 9 ? '9+' : String(n);
-      }
+      /* v200 — 내 정보 벨 배지도 알림함 목록과 같은 단일 소스(renderNotifBadge)에서 센다 */
+      try { renderNotifBadge(); } catch (eBadge97) {}
     }
     function renderTpHead() {
       var host = $('#tpHead97');
@@ -43314,7 +43581,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v199';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v200';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -44269,6 +44536,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   function onScreenChange(now) {
     var root = now;
     var name = root.id;
+    /* v200 — 화면이 바뀌면 스크롤을 맨 위로(이전 화면의 중간 스크롤이 남아 머리말이 카드를 가리지 않게) */
+    try { if (typeof W.scrollTo === 'function') W.scrollTo(0, 0); } catch (eScr200) {}
+    try { if (D.documentElement) D.documentElement.scrollTop = 0; if (D.body) D.body.scrollTop = 0; } catch (eScr200b) {}
     var tab = screenTabName(name);
     var idx = TAB_ORDER.hasOwnProperty(tab) ? TAB_ORDER[tab] : -1;
     var dir = 'fwd';

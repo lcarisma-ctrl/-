@@ -129,7 +129,15 @@ export function html(ctx) {
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
   const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
   /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  const condChips = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS].map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
+     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
+  const COND_FOLD_N = 2;
+  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
+  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
+  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
+  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
+  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
+    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
@@ -235,11 +243,13 @@ export function html(ctx) {
     ${suggestHtml}
     <div style="height:14px"></div>
     <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips cond-chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="chips cond-chips${condFolded ? ' is-folded' : ''}" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
-      <span class="result-count">선생님 <b>${list.length}명</b></span>
+      <span class="result-count">${secondary.length
+        ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
+        : `선생님 <b>${list.length}명</b>`}</span>
       ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
@@ -310,6 +320,11 @@ export function mount(el, ctx) {
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
       else if (a === 'more') { ctx.state.find.showAll = true; ctx.rerender(); }
+      else if (a === 'condmore') {
+        /* v200 — 아주 크게: 분야 칩 접기/펼치기 */
+        ctx.state.find.condOpen = !ctx.state.find.condOpen;
+        ctx.rerender();
+      }
       else if (a === 'gps') {
         if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
         ctx.toast('내 위치를 확인하고 있어요');
@@ -322,7 +337,7 @@ export function mount(el, ctx) {
         }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
       } else if (a === 'reset') {
         /* v176 — 필터 초기화는 지역·홈 선택까지 '전체 지역'으로 함께 맞춘다 */
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false, condOpen: false };
         ctx.state.homeRegion = 'all';
         ctx.state._findFavKeep = false;
         ctx.save();
@@ -337,7 +352,7 @@ export function mount(el, ctx) {
         ctx.toast('지역 전체에서 보여드려요');
       } else if (a === 'resetall') {
         /* v176 — favOnly까지 확실히 꺼서 전체 4명이 보이게 · 홈 지역 선택도 전체 지역으로 동기화 */
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false };
+        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false, condOpen: false };
         ctx.state.homeRegion = 'all';
         ctx.state._findFavKeep = false;
         ctx.save();
@@ -388,6 +403,9 @@ export function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
+        /* v200 — 아주 크게에서 접힌 뒤 고른 분야가 첫 4개 밖이면 펼친 상태를 유지하고, 첫 4개 안이면 다시 접는다 */
+        const pickIdx = [{ id: '전체' }, { id: ORTHO_COND }, ...CONDS].findIndex((c) => c.id === nextCond);
+        ctx.state.find.condOpen = pickIdx >= 2;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';

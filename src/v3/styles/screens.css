@@ -850,6 +850,15 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .chips.region-chips{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
 /* v198 — 찾기 분야 필터 칩: 아주 크게에서도 잘리지 않게 줄바꿈 허용(기본/아주 크게 모두 전체 노출) */
 .chips.cond-chips{flex-wrap:wrap;overflow-x:visible;padding-right:20px}
+/* v200 — 글자 '아주 크게': 분야 칩 앞 4개만 보이고 '더보기'로 펼침 · 검색 건수 보조 표기 */
+.chips.cond-chips .chip[hidden]{display:none}
+.cond-more{border-style:dashed;color:var(--blue-d);font-weight:700}
+html[data-font-scale="lg"] .chips.cond-chips .chip{min-height:40px;padding:0 13px;font-size:min(0.875rem,16px)}
+html[data-font-scale="lg"] .chips.cond-chips{gap:6px}
+.result-count small{margin-left:5px;font-size:.75rem;font-weight:700;color:var(--faint)}
+/* v200 — '아주 크게'에서는 토스트를 상단(머리말 아래)에 띄워 홈·상담 첫 화면의 CTA 버튼(선생님 찾기·카카오 상담)을 가리지 않게 한다 */
+html[data-font-scale="lg"] .toast{top:calc(env(safe-area-inset-top,0px) + 66px);bottom:auto;transform:translate(-50%,-10px);font-size:min(0.9062rem,15.5px);line-height:1.42;max-width:calc(100% - 28px);padding:10px 15px}
+html[data-font-scale="lg"] .toast.show,html[data-font-scale="lg"] .toast.is-show{transform:translate(-50%,0)}
 /* 상담 맥락 칩 — 맥락 해제·문구 넣기 버튼 묶음 */
 .inq-context .inq-ctx-acts{display:flex;flex:none;flex-direction:column;align-items:stretch;gap:2px}
 .inq-context .inq-ctx-acts button{min-height:40px;padding:6px 8px}

@@ -22,6 +22,7 @@ BAR = '''<style id="demo156Style">
 @media(min-width:640px){#demo156Bar .dm156-note{display:inline}}
 body{padding-top:54px!important}
 .app-header{top:52px!important}
+html{scroll-padding-top:132px!important}
 @media(min-width:520px){body{padding-top:48px!important}}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">

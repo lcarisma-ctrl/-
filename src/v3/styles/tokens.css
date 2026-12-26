@@ -214,8 +214,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .app.no-tabbar .tabbar { display: none; }
 
 @media (min-width: 960px) {
-  .stage { gap: 0; padding: 24px; }
-  .stage__copy {
+  /* v200 — 데스크톱 소개 영역: 아주 크게에서 내용이 화면보다 길어져도 위쪽(브랜드·제목 첫 줄)이 잘리지 않게
+     세로 가운데 정렬을 안전(safe)하게 바꾸고 넘치면 스크롤한다 */
+  .stage { gap: 0; padding: 24px; align-items: safe center; overflow-y: auto; }
+  .stage__copy { padding-top: 8px; padding-bottom: 8px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
