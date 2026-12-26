@@ -963,3 +963,12 @@ html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:calc(env(safe-area-
 html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;width:max-content;max-width:calc(100% - 28px)}
 /* ③ 찾기 카드 '서류·경력 검증 중' 칩 한 줄 유지(2줄 깨짐 0) */
 .tcard .verify{white-space:nowrap}
+
+/* ==========================================================================
+   v207 — 뮤즈 06:00(id 699) 엣지 P2: 상담 폼 blur 인라인 오류(aria-invalid) · 찾기 결과 즉시 동기화
+   ========================================================================== */
+/* 상담 폼: 필수 입력(글상자·선택)이 잘못됐을 때도 테두리·배경으로 표시 */
+.field.invalid textarea,.field.invalid select{border-color:var(--red);background:#fff5f5}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--red)}
+/* 찾기: 결과 수 라벨과 목록은 같은 렌더 결과로 함께 갈아 끼운다(레이아웃 흔들림 0) */
+.result-count{min-width:0}

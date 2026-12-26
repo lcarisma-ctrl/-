@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v206">
+  <meta name="app-version" content="v207">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1421,6 +1421,15 @@ html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:calc(env(safe-area-
 html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;width:max-content;max-width:calc(100% - 28px)}
 /* ③ 찾기 카드 '서류·경력 검증 중' 칩 한 줄 유지(2줄 깨짐 0) */
 .tcard .verify{white-space:nowrap}
+
+/* ==========================================================================
+   v207 — 뮤즈 06:00(id 699) 엣지 P2: 상담 폼 blur 인라인 오류(aria-invalid) · 찾기 결과 즉시 동기화
+   ========================================================================== */
+/* 상담 폼: 필수 입력(글상자·선택)이 잘못됐을 때도 테두리·배경으로 표시 */
+.field.invalid textarea,.field.invalid select{border-color:var(--red);background:#fff5f5}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--red)}
+/* 찾기: 결과 수 라벨과 목록은 같은 렌더 결과로 함께 갈아 끼운다(레이아웃 흔들림 0) */
+.result-count{min-width:0}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -3719,8 +3728,65 @@ closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 let timer = null;
 let closeTimer = null;
 let lastFocus = null;
+/* v207 — 바텀 시트도 뒤로가기 1회로 먼저 닫는다(모달 뒤로가기 = 이전 탭으로 이동 방지).
+   열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), popstate 가 오면 그 항목을 닫는 데만 쓴다.
+   닫기 버튼·배경 탭·Esc 로 닫으면 쌓아 둔 항목을 history.back() 으로 되돌려 히스토리를 깨끗이 유지한다. */
+let histOpen = false;
+let histUrl = '';
+let popFromClose = false;
 
 function isOpen() { return wrap.classList.contains('on'); }
+
+function pushSheetHistory() {
+  if (histOpen) return;
+  try {
+    const prev = (history.state && typeof history.state === 'object') ? history.state : {};
+    history.pushState(Object.assign({}, prev, { __ttSheet: 1 }), '', location.href);
+    histUrl = location.href;
+    histOpen = true;
+  } catch (_) { histOpen = false; histUrl = ''; }
+}
+
+function releaseSheetHistory(fromBack) {
+  if (!histOpen) return;
+  const hadUrl = histUrl;
+  histOpen = false;
+  histUrl = '';
+  if (fromBack) return;
+  let st = null;
+  try { st = history.state; } catch (_) { st = null; }
+  const sameUrl = !!hadUrl && location.href === hadUrl;
+  const marker = !!(st && typeof st === 'object' && st.__ttSheet);
+  /* 그 위에 로그인 시트가 열려 있으면(closeSheet → openAuth) 그 시트의 히스토리를 건드리지 않는다 */
+  let authAbove = !!(st && typeof st === 'object' && st.__ttAuthSheet);
+  if (!authAbove) {
+    try { const a = document.getElementById('authSheet'); authAbove = !!(a && !a.hidden && a.classList.contains('is-open')); } catch (_) { authAbove = false; }
+  }
+  if (!sameUrl || !marker || authAbove) return;
+  popFromClose = true;
+  try { history.back(); } catch (_) { popFromClose = false; }
+  setTimeout(() => { popFromClose = false; }, 600);
+}
+
+/* v207 — popstate 처리: ① closeSheet 가 부른 history.back() 이면 화면을 그대로 둔다
+   ② 시트가 열려 있으면 시트만 먼저 닫고 현재 탭을 유지한다 ③ 닫힌 시트의 남은 표식은 정리하고 평소 화면 전환에 맡긴다 */
+function handleSheetPopstate() {
+  if (popFromClose) { popFromClose = false; return true; }
+  if (isOpen()) {
+    histOpen = false;
+    histUrl = '';
+    closeSheet(true, true);
+    return true;
+  }
+  try {
+    if (history.state && typeof history.state === 'object' && history.state.__ttSheet) {
+      const s = Object.assign({}, history.state);
+      delete s.__ttSheet;
+      history.replaceState(Object.keys(s).length ? s : null, '', location.href);
+    }
+  } catch (_) {}
+  return false;
+}
 
 /* v182 — 시트가 열으면 포커스를 시트 안으로 들이고, Tab 포커스가 배경 화면으로 빠져나가지 않게 가둔다 */
 function sheetFocusables() {
@@ -3744,6 +3810,7 @@ function openSheet(title, html) {
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
+    pushSheetHistory();
   }
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
@@ -3756,7 +3823,7 @@ function openSheet(title, html) {
   }, 40);
 }
 
-function closeSheet(instant = false) {
+function closeSheet(instant = false, fromBack = false) {
   if (timer) { clearInterval(timer); timer = null; }
   wrap.classList.remove('show');
   wrap.setAttribute('aria-hidden', 'true');
@@ -3764,8 +3831,19 @@ function closeSheet(instant = false) {
     try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
     lastFocus = null;
   };
-  if (instant) { wrap.classList.remove('on'); refocus(); return; }
-  closeTimer = setTimeout(() => { wrap.classList.remove('on'); closeTimer = null; refocus(); }, 380);
+  const finish = () => {
+    wrap.classList.remove('on');
+    closeTimer = null;
+    refocus();
+    releaseSheetHistory(fromBack);
+  };
+  if (instant) {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    finish();
+    return;
+  }
+  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  closeTimer = setTimeout(finish, 380);
 }
 
 dim.addEventListener('click', () => closeSheet());
@@ -5599,7 +5677,7 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, openSheet, closeSheet, openRegion, openNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('screens/home', (function() {
@@ -6255,7 +6333,9 @@ function card(p, ctx, twoCol, q) {
 }
 function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
 
-function html(ctx) {
+/* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
+   검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
+function resultParts(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
   const { list, primary, secondary } = filtered(ctx);
@@ -6264,26 +6344,8 @@ function html(ctx) {
   const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
   const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
   const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
-  const recent = ctx.state.recentSearch || [];
-  const qTrim = (f.q || '').trim();
+  const qTrim = String(f.q || '').trim();
   const qEmpty = !qTrim;
-
-  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
-  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
-  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
-     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
-  const COND_FOLD_N = 2;
-  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
-  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
-  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
-  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
-    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
-  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
-  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
-  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
-    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
@@ -6355,6 +6417,37 @@ function html(ctx) {
       + secondaryBlock;
   }
 
+  const countHTML = secondary.length
+    ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
+    : `선생님 <b>${list.length}명</b>`;
+  const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
+  return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
+}
+
+function html(ctx) {
+  const f = ctx.state.find;
+  f.cond = normalizeCond(f.cond);
+  const R = resultParts(ctx);
+  const { verifiedAny, activeFilters, qEmpty, qTrim, listHTML } = R;
+  const recent = (ctx.state.recentSearch || []).map(cleanRecent).filter(Boolean);
+
+  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
+  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
+  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
+  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
+     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
+  const COND_FOLD_N = 2;
+  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
+  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
+  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
+  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
+  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
+    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
+  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
+  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
+  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
+    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
+
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
@@ -6389,27 +6482,52 @@ function html(ctx) {
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
-      <span class="result-count">${secondary.length
-        ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
-        : `선생님 <b>${list.length}명</b>`}</span>
-      ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
+      <span class="result-count" id="findCount">${R.countHTML}</span>
+      <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
     </div>
-    ${listHTML}
+    <div id="findResults">${listHTML}</div>
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
       : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
   </div>`;
 }
 
+/* v207 — 최근 검색어 정제: 태그 기호·제어문자 제거, 공백 정리, 길이 24자 제한.
+   '평가/상담' 같은 슬래시·중간점 등 일반 기호는 그대로 둔다. */
+const RECENT_MAX = 24;
+function cleanRecent(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, RECENT_MAX)
+    .trim();
+}
+
 function saveRecent(ctx, q) {
-  const v = String(q || '').trim();
+  const v = cleanRecent(q);
   if (v.length < 1) return;
-  const list = (ctx.state.recentSearch || []).filter((x) => x !== v);
+  const list = (ctx.state.recentSearch || []).map(cleanRecent).filter((x) => x && x !== v);
   list.unshift(v);
   ctx.state.recentSearch = list.slice(0, 5);
+}
+
+/* v207 — 검색어 변경 즉시 결과 수 라벨과 결과 목록을 같은 함수 결과로 함께 갈아 끼운다 */
+function applyQueryNow(host, ctx) {
+  const R = resultParts(ctx);
+  const cnt = host.querySelector('#findCount');
+  if (cnt) cnt.innerHTML = R.countHTML;
+  const box = host.querySelector('#findResults');
+  if (box) box.innerHTML = R.listHTML;
+  const rst = host.querySelector('#findReset');
+  if (rst) rst.hidden = !R.showReset;
+  const sb = host.querySelector('#findSuggBox');
+  if (sb && R.qTrim) sb.hidden = true;
+  return R;
 }
 
 function mount(el, ctx) {
@@ -6419,8 +6537,8 @@ function mount(el, ctx) {
     q.addEventListener('input', () => {
       ctx.state.find.q = q.value;
       ctx.state.find.showAll = false;
-      clearTimeout(mount._t);
-      mount._t = setTimeout(() => ctx.rerender(), 180);
+      clearTimeout(mount._t); mount._t = null;
+      applyQueryNow(el, ctx);
     });
     q.addEventListener('change', () => {
       if ((q.value || '').trim().length >= 2) { saveRecent(ctx, q.value); ctx.save(); }
@@ -7793,6 +7911,10 @@ function html(ctx) {
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
   const proxyOn = !!c.proxy;
+  /* v207 — 필수 항목(이름·연락처·문의 내용)을 채우기 전에는 제출 버튼을 비활성화하고 안내를 보여 준다 */
+  const baseOk207 = String(c.name || '').trim().length >= 2 &&
+    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, '')) &&
+    String(c.body || '').trim().length >= 5;
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -7873,27 +7995,27 @@ function html(ctx) {
       <div class="inq-proxy" id="inqProxyFields">
         <p class="inq-proxy-h">신청자(보호자) 정보 <small>위의 이름·연락처는 신청자(보호자) 기준이에요</small></p>
         <div class="field" id="fInqRelation"><label for="inqRelation">보호자 관계 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqRelation" aria-required="true">
+          <select id="inqRelation" aria-required="true" aria-invalid="false" aria-describedby="errInqRelation">
             <option value="">관계를 선택해 주세요</option>
             ${PROXY_RELATIONS.map((x) => `<option value="${x}"${c.relation === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">보호자 관계를 선택해 주세요</p></div>
+          <p class="err" id="errInqRelation">보호자 관계를 선택해 주세요</p></div>
         <p class="inq-proxy-h" style="margin-top:6px">방문 대상자(어르신) 정보 <small>방문 대상자 정보는 상담과 방문 일정 안내에만 사용해요</small></p>
         <div class="field" id="fInqTargetName"><label for="inqTargetName">방문 대상자 성함 <span class="req" aria-hidden="true">*</span></label>
-          <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" value="${escA(c.targetName || '')}">
-          <p class="err">방문 대상자 성함을 입력해 주세요</p></div>
+          <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetName" value="${escA(c.targetName || '')}">
+          <p class="err" id="errInqTargetName">방문 대상자 성함을 입력해 주세요</p></div>
         <div class="field" id="fInqTargetAge"><label for="inqTargetAge">연령대 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqTargetAge" aria-required="true">
+          <select id="inqTargetAge" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetAge">
             <option value="">선택해 주세요</option>
             ${PROXY_AGE_BANDS.map((x) => `<option value="${x}"${c.targetAge === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">연령대를 선택해 주세요</p></div>
+          <p class="err" id="errInqTargetAge">연령대를 선택해 주세요</p></div>
         <div class="field" id="fInqTargetRegion"><label for="inqTargetRegion">거주 지역 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqTargetRegion" aria-required="true">
+          <select id="inqTargetRegion" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetRegion">
             <option value="">선택해 주세요</option>
             ${PROXY_TARGET_REGIONS.map((x) => `<option value="${x}"${c.targetRegion === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">거주 지역을 선택해 주세요</p></div>
+          <p class="err" id="errInqTargetRegion">거주 지역을 선택해 주세요</p></div>
         <button class="agree" type="button" id="inqProxyConsent" aria-pressed="${!!c.proxyConsent}" aria-required="true" style="margin:2px 0 12px">
           <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
           <span><span class="req" aria-hidden="true">*</span> ${escA(PROXY_CONSENT_TEXT)}</span>
@@ -7915,11 +8037,11 @@ function html(ctx) {
       </button>
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" value="${c.name}">
-        <p class="err">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
+        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
+        <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
       <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" value="${c.phone}">
-        <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
+        <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
@@ -7928,15 +8050,16 @@ function html(ctx) {
           <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
           <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
         </div>` : ''}
-        <textarea id="inqBody" rows="4" aria-required="true" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
-        <p class="err">문의 내용을 입력해 주세요</p></div>
+        <textarea id="inqBody" rows="4" aria-required="true" aria-invalid="false" aria-describedby="errInqBody" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
+        <p class="err" id="errInqBody">문의 내용을 입력해 주세요</p></div>
       ${optionalBlock}
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
-      <button class="btn" type="button" id="inqSubmit">문의 남기기</button>
+      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">문의 남기기</button>
+      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름·연락처·문의 내용을 입력하면 문의를 남길 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
@@ -8059,6 +8182,15 @@ function mount(el, ctx) {
     else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
     else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
+    /* v207 — 필수 필드: 한 번 blur된(또는 이미 오류로 표시된) 필드는 입력 변경 즉시 다시 검사하고, 제출 버튼 활성도 바로 맞춘다 */
+    if (t.id) {
+      const def207 = reqDef207(t.id);
+      if (def207) {
+        const w207 = el.querySelector('#' + def207.wrap);
+        if (w207 && (w207.getAttribute('data-touched') === '1' || w207.classList.contains('invalid'))) paintField207(def207);
+      }
+      if (t.id === 'inqName' || t.id === 'inqPhone' || t.id === 'inqBody') syncSubmitState207();
+    }
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
@@ -8072,6 +8204,11 @@ function mount(el, ctx) {
       if (w) w.hidden = c.doctorNote !== '있음';
       if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
       syncSensitive197();
+    }
+    /* v207 — 선택형 필수 필드(관계·연령대·지역)도 선택이 바뀌면 즉시 검사 */
+    if (e.target.id) {
+      const defc207 = reqDef207(e.target.id);
+      if (defc207) paintField207(defc207);
     }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
@@ -8106,11 +8243,68 @@ function mount(el, ctx) {
     if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
+  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다 */
+  const nameOk207 = (v) => String(v == null ? '' : v).trim().length >= 2;
+  const phoneOk207 = (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(v == null ? '' : v).trim().replace(/\s/g, ''));
+  const bodyOk207 = (v) => String(v == null ? '' : v).trim().length >= 5;
+  const reqDefs207 = () => {
+    const list = [
+      { wrap: 'fInqName', input: 'inqName', test: nameOk207 },
+      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 },
+      { wrap: 'fInqBody', input: 'inqBody', test: bodyOk207 }
+    ];
+    if (c.proxy) {
+      list.push(
+        { wrap: 'fInqRelation', input: 'inqRelation', test: (v) => !!String(v == null ? '' : v).trim() },
+        { wrap: 'fInqTargetName', input: 'inqTargetName', test: nameOk207 },
+        { wrap: 'fInqTargetAge', input: 'inqTargetAge', test: (v) => !!String(v == null ? '' : v).trim() },
+        { wrap: 'fInqTargetRegion', input: 'inqTargetRegion', test: (v) => !!String(v == null ? '' : v).trim() }
+      );
+    }
+    return list;
+  };
+  const reqDef207 = (inputId) => reqDefs207().filter((d) => d.input === inputId)[0] || null;
+  const paintField207 = (def) => {
+    const w = el.querySelector('#' + def.wrap);
+    const i = el.querySelector('#' + def.input);
+    if (!w || !i) return true;
+    const ok = def.test(i.value);
+    w.classList.toggle('invalid', !ok);
+    i.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  };
+  const syncSubmitState207 = () => {
+    const btn = el.querySelector('#inqSubmit');
+    if (!btn) return true;
+    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone'); const bEl = el.querySelector('#inqBody');
+    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value) && bodyOk207(bEl && bEl.value);
+    const busy = !!ctx.state._inqBusy;
+    btn.disabled = !ok || busy;
+    btn.setAttribute('aria-disabled', (!ok || busy) ? 'true' : 'false');
+    const hint = el.querySelector('#inqSubmitHint');
+    if (hint) hint.hidden = ok || busy;
+    return ok;
+  };
+  syncSubmitState207();
+  /* v207 — 필수 필드를 벗어나는 순간(blur) 인라인 오류를 즉시 표시한다(캡처 단계라 blur가 버블하지 않아도 잡힌다) */
+  el.addEventListener('blur', (e) => {
+    const t = e.target;
+    if (!t || !t.id) return;
+    const def = reqDef207(t.id);
+    if (!def) return;
+    const w = el.querySelector('#' + def.wrap);
+    if (w) w.setAttribute('data-touched', '1');
+    paintField207(def);
+    syncSubmitState207();
+  }, true);
+
   const validate = (wrapId, inputId, test) => {
     const w = el.querySelector(`#${wrapId}`); const i = el.querySelector(`#${inputId}`);
     if (!w || !i) return true;
     const ok = test(i.value.trim());
     w.classList.toggle('invalid', !ok);
+    w.setAttribute('data-touched', '1');
+    i.setAttribute('aria-invalid', ok ? 'false' : 'true');
     return ok;
   };
 
@@ -8241,7 +8435,16 @@ function mount(el, ctx) {
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
       const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
       const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
-      if (!okName || !okPhone || !okBody) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
+      if (!okName || !okPhone || !okBody) {
+        ctx.toast('입력하지 않은 항목을 확인해 주세요');
+        /* v207 — 첫 번째 잘못된 필드로 포커스를 옮겨 바로 고칠 수 있게 한다 */
+        try {
+          const bad = ['fInqName', 'fInqPhone', 'fInqBody'].map((w) => el.querySelector('#' + w)).filter((w) => w && w.classList.contains('invalid'))[0];
+          const inp = bad && bad.querySelector('input,textarea');
+          if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
+        } catch (_) {}
+        return;
+      }
       /* v192 — '가족이 대신 신청' ON일 때만 신청자 관계·방문 대상자 정보·본인 동의 확인을 검사한다.
          OFF(기본)일 때는 기존 상담 폼 흐름과 똑같이 가볍게 제출된다. */
       if (c.proxy) {
@@ -8302,6 +8505,7 @@ function mount(el, ctx) {
       }).catch((err) => {
         ctx.state._inqBusy = false;
         if (btn) { btn.disabled = false; btn.textContent = '문의 남기기'; }
+        syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');
         else if (code === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');
@@ -9176,8 +9380,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v206';
-  } catch (_) { return 'v206'; }
+    return (m && m.getAttribute('content')) || 'v207';
+  } catch (_) { return 'v207'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11244,6 +11448,8 @@ if (!location.hash) history.replaceState(null, '', '#/home');
 window.addEventListener('popstate', () => {
   /* v185 — 로그인 시트가 열린 채로 뒤로가기: 뒤 화면(마이→찾기 등)으로 넘어가지 않고 시트만 먼저 닫는다 */
   if (Gate.handleAuthPopstate()) return;
+  /* v207 — 일반 시트(지역·약관·필터 등)도 뒤로가기 1회로 시트만 닫고 현재 탭을 유지한다 */
+  if (sheets.handleSheetPopstate && sheets.handleSheetPopstate()) return;
   setTimeout(render, 0);
 });
 Gate.initGate(ctx);
@@ -11284,7 +11490,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v206',
+  version: 'v207',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

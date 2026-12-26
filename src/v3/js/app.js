@@ -832,6 +832,8 @@ if (!location.hash) history.replaceState(null, '', '#/home');
 window.addEventListener('popstate', () => {
   /* v185 — 로그인 시트가 열린 채로 뒤로가기: 뒤 화면(마이→찾기 등)으로 넘어가지 않고 시트만 먼저 닫는다 */
   if (Gate.handleAuthPopstate()) return;
+  /* v207 — 일반 시트(지역·약관·필터 등)도 뒤로가기 1회로 시트만 닫고 현재 탭을 유지한다 */
+  if (sheets.handleSheetPopstate && sheets.handleSheetPopstate()) return;
   setTimeout(render, 0);
 });
 Gate.initGate(ctx);
@@ -872,7 +874,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v206',
+  version: 'v207',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

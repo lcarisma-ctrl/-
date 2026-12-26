@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v206">
+<meta name="app-version" content="v207">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -1740,7 +1740,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v206</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v207</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1754,7 +1754,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v203</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v207</p>
     </section>
 
     
@@ -5210,7 +5210,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v206 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v207 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5471,7 +5471,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v206', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v207', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5532,7 +5532,15 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       for (var i = 0; i < parts.length; i++) { if (cur == null) return fallback; cur = cur[parts[i]]; }
       return cur === undefined ? fallback : cur;
     }
-    /* v168 · 저장 직전 가드 — 음수·NaN·Infinity 는 요금 설정에 들어가지 않는다(이전 값 유지) */
+    /* v168 · 저장 직전 가드 — 음수·NaN·Infinity 는 요금 설정에 들어가지 않는다(이전 값 유지)
+       v207 · 상한 가드 — 비정상 과대값(1,000만 원 초과 등)도 저장되지 않는다 */
+    function feeCapOf207(k) {
+      if (k === 'price' || k === 'listPrice' || k === 'incentive') return 10000000;
+      if (k === 'basePayout' || k === 'platformFee' || k === 'operatingCost' || k === 'consumerUnit' ||
+        k === 'payoutMin' || k === 'payoutMax' || k === 'premiumPayout' || k === 'newTeacherMaxPayout' || k === 'pay') return 1000000;
+      if (k === 'point' || k === 'maxPoint') return 2000;
+      return null;
+    }
     function sanitizePatch(before, patch) {
       if (!patch || typeof patch !== 'object') return {};
       var out = {};
@@ -5543,13 +5551,14 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
           return;
         }
         if (typeof v === 'number' && (!isFinite(v) || v < 0)) return;
+        if (typeof v === 'number') { var cap207 = feeCapOf207(k); if (cap207 != null && v > cap207) return; }
         out[k] = v;
       });
       return out;
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v206'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v207'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -14319,9 +14328,12 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
             (basePay + fee + op > unit ? ' <span class="fine">(결제액보다 큼)</span>' : '') + '</b></div>' +
         '</div>' +
         '<p class="fine mt-6" id="ag82PreviewNote">' + (master.incentive ? '마스터 우수 인센티브 월 ' + TT_FEES.won0(master.incentive) + '은 똑똑쌤 몫에서 지급해요(환자 결제액 불변).' : '우수 인센티브는 0원이에요.') + '</p>' +
+        '<p class="adm188-err" id="ag82Err188" role="alert" hidden></p>' +
         '<button class="btn btn-teal btn-sm mt-10" type="button" id="ag82PaySave">기본 수당 저장</button>' +
         '<p class="fine mt-8">저장하면 요금 계산·규칙 페이지에 바로 반영되고, 이전 값은 요금 조정 이력에 남아요. <button class="sec-link" type="button" id="ag82PayReset">기본값 복원</button></p>';
     }
+    /* v207 — 기본 수당·우수 인센티브도 입력 즉시 상한(기본 수당 ≤ 결제액-수수료, 인센티브 ≤ 1,000만 원)을 검사해 저장 버튼·안내를 잠근다 */
+    try { syncGradePay207(); } catch (eGP207) {}
     var list = $('#adminGradeList82');
     if (list) {
       list.innerHTML = '<div class="admin-card"><p class="admin-name" style="display:block">선생님 등급 부여 <span class="fine">배지 · 인증 사유</span></p>' +
@@ -14353,6 +14365,34 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     }
   }
 
+  function syncGradePay207() {
+    var btn = $('#ag82PaySave'), errEl = $('#ag82Err188');
+    var baseEl = $('#ag82PayBase'), incEl = $('#ag82Inc_master');
+    if (!baseEl || !btn) return { ok: true };
+    var c = TT_FEES.config(), unit = Number(c.consumerUnit) || 90000, fee = Number(c.platformFee) || 0;
+    var defs = [
+      [baseEl, '기본 수당', { int: true, min: 0, max: Math.max(0, unit - fee) }],
+      [incEl, '마스터 우수 인센티브', { int: true, min: 0, max: 10000000 }]
+    ];
+    var bad = null;
+    for (var i = 0; i < defs.length; i++) {
+      var el = defs[i][0]; if (!el) continue;
+      var v = feeInputNum(el, { label: defs[i][1], int: defs[i][2].int, min: defs[i][2].min, max: defs[i][2].max });
+      if (!v.ok) {
+        if (v.reason === 'too_big') v.msg = defs[i][1] + ' 값은 ' + Number(defs[i][2].max).toLocaleString('ko-KR') + '원 이하로만 저장할 수 있어요. 상한을 넘는 과대값은 저장할 수 없어요.';
+        bad = { el: el, msg: v.msg, reason: v.reason };
+        break;
+      }
+      el.setAttribute('aria-invalid', 'false');
+    }
+    if (bad) bad.el.setAttribute('aria-invalid', 'true');
+    if (errEl) { errEl.hidden = !bad; errEl.textContent = bad ? bad.msg : ''; }
+    btn.disabled = !!bad;
+    btn.setAttribute('aria-disabled', bad ? 'true' : 'false');
+    try { window.__ttokttokGradePay207 = { ok: !bad, reason: bad ? bad.reason : '', msg: bad ? bad.msg : '' }; } catch (eGPw) {}
+    return { ok: !bad, bad: bad };
+  }
+
   function saveAdminGradePay82() {
     var c = TT_FEES.config(), unit = Number(c.consumerUnit) || 90000, fee = Number(c.platformFee) || 0;
     var gDefs = [
@@ -14361,6 +14401,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     ];
     var gBad = feeCheckFields(gDefs);
     if (gBad) {
+      try { syncGradePay207(); } catch (eGP2) {}
       toast(gBad.msg + ' (저장하지 않았어요)');
       try { gBad.el.focus(); } catch (eGF) {}
       feeGuardReport(gBad, 'gradePay');
@@ -14417,6 +14458,13 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     if (t.closest('#admGradeConfirmOk188')) { e.preventDefault(); confirmAdmGradeConfirm188(); return; }
   }, true);
   try { window.__ttGrade82 = TT_GRADE; window.__renderGradeConsole82 = renderAdminGrade82; } catch (e) {}
+  /* v207 — 기본 수당·인센티브 입력 중 상한 초과를 즉시 안내하고 저장 버튼을 잠근다 */
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'ag82PayBase' || t.id === 'ag82Inc_master') { try { syncGradePay207(); } catch (eGPi) {} }
+  }, true);
+  try { window.__ttGradePay207Fn = syncGradePay207; } catch (eGPx) {}
 
 
   /* ===================================================================
@@ -19489,7 +19537,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v206';
+  var SEED_VERSION186 = 'v207';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21630,7 +21678,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v206', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v207', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21644,7 +21692,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v206', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v207', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -37647,7 +37695,13 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     var card = $('#tpGoalCard');
     if (!card || !goalStore) return;
     var board = goalBoardOf(selectedPatient204() || DEMO_PATIENT);
-    if (!board || !board.items.length) { card.hidden = true; return; }
+    if (!board || !board.items.length) {
+      /* v207 — 목표가 없는 환자로 바꿈을 때 이전 환자 목표가 남지 않게 비운다 */
+      card.hidden = true;
+      var bodyEmpty = $('#tpGoalBody'); if (bodyEmpty) bodyEmpty.innerHTML = '';
+      var chipEmpty = $('#tpGoalChip'); if (chipEmpty) chipEmpty.textContent = '';
+      return;
+    }
     card.hidden = false;
     var chip = $('#tpGoalChip');
     if (chip) chip.textContent = board.items.length + '개 목표';
@@ -39149,7 +39203,15 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       var t = e.target;
       if (!t) return;
       if (t.id === 'assessPatient') { st = blank(kindOfPatient(t.value), t.value); st.patient = t.value; renderForm(); return; }
-      if (t.id === 'qlPatient' || t.id === 'tpPatient') { try { renderTeacherCard(); } catch (err) {} }
+      if (t.id === 'qlPatient') { try { renderTeacherCard(); } catch (err) {} }
+      else if (t.id === 'tpPatient') {
+        /* v207 — 수치 카드 '방문 대상'을 바꿔도 제목·요약·목표 기록까지 같은 환자로 동기화한다 */
+        try {
+          var tv207 = String(t.value || '').split(' (')[0].trim();
+          if (tv207 && typeof switchQuickPatient === 'function') switchQuickPatient(tv207);
+        } catch (err207) {}
+        try { renderTeacherCard(); } catch (err) {}
+      }
     }, true);
 
     
@@ -39705,7 +39767,10 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
           '</span>' +
           '<svg class="ic d3-prow-go" aria-hidden="true"><use href="#i-chev-r"/></svg>' +
         '</button>';
-      }).join('') : '<p class="d3-empty">' + (search190 ? '검색 결과가 없어요.' : '담당 환자가 아직 없어요.') + '</p>';
+      }).join('') : (search190
+        ? '<div class="d3-empty-nomatch207" id="tpPatEmpty190"><p class="d3-empty">검색 결과가 없어요.</p>' +
+          '<button class="btn btn-outline btn-sm" type="button" id="tpPatSearchReset103" data-tpsearchreset="1" style="margin-top:10px">초기화</button></div>'
+        : '<p class="d3-empty">담당 환자가 아직 없어요.</p>');
     }
     function showList() {
       cur = null;
@@ -39717,7 +39782,9 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     }
     function openPatient(name) {
       if (typeof isApproved === 'function' && !isApproved()) { toast('심사 승인 후 환자 정보를 볼 수 있어요.'); return; }
-      cur = name;
+      /* v207 — 환자 이름은 항상 ' 님' 없이 정리해 둔다(일지 쓰기 버튼처럼 ' 님'이 붙어 들어와도 제목·목표가 깨지지 않게) */
+      cur = clean(name);
+      name = cur;
       var l = $('#tpPatList103'), d = $('#tpPatDetail103'), j = $('#tpJournalHost103');
       if (l) l.hidden = true;
       if (d) d.hidden = false;
@@ -39905,6 +39972,14 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      /* v207 — 데모 환자 검색 0건 화면의 초기화 버튼: 1탭으로 검색어를 비우고 전체 목록 복원 */
+      if (t.closest('#tpPatSearchReset103') || t.closest('[data-tpsearchreset]')) {
+        e.preventDefault();
+        search190 = '';
+        var inpRst207 = $('#tpPatSearch103'); if (inpRst207) inpRst207.value = '';
+        renderList();
+        return;
+      }
       if (t.closest('.tabbtn[data-tab="tp-journal"]')) { setTimeout(showList, 30); return; }
       var row = t.closest('[data-pat]');
       if (row) { e.preventDefault(); openPatient(row.getAttribute('data-pat')); return; }
@@ -43960,7 +44035,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v206';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v207';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -44375,7 +44450,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     var num = Number(raw);
     if (num < 0) return { ok: false, reason: 'negative', msg: label + ' 값은 0원 이상이어야 해요. 음수는 저장할 수 없어요.' };
     if (o.int && Math.round(num) !== num) return { ok: false, reason: 'not_int', msg: label + ' 값은 정수로 입력해 주세요.' };
-    if (o.max != null && num > o.max) return { ok: false, reason: 'too_big', msg: label + ' 값은 ' + Number(o.max).toLocaleString('ko-KR') + ' 이하로 입력해 주세요.' };
+    if (o.max != null && num > o.max) return { ok: false, reason: 'too_big', msg: label + ' 값은 ' + Number(o.max).toLocaleString('ko-KR') + ' 이하로 입력해 주세요. 상한을 넘는 과대값은 저장할 수 없어요.' };
     if (o.min != null && num < o.min) return { ok: false, reason: 'too_small', msg: label + ' 값은 ' + Number(o.min).toLocaleString('ko-KR') + ' 이상이어야 해요.' };
     return { ok: true, value: num };
   }

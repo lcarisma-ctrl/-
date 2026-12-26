@@ -113,7 +113,9 @@ function card(p, ctx, twoCol, q) {
 }
 function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
 
-export function html(ctx) {
+/* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
+   검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
+function resultParts(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
   const { list, primary, secondary } = filtered(ctx);
@@ -122,26 +124,8 @@ export function html(ctx) {
   const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
   const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
   const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
-  const recent = ctx.state.recentSearch || [];
-  const qTrim = (f.q || '').trim();
+  const qTrim = String(f.q || '').trim();
   const qEmpty = !qTrim;
-
-  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
-  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
-  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
-     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
-  const COND_FOLD_N = 2;
-  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
-  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
-  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
-  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
-    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
-  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
-  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
-  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
-    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   let listHTML = '';
   const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
@@ -213,6 +197,37 @@ export function html(ctx) {
       + secondaryBlock;
   }
 
+  const countHTML = secondary.length
+    ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
+    : `선생님 <b>${list.length}명</b>`;
+  const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
+  return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
+}
+
+export function html(ctx) {
+  const f = ctx.state.find;
+  f.cond = normalizeCond(f.cond);
+  const R = resultParts(ctx);
+  const { verifiedAny, activeFilters, qEmpty, qTrim, listHTML } = R;
+  const recent = (ctx.state.recentSearch || []).map(cleanRecent).filter(Boolean);
+
+  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
+  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
+  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
+  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
+     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
+  const COND_FOLD_N = 2;
+  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
+  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
+  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
+  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
+  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
+    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
+  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
+  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
+  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
+    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
+
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
@@ -247,27 +262,52 @@ export function html(ctx) {
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
-      <span class="result-count">${secondary.length
-        ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
-        : `선생님 <b>${list.length}명</b>`}</span>
-      ${(hasExtraFilter || regionCondOn || qTrim || f.favOnly) ? `<button class="sort-btn" type="button" data-act="reset">초기화</button>` : ''}
+      <span class="result-count" id="findCount">${R.countHTML}</span>
+      <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
       <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
     </div>
-    ${listHTML}
+    <div id="findResults">${listHTML}</div>
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
       : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
   </div>`;
 }
 
+/* v207 — 최근 검색어 정제: 태그 기호·제어문자 제거, 공백 정리, 길이 24자 제한.
+   '평가/상담' 같은 슬래시·중간점 등 일반 기호는 그대로 둔다. */
+const RECENT_MAX = 24;
+function cleanRecent(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, RECENT_MAX)
+    .trim();
+}
+
 function saveRecent(ctx, q) {
-  const v = String(q || '').trim();
+  const v = cleanRecent(q);
   if (v.length < 1) return;
-  const list = (ctx.state.recentSearch || []).filter((x) => x !== v);
+  const list = (ctx.state.recentSearch || []).map(cleanRecent).filter((x) => x && x !== v);
   list.unshift(v);
   ctx.state.recentSearch = list.slice(0, 5);
+}
+
+/* v207 — 검색어 변경 즉시 결과 수 라벨과 결과 목록을 같은 함수 결과로 함께 갈아 끼운다 */
+function applyQueryNow(host, ctx) {
+  const R = resultParts(ctx);
+  const cnt = host.querySelector('#findCount');
+  if (cnt) cnt.innerHTML = R.countHTML;
+  const box = host.querySelector('#findResults');
+  if (box) box.innerHTML = R.listHTML;
+  const rst = host.querySelector('#findReset');
+  if (rst) rst.hidden = !R.showReset;
+  const sb = host.querySelector('#findSuggBox');
+  if (sb && R.qTrim) sb.hidden = true;
+  return R;
 }
 
 export function mount(el, ctx) {
@@ -277,8 +317,8 @@ export function mount(el, ctx) {
     q.addEventListener('input', () => {
       ctx.state.find.q = q.value;
       ctx.state.find.showAll = false;
-      clearTimeout(mount._t);
-      mount._t = setTimeout(() => ctx.rerender(), 180);
+      clearTimeout(mount._t); mount._t = null;
+      applyQueryNow(el, ctx);
     });
     q.addEventListener('change', () => {
       if ((q.value || '').trim().length >= 2) { saveRecent(ctx, q.value); ctx.save(); }

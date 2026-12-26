@@ -43,6 +43,10 @@ export function html(ctx) {
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
   const proxyOn = !!c.proxy;
+  /* v207 — 필수 항목(이름·연락처·문의 내용)을 채우기 전에는 제출 버튼을 비활성화하고 안내를 보여 준다 */
+  const baseOk207 = String(c.name || '').trim().length >= 2 &&
+    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, '')) &&
+    String(c.body || '').trim().length >= 5;
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -123,27 +127,27 @@ export function html(ctx) {
       <div class="inq-proxy" id="inqProxyFields">
         <p class="inq-proxy-h">신청자(보호자) 정보 <small>위의 이름·연락처는 신청자(보호자) 기준이에요</small></p>
         <div class="field" id="fInqRelation"><label for="inqRelation">보호자 관계 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqRelation" aria-required="true">
+          <select id="inqRelation" aria-required="true" aria-invalid="false" aria-describedby="errInqRelation">
             <option value="">관계를 선택해 주세요</option>
             ${PROXY_RELATIONS.map((x) => `<option value="${x}"${c.relation === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">보호자 관계를 선택해 주세요</p></div>
+          <p class="err" id="errInqRelation">보호자 관계를 선택해 주세요</p></div>
         <p class="inq-proxy-h" style="margin-top:6px">방문 대상자(어르신) 정보 <small>방문 대상자 정보는 상담과 방문 일정 안내에만 사용해요</small></p>
         <div class="field" id="fInqTargetName"><label for="inqTargetName">방문 대상자 성함 <span class="req" aria-hidden="true">*</span></label>
-          <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" value="${escA(c.targetName || '')}">
-          <p class="err">방문 대상자 성함을 입력해 주세요</p></div>
+          <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetName" value="${escA(c.targetName || '')}">
+          <p class="err" id="errInqTargetName">방문 대상자 성함을 입력해 주세요</p></div>
         <div class="field" id="fInqTargetAge"><label for="inqTargetAge">연령대 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqTargetAge" aria-required="true">
+          <select id="inqTargetAge" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetAge">
             <option value="">선택해 주세요</option>
             ${PROXY_AGE_BANDS.map((x) => `<option value="${x}"${c.targetAge === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">연령대를 선택해 주세요</p></div>
+          <p class="err" id="errInqTargetAge">연령대를 선택해 주세요</p></div>
         <div class="field" id="fInqTargetRegion"><label for="inqTargetRegion">거주 지역 <span class="req" aria-hidden="true">*</span></label>
-          <select id="inqTargetRegion" aria-required="true">
+          <select id="inqTargetRegion" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetRegion">
             <option value="">선택해 주세요</option>
             ${PROXY_TARGET_REGIONS.map((x) => `<option value="${x}"${c.targetRegion === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
-          <p class="err">거주 지역을 선택해 주세요</p></div>
+          <p class="err" id="errInqTargetRegion">거주 지역을 선택해 주세요</p></div>
         <button class="agree" type="button" id="inqProxyConsent" aria-pressed="${!!c.proxyConsent}" aria-required="true" style="margin:2px 0 12px">
           <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
           <span><span class="req" aria-hidden="true">*</span> ${escA(PROXY_CONSENT_TEXT)}</span>
@@ -165,11 +169,11 @@ export function html(ctx) {
       </button>
       <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" value="${c.name}">
-        <p class="err">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
+        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
+        <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
       <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" value="${c.phone}">
-        <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
+        <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
@@ -178,15 +182,16 @@ export function html(ctx) {
           <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
           <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
         </div>` : ''}
-        <textarea id="inqBody" rows="4" aria-required="true" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
-        <p class="err">문의 내용을 입력해 주세요</p></div>
+        <textarea id="inqBody" rows="4" aria-required="true" aria-invalid="false" aria-describedby="errInqBody" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
+        <p class="err" id="errInqBody">문의 내용을 입력해 주세요</p></div>
       ${optionalBlock}
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
-      <button class="btn" type="button" id="inqSubmit">문의 남기기</button>
+      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">문의 남기기</button>
+      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름·연락처·문의 내용을 입력하면 문의를 남길 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
@@ -309,6 +314,15 @@ export function mount(el, ctx) {
     else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
     else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
+    /* v207 — 필수 필드: 한 번 blur된(또는 이미 오류로 표시된) 필드는 입력 변경 즉시 다시 검사하고, 제출 버튼 활성도 바로 맞춘다 */
+    if (t.id) {
+      const def207 = reqDef207(t.id);
+      if (def207) {
+        const w207 = el.querySelector('#' + def207.wrap);
+        if (w207 && (w207.getAttribute('data-touched') === '1' || w207.classList.contains('invalid'))) paintField207(def207);
+      }
+      if (t.id === 'inqName' || t.id === 'inqPhone' || t.id === 'inqBody') syncSubmitState207();
+    }
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
@@ -322,6 +336,11 @@ export function mount(el, ctx) {
       if (w) w.hidden = c.doctorNote !== '있음';
       if (c.doctorNote !== '있음') { c.doctorMemo = ''; const m = el.querySelector('#inqDoctorMemo'); if (m) m.value = ''; }
       syncSensitive197();
+    }
+    /* v207 — 선택형 필수 필드(관계·연령대·지역)도 선택이 바뀌면 즉시 검사 */
+    if (e.target.id) {
+      const defc207 = reqDef207(e.target.id);
+      if (defc207) paintField207(defc207);
     }
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
@@ -356,11 +375,68 @@ export function mount(el, ctx) {
     if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
+  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다 */
+  const nameOk207 = (v) => String(v == null ? '' : v).trim().length >= 2;
+  const phoneOk207 = (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(v == null ? '' : v).trim().replace(/\s/g, ''));
+  const bodyOk207 = (v) => String(v == null ? '' : v).trim().length >= 5;
+  const reqDefs207 = () => {
+    const list = [
+      { wrap: 'fInqName', input: 'inqName', test: nameOk207 },
+      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 },
+      { wrap: 'fInqBody', input: 'inqBody', test: bodyOk207 }
+    ];
+    if (c.proxy) {
+      list.push(
+        { wrap: 'fInqRelation', input: 'inqRelation', test: (v) => !!String(v == null ? '' : v).trim() },
+        { wrap: 'fInqTargetName', input: 'inqTargetName', test: nameOk207 },
+        { wrap: 'fInqTargetAge', input: 'inqTargetAge', test: (v) => !!String(v == null ? '' : v).trim() },
+        { wrap: 'fInqTargetRegion', input: 'inqTargetRegion', test: (v) => !!String(v == null ? '' : v).trim() }
+      );
+    }
+    return list;
+  };
+  const reqDef207 = (inputId) => reqDefs207().filter((d) => d.input === inputId)[0] || null;
+  const paintField207 = (def) => {
+    const w = el.querySelector('#' + def.wrap);
+    const i = el.querySelector('#' + def.input);
+    if (!w || !i) return true;
+    const ok = def.test(i.value);
+    w.classList.toggle('invalid', !ok);
+    i.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  };
+  const syncSubmitState207 = () => {
+    const btn = el.querySelector('#inqSubmit');
+    if (!btn) return true;
+    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone'); const bEl = el.querySelector('#inqBody');
+    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value) && bodyOk207(bEl && bEl.value);
+    const busy = !!ctx.state._inqBusy;
+    btn.disabled = !ok || busy;
+    btn.setAttribute('aria-disabled', (!ok || busy) ? 'true' : 'false');
+    const hint = el.querySelector('#inqSubmitHint');
+    if (hint) hint.hidden = ok || busy;
+    return ok;
+  };
+  syncSubmitState207();
+  /* v207 — 필수 필드를 벗어나는 순간(blur) 인라인 오류를 즉시 표시한다(캡처 단계라 blur가 버블하지 않아도 잡힌다) */
+  el.addEventListener('blur', (e) => {
+    const t = e.target;
+    if (!t || !t.id) return;
+    const def = reqDef207(t.id);
+    if (!def) return;
+    const w = el.querySelector('#' + def.wrap);
+    if (w) w.setAttribute('data-touched', '1');
+    paintField207(def);
+    syncSubmitState207();
+  }, true);
+
   const validate = (wrapId, inputId, test) => {
     const w = el.querySelector(`#${wrapId}`); const i = el.querySelector(`#${inputId}`);
     if (!w || !i) return true;
     const ok = test(i.value.trim());
     w.classList.toggle('invalid', !ok);
+    w.setAttribute('data-touched', '1');
+    i.setAttribute('aria-invalid', ok ? 'false' : 'true');
     return ok;
   };
 
@@ -491,7 +567,16 @@ export function mount(el, ctx) {
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
       const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
       const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
-      if (!okName || !okPhone || !okBody) { ctx.toast('입력하지 않은 항목을 확인해 주세요'); return; }
+      if (!okName || !okPhone || !okBody) {
+        ctx.toast('입력하지 않은 항목을 확인해 주세요');
+        /* v207 — 첫 번째 잘못된 필드로 포커스를 옮겨 바로 고칠 수 있게 한다 */
+        try {
+          const bad = ['fInqName', 'fInqPhone', 'fInqBody'].map((w) => el.querySelector('#' + w)).filter((w) => w && w.classList.contains('invalid'))[0];
+          const inp = bad && bad.querySelector('input,textarea');
+          if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
+        } catch (_) {}
+        return;
+      }
       /* v192 — '가족이 대신 신청' ON일 때만 신청자 관계·방문 대상자 정보·본인 동의 확인을 검사한다.
          OFF(기본)일 때는 기존 상담 폼 흐름과 똑같이 가볍게 제출된다. */
       if (c.proxy) {
@@ -552,6 +637,7 @@ export function mount(el, ctx) {
       }).catch((err) => {
         ctx.state._inqBusy = false;
         if (btn) { btn.disabled = false; btn.textContent = '문의 남기기'; }
+        syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');
         else if (code === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');

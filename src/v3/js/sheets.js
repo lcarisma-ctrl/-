@@ -22,8 +22,65 @@ closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 let timer = null;
 let closeTimer = null;
 let lastFocus = null;
+/* v207 — 바텀 시트도 뒤로가기 1회로 먼저 닫는다(모달 뒤로가기 = 이전 탭으로 이동 방지).
+   열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), popstate 가 오면 그 항목을 닫는 데만 쓴다.
+   닫기 버튼·배경 탭·Esc 로 닫으면 쌓아 둔 항목을 history.back() 으로 되돌려 히스토리를 깨끗이 유지한다. */
+let histOpen = false;
+let histUrl = '';
+let popFromClose = false;
 
 export function isOpen() { return wrap.classList.contains('on'); }
+
+function pushSheetHistory() {
+  if (histOpen) return;
+  try {
+    const prev = (history.state && typeof history.state === 'object') ? history.state : {};
+    history.pushState(Object.assign({}, prev, { __ttSheet: 1 }), '', location.href);
+    histUrl = location.href;
+    histOpen = true;
+  } catch (_) { histOpen = false; histUrl = ''; }
+}
+
+function releaseSheetHistory(fromBack) {
+  if (!histOpen) return;
+  const hadUrl = histUrl;
+  histOpen = false;
+  histUrl = '';
+  if (fromBack) return;
+  let st = null;
+  try { st = history.state; } catch (_) { st = null; }
+  const sameUrl = !!hadUrl && location.href === hadUrl;
+  const marker = !!(st && typeof st === 'object' && st.__ttSheet);
+  /* 그 위에 로그인 시트가 열려 있으면(closeSheet → openAuth) 그 시트의 히스토리를 건드리지 않는다 */
+  let authAbove = !!(st && typeof st === 'object' && st.__ttAuthSheet);
+  if (!authAbove) {
+    try { const a = document.getElementById('authSheet'); authAbove = !!(a && !a.hidden && a.classList.contains('is-open')); } catch (_) { authAbove = false; }
+  }
+  if (!sameUrl || !marker || authAbove) return;
+  popFromClose = true;
+  try { history.back(); } catch (_) { popFromClose = false; }
+  setTimeout(() => { popFromClose = false; }, 600);
+}
+
+/* v207 — popstate 처리: ① closeSheet 가 부른 history.back() 이면 화면을 그대로 둔다
+   ② 시트가 열려 있으면 시트만 먼저 닫고 현재 탭을 유지한다 ③ 닫힌 시트의 남은 표식은 정리하고 평소 화면 전환에 맡긴다 */
+export function handleSheetPopstate() {
+  if (popFromClose) { popFromClose = false; return true; }
+  if (isOpen()) {
+    histOpen = false;
+    histUrl = '';
+    closeSheet(true, true);
+    return true;
+  }
+  try {
+    if (history.state && typeof history.state === 'object' && history.state.__ttSheet) {
+      const s = Object.assign({}, history.state);
+      delete s.__ttSheet;
+      history.replaceState(Object.keys(s).length ? s : null, '', location.href);
+    }
+  } catch (_) {}
+  return false;
+}
 
 /* v182 — 시트가 열으면 포커스를 시트 안으로 들이고, Tab 포커스가 배경 화면으로 빠져나가지 않게 가둔다 */
 function sheetFocusables() {
@@ -47,6 +104,7 @@ export function openSheet(title, html) {
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
+    pushSheetHistory();
   }
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
@@ -59,7 +117,7 @@ export function openSheet(title, html) {
   }, 40);
 }
 
-export function closeSheet(instant = false) {
+export function closeSheet(instant = false, fromBack = false) {
   if (timer) { clearInterval(timer); timer = null; }
   wrap.classList.remove('show');
   wrap.setAttribute('aria-hidden', 'true');
@@ -67,8 +125,19 @@ export function closeSheet(instant = false) {
     try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
     lastFocus = null;
   };
-  if (instant) { wrap.classList.remove('on'); refocus(); return; }
-  closeTimer = setTimeout(() => { wrap.classList.remove('on'); closeTimer = null; refocus(); }, 380);
+  const finish = () => {
+    wrap.classList.remove('on');
+    closeTimer = null;
+    refocus();
+    releaseSheetHistory(fromBack);
+  };
+  if (instant) {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    finish();
+    return;
+  }
+  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  closeTimer = setTimeout(finish, 380);
 }
 
 dim.addEventListener('click', () => closeSheet());
