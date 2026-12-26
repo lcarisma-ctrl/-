@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v203">
+<meta name="app-version" content="v204">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -516,6 +516,18 @@ html[data-textsize="xl"] #teacherList.t88-list .teacher.t94c .t94-foot .t97-book
 html[data-textsize="xl"] .d3-exnote203{font-size:var(--fs-10h)}
 </style>
 
+<style id="v204Style">
+/* v204 — 선생님 모드 채팅 도구 줄이 닫기(X)에 가리지 않게 오른쪽 여백 + 머리말도 X와 겹치지 않게 */
+#chatSheet .ch187-tools{justify-content:flex-end;padding-right:50px}
+#chatSheet .chat-head{padding-right:44px}
+/* v204 — 다음 방문 준비 카드 글자 크기도 '크게·아주 크게' 스케일을 따른다(운영 화면은 --fs-scale 사용) */
+html .prep187-b>b{font-size:calc(13px * var(--fs-scale,1))}
+html .prep187-b p,html .prep187-b li{font-size:calc(13px * var(--fs-scale,1))}
+html .adm188-chip{font-size:calc(11px * var(--fs-scale,1))}
+.prep187-docsep195{color:var(--ink-faint,#A6B0C0);font-weight:700}
+.tpj-rec204{margin:8px 4px 0;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+</style>
+
 <body>
 
 <div id="printRunner" aria-hidden="true"><span id="printRunnerTitle">똑똑쌤</span><small id="printRunnerNote">방문 기록</small></div>
@@ -628,7 +640,7 @@ html[data-textsize="xl"] .d3-exnote203{font-size:var(--fs-10h)}
 </aside>
 
 <script>/* v42 · 글자 크기 설정을 첫 페인트 전에 적용한다(깜빡임 없이). */
-try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='xl'){var _fs=localStorage.getItem('ttokttok.fontScale');_ts=_fs==='lg'?'xl':(_fs==='md'?'lg':null);}if(_ts==='lg'||_ts==='xl'){document.documentElement.setAttribute('data-textsize',_ts);}}catch(e){}</script>
+try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='xl'){var _fs=localStorage.getItem('ttokttok.fontScale');_ts=_fs==='lg'?'xl':(_fs==='md'?'lg':null);}document.documentElement.setAttribute('data-font-scale',_ts==='xl'?'lg':(_ts==='lg'?'md':'sm'));if(_ts==='lg'||_ts==='xl'){document.documentElement.setAttribute('data-textsize',_ts);}}catch(e){}</script>
 
 <div class="app" id="appRoot">
 
@@ -1726,7 +1738,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v203</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v204</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -5162,7 +5174,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v203 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v204 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5423,7 +5435,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v203', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v204', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5501,7 +5513,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v203'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v204'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -19401,7 +19413,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         { id: 'seed-pass-p1', userId: 'usr-demo', passId: 'p1', name: '1회권', total: 1, remaining: 0, purchased: '2026.10.12', expire: '2026.12.11', status: 'expired' }
       ],
       bookings: [
-        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박○○ 선생님', teacherId: 'park', region: '경기 고양시 일산동구 장항동', regionId: 'reg-경기-고양시 일산동구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' }
+        { id: 'res-tt-261021-7302', no: 'TT-261021-7302', userId: 'usr-demo', memberName: '현수', date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: '10:30', teacher: '박○○ 선생님', teacherId: 'park', region: '경기 고양시 일산동구 장항동', regionId: 'reg-경기-고양시 일산동구', status: 'confirmed', passId: 'p8', walletId: 'seed-pass', dateIso: seedIso, amount: 74000, paymentStatus: 'paid' }
       /* v186 — 방문 완료는 8회권 사용 3회에서만 파생한다. 따로 놀던 무료 평가(-36일)·1회권(-45일) 완료 시드를 없애
          '방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(3)' 가 한 출처로 맞는다. */
       ].concat(seedP8Visits()),
@@ -19433,7 +19445,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v203';
+  var SEED_VERSION186 = 'v204';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -19638,7 +19650,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   function samePatientName190(a, b) {
     var x = baseName190(a), y = baseName190(b);
     if (!x || !y) return false;
-    return x === y || x.indexOf(y) === 0 || y.indexOf(x) === 0;
+    if (x === y || x.indexOf(y) === 0 || y.indexOf(x) === 0) return true;
+    /* v204 — 마스킹 이름(김** 님·현* 님)으로 저장된 기록도 같은 환자로 매칭 */
+    if (x.indexOf('*') !== -1 || y.indexOf('*') !== -1) {
+      var xs = x.replace(/\*/g, ''), ys = y.replace(/\*/g, '');
+      return !!xs && !!ys && xs.charAt(0) === ys.charAt(0) && x.length === y.length && (xs.length === 1 || ys.length === 1);
+    }
+    return false;
   }
   function customerAssessments190() {
     try {
@@ -21387,7 +21405,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         { id: 'r2', patient: '이만복 님', symptom: '무릎·고관절 수술 후', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(6)) + ' (' + TtModel.weekdayOf(nextIso(6)) + ')', time: '15:00', pass: '1회권', payout: 70000, ago: '38분 전' }
       ],
       schedule: [
-        { id: 's1', bookingNo: 'TT-261021-7302', patient: '김○○ 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 6회차', checked: false },
+        { id: 's1', bookingNo: 'TT-261215-7301', patient: '김○○ 님', region: '경기 고양시 일산동구', date: '오늘', day: TtModel.weekdayOf(nextIso(0)), time: '14:00', pass: '10회권 · 6회차', checked: false },
         { id: 's2', patient: '박○○ 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(1)), day: TtModel.weekdayOf(nextIso(1)), time: '10:30', pass: '10회권 · 4회차', checked: false },
         { id: 's3', patient: '최○○ 님', region: '경기 고양시 일산동구', date: TtModel.mdSlashOf(nextIso(2)), day: TtModel.weekdayOf(nextIso(2)), time: '16:00', pass: '10회권 · 3회차', checked: false },
         { id: 's4', bookingNo: 'TT-261212-7401', patient: '정하윤 님', region: '경기 파주시 야당동', date: TtModel.mdSlashOf(nextIso(3)), day: TtModel.weekdayOf(nextIso(3)), time: '19:00', pass: '10회권 · 7회차', checked: false }
@@ -21483,6 +21501,32 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     return out;
   }
 
+  /* v204 — 기존 localStorage 시드(v186~v203)에서 김○○ 일정 예약번호가 고객 시드 예약(TT-261021-7302)과 겹쳐
+     syncRoleData 가 김○○ 일정을 현수 님 예약 날짜(12.29 10:30)로 덮어쓰던 오염을 되돌린다.
+     김○○ 일정은 원래 시드(오늘 14:00)로 복구하고 예약번호를 분리한다. 실제 가입 데이터는 건드리지 않는다. */
+  function migrateSeedPartnerV204(p) {
+    var out = { applied: false, restored: 0, fixedName: 0 };
+    if (!p || typeof p !== 'object') return out;
+    if (String(p.id || '') !== 'app-me' || String(p.teacherId || '') !== 'park') return out;
+    (p.schedule || []).forEach(function (s) {
+      if (!s) return;
+      var pat = String(s.patient || '').trim();
+      if (String(s.bookingNo || '') === 'TT-261021-7302' && pat.indexOf('김○○') === 0) {
+        s.bookingNo = 'TT-261215-7301';
+        s.date = '오늘'; s.dateIso = todayIsoLocal(); s.day = TtModel.weekdayOf(s.dateIso); s.time = '14:00';
+        if (String(s.status || '') === 'canceled' || String(s.status || '') === 'no_show') s.status = 'confirmed';
+        s.updatedAt = TtModel.nowIso();
+        out.restored += 1; out.applied = true;
+      }
+      if (pat === '고객 님' || pat === '') {
+        s.patient = '현수 님';
+        if (!s.reservationNo && !s.bookingNo) { s.reservationNo = 'TT-261021-7302'; }
+        out.fixedName += 1; out.applied = true;
+      }
+    });
+    return out;
+  }
+
   function loadPartner() {
     try {
       var obj = TtStorage.get(P_KEY, null);   
@@ -21539,7 +21583,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eMig194) {}
   var seedV200Migrated = { applied: false, addedJournals: 0, fixedPain: 0 };
   try { seedV200Migrated = migrateSeedPartnerV200(partner); } catch (eMig200) {}
-  try { window.__ttSeed200 = { version: 'v203', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
+  try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
+  try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
+  try { window.__ttSeed200 = { version: 'v204', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21553,7 +21600,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v203', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v204', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -21931,8 +21978,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     try { renderTpQuickLog(); } catch (e2) {}
     try { renderQuickPhoto(); } catch (e3) {}
     try { renderQuickGoals(); } catch (e4) {}
+    /* v204 — 환자를 바꾸면 일지 보기 상단 제목·요약·평가지·재활 목표까지 같은 환자로 맞춘다(이전 환자 값 잔존 제거) */
+    try { syncQuickPatientViews204(name); } catch (e6) {}
     try { window.__ttokttokQuickDraft184 = { patient: qlState.patient, pain: qlState.pain, condition: qlState.condition, drafts: Object.keys(qlState.drafts || {}) }; } catch (e5) {}
     return true;
+  }
+  /* v204 — 빠른 일지·일지 보기·평가지·목표 카드가 모두 같은 선택 환자를 읽도록 한 곳에서 맞춘다. */
+  function syncQuickPatientViews204(name) {
+    var nm = String(name || '').trim();
+    if (!nm) return;
+    var nmFull = /\s*님$/.test(nm) ? nm : (nm + ' 님');
+    try { if (typeof TT_TPPAT103 !== 'undefined' && TT_TPPAT103 && TT_TPPAT103.setCurrent) TT_TPPAT103.setCurrent(nmFull); } catch (eA) {}
+    var masked = (typeof maskName195 === 'function') ? maskName195(nmFull) : nmFull.replace(/\s*님$/, '');
+    try { var jb = $('#tpJournalBackName103'); if (jb) jb.textContent = masked; } catch (eB) {}
+    try { var jh = $('#tpJournalHeadName190'); if (jh) jh.textContent = masked; } catch (eC) {}
+    try { if (typeof renderTpJournals === 'function') renderTpJournals(); } catch (eD) {}
+    try { if (window.__ttokttokV81 && window.__ttokttokV81.render) window.__ttokttokV81.render(); } catch (eE) {}
+    try { if (typeof renderTpGoalCard === 'function') renderTpGoalCard(); } catch (eF) {}
+    try { if (typeof renderTpjSum95 === 'function') renderTpjSum95(); } catch (eG) {}
   }
 
   
@@ -23678,7 +23741,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var docAck195 = tpDoctorAckOf195(name);
     var docBlock195 = doc195 ? '<section class="prep187-b prep187-doc195" data-prep187="doctor" data-doctor-note195="' + esc(doc195.note) + '">' +
         '<b>⑤ 담당 의사 안내·소견</b>' +
-        '<p><span class="adm188-chip ' + (doc195.note === '있음' ? 'is-service' : 'is-idle') + '">담당 의사 안내 ' + esc(doc195.note) + '</span>' + (doc195.memo ? ' <span class="prep187-docmemo195">' + esc(doc195.memo) + '</span>' : '') + '</p>' +
+        '<p><span class="adm188-chip ' + (doc195.note === '있음' ? 'is-service' : 'is-idle') + '">담당 의사 안내 ' + esc(doc195.note) + '</span>' + (doc195.memo ? '<span class="prep187-docsep195" aria-hidden="true"> · </span><span class="prep187-docmemo195">' + esc(doc195.memo) + '</span>' : '') + '</p>' +
         '<button class="btn btn-outline btn-sm' + (docAck195 ? ' is-on' : '') + '" type="button" data-tp-doctor-ack="' + esc(tpPrepKey187(name)) + '" aria-pressed="' + (docAck195 ? 'true' : 'false') + '">' + (docAck195 ? '방문 전 소견 확인 완료' : '방문 전 소견 확인') + '</button>' +
         (docAck195 ? '<p class="fs-micro c-cap">확인 ' + esc(fmtAuditAt195(docAck195.at)) + '</p>' : '') +
       '</section>' : '';
@@ -24012,30 +24075,49 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   
   
+  /* v204 — 일지 보기 상단 요약: 회차·통증 추세·지난 방문을 환자 상세와 같은 레코드(teacherPatientRecord190)에서 읽는다. */
+  function tpjRecLine204(who) {
+    var nm = String(who || '').trim();
+    if (!nm) return '';
+    var full = /\s*님$/.test(nm) ? nm : (nm + ' 님');
+    var rec = null;
+    try { rec = teacherPatientRecord190(full); } catch (e204rc) { rec = null; }
+    if (!rec) return '';
+    var bits = [];
+    if (rec.total) bits.push(rec.completed + '회차 진행 · 전체 ' + rec.total + '회 중 ' + rec.pct + '%');
+    else if (rec.visits && rec.visits.length) bits.push(rec.visits.length + '회차 기록');
+    if (rec.pain && rec.pain.first != null) bits.push('통증 ' + rec.pain.first + '→' + rec.pain.last + '/10' + (rec.pain.label ? ' ' + rec.pain.label : ''));
+    if (rec.lastVisitIso) bits.push('지난 방문 ' + (TtModel.mdSlashOf(rec.lastVisitIso) || rec.lastVisitIso) + (TtModel.weekdayOf(rec.lastVisitIso) ? ' (' + TtModel.weekdayOf(rec.lastVisitIso) + ')' : ''));
+    return bits.join(' · ');
+  }
   function renderTpjSum95() {
     var el = $('#tpjSum95');
     if (!el) return;
     var today = todayIsoLocal();
-    var js = (partner.journals || []);
+    var who204 = selectedPatient204();
+    var allJs = (partner.journals || []);
+    /* v204 — 요약 건수도 선택 환자 기준(예전에는 전체 환자 일지를 세어 본문·상세와 어긋났다) */
+    var js = who204 ? allJs.filter(function (j) { return j && samePatientName190(j.patient, who204); }) : allJs;
     var isoOf = function (j) { try { return TtModel.journalIsoOf(j) || ''; } catch (e) { return String((j && j.dateIso) || ''); } };
     var todayN = js.filter(function (j) { return isoOf(j) === today; }).length;
-    var wk = { start: '', end: '' };
+    /* v204 — weekRangeOf 는 {from,to} 를 돌려준다(예전 wk.start/end 를 읽어 항상 0건이었다) */
+    var wk = { from: '', to: '' };
     try { wk = TtModel.weekRangeOf(today) || wk; } catch (e2) {}
-    var weekN = js.filter(function (j) { var d = isoOf(j); return d && wk.start && d >= wk.start && d <= wk.end; }).length;
-    /* v199 — 평가지 요약을 선택 환자 기준으로 센다(단일 소스: TT_V81.patientAssessCount = 평가 카드 chip·기록 본문과 같은 records()).
-       예전에는 전체 환자의 초기 평가지 수를 세어, 선택 환자의 본문(0건)과 건수가 어긋났다. */
+    var weekN = js.filter(function (j) { var d = isoOf(j); return d && wk.from && d >= wk.from && d <= wk.to; }).length;
     var assessNow199 = { total: 0, init: 0 };
     try {
       var v81api199 = (typeof TT_V81 !== 'undefined' && TT_V81) ? TT_V81 : ((typeof window !== 'undefined' && window.__ttokttokV81) ? window.__ttokttokV81 : null);
-      if (v81api199 && v81api199.patientAssessCount) assessNow199 = v81api199.patientAssessCount() || assessNow199;
+      if (v81api199 && v81api199.patientAssessCount) assessNow199 = v81api199.patientAssessCount(who204 || undefined) || assessNow199;
     } catch (e3) { assessNow199 = { total: 0, init: 0 }; }
     var assessN199 = Number(assessNow199.total) || 0;
     var assessI199 = Number(assessNow199.init) || 0;
+    var recLine204 = tpjRecLine204(who204);
     el.innerHTML = '<div class="sum95" role="list">' +
       '<button class="sum95-c' + (todayN ? '' : ' is-warn') + '" type="button" role="listitem" data-sj95="quick"><span>오늘 일지</span><b>' + todayN + '<small>건</small></b><em>' + esc(todayN ? '저장 완료 · 고객 공유' : '아직 저장 전') + '</em></button>' +
       '<button class="sum95-c" type="button" role="listitem" data-sj95="record"><span>이번 주 일지</span><b>' + weekN + '<small>건</small></b><em>지난 기록·수치 보기</em></button>' +
       '<button class="sum95-c' + (assessN199 ? '' : ' is-warn') + '" type="button" role="listitem" data-sj95="assess"><span>평가지</span><b>' + (assessN199 ? assessN199 + '<small>건</small>' : '전') + '</b><em>' + esc(assessN199 ? ('초기 ' + assessI199 + ' · 추후 ' + Math.max(0, assessN199 - assessI199) + ' · 누르면 기록') : '첫 방문이면 1~2분 작성') + '</em></button>' +
-      '</div>';
+      '</div>' +
+      (recLine204 ? '<p class="fine tpj-rec204" id="tpjRecLine204">' + esc(recLine204) + '</p>' : '');
   }
 
   function renderTpMini91() {
@@ -24092,8 +24174,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '<span class="tp-status ' + badge[0] + '">' + badge[1] + '</span>' +
         '</div>' +
         '<div class="tp-local">' +
-          (partner.provinces && partner.provinces.length ? partner.provinces : [partner.province]).filter(Boolean).map(function (pv) { return '<span>' + esc(pv) + '</span>'; }).join('') +
-          (partner.districts || []).map(function (d) { return '<span>' + esc(d) + '</span>'; }).join('') +
+          /* v204 — 칩 사이에 실제 공백 문자를 넣어 textContent 가 '경기고양시 일산동구파주시' 처럼 붙지 않게 한다 */
+          (partner.provinces && partner.provinces.length ? partner.provinces : [partner.province]).filter(Boolean).map(function (pv) { return '<span>' + esc(pv) + '</span>'; }).join(' ') + ' ' +
+          (partner.districts || []).map(function (d) { return '<span>' + esc(d) + '</span>'; }).join(' ') + ' ' +
           '<span>수수료 15,000원 + 운영·결제 5,000원</span>' +
         '</div>' +
       '</div>';
@@ -24757,7 +24840,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (!isApproved()) {
         mini.innerHTML = '<div class="locked" style="box-shadow:none"><p>심사 승인 후 일정이 표시돼요.</p></div>';
       } else {
-        mini.innerHTML = all.slice(0, 3).map(function (s) { return schedHtml(s, false); }).join('') || TtUI.emptyHtml('tp-schedule', { style: 'box-shadow:none', title: '이번 주 일정이 없어요' });
+        /* v204 — 환자 목록·상세의 '다음 방문'과 같은 소스(partner.schedule)를 날짜·시간 순으로 모두 보여 준다(앞 3건만 잘라 다른 환자 일정이 빠지던 문제) */
+        var tIso204 = todayIsoLocal();
+        var upcoming204 = all.filter(function (s) {
+          if (!s) return false;
+          var stt = String(s.status || 'confirmed');
+          if (stt === 'canceled' || stt === 'no_show' || stt === 'completed') return false;
+          var iso204 = schedIso187(s);
+          return !!iso204 && iso204 >= tIso204;
+        }).sort(function (a, b) { return String(schedIso187(a) + ' ' + (a.time || '')).localeCompare(String(schedIso187(b) + ' ' + (b.time || ''))); });
+        mini.innerHTML = upcoming204.map(function (s) { return schedHtml(s, false); }).join('') || TtUI.emptyHtml('tp-schedule', { style: 'box-shadow:none', title: '이번 주 일정이 없어요' });
       }
     }
   }
@@ -24920,7 +25012,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var docs = partner.docs || [];
     var required = ['면허증 사본', '경력증명서', '범죄경력조회 동의', '신분증 사본'];
     var rows = [
-      ['면허', partner.license + ' (' + partner.licenseNo + ')', docs.indexOf('면허증 사본') !== -1],
+      ['면허', partner.license + ' (' + partner.licenseNo + ') · 만료 없음(유효) · 확인 ' + (partner.approvedAt || partner.submittedAt || '-'), docs.indexOf('면허증 사본') !== -1],
       ['경력', partner.years + ' · 경력증명서', docs.indexOf('경력증명서') !== -1],
       ['범죄경력조회', '동의서 제출', docs.indexOf('범죄경력조회 동의') !== -1],
       ['신분증', '사본 제출', docs.indexOf('신분증 사본') !== -1],
@@ -24933,6 +25025,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '<span class="li-right"><b style="font-size:10px;color:' + (r[2] ? 'var(--ink-teal)' : '#9A5B12') + '">' + (r[2] ? '확인' : '대기') + '</b></span>' +
       '</div>';
     }).join('');
+    /* v204 — 배상책임보험 만료일(일괄 가입 · 남은 기간)을 내 정보에서 실제로 보여 준다 */
+    var insEl204 = $('#tpInsure158');
+    if (insEl204) {
+      var insIso204 = (typeof tpInsuranceExpiry187 === 'function') ? tpInsuranceExpiry187() : String((partner && partner.insuranceExpire) || '').slice(0, 10);
+      var insB204 = (typeof insuranceBadge195 === 'function') ? insuranceBadge195(insIso204) : null;
+      var insTxt204 = insIso204 ? (TtModel.fmt.dateFull(insIso204) + (insB204 ? (insB204.code === 'expired' ? ' · 만료 ' + Math.abs(insB204.d) + '일 지남' : (insB204.code === 'soon' ? ' · D-' + insB204.d + ' 만료 임박' : ' · D-' + insB204.d + ' 유효')) : '')) : '만료일 정보 없음';
+      insEl204.innerHTML = '<div class="sum-row"><span>배상책임보험</span><b>회사(똑똑쌤) 일괄 가입 · 만료일 ' + esc(insTxt204) + '</b></div>' +
+        '<p class="mt-6">' + ((typeof insuranceBadgeHtml195 === 'function') ? insuranceBadgeHtml195(insIso204, 'data-tp-ins195') : '') + '</p>' +
+        '<p class="fine mt-6">회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.</p>';
+    }
   }
 
   /* ===================================================================
@@ -30269,6 +30371,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var root = document.documentElement;
     if (key === 'md') root.removeAttribute('data-textsize');
     else root.setAttribute('data-textsize', key);
+    /* v204 — 고객 앱(v3)과 같은 글자 크기 속성(data-font-scale: sm/md/lg)도 함께 맞춘다 */
+    root.setAttribute('data-font-scale', key === 'xl' ? 'lg' : (key === 'lg' ? 'md' : 'sm'));
     renderTextSize();
     if (announce) toast('글자 크기를 ' + TEXT_SIZE_LABEL[key] + '(으)로 바꿨어요.');
     return renderTextSize();
@@ -30277,6 +30381,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var _initialTextSize = currentTextSize();
     if (_initialTextSize === 'md') document.documentElement.removeAttribute('data-textsize');
     else document.documentElement.setAttribute('data-textsize', _initialTextSize);
+    document.documentElement.setAttribute('data-font-scale', _initialTextSize === 'xl' ? 'lg' : (_initialTextSize === 'lg' ? 'md' : 'sm'));
   } catch (e) {}
   renderTextSize();
 
@@ -32082,11 +32187,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var title = chatCtx.support
       ? '똑똑쌤 고객센터'
       : (mySide === 'teacher' ? (chatCtx.patient ? maskPatient195(chatCtx.patient) : '고객') : (t ? t.name + ' 선생님' : '선생님'));
+    /* v204 — 선생님 화면에서는 확정된 예약이 있으면 그 연결 상태를 보여 준다(고객 관점 '연결되면…' 문구 제거) */
+    var teacherBookLine204 = '';
+    if (mySide === 'teacher' && !chatCtx.support && chatCtx.patient) {
+      try {
+        var nextS204 = null;
+        (partner.schedule || []).forEach(function (sc204) {
+          if (!sc204 || !samePatientName190(sc204.patient, chatCtx.patient)) return;
+          var stt204 = String(sc204.status || 'confirmed');
+          if (stt204 === 'canceled' || stt204 === 'no_show' || stt204 === 'completed') return;
+          var iso204 = schedIso187(sc204);
+          if (!iso204 || iso204 < todayIsoLocal()) return;
+          if (!nextS204 || String(iso204 + ' ' + (sc204.time || '')) < String(nextS204.iso + ' ' + (nextS204.time || ''))) nextS204 = { iso: iso204, time: String(sc204.time || '') };
+        });
+        if (nextS204) {
+          teacherBookLine204 = '확정 예약 · ' + (TtModel.mdSlashOf(nextS204.iso) || nextS204.iso) + (TtModel.weekdayOf(nextS204.iso) ? ' (' + TtModel.weekdayOf(nextS204.iso) + ')' : '') + ' ' + nextS204.time + (usingServer161 ? ' · 환자 앱과 연결됨' : ' · 시연은 이 기기에만 저장돼요');
+        }
+      } catch (eTB204) {}
+    }
     var sub = usingServer161
       ? '방문 1:1 채팅 · 서버에 저장돼요'
       : (chatCtx.support
         ? '1:1 문의 · 월~토 09:00~19:00'
-        : (mySide === 'teacher' ? (chatCtx.patient ? '확정된 예약이 연결되면 환자 앱과 서버로 이어져요' : '고객과의 1:1 메시지') : '보통 5분 내 답장 · 월~토 09~19시'));
+        : (mySide === 'teacher' ? (chatCtx.patient ? (teacherBookLine204 || '확정된 예약이 생기면 환자 앱과 채팅으로 이어져요') : '고객과의 1:1 메시지') : '보통 5분 내 답장 · 월~토 09~19시'));
     var av = chatCtx.support
       ? '똑'
       : (mySide === 'teacher' ? (chatCtx.patient ? chatCtx.patient.charAt(0) : '보') : (t ? t.name.charAt(0) : '쌤'));
@@ -32137,7 +32260,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '<p class="ch187-note" id="chatAfterHours187" data-in-hours="' + (ah187.inHours ? '1' : '0') + '">' + esc(ah187.text) + '</p>' +
       '<div class="chat-log" id="chatLog">' + (log || TtUI.emptyHtml('chat-log', {
         style: 'box-shadow:none;padding:18px 12px;margin:8px 0',
-        cta: [{ label: isTeacherChat187 ? '도착 예정 안내' : '일정 변경 문의', attrs: 'data-chat-quick="' + (isTeacherChat187 ? '안녕하세요, 10분 후 도착 예정이에요. 문 앞에서 기다려 주세요.' : '방문 시간을 바꿀 수 있을까요?') + '"', cls: 'btn-outline' }]
+        title: isTeacherChat187 ? '아직 대화가 없어요' : undefined,
+        desc: isTeacherChat187 ? '고객에게 먼저 방문 안내를 남기거나, 고객이 메시지를 보내면 여기서 답장할 수 있어요.' : undefined,
+        cta: [{ label: isTeacherChat187 ? '고객에게 답장하기' : '일정 변경 문의', attrs: 'data-chat-quick="' + (isTeacherChat187 ? '안녕하세요, 방문 전 안내드려요. 궁금한 점 있으시면 여기로 남겨 주세요.' : '방문 시간을 바꿀 수 있을까요?') + '"', cls: 'btn-outline' }]
       })) + '</div>' +
       bottomHtml187 +
       '<p class="sheet-note">* 시연용 채팅이에요. 실제 상대에게 전송되지 않아요. 읽음 표시는 상대가 대화를 열면 바뀌어요.</p>';
@@ -37398,10 +37523,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
 
   /* 선생님 — 목표 요약 카드 + 2분 일지 목표 점수 */
+  /* v204 — 일지 보기·평가지·요약이 모두 같은 선택 환자를 읽는다(TT_TPPAT103 → 빠른 일지 선택값 순). */
+  function selectedPatient204() {
+    var nm = '';
+    try { if (typeof TT_TPPAT103 !== 'undefined' && TT_TPPAT103 && TT_TPPAT103.current) nm = TT_TPPAT103.current() || ''; } catch (eSP1) {}
+    if (!nm) { try { nm = ($('#qlPatient') && $('#qlPatient').value) || ''; } catch (eSP2) {} }
+    return nm;
+  }
   function renderTpGoalCard() {
     var card = $('#tpGoalCard');
     if (!card || !goalStore) return;
-    var board = goalBoardOf(DEMO_PATIENT);
+    var board = goalBoardOf(selectedPatient204() || DEMO_PATIENT);
     if (!board || !board.items.length) { card.hidden = true; return; }
     card.hidden = false;
     var chip = $('#tpGoalChip');
@@ -37909,7 +38041,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     function samePatient(a, b) {
       var x = baseName(a), y = baseName(b);
       if (!x || !y) return false;
-      return x === y || x.indexOf(y) === 0 || y.indexOf(x) === 0;
+      if (x === y || x.indexOf(y) === 0 || y.indexOf(x) === 0) return true;
+      /* v204 — 마스킹 이름(김** 님·현* 님)으로 저장된 기록도 같은 환자로 매칭 */
+      if (x.indexOf('*') !== -1 || y.indexOf('*') !== -1) {
+        var xs = x.replace(/\*/g, ''), ys = y.replace(/\*/g, '');
+        return !!xs && !!ys && xs.charAt(0) === ys.charAt(0) && x.length === y.length && (xs.length === 1 || ys.length === 1);
+      }
+      return false;
     }
     function kindOfPatient(name) {
       return records().some(function (r) { return samePatient(r.patient, name) && r.kind === 'init'; }) ? 'follow' : 'init';
@@ -38753,11 +38891,20 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var tp = $('#tpPoint81');
       if (tp) {
         var sm = summary();
+        /* v204 — 적립 예상의 산정 기준을 라벨에 명시: 누적 결제 회차 기준과 이번 달 기준을 나눠 보여 준다 */
+        var settleEntries204 = [];
+        try { settleEntries204 = teacherSettlePoints(); } catch (eStp204) { settleEntries204 = []; }
+        var settleN204 = settleEntries204.length;
+        var monKey204 = String(todayIsoLocal() || '').slice(0, 7);
+        var monthE204 = settleEntries204.filter(function (en) { return String(en.date || '').slice(0, 7) === monKey204; });
+        var monthPts204 = monthE204.reduce(function (acc, en) { return acc + (Number(en.points) || 0); }, 0);
+        var monthN204 = monthE204.length;
         tp.innerHTML = '<div class="tp-detail">' +
           '<div class="sum-row"><span>평가지 보너스</span><b>' + pts(sm.teacherAssess) + '</b></div>' +
-          '<div class="sum-row"><span>정산 적립(추정)</span><b>' + pts(sm.teacherSettle) + '</b></div>' +
+          '<div class="sum-row"><span>정산 적립(추정)</span><b>' + pts(sm.teacherSettle) + '<small style="display:block;font-weight:600;font-size:var(--fs-11);color:var(--ink-2)">누적 ' + settleN204 + '회 결제 기준 · 5%</small></b></div>' +
+          '<div class="sum-row"><span>이번 달 정산 적립(추정)</span><b>' + pts(monthPts204) + '<small style="display:block;font-weight:600;font-size:var(--fs-11);color:var(--ink-2)">이번 달 ' + monthN204 + '회 기준 · 5%</small></b></div>' +
           '<div class="sum-row"><span>출금 가능(추정)</span><b>' + pts(sm.teacherTotal) + '</b></div>' +
-          '</div><p class="fine mt-6">5,000P부터 월 1회, 본인 명의 계좌로만 출금 신청할 수 있어요. 정산 적립은 회차 결제 기준 5%로 계산한 참고값입니다.</p>';
+          '</div><p class="fine mt-6">5,000P부터 월 1회, 본인 명의 계좌로만 출금 신청할 수 있어요. 정산 적립은 선생님 정산 원장의 회차 결제 금액 5%로 계산한 참고값이에요 — 누적 ' + settleN204 + '회 ' + pts(sm.teacherSettle) + ' · 이번 달 ' + monthN204 + '회 ' + pts(monthPts204) + '.</p>';
       }
     }
 
@@ -39254,6 +39401,18 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       return { status: 'waiting', badge: '', short: '' };
     } catch (e190rb) { return null; }
   }
+  /* v204 — 선생님 '이번 주 방문' 수: 환자 레코드의 weekVisits(이번 주 월~일 완료 방문) 합을 단일 소스로 센다. */
+  function teacherWeekVisits204() {
+    var names = [], seen = {};
+    function add(n) { var b = String(n || '').replace(/\s*(님|고객님)$/, '').trim(); if (!b || seen[b]) return; seen[b] = 1; names.push(b + ' 님'); }
+    try { (partner.schedule || []).forEach(function (sc) { if (sc && sc.patient) add(sc.patient); }); } catch (e1) {}
+    try { (partner.journals || []).forEach(function (j) { if (j && j.patient) add(j.patient); }); } catch (e2) {}
+    try { if (account && account.profile && account.profile.name) add(account.profile.name); } catch (e3) {}
+    var total = 0;
+    names.forEach(function (nm) { try { var rec = teacherPatientRecord190(nm); if (rec && rec.weekVisits) total += Number(rec.weekVisits) || 0; } catch (e4) {} });
+    try { window.__ttWeekVisits204 = { total: total, patients: names.length }; } catch (e5) {}
+    return total;
+  }
   function teacherPatientRecord190(name) {
     var nm = String(name || '').trim();
     var todayIso = TtModel.todayIsoKst();
@@ -39486,23 +39645,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e2) {}
     }
     function currentPatient190() { return cur ? (cur + ' 님') : ''; }
+    function setCurrentPatient204(name) { var c = clean(name); if (c) cur = c; return cur || ''; }
 
     /* ---- 일정 변경 시트 ---- */
     function dateOptions103(origIso) {
-      /* v187 — 원래 예약일을 맨 앞에 포함해 기본일이 오늘이 아니라 원래 예약일이 되게 한다 */
+      /* v204 — 날짜는 오늘부터 오름차순(원래 예약일 포함). 원래 예약일은 기본 선택값으로만 쓴다 */
       var out = [], seen = {}, t = new Date();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(String(origIso || ''))) {
-        var od = new Date(Number(origIso.slice(0, 4)), Number(origIso.slice(5, 7)) - 1, Number(origIso.slice(8, 10)));
-        out.push({ iso: origIso, label: (od.getMonth() + 1) + '.' + ('0' + od.getDate()).slice(-2), wd: '일월화수목금토'.charAt(od.getDay()), orig: true });
-        seen[origIso] = 1;
+      function push(iso, isOrig) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ''))) return;
+        if (seen[iso]) return;
+        seen[iso] = 1;
+        var od = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
+        var item = { iso: iso, label: (od.getMonth() + 1) + '.' + ('0' + od.getDate()).slice(-2), wd: '일월화수목금토'.charAt(od.getDay()) };
+        if (isOrig) item.orig = true;
+        out.push(item);
       }
       for (var i = 0; i < 7; i++) {
         var d = new Date(t.getTime() + i * 86400000);
-        var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-        if (seen[iso]) continue;
-        seen[iso] = 1;
-        out.push({ iso: iso, label: (d.getMonth() + 1) + '.' + ('0' + d.getDate()).slice(-2), wd: '일월화수목금토'.charAt(d.getDay()) });
+        push(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2), false);
       }
+      push(String(origIso || ''), true);
+      out.sort(function (a, b) { return a.iso < b.iso ? -1 : (a.iso > b.iso ? 1 : 0); });
       return out;
     }
     function paintSchedSave187() {
@@ -39530,7 +39693,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       showTab103('sched');
       var r = rows().filter(function (x) { return x.name === cur; })[0] || {};
       var curEl = $('#tpPatSchedCur103');
-      if (curEl) curEl.textContent = mask(cur || '') + ' · 다음 방문 ' + nextText(r);
+      if (curEl) curEl.textContent = mask(cur || '') + ' · ' + nextText(r);
       /* v187 — 기본일은 오늘이 아니라 원래 예약일, 시간은 미선택(둘 다 골라야 변경 버튼 활성) */
       var origIso187 = r.next ? (schedIso187(r.next) || '') : '';
       var dts = dateOptions103(origIso187);
@@ -39548,41 +39711,65 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       sheet.classList.add('is-open');
     }
     
-    function repeatPreview() {
-      var box = $('#tpPatRepeatPreview103');
-      if (!box) return;
-      var wdName = st.wd.slice().sort().map(function (n) { return ['일', '월', '화', '수', '목', '금', '토'][n]; }).join('·');
-      var conflicts = 0;
+    function repeatConflicts103() {
+      var n = 0;
       try {
-        conflicts = (partner.schedule || []).filter(function (sch) {
-          if (clean(sch.patient) !== cur) return false;
+        n = (partner.schedule || []).filter(function (sch) {
+          if (!sch) return false;
+          var stt = String(sch.status || 'confirmed');
+          if (stt === 'canceled' || stt === 'no_show' || stt === 'completed') return false;
+          var wd = -1;
+          var iso = schedIso187(sch);
+          if (iso) wd = '일월화수목금토'.indexOf(TtModel.weekdayOf(iso));
+          if (wd < 0 && sch.day) wd = '일월화수목금토'.indexOf(String(sch.day).charAt(0));
+          if (st.wd.indexOf(wd) === -1) return false;
           return String(sch.time || '') === st.time2;
         }).length;
-      } catch (e) {}
+      } catch (eRC) { n = 0; }
+      return n;
+    }
+    function repeatPreview() {
+      var box = $('#tpPatRepeatPreview103');
+      var wdName = st.wd.slice().sort().map(function (n) { return ['일', '월', '화', '수', '목', '금', '토'][n]; }).join('·');
+      var conflicts = repeatConflicts103();
+      /* v204 — 겹치는 예약이 있거나 요일이 비면 저장 버튼을 비활성화한다 */
+      var saveBtn = $('#tpPatRepeatSave103');
+      var block = conflicts > 0 || !st.wd.length;
+      if (saveBtn) { saveBtn.disabled = block; saveBtn.setAttribute('aria-disabled', block ? 'true' : 'false'); }
+      if (!box) return;
       box.innerHTML = '<b>' + esc('매주 ' + (wdName || '요일 없음') + ' ' + st.time2 + ' · ' + st.count + '회') + '</b>' +
-        '<span>' + (conflicts ? '이미 잡힌 예약과 ' + conflicts + '건 겹쳐요. 다른 시간을 골라 주세요.' : '겹치는 예약 없이 만들 수 있어요.') + '</span>';
-      box.classList.toggle('is-warn', !!conflicts);
+        '<span>' + (conflicts ? '이미 잡힌 예약과 ' + conflicts + '건 겹쳐요. 다른 요일·시간을 골라 주세요.' : (st.wd.length ? '겹치는 예약 없이 만들 수 있어요.' : '요일을 하나 이상 골라 주세요.')) + '</span>';
+      box.classList.toggle('is-warn', block);
+      try { window.__ttRepeat204 = { wd: st.wd.slice(), time: st.time2, count: st.count, conflicts: conflicts, blocked: block }; } catch (eRep204) {}
+    }
+    function fillRepeatUI103() {
+      var who = $('#tpPatRepeatWho103');
+      if (who) who.textContent = mask(cur || '') + ' 님 고정 스케줄';
+      var wv = $('#tpPatWeek103');
+      if (wv) Array.prototype.forEach.call(wv.querySelectorAll('[data-wd]'), function (b) {
+        var on = st.wd.indexOf(Number(b.getAttribute('data-wd'))) !== -1;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var tv = $('#tpPatRepeatTimes103');
+      if (tv) tv.innerHTML = ['09:00', '10:30', '13:00', '14:30', '16:00'].map(function (t) {
+        var on = t === st.time2;
+        return '<button class="slot' + (on ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-tprt="' + t + '">' + t + '</button>';
+      }).join('');
+      var cv = $('#tpPatRepeatCount103');
+      if (cv) Array.prototype.forEach.call(cv.querySelectorAll('[data-rc]'), function (b) {
+        var on = Number(b.getAttribute('data-rc')) === st.count;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      repeatPreview();
     }
     function openRepeat() {
       if (typeof isApproved === 'function' && !isApproved()) { toast('심사 승인 후 고정 스케줄을 만들 수 있어요.'); return; }
       var sheet = $('#tpPat103');
       if (!sheet) return;
       showTab103('repeat');
-      var who = $('#tpPatRepeatWho103');
-      if (who) who.textContent = mask(cur || '') + ' 님 고정 스케줄';
-      var wv = $('#tpPatWeek103');
-      if (wv) Array.prototype.forEach.call(wv.querySelectorAll('[data-wd]'), function (b) {
-        b.classList.toggle('is-on', st.wd.indexOf(Number(b.getAttribute('data-wd'))) !== -1);
-      });
-      var tv = $('#tpPatRepeatTimes103');
-      if (tv) tv.innerHTML = ['09:00', '10:30', '13:00', '14:30', '16:00'].map(function (t) {
-        return '<button class="slot' + (t === st.time2 ? ' is-on' : '') + '" type="button" data-tprt="' + t + '">' + t + '</button>';
-      }).join('');
-      var cv = $('#tpPatRepeatCount103');
-      if (cv) Array.prototype.forEach.call(cv.querySelectorAll('[data-rc]'), function (b) {
-        b.classList.toggle('is-on', Number(b.getAttribute('data-rc')) === st.count);
-      });
-      repeatPreview();
+      fillRepeatUI103();
       sheet.classList.add('is-open');
     }
     document.addEventListener('input', function (e) {
@@ -39634,7 +39821,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       if (tab103) {
         e.preventDefault();
         showTab103(tab103.getAttribute('data-tp103tab'));
-        if (tab103.getAttribute('data-tp103tab') === 'repeat') repeatPreview();
+        /* v204 — 일정 변경 탭에서 고정 스케줄 탭으로 넘어가도 요일·시간 목록이 채워지고 현재 값이 표시된다 */
+        if (tab103.getAttribute('data-tp103tab') === 'repeat') fillRepeatUI103();
         return;
       }
       if (t.closest('[data-tp103-close]') || t.id === 'tpPat103') {
@@ -39663,20 +39851,21 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         var i = st.wd.indexOf(n);
         if (i === -1) st.wd.push(n); else st.wd.splice(i, 1);
         wd.classList.toggle('is-on', i === -1);
+        wd.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
         repeatPreview();
         return;
       }
       var tr = t.closest('[data-tprt]');
       if (tr) {
         st.time2 = tr.getAttribute('data-tprt');
-        Array.prototype.forEach.call(document.querySelectorAll('#tpPatRepeatTimes103 .slot'), function (b) { b.classList.toggle('is-on', b === tr); });
+        Array.prototype.forEach.call(document.querySelectorAll('#tpPatRepeatTimes103 .slot'), function (b) { b.classList.toggle('is-on', b === tr); b.setAttribute('aria-selected', b === tr ? 'true' : 'false'); });
         repeatPreview();
         return;
       }
       var rc = t.closest('[data-rc]');
       if (rc) {
         st.count = Number(rc.getAttribute('data-rc'));
-        Array.prototype.forEach.call(document.querySelectorAll('#tpPatRepeatCount103 .slot'), function (b) { b.classList.toggle('is-on', b === rc); });
+        Array.prototype.forEach.call(document.querySelectorAll('#tpPatRepeatCount103 .slot'), function (b) { b.classList.toggle('is-on', b === rc); b.setAttribute('aria-selected', b === rc ? 'true' : 'false'); });
         repeatPreview();
         return;
       }
@@ -39689,6 +39878,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       }
       if (t.closest('#tpPatRepeatSave103')) {
         e.preventDefault();
+        if (!st.wd.length) { toast('요일을 하나 이상 골라 주세요.'); repeatPreview(); return; }
+        /* v204 — 겹치는 예약이 있으면 저장을 막는다(버튼 비활성 + 저장 시 재확인) */
+        if (repeatConflicts103() > 0) { toast('이미 잡힌 예약과 겹쳐 저장할 수 없어요. 다른 요일·시간을 골라 주세요.'); repeatPreview(); return; }
         var wdName = st.wd.slice().sort().map(function (n2) { return ['일', '월', '화', '수', '목', '금', '토'][n2]; }).join('·');
         toast('시연 화면이라 실제 예약은 만들지 않아요. (매주 ' + (wdName || '-') + ' ' + st.time2 + ' · ' + st.count + '회)');
         var s2 = $('#tpPat103'); if (s2) s2.classList.remove('is-open');
@@ -39697,6 +39889,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }, true);
     try { setTimeout(function () { showList(); }, 120); } catch (e) {}
     return { render: renderList, open: openPatient, rows: rows, mask: mask, current: currentPatient190,
+      setCurrent: setCurrentPatient204,
       setSearch: function (q) { search190 = String(q || '').trim(); renderList(); } };
   })();
   try { window.__ttokttokTpPat103 = TT_TPPAT103; } catch (e) {}
@@ -39943,6 +40136,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       }
       state[key] = t;
       if (!opts || !opts.restore) persist();
+      /* v204 — 구역 탭을 직접 바꾸면 이전 화면의 스크롤 위치가 남지 않게 맨 위로 되돌린다 */
+      try { if (!opts || (!opts.restore && !opts.silent)) { if (typeof resetScrollTop200 === 'function') resetScrollTop200(); } } catch (eScr204) {}
       
       try {
         var host0 = document.querySelector('[data-s88host="' + key + '"]');
@@ -43161,6 +43356,9 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var name = p.name || '박○○';
       var occ = p.occupation || p.license || '물리치료사';
       var sch = Array.isArray(p.schedule) ? p.schedule : [];
+      /* v204 — '이번 주 방문'은 일정 개수가 아니라 이번 주(월~일) 완료 방문(회차 기록) 수로 센다 */
+      var weekVisits204 = 0;
+      try { weekVisits204 = teacherWeekVisits204(); } catch (eWv204) { weekVisits204 = 0; }
       /* v201 — 내 정보 머리 숫자도 정산 탭과 같은 단일 소스(이번 달 명세서)에서 읽는다(980,000원/14회 ↔ 770,000원/11건 불일치 해소) */
       var stmHead201 = null;
       try { stmHead201 = statementThisMonth193(); } catch (eStmHead201) { stmHead201 = null; }
@@ -43180,7 +43378,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '</div>' +
         '<div class="mp97-sum">' +
           '<button class="mp97-cell" type="button" data-go97="tp-settle"><span>이번 달 지급 예정</span><b><span>' + num(st.net || 0) + '</span><em>원</em></b></button>' +
-          '<button class="mp97-cell" type="button" data-go97="tp-schedule"><span>이번 주 방문</span><b><span>' + num(sch.length) + '</span><em>회</em></b></button>' +
+          '<button class="mp97-cell" type="button" data-go97="tp-schedule" title="이번 주(월~일) 완료 방문 · 회차 기록 기준"><span>이번 주 방문</span><b><span>' + num(weekVisits204) + '</span><em>회</em></b></button>' +
         '</div>' +
         
         '<div class="mp97-tail106">' +
@@ -43588,7 +43786,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v203';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v204';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
