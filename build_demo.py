@@ -20,10 +20,10 @@ BAR = '''<style id="demo156Style">
 #demo156Bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 9px;min-height:30px;font-size:11.5px;font-weight:700;cursor:pointer}
 #demo156Bar button.is-on{background:#3182F6;border-color:#3182F6}
 @media(min-width:640px){#demo156Bar .dm156-note{display:inline}}
-body{padding-top:54px!important}
-.app-header{top:52px!important}
-html{scroll-padding-top:132px!important}
-@media(min-width:520px){body{padding-top:48px!important}}
+/* v201 — 시연 상단 바가 줄바꿈(좁은 화면·아주 크게)으로 높아져도 머리말·본문을 덮지 않게 실제 높이(--dm156-h)만큼 아래로 띄운다 */
+body{padding-top:var(--dm156-h,54px)!important}
+.app-header{top:calc(var(--dm156-h,54px) - 2px)!important}
+html{scroll-padding-top:calc(var(--dm156-h,54px) + 80px)!important}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">
   <span class="dm156-badge">시연용 미리보기 · 실결제/실발송 차단</span>
@@ -184,6 +184,27 @@ html{scroll-padding-top:132px!important}
     if (!b) return;
     applyRole(b.getAttribute('data-dm156-role'));
   });
+  /* v201 — 상단 시연 바의 실제 높이를 --dm156-h 로 반영(줄바꿈·글자 크기 변경 때마다 다시) */
+  function syncBarH156() {
+    try {
+      var b = document.getElementById('demo156Bar');
+      if (!b) return;
+      var h = Math.round(b.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--dm156-h', h + 'px');
+    } catch (e) {}
+  }
+  try {
+    syncBarH156();
+    window.addEventListener('resize', syncBarH156);
+    window.addEventListener('load', syncBarH156);
+    window.addEventListener('orientationchange', syncBarH156);
+    if (window.ResizeObserver) {
+      var bar156 = document.getElementById('demo156Bar');
+      if (bar156) new ResizeObserver(syncBarH156).observe(bar156);
+    }
+    setTimeout(syncBarH156, 300); setTimeout(syncBarH156, 1200);
+    try { new MutationObserver(syncBarH156).observe(document.documentElement, { attributes: true, attributeFilter: ['data-textsize'] }); } catch (e2) {}
+  } catch (e) {}
 })();
 </script>
 '''

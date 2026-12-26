@@ -283,7 +283,7 @@ export function openTerms(ctx) {
     + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
     /* v197 — 개인정보 처리방침 v1.2(2026.12.26 시행): 민감정보 별도 선택 동의 · 가족 리포트 수신 동의·철회 */
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
-    + `<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 <b>별도 선택 동의</b>를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>`
+    + `<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>`
     + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
     + `<div class="card rows" style="margin-top:6px">`
     + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">v1.2 열기</span></a>`

@@ -8,8 +8,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v200';
-  } catch (_) { return 'v200'; }
+    return (m && m.getAttribute('content')) || 'v201';
+  } catch (_) { return 'v201'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -177,7 +177,7 @@ export function html(ctx) {
     <p class="notice" style="margin-top:16px;text-align:center">전화 상담은 운영하지 않아요. 문의를 남기시면 대표님이 확인 후 전화드립니다.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
 
     <div class="legal">
-      <p><b>똑똑쌤</b> · 문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
+      <p><b>똑똑쌤</b>·문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
