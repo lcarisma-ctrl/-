@@ -285,7 +285,7 @@ export function html(ctx) {
     </div>
 
     <div class="legal">
-      <p><b>똑똑쌤</b>·선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
+      <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>

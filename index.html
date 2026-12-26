@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v201">
+  <meta name="app-version" content="v202">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1358,6 +1358,39 @@ html[data-font-scale="lg"] .toast.show,html[data-font-scale="lg"] .toast.is-show
   html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card h4{font-size:0.86rem;margin-bottom:4px}
   html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card p{font-size:0.76rem;line-height:1.42;margin-bottom:10px}
   html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card .btn{min-height:48px;padding:10px 12px;font-size:0.8rem}
+}
+
+/* v202 — 라이브 홈 신뢰 바('면허 검증·배상책임보험·100% 환불' 보조문구)가 하단 탭바에 가리지 않게
+   짧은 화면(≤820px)·데스크톱 프레임·큰 글자에서 첫 화면 간격만 압축한다(글자 크기 값은 유지). */
+@media (max-height: 820px), (min-width: 960px) {
+  .home-head { padding-top: 6px; padding-bottom: 0; }
+  #app .login-banner { margin-top: 6px; padding: 10px 12px; }
+  #app .login-banner b { font-size: .94rem; }
+  #app .login-banner p { margin: 2px 0 6px; line-height: 1.42; }
+  #app .login-banner .btn { min-height: 42px; }
+  .hello { padding-top: 6px; }
+  .hello p { margin-top: 4px; line-height: 1.42; }
+  .hello-cta { margin-top: 6px; gap: 6px; }
+  .hello-cta .btn { min-height: 46px; padding: 10px 14px; }
+  .home-quick { margin-top: 8px; }
+  .home-quick .qchip { min-height: 40px; padding: 6px 10px; }
+  .trust { margin-top: 8px; min-height: 0; }
+  .trust div { padding: 5px 6px; }
+  .trust svg { width: 14px; height: 14px; margin-bottom: 2px; }
+}
+@media (max-height: 800px) {
+  #app .login-banner p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .hello h1 { line-height: 1.28; }
+  .hello p { font-size: .84rem; }
+  .home-quick .qchip { font-size: .76rem; padding: 5px 8px; min-height: 36px; }
+  .trust b { font-size: .78rem; }
+  .trust span { font-size: .68rem; line-height: 1.25; }
+}
+@media (max-height: 700px) and (max-width: 420px) {
+  html[data-font-scale="lg"] #app .login-banner p { display: none; }
+  html[data-font-scale="lg"] .hello p { font-size: .8rem; line-height: 1.38; }
+  html[data-font-scale="lg"] .trust b { font-size: .78rem; }
+  html[data-font-scale="lg"] .trust span { font-size: .7rem; }
 }
 
 /* ==========================================================================
@@ -5827,7 +5860,7 @@ function html(ctx) {
     </div>
 
     <div class="legal">
-      <p><b>똑똑쌤</b>·선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
+      <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
@@ -9049,8 +9082,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v201';
-  } catch (_) { return 'v201'; }
+    return (m && m.getAttribute('content')) || 'v202';
+  } catch (_) { return 'v202'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9218,7 +9251,7 @@ function html(ctx) {
     <p class="notice" style="margin-top:16px;text-align:center">전화 상담은 운영하지 않아요. 문의를 남기시면 대표님이 확인 후 전화드립니다.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
 
     <div class="legal">
-      <p><b>똑똑쌤</b>·문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
+      <p><b>똑똑쌤</b> 문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
@@ -11155,7 +11188,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v201',
+  version: 'v202',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

@@ -901,3 +901,36 @@ html[data-font-scale="lg"] .toast.show,html[data-font-scale="lg"] .toast.is-show
   html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card p{font-size:0.76rem;line-height:1.42;margin-bottom:10px}
   html[data-font-scale="lg"] .screen[data-screen="consult"] .locked-card .btn{min-height:48px;padding:10px 12px;font-size:0.8rem}
 }
+
+/* v202 — 라이브 홈 신뢰 바('면허 검증·배상책임보험·100% 환불' 보조문구)가 하단 탭바에 가리지 않게
+   짧은 화면(≤820px)·데스크톱 프레임·큰 글자에서 첫 화면 간격만 압축한다(글자 크기 값은 유지). */
+@media (max-height: 820px), (min-width: 960px) {
+  .home-head { padding-top: 6px; padding-bottom: 0; }
+  #app .login-banner { margin-top: 6px; padding: 10px 12px; }
+  #app .login-banner b { font-size: .94rem; }
+  #app .login-banner p { margin: 2px 0 6px; line-height: 1.42; }
+  #app .login-banner .btn { min-height: 42px; }
+  .hello { padding-top: 6px; }
+  .hello p { margin-top: 4px; line-height: 1.42; }
+  .hello-cta { margin-top: 6px; gap: 6px; }
+  .hello-cta .btn { min-height: 46px; padding: 10px 14px; }
+  .home-quick { margin-top: 8px; }
+  .home-quick .qchip { min-height: 40px; padding: 6px 10px; }
+  .trust { margin-top: 8px; min-height: 0; }
+  .trust div { padding: 5px 6px; }
+  .trust svg { width: 14px; height: 14px; margin-bottom: 2px; }
+}
+@media (max-height: 800px) {
+  #app .login-banner p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .hello h1 { line-height: 1.28; }
+  .hello p { font-size: .84rem; }
+  .home-quick .qchip { font-size: .76rem; padding: 5px 8px; min-height: 36px; }
+  .trust b { font-size: .78rem; }
+  .trust span { font-size: .68rem; line-height: 1.25; }
+}
+@media (max-height: 700px) and (max-width: 420px) {
+  html[data-font-scale="lg"] #app .login-banner p { display: none; }
+  html[data-font-scale="lg"] .hello p { font-size: .8rem; line-height: 1.38; }
+  html[data-font-scale="lg"] .trust b { font-size: .78rem; }
+  html[data-font-scale="lg"] .trust span { font-size: .7rem; }
+}
