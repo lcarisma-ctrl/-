@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v205">
+  <meta name="app-version" content="v206">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1407,6 +1407,22 @@ html[data-font-scale="lg"] .inq-autofill203{flex-wrap:wrap}
 .share-pill .sp-need203{margin-left:3px;padding-left:6px;border-left:1px solid var(--line2);font-size:.7rem;font-weight:800;color:var(--blue-d);white-space:nowrap;letter-spacing:-.01em}
 
 /* ==========================================================================
+   v206 — 뮤즈 05:00(id 694) 디자인·글자 크기: 아주 크게 고정 레이어 가림 해소
+   ========================================================================== */
+/* ① 선생님 상세: 아주 크게·짧은 화면에서 고정 CTA가 상세 가격 3칸 하단 라벨을 덮지 않게
+      사진 높이를 줄이고, 스크롤 끝 여백을 CTA 높이(약 77px) + 여유만큼 더 둔다 */
+html[data-font-scale="lg"] .app.no-tabbar .app__scroll{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-height:680px){
+  html[data-font-scale="lg"] .detail-photo .avabox{height:300px}
+}
+/* ② 마이: 아주 크게 토스트는 머리말 띠 안쪽(상단 안전 영역)에 — 로그인·상담 버튼 가림 0 */
+html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:calc(env(safe-area-inset-top,0px) + 6px);font-size:min(0.875rem,15px);line-height:1.38;padding:8px 14px;width:max-content;max-width:calc(100% - 24px)}
+/* 크게(md) 토스트: 글자 상한 15px — 좁은 화면에서 한 줄로 들어와 상담 버튼을 가리지 않게 */
+html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;width:max-content;max-width:calc(100% - 28px)}
+/* ③ 찾기 카드 '서류·경력 검증 중' 칩 한 줄 유지(2줄 깨짐 0) */
+.tcard .verify{white-space:nowrap}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -2187,7 +2203,7 @@ function partnerMatchBasis(p, q, cond) {
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
 const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
 /* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
-const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 검증 · 배상책임보험 가입');
+const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중' : '면허 검증 · 배상책임보험 가입');
 const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
 /* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
@@ -9160,8 +9176,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v205';
-  } catch (_) { return 'v205'; }
+    return (m && m.getAttribute('content')) || 'v206';
+  } catch (_) { return 'v206'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9346,7 +9362,9 @@ function mount(host, ctx) {
       const v = ctx.setFontScale(fsBtn.dataset.fs);
       host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
       const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[0]).label;
-      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요. 마이 > 글자 크기에서 언제든 되돌릴 수 있어요`);
+      /* v206 — 토스트를 짧게: 아주 크게에서 로그인·상담 버튼을 가리지 않고 한 줄에 들어오게 */
+      const josa = (label.charCodeAt(label.length - 1) - 0xAC00) % 28 ? '으로' : '로';
+      ctx.toast(`글자 크기를 '${label}'${josa} 바꿨어요`);
       ctx.rerender();
       return;
     }
@@ -11266,7 +11284,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v205',
+  version: 'v206',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
