@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v197">
+  <meta name="app-version" content="v198">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -564,6 +564,13 @@ html[data-font-scale="lg"] .hello h1{font-size:30px}
 .price-row .r{text-align:right;flex:none}
 .price-row .r b{display:block;font-size:1.0625rem;font-weight:800}
 .price-row .r span{display:block;font-size:0.7188rem;color:#ffd9cc;font-weight:700;margin-top:2px}
+/* v198 — 가격 카드 안 포인트 규칙·수수료 20,000원 단일 표기(게스트 결제 전 노출) */
+.price-rule198{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.price-rule198 p{margin:0;font-size:0.8125rem;line-height:1.55;color:#f2f8ff;font-weight:600;word-break:keep-all}
+.price-rule198 p+p{margin-top:5px}
+.price-rule198 b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#fff;color:#1b64da;font-size:0.75rem;font-weight:800}
+.book-rule198{margin:10px 2px 0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:0.8125rem;line-height:1.55;color:var(--ink-2,#475569);font-weight:600;word-break:keep-all}
+.book-rule198 b{display:inline-block;margin-right:5px;color:var(--blue-d,#1b64da);font-weight:800}
 .legal{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
 .legal p{font-size:0.78125rem;line-height:1.72;color:var(--faint);margin:0 0 7px;word-break:keep-all}
 .legal b{color:var(--sub)}
@@ -574,9 +581,9 @@ html[data-font-scale="lg"] .hello h1{font-size:30px}
 .search:focus-within{border-color:var(--blue)}
 .search svg{width:20px;height:20px;color:var(--faint);flex:none}
 .search input{flex:1;border:0;outline:0;background:none;font-size:0.9688rem;min-width:0;min-height:52px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;
-  /* v189 — 마지막 칩이 잘릴 때 오른쪽 24px 페이드로 스크롤 가능함을 표시 */
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}
+/* v198 — 분야 필터 칩 검은 띠 가림 해소: 스크롤 페이드(mask-image) 제거(칩이 마스크로 덮여 보이지 않던 문제) */
+.chips:not(.inline):not(.region-chips){padding-right:26px}
 .chips::-webkit-scrollbar{display:none}
 .chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .consent-row{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -1297,6 +1304,8 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .consult-review-notice p{margin:5px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
 /* v192 — 찾기 지역 칩: 360·390px 아주 크게에서도 잘리지 않고 모두 보이게 줄바꿈 허용 */
 .chips.region-chips{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+/* v198 — 찾기 분야 필터 칩: 아주 크게에서도 잘리지 않게 줄바꿈 허용(기본/아주 크게 모두 전체 노출) */
+.chips.cond-chips{flex-wrap:wrap;overflow-x:visible;padding-right:20px}
 /* 상담 맥락 칩 — 맥락 해제·문구 넣기 버튼 묶음 */
 .inq-context .inq-ctx-acts{display:flex;flex:none;flex-direction:column;align-items:stretch;gap:2px}
 .inq-context .inq-ctx-acts button{min-height:40px;padding:6px 8px}
@@ -2393,6 +2402,7 @@ const FAQ = [
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
   { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(회차권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '회당 90,000원에 수수료가 포함돼 있나요?', a: '네. 회당 90,000원(VAT 포함)에는 선생님 지급 70,000원과 똑똑쌤 수수료 20,000원이 포함돼 있어요. 고객이 따로 더 내는 비용은 없고, 10회 이용권도 회당 90,000원으로 같아요.' },
   { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 회차권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
@@ -5588,7 +5598,7 @@ function html(ctx) {
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
-  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '회당 90,000원에 수수료가 포함돼 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
@@ -5795,6 +5805,11 @@ function html(ctx) {
             <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
+        </div>
+        <!-- v198 — 비로그인 게스트도 결제 전에 바로 보이도록 포인트 규칙·수수료 20,000원 단일 표기를 가격 카드에 항상 노출 -->
+        <div class="price-rule198" id="homeRules198">
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
+          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</p>
         </div>
       </div>
     </div>
@@ -6286,7 +6301,7 @@ function html(ctx) {
     ${suggestHtml}
     <div style="height:14px"></div>
     <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="chips cond-chips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
@@ -6567,7 +6582,9 @@ function html(ctx, id) {
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
-        ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주 시 ${won(BRAND.reward)}P`)}
+        ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
+        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립일로부터 12개월 유효')}
+        ${row('수수료', '회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함')}
         ${row('취소·환불', REFUND_FULL)}
       </div>
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
@@ -6840,7 +6857,7 @@ function sumRowsHTML(plan, coupon) {
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
     + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
@@ -7010,6 +7027,7 @@ function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</p>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${couponChipsHTML(ctx, b, plan)}
         </div>
@@ -7044,6 +7062,7 @@ function html(ctx) {
       <h3>무엇을 예약할까요?</h3>
       <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
+      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</p>
     </div>
     <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
@@ -7879,6 +7898,7 @@ function html(ctx) {
         <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
+      <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
       <div class="faq" id="faqList">
         ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
         <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
@@ -7961,6 +7981,8 @@ function mount(el, ctx) {
     });
     const empty = el.querySelector('#faqEmpty');
     if (empty) empty.hidden = shown > 0;
+    const rst = el.querySelector('#faqResetRow198');
+    if (rst) rst.hidden = !(tokens.length || cat !== '전체');
   };
   applyFaqFilter();
   el.addEventListener('input', (e) => {
@@ -8034,6 +8056,13 @@ function mount(el, ctx) {
         c.done = false; ctx.save(); ctx.rerender();
       }
       return;
+    }
+    const faqResetB = e.target.closest('[data-faq-reset198]');
+    if (faqResetB) {
+      /* v198 — FAQ 검색어·분류 초기화 버튼: 입력창·목록·분류 칩을 한 번에 되돌린다 */
+      if (ctx.state.find) ctx.state.find.faqQ = '';
+      ctx.state.faqCat = '전체';
+      ctx.save(); ctx.rerender(); return;
     }
     const fcatB = e.target.closest('[data-faq-cat]');
     if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }
@@ -8990,8 +9019,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v197';
-  } catch (_) { return 'v197'; }
+    return (m && m.getAttribute('content')) || 'v198';
+  } catch (_) { return 'v198'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9472,7 +9501,7 @@ function reduceMotion() {
 function isBot() { try { return !!navigator.webdriver; } catch (_) { return false; } }
 
 /* ---------- 1) 인트로 (v158 runIntro 이식) ---------- */
-function runIntro() {
+function runIntro(onDone) {
   const el = document.getElementById('intro');
   if (!el) return false;
   const force = qs('intro') === '1' || qs('intro') === 'yes';
@@ -9490,7 +9519,8 @@ function runIntro() {
     done = true;
     if (timer) { clearTimeout(timer); timer = null; }
     el.classList.add('is-done');
-    setTimeout(() => { try { el.hidden = true; } catch (_) {} }, 340);
+    /* v198 — 스플래시 페이드가 끝나고 완전히 사라진 뒤에 시작 게이트를 연다(스플래시·게이트 겹침 방지) */
+    setTimeout(() => { try { el.hidden = true; } catch (_) {} try { if (typeof onDone === 'function') onDone(); } catch (_) {} }, 340);
   };
   timer = setTimeout(finish, 2100);
   try {
@@ -10752,6 +10782,9 @@ function render() {
     /* v191 — 검색어 맥락(contextQ)은 상세의 '상담 문의하기'로 들어온 1회만 유지한다 */
     if (state._consultKeepQ) state._consultKeepQ = false;
     else if (state.consult && state.consult.contextQ) { state.consult.contextQ = ''; ctx.save(); }
+    /* v198 — FAQ 검색어·분류는 다른 화면에 다녀오면 비운다(재진입 시 이전 검색어 잔존 해소) */
+    if (state.find && state.find.faqQ) { state.find.faqQ = ''; ctx.save(); }
+    if (state.faqCat && state.faqCat !== '전체') { state.faqCat = '전체'; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -11056,9 +11089,10 @@ window.addEventListener('popstate', () => {
 });
 Gate.initGate(ctx);
 render();
-Gate.runIntro();
 const kakaoBoot = Gate.handleKakaoRedirect(ctx);
-if (!kakaoBoot) Gate.maybeShowGate(ctx);
+/* v198 — 스플래시가 완전히 사라진 뒤 게이트를 연다(겹침 0) */
+const introPlayed = Gate.runIntro(() => { if (!kakaoBoot) Gate.maybeShowGate(ctx); });
+if (!kakaoBoot && !introPlayed) Gate.maybeShowGate(ctx);
 const payHandled = handlePayReturn();
 if (payHandled && !location.hash) location.hash = '#/home';
 if (!payHandled) handlePayBack();
@@ -11091,7 +11125,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v197',
+  version: 'v198',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
