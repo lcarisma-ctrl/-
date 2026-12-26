@@ -24,6 +24,22 @@ BAR = '''<style id="demo156Style">
 body{padding-top:var(--dm156-h,54px)!important}
 .app-header{top:calc(var(--dm156-h,54px) - 2px)!important}
 html{scroll-padding-top:calc(var(--dm156-h,54px) + 80px)!important}
+/* v206 — 시연 바가 있는 만큼 시트·모달을 바 아래에 띄운다(설정 모달 제목·닫기 버튼이 바에 가리지 않게) */
+body .sheet-backdrop.is-open .sheet{max-height:calc(100dvh - var(--dm156-h,54px) - 14px)!important;bottom:0!important}
+/* v206 — 토스트도 시연 바 아래에서 띄운다(시트·로그인 시트 열림 상태 포함) */
+body.sheet-open .toast{top:calc(var(--dm156-h,54px) + 14px)!important}
+body.auth64-open .toast{top:calc(var(--dm156-h,54px) + 14px)!important;bottom:auto!important}
+body.bookflow101:not(.sheet-open) .toast{top:calc(var(--dm156-h,54px) + 12px)!important}
+/* v206 — 시연 바 글자 크기도 3단계에 맞춰 소폭 연동(1.0 → 1.08 → 1.15) */
+html[data-textsize="lg"] #demo156Bar{font-size:12.4px}
+html[data-textsize="xl"] #demo156Bar{font-size:13.2px}
+html[data-textsize="lg"] #demo156Bar button{font-size:12.4px}
+html[data-textsize="xl"] #demo156Bar button{font-size:13.2px}
+html[data-textsize="lg"] #demo156Bar .dm156-note{font-size:11.9px}
+html[data-textsize="xl"] #demo156Bar .dm156-note{font-size:12.7px}
+/* v206 — 관리자 상세 제목 바(a104-bar)는 시연 바 + 머리말 아래에 붙인다 · 스크롤 여백도 시연 바 포함 */
+body .a104-bar{top:calc(var(--dm156-h,54px) - 2px + var(--hdr206,56px))!important}
+html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!important}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">
   <span class="dm156-badge">시연용 미리보기 · 실결제/실발송 차단</span>

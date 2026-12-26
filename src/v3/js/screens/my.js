@@ -8,8 +8,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v205';
-  } catch (_) { return 'v205'; }
+    return (m && m.getAttribute('content')) || 'v206';
+  } catch (_) { return 'v206'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -194,7 +194,9 @@ export function mount(host, ctx) {
       const v = ctx.setFontScale(fsBtn.dataset.fs);
       host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
       const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[0]).label;
-      ctx.toast(`글자 크기를 '${label}'(으)로 바꿨어요. 마이 > 글자 크기에서 언제든 되돌릴 수 있어요`);
+      /* v206 — 토스트를 짧게: 아주 크게에서 로그인·상담 버튼을 가리지 않고 한 줄에 들어오게 */
+      const josa = (label.charCodeAt(label.length - 1) - 0xAC00) % 28 ? '으로' : '로';
+      ctx.toast(`글자 크기를 '${label}'${josa} 바꿨어요`);
       ctx.rerender();
       return;
     }

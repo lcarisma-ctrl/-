@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v205">
+<meta name="app-version" content="v206">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -1740,7 +1740,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v205</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v206</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -2854,6 +2854,29 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 .admin-doc-pv-box205[hidden]{display:none}
 .admin-doc-pv-box205 b{display:block;font-size:var(--fs-13h);color:var(--ink-title);margin-bottom:4px}
 .admin-doc-pv-box205 .pv-ex205{display:inline-block;font-size:var(--fs-11);font-weight:800;color:var(--ink-link);background:#fff;border:1px solid var(--line-blue);border-radius:6px;padding:2px 7px;margin-bottom:6px}
+</style>
+        <style id="v206Style">
+/* v206 — 뮤즈 05:00(id 694) 디자인·글자 크기: 고정 레이어 가림 4곳 · 찾기 검증 칩 · 그래프 축 라벨 · 빈값 안내 */
+/* ① 관리자 상세(전체 현황·접수 등) 제목 바가 머리말에 가려지지 않게 머리말 높이(--hdr206)만큼 아래에 붙인다 */
+html{--hdr206:56px}
+.a104-bar{top:var(--hdr206)!important}
+/* ② 아주 크게: 상·하단 안전 여백 — 제목 바·마지막 내용이 탭바나 머리말에 잘리지 않게 스크롤 여유를 둔다 */
+html{scroll-padding-top:calc(var(--hdr206) + 76px);scroll-padding-bottom:124px}
+html[data-textsize="lg"] .app{padding-bottom:118px}
+html[data-textsize="xl"] .app{padding-bottom:136px}
+html[data-textsize="xl"] .a104-body{padding-bottom:28px}
+/* ③ 심사 상세 모달(appSheet) 아주 크게: 고정 하단 버튼 3개를 한 줄로 두어 본문(접수기한 줄)이 가리지 않게 + 본문 하단 패딩 */
+html[data-textsize="xl"] #appSheetFoot > div{flex-direction:row}
+html[data-textsize="xl"] #appSheetFoot .btn{min-width:0;padding-left:8px;padding-right:8px;font-size:min(0.9375rem,15px);white-space:nowrap}
+html[data-textsize="xl"] #appSheetFoot .fine{font-size:var(--fs-11);line-height:1.4;margin-top:4px!important}
+#appSheetBody{padding-bottom:calc(26px + 14px)}
+/* ④ 데모 기록 그래프 축 라벨을 글자 크기에 소폭 연동(1.0 → 1.08 → 1.15) */
+html[data-textsize="lg"] .jr190-svg text{font-size:8.6px}
+html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
+/* ⑤ 찾기 카드 '서류·경력 검증 중' 칩 한 줄 유지(2줄 깨짐 0) */
+.t-verify169{white-space:nowrap}
+/* ⑥ 기록 한눈에 보기 빈값(—) 다음 행동 안내 */
+.jr190-dir.jr190-empty206{color:var(--blue-d,#1B64DA);font-style:normal}
 </style>
         <section class="sec mt-20" id="adminVerifySec" aria-label="심사 대기">
                 <div class="sec-head mb-10">
@@ -5187,7 +5210,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v205 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v206 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5448,7 +5471,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v205', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v206', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5526,7 +5549,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v205'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v206'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -15510,7 +15533,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '<div class="t-head">' +
             '<p class="t-name">' + esc(t.name) + (t.demoReviewing169 ? ' <span class="lic">프로필 심사 중</span>' : (teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + profileTagHtml116(t))) + '</p>' +
             '<p class="t-meta">' + metaLine + '</p>' +
-            (t.demoReviewing169 ? '<p class="t-region t-verify169">' + icon('shield-check') + '<span>서류·경력 검증 중 · 보험 가입 준비 중</span></p>' : '') +
+            (t.demoReviewing169 ? '<p class="t-region t-verify169">' + icon('shield-check') + '<span>서류·경력 검증 중</span></p>' : '') +
             '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span>' +
               (km != null ? '<span class="t-dist" data-dist="' + km + '">' + fmtKm(km) + '</span>' : '') + '</p>' +
           '</div>' +
@@ -15520,7 +15543,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         '<div class="t94-foot">' +
           '<span class="t94-price"><small>1회 60분</small><b>' + won(TT_FEES.get('consumerUnit', 90000)) + '</b></span>' +
           (t.demoReviewing169
-            ? '<span class="t94-now">' + icon('clock') + '프로필 심사 중 · 상담 문의 가능</span>'
+            ? '<span class="t94-now">' + icon('clock') + '상담 문의 가능</span>'
             : (slot
             ? '<span class="t94-now">' + icon('clock') + slotLabel90(slot, false) + ((TtModel.isVerified(t, 'license') && bookGateOpen155()) ? ' 예약 가능' : ' 상담 신청 가능') + '</span>'
             : '<span class="t94-now is-none">' + icon('calendar') + '3일 안 빈 시간 없음</span>')) +
@@ -19466,7 +19489,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v205';
+  var SEED_VERSION186 = 'v206';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -19819,13 +19842,13 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     var baseLabel = rec.lastVisitIso ? (TtModel.fmt.dateShort(rec.lastVisitIso) + ' 기준') : '기록 전';
     var painCell = pain.first != null
       ? '<b>' + pain.first + '→' + pain.last + '<small>/10</small></b><em class="jr190-dir ' + (pain.tone === 'good' ? 'is-good' : (pain.tone === 'watch' ? 'is-watch' : '')) + '">' + esc(pain.label || '변화 없음') + '</em>'
-      : '<b>—</b><em class="jr190-dir">기록 전</em>';
+      : '<b>—</b><em class="jr190-dir jr190-empty206">첫 평가 후 채워져요</em>';
     var fnCell = fn.first != null
       ? '<b>' + fn.first + '→' + fn.last + '<small>/10</small></b><em class="jr190-dir ' + (fn.delta > 0 ? 'is-good' : (fn.delta < 0 ? 'is-watch' : '')) + '">' + esc(fn.labelDir || '변화 없음') + '</em>'
-      : '<b>—</b><em class="jr190-dir">기록 전</em>';
+      : '<b>—</b><em class="jr190-dir jr190-empty206">첫 평가 후 채워져요</em>';
     var goalCell = rec.goalPct != null
       ? '<b>' + rec.goalPct + '<small>%</small></b><em class="jr190-dir">' + esc(baseLabel) + '</em>'
-      : '<b>—</b><em class="jr190-dir">목표 없음</em>';
+      : '<b>—</b><em class="jr190-dir jr190-empty206">첫 평가 후 채워져요</em>';
     html += '<div class="jr190-kpis" id="jr190Kpis" role="group" aria-label="변화 요약">' +
       '<div class="jr190-kpi" data-kpi="pain"><span>통증</span>' + painCell + '</div>' +
       '<div class="jr190-kpi" data-kpi="fn"><span>' + esc(fn.label || '균형·보행') + '</span>' + fnCell + '</div>' +
@@ -21607,7 +21630,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v205', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v206', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21621,7 +21644,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v205', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v206', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -43937,7 +43960,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v205';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v206';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -46718,6 +46741,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     e.preventDefault();
     try { apply(p); } catch (x) {}
   }, true);
+})();
+</script>
+<script id="v206Script">
+/* v206 — 관리자 상세 제목 바(a104-bar)가 머리말에 가리지 않게 머리말 실제 높이를 --hdr206 으로 반영 */
+(function () {
+  'use strict';
+  function syncHdr206() {
+    try {
+      var h = document.getElementById('appHeader');
+      if (!h) return;
+      var r = h.getBoundingClientRect();
+      if (r.height > 0) document.documentElement.style.setProperty('--hdr206', Math.round(r.height) + 'px');
+    } catch (e) {}
+  }
+  try {
+    syncHdr206();
+    window.addEventListener('resize', syncHdr206);
+    window.addEventListener('load', syncHdr206);
+    if (window.ResizeObserver) { var hd = document.getElementById('appHeader'); if (hd) new ResizeObserver(syncHdr206).observe(hd); }
+    setTimeout(syncHdr206, 300); setTimeout(syncHdr206, 1200);
+    try { new MutationObserver(syncHdr206).observe(document.documentElement, { attributes: true, attributeFilter: ['data-textsize', 'class'] }); } catch (e2) {}
+  } catch (e) {}
 })();
 </script>
 </body>

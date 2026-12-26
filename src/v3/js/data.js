@@ -236,7 +236,7 @@ export function partnerMatchBasis(p, q, cond) {
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
 export const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
 /* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
-export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 검증 · 배상책임보험 가입');
+export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중' : '면허 검증 · 배상책임보험 가입');
 export const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
 /* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */

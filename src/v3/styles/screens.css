@@ -947,3 +947,19 @@ html[data-font-scale="lg"] .inq-autofill203{flex-wrap:wrap}
 .share-pill.is-locked{background:var(--m-bg);border-style:dashed;color:var(--sub)}
 .share-pill.is-locked svg{width:15px;height:15px;color:var(--sub)}
 .share-pill .sp-need203{margin-left:3px;padding-left:6px;border-left:1px solid var(--line2);font-size:.7rem;font-weight:800;color:var(--blue-d);white-space:nowrap;letter-spacing:-.01em}
+
+/* ==========================================================================
+   v206 — 뮤즈 05:00(id 694) 디자인·글자 크기: 아주 크게 고정 레이어 가림 해소
+   ========================================================================== */
+/* ① 선생님 상세: 아주 크게·짧은 화면에서 고정 CTA가 상세 가격 3칸 하단 라벨을 덮지 않게
+      사진 높이를 줄이고, 스크롤 끝 여백을 CTA 높이(약 77px) + 여유만큼 더 둔다 */
+html[data-font-scale="lg"] .app.no-tabbar .app__scroll{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-height:680px){
+  html[data-font-scale="lg"] .detail-photo .avabox{height:300px}
+}
+/* ② 마이: 아주 크게 토스트는 머리말 띠 안쪽(상단 안전 영역)에 — 로그인·상담 버튼 가림 0 */
+html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:calc(env(safe-area-inset-top,0px) + 6px);font-size:min(0.875rem,15px);line-height:1.38;padding:8px 14px;width:max-content;max-width:calc(100% - 24px)}
+/* 크게(md) 토스트: 글자 상한 15px — 좁은 화면에서 한 줄로 들어와 상담 버튼을 가리지 않게 */
+html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;width:max-content;max-width:calc(100% - 28px)}
+/* ③ 찾기 카드 '서류·경력 검증 중' 칩 한 줄 유지(2줄 깨짐 0) */
+.tcard .verify{white-space:nowrap}
