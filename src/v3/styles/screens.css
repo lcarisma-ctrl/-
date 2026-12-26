@@ -108,6 +108,13 @@ html[data-font-scale="lg"] .hello h1{font-size:30px}
 .price-row .r{text-align:right;flex:none}
 .price-row .r b{display:block;font-size:1.0625rem;font-weight:800}
 .price-row .r span{display:block;font-size:0.7188rem;color:#ffd9cc;font-weight:700;margin-top:2px}
+/* v198 — 가격 카드 안 포인트 규칙·수수료 20,000원 단일 표기(게스트 결제 전 노출) */
+.price-rule198{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.price-rule198 p{margin:0;font-size:0.8125rem;line-height:1.55;color:#f2f8ff;font-weight:600;word-break:keep-all}
+.price-rule198 p+p{margin-top:5px}
+.price-rule198 b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#fff;color:#1b64da;font-size:0.75rem;font-weight:800}
+.book-rule198{margin:10px 2px 0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:0.8125rem;line-height:1.55;color:var(--ink-2,#475569);font-weight:600;word-break:keep-all}
+.book-rule198 b{display:inline-block;margin-right:5px;color:var(--blue-d,#1b64da);font-weight:800}
 .legal{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}
 .legal p{font-size:0.78125rem;line-height:1.72;color:var(--faint);margin:0 0 7px;word-break:keep-all}
 .legal b{color:var(--sub)}
@@ -118,9 +125,9 @@ html[data-font-scale="lg"] .hello h1{font-size:30px}
 .search:focus-within{border-color:var(--blue)}
 .search svg{width:20px;height:20px;color:var(--faint);flex:none}
 .search input{flex:1;border:0;outline:0;background:none;font-size:0.9688rem;min-width:0;min-height:52px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none;
-  /* v189 — 마지막 칩이 잘릴 때 오른쪽 24px 페이드로 스크롤 가능함을 표시 */
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}
+/* v198 — 분야 필터 칩 검은 띠 가림 해소: 스크롤 페이드(mask-image) 제거(칩이 마스크로 덮여 보이지 않던 문제) */
+.chips:not(.inline):not(.region-chips){padding-right:26px}
 .chips::-webkit-scrollbar{display:none}
 .chips.inline{padding:0;margin:0;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .consent-row{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -841,6 +848,8 @@ html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacin
 .consult-review-notice p{margin:5px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6}
 /* v192 — 찾기 지역 칩: 360·390px 아주 크게에서도 잘리지 않고 모두 보이게 줄바꿈 허용 */
 .chips.region-chips{flex-wrap:wrap;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+/* v198 — 찾기 분야 필터 칩: 아주 크게에서도 잘리지 않게 줄바꿈 허용(기본/아주 크게 모두 전체 노출) */
+.chips.cond-chips{flex-wrap:wrap;overflow-x:visible;padding-right:20px}
 /* 상담 맥락 칩 — 맥락 해제·문구 넣기 버튼 묶음 */
 .inq-context .inq-ctx-acts{display:flex;flex:none;flex-direction:column;align-items:stretch;gap:2px}
 .inq-context .inq-ctx-acts button{min-height:40px;padding:6px 8px}

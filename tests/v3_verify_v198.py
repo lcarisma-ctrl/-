@@ -1,0 +1,1553 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""똑똑쌤 v198 검증 — 뮤즈 05:00 재검증(626) 잔여 3건 + 제미나이(627) + v193 회귀.
+
+v198 수용 기준(신규 + 옛 localStorage v188·v192 3시나리오)
+1. 관리자 정산 헤더 === 본문 === 상세 「10건 · 700,000원」 (옛 시드 마이그레이션 포함)
+2. 고객 홈·회차권 상세(계정 시트)·내 정보에 「서울 강남구 대치동」 0건 (일산동구/파주 예시로 통일)
+3. 원장 월 필터 전체/12월/11월/10월 칩 항상 노출 · 12월 클릭 시 유료 2건·140,000원(명세서 12월과 일치)
+4. 10월 월 요약 다음 지급일 「지급 완료」(「-」 해소) · 12월 「2026.12.31」 — 상세와 같은 출처
+5. v193 회귀(요금·이용 규칙·재평가 D-day·공휴일 라벨·포인트 0P·회차 8·회사 일괄 가입) · 콘솔·페이지 오류 0
+
+수용 기준
+1. 상세→상담 진입 시 기존 문의 본문 유지(무경고 덮어쓰기 0) + 상단 맥락 칩(검색어: … · 맥락 해제) + 문구 넣기(교체 전 확인 모달)
+2. '가족이 대신 신청' 토글 ON → 신청자(보호자) 관계·방문 대상자(성함·연령대·거주 지역) 분리 필드 + 본인 동의 확인(*) 체크(필수) · OFF는 기존 제출 무영향
+3. 데모 선생님 환자 상세 보호자 관계·예시 연락처 + 1탭 전화(tel:) · 리포트 본문 시트 열기 + 공유 대상 선택(본인 / 보호자 / 본인·보호자 함께) 후 복사·공유 안내
+4. FAQ에서 보호자 · 동석 · 신원 · 리포트 검색 시 각각 1건 이상 매칭
+5. 360×640 · 390×844 × 기본/크게/아주 크게에서 알림 설정 '완료' 버튼 · 찾기 지역 칩 · 상담 카카오 버튼 가림/잘림 0
+6. 상담 폼 필수 * 표시 · 긴급 119 tel: 링크 · 고객센터 031-919-8577 tel: 링크
+7. v191 검색어 46개 동의어 · v190 SSOT · 정책 3종 · 배상책임보험 회사 일괄 가입(확인서 0건) 회귀 없음 · 콘솔·페이지 오류 0
+"""
+import asyncio, json, os, subprocess, sys, urllib.request
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8914
+BASE = f'http://127.0.0.1:{PORT}/'
+API = 'https://49-247-132-133.sslip.io'
+syslibs = '/workspace/work/ttokttok-next/qa/syslibs/usr/lib/x86_64-linux-gnu'
+if os.path.isdir(syslibs):
+    os.environ['LD_LIBRARY_PATH'] = syslibs + ':' + os.environ.get('LD_LIBRARY_PATH', '')
+from playwright.async_api import async_playwright
+
+WD_FALSE = "Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true });"
+
+results = []
+def chk(name, cond, detail=''):
+    results.append((name, bool(cond), detail))
+    print(('PASS ' if cond else 'FAIL ') + name + (' — ' + str(detail)[:300] if detail and not cond else ''))
+
+MOCK_BODY = json.dumps({'ok': True, 'items': [], 'messages': [], 'records': [], 'summary': {'count': 0, 'avgStars': 0}, 'id': 'inq-v193-test'})
+
+SYN_TERMS = ['회전근개', '오십견', '유착성관절낭염', '어깨충돌', '석회성건염',
+             '허리디스크', '목디스크', '디스크', '협착', '척추측만', '측만증', '허리통증', '목통증',
+             '무릎수술', '인공관절', '전방십자인대', 'ACL', '십자인대', '반월상연골', '후방십자인대', 'PCL',
+             '족저근막염', '발목염좌', '발목', '아킬레스', '아킬레스건',
+             '테니스엘보', '골프엘보', '엘보', '손목터널', '손목',
+             '고관절', '골절', '고관절수술',
+             '스포츠재활', '도수치료', '거북목', '자세교정', '체형교정', '재활운동']
+OLD_SUGGEST6 = ['회전근개', '무릎수술', '허리디스크', '어깨', '무릎', '뇌졸중', '보행']
+
+async def new_ctx(browser, w=390, h=844, textsize=None, seed=None):
+    ctx = await browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='ko-KR', timezone_id='Asia/Seoul')
+    init = WD_FALSE
+    if textsize and textsize != 'sm':
+        init += f"try{{localStorage.setItem('ttokttok.fontScale','{textsize}');}}catch(e){{}}"
+    if seed:
+        for k, v in seed.items():
+            init += f"try{{localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v, ensure_ascii=False))});}}catch(e){{}}"
+    await ctx.add_init_script(init)
+    return ctx
+
+async def new_page(ctx, posts=None):
+    pg = await ctx.new_page()
+    errs = []
+    pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
+    pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
+    async def handler(route):
+        if route.request.method == 'POST' and posts is not None:
+            try:
+                posts.append(route.request.post_data)
+            except Exception:
+                pass
+        await route.fulfill(status=200, content_type='application/json', body=MOCK_BODY)
+    await pg.route(API + '/**', handler)
+    return pg, errs
+
+async def set_find_q(pg, term):
+    await pg.evaluate("(t) => { const q = document.getElementById('findQ'); if (!q) return; q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); }", term)
+
+
+async def main():
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    await asyncio.sleep(1)
+    all_errs = []
+    try:
+        # ── 0. 빌드 산출물 HTTP 200 · content="v198" ───────────────────────
+        for f in ('index.html', 'ops.html', 'demo.html'):
+            try:
+                with urllib.request.urlopen(BASE + f, timeout=10) as r:
+                    body = r.read().decode('utf-8', 'ignore')
+                    chk(f'0 HTTP 200 · {f} · meta v198', r.status == 200 and '<meta name="app-version" content="v198">' in body, r.status)
+            except Exception as e:
+                chk(f'0 HTTP 200 · {f}', False, e)
+
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(args=['--no-sandbox'])
+
+            # ── 1. index.html(v3 환자 앱) v198 부팅 · 오류 0 ───────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1400)
+            v = await pg.evaluate("() => (window.__ttokttok && window.__ttokttok.version) || ''")
+            chk('1 index.html 부팅 · version v198 · 페이지 오류 0', v == 'v198' and not errs, [v, errs[:2]])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 2. v191 회귀 — 검색어 46개 전수 + 0건 화면 ────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            terms = SYN_TERMS + OLD_SUGGEST6
+            term_res = {}
+            for t in terms:
+                await set_find_q(pg, t)
+                await pg.wait_for_timeout(220)
+                r = await pg.evaluate("""() => {
+                  const l = document.getElementById('teacherList');
+                  return { n: l ? l.querySelectorAll('.tcard').length : 0,
+                    z: document.querySelectorAll('#findZeroSugg [data-sugg]').length,
+                    clear: !!document.querySelector('[data-act="clearq"]') };
+                }""")
+                term_res[t] = r
+            miss = [t for t in terms if not (term_res[t]['n'] >= 1 or (term_res[t]['z'] == 3 and term_res[t]['clear']))]
+            chk('2 v191 회귀 — 검색어 46개 전수 결과 1건 이상(또는 0건 제안 칩 3+검색어 초기화)', len(miss) == 0, [(t, term_res[t]) for t in miss[:5]])
+            chk('2b 찾기 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 3. FAQ 4종 — 보호자·동석·신원·리포트 ─────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            faq_hits = {}
+            for term in ['보호자', '동석', '신원', '리포트']:
+                await pg.evaluate("(t) => { const q = document.getElementById('faqQ'); q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); }", term)
+                await pg.wait_for_timeout(260)
+                faq_hits[term] = await pg.evaluate("""() => Array.from(document.querySelectorAll('#faqList details')).filter((x) => !x.hidden).map((x) => (x.querySelector('summary')?.innerText || '').replace(/\\s+/g, ' ').trim())""")
+            chk('3 FAQ — 보호자 검색 ≥1 (가족·보호자 대신 신청)', len(faq_hits.get('보호자', [])) >= 1 and any('대신해 신청' in x or '보호자가' in x for x in faq_hits['보호자']), faq_hits.get('보호자'))
+            chk('3b FAQ — 동석 검색 ≥1 (방문 시 보호자 동석)', len(faq_hits.get('동석', [])) >= 1, faq_hits.get('동석'))
+            chk('3c FAQ — 신원 검색 ≥1 (방문 당일 선생님 신원 확인)', len(faq_hits.get('신원', [])) >= 1, faq_hits.get('신원'))
+            chk('3d FAQ — 리포트 검색 ≥1 (가족 리포트 수신·철회)', len(faq_hits.get('리포트', [])) >= 1, faq_hits.get('리포트'))
+            chk('3e FAQ 검색 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 4. 상세→상담 본문 유실 방지 + 맥락 칩 + 문구 넣기 ────────
+            ctx = await new_ctx(browser)
+            posts = []
+            pg, errs = await new_page(ctx, posts)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            CUSTOM = '어머니가 무릎 수술을 하셨는데 집에서 운동을 도와드리고 싶어요. 방문 가능 지역과 시간을 알고 싶습니다.'
+            await pg.evaluate("(t) => { const b = document.getElementById('inqBody'); b.value = t; b.dispatchEvent(new Event('input', { bubbles: true })); }", CUSTOM)
+            await pg.evaluate("() => { location.hash = '#/find'; }")
+            await pg.wait_for_timeout(700)
+            await set_find_q(pg, '전방십자인대')
+            await pg.wait_for_timeout(350)
+            await pg.evaluate("() => document.querySelector('#teacherList .tcard').click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#fixed [data-act=\"consult\"]').click()")
+            await pg.wait_for_timeout(700)
+            st = await pg.evaluate("""() => ({
+              body: document.getElementById('inqBody')?.value || '',
+              ctx: (document.getElementById('inqContext')?.innerText || '').replace(/\\s+/g, ' '),
+              fill: !!document.getElementById('inqCtxFill'),
+              clear: !!document.querySelector('[data-act="clear-teacher"]'),
+              fillTxt: document.getElementById('inqCtxFill')?.innerText.trim() || '' })""")
+            chk('4a 상세→상담 — 기존 문의 본문 유지(무경고 덮어쓰기 0)', st['body'] == CUSTOM, st['body'][:60])
+            chk('4b 상단 맥락 칩 — "검색어: 전방십자인대" · 맥락 해제 · 문구 넣기 버튼', '검색어: 전방십자인대' in st['ctx'] and st['clear'] and st['fill'] and st['fillTxt'] == '문구 넣기', st)
+            await pg.evaluate("() => document.getElementById('inqCtxFill').click()")
+            await pg.wait_for_timeout(450)
+            dlg = await pg.evaluate("""() => ({ open: document.getElementById('sheetWrap').classList.contains('on'),
+              title: document.getElementById('sheetTitle').textContent,
+              old: document.getElementById('inqCtxOldBody')?.textContent || '',
+              neu: document.getElementById('inqCtxNewBody')?.textContent || '' })""")
+            chk('4c 문구 넣기 → 교체 전 확인 모달(기존 본문·검색어 문구 나란히)', dlg['open'] and '문의 내용을 바꿀까요' in dlg['title'] and dlg['old'] == CUSTOM and dlg['neu'] == '[전방십자인대] 수술 후 회복 운동 상담을 원해요.', dlg)
+            await pg.evaluate("() => document.getElementById('inqCtxKeep').click()")
+            await pg.wait_for_timeout(500)
+            keep = await pg.evaluate("() => document.getElementById('inqBody').value")
+            chk('4d 그대로 두기 — 기존 본문 유지', keep == CUSTOM, keep[:60])
+            # 보존한 본문 그대로 제출 — 전송 note에 본문 + [검색어 맥락]
+            await pg.evaluate("""() => {
+              const n = document.getElementById('inqName'); n.value = '김테스트'; n.dispatchEvent(new Event('input', { bubbles: true }));
+              const ph = document.getElementById('inqPhone'); ph.value = '010-1234-5678'; ph.dispatchEvent(new Event('input', { bubbles: true }));
+              document.getElementById('inqAgree').click();
+              document.getElementById('inqSubmit').click();
+            }""")
+            await pg.wait_for_timeout(700)
+            note1 = (json.loads(posts[-1]) if posts else {}).get('note') or ''
+            chk('4e 본문 보존 후 제출 — note에 기존 본문 + [검색어 맥락: 전방십자인대]', CUSTOM in note1 and '[검색어 맥락: 전방십자인대]' in note1, note1[:160])
+            # 문구로 바꾸기
+            await pg.evaluate("() => document.querySelector('[data-act=\"inqAgain\"]').click()")
+            await pg.wait_for_timeout(300)
+            await pg.evaluate("() => document.getElementById('inqCtxFill').click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => document.getElementById('inqCtxReplace').click()")
+            await pg.wait_for_timeout(500)
+            rep = await pg.evaluate("() => ({ body: document.getElementById('inqBody').value, fill: !!document.getElementById('inqCtxFill') })")
+            chk('4f 문구로 바꾸기 — 확인 후에만 검색어 문구로 교체되고 문구 넣기 버튼 사라짐', rep['body'] == '[전방십자인대] 수술 후 회복 운동 상담을 원해요.' and not rep['fill'], rep)
+            chk('4g 본문 보호 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 5. '가족이 대신 신청' 토글 ──────────────────────────────
+            ctx = await new_ctx(browser)
+            posts = []
+            pg, errs = await new_page(ctx, posts)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            off = await pg.evaluate("""() => ({ fields: !!document.getElementById('inqProxyFields'), checked: document.getElementById('inqProxyToggle')?.getAttribute('aria-checked'),
+              label: (document.querySelector('#fInqName label')?.innerText || '').replace(/\\s+/g, ' '), consent: !!document.getElementById('inqProxyConsent') })""")
+            chk('5a 기본(OFF) — 토글 OFF · 분리 필드 0 · 기존 이름/연락처 필드 그대로', off['fields'] is False and off['checked'] == 'false' and off['label'].startswith('이름') and not off['consent'], off)
+            await pg.evaluate("() => document.getElementById('inqProxyToggle').click()")
+            await pg.wait_for_timeout(500)
+            on = await pg.evaluate("""() => ({
+              checked: document.getElementById('inqProxyToggle').getAttribute('aria-checked'),
+              relation: Array.from(document.getElementById('inqRelation')?.options || []).map((o) => o.textContent),
+              ages: Array.from(document.getElementById('inqTargetAge')?.options || []).map((o) => o.textContent),
+              regions: Array.from(document.getElementById('inqTargetRegion')?.options || []).map((o) => o.textContent),
+              hasTarget: !!document.getElementById('inqTargetName'),
+              consent: (document.getElementById('inqProxyConsent')?.innerText || '').replace(/\\s+/g, ' '),
+              nameLabel: (document.querySelector('#fInqName label')?.innerText || '').replace(/\\s+/g, ' '),
+              phoneLabel: (document.querySelector('#fInqPhone label')?.innerText || '').replace(/\\s+/g, ' '),
+              req: document.querySelectorAll('#inqProxyFields [aria-required="true"]').length,
+              repeated: document.querySelectorAll('#inqProxyToggle').length })""")
+            chk('5b ON — 신청자(보호자) 성함/연락처·관계(자녀/배우자/형제·자매/기타) + 방문 대상자 성함·연령대·거주 지역 분리 필드',
+                on['checked'] == 'true' and on['hasTarget'] and on['relation'] == ['관계를 선택해 주세요', '자녀', '배우자', '형제·자매', '기타'] and
+                on['ages'] == ['선택해 주세요', '60대 미만', '60대', '70대', '80대 이상'] and
+                on['regions'] == ['선택해 주세요', '일산동구', '파주', '덕양구', '일산서구', '기타 지역'] and
+                on['nameLabel'].startswith('신청자(보호자) 성함') and on['phoneLabel'].startswith('신청자(보호자) 연락처'), on)
+            chk('5c 본인 동의 확인 체크박스(필수 *) — 문구 정확히', '* 방문 대상자 본인의 동의를 받았거나, 의사표시가 어려운 경우 법정대리인/보호자로서 신청함을 확인해요.' in on['consent'] and on['req'] >= 5, on['consent'])
+            await pg.evaluate("""() => {
+              const set = (id, v, ev) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event(ev || 'input', { bubbles: true })); };
+              set('inqName', '김보호'); set('inqPhone', '010-2222-3333'); set('inqBody', '어머니 대신 문의드립니다. 방문 가능 여부가 궁금해요.');
+              document.getElementById('inqAgree').click();
+            }""")
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => document.getElementById('inqSubmit').click()")
+            await pg.wait_for_timeout(400)
+            t1 = await pg.evaluate("() => ({ toast: document.getElementById('toast').textContent, done: document.getElementById('inqDone').hidden })")
+            chk('5d 대상자 정보 없이 제출 → 차단 안내', t1['done'] is True and '방문 대상자 정보를 확인해 주세요' in t1['toast'], t1)
+            await pg.evaluate("""() => {
+              const set = (id, v, ev) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event(ev || 'input', { bubbles: true })); };
+              set('inqRelation', '자녀', 'change'); set('inqTargetName', '김순자'); set('inqTargetAge', '70대', 'change'); set('inqTargetRegion', '파주', 'change');
+            }""")
+            await pg.wait_for_timeout(150)
+            await pg.evaluate("() => document.getElementById('inqSubmit').click()")
+            await pg.wait_for_timeout(400)
+            t2 = await pg.evaluate("() => ({ toast: document.getElementById('toast').textContent, done: document.getElementById('inqDone').hidden })")
+            chk('5e 본인 동의 확인 미체크 → 제출 차단', t2['done'] is True and '동의 확인이 필요해요' in t2['toast'], t2)
+            await pg.evaluate("() => document.getElementById('inqProxyConsent').click()")
+            await pg.wait_for_timeout(150)
+            await pg.evaluate("() => document.getElementById('inqSubmit').click()")
+            await pg.wait_for_timeout(800)
+            done2 = await pg.evaluate("() => document.getElementById('inqDone').hidden === false")
+            note2 = (json.loads(posts[-1]) if posts else {}).get('note') or ''
+            chk('5f 동의 확인 후 제출 — note에 [가족이 대신 신청 · 신청자 보호자(자녀) · 방문 대상자 김순자(70대 · 파주) · 본인 동의 확인] + 대신 신청 본문',
+                done2 and '[가족이 대신 신청 · 신청자 보호자(자녀) · 방문 대상자 김순자(70대 · 파주) · 본인 동의 확인]' in note2 and '어머니 대신 문의드립니다' in note2, note2[:200])
+            chk('5g 대신 신청 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 6. v3 보호자 리포트 — 공유 대상 선택 + 본문 미리보기 ────
+            seed = {
+                'ttokttok_auth_session_v1': {'token': 'tok-test', 'provider': 'otp', 'phone': '01012345678', 'trust_until': 4102444800},
+                'ttokttok_signup_v1': {'phone': '01012345678', 'role': 'customer', 'name': '김테스트', 'at': '2026-12-26T00:00:00.000Z'},
+                'ttokttok_v3_state_v1': {'bookings': [{'id': 'b1', 'status': 'completed', 'dateIso': '2026-12-20', 'planId': 'once', 'partnerId': 'B', 'time': '10:00'}],
+                                         'passes': [{'id': 'p1', 'status': 'active', 'total': 10, 'remaining': 6, 'name': '10회 이용권', 'amount': 900000}],
+                                         'tools': {'fall': '낮음', 'chair': '18회'},
+                                         'selfLogs': {'2026-12-20': {'discomfort': 4, 'motion': 'normal'}}},
+            }
+            ctx = await new_ctx(browser, seed=seed)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/my', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1400)
+            await pg.evaluate("() => document.querySelector('[data-act=\"share\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            rp = await pg.evaluate("""() => ({
+              title: document.getElementById('sheetTitle')?.textContent || '',
+              targets: Array.from(document.querySelectorAll('#recTargetSeg [data-rec-target]')).map((b) => [b.innerText.trim(), b.getAttribute('aria-pressed')]),
+              preview: (document.getElementById('recReportPreview')?.innerText || '').replace(/\\s+/g, ' '),
+              guide: document.getElementById('recShareGuide')?.innerText || '',
+              btn: document.getElementById('recShareBtn')?.innerText || '' })""")
+            chk('6a v3 보호자 리포트 — 공유 대상 3택(본인/보호자/본인·보호자 함께) · 리포트 본문 미리보기 · 공유 안내(기본 보호자)',
+                rp['title'] == '보호자 리포트' and [x[0] for x in rp['targets']] == ['본인', '보호자', '본인·보호자 함께'] and
+                rp['targets'][1][1] == 'true' and '리포트 본문 미리보기' in rp['preview'] and '· 공유 대상: 보호자' in rp['preview'] and
+                '· 예약 1건 · 방문 완료 1건' in rp['preview'] and '공유 대상은 보호자' in rp['guide'] and '보호자 공유용 요약 복사하기' in rp['btn'], rp)
+            await pg.evaluate("() => document.querySelector('#recTargetSeg [data-rec-target=\"both\"]').click()")
+            await pg.wait_for_timeout(250)
+            rp2 = await pg.evaluate("""() => ({
+              preview: (document.getElementById('recReportPreview')?.innerText || '').replace(/\\s+/g, ' '),
+              guide: document.getElementById('recShareGuide')?.innerText || '',
+              btn: document.getElementById('recShareBtn')?.innerText || '',
+              pressed: Array.from(document.querySelectorAll('#recTargetSeg [data-rec-target]')).map((b) => b.getAttribute('aria-pressed')),
+              state: window.__ttokttok.state.reportTarget })""")
+            chk('6b 공유 대상 "본인·보호자 함께" 선택 — 미리보기·안내·버튼 문구가 대상에 맞게 바뀐다',
+                rp2['pressed'] == ['false', 'false', 'true'] and '· 공유 대상: 본인·보호자 함께' in rp2['preview'] and '본인·보호자 함께' in rp2['guide'] and
+                '본인·보호자 함께 공유용 요약 복사하기' in rp2['btn'] and rp2['state'] == 'both', rp2)
+            await pg.evaluate("() => document.getElementById('recShareBtn').click()")
+            await pg.wait_for_timeout(400)
+            chk('6c 요약 복사 버튼 — 복사 안내 토스트', '본인·보호자 함께' in (await pg.evaluate("() => document.getElementById('toast').textContent")), await pg.evaluate("() => document.getElementById('toast').textContent"))
+            chk('6d 보호자 리포트 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 7. demo.html 선생님 — 보호자 연락 tel: + 리포트 본문 시트/공유 대상 ──
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("""() => { const b = [...document.querySelectorAll('.tabbtn')].find((x) => /환자|일지/.test(x.textContent)); if (b) b.click(); }""")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("""() => { const r = document.querySelector('#tpPatRows103 [data-pat]'); if (r) r.click(); }""")
+            await pg.wait_for_timeout(600)
+            ct = await pg.evaluate("""() => {
+              const c = document.querySelector('#tpPatPrep103 [data-prep187="contact"]');
+              const links = [...(c ? c.querySelectorAll('a[href^="tel:"]') : [])].map((a) => a.getAttribute('href'));
+              const g = c ? c.querySelector('[data-tp-call187-row="guardian"]') : null;
+              return { txt: (c?.innerText || '').replace(/\\s+/g, ' '), links,
+                gTxt: (g?.innerText || '').replace(/\\s+/g, ' '), gLinks: g ? [...g.querySelectorAll('a[href^="tel:"]')].map((a) => a.getAttribute('href')) : [] };
+            }""")
+            chk('7a 데모 선생님 환자 상세 — 보호자 관계·예시 번호 + 1탭 전화(tel:) 링크 (방문 전 확인 문구만 0)',
+                '보호자 김지연(자녀) · 010-0000-2001' in ct['gTxt'] and 'tel:01000002001' in ct['gLinks'] and '전화하기' in ct['gTxt'] and
+                'tel:01000001001' in ct['links'] and '방문 전 확인' not in ct['txt'], ct)
+            await pg.evaluate("() => document.getElementById('tpPatReport192').click()")
+            await pg.wait_for_timeout(700)
+            rs = await pg.evaluate("""() => ({
+              open: document.getElementById('reportSheet').classList.contains('is-open'),
+              card: (document.getElementById('reportCard')?.innerText || '').replace(/\\s+/g, ' '),
+              targets: Array.from(document.querySelectorAll('#reportTarget [data-rptarget]')).map((b) => [b.innerText.trim().replace(/\\s+/g, ' '), b.getAttribute('aria-pressed')]),
+              note: document.getElementById('reportTargetNote')?.textContent || '' })""")
+            chk('7b 보호자 리포트 버튼 → 리포트 본문 시트 열기(기존 v190 SSOT 요약: 회차·통증·다음 방문) + 공유 대상 3택',
+                rs['open'] and '회복 리포트' in rs['card'] and '누적 회차' in rs['card'] and '통증' in rs['card'] and
+                [x[0] for x in rs['targets']] == ['본인', '보호자', '본인·보호자 함께'] and rs['targets'][1][1] == 'true', rs['card'][:120])
+            await pg.evaluate("() => document.querySelector('#reportTarget [data-rptarget=\"both\"]').click()")
+            await pg.wait_for_timeout(300)
+            rs2 = await pg.evaluate("""() => ({ pressed: Array.from(document.querySelectorAll('#reportTarget [data-rptarget]')).map((b) => b.getAttribute('aria-pressed')),
+              note: document.getElementById('reportTargetNote').textContent })""")
+            chk('7c 공유 대상 "본인·보호자 함께" 선택 — 선택 상태·공유 안내 문구 갱신', rs2['pressed'] == ['false', 'false', 'true'] and '본인·보호자 함께' in rs2['note'], rs2)
+            await pg.evaluate("() => document.getElementById('reportCopy').click()")
+            await pg.wait_for_timeout(400)
+            toastTxt = await pg.evaluate("() => document.getElementById('toast').textContent")
+            chk('7d 요약 텍스트 복사 → 선택한 공유 대상이 반영된 복사 안내', '본인·보호자 함께' in toastTxt and '복사' in toastTxt, toastTxt)
+            chk('7e 데모 선생님 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 8. demo.html 관리자 — 환자 기록·리포트 → 리포트 본문 미리보기 ──
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => { try { window.__ttokttokAdminRecords190.detail('김○○ 님'); } catch (e) {} }")
+            await pg.wait_for_timeout(500)
+            has_btn = await pg.evaluate("() => !!document.getElementById('admRecReportBtn192')")
+            await pg.evaluate("() => document.getElementById('admRecReportBtn192')?.click()")
+            await pg.wait_for_timeout(600)
+            adm = await pg.evaluate("""() => ({ open: document.getElementById('reportSheet').classList.contains('is-open'),
+              card: (document.getElementById('reportCard')?.innerText || '').replace(/\\s+/g, ' '),
+              targets: document.querySelectorAll('#reportTarget [data-rptarget]').length })""")
+            chk('8 관리자 환자 기록·리포트 — "리포트 본문 미리보기" 버튼 → v190 SSOT 리포트 시트 + 공유 대상 선택',
+                has_btn and adm['open'] and '회복 리포트' in adm['card'] and adm['targets'] == 3, adm['card'][:100])
+            chk('8b 데모 관리자 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 9. 접근성(아주 크게) 6조합 — 가림·잘림 0 ────────────────
+            lay_ok = True
+            lay_detail = []
+            for (w, h, ts) in [(360, 640, 'sm'), (360, 640, 'md'), (360, 640, 'lg'), (390, 844, 'sm'), (390, 844, 'md'), (390, 844, 'lg')]:
+                ctx = await new_ctx(browser, w, h, ts)
+                pg, errs = await new_page(ctx)
+                await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+                await pg.wait_for_timeout(1200)
+                # 상담 화면 카카오 버튼(채팅 잠금 카드의 카카오톡 채널 상담) — 첫 화면에서 탭바에 가리지 않음
+                c = await pg.evaluate("""() => {
+                  const tb = document.getElementById('tabbar').getBoundingClientRect();
+                  const kk = document.querySelector('.locked-card .btn');
+                  const r = kk ? kk.getBoundingClientRect() : null;
+                  return { tabTop: Math.round(tb.top), top: r ? Math.round(r.top) : null, bot: r ? Math.round(r.bottom) : null,
+                    covered: r ? (r.bottom > tb.top && r.top < tb.bottom) : true }; }""")
+                # 찾기 지역 칩 — 줄바꿈으로 전부 보임(가로 잘림 0)
+                await pg.evaluate("() => { location.hash = '#/find'; }")
+                await pg.wait_for_timeout(700)
+                f = await pg.evaluate("""() => {
+                  const g = document.querySelector('.chips.region-chips'); const app = document.getElementById('app').getBoundingClientRect();
+                  const items = [...g.querySelectorAll('.chip')].map((e) => { const r = e.getBoundingClientRect(); return { t: e.innerText.replace(/\\s+/g, ' ').trim(), l: Math.round(r.left), r: Math.round(r.right), b: Math.round(r.bottom) }; });
+                  return { wrap: getComputedStyle(g).flexWrap, sh: g.scrollWidth, cw: g.clientWidth, appL: Math.round(app.left), appR: Math.round(app.right), items }; }""")
+                clipped = [i['t'] for i in f['items'] if i['l'] < f['appL'] - 1 or i['r'] > f['appR'] + 1]
+                # 알림 설정 시트 '완료' 버튼 하단 잘림 0 (끝까지 스크롤했을 때 아래 여백 96px 이상)
+                await pg.evaluate("() => { location.hash = '#/my'; }")
+                await pg.wait_for_timeout(700)
+                await pg.evaluate("() => document.querySelector('[data-act=\"notiset\"]')?.click()")
+                await pg.wait_for_timeout(500)
+                n = await pg.evaluate("""() => {
+                  const bb = document.getElementById('sheetBody'); bb.scrollTop = bb.scrollHeight;
+                  const done = document.getElementById('notisetDone'); const bbr = bb.getBoundingClientRect(); const dr = done.getBoundingClientRect();
+                  return { clear: Math.round(bbr.bottom - dr.bottom), vis: Math.round(Math.min(dr.bottom, bbr.bottom) - Math.max(dr.top, bbr.top)), h: Math.round(dr.height) }; }""")
+                okrow = (not c['covered']) and f['wrap'] == 'wrap' and f['sh'] <= f['cw'] + 1 and len(clipped) == 0 and n['vis'] == n['h'] and n['clear'] >= 90
+                lay_ok = lay_ok and okrow and not errs
+                lay_detail.append(f"{w}x{h}/{ts}: kakao bot={c['bot']} tabTop={c['tabTop']} covered={c['covered']} | chips sh={f['sh']}/cw={f['cw']} clip={len(clipped)} | done clear={n['clear']} vis={n['vis']}/{n['h']}")
+                all_errs += errs
+                await ctx.close()
+            chk('9 접근성 6조합(360×640·390×844 × 기본/크게/아주 크게) — 알림 설정 완료 버튼·찾기 지역 칩·상담 카카오 버튼 가림/잘림 0', lay_ok, ' | '.join(lay_detail))
+
+            # ── 10. 필수 표시(*) · 119 tel: · 고객센터 031-919-8577 tel: ──
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            req = await pg.evaluate("""() => ({
+              labels: ['fInqName', 'fInqPhone', 'fInqBody'].map((id) => (document.querySelector('#' + id + ' label')?.innerText || '').replace(/\\s+/g, ' ')),
+              aria: ['inqName', 'inqPhone', 'inqBody'].map((id) => document.getElementById(id)?.getAttribute('aria-required')),
+              optional: [...document.querySelectorAll('#inqOptional label')].map((l) => l.innerText.replace(/\\s+/g, ' ').trim()),
+              tel: [...document.querySelectorAll('a[href^="tel:"]')].map((a) => a.getAttribute('href')),
+              support: [...document.querySelectorAll('a[href="tel:031-919-8577"]')].map((a) => a.innerText.trim()) })""")
+            chk('10a 상담 폼 필수 * 표시 + aria-required=true · 선택 항목은 (선택) 표기',
+                all(x.rstrip().endswith('*') for x in req['labels']) and all(x == 'true' for x in req['aria']) and
+                len(req['optional']) >= 4 and all('(선택)' in x for x in req['optional']), req['labels'])
+            chk('10b 상담 화면 고객센터 031-919-8577 tel: 링크', 'tel:031-919-8577' in req['tel'] and '031-919-8577' in req['support'], req['tel'])
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/my', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1100)
+            mytel = await pg.evaluate("() => [...document.querySelectorAll('a[href]')].filter((a) => a.getAttribute('href') === 'tel:031-919-8577').map((a) => a.innerText.trim())")
+            await pg.evaluate("() => document.querySelector('[data-act=\"safety\"]').click()")
+            await pg.wait_for_timeout(500)
+            safety = await pg.evaluate("""() => ({ t119: [...document.querySelectorAll('#sheetBody a[href="tel:119"]')].length,
+              tsup: [...document.querySelectorAll('#sheetBody a[href="tel:031-919-8577"]')].length,
+              txt: (document.getElementById('sheetBody').innerText || '').replace(/\\s+/g, ' ').slice(0, 200) })""")
+            chk('10c 마이 — 고객센터 031-919-8577 tel: 링크', len(mytel) >= 1 and '031-919-8577' in mytel, mytel)
+            chk('10d 긴급 연락·안전 안내 — 119 tel: 링크(≥2) + 고객센터 tel: 링크', safety['t119'] >= 2 and safety['tsup'] >= 1, safety)
+            chk('10e 문안·링크 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 11. 정적 회귀 — v191 동의어 46 · v190 SSOT · 정책 3종 · 배상책임보험 ──
+            for f in ('index.html', 'ops.html', 'demo.html'):
+                body = open(os.path.join(ROOT, f), encoding='utf-8').read()
+                chk(f'11a {f} — v198 마커 · 정책 3종 문구 · "배상책임보험 확인서" 0건(회사 일괄 가입)',
+                    '<meta name="app-version" content="v198">' in body and '이용권 1회 차감' in body and '예약 확정 후 30일' in body and
+                    '배상책임보험 확인서' not in body and ('회사(똑똑쌤) 일괄 가입' in body or '회사 일괄 가입' in body))
+            idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+            ops = open(os.path.join(ROOT, 'src', 'app.template.html'), encoding='utf-8').read()
+            chk('11b index.html — v191 검색어 46개 동의어·회복 안내·상담 선택 항목 유지 · v193 맥락 칩·대리 신청·공유 대상 마커',
+                all(t in idx for t in SYN_TERMS) and '수술 후 운동·회복 일반 안내' in idx and 'inqProxyToggle' in idx and
+                'inqCtxFill' in idx and 'recTargetSeg' in idx and 'notiset-body' in idx and 'region-chips' in idx)
+            chk('11c ops 템플릿 — v190 SSOT(PATIENT_RECORD_VERSION v190)·배상책임보험 회사 일괄 가입·v193 보호자 연락/리포트 마커',
+                "var PATIENT_RECORD_VERSION = 'v190'" in ops and '회사(똑똑쌤) 일괄 가입' in ops and
+                'tpGuardianObj187' in ops and 'data-tp-call187="guardian"' in ops and 'data-patact="report192"' in ops and 'paintShareTarget192' in ops)
+
+            # ── 13. v193 — 숫자·정책·데모 SSOT 정합성(뮤즈 622 · 제미나이 623) ──
+            # 13a. 라이브 왼쪽 패널 문구 (면허·경력 확인 선생님 → 자격 검증 후 배정되는 방문 선생님)
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1300)
+            lp = await pg.evaluate("""() => ({ pts: (document.querySelector('.stage__points')?.innerText || '').replace(/\\s+/g, ' '),
+              old: /면허·경력 확인 선생님/.test(document.body.innerText) })""")
+            chk('13a 라이브 왼쪽 패널 — 옛 "면허·경력 확인 선생님" 0 · "자격 검증 후 배정되는 방문 선생님" 존재',
+                '자격 검증 후 배정되는 방문 선생님' in lp['pts'] and not lp['old'], lp)
+            all_errs += errs
+            await ctx.close()
+
+            # 13b~13h. 데모 고객 — 요금·이용 규칙 · 내 정보 회차 · 포인트 안내 · 배지 일치 · 찾기 지표 · 예약 달력
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#customer', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            home_txt = await pg.evaluate("() => (document.getElementById('screen-home')?.innerText || '').replace(/\\s+/g, ' ')")
+            chk('13c 데모 고객 홈 예시 주소 — "서울 강남구" 0 · 서비스 권역(일산동구·파주) 예시로 통일',
+                '서울 강남구' not in home_txt and ('일산동구' in home_txt or '파주' in home_txt), home_txt[:200])
+            # 요금·이용 규칙 시트
+            await pg.evaluate("() => document.querySelector('#screen-home [data-open-rules], [data-open-rules]')?.click()")
+            await pg.wait_for_timeout(600)
+            ru = await pg.evaluate("""() => {
+              const b = document.getElementById('rulesBody');
+              const t = b ? (b.innerText || '').replace(/\\s+/g, ' ') : '';
+              return { foot: (b?.querySelector('.rules-foot')?.innerText || '').replace(/\\s+/g, ' '), txt: t,
+                v188: /v188/.test(t), v193: /요금·이용 규칙 v198/.test(t),
+                cancel: t.includes('24시간 전 100% 환불') && t.includes('24시간 이내 1회 차감'),
+                exN: (t.match(/예시 안내/g) || []).length,
+                hasUse: t.includes('최대 30%'), hasExp: t.includes('12개월'), hasDelay: t.includes('결제가 확정된 뒤 7일 뒤'),
+                hasApology: /사과\\s*포인트/.test(t), hasEval: /두 번째/.test(t) || /평가[^.]{0,12}15,000/.test(t),
+                fee20: t.includes('수수료 20,000원'), feeSplit: /수수료\\s*15,000원\\s*\\+\\s*운영·결제\\s*5,000원/.test(t) };
+            }""")
+            chk('13b 데모 요금·이용 규칙 — "v188" 0 · "요금·이용 규칙 v198" · 24시간 전 100% 환불 / 24시간 이내 1회 차감 조항',
+                ru['v193'] and not ru['v188'] and ru['cancel'] and 'v198' in ru['foot'], ru['foot'])
+            chk('13b2 v198 포인트 규칙 확정 — "예시 안내" 0 · 최대 30% · 12개월 · 결제 확정 7일 · 사과 포인트 0 · 두 번째 평가 15,000원 0',
+                ru['exN'] == 0 and ru['hasUse'] and ru['hasExp'] and ru['hasDelay'] and not ru['hasApology'] and not ru['hasEval'],
+                {k: ru[k] for k in ('exN', 'hasUse', 'hasExp', 'hasDelay', 'hasApology', 'hasEval')})
+            chk('13b3 v198 고객 화면(데모 고객 모드) 수수료 단일 표기 — "수수료 20,000원" · 15,000+5,000 분리 노출 0',
+                ru['fee20'] and not ru['feeSplit'], {k: ru[k] for k in ('fee20', 'feeSplit')})
+            await pg.evaluate("() => document.querySelector('#rulesClose')?.click()")
+            await pg.wait_for_timeout(300)
+            # 내 정보
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /내 정보|마이/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(800)
+            mp = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              return { left: Number(t(document.getElementById('mpPassLeft'))), book: Number(t(document.getElementById('mpBookCount'))),
+                mp193: window.__ttokttokMp193 || null, bell: t(document.getElementById('mpBell97n')), coupon: t(document.getElementById('mpCouponCount')) }; }""")
+            chk('13d 데모 고객 내 정보 — 보유 7 + 이용 3 = 10회권 총 회차(분모 초과 0)',
+                mp['left'] == 7 and mp['book'] == 3 and (mp['left'] + mp['book']) == 10 and mp['mp193'] and mp['mp193']['total'] == 10, mp)
+            # 포인트 0P 버튼
+            await pg.evaluate("() => document.getElementById('mpPoint97').click()")
+            await pg.wait_for_timeout(500)
+            pt = await pg.evaluate("() => ({ toast: document.getElementById('toast').textContent, hook: window.__ttokttokPoint97 || null })")
+            chk('13e 데모 고객 포인트 버튼 — 무반응 해소(시연용 포인트 안내 토스트)', '시연용 포인트 안내' in pt['toast'] and pt['hook'] and pt['hook'].get('ok') is True, pt)
+            # 알림·쿠폰 배지 == 실제 리스트 길이
+            await pg.evaluate("() => document.getElementById('mpBell97').click()")
+            await pg.wait_for_timeout(700)
+            nb = await pg.evaluate("() => ({ open: document.getElementById('notifSheet').classList.contains('is-open'), screen: window.__ttokttokNotifScreen || null })")
+            await pg.evaluate("() => document.querySelector('#notifSheet [data-notif-close]')?.click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => document.getElementById('mpCouponRow').click()")
+            await pg.wait_for_timeout(600)
+            cp = await pg.evaluate("() => ({ n: document.querySelectorAll('#couponSheet .coupon-card').length, usable: (document.getElementById('couponUsable')?.innerText || '') })")
+            await pg.evaluate("() => document.querySelector('#couponSheet [data-coupon-close]')?.click()")
+            await pg.wait_for_timeout(300)
+            chk('13f 알림·쿠폰 배지 = 실제 리스트 길이 — 알림 7 = 알림함 전체 7건 · 쿠폰 2 = 쿠폰 카드 2장',
+                nb['open'] and nb['screen'] and int(mp['bell']) == nb['screen']['total'] == nb['screen']['rows'] == 7 and
+                int(mp['coupon']) == cp['n'] == 2 and '2장' in cp['usable'], [mp['bell'], nb['screen'] and nb['screen']['total'], mp['coupon'], cp])
+            # 찾기 신뢰 바
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /선생님/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(900)
+            tr = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              const c = document.getElementById('trustTeachersCell');
+              const sc = document.querySelector('.screen.is-active');
+              return { cell: t(c), aria: c && c.getAttribute('aria-label'), rev: c && c.getAttribute('data-reviewing'),
+                screen: sc ? t(sc) : '', old4: /배정 가능 4명/.test(sc ? sc.innerText || '' : '') }; }""")
+            chk('13g 데모 선생님 찾기 — "배정 가능 4명" 0 · "상담 가능 4명 (프로필 심사 중)"',
+                tr['rev'] == '1' and tr['aria'] == '상담 가능 4명 (프로필 심사 중)' and '상담 가능' in tr['cell'] and
+                '프로필 심사 중' in tr['cell'] and '배정 가능' not in tr['cell'] and not tr['old4'], tr['cell'])
+            # 예약 달력 공휴일
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /예약/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(900)
+            cal = await pg.evaluate("""() => {
+              const g = document.getElementById('bookCalGrid101');
+              const dec25 = g ? g.querySelector('[data-bcal-holiday][data-bcal-past="2026-12-25"], [data-bcal-holiday][data-bcal-day="2026-12-25"]') : null;
+              const sun = g ? g.querySelector('[data-bcal-day="2026-12-27"]') : null;
+              return { title: (document.getElementById('bookCalTitle101')?.innerText || ''), h25: dec25 ? dec25.getAttribute('data-bcal-holiday') : null,
+                h25txt: dec25 ? (dec25.innerText || '').replace(/\\s+/g, ' ') : '', sunSel: sun ? (sun.getAttribute('aria-disabled') || 'ok') : null,
+                grid: (g?.innerText || '').replace(/\\s+/g, ' ').slice(0, 200) };
+            }""")
+            await pg.evaluate("() => document.getElementById('bookCalNext101')?.click()")
+            await pg.wait_for_timeout(500)
+            cal2 = await pg.evaluate("""() => { const g = document.getElementById('bookCalGrid101');
+              const j1 = g ? g.querySelector('[data-bcal-holiday][data-bcal-day="2027-01-01"]') : null;
+              return { title: (document.getElementById('bookCalTitle101')?.innerText || ''), h1: j1 ? j1.getAttribute('data-bcal-holiday') : null,
+                h1txt: j1 ? (j1.innerText || '').replace(/\\s+/g, ' ') : '' }; }""")
+            chk('13h 데모 예약 달력 — 12/25(성탄절) · 1/1(신정) 공휴일 라벨 · 일요일(12/27) 선택 유지(차단 0)',
+                cal['h25'] == '성탄절' and '성탄절' in cal['h25txt'] and cal2['h1'] == '신정' and '신정' in cal2['h1txt'] and cal['sunSel'] == 'ok',
+                [cal['title'], cal['h25'], cal2['title'], cal2['h1'], cal['sunSel']])
+            chk('13h2 데모 고객 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 13i~13k. 데모 선생님 — 재평가 D-day · 이번 달 정산 · 무료 평가/지급일 정합
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /환자/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(800)
+            dd = await pg.evaluate("""() => {
+              const anchors = { '김○○': '2026-11-25', '박○○': '2026-11-22', '현수': '2026-11-26' };
+              const isoOfToday = (() => { const d = new Date(); const p = (n) => (n < 10 ? '0' + n : '' + n); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+              const todayMs = Date.parse(isoOfToday + 'T00:00:00Z');
+              const out = {};
+              Object.keys(anchors).forEach((nm) => {
+                const row = document.querySelector('#tpPatRows103 [data-pat="' + nm + '"]');
+                const b = row ? row.querySelector('[data-badge190="reeval"]') : null;
+                const dueMs = Date.parse(anchors[nm] + 'T00:00:00Z') + 28 * 86400000;
+                const diff = Math.floor((todayMs - dueMs) / 86400000);
+                out[nm] = { badge: b ? (b.innerText || '').replace(/\\s+/g, ' ').trim() : null, expect: '재평가 D+' + diff + ' · 지남', diff: diff };
+              });
+              return { today: isoOfToday, out };
+            }""")
+            dd_ok = all(v['badge'] == v['expect'] and v['diff'] > 0 for v in dd['out'].values())
+            chk('13i 데모 선생님 환자 목록 재평가 D-day — 실제 오늘 날짜 - (첫 방문+28일) 부호 D+ · 일수 3명 모두 일치(김 D+3 · 박 D+6 · 현수 D+2)',
+                dd_ok, dd)
+            # 이번 달 정산·명세서(10월 선택 저장값과 분리)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /정산/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("() => document.querySelector('[data-stl-month=\"2026-10\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            st10 = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              return { badge: t(document.getElementById('tpsRoundBadge193')), count: t(document.getElementById('tpsRowCount')) }; }""")
+            chk('13j 데모 선생님 10월 정산 — "유료 11회 · 무료 평가 1건 별도" (원장 10월 유료 11 + 무료 평가 1건 별도와 일치)',
+                st10['badge'] == '유료 11회 · 무료 평가 1건 별도' and '무료 평가 1건 별도' in st10['count'], st10)
+            await pg.evaluate("() => document.querySelector('[data-stl-month=\"2026-11\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            st11 = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              return { badge: t(document.getElementById('tpsRoundBadge193')), count: t(document.getElementById('tpsRowCount')),
+                rows: t(document.getElementById('tpsRows')), body: t(document.getElementById('tpsScreen')).slice(0, 600) }; }""")
+            chk('13k 데모 선생님 11월 정산 — 유료 15회(원장 11월 유료 15와 일치) · 지급일이 지난 지급 예정은 다음 지급일(2026.12.31)로 정합(11.30 지급 예정 0)',
+                st11['badge'] == '완료 15회' and '유료 15건' in st11['count'] and '2026.12.31' in st11['rows'] and '2026.11.30' not in st11['rows'],
+                [st11['badge'], st11['count'], st11['rows'][:120]])
+            # 홈으로 돌아가 '이번 달 정산' 확인 (월 선택 저장값 2026-10에 끌려가지 않아야)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /홈/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(700)
+            mini = await pg.evaluate("() => (document.getElementById('tpMini91')?.innerText || '').replace(/\\s+/g, ' ')")
+            chk('13k2 데모 선생님 홈 "이번 달 정산" — 10월 명세를 봤어도 이번 달(12월) 기준 14만원 · 2026.12.31 지급 예정(77만원·2026.10 반영 0)',
+                '이번 달 정산' in mini and '14만원' in mini and '2026.12.31' in mini and '77만원' not in mini, mini[:200])
+            chk('13i2 데모 선생님 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 13l~13n. 데모 관리자 — 지급 예정 단일 출처 · 요금 파라미터 검산 · 원장 월 라벨
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => document.querySelector('[data-s88=\"admin:settle\"]')?.click()")
+            await pg.wait_for_timeout(700)
+            hd = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              const d = window.__ttokttokAdm104Api.data();
+              return { kpi: t(document.getElementById('a104Kpi')), due: d.due, dueSum: d.dueSum,
+                card: t([...document.querySelectorAll('#a104First .a104-card')].find((c) => /지급 예정/.test(c.innerText || ''))) }; }""")
+            await pg.evaluate("() => [...document.querySelectorAll('#a104First .a104-card')].find((c) => /지급 예정/.test(c.innerText || ''))?.click()")
+            await pg.wait_for_timeout(900)
+            bd = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              return { total: t(document.getElementById('adminDueTotal193')), due: t(document.getElementById('adminDue188')).slice(0, 300),
+                dueHook: window.__ttokttokDue193 || null, count: t(document.getElementById('admDetail104Count')),
+                ledger: t(document.getElementById('adminSettle81')).slice(0, 320) }; }""")
+            exp_total = f"{hd['due']}건 · {hd['dueSum']:,}원"
+            chk('13l 데모 관리자 지급 예정 — 헤더(건수·금액) === 펼친 본문(같은 adminSum95Data().due 집계) 100% 일치',
+                bd['total'] == exp_total and bd['dueHook'] and bd['dueHook']['n'] == hd['due'] and bd['dueHook']['sum'] == hd['dueSum'] and
+                f"{hd['due']}" in hd['kpi'] and bd['count'] == f"{round(hd['dueSum'] / 10000)}만원",
+                [hd['kpi'], hd['due'], hd['dueSum'], bd['total'], bd['count']])
+            chk('13l2 데모 관리자 지급 예정 본문 — 월별 내역(12월 2건 140,000원 · 11월 8건 560,000원) · 지급일 2026.12.31 정합',
+                '12월 2건 140,000원' in bd['due'] and '11월 8건 560,000원' in bd['due'], bd['due'][:160])
+            chk('13m 데모 관리자 정산 대장 원장 월 라벨 — 전체 유료 28 (+무료 평가 1건 별도) · 12월 유료 2 · 11월 유료 15 · 10월 유료 11 (무료 평가 1건 별도)',
+                '전체 유료 28 (+무료 평가 1건 별도)' in bd['ledger'] and '12월 마감 · 유료 2' in bd['ledger'] and
+                '11월 마감 · 유료 15' in bd['ledger'] and '10월 마감 · 유료 11 (무료 평가 1건 별도)' in bd['ledger'], bd['ledger'][:240])
+            # 요금 파라미터
+            await pg.evaluate("() => document.querySelector('[data-adm104-close]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => document.querySelector('[data-s88=\"admin:tools\"]')?.click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#a104First [data-a104-open=\"fee\"]')?.click()")
+            await pg.wait_for_timeout(900)
+            fee = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+              return { eq: t(document.getElementById('afEq188')), cancel: t(document.getElementById('afCancel188')) }; }""")
+            chk('13n 관리자 요금 파라미터 검산 — 수수료 15,000원 + 운영·결제 5,000원 = 총 20,000원 (선생님 70,000원 / 고객 90,000원) · 취소 정책 한 줄',
+                fee['eq'] == '수수료 15,000원 + 운영·결제 5,000원 = 총 20,000원 (선생님 70,000원 / 고객 90,000원)' and
+                '24시간 전 100% 환불' in fee['cancel'] and '24시간 이내 1회 차감' in fee['cancel'], fee)
+            chk('13l3 데모 관리자 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+
+            # ── 14. v198 — 뮤즈 05:00 재검증(626) 잔여 3건: 신규 + 옛 localStorage(v188·v192) 3시나리오 ──
+            for tag in ('fresh', 'v188', 'v192'):
+                fseed = None
+                if tag != 'fresh':
+                    fseed = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'old_seed_%s.json' % tag), encoding='utf-8'))
+                ctx = await new_ctx(browser, seed=fseed)
+                pg, errs = await new_page(ctx)
+                await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+                await pg.wait_for_timeout(2600)
+                await pg.evaluate("() => document.querySelector('[data-s88=\"admin:settle\"]')?.click()")
+                await pg.wait_for_timeout(800)
+                hd = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  const d = window.__ttokttokAdm104Api ? window.__ttokttokAdm104Api.data() : {};
+                  return { kpi: t(document.getElementById('a104Kpi')), due: d.due, dueSum: d.dueSum,
+                    card: t([...document.querySelectorAll('#a104First .a104-card')].find((c) => /지급 예정/.test(c.innerText || ''))),
+                    seed194: window.__ttSeed194 || null, seed186: window.__ttSeed186 || null, addr: window.__ttAddrMigr194 || null }; }""")
+                await pg.evaluate("() => [...document.querySelectorAll('#a104First .a104-card')].find((c) => /지급 예정/.test(c.innerText || ''))?.click()")
+                await pg.wait_for_timeout(900)
+                bd = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  return { total: t(document.getElementById('adminDueTotal193')), due: t(document.getElementById('adminDue188')).slice(0, 260),
+                    detailTitle: t(document.getElementById('admDetail104Title')), detailCount: t(document.getElementById('admDetail104Count')),
+                    hook: window.__ttokttokDue193 || null,
+                    chips: [...document.querySelectorAll('#as81SettleMonths96 .chip')].map((x) => [x.getAttribute('data-stl96-m'), (x.innerText || '').trim()]),
+                    ledger: t(document.getElementById('adminSettle81')).slice(0, 220),
+                    settleDue: t(document.getElementById('adminSettleDue194')), settleSum: t(document.getElementById('adminSettleSummary')).slice(0, 260),
+                    bodyGang: /강남구|대치동/.test(document.body.innerText || '') }; }""")
+                chk(f'14a[{tag}] 관리자 정산 헤더 === 본문 === 상세 — 「10건 · 700,000원」 (12월 2건 140,000원 · 11월 8건 560,000원)',
+                    hd['due'] == 10 and hd['dueSum'] == 700000 and '지급 예정 10' in hd['kpi'] and '70만원' in hd['kpi'] and '지급 예정' in hd['card'] and '70만원' in hd['card'] and
+                    bd['total'] == '10건 · 700,000원' and bd['detailCount'] == '70만원' and '지급 예정' in bd['detailTitle'] and
+                    '12월 2건 140,000원' in bd['due'] and '11월 8건 560,000원' in bd['due'] and
+                    bd['hook'] and bd['hook']['n'] == 10 and bd['hook']['sum'] == 700000 and '2026.12.31' in bd['due'],
+                    [hd['kpi'], hd['due'], hd['dueSum'], bd['total'], bd['detailCount'], bd['due'][:120]])
+                chipMap = dict(bd['chips'])
+                chk(f'14b[{tag}] 원장 월 필터 — 전체 / 12월 / 11월 / 10월 칩 모두 노출 · 「12월 마감 · 유료 2」',
+                    chipMap.get('all', '').startswith('전체 유료 28') and chipMap.get('2026-12') == '12월 마감 · 유료 2' and
+                    chipMap.get('2026-11') == '11월 마감 · 유료 15' and '10월 마감 · 유료 11' in chipMap.get('2026-10', ''),
+                    bd['chips'])
+                await pg.evaluate("() => document.querySelector('[data-stl96-m=\"2026-12\"]')?.click()")
+                await pg.wait_for_timeout(450)
+                dec = await pg.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  const box = document.getElementById('adminSettle81');
+                  return { rows: [...box.querySelectorAll('.as81-ledger-row:not(.is-head)')].map((x) => t(x)),
+                    total: t(box.querySelector('.as81-total')) }; }""")
+                chk(f'14c[{tag}] 12월 원장 필터 클릭 — 유료 2건(12.22·12.09 현수 님) · 합계 2회 180,000원 · 수당 140,000원(명세서 12월과 동일 출처)',
+                    len(dec['rows']) == 2 and all('12.22' in r or '12.09' in r for r in dec['rows']) and
+                    '합계 · 2회' in dec['total'] and '수당 140,000원' in dec['total'] and '180,000원' in dec['total'],
+                    [len(dec['rows']), dec['total'][:120]])
+                # 선생님 정산 명세서·상세 — 12월 다음 지급일 2026.12.31 · 10월 다음 지급일 「지급 완료」(「-」 0) · 10월 요약 지급예정 0건
+                pg2, errs2 = await new_page(ctx)
+                await pg2.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+                await pg2.wait_for_timeout(2600)
+                await pg2.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /정산/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+                await pg2.wait_for_timeout(800)
+                t12 = await pg2.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  return { months: [...document.querySelectorAll('#tpsMonths .chip')].map((x) => x.getAttribute('data-stl-month')),
+                    next: t(document.getElementById('tpsNextDue194')), detail: t(document.getElementById('tpNextDue194')),
+                    count: t(document.getElementById('tpsRowCount')), summ: t(document.getElementById('tpsSummary')).slice(0, 220) }; }""")
+                chk(f'14d[{tag}] 선생님 12월 정산 — 월 칩 12·11·10월 · 유료 2건 · 다음 지급일 2026.12.31 (요약·상세 동일) · 140,000원',
+                    t12['months'][:3] == ['2026-12', '2026-11', '2026-10'] and t12['count'] == '유료 2건' and
+                    t12['next'] == '다음 지급일 2026.12.31 (목)' and '2026.12.31 (목)' in t12['detail'] and
+                    '140,000원' in t12['summ'] and '180,000원' in t12['summ'], t12)
+                await pg2.evaluate("() => document.querySelector('[data-stl-month=\"2026-10\"]')?.click()")
+                await pg2.wait_for_timeout(550)
+                t10 = await pg2.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  return { next: t(document.getElementById('tpsNextDue194')), summ: t(document.getElementById('tpsSummary')).slice(0, 260) }; }""")
+                chk(f'14e[{tag}] 10월 월 요약 다음 지급일 — 「지급 완료」(「-」 해소) · 지급예정 0원 0건(전액 지급완료)과 모순 0',
+                    t10['next'] == '다음 지급일 지급 완료' and '-' not in t10['next'].replace('지급 완료', '') and
+                    '지급예정 0원 0건' in t10['summ'] and '지급완료 770,000원 12건' in t10['summ'], t10)
+                # 고객 홈·회차권 상세(계정 시트)·내 정보 — 서울 강남구 대치동 0건
+                pg3, errs3 = await new_page(ctx)
+                await pg3.goto(BASE + 'demo.html#customer', wait_until='domcontentloaded')
+                await pg3.wait_for_timeout(2600)
+                home_txt = await pg3.evaluate("() => (document.getElementById('screen-home')?.innerText || '').replace(/\\s+/g, ' ')")
+                await pg3.evaluate("() => document.querySelector('[data-summary=\"pass\"]')?.click()")
+                await pg3.wait_for_timeout(700)
+                sheet_txt = await pg3.evaluate("""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
+                  const open = [...document.querySelectorAll('.sheet-backdrop.on, .sheet-backdrop.is-on, .sheet-backdrop.is-open')].map(t).join(' | ');
+                  return open || t(document.getElementById('walletList')) + ' ' + t(document.getElementById('bookingList')); }""")
+                await pg3.evaluate("() => document.querySelector('[data-account-close]')?.click()")
+                await pg3.wait_for_timeout(350)
+                await pg3.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /내 정보|마이/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+                await pg3.wait_for_timeout(700)
+                my_txt = await pg3.evaluate("() => (document.querySelector('.screen.is-active')?.innerText || '').replace(/\\s+/g, ' ')")
+                all3 = home_txt + ' ' + sheet_txt + ' ' + my_txt
+                chk(f'14f[{tag}] 고객 홈·회차권 상세·내 정보 — 「서울 강남구 대치동」 0건 · 일산동구 장항동/파주시 야당동 예시로 통일',
+                    ('강남구' not in all3) and ('대치동' not in all3) and ('일산동구 장항동' in all3) and ('파주시 야당동' in all3) and not bd['bodyGang'],
+                    [home_txt[:140], sheet_txt[:140], my_txt[:140]])
+                chk(f'14g[{tag}] v198 시나리오 콘솔·페이지 오류 0', not (errs + errs2 + errs3), (errs + errs2 + errs3)[:3])
+                all_errs += errs + errs2 + errs3
+                await ctx.close()
+
+            # ── 15. v198 — 출시 체크리스트 OPEN 6 + 부분 2 + 초구시드 재교체 ──
+            # 15-A. 선생님 모드: 미래 방문 가드 · 지난 요청 만료 · 채팅 빠른 문구/마스킹 · 의사 소견 · 보험
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /일정/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(700)
+            fut = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const s2 = (p.schedule || []).find((s) => s.id === 's2');
+              let iso = s2.dateIso || '';
+              if (!iso) { const m = String(s2.date || '').match(/(\d{1,2})[.\/](\d{1,2})/); if (m) iso = new Date().getFullYear() + '-' + String(m[1]).padStart(2, '0') + '-' + String(m[2]).padStart(2, '0'); }
+              return { iso, time: s2.time, patient: s2.patient, ins: p.insuranceExpire || '', ops: Object.keys(window.__ttOps195 || {}) }; }""")
+            await pg.evaluate("(iso) => document.querySelector('[data-cal-day=\"' + iso + '\"]')?.click()", fut['iso'])
+            await pg.wait_for_timeout(500)
+            futdom = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const box = document.getElementById('tpScheduleList'); const card = box ? box.querySelector('.tp-sched[data-sched="s2"]') : null;
+              return { hasCard: !!card, text: card ? t(card) : '', visitStart: card ? !!card.querySelector('[data-tp-visit-start]') : null,
+                checkin: card ? !!card.querySelector('[data-tp-checkin]') : null, noshow: card ? !!card.querySelector('[data-tp-noshow]') : null,
+                late: card ? !!card.querySelector('[data-tp-late]') : null, guardNote: card ? !!card.querySelector('[data-future-guard195]') : null }; }""")
+            chk('15A-1[teacher] 미래 방문 카드 — 체크인·방문 시작·노쇼·지각 버튼 숨김 + "방문 당일에 체크인·방문 시작" 안내',
+                futdom['hasCard'] and futdom['visitStart'] is False and futdom['checkin'] is False and futdom['noshow'] is False and futdom['late'] is False and
+                futdom['guardNote'] is True and '방문 당일에 체크인·방문 시작' in futdom['text'], [fut, futdom])
+            # 오늘 방문 카드는 그대로(방문 시작·노쇼 가능) — 오늘 날짜 일정을 하나 넣고 다시 그린다
+            await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const t = new Date();
+              const iso = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+              if (!(p.schedule || []).some((s) => s.id === 't-today195')) p.schedule.push({ id: 't-today195', patient: '박○○ 님', region: '경기 파주시 야당동', date: iso.slice(5).replace('-', '.'), dateIso: iso, time: '09:00', pass: '1회권', checked: false, status: 'confirmed' });
+              window.__ttTODAY195 = iso; }""")
+            await pg.evaluate("() => document.querySelector('[data-cal-day=\"' + window.__ttTODAY195 + '\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            todaydom = await pg.evaluate(r"""() => { const box = document.getElementById('tpScheduleList'); const card = box ? box.querySelector('.tp-sched[data-sched="t-today195"]') : null;
+              return { hasCard: !!card, visitStart: card ? !!card.querySelector('[data-tp-visit-start]') : null, noshow: card ? !!card.querySelector('[data-tp-noshow]') : null }; }""")
+            chk('15A-2[teacher] 오늘 방문 카드 — 체크인·방문 시작·노쇼 버튼 유지(오늘 날짜는 허용)',
+                todaydom['hasCard'] and todaydom['visitStart'] is True and todaydom['noshow'] is True, todaydom)
+            guards = await pg.evaluate(r"""() => { const O = window.__ttOps195; const p = window.__ttGetPartner82(); const s2 = p.schedule.find((s) => s.id === 's2');
+              const out = {}; out.html = O.schedHtml(s2, true);
+              const b = document.createElement('button'); b.setAttribute('data-tp-visit-start', 's2'); document.body.appendChild(b);
+              window.__ttFutureGuard195 = null; b.click(); b.remove(); out.vsFlag = window.__ttFutureGuard195 || null; out.started = !!s2.visitStartedAt;
+              const c = document.createElement('button'); c.setAttribute('data-tp-checkin', 's2'); document.body.appendChild(c);
+              window.__ttFutureGuard195 = null; c.click(); c.remove(); out.chkFlag = window.__ttFutureGuard195 || null; out.checked = !!s2.checked;
+              window.__ttFutureGuard195 = null; out.complete = O.completeVisitFor(s2.patient, 'x'); out.completeFlag = window.__ttFutureGuard195 || null;
+              return out; }""")
+            chk('15A-3[teacher] 미래 방문 처리 가드 — schedHtml 버튼 0 · visit-start/체크인 future_reservation · completeVisitFor null (시작·완료 상태 불변)',
+                'data-tp-visit-start' not in guards['html'] and 'data-tp-noshow' not in guards['html'] and
+                (guards['vsFlag'] or {}).get('reason') == 'future_reservation' and guards['started'] is False and
+                (guards['chkFlag'] or {}).get('reason') == 'future_reservation' and guards['checked'] is False and
+                guards['complete'] is None and (guards['completeFlag'] or {}).get('reason') == 'future_reservation', guards)
+            # 노쇼 버튼(미래) → 확인 모달 → 확정 시도해도 future_reservation 차단
+            nsflow = await pg.evaluate(r"""() => { const O = window.__ttOps195; const p = window.__ttGetPartner82(); const s2 = p.schedule.find((s) => s.id === 's2');
+              const b = document.createElement('button'); b.setAttribute('data-tp-noshow', 's2'); document.body.appendChild(b); b.click(); b.remove();
+              const cs = document.getElementById('confirmSheet'); const opened = cs ? (cs.classList.contains('is-open') || cs.classList.contains('on')) : false;
+              window.__ttFutureGuard195 = null; const okb = document.getElementById('confirmOk98'); if (okb) okb.click();
+              return { opened, flag: window.__ttFutureGuard195 || null, status: s2.status || '', events: (s2.statusHistory || []).filter((h) => h.status === 'no_show').length }; }""")
+            chk('15A-3b[teacher] 미래 방문 노쇼 — 확인 모달까지는 열리지만 확정해도 future_reservation 차단(상태·이력 불변)',
+                nsflow['opened'] is True and (nsflow['flag'] or {}).get('reason') == 'future_reservation' and nsflow['events'] == 0, nsflow)
+            # 의사 소견 → 방문 준비 + 방문 전 소견 확인 토글
+            await pg.evaluate("() => window.__ttokttokTpPat103?.open('김○○')")
+            await pg.wait_for_timeout(700)
+            doc0 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const host = document.getElementById('tpPatPrep103'); const sec = host ? host.querySelector('[data-prep187="doctor"]') : null;
+              const btn = host ? host.querySelector('[data-tp-doctor-ack]') : null;
+              return { hasSec: !!sec, text: sec ? t(sec) : '', note: sec ? sec.getAttribute('data-doctor-note195') : '', pressed: btn ? btn.getAttribute('aria-pressed') : null, btnTxt: btn ? t(btn) : '' }; }""")
+            chk('15A-4[teacher] 상담 의사 안내 → 방문 준비 — 담당 의사 안내 있음 + 메모 표시 · "방문 전 소견 확인" 토글(미확인 상태)',
+                doc0['hasSec'] and doc0['note'] == '있음' and '담당 의사 안내 있음' in doc0['text'] and '담당 재활의학과 의사 소견' in doc0['text'] and
+                doc0['btnTxt'] == '방문 전 소견 확인' and doc0['pressed'] == 'false', doc0)
+            await pg.evaluate("() => document.querySelector('#tpPatPrep103 [data-tp-doctor-ack]')?.click()")
+            await pg.wait_for_timeout(350)
+            doc1 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const btn = document.querySelector('#tpPatPrep103 [data-tp-doctor-ack]'); const p = window.__ttGetPartner82();
+              return { pressed: btn ? btn.getAttribute('aria-pressed') : null, btnTxt: btn ? t(btn) : '', acks: p.doctorAcks || {}, flag: window.__ttDoctorAck195 || null }; }""")
+            chk('15A-5[teacher] 방문 전 소견 확인 토글 — 누르면 확인 완료·시각 저장(partner.doctorAcks) · hook ok',
+                doc1['pressed'] == 'true' and doc1['btnTxt'] == '방문 전 소견 확인 완료' and bool((doc1['acks'].get('김○○') or {}).get('at')) and
+                (doc1['flag'] or {}).get('ok') is True, doc1)
+            # 채팅 빠른 문구 = 입력칸 채움(전송 0) + 이름 마스킹
+            await pg.evaluate("() => document.querySelector('#tpReqList [data-req187=\"r1\"] [data-chat]')?.click()")
+            await pg.wait_for_timeout(600)
+            chat0 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const sh = document.getElementById('chatSheet');
+              return { open: sh ? (sh.classList.contains('is-open') || sh.classList.contains('on')) : false, name: t(document.getElementById('chatName')),
+                bubbles: document.querySelectorAll('#chatLog .bubble').length, quick: !!document.querySelector('#chatQuick [data-chat-quick]'),
+                reqName: t(document.querySelector('#tpReqList [data-req187="r1"] .req-top b')) }; }""")
+            await pg.evaluate("() => document.querySelector('#chatQuick [data-chat-quick]')?.click()")
+            await pg.wait_for_timeout(300)
+            chat1 = await pg.evaluate(r"""() => { const inp = document.getElementById('chatInput');
+              return { val: inp ? inp.value : '', bubbles: document.querySelectorAll('#chatLog .bubble').length, flag: window.__ttChatQuick195 || null,
+                focused: document.activeElement === inp }; }""")
+            chk('15A-6[teacher] 채팅 빠른 문구 — 즉시 전송 0(말풍선 수 불변) · 입력칸에 문구 채움+포커스 · hook filled/sent=false',
+                chat0['open'] and chat0['quick'] and chat1['bubbles'] == chat0['bubbles'] and len(chat1['val']) > 0 and
+                (chat1['flag'] or {}).get('filled') is True and (chat1['flag'] or {}).get('sent') is False and chat1['focused'], [chat0, chat1])
+            chk('15A-7[teacher] 채팅 제목·요청 카드 이름 마스킹 — 김○○ 님 → "김*○ 님" 통일(실명 0)',
+                chat0['name'] == '김*○ 님' and chat0['reqName'] == '김*○ 님', [chat0['name'], chat0['reqName']])
+            await pg.evaluate("() => document.querySelector('[data-chat-close]')?.click()")
+            await pg.wait_for_timeout(200)
+            # 보험 프로필 시트 · D-day (내 정보 탭 → 프로필 버튼)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /내 정보/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => document.getElementById('tp97Profile')?.click()")
+            await pg.wait_for_timeout(500)
+            prof = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const sec = document.querySelector('#tpProfileSheetBody187 [data-tp-pf187="insurance"]'); const badge = sec ? sec.querySelector('[data-tp-ins195]') : null;
+              return { text: sec ? t(sec) : '', code: badge ? badge.getAttribute('data-tp-ins195') : null, expire: window.__ttGetPartner82().insuranceExpire, ops: window.__ttOps195 ? 'ok' : '' }; }""")
+            chk('15A-8[teacher] 배상책임보험 만료일 명시 — 시드 insuranceExpire 2027-10-17 · 프로필 시트 D-day 배지(ok) · 유효 안내',
+                prof['expire'] == '2027-10-17' and prof['code'] == 'ok' and '보험 유효 D-' in prof['text'] and '2027' in prof['text'], prof)
+            # 지난 요청 만료 분리 · 수락 가드 · 보험 만료 수락 가드
+            await pg.evaluate(r"""() => { const p = window.__ttGetPartner82();
+              p.requests = p.requests || [];
+              if (!p.requests.some((r) => r.id === 'r-past195')) p.requests.push({ id: 'r-past195', patient: '정하윤 님', symptom: '무릎 통증', region: '경기 파주시 야당동', date: '12.20 (일)', time: '10:00', pass: '1회권', payout: 70000, ago: '6일 전', status: 'pending' });
+              const tab = [...document.querySelectorAll('.tabbtn')].find((x) => /일정/.test(x.innerText || '') && x.offsetParent !== null); if (tab) tab.click(); }""")
+            await pg.wait_for_timeout(600)
+            reqres = await pg.evaluate(r"""() => { const O = window.__ttOps195, p = window.__ttGetPartner82();
+              const card = document.querySelector('#tpReqList [data-req-expired195="r-past195"]');
+              const pendingIds = O.pending().map((r) => r.id); const expiredIds = O.expired().map((r) => r.id);
+              window.__ttAcceptGuard195 = null;
+              const b = document.createElement('button'); b.setAttribute('data-tp-accept', 'r-past195'); document.body.appendChild(b); b.click(); b.remove();
+              const pastFlag = window.__ttAcceptGuard195 || null; const reqPast = p.requests.find((r) => r.id === 'r-past195');
+              p.insuranceExpire = '2026-12-20'; window.__ttInsGuard195 = null;
+              const b2 = document.createElement('button'); b2.setAttribute('data-tp-accept', 'r1'); document.body.appendChild(b2); b2.click(); b2.remove();
+              const insFlag = window.__ttInsGuard195 || null; p.insuranceExpire = '2027-10-17';
+              const r1 = p.requests.find((r) => r.id === 'r1');
+              return { card: !!card, cardDisabled: card ? !!card.querySelector('button[disabled]') : null, cardText: card ? (card.innerText || card.textContent || '').replace(/\s+/g, ' ').trim() : '',
+                pendingIds, expiredIds, pastFlag, insFlag, pastStatus: reqPast ? reqPast.status : null, r1Status: r1 ? r1.status : null }; }""")
+            chk('15A-9[teacher] 지난 요청 만료 분리 — 만료 카드(수락 불가·만료) · pendingRequests 제외 · 수락 핸들러 past_request 차단(상태 불변)',
+                reqres['card'] is True and reqres['cardDisabled'] is True and ('만료' in reqres['cardText']) and ('수락 불가' in reqres['cardText']) and
+                'r-past195' not in reqres['pendingIds'] and 'r-past195' in reqres['expiredIds'] and
+                (reqres['pastFlag'] or {}).get('reason') == 'past_request' and reqres['pastStatus'] == 'pending', reqres)
+            chk('15A-10[teacher] 보험 만료 상태 수락 가드 — 배상책임보험 만료 시 방문 요청 수락 차단(insurance_expired · 요청 상태 불변)',
+                (reqres['insFlag'] or {}).get('reason') == 'insurance_expired' and (reqres['insFlag'] or {}).get('scope') == 'accept' and reqres['r1Status'] == 'pending', reqres)
+            chk('15A-11[teacher] v198 선생님 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 15-B. 초구시드 partner localStorage 안전 재시드 + 실제 가입 보호
+            legacy_partner = {
+                'id': 'app-me', 'teacherId': 'park', 'status': 'approved', 'appNo': 'TP-261015-4821', 'name': '박서준',
+                'province': '서울', 'districts': ['강남구', '서초구', '송파구'], 'approvedAt': '2026.10.18', 'submittedAt': '2026.10.15',
+                'schedule': [{'id': 's1', 'patient': '김순자 님', 'region': '서울 강남구 대치동', 'date': '오늘', 'time': '14:00', 'pass': '12회권 · 5회차'}],
+                'requests': [{'id': 'r1', 'patient': '김순자 님', 'region': '서울 강남구 대치동', 'date': '12/31 (목)', 'time': '10:30', 'pass': '12회권', 'payout': 54444}],
+                'journals': [], 'ledger': [{'id': 'stl-seed-102-1', 'grossAmount': 90000, 'netAmount': 70000, 'visitDate': '2026-10-02', 'patient': '김순자 님'}]
+            }
+            ctx = await new_ctx(browser, seed={'ttokttok_partner_v1': legacy_partner})
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            leg = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const raw = JSON.stringify(p); return {
+              seed195: window.__ttSeed195 || null, hasKim: raw.includes('김순자'), has12: raw.includes('12회권'), hasDaechi: raw.includes('대치동'),
+              name: p.name, sched: (p.schedule || []).map((s) => s.patient), ins: p.insuranceExpire || '', body: (document.body.innerText || '').includes('김순자') }; }""")
+            chk('15B-1 초구시드 partner 자동 재시드 — 김순자·강남구 대치동·12회권 시드가 현재 v198 시드로 교체(김○○ 님 · insuranceExpire) · 화면 잔재 0',
+                bool(leg['seed195']) and leg['seed195'].get('reseeded') is True and leg['hasKim'] is False and leg['has12'] is False and leg['hasDaechi'] is False and
+                '김○○ 님' in leg['sched'] and leg['ins'] == '2027-10-17' and leg['body'] is False, leg)
+            chk('15B-2 초구시드 재시드 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            real_partner = {
+                'id': 'tch-real-1', 'teacherId': 'tch1', 'status': 'approved', 'appNo': 'TP-261225-9999', 'name': '한지민',
+                'province': '경기', 'districts': ['고양시 일산동구', '파주시'], 'approvedAt': '2026.12.01',
+                'schedule': [{'id': 'rs1', 'patient': '김순자 님', 'region': '경기 파주시 야당동', 'date': '오늘', 'time': '10:00', 'pass': '10회권'}],
+                'requests': [], 'journals': [], 'ledger': []
+            }
+            ctx = await new_ctx(browser, seed={'ttokttok_partner_v1': real_partner})
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2200)
+            real = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); return { seed195: window.__ttSeed195 || null, name: p.name, sched: (p.schedule || []).map((s) => s.patient) }; }""")
+            chk('15B-3 실제 가입 선생님 데이터 보호 — 시드 신원이 아니면 초구 시드 문구가 있어도 재시드하지 않음(이름·환자 유지)',
+                real['name'] == '한지민' and '김순자 님' in real['sched'] and (real['seed195'] or {}).get('reseeded') is False, real)
+            all_errs += errs
+            await ctx.close()
+
+            # 15-C. 관리자: 서류 확인 2단계·확인 기록 · 보험 배지/배정 가드 · 감사 로그 · TT_ADMIN fail-closed
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            adq = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const card1 = document.querySelector('#adminQueue [data-app="adm-1"]'); const card2 = document.querySelector('#adminQueue [data-app="adm-2"]');
+              const b1 = card1 ? card1.querySelector('[data-app-ins195]') : null; const b2 = card2 ? card2.querySelector('[data-app-ins195]') : null;
+              return { c1code: b1 ? b1.getAttribute('data-app-ins195') : '', c1txt: t(card1), c2code: b2 ? b2.getAttribute('data-app-ins195') : '', c2txt: t(card2) }; }""")
+            chk('15C-1[admin] 심사 목록 보험 D-day 배지 — adm-1 만료 임박(soon D-10) · adm-2 만료(expired)',
+                adq['c1code'] == 'soon' and '보험 만료 임박 D-' in adq['c1txt'] and adq['c2code'] == 'expired' and '보험 만료 ' in adq['c2txt'], adq)
+            await pg.evaluate("() => document.querySelector('#adminQueue [data-app-open=\"adm-1\"]')?.click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#appSheet [data-admin-doc-all]')?.click()")
+            await pg.wait_for_timeout(450)
+            modal = await pg.evaluate(r"""() => { const cs = document.getElementById('confirmSheet'); const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const docs = [...document.querySelectorAll('#appSheet .admin-doc')];
+              return { open: cs ? (cs.classList.contains('is-open') || cs.classList.contains('on')) : false, title: t(document.getElementById('confirmTitle')),
+                pressed: docs.map((x) => x.getAttribute('aria-pressed')), hook: window.__ttDocAll195 || null }; }""")
+            chk('15C-2[admin] 전체 확인 2단계 — 버튼 클릭만으로는 확인 0 · "서류 5종을 모두 확인 처리할까요?" 확인 모달 대기',
+                modal['open'] is True and '서류 5종을 모두 확인 처리할까요' in modal['title'] and len(modal['pressed']) == 5 and all(p == 'false' for p in modal['pressed']) and
+                (modal['hook'] or {}).get('pending') is True, modal)
+            await pg.evaluate("() => document.getElementById('confirmOk98')?.click()")
+            await pg.wait_for_timeout(650)
+            docs2 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const docs = [...document.querySelectorAll('#appSheet .admin-doc')];
+              let stored = {}; try { stored = (JSON.parse(localStorage.getItem('ttokttok_admin_v1') || '{}').verified || {})['adm-1'] || {}; } catch (e) {}
+              const keys = Object.keys(stored); const first = keys.length ? stored[keys[0]] : null;
+              const appr = document.querySelector('#appSheetFoot [data-admin-approve]');
+              return { pressed: docs.map((x) => x.getAttribute('aria-pressed')), ats: docs.map((x) => x.getAttribute('data-doc-at195') || ''),
+                ems: docs.map((x) => t(x.querySelector('em'))), stored: keys.length, firstOk: !!(first && first.ok === true),
+                hasAt: !!(first && typeof first.at === 'string' && first.at), hasBy: !!(first && first.by),
+                approveDisabled: appr ? appr.disabled : null, hook: window.__ttDocAll195 || null,
+                audit: window.__ttAudit195.list().map((a) => a.action + '|' + a.target) }; }""")
+            chk('15C-3[admin] 확인 모달 승인 후 — 5종 모두 확인 · verified[id][문서]={ok,at,by} 저장 · 심사 상세에 확인 시각 표시 · 승인 버튼 열림 · 감사 로그 "서류 확인"',
+                all(p == 'true' for p in docs2['pressed']) and all(a != '' for a in docs2['ats']) and all('확인 · ' in e for e in docs2['ems']) and
+                docs2['stored'] == 5 and docs2['firstOk'] and docs2['hasAt'] and docs2['hasBy'] and docs2['approveDisabled'] is False and
+                (docs2['hook'] or {}).get('ok') is True and any(a.startswith('서류 확인|') for a in docs2['audit']), docs2)
+            await pg.evaluate("() => document.querySelector('#appSheetFoot [data-admin-approve]')?.click()")
+            await pg.wait_for_timeout(600)
+            aud = await pg.evaluate(r"""() => { const list = window.__ttAudit195.list(); const host = document.createElement('div'); host.id = 'tmpAud195';
+              document.body.appendChild(host); window.__ttAudit195.render(host);
+              const txt = (host.innerText || host.textContent || '').replace(/\s+/g, ' ').trim();
+              return { acts: list.map((a) => a.action + '|' + a.target), first: list[0] || null, ui: txt.slice(0, 400) }; }""")
+            chk('15C-4[admin] 심사 결정 승인 → 감사 로그 "심사 결정|정하윤" · 각 기록에 시각·확인자(actor) · 감사 로그 UI 실제 기록 조회 가능',
+                any(a.startswith('심사 결정|정하윤') for a in aud['acts']) and bool(aud['first']) and bool(aud['first'].get('at')) and bool(aud['first'].get('actor')) and
+                '감사 로그' in aud['ui'] and '심사 결정' in aud['ui'], aud)
+            feeAud = await pg.evaluate(r"""() => { window.__ttokttokFees80.update({ basePayout: 70000 }, { actor: 'admin', reason: 'v198 감사 로그 검증' });
+              return window.__ttAudit195.list().map((a) => a.action + '|' + a.detail); }""")
+            chk('15C-5[admin] 요금 변경 감사 로그 — TT_FEES.update → "요금 변경" 기록(사유 포함)',
+                any(a.startswith('요금 변경|') and 'v198 감사 로그 검증' in a for a in feeAud), feeAud[:4])
+            # 보험 만료 선생님 신규 배정 차단 + 유효 선생님 배정 허용 — 비데모 ops.html(실제 teachers 8명: jung 만료 · park 유효)
+            ctxo = await new_ctx(browser)
+            pgo, errso = await new_page(ctxo)
+            await pgo.goto(BASE + 'ops.html#admin', wait_until='domcontentloaded')
+            await pgo.wait_for_timeout(2400)
+            insAssign = await pgo.evaluate(r"""() => { const O = window.__ttOps195; const acc = window.__ttGetAccount82();
+              if (!O || !O.adminQuickTransition) return { missing: true };
+              acc.bookings = acc.bookings || [];
+              if (!acc.bookings.some((x) => x.no === 'TT-TEST-195')) acc.bookings.push({ id: 'res-ins-test195', no: 'TT-TEST-195', status: 'received', dateIso: '2027-01-15', date: '1.15', time: '07:00',
+                region: '경기 파주시 야당동', name: '테스트', teacherId: '', teacher: '', passName: '1회권', amount: 90000 });
+              window.__ttInsGuard195 = null; const rJung = O.adminQuickTransition('TT-TEST-195', 'assigned', 'jung'); const fJung = window.__ttInsGuard195 || null;
+              const b = acc.bookings.find((x) => x.no === 'TT-TEST-195'); const statusAfterJung = b ? b.status : '';
+              const rPark = O.adminQuickTransition('TT-TEST-195', 'assigned', 'park'); const statusAfterPark = b ? b.status : '';
+              return { rJung: rJung && rJung.ok === false ? rJung.error : String(rJung && rJung.ok), fJung, statusAfterJung,
+                rParkOk: !!(rPark && rPark.ok), statusAfterPark, teacherId: b ? b.teacherId : '' }; }""")
+            chk('15C-6[admin] 보험 만료 선생님 신규 배정 차단 — 만료(jung) 배정은 insurance_expired · 상태 received 유지 · 유효(park) 배정은 허용',
+                insAssign.get('rJung') == 'insurance_expired' and (insAssign.get('fJung') or {}).get('scope') == 'assign' and insAssign.get('statusAfterJung') == 'received' and
+                insAssign.get('rParkOk') is True and insAssign.get('statusAfterPark') == 'assigned' and insAssign.get('teacherId') == 'park', insAssign)
+            chk('15C-6b[ops] v198 ops.html 여정 페이지 오류 0', not errso, errso[:3])
+            all_errs += errso
+            await ctxo.close()
+            admv = await pg.evaluate(r"""() => { window.__ttokttokAdmin80.adopt({ admin: true, admin_token: 'tok-v198', phone: '01000008577' });
+              return { state: window.__ttokttokAdmin80.state(), audit: window.__ttAudit195.list().slice(0, 3).map((a) => a.action + '|' + a.target + '|' + a.actor) }; }""")
+            chk('15C-7[admin] 관리자 로그인(adopt) 감사 로그 — "로그인|관리자 콘솔" · actor에 관리자 번호 뒤 4자리',
+                bool(admv['state'].get('admin')) and any(a.startswith('로그인|관리자 콘솔') and '8577' in a for a in admv['audit']), admv)
+            await pg.route('**/api/admin/session', lambda route: route.abort())
+            vfail = await pg.evaluate(r"""() => Promise.resolve(window.__ttokttokAdmin80.verify()).then((r) => ({ r, state: window.__ttokttokAdmin80.state(), flag: window.__ttAdminVerify195 || null })).catch((e) => ({ err: String(e) }))""")
+            chk('15C-8[admin] TT_ADMIN.verify fail-closed — 네트워크 실패 시 관리자 모드 안전 해제(admin false · 세션 삭제 · reason network)',
+                vfail.get('r') is False and (vfail.get('state') or {}).get('admin') is False and (vfail.get('state') or {}).get('verified') is False and
+                (vfail.get('flag') or {}).get('ok') is False and (vfail.get('flag') or {}).get('reason') == 'network', vfail)
+            gatew = await pg.evaluate(r"""() => { const el = document.getElementById('gateAdminLogin184'); if (!el) return { missing: true };
+              el.click(); const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const gs = document.getElementById('gateSheet');
+              return { title: t(document.getElementById('gateSheetTitle')), desc: t(document.getElementById('gateSheetDesc')), note: t(document.getElementById('suPhoneNote')),
+                tip: t(document.getElementById('gateTip')), open: gs ? (gs.classList.contains('is-open') || gs.classList.contains('on')) : false }; }""")
+            chk('15C-9[admin] 관리자 전용 인증 안내 — #gateAdminLogin184 → 제목 "관리자 인증" · 운영 콘솔 안내 · 관리자 전용 팁',
+                gatew.get('title') == '관리자 인증' and '운영 콘솔' in gatew.get('desc', '') and '관리자 전용' in gatew.get('tip', '') and gatew.get('open') is True, gatew)
+            chk('15C-10[admin] v198 관리자 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 16. v198 — 뮤즈 07:00 최종 교차 검증(636) 4건(#9·#11·#13·#18) + 라벨 보강: 실제 클릭 재현 ──
+            # 16-A. 선생님 정산 — 계좌 미등록 배너 + 10월 지급완료 12건 + 지급 요청 차단 유지
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            homeBan = await pg.evaluate("() => (document.getElementById('tpBankBanner196')?.innerText || '').replace(/\\s+/g, ' ').trim()")
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('정산'))?.click()")
+            await pg.wait_for_timeout(700)
+            b12 = await pg.evaluate("""() => ({ ban: (document.getElementById('tpsBankBanner196')?.innerText || '').replace(/\\s+/g, ' ').trim(),
+              payDisabled: !!document.getElementById('tpPayoutBtn')?.disabled,
+              payHint: (document.getElementById('tpPayoutHint187')?.innerText || '').trim() })""")
+            await pg.evaluate("() => document.querySelector('[data-stl-month=\"2026-10\"]')?.click()")
+            await pg.wait_for_timeout(450)
+            b10 = await pg.evaluate("""() => ({ ban: (document.getElementById('tpsBankBanner196')?.innerText || '').replace(/\\s+/g, ' ').trim(),
+              summ: (document.getElementById('tpsSummary')?.innerText || '').replace(/\\s+/g, ' '),
+              payDisabled: !!document.getElementById('tpPayoutBtn')?.disabled })""")
+            chk('16A-1[teacher] 계좌 미등록 배너 — 홈 정산 카드 · 정산 화면(12월·10월)에 "정산 계좌 미등록 · 신규 지급은 계좌 등록 후 진행 (이전 내역은 예시 데이터)"',
+                '정산 계좌 미등록 · 신규 지급은 계좌 등록 후 진행 (이전 내역은 예시 데이터)' in homeBan and
+                '정산 계좌 미등록 · 신규 지급은 계좌 등록 후 진행 (이전 내역은 예시 데이터)' in b12['ban'] and
+                '정산 계좌 미등록 · 신규 지급은 계좌 등록 후 진행 (이전 내역은 예시 데이터)' in b10['ban'], [homeBan[:40], b12['ban'][:60]])
+            chk('16A-2[teacher] 10월 지급완료 12건 표기 + 같은 화면에 배너(모순 해소) · 지급 요청 버튼 차단 유지(disabled)',
+                '지급완료 770,000원 12건' in b10['summ'] and b12['payDisabled'] and b10['payDisabled'] and '계좌' in b12['payHint'], [b10['summ'][:90], b12['payDisabled']])
+            await pg.evaluate("() => document.querySelector('[data-stl-preview]')?.click()")
+            await pg.wait_for_timeout(500)
+            prt = await pg.evaluate("() => (document.getElementById('settlementPrintBody')?.innerText || '').replace(/\\s+/g, ' ')")
+            chk('16A-3[teacher] 정산서 미리보기(인쇄)에도 계좌 미등록 안내 문구 포함',
+                '정산 계좌 미등록 · 신규 지급은 계좌 등록 후 진행 (이전 내역은 예시 데이터)' in prt, prt[:80])
+            chk('16A-4[teacher] v198 정산 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 16-B. 고객 — 회차 기록 헤더 '완료 3회 · 예정 1회' + 공유 리포트 10회 중 3회(30%) 단일 소스
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#customer', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && x.getAttribute('data-tab') === 'journal')?.click()")
+            await pg.wait_for_timeout(650)
+            await pg.evaluate("() => [...document.querySelectorAll('#screen-journal button')].find((x) => (x.innerText || '').trim() === '회차 기록')?.click()")
+            await pg.wait_for_timeout(500)
+            tl = await pg.evaluate("() => ({ sub: document.getElementById('jlTlSub')?.textContent || '', txt: (document.getElementById('journalTimeline')?.innerText || '').replace(/\\s+/g, ' '), cards: document.querySelectorAll('#journalTimeline .jr190-round').length })")
+            chk('16B-1[customer] 회차 기록 헤더 — "최신 4건" 대신 "완료 3회 · 예정 1회" (카드 4개 = 완료 3 + 예정 1)',
+                tl['sub'] == '완료 3회 · 예정 1회' and tl['cards'] == 4 and tl['txt'].count('예정') >= 1, tl['sub'])
+            await pg.evaluate("() => document.getElementById('reportOpen')?.click()")
+            await pg.wait_for_timeout(600)
+            rep = await pg.evaluate("() => (document.getElementById('reportCard')?.innerText || '').replace(/\\s+/g, ' ')")
+            await pg.evaluate("() => document.querySelector('#reportSheet [data-report-close]')?.click()")
+            await pg.wait_for_timeout(200)
+            chk('16B-2[customer] 고객 공유 리포트 — 단일 소스 "전체 10회 중 3회 완료" · "전체 10회차 · 30%" · "4회 중" 0',
+                '전체 10회 중 3회 완료' in rep and '전체 10회차 · 30%' in rep and '4회 중' not in rep, rep[:120])
+            await pg.evaluate("() => document.getElementById('weeklyOpen')?.click()")
+            await pg.wait_for_timeout(450)
+            wk = await pg.evaluate("() => ({ open: document.getElementById('weeklySheet').classList.contains('is-open'), t: (document.getElementById('weeklySheetBody')?.innerText || '').replace(/\\s+/g, ' ') })")
+            await pg.evaluate("() => document.querySelector('#weeklySheet [data-weekly-close]')?.click()")
+            await pg.wait_for_timeout(200)
+            chk('16B-3[customer] 주간 리포트 열림 · 환자명 마스킹(현* 님) · 오류 0', wk['open'] and '현* 님' in wk['t'] and not errs, [wk['open'], wk['t'][:60], errs[:2]])
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && x.getAttribute('data-tab') === 'mypage')?.click()")
+            await pg.wait_for_timeout(600)
+            my = await pg.evaluate("() => (document.querySelector('.screen.is-active')?.innerText || '').replace(/\\s+/g, ' ')")
+            chk('16B-4[customer] 내 정보 — 본인 이름(현수)은 그대로 유지 (마스킹 예외)', '현수' in my, my[:80])
+            all_errs += errs
+            await ctx.close()
+
+            # 16-C. #13 — 기존 평가지 보기 → 저장값 기록으로 열림 (빈 폼 5 아님) · 환자 전환 라벨/값 분리
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('환자'))?.click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#tpPatRows103 [data-pat=\"현수\"]')?.click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => document.querySelector('[data-patact=\"journal\"]')?.click()")
+            await pg.wait_for_timeout(700)
+            pre = await pg.evaluate("""() => ({ btn: (document.getElementById('as81InitBtn')?.innerText || '').trim(), chip: (document.getElementById('as81TeacherChip')?.innerText || '').trim(),
+              qlTexts: [...document.querySelectorAll('#qlPatient option')].map((o) => o.textContent), qlVals: [...document.querySelectorAll('#qlPatient option')].map((o) => o.value),
+              chipTexts: [...document.querySelectorAll('#qlPatient96 .chip')].map((b) => (b.innerText || '').trim()) })""")
+            await pg.evaluate("() => document.getElementById('as81InitBtn')?.click()")
+            await pg.wait_for_timeout(600)
+            hist = await pg.evaluate("""() => ({ open: document.getElementById('assessSheet').classList.contains('is-open'), histOpen: document.getElementById('assessHistorySheet').classList.contains('is-open'),
+              formHidden: !!document.getElementById('as81FormPane')?.hidden, tabOn: (document.querySelector('#as81Tabs .is-on')?.innerText || '').trim(),
+              hfor: (document.getElementById('as81HistoryFor190')?.innerText || ''), hbody: (document.getElementById('as81HistoryBody')?.innerText || '').replace(/\\s+/g, ' '),
+              hook: window.__ttokttokAssess81open || null })""")
+            chk('16C-1[teacher] 현수 "초기 평가지 보기" 클릭 → 저장된 평가 기록(읽기 전용)으로 열림 — 폼 숨김 · 기록 탭 활성 · 초기(7/10)·추후(5/10·3/10) 값 표시',
+                pre['btn'] == '초기 평가지 보기' and pre['chip'] == '3건' and hist['open'] and hist['histOpen'] and hist['formHidden'] and hist['tabOn'] == '평가 기록' and
+                '7/10' in hist['hbody'] and '5/10' in hist['hbody'] and '3/10' in hist['hbody'] and '초기' in hist['hbody'] and hist['hook'] is None, [pre['btn'], hist['tabOn'], hist['hbody'][:80]])
+            await pg.evaluate("() => document.querySelector('#as81Tabs [data-as81tab=\"form\"]')?.click()")
+            await pg.wait_for_timeout(450)
+            frm = await pg.evaluate("""() => ({ title: (document.getElementById('assessTitle')?.innerText || '').trim(), kind: (document.getElementById('assessKind')?.innerText || '').trim(),
+              vals: [...document.querySelectorAll('#as81Scales95 .as95-head b')].map((x) => x.innerText).join('/'),
+              memo: document.getElementById('as81Memo')?.value || '' })""")
+            chk('16C-2[teacher] 평가지 탭 전환 — 제목 "추후 평가" · 회차 표기 · 저장값(최근 3/7/7/6) 복구된 폼(기본값 5 아님)',
+                frm['title'] == '추후 평가' and '4회차' in frm['kind'] and frm['vals'] == '3/7/7/6', frm)
+            chk('16C-3[teacher] 환자 전환 라벨 마스킹 — 선택지 표시는 김*○ 님…, 값(value)은 원래 이름 유지(현수 님)',
+                any('*' in x for x in pre['qlTexts']) and not any('현수' in x for x in pre['qlTexts']) and '현수 님' in pre['qlVals'] and any('*' in x for x in pre['chipTexts']),
+                [pre['qlTexts'][:3], pre['qlVals'][-2:]])
+            await pg.evaluate("() => document.querySelector('#assessSheet [data-as81-close]')?.click()")
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => document.getElementById('tpJournalBack103')?.click()")
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => document.getElementById('tpPatBack103')?.click()")
+            await pg.wait_for_timeout(250)
+            await pg.evaluate("() => document.querySelector('#tpPatRows103 [data-pat=\"박○○\"]')?.click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => document.querySelector('[data-patact=\"journal\"]')?.click()")
+            await pg.wait_for_timeout(600)
+            pre2 = await pg.evaluate("() => ({ btn: (document.getElementById('as81InitBtn')?.innerText || '').trim(), chip: (document.getElementById('as81TeacherChip')?.innerText || '').trim() })")
+            chk('16C-4[teacher] 박○○(저장 평가 없음) — 라벨 "초기 평가지 작성"·0건으로 정확히 표시(김○○ 2건 혼입 0)',
+                pre2['btn'] == '초기 평가지 작성' and pre2['chip'] == '0건', pre2)
+            chk('16C-5[teacher] v198 평가지 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 16-D. #18 — 선생님·관리자 화면 실명 잔재 0 · 라벨 보강(#1/#4)
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            t_home = await pg.evaluate("() => (document.getElementById('screen-tp-home')?.innerText || '').replace(/\\s+/g, ' ')")
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('환자'))?.click()")
+            await pg.wait_for_timeout(600)
+            t_pat = await pg.evaluate("() => (document.getElementById('tpPatRows103')?.innerText || '').replace(/\\s+/g, ' ')")
+            pats = await pg.evaluate("() => [...document.querySelectorAll('#tpPatRows103 [data-pat]')].map((x) => x.getAttribute('data-pat'))")
+            await pg.evaluate("() => document.querySelector('#tpPatRows103 [data-pat=\"현수\"]')?.click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("() => document.querySelector('[data-patact=\"journal\"]')?.click()")
+            await pg.wait_for_timeout(600)
+            t_jr = await pg.evaluate("() => (document.getElementById('tpJournalHost103')?.innerText || '').replace(/\\s+/g, ' ')")
+            raw_names = ['이만복', '정하윤', '현수', '김○○', '최○○']
+            leak_t = [n for n in raw_names if n in t_home or n in t_pat or n in t_jr]
+            chk('16D-1[teacher] 홈·환자 목록·일지 화면에 환자 실명(이만복·정하윤·현수·김○○·최○○) 0 · 마스킹(김*○·박*○·현*) 표시 · 유령 환자 "현*" 목록 제거(5명)',
+                not leak_t and '김*○' in t_pat and '현*' in t_pat and len(pats) == 5 and '현* 님' in t_jr, [leak_t, pats])
+            # 일정 탭: 방문 요청 카드의 거절 버튼 라벨
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일정'))?.click()")
+            await pg.wait_for_timeout(600)
+            rj = await pg.evaluate("""() => { const b = document.querySelector('#tpReqList [data-tp-reject], #tpReqListFull [data-tp-reject], [data-tp-reject]');
+              return b ? { t: (b.innerText || '').trim(), title: b.getAttribute('title') || '', aria: b.getAttribute('aria-label') || '' } : null; }""")
+            chk('16D-2[teacher] 방문요청 거절 버튼 라벨 — "거절 (사유 선택)" + 클릭 전 사유 모달 안내(title/aria)',
+                rj and rj['t'] == '거절 (사유 선택)' and '사유' in (rj['title'] + rj['aria']), rj)
+            t_set = await pg.evaluate("() => { const el=document.getElementById('tpsScreen'); return el ? (el.innerText||'').replace(/\\s+/g,' ') : ''; }")
+            chk('16D-3[teacher] 정산 화면 환자명 마스킹 — "현* 님" · 실명 0', '현* 님' in t_set and '현수' not in t_set, t_set[:120])
+            chk('16D-4[teacher] v198 마스킹 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 16-E. 관리자 — 상담 목록·환자 기록 마스킹 + 전체 확인 라벨
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => document.querySelector('[data-s88=\"admin:cs\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => [...document.querySelectorAll('#a104First .a104-card')].find((c) => /상담/.test(c.innerText || ''))?.click()")
+            await pg.wait_for_timeout(700)
+            acs = await pg.evaluate("() => (document.getElementById('admDetail104')?.innerText || document.body.innerText || '').replace(/\\s+/g, ' ')")
+            chk('16E-1[admin] 상담 목록 — 고객 이름 마스킹("고객 김*○ 님"·"고객 박*○ 님") · 실명 0',
+                '고객 김*○ 님' in acs and '고객 박*○ 님' in acs and '김○○' not in acs and '박○○' not in acs, acs[:160])
+            await pg.evaluate("() => document.querySelector('[data-adm104-close]')?.click()")
+            await pg.wait_for_timeout(250)
+            await pg.evaluate("() => document.querySelector('[data-s88=\"admin:tools\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => { const e = [...document.querySelectorAll('#screen-admin button, #screen-admin [role=button]')].find((x) => /환자 기록·리포트/.test(x.innerText || '')); if (e) e.click(); }")
+            await pg.wait_for_timeout(700)
+            recs = await pg.evaluate("() => ({ txt: (document.getElementById('admRecList190')?.innerText || '').replace(/\\s+/g, ' '), n: document.querySelectorAll('#admRecList190 [data-admrec190]').length })")
+            chk('16E-2[admin] 환자 기록·리포트 목록 — 5명 · 마스킹(현* 님·김*○ 님) · 실명 0',
+                recs['n'] == 5 and '현* 님' in recs['txt'] and '김*○ 님' in recs['txt'] and '현수' not in recs['txt'] and '김○○' not in recs['txt'], [recs['n'], recs['txt'][:120]])
+            await pg.evaluate("() => document.querySelector('[data-s88=\"admin:sched\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => [...document.querySelectorAll('#a104First .a104-card')].find((c) => /심사 대기/.test(c.innerText || ''))?.click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#adminQueue [data-app-open=\"adm-1\"]')?.click()")
+            await pg.wait_for_timeout(700)
+            docs = await pg.evaluate("""() => { const b = document.querySelector('#appSheet [data-admin-doc-all]');
+              return b ? { t: (b.innerText || '').trim(), sheet: (document.getElementById('appSheet')?.innerText || '').replace(/\\s+/g, ' ') } : null; }""")
+            chk('16E-3[admin] 심사 상세 "전체 확인 (확인창)" 버튼 + "클릭 시 확인 모달이 열려요" 보조 문구',
+                docs and docs['t'] == '전체 확인 (확인창)' and '클릭 시 확인 모달이 열려요' in docs['sheet'], docs and docs['t'])
+            chk('16E-4[admin] v198 관리자 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ── 17. v198 — 대표 확정 2~7번: 처리방침 v1.2 · 포인트 규칙 · 두 번째 평가 삭제 · 상담 선택 3칸 + 민감정보 동의 · 당일 취소 관리자 예외 승인 · 수수료 표기 ──
+            # 17-A. 정적: pages/privacy.html v1.2 · 앱 내 링크/버전 표기 · 예시 안내 0 · 사과 포인트 0 · 두 번째 평가 0
+            pv198 = open(os.path.join(ROOT, 'pages', 'privacy.html'), encoding='utf-8').read()
+            chk('17A-1 처리방침 v1.2(시행 2026-12-26) — 기존 v1.1 내용 보존 + 민감정보 별도 선택 동의(동의 없이도 상담·예약 가능)',
+                '시행일 2026년 12월 26일 · 버전 1.2' in pv198 and '버전 1.1' not in pv198 and
+                '별도의 선택 동의' in pv198 and '동의하지 않아도 상담·예약' in pv198 and '제3자 제공' in pv198 and '쿠키·자동 수집 장치' in pv198)
+            chk('17A-2 처리방침 v1.2 — 가족 대리 신청(동의 주체) · 가족/보호자 리포트 수신 동의·공유 범위·철회(앱 설정 또는 고객센터 031-919-8577)',
+                '2의2. 가족 대리 신청 및 가족·보호자 리포트 수신 동의·철회' in pv198 and '동의 주체' in pv198 and '공유 범위' in pv198 and
+                '철회 방법' in pv198 and '가족과 기록 공유' in pv198 and '031-919-8577' in pv198)
+            idx197 = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+            ops197 = open(os.path.join(ROOT, 'ops.html'), encoding='utf-8').read()
+            chk('17A-3 앱 내 처리방침 링크/버전 표기 — index "개인정보 처리방침(v1.2)"·"v1.2 열기"·privacyVersion v1.2 · ops "개인정보 처리방침(v1.2)"·privacy_version v1.2',
+                '개인정보 처리방침(v1.2)' in idx197 and 'v1.2 열기' in idx197 and "privacyVersion: 'v1.2'" in idx197 and
+                '개인정보 처리방침(v1.2)' in ops197 and "privacy_version: 'v1.2'" in ops197 and '개인정보 처리방침 전문(v1.2 · 2026.12.26 시행)' in ops197)
+            chk('17A-4 약관·이용안내 포인트 확정 규칙 — 최대 30% · 12개월 · 결제 확정 7일 뒤 · "예시 안내" 0 · 사과 포인트 0 · 두 번째 평가 15,000원 0',
+                '최대 30%' in ops197 and '12개월' in ops197 and '결제가 확정된 뒤' in ops197 and '예시 안내' not in ops197 and
+                '사과 포인트' not in ops197 and '두 번째부터 다른 선생님의 평가' not in ops197 and 'c.eval.price' not in ops197 and
+                '예시 안내' not in idx197 and '최대 30%' in idx197 and '12개월' in idx197 and '7일 뒤' in idx197)
+            chk('17A-5 v198 수수료 표기 분리(정적) — index 고객 약관 "수수료 20,000원" 단일 · 내부 정산 "수수료 15,000원 + 운영·결제 5,000원 (총 20,000원)" · 관리자 검산식 유지',
+                '수수료 20,000원' in idx197 and '플랫폼 수수료' not in idx197 and '운영·결제 5,000원' not in idx197 and
+                '수수료 15,000원 + 운영·결제 5,000원 (총 20,000원)' in ops197 and
+                "수수료 ' + TT_FEES.won0(c.platformFee) + ' + 운영·결제 ' + TT_FEES.won0(c.operatingCost) + ' = 총 ' + TT_FEES.won0(Number(c.platformFee) + Number(c.operatingCost)) + ' (선생님 ' + TT_FEES.won0(c.basePayout) + ' / 고객 ' + TT_FEES.won0(c.consumerUnit) + ')</div>'" in ops197)
+
+            # 17-B. index 상담 폼 — 선택 3칸 신설 + 민감정보 선택 동의 연결
+            ctx = await new_ctx(browser)
+            posts197 = []
+            pg, errs = await new_page(ctx, posts197)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1500)
+            f197 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim() : '';
+              const lab = (id) => t(document.querySelector('#' + id + ' label'));
+              const sk = document.getElementById('inqSurgeryKind'), ph = document.getElementById('inqPhase'), dc = document.getElementById('inqDoctor');
+              return { sk: !!sk, ph: !!ph, dc: !!dc, memo: !!document.getElementById('inqDoctorMemo'), cons: !!document.getElementById('inqSensitiveConsent'),
+                labSk: lab('fInqSurgeryKind'), labPh: lab('fInqPhase'), labDc: lab('fInqDoctor'),
+                consTxt: t(document.getElementById('inqSensitiveConsent')), reqHidden: document.getElementById('inqSensitiveReq') ? document.getElementById('inqSensitiveReq').hidden : null,
+                reqCount: document.querySelectorAll('#inqOptional [required]').length, file: !!document.querySelector('#inqFormWrap input[type="file"]') }; }""")
+            chk('17B-1[v3 상담폼] 선택(Optional) 3칸 신설 — 수술·진단 종류 (선택) / 시기 (선택) / 의사 주의사항 (선택) · required 0 · 파일 첨부 0',
+                f197['sk'] and f197['ph'] and f197['dc'] and f197['memo'] and f197['cons'] and
+                f197['labSk'].startswith('수술·진단 종류 (선택)') and f197['labPh'].startswith('시기 (선택)') and f197['labDc'].startswith('의사 주의사항 (선택)') and
+                f197['reqCount'] == 0 and f197['file'] is False and f197['reqHidden'] is True and
+                '민감정보' in f197['consTxt'] and '동의하지 않아도' in f197['consTxt'], f197)
+            await pg.evaluate(r"""() => {
+              const set = (id, v) => { const e = document.getElementById(id); if (!e) return; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+              set('inqName', '김테스트'); set('inqPhone', '010-1234-5678'); set('inqBody', '어머니 무릎 수술 후 운동 상담을 원해요.');
+              const ag = document.getElementById('inqAgree'); if (ag && ag.getAttribute('aria-pressed') !== 'true') ag.click();
+              set('inqSurgeryKind', '무릎 인공관절 수술');
+            }""")
+            await pg.wait_for_timeout(250)
+            f197b = await pg.evaluate(r"""() => ({ reqHidden: document.getElementById('inqSensitiveReq') ? document.getElementById('inqSensitiveReq').hidden : null,
+              aria: document.getElementById('inqSensitiveConsent') ? document.getElementById('inqSensitiveConsent').getAttribute('aria-required') : null,
+              hook: window.__ttSensitive197 || null })""")
+            chk('17B-2[v3 상담폼] 3항목 중 하나 입력 → 민감정보 선택 동의가 필수(*)로 연결',
+                f197b['reqHidden'] is False and f197b['aria'] == 'true' and (f197b['hook'] or {}).get('required') is True, f197b)
+            await pg.evaluate("() => document.getElementById('inqSubmit')?.click()")
+            await pg.wait_for_timeout(600)
+            f197c = await pg.evaluate(r"""() => ({ done: document.getElementById('inqDone') ? !document.getElementById('inqDone').hidden : null, toast: (document.getElementById('toast') || {}).textContent || '' })""")
+            chk('17B-3[v3 상담폼] 입력했는데 동의 미체크 → 제출 차단 + 안내', f197c['done'] is False and '민감정보' in f197c['toast'], f197c)
+            await pg.evaluate("() => document.getElementById('inqSensitiveConsent')?.click()")
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => document.getElementById('inqSubmit')?.click()")
+            await pg.wait_for_timeout(1000)
+            f197d = await pg.evaluate(r"""() => ({ done: document.getElementById('inqDone') ? !document.getElementById('inqDone').hidden : null, consent: (window.__ttokttok && window.__ttokttok.state && window.__ttokttok.state.consult) ? window.__ttokttok.state.consult.sensitiveConsent : null })""")
+            note197 = ''
+            try:
+                note197 = json.loads(posts197[-1]).get('note', '') if posts197 else ''
+            except Exception:
+                note197 = posts197[-1] if posts197 else ''
+            chk('17B-4[v3 상담폼] 동의 체크 후 제출 완료 — note에 "수술·진단 종류" · "[민감정보 선택 동의]" 포함',
+                f197d['done'] is True and f197d['consent'] is True and '수술·진단 종류 무릎 인공관절 수술' in note197 and '[민감정보 선택 동의]' in note197, [f197d, note197[:200]])
+            chk('17B-5[v3 상담폼] 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 17-C. index 상담 폼 — 3항목 미입력이면 동의 체크 없이 그대로 제출
+            ctx = await new_ctx(browser)
+            posts197b = []
+            pg, errs = await new_page(ctx, posts197b)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1500)
+            await pg.evaluate(r"""() => { const set = (id, v) => { const e = document.getElementById(id); if (!e) return; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+              set('inqName', '김테스트'); set('inqPhone', '010-1234-5678'); set('inqBody', '가격과 방문 가능 지역이 궁금해요.');
+              const ag = document.getElementById('inqAgree'); if (ag && ag.getAttribute('aria-pressed') !== 'true') ag.click(); }""")
+            await pg.wait_for_timeout(200)
+            await pg.evaluate("() => document.getElementById('inqSubmit')?.click()")
+            await pg.wait_for_timeout(1000)
+            c197 = await pg.evaluate(r"""() => ({ done: document.getElementById('inqDone') ? !document.getElementById('inqDone').hidden : null, consent: (window.__ttokttok && window.__ttokttok.state && window.__ttokttok.state.consult) ? window.__ttokttok.state.consult.sensitiveConsent : null })""")
+            note197b = ''
+            try:
+                note197b = json.loads(posts197b[-1]).get('note', '') if posts197b else ''
+            except Exception:
+                note197b = posts197b[-1] if posts197b else ''
+            chk('17C[v3 상담폼] 3항목 미입력 → 동의 체크 없이 그대로 제출 완료 · 민감정보 태그 0',
+                c197['done'] is True and c197['consent'] is not True and '민감정보' not in note197b, [c197, note197b[:160]])
+            chk('17C-2[v3 상담폼] 무입력 제출 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 17-D. index 약관·정책 시트 — 수수료 20,000원 단일 · 포인트 확정 규칙 · 처리방침 v1.2 링크
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/my', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1500)
+            await pg.evaluate("() => document.querySelector('[data-act=\"terms\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            tm197 = await pg.evaluate(r"""() => { const b = document.getElementById('sheetBody'); const t = b ? (b.innerText || '').replace(/\s+/g, ' ') : '';
+              return { title: (document.getElementById('sheetTitle') || {}).innerText || '', t, hasFee20: t.includes('수수료 20,000원'), hasSplit: t.includes('15,000'),
+                hasPoint: t.includes('최대 30%') && t.includes('12개월') && t.includes('7일 뒤'), hasPrivacy: t.includes('개인정보 처리방침 v1.2'),
+                link: !!b?.querySelector('a[href="pages/privacy.html"]'), linkTxt: b?.querySelector('a[href="pages/privacy.html"]') ? (b.querySelector('a[href="pages/privacy.html"]').parentElement.innerText || '').replace(/\s+/g, ' ') : '' }; }""")
+            chk('17D[v3 약관·정책 시트] 수수료 20,000원 단일 · 15,000 분리 0 · 포인트 확정 규칙 · 처리방침 v1.2 표기/링크',
+                tm197['hasFee20'] and not tm197['hasSplit'] and tm197['hasPoint'] and tm197['hasPrivacy'] and tm197['link'] and 'v1.2' in tm197['linkTxt'],
+                {k: tm197[k] for k in ('hasFee20', 'hasSplit', 'hasPoint', 'hasPrivacy', 'link', 'linkTxt')})
+            chk('17D-2[v3 약관·정책 시트] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 17-F. 선생님 당일 취소 요청 → 관리자 예외 승인 대기 → 반려/승인(사유 입력)
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /일정/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(700)
+            t0 = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82();
+              const d = new Date(); const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+              if (!(p.schedule || []).some((s) => s.id === 't-dc197')) p.schedule.push({ id: 't-dc197', patient: '박○○ 님', region: '경기 파주시 야당동', date: iso.slice(5).replace('-', '.'), dateIso: iso, time: '09:00', pass: '1회권', checked: false, status: 'confirmed' });
+              return { iso }; }""")
+            await pg.evaluate("(iso) => document.querySelector('[data-cal-day=\"' + iso + '\"]')?.click()", t0['iso'])
+            await pg.wait_for_timeout(600)
+            dc0 = await pg.evaluate(r"""() => { const box = document.getElementById('tpScheduleList'); const card = box ? box.querySelector('.tp-sched[data-sched="t-dc197"]') : null;
+              const btn = card ? card.querySelector('[data-tp-daycancel]') : null; return { card: !!card, btn: !!btn, txt: card ? (card.innerText||'').replace(/\s+/g,' ').trim() : '' }; }""")
+            cf0 = {'open': False, 'desc': ''}
+            if dc0['btn']:
+                await pg.evaluate("() => document.querySelector('#tpScheduleList .tp-sched[data-sched=\"t-dc197\"] [data-tp-daycancel]')?.click()")
+                await pg.wait_for_timeout(350)
+                cf0 = await pg.evaluate(r"""() => { const cs = document.getElementById('confirmSheet'); const d = document.getElementById('confirmDesc');
+                  return { open: cs ? (cs.classList.contains('is-open') || cs.classList.contains('on')) : false, desc: d ? d.textContent : '' }; }""")
+                await pg.evaluate("() => document.getElementById('confirmOk98')?.click()")
+                await pg.wait_for_timeout(500)
+            pend = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const s1 = p.schedule.find((s) => s.id === 't-dc197');
+              const O = window.__ttOps195; return { ap: s1.dayCancelApproval || null, status: s1.status || '', html: O.schedHtml(s1, true), toast: (document.getElementById('toast')||{}).textContent || '', visit: window.__ttVisit187 || null }; }""")
+            chk('17F-1[teacher] 당일 취소 요청 → 즉시 확정·차감 0 · "관리자 예외 승인 대기" 상태로 접수 (확인 모달에 예외 승인 안내)',
+                bool(dc0['btn']) and cf0['open'] and '관리자 예외 승인' in cf0['desc'] and (pend['ap'] or {}).get('status') == 'pending' and pend['status'] != 'canceled' and
+                '관리자 예외 승인 대기' in pend['html'] and 'data-tp-daycancel' not in pend['html'] and (pend['ap'] or {}).get('deductSessions', 0) == 0,
+                [dc0, cf0, pend['ap'], pend['status'], (pend['html'] or '')[:120]])
+
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            ad0 = await pg.evaluate(r"""() => { const b = document.getElementById('adminDayCancelBoard'); return { open: !!b, txt: b ? (b.innerText||'').replace(/\s+/g,' ').trim() : '', btn: !!document.querySelector('[data-daycancel-open197]'), hook: window.__ttDayCancel197 || null }; }""")
+            chk('17F-2[admin] 관리자 화면 — 당일 취소 예외 승인 대기 카드 + "승인/반려 (사유 입력)" 버튼',
+                ad0['open'] and '관리자 예외 승인 대기' in ad0['txt'] and ad0['btn'], ad0)
+            await pg.evaluate("() => document.querySelector('[data-daycancel-open197]')?.click()")
+            await pg.wait_for_timeout(400)
+            md0 = await pg.evaluate(r"""() => { const el = document.getElementById('admDayCancel197'); const info = document.getElementById('admDayCancelInfo197');
+              return { open: el ? el.classList.contains('is-open') : false, title: (document.getElementById('admDayCancelTitle197')||{}).textContent||'', info: info ? info.innerText.replace(/\s+/g,' ') : '',
+                hasReason: !!document.getElementById('admDayCancelReason197'), hasApprove: !!document.getElementById('admDayCancelApprove197'), hasReject: !!document.getElementById('admDayCancelReject197') }; }""")
+            chk('17F-3[admin] 승인/반려 사유 입력 모달 — 제목·대상 정보·사유 칸·승인 버튼·반려 버튼',
+                md0['open'] and md0['hasReason'] and md0['hasApprove'] and md0['hasReject'] and '관리자 예외 승인' in md0['info'], md0)
+            await pg.evaluate("() => document.getElementById('admDayCancelApprove197')?.click()")
+            await pg.wait_for_timeout(300)
+            nr0 = await pg.evaluate(r"""() => { const e = document.getElementById('admDayCancelErr197'); const p = window.__ttGetPartner82(); const s1 = p.schedule.find((s) => s.id === 't-dc197');
+              return { err: e ? (e.hidden ? '' : e.textContent) : '', ap: s1.dayCancelApproval && s1.dayCancelApproval.status, status: s1.status || '' }; }""")
+            chk('17F-4[admin] 사유 없이 승인 → "사유를 입력해 주세요" 차단 · 대기 상태 유지',
+                '사유' in nr0['err'] and nr0['ap'] == 'pending' and nr0['status'] != 'canceled', nr0)
+            await pg.evaluate(r"""() => { const r = document.getElementById('admDayCancelReason197'); r.value = '고객 동의 없이 요청돼 방문 진행으로 반려'; r.dispatchEvent(new Event('input', { bubbles: true })); }""")
+            await pg.evaluate("() => document.getElementById('admDayCancelReject197')?.click()")
+            await pg.wait_for_timeout(600)
+            rj0 = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const s1 = p.schedule.find((s) => s.id === 't-dc197'); const b = document.getElementById('adminDayCancelBoard');
+              return { ap: s1.dayCancelApproval || null, status: s1.status || '', board: b ? (b.innerText||'').replace(/\s+/g,' ') : '', toast: (document.getElementById('toast')||{}).textContent || '', dec: window.__ttDayCancelDec197 || null }; }""")
+            chk('17F-5[admin] 반려 — 사유 저장 · 방문 유지(취소 0·차감 0) · 대기열에서 제거 · 안내 토스트',
+                (rj0['ap'] or {}).get('status') == 'rejected' and rj0['status'] != 'canceled' and (rj0['ap'] or {}).get('deductSessions', 0) == 0 and
+                '반려' in rj0['toast'] and (rj0['dec'] or {}).get('decision') == 'rejected' and '고객 동의 없이' in ((rj0['ap'] or {}).get('decisionReason', '')) and
+                '기다리는 선생님 당일 취소 요청이 없어요' in rj0['board'], [rj0['ap'], rj0['status'], rj0['toast'], (rj0['board'] or '')[:80]])
+
+            # 반려 후 선생님 재요청 → 관리자 예외 승인(이용권 1회 차감)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => /일정/.test(x.innerText || '') && x.offsetParent !== null)?.click()")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("(iso) => document.querySelector('[data-cal-day=\"' + iso + '\"]')?.click()", t0['iso'])
+            await pg.wait_for_timeout(600)
+            dc1 = await pg.evaluate(r"""() => { const box = document.getElementById('tpScheduleList'); const card = box ? box.querySelector('.tp-sched[data-sched="t-dc197"]') : null;
+              const btn = card ? card.querySelector('[data-tp-daycancel]') : null; return { card: !!card, btn: !!btn, txt: card ? (card.innerText||'').replace(/\s+/g,' ').trim() : '' }; }""")
+            if dc1['btn']:
+                await pg.evaluate("() => document.querySelector('#tpScheduleList .tp-sched[data-sched=\"t-dc197\"] [data-tp-daycancel]')?.click()")
+                await pg.wait_for_timeout(300)
+                await pg.evaluate("() => document.getElementById('confirmOk98')?.click()")
+                await pg.wait_for_timeout(500)
+            pend2 = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const s1 = p.schedule.find((s) => s.id === 't-dc197'); return { ap: s1.dayCancelApproval || null, status: s1.status || '' }; }""")
+            chk('17F-6[teacher] 반려 후 재요청 — 다시 "관리자 예외 승인 대기" 접수(취소 0)',
+                bool(dc1['btn']) and (pend2['ap'] or {}).get('status') == 'pending' and pend2['status'] != 'canceled', [dc1, pend2])
+
+            await pg.goto(BASE + 'demo.html#admin', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => document.querySelector('[data-daycancel-open197]')?.click()")
+            await pg.wait_for_timeout(400)
+            await pg.evaluate(r"""() => { const r = document.getElementById('admDayCancelReason197'); r.value = '고객 확인 완료 · 당일 취소 동의'; r.dispatchEvent(new Event('input', { bubbles: true })); }""")
+            await pg.evaluate("() => document.getElementById('admDayCancelApprove197')?.click()")
+            await pg.wait_for_timeout(700)
+            ap0 = await pg.evaluate(r"""() => { const p = window.__ttGetPartner82(); const s1 = p.schedule.find((s) => s.id === 't-dc197'); const b = document.getElementById('adminDayCancelBoard');
+              return { ap: s1.dayCancelApproval || null, status: s1.status || '', ded: s1.deductedSessions || 0, board: b ? (b.innerText||'').replace(/\s+/g,' ') : '',
+                toast: (document.getElementById('toast')||{}).textContent || '', dec: window.__ttDayCancelDec197 || null }; }""")
+            chk('17F-7[admin] 예외 승인 — 취소 확정 · 이용권 1회 차감 · 사유 저장 · 대기열 제거 · 안내 토스트',
+                (ap0['ap'] or {}).get('status') == 'approved' and ap0['status'] == 'canceled' and (ap0['ap'] or {}).get('deductSessions') == 1 and ap0['ded'] == 1 and
+                (ap0['dec'] or {}).get('decision') == 'approved' and (ap0['dec'] or {}).get('deductSessions') == 1 and '예외 승인' in ap0['toast'] and
+                '기다리는 선생님 당일 취소 요청이 없어요' in ap0['board'], [ap0['ap'], ap0['status'], ap0['toast']])
+            chk('17F-8[teacher/admin] 당일 취소 예외 승인 여정 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # ══ 18. v198 — 게스트 포인트·수수료 노출 · 위탁계약 30% · id 653(P0 3건 + P1) ══
+            # 18-A. index 게스트 홈·상세·찾기 노출
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1300)
+            g18 = await pg.evaluate(r"""() => { const pt = document.getElementById('homePointRule198'), fe = document.getElementById('homeFeeRule198');
+              const t = document.body.innerText;
+              return { pt: pt ? pt.innerText : '', fe: fe ? fe.innerText : '', split: /15,000|운영·결제/.test(t), faqs: Array.from(document.querySelectorAll('#homeFaq details summary')).map((x) => x.innerText) }; }""")
+            chk('18A-1[v3 게스트 홈] 포인트 규칙(30%·12개월·결제 확정 7일 뒤) · 수수료 20,000원 단일 표기 가격 카드에 노출 · 분리표기 0',
+                '30%' in g18['pt'] and '12개월' in g18['pt'] and '결제 확정 7일 뒤' in g18['pt'] and '수수료 20,000원' in g18['fe'] and not g18['split'], g18)
+            chk('18A-2[v3 게스트 홈] FAQ에 포인트·수수료 질문 노출', any('포인트' in x for x in g18['faqs']) and any('수수료' in x for x in g18['faqs']), g18['faqs'])
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/detail/A', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1100)
+            d18 = await pg.evaluate(r"""() => { const t = document.body.innerText; return { pt: t.includes('최대 30%'), fee: t.includes('수수료 20,000원'), mo: t.includes('12개월'), split: /15,000|운영·결제/.test(t) }; }""")
+            chk('18A-3[v3 상세] 방문 안내에 포인트 규칙·수수료 20,000원 단일 노출 · 분리 0', d18['pt'] and d18['fee'] and d18['mo'] and not d18['split'], d18)
+            await pg.wait_for_timeout(200)
+            chk('18A-3b[v3 게스트 홈·상세] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+            for ts in ('sm', 'lg'):
+                c2 = await new_ctx(browser, textsize=ts)
+                p2, e2 = await new_page(c2)
+                await p2.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
+                await p2.wait_for_timeout(1100)
+                f18 = await p2.evaluate(r"""() => { const chip = document.querySelector('.chips [data-cond]'); const row = chip.closest('.chips'); const r = chip.getBoundingClientRect();
+                  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                  return { mask: getComputedStyle(row).webkitMaskImage, hit: !!top && !!top.closest('[data-cond]'), w: Math.round(r.width), h: Math.round(r.height) }; }""")
+                chk(f'18A-4[v3 찾기·{ts}] 분야 필터 칩 검은 띠 0(마스크 none) · 칩 보이고 클릭 가능', (not f18['mask'] or f18['mask'] == 'none') and f18['hit'] and f18['w'] > 20 and f18['h'] >= 40, f18)
+                chk(f'18A-4b[v3 찾기·{ts}] 페이지 오류 0', not e2, e2[:2])
+                all_errs += e2
+                await c2.close()
+            # 18-A-5 홈 히어로·프로모 이미지 정상 로드(검은 박스 0)
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            await pg.evaluate("() => document.getElementById('heroCarousel')?.scrollIntoView()")
+            await pg.wait_for_timeout(900)
+            h18 = await pg.evaluate(r"""() => Array.from(document.querySelectorAll('.hero-card img')).map((i) => ({ ok: i.complete && i.naturalWidth > 0, nw: i.naturalWidth, vis: getComputedStyle(i).visibility }))""")
+            chk('18A-5[v3 홈] 히어로·프로모 이미지 3장 정상 로드(naturalWidth>0 · 검은 박스 0)', len(h18) == 3 and all(x['ok'] and x['vis'] == 'visible' for x in h18), h18)
+            chk('18A-6[v3 홈] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-C. FAQ 검색어 잔존 해소 (재진입·초기화)
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1200)
+            await pg.evaluate("(t) => { const q = document.getElementById('faqQ'); q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); }", '환불')
+            await pg.wait_for_timeout(300)
+            r18a = await pg.evaluate("() => ({ reset: !!document.getElementById('faqReset198'), val: document.getElementById('faqQ').value })")
+            await pg.evaluate("() => document.getElementById('faqReset198')?.click()")
+            await pg.wait_for_timeout(400)
+            r18b = await pg.evaluate("() => ({ val: document.getElementById('faqQ').value, hidden: document.querySelectorAll('#faqList details[hidden]').length })")
+            chk('18C-1[v3 FAQ] 검색어 입력 시 초기화 버튼 노출 · 누르면 검색어 비우고 전체 목록 복귀', r18a['reset'] and r18a['val'] == '환불' and r18b['val'] == '' and r18b['hidden'] == 0, [r18a, r18b])
+            await pg.evaluate("(t) => { const q = document.getElementById('faqQ'); q.value = t; q.dispatchEvent(new Event('input', { bubbles: true })); }", '환불')
+            await pg.wait_for_timeout(250)
+            await pg.evaluate("() => { const t = document.querySelector('.tabbar .tab[data-tab=\"home\"]'); t && t.click(); }")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => { const t = document.querySelector('.tabbar .tab[data-tab=\"consult\"]'); t && t.click(); }")
+            await pg.wait_for_timeout(600)
+            r18c = await pg.evaluate("() => ({ val: document.getElementById('faqQ').value, hidden: document.querySelectorAll('#faqList details[hidden]').length })")
+            chk('18C-2[v3 FAQ] 다른 탭 다녀오면 FAQ 검색어 잔존 0 (입력 비움·전체 목록)', r18c['val'] == '' and r18c['hidden'] == 0, r18c)
+            chk('18C-3[v3 FAQ] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-D. 스플래시(인트로)와 시작 게이트 겹침 0 — 인트로가 완전히 사라진 뒤 게이트 표시
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(700)
+            s18a = await pg.evaluate("() => { const i = document.getElementById('intro'), g = document.getElementById('entryGate'); return { introShown: !!i && !i.hidden && getComputedStyle(i).display !== 'none', gateHidden: !!g && g.hidden }; }")
+            await pg.wait_for_timeout(2700)
+            s18b = await pg.evaluate("() => { const i = document.getElementById('intro'), g = document.getElementById('entryGate'); return { introHidden: !i || i.hidden || getComputedStyle(i).display === 'none', gateShown: !!g && !g.hidden && getComputedStyle(g).display !== 'none' }; }")
+            chk('18D-1[v3 스플래시] 인트로 표시 중에는 게이트를 밑에 깔지 않음 · 인트로 종료 후 게이트 표시(겹침 0)', s18a['introShown'] and s18a['gateHidden'] and s18b['introHidden'] and s18b['gateShown'], [s18a, s18b])
+            chk('18D-2[v3 스플래시] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-B. 데모 고객 홈 규칙 노출 · 다음 방문 카드 · 마스크 0 · 글자 크기 세그먼트 클릭
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#customer', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => document.getElementById('homeVisitRail')?.scrollIntoView({ block: 'center' })")
+            await pg.wait_for_timeout(400)
+            dm18 = await pg.evaluate(r"""() => { const rb = document.getElementById('demoHomeRule198'); const rail = document.querySelector('.d3-rail'); const mask = rail ? getComputedStyle(rail).webkitMaskImage : 'x';
+              const visit = document.querySelector('.d3-visit'); let hit = false;
+              if (visit) { const r = visit.getBoundingClientRect(); const t = document.elementFromPoint(r.left + Math.min(30, r.width / 2), r.top + Math.min(30, r.height / 2)); hit = !!t && (!!t.closest('.d3-visit') || !!t.closest('#homeVisitRail')); }
+              return { rule: rb ? rb.innerText.replace(/\\s+/g, ' ') : '', mask: mask || 'none', visitHit: hit, split: /15,000|운영·결제/.test(document.body.innerText), wallet: (document.getElementById('homeWalletMeta')?.innerText || '') + ' / ' + (document.getElementById('homePassCount2')?.innerText || '') }; }""")
+            chk('18B-1[데모 고객 홈] 포인트 규칙·수수료 20,000원 단일 노출 · 레일 마스크 0 · 다음 방문 카드 가림 0 · 분리표기 0 · 10회권 7/10',
+                '30%' in dm18['rule'] and '12개월' in dm18['rule'] and '수수료 20,000원' in dm18['rule'] and dm18['mask'] == 'none' and dm18['visitHit'] and not dm18['split'] and '10회권' in dm18['wallet'] and '7' in dm18['wallet'], dm18)
+            await pg.evaluate("() => { const b = [...document.querySelectorAll('.tabbtn')].find((x) => x.innerText.trim() === '내 정보'); b && b.click(); }")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("() => document.getElementById('mpSettings')?.click()")
+            await pg.wait_for_timeout(600)
+            await pg.evaluate("() => document.querySelector('#mpTextSize [data-textsize=\"xl\"]')?.scrollIntoView({ block: 'center' })")
+            await pg.wait_for_timeout(200)
+            await pg.tap('#mpTextSize [data-textsize="xl"]')
+            await pg.wait_for_timeout(450)
+            fs18a = await pg.evaluate("() => ({ ts: document.documentElement.getAttribute('data-textsize'), ls: localStorage.getItem('ttokttok_textsize_v1') })")
+            await pg.evaluate("() => document.querySelector('#mpTextSize [data-textsize=\"md\"]')?.scrollIntoView({ block: 'center' })")
+            await pg.wait_for_timeout(200)
+            await pg.tap('#mpTextSize [data-textsize="md"]')
+            await pg.wait_for_timeout(450)
+            fs18b = await pg.evaluate("() => document.documentElement.getAttribute('data-textsize')")
+            chk('18B-2[데모 글자 크기] 아주 크게 터치 클릭 → 즉시 적용(xl) · 보통 클릭 → 복귀(md)', fs18a['ts'] == 'xl' and fs18a['ls'] == 'xl' and fs18b in (None, 'md'), [fs18a, fs18b])
+            chk('18B-3[데모 고객 홈·설정] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-B-4 아주 크게 데모 홈 — 다음 방문 카드·탭바 잘림 0
+            ctx = await new_ctx(browser, textsize='lg')
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#customer', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            xl18 = await pg.evaluate(r"""() => { const v = document.querySelector('.d3-visit'); const t = document.querySelector('.tabbar');
+              return { v: v ? [v.clientHeight, v.scrollHeight] : null, t: t ? [t.clientHeight, t.scrollHeight] : null }; }""")
+            chk('18B-4[데모 아주 크게] 다음 방문 카드·탭바 세로 잘림 0 (clientHeight ≥ scrollHeight)',
+                bool(xl18['v']) and xl18['v'][0] + 2 >= xl18['v'][1] and bool(xl18['t']) and xl18['t'][0] + 2 >= xl18['t'][1], xl18)
+            chk('18B-5[데모 아주 크게] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-E. 선생님 위탁계약서 포인트 확정 규칙(30%·12개월·7일 뒤 적립) · 옛 50% 0
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(2600)
+            await pg.evaluate("() => document.getElementById('tpContractRow81')?.click()")
+            await pg.wait_for_timeout(700)
+            ct18 = await pg.evaluate("() => (document.getElementById('as81ContractBody')?.innerText || '').replace(/\\s+/g, ' ')")
+            chk('18E-1[선생님 위탁계약서] 포인트 확정 규칙 — 최대 30% 사용 · 12개월 · 결제 확정 7일 뒤 적립 · 옛 50%·8할 문구 0',
+                '최대 30%' in ct18 and '12개월' in ct18 and '결제가 확정된 날로부터 7일 뒤' in ct18 and '50%' not in ct18 and '8할' not in ct18, ct18[:200])
+            chk('18E-2[선생님 위탁계약서] 페이지 오류 0', not errs, errs[:3])
+            all_errs += errs
+            await ctx.close()
+
+            # 18-F. 소스·빌드 전체 옛 포인트 50% 문구 0
+            stale50 = []
+            for rel in ('src/app.template.html', 'src/v3/js/data.js', 'src/v3/js/sheets.js', 'index.html', 'ops.html', 'demo.html'):
+                txt = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+                if ('결제 시 50%' in txt) or ('나머지 50%' in txt) or ('8할 이상' in txt):
+                    stale50.append(rel)
+            chk('18F 옛 포인트 50% 문구 — 소스·빌드 전체 0건', not stale50, stale50)
+
+            chk('12 전체 콘솔·페이지 오류 0', not all_errs, all_errs[:5])
+            await browser.close()
+    finally:
+        srv.terminate()
+
+    fails = [r for r in results if not r[1]]
+    print('\n=== v198 verify: ' + str(len(results) - len(fails)) + ' 통과 / ' + str(len(fails)) + ' 실패 ===')
+    for name, ok, detail in fails:
+        print(' - ' + name + ((' :: ' + str(detail)[:300]) if detail != '' else ''))
+    sys.exit(1 if fails else 0)
+
+asyncio.run(main())

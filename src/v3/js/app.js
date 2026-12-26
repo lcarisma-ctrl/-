@@ -529,6 +529,9 @@ function render() {
     /* v191 — 검색어 맥락(contextQ)은 상세의 '상담 문의하기'로 들어온 1회만 유지한다 */
     if (state._consultKeepQ) state._consultKeepQ = false;
     else if (state.consult && state.consult.contextQ) { state.consult.contextQ = ''; ctx.save(); }
+    /* v198 — FAQ 검색어·분류는 다른 화면에 다녀오면 비운다(재진입 시 이전 검색어 잔존 해소) */
+    if (state.find && state.find.faqQ) { state.find.faqQ = ''; ctx.save(); }
+    if (state.faqCat && state.faqCat !== '전체') { state.faqCat = '전체'; ctx.save(); }
   }
   prevScreenFor174 = name;
 
@@ -833,9 +836,10 @@ window.addEventListener('popstate', () => {
 });
 Gate.initGate(ctx);
 render();
-Gate.runIntro();
 const kakaoBoot = Gate.handleKakaoRedirect(ctx);
-if (!kakaoBoot) Gate.maybeShowGate(ctx);
+/* v198 — 스플래시가 완전히 사라진 뒤 게이트를 연다(겹침 0) */
+const introPlayed = Gate.runIntro(() => { if (!kakaoBoot) Gate.maybeShowGate(ctx); });
+if (!kakaoBoot && !introPlayed) Gate.maybeShowGate(ctx);
 const payHandled = handlePayReturn();
 if (payHandled && !location.hash) location.hash = '#/home';
 if (!payHandled) handlePayBack();
@@ -868,7 +872,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v197',
+  version: 'v198',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

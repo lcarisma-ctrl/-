@@ -242,6 +242,7 @@ export function html(ctx) {
         <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
       </label>
       <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
+      <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
       <div class="faq" id="faqList">
         ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
         <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
@@ -324,6 +325,8 @@ export function mount(el, ctx) {
     });
     const empty = el.querySelector('#faqEmpty');
     if (empty) empty.hidden = shown > 0;
+    const rst = el.querySelector('#faqResetRow198');
+    if (rst) rst.hidden = !(tokens.length || cat !== '전체');
   };
   applyFaqFilter();
   el.addEventListener('input', (e) => {
@@ -397,6 +400,13 @@ export function mount(el, ctx) {
         c.done = false; ctx.save(); ctx.rerender();
       }
       return;
+    }
+    const faqResetB = e.target.closest('[data-faq-reset198]');
+    if (faqResetB) {
+      /* v198 — FAQ 검색어·분류 초기화 버튼: 입력창·목록·분류 칩을 한 번에 되돌린다 */
+      if (ctx.state.find) ctx.state.find.faqQ = '';
+      ctx.state.faqCat = '전체';
+      ctx.save(); ctx.rerender(); return;
     }
     const fcatB = e.target.closest('[data-faq-cat]');
     if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }

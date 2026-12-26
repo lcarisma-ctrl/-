@@ -27,7 +27,7 @@ function reduceMotion() {
 function isBot() { try { return !!navigator.webdriver; } catch (_) { return false; } }
 
 /* ---------- 1) 인트로 (v158 runIntro 이식) ---------- */
-export function runIntro() {
+export function runIntro(onDone) {
   const el = document.getElementById('intro');
   if (!el) return false;
   const force = qs('intro') === '1' || qs('intro') === 'yes';
@@ -45,7 +45,8 @@ export function runIntro() {
     done = true;
     if (timer) { clearTimeout(timer); timer = null; }
     el.classList.add('is-done');
-    setTimeout(() => { try { el.hidden = true; } catch (_) {} }, 340);
+    /* v198 — 스플래시 페이드가 끝나고 완전히 사라진 뒤에 시작 게이트를 연다(스플래시·게이트 겹침 방지) */
+    setTimeout(() => { try { el.hidden = true; } catch (_) {} try { if (typeof onDone === 'function') onDone(); } catch (_) {} }, 340);
   };
   timer = setTimeout(finish, 2100);
   try {

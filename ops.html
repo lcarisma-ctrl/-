@@ -6,7 +6,24 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v197">
+<meta name="app-version" content="v198">
+<style id="v198Style">
+/* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
+.d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
+.d3-rule198 b{display:inline;color:var(--blue-ink,#1B64DA);font-weight:800;margin-right:4px}
+.d3-rule198 span{display:block}
+.d3-rule198 span+span{margin-top:3px}
+/* v198 — 스크롤 페이드(mask-image) 제거: 찾기 분야 필터 칩·데모 다음 방문 레일이 검은 띠로 덮여 보이던 문제 해소 */
+.chips,.dates,.week-chips,.quick-chips,#teacherFilters,#regionFilters,.d3-rail,.d3-dates,.sum95,.hp-rail,#screen-teachers .t94-syms{-webkit-mask-image:none!important;mask-image:none!important}
+/* v198 — 아주 크게에서 데모 다음 방문 카드·탭바가 잘리지 않게 높이 자동 */
+html[data-textsize="lg"] .d3-visit,html[data-textsize="xl"] .d3-visit{height:auto!important;min-height:0!important;overflow:visible!important}
+html[data-textsize="lg"] .tabbar,html[data-textsize="xl"] .tabbar{height:auto!important;min-height:62px;overflow:visible!important}
+/* v198 — 데모 다음 방문 카드가 이미지/오버레이에 덮이지 않도록 레일 위치 고정 */
+.d3-rail{position:relative;z-index:1}
+.d3-hero{isolation:isolate}
+.d3-hero.is-noimg{background:#2F7BE8}
+.d3-hero.is-noimg::after{background:none}
+</style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -849,6 +866,10 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>
         </button>
         <p class="d3-micro">첫 방문 평가 무료 <span class="dt">·</span> 회당 60분</p>
+        <div class="d3-rule198" id="demoHomeRule198" aria-label="포인트·수수료 안내">
+          <span><b>포인트</b>10회 완주·결제 확정 7일 뒤 45,000P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</span>
+          <span><b>수수료</b>회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</span>
+        </div>
         </div>
         <div class="d3-col-side">
         <div class="d3-rail-head">
@@ -1669,7 +1690,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v197</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v198</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -2282,6 +2303,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           <div class="p94-r"><span>고객 혜택</span><b class="is-point">45,000P 적립 (10회 완주·결제 확정 7일 뒤)</b></div>
         </div>
         <p class="ps97-note">가격을 낮추는 대신 고객에게만 5%를 포인트로 드려요. 포인트는 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 적립되고, 회차권 결제에 1P=1원(결제액의 최대 30%)으로 쓰며, 적립일로부터 12개월 뒤 소멸해요.</p>
+        <p class="p94-note" id="p94Fee198">회당 90,000원에는 선생님 지급 70,000원과 똑똑쌤 수수료 20,000원이 포함돼 있어요. 고객이 따로 더 내는 비용은 없어요.</p>
         <button class="btn btn-navy mt-10" type="button" id="p97Buy" data-buy97="p10">10회권 구매하기 · 900,000원</button>
       </section>
 
@@ -4508,6 +4530,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         </div>
         <p class="pinfo93-line"><b>서비스 제공 기간</b><span id="bookInfoTerm93">결제일로부터 90일 이내 1회 60분 방문 완료</span></p>
         <p class="pinfo93-line"><b>취소·환불</b><span id="bookInfoRefund93">방문 24시간 전 100% 환불 · 24시간 이내 이용권 1회 차감 · 방문 시각 이후 환불 불가</span></p>
+        <p class="pinfo93-line" id="bookInfoRule198"><b>포인트·수수료</b><span>10회 완주·결제 확정 7일 뒤 45,000P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효 · 회당 90,000원에 수수료 20,000원 포함</span></p>
         <p class="pinfo93-line" id="bookInfoBankNotice141" hidden><b>결제 수단</b><span id="bookInfoBankNoticeText141"></span></p>
       </section>
 
@@ -5071,7 +5094,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v197 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v198 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5332,7 +5355,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v197', updatedAt: '2026-12-26', visitMinutes: 60,
+      version: 'v198', updatedAt: '2026-12-26', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5410,7 +5433,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v197'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v198'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -19206,7 +19229,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       profile: { name: '현수' },
       passes: [
         /* v186 — 8회권 잔여 5/8 = 3회 사용. 방문 완료 3건·최근 회차 3건이 모두 이 값에서 파생한다 */
-        { id: 'seed-pass', userId: 'usr-demo', passId: 'p8', name: '8회권', total: SEED_P8_TOTAL186, remaining: SEED_P8_REMAIN186, purchased: '2026.10.28', expire: '2027.01.27', status: 'active' },
+        { id: 'seed-pass', userId: 'usr-demo', passId: 'p10', name: '10회권', total: SEED_P8_TOTAL186, remaining: SEED_P8_REMAIN186, purchased: '2026.10.28', expire: '2027.01.27', status: 'active' },
         
         { id: 'seed-pass-p1', userId: 'usr-demo', passId: 'p1', name: '1회권', total: 1, remaining: 0, purchased: '2026.10.12', expire: '2026.12.11', status: 'expired' }
       ],
@@ -19216,7 +19239,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
          '방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(3)' 가 한 출처로 맞는다. */
       ].concat(seedP8Visits()),
       receipts: [
-        { id: 'pay-tt-261028-4192', no: 'TT-261028-4192', date: '2026.10.28', item: '8회권', amount: 592000, method: '신용/체크카드', status: 'paid' }
+        { id: 'pay-tt-261028-4192', no: 'TT-261028-4192', date: '2026.10.28', item: '10회권', amount: 900000, method: '신용/체크카드', status: 'paid' }
       ],
       /* v186 — 최근 회차 기록도 위 seedP8Visits(8회권 사용 3회)에서만 파생한다 */
       sessions: seedP8Sessions(),
@@ -19243,8 +19266,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v197';
-  var SEED_P8_TOTAL186 = 8;
+  var SEED_VERSION186 = 'v198';
+  var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
   var SEED_P8_FIRST_OFFSET186 = -30;
@@ -19266,16 +19289,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         memberName: '현수',
         date: TtModel.dateLabelOf(iso), day: TtModel.weekdayOf(iso), time: '10:30',
         teacher: '박○○ 선생님', teacherId: 'park', region: '경기 파주시 야당동', regionId: 'reg-경기-파주시',
-        status: 'completed', passId: 'p8', walletId: 'seed-pass', dateIso: iso,
+        status: 'completed', passId: 'p10', walletId: 'seed-pass', dateIso: iso,
         symptomCodes: ['stroke'],
-        amount: 0, paymentStatus: 'paid', memo: i + '회차 방문 재활 (예시 데이터) · 8회권 1회 차감'
+        amount: 0, paymentStatus: 'paid', memo: i + '회차 방문 재활 (예시 데이터) · 10회권 1회 차감'
       });
     }
     return out;
   }
   function seedP8Sessions() {
     return seedP8Visits().map(function (b, idx) {
-      return { id: 'seed-session-' + (idx + 1), teacherId: 'park', date: String(b.dateIso || '').replace(/-/g, '.'), time: b.time, round: (idx + 1) + '회차', pass: '8회권', reviewed: false };
+      return { id: 'seed-session-' + (idx + 1), teacherId: 'park', date: String(b.dateIso || '').replace(/-/g, '.'), time: b.time, round: (idx + 1) + '회차', pass: '10회권', reviewed: false };
     });
   }
   /* v186 — localStorage 에 예전 시드(8회권 5/8 · 방문 완료 2회 · 최근 5회차 11.22/8회차 11.08)가 남아 있으면
@@ -19485,7 +19508,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         { id: 'g3', no: 'G3', status: 'completed', dateIso: d3, time: '10:30', teacher: '박○○ 선생님', teacherId: 'park' },
         { id: 'gn', no: 'GN', status: 'confirmed', dateIso: dn, time: '10:30', teacher: '박○○ 선생님', teacherId: 'park' }
       ],
-      passes: [{ id: 'gp', name: '8회권', total: 8, remaining: 5, expire: off(32) }],
+      passes: [{ id: 'gp', name: '10회권', total: 10, remaining: 7, expire: off(32) }],
       journals: [mk(d1, 1), mk(d2, 2), mk(d3, 3)],
       assessments: [
         { kind: 'init', date: d1, scores: { pain: 7, motion: 3, balance: 4, adl: 3 } },
@@ -21287,7 +21310,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eMig194) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v197', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v198', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -29868,6 +29891,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     try {
       window.__ttokttokTextSize = { version: 'v42', current: cur, label: TEXT_SIZE_LABEL[cur], scale: cur === 'xl' ? 1.3 : (cur === 'lg' ? 1.15 : 1) };
     } catch (e) {}
+    try { window.__tt198SetTextSize = setTextSize; } catch (eTs3) {}
     return cur;
   }
   function setTextSize(size, announce) {
@@ -30535,7 +30559,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     /* v87 · 고객센터 1:1 상담 — 선생님과의 채팅(chatSheet)이 아니라 상담 접수함(csSheet)으로 */
     if (e.target.closest('#mpInquiry')) { if (typeof cs87Open === 'function') cs87Open({ view: 'list' }); else openChat('park', { as: 'customer', support: true }); return; }
     var textBtn = e.target.closest('#mpTextSize [data-textsize]');
-    if (textBtn) { setTextSize(textBtn.getAttribute('data-textsize'), true); return; }
+    if (textBtn) { try { window.__tt198FsClickAt = Date.now(); } catch (eTs) {} setTextSize(textBtn.getAttribute('data-textsize'), true); return; }
+    try { if (e.target.closest && e.target.closest('#tutTextSize [data-tut-size]')) window.__tt198FsClickAt = Date.now(); } catch (eTs2) {}
     
     if (e.target.closest('#accountSheet [data-book], #accountSheet [data-go]')) closeSheetEl('#accountSheet');
     if (e.target.closest('#roleSheet [data-role-switch], #roleSheet [data-admin-open]')) closeSheetEl('#roleSheet');
@@ -38062,7 +38087,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '똑똑쌤은 회당 결제액 90,000원(부가세 포함) 중 선생님 기본 수당 70,000원(모든 등급 공통 고정)을 지급하고, 수수료는 회당 15,000원 + 운영·결제 5,000원(총 20,000원)입니다. 환자 결제액은 등급과 무관하게 90,000원입니다.',
           '고객 결제 90,000원 = 선생님 기본 수당 70,000원 + 수수료 15,000원 + 운영·결제 5,000원 (총 20,000원)입니다. 인증·마스터 배지는 회당 수당이 아니라 상위 노출·신뢰 우대로 쓰이고, 마스터 우수 인센티브는 똑똑쌤 몫에서 지급합니다. 등급이 바뀌어도 기본 수당은 70,000원으로 같고, 이미 완료한 회차의 정산은 소급해 바뀌지 않습니다.',
           '정산은 회차 완료 D+3일에 확정되고, 매월 15일과 말일에 지급합니다.',
-          '포인트는 결제 시 50%, 회차 8할 이상 완주 시 나머지 50%를 적립하며, 5,000P부터 월 1회 본인 계좌로 출금을 신청할 수 있습니다.',
+          '고객 포인트는 10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립하고, 회차권 결제에 결제액의 최대 30%까지 사용할 수 있으며, 적립일로부터 12개월 뒤 소멸합니다. 현금으로 환급되지는 않습니다.',
           '평가지·일지 작성 보너스 포인트는 관리자 설정값(기본 500P, 최대 2,000P)을 따릅니다.',
           '회차권은 똑똑쌤에 귀속되며, 환자·선생님의 개인 연락처를 서로 공개하지 않고 직거래를 금지합니다. 위반 시 배정 제한·계약 해지 사유가 됩니다.',
           '환자 노쇼 시 이동·대기비 20,000원을 지급하고, 선생님 노쇼 시 해당 회차 수당은 0원이며 경고·배정 정지 기준을 따릅니다.',
@@ -40561,7 +40586,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       return compose(key === 'admin.new' ? 'admin.new' : key, Object.assign({
         date: sampleDate, time: '10:30', region: '경기 파주시 야당동', teacher: '이하늘',
         customer: '임*수', no: sampleNo, refund: '환불 규정에 따라 처리돼요.', name: '김선생', license: '물리치료사', from: '이하늘 선생님',
-        address: '경기 파주시 야당동 123-4 ○○아파트 101동 502호', round: '5회차 · 8회권', before: sampleDate + ' 10:30'
+        address: '경기 파주시 야당동 123-4 ○○아파트 101동 502호', round: '5회차 · 10회권', before: sampleDate + ' 10:30'
       }, ctx || {}));
     }
 
@@ -42976,7 +43001,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v197';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v198';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -45694,6 +45719,51 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     if(t.closest('#adminOpen80')||t.closest('#adminBadge80')){ setTimeout(function(){ try{ window.__renderAdminReviews161(); }catch(x){} }, 60); }
   });
   window.__adminChat161 = { open: openChat, close: closeChat };
+})();
+</script>
+<script id="v198FsTouch">
+/* v198 — 글자 크기 세그먼트(보통·크게·아주 크게): 터치/마우스 클릭이 어떤 이유로 click 이벤트로 이어지지 않을 때를 대비한 pointerup·touchend 폴백.
+   click 이 정상 발생하면(350ms 내) 폴백은 아무 것도 하지 않는다(중복 적용 0). */
+(function () {
+  'use strict';
+  window.__tt198FsClickAt = 0;
+  function pick(t) {
+    if (!t || !t.closest) return null;
+    var mp = t.closest('#mpTextSize [data-textsize]');
+    if (mp) return { kind: 'mp', btn: mp };
+    var tb = t.closest('#tutTextSize [data-tut-size]');
+    if (tb) return { kind: 'tut', btn: tb };
+    return null;
+  }
+  function apply(pickRes) {
+    if (pickRes.kind === 'mp') {
+      var v = pickRes.btn.getAttribute('data-textsize');
+      if (typeof window.__tt198SetTextSize === 'function') window.__tt198SetTextSize(v, true);
+    } else {
+      var v2 = pickRes.btn.getAttribute('data-tut-size');
+      var target = document.querySelector('#mpTextSize [data-textsize="' + v2 + '"]');
+      if (target) target.click();
+    }
+  }
+  function fallback(e) {
+    var t = e.target;
+    var p = pick(t);
+    if (!p) return;
+    var at = Date.now();
+    setTimeout(function () {
+      if (Date.now() - window.__tt198FsClickAt < 380) return; /* click 이 이미 처리함 */
+      try { apply(p); } catch (x) {}
+    }, 70);
+  }
+  document.addEventListener('touchend', fallback, { passive: true });
+  document.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') fallback(e); }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter' && e.key !== 'Spacebar') return;
+    var p = pick(e.target);
+    if (!p) return;
+    e.preventDefault();
+    try { apply(p); } catch (x) {}
+  }, true);
 })();
 </script>
 </body>

@@ -68,7 +68,7 @@ export function html(ctx) {
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
-  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '회당 90,000원에 수수료가 포함돼 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
@@ -275,6 +275,11 @@ export function html(ctx) {
             <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
+        </div>
+        <!-- v198 — 비로그인 게스트도 결제 전에 바로 보이도록 포인트 규칙·수수료 20,000원 단일 표기를 가격 카드에 항상 노출 -->
+        <div class="price-rule198" id="homeRules198">
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
+          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원에 선생님 지급 70,000원 + 수수료 20,000원 포함</p>
         </div>
       </div>
     </div>
