@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v201">
+<meta name="app-version" content="v202">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -496,6 +496,15 @@ body{scroll-padding-top:84px}
 html[data-textsize="xl"] #teacherList.t88-list .teacher.t94c .t94-foot{flex-wrap:wrap;row-gap:6px}
 html[data-textsize="xl"] #teacherList.t88-list .teacher.t94c .t94-foot .t94-now{white-space:normal;line-height:1.35}
 html[data-textsize="xl"] #teacherList.t88-list .teacher.t94c .t94-foot .t97-book{flex:0 0 auto}
+</style>
+
+<style id="v202Style">
+/* v202 — 추천 선생님 레일: 프로필 심사 중(예시 자리) 선생님은 순위 대신 '프로필 심사 중' 배지와 안내로 분리 */
+#teacherPick88 .pick202-note{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);color:var(--ink-amber,#9A5B12);font-size:var(--fs-11);font-weight:700;line-height:1.45;word-break:keep-all}
+#teacherPick88 .pick88-name .pk202-lic{display:inline-flex;align-items:center;gap:2px;margin-left:4px;font-size:var(--fs-10h);font-weight:800;color:var(--ink-amber,#9A5B12);background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);border-radius:6px;padding:2px 5px;white-space:nowrap;vertical-align:middle}
+#teacherPick88 .pick88-name .pk202-lic .ic{width:11px;height:11px}
+#teacherPick88Track .pick88-card.is-reviewing202{border-style:dashed;background:var(--surface-2,#F7F8FA)}
+#teacherPick88Track .pick88-card.is-reviewing202 .pick88-rate{color:var(--ink-caption,#616B79)}
 </style>
 
 <body>
@@ -1265,6 +1274,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       
       <section id="teacherPick88" aria-labelledby="teacherPick88Title" hidden>
         <div class="pick88-head"><h2 id="teacherPick88Title">추천 선생님</h2><span>등급·경력·후기 순</span></div>
+        <p class="pick202-note" id="teacherPick88Note" hidden></p>
         <div class="rail88" id="teacherPick88Track" role="list"></div>
       </section>
       
@@ -1706,7 +1716,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v201</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v202</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1720,7 +1730,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v201</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v202</p>
     </section>
 
     
@@ -5142,7 +5152,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v201 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v202 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5403,7 +5413,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v201', updatedAt: '2026-12-26', visitMinutes: 60,
+      version: 'v202', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5481,7 +5491,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v201'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v202'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -9549,6 +9559,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       return 'regular';
     }
 
+    /* v202 — 미지급(지급일 경과 → 지급예정) → 정산대기 → 지급 보류 → 지급완료 → 제외 순으로 보여 준다 */
+    function statementSortRank202(r) {
+      if (!r) return 9;
+      if (r.excluded || r.status === 'excluded') return 5;
+      if (r.status === 'scheduled') return r.payoutDueOverdue ? 0 : 1;
+      if (r.status === 'pending') return 2;
+      if (r.status === 'held') return 3;
+      if (r.status === 'paid') return 4;
+      return 6;
+    }
     function buildTeacherSettlementStatement(ctx, monthKey) {
       var c = ctx || {};
       var todayIso = String(c.todayIso || todayIsoKst()).slice(0, 10);
@@ -9642,17 +9662,19 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       months.sort().reverse();
 
       var rows = raw.filter(function (r) { return statementMonthOf(r.visitDate) === key; })
-        .sort(function (a, b) {
-          if (a.visitDate !== b.visitDate) return a.visitDate < b.visitDate ? 1 : -1;
-          return String(a.visitTime || '') < String(b.visitTime || '') ? 1 : (String(a.visitTime || '') > String(b.visitTime || '') ? -1 : 0);
-        })
         .map(function (r) {
           var dates = statementPayoutDates(r.visitDate, r.storedStatus);
           var type = statementTypeOf(r);
           var st = statementStatusOf({ excluded: !!r.excluded, storedStatus: r.storedStatus, confirmDate: dates.confirmDate }, todayIso);
-          var dueIso193 = dates.payoutDueDate || String(r.payoutDueDate || '').slice(0, 10);
+          var dueOriginal202 = dates.payoutDueDate || String(r.payoutDueDate || '').slice(0, 10);
+          var dueIso193 = dueOriginal202;
+          var overdue202 = false;
           /* v193 — 지급 예정인데 지급일이 지났으면 다음 지급일(15일·말일)로 정합 */
-          if (st === 'scheduled' && dueIso193 && dueIso193 < todayIso) dueIso193 = nextPayoutAfterIso193(todayIso) || dueIso193;
+          /* v202 — 지급일이 지난 미지급은 숨기지 않고 '미지급 · 지급일 경과' + '다음 지급일' 로 분리 표기 */
+          if (st === 'scheduled' && dueIso193 && dueIso193 < todayIso) {
+            overdue202 = true;
+            dueIso193 = nextPayoutAfterIso193(todayIso) || dueIso193;
+          }
           var payout = st === 'excluded' ? 0 : Math.max(0, Math.round(num(r.payoutAmount, 0)));
           var withholding = st === 'excluded' ? 0 : Math.round(payout * WITHHOLDING_RATE);
           return {
@@ -9669,8 +9691,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
             confirmDateLabel: dates.confirmDate ? TtFmt.dateFull(dates.confirmDate) : '-',
             payoutDueDate: dueIso193,
             payoutDueDateLabel: TtFmt.dateFull(dueIso193) || '-',
+            /* v202 — 원래 규칙상 지급 예정일(과거일 수 있음)과 지난 여부. 화면에는 과거 날짜를 '지급일'로 쓰지 않는다 */
+            payoutDuePlanned: dueOriginal202,
+            payoutDueOverdue: overdue202,
+            dueLabel202: overdue202 ? ('지급일 경과 · 다음 지급일 ' + (TtFmt.dateFull(dueIso193) || '-')) : ('지급일 ' + (TtFmt.dateFull(dueIso193) || '-')),
             status: st,
-            statusLabel: STATEMENT_STATUS_LABEL[st] || '정산대기',
+            statusLabel: overdue202 ? '미지급 · 지급일 경과' : (STATEMENT_STATUS_LABEL[st] || '정산대기'),
             excluded: st === 'excluded',
             consumerAmount: st === 'excluded' ? 0 : r.consumerAmount,
             platformFee: st === 'excluded' ? 0 : r.platformFee,
@@ -9685,6 +9711,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
             netExpected: payout - withholding,
             memo: r.memo
           };
+        })
+        .sort(function (a, b) {
+          /* v202 — 미지급(지급일 경과 → 지급예정) → 정산대기 → 지급 보류 → 지급완료 → 제외 순, 같은 묶음은 방문일 최신순 */
+          var pa = statementSortRank202(a), pb = statementSortRank202(b);
+          if (pa !== pb) return pa - pb;
+          if (a.payoutDueOverdue && b.payoutDueOverdue) {
+            var da = String(a.payoutDueDate || ''), db = String(b.payoutDueDate || '');
+            if (da !== db) return da < db ? -1 : 1;
+          }
+          if (a.visitDate !== b.visitDate) return a.visitDate < b.visitDate ? 1 : -1;
+          return String(a.visitTime || '') < String(b.visitTime || '') ? 1 : (String(a.visitTime || '') > String(b.visitTime || '') ? -1 : 0);
         });
 
       var totals = { consumer: 0, fee: 0, payout: 0, withholding: 0, netExpected: 0 };
@@ -9720,7 +9757,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         withholdingRate: WITHHOLDING_RATE,
         months: months,
         rows: rows,
-        counts: { total: rows.length, completed: completed, freeEval: freeEval, paidRounds: paidRounds, paid: byStatus.paid.count, scheduled: byStatus.scheduled.count, pending: byStatus.pending.count, held: byStatus.held.count, excluded: byStatus.excluded.count },
+        counts: { total: rows.length, completed: completed, freeEval: freeEval, paidRounds: paidRounds, paid: byStatus.paid.count, scheduled: byStatus.scheduled.count, pending: byStatus.pending.count, held: byStatus.held.count, excluded: byStatus.excluded.count, overdue: rows.filter(function (r) { return r.payoutDueOverdue; }).length },
         byStatus: byStatus,
         totals: totals,
         note: STATEMENT_NOTE
@@ -9778,7 +9815,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       (s.rows || []).forEach(function (r, i) {
         lines.push((i + 1) + '. ' + r.visitDateLabel + (r.visitTime ? ' ' + r.visitTime : '') +
           (r.reservationNo ? ' · ' + r.reservationNo : '') + ' · ' + r.typeLabel + ' · ' + r.statusLabel +
-          ' · 지급일 ' + r.payoutDueDateLabel + ' · ' + wonText(r.payoutAmount));
+          ' · ' + (r.dueLabel202 || ('지급일 ' + r.payoutDueDateLabel)) + ' · ' + wonText(r.payoutAmount));
       });
       if (!(s.rows || []).length) lines.push('(이 달에는 정산 내역이 없습니다)');
       lines.push('');
@@ -19381,7 +19418,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v201';
+  var SEED_VERSION186 = 'v202';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21487,7 +21524,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eMig194) {}
   var seedV200Migrated = { applied: false, addedJournals: 0, fixedPain: 0 };
   try { seedV200Migrated = migrateSeedPartnerV200(partner); } catch (eMig200) {}
-  try { window.__ttSeed200 = { version: 'v201', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v202', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21501,7 +21538,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v201', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v202', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -23557,8 +23594,12 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     '현수': { addr: '경기 파주시 와동동 1234 · ○○아파트 101동 1001호', door: '101동 1001호 (현관 벨)', phone: '010-0000-1006', guardian: { name: '김지연', relation: '자녀', phone: '010-0000-2006' }, supplies: ['편한 옷', '실내 공간 2m', '복약 메모'], cautions: ['금기 · 통증 7점 이상이면 운동 중단', '낙상 주의 · 계단 이용 시 부축'], summary: '통증 확인 · 계단 부축' }
   };
   function tpPrepKey187(name) { return String(name || '').replace(/\s*님\s*$/, '').trim(); }
-  /* v201 — 환자 상세 주소의 호수는 가린다(예: 101동 1001호 → 101동 ***호). 동·도로명은 유지, 전화 tel: 링크는 그대로 */
-  function maskAddrDetail201(text) { return String(text == null ? '' : text).replace(/(\d+)\s*호/g, '***호'); }
+  /* v202 — 환자 상세 주소는 동과 호수를 모두 가린다(예: 101동 1001호 → ***동 ***호). 도로명·지역명만 남기고, 전화 tel: 링크는 그대로 */
+  function maskAddrDetail201(text) {
+    return String(text == null ? '' : text)
+      .replace(/(\d+)\s*동/g, '***동')
+      .replace(/(\d+)\s*호/g, '***호');
+  }
   function tpPrepOf187(name) {
     var k = tpPrepKey187(name);
     if (TP_PREP187[k]) return TP_PREP187[k];
@@ -23631,7 +23672,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '<div class="tp-prep-grid187">' +
         '<section class="prep187-b" data-prep187="addr"><b>① 주소 상세</b>' +
           '<p>' + esc(maskAddrDetail201(p.addr)) + '</p><p class="fs-micro c-cap">' + esc(maskAddrDetail201(p.door)) + '</p>' +
-          '<button class="btn btn-outline btn-sm" type="button" data-tp-nav187="' + esc(p.addr) + '">길찾기 · 주소 복사</button></section>' +
+          '<button class="btn btn-outline btn-sm" type="button" data-tp-nav187="' + esc(maskAddrDetail201(p.addr)) + '">길찾기 · 주소 복사</button></section>' +
         '<section class="prep187-b" data-prep187="contact"><b>② 환자 · 보호자 연락</b>' +
           '<p class="tp-call187" data-tp-call187-row="patient">환자 <a class="tel-link187" href="' + esc(tpTelHref187(p.phone)) + '">' + esc(p.phone) + '</a>' +
             '<a class="btn btn-outline btn-sm tp-calbtn187" href="' + esc(tpTelHref187(p.phone)) + '" data-tp-call187="patient" aria-label="환자 ' + esc(p.phone) + '로 전화하기">전화하기</a></p>' +
@@ -25190,13 +25231,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
   }
 
   function statementRowHtml(r) {
-    return '<div class="admin-card mb-8" data-stl-row="' + esc(r.id) + '" style="padding:13px">' +
+    var overdue202 = !!r.payoutDueOverdue;
+    return '<div class="admin-card mb-8" data-stl-row="' + esc(r.id) + '"' + (overdue202 ? ' data-stl-overdue202="1"' : '') + ' style="padding:13px">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
         '<b class="fs-body-sm" style="letter-spacing:-.02em">' + esc(r.visitDateLabel) + (r.visitTime ? ' ' + esc(r.visitTime) : '') + '</b>' +
-        '<span class="' + statementBadgeClass(r.status) + '">' + esc(r.statusLabel) + '</span>' +
+        '<span class="' + statementBadgeClass(r.status) + (overdue202 ? ' is-warn' : '') + '">' + esc(r.statusLabel) + '</span>' +
       '</div>' +
       '<p class="fine" style="margin:5px 0 0">' + (r.reservationNo ? esc(r.reservationNo) + ' · ' : '') + esc(r.typeLabel) + (r.patient ? ' · ' + esc(maskPatient195(r.patient)) : '') + '</p>' +
-      '<p class="fine" style="margin:2px 0 0">' + (r.excluded ? esc(r.memo || '정산 대상 아님') : '지급일 ' + esc(r.payoutDueDateLabel) + ' · 확정 ' + esc(r.confirmDateLabel)) + '</p>' +
+      '<p class="fine" style="margin:2px 0 0">' + (r.excluded ? esc(r.memo || '정산 대상 아님') : esc(r.dueLabel202 || ('지급일 ' + r.payoutDueDateLabel)) + ' · 확정 ' + esc(r.confirmDateLabel)) + '</p>' +
       '<div class="mt-6" style="display:flex;align-items:baseline;justify-content:space-between;gap:6px">' +
         '<span class="fs-meta c-muted" style="min-width:0">' + (r.excluded ? '세전 0원' : '세전 ' + settleWon(r.payoutAmount) + ' · 원천징수 ' + settleWon(r.withholdingAmount)) + '</span>' +
         '<b style="color:' + (r.excluded ? 'var(--text-muted)' : 'var(--ink-teal)') + ';white-space:nowrap;font-size:13px">' + (r.excluded ? '0원' : settleWon(r.netExpected)) + '</b>' +
@@ -25254,6 +25296,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       '</div>' +
       '<p class="settle-note">' + icon('info') + esc(s.rule.label) + '</p>' +
       '<p class="settle-note">' + icon('info') + esc(s.note) + '</p>' +
+      ((Number(s.counts && s.counts.overdue) || 0) ? '<p class="settle-note" id="tpsOverdueNote202" style="color:var(--ink-amber,#9A5B12);font-weight:700">' + icon('alert') + '지급일이 지난 미지급 ' + s.counts.overdue + '건은 다음 지급일 ' + esc(TtFmt.dateFull(TtModel.nextPayoutDueOf(s, TtModel.todayIsoKst()) || '') || '-') + '에 함께 지급돼요.</p>' : '') +
     '</div>';
 
     
@@ -25331,7 +25374,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           '<b style="font-size:11px;color:' + (r.excluded ? 'var(--text-muted)' : 'var(--ink-teal)') + '">' + settleWon(r.netExpected) + '</b>' +
         '</div>' +
         '<p class="fine" style="margin:2px 0 0">' + (r.reservationNo ? esc(r.reservationNo) + ' · ' : '') + esc(r.typeLabel) + ' · ' + esc(r.statusLabel) +
-          (r.excluded ? '' : ' · 지급일 ' + esc(r.payoutDueDateLabel)) + '</p>' +
+          (r.excluded ? '' : ' · ' + esc(r.dueLabel202 || ('지급일 ' + r.payoutDueDateLabel))) + '</p>' +
       '</div>';
     }).join('');
     if (!s.rows.length) body = '<p class="fine" style="padding:10px var(--pad-print-text,16px)">이 달에는 정산 내역이 없어요.</p>';
@@ -25394,7 +25437,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       return '<tr><td>' + esc(r.visitDateLabel) + (r.visitTime ? '<br><span class="k">' + esc(r.visitTime) + '</span>' : '') + '</td>' +
         '<td>' + (r.reservationNo ? esc(r.reservationNo) : '-') + '</td>' +
         '<td>' + esc(r.typeLabel) + '<br><span class="k">' + esc(r.statusLabel) + '</span></td>' +
-        '<td>' + (r.excluded ? '-' : esc(r.payoutDueDateLabel)) + '</td>' +
+        '<td>' + (r.excluded ? '-' : esc(r.payoutDueOverdue ? ('다음 지급일 ' + r.payoutDueDateLabel) : r.payoutDueDateLabel)) + '</td>' +
         '<td class="r">' + settleWon(r.payoutAmount) + '</td>' +
         '<td class="r">' + settleWon(r.withholdingAmount) + '</td>' +
         '<td class="r tot">' + settleWon(r.netExpected) + '</td></tr>';
@@ -39258,7 +39301,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         var k = clean(sch.patient);
         if (!k || seen[k]) return;
         seen[k] = 1;
-        out.push({ name: k, next: sch, visits: 0, pass: sch.pass || '' });
+        out.push({ name: k, next: null, visits: 0, pass: sch.pass || '' });
       });
       (partner.journals || []).forEach(function (j) {
         var k = clean(j.patient);
@@ -39284,6 +39327,17 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         r.journalMissingN = Math.max(0, (rec.completed || 0) - r.jrCount);
         var firstIso = rec.visits.length ? rec.visits[0].iso : (daySch.length ? (String(daySch[0].dateIso || '').slice(0, 10) || '') : '');
         r.reeval = firstIso ? reevalBadge190(firstIso, todayIso) : null;
+        /* v202 — '다음 방문'은 오늘 이후의 확정·변경 일정만. 지난(완료·취소·과거 날짜) 일정을 다음 방문으로 쓰지 않는다 */
+        var upcoming202 = daySch.filter(function (x) {
+          if (!x) return false;
+          var stt = String(x.status || 'confirmed');
+          if (stt === 'canceled' || stt === 'no_show' || stt === 'completed') return false;
+          var si = schedIso187(x);
+          return !!si && si >= todayIso;
+        }).sort(function (a, b) { return String(schedIso187(a) + String(a.time || '')).localeCompare(String(schedIso187(b) + String(b.time || ''))); });
+        r.next = upcoming202[0] || null;
+        r.nextRec = rec.nextVisit || null;
+        r.lastVisitIso = rec.visits.length ? String(rec.visits[rec.visits.length - 1].iso || '') : '';
       });
       if (filter === 'today') out = out.filter(function (r) { return r.next && String(r.next.date) === '오늘'; });
       if (filter === 'repeat') out = out.filter(function (r) { return r.visits > 0; });
@@ -39293,14 +39347,28 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       }
       return out;
     }
+    /* v202 — 지난 방문 라벨(주소·시각이 아닌 날짜만) · 다음 방문이 없으면 '일정 미정 · 지난 방문 12.22 (화)' */
+    function lastVisitText(r) {
+      var iso = r.lastVisitIso || '';
+      if (!iso) return '';
+      return (TtModel.mdSlashOf(iso) || iso) + (TtModel.weekdayOf(iso) ? ' (' + TtModel.weekdayOf(iso) + ')' : '');
+    }
     function nextText(r) {
-      if (!r.next) return '예정 없음';
-      return String(r.next.date || '') + (r.next.day ? ' (' + String(r.next.day).replace('요일', '') + ')' : '') + ' ' + String(r.next.time || '');
+      if (r.next) {
+        return '다음 방문 ' + (TtModel.mdSlashOf(schedIso187(r.next)) || String(r.next.date || '')) +
+          (r.next.day ? ' (' + String(r.next.day).replace('요일', '') + ')' : '') + ' ' + String(r.next.time || '');
+      }
+      var nv = r.nextRec || (r.rec && r.rec.nextVisit) || null;
+      if (nv) return '다음 방문 ' + nv.dateLabel + (nv.time ? ' ' + nv.time : '');
+      var last = lastVisitText(r);
+      return last ? ('일정 미정 · 지난 방문 ' + last) : '일정 미정';
     }
     function nextActualText(r) {
       var nv = r.rec && r.rec.nextVisit;
       if (nv) return nv.dateLabel + ' ' + nv.time;
-      return r.next ? nextText(r) : '예정 없음';
+      if (r.next) return nextText(r).replace(/^다음 방문 /, '');
+      var last = lastVisitText(r);
+      return last ? ('일정 미정 · 지난 방문 ' + last) : '일정 미정';
     }
     function renderList() {
       var box = $('#tpPatRows103');
@@ -39351,7 +39419,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var meta = PAT_META103[name + ' 님'] || {};
       var head = $('#tpPatHead103');
       if (head) {
-        var nextKpi = (r.rec && r.rec.nextVisit) ? (r.rec.nextVisit.dateLabel) : (r.next ? String(r.next.date || '') : '없음');
+        var nextKpi = (r.rec && r.rec.nextVisit) ? (r.rec.nextVisit.dateLabel) : (r.next ? (TtModel.mdSlashOf(schedIso187(r.next)) || String(r.next.date || '')) : '일정 미정');
         head.innerHTML = '<div class="d3-phead">' +
           '<span class="d3-mono d3-mono-lg" aria-hidden="true">' + esc(clean(name).charAt(0)) + '</span>' +
           '<div class="d3-phead-b"><h2>' + esc(mask(name)) + '</h2>' +
@@ -39370,7 +39438,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var prepHost187 = $('#tpPatPrep103');
       var nxSt187 = r.next ? String(r.next.status || 'confirmed') : '';
       var nxAct187 = r.next && nxSt187 !== 'canceled' && nxSt187 !== 'no_show' && nxSt187 !== 'completed';
-      if (prepHost187) prepHost187.innerHTML = tpPrepHtml187(name, { title: '방문 준비 정보', when: r.next ? nextText(r) : '예정 없음' }) +
+      if (prepHost187) prepHost187.innerHTML = tpPrepHtml187(name, { title: '방문 준비 정보', when: (r.rec && r.rec.nextVisit) ? (r.rec.nextVisit.dateLabel + ' ' + r.rec.nextVisit.time) : (r.next ? nextText(r) : '일정 미정') }) +
         (nxAct187 ? '<div class="card mt-8"><div class="card-head mb-4"><h2>다음 방문 상태 처리</h2><span class="fs-micro c-cap">' + esc(r.next.date || '') + ' ' + esc(r.next.time || '') + '</span></div>' + visitMoreActions187(r.next) + '</div>' : '');
     }
     function openJournal() {
@@ -39631,23 +39699,34 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       }).slice(0, 4);
     }
     function cardHtml(t, i, n) {
-      
-      var rank = (i != null && i < 3 && Number(n) >= 3)
+      /* v202 — 프로필 심사 중(예시 자리) 선생님은 순위·등급·경력 대신 '프로필 심사 중' 배지로 표시한다(검증 완료 오인 방지) */
+      var reviewing202 = isReviewingTeacher(t);
+      var rank = (!reviewing202 && i != null && i < 3 && Number(n) >= 3)
         ? '<span class="pk97-rank' + (i === 0 ? ' is-1' : '') + '" aria-label="추천 ' + (i + 1) + '위">' + (i + 1) + '위</span>' : '';
-      return '<article class="pick88-card" data-teacher="' + esc(t.id) + '" role="button" tabindex="-1" aria-label="' + esc(t.name) + ' 선생님 상세 프로필 보기">' +
+      var nameBadge202 = reviewing202
+        ? '<span class="lic pk202-lic">' + icon('shield-check') + '프로필 심사 중</span>'
+        : (teacherGradeBadgeHtml(t) + profileTagHtml116(t));
+      var metaHtml202 = reviewing202
+        ? '서류·경력 검증 중 · 보험 가입 준비 중'
+        : (esc(t.license) + (yearsLabel116(t) ? ' <span class="dt">·</span> ' + esc(yearsLabel116(t)) : ''));
+      var trustHtml202 = reviewing202 ? '' : trustRowHtml90(t, 'pick88-trust', { withTime: true, omitThin: true });
+      var rateHtml202 = reviewing202
+        ? '예시 프로필'
+        : (hasReviews116(t)
+          ? icon('star', 'ic-fill') + Number(t.rating || 0).toFixed(1) + ' · 후기 ' + Number(t.reviews || 0)
+          : '리뷰 없음');
+      return '<article class="pick88-card' + (reviewing202 ? ' is-reviewing202' : '') + '" data-teacher="' + esc(t.id) + '"' + (reviewing202 ? ' data-reviewing202="1"' : '') + ' role="button" tabindex="-1" aria-label="' + esc(t.name) + (reviewing202 ? ' 예시 프로필 · 프로필 심사 중' : ' 선생님 상세 프로필 보기') + '">' +
         rank +
         '<div class="pick88-top">' +
           '<span class="pick88-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</span>' +
-          '<span class="pick88-name"><b>' + esc(t.name) + '</b>' + teacherGradeBadgeHtml(t) + profileTagHtml116(t) + '</span>' +
+          '<span class="pick88-name"><b>' + esc(t.name) + '</b>' + nameBadge202 + '</span>' +
         '</div>' +
-        '<p class="pick88-meta">' + esc(t.license) + (yearsLabel116(t) ? ' <span class="dt">·</span> ' + esc(yearsLabel116(t)) : '') + '</p>' +
+        '<p class="pick88-meta">' + metaHtml202 + '</p>' +
         '<p class="pick88-meta">' + icon('map-pin') + ' ' + esc(t.regions) + '</p>' +
-        trustRowHtml90(t, 'pick88-trust', { withTime: true, omitThin: true }) +
+        trustHtml202 +
         '<div class="pick88-foot">' +
           /* v122 · 후기가 없으면 '0.0 · 후기 0' 대신 '리뷰 없음' — 없는 숫자를 만들지 않는다. */
-          '<span class="pick88-rate">' + (hasReviews116(t)
-            ? icon('star', 'ic-fill') + Number(t.rating || 0).toFixed(1) + ' · 후기 ' + Number(t.reviews || 0)
-            : '리뷰 없음') + '</span>' +
+          '<span class="pick88-rate">' + rateHtml202 + '</span>' +
           '<span class="pick88-go">' + icon('chev-r') + '</span>' +
         '</div>' +
       '</article>';
@@ -39660,6 +39739,16 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       var pure201 = true;
       try { pure201 = teacherListPure88(); } catch (ePure201) { pure201 = true; }
       host.hidden = !list.length || list.length <= 1 || !pure201;
+      /* v202 — 전원 프로필 심사 중이면 순위(1~3위) 대신 '예시 프로필 (심사 중)' 안내로 분리한다 */
+      var allReview202 = list.length > 0 && list.every(function (t) { return isReviewingTeacher(t); });
+      var sub202 = host.querySelector('.pick88-head span');
+      if (sub202) sub202.textContent = allReview202 ? '예시 프로필 (심사 중)' : '등급·경력·후기 순';
+      var note202 = $('#teacherPick88Note');
+      if (note202) {
+        note202.hidden = !allReview202;
+        note202.textContent = allReview202 ? '프로필 심사 중인 예시 프로필이에요. 검증 완료 선생님이 아니며, 심사가 끝나면 실제 프로필로 안내해요.' : '';
+      }
+      host.classList.toggle('is-review-all202', allReview202);
       track.innerHTML = list.map(function (t, i) { return cardHtml(t, i, list.length); }).join('');
       try { unTabRails89(); } catch (e) {}
       try { dotDangle(track); } catch (e) {}
@@ -43478,7 +43567,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v201';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v202';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
