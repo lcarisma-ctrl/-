@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v202">
+  <meta name="app-version" content="v203">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1392,6 +1392,19 @@ html[data-font-scale="lg"] .toast.show,html[data-font-scale="lg"] .toast.is-show
   html[data-font-scale="lg"] .trust b { font-size: .78rem; }
   html[data-font-scale="lg"] .trust span { font-size: .7rem; }
 }
+
+/* v203 — 상담 폼: 검색 맥락 자동 사전입력 안내 라벨 + 1탭 '비우기' */
+.inq-autofill203{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:7px 8px 7px 10px;border:1px solid var(--blue-ring);background:var(--blue-soft);border-radius:12px}
+.inq-autofill203[hidden]{display:none}
+.inq-autofill203 .ia-msg{display:inline-flex;align-items:center;gap:5px;min-width:0;font-size:.78rem;font-weight:700;color:var(--blue-d);line-height:1.4;word-break:keep-all}
+.inq-autofill203 .ia-msg svg{width:14px;height:14px;flex:none}
+.inq-autofill203 .ia-clear{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--blue-ring);background:#fff;color:var(--blue-d);font-size:.78rem;font-weight:800;line-height:1}
+html[data-font-scale="lg"] .inq-autofill203{flex-wrap:wrap}
+
+/* v203 — 게스트 '가족 공유' 버튼: 처음부터 잠금 표기(자물쇠 + 로그인 필요) */
+.share-pill.is-locked{background:var(--m-bg);border-style:dashed;color:var(--sub)}
+.share-pill.is-locked svg{width:15px;height:15px;color:var(--sub)}
+.share-pill .sp-need203{margin-left:3px;padding-left:6px;border-left:1px solid var(--line2);font-size:.7rem;font-weight:800;color:var(--blue-d);white-space:nowrap;letter-spacing:-.01em}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -5701,6 +5714,8 @@ function html(ctx) {
     ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
     : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
 
+  /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
+     로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소) */
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -5711,9 +5726,7 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  ${loginBanner}
-
-  <div class="hello"${!u.loggedIn ? ' style="padding-top:18px"' : ''}>
+  <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p>${subCopy}</p>
     <div class="hello-cta">
@@ -5746,6 +5759,8 @@ function html(ctx) {
     </div>
     <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
+
+  ${loginBanner}
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
@@ -7754,6 +7769,9 @@ function html(ctx) {
   const prefillQ = contextQ ? consultPrefillFor(contextQ) : '';
   const bodyNow = String(c.body || '');
   const ctxFillShown = !!contextQ && bodyNow.trim() !== prefillQ;
+  /* v203 — 검색 맥락으로 자동 사전입력된 본문이면 '검색에서 자동으로 채워진 문구예요' 라벨 + 1탭 '비우기'를 보여 준다.
+     직접 수정하거나 비우면 라벨이 사라지고, 다시 같아지면 다시 보인다 */
+  const autoPrefill203 = !!contextQ && !!prefillQ && bodyNow.trim() === prefillQ;
   const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
   if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
@@ -7890,6 +7908,10 @@ function html(ctx) {
       <div class="field"><label for="inqTime">통화 희망 시간</label>
         <select id="inqTime">${timeOpts}</select></div>
       <div class="field" id="fInqBody"><label for="inqBody">문의 내용 <span class="req" aria-hidden="true">*</span></label>
+        ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
+          <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
+          <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
+        </div>` : ''}
         <textarea id="inqBody" rows="4" aria-required="true" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
         <p class="err">문의 내용을 입력해 주세요</p></div>
       ${optionalBlock}
@@ -8007,7 +8029,17 @@ function mount(el, ctx) {
     const t = e.target;
     if (t.id === 'inqName') c.name = t.value;
     else if (t.id === 'inqPhone') { c.phone = fmtPhone(t.value); t.value = c.phone; }
-    else if (t.id === 'inqBody') c.body = t.value;
+    else if (t.id === 'inqBody') {
+      c.body = t.value;
+      /* v203 — 자동 사전입력 문구에서 벗어나면(직접 수정·비우기) 안내 라벨을 바로 숨긴다 */
+      const note203 = el.querySelector('#inqAutofill203');
+      if (note203) {
+        const pre203 = consultPrefillFor(c.contextQ);
+        const still203 = !!pre203 && t.value.trim() === pre203;
+        note203.hidden = !still203;
+        if (!still203) c._bodyPrefill = false;
+      }
+    }
     else if (t.id === 'inqSurgeryKind') { c.surgeryKind = t.value; syncSensitive197(); }
     else if (t.id === 'inqDoctorMemo') { c.doctorMemo = t.value; syncSensitive197(); }
     else if (t.id === 'inqTargetName') c.targetName = t.value;
@@ -8103,6 +8135,15 @@ function mount(el, ctx) {
           ctx.save(); ctx.sheets.closeSheet(); ctx.toast('검색어 문구로 바꿨어요'); ctx.rerender();
         });
         if (keep) keep.addEventListener('click', () => ctx.sheets.closeSheet());
+        return;
+      } else if (a === 'prefill-clear') {
+        /* v203 — 자동으로 채워진 검색 맥락 문구 1탭 비우기: 본문만 비우고 검색 맥락 칩·'문구 넣기'는 남긴다 */
+        const pre203c = consultPrefillFor(c.contextQ);
+        if (String(c.body || '').trim() === pre203c) c.body = '';
+        c._bodyPrefill = false;
+        ctx.save(); ctx.rerender();
+        ctx.toast('문의 내용을 비웠어요. 직접 적어 주세요');
+        try { const tb203 = document.getElementById('inqBody'); if (tb203) tb203.focus(); } catch (_) {}
         return;
       } else if (a === 'clear-teacher') {
         /* v191 — 검색어 맥락까지 함께 해제(프리필로 채워진 본문은 비운다) · v192 — 사용자가 쓴 본문은 그대로 둔다 */
@@ -8833,24 +8874,61 @@ function logsHtml(ctx) {
   </div>`;
 }
 
+/* v203 — 게스트 관리 화면: 일정·기록 두 탭에 같은 '로그인 후 …' 잠금 카드가 반복되던 것을 하나로 합친다.
+   기록 탭에서는 '기록은 이렇게 쌓여요' 접이식 예시 미리보기만 아래에 붙인다(로그인 안내는 한 번만). */
+function guestManagePane203(ctx, seg) {
+  const kk = ctx.user().kakaoGuest;
+  const guide = seg === 'logs' ? `
+        <details class="rec-guide-details" id="guestLogsGuideMore" style="margin-top:14px">
+          <summary>기록은 이렇게 쌓여요</summary>
+          <div class="timeline" style="padding-top:14px">
+            ${tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')}
+            ${tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')}
+            ${tl('', 'timer', '3. 컨디션 체크', '일정 회차 뒤 같은 기준으로 다시 측정해 변화를 확인해요.', '')}
+            ${tl('', 'users', '4. 보호자 리포트', '변화와 다음 계획을 정리해 가족과 공유해요.', '')}
+          </div>
+          ${recordSampleHTML()}
+        </details>` : '';
+  return `<div class="pad" id="manageGuestPane" role="tabpanel" aria-labelledby="${seg === 'schedule' ? 'msegSchedule' : 'msegLogs'}" tabindex="0" style="padding-top:16px">
+        <div class="locked-card" id="manageGuestLock">
+          <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
+          <h4>${kk ? '휴대폰 번호를 연결하면 일정·기록을 볼 수 있어요' : '로그인 후 일정·기록을 볼 수 있어요'}</h4>
+          <p>${kk ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 방문 일정과 선생님 기록을 이어서 볼 수 있어요.' : '방문 일정·선생님 기록·보호자 리포트는 로그인한 계정에만 보여드려요. 예시나 가짜 기록은 실제 기록처럼 보여드리지 않아요.'}</p>
+          <div class="lk-btns">
+            <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
+            <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 먼저 보기</button>
+          </div>
+        </div>${guide}
+      </div>`;
+}
+
 /* v175 — 관리 탭 껍데기: 제목 + 상단 세그먼트(일정 | 기록) */
 function html(ctx) {
   const seg = manageTabOf(ctx);
   const onS = seg === 'schedule' ? 'true' : 'false';
   const onL = seg === 'logs' ? 'true' : 'false';
+  const guest = !ctx.user().loggedIn;
+  /* v203 — 게스트에게는 '가족 공유'가 클릭 후에야 로그인 모달이 뜨는 혼동을 없애기 위해 처음부터 잠금 표기를 붙인다 */
+  const sharePill = guest
+    ? `<button class="share-pill is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span><small class="sp-need203">로그인 필요</small></button>`
+    : `<button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>`;
+  const ctrlS = guest ? 'manageGuestPane' : 'manageSchedulePane';
+  const ctrlL = guest ? 'manageGuestPane' : 'manageLogsPane';
   return `
   <div class="topbar">
     <span class="ttl">관리</span>
     <div class="spacer"></div>
-    <button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>
+    ${sharePill}
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">
-    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="manageSchedulePane" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
-    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}" aria-controls="manageLogsPane" tabindex="${onL === 'true' ? '0' : '-1'}">기록</button>
+    <button type="button" role="tab" id="msegSchedule" data-mseg="schedule" aria-selected="${onS}" aria-controls="${ctrlS}" tabindex="${onS === 'true' ? '0' : '-1'}">일정</button>
+    <button type="button" role="tab" id="msegLogs" data-mseg="logs" aria-selected="${onL}" aria-controls="${ctrlL}" tabindex="${onL === 'true' ? '0' : '-1'}">기록</button>
   </div>
-  ${seg === 'schedule'
-    ? `<div class="pad" id="manageSchedulePane" role="tabpanel" aria-labelledby="msegSchedule" tabindex="0" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
-    : `<div id="manageLogsPane" role="tabpanel" aria-labelledby="msegLogs" tabindex="0">${logsHtml(ctx)}</div>`}`;
+  ${guest
+    ? guestManagePane203(ctx, seg)
+    : (seg === 'schedule'
+      ? `<div class="pad" id="manageSchedulePane" role="tabpanel" aria-labelledby="msegSchedule" tabindex="0" style="padding-top:16px">${scheduleHtml(ctx)}</div>`
+      : `<div id="manageLogsPane" role="tabpanel" aria-labelledby="msegLogs" tabindex="0">${logsHtml(ctx)}</div>`)}`;
 }
 
 function mount(el, ctx) {
@@ -9082,8 +9160,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v202';
-  } catch (_) { return 'v202'; }
+    return (m && m.getAttribute('content')) || 'v203';
+  } catch (_) { return 'v203'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11188,7 +11266,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v202',
+  version: 'v203',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
