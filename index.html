@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v214">
+  <meta name="app-version" content="v215">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1691,6 +1691,40 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 .gate-links button,.gate-links a,.gate-legal button,.gate-legal a,.gate-notmed button{min-height:44px;display:inline-flex;align-items:center}
 
 /* ==========================================================================
+   v215 — 독립 비평 반영 마지막 다듬기:
+     홈 첫 뷰포트 3초 판정(파란 CTA 1개 · 신뢰 칩 진짜 1줄 · 캐러셀 내부 CTA 제거) ·
+     심사 중 카드 최소화 · 44px 타깃 · 오프스크린 이미지 지연 로드 보조
+   ========================================================================== */
+/* ① 신뢰 칩 3개 — 390px에서 실제 한 줄(y 좌표 동일). 좁은 320px 이하에서만 줄바꿈 허용 */
+.trust-line214{flex-wrap:nowrap;gap:5px}
+.trust-line214 .trust-chip214{flex:0 1 auto;justify-content:center;min-width:0;height:32px;min-height:32px;padding:0 7px;gap:3px;
+  font-size:.71875rem;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.trust-line214 .trust-chip214 svg{width:13px;height:13px}
+@media (max-width: 350px){ .trust-line214{flex-wrap:wrap} }
+
+/* ② 캐러셀 내부 중복 파란 CTA 제거 → 캡션 끝 흰 글씨 안내만(버튼 아님) */
+.hero-card .cap .cap-go{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;font-weight:700;color:#fff;
+  text-decoration:underline;text-underline-offset:3px;letter-spacing:-.01em;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.3)}
+
+/* ③ 심사 중 홈 — 선생님 카드 목록 대신 컴팩트 안내 1줄 */
+.reco-review215{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);
+  border-radius:18px;padding:13px 15px;min-height:64px;box-shadow:var(--shadow)}
+.reco-review215:active{background:var(--surface-2,#EDF2F9)}
+.reco-review215 .rr-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center}
+.reco-review215 .rr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.reco-review215 .rr-t b{font-size:.9375rem;font-weight:800;color:var(--navy);line-height:1.35;word-break:keep-all}
+.reco-review215 .rr-t small{font-size:.78125rem;font-weight:600;color:var(--sub);line-height:1.45;word-break:keep-all}
+.reco-review215 > svg{flex:none;color:#B0B8C1}
+
+/* ④ 44px 터치 타깃 — 지역 칩(홈 헤더)·환불 정책 링크 */
+.loc-pill{height:44px;min-height:44px}
+.price-policy{min-height:44px;padding:10px 0}
+
+/* ⑤ 심사 중 찜 버튼 — 실제 disabled(클릭 무반응) 시각 상태 */
+.heart:disabled,.detail-cta .heartbtn:disabled{opacity:.42;cursor:default}
+.heart:disabled:active,.detail-cta .heartbtn:disabled:active{transform:none}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -1751,15 +1785,15 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 .gate-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font-size:.85rem;font-weight:600;color:#64748B;letter-spacing:-.01em;
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(100,116,139,.5)}
 .gate-links button:active{color:#0F1F3D}
-.gate-links > span{color:#CBD5E1;font-size:.8rem;line-height:1;user-select:none}
+.gate-links > span{color:#5B6B80;font-size:.8rem;line-height:1;user-select:none}
 .gate-foot{flex:none;margin-top:auto;padding:14px 0 2px;text-align:center}
 .gate-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.83rem;font-weight:600;color:#64748B}
 .gate-legal button,.gate-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:.83rem;font-weight:600;color:#64748B;text-decoration:none}
 .gate-legal a{color:#475569}
-.gate-legal > span{color:#CBD5E1}
+.gate-legal > span{color:#5B6B80}
 .gate-notmed{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 3px;margin:0;font-size:.78rem;color:#64748B}
 .gate-notmed > span:first-child{display:inline-flex;align-items:center;min-height:44px}
-.gate-notmed > span[aria-hidden]{color:#CBD5E1}
+.gate-notmed > span[aria-hidden]{color:#5B6B80}
 .gate-notmed button{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;font-size:.78rem;font-weight:700;color:#475569;
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(71,85,105,.5)}
 .kk-sym{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}
@@ -2300,6 +2334,10 @@ const BRAND = {
 
 const won = (n) => n.toLocaleString('ko-KR');
 
+/* v215 — 공용 HTML 이스케이프(텍스트·속성 공용). 따옴표까지 막아 저장형 XSS sink 를 한 곳으로 모은다. */
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;'); }
+const escA = escHtml;
+
 /* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
 const REFUND_FULL = '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요.';
 
@@ -2363,7 +2401,7 @@ const REGIONS = [
 // 파트너 슬롯 — 실제 선생님 프로필이 아니라 동일 톤 심사 후 공개될 자리입니다(실명·후기 지어내지 않음).
 const PARTNERS = [
   {
-    id: 'A', name: '파트너 선생님 A', shortName: '선생님 A',
+    id: 'A', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
     license: '물리치료사',
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
@@ -2375,7 +2413,7 @@ const PARTNERS = [
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
-    id: 'B', name: '파트너 선생님 B', shortName: '선생님 B',
+    id: 'B', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
     license: '물리치료사',
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
@@ -2388,7 +2426,7 @@ const PARTNERS = [
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
   },
   {
-    id: 'C', name: '파트너 선생님 C', shortName: '선생님 C',
+    id: 'C', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
     license: '물리치료사',
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
@@ -2399,7 +2437,7 @@ const PARTNERS = [
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
-    id: 'D', name: '파트너 선생님 D', shortName: '선생님 D',
+    id: 'D', name: '작업치료사 선생님', shortName: '작업치료사 선생님',
     license: '작업치료사',
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
@@ -2641,9 +2679,9 @@ const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '면허 확인 후 �
 const trustItems = () => {
   const ok = hasBookablePartner();
   return [
-    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
-    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
-    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', sub: '40분 무료 평가' },
+    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', chip: ok ? '면허 검증 완료' : '면허 확인 후', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
+    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', chip: ok ? '보험 가입 완료' : '보험 가입 후', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '40분 무료 평가' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
@@ -2917,9 +2955,9 @@ const FAQ = [
   { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '고양시 일산동구·파주시를 서비스 지역으로 준비하고 있어요. 선생님 프로필 심사가 끝나면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
-  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(회차권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(이용권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
   { cat: '가격·이용권', q: '방문 재활 1회 금액에는 추가 비용이 있나요?', a: '회당 90,000원(VAT 포함) 외에 고객이 따로 내는 비용은 없어요. 이동비·주차비도 0원이고, 10회 이용권도 회당 90,000원으로 같아요.' },
-  { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 회차권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
+  { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 이용권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
   { cat: '이용방법', q: '가족·보호자가 어르신을 대신해 신청할 수 있나요?', a: '네. 자녀·배우자 등 가족·보호자가 어르신 대신 상담과 방문 신청을 남길 수 있어요. 상담 탭의 문의 남기기에서 ‘가족이 대신 신청’을 켜면 보호자 정보와 방문 대상자 정보를 나눠 적고, 방문 대상자 본인의 동의를 받았거나 의사표시가 어려운 경우 법정대리인·보호자로서 신청함을 확인해 주세요. 대리 신청도 진단·처방을 대신하지 않는 방문 운동·회복 관리 상담이에요.' },
@@ -3056,7 +3094,7 @@ const NOTICES = [
   { pin: true, date: '2026.12.27', title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   /* v212 — 계약·심사 전에는 현재형으로 단정하지 않는다: 결제는 심사 완료 후 오픈 예정(미래형) */
   { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
-  { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
+  { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 이용권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
   { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
@@ -3072,13 +3110,13 @@ const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
   { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 고객이 따로 더 내는 비용은 없어요.' },
   { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 첫 방문 무료 평가는 예약 확정 후 30일 이내에 받을 수 있어요.' },
-  { k: '포인트', v: '10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립해요. 포인트는 회차권 결제에 결제액의 최대 30%까지 사용할 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금 환급은 되지 않아요.' },
+  { k: '포인트', v: '10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립해요. 포인트는 이용권 결제에 결제액의 최대 30%까지 사용할 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금 환급은 되지 않아요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
   { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요 — 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정 또는 고객센터 031-919-8577로 언제든 철회할 수 있어요. 개인정보 처리방침 v1.2(2026.12.26 시행)에서 전문을 확인할 수 있어요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { POLICY, BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -3658,6 +3696,49 @@ function upcomingVisits213(state) {
 }
 function nextVisit213(state) { return upcomingVisits213(state)[0] || null; }
 
+/* v215 — 최소 Visit selector: 방문 원장(bookings · reservation) 하나에서 다음 방문·오늘 방문·알림을 함께 파생한다.
+   홈 '다음 방문', 관리 '다가오는 방문', 알림함 '내 소식'이 서로 다른 계산을 하지 않도록 이 selector 하나를 쓴다. */
+function visitLedger215(state) {
+  const st = state || {};
+  const today = isoToday();
+  const seen = new Set();
+  const all = [];
+  const add = (b) => {
+    if (!b || !b.id || seen.has(b.id)) return;
+    seen.add(b.id); all.push(b);
+  };
+  const list = Array.isArray(st.bookings) ? st.bookings : [];
+  if (st.reservation && st.reservation.id) {
+    const merged = Object.assign({}, st.reservation, list.find((b) => b && b.id === st.reservation.id) || {});
+    add(merged);
+  }
+  list.forEach(add);
+  const open = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
+  const upcoming = upcomingVisits213(st);
+  const todayVisits = all.filter((b) => open(b) && String(b.dateIso || '').slice(0, 10) === today)
+    .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+  return { today, all, next: upcoming[0] || null, upcoming, todayVisits };
+}
+function todayVisits215(state) { return visitLedger215(state).todayVisits; }
+/* 알림함 '내 소식' 파생 — 방문 알림은 모두 visitLedger215 의 next·todayVisits 에서만 만든다 */
+function visitNotifs215(state, prefs) {
+  const p = prefs || {};
+  const led = visitLedger215(state);
+  const out = [];
+  if (!led.next) return out;
+  const fmt = (b) => `${String(b.dateIso || '').slice(5).replace('-', '.')} ${b.time || ''}`.trim();
+  if (p.booking !== false) {
+    const r = led.next;
+    out.push(r.status === 'confirmed'
+      ? { kind: 'visit', id: 'visit-next-' + r.id, icon: 'badge-check', title: '예약이 확정됐어요', sub: `${fmt(r)} · ${r.partnerId || ''}`, act: 'my', bookingId: r.id }
+      : { kind: 'visit', id: 'visit-next-' + r.id, icon: 'calendar', title: '예약 요청을 보냈어요', sub: `${fmt(r)} · 선생님 확인 대기`, act: 'my', bookingId: r.id });
+    led.todayVisits.filter((b) => b.id !== r.id).forEach((b) => {
+      out.push({ kind: 'visit', id: 'visit-today-' + b.id, icon: 'calendar', title: '오늘 방문이 있어요', sub: `${b.time || ''} · ${b.partnerId || ''}`, act: 'records', bookingId: b.id });
+    });
+  }
+  return out;
+}
+
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 function requiredConsentOk(state) {
   const ag = state && state.consentSheet && state.consentSheet.agreed;
@@ -3883,13 +3964,13 @@ function applyMine(state, items, freeEvalUsed) {
   return updated;
 }
 
-return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, expiryMonthsIso, validityDates212, resvTimePassed213, upcomingVisits213, nextVisit213, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
+return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, expiryMonthsIso, validityDates212, resvTimePassed213, upcomingVisits213, nextVisit213, visitLedger215, todayVisits215, visitNotifs215, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
 })());
 
 __def('core/pay', (function() {
 // 똑똑쌤 v3 — 토스페이먼츠 실결제 연동 (v158 실결제 설정 그대로)
 //   · mode 'live' · 클라이언트 키 live_gck_… (공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
-//   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 회차권은 서버 가격표에 없다.
+//   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 이용권은 서버 가격표에 없다.
 const { API_BASE, apiPost } = __imp('core/api');
 const TT_PAY_CONFIG = {
   mode: 'live',
@@ -4194,7 +4275,7 @@ return { live, reviewsForTeacher, reviewSummaryOf, loadReviews, loadRecords, loa
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -4702,7 +4783,7 @@ function openPoints(ctx) {
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
     + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 · 결제 확정 7일 뒤 45,000P</span></div></div>'
-    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 회차권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
+    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 이용권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
     + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 완주하면 결제 확정 7일 뒤에 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
   if (sessionToken()) loadPoints(ctx, true).then((r) => {
@@ -4717,7 +4798,7 @@ function openPoints(ctx) {
     }
   });
 }
-function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } /* v214 — 따옴표까지 이스케이프(속성·텍스트 공용) */
+/* v215 — escHtml/escA 는 data.js 의 공용 헬퍼 하나만 쓴다(중복 정의 제거) */
 
 /* ---------- 로그인 (v161 — v158 auth64·signupFlow 이식: 카카오 + 휴대폰 3단계 + 약관 동의) ---------- */
 function openLogin(ctx, opts = {}) {
@@ -4918,16 +4999,18 @@ function openNotiSet(ctx) {
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 function openNotifs(ctx) {
   const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
-  /* v213 — 알림함의 다음 방문도 홈·기록·마이와 같은 원장(store.nextVisit213)에서 파생 */
-  const r = store.nextVisit213(ctx.state) || {};
+  /* v215 — 알림함의 내 소식도 Visit selector(store.visitLedger215 → visitNotifs215) 하나에서 다음 방문·오늘 방문을 파생 */
+  const ledger = store.visitLedger215(ctx.state);
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
   const loggedIn = !!ctx.user().loggedIn;
-  if (loggedIn && r.id && (r.status === 'requested' || r.status === 'confirmed') && prefs.booking !== false) {
-    items.push(r.status === 'confirmed'
-      ? { ic: 'badge-check', b: '예약이 확정됐어요', s: `${ctx.dateLabelIso(r.dateIso)} ${r.time} · ${ctx.partner(r.partnerId).name}`, act: 'my' }
-      : { ic: 'calendar', b: '예약 요청을 보냈어요', s: `${ctx.dateLabelIso(r.dateIso)} ${r.time} · 선생님 확인 대기`, act: 'my' });
-  }
+  const vnotifs = loggedIn ? store.visitNotifs215(ctx.state, prefs) : [];
+  vnotifs.forEach((n) => {
+    const b = ledger.all.find((x) => x && x.id === n.bookingId) || {};
+    const when = `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim();
+    if (n.title === '예약 요청을 보냈어요') items.push({ ic: n.icon, b: n.title, s: `${when} · 선생님 확인 대기`, act: n.act });
+    else items.push({ ic: n.icon, b: n.title, s: `${when}${b.partnerId ? ` · ${ctx.partner(b.partnerId).name}` : ''}`, act: n.act });
+  });
   const pass = loggedIn ? store.activePass(ctx.state) : null;
   if (pass && prefs.promo !== false) items.push({ ic: 'card', b: `${pass.name} ${pass.remaining}/${pass.total}회 남음`, s: `유효기간 ${pass.expire}까지`, act: 'passes' });
   if (loggedIn && ctx.state.tools && (ctx.state.tools.fall || ctx.state.tools.chair) && prefs.booking !== false) {
@@ -6205,7 +6288,7 @@ function html(ctx) {
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
   /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
-  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem">${icon(t.icon, { size: 15, stroke: 2 })}${t.title}</span>`).join('');
+  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
   const conds = CONDS.map((c) => `
     <button class="cond" type="button" data-act="cond" data-cond="${c.id}">
@@ -6324,13 +6407,13 @@ function html(ctx) {
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
+        <img ${i === 0 ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-          <span class="btn">${s.cta}</span>
+          <span class="cap-go">${s.cta} <span aria-hidden="true">→</span></span>
         </span>
       </button>`).join('')}
     </div>
@@ -6374,13 +6457,23 @@ function html(ctx) {
       <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
     </div>
 
-    <div class="sec">
+    ${bookable ? `<div class="sec">
       <div class="sec-head">
         <div><h3>파트너 선생님</h3><p data-reco-sub>${recoSub}</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>
-    </div>
+    </div>` : `<div class="sec">
+      <div class="sec-head">
+        <div><h3>선생님 찾기</h3><p data-reco-sub>${recoSub}</p></div>
+        <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+      </div>
+      <button class="reco-review215" type="button" data-act="find" aria-label="선생님 찾기에서 분야별 선생님 보기">
+        <span class="rr-ic" aria-hidden="true">${icon('badge-check', { size: 18, stroke: 2 })}</span>
+        <span class="rr-t"><b>프로필 심사 중인 선생님 ${recoList(ctx).filter(isPartnerReviewing).length}명</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
+        ${icon('chev-right', { size: 18, stroke: 2 })}
+      </button>
+    </div>`}
 
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
@@ -6440,7 +6533,7 @@ function html(ctx) {
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
           <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
         </div>
       </div>
@@ -6488,8 +6581,14 @@ function setupHeroCarousel(el, ctx) {
   let settleTimer = 0;
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const step = () => Math.max(1, track.clientWidth || 1);
+  const loadSlideImg = (i) => {
+    const img = slides[i] && slides[i].querySelector('img[data-src]');
+    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+  };
   const setActive = (i) => {
     idx = ((i % n) + n) % n;
+    /* v215 — 오프스크린 슬라이드 이미지는 첫 로드에 함께 받지 않고, 활성 슬라이드가 될 때만 요청한다 */
+    loadSlideImg(idx);
     dots.forEach((d, k) => {
       const on = k === idx;
       d.classList.toggle('is-on', on);
@@ -6688,7 +6787,6 @@ function mount(el, ctx) {
         ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권' });
         ctx.state._consultKeepPlan = true;
         ctx.go('consult');
-        ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
         return;
       }
       ctx.bookOrConsult(b.dataset.plan || 'eval');
@@ -6697,7 +6795,7 @@ function mount(el, ctx) {
       const pid = b.dataset.plan || 'eval';
       ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가' });
       ctx.state._consultKeepPlan = true;
-      ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
+      ctx.go('consult');
     }
   });
 }
@@ -6793,12 +6891,12 @@ function card(p, ctx, twoCol, q) {
       ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${esc(p.license)}</span>`}
       <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
     : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
     <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
     <div class="tr209 tr209-3">
-      ${reviewing ? '<span class="tprice214-none">상담으로 안내</span>' : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
+      ${reviewing ? '<span class="tprice214-none">금액 공개 후 안내</span>' : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
@@ -7276,7 +7374,7 @@ function html(ctx, id) {
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
+        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
         ${row('취소·환불', REFUND_FULL)}
       </div>
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
@@ -7316,7 +7414,7 @@ function mount(el, ctx, id) {
 
   /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
   ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
-    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
+    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
@@ -7700,7 +7798,7 @@ function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${couponChipsHTML(ctx, b, plan)}
         </div>
@@ -7735,7 +7833,7 @@ function html(ctx) {
       <h3>무엇을 예약할까요?</h3>
       <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
-      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>
     <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
@@ -9867,8 +9965,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v214';
-  } catch (_) { return 'v214'; }
+    return (m && m.getAttribute('content')) || 'v215';
+  } catch (_) { return 'v215'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -10337,7 +10435,7 @@ __def('core/gate', (function() {
 const { icon } = __imp('icons');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, accountRole, sessionToken, sessionPhone, readSession, readSignup, saveSignup, readSavedAccounts, upsertSavedAccount, readKakao, saveKakao, kakaoIntentTake, startKakaoAuthorize, exchangeKakaoCode, appendConsent, currentSession, writeKakaoSession, linkKakaoPending } = __imp('core/auth');
 const { api } = __imp('core/api');
-const { TUTORIAL_STEPS, BRAND, FONT_SCALES } = __imp('data');
+const { TUTORIAL_STEPS, BRAND, FONT_SCALES, escHtml } = __imp('data');
 const { live, refreshServerState } = __imp('core/live');
 let ctxRef = null;
 let gateBound = false;
@@ -10436,7 +10534,7 @@ function savedAccountsHtml() {
   const list = readSavedAccounts();
   if (!list.length) return '';
   return `<div class="saved-accounts" id="savedAccounts"><p class="saved-title">최근 로그인 계정</p>`
-    + list.map((a) => `<button class="saved-acc" type="button" data-saved-acc="${a.phone}"><b>${a.name || '회원'}</b><span>${maskPhone(a.phone)}${a.role === 'therapist' || a.role === 'teacher' ? ' · 선생님' : ''}</span></button>`).join('')
+    + list.map((a) => `<button class="saved-acc" type="button" data-saved-acc="${escHtml(a.phone)}"><b>${escHtml(a.name || '회원')}</b><span>${maskPhone(a.phone)}${a.role === 'therapist' || a.role === 'teacher' ? ' · 선생님' : ''}</span></button>`).join('')
     + '</div>';
 }
 
@@ -10451,7 +10549,7 @@ function renderAuth() {
   let html = '';
   if (A.mode === 'kakao-role') {
     setStepNo(''); paintBars(0);
-    const nick = (A.kakao && A.kakao.nickname) ? `${A.kakao.nickname} 님, 반가워요. ` : '';
+    const nick = (A.kakao && A.kakao.nickname) ? `${escHtml(A.kakao.nickname)} 님, 반가워요. ` : '';
     html = `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
       + `<h2 id="authTitle">어떤 화면으로 시작할까요?</h2><p>${nick}역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.</p></div>`
       + '<div class="kr-list">'
@@ -10470,7 +10568,7 @@ function renderAuth() {
       : (A.purpose === 'booking' ? '예약을 마치려면 예약자 번호로 본인확인만 해 주세요. 다음부터는 카카오로 바로 로그인돼요.'
         : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
           : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')));
-    const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
+    const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? escHtml(kk.nickname) + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
     html = lead(pTitle, pDesc, A.intent === 'teacher' ? false : !A.purpose)
       + kakaoNote
       + savedAccountsHtml()
@@ -10498,7 +10596,7 @@ function renderAuth() {
     ];
     html = `<div class="auth-lead"><h2 id="authTitle">이름만 알려 주세요</h2><p>예약할 때 선생님이 뵐 이름이에요.</p></div>`
       + `<div class="field${A.err && !A.nameOk ? ' invalid' : ''}" id="fAuthName"><label for="authName">이름</label>`
-      + `<input id="authName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" value="${A.name.replace(/"/g, '&quot;')}">`
+      + `<input id="authName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" value="${escHtml(A.name)}">`
       + '<p class="err">이름을 2자 이상 입력해 주세요</p></div>'
       + '<div class="auth-consent">'
       + `<button class="auth-consent-head" type="button" id="authConsentToggle" aria-expanded="${A.consentOpen}">${icon('doc', { size: 18, stroke: 2 })}<span>이용약관·개인정보 수집·이용 동의 <em>필수</em></span>${icon('chev-down', { size: 16, stroke: 2 })}</button>`
@@ -11996,11 +12094,14 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v214',
+  version: 'v215',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
+  /* v215 — Visit selector(다음 방문·오늘 방문·알림 파생) 조회 창구 */
+  visits: () => { const l = store.visitLedger215(state); try { window.__ttVisits215 = l; } catch (_) {} return l; },
+  visitNotifs: (prefs) => store.visitNotifs215(state, prefs || state.notifPrefs),
   /* v161 QA·검증용 창구 */
   gate: { show: () => Gate.showGate(), hide: () => Gate.hideGate(true), open: () => Gate.maybeShowGate(ctx),
     authOpen: (opts) => Gate.openAuth(ctx, opts || {}), authState: () => Gate.authState(), tutorial: () => Gate.openTutorial(ctx) },
