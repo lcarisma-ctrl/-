@@ -33,9 +33,11 @@ export function html(ctx) {
   const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
-  const r = ctx.state.reservation;
+  /* v213 — 다음 방문 단일 소스: 기록·마이·알림함과 같은 원장(store.nextVisit213)에서 파생 · 과거·경과 건 제외 */
+  const nv213 = u.loggedIn ? store.nextVisit213(ctx.state) : null;
+  const r = nv213 || ctx.state.reservation;
   /* v173 — 예약(주소 포함)은 로그인한 계정의 홈에만 보여준다 */
-  const hasNext = u.loggedIn && !!r.id && (r.status === 'requested' || r.status === 'confirmed');
+  const hasNext = !!nv213;
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 

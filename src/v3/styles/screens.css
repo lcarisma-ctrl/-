@@ -1137,3 +1137,18 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 .notice-date212{display:inline-block;margin-top:4px;font-size:.75rem;font-weight:700;color:var(--faint)}
 .notiset-when212{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--blue-50);color:var(--blue-d);font-size:.7rem;font-weight:800;vertical-align:middle}
 #homeValidDates212{margin-top:4px;line-height:1.6}
+
+/* ==========================================================================
+   v213 — 뮤즈 19:00(id 745)·20:00(id 748): 찾기 카드 말줄임·탭바 가림 최소화 · 상세 하단 여유 · 데스크톱 소개 문구
+   ========================================================================== */
+/* ① 찾기 카드 분야·지역(meta)도 기본(md·sm)에서 2줄 허용 — '파트너 선생님 A'처럼 이름은 v212부터 2줄 */
+.tcard209 .tmeta209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* ② 지역 칩 줄을 필터 줄 아래 전체 폭 한 줄로 — 우측 칩 잘림 최소화(가로 스크롤 유지) */
+.find-filterline211{flex-wrap:wrap;row-gap:6px}
+.find-filterline211 .chips.region-chips{flex:1 1 100%;width:100%}
+/* ③ 찾기 스크롤 여백: 탭바 + 여유(마지막 카드 상담 버튼이 탭바에 가리지 않게) */
+.app[data-screen="find"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));scroll-padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen[data-screen="find"] .pad{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+/* ④ 선생님 상세 하단 고정 CTA 여유 — 본문 하단 패딩 104px(아주 크게 124px)로 마지막 문단·가격 카드 가림 0 */
+.app[data-screen="detail"] .app__scroll{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}

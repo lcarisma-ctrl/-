@@ -731,7 +731,8 @@ export function openNotiSet(ctx) {
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 export function openNotifs(ctx) {
   const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
-  const r = ctx.state.reservation;
+  /* v213 — 알림함의 다음 방문도 홈·기록·마이와 같은 원장(store.nextVisit213)에서 파생 */
+  const r = store.nextVisit213(ctx.state) || {};
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
   const loggedIn = !!ctx.user().loggedIn;
@@ -1181,7 +1182,7 @@ export function openManage(ctx, bkId, opts) {
   const list = ctx.state.bookings || [];
   const canM = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
   /* v172 — 예약 내역에서 누른 예약이 있으면 그 예약을 기준으로, 없으면 다음 방문 카드의 예약으로 */
-  const bk = (bkId && list.find((b) => b && b.id === bkId)) || list.find((b) => b && b.id === r.id) || list.find(canM) || null;
+  const bk = (bkId && list.find((b) => b && b.id === bkId)) || store.nextVisit213(ctx.state) || list.find((b) => b && b.id === r.id) || list.find(canM) || null;
   if (!canM(bk)) {
     openSheet('일정 변경·취소', '<p class="sheet-lead">변경하거나 취소할 예약이 없어요.</p><button class="btn soft" type="button" id="mgClose">확인</button>');
     bodyEl.querySelector('#mgClose').addEventListener('click', () => closeSheet());

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v212">
+<meta name="app-version" content="v213">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -1741,7 +1741,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v212</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v213</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -3057,6 +3057,30 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 .is-demo156 #screen-home .home-body{padding-top:4px}
 .is-demo156 #guestHome .g68-hero{padding-top:10px}
 </style>
+        <style id="v213Style">
+/* v213 — 데모 공지사항 시트 · 경과 방문 버튼 집합 홈↔상세 일치 · 다음 방문 SSOT · 데모 상세 하단 고정 바 */
+.tnotice213{display:block;padding:13px 15px;border:1px solid var(--line,#E5E8EB);border-radius:14px;background:#fff;margin-bottom:10px}
+.tnotice213 b{display:block;font-size:calc(14.5px * var(--fs-scale,1));font-weight:800;color:var(--ink-title,#191F28);line-height:1.45;word-break:keep-all}
+.tnotice213 .tnotice-pin213{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#E8F3FF;color:#1B64DA;font-size:calc(11px * var(--fs-scale,1));font-weight:800;vertical-align:middle}
+.tnotice213 .tnotice-date213{display:block;margin-top:4px;font-size:calc(11.5px * var(--fs-scale,1));font-weight:700;color:#6B7684}
+.tnotice213 p{margin:6px 0 0;font-size:calc(13px * var(--fs-scale,1));color:#4E5968;line-height:1.6;word-break:keep-all}
+#teacherSheetBody{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tfoot213{display:flex;align-items:stretch;gap:8px}
+.tfoot213 .tfoot-price213{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 12px;border:1.5px solid var(--line,#E5E8EB);border-radius:14px;background:#fff}
+.tfoot213 .tfoot-price213 b{font-size:calc(15px * var(--fs-scale,1));font-weight:800;color:var(--navy,#14213D);letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.tfoot213 .tfoot-price213 span{font-size:calc(11.5px * var(--fs-scale,1));font-weight:700;color:#6B7684;line-height:1.3;word-break:keep-all}
+.tfoot213 .btn{flex:0 0 44%;min-height:52px;white-space:nowrap}
+html[data-textsize="xl"] .tfoot213{flex-wrap:wrap}
+html[data-textsize="xl"] .tfoot213 .tfoot-price213{flex:1 1 100%}
+html[data-textsize="xl"] .tfoot213 .btn{flex:1 1 100%}
+.tp-more187[data-visit-actions213]{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tp-more187[data-visit-actions213] .btn{min-height:48px;padding:10px 14px;font-size:.8125rem;border-radius:14px}
+#tpToday .tp-today-act .tp-more187[data-visit-actions213] .btn{min-height:52px}
+.tp-more187[data-visit-actions213] .btn[disabled]{opacity:.5}
+.visit-past-banner213{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 12px;margin:0 0 10px;border-radius:12px;background:#FFF4E5;border:1px solid #F2C078;color:#8A4B08;font-size:calc(13px * var(--fs-scale,1));font-weight:800;line-height:1.35}
+.visit-past-banner213 .ic{flex:0 0 auto;width:18px;height:18px}
+.visit-past-reason213{display:block;width:100%;margin-top:2px;font-size:calc(11px * var(--fs-scale,1));font-weight:600;color:var(--sub,#6B7684)}
+</style>
         <style id="v210Style">
 /* v210 — 방문 상태 가드 · 홈 요약 · 접근성 */
 /* 관리자 탭 배지: 대상명+숫자 pill (최소 높이 22px, padding 2px 8px) */
@@ -3754,10 +3778,11 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     <div class="sheet-handle" aria-hidden="true"></div>
     <button class="sheet-close sheet-close-top" type="button" data-sheet-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sheet-scroll" id="teacherSheetBody"></div>
-    <div class="sheet-foot">
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-outline" type="button" id="sheetChat" style="flex:0 0 38%">문의</button>
-        <button class="btn btn-navy" type="button" id="sheetBook" style="flex:1">이 선생님으로 예약<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+    <!-- v213 — 데모 상세 하단 고정 바: [90,000원/회 · 수수료 20,000원 포함][상담 문의] 2칸 -->
+    <div class="sheet-foot" id="teacherSheetFoot213">
+      <div class="tfoot213">
+        <div class="tfoot-price213" id="teacherFootPrice213"><b>90,000원/회</b><span>수수료 20,000원 포함</span></div>
+        <button class="btn btn-navy" type="button" id="sheetBook">상담 문의</button>
       </div>
     </div>
   </div>
@@ -5109,6 +5134,22 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 </div>
 
 
+<!-- v213 — 데모 공지사항 시트(내 정보·설정·고객센터의 '공지사항'이 알림함이 아니라 실제 공지를 연다) -->
+<div class="sheet-backdrop is-front" id="noticeSheet213" role="dialog" aria-modal="true" aria-labelledby="noticeTitle213">
+  <div class="sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-notice213-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll">
+      <div class="sheet-head-row">
+        <h2 class="sheet-title" id="noticeTitle213">공지사항</h2>
+      </div>
+      <p class="sheet-desc">똑똑쌤 서비스 소식과 이용 안내예요.</p>
+      <div id="noticeList213"></div>
+      <p class="sheet-note">* 공지는 2026.12.27 기준 안내예요. 심사·계약이 끝나면 바뀐 내용을 다시 알려드려요.</p>
+    </div>
+  </div>
+</div>
+
 <div class="sheet-backdrop" id="notifPreviewSheet" role="dialog" aria-modal="true" aria-labelledby="notifPreviewTitle">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
@@ -5451,7 +5492,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v212 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v213 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5712,7 +5753,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v212', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v213', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5799,7 +5840,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v212'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v213'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -9621,6 +9662,15 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         if (!d || !today) return;
         var days = Math.round((d.getTime() - today.getTime()) / 86400000);
         if (days < 0) return;
+        /* v213 — 예정 시각이 지난 오늘 방문은 '다음 방문'이 아니다(오늘 홈·기록·관리자와 같은 기준) */
+        if (days === 0) {
+          var tm213 = /^(\d{1,2}):(\d{2})$/.exec(String(b.time || '').trim());
+          if (tm213) {
+            var nw213g = new Date();
+            var kst213g = new Date(nw213g.getTime() + nw213g.getTimezoneOffset() * 60000 + 9 * 3600000);
+            if ((kst213g.getHours() * 60 + kst213g.getMinutes()) > ((+tm213[1]) * 60 + (+tm213[2]))) return;
+          }
+        }
         live.push({ b: b, iso: iso, days: days, status: st });
       });
       live.sort(function (x, y) {
@@ -13546,6 +13596,87 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   }
   var VISIT_OVERDUE_TEXT210 = '예정 시각이 지났어요. 도착 여부를 확인해 주세요';
   var VISIT_PAST_GUIDE212 = '예정 시각을 지났어요. 출발 대신 지각 알림·당일 취소·노쇼 중 하나를 선택해 주세요';
+  /* v213 — 경과 방문(visitStartPassed212) 하나로 홈 오늘 탭·일정·환자 상세의 버튼 집합과 배너를 같은 함수에서 만든다 */
+  function visitPastBanner213(s) {
+    if (!visitStartPassed212(s)) return '';
+    return '<div class="visit-past-banner213" role="alert" data-visit-past-banner213="' + esc(s.id) + '">' + icon('alert') + '<span>' + VISIT_PAST_GUIDE212 + '</span></div>';
+  }
+  function visitPastActionButtons213(s) {
+    if (!s || !visitStartPassed212(s)) return '';
+    var id = esc(s.id);
+    /* v197→v213 — 당일 취소를 관리자 예외 승인에 올린 방문은 버튼 대신 대기 상태(홈·상세 공통) */
+    if (s.dayCancelApproval && s.dayCancelApproval.status === 'pending') {
+      return '<div class="tp-more187" data-visit-actions213="1">' +
+        '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + id + '" data-depart-off212="1" disabled aria-disabled="true" title="예정 시각이 지나 출발할 수 없어요">출발</button>' +
+        '<span class="status-badge is-wait" data-daycancel-pending197="1">관리자 예외 승인 대기</span>' +
+        '</div>';
+    }
+    return '<div class="tp-more187" data-visit-actions213="1">' +
+      '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + id + '" data-depart-off212="1" disabled aria-disabled="true" title="예정 시각이 지나 출발할 수 없어요">출발</button>' +
+      '<button type="button" data-tp-late="' + id + '">지각 알림</button>' +
+      '<button type="button" data-tp-daycancel="' + id + '">당일 취소</button>' +
+      '<button type="button" data-tp-noshow="' + id + '">노쇼</button>' +
+      '</div>' +
+      '<span class="visit-past-reason213" data-depart-reason213="1">예정 시각이 지나 출발할 수 없어요 — 지각 알림·당일 취소·노쇼 중 하나를 골라요</span>';
+  }
+  try { window.__ttVisit213 = { passed: visitStartPassed212, banner: visitPastBanner213, actions: visitPastActionButtons213 }; } catch (eVisit213) {}
+
+  /* v213 — 다음 방문 단일 소스(SSOT): 예약 원장(account.bookings · reservations) 하나에서 파생한다.
+     · 배정·확정·변경(assigned/confirmed/rescheduled)만 · 지난 날짜 제외 · 오늘은 예정 시각이 지나면(경과) 제외 */
+  function resvCode213(st) {
+    try { return TtModel.reservationStatus(st); } catch (e) { return String(st || ''); }
+  }
+  function resvTimePassed213(time) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(time || '').trim());
+    if (!m) return false;
+    var nw = new Date();
+    return (nw.getHours() * 60 + nw.getMinutes()) > ((+m[1]) * 60 + (+m[2]));
+  }
+  function resvUpcoming213() {
+    var today = todayIsoLocal();
+    var out = [];
+    ((account && account.bookings) || []).forEach(function (b) {
+      if (!b) return;
+      var code = resvCode213(b.status);
+      if (code !== 'assigned' && code !== 'confirmed' && code !== 'rescheduled') return;
+      var iso = String(b.dateIso || b.visitDate || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso < today) return;
+      if (iso === today && resvTimePassed213(b.time)) return;
+      out.push(b);
+    });
+    out.sort(function (a, b) {
+      return (String(a.dateIso || '').slice(0, 10) + ' ' + String(a.time || '')).localeCompare(String(b.dateIso || '').slice(0, 10) + ' ' + String(b.time || ''));
+    });
+    return out;
+  }
+  function resvNext213() { var l = resvUpcoming213(); return l.length ? l[0] : null; }
+  function resvNextLabel213(b) {
+    if (!b) return '';
+    var iso = String(b.dateIso || b.visitDate || '').slice(0, 10);
+    var ds = '';
+    try { ds = (TtModel.mdSlashOf && TtModel.mdSlashOf(iso)) || TtModel.dateLabelOf(iso) || iso; } catch (e1) { ds = iso; }
+    var wd = '';
+    try { wd = TtModel.weekdayOf(iso) || ''; } catch (e2) { wd = ''; }
+    return ds + (wd ? ' (' + wd + ')' : '') + (b.time ? ' ' + b.time : '');
+  }
+  function resvNextView213(b) {
+    if (!b) return null;
+    var iso = String(b.dateIso || b.visitDate || '').slice(0, 10);
+    var gap = 0;
+    try {
+      var p = iso.split('-').map(Number);
+      var d1 = new Date(p[0], p[1] - 1, p[2]);
+      var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      gap = Math.round((d1.getTime() - t0.getTime()) / 86400000);
+    } catch (e3) { gap = 0; }
+    return {
+      bookingNo: String(b.no || b.id || ''), dateIso: iso,
+      dateLabel: ((TtModel.fmt && TtModel.fmt.dateShort && TtModel.fmt.dateShort(iso)) || iso.replace(/-/g, '.')),
+      time: String(b.time || ''), teacher: String(b.teacher || ''),
+      dday: gap, ddayLabel: gap <= 0 ? 'D-DAY' : 'D-' + gap
+    };
+  }
+  try { window.__ttResv213 = { upcoming: resvUpcoming213, next: resvNext213, timePassed: resvTimePassed213, label: resvNextLabel213, view: resvNextView213 }; } catch (eResv213) {}
   function visitWarnBanner210(s) {
     if (!visitIsOverdue210(s)) return '';
     return '<div class="visit-warn210" role="alert" data-visit-overdue210="' + esc(s.id) + '">' + icon('alert') + '<span>' + VISIT_OVERDUE_TEXT210 + '</span></div>';
@@ -14516,7 +14647,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     }
     setText(document.getElementById('homeBookBtn'), '상담 신청하기');
     setText(document.getElementById('guideBook'), '상담 신청하기');
-    setText(document.getElementById('sheetBook'), '상담 신청');
+    setText(document.getElementById('sheetBook'), '상담 문의');
     /* v172 — 프로필 심사 중(예약·결제 닫힘)에는 게이트 첫 화면 CTA도 '방문 재활 예약하기' 대신 상담으로 안내 */
     setText(document.getElementById('gateCta'), '상담 신청 · 오픈 알림 받기');
     setText(document.getElementById('g94BookTitle'), '상담 신청 · 오픈 알림');
@@ -19901,7 +20032,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v212';
+  var SEED_VERSION186 = 'v213';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -20232,8 +20363,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     function pctSafe(v) { return Math.max(0, Math.min(100, Math.round(Number(v) || 0))); }
     var html = '';
     if (isGuest) html += '<span class="tag-example jr190-example">예시 · 실제 기록 아님</span>';
-    /* ① 다음 방문 */
+    /* ① 다음 방문 — v213: 게스트 예시가 아니면 고객 홈·알림함과 같은 예약 원장(resvNext213)에서 파생 */
     var nv = rec.nextVisit;
+    if (!isGuest) nv = resvNextView213(resvNext213());
     html += '<section class="card jr190-card jr190-next" id="jr190Next" aria-label="다음 방문">' +
       '<p class="eyebrow jr190-eyebrow">다음 방문</p>' +
       (nv
@@ -22048,7 +22180,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v212', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v213', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -22062,7 +22194,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v212', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v213', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -24678,23 +24810,22 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var eta = etaOfVisit(s);
       var overdue = visitIsOverdue210(s);
       var past212 = visitStartPassed212(s);
-      if (overdue || past212) banners.push(visitWarnBanner210(s));
+      /* v213 — 경과 방문은 홈·상세 공통 함수(visitPastBanner213·visitPastActionButtons213)로 같은 배너·버튼 집합을 만든다 */
+      if (past212) banners.push(visitPastBanner213(s));
+      else if (overdue) banners.push(visitWarnBanner210(s));
       var label = st === 'departed' ? ('이동 중 · 약 ' + (eta.min || 20) + '분')
         : (st === 'arrived' ? '도착 · 방문 시작을 눌러 주세요'
           : (st === 'in_progress' ? '방문 중' : (st === 'done' ? '방문 완료'
             : (st === 'canceled' ? '취소됨' : (st === 'no_show' ? '노쇼' : (past212 ? '예정 시각 경과 · 지각/당일취소/노쇼로 처리해 주세요' : (eta.km != null ? '이동 약 ' + eta.min + '분 · ' + fmtKm(eta.km) : '출발 전')))))));
       var btn = '';
-      if (st === 'scheduled') {
-        btn = past212
-          ? '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + esc(s.id) + '" data-depart-off212="1" disabled aria-disabled="true" title="예정 시각이 지나 출발할 수 없어요">출발</button>'
-          : '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
-      }
+      if (st === 'scheduled' && past212) btn = visitPastActionButtons213(s);
+      else if (st === 'scheduled') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
       else if (st === 'departed') btn = '<button class="btn btn-navy btn-sm" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
       else if (st === 'arrived') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-visit-start="' + esc(s.id) + '">방문 시작</button>';
       else if (st === 'in_progress') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-visit-end="' + esc(s.id) + '">방문 종료</button>';
       else if (st === 'done') btn = '<span class="status-badge is-on">방문 완료</span>';
       else btn = '<span class="status-badge">' + esc(visitStatusLabel210(st)) + '</span>';
-      var more = (st === 'scheduled' && (overdue || past212)) ? visitMoreActions187(s) : '';
+      var more = ''; /* v213 — 경과 버튼 집합은 visitPastActionButtons213 하나로 */
       return '<div class="tp-sched tp-today" data-today="' + esc(s.id) + '" data-track="' + esc(st) + '" data-overdue210="' + (overdue ? '1' : '0') + '" data-past212="' + (past212 ? '1' : '0') + '">' +
         '<div class="when"><b>' + esc(s.time) + '</b><span>오늘</span></div>' +
         '<div class="who"><b>' + esc(maskPatient195(s.patient)) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
@@ -25155,16 +25286,17 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         act = '<button class="btn btn-teal" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
       } else if (vst === 'canceled' || vst === 'no_show') {
         act = '<span class="status-badge is-warn">' + esc(visitStatusLabel210(vst)) + '</span>';
+      } else if (past212) {
+        /* v213 — 경과+미출발: 홈 오늘 탭과 같은 함수로 같은 버튼 집합(출발 비활성 + 지각 알림·당일 취소·노쇼) */
+        act = visitPastActionButtons213(s);
       } else {
-        act = past212
-          ? '<button class="btn btn-teal" type="button" data-tp-depart="' + esc(s.id) + '" data-depart-off212="1" disabled aria-disabled="true" title="예정 시각이 지나 출발할 수 없어요">출발</button>'
-          : '<button class="btn btn-teal" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
+        act = '<button class="btn btn-teal" type="button" data-tp-depart="' + esc(s.id) + '">출발</button>';
       }
     } else {
       act = '<span class="status-badge ' + (vst === 'done' ? 'is-on' : '') + '">' + esc({ scheduled: (overdue ? '시각 경과' : '예정'), departed: '이동 중', arrived: '도착', in_progress: '방문 중', done: '완료', canceled: '취소', no_show: '노쇼' }[vst] || '예정') + '</span>';
     }
     /* v187 — 방문 카드에 지각 알림 · 당일 취소 · 노쇼 진입점 (오늘 예정 방문이 시각 경과일 때만) */
-    if (withBtn && vst === 'scheduled' && (overdue || past212) && !sFuture195) {
+    if (withBtn && vst === 'scheduled' && overdue && !past212 && !sFuture195) {
       act += visitMoreActions187(s);
     }
     return '<div class="tp-sched" data-sched="' + esc(s.id) + '" data-visit-state="' + esc(win.state) + '" data-track="' + esc(vst) + '" data-overdue210="' + (overdue ? '1' : '0') + '">' +
@@ -25175,6 +25307,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         (trackLine ? '<span class="fw-700 ' + (vst === 'arrived' || vst === 'in_progress' ? 'c-teal' : (overdue ? 'c-warn' : 'c-blue')) + '">' + esc(trackLine) + '</span>' : '') +
         (lateLine187 ? '<span class="fw-700 c-warn">' + esc(lateLine187) + '</span>' : '') +
         (withBtn && past212 && !sFuture195 ? '<span class="visit-past-guide212" data-visit-past-guide212="' + esc(s.id) + '">' + VISIT_PAST_GUIDE212 + '</span>' : '') + '</div>' +
+      (withBtn && past212 && !sFuture195 ? visitPastBanner213(s) : '') +
       '<div class="act">' + act + '</div>' +
     '</div>';
   }
@@ -27831,12 +27964,22 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   function renderAdminSched() {
     var box = $('#adminSchedList');
     if (!box) return;
-    var list = (account.bookings || []).filter(function (b) {
-      var st = TtModel.reservationStatus(b.status);
-      return st !== 'canceled' && st !== 'no_show';
-    }).sort(function (a, b) {
-      return String(a.dateIso || '') < String(b.dateIso || '') ? -1 : 1;
-    });
+    /* v213 — '오늘 방문 N건' 카드를 열면 그 목록은 숫자와 같은 소스(adminTodayVisits95)의 오늘 N행만 보여 준다 */
+    var todayOnly213 = false;
+    try { todayOnly213 = window.__ttokttokAdmDetailKey213 === 'today'; } catch (e213s) {}
+    var list;
+    if (todayOnly213) {
+      list = adminTodayVisits95();
+    } else {
+      list = (account.bookings || []).filter(function (b) {
+        var st = TtModel.reservationStatus(b.status);
+        return st !== 'canceled' && st !== 'no_show';
+      }).sort(function (a, b) {
+        return String(a.dateIso || '') < String(b.dateIso || '') ? -1 : 1;
+      });
+    }
+    var h2s213 = document.querySelector('#adminSchedSec .sec-title');
+    if (h2s213) h2s213.textContent = todayOnly213 ? '오늘 방문 일정' : '전체 방문 일정';
     box.innerHTML = list.length ? list.slice(0, 12).map(function (b) {
       var st = TtModel.reservationStatus(b.status);
       var label = st === 'completed' ? '완료' : (st === 'confirmed' ? '확정' : (st === 'assigned' ? '배정' : (st === 'rescheduled' ? '변경' : '접수')));
@@ -27853,7 +27996,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         '</div></div>';
     }).join('') : '<p class="fine" style="margin:0">표시할 방문 일정이 없어요.</p>';
     var sub = $('#adminSchedSub');
-    if (sub) sub.textContent = list.length ? '전체 ' + list.length + '건 · 가까운 날짜부터' : '확정·배정된 방문이 없어요.';
+    if (sub) sub.textContent = todayOnly213
+      ? (list.length ? '오늘 방문 ' + list.length + '건 · 오늘 날짜만' : '오늘 예정된 방문이 없어요.')
+      : (list.length ? '전체 ' + list.length + '건 · 가까운 날짜부터' : '확정·배정된 방문이 없어요.');
   }
 
   
@@ -34253,12 +34398,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
      예전 시드처럼 날짜가 굳어 '12.18' 같은 옛 날짜로 남지 않는다. */
   function nextConfirmedVisit211() {
     try {
-      var today = todayIsoLocal();
-      var list = (account.bookings || []).filter(function (b) {
-        return b && b.status === 'confirmed' && b.dateIso && b.dateIso >= today;
-      }).sort(function (a, b) {
-        return String(a.dateIso + ' ' + (a.time || '')).localeCompare(String(b.dateIso + ' ' + (b.time || '')));
-      });
+      /* v213 — D-1 알림도 다음 방문 단일 소스(resvUpcoming213 · 경과 제외)에서 파생 */
+      var list = resvUpcoming213().filter(function (b) { return resvCode213(b.status) === 'confirmed'; });
       return list[0] || null;
     } catch (e0) { return null; }
   }
@@ -34291,9 +34432,18 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var H = hh == null ? t.getUTCHours() : hh, M = mm == null ? t.getUTCMinutes() : mm;
       return new Date(Date.UTC(y, m, d - daysBack, H, M) - 9 * 3600 * 1000).toISOString();
     }
-    var out = [
-      { id: 'nt-visit', kind: 'visit', title: '방문이 확정됐어요', body: '박○○ 선생님이 다가오는 방문을 확정했어요. 준비물과 집 안 동선을 확인해 주세요.', when: '오늘 ' + clockLabel(), read: false, go: 'account', sentAt: nowD.toISOString() }
-    ];
+    /* v213 — 방문 확정 알림도 다음 방문 단일 소스(resvNext213)에서 파생한다(옛 날짜·다른 시각 시드 제거) */
+    var out = [];
+    var nb213s = resvNext213();
+    if (nb213s) {
+      var tn213s = String(nb213s.teacher || '').replace(/\s*선생님\s*$/, '');
+      out.push({
+        id: 'nt-visit', kind: 'visit',
+        title: resvCode213(nb213s.status) === 'confirmed' ? '방문이 확정됐어요' : '방문 일정이 잡혔어요',
+        body: (tn213s ? tn213s + ' 선생님' : '담당 선생님') + ' · ' + resvNextLabel213(nb213s) + ' 방문이 예정되어 있어요. 준비물과 집 안 동선을 확인해 주세요.',
+        when: '오늘 ' + clockLabel(), read: false, go: 'account', sentAt: nowD.toISOString()
+      });
+    }
     var d1 = d1Notice211();
     if (d1) out.push(d1);
     out.push(
@@ -34330,6 +34480,26 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       if (old && old.read) { f.read = true; f.status = 'read'; }
       return f;
     }));
+    /* v213 — 옛 시드·지난 예약을 가리키는 알림 정리(예: '12.28 10:30 변경') — 지금 예약 원장에 없는 일정 변경·방문 알림은 버린다 */
+    var _resvDates213 = {};
+    (account.bookings || []).forEach(function (b) { var dd213 = String(b.dateIso || '').slice(0, 10); if (dd213) _resvDates213[dd213] = 1; });
+    function _staleResvNotif213(n) {
+      if (!n) return true;
+      var idn = String(n.id || '');
+      if (idn.indexOf('rq-ev-') === 0) return true;
+      if (idn === 'nt-visit' || idn === 'nt-d1') return false;
+      var titleN = String(n.title || '');
+      var isVisitLike = n.kind === 'visit' || n.kind === 'visit_change' || n.kind === 'visit_cancel' || n.kind === 'schedule_change' || n.kind === 'remind' || /변경|확정|방문/.test(titleN);
+      if (!isVisitLike) return false;
+      var dueIsoN = String(n.dueIso || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dueIsoN)) {
+        var mmN = /(\d{1,2})[./](\d{1,2})\s*(?:\(?[월화수목금토일]?\)?)?\s*(\d{1,2}:\d{2})?/.exec(titleN + ' ' + String(n.body || ''));
+        if (mmN) dueIsoN = new Date().getFullYear() + '-' + ('0' + mmN[1]).slice(-2) + '-' + ('0' + mmN[2]).slice(-2);
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dueIsoN)) return false;
+      return !_resvDates213[dueIsoN];
+    }
+    merged211 = merged211.filter(function (n) { return !_staleResvNotif213(n); });
     var list = merged211.map(function (n) {
       return TtModel.normalizeNotification(n);
     });
@@ -34743,6 +34913,42 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     if (all157) all157.hidden = g157;
     renderNotifs(); var p129 = $('#notifPin129'); if (p129) p129.open = false; openSheetEl('#notifSheet');
   }
+
+  /* v213 — 데모 공지사항 시트: 내 정보·설정·고객센터의 '공지사항'이 알림함이 아니라 실제 공지를 연다
+     (날짜 2026.12.27 · 보험·결제 미래형 문구 — 라이브 v3 NOTICES와 같은 내용) */
+  var NOTICES213 = [
+    { pin: true, date: '2026.12.27', title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
+    { pin: true, date: '2026.12.27', title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
+    { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
+    { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
+    { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
+    { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' }
+  ];
+  function openNoticeSheet213() {
+    var host = $('#noticeList213');
+    if (host) {
+      host.innerHTML = NOTICES213.map(function (n) {
+        return '<div class="tnotice213" data-notice213="1"><b>' + esc(n.title) + '</b>' + (n.pin ? ' <span class="tnotice-pin213">안내</span>' : '') +
+          '<span class="tnotice-date213">' + esc(n.date) + '</span>' +
+          '<p>' + esc(n.body) + '</p></div>';
+      }).join('');
+    }
+    openSheetEl('#noticeSheet213');
+  }
+  try { window.__ttNotice213 = { open: openNoticeSheet213, list: NOTICES213 }; } catch (eNotice213) {}
+  /* Enter 키로도 같은 공지사항 시트를 연다(버튼 기본 클릭과 중복되지 않게 기본 동작을 막는다) */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target && e.target.closest ? e.target.closest('#mp97Notice, #setNotice98, #csNotice101, #tp97Notice') : null;
+    if (!el) return;
+    e.preventDefault();
+    if (el.id === 'setNotice98') {
+      try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#settingsSheet'); } catch (er213) {}
+      setTimeout(function () { try { openNoticeSheet213(); } catch (er213b) {} }, 140);
+      return;
+    }
+    try { openNoticeSheet213(); } catch (er213c) {}
+  }, true);
 
   /* ===================================================================
      v27 · 운영자 「오늘 발송할 리마인드 미리보기」
@@ -35560,7 +35766,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     var defBtn = e.target.closest('[data-card-default]');
     if (defBtn) { setDefaultCard(defBtn.getAttribute('data-card-default')); return; }
 
-    if (e.target.closest('#csNotice101')) { openNotifSheet(); return; }
+    if (e.target.closest('#csNotice101')) { openNoticeSheet213(); return; } /* v213 — 공지사항은 공지 시트 */
     if (e.target.closest('#mpFaqRow') || e.target.closest('[data-mp-faq]')) { openFaqSheet(); return; }
     if (e.target.closest('[data-faq-close]') || e.target.id === 'faqSheet') { closeSheetEl('#faqSheet'); return; }
     var faqCatBtn = e.target.closest('[data-faqcat]');
@@ -40512,15 +40718,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     function todayIso() { try { return TtModel.todayIsoKst(); } catch (e) { return ''; } }
     function isoOf(b) { return String((b && (b.dateIso || b.visitDate)) || '').slice(0, 10); }
     function upcoming() {
-      var today = todayIso();
-      return (account.bookings || []).filter(function (b) {
-        var st = String((b && b.status) || '');
-        if (st === 'canceled' || st === 'no_show' || st === 'completed') return false;
-        var iso = isoOf(b);
-        return !iso || !today || iso >= today;
-      }).sort(function (a, b) {
-        return (isoOf(a) + String(a.time || '')).localeCompare(isoOf(b) + String(b.time || ''));
-      });
+      /* v213 — 다음 방문 단일 소스: 고객 홈·기록·관리자·알림함과 같은 예약 원장(resvUpcoming213)에서 파생(과거·경과 제외) */
+      return resvUpcoming213();
     }
     function teacherInitial(b) {
       var t = String((b && b.teacher) || '').trim();
@@ -40620,8 +40819,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var addCard = '<button class="d3-visit is-add" type="button" role="listitem" data-book="eval">' +
         '<span class="d3-add-ico" aria-hidden="true">+</span> ' +
         '<b>방문 추가</b> <span>날짜·시간 선택</span></button>';
-      /* v208 — 상태 우선순위: 시연 홈이 '심사 중'(예약 닫힘)이면 확정 카드를 숨기고 '심사 완료 후 예약 확정'으로 교체 */
-      var closedDemo208 = demo156() && !bookGateOpen155();
+      /* v208 → v213 — 다음 방문은 고객 홈·기록·알림함과 같은 예약 원장(resvUpcoming213)에서 파생.
+         시연(심사 중)이어도 예약이 있으면 같은 '다음 방문' 카드(예시 시나리오 배지)를 보여 주고, 예약이 없을 때만 안내 카드 */
+      var closedDemo208 = demo156() && !bookGateOpen155() && !list.length;
       if (closedDemo208) {
         rail.innerHTML = '<article class="d3-visit is-wait208" role="listitem" data-wait208="1">' +
           '<b>심사 완료 후 예약 확정</b> <span>프로필 심사가 끝나면 일산동구·파주 예약이 열려요</span></article>' + addCard;
@@ -40808,6 +41008,13 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
           return !!si && si >= todayIso;
         }).sort(function (a, b) { return String(schedIso187(a) + String(a.time || '')).localeCompare(String(schedIso187(b) + String(b.time || ''))); });
         r.next = upcoming202[0] || null;
+        /* v213 — 오늘 경과한(예정 시각 지남) 예정 방문 — 환자 상세에서도 홈 오늘 탭과 같은 경과 배너·버튼 집합을 보여 준다 */
+        r.past213 = daySch.filter(function (x) {
+          if (!x) return false;
+          var stt2 = String(x.status || 'confirmed');
+          if (stt2 === 'canceled' || stt2 === 'no_show' || stt2 === 'completed') return false;
+          return schedIso187(x) === todayIso && visitStartPassed212(x);
+        }).sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); })[0] || null;
         r.nextRec = rec.nextVisit || null;
         r.lastVisitIso = rec.visits.length ? String(rec.visits[rec.visits.length - 1].iso || '') : '';
       });
@@ -40916,7 +41123,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var nxSt187 = r.next ? String(r.next.status || 'confirmed') : '';
       var nxAct187 = r.next && nxSt187 !== 'canceled' && nxSt187 !== 'no_show' && nxSt187 !== 'completed';
       if (prepHost187) prepHost187.innerHTML = tpPrepHtml187(name, { title: '방문 준비 정보', when: (r.rec && r.rec.nextVisit) ? (r.rec.nextVisit.dateLabel + ' ' + r.rec.nextVisit.time) : (r.next ? nextText(r) : '일정 미정') }) +
-        (nxAct187 ? '<div class="card mt-8"><div class="card-head mb-4"><h2>다음 방문 상태 처리</h2><span class="fs-micro c-cap">' + esc(r.next.date || '') + ' ' + esc(r.next.time || '') + '</span></div>' + visitMoreActions187(r.next) + '</div>' : '');
+        (nxAct187 ? '<div class="card mt-8"><div class="card-head mb-4"><h2>다음 방문 상태 처리</h2><span class="fs-micro c-cap">' + esc(r.next.date || '') + ' ' + esc(r.next.time || '') + '</span></div>' + visitMoreActions187(r.next) + '</div>' : '') +
+        (r.past213 ? '<div class="card mt-8" id="tpPatPastCard213"><div class="card-head mb-4"><h2>경과 방문 처리</h2><span class="fs-micro c-cap">' + esc(r.past213.time || '') + '</span></div>' + visitPastBanner213(r.past213) + visitPastActionButtons213(r.past213) + '</div>' : '');
     }
     function openJournal() {
       if (typeof isApproved === 'function' && !isApproved()) { toast('심사 승인 후 일지를 볼 수 있어요.'); return; }
@@ -42360,6 +42568,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         } catch (e3) {}
       }
       LAST = key;
+      /* v213 — '오늘 방문' 카드를 열면 관리자 전체 일정 목록도 오늘 목록으로 다시 그린다 */
+      try { window.__ttokttokAdmDetailKey213 = (key === 'today') ? 'today' : ''; } catch (eKey213) {}
+      try { if (typeof renderAdminSched === 'function') renderAdminSched(); } catch (eSched213a) {}
       /* v205 — 상세 헤더 건수는 실제로 보이는 목록과 같은 필터·단일 소스(adminResvCounts)를 읽는다 */
       try { syncDetail205(); } catch (eDC205) {}
       try { if (typeof renderOwnerAdmin116 === 'function') renderOwnerAdmin116(); } catch (e16) {}
@@ -42392,6 +42603,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     function close(silent) {
       var scr = $('#screen-admin');
       if (scr) scr.classList.remove('adm104-open');
+      try { window.__ttokttokAdmDetailKey213 = ''; } catch (eKey213c) {}
+      try { if (typeof renderAdminSched === 'function') renderAdminSched(); } catch (eSched213b) {}
       if (RET_TAB && RET_TAB !== CUR) {
         try { SEG88.apply('admin', RET_TAB); } catch (e0) {}
         CUR = RET_TAB;
@@ -45147,8 +45360,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       return;
     }
     
-    if (t.closest('#mp97Notice')) { e.preventDefault(); try { $('#mpNotifRow').click(); } catch (er) {} return; }
-    if (t.closest('#tp97Notice')) { e.preventDefault(); try { showTab('chat'); toast('공지는 채팅 탭의 공지·안내에서 볼 수 있어요.'); } catch (er) {} return; }
+    /* v213 — 공지사항은 알림함이 아니라 실제 공지사항 시트(2026.12.27 · 미래형 보험·결제 문구)를 연다 */
+    if (t.closest('#mp97Notice') || t.closest('#tp97Notice')) { e.preventDefault(); try { openNoticeSheet213(); } catch (er) {} return; }
+    if (t.closest('[data-notice213-close]') || t.id === 'noticeSheet213') { e.preventDefault(); try { closeSheetEl('#noticeSheet213'); } catch (erN213) {} return; }
     if (t.closest('#mp97Terms')) { e.preventDefault(); try { $('#mpFaqRow').click(); } catch (er) {} return; }
     if (t.closest('#mp97Call')) { e.preventDefault(); try { $('#callBookingOpen').click(); toast('전화 예약 요청을 열었어요.'); } catch (er) {} return; }
     if (t.closest('#addrSearch97')) { e.preventDefault(); TT97.addrSearch(); return; }
@@ -45193,7 +45407,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v212';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v213';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
@@ -47494,9 +47708,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     if (t.closest('#leaveGo117')) { leaveGo117(); return; }
     if (t.closest('#setNotice98')) {
       try { if (window.__ttokttokSheets) window.__ttokttokSheets.close('#settingsSheet'); } catch (er) {}
-      /* v102 · 채팅 탭의 공지·안내를 걷어냈으니 설정의 '공지사항'은 알림함을 연다. */
+      /* v213 — 설정의 '공지사항'도 알림함이 아니라 공지사항 시트를 연다(별도 스크립트 범위라 전역 핸들로 호출) */
       setTimeout(function () {
-        try { if (typeof openNotifSheet === 'function') openNotifSheet(); } catch (er) {}
+        try { if (window.__ttNotice213 && window.__ttNotice213.open) window.__ttNotice213.open(); } catch (er) {}
       }, 140);
       return;
     }

@@ -54,6 +54,35 @@ export function validityDates212() {
   return { todayIso: today, passIso, pointIso, passLabel: fmt(passIso), pointLabel: fmt(pointIso) };
 }
 
+/* v213 — 다음 방문 단일 소스(SSOT): 같은 예약 원장(state.bookings · state.reservation) 하나에서 파생한다.
+   · 요청·확정만 · 지난 날짜 제외 · 오늘은 예정 시각이 지나면(경과) 제외 */
+export function resvTimePassed213(time, now) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(time || '').trim());
+  if (!m) return false;
+  const n = now instanceof Date ? now : new Date();
+  return (n.getHours() * 60 + n.getMinutes()) > ((+m[1]) * 60 + (+m[2]));
+}
+export function upcomingVisits213(state) {
+  const today = isoToday();
+  const seen = new Set();
+  const out = [];
+  const add = (b) => {
+    if (!b || !b.id || seen.has(b.id)) return;
+    const st = String(b.status || '');
+    if (st !== 'requested' && st !== 'confirmed') return;
+    const iso = String(b.dateIso || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso < today) return;
+    if (iso === today && resvTimePassed213(b.time)) return;
+    seen.add(b.id);
+    out.push(b);
+  };
+  (state.bookings || []).forEach(add);
+  if (state.reservation && state.reservation.id) add(state.reservation);
+  out.sort((a, b) => `${a.dateIso || ''} ${a.time || ''}`.localeCompare(`${b.dateIso || ''} ${b.time || ''}`));
+  return out;
+}
+export function nextVisit213(state) { return upcomingVisits213(state)[0] || null; }
+
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 export function requiredConsentOk(state) {
   const ag = state && state.consentSheet && state.consentSheet.agreed;

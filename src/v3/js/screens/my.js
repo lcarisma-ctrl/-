@@ -1,5 +1,6 @@
 import { icon } from '../icons.js';
 import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewing } from '../data.js';
+import * as store from '../core/store.js';
 
 export const title = '마이 — 똑똑쌤';
 
@@ -8,15 +9,17 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v212';
-  } catch (_) { return 'v212'; }
+    return (m && m.getAttribute('content')) || 'v213';
+  } catch (_) { return 'v213'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 export function html(ctx) {
   const cur = ctx.fontScale();
-  const r = ctx.state.reservation;
+  const u0 = ctx.user();
+  const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
+  const r = nv213 || ctx.state.reservation;
   const st = ctx.reservationStatus();
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
   const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
@@ -25,7 +28,7 @@ export function html(ctx) {
      v182 — 카카오 번호 미연결과 게스트를 같은 말(번호 연결 후 / 로그인 후)로 구분한다 */
   const kg0 = ctx.user().kakaoGuest;
   const lockWord = kg0 ? '번호 연결 후' : '로그인 후';
-  const has = u.loggedIn && !!r.id && r.status !== 'canceled';
+  const has = u.loggedIn && !!nv213;
 
   const passes = (ctx.state.passes || []).reduce((n, x) => n + (x && x.status === 'active' && Number(x.remaining) > 0 ? Number(x.remaining) : 0), 0);
   const points = Number(ctx.state.points) || 0;

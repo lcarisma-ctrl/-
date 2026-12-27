@@ -340,8 +340,9 @@ function scheduleHtml(ctx) {
   const list = (ctx.state.bookings || []).filter((b) => b && b.id);
   const isUp = (b) => b.status === 'requested' || b.status === 'confirmed';
   const whenOf = (b) => (b.dateIso ? `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim() : '일정 확인 중');
-  const up = list.filter(isUp).sort((a, b) => `${a.dateIso || '9999-99-99'} ${a.time || ''}`.localeCompare(`${b.dateIso || '9999-99-99'} ${b.time || ''}`));
-  const next = up.find((b) => b.id === ctx.state.reservation.id) || up[0] || null;
+  /* v213 — 다음 방문·다가오는 방문은 같은 원장의 upcomingVisits213(과거·경과 제외) 한 곳에서 파생 */
+  const up = store.upcomingVisits213(ctx.state);
+  const next = store.nextVisit213(ctx.state);
   const past = list.filter((b) => !isUp(b))
     .sort((a, b) => String(b.updatedAt || b.dateIso || '').localeCompare(String(a.updatedAt || a.dateIso || '')))
     .slice(0, 12);
