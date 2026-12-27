@@ -3956,6 +3956,8 @@ async def main():
             m3 = h210['mini3']; grid3 = (len(m3) == 4 and all(m3[i]['vis'] for i in range(3)) and m3[2]['r'] <= m3[3]['boxR'] + 1 and m3[0]['l'] < m3[1]['l'] < m3[2]['l'])
             chk('30A-3[v210 요약 카드 3열] 요약 카드 3열 고정(minmax 0,1fr) — 3번째 카드가 오른쪽에서 잘리지 않음(카드 right ≤ 컨테이너 right) · 3개 한 줄',
                 grid3, m3)
+            await pg.wait_for_selector('#tpToday .visit-warn210', state='visible', timeout=8000)
+            await pg.wait_for_timeout(1800)
             await pg.screenshot(path=SHOT_DIR + '/04-v210-teacher-home-overdue-390.png')
             # 상태 전이: 출발 → 도착 → 시작 → 종료 → 일지 활성
             flow = []
@@ -3991,7 +3993,7 @@ async def main():
             await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일정'))?.click()")
             await pg.wait_for_timeout(650)
             cal = await pg.evaluate("""() => { const o = {}; ['2026-12-09','2026-12-22','2026-12-28','2026-12-29','2026-12-30'].forEach((d) => { o[d] = document.querySelector('#tpCalGrid [data-cal-day="' + d + '"]')?.getAttribute('aria-label') || ''; }); return o; }""")
-            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일지'))?.click()")
+            await pg.evaluate("() => { try { window.__ttokNav.go('tp-journal'); } catch (e) {} }")
             await pg.wait_for_timeout(800)
             jline = await pg.evaluate("() => (document.getElementById('tpjRecLine204')?.innerText || '').replace(/\\n/g, ' ')")
             chk('30B-1[v210 SSOT 재평가] 김** 재평가 D+ — 홈 임박 카드 · 환자 레코드 · 일지 요약(4주 재평가 D+4 · 지남) 일치',
@@ -4016,8 +4018,12 @@ async def main():
             pg, errs = await new_page(ctx)
             await pg.goto(BASE + 'demo.html#teacher', wait_until='domcontentloaded')
             await pg.wait_for_timeout(1700)
-            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일지'))?.click()")
-            await pg.wait_for_timeout(800)
+            await pg.evaluate("() => { try { window.__ttokNav.go('tp-journal'); } catch (e) {} }")
+            await pg.wait_for_timeout(550)
+            await pg.evaluate("() => document.querySelector('#tpPatList103 [data-pat=\"김○○\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => document.querySelector('#tpPatDetail103 [data-patact=\"journal\"]')?.click()")
+            await pg.wait_for_timeout(700)
             ql = await pg.evaluate("""() => { const e = document.getElementById('qlVisitGate210'); const sliders = [...document.querySelectorAll('#tpQuickCard .s95')];
               return { prog: (document.getElementById('qlProgress')?.innerText || '').trim(), pain: (document.getElementById('qlPainVal')?.innerText || '').trim(), cond: (document.getElementById('qlCondVal')?.innerText || '').trim(),
                 empty: sliders.filter((s) => s.classList.contains('is-empty')).length, total: sliders.length,
@@ -4031,21 +4037,23 @@ async def main():
               const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
               if (!(p.schedule || []).some((x) => x.id === 's-empty210')) p.schedule.push({ id: 's-empty210', patient: '한신규 님', region: '경기 파주시 야당동', date: iso.slice(5).replace('-', '.'), dateIso: iso, time: '11:00', pass: '10회권 · 1회차', status: 'confirmed' });
               window.__ttTODAY195x = iso; }""")
-            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일정'))?.click()")
-            await pg.wait_for_timeout(500)
-            await pg.evaluate("() => [...document.querySelectorAll('.tabbtn')].find((x) => x.offsetParent !== null && (x.innerText || '').includes('일지'))?.click()")
+            await pg.evaluate("() => { try { window.__ttokNav.go('tp-home'); } catch (e) {} }")
+            await pg.wait_for_timeout(450)
+            await pg.evaluate("() => document.querySelector('.tabbar[data-mode=\"therapist\"] .tabbtn[data-tab=\"tp-journal\"]')?.click()")
             await pg.wait_for_timeout(650)
-            await pg.evaluate("() => document.querySelector('#qlPatient96 [data-qlpt96=\"한신규 님\"]')?.click()")
-            await pg.wait_for_timeout(750)
+            await pg.evaluate("() => document.querySelector('#tpPatList103 [data-pat=\"한신규\"]')?.click()")
+            await pg.wait_for_timeout(500)
+            await pg.evaluate("() => document.querySelector('#tpPatDetail103 [data-patact=\"journal\"]')?.click()")
+            await pg.wait_for_timeout(700)
             emp = await pg.evaluate("""() => { const box = document.getElementById('tpjEmpty210'); const T=(e)=>(e?(e.innerText||''):'').replace(/\\s+/g, ' ').trim();
               return { exists: !!box, text: T(box), btn: T(box && box.querySelector('[data-tpj-assess-start210]')), line: T(document.getElementById('tpjRecLine204')), sum: T(document.getElementById('tpjSum95')).slice(0, 160) }; }""")
             chk('30C-2[v210 일지 빈 상태] 평가지 0건 — 통증 개선 수치 대신 「첫 평가를 기록하면 변화가 보여요」 + 평가 시작 버튼 · 요약 줄에 통증 수치 0',
                 emp['exists'] and '첫 평가를 기록하면 변화가 보여요' in emp['text'] and emp['btn'] == '평가 시작' and ('통증' not in emp['line'] or '통증 ' not in emp['line']), emp)
+            await pg.screenshot(path=SHOT_DIR + '/06-v210-journal-empty-390.png')
             await pg.evaluate("() => document.querySelector('#tpjEmpty210 [data-tpj-assess-start210]')?.click()")
             await pg.wait_for_timeout(500)
             ast = await pg.evaluate("() => ({ hook: window.__ttAssessStart210 || null, seg: document.getElementById('tpJournalSeg88')?.getAttribute('data-s88-tab') || '' })")
             chk('30C-3[v210 평가 시작 버튼] 클릭 → 평가 구역 전환 + 초기 평가지 작성 열기(훅 기록)', ast['hook'] is not None and ast['hook'].get('patient') == '한신규 님', ast)
-            await pg.screenshot(path=SHOT_DIR + '/06-v210-journal-empty-390.png')
             chk('30C-4[v210 일지] 콘솔·페이지 오류 0', not errs, errs[:3])
             v210errs += errs
             await ctx.close()
@@ -4124,6 +4132,8 @@ async def main():
               return { ts: document.documentElement.getAttribute('data-textsize'), rows: tops.length, segW: Math.round(sr.width), sw: document.documentElement.scrollWidth, vw: innerWidth, cards: cs, boxR: Math.round(box.right), wrap: getComputedStyle(seg).flexWrap }; }""")
             chk('30F[v210 아주 크게 홈] 모드 칩 2행 허용(flex-wrap) · 가로 넘침 0 · 요약 카드 3열 잘림 0',
                 xl['ts'] == 'xl' and xl['rows'] >= 2 and xl['wrap'] == 'wrap' and xl['sw'] <= xl['vw'] + 1 and len(xl['cards']) == 3 and all(c['w'] > 20 and c['r'] <= xl['boxR'] + 1 for c in xl['cards']), xl)
+            await pg.wait_for_selector('#tpHometSeg88', state='visible', timeout=8000)
+            await pg.wait_for_timeout(1900)
             await pg.screenshot(path=SHOT_DIR + '/10-v210-teacher-home-xl-390.png')
             chk('30F-2[v210 아주 크게] 오류 0', not errs, errs[:3])
             v210errs += errs
