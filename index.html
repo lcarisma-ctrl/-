@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v210">
+  <meta name="app-version" content="v211">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1546,6 +1546,42 @@ html[data-font-scale="lg"] .toast.is-show,
 html[data-font-scale="lg"] .app[data-screen="my"] .toast.show,
 html[data-font-scale="lg"] .app[data-screen="my"] .toast.is-show{transform:translate(-50%,0)}
 html[data-font-scale="md"] .toast{max-width:calc(100% - 32px)}
+
+/* v211 — 찾기 필터 1줄+접힘: 분야 토글 + 지역 칩 한 줄 가로 스크롤 · 첫 선생님 카드 상단 240px 이내 · 아주 크게 이름/분야 2줄 허용 */
+.find-filterline211{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.find-filterline211 .chips.region-chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:4px 2px;margin:0;gap:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+.find-filterline211 .chips.region-chips::-webkit-scrollbar{display:none}
+.find-filterline211 .chips.region-chips .chip{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:0 12px;font-size:min(.8438rem,15px)}
+.fchip211{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:min(.8125rem,15px);font-weight:700;white-space:nowrap}
+.fchip211.is-on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-d)}
+.fchip211.is-open{border-color:var(--blue);color:var(--blue-d)}
+.fchip211 svg{width:14px;height:14px}
+.fchip211 .fchip-c{font-size:.68rem;font-weight:700;color:var(--blue-d)}
+.chips.cond-chips{padding:6px 2px 2px;margin:2px 0 0}
+.chips.cond-chips[hidden]{display:none}
+.screen[data-screen="find"] .find-tools{margin:6px 0 2px}
+.screen[data-screen="find"] .pad{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
+html[data-font-scale="lg"] .tcard209 .tname209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-font-scale="lg"] .tcard209 .tmeta209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* v211 — 상담 상단 CTA: 주 1개(카카오톡으로 상담하기 · 노랑) + 보조 1개(전화 문의 남기기) · 문의 폼 접힘 버튼 */
+.consult-hero211{margin:14px 20px 0;display:grid;gap:8px}
+.consult-hero211 .btn{min-height:52px;border-radius:16px;font-size:min(.9688rem,19px);font-weight:800;padding:13px 16px;line-height:1.3;word-break:keep-all}
+.consult-hero211 .consult-kakao211{background:#FEE500;color:#191919}
+.consult-hero211 .consult-kakao211:active{background:#F5DC00}
+.consult-hero211 .consult-kakao211 svg{width:20px;height:20px}
+.consult-hero211 .consult-phone211{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700;min-height:48px}
+.consult-hero-note211{margin:2px 4px 0;font-size:.78rem;line-height:1.55;color:var(--sub);text-align:center;word-break:keep-all}
+.consult-hero-note211 .tel-link{font-weight:800}
+.inq-open211{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px 16px;min-height:56px;margin:0 0 12px;box-shadow:var(--shadow)}
+.inq-open211 .io-t{flex:1;min-width:0}
+.inq-open211 .io-t b{display:block;font-size:.95rem;font-weight:800;color:var(--navy);line-height:1.35}
+.inq-open211 .io-t small{display:block;margin-top:2px;font-size:.78125rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.inq-open211 .io-c{flex:none;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
+/* v211 — 상담 문의 폼으로 이동할 때 고정 상단바(60px) 아래에 오도록 */
+.screen[data-screen="consult"] #inqFormWrap,
+.screen[data-screen="consult"] #inquiry,
+.screen[data-screen="consult"] #faq{scroll-margin-top:70px}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -6709,6 +6745,9 @@ function html(ctx) {
     .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
+  /* v211 — 찾기 필터 1줄+접힘: 분야 칩은 토글로 접어 두고, 지역 칩과 함께 한 줄에 둔다(첫 선생님 카드 상단 240px 이내) */
+  const condOpen211 = !!f.condOpen;
+  const condNow211 = f.cond && f.cond !== '전체' ? f.cond : '전체 분야';
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -6736,11 +6775,14 @@ function html(ctx) {
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
-    <div style="height:14px"></div>
-    <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="find-filterline211" id="findFilterLine211">
+      <button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
+        ${icon('sliders', { size: 14, stroke: 2 })}<span class="fchip-t">분야 · ${esc(condNow211)}</span><span class="fchip-c">${condOpen211 ? '접기' : '펼치기'}</span>
+      </button>
+      <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
+    </div>
+    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
-    ${topNotice}
     <div class="find-tools">
       <span class="result-count" id="findCount">${R.countHTML}</span>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
@@ -6749,6 +6791,7 @@ function html(ctx) {
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
     </div>
     <div id="findResults">${listHTML}</div>
+    ${topNotice}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
       : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
@@ -6836,6 +6879,7 @@ function mount(el, ctx) {
     if (act) {
       const a = act.dataset.act;
       if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
+      else if (a === 'condtoggle') { ctx.state.find.condOpen = !ctx.state.find.condOpen; ctx.rerender(); }
       else if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
@@ -6892,7 +6936,7 @@ function mount(el, ctx) {
         ctx.state.consult.planId = '';
         ctx.state._consultKeepTeacher = true;
         ctx.save();
-        ctx.go('consult', { push: true, anchor: 'inquiry' });
+        ctx.go('consult', { push: true });
       } else if (a === 'tbook') {
         ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'tcard') {
@@ -6900,7 +6944,7 @@ function mount(el, ctx) {
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
         ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'toconsult') {
-        ctx.go('consult', { anchor: 'inquiry' });
+        ctx.go('consult');
       }
       return;
     }
@@ -6929,6 +6973,7 @@ function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
+        ctx.state.find.condOpen = false;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';
@@ -7145,7 +7190,7 @@ function mount(el, ctx, id) {
       ctx.state.consult.teacherId = p.id;
       ctx.state.consult.planId = '';
       ctx.state._consultKeepTeacher = true;
-      ctx.go('consult', { push: true, anchor: 'inquiry' });
+      ctx.go('consult', { push: true });
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
@@ -8169,6 +8214,8 @@ function html(ctx) {
   /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
   const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
   const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
+  /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
+  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -8201,10 +8248,6 @@ function html(ctx) {
     : (requested
       ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
       : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
-      <div class="lk-btns">
-        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
-        <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
-      </div>
     </div>`;
   }
 
@@ -8276,8 +8319,13 @@ function html(ctx) {
         </button>
       </div>` : '';
 
+  const formOpenBtn211 = `<button class="inq-open211" type="button" id="inqOpen211" data-act="openform" aria-expanded="${formOpen211 ? 'true' : 'false'}" aria-controls="inqFormWrap">
+      <span class="io-t"><b>전화 문의 남기기</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
+      <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
+    </button>`;
   const form = `
-    <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
+    ${formOpenBtn211}
+    <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
@@ -8353,24 +8401,16 @@ function html(ctx) {
   </div>
 
   ${reviewNotice}
+  <!-- v211 — 상단 상담 CTA 위계: 주 CTA 1개(카카오톡으로 상담하기) + 보조 1개(전화 문의 남기기) -->
+  <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
+    <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
+    <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
+    <p class="consult-hero-note211">가장 빠른 문의 · 공식 채널 ${BRAND.kakaoId} · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+  </section>
+
   <div class="chat-sec">
     <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
     ${chatBlock}
-  </div>
-
-  <div class="sec-head consult-sec" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
-  <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
-    <p class="k-eyebrow">가장 빠른 문의</p>
-    <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>
-    <p>가격·지역·방문 가능 여부, 어떤 재활이 맞는지까지 편하게 물어보세요. 선생님이 여럿이어도 고객센터 문의 창구는 이곳 하나로 모입니다.</p>
-    <span class="k-btn">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의하기</span>
-    <p style="margin:10px 0 0;font-size:.75rem;font-weight:700;color:#4D4300;text-align:center">공식 채널 ${BRAND.kakaoId}</p>
-  </a>
-
-  <div class="callback-note">
-    <span class="ic">${icon('phone', { size: 20, stroke: 2 })}</span>
-    <div><b>전화 상담은 운영하지 않아요</b>
-    <p>대신 아래에 문의를 남겨 주시면, 대표님이 내용을 확인한 뒤 남겨주신 번호로 직접 전화드립니다.</p></div>
   </div>
 
   <div class="pad" style="padding-top:6px">
@@ -8391,7 +8431,6 @@ function html(ctx) {
         <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
         ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
       </div>
     </div>
@@ -8592,8 +8631,15 @@ function mount(el, ctx) {
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
       else if (a === 'toInquiry') {
-        const t = el.querySelector('#inquiry');
-        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        /* v211 — 보조 CTA '전화 문의 남기기': 접힌 문의 폼을 펼치고 그 자리로 이동 */
+        c._formOpen211 = true;
+        ctx.save(); ctx.rerender();
+        requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      } else if (a === 'openform') {
+        const wasOpen211 = b.getAttribute('aria-expanded') === 'true';
+        c._formOpen211 = !wasOpen211;
+        ctx.save(); ctx.rerender();
+        if (!wasOpen211) requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ block: 'start' }); });
       } else if (a === 'ctx-fill') {
         /* v192 — 사용자가 누르는 '문구 넣기'로만 검색어 프리필을 반영한다.
            기존 본문이 있으면 교체 전 확인 모달을 띄우고, 비어 있거나 이미 같은 문구면 바로 넣는다. */
@@ -9651,8 +9697,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v210';
-  } catch (_) { return 'v210'; }
+    return (m && m.getAttribute('content')) || 'v211';
+  } catch (_) { return 'v211'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11769,7 +11815,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v210',
+  version: 'v211',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
