@@ -24,13 +24,6 @@ export function reviewCardHtml(r) {
 
 export function html(ctx) {
   const u = ctx.user();
-  const vd212 = store.validityDates212();
-  /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
-  const QUICK_FINDS = [
-    { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
-    { id: 'sports', label: '스포츠·수술 후 복귀', q: '스포츠재활', cond: ORTHO_COND },
-  ];
-  const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
   /* v213 — 다음 방문 단일 소스: 기록·마이·알림함과 같은 원장(store.nextVisit213)에서 파생 · 과거·경과 건 제외 */
@@ -41,31 +34,27 @@ export function html(ctx) {
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
-  /* v209 — 신뢰 근거(면허·보험·24시간 전 환불/평가 절차)는 삭제하지 않고 3칸 균등 압축 카드로 시각화(상태 연동 문구) */
-  const trust = trustItems().map((t) => `
-    <div role="listitem">
-      ${icon(t.icon, { size: 22, stroke: 2 })}
-      <b>${t.title}</b>
-      <span>${t.sub}</span>
-    </div>`).join('');
+  /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
+  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem">${icon(t.icon, { size: 15, stroke: 2 })}${t.title}</span>`).join('');
 
   const conds = CONDS.map((c) => `
     <button class="cond" type="button" data-act="cond" data-cond="${c.id}">
       <span class="ic">${icon(c.icon, { size: 22, stroke: 2 })}</span><b>${c.label}</b>
     </button>`).join('');
 
+  /* v214 — 심사 중 카드에는 가격 대신 '상담으로 안내'(예약 가능으로 읽히는 가격·버튼 0건) */
   const cards = recoList(ctx).map((p) => `
     <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${p.name} 상세 보기">
       <span class="ph">
         <span class="avabox" style="height:212px">${bustSVG()}</span>
-        <span class="badge">${p.status}</span>
+        ${isPartnerReviewing(p) ? '' : `<span class="badge">${p.status}</span>`}
       </span>
       <span class="txt">
         <span class="nm">${p.name}</span>
         <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
         <span class="foot">
           <span class="next"><i></i>${partnerNextLabel(p)}</span>
-          <span class="pr">${won(BRAND.price)}원<small> /회</small></span>
+          ${isPartnerReviewing(p) ? '<span class="pr pr214">상담으로 안내</span>' : `<span class="pr">${won(BRAND.price)}원<small> /회</small></span>`}
         </span>
       </span>
     </button>`).join('');
@@ -73,7 +62,7 @@ export function html(ctx) {
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
-  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '회당 90,000원에 수수료가 포함돼 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
@@ -104,8 +93,8 @@ export function html(ctx) {
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
   /* v184 — 지역 표기 통일: 열린 지역은 '상담 가능'(찾기 칩·지역 시트와 같은 말). 교사 상태는 '프로필 심사 중' */
   const recoSub = reg.id !== 'all' && reg.status !== 'open'
-    ? `${reg.label}는 아직 예약 오픈 전이에요`
-    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 가능'}`;
+    ? `${reg.label}는 아직 상담 오픈 전이에요`
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '무료 평가 상담 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -129,7 +118,11 @@ export function html(ctx) {
   const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
   const subCopy = bookable
     ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
-    : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
+    : '면허와 경력 검증을 마치면 선생님이 집으로 방문해요. 지금은 첫 방문 40분 무료 평가 상담만 먼저 받고 있어요.';
+  /* v214 — 심사 중 안내는 첫 화면에서 한 번만(문구 반복 축소) */
+  const reviewNotice214 = !bookable
+    ? '<p class="hello-review214" id="homeReviewNotice214">지금은 선생님 프로필 심사 중이라 예약·결제 대신 <b>무료 평가 상담</b>만 먼저 받고 있어요.</p>'
+    : '';
 
   /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
      로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소) */
@@ -143,27 +136,25 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v209 — 홈 첫 화면 압축·위계: 히어로 제목(26px/1.25 2줄) + 무료 평가 가치 + 주 CTA 1개(56px 파랑) + 보조 CTA(흰 배경 1px 테두리) + 3칸 신뢰 카드.
-     긴 설명(subCopy)은 아래 '이렇게 시작해요' 섹션 부제로 내린다 -->
+  <!-- v214 — 첫 뷰포트 1목적: 핵심 가치 + 주 CTA 1개('무료 평가 상담') + 신뢰 칩 1줄 + 심사 중 안내 1회 -->
   <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p class="hello-value209">첫 방문 40분 무료 평가</p>
+    ${reviewNotice214}
     <div class="hello-cta">
-      <button class="btn hello-main209" type="button" data-act="book" data-plan="eval">무료 상담으로 시작하기</button>
+      <button class="btn hello-main209" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
       <button class="btn line hello-sub209" type="button" data-act="find">선생님 둘러보기</button>
     </div>
   </div>
 
-  <div class="trust" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
-
-  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+  <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
+        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
@@ -184,7 +175,7 @@ export function html(ctx) {
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
     <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
-    <p style="margin-bottom:6px">${nextPlan} · ${r.addr || ''}</p>
+    <p style="margin-bottom:6px">${nextPlan} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 
@@ -226,19 +217,7 @@ export function html(ctx) {
       <div class="steps">
         <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 45,000P를 드려요.</p></div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head">
-        <div><h3>평가에서 끝나지 않아요</h3><p>회차마다 기록이 쌓이고, 가족과 공유돼요</p></div>
-        <button class="more" type="button" data-act="records">기록 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-      </div>
-      <div class="steps">
-        <div class="step"><span class="n">평</span><div><b>평가 결과</b><p>움직임·근력·균형 상태와 목표가 첫 기록으로 남아요.</p></div></div>
-        <div class="step"><span class="n">회</span><div><b>방문 운동 일지</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
-        <div class="step"><span class="n">리</span><div><b>보호자 리포트</b><p>재평가 결과와 변화를 가족이 한눈에 확인해요.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 ${won(BRAND.reward)}P를 드려요.</p></div></div>
       </div>
     </div>
 
@@ -251,19 +230,23 @@ export function html(ctx) {
     </div>
 
     <div class="sec" id="homeFaq">
-      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>가격·환불·이용 방법을 먼저 확인해 보세요</p></div>
-        <button class="more" type="button" data-act="gofaq">상담 탭 Q&amp;A ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
-      <div class="home-faq">
-        ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-      </div>
+      <details class="home-more214" id="homeFaqMore214">
+        <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
+        <div class="home-faq">
+          ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+        </div>
+        <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+      </details>
     </div>
 
     <div class="sec">
-      <div class="cmp-card">
-        <div class="cmp-head"><h3>병원 통원 vs 똑똑쌤</h3><p>왜 집에서 할까요</p></div>
-        <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
-        ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
-      </div>
+      <details class="home-more214">
+        <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
+        <div class="cmp-card">
+          <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+          ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
+        </div>
+      </details>
     </div>
 
     <div class="sec">
@@ -272,25 +255,23 @@ export function html(ctx) {
         <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
-          <button class="price-row" type="button" data-act="book" data-plan="eval">
-            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 · 예약 확정 후 30일</span></span>
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">
+            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형</span></span>
             <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
-          <button class="price-row" type="button" data-act="book" data-plan="once">
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
             <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
           </button>
-          <button class="price-row" type="button" data-act="book" data-plan="pack">
-            <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
+            <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 ${won(BRAND.price)}원</span></span>
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
         </div>
-        <!-- v198 — 비로그인 게스트도 결제 전에 바로 보이도록 포인트 규칙·수수료 20,000원 단일 표기를 가격 카드에 항상 노출 -->
+        <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
-          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
-          <!-- v212 — 구매 전 가격 화면에서 이용권 만료일과 포인트 만료일을 날짜로 분리 표기 -->
-          <p id="homeValidDates212"><b>이용권 만료일</b> ${vd212.passLabel} (결제일 + 90일) · <b>포인트 만료</b> ${vd212.pointLabel} (적립일 + 12개월)</p>
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+          <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
         </div>
       </div>
     </div>
@@ -299,7 +280,7 @@ export function html(ctx) {
       <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
+      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. ${bookable ? '' : '지금은 상담만 받고 있어요.'}</p>
       <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
     </div>
   </div>`;
@@ -531,6 +512,15 @@ export function mount(el, ctx) {
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {
+      /* v214 — 심사 중(bookable=false)에는 예약 화면 대신 무료 평가 상담으로 보낸다 */
+      if (!ctx.hasBookable()) {
+        const pid0 = b.dataset.plan || 'eval';
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+        ctx.state._consultKeepPlan = true;
+        ctx.go('consult');
+        ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
+        return;
+      }
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
       /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다 */

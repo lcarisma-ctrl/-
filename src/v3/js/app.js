@@ -240,10 +240,12 @@ const ctx = {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
     if (!target) {
-      /* v184 — 심사 중에는 상담 화면으로 몰래 넘기지 않고 예약 화면에서 '반응 없음(비활성) + 안내 배너'로 보여준다 */
+      /* v214 — 심사 중(bookable=false)에는 죽은 예약 달력 대신 무료 평가 상담 전환 화면으로 보낸다(맥락 없는 선생님 A 기본값 제거) */
       const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.booking = { ...state.booking, partnerId: (PARTNERS[0] && PARTNERS[0].id) || 'A', product: pid, step: 1, dateIso: '', time: null, agree: false };
-      ctx.go('booking');
+      state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+      state._consultKeepPlan = true;
+      ctx.go('consult');
+      ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
       return false;
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
@@ -446,8 +448,11 @@ function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
   const path = raw.split('?')[0];
   const parts = path.split('/').filter(Boolean);
-  const name = SCREENS[parts[0]] ? parts[0] : 'home';
-  return { name, param: parts[1] ? decodeURIComponent(parts[1]) : null, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
+  let name = SCREENS[parts[0]] ? parts[0] : 'home';
+  let param = parts[1] ? decodeURIComponent(parts[1]) : null;
+  /* v214 — 맥락 없는 #/booking 딥링크는 '파트너 선생님 A' 기본값을 만들지 않고 선생님 목록으로 돌려보낸다 */
+  if (name === 'booking' && !param) { name = 'find'; param = null; }
+  return { name, param, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
 }
 
 function render() {
@@ -482,6 +487,10 @@ function render() {
   if (badHash) {
     try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (_) {}
     setTimeout(() => { try { ctx.toast(badHash); } catch (_) {} }, 40);
+  }
+  /* v214 — 맥락 없는 #/booking 딥링크는 선생님 목록(#/find)으로 주소를 바꿔 돌려보낸다 */
+  if (rawParts0[0] === 'booking' && !rawParts0[1]) {
+    try { history.replaceState(null, '', location.pathname + location.search + '#/find'); } catch (_) {}
   }
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
@@ -882,7 +891,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v213',
+  version: 'v214',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */

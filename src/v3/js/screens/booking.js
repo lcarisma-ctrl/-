@@ -7,6 +7,9 @@ import { digits } from '../core/auth.js';
 
 export const title = '예약하기 — 똑똑쌤';
 
+/* v214 — 입력값을 innerHTML 로 다시 그릴 때는 항상 이스케이프한다(저장형 XSS 방지) */
+const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
 const planOf = (id) => PLANS.find((p) => p.id === id) || PLANS[0];
 const PAID_PRODUCTS = ['once', 'pack', 'pass'];
@@ -147,7 +150,7 @@ function sumRowsHTML(plan, coupon) {
   /* v212 — 이용권 만료일(결제일+90일)과 포인트 만료(적립일+12개월)를 날짜로 분리 표기 */
   const vd212 = store.validityDates212();
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.id === 'pack' ? `<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+${won(BRAND.reward)}P</b></div>` : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
     + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
@@ -181,7 +184,7 @@ function payReturnHTML(ctx) {
   const title = r.type === 'timeout' ? '결제가 아직 확인되지 않았어요.' : (r.type === 'mismatch' ? '결제 금액을 확인하지 못해 확정하지 않았어요.' : '결제를 마치지 못했어요.');
   return `<div class="card" id="payReturnBox" role="alert" style="margin-bottom:12px;border:1px solid #F3C9C9;background:#FFF7F7">`
     + `<b style="color:#B42318">${title}</b>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${r.message || ''}${r.orderId ? `<br>주문번호 ${r.orderId}` : ''}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${escA(r.message || '')}${r.orderId ? `<br>주문번호 ${escA(r.orderId)}` : ''}</p>`
     + '<p style="margin-top:6px;font-size:.82rem;color:var(--sub)">금액이 청구되지 않았거나 자동으로 취소돼요. 다시 시도하거나 고객센터로 문의해 주세요.</p></div>';
 }
 
@@ -211,41 +214,24 @@ function ctaHTML(ctx) {
     + `<button class="btn" type="button" id="bookNext" aria-disabled="${canSubmit ? 'false' : 'true'}" ${keep}>${busy ? '처리 중…' : label}</button>`;
 }
 
-/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다)
-   v189 — P6: 예약 화면 구조(달력·시간 칩)는 그대로 두고 모두 비활성 + 배너 '심사 완료 후 예약이 열려요'(몰래 상담 리다이렉트 없음) */
-function blockedCalHTML(b) {
-  const ym = calYmOfBooking(b);
-  const y = Number(ym.slice(0, 4));
-  const m = Number(ym.slice(5, 7)) - 1;
-  return monthCalendarHTML({
-    y, m, today: store.isoToday(), selected: '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력(심사 중 비활성)', legend: CAL_LEGEND,
-    cellOf: (iso, d) => ({
-      disabled: true, cls: 'is-off', state: 'off', holiday: holidayNameOf(iso) || '',
-      dots: [], tag: holidayNameOf(iso) ? '공휴일' : '', tagCls: holidayNameOf(iso) ? 'is-hol' : 'is-tag-off',
-      aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 · 심사 완료 후 예약 가능`,
-    }),
-  });
-}
+/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking/A 로 들어와도 막힌다)
+   v214 — 죽은 달력·시간칩을 통째로 렌더하던 화면을 깔끔한 상담 전환 화면 1장으로 바꾼다(예약 가능으로 읽히는 UI 0건) */
 function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">예약하기</span>
+    <span class="ttl">무료 평가 상담</span>
   </div>
   <div class="pad" style="padding-top:8px">
-    <div class="card" id="bookingBlocked" role="alert" style="padding:20px 18px;border:1px solid var(--amber-bg);background:var(--amber-bg)">
-      <span class="badge" style="background:var(--amber-ink);color:#fff">${p.status}</span>
-      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">심사 완료 후 예약이 열려요</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 날짜·시간 선택과 예약·결제를 받지 않아요. 상담으로 문의해 주시면 심사 완료 후 우선 안내해 드려요.</p>
-      <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
-      <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
-    </div>
-    <div class="book-card is-cal" aria-disabled="true">
-      <h3>날짜와 시간</h3>
-      <p class="hint">심사 완료 후 예약이 열려요. 날짜와 시간은 심사가 끝나면 고를 수 있어요.</p>
-      <div id="dateRow" role="group" aria-label="날짜 선택" aria-disabled="true">${blockedCalHTML(ctx.state.booking)}<p class="mcal-picked" id="bookCalPicked">심사 완료 후 날짜를 고를 수 있어요</p></div>
-      <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택" aria-disabled="true">${TIMES.map((tm) => `<button class="time-pick" type="button" disabled aria-disabled="true">${tm}</button>`).join('')}</div>
-    </div>
+    <section class="card consult-turn214" id="bookingBlocked" role="note">
+      <span class="badge consult-turn-badge214">${escA(p.status)}</span>
+      <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
+      <p>프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.</p>
+      <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      <button class="btn line" type="button" data-act="consult">전화 문의 남기기</button>
+      <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
+      <p class="consult-sla214">영업일 1일 이내에 답변드려요</p>
+    </section>
   </div>`;
 }
 
@@ -282,15 +268,15 @@ export function html(ctx) {
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
         <div class="field" id="fName"><label for="inName">이름</label>
-          <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${b.name}">
+          <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${escA(b.name)}">
           <p class="err">이름을 입력해 주세요</p></div>
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
-          <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${b.phone}">
+          <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${escA(b.phone)}">
           <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
         <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
-          <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${b.addr}">
+          <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${escA(b.addr)}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
-        ${saved.length ? `<div class="chips inline" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${a.addr.replace(/"/g, '&quot;')}" aria-pressed="${b.addr === a.addr}">${a.label}</button>`).join('')}</div>` : ''}
+        ${saved.length ? `<div class="chips inline" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${escA(a.addr)}" aria-pressed="${b.addr === a.addr}">${escA(a.label)}</button>`).join('')}</div>` : ''}
         <div style="display:flex;gap:6px;margin:-4px 0 14px">
           <button class="btn soft sm" type="button" data-act="addrSearch">주소 검색</button>
           <button class="btn line sm" type="button" data-act="addrNow">현재 위치로 찾기</button>
@@ -298,7 +284,7 @@ export function html(ctx) {
         <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
           <div class="chips inline" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
         <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
-          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
+          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${escA(b.memo)}</textarea></div>
       </div>
       <div class="book-card">
         <h3>안심 옵션 <span class="badge gray">선택</span></h3>
@@ -321,7 +307,7 @@ export function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${couponChipsHTML(ctx, b, plan)}
         </div>
@@ -346,17 +332,17 @@ export function html(ctx) {
       <div class="teacher-mini">
         <span class="avabox" style="width:56px;height:68px;border-radius:14px;flex:none">${bustSVG()}</span>
         <div class="body">
-          <b data-bk-partner>${p.name} · ${p.license}</b>
-          <span data-bk-meta>${p.fieldLabel} · ${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</span>
+          <b data-bk-partner>${escA(p.name)} · ${escA(p.license)}</b>
+          <span data-bk-meta>${escA(p.fieldLabel)} · ${escA(p.areas.join(' · '))} · ${daysLabel(p.days)} 가능</span>
         </div>
         <button class="chg" type="button" data-act="change">변경</button>
       </div>
     </div>
     <div class="book-card">
       <h3>무엇을 예약할까요?</h3>
-      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
+      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
-      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>
     <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
@@ -414,7 +400,7 @@ function submitEval(ctx, b) {
     ctx.state._payBusy = false;
     const c = (err && err.code) || '';
     if (c === 'free_eval_used') {
-      ctx.toast('이 번호로는 무료 평가를 이미 사용했어요. 1회권 90,000원으로 바뀌었어요');
+      ctx.toast(`이 번호로는 무료 평가를 이미 사용했어요. 1회권 ${won(BRAND.price)}원으로 바뀌었어요`);
       b.product = 'once';
       ctx.rerender();
       return;
@@ -430,7 +416,7 @@ function submitEval(ctx, b) {
 function submitPay(ctx, b) {
   const plan = planOf(b.product);
   if (!pay.payAllowedPass(plan.passId)) {
-    ctx.toast('지금은 1회권(90,000원)과 10회권(900,000원)만 결제할 수 있어요');
+    ctx.toast(`지금은 1회권(${won(BRAND.price)}원)과 10회권(${won(BRAND.pack10)}원)만 결제할 수 있어요`);
     return Promise.resolve();
   }
   const orderId = store.genOrderId(ctx.state.bookings);

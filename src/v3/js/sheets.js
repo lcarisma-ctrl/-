@@ -325,7 +325,7 @@ export function openPolicy(ctx) {
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 고객이 따로 더 내는 비용은 없어요. 이용권 유효기간은 구매 후 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -421,7 +421,7 @@ function bookingCard(ctx, b, active) {
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
     + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${b.addr || ''}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${escHtml(b.addr || '')}</p>`
     + `<p style="margin-top:6px;font-size:.78rem;color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
     + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
     + '</div>';
@@ -530,7 +530,7 @@ export function openPoints(ctx) {
     }
   });
 }
-function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } /* v214 — 따옴표까지 이스케이프(속성·텍스트 공용) */
 
 /* ---------- 로그인 (v161 — v158 auth64·signupFlow 이식: 카카오 + 휴대폰 3단계 + 약관 동의) ---------- */
 export function openLogin(ctx, opts = {}) {
@@ -550,7 +550,7 @@ export function openAccount(ctx) {
     pf.guardianName || pf.guardianPhone ? ['가족 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
     pf.email ? ['이메일', pf.email] : null,
     ['기본 방문 주소', pf.addr || '등록 안 함'],
-  ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${escHtml(k)}</span><span class="v">${escHtml(v)}</span></div>`).join('');
   openSheet('내 정보',
     `<div class="card rows">${rows}</div>`
     + '<button class="btn acct-btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
@@ -582,11 +582,11 @@ export function openProfileEdit(ctx) {
   const pf = ctx.state.profile || {};
   openSheet('내 정보 수정',
     '<p class="sheet-lead">예약할 때 이 이름·연락처·기본 방문 주소를 불러와요.</p>'
-    + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${(pf.name || u.name || '').replace(/"/g, '&quot;')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
+    + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${escHtml(pf.name || u.name || '')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
+    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${escHtml(pf.guardianName || '')}"></div>`
     + `<div class="field" id="fPfGPhone"><label for="epGPhone">가족 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${(pf.email || '').replace(/"/g, '&quot;')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
-    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err" id="epAddrErr">주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.</p></div>`
+    + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${escHtml(pf.email || '')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
+    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${escHtml(pf.addr || '')}"><p class="err" id="epAddrErr">주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.</p></div>`
     + '<p class="mini-note" id="epAddrWarn" style="margin:-8px 0 10px" hidden></p>'
     + '<p class="notice" style="margin-bottom:14px">휴대폰 번호는 로그인 번호예요. 바꾸려면 로그아웃 후 새 번호로 인증해 주세요.</p>'
     + '<button class="btn" type="button" id="epSave">저장</button>');
@@ -658,10 +658,10 @@ export function openAddresses(ctx) {
   if (loginBlocked(ctx, '내 주소 관리')) return;
   const pf = ctx.state.profile || {};
   const list = ctx.state.addresses || (ctx.state.addresses = []);
-  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${pf.addr}</p></div>` : '')
+  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(pf.addr)}</p></div>` : '')
     + list.map((a) => `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px" data-addr-id="${a.id}">`
-      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">${a.label || '주소'}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
-      + `<p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${a.addr}</p>`
+      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">${escHtml(a.label || '주소')}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
+      + `<p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(a.addr)}</p>`
       + `<div style="display:flex;gap:6px;margin-top:10px">${pf.addr === a.addr ? '' : `<button class="btn soft sm" type="button" data-addr-default="${a.id}">기본으로</button>`}<button class="btn line sm" type="button" data-addr-del="${a.id}">삭제</button></div></div>`).join('');
   openSheet('내 주소 관리',
     (cards || '<p class="sheet-lead">저장한 주소가 없어요. 자주 가는 방문 주소를 저장해 두면 예약할 때 바로 불러와요.</p>')

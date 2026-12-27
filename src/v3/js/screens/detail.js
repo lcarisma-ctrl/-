@@ -33,6 +33,7 @@ export function html(ctx, id) {
   const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
   const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
   const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
+  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 심사 중 비노출 */
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -41,33 +42,36 @@ export function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <div class="detail-photo">
-    <span class="avabox">${bustSVG()}</span>
-    <span class="shade" aria-hidden="true"></span>
-    <div class="cap">
-      <span class="badge">${p.license} · ${p.status}</span>
-      <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? `면허 확인 후 공개 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
+  <section class="detail-head214" aria-label="선생님 기본 정보">
+    <span class="avabox ava214">${bustSVG()}</span>
+    <div class="dh-body">
+      <span class="badge">${esc(p.license)} · ${esc(p.status)}</span>
+      <h2>${esc(p.name)}</h2>
+      <p>${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
     </div>
-  </div>
+  </section>
 
-  <div class="stat-row">
-    <div><b>무료</b><span>첫 방문 평가</span></div>
-    <div><b>${won(BRAND.price)}원</b><span>회당 60분</span></div>
-    <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
+  <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
+    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${reviewing ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 · 예약 · 결제'}</span></div>
+    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${reviewing ? '예약·결제 — 프로필 심사 완료 후 열려요' : '없어요 — 지금 바로 예약할 수 있어요'}</span></div>
+  </section>
+
+  <div class="stat-line214">
+    <span><b>무료</b> 첫 방문 평가 40분</span>
+    ${reviewing ? '<span>이용 금액은 공개 후 안내</span>' : `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>`}
   </div>
 
   ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
 
   <div class="pad">
-    <div class="sec" style="margin-top:30px">
+    <div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
       <p class="detail-intro">${intro}</p>
-      <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+      ${reviewing ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
       <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
     </div>
 
-    <div class="sec">
+    ${reviewing ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
@@ -75,7 +79,7 @@ export function html(ctx, id) {
         ${credRow('users', '임상 경력', verifyCareer)}
         ${credRow('file', '전문 교육 이수', verifyEdu)}
       </div>
-    </div>
+    </div>`}
 
     <div class="sec">
       <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
@@ -95,13 +99,12 @@ export function html(ctx, id) {
         ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
-        ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
+        ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립일로부터 12개월 유효')}
-        ${row('수수료', '회당 90,000원 (수수료 20,000원 포함)')}
+        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
         ${row('취소·환불', REFUND_FULL)}
       </div>
-      <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
     </div>
 
     <div class="sec" id="detailRecoverySec">
@@ -122,15 +125,6 @@ export function html(ctx, id) {
         ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
-      </div>
-    </div>
-
-    <div class="sec" id="detailCheck209">
-      <div class="sec-head"><div><h3>상담에서 확인할 것</h3><p>상담에서 세 가지만 먼저 확인해요</p></div></div>
-      <div class="card check209">
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>방문 가능 지역</b><span>${DETAIL_REGION} 방문이 가능한지 먼저 확인해요</span></div></div>
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>수술 시기</b><span>수술·시술 시기와 지금 상태를 여쭤봐요</span></div></div>
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>통증 부위</b><span>통증이 있는 부위와 불편한 동작을 여쭤봐요</span></div></div>
       </div>
     </div>
 

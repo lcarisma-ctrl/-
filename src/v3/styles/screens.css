@@ -1005,7 +1005,7 @@ html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:now
 .hello{padding-top:14px}
 .hello p.hello-value209{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--blue-d);line-height:1.4;word-break:keep-all}
 .hello-cta{margin-top:12px;gap:8px}
-.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue);font-size:min(1rem,19px);font-weight:800;border-radius:16px}
+.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue-d);font-size:min(1rem,19px);font-weight:800;border-radius:16px} /* v214 — 대비 5.44:1 */
 .hello-cta .btn.hello-main209:active{background:#2A74E0}
 .hello-cta .btn.hello-sub209{min-height:48px;background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:700}
 .hello-cta .btn.hello-sub209:active{background:var(--surface-2, #F7F8FA)}
@@ -1152,3 +1152,80 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 /* ④ 선생님 상세 하단 고정 CTA 여유 — 본문 하단 패딩 104px(아주 크게 124px)로 마지막 문단·가격 카드 가림 0 */
 .app[data-screen="detail"] .app__scroll{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ==========================================================================
+   v214 — 구조 리빌드: 홈 첫인상 압축 · 상세 컴팩트 헤더 · 찾기 단순 목록 ·
+            상담 전환 화면 · 접근성(대비 4.5:1+ · 44px 타깃) · 접힘 섹션
+   ========================================================================== */
+/* ① 주 CTA 대비: #3182F6(3.71:1) → --blue-d #1B64DA(5.44:1) WCAG AA */
+.hello-cta .btn.hello-main209{background:var(--blue-d)}
+.hello-cta .btn.hello-main209:active{background:#1552B8}
+.hello-review214{margin:8px 0 0;font-size:.82rem;line-height:1.55;color:var(--sub);word-break:keep-all}
+.hello-review214 b{color:var(--blue-d);font-weight:800}
+/* ② 신뢰 칩 1줄 */
+.trust-line214{display:flex;flex-wrap:wrap;gap:6px;margin:12px 20px 0}
+.trust-line214 .trust-chip214{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line2);font-size:.78125rem;font-weight:700;color:var(--navy);line-height:1.2;word-break:keep-all}
+.trust-line214 .trust-chip214 svg{width:15px;height:15px;color:var(--blue-d);flex:none}
+/* ③ 홈 접힘 섹션(FAQ·비교표) */
+.home-more214{border:1px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.home-more214>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:56px}
+.home-more214>summary::-webkit-details-marker{display:none}
+.home-more214>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.home-more214>summary b{font-size:.9688rem;font-weight:800;color:var(--navy);line-height:1.35}
+.home-more214>summary small{font-size:.78125rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.home-more214>summary em{flex:none;font-style:normal;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.home-more214[open]>summary{border-bottom:1px solid var(--line2)}
+.home-more214[open]>summary em{font-size:0}
+.home-more214[open]>summary em::after{content:'접기 −';font-size:.78125rem}
+.home-more214>.home-faq,.home-more214>.cmp-card,.home-more214>.more{padding:10px 14px 14px;margin:0}
+.home-more214>.more{display:inline-flex;width:auto;margin:0 14px 14px;min-height:44px}
+/* ④ 상세 컴팩트 헤더(392px → ~140px) + 가능/준비 중 박스 + 가격 1줄 */
+.detail-head214{display:flex;align-items:center;gap:14px;margin:6px 20px 0;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.detail-head214 .ava214{width:64px;height:72px;flex:none;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:var(--blue-bg)}
+.detail-head214 .ava214 svg{width:100%;height:100%}
+.detail-head214 .dh-body{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.detail-head214 .dh-body .badge{max-width:100%}
+.detail-head214 h2{margin:2px 0 0;font-size:1.3125rem;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.25;word-break:keep-all}
+.detail-head214 p{margin:0;font-size:.8438rem;color:var(--sub);line-height:1.45;word-break:keep-all}
+.avail-box214{margin:12px 20px 0;padding:4px 14px;border-radius:18px;background:#fff;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.avail-box214 .ab-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0}
+.avail-box214 .ab-row+.ab-row{border-top:1px solid var(--line2)}
+.avail-box214 b{flex:0 0 92px;font-size:.8125rem;font-weight:800;line-height:1.45}
+.avail-box214 span{flex:1;min-width:0;font-size:.8438rem;color:var(--sub);line-height:1.5;word-break:keep-all}
+.avail-box214 .ab-ok214 b{color:var(--blue-d)}
+.avail-box214 .ab-wait214 b{color:var(--amber-ink,#9A5B12)}
+.stat-line214{display:flex;flex-wrap:wrap;gap:6px;margin:10px 20px 0}
+.stat-line214 span{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--blue-bg,#E8F3FF);font-size:.78125rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat-line214 b{font-weight:800;color:var(--navy)}
+/* ⑤ 찾기 단순 목록: 이름 버튼(카드 루트 role=button 제거) + 심사 중 가격 숨김 */
+.tnamebtn214{display:block;min-width:0;max-width:100%;padding:6px 0;text-align:left;background:none;border:0;cursor:pointer;min-height:44px}
+.tnamebtn214 .tname209{display:block}
+.tcard209 .tprice214-none{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:var(--blue-bg,#E8F3FF);color:var(--blue-d);font-size:.75rem;font-weight:700;white-space:nowrap}
+/* ⑥ 상담 전환 화면(심사 중 예약 불가) + SLA + FAQ 접힘 */
+.consult-turn214{display:flex;flex-direction:column;gap:9px;padding:20px 18px}
+.consult-turn214 .consult-turn-badge214{background:var(--amber-ink,#9A5B12);color:#fff;align-self:flex-start}
+.consult-turn214 h3{margin:2px 0 0;font-size:1.125rem;font-weight:800;color:var(--navy);line-height:1.4;word-break:keep-all}
+.consult-turn214 p{margin:0 0 4px;font-size:.875rem;line-height:1.65;color:var(--sub);word-break:keep-all}
+.consult-turn214 .btn{min-height:52px}
+.consult-turn214 .consult-turn-kakao214{background:#FEE500;color:#191919}
+.consult-sla214{margin:0;font-size:.78125rem;line-height:1.5;color:var(--faint);text-align:center;word-break:keep-all}
+.consult-turn214 .consult-sla214{margin-top:2px}
+.consult-hero211 .consult-sla214{margin-top:-2px}
+.faq-all214{border:1px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.faq-all214>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:56px}
+.faq-all214>summary::-webkit-details-marker{display:none}
+.faq-all214>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.faq-all214>summary b{font-size:.9688rem;font-weight:800;color:var(--navy)}
+.faq-all214>summary small{font-size:.78125rem;font-weight:600;color:var(--faint)}
+.faq-all214>summary em{flex:none;font-style:normal;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.faq-all214[open]>summary{border-bottom:1px solid var(--line2)}
+.faq-all214[open]>summary em{font-size:0}
+.faq-all214[open]>summary em::after{content:'접기 −';font-size:.78125rem}
+.faq-all214>*:not(summary){margin-left:14px;margin-right:14px}
+.faq-all214>.faq{margin-bottom:14px}
+/* ⑦ 44px 터치 타깃 보정(주요 컨트롤) */
+.hero-pause{width:44px;height:44px}
+.hero-dot{min-width:44px;height:44px}
+.find-filterline211 .chips.region-chips .chip{min-height:44px}
+.fchip211{min-height:44px}
+.gate-links button,.gate-links a,.gate-legal button,.gate-legal a,.gate-notmed button{min-height:44px;display:inline-flex;align-items:center}

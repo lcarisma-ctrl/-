@@ -48,7 +48,8 @@ export function html(ctx) {
     /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, ''));
   /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
   const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
-  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
+  /* v214 — '추가 정보 입력(선택)' 은 어떤 경로(홈 CTA·맥락·검색어)로 들어와도 기본 접힘. 사용자가 펼친 경우에만 연다 */
+  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : false;
   /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
   const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
 
@@ -174,10 +175,10 @@ export function html(ctx) {
         <span class="ipt-sw" aria-hidden="true"><i></i></span>
       </button>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
+        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${escA(c.name)}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
       <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${escA(c.phone)}">
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
@@ -194,7 +195,7 @@ export function html(ctx) {
               <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
               <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
             </div>` : ''}
-            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea></div>
+            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${escA(c.body)}</textarea></div>
           ${optionalBlock}
         </div>
       </details>
@@ -214,7 +215,7 @@ export function html(ctx) {
       <div class="inq-done">
         <div class="mark">${icon('check-lg', { size: 30, stroke: 2.6 })}</div>
         <h3>문의를 남겼어요</h3>
-        <p>${c.type}${teacher ? ` · ${teacher.name} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${c.lastId}` : ''}</p>
+        <p>${escA(c.type)}${teacher ? ` · ${escA(teacher.name)} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${escA(c.lastId)}` : ''}</p>
         <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오로 바로 문의하기</a>
         <button class="btn line" type="button" data-act="inqAgain" style="margin-top:9px">문의 내용 수정하기</button>
       </div>
@@ -240,7 +241,8 @@ export function html(ctx) {
   <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
     <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
     <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
-    <p class="consult-hero-note211">가장 빠른 문의 · 공식 채널 ${BRAND.kakaoId} · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+    <p class="consult-hero-note211">가장 빠른 문의 · 공식 카카오톡 채널 · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+    <p class="consult-sla214" id="consultSla214">영업일 1일 이내에 답변드려요 · 전화 문의는 확인 후 직접 연락드려요</p>
   </section>
 
   <div class="chat-sec">
@@ -255,19 +257,21 @@ export function html(ctx) {
       ${done}
     </div>
     <div class="sec" id="faq">
-      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>궁금한 내용을 검색해 보세요</p></div></div>
-      <label class="search">${icon('search', { size: 20, stroke: 2 })}
-        <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
-      </label>
-      <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
-      <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
-      <div class="faq" id="faqList">
-        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
-        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
-      </div>
-      <div style="display:grid;gap:8px;margin-top:14px">
-        ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
-      </div>
+      <details class="faq-all214" id="faqAll214">
+        <summary><span><b>자주 묻는 질문</b><small>${FAQ.length}개 · 검색해서 찾아보세요</small></span><em>펼치기 +</em></summary>
+        <label class="search" style="margin-top:10px">${icon('search', { size: 20, stroke: 2 })}
+          <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
+        </label>
+        <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
+        <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
+        <div class="faq" id="faqList">
+          ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+          <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:14px">
+          ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
+        </div>
+      </details>
     </div>
   </div>`;
 }
