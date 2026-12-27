@@ -315,13 +315,14 @@ export function openChatInfo(ctx) {
 
 /* ---------- 취소·환불 정책 ---------- */
 export function openPolicy(ctx) {
+  const vd212 = store.validityDates212();
   const rows = [
     ['방문 24시간 전까지', '100% 환불'],
     ['방문 24시간 이내 취소', '이용권 1회 차감'],
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
-    ['이용권 유효기간', '결제일로부터 90일'],
+    ['이용권 만료일', `결제일 + 90일 (오늘 결제 시 ${vd212.passLabel}까지)`],
+    ['포인트 만료', `적립일 + 12개월 (오늘 적립 시 ${vd212.pointLabel}까지) · 10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용`],
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
-    ['포인트', '10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용 · 12개월 유효'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
     + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
@@ -338,6 +339,7 @@ export function openPolicy(ctx) {
 export function openNotices(ctx) {
   const html = NOTICES.map((n) => `<div class="card" style="margin-bottom:10px">`
     + `<b style="display:block;font-size:.95rem;color:var(--ink-title)">${n.pin ? '<span class="status-pill" style="margin-right:6px"><i></i>안내</span>' : ''}${n.title}</b>`
+    + (n.date ? `<span class="notice-date212">${n.date}</span>` : '')
     + `<p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.65">${n.body}</p></div>`).join('');
   openSheet('공지사항', html);
 }
@@ -698,13 +700,17 @@ export function openAddresses(ctx) {
 
 /* ---------- 알림 설정 (실제 저장 · 알림함과 연동) ---------- */
 export function openNotiSet(ctx) {
-  const prefs = ctx.state.notifPrefs || (ctx.state.notifPrefs = { booking: true, chat: true, promo: false });
-  const rows = NOTIF_PREFS.map((p) => `<div class="set-row"><div><b>${p.label}</b><span>${p.desc}</span></div>`
+  /* v212 — 게스트 기본값을 예약 ON · 채팅 '예약 확정 후' · 혜택 OFF 로 통일하고, 게스트는 '로그인 후 저장' 안내 */
+  const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
+  ctx.state.notifPrefs = prefs;
+  const guest212 = !(ctx.user && ctx.user().loggedIn);
+  const rows = NOTIF_PREFS.map((p) => `<div class="set-row"><div><b>${p.label}${p.id === 'chat' ? ' <span class="notiset-when212">예약 확정 후</span>' : ''}</b><span>${p.desc}</span></div>`
     + `<button class="switch" type="button" role="switch" data-npref="${p.id}" aria-checked="${!!prefs[p.id]}" aria-label="${p.label}"><i></i></button></div>`).join('');
   /* v192 — 아주 크게·짧은 화면에서 '완료' 버튼이 시트 하단에 잘리지 않도록 충분한 하단 여백(96px + 안전영역)을 둔다 */
   openSheet('알림 설정',
     '<div class="notiset-body">'
     + '<p class="sheet-lead">앱 안 알림함에 쌓이는 안내를 골라요. 운영 공지와 예약·안전 안내는 꺼도 남아요.</p>'
+    + (guest212 ? '<p class="notice" id="notiGuestNote212" style="margin-top:0">로그인 후 저장돼요 — 지금은 기본값(예약 켜짐 · 채팅은 예약 확정 후 · 혜택 꺼짐)으로 보여드려요.</p>' : '')
     + `<div class="card set-list">${rows}</div>`
     + '<p class="notice" style="margin-top:12px">문자·알림톡 발송은 예약·문의 화면에서 동의하신 경우에만 이뤄져요.</p>'
     + '<button class="btn " type="button" id="notisetDone" style="margin-top:12px">완료</button>'
@@ -724,7 +730,7 @@ export function openNotiSet(ctx) {
 
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 export function openNotifs(ctx) {
-  const prefs = ctx.state.notifPrefs || {};
+  const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
   const r = ctx.state.reservation;
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
@@ -747,7 +753,7 @@ export function openNotifs(ctx) {
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
   openSheet('알림함',
     (live ? `<p class="menu-head" style="margin:2px 4px 10px">내 소식</p>${live}` : '<p class="sheet-lead">아직 새 알림이 없어요. 예약 상태가 바뀌면 이곳에 알려드려요.</p>')
-    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
+    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드리는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
     + '<button class="btn soft" type="button" id="notiSetBtn" style="margin-top:12px">알림 설정 바꾸기</button>');
   bodyEl.querySelectorAll('[data-noti-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.notiAct;
@@ -981,9 +987,9 @@ export function openApply(ctx) {
     + '<div class="card rows">'
     + '<div class="row"><span class="k">모집 지역</span><span class="v">고양 전체(덕양·일산서구 포함) · 파주</span></div>'
     + '<div class="row"><span class="k">자격</span><span class="v">물리치료사·작업치료사 국가면허</span></div>'
-    + '<div class="row"><span class="k">보험</span><span class="v">배상책임보험 · 회사(똑똑쌤) 일괄 가입</span></div>'
+    + '<div class="row"><span class="k">보험</span><span class="v">배상책임보험 · 회사(똑똑쌤) 일괄 가입 예정</span></div>'
     + '</div>'
-    + `<p class="sheet-lead" style="margin-top:14px">${BRAND.insurance} · 선생님 개인 가입은 필요 없어요.</p>`
+    + '<p class="sheet-lead" style="margin-top:14px">회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.</p>'
     + '<a class="btn" href="ops.html#screen=partner" id="applyGo">선생님 지원서 작성하기</a>');
   const a = bodyEl.querySelector('#applyGo');
   if (a) a.addEventListener('click', () => closeSheet());

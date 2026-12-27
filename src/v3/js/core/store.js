@@ -36,6 +36,23 @@ export function expiryIso(fromIso, days = 90) {
   d.setDate(d.getDate() + days);
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
+/* v212 — 포인트 유효기간: 적립일 + 12개월(말일 보정). 이용권(90일)과 날짜를 분리해 보여 준다 */
+export function expiryMonthsIso(fromIso, months = 12) {
+  const d = dateFromIso(fromIso) || new Date();
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + months);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+export function validityDates212() {
+  const today = isoToday();
+  const passIso = expiryIso(today, 90);
+  const pointIso = expiryMonthsIso(today, 12);
+  const fmt = (iso) => String(iso).replace(/-/g, '.');
+  return { todayIso: today, passIso, pointIso, passLabel: fmt(passIso), pointLabel: fmt(pointIso) };
+}
 
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 export function requiredConsentOk(state) {

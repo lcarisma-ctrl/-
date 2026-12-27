@@ -144,6 +144,8 @@ function sumRowsHTML(plan, coupon) {
   const payNow = plan.price;
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
+  /* v212 — 이용권 만료일(결제일+90일)과 포인트 만료(적립일+12개월)를 날짜로 분리 표기 */
+  const vd212 = store.validityDates212();
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
@@ -152,7 +154,11 @@ function sumRowsHTML(plan, coupon) {
     + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
     + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
     + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
-    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : '유효기간 90일'}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+    + (plan.price > 0 ? `<div class="sum-valid212" id="sumValid212">`
+      + `<div class="sum-row"><span>이용권 만료일 <small>결제일 + 90일</small></span><b>${vd212.passLabel}</b></div>`
+      + (plan.id === 'pack' ? `<div class="sum-row"><span>포인트 만료 <small>적립일 + 12개월</small></span><b>${vd212.pointLabel}</b></div>` : '')
+      + '</div>' : '')
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : `이용권 만료일 ${vd212.passLabel}(결제일 + 90일)`}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
 }
 
 /* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */

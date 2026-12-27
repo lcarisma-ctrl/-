@@ -1124,3 +1124,16 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 .screen[data-screen="consult"] #inqFormWrap,
 .screen[data-screen="consult"] #inquiry,
 .screen[data-screen="consult"] #faq{scroll-margin-top:70px}
+
+/* v212 — 찾기 이름 기본(md·sm)에서도 2줄 허용(잘림 방지) · 분야(meta)는 기본 1줄 유지·lg만 2줄 · 마이 하단 탭바 가림 해소 · 유효기간 날짜 분리 */
+.tcard209 .tname209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.app[data-screen="my"] .app__scroll{padding-bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen[data-screen="my"] .fs-reset{flex:none;white-space:nowrap;margin-bottom:4px}
+.screen[data-screen="my"] .menu-card:last-child{margin-bottom:12px}
+.sum-valid212{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--blue-50);border:1px solid var(--blue-ring)}
+.sum-valid212 .sum-row{margin:0}
+.sum-valid212 .sum-row + .sum-row{margin-top:4px}
+.sum-valid212 small{font-weight:600;color:var(--sub)}
+.notice-date212{display:inline-block;margin-top:4px;font-size:.75rem;font-weight:700;color:var(--faint)}
+.notiset-when212{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--blue-50);color:var(--blue-d);font-size:.7rem;font-weight:800;vertical-align:middle}
+#homeValidDates212{margin-top:4px;line-height:1.6}

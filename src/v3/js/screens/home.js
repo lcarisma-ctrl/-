@@ -1,6 +1,7 @@
 import { icon, bustSVG } from '../icons.js';
 import { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
+import * as store from '../core/store.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
@@ -23,6 +24,7 @@ export function reviewCardHtml(r) {
 
 export function html(ctx) {
   const u = ctx.user();
+  const vd212 = store.validityDates212();
   /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
   const QUICK_FINDS = [
     { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
@@ -285,6 +287,8 @@ export function html(ctx) {
         <div class="price-rule198" id="homeRules198">
           <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
           <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+          <!-- v212 — 구매 전 가격 화면에서 이용권 만료일과 포인트 만료일을 날짜로 분리 표기 -->
+          <p id="homeValidDates212"><b>이용권 만료일</b> ${vd212.passLabel} (결제일 + 90일) · <b>포인트 만료</b> ${vd212.pointLabel} (적립일 + 12개월)</p>
         </div>
       </div>
     </div>
