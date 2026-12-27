@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v211">
+  <meta name="app-version" content="v212">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1583,6 +1583,19 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 .screen[data-screen="consult"] #inquiry,
 .screen[data-screen="consult"] #faq{scroll-margin-top:70px}
 
+/* v212 — 찾기 이름 기본(md·sm)에서도 2줄 허용(잘림 방지) · 분야(meta)는 기본 1줄 유지·lg만 2줄 · 마이 하단 탭바 가림 해소 · 유효기간 날짜 분리 */
+.tcard209 .tname209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.app[data-screen="my"] .app__scroll{padding-bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen[data-screen="my"] .fs-reset{flex:none;white-space:nowrap;margin-bottom:4px}
+.screen[data-screen="my"] .menu-card:last-child{margin-bottom:12px}
+.sum-valid212{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--blue-50);border:1px solid var(--blue-ring)}
+.sum-valid212 .sum-row{margin:0}
+.sum-valid212 .sum-row + .sum-row{margin-top:4px}
+.sum-valid212 small{font-weight:600;color:var(--sub)}
+.notice-date212{display:inline-block;margin-top:4px;font-size:.75rem;font-weight:700;color:var(--faint)}
+.notiset-when212{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--blue-50);color:var(--blue-d);font-size:.7rem;font-weight:800;vertical-align:middle}
+#homeValidDates212{margin-top:4px;line-height:1.6}
+
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
@@ -2926,12 +2939,13 @@ const REPORT_ITEMS = [
 
 // 공지사항 — 상시 안내(실제 고지).
 const NOTICES = [
-  { pin: true, title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
-  { pin: true, title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
-  { pin: true, title: '결제 수단 안내', body: '토스페이먼츠로 안전하게 결제돼요. ' + '현대카드는 카드사 심사 중으로, 현재 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.' },
-  { pin: false, title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
-  { pin: false, title: '배상책임보험', body: '회사(똑똑쌤)가 일괄 가입하며, 활동 시작 전 적용됩니다. 선생님 개인 가입은 필요 없어요.' },
-  { pin: false, title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
+  { pin: true, date: '2026.12.27', title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
+  { pin: true, date: '2026.12.27', title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
+  /* v212 — 계약·심사 전에는 현재형으로 단정하지 않는다: 결제는 심사 완료 후 오픈 예정(미래형) */
+  { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
+  { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
+  { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
+  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
 
 /* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */
@@ -3484,6 +3498,23 @@ function expiryIso(fromIso, days = 90) {
   d.setDate(d.getDate() + days);
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
+/* v212 — 포인트 유효기간: 적립일 + 12개월(말일 보정). 이용권(90일)과 날짜를 분리해 보여 준다 */
+function expiryMonthsIso(fromIso, months = 12) {
+  const d = dateFromIso(fromIso) || new Date();
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + months);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function validityDates212() {
+  const today = isoToday();
+  const passIso = expiryIso(today, 90);
+  const pointIso = expiryMonthsIso(today, 12);
+  const fmt = (iso) => String(iso).replace(/-/g, '.');
+  return { todayIso: today, passIso, pointIso, passLabel: fmt(passIso), pointLabel: fmt(pointIso) };
+}
 
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 function requiredConsentOk(state) {
@@ -3710,7 +3741,7 @@ function applyMine(state, items, freeEvalUsed) {
   return updated;
 }
 
-return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
+return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, expiryMonthsIso, validityDates212, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
 })());
 
 __def('core/pay', (function() {
@@ -4329,13 +4360,14 @@ function openChatInfo(ctx) {
 
 /* ---------- 취소·환불 정책 ---------- */
 function openPolicy(ctx) {
+  const vd212 = store.validityDates212();
   const rows = [
     ['방문 24시간 전까지', '100% 환불'],
     ['방문 24시간 이내 취소', '이용권 1회 차감'],
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
-    ['이용권 유효기간', '결제일로부터 90일'],
+    ['이용권 만료일', `결제일 + 90일 (오늘 결제 시 ${vd212.passLabel}까지)`],
+    ['포인트 만료', `적립일 + 12개월 (오늘 적립 시 ${vd212.pointLabel}까지) · 10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용`],
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
-    ['포인트', '10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용 · 12개월 유효'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
     + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
@@ -4352,6 +4384,7 @@ function openPolicy(ctx) {
 function openNotices(ctx) {
   const html = NOTICES.map((n) => `<div class="card" style="margin-bottom:10px">`
     + `<b style="display:block;font-size:.95rem;color:var(--ink-title)">${n.pin ? '<span class="status-pill" style="margin-right:6px"><i></i>안내</span>' : ''}${n.title}</b>`
+    + (n.date ? `<span class="notice-date212">${n.date}</span>` : '')
     + `<p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.65">${n.body}</p></div>`).join('');
   openSheet('공지사항', html);
 }
@@ -4712,13 +4745,17 @@ function openAddresses(ctx) {
 
 /* ---------- 알림 설정 (실제 저장 · 알림함과 연동) ---------- */
 function openNotiSet(ctx) {
-  const prefs = ctx.state.notifPrefs || (ctx.state.notifPrefs = { booking: true, chat: true, promo: false });
-  const rows = NOTIF_PREFS.map((p) => `<div class="set-row"><div><b>${p.label}</b><span>${p.desc}</span></div>`
+  /* v212 — 게스트 기본값을 예약 ON · 채팅 '예약 확정 후' · 혜택 OFF 로 통일하고, 게스트는 '로그인 후 저장' 안내 */
+  const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
+  ctx.state.notifPrefs = prefs;
+  const guest212 = !(ctx.user && ctx.user().loggedIn);
+  const rows = NOTIF_PREFS.map((p) => `<div class="set-row"><div><b>${p.label}${p.id === 'chat' ? ' <span class="notiset-when212">예약 확정 후</span>' : ''}</b><span>${p.desc}</span></div>`
     + `<button class="switch" type="button" role="switch" data-npref="${p.id}" aria-checked="${!!prefs[p.id]}" aria-label="${p.label}"><i></i></button></div>`).join('');
   /* v192 — 아주 크게·짧은 화면에서 '완료' 버튼이 시트 하단에 잘리지 않도록 충분한 하단 여백(96px + 안전영역)을 둔다 */
   openSheet('알림 설정',
     '<div class="notiset-body">'
     + '<p class="sheet-lead">앱 안 알림함에 쌓이는 안내를 골라요. 운영 공지와 예약·안전 안내는 꺼도 남아요.</p>'
+    + (guest212 ? '<p class="notice" id="notiGuestNote212" style="margin-top:0">로그인 후 저장돼요 — 지금은 기본값(예약 켜짐 · 채팅은 예약 확정 후 · 혜택 꺼짐)으로 보여드려요.</p>' : '')
     + `<div class="card set-list">${rows}</div>`
     + '<p class="notice" style="margin-top:12px">문자·알림톡 발송은 예약·문의 화면에서 동의하신 경우에만 이뤄져요.</p>'
     + '<button class="btn " type="button" id="notisetDone" style="margin-top:12px">완료</button>'
@@ -4738,7 +4775,7 @@ function openNotiSet(ctx) {
 
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 function openNotifs(ctx) {
-  const prefs = ctx.state.notifPrefs || {};
+  const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
   const r = ctx.state.reservation;
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
@@ -4761,7 +4798,7 @@ function openNotifs(ctx) {
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
   openSheet('알림함',
     (live ? `<p class="menu-head" style="margin:2px 4px 10px">내 소식</p>${live}` : '<p class="sheet-lead">아직 새 알림이 없어요. 예약 상태가 바뀌면 이곳에 알려드려요.</p>')
-    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
+    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드리는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
     + '<button class="btn soft" type="button" id="notiSetBtn" style="margin-top:12px">알림 설정 바꾸기</button>');
   bodyEl.querySelectorAll('[data-noti-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.notiAct;
@@ -4995,9 +5032,9 @@ function openApply(ctx) {
     + '<div class="card rows">'
     + '<div class="row"><span class="k">모집 지역</span><span class="v">고양 전체(덕양·일산서구 포함) · 파주</span></div>'
     + '<div class="row"><span class="k">자격</span><span class="v">물리치료사·작업치료사 국가면허</span></div>'
-    + '<div class="row"><span class="k">보험</span><span class="v">배상책임보험 · 회사(똑똑쌤) 일괄 가입</span></div>'
+    + '<div class="row"><span class="k">보험</span><span class="v">배상책임보험 · 회사(똑똑쌤) 일괄 가입 예정</span></div>'
     + '</div>'
-    + `<p class="sheet-lead" style="margin-top:14px">${BRAND.insurance} · 선생님 개인 가입은 필요 없어요.</p>`
+    + '<p class="sheet-lead" style="margin-top:14px">회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.</p>'
     + '<a class="btn" href="ops.html#screen=partner" id="applyGo">선생님 지원서 작성하기</a>');
   const a = bodyEl.querySelector('#applyGo');
   if (a) a.addEventListener('click', () => closeSheet());
@@ -5992,6 +6029,7 @@ __def('screens/home', (function() {
 const { icon, bustSVG } = __imp('icons');
 const { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
+const store = __imp('core/store');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
 function recoList(ctx) {
@@ -6013,6 +6051,7 @@ function reviewCardHtml(r) {
 
 function html(ctx) {
   const u = ctx.user();
+  const vd212 = store.validityDates212();
   /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
   const QUICK_FINDS = [
     { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
@@ -6275,6 +6314,8 @@ function html(ctx) {
         <div class="price-rule198" id="homeRules198">
           <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
           <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+          <!-- v212 — 구매 전 가격 화면에서 이용권 만료일과 포인트 만료일을 날짜로 분리 표기 -->
+          <p id="homeValidDates212"><b>이용권 만료일</b> ${vd212.passLabel} (결제일 + 90일) · <b>포인트 만료</b> ${vd212.pointLabel} (적립일 + 12개월)</p>
         </div>
       </div>
     </div>
@@ -7365,6 +7406,8 @@ function sumRowsHTML(plan, coupon) {
   const payNow = plan.price;
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
+  /* v212 — 이용권 만료일(결제일+90일)과 포인트 만료(적립일+12개월)를 날짜로 분리 표기 */
+  const vd212 = store.validityDates212();
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
@@ -7373,7 +7416,11 @@ function sumRowsHTML(plan, coupon) {
     + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
     + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
     + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
-    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : '유효기간 90일'}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+    + (plan.price > 0 ? `<div class="sum-valid212" id="sumValid212">`
+      + `<div class="sum-row"><span>이용권 만료일 <small>결제일 + 90일</small></span><b>${vd212.passLabel}</b></div>`
+      + (plan.id === 'pack' ? `<div class="sum-row"><span>포인트 만료 <small>적립일 + 12개월</small></span><b>${vd212.pointLabel}</b></div>` : '')
+      + '</div>' : '')
+    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : `이용권 만료일 ${vd212.passLabel}(결제일 + 90일)`}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
 }
 
 /* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
@@ -9697,8 +9744,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v211';
-  } catch (_) { return 'v211'; }
+    return (m && m.getAttribute('content')) || 'v212';
+  } catch (_) { return 'v212'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11815,7 +11862,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v211',
+  version: 'v212',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
