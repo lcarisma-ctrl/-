@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v212">
+  <meta name="app-version" content="v213">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1597,6 +1597,21 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 #homeValidDates212{margin-top:4px;line-height:1.6}
 
 /* ==========================================================================
+   v213 — 뮤즈 19:00(id 745)·20:00(id 748): 찾기 카드 말줄임·탭바 가림 최소화 · 상세 하단 여유 · 데스크톱 소개 문구
+   ========================================================================== */
+/* ① 찾기 카드 분야·지역(meta)도 기본(md·sm)에서 2줄 허용 — '파트너 선생님 A'처럼 이름은 v212부터 2줄 */
+.tcard209 .tmeta209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* ② 지역 칩 줄을 필터 줄 아래 전체 폭 한 줄로 — 우측 칩 잘림 최소화(가로 스크롤 유지) */
+.find-filterline211{flex-wrap:wrap;row-gap:6px}
+.find-filterline211 .chips.region-chips{flex:1 1 100%;width:100%}
+/* ③ 찾기 스크롤 여백: 탭바 + 여유(마지막 카드 상담 버튼이 탭바에 가리지 않게) */
+.app[data-screen="find"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));scroll-padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.screen[data-screen="find"] .pad{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+/* ④ 선생님 상세 하단 고정 CTA 여유 — 본문 하단 패딩 104px(아주 크게 124px)로 마지막 문단·가격 카드 가림 0 */
+.app[data-screen="detail"] .app__scroll{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -2012,7 +2027,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <ul class="stage__points">
         <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 상담 가능한 선생님</li>
         <li>찾기 — 자격 검증 후 배정되는 방문 선생님 · 지역·분야 필터 · 찜한 선생님</li>
-        <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 토스페이먼츠 결제</li>
+        <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요</li>
         <li>관리 — 일정 변경·취소 · 몸 상태·자가 측정 기록 · 보호자 리포트 공유</li>
         <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
       </ul>
@@ -2853,7 +2868,7 @@ const CHAT_QUICK = ['방문 시간 변경이 가능할까요?', '준비물이 �
 const TUTORIAL_STEPS = [
   { tab: '홈', icon: 'home', title: '홈에서 시작해요', body: '어떤 재활이 필요한지 고르면 맞는 선생님을 보여드리고, 1분 자가 측정으로 지금 상태를 숫자로 확인할 수 있어요.' },
   { tab: '찾기', icon: 'users', title: '선생님을 비교해요', body: '면허·경력 검증이 끝난 물리치료사·작업치료사만 활동해요. 이름·분야 검색과 지역·분야 필터로 찾고, 찜해 둘 수 있어요.' },
-  { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '첫 방문 평가는 무료예요. 1회 90,000원과 10회 이용권 900,000원(완주 시 45,000P)은 토스페이먼츠로 안전하게 결제해요.' },
+  { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '첫 방문 평가는 무료예요. 1회 90,000원 · 10회 이용권 900,000원(완주 시 45,000P)이며, 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요.' },
   { tab: '관리', icon: 'cal-check', title: '관리에서 일정과 기록을 한눈에', body: '관리 탭 위쪽에서 일정 | 기록을 오가요. 다음 방문 일정 변경·취소와 방문 운동 일지·평가·목표·자가 측정 기록을 보고, 보호자 리포트로 가족과 공유해요.' },
   { tab: '상담', icon: 'chat', title: '예약 확정 후 1:1 채팅', body: '예약이 확정되면 담당 선생님과 앱에서 직접 이야기해요. 확정 전에는 카카오 채널이나 전화 문의 남기기를 이용해 주세요.' },
 ];
@@ -3516,6 +3531,35 @@ function validityDates212() {
   return { todayIso: today, passIso, pointIso, passLabel: fmt(passIso), pointLabel: fmt(pointIso) };
 }
 
+/* v213 — 다음 방문 단일 소스(SSOT): 같은 예약 원장(state.bookings · state.reservation) 하나에서 파생한다.
+   · 요청·확정만 · 지난 날짜 제외 · 오늘은 예정 시각이 지나면(경과) 제외 */
+function resvTimePassed213(time, now) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(time || '').trim());
+  if (!m) return false;
+  const n = now instanceof Date ? now : new Date();
+  return (n.getHours() * 60 + n.getMinutes()) > ((+m[1]) * 60 + (+m[2]));
+}
+function upcomingVisits213(state) {
+  const today = isoToday();
+  const seen = new Set();
+  const out = [];
+  const add = (b) => {
+    if (!b || !b.id || seen.has(b.id)) return;
+    const st = String(b.status || '');
+    if (st !== 'requested' && st !== 'confirmed') return;
+    const iso = String(b.dateIso || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso < today) return;
+    if (iso === today && resvTimePassed213(b.time)) return;
+    seen.add(b.id);
+    out.push(b);
+  };
+  (state.bookings || []).forEach(add);
+  if (state.reservation && state.reservation.id) add(state.reservation);
+  out.sort((a, b) => `${a.dateIso || ''} ${a.time || ''}`.localeCompare(`${b.dateIso || ''} ${b.time || ''}`));
+  return out;
+}
+function nextVisit213(state) { return upcomingVisits213(state)[0] || null; }
+
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 function requiredConsentOk(state) {
   const ag = state && state.consentSheet && state.consentSheet.agreed;
@@ -3741,7 +3785,7 @@ function applyMine(state, items, freeEvalUsed) {
   return updated;
 }
 
-return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, expiryMonthsIso, validityDates212, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
+return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, isoOfOffset, offsetOfIso, expiryIso, expiryMonthsIso, validityDates212, resvTimePassed213, upcomingVisits213, nextVisit213, requiredConsentOk, PLAN_PASS, PASS_PLAN, genOrderId, mapServerStatus, loadV3State, saveV3State, loadPendingPay, savePendingPay, clearPendingPay, loadChatStore, saveChatStore, addPass, remainingSessions, activePass, usePass, restorePass, makeBooking, activeBooking, upsertBooking, applyMine };
 })());
 
 __def('core/pay', (function() {
@@ -4776,7 +4820,8 @@ function openNotiSet(ctx) {
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 function openNotifs(ctx) {
   const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
-  const r = ctx.state.reservation;
+  /* v213 — 알림함의 다음 방문도 홈·기록·마이와 같은 원장(store.nextVisit213)에서 파생 */
+  const r = store.nextVisit213(ctx.state) || {};
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
   const loggedIn = !!ctx.user().loggedIn;
@@ -5226,7 +5271,7 @@ function openManage(ctx, bkId, opts) {
   const list = ctx.state.bookings || [];
   const canM = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
   /* v172 — 예약 내역에서 누른 예약이 있으면 그 예약을 기준으로, 없으면 다음 방문 카드의 예약으로 */
-  const bk = (bkId && list.find((b) => b && b.id === bkId)) || list.find((b) => b && b.id === r.id) || list.find(canM) || null;
+  const bk = (bkId && list.find((b) => b && b.id === bkId)) || store.nextVisit213(ctx.state) || list.find((b) => b && b.id === r.id) || list.find(canM) || null;
   if (!canM(bk)) {
     openSheet('일정 변경·취소', '<p class="sheet-lead">변경하거나 취소할 예약이 없어요.</p><button class="btn soft" type="button" id="mgClose">확인</button>');
     bodyEl.querySelector('#mgClose').addEventListener('click', () => closeSheet());
@@ -6060,9 +6105,11 @@ function html(ctx) {
   const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
-  const r = ctx.state.reservation;
+  /* v213 — 다음 방문 단일 소스: 기록·마이·알림함과 같은 원장(store.nextVisit213)에서 파생 · 과거·경과 건 제외 */
+  const nv213 = u.loggedIn ? store.nextVisit213(ctx.state) : null;
+  const r = nv213 || ctx.state.reservation;
   /* v173 — 예약(주소 포함)은 로그인한 계정의 홈에만 보여준다 */
-  const hasNext = u.loggedIn && !!r.id && (r.status === 'requested' || r.status === 'confirmed');
+  const hasNext = !!nv213;
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
@@ -9225,8 +9272,9 @@ function scheduleHtml(ctx) {
   const list = (ctx.state.bookings || []).filter((b) => b && b.id);
   const isUp = (b) => b.status === 'requested' || b.status === 'confirmed';
   const whenOf = (b) => (b.dateIso ? `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim() : '일정 확인 중');
-  const up = list.filter(isUp).sort((a, b) => `${a.dateIso || '9999-99-99'} ${a.time || ''}`.localeCompare(`${b.dateIso || '9999-99-99'} ${b.time || ''}`));
-  const next = up.find((b) => b.id === ctx.state.reservation.id) || up[0] || null;
+  /* v213 — 다음 방문·다가오는 방문은 같은 원장의 upcomingVisits213(과거·경과 제외) 한 곳에서 파생 */
+  const up = store.upcomingVisits213(ctx.state);
+  const next = store.nextVisit213(ctx.state);
   const past = list.filter((b) => !isUp(b))
     .sort((a, b) => String(b.updatedAt || b.dateIso || '').localeCompare(String(a.updatedAt || a.dateIso || '')))
     .slice(0, 12);
@@ -9737,6 +9785,7 @@ return { title, html, mount };
 __def('screens/my', (function() {
 const { icon } = __imp('icons');
 const { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewing } = __imp('data');
+const store = __imp('core/store');
 const title = '마이 — 똑똑쌤';
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -9744,15 +9793,17 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v212';
-  } catch (_) { return 'v212'; }
+    return (m && m.getAttribute('content')) || 'v213';
+  } catch (_) { return 'v213'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 function html(ctx) {
   const cur = ctx.fontScale();
-  const r = ctx.state.reservation;
+  const u0 = ctx.user();
+  const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
+  const r = nv213 || ctx.state.reservation;
   const st = ctx.reservationStatus();
   const p = PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0];
   const plan = PLANS.find((x) => x.id === r.planId) || PLANS[0];
@@ -9761,7 +9812,7 @@ function html(ctx) {
      v182 — 카카오 번호 미연결과 게스트를 같은 말(번호 연결 후 / 로그인 후)로 구분한다 */
   const kg0 = ctx.user().kakaoGuest;
   const lockWord = kg0 ? '번호 연결 후' : '로그인 후';
-  const has = u.loggedIn && !!r.id && r.status !== 'canceled';
+  const has = u.loggedIn && !!nv213;
 
   const passes = (ctx.state.passes || []).reduce((n, x) => n + (x && x.status === 'active' && Number(x.remaining) > 0 ? Number(x.remaining) : 0), 0);
   const points = Number(ctx.state.points) || 0;
@@ -11862,7 +11913,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v212',
+  version: 'v213',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
