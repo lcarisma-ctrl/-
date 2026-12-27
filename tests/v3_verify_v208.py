@@ -22,6 +22,15 @@ import asyncio, json, os, subprocess, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8914
 BASE = f'http://127.0.0.1:{PORT}/'
+SHOT_DIR = '/workspace/downloads/v208-verify'
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except Exception:
+    SHOT_DIR = os.path.join(ROOT, 'artifacts', 'v208-verify')
+    try:
+        os.makedirs(SHOT_DIR, exist_ok=True)
+    except Exception:
+        SHOT_DIR = ROOT
 API = 'https://49-247-132-133.sslip.io'
 syslibs = '/workspace/work/ttokttok-next/qa/syslibs/usr/lib/x86_64-linux-gnu'
 if os.path.isdir(syslibs):
@@ -78,7 +87,6 @@ async def set_find_q(pg, term):
 
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    os.makedirs('/workspace/downloads/v208-verify', exist_ok=True)
     await asyncio.sleep(1)
     all_errs = []
     try:
@@ -2888,7 +2896,7 @@ async def main():
               return { disabled: b ? b.disabled : null, bg: b ? getComputedStyle(b).backgroundColor : '', hint: t(hint), opacity: b ? getComputedStyle(b).opacity : '' }; }""")
             chk('25E-4b[admin 심사] v208 승인 버튼 가드 — 서류 확인 전 회색 비활성(rgb(203, 210, 220)) + 안내 「서류 5종을 확인하면 승인할 수 있어요」',
                 guard_before['disabled'] is True and guard_before['bg'] == 'rgb(203, 210, 220)' and guard_before['hint'] == '서류 5종을 확인하면 승인할 수 있어요' and guard_before['opacity'] == '1', guard_before)
-            await pg.screenshot(path='/workspace/downloads/v208-verify/01a-admin-appsheet-guard-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/01a-admin-appsheet-guard-390.png')
             await pg.evaluate("() => document.querySelector('#appSheetBody [data-admin-doc-preview]')?.click()")
             await pg.wait_for_timeout(450)
             pv205 = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
@@ -2905,7 +2913,7 @@ async def main():
                 '확인 항목' in pv205['body'] and '지원서와 대조' in pv205['body'] and '확인 처리' in pv205['foot'] and
                 pv205['btnDisabled'] is True and pv205['btnBg'] == 'rgb(203, 210, 220)' and
                 (pv205['hook'] or {}).get('doc') == '면허증 사본' and pv205['appOpen'] is True and pv205['box'] is False, [pv205['body'][:220], pv205['btnBg'], pv205['rows']])
-            await pg.screenshot(path='/workspace/downloads/v208-verify/01-admin-doc-sheet-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/01-admin-doc-sheet-390.png')
             await pg.evaluate("() => { const b = document.getElementById('docSheetBody208'); if (b) b.scrollTop = b.scrollHeight; }")
             await pg.wait_for_timeout(300)
             dsc = await pg.evaluate(r"""() => { const sc = document.getElementById('docSheetBody208'); const ft = document.getElementById('docSheetFoot208');
@@ -2915,7 +2923,7 @@ async def main():
               return { scB: Math.round(sr.bottom), ftT: Math.round(fr.top), maxB: Math.round(maxB), clear: Math.round(fr.top - maxB) }; }""")
             chk('25E-5a[admin 서류 시트] 끝까지 스크롤해도 본문이 시트 하단 확인 바에 가리지 않음(마지막 본문 아래 여유 ≥ 0 · 확인 바는 시트 안 하단)',
                 dsc['maxB'] <= dsc['ftT'] + 1 and dsc['clear'] >= 0 and dsc['ftT'] >= dsc['scB'] - 1, dsc)
-            await pg.screenshot(path='/workspace/downloads/v208-verify/02-admin-doc-sheet-bottom-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/02-admin-doc-sheet-bottom-390.png')
             await pg.evaluate("() => { const b = document.getElementById('docSheetBody208'); if (b) b.scrollTop = 0; }")
             await pg.wait_for_timeout(200)
             await pg.evaluate("() => { const c = document.getElementById('docSheetCheck208'); if (c) c.click(); }")
@@ -2923,7 +2931,7 @@ async def main():
             pvReady = await pg.evaluate("() => { const b = document.getElementById('docSheetConfirm208'); return b ? { d: b.disabled, aria: b.getAttribute('aria-disabled'), bg: getComputedStyle(b).backgroundColor, hint: (document.getElementById('docSheetHint208')?.innerText || '').trim() } : null; }")
             chk('25E-5b[admin 서류 시트] 「지원서와 대조해 확인했어요」 체크 → 확인 처리 버튼 활성(파랑)',
                 pvReady is not None and pvReady['d'] is False and pvReady['aria'] is None and pvReady['bg'] == 'rgb(27, 100, 218)', pvReady)
-            await pg.screenshot(path='/workspace/downloads/v208-verify/03-admin-doc-sheet-checked-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/03-admin-doc-sheet-checked-390.png')
             await pg.evaluate("() => document.getElementById('docSheetConfirm208')?.click()")
             await pg.wait_for_timeout(600)
             pvAfter = await pg.evaluate(r"""() => { const t = (e) => e ? (e.innerText || '').replace(/\\s+/g, ' ').trim() : '';
@@ -3499,7 +3507,7 @@ async def main():
               return { menu: [...document.querySelectorAll('.a104-menu button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()), has: !!btn, glue: (document.querySelector('.a104-menu')?.innerText || '').includes('서류보기') }; }""")
             chk('28A-1[admin 더보기] 관리자 메뉴에 「선생님 심사·서류」 바로가기 추가 · 메뉴 라벨+보기 사이 공백(「서류보기」 붙음 0)',
                 m208['has'] and not m208['glue'] and any(x == '선생님 심사·서류 보기' for x in m208['menu']), m208['menu'])
-            await pg.screenshot(path='/workspace/downloads/v208-verify/04-admin-tools-menu-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/04-admin-tools-menu-390.png')
             await pg.evaluate("() => [...document.querySelectorAll('.a104-menu button')].find((b) => (b.innerText || '').includes('선생님 심사·서류'))?.click()")
             await pg.wait_for_timeout(600)
             m208b = await pg.evaluate(r"""() => ({ open: document.getElementById('screen-admin')?.classList.contains('adm104-open'), title: (document.getElementById('admDetail104Title')?.textContent || '').trim(),
@@ -3554,7 +3562,7 @@ async def main():
                 await pg.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
                 await pg.wait_for_timeout(1200)
                 if w == 360:
-                    await pg.screenshot(path='/workspace/downloads/v208-verify/05-find-360-xl-top.png')
+                    await pg.screenshot(path=SHOT_DIR + '/05-find-360-xl-top.png')
                 r = await pg.evaluate(r"""() => {
                   const sc = document.getElementById('scroll'); const tb = document.getElementById('tabbar').getBoundingClientRect();
                   const top = document.querySelector('.topbar').getBoundingClientRect();
@@ -3578,7 +3586,7 @@ async def main():
                 }""")
                 if w == 360:
                     await pg.wait_for_timeout(300)
-                    await pg.screenshot(path='/workspace/downloads/v208-verify/06-find-360-xl-bottom.png')
+                    await pg.screenshot(path=SHOT_DIR + '/06-find-360-xl-bottom.png')
                 find208.append((w, hh, r))
                 v208errs += errs
                 await ctx.close()
@@ -3600,7 +3608,7 @@ async def main():
             chk('28D-1[데스크톱 1280×900 게이트] 세로 중앙 최대 560px 카드(중심 오차 ≤ 4px) · 히어로 집 일러스트 확대(240px 이상) · 「첫 방문 40분 무료 평가」 1줄 · 약관·법적 고지가 카드 안 하단',
                 gate208['innW'] <= 560 and gate208['innW'] >= 520 and gate208['centerOff'] <= 4 and gate208['houseW'] >= 240 and gate208['val'] == '첫 방문 40분 무료 평가' and
                 gate208['footInCard'] and gate208['h1InCard'] and gate208['scroll'], gate208)
-            await pg.screenshot(path='/workspace/downloads/v208-verify/07-gate-desktop-1280.png')
+            await pg.screenshot(path=SHOT_DIR + '/07-gate-desktop-1280.png')
             await ctx.close()
             v208errs += errs
             # 모바일 게이트(360×640 아주 크게) — 가치 문구 추가에도 CTA가 첫 화면 안(스크롤 전)
@@ -3623,7 +3631,7 @@ async def main():
             await pg.wait_for_timeout(1700)
             await pg.evaluate("() => { const el = document.getElementById('homeVisitRail'); if (el) el.scrollIntoView({ block: 'center' }); }")
             await pg.wait_for_timeout(350)
-            await pg.screenshot(path='/workspace/downloads/v208-verify/08-demo-home-reviewing-390.png')
+            await pg.screenshot(path=SHOT_DIR + '/08-demo-home-reviewing-390.png')
             v208errs += errs
             await ctx.close()
 
