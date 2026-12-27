@@ -4752,7 +4752,7 @@ async def main():
         srv.terminate()
 
     fails = [r for r in results if not r[1]]
-    print('\n=== v211 verify: ' + str(len(results) - len(fails)) + ' 통과 / ' + str(len(fails)) + ' 실패 ===')
+    print('\n=== v212 verify: ' + str(len(results) - len(fails)) + ' 통과 / ' + str(len(fails)) + ' 실패 ===')
     for name, ok, detail in fails:
         print(' - ' + name + ((' :: ' + str(detail)[:300]) if detail != '' else ''))
     sys.exit(1 if fails else 0)
