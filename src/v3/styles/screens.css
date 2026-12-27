@@ -972,3 +972,26 @@ html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;
 .field input[aria-invalid="true"],.field textarea[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--red)}
 /* 찾기: 결과 수 라벨과 목록은 같은 렌더 결과로 함께 갈아 끼운다(레이아웃 흔들림 0) */
 .result-count{min-width:0}
+
+/* ==========================================================================
+   v208 — 뮤즈 12:59(id 715) P1 띄어쓰기 · P2 '아주 크게' 찾기 가림 해소
+   ========================================================================== */
+/* ① 찾기 '아주 크게': 지역·분야 칩을 줄바꿈 대신 가로 스크롤 1줄로 — 칩이 3줄로 늘어
+      첫 카드 가격·CTA가 탭바에 가리던 문제 해소 (기본·크게는 기존 줄바꿈 유지) */
+html[data-font-scale="lg"] .chips.region-chips,
+html[data-font-scale="lg"] .chips.cond-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-right:26px;scrollbar-width:none}
+html[data-font-scale="lg"] .chips.region-chips::-webkit-scrollbar,
+html[data-font-scale="lg"] .chips.cond-chips::-webkit-scrollbar{display:none}
+html[data-font-scale="lg"] .chips.region-chips .chip,
+html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:nowrap}
+/* ② 찾기 스크롤 여백: 탭바(64px+아래 12px) + 24px = 100px + 안전영역 */
+.app[data-screen="find"] .app__scroll{padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  scroll-padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ③ 찾기 상단 고정 헤더 하단 페이드 — 스크롤로 카드 제목이 헤더에 닿을 때 딱 잘리지 않고 부드럽게 가려진다 */
+.app[data-screen="find"] .topbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;
+  background:linear-gradient(180deg,var(--m-bg) 0%,rgba(247,248,250,0) 100%)}
+/* ④ 라벨+값 경계: 공백 문자(템플릿)와 CSS 여백을 함께 둔다 — 렌더 textContent·innerText 붙음 0 */
+.chips.region-chips .chip small{margin-left:2px}
+.legal p b{display:inline-block;margin-right:2px}
+.price-rule198 p{display:flex;align-items:flex-start;gap:6px}
+.price-rule198 b{flex:none;margin-right:0}

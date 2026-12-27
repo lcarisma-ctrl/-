@@ -198,7 +198,7 @@ function resultParts(ctx) {
   }
 
   const countHTML = secondary.length
-    ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
+    ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
     : `선생님 <b>${list.length}명</b>`;
   const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
   return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
@@ -212,17 +212,13 @@ export function html(ctx) {
   const recent = (ctx.state.recentSearch || []).map(cleanRecent).filter(Boolean);
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
-  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
+  /* v208 — 지역 칩 라벨+값 경계에 공백 문자와 CSS gap을 함께 둔다(렌더 textContent·innerText 붙음 0) */
+  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? ` <small>${sub}</small>` : ''}</button>`; }).join('');
   /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
-     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
-  const COND_FOLD_N = 2;
+  /* v208 — '아주 크게'에서 분야 칩이 2~3줄로 늘어나 첫 카드 가격·CTA가 탭바에 가리던 문제:
+     v200의 접기 대신 가로 스크롤 1줄로 모든 칩을 보여 준다(CSS: html[data-font-scale="lg"] .chips.cond-chips) */
   const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
-  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
-  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
-  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
-    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
+  const condChips = condList.map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
@@ -258,7 +254,7 @@ export function html(ctx) {
     ${suggestHtml}
     <div style="height:14px"></div>
     <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips cond-chips${condFolded ? ' is-folded' : ''}" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
@@ -360,11 +356,6 @@ export function mount(el, ctx) {
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
       else if (a === 'more') { ctx.state.find.showAll = true; ctx.rerender(); }
-      else if (a === 'condmore') {
-        /* v200 — 아주 크게: 분야 칩 접기/펼치기 */
-        ctx.state.find.condOpen = !ctx.state.find.condOpen;
-        ctx.rerender();
-      }
       else if (a === 'gps') {
         if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
         ctx.toast('내 위치를 확인하고 있어요');
@@ -443,9 +434,6 @@ export function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
-        /* v200 — 아주 크게에서 접힌 뒤 고른 분야가 첫 4개 밖이면 펼친 상태를 유지하고, 첫 4개 안이면 다시 접는다 */
-        const pickIdx = [{ id: '전체' }, { id: ORTHO_COND }, ...CONDS].findIndex((c) => c.id === nextCond);
-        ctx.state.find.condOpen = pickIdx >= 2;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';

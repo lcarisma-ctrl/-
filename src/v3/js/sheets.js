@@ -149,7 +149,7 @@ export function openRegion(ctx) {
   openSheet('방문 지역을 골라 주세요',
     `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
+    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? ` <small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);

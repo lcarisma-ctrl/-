@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v207">
+<meta name="app-version" content="v208">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -1134,10 +1134,11 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <div class="d3-col-side">
         <div class="d3-rail-head">
           <h2 id="homeVisitT103">다음 방문</h2>
+          <!-- v208 — 예시 라벨을 카드 제목(다음 방문) 옆으로 옮기고, 아래 별도 안내 줄은 없앤다 -->
+          <span class="d3-exchip208" id="homeVisitExample203" hidden>예시 시나리오</span>
           <span class="d3-n" id="homeVisitCount" aria-hidden="true">0</span>
         </div>
         <div class="d3-rail" id="homeVisitRail" role="list" aria-labelledby="homeVisitT103"></div>
-        <p class="d3-exnote203" id="homeVisitExample203" hidden><b>예시 시나리오</b> 심사 완료 후 미리보기 · 실제 예약 아님</p>
         <div class="d3-dots" id="homeVisitDots" aria-hidden="true"></div>
 
         <button class="d3-wallet" type="button" id="homeWallet103" data-summary="pass">
@@ -1952,7 +1953,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v207</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v208</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1966,7 +1967,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v207</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v208</p>
     </section>
 
     
@@ -3090,6 +3091,51 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 /* ⑥ 기록 한눈에 보기 빈값(—) 다음 행동 안내 */
 .jr190-dir.jr190-empty206{color:var(--blue-d,#1B64DA);font-style:normal}
 </style>
+        <style id="v208Style">
+/* v208 — 뮤즈 12:59(id 715) P1 서류 미리보기 전용 시트·승인 가드·띄어쓰기 · P2 데모 홈 상태 우선순위 */
+/* ① 서류 미리보기 전용 시트(#docSheet208): 상단 서류명·발급일·확인 체크 / 본문 확대 문서 / 하단 확인 처리 */
+#docSheet208 .sheet{max-width:560px}
+.doc-sheet208 .sheet-scroll{padding-bottom:16px}
+.docs208-top{padding:2px 2px 0}
+.docs208-top .sheet-title{margin:6px 0 8px;font-size:var(--fs-20);text-align:left;padding-right:44px}
+.docs208-meta{display:grid;gap:5px;margin:0 0 10px}
+.docs208-meta>div{display:flex;align-items:baseline;gap:10px;font-size:var(--fs-13h);line-height:1.5}
+.docs208-meta dt{flex:none;min-width:60px;color:var(--ink-2);font-weight:700}
+.docs208-meta dd{margin:0;color:var(--ink-title);font-weight:600;word-break:keep-all}
+.docs208-confirm{display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;border:1.5px solid var(--line-blue,#CFE3FF);border-radius:14px;background:var(--blue-50,#E8F3FF);font-size:var(--fs-14);font-weight:800;color:var(--ink-title);cursor:pointer}
+.docs208-confirm input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue-ink,#1B64DA)}
+.docs208-confirm:has(input:checked){border-color:var(--blue-ink,#1B64DA);background:#fff}
+.docs208-stage{margin:12px 0 0;padding:12px;border-radius:18px;background:var(--surface-2,#F7F8FA);border:1px solid var(--line);display:flex;justify-content:center}
+.docv208-paper{position:relative;width:100%;max-width:420px;min-height:300px;padding:20px 18px 24px;border-radius:12px;background:#fff;border:1px solid var(--line-strong,#DDE1E6);box-shadow:0 10px 24px -18px rgba(15,23,42,.3)}
+.docv208-paper-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1.5px solid var(--ink-title,#191F28)}
+.docv208-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--blue-50,#E8F3FF);color:var(--blue-ink,#1B64DA);flex:none}
+.docv208-symbol .ic{width:22px;height:22px}
+.docv208-paper-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.docv208-paper-t b{font-size:var(--fs-17);font-weight:800;letter-spacing:-.03em;color:var(--ink-title)}
+.docv208-paper-t small{font-size:var(--fs-11);font-weight:700;color:var(--ink-caption,#6B7684)}
+.docv208-rows{display:grid;gap:2px;margin-top:12px}
+.docv208-row{display:flex;align-items:baseline;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line-tint,#F1F4F9);font-size:var(--fs-14h);line-height:1.5}
+.docv208-k{flex:0 0 34%;color:var(--ink-2);font-weight:700;word-break:keep-all}
+.docv208-v{flex:1;min-width:0;color:var(--ink-title);font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.docv208-stamp{position:absolute;right:16px;bottom:14px;display:grid;place-items:center;width:54px;height:54px;border:2px solid rgba(190,18,60,.45);border-radius:50%;color:rgba(190,18,60,.65);font-size:10px;font-weight:800;line-height:1.2;text-align:center;transform:rotate(-8deg)}
+.docs208-info{margin-top:12px;font-size:var(--fs-13h);line-height:1.6;color:var(--ink-2-strong)}
+.docs208-info p{margin:0}
+.docs208-info .sheet-label{margin:0 0 3px}
+#docSheetFoot208 .fine{font-size:var(--fs-11h);line-height:1.45}
+.btn-doc-confirm208[disabled],.btn-doc-confirm208[aria-disabled="true"]{background:#CBD2DC!important;color:#fff!important;box-shadow:none!important;opacity:1}
+/* ② 승인 버튼 가드: 서류 확인 전에는 회색 비활성 */
+.btn-approve208[disabled],.btn-approve208[aria-disabled="true"]{background:#CBD2DC!important;color:#fff!important;box-shadow:none!important;opacity:1}
+.approve-hint208{color:var(--ink-2);font-weight:700}
+/* ③ 데모 홈 상태 우선순위: 심사 중이면 확정 카드 대신 '심사 완료 후 예약 확정' · 예시 라벨을 카드 제목 옆으로 */
+.d3-exchip208{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-pill);background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);color:var(--ink-amber,#9A5B12);font-size:var(--fs-11);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.d3-exchip208[hidden]{display:none}
+.d3-visit.is-wait208{justify-content:center;align-items:flex-start;gap:6px;border-style:dashed;background:linear-gradient(180deg,var(--v7-grad-c,#FBFDFF),var(--v7-grad-d,#F4F8FD))}
+.d3-visit.is-wait208::before{display:none}
+.d3-visit.is-wait208 b{font-size:calc(14px * var(--fs-scale,1));font-weight:800;letter-spacing:-.03em;color:var(--ink-title);line-height:1.35;word-break:keep-all}
+.d3-visit.is-wait208 span{font-size:calc(11.5px * var(--fs-scale,1));font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+/* ④ 데모 홈 라벨+값 경계 CSS 여백(템플릿 공백과 함께) */
+.d3-rule198 b{display:inline-block;margin-right:4px}
+</style>
         <section class="sec mt-20" id="adminVerifySec" aria-label="심사 대기">
                 <div class="sec-head mb-10">
                   <div>
@@ -3771,6 +3817,16 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       <p class="sheet-note">* 보완 요청을 받은 선생님은 내 정보에서 지원서를 수정해 다시 제출할 수 있어요.</p>
     
   </section>
+  </div>
+</div>
+
+<!-- v208 — 서류 미리보기 전용 시트: 상단 서류명·발급일·확인 체크 / 본문 확대 문서 / 하단 확인 처리(시트 안) -->
+<div class="sheet-backdrop is-front" id="docSheet208" role="dialog" aria-modal="true" aria-labelledby="docSheetTitle208" aria-label="서류 미리보기">
+  <div class="sheet doc-sheet208">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close sheet-close-top" type="button" data-doc-sheet-close208 aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll" id="docSheetBody208"></div>
+    <div class="sheet-foot" id="docSheetFoot208"></div>
   </div>
 </div>
 
@@ -5422,7 +5478,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v207 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v208 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5683,7 +5739,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v207', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v208', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5770,7 +5826,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v207'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v208'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -14348,7 +14404,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     var gntt = document.getElementById('homeGateNoticeTitle155');
     if (gntt) gntt.textContent = demo156() ? '지금은 새 예약·결제 전 상담만 받고 있어요' : '지금은 상담 신청만 받고 있어요';
     if (gnt) gnt.textContent = closed ? (demo156()
-      ? (bookGateReason155() + ' 아래 다음 방문·회차권은 심사 완료 후 화면을 미리 보여드리는 예시 시나리오예요. 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요.')
+      ? (bookGateReason155() + ' 아래 회차권은 심사 완료 후 화면을 미리 보여드리는 예시 시나리오예요. 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요.')
       : (bookGateReason155() + ' 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.')) : '';
     var gp = document.getElementById('p94GateNote155');
     if (gp) gp.hidden = !closed;
@@ -19749,7 +19805,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v207';
+  var SEED_VERSION186 = 'v208';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21890,7 +21946,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v207', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v208', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21904,7 +21960,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v207', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v208', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -28016,25 +28072,81 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     '신분증 사본': { kind: '신분증 사본', org: '본인 신분증', issue: '예시 제출 2026.11.20', fields: ['성명', '사진', '생년월일', '주민번호 뒷자리 가림'], match: '성명·생년월일이 면허증 사본과 같은지 확인해요. 뒷자리는 가려져 있어야 해요.' },
     '배상책임보험 가입 대상 확인 (회사 일괄 가입)': { kind: '배상책임보험 가입 대상 확인', org: '회사(똑똑쌤) 일괄 가입 명부', issue: '연 단위 단체보험', fields: ['성명·면허번호', '활동 시작일', '만료일'], match: '회사 일괄 가입 대상 명부에 성명이 있는지 확인해요(개인 확인서 제출 없음).' }
   };
-  /* v205 — 확인 전 대조 동선: 각 서류 항목의 「미리보기」로 예시 서류와 확인 항목을 먼저 본다 */
-  function showDocPreview205(appId, docName) {
-    var box = $('#docPreview205');
-    if (!box) return null;
+  /* v208 — 서류 미리보기 전용 시트(뮤즈 12:59 id 715 P1).
+     v205의 인라인 확장 상자(#docPreview205)는 appSheet 하단 고정 승인 바에 걸려 본문이 안 보였다.
+     상단(서류명·발급일·확인 체크) · 본문(확대 예시 문서) · 하단(확인 처리)을 별도 시트 안에서만 배치한다. */
+  var DOC_SHEET208 = { appId: '', doc: '' };
+  function docVisualRows208(docName, app) {
+    var nm = maskName195((app && app.name) || '');
+    var lic = String((app && app.license) || '물리치료사');
+    var no = String((app && app.licenseNo) || '-');
+    var yr = String((app && app.licenseYear) || '2022');
+    if (docName === '면허증 사본') return [['성명', nm], ['생년월일', '19**.**.**'], ['면허 종류', lic], ['면허번호', no], ['면허 취득 연도', yr]];
+    if (docName === '경력증명서') return [['성명', nm], ['근무 기관·부서', '재활 병원·센터 (직인 날인)'], ['재직 기간', '2019.03 ~ 2026.11'], ['직위·발급일', lic + ' · 2026.11.01'], ['직인', '근무 기관 직인']];
+    if (docName === '범죄경력조회 동의') return [['성명', nm], ['생년월일', '19**.**.**'], ['동의 일자', '2026.11.20'], ['자필 서명', '본인 서명']];
+    if (docName === '신분증 사본') return [['성명', nm], ['생년월일', '19**.**.**'], ['사진', '본인 사진'], ['주민번호 뒷자리', '가림(•••)']];
+    return [['성명·면허번호', nm + ' · ' + no], ['활동 시작일', '2026.12.01'], ['만료일', '2027.12.01'], ['가입', '회사(똑똑쌤) 일괄 가입 명부']];
+  }
+  function docVisualHtml208(docName, app) {
+    var rows = docVisualRows208(docName, app).map(function (r) {
+      return '<div class="docv208-row"><span class="docv208-k">' + esc(r[0]) + '</span> <span class="docv208-v">' + esc(r[1]) + '</span></div>';
+    }).join('');
+    return '<div class="docv208-paper" role="img" aria-label="' + esc(docName) + ' 확대 예시 문서">' +
+      '<div class="docv208-paper-h"><span class="docv208-symbol" aria-hidden="true">' + icon('doc') + '</span>' +
+        '<div class="docv208-paper-t"><b>' + esc(docName) + '</b> <small>예시 서류 · 실제 제출 파일 아님</small></div></div>' +
+      '<div class="docv208-rows">' + rows + '</div>' +
+      '<div class="docv208-stamp" aria-hidden="true">대조용<br>예시</div></div>';
+  }
+  function openDocSheet208(appId, docName) {
+    var body = $('#docSheetBody208'), foot = $('#docSheetFoot208');
+    if (!body || !foot) return null;
     var pv = ADMIN_DOC_PREVIEW205[docName] || { kind: docName, org: '예시 서류', issue: '예시', fields: ['성명', '발급일'], match: '지원서 정보와 대조해요.' };
     var app = adminAppById(appId) || {};
-    box.hidden = false;
-    box.innerHTML = '<span class="pv-ex205">예시 서류 · 대조용</span>' +
-      '<b>' + esc(pv.kind) + ' 미리보기</b>' +
-      '<p style="margin:0 0 4px"><span class="c-muted">발급·제출</span> ' + esc(pv.org) + ' · ' + esc(pv.issue) + '</p>' +
-      '<p style="margin:0 0 4px"><span class="c-muted">확인 항목</span> ' + esc(pv.fields.join(' · ')) + '</p>' +
-      '<p style="margin:0 0 6px"><span class="c-muted">지원서와 대조</span> ' + esc(pv.match) + '</p>' +
-      '<p class="fine" style="margin:0 0 8px">실제 제출 파일이 아닌 대조용 예시 서류예요. 지원서의 이름(' + esc(maskName195(app.name || '')) + ')·면허번호와 대조한 뒤 확인해 주세요.</p>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        '<button class="btn btn-teal btn-sm" type="button" data-admin-doc="' + esc(appId) + '|' + esc(docName) + '" style="width:auto">대조 완료 · 확인 처리</button>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-doc-pv-close205 style="width:auto">미리보기 닫기</button>' +
+    var already = docChecked195((verifiedOf(appId) || {})[docName]);
+    DOC_SHEET208 = { appId: appId, doc: docName };
+    body.innerHTML =
+      '<div class="docs208-top">' +
+        '<span class="pv-ex205">예시 서류 · 대조용</span>' +
+        '<h2 class="sheet-title" id="docSheetTitle208">' + esc(docName) + '</h2>' +
+        '<dl class="docs208-meta">' +
+          '<div><dt>발급·제출</dt> <dd>' + esc(pv.org) + '</dd></div>' +
+          '<div><dt>발급일</dt> <dd>' + esc(pv.issue) + '</dd></div>' +
+        '</dl>' +
+        '<label class="docs208-confirm" for="docSheetCheck208"><input type="checkbox" id="docSheetCheck208"> <span>지원서와 대조해 확인했어요</span></label>' +
+      '</div>' +
+      '<div class="docs208-stage">' + docVisualHtml208(docName, app) + '</div>' +
+      '<div class="docs208-info">' +
+        '<p class="sheet-label">확인 항목</p><p>' + esc((pv.fields || []).join(' · ')) + '</p>' +
+        '<p class="sheet-label" style="margin-top:10px">지원서와 대조</p><p>' + esc(pv.match) + '</p>' +
+        '<p class="fine" style="margin-top:8px">실제 제출 파일이 아닌 대조용 예시 서류예요. 지원서의 이름(' + esc(maskName195(app.name || '')) + ')·면허번호와 대조한 뒤 확인해 주세요.</p>' +
       '</div>';
-    try { window.__ttDocPreview205 = { ok: true, appId: appId, doc: docName, kind: pv.kind, fields: pv.fields.slice() }; } catch (ePV205) {}
+    foot.innerHTML = '<div style="display:flex;gap:8px">' +
+        '<button class="btn btn-ghost" type="button" data-doc-sheet-close208>닫기</button>' +
+        '<button class="btn btn-teal btn-doc-confirm208" type="button" id="docSheetConfirm208" disabled aria-disabled="true">확인 처리</button>' +
+      '</div>' +
+      '<p class="fine" id="docSheetHint208" style="margin:6px 0 0" role="status">' + (already ? '이미 확인한 서류예요. 다시 대조하면 확인 시각이 갱신돼요.' : '위 대조 체크를 누르면 확인 처리가 열려요.') + '</p>';
+    openSheetEl('#docSheet208');
+    try { window.__ttDocPreview205 = { ok: true, appId: appId, doc: docName, kind: pv.kind, fields: (pv.fields || []).slice(), sheet: 'docSheet208' }; } catch (ePV208) {}
     return pv;
+  }
+  function closeDocSheet208() {
+    try { closeSheetEl('#docSheet208'); } catch (eCD208) {}
+    DOC_SHEET208 = { appId: '', doc: '' };
+  }
+  function confirmDocSheet208() {
+    var appId = DOC_SHEET208.appId, docName = DOC_SHEET208.doc;
+    var chk = $('#docSheetCheck208');
+    if (!appId || !docName || !chk || !chk.checked) return false;
+    var st = verifiedOf(appId);
+    st[docName] = { ok: true, at: TtModel.nowIso(), by: adminActorLabel195() };
+    syncAppVerification(appId);
+    saveAdmin();
+    renderAdmin();
+    try { if ($('#appSheet') && $('#appSheet').classList.contains('is-open')) openAppSheet(appId); } catch (eD208) {}
+    try { window.__ttDocCheck195 = { id: appId, doc: docName, ok: true, meta: st[docName] || null, at_ms: Date.now() }; } catch (eW208) {}
+    closeDocSheet208();
+    toast(docName + ' 서류를 확인 처리했어요.');
+    return true;
   }
 
   function openAppSheet(id) {
@@ -28112,15 +28224,17 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       '</div></div>' +
       '<div class="sheet-block"><p class="sheet-label">' + icon('shield-check') + esc(ADMIN_DOCS_LABEL190) +
         '<button class="admin-docs-all" type="button" data-admin-doc-all="' + app.id + '" style="float:right" title="클릭 시 확인 모달이 열려요">전체 확인 (확인창)</button></p><p class="fine" style="margin:2px 0 6px">서류 확인 후 진행 — 각 항목의 「미리보기」로 예시 서류와 지원서 정보를 대조한 뒤 확인해 주세요. 「전체 확인 (확인창)」은 확인 모달을 거쳐 한 번에 처리돼요.</p><div class="admin-docs">' + docRows + '</div>' +
-        '<div id="docPreview205" class="admin-doc-pv-box205" hidden aria-live="polite"></div></div>';
+        '</div>';
     var allDocs188 = allDocsVerified(app.id);
+    /* v208 — 승인 가드: 서류 확인 전에는 회색 비활성 + 안내 문구(문구의 종수는 실제 ADMIN_DOCS 기준) */
+    var approveHint208 = '서류 ' + ADMIN_DOCS_N188 + '종을 확인하면 승인할 수 있어요';
     $('#appSheetFoot').innerHTML =
       '<div style="display:flex;gap:7px">' +
         '<button class="btn btn-ghost" type="button" data-admin-reject188="' + app.id + '">반려</button>' +
         '<button class="btn btn-ghost" type="button" data-admin-reject="' + app.id + '">보완 요청</button>' +
-        '<button class="btn btn-teal" type="button" data-admin-approve="' + app.id + '"' + (allDocs188 ? '' : ' disabled aria-disabled="true" title="' + esc(ADMIN_DOCS_LABEL190) + ' 항목을 모두 확인해야 승인할 수 있어요"') + '>승인</button>' +
+        '<button class="btn btn-teal btn-approve208" type="button" data-admin-approve="' + app.id + '"' + (allDocs188 ? '' : ' disabled aria-disabled="true" title="' + esc(approveHint208) + '"') + '>승인</button>' +
       '</div>' +
-      (allDocs188 ? '' : '<p class="fine" style="margin:6px 0 0">' + esc(ADMIN_DOCS_LABEL190) + ' 항목을 모두 확인하면 승인 버튼이 열려요.</p>');
+      (allDocs188 ? '' : '<p class="fine approve-hint208" id="appApproveHint208" style="margin:6px 0 0" role="status">' + esc(approveHint208) + '</p>');
     $('#appSheet').classList.add('is-open');
     syncBodyState();
   }
@@ -28143,6 +28257,15 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     if (role === 'admin') { syncRoleSheet(); openRoleSheet(); return; }
     showTab(adminFrom || (role === 'therapist' ? 'tp-home' : 'home'));
   }
+
+  /* v208 — 서류 미리보기 시트의 대조 확인 체크 → 확인 처리 버튼 열기 */
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'docSheetCheck208') return;
+    var b = $('#docSheetConfirm208');
+    if (b) { b.disabled = !e.target.checked; if (e.target.checked) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); }
+    var h = $('#docSheetHint208');
+    if (h) h.textContent = e.target.checked ? '확인 처리를 누르면 이 서류가 확인 완료로 기록돼요.' : '위 대조 체크를 누르면 확인 처리가 열려요.';
+  });
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-admin-open]')) { openAdmin(); return; }
@@ -28235,17 +28358,22 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       return;
     }
 
-    /* v205 — 서류 미리보기(예시 서류 대조 동선) */
+    /* v208 — 서류 「미리보기」 → 전용 시트(#docSheet208) */
     var docPv205 = e.target.closest('[data-admin-doc-preview]');
     if (docPv205) {
       e.preventDefault();
       var pvParts205 = String(docPv205.getAttribute('data-admin-doc-preview') || '').split('|');
-      showDocPreview205(pvParts205[0], pvParts205.slice(1).join('|'));
+      openDocSheet208(pvParts205[0], pvParts205.slice(1).join('|'));
       return;
     }
-    if (e.target.closest('[data-doc-pv-close205]')) {
+    if (e.target.closest('[data-doc-sheet-close208]') || e.target.id === 'docSheet208') {
       e.preventDefault();
-      var pvBox205 = $('#docPreview205'); if (pvBox205) { pvBox205.hidden = true; pvBox205.innerHTML = ''; }
+      closeDocSheet208();
+      return;
+    }
+    if (e.target.closest('#docSheetConfirm208')) {
+      e.preventDefault();
+      confirmDocSheet208();
       return;
     }
     var docBtn = e.target.closest('[data-admin-doc]');
@@ -28505,7 +28633,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 
   
   /* v79 · 테스트 콘솔은 가장 위 시트 — Escape·바깥 탭·뒤로가기로 먼저 닫힌다. */
-  var DIALOG_ORDER = ['#admResched188', '#admReject188', '#admFeeConfirm188', '#admGradeConfirm188', '#admDayCancel197', '#testConsole', '#rulesSheet', '#confirmSheet', '#leaveSheet117', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
+  var DIALOG_ORDER = ['#docSheet208', '#admResched188', '#admReject188', '#admFeeConfirm188', '#admGradeConfirm188', '#admDayCancel197', '#testConsole', '#rulesSheet', '#confirmSheet', '#leaveSheet117', '#adminDrill95', '#productSheet93', '#pass97Sheet', '#notifPreviewSheet', '#tpNotiSheet', '#receiptModal', '#csSheet', '#chatSheet', '#rejectSheet', '#appSheet', '#reviewSheet',
     '#goalSheet', '#callSheet',
     '#visitDocSheet', '#consentSheet', '#manageSheet',
     '#tpFaq158Sheet', '#consult155Sheet', '#settlementPrintSheet', '#weeklySheet', '#reportSheet', '#safetySheet', '#faqSheet', '#paySheet', '#notifSheet', '#couponSheet',
@@ -28532,6 +28660,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     else if (id === '#csSheet') { try { cs87Close(); } catch (e) { closeSheetEl('#csSheet'); } }
     else if (id === '#chatSheet') closeChat();
     else if (id === '#rejectSheet') closeRejectSheet();
+    else if (id === '#docSheet208') closeDocSheet208();
     else if (id === '#appSheet') closeAppSheet();
     else if (id === '#reviewSheet') closeReview();
     else if (id === '#manageSheet') closeManage();
@@ -39736,14 +39865,21 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
       var list = upcoming().slice(0, 5);
       
       var addCard = '<button class="d3-visit is-add" type="button" role="listitem" data-book="eval">' +
-        '<span class="d3-add-ico" aria-hidden="true">+</span>' +
-        '<b>방문 추가</b><span>날짜·시간 선택</span></button>';
-      rail.innerHTML = (list.length ? list.map(cardHtml).join('') : emptyHtml()) + addCard;
-      /* v203 — 시연 홈에서만: 다음 방문 카드가 예시 시나리오임을 알리는 안내 줄을 함께 보여 준다 */
+        '<span class="d3-add-ico" aria-hidden="true">+</span> ' +
+        '<b>방문 추가</b> <span>날짜·시간 선택</span></button>';
+      /* v208 — 상태 우선순위: 시연 홈이 '심사 중'(예약 닫힘)이면 확정 카드를 숨기고 '심사 완료 후 예약 확정'으로 교체 */
+      var closedDemo208 = demo156() && !bookGateOpen155();
+      if (closedDemo208) {
+        rail.innerHTML = '<article class="d3-visit is-wait208" role="listitem" data-wait208="1">' +
+          '<b>심사 완료 후 예약 확정</b> <span>프로필 심사가 끝나면 일산동구·파주 예약이 열려요</span></article>' + addCard;
+      } else {
+        rail.innerHTML = (list.length ? list.map(cardHtml).join('') : emptyHtml()) + addCard;
+      }
+      /* v208 — 예시 시나리오 라벨은 카드 제목 옆(레일 머리)에 두고, 예시 카드가 보이는 시연 홈에서만 노출 */
       var exNote203 = $('#homeVisitExample203');
-      if (exNote203) exNote203.hidden = !(demo156() && list.length > 0);
+      if (exNote203) exNote203.hidden = !demo156();
       var cnt = $('#homeVisitCount');
-      if (cnt) cnt.textContent = list.length ? list.length + '건' : '0건';
+      if (cnt) cnt.textContent = closedDemo208 ? '0건' : (list.length ? list.length + '건' : '0건');
       var dots = $('#homeVisitDots');
       if (dots) {
         var n = Math.max(1, list.length);
@@ -41346,10 +41482,12 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         ['deposit', 'bank', '예치금 대사'],
         ['contract', 'signature', '전자 위탁계약'],
         ['all', 'chart', '전체 현황 · 접수'],
-        ['owner', 'user-check', '대표 프로필']
+        ['owner', 'user-check', '대표 프로필'],
+        /* v208 — 더보기(관리자) 메뉴에 심사·서류 바로가기 */
+        ['verify', 'shield-check', '선생님 심사·서류']
       ];
       return '<ul class="a104-menu" aria-label="전체 현황 구역">' + MENU.map(function (m) {
-        return '<li><button type="button" data-a104-open="' + m[0] + '">' + icon(m[1]) + m[2] + '<small>보기</small></button></li>';
+        return '<li><button type="button" data-a104-open="' + m[0] + '">' + icon(m[1]) + m[2] + ' <small>보기</small></button></li>';
       }).join('') + '</ul>';
     }
 
@@ -44247,7 +44385,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v207';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v208';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 

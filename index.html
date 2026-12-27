@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v207">
+  <meta name="app-version" content="v208">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1432,6 +1432,29 @@ html[data-font-scale="md"] .toast{font-size:min(0.9062rem,15px);line-height:1.4;
 .result-count{min-width:0}
 
 /* ==========================================================================
+   v208 — 뮤즈 12:59(id 715) P1 띄어쓰기 · P2 '아주 크게' 찾기 가림 해소
+   ========================================================================== */
+/* ① 찾기 '아주 크게': 지역·분야 칩을 줄바꿈 대신 가로 스크롤 1줄로 — 칩이 3줄로 늘어
+      첫 카드 가격·CTA가 탭바에 가리던 문제 해소 (기본·크게는 기존 줄바꿈 유지) */
+html[data-font-scale="lg"] .chips.region-chips,
+html[data-font-scale="lg"] .chips.cond-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-right:26px;scrollbar-width:none}
+html[data-font-scale="lg"] .chips.region-chips::-webkit-scrollbar,
+html[data-font-scale="lg"] .chips.cond-chips::-webkit-scrollbar{display:none}
+html[data-font-scale="lg"] .chips.region-chips .chip,
+html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:nowrap}
+/* ② 찾기 스크롤 여백: 탭바(64px+아래 12px) + 24px = 100px + 안전영역 */
+.app[data-screen="find"] .app__scroll{padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  scroll-padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ③ 찾기 상단 고정 헤더 하단 페이드 — 스크롤로 카드 제목이 헤더에 닿을 때 딱 잘리지 않고 부드럽게 가려진다 */
+.app[data-screen="find"] .topbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;
+  background:linear-gradient(180deg,var(--m-bg) 0%,rgba(247,248,250,0) 100%)}
+/* ④ 라벨+값 경계: 공백 문자(템플릿)와 CSS 여백을 함께 둔다 — 렌더 textContent·innerText 붙음 0 */
+.chips.region-chips .chip small{margin-left:2px}
+.legal p b{display:inline-block;margin-right:2px}
+.price-rule198 p{display:flex;align-items:flex-start;gap:6px}
+.price-rule198 b{flex:none;margin-right:0}
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -1716,6 +1739,26 @@ html.gate-open,html.gate-open body{overflow:hidden}
 /* v182 — 입구 게이트 '휴대폰 번호로 시작하기'가 흰 배경·연회색 테두리라 비활성처럼 보이던 것 */
 #entryGate .btn.line{background:#F1F7FF;border:1.5px solid #BFD6F5;color:var(--navy)}
 #entryGate .btn.line:active{background:#E3EFFF}
+
+/* ==========================================================================
+   v208 — 뮤즈 12:59(id 715) P2 데스크톱 진입 게이트: 세로 중앙 최대 560px 카드 ·
+   히어로(집 일러스트) 확대 · '첫 방문 40분 무료 평가' 가치 문구
+   ========================================================================== */
+.gate-value208{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;padding:6px 13px;border-radius:999px;
+  background:#EFF6FF;border:1px solid #BFD6F5;color:#1B64DA;font-size:.86rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+@media (min-width:768px){
+  .gate{display:flex;padding:28px;background:#F4F7FB}
+  .gate-inner{width:100%;max-width:560px;min-height:0;margin:auto;padding:0;background:#FFFFFF;
+    border:1px solid #E2E8F0;border-radius:36px;box-shadow:0 30px 80px -32px rgba(15,23,42,.28);overflow:hidden}
+  .gate-main{flex:0 0 auto;justify-content:flex-start;padding:40px 40px 4px}
+  .gate-house{width:264px;height:264px;margin:0 auto 4px}
+  .gate-h1{font-size:2rem;margin-top:8px}
+  .gate-sub{font-size:1.02rem}
+  .gate-value208{font-size:.94rem;margin-top:12px}
+  .gate-cta{max-width:400px;margin-top:24px}
+  .gate-links{margin-top:8px}
+  .gate-foot{margin-top:0;padding:20px 32px 26px}
+}
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -1766,6 +1809,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
         <img class="gate-house" src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" fetchpriority="high" draggable="false">
         <h1 class="gate-h1" id="gateTitle">오늘도 집에서,<br>건강하게 시작해요</h1>
         <p class="gate-sub">1:1 방문 재활, 똑똑쌤</p>
+        <p class="gate-value208">첫 방문 40분 무료 평가</p>
         <div class="gate-cta">
           <div class="gate-kk-wrap">
             <button class="btn kk gate-btn" type="button" data-gate="kakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
@@ -3855,7 +3899,7 @@ function openRegion(ctx) {
   openSheet('방문 지역을 골라 주세요',
     `<p class="sheet-lead">${REGION_SHEET_LEAD()}</p>`
     + '<div class="fgroup"><div class="opts" id="locOpts">'
-    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('')
+    + REGIONS.map((r) => { const sub = r.id === 'all' ? '' : regionSubOf(r); return `<button class="chip" type="button" data-loc="${r.id}" aria-pressed="${ctx.state.homeRegion === r.id}">${r.label}${sub ? ` <small>${sub}</small>` : ''}</button>`; }).join('')
     + '</div></div>');
   bodyEl.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('click', () => {
     const r = ctx.region(c.dataset.loc);
@@ -5969,7 +6013,7 @@ function html(ctx) {
     </div>
 
     <div class="legal">
-      <p><b>똑똑쌤</b>&#32;선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
+      <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
@@ -6418,7 +6462,7 @@ function resultParts(ctx) {
   }
 
   const countHTML = secondary.length
-    ? `추천 <b>${primary.length}명</b><small>다른 분야 ${secondary.length}명</small>`
+    ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
     : `선생님 <b>${list.length}명</b>`;
   const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
   return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
@@ -6432,17 +6476,13 @@ function html(ctx) {
   const recent = (ctx.state.recentSearch || []).map(cleanRecent).filter(Boolean);
 
   /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
-  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? `<small>${sub}</small>` : ''}</button>`; }).join('');
+  /* v208 — 지역 칩 라벨+값 경계에 공백 문자와 CSS gap을 함께 둔다(렌더 textContent·innerText 붙음 0) */
+  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? ` <small>${sub}</small>` : ''}</button>`; }).join('');
   /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  /* v200 — 글자 '아주 크게'에서 분야 칩이 3줄을 차지해 첫 화면 선생님 카드가 0개가 되던 문제:
-     앞 4개만 먼저 보이고 '분야 더보기'로 펼친다(기본/크게는 그대로 전체 노출) */
-  const COND_FOLD_N = 2;
+  /* v208 — '아주 크게'에서 분야 칩이 2~3줄로 늘어나 첫 카드 가격·CTA가 탭바에 가리던 문제:
+     v200의 접기 대신 가로 스크롤 1줄로 모든 칩을 보여 준다(CSS: html[data-font-scale="lg"] .chips.cond-chips) */
   const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condLg = (() => { try { return document.documentElement.getAttribute('data-font-scale') === 'lg'; } catch (_) { return false; } })();
-  const condSelIdx = condList.findIndex((c) => c.id === f.cond);
-  const condFolded = condLg && !f.condOpen && condSelIdx < COND_FOLD_N;
-  const condChips = condList.map((c, i) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}"${condFolded && i >= COND_FOLD_N ? ' hidden' : ''}>${c.label}</button>`).join('')
-    + (condLg ? `<button class="chip cond-more" type="button" data-act="condmore" aria-expanded="${condFolded ? 'false' : 'true'}" aria-label="${condFolded ? '분야 필터 더보기' : '분야 필터 접기'}">${condFolded ? `더보기 (${condList.length - COND_FOLD_N})` : '접기'}</button>` : '');
+  const condChips = condList.map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
@@ -6478,7 +6518,7 @@ function html(ctx) {
     ${suggestHtml}
     <div style="height:14px"></div>
     <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips cond-chips${condFolded ? ' is-folded' : ''}" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     ${topNotice}
     <div class="find-tools">
@@ -6580,11 +6620,6 @@ function mount(el, ctx) {
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
       else if (a === 'more') { ctx.state.find.showAll = true; ctx.rerender(); }
-      else if (a === 'condmore') {
-        /* v200 — 아주 크게: 분야 칩 접기/펼치기 */
-        ctx.state.find.condOpen = !ctx.state.find.condOpen;
-        ctx.rerender();
-      }
       else if (a === 'gps') {
         if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
         ctx.toast('내 위치를 확인하고 있어요');
@@ -6663,9 +6698,6 @@ function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
-        /* v200 — 아주 크게에서 접힌 뒤 고른 분야가 첫 4개 밖이면 펼친 상태를 유지하고, 첫 4개 안이면 다시 접는다 */
-        const pickIdx = [{ id: '전체' }, { id: ORTHO_COND }, ...CONDS].findIndex((c) => c.id === nextCond);
-        ctx.state.find.condOpen = pickIdx >= 2;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';
@@ -9380,8 +9412,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v207';
-  } catch (_) { return 'v207'; }
+    return (m && m.getAttribute('content')) || 'v208';
+  } catch (_) { return 'v208'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11490,7 +11522,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v207',
+  version: 'v208',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

@@ -283,3 +283,23 @@ html.gate-open,html.gate-open body{overflow:hidden}
 /* v182 — 입구 게이트 '휴대폰 번호로 시작하기'가 흰 배경·연회색 테두리라 비활성처럼 보이던 것 */
 #entryGate .btn.line{background:#F1F7FF;border:1.5px solid #BFD6F5;color:var(--navy)}
 #entryGate .btn.line:active{background:#E3EFFF}
+
+/* ==========================================================================
+   v208 — 뮤즈 12:59(id 715) P2 데스크톱 진입 게이트: 세로 중앙 최대 560px 카드 ·
+   히어로(집 일러스트) 확대 · '첫 방문 40분 무료 평가' 가치 문구
+   ========================================================================== */
+.gate-value208{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;padding:6px 13px;border-radius:999px;
+  background:#EFF6FF;border:1px solid #BFD6F5;color:#1B64DA;font-size:.86rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+@media (min-width:768px){
+  .gate{display:flex;padding:28px;background:#F4F7FB}
+  .gate-inner{width:100%;max-width:560px;min-height:0;margin:auto;padding:0;background:#FFFFFF;
+    border:1px solid #E2E8F0;border-radius:36px;box-shadow:0 30px 80px -32px rgba(15,23,42,.28);overflow:hidden}
+  .gate-main{flex:0 0 auto;justify-content:flex-start;padding:40px 40px 4px}
+  .gate-house{width:264px;height:264px;margin:0 auto 4px}
+  .gate-h1{font-size:2rem;margin-top:8px}
+  .gate-sub{font-size:1.02rem}
+  .gate-value208{font-size:.94rem;margin-top:12px}
+  .gate-cta{max-width:400px;margin-top:24px}
+  .gate-links{margin-top:8px}
+  .gate-foot{margin-top:0;padding:20px 32px 26px}
+}
