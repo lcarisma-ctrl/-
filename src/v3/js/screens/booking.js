@@ -307,7 +307,7 @@ export function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${couponChipsHTML(ctx, b, plan)}
         </div>
@@ -342,7 +342,7 @@ export function html(ctx) {
       <h3>무엇을 예약할까요?</h3>
       <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
-      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>
     <div class="book-card is-cal">
       <h3>날짜와 시간</h3>

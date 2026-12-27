@@ -101,7 +101,7 @@ export function html(ctx, id) {
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
+        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
         ${row('취소·환불', REFUND_FULL)}
       </div>
       <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
@@ -141,7 +141,7 @@ export function mount(el, ctx, id) {
 
   /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
   ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
-    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
+    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>

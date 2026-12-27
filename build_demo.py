@@ -15,6 +15,9 @@ src = (ROOT / "ops.html").read_text(encoding="utf-8")
 BAR = '''<style id="demo156Style">
 #demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#14213D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}
 #demo156Bar .dm156-badge{font-weight:800;letter-spacing:-.01em}
+#demo156Bar .dm156-badge-mini{display:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+/* v215 — 320px 좁은 폰: 시연 바를 한 줄로 고정(축약 문구 + 작은 버튼) */
+@media(max-width:380px){#demo156Bar{flex-wrap:nowrap;gap:4px;padding:4px 7px}#demo156Bar .dm156-badge-full{display:none}#demo156Bar .dm156-badge-mini{display:inline}#demo156Bar .dm156-btns{gap:2px}#demo156Bar button{padding:4px 7px;min-height:30px;font-size:11px;white-space:nowrap}}
 #demo156Bar .dm156-note{display:none;font-weight:500;opacity:.82;font-size:11px}
 #demo156Bar .dm156-btns{margin-left:auto;display:flex;gap:3px;flex:0 0 auto}
 #demo156Bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 9px;min-height:30px;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -42,7 +45,7 @@ body .a104-bar{top:calc(var(--dm156-h,54px) - 2px + var(--hdr206,56px))!importan
 html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!important}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">
-  <span class="dm156-badge">시연용 미리보기 · 실결제/실발송 차단</span>
+  <span class="dm156-badge"><span class="dm156-badge-full">시연용 미리보기 · 실결제/실발송 차단</span><span class="dm156-badge-mini">시연 · 차단 모드</span></span>
   <span class="dm156-note">결제·문자·알림톡·외부 서버 전송이 모두 막혀 있어요</span>
   <span class="dm156-btns">
     <button type="button" data-dm156-role="customer">고객</button>

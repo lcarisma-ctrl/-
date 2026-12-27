@@ -35,7 +35,7 @@ export function html(ctx) {
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
   /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
-  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem">${icon(t.icon, { size: 15, stroke: 2 })}${t.title}</span>`).join('');
+  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
   const conds = CONDS.map((c) => `
     <button class="cond" type="button" data-act="cond" data-cond="${c.id}">
@@ -154,13 +154,13 @@ export function html(ctx) {
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
+        <img ${i === 0 ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-          <span class="btn">${s.cta}</span>
+          <span class="cap-go">${s.cta} <span aria-hidden="true">→</span></span>
         </span>
       </button>`).join('')}
     </div>
@@ -204,13 +204,23 @@ export function html(ctx) {
       <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
     </div>
 
-    <div class="sec">
+    ${bookable ? `<div class="sec">
       <div class="sec-head">
         <div><h3>파트너 선생님</h3><p data-reco-sub>${recoSub}</p></div>
         <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </div>
       <div class="hscroll" data-reco>${cards}</div>
-    </div>
+    </div>` : `<div class="sec">
+      <div class="sec-head">
+        <div><h3>선생님 찾기</h3><p data-reco-sub>${recoSub}</p></div>
+        <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+      </div>
+      <button class="reco-review215" type="button" data-act="find" aria-label="선생님 찾기에서 분야별 선생님 보기">
+        <span class="rr-ic" aria-hidden="true">${icon('badge-check', { size: 18, stroke: 2 })}</span>
+        <span class="rr-t"><b>프로필 심사 중인 선생님 ${recoList(ctx).filter(isPartnerReviewing).length}명</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
+        ${icon('chev-right', { size: 18, stroke: 2 })}
+      </button>
+    </div>`}
 
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
@@ -270,7 +280,7 @@ export function html(ctx) {
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
           <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
         </div>
       </div>
@@ -318,8 +328,14 @@ function setupHeroCarousel(el, ctx) {
   let settleTimer = 0;
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const step = () => Math.max(1, track.clientWidth || 1);
+  const loadSlideImg = (i) => {
+    const img = slides[i] && slides[i].querySelector('img[data-src]');
+    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+  };
   const setActive = (i) => {
     idx = ((i % n) + n) % n;
+    /* v215 — 오프스크린 슬라이드 이미지는 첫 로드에 함께 받지 않고, 활성 슬라이드가 될 때만 요청한다 */
+    loadSlideImg(idx);
     dots.forEach((d, k) => {
       const on = k === idx;
       d.classList.toggle('is-on', on);
@@ -518,7 +534,6 @@ export function mount(el, ctx) {
         ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권' });
         ctx.state._consultKeepPlan = true;
         ctx.go('consult');
-        ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
         return;
       }
       ctx.bookOrConsult(b.dataset.plan || 'eval');
@@ -527,7 +542,7 @@ export function mount(el, ctx) {
       const pid = b.dataset.plan || 'eval';
       ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가' });
       ctx.state._consultKeepPlan = true;
-      ctx.go('consult'); ctx.toast('현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요');
+      ctx.go('consult');
     }
   });
 }

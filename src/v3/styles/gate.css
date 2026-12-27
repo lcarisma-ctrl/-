@@ -59,15 +59,15 @@
 .gate-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;font-size:.85rem;font-weight:600;color:#64748B;letter-spacing:-.01em;
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(100,116,139,.5)}
 .gate-links button:active{color:#0F1F3D}
-.gate-links > span{color:#CBD5E1;font-size:.8rem;line-height:1;user-select:none}
+.gate-links > span{color:#5B6B80;font-size:.8rem;line-height:1;user-select:none}
 .gate-foot{flex:none;margin-top:auto;padding:14px 0 2px;text-align:center}
 .gate-legal{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;font-size:.83rem;font-weight:600;color:#64748B}
 .gate-legal button,.gate-legal a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:.83rem;font-weight:600;color:#64748B;text-decoration:none}
 .gate-legal a{color:#475569}
-.gate-legal > span{color:#CBD5E1}
+.gate-legal > span{color:#5B6B80}
 .gate-notmed{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 3px;margin:0;font-size:.78rem;color:#64748B}
 .gate-notmed > span:first-child{display:inline-flex;align-items:center;min-height:44px}
-.gate-notmed > span[aria-hidden]{color:#CBD5E1}
+.gate-notmed > span[aria-hidden]{color:#5B6B80}
 .gate-notmed button{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;font-size:.78rem;font-weight:700;color:#475569;
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(71,85,105,.5)}
 .kk-sym{display:inline-grid;place-items:center;width:22px;height:22px;flex:none}

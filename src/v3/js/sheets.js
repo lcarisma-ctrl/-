@@ -5,7 +5,7 @@ import {
   REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won,
   couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL,
   REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing,
-  REPORT_TARGETS, reportTargetOf, SUPPORT_TEL,
+  REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -515,7 +515,7 @@ export function openPoints(ctx) {
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
     + '<div class="row"><span class="k">적립 안내</span><span class="v">10회 이용권 완주 · 결제 확정 7일 뒤 45,000P</span></div></div>'
-    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 회차권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
+    + '<p class="sheet-lead" style="margin-top:14px">10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P가 적립돼요. 1P=1원 · 이용권 결제에 결제액의 최대 30%까지 사용 · 적립일로부터 12개월 뒤 소멸(30일 전 안내) · 현금 환급 없음. 적립 내역은 서버 원장에 한 줄씩 남고, 지우거나 고치지 않아요.</p>'
     + (cached ? '<p class="notice" style="margin-bottom:10px">서버에 연결하지 못해 최근에 받아둔 포인트 내역만 보여드려요.</p>' : '')
     + (rows ? `<p class="menu-head" style="margin:16px 4px 8px">적립 내역</p>${rows}` : (sessionToken() ? '<p class="notice">아직 포인트 내역이 없어요. 10회 이용권 10회를 모두 완주하면 결제 확정 7일 뒤에 45,000P가 적립돼요.</p>' : '<p class="notice">로그인하면 포인트 적립 내역을 확인할 수 있어요.</p>')));
   if (sessionToken()) loadPoints(ctx, true).then((r) => {
@@ -530,7 +530,7 @@ export function openPoints(ctx) {
     }
   });
 }
-function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } /* v214 — 따옴표까지 이스케이프(속성·텍스트 공용) */
+/* v215 — escHtml/escA 는 data.js 의 공용 헬퍼 하나만 쓴다(중복 정의 제거) */
 
 /* ---------- 로그인 (v161 — v158 auth64·signupFlow 이식: 카카오 + 휴대폰 3단계 + 약관 동의) ---------- */
 export function openLogin(ctx, opts = {}) {
@@ -731,16 +731,18 @@ export function openNotiSet(ctx) {
 /* ---------- 알림함 (실제 상태 + 상시 안내) ---------- */
 export function openNotifs(ctx) {
   const prefs = Object.assign({ booking: true, chat: true, promo: false }, ctx.state.notifPrefs || {});
-  /* v213 — 알림함의 다음 방문도 홈·기록·마이와 같은 원장(store.nextVisit213)에서 파생 */
-  const r = store.nextVisit213(ctx.state) || {};
+  /* v215 — 알림함의 내 소식도 Visit selector(store.visitLedger215 → visitNotifs215) 하나에서 다음 방문·오늘 방문을 파생 */
+  const ledger = store.visitLedger215(ctx.state);
   const items = [];
   /* v174 — 게스트에게는 이 기기에 남은 예약·이용권·자가 측정값을 알림으로 보여주지 않는다 */
   const loggedIn = !!ctx.user().loggedIn;
-  if (loggedIn && r.id && (r.status === 'requested' || r.status === 'confirmed') && prefs.booking !== false) {
-    items.push(r.status === 'confirmed'
-      ? { ic: 'badge-check', b: '예약이 확정됐어요', s: `${ctx.dateLabelIso(r.dateIso)} ${r.time} · ${ctx.partner(r.partnerId).name}`, act: 'my' }
-      : { ic: 'calendar', b: '예약 요청을 보냈어요', s: `${ctx.dateLabelIso(r.dateIso)} ${r.time} · 선생님 확인 대기`, act: 'my' });
-  }
+  const vnotifs = loggedIn ? store.visitNotifs215(ctx.state, prefs) : [];
+  vnotifs.forEach((n) => {
+    const b = ledger.all.find((x) => x && x.id === n.bookingId) || {};
+    const when = `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim();
+    if (n.title === '예약 요청을 보냈어요') items.push({ ic: n.icon, b: n.title, s: `${when} · 선생님 확인 대기`, act: n.act });
+    else items.push({ ic: n.icon, b: n.title, s: `${when}${b.partnerId ? ` · ${ctx.partner(b.partnerId).name}` : ''}`, act: n.act });
+  });
   const pass = loggedIn ? store.activePass(ctx.state) : null;
   if (pass && prefs.promo !== false) items.push({ ic: 'card', b: `${pass.name} ${pass.remaining}/${pass.total}회 남음`, s: `유효기간 ${pass.expire}까지`, act: 'passes' });
   if (loggedIn && ctx.state.tools && (ctx.state.tools.fall || ctx.state.tools.chair) && prefs.booking !== false) {

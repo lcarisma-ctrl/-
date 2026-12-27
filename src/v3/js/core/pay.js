@@ -1,6 +1,6 @@
 // 똑똑쌤 v3 — 토스페이먼츠 실결제 연동 (v158 실결제 설정 그대로)
 //   · mode 'live' · 클라이언트 키 live_gck_… (공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
-//   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 회차권은 서버 가격표에 없다.
+//   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 이용권은 서버 가격표에 없다.
 import { API_BASE, apiPost } from './api.js';
 
 export const TT_PAY_CONFIG = {

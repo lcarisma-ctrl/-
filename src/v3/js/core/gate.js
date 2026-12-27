@@ -10,7 +10,7 @@ import {
   appendConsent, currentSession, writeKakaoSession, linkKakaoPending,
 } from './auth.js';
 import { api } from './api.js';
-import { TUTORIAL_STEPS, BRAND, FONT_SCALES } from '../data.js';
+import { TUTORIAL_STEPS, BRAND, FONT_SCALES, escHtml } from '../data.js';
 import { live, refreshServerState } from './live.js';
 
 let ctxRef = null;
@@ -110,7 +110,7 @@ function savedAccountsHtml() {
   const list = readSavedAccounts();
   if (!list.length) return '';
   return `<div class="saved-accounts" id="savedAccounts"><p class="saved-title">최근 로그인 계정</p>`
-    + list.map((a) => `<button class="saved-acc" type="button" data-saved-acc="${a.phone}"><b>${a.name || '회원'}</b><span>${maskPhone(a.phone)}${a.role === 'therapist' || a.role === 'teacher' ? ' · 선생님' : ''}</span></button>`).join('')
+    + list.map((a) => `<button class="saved-acc" type="button" data-saved-acc="${escHtml(a.phone)}"><b>${escHtml(a.name || '회원')}</b><span>${maskPhone(a.phone)}${a.role === 'therapist' || a.role === 'teacher' ? ' · 선생님' : ''}</span></button>`).join('')
     + '</div>';
 }
 
@@ -125,7 +125,7 @@ function renderAuth() {
   let html = '';
   if (A.mode === 'kakao-role') {
     setStepNo(''); paintBars(0);
-    const nick = (A.kakao && A.kakao.nickname) ? `${A.kakao.nickname} 님, 반가워요. ` : '';
+    const nick = (A.kakao && A.kakao.nickname) ? `${escHtml(A.kakao.nickname)} 님, 반가워요. ` : '';
     html = `<div class="auth-lead"><span class="auth-mark"><img src="assets/logo-180.png" alt="" decoding="async"></span>`
       + `<h2 id="authTitle">어떤 화면으로 시작할까요?</h2><p>${nick}역할을 고르면 휴대폰 본인확인 한 번으로 끝나요.</p></div>`
       + '<div class="kr-list">'
@@ -144,7 +144,7 @@ function renderAuth() {
       : (A.purpose === 'booking' ? '예약을 마치려면 예약자 번호로 본인확인만 해 주세요. 다음부터는 카카오로 바로 로그인돼요.'
         : (A.purpose === 'link' ? '번호를 확인하면 다음부터 카카오로 바로 로그인돼요.'
           : (A.intent === 'teacher' ? '선생님 계정 휴대폰 번호로 인증하세요.' : '카카오톡이나 휴대폰 번호, 편한 방법으로 시작하세요.')));
-    const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? kk.nickname + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
+    const kakaoNote = kk ? `<p class="auth-note">${kk.nickname ? escHtml(kk.nickname) + ' 님, ' : ''}${A.purpose === 'booking' ? '본인확인만 하면 예약이 이어져요.' : (A.purpose === 'link' ? '번호를 연결하면 다음부터 카카오로 바로 로그인돼요.' : `휴대폰 본인확인만 하면 ${A.role === 'therapist' ? '선생님' : '고객'} 화면으로 시작해요.`)}</p>` : '';
     html = lead(pTitle, pDesc, A.intent === 'teacher' ? false : !A.purpose)
       + kakaoNote
       + savedAccountsHtml()
@@ -172,7 +172,7 @@ function renderAuth() {
     ];
     html = `<div class="auth-lead"><h2 id="authTitle">이름만 알려 주세요</h2><p>예약할 때 선생님이 뵐 이름이에요.</p></div>`
       + `<div class="field${A.err && !A.nameOk ? ' invalid' : ''}" id="fAuthName"><label for="authName">이름</label>`
-      + `<input id="authName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" value="${A.name.replace(/"/g, '&quot;')}">`
+      + `<input id="authName" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" value="${escHtml(A.name)}">`
       + '<p class="err">이름을 2자 이상 입력해 주세요</p></div>'
       + '<div class="auth-consent">'
       + `<button class="auth-consent-head" type="button" id="authConsentToggle" aria-expanded="${A.consentOpen}">${icon('doc', { size: 18, stroke: 2 })}<span>이용약관·개인정보 수집·이용 동의 <em>필수</em></span>${icon('chev-down', { size: 16, stroke: 2 })}</button>`

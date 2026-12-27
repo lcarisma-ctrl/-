@@ -891,11 +891,14 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v214',
+  version: 'v215',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
+  /* v215 — Visit selector(다음 방문·오늘 방문·알림 파생) 조회 창구 */
+  visits: () => { const l = store.visitLedger215(state); try { window.__ttVisits215 = l; } catch (_) {} return l; },
+  visitNotifs: (prefs) => store.visitNotifs215(state, prefs || state.notifPrefs),
   /* v161 QA·검증용 창구 */
   gate: { show: () => Gate.showGate(), hide: () => Gate.hideGate(true), open: () => Gate.maybeShowGate(ctx),
     authOpen: (opts) => Gate.openAuth(ctx, opts || {}), authState: () => Gate.authState(), tutorial: () => Gate.openTutorial(ctx) },

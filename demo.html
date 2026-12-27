@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v214">
+<meta name="app-version" content="v215">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -535,6 +535,9 @@ html .adm188-chip{font-size:calc(11px * var(--fs-scale,1))}
 <style id="demo156Style">
 #demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#14213D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}
 #demo156Bar .dm156-badge{font-weight:800;letter-spacing:-.01em}
+#demo156Bar .dm156-badge-mini{display:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+/* v215 — 320px 좁은 폰: 시연 바를 한 줄로 고정(축약 문구 + 작은 버튼) */
+@media(max-width:380px){#demo156Bar{flex-wrap:nowrap;gap:4px;padding:4px 7px}#demo156Bar .dm156-badge-full{display:none}#demo156Bar .dm156-badge-mini{display:inline}#demo156Bar .dm156-btns{gap:2px}#demo156Bar button{padding:4px 7px;min-height:30px;font-size:11px;white-space:nowrap}}
 #demo156Bar .dm156-note{display:none;font-weight:500;opacity:.82;font-size:11px}
 #demo156Bar .dm156-btns{margin-left:auto;display:flex;gap:3px;flex:0 0 auto}
 #demo156Bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 9px;min-height:30px;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -562,7 +565,7 @@ body .a104-bar{top:calc(var(--dm156-h,54px) - 2px + var(--hdr206,56px))!importan
 html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!important}
 </style>
 <div id="demo156Bar" role="region" aria-label="시연용 미리보기 안내">
-  <span class="dm156-badge">시연용 미리보기 · 실결제/실발송 차단</span>
+  <span class="dm156-badge"><span class="dm156-badge-full">시연용 미리보기 · 실결제/실발송 차단</span><span class="dm156-badge-mini">시연 · 차단 모드</span></span>
   <span class="dm156-note">결제·문자·알림톡·외부 서버 전송이 모두 막혀 있어요</span>
   <span class="dm156-btns">
     <button type="button" data-dm156-role="customer">고객</button>
@@ -3345,6 +3348,30 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 .s95.is-empty .s95-thumb{border-color:#B8C2CF;background:#C3CBD6}
 .s95.is-empty .s95-fill{width:0!important}
 </style>
+<style id="v215Style">
+/* v215 — 독립 비평 반영: 관리자 탭 배지 복원 · 요약 중복 정리 · 선생님 홈 요약/경과 안내 정리 · 예약 상세 고정 × 겹침 해소 */
+/* ① 관리자 하단 탭 배지 — 22px 숫자 pill 을 아이콘 오른쪽 위에 띄워 잘림 0 (v214 position:static 회귀 복원) */
+.a104-nav .tabbtn .s88-badge{position:absolute;top:-3px;right:calc(50% - 30px);margin:0;display:inline-flex;align-items:center;justify-content:center;min-width:22px;width:auto;height:22px;min-height:22px;padding:0 6px;font-size:11px;line-height:1;background:var(--brand,#1B64DA);color:#fff;border-radius:999px;white-space:nowrap;letter-spacing:-.01em;box-shadow:0 0 0 2px #fff;z-index:2}
+.a104-nav .tabbtn .s88-badge[hidden]{display:none!important}
+/* ② 관리자 요약 카드 부제 말줄임 해제 */
+.a104-card-t small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.42;word-break:keep-all}
+/* ③ 선생님 홈 요약 — 2열(2×2) 고아 카드 제거 + 다음 방문·지급 예정 말줄임 해제 */
+#tpMini91 .sum95{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#tpMini91 .sum95>.sum95-c{min-width:0}
+#tpMini91 .sum95>.sum95-c b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+#tpMini91 .sum95>.sum95-c em{white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;line-height:1.42}
+/* ④ 선생님 홈 — '배정 확정 후 실명·주소 열람' 안내 */
+.tp-mask-note215{margin:0 0 10px;padding:8px 11px;border-radius:10px;background:#FFF4E0;border:1px solid #F2C078;color:#8A4B08;font-size:calc(12px * var(--fs-scale,1));font-weight:800;line-height:1.45;word-break:keep-all}
+/* ④b 예약 상세 '예약 취소' — 위험색(빨강 계열)으로 구분 */
+.btn.is-danger,.reject-foot .btn.btn-ghost.is-danger{background:var(--rose,#E5484D);border-color:var(--rose,#E5484D);color:#fff;font-weight:800}
+.btn.is-danger:active,.reject-foot .btn.btn-ghost.is-danger:active{background:#C93A3F;border-color:#C93A3F}
+/* ⑤ 예약 상세 시트 — 스크롤 내용이 고정 × 버튼에 겹치지 않게 상단 흰 띠(52px) 아래로만 지나가게 */
+#manageSheet .sheet{position:relative}
+#manageSheet .sheet::before{content:'';position:absolute;left:0;right:0;top:0;height:64px;background:var(--surface,#fff);border-radius:28px 28px 0 0;z-index:4;pointer-events:none}
+#manageSheet .sheet-handle{position:relative;z-index:5}
+#manageSheet .sheet-close-top{z-index:6}
+#manageSheet .sheet-scroll{padding-top:56px}
+</style>
 <style id="v209Style">
 /* v209 — 데모 관리자 지표 제목 옆 '예시 시연' 라벨 보강 (demo.html 가드가 html.is-demo156 을 붙인다) */
 .ex209{display:none;align-items:center;height:24px;padding:0 9px;margin-left:8px;border-radius:999px;background:#FFF4E0;border:1.5px solid #E3A53A;color:#8A5A00;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;line-height:1}
@@ -4754,7 +4781,6 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       </div>
       <button class="btn btn-blue mt-16" type="button" id="guideBook">방문 재활 신청</button>
       <p class="sheet-note">* 이동비는 따로 없어요. 방문 24시간 전까지 무료로 변경·취소할 수 있어요.</p>
-      <a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">상담 접수 폼 열기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
     </div>
   </div>
 </div>
@@ -5169,9 +5195,6 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
             <button class="db129-btn" type="button" id="doneBridgeBtn129" data-go="product">요금 안내 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
           </div>
           <div class="done-btns">
-            <button class="btn btn-outline" type="button" id="doneCopy">
-              <svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>접수 내용 복사
-            </button>
             <button class="btn btn-outline done-ics" type="button" id="doneIcs">
               <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>캘린더에 일정 추가
             </button>
@@ -5182,11 +5205,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
             </a>
             <button class="btn btn-outline done-consult" type="button" data-cs-open="thread" data-cs-topic="예약·일정">예약 관련 1:1 상담</button>
             <button class="btn btn-outline" type="button" id="doneHome">홈으로</button>
-            <a class="btn btn-outline done-consult" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">
-              상담 폼 열기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-            </a>
           </div>
-          <p class="done-beta">위 '접수 내용 복사'를 누른 뒤 네이버 상담 폼에 붙여 넣으면 담당자가 더 빨리 확인해요.</p>
         </div>
       </div>
     </div>
@@ -5499,7 +5518,6 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       <details class="gate-biz147" id="gateBiz147"><summary>사업자 정보 · 법적 안내</summary><p class="gate-legal">똑똑쌤은 의료기관이 아니며 의료행위를 제공하지 않습니다.<br><span id="gateBizInfo">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</span></p></details>
       <p class="sheet-note" id="faqDraftNote">* 약관 요약본입니다. 서비스 기준·비용·환불 규정은 <b>서비스·환불</b> 탭에서 확인할 수 있어요.</p>
       <p class="sheet-note" id="faqBizInfo" hidden>상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 225-05-54959 · 사업장 경기도 파주시 와석순환로515번길 10 · 문의 031-919-8577 · lcarisma@naver.com · 통신판매업 신고 제 2026-경기파주-4962 호 (신고기관: 경기도 파주시)</p>
-      <a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">더 궁금한 점은 상담 폼으로 문의<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
     </div>
   </div>
 </div>
@@ -5733,7 +5751,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v214 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v215 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5994,7 +6012,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v214', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v215', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6081,7 +6099,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v214'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v215'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -6260,7 +6278,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
        DOM을 건드리지 않는다. 저장소는 useIntakeReader로 주입받는다.
        ------------------------------------------------------------------ */
     var INTAKE_VERSION = 14;
-    var CONSULT_FORM_URL = 'https://naver.me/G3vCkS0S';
+    /* v215 — 구 네이버 상담 폼 링크 제거: 고객 문의 연결은 카카오톡 채널 하나로 쓴다 */
+    var CONSULT_FORM_URL = 'https://pf.kakao.com/_RiTxmX/chat';
     var RESERVATION_NO_RE = /^TT-\d{6}-\d{4}$/;
     var SYMPTOM_CODE = {
       '뇌졸중·신경계 재활': 'stroke', '허리·디스크': 'spine', '어깨·목 통증': 'neck', '무릎·관절 수술 후': 'ortho', '스포츠·정형 재활': 'ortho',
@@ -6412,7 +6431,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       if (!body.length) return lines.join('\n').trim();
       lines = lines.concat(body);
       lines.push('');
-      lines.push('아래 상담 폼에 이 내용을 그대로 붙여 넣어 주세요.');
+      lines.push('문의는 카카오톡 채널에서 이어서 할 수 있어요.');
       lines.push(String(o.contactUrl || CONSULT_FORM_URL));
       return lines.join('\n');
     }
@@ -7794,7 +7813,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       });
       var etaLine = '';
       if (!closed && code !== 'completed') {
-        etaLine = '보통 접수 뒤 1일 안에 배정, 3일 안팎으로 방문해요. 지역과 선생님 일정에 따라 달라질 수 있어요.';
+        etaLine = '보통 접수 뒤 1일 안에 배정하고, 3일 안팎으로 방문해요. 지역과 선생님 일정에 따라 달라질 수 있어요.';
       } else if (closed) {
         etaLine = '방문이 진행되지 않아 단계가 여기서 멈췄어요. 새 일정으로 다시 예약할 수 있어요.';
       }
@@ -13026,7 +13045,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         desc: '다른 말로 찾거나 검색을 초기화해 보세요.',
         cta: [
           { label: '검색 초기화', attrs: 'data-faq-reset' },
-          { label: '1:1 상담 연결', href: 'https://naver.me/G3vCkS0S', cls: 'btn-outline', mt: 8 }
+          { label: '1:1 상담 연결', href: 'https://pf.kakao.com/_RiTxmX/chat', cls: 'btn-outline', mt: 8 }
         ]
       },
       'chat-log': {
@@ -13863,7 +13882,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       '<button type="button" data-tp-daycancel="' + id + '">당일 취소</button>' +
       '<button type="button" data-tp-noshow="' + id + '">노쇼</button>' +
       '</div>' +
-      '<span class="visit-past-reason213" data-depart-reason213="1">예정 시각이 지났어요 — 늦게 출발을 누르면 사유를 고르고 도착 → 일지까지 진행할 수 있어요</span>';
+      '';   /* v215 — 경과 안내는 핵심 배너(visitPastBanner213) 한 곳에만 둔다 */
   }
   try { window.__ttVisit213 = { passed: visitStartPassed212, banner: visitPastBanner213, actions: visitPastActionButtons213 }; } catch (eVisit213) {}
 
@@ -20238,6 +20257,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
        휴무일이면 하루 미루어 가장 가까운 예약 가능일로 둔다. */
     var vUp214 = visitSsot214('upcoming');
     var seedIso = vUp214.dateIso;
+    var seedT215 = seedVisitTimes215(seedIso);
     return {
       seedVersion: SEED_VERSION186,
       profile: { name: '현수' },
@@ -20248,7 +20268,12 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         { id: 'seed-pass-p1', userId: 'usr-demo', passId: 'p1', name: '1회권', total: 1, remaining: 0, purchased: '2026.10.12', expire: '2026.12.11', status: 'expired' }
       ],
       bookings: [
-        { id: 'res-tt-261021-7302', no: vUp214.bookingNo, userId: 'usr-demo', memberName: vUp214.memberName, date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: vUp214.time, teacher: vUp214.teacher, teacherId: vUp214.teacherId, region: vUp214.region, regionId: 'reg-경기-고양시 일산동구', status: vUp214.status, passId: 'p10', walletId: 'seed-pass', dateIso: seedIso, amount: 90000, paymentStatus: 'paid', createdAt: '2026-10-21T01:30:00.000Z', visitId: vUp214.id }
+        { id: 'res-tt-261021-7302', no: vUp214.bookingNo, userId: 'usr-demo', memberName: vUp214.memberName, date: TtModel.dateLabelOf(seedIso), day: TtModel.weekdayOf(seedIso), time: vUp214.time, teacher: vUp214.teacher, teacherId: vUp214.teacherId, region: vUp214.region, regionId: 'reg-경기-고양시 일산동구', status: vUp214.status, passId: 'p10', walletId: 'seed-pass', dateIso: seedIso, amount: 90000, paymentStatus: 'paid', createdAt: seedT215.received, updatedAt: seedT215.confirmed,
+          statusHistory: [
+            { status: 'received', from: null, to: 'received', actor: 'customer', reason: '예약 접수', at: seedT215.received },
+            { status: 'assigned', from: 'received', to: 'assigned', actor: 'operator', reason: '담당 선생님 배정', at: seedT215.assigned },
+            { status: 'confirmed', from: 'assigned', to: 'confirmed', actor: 'operator', reason: '예약 확정', at: seedT215.confirmed }
+          ], visitId: vUp214.id }
       /* v186 — 방문 완료는 8회권 사용 3회에서만 파생한다. 따로 놀던 무료 평가(-36일)·1회권(-45일) 완료 시드를 없애
          '방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(3)' 가 한 출처로 맞는다. */
       ].concat(seedP8Visits()),
@@ -20279,14 +20304,38 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
      고객 홈·예약·기록·알림, 선생님 홈·환자, 관리자 오늘·예약 목록이 모두
      이 방문 1건(TT_VISITS214)을 같은 날짜·시각·상대·상태로 참조한다.
      =================================================================== */
+  /* v215 — 시드 예약 접수·배정·확정 시각을 방문일과 정합한다.
+     접수 D-3 10:30 → 같은 날 15:00 배정 → 16:10 확정 → 방문 D+2 10:30.
+     (v214까지만 해도 접수·확정이 같은 시각으로 보이고 방문일까지 69일 벌어져 '보통 3일 안팎' 안내와 모순이었다.) */
+  function seedVisitTimes215(visitIso) {
+    var today = TtModel.todayIsoKst();
+    function shift(iso, days) {
+      var p = String(iso).split('-').map(Number);
+      var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
+      return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    }
+    function atKst(iso, hh, mm) {
+      var p = String(iso).split('-').map(Number);
+      return new Date(Date.UTC(p[0], p[1] - 1, p[2], hh - 9, mm, 0)).toISOString();
+    }
+    var recIso = shift(visitIso, -3);
+    var yd = shift(today, -1);
+    if (recIso > yd) recIso = yd;   /* 접수 시각은 항상 어제 이전(미래 시각 금지) */
+    var received = atKst(recIso, 10, 30);
+    var assigned = atKst(recIso, 15, 0);
+    var confirmed = atKst(recIso, 16, 10);
+    return { received: received, assigned: assigned, confirmed: confirmed, receivedIso: recIso, yymmdd: recIso.slice(2).replace(/-/g, '') };
+  }
+
   function seedVisits214() {
     var up = nextIso(2);
     if (TtModel.weekdayOf(up) === '일') up = nextIso(3);
     var today = TtModel.todayIsoKst();
+    var upTimes215 = seedVisitTimes215(up);
     return [
       { id: 'v214-upcoming', role: 'upcoming', dateIso: up, time: '10:30', patient: '현수 님', memberName: '현수',
         teacher: '박○○ 선생님', teacherId: 'park', region: '경기 고양시 일산동구 장항동', pass: '10회권 · 4회차',
-        passId: 'p10', round: '4회차', status: 'confirmed', bookingNo: 'TT-261021-7302' },
+        passId: 'p10', round: '4회차', status: 'confirmed', bookingNo: 'TT-' + upTimes215.yymmdd + '-7302' },
       { id: 'v214-today', role: 'today', dateIso: today, time: '14:00', patient: '김○○ 님', memberName: '김○○',
         teacher: '박○○ 선생님', teacherId: 'park', region: '경기 고양시 일산동구', pass: '10회권 · 6회차',
         passId: 'p10', round: '6회차', status: 'scheduled', bookingNo: 'TT-261215-7301' }
@@ -20305,7 +20354,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v214';
+  var SEED_VERSION186 = 'v215';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21995,7 +22044,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   }
 
   /* ===================================================================
-     v14 · 접수(인테이크) 연계 — 저장 확인 배지 · 접수 내용 복사 · 상담 폼
+     v14 · 접수(인테이크) 연계 — 저장 확인 · 접수 요약 · 상담 연결 (v215: 고객 화면 노출 제거)
      INTAKE-OPERATIONS.md 의 3중 장치를 화면에 붙인다.
      =================================================================== */
   function savedPhone() {
@@ -22007,11 +22056,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 
   
   function intakeSavedHtml(check) {
-    if (!check) return '';
-    var badge = check.persisted
-      ? '<span class="status is-on">로컬 저장 확인됨</span>'
-      : '<span class="status">' + (check.storageMode === 'memory' ? '임시 메모리 모드' : '저장 미확인') + '</span>';
-    return badge + (check.note ? '<br>' + esc(check.note) : '');
+    /* v215 — 내부 저장 진단 배지는 고객 화면에 내보내지 않는다(예약 상태 배지로만 안내) */
+    return '';
   }
 
   
@@ -22458,7 +22504,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v214', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v215', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -22472,7 +22518,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v214', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v215', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -24714,6 +24760,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       '</section>' : '';
     return '<div class="card tp-prep187" data-tp-prep187="' + esc(tpPrepKey187(name)) + '">' +
       (o.head !== false ? '<div class="card-head prep-h mb-4"><h2>' + esc(o.title || '다음 방문 준비') + '</h2><span class="fs-micro c-cap">' + esc(o.when || '4가지만 확인하세요') + '</span></div>' : '') +
+      '<p class="tp-mask-note215" data-tp-mask-note215="1">배정 확정 후 실명·주소 열람 — 지금은 시연용으로 가려 두었어요.</p>' +
       '<div class="tp-prep-grid187">' +
         '<section class="prep187-b" data-prep187="addr"><b>① 주소 상세</b>' +
           '<p>' + esc(maskAddrDetail201(p.addr)) + '</p><p class="fs-micro c-cap">' + esc(maskAddrDetail201(p.door)) + '</p>' +
@@ -25182,7 +25229,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var label = st === 'departed' ? ('이동 중' + (s.late ? ' · 늦게 출발(' + (s.lateReason || '사유') + ')' : '') + ' · 약 ' + (eta.min || 20) + '분')
         : (st === 'arrived' ? '도착 · 방문 시작을 눌러 주세요'
           : (st === 'in_progress' ? '방문 중' : (st === 'done' ? '방문 완료'
-            : (st === 'canceled' ? '취소됨' : (st === 'no_show' ? '노쇼' : (past212 ? '예정 시각 경과 · 늦게 출발하거나 지각·당일취소·노쇼로 처리해 주세요' : (eta.km != null ? '이동 약 ' + eta.min + '분 · ' + fmtKm(eta.km) : '출발 전')))))));
+            : (st === 'canceled' ? '취소됨' : (st === 'no_show' ? '노쇼' : (past212 ? '예정 시각 경과' : (eta.km != null ? '이동 약 ' + eta.min + '분 · ' + fmtKm(eta.km) : '출발 전')))))));
       var btn = '';
       if (s._bk214) btn = '<span class="status-badge">' + esc(past212 ? '경과·처리 필요' : '확정') + '</span>';
       else if (st === 'scheduled' && past212) btn = visitPastActionButtons213(s);
@@ -25197,7 +25244,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         '<div class="when"><b>' + esc(s.time) + '</b><span>오늘</span></div>' +
         '<div class="who"><b>' + esc(maskPatient195(s.patient)) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
           '<span class="fw-700 ' + (st === 'scheduled' ? 'c-cap' : (st === 'arrived' || st === 'in_progress' || st === 'done' ? 'c-teal' : (st === 'canceled' || st === 'no_show' ? 'c-warn' : 'c-blue'))) + '">' + esc(label) + '</span>' +
-          (past212 ? '<span class="visit-past-guide212" data-visit-past-guide212="' + esc(s.id) + '">' + VISIT_PAST_GUIDE212 + '</span>' : '') + '</div>' +
+          '</div>' +
         '<div class="tp-today-act">' + btn + tpJournalBtnHtml210(s, 'btn-outline btn-sm') + more + '</div>' +
       '</div>';
     }).join('');
@@ -25673,7 +25720,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         (timeLine ? '<span class="fw-700 c-teal">' + esc(timeLine) + '</span>' : '') +
         (trackLine ? '<span class="fw-700 ' + (vst === 'arrived' || vst === 'in_progress' ? 'c-teal' : (overdue ? 'c-warn' : 'c-blue')) + '">' + esc(trackLine) + '</span>' : '') +
         (lateLine187 ? '<span class="fw-700 c-warn">' + esc(lateLine187) + '</span>' : '') +
-        (withBtn && past212 && !sFuture195 ? '<span class="visit-past-guide212" data-visit-past-guide212="' + esc(s.id) + '">' + VISIT_PAST_GUIDE212 + '</span>' : '') + '</div>' +
+        '</div>' +
       (withBtn && past212 && !sFuture195 ? visitPastBanner213(s) : '') +
       '<div class="act">' + act + '</div>' +
     '</div>';
@@ -34465,18 +34512,16 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         '<div class="row"><span>방문 일정</span><b>' + esc(b.date) + ' (' + esc(b.day) + ') ' + esc(b.time) + '</b></div>' +
         '<div class="row"><span>예약 상태</span><b>' + esc(TtModel.reservationLabel(b.status)) + '</b></div>' +
         '<div class="row"><span>방문 지역</span><b>' + esc(b.region) + '</b></div>' +
-        '<div class="row"><span>회차권</span><b>' + esc((passById(b.passId) || {}).name || '첫 방문 평가') + '</b></div>' +
+        '<div class="row"><span>이용권</span><b>' + esc((passById(b.passId) || {}).name || '첫 방문 평가') + '</b></div>' +
         '<div class="row"><span>선생님 채팅</span><b>' + (TtModel.reservationStatus(b.status) === 'confirmed' ? '예약 확정 — 채팅 열림' : '예약 확정 후 열려요') + '</b></div>' +
-      '</div>' +
-      '<p class="sheet-note" id="manageSaved">' + intakeSavedHtml(TtModel.verifyReservationSaved(b.no)) + '</p>';
+      '</div>';
     
     var stagesHtml = reservationStagesHtml(b);
 
     if (canceled) {
       body.innerHTML = head + stagesHtml + '<div class="refund-box mt-14">취소된 예약입니다. 환불은 결제 수단으로 3~5영업일 내 처리됩니다.</div>' +
         '<button class="btn btn-outline mt-8" type="button" data-visit-doc="' + esc(b.no) + '" style="width:100%">예약 취소 확인서 보기</button>' +
-        '<div class="reject-foot"><button class="btn btn-ghost" type="button" data-manage-close>닫기</button>' +
-        '<button class="btn btn-outline" type="button" data-intake-copy="' + esc(b.no) + '">접수 내용 복사</button></div>';
+        '<div class="reject-foot"><button class="btn btn-ghost" type="button" data-manage-close>닫기</button></div>';
       return;
     }
 
@@ -34497,7 +34542,6 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         '<button class="btn btn-navy mt-8" type="button" data-rebook="' + esc(b.no) + '" style="width:100%">같은 선생님으로 다시 예약</button>' +
         '<div class="reject-foot">' +
           '<button class="btn btn-ghost" type="button" data-manage-close>닫기</button>' +
-          '<button class="btn btn-outline" type="button" data-intake-copy="' + esc(b.no) + '">접수 내용 복사</button>' +
         '</div>';
       return;
     }
@@ -34538,16 +34582,14 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       '<p class="sheet-label mt-14">방문 시간</p>' +
       '<div class="slots" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">' + slots + '</div>' +
       '<div class="reject-foot mt-16">' +
-        '<button class="btn btn-ghost" type="button" data-manage-cancel>예약 취소</button>' +
+        '<button class="btn btn-ghost is-danger" type="button" data-manage-cancel>예약 취소</button>' +
         '<button class="btn btn-navy" type="button" data-manage-save>이 시간으로 변경</button>' +
       '</div>' +
       '<button class="btn btn-outline mt-8" type="button" data-chat="' + esc(b.teacherId || 'park') + '">선생님께 문의</button>' +
       '<button class="btn btn-outline mt-8" type="button" data-visit-doc="' + esc(b.no) + '">' + (canceled ? '예약 취소 확인서 보기' : '예약 확인서 · 영수증 보기') + '</button>' +
       (TtModel.reservationStatus(b.status) === 'rescheduled'
         ? '<button class="btn btn-teal mt-8" type="button" data-reconfirm="' + esc(b.no) + '">이 일정으로 재확정</button>'
-        : '') +
-      '<button class="btn btn-outline mt-8" type="button" data-intake-copy="' + esc(b.no) + '">접수 내용 복사</button>' +
-      '<a class="sheet-beta-link" href="https://naver.me/G3vCkS0S" target="_blank" rel="noopener noreferrer">복사한 내용을 상담 폼에 붙여 넣기<svg class="ic" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>';
+        : '');
   }
 
   function saveManageChange() {
@@ -42899,7 +42941,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
           '<span class="a104-card-n">' + (c.n != null ? '<b>' + (c.money ? man(c.money) : c.n) + '<i>' + esc(c.money ? '만원' : c.unit) + '</i></b>' : '<b>-</b>') +
           icon('chev-r') + '</span></button>';
       }).join('') + '</div>';
-      host.innerHTML = kpiHtml + cardHtml + menuHtml(t);
+      /* v215 — '오늘' 탭은 카드 3장이 오늘 방문·처리할 일 숫자를 그대로 보여줘 요약 칩 줄과 두 번 겹치지 않게 칩은 다른 탭에서만 그린다 */
+      host.innerHTML = (t === 'today' ? '' : kpiHtml) + cardHtml + menuHtml(t);
       try {
         window.__ttokttokAdm104 = { version: 'v104', tab: t, counts: { today: d.today, ops: d.ops, received: d.received, apps: d.apps, cs: d.cs, review: d.review, pending: d.pending, due: d.due, callback: d.callback }, detail: isOpen() };
       } catch (e) {}
@@ -45814,7 +45857,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v214';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v215';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 

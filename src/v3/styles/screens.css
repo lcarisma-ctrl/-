@@ -1229,3 +1229,37 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 .find-filterline211 .chips.region-chips .chip{min-height:44px}
 .fchip211{min-height:44px}
 .gate-links button,.gate-links a,.gate-legal button,.gate-legal a,.gate-notmed button{min-height:44px;display:inline-flex;align-items:center}
+
+/* ==========================================================================
+   v215 — 독립 비평 반영 마지막 다듬기:
+     홈 첫 뷰포트 3초 판정(파란 CTA 1개 · 신뢰 칩 진짜 1줄 · 캐러셀 내부 CTA 제거) ·
+     심사 중 카드 최소화 · 44px 타깃 · 오프스크린 이미지 지연 로드 보조
+   ========================================================================== */
+/* ① 신뢰 칩 3개 — 390px에서 실제 한 줄(y 좌표 동일). 좁은 320px 이하에서만 줄바꿈 허용 */
+.trust-line214{flex-wrap:nowrap;gap:5px}
+.trust-line214 .trust-chip214{flex:0 1 auto;justify-content:center;min-width:0;height:32px;min-height:32px;padding:0 7px;gap:3px;
+  font-size:.71875rem;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+.trust-line214 .trust-chip214 svg{width:13px;height:13px}
+@media (max-width: 350px){ .trust-line214{flex-wrap:wrap} }
+
+/* ② 캐러셀 내부 중복 파란 CTA 제거 → 캡션 끝 흰 글씨 안내만(버튼 아님) */
+.hero-card .cap .cap-go{display:inline-flex;align-items:center;gap:4px;font-size:.875rem;font-weight:700;color:#fff;
+  text-decoration:underline;text-underline-offset:3px;letter-spacing:-.01em;word-break:keep-all;text-shadow:0 1px 8px rgba(6,14,30,.3)}
+
+/* ③ 심사 중 홈 — 선생님 카드 목록 대신 컴팩트 안내 1줄 */
+.reco-review215{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);
+  border-radius:18px;padding:13px 15px;min-height:64px;box-shadow:var(--shadow)}
+.reco-review215:active{background:var(--surface-2,#EDF2F9)}
+.reco-review215 .rr-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center}
+.reco-review215 .rr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.reco-review215 .rr-t b{font-size:.9375rem;font-weight:800;color:var(--navy);line-height:1.35;word-break:keep-all}
+.reco-review215 .rr-t small{font-size:.78125rem;font-weight:600;color:var(--sub);line-height:1.45;word-break:keep-all}
+.reco-review215 > svg{flex:none;color:#B0B8C1}
+
+/* ④ 44px 터치 타깃 — 지역 칩(홈 헤더)·환불 정책 링크 */
+.loc-pill{height:44px;min-height:44px}
+.price-policy{min-height:44px;padding:10px 0}
+
+/* ⑤ 심사 중 찜 버튼 — 실제 disabled(클릭 무반응) 시각 상태 */
+.heart:disabled,.detail-cta .heartbtn:disabled{opacity:.42;cursor:default}
+.heart:disabled:active,.detail-cta .heartbtn:disabled:active{transform:none}

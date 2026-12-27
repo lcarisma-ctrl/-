@@ -83,6 +83,49 @@ export function upcomingVisits213(state) {
 }
 export function nextVisit213(state) { return upcomingVisits213(state)[0] || null; }
 
+/* v215 — 최소 Visit selector: 방문 원장(bookings · reservation) 하나에서 다음 방문·오늘 방문·알림을 함께 파생한다.
+   홈 '다음 방문', 관리 '다가오는 방문', 알림함 '내 소식'이 서로 다른 계산을 하지 않도록 이 selector 하나를 쓴다. */
+export function visitLedger215(state) {
+  const st = state || {};
+  const today = isoToday();
+  const seen = new Set();
+  const all = [];
+  const add = (b) => {
+    if (!b || !b.id || seen.has(b.id)) return;
+    seen.add(b.id); all.push(b);
+  };
+  const list = Array.isArray(st.bookings) ? st.bookings : [];
+  if (st.reservation && st.reservation.id) {
+    const merged = Object.assign({}, st.reservation, list.find((b) => b && b.id === st.reservation.id) || {});
+    add(merged);
+  }
+  list.forEach(add);
+  const open = (b) => b && (b.status === 'requested' || b.status === 'confirmed');
+  const upcoming = upcomingVisits213(st);
+  const todayVisits = all.filter((b) => open(b) && String(b.dateIso || '').slice(0, 10) === today)
+    .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+  return { today, all, next: upcoming[0] || null, upcoming, todayVisits };
+}
+export function todayVisits215(state) { return visitLedger215(state).todayVisits; }
+/* 알림함 '내 소식' 파생 — 방문 알림은 모두 visitLedger215 의 next·todayVisits 에서만 만든다 */
+export function visitNotifs215(state, prefs) {
+  const p = prefs || {};
+  const led = visitLedger215(state);
+  const out = [];
+  if (!led.next) return out;
+  const fmt = (b) => `${String(b.dateIso || '').slice(5).replace('-', '.')} ${b.time || ''}`.trim();
+  if (p.booking !== false) {
+    const r = led.next;
+    out.push(r.status === 'confirmed'
+      ? { kind: 'visit', id: 'visit-next-' + r.id, icon: 'badge-check', title: '예약이 확정됐어요', sub: `${fmt(r)} · ${r.partnerId || ''}`, act: 'my', bookingId: r.id }
+      : { kind: 'visit', id: 'visit-next-' + r.id, icon: 'calendar', title: '예약 요청을 보냈어요', sub: `${fmt(r)} · 선생님 확인 대기`, act: 'my', bookingId: r.id });
+    led.todayVisits.filter((b) => b.id !== r.id).forEach((b) => {
+      out.push({ kind: 'visit', id: 'visit-today-' + b.id, icon: 'calendar', title: '오늘 방문이 있어요', sub: `${b.time || ''} · ${b.partnerId || ''}`, act: 'records', bookingId: b.id });
+    });
+  }
+  return out;
+}
+
 /* v165 — 방문 전 전자 동의서 필수 3항목(서비스·안전·개인정보) 동의 여부 */
 export function requiredConsentOk(state) {
   const ag = state && state.consentSheet && state.consentSheet.agreed;
