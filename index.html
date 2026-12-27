@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
+  <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v213">
+  <meta name="app-version" content="v214">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1463,7 +1465,7 @@ html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:now
 .hello{padding-top:14px}
 .hello p.hello-value209{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--blue-d);line-height:1.4;word-break:keep-all}
 .hello-cta{margin-top:12px;gap:8px}
-.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue);font-size:min(1rem,19px);font-weight:800;border-radius:16px}
+.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue-d);font-size:min(1rem,19px);font-weight:800;border-radius:16px} /* v214 — 대비 5.44:1 */
 .hello-cta .btn.hello-main209:active{background:#2A74E0}
 .hello-cta .btn.hello-sub209{min-height:48px;background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:700}
 .hello-cta .btn.hello-sub209:active{background:var(--surface-2, #F7F8FA)}
@@ -1610,6 +1612,83 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 /* ④ 선생님 상세 하단 고정 CTA 여유 — 본문 하단 패딩 104px(아주 크게 124px)로 마지막 문단·가격 카드 가림 0 */
 .app[data-screen="detail"] .app__scroll{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ==========================================================================
+   v214 — 구조 리빌드: 홈 첫인상 압축 · 상세 컴팩트 헤더 · 찾기 단순 목록 ·
+            상담 전환 화면 · 접근성(대비 4.5:1+ · 44px 타깃) · 접힘 섹션
+   ========================================================================== */
+/* ① 주 CTA 대비: #3182F6(3.71:1) → --blue-d #1B64DA(5.44:1) WCAG AA */
+.hello-cta .btn.hello-main209{background:var(--blue-d)}
+.hello-cta .btn.hello-main209:active{background:#1552B8}
+.hello-review214{margin:8px 0 0;font-size:.82rem;line-height:1.55;color:var(--sub);word-break:keep-all}
+.hello-review214 b{color:var(--blue-d);font-weight:800}
+/* ② 신뢰 칩 1줄 */
+.trust-line214{display:flex;flex-wrap:wrap;gap:6px;margin:12px 20px 0}
+.trust-line214 .trust-chip214{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line2);font-size:.78125rem;font-weight:700;color:var(--navy);line-height:1.2;word-break:keep-all}
+.trust-line214 .trust-chip214 svg{width:15px;height:15px;color:var(--blue-d);flex:none}
+/* ③ 홈 접힘 섹션(FAQ·비교표) */
+.home-more214{border:1px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.home-more214>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:56px}
+.home-more214>summary::-webkit-details-marker{display:none}
+.home-more214>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.home-more214>summary b{font-size:.9688rem;font-weight:800;color:var(--navy);line-height:1.35}
+.home-more214>summary small{font-size:.78125rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.home-more214>summary em{flex:none;font-style:normal;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.home-more214[open]>summary{border-bottom:1px solid var(--line2)}
+.home-more214[open]>summary em{font-size:0}
+.home-more214[open]>summary em::after{content:'접기 −';font-size:.78125rem}
+.home-more214>.home-faq,.home-more214>.cmp-card,.home-more214>.more{padding:10px 14px 14px;margin:0}
+.home-more214>.more{display:inline-flex;width:auto;margin:0 14px 14px;min-height:44px}
+/* ④ 상세 컴팩트 헤더(392px → ~140px) + 가능/준비 중 박스 + 가격 1줄 */
+.detail-head214{display:flex;align-items:center;gap:14px;margin:6px 20px 0;padding:14px;border-radius:22px;background:#fff;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.detail-head214 .ava214{width:64px;height:72px;flex:none;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:var(--blue-bg)}
+.detail-head214 .ava214 svg{width:100%;height:100%}
+.detail-head214 .dh-body{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.detail-head214 .dh-body .badge{max-width:100%}
+.detail-head214 h2{margin:2px 0 0;font-size:1.3125rem;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.25;word-break:keep-all}
+.detail-head214 p{margin:0;font-size:.8438rem;color:var(--sub);line-height:1.45;word-break:keep-all}
+.avail-box214{margin:12px 20px 0;padding:4px 14px;border-radius:18px;background:#fff;border:1px solid var(--line2);box-shadow:var(--shadow)}
+.avail-box214 .ab-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0}
+.avail-box214 .ab-row+.ab-row{border-top:1px solid var(--line2)}
+.avail-box214 b{flex:0 0 92px;font-size:.8125rem;font-weight:800;line-height:1.45}
+.avail-box214 span{flex:1;min-width:0;font-size:.8438rem;color:var(--sub);line-height:1.5;word-break:keep-all}
+.avail-box214 .ab-ok214 b{color:var(--blue-d)}
+.avail-box214 .ab-wait214 b{color:var(--amber-ink,#9A5B12)}
+.stat-line214{display:flex;flex-wrap:wrap;gap:6px;margin:10px 20px 0}
+.stat-line214 span{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--blue-bg,#E8F3FF);font-size:.78125rem;font-weight:600;color:var(--sub);white-space:nowrap}
+.stat-line214 b{font-weight:800;color:var(--navy)}
+/* ⑤ 찾기 단순 목록: 이름 버튼(카드 루트 role=button 제거) + 심사 중 가격 숨김 */
+.tnamebtn214{display:block;min-width:0;max-width:100%;padding:6px 0;text-align:left;background:none;border:0;cursor:pointer;min-height:44px}
+.tnamebtn214 .tname209{display:block}
+.tcard209 .tprice214-none{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:var(--blue-bg,#E8F3FF);color:var(--blue-d);font-size:.75rem;font-weight:700;white-space:nowrap}
+/* ⑥ 상담 전환 화면(심사 중 예약 불가) + SLA + FAQ 접힘 */
+.consult-turn214{display:flex;flex-direction:column;gap:9px;padding:20px 18px}
+.consult-turn214 .consult-turn-badge214{background:var(--amber-ink,#9A5B12);color:#fff;align-self:flex-start}
+.consult-turn214 h3{margin:2px 0 0;font-size:1.125rem;font-weight:800;color:var(--navy);line-height:1.4;word-break:keep-all}
+.consult-turn214 p{margin:0 0 4px;font-size:.875rem;line-height:1.65;color:var(--sub);word-break:keep-all}
+.consult-turn214 .btn{min-height:52px}
+.consult-turn214 .consult-turn-kakao214{background:#FEE500;color:#191919}
+.consult-sla214{margin:0;font-size:.78125rem;line-height:1.5;color:var(--faint);text-align:center;word-break:keep-all}
+.consult-turn214 .consult-sla214{margin-top:2px}
+.consult-hero211 .consult-sla214{margin-top:-2px}
+.faq-all214{border:1px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.faq-all214>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:56px}
+.faq-all214>summary::-webkit-details-marker{display:none}
+.faq-all214>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.faq-all214>summary b{font-size:.9688rem;font-weight:800;color:var(--navy)}
+.faq-all214>summary small{font-size:.78125rem;font-weight:600;color:var(--faint)}
+.faq-all214>summary em{flex:none;font-style:normal;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+.faq-all214[open]>summary{border-bottom:1px solid var(--line2)}
+.faq-all214[open]>summary em{font-size:0}
+.faq-all214[open]>summary em::after{content:'접기 −';font-size:.78125rem}
+.faq-all214>*:not(summary){margin-left:14px;margin-right:14px}
+.faq-all214>.faq{margin-bottom:14px}
+/* ⑦ 44px 터치 타깃 보정(주요 컨트롤) */
+.hero-pause{width:44px;height:44px}
+.hero-dot{min-width:44px;height:44px}
+.find-filterline211 .chips.region-chips .chip{min-height:44px}
+.fchip211{min-height:44px}
+.gate-links button,.gate-links a,.gate-legal button,.gate-legal a,.gate-notmed button{min-height:44px;display:inline-flex;align-items:center}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -2023,10 +2102,10 @@ html.gate-open,html.gate-open body{overflow:hidden}
       <div class="stage__brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>
       <span class="stage__eyebrow">똑똑쌤 · 방문 재활 예약</span>
       <h1 class="stage__title">병원 밖에서도,<br><em>재활은 계속</em>되어야<br>하니까요</h1>
-      <p class="stage__lead">국가면허와 경력 확인 후 활동하는 물리치료사·작업치료사가 집으로 방문해요. 첫 방문 평가는 무료로 시작하세요.</p>
+      <p class="stage__lead">국가면허와 경력 검증을 마치면 물리치료사·작업치료사가 집으로 방문할 예정이에요. 지금은 첫 방문 40분 무료 평가 상담만 먼저 받고 있어요.</p>
       <ul class="stage__points">
-        <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 상담 가능한 선생님</li>
-        <li>찾기 — 자격 검증 후 배정되는 방문 선생님 · 지역·분야 필터 · 찜한 선생님</li>
+        <li>홈 — 6가지 재활 상태별 찾기 · 1분 자가 측정 2종 · 준비 중인 선생님</li>
+        <li>찾기 — 자격 검증을 마치면 배정되는 방문 선생님 · 지역·분야 구분 · 찜은 공개 후</li>
         <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요</li>
         <li>관리 — 일정 변경·취소 · 몸 상태·자가 측정 기록 · 보호자 리포트 공유</li>
         <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
@@ -2036,7 +2115,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
         <button class="stage__step" type="button" data-step="find"><i>02</i>찾기·상세</button>
         <button class="stage__step" type="button" data-step="records"><i>03</i>관리</button>
         <button class="stage__step" type="button" data-step="consult"><i>04</i>상담</button>
-        <button class="stage__step" type="button" data-step="booking"><i>05</i>예약</button>
+        <button class="stage__step" type="button" data-step="booking"><i>05</i>예약·상담</button>
         <button class="stage__step" type="button" data-step="my"><i>06</i>마이</button>
       </div>
       <p class="stage__foot">선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. 선생님·운영 콘솔은 <a href="ops.html" style="color:#1B64DA;font-weight:700;text-decoration:underline">선생님·운영 콘솔</a>에서 이어집니다.</p>
@@ -2176,15 +2255,34 @@ return { icon, bustSVG };
 
 __def('data', (function() {
 // 똑똑쌤 v3 (환자 앱) — 정책·표시 데이터 (금액·정책은 대표 확정값 그대로)
+/* v214 — 정책 상수 단일화: 환자 앱에서 쓰는 확정 숫자·기간을 POLICY 한 곳에서만 참조한다.
+   대표 확정값은 그대로(90,000원 · 900,000원+45,000P · 40분 무료평가 · 24시간 환불 · 30%/12개월 포인트 · 고객 지역 4곳).
+   내부 수수료·선생님 수당은 고객 화면에 표시하지 않는다(선생님·관리자 앱 전용). */
+const POLICY = {
+  price: 90000,
+  pack10: 900000,
+  reward: 45000,
+  rewardPct: 5,
+  pointUsePct: 30,
+  pointMonths: 12,
+  pointSettleDays: 7,
+  evalMin: 40,
+  evalValidDays: 30,
+  sessionMin: 60,
+  passDays: 90,
+  refundHours: 24,
+  platformFee: 20000,
+  teacherPayout: 70000,
+};
 const BRAND = {
   name: '똑똑쌤',
   kakaoId: '_RiTxmX',
   kakaoUrl: 'https://pf.kakao.com/_RiTxmX',
-  price: 90000,
-  pack10: 900000,
-  reward: 45000,
-  evalMin: 40,
-  sessionMin: 60,
+  price: POLICY.price,
+  pack10: POLICY.pack10,
+  reward: POLICY.reward,
+  evalMin: POLICY.evalMin,
+  sessionMin: POLICY.sessionMin,
   refund: '방문 24시간 전까지 100% 환불',
   customerRegions: '고양시 일산동구 · 파주시',
   teacherRegions: '고양 전체(덕양·일산서구 포함) · 파주',
@@ -2565,13 +2663,13 @@ const regionPillOf = (r) => {
   return hasBookablePartner() ? (r.pill || `${r.label} 바로 예약`) : `${r.label} · 상담 가능`;
 };
 const REGION_SHEET_LEAD = () => (hasBookablePartner()
-  ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
+  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
   : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
 const REGION_FAQ_ANSWER = () => (hasBookablePartner()
-  ? '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
+  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
   : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
 const REGION_NOTICE_BODY = () => (hasBookablePartner()
-  ? '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
+  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
   : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
 
 /* v167 — 게스트 정책 한 기준(둘러보기 게스트 · 미연결 카카오 · 완전 로그인)
@@ -2706,10 +2804,10 @@ const REGION_CENTER = {
 const PLANS = [
   { id: 'eval', passId: 'eval', name: '첫 방문 평가', badge: '무료', badgeCls: 'coral', price: 0, free: true,
     meta: '40분 · 예약 확정 후 30일 · 목표 상담', note: '휴대폰 번호 기준 1회' },
-  { id: 'once', passId: 'p1', name: '방문 재활 1회', badge: '', badgeCls: '', price: 90000, free: false,
-    meta: '60분 · 맞춤 운동 1회 · 유효기간 90일', note: '' },
-  { id: 'pack', passId: 'p10', name: '10회 이용권', badge: '45,000P 적립', badgeCls: '', price: 900000, free: false,
-    meta: '60분 × 10회 · 유효기간 90일', note: '회당 90,000원' },
+  { id: 'once', passId: 'p1', name: '방문 재활 1회', badge: '', badgeCls: '', price: POLICY.price, free: false,
+    meta: `60분 · 맞춤 운동 1회 · 유효기간 ${POLICY.passDays}일`, note: '' },
+  { id: 'pack', passId: 'p10', name: '10회 이용권', badge: `${POLICY.reward.toLocaleString('ko-KR')}P 적립`, badgeCls: '', price: POLICY.pack10, free: false,
+    meta: `60분 × 10회 · 유효기간 ${POLICY.passDays}일`, note: `회당 ${POLICY.price.toLocaleString('ko-KR')}원` },
 ];
 
 const TIMES = ['오전 9:00', '오전 10:00', '오전 11:30', '오후 1:00', '오후 2:30', '오후 4:00', '오후 5:30', '오후 7:00'];
@@ -2818,9 +2916,9 @@ const FAQ = [
   { cat: '이용방법', q: '선생님과 직접 이야기할 수 있나요?', a: '네. 예약이 확정되면 앱 안 선생님 채팅으로 담당 선생님과 직접 이야기해요. 예약 확정 전에는 카카오 채널이나 상담 탭의 전화 문의 남기기로 먼저 물어보세요. 개인 전화번호는 주고받지 않습니다.' },
   { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네, 휴대폰 번호 기준 1회 무료예요. 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
-  { cat: '지역', q: '우리 지역도 방문하나요?', a: '지금은 일산동구와 파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
+  { cat: '지역', q: '우리 지역도 방문하나요?', a: '고양시 일산동구·파주시를 서비스 지역으로 준비하고 있어요. 선생님 프로필 심사가 끝나면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
   { cat: '가격·이용권', q: '가격이 궁금해요', a: '첫 방문 평가는 무료(예약 확정 후 30일 이내), 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(회차권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
-  { cat: '가격·이용권', q: '회당 90,000원에 수수료가 포함돼 있나요?', a: '네. 회당 90,000원(VAT 포함)에는 똑똑쌤 수수료 20,000원이 포함돼 있어요. 고객이 따로 더 내는 비용은 없고, 10회 이용권도 회당 90,000원으로 같아요.' },
+  { cat: '가격·이용권', q: '방문 재활 1회 금액에는 추가 비용이 있나요?', a: '회당 90,000원(VAT 포함) 외에 고객이 따로 내는 비용은 없어요. 이동비·주차비도 0원이고, 10회 이용권도 회당 90,000원으로 같아요.' },
   { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 회차권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
@@ -2960,7 +3058,7 @@ const NOTICES = [
   { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
   { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
-  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '지금은 일산동구·파주에서 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
+  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
 
 /* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */
@@ -2972,7 +3070,7 @@ const NOTICES = [
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
-  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 회당 90,000원에는 수수료 20,000원이 포함돼 있어요.' },
+  { k: '이용 금액', v: '첫 방문 평가 무료(휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 고객이 따로 더 내는 비용은 없어요.' },
   { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 첫 방문 무료 평가는 예약 확정 후 30일 이내에 받을 수 있어요.' },
   { k: '포인트', v: '10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립해요. 포인트는 회차권 결제에 결제액의 최대 30%까지 사용할 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금 환급은 되지 않아요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
@@ -2980,7 +3078,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { POLICY, BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -4414,7 +4512,7 @@ function openPolicy(ctx) {
     ['첫 방문 무료 평가', '휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
-    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 회당 90,000원에는 수수료 20,000원이 포함돼 있어요. 이용권 유효기간은 결제일로부터 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
+    + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 고객이 따로 더 내는 비용은 없어요. 이용권 유효기간은 구매 후 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
@@ -4510,7 +4608,7 @@ function bookingCard(ctx, b, active) {
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
     + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${b.addr || ''}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${escHtml(b.addr || '')}</p>`
     + `<p style="margin-top:6px;font-size:.78rem;color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
     + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
     + '</div>';
@@ -4619,7 +4717,7 @@ function openPoints(ctx) {
     }
   });
 }
-function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } /* v214 — 따옴표까지 이스케이프(속성·텍스트 공용) */
 
 /* ---------- 로그인 (v161 — v158 auth64·signupFlow 이식: 카카오 + 휴대폰 3단계 + 약관 동의) ---------- */
 function openLogin(ctx, opts = {}) {
@@ -4639,7 +4737,7 @@ function openAccount(ctx) {
     pf.guardianName || pf.guardianPhone ? ['가족 연락처', `${pf.guardianName || ''} ${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}`.trim()] : null,
     pf.email ? ['이메일', pf.email] : null,
     ['기본 방문 주소', pf.addr || '등록 안 함'],
-  ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  ].filter(Boolean).map(([k, v]) => `<div class="row"><span class="k">${escHtml(k)}</span><span class="v">${escHtml(v)}</span></div>`).join('');
   openSheet('내 정보',
     `<div class="card rows">${rows}</div>`
     + '<button class="btn acct-btn" type="button" id="accEdit" style="margin-top:14px">내 정보 수정</button>'
@@ -4671,11 +4769,11 @@ function openProfileEdit(ctx) {
   const pf = ctx.state.profile || {};
   openSheet('내 정보 수정',
     '<p class="sheet-lead">예약할 때 이 이름·연락처·기본 방문 주소를 불러와요.</p>'
-    + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${(pf.name || u.name || '').replace(/"/g, '&quot;')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${(pf.guardianName || '').replace(/"/g, '&quot;')}"></div>`
+    + `<div class="field" id="fPfName"><label for="epName">이름</label><input id="epName" type="text" autocomplete="name" value="${escHtml(pf.name || u.name || '')}"><p class="err">이름을 2자 이상 입력해 주세요</p></div>`
+    + `<div class="field" id="fPfGuardian"><label for="epGuardianName">가족 이름 (선택)</label><input id="epGuardianName" type="text" placeholder="예) 홍보호" value="${escHtml(pf.guardianName || '')}"></div>`
     + `<div class="field" id="fPfGPhone"><label for="epGPhone">가족 연락처 (선택)</label><input id="epGPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${pf.guardianPhone ? fmtPhone(pf.guardianPhone) : ''}"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>`
-    + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${(pf.email || '').replace(/"/g, '&quot;')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
-    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${(pf.addr || '').replace(/"/g, '&quot;')}"><p class="err" id="epAddrErr">주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.</p></div>`
+    + `<div class="field" id="fPfEmail"><label for="epEmail">이메일 (선택)</label><input id="epEmail" type="email" autocomplete="email" placeholder="name@example.com" value="${escHtml(pf.email || '')}"><p class="err">이메일 형식을 확인해 주세요</p></div>`
+    + `<div class="field" id="fPfAddr"><label for="epAddr">기본 방문 주소 (선택)</label><input id="epAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" value="${escHtml(pf.addr || '')}"><p class="err" id="epAddrErr">주소를 확인해 주세요. '시·구·도로명·동·호수'까지 적어 주세요.</p></div>`
     + '<p class="mini-note" id="epAddrWarn" style="margin:-8px 0 10px" hidden></p>'
     + '<p class="notice" style="margin-bottom:14px">휴대폰 번호는 로그인 번호예요. 바꾸려면 로그아웃 후 새 번호로 인증해 주세요.</p>'
     + '<button class="btn" type="button" id="epSave">저장</button>');
@@ -4747,10 +4845,10 @@ function openAddresses(ctx) {
   if (loginBlocked(ctx, '내 주소 관리')) return;
   const pf = ctx.state.profile || {};
   const list = ctx.state.addresses || (ctx.state.addresses = []);
-  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${pf.addr}</p></div>` : '')
+  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(pf.addr)}</p></div>` : '')
     + list.map((a) => `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px" data-addr-id="${a.id}">`
-      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">${a.label || '주소'}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
-      + `<p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${a.addr}</p>`
+      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">${escHtml(a.label || '주소')}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
+      + `<p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(a.addr)}</p>`
       + `<div style="display:flex;gap:6px;margin-top:10px">${pf.addr === a.addr ? '' : `<button class="btn soft sm" type="button" data-addr-default="${a.id}">기본으로</button>`}<button class="btn line sm" type="button" data-addr-del="${a.id}">삭제</button></div></div>`).join('');
   openSheet('내 주소 관리',
     (cards || '<p class="sheet-lead">저장한 주소가 없어요. 자주 가는 방문 주소를 저장해 두면 예약할 때 바로 불러와요.</p>')
@@ -6096,13 +6194,6 @@ function reviewCardHtml(r) {
 
 function html(ctx) {
   const u = ctx.user();
-  const vd212 = store.validityDates212();
-  /* v191 — 홈 빠른 찾기 칩: 정형외과·근골격계 진입점(클릭 시 찾기 해당 결과로 바로 이동) */
-  const QUICK_FINDS = [
-    { id: 'pain', label: '어깨·무릎·허리 통증', q: '', cond: ORTHO_COND },
-    { id: 'sports', label: '스포츠·수술 후 복귀', q: '스포츠재활', cond: ORTHO_COND },
-  ];
-  const quickChips = QUICK_FINDS.map((c) => `<button class="qchip" type="button" data-act="quickfind" data-fcond="${esc(c.cond)}" data-fq="${esc(c.q)}">${icon('search', { size: 15, stroke: 2 })}${esc(c.label)}</button>`).join('');
   const reg = ctx.region(ctx.state.homeRegion);
   const reviews = ctx.serverReviews().slice(0, 3);
   /* v213 — 다음 방문 단일 소스: 기록·마이·알림함과 같은 원장(store.nextVisit213)에서 파생 · 과거·경과 건 제외 */
@@ -6113,31 +6204,27 @@ function html(ctx) {
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
-  /* v209 — 신뢰 근거(면허·보험·24시간 전 환불/평가 절차)는 삭제하지 않고 3칸 균등 압축 카드로 시각화(상태 연동 문구) */
-  const trust = trustItems().map((t) => `
-    <div role="listitem">
-      ${icon(t.icon, { size: 22, stroke: 2 })}
-      <b>${t.title}</b>
-      <span>${t.sub}</span>
-    </div>`).join('');
+  /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
+  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem">${icon(t.icon, { size: 15, stroke: 2 })}${t.title}</span>`).join('');
 
   const conds = CONDS.map((c) => `
     <button class="cond" type="button" data-act="cond" data-cond="${c.id}">
       <span class="ic">${icon(c.icon, { size: 22, stroke: 2 })}</span><b>${c.label}</b>
     </button>`).join('');
 
+  /* v214 — 심사 중 카드에는 가격 대신 '상담으로 안내'(예약 가능으로 읽히는 가격·버튼 0건) */
   const cards = recoList(ctx).map((p) => `
     <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${p.name} 상세 보기">
       <span class="ph">
         <span class="avabox" style="height:212px">${bustSVG()}</span>
-        <span class="badge">${p.status}</span>
+        ${isPartnerReviewing(p) ? '' : `<span class="badge">${p.status}</span>`}
       </span>
       <span class="txt">
         <span class="nm">${p.name}</span>
         <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
         <span class="foot">
           <span class="next"><i></i>${partnerNextLabel(p)}</span>
-          <span class="pr">${won(BRAND.price)}원<small> /회</small></span>
+          ${isPartnerReviewing(p) ? '<span class="pr pr214">상담으로 안내</span>' : `<span class="pr">${won(BRAND.price)}원<small> /회</small></span>`}
         </span>
       </span>
     </button>`).join('');
@@ -6145,7 +6232,7 @@ function html(ctx) {
   /* v167 — 심사 중 선생님만 있으면 예약·결제 대신 상담으로 자연스럽게 이어진다 */
   const bookable = ctx.hasBookable();
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
-  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '회당 90,000원에 수수료가 포함돼 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
@@ -6176,8 +6263,8 @@ function html(ctx) {
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
   /* v184 — 지역 표기 통일: 열린 지역은 '상담 가능'(찾기 칩·지역 시트와 같은 말). 교사 상태는 '프로필 심사 중' */
   const recoSub = reg.id !== 'all' && reg.status !== 'open'
-    ? `${reg.label}는 아직 예약 오픈 전이에요`
-    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '상담 가능'}`;
+    ? `${reg.label}는 아직 상담 오픈 전이에요`
+    : `${reg.id === 'paju' ? '파주' : '일산동구 · 파주'} ${bookable ? '바로 예약' : '무료 평가 상담 가능'}`;
 
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -6201,7 +6288,11 @@ function html(ctx) {
   const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
   const subCopy = bookable
     ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
-    : '면허와 경력을 검증 중인 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.';
+    : '면허와 경력 검증을 마치면 선생님이 집으로 방문해요. 지금은 첫 방문 40분 무료 평가 상담만 먼저 받고 있어요.';
+  /* v214 — 심사 중 안내는 첫 화면에서 한 번만(문구 반복 축소) */
+  const reviewNotice214 = !bookable
+    ? '<p class="hello-review214" id="homeReviewNotice214">지금은 선생님 프로필 심사 중이라 예약·결제 대신 <b>무료 평가 상담</b>만 먼저 받고 있어요.</p>'
+    : '';
 
   /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
      로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소) */
@@ -6215,27 +6306,25 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v209 — 홈 첫 화면 압축·위계: 히어로 제목(26px/1.25 2줄) + 무료 평가 가치 + 주 CTA 1개(56px 파랑) + 보조 CTA(흰 배경 1px 테두리) + 3칸 신뢰 카드.
-     긴 설명(subCopy)은 아래 '이렇게 시작해요' 섹션 부제로 내린다 -->
+  <!-- v214 — 첫 뷰포트 1목적: 핵심 가치 + 주 CTA 1개('무료 평가 상담') + 신뢰 칩 1줄 + 심사 중 안내 1회 -->
   <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
     <p class="hello-value209">첫 방문 40분 무료 평가</p>
+    ${reviewNotice214}
     <div class="hello-cta">
-      <button class="btn hello-main209" type="button" data-act="book" data-plan="eval">무료 상담으로 시작하기</button>
+      <button class="btn hello-main209" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
       <button class="btn line hello-sub209" type="button" data-act="find">선생님 둘러보기</button>
     </div>
   </div>
 
-  <div class="trust" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
-
-  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+  <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
+        <img src="${s.img}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
@@ -6256,7 +6345,7 @@ function html(ctx) {
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
     <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
-    <p style="margin-bottom:6px">${nextPlan} · ${r.addr || ''}</p>
+    <p style="margin-bottom:6px">${nextPlan} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 
@@ -6298,19 +6387,7 @@ function html(ctx) {
       <div class="steps">
         <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 45,000P를 드려요.</p></div></div>
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head">
-        <div><h3>평가에서 끝나지 않아요</h3><p>회차마다 기록이 쌓이고, 가족과 공유돼요</p></div>
-        <button class="more" type="button" data-act="records">기록 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-      </div>
-      <div class="steps">
-        <div class="step"><span class="n">평</span><div><b>평가 결과</b><p>움직임·근력·균형 상태와 목표가 첫 기록으로 남아요.</p></div></div>
-        <div class="step"><span class="n">회</span><div><b>방문 운동 일지</b><p>방문마다 한 운동과 반응을 선생님이 남겨요.</p></div></div>
-        <div class="step"><span class="n">리</span><div><b>보호자 리포트</b><p>재평가 결과와 변화를 가족이 한눈에 확인해요.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 ${won(BRAND.reward)}P를 드려요.</p></div></div>
       </div>
     </div>
 
@@ -6323,19 +6400,23 @@ function html(ctx) {
     </div>
 
     <div class="sec" id="homeFaq">
-      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>가격·환불·이용 방법을 먼저 확인해 보세요</p></div>
-        <button class="more" type="button" data-act="gofaq">상담 탭 Q&amp;A ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
-      <div class="home-faq">
-        ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-      </div>
+      <details class="home-more214" id="homeFaqMore214">
+        <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
+        <div class="home-faq">
+          ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+        </div>
+        <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+      </details>
     </div>
 
     <div class="sec">
-      <div class="cmp-card">
-        <div class="cmp-head"><h3>병원 통원 vs 똑똑쌤</h3><p>왜 집에서 할까요</p></div>
-        <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
-        ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
-      </div>
+      <details class="home-more214">
+        <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
+        <div class="cmp-card">
+          <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+          ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
+        </div>
+      </details>
     </div>
 
     <div class="sec">
@@ -6344,25 +6425,23 @@ function html(ctx) {
         <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         <div class="price-rows">
-          <button class="price-row" type="button" data-act="book" data-plan="eval">
-            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형 · 예약 확정 후 30일</span></span>
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">
+            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형</span></span>
             <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
-          <button class="price-row" type="button" data-act="book" data-plan="once">
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
             <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
           </button>
-          <button class="price-row" type="button" data-act="book" data-plan="pack">
-            <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 90,000원</span></span>
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
+            <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 ${won(BRAND.price)}원</span></span>
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
         </div>
-        <!-- v198 — 비로그인 게스트도 결제 전에 바로 보이도록 포인트 규칙·수수료 20,000원 단일 표기를 가격 카드에 항상 노출 -->
+        <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효</p>
-          <p id="homeFeeRule198"><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
-          <!-- v212 — 구매 전 가격 화면에서 이용권 만료일과 포인트 만료일을 날짜로 분리 표기 -->
-          <p id="homeValidDates212"><b>이용권 만료일</b> ${vd212.passLabel} (결제일 + 90일) · <b>포인트 만료</b> ${vd212.pointLabel} (적립일 + 12개월)</p>
+          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+          <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
         </div>
       </div>
     </div>
@@ -6371,7 +6450,7 @@ function html(ctx) {
       <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
+      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. ${bookable ? '' : '지금은 상담만 받고 있어요.'}</p>
       <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
     </div>
   </div>`;
@@ -6603,6 +6682,15 @@ function mount(el, ctx) {
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'book') {
+      /* v214 — 심사 중(bookable=false)에는 예약 화면 대신 무료 평가 상담으로 보낸다 */
+      if (!ctx.hasBookable()) {
+        const pid0 = b.dataset.plan || 'eval';
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+        ctx.state._consultKeepPlan = true;
+        ctx.go('consult');
+        ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
+        return;
+      }
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
       /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다 */
@@ -6697,35 +6785,39 @@ function card(p, ctx, twoCol, q) {
   const reviewing = isPartnerReviewing(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
   const dist = f2(ctx, p);
+  /* v214 — 접근성: 카드 루트의 role=button + 안쪽 버튼 중첩을 없엔다(div + 이름 버튼 + 찜 버튼 + 상담 버튼이 각각 독립 버튼). 심사 중 카드에는 가격을 숨긴다 */
   return `
-  <article class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
+  <div class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${p.id}" data-reviewing="${reviewing}">
     <div class="tr209 tr209-1">
-      <span class="tname209">${p.name}</span>
-      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${p.license}</span>`}
+      <button class="tnamebtn214" type="button" data-act="tcard" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
+      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${esc(p.license)}</span>`}
       <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
+    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
-    <div class="tr209 tr209-2"><span class="tmeta209">${p.fieldLabel} · ${p.areas.join(' · ')}</span></div>
+    <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
     <div class="tr209 tr209-3">
-      <span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span>
-      <span class="tchip209">${reviewing ? '상담만 가능' : '예약 가능'}</span>
+      ${reviewing ? '<span class="tprice214-none">상담으로 안내</span>' : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${p.name} 선생님 상담 문의하기">상담</button>`
-    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${p.name} 선생님 예약하기">예약</button>`}
+    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 상담 문의하기">상담</button>`
+    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
     </div>
-  </article>`;
+  </div>`;
 }
 function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
 
 /* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
    검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
+/* v214 — 선생님이 8명 미만이면 과잉 필터·정렬·2열 토글을 숨기고 깔끔한 1열 목록만 보여 준다 */
+const simpleList214 = () => PARTNERS.length < 8;
+
 function resultParts(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
+  const simple214 = simpleList214();
   const { list, primary, secondary } = filtered(ctx);
   const shown = f.showAll ? primary : primary.slice(0, 5);
   const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
@@ -6797,10 +6889,10 @@ function resultParts(ctx) {
     const secondaryBlock = secondary.length
       ? `<div class="find-secondary" id="findSecondary">`
         + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
-        + `<div class="${f.twoCol ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
+        + `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
         + '</div>'
       : '';
-    listHTML = `<div class="${f.twoCol ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !!f.twoCol, f.q)).join('')}</div>`
+    listHTML = `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
       + (primary.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${primary.length - 5}명)</button>` : '')
       + secondaryBlock;
   }
@@ -6836,6 +6928,7 @@ function html(ctx) {
   /* v211 — 찾기 필터 1줄+접힘: 분야 칩은 토글로 접어 두고, 지역 칩과 함께 한 줄에 둔다(첫 선생님 카드 상단 240px 이내) */
   const condOpen211 = !!f.condOpen;
   const condNow211 = f.cond && f.cond !== '전체' ? f.cond : '전체 분야';
+  const simple214 = simpleList214();
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -6864,25 +6957,25 @@ function html(ctx) {
     </label>
     ${suggestHtml}
     <div class="find-filterline211" id="findFilterLine211">
-      <button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
+      ${simple214 ? '' : `<button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
         ${icon('sliders', { size: 14, stroke: 2 })}<span class="fchip-t">분야 · ${esc(condNow211)}</span><span class="fchip-c">${condOpen211 ? '접기' : '펼치기'}</span>
-      </button>
+      </button>`}
       <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
     </div>
-    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>
+    ${simple214 ? '' : `<div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>`}
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools">
       <span class="result-count" id="findCount">${R.countHTML}</span>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
-      <button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
+      ${simple214 ? '' : `<button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
       <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
-      <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
+      <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>`}
     </div>
     <div id="findResults">${listHTML}</div>
     ${topNotice}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
-      ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
-      : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+      ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다.'
+      : '지금은 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
   </div>`;
 }
 
@@ -6923,7 +7016,8 @@ function applyQueryNow(host, ctx) {
 
 function mount(el, ctx) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
-  const q = el.querySelector('#findQ');
+  const q0 = el.querySelector('#findQ');
+  const q = q0;
   if (q) {
     q.addEventListener('input', () => {
       ctx.state.find.q = q.value;
@@ -7073,11 +7167,7 @@ function mount(el, ctx) {
     }
   });
 
-  el.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const c = e.target.closest('.tcard');
-    if (c) { e.preventDefault(); c.click(); }
-  });
+  /* v214 — 카드 루트가 더 이상 role=button 이 아니므로 키보드 처리도 이름 버튼(button) 기본 동작을 그대로 쓴다 */
 }
 
 return { title, distanceKm, matchesCond, filtered, html, mount };
@@ -7118,6 +7208,7 @@ function html(ctx, id) {
   const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
   const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
   const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
+  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 심사 중 비노출 */
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -7126,33 +7217,36 @@ function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <div class="detail-photo">
-    <span class="avabox">${bustSVG()}</span>
-    <span class="shade" aria-hidden="true"></span>
-    <div class="cap">
-      <span class="badge">${p.license} · ${p.status}</span>
-      <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? `면허 확인 후 공개 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
+  <section class="detail-head214" aria-label="선생님 기본 정보">
+    <span class="avabox ava214">${bustSVG()}</span>
+    <div class="dh-body">
+      <span class="badge">${esc(p.license)} · ${esc(p.status)}</span>
+      <h2>${esc(p.name)}</h2>
+      <p>${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
     </div>
-  </div>
+  </section>
 
-  <div class="stat-row">
-    <div><b>무료</b><span>첫 방문 평가</span></div>
-    <div><b>${won(BRAND.price)}원</b><span>회당 60분</span></div>
-    <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
+  <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
+    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${reviewing ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 · 예약 · 결제'}</span></div>
+    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${reviewing ? '예약·결제 — 프로필 심사 완료 후 열려요' : '없어요 — 지금 바로 예약할 수 있어요'}</span></div>
+  </section>
+
+  <div class="stat-line214">
+    <span><b>무료</b> 첫 방문 평가 40분</span>
+    ${reviewing ? '<span>이용 금액은 공개 후 안내</span>' : `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>`}
   </div>
 
   ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
 
   <div class="pad">
-    <div class="sec" style="margin-top:30px">
+    <div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
       <p class="detail-intro">${intro}</p>
-      <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+      ${reviewing ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
       <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
     </div>
 
-    <div class="sec">
+    ${reviewing ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
@@ -7160,7 +7254,7 @@ function html(ctx, id) {
         ${credRow('users', '임상 경력', verifyCareer)}
         ${credRow('file', '전문 교육 이수', verifyEdu)}
       </div>
-    </div>
+    </div>`}
 
     <div class="sec">
       <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
@@ -7180,13 +7274,12 @@ function html(ctx, id) {
         ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
-        ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
+        ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립일로부터 12개월 유효')}
-        ${row('수수료', '회당 90,000원 (수수료 20,000원 포함)')}
+        ${row('포인트', '회차권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
         ${row('취소·환불', REFUND_FULL)}
       </div>
-      <p class="notice" id="detailRegionNotice" style="margin-top:10px">일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.</p>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
     </div>
 
     <div class="sec" id="detailRecoverySec">
@@ -7207,15 +7300,6 @@ function html(ctx, id) {
         ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
         ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
         ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
-      </div>
-    </div>
-
-    <div class="sec" id="detailCheck209">
-      <div class="sec-head"><div><h3>상담에서 확인할 것</h3><p>상담에서 세 가지만 먼저 확인해요</p></div></div>
-      <div class="card check209">
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>방문 가능 지역</b><span>${DETAIL_REGION} 방문이 가능한지 먼저 확인해요</span></div></div>
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>수술 시기</b><span>수술·시술 시기와 지금 상태를 여쭤봐요</span></div></div>
-        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>통증 부위</b><span>통증이 있는 부위와 불편한 동작을 여쭤봐요</span></div></div>
       </div>
     </div>
 
@@ -7315,6 +7399,9 @@ const store = __imp('core/store');
 const pay = __imp('core/pay');
 const { digits } = __imp('core/auth');
 const title = '예약하기 — 똑똑쌤';
+
+/* v214 — 입력값을 innerHTML 로 다시 그릴 때는 항상 이스케이프한다(저장형 XSS 방지) */
+const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
 const planOf = (id) => PLANS.find((p) => p.id === id) || PLANS[0];
@@ -7456,7 +7543,7 @@ function sumRowsHTML(plan, coupon) {
   /* v212 — 이용권 만료일(결제일+90일)과 포인트 만료(적립일+12개월)를 날짜로 분리 표기 */
   const vd212 = store.validityDates212();
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? '<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+45,000P</b></div>' : '')
+    + (plan.id === 'pack' ? `<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+${won(BRAND.reward)}P</b></div>` : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
     + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
@@ -7490,7 +7577,7 @@ function payReturnHTML(ctx) {
   const title = r.type === 'timeout' ? '결제가 아직 확인되지 않았어요.' : (r.type === 'mismatch' ? '결제 금액을 확인하지 못해 확정하지 않았어요.' : '결제를 마치지 못했어요.');
   return `<div class="card" id="payReturnBox" role="alert" style="margin-bottom:12px;border:1px solid #F3C9C9;background:#FFF7F7">`
     + `<b style="color:#B42318">${title}</b>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${r.message || ''}${r.orderId ? `<br>주문번호 ${r.orderId}` : ''}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${escA(r.message || '')}${r.orderId ? `<br>주문번호 ${escA(r.orderId)}` : ''}</p>`
     + '<p style="margin-top:6px;font-size:.82rem;color:var(--sub)">금액이 청구되지 않았거나 자동으로 취소돼요. 다시 시도하거나 고객센터로 문의해 주세요.</p></div>';
 }
 
@@ -7520,41 +7607,24 @@ function ctaHTML(ctx) {
     + `<button class="btn" type="button" id="bookNext" aria-disabled="${canSubmit ? 'false' : 'true'}" ${keep}>${busy ? '처리 중…' : label}</button>`;
 }
 
-/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking 으로 들어와도 막힌다)
-   v189 — P6: 예약 화면 구조(달력·시간 칩)는 그대로 두고 모두 비활성 + 배너 '심사 완료 후 예약이 열려요'(몰래 상담 리다이렉트 없음) */
-function blockedCalHTML(b) {
-  const ym = calYmOfBooking(b);
-  const y = Number(ym.slice(0, 4));
-  const m = Number(ym.slice(5, 7)) - 1;
-  return monthCalendarHTML({
-    y, m, today: store.isoToday(), selected: '', ns: 'book', id: 'bookMcal', titleId: 'bookCalTitle', ariaLabel: '예약 날짜 월간 달력(심사 중 비활성)', legend: CAL_LEGEND,
-    cellOf: (iso, d) => ({
-      disabled: true, cls: 'is-off', state: 'off', holiday: holidayNameOf(iso) || '',
-      dots: [], tag: holidayNameOf(iso) ? '공휴일' : '', tagCls: holidayNameOf(iso) ? 'is-hol' : 'is-tag-off',
-      aria: `${d.getMonth() + 1}월 ${d.getDate()}일 ${DAY_KO[d.getDay()]}요일 · 심사 완료 후 예약 가능`,
-    }),
-  });
-}
+/* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking/A 로 들어와도 막힌다)
+   v214 — 죽은 달력·시간칩을 통째로 렌더하던 화면을 깔끔한 상담 전환 화면 1장으로 바꾼다(예약 가능으로 읽히는 UI 0건) */
 function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">예약하기</span>
+    <span class="ttl">무료 평가 상담</span>
   </div>
   <div class="pad" style="padding-top:8px">
-    <div class="card" id="bookingBlocked" role="alert" style="padding:20px 18px;border:1px solid var(--amber-bg);background:var(--amber-bg)">
-      <span class="badge" style="background:var(--amber-ink);color:#fff">${p.status}</span>
-      <h3 style="margin:10px 0 6px;font-size:1.06rem;font-weight:800;color:var(--navy);line-height:1.45;word-break:keep-all">심사 완료 후 예약이 열려요</h3>
-      <p style="margin:0 0 14px;font-size:.86rem;line-height:1.65;color:var(--sub);word-break:keep-all">${ctx.teacherTopic(p)} 서류·경력 검증과 보험 가입 준비 중이라 지금은 날짜·시간 선택과 예약·결제를 받지 않아요. 상담으로 문의해 주시면 심사 완료 후 우선 안내해 드려요.</p>
-      <button class="btn" type="button" data-act="consult" style="width:100%">상담 문의하기</button>
-      <button class="btn line" type="button" data-act="find" style="width:100%;margin-top:8px">선생님 찾기로 돌아가기</button>
-    </div>
-    <div class="book-card is-cal" aria-disabled="true">
-      <h3>날짜와 시간</h3>
-      <p class="hint">심사 완료 후 예약이 열려요. 날짜와 시간은 심사가 끝나면 고를 수 있어요.</p>
-      <div id="dateRow" role="group" aria-label="날짜 선택" aria-disabled="true">${blockedCalHTML(ctx.state.booking)}<p class="mcal-picked" id="bookCalPicked">심사 완료 후 날짜를 고를 수 있어요</p></div>
-      <div class="time-grid" id="timeGrid" role="group" aria-label="시간 선택" aria-disabled="true">${TIMES.map((tm) => `<button class="time-pick" type="button" disabled aria-disabled="true">${tm}</button>`).join('')}</div>
-    </div>
+    <section class="card consult-turn214" id="bookingBlocked" role="note">
+      <span class="badge consult-turn-badge214">${escA(p.status)}</span>
+      <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
+      <p>프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.</p>
+      <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      <button class="btn line" type="button" data-act="consult">전화 문의 남기기</button>
+      <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
+      <p class="consult-sla214">영업일 1일 이내에 답변드려요</p>
+    </section>
   </div>`;
 }
 
@@ -7591,15 +7661,15 @@ function html(ctx) {
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
         <div class="field" id="fName"><label for="inName">이름</label>
-          <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${b.name}">
+          <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="name" value="${escA(b.name)}">
           <p class="err">이름을 입력해 주세요</p></div>
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
-          <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${b.phone}">
+          <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${escA(b.phone)}">
           <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
         <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
-          <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${b.addr}">
+          <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${escA(b.addr)}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
-        ${saved.length ? `<div class="chips inline" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${a.addr.replace(/"/g, '&quot;')}" aria-pressed="${b.addr === a.addr}">${a.label}</button>`).join('')}</div>` : ''}
+        ${saved.length ? `<div class="chips inline" style="margin:0 0 14px" role="group" aria-label="저장한 주소">${saved.map((a) => `<button class="chip" type="button" data-addr-pick="${escA(a.addr)}" aria-pressed="${b.addr === a.addr}">${escA(a.label)}</button>`).join('')}</div>` : ''}
         <div style="display:flex;gap:6px;margin:-4px 0 14px">
           <button class="btn soft sm" type="button" data-act="addrSearch">주소 검색</button>
           <button class="btn line sm" type="button" data-act="addrNow">현재 위치로 찾기</button>
@@ -7607,7 +7677,7 @@ function html(ctx) {
         <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
           <div class="chips inline" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
         <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
-          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${b.memo}</textarea></div>
+          <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${escA(b.memo)}</textarea></div>
       </div>
       <div class="book-card">
         <h3>안심 옵션 <span class="badge gray">선택</span></h3>
@@ -7630,7 +7700,7 @@ function html(ctx) {
       <div class="book-card">
         <h3>결제 금액</h3>
         <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
         <div class="chips inline" role="group" aria-label="쿠폰 선택">
           ${couponChipsHTML(ctx, b, plan)}
         </div>
@@ -7655,17 +7725,17 @@ function html(ctx) {
       <div class="teacher-mini">
         <span class="avabox" style="width:56px;height:68px;border-radius:14px;flex:none">${bustSVG()}</span>
         <div class="body">
-          <b data-bk-partner>${p.name} · ${p.license}</b>
-          <span data-bk-meta>${p.fieldLabel} · ${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</span>
+          <b data-bk-partner>${escA(p.name)} · ${escA(p.license)}</b>
+          <span data-bk-meta>${escA(p.fieldLabel)} · ${escA(p.areas.join(' · '))} · ${daysLabel(p.days)} 가능</span>
         </div>
         <button class="chg" type="button" data-act="change">변경</button>
       </div>
     </div>
     <div class="book-card">
       <h3>무엇을 예약할까요?</h3>
-      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 90,000원으로 자동 전환됩니다.</p>
+      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
-      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립일로부터 12개월 유효<br><b>수수료</b> 회당 90,000원 (수수료 20,000원 포함)</p>
+      <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>
     <div class="book-card is-cal">
       <h3>날짜와 시간</h3>
@@ -7723,7 +7793,7 @@ function submitEval(ctx, b) {
     ctx.state._payBusy = false;
     const c = (err && err.code) || '';
     if (c === 'free_eval_used') {
-      ctx.toast('이 번호로는 무료 평가를 이미 사용했어요. 1회권 90,000원으로 바뀌었어요');
+      ctx.toast(`이 번호로는 무료 평가를 이미 사용했어요. 1회권 ${won(BRAND.price)}원으로 바뀌었어요`);
       b.product = 'once';
       ctx.rerender();
       return;
@@ -7739,7 +7809,7 @@ function submitEval(ctx, b) {
 function submitPay(ctx, b) {
   const plan = planOf(b.product);
   if (!pay.payAllowedPass(plan.passId)) {
-    ctx.toast('지금은 1회권(90,000원)과 10회권(900,000원)만 결제할 수 있어요');
+    ctx.toast(`지금은 1회권(${won(BRAND.price)}원)과 10회권(${won(BRAND.pack10)}원)만 결제할 수 있어요`);
     return Promise.resolve();
   }
   const orderId = store.genOrderId(ctx.state.bookings);
@@ -8307,7 +8377,8 @@ function html(ctx) {
     /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, ''));
   /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
   const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
-  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
+  /* v214 — '추가 정보 입력(선택)' 은 어떤 경로(홈 CTA·맥락·검색어)로 들어와도 기본 접힘. 사용자가 펼친 경우에만 연다 */
+  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : false;
   /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
   const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
 
@@ -8433,10 +8504,10 @@ function html(ctx) {
         <span class="ipt-sw" aria-hidden="true"><i></i></span>
       </button>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
+        <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${escA(c.name)}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
       <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
-        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
+        <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${escA(c.phone)}">
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
@@ -8453,7 +8524,7 @@ function html(ctx) {
               <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
               <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
             </div>` : ''}
-            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea></div>
+            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${escA(c.body)}</textarea></div>
           ${optionalBlock}
         </div>
       </details>
@@ -8473,7 +8544,7 @@ function html(ctx) {
       <div class="inq-done">
         <div class="mark">${icon('check-lg', { size: 30, stroke: 2.6 })}</div>
         <h3>문의를 남겼어요</h3>
-        <p>${c.type}${teacher ? ` · ${teacher.name} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${c.lastId}` : ''}</p>
+        <p>${escA(c.type)}${teacher ? ` · ${escA(teacher.name)} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${escA(c.lastId)}` : ''}</p>
         <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오로 바로 문의하기</a>
         <button class="btn line" type="button" data-act="inqAgain" style="margin-top:9px">문의 내용 수정하기</button>
       </div>
@@ -8499,7 +8570,8 @@ function html(ctx) {
   <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
     <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
     <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
-    <p class="consult-hero-note211">가장 빠른 문의 · 공식 채널 ${BRAND.kakaoId} · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+    <p class="consult-hero-note211">가장 빠른 문의 · 공식 카카오톡 채널 · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+    <p class="consult-sla214" id="consultSla214">영업일 1일 이내에 답변드려요 · 전화 문의는 확인 후 직접 연락드려요</p>
   </section>
 
   <div class="chat-sec">
@@ -8514,19 +8586,21 @@ function html(ctx) {
       ${done}
     </div>
     <div class="sec" id="faq">
-      <div class="sec-head"><div><h3>자주 묻는 질문</h3><p>궁금한 내용을 검색해 보세요</p></div></div>
-      <label class="search">${icon('search', { size: 20, stroke: 2 })}
-        <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
-      </label>
-      <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
-      <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
-      <div class="faq" id="faqList">
-        ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
-        <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
-      </div>
-      <div style="display:grid;gap:8px;margin-top:14px">
-        ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
-      </div>
+      <details class="faq-all214" id="faqAll214">
+        <summary><span><b>자주 묻는 질문</b><small>${FAQ.length}개 · 검색해서 찾아보세요</small></span><em>펼치기 +</em></summary>
+        <label class="search" style="margin-top:10px">${icon('search', { size: 20, stroke: 2 })}
+          <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
+        </label>
+        <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
+        <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
+        <div class="faq" id="faqList">
+          ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+          <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:14px">
+          ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
+        </div>
+      </details>
     </div>
   </div>`;
 }
@@ -9793,8 +9867,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v213';
-  } catch (_) { return 'v213'; }
+    return (m && m.getAttribute('content')) || 'v214';
+  } catch (_) { return 'v214'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -9833,7 +9907,7 @@ function html(ctx) {
     ? `<div class="next-card">
         <p class="eyebrow">다음 방문</p>
         <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(p)} 방문해요</h3>
-        <p>${plan.name} · ${r.addr}</p>
+        <p>${plan.name} · ${esc(r.addr)}</p>
         <p style="margin-top:-6px"><span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}" data-status-pill="${r.status}"><i></i>${STATUS_KO[r.status] || st.label}</span></p>
         <div class="btns">
           <button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 17, stroke: 2 })}선생님 채팅</button>
@@ -9855,7 +9929,7 @@ function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${u.name}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
+          <div><h2>${esc(u.name)}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
@@ -11271,10 +11345,12 @@ const ctx = {
     const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
     const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
     if (!target) {
-      /* v184 — 심사 중에는 상담 화면으로 몰래 넘기지 않고 예약 화면에서 '반응 없음(비활성) + 안내 배너'로 보여준다 */
+      /* v214 — 심사 중(bookable=false)에는 죽은 예약 달력 대신 무료 평가 상담 전환 화면으로 보낸다(맥락 없는 선생님 A 기본값 제거) */
       const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.booking = { ...state.booking, partnerId: (PARTNERS[0] && PARTNERS[0].id) || 'A', product: pid, step: 1, dateIso: '', time: null, agree: false };
-      ctx.go('booking');
+      state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+      state._consultKeepPlan = true;
+      ctx.go('consult');
+      ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
       return false;
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
@@ -11477,8 +11553,11 @@ function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
   const path = raw.split('?')[0];
   const parts = path.split('/').filter(Boolean);
-  const name = SCREENS[parts[0]] ? parts[0] : 'home';
-  return { name, param: parts[1] ? decodeURIComponent(parts[1]) : null, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
+  let name = SCREENS[parts[0]] ? parts[0] : 'home';
+  let param = parts[1] ? decodeURIComponent(parts[1]) : null;
+  /* v214 — 맥락 없는 #/booking 딥링크는 '파트너 선생님 A' 기본값을 만들지 않고 선생님 목록으로 돌려보낸다 */
+  if (name === 'booking' && !param) { name = 'find'; param = null; }
+  return { name, param, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
 }
 
 function render() {
@@ -11513,6 +11592,10 @@ function render() {
   if (badHash) {
     try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (_) {}
     setTimeout(() => { try { ctx.toast(badHash); } catch (_) {} }, 40);
+  }
+  /* v214 — 맥락 없는 #/booking 딥링크는 선생님 목록(#/find)으로 주소를 바꿔 돌려보낸다 */
+  if (rawParts0[0] === 'booking' && !rawParts0[1]) {
+    try { history.replaceState(null, '', location.pathname + location.search + '#/find'); } catch (_) {}
   }
   const { name, param, sub } = parseHash();
   const mod = SCREENS[name];
@@ -11913,7 +11996,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v213',
+  version: 'v214',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
