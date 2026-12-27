@@ -4477,8 +4477,9 @@ async def main():
 
             # ══ 32. v212 — 뮤즈 17:00 검증(id 739) 전수 + 18:00(id 742) 추가 4건 ══
             v212errs = []
-            kst_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
-            pass_exp = (kst_now + datetime.timedelta(days=90)).strftime('%Y.%m.%d')
+            from datetime import datetime as _dt212, timezone as _tz212, timedelta as _td212
+            kst_now = _dt212.now(_tz212(_td212(hours=9))).date()
+            pass_exp = (kst_now + _td212(days=90)).strftime('%Y.%m.%d')
             pm = kst_now.month + 12
             py = kst_now.year + (pm - 1) // 12
             pm = (pm - 1) % 12 + 1
