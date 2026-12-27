@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v208">
+<meta name="app-version" content="v209">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
 .d3-rule198{margin:8px 2px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--v7x-line,#E7EBF1);background:#fff;font-size:calc(12.5px * var(--fs-scale));line-height:1.55;font-weight:600;color:var(--ink-2,#525D6D);word-break:keep-all}
@@ -574,6 +574,8 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
   'use strict';
   window.__TT_DEVTOOLS__ = true;
   window.__TT_DEMO156__ = true;
+  /* v209 — 데모 전용 '예시 시연' 라벨을 CSS 로 켜기 위한 표식 */
+  try { document.documentElement.classList.add('is-demo156'); } catch (e) {}
   var INITIAL_HASH156 = String(location.hash || '');
   var W = window, blockedLog = [];
   function isExternal(u) {
@@ -1953,7 +1955,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       <div class="mp-brand101">
         <img src="assets/logo-180.png" alt="" decoding="async">
         <b>똑똑쌤</b>
-        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v208</span>
+        <span id="mpVer121">재활 선생님이 집으로 · 똑똑쌤 v209</span>
       </div>
       
       <nav class="mp97-links mp100-links" aria-label="공지사항·이용 가이드·자주 묻는 질문·약관">
@@ -1967,7 +1969,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       </nav>
       </div>
       </div>
-      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v208</p>
+      <p class="mp-ver187" id="mpVerBottom187" style="margin:14px 0 4px;text-align:center;font-size:.6875rem;font-weight:600;letter-spacing:.02em;color:var(--ink-faint,#A6B0C0)">v209</p>
     </section>
 
     
@@ -2915,7 +2917,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
       
       <section class="sec mt-16 s88-off" id="adminCs87" aria-label="고객센터 운영">
         <div class="sec-head mb-10">
-          <div><h2 class="sec-title">고객센터</h2><p class="sec-sub">접수된 상담·후기와 알림톡 문안을 한곳에서 봐요. 실제 문자·알림톡 발송은 하지 않아요.</p></div>
+          <div><h2 class="sec-title">고객센터 <span class="ex209" id="adminCsEx209">예시 시연</span></h2><p class="sec-sub">접수된 상담·후기와 알림톡 문안을 한곳에서 봐요. 실제 문자·알림톡 발송은 하지 않아요.</p></div>
         </div>
         <div class="segmented seg82" id="adminCsSeg87" role="tablist" aria-label="고객센터 구역">
           <button class="chip is-on" type="button" data-cseg87="cs" role="tab" aria-selected="true">상담<b class="cs91-n" id="adminCsCnt91" hidden></b></button>
@@ -2955,14 +2957,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <section class="sec mt-20" id="adminMetricsSec" aria-label="운영 지표 대시보드">
                 <div class="sec-head mb-10">
                   <div>
-                    <h2 class="sec-title">운영 지표</h2>
+                    <h2 class="sec-title">운영 지표 <span class="ex209" id="adminMetricsEx209">예시 시연</span></h2>
                     <p class="sec-sub" id="adminMetricsSub">예약 진행 단계·매출/마진·지역 수요 공급 갭·매칭 대기 시간을 한 번에 봐요.</p>
                   </div>
 
                 </div>
                 <div class="chips" id="adminMetricsPeriods" role="tablist" aria-label="지표 기간 필터" style="flex-wrap:wrap;overflow:visible;padding-top:4px"></div>
                 <div class="settle mt-10" id="adminMetricsKpiCard">
-                  <div class="settle-top"><span>핵심 지표</span><b id="adminMetricsKpiCaption">-</b></div>
+                  <div class="settle-top"><span>핵심 지표 <span class="ex209" id="adminKpiEx209">예시 시연</span></span><b id="adminMetricsKpiCaption">-</b></div>
                   <div class="settle-grid" id="adminMetricsKpis"></div>
                 </div>
                 <div class="admin-card mt-10" id="adminMetricsFunnel" aria-label="예약 진행 단계">
@@ -3135,6 +3137,14 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 .d3-visit.is-wait208 span{font-size:calc(11.5px * var(--fs-scale,1));font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all}
 /* ④ 데모 홈 라벨+값 경계 CSS 여백(템플릿 공백과 함께) */
 .d3-rule198 b{display:inline-block;margin-right:4px}
+</style>
+        <style id="v209Style">
+/* v209 — 데모 관리자 지표 제목 옆 '예시 시연' 라벨 보강 (demo.html 가드가 html.is-demo156 을 붙인다) */
+.ex209{display:none;align-items:center;height:24px;padding:0 9px;margin-left:8px;border-radius:999px;background:#FFF4E0;border:1.5px solid #E3A53A;color:#8A5A00;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;line-height:1}
+.is-demo156 .ex209{display:inline-flex}
+.is-demo156 .sec-title .ex209{transform:translateY(-1px)}
+.is-demo156 .settle-top .ex209{font-size:12px;line-height:1;color:#8A5A00}
+.ex209[hidden]{display:none}
 </style>
         <section class="sec mt-20" id="adminVerifySec" aria-label="심사 대기">
                 <div class="sec-head mb-10">
@@ -5478,7 +5488,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v208 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v209 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5739,7 +5749,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v208', updatedAt: '2026-12-27', visitMinutes: 60,
+      version: 'v209', updatedAt: '2026-12-27', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5826,7 +5836,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v208'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v209'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -19805,7 +19815,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v208';
+  var SEED_VERSION186 = 'v209';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -21946,7 +21956,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   var seedV204Migrated = { applied: false, restored: 0, fixedName: 0 };
   try { seedV204Migrated = migrateSeedPartnerV204(partner); } catch (eMig204) {}
   try { window.__ttSeed204 = seedV204Migrated; } catch (eMig204w) {}
-  try { window.__ttSeed200 = { version: 'v208', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
+  try { window.__ttSeed200 = { version: 'v209', addedJournals: seedV200Migrated.addedJournals, fixedPain: seedV200Migrated.fixedPain }; } catch (eMig200w) {}
   try { if (fixMaskedPatientNames196(partner)) window.__ttFixMasked196 = true; } catch (eFM196) {}
   /* v199 — 기존 localStorage 시드 선생님(app-me·park)에 정산 계좌가 없으면 새 시드와 같은 계좌를 1회 등록해 지급완료 내역과 모순을 없앤다 */
   var seedBankMigrated199 = false;
@@ -21960,7 +21970,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
   } catch (eB199) {}
   try { window.__ttBankSeed199 = { seeded: true, migrated: seedBankMigrated199, bank: (partner && partner.pay && partner.pay.bank) ? partner.pay.bank.bank : '' }; } catch (eBw199) {}
   try { window.__ttSeed194 = seedPartnerMigrated194; } catch (eMig194w) {}
-  try { window.__ttSeed195 = { version: 'v208', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
+  try { window.__ttSeed195 = { version: 'v209', reseeded: seedReseeded195, legacy: seedReseeded195 }; } catch (eMig195w) {}
   try { window.__ttGetPartner82 = function () { return partner; }; } catch (e) {}
   savePartner();
 
@@ -44385,7 +44395,7 @@ html[data-textsize="xl"] .jr190-svg text{font-size:9.2px}
         if (mpVer) mpVer.textContent = '재활 선생님이 집으로 · 똑똑쌤 ' + ((verMeta && verMeta.getAttribute('content')) || 'v121');
         /* v186 — 마이 화면 하단 작은 버전 표기(메타 버전에서 자동 갱신) */
         var mpVerB = document.getElementById('mpVerBottom187');
-        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v208';
+        if (mpVerB) mpVerB.textContent = (verMeta && verMeta.getAttribute('content')) || 'v209';
       } catch (e) {}
       try { toucApplyAll(document); } catch (e) {} 
       try { glueTitleDots(document); } catch (e) {} 
