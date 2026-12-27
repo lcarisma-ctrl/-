@@ -1088,3 +1088,39 @@ html[data-font-scale="lg"] .toast.is-show,
 html[data-font-scale="lg"] .app[data-screen="my"] .toast.show,
 html[data-font-scale="lg"] .app[data-screen="my"] .toast.is-show{transform:translate(-50%,0)}
 html[data-font-scale="md"] .toast{max-width:calc(100% - 32px)}
+
+/* v211 — 찾기 필터 1줄+접힘: 분야 토글 + 지역 칩 한 줄 가로 스크롤 · 첫 선생님 카드 상단 240px 이내 · 아주 크게 이름/분야 2줄 허용 */
+.find-filterline211{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.find-filterline211 .chips.region-chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:4px 2px;margin:0;gap:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
+.find-filterline211 .chips.region-chips::-webkit-scrollbar{display:none}
+.find-filterline211 .chips.region-chips .chip{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:0 12px;font-size:min(.8438rem,15px)}
+.fchip211{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:min(.8125rem,15px);font-weight:700;white-space:nowrap}
+.fchip211.is-on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-d)}
+.fchip211.is-open{border-color:var(--blue);color:var(--blue-d)}
+.fchip211 svg{width:14px;height:14px}
+.fchip211 .fchip-c{font-size:.68rem;font-weight:700;color:var(--blue-d)}
+.chips.cond-chips{padding:6px 2px 2px;margin:2px 0 0}
+.chips.cond-chips[hidden]{display:none}
+.screen[data-screen="find"] .find-tools{margin:6px 0 2px}
+.screen[data-screen="find"] .pad{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
+html[data-font-scale="lg"] .tcard209 .tname209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-font-scale="lg"] .tcard209 .tmeta209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* v211 — 상담 상단 CTA: 주 1개(카카오톡으로 상담하기 · 노랑) + 보조 1개(전화 문의 남기기) · 문의 폼 접힘 버튼 */
+.consult-hero211{margin:14px 20px 0;display:grid;gap:8px}
+.consult-hero211 .btn{min-height:52px;border-radius:16px;font-size:min(.9688rem,19px);font-weight:800;padding:13px 16px;line-height:1.3;word-break:keep-all}
+.consult-hero211 .consult-kakao211{background:#FEE500;color:#191919}
+.consult-hero211 .consult-kakao211:active{background:#F5DC00}
+.consult-hero211 .consult-kakao211 svg{width:20px;height:20px}
+.consult-hero211 .consult-phone211{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700;min-height:48px}
+.consult-hero-note211{margin:2px 4px 0;font-size:.78rem;line-height:1.55;color:var(--sub);text-align:center;word-break:keep-all}
+.consult-hero-note211 .tel-link{font-weight:800}
+.inq-open211{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px 16px;min-height:56px;margin:0 0 12px;box-shadow:var(--shadow)}
+.inq-open211 .io-t{flex:1;min-width:0}
+.inq-open211 .io-t b{display:block;font-size:.95rem;font-weight:800;color:var(--navy);line-height:1.35}
+.inq-open211 .io-t small{display:block;margin-top:2px;font-size:.78125rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.inq-open211 .io-c{flex:none;font-size:.78125rem;font-weight:800;color:var(--blue-d);white-space:nowrap}
+html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
+/* v211 — 상담 문의 폼으로 이동할 때 고정 상단바(60px) 아래에 오도록 */
+.screen[data-screen="consult"] #inqFormWrap,
+.screen[data-screen="consult"] #inquiry,
+.screen[data-screen="consult"] #faq{scroll-margin-top:70px}

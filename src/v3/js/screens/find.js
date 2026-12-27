@@ -214,6 +214,9 @@ export function html(ctx) {
     .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
+  /* v211 — 찾기 필터 1줄+접힘: 분야 칩은 토글로 접어 두고, 지역 칩과 함께 한 줄에 둔다(첫 선생님 카드 상단 240px 이내) */
+  const condOpen211 = !!f.condOpen;
+  const condNow211 = f.cond && f.cond !== '전체' ? f.cond : '전체 분야';
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -241,11 +244,14 @@ export function html(ctx) {
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
-    <div style="height:14px"></div>
-    <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택" style="margin-top:2px">${condChips}</div>
+    <div class="find-filterline211" id="findFilterLine211">
+      <button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
+        ${icon('sliders', { size: 14, stroke: 2 })}<span class="fchip-t">분야 · ${esc(condNow211)}</span><span class="fchip-c">${condOpen211 ? '접기' : '펼치기'}</span>
+      </button>
+      <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
+    </div>
+    <div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
-    ${topNotice}
     <div class="find-tools">
       <span class="result-count" id="findCount">${R.countHTML}</span>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
@@ -254,6 +260,7 @@ export function html(ctx) {
       <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>
     </div>
     <div id="findResults">${listHTML}</div>
+    ${topNotice}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '일산동구·파주는 바로 예약할 수 있어요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다. 선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.'
       : '일산동구·파주 상담 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
@@ -341,6 +348,7 @@ export function mount(el, ctx) {
     if (act) {
       const a = act.dataset.act;
       if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
+      else if (a === 'condtoggle') { ctx.state.find.condOpen = !ctx.state.find.condOpen; ctx.rerender(); }
       else if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
@@ -397,7 +405,7 @@ export function mount(el, ctx) {
         ctx.state.consult.planId = '';
         ctx.state._consultKeepTeacher = true;
         ctx.save();
-        ctx.go('consult', { push: true, anchor: 'inquiry' });
+        ctx.go('consult', { push: true });
       } else if (a === 'tbook') {
         ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'tcard') {
@@ -405,7 +413,7 @@ export function mount(el, ctx) {
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
         ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'toconsult') {
-        ctx.go('consult', { anchor: 'inquiry' });
+        ctx.go('consult');
       }
       return;
     }
@@ -434,6 +442,7 @@ export function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
+        ctx.state.find.condOpen = false;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';

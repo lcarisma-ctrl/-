@@ -49,6 +49,8 @@ export function html(ctx) {
   /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
   const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
   const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
+  /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
+  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -81,10 +83,6 @@ export function html(ctx) {
     : (requested
       ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
       : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
-      <div class="lk-btns">
-        <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 18, stroke: 2 })}카카오톡 채널 상담</a>
-        <button class="btn soft" type="button" data-act="toInquiry">${icon('file', { size: 18, stroke: 2 })}전화 문의 남기기</button>
-      </div>
     </div>`;
   }
 
@@ -156,8 +154,13 @@ export function html(ctx) {
         </button>
       </div>` : '';
 
+  const formOpenBtn211 = `<button class="inq-open211" type="button" id="inqOpen211" data-act="openform" aria-expanded="${formOpen211 ? 'true' : 'false'}" aria-controls="inqFormWrap">
+      <span class="io-t"><b>전화 문의 남기기</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
+      <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
+    </button>`;
   const form = `
-    <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
+    ${formOpenBtn211}
+    <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
@@ -233,24 +236,16 @@ export function html(ctx) {
   </div>
 
   ${reviewNotice}
+  <!-- v211 — 상단 상담 CTA 위계: 주 CTA 1개(카카오톡으로 상담하기) + 보조 1개(전화 문의 남기기) -->
+  <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
+    <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
+    <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
+    <p class="consult-hero-note211">가장 빠른 문의 · 공식 채널 ${BRAND.kakaoId} · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+  </section>
+
   <div class="chat-sec">
     <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
     ${chatBlock}
-  </div>
-
-  <div class="sec-head consult-sec" style="margin:34px 20px 0"><div><h3>고객센터</h3><p>가격·결제·환불·예약 문의는 이곳으로</p></div></div>
-  <a class="kakao-card" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="margin-top:14px">
-    <p class="k-eyebrow">가장 빠른 문의</p>
-    <h2>대부분의 문의는<br>카톡으로 해결돼요</h2>
-    <p>가격·지역·방문 가능 여부, 어떤 재활이 맞는지까지 편하게 물어보세요. 선생님이 여럿이어도 고객센터 문의 창구는 이곳 하나로 모입니다.</p>
-    <span class="k-btn">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의하기</span>
-    <p style="margin:10px 0 0;font-size:.75rem;font-weight:700;color:#4D4300;text-align:center">공식 채널 ${BRAND.kakaoId}</p>
-  </a>
-
-  <div class="callback-note">
-    <span class="ic">${icon('phone', { size: 20, stroke: 2 })}</span>
-    <div><b>전화 상담은 운영하지 않아요</b>
-    <p>대신 아래에 문의를 남겨 주시면, 대표님이 내용을 확인한 뒤 남겨주신 번호로 직접 전화드립니다.</p></div>
   </div>
 
   <div class="pad" style="padding-top:6px">
@@ -271,7 +266,6 @@ export function html(ctx) {
         <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <button class="btn soft" type="button" data-act="callback">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
         ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
       </div>
     </div>
@@ -472,8 +466,15 @@ export function mount(el, ctx) {
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
       else if (a === 'toInquiry') {
-        const t = el.querySelector('#inquiry');
-        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        /* v211 — 보조 CTA '전화 문의 남기기': 접힌 문의 폼을 펼치고 그 자리로 이동 */
+        c._formOpen211 = true;
+        ctx.save(); ctx.rerender();
+        requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      } else if (a === 'openform') {
+        const wasOpen211 = b.getAttribute('aria-expanded') === 'true';
+        c._formOpen211 = !wasOpen211;
+        ctx.save(); ctx.rerender();
+        if (!wasOpen211) requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ block: 'start' }); });
       } else if (a === 'ctx-fill') {
         /* v192 — 사용자가 누르는 '문구 넣기'로만 검색어 프리필을 반영한다.
            기존 본문이 있으면 교체 전 확인 모달을 띄우고, 비어 있거나 이미 같은 문구면 바로 넣는다. */

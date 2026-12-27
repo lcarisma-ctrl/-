@@ -193,7 +193,7 @@ export function mount(el, ctx, id) {
       ctx.state.consult.teacherId = p.id;
       ctx.state.consult.planId = '';
       ctx.state._consultKeepTeacher = true;
-      ctx.go('consult', { push: true, anchor: 'inquiry' });
+      ctx.go('consult', { push: true });
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
