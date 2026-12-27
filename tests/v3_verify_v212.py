@@ -4702,7 +4702,11 @@ async def main():
 
             # 선생님 정산 수수료 20,000원 단일 + 접힘 상세
             await pg.evaluate("() => { document.querySelector('.tabbar[data-mode=\"therapist\"] .tabbtn[data-tab=\"tp-mypage\"]')?.click(); }")
-            await pg.wait_for_timeout(900)
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("() => { document.querySelector('[data-s88=\"tpmypage:docs\"]')?.click(); }")
+            await pg.wait_for_timeout(700)
+            await pg.evaluate("() => { const el = document.getElementById('tpSettle'); if (el) el.scrollIntoView({ block: 'start' }); }")
+            await pg.wait_for_timeout(350)
             st32 = await pg.evaluate(r'''() => { const el = document.querySelector('#tpSettle'); const det = el?.querySelector('.fee-detail212');
               const c = el?.cloneNode(true); if (c) c.querySelectorAll('details').forEach((d) => d.remove());
               return { txt: (c?.textContent || '').replace(/\s+/g, ' ').slice(0, 400), det: !!det, open: det?.open, detSum: det?.querySelector('summary')?.innerText || '' }; }''')
