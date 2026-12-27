@@ -1,7 +1,7 @@
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 import { icon } from './icons.js';
-import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, consultTypeForPlan } from './data.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } from './data.js';
 import * as sheets from './sheets.js';
 import * as Home from './screens/home.js';
 import * as Find from './screens/find.js';
@@ -692,7 +692,7 @@ function loadSaved() {
       const bk = Object.assign(freshBooking(), s.booking);
       bk.step = bk.step === 2 ? 2 : 1;
       bk.product = ['eval', 'once', 'pack', 'pass'].includes(bk.product) ? bk.product : 'eval';
-      bk.partnerId = PARTNERS.some((p) => p.id === bk.partnerId) ? bk.partnerId : 'A';
+      bk.partnerId = (PARTNERS.some((p) => p.id === bk.partnerId) || /^live-/.test(String(bk.partnerId || ''))) ? bk.partnerId : 'A';
       bk.agree = false; /* v174 — 동의 체크는 새로고침·재방문 때도 항상 미동의로 시작한다 */
       state.booking = bk;
       state._bookingRestored = true;
@@ -856,6 +856,14 @@ function bootServerSync() {
   ctx.syncMine(false);
   ctx.refreshServer();
 }
+/* v210 — 승인된 파트너 목록을 서버에서 읽어 찾기·홈 목록에 반영(실패·빈 응답이면 기존 시드 유지) */
+try { refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); }).catch(() => {}); } catch (_) {}
+window.__ttPartnerSync = {
+  refresh: () => refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); return n; }),
+  apply: (list) => { const n = applyApprovedPartners(list); if (n > 0 || (Array.isArray(list) && !list.length)) requestRender(); return n; },
+  approved: () => PARTNERS.filter((p) => String(p.id || '').indexOf('live-') === 0).map((p) => ({ id: p.id, serverId: p.serverId, name: p.name, field: p.field, areas: p.areas.slice(), days: p.days.slice() })),
+  base: 'https://49-247-132-133.sslip.io',
+};
 if (auth.sessionToken() && auth.sessionPhone()) setTimeout(bootServerSync, 300);
 else setTimeout(() => { live.loadReviews(ctx, false).then((d) => { if (d && d.ok && !d.cached && !d.loading) requestRender(); }).catch(() => {}); }, 350);
 if (!state.tutorialSeen && ctx.user().loggedIn && !kakaoBoot && !Gate.gateSkipped()) setTimeout(() => { try { ctx.openTutorial(); } catch (_) {} }, 700);
@@ -874,8 +882,9 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v209',
+  version: 'v210',
   brand: BRAND,
+  partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
   /* v161 QA·검증용 창구 */

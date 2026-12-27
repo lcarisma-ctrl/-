@@ -136,6 +136,133 @@ export const PARTNERS = [
   },
 ];
 
+/* ==========================================================================
+   v210 — 승인된 파트너 동적 연동 계층
+   ─ 서버(POST /api/intake/teacher → 운영자 승인 /api/intake/status approved)가 승인한 선생님을
+     GET /api/teachers/approved 에서 읽어 고객 앱 목록(PARTNERS) 앞에 반영한다.
+   ─ 응답이 비었거나 실패하면 기존 PARTNERS 시드(프로필 심사 중)를 그대로 둔다(충돌 없음).
+   ─ 승인 파트너 id 는 'live-' 접두사로 시드 id(A~D)와 겹치지 않는다.
+   ========================================================================== */
+export const PARTNER_API_BASE = 'https://49-247-132-133.sslip.io';
+const LIVE_PARTNER_PREFIX = 'live-';
+const LIVE_FIELD_ALIASES = {
+  '정형·통증': '근골격계·수술 후', '허리·디스크': '근골격계·수술 후', '어깨·목': '근골격계·수술 후',
+  '무릎·관절': '근골격계·수술 후', '스포츠 재활': '근골격계·수술 후', '스포츠재활': '근골격계·수술 후',
+  '뇌졸중·신경계': '뇌졸중·신경계', '노인·보행 재활': '노인·보행 재활', '작업치료·일상생활': '작업치료·일상생활',
+  '언어·연하': '언어·연하치료', '소아 재활': '소아 재활',
+};
+const LIVE_AREA_ALIASES = { '고양시 일산동구': '일산동구', '고양시 일산서구': '일산서구', '고양시 덕양구': '덕양구', '파주시': '파주', '일산동구': '일산동구', '일산서구': '일산서구', '덕양구': '덕양구', '파주': '파주' };
+function livePartnerFieldOf(raw) {
+  const first = String(raw == null ? '' : raw).split(/[,·/]/).map((x) => x.trim()).filter(Boolean)[0] || '';
+  if (LIVE_FIELD_ALIASES[first]) return LIVE_FIELD_ALIASES[first];
+  if (CONDS.some((c) => c.id === first)) return first;
+  const byLabel = CONDS.find((c) => c.label === first);
+  return byLabel ? byLabel.id : (first || '근골격계·수술 후');
+}
+function livePartnerAreasOf(r) {
+  const out = [];
+  const src = [].concat(Array.isArray(r && r.districts) ? r.districts : [], r && r.region ? [r.region] : []);
+  src.forEach((x) => {
+    const s = String(x || '').trim();
+    if (!s) return;
+    let hit = LIVE_AREA_ALIASES[s] || '';
+    if (!hit) {
+      if (/일산동구/.test(s)) hit = '일산동구';
+      else if (/일산서구/.test(s)) hit = '일산서구';
+      else if (/덕양/.test(s)) hit = '덕양구';
+      else if (/파주/.test(s)) hit = '파주';
+    }
+    if (hit && !out.includes(hit)) out.push(hit);
+  });
+  return out.length ? out : ['일산동구'];
+}
+function livePartnerDaysOf(r) {
+  const src = Array.isArray(r && r.days) ? r.days : [];
+  const out = [];
+  src.forEach((d) => {
+    let idx = -1;
+    if (typeof d === 'number') idx = d;
+    else {
+      const s = String(d || '').replace(/요일$/, '').trim();
+      idx = DAY_KO.indexOf(s);
+    }
+    if (idx >= 0 && idx <= 6 && !out.includes(idx)) out.push(idx);
+  });
+  return out.length ? out.sort((a, b) => a - b) : [1, 3];
+}
+/* 서버 공개 행(/api/teachers/approved) → 고객 앱 파트너 카드 모델 */
+export function partnerFromApprovedServer(r) {
+  if (!r || !r.id) return null;
+  const masked = String(r.name || '').trim();
+  const license = String(r.license || '물리치료사').trim();
+  const fieldRaw = String(r.field || '').trim();
+  const field = livePartnerFieldOf(fieldRaw);
+  const fieldLabel = fieldRaw ? fieldRaw.split(/[,/]/)[0].trim() : condLabelOf(field);
+  const areas = livePartnerAreasOf(r);
+  const days = livePartnerDaysOf(r);
+  const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
+  const kw = [];
+  const addKw = (s) => { const t = String(s || '').trim(); if (t && !kw.includes(t)) kw.push(t); };
+  [fieldLabel, field, license, r.intro, ...(Array.isArray(r.docs) ? [] : [])].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
+  CONDS.forEach((c) => { if (c.id === field || c.label === fieldLabel) addKw(c.id); });
+  return {
+    id: LIVE_PARTNER_PREFIX + String(r.id),
+    serverId: String(r.id),
+    name: masked ? masked + ' 선생님' : '승인 선생님',
+    shortName: masked ? masked + ' 선생님' : '승인 선생님',
+    license,
+    field, fieldLabel,
+    areas, days,
+    tags,
+    keywords: kw,
+    status: '활동 중',
+    approved: true,
+    tone: ['blue', 'cream', 'mint'][String(r.id).length % 3],
+    gender: '', career: String(r.career || ''),
+    times: Array.isArray(r.times) ? r.times.slice() : ['오전', '오후'],
+    intro: String(r.intro || ''),
+    verified: r.verified || {},
+    insuranceChecked: !!r.insuranceChecked,
+    licenseYear: r.licenseYear || null,
+    licenseMasked: String(r.licenseMasked || ''),
+  };
+}
+/* 승인 목록을 PARTNERS 앞에 반영(기존 live 항목은 교체). 추가된 수를 돌려준다. */
+export function applyApprovedPartners(list) {
+  const rows = Array.isArray(list) ? list : [];
+  for (let i = PARTNERS.length - 1; i >= 0; i -= 1) {
+    if (String(PARTNERS[i] && PARTNERS[i].id || '').indexOf(LIVE_PARTNER_PREFIX) === 0) PARTNERS.splice(i, 1);
+  }
+  const seen = new Set(PARTNERS.map((p) => p.id));
+  const mapped = rows.map(partnerFromApprovedServer).filter(Boolean);
+  let added = 0;
+  for (let i = mapped.length - 1; i >= 0; i -= 1) {
+    const p = mapped[i];
+    if (seen.has(p.id)) continue;
+    seen.add(p.id); PARTNERS.unshift(p); added += 1;
+  }
+  return added;
+}
+/* 서버 승인 파트너 조회 — 실패·빈 응답이면 아무것도 바꾸지 않는다(시드 유지). */
+export function refreshApprovedPartners() {
+  if (typeof fetch !== 'function') return Promise.resolve(0);
+  let timer = null;
+  try {
+    const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    if (ctl) timer = setTimeout(() => { try { ctl.abort(); } catch (_) {} }, 4000);
+    return fetch(PARTNER_API_BASE + '/api/teachers/approved', { method: 'GET', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then((r) => (r && r.ok ? r.json() : null))
+      .then((d) => {
+        if (timer) clearTimeout(timer);
+        if (!d || d.ok !== true || !Array.isArray(d.items)) return 0;
+        const n = applyApprovedPartners(d.items);
+        try { window.__ttPartnerSyncState = { ok: true, count: n, total: d.items.length, at: Date.now() }; } catch (_) {}
+        return n;
+      })
+      .catch(() => { if (timer) clearTimeout(timer); try { window.__ttPartnerSyncState = { ok: false, count: 0, at: Date.now() }; } catch (_) {} return 0; });
+  } catch (_) { return Promise.resolve(0); }
+}
+
 /* v176 — 선생님 검색 매칭 단일 기준.
    이름·분야·면허·태그·지역 + keywords(무릎·어깨 등 증상)를 공백 무시·소문자로 정규화해
    여러 낱말이면 모두 포함될 때만 맞춘다. 추천 검색어(무릎·어깨)가 0건이 되지 않게 한다. */
