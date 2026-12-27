@@ -71,43 +71,32 @@ export function filtered(ctx, override) {
   return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
+/* v209 — 찾기 카드 3행 스캔 구조 통일:
+   1행 이름 + 심사중 배지 / 2행 분야·지역 1줄 말줄임 / 3행 가격 + '상담만 가능' 칩 + 우하단 44px 상담 버튼
+   카드 간격 12px · 내부 패딩 16px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
 function card(p, ctx, twoCol, q) {
   const reviewing = isPartnerReviewing(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
-  const sum = reviewSummaryOf(reviewsOf(ctx, p));
   const dist = f2(ctx, p);
-  /* v182 — 검색어가 이름·분야·태그·지역이 아니라 증상·분야 키워드로 맞은 경우 그 근거를 카드에 한 줄 적는다 */
-  const why = (() => {
-    const qq = String(q || '').trim();
-    if (!qq) return '';
-    const toks = qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
-    if (!toks.length) return '';
-    const basic = normalizeSearch(`${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')}`);
-    if (toks.every((t) => basic.includes(t))) return '';
-    const kwHit = (p.keywords || []).filter((k) => toks.some((t) => normalizeSearch(k).includes(t) || t.includes(normalizeSearch(k))));
-    return kwHit.length ? `<div class="search-why">검색어 '${esc(qq)}' 일치 · 증상·분야 키워드 ${kwHit.slice(0, 3).map(esc).join(', ')}</div>` : '';
-  })();
   return `
-  <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
-    <div class="top">
-      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:72px;height:72px;border-radius:20px"'}>${bustSVG()}</span></span>
-      <div class="who">
-        <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
-        <div class="field"><b>${p.fieldLabel}</b><br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
-        <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
-        ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
-        ${why}
-      </div>
+  <article class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
+    <div class="tr209 tr209-1">
+      <span class="tname209">${p.name}</span>
+      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${p.license}</span>`}
+      <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
+    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
-    ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
-    <div class="foot">
+    <div class="tr209 tr209-2"><span class="tmeta209">${p.fieldLabel} · ${p.areas.join(' · ')}</span></div>
+    <div class="tr209 tr209-3">
+      <span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span>
+      <span class="tchip209">${reviewing ? '상담만 가능' : '예약 가능'}</span>
+      ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
+      <span class="tr209-sp"></span>
       ${reviewing
-    ? `<span class="next"><span class="status-pill-review">심사 중 · 상담으로 먼저 문의하기</span>${dist !== null ? `<span class="nx-t" style="font-weight:600">약 ${dist.toFixed(1)}km</span>` : ''}</span>`
-    : `<span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>`}
-      <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
+    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${p.name} 선생님 상담 문의하기">상담</button>`
+    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${p.name} 선생님 예약하기">예약</button>`}
     </div>
   </article>`;
 }
@@ -400,6 +389,17 @@ export function mount(el, ctx) {
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
         if (rn) ctx.sheets.openNotify(ctx, rn);
         else if (r) ctx.sheets.openNotify(ctx, r.label);
+      } else if (a === 'tconsult') {
+        /* v209 — 카드 우하단 44px 상담 버튼: 선생님 맥락을 유지한 채 상담 문의로 바로 이동 */
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (!p) return;
+        ctx.state.consult.teacherId = p.id;
+        ctx.state.consult.planId = '';
+        ctx.state._consultKeepTeacher = true;
+        ctx.save();
+        ctx.go('consult', { push: true, anchor: 'inquiry' });
+      } else if (a === 'tbook') {
+        ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }

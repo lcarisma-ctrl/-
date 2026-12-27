@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } from '../data.js';
+import { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
@@ -37,7 +37,8 @@ export function html(ctx) {
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
-  const trust = TRUST.map((t) => `
+  /* v209 — 신뢰 근거(면허·보험·24시간 전 환불/평가 절차)는 삭제하지 않고 3칸 균등 압축 카드로 시각화(상태 연동 문구) */
+  const trust = trustItems().map((t) => `
     <div role="listitem">
       ${icon(t.icon, { size: 22, stroke: 2 })}
       <b>${t.title}</b>
@@ -138,18 +139,20 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
+  <!-- v209 — 홈 첫 화면 압축·위계: 히어로 제목(26px/1.25 2줄) + 무료 평가 가치 + 주 CTA 1개(56px 파랑) + 보조 CTA(흰 배경 1px 테두리) + 3칸 신뢰 카드.
+     긴 설명(subCopy)은 아래 '이렇게 시작해요' 섹션 부제로 내린다 -->
   <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
-    <p>${subCopy}</p>
+    <p class="hello-value209">첫 방문 40분 무료 평가</p>
     <div class="hello-cta">
-      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
-      <button class="btn line" type="button" data-act="find">선생님 찾기</button>
+      <button class="btn hello-main209" type="button" data-act="book" data-plan="eval">무료 상담으로 시작하기</button>
+      <button class="btn line hello-sub209" type="button" data-act="find">선생님 둘러보기</button>
     </div>
   </div>
 
-  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+  <div class="trust" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
-  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
@@ -215,7 +218,7 @@ export function html(ctx) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>이렇게 시작해요</h3></div></div>
+      <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
       <div class="steps">
         <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>

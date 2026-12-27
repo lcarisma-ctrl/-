@@ -623,8 +623,8 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 html[data-font-scale="lg"] .profile .wallet b{font-size:min(1.25rem,20px);white-space:normal;word-break:keep-all;line-height:1.2}
 html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacing:-.02em}
 
-/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
-.screen[data-screen="consult"]{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 (v209 탭바+24=100 기준) */
+.screen[data-screen="consult"]{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
 
 /* ==========================================================================
    v177 — 월간 달력 (관리 > 일정 · 예약 날짜 선택 · 일정 변경 시트)
@@ -995,3 +995,96 @@ html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:now
 .legal p b{display:inline-block;margin-right:2px}
 .price-rule198 p{display:flex;align-items:flex-start;gap:6px}
 .price-rule198 b{flex:none;margin-right:0}
+
+/* ==========================================================================
+   v209 — 뮤즈 14:00(id 724·726) 홈·상담 압축 · 신뢰 시점 정합 · 찾기 카드/상세 단순화
+   ========================================================================== */
+/* ① 홈 첫 화면 위계: 히어로 제목 26px/1.25 2줄 · 무료 평가 가치 1줄 · 주 CTA 1개(56px 파랑) ·
+      보조 CTA(흰 배경 + 1px 테두리) 강등 · 신뢰 3칸 균등 압축 카드(CTA 바로 아래) */
+.hello h1{font-size:1.625rem;line-height:1.25;letter-spacing:-.04em}
+.hello{padding-top:14px}
+.hello p.hello-value209{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--blue-d);line-height:1.4;word-break:keep-all}
+.hello-cta{margin-top:12px;gap:8px}
+.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue);font-size:min(1rem,19px);font-weight:800;border-radius:16px}
+.hello-cta .btn.hello-main209:active{background:#2A74E0}
+.hello-cta .btn.hello-sub209{min-height:48px;background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:700}
+.hello-cta .btn.hello-sub209:active{background:var(--surface-2, #F7F8FA)}
+.home-sub209{margin-top:5px;font-size:.83rem;line-height:1.55;color:var(--faint);word-break:keep-all}
+.trust{margin-top:12px}
+.trust > div{min-height:48px;padding:8px 4px}
+.trust b{line-height:1.25}
+.trust span{margin-top:1px}
+.home-quick{margin-top:10px}
+
+/* ② 찾기 카드 3행 스캔 구조 (1행 이름+심사중 배지 / 2행 분야·지역 1줄 말줄임 / 3행 가격+상담만 가능 칩+44px 상담 버튼) */
+.tcard209{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;margin-bottom:12px}
+.tcard209 .tr209{display:flex;align-items:center;gap:8px;min-width:0}
+.tcard209 .tr209-sp{flex:1 1 auto}
+.tcard209 .tname209{font-size:1.0625rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tcard209 .tbadge209{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);font-size:.75rem;font-weight:700;white-space:nowrap}
+.tcard209 .heart209{margin:0;width:44px;height:44px;flex:none}
+.tcard209 .tr209-2{display:block}
+.tcard209 .tmeta209{display:block;font-size:.8438rem;color:var(--sub);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tcard209 .tprice209{font-size:1rem;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
+.tcard209 .tprice209 small{font-size:.78125rem;color:var(--faint);font-weight:600}
+.tcard209 .tchip209{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);font-size:.75rem;font-weight:700;white-space:nowrap}
+.tcard209 .tdist209{font-size:.75rem;font-weight:600;color:var(--faint);white-space:nowrap}
+.tcard209 .tbtn209{flex:none;min-width:56px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue-d);color:#fff;font-size:.86rem;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.tcard209 .tbtn209:active{background:#1552B8}
+.tcard209.is-two209 .tr209-3{flex-wrap:wrap;row-gap:6px}
+
+/* ③ 선생님 상세 하단 고정 CTA 바 72px + 안전영역 · 찜 비활성 아래 12px 보조문구 */
+.cta-bar.detail-bar209{min-height:72px;height:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding:5px 20px calc(3px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;justify-content:center;gap:3px}
+.detail-bar209 .detail-cta{width:100%}
+.detail-bar209 .detail-cta .btn{min-height:44px;padding:8px 12px;font-size:min(.9375rem,19px)}
+.detail-bar209 .detail-cta .heartbtn{min-height:44px;height:44px}
+.detail-fav-note209{margin:0;font-size:12px;line-height:1.25;font-weight:600;color:var(--faint);text-align:center;letter-spacing:-.01em;word-break:keep-all}
+
+/* ④ 상담에서 확인할 것 체크 3개 */
+.check209{padding:2px 0}
+.check-row209{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line2);align-items:flex-start}
+.check-row209:last-child{border-bottom:0}
+.check-ic209{width:26px;height:26px;border-radius:50%;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none;margin-top:1px}
+.check-ic209 svg{width:15px;height:15px}
+.check-row209 > div{min-width:0}
+.check-row209 b{display:block;font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:2px}
+.check-row209 > div > span{display:block;font-size:.84rem;color:var(--sub);line-height:1.55;word-break:keep-all}
+
+/* ⑤ 상담 폼 간소화: 상단 1줄 안내 · 추가 정보 입력(선택) 접힌 아코디언 · 제출 전 고지 */
+.inq-lead209{margin:0 0 12px;font-size:.9rem;font-weight:800;color:var(--blue-d);line-height:1.45;word-break:keep-all}
+.inq-more209{margin:4px 0 14px;border:1.5px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden}
+.inq-more209 > summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;justify-content:center;padding:12px 16px;min-height:52px}
+.inq-more209 > summary::-webkit-details-marker{display:none}
+.inq-more209 > summary .im-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9375rem;font-weight:800;color:var(--navy);line-height:1.4}
+.inq-more209 > summary .im-t::after{content:'펼치기 +';font-size:.78rem;font-weight:700;color:var(--blue-d);flex:none;white-space:nowrap}
+.inq-more209[open] > summary .im-t::after{content:'접기 −'}
+.inq-more209 > summary .im-s{font-size:.78rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.inq-more209 .inq-more-body209{padding:2px 14px 14px;border-top:1px solid var(--line2)}
+.inq-more209 .inq-types{margin-top:12px;margin-bottom:14px}
+.inq-more209 .field{margin-top:12px;margin-bottom:12px}
+.inq-more209 .inq-opt{border:0;padding:0;margin:4px 0 10px;background:transparent;border-radius:0}
+.inq-more209 .inq-opt-h{margin-top:4px}
+.inq-pre209{margin:0 0 10px;font-size:.8rem;font-weight:600;color:var(--faint);text-align:center;line-height:1.45}
+
+/* ⑥ '아주 크게' 레이어 스크롤 가림 마무리: 텍스트 블록 scroll-margin-bottom 96px · 토스트 탭바 위 16px · 최대폭 화면-32px */
+.hero-carousel,
+.hero-card .cap,
+.hello,
+.trust,
+.field,
+.field .err,
+.inq-lead209,
+.inq-pre209,
+.inq-more209 > summary,
+.sec-head,
+.notice{scroll-margin-bottom:96px}
+/* lg·md 토스트도 탭바 위 16px(92px + 안전영역) 기준으로 통일하고 상단 고정 예외를 해제한다 */
+html[data-font-scale="lg"] .toast,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:auto;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100% - 32px);transform:translate(-50%,12px)}
+html[data-font-scale="lg"] .toast.show,
+html[data-font-scale="lg"] .toast.is-show,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast.show,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast.is-show{transform:translate(-50%,0)}
+html[data-font-scale="md"] .toast{max-width:calc(100% - 32px)}

@@ -194,10 +194,10 @@ h1, h2, h3, h4, p { margin: 0; }
   overscroll-behavior: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  /* v189 — 뮤즈 00:00: 탭바(64) + 여백(16) + 숨(16) = 96 + 안전영역. 스크롤 끝에서 마지막 CTA가 탭바 위 16px 이상 남는다 */
-  padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  /* v209 — 탭바 높이(64) + 아래 여백(12) + 24 = 100 + 안전영역. 스크롤 컨테이너 padding-bottom 기준 통일 */
+  padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   /* v192 — scrollIntoView·포커스 이동 시에도 하단 탭바 위로 올라오게 */
-  scroll-padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  scroll-padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
 .app__screen {
@@ -206,8 +206,8 @@ h1, h2, h3, h4, p { margin: 0; }
   margin: 0 auto;
   padding: 0;
 }
-/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바(약 76px) 위로 본문 하단 88px + 안전영역 */
-.app.no-tabbar .app__scroll { padding-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바 위로 본문 하단 96px + 안전영역 (v209 상세 고정 바 72px 기준 96px · 아주 크게 112px) */
+.app.no-tabbar .app__scroll { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 예약 2단계는 동의 안내·버튼이 있는 고정 바가 더 높아 따로 여유를 둔다 */
 .app[data-screen="booking"] .app__scroll { padding-bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 상세·예약·완료·채팅(스택 화면): 하단 5탭 숨김 */

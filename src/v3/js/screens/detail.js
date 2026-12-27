@@ -28,20 +28,11 @@ export function html(ctx, id) {
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
     : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
-  /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
-  const fState = (ctx.state && ctx.state.find) || {};
-  const basis = partnerMatchBasis(p, fState.q, fState.cond);
-  const basisHit = basis.fieldHit || basis.tagHits.length || basis.kw.length || (!!basis.q && (basis.tagHits.length || basis.kw.length));
-  const basisCard = basisHit
-    ? `<div class="card" id="detailBasis" style="margin-bottom:10px">`
-      + (basis.fieldHit ? credRow('activity', `선택한 분야 · ${esc(basis.label || p.fieldLabel)}`, `${esc(p.name)} 선생님의 전문 분야(${esc(p.fieldLabel)})와 맞아요`) : '')
-      + (basis.q ? credRow('search', `검색어 '${esc(basis.q)}' 매칭`, `프로필 ${[].concat(basis.tagHits, basis.kw).length ? [].concat(basis.tagHits, basis.kw).slice(0, 4).map(esc).join(' · ') : p.fieldLabel}`) : '')
-      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
-      + `</div>`
-    : `<div class="card" id="detailBasis" style="margin-bottom:10px">`
-      + credRow('activity', `전문 분야 · ${esc(p.fieldLabel)}`, reviewing ? '분야·경력은 검증 후 확정돼요' : `${esc(p.license)} 선생님이 직접 등록한 전문 분야예요`)
-      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
-      + `</div>`;
+  /* v209 — 신뢰 문구 시점 정합: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형 */
+  const verifyLicense = reviewing ? '면허 확인 후 공개' : '등록 시 면허 원본을 확인해요';
+  const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
+  const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
+  const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -56,7 +47,7 @@ export function html(ctx, id) {
     <div class="cap">
       <span class="badge">${p.license} · ${p.status}</span>
       <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? `경력 검증 중 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
+      <p>${p.fieldLabel} · ${reviewing ? `면허 확인 후 공개 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
     </div>
   </div>
 
@@ -66,7 +57,7 @@ export function html(ctx, id) {
     <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
   </div>
 
-  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력·배상책임보험 가입 서류를 확인하는 동안이에요. 심사가 끝나면 실제 사진과 경력이 표시되고 예약이 열려요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
 
   <div class="pad">
     <div class="sec" style="margin-top:30px">
@@ -79,10 +70,10 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
-        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '면허 원본 확인·검증 진행 중' : '등록 시 면허 원본을 확인해요')}
-        ${credRow('shield', '신원 · 배상책임보험', reviewing ? '보험 가입 준비 중 · 활동 시작 전 적용' : BRAND.insurance)}
-        ${credRow('users', '임상 경력', reviewing ? '경력·병원 정보는 면허·경력 검증 후 공개돼요' : '면허·경력 검증을 마친 정보만 표시해요')}
-        ${credRow('file', '전문 교육 이수', reviewing ? '교육 이수 내역은 검증 후 공개돼요' : '교육 이수 내역을 확인했어요')}
+        ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
+        ${credRow('shield', '신원 · 배상책임보험', verifyIns)}
+        ${credRow('users', '임상 경력', verifyCareer)}
+        ${credRow('file', '전문 교육 이수', verifyEdu)}
       </div>
     </div>
 
@@ -101,7 +92,7 @@ export function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row('가능 요일', `${daysLabel(p.days)}요일`)}
+        ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
@@ -134,14 +125,12 @@ export function html(ctx, id) {
       </div>
     </div>
 
-    <div class="sec">
-      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
-      ${basisCard}
-      <div class="card">
-        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
-        ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
-        ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
-        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
+    <div class="sec" id="detailCheck209">
+      <div class="sec-head"><div><h3>상담에서 확인할 것</h3><p>상담에서 세 가지만 먼저 확인해요</p></div></div>
+      <div class="card check209">
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>방문 가능 지역</b><span>${DETAIL_REGION} 방문이 가능한지 먼저 확인해요</span></div></div>
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>수술 시기</b><span>수술·시술 시기와 지금 상태를 여쭤봐요</span></div></div>
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>통증 부위</b><span>통증이 있는 부위와 불편한 동작을 여쭤봐요</span></div></div>
       </div>
     </div>
 
@@ -156,14 +145,14 @@ export function mount(el, ctx, id) {
   const fav0 = !reviewing && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
-  ctx.setFixed(`<div class="cta-bar"><div class="detail-cta${reviewing ? ' is-two' : ''}">
+  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
+  ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
     <button class="btn" type="button" data-act="book">예약하기</button>`}
-  </div></div>`);
+  </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">심사 완료 후 찜할 수 있어요</p>' : ''}</div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
   bar?.addEventListener('click', (e) => {

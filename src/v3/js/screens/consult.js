@@ -43,10 +43,12 @@ export function html(ctx) {
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
   const proxyOn = !!c.proxy;
-  /* v207 — 필수 항목(이름·연락처·문의 내용)을 채우기 전에는 제출 버튼을 비활성화하고 안내를 보여 준다 */
+  /* v209 — 상담 폼 대폭 간소화: 이름·전화번호만 필수, 문의 내용·수술·진단 3칸은 기본 접힌 '추가 정보 입력(선택)' 아코디언으로 정리 */
   const baseOk207 = String(c.name || '').trim().length >= 2 &&
-    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, '')) &&
-    String(c.body || '').trim().length >= 5;
+    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, ''));
+  /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
+  const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
+  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -156,6 +158,7 @@ export function html(ctx) {
 
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
+      <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <div class="inq-ctx-acts">
@@ -167,7 +170,6 @@ export function html(ctx) {
         <span class="ipt-txt"><b>가족이 대신 신청</b><small>보호자·자녀가 어르신 대신 상담을 남길 수 있어요</small></span>
         <span class="ipt-sw" aria-hidden="true"><i></i></span>
       </button>
-      <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
@@ -175,23 +177,32 @@ export function html(ctx) {
         <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
-      <div class="field"><label for="inqTime">통화 희망 시간</label>
-        <select id="inqTime">${timeOpts}</select></div>
-      <div class="field" id="fInqBody"><label for="inqBody">문의 내용 <span class="req" aria-hidden="true">*</span></label>
-        ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
-          <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
-          <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
-        </div>` : ''}
-        <textarea id="inqBody" rows="4" aria-required="true" aria-invalid="false" aria-describedby="errInqBody" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
-        <p class="err" id="errInqBody">문의 내용을 입력해 주세요</p></div>
-      ${optionalBlock}
+      <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
+        <summary id="inqMoreSummary209">
+          <span class="im-t">추가 정보 입력(선택)</span>
+          <small class="im-s">문의 내용·수술·진단 정보 — 안 적어도 돼요</small>
+        </summary>
+        <div class="inq-more-body209">
+          <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
+          <div class="field" id="fInqTime"><label for="inqTime">통화 희망 시간 (선택)</label>
+            <select id="inqTime">${timeOpts}</select></div>
+          <div class="field" id="fInqBody"><label for="inqBody">문의 내용 (선택)</label>
+            ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
+              <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
+              <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
+            </div>` : ''}
+            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea></div>
+          ${optionalBlock}
+        </div>
+      </details>
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
+      <p class="inq-pre209" id="inqPre209">제출 전에는 전송되지 않아요</p>
       <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">문의 남기기</button>
-      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름·연락처·문의 내용을 입력하면 문의를 남길 수 있어요.</p>
+      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 연락처를 입력하면 문의를 남길 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
@@ -278,6 +289,10 @@ export function mount(el, ctx) {
     d.addEventListener('toggle', sync);
   });
 
+  /* v209 — 추가 정보(선택) 아코디언: 사용자가 펼침/접힘을 바꾸면 상태에 저장해 다시 그려도 유지 */
+  const moreD209 = el.querySelector('#inqMore209');
+  if (moreD209) moreD209.addEventListener('toggle', () => { c._moreOpen209 = !!moreD209.open; ctx.save(); });
+
   /* v197 — 민감정보 3항목(수술·진단 종류 / 시기 / 의사 주의사항) 중 하나라도 입력되면 동의 버튼을 필수(*)로 표시 */
   const sensitiveFilled197 = () => {
     const sk = el.querySelector('#inqSurgeryKind');
@@ -321,7 +336,7 @@ export function mount(el, ctx) {
         const w207 = el.querySelector('#' + def207.wrap);
         if (w207 && (w207.getAttribute('data-touched') === '1' || w207.classList.contains('invalid'))) paintField207(def207);
       }
-      if (t.id === 'inqName' || t.id === 'inqPhone' || t.id === 'inqBody') syncSubmitState207();
+      if (t.id === 'inqName' || t.id === 'inqPhone') syncSubmitState207();
     }
   });
   el.addEventListener('change', (e) => {
@@ -375,15 +390,14 @@ export function mount(el, ctx) {
     if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
-  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다 */
+  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다.
+     v209 — 이름·전화번호만 필수(문의 내용은 선택으로 완화) */
   const nameOk207 = (v) => String(v == null ? '' : v).trim().length >= 2;
   const phoneOk207 = (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(v == null ? '' : v).trim().replace(/\s/g, ''));
-  const bodyOk207 = (v) => String(v == null ? '' : v).trim().length >= 5;
   const reqDefs207 = () => {
     const list = [
       { wrap: 'fInqName', input: 'inqName', test: nameOk207 },
-      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 },
-      { wrap: 'fInqBody', input: 'inqBody', test: bodyOk207 }
+      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 }
     ];
     if (c.proxy) {
       list.push(
@@ -394,6 +408,14 @@ export function mount(el, ctx) {
       );
     }
     return list;
+  };
+  /* v209 — 오류 시 첫 오류 필드로 스크롤·포커스 */
+  const focusFirstInvalid209 = () => {
+    try {
+      const bad = reqDefs207().map((d) => el.querySelector('#' + d.wrap)).filter((w) => w && w.classList.contains('invalid'))[0];
+      const inp = bad && bad.querySelector('input,select,textarea');
+      if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
+    } catch (_) {}
   };
   const reqDef207 = (inputId) => reqDefs207().filter((d) => d.input === inputId)[0] || null;
   const paintField207 = (def) => {
@@ -408,8 +430,8 @@ export function mount(el, ctx) {
   const syncSubmitState207 = () => {
     const btn = el.querySelector('#inqSubmit');
     if (!btn) return true;
-    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone'); const bEl = el.querySelector('#inqBody');
-    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value) && bodyOk207(bEl && bEl.value);
+    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone');
+    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value);
     const busy = !!ctx.state._inqBusy;
     btn.disabled = !ok || busy;
     btn.setAttribute('aria-disabled', (!ok || busy) ? 'true' : 'false');
@@ -566,15 +588,9 @@ export function mount(el, ctx) {
       if (ctx.state._inqBusy) return;
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
       const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
-      const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
-      if (!okName || !okPhone || !okBody) {
+      if (!okName || !okPhone) {
         ctx.toast('입력하지 않은 항목을 확인해 주세요');
-        /* v207 — 첫 번째 잘못된 필드로 포커스를 옮겨 바로 고칠 수 있게 한다 */
-        try {
-          const bad = ['fInqName', 'fInqPhone', 'fInqBody'].map((w) => el.querySelector('#' + w)).filter((w) => w && w.classList.contains('invalid'))[0];
-          const inp = bad && bad.querySelector('input,textarea');
-          if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
-        } catch (_) {}
+        focusFirstInvalid209();
         return;
       }
       /* v192 — '가족이 대신 신청' ON일 때만 신청자 관계·방문 대상자 정보·본인 동의 확인을 검사한다.
@@ -584,7 +600,7 @@ export function mount(el, ctx) {
         const okTN = validate('fInqTargetName', 'inqTargetName', (v) => v.length >= 2);
         const okTA = validate('fInqTargetAge', 'inqTargetAge', (v) => !!v);
         const okTR = validate('fInqTargetRegion', 'inqTargetRegion', (v) => !!v);
-        if (!okRel || !okTN || !okTA || !okTR) { ctx.toast('방문 대상자 정보를 확인해 주세요'); return; }
+        if (!okRel || !okTN || !okTA || !okTR) { ctx.toast('방문 대상자 정보를 확인해 주세요'); focusFirstInvalid209(); return; }
         if (!c.proxyConsent) { ctx.toast('방문 대상자 본인의 동의 확인이 필요해요'); return; }
       }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
@@ -593,8 +609,11 @@ export function mount(el, ctx) {
       const sensOn197 = sensitiveFilled197();
       if (sensOn197 && !c.sensitiveConsent) {
         ctx.toast('수술·진단 종류·시기·의사 주의사항을 입력했어요. 민감정보 수집·이용 동의에 체크해 주세요');
+        const more209 = el.querySelector('#inqMore209');
+        if (more209 && !more209.open) { more209.open = true; c._moreOpen209 = true; }
         const sBtn = el.querySelector('#inqSensitiveConsent');
         if (sBtn && sBtn.scrollIntoView) { try { sBtn.scrollIntoView({ block: 'center' }); } catch (_) {} }
+        if (sBtn) { try { sBtn.focus(); } catch (_) {} }
         return;
       }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;

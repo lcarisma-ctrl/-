@@ -61,11 +61,11 @@
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
 .toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
-  /* v186 — 토스트를 하단 탭바(상단 85~89px) 바로 위 안전 영역에 고정 — 아주 크게에서도 본문 중앙을 가리지 않는다 */
-  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* v209 — 토스트는 탭바 위 16px(탭바 12+64=76 → 92px + 안전영역) · 최대폭 화면-32px */
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
-  max-width:86%;text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}
+  max-width:calc(100% - 32px);text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- bottom sheet ---------- */
 .sheet-wrap{position:absolute;inset:0;z-index:70;display:none}

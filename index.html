@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v208">
+  <meta name="app-version" content="v209">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -212,10 +212,10 @@ h1, h2, h3, h4, p { margin: 0; }
   overscroll-behavior: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  /* v189 — 뮤즈 00:00: 탭바(64) + 여백(16) + 숨(16) = 96 + 안전영역. 스크롤 끝에서 마지막 CTA가 탭바 위 16px 이상 남는다 */
-  padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  /* v209 — 탭바 높이(64) + 아래 여백(12) + 24 = 100 + 안전영역. 스크롤 컨테이너 padding-bottom 기준 통일 */
+  padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   /* v192 — scrollIntoView·포커스 이동 시에도 하단 탭바 위로 올라오게 */
-  scroll-padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  scroll-padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
 .app__screen {
@@ -224,8 +224,8 @@ h1, h2, h3, h4, p { margin: 0; }
   margin: 0 auto;
   padding: 0;
 }
-/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바(약 76px) 위로 본문 하단 88px + 안전영역 */
-.app.no-tabbar .app__scroll { padding-bottom: calc(88px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바 위로 본문 하단 96px + 안전영역 (v209 상세 고정 바 72px 기준 96px · 아주 크게 112px) */
+.app.no-tabbar .app__scroll { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 예약 2단계는 동의 안내·버튼이 있는 고정 바가 더 높아 따로 여유를 둔다 */
 .app[data-screen="booking"] .app__scroll { padding-bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 /* 상세·예약·완료·채팅(스택 화면): 하단 5탭 숨김 */
@@ -354,11 +354,11 @@ h1, h2, h3, h4, p { margin: 0; }
   background:var(--m-bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .notice{font-size:0.7812rem;line-height:1.68;color:var(--faint);word-break:keep-all;margin:0}
 .toast{font-size:0.9062rem;position:absolute;left:50%;z-index:1100;
-  /* v186 — 토스트를 하단 탭바(상단 85~89px) 바로 위 안전 영역에 고정 — 아주 크게에서도 본문 중앙을 가리지 않는다 */
-  bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  /* v209 — 토스트는 탭바 위 16px(탭바 12+64=76 → 92px + 안전영역) · 최대폭 화면-32px */
+  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,12px);background:var(--navy);color:#fff;font-weight:600;
   padding:13px 19px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);
-  max-width:86%;text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}
+  max-width:calc(100% - 32px);text-align:center;word-break:keep-all;line-height:1.5;box-shadow:var(--shadow-lg)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- bottom sheet ---------- */
 .sheet-wrap{position:absolute;inset:0;z-index:70;display:none}
@@ -1081,8 +1081,8 @@ html[data-font-scale="lg"] .profile .wallet > div,html[data-font-scale="lg"] .pr
 html[data-font-scale="lg"] .profile .wallet b{font-size:min(1.25rem,20px);white-space:normal;word-break:keep-all;line-height:1.2}
 html[data-font-scale="lg"] .profile .wallet span{margin-bottom:2px;letter-spacing:-.02em}
 
-/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 */
-.screen[data-screen="consult"]{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+/* v176 — 상담 탭 최하단 버튼이 떠 있는 하단 탭바에 가리지 않도록 아래 여백 확보 (v209 탭바+24=100 기준) */
+.screen[data-screen="consult"]{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
 
 /* ==========================================================================
    v177 — 월간 달력 (관리 > 일정 · 예약 날짜 선택 · 일정 변경 시트)
@@ -1453,6 +1453,99 @@ html[data-font-scale="lg"] .chips.cond-chips .chip{flex:0 0 auto;white-space:now
 .legal p b{display:inline-block;margin-right:2px}
 .price-rule198 p{display:flex;align-items:flex-start;gap:6px}
 .price-rule198 b{flex:none;margin-right:0}
+
+/* ==========================================================================
+   v209 — 뮤즈 14:00(id 724·726) 홈·상담 압축 · 신뢰 시점 정합 · 찾기 카드/상세 단순화
+   ========================================================================== */
+/* ① 홈 첫 화면 위계: 히어로 제목 26px/1.25 2줄 · 무료 평가 가치 1줄 · 주 CTA 1개(56px 파랑) ·
+      보조 CTA(흰 배경 + 1px 테두리) 강등 · 신뢰 3칸 균등 압축 카드(CTA 바로 아래) */
+.hello h1{font-size:1.625rem;line-height:1.25;letter-spacing:-.04em}
+.hello{padding-top:14px}
+.hello p.hello-value209{margin:6px 0 0;font-size:.95rem;font-weight:700;color:var(--blue-d);line-height:1.4;word-break:keep-all}
+.hello-cta{margin-top:12px;gap:8px}
+.hello-cta .btn.hello-main209{min-height:56px;background:var(--blue);font-size:min(1rem,19px);font-weight:800;border-radius:16px}
+.hello-cta .btn.hello-main209:active{background:#2A74E0}
+.hello-cta .btn.hello-sub209{min-height:48px;background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:700}
+.hello-cta .btn.hello-sub209:active{background:var(--surface-2, #F7F8FA)}
+.home-sub209{margin-top:5px;font-size:.83rem;line-height:1.55;color:var(--faint);word-break:keep-all}
+.trust{margin-top:12px}
+.trust > div{min-height:48px;padding:8px 4px}
+.trust b{line-height:1.25}
+.trust span{margin-top:1px}
+.home-quick{margin-top:10px}
+
+/* ② 찾기 카드 3행 스캔 구조 (1행 이름+심사중 배지 / 2행 분야·지역 1줄 말줄임 / 3행 가격+상담만 가능 칩+44px 상담 버튼) */
+.tcard209{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;margin-bottom:12px}
+.tcard209 .tr209{display:flex;align-items:center;gap:8px;min-width:0}
+.tcard209 .tr209-sp{flex:1 1 auto}
+.tcard209 .tname209{font-size:1.0625rem;font-weight:800;color:var(--navy);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tcard209 .tbadge209{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);font-size:.75rem;font-weight:700;white-space:nowrap}
+.tcard209 .heart209{margin:0;width:44px;height:44px;flex:none}
+.tcard209 .tr209-2{display:block}
+.tcard209 .tmeta209{display:block;font-size:.8438rem;color:var(--sub);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tcard209 .tprice209{font-size:1rem;font-weight:800;color:var(--navy);white-space:nowrap;flex:none}
+.tcard209 .tprice209 small{font-size:.78125rem;color:var(--faint);font-weight:600}
+.tcard209 .tchip209{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);font-size:.75rem;font-weight:700;white-space:nowrap}
+.tcard209 .tdist209{font-size:.75rem;font-weight:600;color:var(--faint);white-space:nowrap}
+.tcard209 .tbtn209{flex:none;min-width:56px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue-d);color:#fff;font-size:.86rem;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.tcard209 .tbtn209:active{background:#1552B8}
+.tcard209.is-two209 .tr209-3{flex-wrap:wrap;row-gap:6px}
+
+/* ③ 선생님 상세 하단 고정 CTA 바 72px + 안전영역 · 찜 비활성 아래 12px 보조문구 */
+.cta-bar.detail-bar209{min-height:72px;height:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  padding:5px 20px calc(3px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;justify-content:center;gap:3px}
+.detail-bar209 .detail-cta{width:100%}
+.detail-bar209 .detail-cta .btn{min-height:44px;padding:8px 12px;font-size:min(.9375rem,19px)}
+.detail-bar209 .detail-cta .heartbtn{min-height:44px;height:44px}
+.detail-fav-note209{margin:0;font-size:12px;line-height:1.25;font-weight:600;color:var(--faint);text-align:center;letter-spacing:-.01em;word-break:keep-all}
+
+/* ④ 상담에서 확인할 것 체크 3개 */
+.check209{padding:2px 0}
+.check-row209{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line2);align-items:flex-start}
+.check-row209:last-child{border-bottom:0}
+.check-ic209{width:26px;height:26px;border-radius:50%;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center;flex:none;margin-top:1px}
+.check-ic209 svg{width:15px;height:15px}
+.check-row209 > div{min-width:0}
+.check-row209 b{display:block;font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:2px}
+.check-row209 > div > span{display:block;font-size:.84rem;color:var(--sub);line-height:1.55;word-break:keep-all}
+
+/* ⑤ 상담 폼 간소화: 상단 1줄 안내 · 추가 정보 입력(선택) 접힌 아코디언 · 제출 전 고지 */
+.inq-lead209{margin:0 0 12px;font-size:.9rem;font-weight:800;color:var(--blue-d);line-height:1.45;word-break:keep-all}
+.inq-more209{margin:4px 0 14px;border:1.5px solid var(--line2);border-radius:18px;background:#fff;overflow:hidden}
+.inq-more209 > summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;justify-content:center;padding:12px 16px;min-height:52px}
+.inq-more209 > summary::-webkit-details-marker{display:none}
+.inq-more209 > summary .im-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9375rem;font-weight:800;color:var(--navy);line-height:1.4}
+.inq-more209 > summary .im-t::after{content:'펼치기 +';font-size:.78rem;font-weight:700;color:var(--blue-d);flex:none;white-space:nowrap}
+.inq-more209[open] > summary .im-t::after{content:'접기 −'}
+.inq-more209 > summary .im-s{font-size:.78rem;font-weight:600;color:var(--faint);line-height:1.4;word-break:keep-all}
+.inq-more209 .inq-more-body209{padding:2px 14px 14px;border-top:1px solid var(--line2)}
+.inq-more209 .inq-types{margin-top:12px;margin-bottom:14px}
+.inq-more209 .field{margin-top:12px;margin-bottom:12px}
+.inq-more209 .inq-opt{border:0;padding:0;margin:4px 0 10px;background:transparent;border-radius:0}
+.inq-more209 .inq-opt-h{margin-top:4px}
+.inq-pre209{margin:0 0 10px;font-size:.8rem;font-weight:600;color:var(--faint);text-align:center;line-height:1.45}
+
+/* ⑥ '아주 크게' 레이어 스크롤 가림 마무리: 텍스트 블록 scroll-margin-bottom 96px · 토스트 탭바 위 16px · 최대폭 화면-32px */
+.hero-carousel,
+.hero-card .cap,
+.hello,
+.trust,
+.field,
+.field .err,
+.inq-lead209,
+.inq-pre209,
+.inq-more209 > summary,
+.sec-head,
+.notice{scroll-margin-bottom:96px}
+/* lg·md 토스트도 탭바 위 16px(92px + 안전영역) 기준으로 통일하고 상단 고정 예외를 해제한다 */
+html[data-font-scale="lg"] .toast,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast{top:auto;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100% - 32px);transform:translate(-50%,12px)}
+html[data-font-scale="lg"] .toast.show,
+html[data-font-scale="lg"] .toast.is-show,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast.show,
+html[data-font-scale="lg"] .app[data-screen="my"] .toast.is-show{transform:translate(-50%,0)}
+html[data-font-scale="md"] .toast{max-width:calc(100% - 32px)}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -2062,12 +2155,8 @@ const RESERVATION_STATUS = {
 };
 const reservationStatusOf = (id) => RESERVATION_STATUS[id] || RESERVATION_STATUS.none;
 
-// 홈 히어로 아래 3칸 신뢰 바
-const TRUST = [
-  { id: 'license', icon: 'badge-check', title: '면허 검증', sub: '국가면허 확인' },
-  { id: 'insurance', icon: 'shield', title: '배상책임보험', sub: '회사 일괄 가입' },
-  { id: 'refund', icon: 'refund', title: '100% 환불', sub: '24시간 전까지' },
-];
+// 홈 히어로 아래 3칸 신뢰 바 — v209: 상태 연동(심사 완료·보험 계약 전에는 미래형, 승인 완료 선생님이 생기면 완료형)
+// (trustItems()는 hasBookablePartner 정의 아래에 있다)
 
 // 홈 "어떤 재활이 필요하세요?" — 상태별 진입 6종 (v3)
 // v170 · 몸 상태 기록 — 움직임 범위 3단 (진단·처방 표현 없이 일상 느낌만)
@@ -2255,8 +2344,20 @@ function partnerMatchBasis(p, q, cond) {
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
 const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
-/* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
-const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중' : '면허 검증 · 배상책임보험 가입');
+/* 선생님 카드·상세 공통 신뢰 표기 — v209: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형('면허 확인 후 공개')으로,
+   승인 완료 선생님이 생기면 완료형('면허 검증 · 배상책임보험 가입')으로 전환된다 */
+const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '면허 확인 후 공개' : '면허 검증 · 배상책임보험 가입');
+/* v209 — 홈 3칸 신뢰 카드 문구를 상태 연동: 실지원 0명·보험 견적 전(모두 프로필 심사 중)에는
+   '면허 확인 후 공개' · '보험 가입 후 활동' 미래형, 승인 완료 선생님이 생기면 '면허 검증 완료' · '보험 가입 완료' 완료형 */
+const trustItems = () => {
+  const ok = hasBookablePartner();
+  return [
+    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
+    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', sub: '40분 무료 평가' },
+  ];
+};
+/* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
 const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
 /* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
@@ -2687,7 +2788,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, TRUST, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { BRAND, won, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -5726,7 +5827,7 @@ return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNot
 
 __def('screens/home', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, TRUST, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } = __imp('data');
+const { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
@@ -5763,7 +5864,8 @@ function html(ctx) {
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
-  const trust = TRUST.map((t) => `
+  /* v209 — 신뢰 근거(면허·보험·24시간 전 환불/평가 절차)는 삭제하지 않고 3칸 균등 압축 카드로 시각화(상태 연동 문구) */
+  const trust = trustItems().map((t) => `
     <div role="listitem">
       ${icon(t.icon, { size: 22, stroke: 2 })}
       <b>${t.title}</b>
@@ -5864,18 +5966,20 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
+  <!-- v209 — 홈 첫 화면 압축·위계: 히어로 제목(26px/1.25 2줄) + 무료 평가 가치 + 주 CTA 1개(56px 파랑) + 보조 CTA(흰 배경 1px 테두리) + 3칸 신뢰 카드.
+     긴 설명(subCopy)은 아래 '이렇게 시작해요' 섹션 부제로 내린다 -->
   <div class="hello">
     <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
-    <p>${subCopy}</p>
+    <p class="hello-value209">첫 방문 40분 무료 평가</p>
     <div class="hello-cta">
-      <button class="btn" type="button" data-act="book" data-plan="eval">${bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
-      <button class="btn line" type="button" data-act="find">선생님 찾기</button>
+      <button class="btn hello-main209" type="button" data-act="book" data-plan="eval">무료 상담으로 시작하기</button>
+      <button class="btn line hello-sub209" type="button" data-act="find">선생님 둘러보기</button>
     </div>
   </div>
 
-  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
+  <div class="trust" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
 
-  <div class="trust" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+  <div class="home-quick" id="homeQuickFind" role="group" aria-label="빠른 찾기">${quickChips}</div>
 
 
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
@@ -5941,7 +6045,7 @@ function html(ctx) {
     </div>
 
     <div class="sec">
-      <div class="sec-head"><div><h3>이렇게 시작해요</h3></div></div>
+      <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
       <div class="steps">
         <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
@@ -6335,43 +6439,32 @@ function filtered(ctx, override) {
   return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
+/* v209 — 찾기 카드 3행 스캔 구조 통일:
+   1행 이름 + 심사중 배지 / 2행 분야·지역 1줄 말줄임 / 3행 가격 + '상담만 가능' 칩 + 우하단 44px 상담 버튼
+   카드 간격 12px · 내부 패딩 16px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
 function card(p, ctx, twoCol, q) {
   const reviewing = isPartnerReviewing(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
-  const sum = reviewSummaryOf(reviewsOf(ctx, p));
   const dist = f2(ctx, p);
-  /* v182 — 검색어가 이름·분야·태그·지역이 아니라 증상·분야 키워드로 맞은 경우 그 근거를 카드에 한 줄 적는다 */
-  const why = (() => {
-    const qq = String(q || '').trim();
-    if (!qq) return '';
-    const toks = qq.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean);
-    if (!toks.length) return '';
-    const basic = normalizeSearch(`${p.name || ''} ${p.shortName || ''} ${p.field || ''} ${p.fieldLabel || ''} ${p.license || ''} ${(p.tags || []).join(' ')} ${(p.areas || []).join(' ')}`);
-    if (toks.every((t) => basic.includes(t))) return '';
-    const kwHit = (p.keywords || []).filter((k) => toks.some((t) => normalizeSearch(k).includes(t) || t.includes(normalizeSearch(k))));
-    return kwHit.length ? `<div class="search-why">검색어 '${esc(qq)}' 일치 · 증상·분야 키워드 ${kwHit.slice(0, 3).map(esc).join(', ')}</div>` : '';
-  })();
   return `
-  <article class="tcard" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
-    <div class="top">
-      <span class="ph"><span class="avabox"${twoCol ? '' : ' style="width:72px;height:72px;border-radius:20px"'}>${bustSVG()}</span></span>
-      <div class="who">
-        <div class="name">${p.name}${!twoCol ? `<span class="badge">${p.license}</span>` : ''}</div>
-        <div class="field"><b>${p.fieldLabel}</b><br>${p.areas.join(' · ')} · ${daysLabel(p.days)} 가능</div>
-        <div class="verify">${icon('badge-check', { size: 14, stroke: 2 })}${partnerVerifyLabel(p)}</div>
-        ${sum.count ? `<div style="margin-top:5px"><span class="rating-badge">별점 ${sum.avgStars} · 후기 ${sum.count}</span></div>` : ''}
-        ${why}
-      </div>
+  <article class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-act="tcard" data-id="${p.id}" data-reviewing="${reviewing}" role="button" tabindex="0" aria-label="${p.name} 상세 보기">
+    <div class="tr209 tr209-1">
+      <span class="tname209">${p.name}</span>
+      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${p.license}</span>`}
+      <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="heart" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
+    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" aria-disabled="true" aria-label="${p.name} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${p.name} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
-    ${!twoCol ? `<div class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
-    <div class="foot">
+    <div class="tr209 tr209-2"><span class="tmeta209">${p.fieldLabel} · ${p.areas.join(' · ')}</span></div>
+    <div class="tr209 tr209-3">
+      <span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span>
+      <span class="tchip209">${reviewing ? '상담만 가능' : '예약 가능'}</span>
+      ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
+      <span class="tr209-sp"></span>
       ${reviewing
-    ? `<span class="next"><span class="status-pill-review">심사 중 · 상담으로 먼저 문의하기</span>${dist !== null ? `<span class="nx-t" style="font-weight:600">약 ${dist.toFixed(1)}km</span>` : ''}</span>`
-    : `<span class="next"><i></i><span class="nx-t">${partnerNextLabel(p)}${dist !== null ? ` · 약 ${dist.toFixed(1)}km` : ''}</span></span>`}
-      <span class="price">${won(BRAND.price)}원 <small>/ 60분</small></span>
+    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${p.name} 선생님 상담 문의하기">상담</button>`
+    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${p.name} 선생님 예약하기">예약</button>`}
     </div>
   </article>`;
 }
@@ -6664,6 +6757,17 @@ function mount(el, ctx) {
         const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
         if (rn) ctx.sheets.openNotify(ctx, rn);
         else if (r) ctx.sheets.openNotify(ctx, r.label);
+      } else if (a === 'tconsult') {
+        /* v209 — 카드 우하단 44px 상담 버튼: 선생님 맥락을 유지한 채 상담 문의로 바로 이동 */
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (!p) return;
+        ctx.state.consult.teacherId = p.id;
+        ctx.state.consult.planId = '';
+        ctx.state._consultKeepTeacher = true;
+        ctx.save();
+        ctx.go('consult', { push: true, anchor: 'inquiry' });
+      } else if (a === 'tbook') {
+        ctx.go(`detail/${act.dataset.id}`, { push: true });
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
@@ -6749,20 +6853,11 @@ function html(ctx, id) {
   const intro = reviewing
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
     : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
-  /* v184 — 매칭 근거: 찾기에서 고른 분야·검색어와 이 선생님의 실제 프로필(전문 분야·태그·키워드)이 맞는 지점만 보여준다 */
-  const fState = (ctx.state && ctx.state.find) || {};
-  const basis = partnerMatchBasis(p, fState.q, fState.cond);
-  const basisHit = basis.fieldHit || basis.tagHits.length || basis.kw.length || (!!basis.q && (basis.tagHits.length || basis.kw.length));
-  const basisCard = basisHit
-    ? `<div class="card" id="detailBasis" style="margin-bottom:10px">`
-      + (basis.fieldHit ? credRow('activity', `선택한 분야 · ${esc(basis.label || p.fieldLabel)}`, `${esc(p.name)} 선생님의 전문 분야(${esc(p.fieldLabel)})와 맞아요`) : '')
-      + (basis.q ? credRow('search', `검색어 '${esc(basis.q)}' 매칭`, `프로필 ${[].concat(basis.tagHits, basis.kw).length ? [].concat(basis.tagHits, basis.kw).slice(0, 4).map(esc).join(' · ') : p.fieldLabel}`) : '')
-      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
-      + `</div>`
-    : `<div class="card" id="detailBasis" style="margin-bottom:10px">`
-      + credRow('activity', `전문 분야 · ${esc(p.fieldLabel)}`, reviewing ? '분야·경력은 검증 후 확정돼요' : `${esc(p.license)} 선생님이 직접 등록한 전문 분야예요`)
-      + `<div class="cred"><span class="ic">${icon('verified', { size: 20, stroke: 2 })}</span><div><b>프로필 태그</b><span>${p.tags.map(esc).join(' · ')}</span></div></div>`
-      + `</div>`;
+  /* v209 — 신뢰 문구 시점 정합: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형 */
+  const verifyLicense = reviewing ? '면허 확인 후 공개' : '등록 시 면허 원본을 확인해요';
+  const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
+  const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
+  const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -6777,7 +6872,7 @@ function html(ctx, id) {
     <div class="cap">
       <span class="badge">${p.license} · ${p.status}</span>
       <h2>${p.name}</h2>
-      <p>${p.fieldLabel} · ${reviewing ? `경력 검증 중 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
+      <p>${p.fieldLabel} · ${reviewing ? `면허 확인 후 공개 · ${DETAIL_REGION} 상담 가능` : `경력 검증 완료 · ${DETAIL_REGION} 바로 예약`}</p>
     </div>
   </div>
 
@@ -6787,7 +6882,7 @@ function html(ctx, id) {
     <div><b>${won(BRAND.reward)}P</b><span>10회 완주</span></div>
   </div>
 
-  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력·배상책임보험 가입 서류를 확인하는 동안이에요. 심사가 끝나면 실제 사진과 경력이 표시되고 예약이 열려요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
 
   <div class="pad">
     <div class="sec" style="margin-top:30px">
@@ -6800,10 +6895,10 @@ function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
-        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '면허 원본 확인·검증 진행 중' : '등록 시 면허 원본을 확인해요')}
-        ${credRow('shield', '신원 · 배상책임보험', reviewing ? '보험 가입 준비 중 · 활동 시작 전 적용' : BRAND.insurance)}
-        ${credRow('users', '임상 경력', reviewing ? '경력·병원 정보는 면허·경력 검증 후 공개돼요' : '면허·경력 검증을 마친 정보만 표시해요')}
-        ${credRow('file', '전문 교육 이수', reviewing ? '교육 이수 내역은 검증 후 공개돼요' : '교육 이수 내역을 확인했어요')}
+        ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
+        ${credRow('shield', '신원 · 배상책임보험', verifyIns)}
+        ${credRow('users', '임상 경력', verifyCareer)}
+        ${credRow('file', '전문 교육 이수', verifyEdu)}
       </div>
     </div>
 
@@ -6822,7 +6917,7 @@ function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row('가능 요일', `${daysLabel(p.days)}요일`)}
+        ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
@@ -6855,14 +6950,12 @@ function html(ctx, id) {
       </div>
     </div>
 
-    <div class="sec">
-      <div class="sec-head"><div><h3>왜 이 선생님인지</h3><p>${reviewing ? '확정 전 안내' : '검증된 정보만으로 정리했어요'}</p></div></div>
-      ${basisCard}
-      <div class="card">
-        ${credRow('pin', reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 방문 가능`, reviewing ? '상담으로 방문 가능 여부를 먼저 확인해요' : '선택하신 방문 지역과 일치해요')}
-        ${credRow('activity', `${p.fieldLabel} 전문`, reviewing ? '분야·경력은 검증 후 확정돼요' : '선택하신 재활 분야와 맞아요')}
-        ${credRow('calendar', `${daysLabel(p.days)}요일 방문 가능`, reviewing ? '프로필 심사가 끝나면 예약 일정이 열려요' : '예약할 때 가능한 요일만 열려요')}
-        ${credRow('badge-check', `${p.license} 국가면허`, reviewing ? '서류·경력 검증 중 · 보험 가입 준비 중' : '면허 원본 확인 · 배상책임보험 가입')}
+    <div class="sec" id="detailCheck209">
+      <div class="sec-head"><div><h3>상담에서 확인할 것</h3><p>상담에서 세 가지만 먼저 확인해요</p></div></div>
+      <div class="card check209">
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>방문 가능 지역</b><span>${DETAIL_REGION} 방문이 가능한지 먼저 확인해요</span></div></div>
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>수술 시기</b><span>수술·시술 시기와 지금 상태를 여쭤봐요</span></div></div>
+        <div class="check-row209"><span class="check-ic209">${icon('check', { size: 15, stroke: 3 })}</span><div><b>통증 부위</b><span>통증이 있는 부위와 불편한 동작을 여쭤봐요</span></div></div>
       </div>
     </div>
 
@@ -6877,14 +6970,14 @@ function mount(el, ctx, id) {
   const fav0 = !reviewing && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v167 — 심사 중 선생님은 예약·결제 대신 상담만: '예약하기' 대신 '상담 문의하기'만 노출 */
-  ctx.setFixed(`<div class="cta-bar"><div class="detail-cta${reviewing ? ' is-two' : ''}">
+  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
+  ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' aria-disabled="true"' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
     <button class="btn" type="button" data-act="book">예약하기</button>`}
-  </div></div>`);
+  </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">심사 완료 후 찜할 수 있어요</p>' : ''}</div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
   bar?.addEventListener('click', (e) => {
@@ -7943,10 +8036,12 @@ function html(ctx) {
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
   const proxyOn = !!c.proxy;
-  /* v207 — 필수 항목(이름·연락처·문의 내용)을 채우기 전에는 제출 버튼을 비활성화하고 안내를 보여 준다 */
+  /* v209 — 상담 폼 대폭 간소화: 이름·전화번호만 필수, 문의 내용·수술·진단 3칸은 기본 접힌 '추가 정보 입력(선택)' 아코디언으로 정리 */
   const baseOk207 = String(c.name || '').trim().length >= 2 &&
-    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, '')) &&
-    String(c.body || '').trim().length >= 5;
+    /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(c.phone || '').trim().replace(/\s/g, ''));
+  /* v209 — 추가 정보(선택) 아코디언: 기본 접힘, 값이 있거나 검색 맥락으로 본문이 채워지면 펼친 상태로 시작한다(사용자가 접으면 그 상태 유지) */
+  const optFilled209 = !!(String(c.body || '').trim() || c.part || c.goal || String(c.surgeryKind || '').trim() || String(c.phase || '').trim() || String(c.doctorNote || '').trim() || String(c.doctorMemo || '').trim());
+  const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : (optFilled209 || !!c.contextQ);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -8056,6 +8151,7 @@ function html(ctx) {
 
   const form = `
     <div id="inqFormWrap" ${c.done ? 'hidden' : ''}>
+      <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <div class="inq-ctx-acts">
@@ -8067,7 +8163,6 @@ function html(ctx) {
         <span class="ipt-txt"><b>가족이 대신 신청</b><small>보호자·자녀가 어르신 대신 상담을 남길 수 있어요</small></span>
         <span class="ipt-sw" aria-hidden="true"><i></i></span>
       </button>
-      <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${c.name}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
@@ -8075,23 +8170,32 @@ function html(ctx) {
         <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${c.phone}">
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
-      <div class="field"><label for="inqTime">통화 희망 시간</label>
-        <select id="inqTime">${timeOpts}</select></div>
-      <div class="field" id="fInqBody"><label for="inqBody">문의 내용 <span class="req" aria-hidden="true">*</span></label>
-        ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
-          <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
-          <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
-        </div>` : ''}
-        <textarea id="inqBody" rows="4" aria-required="true" aria-invalid="false" aria-describedby="errInqBody" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea>
-        <p class="err" id="errInqBody">문의 내용을 입력해 주세요</p></div>
-      ${optionalBlock}
+      <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
+        <summary id="inqMoreSummary209">
+          <span class="im-t">추가 정보 입력(선택)</span>
+          <small class="im-s">문의 내용·수술·진단 정보 — 안 적어도 돼요</small>
+        </summary>
+        <div class="inq-more-body209">
+          <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
+          <div class="field" id="fInqTime"><label for="inqTime">통화 희망 시간 (선택)</label>
+            <select id="inqTime">${timeOpts}</select></div>
+          <div class="field" id="fInqBody"><label for="inqBody">문의 내용 (선택)</label>
+            ${autoPrefill203 ? `<div class="inq-autofill203" id="inqAutofill203" role="note" data-autofill203="1">
+              <span class="ia-msg">${icon('search', { size: 14, stroke: 2 })}검색에서 자동으로 채워진 문구예요</span>
+              <button type="button" class="ia-clear" id="inqPrefillClear203" data-act="prefill-clear">비우기</button>
+            </div>` : ''}
+            <textarea id="inqBody" rows="4" aria-required="false" aria-invalid="false" placeholder="예) 무릎 수술 후 회복 운동을 집에서 하고 싶어요. 방문 가능한지 궁금합니다.">${c.body}</textarea></div>
+          ${optionalBlock}
+        </div>
+      </details>
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
+      <p class="inq-pre209" id="inqPre209">제출 전에는 전송되지 않아요</p>
       <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">문의 남기기</button>
-      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름·연락처·문의 내용을 입력하면 문의를 남길 수 있어요.</p>
+      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 연락처를 입력하면 문의를 남길 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
@@ -8178,6 +8282,10 @@ function mount(el, ctx) {
     d.addEventListener('toggle', sync);
   });
 
+  /* v209 — 추가 정보(선택) 아코디언: 사용자가 펼침/접힘을 바꾸면 상태에 저장해 다시 그려도 유지 */
+  const moreD209 = el.querySelector('#inqMore209');
+  if (moreD209) moreD209.addEventListener('toggle', () => { c._moreOpen209 = !!moreD209.open; ctx.save(); });
+
   /* v197 — 민감정보 3항목(수술·진단 종류 / 시기 / 의사 주의사항) 중 하나라도 입력되면 동의 버튼을 필수(*)로 표시 */
   const sensitiveFilled197 = () => {
     const sk = el.querySelector('#inqSurgeryKind');
@@ -8221,7 +8329,7 @@ function mount(el, ctx) {
         const w207 = el.querySelector('#' + def207.wrap);
         if (w207 && (w207.getAttribute('data-touched') === '1' || w207.classList.contains('invalid'))) paintField207(def207);
       }
-      if (t.id === 'inqName' || t.id === 'inqPhone' || t.id === 'inqBody') syncSubmitState207();
+      if (t.id === 'inqName' || t.id === 'inqPhone') syncSubmitState207();
     }
   });
   el.addEventListener('change', (e) => {
@@ -8275,15 +8383,14 @@ function mount(el, ctx) {
     if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
   });
 
-  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다 */
+  /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다.
+     v209 — 이름·전화번호만 필수(문의 내용은 선택으로 완화) */
   const nameOk207 = (v) => String(v == null ? '' : v).trim().length >= 2;
   const phoneOk207 = (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(String(v == null ? '' : v).trim().replace(/\s/g, ''));
-  const bodyOk207 = (v) => String(v == null ? '' : v).trim().length >= 5;
   const reqDefs207 = () => {
     const list = [
       { wrap: 'fInqName', input: 'inqName', test: nameOk207 },
-      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 },
-      { wrap: 'fInqBody', input: 'inqBody', test: bodyOk207 }
+      { wrap: 'fInqPhone', input: 'inqPhone', test: phoneOk207 }
     ];
     if (c.proxy) {
       list.push(
@@ -8294,6 +8401,14 @@ function mount(el, ctx) {
       );
     }
     return list;
+  };
+  /* v209 — 오류 시 첫 오류 필드로 스크롤·포커스 */
+  const focusFirstInvalid209 = () => {
+    try {
+      const bad = reqDefs207().map((d) => el.querySelector('#' + d.wrap)).filter((w) => w && w.classList.contains('invalid'))[0];
+      const inp = bad && bad.querySelector('input,select,textarea');
+      if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
+    } catch (_) {}
   };
   const reqDef207 = (inputId) => reqDefs207().filter((d) => d.input === inputId)[0] || null;
   const paintField207 = (def) => {
@@ -8308,8 +8423,8 @@ function mount(el, ctx) {
   const syncSubmitState207 = () => {
     const btn = el.querySelector('#inqSubmit');
     if (!btn) return true;
-    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone'); const bEl = el.querySelector('#inqBody');
-    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value) && bodyOk207(bEl && bEl.value);
+    const nEl = el.querySelector('#inqName'); const pEl = el.querySelector('#inqPhone');
+    const ok = nameOk207(nEl && nEl.value) && phoneOk207(pEl && pEl.value);
     const busy = !!ctx.state._inqBusy;
     btn.disabled = !ok || busy;
     btn.setAttribute('aria-disabled', (!ok || busy) ? 'true' : 'false');
@@ -8466,15 +8581,9 @@ function mount(el, ctx) {
       if (ctx.state._inqBusy) return;
       const okName = validate('fInqName', 'inqName', (v) => v.length >= 2);
       const okPhone = validate('fInqPhone', 'inqPhone', (v) => /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, '')));
-      const okBody = validate('fInqBody', 'inqBody', (v) => v.length >= 5);
-      if (!okName || !okPhone || !okBody) {
+      if (!okName || !okPhone) {
         ctx.toast('입력하지 않은 항목을 확인해 주세요');
-        /* v207 — 첫 번째 잘못된 필드로 포커스를 옮겨 바로 고칠 수 있게 한다 */
-        try {
-          const bad = ['fInqName', 'fInqPhone', 'fInqBody'].map((w) => el.querySelector('#' + w)).filter((w) => w && w.classList.contains('invalid'))[0];
-          const inp = bad && bad.querySelector('input,textarea');
-          if (inp) { inp.focus(); if (inp.scrollIntoView) inp.scrollIntoView({ block: 'center' }); }
-        } catch (_) {}
+        focusFirstInvalid209();
         return;
       }
       /* v192 — '가족이 대신 신청' ON일 때만 신청자 관계·방문 대상자 정보·본인 동의 확인을 검사한다.
@@ -8484,7 +8593,7 @@ function mount(el, ctx) {
         const okTN = validate('fInqTargetName', 'inqTargetName', (v) => v.length >= 2);
         const okTA = validate('fInqTargetAge', 'inqTargetAge', (v) => !!v);
         const okTR = validate('fInqTargetRegion', 'inqTargetRegion', (v) => !!v);
-        if (!okRel || !okTN || !okTA || !okTR) { ctx.toast('방문 대상자 정보를 확인해 주세요'); return; }
+        if (!okRel || !okTN || !okTA || !okTR) { ctx.toast('방문 대상자 정보를 확인해 주세요'); focusFirstInvalid209(); return; }
         if (!c.proxyConsent) { ctx.toast('방문 대상자 본인의 동의 확인이 필요해요'); return; }
       }
       if (!c.agree) { ctx.toast('연락을 위한 개인정보 동의가 필요해요'); return; }
@@ -8493,8 +8602,11 @@ function mount(el, ctx) {
       const sensOn197 = sensitiveFilled197();
       if (sensOn197 && !c.sensitiveConsent) {
         ctx.toast('수술·진단 종류·시기·의사 주의사항을 입력했어요. 민감정보 수집·이용 동의에 체크해 주세요');
+        const more209 = el.querySelector('#inqMore209');
+        if (more209 && !more209.open) { more209.open = true; c._moreOpen209 = true; }
         const sBtn = el.querySelector('#inqSensitiveConsent');
         if (sBtn && sBtn.scrollIntoView) { try { sBtn.scrollIntoView({ block: 'center' }); } catch (_) {} }
+        if (sBtn) { try { sBtn.focus(); } catch (_) {} }
         return;
       }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
@@ -9412,8 +9524,8 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v208';
-  } catch (_) { return 'v208'; }
+    return (m && m.getAttribute('content')) || 'v209';
+  } catch (_) { return 'v209'; }
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
@@ -11522,7 +11634,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v208',
+  version: 'v209',
   brand: BRAND,
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),

@@ -55,6 +55,8 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
   'use strict';
   window.__TT_DEVTOOLS__ = true;
   window.__TT_DEMO156__ = true;
+  /* v209 — 데모 전용 '예시 시연' 라벨을 CSS 로 켜기 위한 표식 */
+  try { document.documentElement.classList.add('is-demo156'); } catch (e) {}
   var INITIAL_HASH156 = String(location.hash || '');
   var W = window, blockedLog = [];
   function isExternal(u) {

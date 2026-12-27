@@ -42,12 +42,8 @@ export const RESERVATION_STATUS = {
 };
 export const reservationStatusOf = (id) => RESERVATION_STATUS[id] || RESERVATION_STATUS.none;
 
-// 홈 히어로 아래 3칸 신뢰 바
-export const TRUST = [
-  { id: 'license', icon: 'badge-check', title: '면허 검증', sub: '국가면허 확인' },
-  { id: 'insurance', icon: 'shield', title: '배상책임보험', sub: '회사 일괄 가입' },
-  { id: 'refund', icon: 'refund', title: '100% 환불', sub: '24시간 전까지' },
-];
+// 홈 히어로 아래 3칸 신뢰 바 — v209: 상태 연동(심사 완료·보험 계약 전에는 미래형, 승인 완료 선생님이 생기면 완료형)
+// (trustItems()는 hasBookablePartner 정의 아래에 있다)
 
 // 홈 "어떤 재활이 필요하세요?" — 상태별 진입 6종 (v3)
 // v170 · 몸 상태 기록 — 움직임 범위 3단 (진단·처방 표현 없이 일상 느낌만)
@@ -235,8 +231,20 @@ export function partnerMatchBasis(p, q, cond) {
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
 export const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
-/* 선생님 카드·상세 공통 신뢰 표기 — 심사 중이면 '검증 완료·보험 가입' 대신 준비 중임을 정직하게 적는다 */
-export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '서류·경력 검증 중' : '면허 검증 · 배상책임보험 가입');
+/* 선생님 카드·상세 공통 신뢰 표기 — v209: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형('면허 확인 후 공개')으로,
+   승인 완료 선생님이 생기면 완료형('면허 검증 · 배상책임보험 가입')으로 전환된다 */
+export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '면허 확인 후 공개' : '면허 검증 · 배상책임보험 가입');
+/* v209 — 홈 3칸 신뢰 카드 문구를 상태 연동: 실지원 0명·보험 견적 전(모두 프로필 심사 중)에는
+   '면허 확인 후 공개' · '보험 가입 후 활동' 미래형, 승인 완료 선생님이 생기면 '면허 검증 완료' · '보험 가입 완료' 완료형 */
+export const trustItems = () => {
+  const ok = hasBookablePartner();
+  return [
+    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
+    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', sub: '40분 무료 평가' },
+  ];
+};
+/* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
 export const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
 /* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
