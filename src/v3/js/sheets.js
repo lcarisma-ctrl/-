@@ -209,6 +209,58 @@ export function openNotify(ctx, regionName) {
   });
 }
 
+/* ---------- v222 — 선생님 선택 후 '이 선생님으로 시작하기' : 심사 중 정직 안내 + 예약 오픈 알림 ---------- */
+export function openTeacherNotify(ctx, p) {
+  const nm = (p && (p.shortName || p.name)) || '선생님';
+  const approved = !!(p && p.approved);
+  const lead = approved
+    ? `${escHtml(nm)}은 면허 확인을 마쳤어요. 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.`
+    : '면허·보험 확인 후 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.';
+  let agreed = false;
+  openSheet('예약 오픈 알림 신청',
+    `<p class="sheet-lead">${lead}</p>`
+    + `<p class="sheet-lead" style="margin-top:6px"><b>${escHtml(nm)}</b> · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}</p>`
+    + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
+    + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
+    + '<button class="btn" type="button" id="tNotifySubmit">오픈 알림 신청하기</button>'
+    + '<button class="btn line" type="button" id="tNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
+  bodyEl.querySelector('#tNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#tNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
+  bodyEl.querySelector('#tNotifySubmit').addEventListener('click', () => {
+    const wrapEl = bodyEl.querySelector('#fTNotify');
+    const v = bodyEl.querySelector('#inTNotify').value.trim();
+    const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
+    wrapEl.classList.toggle('invalid', !ok);
+    if (!ok) return;
+    if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
+    const phone = normPhone(v);
+    const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, at: new Date().toISOString() });
+    ctx.state.teacherNotice = list.slice(0, 20);
+    ctx.save();
+    const btn = bodyEl.querySelector('#tNotifySubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
+    api.intakeBooking({
+      name: '예약 오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[예약 오픈 알림] ${nm}`,
+      wishTime: nm, passId: 'consult', passName: '예약 오픈 알림', field: (p && p.fieldLabel) || '예약 오픈 알림', note: `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`, source: 'teacher-notice',
+    }).then(() => {
+      closeSheet();
+      ctx.toast(`${nm} 예약 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+    }).catch(() => {
+      closeSheet();
+      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.rerender();
+    });
+  });
+  bodyEl.querySelector('#tNotifyConsult').addEventListener('click', () => {
+    closeSheet();
+    ctx.state.consult.teacherId = (p && p.id) || null;
+    ctx.state.consult.planId = '';
+    ctx.state._consultKeepTeacher = true;
+    ctx.go('consult', { push: true });
+  });
+}
+
 /* ---------- 찾기 필터 ---------- */
 export function openFilter(ctx) {
   /* v182 — 필터는 시트 안의 임시값(draft)으로 고르고, '선생님 보기'를 눌러야 실제로 적용한다.

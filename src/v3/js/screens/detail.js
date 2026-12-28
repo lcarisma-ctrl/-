@@ -72,6 +72,9 @@ export function html(ctx, id) {
     <div class="ab-row ab-wait214"><b>아직 안 되는 것</b><span>${esc(availWait)}</span></div>
   </section>
 
+  <!-- v222 — 첫 결제 시 40분 무료 평가 쿠폰 안내(결제 오픈 전에는 '열리면 적용'으로 정직하게) -->
+  <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>첫 결제 시 40분 무료 평가 쿠폰</b>${bookable ? ' 포함' : ' · 예약·결제가 열리면 적용돼요'}</span></p>
+
   <div class="stat-line214">
     <span><b>무료</b> 첫 방문 평가 40분</span>
     ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 확인 후 안내' : '예약 준비 중 · 이용 금액은 확인 후 안내'}</span>`}
@@ -81,6 +84,7 @@ export function html(ctx, id) {
     : (bookable ? '' : `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 이 화면에서 예약·결제가 열려요. 배상책임보험은 아직 가입 예정이며, 지금은 무료 평가 상담을 먼저 받아요.</p></details></div>`)}
 
   <div class="pad">
+    ${reviewing ? `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>` : ''}
     ${placeholder ? '' : `<div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>소개</h3></div>
       <p class="detail-intro">${intro}</p>
@@ -115,7 +119,7 @@ export function html(ctx, id) {
         ${row('방문 지역', detailRegionText(reviewing))}
         ${row('가능한 요일', placeholder ? '희망 요일 상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
-        ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
+        ${row('첫 방문 평가', '첫 결제 시 40분 무료 평가 쿠폰 포함 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
@@ -157,15 +161,52 @@ export function mount(el, ctx, id) {
   const fav0 = bookable && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구
-     v217 — 예약 가능(bookable)일 때만 [선생님 채팅][예약하기], 아니면 [상담 문의하기] */
+  /* v222 — 주 버튼은 '이 선생님으로 시작하기 (첫 결제 무료 평가 쿠폰)'
+     · 예약 가능(bookable): 해당 선생님 booking/{id}(상품 eval — 첫 방문 무료 평가) 로 이동
+     · 심사 중(reviewing): 실결제·실예약 차단 유지 — 클릭 시 '면허·보험 확인 후 예약·결제가 열려요 · 오픈 알림 신청' 시트로 정직 안내 */
+  const startLabel = '<span>이 선생님으로 시작하기</span><small>첫 결제 무료 평가 쿠폰</small>';
   ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
-    ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
-    : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
-    <button class="btn" type="button" data-act="book">예약하기</button>`}
+    ? `<button class="btn start-btn222" type="button" data-act="start">${startLabel}</button>`
+    : `<button class="btn line" type="button" data-act="chat" aria-label="선생님 채팅">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
+    <button class="btn start-btn222" type="button" data-act="book">${startLabel}</button>`}
   </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">선생님 확인 후 찜할 수 있어요</p>' : ''}</div>`);
+
+  /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다
+     v192 — 기존 문의 본문이 이미 있으면 절대 덮어쓰지 않는다(데이터 유실 방지) */
+  const goConsult = () => {
+    const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
+    const c0 = ctx.state.consult;
+    const prevQ = String(c0.contextQ || '');
+    const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
+    const curBody = String(c0.body || '');
+    if (qctx) {
+      if (!curBody.trim()) { c0.body = consultPrefillFor(qctx); c0._bodyPrefill = true; }
+      else if (curBody.trim() === consultPrefillFor(qctx)) { c0._bodyPrefill = true; }
+      else { c0._bodyPrefill = false; }
+    } else if (prevQ && curBody.trim() === prevPrefill) {
+      /* 검색 맥락이 사라지고 본문이 그 프리필뿐이면 비운다(v191 동작 유지) — 사용자가 쓴 본문은 건드리지 않는다 */
+      c0.body = '';
+      c0._bodyPrefill = false;
+    }
+    c0.contextQ = qctx;
+    ctx.state._consultKeepQ = !!qctx;
+    ctx.state.consult.teacherId = p.id;
+    ctx.state.consult.planId = '';
+    ctx.state._consultKeepTeacher = true;
+    ctx.go('consult', { push: true });
+  };
+  /* v222 — '이 선생님으로 시작하기': 예약 가능이면 그 선생님 booking/{id}(product eval) · 심사 중이면 정직 안내 시트 */
+  const startWithTeacher = () => {
+    if (!isPartnerBookable(p)) {
+      if (ctx.sheets && typeof ctx.sheets.openTeacherNotify === 'function') ctx.sheets.openTeacherNotify(ctx, p);
+      else ctx.toast('면허·보험 확인 후 예약·결제가 열려요 · 오픈 알림 신청');
+      return;
+    }
+    ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: 'eval', dateIso: '', time: null, agree: false };
+    ctx.go(`booking/${p.id}`, { push: true });
+  };
 
   const bar = document.querySelector('#fixed .detail-cta');
   bar?.addEventListener('click', (e) => {
@@ -183,39 +224,14 @@ export function mount(el, ctx, id) {
       b.setAttribute('aria-label', on ? '찜 해제' : '찜하기');
       b.innerHTML = icon(on ? 'heart-fill' : 'heart', { size: 23, stroke: 2 });
       ctx.toast(on ? '찜한 선생님에 담았어요' : '찜을 해제했어요');
+    } else if (act === 'start' || act === 'book') {
+      startWithTeacher();
     } else if (act === 'consult') {
-      /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다
-         v192 — 기존 문의 본문이 이미 있으면 절대 덮어쓰지 않는다(데이터 유실 방지).
-                비어 있을 때만 자동 프리필하고, 본문이 있으면 맥락 칩 + '문구 넣기' 버튼으로만 반영한다. */
-      const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
-      const c0 = ctx.state.consult;
-      const prevQ = String(c0.contextQ || '');
-      const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
-      const curBody = String(c0.body || '');
-      if (qctx) {
-        if (!curBody.trim()) { c0.body = consultPrefillFor(qctx); c0._bodyPrefill = true; }
-        else if (curBody.trim() === consultPrefillFor(qctx)) { c0._bodyPrefill = true; }
-        else { c0._bodyPrefill = false; }
-      } else if (prevQ && curBody.trim() === prevPrefill) {
-        /* 검색 맥락이 사라지고 본문이 그 프리필뿐이면 비운다(v191 동작 유지) — 사용자가 쓴 본문은 건드리지 않는다 */
-        c0.body = '';
-        c0._bodyPrefill = false;
-      }
-      c0.contextQ = qctx;
-      ctx.state._consultKeepQ = !!qctx;
-      ctx.state.consult.teacherId = p.id;
-      ctx.state.consult.planId = '';
-      ctx.state._consultKeepTeacher = true;
-      ctx.go('consult', { push: true });
+      goConsult();
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
-    } else if (act === 'book') {
-      /* v217 — 예약 가능(bookable)일 때만 해당 선생님의 booking/{id} 로 이동(파라미터 없는 #/booking → #/find 튕김 수정) */
-      if (!isPartnerBookable(p)) { ctx.toast('예약 준비 중이라 무료 평가 상담만 먼저 받고 있어요'); return; }
-      ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
-      ctx.go(`booking/${p.id}`, { push: true });
     }
   });
 
@@ -223,6 +239,7 @@ export function mount(el, ctx, id) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'back') ctx.back('find');
+    else if (b.dataset.act === 'consult') goConsult();
     else if (b.dataset.act === 'share') {
       /* v182 — 다른 공유 버튼과 같은 방식(복사 실패 시 대체 복사, 실제 성공했을 때만 성공 안내)으로 통일 */
       const text = `똑똑쌤 ${p.name} 선생님 소개\n${location.href}`;

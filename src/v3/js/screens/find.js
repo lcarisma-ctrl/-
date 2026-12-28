@@ -71,32 +71,43 @@ export function filtered(ctx, override) {
   return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
-/* v209 — 찾기 카드 3행 스캔 구조 통일:
-   1행 이름 + 심사중 배지 / 2행 분야·지역 1줄 말줄임 / 3행 가격 + '상담만 가능' 칩 + 우하단 44px 상담 버튼
-   카드 간격 12px · 내부 패딩 16px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
+/* v209 — 찾기 카드 3행 스캔 구조 통일 (v222 — 홈 선생님 카드와 같은 톤: 아바타 · 정직 배지('프로필 심사 중') · 첫 결제 무료 평가 쿠폰 적용 예정 칩)
+   1행 이름 + 배지 / 2행 분야·지역 / 쿠폰 칩 / (숨김) 3행 가격 + 상담 버튼
+   카드 간격 12px · 내부 패딩 12px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
 function card(p, ctx, twoCol, q) {
   const reviewing = isPartnerReviewing(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
   const dist = f2(ctx, p);
-  /* v214 — 접근성: 카드 루트의 role=button + 안쪽 버튼 중첩을 없엔다(div + 이름 버튼 + 찜 버튼 + 상담 버튼이 각각 독립 버튼). 심사 중 카드에는 가격을 숨긴다 */
+  const tone = (p.tone === 'cream' || p.tone === 'mint') ? p.tone : 'blue';
+  const statusTxt = reviewing ? (isPartnerApproved(p) ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
+  const visual = p.photo
+    ? `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">`
+    : bustSVG('tav222-svg');
+  /* v214 — 접근성: 카드 루트의 role=button + 안쪽 버튼 중첩을 없앱다(div + 이름 버튼 + 찜 버튼 + 상담 버튼이 각각 독립 버튼). 심사 중 카드에는 가격을 숨긴다 */
   return `
-  <div class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${p.id}" data-reviewing="${reviewing}">
+  <div class="tcard tcard209 tcard222${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
+    <span class="tav222 tone-${tone}" aria-hidden="true">${visual}</span>
+    <div class="tbody222">
     <div class="tr209 tr209-1">
-      <button class="tnamebtn214" type="button" data-act="tcard" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      ${reviewing ? `<span class="tbadge209">${isPartnerApproved(p) ? '활동 준비 중' : '확인 중'}</span>` : `<span class="badge">${esc(p.license)}</span>`}
+      <button class="tnamebtn214" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
       <span class="tr209-sp"></span>
       ${reviewing
     ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
     : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
     </div>
     <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
+    <div class="tr209 tr209-c222">
+      ${reviewing ? `<span class="tbadge209">${statusTxt}</span>` : `<span class="badge">${esc(p.license)} · ${statusTxt}</span>`}
+      <span class="cp222">${icon('ticket', { size: 13, stroke: 2 })}<span>첫 결제 무료 평가 쿠폰 <em>${reviewing ? '적용 예정' : '포함'}</em></span></span>
+    </div>
     <div class="tr209 tr209-3">
       ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 확인 후 금액 안내' : '확인 후 금액 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 상담 신청하기">상담 신청</button>`
-    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
+    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 상담 신청하기">상담 신청</button>`
+    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
+    </div>
     </div>
   </div>`;
 }

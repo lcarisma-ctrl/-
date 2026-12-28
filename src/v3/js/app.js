@@ -1,7 +1,7 @@
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 import { icon } from './icons.js';
-import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, isPartnerBookable, hasBookablePartner, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } from './data.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, POLICY, isPartnerReviewing, isPartnerBookable, hasBookablePartner, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } from './data.js';
 import * as sheets from './sheets.js';
 import * as Home from './screens/home.js';
 import * as Find from './screens/find.js';
@@ -44,6 +44,7 @@ const freshBooking = () => ({
 const state = {
   favs: new Set(),
   homeRegion: 'ilsandong',
+  homeCond: '전체',
   find: { cond: '전체', region: 'all', gender: '전체', career: '전체', day: '전체', time: '전체', q: '', sort: 'recommend', favOnly: false, twoCol: false },
   booking: freshBooking(),
   // 예약 상태값 (none / requested / confirmed) — 선생님·관리자 앱과 공유하는 기준값
@@ -58,6 +59,7 @@ const state = {
   /* v192 — 보호자 리포트 공유 대상(본인 / 보호자 / 본인·보호자 함께) */
   reportTarget: '',
   regionNotice: [],
+  teacherNotice: [],
   profileName: '',
   profile: { name: '', guardianName: '', guardianPhone: '', email: '' },
   addresses: [],
@@ -371,6 +373,7 @@ const ctx = {
   resetAll() {
     state.favs = new Set();
     state.homeRegion = 'ilsandong';
+    state.homeCond = '전체';
     state.booking = freshBooking();
     state.reservation = { id: '', status: 'none', partnerId: null, planId: null, dateIso: '', time: '', name: '', phone: '', addr: '', memo: '', pay: '' };
     state.bookings = [];
@@ -721,6 +724,7 @@ function loadSaved() {
   try {
     if (Array.isArray(s.favs)) state.favs = new Set(s.favs);
     if (s.homeRegion) state.homeRegion = s.homeRegion;
+    if (typeof s.homeCond === 'string') state.homeCond = s.homeCond;
     if (s.find && typeof s.find === 'object') state.find = Object.assign(state.find, s.find);
     if (s.reservation && RESERVATION_STATUS[s.reservation.status]) state.reservation = Object.assign(state.reservation, s.reservation);
     if (Array.isArray(s.bookings)) state.bookings = s.bookings;
@@ -733,6 +737,7 @@ function loadSaved() {
     /* v219 — 예전(v218 이하) 저장값에 남은 _moreOpen209 를 지워 선택 항목은 항상 접힌 상태로 시작한다 */
     if (state.consult) state.consult._moreOpen209 = null;
     if (Array.isArray(s.regionNotice)) state.regionNotice = s.regionNotice;
+    if (Array.isArray(s.teacherNotice)) state.teacherNotice = s.teacherNotice;
     if (s.profileName) state.profileName = s.profileName;
     if (s.profile && typeof s.profile === 'object') state.profile = Object.assign(state.profile, s.profile);
     if (Array.isArray(s.addresses)) state.addresses = s.addresses;
@@ -967,8 +972,10 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v221',
+  version: 'v222',
   brand: BRAND,
+  /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
+  policy: POLICY,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
   renderStats: () => ({ count: renderCount, guarded: renderGuarded, wave: renderQueue.length }),
