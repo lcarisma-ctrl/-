@@ -481,7 +481,7 @@ async function until(fn, ms) {
     ];
     const badCase = cases.map(([raw, want, ortho]) => {
       const fp = D.partnerFromApprovedServer({ id: 'f1', name: '김O', field: raw, verified: {}, insuranceChecked: false });
-      const okc = fp.field === want && D.isOrthoPartner(fp) === ortho && (ortho ? fp.fieldLabel.length > 0 : true);
+      const okc = fp.field === want && fp.fieldLabel === want && D.isOrthoPartner(fp) === ortho;
       return okc ? null : [raw, fp.field, D.isOrthoPartner(fp)];
     }).filter(Boolean);
     ok('N7 지원서 분야 10종 → 표준 taxonomy 매핑(정형·통증 → 근골격계·수술 후 · isOrthoPartner true · 환자 카테고리·검색 매칭)',

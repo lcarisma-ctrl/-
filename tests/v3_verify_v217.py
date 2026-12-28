@@ -814,6 +814,11 @@ async def main():
                 hero320['h2sw'] <= hero320['h2cw'] + 1 and hero320['cardSw'] <= hero320['cardCw'] + 1, hero320)
             chk('17d 히어로 대비 — 캡션 잉크 패널 배경(#0E1B33) 위 흰 글씨 ≥ 4.5:1 · shade 숨김', hero320['shade'] == 'none' and _ratio('#FFFFFF', '#0E1B33') >= 4.5 and hero320['capBg'] == 'rgb(14, 27, 51)', [hero320['shade'], hero320['capBg']])
             await shot(pg, 'index-320-lg-hero.png')
+            await pg.evaluate("() => { const c=document.querySelector('.hero-card'); c.scrollIntoView({block:'center'}); }")
+            await pg.wait_for_timeout(300)
+            hc320 = await pg.evaluate("() => { const c=document.querySelector('.hero-card').getBoundingClientRect(); return { t: Math.round(c.top), b: Math.round(c.bottom), vh: innerHeight }; }")
+            chk('17d 히어로 카드 캡처 — 스크롤 후 카드 전체가 화면 안(잘림 0)', hc320['t'] >= 0 and hc320['b'] <= hc320['vh'], hc320)
+            await shot(pg, 'index-320-lg-hero-card.png')
             all_errs += errs
             await ctx.close()
 
