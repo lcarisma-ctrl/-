@@ -678,7 +678,7 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
   ok('L2 결제·예약 가드 유지 — bookable 라우팅(booking/{id}) · 비 bookable 이면 상담 전환', /const startWithTeacher = \(\) => \{[\s\S]{0,260}if \(!isPartnerBookable\(p\)\)/.test(DETAILJS) && /ctx\.go\(`booking\/\$\{p\.id\}`/.test(DETAILJS) && /ctx\.bookOrConsult\(b\.dataset\.plan \|\| 'eval'\)/.test(HOMEJS));
   ok('L3 v224 성과 유지 — 웜 히어로(--warm-0 #F9F8F4) · 바닥 밀착 화이트 탭바(v224.css 유지) · PT/OT 모노그램', /--warm-0:\s*#F9F8F4/.test(TOKENS_CSS) && /\.tabbar \{[\s\S]{0,200}border-top: 1px solid var\(--tab-line\)/.test(V224_CSS) && /\.m223/.test(V223_CSS) && /\.m225/.test(V225_CSS));
   ok('L4 고객 앱 소스에 "프로필 심사 중" 표시 문구 0(주석 제외)', !/['"`][^'"`]*프로필 심사 중/.test((DATA3JS + FINDJS + DETAILJS + HOMEJS + RECORDSJS + CONSULTJS).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
-  ok('L5 pages/privacy.html · .github/workflows/qa.yml · relay.py 무변경(존재 확인)', fs.existsSync(path.join(ROOT, 'pages', 'privacy.html')) && fs.existsSync(path.join(ROOT, '.github', 'workflows', 'qa.yml')) && fs.existsSync(path.join(ROOT, 'tmp', '_v210_server', 'relay.py')));
+  ok('L5 pages/privacy.html · .github/workflows/qa.yml 존재(저장소 포함 파일만 확인)', fs.existsSync(path.join(ROOT, 'pages', 'privacy.html')) && fs.existsSync(path.join(ROOT, '.github', 'workflows', 'qa.yml')));
 
   console.log('\n===== v225 jsdom 결과: ' + pass + ' / ' + (pass + fails.length) + ' =====');
   if (fails.length) {
