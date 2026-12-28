@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v219">
+  <meta name="app-version" content="v220">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -2598,6 +2598,63 @@ html.gate-open,html.gate-open body{overflow:hidden}
   .stage__copy .stage__foot { margin-top: 20px; }
   .stage__copy .stage__foot a { color: var(--blue-d); font-weight: var(--fw-eb); text-decoration: underline; }
 }
+
+/* ==========================================================================
+   똑똑쌤 v220 — 홈 초압축(독립 블록 ≤7 · 3.5화면 이내) · 프로모 CTA 제거
+   원칙: 첫 화면 CTA = '무료 평가 상담하기' 1개(프로모 슬라이드는 비상호작용 요약 배너)
+         홈 전체 CTA = 상단 히어로 + 최하단 1회(총 2회) · 자가 측정/과정/후기/FAQ/비교는 한 접힘 블록
+   ========================================================================== */
+
+/* 1) 첫 화면 — 안심 칩 3개를 히어로(hello) 안으로 합쳐 한 블록으로 센다 */
+.hello .trust-line214 { margin: var(--sp-3) 0 0; }
+
+/* 2) 프로모 슬라이드 — 버튼·링크 없는 텍스트 요약 배너(높이도 압축) */
+.hero-carousel { margin-top: var(--sp-3); }
+.hero-card { cursor: default; }
+.hero-card img { aspect-ratio: 16 / 7; }
+.hero-card .cap { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+.hero-card .cap h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-18); line-height: 1.3; }
+.hero-card .cap p { margin: 0; font-size: var(--fs-14); line-height: 1.5; }
+.hero-dots { margin-top: 0; }
+
+/* 3) '어떤 재활이 필요하세요?' + 선생님 찾기 통합 섹션 */
+.home-cond220 .sec-head { margin-bottom: var(--sp-2); }
+.home-cond220 .cond-grid { gap: var(--sp-2); }
+.home-cond220 .cond { min-height: 0; padding: var(--sp-3) 6px; }
+.home-cond220 .cond .ic { width: 34px; height: 34px; margin-bottom: var(--sp-1); }
+.home-cond220 .reco-review215 { margin-top: var(--sp-3); box-shadow: none; background: var(--gray-2); border: 0; }
+.home-cond220 .hscroll { margin-top: var(--sp-3); }
+
+/* 4) 가격 카드 — 높이 압축 */
+.home-price220 .price-card { padding: var(--sp-5) var(--sp-4); border-radius: var(--r-card); }
+.home-price220 .price-card h3 { font-size: var(--fs-18); }
+.home-price220 .price-card > p { margin-bottom: var(--sp-1); font-size: var(--fs-13); }
+.home-price220 .price-policy { margin-bottom: var(--sp-2); }
+.home-price220 .price-row { padding: var(--sp-3); border-radius: var(--r-md); }
+.home-price220 .price-row .l b { font-size: var(--fs-15); }
+.home-price220 .price-row .r b { font-size: var(--fs-16); }
+.home-price220 .price-rule-more219 { margin-top: var(--sp-2); }
+
+/* 5) '더 알아보기' — 자가 측정·이용 과정·후기·FAQ·비교를 한 접힘 블록에 모은다 */
+.home-more220 > summary { min-height: var(--tap); }
+.hm220-body { display: grid; gap: var(--sp-5); padding: var(--sp-4); }
+.hm220-sub { display: grid; gap: var(--sp-2); min-width: 0; }
+.hm220-h { margin: 0; font-size: var(--fs-15); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--navy); }
+.hm220-p { margin: 0; font-size: var(--fs-15); line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.hm220-sub .sl-safety { margin: 0; }
+.hm220-sub .tool-grid { margin-top: var(--sp-1); }
+.hm220-sub .steps { padding: var(--sp-1) var(--sp-3); }
+.hm220-sub .review-empty { padding: 0; }
+.home-subdet220 { border-radius: var(--r-md); box-shadow: none; }
+.home-subdet220 + .home-subdet220 { margin-top: 0; }
+.home-subdet220 > .home-faq { margin: 0 var(--sp-3) var(--sp-3); box-shadow: none; }
+.home-subdet220 > .more { margin: 0 var(--sp-3) var(--sp-3); min-height: var(--tap); }
+.home-subdet220 > .cmp-card { margin: 0 var(--sp-3) var(--sp-3); }
+
+/* 6) 최하단 상담 CTA 1회 — 주 CTA와 같은 --blue-d(#1B64DA · 흰 글씨 5.41:1) */
+.home-cta220 { margin-top: var(--sec-gap); }
+.home-cta220 .btn.home-cta220-btn { width: 100%; min-height: var(--cta-h-lg); background: var(--blue-d); color: var(--gray-0); font-size: var(--fs-16); font-weight: var(--fw-eb); border-radius: var(--r-btn); }
+.home-cta220 .btn.home-cta220-btn:active { background: var(--blue-hover); }
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -7742,7 +7799,7 @@ return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNot
 
 __def('screens/home', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } = __imp('data');
+const { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const store = __imp('core/store');
 const { gateSkipped } = __imp('core/gate');
@@ -7816,29 +7873,27 @@ function html(ctx) {
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
-  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
-  /* v219 — 슬라이드 안내 속 CTA 문장 제거: 첫 화면 주 CTA 1개만 남긴다(카드 자체는 누를 수 있음) */
+  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활).
+     v220 — 슬라이드는 버튼·링크 없는 비상호작용 '텍스트 요약' 배너로 단순화한다(슬라이드 내부 두 번째 CTA 0).
+     첫 화면의 CTA는 '무료 평가 상담하기' 1개뿐 — 스와이프·점·일시정지는 그대로 동작한다. */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 정하세요.',
-      aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담 신청하기',
-      act: bookable ? 'book' : 'consult', plan: 'eval',
+      label: '첫 방문 40분 무료 평가 안내',
     },
     {
       img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
       badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어가요',
       desc: '퇴근 후나 주말에 집으로 방문해요.',
-      aria: '어깨·허리 통증 — 관련 선생님 찾기',
-      act: 'quickfind', findCond: ORTHO_COND, findQ: '',
+      label: '어깨·허리 통증 재활 안내',
     },
     {
       img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
       badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
       desc: '퇴원 후 집에서 이어지는 무릎·어깨 재활을 1:1로 지도해요.',
-      aria: '수술 후 재활 — 관련 선생님 찾기',
-      act: 'quickfind', findCond: ORTHO_COND, findQ: '무릎수술',
+      label: '수술 후 재활 안내',
     },
   ];
   /* v176 — 지역 선택과 추천 목록·부제를 같은 기준으로 맞춘다(전체 지역·오픈 전 지역 포함) */
@@ -7888,30 +7943,29 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v219 — 첫 뷰포트 1목적: 핵심 1문장 + 보조 2문장 + 주 CTA 1개('무료 평가 상담') + 안심 1줄 -->
+  <!-- v220 · 블록 1 — 첫 화면 1목적: 핵심 1문장 + 보조 2문장 + 주 CTA 1개('무료 평가 상담') + 안심 1줄(칩 포함) -->
   <div class="hello">
     <h1>재활 선생님이<br>집으로 와요</h1>
     <p class="hello-sub219" id="homeSub219">${helloSub219}</p>
     <div class="hello-cta">
       <button class="btn hello-main209" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
     </div>
+    <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </div>
 
-  <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
-
-
+  <!-- v220 · 블록 2 — 프로모 슬라이드: 버튼·링크 없는 텍스트 요약 배너(슬라이드 내부 두 번째 CTA 0) -->
   <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
-      <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
+      <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
         <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
         <span class="shade" aria-hidden="true"></span>
-        <span class="cap">
+        <div class="cap">
           <span class="badge coral">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-        </span>
-      </button>`).join('')}
+        </div>
+      </div>`).join('')}
     </div>
     <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
       ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
@@ -7929,85 +7983,24 @@ function html(ctx) {
   </button>` : ''}
 
   <div class="pad">
-    <div class="sec">
-      <div class="sec-head"><div><h3>어떤 재활이 필요하세요?</h3><p>상태를 고르면 맞는 선생님만 보여드려요</p></div></div>
+    <!-- v220 · 블록 3 — 어떤 재활이 필요하세요? + 선생님 찾기(한 섹션으로 통합) -->
+    <div class="sec home-cond220" id="homeCond220">
+      <div class="sec-head">
+        <div><h3>어떤 재활이 필요하세요?</h3><p data-reco-sub>${esc(recoSub)}</p></div>
+        <button class="more" type="button" data-act="find">선생님 찾기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+      </div>
       <div class="cond-grid">${conds}</div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head"><div><h3>1분 자가 측정</h3><p>지금 상태를 숫자로 확인해 보세요</p></div></div>
-      <div class="tool-grid">
-        <button class="tool a" type="button" data-act="tool" data-kind="fall">
-          <span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span>
-          <b>낙상 위험<br>체크</b>
-          <span>5개 질문으로 위험도를 확인해요</span>
-          <span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
-        </button>
-        <button class="tool b" type="button" data-act="tool" data-kind="chair">
-          <span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span>
-          <b>30초 의자<br>일어나기</b>
-          <span>일어나는 횟수를 직접 세요</span>
-          <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
-        </button>
-      </div>
-      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
-    </div>
-
-    ${bookable ? `<div class="sec">
-      <div class="sec-head">
-        <div><h3>파트너 선생님</h3><p data-reco-sub>${recoSub}</p></div>
-        <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-      </div>
-      <div class="hscroll" data-reco>${cards}</div>
-    </div>` : `<div class="sec">
-      <div class="sec-head">
-        <div><h3>선생님 찾기</h3><p data-reco-sub>${recoSub}</p></div>
-        <button class="more" type="button" data-act="find">전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-      </div>
+      ${bookable ? `<div class="hscroll" data-reco>${cards}</div>` : `
       <button class="reco-review215" type="button" data-act="find" aria-label="선생님 찾기에서 분야별 선생님 보기">
         <span class="rr-ic" aria-hidden="true">${icon('badge-check', { size: 18, stroke: 2 })}</span>
         <!-- v216 (뮤즈 id:789) — 심사 중 인원 숫자는 빼고 '선생님 심사 중'으로만 표기 -->
         <span class="rr-t"><b>선생님 심사 중</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
         ${icon('chev-right', { size: 18, stroke: 2 })}
-      </button>
-    </div>`}
-
-    <div class="sec">
-      <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 신청하기'}</b><p>${bookable ? '선생님과 날짜를 고르면 돼요.' : '카카오톡이나 전화로 남겨 주시면 확인 후 예약을 안내해요.'}</p></div></div>
-        <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
-      </div>
+      </button>`}
     </div>
 
-    <div class="sec" id="homeReviews">
-      <div class="sec-head"><div><h3>확인된 후기</h3><p>실제 방문을 마친 분들이 남긴 후기만 보여드려요</p></div>
-        <button class="more" type="button" data-act="find">선생님 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
-      ${reviews.length
-    ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
-    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올라와요.</p></div>'}
-    </div>
-
-    <!-- v219 — 질문(FAQ)과 비교표를 한 섹션으로 묶어 게스트 홈 섹션 7개 상한 유지 · 모두 기본 접힘 -->
-    <div class="sec" id="homeMore">
-      <details class="home-more214" id="homeFaqMore214">
-        <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
-        <div class="home-faq">
-          ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-        </div>
-        <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-      </details>
-      <details class="home-more214" id="homeCompare214">
-        <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
-        <div class="cmp-card">
-          <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
-          ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
-        </div>
-      </details>
-    </div>
-
-    <div class="sec">
+    <!-- v220 · 블록 4 — 가격(압축) -->
+    <div class="sec home-price220" id="homePrice220">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
         <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
@@ -8038,7 +8031,74 @@ function html(ctx) {
       </div>
     </div>
 
-    <!-- v219 — 작은 고지·사업자 정보는 기본 접힘(details) -->
+    <!-- v220 · 블록 5 — 더 알아보기: 자가 측정·이용 과정·후기·FAQ·병원 비교를 한 접힘 블록으로 모은다(기본 접힘) -->
+    <div class="sec" id="homeMore">
+      <details class="home-more214 home-more220" id="homeMoreAll220">
+        <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기 · FAQ · 병원 비교</small></span><em>펼치기 +</em></summary>
+        <div class="hm220-body">
+          <section class="hm220-sub" id="homeTools220" aria-label="1분 자가 측정">
+            <h4 class="hm220-h">1분 자가 측정</h4>
+            <p class="hm220-p">지금 상태를 숫자로 확인해 보세요</p>
+            <div class="tool-grid">
+              <button class="tool a" type="button" data-act="tool" data-kind="fall">
+                <span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span>
+                <b>낙상 위험<br>체크</b>
+                <span>5개 질문으로 위험도를 확인해요</span>
+                <span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
+              </button>
+              <button class="tool b" type="button" data-act="tool" data-kind="chair">
+                <span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span>
+                <b>30초 의자<br>일어나기</b>
+                <span>일어나는 횟수를 직접 세요</span>
+                <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
+              </button>
+            </div>
+            <p class="sl-safety" id="homeToolSafety">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
+          </section>
+
+          <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요">
+            <h4 class="hm220-h">이렇게 시작해요</h4>
+            <p class="hm220-p home-sub209">${subCopy}</p>
+            <div class="steps">
+              <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 신청하기'}</b><p>${bookable ? '선생님과 날짜를 고르면 돼요.' : '카카오톡이나 전화로 남겨 주시면 확인 후 예약을 안내해요.'}</p></div></div>
+              <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
+              <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
+            </div>
+          </section>
+
+          <section class="hm220-sub" id="homeReviews" aria-label="확인된 후기">
+            <h4 class="hm220-h">확인된 후기</h4>
+            <p class="hm220-p">실제 방문을 마친 분들이 남긴 후기만 보여드려요</p>
+            ${reviews.length
+    ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
+    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올라와요.</p></div>'}
+          </section>
+
+          <details class="home-more214 home-subdet220" id="homeFaqMore214">
+            <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
+            <div class="home-faq">
+              ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+            </div>
+            <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+          </details>
+
+          <details class="home-more214 home-subdet220" id="homeCompare214">
+            <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
+            <div class="cmp-card">
+              <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+              ${COMPARE_ROWS.map((r) => `<div class="cmp-row"><span>${r[0]}</span><span>${r[1]}</span><span class="us">${r[2]}</span></div>`).join('')}
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <!-- v220 · 블록 6 — 최하단 상담 CTA 1회(홈 전체 2회: 상단 히어로 + 최하단) -->
+    <div class="home-cta220" id="homeCta220">
+      <button class="btn home-cta220-btn" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
+    </div>
+
+    <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
     <details class="legal-more219" id="homeLegal219">
       <summary>안내 · 사업자 정보 <small>의료기관 아님 · 문의처</small></summary>
       <div class="legal">
@@ -8078,7 +8138,6 @@ function setupHeroCarousel(el, ctx) {
   let pausedUntil = 0;
   let userPaused = false;
   const pauseBtn = el.querySelector('#heroPause');
-  let ignoreClickUntil = 0;
   let lockUntil = 0;
   let down = null;
   let raf = 0;
@@ -8121,9 +8180,10 @@ function setupHeroCarousel(el, ctx) {
       d.setAttribute('aria-current', on ? 'true' : 'false');
       d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
     });
-    /* v218 — 오프스크린 슬라이드는 탭 순서·스크린리더에서 제외 */
+    /* v218 — 오프스크린 슬라이드는 스크린리더에서 제외
+       v220 — 슬라이드는 버튼이 아닌 텍스트 요약 배너(탭 순서에 들어가지 않는다) */
     slides.forEach((s, k) => {
-      s.tabIndex = k === idx ? 0 : -1;
+      s.removeAttribute('tabindex');
       if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
     try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer, intervalMs: HERO_INTERVAL }; } catch (_) {}
@@ -8167,7 +8227,6 @@ function setupHeroCarousel(el, ctx) {
     const dx = x - d.x, dy = y - d.y;
     if (Math.abs(dx) < HERO_SWIPE_MIN || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
     pausedUntil = Date.now() + 6000;      /* 자동 전환 일시 정지 후 재개 */
-    ignoreClickUntil = Date.now() + 350;   /* 스와이프 직후 click 무시(상담/예약 오인 이동 방지) */
     go(d.startIdx + (dx < 0 ? 1 : -1));
   };
   const onTouchStart = (e) => { const t = e.touches && e.touches[0]; if (t) startSwipe(t.clientX, t.clientY); };
@@ -8180,9 +8239,6 @@ function setupHeroCarousel(el, ctx) {
   const onPointerDown = (e) => { if (e.pointerType === 'touch') return; startSwipe(e.clientX, e.clientY); };
   const onPointerUp = (e) => { if (e.pointerType === 'touch') return; endSwipe(e.clientX, e.clientY); };
   const onPointerCancel = (e) => { if (e.pointerType === 'touch') return; down = null; };
-  const onClickCapture = (e) => {
-    if (Date.now() < ignoreClickUntil) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
-  };
   track.addEventListener('scroll', onScroll, { passive: true });
   const dotWrap = el.querySelector('.hero-dots');
   if (dotWrap) dotWrap.addEventListener('click', onDot);
@@ -8192,7 +8248,6 @@ function setupHeroCarousel(el, ctx) {
   track.addEventListener('pointerdown', onPointerDown, { passive: true });
   track.addEventListener('pointerup', onPointerUp, { passive: true });
   track.addEventListener('pointercancel', onPointerCancel, { passive: true });
-  track.addEventListener('click', onClickCapture, true);
   heroCleanup = () => {
     stopGateDefer();
     try { if (io) io.disconnect(); } catch (_) {}
@@ -8204,7 +8259,6 @@ function setupHeroCarousel(el, ctx) {
       track.removeEventListener('touchcancel', onTouchCancel);
       track.removeEventListener('pointerdown', onPointerDown); track.removeEventListener('pointerup', onPointerUp);
       track.removeEventListener('pointercancel', onPointerCancel);
-      track.removeEventListener('click', onClickCapture, true);
     } catch (_) {}
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };
@@ -8253,26 +8307,7 @@ function setupHeroCarousel(el, ctx) {
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
-/* v191 — 홈 칩·홈 배너 → 찾기 결과 직행(상담 화면으로 튀지 않는다)
-   지역 필터는 그대로 두고 분야·검색어를 맞추되, 고른 지역에 맞는 선생님이 없으면 지역 전체로 넓힌다 */
-function goQuickFind(ctx, cond, q) {
-  const c = normalizeCond(cond || ORTHO_COND);
-  const query = String(q || '').trim();
-  const f = ctx.state.find || {};
-  const keepRegion = ctx.state.homeRegion || f.region || 'all';
-  const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
-  const condHit = (p) => (c === '전체' || (c === ORTHO_COND ? isOrthoPartner(p) : (p.field === c || p.fieldLabel === c)));
-  const qHit = (p) => (!query || matchPartner(p, query));
-  ctx.state.find = Object.assign({}, f, {
-    cond: c, region: keepRegion, q: query, favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false,
-  });
-  const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || (p.areas || []).includes(regLabel)) && condHit(p) && qHit(p));
-  const anywhere = PARTNERS.some((p) => condHit(p) && qHit(p));
-  if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
-  ctx.state._findCondKeep = true;
-  ctx.save();
-  ctx.go('find');
-}
+/* v220 — 홈 프로모 슬라이드는 버튼·링크 없는 텍스트 요약 배너(두 번째 CTA 0). 빠른 찾기 직행(goQuickFind) 제거 */
 
 function mount(el, ctx) {
   stopHeroCarousel();
@@ -8307,9 +8342,6 @@ function mount(el, ctx) {
       ctx.go('find');
     } else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
-    } else if (act === 'quickfind') {
-      /* v191 — 홈 빠른 칩·홍보 배너 → 해당 찾기 결과로 직행 */
-      goQuickFind(ctx, b.dataset.fcond || ORTHO_COND, b.dataset.fq || '');
     } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
     else if (act === 'find') {
       /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
@@ -12988,7 +13020,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v219',
+  version: 'v220',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
