@@ -1,0 +1,156 @@
+/* ==========================================================================
+   똑똑쌤 v218 — Motion System (src/v3/styles/motion.v218.css)
+   · 원칙 1: transform · opacity 만 움직인다 (layout 재계산 금지)
+   · 원칙 2: 들어올 때 ease-out, 나갈 때 ease-in, '확정'되는 순간에만 spring
+   · 원칙 3: prefers-reduced-motion: reduce → 전부 즉시, 자동 움직임 정지
+   · 합격선: 390×844 · 60fps(프레임 ≤16.7ms) · 시트 진입 ≤420ms · 화면 진입 220ms
+   ========================================================================== */
+
+:root {
+  /* Duration 5단계 + 나감 1단계 */
+  --m-0: 90ms;     /* 눌림 시작 */
+  --m-1: 140ms;    /* 색·보더·아이콘 */
+  --m-2: 220ms;    /* 화면 진입 · 칩 선택 · 탭 필 */
+  --m-3: 320ms;    /* 토스트 진입 · 강조 */
+  --m-4: 400ms;    /* 바텀시트 진입 */
+  --m-out: 240ms;  /* 닫힘 · 토스트 사라짐 */
+  --m-carousel: 520ms;
+
+  /* Easing 5종 */
+  --m-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --m-ease-in: cubic-bezier(.4, 0, 1, 1);
+  --m-ease-inout: cubic-bezier(.4, 0, .2, 1);
+  --m-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --m-spring-soft: cubic-bezier(.22, 1.2, .36, 1);
+
+  /* Distance · Scale */
+  --m-rise: 10px;
+  --m-sheet-y: 102%;
+  --m-press: .97;
+  --m-press-card: .985;
+  --m-press-tab: .94;
+  --m-stagger: 28ms;
+}
+
+/* ---------- 1) 화면 전환 ---------- */
+#screen.m-enter > .screen, #screen > .screen.m-enter {
+  animation: m-screen-in var(--m-2) var(--m-ease-out) both;
+  will-change: transform, opacity;
+}
+#screen.m-enter-back > .screen, #screen > .screen.m-enter-back {
+  animation: m-screen-in-back var(--m-2) var(--m-ease-out) both;
+  will-change: transform, opacity;
+}
+@keyframes m-screen-in {
+  from { opacity: 0; transform: translate3d(0, var(--m-rise), 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes m-screen-in-back {
+  from { opacity: 0; transform: translate3d(0, calc(var(--m-rise) * -0.6), 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- 2) 바텀시트 ---------- */
+.sheet-dim { transition: opacity var(--m-1) linear; }
+.sheet-wrap.show .sheet-dim { transition: opacity var(--m-3) var(--m-ease-out); }
+.sheet {
+  transform: translate3d(0, var(--m-sheet-y), 0);
+  transition: transform var(--m-out) var(--m-ease-in);
+  will-change: transform;
+}
+.sheet-wrap.show .sheet {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--m-4) var(--m-spring-soft);
+}
+.sheet-wrap:not(.show) .sheet { pointer-events: none; }
+
+/* ---------- 3) 하단 탭 — 슬라이딩 필 ---------- */
+.tabbar { --tab-i: 0; }
+.tabbar::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: 5px; bottom: 5px; left: 6px;
+  width: calc((100% - 12px) / 5);
+  border-radius: 26px; background: rgba(49, 130, 246, .13);
+  transform: translate3d(calc(var(--tab-i) * 100%), 0, 0);
+  transition: transform var(--m-2) var(--m-spring-soft);
+  opacity: 0;
+}
+.tabbar.has-pill::before { opacity: 1; }
+.tabbar .tab {
+  position: relative; z-index: 1;
+  background: transparent !important;           /* 기존 선택 배경은 필이 대신한다 */
+  transition: color var(--m-1) var(--m-ease-inout), transform var(--m-0) var(--m-ease-out);
+}
+.tabbar .tab:active { transform: scale(var(--m-press-tab)); }
+.tab-badge.m-bump { animation: m-bump var(--m-3) var(--m-spring); }
+@keyframes m-bump { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* ---------- 4) 눌림 피드백(active) — 모든 누를 것에 ---------- */
+.btn, .chip, .tcard, .tcard209, .cond, .tool, .ccard, .price-row, .chat-open-card, .chat-entry,
+.menu button, .more, .loc-pill, .share-pill, .fs-reset, .agree, .plan, .pay,
+.date-pick, .time-pick, .mcal-cell, .iconbtn, .hero-dot, .hero-pause, summary { touch-action: manipulation; }
+
+.btn { transition: transform var(--m-2) var(--m-spring), background var(--m-1) var(--m-ease-inout), box-shadow var(--m-1) var(--m-ease-inout); }
+.btn:active { transform: scale(var(--m-press)); transition-duration: var(--m-0); transition-timing-function: var(--m-ease-out); }
+.btn:disabled:active, .btn[aria-disabled="true"]:active { transform: none; }
+
+.chip, .cond, .tool, .ccard, .tcard, .tcard209, .menu button, .more, .loc-pill, .share-pill,
+.fs-reset, .date-pick, .time-pick, .mcal-cell, .iconbtn, .agree, .plan, .pay {
+  transition: transform var(--m-2) var(--m-spring), background var(--m-1) var(--m-ease-inout),
+              border-color var(--m-1) var(--m-ease-inout), color var(--m-1) var(--m-ease-inout);
+}
+.chip:active, .cond:active, .tool:active, .ccard:active, .tcard:active, .tcard209:active, .price-row:active,
+.chat-open-card:active, .chat-entry:active, .menu button:active, .more:active, .loc-pill:active, .share-pill:active,
+.fs-reset:active, .agree:active, .plan:active, .pay:active, .date-pick:active, .time-pick:active,
+.mcal-cell:active, .iconbtn:active, summary:active {
+  transform: scale(var(--m-press-card));
+  transition-duration: var(--m-0);
+  transition-timing-function: var(--m-ease-out);
+}
+
+/* 히어로 카드: 스크롤 컨테이너를 흔들지 않고 사진만 살짝 */
+.hero-card img { transition: transform var(--m-carousel) var(--m-ease-out); }
+.hero-card:active img { transform: scale(1.02); }
+.hero-dot::after { transition: width var(--m-2) var(--m-spring-soft), background var(--m-1) linear; }
+.hero-pause { transition: transform var(--m-0) var(--m-ease-out), background var(--m-1) linear; }
+.hero-pause:active { transform: scale(.92); }
+
+/* ---------- 5) 토스트 ---------- */
+.toast {
+  transition: opacity var(--m-out) var(--m-ease-in), transform var(--m-out) var(--m-ease-in);
+  will-change: transform, opacity;
+}
+.toast.is-show, .toast.show {
+  transition: opacity var(--m-3) var(--m-ease-out), transform var(--m-3) var(--m-spring-soft);
+}
+
+/* ---------- 6) 스켈레톤 (로딩) ---------- */
+.sk { position: relative; overflow: hidden; background: #EDF2F9; border-radius: 12px; display: block; }
+.sk::after {
+  content: ""; position: absolute; inset: 0; transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.72), rgba(255,255,255,0));
+  animation: m-shimmer 1.15s var(--m-ease-inout) infinite;
+}
+@keyframes m-shimmer { to { transform: translate3d(100%, 0, 0); } }
+.sk-row { display: flex; gap: 12px; padding: 14px 16px; background: #fff; border-radius: 20px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.sk-row .sk-ava { width: 54px; height: 54px; border-radius: 18px; flex: none; }
+.sk-row .sk-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.sk-row .sk-l1 { height: 14px; width: 46%; border-radius: 7px; }
+.sk-row .sk-l2 { height: 12px; width: 78%; border-radius: 6px; }
+
+/* ---------- 7) 스크린리더 전용 ---------- */
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 8) 감속 모드 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #screen > .screen.m-enter, #screen.m-enter-back > .screen, #screen > .screen.m-enter-back { animation: none !important; }
+  .sk::after { display: none; }
+  .hero-card img { transition: none; }
+  .tabbar::before { transition: none; }
+}

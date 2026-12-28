@@ -226,7 +226,7 @@ function recordsSection(ctx) {
     if (pn != null) bits.push(`통증 NRS ${pn}/10`);
     if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
     items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 운동 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
-      + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:800;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
+      + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:700;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
       + (r.activities && r.activities.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${r.activities.map((a) => `<span class="tag">${esc(a)}</span>`).join('')}</div>` : '')
       + (r.note ? `<p style="margin:8px 0 0;font-size:.86rem;color:var(--ink);line-height:1.65">${esc(r.note)}</p>` : '')
       + (r.nextFocus ? `<p style="margin:6px 0 0;font-size:.78rem;color:var(--sub)">다음 목표 · ${esc(r.nextFocus)}</p>` : '')
@@ -369,7 +369,7 @@ function scheduleHtml(ctx) {
       <p class="eyebrow">첫 방문 평가 무료</p>
       <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
+      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>
       <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
     </div>` : '';
   const upRows = up.map((b) => {
@@ -416,7 +416,7 @@ function scheduleHtml(ctx) {
   const dayList = calSel ? (byDate[calSel] || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))) : [];
   const dayCard = selDate ? `<div class="card" id="manageDayCard" style="padding:16px;margin-bottom:10px" aria-live="polite">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <p class="eyebrow" style="margin:0;font-size:.78125rem;font-weight:800;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
+        <p class="eyebrow" style="margin:0;font-size:.78125rem;font-weight:700;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
         <button class="btn line sm" type="button" data-mcal-all style="width:auto;min-height:36px;padding:0 12px">전체 보기</button>
       </div>
       <p class="mini-note" style="margin:5px 0 0">${DAY_KO[selDate.getDay()]}요일${selHol ? ` · 공휴일 ${esc(selHol)} — 선생님이 가능하면 방문할 수 있어요` : ''}${dayList.length ? ` · ${dayList.length}건` : ''}</p>
@@ -532,7 +532,7 @@ function logsHtml(ctx) {
   } else {
     body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
       + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 체크가 이 순서대로 쌓입니다.</p>'
-      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
+      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>`
       + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
       + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'

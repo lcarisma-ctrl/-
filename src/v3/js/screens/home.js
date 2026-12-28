@@ -2,6 +2,7 @@ import { icon, bustSVG } from '../icons.js';
 import { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, partnerNextLabel, GUEST_POLICY, normalizeCond, FAQ, ORTHO_COND, isOrthoPartner, matchPartner } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 import * as store from '../core/store.js';
+import { gateSkipped } from '../core/gate.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
@@ -13,6 +14,15 @@ function recoList(ctx) {
   return list;
 }
 
+function gateShowing(ctx) {
+  try {
+    if (document.documentElement.classList.contains('gate-open')) return true;
+    const g = document.getElementById('entryGate');
+    if (g && !g.hidden) return true;
+    if (ctx && ctx.user && ctx.user().loggedIn) return false;
+    return !gateSkipped();
+  } catch (_) { return false; }
+}
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 export function reviewCardHtml(r) {
   return `<div class="review-card" data-review-id="${esc(r.id || '')}">`
@@ -65,14 +75,14 @@ export function html(ctx) {
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
-  const heroCta = bookable ? '무료 평가 요청하기' : '상담으로 먼저 문의하기';
+  const heroCta = bookable ? '무료 평가 요청하기' : '상담 신청하기';
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
-      desc: '평가 결과를 보고 계속할지 결정하세요.<br>부담 없이, 강요 없이 시작합니다.',
-      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담으로 먼저 문의하기',
+      desc: '평가 결과를 보고 계속할지 정하세요.',
+      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담 신청하기',
       act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
@@ -106,7 +116,7 @@ export function html(ctx) {
     </div>
   </div>` : `
   <div class="login-banner" id="homeLoginBanner">
-    <b>로그인하고 예약·기록·채팅을 이어서</b>
+    <b>로그인하면 예약·기록·채팅이 이어져요</b>
     <p>${GUEST_POLICY.guest}</p>
     <div class="lb-btns">
       <button class="btn kk" type="button" data-act="loginKakao" aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작</button>
@@ -118,10 +128,10 @@ export function html(ctx) {
   const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
   const subCopy = bookable
     ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
-    : '면허와 경력 검증을 마치면 선생님이 집으로 방문해요. 지금은 첫 방문 40분 무료 평가 상담만 먼저 받고 있어요.';
+    : '선생님 확인이 끝나면 집으로 방문해요. 지금은 무료 평가 상담만 받아요.';
   /* v214 — 심사 중 안내는 첫 화면에서 한 번만(문구 반복 축소) */
   const reviewNotice214 = !bookable
-    ? '<p class="hello-review214" id="homeReviewNotice214">지금은 선생님 프로필 심사 중이라 예약·결제 대신 <b>무료 평가 상담</b>만 먼저 받고 있어요.</p>'
+    ? '<p class="hello-review214" id="homeReviewNotice214">지금은 선생님 확인 중이에요. 예약·결제 전에 <b>무료 평가 상담</b>만 받아요.</p>'
     : '';
 
   /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
@@ -154,7 +164,7 @@ export function html(ctx) {
     <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <button class="hero-card${i === 0 ? ' is-first' : ''}" type="button" data-act="${s.act}"${s.plan ? ` data-plan="${s.plan}"` : ''}${s.findQ != null ? ` data-fcond="${esc(s.findCond)}" data-fq="${esc(s.findQ)}"` : ''} data-slide="${i + 1}" aria-label="${s.aria} (${i + 1} / ${heroSlides.length} 슬라이드)">
-        <img ${i === 0 ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
+        <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
         <span class="shade" aria-hidden="true"></span>
         <span class="cap">
           <span class="badge coral">${s.badge}</span>
@@ -164,8 +174,8 @@ export function html(ctx) {
         </span>
       </button>`).join('')}
     </div>
-    <div class="hero-dots" role="tablist" aria-label="홍보 슬라이드 선택">
-      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
+    <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
     </div>
     <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
   </div>
@@ -226,9 +236,9 @@ export function html(ctx) {
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 문의 남기기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '지금은 선생님 프로필 심사 중이라 상담 문의만 먼저 받아요. 카카오 채널이나 전화 문의 남기기로 물어보시면 프로필 심사가 끝나는 대로 예약을 안내해 드려요.'}</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 신청하기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '카카오톡이나 전화로 남겨 주시면, 확인되는 대로 예약을 안내해 드려요.'}</p></div></div>
         <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>회차마다 기록이 남아 가족과 공유할 수 있어요. 10회 완주 시 ${won(BRAND.reward)}P를 드려요.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남아 가족과 나눌 수 있어요. 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
       </div>
     </div>
 
@@ -237,7 +247,7 @@ export function html(ctx) {
         <button class="more" type="button" data-act="find">선생님 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button></div>
       ${reviews.length
     ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
-    : '<div class="review-empty"><b>아직 확인된 후기가 없어요</b><p>실제 방문을 마친 분이 남긴 후기만 운영 확인을 거쳤어요. 후기가 모이면 여기에 진짜 후기만 보여드립니다 — 가짜 후기·별점은 넣지 않아요.</p></div>'}
+    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올라와요.</p></div>'}
     </div>
 
     <div class="sec" id="homeFaq">
@@ -281,17 +291,17 @@ export function html(ctx) {
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+          <p id="homePointRule198"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
           <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
         </div>
       </div>
     </div>
 
     <div class="legal">
-      <p><b>똑똑쌤</b> 선생님과는 예약 확정 후 상담 탭 채팅으로, 고객센터 문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a> 또는 상담 탭에서 문의를 남겨 주세요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.</p>
-      <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. 재활 운동은 담당 의료진의 소견을 확인한 뒤 진행해 주세요.</p>
+      <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담 탭에서 남겨 주세요.</p>
+      <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요. ${bookable ? '' : '지금은 상담만 받고 있어요.'}</p>
+      <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
       <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
     </div>
   </div>`;
@@ -328,12 +338,34 @@ function setupHeroCarousel(el, ctx) {
   let down = null;
   let raf = 0;
   let settleTimer = 0;
-  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let inView = true;
+  let io = null;
+  if (typeof IntersectionObserver !== 'undefined') {
+    try {
+      io = new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) pausedUntil = Date.now() + 1500; }, { threshold: 0.15 });
+      io.observe(el);
+    } catch (_) { io = null; }
+  }
+  el.addEventListener('focusin', () => { pausedUntil = Date.now() + 6000; });
   const step = () => Math.max(1, track.clientWidth || 1);
+  /* v218 — 게이트 첫 화면 뒤에선 홈 히어로 사진을 받지 않는다(첫 로드 절감). 게이트가 닫히면 활성 슬라이드만 로드 */
+  let gateDeferTimer = 0;
+  let heroGateBlock = gateShowing(ctx);
   const loadSlideImg = (i) => {
+    if (heroGateBlock) return;
     const img = slides[i] && slides[i].querySelector('img[data-src]');
     if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
   };
+  const stopGateDefer = () => { if (gateDeferTimer) { clearInterval(gateDeferTimer); gateDeferTimer = 0; } };
+  if (heroGateBlock) {
+    gateDeferTimer = setInterval(() => {
+      if (gateShowing(ctx)) return;
+      heroGateBlock = false;
+      clearInterval(gateDeferTimer); gateDeferTimer = 0;
+      loadSlideImg(idx);
+    }, 200);
+  }
   const setActive = (i) => {
     idx = ((i % n) + n) % n;
     /* v215 — 오프스크린 슬라이드 이미지는 첫 로드에 함께 받지 않고, 활성 슬라이드가 될 때만 요청한다 */
@@ -341,8 +373,13 @@ function setupHeroCarousel(el, ctx) {
     dots.forEach((d, k) => {
       const on = k === idx;
       d.classList.toggle('is-on', on);
-      d.setAttribute('aria-selected', on ? 'true' : 'false');
+      d.setAttribute('aria-current', on ? 'true' : 'false');
       d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
+    });
+    /* v218 — 오프스크린 슬라이드는 탭 순서·스크린리더에서 제외 */
+    slides.forEach((s, k) => {
+      s.tabIndex = k === idx ? 0 : -1;
+      if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
     try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer, intervalMs: HERO_INTERVAL }; } catch (_) {}
   };
@@ -412,6 +449,8 @@ function setupHeroCarousel(el, ctx) {
   track.addEventListener('pointercancel', onPointerCancel, { passive: true });
   track.addEventListener('click', onClickCapture, true);
   heroCleanup = () => {
+    stopGateDefer();
+    try { if (io) io.disconnect(); } catch (_) {}
     try { track.removeEventListener('scroll', onScroll); } catch (_) {}
     try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
     try {
@@ -437,8 +476,9 @@ function setupHeroCarousel(el, ctx) {
     if (reduce || userPaused) return;
     if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     heroTimer = setInterval(() => {
-      if (document.hidden || userPaused) return;
+      if (document.hidden || userPaused || !inView || heroGateBlock) return;
       if (Date.now() < pausedUntil) return;
+      if (el.matches && el.matches(':focus-within')) { pausedUntil = Date.now() + 3000; return; }
       if (!document.body.contains(track)) { stopHeroCarousel(); return; }
       if (!track.clientWidth) return;
       go(idx + 1);
@@ -458,6 +498,13 @@ function setupHeroCarousel(el, ctx) {
   };
   paintPause();
   startTimer();
+  try {
+    const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.addEventListener) mq.addEventListener('change', (e) => {
+      reduce = e.matches; paintPause();
+      if (reduce) { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } } else startTimer();
+    });
+  } catch (_) {}
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
 
@@ -533,18 +580,21 @@ export function mount(el, ctx) {
       /* v214 — 심사 중(bookable=false)에는 예약 화면 대신 무료 평가 상담으로 보낸다 */
       if (!ctx.hasBookable()) {
         const pid0 = b.dataset.plan || 'eval';
-        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권', _formOpen211: true });
         ctx.state._consultKeepPlan = true;
-        ctx.go('consult');
+        ctx.state._consultKeepForm = true;
+        ctx.go('consult', { anchor: 'inquiry' });
         return;
       }
       ctx.bookOrConsult(b.dataset.plan || 'eval');
     } else if (act === 'consult') {
-      /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다 */
+      /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다
+         v218 — 40~60대 1탭 단축: 상담 화면에서 이름·연락처 폼을 바로 펼친 채로 문의 앵커로 이동 */
       const pid = b.dataset.plan || 'eval';
-      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가' });
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가', _formOpen211: true });
       ctx.state._consultKeepPlan = true;
-      ctx.go('consult');
+      ctx.state._consultKeepForm = true;
+      ctx.go('consult', { anchor: 'inquiry' });
     }
   });
 }

@@ -99,6 +99,7 @@ wrap.addEventListener('keydown', (e) => {
   }
 });
 
+const SHEET_OUT = 240; /* motion.css --m-out 과 같은 값 */
 export function openSheet(title, html) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
   if (timer) { clearInterval(timer); timer = null; }
@@ -108,36 +109,41 @@ export function openSheet(title, html) {
   }
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
-  wrap.classList.add('on');
-  wrap.setAttribute('aria-hidden', 'false');
-  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('show')));
   bodyEl.scrollTop = 0;
+  wrap.classList.add('on');
+  wrap.setAttribute('aria-hidden', 'false');   /* 닫힘 완료 때까지 SR에 남긴다 */
+  void wrap.offsetWidth;                        /* v218 — 2중 rAF 제거: 첫 프레임부터 이동 */
+  wrap.classList.add('show');
   setTimeout(() => {
     try { if (isOpen() && !wrap.contains(document.activeElement)) closeBtn.focus({ preventScroll: true }); } catch (_) {}
-  }, 40);
+  }, 90);
 }
 
 export function closeSheet(instant = false, fromBack = false) {
   if (timer) { clearInterval(timer); timer = null; }
-  wrap.classList.remove('show');
-  wrap.setAttribute('aria-hidden', 'true');
+  const sheetEl = wrap.querySelector('.sheet');
   const refocus = () => {
     try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
     lastFocus = null;
   };
+  let done = false;
+  const onEnd = (e) => { if (e.target === sheetEl && e.propertyName === 'transform') finish(); };
   const finish = () => {
+    if (done) return;
+    done = true;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    try { sheetEl.removeEventListener('transitionend', onEnd); } catch (_) {}
     wrap.classList.remove('on');
-    closeTimer = null;
+    wrap.setAttribute('aria-hidden', 'true');
     refocus();
     releaseSheetHistory(fromBack);
   };
-  if (instant) {
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-    finish();
-    return;
-  }
-  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-  closeTimer = setTimeout(finish, 380);
+  wrap.classList.remove('show');
+  /* v218 — 즉시 여닫기(라우트 전환)는 바로 끝내고, 일반 닫힘은 CSS 전환이 끝날 때 한 번만 마무리한다 */
+  if (instant) { finish(); return; }
+  if (closeTimer) clearTimeout(closeTimer);
+  try { sheetEl.addEventListener('transitionend', onEnd); } catch (_) {}
+  closeTimer = setTimeout(finish, SHEET_OUT + 80);   /* 백그라운드 탭·감속 모드 안전망 */
 }
 
 dim.addEventListener('click', () => closeSheet());
@@ -197,7 +203,7 @@ export function openNotify(ctx, regionName) {
       ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
     }).catch(() => {
       closeSheet();
-      ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
       ctx.rerender();
     });
   });
@@ -306,7 +312,7 @@ export function openChatInfo(ctx) {
     ['chat', '선생님과 직접 이야기해요', '예약이 확정된 뒤 방문 전후 궁금한 점, 운동 방법, 상태 변화를 담당 선생님과 나눠요.'],
     ['timer', '답변 시간', '방문 중에는 답변이 늦을 수 있어요. 보통 당일 안에 답해 드립니다.'],
     ['shield', '안전 기준', '통증이 심하거나 응급 상황이면 채팅보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저예요. 채팅은 진단·치료를 대신하지 않습니다.'],
-    ['users', '고객센터와 나눠요', '가격·결제·환불·일정 확정은 상담 탭의 카카오 문의나 전화 문의 남기기로 처리해요. 개인 전화번호는 주고받지 않습니다.'],
+    ['users', '고객센터와 나눠요', '가격·결제·환불·일정 확정은 상담 탭의 카카오 문의나 전화로 답변받기로 처리해요. 개인 전화번호는 주고받지 않습니다.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   openSheet('채팅 안내', `<div class="card">${rows}</div>`
     + '<button class="btn soft" type="button" id="chatToConsult" style="margin-top:16px">고객센터에 문의하기</button>');
@@ -326,7 +332,7 @@ export function openPolicy(ctx) {
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
     + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 고객이 따로 더 내는 비용은 없어요. 이용권 유효기간은 구매 후 90일, 첫 방문 무료 평가는 예약 확정 후 30일 이내예요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
-    + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 문의 남기기</button>');
+    + '<button class="btn soft" type="button" id="policyRefundAsk" style="margin-top:12px">환불·취소 상담 신청하기</button>');
   const ask = bodyEl.querySelector('#policyRefundAsk');
   if (ask) ask.addEventListener('click', () => {
     ctx.state.consult.type = '환불 신청';
@@ -372,7 +378,7 @@ export function openBiz(ctx) {
     + `<div class="row"><span class="k">사업자등록번호</span><span class="v">${b.regNo}</span></div>`
     + `<div class="row"><span class="k">통신판매업 신고</span><span class="v">${b.mailOrder}</span></div>`
     + `<div class="row"><span class="k">사업장 주소</span><span class="v">${b.addr}</span></div>`
-    + `<div class="row"><span class="k">문의 방식</span><span class="v">카카오 채널 · 문의 남기기</span></div>`
+    + `<div class="row"><span class="k">문의 방식</span><span class="v">카카오 채널 · 상담 신청</span></div>`
     + `<div class="row"><span class="k">고객센터</span><span class="v"><a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></span></div>`
     + `<div class="row"><span class="k">전화 안내</span><span class="v">문의 확인 후 대표님이 전화</span></div>`
     + '</div>'
@@ -871,7 +877,7 @@ export function openReport(ctx) {
       + `<span class="lock-ic">${icon('doc', { size: 24, stroke: 2 })}</span>`
       + '<h4>아직 가족과 공유할 기록이 없어요</h4>'
       + '<p>첫 무료 평가와 방문 운동 일지, 자가 측정 기록이 쌓이면 실제 기록만 정리해 보호자 리포트로 공유할 수 있어요.</p>'
-      + '<div class="lk-btns"><button class="btn soft" type="button" id="reportEmptyGo180">상담으로 먼저 문의하기</button></div></div>');
+      + '<div class="lk-btns"><button class="btn soft" type="button" id="reportEmptyGo180">상담 신청하기</button></div></div>');
     const g = bodyEl.querySelector('#reportEmptyGo180');
     if (g) g.addEventListener('click', () => { closeSheet(); ctx.go('consult'); });
     return;
@@ -1001,9 +1007,9 @@ export function openApply(ctx) {
 /* ---------- 잠긴 선생님 채팅 안내 ---------- */
 export function openLockedChat(ctx) {
   openSheet('선생님 채팅은 예약 확정 후 열려요',
-    '<p class="sheet-lead">무료 평가 신청 전에는 카카오톡 채널 상담이나 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.</p>'
+    '<p class="sheet-lead">무료 평가 신청 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.</p>'
     + `<a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19 })}카카오톡 채널 상담</a>`
-    + '<button class="btn soft" type="button" id="lkToConsult" style="margin-top:9px">전화 문의 남기기</button>');
+    + '<button class="btn soft" type="button" id="lkToConsult" style="margin-top:9px">전화로 답변받기</button>');
   bodyEl.querySelector('#lkToConsult').addEventListener('click', () => {
     closeSheet();
     ctx.go('consult', { anchor: 'inquiry' });
@@ -1115,7 +1121,7 @@ export function openChairCheck(ctx) {
           const res = bodyEl.querySelector('#chairResult');
           if (res) {
             res.innerHTML = `<div class="result-box" style="margin-top:16px"><h4>30초 동안 ${count}회</h4><p>${CHAIR.judge(count)}<br><br>연령대별 기준은 다르니, 정확한 해석은 무료 방문 평가에서 도와드릴게요. ${guest ? '로그인 전이라 결과는 계정에 저장되지 않아요.' : '이 결과는 기기에만 저장돼요.'}</p>`
-              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>`
+              + `<button class="btn" type="button" id="chairBook">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>`
               + (guest ? '<button class="btn soft" type="button" id="chairLogin" style="margin-top:9px">로그인하고 기록 남기기</button>' : '') + '</div>';
             bodyEl.querySelector('#chairBook').addEventListener('click', () => { closeSheet(); ctx.bookOrConsult('eval'); });
             const cl = bodyEl.querySelector('#chairLogin');
@@ -1806,7 +1812,7 @@ export function openNotifPreview(ctx) {
   openSheet('알림 문구 미리보기',
     '<p class="sheet-lead">문자·알림톡으로 나갈 문구를 발송 전에 확인하는 화면이에요. 지금은 문자·알림톡 발송이 연결되어 있지 않아 이 화면에서 외부로 발송되지 않아요.</p>'
     + T.map((t) => `<div class="card" style="padding:14px 15px;margin-bottom:9px"><b style="font-size:.84rem;color:var(--blue-d)">${escHtml(t.label)}</b>`
-      + `<p style="margin:6px 0 0;font-size:.86rem;font-weight:800;color:var(--navy)">${escHtml(t.title)}</p>`
+      + `<p style="margin:6px 0 0;font-size:.86rem;font-weight:700;color:var(--navy)">${escHtml(t.title)}</p>`
       + `<p style="margin:4px 0 0;font-size:.84rem;color:var(--sub);line-height:1.6">${escHtml(t.body)}</p>`
       + `<button class="btn soft sm" type="button" data-notif-copy="${t.id}" style="margin-top:9px">문구 복사</button></div>`).join('')
     + '<p class="notice">예약·확정 안내 문자는 대표님이 발송 설정을 켜면 이 문구로 나가요.</p>');
@@ -1823,14 +1829,14 @@ export function openCallback(ctx) {
   const u = ctx.user();
   /* v180 — 게스트에게는 이전 계정의 전화 예약 요청 목록을 보여주지 않는다 */
   const list = u.loggedIn ? (ctx.state.callbacks || (ctx.state.callbacks = [])) : [];
-  openSheet('전화 문의 남기기',
+  openSheet('전화로 답변받기',
     '<p class="sheet-lead">전화 상담은 운영하지 않고, 통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 대표님 문의함으로 전달돼요.</p>'
     + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`
     + `<div class="field"><label for="cbPhone">휴대폰 번호</label><input id="cbPhone" type="tel" inputmode="numeric" value="${u.loggedIn ? fmtPhone(u.phone) : ''}" placeholder="010-0000-0000"></div>`
     + `<div class="field"><label for="cbTime">통화 희망 시간</label><select id="cbTime">${INQ_TIMES.map((t) => `<option>${t}</option>`).join('')}</select></div>`
     /* v173 — 전화 예약 요청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="cbAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>전화 안내를 위한 개인정보(이름·번호) 수집·이용에 동의해요<small>통화 안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="cbSubmit">전화 문의 남기기</button>'
+    + '<button class="btn" type="button" id="cbSubmit">전화로 답변받기</button>'
     + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size:.82rem;color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
   let cbAgreed = false;
   let cbBusy = false;
@@ -1858,7 +1864,7 @@ export function openCallback(ctx) {
     api.intakeBooking({
       name: name.slice(0, 40), phone, region: '', symptoms: `[전화 문의] ${time}`.slice(0, 200),
       wishTime: time, passId: 'consult', passName: '전화 문의', field: '전화 문의',
-      note: `${time} 통화 희망 · 전화 문의 남기기`, localNo: '', source: 'callback',
+      note: `${time} 통화 희망 · 전화로 답변받기`, localNo: '', source: 'callback',
     }).then((d) => {
       cbBusy = false;
       saveLocal((d && d.id) || '');
@@ -1867,7 +1873,7 @@ export function openCallback(ctx) {
     }).catch(() => {
       cbBusy = false;
       saveLocal('');
-      closeSheet(); ctx.toast('아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('아직 접수되지 않았어요. 대표님이 확인 후 전화드려요');
       ctx.rerender();
     });
   });

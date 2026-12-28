@@ -1,165 +1,245 @@
 /* ==========================================================================
-   똑똑쌤 v2 통합 디자인 — Design Tokens & Base
-   뮤즈 디자인 브랜드 언어: 브라이트 블루 #3182F6 + 딥 네이비 #14213D
-   · 앱 캔버스 #F4F7FB · 화이트 카드 · 얇은 #E6ECF5 보더 · 부드러운 확산 그림자
-   · 타이포는 루트 rem 스케일(기본 16px / 크게 17.6px / 아주 크게 19.2px)
+   똑똑쌤 v218 — Design Tokens "Minimal" (10인 패널 A조 · 디자인 4인 개편안)
+   목표: 화면당 글자 크기 ≤ 6종(+크롬) · 텍스트 색 3계층 · 반경 5종 · 그림자 2종
+        4px 그리드 강제 · 본문 대비 ≥ 4.5:1 · 주 CTA --blue-d #1B64DA 유지
+   확정 사항: ① 로그인 첫 화면(게이트 A안) 유지 ② --blue-d #1B64DA 유지
+              ③ 0명·프로필 심사 중·보험 미계약 정직 표기 유지
    ========================================================================== */
 
 @font-face {
   font-family: "Pretendard Variable";
-  src: url("../assets/fonts/PretendardVariable.woff2") format("woff2-variations"),
-       url("../assets/fonts/PretendardVariable.woff2") format("woff2");
+  src: url("../assets/fonts/PretendardVariable.ks.woff2") format("woff2-variations"),
+       url("../assets/fonts/PretendardVariable.ks.woff2") format("woff2");
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;
 }
+/* v218 — 폰트 스왑 시 줄높이 차이로 인한 CLS 완화: 폴백 메트릭 보정 */
 @font-face {
-  font-family: "Pretendard";
-  src: url("../assets/fonts/Pretendard-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pretendard";
-  src: url("../assets/fonts/Pretendard-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+  font-family: "Pretendard Fallback";
+  src: local("Apple SD Gothic Neo"), local("Malgun Gothic"), local("Noto Sans KR"), local("Noto Sans CJK KR");
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
-/* ---------- 글자 크기 3단 — 루트 폰트 스케일 ---------- */
+/* ---------- 1. 글자 크기 3단 — 루트 스케일 (기존 값 유지) ---------- */
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 html[data-font-scale="sm"] { font-size: 16px; }
 html[data-font-scale="md"] { font-size: 17.6px; }
 html[data-font-scale="lg"] { font-size: 19.2px; }
 
 :root {
-  --font: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, sans-serif;
+  --font: "Pretendard Variable", "Pretendard Fallback", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, sans-serif;
 
-  /* Surfaces — v189 뮤즈 토큰 통일(#F7F8FA) */
-  --bg: #FFFFFF;
-  --app-bg: #F7F8FA;
-  --surface: #F7F8FA;
-  --surface-2: #EDF2F9;
-  --line: #E6ECF5;
-  --line-strong: #D8E1EE;
+  /* ---------- 2. 타이포 스케일 — 10단 (화면당 5단 이하만 사용) ----------
+     12=법적 고지 전용 · 13=캡션/메타 최저 · 14=보조 캡션 · 15=본문 기본
+     16=버튼/강조 본문 · 18=카드 제목 · 20=섹션/화면 제목 · 24=서브 제목
+     28=홈 히어로 H1 · 34=가격/KPI 큰 숫자 */
+  --fs-12: .75rem;
+  --fs-13: .8125rem;
+  --fs-14: .875rem;
+  --fs-15: .9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;
+  --fs-34: 2.125rem;
 
-  /* Ink — v189 뮤즈 토큰 통일(#191F28) · 보조 #6B7684는 흰 카드 위 4.62:1(4.5 이상)에서만 */
+  --lh-tight: 1.25;    /* 큰 숫자 */
+  --lh-title: 1.32;    /* 제목 */
+  --lh-base: 1.5;      /* 본문 */
+  --lh-relaxed: 1.65;  /* 긴 안내 */
+
+  --tr-title: -.03em;  /* 20px↑ 제목 */
+  --tr-snug: -.02em;   /* 16~18px */
+  --tr-body: -.01em;   /* 본문 */
+
+  --fw-r: 400;         /* 본문 */
+  --fw-sb: 600;        /* 보조 강조 */
+  --fw-eb: 700;        /* 제목·버튼·숫자  — 500/700은 쓰지 않는다 */
+
+  /* ---------- 3. 뉴트럴 그레이 5단 (다크/그레이 톤 계층) ---------- */
+  --gray-0: #FFFFFF;   /* 카드·시트 표면 */
+  --gray-1: #F7F8FA;   /* 앱 캔버스 */
+  --gray-2: #F2F4F7;   /* 입력·보조 채움 */
+  --gray-3: #E9ECF0;   /* 비활성·눌린 채움 */
+  --gray-4: #DCE1E8;   /* 강한 구분선 */
+  --line: #ECEFF3;     /* 기본 구분선 (구 #E6ECF5) */
+  --line-strong: #DCE1E8;
+  --line2: #F2F4F7;    /* 구 #EEF2F8 → gray-2 */
+
+  /* ---------- 4. 잉크 3단 (+ 다크 패널) — 모두 4.5:1 이상 실측 ----------
+     --ink   #191F28  흰 16.56 · 앱bg 15.59
+     --sub   #475569  흰  7.58 · 앱bg  7.13
+     --cap   #5B6B80  흰  5.44 · 앱bg  5.12 · blue-bg 4.86  ← 캡션 최저선 */
   --ink: #191F28;
-  --sub: #475569;        /* 보조·메타 텍스트 (흰바탕 7.6:1 · 앱 배경 7.0:1 — 40~60대 보호자·어르신 가독성) */
-  --cap: #5B6B80;        /* v170 · 캡션 범례 — 흰바탕 5.4:1 (예전 #7C8CA3 3.4:1은 대비 미달) */
-  --mute: #64748B;       /* v170 · 연한 회색 보조 — 흰바탕 4.76:1 */
+  --ink-2: #333D4B;
+  --sub: #475569;
+  --cap: #5B6B80;
+  --mute: var(--cap);   /* 구 #64748B(앱bg 4.48) 폐기 → cap 별칭 */
+  --sub2: var(--cap);   /* 구 #6B7684(앱bg 4.34) 폐기 → cap 별칭 */
+  --faint: var(--cap);
 
-  /* Brand — bright blue + deep navy */
+  /* ---------- 5. 브랜드 — 주 CTA --blue-d #1B64DA 유지(대표님 확정) ---------- */
+  --blue-d: #1B64DA;      /* 주 CTA 배경(흰 글씨 5.41) · 흰바탕 블루 글자(5.41) */
+  --blue-hover: #1552B8;  /* :active (흰 글씨 7.16) */
+  --blue: #3182F6;        /* 장식·아이콘·24px↑ 큰 글씨 전용(흰 3.71 → 본문 금지) */
+  --blue-bg: #EAF3FF;
+  --blue-soft: #F4F8FF;
+  --brand-ink: #1B64DA;
   --brand: #3182F6;
   --brand-600: #2B76EC;
-  --brand-ink: #1B64DA;  /* 흰바탕 위 블루 글자 전용 (5.4:1) */
   --brand-tint: #EAF3FF;
   --brand-tint-2: #D6E8FF;
   --navy: #14213D;
   --navy-2: #1C2C4E;
+  --ink-panel: #0F1F3D;   /* 히어로 캡션·시연 바 잉크 패널 (흰 글씨 16.36) */
+  --ink-panel-2: #1B2E52;
+  --ink-on: #FFFFFF;
+  --ink-on-sub: #DCE9FF;  /* on --ink-panel 13.4:1 */
 
-  /* Accents (절제해서 사용) */
-  --emerald: #059669;
+  /* ---------- 6. 의미색 — 모두 통과 조합으로 고정 ---------- */
+  --positive-ink: #047857;  /* 흰 5.48 · emerald-tint 5.11 */
+  --positive-bg: #E9FBF3;
+  --warn-ink: #8A5A00;      /* amber-bg 5.44 */
+  --warn-bg: #FFF4E0;
+  --danger-ink: #B83227;    /* 흰 5.96 · coral-tint 5.36 */
+  --danger-bg: #FFF0EA;
+  --red: #D92D20;           /* 흰바탕 전용(4.83) */
+  --emerald: #059669;       /* 장식 전용 · 글자 금지 */
   --emerald-ink: #047857;
   --emerald-tint: #E9FBF3;
-  --coral: #EC5448;
+  --coral: #EC5448;         /* 점·아이콘 전용(3.54) */
   --coral-ink: #B83227;
-  --coral-tint: #FFF1EC;
+  --coral-tint: #FFF0EA;
+  --amber-ink: #8A5A00;
+  --amber-bg: #FFF4E0;
   --rose: #E5484D;
   --kakao: #FEE500;
   --kakao-soft: #FFF8CC;
-  --kakao-ink: #371D1E;
-
-  /* Radius */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 20px;
-  --r-xl: 24px;
-  --r-2xl: 28px;
-
-  /* Elevation — 부드러운 확산 섀도 */
-  --shadow-1: 0 1px 2px rgba(15, 31, 61, .04), 0 4px 14px -8px rgba(15, 31, 61, .08);
-  --shadow-2: 0 2px 6px rgba(15, 31, 61, .04), 0 18px 40px -22px rgba(15, 31, 61, .22);
-  --shadow-float: 0 12px 32px -12px rgba(15, 31, 61, .22), 0 2px 6px rgba(15, 31, 61, .05);
-
-  /* Motion */
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --ease-spring: cubic-bezier(.22, 1.14, .36, 1);
-  --ease-std: cubic-bezier(.2, .8, .2, 1);
-
-  /* v189 — 뮤즈 00:00 디자인 패치 토큰 */
-  --sub2: #6B7684;
-  --amber-ink: #8A5A00;     /* 뮤즈 제안 #B7791F는 3.34:1(4.5 미달) → 같은 앰버 계열 5.44:1 */
-  --amber-bg: #FFF4E0;
-  --card-radius: 20px;
-  --card-pad: 18px;
-  --sec-gap: 28px;
-  --shadow-tok: 0 2px 12px rgba(25, 31, 40, .06);
-  --cta-h: 52px;
-
-  /* Layout */
-  --pad: 20px;
-  --app-max: 480px;
-  --tabbar-h: 64px;
-
-  /* v3 호환 토큰 (뮤즈 v3 디자인 클래스명용) — 값은 우리 토큰과 동일한 팔레트 */
-  --m-bg: #F7F8FA;
-  --blue: #3182F6;
-  --blue-d: #1B64DA;
-  --blue-bg: #EAF3FF;
-  --blue-soft: #F4F8FF;
-  --cream: #FFF8EF;
-  --green: #047857;
-  --red: #D92D20;
-  --faint: #5B6B80;
-  --line2: #EEF2F8;
-  --paper: #FFFFFF;
-  /* v163 · 예약 날짜 비활성(지난·휴무·마감) 회색 음영 — 텍스트 대비 6.15:1 */
+  --kakao-ink: #191600;     /* on #FEE500 ≈ 15:1 */
   --date-off-bg: #E2E8F0;
   --date-off-line: #CBD5E1;
   --date-off-ink: #475569;
-  --shadow: 0 1px 2px rgba(20, 33, 61, .04), 0 10px 28px rgba(20, 33, 61, .06);
-  --shadow-lg: 0 24px 56px rgba(20, 33, 61, .16);
+
+  /* ---------- 7. 간격 — 4px 스케일 (padding·margin·gap 는 이 값만) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+  --sp-10: 40px; --sp-12: 48px; --sp-14: 56px; --sp-16: 64px;
+
+  --pad: 20px;          /* 좌우 기본 여백 */
+  --pad-y: 16px;
+  --gap-card: 12px;
+  --card-pad: 16px;     /* 구 18px → 16 */
+  --sec-gap: 32px;      /* 구 28/38 → 32 */
+  --row-h: 56px;        /* 메뉴·리스트 행 */
+  --tap: 44px;          /* 최소 탭 타깃 */
+  --cta-h: 52px;        /* 기본 CTA */
+  --cta-h-lg: 56px;     /* 홈·게이트 주 CTA */
+  --tabbar-h: 64px;
+  --app-max: 480px;
+
+  /* ---------- 8. 반경 — 5단 (+ pill) ---------- */
+  --r-xs: 8px;   --r-sm: 12px;  --r-md: 16px;  --r-lg: 20px;  --r-xl: 24px;
+  --r-pill: 999px;
+  --r-btn: 16px;        /* 버튼 */
+  --r-btn-sm: 12px;     /* 소형 버튼·입력 */
+  --r-card: 20px;       /* 카드 */
+  --r-hero: 24px;       /* 히어로·시트 */
+  --r-sheet: 24px;
+  --r-chip: 999px;
+  --card-radius: var(--r-card);   /* 구 별칭 */
+  --r-2xl: 24px;                  /* 구 별칭 → 24 */
+
+  /* ---------- 9. 그림자 — 2단 (+플로팅 1). 카드는 기본적으로 라인만 ---------- */
+  --shadow-1: 0 1px 2px rgba(20, 33, 61, .04), 0 6px 16px -10px rgba(20, 33, 61, .10);
+  --shadow-2: 0 14px 36px -18px rgba(20, 33, 61, .20);
+  --shadow-float: 0 12px 32px -12px rgba(20, 33, 61, .18), 0 1px 2px rgba(20, 33, 61, .05);
+  --shadow: var(--shadow-1);      /* 구 별칭 */
+  --shadow-lg: var(--shadow-2);   /* 구 별칭 */
+  --shadow-tok: var(--shadow-1);  /* 구 별칭 */
+
+  /* ---------- 10. 모션 ---------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.22, 1.14, .36, 1);
+  --ease-std: cubic-bezier(.2, .8, .2, 1);
   --ease: cubic-bezier(.32, .72, .24, 1);
+
+  /* ---------- 11. 레거시 별칭 (기존 CSS·JS 문자열 호환용 — 삭제 금지) ---------- */
+  --bg: #FFFFFF;
+  --app-bg: var(--gray-1);
+  --surface: var(--gray-0);
+  --surface-2: var(--gray-2);
+  --m-bg: var(--gray-1);
+  --cream: #FFF8EF;
+  --green: #047857;
+  --paper: #FFFFFF;
   --bottom-padding: 0px;
+  /* v218 — 웹뷰 인셋(키보드·상단 안전영역) */
+  --sat: env(safe-area-inset-top, 0px);
+  --kb-inset: 0px;
+  /* v217 토큰 별칭(기존 규칙 호환 — 삭제 금지) */
+  --blue-700: #1552B8; --blue-600: #1B64DA; --blue-500: #2B76EC; --blue-400: #3182F6;
+  --on-brand: #FFFFFF; --on-brand-sub: #E6F0FF; --on-brand-warn: #FFE9E2;
+  --brand-grad: linear-gradient(135deg, #1552B8 0%, #1B64DA 100%);
+  --hero-ink: #0E1B33; --hero-ink-sub: #DCE9FF;
+  --cta-h-sm: 44px; --cta-radius: 16px;
+  --t-cap: var(--fs-12); --t-meta: var(--fs-13); --t-body: var(--fs-15); --t-body-lg: var(--fs-16);
+  --t-title-s: var(--fs-18); --t-title: var(--fs-20); --t-h2: var(--fs-24); --t-h1: var(--fs-28);
+  --sp-9: 36px;
 }
 
-/* ---------- Reset ---------- */
+/* ---------- 12. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: .9375rem;
-  line-height: 1.5;
+  font-size: var(--fs-15);
+  line-height: var(--lh-base);
+  letter-spacing: var(--tr-body);
   color: var(--ink);
-  background: #E9EEF7;
+  background: var(--app-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow: hidden;
-  font-variant-numeric: proportional-nums;
-  /* 한글 단어 중간 줄바꿈 방지 — '아주 크게'에서도 어절 단위로 줄바꿈 */
+  /* 숫자는 전부 고정폭 — 가격·시간·회차·카운트가 흔들리지 않는다 (P2-1 해소) */
+  font-variant-numeric: tabular-nums;
+  /* 한글 단어 중간 줄바꿈 방지 — '아주 크게'에서도 어절 단위 줄바꿈 */
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], label, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-h1, h2, h3, h4, p { margin: 0; }
-:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; border-radius: 10px; }
+h1, h2, h3, h4, p { margin: 0; letter-spacing: var(--tr-title); }
+:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; border-radius: 10px; }
 ::selection { background: var(--brand-tint-2); }
-.num, b, strong { font-variant-numeric: tabular-nums; }
+.num, time, b, strong { font-variant-numeric: tabular-nums; }
 
-/* ---------- Stage (PC presentation) ---------- */
+/* ---------- 13. 타입 유틸 (v218 신규 화면·리팩터에서만 사용) ---------- */
+.t-display { font-size: var(--fs-28); line-height: var(--lh-title); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); color: var(--ink); }
+.t-title   { font-size: var(--fs-20); line-height: var(--lh-title); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); color: var(--ink); }
+.t-h2      { font-size: var(--fs-18); line-height: var(--lh-title); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug);  color: var(--ink); }
+.t-body    { font-size: var(--fs-15); line-height: var(--lh-base);  font-weight: var(--fw-r);  letter-spacing: var(--tr-body);  color: var(--ink); }
+.t-sub     { font-size: var(--fs-15); line-height: var(--lh-base);  font-weight: var(--fw-r);  letter-spacing: var(--tr-body);  color: var(--sub); }
+.t-meta    { font-size: var(--fs-14); line-height: 1.45;            font-weight: var(--fw-sb); letter-spacing: var(--tr-body);  color: var(--sub); }
+.t-cap     { font-size: var(--fs-13); line-height: 1.45;            font-weight: var(--fw-sb); letter-spacing: var(--tr-body);  color: var(--cap); }
+.t-price   { font-size: var(--fs-24); line-height: var(--lh-tight); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sr-only   { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 14. Stage (PC presentation) — 기존 구조 유지 ---------- */
 .stage {
-  height: 100dvh;
+  height: 100vh;
+  height: 100dvh; /* 폴백: dvh 미지원 WebView */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,122 +249,56 @@ h1, h2, h3, h4, p { margin: 0; }
     #F2F4F8;
 }
 .stage__copy { display: none; }
-
-.phone {
-  position: relative;
-  width: 100%;
-  height: 100dvh;
-  background: var(--app-bg);
-  overflow: hidden;
-}
-
-.app {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: var(--app-bg);
-  overflow: hidden;
-  /* v182 — isolation:isolate 를 두면 토스트(z 1100)가 앱 안에 갇혀 로그인 시트(z 950) 뒤로 숨는다 */
-}
+.phone { position: relative; width: 100%; height: 100vh; height: 100dvh; background: var(--app-bg); overflow: hidden; }
+.app { position: relative; width: 100%; height: 100%; background: var(--app-bg); overflow: hidden; }
 .app__scroll {
-  position: absolute;
-  inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  /* v209 — 탭바 높이(64) + 아래 여백(12) + 24 = 100 + 안전영역. 스크롤 컨테이너 padding-bottom 기준 통일 */
+  position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-  /* v192 — scrollIntoView·포커스 이동 시에도 하단 탭바 위로 올라오게 */
   scroll-padding-bottom: calc(100px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
 }
 .app__scroll::-webkit-scrollbar { display: none; }
-.app__screen {
-  width: 100%;
-  max-width: var(--app-max);
-  margin: 0 auto;
-  padding: 0;
-}
-/* v189 — 상세·예약·완료·채팅(스택 화면): 고정 CTA 바 위로 본문 하단 96px + 안전영역 (v209 상세 고정 바 72px 기준 96px · 아주 크게 112px) */
+.app__screen { width: 100%; max-width: var(--app-max); margin: 0 auto; padding: 0; }
 .app.no-tabbar .app__scroll { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-/* 예약 2단계는 동의 안내·버튼이 있는 고정 바가 더 높아 따로 여유를 둔다 */
 .app[data-screen="booking"] .app__scroll { padding-bottom: calc(150px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-/* 상세·예약·완료·채팅(스택 화면): 하단 5탭 숨김 */
 .app.no-tabbar .tabbar { display: none; }
 
+/* ---------- 15. v218 — 웹뷰 키보드 인셋(--kb-inset) : iOS Safari · WKWebView ---------- */
+.stage, .phone { height: calc(100dvh - var(--kb-inset, 0px)); }
+.fixed-layer { bottom: var(--kb-inset, 0px); }
+.sheet { bottom: var(--kb-inset, 0px); max-height: calc(100dvh - var(--kb-inset, 0px) - 8px); }
+.sheet-body { overscroll-behavior: contain; }
+.auth { padding-bottom: var(--kb-inset, 0px); }
+.auth-panel { max-height: calc(100dvh - var(--kb-inset, 0px) - 12px); }
+.toast { bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + var(--kb-inset, 0px)); }
+
 @media (min-width: 960px) {
-  /* v200 — 데스크톱 소개 영역: 아주 크게에서 내용이 화면보다 길어져도 위쪽(브랜드·제목 첫 줄)이 잘리지 않게
-     세로 가운데 정렬을 안전(safe)하게 바꾸고 넘치면 스크롤한다 */
   .stage { gap: 0; padding: 24px; align-items: safe center; overflow-y: auto; }
-  .stage__copy { padding-top: 8px; padding-bottom: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 450px;
-    margin-right: 80px;
-  }
-  .stage__brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+  .stage__copy { padding-top: 8px; padding-bottom: 8px; display: flex; flex-direction: column; align-items: flex-start; width: 450px; margin-right: 80px; }
+  .stage__brand { display: flex; align-items: center; gap: 10px; font-size: var(--fs-20); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); color: var(--ink); }
   .stage__brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: var(--shadow-1); }
-  .stage__brand em { font-style: normal; color: var(--brand); }
-  .stage__eyebrow {
-    margin-top: 46px;
-    font-size: .8125rem; font-weight: 800; color: var(--brand-ink); letter-spacing: -.01em;
-  }
-  .stage__title { margin-top: 14px; font-size: 2.75rem; line-height: 1.3; font-weight: 800; letter-spacing: -.04em; word-break: keep-all; color: var(--ink); }
-  .stage__title em { font-style: normal; color: var(--brand); }
-  .stage__lead { margin-top: 20px; font-size: 1.0625rem; line-height: 1.62; color: var(--sub); font-weight: 500; letter-spacing: -.02em; word-break: keep-all; }
-  .stage__points { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
-  .stage__points li { display: flex; align-items: flex-start; gap: 10px; font-size: .9375rem; line-height: 1.5; font-weight: 600; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; }
+  .stage__brand em { font-style: normal; color: var(--blue); }
+  .stage__eyebrow { margin-top: 40px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); letter-spacing: var(--tr-body); }
+  .stage__title { margin-top: 12px; font-size: 2.75rem; line-height: 1.3; font-weight: var(--fw-eb); letter-spacing: -.04em; word-break: keep-all; color: var(--ink); }
+  .stage__title em { font-style: normal; color: var(--blue); }
+  .stage__lead { margin-top: 20px; font-size: var(--fs-16); line-height: 1.62; color: var(--sub); font-weight: var(--fw-r); letter-spacing: var(--tr-body); word-break: keep-all; }
+  .stage__points { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .stage__points li { display: flex; align-items: flex-start; gap: 12px; font-size: var(--fs-15); line-height: 1.5; font-weight: var(--fw-sb); letter-spacing: var(--tr-body); color: var(--ink); word-break: keep-all; }
   .stage__points li::before {
     content: ""; width: 20px; height: 20px; flex: none; margin-top: 2px; border-radius: 50%;
-    background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+    background: var(--blue-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
   }
-  .stage__steps { margin-top: 34px; display: flex; gap: 8px; }
-  .stage__step {
-    width: 76px; height: 62px; border-radius: 16px; background: #fff;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    box-shadow: var(--shadow-1); border: 1px solid var(--line);
-    font-size: .8125rem; font-weight: 700; color: var(--ink); cursor: pointer;
-    /* v175 — 활성 단계 강조는 즉시 바뀐다(지연 0) */
-    transition: none;
-  }
-  .stage__step i { font-style: normal; font-size: .6875rem; font-weight: 700; color: var(--sub); }
+  .stage__steps { margin-top: 32px; display: flex; gap: 8px; }
+  .stage__step { width: 76px; height: 62px; border-radius: var(--r-md); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: none; border: 1px solid var(--line); font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--ink); cursor: pointer; transition: none; }
+  .stage__step i { font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--sub); }
   .stage__step.is-on { background: var(--navy); color: #fff; border-color: var(--navy); }
   .stage__step.is-on i { color: #9FB6DA; }
-  .stage__foot { margin-top: 26px; font-size: .75rem; line-height: 1.6; font-weight: 500; color: var(--sub); letter-spacing: -.01em; word-break: keep-all; max-width: 420px; }
+  .stage__foot { margin-top: 24px; font-size: var(--fs-12); line-height: 1.6; font-weight: var(--fw-r); color: var(--sub); letter-spacing: var(--tr-body); word-break: keep-all; max-width: 420px; }
 
-  .phone {
-    width: 404px;
-    height: min(820px, calc(100dvh - 40px));
-    flex: none;
-    padding: 9px;
-    border-radius: 48px;
-    background: #FFFFFF;
-    box-shadow:
-      0 50px 100px -42px rgba(15, 31, 61, .42),
-      0 18px 40px -24px rgba(15, 31, 61, .28),
-      0 0 0 1px #E2E9F3;
-  }
+  .phone { width: 404px; height: min(820px, calc(100vh - 40px)); height: min(820px, calc(100dvh - 40px)); flex: none; padding: 9px; border-radius: 48px; background: #fff; box-shadow: 0 50px 100px -42px rgba(15, 31, 61, .42), 0 18px 40px -24px rgba(15, 31, 61, .28), 0 0 0 1px #E2E9F3; }
   .app { border-radius: 39px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
-
-/* ==========================================================================
-   v217 — 디자인 감사 반영 토큰 한 벌(4px 간격 · 타이포 8단 · 브랜드 파랑 600+ · 히어로 잉크 패널)
-   · --blue-d(#1B64DA) 주 CTA 색상은 그대로 유지한다.
-   ========================================================================== */
-:root {
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px; --sp-9: 48px;
-  --t-cap: .75rem; --t-meta: .8125rem; --t-body: .9375rem; --t-body-lg: 1rem;
-  --t-title-s: 1.125rem; --t-title: 1.25rem; --t-h2: 1.5rem; --t-h1: 1.6875rem;
-  --blue-700: #1552B8; --blue-600: #1B64DA; --blue-500: #2B76EC; --blue-400: #3182F6;
-  --on-brand: #FFFFFF; --on-brand-sub: #E6F0FF; --on-brand-warn: #FFE9E2;
-  --brand-grad: linear-gradient(135deg, #1552B8 0%, #1B64DA 100%);
-  --hero-ink: #0E1B33; --hero-ink-sub: #DCE9FF;
-  --r-chip: 999px;
-  --cta-h: 52px; --cta-h-sm: 44px; --cta-radius: 16px;
 }

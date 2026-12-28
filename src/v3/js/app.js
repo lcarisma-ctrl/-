@@ -97,6 +97,9 @@ let leaveHooks = [];
 let prevScreenFor174 = '';
 let toastTimer = null;
 let toastHash = null; // v167 — 토스트가 떠 있던 화면. 화면이 바뀌면 이전 토스트를 즉시 지운다
+/* v218 — 모션: 감속 설정 · 이전 화면 이름(화면 전환 방향 판단) */
+const REDUCE = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+let prevNameForMotion = '';
 
 /* ---------- v162 P0 핫픽스 — 렌더 폭주 안전장치 ----------
    · renderCount/requestRender: 비동기 로더 응답으로 인한 재렌더를 한 마이크로태스크 틱에 1회로 합친다(디듀프).
@@ -128,7 +131,7 @@ function applyFontScale(v) {
 
 /* ---------- 탭바 ---------- */
 tabbar.innerHTML = TABS.map((id) => `
-  <button class="tab" type="button" role="tab" data-tab="${id}" aria-label="${TAB_LABEL[id]}" aria-selected="false">
+  <button class="tab" type="button" data-tab="${id}" aria-label="${TAB_LABEL[id]}" aria-current="false">
     ${icon(TAB_ICON[id], { size: 24, stroke: 2 })}<span>${TAB_LABEL[id]}</span>
   </button>`).join('');
 
@@ -225,13 +228,22 @@ const ctx = {
     location.hash = `#/${prev || fallback}`;
   },
   toast(msg) {
-    /* v182 — 빈 토스트 방지: 내용이 없으면 띄우지 않고, 사라질 때 문구도 비운다 */
+    /* v182 — 빈 토스트 방지: 내용이 없으면 띄우지 않고, 사라질 때 문구도 비운다
+       v218 — 글자 수 기반 유지 시간(2.6~5.2초)으로 읽을 시간을 보장한다 */
     if (msg == null || !String(msg).trim()) return;
-    toastEl.textContent = String(msg);
+    const text = String(msg);
+    clearTimeout(toastTimer);
+    toastEl.textContent = text;
+    toastEl.classList.remove('is-show');
+    void toastEl.offsetWidth;
     toastEl.classList.add('is-show');
     toastHash = location.hash;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.classList.remove('is-show'); toastEl.textContent = ''; toastHash = null; }, 2600);
+    const hold = Math.max(2600, Math.min(5200, 1500 + [...text].length * 70));
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-show');
+      toastHash = null;
+      setTimeout(() => { if (!toastEl.classList.contains('is-show')) toastEl.textContent = ''; }, 200);
+    }, hold);
   },
   /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
   isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
@@ -455,10 +467,13 @@ function syncStageSteps(name) {
 }
 function syncTabbar(name) {
   const activeTab = TAB_OF[name];
+  const ti = TABS.indexOf(activeTab);
+  tabbar.style.setProperty('--tab-i', String(ti < 0 ? 0 : ti));
+  tabbar.classList.toggle('has-pill', ti >= 0);
   tabbar.querySelectorAll('.tab').forEach((t) => {
     const on = t.dataset.tab === activeTab;
     t.classList.toggle('is-active', on);
-    t.setAttribute('aria-selected', String(on));
+    t.setAttribute('aria-current', on ? 'page' : 'false');
   });
 }
 
@@ -501,7 +516,7 @@ function render() {
   /* v217 — 서버 승인 선생님(live-*) 딥링크는 비동기 승인 목록 동기화가 끝날 때까지 판정을 보류한다
      (동기화 전에 '없는 선생님'으로 잘라 #/home 으로 보내던 버그 해소). */
   let livePending217 = false;
-  if (rawParts0[0] && !SCREENS[rawParts0[0]]) badHash = '알 수 없는 주소예요. 홈으로 이동했어요.';
+  if (rawParts0[0] && !SCREENS[rawParts0[0]]) badHash = '찾는 화면이 없어요. 홈으로 이동했어요.';
   else if ((rawParts0[0] === 'detail' || rawParts0[0] === 'booking') && rawParts0[1]) {
     let pid0 = rawParts0[1]; try { pid0 = decodeURIComponent(pid0); } catch (_) {}
     if (PARTNERS.some((p) => p.id === pid0)) { /* 있음 */ }
@@ -571,6 +586,9 @@ function render() {
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
     else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
+    /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담 탭 진입은 접힌 상태) */
+    if (state._consultKeepForm) state._consultKeepForm = false;
+    else if (state.consult && state.consult._formOpen211 != null) { state.consult._formOpen211 = null; ctx.save(); }
     /* v191 — 검색어 맥락(contextQ)은 상세의 '상담 문의하기'로 들어온 1회만 유지한다 */
     if (state._consultKeepQ) state._consultKeepQ = false;
     else if (state.consult && state.consult.contextQ) { state.consult.contextQ = ''; ctx.save(); }
@@ -602,13 +620,8 @@ function render() {
   app.classList.toggle('no-tabbar', STACK.has(name));
   app.classList.toggle('has-actbar', name === 'detail' || name === 'booking' || name === 'chat');
 
-  const activeTab = TAB_OF[name];
   tabbar.classList.toggle('on', !STACK.has(name));
-  tabbar.querySelectorAll('.tab').forEach((t) => {
-    const on = t.dataset.tab === activeTab;
-    t.classList.toggle('is-active', on);
-    t.setAttribute('aria-selected', String(on));
-  });
+  syncTabbar(name);
 
   syncStageSteps(name);
 
@@ -620,6 +633,22 @@ function render() {
   host.dataset.screen = name;
   host.innerHTML = mod.html(ctx, param);
   screenEl.appendChild(host);
+  /* v218 — 화면 전환 220ms rise · 스크린리더에 새 화면 이름 알림 */
+  const fromNameM = prevNameForMotion;
+  prevNameForMotion = name;
+  if (fromNameM && fromNameM !== name && !REDUCE.matches) {
+    const aI = TABS.indexOf(TAB_OF[fromNameM]), bI = TABS.indexOf(TAB_OF[name]);
+    const backM = (aI >= 0 && bI >= 0 && bI < aI);
+    const clsM = backM ? 'm-enter-back' : 'm-enter';
+    screenEl.classList.remove('m-enter', 'm-enter-back');
+    void screenEl.offsetWidth;
+    screenEl.classList.add(clsM);
+    screenEl.addEventListener('animationend', () => screenEl.classList.remove(clsM), { once: true });
+  }
+  if (fromNameM && fromNameM !== name) {
+    const srEl = document.getElementById('srScreen');
+    if (srEl) srEl.textContent = (mod.title || '똑똑쌤') + ' 화면';
+  }
   scrollEl.scrollTop = 0;
   /* v176 — 화면(탭)이 바뀌면 상단(scrollTop=0)부터 시작하는 것을 레이아웃 뒤 한 번 더 보정한다.
      anchor 이동(pendingAnchor)이나 같은 화면 재렌더(스크롤 유지)는 건드리지 않는다. */
@@ -656,7 +685,7 @@ tabbar.addEventListener('click', (e) => {
   if (!t) return;
   const tab = t.dataset.tab;
   if (TAB_OF[currentName] === tab && currentName !== 'detail') {
-    scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollEl.scrollTo({ top: 0, behavior: REDUCE.matches ? 'auto' : 'smooth' });
     return;
   }
   stack = [];
@@ -934,7 +963,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v217',
+  version: 'v218',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
@@ -948,3 +977,39 @@ window.__ttokttok = {
   live,
   refreshServer: (f) => ctx.refreshServer(f),
 };
+
+
+/* ==========================================================================
+   v218 — 웹뷰 셸: iOS Safari :active 부트스트랩 · visualViewport 키보드 인셋
+   ========================================================================== */
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+(function bindKeyboardInset() {
+  var KB_MIN = 60, raf = 0;
+  var root = document.documentElement;
+  if (!root) return;
+  function apply() {
+    var vv = window.visualViewport;
+    var inset = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    var kb = inset >= KB_MIN ? inset : 0;
+    root.style.setProperty('--kb-inset', kb + 'px');
+    root.classList.toggle('kb-open', kb > 0);
+    try { window.__ttKeyboardInset = kb; } catch (_) {}
+    if (!kb) return;
+    setTimeout(function () {
+      var a = document.activeElement; if (!a || !a.closest) return;
+      var sc = a.closest('.auth-body, .sheet-body, .app__scroll'); if (!sc) return;
+      var r = a.getBoundingClientRect(), b = sc.getBoundingClientRect();
+      if (r.bottom > b.bottom - 14) {
+        var d = (r.bottom - b.bottom) + Math.min(120, Math.max(24, b.height * 0.28));
+        try { sc.scrollTo({ top: sc.scrollTop + d, behavior: REDUCE.matches ? 'auto' : 'smooth' }); } catch (e) { sc.scrollTop += d; }
+      }
+    }, 90);
+  }
+  function on() { cancelAnimationFrame(raf); raf = requestAnimationFrame(apply); }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', on); visualViewport.addEventListener('scroll', on); }
+  window.addEventListener('orientationchange', function () { setTimeout(apply, 300); });
+  document.addEventListener('focusin', function () { setTimeout(on, 250); });
+  document.addEventListener('focusout', function () { setTimeout(on, 100); });
+  apply();
+})();

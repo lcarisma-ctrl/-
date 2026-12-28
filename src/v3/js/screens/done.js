@@ -64,7 +64,7 @@ export function html(ctx) {
   const heading = plan.price === 0 ? '무료 평가 요청을 보냈어요' : (paid ? '결제가 완료되고 예약 요청을 보냈어요' : '예약 요청을 보냈어요');
   const sub = confirmed
     ? '예약이 확정됐어요. 이제 선생님 채팅이 열려요.<br>방문 전 궁금한 점을 남겨 보세요.'
-    : '선생님이 일정을 확인하면 예약이 확정돼요.<br>확정되면 앱에서 상태가 바뀌어요.';
+    : '<b>아직 예약 확정이 아니에요.</b> 선생님이 일정을 확인하면 예약이 확정돼요.<br>확정되면 앱에서 상태가 바뀌어요.';
 
   return `
   <div class="done-wrap">
@@ -72,7 +72,7 @@ export function html(ctx) {
     <h2 id="doneTitle">${heading}</h2>
     <p id="doneSub">${sub}</p>
 
-    <p style="margin:-14px 0 18px"><span class="status-pill status-pill--${st.id}" data-status-pill="${st.id}"><i></i>예약 상태 · ${st.label}</span></p>
+    <p style="margin:-14px 0 18px"><span class="status-pill status-pill--${st.id}" data-status-pill="${st.id}"><i></i>예약 상태 · ${st.label}</span>${confirmed ? '' : ' <span class="badge gray" id="doneNotConfirmed218">예약 확정 아님</span>'}</p>
 
     <div class="card rows done-card">
       ${row('선생님', `${p.name} · ${p.license}`)}

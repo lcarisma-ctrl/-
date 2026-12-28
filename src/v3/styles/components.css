@@ -4,7 +4,7 @@
 /* v189 — 하단 여백은 스크롤 컨테이너(.app__scroll padding-bottom 96px + 안전영역)로 옮긴다. 본문 좌우 20px만 */
 .pad{padding:0 20px 0}
 .topbar{display:flex;align-items:center;gap:2px;padding:10px 10px 6px;min-height:60px}
-.topbar .ttl{font-size:1.1875rem;font-weight:800;letter-spacing:-.03em;padding-left:8px}
+.topbar .ttl{font-size:1.1875rem;font-weight:700;letter-spacing:-.03em;padding-left:8px}
 .iconbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;transition:background .15s}
 .iconbtn:active{background:var(--line2)}
 .iconbtn svg{width:23px;height:23px}
@@ -19,11 +19,11 @@
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0 3px;min-height:52px;border-radius:26px;
   font-size:0.78125rem;font-weight:600;color:var(--faint);transition:all .18s var(--ease)}
 .tab svg{width:24px;height:24px}
-.tab[aria-selected="true"]{color:var(--blue-d);font-weight:800;background:rgba(49,130,246,.13)}
+.tab[aria-selected="true"]{color:var(--blue-d);font-weight:700;background:rgba(49,130,246,.13)}
 .tab:active{transform:scale(.94)}
 .tab{position:relative}
 .tab-badge{position:absolute;top:3px;right:calc(50% - 21px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;
-  background:var(--red);color:#fff;font-size:.6875rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1}
+  background:var(--red);color:#fff;font-size:.6875rem;font-weight:700;display:grid;place-items:center;border:2px solid #fff;line-height:1}
 /* ---------- shared ---------- */
 /* v171 — 전역 버튼 슬림 기준: 15px / 600 / 48px (19px/800/57px에서 통일 · 히어로 .cap .btn만 강조 예외) */
 .btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;border-radius:14px;padding:12px 16px;
@@ -43,10 +43,10 @@
 .cta-bar .btn{min-height:52px;border-radius:16px;line-height:1.35;word-break:keep-all;font-size:min(0.9375rem,19px)}
 .cta-bar{padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-.cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:800;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
+.cta-hint-btn{display:block;width:100%;margin:-4px 0 8px;padding:7px 10px;border:1px solid var(--blue-ring);border-radius:11px;background:var(--blue-soft);color:var(--blue-d);font-size:.82rem;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all;min-height:36px}
 .sec{margin-top:38px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sec-head h3{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;margin:0;color:var(--navy);word-break:keep-all}
+.sec-head h3{font-size:1.25rem;font-weight:700;letter-spacing:-.03em;margin:0;color:var(--navy);word-break:keep-all}
 .sec-head p{margin:5px 0 0;font-size:0.8438rem;color:var(--faint);word-break:keep-all}
 .sec-head .more{color:var(--sub);font-size:0.875rem;font-weight:600;padding:8px 0 8px 12px;flex:none;display:flex;align-items:center;gap:1px;min-height:44px}
 .sec-head .more svg{width:15px;height:15px}
@@ -78,7 +78,7 @@
 .sheet-wrap.show .sheet{transform:none}
 .sheet .grab{width:42px;height:5px;border-radius:99px;background:#d7dce2;margin:11px auto 4px;flex:none}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 4px}
-.sheet-head h3{font-size:1.25rem;font-weight:800;margin:0;color:var(--navy);letter-spacing:-.03em}
+.sheet-head h3{font-size:1.25rem;font-weight:700;margin:0;color:var(--navy);letter-spacing:-.03em}
 .sheet-body{overflow-y:auto;padding:14px 22px 26px;scrollbar-width:none}
 .sheet-body::-webkit-scrollbar{display:none}
 
@@ -87,7 +87,7 @@
 /* ==========================================================================
    v3 추가 컴포넌트 — 확정 상담/채팅 상태, 예약 상태 배지, 잠금 카드
    ========================================================================== */
-.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:800;border-radius:999px;padding:6px 11px;letter-spacing:-.01em}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;border-radius:999px;padding:6px 11px;letter-spacing:-.01em}
 .status-pill--none{background:var(--line2);color:var(--sub)}
 .status-pill--requested{background:#FFF5DC;color:#8A5A00}
 .status-pill--confirmed{background:#E6F9F1;color:#047857}
@@ -108,7 +108,7 @@
 .chat-open-card .ava{width:54px;height:54px;border-radius:19px;overflow:hidden;flex:none;background:var(--brand-tint)}
 .chat-open-card .ava svg{width:100%;height:100%}
 .chat-open-card .body{flex:1;min-width:0}
-.chat-open-card .nm{display:flex;align-items:center;gap:6px;font-size:1rem;font-weight:800;color:var(--navy);white-space:nowrap}
+.chat-open-card .nm{display:flex;align-items:center;gap:6px;font-size:1rem;font-weight:700;color:var(--navy);white-space:nowrap}
 .chat-open-card .last{display:block;margin-top:4px;font-size:.84375rem;color:var(--sub);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-open-card .chev{flex:none;color:#B0B8C1;display:grid;place-items:center}
 .chat-open-card .chev svg{width:18px;height:18px}
@@ -146,7 +146,7 @@
 .set-list{padding:4px 18px}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
 .set-row:last-child{border-bottom:0}
-.set-row b{display:block;font-size:.95rem;font-weight:800;color:var(--navy)}
+.set-row b{display:block;font-size:.95rem;font-weight:700;color:var(--navy)}
 .set-row span{display:block;margin-top:3px;font-size:.79rem;color:var(--sub);line-height:1.5;word-break:keep-all}
 .switch{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .18s}
 .switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.25);transition:transform .18s var(--ease)}
@@ -155,7 +155,7 @@
 .link-danger{display:block;margin-left:auto;margin-right:auto;padding:8px 12px;min-height:44px;font-size:.85rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px}
 /* v189 — 상세 '왜 심사 중인가요?' 접이식 안내(심사 중 사유는 이 한 곳과 히어로 배지에만 둔다) */
 .why-review{margin-top:14px;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:2px 18px}
-.why-review summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:.9rem;font-weight:800;color:var(--navy);word-break:keep-all}
+.why-review summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:.9rem;font-weight:700;color:var(--navy);word-break:keep-all}
 .why-review summary::-webkit-details-marker{display:none}
 .why-review summary::after{content:'+';font-size:1.05rem;color:var(--blue-d);flex:none}
 .why-review[open] summary::after{content:'−'}

@@ -63,11 +63,22 @@ export function gateSkipped() {
   if (qs('gate') === '0') return true;
   try { return sessionStorage.getItem(GATE_KEY) === '1'; } catch (_) { return false; }
 }
+/* v218 — 게이트가 열려 있는 동안 뒤 앱을 완전히 숨긴다: Tab·스크린리더·클릭 모두 차단 */
+function setBgInert(on) {
+  const els = [document.getElementById('app'), document.getElementById('stageSteps'), document.querySelector('.stage__copy')];
+  els.forEach((el) => {
+    if (!el) return;
+    if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
+    else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+  });
+}
 export function showGate() {
   const el = document.getElementById('entryGate');
   if (!el) return;
   el.hidden = false;
   document.documentElement.classList.add('gate-open');
+  setBgInert(true);
+  setTimeout(() => { try { if (el.hidden) return; el.focus({ preventScroll: true }); } catch (_) {} }, 80);
   try { window.__ttokttokGate161 = { open: true }; } catch (_) {}
 }
 /* v170 — 로그아웃 시 '이 세션은 게이트를 통과했다' 표시를 지워, 다음 화면에서 기본 로그인 첫 화면(#entryGate)이 다시 뜨게 한다 */
@@ -79,6 +90,7 @@ export function hideGate(markSkipped) {
   const el = document.getElementById('entryGate');
   if (el) el.hidden = true;
   document.documentElement.classList.remove('gate-open');
+  setBgInert(false);
   if (markSkipped) { try { sessionStorage.setItem(GATE_KEY, '1'); } catch (_) {} }
   try { window.__ttokttokGate161 = { open: false }; } catch (_) {}
 }
@@ -692,6 +704,7 @@ export function openTutorial(ctx) {
   if (!el) return;
   el.hidden = false;
   paintTutorial();
+  setTimeout(() => { try { const f = el.querySelector('#tutNext'); if (f) f.focus({ preventScroll: true }); } catch (_) {} }, 40);
   try { window.__ttokttokTutorial161 = { open: true }; } catch (_) {}
 }
 function closeTutorial() {
@@ -723,6 +736,15 @@ export function initGate(ctx) {
 
   const gate = document.getElementById('entryGate');
   if (gate) {
+    /* v218 — 게이트 모달 포커스 트랩: Tab 이 뒤 앱으로 빠지지 않는다 */
+    gate.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = Array.from(gate.querySelectorAll('button, a[href]')).filter((x) => !x.disabled && x.getAttribute('aria-hidden') !== 'true');
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+    });
     gate.addEventListener('click', (e) => {
       const b = e.target.closest('[data-gate]');
       if (!b) return;
@@ -757,6 +779,15 @@ export function initGate(ctx) {
   }
   const tut = document.getElementById('tutorial');
   if (tut) {
+    tut.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeTutorial(); e.preventDefault(); return; }
+      if (e.key !== 'Tab') return;
+      const f = Array.from(tut.querySelectorAll('button')).filter((x) => !x.disabled);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+    });
     tut.addEventListener('click', (e) => {
       if (e.target === tut || e.target.closest('#tutClose') || e.target.closest('#tutSkip')) { closeTutorial(); return; }
       if (e.target.closest('#tutNext')) {

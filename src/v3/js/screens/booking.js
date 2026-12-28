@@ -221,8 +221,8 @@ function blockedHTML(p, ctx) {
   const approvedPending = isPartnerApproved(p);
   const badge = approvedPending ? '예약 준비 중' : p.status;
   const body = approvedPending
-    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
-    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
+    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
+    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -234,7 +234,7 @@ function blockedHTML(p, ctx) {
       <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
       <p>${body}</p>
       <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
-      <button class="btn line" type="button" data-act="consult">전화 문의 남기기</button>
+      <button class="btn line" type="button" data-act="consult">전화로 답변받기</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
       <p class="consult-sla214">영업일 1일 이내에 답변드려요</p>
     </section>

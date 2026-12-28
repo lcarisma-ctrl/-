@@ -2,12 +2,12 @@
 <html lang="ko" data-font-scale="sm">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#FFFFFF">
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v217">
+  <meta name="app-version" content="v218">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -15,9 +15,8 @@
   <title>똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요</title>
   <link rel="icon" type="image/png" href="assets/logo-180.png">
   <link rel="apple-touch-icon" href="assets/logo-180.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PretendardVariable.woff2" crossorigin>
-  <!-- v173 — 홈 히어로 첫 사진을 먼저 받아 빈 카드(어두운 영역)가 보이지 않게 -->
-  <link rel="preload" as="image" href="assets/hero-home.jpg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PretendardVariable.ks.woff2" crossorigin>
+  <!-- v218 — 게이트 첫 화면은 hero-home 을 쓰지 않는다: preload 제거(홈 진입 시 fetchpriority=high 로 로드) -->
   <style>/*__V3_CSS__*/</style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -62,7 +61,7 @@
   </div>
 
   <!-- v164 · 시작 게이트 — 미니멀 로그인 첫 화면(순백 배경 · 3D 집 아이콘 · 카카오/휴대폰 2버튼) -->
-  <div class="gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" tabindex="-1" hidden>
     <div class="gate-inner">
       <div class="gate-main">
         <img class="gate-house" src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" fetchpriority="high" draggable="false">
@@ -131,7 +130,7 @@
         <li>찾기 — 자격 검증을 마치면 배정되는 방문 선생님 · 지역·분야 구분 · 찜은 공개 후</li>
         <li>예약 — 40분 무료 평가 / 1회 60분 90,000원 / 10회 이용권 900,000원 · 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요</li>
         <li>관리 — 일정 변경·취소 · 몸 상태·자가 측정 기록 · 보호자 리포트 공유</li>
-        <li>상담 — 카카오톡 채널 · 전화 문의 남기기 · 예약 확정 후 선생님 1:1 채팅</li>
+        <li>상담 — 카카오톡 채널 · 전화로 답변받기 · 예약 확정 후 선생님 1:1 채팅</li>
       </ul>
       <div class="stage__steps" id="stageSteps" role="navigation" aria-label="화면 바로가기">
         <button class="stage__step is-on" type="button" data-step="home"><i>01</i>홈</button>
@@ -150,7 +149,8 @@
           <main class="app__screen" id="screen"></main>
         </div>
         <div class="fixed-layer" id="fixed"></div>
-        <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴"></nav>
+        <nav class="tabbar" id="tabbar" aria-label="주요 메뉴"></nav>
+        <p id="srScreen" class="sr-only" aria-live="polite" aria-atomic="true"></p>
         <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
           <div class="sheet-dim" id="sheetDim"></div>
           <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">

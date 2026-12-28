@@ -5,6 +5,7 @@ import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
 
 export const title = '상담 — 똑똑쌤';
+const RM = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /* v197 — 선택 입력(민감정보 포함) 안전 처리: 태그 문자 제거·공백 정리·길이 제한 후에만 저장·전송한다 */
@@ -83,7 +84,7 @@ export function html(ctx) {
     ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.'
     : (requested
       ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
-      : '무료 평가 신청 전에는 카카오톡 채널 상담과 전화 문의 남기기로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
+      : '무료 평가 신청 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
     </div>`;
   }
 
@@ -156,7 +157,7 @@ export function html(ctx) {
       </div>` : '';
 
   const formOpenBtn211 = `<button class="inq-open211" type="button" id="inqOpen211" data-act="openform" aria-expanded="${formOpen211 ? 'true' : 'false'}" aria-controls="inqFormWrap">
-      <span class="io-t"><b>전화 문의 남기기</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
+      <span class="io-t"><b>상담 신청하기</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
       <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
     </button>`;
   const form = `
@@ -177,13 +178,13 @@ export function html(ctx) {
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${escA(c.name)}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
-      <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '대표님 전화를 받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
+      <div class="field" id="fInqPhone"><label for="inqPhone">${proxyOn ? '신청자(보호자) 연락처' : '연락받을 휴대폰 번호'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-invalid="false" aria-describedby="errInqPhone" value="${escA(c.phone)}">
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
         <summary id="inqMoreSummary209">
-          <span class="im-t">추가 정보 입력(선택)</span>
+          <span class="im-t">더 알려주실 내용 (선택)</span>
           <small class="im-s">문의 내용·수술·진단 정보 — 안 적어도 돼요</small>
         </summary>
         <div class="inq-more-body209">
@@ -201,12 +202,12 @@ export function html(ctx) {
       </details>
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
-        <span><span class="req" aria-hidden="true">*</span> 연락을 위한 개인정보 수집에 동의해요
+        <span><span class="req" aria-hidden="true">*</span> 상담을 위한 개인정보 수집에 동의해요
           <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
       <p class="inq-pre209" id="inqPre209">제출 전에는 전송되지 않아요</p>
-      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">문의 남기기</button>
-      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 연락처를 입력하면 문의를 남길 수 있어요.</p>
+      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">상담 신청하기</button>
+      <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 번호를 입력하면 신청할 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
@@ -225,8 +226,8 @@ export function html(ctx) {
   /* v192 — 안내 카드는 클래스 기반(아주 크게·짧은 화면에서 첫 화면 카카오 상담 버튼이 탭바에 가리지 않게 간격 압축) */
   const reviewNotice = !ctx.hasBookable()
     ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
-      + '<b>현재 선생님 프로필 심사 중이라 상담 문의만 먼저 받고 있어요</b>'
-      + '<p>프로필 심사가 끝나면 예약·결제가 열려요. 아래 문의 남기기나 카카오 채널로 먼저 문의해 주세요.</p></div>'
+      + '<b>지금은 상담만 받고 있어요</b>'
+      + '<p>선생님 확인이 끝나면 예약과 결제가 열려요.</p></div>'
     : '';
 
   return `
@@ -240,9 +241,8 @@ export function html(ctx) {
   <!-- v211 — 상단 상담 CTA 위계: 주 CTA 1개(카카오톡으로 상담하기) + 보조 1개(전화 문의 남기기) -->
   <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
     <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
-    <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화 문의 남기기</button>
-    <p class="consult-hero-note211">가장 빠른 문의 · 공식 카카오톡 채널 · 전화 상담은 운영하지 않아요<br>전화 문의를 남기면 대표님이 확인 후 남겨주신 번호로 직접 전화드려요 · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
-    <p class="consult-sla214" id="consultSla214">영업일 1일 이내에 답변드려요 · 전화 문의는 확인 후 직접 연락드려요</p>
+    <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화로 답변받기</button>
+    <p class="consult-hero-note211" id="consultSla214">가장 빨라요 · 공식 카카오톡 채널 · 보통 하루 안에 답변드려요<br>전화로 답변받으려면 번호만 남겨 주세요. 대표님이 직접 전화드려요. · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
   </section>
 
   <div class="chat-sec">
@@ -252,7 +252,7 @@ export function html(ctx) {
 
   <div class="pad" style="padding-top:6px">
     <div class="sec" id="inquiry">
-      <div class="sec-head"><div><h3>문의 남기기</h3><p>대표님이 확인 후 전화드릴게요</p></div></div>
+      <div class="sec-head"><div><h3>상담 신청</h3><p>대표님이 확인 후 전화드릴게요</p></div></div>
       ${form}
       ${done}
     </div>
@@ -479,7 +479,7 @@ export function mount(el, ctx) {
         /* v211 — 보조 CTA '전화 문의 남기기': 접힌 문의 폼을 펼치고 그 자리로 이동 */
         c._formOpen211 = true;
         ctx.save(); ctx.rerender();
-        requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        requestAnimationFrame(() => { const t = document.getElementById('inqFormWrap') || document.getElementById('inquiry'); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
       } else if (a === 'openform') {
         const wasOpen211 = b.getAttribute('aria-expanded') === 'true';
         c._formOpen211 = !wasOpen211;
@@ -670,7 +670,7 @@ export function mount(el, ctx) {
         if (t) t.scrollIntoView({ block: 'start' });
       }).catch((err) => {
         ctx.state._inqBusy = false;
-        if (btn) { btn.disabled = false; btn.textContent = '문의 남기기'; }
+        if (btn) { btn.disabled = false; btn.textContent = '상담 신청하기'; }
         syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');

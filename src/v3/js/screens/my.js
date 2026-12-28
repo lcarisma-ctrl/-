@@ -59,12 +59,7 @@ export function html(ctx) {
     ? '<button class="btn line" type="button" data-act="sync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>'
     : '<button class="btn line" type="button" data-act="login" style="margin-top:8px;width:100%">로그인하고 확정 상태 받기</button>'}
       </div>`
-    : `<div class="next-card">
-        <p class="eyebrow">첫 방문 평가 무료</p>
-        <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
-        <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-        <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담으로 먼저 문의하기'}</button>
-      </div>`;
+    : '';
 
   const kg = u.kakaoGuest;
   const profile = u.loggedIn
@@ -90,7 +85,7 @@ export function html(ctx) {
       </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>게스트</h2><p>로그인 전이에요</p></div>
+          <div><h2>로그인 전</h2><p>로그인하면 내 재활 메뉴가 열려요</p></div>
           <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
         </div>
         <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
@@ -108,17 +103,10 @@ export function html(ctx) {
 
   <div class="pad" style="padding-top:2px">
     <p class="menu-head">내 재활</p>
-    ${!u.loggedIn ? `<div class="locked-card" id="myGuestLock">
-      <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
-      <h4>${kg ? '휴대폰 번호를 연결하면 내 재활 메뉴가 열려요' : '로그인하면 내 재활 메뉴가 열려요'}</h4>
-      <p>예약 내역·결제 내역·이용권·가족 기록 공유·주소·쿠폰함·내 카드는 ${kg ? '번호를 연결하면' : '로그인하면'} 한곳에서 볼 수 있어요. 재활 기록 안내와 찜한 선생님은 ${kg ? '번호 연결 전에도' : '로그인 전에도'} 볼 수 있어요.</p>
-      <div class="lk-btns">
-        <button class="btn soft" type="button" data-act="${kg ? 'kakaoLink' : 'login'}">${kg ? '번호 연결하기' : '로그인하기'}</button>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
-          <button class="btn line" type="button" data-act="favs">찜한 선생님</button>
-          <button class="btn line" type="button" data-act="records">재활 기록 보기</button>
-        </div>
-      </div>
+    ${!u.loggedIn ? `<div class="menu-card menu" id="myGuestLock">
+      <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>예약 내역<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>이용권 · 포인트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>기록 · 보호자 리포트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>` : `<div class="menu-card menu">
       <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
@@ -131,7 +119,7 @@ export function html(ctx) {
       <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화 문의 남기기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+      <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화로 답변받기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>`}
 
     <p class="menu-head">설정</p>
@@ -160,7 +148,6 @@ export function html(ctx) {
     <div class="menu-card menu">
       <button type="button" data-act="guide"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>이용 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      <button type="button" data-act="notifpreview"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 문구 미리보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="safety"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>긴급 연락 · 안전 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
 
@@ -175,18 +162,15 @@ export function html(ctx) {
     <p class="menu-head">도움이 필요하세요?</p>
     <div class="contact-row">
       <a class="contact kakao" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오로 문의</a>
-      <button class="contact ask" type="button" data-act="ask">${icon('file', { size: 20, stroke: 2 })}문의 남기기</button>
+      <button class="contact ask" type="button" data-act="ask">${icon('file', { size: 20, stroke: 2 })}상담 신청하기</button>
     </div>
-    <p class="notice" style="margin-top:16px;text-align:center">전화 상담은 운영하지 않아요. 문의를 남기시면 대표님이 확인 후 전화드립니다.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
 
     <div class="legal">
-      <p><b>똑똑쌤</b> 문의는 카카오 채널 또는 상담 탭 문의 남기기 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
+      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담 탭에서 남겨 주세요 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
-    <!-- v186 — 마이 화면 하단 작은 버전 표기(meta app-version 에서 자동 갱신) -->
-    <p class="app-ver" id="myAppVer" data-app-ver>${esc(appVersion())}</p>
   </div>`;
 }
 

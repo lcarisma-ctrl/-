@@ -83,7 +83,7 @@ function card(p, ctx, twoCol, q) {
   <div class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${p.id}" data-reviewing="${reviewing}">
     <div class="tr209 tr209-1">
       <button class="tnamebtn214" type="button" data-act="tcard" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      ${reviewing ? `<span class="tbadge209">${isPartnerApproved(p) ? '활동 준비 중' : '심사 중'}</span>` : `<span class="badge">${esc(p.license)}</span>`}
+      ${reviewing ? `<span class="tbadge209">${isPartnerApproved(p) ? '활동 준비 중' : '확인 중'}</span>` : `<span class="badge">${esc(p.license)}</span>`}
       <span class="tr209-sp"></span>
       ${reviewing
     ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
@@ -91,11 +91,11 @@ function card(p, ctx, twoCol, q) {
     </div>
     <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
     <div class="tr209 tr209-3">
-      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 금액 공개 후 안내' : '금액 공개 후 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
+      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 확인 후 금액 안내' : '확인 후 금액 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
-    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 상담 문의하기">상담</button>`
+    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 상담 신청하기">상담 신청</button>`
     : `<button class="tbtn209" type="button" data-act="tbook" data-id="${p.id}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
     </div>
   </div>`;
@@ -192,7 +192,7 @@ function resultParts(ctx) {
 
   const countHTML = secondary.length
     ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
-    : `선생님 <b>${list.length}명</b>`;
+    : `선생님 <b>${list.length}명</b>${verifiedAny ? '' : ' · 확인 중'}`;
   const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
   return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
 }
@@ -233,7 +233,7 @@ export function html(ctx) {
   /* v189 — '심사 중' 반복 정리: 안내는 화면 위쪽 한 문장으로, 카드에는 하단 앰버 배지 한 곳만 */
   const allReviewing = !ctx.hasBookable();
   const topNotice = allReviewing
-    ? '<p class="notice find-review-notice" id="findReviewNotice" style="margin:2px 0 10px">지금은 심사 중인 선생님만 있어요. 상담으로 문의하시면 심사 완료 후 우선 안내드려요.</p>'
+    ? '<p class="notice find-review-notice" id="findReviewNotice" style="margin:2px 0 10px">지금은 확인 중인 선생님만 있어요. 상담을 남기면 확인되는 대로 먼저 안내해 드려요.</p>'
     : '';
 
   return `
@@ -268,7 +268,7 @@ export function html(ctx) {
     ${topNotice}
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다.'
-      : '지금은 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+      : '지금은 상담만 받아요. 확인이 끝나면 일산동구·파주에서 예약·방문이 열리고, 덕양구·일산서구는 열리면 알려드려요.'}</p>
     <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
     <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
   </div>`;

@@ -330,7 +330,7 @@ export function applyMine(state, items, freeEvalUsed) {
   if (!Array.isArray(items)) return updated;
   items.forEach((it) => {
     if (!it || it.kind !== 'booking') return;
-    if (it.passId === 'consult') return; // 전화 문의 남기기는 예약이 아니다
+    if (it.passId === 'consult') return; // 전화로 답변받기는 예약이 아니다
     const list = state.bookings || [];
     const b = list.find((x) => x && ((it.id && x.serverId === it.id) || (it.localNo && x.id === it.localNo) || (it.localNo && x.orderId === it.localNo)));
     if (!b) return;

@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } from '../data.js';
+import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -30,7 +30,7 @@ export function html(ctx, id) {
   const revs = reviewsForTeacher(ctx.serverReviews(), p);
   const rsum = reviewSummaryOf(revs);
   const intro = placeholder
-    ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
+    ? '선생님 확인이 끝나면 전문 분야와 소개가 여기에 보여요.'
     : `${esc(p.fieldLabel)} 분야의 ${esc(p.license)} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.${p.intro ? ` ${esc(p.intro)}` : ''}`;
   /* v217 — 신뢰 문구 시점 정합: 면허는 선생님별 licenseVerified, 보험은 POLICY.insuranceActive && insuranceCovered 일 때만 완료형 */
   const licenseOk = p.licenseVerified === true;
@@ -43,7 +43,7 @@ export function html(ctx, id) {
   const availOk = bookable ? '무료 평가 상담 · 예약 · 결제' : (placeholder ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 (카카오톡 · 전화 문의)');
   const availWait = bookable
     ? '없어요 — 지금 바로 예약할 수 있어요'
-    : (placeholder ? '예약·결제 — 프로필 심사 완료 후 열려요' : '예약·결제 — 보험 가입·활동 시작 후 열려요');
+    : (placeholder ? '예약·결제 (선생님 확인 후 열려요)' : '예약·결제 (보험 가입·활동 시작 후 열려요)');
   const regionNote = bookable
     ? '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
     : (placeholder
@@ -68,25 +68,25 @@ export function html(ctx, id) {
   </section>
 
   <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
-    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${esc(availOk)}</span></div>
-    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${esc(availWait)}</span></div>
+    <div class="ab-row ab-ok214"><b>지금 할 수 있는 것</b><span>${esc(availOk)}</span></div>
+    <div class="ab-row ab-wait214"><b>아직 안 되는 것</b><span>${esc(availWait)}</span></div>
   </section>
 
   <div class="stat-line214">
     <span><b>무료</b> 첫 방문 평가 40분</span>
-    ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 공개 후 안내' : '예약 준비 중 · 이용 금액은 공개 후 안내'}</span>`}
+    ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 확인 후 안내' : '예약 준비 중 · 이용 금액은 확인 후 안내'}</span>`}
   </div>
 
-  ${placeholder ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>`
+  ${placeholder ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 아직 예약이 안 되나요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>`
     : (bookable ? '' : `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 이 화면에서 예약·결제가 열려요. 배상책임보험은 아직 가입 예정이며, 지금은 무료 평가 상담을 먼저 받아요.</p></details></div>`)}
 
   <div class="pad">
-    <div class="sec" style="margin-top:22px">
-      <div class="sec-head"><h3>선생님 소개</h3></div>
+    ${placeholder ? '' : `<div class="sec" style="margin-top:22px">
+      <div class="sec-head"><h3>소개</h3></div>
       <p class="detail-intro">${intro}</p>
-      ${placeholder ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
+      <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
-    </div>
+    </div>`}
 
     ${placeholder ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
@@ -105,7 +105,7 @@ export function html(ctx, id) {
       + revs.slice(0, 5).map(reviewCardHtml).join('')
     : `<div class="rec-empty">
         <h3>첫 방문 후기가 곧 쌓여요</h3>
-        <p>평가와 방문 운동 일지가 쌓이면 여기에 보여드려요. 가짜 후기와 별점은 만들지 않습니다.</p>
+        <p>실제 방문을 마친 분의 후기만 올라와요.</p>
       </div>`}
     </div>
 
@@ -113,7 +113,7 @@ export function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row(bookable ? '가능 요일' : '희망 요일(확정 아님)', `${daysLabel(p.days)}요일`)}
+        ${row('가능한 요일', `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
@@ -125,15 +125,15 @@ export function html(ctx, id) {
     </div>
 
     <div class="sec" id="detailRecoverySec">
-      <details class="why-review recovery-guide" id="detailRecoveryGuide">
-        <summary>${esc(RECOVERY_GUIDE.title)}</summary>
-        <p class="rg-lead">${esc(RECOVERY_GUIDE.lead)}</p>
-        <div class="rg-row"><span class="rg-k">단계 예시</span><div class="rg-v"><div class="rg-steps">${RECOVERY_GUIDE.stages.map((s, i) => `${i ? '<span class="rg-arrow" aria-hidden="true">→</span>' : ''}<span class="rg-step">${esc(s)}</span>`).join('')}</div><p style="margin:7px 0 0">${esc(RECOVERY_GUIDE.stageNote)}</p></div></div>
-        <div class="rg-row"><span class="rg-k">권장 빈도</span><p class="rg-v">${esc(RECOVERY_GUIDE.frequency)}</p></div>
-        <div class="rg-row"><span class="rg-k">주의·중단</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div class="rg-row"><span class="rg-k">첫 방문 준비물</span><ul class="rg-list rg-v">${RECOVERY_GUIDE.prepare.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <p class="rg-notice" id="detailRecoveryNotice">${esc(RECOVERY_GUIDE.notice)}</p>
-      </details>
+      ${(() => { const g = detailGuideFor(p); return `<details class="why-review recovery-guide" id="detailRecoveryGuide">
+        <summary>${esc(g.title)}</summary>
+        <p class="rg-lead">${esc(g.lead)}</p>
+        <div class="rg-row"><span class="rg-k">단계 예시</span><div class="rg-v"><div class="rg-steps">${g.stages.map((s, i) => `${i ? '<span class="rg-arrow" aria-hidden="true">→</span>' : ''}<span class="rg-step">${esc(s)}</span>`).join('')}</div><p style="margin:7px 0 0">${esc(g.stageNote)}</p></div></div>
+        <div class="rg-row"><span class="rg-k">권장 빈도</span><p class="rg-v">${esc(g.frequency)}</p></div>
+        <div class="rg-row"><span class="rg-k">주의·중단</span><ul class="rg-list rg-v">${g.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="rg-row"><span class="rg-k">첫 방문 준비물</span><ul class="rg-list rg-v">${g.prepare.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <p class="rg-notice" id="detailRecoveryNotice">${esc(g.notice)}</p>
+      </details>`; })()}
     </div>
 
     <div class="sec">
@@ -165,7 +165,7 @@ export function mount(el, ctx, id) {
     ? '<button class="btn" type="button" data-act="consult">상담 문의하기</button>'
     : `<button class="btn line" type="button" data-act="chat">${icon(chatOpen ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>
     <button class="btn" type="button" data-act="book">예약하기</button>`}
-  </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">심사 완료 후 찜할 수 있어요</p>' : ''}</div>`);
+  </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">선생님 확인 후 찜할 수 있어요</p>' : ''}</div>`);
 
   const bar = document.querySelector('#fixed .detail-cta');
   bar?.addEventListener('click', (e) => {

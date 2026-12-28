@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 src = (ROOT / "ops.html").read_text(encoding="utf-8")
 
 BAR = '''<style id="demo156Style">
-#demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#14213D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}
+#demo156Bar{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;align-items:center;gap:4px 8px;padding:4px 8px;background:#0F1F3D;color:#fff;font:700 11.5px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;flex-wrap:wrap}
 #demo156Bar .dm156-badge{font-weight:800;letter-spacing:-.01em}
 #demo156Bar .dm156-badge-mini{display:none;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 /* v215 — 320px 좁은 폰: 시연 바를 한 줄로 고정(축약 문구 + 작은 버튼) */
@@ -21,7 +21,7 @@ BAR = '''<style id="demo156Style">
 #demo156Bar .dm156-note{display:none;font-weight:500;opacity:.82;font-size:11px}
 #demo156Bar .dm156-btns{margin-left:auto;display:flex;gap:3px;flex:0 0 auto}
 #demo156Bar button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 9px;min-height:30px;font-size:11.5px;font-weight:700;cursor:pointer}
-#demo156Bar button.is-on{background:#3182F6;border-color:#3182F6}
+#demo156Bar button.is-on{background:#1B64DA;border-color:#1B64DA}
 @media(min-width:640px){#demo156Bar .dm156-note{display:inline}}
 /* v201 — 시연 상단 바가 줄바꿈(좁은 화면·아주 크게)으로 높아져도 머리말·본문을 덮지 않게 실제 높이(--dm156-h)만큼 아래로 띄운다 */
 body{padding-top:var(--dm156-h,54px)!important}
