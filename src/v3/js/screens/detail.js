@@ -1,9 +1,9 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } from '../data.js';
+import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
-function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
 export const title = '선생님 소개 — 똑똑쌤';
 
@@ -15,25 +15,41 @@ const DETAIL_REGION = '일산동구·파주';
 /* v189 — '심사 중' 반복 정리: 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만) */
 const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 바로 예약`);
 
+/* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
-  return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
+  return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`;
 }
-const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+const row = (k, v) => `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
 
 export function html(ctx, id) {
   const p = partnerOf(id);
-  const reviewing = isPartnerReviewing(p);
+  /* v217 — 상태 3축 분리: placeholder(프로필 심사 중 자리) / 승인됐지만 예약 준비 중 / 예약 가능(bookable) */
+  const placeholder = !isPartnerApproved(p);
+  const bookable = isPartnerBookable(p);
+  const reviewing = !bookable;
   const revs = reviewsForTeacher(ctx.serverReviews(), p);
   const rsum = reviewSummaryOf(revs);
-  const intro = reviewing
+  const intro = placeholder
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
-    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
-  /* v209 — 신뢰 문구 시점 정합: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형 */
-  const verifyLicense = reviewing ? '면허 확인 후 공개' : '등록 시 면허 원본을 확인해요';
-  const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
-  const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
-  const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
-  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 심사 중 비노출 */
+    : `${esc(p.fieldLabel)} 분야의 ${esc(p.license)} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.${p.intro ? ` ${esc(p.intro)}` : ''}`;
+  /* v217 — 신뢰 문구 시점 정합: 면허는 선생님별 licenseVerified, 보험은 POLICY.insuranceActive && insuranceCovered 일 때만 완료형 */
+  const licenseOk = p.licenseVerified === true;
+  const careerOk = p.careerVerified === true;
+  const insOk = POLICY.insuranceActive === true && p.insuranceCovered === true;
+  const verifyLicense = licenseOk ? '국가면허 확인 완료' : '면허 확인 후 공개';
+  const verifyIns = insOk ? '배상책임보험 가입 완료 · 회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용';
+  const verifyCareer = careerOk ? '경력 확인 완료' : '경력 확인 후 공개';
+  const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
+  const availOk = bookable ? '무료 평가 상담 · 예약 · 결제' : (placeholder ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 (카카오톡 · 전화 문의)');
+  const availWait = bookable
+    ? '없어요 — 지금 바로 예약할 수 있어요'
+    : (placeholder ? '예약·결제 — 프로필 심사 완료 후 열려요' : '예약·결제 — 보험 가입·활동 시작 후 열려요');
+  const regionNote = bookable
+    ? '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
+    : (placeholder
+      ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
+      : '일산동구·파주 상담 가능. 보험 가입·활동 시작 후 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.');
+  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 예약 가능 전까지 비노출 */
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -52,26 +68,27 @@ export function html(ctx, id) {
   </section>
 
   <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
-    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${reviewing ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 · 예약 · 결제'}</span></div>
-    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${reviewing ? '예약·결제 — 프로필 심사 완료 후 열려요' : '없어요 — 지금 바로 예약할 수 있어요'}</span></div>
+    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${esc(availOk)}</span></div>
+    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${esc(availWait)}</span></div>
   </section>
 
   <div class="stat-line214">
     <span><b>무료</b> 첫 방문 평가 40분</span>
-    ${reviewing ? '<span>이용 금액은 공개 후 안내</span>' : `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>`}
+    ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 공개 후 안내' : '예약 준비 중 · 이용 금액은 공개 후 안내'}</span>`}
   </div>
 
-  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+  ${placeholder ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>`
+    : (bookable ? '' : `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 이 화면에서 예약·결제가 열려요. 배상책임보험은 아직 가입 예정이며, 지금은 무료 평가 상담을 먼저 받아요.</p></details></div>`)}
 
   <div class="pad">
     <div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
       <p class="detail-intro">${intro}</p>
-      ${reviewing ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
-      <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
+      ${placeholder ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
+      <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>
 
-    ${reviewing ? '' : `<div class="sec">
+    ${placeholder ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
@@ -96,15 +113,15 @@ export function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
+        ${row(bookable ? '가능 요일' : '희망 요일(확정 아님)', `${daysLabel(p.days)}요일`)}
+        ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
-        ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
+        ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
+        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
         ${row('취소·환불', REFUND_FULL)}
       </div>
-      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${esc(regionNote)}</p>
     </div>
 
     <div class="sec" id="detailRecoverySec">
@@ -128,18 +145,20 @@ export function html(ctx, id) {
       </div>
     </div>
 
-    <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
+    <p class="notice" style="margin-top:18px">${placeholder ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : (bookable ? '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.' : '면허·경력 확인을 마친 정보만 표시해요. 보험 가입·활동 시작 후 예약이 열려요.')}</p>
   </div>`;
 }
 
 export function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
-  const reviewing = isPartnerReviewing(p);
-  const fav0 = !reviewing && ctx.state.favs.has(p.id);
+  const bookable = isPartnerBookable(p);
+  const reviewing = !bookable;
+  const fav0 = bookable && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
+  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구
+     v217 — 예약 가능(bookable)일 때만 [선생님 채팅][예약하기], 아니면 [상담 문의하기] */
   ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
@@ -154,8 +173,8 @@ export function mount(el, ctx, id) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'fav') {
-      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다 */
-      if (isPartnerReviewing(p)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
+      /* v217 — 예약 가능(bookable) 선생님만 찜 대상 */
+      if (!isPartnerBookable(p)) { ctx.toast('예약이 열리면 실제 선생님을 찜할 수 있어요'); return; }
       const on = !ctx.state.favs.has(p.id);
       if (on) ctx.state.favs.add(p.id); else ctx.state.favs.delete(p.id);
       ctx.save();
@@ -193,10 +212,10 @@ export function mount(el, ctx, id) {
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      /* v189 — 심사 중에는 몰래 상담 화면으로 넘기지 않고, 예약은 열리지 않았다고 알려 준다 */
-      if (isPartnerReviewing(p)) { ctx.toast('심사 완료 후 예약이 열려요'); return; }
+      /* v217 — 예약 가능(bookable)일 때만 해당 선생님의 booking/{id} 로 이동(파라미터 없는 #/booking → #/find 튕김 수정) */
+      if (!isPartnerBookable(p)) { ctx.toast('예약 준비 중이라 무료 평가 상담만 먼저 받고 있어요'); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
-      ctx.go('booking', { push: true });
+      ctx.go(`booking/${p.id}`, { push: true });
     }
   });
 

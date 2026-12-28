@@ -3,7 +3,8 @@ import { PARTNERS, PLANS, won } from '../data.js';
 
 export const title = '예약 요청 완료 — 똑똑쌤';
 
-const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const row = (k, v) => `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
 
 /* 방문 시간 → Date (오전/오후 표기) */
 function visitStart(iso, time) {

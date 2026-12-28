@@ -280,7 +280,7 @@ export function openPartnerPick(ctx, onPick) {
     (regLbl ? `<p class="sheet-lead">${regLbl} 방문이 가능한 선생님만 보여드려요.</p>` : '')
     + '<div class="card rows">'
     + list.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
-      + `<span class="k" style="flex:1">${p.name}<br><small style="color:var(--sub);font-weight:500">${p.fieldLabel} · ${p.areas.join(' · ')}</small></span>`
+      + `<span class="k" style="flex:1">${escHtml(p.name)}<br><small style="color:var(--sub);font-weight:500">${escHtml(p.fieldLabel)} · ${escHtml(p.areas.join(' · '))}</small></span>`
       + `<span class="v">${p.id === ctx.state.booking.partnerId ? '선택됨' : '선택'}</span></button>`).join('')
     + '</div>');
   bodyEl.querySelectorAll('[data-bk-partner]').forEach((b) => b.addEventListener('click', () => {
@@ -421,7 +421,7 @@ function bookingCard(ctx, b, active) {
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
     + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${escHtml(b.addr || '')}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${escHtml(p.name)} · ${escHtml(when)}<br>${escHtml(b.addr || '')}</p>`
     + `<p style="margin-top:6px;font-size:.78rem;color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
     + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
     + '</div>';
@@ -1198,7 +1198,7 @@ export function openManage(ctx, bkId, opts) {
   const plan = ctx.plan(bk.planId);
   openSheet('일정 변경·취소',
     '<div class="card rows" style="margin-bottom:14px">'
-    + `<div class="row"><span class="k">선생님</span><span class="v">${p.name}</span></div>`
+    + `<div class="row"><span class="k">선생님</span><span class="v">${escHtml(p.name)}</span></div>`
     + `<div class="row"><span class="k">상품</span><span class="v">${plan.name}</span></div>`
     + `<div class="row"><span class="k">일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div>`
     + `<div class="row"><span class="k">상태</span><span class="v">${STATUS_KO[bk.status] || ''}</span></div>`
@@ -1298,7 +1298,7 @@ export function openReschedule(ctx, bk0) {
   function draw() {
     openSheet('일정 변경',
       '<p class="sheet-lead">선생님이 가능한 요일만 열려 있어요. 바꾼 일정은 선생님 확인 후 확정돼요.</p>'
-      + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${p.name}</span></div>`
+      + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${escHtml(p.name)}</span></div>`
       + `<div class="row"><span class="k">지금 일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div></div>`
       + '<p class="flabel" style="margin:4px 0 8px">날짜</p>'
       + `<div id="rsDateRow" role="group" aria-label="날짜 선택">${calHtml()}</div>`
@@ -1588,7 +1588,7 @@ export function openReview(ctx, b) {
   const R = { stars: 0, text: '', tags: [] };
   const p = ctx.partner(b.partnerId);
   function draw() {
-    openSheet(`${p.name} 후기 작성`,
+    openSheet(`${String(p.name || '').replace(/[<>&"']/g, '')} 후기 작성`,
       '<p class="sheet-lead">실제 방문을 마친 분만 후기를 남길 수 있어요. 운영 확인(승인)을 거쳐 선생님 소개·찾기·홈에 표시돼요.</p>'
       + '<div style="text-align:center;margin:4px 0 10px"><div class="stars-row" role="group" aria-label="별점 선택" id="rvStars">'
       + [1, 2, 3, 4, 5].map((n) => `<button type="button" data-rv-star="${n}" class="${R.stars >= n ? 'on' : ''}" aria-label="별점 ${n}점" aria-pressed="${R.stars === n}">&#9733;</button>`).join('') + '</div>'

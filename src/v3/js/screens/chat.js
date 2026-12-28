@@ -53,13 +53,13 @@ function bubblesHtml(ctx, serverMode) {
         : '<div class="msg-sys"><span>서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</span></div>')
       : '';
     const emptyNote = (!msgs.length && !live.chat.error)
-      ? `<div class="msg-sys"><span>${ctx.teacherAnd(p)}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
+      ? `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
       : '';
     return `${errNote}${emptyNote}${out}`;
   }
   const msgs = ctx.state.chat.messages || [];
   const local = msgs.map((m) => `<div class="msg me"><div class="bubble">${esc(m.text)}</div><span class="stamp">${esc(m.time || '')}</span></div>`).join('');
-  return `<div class="msg-sys"><span>${ctx.teacherAnd(p)}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
+  return `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
     + (msgs.length ? '<div class="msg-sys"><span>지금 보내는 메시지는 이 기기에만 저장돼요.</span></div>' : '');
 }
 
@@ -102,8 +102,8 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
     <span class="avabox" style="width:46px;height:46px;border-radius:16px;flex:none">${bustSVG()}</span>
     <div class="who">
-      <b>${p.name}<span class="badge">담당 선생님</span></b>
-      <span><i></i>${p.fieldLabel} · 보통 당일 답변해요</span>
+      <b>${esc(p.name)}<span class="badge">담당 선생님</span></b>
+      <span><i></i>${esc(p.fieldLabel)} · 보통 당일 답변해요</span>
     </div>
     <button class="iconbtn" type="button" data-act="info" aria-label="채팅 안내">${icon('info', { size: 23, stroke: 2 })}</button>
   </div>

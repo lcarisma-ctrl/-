@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 고양·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v216">
+<meta name="app-version" content="v217">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -1133,7 +1133,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         </button>
         <p class="d3-micro">첫 방문 평가 무료 <span class="dt">·</span> 회당 60분</p>
         <div class="d3-rule198" id="demoHomeRule198" aria-label="포인트 안내">
-          <span><b>포인트</b> 10회 완주·결제 확정 7일 뒤 45,000P 적립 · 회차권 결제 최대 30% 사용 · 적립 후 12개월 유효</span>
+          <span><b>포인트</b> 10회 완주·결제 확정 7일 뒤 45,000P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</span>
           <span><b>유효기간</b> 이용권 구매 후 90일 · 첫 방문 무료 평가는 예약 확정 후 30일</span>
         </div>
         </div>
@@ -1149,7 +1149,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
 
         <button class="d3-wallet" type="button" id="homeWallet103" data-summary="pass">
           <span class="d3-wl">
-            <b>보유 회차권</b>
+            <b>보유 이용권</b>
             <small id="homeWalletMeta">아직 없어요</small>
             <span class="d3-wbar" hidden><i id="homeWalletBar"></i></span>
           </span>
@@ -1196,14 +1196,14 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           <div id="homeArrival" hidden></div>
         </section>
 
-        <section class="card mt-12 hs-card" id="homePassCard" aria-label="보유 회차권">
+        <section class="card mt-12 hs-card" id="homePassCard" aria-label="보유 이용권">
           <div id="homeSummaryPass">
             <div class="card-head mb-6">
-              <h2>보유 회차권</h2>
+              <h2>보유 이용권</h2>
               <span class="hs-val" id="homePassCount">-</span>
             </div>
             <div id="homePassRows"></div>
-            <button class="sec-link hs-link" type="button" data-summary="pass">회차권·잔여 회차 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+            <button class="sec-link hs-link" type="button" data-summary="pass">이용권·잔여 횟수 보기<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
           </div>
         </section>
 
@@ -1904,7 +1904,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         
         <div class="mp97-sum">
           <button class="mp97-cell" type="button" id="mpPassLink">
-            <span>보유 회차권</span><b><span id="mpPassLeft">5</span><em>회</em></b>
+            <span>보유 이용권</span><b><span id="mpPassLeft">5</span><em>회</em></b>
             <small class="mp216-passmeta" id="mpPassMeta216"></small>
           </button>
           <button class="mp97-cell" type="button" id="mpPoint97">
@@ -3385,6 +3385,31 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 #tpjSum95 .sum95>.sum95-c em{white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;line-height:1.35}
 #tpjSum95 .sum95>.sum95-c{min-width:0}
 </style>
+<style id="v217Style">
+/* v217 — 관리자 탭 배지 '처리 N'이 아이콘을 덮지 않게(01-design §4-6): 텍스트 배지는 탭바 상단 테두리에 걸쳐 올리고, 숫자 배지만 아이콘 모서리로 */
+.a104-nav{overflow:visible}
+.a104-nav .tabbtn{padding-top:10px}
+.a104-nav .tabbtn .s88-badge[data-badge="admin:today"]{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  height:20px;min-height:20px;padding:0 6px;font-size:10.5px;font-weight:800;
+  width:max-content;max-width:none;white-space:nowrap;letter-spacing:-.02em;
+  box-shadow:0 0 0 2px #fff;pointer-events:none;
+}
+.a104-nav .tabbtn .s88-badge:not([data-badge="admin:today"]){
+  position:absolute;top:2px;right:calc(50% - 30px);min-width:18px;width:auto;height:18px;min-height:18px;padding:0 5px;font-size:10.5px;line-height:1;
+  white-space:nowrap;
+}
+/* v217 — 접수 큐의 긴 문의 내용(최대 1,000자)이 잘리지 않고 줄바꿈되게 */
+.intake-meta-full217{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55}
+/* v217 — demo/supply 상담 폼 '추가 정보 입력(선택)' 아코디언(index와 동일) */
+.c155-more217{border:1.5px solid var(--line);border-radius:16px;padding:0 14px;margin:12px 0 10px;background:var(--surface-2)}
+.c155-more217>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;cursor:pointer;font-size:14px;font-weight:800;color:var(--ink-title);list-style:none}
+.c155-more217>summary::-webkit-details-marker{display:none}
+.c155-more217>summary::after{content:'+';font-weight:800;color:var(--ink-3)}
+.c155-more217[open]>summary::after{content:'−'}
+.c155-more217 .field:first-of-type{margin-top:10px}
+.c155-more217 .field:last-of-type{margin-bottom:12px}
+</style>
 <style id="v209Style">
 /* v209 — 데모 관리자 지표 제목 옆 '예시 시연' 라벨 보강 (demo.html 가드가 html.is-demo156 을 붙인다) */
 .ex209{display:none;align-items:center;height:24px;padding:0 9px;margin-left:8px;border-radius:999px;background:#FFF4E0;border:1.5px solid #E3A53A;color:#8A5A00;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle;line-height:1}
@@ -4832,6 +4857,19 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         <div class="promise-row"><span class="p-ico is-teal" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>상담은 카카오톡으로</b><p>준비 현황과 오픈 일정은 카카오톡 채널이나 전화 문의 남기기로 안내해 드려요.</p></div></div>
         <div class="promise-row"><span class="p-ico" aria-hidden="true"><svg class="ic"><use href="#i-message"/></svg></span><div><b>카카오톡 상담도 바로</b><p>카카오톡 채널 1:1 채팅으로도 같은 안내를 받을 수 있어요.</p></div></div>
       </div>
+      <div class="field mt-10" id="f-consult155Name">
+        <label for="consult155Name">이름 <span class="req-mark">*</span></label>
+        <input class="input" id="consult155Name" type="text" autocomplete="name" maxlength="20" placeholder="예) 홍길동">
+        <p class="err" id="consult155NameErr" role="alert">이름을 2자 이상 입력해 주세요.</p>
+      </div>
+      <div class="field mt-10" id="f-consult155Phone">
+        <label for="consult155Phone">연락처 <span class="req-mark">*</span></label>
+        <input class="input" id="consult155Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" placeholder="010-0000-0000">
+        <p class="err" id="consult155PhoneErr" role="alert">연락처를 정확히 입력해 주세요.</p>
+      </div>
+      <!-- v217 — index와 동일: 이름·연락처만 기본 노출, 나머지 선택 항목은 기본 접힌 '추가 정보 입력(선택)' 아코디언 -->
+      <details class="c155-more217" id="consult155More217">
+        <summary>추가 정보 입력(선택) <small style="font-weight:600;color:var(--ink-caption)">방문 희망 지역 · 수술·진단 · 시기 · 의사 주의사항</small></summary>
       <div class="field mt-14" id="f-consult155Region">
         <label for="consult155Province">방문 희망 지역 <span class="hint">선택</span></label>
         <div class="c158-region">
@@ -4839,11 +4877,6 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
           <select class="input" id="consult155District" aria-label="방문 희망 시·군·구" disabled><option value="">시·군·구 선택</option></select>
         </div>
         <p class="fine" id="consult155RegionNote" role="status" aria-live="polite">시·도를 고르면 지금 바로 매칭 가능한 지역인지 알려드려요.</p>
-      </div>
-      <div class="field mt-10" id="f-consult155Phone">
-        <label for="consult155Phone">연락처 <span class="req-mark">*</span></label>
-        <input class="input" id="consult155Phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" enterkeyhint="done" spellcheck="false" placeholder="010-0000-0000">
-        <p class="err" id="consult155PhoneErr" role="alert">연락처를 정확히 입력해 주세요.</p>
       </div>
       <!-- v199 — 라이브 index 상담 폼과 같은 선택 3칸(수술·진단 종류 / 시기 / 의사 주의사항) + 민감정보 선택 동의 연결 -->
       <div class="field mt-10" id="fInqSurgeryKind">
@@ -4876,6 +4909,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         <span><span class="req-mark" id="inqSensitiveReq" hidden aria-hidden="true">*</span> 민감정보(건강정보) 수집·이용에 동의해요
           <span class="fine" style="display:block;font-weight:500">수술·진단 종류, 시기, 의사 주의사항은 건강에 관한 민감정보예요. 하나라도 적으면 동의가 필요하고, 적지 않으면 동의하지 않아도 문의할 수 있어요. 동의하지 않아도 상담·예약 이용에 제한이 없어요.</span></span>
       </label>
+      </details>
       <label class="consent" for="consult155Agree" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:13px;line-height:1.55"><input type="checkbox" id="consult155Agree" style="width:20px;height:20px;flex:none;margin-top:2px"><span>상담 안내를 위한 연락처 저장·이용에 동의합니다. <span class="req-mark">*</span></span></label>
       <button class="btn btn-navy" type="button" id="consult155Send">상담 신청 남기기</button>
       <button class="btn btn-outline mt-8" type="button" id="consult155Call">전화로 상담하기</button>
@@ -5764,7 +5798,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v216 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v217 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5837,11 +5871,11 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
                 <b class="pv-t">우리 동네 선생님</b>
                 <div class="pv-card">
                   <div class="pv-top">
-                    <span class="pv-av" aria-hidden="true">박</span>
-                    <span class="pv-who"><b>박서연 선생님</b><small>작업치료사 · 12년</small></span>
-                    <span class="pv-star">★ 4.9</span>
+                    <span class="pv-av" aria-hidden="true">예</span>
+                    <span class="pv-who"><b>선생님 프로필 예시</b><small>국가면허 확인 · 경력 확인</small></span>
+                    <span class="pv-star">예시</span>
                   </div>
-                  <div class="pv-chips"><span>일산 백석동</span><span>뇌졸중 재활</span><span>오전 가능</span></div>
+                  <div class="pv-chips"><span>일산동구</span><span>뇌졸중 재활</span><span>오전 가능</span></div>
                 </div>
               </div>
             </li>
@@ -6025,7 +6059,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v216', updatedAt: '2026-12-28', visitMinutes: 60,
+      version: 'v217', updatedAt: '2026-12-28', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6112,7 +6146,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v216'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v217'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -13924,7 +13958,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     out.sort(function (a, b) { return String(schedIso187(a) + ' ' + (a.time || '')).localeCompare(String(schedIso187(b) + ' ' + (b.time || ''))); });
     return out;
   }
-  /* v216 — 선생님 홈 '경과 방문' 카드용: 지난 날짜(어제 이전)의 아직 끝나지 않은 방문(예정·이동 중·도착·방문 중) */
+  /* v217 — QA-07 해소: '처리 필요'(예정 상태로 시각만 지난 방문)와 '진행 중'(늦게 출발·도착·방문 중)을 분리한다.
+     · overduePastVisits216 = 지난 날짜(어제 이전)의 '예정' 상태 경과 방문 → 관리자 overdueVisits216 과 같은 규칙(늦게 출발하면 여기서 빠진다)
+     · inProgressPastVisits216 = 지난 날짜의 진행 중 방문(이동 중·도착·방문 중) → 선생님 '진행 중' 카드에만 표시(관리자 처리 필요 숫자와 분리) */
   function overduePastVisits216() {
     var today = todayIsoLocal();
     var out = [];
@@ -13934,12 +13970,31 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       if (st === 'canceled' || st === 'no_show' || st === 'completed') return;
       var iso = ''; try { iso = schedIso187(s) || ''; } catch (eOv2) { iso = ''; }
       if (!iso || iso >= today) return;
+      if (visitStatusOf(s) !== 'scheduled') return;
+      if (!visitStartPassed212(s)) return;
       out.push(s);
     });
     out.sort(function (a, b) { return String(schedIso187(a) + ' ' + (a.time || '')).localeCompare(String(schedIso187(b) + ' ' + (b.time || ''))); });
     return out;
   }
-  try { window.__ttVisit213 = { passed: visitStartPassed212, banner: visitPastBanner213, actions: visitPastActionButtons213, overdue: overdueVisits216, overduePast: overduePastVisits216 }; } catch (eVisit213) {}
+  function inProgressPastVisits216() {
+    var today = todayIsoLocal();
+    var out = [];
+    (partner.schedule || []).forEach(function (s) {
+      if (!s) return;
+      var st = String(s.status || 'confirmed');
+      if (st === 'canceled' || st === 'no_show' || st === 'completed') return;
+      var iso = ''; try { iso = schedIso187(s) || ''; } catch (eOv3) { iso = ''; }
+      if (!iso || iso >= today) return;
+      var vs = visitStatusOf(s);
+      /* 'done'은 방문 종료 뒤 일지 쓰기 전 상태 — 일지 버튼을 계속 보여 주려면 진행 중 카드에 남긴다 */
+      if (vs !== 'departed' && vs !== 'arrived' && vs !== 'in_progress' && vs !== 'done') return;
+      out.push(s);
+    });
+    out.sort(function (a, b) { return String(schedIso187(a) + ' ' + (a.time || '')).localeCompare(String(schedIso187(b) + ' ' + (b.time || ''))); });
+    return out;
+  }
+  try { window.__ttVisit213 = { passed: visitStartPassed212, banner: visitPastBanner213, actions: visitPastActionButtons213, overdue: overdueVisits216, overduePast: overduePastVisits216, inProgress: inProgressPastVisits216 }; } catch (eVisit213) {}
 
   /* v213 — 다음 방문 단일 소스(SSOT): 예약 원장(account.bookings · reservations) 하나에서 파생한다.
      · 배정·확정·변경(assigned/confirmed/rescheduled)만 · 지난 날짜 제외 · 오늘은 예정 시각이 지나면(경과) 제외 */
@@ -14817,6 +14872,11 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     var ph = document.getElementById('consult155Phone');
     if (ph && !ph.value) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
     var fld = document.getElementById('f-consult155Phone'); if (fld) fld.classList.remove('is-error');
+    /* v217 — 이름 필수 + 추가 정보 입력(선택) 아코디언 기본 접힘(index와 동일) */
+    var nmEl217 = document.getElementById('consult155Name');
+    if (nmEl217 && !nmEl217.value) { try { var cn217 = (typeof customerName === 'function') ? customerName() : ''; if (cn217 && cn217 !== '고객') nmEl217.value = cn217; } catch (eNm217) {} }
+    var nfEl217 = document.getElementById('f-consult155Name'); if (nfEl217) nfEl217.classList.remove('is-error');
+    var moreEl217 = document.getElementById('consult155More217'); if (moreEl217) moreEl217.open = false;
     var ag0 = document.getElementById('consult155Agree'); if (ag0) ag0.checked = false;
     /* v199 — 선택 3칸·민감정보 동의는 열 때마다 초기화 */
     ['inqSurgeryKind', 'inqDoctorMemo'].forEach(function (id199) { var e199 = document.getElementById(id199); if (e199) e199.value = ''; });
@@ -14864,6 +14924,15 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     try { window.__ttSensitive197 = { required: on, consent: !!(btn && btn.checked) }; } catch (eS199w) {}
   }
   function sendConsult155() {
+    var nm217 = document.getElementById('consult155Name'), nf217 = document.getElementById('f-consult155Name');
+    var nmv217 = String(nm217 && nm217.value || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (nmv217.length < 2) {
+      if (nf217) nf217.classList.add('is-error');
+      if (nm217) { try { nm217.focus(); } catch (eNm1) {} }
+      toast('이름을 2자 이상 입력해 주세요.');
+      return false;
+    }
+    if (nf217) nf217.classList.remove('is-error');
     var ph = document.getElementById('consult155Phone'), fld = document.getElementById('f-consult155Phone');
     var v = ph ? TtModel.formatPhoneKR(ph.value) : '';
     if (ph) ph.value = v;
@@ -14903,7 +14972,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     if (b) { b.disabled = true; b.textContent = '보내는 중…'; }
     var cPt180 = '';
     try { cPt180 = (window.__ttConsult155 && window.__ttConsult155.planText) || ''; } catch (ePt180) { cPt180 = ''; }
-    var payload155 = { name: '상담 신청', phone: String(v).replace(/[^0-9]/g, ''), region: reg158, symptoms: ('[상담 신청]' + (cPt180 ? ' [' + cPt180 + ' 문의]' : '') + ' 상담 신청 · 오픈 알림' + inqOptText199).slice(0, 200), wishTime: reg158 || '', passId: 'consult', passName: '상담 신청', field: '상담 신청', note: ('상담 신청' + (cPt180 ? ' · ' + cPt180 + ' 문의' : '') + (reg158 ? ' · ' + reg158 : '') + inqOptText199).slice(0, 300), localNo: '', source: 'consult155' };
+    var payload155 = { name: nmv217, phone: String(v).replace(/[^0-9]/g, ''), region: reg158, symptoms: ('[상담 신청]' + (cPt180 ? ' [' + cPt180 + ' 문의]' : '') + ' 상담 신청 · 오픈 알림' + inqOptText199).slice(0, 1000), wishTime: reg158 || '', passId: 'consult', passName: '상담 신청', field: '상담 신청', note: ('상담 신청' + (cPt180 ? ' · ' + cPt180 + ' 문의' : '') + (reg158 ? ' · ' + reg158 : '') + inqOptText199).slice(0, 1000), localNo: '', source: 'consult155' };
     function done155(ok, sid) {
       if (b) { b.disabled = false; b.textContent = '상담 신청 완료'; }
       toast(ok ? '상담 신청을 보냈어요. 대표님이 확인 후 전화드려요.' : '아직 서버에 접수되지 않고 이 기기에만 저장됐어요. 잠시 뒤 다시 눌러 주세요.');
@@ -14952,7 +15021,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     var gntt = document.getElementById('homeGateNoticeTitle155');
     if (gntt) gntt.textContent = demo156() ? '지금은 새 예약·결제 전 상담만 받고 있어요' : '지금은 상담 신청만 받고 있어요';
     if (gnt) gnt.textContent = closed ? (demo156()
-      ? (bookGateReason155() + ' 아래 회차권은 심사 완료 후 화면을 미리 보여드리는 예시 시나리오예요. 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요.')
+      ? (bookGateReason155() + ' 아래 이용권은 심사 완료 후 화면을 미리 보여드리는 예시 시나리오예요. 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요.')
       : (bookGateReason155() + ' 상담 신청·오픈 알림은 대표님 문의함으로 전달돼요. 바로 상담은 카카오톡 채널로, 통화가 필요하면 전화 문의를 남겨 주세요.')) : '';
     var gp = document.getElementById('p94GateNote155');
     if (gp) gp.hidden = !closed;
@@ -20445,7 +20514,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
      모순 0건: 방문 완료 건수 = 최근 회차 건수 = 사용 회차 수(8 − 5 = 3), 진행률 3/8 = 38%.
      첫 방문(1회차)은 30일 전으로 둬 관리자 「4주 재평가」 보드(도래)도 기본 시드에서 보인다. */
   /* v194 — 시드 버전을 올려 v186~v193 localStorage에 남은 옛 시드(서울 강남구 대치동 주소 등)도 1회 새 시드로 정리한다 */
-  var SEED_VERSION186 = 'v216';
+  var SEED_VERSION186 = 'v217';
   var SEED_P8_TOTAL186 = 10;
   var SEED_P8_USED186 = 3;
   var SEED_P8_REMAIN186 = SEED_P8_TOTAL186 - SEED_P8_USED186;
@@ -22381,6 +22450,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   }
   function seedPartner() {
     return {
+      /* v217 — 시드 버전 표식: 초구 시드 오인 재시드 방지(있으면 다시 시드하지 않는다) */
+      seedVersion: 'v217',
       id: 'app-me',
       teacherId: 'park',
       status: 'approved',
@@ -22451,7 +22522,10 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     if (!isSeedIdentity) return false;
     var hay = '';
     try { hay = JSON.stringify({ n: p.name || '', s: p.schedule || [], r: p.requests || [], j: p.journals || [], l: p.ledger || [] }); } catch (e195a) { hay = ''; }
-    if (/김순자|12회\s*집중|12회권|박서준|박정호|최은자|오명희|정말순|한상우|서초구|송파구/.test(hay)) return true;
+    /* v217 — 현재 시드 정산 원장에 있는 '오명희 님'은 초구 시드 표식에서 제외한다(매 로드 재시드 → 방문 상태 되감김 버그 해소).
+       시드 버전이 기록된 현재 시드는 절대 재시드하지 않는다. */
+    if (p.seedVersion) return false;
+    if (/김순자|12회\s*집중|12회권|박서준|박정호|최은자|정말순|한상우|서초구|송파구/.test(hay)) return true;
     /* v103 이전 초구 시드: 활동 지역이 서울 강남·서초·송파이고 대치동 주소가 남은 경우 */
     if (String(p.province || '') === '서울' && /강남구|대치동/.test(hay)) return true;
     return false;
@@ -25354,7 +25428,9 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     /* v216 — 오늘 방문이 없어도, 지난 날짜(어제 등)의 경과 미처리 방문은 홈에 '경과 방문 · 처리 필요'로 보여 준다 */
     var overPast216 = [];
     try { overPast216 = overduePastVisits216(); } catch (eOP216) { overPast216 = []; }
-    if (!list.length && !overPast216.length) {
+    var inProg216 = [];
+    try { inProg216 = inProgressPastVisits216(); } catch (eIP216) { inProg216 = []; }
+    if (!list.length && !overPast216.length && !inProg216.length) {
       el.innerHTML = TtUI.emptyHtml('tp-today', { title: '오늘 방문이 없어요', desc: '새 방문 요청이 오면 여기에서 바로 확인할 수 있어요.' });
       return;
     }
@@ -25397,19 +25473,33 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       var st = visitStatusOf(s);
       var iso = schedIso187(s);
       var when = (TtModel.mdSlashOf(iso) || iso) + (TtModel.weekdayOf(iso) ? ' (' + TtModel.weekdayOf(iso) + ')' : '');
+      var label = '예정 시각 경과 · 처리 필요';
+      var btn = visitPastActionButtons213(s);
+      return '<div class="tp-sched tp-today is-overdue216" data-today="' + esc(s.id) + '" data-overdue216="' + esc(s.id) + '" data-overdue-date216="' + esc(iso) + '" data-track="' + esc(st) + '" data-overdue210="1" data-past212="1">' +
+        '<div class="when"><b>' + esc(s.time) + '</b><span>' + esc(when) + '</span></div>' +
+        '<div class="who"><b>' + esc(maskPatient195(s.patient)) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
+          '<span class="fw-700 c-warn">' + esc(label) + '</span>' +
+          '</div>' +
+        '<div class="tp-today-act">' + btn + tpJournalBtnHtml210(s, 'btn-outline btn-sm') + '</div>' +
+      '</div>';
+    }).join('');
+    /* v217 — 진행 중(늦게 출발·도착·방문 중)은 '처리 필요' 숫자와 분리해 별도 카드로 보여 준다 */
+    var inProgRows217 = inProg216.map(function (s) {
+      var st = visitStatusOf(s);
+      var iso = schedIso187(s);
+      var when = (TtModel.mdSlashOf(iso) || iso) + (TtModel.weekdayOf(iso) ? ' (' + TtModel.weekdayOf(iso) + ')' : '');
       var label = st === 'departed' ? ('이동 중' + (s.late ? ' · 늦게 출발(' + (s.lateReason || '사유') + ')' : ''))
         : (st === 'arrived' ? '도착 · 방문 시작을 눌러 주세요'
           : (st === 'in_progress' ? '방문 중' : (st === 'done' ? '방문 완료' : '예정 시각 경과 · 처리 필요')));
       var btn = '';
-      if (st === 'scheduled') btn = visitPastActionButtons213(s);
-      else if (st === 'departed') btn = '<button class="btn btn-navy btn-sm" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
+      if (st === 'departed') btn = '<button class="btn btn-navy btn-sm" type="button" data-tp-arrive="' + esc(s.id) + '">도착</button>';
       else if (st === 'arrived') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-visit-start="' + esc(s.id) + '">방문 시작</button>';
       else if (st === 'in_progress') btn = '<button class="btn btn-teal btn-sm" type="button" data-tp-visit-end="' + esc(s.id) + '">방문 종료</button>';
       else if (st === 'done') btn = '<span class="status-badge is-on">방문 완료</span>';
-      return '<div class="tp-sched tp-today is-overdue216" data-today="' + esc(s.id) + '" data-overdue216="' + esc(s.id) + '" data-overdue-date216="' + esc(iso) + '" data-track="' + esc(st) + '" data-overdue210="' + (st === 'scheduled' ? '1' : '0') + '" data-past212="' + (st === 'scheduled' ? '1' : '0') + '">' +
+      return '<div class="tp-sched tp-today is-overdue216" data-today="' + esc(s.id) + '" data-inprogress216="' + esc(s.id) + '" data-overdue-date216="' + esc(iso) + '" data-track="' + esc(st) + '" data-overdue210="0" data-past212="0">' +
         '<div class="when"><b>' + esc(s.time) + '</b><span>' + esc(when) + '</span></div>' +
         '<div class="who"><b>' + esc(maskPatient195(s.patient)) + '</b><span>' + esc(s.region) + ' · ' + esc(s.pass) + '</span>' +
-          '<span class="fw-700 ' + (st === 'scheduled' ? 'c-warn' : 'c-blue') + '">' + esc(label) + '</span>' +
+          '<span class="fw-700 c-blue">' + esc(label) + '</span>' +
           '</div>' +
         '<div class="tp-today-act">' + btn + tpJournalBtnHtml210(s, 'btn-outline btn-sm') + '</div>' +
       '</div>';
@@ -25420,7 +25510,12 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
           '<div class="card-head mb-8"><h2>경과 방문 · 처리 필요</h2><span class="fs-micro c-cap" data-overdue-count216="' + overPast216.length + '">' + overPast216.length + '건</span></div>' + overRows216 +
           '<p class="fine" style="margin:8px 0 0">늦게 출발 → 도착 → 방문 시작 → 방문 종료 → 일지 순서로 처리하거나, 취소·미방문으로 기록해 주세요.</p></div>'
       : '';
-    el.innerHTML = todayCard216 + overCard216;
+    var inProgCard217 = inProg216.length
+      ? '<div class="card mt-10" id="tpInProgressCard217">' +
+          '<div class="card-head mb-8"><h2>경과 방문 · 진행 중</h2><span class="fs-micro c-cap" data-inprogress-count217="' + inProg216.length + '">' + inProg216.length + '건</span></div>' + inProgRows217 +
+          '<p class="fine" style="margin:8px 0 0">늦게 출발한 방문은 도착 → 방문 시작 → 방문 종료 → 일지 순서로 마무리해 주세요. 관리자 처리 필요 숫자에는 포함되지 않아요.</p></div>'
+      : '';
+    el.innerHTML = todayCard216 + overCard216 + inProgCard217;
   }
   
   
@@ -26342,7 +26437,10 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     var d = new Date(Number(m[1]) + 1, Number(m[2]) - 1, Number(m[3]));
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
+  /* v217 — 단체 배상책임보험 실제 계약·적용 전에는 D-day 배지('보험 유효 D-293')를 만들지 않는다(가입 예정만 표시). */
+  var INS_ACTIVE217 = false;
   function insuranceBadge195(iso) {
+    if (!INS_ACTIVE217) return null;
     var d = tpDdayOfIso187(iso);
     if (d == null) return null;
     if (d < 0) return { code: 'expired', cls: 'is-out', d: d, label: '보험 만료 ' + Math.abs(d) + '일 지남', short: '만료' };
@@ -26380,9 +26478,11 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     var insureIso = tpInsuranceExpiry187();
     var insureD = tpDdayOfIso187(insureIso);
     var insB195 = insuranceBadge195(insureIso);
-    var insureTxt = insureIso
-      ? (TtModel.fmt.dateFull(insureIso) + (insB195 ? (insB195.code === 'expired' ? ' · 만료 ' + Math.abs(insureD) + '일 지남' : (insB195.code === 'soon' ? ' · D-' + insureD + ' 만료 임박' : ' · D-' + insureD + ' 유효')) : ''))
-      : '만료일 정보 없음';
+    var insureTxt = !INS_ACTIVE217
+      ? '가입 예정'
+      : (insureIso
+        ? (TtModel.fmt.dateFull(insureIso) + (insB195 ? (insB195.code === 'expired' ? ' · 만료 ' + Math.abs(insureD) + '일 지남' : (insB195.code === 'soon' ? ' · D-' + insureD + ' 만료 임박' : ' · D-' + insureD + ' 유효')) : ''))
+        : '만료일 정보 없음');
     host.innerHTML =
       '<h2 class="sheet-title" id="tpProfileTitle187">선생님 프로필</h2>' +
       '<div class="tp-pf187 mt-10">' +
@@ -26407,8 +26507,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
       '</section>' +
       '<section class="tp-pf187-sec" data-tp-pf187="insurance">' +
         '<h3>배상책임보험 상태</h3>' +
-        '<p>회사(똑똑쌤) 일괄 가입 · <b>' + esc(insureTxt) + '</b> ' + insuranceBadgeHtml195(insureIso, 'data-tp-ins195') + '</p>' +
-        '<p>' + (insB195 && insB195.code === 'expired' ? '만료되었어요. 활동 전에 보험 갱신을 확인해 주세요. 만료 상태에서는 새 방문 요청을 수락하거나 배정받을 수 없어요.' : (insB195 && insB195.code === 'soon' ? '곧 만료돼요. 회사에서 만료 전에 갱신하며, 만료 뒤에는 새 배정·수락이 막혀요.' : '활동 중 유효해요. 만료 전 회사에서 갱신해요.')) + '</p>' +
+        '<p>회사(똑똑쌤) 일괄 가입 · <b>' + esc(insureTxt) + '</b> ' + (INS_ACTIVE217 ? insuranceBadgeHtml195(insureIso, 'data-tp-ins195') : '<span class="adm188-chip is-idle" data-tp-ins195="pending">가입 예정</span>') + '</p>' +
+        '<p>' + (!INS_ACTIVE217 ? '보험 가입 후 활동을 시작해요. 회사(똑똑쌤)가 일괄 가입할 예정이며, 가입·활동 시작 전에는 새 배정·수락이 열리지 않아요.' : (insB195 && insB195.code === 'expired' ? '만료되었어요. 활동 전에 보험 갱신을 확인해 주세요. 만료 상태에서는 새 방문 요청을 수락하거나 배정받을 수 없어요.' : (insB195 && insB195.code === 'soon' ? '곧 만료돼요. 회사에서 만료 전에 갱신하며, 만료 뒤에는 새 배정·수락이 막혀요.' : '활동 중 유효해요. 만료 전 회사에서 갱신해요.'))) + '</p>' +
       '</section>' +
       '<p class="sheet-note">* 면허·보험 상태는 이 기기의 시연 데이터 기준이에요.</p>' +
       '<div class="rc-actions"><button class="btn btn-ghost" type="button" data-tp-profile-close187>닫기</button></div>';
@@ -26459,9 +26559,10 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
     if (insEl204) {
       var insIso204 = (typeof tpInsuranceExpiry187 === 'function') ? tpInsuranceExpiry187() : String((partner && partner.insuranceExpire) || '').slice(0, 10);
       var insB204 = (typeof insuranceBadge195 === 'function') ? insuranceBadge195(insIso204) : null;
-      var insTxt204 = insIso204 ? (TtModel.fmt.dateFull(insIso204) + (insB204 ? (insB204.code === 'expired' ? ' · 만료 ' + Math.abs(insB204.d) + '일 지남' : (insB204.code === 'soon' ? ' · D-' + insB204.d + ' 만료 임박' : ' · D-' + insB204.d + ' 유효')) : '')) : '만료일 정보 없음';
-      insEl204.innerHTML = '<div class="sum-row"><span>배상책임보험</span><b>보험 가입 후 활동 · 가입 예정' + (insIso204 ? ' (예정 만료일 ' + esc(insTxt204) + ')' : '') + '</b></div>' +
-        '<p class="mt-6">' + ((typeof insuranceBadgeHtml195 === 'function') ? insuranceBadgeHtml195(insIso204, 'data-tp-ins195') : '') + '</p>' +
+      var insTxt204 = !INS_ACTIVE217 ? '가입 예정'
+        : (insIso204 ? (TtModel.fmt.dateFull(insIso204) + (insB204 ? (insB204.code === 'expired' ? ' · 만료 ' + Math.abs(insB204.d) + '일 지남' : (insB204.code === 'soon' ? ' · D-' + insB204.d + ' 만료 임박' : ' · D-' + insB204.d + ' 유효')) : '')) : '만료일 정보 없음');
+      insEl204.innerHTML = '<div class="sum-row"><span>배상책임보험</span><b>보험 가입 후 활동 · 가입 예정' + ((INS_ACTIVE217 && insIso204) ? ' (예정 만료일 ' + esc(insTxt204) + ')' : '') + '</b></div>' +
+        '<p class="mt-6">' + (INS_ACTIVE217 && (typeof insuranceBadgeHtml195 === 'function') ? insuranceBadgeHtml195(insIso204, 'data-tp-ins195') : '') + '</p>' +
         '<p class="fine mt-6">회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.</p>';
     }
   }
@@ -44686,21 +44787,20 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
   function faq87Topic(id) { for (var i = 0; i < FAQ87.length; i++) if (FAQ87[i].id === id) return FAQ87[i]; return null; }
 
   /* ---------- 후기 저장·승인 ---------- */
-  function rv87Seed() {
-    return [
-      { id: 'rv87a', name: '김○자', teacher: '박서연', stars: 5, items: { timing: 5, kind: 5, explain: 5, change: 4 }, text: '시간 약속을 잘 지키시고, 무릎 운동을 하나씩 설명해 주셔서 좋았어요.', tags: ['시간 엄수', '친절한 설명'], at: cs87Iso(6 * 86400000), status: 'approved' },
-      { id: 'rv87b', name: '이○호', teacher: '박서연', stars: 5, items: { timing: 5, kind: 4, explain: 5, change: 5 }, text: '어머니가 어지러워하실 때 바로 쉬게 해 주시고 고객에게 자세히 알려 주셨어요.', tags: ['고객 소통', '체계적 평가'], at: cs87Iso(11 * 86400000), status: 'approved' },
-      { id: 'rv87c', name: '최○숙', teacher: '박서연', stars: 4, items: { timing: 4, kind: 5, explain: 4, change: 4 }, text: '집에서 할 수 있는 운동을 숙제로 주셔서 주중에도 조금씩 하고 있어요.', tags: ['통증 완화'], at: cs87Iso(15 * 86400000), status: 'approved' }
-    ];
-  }
+  /* v217 — 가짜 후기 시드 제거: 실존하지 않는 옛 가짜 후기 3건(rv87a~c)을 더 이상 만들지 않는다.
+     이미 저장돼 있던 옛 시드 3건도 읽을 때 걸러 낸다. 가짜 후기·별점은 넣지 않는다. */
+  function rv87Seed() { return []; }
   function readRv87() {
     var raw = null;
     try { raw = SafeStorage.getItem(RV87_KEY); } catch (e) { raw = null; }
-    if (!raw) { var seed = rv87Seed(); writeRv87(seed); return seed; }
+    if (!raw) return [];
     var list = null;
     try { list = JSON.parse(raw); } catch (e) { list = null; }
     if (!Array.isArray(list)) return [];
-    return list.filter(function (r) { return r && r.id; });
+    var seedIds = { rv87a: 1, rv87b: 1, rv87c: 1 };
+    var kept = list.filter(function (r) { return r && r.id && !seedIds[String(r.id)] && String(r.teacher || '') !== '박서연'; });
+    if (kept.length !== list.length) { try { writeRv87(kept); } catch (eRv217) {} }
+    return kept;
   }
   function writeRv87(list) {
     try { SafeStorage.setItem(RV87_KEY, JSON.stringify((list || []).slice(0, 60))); return true; } catch (e) { return false; }
@@ -46698,6 +46798,8 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         var when = String(it.receivedAt || '').replace('T', ' ').slice(0, 16), bits = [];
         if (it.region) bits.push(it.region);
         if (it.symptoms) bits.push(it.symptoms);
+        /* v217 — 상담 문의 note(본문 전체)를 관리자 접수 큐에 함께 표시한다(200자 잘림·앞부분만 보이던 문제 해소) */
+        if (it.note && String(it.note).trim() && String(it.note).trim() !== String(it.symptoms || '').trim()) bits.push(it.note);
         if (it.field) bits.push(it.field);
         if (it.wishTime) bits.push('희망 ' + it.wishTime);
         if (it.career) bits.push('경력 ' + it.career);
@@ -46712,7 +46814,7 @@ html[data-textsize="xl"] #tpHometSeg88>button{flex:1 1 calc(50% - 4px);min-width
         return '<div class="intake-row" data-intake-item="' + esc(it.id) + '">' +
           '<div class="intake-top"><b>' + esc(label) + ' · ' + esc(maskName195(it.name || '')) + '</b><span>' + esc(when) + '</span></div>' +
           '<div class="intake-meta">' + esc(String(it.phone || '').replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3')) + ' · ' + esc(it.id) + ' · ' + esc(INTAKE_STATUS_LABEL80[it.status] || it.status) + '</div>' +
-          (bits.length ? '<div class="intake-meta">' + esc(bits.join(' · ')) + '</div>' : '') +
+          (bits.length ? '<div class="intake-meta intake-meta-full217">' + esc(bits.join(' · ')) + '</div>' : '') +
           '<div class="intake-acts">' + acts + '</div></div>';
       }).join('');
     });

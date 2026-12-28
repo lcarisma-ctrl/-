@@ -9,7 +9,7 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v216';
+    return (m && m.getAttribute('content')) || 'v217';
   } catch (_) { return 'v215'; }
 };
 

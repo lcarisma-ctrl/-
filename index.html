@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v216">
+  <meta name="app-version" content="v217">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -291,6 +291,22 @@ h1, h2, h3, h4, p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   v217 — 디자인 감사 반영 토큰 한 벌(4px 간격 · 타이포 8단 · 브랜드 파랑 600+ · 히어로 잉크 패널)
+   · --blue-d(#1B64DA) 주 CTA 색상은 그대로 유지한다.
+   ========================================================================== */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px; --sp-9: 48px;
+  --t-cap: .75rem; --t-meta: .8125rem; --t-body: .9375rem; --t-body-lg: 1rem;
+  --t-title-s: 1.125rem; --t-title: 1.25rem; --t-h2: 1.5rem; --t-h1: 1.6875rem;
+  --blue-700: #1552B8; --blue-600: #1B64DA; --blue-500: #2B76EC; --blue-400: #3182F6;
+  --on-brand: #FFFFFF; --on-brand-sub: #E6F0FF; --on-brand-warn: #FFE9E2;
+  --brand-grad: linear-gradient(135deg, #1552B8 0%, #1B64DA 100%);
+  --hero-ink: #0E1B33; --hero-ink-sub: #DCE9FF;
+  --r-chip: 999px;
+  --cta-h: 52px; --cta-h-sm: 44px; --cta-radius: 16px;
 }
 
 /* 똑똑쌤 v3 — 공통 컴포넌트 (뮤즈 v3 최종 디자인 CSS 포팅 · rem 스케일 · 대비 보정) */
@@ -1728,6 +1744,54 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 .find-foot-space216{height:32px}
 
 /* ==========================================================================
+   v217 — 디자인 감사 P1 (설계안 §4-3·§4-4)
+     ① 320×568 '아주 크게' 히어로 캡션 잘림 0 + 사진 위 흰 글씨 대비 17:1 (사진 + 잉크 패널)
+     ② 파란 가격 카드 글자 대비 WCAG AA 4.5:1 이상 (--brand-grad · --on-brand-sub/warn)
+   ========================================================================== */
+/* ① 히어로 카드 — 오버레이 캡션 폐지 → 사진 아래 잉크 패널(흐름 배치라 어떤 글자 크기에서도 잘림 0) */
+.hero-track { border-radius: var(--r-xl); box-shadow: var(--shadow-lg); background: var(--hero-ink); }
+.hero-card { display: block; background: var(--hero-ink); overflow: hidden; }
+.hero-card img { display: block; width: 100%; flex: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; background: #DCE4EE; }
+.hero-card .shade { display: none; }
+.hero-card .cap { display: block; position: static; left: auto; right: auto; bottom: auto; padding: var(--sp-3) var(--sp-4) var(--sp-4); color: #fff; }
+.hero-card .cap .badge.coral { background: #FFE9E2; color: #B83227; }
+.hero-card .cap h2 { margin: var(--sp-2) 0 var(--sp-1); font-size: var(--t-h2); line-height: 1.3; text-shadow: none; color: #fff; }
+.hero-card .cap p { margin: 0 0 var(--sp-3); font-size: var(--t-meta); line-height: 1.5; color: var(--hero-ink-sub); text-shadow: none; }
+.hero-card .cap .cap-go { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-meta); font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; text-shadow: none; }
+.hero-card.is-noimg { background: var(--hero-ink); }
+.hero-pause { top: 10px; right: 10px; }
+html[data-font-scale="lg"] .hero-card img { aspect-ratio: 16 / 8; }
+html[data-font-scale="lg"] .hero-card .cap { padding: 10px 14px 12px; }
+html[data-font-scale="lg"] .hero-card .cap h2 { font-size: 1.375rem; line-height: 1.28; margin: 6px 0 3px; }
+html[data-font-scale="lg"] .hero-card .cap p { font-size: .75rem; line-height: 1.42; margin-bottom: 6px; }
+html[data-font-scale="lg"] .hero-card .cap .cap-go { font-size: .75rem; }
+@media (max-width: 359px) { html[data-font-scale="lg"] .hero-card .cap h2 { font-size: 1.25rem; } }
+
+/* ② 가격 카드 — 그라디언트를 #1552B8→#1B64DA 로 내려 흰 글씨 5.4:1+ · 캡션 AA 이상 */
+.price-card { background: var(--brand-grad); color: #fff; padding: 24px var(--sp-5); border-radius: var(--r-xl); }
+.price-card h3 { font-size: var(--t-title); letter-spacing: -.02em; }
+.price-card > p { font-size: var(--t-meta); color: var(--on-brand-sub); margin-bottom: var(--sp-2); line-height: 1.55; }
+.price-policy { font-size: var(--t-meta); color: var(--on-brand-sub); }
+.price-rows { gap: var(--sp-2); }
+.price-row { padding: var(--sp-4); border-radius: var(--r-md); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.26); gap: var(--sp-3); }
+.price-row .l { min-width: 0; }
+.price-row .l b { font-size: var(--t-body); font-weight: 800; }
+.price-row .l span { font-size: var(--t-cap); color: var(--on-brand-sub); line-height: 1.4; }
+.price-row .r b { font-size: 1.125rem; font-weight: 800; white-space: nowrap; letter-spacing: -.02em; }
+.price-row .r span { font-size: var(--t-cap); font-weight: 700; color: var(--on-brand-warn); white-space: nowrap; }
+.price-rule198 { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.24); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); }
+.price-rule198 p { display: block; font-size: var(--t-meta); font-weight: 600; line-height: 1.55; color: var(--on-brand-sub); }
+.price-rule198 p + p { margin-top: var(--sp-1); }
+.price-rule198 b { display: inline-flex; align-items: center; vertical-align: 1px; margin-right: 6px; padding: 1px 8px; border-radius: var(--r-chip); background: #fff; color: var(--blue-600); font-size: var(--t-cap); font-weight: 800; }
+
+/* ③ iOS Safari 자동 확대 방지 — 입력 컨트롤 글자 최소 16px (inqPhase·inqDoctor 15px · faqQ 15.5px 해소) */
+.search input { font-size: max(16px, 1rem); }
+.inq-opt select { font-size: max(16px, 1rem); }
+.sl-card .field textarea { font-size: max(16px, 1rem); }
+.field input, .field select, .field textarea { font-size: max(16px, 1rem); }
+.inq-opt input { font-size: max(16px, 1rem); }
+
+/* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
    ========================================================================== */
 
@@ -2310,6 +2374,9 @@ const POLICY = {
   refundHours: 24,
   platformFee: 20000,
   teacherPayout: 70000,
+  /* v217 — 단체 배상책임보험 실제 계약·적용일 확정 전까지 false.
+     보험 계약(적용 개시)이 확인되기 전에는 승인 선생님이 있어도 '보험 가입 완료'·예약·결제를 열지 않는다. */
+  insuranceActive: false,
 };
 const BRAND = {
   name: '똑똑쌤',
@@ -2338,7 +2405,7 @@ const BRAND = {
 const won = (n) => n.toLocaleString('ko-KR');
 
 /* v215 — 공용 HTML 이스케이프(텍스트·속성 공용). 따옴표까지 막아 저장형 XSS sink 를 한 곳으로 모은다. */
-function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;'); }
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;'); }
 const escA = escHtml;
 
 /* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
@@ -2467,19 +2534,59 @@ const LIVE_FIELD_ALIASES = {
   '뇌졸중·신경계': '뇌졸중·신경계', '노인·보행 재활': '노인·보행 재활', '작업치료·일상생활': '작업치료·일상생활',
   '언어·연하': '언어·연하치료', '소아 재활': '소아 재활',
 };
-const LIVE_AREA_ALIASES = { '고양시 일산동구': '일산동구', '고양시 일산서구': '일산서구', '고양시 덕양구': '덕양구', '파주시': '파주', '일산동구': '일산동구', '일산서구': '일산서구', '덕양구': '덕양구', '파주': '파주' };
+/* v217 — 표준 분야 taxonomy: 지원서 선택지 6종(정형·통증 / 허리·디스크 / 어깨·목 / 무릎·관절 / 스포츠 재활 / 뇌졸중·신경계 등)과
+   환자 6카테고리(CONDS)·검색어(근골격계·정형외과, 무릎수술 등)를 1:1~N으로 잇는다.
+   예전처럼 '·'를 먼저 잘라 '정형·통증'을 '정형'으로 뭉개지 않는다. */
+const LIVE_FIELD_TAXONOMY = [
+  { re: /정형|통증|허리|디스크|어깨|목|무릎|관절|스포츠|근골격|수술\s*후|정형외과/, id: '근골격계·수술 후' },
+  { re: /뇌졸중|신경계|편마비|파킨슨|뇌병변/, id: '뇌졸중·신경계' },
+  { re: /노인|보행|낙상|어르신|낙상\s*예방/, id: '노인·보행 재활' },
+  { re: /작업치료|일상생활|일상\s*동작|인지/, id: '작업치료·일상생활' },
+  { re: /언어|연하/, id: '언어·연하치료' },
+  { re: /소아/, id: '소아 재활' },
+];
 function livePartnerFieldOf(raw) {
-  const first = String(raw == null ? '' : raw).split(/[,·/]/).map((x) => x.trim()).filter(Boolean)[0] || '';
-  if (LIVE_FIELD_ALIASES[first]) return LIVE_FIELD_ALIASES[first];
-  if (CONDS.some((c) => c.id === first)) return first;
-  const byLabel = CONDS.find((c) => c.label === first);
-  return byLabel ? byLabel.id : (first || '근골격계·수술 후');
+  const whole = String(raw == null ? '' : raw).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim();
+  if (!whole) return '근골격계·수술 후';
+  /* ① 원문 전체(자르기 전)로 먼저 매칭 */
+  if (CONDS.some((c) => c.id === whole)) return whole;
+  const byLabelWhole = CONDS.find((c) => c.label === whole);
+  if (byLabelWhole) return byLabelWhole.id;
+  if (LIVE_FIELD_ALIASES[whole]) return LIVE_FIELD_ALIASES[whole];
+  if (whole === ORTHO_COND || whole === '근골격계') return '근골격계·수술 후';
+  /* ② 구분자로 나눈 조각별 taxonomy 대조 */
+  const parts = whole.split(/[,·/|]+/).map((x) => x.trim()).filter(Boolean);
+  for (const p of parts) {
+    if (LIVE_FIELD_ALIASES[p]) return LIVE_FIELD_ALIASES[p];
+    if (CONDS.some((c) => c.id === p)) return p;
+    const bl = CONDS.find((c) => c.label === p);
+    if (bl) return bl.id;
+    if (p === ORTHO_COND) return '근골격계·수술 후';
+    const hitP = LIVE_FIELD_TAXONOMY.find((t) => t.re.test(p));
+    if (hitP) return hitP.id;
+  }
+  /* ③ 전체 문장에 분야 낱말이 있으면 taxonomy */
+  const hitWhole = LIVE_FIELD_TAXONOMY.find((t) => t.re.test(whole));
+  return hitWhole ? hitWhole.id : (parts[0] || '근골격계·수술 후');
+}
+const LIVE_AREA_ALIASES = { '고양시 일산동구': '일산동구', '고양시 일산서구': '일산서구', '고양시 덕양구': '덕양구', '파주시': '파주', '일산동구': '일산동구', '일산서구': '일산서구', '덕양구': '덕양구', '파주': '파주' };
+/* v217 — 외부(서버 승인 행)에서 내려오는 모든 문자열을 렌더 전에 정화한다: 태그 제거·제어문자 제거·길이 제한 */
+function cleanPartnerText(v, max) {
+  return String(v == null ? '' : v).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 80);
+}
+/* v217 — 이미지·서류 URL 화이트리스트: https: 또는 상대 경로(/…)만. javascript:/data:/// 호스트는 버린다 */
+function safePartnerUrl(v, max) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s.slice(0, max || 300);
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(s)) return s.slice(0, max || 300);
+  return '';
 }
 function livePartnerAreasOf(r) {
   const out = [];
   const src = [].concat(Array.isArray(r && r.districts) ? r.districts : [], r && r.region ? [r.region] : []);
   src.forEach((x) => {
-    const s = String(x || '').trim();
+    const s = cleanPartnerText(x, 30);
     if (!s) return;
     let hit = LIVE_AREA_ALIASES[s] || '';
     if (!hit) {
@@ -2506,24 +2613,44 @@ function livePartnerDaysOf(r) {
   });
   return out.length ? out.sort((a, b) => a - b) : [1, 3];
 }
-/* 서버 공개 행(/api/teachers/approved) → 고객 앱 파트너 카드 모델 */
+const FIELD_SEARCH_KEYWORDS = {
+  '근골격계·수술 후': ['무릎', '어깨', '허리', '목', '척추', '발목', '손목', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절', '회전근개', '허리디스크'],
+  '뇌졸중·신경계': ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
+  '노인·보행 재활': ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절'],
+  '작업치료·일상생활': ['작업치료', '일상생활', '일상동작', '상지', '손', '팔', '인지'],
+  '언어·연하치료': ['언어', '연하', '삼킴'],
+  '소아 재활': ['소아', '아동', '발달'],
+};
+/* 서버 공개 행(/api/teachers/approved) → 고객 앱 파트너 카드 모델
+   v217 — 저장형 XSS 차단: 모든 문자열을 정화(cleanPartnerText)하고 URL은 https/상대경로만 허용한다.
+   v217 — 보험·면허 상태를 선생님별로 분리: licenseVerified / insuranceCovered / bookable.
+          POLICY.insuranceActive === false 인 동안에는 승인 선생님이 있어도 bookable 은 항상 false다. */
 function partnerFromApprovedServer(r) {
   if (!r || !r.id) return null;
-  const masked = String(r.name || '').trim();
-  const license = String(r.license || '물리치료사').trim();
-  const fieldRaw = String(r.field || '').trim();
+  const masked = cleanPartnerText(r.name, 20);
+  const license = cleanPartnerText(r.license, 20) || '물리치료사';
+  const fieldRaw = cleanPartnerText(r.field, 40);
   const field = livePartnerFieldOf(fieldRaw);
-  const fieldLabel = fieldRaw ? fieldRaw.split(/[,/]/)[0].trim() : condLabelOf(field);
+  const fieldLabel = fieldRaw ? (cleanPartnerText(fieldRaw.split(/[,/]/)[0], 24) || condLabelOf(field)) : condLabelOf(field);
   const areas = livePartnerAreasOf(r);
   const days = livePartnerDaysOf(r);
+  const verifiedIn = (r.verified && typeof r.verified === 'object') ? r.verified : {};
+  const licenseVerified = r.licenseVerified === true || verifiedIn.license === 'verified' || verifiedIn.license === true;
+  const careerVerified = r.careerVerified === true || verifiedIn.career === 'verified' || verifiedIn.career === true;
+  const identityVerified = r.identityVerified === true || verifiedIn.identity === 'verified' || verifiedIn.identity === true;
+  const insuranceCovered = r.insuranceCovered === true || r.insuranceChecked === true;
+  const bookableFlag = r.bookable === true;
+  const bookable = bookableFlag && POLICY.insuranceActive === true && licenseVerified === true && insuranceCovered === true;
   const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
   const kw = [];
-  const addKw = (s) => { const t = String(s || '').trim(); if (t && !kw.includes(t)) kw.push(t); };
-  [fieldLabel, field, license, r.intro, ...(Array.isArray(r.docs) ? [] : [])].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
+  const addKw = (s) => { const t = cleanPartnerText(s, 30); if (t && kw.length < 40 && !kw.includes(t)) kw.push(t); };
+  [fieldLabel, field, license, cleanPartnerText(r.intro, 160)].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
   CONDS.forEach((c) => { if (c.id === field || c.label === fieldLabel) addKw(c.id); });
+  /* v217 — 표준 분야 taxonomy 별 검색 앵커(무릎수술·허리디스크·회전근개 등 환자 검색어가 승인 선생님에게도 닿게) */
+  (FIELD_SEARCH_KEYWORDS[field] || []).forEach(addKw);
   return {
-    id: LIVE_PARTNER_PREFIX + String(r.id),
-    serverId: String(r.id),
+    id: LIVE_PARTNER_PREFIX + String(r.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
+    serverId: String(r.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
     name: masked ? masked + ' 선생님' : '승인 선생님',
     shortName: masked ? masked + ' 선생님' : '승인 선생님',
     license,
@@ -2531,16 +2658,24 @@ function partnerFromApprovedServer(r) {
     areas, days,
     tags,
     keywords: kw,
-    status: '활동 중',
+    status: bookable ? '활동 중' : '활동 준비 중',
     approved: true,
+    bookable,
+    licenseVerified,
+    careerVerified,
+    identityVerified,
+    insuranceCovered,
     tone: ['blue', 'cream', 'mint'][String(r.id).length % 3],
-    gender: '', career: String(r.career || ''),
-    times: Array.isArray(r.times) ? r.times.slice() : ['오전', '오후'],
-    intro: String(r.intro || ''),
-    verified: r.verified || {},
-    insuranceChecked: !!r.insuranceChecked,
-    licenseYear: r.licenseYear || null,
-    licenseMasked: String(r.licenseMasked || ''),
+    gender: '',
+    career: cleanPartnerText(r.career, 30),
+    times: Array.isArray(r.times) ? r.times.map((t) => cleanPartnerText(t, 12)).filter(Boolean).slice(0, 5) : ['오전', '오후'],
+    intro: cleanPartnerText(r.intro, 160),
+    photo: safePartnerUrl(r.photo, 300),
+    cert: safePartnerUrl(r.cert, 300),
+    verified: { identity: identityVerified, license: licenseVerified, career: careerVerified },
+    insuranceChecked: insuranceCovered,
+    licenseYear: (Number.isFinite(Number(r.licenseYear)) && Number(r.licenseYear) > 1900) ? Number(r.licenseYear) : null,
+    licenseMasked: cleanPartnerText(r.licenseMasked, 20),
   };
 }
 /* 승인 목록을 PARTNERS 앞에 반영(기존 live 항목은 교체). 추가된 수를 돌려준다. */
@@ -2570,12 +2705,15 @@ function refreshApprovedPartners() {
       .then((r) => (r && r.ok ? r.json() : null))
       .then((d) => {
         if (timer) clearTimeout(timer);
-        if (!d || d.ok !== true || !Array.isArray(d.items)) return 0;
+        if (!d || d.ok !== true || !Array.isArray(d.items)) {
+          try { window.__ttPartnerSyncState = { ok: false, count: 0, total: 0, status: r && r.status, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {}
+          return 0;
+        }
         const n = applyApprovedPartners(d.items);
-        try { window.__ttPartnerSyncState = { ok: true, count: n, total: d.items.length, at: Date.now() }; } catch (_) {}
+        try { window.__ttPartnerSyncState = { ok: true, count: n, total: d.items.length, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {}
         return n;
       })
-      .catch(() => { if (timer) clearTimeout(timer); try { window.__ttPartnerSyncState = { ok: false, count: 0, at: Date.now() }; } catch (_) {} return 0; });
+      .catch(() => { if (timer) clearTimeout(timer); try { window.__ttPartnerSyncState = { ok: false, count: 0, total: 0, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {} return 0; });
   } catch (_) { return Promise.resolve(0); }
 }
 
@@ -2673,25 +2811,42 @@ function partnerMatchBasis(p, q, cond) {
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
-const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
-/* 선생님 카드·상세 공통 신뢰 표기 — v209: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형('면허 확인 후 공개')으로,
-   승인 완료 선생님이 생기면 완료형('면허 검증 · 배상책임보험 가입')으로 전환된다 */
-const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '면허 확인 후 공개' : '면허 검증 · 배상책임보험 가입');
-/* v209 — 홈 3칸 신뢰 카드 문구를 상태 연동: 실지원 0명·보험 견적 전(모두 프로필 심사 중)에는
-   '면허 확인 후 공개' · '보험 가입 후 활동' 미래형, 승인 완료 선생님이 생기면 '면허 검증 완료' · '보험 가입 완료' 완료형 */
+/* v217 — 예약 개방(bookable) 단일 기준.
+   승인 선생님이 있어도 ①서버가 예약 개방을 명시(bookable) ②보험 계약 활성(POLICY.insuranceActive)
+   ③면허 확인(licenseVerified) ④보험 확인(insuranceCovered) 이 모두 참일 때만 예약·결제가 열린다.
+   하나라도 아니면 '프로필 심사 중'(미래형)으로 취급해 예약·결제를 잠근다. */
+const isPartnerApproved = (p) => !!(p && p.approved === true);
+const isPartnerBookable = (p) => !!(p && p.approved === true && p.bookable === true
+  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true
+  && p.status !== '프로필 심사 중');
+/* v167 정의(심사 중·미공개 자리)를 v217에서 확장: 예약 개방 조건을 하나라도 못 채우면 심사 중으로 본다 */
+const isPartnerReviewing = (p) => !isPartnerBookable(p);
+/* 선생님 카드·상세 공통 신뢰 표기 — v217: 완료형은 면허 확인·보험 가입이 실제로 확인됐을 때만 */
+const partnerVerifyLabel = (p) => {
+  if (isPartnerBookable(p)) return '면허 검증 · 배상책임보험 가입';
+  if (isPartnerApproved(p) && p.licenseVerified === true) return '면허 검증 완료 · 보험 가입 예정';
+  return '면허 확인 후 공개';
+};
+/* v209 → v217 — 홈 3칸 신뢰 칩: 면허는 승인 선생님의 licenseVerified, 보험은 POLICY.insuranceActive 와 선생님별 insuranceCovered 로 분리.
+   보험이 미계약(insuranceActive=false)이면 승인 선생님이 있어도 '보험 가입 후 활동'(가입 예정) 미래형을 유지한다. */
 const trustItems = () => {
-  const ok = hasBookablePartner();
+  const licenseOk = PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true);
+  const insuranceOk = POLICY.insuranceActive === true && PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true && p.insuranceCovered === true);
   return [
-    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', chip: ok ? '면허 검증 완료' : '면허 확인 후', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
-    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', chip: ok ? '보험 가입 완료' : '보험 가입 후', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 검증 완료' : '면허 확인 후 공개', chip: licenseOk ? '면허 검증 완료' : '면허 확인 후', sub: licenseOk ? '국가면허 확인' : '국가면허·경력 확인' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 후 활동', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 후', sub: insuranceOk ? '회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용' },
     { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '40분 무료 평가' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
-const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
-/* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
+const partnerNextLabel = (p) => {
+  if (isPartnerBookable(p)) return '예약 요청 가능';
+  if (isPartnerApproved(p)) return '예약 준비 중 · 상담 문의 가능';
+  return '프로필 심사 중 · 상담 문의 가능';
+};
+/* v168 · 예약 가능한 선생님이 1명도 없으면 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
-const hasBookablePartner = () => PARTNERS.some((p) => !isPartnerReviewing(p));
+const hasBookablePartner = () => PARTNERS.some(isPartnerBookable);
 const regionSubOf = (r) => {
   if (!r) return '';
   if (r.status !== 'open') return r.sub || '';
@@ -3119,7 +3274,7 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 전화 문의 남기기로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, livePartnerFieldOf, FIELD_SEARCH_KEYWORDS, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerApproved, isPartnerBookable, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
 })());
 
 __def('core/api', (function() {
@@ -4551,7 +4706,7 @@ function openPartnerPick(ctx, onPick) {
     (regLbl ? `<p class="sheet-lead">${regLbl} 방문이 가능한 선생님만 보여드려요.</p>` : '')
     + '<div class="card rows">'
     + list.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
-      + `<span class="k" style="flex:1">${p.name}<br><small style="color:var(--sub);font-weight:500">${p.fieldLabel} · ${p.areas.join(' · ')}</small></span>`
+      + `<span class="k" style="flex:1">${escHtml(p.name)}<br><small style="color:var(--sub);font-weight:500">${escHtml(p.fieldLabel)} · ${escHtml(p.areas.join(' · '))}</small></span>`
       + `<span class="v">${p.id === ctx.state.booking.partnerId ? '선택됨' : '선택'}</span></button>`).join('')
     + '</div>');
   bodyEl.querySelectorAll('[data-bk-partner]').forEach((b) => b.addEventListener('click', () => {
@@ -4692,7 +4847,7 @@ function bookingCard(ctx, b, active) {
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
     + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${p.name} · ${when}<br>${escHtml(b.addr || '')}</p>`
+    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${escHtml(p.name)} · ${escHtml(when)}<br>${escHtml(b.addr || '')}</p>`
     + `<p style="margin-top:6px;font-size:.78rem;color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
     + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
     + '</div>';
@@ -5469,7 +5624,7 @@ function openManage(ctx, bkId, opts) {
   const plan = ctx.plan(bk.planId);
   openSheet('일정 변경·취소',
     '<div class="card rows" style="margin-bottom:14px">'
-    + `<div class="row"><span class="k">선생님</span><span class="v">${p.name}</span></div>`
+    + `<div class="row"><span class="k">선생님</span><span class="v">${escHtml(p.name)}</span></div>`
     + `<div class="row"><span class="k">상품</span><span class="v">${plan.name}</span></div>`
     + `<div class="row"><span class="k">일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div>`
     + `<div class="row"><span class="k">상태</span><span class="v">${STATUS_KO[bk.status] || ''}</span></div>`
@@ -5569,7 +5724,7 @@ function openReschedule(ctx, bk0) {
   function draw() {
     openSheet('일정 변경',
       '<p class="sheet-lead">선생님이 가능한 요일만 열려 있어요. 바꾼 일정은 선생님 확인 후 확정돼요.</p>'
-      + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${p.name}</span></div>`
+      + `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">담당 선생님</span><span class="v">${escHtml(p.name)}</span></div>`
       + `<div class="row"><span class="k">지금 일정</span><span class="v">${ctx.dateLabelIso(bk.dateIso)} ${bk.time || ''}</span></div></div>`
       + '<p class="flabel" style="margin:4px 0 8px">날짜</p>'
       + `<div id="rsDateRow" role="group" aria-label="날짜 선택">${calHtml()}</div>`
@@ -5859,7 +6014,7 @@ function openReview(ctx, b) {
   const R = { stars: 0, text: '', tags: [] };
   const p = ctx.partner(b.partnerId);
   function draw() {
-    openSheet(`${p.name} 후기 작성`,
+    openSheet(`${String(p.name || '').replace(/[<>&"']/g, '')} 후기 작성`,
       '<p class="sheet-lead">실제 방문을 마친 분만 후기를 남길 수 있어요. 운영 확인(승인)을 거쳐 선생님 소개·찾기·홈에 표시돼요.</p>'
       + '<div style="text-align:center;margin:4px 0 10px"><div class="stars-row" role="group" aria-label="별점 선택" id="rvStars">'
       + [1, 2, 3, 4, 5].map((n) => `<button type="button" data-rv-star="${n}" class="${R.stars >= n ? 'on' : ''}" aria-label="별점 ${n}점" aria-pressed="${R.stars === n}">&#9733;</button>`).join('') + '</div>'
@@ -6300,14 +6455,14 @@ function html(ctx) {
 
   /* v214 — 심사 중 카드에는 가격 대신 '상담으로 안내'(예약 가능으로 읽히는 가격·버튼 0건) */
   const cards = recoList(ctx).map((p) => `
-    <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${p.name} 상세 보기">
+    <button class="ccard" type="button" data-act="pcard" data-id="${esc(p.id)}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${esc(p.name)} 상세 보기">
       <span class="ph">
         <span class="avabox" style="height:212px">${bustSVG()}</span>
-        ${isPartnerReviewing(p) ? '' : `<span class="badge">${p.status}</span>`}
+        ${isPartnerReviewing(p) ? '' : `<span class="badge">${esc(p.status)}</span>`}
       </span>
       <span class="txt">
-        <span class="nm">${p.name}</span>
-        <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
+        <span class="nm">${esc(p.name)}</span>
+        <span class="meta">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span>
         <span class="foot">
           <span class="next"><i></i>${partnerNextLabel(p)}</span>
           ${isPartnerReviewing(p) ? '<span class="pr pr214">상담으로 안내</span>' : `<span class="pr">${won(BRAND.price)}원<small> /회</small></span>`}
@@ -6430,8 +6585,8 @@ function html(ctx) {
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
-    <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
-    <p style="margin-bottom:6px">${nextPlan} · ${esc(r.addr || '')}</p>
+    <h3>${esc(ctx.dateLabelIso(r.dateIso))} ${esc(r.time)}<br>${esc(ctx.teacherSubject(nextP))} 방문해요</h3>
+    <p style="margin-bottom:6px">${esc(nextPlan)} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 
@@ -6810,7 +6965,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -6893,7 +7048,7 @@ function card(p, ctx, twoCol, q) {
   <div class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${p.id}" data-reviewing="${reviewing}">
     <div class="tr209 tr209-1">
       <button class="tnamebtn214" type="button" data-act="tcard" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${esc(p.license)}</span>`}
+      ${reviewing ? `<span class="tbadge209">${isPartnerApproved(p) ? '활동 준비 중' : '심사 중'}</span>` : `<span class="badge">${esc(p.license)}</span>`}
       <span class="tr209-sp"></span>
       ${reviewing
     ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
@@ -6901,7 +7056,7 @@ function card(p, ctx, twoCol, q) {
     </div>
     <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
     <div class="tr209 tr209-3">
-      ${reviewing ? '<span class="tprice214-none">금액 공개 후 안내</span>' : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
+      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 금액 공개 후 안내' : '금액 공개 후 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
@@ -7225,7 +7380,20 @@ function mount(el, ctx) {
         ctx.save();
         ctx.go('consult', { push: true });
       } else if (a === 'tbook') {
-        ctx.go(`detail/${act.dataset.id}`, { push: true });
+        /* v217 — '예약' 버튼은 실제로 예약 화면(booking/{id})으로 간다(상세로만 가던 동선·문구 불일치 해소).
+           예약 가능(bookable)이 아니면 상담 화면으로 보낸다. */
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (!p) return;
+        if (!isPartnerBookable(p)) {
+          ctx.state.consult.teacherId = p.id;
+          ctx.state._consultKeepTeacher = true;
+          ctx.save();
+          ctx.go('consult', { push: true });
+          return;
+        }
+        ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, product: ctx.state._pendingBookPlan || 'eval', step: 1, dateIso: '', time: null, agree: false };
+        ctx.state._pendingBookPlan = '';
+        ctx.go(`booking/${p.id}`, { push: true });
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
@@ -7280,10 +7448,10 @@ return { title, distanceKm, matchesCond, filtered, html, mount };
 
 __def('screens/detail', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, daysLabel, won, isPartnerReviewing, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } = __imp('data');
+const { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, consultPrefillFor } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
-function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
 const title = '선생님 소개 — 똑똑쌤';
 
@@ -7295,25 +7463,41 @@ const DETAIL_REGION = '일산동구·파주';
 /* v189 — '심사 중' 반복 정리: 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만) */
 const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 바로 예약`);
 
+/* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
-  return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`;
+  return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`;
 }
-const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+const row = (k, v) => `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
 
 function html(ctx, id) {
   const p = partnerOf(id);
-  const reviewing = isPartnerReviewing(p);
+  /* v217 — 상태 3축 분리: placeholder(프로필 심사 중 자리) / 승인됐지만 예약 준비 중 / 예약 가능(bookable) */
+  const placeholder = !isPartnerApproved(p);
+  const bookable = isPartnerBookable(p);
+  const reviewing = !bookable;
   const revs = reviewsForTeacher(ctx.serverReviews(), p);
   const rsum = reviewSummaryOf(revs);
-  const intro = reviewing
+  const intro = placeholder
     ? '프로필 심사가 끝나면 선생님의 전문 영역과 소개가 이곳에 표시돼요. 면허·경력 검증이 끝난 선생님의 사진과 소개가 이 자리에 표시됩니다.'
-    : `${p.fieldLabel} 분야의 ${p.license} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.`;
-  /* v209 — 신뢰 문구 시점 정합: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형 */
-  const verifyLicense = reviewing ? '면허 확인 후 공개' : '등록 시 면허 원본을 확인해요';
-  const verifyIns = reviewing ? '보험 가입 후 활동 · 활동 시작 전 적용' : BRAND.insurance;
-  const verifyCareer = reviewing ? '면허·경력 확인 후 공개' : '면허·경력 검증을 마친 정보만 표시해요';
-  const verifyEdu = reviewing ? '확인 후 공개' : '교육 이수 내역을 확인했어요';
-  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 심사 중 비노출 */
+    : `${esc(p.fieldLabel)} 분야의 ${esc(p.license)} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.${p.intro ? ` ${esc(p.intro)}` : ''}`;
+  /* v217 — 신뢰 문구 시점 정합: 면허는 선생님별 licenseVerified, 보험은 POLICY.insuranceActive && insuranceCovered 일 때만 완료형 */
+  const licenseOk = p.licenseVerified === true;
+  const careerOk = p.careerVerified === true;
+  const insOk = POLICY.insuranceActive === true && p.insuranceCovered === true;
+  const verifyLicense = licenseOk ? '국가면허 확인 완료' : '면허 확인 후 공개';
+  const verifyIns = insOk ? '배상책임보험 가입 완료 · 회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용';
+  const verifyCareer = careerOk ? '경력 확인 완료' : '경력 확인 후 공개';
+  const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
+  const availOk = bookable ? '무료 평가 상담 · 예약 · 결제' : (placeholder ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 (카카오톡 · 전화 문의)');
+  const availWait = bookable
+    ? '없어요 — 지금 바로 예약할 수 있어요'
+    : (placeholder ? '예약·결제 — 프로필 심사 완료 후 열려요' : '예약·결제 — 보험 가입·활동 시작 후 열려요');
+  const regionNote = bookable
+    ? '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
+    : (placeholder
+      ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
+      : '일산동구·파주 상담 가능. 보험 가입·활동 시작 후 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.');
+  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 예약 가능 전까지 비노출 */
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -7332,26 +7516,27 @@ function html(ctx, id) {
   </section>
 
   <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
-    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${reviewing ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 · 예약 · 결제'}</span></div>
-    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${reviewing ? '예약·결제 — 프로필 심사 완료 후 열려요' : '없어요 — 지금 바로 예약할 수 있어요'}</span></div>
+    <div class="ab-row ab-ok214"><b>지금 가능한 것</b><span>${esc(availOk)}</span></div>
+    <div class="ab-row ab-wait214"><b>준비 중인 것</b><span>${esc(availWait)}</span></div>
   </section>
 
   <div class="stat-line214">
     <span><b>무료</b> 첫 방문 평가 40분</span>
-    ${reviewing ? '<span>이용 금액은 공개 후 안내</span>' : `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>`}
+    ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 공개 후 안내' : '예약 준비 중 · 이용 금액은 공개 후 안내'}</span>`}
   </div>
 
-  ${reviewing ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>` : ''}
+  ${placeholder ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 심사 중인가요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>`
+    : (bookable ? '' : `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 이 화면에서 예약·결제가 열려요. 배상책임보험은 아직 가입 예정이며, 지금은 무료 평가 상담을 먼저 받아요.</p></details></div>`)}
 
   <div class="pad">
     <div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>선생님 소개</h3></div>
       <p class="detail-intro">${intro}</p>
-      ${reviewing ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
-      <p class="notice" style="margin-top:14px">* ${BRAND.disclaimer}</p>
+      ${placeholder ? '' : `<div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`}
+      <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>
 
-    ${reviewing ? '' : `<div class="sec">
+    ${placeholder ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
@@ -7376,15 +7561,15 @@ function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row(reviewing ? '희망 요일(확정 아님)' : '가능 요일', `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', reviewing ? '상담 후 안내' : '예약 화면에서 날짜 선택')}
+        ${row(bookable ? '가능 요일' : '희망 요일(확정 아님)', `${daysLabel(p.days)}요일`)}
+        ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
-        ${reviewing ? '' : `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
+        ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
-        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}`}
+        ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
         ${row('취소·환불', REFUND_FULL)}
       </div>
-      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${reviewing ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.' : '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+      <p class="notice" id="detailRegionNotice" style="margin-top:10px">${esc(regionNote)}</p>
     </div>
 
     <div class="sec" id="detailRecoverySec">
@@ -7408,18 +7593,20 @@ function html(ctx, id) {
       </div>
     </div>
 
-    <p class="notice" style="margin-top:18px">${reviewing ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.'}</p>
+    <p class="notice" style="margin-top:18px">${placeholder ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : (bookable ? '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.' : '면허·경력 확인을 마친 정보만 표시해요. 보험 가입·활동 시작 후 예약이 열려요.')}</p>
   </div>`;
 }
 
 function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
-  const reviewing = isPartnerReviewing(p);
-  const fav0 = !reviewing && ctx.state.favs.has(p.id);
+  const bookable = isPartnerBookable(p);
+  const reviewing = !bookable;
+  const fav0 = bookable && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구 */
+  /* v209 — 선생님 상세 고정 CTA 바: 높이 72px(+안전영역) · 심사 중 찜 비활성 아래 12px 보조문구
+     v217 — 예약 가능(bookable)일 때만 [선생님 채팅][예약하기], 아니면 [상담 문의하기] */
   ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     ${reviewing
@@ -7434,8 +7621,8 @@ function mount(el, ctx, id) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'fav') {
-      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다 */
-      if (isPartnerReviewing(p)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
+      /* v217 — 예약 가능(bookable) 선생님만 찜 대상 */
+      if (!isPartnerBookable(p)) { ctx.toast('예약이 열리면 실제 선생님을 찜할 수 있어요'); return; }
       const on = !ctx.state.favs.has(p.id);
       if (on) ctx.state.favs.add(p.id); else ctx.state.favs.delete(p.id);
       ctx.save();
@@ -7473,10 +7660,10 @@ function mount(el, ctx, id) {
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
       else ctx.sheets.openLockedChat(ctx);
     } else if (act === 'book') {
-      /* v189 — 심사 중에는 몰래 상담 화면으로 넘기지 않고, 예약은 열리지 않았다고 알려 준다 */
-      if (isPartnerReviewing(p)) { ctx.toast('심사 완료 후 예약이 열려요'); return; }
+      /* v217 — 예약 가능(bookable)일 때만 해당 선생님의 booking/{id} 로 이동(파라미터 없는 #/booking → #/find 튕김 수정) */
+      if (!isPartnerBookable(p)) { ctx.toast('예약 준비 중이라 무료 평가 상담만 먼저 받고 있어요'); return; }
       ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: ctx.state.booking.product || 'eval', dateIso: '', time: null, agree: false };
-      ctx.go('booking', { push: true });
+      ctx.go(`booking/${p.id}`, { push: true });
     }
   });
 
@@ -7498,7 +7685,7 @@ return { title, html, mount };
 
 __def('screens/booking', (function() {
 const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf, monthCalendarHTML } = __imp('data');
+const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML } = __imp('data');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
 const pay = __imp('core/pay');
@@ -7715,6 +7902,12 @@ function ctaHTML(ctx) {
 /* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking/A 로 들어와도 막힌다)
    v214 — 죽은 달력·시간칩을 통째로 렌더하던 화면을 깔끔한 상담 전환 화면 1장으로 바꾼다(예약 가능으로 읽히는 UI 0건) */
 function blockedHTML(p, ctx) {
+  /* v217 — 예약 개방 가드: 승인 선생님이어도 보험 계약(활동 시작 전 적용)·면허 확인 전에는 예약·결제를 열지 않는다 */
+  const approvedPending = isPartnerApproved(p);
+  const badge = approvedPending ? '예약 준비 중' : p.status;
+  const body = approvedPending
+    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
+    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -7722,9 +7915,9 @@ function blockedHTML(p, ctx) {
   </div>
   <div class="pad" style="padding-top:8px">
     <section class="card consult-turn214" id="bookingBlocked" role="note">
-      <span class="badge consult-turn-badge214">${escA(p.status)}</span>
+      <span class="badge consult-turn-badge214">${escA(badge)}</span>
       <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
-      <p>프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.</p>
+      <p>${body}</p>
       <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
       <button class="btn line" type="button" data-act="consult">전화 문의 남기기</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
@@ -7736,7 +7929,7 @@ function blockedHTML(p, ctx) {
 function html(ctx) {
   const b = ctx.state.booking;
   const consentOk = consentReady(ctx);
-  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
+  if (!isPartnerBookable(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
   /* v163 · 지난·휴무·마감(공휴일 포함)으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
@@ -7884,10 +8077,10 @@ function submitEval(ctx, b) {
   const p = partnerOf(b.partnerId);
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'eval', passName: '첫 방문 평가',
-    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300),
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 1000),
     localNo, source: 'web',
   };
   return api.intakeBooking(payload).then((d) => {
@@ -7933,9 +8126,9 @@ function submitPay(ctx, b) {
   return pay.PAY.createOrder({
     orderId, passId: plan.passId, amount, kind: 'booking',
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
-    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300), localNo: orderId,
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 1000), localNo: orderId,
   }).then((resp) => {
     const oid = String((resp && resp.orderId) || orderId);
     const amt = Number(resp && resp.amount) || amount;
@@ -7976,10 +8169,10 @@ function submitPass(ctx, b) {
   ctx.rerender();
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'pass', passName: `${p.name} 사용`,
-    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
+    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 1000),
     localNo, source: 'web',
   };
   return api.intakeBooking(payload).then((d) => {
@@ -8017,7 +8210,7 @@ function mount(el, ctx) {
   const b = ctx.state.booking;
   const p0 = partnerOf(b.partnerId);
   /* v167 — 심사 중 선생님: 예약·결제 제출 경로 전체를 막고 상담으로 보낸다 */
-  if (isPartnerReviewing(p0)) {
+  if (!isPartnerBookable(p0)) {
     ctx.state._bookingResumeSubmit = false;
     ctx.setFixed('');
     el.addEventListener('click', (e) => {
@@ -8280,13 +8473,15 @@ function mount(el, ctx) {
     }
   });
 
-  // 2단계 입력값 동기화
+  // 2단계 입력값 동기화 — v217 입력할 때마다 초안을 저장해 새로고침·웹뷰 복귀에도 값이 남는다
   el.addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'inName') { b.name = t.value; }
     else if (t.id === 'inPhone') { b.phone = fmtPhone(t.value); t.value = b.phone; }
     else if (t.id === 'inAddr') { b.addr = t.value; }
     else if (t.id === 'inMemo') { b.memo = t.value; }
+    else return;
+    saveDraft();
   });
 }
 
@@ -8298,7 +8493,8 @@ const { icon } = __imp('icons');
 const { PARTNERS, PLANS, won } = __imp('data');
 const title = '예약 요청 완료 — 똑똑쌤';
 
-const row = (k, v) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const row = (k, v) => `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
 
 /* 방문 시간 → Date (오전/오후 표기) */
 function visitStart(iso, time) {
@@ -8770,6 +8966,9 @@ function mount(el, ctx) {
       }
       if (t.id === 'inqName' || t.id === 'inqPhone') syncSubmitState207();
     }
+    /* v217 — 입력할 때마다 초안 저장: 새로고침·웹뷰 복귀에도 이름·번호·본문이 유지된다 */
+    c._draftSavedAt = Date.now();
+    ctx.save();
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
@@ -8789,6 +8988,9 @@ function mount(el, ctx) {
       const defc207 = reqDef207(e.target.id);
       if (defc207) paintField207(defc207);
     }
+    /* v217 — 선택 항목 변경도 초안 저장 */
+    c._draftSavedAt = Date.now();
+    ctx.save();
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
      질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
@@ -9007,12 +9209,15 @@ function mount(el, ctx) {
     if (proxyConsent) {
       c.proxyConsent = !c.proxyConsent;
       proxyConsent.setAttribute('aria-pressed', String(c.proxyConsent));
+      ctx.save();
       return;
     }
     const agree = e.target.closest('#inqAgree');
     if (agree) {
       c.agree = !c.agree;
       agree.setAttribute('aria-pressed', String(c.agree));
+      c._draftSavedAt = Date.now();
+      ctx.save();
       return;
     }
     /* v197 — 민감정보(선택) 별도 동의 체크 */
@@ -9021,6 +9226,7 @@ function mount(el, ctx) {
       c.sensitiveConsent = !c.sensitiveConsent;
       sensConsent.setAttribute('aria-pressed', String(c.sensitiveConsent));
       try { window.__ttSensitive197 = { required: sensitiveFilled197(), consent: !!c.sensitiveConsent }; } catch (_) {}
+      ctx.save();
       return;
     }
     if (e.target.closest('#inqSubmit')) {
@@ -9077,8 +9283,8 @@ function mount(el, ctx) {
       const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
-        region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
-        passId: 'consult', passName: '전화 문의', field: c.type.slice(0, 80), note: bodyText.slice(0, 300),
+        region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 1000), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
+        passId: 'consult', passName: '전화 문의', field: c.type.slice(0, 80), note: bodyText.slice(0, 1000),
         localNo: '', source: 'consult',
       };
       ctx.state._inqBusy = true;
@@ -9098,6 +9304,7 @@ function mount(el, ctx) {
         syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');
+        else if (code === 'text_too_long') ctx.toast('문의 내용이 너무 길어요. 조금 줄여서 다시 보내 주세요');
         else if (code === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');
         else if (code === 'name_required') ctx.toast('이름을 2자 이상 입력해 주세요');
         else ctx.toast('문의를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
@@ -9972,7 +10179,7 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v216';
+    return (m && m.getAttribute('content')) || 'v217';
   } catch (_) { return 'v215'; }
 };
 
@@ -10265,13 +10472,13 @@ function bubblesHtml(ctx, serverMode) {
         : '<div class="msg-sys"><span>서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</span></div>')
       : '';
     const emptyNote = (!msgs.length && !live.chat.error)
-      ? `<div class="msg-sys"><span>${ctx.teacherAnd(p)}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
+      ? `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
       : '';
     return `${errNote}${emptyNote}${out}`;
   }
   const msgs = ctx.state.chat.messages || [];
   const local = msgs.map((m) => `<div class="msg me"><div class="bubble">${esc(m.text)}</div><span class="stamp">${esc(m.time || '')}</span></div>`).join('');
-  return `<div class="msg-sys"><span>${ctx.teacherAnd(p)}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
+  return `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
     + (msgs.length ? '<div class="msg-sys"><span>지금 보내는 메시지는 이 기기에만 저장돼요.</span></div>' : '');
 }
 
@@ -10314,8 +10521,8 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
     <span class="avabox" style="width:46px;height:46px;border-radius:16px;flex:none">${bustSVG()}</span>
     <div class="who">
-      <b>${p.name}<span class="badge">담당 선생님</span></b>
-      <span><i></i>${p.fieldLabel} · 보통 당일 답변해요</span>
+      <b>${esc(p.name)}<span class="badge">담당 선생님</span></b>
+      <span><i></i>${esc(p.fieldLabel)} · 보통 당일 답변해요</span>
     </div>
     <button class="iconbtn" type="button" data-act="info" aria-label="채팅 안내">${icon('info', { size: 23, stroke: 2 })}</button>
   </div>
@@ -11212,7 +11419,7 @@ __def('app', (function() {
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 const { icon } = __imp('icons');
-const { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } = __imp('data');
+const { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, isPartnerBookable, hasBookablePartner, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } = __imp('data');
 const sheets = __imp('sheets');
 const Home = __imp('screens/home');
 const Find = __imp('screens/find');
@@ -11445,21 +11652,39 @@ const ctx = {
   },
   /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
   isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
-  hasBookable() { return PARTNERS.some((p) => !isPartnerReviewing(p)); },
-  bookOrConsult(planId) {
-    const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
-    const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
+  hasBookable() { return PARTNERS.some(isPartnerBookable); },
+  /* v217 — 상담 전환 공통(예약 준비 중·보험 미계약): 상품 맥락을 유지한 채 상담 화면으로 보낸다 */
+  _consultForBooking(planId, toastMsg) {
+    const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
+    state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+    state._consultKeepPlan = true;
+    ctx.go('consult');
+    if (toastMsg) ctx.toast(toastMsg);
+    return false;
+  },
+  /* v217 — 예약 시작 단일 경로.
+     · 예약 가능(bookable) 선생님이 지정됐거나 현재 partnerId 가 가능하면 그 선생님의 booking/{id} 로
+     · 예약 가능한 선생님이 전체 1명이면 그 선생님의 booking/{id} 로 (홈처럼 선생인 미지정 호출)
+     · 여럿이면 선생님을 먼저 고르도록 find 로 안내
+     · 예약 가능한 선생님이 없으면(심사 중·보험 미계약) 상담 안내 토스트와 함께 consult 로 */
+  bookOrConsult(planId, partnerId) {
+    const bookableList = PARTNERS.filter(isPartnerBookable);
+    const cur = partnerId ? PARTNERS.find((x) => x.id === partnerId) : PARTNERS.find((x) => x.id === state.booking.partnerId);
+    let target = (cur && isPartnerBookable(cur)) ? cur : null;
+    if (!target && !partnerId) {
+      if (bookableList.length === 1) target = bookableList[0];
+      else if (bookableList.length > 1) {
+        state._pendingBookPlan = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : 'eval';
+        ctx.go('find');
+        ctx.toast('예약할 선생님을 먼저 골라 주세요');
+        return false;
+      }
+    }
     if (!target) {
-      /* v214 — 심사 중(bookable=false)에는 죽은 예약 달력 대신 무료 평가 상담 전환 화면으로 보낸다(맥락 없는 선생님 A 기본값 제거) */
-      const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
-      state._consultKeepPlan = true;
-      ctx.go('consult');
-      ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
-      return false;
+      return ctx._consultForBooking(planId, '지금은 예약 준비 중이라 무료 평가 상담만 먼저 받고 있어요');
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
-    ctx.go('booking');
+    ctx.go(`booking/${target.id}`);
     return true;
   },
   setFixed(html) { fixedEl.innerHTML = html; },
@@ -11532,6 +11757,7 @@ const ctx = {
     state._consultKeepQ = false;
     /* v180 — 게스트 화면에 이전 계정의 상담 폼 값·문의 완료·전화 요청·최근 검색이 남지 않게 비운다 */
     state.consult = Object.assign({}, state.consult, {
+      _draftSavedAt: 0,
       agree: false, teacherId: null, planId: '', done: false, lastId: '',
       name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
       part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '',
@@ -11689,10 +11915,27 @@ function render() {
   const rawPath0 = location.hash.replace(/^#\/?/, '').split('?')[0];
   const rawParts0 = rawPath0.split('/').filter(Boolean);
   let badHash = '';
+  /* v217 — 서버 승인 선생님(live-*) 딥링크는 비동기 승인 목록 동기화가 끝날 때까지 판정을 보류한다
+     (동기화 전에 '없는 선생님'으로 잘라 #/home 으로 보내던 버그 해소). */
+  let livePending217 = false;
   if (rawParts0[0] && !SCREENS[rawParts0[0]]) badHash = '알 수 없는 주소예요. 홈으로 이동했어요.';
   else if ((rawParts0[0] === 'detail' || rawParts0[0] === 'booking') && rawParts0[1]) {
     let pid0 = rawParts0[1]; try { pid0 = decodeURIComponent(pid0); } catch (_) {}
-    if (!PARTNERS.some((p) => p.id === pid0)) badHash = '선생님 정보를 찾을 수 없어요. 홈으로 이동했어요.';
+    if (PARTNERS.some((p) => p.id === pid0)) { /* 있음 */ }
+    else if (/^live-/.test(pid0) && !window.__ttPartnerSyncSettled) livePending217 = true;
+    else badHash = '선생님 정보를 찾을 수 없어요. 홈으로 이동했어요.';
+  }
+  if (livePending217) {
+    /* 승인 목록 동기화 완료(최대 4초)까지 현재 해시를 유지하고 로딩만 보여 준다 */
+    lastHash = location.hash;
+    currentName = rawParts0[0];
+    app.dataset.screen = rawParts0[0];
+    app.classList.toggle('no-tabbar', true);
+    app.classList.toggle('has-actbar', true);
+    tabbar.classList.remove('on');
+    fixedEl.innerHTML = '';
+    screenEl.innerHTML = '<div class="screen"><div class="topbar"><button class="iconbtn" type="button" data-act="back" aria-label="뒤로">' + icon('chev-left', { size: 23, stroke: 2 }) + '</button><span class="ttl">선생님 정보</span></div><div class="pad" style="padding-top:40px;text-align:center"><p class="notice" id="liveSyncWait217">선생님 정보를 불러오는 중이에요…</p></div></div>';
+    return;
   }
   if (badHash) {
     try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (_) {}
@@ -11901,8 +12144,11 @@ function loadSaved() {
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     if (!auth.sessionToken()) {
-      /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
-      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false });
+      /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다
+         v217 — 단, 게스트가 직접 입력해 초안 저장(_draftSavedAt)한 상담 폼은 새로고침해도 유지한다(QA-05) */
+      const guestDraft217 = !!(state.consult && state.consult._draftSavedAt && (state.consult.name || state.consult.phone || state.consult.body));
+      if (!guestDraft217) state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false });
+      else state.consult = Object.assign({}, state.consult, { done: false, lastId: '' });
       state.callbacks = [];
       state.recentSearch = [];
     }
@@ -12075,11 +12321,15 @@ function bootServerSync() {
   ctx.syncMine(false);
   ctx.refreshServer();
 }
-/* v210 — 승인된 파트너 목록을 서버에서 읽어 찾기·홈 목록에 반영(실패·빈 응답이면 기존 시드 유지) */
-try { refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); }).catch(() => {}); } catch (_) {}
+/* v210 — 승인된 파트너 목록을 서버에서 읽어 찾기·홈 목록에 반영(실패·빈 응답이면 기존 시드 유지)
+   v217 — 동기화 완료(성공·실패·4.5초 타임아웃) 뒤 live-* 딥링크를 다시 판정하도록 requestRender 한다 */
+try {
+  refreshApprovedPartners().then(() => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); }).catch(() => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); });
+  setTimeout(() => { if (!window.__ttPartnerSyncSettled) { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); } }, 4500);
+} catch (_) { try { window.__ttPartnerSyncSettled = true; } catch (_) {} }
 window.__ttPartnerSync = {
-  refresh: () => refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); return n; }),
-  apply: (list) => { const n = applyApprovedPartners(list); if (n > 0 || (Array.isArray(list) && !list.length)) requestRender(); return n; },
+  refresh: () => refreshApprovedPartners().then((n) => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} if (n > 0) requestRender(); return n; }),
+  apply: (list) => { const n = applyApprovedPartners(list); try { window.__ttPartnerSyncSettled = true; } catch (_) {} if (n > 0 || (Array.isArray(list) && !list.length)) requestRender(); return n; },
   approved: () => PARTNERS.filter((p) => String(p.id || '').indexOf('live-') === 0).map((p) => ({ id: p.id, serverId: p.serverId, name: p.name, field: p.field, areas: p.areas.slice(), days: p.days.slice() })),
   base: 'https://49-247-132-133.sslip.io',
 };
@@ -12101,7 +12351,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v216',
+  version: 'v217',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */

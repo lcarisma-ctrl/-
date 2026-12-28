@@ -1,7 +1,7 @@
 // 똑똑쌤 v3 (환자 앱 본체 · v158 운영 기능 이관) — 앱 셸
 // 하단 5탭(홈·찾기·기록·상담·마이) + 스택 화면(상세·예약·완료·채팅)
 import { icon } from './icons.js';
-import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } from './data.js';
+import { REGIONS, PARTNERS, PLANS, DAY_KO, RESERVATION_STATUS, reservationStatusOf, BRAND, isPartnerReviewing, isPartnerBookable, hasBookablePartner, consultTypeForPlan, refreshApprovedPartners, applyApprovedPartners } from './data.js';
 import * as sheets from './sheets.js';
 import * as Home from './screens/home.js';
 import * as Find from './screens/find.js';
@@ -235,21 +235,39 @@ const ctx = {
   },
   /* v167 — 심사 중 선생님 판정·예약 진입 도우미(심사 중이면 예약·결제 대신 상담으로) */
   isReviewing(id) { return isPartnerReviewing(PARTNERS.find((x) => x.id === id) || PARTNERS[0]); },
-  hasBookable() { return PARTNERS.some((p) => !isPartnerReviewing(p)); },
-  bookOrConsult(planId) {
-    const cur = PARTNERS.find((x) => x.id === state.booking.partnerId);
-    const target = (cur && !isPartnerReviewing(cur)) ? cur : PARTNERS.find((p) => !isPartnerReviewing(p));
+  hasBookable() { return PARTNERS.some(isPartnerBookable); },
+  /* v217 — 상담 전환 공통(예약 준비 중·보험 미계약): 상품 맥락을 유지한 채 상담 화면으로 보낸다 */
+  _consultForBooking(planId, toastMsg) {
+    const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
+    state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
+    state._consultKeepPlan = true;
+    ctx.go('consult');
+    if (toastMsg) ctx.toast(toastMsg);
+    return false;
+  },
+  /* v217 — 예약 시작 단일 경로.
+     · 예약 가능(bookable) 선생님이 지정됐거나 현재 partnerId 가 가능하면 그 선생님의 booking/{id} 로
+     · 예약 가능한 선생님이 전체 1명이면 그 선생님의 booking/{id} 로 (홈처럼 선생인 미지정 호출)
+     · 여럿이면 선생님을 먼저 고르도록 find 로 안내
+     · 예약 가능한 선생님이 없으면(심사 중·보험 미계약) 상담 안내 토스트와 함께 consult 로 */
+  bookOrConsult(planId, partnerId) {
+    const bookableList = PARTNERS.filter(isPartnerBookable);
+    const cur = partnerId ? PARTNERS.find((x) => x.id === partnerId) : PARTNERS.find((x) => x.id === state.booking.partnerId);
+    let target = (cur && isPartnerBookable(cur)) ? cur : null;
+    if (!target && !partnerId) {
+      if (bookableList.length === 1) target = bookableList[0];
+      else if (bookableList.length > 1) {
+        state._pendingBookPlan = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : 'eval';
+        ctx.go('find');
+        ctx.toast('예약할 선생님을 먼저 골라 주세요');
+        return false;
+      }
+    }
     if (!target) {
-      /* v214 — 심사 중(bookable=false)에는 죽은 예약 달력 대신 무료 평가 상담 전환 화면으로 보낸다(맥락 없는 선생님 A 기본값 제거) */
-      const pid = ['eval', 'once', 'pack', 'pass'].includes(String(planId || '')) ? planId : (state.booking && state.booking.product) || 'eval';
-      state.consult = Object.assign({}, state.consult, { planId: pid, type: pid === 'eval' ? '첫 방문 평가' : '가격·이용권' });
-      state._consultKeepPlan = true;
-      ctx.go('consult');
-      ctx.toast('현재 선생님 프로필 심사 중이라 무료 평가 상담만 먼저 받고 있어요');
-      return false;
+      return ctx._consultForBooking(planId, '지금은 예약 준비 중이라 무료 평가 상담만 먼저 받고 있어요');
     }
     state.booking = { ...state.booking, partnerId: target.id, product: planId || state.booking.product || 'eval', step: 1, dateIso: '', time: null, agree: false };
-    ctx.go('booking');
+    ctx.go(`booking/${target.id}`);
     return true;
   },
   setFixed(html) { fixedEl.innerHTML = html; },
@@ -322,6 +340,7 @@ const ctx = {
     state._consultKeepQ = false;
     /* v180 — 게스트 화면에 이전 계정의 상담 폼 값·문의 완료·전화 요청·최근 검색이 남지 않게 비운다 */
     state.consult = Object.assign({}, state.consult, {
+      _draftSavedAt: 0,
       agree: false, teacherId: null, planId: '', done: false, lastId: '',
       name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요',
       part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '',
@@ -479,10 +498,27 @@ function render() {
   const rawPath0 = location.hash.replace(/^#\/?/, '').split('?')[0];
   const rawParts0 = rawPath0.split('/').filter(Boolean);
   let badHash = '';
+  /* v217 — 서버 승인 선생님(live-*) 딥링크는 비동기 승인 목록 동기화가 끝날 때까지 판정을 보류한다
+     (동기화 전에 '없는 선생님'으로 잘라 #/home 으로 보내던 버그 해소). */
+  let livePending217 = false;
   if (rawParts0[0] && !SCREENS[rawParts0[0]]) badHash = '알 수 없는 주소예요. 홈으로 이동했어요.';
   else if ((rawParts0[0] === 'detail' || rawParts0[0] === 'booking') && rawParts0[1]) {
     let pid0 = rawParts0[1]; try { pid0 = decodeURIComponent(pid0); } catch (_) {}
-    if (!PARTNERS.some((p) => p.id === pid0)) badHash = '선생님 정보를 찾을 수 없어요. 홈으로 이동했어요.';
+    if (PARTNERS.some((p) => p.id === pid0)) { /* 있음 */ }
+    else if (/^live-/.test(pid0) && !window.__ttPartnerSyncSettled) livePending217 = true;
+    else badHash = '선생님 정보를 찾을 수 없어요. 홈으로 이동했어요.';
+  }
+  if (livePending217) {
+    /* 승인 목록 동기화 완료(최대 4초)까지 현재 해시를 유지하고 로딩만 보여 준다 */
+    lastHash = location.hash;
+    currentName = rawParts0[0];
+    app.dataset.screen = rawParts0[0];
+    app.classList.toggle('no-tabbar', true);
+    app.classList.toggle('has-actbar', true);
+    tabbar.classList.remove('on');
+    fixedEl.innerHTML = '';
+    screenEl.innerHTML = '<div class="screen"><div class="topbar"><button class="iconbtn" type="button" data-act="back" aria-label="뒤로">' + icon('chev-left', { size: 23, stroke: 2 }) + '</button><span class="ttl">선생님 정보</span></div><div class="pad" style="padding-top:40px;text-align:center"><p class="notice" id="liveSyncWait217">선생님 정보를 불러오는 중이에요…</p></div></div>';
+    return;
   }
   if (badHash) {
     try { history.replaceState(null, '', location.pathname + location.search + '#/home'); } catch (_) {}
@@ -691,8 +727,11 @@ function loadSaved() {
     if (s.bookmark && typeof s.bookmark === 'object') state.bookmark = s.bookmark;
     if (Array.isArray(s.callbacks)) state.callbacks = s.callbacks;
     if (!auth.sessionToken()) {
-      /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다 */
-      state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false });
+      /* v180 — 비로그인(게스트)으로 열면 이전 세션의 상담 폼 값·문의 완료·전화 요청·최근 검색을 화면에 올리지 않는다
+         v217 — 단, 게스트가 직접 입력해 초안 저장(_draftSavedAt)한 상담 폼은 새로고침해도 유지한다(QA-05) */
+      const guestDraft217 = !!(state.consult && state.consult._draftSavedAt && (state.consult.name || state.consult.phone || state.consult.body));
+      if (!guestDraft217) state.consult = Object.assign({}, state.consult, { teacherId: null, planId: '', done: false, lastId: '', name: '', phone: '', body: '', type: '첫 방문 평가', time: '아무 때나 괜찮아요', agree: false, part: '', phase: '', doctorNote: '', doctorMemo: '', goal: '', contextQ: '', proxy: false, relation: '', targetName: '', targetAge: '', targetRegion: '', proxyConsent: false, surgeryKind: '', sensitiveConsent: false });
+      else state.consult = Object.assign({}, state.consult, { done: false, lastId: '' });
       state.callbacks = [];
       state.recentSearch = [];
     }
@@ -865,11 +904,15 @@ function bootServerSync() {
   ctx.syncMine(false);
   ctx.refreshServer();
 }
-/* v210 — 승인된 파트너 목록을 서버에서 읽어 찾기·홈 목록에 반영(실패·빈 응답이면 기존 시드 유지) */
-try { refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); }).catch(() => {}); } catch (_) {}
+/* v210 — 승인된 파트너 목록을 서버에서 읽어 찾기·홈 목록에 반영(실패·빈 응답이면 기존 시드 유지)
+   v217 — 동기화 완료(성공·실패·4.5초 타임아웃) 뒤 live-* 딥링크를 다시 판정하도록 requestRender 한다 */
+try {
+  refreshApprovedPartners().then(() => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); }).catch(() => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); });
+  setTimeout(() => { if (!window.__ttPartnerSyncSettled) { try { window.__ttPartnerSyncSettled = true; } catch (_) {} requestRender(); } }, 4500);
+} catch (_) { try { window.__ttPartnerSyncSettled = true; } catch (_) {} }
 window.__ttPartnerSync = {
-  refresh: () => refreshApprovedPartners().then((n) => { if (n > 0) requestRender(); return n; }),
-  apply: (list) => { const n = applyApprovedPartners(list); if (n > 0 || (Array.isArray(list) && !list.length)) requestRender(); return n; },
+  refresh: () => refreshApprovedPartners().then((n) => { try { window.__ttPartnerSyncSettled = true; } catch (_) {} if (n > 0) requestRender(); return n; }),
+  apply: (list) => { const n = applyApprovedPartners(list); try { window.__ttPartnerSyncSettled = true; } catch (_) {} if (n > 0 || (Array.isArray(list) && !list.length)) requestRender(); return n; },
   approved: () => PARTNERS.filter((p) => String(p.id || '').indexOf('live-') === 0).map((p) => ({ id: p.id, serverId: p.serverId, name: p.name, field: p.field, areas: p.areas.slice(), days: p.days.slice() })),
   base: 'https://49-247-132-133.sslip.io',
 };
@@ -891,7 +934,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v216',
+  version: 'v217',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */

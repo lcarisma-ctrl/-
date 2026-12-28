@@ -44,14 +44,14 @@ export function html(ctx) {
 
   /* v214 — 심사 중 카드에는 가격 대신 '상담으로 안내'(예약 가능으로 읽히는 가격·버튼 0건) */
   const cards = recoList(ctx).map((p) => `
-    <button class="ccard" type="button" data-act="pcard" data-id="${p.id}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${p.name} 상세 보기">
+    <button class="ccard" type="button" data-act="pcard" data-id="${esc(p.id)}" data-reviewing="${isPartnerReviewing(p)}" aria-label="${esc(p.name)} 상세 보기">
       <span class="ph">
         <span class="avabox" style="height:212px">${bustSVG()}</span>
-        ${isPartnerReviewing(p) ? '' : `<span class="badge">${p.status}</span>`}
+        ${isPartnerReviewing(p) ? '' : `<span class="badge">${esc(p.status)}</span>`}
       </span>
       <span class="txt">
-        <span class="nm">${p.name}</span>
-        <span class="meta">${p.fieldLabel} · ${p.areas.join(' · ')}</span>
+        <span class="nm">${esc(p.name)}</span>
+        <span class="meta">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span>
         <span class="foot">
           <span class="next"><i></i>${partnerNextLabel(p)}</span>
           ${isPartnerReviewing(p) ? '<span class="pr pr214">상담으로 안내</span>' : `<span class="pr">${won(BRAND.price)}원<small> /회</small></span>`}
@@ -174,8 +174,8 @@ export function html(ctx) {
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
-    <h3>${ctx.dateLabelIso(r.dateIso)} ${r.time}<br>${ctx.teacherSubject(nextP)} 방문해요</h3>
-    <p style="margin-bottom:6px">${nextPlan} · ${esc(r.addr || '')}</p>
+    <h3>${esc(ctx.dateLabelIso(r.dateIso))} ${esc(r.time)}<br>${esc(ctx.teacherSubject(nextP))} 방문해요</h3>
+    <p style="margin-bottom:6px">${esc(nextPlan)} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 

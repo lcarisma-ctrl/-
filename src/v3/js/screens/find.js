@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -83,7 +83,7 @@ function card(p, ctx, twoCol, q) {
   <div class="tcard tcard209${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${p.id}" data-reviewing="${reviewing}">
     <div class="tr209 tr209-1">
       <button class="tnamebtn214" type="button" data-act="tcard" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      ${reviewing ? '<span class="tbadge209">심사 중</span>' : `<span class="badge">${esc(p.license)}</span>`}
+      ${reviewing ? `<span class="tbadge209">${isPartnerApproved(p) ? '활동 준비 중' : '심사 중'}</span>` : `<span class="badge">${esc(p.license)}</span>`}
       <span class="tr209-sp"></span>
       ${reviewing
     ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
@@ -91,7 +91,7 @@ function card(p, ctx, twoCol, q) {
     </div>
     <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
     <div class="tr209 tr209-3">
-      ${reviewing ? '<span class="tprice214-none">금액 공개 후 안내</span>' : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
+      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 금액 공개 후 안내' : '금액 공개 후 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
       ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
       <span class="tr209-sp"></span>
       ${reviewing
@@ -415,7 +415,20 @@ export function mount(el, ctx) {
         ctx.save();
         ctx.go('consult', { push: true });
       } else if (a === 'tbook') {
-        ctx.go(`detail/${act.dataset.id}`, { push: true });
+        /* v217 — '예약' 버튼은 실제로 예약 화면(booking/{id})으로 간다(상세로만 가던 동선·문구 불일치 해소).
+           예약 가능(bookable)이 아니면 상담 화면으로 보낸다. */
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (!p) return;
+        if (!isPartnerBookable(p)) {
+          ctx.state.consult.teacherId = p.id;
+          ctx.state._consultKeepTeacher = true;
+          ctx.save();
+          ctx.go('consult', { push: true });
+          return;
+        }
+        ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, product: ctx.state._pendingBookPlan || 'eval', step: 1, dateIso: '', time: null, agree: false };
+        ctx.state._pendingBookPlan = '';
+        ctx.go(`booking/${p.id}`, { push: true });
       } else if (a === 'tcard') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }

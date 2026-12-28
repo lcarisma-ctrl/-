@@ -17,6 +17,9 @@ export const POLICY = {
   refundHours: 24,
   platformFee: 20000,
   teacherPayout: 70000,
+  /* v217 — 단체 배상책임보험 실제 계약·적용일 확정 전까지 false.
+     보험 계약(적용 개시)이 확인되기 전에는 승인 선생님이 있어도 '보험 가입 완료'·예약·결제를 열지 않는다. */
+  insuranceActive: false,
 };
 export const BRAND = {
   name: '똑똑쌤',
@@ -45,7 +48,7 @@ export const BRAND = {
 export const won = (n) => n.toLocaleString('ko-KR');
 
 /* v215 — 공용 HTML 이스케이프(텍스트·속성 공용). 따옴표까지 막아 저장형 XSS sink 를 한 곳으로 모은다. */
-export function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;'); }
+export function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;').replace(/'/g, '&#39;'); }
 export const escA = escHtml;
 
 /* v184 — 취소·환불 한 줄 기준(상세·약관·FAQ·정책 시트에서 같은 문장만 쓴다) */
@@ -174,19 +177,59 @@ const LIVE_FIELD_ALIASES = {
   '뇌졸중·신경계': '뇌졸중·신경계', '노인·보행 재활': '노인·보행 재활', '작업치료·일상생활': '작업치료·일상생활',
   '언어·연하': '언어·연하치료', '소아 재활': '소아 재활',
 };
+/* v217 — 표준 분야 taxonomy: 지원서 선택지 6종(정형·통증 / 허리·디스크 / 어깨·목 / 무릎·관절 / 스포츠 재활 / 뇌졸중·신경계 등)과
+   환자 6카테고리(CONDS)·검색어(근골격계·정형외과, 무릎수술 등)를 1:1~N으로 잇는다.
+   예전처럼 '·'를 먼저 잘라 '정형·통증'을 '정형'으로 뭉개지 않는다. */
+const LIVE_FIELD_TAXONOMY = [
+  { re: /정형|통증|허리|디스크|어깨|목|무릎|관절|스포츠|근골격|수술\s*후|정형외과/, id: '근골격계·수술 후' },
+  { re: /뇌졸중|신경계|편마비|파킨슨|뇌병변/, id: '뇌졸중·신경계' },
+  { re: /노인|보행|낙상|어르신|낙상\s*예방/, id: '노인·보행 재활' },
+  { re: /작업치료|일상생활|일상\s*동작|인지/, id: '작업치료·일상생활' },
+  { re: /언어|연하/, id: '언어·연하치료' },
+  { re: /소아/, id: '소아 재활' },
+];
+export function livePartnerFieldOf(raw) {
+  const whole = String(raw == null ? '' : raw).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').trim();
+  if (!whole) return '근골격계·수술 후';
+  /* ① 원문 전체(자르기 전)로 먼저 매칭 */
+  if (CONDS.some((c) => c.id === whole)) return whole;
+  const byLabelWhole = CONDS.find((c) => c.label === whole);
+  if (byLabelWhole) return byLabelWhole.id;
+  if (LIVE_FIELD_ALIASES[whole]) return LIVE_FIELD_ALIASES[whole];
+  if (whole === ORTHO_COND || whole === '근골격계') return '근골격계·수술 후';
+  /* ② 구분자로 나눈 조각별 taxonomy 대조 */
+  const parts = whole.split(/[,·/|]+/).map((x) => x.trim()).filter(Boolean);
+  for (const p of parts) {
+    if (LIVE_FIELD_ALIASES[p]) return LIVE_FIELD_ALIASES[p];
+    if (CONDS.some((c) => c.id === p)) return p;
+    const bl = CONDS.find((c) => c.label === p);
+    if (bl) return bl.id;
+    if (p === ORTHO_COND) return '근골격계·수술 후';
+    const hitP = LIVE_FIELD_TAXONOMY.find((t) => t.re.test(p));
+    if (hitP) return hitP.id;
+  }
+  /* ③ 전체 문장에 분야 낱말이 있으면 taxonomy */
+  const hitWhole = LIVE_FIELD_TAXONOMY.find((t) => t.re.test(whole));
+  return hitWhole ? hitWhole.id : (parts[0] || '근골격계·수술 후');
+}
 const LIVE_AREA_ALIASES = { '고양시 일산동구': '일산동구', '고양시 일산서구': '일산서구', '고양시 덕양구': '덕양구', '파주시': '파주', '일산동구': '일산동구', '일산서구': '일산서구', '덕양구': '덕양구', '파주': '파주' };
-function livePartnerFieldOf(raw) {
-  const first = String(raw == null ? '' : raw).split(/[,·/]/).map((x) => x.trim()).filter(Boolean)[0] || '';
-  if (LIVE_FIELD_ALIASES[first]) return LIVE_FIELD_ALIASES[first];
-  if (CONDS.some((c) => c.id === first)) return first;
-  const byLabel = CONDS.find((c) => c.label === first);
-  return byLabel ? byLabel.id : (first || '근골격계·수술 후');
+/* v217 — 외부(서버 승인 행)에서 내려오는 모든 문자열을 렌더 전에 정화한다: 태그 제거·제어문자 제거·길이 제한 */
+function cleanPartnerText(v, max) {
+  return String(v == null ? '' : v).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 80);
+}
+/* v217 — 이미지·서류 URL 화이트리스트: https: 또는 상대 경로(/…)만. javascript:/data:/// 호스트는 버린다 */
+function safePartnerUrl(v, max) {
+  const s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s.slice(0, max || 300);
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(s)) return s.slice(0, max || 300);
+  return '';
 }
 function livePartnerAreasOf(r) {
   const out = [];
   const src = [].concat(Array.isArray(r && r.districts) ? r.districts : [], r && r.region ? [r.region] : []);
   src.forEach((x) => {
-    const s = String(x || '').trim();
+    const s = cleanPartnerText(x, 30);
     if (!s) return;
     let hit = LIVE_AREA_ALIASES[s] || '';
     if (!hit) {
@@ -213,24 +256,44 @@ function livePartnerDaysOf(r) {
   });
   return out.length ? out.sort((a, b) => a - b) : [1, 3];
 }
-/* 서버 공개 행(/api/teachers/approved) → 고객 앱 파트너 카드 모델 */
+export const FIELD_SEARCH_KEYWORDS = {
+  '근골격계·수술 후': ['무릎', '어깨', '허리', '목', '척추', '발목', '손목', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절', '회전근개', '허리디스크'],
+  '뇌졸중·신경계': ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
+  '노인·보행 재활': ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절'],
+  '작업치료·일상생활': ['작업치료', '일상생활', '일상동작', '상지', '손', '팔', '인지'],
+  '언어·연하치료': ['언어', '연하', '삼킴'],
+  '소아 재활': ['소아', '아동', '발달'],
+};
+/* 서버 공개 행(/api/teachers/approved) → 고객 앱 파트너 카드 모델
+   v217 — 저장형 XSS 차단: 모든 문자열을 정화(cleanPartnerText)하고 URL은 https/상대경로만 허용한다.
+   v217 — 보험·면허 상태를 선생님별로 분리: licenseVerified / insuranceCovered / bookable.
+          POLICY.insuranceActive === false 인 동안에는 승인 선생님이 있어도 bookable 은 항상 false다. */
 export function partnerFromApprovedServer(r) {
   if (!r || !r.id) return null;
-  const masked = String(r.name || '').trim();
-  const license = String(r.license || '물리치료사').trim();
-  const fieldRaw = String(r.field || '').trim();
+  const masked = cleanPartnerText(r.name, 20);
+  const license = cleanPartnerText(r.license, 20) || '물리치료사';
+  const fieldRaw = cleanPartnerText(r.field, 40);
   const field = livePartnerFieldOf(fieldRaw);
-  const fieldLabel = fieldRaw ? fieldRaw.split(/[,/]/)[0].trim() : condLabelOf(field);
+  const fieldLabel = fieldRaw ? (cleanPartnerText(fieldRaw.split(/[,/]/)[0], 24) || condLabelOf(field)) : condLabelOf(field);
   const areas = livePartnerAreasOf(r);
   const days = livePartnerDaysOf(r);
+  const verifiedIn = (r.verified && typeof r.verified === 'object') ? r.verified : {};
+  const licenseVerified = r.licenseVerified === true || verifiedIn.license === 'verified' || verifiedIn.license === true;
+  const careerVerified = r.careerVerified === true || verifiedIn.career === 'verified' || verifiedIn.career === true;
+  const identityVerified = r.identityVerified === true || verifiedIn.identity === 'verified' || verifiedIn.identity === true;
+  const insuranceCovered = r.insuranceCovered === true || r.insuranceChecked === true;
+  const bookableFlag = r.bookable === true;
+  const bookable = bookableFlag && POLICY.insuranceActive === true && licenseVerified === true && insuranceCovered === true;
   const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
   const kw = [];
-  const addKw = (s) => { const t = String(s || '').trim(); if (t && !kw.includes(t)) kw.push(t); };
-  [fieldLabel, field, license, r.intro, ...(Array.isArray(r.docs) ? [] : [])].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
+  const addKw = (s) => { const t = cleanPartnerText(s, 30); if (t && kw.length < 40 && !kw.includes(t)) kw.push(t); };
+  [fieldLabel, field, license, cleanPartnerText(r.intro, 160)].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
   CONDS.forEach((c) => { if (c.id === field || c.label === fieldLabel) addKw(c.id); });
+  /* v217 — 표준 분야 taxonomy 별 검색 앵커(무릎수술·허리디스크·회전근개 등 환자 검색어가 승인 선생님에게도 닿게) */
+  (FIELD_SEARCH_KEYWORDS[field] || []).forEach(addKw);
   return {
-    id: LIVE_PARTNER_PREFIX + String(r.id),
-    serverId: String(r.id),
+    id: LIVE_PARTNER_PREFIX + String(r.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
+    serverId: String(r.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
     name: masked ? masked + ' 선생님' : '승인 선생님',
     shortName: masked ? masked + ' 선생님' : '승인 선생님',
     license,
@@ -238,16 +301,24 @@ export function partnerFromApprovedServer(r) {
     areas, days,
     tags,
     keywords: kw,
-    status: '활동 중',
+    status: bookable ? '활동 중' : '활동 준비 중',
     approved: true,
+    bookable,
+    licenseVerified,
+    careerVerified,
+    identityVerified,
+    insuranceCovered,
     tone: ['blue', 'cream', 'mint'][String(r.id).length % 3],
-    gender: '', career: String(r.career || ''),
-    times: Array.isArray(r.times) ? r.times.slice() : ['오전', '오후'],
-    intro: String(r.intro || ''),
-    verified: r.verified || {},
-    insuranceChecked: !!r.insuranceChecked,
-    licenseYear: r.licenseYear || null,
-    licenseMasked: String(r.licenseMasked || ''),
+    gender: '',
+    career: cleanPartnerText(r.career, 30),
+    times: Array.isArray(r.times) ? r.times.map((t) => cleanPartnerText(t, 12)).filter(Boolean).slice(0, 5) : ['오전', '오후'],
+    intro: cleanPartnerText(r.intro, 160),
+    photo: safePartnerUrl(r.photo, 300),
+    cert: safePartnerUrl(r.cert, 300),
+    verified: { identity: identityVerified, license: licenseVerified, career: careerVerified },
+    insuranceChecked: insuranceCovered,
+    licenseYear: (Number.isFinite(Number(r.licenseYear)) && Number(r.licenseYear) > 1900) ? Number(r.licenseYear) : null,
+    licenseMasked: cleanPartnerText(r.licenseMasked, 20),
   };
 }
 /* 승인 목록을 PARTNERS 앞에 반영(기존 live 항목은 교체). 추가된 수를 돌려준다. */
@@ -277,12 +348,15 @@ export function refreshApprovedPartners() {
       .then((r) => (r && r.ok ? r.json() : null))
       .then((d) => {
         if (timer) clearTimeout(timer);
-        if (!d || d.ok !== true || !Array.isArray(d.items)) return 0;
+        if (!d || d.ok !== true || !Array.isArray(d.items)) {
+          try { window.__ttPartnerSyncState = { ok: false, count: 0, total: 0, status: r && r.status, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {}
+          return 0;
+        }
         const n = applyApprovedPartners(d.items);
-        try { window.__ttPartnerSyncState = { ok: true, count: n, total: d.items.length, at: Date.now() }; } catch (_) {}
+        try { window.__ttPartnerSyncState = { ok: true, count: n, total: d.items.length, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {}
         return n;
       })
-      .catch(() => { if (timer) clearTimeout(timer); try { window.__ttPartnerSyncState = { ok: false, count: 0, at: Date.now() }; } catch (_) {} return 0; });
+      .catch(() => { if (timer) clearTimeout(timer); try { window.__ttPartnerSyncState = { ok: false, count: 0, total: 0, at: Date.now() }; window.__ttPartnerSyncSettled = true; } catch (_) {} return 0; });
   } catch (_) { return Promise.resolve(0); }
 }
 
@@ -380,25 +454,42 @@ export function partnerMatchBasis(p, q, cond) {
 
 /* v167 — 프로필 심사 중(서류·경력 검증 · 보험 가입 준비 중) 선생님은 예약·결제를 막고 상담만 받는다.
    확정 원칙: 심사 중에는 예약·결제 차단, 상담만 가능. 검증·보험 완료로 오인되는 문구를 쓰지 않는다. */
-export const isPartnerReviewing = (p) => !p || p.status === '프로필 심사 중';
-/* 선생님 카드·상세 공통 신뢰 표기 — v209: 심사 완료·보험 계약 전에는 완료형 대신 정직한 미래형('면허 확인 후 공개')으로,
-   승인 완료 선생님이 생기면 완료형('면허 검증 · 배상책임보험 가입')으로 전환된다 */
-export const partnerVerifyLabel = (p) => (isPartnerReviewing(p) ? '면허 확인 후 공개' : '면허 검증 · 배상책임보험 가입');
-/* v209 — 홈 3칸 신뢰 카드 문구를 상태 연동: 실지원 0명·보험 견적 전(모두 프로필 심사 중)에는
-   '면허 확인 후 공개' · '보험 가입 후 활동' 미래형, 승인 완료 선생님이 생기면 '면허 검증 완료' · '보험 가입 완료' 완료형 */
+/* v217 — 예약 개방(bookable) 단일 기준.
+   승인 선생님이 있어도 ①서버가 예약 개방을 명시(bookable) ②보험 계약 활성(POLICY.insuranceActive)
+   ③면허 확인(licenseVerified) ④보험 확인(insuranceCovered) 이 모두 참일 때만 예약·결제가 열린다.
+   하나라도 아니면 '프로필 심사 중'(미래형)으로 취급해 예약·결제를 잠근다. */
+export const isPartnerApproved = (p) => !!(p && p.approved === true);
+export const isPartnerBookable = (p) => !!(p && p.approved === true && p.bookable === true
+  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true
+  && p.status !== '프로필 심사 중');
+/* v167 정의(심사 중·미공개 자리)를 v217에서 확장: 예약 개방 조건을 하나라도 못 채우면 심사 중으로 본다 */
+export const isPartnerReviewing = (p) => !isPartnerBookable(p);
+/* 선생님 카드·상세 공통 신뢰 표기 — v217: 완료형은 면허 확인·보험 가입이 실제로 확인됐을 때만 */
+export const partnerVerifyLabel = (p) => {
+  if (isPartnerBookable(p)) return '면허 검증 · 배상책임보험 가입';
+  if (isPartnerApproved(p) && p.licenseVerified === true) return '면허 검증 완료 · 보험 가입 예정';
+  return '면허 확인 후 공개';
+};
+/* v209 → v217 — 홈 3칸 신뢰 칩: 면허는 승인 선생님의 licenseVerified, 보험은 POLICY.insuranceActive 와 선생님별 insuranceCovered 로 분리.
+   보험이 미계약(insuranceActive=false)이면 승인 선생님이 있어도 '보험 가입 후 활동'(가입 예정) 미래형을 유지한다. */
 export const trustItems = () => {
-  const ok = hasBookablePartner();
+  const licenseOk = PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true);
+  const insuranceOk = POLICY.insuranceActive === true && PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true && p.insuranceCovered === true);
   return [
-    { id: 'license', icon: 'badge-check', title: ok ? '면허 검증 완료' : '면허 확인 후 공개', chip: ok ? '면허 검증 완료' : '면허 확인 후', sub: ok ? '국가면허 확인' : '국가면허·경력 확인' },
-    { id: 'insurance', icon: 'shield', title: ok ? '보험 가입 완료' : '보험 가입 후 활동', chip: ok ? '보험 가입 완료' : '보험 가입 후', sub: ok ? '회사 일괄 가입' : '배상책임보험' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 검증 완료' : '면허 확인 후 공개', chip: licenseOk ? '면허 검증 완료' : '면허 확인 후', sub: licenseOk ? '국가면허 확인' : '국가면허·경력 확인' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 후 활동', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 후', sub: insuranceOk ? '회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용' },
     { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '40분 무료 평가' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
-export const partnerNextLabel = (p) => (isPartnerReviewing(p) ? '프로필 심사 중 · 상담 문의 가능' : '예약 요청 가능');
-/* v168 · 활동 중 선생님이 1명도 없으면(모두 프로필 심사 중) 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
+export const partnerNextLabel = (p) => {
+  if (isPartnerBookable(p)) return '예약 요청 가능';
+  if (isPartnerApproved(p)) return '예약 준비 중 · 상담 문의 가능';
+  return '프로필 심사 중 · 상담 문의 가능';
+};
+/* v168 · 예약 가능한 선생님이 1명도 없으면 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
-export const hasBookablePartner = () => PARTNERS.some((p) => !isPartnerReviewing(p));
+export const hasBookablePartner = () => PARTNERS.some(isPartnerBookable);
 export const regionSubOf = (r) => {
   if (!r) return '';
   if (r.status !== 'open') return r.sub || '';

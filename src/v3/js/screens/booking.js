@@ -1,5 +1,5 @@
 import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, holidayNameOf, monthCalendarHTML } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -217,6 +217,12 @@ function ctaHTML(ctx) {
 /* v167 — 심사 중 선생님은 예약·결제 차단 · 상담만 가능 (직접 URL #/booking/A 로 들어와도 막힌다)
    v214 — 죽은 달력·시간칩을 통째로 렌더하던 화면을 깔끔한 상담 전환 화면 1장으로 바꾼다(예약 가능으로 읽히는 UI 0건) */
 function blockedHTML(p, ctx) {
+  /* v217 — 예약 개방 가드: 승인 선생님이어도 보험 계약(활동 시작 전 적용)·면허 확인 전에는 예약·결제를 열지 않는다 */
+  const approvedPending = isPartnerApproved(p);
+  const badge = approvedPending ? '예약 준비 중' : p.status;
+  const body = approvedPending
+    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
+    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -224,9 +230,9 @@ function blockedHTML(p, ctx) {
   </div>
   <div class="pad" style="padding-top:8px">
     <section class="card consult-turn214" id="bookingBlocked" role="note">
-      <span class="badge consult-turn-badge214">${escA(p.status)}</span>
+      <span class="badge consult-turn-badge214">${escA(badge)}</span>
       <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
-      <p>프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화 문의로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.</p>
+      <p>${body}</p>
       <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
       <button class="btn line" type="button" data-act="consult">전화 문의 남기기</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
@@ -238,7 +244,7 @@ function blockedHTML(p, ctx) {
 export function html(ctx) {
   const b = ctx.state.booking;
   const consentOk = consentReady(ctx);
-  if (isPartnerReviewing(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
+  if (!isPartnerBookable(partnerOf(b.partnerId))) return blockedHTML(partnerOf(b.partnerId), ctx);
   /* v163 · 지난·휴무·마감(공휴일 포함)으로 바뀐 날짜가 남아 있으면 비운다(초안 복원·자정 경과 포함) */
   if (b.step === 1 && b.dateIso && dateStateOf(b.partnerId, b.dateIso).disabled) { b.dateIso = ''; b.time = null; }
   const p = partnerOf(b.partnerId);
@@ -386,10 +392,10 @@ function submitEval(ctx, b) {
   const p = partnerOf(b.partnerId);
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'eval', passName: '첫 방문 평가',
-    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300),
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 1000),
     localNo, source: 'web',
   };
   return api.intakeBooking(payload).then((d) => {
@@ -435,9 +441,9 @@ function submitPay(ctx, b) {
   return pay.PAY.createOrder({
     orderId, passId: plan.passId, amount, kind: 'booking',
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
-    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 300), localNo: orderId,
+    dateIso: b.dateIso, time: b.time, note: `${(b.memo || '').trim()}${b.safe && b.safe.recordShare ? ' [일지·사진 공유 동의]' : ''}${b.safe && b.safe.observe ? ' [실시간 참관 희망]' : ''}`.trim().slice(0, 1000), localNo: orderId,
   }).then((resp) => {
     const oid = String((resp && resp.orderId) || orderId);
     const amt = Number(resp && resp.amount) || amount;
@@ -478,10 +484,10 @@ function submitPass(ctx, b) {
   ctx.rerender();
   const payload = {
     name: b.name.trim().slice(0, 40), phone: digits(b.phone),
-    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 200),
+    region: b.addr.trim().slice(0, 80), symptoms: `${(b.symptoms || []).join(', ')} ${(b.memo || '').trim()}`.trim().slice(0, 1000),
     wishTime: `${b.dateIso} ${b.time}`.trim(),
     passId: 'pass', passName: `${p.name} 사용`,
-    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 300),
+    dateIso: b.dateIso, time: b.time, note: (b.memo || '').trim().slice(0, 1000),
     localNo, source: 'web',
   };
   return api.intakeBooking(payload).then((d) => {
@@ -519,7 +525,7 @@ export function mount(el, ctx) {
   const b = ctx.state.booking;
   const p0 = partnerOf(b.partnerId);
   /* v167 — 심사 중 선생님: 예약·결제 제출 경로 전체를 막고 상담으로 보낸다 */
-  if (isPartnerReviewing(p0)) {
+  if (!isPartnerBookable(p0)) {
     ctx.state._bookingResumeSubmit = false;
     ctx.setFixed('');
     el.addEventListener('click', (e) => {
@@ -782,12 +788,14 @@ export function mount(el, ctx) {
     }
   });
 
-  // 2단계 입력값 동기화
+  // 2단계 입력값 동기화 — v217 입력할 때마다 초안을 저장해 새로고침·웹뷰 복귀에도 값이 남는다
   el.addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'inName') { b.name = t.value; }
     else if (t.id === 'inPhone') { b.phone = fmtPhone(t.value); t.value = b.phone; }
     else if (t.id === 'inAddr') { b.addr = t.value; }
     else if (t.id === 'inMemo') { b.memo = t.value; }
+    else return;
+    saveDraft();
   });
 }

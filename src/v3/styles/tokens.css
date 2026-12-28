@@ -272,3 +272,19 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   v217 — 디자인 감사 반영 토큰 한 벌(4px 간격 · 타이포 8단 · 브랜드 파랑 600+ · 히어로 잉크 패널)
+   · --blue-d(#1B64DA) 주 CTA 색상은 그대로 유지한다.
+   ========================================================================== */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px; --sp-9: 48px;
+  --t-cap: .75rem; --t-meta: .8125rem; --t-body: .9375rem; --t-body-lg: 1rem;
+  --t-title-s: 1.125rem; --t-title: 1.25rem; --t-h2: 1.5rem; --t-h1: 1.6875rem;
+  --blue-700: #1552B8; --blue-600: #1B64DA; --blue-500: #2B76EC; --blue-400: #3182F6;
+  --on-brand: #FFFFFF; --on-brand-sub: #E6F0FF; --on-brand-warn: #FFE9E2;
+  --brand-grad: linear-gradient(135deg, #1552B8 0%, #1B64DA 100%);
+  --hero-ink: #0E1B33; --hero-ink-sub: #DCE9FF;
+  --r-chip: 999px;
+  --cta-h: 52px; --cta-h-sm: 44px; --cta-radius: 16px;
+}

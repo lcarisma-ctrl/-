@@ -336,6 +336,9 @@ export function mount(el, ctx) {
       }
       if (t.id === 'inqName' || t.id === 'inqPhone') syncSubmitState207();
     }
+    /* v217 — 입력할 때마다 초안 저장: 새로고침·웹뷰 복귀에도 이름·번호·본문이 유지된다 */
+    c._draftSavedAt = Date.now();
+    ctx.save();
   });
   el.addEventListener('change', (e) => {
     if (e.target.id === 'inqTime') c.time = e.target.value;
@@ -355,6 +358,9 @@ export function mount(el, ctx) {
       const defc207 = reqDef207(e.target.id);
       if (defc207) paintField207(defc207);
     }
+    /* v217 — 선택 항목 변경도 초안 저장 */
+    c._draftSavedAt = Date.now();
+    ctx.save();
   });
   /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
      질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
@@ -573,12 +579,15 @@ export function mount(el, ctx) {
     if (proxyConsent) {
       c.proxyConsent = !c.proxyConsent;
       proxyConsent.setAttribute('aria-pressed', String(c.proxyConsent));
+      ctx.save();
       return;
     }
     const agree = e.target.closest('#inqAgree');
     if (agree) {
       c.agree = !c.agree;
       agree.setAttribute('aria-pressed', String(c.agree));
+      c._draftSavedAt = Date.now();
+      ctx.save();
       return;
     }
     /* v197 — 민감정보(선택) 별도 동의 체크 */
@@ -587,6 +596,7 @@ export function mount(el, ctx) {
       c.sensitiveConsent = !c.sensitiveConsent;
       sensConsent.setAttribute('aria-pressed', String(c.sensitiveConsent));
       try { window.__ttSensitive197 = { required: sensitiveFilled197(), consent: !!c.sensitiveConsent }; } catch (_) {}
+      ctx.save();
       return;
     }
     if (e.target.closest('#inqSubmit')) {
@@ -643,8 +653,8 @@ export function mount(el, ctx) {
       const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
-        region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 200), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
-        passId: 'consult', passName: '전화 문의', field: c.type.slice(0, 80), note: bodyText.slice(0, 300),
+        region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 1000), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
+        passId: 'consult', passName: '전화 문의', field: c.type.slice(0, 80), note: bodyText.slice(0, 1000),
         localNo: '', source: 'consult',
       };
       ctx.state._inqBusy = true;
@@ -664,6 +674,7 @@ export function mount(el, ctx) {
         syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');
+        else if (code === 'text_too_long') ctx.toast('문의 내용이 너무 길어요. 조금 줄여서 다시 보내 주세요');
         else if (code === 'invalid_phone') ctx.toast('휴대폰 번호를 다시 확인해 주세요');
         else if (code === 'name_required') ctx.toast('이름을 2자 이상 입력해 주세요');
         else ctx.toast('문의를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요');
