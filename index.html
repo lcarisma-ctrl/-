@@ -2631,7 +2631,8 @@ function partnerFromApprovedServer(r) {
   const license = cleanPartnerText(r.license, 20) || '물리치료사';
   const fieldRaw = cleanPartnerText(r.field, 40);
   const field = livePartnerFieldOf(fieldRaw);
-  const fieldLabel = fieldRaw ? (cleanPartnerText(fieldRaw.split(/[,/]/)[0], 24) || condLabelOf(field)) : condLabelOf(field);
+  /* v217 — 화면 표시도 표준 taxonomy 대표 카테고리로 통일(지원서 원문 '정형·통증'은 검색 앵커로만 남긴다). 예전엔 '·'로 잘려 '정형'이 됐다 */
+  const fieldLabel = field;
   const areas = livePartnerAreasOf(r);
   const days = livePartnerDaysOf(r);
   const verifiedIn = (r.verified && typeof r.verified === 'object') ? r.verified : {};
@@ -2644,7 +2645,7 @@ function partnerFromApprovedServer(r) {
   const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
   const kw = [];
   const addKw = (s) => { const t = cleanPartnerText(s, 30); if (t && kw.length < 40 && !kw.includes(t)) kw.push(t); };
-  [fieldLabel, field, license, cleanPartnerText(r.intro, 160)].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
+  [fieldLabel, field, fieldRaw, license, cleanPartnerText(r.intro, 160)].forEach((s) => String(s || '').split(/[\s,·/]+/).forEach(addKw));
   CONDS.forEach((c) => { if (c.id === field || c.label === fieldLabel) addKw(c.id); });
   /* v217 — 표준 분야 taxonomy 별 검색 앵커(무릎수술·허리디스크·회전근개 등 환자 검색어가 승인 선생님에게도 닿게) */
   (FIELD_SEARCH_KEYWORDS[field] || []).forEach(addKw);
