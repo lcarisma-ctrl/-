@@ -1,0 +1,71 @@
+/* ==========================================================================
+   똑똑쌤 v219 — 초미니멀 홈 다이어트 · 상담 선택 항목 기본 접힘 고정 · 가독성
+   원칙: 첫 뷰포트 = 지역 → '재활 선생님이 집으로 와요' → 보조 2문장 → 주 CTA 1개 → 안심 1줄
+         본문 15px 하한 · 행간 1.55 · 작은 고지/안내문은 기본 접힘(details)
+   ========================================================================== */
+
+/* 6) 게이트(A안 유지) — 한 줄 안내: 일산동구·파주 · 집으로 오는 재활 · 첫 40분 무료 평가 */
+.gate-oneline219 { margin: var(--sp-3) 0 0; font-size: var(--fs-15); font-weight: var(--fw-sb); line-height: 1.55; color: var(--cap); letter-spacing: -.01em; word-break: keep-all; }
+@media (min-width: 960px) { .gate-oneline219 { font-size: var(--fs-16); } }
+@media (max-height: 640px) { .gate-oneline219 { margin-top: var(--sp-2); } }
+
+/* 1) 상담 — '더 알려주실 내용(선택)' 은 어떤 경로로 들어와도 기본 접힘.
+      닫힌 details 내용은 display:none 으로 DOM 높이 0 (open === false 와 함께 이중 고정) */
+.inq-more209:not([open]) > .inq-more-body209 { display: none; }
+.inq-more209 > summary:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; border-radius: 16px; }
+
+/* 2) 홈 첫 화면 3초 룰 — 핵심 1문장 + 짧은 보조(최대 2문장) + 주 CTA 1개 + 안심 1줄 */
+.hello { padding: var(--sp-3) var(--pad) 0; }
+.hello h1 { font-size: var(--fs-28); line-height: 1.28; letter-spacing: -.035em; color: var(--navy); }
+.hello .hello-sub219 { margin: var(--sp-2) 0 0; font-size: var(--fs-15); line-height: 1.55; color: var(--sub); font-weight: var(--fw-r); word-break: keep-all; }
+.hello-cta { margin-top: var(--sp-4); }
+.hello-cta .btn.hello-main209 { min-height: var(--cta-h-lg); background: var(--blue-d); font-size: var(--fs-16); font-weight: var(--fw-eb); border-radius: var(--r-btn); }
+.hello-cta .btn.hello-main209:active { background: var(--blue-hover); }
+.trust-line214 { margin: var(--sp-3) var(--pad) 0; }
+.hero-carousel { margin-top: var(--sp-4); }
+.home-head { padding-top: calc(12px + var(--sat)); }
+
+/* 3) 가독성 — 본문 텍스트 15px 하한(캡션·라벨 제외) · 행간 1.55 */
+.tool span { font-size: var(--fs-15); line-height: 1.55; }
+.tool .go { font-size: var(--fs-13); }
+.step p { font-size: var(--fs-15); line-height: 1.55; color: var(--sub); }
+.review-empty p { font-size: var(--fs-15); line-height: 1.55; }
+.reco-review215 .rr-t small { font-size: var(--fs-15); line-height: 1.55; }
+.home-sub209 { font-size: var(--fs-15); line-height: 1.55; color: var(--sub); }
+.price-card > p { font-size: var(--fs-15); line-height: 1.55; }
+.price-rule198 p { font-size: var(--fs-13); line-height: 1.55; }
+.sec-head p { line-height: 1.55; }
+.sl-safety { font-size: var(--fs-13); line-height: 1.55; }
+
+/* 4) 홈 섹션 정리 — FAQ·비교표 한 섹션 · 작은 고지/안내문 기본 접힘(details) */
+.sec > .home-more214 + .home-more214 { margin-top: var(--sp-2); }
+.price-rule-more219 { margin-top: var(--sp-3); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.10); overflow: hidden; }
+.price-rule-more219 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--tap); padding: 0 14px; font-size: var(--fs-15); font-weight: var(--fw-sb); color: #E6F0FF; }
+.price-rule-more219 > summary::-webkit-details-marker { display: none; }
+.price-rule-more219 > summary span { font-size: var(--fs-15); font-weight: var(--fw-eb); color: #fff; }
+.price-rule-more219[open] > summary span { font-size: 0; }
+.price-rule-more219[open] > summary span::after { content: '−'; font-size: var(--fs-15); }
+.price-rule-more219 .price-rule198 { margin: 0; border: 0; border-top: 1px solid rgba(255,255,255,.22); border-radius: 0; background: transparent; }
+.price-rule-more219:not([open]) > .price-rule198 { display: none; }
+.legal-more219 { margin-top: var(--sp-8); border-top: 1px solid var(--line); }
+.legal-more219 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: var(--sp-2) 0; font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--cap); }
+.legal-more219 > summary::-webkit-details-marker { display: none; }
+.legal-more219 > summary::after { content: '펼치기 +'; margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); }
+.legal-more219[open] > summary::after { content: '접기 −'; }
+.legal-more219 > summary small { font-weight: var(--fw-r); color: var(--cap); }
+.legal-more219 .legal { margin-top: 0; padding-top: var(--sp-2); border-top: 0; }
+.legal-more219:not([open]) > .legal { display: none; }
+.legal-more219 .legal a { min-height: var(--tap); }
+
+/* 5) 데스크톱 좌측 소개 패널 — 핵심 헤드라인 + 2줄 요약 + 3칸 신뢰만 */
+@media (min-width: 960px) {
+  .stage__copy { width: 420px; margin-right: 56px; }
+  .stage__copy .stage__title { margin-top: 40px; font-size: 2.5rem; line-height: 1.24; }
+  .stage__copy .stage__lead { margin-top: 16px; font-size: var(--fs-16); line-height: 1.55; }
+  .stage__trust { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; }
+  .stage__trust li { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3); border-radius: var(--r-md); background: rgba(255,255,255,.72); border: 1px solid var(--line); }
+  .stage__trust b { font-size: var(--fs-15); font-weight: var(--fw-eb); color: var(--ink); letter-spacing: var(--tr-snug); word-break: keep-all; }
+  .stage__trust span { font-size: var(--fs-13); color: var(--cap); line-height: 1.45; word-break: keep-all; }
+  .stage__copy .stage__foot { margin-top: 20px; }
+  .stage__copy .stage__foot a { color: var(--blue-d); font-weight: var(--fw-eb); text-decoration: underline; }
+}

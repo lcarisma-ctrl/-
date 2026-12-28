@@ -113,7 +113,7 @@ export function html(ctx, id) {
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
         ${row('방문 지역', detailRegionText(reviewing))}
-        ${row('가능한 요일', `${daysLabel(p.days)}요일`)}
+        ${row('가능한 요일', placeholder ? '희망 요일 상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
         ${row('첫 방문 평가', '무료 · 40분 (휴대폰 번호 기준 1회)')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}

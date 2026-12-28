@@ -183,11 +183,12 @@ export function html(ctx) {
         <p class="err" id="errInqPhone">휴대폰 번호를 정확히 입력해 주세요</p></div>
       ${proxyFields}
       <details class="inq-more209" id="inqMore209"${moreOpen209 ? ' open' : ''}>
-        <summary id="inqMoreSummary209">
+        <!-- v219 — 선택 항목은 어떤 경로로 들어와도 기본 접힘: summary aria-expanded 를 실제 open 상태와 맞춘다 -->
+        <summary id="inqMoreSummary209" aria-expanded="${moreOpen209 ? 'true' : 'false'}" aria-controls="inqMoreBody209">
           <span class="im-t">더 알려주실 내용 (선택)</span>
           <small class="im-s">문의 내용·수술·진단 정보 — 안 적어도 돼요</small>
         </summary>
-        <div class="inq-more-body209">
+        <div class="inq-more-body209" id="inqMoreBody209">
           <div class="inq-types" role="group" aria-label="문의 유형">${typeChips}</div>
           <div class="field" id="fInqTime"><label for="inqTime">통화 희망 시간 (선택)</label>
             <select id="inqTime">${timeOpts}</select></div>
@@ -287,9 +288,15 @@ export function mount(el, ctx) {
     d.addEventListener('toggle', sync);
   });
 
-  /* v209 — 추가 정보(선택) 아코디언: 사용자가 펼침/접힘을 바꾸면 상태에 저장해 다시 그려도 유지 */
+  /* v209 — 추가 정보(선택) 아코디언: 사용자가 펼침/접힘을 바꾸면 이 화면 안에서는 유지한다.
+     v219 — 저장(localStorage)에는 남기지 않고 화면에 들어올 때마다 닫힌 상태로 시작한다(새로고침·재진입에도 기본 접힘) */
   const moreD209 = el.querySelector('#inqMore209');
-  if (moreD209) moreD209.addEventListener('toggle', () => { c._moreOpen209 = !!moreD209.open; ctx.save(); });
+  const moreS209 = el.querySelector('#inqMoreSummary209');
+  if (moreD209) moreD209.addEventListener('toggle', () => {
+    c._moreOpen209 = !!moreD209.open;
+    if (moreS209) moreS209.setAttribute('aria-expanded', moreD209.open ? 'true' : 'false');
+    ctx.save();
+  });
 
   /* v197 — 민감정보 3항목(수술·진단 종류 / 시기 / 의사 주의사항) 중 하나라도 입력되면 동의 버튼을 필수(*)로 표시 */
   const sensitiveFilled197 = () => {

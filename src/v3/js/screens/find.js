@@ -190,9 +190,12 @@ function resultParts(ctx) {
       + secondaryBlock;
   }
 
-  const countHTML = secondary.length
-    ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
-    : `선생님 <b>${list.length}명</b>${verifiedAny ? '' : ' · 확인 중'}`;
+  /* v219 — 확인된 선생님이 0명이면 명수를 세어 보여주지 않고 '심사 중인 선생님 예시'로 정직하게 표기 */
+  const countHTML = !verifiedAny
+    ? '심사 중인 선생님 예시'
+    : (secondary.length
+      ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
+      : `선생님 <b>${list.length}명</b>`);
   const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
   return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
 }

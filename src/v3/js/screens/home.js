@@ -74,29 +74,28 @@ export function html(ctx) {
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 4개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
-  /* v169 · 홈 히어로 홍보 캐러셀 3장 — 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
-  const heroCta = bookable ? '무료 평가 요청하기' : '상담 신청하기';
   /* v169 · 홈 히어로 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활). 문구는 현재(v168) 기준, data-act·CTA는 예약 가능 여부에 따라 자동 분기 */
+  /* v219 — 슬라이드 안내 속 CTA 문장 제거: 첫 화면 주 CTA 1개만 남긴다(카드 자체는 누를 수 있음) */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 정하세요.',
-      cta: heroCta, aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담 신청하기',
+      aria: bookable ? '첫 방문 40분 무료 평가 요청하기' : '상담 신청하기',
       act: bookable ? 'book' : 'consult', plan: 'eval',
     },
     {
       img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
       badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어가요',
-      desc: '병원 잘 가기 어려우셨죠<br>퇴근 후나 주말에 집으로 방문해요',
-      cta: '어깨·허리 선생님 보기', aria: '어깨·허리 통증 — 관련 선생님 찾기',
+      desc: '퇴근 후나 주말에 집으로 방문해요.',
+      aria: '어깨·허리 통증 — 관련 선생님 찾기',
       act: 'quickfind', findCond: ORTHO_COND, findQ: '',
     },
     {
       img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
       badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
-      desc: '퇴원 후 집에서 이어지는 정형외과·어깨·무릎 재활<br>선생님이 1:1로 지도해요',
-      cta: '수술 후 재활 선생님 보기', aria: '수술 후 재활 — 관련 선생님 찾기',
+      desc: '퇴원 후 집에서 이어지는 무릎·어깨 재활을 1:1로 지도해요.',
+      aria: '수술 후 재활 — 관련 선생님 찾기',
       act: 'quickfind', findCond: ORTHO_COND, findQ: '무릎수술',
     },
   ];
@@ -126,16 +125,17 @@ export function html(ctx) {
 
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = reg.id === 'all' ? '일산동구·파주' : reg.short;
+  /* v219 — 첫 화면 3초 룰: 핵심 1문장 + 짧은 보조 최대 2문장(정직 표기 유지) */
   const subCopy = bookable
-    ? '면허를 검증한 선생님이 집으로 방문해요. 첫 방문 평가는 40분 무료로 시작하세요.'
-    : '선생님 확인이 끝나면 집으로 방문해요. 지금은 무료 평가 상담만 받아요.';
-  /* v214 — 심사 중 안내는 첫 화면에서 한 번만(문구 반복 축소) */
-  const reviewNotice214 = !bookable
-    ? '<p class="hello-review214" id="homeReviewNotice214">지금은 선생님 확인 중이에요. 예약·결제 전에 <b>무료 평가 상담</b>만 받아요.</p>'
-    : '';
+    ? '면허를 확인한 선생님이 집으로 방문해요. 첫 방문 40분 무료 평가로 시작하세요.'
+    : '선생님 확인이 끝나면 집으로 방문해요. 지금은 첫 방문 40분 무료 평가 상담만 받아요.';
+  const helloSub219 = bookable
+    ? '면허를 확인한 선생님이 집으로 방문해요. 첫 방문 40분 무료 평가로 시작하세요.'
+    : '면허를 확인한 선생님이 집으로 방문할 예정이에요. 지금은 첫 방문 40분 무료 평가 상담만 받아요.';
 
   /* v203 — 게스트 첫 화면: 히어로·첫 행동(상담·찾기·빠른 찾기 칩)·신뢰 바를 맨 위에 두고
-     로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소) */
+     로그인 안내 카드(.login-banner)는 홍보 캐러셀 아래로 옮긴다(첫인상 가림 해소)
+     v219 — 첫 뷰포트: 지역 → '재활 선생님이 집으로 와요' → 보조 2문장 → 주 CTA 1개 → 안심 1줄 */
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -146,14 +146,12 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v214 — 첫 뷰포트 1목적: 핵심 가치 + 주 CTA 1개('무료 평가 상담') + 신뢰 칩 1줄 + 심사 중 안내 1회 -->
+  <!-- v219 — 첫 뷰포트 1목적: 핵심 1문장 + 보조 2문장 + 주 CTA 1개('무료 평가 상담') + 안심 1줄 -->
   <div class="hello">
-    <h1>병원 밖에서도,<br>재활은 <em>계속</em>되어야 하니까요</h1>
-    <p class="hello-value209">첫 방문 40분 무료 평가</p>
-    ${reviewNotice214}
+    <h1>재활 선생님이<br>집으로 와요</h1>
+    <p class="hello-sub219" id="homeSub219">${helloSub219}</p>
     <div class="hello-cta">
       <button class="btn hello-main209" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
-      <button class="btn line hello-sub209" type="button" data-act="find">선생님 둘러보기</button>
     </div>
   </div>
 
@@ -170,7 +168,6 @@ export function html(ctx) {
           <span class="badge coral">${s.badge}</span>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
-          <span class="cap-go">${s.cta} <span aria-hidden="true">→</span></span>
         </span>
       </button>`).join('')}
     </div>
@@ -201,17 +198,17 @@ export function html(ctx) {
         <button class="tool a" type="button" data-act="tool" data-kind="fall">
           <span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span>
           <b>낙상 위험<br>체크</b>
-          <span>5개 질문으로<br>위험도를 확인해요</span>
+          <span>5개 질문으로 위험도를 확인해요</span>
           <span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
         </button>
         <button class="tool b" type="button" data-act="tool" data-kind="chair">
           <span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span>
           <b>30초 의자<br>일어나기</b>
-          <span>하지 근력을<br>직접 재봐요</span>
+          <span>일어나는 횟수를 직접 세요</span>
           <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
         </button>
       </div>
-      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">시작 전 통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
+      <p class="sl-safety" id="homeToolSafety" style="margin:8px 2px 0">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
     </div>
 
     ${bookable ? `<div class="sec">
@@ -236,9 +233,9 @@ export function html(ctx) {
     <div class="sec">
       <div class="sec-head"><div><h3>이렇게 시작해요</h3><p class="home-sub209">${subCopy}</p></div></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 신청하기'}</b><p>${bookable ? '선생님과 날짜만 고르면 끝. 궁금한 점은 카카오 채널이나 전화로 먼저 물어보세요. 예약이 확정되면 선생님과 채팅할 수 있어요.' : '카카오톡이나 전화로 남겨 주시면, 확인되는 대로 예약을 안내해 드려요.'}</p></div></div>
-        <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형과 집 안 동선을 살펴보고, 목표를 함께 정해요.</p></div></div>
-        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남아 가족과 나눌 수 있어요. 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
+        <div class="step"><span class="n">1</span><div><b>${bookable ? '무료 평가 요청' : '상담 신청하기'}</b><p>${bookable ? '선생님과 날짜를 고르면 돼요.' : '카카오톡이나 전화로 남겨 주시면 확인 후 예약을 안내해요.'}</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
       </div>
     </div>
 
@@ -250,7 +247,8 @@ export function html(ctx) {
     : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올라와요.</p></div>'}
     </div>
 
-    <div class="sec" id="homeFaq">
+    <!-- v219 — 질문(FAQ)과 비교표를 한 섹션으로 묶어 게스트 홈 섹션 7개 상한 유지 · 모두 기본 접힘 -->
+    <div class="sec" id="homeMore">
       <details class="home-more214" id="homeFaqMore214">
         <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
         <div class="home-faq">
@@ -258,10 +256,7 @@ export function html(ctx) {
         </div>
         <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
       </details>
-    </div>
-
-    <div class="sec">
-      <details class="home-more214">
+      <details class="home-more214" id="homeCompare214">
         <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
         <div class="cmp-card">
           <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
@@ -290,20 +285,28 @@ export function html(ctx) {
           </button>
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
-        <div class="price-rule198" id="homeRules198">
-          <p id="homePointRule198"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
-          <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
-        </div>
+        <!-- v219 — 작은 안내문은 기본 접힘(details) -->
+        <details class="price-rule-more219" id="homePriceRules219">
+          <summary>포인트 · 유효기간 안내 <span aria-hidden="true">+</span></summary>
+          <div class="price-rule198" id="homeRules198">
+            <p id="homePointRule198"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
+            <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
+          </div>
+        </details>
       </div>
     </div>
 
-    <div class="legal">
-      <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담 탭에서 남겨 주세요.</p>
-      <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
-      <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
-      <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-    </div>
+    <!-- v219 — 작은 고지·사업자 정보는 기본 접힘(details) -->
+    <details class="legal-more219" id="homeLegal219">
+      <summary>안내 · 사업자 정보 <small>의료기관 아님 · 문의처</small></summary>
+      <div class="legal">
+        <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담 탭에서 남겨 주세요.</p>
+        <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
+        <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
+        <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
+        <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
+      </div>
+    </details>
   </div>`;
 }
 

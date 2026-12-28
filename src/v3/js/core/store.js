@@ -181,7 +181,7 @@ export function saveV3State(state) {
       evalUsed: !!state.evalUsed,
       chat: state.chat,
       tools: state.tools,
-      consult: state.consult,
+      consult: state.consult ? (() => { const c = JSON.parse(JSON.stringify(state.consult || {})); delete c._moreOpen209; return c; })() : state.consult,
       regionNotice: state.regionNotice || [],
       profile: state.profile || {},
       addresses: state.addresses || [],

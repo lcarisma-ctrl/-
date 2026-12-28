@@ -589,6 +589,8 @@ function render() {
     /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담 탭 진입은 접힌 상태) */
     if (state._consultKeepForm) state._consultKeepForm = false;
     else if (state.consult && state.consult._formOpen211 != null) { state.consult._formOpen211 = null; ctx.save(); }
+    /* v219 — '더 알려주실 내용(선택)'(#inqMore209)은 어떤 경로로 들어와도 기본 접힘(재진입·새로고침 포함) */
+    if (state.consult && state.consult._moreOpen209 != null) { state.consult._moreOpen209 = null; ctx.save(); }
     /* v191 — 검색어 맥락(contextQ)은 상세의 '상담 문의하기'로 들어온 1회만 유지한다 */
     if (state._consultKeepQ) state._consultKeepQ = false;
     else if (state.consult && state.consult.contextQ) { state.consult.contextQ = ''; ctx.save(); }
@@ -728,6 +730,8 @@ function loadSaved() {
     if (s.chat && Array.isArray(s.chat.messages)) state.chat = { messages: s.chat.messages };
     if (s.tools) state.tools = Object.assign(state.tools, s.tools);
     if (s.consult) state.consult = Object.assign(state.consult, s.consult);
+    /* v219 — 예전(v218 이하) 저장값에 남은 _moreOpen209 를 지워 선택 항목은 항상 접힌 상태로 시작한다 */
+    if (state.consult) state.consult._moreOpen209 = null;
     if (Array.isArray(s.regionNotice)) state.regionNotice = s.regionNotice;
     if (s.profileName) state.profileName = s.profileName;
     if (s.profile && typeof s.profile === 'object') state.profile = Object.assign(state.profile, s.profile);
@@ -963,7 +967,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v218',
+  version: 'v219',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
