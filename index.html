@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v224">
+  <meta name="app-version" content="v225">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -3029,6 +3029,372 @@ html[data-font-scale="lg"] .hero-card .cap h2 { font-size: var(--fs-18); }
 html[data-font-scale="lg"] .hello.hello224 h1 { font-size: var(--fs-24); }
 html[data-font-scale="lg"] .fmain223 { padding: 16px 2px 16px 16px; gap: 12px; }
 html[data-font-scale="lg"] .detail-head214.detail-head223 { padding: var(--sp-4); gap: var(--sp-3); }
+
+/* ==========================================================================
+   똑똑쌤 v225 — 매거진 탐색(문토 구조) × 헬스케어 신뢰(임상 슬레이트)
+   근거: work/planning-panel-v225/01·02·03 (02 §0-2 정합표 최우선)
+   · 홈 A안: 히어로(340) → 분야 6타일(3×2 라인 아이콘) → peek 캐러셀(4:3 · 1 / 3 배지) → 딥네이비 가격 카드
+   · 찾기: 밑줄 탭(전체 + CONDS 6) · S0 정직 카드 · 예시 2장(탭별 1장) · 필터 바텀시트(S1+)
+   · 상세: 3상태 CTA(합류하면 알려받기 / 예약 오픈 소식 받기 / 이 선생님으로 예약하기)
+   금지: tokens.css 수정 / 설명문 600 / 블루 분산 / 카드 내 쿠폰·배지 반복
+   ========================================================================== */
+
+/* 0) v225 토큰 (추가만) ---------------------------------------------------- */
+:root {
+  --warm-line225: #EBE5D8;
+  --edge225: #E4E8EE;
+  --edge225-strong: #D6DCE5;
+  --warm-shadow225: 0 14px 30px -24px rgba(120, 95, 50, .22), 0 1px 2px rgba(20, 33, 61, .04);
+  --slate-1: #EFF3F9; --slate-2: #E4EBF5; --slate-ink: #1B3A62;
+  --sage-1: #EEF3F0; --sage-2: #E0EAE4; --sage-ink: #1D4438;
+  --panel225: #0F1F3D; --panel-line225: rgba(255, 255, 255, .14);
+  --panel-sub225: #C9D8EE; --panel-cap225: #A9C7F5; --panel-free225: #A7E8CF; --panel-icon225: #DCE9FF;
+  --warm-chip225: #FBF8F1;
+  --shadow-card225: 0 1px 2px rgba(20, 33, 61, .04), 0 10px 24px -18px rgba(20, 33, 61, .16);
+  --shadow-raise225: 0 2px 4px rgba(20, 33, 61, .05), 0 18px 40px -24px rgba(20, 33, 61, .24);
+  --shadow-sheet225: 0 -18px 48px -20px rgba(15, 31, 61, .32);
+  --fw-display225: 800;
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms;
+  --ease-out225: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 1) 홈 히어로 트림 (.hello225) ------------------------------------------- */
+.hello.hello225 {
+  padding: 20px 20px 18px;
+  background: var(--warm-0);
+  border: 1px solid var(--warm-line225);
+  box-shadow: var(--warm-shadow225);
+}
+.hello.hello225 p.coupon-chip224 { margin-bottom: 12px; }
+.hello.hello225 h1 {
+  font-size: var(--fs-28); line-height: 1.24; letter-spacing: -.04em;
+  font-weight: var(--fw-display225); color: var(--navy);
+}
+.hello.hello225 .hello-sub224 { margin-top: 10px; line-height: 1.55; }
+.hello.hello225 .hello-cta { margin-top: 16px; }
+.hello.hello225 .trust-line214 {
+  display: grid; grid-template-columns: repeat(2, auto); justify-content: start;
+  gap: 4px 14px; margin-top: 12px;
+}
+.hello.hello225 .trust-count225 {
+  grid-column: 1 / -1; justify-self: start;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
+  background: none; border: 0; color: var(--blue-d);
+  font-size: var(--fs-13); font-weight: var(--fw-eb); letter-spacing: var(--tr-body);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+html[data-font-scale="lg"] .hello.hello225 .trust-line214 { grid-template-columns: 1fr; }
+html[data-font-scale="lg"] .hello.hello225 h1 { font-size: var(--fs-24); }
+
+/* 2) 매거진 peek 캐러셀 (.peek225) ---------------------------------------- */
+.peek225 { margin: 12px 0 0; padding-left: var(--pad); }
+.peek225-track {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: 0;
+  -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+  padding: 2px 0 6px; scrollbar-width: none;
+}
+.peek225-track::-webkit-scrollbar { display: none; }
+.peek225-card {
+  flex: 0 0 clamp(268px, 85.5vw, 332px); min-width: 0; display: block;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  background: var(--gray-0); border: 1px solid var(--edge225); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card225); overflow: hidden;
+  text-align: left; color: var(--ink); padding: 0; cursor: pointer;
+  transition: transform 90ms var(--ease-out225);
+}
+.peek225-card:active { transform: scale(.995); }
+.peek225-card:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+.peek225-media { position: relative; display: block; overflow: hidden; background: #E9E5DD; }
+.peek225-media img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 32%;
+  filter: saturate(.94) contrast(1.02);
+  transition: transform 240ms var(--ease-out225);
+}
+.peek225-card:active .peek225-media img { transform: scale(1.015); }
+.peek225-count {
+  position: absolute; right: 12px; bottom: 12px; height: 24px; padding: 0 9px;
+  display: inline-flex; align-items: center; border-radius: var(--r-pill);
+  background: rgba(15, 31, 61, .78); color: #fff;
+  font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: saturate(1.1) blur(8px); backdrop-filter: saturate(1.1) blur(8px);
+}
+.peek225-cap { display: block; padding: 12px 16px 14px; }
+.peek-badge225 {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; margin-bottom: 4px;
+  border-radius: var(--r-pill); background: var(--coral-tint); color: var(--coral-ink);
+  font-size: var(--fs-12); font-weight: var(--fw-sb); line-height: 1;
+}
+.peek225-cap h2 {
+  font-size: var(--fs-18); line-height: 1.32; font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug); color: var(--ink); word-break: keep-all;
+}
+.peek225-cap p { margin-top: 4px; font-size: var(--fs-14); line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.peek-more225 {
+  display: inline-block; margin-top: 6px;
+  font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--blue-d); letter-spacing: var(--tr-body);
+}
+.peek225-sr { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+
+/* 3) 3×2 라인 아이콘 카테고리 (.cat225) ----------------------------------- */
+.cat225 { margin-top: 32px; }
+.cat225-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cat225-head h3 {
+  font-size: var(--fs-18); line-height: 1.32; font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug); color: var(--ink);
+}
+.cat225-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cat225-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 92px; padding: 12px 6px 10px; border-radius: var(--r-md);
+  background: var(--gray-0); border: 1px solid var(--edge225); color: var(--ink); text-align: center;
+  box-shadow: var(--shadow-card225);
+  transition: background var(--dur-1) linear, border-color var(--dur-1) linear, transform 90ms var(--ease-out225);
+}
+.cat225-tile svg { width: 26px; height: 26px; color: var(--navy); flex: none; stroke-width: 1.5; }
+.cat225-tile span {
+  font-size: var(--fs-13); line-height: 1.3; letter-spacing: var(--tr-body);
+  font-weight: var(--fw-sb); word-break: keep-all;
+}
+.cat225-tile:active { transform: scale(.985); background: var(--gray-1); }
+@media (hover: hover) { .cat225-tile:hover { border-color: #CBD9EE; } }
+.cat225-tile:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+
+/* 4) 밑줄 탭 (.tabline225) ------------------------------------------------ */
+.tabline225 {
+  display: flex; align-items: stretch; gap: 24px; height: 48px;
+  padding: 0 var(--pad); border-bottom: 1px solid var(--line);
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabline225::-webkit-scrollbar { display: none; }
+.tabline225-btn {
+  position: relative; flex: none; display: inline-flex; align-items: center; height: 48px; padding: 0 2px;
+  font-size: var(--fs-16); font-weight: var(--fw-sb); letter-spacing: var(--tr-snug);
+  color: var(--cap); white-space: nowrap; background: none;
+  transition: color var(--dur-1) linear;
+}
+.tabline225-btn[aria-current="true"],
+.tabline225-btn[aria-selected="true"] { color: var(--navy); font-weight: var(--fw-eb); }
+.tabline225-btn::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px;
+  background: var(--blue-d); transform: scaleX(0); transform-origin: center;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.tabline225-btn[aria-current="true"]::after,
+.tabline225-btn[aria-selected="true"]::after { transform: scaleX(1); }
+.tabline225-btn:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -4px; border-radius: 8px; }
+
+/* 5) 필터 바텀시트 (.fs225) — 기존 .sheet-wrap 구조 위에 ------------------- */
+.sheet-wrap.fs225 .sheet-dim { background: rgba(15, 31, 61, .44); }
+.sheet.fs225 {
+  border-radius: 24px 24px 0 0; max-height: 88dvh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-sheet225);
+}
+.sheet.fs225 .sheet-head { display: none; }
+.sheet.fs225 .sheet-body { padding: 0; display: flex; flex-direction: column; overflow: hidden; flex: 1 1 auto; min-height: 0; }
+.fs225-head {
+  flex: none; height: 56px; display: grid; grid-template-columns: 72px 1fr 44px; align-items: center;
+  padding: 0 8px 0 16px;
+}
+.fs225-reset {
+  justify-self: start; min-height: 44px; padding: 0 4px;
+  font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--blue-d);
+}
+.fs225-reset.is-off { visibility: hidden; pointer-events: none; }
+.fs225-title {
+  text-align: center; font-size: var(--fs-18); font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug); color: var(--ink);
+}
+.fs225-close { justify-self: end; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); }
+.fs225-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 20px 16px; scrollbar-width: none; }
+.fs225-body::-webkit-scrollbar { display: none; }
+.fs225-group { margin-top: 18px; }
+.fs225-group:first-child { margin-top: 8px; }
+.fs225-group > h4 {
+  margin: 0 0 10px; font-size: var(--fs-15); font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug); color: var(--ink);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.fs225-group > h4 small { font-size: var(--fs-12); font-weight: var(--fw-r); color: var(--cap); }
+.fs225-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fs225-sub { margin: 10px 0 6px; font-size: var(--fs-13); font-weight: var(--fw-r); color: var(--sub); }
+.fs225-cap { margin-top: 8px; font-size: var(--fs-13); line-height: 1.45; color: var(--sub); }
+.fs225-link { min-height: 32px; padding: 0 2px; font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--blue-d); text-decoration: underline; text-underline-offset: 2px; }
+.fopt225 {
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--edge225-strong); background: var(--gray-0);
+  font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub);
+  transition: background var(--dur-1) linear, border-color var(--dur-1) linear, color var(--dur-1) linear;
+}
+.fopt225[aria-pressed="true"] { background: var(--blue-bg); border-color: var(--blue-d); color: var(--blue-d); font-weight: var(--fw-eb); }
+.fopt225:disabled { opacity: .42; cursor: default; }
+.fopt225:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+.fs225-foot {
+  flex: none; border-top: 1px solid var(--line); background: var(--gray-0);
+  padding: 12px 20px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+.fs225-foot .btn { width: 100%; min-height: 52px; border-radius: 16px; font-size: var(--fs-16); font-weight: var(--fw-eb); }
+
+/* 6) 임상 슬레이트 모노그램 (.m225) --------------------------------------- */
+.m225 {
+  background: linear-gradient(160deg, var(--slate-1) 0%, var(--slate-2) 100%);
+  border: 1px solid rgba(20, 33, 61, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 1px 2px rgba(20, 33, 61, .05);
+  color: var(--slate-ink);
+  font-weight: var(--fw-display225); letter-spacing: .03em;
+}
+.m225--ot {
+  background: linear-gradient(160deg, var(--sage-1) 0%, var(--sage-2) 100%);
+  border-color: rgba(29, 68, 56, .14); color: var(--sage-ink);
+}
+.m225--photo { position: relative; box-shadow: none; }
+.m225--photo .mimg223 { object-position: 50% 24%; }
+
+/* 7) 찾기 — 결과 헤더 · S0 정직 카드 · 6단위 카드 --------------------------- */
+/* v225 — 찾기 화면은 .pad 가 검색/목록 2곳으로 나뉜다: 하단 여백은 목록 pad 한 곳에만 */
+.screen[data-screen="find"] .pad { padding-bottom: 0; }
+.screen[data-screen="find"] .pad.find-pad-list225 { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+.find-tools225 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; }
+.find-count225 { font-size: var(--fs-14); line-height: 1.45; font-weight: var(--fw-sb); color: var(--sub); }
+.find-count225 b { color: var(--navy); font-weight: var(--fw-eb); font-variant-numeric: tabular-nums; }
+.find-honest225 {
+  background: var(--gray-0); border: 1px solid var(--edge225); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card225); padding: 18px 18px 16px; margin: 4px 0 14px;
+}
+.find-honest225 h3 { font-size: var(--fs-16); line-height: 1.35; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); }
+.find-honest225 p { margin-top: 6px; font-size: var(--fs-14); line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.find-honest225 .btn { width: 100%; min-height: 48px; margin-top: 12px; }
+.find-example-head225 { margin: 4px 0 10px; font-size: var(--fs-13); line-height: 1.45; color: var(--cap); }
+.filter-btn225 { position: relative; }
+.fbtn-badge225 {
+  position: absolute; top: 4px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 999px;
+  background: var(--blue-d); color: #fff; font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1;
+  box-shadow: 0 0 0 2px var(--gray-1);
+}
+.qlink225 {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 2px;
+  font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub);
+  text-decoration: underline; text-underline-offset: 3px; text-align: left;
+}
+.qlink225 svg { flex: none; color: var(--cap); }
+.find-notice225 { font-size: var(--fs-13); line-height: 1.5; }
+.af-reset225 { margin-left: auto; }
+
+.fcard225 {
+  background: var(--gray-0); border: 1px solid var(--edge225); border-radius: var(--r-md);
+  box-shadow: var(--shadow-card225);
+}
+.fcard225:not(.is-bookable) { grid-template-columns: minmax(0, 1fr); }
+.fcard225:not(.is-bookable) .fmain223 { padding-right: 18px; }
+.fcard225:active { background: var(--gray-1); }
+.fcard225 .fintro223, .fcard225 .fintro225 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-weight: var(--fw-r); line-height: 1.55;
+}
+.fcard225 .farea223, .fcard225 .farea225 { font-weight: var(--fw-r); }
+.ffield225 { font-size: var(--fs-14); line-height: 1.45; font-weight: var(--fw-sb); letter-spacing: var(--tr-body); color: var(--navy); }
+.fbadge223.is-example,
+.badge223.is-example { background: var(--gray-2); color: var(--sub); }
+.fcard225 .fbadge223.is-wait,
+.detail-head225 .badge223.is-wait { background: var(--warn-bg); color: var(--warn-ink); }
+
+/* 8) 가격 카드 딥네이비 · 헤어라인 행 · 조용한 링크 -------------------------- */
+.home-price220 .price-card {
+  background: var(--panel225); color: #fff; border-radius: var(--r-hero);
+  padding: 24px 22px; box-shadow: var(--shadow-raise225);
+}
+.home-price220 .price-card h3 { color: #fff; font-size: var(--fs-18); line-height: 1.32; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); }
+.home-price220 .price-meta225 { margin-top: 6px; font-size: var(--fs-13); line-height: 1.45; font-weight: var(--fw-r); color: var(--panel-sub225); }
+.home-price220 .price-policy { color: var(--panel-cap225); font-size: var(--fs-13); }
+.home-price220 .price-prehint225 { margin: 4px 0 0; font-size: var(--fs-12); line-height: 1.45; font-weight: var(--fw-r); color: var(--panel-cap225); }
+.home-price220 .price-row {
+  padding: 12px 0; border-top: 1px solid var(--panel-line225); border-radius: 0;
+  background: none; border-left: 0; border-right: 0; border-bottom: 0;
+  transition: background var(--dur-1) linear;
+}
+.home-price220 .price-row:first-child { border-top: 0; }
+.home-price220 .price-row:active { background: rgba(255, 255, 255, .06); border-radius: 12px; box-shadow: 0 0 0 8px rgba(255, 255, 255, .06); }
+.price-row .l b { font-size: var(--fs-15); font-weight: var(--fw-eb); }
+.price-row .l span { font-size: var(--fs-13); font-weight: var(--fw-r); color: var(--panel-sub225); }
+.price-row .r b { font-size: var(--fs-18); font-weight: var(--fw-display225); letter-spacing: -.02em; }
+.price-row[data-plan="eval"] .r b { color: var(--panel-free225); }
+.price-row .r span { font-size: var(--fs-12); font-weight: var(--fw-r); color: var(--panel-cap225); }
+.home-price220 .price-rule-more219 summary { color: var(--panel-cap225); }
+.home-price220 .price-rule-more219 .price-rule198 p { color: var(--panel-sub225); }
+
+.quiet-links223 { margin-top: 20px; justify-content: center; gap: 0 4px; }
+.qlink223 { font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.qsep223 { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #B8C2D0; font-size: 0; overflow: hidden; text-indent: -999px; }
+
+.login-strip225 {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding: 6px 12px 6px 14px;
+  background: var(--gray-0); border: 1px solid var(--edge225); border-radius: var(--r-sm);
+  font-size: var(--fs-13); line-height: 1.45; color: var(--sub);
+}
+.login-strip225 span { min-width: 0; }
+.login-strip-btn225 { flex: none; width: auto; min-height: 44px; padding: 0 12px; font-size: var(--fs-13); }
+
+.faq-compare-body225 { margin-top: 12px; }
+.faq-compare-body225 .cmp-card { margin-top: 16px; }
+.home-legal-note225 {
+  margin: 20px 0 0; font-size: var(--fs-12); line-height: 1.45; font-weight: var(--fw-r);
+  color: var(--cap); letter-spacing: var(--tr-body);
+}
+
+/* 9) 상세 — 3상태 · 타입 위계·파랑 예산 ------------------------------------ */
+.detail-head223.detail-head225 h2 { font-size: var(--fs-24); line-height: 1.25; font-weight: var(--fw-display225); letter-spacing: -.03em; }
+.detail-example-note225 { margin: 10px var(--pad) 0; font-size: var(--fs-13); line-height: 1.5; color: var(--cap); word-break: keep-all; }
+#detailStatLine225 { display: flex; }
+.avail-box214 .ab-ok214 b { color: var(--positive-ink); }
+.avail-box214 .ab-wait214 b { color: var(--warn-ink); }
+.detail-coupon222 {
+  background: var(--warm-chip225); border: 1px solid var(--warm-line225); color: var(--ink); font-weight: var(--fw-r);
+}
+.detail-coupon222 svg { color: var(--blue-d); }
+.detail-coupon222 b { color: var(--blue-d); font-weight: var(--fw-eb); }
+.why-review summary { color: var(--ink); font-weight: var(--fw-eb); }
+.why-review summary::after { color: var(--blue-d); }
+.consult-link222 { border-color: var(--edge225-strong); color: var(--ink); }
+.consult-link222 svg { color: var(--blue-d); }
+.consult-link222:active { background: var(--gray-2); }
+.detail-cta .start-btn222 { padding: 0 12px; }
+.detail-bar209 .detail-cta .start-btn222 { min-height: 52px; }
+html[data-font-scale="lg"] .stat-line214 span { white-space: normal; }
+
+/* 10) 게이트 — 로그인 없이 둘러보기 승격 ------------------------------------ */
+.gate-browse225 {
+  display: flex; align-items: center; justify-content: center; align-self: stretch;
+  min-height: 44px; margin: 14px auto 0; padding: 0 12px;
+  font-size: var(--fs-15); font-weight: var(--fw-eb); letter-spacing: var(--tr-body);
+  color: var(--blue-d); text-decoration: underline; text-underline-offset: 4px;
+}
+.gate-links.gate-links225 { margin-top: 2px; }
+.gate-links.gate-links225 button { font-size: var(--fs-13); }
+
+/* 11) PC 스테이지 — 웜 뉴트럴 배경 ---------------------------------------- */
+@media (min-width: 960px) {
+  .stage {
+    background:
+      radial-gradient(900px 600px at 10% 0%, #FBF7EE 0%, rgba(251, 247, 238, 0) 60%),
+      radial-gradient(800px 520px at 96% 100%, #F1EEE7 0%, rgba(241, 238, 231, 0) 58%),
+      #F3F2EE;
+  }
+  .stage__title em { color: var(--blue-d); }
+}
+
+/* 12) 좁은 화면·'아주 크게' 방어 ------------------------------------------ */
+@media (max-width: 359px) {
+  .cat225-tile { padding: 10px 4px 8px; gap: 6px; min-height: 96px; }
+  .peek225-cap { padding: 12px 14px 14px; }
+  .home-price220 .price-card { padding: 22px 18px; }
+}
+html[data-font-scale="lg"] .peek225-cap { padding: 12px 14px 14px; }
+html[data-font-scale="lg"] .cat225-tile { min-height: 104px; padding: 12px 4px 10px; }
+html[data-font-scale="lg"] .price-row .r { max-width: 54%; }
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -3077,18 +3443,18 @@ html[data-font-scale="lg"] .detail-head214.detail-head223 { padding: var(--sp-4)
     <div class="gate-inner">
       <div class="gate-main">
         <img class="gate-house" src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" fetchpriority="high" draggable="false">
-        <h1 class="gate-h1" id="gateTitle">오늘도 집에서,<br>건강하게 시작해요</h1>
-        <!-- v219 — 게이트 A안 유지: 지역·서비스·무료 평가를 한 줄로 알아보게 -->
-        <p class="gate-oneline219">일산동구·파주 · 집으로 오는 재활 · 첫 40분 무료 평가</p>
+        <h1 class="gate-h1" id="gateTitle">집에서 하는 재활,<br>선생님이 찾아옵니다</h1>
+        <!-- v219 — 게이트 A안 유지: 지역·서비스·상태를 한 줄로 알아보게(v225 — 면허 확인 후 활동) -->
+        <p class="gate-oneline219">일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동</p>
         <div class="gate-cta">
           <div class="gate-kk-wrap">
             <button class="btn kk gate-btn" type="button" data-gate="kakao"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작하기</button>
-            <span class="gate-badge">3초면 OK</span>
           </div>
           <button class="btn line gate-btn" type="button" data-gate="phone">휴대폰 번호로 시작하기</button>
         </div>
-        <nav class="gate-links" aria-label="더 알아보기">
-          <button type="button" data-gate="browse">둘러보기</button><span aria-hidden="true">|</span>
+        <!-- v225 — 탐색 입구 승격: '로그인 없이 둘러보기' 44px 독립 링크 행 · 보조 링크는 13px 한 줄 -->
+        <button class="gate-browse225" type="button" data-gate="browse" aria-label="로그인 없이 둘러보기 — 선생님과 가격을 먼저 볼 수 있어요">로그인 없이 둘러보기</button>
+        <nav class="gate-links gate-links225" aria-label="더 알아보기">
           <button type="button" data-gate="teacherLogin">선생님 로그인</button><span aria-hidden="true">|</span>
           <button type="button" data-gate="teacherApply">선생님 지원</button>
         </nav>
@@ -3136,7 +3502,7 @@ html[data-font-scale="lg"] .detail-head214.detail-head223 { padding: var(--sp-4)
     <aside class="stage__copy" aria-label="앱 소개">
       <div class="stage__brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>
       <h1 class="stage__title">원하는 선생님을<br><em>직접</em> 고르세요</h1>
-      <p class="stage__lead">프로필 심사 중인 선생님이에요.<br>예약·결제가 열리면 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.</p>
+      <p class="stage__lead">집으로 오는 재활, 원하는 선생님을 직접 고르세요.<br>예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.</p>
       <ul class="stage__trust" aria-label="신뢰 기준">
         <li><b>면허 확인 후</b><span>국가면허·경력 확인</span></li>
         <li><b>보험 가입 후</b><span>활동 시작 전 적용</span></li>
@@ -3372,21 +3738,26 @@ const REGIONS = [
 ];
 
 // 파트너 슬롯 — 실제 선생님 프로필이 아니라 동일 톤 심사 후 공개될 자리입니다(실명·후기 지어내지 않음).
+/* v225 — 시드 4개(A~D)는 실제 선생님이 아니라 형식만 보여 주는 '예시'다(example:true).
+   S0(지원·승인 0명)에서만 목록에 남고, 승인 선생님이 1명이라도 생기면(S1+) 목록에서 사라진다.
+   카운트·정렬·예약 가능 판정은 승인 선생님(approved:true && example!==true)만 센다. */
 const PARTNERS = [
   {
     id: 'A', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
     tags: ['보행 훈련', '균형', '일상 동작'],
     /* v176 — 추천 검색어(무릎·어깨 등)가 0건이 되지 않도록 분야·증상 키워드를 함께 검색한다 */
     keywords: ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'blue',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
     id: 'B', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
@@ -3394,29 +3765,31 @@ const PARTNERS = [
     /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
     /* v191 — 정형외과 검색 동의어 사전(SEARCH_SYNONYMS)이 잇는 '신체 부위·분야' 앵커 */
     keywords: ['무릎', '어깨', '허리', '목', '척추', '발목', '발', '손목', '팔', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
   },
   {
     id: 'C', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
     tags: ['낙상 예방', '하지 근력', '자세 교정'],
     keywords: ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절', '하지'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'mint',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
     id: 'D', name: '작업치료사 선생님', shortName: '작업치료사 선생님',
+    example: true,
     license: '작업치료사',
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
     tags: ['일상 동작', '상지 기능', '인지 운동'],
     keywords: ['작업치료', '일상생활', '일상동작', '상지', '어깨', '손', '팔', '인지', '운동'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'blue',
     gender: '남성', career: '5–9년', times: ['오후'],
   },
@@ -3719,34 +4092,57 @@ function partnerMatchBasis(p, q, cond) {
    승인 선생님이 있어도 ①서버가 예약 개방을 명시(bookable) ②보험 계약 활성(POLICY.insuranceActive)
    ③면허 확인(licenseVerified) ④보험 확인(insuranceCovered) 이 모두 참일 때만 예약·결제가 열린다.
    하나라도 아니면 '프로필 심사 중'(미래형)으로 취급해 예약·결제를 잠근다. */
-const isPartnerApproved = (p) => !!(p && p.approved === true);
-const isPartnerBookable = (p) => !!(p && p.approved === true && p.bookable === true
-  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true
-  && p.status !== '프로필 심사 중');
+const isPartnerApproved = (p) => !!(p && p.approved === true && p.example !== true);
+/* v225 — 예시 프로필(시드 A~D). 실제 선생님이 아니므로 예약·결제·찜 대상이 아니다 */
+const isExamplePartner = (p) => !!(p && p.example === true);
+const EXAMPLE_PARTNERS = PARTNERS.filter((p) => p.example === true);
+/* v225 — 승인된 실선생님만 센다(예시 시드와 섞어 세던 버그 수정) */
+const realPartners = () => PARTNERS.filter((p) => p.approved === true && p.example !== true);
+const isPartnerBookable = (p) => !!(p && p.approved === true && p.example !== true && p.bookable === true
+  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true);
 /* v167 정의(심사 중·미공개 자리)를 v217에서 확장: 예약 개방 조건을 하나라도 못 채우면 심사 중으로 본다 */
 const isPartnerReviewing = (p) => !isPartnerBookable(p);
+/* v225 — 공급 상태 단일 소스(S0~S3): 홈·찾기·상세·관리·상담 문구·버튼이 모두 여기서 파생한다.
+   S0_PRELAUNCH 지원·승인 0명 · S1_WAITING 승인 1명+ 보험 전 · S2_LIVE 예약 가능 1명+ · S3_SCALE 예약 가능 8명+ */
+const SUPPLY_STATE = { S0: 'S0_PRELAUNCH', S1: 'S1_WAITING', S2: 'S2_LIVE', S3: 'S3_SCALE' };
+function supplyState() {
+  const real = realPartners();
+  const bookable = real.filter(isPartnerBookable);
+  if (bookable.length >= 8) return SUPPLY_STATE.S3;
+  if (bookable.length >= 1) return SUPPLY_STATE.S2;
+  if (real.length >= 1) return SUPPLY_STATE.S1;
+  return SUPPLY_STATE.S0;
+}
+/* 선생님 카드·상세 공통 상태 배지 — 예시 / 확인 완료 · 예약 준비 중 / 예약 가능 (고객 화면에서 '심사' 단어를 쓰지 않는다) */
+const partnerBadgeOf = (p) => {
+  if (isPartnerBookable(p)) return '예약 가능';
+  if (isPartnerApproved(p)) return '확인 완료 · 예약 준비 중';
+  return '예시';
+};
 /* 선생님 카드·상세 공통 신뢰 표기 — v217: 완료형은 면허 확인·보험 가입이 실제로 확인됐을 때만 */
 const partnerVerifyLabel = (p) => {
   if (isPartnerBookable(p)) return '면허 검증 · 배상책임보험 가입';
   if (isPartnerApproved(p) && p.licenseVerified === true) return '면허 검증 완료 · 보험 가입 예정';
-  return '면허 확인 후 공개';
+  if (isPartnerApproved(p)) return '면허 확인 완료 · 보험 가입 예정';
+  return '예시 프로필';
 };
 /* v209 → v217 — 홈 3칸 신뢰 칩: 면허는 승인 선생님의 licenseVerified, 보험은 POLICY.insuranceActive 와 선생님별 insuranceCovered 로 분리.
    보험이 미계약(insuranceActive=false)이면 승인 선생님이 있어도 '보험 가입 후 활동'(가입 예정) 미래형을 유지한다. */
 const trustItems = () => {
-  const licenseOk = PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true);
-  const insuranceOk = POLICY.insuranceActive === true && PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true && p.insuranceCovered === true);
+  const real = realPartners();
+  const licenseOk = real.some((p) => p.licenseVerified === true);
+  const insuranceOk = POLICY.insuranceActive === true && real.some((p) => p.licenseVerified === true && p.insuranceCovered === true);
   return [
-    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 검증 완료' : '면허 확인 후 공개', chip: licenseOk ? '면허 검증 완료' : '면허 확인 후', sub: licenseOk ? '국가면허 확인' : '국가면허·경력 확인' },
-    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 후 활동', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 후', sub: insuranceOk ? '회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용' },
-    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '40분 무료 평가' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '방문 24시간 전까지 전액 환불' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
 const partnerNextLabel = (p) => {
   if (isPartnerBookable(p)) return '예약 요청 가능';
   if (isPartnerApproved(p)) return '예약 준비 중 · 상담 문의 가능';
-  return '프로필 심사 중 · 상담 문의 가능';
+  return '예시 · 상담 문의 가능';
 };
 /* v168 · 예약 가능한 선생님이 1명도 없으면 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
@@ -3763,14 +4159,14 @@ const regionPillOf = (r) => {
   return hasBookablePartner() ? (r.pill || `${r.label} 바로 예약`) : `${r.label} · 상담 가능`;
 };
 const REGION_SHEET_LEAD = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
+  ? '일산동구·파주에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
+  : '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
 const REGION_FAQ_ANSWER = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
+  ? '고양시 일산동구·파주시에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
+  : '고양시 일산동구·파주시에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
 const REGION_NOTICE_BODY = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
+  ? '일산동구·파주에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
+  : '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
 
 /* v167 — 게스트 정책 한 기준(둘러보기 게스트 · 미연결 카카오 · 완전 로그인)
    · 둘러보기/미연결 카카오: 홈·찾기·상세·상담 문의는 열림, 선생님 기록·예약 상태 새로고침은 로그인(또는 번호 연결) 후
@@ -4050,7 +4446,7 @@ const FAQ = [
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
   { cat: '이용방법', q: '가족·보호자가 어르신을 대신해 신청할 수 있나요?', a: '네. 자녀·배우자 등 가족·보호자가 어르신 대신 상담과 방문 신청을 남길 수 있어요. 상담 탭의 상담 신청에서 ‘가족이 대신 신청’을 켜면 보호자 정보와 방문 대상자 정보를 나눠 적고, 방문 대상자 본인의 동의를 받았거나 의사표시가 어려운 경우 법정대리인·보호자로서 신청함을 확인해 주세요. 대리 신청도 진단·처방을 대신하지 않는 방문 운동·회복 관리 상담이에요.' },
   { cat: '이용방법', q: '방문 운동 때 가족·보호자가 함께 있어도 되나요?', a: '네. 방문 운동 때 가족·보호자 동석이 가능해요. 함께 계실 때는 운동 공간 2m를 비워 두고, 어르신 상태를 함께 알려 주시면 도움이 돼요. 동석을 원하시면 문의 내용에 미리 적어 주시면 선생님이 방문 전에 확인해요.' },
-  { cat: '이용방법', q: '방문 당일 선생님 신원은 어떻게 확인하나요?', a: '방문하는 선생님은 앱의 선생님 소개 화면에서 프로필 사진·실명·국가면허(물리치료사·작업치료사) 배지와 경력 검증 표시를 확인할 수 있어요. 프로필 심사가 끝난 선생님만 방문해요. 앱에 표시된 신원과 다른 사람이면 문을 열지 말고 카카오 채널이나 상담 탭으로 알려 주세요.' },
+  { cat: '이용방법', q: '방문 당일 선생님 신원은 어떻게 확인하나요?', a: '방문하는 선생님은 앱의 선생님 소개 화면에서 프로필 사진·실명·국가면허(물리치료사·작업치료사) 배지와 경력 검증 표시를 확인할 수 있어요. 확인을 마친 선생님만 방문해요. 앱에 표시된 신원과 다른 사람이면 문을 열지 말고 카카오 채널이나 상담 탭으로 알려 주세요.' },
   { cat: '이용방법', q: '가족 리포트는 어떻게 받고 철회하나요?', a: '방문 후 선생님이 남긴 방문 운동 일지와 자가 측정 기록을 보호자 리포트로 정리해 가족에게 공유할 수 있어요. 마이 탭의 ‘가족과 기록 공유’에서 공유 대상(본인·보호자·본인·보호자 함께)을 골라 요약을 복사해 보내면 되고, 보내지 않거나 공유를 그만두면 언제든 철회돼요. 공유한 요약은 30일 뒤 만료돼요.' },
 ];
 
@@ -4181,10 +4577,10 @@ const NOTICES = [
   { pin: true, date: '2026.12.27', title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, date: '2026.12.27', title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   /* v212 — 계약·심사 전에는 현재형으로 단정하지 않는다: 결제는 심사 완료 후 오픈 예정(미래형) */
-  { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
+  { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 예약이 열리면 이용할 수 있어요', body: '지금은 상담만 받고 있어요. 선생님이 합류하고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
   { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 이용권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
-  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
+  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
 
 /* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */
@@ -4237,7 +4633,7 @@ function partnerIntroLine223(p) {
   return FIELD_INTRO223[f] || '집으로 방문해 1:1 재활 운동을 함께해요';
 }
 
-return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, livePartnerFieldOf, FIELD_SEARCH_KEYWORDS, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerApproved, isPartnerBookable, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, detailGuideFor, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS, monogramOf, avatarHtml, FIELD_INTRO223, partnerIntroLine223 };
+return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, livePartnerFieldOf, FIELD_SEARCH_KEYWORDS, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerApproved, isExamplePartner, EXAMPLE_PARTNERS, realPartners, isPartnerBookable, isPartnerReviewing, SUPPLY_STATE, supplyState, partnerBadgeOf, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, detailGuideFor, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS, monogramOf, avatarHtml, FIELD_INTRO223, partnerIntroLine223 };
 })());
 
 __def('core/api', (function() {
@@ -6203,7 +6599,7 @@ return { runIntro, gateSkipped, showGate, resetGateSkip, hideGate, maybeShowGate
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA, CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -6303,6 +6699,8 @@ function openSheet(title, html) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
     pushSheetHistory();
   }
+  /* v225 — 필터 시트 전용 변형(.fs225)은 이전 시트에서 남기지 않는다 */
+  try { wrap.classList.remove('fs225'); const se = wrap.querySelector('.sheet'); if (se) se.classList.remove('fs225'); } catch (_) {}
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
   bodyEl.scrollTop = 0;
@@ -6366,16 +6764,17 @@ function openRegion(ctx) {
   }));
 }
 
-/* ---------- 오픈 알림 신청 ---------- */
+/* ---------- 오픈 알림 신청 (지역 오픈 전 · source region-notice) ---------- */
 function openNotify(ctx, regionName) {
   let agreed = false;
-  openSheet(`${regionName} 오픈 알림 신청`,
-    `<p class="sheet-lead">${regionName}는 아직 예약 오픈 전이에요. 휴대폰 번호를 남겨 주시면 예약이 열리는 즉시 가장 먼저 알려드릴게요. 남긴 번호는 대표님 문의함으로 전달되고 이 기기에도 저장돼요.</p>`
+  openSheet(`${regionName} 소식이 생기면 알려드릴게요`,
+    `<p class="sheet-lead">${regionName}는 아직 준비 중이에요. 예약이 열리면 휴대폰으로 가장 먼저 알려드려요.</p>`
     + '<div class="field" id="fNotify"><label for="inNotify">휴대폰 번호</label>'
-    + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     /* v173 — 오픈 알림 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="notifySubmit">오픈 알림 신청하기</button>');
+    + '<button class="btn" type="button" id="notifySubmit">알림 받기</button>');
   bodyEl.querySelector('#notifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#notifyAgree').setAttribute('aria-pressed', String(agreed)); });
   bodyEl.querySelector('#notifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fNotify');
@@ -6396,30 +6795,94 @@ function openNotify(ctx, regionName) {
       wishTime: regionName, passId: 'consult', passName: '오픈 알림', field: '오픈 알림 신청', note: `${regionName} 오픈 알림 신청`, source: 'region-notice',
     }).then(() => {
       closeSheet();
-      ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+      ctx.toast(`${regionName} 소식이 생기면 가장 먼저 알려드릴게요`);
     }).catch(() => {
       closeSheet();
-      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
 }
 
-/* ---------- v222 — 선생님 선택 후 '이 선생님으로 시작하기' : 심사 중 정직 안내 + 예약 오픈 알림 ---------- */
+/* ---------- v225 — 합류·분야 소식 알림 시트 (source: supply-notice / cond-notice · 서버 변경 0, 기존 intakeBooking payload 재사용) ---------- */
+function openSupplyNotify(ctx, opts) {
+  const o = opts || {};
+  const source = o.source === 'cond-notice' ? 'cond-notice' : 'supply-notice';
+  const field = String(o.field || '전체 분야');
+  const region = String(o.region || '일산동구·파주');
+  const title = source === 'cond-notice' ? `${field} 선생님이 합류하면 알려드려요` : '합류하면 가장 먼저 알려드려요';
+  const lead = source === 'cond-notice'
+    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.`
+    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.';
+  const note = source === 'cond-notice' ? `${field} 선생님 합류 알림 신청` : `S0 합류 소식 신청 · ${field} · ${region}`;
+  let agreed = false;
+  openSheet(title,
+    `<p class="sheet-lead">${escHtml(lead)}</p>`
+    + `<p class="sheet-lead sheet-ctx225"><b>${escHtml(region)}</b> · ${escHtml(field)}</p>`
+    + '<div class="field" id="fSupplyNotify"><label for="inSupplyNotify">휴대폰 번호</label>'
+    + '<input id="inSupplyNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
+    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
+    + '<button class="btn" type="button" id="supplyNotifySubmit">소식 받기</button>'
+    + '<button class="btn line" type="button" id="supplyNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
+  bodyEl.querySelector('#supplyNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#supplyNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
+  bodyEl.querySelector('#supplyNotifySubmit').addEventListener('click', () => {
+    const wrapEl = bodyEl.querySelector('#fSupplyNotify');
+    const v = bodyEl.querySelector('#inSupplyNotify').value.trim();
+    const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
+    wrapEl.classList.toggle('invalid', !ok);
+    if (!ok) return;
+    if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
+    const phone = normPhone(v);
+    const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    list.unshift({ teacherId: '', teacherName: field, phone, source, field, region, at: new Date().toISOString() });
+    ctx.state.teacherNotice = list.slice(0, 20);
+    ctx.save();
+    const btn = bodyEl.querySelector('#supplyNotifySubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
+    api.intakeBooking({
+      name: '오픈 알림 신청', phone, region, symptoms: `[${source === 'cond-notice' ? field + ' 합류' : '합류 소식'}] ${field}`,
+      wishTime: field, passId: 'consult', passName: '합류 알림', field, note, source,
+    }).then(() => {
+      closeSheet();
+      ctx.toast('신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요');
+    }).catch(() => {
+      closeSheet();
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
+      ctx.rerender();
+    });
+  });
+  bodyEl.querySelector('#supplyNotifyConsult').addEventListener('click', () => {
+    closeSheet();
+    ctx.go('consult', { push: true });
+  });
+}
+
+/* ---------- v225 — 상세 알림 시트: 예시(S0 example-notice) · 확인 완료·예약 준비 중(S1 teacher-notice) ---------- */
 function openTeacherNotify(ctx, p) {
   const nm = (p && (p.shortName || p.name)) || '선생님';
-  const approved = !!(p && p.approved);
-  const lead = approved
-    ? `${escHtml(nm)}은 면허 확인을 마쳤어요. 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.`
-    : '면허·보험 확인 후 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.';
+  const approved = isPartnerApproved(p) || isPartnerBookable(p);
+  const example = !approved;
+  const source = example ? 'example-notice' : 'teacher-notice';
+  const title = example ? '합류하면 가장 먼저 알려드려요' : '예약이 열리면 알려드릴게요';
+  const lead = example
+    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.'
+    : `${escHtml(nm)} 확인을 마쳤어요. 보험 가입이 끝나 예약·결제가 열리면 휴대폰으로 가장 먼저 알려드려요.`;
+  const ctxLine = example
+    ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
+    : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
+  const submitLabel = example ? '소식 받기' : '예약 오픈 소식 받기';
+  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`;
+  const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
-  openSheet('예약 오픈 알림 신청',
+  openSheet(title,
     `<p class="sheet-lead">${lead}</p>`
-    + `<p class="sheet-lead" style="margin-top:6px"><b>${escHtml(nm)}</b> · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}</p>`
+    + `<p class="sheet-lead sheet-ctx225"><b>${ctxLine}</b></p>`
     + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
-    + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="tNotifySubmit">오픈 알림 신청하기</button>'
+    + `<button class="btn" type="button" id="tNotifySubmit">${submitLabel}</button>`
     + '<button class="btn line" type="button" id="tNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#tNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#tNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
   bodyEl.querySelector('#tNotifySubmit').addEventListener('click', () => {
@@ -6431,20 +6894,20 @@ function openTeacherNotify(ctx, p) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
-    list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, at: new Date().toISOString() });
+    list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, source, field: (p && p.fieldLabel) || '', recordType: source, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
     const btn = bodyEl.querySelector('#tNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
-      name: '예약 오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[예약 오픈 알림] ${nm}`,
-      wishTime: nm, passId: 'consult', passName: '예약 오픈 알림', field: (p && p.fieldLabel) || '예약 오픈 알림', note: `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`, source: 'teacher-notice',
+      name: '오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[${example ? '합류 알림' : '예약 오픈 알림'}] ${nm}`,
+      wishTime: nm, passId: 'consult', passName: example ? '합류 알림' : '예약 오픈 알림', field: (p && p.fieldLabel) || '오픈 알림 신청', note, source,
     }).then(() => {
       closeSheet();
-      ctx.toast(`${nm} 예약 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+      ctx.toast(okToast);
     }).catch(() => {
       closeSheet();
-      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
@@ -6457,37 +6920,89 @@ function openTeacherNotify(ctx, p) {
   });
 }
 
-/* ---------- 찾기 필터 ---------- */
+/* ---------- 찾기 필터 (v225 — 문토 f_06: 재설정 · 필터 · ✕ 헤더 / 지역·직종·분야·방문 시기 / 하단 결과 N명 보기) ---------- */
+function filterDraftCount(ctx, d, isS2plus) {
+  const cond = normalizeCond(d.cond);
+  let list = realPartners().slice();
+  if (d.region !== 'all') { const rl = ctx.region(d.region).label; list = list.filter((p) => p.areas.includes(rl)); }
+  if (cond !== '전체') list = list.filter((p) => (cond === ORTHO_COND ? isOrthoPartner(p) : (p.field === cond || p.fieldLabel === cond)));
+  if (d.license && d.license !== '전체') list = list.filter((p) => String(p.license || '').includes(d.license));
+  if (isS2plus && d.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(d.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
+  if (isS2plus && d.time !== '전체') list = list.filter((p) => (p.times || []).includes(d.time));
+  return list.length;
+}
+
 function openFilter(ctx) {
-  /* v182 — 필터는 시트 안의 임시값(draft)으로 고르고, '선생님 보기'를 눌러야 실제로 적용한다.
-     닫기·배경 탭으로 닫으면 고르던 값이 남지 않고, 화면에도 걸어 둔 필터를 요약 칩으로 보여 준다. */
   const f = ctx.state.find;
-  const draft = {};
-  Object.keys(FILTERS).forEach((k) => { draft[k] = f[k]; });
-  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 심사 완료 선생님이 생기기 전에는 필터에 보여주지 않는다 */
-  const anyVerified = PARTNERS.some((p) => !isPartnerReviewing(p));
-  const visKeys = Object.keys(FILTERS).filter((k) => anyVerified || (k !== 'gender' && k !== 'career'));
-  if (!anyVerified) { draft.gender = '전체'; draft.career = '전체'; }
-  const groups = visKeys.map((key) => `<div class="fgroup"><p class="flabel">${FILTERS[key].label}</p><div class="opts">`
-    + FILTERS[key].options.map((o) => `<button class="chip" type="button" data-fkey="${key}" data-fval="${o}" aria-pressed="${draft[key] === o}">${o}</button>`).join('')
-    + '</div></div>').join('');
-  openSheet('필터', groups + '<button class="btn" type="button" id="filterApply">선생님 보기</button>'
-    + '<button class="btn line" type="button" id="filterReset" style="margin-top:9px">필터 초기화</button>');
-  bodyEl.querySelectorAll('[data-fkey]').forEach((c) => c.addEventListener('click', () => {
-    draft[c.dataset.fkey] = c.dataset.fval;
-    bodyEl.querySelectorAll(`[data-fkey="${c.dataset.fkey}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+  if (!f.license) f.license = '전체';
+  const state = supplyState();
+  const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
+  const applied = () => JSON.stringify({ region: f.region, license: f.license, cond: normalizeCond(f.cond), day: f.day, time: f.time });
+  const draft = { region: f.region, license: f.license, cond: normalizeCond(f.cond), day: f.day, time: f.time };
+  const defaults = { region: 'all', license: '전체', cond: '전체', day: '전체', time: '전체' };
+  const opt = (key, val, label, dis) => `<button class="fopt225" type="button" data-fkey="${key}" data-fval="${escHtml(val)}" aria-pressed="${draft[key] === val}"${dis ? ' disabled aria-disabled="true"' : ''}>${escHtml(label)}</button>`;
+  const condOpts = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
+  const dis = !isS2plus ? ' disabled aria-disabled="true"' : '';
+
+  openSheet('필터',
+    '<div class="fs225-head">'
+    + `<button class="fs225-reset is-off" type="button" id="fsReset225">재설정</button>`
+    + '<b class="fs225-title" id="fsTitle225" aria-hidden="true">필터</b>'
+    + `<button class="fs225-close" type="button" id="fsClose225" aria-label="필터 닫기">${icon('close', { size: 22, stroke: 1.8 })}</button>`
+    + '</div>'
+    + '<div class="fs225-body" id="fsBody225">'
+    + '<div class="fs225-group"><h4>지역</h4><div class="fs225-opts" role="group" aria-label="지역 선택">'
+    + opt('region', 'all', '전체', '') + opt('region', 'ilsandong', '일산동구', '') + opt('region', 'paju', '파주', '')
+    + '</div><p class="fs225-cap">덕양구·일산서구는 준비 중이에요. <button class="fs225-link" type="button" id="fsRegionMore">오픈 알림 받기 ›</button></p></div>'
+    + '<div class="fs225-group"><h4>직종</h4><div class="fs225-opts" role="group" aria-label="직종 선택">'
+    + opt('license', '전체', '전체', '') + opt('license', '물리치료사', '물리치료사', '') + opt('license', '작업치료사', '작업치료사', '')
+    + '</div><p class="fs225-cap">둘 다 국가면허를 가진 선생님이에요</p></div>'
+    + '<div class="fs225-group"><h4>전문 분야</h4><div class="fs225-opts" role="group" aria-label="전문 분야 선택">'
+    + condOpts.map((c) => opt('cond', c.id, c.label, '')).join('')
+    + '</div></div>'
+    + `<div class="fs225-group${isS2plus ? '' : ' is-locked'}" id="fsVisitGroup225"><h4>방문 가능 시기 <small>${isS2plus ? '선생님이 가능한 요일만 보여요' : '예약이 열리면 고를 수 있어요'}</small></h4>`
+    + `<p class="fs225-sub">가능 요일</p><div class="fs225-opts" role="group" aria-label="가능 요일">${FILTERS.day.options.map((o) => opt('day', o, o, dis)).join('')}</div>`
+    + `<p class="fs225-sub">시간대</p><div class="fs225-opts" role="group" aria-label="시간대">${FILTERS.time.options.map((o) => opt('time', o, o, dis)).join('')}</div>`
+    + (isS2plus ? '' : '<p class="fs225-cap">보험 가입·예약 오픈 후 고를 수 있어요</p>')
+    + '</div>'
+    + '</div>'
+    + `<div class="fs225-foot"><button class="btn" type="button" id="filterApply">결과 ${filterDraftCount(ctx, draft, isS2plus)}명 보기</button></div>`);
+  try { wrap.classList.add('fs225'); const se = wrap.querySelector('.sheet'); if (se) se.classList.add('fs225'); } catch (_) {}
+
+  const resetBtn = bodyEl.querySelector('#fsReset225');
+  const applyBtn = bodyEl.querySelector('#filterApply');
+  const paint = () => {
+    bodyEl.querySelectorAll('[data-fkey]').forEach((b) => b.setAttribute('aria-pressed', String(draft[b.dataset.fkey] === b.dataset.fval)));
+    if (resetBtn) resetBtn.classList.toggle('is-off', JSON.stringify(draft) === applied());
+    if (applyBtn) applyBtn.textContent = `결과 ${filterDraftCount(ctx, draft, isS2plus)}명 보기`;
+  };
+  bodyEl.querySelectorAll('[data-fkey]').forEach((b) => b.addEventListener('click', () => {
+    if (b.disabled) return;
+    draft[b.dataset.fkey] = b.dataset.fval;
+    paint();
   }));
-  bodyEl.querySelector('#filterApply').addEventListener('click', () => {
-    visKeys.forEach((k) => { ctx.state.find[k] = draft[k]; });
-    ctx.state.find.showAll = false;
-    ctx.save(); closeSheet(); ctx.rerender();
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    if (resetBtn.classList.contains('is-off')) return;
+    Object.assign(draft, defaults);
+    paint();
   });
-  bodyEl.querySelector('#filterReset').addEventListener('click', () => {
-    visKeys.forEach((k) => { ctx.state.find[k] = '전체'; });
+  const closeEl = bodyEl.querySelector('#fsClose225');
+  if (closeEl) closeEl.addEventListener('click', () => closeSheet());
+  const regMore = bodyEl.querySelector('#fsRegionMore');
+  if (regMore) regMore.addEventListener('click', () => { closeSheet(); openRegion(ctx); });
+  if (applyBtn) applyBtn.addEventListener('click', () => {
+    ctx.state.find.region = draft.region;
+    ctx.state.find.license = draft.license;
+    ctx.state.find.cond = draft.cond;
+    ctx.state.find.day = draft.day;
+    ctx.state.find.time = draft.time;
+    if (draft.region === 'all') { /* 홈 지역 선택은 유지 */ } else { const rr = ctx.region(draft.region); if (rr && rr.status === 'open') ctx.state.homeRegion = draft.region; }
     ctx.state.find.showAll = false;
     ctx.save();
-    closeSheet(); ctx.rerender();
+    closeSheet();
+    ctx.rerender();
   });
+  paint();
 }
 
 /* ---------- 찾기 정렬 ---------- */
@@ -6741,7 +7256,7 @@ function openPasses(ctx) {
     + (active
       ? (canBook180
         ? `<button class="btn" type="button" id="passesUse">${won(0)}원 추가 결제 없이 이용권으로 예약하기</button>`
-        : '<p class="notice" id="passesUseWait180" style="margin-top:10px">지금은 선생님 프로필 심사 중이라 이용권 사용 예약은 심사가 끝난 뒤 열려요. 이용권은 그대로 남아 있어요.</p>')
+        : '<p class="notice" id="passesUseWait180" style="margin-top:10px">지금은 예약 준비 중이라 이용권 사용 예약은 예약이 열린 뒤에 할 수 있어요. 이용권은 그대로 남아 있어요.</p>')
       : '')
     + '<button class="btn soft" type="button" id="passesPay" style="margin-top:9px">결제 내역 · 영수증</button>'
     + '<button class="btn line" type="button" id="passesGoFind" style="margin-top:9px">선생님 찾아보기</button>');
@@ -8116,12 +8631,12 @@ function openCallback(ctx) {
     }).then((d) => {
       cbBusy = false;
       saveLocal((d && d.id) || '');
-      closeSheet(); ctx.toast('전화 문의를 남겼어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('전화 문의를 남겼어요. 확인 후 전화드려요');
       ctx.rerender();
     }).catch(() => {
       cbBusy = false;
       saveLocal('');
-      closeSheet(); ctx.toast('아직 접수되지 않았어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('지금은 전화 문의가 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
@@ -8234,19 +8749,21 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNotify, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('screens/home', (function() {
 const { icon } = __imp('icons');
-const { BRAND, trustItems, PARTNERS, PLANS, COMPARE_ROWS, won, GUEST_POLICY, FAQ } = __imp('data');
+const { BRAND, trustItems, PARTNERS, PLANS, COMPARE_ROWS, won, GUEST_POLICY, FAQ, CONDS, supplyState, realPartners, SUPPLY_STATE } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const store = __imp('core/store');
 const { gateSkipped } = __imp('core/gate');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
-/* v223 — 홈은 깔끔·미니멀·신뢰감 중심(대표 지시): 선생님 고르기·분야 필터·리스트는 찾기 탭 한 곳에만 둔다.
-   홈의 역할 = 가치 1문장 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 + 실사 히어로 사진 1장 + 요금 1블록 + 조용한 링크 2개 */
+/* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 딥네이비 가격 → 조용한 링크 2개
+   → 더 알아보기(자가 측정·이용 과정·후기) → 자주 묻는 질문·병원 비교(최상위 1탭) → 의료기관 아님(상시) → 안내·사업자 정보
+   · '첫 결제 시 40분 무료 평가 쿠폰'은 홈 전체 2회(히어로 칩 + 가격 첫 행 무료)만
+   · 캐러셀 1번 슬라이드는 '진행 순서' — 쿠폰 반복 문구·가격 benefit 줄 삭제 */
 function gateShowing(ctx) {
   try {
     if (document.documentElement.classList.contains('gate-open')) return true;
@@ -8276,67 +8793,66 @@ function html(ctx) {
   const nextP = hasNext ? (PARTNERS.find((x) => x.id === r.partnerId) || PARTNERS[0]) : null;
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
-  /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
+  const bookable = ctx.hasBookable();
+  const state = supplyState();
+  const realCount = realPartners().length;
+  /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
+  const countChip = realCount >= 1
+    ? `<button class="trust-chip214 trust-count225" type="button" data-act="pick" role="listitem" aria-label="합류한 선생님 ${realCount}명 · 선생님 찾기로 이동">선생님 ${realCount}명 합류</button>`
+    : '';
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v223 — 홈에는 선생님 리스트·분야 칩·찾기 링크를 두지 않는다(역할 분리: 고르는 곳은 찾기 탭 하나) */
-  const bookable = ctx.hasBookable();
-  /* v224 — 2줄 짧은 설명(여백·호흡): 쿠폰은 히어로 상단 캡슐 칩이 맡고, 설명은 신뢰 문구만 조용히 */
+  /* v225 — 히어로 서브(3초 정의: '집으로 오는 재활') — S2는 보험 완료형 */
   const helloSub223 = bookable
-    ? '경력과 분야를 보고 고르면, 면허·보험을 확인한 선생님이 집으로 방문해요.'
-    : '경력과 분야를 보고 고르면, 면허·보험 확인 후 선생님이 집으로 방문해요.';
+    ? '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·보험을 확인한 선생님이 집으로 방문해요.'
+    : '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·경력을 확인한 선생님만 활동해요.';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
     .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
-  /* v169 · 홈 홍보 캐러셀 3장 — 연령대 포용 구성(부모님 세대 재활 · 40~60대 통증 · 수술 후 재활).
-     v220 — 슬라이드는 버튼·링크 없는 비상호작용 '텍스트 요약' 배너로 단순화한다(슬라이드 내부 두 번째 CTA 0).
-     v222 — 선생님 선택 화면이 먼저 보이도록 프로모는 가격 카드 아래로 내린다(자동 전환 OFF·수동 도트/스와이프 유지). */
+
+  /* v225 — peek 캐러셀 3장(진행 순서 · 통증 · 수술 후). 문토 f_01/f_02 감각의 85.5% 폭 + 다음 카드 peek, 4:3 사진, 1 / 3 배지, 자동 전환 OFF */
   const heroSlides = [
     {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
-      badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
-      desc: '평가 결과를 보고 계속할지 정하세요.',
-      note: '첫 결제 시 40분 무료 평가 쿠폰 포함',
-      label: '첫 방문 40분 무료 평가 안내',
+      badge: '처음이라면', title: '평가로 시작해,<br>목표를 함께 정해요',
+      desc: '움직임·근력·균형을 살펴본 뒤, 집에서 할 운동을 정해요.',
+      more: '이용 과정 보기 ›',
+      label: '평가부터 운동까지 진행 순서. 탭하면 이용 과정을 봐요',
     },
     {
       img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
-      badge: '어깨·허리 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어가요',
-      desc: '퇴근 후나 주말에 집으로 방문해요.',
-      label: '어깨·허리 통증 재활 안내',
+      badge: '어깨·허리·무릎 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어요',
+      desc: '퇴근 후나 주말, 집에서 1:1로 받는 운동 지도.',
+      more: '이 분야 선생님 보기 ›',
+      label: '어깨·허리 통증 재활. 탭하면 이 분야 선생님을 봐요',
     },
     {
       img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
-      badge: '수술 후 재활', title: '수술하고 나서가<br>정말 중요하니까요',
+      badge: '수술 후 재활', title: '수술하고 나서가<br>더 중요하니까요',
       desc: '퇴원 후 집에서 이어지는 무릎·어깨 재활을 1:1로 지도해요.',
-      label: '수술 후 재활 안내',
+      more: '이 분야 선생님 보기 ›',
+      label: '수술 후 재활. 탭하면 이 분야 선생님을 봐요',
     },
   ];
 
+  /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
-  <div class="login-banner" id="homeKakaoBanner">
-    <b>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨</b>
-    <p>카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 돼요</p>
-    <div class="lb-btns single">
-      <button class="btn line" type="button" data-act="kakaoLink">휴대폰 번호 연결하기</button>
-    </div>
+  <div class="login-strip225" id="homeKakaoBanner">
+    <span>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨 · 번호를 연결하면 예약 기록이 이어져요</span>
+    <button class="btn line sm login-strip-btn225" type="button" data-act="kakaoLink">번호 연결하기</button>
   </div>` : `
-  <div class="login-banner" id="homeLoginBanner">
-    <b>로그인하면 예약·기록·채팅이 이어져요</b>
-    <p>${GUEST_POLICY.guest}</p>
-    <div class="lb-btns">
-      <button class="btn kk" type="button" data-act="loginKakao" aria-label="카카오로 시작하기"><span class="kk-sym" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 3.2c-5.1 0-9.2 3.2-9.2 7.2 0 2.6 1.7 4.8 4.3 6.1l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.2 0 .4.1.7.1 5.1 0 9.2-3.2 9.2-7.2S17.1 3.2 12 3.2z"/></svg></span>카카오로 시작</button>
-      <button class="btn line" type="button" data-act="loginPhone" aria-label="휴대폰 번호로 시작하기">번호로 시작</button>
-    </div>
+  <div class="login-strip225" id="homeLoginBanner">
+    <span>상담·예약 기록을 남기려면 로그인이 필요해요</span>
+    <button class="btn line sm login-strip-btn225" type="button" data-act="loginKakao">로그인</button>
   </div>`) : '';
 
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  /* v223 — 홈 순서(깔끔·미니멀·1.3~1.8화면): 히어로(제목 + 1줄 요약 + 주 버튼 1개 + 안심 1줄)
-     → v221 실사 히어로 사진 카드(자동 전환 OFF) → 요금 1블록 → 조용한 텍스트 링크 2개 → 더 알아보기(접힘) → 안내(접힘) */
+  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 재활 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span></button>`).join('');
+
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -8347,39 +8863,46 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v224 · 히어로 — 은은한 웜 오프화이트 라운드 카드(흰 캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 여유로운 신뢰 칩) -->
-  <section class="hello hello223 hello224" aria-label="똑똑쌤 소개">
+  <!-- v225 · 히어로 — 웜 오프화이트 라운드 카드(캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 신뢰 칩 2열 그리드) -->
+  <section class="hello hello223 hello224 hello225" aria-label="똑똑쌤 소개">
     <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
     </div>
-    <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+    <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
 
-  <!-- v223 · v221 따뜻한 실사 히어로 사진 카드 복원(자동 전환 OFF · 수동 도트/스와이프만) -->
-  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
-    <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
-      ${heroSlides.map((s, i) => `
-      <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
-        <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
-        <span class="shade" aria-hidden="true"></span>
-        <div class="cap">
-          <span class="badge coral">${s.badge}</span>
-          <h2>${s.title}</h2>
-          <p>${s.desc}</p>
-          ${s.note ? `<p class="hero-note223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(s.note)}</span></p>` : ''}
-        </div>
-      </div>`).join('')}
-    </div>
-    <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
-      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
-    </div>
-    <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
+  <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
+  <div class="pad">
+    <section class="cat225" id="homeCats225" role="group" aria-label="재활 분야 선택">
+      <div class="cat225-head"><h3>어떤 재활이 필요하세요?</h3></div>
+      <div class="cat225-grid">${catTiles}</div>
+    </section>
   </div>
 
-  ${loginBanner}
+  <!-- v225 · peek 캐러셀 — 카드 85.5% 폭 + 다음 카드 peek · 4:3 사진 · 우하단 1 / 3 배지 · 자동 전환 OFF -->
+  <section class="peek225" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 안내 슬라이드">
+    <div class="peek225-track" id="heroTrack" role="group" aria-label="안내 슬라이드 전체 보기">
+      ${heroSlides.map((s, i) => `
+      <div class="peek225-card${i === 0 ? ' is-first' : ''}" role="button" tabindex="${i === 0 ? '0' : '-1'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}" data-slide-go="${i + 1}">
+        <span class="peek225-media">
+          <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
+          <span class="peek225-count" aria-hidden="true">${i + 1} / ${heroSlides.length}</span>
+        </span>
+        <span class="peek225-cap">
+          <span class="peek-badge225">${esc(s.badge)}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          <span class="peek-more225">${s.more}</span>
+        </span>
+      </div>`).join('')}
+    </div>
+    <div class="peek225-sr" role="group" aria-label="안내 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button type="button" data-hero-dot="${i}" aria-current="${i === 0 ? 'true' : 'false'}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}">${i + 1} / ${heroSlides.length} 슬라이드 보기</button>`).join('')}
+    </div>
+  </section>
 
   ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
     <p class="eyebrow">다음 방문</p>
@@ -8389,13 +8912,13 @@ function html(ctx) {
   </button>` : ''}
 
   <div class="pad">
-    <!-- v223 · 요금 1블록 — 1회 90,000원 · 10회 900,000원 · 첫 결제 시 40분 무료 평가 쿠폰 포함 -->
+    <!-- v225 · 가격 — 딥네이비 카드(#0F1F3D) · 헤어라인 행 · benefit 줄 삭제(홈에서 '무료 평가'는 히어로 칩 + 이 첫 행 2회만) -->
     <div class="sec home-price220" id="homePrice220">
       <div class="price-card">
-        <h3>가격, 숨기지 않아요</h3>
-        <p class="price-benefit222">${icon('ticket', { size: 16, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰 포함</span></p>
-        <p>가격은 VAT 포함 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
+        <h3>가격은 이게 전부예요</h3>
+        <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
+        ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
         <div class="price-rows">
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">
             <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형</span></span>
@@ -8422,17 +8945,19 @@ function html(ctx) {
       </div>
     </div>
 
-    <!-- v223 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
+    ${loginBanner}
+
+    <!-- v225 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
     <div class="quiet-links223" id="homeQuietLinks223">
       <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담으로 먼저 문의하기</button>
       <span class="qsep223" aria-hidden="true">·</span>
       <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>
 
-    <!-- v220 · 블록 5 — 더 알아보기: 자가 측정·이용 과정·후기·FAQ·병원 비교를 한 접힘 블록으로 모은다(기본 접힘) -->
+    <!-- v225 · 더 알아보기: 자가 측정·이용 과정·후기만 감싼다(FAQ·병원 비교는 최상위 1탭으로 승격) -->
     <div class="sec" id="homeMore">
       <details class="home-more214 home-more220" id="homeMoreAll220">
-        <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기 · FAQ · 병원 비교</small></span><em>펼치기 +</em></summary>
+        <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기</small></span><em>펼치기 +</em></summary>
         <div class="hm220-body">
           <section class="hm220-sub" id="homeTools220" aria-label="1분 자가 측정">
             <h4 class="hm220-h">1분 자가 측정</h4>
@@ -8454,11 +8979,11 @@ function html(ctx) {
             <p class="sl-safety" id="homeToolSafety">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
           </section>
 
-          <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요">
+          <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요" tabindex="-1">
             <h4 class="hm220-h">이렇게 시작해요</h4>
-            <p class="hm220-p home-sub209">${bookable ? '면허를 확인한 선생님이 집으로 방문해요. 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.' : '면허를 확인한 선생님이 집으로 방문할 예정이에요. 지금은 상담을 먼저 받아요.'}</p>
+            <p class="hm220-p home-sub209">${bookable ? '면허를 확인한 선생님이 집으로 방문해요. 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.' : '면허를 확인한 선생님이 곧 활동을 시작해요. 지금은 상담과 오픈 알림을 받고 있어요.'}</p>
             <div class="steps">
-              <div class="step"><span class="n">1</span><div><b>${bookable ? '선생님 고르고 무료 평가 요청' : '선생님 고르고 상담 신청하기'}</b><p>${bookable ? '원하는 선생님을 고르고 날짜를 정하면 돼요.' : '카카오톡이나 상담으로 남겨 주시면 확인 후 예약을 안내해요.'}</p></div></div>
+              <div class="step"><span class="n">1</span><div><b>${bookable ? '선생님 고르고 무료 평가 요청' : '선생님 고르고 오픈 알림 받기'}</b><p>${bookable ? '원하는 선생님을 고르고 날짜를 정하면 돼요.' : '마음에 드는 선생님을 찾아 알림을 신청해 두세요.'}</p></div></div>
               <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
               <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
             </div>
@@ -8469,29 +8994,31 @@ function html(ctx) {
             <p class="hm220-p">실제 방문을 마친 분들이 남긴 후기만 보여드려요</p>
             ${reviews.length
     ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
-    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올라와요.</p></div>'}
+    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.</p></div>'}
           </section>
-
-          <details class="home-more214 home-subdet220" id="homeFaqMore214">
-            <summary><span><b>자주 묻는 질문</b><small>가격·환불·이용 방법 ${homeFaqs.length}개</small></span><em>펼치기 +</em></summary>
-            <div class="home-faq">
-              ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-            </div>
-            <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-          </details>
-
-          <details class="home-more214 home-subdet220" id="homeCompare214">
-            <summary><span><b>병원 통원 vs 똑똑쌤</b><small>왜 집에서 할까요</small></span><em>펼치기 +</em></summary>
-            <div class="cmp-card">
-              <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
-              ${COMPARE_ROWS.map((r2) => `<div class="cmp-row"><span>${r2[0]}</span><span>${r2[1]}</span><span class="us">${r2[2]}</span></div>`).join('')}
-            </div>
-          </details>
         </div>
       </details>
     </div>
 
-    <!-- v221 — 홈 하단 중복 CTA 제거 -->
+    <!-- v225 · 자주 묻는 질문 · 병원 비교 — 최상위 details 1개로 승격(1탭이면 질문 6개+비교표, 질문 1개 클릭=답) -->
+    <div class="sec" id="homeFaqCompareWrap225">
+      <details class="home-more214 home-more220 faq-compare225" id="homeFaqCompare225">
+        <summary><span><b>자주 묻는 질문 6개 · 병원 통원 비교</b><small>가격·환불·이용 방법</small></span><em>펼치기 +</em></summary>
+        <div class="faq-compare-body225">
+          <div class="home-faq" id="homeFaqMore214">
+            ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+          </div>
+          <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+          <div class="cmp-card" id="homeCompare214">
+            <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+            ${COMPARE_ROWS.map((r2) => `<div class="cmp-row"><span>${r2[0]}</span><span>${r2[1]}</span><span class="us">${r2[2]}</span></div>`).join('')}
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- v225 · 의료기관 아님 — 열지 않아도 항상 보인다(12px --cap) -->
+    <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
 
     <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
     <details class="legal-more219" id="homeLegal219">
@@ -8507,18 +9034,10 @@ function html(ctx) {
   </div>`;
 }
 
-/* v169 · 홈 히어로 홍보 캐러셀 — 자동 전환(4.5초)·스와이프·점 표시기. render 마다 이전 타이머 정리
-   v171 — 대표님 12:01 실기기 피드백("아래 점을 슬라이드도 맞지만 사진을 스와이프 하면 넘어가게"):
-          touch-action pan-x pan-y + 명시적 터치/마우스 스와이프(|dx|≥38px · |dx|>|dy|×1.2) → 시작 슬라이드 기준 ±1장 이동 ·
-          스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
-let heroTimer = null;
+/* v225 — peek 캐러셀: 가로 스크롤 스냅(카드 85.5% 폭 · gap 10) · 자동 전환 OFF · 카드 전체 탭 · 스와이프 직후 클릭 무시
+   · 1번 슬라이드 → '더 알아보기'를 열고 '이렇게 시작해요'로 스크롤/포커스 · 2·3번 → 찾기(수술 후 재활 분야) */
 let heroCleanup = null;
-/* v221 — 뮤즈 id:839: 프로모 배너 자동 전환 기본 OFF · 사용자가 도트·스와이프로 직접 넘길 때만 전환 */
-const HERO_AUTOPLAY = false;
-const HERO_INTERVAL = 9000;   /* 자동 전환을 쓸 경우의 간격(참고값) — 기본은 시작하지 않는다 */
-const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
-  if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
   try { if (window.__ttHeroCarousel) window.__ttHeroCarousel.autoplay = false; } catch (_) {}
   try { delete window.__ttHeroPauseToggle; } catch (_) {}
@@ -8526,36 +9045,26 @@ function stopHeroCarousel() {
 function setupHeroCarousel(el, ctx) {
   const track = el.querySelector('#heroTrack');
   if (!track) return;
-  const slides = Array.from(track.querySelectorAll('.hero-card'));
-  const dots = Array.from(el.querySelectorAll('.hero-dot'));
-  const n = slides.length;
+  const cards = Array.from(track.querySelectorAll('.peek225-card'));
+  const srBtns = Array.from(el.querySelectorAll('[data-hero-dot]'));
+  const n = cards.length;
   if (!n) return;
   let idx = 0;
-  let pausedUntil = 0;
-  let userPaused = false;
-  const pauseBtn = el.querySelector('#heroPause');
   let lockUntil = 0;
-  let down = null;
   let raf = 0;
-  let settleTimer = 0;
   let reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let inView = true;
-  let io = null;
-  if (typeof IntersectionObserver !== 'undefined') {
-    try {
-      io = new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) pausedUntil = Date.now() + 1500; }, { threshold: 0.15 });
-      io.observe(el);
-    } catch (_) { io = null; }
-  }
-  el.addEventListener('focusin', () => { pausedUntil = Date.now() + 6000; });
-  const step = () => Math.max(1, track.clientWidth || 1);
+  const step = () => {
+    const a = cards[0];
+    const b = cards[1];
+    return b ? Math.max(1, Math.round(b.getBoundingClientRect().left - a.getBoundingClientRect().left)) : Math.max(1, Math.round(a.offsetWidth + 10));
+  };
   /* v218 — 게이트 첫 화면 뒤에선 홈 히어로 사진을 받지 않는다(첫 로드 절감). 게이트가 닫히면 활성 슬라이드만 로드 */
   let gateDeferTimer = 0;
   let heroGateBlock = gateShowing(ctx);
   const loadSlideImg = (i) => {
     if (heroGateBlock) return;
-    const img = slides[i] && slides[i].querySelector('img[data-src]');
-    if (img && !img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+    const img = cards[i] && cards[i].querySelector('img[data-src]');
+    if (img) { img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-src'); }
   };
   const stopGateDefer = () => { if (gateDeferTimer) { clearInterval(gateDeferTimer); gateDeferTimer = 0; } };
   if (heroGateBlock) {
@@ -8568,144 +9077,103 @@ function setupHeroCarousel(el, ctx) {
   }
   const setActive = (i) => {
     idx = ((i % n) + n) % n;
-    /* v215 — 오프스크린 슬라이드 이미지는 첫 로드에 함께 받지 않고, 활성 슬라이드가 될 때만 요청한다 */
     loadSlideImg(idx);
-    dots.forEach((d, k) => {
+    srBtns.forEach((d, k) => {
       const on = k === idx;
-      d.classList.toggle('is-on', on);
       d.setAttribute('aria-current', on ? 'true' : 'false');
       d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
     });
-    /* v218 — 오프스크린 슬라이드는 스크린리더에서 제외
-       v220 — 슬라이드는 버튼이 아닌 텍스트 요약 배너(탭 순서에 들어가지 않는다) */
-    slides.forEach((s, k) => {
-      s.removeAttribute('tabindex');
-      if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+    cards.forEach((c, k) => {
+      const on = k === idx;
+      c.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
     });
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!(HERO_AUTOPLAY && heroTimer), intervalMs: HERO_AUTOPLAY ? HERO_INTERVAL : 0 }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, intervalMs: 0 }; } catch (_) {}
   };
-  const go = (i, smooth = true) => {
+  const go = (i) => {
     const to = ((i % n) + n) % n;
-    const animate = !!(smooth && !reduce);
-    lockUntil = Date.now() + (animate ? 700 : 0);
-    track.scrollTo({ left: to * step(), behavior: animate ? 'smooth' : 'auto' });
+    const animate = !reduce;
+    lockUntil = Date.now() + (animate ? 600 : 0);
+    const left = to * step();
+    try { track.scrollTo({ left, behavior: animate ? 'smooth' : 'auto' }); } catch (_) { track.scrollLeft = left; }
     setActive(to);
-    /* v171 — 네이티브 스냅·관성 스크롤과 스크립트 스크롤이 겹칠 때 최종 위치를 한 번 더 빚어맞춘다 */
-    if (settleTimer) clearTimeout(settleTimer);
-    settleTimer = setTimeout(() => {
-      settleTimer = 0;
-      if (down || !document.body.contains(track)) return;
-      const want = to * step();
-      if (Math.abs(track.scrollLeft - want) > 2) track.scrollTo({ left: want, behavior: 'auto' });
-    }, 480);
   };
   const onScroll = () => {
     if (raf) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      if (Date.now() < lockUntil) return; /* 프로그램 이동 중에는 활성 점을 되돌리지 않는다 */
+      if (Date.now() < lockUntil) return;
       const i = Math.round(track.scrollLeft / step());
       if (i !== idx && i >= 0 && i < n) setActive(i);
     });
   };
-  const onDot = (e) => {
+  const onSrClick = (e) => {
     const d = e.target.closest ? e.target.closest('[data-hero-dot]') : null;
     if (!d) return;
     e.preventDefault(); e.stopPropagation();
-    pausedUntil = Date.now() + 6000;
     go(Number(d.dataset.heroDot));
   };
-  /* 스와이프 판정 — 시작 시점의 슬라이드(startIdx)를 붙잡아 네이티브 스크롤·scroll 이벤트와 겹쳐도 한 장만 넘어가게 한다 */
-  const startSwipe = (x, y) => { if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; } down = { x, y, t: Date.now(), startIdx: idx }; };
-  const endSwipe = (x, y) => {
+  /* 스와이프 판정 — 포인터 이동이 8px 넘으면 그 직후 클릭(탭)을 무시한다 */
+  let down = null;
+  let swipedAt = 0;
+  const onDown = (e) => { down = { x: e.clientX, y: e.clientY }; };
+  const onUp = (e) => {
     if (!down) return;
-    const d = down; down = null;
-    const dx = x - d.x, dy = y - d.y;
-    if (Math.abs(dx) < HERO_SWIPE_MIN || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
-    pausedUntil = Date.now() + 6000;      /* 자동 전환 일시 정지 후 재개 */
-    go(d.startIdx + (dx < 0 ? 1 : -1));
+    const dx = e.clientX - down.x; const dy = e.clientY - down.y;
+    down = null;
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8) { if (Math.abs(dx) > Math.abs(dy)) swipedAt = Date.now(); }
   };
-  const onTouchStart = (e) => { const t = e.touches && e.touches[0]; if (t) startSwipe(t.clientX, t.clientY); };
-  const onTouchEnd = (e) => {
-    const t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
-    if (!t) { down = null; return; }
-    endSwipe(t.clientX, t.clientY);
+  const onCardClick = (e) => {
+    const c = e.target.closest ? e.target.closest('.peek225-card') : null;
+    if (!c) return;
+    if (Date.now() < lockUntil || Date.now() - swipedAt < 350) return;
+    const to = Number(c.dataset.slideGo);
+    if (to === 1) {
+      const more = el.closest('#screen') ? el.closest('#screen').querySelector('#homeMoreAll220') : document.getElementById('homeMoreAll220');
+      if (more) more.open = true;
+      const steps = document.getElementById('homeSteps220');
+      if (steps) {
+        try { steps.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (_) {}
+        try { steps.focus({ preventScroll: true }); } catch (_) {}
+      }
+    } else {
+      ctx.state.find = { ...ctx.state.find, cond: '근골격계·수술 후', q: '', favOnly: false, showAll: false };
+      ctx.go('find');
+    }
   };
-  const onTouchCancel = () => { down = null; };
-  const onPointerDown = (e) => { if (e.pointerType === 'touch') return; startSwipe(e.clientX, e.clientY); };
-  const onPointerUp = (e) => { if (e.pointerType === 'touch') return; endSwipe(e.clientX, e.clientY); };
-  const onPointerCancel = (e) => { if (e.pointerType === 'touch') return; down = null; };
+  const onCardKey = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest ? e.target.closest('.peek225-card') : null;
+    if (!c) return;
+    e.preventDefault();
+    onCardClick({ target: c });
+  };
   track.addEventListener('scroll', onScroll, { passive: true });
-  const dotWrap = el.querySelector('.hero-dots');
-  if (dotWrap) dotWrap.addEventListener('click', onDot);
-  track.addEventListener('touchstart', onTouchStart, { passive: true });
-  track.addEventListener('touchend', onTouchEnd, { passive: true });
-  track.addEventListener('touchcancel', onTouchCancel, { passive: true });
-  track.addEventListener('pointerdown', onPointerDown, { passive: true });
-  track.addEventListener('pointerup', onPointerUp, { passive: true });
-  track.addEventListener('pointercancel', onPointerCancel, { passive: true });
+  track.addEventListener('click', onCardClick);
+  track.addEventListener('keydown', onCardKey);
+  track.addEventListener('pointerdown', onDown, { passive: true });
+  track.addEventListener('pointerup', onUp, { passive: true });
+  track.addEventListener('pointercancel', () => { down = null; }, { passive: true });
+  const srWrap = el.querySelector('.peek225-sr');
+  if (srWrap) srWrap.addEventListener('click', onSrClick);
   heroCleanup = () => {
     stopGateDefer();
-    try { if (io) io.disconnect(); } catch (_) {}
     try { track.removeEventListener('scroll', onScroll); } catch (_) {}
-    try { if (dotWrap) dotWrap.removeEventListener('click', onDot); } catch (_) {}
+    try { track.removeEventListener('click', onCardClick); } catch (_) {}
+    try { track.removeEventListener('keydown', onCardKey); } catch (_) {}
     try {
-      if (settleTimer) { clearTimeout(settleTimer); settleTimer = 0; }
-      track.removeEventListener('touchstart', onTouchStart); track.removeEventListener('touchend', onTouchEnd);
-      track.removeEventListener('touchcancel', onTouchCancel);
-      track.removeEventListener('pointerdown', onPointerDown); track.removeEventListener('pointerup', onPointerUp);
-      track.removeEventListener('pointercancel', onPointerCancel);
+      track.removeEventListener('pointerdown', onDown); track.removeEventListener('pointerup', onUp);
     } catch (_) {}
+    try { if (srWrap) srWrap.removeEventListener('click', onSrClick); } catch (_) {}
     try { if (raf) cancelAnimationFrame(raf); } catch (_) {}
   };
   setActive(0);
-  /* v182 — 자동 넘김을 멈추고 다시 시작할 수 있는 버튼(접근성: 자동 움직임 제어) */
-  const paintPause = () => {
-    if (!pauseBtn) return;
-    pauseBtn.hidden = !!reduce;
-    pauseBtn.setAttribute('aria-pressed', String(!!userPaused));
-    pauseBtn.setAttribute('aria-label', userPaused ? '홍보 슬라이드 자동 넘김 다시 시작' : '홍보 슬라이드 자동 넘김 잠시 멈춤');
-    pauseBtn.innerHTML = icon(userPaused ? 'play' : 'pause', { size: 18, stroke: 2 });
-  };
-  const startTimer = () => {
-    if (!HERO_AUTOPLAY) return;   /* v221 — 자동 전환 기본 OFF */
-    if (reduce || userPaused) return;
-    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-    heroTimer = setInterval(() => {
-      if (document.hidden || userPaused || !inView || heroGateBlock) return;
-      if (Date.now() < pausedUntil) return;
-      if (el.matches && el.matches(':focus-within')) { pausedUntil = Date.now() + 3000; return; }
-      if (!document.body.contains(track)) { stopHeroCarousel(); return; }
-      if (!track.clientWidth) return;
-      go(idx + 1);
-    }, HERO_INTERVAL);
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false, intervalMs: HERO_INTERVAL }; } catch (_) {}
-  };
-  window.__ttHeroPauseToggle = () => {
-    userPaused = !userPaused;
-    paintPause();
-    if (userPaused) {
-      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true, intervalMs: HERO_INTERVAL }; } catch (_) {}
-    } else {
-      pausedUntil = 0;
-      startTimer();
-    }
-  };
-  paintPause();
-  if (HERO_AUTOPLAY) startTimer();
   try {
     const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq && mq.addEventListener) mq.addEventListener('change', (e) => {
-      reduce = e.matches; paintPause();
-      if (reduce) { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } } else startTimer();
-    });
+    if (mq && mq.addEventListener) mq.addEventListener('change', (e) => { reduce = e.matches; });
   } catch (_) {}
   if (ctx && ctx.onLeave) ctx.onLeave(() => { stopHeroCarousel(); });
 }
-
-/* v220 — 홈 프로모 슬라이드는 버튼·링크 없는 텍스트 요약 배너(두 번째 CTA 0). 빠른 찾기 직행(goQuickFind) 제거
-   v223 — 홈에서 선생님 카드·분야 칩·찾기 링크 제거(찾기 탭 한 곳) · 주 버튼 '선생님 선택하기' → 찾기 탭 · 조용한 링크 2개 */
 
 function mount(el, ctx) {
   stopHeroCarousel();
@@ -8724,7 +9192,12 @@ function mount(el, ctx) {
     else if (act === 'pick') {
       /* v223 — 홈의 유일한 주 버튼: 찾기 탭(선생님 고르는 곳)으로 이동 · 하단 탭 '찾기' 활성 */
       ctx.go('find');
-    } else if (act === 'heropause') { if (window.__ttHeroPauseToggle) window.__ttHeroPauseToggle(); }
+    } else if (act === 'cat') {
+      /* v225 — 분야 타일 → 해당 분야 필터로 찾기 */
+      ctx.state.find = { ...ctx.state.find, cond: b.dataset.cond || '전체', q: '', favOnly: false, showAll: false };
+      ctx.save();
+      ctx.go('find');
+    }
     else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
@@ -8761,7 +9234,7 @@ return { title, reviewCardHtml, html, mount };
 
 __def('screens/find', (function() {
 const { icon } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223 } = __imp('data');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, EXAMPLE_PARTNERS, realPartners, supplyState, SUPPLY_STATE, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223, condLabelOf, partnerBadgeOf, monogramOf } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -8786,10 +9259,6 @@ function distanceKm(ctx, p) {
   return best;
 }
 
-function reviewsOf(ctx, p) {
-  return reviewsForTeacher(ctx.serverReviews(), p);
-}
-
 /* v170 — 분야(상태) 매칭 단일 기준: CONDS id ↔ PARTNERS.field(또는 표시 라벨)
    v191 — '근골격계·정형외과' 묶음 칩은 전문 분야 '근골격계·수술 후' 선생님을 모은다 */
 function matchesCond(p, cond) {
@@ -8799,29 +9268,50 @@ function matchesCond(p, cond) {
   return p.field === c || p.fieldLabel === c;
 }
 
+/* v225 — S0 예시 목록: 전체 탭 = A·B 2장, 분야 탭 = 그 분야 예시 1장(없으면 0장 → 빈 상태) */
+function examplesForCond(cond) {
+  const c = normalizeCond(cond);
+  if (c === '전체') return EXAMPLE_PARTNERS.filter((p) => p.id === 'A' || p.id === 'B');
+  return EXAMPLE_PARTNERS.filter((p) => matchesCond(p, c));
+}
+
+/* v225 — 필터 직종(license) 옵션 */
+const LICENSE_OPTIONS = ['전체', '물리치료사', '작업치료사'];
+
 function filtered(ctx, override) {
   const f = Object.assign({}, ctx.state.find, override || {});
   const cond = normalizeCond(f.cond);
-  let list = PARTNERS.slice();
-  if (f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id) && !isPartnerReviewing(p));
+  const state = supplyState();
+  const isS0 = state === SUPPLY_STATE.S0;
+  const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
+  const q = (f.q || '').trim();
+
+  /* S0_PRELAUNCH — 목록에는 예시 프로필만(설명 자료). 실제 선생님이 아니므로 예약·찜 대상이 아니다 */
+  if (isS0) {
+    let list = examplesForCond(cond);
+    if (q) list = list.filter((p) => matchPartner(p, q));
+    return { list, primary: list, secondary: [], unverified: false, isS0, isS2plus };
+  }
+
+  /* S1+ — 승인된 실선생님만(예시 시드 제외). 카운트·정렬·예약 가능도 전부 여기서 파생 */
+  let list = realPartners().slice();
+  if (isS2plus && f.favOnly) list = list.filter((p) => ctx.state.favs.has(p.id) && isPartnerBookable(p));
   if (f.region !== 'all') { const rl = ctx.region(f.region).label; list = list.filter((p) => p.areas.includes(rl)); }
   if (cond !== '전체') list = list.filter((p) => matchesCond(p, cond));
-  const q = (f.q || '').trim();
-  /* v176 — 이름·분야·태그·지역 + keywords(무릎·어깨 등) 정규화 매칭 — 추천 검색어 0건 방지 */
   if (q) list = list.filter((p) => matchPartner(p, q));
-  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 필터에 걸지 않는다(심사 완료 선생님이 생기기 전까지 성별·경력 필터는 숨김) */
-  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
-  if (verifiedAny && f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
-  if (verifiedAny && f.career !== '전체') list = list.filter((p) => p.career === f.career);
-  if (f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
-  if (f.time !== '전체') list = list.filter((p) => (p.times || []).includes(f.time));
+  if (f.license && f.license !== '전체') list = list.filter((p) => String(p.license || '').includes(f.license));
+  if (isS2plus && f.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(f.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
+  if (isS2plus && f.time !== '전체') list = list.filter((p) => (p.times || []).includes(f.time));
+  if (state === SUPPLY_STATE.S3) {
+    if (f.gender !== '전체') list = list.filter((p) => p.gender === f.gender);
+    if (f.career !== '전체') list = list.filter((p) => p.career === f.career);
+  }
   if (f.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
   if (f.sort === 'distance') {
     const dOf = (p) => { const d = distanceKm(ctx, p); return d === null ? 99999 : d; };
     list.sort((a, b) => dOf(a) - dOf(b));
   }
-  /* v191 — 넓은 검색어(자세교정·거북목·스포츠재활·도수치료 등)·정형외과 칩에서는
-     근골격계·정형외과 전문 선생님을 1순위로 두고, 신경계·보행 등 다른 분야 선생님은 보조 그룹으로 분리한다 */
+  /* v191 — 넓은 검색어·정형외과 칩에서는 근골격계 선생님을 1순위로 두고, 다른 분야 선생님은 보조 그룹으로 분리 */
   let primary = list;
   let secondary = [];
   if (list.length > 1 && (cond === ORTHO_COND || isOrthoQuery(q))) {
@@ -8829,120 +9319,133 @@ function filtered(ctx, override) {
     const rest = list.filter((p) => !isOrthoPartner(p));
     if (ortho.length) { primary = ortho; secondary = rest; }
   }
-  return { list: primary.concat(secondary), primary, secondary, unverified: false };
+  return { list: primary.concat(secondary), primary, secondary, unverified: false, isS0, isS2plus };
 }
 
-/* v223 — 다온더케어식 흰색 1열 리스트 카드 (유아틱 캐릭터 일러스트 0)
-   왼쪽 48px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사) / 이름 + 중립 상태 배지 / 지역 / 한 줄 소개 /
-   절제된 회색 전문 태그 / 조용한 쿠폰 텍스트 1줄 / 오른쪽 하트(심사 중은 disabled)
-   심사 중 카드에는 금액·가능 요일을 숨긴다(예약 가능 오인 방지) */
+/* v225 — 선생님 카드 1장(6단위): ①아바타+이름+상태 배지(예시 / 확인 완료 · 예약 준비 중 / 예약 가능)
+   ②직종 · 전문 분야 ③지역 ④한 줄 소개 2줄 클램프 ⑤태그 2~3 ⑥쿠폰 1줄 — 하트는 S2(예약 가능)만 */
 function card(p, ctx) {
-  const reviewing = isPartnerReviewing(p);
+  const example = isExamplePartner(p);
+  const bookable = isPartnerBookable(p);
   const approved = isPartnerApproved(p);
-  const fav = !reviewing && ctx.state.favs.has(p.id);
-  const statusTxt = reviewing ? (approved ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
+  const badge = partnerBadgeOf(p);
+  const badgeCls = bookable ? 'is-ok' : (approved ? 'is-wait' : 'is-example');
+  const fav = bookable && ctx.state.favs.has(p.id);
   const areas = (p.areas || []).join(' · ');
   const intro = partnerIntroLine223(p);
   const tags = (p.tags || []).slice(0, 3);
-  const couponTxt223 = reviewing ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
+  const fieldLine = `${p.license || ''} · ${condLabelOf(p.field) || p.fieldLabel || ''}`;
+  const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
+  const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
   return `
-  <div class="fcard223${reviewing ? ' is-reviewing' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
-    <button class="fmain223" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} · ${esc(p.fieldLabel)} · ${esc(areas)} · ${esc(statusTxt)} · 상세 보기">
-      ${avatarHtml(p, { cls: 'm223 m223-48 fmono223' })}
+  <div class="fcard223 fcard225${example ? ' is-example' : ''}${bookable ? ' is-bookable' : ''}" data-id="${esc(p.id)}" data-reviewing="${example}">
+    <button class="fmain223" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} · ${esc(fieldLine)} · ${esc(areas)} · ${esc(badge)} · 상세로 이동">
+      ${avatarHtml(p, { cls: `m223 m223-48 fmono223 m225${mono}` })}
       <span class="fbody223">
         <span class="frow1">
           <span class="fname223">${esc(p.name)}</span>
-          <span class="fbadge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt)}</span>
+          <span class="fbadge223 ${badgeCls}">${esc(badge)}</span>
         </span>
+        <span class="ffield225">${esc(fieldLine)}</span>
         <span class="farea223">${icon('pin', { size: 13, stroke: 2 })}<span>${esc(areas)}</span></span>
         <span class="fintro223">${esc(intro)}</span>
         ${tags.length ? `<span class="ftags223">${tags.map((t) => `<span class="ftag223">${esc(t)}</span>`).join('')}</span>` : ''}
-        <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt223)}</span></span>
+        <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt)}</span></span>
       </span>
     </button>
-    ${reviewing
-    ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`}
+    ${bookable
+    ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`
+    : ''}
   </div>`;
 }
-function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
-/* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
-   검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
-/* v214 — 선생님이 8명 미만이면 과잉 필터·정렬·2열 토글을 숨기고 깔끔한 1열 목록만 보여 준다 */
-const simpleList214 = () => PARTNERS.length < 8;
+
+/* v225 — 필터 적용 개수(분야는 밑줄 탭이 표시 → 제외) */
+function activeFilterKeys(ctx) {
+  const f = ctx.state.find;
+  const state = supplyState();
+  const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
+  const isS3 = state === SUPPLY_STATE.S3;
+  const keys = [];
+  if (f.region !== 'all') keys.push('region');
+  if (f.license && f.license !== '전체') keys.push('license');
+  if (isS2plus && f.day !== '전체') keys.push('day');
+  if (isS2plus && f.time !== '전체') keys.push('time');
+  if (isS3 && f.gender !== '전체') keys.push('gender');
+  if (isS3 && f.career !== '전체') keys.push('career');
+  return keys;
+}
 
 function resultParts(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
-  const simple214 = simpleList214();
+  if (!f.license) f.license = '전체';
+  const state = supplyState();
+  const isS0 = state === SUPPLY_STATE.S0;
   const { list, primary, secondary } = filtered(ctx);
-  const shown = f.showAll ? primary : primary.slice(0, 5);
-  const verifiedAny = PARTNERS.some((p) => !isPartnerReviewing(p));
-  const activeFilters = Object.keys(FILTERS).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체').length;
-  const hasExtraFilter = ['gender', 'career', 'day', 'time'].some((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체');
-  const regionCondOn = f.region !== 'all' || normalizeCond(f.cond) !== '전체';
   const qTrim = String(f.q || '').trim();
-  const qEmpty = !qTrim;
+  const condId = normalizeCond(f.cond);
+  const condLabel = condId === '전체' ? '전체 분야' : (condLabelOf(condId) || condId);
+  const realCount = realPartners().length;
+  const bookableCount = realPartners().filter(isPartnerBookable).length;
 
   let listHTML = '';
-  const selReg = f.region !== 'all' ? ctx.region(f.region) : null;
-  const soonReg = selReg && selReg.status !== 'open' ? selReg : null;
-  /* v170 — 지역 필터 때문에 0명이지만 지역을 넓히면 맞는 선생님이 있을 때 한 번에 볼 수 있게
-     v181 — 성별·경력·요일·시간 같은 추가 필터가 걸려 0명인 경우를 '지역에 선생님이 없다'로 오안내하지 않는다 */
-  const widerByRegion = !hasExtraFilter && !list.length && f.region !== 'all' && filtered(ctx, { region: 'all' }).list.length > 0;
-  if (!list.length) {
-    /* v176 — 빈 결과 원인별로 정확한 안내(검색어 없음·찜 없음·지역 오픈 전·분야 0명·필터 조합)
-       · 오픈 알림 버튼은 오픈 전 지역을 골랐을 때만 — 열린 지역·검색 0건에 엉뚱한 알림 버튼을 붙이지 않는다 */
-    const condId = normalizeCond(f.cond);
-    let head = '조건에 맞는 선생님이 없어요';
-    let msg;
-    if (soonReg) {
-      head = '아직 예약 오픈 전이에요';
-      msg = `${soonReg.label}는 아직 예약 오픈 전이에요. 오픈 알림을 신청하면 예약이 열리는 즉시 알려드려요.`;
-    } else if (f.favOnly) {
-      head = '찜한 선생님이 없어요';
-      msg = '마음에 드는 선생님의 하트를 눌러 찜해 두면 여기서 모아 볼 수 있어요.';
-    } else if (qTrim) {
-      head = `'${esc(qTrim)}' 검색 결과가 없어요`;
-      msg = '다른 검색어로 찾아보거나 필터를 줄여 보세요.';
-    } else if (condId === '소아 재활') {
-      head = '소아 재활 선생님은 모집 중이에요';
-      msg = '소아 재활 선생님은 모집 중이에요. 상담 탭에서 카카오로 문의하거나 전화 문의를 남겨 주세요.';
-    } else if (condId !== '전체') {
-      head = `${esc(condId)} 선생님이 없어요`;
-      msg = widerByRegion
-        ? `${ctx.region(f.region).label}에는 이 분야 선생님이 없어요. 다른 지역에는 있어요.`
-        : `${esc(condId)} 분야 선생님은 아직 없어요. 상담 탭에서 문의를 남겨 주세요.`;
-    } else if (widerByRegion) {
-      msg = `${ctx.region(f.region).label}에는 선생님이 없어요. 다른 지역에는 있어요.`;
-    } else if (hasExtraFilter) {
-      msg = '선택한 필터 조건에 맞는 선생님이 없어요. 필터를 줄여 보거나 필터 초기화를 눌러 주세요.';
+
+  if (isS0) {
+    if (!list.length) {
+      const zeroSugg = qTrim ? zeroSuggestions(qTrim) : [];
+      const zeroBlock = qTrim
+        ? `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어">`
+          + '<span class="zs-label">이렇게 검색해 보세요</span>'
+          + `<div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
+          + '</div>'
+        : '';
+      if (qTrim) {
+        listHTML = `<div class="empty-box"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>검색어를 바꾸거나 분야를 '전체'로 넓혀 보세요.</p>`
+          + zeroBlock
+          + '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 지우기</button>'
+          + '<button class="btn soft" type="button" data-act="resetall">전체 선생님 보기</button>'
+          + '</div>';
+      } else {
+        /* 분야 빈 상태 — 예시도 없는 분야(언어·연하·소아 재활): 수요 포착(지역·분야 알림 신청) */
+        listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
+          + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">${esc(condLabel)} 소식 받기</button>`
+          + '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>'
+          + '</div>';
+      }
     } else {
-      msg = '조건에 맞는 선생님이 없어요. 필터를 줄여 보세요.';
+      /* S0 정직 카드 + 예시 헤더 + 예시 카드(전체 2장 / 분야 1장) — 하트 없음, '심사' 문구 0 */
+      const honest = `<section class="find-honest225" id="findHonest225" aria-label="선생님 합류 안내">`
+        + '<h3>확인을 마친 선생님이 아직 없어요</h3>'
+        + '<p>면허·경력·배상책임보험(가입 예정)을 확인한 선생님만 보여드려요. 합류하면 가장 먼저 알려드릴게요.</p>'
+        + '<button class="btn" type="button" data-act="notify-supply">지역·분야 소식 받기</button>'
+        + '</section>';
+      const exHead = '<p class="find-example-head225" id="findExampleHead225">선생님 프로필 예시 · 실제 선생님이 아니에요</p>';
+      listHTML = honest + exHead + `<div class="flist223" id="teacherList">${list.map((p) => card(p, ctx)).join('')}</div>`;
     }
-    /* v174 — 빈 결과에서 막다른 화면이 되지 않게: 전체 선생님 보기 · (오픈 전 지역만) 오픈 알림 신청하기
-       v181 — 빈 결과 안내에서 동작이 같은 '전체 선생님 보기'와 '필터 초기화'를 중복으로 두지 않고 하나만 둔다 */
-    const resetAll = { cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
-    const afterReset = filtered(ctx, resetAll).list.length;
-    const notifyRegionName = soonReg ? soonReg.label : '';
-    /* v191 — 0건 화면에는 어떤 검색어든 추천 동의어 제안 칩 3개 + 검색어 초기화 버튼을 항상 둔다 */
-    const zeroSugg = qTrim ? zeroSuggestions(qTrim) : [];
-    const zeroBlock = qTrim
-      ? `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어">`
-        + '<span class="zs-label">이렇게 검색해 보세요</span>'
-        + `<div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
-        + '</div>'
-      : '';
-    listHTML = `<div class="empty-box"><h3>${head}</h3><p>${msg}</p>`
-      + zeroBlock
-      + (qTrim ? '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 초기화</button>' : '')
-      + (condId !== '전체' ? '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 탭에서 문의하기</button>' : '')
-      + (afterReset ? '<button class="btn soft" type="button" data-act="resetall" style="margin-bottom:8px">전체 선생님 보기</button>' : '')
-      + (soonReg ? `<button class="btn soft" type="button" data-act="notify" data-notify-region="${notifyRegionName}" style="margin-bottom:8px">${notifyRegionName} 오픈 알림 신청하기</button>` : '')
-      + (widerByRegion ? '<button class="btn soft" type="button" data-act="allregion" style="margin-bottom:8px">지역 전체에서 보기</button>' : '')
-      + '</div>';
+  } else if (!list.length) {
+    /* S1+ 빈 상태 */
+    if (qTrim) {
+      const zeroSugg = zeroSuggestions(qTrim);
+      listHTML = `<div class="empty-box"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>검색어를 바꾸거나 분야를 '전체'로 넓혀 보세요.</p>`
+        + `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어"><span class="zs-label">이렇게 검색해 보세요</span><div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`
+        + '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 지우기</button>'
+        + '<button class="btn soft" type="button" data-act="resetall">전체 선생님 보기</button>'
+        + '</div>';
+    } else if (condId !== '전체' && bookableCount === 0) {
+      /* S1 (보험 전) — 아직 이 분야 선생님이 없을 때: 수요 포착 */
+      listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
+        + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">${esc(condLabel)} 소식 받기</button>`
+        + '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>'
+        + '</div>';
+    } else {
+      const resetAll = { cond: '전체', region: 'all', q: '', license: '전체', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
+      const afterReset = filtered(ctx, resetAll).list.length;
+      listHTML = '<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>필터를 하나씩 풀어 보세요.</p>'
+        + (afterReset ? '<button class="btn" type="button" data-act="resetall">필터 초기화</button>' : '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>')
+        + '</div>';
+    }
   } else {
-    /* v191 — 넓은 검색어·정형외과 칩에서는 근골격계 선생님을 1순위로, 다른 분야는 보조 그룹으로 분리해 보여 준다 */
+    const shown = f.showAll ? primary : primary.slice(0, 5);
     const secondaryBlock = secondary.length
       ? `<div class="find-secondary" id="findSecondary">`
         + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
@@ -8954,40 +9457,46 @@ function resultParts(ctx) {
       + secondaryBlock;
   }
 
-  /* v219 — 확인된 선생님이 0명이면 명수를 세어 보여주지 않고 '심사 중인 선생님 예시'로 정직하게 표기 */
-  const countHTML = !verifiedAny
-    ? '심사 중인 선생님 예시'
-    : (secondary.length
+  /* v225 — 결과 헤더(상태별): S0 합류한 선생님 0명 / S1 선생님 N명 · 확인 완료 / S2 예약할 수 있는 선생님 N명 */
+  let countHTML;
+  if (isS0) {
+    countHTML = '일산동구·파주 · 합류한 선생님 <b>0명</b>';
+  } else if (state === SUPPLY_STATE.S1) {
+    countHTML = `선생님 <b>${list.length}명</b> · 확인 완료`;
+  } else if (state === SUPPLY_STATE.S2) {
+    countHTML = `예약할 수 있는 선생님 <b>${list.length}명</b>`;
+  } else {
+    countHTML = secondary.length
       ? `추천 <b>${primary.length}명</b> <small>다른 분야 ${secondary.length}명</small>`
-      : `선생님 <b>${list.length}명</b>`);
-  const showReset = hasExtraFilter || regionCondOn || !!qTrim || !!f.favOnly;
-  return { list, primary, secondary, qTrim, qEmpty, verifiedAny, activeFilters, hasExtraFilter, regionCondOn, listHTML, countHTML, showReset };
+      : `선생님 <b>${list.length}명</b>`;
+  }
+  const showReset = activeFilterKeys(ctx).length > 0 || condId !== '전체' || !!qTrim || (!!f.favOnly && (state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3));
+  return { list, primary, secondary, qTrim, isS0, state, condId, condLabel, listHTML, countHTML, showReset };
+}
+
+function resetFindState(ctx) {
+  ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', license: '전체', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false, condOpen: false };
+  ctx.state.homeRegion = 'all';
+  ctx.state._findFavKeep = false;
+  ctx.save();
+  ctx.rerender();
 }
 
 function html(ctx) {
   const f = ctx.state.find;
   f.cond = normalizeCond(f.cond);
+  if (!f.license) f.license = '전체';
   const R = resultParts(ctx);
-  const { verifiedAny, activeFilters, qEmpty, qTrim, listHTML } = R;
+  const { isS0, qEmpty, qTrim, listHTML } = R;
   const recent = (ctx.state.recentSearch || []).map(cleanRecent).filter(Boolean);
+  const filterKeys = activeFilterKeys(ctx);
+  const AF_LABEL = { region: '지역', license: '직종', gender: '성별', career: '경력', day: '요일', time: '시간대' };
+  const AF_VAL = (k) => (k === 'region' ? ctx.region(f.region).label : f[k]);
+  const activeFilterChips = filterKeys.map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(AF_VAL(k))})">${AF_LABEL[k]} · ${esc(AF_VAL(k))} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
-  /* v168 · 활동 중 선생님이 없으면 지역 칩의 '바로 예약'을 '상담 가능'으로 바꿔 보여 준다 */
-  /* v208 — 지역 칩 라벨+값 경계에 공백 문자와 CSS gap을 함께 둔다(렌더 textContent·innerText 붙음 0) */
-  const regionChips = REGIONS.map((r) => { const sub = regionSubOf(r); return `<button class="chip" type="button" data-region="${r.id}" aria-pressed="${f.region === r.id}">${r.label}${sub ? ` <small>${sub}</small>` : ''}</button>`; }).join('');
-  /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
-  /* v208 — '아주 크게'에서 분야 칩이 2~3줄로 늘어나 첫 카드 가격·CTA가 탭바에 가리던 문제:
-     v200의 접기 대신 가로 스크롤 1줄로 모든 칩을 보여 준다(CSS: html[data-font-scale="lg"] .chips.cond-chips) */
-  /* v223 — 분야 칩은 아래 fchips223(전체 + 6분야 1줄 가로 스크롤) 하나만 쓴다 */
-  /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
-  const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
-  const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
-    .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
-
-  const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
-  const simple214 = simpleList214();
-  /* v223 — 찾기는 '선생님을 고르는 유일한 곳': 상단 분야 칩 1줄 가로 스크롤(전체 + 6분야)을 항상 보여 준다 */
-  const condChipList223 = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
-  const condChips223 = condChipList223.map((c) => `<button class="fchip223${f.cond === c.id ? ' is-on' : ''}" type="button" data-cond="${esc(c.id)}" aria-pressed="${f.cond === c.id}">${esc(c.label)}</button>`).join('');
+  /* v225 — 밑줄 탭 1줄: 전체 + CONDS 6 (라벨은 CONDS.label 그대로 · 활성 aria-current=true + 2px 블루 인디케이터) */
+  const condTabList = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
+  const condTabs = condTabList.map((c) => `<button class="tabline225-btn" type="button" data-cond="${esc(c.id)}" aria-current="${f.cond === c.id ? 'true' : 'false'}">${esc(c.label)}</button>`).join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -8996,49 +9505,45 @@ function html(ctx) {
       + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
 
-  /* v189 — '심사 중' 반복 정리: 안내는 화면 위쪽 한 문장으로, 카드에는 하단 앰버 배지 한 곳만 */
-  const allReviewing = !ctx.hasBookable();
-  const topNotice = allReviewing
-    ? '<p class="notice find-review-notice" id="findReviewNotice" style="margin:2px 0 10px">지금은 확인 중인 선생님만 있어요. 상담을 남기면 확인되는 대로 먼저 안내해 드려요.</p>'
-    : '';
+  const filterBtn = isS0 ? '' : `<button class="iconbtn filter-btn225" type="button" data-act="filter" id="findFilterBtn225" aria-haspopup="dialog" aria-label="필터${filterKeys.length ? `, ${filterKeys.length}개 적용 중` : ''}">${icon('sliders', { size: 22, stroke: 2 })}${filterKeys.length ? `<span class="fbtn-badge225" aria-hidden="true">${filterKeys.length}</span>` : ''}</button>`;
+
+  const noticeTxt = isS0
+    ? '지금은 상담만 받아요. 확인이 끝나면 일산동구·파주에서 예약·방문이 열리고, 덕양구·일산서구는 열리면 알려드려요.'
+    : (R.state === SUPPLY_STATE.S1
+      ? '확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.'
+      : '예약할 수 있는 선생님이에요.');
+
+  const showRecruit = R.state === SUPPLY_STATE.S0 || R.state === SUPPLY_STATE.S1;
 
   return `
   <div class="topbar">
     <span class="ttl">선생님 찾기</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="gps" aria-label="내 주변 거리순 정렬" aria-pressed="${f.sort === 'distance'}" style="${f.sort === 'distance' ? 'color:var(--blue-d)' : ''}">${icon('pin', { size: 22, stroke: 2 })}</button>
-    <button class="iconbtn" type="button" data-act="favonly" aria-label="찜한 선생님만 보기" aria-pressed="${!!f.favOnly}" style="${f.favOnly ? 'color:var(--red)' : ''}">${icon('heart', { size: 23, stroke: 2 })}</button>
+    ${filterBtn}
   </div>
-  <div class="pad" style="padding-top:6px">
+  <div class="pad find-pad-search225" style="padding-top:6px">
     <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
-      <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
+      <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
-    <div class="fchips223" id="findConds223" role="group" aria-label="전문 분야 선택">${condChips223}</div>
-    <div class="find-filterline211" id="findFilterLine211">
-      <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
-    </div>
-    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
-    <div class="find-tools">
-      <span class="result-count" id="findCount">${R.countHTML}</span>
+  </div>
+  <nav class="tabline225" id="findTabs225" role="group" aria-label="전문 분야 선택">${condTabs}</nav>
+  <div class="pad find-pad-list225">
+    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}<button class="af-chip af-reset225" type="button" data-act="reset">초기화</button></div>` : ''}
+    <div class="find-tools225">
+      <p class="find-count225" id="findCount">${R.countHTML}</p>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
-      ${simple214 ? '' : `<button class="filter-btn" type="button" data-act="filter">${icon('sliders', { size: 16, stroke: 2 })}필터${activeFilters ? `<span class="cnt">${activeFilters}</span>` : ''}</button>
-      <button class="sort-btn" type="button" data-act="sort">${sortLabel}${icon('chev-down', { size: 15, stroke: 2 })}</button>
-      <button class="sort-btn" type="button" data-act="view" aria-pressed="${!!f.twoCol}" aria-label="${f.twoCol ? '2열로 보는 중 · 눌러서 1열로 보기' : '1열로 보는 중 · 눌러서 2열로 보기'}">${f.twoCol ? '2열' : '1열'}</button>`}
     </div>
     <div id="findResults">${listHTML}</div>
-    ${topNotice}
-    <p class="notice" style="margin-top:18px">${ctx.hasBookable()
-      ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다.'
-      : '지금은 상담만 받아요. 확인이 끝나면 일산동구·파주에서 예약·방문이 열리고, 덕양구·일산서구는 열리면 알려드려요.'}</p>
+    <p class="notice find-notice225" style="margin-top:18px">${noticeTxt}</p>
+    ${showRecruit ? `<button class="qlink225" type="button" data-act="teacherApply" id="findRecruit225">${icon('user-plus', { size: 15, stroke: 2 })}이 지역에서 활동할 선생님을 찾고 있어요 → 선생님 지원하기</button>` : ''}
     <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
     <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
   </div>`;
 }
 
-/* v207 — 최근 검색어 정제: 태그 기호·제어문자 제거, 공백 정리, 길이 24자 제한.
-   '평가/상담' 같은 슬래시·중간점 등 일반 기호는 그대로 둔다. */
+/* v207 — 최근 검색어 정제: 태그 기호·제어문자 제거, 공백 정리, 길이 24자 제한 */
 const RECENT_MAX = 24;
 function cleanRecent(s) {
   return String(s == null ? '' : s)
@@ -9072,15 +9577,19 @@ function applyQueryNow(host, ctx) {
   return R;
 }
 
+function syncTabs(host, cond) {
+  host.querySelectorAll('#findTabs225 [data-cond]').forEach((b) => {
+    b.setAttribute('aria-current', b.dataset.cond === cond ? 'true' : 'false');
+  });
+}
+
 function mount(el, ctx) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
-  const q0 = el.querySelector('#findQ');
-  const q = q0;
+  const q = el.querySelector('#findQ');
   if (q) {
     q.addEventListener('input', () => {
       ctx.state.find.q = q.value;
       ctx.state.find.showAll = false;
-      clearTimeout(mount._t); mount._t = null;
       applyQueryNow(el, ctx);
     });
     q.addEventListener('change', () => {
@@ -9091,6 +9600,29 @@ function mount(el, ctx) {
       q.addEventListener('focus', () => { suggBox.hidden = false; });
       q.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== q) suggBox.hidden = true; }, 180); });
     }
+  }
+
+  /* v225 — 밑줄 탭 좌우 키보드 이동(선택 즉시 이동 + 새 활성 탭으로 포커스) */
+  const tabsNav = el.querySelector('#findTabs225');
+  if (tabsNav) {
+    tabsNav.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const btns = Array.from(tabsNav.querySelectorAll('[data-cond]'));
+      const cur = btns.findIndex((b) => b.getAttribute('aria-current') === 'true');
+      if (cur < 0) return;
+      e.preventDefault();
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      const next = btns[(cur + dir + btns.length) % btns.length];
+      ctx.state.find.cond = normalizeCond(next.dataset.cond);
+      ctx.state.find.q = '';
+      ctx.state.find.showAll = false;
+      ctx.save();
+      ctx.rerender();
+      setTimeout(() => {
+        const again = document.querySelector(`#findTabs225 [data-cond="${ctx.state.find.cond}"]`);
+        if (again) { try { again.focus({ preventScroll: true }); again.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+      }, 30);
+    });
   }
 
   el.addEventListener('click', (e) => {
@@ -9107,8 +9639,8 @@ function mount(el, ctx) {
       e.stopPropagation();
       const id = fav.dataset.fav;
       const fp = PARTNERS.find((x) => x.id === id);
-      /* v182 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다(찜 목록도 시드 데이터로 채우지 않는다) */
-      if (fp && isPartnerReviewing(fp)) { ctx.toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
+      /* v225 — 찜은 예약 가능(S2) 선생님만 */
+      if (!fp || !isPartnerBookable(fp)) { ctx.toast('예약이 열리면 실제 선생님을 찜할 수 있어요'); return; }
       if (ctx.state.favs.has(id)) { ctx.state.favs.delete(id); ctx.toast('찜을 해제했어요'); }
       else { ctx.state.favs.add(id); ctx.toast('찜한 선생님에 담았어요'); }
       ctx.save();
@@ -9118,57 +9650,27 @@ function mount(el, ctx) {
     const act = e.target.closest('[data-act]');
     if (act) {
       const a = act.dataset.act;
-      if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
-      else if (a === 'filter') ctx.sheets.openFilter(ctx);
-      else if (a === 'sort') ctx.sheets.openSort(ctx);
-      else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
+      if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'more') { ctx.state.find.showAll = true; ctx.rerender(); }
-      else if (a === 'gps') {
-        if (!navigator.geolocation) { ctx.toast('이 기기에서는 위치를 사용할 수 없어요'); return; }
-        ctx.toast('내 위치를 확인하고 있어요');
-        navigator.geolocation.getCurrentPosition((pos) => {
-          ctx.state.gps = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
-          ctx.state.find.sort = 'distance';
-          ctx.save();
-          ctx.rerender();
-          ctx.toast('가까운 지역 순으로 정렬했어요');
-        }, () => { ctx.toast('위치 권한을 허용하면 거리순으로 볼 수 있어요'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 });
-      } else if (a === 'reset') {
-        /* v176 — 필터 초기화는 지역·홈 선택까지 '전체 지역'으로 함께 맞춘다 */
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false, condOpen: false };
-        ctx.state.homeRegion = 'all';
-        ctx.state._findFavKeep = false;
-        ctx.save();
-        ctx.rerender();
-      } else if (a === 'allregion') {
-        ctx.state.find.region = 'all';
-        ctx.state.find.q = '';
-        ctx.state.find.showAll = false;
-        ctx.state.homeRegion = 'all';
-        ctx.save();
-        ctx.rerender();
-        ctx.toast('지역 전체에서 보여드려요');
-      } else if (a === 'resetall') {
-        /* v176 — favOnly까지 확실히 꺼서 전체 4명이 보이게 · 홈 지역 선택도 전체 지역으로 동기화 */
-        ctx.state.find = { ...ctx.state.find, cond: '전체', region: 'all', q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체', showAll: false, condOpen: false };
-        ctx.state.homeRegion = 'all';
-        ctx.state._findFavKeep = false;
-        ctx.save();
-        ctx.rerender();
-        ctx.toast('전체 선생님을 보여드려요');
-      } else if (a === 'clearq') {
-        /* v191 — 0건 화면의 '검색어 초기화': 검색어만 비우고 지역·분야 필터는 그대로 둔다 */
+      else if (a === 'reset' || a === 'resetall') resetFindState(ctx);
+      else if (a === 'clearq') {
         ctx.state.find.q = '';
         ctx.state.find.showAll = false;
         ctx.save();
         ctx.rerender();
-      } else if (a === 'notify') {
-        const rn = act.dataset.notifyRegion || '';
-        const r = ctx.state.find.region !== 'all' ? ctx.region(ctx.state.find.region) : null;
-        if (rn) ctx.sheets.openNotify(ctx, rn);
-        else if (r) ctx.sheets.openNotify(ctx, r.label);
-      } else if (a === 'tconsult') {
-        /* v209 — 카드 우하단 44px 상담 버튼: 선생님 맥락을 유지한 채 상담 문의로 바로 이동 */
+      } else if (a === 'notify-supply' || a === 'notify-cond') {
+        const st = supplyState();
+        const condId = normalizeCond(ctx.state.find.cond);
+        const label = condId === '전체' ? '전체 분야' : (condLabelOf(condId) || condId);
+        ctx.sheets.openSupplyNotify(ctx, {
+          source: a === 'notify-supply' ? 'supply-notice' : 'cond-notice',
+          field: label,
+          region: '일산동구·파주',
+          state: st,
+        });
+      } else if (a === 'teacherApply') ctx.sheets.openApply(ctx);
+      else if (a === 'toconsult') ctx.go('consult');
+      else if (a === 'tconsult') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;
         ctx.state.consult.teacherId = p.id;
@@ -9177,8 +9679,6 @@ function mount(el, ctx) {
         ctx.save();
         ctx.go('consult', { push: true });
       } else if (a === 'tbook') {
-        /* v217 — '예약' 버튼은 실제로 예약 화면(booking/{id})으로 간다(상세로만 가던 동선·문구 불일치 해소).
-           예약 가능(bookable)이 아니면 상담 화면으로 보낸다. */
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;
         if (!isPartnerBookable(p)) {
@@ -9195,56 +9695,41 @@ function mount(el, ctx) {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (p && q && q.value) { saveRecent(ctx, q.value); ctx.save(); }
         ctx.go(`detail/${act.dataset.id}`, { push: true });
-      } else if (a === 'toconsult') {
-        ctx.go('consult');
       }
       return;
     }
     const fclr = e.target.closest('[data-fclear]');
     if (fclr) {
-      ctx.state.find[fclr.dataset.fclear] = '전체';
+      const k = fclr.dataset.fclear;
+      if (k === 'region') { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
+      else ctx.state.find[k] = '전체';
       ctx.state.find.showAll = false;
       ctx.save();
       ctx.rerender();
       return;
     }
-    const chip = e.target.closest('[data-region],[data-cond]');
-    if (chip) {
-      /* v174 — 지역·분야를 새로 고르면 이전 검색어가 남아 빈 결과가 되지 않게 검색어를 비운다 */
+    const tab = e.target.closest('#findTabs225 [data-cond]');
+    if (tab) {
+      /* v225 — 밑줄 탭: 분야 전환(검색어 비움) · 활성 인디케이터 이동 */
+      ctx.state.find.cond = normalizeCond(tab.dataset.cond);
       ctx.state.find.q = '';
       ctx.state.find.showAll = false;
-      if (chip.dataset.region) {
-        /* v176 — 열린 지역(전체 지역 포함)은 홈 지역 선택과 같은 값으로 동기화한다.
-           오픈 전 지역(덕양구·일산서구)은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 바꾸지 않는다. */
-        ctx.state.find.region = chip.dataset.region;
-        const rr176 = ctx.region(chip.dataset.region);
-        if (rr176 && rr176.status === 'open') ctx.state.homeRegion = chip.dataset.region;
-        ctx.state._findFavKeep = false;
-      }
-      if (chip.dataset.cond) {
-        /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
-        const nextCond = normalizeCond(chip.dataset.cond);
-        ctx.state.find.cond = nextCond;
-        if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
-          ctx.state.find.region = 'all';
-          ctx.state.homeRegion = 'all';
-          ctx.toast('이 분야 선생님은 다른 지역에 있어요. 지역 전체로 보여드려요');
-        }
-      }
       ctx.save();
       ctx.rerender();
+      setTimeout(() => {
+        const on = document.querySelector('#findTabs225 [aria-current="true"]');
+        if (on) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+      }, 30);
     }
   });
-
-  /* v214 — 카드 루트가 더 이상 role=button 이 아니므로 키보드 처리도 이름 버튼(button) 기본 동작을 그대로 쓴다 */
 }
 
-return { title, distanceKm, matchesCond, filtered, html, mount };
+return { title, distanceKm, matchesCond, LICENSE_OPTIONS, filtered, html, mount };
 })());
 
 __def('screens/detail', (function() {
 const { icon } = __imp('icons');
-const { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml } = __imp('data');
+const { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml, partnerBadgeOf, monogramOf } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -9252,12 +9737,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 const title = '선생님 소개 — 똑똑쌤';
 
 const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
-/* v186 — 상세 화면 지역 표기도 홈·찾기와 같은 문구로 통일(뮤즈 21:00: 상세 '일산동구만' → '일산동구·파주 상담 가능').
-   v189 — '심사 중' 반복 정리로 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만).
-   선생님별 세부 권역(p.areas)은 찾기·홈의 지역 필터에만 쓰고, 상세 안내는 고객에게 약속한 상담 가능 지역 한 가지로 쓴다. */
+/* v225 — 상세 지역 표기: 고객에게 약속한 상담 가능 지역 한 가지로 쓴다 + 예약 가능일 때만 '바로 예약' */
 const DETAIL_REGION = '일산동구·파주';
-/* v189 — '심사 중' 반복 정리: 지역 표기에는 심사 문구를 붙이지 않는다(히어로 배지 + '왜 심사 중인가요?'에만) */
-const detailRegionText = (reviewing) => (reviewing ? `${DETAIL_REGION} 상담 가능` : `${DETAIL_REGION} 바로 예약`);
 
 /* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
@@ -9267,16 +9748,19 @@ const row = (k, v) => `<div class="row"><span class="k">${esc(k)}</span><span cl
 
 function html(ctx, id) {
   const p = partnerOf(id);
-  /* v217 — 상태 3축 분리: placeholder(프로필 심사 중 자리) / 승인됐지만 예약 준비 중 / 예약 가능(bookable) */
-  const placeholder = !isPartnerApproved(p);
+  /* v225 — 상태 3종: 예시(S0: example:true) / 확인 완료 · 예약 준비 중(S1: approved, 보험 전) / 예약 가능(S2: bookable) */
+  const example = isExamplePartner(p) || (!isPartnerApproved(p) && !isPartnerBookable(p));
+  const approved = isPartnerApproved(p);
   const bookable = isPartnerBookable(p);
-  const reviewing = !bookable;
+  const preparing = approved && !bookable;
+  const badge = partnerBadgeOf(p);
+  const badgeCls = bookable ? 'is-ok' : (preparing ? 'is-wait' : 'is-example');
   const revs = reviewsForTeacher(ctx.serverReviews(), p);
   const rsum = reviewSummaryOf(revs);
-  const intro = placeholder
-    ? '선생님 확인이 끝나면 전문 분야와 소개가 여기에 보여요.'
-    : `${esc(p.fieldLabel)} 분야의 ${esc(p.license)} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.${p.intro ? ` ${esc(p.intro)}` : ''}`;
-  /* v217 — 신뢰 문구 시점 정합: 면허는 선생님별 licenseVerified, 보험은 POLICY.insuranceActive && insuranceCovered 일 때만 완료형 */
+  const fieldDisp = condLabelOf(p.field) || p.fieldLabel;
+  const intro = example
+    ? ''
+    : `${esc(fieldDisp)} 분야의 ${esc(p.license)} 선생님이 ${DETAIL_REGION}에서 집으로 방문해 1:1 운동을 함께해요.${p.intro ? ` ${esc(p.intro)}` : ''}`;
   const licenseOk = p.licenseVerified === true;
   const careerOk = p.careerVerified === true;
   const insOk = POLICY.insuranceActive === true && p.insuranceCovered === true;
@@ -9284,19 +9768,31 @@ function html(ctx, id) {
   const verifyIns = insOk ? '배상책임보험 가입 완료 · 회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용';
   const verifyCareer = careerOk ? '경력 확인 완료' : '경력 확인 후 공개';
   const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
-  const availOk = bookable ? '무료 평가 상담 · 예약 · 결제' : (placeholder ? '무료 평가 상담 (카카오톡 · 전화 문의)' : '무료 평가 상담 (카카오톡 · 전화 문의)');
-  const availWait = bookable
-    ? '없어요 — 지금 바로 예약할 수 있어요'
-    : (placeholder ? '예약·결제 (선생님 확인 후 열려요)' : '예약·결제 (보험 가입·활동 시작 후 열려요)');
+
+  const headMeta = `${p.license} · ${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
+
+  /* 가용 박스 — '지금 할 수 있어요' 양성 우선 · 아직 안 되는 것은 '예약·결제' 시점형으로만 */
+  const availBox = bookable
+    ? `<section class="avail-box214" id="detailAvailBox214" aria-label="지금 할 수 있는 것">
+    <div class="ab-row ab-ok214"><b>지금 할 수 있어요</b><span>예약·결제를 지금 바로 할 수 있어요</span></div>
+  </section>`
+    : `<section class="avail-box214" id="detailAvailBox214" aria-label="지금 할 수 있는 것">
+    <div class="ab-row ab-ok214"><b>지금 할 수 있어요</b><span>무료 평가 상담 (카카오톡 · 상담 신청)</span></div>
+    <div class="ab-row ab-wait214"><b>예약·결제</b><span>${example ? '선생님 합류 후 열려요' : '보험 가입 후 열려요'}</span></div>
+  </section>`;
+
   const regionNote = bookable
-    ? '일산동구·파주 바로 예약 가능. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
-    : (placeholder
-      ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
-      : '일산동구·파주 상담 가능. 보험 가입·활동 시작 후 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.');
-  /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 예약 가능 전까지 비노출 */
-  /* v223 — 상세 히어로: 유아틱 일러스트 제거 → 깔끔한 화이트/슬레이트 카드 + 56px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사)
-     + 직종·전문 분야·지역 + 정직 상태 배지(프로필 심사 중 / 활동 준비 중 / 예약 가능) */
-  const statusTxt223 = bookable ? '예약 가능' : (placeholder ? '프로필 심사 중' : '활동 준비 중');
+    ? '일산동구·파주 바로 예약. 덕양구·일산서구는 오픈 알림을 받아 보세요.'
+    : (preparing
+      ? '일산동구·파주에서 상담할 수 있어요. 보험 가입이 끝나면 예약이 열려요.'
+      : '일산동구·파주에서 상담할 수 있어요. 선생님이 합류하면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 받아 보세요.');
+
+  const whyBlock = example
+    ? ''
+    : (preparing
+      ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 지금은 무료 평가 상담과 오픈 소식을 받을 수 있어요.</p></details></div>`
+      : '');
+
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -9305,41 +9801,41 @@ function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <section class="detail-head214 detail-head223" aria-label="선생님 기본 정보">
-    ${avatarHtml(p, { cls: 'm223 m223-56' })}
+  <section class="detail-head214 detail-head223 detail-head225" aria-label="선생님 기본 정보">
+    ${avatarHtml(p, { cls: `m223 m223-56 m225${monogramOf(p) === 'OT' ? ' m225--ot' : ''}` })}
     <div class="dh-body">
-      <span class="badge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt223)}</span>
+      <span class="badge223 ${badgeCls}">${esc(badge)}</span>
       <h2>${esc(p.name)}</h2>
-      <p>${esc(p.license)} · ${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
+      <p>${esc(headMeta)}</p>
     </div>
   </section>
 
-  <section class="avail-box214" id="detailAvailBox214" aria-label="지금 가능한 것과 준비 중인 것">
-    <div class="ab-row ab-ok214"><b>지금 할 수 있는 것</b><span>${esc(availOk)}</span></div>
-    <div class="ab-row ab-wait214"><b>아직 안 되는 것</b><span>${esc(availWait)}</span></div>
-  </section>
+  ${example ? '<p class="detail-example-note225" id="detailExampleNote225">이 화면은 선생님 프로필이 어떻게 보여지는지 알려드리는 예시예요. 실제 선생님이 아니에요.</p>' : ''}
 
-  <!-- v222 — 첫 결제 시 40분 무료 평가 쿠폰 안내(결제 오픈 전에는 '열리면 적용'으로 정직하게) -->
+  ${availBox}
+
+  <!-- v225 — 첫 결제 시 40분 무료 평가 쿠폰 안내(결제 오픈 전에는 '열리면 적용'으로 정직하게) -->
   <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>첫 결제 시 40분 무료 평가 쿠폰</b>${bookable ? ' 포함' : ' · 예약·결제가 열리면 적용돼요'}</span></p>
 
-  <div class="stat-line214">
+  <!-- v225 — 공개 가격 줄: 홈과 같은 공개 상수(무료 40분 · 90,000원 · 900,000원). '확인 후 안내' 폐기 -->
+  <div class="stat-line214" id="detailStatLine225">
     <span><b>무료</b> 첫 방문 평가 40분</span>
-    ${bookable ? `<span><b>${won(BRAND.price)}원</b> 1회 60분</span><span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>` : `<span>${placeholder ? '이용 금액은 확인 후 안내' : '예약 준비 중 · 이용 금액은 확인 후 안내'}</span>`}
+    <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
+    <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
   </div>
 
-  ${placeholder ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>왜 아직 예약이 안 되나요?</summary><p>선생님의 면허 원본·경력 서류를 확인하는 동안이에요. 면허가 확인되면 프로필이 공개되고, 배상책임보험 가입(활동 시작 전 적용)을 마치면 활동을 시작해요. 지금은 상담으로 먼저 문의하시면 심사 완료 후 우선 안내드려요.</p></details></div>`
-    : (bookable ? '' : `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 이 화면에서 예약·결제가 열려요. 배상책임보험은 아직 가입 예정이며, 지금은 무료 평가 상담을 먼저 받아요.</p></details></div>`)}
+  ${whyBlock}
 
   <div class="pad">
-    ${reviewing ? `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>` : ''}
-    ${placeholder ? '' : `<div class="sec" style="margin-top:22px">
+    ${bookable ? '' : `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>`}
+    ${example ? '' : `<div class="sec" style="margin-top:22px">
       <div class="sec-head"><h3>소개</h3></div>
       <p class="detail-intro">${intro}</p>
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>`}
 
-    ${placeholder ? '' : `<div class="sec">
+    ${example ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>
       <div class="card">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
@@ -9355,17 +9851,17 @@ function html(ctx, id) {
     ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
       + revs.slice(0, 5).map(reviewCardHtml).join('')
     : `<div class="rec-empty">
-        <h3>첫 방문 후기가 곧 쌓여요</h3>
-        <p>실제 방문을 마친 분의 후기만 올라와요.</p>
+        <h3>아직 후기가 없어요</h3>
+        <p>실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.</p>
       </div>`}
     </div>
 
     <div class="sec">
       <div class="sec-head"><h3>방문 안내</h3></div>
       <div class="card rows">
-        ${row('방문 지역', detailRegionText(reviewing))}
-        ${row('가능한 요일', placeholder ? '희망 요일 상담 시 확인' : `${daysLabel(p.days)}요일`)}
-        ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : '상담 후 안내')}
+        ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
+        ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
+        ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
         ${row('첫 방문 평가', '첫 결제 시 40분 무료 평가 쿠폰 포함 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
@@ -9396,29 +9892,38 @@ function html(ctx, id) {
       </div>
     </div>
 
-    <p class="notice" style="margin-top:18px">${placeholder ? '선생님 프로필은 면허·경력 검증이 끝나면 검증된 사진과 정보로 표시돼요.' : (bookable ? '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.' : '면허·경력 확인을 마친 정보만 표시해요. 보험 가입·활동 시작 후 예약이 열려요.')}</p>
+    <p class="notice" style="margin-top:18px">${example
+      ? '예시 화면이에요. 실제 선생님 프로필은 면허·경력을 확인한 정보만 올라와요.'
+      : (bookable ? '선생님 프로필은 면허·경력 검증을 마친 정보만 표시해요.' : '면허·경력 확인을 마친 정보만 표시해요. 보험 가입·활동 시작 후 예약이 열려요.')}</p>
   </div>`;
 }
 
 function mount(el, ctx, id) {
   loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   const p = partnerOf(id);
+  const example = isExamplePartner(p) || (!isPartnerApproved(p) && !isPartnerBookable(p));
   const bookable = isPartnerBookable(p);
-  const reviewing = !bookable;
   const fav0 = bookable && ctx.state.favs.has(p.id);
   const chatOpen = ctx.chatOpen();
 
-  /* v222 — 주 버튼은 '이 선생님으로 시작하기 (첫 결제 무료 평가 쿠폰)'
-     · 예약 가능(bookable): 해당 선생님 booking/{id}(상품 eval — 첫 방문 무료 평가) 로 이동
-     · 심사 중(reviewing): 실결제·실예약 차단 유지 — 클릭 시 '면허·보험 확인 후 예약·결제가 열려요 · 오픈 알림 신청' 시트로 정직 안내 */
-  const startLabel = '<span>이 선생님으로 시작하기</span><small>첫 결제 무료 평가 쿠폰</small>';
-  ctx.setFixed(`<div class="cta-bar detail-bar209"><div class="detail-cta${reviewing ? ' is-two' : ''}">
-    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}"${reviewing ? ' disabled' : ''} aria-label="${reviewing ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : (fav0 ? '찜 해제' : '찜하기')}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
-    ${reviewing
-    ? `<button class="btn start-btn222" type="button" data-act="start">${startLabel}</button>`
-    : `<button class="btn line" type="button" data-act="chat" aria-label="선생님 채팅">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book">${startLabel}</button>`}
-  </div>${reviewing ? '<p class="detail-fav-note209" id="detailFavNote209">선생님 확인 후 찜할 수 있어요</p>' : ''}</div>`);
+  /* v225 — 하단 고정 CTA 3상태
+     · 예시(S0): 하트 없음 · '합류하면 알려받기'(알림 시트 example-notice)
+     · 확인 완료·예약 준비 중(S1): 하트 없음 · '예약 오픈 소식 받기'(teacher-notice)
+     · 예약 가능(S2): 하트 + 채팅 + '이 선생님으로 예약하기'(booking/{id}) + 쿠폰 서브라인 */
+  let fixedHtml;
+  if (bookable) {
+    fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
+    <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
+    <button class="btn line" type="button" data-act="chat" aria-label="선생님 채팅">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>첫 결제 시 40분 무료 평가 쿠폰</small></button>
+  </div></div>`;
+  } else {
+    const label = example ? '합류하면 알려받기' : '예약 오픈 소식 받기';
+    fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta is-two">
+    <button class="btn start-btn222" type="button" data-act="start"><span>${label}</span></button>
+  </div></div>`;
+  }
+  ctx.setFixed(fixedHtml);
 
   /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다
      v192 — 기존 문의 본문이 이미 있으면 절대 덮어쓰지 않는다(데이터 유실 방지) */
@@ -9433,7 +9938,6 @@ function mount(el, ctx, id) {
       else if (curBody.trim() === consultPrefillFor(qctx)) { c0._bodyPrefill = true; }
       else { c0._bodyPrefill = false; }
     } else if (prevQ && curBody.trim() === prevPrefill) {
-      /* 검색 맥락이 사라지고 본문이 그 프리필뿐이면 비운다(v191 동작 유지) — 사용자가 쓴 본문은 건드리지 않는다 */
       c0.body = '';
       c0._bodyPrefill = false;
     }
@@ -9444,11 +9948,10 @@ function mount(el, ctx, id) {
     ctx.state._consultKeepTeacher = true;
     ctx.go('consult', { push: true });
   };
-  /* v222 — '이 선생님으로 시작하기': 예약 가능이면 그 선생님 booking/{id}(product eval) · 심사 중이면 정직 안내 시트 */
   const startWithTeacher = () => {
     if (!isPartnerBookable(p)) {
       if (ctx.sheets && typeof ctx.sheets.openTeacherNotify === 'function') ctx.sheets.openTeacherNotify(ctx, p);
-      else ctx.toast('면허·보험 확인 후 예약·결제가 열려요 · 오픈 알림 신청');
+      else ctx.toast('예약이 열리면 가장 먼저 알려드릴게요');
       return;
     }
     ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: 'eval', dateIso: '', time: null, agree: false };
@@ -9461,7 +9964,6 @@ function mount(el, ctx, id) {
     if (!b) return;
     const act = b.dataset.act;
     if (act === 'fav') {
-      /* v217 — 예약 가능(bookable) 선생님만 찜 대상 */
       if (!isPartnerBookable(p)) { ctx.toast('예약이 열리면 실제 선생님을 찜할 수 있어요'); return; }
       const on = !ctx.state.favs.has(p.id);
       if (on) ctx.state.favs.add(p.id); else ctx.state.favs.delete(p.id);
@@ -9488,7 +9990,6 @@ function mount(el, ctx, id) {
     if (b.dataset.act === 'back') ctx.back('find');
     else if (b.dataset.act === 'consult') goConsult();
     else if (b.dataset.act === 'share') {
-      /* v182 — 다른 공유 버튼과 같은 방식(복사 실패 시 대체 복사, 실제 성공했을 때만 성공 안내)으로 통일 */
       const text = `똑똑쌤 ${p.name} 선생님 소개\n${location.href}`;
       if (ctx.sheets && ctx.sheets.copyText) ctx.sheets.copyText(ctx, text, '선생님 소개 주소를 복사했어요. 붙여넣어 보내 주세요');
       else ctx.toast('선생님 소개 주소를 복사하지 못했어요');
@@ -9720,10 +10221,10 @@ function ctaHTML(ctx) {
 function blockedHTML(p, ctx) {
   /* v217 — 예약 개방 가드: 승인 선생님이어도 보험 계약(활동 시작 전 적용)·면허 확인 전에는 예약·결제를 열지 않는다 */
   const approvedPending = isPartnerApproved(p);
-  const badge = approvedPending ? '예약 준비 중' : p.status;
+  const badge = approvedPending ? '예약 준비 중' : '예시';
   const body = approvedPending
     ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
-    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
+    : '선생님이 합류하면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 합류 소식을 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -10446,7 +10947,7 @@ return { title, html, mount };
 
 __def('screens/consult', (function() {
 const { icon } = __imp('icons');
-const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml } = __imp('data');
+const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE } = __imp('data');
 const { api } = __imp('core/api');
 const { digits } = __imp('core/auth');
 const { live } = __imp('core/live');
@@ -10669,13 +11170,17 @@ function html(ctx) {
       </div>
     </div>`;
 
-  /* v174 — 예약 진입이 막힌 이유(모든 선생님 프로필 심사 중)를 상담 화면 첫머리에 분명히 안내 */
-  /* v192 — 안내 카드는 클래스 기반(아주 크게·짧은 화면에서 첫 화면 카카오 상담 버튼이 탭바에 가리지 않게 간격 압축) */
-  const reviewNotice = !ctx.hasBookable()
+  /* v225 — 상담 첫머리 상태 안내: S0 지금은 상담만 / S1 예약 전 궁금한 점을 먼저 / S2 안내 없음 */
+  const supplySt = supplyState();
+  const reviewNotice = supplySt === SUPPLY_STATE.S0
     ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
       + '<b>지금은 상담만 받고 있어요</b>'
-      + '<p>선생님 확인이 끝나면 예약과 결제가 열려요.</p></div>'
-    : '';
+      + '<p>선생님이 합류하면 예약과 결제가 열려요. 궁금한 점을 먼저 물어보세요.</p></div>'
+    : (supplySt === SUPPLY_STATE.S1
+      ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
+        + '<b>예약 전 궁금한 점을 먼저 물어보세요</b>'
+        + '<p>확인을 마친 선생님은 예약 준비 중이에요. 보험 가입이 끝나면 예약·결제가 열려요.</p></div>'
+      : '');
 
   return `
   <div class="topbar">
@@ -11141,7 +11646,7 @@ return { title, html, mount };
 
 __def('screens/records', (function() {
 const { icon } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML } = __imp('data');
+const { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML, supplyState, SUPPLY_STATE } = __imp('data');
 const { sessionToken, sessionPhone } = __imp('core/auth');
 const { live, loadRecords } = __imp('core/live');
 const store = __imp('core/store');
@@ -11506,12 +12011,23 @@ function scheduleHtml(ctx) {
       <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
     </div>`;
   })() : '';
+  /* v225 — 관리 일정 빈 상태: 상태 3종(S0 합류 전 · S1 예약 준비 중 · S2 예약 가능) */
+  const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card" id="manageEmptyCard">
-      <p class="eyebrow">첫 방문 평가 무료</p>
-      <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S0 ? '첫 방문 평가 무료' : (supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 평가 무료')}</p>
+      ${supplySt === SUPPLY_STATE.S0
+    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 방문 40분 무료 평가로 시작해요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>
-      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+      <button class="btn" type="button" data-act="notify">소식 받기</button>
+      <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
+    : (supplySt === SUPPLY_STATE.S1
+      ? `<h3>예약이 열리면 여기에 보여요</h3>
+      <p>확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.</p>
+      <button class="btn" type="button" data-act="notify">소식 받기</button>`
+      : `<h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+      <button class="btn" type="button" data-act="book">무료 평가 요청하기</button>
+      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>`)}
     </div>` : '';
   const upRows = up.map((b) => {
     const bp = ctx.partner(b.partnerId);
@@ -11938,6 +12454,8 @@ function mount(el, ctx) {
       return;
     }
     if (a === 'share') ctx.sheets.openReport(ctx);
+    else if (a === 'notify') ctx.sheets.openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주' });
+    else if (a === 'consult') ctx.go('consult');
     else if (a === 'book') {
       ctx.bookOrConsult('eval');
     } else if (a === 'find') ctx.go('find');
@@ -13422,7 +13940,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v224',
+  version: 'v225',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
