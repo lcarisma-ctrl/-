@@ -1,0 +1,25 @@
+/* ==========================================================================
+   똑똑쌤 v221 — 재심사 버그 8건 마감 패치 (상담 중심 동선 유지 · 버그 수정만)
+   1) 관리(records) '로그인 필요' 칩 잘림   2) 홈 가격 카드 캡션 대비 AA
+   3) 키보드 시 로그인 시트 헤더 잘림(gate.css)  4) demo/ops 영수증 z-index(app.template)
+   5) 상담 옵션 칩 44px·'선택 취소'·아코디언 모션  6) 프로모 자동 전환 OFF
+   7) 홈 하단 중복 CTA 제거                   8) ops 둘러보기·demo 상세 문구 정합
+   ========================================================================== */
+
+/* 1) 관리(기록) 상단 '가족 공유 · 로그인 필요' 칩 — 상세 전용 원형 규칙(v218)에서 분리해 글자 칩 유지 · 잘림 0 */
+.share-pill--text,
+.app[data-screen="records"] .share-pill {
+  width: auto; height: auto; min-height: var(--tap);
+  padding: 0 12px 0 8px; border-radius: var(--r-pill); white-space: nowrap; gap: 4px;
+}
+.share-pill--text .sp-need203,
+.app[data-screen="records"] .share-pill .sp-need203 { margin-left: 4px; padding-left: 8px; font-size: var(--fs-12); }
+
+/* 2) 찾기 지역 칩 <small> — opacity .8(4.25:1) 제거로 대비 6.85:1 확보 */
+.chip small { opacity: 1; }
+
+/* 5) 아코디언(details) 개폐 모션의 감속 모드 — JS(WAAPI) + CSS 이중 보장 */
+@media (prefers-reduced-motion: reduce) {
+  details > summary { transition: none !important; }
+  details[open] > * { animation: none !important; }
+}

@@ -110,17 +110,18 @@
 .faq { border: 1px solid var(--line); box-shadow: none; }
 .price-card { background: var(--blue-d); box-shadow: none; border-radius: var(--r-hero); padding: var(--sp-6) var(--sp-5); }
 .price-card > p { color: var(--on-brand-sub); }                                                /* 4.71:1 */
-.price-row { background: rgba(255, 255, 255, .10); border: 0; }
-.price-row .l span { color: var(--on-brand-sub); }                                             /* 4.71:1 (구 #cfe4ff 4.17) */
-.price-row .r span { color: var(--on-brand-warn); }                                             /* 4.64:1 (구 #ffd9cc 4.13) */
-.price-rule198 { background: rgba(255, 255, 255, .10); border: 0; }
+/* v221 — 흰 10% 틴트(#3274DE)가 캡션 대비를 3.86~3.92로 떨어뜨려 어두운 틴트(합성 #1756BB)로 교체 → E6F0FF 5.92 · FFE9E2 5.84 */
+.price-row { background: rgba(0, 0, 0, .14); border: 0; }
+.price-row .l span { color: var(--on-brand-sub); }                                             /* 5.92:1 on 합성 #1756BB */
+.price-row .r span { color: var(--on-brand-warn); }                                            /* 5.84:1 on 합성 #1756BB */
+.price-rule198 { background: transparent; border: 0; }
 .price-rule198 p { color: var(--on-brand-sub); }
 .legal { margin-top: var(--sp-8); padding-top: var(--sp-5); }
 
 /* 6-3) 찾기 — 카드 4장 + 버튼 4개 → 리스트 행 4개 ------------------------ */
 .find-search { min-height: 48px; padding: 0 var(--sp-3); border: 0; background: var(--gray-2); border-radius: 14px; }
 .find-search input { min-height: 46px; font-size: var(--fs-15); }
-.chip { min-height: 36px; padding: 0 var(--sp-3); border: 0; background: var(--gray-2); font-size: var(--fs-13); color: var(--sub); }
+.chip { min-height: 44px; padding: 0 var(--sp-3); border: 0; background: var(--gray-2); font-size: var(--fs-13); color: var(--sub); }   /* v221 — 44px 터치 타깃 복원(상담 옵션 칩 18개) */
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--gray-0); }
 .find-tools { margin: var(--sp-4) 0 0; min-height: 24px; }
 .result-count { font-size: var(--fs-13); color: var(--cap); }
@@ -139,8 +140,9 @@
 .tcard .tmeta209 { font-size: var(--fs-14); color: var(--sub); }
 
 /* 6-4) 상세 --------------------------------------------------------------- */
-.share-pill { width: var(--tap); height: var(--tap); padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--gray-0); }
-.share-pill span { display: none; }                                                /* '공유' 글자 → 아이콘만 44px */
+/* v221 — 원형 아이콘 전용 규칙은 상세 화면으로만 좁힌다(관리 화면 '가족 공유 · 로그인 필요' 칩 잘림 해소) */
+.app[data-screen="detail"] .share-pill { width: var(--tap); height: var(--tap); padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--gray-0); }
+.app[data-screen="detail"] .share-pill span { display: none; }                     /* '공유' 글자 → 아이콘만 44px */
 .detail-head214 { border: 0; border-radius: 0; background: transparent; padding: var(--sp-4) 0 var(--sp-3); }
 .detail-head214 .ava214 { width: 56px; height: 56px; border-radius: 50%; }
 .detail-head214 h2, .detail-head214 .dh-body b { font-size: var(--fs-20); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); }

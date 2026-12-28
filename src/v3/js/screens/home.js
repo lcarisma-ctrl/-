@@ -171,7 +171,7 @@ export function html(ctx) {
     <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
       ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
     </div>
-    <button class="hero-pause" id="heroPause" type="button" data-act="heropause" aria-pressed="false" aria-label="홍보 슬라이드 자동 넘김 잠시 멈춤">${icon('pause', { size: 18, stroke: 2 })}</button>
+    <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
   </div>
 
   ${loginBanner}
@@ -294,10 +294,7 @@ export function html(ctx) {
       </details>
     </div>
 
-    <!-- v220 · 블록 6 — 최하단 상담 CTA 1회(홈 전체 2회: 상단 히어로 + 최하단) -->
-    <div class="home-cta220" id="homeCta220">
-      <button class="btn home-cta220-btn" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">무료 평가 상담하기</button>
-    </div>
+    <!-- v221 — 홈 하단 중복 CTA 제거(뮤즈 id:839): 상단 히어로 주 CTA 1개로 단일 전환 흐름 -->
 
     <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
     <details class="legal-more219" id="homeLegal219">
@@ -319,8 +316,9 @@ export function html(ctx) {
           스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
 let heroTimer = null;
 let heroCleanup = null;
-/* v216 — 자동 전환 완화: 첫 화면 정지 안정감을 위해 9초(≥8초) 간격 */
-const HERO_INTERVAL = 9000;
+/* v221 — 뮤즈 id:839: 프로모 배너 자동 전환 기본 OFF · 사용자가 도트·스와이프로 직접 넘길 때만 전환 */
+const HERO_AUTOPLAY = false;
+const HERO_INTERVAL = 9000;   /* 자동 전환을 쓸 경우의 간격(참고값) — 기본은 시작하지 않는다 */
 const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
@@ -387,7 +385,7 @@ function setupHeroCarousel(el, ctx) {
       s.removeAttribute('tabindex');
       if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
     });
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer, intervalMs: HERO_INTERVAL }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!(HERO_AUTOPLAY && heroTimer), intervalMs: HERO_AUTOPLAY ? HERO_INTERVAL : 0 }; } catch (_) {}
   };
   const go = (i, smooth = true) => {
     const to = ((i % n) + n) % n;
@@ -473,6 +471,7 @@ function setupHeroCarousel(el, ctx) {
     pauseBtn.innerHTML = icon(userPaused ? 'play' : 'pause', { size: 18, stroke: 2 });
   };
   const startTimer = () => {
+    if (!HERO_AUTOPLAY) return;   /* v221 — 자동 전환 기본 OFF */
     if (reduce || userPaused) return;
     if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     heroTimer = setInterval(() => {
@@ -497,7 +496,7 @@ function setupHeroCarousel(el, ctx) {
     }
   };
   paintPause();
-  startTimer();
+  if (HERO_AUTOPLAY) startTimer();
   try {
     const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mq && mq.addEventListener) mq.addEventListener('change', (e) => {

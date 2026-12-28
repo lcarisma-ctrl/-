@@ -39,7 +39,7 @@
 
 /* 4) 홈 섹션 정리 — FAQ·비교표 한 섹션 · 작은 고지/안내문 기본 접힘(details) */
 .sec > .home-more214 + .home-more214 { margin-top: var(--sp-2); }
-.price-rule-more219 { margin-top: var(--sp-3); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.10); overflow: hidden; }
+.price-rule-more219 { margin-top: var(--sp-3); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(0,0,0,.14); overflow: hidden; }   /* v221 — 어두운 틴트(대비 ≥5.8:1) */
 .price-rule-more219 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--tap); padding: 0 14px; font-size: var(--fs-15); font-weight: var(--fw-sb); color: #E6F0FF; }
 .price-rule-more219 > summary::-webkit-details-marker { display: none; }
 .price-rule-more219 > summary span { font-size: var(--fs-15); font-weight: var(--fw-eb); color: #fff; }

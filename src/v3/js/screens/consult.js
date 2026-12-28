@@ -168,7 +168,7 @@ export function html(ctx) {
         <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
         <div class="inq-ctx-acts">
           ${ctxFillShown ? `<button type="button" id="inqCtxFill" data-act="ctx-fill">문구 넣기</button>` : ''}
-          <button type="button" data-act="clear-teacher" aria-label="문의 맥락 해제">맥락 해제</button>
+          <button type="button" data-act="clear-teacher" aria-label="고른 상담 항목 빼기">선택 취소</button>
         </div>
       </div>` : ''}
       <button class="inq-proxy-toggle" type="button" id="inqProxyToggle" role="switch" aria-checked="${proxyOn}" aria-label="가족이 대신 신청">

@@ -967,7 +967,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v220',
+  version: 'v221',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
@@ -1016,4 +1016,48 @@ document.addEventListener('touchstart', () => {}, { passive: true });
   document.addEventListener('focusin', function () { setTimeout(on, 250); });
   document.addEventListener('focusout', function () { setTimeout(on, 100); });
   apply();
+})();
+
+/* ==========================================================================
+   v221 — 접힘(details) 아코디언 개폐 모션: #homeMoreAll220 · #homePriceRules219 · #homeLegal219 · #inqMore209 · FAQ
+   높이 240ms ease-out(Web Animations) · prefers-reduced-motion 이면 즉시(네이티브 토글 유지)
+   ========================================================================== */
+(function bindDetailsMotion221() {
+  if (typeof document === 'undefined') return;
+  var DUR = 240, EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var s = e.target && e.target.closest ? e.target.closest('details > summary') : null;
+    if (!s) return;
+    var d = s.parentElement;
+    if (!d || d.tagName !== 'DETAILS') return;
+    /* 감속 모드·미지원(jsdom 등)은 네이티브 즉시 개폐 */
+    if (REDUCE.matches || typeof d.animate !== 'function') return;
+    var sh = s.getBoundingClientRect().height;
+    if (!sh) return; /* 숨김 details(FAQ 필터 등)는 네이티브 그대로 */
+    var wasOpen = !!d.open;
+    var from = d.getBoundingClientRect().height;
+    e.preventDefault();
+    try {
+      if (!wasOpen) {
+        d.open = true;
+        var to = Math.max(d.scrollHeight, sh);
+        d.style.overflow = 'hidden';
+        var a = d.animate(
+          [{ height: sh + 'px', overflow: 'hidden' }, { height: to + 'px', overflow: 'hidden' }],
+          { duration: DUR, easing: EASE });
+        var clear = function () { try { d.style.overflow = ''; } catch (_) {} };
+        a.onfinish = clear; a.oncancel = clear;
+      } else {
+        d.style.overflow = 'hidden';
+        var a2 = d.animate(
+          [{ height: from + 'px', overflow: 'hidden' }, { height: sh + 'px', overflow: 'hidden' }],
+          { duration: DUR, easing: EASE });
+        var done = function () { try { d.open = false; d.style.overflow = ''; } catch (_) {} };
+        a2.onfinish = done; a2.oncancel = done;
+      }
+    } catch (_) {
+      try { d.style.overflow = ''; d.open = !wasOpen; } catch (_e) {}
+    }
+  }, false);
 })();

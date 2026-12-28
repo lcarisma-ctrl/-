@@ -610,8 +610,8 @@ export function html(ctx) {
   const guest = !ctx.user().loggedIn;
   /* v203 — 게스트에게는 '가족 공유'가 클릭 후에야 로그인 모달이 뜨는 혼동을 없애기 위해 처음부터 잠금 표기를 붙인다 */
   const sharePill = guest
-    ? `<button class="share-pill is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span><small class="sp-need203">로그인 필요</small></button>`
-    : `<button class="share-pill" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>`;
+    ? `<button class="share-pill share-pill--text is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span><small class="sp-need203">로그인 필요</small></button>`
+    : `<button class="share-pill share-pill--text" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>`;
   const ctrlS = guest ? 'manageGuestPane' : 'manageSchedulePane';
   const ctrlL = guest ? 'manageGuestPane' : 'manageLogsPane';
   return `
