@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v215 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v216 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v215"
-JSDOM_SUITES = ["app.v215.test.js"]
-VERIFY_SCRIPT = "v3_verify_v215.py"
+EXPECTED_VERSION = "v216"
+JSDOM_SUITES = ["app.v216.test.js"]
+VERIFY_SCRIPT = "v3_verify_v216.py"
 
 steps_order = ["build", "jsdom", "verify"]
 

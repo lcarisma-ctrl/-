@@ -891,7 +891,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v215',
+  version: 'v216',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */

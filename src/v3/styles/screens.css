@@ -1263,3 +1263,6 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 /* ⑤ 심사 중 찜 버튼 — 실제 disabled(클릭 무반응) 시각 상태 */
 .heart:disabled,.detail-cta .heartbtn:disabled{opacity:.42;cursor:default}
 .heart:disabled:active,.detail-cta .heartbtn:disabled:active{transform:none}
+
+/* v216 — 찾기 하단 안내문이 탭바에 잘리지 않게 여백 확보 */
+.find-foot-space216{height:32px}

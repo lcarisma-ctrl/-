@@ -269,6 +269,8 @@ export function html(ctx) {
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다.'
       : '지금은 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+    <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
+    <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
   </div>`;
 }
 

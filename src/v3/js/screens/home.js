@@ -217,7 +217,8 @@ export function html(ctx) {
       </div>
       <button class="reco-review215" type="button" data-act="find" aria-label="선생님 찾기에서 분야별 선생님 보기">
         <span class="rr-ic" aria-hidden="true">${icon('badge-check', { size: 18, stroke: 2 })}</span>
-        <span class="rr-t"><b>프로필 심사 중인 선생님 ${recoList(ctx).filter(isPartnerReviewing).length}명</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
+        <!-- v216 (뮤즈 id:789) — 심사 중 인원 숫자는 빼고 '선생님 심사 중'으로만 표기 -->
+        <span class="rr-t"><b>선생님 심사 중</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
         ${icon('chev-right', { size: 18, stroke: 2 })}
       </button>
     </div>`}
@@ -302,7 +303,8 @@ export function html(ctx) {
           스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
 let heroTimer = null;
 let heroCleanup = null;
-const HERO_INTERVAL = 4500;
+/* v216 — 자동 전환 완화: 첫 화면 정지 안정감을 위해 9초(≥8초) 간격 */
+const HERO_INTERVAL = 9000;
 const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
@@ -342,7 +344,7 @@ function setupHeroCarousel(el, ctx) {
       d.setAttribute('aria-selected', on ? 'true' : 'false');
       d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
     });
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer, intervalMs: HERO_INTERVAL }; } catch (_) {}
   };
   const go = (i, smooth = true) => {
     const to = ((i % n) + n) % n;
@@ -441,14 +443,14 @@ function setupHeroCarousel(el, ctx) {
       if (!track.clientWidth) return;
       go(idx + 1);
     }, HERO_INTERVAL);
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false, intervalMs: HERO_INTERVAL }; } catch (_) {}
   };
   window.__ttHeroPauseToggle = () => {
     userPaused = !userPaused;
     paintPause();
     if (userPaused) {
       if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true }; } catch (_) {}
+      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true, intervalMs: HERO_INTERVAL }; } catch (_) {}
     } else {
       pausedUntil = 0;
       startTimer();
