@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v223">
+  <meta name="app-version" content="v224">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -88,6 +88,9 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --gray-4: #DCE1E8;   /* 강한 구분선 */
   --line: #ECEFF3;     /* 기본 구분선 (구 #E6ECF5) */
   --line-strong: #DCE1E8;
+  --warm-0: #F9F8F4;   /* v224 — 홈 히어로 웜 오프화이트 (누렇지 않은 은은한 웜톤) */
+  --warm-line: #ECE8DE;/* v224 — 웜 카드 테두리 */
+  --tab-line: #ECEEF1; /* v224 — 바닥 밀착 탭바 상단 구분선 */
   --line2: #F2F4F7;    /* 구 #EEF2F8 → gray-2 */
 
   /* ---------- 4. 잉크 3단 (+ 다크 패널) — 모두 4.5:1 이상 실측 ----------
@@ -2808,6 +2811,224 @@ html[data-font-scale="lg"] .qsep223 { display: none; }
   border-radius: var(--r-btn); border: 1px solid var(--line-strong); background: var(--gray-0); font-size: var(--fs-15); font-weight: var(--fw-eb); color: var(--blue-d); }
 .consult-link222:active { background: var(--gray-2); }
 .detail-consult222 { margin-top: var(--sp-3); }
+
+/* ==========================================================================
+   똑똑쌤 v224 — 여백·호흡이 있는 레이어 감각 (대표님 레퍼런스 반영)
+   대표 지시(2026-12-28): "레이어는 이런 느낌이 좋아. 조금, 어, 여백이 있는 느낌인데
+                           이걸로 완전히 이렇게 하는 건 아니야. 이런 느낌만 봐."
+   · 홈: 은은한 웜 오프화이트 라운드 히어로 카드
+         (흰 캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 여유로운 신뢰 칩)
+   · 홈 실사 사진 카드: 두꺼운 네이비 덮개 해제 → 사진이 그대로 숨 쉬고, 캡션은 아래 화이트 영역
+   · 하단 탭바: 둥둥 뜬 알약 → 바닥 밀착 화이트 바(border-top · safe-area)
+   · 전체 여백 리듬: 홈 섹션 · 찾기 1열 카드 · 상세 프로필 카드 한 톤 여유
+   · v223 신뢰감 시스템(PT/OT 모노그램 · --blue-d #1B64DA · 실사 사진) 유지
+   ========================================================================== */
+
+/* 1) 홈 — 웜 오프화이트 라운드 히어로 카드 ------------------------------------- */
+.home-head { padding: var(--sp-3) var(--pad) 0; }
+.hello.hello224 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: 24px 22px 22px;
+  border-radius: var(--r-hero);
+  background: var(--warm-0);
+  border: 1px solid var(--warm-line);
+}
+.hello.hello224 p.coupon-chip224 {
+  display: inline-flex; align-items: center; gap: 6px;
+  max-width: 100%;
+  margin: 0 0 var(--sp-4);
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: var(--gray-0);
+  border: 1px solid var(--warm-line);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-sb);
+  line-height: 1.25;
+  letter-spacing: var(--tr-body);
+  color: var(--blue-d);
+  word-break: keep-all;
+}
+.coupon-chip224 svg { flex: none; color: var(--blue-d); }
+.coupon-chip224 span { min-width: 0; }
+.hello.hello224 h1 {
+  margin: 0;
+  font-size: var(--fs-28);
+  line-height: 1.26;
+  font-weight: var(--fw-eb);
+  letter-spacing: -.035em;
+  color: var(--navy);
+  word-break: keep-all;
+}
+.hello.hello224 .hello-sub224 {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-15);
+  line-height: 1.6;
+  font-weight: var(--fw-r);
+  color: var(--sub);
+  word-break: keep-all;
+}
+.hello.hello224 .hello-cta { margin-top: var(--sp-5); display: block; }
+.hello.hello224 .hello-cta .btn.hello-main209 {
+  min-height: var(--cta-h-lg);
+  border-radius: var(--r-btn);
+  box-shadow: 0 12px 24px -16px rgba(27, 100, 218, .60);
+}
+.hello.hello224 .trust-line214.trust-line224 {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--sp-2) 14px;
+  margin: var(--sp-4) 0 0;
+}
+.trust-line224 .trust-chip214 {
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  color: var(--sub);
+  white-space: nowrap;
+}
+.trust-line224 .trust-chip214 svg { width: 15px; height: 15px; color: var(--blue-d); }
+
+/* 2) 홈 — 실사 사진 카드: 네이비 덮개 해제 · 사진 아래 화이트 캡션 ------------- */
+.hero-carousel { margin: var(--sp-4) var(--pad) 0; }
+.hero-track {
+  background: var(--gray-0);
+  border: 1px solid var(--line);
+  border-radius: var(--r-hero);
+  box-shadow: none;
+}
+.hero-card {
+  background: var(--gray-0);
+  border-radius: var(--r-hero);
+}
+.hero-card img {
+  aspect-ratio: 16 / 10;
+  object-position: center 30%;
+}
+.hero-card .shade { display: none; }
+.hero-card .cap {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  background: var(--gray-0);
+  color: var(--ink);
+}
+.hero-card .cap .badge { display: none; }
+.hero-card .cap h2 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-18);
+  line-height: 1.35;
+  font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug);
+  color: var(--ink);
+  text-shadow: none;
+}
+.hero-card .cap p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: 1.55;
+  color: var(--sub);
+  text-shadow: none;
+}
+.hero-card .cap p.hero-note223 {
+  margin-top: var(--sp-2);
+  color: var(--blue-d);
+  font-weight: var(--fw-sb);
+}
+.hero-dots { margin-top: 2px; }
+html[data-font-scale="lg"] .hero-card img { aspect-ratio: 16 / 9; }
+html[data-font-scale="lg"] .hero-card .cap { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+html[data-font-scale="lg"] .hero-card .cap h2 { font-size: var(--fs-18); }
+
+/* 3) 하단 탭바 — 둥둥 뜬 알약 → 바닥 밀착 화이트 바 ---------------------------- */
+.tabbar {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  padding: 6px 8px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--tab-line);
+  background: var(--gray-0);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.tabbar::before { display: none; }
+.tabbar .tab {
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 0;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  color: var(--cap);
+}
+.tabbar .tab svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.tabbar .tab.is-active,
+.tabbar .tab[aria-current="page"] { color: var(--blue-d); font-weight: var(--fw-eb); }
+.app__scroll { padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+
+/* 4) 여백 리듬 — 홈 섹션 · 찾기 1열 카드 · 상세 프로필 카드 한 톤 여유 ---------- */
+.home-price220 { margin-top: 36px; }
+.home-price220 .price-card { padding: 28px 24px; }
+.price-card > p.price-benefit222 { margin-bottom: var(--sp-3); }
+.quiet-links223 { margin-top: var(--sp-6); }
+
+/* 찾기 */
+.fchips223 { margin-top: var(--sp-4); padding: 2px var(--pad) var(--sp-2); }
+.find-filterline211 { margin-top: var(--sp-3); }
+.screen[data-screen="find"] .find-tools { margin: var(--sp-3) 0 var(--sp-3); }
+.flist223 { display: flex; flex-direction: column; gap: 14px; }
+.fcard223 { margin: 0; grid-template-columns: minmax(0, 1fr) 44px; }
+.fmain223 { gap: 12px; padding: 20px 0 20px 18px; }
+.fbody223 { gap: 6px; }
+.fintro223 { line-height: 1.55; }
+.ftags223 { gap: 6px; margin-top: 4px; }
+.fcoupon223 { margin-top: 4px; }
+.fheart223 { margin-top: var(--sp-2); }
+
+/* 상세 */
+.detail-head214.detail-head223 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-5);
+  gap: var(--sp-4);
+  border-color: var(--line);
+  border-radius: var(--r-lg);
+}
+.detail-head223 .dh-body { gap: 6px; }
+.detail-head223 h2 { margin-top: var(--sp-1); }
+.detail-head223 p { line-height: 1.55; }
+.avail-box214 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-2) 18px;
+  border-radius: var(--r-lg);
+}
+.avail-box214 .ab-row { padding: var(--sp-3) 0; gap: var(--sp-3); }
+.detail-coupon222 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+}
+.why-review { margin-top: var(--sp-3); }
+.detail-consult222 { margin-top: var(--sp-4); }
+.screen[data-screen="detail"] .sec { margin-top: 36px; }
+
+/* 5) '아주 크게'(320px) — 좁은 화면에서 카드 안쪽 여백을 절제해 넘침 0 유지 ------- */
+@media (max-width: 359px) {
+  .hello.hello224 { padding: 20px 18px 18px; }
+  .home-price220 .price-card { padding: 24px 18px; }
+  .fmain223 { padding: 16px 2px 16px 16px; gap: 12px; }
+  .detail-head214.detail-head223 { padding: var(--sp-4); gap: var(--sp-3); }
+}
+html[data-font-scale="lg"] .hello.hello224 h1 { font-size: var(--fs-24); }
+html[data-font-scale="lg"] .fmain223 { padding: 16px 2px 16px 16px; gap: 12px; }
+html[data-font-scale="lg"] .detail-head214.detail-head223 { padding: var(--sp-4); gap: var(--sp-3); }
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -8060,9 +8281,10 @@ function html(ctx) {
 
   /* v223 — 홈에는 선생님 리스트·분야 칩·찾기 링크를 두지 않는다(역할 분리: 고르는 곳은 찾기 탭 하나) */
   const bookable = ctx.hasBookable();
+  /* v224 — 2줄 짧은 설명(여백·호흡): 쿠폰은 히어로 상단 캡슐 칩이 맡고, 설명은 신뢰 문구만 조용히 */
   const helloSub223 = bookable
-    ? '면허·보험을 확인한 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함'
-    : '면허·보험 확인 후 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함';
+    ? '경력과 분야를 보고 고르면, 면허·보험을 확인한 선생님이 집으로 방문해요.'
+    : '경력과 분야를 보고 고르면, 면허·보험 확인 후 선생님이 집으로 방문해요.';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
@@ -8125,14 +8347,15 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v223 · 히어로 — 딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 -->
-  <section class="hello hello223" aria-label="똑똑쌤 소개">
+  <!-- v224 · 히어로 — 은은한 웜 오프화이트 라운드 카드(흰 캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 여유로운 신뢰 칩) -->
+  <section class="hello hello223 hello224" aria-label="똑똑쌤 소개">
+    <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
-    <p class="hello-sub223" id="homeSub223">${esc(helloSub223)}</p>
+    <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
     </div>
-    <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+    <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>
 
   <!-- v223 · v221 따뜻한 실사 히어로 사진 카드 복원(자동 전환 OFF · 수동 도트/스와이프만) -->
@@ -13199,7 +13422,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v223',
+  version: 'v224',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
