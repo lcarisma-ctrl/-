@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml } from '../data.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
@@ -223,13 +223,17 @@ export function html(ctx) {
       </div>
     </div>`;
 
-  /* v174 — 예약 진입이 막힌 이유(모든 선생님 프로필 심사 중)를 상담 화면 첫머리에 분명히 안내 */
-  /* v192 — 안내 카드는 클래스 기반(아주 크게·짧은 화면에서 첫 화면 카카오 상담 버튼이 탭바에 가리지 않게 간격 압축) */
-  const reviewNotice = !ctx.hasBookable()
+  /* v225 — 상담 첫머리 상태 안내: S0 지금은 상담만 / S1 예약 전 궁금한 점을 먼저 / S2 안내 없음 */
+  const supplySt = supplyState();
+  const reviewNotice = supplySt === SUPPLY_STATE.S0
     ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
       + '<b>지금은 상담만 받고 있어요</b>'
-      + '<p>선생님 확인이 끝나면 예약과 결제가 열려요.</p></div>'
-    : '';
+      + '<p>선생님이 합류하면 예약과 결제가 열려요. 궁금한 점을 먼저 물어보세요.</p></div>'
+    : (supplySt === SUPPLY_STATE.S1
+      ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
+        + '<b>예약 전 궁금한 점을 먼저 물어보세요</b>'
+        + '<p>확인을 마친 선생님은 예약 준비 중이에요. 보험 가입이 끝나면 예약·결제가 열려요.</p></div>'
+      : '');
 
   return `
   <div class="topbar">

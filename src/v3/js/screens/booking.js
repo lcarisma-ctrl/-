@@ -219,10 +219,10 @@ function ctaHTML(ctx) {
 function blockedHTML(p, ctx) {
   /* v217 — 예약 개방 가드: 승인 선생님이어도 보험 계약(활동 시작 전 적용)·면허 확인 전에는 예약·결제를 열지 않는다 */
   const approvedPending = isPartnerApproved(p);
-  const badge = approvedPending ? '예약 준비 중' : p.status;
+  const badge = approvedPending ? '예약 준비 중' : '예시';
   const body = approvedPending
     ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
-    : '프로필 심사가 끝나면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 심사 완료 후 우선 안내해 드려요.';
+    : '선생님이 합류하면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 합류 소식을 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>

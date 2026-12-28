@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML } from '../data.js';
+import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML, supplyState, SUPPLY_STATE } from '../data.js';
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
@@ -365,12 +365,23 @@ function scheduleHtml(ctx) {
       <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
     </div>`;
   })() : '';
+  /* v225 — 관리 일정 빈 상태: 상태 3종(S0 합류 전 · S1 예약 준비 중 · S2 예약 가능) */
+  const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card" id="manageEmptyCard">
-      <p class="eyebrow">첫 방문 평가 무료</p>
-      <h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S0 ? '첫 방문 평가 무료' : (supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 평가 무료')}</p>
+      ${supplySt === SUPPLY_STATE.S0
+    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 방문 40분 무료 평가로 시작해요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>
-      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>
+      <button class="btn" type="button" data-act="notify">소식 받기</button>
+      <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
+    : (supplySt === SUPPLY_STATE.S1
+      ? `<h3>예약이 열리면 여기에 보여요</h3>
+      <p>확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.</p>
+      <button class="btn" type="button" data-act="notify">소식 받기</button>`
+      : `<h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
+      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+      <button class="btn" type="button" data-act="book">무료 평가 요청하기</button>
+      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>`)}
     </div>` : '';
   const upRows = up.map((b) => {
     const bp = ctx.partner(b.partnerId);
@@ -797,6 +808,8 @@ export function mount(el, ctx) {
       return;
     }
     if (a === 'share') ctx.sheets.openReport(ctx);
+    else if (a === 'notify') ctx.sheets.openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주' });
+    else if (a === 'consult') ctx.go('consult');
     else if (a === 'book') {
       ctx.bookOrConsult('eval');
     } else if (a === 'find') ctx.go('find');

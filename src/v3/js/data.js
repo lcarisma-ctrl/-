@@ -112,21 +112,26 @@ export const REGIONS = [
 ];
 
 // 파트너 슬롯 — 실제 선생님 프로필이 아니라 동일 톤 심사 후 공개될 자리입니다(실명·후기 지어내지 않음).
+/* v225 — 시드 4개(A~D)는 실제 선생님이 아니라 형식만 보여 주는 '예시'다(example:true).
+   S0(지원·승인 0명)에서만 목록에 남고, 승인 선생님이 1명이라도 생기면(S1+) 목록에서 사라진다.
+   카운트·정렬·예약 가능 판정은 승인 선생님(approved:true && example!==true)만 센다. */
 export const PARTNERS = [
   {
     id: 'A', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '뇌졸중·신경계', fieldLabel: '뇌졸중·신경계',
     areas: ['일산동구', '파주'], days: [1, 3, 5],
     tags: ['보행 훈련', '균형', '일상 동작'],
     /* v176 — 추천 검색어(무릎·어깨 등)가 0건이 되지 않도록 분야·증상 키워드를 함께 검색한다 */
     keywords: ['뇌졸중', '신경계', '편마비', '마비', '보행', '균형', '낙상', '일상동작'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'blue',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
     id: 'B', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '근골격계·수술 후', fieldLabel: '근골격계·수술 후',
     areas: ['일산동구'], days: [2, 4, 6],
@@ -134,29 +139,31 @@ export const PARTNERS = [
     /* v184 — '수술 후 재활'·'무릎수술'·'전방십자인대' 같은 실제 검색어가 0건이 되지 않게 분야·증상 낱말을 보강 */
     /* v191 — 정형외과 검색 동의어 사전(SEARCH_SYNONYMS)이 잇는 '신체 부위·분야' 앵커 */
     keywords: ['무릎', '어깨', '허리', '목', '척추', '발목', '발', '손목', '팔', '고관절', '골절', '관절', '수술', '정형', '통증', '근력', '보행', '자세', '무릎수술', '수술후재활', '전방십자인대', '십자인대', '반월상연골', '인공관절'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'cream',
     gender: '남성', career: '5–9년', times: ['오후', '저녁'],
   },
   {
     id: 'C', name: '물리치료사 선생님', shortName: '물리치료사 선생님',
+    example: true,
     license: '물리치료사',
     field: '노인·보행 재활', fieldLabel: '노인·보행 재활',
     areas: ['파주'], days: [1, 2, 4],
     tags: ['낙상 예방', '하지 근력', '자세 교정'],
     keywords: ['노인', '어르신', '보행', '낙상', '근력', '자세', '무릎', '관절', '하지'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'mint',
     gender: '여성', career: '10년 이상', times: ['오전', '오후'],
   },
   {
     id: 'D', name: '작업치료사 선생님', shortName: '작업치료사 선생님',
+    example: true,
     license: '작업치료사',
     field: '작업치료·일상생활', fieldLabel: '작업치료·일상생활',
     areas: ['일산동구', '파주'], days: [1, 3, 6],
     tags: ['일상 동작', '상지 기능', '인지 운동'],
     keywords: ['작업치료', '일상생활', '일상동작', '상지', '어깨', '손', '팔', '인지', '운동'],
-    status: '프로필 심사 중',
+    status: '예시',
     tone: 'blue',
     gender: '남성', career: '5–9년', times: ['오후'],
   },
@@ -459,34 +466,57 @@ export function partnerMatchBasis(p, q, cond) {
    승인 선생님이 있어도 ①서버가 예약 개방을 명시(bookable) ②보험 계약 활성(POLICY.insuranceActive)
    ③면허 확인(licenseVerified) ④보험 확인(insuranceCovered) 이 모두 참일 때만 예약·결제가 열린다.
    하나라도 아니면 '프로필 심사 중'(미래형)으로 취급해 예약·결제를 잠근다. */
-export const isPartnerApproved = (p) => !!(p && p.approved === true);
-export const isPartnerBookable = (p) => !!(p && p.approved === true && p.bookable === true
-  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true
-  && p.status !== '프로필 심사 중');
+export const isPartnerApproved = (p) => !!(p && p.approved === true && p.example !== true);
+/* v225 — 예시 프로필(시드 A~D). 실제 선생님이 아니므로 예약·결제·찜 대상이 아니다 */
+export const isExamplePartner = (p) => !!(p && p.example === true);
+export const EXAMPLE_PARTNERS = PARTNERS.filter((p) => p.example === true);
+/* v225 — 승인된 실선생님만 센다(예시 시드와 섞어 세던 버그 수정) */
+export const realPartners = () => PARTNERS.filter((p) => p.approved === true && p.example !== true);
+export const isPartnerBookable = (p) => !!(p && p.approved === true && p.example !== true && p.bookable === true
+  && POLICY.insuranceActive === true && p.licenseVerified === true && p.insuranceCovered === true);
 /* v167 정의(심사 중·미공개 자리)를 v217에서 확장: 예약 개방 조건을 하나라도 못 채우면 심사 중으로 본다 */
 export const isPartnerReviewing = (p) => !isPartnerBookable(p);
+/* v225 — 공급 상태 단일 소스(S0~S3): 홈·찾기·상세·관리·상담 문구·버튼이 모두 여기서 파생한다.
+   S0_PRELAUNCH 지원·승인 0명 · S1_WAITING 승인 1명+ 보험 전 · S2_LIVE 예약 가능 1명+ · S3_SCALE 예약 가능 8명+ */
+export const SUPPLY_STATE = { S0: 'S0_PRELAUNCH', S1: 'S1_WAITING', S2: 'S2_LIVE', S3: 'S3_SCALE' };
+export function supplyState() {
+  const real = realPartners();
+  const bookable = real.filter(isPartnerBookable);
+  if (bookable.length >= 8) return SUPPLY_STATE.S3;
+  if (bookable.length >= 1) return SUPPLY_STATE.S2;
+  if (real.length >= 1) return SUPPLY_STATE.S1;
+  return SUPPLY_STATE.S0;
+}
+/* 선생님 카드·상세 공통 상태 배지 — 예시 / 확인 완료 · 예약 준비 중 / 예약 가능 (고객 화면에서 '심사' 단어를 쓰지 않는다) */
+export const partnerBadgeOf = (p) => {
+  if (isPartnerBookable(p)) return '예약 가능';
+  if (isPartnerApproved(p)) return '확인 완료 · 예약 준비 중';
+  return '예시';
+};
 /* 선생님 카드·상세 공통 신뢰 표기 — v217: 완료형은 면허 확인·보험 가입이 실제로 확인됐을 때만 */
 export const partnerVerifyLabel = (p) => {
   if (isPartnerBookable(p)) return '면허 검증 · 배상책임보험 가입';
   if (isPartnerApproved(p) && p.licenseVerified === true) return '면허 검증 완료 · 보험 가입 예정';
-  return '면허 확인 후 공개';
+  if (isPartnerApproved(p)) return '면허 확인 완료 · 보험 가입 예정';
+  return '예시 프로필';
 };
 /* v209 → v217 — 홈 3칸 신뢰 칩: 면허는 승인 선생님의 licenseVerified, 보험은 POLICY.insuranceActive 와 선생님별 insuranceCovered 로 분리.
    보험이 미계약(insuranceActive=false)이면 승인 선생님이 있어도 '보험 가입 후 활동'(가입 예정) 미래형을 유지한다. */
 export const trustItems = () => {
-  const licenseOk = PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true);
-  const insuranceOk = POLICY.insuranceActive === true && PARTNERS.some((p) => isPartnerApproved(p) && p.licenseVerified === true && p.insuranceCovered === true);
+  const real = realPartners();
+  const licenseOk = real.some((p) => p.licenseVerified === true);
+  const insuranceOk = POLICY.insuranceActive === true && real.some((p) => p.licenseVerified === true && p.insuranceCovered === true);
   return [
-    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 검증 완료' : '면허 확인 후 공개', chip: licenseOk ? '면허 검증 완료' : '면허 확인 후', sub: licenseOk ? '국가면허 확인' : '국가면허·경력 확인' },
-    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 후 활동', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 후', sub: insuranceOk ? '회사 일괄 가입' : '보험 가입 예정 · 활동 시작 전 적용' },
-    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '40분 무료 평가' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '방문 24시간 전까지 전액 환불' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
 export const partnerNextLabel = (p) => {
   if (isPartnerBookable(p)) return '예약 요청 가능';
   if (isPartnerApproved(p)) return '예약 준비 중 · 상담 문의 가능';
-  return '프로필 심사 중 · 상담 문의 가능';
+  return '예시 · 상담 문의 가능';
 };
 /* v168 · 예약 가능한 선생님이 1명도 없으면 지역 안내는 '바로 예약' 대신 '상담 가능'으로 쓴다.
    대표님 결정: 공휴일은 프리랜서 선생님 자율 — 공휴일 일괄 차단 없음(booking.js dateStateOf) */
@@ -503,14 +533,14 @@ export const regionPillOf = (r) => {
   return hasBookablePartner() ? (r.pill || `${r.label} 바로 예약`) : `${r.label} · 상담 가능`;
 };
 export const REGION_SHEET_LEAD = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
+  ? '일산동구·파주에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.'
+  : '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청해 주세요.');
 export const REGION_FAQ_ANSWER = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
+  ? '고양시 일산동구·파주시에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.'
+  : '고양시 일산동구·파주시에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.');
 export const REGION_NOTICE_BODY = () => (hasBookablePartner()
-  ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
-  : '현재 프로필 심사 중인 선생님과 먼저 상담할 수 있어요. 일산동구·파주는 상담 가능하고, 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
+  ? '일산동구·파주에서 예약·방문을 하고 있어요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.'
+  : '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.');
 
 /* v167 — 게스트 정책 한 기준(둘러보기 게스트 · 미연결 카카오 · 완전 로그인)
    · 둘러보기/미연결 카카오: 홈·찾기·상세·상담 문의는 열림, 선생님 기록·예약 상태 새로고침은 로그인(또는 번호 연결) 후
@@ -790,7 +820,7 @@ export const FAQ = [
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
   { cat: '이용방법', q: '가족·보호자가 어르신을 대신해 신청할 수 있나요?', a: '네. 자녀·배우자 등 가족·보호자가 어르신 대신 상담과 방문 신청을 남길 수 있어요. 상담 탭의 상담 신청에서 ‘가족이 대신 신청’을 켜면 보호자 정보와 방문 대상자 정보를 나눠 적고, 방문 대상자 본인의 동의를 받았거나 의사표시가 어려운 경우 법정대리인·보호자로서 신청함을 확인해 주세요. 대리 신청도 진단·처방을 대신하지 않는 방문 운동·회복 관리 상담이에요.' },
   { cat: '이용방법', q: '방문 운동 때 가족·보호자가 함께 있어도 되나요?', a: '네. 방문 운동 때 가족·보호자 동석이 가능해요. 함께 계실 때는 운동 공간 2m를 비워 두고, 어르신 상태를 함께 알려 주시면 도움이 돼요. 동석을 원하시면 문의 내용에 미리 적어 주시면 선생님이 방문 전에 확인해요.' },
-  { cat: '이용방법', q: '방문 당일 선생님 신원은 어떻게 확인하나요?', a: '방문하는 선생님은 앱의 선생님 소개 화면에서 프로필 사진·실명·국가면허(물리치료사·작업치료사) 배지와 경력 검증 표시를 확인할 수 있어요. 프로필 심사가 끝난 선생님만 방문해요. 앱에 표시된 신원과 다른 사람이면 문을 열지 말고 카카오 채널이나 상담 탭으로 알려 주세요.' },
+  { cat: '이용방법', q: '방문 당일 선생님 신원은 어떻게 확인하나요?', a: '방문하는 선생님은 앱의 선생님 소개 화면에서 프로필 사진·실명·국가면허(물리치료사·작업치료사) 배지와 경력 검증 표시를 확인할 수 있어요. 확인을 마친 선생님만 방문해요. 앱에 표시된 신원과 다른 사람이면 문을 열지 말고 카카오 채널이나 상담 탭으로 알려 주세요.' },
   { cat: '이용방법', q: '가족 리포트는 어떻게 받고 철회하나요?', a: '방문 후 선생님이 남긴 방문 운동 일지와 자가 측정 기록을 보호자 리포트로 정리해 가족에게 공유할 수 있어요. 마이 탭의 ‘가족과 기록 공유’에서 공유 대상(본인·보호자·본인·보호자 함께)을 골라 요약을 복사해 보내면 되고, 보내지 않거나 공유를 그만두면 언제든 철회돼요. 공유한 요약은 30일 뒤 만료돼요.' },
 ];
 
@@ -921,10 +951,10 @@ export const NOTICES = [
   { pin: true, date: '2026.12.27', title: '첫 방문 평가는 휴대폰 번호당 1회 무료예요', body: '40분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표를 함께 정해요. 예약 확정 후 30일 이내에 받을 수 있고, 이미 평가를 받으셨다면 방문 재활 1회(90,000원)부터 시작합니다.' },
   { pin: true, date: '2026.12.27', title: '방문 24시간 전까지 100% 환불', body: '방문 24시간 전까지는 전액 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 고르실 수 있어요.' },
   /* v212 — 계약·심사 전에는 현재형으로 단정하지 않는다: 결제는 심사 완료 후 오픈 예정(미래형) */
-  { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
+  { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 예약이 열리면 이용할 수 있어요', body: '지금은 상담만 받고 있어요. 선생님이 합류하고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
   { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 이용권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
   { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
-  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담만 먼저 받아요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
+  { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '일산동구·파주에서 상담을 받고 있어요. 확인을 마친 선생님이 합류하면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' },
 ];
 
 /* v168 · 지역 공지 본문도 활동 중 선생님 유무에 따라 달라진다 */

@@ -6,6 +6,7 @@ import {
   couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL,
   REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing,
   REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA,
+  CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -107,6 +108,8 @@ export function openSheet(title, html) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
     pushSheetHistory();
   }
+  /* v225 — 필터 시트 전용 변형(.fs225)은 이전 시트에서 남기지 않는다 */
+  try { wrap.classList.remove('fs225'); const se = wrap.querySelector('.sheet'); if (se) se.classList.remove('fs225'); } catch (_) {}
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
   bodyEl.scrollTop = 0;
@@ -170,16 +173,17 @@ export function openRegion(ctx) {
   }));
 }
 
-/* ---------- 오픈 알림 신청 ---------- */
+/* ---------- 오픈 알림 신청 (지역 오픈 전 · source region-notice) ---------- */
 export function openNotify(ctx, regionName) {
   let agreed = false;
-  openSheet(`${regionName} 오픈 알림 신청`,
-    `<p class="sheet-lead">${regionName}는 아직 예약 오픈 전이에요. 휴대폰 번호를 남겨 주시면 예약이 열리는 즉시 가장 먼저 알려드릴게요. 남긴 번호는 대표님 문의함으로 전달되고 이 기기에도 저장돼요.</p>`
+  openSheet(`${regionName} 소식이 생기면 알려드릴게요`,
+    `<p class="sheet-lead">${regionName}는 아직 준비 중이에요. 예약이 열리면 휴대폰으로 가장 먼저 알려드려요.</p>`
     + '<div class="field" id="fNotify"><label for="inNotify">휴대폰 번호</label>'
-    + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     /* v173 — 오픈 알림 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="notifySubmit">오픈 알림 신청하기</button>');
+    + '<button class="btn" type="button" id="notifySubmit">알림 받기</button>');
   bodyEl.querySelector('#notifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#notifyAgree').setAttribute('aria-pressed', String(agreed)); });
   bodyEl.querySelector('#notifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fNotify');
@@ -200,30 +204,94 @@ export function openNotify(ctx, regionName) {
       wishTime: regionName, passId: 'consult', passName: '오픈 알림', field: '오픈 알림 신청', note: `${regionName} 오픈 알림 신청`, source: 'region-notice',
     }).then(() => {
       closeSheet();
-      ctx.toast(`${regionName} 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+      ctx.toast(`${regionName} 소식이 생기면 가장 먼저 알려드릴게요`);
     }).catch(() => {
       closeSheet();
-      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
 }
 
-/* ---------- v222 — 선생님 선택 후 '이 선생님으로 시작하기' : 심사 중 정직 안내 + 예약 오픈 알림 ---------- */
+/* ---------- v225 — 합류·분야 소식 알림 시트 (source: supply-notice / cond-notice · 서버 변경 0, 기존 intakeBooking payload 재사용) ---------- */
+export function openSupplyNotify(ctx, opts) {
+  const o = opts || {};
+  const source = o.source === 'cond-notice' ? 'cond-notice' : 'supply-notice';
+  const field = String(o.field || '전체 분야');
+  const region = String(o.region || '일산동구·파주');
+  const title = source === 'cond-notice' ? `${field} 선생님이 합류하면 알려드려요` : '합류하면 가장 먼저 알려드려요';
+  const lead = source === 'cond-notice'
+    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.`
+    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.';
+  const note = source === 'cond-notice' ? `${field} 선생님 합류 알림 신청` : `S0 합류 소식 신청 · ${field} · ${region}`;
+  let agreed = false;
+  openSheet(title,
+    `<p class="sheet-lead">${escHtml(lead)}</p>`
+    + `<p class="sheet-lead sheet-ctx225"><b>${escHtml(region)}</b> · ${escHtml(field)}</p>`
+    + '<div class="field" id="fSupplyNotify"><label for="inSupplyNotify">휴대폰 번호</label>'
+    + '<input id="inSupplyNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
+    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
+    + '<button class="btn" type="button" id="supplyNotifySubmit">소식 받기</button>'
+    + '<button class="btn line" type="button" id="supplyNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
+  bodyEl.querySelector('#supplyNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#supplyNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
+  bodyEl.querySelector('#supplyNotifySubmit').addEventListener('click', () => {
+    const wrapEl = bodyEl.querySelector('#fSupplyNotify');
+    const v = bodyEl.querySelector('#inSupplyNotify').value.trim();
+    const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
+    wrapEl.classList.toggle('invalid', !ok);
+    if (!ok) return;
+    if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
+    const phone = normPhone(v);
+    const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    list.unshift({ teacherId: '', teacherName: field, phone, source, field, region, at: new Date().toISOString() });
+    ctx.state.teacherNotice = list.slice(0, 20);
+    ctx.save();
+    const btn = bodyEl.querySelector('#supplyNotifySubmit');
+    if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
+    api.intakeBooking({
+      name: '오픈 알림 신청', phone, region, symptoms: `[${source === 'cond-notice' ? field + ' 합류' : '합류 소식'}] ${field}`,
+      wishTime: field, passId: 'consult', passName: '합류 알림', field, note, source,
+    }).then(() => {
+      closeSheet();
+      ctx.toast('신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요');
+    }).catch(() => {
+      closeSheet();
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
+      ctx.rerender();
+    });
+  });
+  bodyEl.querySelector('#supplyNotifyConsult').addEventListener('click', () => {
+    closeSheet();
+    ctx.go('consult', { push: true });
+  });
+}
+
+/* ---------- v225 — 상세 알림 시트: 예시(S0 example-notice) · 확인 완료·예약 준비 중(S1 teacher-notice) ---------- */
 export function openTeacherNotify(ctx, p) {
   const nm = (p && (p.shortName || p.name)) || '선생님';
-  const approved = !!(p && p.approved);
-  const lead = approved
-    ? `${escHtml(nm)}은 면허 확인을 마쳤어요. 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.`
-    : '면허·보험 확인 후 예약·결제가 열려요. 휴대폰 번호를 남겨 주시면 열리는 즉시 알려드릴게요. 첫 결제 시 40분 무료 평가 쿠폰도 함께 적용돼요.';
+  const approved = isPartnerApproved(p) || isPartnerBookable(p);
+  const example = !approved;
+  const source = example ? 'example-notice' : 'teacher-notice';
+  const title = example ? '합류하면 가장 먼저 알려드려요' : '예약이 열리면 알려드릴게요';
+  const lead = example
+    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.'
+    : `${escHtml(nm)} 확인을 마쳤어요. 보험 가입이 끝나 예약·결제가 열리면 휴대폰으로 가장 먼저 알려드려요.`;
+  const ctxLine = example
+    ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
+    : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
+  const submitLabel = example ? '소식 받기' : '예약 오픈 소식 받기';
+  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`;
+  const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
-  openSheet('예약 오픈 알림 신청',
+  openSheet(title,
     `<p class="sheet-lead">${lead}</p>`
-    + `<p class="sheet-lead" style="margin-top:6px"><b>${escHtml(nm)}</b> · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}</p>`
+    + `<p class="sheet-lead sheet-ctx225"><b>${ctxLine}</b></p>`
     + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
-    + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>'
+    + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
+    + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="tNotifySubmit">오픈 알림 신청하기</button>'
+    + `<button class="btn" type="button" id="tNotifySubmit">${submitLabel}</button>`
     + '<button class="btn line" type="button" id="tNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#tNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#tNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
   bodyEl.querySelector('#tNotifySubmit').addEventListener('click', () => {
@@ -235,20 +303,20 @@ export function openTeacherNotify(ctx, p) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
-    list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, at: new Date().toISOString() });
+    list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, source, field: (p && p.fieldLabel) || '', recordType: source, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
     const btn = bodyEl.querySelector('#tNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
-      name: '예약 오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[예약 오픈 알림] ${nm}`,
-      wishTime: nm, passId: 'consult', passName: '예약 오픈 알림', field: (p && p.fieldLabel) || '예약 오픈 알림', note: `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`, source: 'teacher-notice',
+      name: '오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[${example ? '합류 알림' : '예약 오픈 알림'}] ${nm}`,
+      wishTime: nm, passId: 'consult', passName: example ? '합류 알림' : '예약 오픈 알림', field: (p && p.fieldLabel) || '오픈 알림 신청', note, source,
     }).then(() => {
       closeSheet();
-      ctx.toast(`${nm} 예약 오픈 알림을 신청했어요. 열리는 즉시 알려드릴게요`);
+      ctx.toast(okToast);
     }).catch(() => {
       closeSheet();
-      ctx.toast('아직 접수되지 않았어요. 잠시 뒤 다시 신청해 주세요');
+      ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
@@ -261,37 +329,89 @@ export function openTeacherNotify(ctx, p) {
   });
 }
 
-/* ---------- 찾기 필터 ---------- */
+/* ---------- 찾기 필터 (v225 — 문토 f_06: 재설정 · 필터 · ✕ 헤더 / 지역·직종·분야·방문 시기 / 하단 결과 N명 보기) ---------- */
+function filterDraftCount(ctx, d, isS2plus) {
+  const cond = normalizeCond(d.cond);
+  let list = realPartners().slice();
+  if (d.region !== 'all') { const rl = ctx.region(d.region).label; list = list.filter((p) => p.areas.includes(rl)); }
+  if (cond !== '전체') list = list.filter((p) => (cond === ORTHO_COND ? isOrthoPartner(p) : (p.field === cond || p.fieldLabel === cond)));
+  if (d.license && d.license !== '전체') list = list.filter((p) => String(p.license || '').includes(d.license));
+  if (isS2plus && d.day !== '전체') { const dow = ['일', '월', '화', '수', '목', '금', '토'].indexOf(d.day); if (dow >= 0) list = list.filter((p) => p.days.includes(dow)); }
+  if (isS2plus && d.time !== '전체') list = list.filter((p) => (p.times || []).includes(d.time));
+  return list.length;
+}
+
 export function openFilter(ctx) {
-  /* v182 — 필터는 시트 안의 임시값(draft)으로 고르고, '선생님 보기'를 눌러야 실제로 적용한다.
-     닫기·배경 탭으로 닫으면 고르던 값이 남지 않고, 화면에도 걸어 둔 필터를 요약 칩으로 보여 준다. */
   const f = ctx.state.find;
-  const draft = {};
-  Object.keys(FILTERS).forEach((k) => { draft[k] = f[k]; });
-  /* v182 — 프로필 심사 중(예시 자리) 선생님의 성별·경력은 공개 전 정보라 심사 완료 선생님이 생기기 전에는 필터에 보여주지 않는다 */
-  const anyVerified = PARTNERS.some((p) => !isPartnerReviewing(p));
-  const visKeys = Object.keys(FILTERS).filter((k) => anyVerified || (k !== 'gender' && k !== 'career'));
-  if (!anyVerified) { draft.gender = '전체'; draft.career = '전체'; }
-  const groups = visKeys.map((key) => `<div class="fgroup"><p class="flabel">${FILTERS[key].label}</p><div class="opts">`
-    + FILTERS[key].options.map((o) => `<button class="chip" type="button" data-fkey="${key}" data-fval="${o}" aria-pressed="${draft[key] === o}">${o}</button>`).join('')
-    + '</div></div>').join('');
-  openSheet('필터', groups + '<button class="btn" type="button" id="filterApply">선생님 보기</button>'
-    + '<button class="btn line" type="button" id="filterReset" style="margin-top:9px">필터 초기화</button>');
-  bodyEl.querySelectorAll('[data-fkey]').forEach((c) => c.addEventListener('click', () => {
-    draft[c.dataset.fkey] = c.dataset.fval;
-    bodyEl.querySelectorAll(`[data-fkey="${c.dataset.fkey}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+  if (!f.license) f.license = '전체';
+  const state = supplyState();
+  const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
+  const applied = () => JSON.stringify({ region: f.region, license: f.license, cond: normalizeCond(f.cond), day: f.day, time: f.time });
+  const draft = { region: f.region, license: f.license, cond: normalizeCond(f.cond), day: f.day, time: f.time };
+  const defaults = { region: 'all', license: '전체', cond: '전체', day: '전체', time: '전체' };
+  const opt = (key, val, label, dis) => `<button class="fopt225" type="button" data-fkey="${key}" data-fval="${escHtml(val)}" aria-pressed="${draft[key] === val}"${dis ? ' disabled aria-disabled="true"' : ''}>${escHtml(label)}</button>`;
+  const condOpts = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
+  const dis = !isS2plus ? ' disabled aria-disabled="true"' : '';
+
+  openSheet('필터',
+    '<div class="fs225-head">'
+    + `<button class="fs225-reset is-off" type="button" id="fsReset225">재설정</button>`
+    + '<b class="fs225-title" id="fsTitle225" aria-hidden="true">필터</b>'
+    + `<button class="fs225-close" type="button" id="fsClose225" aria-label="필터 닫기">${icon('close', { size: 22, stroke: 1.8 })}</button>`
+    + '</div>'
+    + '<div class="fs225-body" id="fsBody225">'
+    + '<div class="fs225-group"><h4>지역</h4><div class="fs225-opts" role="group" aria-label="지역 선택">'
+    + opt('region', 'all', '전체', '') + opt('region', 'ilsandong', '일산동구', '') + opt('region', 'paju', '파주', '')
+    + '</div><p class="fs225-cap">덕양구·일산서구는 준비 중이에요. <button class="fs225-link" type="button" id="fsRegionMore">오픈 알림 받기 ›</button></p></div>'
+    + '<div class="fs225-group"><h4>직종</h4><div class="fs225-opts" role="group" aria-label="직종 선택">'
+    + opt('license', '전체', '전체', '') + opt('license', '물리치료사', '물리치료사', '') + opt('license', '작업치료사', '작업치료사', '')
+    + '</div><p class="fs225-cap">둘 다 국가면허를 가진 선생님이에요</p></div>'
+    + '<div class="fs225-group"><h4>전문 분야</h4><div class="fs225-opts" role="group" aria-label="전문 분야 선택">'
+    + condOpts.map((c) => opt('cond', c.id, c.label, '')).join('')
+    + '</div></div>'
+    + `<div class="fs225-group${isS2plus ? '' : ' is-locked'}" id="fsVisitGroup225"><h4>방문 가능 시기 <small>${isS2plus ? '선생님이 가능한 요일만 보여요' : '예약이 열리면 고를 수 있어요'}</small></h4>`
+    + `<p class="fs225-sub">가능 요일</p><div class="fs225-opts" role="group" aria-label="가능 요일">${FILTERS.day.options.map((o) => opt('day', o, o, dis)).join('')}</div>`
+    + `<p class="fs225-sub">시간대</p><div class="fs225-opts" role="group" aria-label="시간대">${FILTERS.time.options.map((o) => opt('time', o, o, dis)).join('')}</div>`
+    + (isS2plus ? '' : '<p class="fs225-cap">보험 가입·예약 오픈 후 고를 수 있어요</p>')
+    + '</div>'
+    + '</div>'
+    + `<div class="fs225-foot"><button class="btn" type="button" id="filterApply">결과 ${filterDraftCount(ctx, draft, isS2plus)}명 보기</button></div>`);
+  try { wrap.classList.add('fs225'); const se = wrap.querySelector('.sheet'); if (se) se.classList.add('fs225'); } catch (_) {}
+
+  const resetBtn = bodyEl.querySelector('#fsReset225');
+  const applyBtn = bodyEl.querySelector('#filterApply');
+  const paint = () => {
+    bodyEl.querySelectorAll('[data-fkey]').forEach((b) => b.setAttribute('aria-pressed', String(draft[b.dataset.fkey] === b.dataset.fval)));
+    if (resetBtn) resetBtn.classList.toggle('is-off', JSON.stringify(draft) === applied());
+    if (applyBtn) applyBtn.textContent = `결과 ${filterDraftCount(ctx, draft, isS2plus)}명 보기`;
+  };
+  bodyEl.querySelectorAll('[data-fkey]').forEach((b) => b.addEventListener('click', () => {
+    if (b.disabled) return;
+    draft[b.dataset.fkey] = b.dataset.fval;
+    paint();
   }));
-  bodyEl.querySelector('#filterApply').addEventListener('click', () => {
-    visKeys.forEach((k) => { ctx.state.find[k] = draft[k]; });
-    ctx.state.find.showAll = false;
-    ctx.save(); closeSheet(); ctx.rerender();
+  if (resetBtn) resetBtn.addEventListener('click', () => {
+    if (resetBtn.classList.contains('is-off')) return;
+    Object.assign(draft, defaults);
+    paint();
   });
-  bodyEl.querySelector('#filterReset').addEventListener('click', () => {
-    visKeys.forEach((k) => { ctx.state.find[k] = '전체'; });
+  const closeEl = bodyEl.querySelector('#fsClose225');
+  if (closeEl) closeEl.addEventListener('click', () => closeSheet());
+  const regMore = bodyEl.querySelector('#fsRegionMore');
+  if (regMore) regMore.addEventListener('click', () => { closeSheet(); openRegion(ctx); });
+  if (applyBtn) applyBtn.addEventListener('click', () => {
+    ctx.state.find.region = draft.region;
+    ctx.state.find.license = draft.license;
+    ctx.state.find.cond = draft.cond;
+    ctx.state.find.day = draft.day;
+    ctx.state.find.time = draft.time;
+    if (draft.region === 'all') { /* 홈 지역 선택은 유지 */ } else { const rr = ctx.region(draft.region); if (rr && rr.status === 'open') ctx.state.homeRegion = draft.region; }
     ctx.state.find.showAll = false;
     ctx.save();
-    closeSheet(); ctx.rerender();
+    closeSheet();
+    ctx.rerender();
   });
+  paint();
 }
 
 /* ---------- 찾기 정렬 ---------- */
@@ -545,7 +665,7 @@ export function openPasses(ctx) {
     + (active
       ? (canBook180
         ? `<button class="btn" type="button" id="passesUse">${won(0)}원 추가 결제 없이 이용권으로 예약하기</button>`
-        : '<p class="notice" id="passesUseWait180" style="margin-top:10px">지금은 선생님 프로필 심사 중이라 이용권 사용 예약은 심사가 끝난 뒤 열려요. 이용권은 그대로 남아 있어요.</p>')
+        : '<p class="notice" id="passesUseWait180" style="margin-top:10px">지금은 예약 준비 중이라 이용권 사용 예약은 예약이 열린 뒤에 할 수 있어요. 이용권은 그대로 남아 있어요.</p>')
       : '')
     + '<button class="btn soft" type="button" id="passesPay" style="margin-top:9px">결제 내역 · 영수증</button>'
     + '<button class="btn line" type="button" id="passesGoFind" style="margin-top:9px">선생님 찾아보기</button>');
@@ -1920,12 +2040,12 @@ export function openCallback(ctx) {
     }).then((d) => {
       cbBusy = false;
       saveLocal((d && d.id) || '');
-      closeSheet(); ctx.toast('전화 문의를 남겼어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('전화 문의를 남겼어요. 확인 후 전화드려요');
       ctx.rerender();
     }).catch(() => {
       cbBusy = false;
       saveLocal('');
-      closeSheet(); ctx.toast('아직 접수되지 않았어요. 대표님이 확인 후 전화드려요');
+      closeSheet(); ctx.toast('지금은 전화 문의가 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
   });
