@@ -1,0 +1,217 @@
+/* ==========================================================================
+   똑똑쌤 v224 — 여백·호흡이 있는 레이어 감각 (대표님 레퍼런스 반영)
+   대표 지시(2026-12-28): "레이어는 이런 느낌이 좋아. 조금, 어, 여백이 있는 느낌인데
+                           이걸로 완전히 이렇게 하는 건 아니야. 이런 느낌만 봐."
+   · 홈: 은은한 웜 오프화이트 라운드 히어로 카드
+         (흰 캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 여유로운 신뢰 칩)
+   · 홈 실사 사진 카드: 두꺼운 네이비 덮개 해제 → 사진이 그대로 숨 쉬고, 캡션은 아래 화이트 영역
+   · 하단 탭바: 둥둥 뜬 알약 → 바닥 밀착 화이트 바(border-top · safe-area)
+   · 전체 여백 리듬: 홈 섹션 · 찾기 1열 카드 · 상세 프로필 카드 한 톤 여유
+   · v223 신뢰감 시스템(PT/OT 모노그램 · --blue-d #1B64DA · 실사 사진) 유지
+   ========================================================================== */
+
+/* 1) 홈 — 웜 오프화이트 라운드 히어로 카드 ------------------------------------- */
+.home-head { padding: var(--sp-3) var(--pad) 0; }
+.hello.hello224 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: 24px 22px 22px;
+  border-radius: var(--r-hero);
+  background: var(--warm-0);
+  border: 1px solid var(--warm-line);
+}
+.hello.hello224 p.coupon-chip224 {
+  display: inline-flex; align-items: center; gap: 6px;
+  max-width: 100%;
+  margin: 0 0 var(--sp-4);
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  background: var(--gray-0);
+  border: 1px solid var(--warm-line);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-sb);
+  line-height: 1.25;
+  letter-spacing: var(--tr-body);
+  color: var(--blue-d);
+  word-break: keep-all;
+}
+.coupon-chip224 svg { flex: none; color: var(--blue-d); }
+.coupon-chip224 span { min-width: 0; }
+.hello.hello224 h1 {
+  margin: 0;
+  font-size: var(--fs-28);
+  line-height: 1.26;
+  font-weight: var(--fw-eb);
+  letter-spacing: -.035em;
+  color: var(--navy);
+  word-break: keep-all;
+}
+.hello.hello224 .hello-sub224 {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-15);
+  line-height: 1.6;
+  font-weight: var(--fw-r);
+  color: var(--sub);
+  word-break: keep-all;
+}
+.hello.hello224 .hello-cta { margin-top: var(--sp-5); display: block; }
+.hello.hello224 .hello-cta .btn.hello-main209 {
+  min-height: var(--cta-h-lg);
+  border-radius: var(--r-btn);
+  box-shadow: 0 12px 24px -16px rgba(27, 100, 218, .60);
+}
+.hello.hello224 .trust-line214.trust-line224 {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--sp-2) 14px;
+  margin: var(--sp-4) 0 0;
+}
+.trust-line224 .trust-chip214 {
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  color: var(--sub);
+  white-space: nowrap;
+}
+.trust-line224 .trust-chip214 svg { width: 15px; height: 15px; color: var(--blue-d); }
+
+/* 2) 홈 — 실사 사진 카드: 네이비 덮개 해제 · 사진 아래 화이트 캡션 ------------- */
+.hero-carousel { margin: var(--sp-4) var(--pad) 0; }
+.hero-track {
+  background: var(--gray-0);
+  border: 1px solid var(--line);
+  border-radius: var(--r-hero);
+  box-shadow: none;
+}
+.hero-card {
+  background: var(--gray-0);
+  border-radius: var(--r-hero);
+}
+.hero-card img {
+  aspect-ratio: 16 / 10;
+  object-position: center 30%;
+}
+.hero-card .shade { display: none; }
+.hero-card .cap {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  background: var(--gray-0);
+  color: var(--ink);
+}
+.hero-card .cap .badge { display: none; }
+.hero-card .cap h2 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-18);
+  line-height: 1.35;
+  font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-snug);
+  color: var(--ink);
+  text-shadow: none;
+}
+.hero-card .cap p {
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: 1.55;
+  color: var(--sub);
+  text-shadow: none;
+}
+.hero-card .cap p.hero-note223 {
+  margin-top: var(--sp-2);
+  color: var(--blue-d);
+  font-weight: var(--fw-sb);
+}
+.hero-dots { margin-top: 2px; }
+html[data-font-scale="lg"] .hero-card img { aspect-ratio: 16 / 9; }
+html[data-font-scale="lg"] .hero-card .cap { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+html[data-font-scale="lg"] .hero-card .cap h2 { font-size: var(--fs-18); }
+
+/* 3) 하단 탭바 — 둥둥 뜬 알약 → 바닥 밀착 화이트 바 ---------------------------- */
+.tabbar {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  padding: 6px 8px calc(6px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--tab-line);
+  background: var(--gray-0);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.tabbar::before { display: none; }
+.tabbar .tab {
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 0;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  color: var(--cap);
+}
+.tabbar .tab svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.tabbar .tab.is-active,
+.tabbar .tab[aria-current="page"] { color: var(--blue-d); font-weight: var(--fw-eb); }
+.app__scroll { padding-bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+
+/* 4) 여백 리듬 — 홈 섹션 · 찾기 1열 카드 · 상세 프로필 카드 한 톤 여유 ---------- */
+.home-price220 { margin-top: 36px; }
+.home-price220 .price-card { padding: 28px 24px; }
+.price-card > p.price-benefit222 { margin-bottom: var(--sp-3); }
+.quiet-links223 { margin-top: var(--sp-6); }
+
+/* 찾기 */
+.fchips223 { margin-top: var(--sp-4); padding: 2px var(--pad) var(--sp-2); }
+.find-filterline211 { margin-top: var(--sp-3); }
+.screen[data-screen="find"] .find-tools { margin: var(--sp-3) 0 var(--sp-3); }
+.flist223 { display: flex; flex-direction: column; gap: 14px; }
+.fcard223 { margin: 0; grid-template-columns: minmax(0, 1fr) 44px; }
+.fmain223 { gap: 12px; padding: 20px 0 20px 18px; }
+.fbody223 { gap: 6px; }
+.fintro223 { line-height: 1.55; }
+.ftags223 { gap: 6px; margin-top: 4px; }
+.fcoupon223 { margin-top: 4px; }
+.fheart223 { margin-top: var(--sp-2); }
+
+/* 상세 */
+.detail-head214.detail-head223 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-5);
+  gap: var(--sp-4);
+  border-color: var(--line);
+  border-radius: var(--r-lg);
+}
+.detail-head223 .dh-body { gap: 6px; }
+.detail-head223 h2 { margin-top: var(--sp-1); }
+.detail-head223 p { line-height: 1.55; }
+.avail-box214 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-2) 18px;
+  border-radius: var(--r-lg);
+}
+.avail-box214 .ab-row { padding: var(--sp-3) 0; gap: var(--sp-3); }
+.detail-coupon222 {
+  margin: var(--sp-3) var(--pad) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+}
+.why-review { margin-top: var(--sp-3); }
+.detail-consult222 { margin-top: var(--sp-4); }
+.screen[data-screen="detail"] .sec { margin-top: 36px; }
+
+/* 5) '아주 크게'(320px) — 좁은 화면에서 카드 안쪽 여백을 절제해 넘침 0 유지 ------- */
+@media (max-width: 359px) {
+  .hello.hello224 { padding: 20px 18px 18px; }
+  .home-price220 .price-card { padding: 24px 18px; }
+  .fmain223 { padding: 16px 2px 16px 16px; gap: 12px; }
+  .detail-head214.detail-head223 { padding: var(--sp-4); gap: var(--sp-3); }
+}
+html[data-font-scale="lg"] .hello.hello224 h1 { font-size: var(--fs-24); }
+html[data-font-scale="lg"] .fmain223 { padding: 16px 2px 16px 16px; gap: 12px; }
+html[data-font-scale="lg"] .detail-head214.detail-head223 { padding: var(--sp-4); gap: var(--sp-3); }

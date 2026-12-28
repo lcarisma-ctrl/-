@@ -42,9 +42,10 @@ export function html(ctx) {
 
   /* v223 — 홈에는 선생님 리스트·분야 칩·찾기 링크를 두지 않는다(역할 분리: 고르는 곳은 찾기 탭 하나) */
   const bookable = ctx.hasBookable();
+  /* v224 — 2줄 짧은 설명(여백·호흡): 쿠폰은 히어로 상단 캡슐 칩이 맡고, 설명은 신뢰 문구만 조용히 */
   const helloSub223 = bookable
-    ? '면허·보험을 확인한 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함'
-    : '면허·보험 확인 후 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함';
+    ? '경력과 분야를 보고 고르면, 면허·보험을 확인한 선생님이 집으로 방문해요.'
+    : '경력과 분야를 보고 고르면, 면허·보험 확인 후 선생님이 집으로 방문해요.';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
@@ -107,14 +108,15 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v223 · 히어로 — 딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 -->
-  <section class="hello hello223" aria-label="똑똑쌤 소개">
+  <!-- v224 · 히어로 — 은은한 웜 오프화이트 라운드 카드(흰 캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 여유로운 신뢰 칩) -->
+  <section class="hello hello223 hello224" aria-label="똑똑쌤 소개">
+    <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
-    <p class="hello-sub223" id="homeSub223">${esc(helloSub223)}</p>
+    <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
     </div>
-    <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+    <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>
 
   <!-- v223 · v221 따뜻한 실사 히어로 사진 카드 복원(자동 전환 OFF · 수동 도트/스와이프만) -->
