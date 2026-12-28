@@ -1,0 +1,56 @@
+/* ==========================================================================
+   똑똑쌤 v220 — 홈 초압축(독립 블록 ≤7 · 3.5화면 이내) · 프로모 CTA 제거
+   원칙: 첫 화면 CTA = '무료 평가 상담하기' 1개(프로모 슬라이드는 비상호작용 요약 배너)
+         홈 전체 CTA = 상단 히어로 + 최하단 1회(총 2회) · 자가 측정/과정/후기/FAQ/비교는 한 접힘 블록
+   ========================================================================== */
+
+/* 1) 첫 화면 — 안심 칩 3개를 히어로(hello) 안으로 합쳐 한 블록으로 센다 */
+.hello .trust-line214 { margin: var(--sp-3) 0 0; }
+
+/* 2) 프로모 슬라이드 — 버튼·링크 없는 텍스트 요약 배너(높이도 압축) */
+.hero-carousel { margin-top: var(--sp-3); }
+.hero-card { cursor: default; }
+.hero-card img { aspect-ratio: 16 / 7; }
+.hero-card .cap { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+.hero-card .cap h2 { margin: 0 0 var(--sp-1); font-size: var(--fs-18); line-height: 1.3; }
+.hero-card .cap p { margin: 0; font-size: var(--fs-14); line-height: 1.5; }
+.hero-dots { margin-top: 0; }
+
+/* 3) '어떤 재활이 필요하세요?' + 선생님 찾기 통합 섹션 */
+.home-cond220 .sec-head { margin-bottom: var(--sp-2); }
+.home-cond220 .cond-grid { gap: var(--sp-2); }
+.home-cond220 .cond { min-height: 0; padding: var(--sp-3) 6px; }
+.home-cond220 .cond .ic { width: 34px; height: 34px; margin-bottom: var(--sp-1); }
+.home-cond220 .reco-review215 { margin-top: var(--sp-3); box-shadow: none; background: var(--gray-2); border: 0; }
+.home-cond220 .hscroll { margin-top: var(--sp-3); }
+
+/* 4) 가격 카드 — 높이 압축 */
+.home-price220 .price-card { padding: var(--sp-5) var(--sp-4); border-radius: var(--r-card); }
+.home-price220 .price-card h3 { font-size: var(--fs-18); }
+.home-price220 .price-card > p { margin-bottom: var(--sp-1); font-size: var(--fs-13); }
+.home-price220 .price-policy { margin-bottom: var(--sp-2); }
+.home-price220 .price-row { padding: var(--sp-3); border-radius: var(--r-md); }
+.home-price220 .price-row .l b { font-size: var(--fs-15); }
+.home-price220 .price-row .r b { font-size: var(--fs-16); }
+.home-price220 .price-rule-more219 { margin-top: var(--sp-2); }
+
+/* 5) '더 알아보기' — 자가 측정·이용 과정·후기·FAQ·비교를 한 접힘 블록에 모은다 */
+.home-more220 > summary { min-height: var(--tap); }
+.hm220-body { display: grid; gap: var(--sp-5); padding: var(--sp-4); }
+.hm220-sub { display: grid; gap: var(--sp-2); min-width: 0; }
+.hm220-h { margin: 0; font-size: var(--fs-15); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--navy); }
+.hm220-p { margin: 0; font-size: var(--fs-15); line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.hm220-sub .sl-safety { margin: 0; }
+.hm220-sub .tool-grid { margin-top: var(--sp-1); }
+.hm220-sub .steps { padding: var(--sp-1) var(--sp-3); }
+.hm220-sub .review-empty { padding: 0; }
+.home-subdet220 { border-radius: var(--r-md); box-shadow: none; }
+.home-subdet220 + .home-subdet220 { margin-top: 0; }
+.home-subdet220 > .home-faq { margin: 0 var(--sp-3) var(--sp-3); box-shadow: none; }
+.home-subdet220 > .more { margin: 0 var(--sp-3) var(--sp-3); min-height: var(--tap); }
+.home-subdet220 > .cmp-card { margin: 0 var(--sp-3) var(--sp-3); }
+
+/* 6) 최하단 상담 CTA 1회 — 주 CTA와 같은 --blue-d(#1B64DA · 흰 글씨 5.41:1) */
+.home-cta220 { margin-top: var(--sec-gap); }
+.home-cta220 .btn.home-cta220-btn { width: 100%; min-height: var(--cta-h-lg); background: var(--blue-d); color: var(--gray-0); font-size: var(--fs-16); font-weight: var(--fw-eb); border-radius: var(--r-btn); }
+.home-cta220 .btn.home-cta220-btn:active { background: var(--blue-hover); }

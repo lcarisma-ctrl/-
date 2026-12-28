@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v219">
+<meta name="app-version" content="v220">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -1367,6 +1367,8 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
           <h1>예약</h1>
         </div>
       </div>
+      <!-- v220 — demo 전용 예시 표기(html.is-demo156 에서만 보인다 · ops.html 에서는 숨김) -->
+      <p class="demo-ex220" data-demo-ex220 role="note">예시 화면 · 실제 예약/결제 아님</p>
 
       <section class="b101-cal" aria-label="방문 예약 달력">
         <div class="cal93-head">
@@ -1411,6 +1413,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         </div>
         <p>방문 일지와 회복 기록을 한곳에서 봅니다.</p>
       </div>
+      <p class="demo-ex220" data-demo-ex220 role="note">예시 화면 · 실제 예약/결제 아님</p>
 
       <div class="dday-wrap" id="journalDday"></div>
 
@@ -3214,6 +3217,13 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
 .is-demo156 .sec-title .ex209{transform:translateY(-1px)}
 .is-demo156 .settle-top .ex209{font-size:12px;line-height:1;color:#8A5A00}
 .ex209[hidden]{display:none}
+/* v220 — 시연(demo) 전용 '예시 화면 · 실제 예약/결제 아님' 배지 — 예약·기록·영수증(결제 수단·영수증 · 결제 영수증 · 방문 확인서) 화면 본문 상단.
+   html.is-demo156(demo.html 가드가 붙임) 에서만 보이고 ops.html 에서는 숨는다 */
+.demo-ex220{display:none;align-items:center;gap:6px;margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:#FFF4E1;border:1px solid #F3D3A2;color:#7A4300;font-size:13.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;word-break:keep-all}
+.is-demo156 .demo-ex220{display:flex}
+.is-demo156 #receiptModal .demo-ex220{margin:8px 0 10px}
+html[data-textsize="lg"] .demo-ex220{font-size:14.5px}
+html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 </style>
         <section class="sec mt-20" id="adminVerifySec" aria-label="심사 대기">
                 <div class="sec-head mb-10">
@@ -3913,6 +3923,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
 <div class="backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
   <div class="modal">
     <h2 id="receiptTitle">결제 영수증</h2>
+    <p class="demo-ex220" data-demo-ex220 role="note">예시 화면 · 실제 예약/결제 아님</p>
     <div class="receipt-top" id="receiptStatus">결제 완료</div>
     <div class="summary" id="receiptBody"></div>
     <button class="btn btn-navy" id="receiptClose" type="button">닫기</button>
@@ -4428,6 +4439,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="visitDocTitle">방문 확인서</h2>
       <p class="sheet-desc" data-print-hide>인쇄하거나 PDF로 저장할 수 있어요. 세금계산서가 아닌 확인서예요.</p>
+      <p class="demo-ex220" data-demo-ex220 role="note">예시 화면 · 실제 예약/결제 아님</p>
       <div id="visitDocBody"></div>
       <div class="rc-actions" data-print-hide>
         <button class="btn btn-navy" id="visitDocPrint" type="button">인쇄 / PDF 저장</button>
@@ -5147,6 +5159,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
     <div class="sheet-scroll">
       <h2 class="sheet-title" id="payTitle">결제 수단 · 영수증</h2>
       <p class="sheet-desc">등록된 결제 수단과 방문별 영수증을 확인할 수 있어요.</p>
+      <p class="demo-ex220" data-demo-ex220 role="note">예시 화면 · 실제 예약/결제 아님</p>
       <p class="sheet-label mt-20">등록된 결제 수단</p>
       <div class="pm-list" id="pmList"></div>
       <button class="btn btn-outline pm-add" type="button" id="pmAddBtn" aria-expanded="false" aria-controls="cardForm">
@@ -5595,7 +5608,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v219 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v220 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5856,7 +5869,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v219', updatedAt: '2026-12-28', visitMinutes: 60,
+      version: 'v220', updatedAt: '2026-12-28', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5943,7 +5956,7 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v219'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v220'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -14667,7 +14680,8 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
     var sh = document.getElementById('consult155Sheet');
     if (!sh) return false;
     var ph = document.getElementById('consult155Phone');
-    if (ph && !ph.value) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
+    /* v220 — 시연(demo)에서는 연락처도 저장값으로 미리 채우지 않는다(빈 값 + placeholder) */
+    if (ph && !ph.value && !demo156()) { try { ph.value = savedPhone() || ''; } catch (e1) {} }
     var fld = document.getElementById('f-consult155Phone'); if (fld) fld.classList.remove('is-error');
     /* v217 — 이름 필수 + 추가 정보 입력(선택) 아코디언 기본 접힘(index와 동일) */
     /* v219 — 시연(demo)에서는 상담 이름 칸을 미리 채우지 않는다(빈 값 + placeholder). 실제 가입 고객만 이름을 채운다 */
@@ -48119,8 +48133,10 @@ nav.tabbar{max-width:420px;border-radius:30px!important;border:1px solid #ECEFF3
     var box = $('setEditForm'); if (!box) return;
     box.hidden = false;
     var n = $('setInputName98'), ph = $('setInputPhone98'), ad = $('setInputAddr98');
-    if (n) n.value = P.name || '';
-    if (ph) ph.value = rawPhone(P.phone);
+    /* v220 — 시연(demo)에서는 프로필 편집 폼의 이름·전화번호를 미리 채우지 않는다(빈 값 + placeholder) */
+    var isDemo220 = (function () { try { return window.__TT_DEMO156__ === true; } catch (e220) { return false; } })();
+    if (n) n.value = isDemo220 ? '' : (P.name || '');
+    if (ph) ph.value = isDemo220 ? '' : rawPhone(P.phone);
     if (ad) ad.value = P.address || '';
     var t = $('setEditToggle'); if (t) t.setAttribute('aria-expanded', 'true');
     var err = $('setEditErr98'); if (err) err.textContent = '';
