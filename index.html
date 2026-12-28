@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v215">
+  <meta name="app-version" content="v216">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1723,6 +1723,9 @@ html[data-font-scale="lg"] .app[data-screen="detail"] .app__scroll{padding-botto
 /* ⑤ 심사 중 찜 버튼 — 실제 disabled(클릭 무반응) 시각 상태 */
 .heart:disabled,.detail-cta .heartbtn:disabled{opacity:.42;cursor:default}
 .heart:disabled:active,.detail-cta .heartbtn:disabled:active{transform:none}
+
+/* v216 — 찾기 하단 안내문이 탭바에 잘리지 않게 여백 확보 */
+.find-foot-space216{height:32px}
 
 /* ==========================================================================
    똑똑쌤 v161 — 첫 실행 인트로 · 시작 게이트 · 로그인 시트 · 튜토리얼 · 인쇄 · 새 기능 공통
@@ -6470,7 +6473,8 @@ function html(ctx) {
       </div>
       <button class="reco-review215" type="button" data-act="find" aria-label="선생님 찾기에서 분야별 선생님 보기">
         <span class="rr-ic" aria-hidden="true">${icon('badge-check', { size: 18, stroke: 2 })}</span>
-        <span class="rr-t"><b>프로필 심사 중인 선생님 ${recoList(ctx).filter(isPartnerReviewing).length}명</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
+        <!-- v216 (뮤즈 id:789) — 심사 중 인원 숫자는 빼고 '선생님 심사 중'으로만 표기 -->
+        <span class="rr-t"><b>선생님 심사 중</b><small>분야별 선생님은 찾기에서 보고, 무료 평가 상담을 남겨 보세요</small></span>
         ${icon('chev-right', { size: 18, stroke: 2 })}
       </button>
     </div>`}
@@ -6555,7 +6559,8 @@ function html(ctx) {
           스와이프 직후 350ms click 무시(상담/예약 화면으로 오인 이동 방지) · 자동 전환 일시 정지 후 재개 */
 let heroTimer = null;
 let heroCleanup = null;
-const HERO_INTERVAL = 4500;
+/* v216 — 자동 전환 완화: 첫 화면 정지 안정감을 위해 9초(≥8초) 간격 */
+const HERO_INTERVAL = 9000;
 const HERO_SWIPE_MIN = 38;
 function stopHeroCarousel() {
   if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
@@ -6595,7 +6600,7 @@ function setupHeroCarousel(el, ctx) {
       d.setAttribute('aria-selected', on ? 'true' : 'false');
       d.setAttribute('aria-label', `${k + 1} / ${n} 슬라이드${on ? ' · 현재' : ''}`);
     });
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: !!heroTimer, intervalMs: HERO_INTERVAL }; } catch (_) {}
   };
   const go = (i, smooth = true) => {
     const to = ((i % n) + n) % n;
@@ -6694,14 +6699,14 @@ function setupHeroCarousel(el, ctx) {
       if (!track.clientWidth) return;
       go(idx + 1);
     }, HERO_INTERVAL);
-    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false }; } catch (_) {}
+    try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: true, userPaused: false, intervalMs: HERO_INTERVAL }; } catch (_) {}
   };
   window.__ttHeroPauseToggle = () => {
     userPaused = !userPaused;
     paintPause();
     if (userPaused) {
       if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true }; } catch (_) {}
+      try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, userPaused: true, intervalMs: HERO_INTERVAL }; } catch (_) {}
     } else {
       pausedUntil = 0;
       startTimer();
@@ -7074,6 +7079,8 @@ function html(ctx) {
     <p class="notice" style="margin-top:18px">${ctx.hasBookable()
       ? '선생님 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 지금은 상담을 먼저 받아요. 덕양구·일산서구는 오픈 알림을 신청하면 예약이 열리는 즉시 알려드립니다.'
       : '지금은 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'}</p>
+    <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
+    <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
   </div>`;
 }
 
@@ -9965,7 +9972,7 @@ const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v215';
+    return (m && m.getAttribute('content')) || 'v216';
   } catch (_) { return 'v215'; }
 };
 
@@ -12094,7 +12101,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v215',
+  version: 'v216',
   brand: BRAND,
   partnerSync: () => window.__ttPartnerSync.refresh(),
   /* v162 QA 계기판 — 렌더 폭주 검증용 */
