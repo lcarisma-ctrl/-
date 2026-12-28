@@ -1,5 +1,5 @@
-import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } from '../data.js';
+import { icon } from '../icons.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223 } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -71,48 +71,40 @@ export function filtered(ctx, override) {
   return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
-/* v209 — 찾기 카드 3행 스캔 구조 통일 (v222 — 홈 선생님 카드와 같은 톤: 아바타 · 정직 배지('프로필 심사 중') · 첫 결제 무료 평가 쿠폰 적용 예정 칩)
-   1행 이름 + 배지 / 2행 분야·지역 / 쿠폰 칩 / (숨김) 3행 가격 + 상담 버튼
-   카드 간격 12px · 내부 패딩 12px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
-function card(p, ctx, twoCol, q) {
+/* v223 — 다온더케어식 흰색 1열 리스트 카드 (유아틱 캐릭터 일러스트 0)
+   왼쪽 48px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사) / 이름 + 중립 상태 배지 / 지역 / 한 줄 소개 /
+   절제된 회색 전문 태그 / 조용한 쿠폰 텍스트 1줄 / 오른쪽 하트(심사 중은 disabled)
+   심사 중 카드에는 금액·가능 요일을 숨긴다(예약 가능 오인 방지) */
+function card(p, ctx) {
   const reviewing = isPartnerReviewing(p);
+  const approved = isPartnerApproved(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
-  const dist = f2(ctx, p);
-  const tone = (p.tone === 'cream' || p.tone === 'mint') ? p.tone : 'blue';
-  const statusTxt = reviewing ? (isPartnerApproved(p) ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
-  const visual = p.photo
-    ? `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">`
-    : bustSVG('tav222-svg');
-  /* v214 — 접근성: 카드 루트의 role=button + 안쪽 버튼 중첩을 없앱다(div + 이름 버튼 + 찜 버튼 + 상담 버튼이 각각 독립 버튼). 심사 중 카드에는 가격을 숨긴다 */
+  const statusTxt = reviewing ? (approved ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
+  const areas = (p.areas || []).join(' · ');
+  const intro = partnerIntroLine223(p);
+  const tags = (p.tags || []).slice(0, 3);
+  const couponTxt223 = reviewing ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   return `
-  <div class="tcard tcard209 tcard222${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
-    <span class="tav222 tone-${tone}" aria-hidden="true">${visual}</span>
-    <div class="tbody222">
-    <div class="tr209 tr209-1">
-      <button class="tnamebtn214" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      <span class="tr209-sp"></span>
-      ${reviewing
-    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
-    </div>
-    <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
-    <div class="tr209 tr209-c222">
-      ${reviewing ? `<span class="tbadge209">${statusTxt}</span>` : `<span class="badge">${esc(p.license)} · ${statusTxt}</span>`}
-      <span class="cp222">${icon('ticket', { size: 13, stroke: 2 })}<span>첫 결제 무료 평가 쿠폰 <em>${reviewing ? '적용 예정' : '포함'}</em></span></span>
-    </div>
-    <div class="tr209 tr209-3">
-      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 확인 후 금액 안내' : '확인 후 금액 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
-      ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
-      <span class="tr209-sp"></span>
-      ${reviewing
-    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 상담 신청하기">상담 신청</button>`
-    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
-    </div>
-    </div>
+  <div class="fcard223${reviewing ? ' is-reviewing' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
+    <button class="fmain223" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} · ${esc(p.fieldLabel)} · ${esc(areas)} · ${esc(statusTxt)} · 상세 보기">
+      ${avatarHtml(p, { cls: 'm223 m223-48 fmono223' })}
+      <span class="fbody223">
+        <span class="frow1">
+          <span class="fname223">${esc(p.name)}</span>
+          <span class="fbadge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt)}</span>
+        </span>
+        <span class="farea223">${icon('pin', { size: 13, stroke: 2 })}<span>${esc(areas)}</span></span>
+        <span class="fintro223">${esc(intro)}</span>
+        ${tags.length ? `<span class="ftags223">${tags.map((t) => `<span class="ftag223">${esc(t)}</span>`).join('')}</span>` : ''}
+        <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt223)}</span></span>
+      </span>
+    </button>
+    ${reviewing
+    ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`}
   </div>`;
 }
 function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
-
 /* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
    검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
 /* v214 — 선생님이 8명 미만이면 과잉 필터·정렬·2열 토글을 숨기고 깔끔한 1열 목록만 보여 준다 */
@@ -193,10 +185,10 @@ function resultParts(ctx) {
     const secondaryBlock = secondary.length
       ? `<div class="find-secondary" id="findSecondary">`
         + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
-        + `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
+        + `<div class="flist223" id="findSecondaryList223">${secondary.map((p) => card(p, ctx)).join('')}</div>`
         + '</div>'
       : '';
-    listHTML = `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
+    listHTML = `<div class="flist223" id="teacherList">${shown.map((p) => card(p, ctx)).join('')}</div>`
       + (primary.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${primary.length - 5}명)</button>` : '')
       + secondaryBlock;
   }
@@ -224,18 +216,17 @@ export function html(ctx) {
   /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
   /* v208 — '아주 크게'에서 분야 칩이 2~3줄로 늘어나 첫 카드 가격·CTA가 탭바에 가리던 문제:
      v200의 접기 대신 가로 스크롤 1줄로 모든 칩을 보여 준다(CSS: html[data-font-scale="lg"] .chips.cond-chips) */
-  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condChips = condList.map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v223 — 분야 칩은 아래 fchips223(전체 + 6분야 1줄 가로 스크롤) 하나만 쓴다 */
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
     .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
-  /* v211 — 찾기 필터 1줄+접힘: 분야 칩은 토글로 접어 두고, 지역 칩과 함께 한 줄에 둔다(첫 선생님 카드 상단 240px 이내) */
-  const condOpen211 = !!f.condOpen;
-  const condNow211 = f.cond && f.cond !== '전체' ? f.cond : '전체 분야';
   const simple214 = simpleList214();
+  /* v223 — 찾기는 '선생님을 고르는 유일한 곳': 상단 분야 칩 1줄 가로 스크롤(전체 + 6분야)을 항상 보여 준다 */
+  const condChipList223 = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
+  const condChips223 = condChipList223.map((c) => `<button class="fchip223${f.cond === c.id ? ' is-on' : ''}" type="button" data-cond="${esc(c.id)}" aria-pressed="${f.cond === c.id}">${esc(c.label)}</button>`).join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -263,13 +254,10 @@ export function html(ctx) {
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
+    <div class="fchips223" id="findConds223" role="group" aria-label="전문 분야 선택">${condChips223}</div>
     <div class="find-filterline211" id="findFilterLine211">
-      ${simple214 ? '' : `<button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
-        ${icon('sliders', { size: 14, stroke: 2 })}<span class="fchip-t">분야 · ${esc(condNow211)}</span><span class="fchip-c">${condOpen211 ? '접기' : '펼치기'}</span>
-      </button>`}
       <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
     </div>
-    ${simple214 ? '' : `<div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>`}
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools">
       <span class="result-count" id="findCount">${R.countHTML}</span>
@@ -370,7 +358,6 @@ export function mount(el, ctx) {
     if (act) {
       const a = act.dataset.act;
       if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
-      else if (a === 'condtoggle') { ctx.state.find.condOpen = !ctx.state.find.condOpen; ctx.rerender(); }
       else if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
@@ -477,7 +464,6 @@ export function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
-        ctx.state.find.condOpen = false;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';

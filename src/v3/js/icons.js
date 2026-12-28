@@ -77,24 +77,3 @@ export function icon(name, opts = {}) {
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
   return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" ${S} stroke-width="${stroke}" ${a11y} xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }
-
-// 파트너 프로필 일러스트 아바타 (실제 인물 사진 아님 — 밝고 따뜻한 블루/크림톤 아바타 카드)
-export function bustSVG(cls = 'photo-slot__fig') {
-  return `<svg class="${cls}" viewBox="0 0 200 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="106" r="88" fill="#FFFFFF" opacity=".55"/>
-    <path d="M24 250c3-49 34-83 76-89 42 6 73 40 76 89z" fill="#5B9CFF"/>
-    <path d="M24 250c3-49 34-83 76-89v89z" fill="#4A8DF5" opacity=".75"/>
-    <path d="M84 172c4 10 10 19 16 26 6-7 12-16 16-26l-16 34z" fill="#FFFFFF" opacity=".95"/>
-    <rect x="88" y="126" width="24" height="40" rx="11" fill="#EFC9AE"/>
-    <ellipse cx="100" cy="94" rx="34" ry="38" fill="#F7D9C2"/>
-    <circle cx="66" cy="96" r="7" fill="#EFC9AE"/><circle cx="134" cy="96" r="7" fill="#EFC9AE"/>
-    <path d="M65 92c-3-33 13-52 35-52s38 19 35 52c-6-20-17-30-35-30s-29 10-35 30z" fill="#22406B"/>
-    <path d="M85 97c2.5-3 6.5-3 9 0M106 97c2.5-3 6.5-3 9 0" stroke="#3A5A80" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <path d="M92 113c4 4.5 12 4.5 16 0" stroke="#C07C62" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <ellipse cx="79" cy="107" rx="6" ry="3.6" fill="#F2A98C" opacity=".55"/>
-    <ellipse cx="121" cy="107" rx="6" ry="3.6" fill="#F2A98C" opacity=".55"/>
-    <rect x="124" y="198" width="24" height="28" rx="6" fill="#FFFFFF" opacity=".92"/>
-    <rect x="129" y="205" width="14" height="3.4" rx="1.7" fill="#5B9CFF"/>
-    <rect x="129" y="213" width="9" height="3.4" rx="1.7" fill="#A9C8F5"/>
-  </svg>`;
-}

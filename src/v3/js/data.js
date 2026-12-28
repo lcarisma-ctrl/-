@@ -943,3 +943,36 @@ export const TERMS = [
   { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요 — 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정 또는 고객센터 031-919-8577로 언제든 철회할 수 있어요. 개인정보 처리방침 v1.2(2026.12.26 시행)에서 전문을 확인할 수 있어요.' },
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 상담 신청으로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
+
+/* ==========================================================================
+   v223 — 절제된 타이포 모노그램 아바타 (유아틱 캐릭터 일러스트 전면 제거)
+   · 사진(photo)이 있으면 원형 실사, 없으면 직종 머리글자 PT(물리치료사)/OT(작업치료사)
+   · 볼 터치·만화 얼굴·파스텔 배경 0 — 병원/헬스케어 프로필 수준의 차분한 슬레이트
+   ========================================================================== */
+export function monogramOf(p) {
+  const lic = String((p && p.license) || '');
+  return /작업\s*치료/.test(lic) ? 'OT' : 'PT';
+}
+export function avatarHtml(p, opts) {
+  const cls = (opts && opts.cls) || 'm223';
+  const photo = (p && p.photo) ? String(p.photo) : '';
+  const inner = photo
+    ? `<img class="mimg223" src="${escHtml(photo)}" alt="" loading="lazy" decoding="async">`
+    : `<span class="mtxt223">${monogramOf(p)}</span>`;
+  return `<span class="${escHtml(cls)}" aria-hidden="true">${inner}</span>`;
+}
+/* 찾기 리스트 카드 한 줄 소개 — 승인 선생님은 실제 intro, 심사 중 자리는 분야 기준 안내 문구(가짜 경력 0) */
+export const FIELD_INTRO223 = {
+  '뇌졸중·신경계': '뇌졸중·신경계 회복을 위한 보행·균형 운동을 함께해요',
+  '근골격계·수술 후': '수술 후 근력 회복과 관절 가동 범위 운동을 함께해요',
+  '노인·보행 재활': '어르신 보행과 낙상 예방 운동을 집에서 함께해요',
+  '작업치료·일상생활': '일상생활 동작과 상지 기능 회복을 함께해요',
+  '언어·연하치료': '언어·연하 회복 운동을 함께해요',
+  '소아 재활': '아이의 발달에 맞춘 재활 운동을 함께해요',
+};
+export function partnerIntroLine223(p) {
+  const intro = String((p && p.intro) || '').replace(/\s+/g, ' ').trim();
+  if (intro) return intro.length > 58 ? intro.slice(0, 56) + '…' : intro;
+  const f = (p && (p.field || p.fieldLabel)) || '';
+  return FIELD_INTRO223[f] || '집으로 방문해 1:1 재활 운동을 함께해요';
+}

@@ -1,24 +1,13 @@
-import { icon, bustSVG } from '../icons.js';
-import { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, isPartnerApproved, GUEST_POLICY, normalizeCond, condLabelOf, FAQ } from '../data.js';
+import { icon } from '../icons.js';
+import { BRAND, trustItems, PARTNERS, PLANS, COMPARE_ROWS, won, GUEST_POLICY, FAQ } from '../data.js';
 import { live, loadReviews } from '../core/live.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
-/* v222 — 선생님 선택 중심 홈: 지역(homeRegion) × 분야(homeCond)로 선생님 카드를 거른다 */
-function recoList(ctx) {
-  const reg = ctx.state.homeRegion;
-  const regLabel = ctx.region(reg).label;
-  const hcond = normalizeCond(ctx.state.homeCond || '전체');
-  const areaOk = (p) => (reg === 'all' ? true : (p.areas || []).includes(regLabel));
-  const condOk = (p) => (hcond === '전체' ? true : (p.field === hcond || p.fieldLabel === hcond));
-  const inArea = PARTNERS.filter(areaOk);
-  const list = inArea.filter(condOk);
-  const elsewhere = !list.length && PARTNERS.some((p) => condOk(p) && !areaOk(p));
-  return { list, elsewhere, hcond, regLabel };
-}
-
+/* v223 — 홈은 깔끔·미니멀·신뢰감 중심(대표 지시): 선생님 고르기·분야 필터·리스트는 찾기 탭 한 곳에만 둔다.
+   홈의 역할 = 가치 1문장 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 + 실사 히어로 사진 1장 + 요금 1블록 + 조용한 링크 2개 */
 function gateShowing(ctx) {
   try {
     if (document.documentElement.classList.contains('gate-open')) return true;
@@ -37,35 +26,6 @@ export function reviewCardHtml(r) {
     + '</div>';
 }
 
-/* v222 — 가장 예쁜 선생님 카드: 프로필 비주얼 · 분야/경력 · 지역 · 정직 배지 · 무료 평가 쿠폰 예정 칩
-   · 심사 중(placeholder)은 '프로필 심사 중'(승인 후 예약 준비 중이면 '활동 준비 중'), 예약 가능일 때만 '예약 가능' */
-export function teacherCard222(p) {
-  const reviewing = isPartnerReviewing(p);
-  const approved = isPartnerApproved(p);
-  const tone = (p.tone === 'cream' || p.tone === 'mint') ? p.tone : 'blue';
-  const statusTxt = !reviewing ? '예약 가능' : (approved ? '활동 준비 중' : '프로필 심사 중');
-  const statusCls = reviewing ? 'is-wait' : 'is-ok';
-  const extra = (approved && p.careerVerified === true && p.career) ? `경력 ${p.career}` : (p.tags || []).slice(0, 2).join(' · ');
-  const areas = (p.areas || []).join(' · ');
-  const couponState = reviewing ? '적용 예정' : '포함';
-  const visual = p.photo
-    ? `<img class="ph-img222" src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">`
-    : `<span class="bust222" aria-hidden="true">${bustSVG('bust222-svg')}</span>`;
-  return `<button class="tcard222 tone-${tone}" type="button" data-act="pcard" data-id="${esc(p.id)}" data-reviewing="${reviewing}" aria-label="${esc(p.name)} · ${esc(p.fieldLabel)} · ${esc(areas)} · ${esc(statusTxt)} · 상세 보기">
-      <span class="ph222">
-        ${visual}
-        <span class="tb222 ${statusCls}">${esc(statusTxt)}</span>
-      </span>
-      <span class="bd222">
-        <span class="nm222">${esc(p.name)}</span>
-        <span class="fd222">${esc(p.fieldLabel)}</span>
-        <span class="ex222">${esc(extra)}</span>
-        <span class="ar222">${icon('pin', { size: 12, stroke: 2 })}<span>${esc(areas)}</span></span>
-        <span class="cp222">${icon('ticket', { size: 13, stroke: 2 })}<span>첫 결제 무료 평가 쿠폰 <em>${couponState}</em></span></span>
-      </span>
-    </button>`;
-}
-
 export function html(ctx) {
   const u = ctx.user();
   const reviews = ctx.serverReviews().slice(0, 3);
@@ -80,23 +40,11 @@ export function html(ctx) {
   /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v222 — 선생님 고르기: 분야 칩 1줄 + 카드 그리드 (첫 화면에 바로 보이도록 최상단 전면 배치) */
-  const pick = recoList(ctx);
+  /* v223 — 홈에는 선생님 리스트·분야 칩·찾기 링크를 두지 않는다(역할 분리: 고르는 곳은 찾기 탭 하나) */
   const bookable = ctx.hasBookable();
-  const condList222 = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
-  const condChips222 = condList222.map((c) => `<button class="chip222${pick.hcond === c.id ? ' is-on' : ''}" type="button" data-act="hcond" data-cond="${esc(c.id)}" aria-pressed="${pick.hcond === c.id}">${esc(c.label)}</button>`).join('');
-  const cards222 = pick.list.length
-    ? `<div class="tgrid222" id="homeGrid222">${pick.list.map(teacherCard222).join('')}</div>`
-    : `<div class="empty222" id="homePickEmpty222">
-        <p>${pick.hcond === '전체' ? `${esc(pick.regLabel)}에는 아직 선생님이 없어요` : `${esc(condLabelOf(pick.hcond))} 선생님은 ${esc(pick.regLabel)}에 아직 없어요`}</p>
-        ${pick.elsewhere
-    ? '<button class="btn soft" type="button" data-act="hregionAll">지역 전체에서 보기</button>'
-    : '<button class="btn soft" type="button" data-act="find">선생님 찾기에서 보기</button>'}
-        <p class="empty-sub222">상담으로 먼저 문의하시면 확인되는 대로 안내해 드려요.</p>
-      </div>`;
-  const pickSub222 = bookable
-    ? '원하는 선생님을 고르고 바로 예약하세요'
-    : (pick.list.length ? '프로필 심사 중인 선생님이에요 · 예약·결제는 확인 후 열려요' : '조건에 맞는 선생님을 찾아보세요');
+  const helloSub223 = bookable
+    ? '면허·보험을 확인한 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함'
+    : '면허·보험 확인 후 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
@@ -109,6 +57,7 @@ export function html(ctx) {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 정하세요.',
+      note: '첫 결제 시 40분 무료 평가 쿠폰 포함',
       label: '첫 방문 40분 무료 평가 안내',
     },
     {
@@ -146,8 +95,8 @@ export function html(ctx) {
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  /* v222 — 홈 순서: 압축 히어로(가치 1줄 + 첫 결제 무료 평가 쿠폰 칩) → 선생님 고르기(칩+카드)
-     → 상담 보조 링크 → 모집 1줄 배너 → 가격(쿠폰 문구) → 프로모 → 더 알아보기 → 안내 */
+  /* v223 — 홈 순서(깔끔·미니멀·1.3~1.8화면): 히어로(제목 + 1줄 요약 + 주 버튼 1개 + 안심 1줄)
+     → v221 실사 히어로 사진 카드(자동 전환 OFF) → 요금 1블록 → 조용한 텍스트 링크 2개 → 더 알아보기(접힘) → 안내(접힘) */
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -158,31 +107,36 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v222 · 히어로 압축 — 가치 1줄 + '첫 결제 시 40분 무료 평가 쿠폰' 핵심 혜택 칩 + 안심 1줄 -->
-  <section class="hello222" aria-label="똑똑쌤 소개">
-    <p class="hello-kicker222">집으로 오는 방문재활</p>
+  <!-- v223 · 히어로 — 딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 -->
+  <section class="hello hello223" aria-label="똑똑쌤 소개">
     <h1>원하는 선생님을<br>직접 고르세요</h1>
-    <p class="coupon-hero222" id="homeCouponHero222">${icon('ticket', { size: 16, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
+    <p class="hello-sub223" id="homeSub223">${esc(helloSub223)}</p>
+    <div class="hello-cta">
+      <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
+    </div>
     <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>
 
-  <!-- v222 · 블록 1 — 선생님 고르기: 분야 칩 1줄 가로 스크롤 + 선생님 카드 그리드(첫 화면 최상단) -->
-  <section class="sec pick222" id="homePick222" aria-label="선생님 고르기">
-    <div class="sec-head">
-      <div><h2>선생님을 골라 보세요</h2><p id="homePickSub222">${esc(pickSub222)}</p></div>
-      <button class="more" type="button" data-act="find">찾기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+  <!-- v223 · v221 따뜻한 실사 히어로 사진 카드 복원(자동 전환 OFF · 수동 도트/스와이프만) -->
+  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
+    <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
+      ${heroSlides.map((s, i) => `
+      <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
+        <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
+        <span class="shade" aria-hidden="true"></span>
+        <div class="cap">
+          <span class="badge coral">${s.badge}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          ${s.note ? `<p class="hero-note223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(s.note)}</span></p>` : ''}
+        </div>
+      </div>`).join('')}
     </div>
-    <div class="chips222" id="homeConds222" role="group" aria-label="전문 분야 선택">${condChips222}</div>
-    ${cards222}
-    <button class="consult-link222 hello-main209" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>
-  </section>
-
-  <!-- v222 · 블록 2 — 파트너 선생님 모집 1줄 배너 -->
-  <button class="recruit222" type="button" data-act="teacherApply" aria-label="선생님 지원하기 · 내 시간에 맞춰 일하고, 높은 수당을 받아요">
-    <span class="rc-ic" aria-hidden="true">${icon('megaphone', { size: 18, stroke: 2 })}</span>
-    <span class="rc-t"><b>내 시간에 맞춰 일하고, 높은 수당을 받아요</b><small>선생님 지원하기</small></span>
-    ${icon('chev-right', { size: 18, stroke: 2 })}
-  </button>
+    <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
+    </div>
+    <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
+  </div>
 
   ${loginBanner}
 
@@ -194,7 +148,7 @@ export function html(ctx) {
   </button>` : ''}
 
   <div class="pad">
-    <!-- v222 · 블록 3 — 가격(압축) · 첫 결제 시 40분 무료 평가 쿠폰 포함 -->
+    <!-- v223 · 요금 1블록 — 1회 90,000원 · 10회 900,000원 · 첫 결제 시 40분 무료 평가 쿠폰 포함 -->
     <div class="sec home-price220" id="homePrice220">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
@@ -227,24 +181,11 @@ export function html(ctx) {
       </div>
     </div>
 
-    <!-- v222 · 블록 4 — 프로모 슬라이드: 버튼·링크 없는 텍스트 요약 배너(선생님 선택 아래로 이동) -->
-    <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
-      <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
-        ${heroSlides.map((s, i) => `
-        <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
-          <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
-          <span class="shade" aria-hidden="true"></span>
-          <div class="cap">
-            <span class="badge coral">${s.badge}</span>
-            <h2>${s.title}</h2>
-            <p>${s.desc}</p>
-          </div>
-        </div>`).join('')}
-      </div>
-      <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
-        ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
-      </div>
-      <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
+    <!-- v223 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
+    <div class="quiet-links223" id="homeQuietLinks223">
+      <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담으로 먼저 문의하기</button>
+      <span class="qsep223" aria-hidden="true">·</span>
+      <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>
 
     <!-- v220 · 블록 5 — 더 알아보기: 자가 측정·이용 과정·후기·FAQ·병원 비교를 한 접힘 블록으로 모은다(기본 접힘) -->
@@ -309,7 +250,7 @@ export function html(ctx) {
       </details>
     </div>
 
-    <!-- v221 — 홈 하단 중복 CTA 제거 · v222 상담은 선생님 고르기 아래 보조 링크 1개 -->
+    <!-- v221 — 홈 하단 중복 CTA 제거 -->
 
     <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
     <details class="legal-more219" id="homeLegal219">
@@ -523,7 +464,7 @@ function setupHeroCarousel(el, ctx) {
 }
 
 /* v220 — 홈 프로모 슬라이드는 버튼·링크 없는 텍스트 요약 배너(두 번째 CTA 0). 빠른 찾기 직행(goQuickFind) 제거
-   v222 — 선생님 카드 · 분야 칩(홈 안 필터) · 모집 배너 · 보조 상담 링크 */
+   v223 — 홈에서 선생님 카드·분야 칩·찾기 링크 제거(찾기 탭 한 곳) · 주 버튼 '선생님 선택하기' → 찾기 탭 · 조용한 링크 2개 */
 
 export function mount(el, ctx) {
   stopHeroCarousel();
@@ -539,44 +480,15 @@ export function mount(el, ctx) {
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
     else if (act === 'teacherApply') ctx.sheets.openApply(ctx);
-    else if (act === 'hcond') {
-      /* v222 — 홈 안에서 분야 칩으로 선생님 카드를 바로 거른다(화면 이동 없이) */
-      ctx.state.homeCond = normalizeCond(b.dataset.cond);
-      ctx.save();
-      ctx.rerender();
-    } else if (act === 'hregionAll') {
-      ctx.state.homeRegion = 'all';
-      ctx.save();
-      ctx.rerender();
+    else if (act === 'pick') {
+      /* v223 — 홈의 유일한 주 버튼: 찾기 탭(선생님 고르는 곳)으로 이동 · 하단 탭 '찾기' 활성 */
+      ctx.go('find');
     } else if (act === 'heropause') { if (window.__ttHeroPauseToggle) window.__ttHeroPauseToggle(); }
     else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
-    else if (act === 'cond') {
-      /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
-      const cond = normalizeCond(b.dataset.cond);
-      const f = ctx.state.find;
-      /* v176 — 홈에서 고른 지역(homeRegion)을 기준으로 찾기 필터·목록을 함께 맞춘다 */
-      const keepRegion = ctx.state.homeRegion || f.region || 'all';
-      ctx.state.find = Object.assign({}, f, { cond, region: keepRegion, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
-      const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
-      const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
-      const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
-      if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
-      ctx.state._findCondKeep = true; /* v182 — 홈에서 고른 분야로 들어가는 1회는 찾기 재진입 초기화를 건너뛴다 */
-      ctx.save();
-      ctx.go('find');
-    } else if (act === 'tool') {
+    else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
-    } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
-    else if (act === 'find') {
-      /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
-      ctx.state.homeRegion = 'all';
-      ctx.state.homeCond = '전체';
-      ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', q: '', favOnly: false, showAll: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
-      ctx.state._findFavKeep = false;
-      ctx.save();
-      ctx.go('find');
     }
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }

@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v222">
+  <meta name="app-version" content="v223">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -2685,90 +2685,116 @@ html.gate-open,html.gate-open body{overflow:hidden}
 }
 
 /* ==========================================================================
-   똑똑쌤 v222 — 선생님 선택 중심 홈·동선 개편
-   원칙(대표 확정 2026-12-28): "선생님 고르는 화면이 제일 예쁘고 제일 먼저"
-   · 홈: 압축 히어로(가치 1줄 + 첫 결제 무료 평가 쿠폰 칩) → 분야 칩 1줄 → 선생님 카드 그리드(2열)
-         → 상담 보조 링크 → 모집 1줄 배너 → 프로모 → 가격 → 더 알아보기 → 안내
-   · 상세: '이 선생님으로 시작하기'(첫 결제 무료 평가 쿠폰) · 심사 중에는 오픈 알림 시트로 정직 안내
-   · 찾기: 홈과 같은 카드 톤(아바타·정직 배지·쿠폰 예정 칩)
+   똑똑쌤 v223 — 신뢰감 톤 복원 · 유아틱 일러스트 전면 제거 · 다온더케어식 1열 리스트
+   대표 지시(2026-12-28): "다온더케어 같은 느낌 · 신뢰도를 쌓는 느낌으로 이전 버전에서 조금 더 다듬어"
+                          "홈은 깔끔 · 찾기가 여럿이니 역할을 나눠라"
+   · 홈: 딥네이비 타이포 + 1줄 요약 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄
+         + v221 실사 히어로 사진 카드(자동 전환 OFF) + 요금 1블록 + 조용한 링크 2개
+         (분야 칩·선생님 리스트·찾기 링크·모집 배너 0 — 고르는 곳은 찾기 탭 하나)
+   · 찾기: 분야 칩 1줄 가로 스크롤(전체 + 6분야) + 흰색 1열 리스트 카드
+           (48px 원형 모노그램 PT/OT · 이름 · 중립 배지 · 지역 · 한 줄 소개 · 회색 태그 · 쿠폰 텍스트 1줄)
+   · 상세: 화이트/슬레이트 카드 + 56px 원형 모노그램 · 깔끔한 헬스케어 프로필 톤
+   · 캐릭터 일러스트·볼 터치·파스텔 배경 0 (모든 화면)
    ========================================================================== */
 
-/* 1) 홈 — 압축 히어로 ----------------------------------------------------- */
-.hello222 { padding: var(--sp-3) var(--pad) 0; }
-.hello-kicker222 { margin: 0; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); letter-spacing: var(--tr-body); line-height: 1.4; }
-.hello222 h1 { margin: var(--sp-1) 0 0; font-size: var(--fs-24); line-height: 1.28; font-weight: var(--fw-eb); letter-spacing: -.035em; color: var(--navy); word-break: keep-all; }
-.coupon-hero222 { display: inline-flex; align-items: center; gap: 6px; margin: var(--sp-2) 0 0; padding: 6px 10px; border-radius: var(--r-pill);
-  background: var(--blue-bg); color: var(--blue-d); font-size: var(--fs-13); font-weight: var(--fw-eb); line-height: 1.3; word-break: keep-all; }
-.coupon-hero222 svg { flex: none; }
-.hello222 .trust-line214 { margin: var(--sp-3) 0 0; }
+/* 1) 절제된 타이포 모노그램 아바타 (PT / OT · 승인 선생님은 원형 실사) ------------- */
+.m223 { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  border-radius: 50%; overflow: hidden; background: var(--gray-2); border: 1px solid var(--line-strong);
+  color: var(--ink-2); font-weight: var(--fw-eb); letter-spacing: .02em; line-height: 1; user-select: none; }
+.m223 .mtxt223 { display: block; line-height: 1; font-weight: var(--fw-eb); }
+.m223 .mimg223 { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; border: 0; }
+.m223-46 { width: 46px; height: 46px; font-size: var(--fs-14); }
+.m223-48 { width: 48px; height: 48px; font-size: var(--fs-15); }
+.m223-54 { width: 54px; height: 54px; font-size: var(--fs-18); }
+.m223-56 { width: 56px; height: 56px; font-size: var(--fs-18); }
+.chat-open-card .m223, .chat-head .m223 { flex: none; }
 
-/* 2) 홈 — 선생님 고르기 (분야 칩 1줄 + 카드 그리드) ------------------------- */
-.pick222 { margin-top: var(--sp-5); padding: 0 var(--pad); }
-.pick222 .sec-head { margin-bottom: var(--sp-2); }
-.pick222 .sec-head h2 { margin: 0; font-size: var(--fs-18); line-height: 1.3; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--navy); }
-.pick222 .sec-head p { margin-top: 2px; font-size: var(--fs-13); color: var(--cap); line-height: 1.45; word-break: keep-all; }
-.pick222 .more { min-height: var(--tap); padding: 0 4px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); }
-.chips222 { display: flex; gap: var(--sp-2); overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
-  margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) var(--sp-1); scrollbar-width: none; }
-.chips222::-webkit-scrollbar { display: none; }
-.chip222 { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px;
-  border-radius: var(--r-pill); background: var(--gray-0); border: 1px solid var(--line-strong); font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub); white-space: nowrap; }
-.chip222.is-on { background: var(--ink); border-color: var(--ink); color: var(--gray-0); font-weight: var(--fw-eb); }
-.chip222.is-on::before { content: "✓ "; font-weight: 700; }
-.tgrid222 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-2); }
-.tcard222 { display: flex; flex-direction: column; align-items: stretch; width: 100%; min-width: 0; padding: 0; text-align: left;
-  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-1); }
-.tcard222:active { transform: scale(.985); }
-.tcard222 .ph222 { position: relative; display: block; height: 116px; overflow: hidden; }
-.tcard222.tone-blue .ph222 { background: linear-gradient(180deg, var(--brand-tint-2) 0%, var(--blue-soft) 100%); }
-.tcard222.tone-cream .ph222 { background: linear-gradient(180deg, #FFE7CC 0%, var(--cream) 100%); }
-.tcard222.tone-mint .ph222 { background: linear-gradient(180deg, #D2F0E4 0%, var(--positive-bg) 100%); }
-.tcard222 .bust222 { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 124px; height: 155px; display: block; }
-.tcard222 .bust222-svg { width: 100%; height: 100%; }
-.tcard222 .ph-img222 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.tcard222 .tb222 { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px;
-  border-radius: var(--r-pill); background: rgba(255, 255, 255, .94); font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1; white-space: nowrap; }
-.tcard222 .tb222.is-wait { color: var(--amber-ink); }
-.tcard222 .tb222.is-ok { color: var(--positive-ink); }
-.tcard222 .bd222 { display: flex; flex-direction: column; gap: 2px; padding: var(--sp-3); min-width: 0; }
-.tcard222 .nm222 { font-size: var(--fs-15); line-height: 1.3; font-weight: var(--fw-eb); color: var(--ink); letter-spacing: var(--tr-snug); word-break: keep-all; }
-.tcard222 .fd222 { font-size: var(--fs-13); line-height: 1.35; font-weight: var(--fw-sb); color: var(--blue-d); word-break: keep-all; }
-.tcard222 .ex222 { font-size: var(--fs-12); line-height: 1.4; color: var(--sub); }
-.tcard222 .ar222 { display: inline-flex; align-items: center; gap: 2px; margin-top: 2px; font-size: var(--fs-12); line-height: 1.4; color: var(--cap); }
-.tcard222 .ar222 svg { flex: none; }
-.cp222 { display: flex; align-items: flex-start; gap: 4px; margin-top: var(--sp-2); padding: 6px 8px; border-radius: var(--r-xs);
-  background: var(--blue-bg); color: var(--blue-d); font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1.35; text-align: left; word-break: keep-all; }
-.cp222 em { font-style: normal; font-weight: var(--fw-sb); color: var(--sub); }
-.cp222 svg { flex: none; margin-top: 1px; }
-.empty222 { margin-top: var(--sp-2); padding: var(--sp-5) var(--sp-4); border-radius: var(--r-md); background: var(--gray-0); border: 1px solid var(--line); text-align: center; }
-.empty222 p { font-size: var(--fs-14); line-height: 1.5; color: var(--ink); word-break: keep-all; }
-.empty222 .btn { margin-top: var(--sp-3); min-height: var(--cta-h); }
-.empty222 p.empty-sub222 { margin-top: var(--sp-1); font-size: var(--fs-13); color: var(--cap); }
-.consult-link222 { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin-top: var(--sp-3); padding: 0 var(--sp-3);
-  border-radius: var(--r-btn); border: 1px solid var(--line-strong); background: var(--gray-0); font-size: var(--fs-15); font-weight: var(--fw-eb); color: var(--blue-d); }
-.consult-link222:active { background: var(--gray-2); }
+/* 2) 홈 — 히어로(딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개 + 안심 1줄) -------- */
+.hello223 { padding: var(--sp-3) var(--pad) 0; }
+.hello223 h1 { margin: 0; font-size: var(--fs-28); line-height: 1.28; font-weight: var(--fw-eb); letter-spacing: -.035em; color: var(--navy); word-break: keep-all; }
+.hello223 .hello-sub223 { margin: var(--sp-2) 0 0; font-size: var(--fs-15); line-height: 1.55; font-weight: var(--fw-r); color: var(--sub); word-break: keep-all; }
+.hello223 .hello-cta { margin-top: var(--sp-4); }
+.hello223 .trust-line214 { margin: var(--sp-3) 0 0; }
 
-/* 3) 홈 — 파트너 선생님 모집 1줄 배너 -------------------------------------- */
-.recruit222 { display: flex; align-items: center; gap: var(--sp-3); width: calc(100% - var(--pad) * 2); margin: var(--sp-5) var(--pad) 0; padding: var(--sp-3) 14px;
-  border-radius: var(--r-md); background: var(--navy); color: var(--gray-0); text-align: left; }
-.recruit222 .rc-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .14); color: var(--gray-0); }
-.recruit222 .rc-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.recruit222 .rc-t b { font-size: var(--fs-14); font-weight: var(--fw-eb); line-height: 1.35; word-break: keep-all; }
-.recruit222 .rc-t small { font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--ink-on-sub); }
-.recruit222 > svg { flex: none; color: var(--ink-on-sub); }
+/* v221 실사 히어로 사진 카드의 쿠폰 한 줄 (잉크 패널 위 12:1+) */
+.hero-card .cap p.hero-note223 { display: flex; align-items: center; gap: var(--sp-1); margin-top: var(--sp-2);
+  font-size: var(--fs-13); line-height: 1.45; font-weight: var(--fw-sb); color: var(--ink-on-sub); }
+.hero-card .cap p.hero-note223 svg { flex: none; }
 
-/* 4) 홈 — 가격 카드 혜택 줄 · '아주 크게'에서도 행이 카드 밖으로 넘치지 않게 -------------------- */
-.price-card > p.price-benefit222 { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 var(--sp-2); color: var(--gray-0); font-size: var(--fs-14); font-weight: var(--fw-eb); line-height: 1.4; }
+/* 3) 홈 — 요금 1블록 + 조용한 텍스트 링크 2개 ------------------------------------ */
+.price-card > p.price-benefit222 { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 var(--sp-2);
+  color: var(--gray-0); font-size: var(--fs-14); font-weight: var(--fw-eb); line-height: 1.4; }
 .price-card > p.price-benefit222 svg { flex: none; }
 .price-card > p.price-benefit222 span { min-width: 0; }
 .price-rows { grid-template-columns: minmax(0, 1fr); }
 .price-row .l { min-width: 0; }
-/* '아주 크게'에서는 가격 행 오른쪽 캡션이 카드 밖으로 넘치지 않게 줄바꿈을 허용한다(기본 크기는 한 줄 유지) */
+/* '아주 크게'에서도 가격 행 오른쪽 캡션이 카드 밖으로 넘치지 않게 줄바꿈을 허용한다 */
 html[data-font-scale="lg"] .price-row .r { max-width: 52%; }
 html[data-font-scale="lg"] .price-row .r span,
 html[data-font-scale="lg"] .price-row .l span { white-space: normal; word-break: normal; overflow-wrap: anywhere; }
 
-/* 5) 상세 — '이 선생님으로 시작하기' 주 버튼 + 쿠폰 안내 ------------------ */
+.quiet-links223 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--sp-1); margin-top: var(--sp-5); }
+.qlink223 { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: var(--tap); padding: 0 var(--sp-2);
+  font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub); letter-spacing: var(--tr-body); text-decoration: underline; text-underline-offset: 3px; }
+.qlink223 svg { flex: none; color: var(--cap); }
+.qlink223:active { color: var(--blue-d); }
+.qsep223 { color: var(--cap); font-size: var(--fs-13); }
+/* 좁은 화면·'아주 크게'에서는 조용한 링크 2개가 '·'만 남고 줄바뀜하지 않게 세로로 차분히 쌓는다 */
+@media (max-width: 359px) { .quiet-links223 { flex-direction: column; gap: 0; } .qsep223 { display: none; } }
+html[data-font-scale="lg"] .quiet-links223 { flex-direction: column; gap: 0; }
+html[data-font-scale="lg"] .qsep223 { display: none; }
+
+/* 4) 찾기 — 분야 칩 1줄 가로 스크롤(전체 + 6분야) ------------------------------- */
+.fchips223 { display: flex; gap: var(--sp-2); overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+  margin: var(--sp-3) calc(var(--pad) * -1) 0; padding: 2px var(--pad) var(--sp-1); scrollbar-width: none; }
+.fchips223::-webkit-scrollbar { display: none; }
+.fchip223 { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px;
+  border-radius: var(--r-pill); background: var(--gray-0); border: 1px solid var(--line-strong);
+  font-size: var(--fs-14); font-weight: var(--fw-sb); color: var(--sub); white-space: nowrap; }
+.fchip223.is-on { background: var(--ink); border-color: var(--ink); color: var(--gray-0); font-weight: var(--fw-eb); }
+.fchip223.is-on::before { content: "✓ "; font-weight: var(--fw-eb); }
+.find-filterline211 { margin-top: var(--sp-2); }
+
+/* 5) 찾기 — 다온더케어식 흰색 1열 리스트 카드 ---------------------------------- */
+.flist223 { display: block; }
+.fcard223 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: start;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-md);
+  margin: 0 0 var(--sp-3); box-shadow: none; overflow: hidden; }
+.fmain223 { display: flex; align-items: flex-start; gap: var(--sp-3); width: 100%; min-width: 0; padding: var(--sp-4) 0 var(--sp-4) var(--sp-4); text-align: left; }
+.fmain223:active { background: var(--gray-1); }
+.fmono223 { margin-top: 2px; }
+.fbody223 { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.frow1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); }
+.fname223 { font-size: var(--fs-16); line-height: 1.35; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); word-break: keep-all; }
+.fbadge223 { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-chip);
+  font-size: var(--fs-12); font-weight: var(--fw-sb); line-height: 1; white-space: nowrap; }
+.fbadge223.is-wait { background: var(--gray-2); color: var(--sub); }
+.fbadge223.is-ok { background: var(--blue-bg); color: var(--blue-d); }
+.farea223 { display: inline-flex; align-items: center; gap: 3px; font-size: var(--fs-13); line-height: 1.45; color: var(--cap); }
+.farea223 svg { flex: none; }
+.fintro223 { font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all; }
+.ftags223 { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.ftag223 { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-xs);
+  background: var(--gray-2); color: var(--sub); font-size: var(--fs-12); font-weight: var(--fw-sb); line-height: 1; white-space: nowrap; }
+.fcoupon223 { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: var(--fs-13); line-height: 1.45;
+  font-weight: var(--fw-sb); color: var(--blue-d); word-break: keep-all; }
+.fcoupon223 svg { flex: none; }
+.fheart223 { display: grid; place-items: center; width: 44px; height: 44px; margin-top: var(--sp-2); border-radius: 50%; color: var(--cap); }
+.fheart223[disabled] { opacity: .42; }
+.fheart223[aria-pressed="true"] { color: var(--red); }
+
+/* 6) 상세 — 화이트/슬레이트 카드 + 56px 원형 모노그램 ---------------------------- */
+.detail-head214.detail-head223 { display: flex; align-items: center; gap: var(--sp-4); margin: var(--sp-2) var(--pad) 0;
+  padding: var(--sp-4); border-radius: var(--r-md); background: var(--gray-0); border: 1px solid var(--line-strong); box-shadow: none; }
+.detail-head223 .dh-body { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+.detail-head223 h2 { margin: 2px 0 0; font-size: var(--fs-20); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); color: var(--ink); line-height: 1.3; }
+.detail-head223 p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all; }
+.badge223 { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-chip);
+  font-size: var(--fs-12); font-weight: var(--fw-sb); line-height: 1; white-space: nowrap; }
+.badge223.is-wait { background: var(--gray-2); color: var(--sub); }
+.badge223.is-ok { background: var(--blue-bg); color: var(--blue-d); }
+
+/* 7) 상세 — '이 선생님으로 시작하기' 주 버튼 + 쿠폰 안내 + 상담 보조 링크 -------- */
 .detail-cta:not(.is-two) { grid-template-columns: 54px 52px minmax(0, 1fr); }
 .detail-cta .start-btn222 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.2; padding: 6px 12px; }
 .detail-cta .start-btn222 span { font-size: var(--fs-16); font-weight: var(--fw-eb); }
@@ -2778,24 +2804,10 @@ html[data-font-scale="lg"] .price-row .l span { white-space: normal; word-break:
 .detail-coupon222 svg { flex: none; color: var(--blue-d); }
 .detail-coupon222 span { min-width: 0; }
 .detail-coupon222 b { font-weight: var(--fw-eb); color: var(--blue-d); }
+.consult-link222 { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin-top: var(--sp-3); padding: 0 var(--sp-3);
+  border-radius: var(--r-btn); border: 1px solid var(--line-strong); background: var(--gray-0); font-size: var(--fs-15); font-weight: var(--fw-eb); color: var(--blue-d); }
+.consult-link222:active { background: var(--gray-2); }
 .detail-consult222 { margin-top: var(--sp-3); }
-
-/* 6) 찾기 — 홈과 같은 카드 톤  ---------------------------------------------- */
-.tcard.tcard209.tcard222 { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-3); align-items: center;
-  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-3); margin: 0 0 var(--sp-3); border-bottom: 1px solid var(--line); }
-.tcard.tcard222 .tav222 { display: grid; place-items: end center; width: 56px; height: 64px; border-radius: var(--r-sm); overflow: hidden; }
-.tcard.tcard222 .tav222.tone-blue { background: var(--blue-bg); }
-.tcard.tcard222 .tav222.tone-cream { background: #FFE7CC; }
-.tcard.tcard222 .tav222.tone-mint { background: #D2F0E4; }
-.tcard.tcard222 .tav222-svg { width: 46px; height: 58px; }
-.tcard.tcard222 .tav222 img { width: 100%; height: 100%; object-fit: cover; }
-.tcard.tcard222 .tbody222 { min-width: 0; }
-.tcard.tcard222 .tname209, .tcard.tcard222 .tmeta209 { white-space: normal; overflow: visible; text-overflow: clip; }
-.tcard.tcard222 .tr209-1 { min-height: 24px; }
-.tcard.tcard222 .tr209-c222 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; }
-.tcard.tcard222 .tbadge209 { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: var(--r-pill);
-  background: var(--amber-bg); color: var(--amber-ink); font-size: var(--fs-12); font-weight: var(--fw-eb); }
-.tcard.tcard222 .cp222 { margin-top: 0; padding: 4px 8px; }
 </style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -3021,28 +3033,7 @@ function icon(name, opts = {}) {
   return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" ${S} stroke-width="${stroke}" ${a11y} xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }
 
-// 파트너 프로필 일러스트 아바타 (실제 인물 사진 아님 — 밝고 따뜻한 블루/크림톤 아바타 카드)
-function bustSVG(cls = 'photo-slot__fig') {
-  return `<svg class="${cls}" viewBox="0 0 200 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="106" r="88" fill="#FFFFFF" opacity=".55"/>
-    <path d="M24 250c3-49 34-83 76-89 42 6 73 40 76 89z" fill="#5B9CFF"/>
-    <path d="M24 250c3-49 34-83 76-89v89z" fill="#4A8DF5" opacity=".75"/>
-    <path d="M84 172c4 10 10 19 16 26 6-7 12-16 16-26l-16 34z" fill="#FFFFFF" opacity=".95"/>
-    <rect x="88" y="126" width="24" height="40" rx="11" fill="#EFC9AE"/>
-    <ellipse cx="100" cy="94" rx="34" ry="38" fill="#F7D9C2"/>
-    <circle cx="66" cy="96" r="7" fill="#EFC9AE"/><circle cx="134" cy="96" r="7" fill="#EFC9AE"/>
-    <path d="M65 92c-3-33 13-52 35-52s38 19 35 52c-6-20-17-30-35-30s-29 10-35 30z" fill="#22406B"/>
-    <path d="M85 97c2.5-3 6.5-3 9 0M106 97c2.5-3 6.5-3 9 0" stroke="#3A5A80" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <path d="M92 113c4 4.5 12 4.5 16 0" stroke="#C07C62" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <ellipse cx="79" cy="107" rx="6" ry="3.6" fill="#F2A98C" opacity=".55"/>
-    <ellipse cx="121" cy="107" rx="6" ry="3.6" fill="#F2A98C" opacity=".55"/>
-    <rect x="124" y="198" width="24" height="28" rx="6" fill="#FFFFFF" opacity=".92"/>
-    <rect x="129" y="205" width="14" height="3.4" rx="1.7" fill="#5B9CFF"/>
-    <rect x="129" y="213" width="9" height="3.4" rx="1.7" fill="#A9C8F5"/>
-  </svg>`;
-}
-
-return { icon, bustSVG };
+return { icon };
 })());
 
 __def('data', (function() {
@@ -3992,7 +3983,40 @@ const TERMS = [
   { k: '고객센터', v: '가격·결제·환불·일정 문의는 카카오톡 채널 또는 상담 탭의 상담 신청으로 받아요. 전화 상담은 운영하지 않으며, 문의를 남기시면 대표님이 확인 후 전화드립니다.' },
 ];
 
-return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, livePartnerFieldOf, FIELD_SEARCH_KEYWORDS, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerApproved, isPartnerBookable, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, detailGuideFor, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS };
+/* ==========================================================================
+   v223 — 절제된 타이포 모노그램 아바타 (유아틱 캐릭터 일러스트 전면 제거)
+   · 사진(photo)이 있으면 원형 실사, 없으면 직종 머리글자 PT(물리치료사)/OT(작업치료사)
+   · 볼 터치·만화 얼굴·파스텔 배경 0 — 병원/헬스케어 프로필 수준의 차분한 슬레이트
+   ========================================================================== */
+function monogramOf(p) {
+  const lic = String((p && p.license) || '');
+  return /작업\s*치료/.test(lic) ? 'OT' : 'PT';
+}
+function avatarHtml(p, opts) {
+  const cls = (opts && opts.cls) || 'm223';
+  const photo = (p && p.photo) ? String(p.photo) : '';
+  const inner = photo
+    ? `<img class="mimg223" src="${escHtml(photo)}" alt="" loading="lazy" decoding="async">`
+    : `<span class="mtxt223">${monogramOf(p)}</span>`;
+  return `<span class="${escHtml(cls)}" aria-hidden="true">${inner}</span>`;
+}
+/* 찾기 리스트 카드 한 줄 소개 — 승인 선생님은 실제 intro, 심사 중 자리는 분야 기준 안내 문구(가짜 경력 0) */
+const FIELD_INTRO223 = {
+  '뇌졸중·신경계': '뇌졸중·신경계 회복을 위한 보행·균형 운동을 함께해요',
+  '근골격계·수술 후': '수술 후 근력 회복과 관절 가동 범위 운동을 함께해요',
+  '노인·보행 재활': '어르신 보행과 낙상 예방 운동을 집에서 함께해요',
+  '작업치료·일상생활': '일상생활 동작과 상지 기능 회복을 함께해요',
+  '언어·연하치료': '언어·연하 회복 운동을 함께해요',
+  '소아 재활': '아이의 발달에 맞춘 재활 운동을 함께해요',
+};
+function partnerIntroLine223(p) {
+  const intro = String((p && p.intro) || '').replace(/\s+/g, ' ').trim();
+  if (intro) return intro.length > 58 ? intro.slice(0, 56) + '…' : intro;
+  const f = (p && (p.field || p.fieldLabel)) || '';
+  return FIELD_INTRO223[f] || '집으로 방문해 1:1 재활 운동을 함께해요';
+}
+
+return { POLICY, BRAND, won, escHtml, escA, REFUND_FULL, RESERVATION_STATUS, reservationStatusOf, SELF_MOTION, SELF_MOTION_LABEL, CONDS, ORTHO_COND, isOrthoPartner, normalizeCond, REGIONS, PARTNERS, PARTNER_API_BASE, livePartnerFieldOf, FIELD_SEARCH_KEYWORDS, partnerFromApprovedServer, applyApprovedPartners, refreshApprovedPartners, normalizeSearch, condLabelOf, partnerSearchText, SEARCH_SYNONYM_GROUPS, SEARCH_SYNONYMS, SEARCH_ALIASES, WIDE_SEARCH_TERMS, ORTHO_PLAIN_TERMS, isOrthoQuery, searchTokenHit, matchPartner, ZERO_SUGGEST_FALLBACK, zeroSuggestions, partnerMatchBasis, isPartnerApproved, isPartnerBookable, isPartnerReviewing, partnerVerifyLabel, trustItems, partnerNextLabel, hasBookablePartner, regionSubOf, regionPillOf, REGION_SHEET_LEAD, REGION_FAQ_ANSWER, REGION_NOTICE_BODY, GUEST_POLICY, KR_HOLIDAYS, holidayNameOf, holidayShortOf, DAY_KO, monthCalendarHTML, daysLabel, FILTERS, SORTS, REGION_CENTER, PLANS, TIMES, PAYS, INQ_TYPES, CONSULT_PLAN_LABEL, consultTypeForPlan, INQ_TIMES, CONSULT_PARTS, CONSULT_PHASES, CONSULT_DOCTOR_OPTIONS, CONSULT_GOALS, consultPrefillFor, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, REPORT_TARGETS, reportTargetOf, REPORT_TARGET_LABEL, SUPPORT_TEL, RECOVERY_GUIDE, detailGuideFor, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, CHAT_QUICK, TUTORIAL_STEPS, couponCodeHash, couponDefOf, CONSENT_ITEMS, SYMPTOMS, SAFE_OPTIONS, COMPARE_ROWS, NOTIF_TEMPLATES, REVIEW_TAGS, GOAL_PRESETS, EXERCISE_CHECKS, SEARCH_SUGGEST, FONT_SCALES, REPORT_ITEMS, NOTICES, TERMS, monogramOf, avatarHtml, FIELD_INTRO223, partnerIntroLine223 };
 })());
 
 __def('core/api', (function() {
@@ -5957,7 +5981,7 @@ return { runIntro, gateSkipped, showGate, resetGateSkip, hideGate, maybeShowGate
 
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
-const { icon, bustSVG } = __imp('icons');
+const { icon } = __imp('icons');
 const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
@@ -7993,26 +8017,15 @@ return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNot
 })());
 
 __def('screens/home', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { BRAND, trustItems, CONDS, PARTNERS, PLANS, COMPARE_ROWS, won, isPartnerReviewing, isPartnerApproved, GUEST_POLICY, normalizeCond, condLabelOf, FAQ } = __imp('data');
+const { icon } = __imp('icons');
+const { BRAND, trustItems, PARTNERS, PLANS, COMPARE_ROWS, won, GUEST_POLICY, FAQ } = __imp('data');
 const { live, loadReviews } = __imp('core/live');
 const store = __imp('core/store');
 const { gateSkipped } = __imp('core/gate');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
-/* v222 — 선생님 선택 중심 홈: 지역(homeRegion) × 분야(homeCond)로 선생님 카드를 거른다 */
-function recoList(ctx) {
-  const reg = ctx.state.homeRegion;
-  const regLabel = ctx.region(reg).label;
-  const hcond = normalizeCond(ctx.state.homeCond || '전체');
-  const areaOk = (p) => (reg === 'all' ? true : (p.areas || []).includes(regLabel));
-  const condOk = (p) => (hcond === '전체' ? true : (p.field === hcond || p.fieldLabel === hcond));
-  const inArea = PARTNERS.filter(areaOk);
-  const list = inArea.filter(condOk);
-  const elsewhere = !list.length && PARTNERS.some((p) => condOk(p) && !areaOk(p));
-  return { list, elsewhere, hcond, regLabel };
-}
-
+/* v223 — 홈은 깔끔·미니멀·신뢰감 중심(대표 지시): 선생님 고르기·분야 필터·리스트는 찾기 탭 한 곳에만 둔다.
+   홈의 역할 = 가치 1문장 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 + 실사 히어로 사진 1장 + 요금 1블록 + 조용한 링크 2개 */
 function gateShowing(ctx) {
   try {
     if (document.documentElement.classList.contains('gate-open')) return true;
@@ -8031,35 +8044,6 @@ function reviewCardHtml(r) {
     + '</div>';
 }
 
-/* v222 — 가장 예쁜 선생님 카드: 프로필 비주얼 · 분야/경력 · 지역 · 정직 배지 · 무료 평가 쿠폰 예정 칩
-   · 심사 중(placeholder)은 '프로필 심사 중'(승인 후 예약 준비 중이면 '활동 준비 중'), 예약 가능일 때만 '예약 가능' */
-function teacherCard222(p) {
-  const reviewing = isPartnerReviewing(p);
-  const approved = isPartnerApproved(p);
-  const tone = (p.tone === 'cream' || p.tone === 'mint') ? p.tone : 'blue';
-  const statusTxt = !reviewing ? '예약 가능' : (approved ? '활동 준비 중' : '프로필 심사 중');
-  const statusCls = reviewing ? 'is-wait' : 'is-ok';
-  const extra = (approved && p.careerVerified === true && p.career) ? `경력 ${p.career}` : (p.tags || []).slice(0, 2).join(' · ');
-  const areas = (p.areas || []).join(' · ');
-  const couponState = reviewing ? '적용 예정' : '포함';
-  const visual = p.photo
-    ? `<img class="ph-img222" src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">`
-    : `<span class="bust222" aria-hidden="true">${bustSVG('bust222-svg')}</span>`;
-  return `<button class="tcard222 tone-${tone}" type="button" data-act="pcard" data-id="${esc(p.id)}" data-reviewing="${reviewing}" aria-label="${esc(p.name)} · ${esc(p.fieldLabel)} · ${esc(areas)} · ${esc(statusTxt)} · 상세 보기">
-      <span class="ph222">
-        ${visual}
-        <span class="tb222 ${statusCls}">${esc(statusTxt)}</span>
-      </span>
-      <span class="bd222">
-        <span class="nm222">${esc(p.name)}</span>
-        <span class="fd222">${esc(p.fieldLabel)}</span>
-        <span class="ex222">${esc(extra)}</span>
-        <span class="ar222">${icon('pin', { size: 12, stroke: 2 })}<span>${esc(areas)}</span></span>
-        <span class="cp222">${icon('ticket', { size: 13, stroke: 2 })}<span>첫 결제 무료 평가 쿠폰 <em>${couponState}</em></span></span>
-      </span>
-    </button>`;
-}
-
 function html(ctx) {
   const u = ctx.user();
   const reviews = ctx.serverReviews().slice(0, 3);
@@ -8074,23 +8058,11 @@ function html(ctx) {
   /* v214 — 신뢰 칩 1줄(홈 첫 뷰포트 압축): 상태 연동 문구 그대로, 한 줄 칩으로만 보여 준다 */
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v222 — 선생님 고르기: 분야 칩 1줄 + 카드 그리드 (첫 화면에 바로 보이도록 최상단 전면 배치) */
-  const pick = recoList(ctx);
+  /* v223 — 홈에는 선생님 리스트·분야 칩·찾기 링크를 두지 않는다(역할 분리: 고르는 곳은 찾기 탭 하나) */
   const bookable = ctx.hasBookable();
-  const condList222 = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
-  const condChips222 = condList222.map((c) => `<button class="chip222${pick.hcond === c.id ? ' is-on' : ''}" type="button" data-act="hcond" data-cond="${esc(c.id)}" aria-pressed="${pick.hcond === c.id}">${esc(c.label)}</button>`).join('');
-  const cards222 = pick.list.length
-    ? `<div class="tgrid222" id="homeGrid222">${pick.list.map(teacherCard222).join('')}</div>`
-    : `<div class="empty222" id="homePickEmpty222">
-        <p>${pick.hcond === '전체' ? `${esc(pick.regLabel)}에는 아직 선생님이 없어요` : `${esc(condLabelOf(pick.hcond))} 선생님은 ${esc(pick.regLabel)}에 아직 없어요`}</p>
-        ${pick.elsewhere
-    ? '<button class="btn soft" type="button" data-act="hregionAll">지역 전체에서 보기</button>'
-    : '<button class="btn soft" type="button" data-act="find">선생님 찾기에서 보기</button>'}
-        <p class="empty-sub222">상담으로 먼저 문의하시면 확인되는 대로 안내해 드려요.</p>
-      </div>`;
-  const pickSub222 = bookable
-    ? '원하는 선생님을 고르고 바로 예약하세요'
-    : (pick.list.length ? '프로필 심사 중인 선생님이에요 · 예약·결제는 확인 후 열려요' : '조건에 맞는 선생님을 찾아보세요');
+  const helloSub223 = bookable
+    ? '면허·보험을 확인한 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함'
+    : '면허·보험 확인 후 선생님이 집으로 방문해요 · 첫 결제 시 40분 무료 평가 쿠폰 포함';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
@@ -8103,6 +8075,7 @@ function html(ctx) {
       img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
       badge: '첫 방문 한정', title: '움직임·근력·균형,<br>40분 무료 평가부터',
       desc: '평가 결과를 보고 계속할지 정하세요.',
+      note: '첫 결제 시 40분 무료 평가 쿠폰 포함',
       label: '첫 방문 40분 무료 평가 안내',
     },
     {
@@ -8140,8 +8113,8 @@ function html(ctx) {
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  /* v222 — 홈 순서: 압축 히어로(가치 1줄 + 첫 결제 무료 평가 쿠폰 칩) → 선생님 고르기(칩+카드)
-     → 상담 보조 링크 → 모집 1줄 배너 → 가격(쿠폰 문구) → 프로모 → 더 알아보기 → 안내 */
+  /* v223 — 홈 순서(깔끔·미니멀·1.3~1.8화면): 히어로(제목 + 1줄 요약 + 주 버튼 1개 + 안심 1줄)
+     → v221 실사 히어로 사진 카드(자동 전환 OFF) → 요금 1블록 → 조용한 텍스트 링크 2개 → 더 알아보기(접힘) → 안내(접힘) */
   return `
   <div class="home-head">
     <p class="logo">똑똑<i>쌤</i></p>
@@ -8152,31 +8125,36 @@ function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v222 · 히어로 압축 — 가치 1줄 + '첫 결제 시 40분 무료 평가 쿠폰' 핵심 혜택 칩 + 안심 1줄 -->
-  <section class="hello222" aria-label="똑똑쌤 소개">
-    <p class="hello-kicker222">집으로 오는 방문재활</p>
+  <!-- v223 · 히어로 — 딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개(선생님 선택하기 → 찾기 탭) + 안심 1줄 -->
+  <section class="hello hello223" aria-label="똑똑쌤 소개">
     <h1>원하는 선생님을<br>직접 고르세요</h1>
-    <p class="coupon-hero222" id="homeCouponHero222">${icon('ticket', { size: 16, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
+    <p class="hello-sub223" id="homeSub223">${esc(helloSub223)}</p>
+    <div class="hello-cta">
+      <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
+    </div>
     <div class="trust-line214" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>
 
-  <!-- v222 · 블록 1 — 선생님 고르기: 분야 칩 1줄 가로 스크롤 + 선생님 카드 그리드(첫 화면 최상단) -->
-  <section class="sec pick222" id="homePick222" aria-label="선생님 고르기">
-    <div class="sec-head">
-      <div><h2>선생님을 골라 보세요</h2><p id="homePickSub222">${esc(pickSub222)}</p></div>
-      <button class="more" type="button" data-act="find">찾기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+  <!-- v223 · v221 따뜻한 실사 히어로 사진 카드 복원(자동 전환 OFF · 수동 도트/스와이프만) -->
+  <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
+    <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
+      ${heroSlides.map((s, i) => `
+      <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
+        <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
+        <span class="shade" aria-hidden="true"></span>
+        <div class="cap">
+          <span class="badge coral">${s.badge}</span>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          ${s.note ? `<p class="hero-note223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(s.note)}</span></p>` : ''}
+        </div>
+      </div>`).join('')}
     </div>
-    <div class="chips222" id="homeConds222" role="group" aria-label="전문 분야 선택">${condChips222}</div>
-    ${cards222}
-    <button class="consult-link222 hello-main209" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>
-  </section>
-
-  <!-- v222 · 블록 2 — 파트너 선생님 모집 1줄 배너 -->
-  <button class="recruit222" type="button" data-act="teacherApply" aria-label="선생님 지원하기 · 내 시간에 맞춰 일하고, 높은 수당을 받아요">
-    <span class="rc-ic" aria-hidden="true">${icon('megaphone', { size: 18, stroke: 2 })}</span>
-    <span class="rc-t"><b>내 시간에 맞춰 일하고, 높은 수당을 받아요</b><small>선생님 지원하기</small></span>
-    ${icon('chev-right', { size: 18, stroke: 2 })}
-  </button>
+    <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
+      ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
+    </div>
+    <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
+  </div>
 
   ${loginBanner}
 
@@ -8188,7 +8166,7 @@ function html(ctx) {
   </button>` : ''}
 
   <div class="pad">
-    <!-- v222 · 블록 3 — 가격(압축) · 첫 결제 시 40분 무료 평가 쿠폰 포함 -->
+    <!-- v223 · 요금 1블록 — 1회 90,000원 · 10회 900,000원 · 첫 결제 시 40분 무료 평가 쿠폰 포함 -->
     <div class="sec home-price220" id="homePrice220">
       <div class="price-card">
         <h3>가격, 숨기지 않아요</h3>
@@ -8221,24 +8199,11 @@ function html(ctx) {
       </div>
     </div>
 
-    <!-- v222 · 블록 4 — 프로모 슬라이드: 버튼·링크 없는 텍스트 요약 배너(선생님 선택 아래로 이동) -->
-    <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 홍보 슬라이드">
-      <div class="hero-track" id="heroTrack" role="group" aria-label="홍보 슬라이드 전체 보기">
-        ${heroSlides.map((s, i) => `
-        <div class="hero-card${i === 0 ? ' is-first' : ''}" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}">
-          <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.hero-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
-          <span class="shade" aria-hidden="true"></span>
-          <div class="cap">
-            <span class="badge coral">${s.badge}</span>
-            <h2>${s.title}</h2>
-            <p>${s.desc}</p>
-          </div>
-        </div>`).join('')}
-      </div>
-      <div class="hero-dots" role="group" aria-label="홍보 슬라이드 선택">
-        ${heroSlides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-on' : ''}" type="button" aria-current="${i === 0 ? 'true' : 'false'}" data-hero-dot="${i}" aria-label="${i + 1} / ${heroSlides.length} 슬라이드${i === 0 ? ' · 현재' : ''}"></button>`).join('')}
-      </div>
-      <!-- v221 — 자동 전환 중단(뮤즈 id:839): 도트·스와이프로만 넘기므로 일시정지 버튼을 두지 않는다 -->
+    <!-- v223 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
+    <div class="quiet-links223" id="homeQuietLinks223">
+      <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담으로 먼저 문의하기</button>
+      <span class="qsep223" aria-hidden="true">·</span>
+      <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>
 
     <!-- v220 · 블록 5 — 더 알아보기: 자가 측정·이용 과정·후기·FAQ·병원 비교를 한 접힘 블록으로 모은다(기본 접힘) -->
@@ -8303,7 +8268,7 @@ function html(ctx) {
       </details>
     </div>
 
-    <!-- v221 — 홈 하단 중복 CTA 제거 · v222 상담은 선생님 고르기 아래 보조 링크 1개 -->
+    <!-- v221 — 홈 하단 중복 CTA 제거 -->
 
     <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
     <details class="legal-more219" id="homeLegal219">
@@ -8517,7 +8482,7 @@ function setupHeroCarousel(el, ctx) {
 }
 
 /* v220 — 홈 프로모 슬라이드는 버튼·링크 없는 텍스트 요약 배너(두 번째 CTA 0). 빠른 찾기 직행(goQuickFind) 제거
-   v222 — 선생님 카드 · 분야 칩(홈 안 필터) · 모집 배너 · 보조 상담 링크 */
+   v223 — 홈에서 선생님 카드·분야 칩·찾기 링크 제거(찾기 탭 한 곳) · 주 버튼 '선생님 선택하기' → 찾기 탭 · 조용한 링크 2개 */
 
 function mount(el, ctx) {
   stopHeroCarousel();
@@ -8533,44 +8498,15 @@ function mount(el, ctx) {
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
     else if (act === 'teacherApply') ctx.sheets.openApply(ctx);
-    else if (act === 'hcond') {
-      /* v222 — 홈 안에서 분야 칩으로 선생님 카드를 바로 거른다(화면 이동 없이) */
-      ctx.state.homeCond = normalizeCond(b.dataset.cond);
-      ctx.save();
-      ctx.rerender();
-    } else if (act === 'hregionAll') {
-      ctx.state.homeRegion = 'all';
-      ctx.save();
-      ctx.rerender();
+    else if (act === 'pick') {
+      /* v223 — 홈의 유일한 주 버튼: 찾기 탭(선생님 고르는 곳)으로 이동 · 하단 탭 '찾기' 활성 */
+      ctx.go('find');
     } else if (act === 'heropause') { if (window.__ttHeroPauseToggle) window.__ttHeroPauseToggle(); }
     else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
-    else if (act === 'cond') {
-      /* v170 — 홈 상태 탭: 분야 id 정규화 + 이전 검색어·필터에 막히지 않게 비우고, 고른 지역에 맞는 선생님이 없으면 지역 전체로 보여준다 */
-      const cond = normalizeCond(b.dataset.cond);
-      const f = ctx.state.find;
-      /* v176 — 홈에서 고른 지역(homeRegion)을 기준으로 찾기 필터·목록을 함께 맞춘다 */
-      const keepRegion = ctx.state.homeRegion || f.region || 'all';
-      ctx.state.find = Object.assign({}, f, { cond, region: keepRegion, q: '', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
-      const regLabel = keepRegion !== 'all' ? ctx.region(keepRegion).label : '';
-      const inRegion = PARTNERS.some((p) => (keepRegion === 'all' || p.areas.includes(regLabel)) && (p.field === cond || p.fieldLabel === cond));
-      const anywhere = PARTNERS.some((p) => p.field === cond || p.fieldLabel === cond);
-      if (keepRegion !== 'all' && !inRegion && anywhere) { ctx.state.find.region = 'all'; ctx.state.homeRegion = 'all'; }
-      ctx.state._findCondKeep = true; /* v182 — 홈에서 고른 분야로 들어가는 1회는 찾기 재진입 초기화를 건너뛴다 */
-      ctx.save();
-      ctx.go('find');
-    } else if (act === 'tool') {
+    else if (act === 'tool') {
       if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx);
-    } else if (act === 'pcard') ctx.go(`detail/${b.dataset.id}`, { push: true });
-    else if (act === 'find') {
-      /* v176 — 홈 '전체 보기'는 지역·찜 필터까지 풀고 전체 선생님(4명)을 보여 준다 */
-      ctx.state.homeRegion = 'all';
-      ctx.state.homeCond = '전체';
-      ctx.state.find = Object.assign({}, ctx.state.find, { cond: '전체', region: 'all', q: '', favOnly: false, showAll: false, gender: '전체', career: '전체', day: '전체', time: '전체' });
-      ctx.state._findFavKeep = false;
-      ctx.save();
-      ctx.go('find');
     }
     else if (act === 'records') { ctx.state.manageTab = 'logs'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
     else if (act === 'manage') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); }
@@ -8597,12 +8533,12 @@ function mount(el, ctx) {
   });
 }
 
-return { title, reviewCardHtml, teacherCard222, html, mount };
+return { title, reviewCardHtml, html, mount };
 })());
 
 __def('screens/find', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions } = __imp('data');
+const { icon } = __imp('icons');
+const { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, partnerVerifyLabel, partnerNextLabel, regionSubOf, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223 } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const title = '선생님 찾기 — 똑똑쌤';
 
@@ -8673,48 +8609,40 @@ function filtered(ctx, override) {
   return { list: primary.concat(secondary), primary, secondary, unverified: false };
 }
 
-/* v209 — 찾기 카드 3행 스캔 구조 통일 (v222 — 홈 선생님 카드와 같은 톤: 아바타 · 정직 배지('프로필 심사 중') · 첫 결제 무료 평가 쿠폰 적용 예정 칩)
-   1행 이름 + 배지 / 2행 분야·지역 / 쿠폰 칩 / (숨김) 3행 가격 + 상담 버튼
-   카드 간격 12px · 내부 패딩 12px · 심사 중 '가능 요일' 은 카드에서 숨긴다(예약 가능 오인 방지) */
-function card(p, ctx, twoCol, q) {
+/* v223 — 다온더케어식 흰색 1열 리스트 카드 (유아틱 캐릭터 일러스트 0)
+   왼쪽 48px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사) / 이름 + 중립 상태 배지 / 지역 / 한 줄 소개 /
+   절제된 회색 전문 태그 / 조용한 쿠폰 텍스트 1줄 / 오른쪽 하트(심사 중은 disabled)
+   심사 중 카드에는 금액·가능 요일을 숨긴다(예약 가능 오인 방지) */
+function card(p, ctx) {
   const reviewing = isPartnerReviewing(p);
+  const approved = isPartnerApproved(p);
   const fav = !reviewing && ctx.state.favs.has(p.id);
-  const dist = f2(ctx, p);
-  const tone = (p.tone === 'cream' || p.tone === 'mint') ? p.tone : 'blue';
-  const statusTxt = reviewing ? (isPartnerApproved(p) ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
-  const visual = p.photo
-    ? `<img src="${esc(p.photo)}" alt="" loading="lazy" decoding="async">`
-    : bustSVG('tav222-svg');
-  /* v214 — 접근성: 카드 루트의 role=button + 안쪽 버튼 중첩을 없앱다(div + 이름 버튼 + 찜 버튼 + 상담 버튼이 각각 독립 버튼). 심사 중 카드에는 가격을 숨긴다 */
+  const statusTxt = reviewing ? (approved ? '활동 준비 중' : '프로필 심사 중') : '예약 가능';
+  const areas = (p.areas || []).join(' · ');
+  const intro = partnerIntroLine223(p);
+  const tags = (p.tags || []).slice(0, 3);
+  const couponTxt223 = reviewing ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   return `
-  <div class="tcard tcard209 tcard222${reviewing ? ' is-reviewing209' : ''}${twoCol ? ' is-two209' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
-    <span class="tav222 tone-${tone}" aria-hidden="true">${visual}</span>
-    <div class="tbody222">
-    <div class="tr209 tr209-1">
-      <button class="tnamebtn214" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 상세 보기"><span class="tname209">${esc(p.name)}</span></button>
-      <span class="tr209-sp"></span>
-      ${reviewing
-    ? `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요" style="opacity:.42">${icon('heart', { size: 22, stroke: 2 })}</button>`
-    : `<button class="heart heart209" type="button" data-fav="${p.id}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon('heart', { size: 22, stroke: 2 })}</button>`}
-    </div>
-    <div class="tr209 tr209-2"><span class="tmeta209">${esc(p.fieldLabel)} · ${esc(p.areas.join(' · '))}</span></div>
-    <div class="tr209 tr209-c222">
-      ${reviewing ? `<span class="tbadge209">${statusTxt}</span>` : `<span class="badge">${esc(p.license)} · ${statusTxt}</span>`}
-      <span class="cp222">${icon('ticket', { size: 13, stroke: 2 })}<span>첫 결제 무료 평가 쿠폰 <em>${reviewing ? '적용 예정' : '포함'}</em></span></span>
-    </div>
-    <div class="tr209 tr209-3">
-      ${reviewing ? `<span class="tprice214-none">${isPartnerApproved(p) ? '예약 준비 중 · 확인 후 금액 안내' : '확인 후 금액 안내'}</span>` : `<span class="tprice209">${won(BRAND.price)}원 <small>/회</small></span><span class="tchip209">예약 가능</span>`}
-      ${dist !== null ? `<span class="tdist209">약 ${dist.toFixed(1)}km</span>` : ''}
-      <span class="tr209-sp"></span>
-      ${reviewing
-    ? `<button class="tbtn209" type="button" data-act="tconsult" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 상담 신청하기">상담 신청</button>`
-    : `<button class="tbtn209" type="button" data-act="tbook" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 선생님 예약하기">예약</button>`}
-    </div>
-    </div>
+  <div class="fcard223${reviewing ? ' is-reviewing' : ''}" data-id="${esc(p.id)}" data-reviewing="${reviewing}">
+    <button class="fmain223" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} · ${esc(p.fieldLabel)} · ${esc(areas)} · ${esc(statusTxt)} · 상세 보기">
+      ${avatarHtml(p, { cls: 'm223 m223-48 fmono223' })}
+      <span class="fbody223">
+        <span class="frow1">
+          <span class="fname223">${esc(p.name)}</span>
+          <span class="fbadge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt)}</span>
+        </span>
+        <span class="farea223">${icon('pin', { size: 13, stroke: 2 })}<span>${esc(areas)}</span></span>
+        <span class="fintro223">${esc(intro)}</span>
+        ${tags.length ? `<span class="ftags223">${tags.map((t) => `<span class="ftag223">${esc(t)}</span>`).join('')}</span>` : ''}
+        <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt223)}</span></span>
+      </span>
+    </button>
+    ${reviewing
+    ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="false" disabled aria-label="${esc(p.name)} 선생님은 프로필 심사 중이라 찜은 심사 후에 할 수 있어요">${icon('heart', { size: 22, stroke: 2 })}</button>`
+    : `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`}
   </div>`;
 }
 function f2(ctx, p) { const d = distanceKm(ctx, p); return d === null ? null : d; }
-
 /* v207 — 검색 결과 목록·결과 수 라벨·초기화 버튼을 한 함수(단일 렌더 사이클)에서 함께 만든다.
    검색어를 바꾸면 이 하나로 라벨과 목록이 동시에 같은 값으로 갱신된다(이전 값 잔존·깜박임 0). */
 /* v214 — 선생님이 8명 미만이면 과잉 필터·정렬·2열 토글을 숨기고 깔끔한 1열 목록만 보여 준다 */
@@ -8795,10 +8723,10 @@ function resultParts(ctx) {
     const secondaryBlock = secondary.length
       ? `<div class="find-secondary" id="findSecondary">`
         + '<div class="sec-head" style="margin-top:22px"><div><h3>다른 분야 선생님도 함께 볼 수 있어요</h3><p>검색어와 관련 있는 다른 분야 선생님이에요</p></div></div>'
-        + `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}">${secondary.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
+        + `<div class="flist223" id="findSecondaryList223">${secondary.map((p) => card(p, ctx)).join('')}</div>`
         + '</div>'
       : '';
-    listHTML = `<div class="${(!simple214 && f.twoCol) ? 'two-col' : ''}" id="teacherList">${shown.map((p) => card(p, ctx, !simple214 && !!f.twoCol, f.q)).join('')}</div>`
+    listHTML = `<div class="flist223" id="teacherList">${shown.map((p) => card(p, ctx)).join('')}</div>`
       + (primary.length > 5 && !f.showAll ? `<button class="btn line" type="button" data-act="more" style="margin-top:10px">더 보기 (${primary.length - 5}명)</button>` : '')
       + secondaryBlock;
   }
@@ -8826,18 +8754,17 @@ function html(ctx) {
   /* v191 — 분야 칩에 '근골격계·정형외과' 묶음 칩을 신설(전문 분야 '근골격계·수술 후' 선생님을 1순위로) */
   /* v208 — '아주 크게'에서 분야 칩이 2~3줄로 늘어나 첫 카드 가격·CTA가 탭바에 가리던 문제:
      v200의 접기 대신 가로 스크롤 1줄로 모든 칩을 보여 준다(CSS: html[data-font-scale="lg"] .chips.cond-chips) */
-  const condList = [{ id: '전체', label: '전체 분야' }, { id: ORTHO_COND, label: ORTHO_COND }, ...CONDS];
-  const condChips = condList.map((c) => `<button class="chip" type="button" data-cond="${c.id}" aria-pressed="${f.cond === c.id}">${c.label}</button>`).join('');
+  /* v223 — 분야 칩은 아래 fchips223(전체 + 6분야 1줄 가로 스크롤) 하나만 쓴다 */
   /* v182 — 걸어 둔 추가 필터(성별·경력·요일·시간대)를 화면에 보여 주고 하나씩 해제 */
   const AF_LABEL = { gender: '성별', career: '경력', day: '요일', time: '시간대' };
   const activeFilterChips = Object.keys(AF_LABEL).filter((k) => (verifiedAny || (k !== 'gender' && k !== 'career')) && f[k] !== '전체')
     .map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(f[k])})">${AF_LABEL[k]} · ${esc(f[k])} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
   const sortLabel = (SORTS.find((s) => s.id === f.sort) || SORTS[0]).label;
-  /* v211 — 찾기 필터 1줄+접힘: 분야 칩은 토글로 접어 두고, 지역 칩과 함께 한 줄에 둔다(첫 선생님 카드 상단 240px 이내) */
-  const condOpen211 = !!f.condOpen;
-  const condNow211 = f.cond && f.cond !== '전체' ? f.cond : '전체 분야';
   const simple214 = simpleList214();
+  /* v223 — 찾기는 '선생님을 고르는 유일한 곳': 상단 분야 칩 1줄 가로 스크롤(전체 + 6분야)을 항상 보여 준다 */
+  const condChipList223 = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
+  const condChips223 = condChipList223.map((c) => `<button class="fchip223${f.cond === c.id ? ' is-on' : ''}" type="button" data-cond="${esc(c.id)}" aria-pressed="${f.cond === c.id}">${esc(c.label)}</button>`).join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
@@ -8865,13 +8792,10 @@ function html(ctx) {
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
     </label>
     ${suggestHtml}
+    <div class="fchips223" id="findConds223" role="group" aria-label="전문 분야 선택">${condChips223}</div>
     <div class="find-filterline211" id="findFilterLine211">
-      ${simple214 ? '' : `<button class="fchip211${f.cond !== '전체' ? ' is-on' : ''}${condOpen211 ? ' is-open' : ''}" type="button" id="findCondToggle211" data-act="condtoggle" aria-expanded="${condOpen211 ? 'true' : 'false'}" aria-controls="findCondChips">
-        ${icon('sliders', { size: 14, stroke: 2 })}<span class="fchip-t">분야 · ${esc(condNow211)}</span><span class="fchip-c">${condOpen211 ? '접기' : '펼치기'}</span>
-      </button>`}
       <div class="chips region-chips" role="group" aria-label="지역 선택">${regionChips}</div>
     </div>
-    ${simple214 ? '' : `<div class="chips cond-chips" id="findCondChips" role="group" aria-label="분야 선택"${condOpen211 ? '' : ' hidden'}>${condChips}</div>`}
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools">
       <span class="result-count" id="findCount">${R.countHTML}</span>
@@ -8972,7 +8896,6 @@ function mount(el, ctx) {
     if (act) {
       const a = act.dataset.act;
       if (a === 'favonly') { ctx.state.find.favOnly = !ctx.state.find.favOnly; ctx.rerender(); }
-      else if (a === 'condtoggle') { ctx.state.find.condOpen = !ctx.state.find.condOpen; ctx.rerender(); }
       else if (a === 'filter') ctx.sheets.openFilter(ctx);
       else if (a === 'sort') ctx.sheets.openSort(ctx);
       else if (a === 'view') { ctx.state.find.twoCol = !ctx.state.find.twoCol; ctx.save(); ctx.rerender(); }
@@ -9079,7 +9002,6 @@ function mount(el, ctx) {
         /* v170 — 분야 id 정규화 + 고른 지역에 이 분야 선생님이 없으면 지역 전체로 넓혀 0명에 막히지 않게 */
         const nextCond = normalizeCond(chip.dataset.cond);
         ctx.state.find.cond = nextCond;
-        ctx.state.find.condOpen = false;
         if (ctx.state.find.region !== 'all' && !filtered(ctx).list.length && filtered(ctx, { region: 'all', q: '', favOnly: false }).list.length) {
           ctx.state.find.region = 'all';
           ctx.state.homeRegion = 'all';
@@ -9098,8 +9020,8 @@ return { title, distanceKm, matchesCond, filtered, html, mount };
 })());
 
 __def('screens/detail', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor } = __imp('data');
+const { icon } = __imp('icons');
+const { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml } = __imp('data');
 const { live, loadReviews, reviewsForTeacher, reviewSummaryOf } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -9149,6 +9071,9 @@ function html(ctx, id) {
       ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
       : '일산동구·파주 상담 가능. 보험 가입·활동 시작 후 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.');
   /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 예약 가능 전까지 비노출 */
+  /* v223 — 상세 히어로: 유아틱 일러스트 제거 → 깔끔한 화이트/슬레이트 카드 + 56px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사)
+     + 직종·전문 분야·지역 + 정직 상태 배지(프로필 심사 중 / 활동 준비 중 / 예약 가능) */
+  const statusTxt223 = bookable ? '예약 가능' : (placeholder ? '프로필 심사 중' : '활동 준비 중');
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -9157,12 +9082,12 @@ function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <section class="detail-head214" aria-label="선생님 기본 정보">
-    <span class="avabox ava214">${bustSVG()}</span>
+  <section class="detail-head214 detail-head223" aria-label="선생님 기본 정보">
+    ${avatarHtml(p, { cls: 'm223 m223-56' })}
     <div class="dh-body">
-      <span class="badge">${esc(p.license)} · ${esc(p.status)}</span>
+      <span class="badge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt223)}</span>
       <h2>${esc(p.name)}</h2>
-      <p>${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
+      <p>${esc(p.license)} · ${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
     </div>
   </section>
 
@@ -9352,8 +9277,8 @@ return { title, html, mount };
 })());
 
 __def('screens/booking', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML } = __imp('data');
+const { icon } = __imp('icons');
+const { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML, avatarHtml } = __imp('data');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
 const pay = __imp('core/pay');
@@ -9689,7 +9614,7 @@ function html(ctx) {
     <div class="book-card">
       <h3>담당 선생님</h3>
       <div class="teacher-mini">
-        <span class="avabox" style="width:56px;height:68px;border-radius:14px;flex:none">${bustSVG()}</span>
+        ${avatarHtml(p, { cls: 'm223 m223-56' })}
         <div class="body">
           <b data-bk-partner>${escA(p.name)} · ${escA(p.license)}</b>
           <span data-bk-meta>${escA(p.fieldLabel)} · ${escA(p.areas.join(' · '))} · ${daysLabel(p.days)} 가능</span>
@@ -10297,8 +10222,8 @@ return { title, html, mount };
 })());
 
 __def('screens/consult', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor } = __imp('data');
+const { icon } = __imp('icons');
+const { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml } = __imp('data');
 const { api } = __imp('core/api');
 const { digits } = __imp('core/auth');
 const { live } = __imp('core/live');
@@ -10365,7 +10290,7 @@ function html(ctx) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
     const lastText = srvMsgs.length ? srvMsgs[srvMsgs.length - 1].text : (ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.');
     chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 채팅하기">
-      <span class="ava">${bustSVG()}</span>
+      ${avatarHtml(p, { cls: 'm223 m223-54' })}
       <span class="body">
         <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
         <span class="last">${String(lastText).replace(/</g, '&lt;')}</span>
@@ -12077,8 +12002,8 @@ return { title, html, mount };
 })());
 
 __def('screens/chat', (function() {
-const { icon, bustSVG } = __imp('icons');
-const { PARTNERS, CHAT_QUICK } = __imp('data');
+const { icon } = __imp('icons');
+const { PARTNERS, CHAT_QUICK, avatarHtml } = __imp('data');
 const { sessionToken, sessionPhone } = __imp('core/auth');
 const { live, loadChat, sendChat } = __imp('core/live');
 const title = '선생님 채팅 — 똑똑쌤';
@@ -12178,7 +12103,7 @@ function html(ctx) {
   return `
   <div class="chat-head">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="avabox" style="width:46px;height:46px;border-radius:16px;flex:none">${bustSVG()}</span>
+    ${avatarHtml(p, { cls: 'm223 m223-46' })}
     <div class="who">
       <b>${esc(p.name)}<span class="badge">담당 선생님</span></b>
       <span><i></i>${esc(p.fieldLabel)} · 보통 당일 답변해요</span>
@@ -13274,7 +13199,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v222',
+  version: 'v223',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

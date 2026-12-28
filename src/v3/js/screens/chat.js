@@ -1,5 +1,5 @@
-import { icon, bustSVG } from '../icons.js';
-import { PARTNERS, CHAT_QUICK } from '../data.js';
+import { icon } from '../icons.js';
+import { PARTNERS, CHAT_QUICK, avatarHtml } from '../data.js';
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadChat, sendChat } from '../core/live.js';
 
@@ -100,7 +100,7 @@ export function html(ctx) {
   return `
   <div class="chat-head">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="avabox" style="width:46px;height:46px;border-radius:16px;flex:none">${bustSVG()}</span>
+    ${avatarHtml(p, { cls: 'm223 m223-46' })}
     <div class="who">
       <b>${esc(p.name)}<span class="badge">담당 선생님</span></b>
       <span><i></i>${esc(p.fieldLabel)} · 보통 당일 답변해요</span>

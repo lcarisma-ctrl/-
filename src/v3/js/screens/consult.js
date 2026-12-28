@@ -1,5 +1,5 @@
-import { icon, bustSVG } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor } from '../data.js';
+import { icon } from '../icons.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
@@ -67,7 +67,7 @@ export function html(ctx) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
     const lastText = srvMsgs.length ? srvMsgs[srvMsgs.length - 1].text : (ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.');
     chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 채팅하기">
-      <span class="ava">${bustSVG()}</span>
+      ${avatarHtml(p, { cls: 'm223 m223-54' })}
       <span class="body">
         <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
         <span class="last">${String(lastText).replace(/</g, '&lt;')}</span>

@@ -1,5 +1,5 @@
-import { icon, bustSVG } from '../icons.js';
-import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor } from '../data.js';
+import { icon } from '../icons.js';
+import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerReviewing, isPartnerBookable, isPartnerApproved, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -50,6 +50,9 @@ export function html(ctx, id) {
       ? '일산동구·파주 상담 가능. 프로필 심사가 끝나면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.'
       : '일산동구·파주 상담 가능. 보험 가입·활동 시작 후 예약이 열려요. 덕양구·일산서구는 오픈 알림을 신청할 수 있어요.');
   /* v214 — 상세 압축: 392px 히어로 → 140px 컴팩트 헤더(아바타 64 · 이름 겹침 0) + 가능/준비 중 1박스 + 가격은 예약 가능 전까지 비노출 */
+  /* v223 — 상세 히어로: 유아틱 일러스트 제거 → 깔끔한 화이트/슬레이트 카드 + 56px 원형 모노그램(PT/OT · 승인 선생님은 원형 실사)
+     + 직종·전문 분야·지역 + 정직 상태 배지(프로필 심사 중 / 활동 준비 중 / 예약 가능) */
+  const statusTxt223 = bookable ? '예약 가능' : (placeholder ? '프로필 심사 중' : '활동 준비 중');
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
@@ -58,12 +61,12 @@ export function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <section class="detail-head214" aria-label="선생님 기본 정보">
-    <span class="avabox ava214">${bustSVG()}</span>
+  <section class="detail-head214 detail-head223" aria-label="선생님 기본 정보">
+    ${avatarHtml(p, { cls: 'm223 m223-56' })}
     <div class="dh-body">
-      <span class="badge">${esc(p.license)} · ${esc(p.status)}</span>
+      <span class="badge223 ${reviewing ? 'is-wait' : 'is-ok'}">${esc(statusTxt223)}</span>
       <h2>${esc(p.name)}</h2>
-      <p>${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
+      <p>${esc(p.license)} · ${esc(p.fieldLabel)} · ${esc(detailRegionText(reviewing))}</p>
     </div>
   </section>
 

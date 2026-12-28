@@ -1,5 +1,5 @@
-import { icon, bustSVG } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML } from '../data.js';
+import { icon } from '../icons.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML, avatarHtml } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -336,7 +336,7 @@ export function html(ctx) {
     <div class="book-card">
       <h3>담당 선생님</h3>
       <div class="teacher-mini">
-        <span class="avabox" style="width:56px;height:68px;border-radius:14px;flex:none">${bustSVG()}</span>
+        ${avatarHtml(p, { cls: 'm223 m223-56' })}
         <div class="body">
           <b data-bk-partner>${escA(p.name)} · ${escA(p.license)}</b>
           <span data-bk-meta>${escA(p.fieldLabel)} · ${escA(p.areas.join(' · '))} · ${daysLabel(p.days)} 가능</span>
