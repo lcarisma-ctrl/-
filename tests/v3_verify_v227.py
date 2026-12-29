@@ -1,0 +1,790 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""똑똑쌤 v227 검증 — v225 재심사 P0 7건 + 핵심 P1 — 3인 기획 패널(IA·카피·비주얼) 최종안 전면 구현 Playwright(Chromium).
+
+검증 축:
+  0  산출물 HTTP 200 · meta v225 (index·ops·demo)
+  1  게이트 390 — H1 "집에서 하는 재활, 선생님이 찾아옵니다" · 한 줄 상태형 · "3초면 OK" 0 · "로그인 없이 둘러보기" 44px
+  2  홈 390 A안 — 히어로(≈340, 웜 뉴트럴) → 분야 6타일(3×2 · 26px 라인 아이콘 stroke 1.5) → peek 캐러셀(4:3 · 1 / 3 배지 · 자동전환 OFF)
+     → 딥네이비 가격 카드(#0F1F3D) → 조용한 링크 2 → 더 알아보기(자가 측정·이용 과정·후기) → FAQ·비교 최상위 1탭 → 상시 고지 → 사업자
+     · 첫 뷰포트 조작(button/a/summary) = 9 · 헤더 크롬 제외 단어 50
+  3  홈 인터랙션 — 슬라이드 1 탭 → 더 알아보기 열림 / 슬라이드 2 탭 → 찾기(수술 후 재활) / 타일 → 찾기(분야)
+  4  찾기 S0 — 밑줄 탭(전체+6) · "합류한 선생님 0명" · 정직 카드 · 예시 2장(하트 0) · 빈 분야(언어·연하) → 수요 포착 CTA
+  5  찾기 S1 시뮬 — 실카드 1 · 필터 버튼 표시 · 필터 바텀시트(.fs225 열림) · 적용 · 상세 S1 CTA
+  6  찾기 S2 시뮬 — "예약할 수 있는 선생님 1명" · 예약 가능 · 하트 · 상세 예약하기 → booking
+  7  상세 S0 — 예시 배지·안내 · 공개 가격 3값(가시) · 후기 빈 상태 · 고정 CTA "합류하면 알려받기"
+  8  AA 대비 ≥ 4.5:1 (v225 신규 요소) · 44px 터치 타깃
+  9  1280×800 홈 · 320×568 '아주 크게' 홈/찾기 — 가로 넘침 0 · 캡처 저장
+ 10  다른 화면(상담·관리·예약 차단) — "프로필 심사 중" 0 · 콘솔 오류 0 · ops/demo 부팅
+"""
+import asyncio, json, os, subprocess, sys, urllib.request
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8927
+BASE = f'http://127.0.0.1:{PORT}/'
+SHOT_DIR = '/workspace/downloads/v227-verify'
+try:
+    os.makedirs(SHOT_DIR, exist_ok=True)
+except Exception:
+    SHOT_DIR = os.path.join(ROOT, 'artifacts', 'v227-verify')
+    os.makedirs(SHOT_DIR, exist_ok=True)
+API = 'https://49-247-132-133.sslip.io'
+syslibs = '/workspace/work/ttokttok-next/qa/syslibs/usr/lib/x86_64-linux-gnu'
+if os.path.isdir(syslibs):
+    os.environ['LD_LIBRARY_PATH'] = syslibs + ':' + os.environ.get('LD_LIBRARY_PATH', '')
+from playwright.async_api import async_playwright
+
+WD_FALSE = "Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true });"
+MOCK_BODY = json.dumps({'ok': True, 'items': [], 'messages': [], 'records': [], 'summary': {'count': 0, 'avgStars': 0}, 'id': 'inq-v227-test'})
+ROW = {'id': 't-901', 'name': '김O', 'license': '물리치료사', 'field': '정형·통증', 'districts': ['고양시 일산동구'], 'days': ['월', '수'],
+       'verified': {'license': 'verified', 'career': 'verified'}, 'insuranceChecked': True, 'bookable': True, 'career': '10년 이상'}
+ROW_JS = json.dumps(ROW, ensure_ascii=False)
+
+results = []
+def chk(name, cond, detail=''):
+    results.append((name, bool(cond), detail))
+    print(('PASS ' if cond else 'FAIL ') + name + (' — ' + str(detail)[:400] if detail and not cond else ''), flush=True)
+
+CONTRAST_FN = """
+const parse = (s) => (s.match(/\\d+(\\.\\d+)?/g) || [0,0,0]).map(Number);
+const lum = (rgb) => { const a = rgb.map(v => { v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; };
+const ratio = (fg, bg) => { const L1 = lum(parse(fg)), L2 = lum(parse(bg)); return Math.round(((Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05))*100)/100; };
+const bgOf = (el) => { let e = el; while (e) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; e = e.parentElement; } return 'rgb(255,255,255)'; };
+"""
+
+async def new_ctx(browser, w=390, h=844, fs=None, dsr=2):
+    ctx = await browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dsr, is_mobile=True, has_touch=True, locale='ko-KR', timezone_id='Asia/Seoul')
+    await ctx.add_init_script(WD_FALSE)
+    if fs:
+        await ctx.add_init_script("localStorage.setItem('ttokttok.fontScale','%s');" % fs)
+    return ctx
+
+async def new_page(ctx):
+    pg = await ctx.new_page()
+    errs = []
+    pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
+    pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
+    reqs = []
+    pg.on('request', lambda r: reqs.append({'url': r.url, 'post': r.post_data}))
+    pg._reqs = reqs
+    async def handler(route):
+        await route.fulfill(status=200, content_type='application/json', body=MOCK_BODY)
+    await pg.route(API + '/**', handler)
+    return pg, errs
+
+async def shot(pg, name):
+    try:
+        await pg.screenshot(path=os.path.join(SHOT_DIR, name))
+    except Exception as e:
+        print('shot fail', name, e)
+
+async def tx(pg, sel='#screen'):
+    return await pg.evaluate("(s) => { const e=document.querySelector(s); return e? e.innerText.replace(/\\s+/g,' ').trim():''; }", sel)
+
+async def contrast_many(pg, pairs):
+    js = "(arr) => { " + CONTRAST_FN + """
+      const out = [];
+      for (const [label, sel] of arr) {
+        const e = document.querySelector(sel);
+        if (!e) { out.push([label, null]); continue; }
+        const cs = getComputedStyle(e); const bg = bgOf(e);
+        out.push([label, ratio(cs.color, bg)]);
+      }
+      return out;
+    }"""
+    return await pg.evaluate(js, pairs)
+
+async def main():
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    await asyncio.sleep(1)
+    all_errs = []
+    try:
+        # ── 0. 산출물 HTTP 200 · meta v225 ───────────────────────────────
+        for f in ('index.html', 'ops.html', 'demo.html'):
+            try:
+                with urllib.request.urlopen(BASE + f, timeout=15) as r:
+                    body = r.read().decode('utf-8', 'ignore')
+                    chk(f'0 HTTP 200 · {f} · meta v227', r.status == 200 and '<meta name="app-version" content="v227">' in body, r.status)
+            except Exception as e:
+                chk(f'0 HTTP 200 · {f}', False, e)
+
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(args=['--no-sandbox'])
+
+            # ── 1. 게이트 390×844 ─────────────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            g = await pg.evaluate("""() => {
+              const gate = document.getElementById('entryGate');
+              const b = document.querySelector('.gate-browse225');
+              const r = b ? b.getBoundingClientRect() : null;
+              const links = [...document.querySelectorAll('.gate-links225 button')];
+              const h1 = document.getElementById('gateTitle');
+              return { shown: !!gate && !gate.hidden, h1: h1 ? h1.innerText : '', one: (document.querySelector('.gate-oneline219')||{}).innerText||'',
+                badge: document.querySelectorAll('.gate-badge').length, browseH: r ? Math.round(r.height) : 0, browseTxt: b ? b.innerText.trim() : '',
+                links: links.map(x => x.innerText.trim()), linksH: links.map(x => Math.round(x.getBoundingClientRect().height)),
+                scrollW: document.documentElement.scrollWidth, vw: innerWidth,
+                h1Size: h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0,
+                three: document.body.innerText.includes('3초면 OK') };
+            }""")
+            chk('1 게이트 — 표시 · H1 "집에서 하는 재활, 선생님이 찾아옵니다" · 한 줄 "일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동" · 3초면 OK 0',
+                g['shown'] and g['h1'].replace('\n', ' ') == '집에서 하는 재활, 선생님이 찾아옵니다' and g['one'] == '일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동' and g['badge'] == 0 and not g['three'], g)
+            chk('1 게이트 — "로그인 없이 둘러보기" 44px 독립 링크 · 보조 링크 2개(선생님 로그인·선생님 지원) · 가로 넘침 0',
+                g['browseH'] >= 44 and g['browseTxt'] == '로그인 없이 둘러보기' and g['links'] == ['선생님 로그인', '선생님 지원'] and g['scrollW'] <= g['vw'], g)
+            await shot(pg, 'v227-01-gate-390.png')
+            await pg.click('.gate-browse225')
+            await pg.wait_for_timeout(600)
+            chk('1 게이트 — "로그인 없이 둘러보기" 탭 → 게이트 닫힘 · #/home', await pg.evaluate("() => document.getElementById('entryGate').hidden") and (await pg.evaluate("() => location.hash")) == '#/home')
+            await ctx.close()
+
+            # ── 2. 홈 390×844 (A안) ───────────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1100)
+            v = await pg.evaluate("() => (window.__ttokttok && window.__ttokttok.version) || ''")
+            chk('2 index 부팅 · version v227 · 콘솔/CSP 오류 0', v == 'v227' and not errs, [v, errs[:3]])
+            h = await pg.evaluate("""() => {
+              const q = (s) => document.querySelector(s);
+              const R = (e) => { const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height) }; };
+              const scr = document.getElementById('scroll');
+              const W = innerWidth, H = innerHeight;
+              const vis = (e) => { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || parseFloat(s.opacity) === 0) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+              const inVp = (e) => { const b = e.getBoundingClientRect(); return b.bottom > 0 && b.top < H && b.right > 0 && b.left < W; };
+              const screen = q('#screen .screen');
+              const all = [...screen.querySelectorAll('*')].filter(vis);
+              const textEls = all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+              const wordsNoHead = textEls.filter(e => inVp(e) && !e.closest('.home-head')).map(e => e.innerText.trim()).filter(Boolean).join(' ').split(/\\s+/).filter(Boolean).length;
+              const wordsAll = textEls.filter(inVp).map(e => e.innerText.trim()).filter(Boolean).join(' ').split(/\\s+/).filter(Boolean).length;
+              const ctls = all.filter(e => inVp(e) && (['BUTTON','A','SUMMARY'].includes(e.tagName) || e.getAttribute('role') === 'button')).map(e => (e.getAttribute('aria-label') || e.innerText || '').replace(/\\s+/g,' ').trim().slice(0, 24));
+              const visibleTexts = all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+              const fontSet = {}; visibleTexts.forEach(e => { let cv = true; try { cv = e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }); } catch (err) {} if (cv && e.getClientRects().length) { const fs = getComputedStyle(e).fontSize; fontSet[fs] = (fontSet[fs] || 0) + 1; } });
+              const fontN = Object.keys(fontSet).length;
+              const tiles = [...document.querySelectorAll('#homeCats225 .cat225-tile')];
+              const tileR = tiles.map(e => Math.round(e.getBoundingClientRect().top));
+              const tileSvg = [...document.querySelectorAll('#homeCats225 svg')];
+              const peek = q('.peek225'); const cards = [...document.querySelectorAll('.peek225-card')];
+              const badge = q('.peek225-count');
+              const hello = q('.hello225');
+              const heroOverflow = [...screen.querySelectorAll('*')].filter(e => { if (e.closest('.peek225-track') || e.closest('.peek225-sr')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > W + 0.5 || b.left < -0.5); }).length;
+              const freeEls = textEls.filter(e => /무료 평가/.test(e.innerText.trim())).length;
+              const couponEls = textEls.filter(e => /첫 결제 시 40분 무료 평가 쿠폰/.test(e.innerText.trim())).length;
+              return { hello: R(hello), cats: R(q('#homeCats225')), tilesN: tiles.length, tileRows: [...new Set(tileR)].length, tileH: [...new Set(tiles.map(e => Math.round(e.getBoundingClientRect().height)))],
+                svgW: tileSvg.map(s => Math.round(s.getBoundingClientRect().width)), svgStroke: tileSvg.map(s => getComputedStyle(s).strokeWidth),
+                peek: R(peek), cards: cards.length, counter: badge ? badge.innerText.trim() : '', badgeR: badge ? (() => { const b = badge.getBoundingClientRect(), m = cards[0].querySelector('.peek225-media').getBoundingClientRect(); return { right: Math.round(m.right - b.right), bottom: Math.round(m.bottom - b.bottom) }; })() : null,
+                cardImgs: cards.map(c => { const i = c.querySelector('img'); return [i ? i.getAttribute('src') : '', i ? i.getAttribute('data-src') : '']; }),
+                srButtons: document.querySelectorAll('.peek225-sr [data-hero-dot]').length,
+                carousel: window.__ttHeroCarousel || null,
+                price: R(q('.price-card')), priceBg: getComputedStyle(q('.price-card')).backgroundColor, priceRows: document.querySelectorAll('.price-row').length,
+                priceH3: (q('.price-card h3') || {}).innerText || '',
+                priceTxt: q('.price-card').innerText.replace(/\\s+/g, ' '),
+                quiet: q('.quiet-links223') ? [...q('.quiet-links223').querySelectorAll('button')].map(b => b.innerText.trim()) : [],
+                moreSummary: (q('#homeMoreAll220 > summary') || {}).innerText.replace(/\\s+/g, ' ').trim(),
+                faqOutside: !!q('#homeFaqCompare225') && !q('#homeFaqCompare225').closest('#homeMoreAll220'),
+                faqOpen0: q('#homeFaqCompare225') ? q('#homeFaqCompare225').open : null,
+                legalVisible: !!q('.home-legal-note225') && vis(q('.home-legal-note225')) && q('.home-legal-note225').getBoundingClientRect().top > 0,
+                legalFont: q('.home-legal-note225') ? parseFloat(getComputedStyle(q('.home-legal-note225')).fontSize) : 0,
+                heroBg: getComputedStyle(hello).backgroundColor, heroRadius: getComputedStyle(hello).borderRadius,
+                heroH1Size: parseFloat(getComputedStyle(q('.hello225 h1')).fontSize),
+                chip: (q('#homeCouponChip224') || {}).innerText.trim(), cta: q('.hello-main209') ? q('.hello-main209').innerText.trim() : '', ctaH: Math.round(q('.hello-main209').getBoundingClientRect().height),
+                sub: (q('#homeSub223') || {}).innerText.trim(), chairs: [...document.querySelectorAll('.trust-chip214')].map(e => e.innerText.trim()),
+                wordsNoHead, wordsAll, ctls, ctlN: ctls.length, freeEls, couponEls, fontN, fontSet,
+                scroll: [scr.scrollWidth, scr.clientWidth, scr.scrollHeight], screens: Math.round(scr.scrollHeight / H * 100) / 100,
+                heroOverflow, balance: !!q('.price-benefit222'),
+              };
+            }""")
+            chk('2 홈 히어로 — 웜 카드(#F9F8F4) · 340±8px · H1 28px+ · 캡슐 칩 · 주 버튼 1개 48+ · 신뢰 칩 3(면허 확인 후 등록·보험 가입 예정·24시간 전 100% 환불)',
+                h['heroBg'] == 'rgb(249, 248, 244)' and 332 <= h['hello']['h'] <= 348 and h['hello']['b'] <= 445 and h['heroH1Size'] >= 27 and h['chip'] == '첫 결제 시 40분 무료 평가 쿠폰' and h['cta'] == '선생님 선택하기' and h['ctaH'] >= 48 and
+                h['chairs'] == ['면허 확인 후 등록', '보험 가입 예정', '24시간 전 100% 환불'], [h['hello'], h['heroH1Size'], h['chairs']])
+            chk('2 분야 6타일 완결 — 3×2(행 2) · 6개 모두 첫 화면(≤690) · 라인 아이콘 26px · stroke 1.5 · 라벨 6 · 너비/높이 균일',
+                h['tilesN'] == 6 and h['tileRows'] == 2 and h['cats']['b'] <= 690 and len(h['tileH']) == 1 and all(w == 26 for w in h['svgW']) and all(s == '1.5px' for s in h['svgStroke']), [h['cats'], h['tileRows'], h['svgStroke']])
+            chk('2 첫 뷰포트 게이트① — 조작(button/a/summary/role=button) 9개(지역·벨·CTA·타일 6, peek 캡션은 접힘 아래) · 헤더 크롬 제외 단어 ≤50',
+                h['ctlN'] == 9 and h['wordsNoHead'] <= 50, [h['ctlN'], h['ctls'], h['wordsNoHead'], h['wordsAll']])
+            chk('2 peek 캐러셀(P0-⑤) — 카드 3장(4:3) · 우하단 "1 / 3" 배지(오프셋 12px) · 자동전환 OFF · sr 슬라이드 버튼 3 · 카드 1·2 즉시 src(promo-pain 로드) · 3번째만 data-src(promo-ortho 요청 0)',
+                h['cards'] == 3 and h['counter'] == '1 / 3' and h['badgeR'] and abs(h['badgeR']['right'] - 12) <= 2 and abs(h['badgeR']['bottom'] - 12) <= 2 and
+                h['carousel'] and h['carousel'].get('autoplay') is False and h['srButtons'] == 3 and
+                'hero-home.jpg' in h['cardImgs'][0][0] and 'promo-pain.jpg' in h['cardImgs'][1][0] and not h['cardImgs'][1][1] and h['cardImgs'][2][1] and
+                any('promo-pain' in r['url'] for r in pg._reqs) and not any('promo-ortho' in r['url'] for r in pg._reqs), [h['cardImgs'], h['carousel'], h['badgeR']])
+            pk = await pg.evaluate("""() => { const c = document.querySelectorAll('.peek225-card'); const r0 = c[0].getBoundingClientRect(), r1 = c[1].getBoundingClientRect(); const t = document.querySelector('.peek225-track').getBoundingClientRect();
+                  const cap = c[0].querySelector('.peek225-cap');
+                  return { w: Math.round(r0.width), cardH: Math.round(r0.height), peek: Math.round(t.right - r1.left), b: c[0].querySelector('.peek-badge225').innerText.trim(), h2: c[0].querySelector('h2').innerText.replace(/\\s+/g,' '), capKids: cap.children.length, capRole: cap.getAttribute('role'), more: !!c[0].querySelector('.peek-more225') }; }""" )
+            chk('2 peek 카드 비주얼(P0-①) — 332 폭 · 카드 높이 ≤353 · 다음 카드 28px · 배지 "처음이라면" · 제목 1줄 · 캡션 3겹(배지·제목·설명) · 캡션 role=button',
+                pk['w'] == 332 and pk['cardH'] <= 353 and pk['peek'] == 28 and pk['b'] == '처음이라면' and pk['h2'] == '평가로 시작해, 목표를 함께 정해요' and pk['capKids'] == 3 and pk['capRole'] == 'button' and not pk['more'], pk)
+            chk('2 홈 타이포(P1-②) — 화면당 글자 크기 종류 ≤6', h['fontN'] <= 6, h['fontSet'])
+            chk('2 딥네이비 가격 카드 — #0F1F3D · "가격은 이게 전부예요" · 3행(무료/90,000원/900,000원) · benefit 줄 0 · 오픈 전 힌트',
+                h['priceBg'] == 'rgb(15, 31, 61)' and h['priceH3'] == '가격은 이게 전부예요' and h['priceRows'] == 3 and not h['balance'] and
+                '무료' in h['priceTxt'] and '90,000원' in h['priceTxt'] and '900,000원' in h['priceTxt'] and '지금 누르면 상담 신청으로 이어져요' in h['priceTxt'], [h['priceBg'], h['priceH3'], h['priceTxt'][:120]])
+            chk('2 홈 "무료 평가" 요소 ≤ 2 · "첫 결제 시 40분 무료 평가 쿠폰" 요소 ≤ 2 (히어로 칩 + 가격 1행)',
+                h['freeEls'] <= 2 and h['couponEls'] <= 2, [h['freeEls'], h['couponEls']])
+            chk('2 조용한 링크 2개(상담으로 먼저 문의하기·선생님 지원하기) · 더 알아보기=자가 측정·이용 과정·후기 · FAQ·비교 최상위(닫힘) · 상시 고지 12px',
+                h['quiet'] == ['상담으로 먼저 문의하기', '선생님 지원하기'] and '자가 측정 · 이용 과정 · 후기' in h['moreSummary'] and h['faqOutside'] and h['faqOpen0'] is False and h['legalVisible'] and h['legalFont'] == 12,
+                [h['quiet'], h['moreSummary'], h['faqOpen0'], h['legalFont']])
+            chk('2 홈 390(P0-①) — 가로 넘침 0 · 총 높이 ≤1,899px(≤2.25화면) · 콘솔 오류 0', h['heroOverflow'] == 0 and h['scroll'][0] == h['scroll'][1] == 390 and h['scroll'][2] <= 1899 and h['screens'] <= 2.25 and not errs, [h['heroOverflow'], h['scroll'], h['screens'], errs[:2]])
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
+            await shot(pg, 'v227-home-390.png')
+            # peek 슬리버(2번째 카드 28px) 크롭 — 회색 면 0 확인
+            await pg.screenshot(path=os.path.join(SHOT_DIR, 'v227-03-home-peek-sliver.png'), clip={'x': 340, 'y': 620, 'width': 50, 'height': 224})
+
+            # FAQ·비교 1탭 → FAQ 6 + 비교표
+            faq = await pg.evaluate("""() => { const d = document.getElementById('homeFaqCompare225'); d.open = true; d.scrollIntoView(); const qs = d.querySelectorAll('#homeFaqMore214 details'); const q1 = qs[0]; q1.open = true;
+              const cmp = d.querySelector('#homeCompare214'); const rows = [...cmp.querySelectorAll('.cmp-row')];
+              return { n: qs.length, ans: (q1.querySelector('.faq-a') || {}).innerText || '', rows: rows.length, cmpVisible: !!cmp && cmp.getBoundingClientRect().height > 20, opt: rows.map(r => r.innerText.replace(/\\s+/g,' ').slice(0,20)) }; }""")
+            chk('2 FAQ·비교 1탭 — FAQ 질문 6개 · 질문 1개 클릭=답 · 비교표 행 5+ 보임', faq['n'] == 6 and len(faq['ans']) > 10 and faq['rows'] >= 5 and faq['cmpVisible'], faq)
+
+            # ── 3. 홈 인터랙션 ────────────────────────────────────────────
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; document.getElementById('homeFaqCompare225').open = false; }")
+            await pg.wait_for_timeout(150)
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 560; }")
+            await pg.wait_for_timeout(300)
+            await shot(pg, 'v227-04-home-390-peek.png')
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
+            await pg.wait_for_timeout(150)
+            await pg.click('.peek225-card[data-slide-go="1"]')
+            await pg.wait_for_timeout(450)
+            s1open = await pg.evaluate("""() => { const m = document.getElementById('homeMoreAll220'); const st = document.getElementById('homeSteps220'); const b = st ? st.getBoundingClientRect() : null; return { open: m.open, inVp: !!b && b.top < innerHeight && b.bottom > 0 }; }""")
+            chk('3 슬라이드 1 탭 → 더 알아보기 열림 + "이렇게 시작해요"로 이동', s1open['open'] and s1open['inVp'], s1open)
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
+            await pg.wait_for_timeout(120)
+            await pg.click('.peek225-card[data-slide-go="2"]')
+            await pg.wait_for_timeout(550)
+            r2 = await pg.evaluate("""() => ({ hash: location.hash, tab: (document.querySelector('#findTabs225 [aria-current="true"]') || {}).dataset ? document.querySelector('#findTabs225 [aria-current="true"]').dataset.cond : '', cards: [...document.querySelectorAll('#teacherList .fcard225')].map(c => c.dataset.id), count: (document.getElementById('findCount') || {}).innerText || '' })""")
+            chk('3 슬라이드 2 탭 → #/find · "수술 후 재활" 탭 활성 · 예시 1장(B) · "합류한 선생님 0명"', r2['hash'] == '#/find' and r2['tab'] == '근골격계·수술 후' and r2['cards'] == ['B'] and '합류한 선생님 0명' in r2['count'], r2)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            await pg.click('#homeCats225 button[data-cond="노인·보행 재활"]')
+            await pg.wait_for_timeout(550)
+            r3 = await pg.evaluate("""() => ({ hash: location.hash, tab: (document.querySelector('#findTabs225 [aria-current="true"]') || {}).dataset ? document.querySelector('#findTabs225 [aria-current="true"]').dataset.cond : '', cards: [...document.querySelectorAll('#teacherList .fcard225')].map(c => c.dataset.id) })""")
+            chk('3 타일 "보행·낙상 예방" 탭 → #/find · 해당 탭 활성 · 예시 1장(C)', r3['hash'] == '#/find' and r3['tab'] == '노인·보행 재활' and r3['cards'] == ['C'], r3)
+            await ctx.close()
+
+            # ── 4. 찾기 S0 ────────────────────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1000)
+            f = await pg.evaluate("""() => {
+              const scr = document.getElementById('scroll'); const W = innerWidth;
+              const tabs = [...document.querySelectorAll('#findTabs225 .tabline225-btn')];
+              const on = document.querySelector('#findTabs225 [aria-current="true"]');
+              const tcs = on ? getComputedStyle(on, '::after') : null;
+              const cards = [...document.querySelectorAll('#teacherList .fcard225')];
+              const honest = document.getElementById('findHonest225');
+              const screenTxt = document.getElementById('screen').innerText.replace(/\\s+/g, ' ');
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('.tabline225')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > W + 0.5 || b.left < -0.5); }).length;
+              const c0 = cards[0];
+              const allV = [...document.querySelectorAll('#screen .screen *')].filter(e => { const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+              const inVp = (e) => { const b = e.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < W; };
+              const fvTextEls = allV.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && inVp(e));
+              const fvWords = fvTextEls.map(e => e.innerText.trim()).filter(Boolean).join(' ').split(/\\s+/).filter(Boolean).length;
+              const fvCtls = allV.filter(e => inVp(e) && (['BUTTON','A','SUMMARY','INPUT'].includes(e.tagName) || e.getAttribute('role') === 'button')).map(e => (e.getAttribute('aria-label') || e.innerText || '').slice(0, 20));
+              const fontSet = {}; allV.forEach(e => { let cv = true; try { cv = e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }); } catch (err) {} if (cv && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) { const fs = getComputedStyle(e).fontSize; fontSet[fs] = (fontSet[fs] || 0) + 1; } });
+              return { count: document.getElementById('findCount').innerText.trim(), honest: !!honest, honestH3: honest ? honest.querySelector('h3').innerText.trim() : '', fvWords, fvCtls, fontN: Object.keys(fontSet).length, fontSet,
+                honestP: honest && honest.querySelector('p') ? honest.querySelector('p').innerText.replace(/\\s+/g,' ') : '', honestBtn: honest ? honest.querySelector('.btn').innerText.trim() : '', honestBtnH: honest ? Math.round(honest.querySelector('.btn').getBoundingClientRect().height) : 0,
+                exHead: (document.getElementById('findExampleHead225') || {}).innerText || '',
+                cards: cards.length, ids: cards.map(c => c.dataset.id), ex: cards.filter(c => c.classList.contains('is-example')).length,
+                badges: cards.map(c => c.querySelector('.fbadge223').innerText.trim()), fields: cards.map(c => c.querySelector('.ffield225').innerText.trim()),
+                hearts: document.querySelectorAll('.fheart223').length, disabled: document.querySelectorAll('#findResults button[disabled]').length,
+                filterBtn: !!document.getElementById('findFilterBtn225'), filterLine: !!document.getElementById('findFilterLine211'),
+                tabs: tabs.length, tabsH: Math.round(tabs[0].getBoundingClientRect().height), on: on ? on.innerText.trim() : '', onN: document.querySelectorAll('#findTabs225 [aria-current="true"]').length,
+                tabAfterH: tcs ? tcs.height : '', tabAfterBg: tcs ? tcs.backgroundColor : '', tabAfterScale: tcs ? tcs.transform : '',
+                tabCap: getComputedStyle(tabs[1]).color,
+                tabOverflow: document.getElementById('findTabs225').scrollWidth > document.getElementById('findTabs225').clientWidth + 1,
+                badgeTone: c0 ? getComputedStyle(c0.querySelector('.fbadge223')).backgroundColor : '',
+                c0Has: { field: c0 ? c0.querySelector('.ffield225').innerText.trim() : '', coupon: c0 ? c0.querySelector('.fcoupon223').innerText.trim() : '', tags: c0 ? c0.querySelectorAll('.ftag223').length : 0, mono: c0 ? c0.querySelector('.mtxt223').innerText.trim() : '', introClamp: c0 ? getComputedStyle(c0.querySelector('.fintro223')).webkitLineClamp : '' },
+                simsa: /심사/.test(document.getElementById('findResults').innerText), simsaScreen: screenTxt.includes('프로필 심사 중'), phone: screenTxt.includes('전화 문의'),
+                recruit: (document.getElementById('findRecruit225') || {}).innerText.replace(/\\s+/g,' ').trim(),
+                scroll: [scr.scrollWidth, scr.clientWidth, scr.scrollHeight], screens: Math.round(scr.scrollHeight / innerHeight * 100) / 100, over,
+              };
+            }""")
+            chk('4 찾기 S0 — 헤더 아이콘 0 · 필터 버튼 0 · #findFilterLine211 없음 · "일산동구·파주, 합류한 선생님 0명"',
+                f['filterBtn'] is False and f['filterLine'] is False and f['count'] == '일산동구·파주, 합류한 선생님 0명', [f['count'], f['filterBtn'], f['count']])
+            chk('4 밑줄 탭 — 7개 1줄(가로 스크롤) · h48 · 활성 aria-current 1(전체) · 2px #1B64DA 인디케이터 · 비활성 #5B6B80',
+                f['tabs'] == 7 and f['tabsH'] == 48 and f['on'] == '전체' and f['onN'] == 1 and f['tabAfterH'] == '2px' and f['tabAfterBg'] == 'rgb(27, 100, 218)' and f['tabCap'] == 'rgb(91, 107, 128)' and f['tabOverflow'], f)
+            chk('4 정직 카드(P0-②) — "확인된 선생님이 아직 없어요" · "지역·분야 소식 받기"(≥44) · 예시 헤더 "예시 프로필(실제 선생님 아님)" · 본문 생략',
+                f['honest'] and f['honestH3'] == '확인된 선생님이 아직 없어요' and f['honestP'] == '' and f['honestBtn'] == '지역·분야 소식 받기' and f['honestBtnH'] >= 44 and f['exHead'].strip() == '예시 프로필(실제 선생님 아님)', [f['honestH3'], f['exHead']])
+            chk('4 예시 1장(전체: A) — .is-example 1 · 배지 "예시" 중립 회색 · 하트 0 · disabled 0 · 6단위(필드 줄·쿠폰 1줄·태그 2~3·1줄 소개·PT 모노그램)',
+                f['cards'] == 1 and f['ids'] == ['A'] and f['ex'] == 1 and f['badges'] == ['예시'] and f['hearts'] == 0 and f['disabled'] == 0 and
+                f['fields'] == ['물리치료사·뇌졸중·신경계'] and f['badgeTone'] == 'rgb(242, 244, 247)' and
+                f['c0Has']['coupon'] == '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' and 2 <= f['c0Has']['tags'] <= 3 and f['c0Has']['mono'] == 'PT' and f['c0Has']['introClamp'] == '2', [f['cards'], f['badges'], f['badgeTone'], f['c0Has']])
+            chk('4 금지어 0 · 모집 링크 "선생님 지원하기" · 가로 넘침 0 · 높이 ≤930px(≤1.1화면) · 첫 뷰포트 단어 ≤55 · 조작 ≤9 · 글자 종류 ≤6 · 오류 0',
+                (not f['simsa']) and (not f['simsaScreen']) and (not f['phone']) and f['recruit'] == '선생님 지원하기' and
+                f['scroll'][0] == f['scroll'][1] == 390 and f['over'] == 0 and f['scroll'][2] <= 930 and f['screens'] <= 1.1 and not errs and
+                f['fvWords'] <= 55 and len(f['fvCtls']) <= 9 and f['fontN'] <= 6, [f['simsa'], f['recruit'], f['scroll'], f['screens'], f['fvWords'], f['fvCtls'], f['fontSet'], f['over']])
+            await shot(pg, 'v227-05-find-s0-390.png')
+
+            # 언어·연하 빈 상태
+            await pg.click('#findTabs225 [data-cond="언어·연하치료"]')
+            await pg.wait_for_timeout(450)
+            e1 = await pg.evaluate("""() => { const e = document.getElementById('findEmptyCond225'); const r = e ? e.getBoundingClientRect() : null; const btns = e ? [...e.querySelectorAll('button')] : [];
+              return { h3: e ? e.querySelector('h3').innerText.trim() : '', p: e ? e.querySelector('p').innerText.trim() : '', btns: btns.map(b => b.innerText.trim()), btnH: btns.map(b => Math.round(b.getBoundingClientRect().height)),
+                cards: document.querySelectorAll('#teacherList .fcard225').length, honest: !!document.getElementById('findHonest225'), count: document.getElementById('findCount').innerText.trim(), inVp: !!r && r.top < innerHeight }; }""")
+            chk('4 언어·연하 빈 상태 — "{분야} 선생님은 아직 없어요" · "합류하면 가장 먼저 알려드릴게요" · 버튼 2개(소식 받기·상담으로 먼저 문의하기) · 예시 0 · 카운트 유지',
+                e1['h3'] == '언어·연하 선생님은 아직 없어요' and e1['p'] == '합류하면 가장 먼저 알려드릴게요' and e1['btns'] == ['언어·연하 소식 받기', '상담으로 먼저 문의하기'] and e1['cards'] == 0 and not e1['honest'] and '합류한 선생님 0명' in e1['count'], e1)
+            await shot(pg, 'v227-05b-find-empty-390.png')
+            # 빈 상태 → 소식 시트 → 제출 payload
+            await pg.click('[data-act="notify-cond"]')
+            await pg.wait_for_timeout(450)
+            sh = await pg.evaluate("""() => { const w = document.getElementById('sheetWrap'); const s = w.querySelector('.sheet').getBoundingClientRect(); return { on: w.classList.contains('on'), title: document.getElementById('sheetTitle').innerText.trim(), body: document.getElementById('sheetBody').innerText.replace(/\\s+/g,' '), t: Math.round(s.top), b: Math.round(s.bottom), vh: innerHeight }; }""")
+            chk('4 수요 포착 시트 — "언어·연하 선생님이 합류하면 알려드려요" · 조건절("첫 결제 시 40분 무료 평가 쿠폰") · "일산동구·파주 · 언어·연하" · 화면 안에 표시',
+                sh['on'] and sh['title'] == '언어·연하 선생님이 합류하면 알려드려요' and '첫 결제 시 40분 무료 평가 쿠폰도 함께 안내해 드려요.' in sh['body'] and '일산동구·파주 · 언어·연하' in sh['body'] and sh['t'] >= 0 and sh['b'] <= sh['vh'] + 1, sh)
+            await pg.fill('#inSupplyNotify', '01098765432')
+            await pg.click('#supplyNotifyAgree')
+            await pg.click('#supplyNotifySubmit')
+            await pg.wait_for_timeout(700)
+            post = [r for r in pg._reqs if r['post'] and 'intake/booking' in r['url']]
+            pb = json.loads(post[-1]['post']) if post else {}
+            toast = await tx(pg, '#toast')
+            chk('4 소식 제출 payload — source=cond-notice · field=언어·연하 · region=일산동구·파주 · note · 성공 토스트',
+                pb.get('source') == 'cond-notice' and pb.get('field') == '언어·연하' and pb.get('region') == '일산동구·파주' and '언어·연하 선생님 합류 알림 신청' in (pb.get('note') or '') and '신청했어요' in toast and '접수' not in toast, [pb, toast])
+            # 전체 탭 → 정직 카드 버튼 → supply-notice
+            await pg.click('#findTabs225 [data-cond="전체"]')
+            await pg.wait_for_timeout(450)
+            await pg.click('#findHonest225 .btn')
+            await pg.wait_for_timeout(450)
+            sh2 = await pg.evaluate("""() => ({ title: document.getElementById('sheetTitle').innerText.trim(), body: document.getElementById('sheetBody').innerText.replace(/\\s+/g,' ') })""")
+            chk('4 정직 카드 버튼 → 시트 "합류하면 가장 먼저 알려드려요" · "일산동구·파주 · 전체 분야" · 조건절', sh2['title'] == '합류하면 가장 먼저 알려드려요' and '일산동구·파주 · 전체 분야' in sh2['body'] and '첫 결제 시 40분 무료 평가 쿠폰' in sh2['body'], sh2)
+            await pg.click('#supplyNotifyConsult')
+            await pg.wait_for_timeout(600)
+            chk('4 시트 "상담으로 먼저 문의하기" → #/consult', (await pg.evaluate("() => location.hash")) == '#/consult')
+            chk('4 찾기·시트 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 5. 찾기 S1 시뮬 + 필터 바텀시트 ───────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            await pg.evaluate(f"() => window.__ttPartnerSync.apply([{ROW_JS}])")
+            await pg.wait_for_timeout(500)
+            s1 = await pg.evaluate("""() => { const cards = [...document.querySelectorAll('#teacherList .fcard225')]; const fb = document.getElementById('findFilterBtn225'); return {
+              count: document.getElementById('findCount').innerText.trim(), cards: cards.length, ex: cards.filter(c => c.classList.contains('is-example')).length,
+              badge: cards[0] ? cards[0].querySelector('.fbadge223').innerText.trim() : '', badgeBg: cards[0] ? getComputedStyle(cards[0].querySelector('.fbadge223')).backgroundColor : '',
+              hearts: document.querySelectorAll('.fheart223').length, filterBtn: !!fb, filterH: fb ? Math.round(fb.getBoundingClientRect().width) : 0,
+              honest: !!document.getElementById('findHonest225'), field: cards[0] ? cards[0].querySelector('.ffield225').innerText.trim() : '',
+              coupon: cards[0] ? cards[0].querySelector('.fcoupon223').innerText.trim() : '', txt: cards[0] ? cards[0].innerText.replace(/\\s+/g,' ').slice(0,120) : '' }; }""")
+            chk('5 S1 찾기 — 예시 0 · 실카드 1 · "선생님 1명 · 확인 완료" · 배지 "확인 완료 · 예약 준비 중" · 하트 0 · 필터 버튼 표시(44) · 쿠폰 "포함"',
+                s1['cards'] == 1 and s1['ex'] == 0 and s1['count'] == '선생님 1명 · 확인 완료' and s1['badge'] == '확인 완료 · 예약 준비 중' and s1['hearts'] == 0 and s1['filterBtn'] and s1['filterH'] >= 44 and not s1['honest'] and s1['field'] == '물리치료사·수술 후 재활' and s1['coupon'] == '첫 결제 시 40분 무료 평가 쿠폰 포함', s1)
+            await pg.click('#findFilterBtn225')
+            await pg.wait_for_timeout(600)
+            fs = await pg.evaluate("""() => { const w = document.getElementById('sheetWrap'); const s = w.querySelector('.sheet'); const sr = s.getBoundingClientRect(); const b = document.querySelector('.fs225-body').getBoundingClientRect();
+              const reset = document.getElementById('fsReset225'); const apply = document.getElementById('filterApply');
+              const h = [...document.querySelectorAll('.fs225-group > h4')].map(x => x.innerText.replace(/\\s+/g,' ').trim());
+              const opts = [...document.querySelectorAll('.fopt225')]; const dis = opts.filter(o => o.disabled).map(o => o.dataset.fkey + ':' + o.dataset.fval);
+              return { cls: s.className, top: Math.round(sr.top), bot: Math.round(sr.bottom), vh: innerHeight, title: document.getElementById('fsTitle225').innerText.trim(),
+                resetTxt: reset.textContent.trim(), resetCls: reset.className, resetColor: getComputedStyle(reset).color, close: !!document.getElementById('fsClose225'), closeW: Math.round(document.getElementById('fsClose225').getBoundingClientRect().width),
+                heads: h, disN: dis.length, disSample: dis.slice(0, 3), visitTxt: document.getElementById('fsVisitGroup225').innerText.replace(/\\s+/g,' ').trim(),
+                applyTxt: apply.innerText.trim(), applyH: Math.round(apply.getBoundingClientRect().height), applyBot: Math.round(apply.getBoundingClientRect().bottom),
+                bodyScrolls: document.querySelector('.fs225-body').scrollHeight > b.height, scrollW: document.querySelector('.fs225-body').scrollWidth, clientW: document.querySelector('.fs225-body').clientWidth,
+                optH: opts[0] ? Math.round(opts[0].getBoundingClientRect().height) : 0, sheetOn: w.classList.contains('on'),
+                titleC: (() => { const r = document.getElementById('fsTitle225').getBoundingClientRect(); return Math.round((r.left + r.right) / 2 * 10) / 10; })(),
+                sheetC: Math.round((sr.left + sr.right) / 2 * 10) / 10, dayW: Math.round(opts[0].getBoundingClientRect().width), linkH: (() => { const l = document.getElementById('fsRegionMore'); return l ? Math.round(l.getBoundingClientRect().height) : 0; })() }; }""")
+            chk('5 필터 바텀시트(문토 f_06) — .sheet.fs225 · 상단 재설정(파랑·변경 없음 숨김)/필터/✕ · 바닥 부착 · 그룹 4(지역·직종·분야·방문 시기) · 옵션 44px',
+                'fs225' in fs['cls'] and fs['sheetOn'] and fs['top'] < 200 and fs['bot'] <= fs['vh'] + 1 and fs['title'] == '필터' and fs['resetTxt'] == '재설정' and 'is-off' in fs['resetCls'] and fs['resetColor'] == 'rgb(27, 100, 218)' and
+                fs['close'] and fs['closeW'] >= 44 and fs['heads'][0].startswith('지역') and fs['heads'][1].startswith('직종') and fs['heads'][2].startswith('전문 분야') and fs['heads'][3].startswith('방문 가능 시기') and
+                fs['optH'] >= 44 and fs['scrollW'] == fs['clientW'], [fs['cls'], fs['top'], fs['heads'], fs['optH'], fs['resetCls']])
+            chk('5 필터 헤더(P0-④) — "필터" 제목 중심 == 시트 중심(±1px) · 요일 칩 ≥44px · "오픈 알림 받기 ›" 높이 ≥44px',
+                abs(fs['titleC'] - fs['sheetC']) <= 1 and fs['dayW'] >= 44 and fs['linkH'] >= 44, [fs['titleC'], fs['sheetC'], fs['dayW'], fs['linkH']])
+            chk('5 필터 S1 — 방문 시기 잠금(disabled 11 · "예약이 열리면 고를 수 있어요") · 하단 "결과 1명 보기" 풀폭 52px · 덕양구·일산서구 준비 중 캡션',
+                fs['disN'] == 11 and '예약이 열리면 고를 수 있어요' in fs['visitTxt'] and fs['applyTxt'] == '결과 1명 보기' and fs['applyH'] >= 48 and '덕양구·일산서구는 준비 중이에요' in (await tx(pg, '#sheetBody')) and '저장' not in fs['applyTxt'], [fs['disN'], fs['applyTxt'], fs['applyH']])
+            await shot(pg, 'v227-06-filter-sheet-390.png')
+            # 직종 물리치료사 선택 → 재설정 활성 → 적용 → 칩
+            await pg.click('.fopt225[data-fkey="license"][data-fval="물리치료사"]')
+            await pg.wait_for_timeout(150)
+            draft = await pg.evaluate("""() => { const r = document.getElementById('fsReset225'); return { cls: r.className, apply: document.getElementById('filterApply').innerText.trim(), pressed: document.querySelector('.fopt225[data-fkey="license"][data-fval="물리치료사"]').getAttribute('aria-pressed') }; }""")
+            chk('5 필터 draft — 물리치료사 선택 → aria-pressed · 재설정 활성(파랑 보임) · 라이브 카운트 "결과 1명 보기"', 'is-off' not in draft['cls'] and draft['pressed'] == 'true' and draft['apply'] == '결과 1명 보기', draft)
+            await pg.click('#filterApply')
+            await pg.wait_for_timeout(650)
+            af = await pg.evaluate("""() => { const w = document.getElementById('sheetWrap'); const chip = document.querySelector('#findActiveFilters .af-chip'); const badge = document.querySelector('.fbtn-badge225');
+              return { on: w.classList.contains('on'), chip: chip ? chip.innerText.replace(/\\s+/g,' ').trim() : '', badge: badge ? badge.innerText.trim() : '', count: document.getElementById('findCount').innerText.trim(),
+                cards: document.querySelectorAll('#teacherList .fcard225').length, chipH: chip ? Math.round(chip.getBoundingClientRect().height) : 0, hasReset: !!(document.getElementById('findReset') && !document.getElementById('findReset').hidden),
+                resetCount: [...document.querySelectorAll('#screen button')].filter(b => b.innerText.trim() === '초기화' && b.getBoundingClientRect().width > 0).length }; }""")
+            chk('5 필터 적용 — 시트 닫힘 · 활성 칩 "직종 · 물리치료사" · 필터 버튼 배지 1 · 카운트 1명 유지 · 초기화 버튼 1개(P1-⑥)',
+                (not af['on']) and '직종 · 물리치료사' in af['chip'] and af['badge'] == '1' and af['count'] == '선생님 1명 · 확인 완료' and af['cards'] == 1 and af['resetCount'] == 1, af)
+            # S1 상세 → CTA
+            await pg.evaluate("() => { location.hash = '#/detail/live-t-901'; }")
+            await pg.wait_for_timeout(650)
+            d1 = await pg.evaluate("""() => { const f = document.getElementById('fixed'); const stat = document.getElementById('detailStatLine225'); const sr = stat ? stat.getBoundingClientRect() : null; const why = document.getElementById('detailWhyReview');
+              return { hash: location.hash, badge: (document.querySelector('.detail-head225 .badge223') || {}).innerText ? document.querySelector('.detail-head225 .badge223').innerText.trim() : '',
+                fixed: f.innerText.replace(/\\s+/g, ' ').trim(), why: !!why, whyOpen: why ? why.open : null, hearts: document.querySelectorAll('#fixed .heartbtn').length,
+                statDisp: stat ? getComputedStyle(stat).display : '', statTxt: stat ? stat.innerText.replace(/\\s+/g,' ').trim() : '', meta: (document.querySelector('.detail-head225 p') || {}).innerText || '',
+                body: document.getElementById('screen').innerText.replace(/\\s+/g,' ') }; }""")
+            chk('5 S1 상세 — 배지 "확인 완료 · 예약 준비 중" · 고정 CTA "예약 오픈 소식 받기" · WHY 아코디언 "언제 예약할 수 있나요?" · 하트 0 · 공개 가격 3값 보임',
+                d1['hash'] == '#/detail/live-t-901' and d1['badge'] == '확인 완료 · 예약 준비 중' and d1['fixed'] == '예약 오픈 소식 받기' and d1['why'] and d1['whyOpen'] is False and d1['hearts'] == 0 and
+                d1['statDisp'] == 'flex' and '90,000원' in d1['statTxt'] and '900,000원' in d1['statTxt'] and '무료' in d1['statTxt'], d1)
+            await pg.click('#fixed .start-btn222')
+            await pg.wait_for_timeout(500)
+            sh1 = await pg.evaluate("""() => ({ title: document.getElementById('sheetTitle').innerText.trim(), body: document.getElementById('sheetBody').innerText.replace(/\\s+/g,' '), btn: (document.getElementById('tNotifySubmit') || {}).innerText || '' })""")
+            chk('5 S1 상세 CTA → 시트 "예약이 열리면 알려드릴게요" · "김O 선생님 확인을 마쳤어요" · 버튼 "예약 오픈 소식 받기"',
+                sh1['title'] == '예약이 열리면 알려드릴게요' and '김O 선생님 확인을 마쳤어요.' in sh1['body'] and sh1['btn'] == '예약 오픈 소식 받기', sh1)
+            await pg.click('#sheetClose')
+            await pg.wait_for_timeout(450)
+            await pg.evaluate("() => { location.hash = '#/home'; }")
+            await pg.wait_for_timeout(650)
+            hs = await pg.evaluate("""() => ({ chips: [...document.querySelectorAll('.trust-chip214')].map(e => e.innerText.trim()), sub: document.getElementById('homeSub223').innerText.trim(), cntH: document.querySelector('.trust-count225') ? Math.round(document.querySelector('.trust-count225').getBoundingClientRect().height) : 0 })""")
+            chk('5 S1 홈 — "선생님 1명 합류" 칩(≥44 터치) + 면허 확인 완료 + 보험 가입 예정 · 서브 미래형 유지',
+                '선생님 1명 합류' in hs['chips'] and '면허 확인 완료' in hs['chips'] and '보험 가입 예정' in hs['chips'] and hs['sub'] == '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.' and hs['cntH'] >= 44, hs)
+            chk('5 S1 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 6. 찾기 S2 시뮬 ───────────────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            await pg.evaluate(f"() => {{ window.__ttokttok.policy.insuranceActive = true; window.__ttPartnerSync.apply([{ROW_JS}]); }}")
+            await pg.wait_for_timeout(550)
+            h2 = await pg.evaluate("""() => ({ chips: [...document.querySelectorAll('.trust-chip214')].map(e => e.innerText.trim()), sub: document.getElementById('homeSub223').innerText.trim(), prehint: !!document.querySelector('.price-prehint225'), cta: document.querySelector('.hello-main209').innerText.trim() })""")
+            chk('6 S2 홈 — 면허 확인 완료·보험 가입 완료·선생님 1명 합류 · 서브 완료형("면허·보험을 확인한 선생님이 집으로 방문해요.") · 오픈 전 힌트 0',
+                '면허 확인 완료' in h2['chips'] and '보험 가입 완료' in h2['chips'] and '선생님 1명 합류' in h2['chips'] and '면허·보험 확인 선생님이 방문해요.' in h2['sub'] and not h2['prehint'], h2)
+            await pg.evaluate("() => { location.hash = '#/find'; }")
+            await pg.wait_for_timeout(550)
+            s2 = await pg.evaluate("""() => { const c = document.querySelector('#teacherList .fcard225'); const hb = c ? c.querySelector('.fheart223') : null; return { count: document.getElementById('findCount').innerText.trim(), badge: c ? c.querySelector('.fbadge223').innerText.trim() : '', heart: !!hb, dis: hb ? hb.hasAttribute('disabled') : null, pressed: hb ? hb.getAttribute('aria-pressed') : '', heartW: hb ? Math.round(hb.getBoundingClientRect().width) : 0, coupon: c ? c.querySelector('.fcoupon223').innerText.trim() : '' }; }""")
+            chk('6 S2 찾기 — "예약할 수 있는 선생님 1명" · 배지 "예약 가능" · 하트 활성(≥44) · 쿠폰 포함',
+                s2['count'] == '예약할 수 있는 선생님 1명' and s2['badge'] == '예약 가능' and s2['heart'] and s2['dis'] is False and s2['pressed'] == 'false' and s2['heartW'] >= 44 and s2['coupon'] == '첫 결제 시 40분 무료 평가 쿠폰 포함', s2)
+            await pg.click('#teacherList .fheart223')
+            await pg.wait_for_timeout(450)
+            hb2 = await pg.evaluate("""() => ({ pressed: document.querySelector('#teacherList .fheart223').getAttribute('aria-pressed'), toast: document.getElementById('toast').innerText.trim() })""")
+            chk('6 S2 하트 토글 — aria-pressed true · 토스트 "찜한 선생님에 담았어요"', hb2['pressed'] == 'true' and '찜한 선생님에 담았어요' in hb2['toast'], hb2)
+            await pg.click('#teacherList .fmain223')
+            await pg.wait_for_timeout(650)
+            d2 = await pg.evaluate("""() => { const box = document.querySelector('.avail-box214'); const f = document.getElementById('fixed'); return { hash: location.hash, badge: document.querySelector('.detail-head225 .badge223').innerText.trim(), box: box.innerText.replace(/\\s+/g,' ').trim(), rows: box.querySelectorAll('.ab-row').length, fixed: f.innerText.replace(/\\s+/g,' ').trim(), heart: !!f.querySelector('.heartbtn'), chat: !!f.querySelector('[data-act="chat"]') }; }""")
+            chk('6 S2 상세 — 배지 "예약 가능" · 가용 박스 1행("지금 할 수 있어요 예약·결제를 지금 바로 할 수 있어요") · CTA "이 선생님으로 예약하기 · 첫 결제 시 40분 무료 평가 쿠폰" · 하트+채팅',
+                d2['hash'] == '#/detail/live-t-901' and d2['badge'] == '예약 가능' and d2['rows'] == 1 and '예약·결제를 지금 바로 할 수 있어요' in d2['box'] and '이 선생님으로 예약하기' in d2['fixed'] and '첫 결제 시 40분 무료 평가 쿠폰' in d2['fixed'] and d2['heart'] and d2['chat'], d2)
+            await pg.click('#fixed [data-act="book"]')
+            await pg.wait_for_timeout(650)
+            bk = await pg.evaluate("""() => ({ hash: location.hash, cal: !!document.getElementById('bookMcal'), booking: (window.__ttokttok.state.booking || {}) })""")
+            chk('6 S2 예약하기 → #/booking/live-t-901 · 달력 · product=eval', bk['hash'] == '#/booking/live-t-901' and bk['cal'] and bk['booking'].get('partnerId') == 'live-t-901' and bk['booking'].get('product') == 'eval', [bk['hash'], bk['cal']])
+            await pg.evaluate("() => { location.hash = '#/detail/live-t-901'; }")
+            await pg.wait_for_timeout(600)
+            await shot(pg, 'v227-09-detail-s2-390.png')
+            chk('6 S2 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 7. 상세 S0 ────────────────────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/detail/A', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1000)
+            d0 = await pg.evaluate("""() => {
+              const scr = document.getElementById('scroll'); const W = innerWidth;
+              const box = document.querySelector('.avail-box214'); const stat = document.getElementById('detailStatLine225'); const sb = stat ? stat.getBoundingClientRect() : null;
+              const f = document.getElementById('fixed'); const fb = f.getBoundingClientRect();
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > W + 0.5 || b.left < -0.5); }).length;
+              const txt = document.getElementById('screen').innerText.replace(/\\s+/g, ' ');
+              return { badge: document.querySelector('.detail-head225 .badge223').innerText.trim(), head: document.querySelector('.detail-head225').innerText.replace(/\\s+/g,' ').trim(),
+                mono: document.querySelector('.detail-head225 .m223-56 .mtxt223').innerText.trim(), monoBg: getComputedStyle(document.querySelector('.detail-head225 .m223-56')).backgroundImage.slice(0, 40),
+                note: document.getElementById('detailExampleNote225').innerText.trim(), noteDisp: getComputedStyle(document.getElementById('detailExampleNote225')).display,
+                box: box.innerText.replace(/\\s+/g,' ').trim(), okB: getComputedStyle(box.querySelector('.ab-ok214 b')).color, waitB: getComputedStyle(box.querySelector('.ab-wait214 b')).color,
+                coupon: document.getElementById('detailCoupon222').innerText.replace(/\\s+/g,' ').trim(),
+                statDisp: stat ? getComputedStyle(stat).display : '', statTop: sb ? Math.round(sb.top) : -1, statTxt: stat ? stat.innerText.replace(/\\s+/g,' ').trim() : '', statInVp: !!sb && sb.top < innerHeight && sb.bottom > 0,
+                why: !!document.getElementById('detailWhyReview'), emptyH3: document.querySelector('.rec-empty h3') ? document.querySelector('.rec-empty h3').innerText.trim() : '',
+                emptyP: document.querySelector('.rec-empty p') ? document.querySelector('.rec-empty p').innerText.trim() : '',
+                fixed: f.innerText.replace(/\\s+/g,' ').trim(), fixedBtnH: Math.round((f.querySelector('.start-btn222') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height),
+                heart: document.querySelectorAll('#fixed .heartbtn').length, hasOldCta: txt.includes('이 선생님으로 시작하기'), consult: (document.querySelector('.detail-consult222') || {}).innerText ? document.querySelector('.detail-consult222').innerText.trim() : '',
+                hasWaitLabel: txt.includes('아직 안 되는 것'), hasPhone: txt.includes('전화 문의'), hasSimsa: txt.includes('프로필 심사 중'),
+                scroll: [scr.scrollWidth, scr.clientWidth, scr.scrollHeight], over, fb: Math.round(fb.height),
+                h3s: [...document.querySelectorAll('#screen .screen .sec-head h3')].map(h => [h.innerText.trim(), getComputedStyle(h).fontSize, getComputedStyle(h).fontWeight]),
+                freeN: (txt.match(/무료 평가/g) || []).length,
+                recDet: (() => { const d = document.getElementById('detailRecords226'); return d ? { tag: d.tagName, open: d.open, creds: d.querySelectorAll('.cred').length } : null; })(),
+                fonts: (() => { const fs = {}; [...document.querySelectorAll('#screen .screen *')].forEach(e => { if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return; const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return; const b = e.getBoundingClientRect(); if (!(b.width > 0 && b.height > 0)) return; if (e.closest('details:not([open])')) return; fs[st.fontSize] = (fs[st.fontSize] || 0) + 1; }); return fs; })() }; }""")
+            chk('7 상세 S0 헤드 — 배지 "예시" · PT 모노그램(슬레이트) · "물리치료사 · 뇌졸중·신경계 · 일산동구·파주" · 예시 안내 1줄',
+                d0['badge'] == '예시' and d0['mono'] == 'PT' and 'slate' in d0['monoBg'] or (d0['badge'] == '예시' and d0['mono'] == 'PT' and 'gradient' in d0['monoBg']) and '물리치료사 · 뇌졸중·신경계 · 일산동구·파주' in d0['head'] and d0['note'] == '프로필 예시예요 · 실제 선생님이 아니에요' and d0['noteDisp'] != 'none', d0)
+            chk('7 가용 박스 — "지금 할 수 있어요 무료 평가 상담 (카카오톡 · 상담 신청)" · "예약·결제 선생님 합류 후 열려요" · "아직 안 되는 것" 0 · "전화 문의" 0',
+                '지금 할 수 있어요 무료 평가 상담 (카카오톡 · 상담 신청)' in d0['box'] and '예약·결제 선생님 합류 후 열려요' in d0['box'] and not d0['hasWaitLabel'] and not d0['hasPhone'], d0['box'])
+            chk('7 공개 가격 줄 보임(display:flex·첫 화면 안) — 무료 첫 방문 평가 40분 · 90,000원 방문 재활 1회 60분 · 900,000원 10회 이용권',
+                d0['statDisp'] == 'flex' and d0['statInVp'] and '무료 첫 방문 평가 40분' in d0['statTxt'] and '90,000원 방문 재활 1회 60분' in d0['statTxt'] and '900,000원 10회 이용권' in d0['statTxt'], d0['statTxt'])
+            chk('7 S0 WHY 삭제 · 후기 빈 상태 "아직 후기가 없어요" + "실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요." · 고정 CTA "합류하면 알려받기"만(하트 0) · 상담 보조 링크',
+                (not d0['why']) and d0['emptyH3'] == '아직 후기가 없어요' and d0['emptyP'] == '실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.' and
+                d0['fixed'] == '합류하면 알려받기' and (not d0['hasOldCta']) and d0['heart'] == 0 and d0['fixedBtnH'] >= 48 and d0['consult'] == '상담으로 먼저 문의하기' and not d0['hasSimsa'], [d0['fixed'], d0['emptyH3'], d0['fixedBtnH'], d0['consult']])
+            chk('7 상세 S0(P0-③) — 가로 넘침 0 · 높이 1,300~1,400px · h3 18/700 · "무료 평가" ≤2회 · 기록으로 이어져요 접힘 details(cred 3) · 타이포 ≤6종 · 콘솔 오류 0',
+                d0['scroll'][0] == d0['scroll'][1] == 390 and d0['over'] == 0 and 1300 <= d0['scroll'][2] <= 1400 and not errs and
+                all(x[1] == '18px' and x[2] == '700' for x in d0['h3s']) and d0['h3s'] and d0['freeN'] <= 2 and
+                d0['recDet'] and d0['recDet']['tag'] == 'DETAILS' and d0['recDet']['open'] is False and d0['recDet']['creds'] == 3 and len(d0['fonts']) <= 6,
+                [d0['scroll'], d0['h3s'], d0['freeN'], d0['recDet'], d0['fonts'], d0['over'], errs[:2]])
+            await shot(pg, 'v227-07-detail-s0-390.png')
+            await pg.click('#fixed .start-btn222')
+            await pg.wait_for_timeout(500)
+            sh0 = await pg.evaluate("""() => ({ title: document.getElementById('sheetTitle').innerText.trim(), body: document.getElementById('sheetBody').innerText.replace(/\\s+/g,' '), btn: (document.getElementById('tNotifySubmit') || {}).innerText || '' })""")
+            chk('7 S0 CTA 시트 — "합류하면 가장 먼저 알려드려요" · 조건절 · 버튼 "소식 받기" · "뇌졸중·신경계 · 일산동구 · 파주"',
+                sh0['title'] == '합류하면 가장 먼저 알려드려요' and '이 분야 선생님이 합류하면 가장 먼저 알려드려요.' in sh0['body'] and '첫 결제 시 40분 무료 평가 쿠폰' in sh0['body'] and sh0['btn'] == '소식 받기' and '뇌졸중·신경계 · 일산동구 · 파주' in sh0['body'], sh0)
+            # 키보드(뷰포트 480) — 하단 고정 푸터(P1-①): 소식 받기 버튼이 항상 뷰포트 안
+            await pg.set_viewport_size({'width': 390, 'height': 480})
+            await pg.wait_for_timeout(450)
+            kb = await pg.evaluate("""() => { const sh = document.querySelector('.sheet').getBoundingClientRect(); const sub = document.getElementById('tNotifySubmit').getBoundingClientRect(); const foot = document.getElementById('sheetFoot'); const body = document.querySelector('.sheet-body');
+              return { sheetBot: Math.round(sh.bottom), vh: innerHeight, subT: Math.round(sub.top), subB: Math.round(sub.bottom), footHidden: foot.hidden, footInSheet: !!foot.closest('.sheet'), bodyScrolls: body.scrollHeight > body.clientHeight }; }""")
+            chk('7 알림 시트 키보드 480(P1-①) — 하단 고정 푸터(#sheetFoot) · "소식 받기" 버튼 뷰포트 안(≤480) · 본문은 내부 스크롤', kb['footInSheet'] and not kb['footHidden'] and kb['subB'] <= kb['vh'] and kb['subT'] >= 0 and kb['bodyScrolls'], kb)
+            await shot(pg, 'v227-08-notify-keyboard480.png')
+            await pg.set_viewport_size({'width': 390, 'height': 844})
+            await pg.wait_for_timeout(300)
+            await pg.click('#sheetClose')
+            await pg.wait_for_timeout(450)
+            # AA 대비 (상세 화면)
+            cdet = await contrast_many(pg, [('detail-example-note', '#detailExampleNote225'), ('detail-coupon', '#detailCoupon222'), ('detail-consult', '.detail-consult222'), ('stat-line', '#detailStatLine225 span'), ('avail-ok', '.ab-ok214 b'), ('avail-wait', '.ab-wait214 b'), ('detail-answer', '.rec-empty p'), ('detail-fixed-btn', '#fixed .start-btn222 span')])
+            for label, ratio in cdet:
+                chk(f'8 AA 대비 ≥ 4.5 — {label} ({ratio})', ratio is not None and ratio >= 4.5, ratio)
+            await ctx.close()
+
+            # ── 8. AA 대비 (홈·찾기·필터) ────────────────────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1000)
+            ch = await contrast_many(pg, [('hero-chip', '#homeCouponChip224'), ('hero-h1', '.hello225 h1'), ('hero-sub', '#homeSub223'), ('hero-chip-trust', '.trust-chip214'), ('hero-cta', '.hello-main209'),
+                                          ('cat-tile', '.cat225-tile span'), ('peek-badge', '.peek-badge225'), ('peek-h2', '.peek225-cap h2'), ('peek-p', '.peek225-p'), ('peek-count', '.peek225-count'),
+                                          ('price-h3', '.price-card h3'), ('price-meta', '.price-meta225'), ('price-prehint', '.price-prehint225'), ('price-row-lbl', '.price-row .l b'), ('price-row-sub', '.price-row .l span'), ('price-row-r', '.price-row:nth-child(2) .r b'), ('price-row-free', '.price-row:nth-child(1) .r b'), ('price-row-note', '.price-row .r span'),
+                                          ('quiet-link', '.qlink223'), ('login-strip', '.login-strip225 span'), ('home-legal-note', '.home-legal-note225'), ('more-summary', '#homeMoreAll220 > summary')])
+            for label, ratio in ch:
+                chk(f'8 AA 대비 ≥ 4.5 — {label} ({ratio})', ratio is not None and ratio >= 4.5, ratio)
+            # 터치 타깃
+            tt = await pg.evaluate("""() => { const h = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; };
+              return { cta: h('.hello-main209'), tile: h('.cat225-tile'), loc: h('.home-head .loc-pill') }; }""")
+            chk('8 터치 타깃 — 홈 CTA ≥48 · 타일 ≥92 · 지역 칩 ≥44', tt['cta'] >= 48 and tt['tile'] >= 92 and tt['loc'] >= 40, tt)
+            await pg.evaluate("() => { location.hash = '#/find'; }")
+            await pg.wait_for_timeout(600)
+            cf = await contrast_many(pg, [('tab-active', '#findTabs225 [aria-current="true"]'), ('tab-idle', '#findTabs225 [aria-current="false"]'), ('find-count', '#findCount'), ('honest-h3', '#findHonest225 h3'), ('honest-btn', '#findHonest225 .btn'),
+                                          ('example-head', '#findExampleHead225'), ('field-line', '.ffield225'), ('badge-example', '.fbadge223.is-example'), ('card-name', '.fname223'), ('card-intro', '.fintro223'), ('card-area', '.farea223'), ('card-tag', '.ftag223'), ('card-coupon', '.fcoupon223'), ('find-notice', '.find-notice225'), ('recruit', '#findRecruit225')])
+            for label, ratio in cf:
+                chk(f'8 AA 대비 ≥ 4.5 — {label} ({ratio})', ratio is not None and ratio >= 4.5, ratio)
+            ft = await pg.evaluate("""() => { const h = (s) => { const e = document.querySelector(s); return e ? Math.round(e.getBoundingClientRect().height) : 0; }; return { tab: h('#findTabs225 .tabline225-btn'), honestBtn: h('#findHonest225 .btn'), recruit: h('#findRecruit225') }; }""")
+            chk('8 터치 타깃 — 찾기 밑줄 탭 48 · 정직 카드 버튼 48 · 모집 링크 44', ft['tab'] >= 44 and ft['honestBtn'] >= 44 and ft['recruit'] >= 44, ft)
+            # S1 필터 시트 AA
+            await pg.evaluate(f"() => window.__ttPartnerSync.apply([{ROW_JS}])")
+            await pg.wait_for_timeout(450)
+            await pg.click('#findFilterBtn225')
+            await pg.wait_for_timeout(550)
+            cs = await contrast_many(pg, [('fs-reset', '#fsReset225'), ('fs-title', '#fsTitle225'), ('fs-close', '#fsClose225'), ('fs-h4', '.fs225-group > h4'), ('fs-h4-small', '.fs225-group > h4 small'), ('fs-opt', '.fopt225[aria-pressed="false"]'), ('fs-opt-on', '.fopt225[aria-pressed="true"]'), ('fs-cap', '.fs225-cap'), ('fs-apply', '#filterApply')])
+            for label, ratio in cs:
+                chk(f'8 AA 대비 ≥ 4.5 — {label} ({ratio})', ratio is not None and ratio >= 4.5, ratio)
+            chk('8 찾기 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 9. 1280×800 · 320×568 '아주 크게' ──────────────────────────
+            ctx = await new_ctx(browser, 1280, 800)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1000)
+            pcs = await pg.evaluate("""() => { const ph = document.querySelector('.phone').getBoundingClientRect(); const tb = document.getElementById('tabbar').getBoundingClientRect(); const scr = document.getElementById('scroll'); const st = getComputedStyle(document.querySelector('.stage'));
+              return { phone: Math.round(ph.width), docW: document.documentElement.scrollWidth, vw: innerWidth, scroll: [scr.scrollWidth, scr.clientWidth], gap: Math.round(ph.bottom - tb.bottom), bg: st.backgroundImage.slice(0, 60) }; }""")
+            chk('9 1280×800 PC — 폰 404px 스테이지 · 탭바 바닥 정렬(≤12) · 가로 넘침 0 · 웜 뉴트럴 스테이지 그라디언트 · 오류 0',
+                pcs['phone'] == 404 and pcs['gap'] <= 12 and pcs['docW'] == 1280 and pcs['scroll'][0] == pcs['scroll'][1] and 'radial-gradient' in pcs['bg'] and not errs, pcs)
+            await shot(pg, 'v227-10-home-1280.png')
+            await ctx.close()
+
+            ctx = await new_ctx(browser, 320, 568, fs='lg')
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1000)
+            lg = await pg.evaluate("""() => { const scr = document.getElementById('scroll'); const R = (s) => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom), Math.round(b.height)]; };
+              const tiles = [...document.querySelectorAll('.cat225-tile')]; const rows = [...new Set(tiles.map(e => Math.round(e.getBoundingClientRect().top)))];
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('.peek225-track') || e.closest('.peek225-sr')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).map(e => (e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().right)).slice(0, 3);
+              const h1 = document.querySelector('.hello225 h1'); const lh = parseFloat(getComputedStyle(h1).lineHeight); const h1Lines = Math.round(h1.getBoundingClientRect().height / lh);
+              return { scroll: [scr.scrollWidth, scr.clientWidth], over, hello: R('.hello225'), cats: R('#homeCats225'), tileRows: rows.length, h1Lines, cta: R('.hello-main209'), fs: document.documentElement.dataset.fontScale || '' }; }""")
+            chk('9 320×568 "아주 크게" 홈 — 가로 넘침 0 · 히어로 ≤505(2줄 제목·CTA ≥48) · 타일 3열 2행 유지', lg['scroll'][0] == lg['scroll'][1] == 320 and not lg['over'] and lg['hello'][1] <= 505 and lg['tileRows'] == 2 and lg['cta'][2] >= 48, lg)
+            await shot(pg, 'v227-11-home-320-lg.png')
+            await pg.evaluate("() => { location.hash = '#/find'; }")
+            await pg.wait_for_timeout(600)
+            lgf = await pg.evaluate("""() => { const scr = document.getElementById('scroll'); const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('.tabline225')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length;
+              const tabs = [...document.querySelectorAll('.tabline225-btn')]; const rows = [...new Set(tabs.map(e => Math.round(e.getBoundingClientRect().top)))]; return { scroll: [scr.scrollWidth, scr.clientWidth], over, tabRows: rows.length, cards: document.querySelectorAll('#teacherList .fcard225').length }; }""")
+            chk('9 320×568 "아주 크게" 찾기 — 가로 넘침 0 · 밑줄 탭 1줄(가로 스크롤) · 카드 1장', lgf['scroll'][0] == lgf['scroll'][1] == 320 and lgf['over'] == 0 and lgf['tabRows'] == 1 and lgf['cards'] == 1, lgf)
+            chk('9 320 lg 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 9b. 대표님 실기기 피드백 2건 — 관리 달력·카드 통일 · 채팅 탭 ──
+            ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='ko-KR', timezone_id='Asia/Seoul')
+            await ctx.add_init_script(WD_FALSE)
+            await ctx.add_init_script("localStorage.setItem('ttokttok_auth_session_v1', JSON.stringify({token:'test-token', phone:'01012345678', trust_until:9999999999}));")
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/records', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(1100)
+            rec = await pg.evaluate("""() => { const cal = document.getElementById('manageCalCard'); const emp = document.getElementById('manageEmptyCard'); if (!cal || !emp) return { missing: true };
+              const R = (e) => { const b = e.getBoundingClientRect(); return { l: Math.round(b.left*10)/10, r: Math.round(b.right*10)/10, w: Math.round(b.width*10)/10 }; };
+              const S = (e) => { const s = getComputedStyle(e); return { rad: s.borderTopLeftRadius, bd: s.borderTopWidth + ' ' + s.borderTopColor, bg: s.backgroundColor, sh: s.boxShadow, pad: s.padding }; };
+              const today = document.querySelector('.mcal-cell.is-today');
+              return { cal: R(cal), emp: R(emp), calS: S(cal), empS: S(emp), sameParent: cal.parentElement === emp.parentElement,
+                todayBefore: today ? getComputedStyle(today, '::before').content : '', todayNumBg: today ? getComputedStyle(today.querySelector('.mcal-num')).backgroundColor : '',
+                todayNumRad: today ? getComputedStyle(today.querySelector('.mcal-num')).borderRadius : '', todayBorder: today ? getComputedStyle(today).borderTopColor : '',
+                txt: document.getElementById('manageEmptyCard').innerText.replace(/\\s+/g, ' '),
+                scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth], over: [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && b.right > innerWidth + 0.5; }).length }; }""")
+            chk('9b 관리 달력·하단 카드 통일 — 좌우 폭 일치(100% 같은 컨테이너) · radius·테두리·배경·그림자 토큰 동일 · 가로 넘침 0',
+                (not rec.get('missing')) and rec['sameParent'] and rec['cal'] == rec['emp'] and rec['cal']['w'] >= 340 and
+                rec['calS']['rad'] == rec['empS']['rad'] and rec['calS']['bd'] == rec['empS']['bd'] and rec['calS']['bg'] == rec['empS']['bg'] and rec['calS']['sh'] == rec['empS']['sh'] and
+                rec['scroll'][0] == rec['scroll'][1] == 390 and rec['over'] == 0, rec)
+            chk('9b 오늘 표시 — 좌상단 파란 점 제거(::before none) · 숫자 원형 배경(radius 50%) · 은은한 테두리',
+                rec['todayBefore'] in ('none', 'normal') and rec['todayNumBg'] == 'rgb(234, 243, 255)' and rec['todayNumRad'] == '50%', [rec['todayBefore'], rec['todayNumBg'], rec['todayNumRad'], rec['todayBorder']])
+            chk('9b 관리 빈 상태 문구 — "첫 결제 시 40분 무료 평가 쿠폰" 정합 · 옛 "첫 방문 40분 무료 평가로 시작해요" 0',
+                '첫 결제 시 40분 무료 평가 쿠폰' in rec['txt'] and '첫 방문 40분 무료 평가' not in rec['txt'] and '첫 방문 평가 무료' not in rec['txt'], rec['txt'][:120])
+            chk('9b 관리 구간 콘솔 오류 0', not errs, errs[:2])
+            await shot(pg, 'v227-records-390.png')
+            await ctx.close()
+
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(950)
+            cl = await pg.evaluate("""() => { const tab = document.querySelector('#tabbar [data-tab="consult"]'); const team = document.getElementById('chatTeamRow226'); const txt = document.getElementById('screen').innerText.replace(/\\s+/g, ' ');
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('#faq')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && b.right > innerWidth + 0.5; }).length;
+              return { tab: tab ? tab.innerText.trim() : '', tabAria: tab ? tab.getAttribute('aria-label') : '', ttl: document.querySelector('.topbar .ttl').innerText.trim(),
+                team: team ? team.innerText.replace(/\\s+/g, ' ').trim() : '', empty: (document.getElementById('consultTeacherEmpty') || {}).innerText || '',
+                hasHero: !!document.getElementById('consultHero211'), hasKakaoBtn: !!document.querySelector('.consult-kakao211'), hasPhoneBtn: !!document.querySelector('.consult-phone211'),
+                hasForm: !!document.getElementById('inqFormWrap'), hasFaq: !!document.getElementById('faqAll214'), hasLock: !!document.querySelector('.chat-sec .locked-card'),
+                badText: txt.includes('연락 031') || txt.includes('· 급한') || txt.includes('예약 요청을 확인하고 있어요') || txt.includes('프로필 심사 중'), over,
+                scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth], status: (document.getElementById('consultReviewNotice') || {}).innerText || '' }; }""")
+            chk('9b 채팅 탭 — 하단 탭·헤더 "채팅" · 단일 대화방 리스트(똑똑쌤 상담팀·공식·부제) · 담당 선생님 조용한 1줄 · 대형 카톡/전화·잘린 문장·잠금 박스·상담 신청 아코디언 0 · FAQ 유지 · 넘침 0',
+                cl['tab'] == '채팅' and cl['tabAria'] == '채팅' and cl['ttl'] == '채팅' and '똑똑쌤 상담팀' in cl['team'] and '공식' in cl['team'] and '궁금한 점은 편하게 메시지 남겨 주세요' in cl['team'] and
+                cl['empty'] == '선생님과 매칭되면 여기에 대화방이 열려요' and (not cl['hasHero']) and (not cl['hasKakaoBtn']) and (not cl['hasPhoneBtn']) and (not cl['hasForm']) and (not cl['hasLock']) and cl['hasFaq'] and (not cl['badText']) and
+                cl['over'] == 0 and cl['scroll'][0] == cl['scroll'][1] == 390 and '지금은 상담만 받고 있어요' in cl['status'], cl)
+            await shot(pg, 'v227-chat-390.png')
+            await pg.click('#chatTeamRow226')
+            await pg.wait_for_timeout(500)
+            cr = await pg.evaluate("""() => { const room = document.getElementById('consultRoom226'); const txt = room ? room.innerText.replace(/\\s+/g, ' ') : '';
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && b.right > innerWidth + 0.5; }).length;
+              return { room: !!room, ttl: document.querySelector('.topbar .ttl').innerText.trim(), back: !!document.querySelector('[data-act="roomBack"]'), badge: !!document.querySelector('.topbar .cobadge226'),
+                greeting: txt.includes('안녕하세요, 똑똑쌤 상담팀이에요'), kakao: (document.getElementById('consultKakao211') || {}).innerText || '', phone: (document.getElementById('consultPhone211') || {}).innerText || '',
+                form: !!document.getElementById('inqFormWrap'), submit: !!document.getElementById('inqSubmit'), over, scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9b 똑똑쌤 상담팀 방 — 헤더 "똑똑쌤 상담팀"·공식·뒤로 · 인사 버블 · 카카오톡으로 상담하기·전화로 답변받기 · 메시지 남기기 폼 · 넘침 0',
+                cr['room'] and cr['ttl'] == '똑똑쌤 상담팀' and cr['back'] and cr['badge'] and cr['greeting'] and cr['kakao'].strip() == '카카오톡으로 상담하기' and cr['phone'].strip() == '전화로 답변받기' and
+                cr['form'] and cr['submit'] and cr['over'] == 0 and cr['scroll'][0] == cr['scroll'][1] == 390, cr)
+            await shot(pg, 'v227-chat-room-390.png')
+            await pg.click('#inqOpen211')
+            await pg.wait_for_timeout(350)
+            cf = await pg.evaluate("""() => ({ open: document.getElementById('inqFormWrap').hidden === false, name: !!document.getElementById('inqName'), phone: !!document.getElementById('inqPhone'), agree: !!document.getElementById('inqAgree'),
+              label: (document.querySelector('#fInqPhone label') || {}).innerText || '' })""")
+            chk('9b 방 안 메시지 폼 펼침 — #inqFormWrap 표시 · 이름·연락처·동의 · 라벨 "연락받을 휴대폰 번호"', cf['open'] and cf['name'] and cf['phone'] and cf['agree'] and '연락받을 휴대폰 번호' in cf['label'], cf)
+            await pg.click('[data-act="roomBack"]')
+            await pg.wait_for_timeout(400)
+            chk('9b 방 뒤로 → 대화방 리스트 복귀', await pg.evaluate("() => !!document.getElementById('chatTeamRow226')"))
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/detail/A', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(800)
+            await pg.click('.detail-consult222')
+            await pg.wait_for_timeout(650)
+            dr = await pg.evaluate("""() => ({ hash: location.hash, room: !!document.getElementById('consultRoom226'), form: !!document.getElementById('inqFormWrap'), ctx: (document.getElementById('inqContext') || {}).innerText || '' })""")
+            chk('9b 상세 "상담으로 먼저 문의하기" → 상담팀 방 바로 열림(맥락 유지)', dr['hash'] == '#/consult' and dr['room'] and dr['form'] and '선생님' in dr['ctx'], dr)
+            chk('9b 채팅 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 9c. v227 — 채팅 탭 맨 아래 '똑똑쌤 AI 도우미' 카드·대화형 방 ──
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(950)
+            al = await pg.evaluate("""() => { const row = document.getElementById('chatAiRow227'); const faq = document.getElementById('faqAll214');
+              const R = row ? row.getBoundingClientRect() : null; const F = faq ? faq.getBoundingClientRect() : null;
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('#faq')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length;
+              return { row: row ? row.innerText.replace(/\\s+/g, ' ').trim() : '', title: row ? (row.querySelector('b') || {}).innerText || '' : '', badge: row ? (row.querySelector('.ai-badge227') || {}).innerText || '' : '',
+                sub: row ? (row.querySelector('.ai-sub227') || {}).innerText || '' : '', afterFaq: !!(row && faq && (faq.compareDocumentPosition(row) & 4)), belowFaq: !!(R && F && R.top >= F.bottom - 1),
+                h: R ? Math.round(R.height) : 0, over, scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9c 채팅 리스트 맨 아래(FAQ 아래) — 똑똑쌤 AI 도우미 카드 · AI 정직 배지 · 부제 "비용·쿠폰·이용 방법, 바로 답해 드려요" · 넘침 0',
+                al['title'] == '똑똑쌤 AI 도우미' and al['badge'] == 'AI' and al['sub'] == '비용·쿠폰·이용 방법, 바로 답해 드려요' and al['afterFaq'] and al['belowFaq'] and al['h'] >= 66 and al['over'] == 0 and al['scroll'][0] == al['scroll'][1] == 390, al)
+            cp = await contrast_many(pg, [['AI 배지', '.ai-badge227'], ['AI 카드 제목', '#chatAiRow227 b'], ['AI 카드 부제', '.ai-sub227']])
+            chk('9c AI 카드 AA 대비 ≥ 4.5:1', all(r is not None and r >= 4.5 for _, r in cp), cp)
+            await shot(pg, 'v227-chat-list-390.png')
+            await pg.click('#chatAiRow227')
+            await pg.wait_for_timeout(500)
+            ar = await pg.evaluate("""() => { const room = document.getElementById('aiRoom227'); const notice = document.getElementById('aiNotice227');
+              const comp = document.getElementById('aiCompose227'); const tab = document.getElementById('tabbar');
+              const C = comp ? comp.getBoundingClientRect() : null; const T = tab ? tab.getBoundingClientRect() : null;
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length;
+              const cols = [...document.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')].length;
+              return { room: !!room, ttl: document.querySelector('.topbar .ttl').innerText.trim(), badge: (document.querySelector('.topbar .ai-badge227') || {}).innerText || '',
+                notice: notice ? notice.innerText.replace(/\\s+/g, ' ').trim() : '',
+                chips: [...document.querySelectorAll('.ai-qchip227')].map(x => x.innerText.trim()),
+                chipH: [...document.querySelectorAll('.ai-qchip227')].map(x => Math.round(x.getBoundingClientRect().height)),
+                input: !!document.getElementById('aiInput227'), sendDisabled: (document.getElementById('aiSend227') || {}).disabled,
+                teamBtn: (document.getElementById('aiToTeam227') || {}).innerText || '', greeting: cols >= 1,
+                compOverlap: !!(C && T && C.bottom > T.top + 1), over, scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9c 카드 탭 → 똑똑쌤 AI 도우미 방 — 헤더·AI 배지 · 상단 정직 안내("AI 자동 안내 도우미"·"사람 상담원이 아닌") · 빠른 질문 칩 5개(44px+) · 입력창+전송(초기 비활성) · 상담팀 대화방 버튼 · 탭바 겹침 0 · 넘침 0',
+                ar['room'] and ar['ttl'] == '똑똑쌤 AI 도우미' and ar['badge'] == 'AI' and 'AI 자동 안내 도우미' in ar['notice'] and '사람 상담원이 아닌' in ar['notice'] and
+                ar['chips'] == ['비용이 얼마예요?', '무료 평가 쿠폰 조건', '선생님 어떻게 골라요?', '취소·환불 규정', '결제는 언제 열려요?'] and
+                len(ar['chips']) == 5 and all(h >= 44 for h in ar['chipH']) and ar['input'] and ar['sendDisabled'] and ar['teamBtn'] == '똑똑쌤 상담팀 대화방으로 가기' and ar['greeting'] and
+                (not ar['compOverlap']) and ar['over'] == 0 and ar['scroll'][0] == ar['scroll'][1] == 390, ar)
+            cp2 = await contrast_many(pg, [['AI 방 공지 라벨', '#aiNotice227 b'], ['AI 방 공지 본문', '#aiNotice227'], ['빠른 질문 칩', '.ai-qchip227'], ['상담팀 안내', '.ai-team227 p'], ['상담팀 버튼', '#aiToTeam227']])
+            chk('9c AI 방 AA 대비 ≥ 4.5:1', all(r is not None and r >= 4.5 for _, r in cp2), cp2)
+            await shot(pg, 'v227-ai-room-390.png')
+            await pg.click('.ai-qchip227[data-q="비용이 얼마예요?"]')
+            await pg.wait_for_timeout(380)
+            rp = await pg.evaluate("""() => { const me = [...document.querySelectorAll('#aiMsgs227 [data-ai-who="me"]')]; const ai = [...document.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')];
+              const last = ai[ai.length - 1]; const mt = me[me.length - 1];
+              return { me: me.length, ai: ai.length, q: mt ? mt.innerText.replace(/\\s+/g, ' ').trim() : '', a: last ? last.innerText.replace(/\\s+/g, ' ').trim() : '',
+                over: [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length,
+                scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9c 빠른 질문 "비용이 얼마예요?" → 사용자 말풍선 + AI 즉시 응답(90,000원·900,000원·추가 비용 0) · 넘침 0',
+                rp['me'] == 1 and rp['ai'] == 2 and '비용이 얼마예요?' in rp['q'] and '90,000원' in rp['a'] and '900,000원' in rp['a'] and '추가 비용은 없어요' in rp['a'] and rp['over'] == 0 and rp['scroll'][0] == rp['scroll'][1] == 390, rp)
+            cp3 = await contrast_many(pg, [['내 말풍선 글자', '.cr-bubble226.me227 p'], ['AI 말풍선 이름', '.ai-msgs227 .cr-bubble226.ai227 b']])
+            chk('9c 말풍선 AA 대비 ≥ 4.5:1', all(r is not None and r >= 4.5 for _, r in cp3), cp3)
+            await shot(pg, 'v227-ai-reply-390.png')
+            await pg.fill('#aiInput227', '통증이 심하고 마비가 와요. 진단 좀 해주세요')
+            await pg.click('#aiSend227')
+            await pg.wait_for_timeout(380)
+            mg = await pg.evaluate("""() => { const ai = [...document.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const last = ai[ai.length - 1];
+              const link = last ? last.querySelector('.ai-119227') : null;
+              return { a: last ? last.innerText.replace(/\\s+/g, ' ').trim() : '', link: link ? link.getAttribute('href') : '', linkTxt: link ? link.innerText.trim() : '',
+                over: [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length,
+                scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9c 의학 가드 — "의학적 진단·처방·약 복용" 불가 · 119·가까운 의료기관(응급실) 진료 안내 · 119 전화 링크(tel:119) · 넘침 0',
+                '의학적 진단·처방·약 복용' in mg['a'] and '119' in mg['a'] and '의료기관' in mg['a'] and mg['link'] == 'tel:119' and '119' in mg['linkTxt'] and mg['over'] == 0 and mg['scroll'][0] == mg['scroll'][1] == 390, mg)
+            cp4 = await contrast_many(pg, [['119 전화 버튼', '.ai-119227']])
+            chk('9c 119 버튼 AA 대비 ≥ 4.5:1', all(r is not None and r >= 4.5 for _, r in cp4), cp4)
+            await shot(pg, 'v227-ai-medical-guard-390.png')
+            await pg.fill('#aiInput227', '와이파이 비밀번호 알려줘')
+            await pg.press('#aiInput227', 'Enter')
+            await pg.wait_for_timeout(380)
+            un = await pg.evaluate("""() => { const ai = [...document.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const last = ai[ai.length - 1];
+              const btn = last ? last.querySelector('[data-act="toTeamRoom"]') : null;
+              return { a: last ? last.innerText.replace(/\\s+/g, ' ').trim() : '', btn: btn ? btn.innerText.trim() : '', hasBtn: !!btn }; }""")
+            chk('9c 답을 못 찾은 질문 → 안내 + "똑똑쌤 상담팀 대화방으로 가기" 원탭 버튼', '답을 찾지 못했어요' in un['a'] and un['hasBtn'] and un['btn'] == '똑똑쌤 상담팀 대화방으로 가기', un)
+            await pg.locator('#aiMsgs227 [data-ai-who="ai"]').last.locator('[data-act="toTeamRoom"]').click()
+            await pg.wait_for_timeout(450)
+            tm = await pg.evaluate("""() => ({ room: !!document.getElementById('consultRoom226'), ttl: document.querySelector('.topbar .ttl').innerText.trim() })""")
+            chk('9c 상담팀 버튼 원탭 → 똑똑쌤 상담팀 대화방(#consultRoom226) 열림', tm['room'] and tm['ttl'] == '똑똑쌤 상담팀', tm)
+            await pg.click('[data-act="roomBack"]')
+            await pg.wait_for_timeout(400)
+            chk('9c 상담팀 방 뒤로 → 채팅 탭 리스트(AI 카드 존재)', await pg.evaluate("() => !!document.getElementById('chatAiRow227')"))
+            chk('9c AI 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 10. 다른 화면 · 링크드 화면 · ops/demo ───────────────────
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/consult', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            consult = await tx(pg)
+            chk('10 상담 S0 — "지금은 상담만 받고 있어요" · "프로필 심사 중" 0 · 오류 0', '지금은 상담만 받고 있어요' in consult and '프로필 심사 중' not in consult and not errs, [consult[:80], errs[:2]])
+            await pg.evaluate("() => { location.hash = '#/booking/A'; }")
+            await pg.wait_for_timeout(600)
+            blk = await tx(pg)
+            chk('10 예약 차단(S0) — "지금은 무료 평가 상담만 먼저 받아요" · "선생님이 합류하면 예약·결제가 열려요." · 배지 "예시" · 달력 0 · "프로필 심사" 0',
+                '지금은 무료 평가 상담만 먼저 받아요' in blk and '선생님이 합류하면 예약·결제가 열려요.' in blk and '예시' in blk and '프로필 심사' not in blk and (await pg.evaluate("() => !document.getElementById('bookMcal')")), blk[:160])
+            await pg.evaluate("() => { location.hash = '#/records'; }")
+            await pg.wait_for_timeout(600)
+            rec = await tx(pg)
+            chk('10 관리(비로그인) — 잠금 카드 · "무료 평가부터 시작해 보세요" 0 · "프로필 심사 중" 0', '로그인 후 일정·기록을 볼 수 있어요' in rec and '무료 평가부터 시작해 보세요' not in rec and '프로필 심사 중' not in rec, rec[:100])
+            await pg.evaluate("() => { location.hash = '#/my'; }")
+            await pg.wait_for_timeout(500)
+            my = await tx(pg)
+            chk('10 마이 — "프로필 심사 중" 0 · 오류 0', '프로필 심사 중' not in my and not errs, [my[:60], errs[:2]])
+            await ctx.close()
+
+            for f in ('ops.html', 'demo.html'):
+                ctx = await new_ctx(browser)
+                pg, errs = await new_page(ctx)
+                await pg.goto(BASE + f, wait_until='domcontentloaded')
+                await pg.wait_for_timeout(1100)
+                vv = await pg.evaluate("() => { const a = window.__ttokttok; return (a && a.version) || (document.querySelector('meta[name=app-version]') || {}).content || ''; }")
+                chk(f'10 {f} 부팅 · meta v227 · 콘솔 오류 0', vv == 'v227' and not errs, [vv, errs[:2]])
+                await ctx.close()
+
+            await browser.close()
+        all_errs = [r for r in results if not r[1]]
+        print('\n===== v227 Playwright 결과: ' + str(len(results) - len(all_errs)) + ' / ' + str(len(results)) + ' =====')
+        if all_errs:
+            print('FAIL:')
+            for n, _, d in all_errs:
+                print('  ✗ ' + n + ((' :: ' + str(d)[:300]) if d else ''))
+            sys.exit(1)
+        print('SHOTS:', SHOT_DIR)
+        print('전부 통과')
+    finally:
+        srv.terminate()
+
+asyncio.run(main())

@@ -3,6 +3,7 @@ import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
+import { AI_QUICK, AI_GREETING, AI_NOTICE_LEAD, AI_NOTICE_BODY, AI_TEAM_BTN, aiReply } from '../ai-helper.js';
 
 export const title = '채팅 — 똑똑쌤';
 const RM = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -15,6 +16,19 @@ const clean197 = (v, n) => String(v == null ? '' : v).replace(/[<>]/g, '').repla
 const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
 const faqTokens = (q) => String(q == null ? '' : q).trim().split(/\s+/).map(normFaq).filter(Boolean);
 const faqMatches = (f, tokens) => { const hay = normFaq(`${f.q} ${f.a}`); return tokens.every((t) => hay.includes(t)); };
+
+/* v227 — 똑똑쌤 AI 도우미 방: 말풍선 1개(사용자=오른쪽 파란 버블, AI=왼쪽 스파크 아바타) */
+function aiBubble227(m) {
+  if (!m) return '';
+  if (m.who === 'me') {
+    return `<div class="cr-msg226 me227" data-ai-who="me"><div class="cr-bubble226 me227"><p>${escA(m.text)}</p></div></div>`;
+  }
+  return `<div class="cr-msg226 ai227" data-ai-who="ai"><span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 18, stroke: 2 })}</span>`
+    + `<div class="cr-bubble226 ai227"><b>AI 자동 안내 도우미</b><p>${escA(m.text)}</p>`
+    + (m.medical ? `<a class="btn ai-119227" href="tel:119">${icon('phone', { size: 16, stroke: 2 })}119에 전화하기</a>` : '')
+    + (m.toTeam ? `<button class="btn line ai-tobubble227" type="button" data-act="toTeamRoom">${icon('chat', { size: 16, stroke: 2 })}${escA(AI_TEAM_BTN)}</button>` : '')
+    + '</div></div>';
+}
 
 const fmtPhone = (raw) => {
   const d = digits(raw).slice(0, 11);
@@ -223,11 +237,14 @@ export function html(ctx) {
       </div>
     </div>`;
 
-  /* v226 — 상담 탭 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형) */
+  /* v226 — 상담 탭 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형)
+     v227 — 채팅 탭 맨 아래 '똑똑쌤 AI 도우미' 카드 + 대화형 AI 방(클라이언트 자동 안내) */
   const supplySt = supplyState();
   const statusLine = supplySt === SUPPLY_STATE.S0 ? '지금은 상담만 받고 있어요'
     : (supplySt === SUPPLY_STATE.S1 ? '예약 전 궁금한 점을 먼저 물어보세요' : '');
   const inRoom = c.room === 'team';
+  const aiRoom = c.room === 'ai';
+  const aiHistory = (Array.isArray(c.aiMsgs) ? c.aiMsgs : []).map(aiBubble227).join('');
 
   const faqBlock = `
     <div class="sec" id="faq">
@@ -247,6 +264,37 @@ export function html(ctx) {
         </div>
       </details>
     </div>`;
+
+  if (aiRoom) {
+    return `
+  <div class="topbar">
+    <button class="iconbtn" type="button" data-act="roomBack" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+    <span class="ttl">똑똑쌤 AI 도우미</span>
+    <span class="cobadge226 ai-badge227">AI</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="toTeamRoom" aria-label="똑똑쌤 상담팀 대화방 열기">${icon('chat', { size: 22, stroke: 2 })}</button>
+  </div>
+  <div class="chatroom226 airoom227" id="aiRoom227">
+    <div class="chat-notice" id="aiNotice227" role="note"><b>${AI_NOTICE_LEAD}</b> ${AI_NOTICE_BODY}</div>
+    <p class="cr-day226">오늘</p>
+    <div class="ai-msgs227" id="aiMsgs227" aria-live="polite">
+      ${aiBubble227({ who: 'ai', text: AI_GREETING })}
+      ${aiHistory}
+    </div>
+    <div class="ai-quick227" id="aiQuick227" role="group" aria-label="빠른 질문">
+      ${AI_QUICK.map((q) => `<button class="ai-qchip227" type="button" data-act="aiAsk" data-q="${escA(q)}">${escA(q)}</button>`).join('')}
+    </div>
+    <div class="ai-team227" id="aiTeam227">
+      <p>실제 예약·환불·개인 문의는 똑똑쌤 상담팀이 도와드려요.</p>
+      <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('chat', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
+    </div>
+    <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
+    <div class="ai-compose227" id="aiCompose227">
+      <input id="aiInput227" type="text" placeholder="궁금한 점을 입력해 주세요" aria-label="질문 입력" autocomplete="off" maxlength="200">
+      <button class="send ai-send227" type="button" data-act="aiSend" id="aiSend227" aria-label="보내기" disabled>${icon('send', { size: 21, stroke: 2 })}</button>
+    </div>
+  </div>`;
+  }
 
   if (inRoom) {
     return `
@@ -300,6 +348,16 @@ export function html(ctx) {
     <p class="chatsec226">담당 선생님</p>
     ${ctx.chatOpen() ? `<div class="chatlist226 chatlist226--teacher">${chatBlock}</div>` : '<p class="chat-empty226" id="consultTeacherEmpty">선생님과 매칭되면 여기에 대화방이 열려요</p>'}
     ${faqBlock}
+    <div class="chatlist226 chatlist226--ai227" id="chatAiWrap227">
+      <button class="chatrow226 chatrow226--ai227" type="button" data-act="openAiRoom" id="chatAiRow227" aria-label="똑똑쌤 AI 도우미 대화방 열기">
+        <span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 22, stroke: 2 })}</span>
+        <span class="cr226-body">
+          <span class="cr226-top"><b>똑똑쌤 AI 도우미</b><span class="cobadge226 ai-badge227">AI</span></span>
+          <span class="cr226-sub ai-sub227">비용·쿠폰·이용 방법, 바로 답해 드려요</span>
+        </span>
+        <span class="cr226-chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
+      </button>
+    </div>
   </div>`;
 }
 
@@ -499,14 +557,49 @@ export function mount(el, ctx) {
     return ok;
   };
 
+  const setRoom227 = (room) => { c.room = room; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} };
+  /* v227 — AI 도우미 방: 클라이언트 즉시 응답(서버 호출 없음) · 말풍선만 덧붙여 스크롤·입력 포커스 유지 */
+  let aiSubmit227 = () => {};
+  if (c.room === 'ai') {
+    const aiInput = el.querySelector('#aiInput227');
+    const aiSendBtn = el.querySelector('#aiSend227');
+    const aiMsgsEl = el.querySelector('#aiMsgs227');
+    const syncAi227 = () => { if (aiSendBtn) aiSendBtn.disabled = !(aiInput && aiInput.value.trim()); };
+    const scrollAi227 = () => { requestAnimationFrame(() => { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }); };
+    aiSubmit227 = (raw) => {
+      const q = String(raw == null ? '' : raw).trim().slice(0, 200);
+      if (!q || !aiMsgsEl) return;
+      const reply = aiReply(q);
+      const items = [{ who: 'me', text: q }, { who: 'ai', text: reply.text, medical: !!reply.medical, toTeam: !!reply.toTeam }];
+      if (!Array.isArray(c.aiMsgs)) c.aiMsgs = [];
+      items.forEach((m) => c.aiMsgs.push(m));
+      if (c.aiMsgs.length > 30) c.aiMsgs = c.aiMsgs.slice(c.aiMsgs.length - 30);
+      ctx.save();
+      aiMsgsEl.insertAdjacentHTML('beforeend', items.map(aiBubble227).join(''));
+      if (aiInput) aiInput.value = '';
+      syncAi227();
+      scrollAi227();
+    };
+    if (aiInput) {
+      aiInput.addEventListener('input', syncAi227);
+      aiInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); aiSubmit227(aiInput.value); }
+      });
+    }
+    syncAi227();
+  }
+
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (b) {
       const a = b.dataset.act;
       if (a === 'noti') ctx.sheets.openNotifs(ctx);
       else if (a === 'openchat') ctx.go('chat', { push: true });
-      else if (a === 'openTeamRoom') { c.room = 'team'; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} }
-      else if (a === 'roomBack') { c.room = ''; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} }
+      else if (a === 'openTeamRoom' || a === 'toTeamRoom') setRoom227('team');
+      else if (a === 'openAiRoom') setRoom227('ai');
+      else if (a === 'roomBack') setRoom227('');
+      else if (a === 'aiAsk') aiSubmit227(b.dataset.q || '');
+      else if (a === 'aiSend') { const aiIn = el.querySelector('#aiInput227'); if (aiIn) aiSubmit227(aiIn.value); }
       /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
