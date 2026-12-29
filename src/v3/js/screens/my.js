@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, FAQ, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
+import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
 import { loadReviews } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
@@ -47,12 +47,11 @@ export function html(ctx) {
     ? [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ')
     : lockWord;
 
-  /* v227 — 홈에서 이동해 온 '더 알아보기'(자가 측정·이용 과정·후기) + '자주 묻는 질문·병원 통원 비교' */
+  /* v227 — 홈에서 이동해 온 '더 알아보기'(자가 측정·이용 과정·후기) + '병원 통원 비교'
+     v229 — UX-03: 마이의 중복 FAQ 6개는 제거하고 정본(채팅 탭 검색 가능 FAQ 13개)으로 가는 행 1개로 통합 */
   const moreOpen227 = ctx.state._myMoreOpen227 === 'more';
   const bookable227 = ctx.hasBookable();
   const reviews227 = ctx.serverReviews().slice(0, 3);
-  const homeFaqs227 = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
-    .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
 
   const nextCard = has
     ? `<div class="next-card">
@@ -139,7 +138,7 @@ export function html(ctx) {
         <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
           ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
         </span>
-        ${cur !== 'sm' ? '<button class="fs-reset" type="button" data-fs="sm" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
+        ${cur !== 'md' ? '<button class="fs-reset" type="button" data-fs="md" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
       </div>
       <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
@@ -229,13 +228,15 @@ export function html(ctx) {
     </div>
 
     <div class="sec" id="homeFaqCompareWrap225">
+      <!-- v229 — UX-03: FAQ 정본은 채팅 탭(검색 가능 13개) 하나. 마이에는 바로 가는 행 1개만 둔다 -->
+      <button class="my-faq-row229" id="myFaqRow229" type="button" data-act="gofaq" aria-label="자주 묻는 질문 13개 — 채팅 탭에서 검색해서 찾아보기">
+        <span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>
+        <span class="mfr-t229"><b>자주 묻는 질문 13개</b><small>가격·환불·이용 방법 · 채팅 탭에서 검색해 보세요</small></span>
+        <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
+      </button>
       <details class="home-more214 home-more220 faq-compare225" id="homeFaqCompare225">
-        <summary><span><b>자주 묻는 질문 6개 · 병원 통원 비교</b><small>가격·환불·이용 방법</small></span><em>펼치기 +</em></summary>
+        <summary><span><b>병원 통원과 비교해 보기</b><small>가격·시간·이동</small></span><em>펼치기 +</em></summary>
         <div class="faq-compare-body225">
-          <div class="home-faq" id="homeFaqMore214">
-            ${homeFaqs227.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-          </div>
-          <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
           <div class="cmp-card" id="homeCompare214">
             <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
             ${COMPARE_ROWS.map((r2) => `<div class="cmp-row"><span>${r2[0]}</span><span>${r2[1]}</span><span class="us">${r2[2]}</span></div>`).join('')}
@@ -253,7 +254,7 @@ export function mount(host, ctx) {
     if (fsBtn) {
       const v = ctx.setFontScale(fsBtn.dataset.fs);
       host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
-      const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[0]).label;
+      const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[1]).label;
       /* v206 — 토스트를 짧게: 아주 크게에서 로그인·상담 버튼을 가리지 않고 한 줄에 들어오게 */
       const josa = (label.charCodeAt(label.length - 1) - 0xAC00) % 28 ? '으로' : '로';
       ctx.toast(`글자 크기를 '${label}'${josa} 바꿨어요`);

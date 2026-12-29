@@ -120,10 +120,11 @@ function requestRender() {
 /* ---------- 글자 크기 (루트 폰트 스케일) ---------- */
 function currentFontScale() {
   const v = document.documentElement.getAttribute('data-font-scale');
-  return FONT_VALUES.includes(v) ? v : 'sm';
+  /* v229 — UX-05: 신규 방문 기본 글자 크기를 md 로 상향(저장된 값은 그대로 쓴다) */
+  return FONT_VALUES.includes(v) ? v : 'md';
 }
 function applyFontScale(v) {
-  const val = FONT_VALUES.includes(v) ? v : 'sm';
+  const val = FONT_VALUES.includes(v) ? v : 'md';
   document.documentElement.setAttribute('data-font-scale', val);
   try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
   /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다 */
@@ -468,6 +469,72 @@ function syncStageSteps(name) {
     if (on) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
   });
 }
+/* v229 — D-04/UX-10: 데스크톱 좌측 패널 — 모든 화면에 같던 고정 카피를 지금 화면에 맞는 간결하고 정직한 안내로 바꾼다 */
+const STAGE_COPY_229 = {
+  home: {
+    eyebrow: '집으로 오는 재활',
+    title: '병원 밖에서도,<br><em>재활은</em> 계속되니까요',
+    lead: '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.',
+    points: ['면허·경력 확인 후 공개', '지금은 상담과 오픈 알림만 받아요', '방문 24시간 전 100% 환불'],
+  },
+  find: {
+    eyebrow: '선생님 찾기',
+    title: '분야와 지역으로<br><em>선생님</em>을 찾아보세요',
+    lead: '확인된 선생님이 합류하면 여기에서 바로 보여 드려요.',
+    points: ['분야 6가지 · 지역 선택', '확인 전에는 예시 프로필만 보여요', '맞는 분야가 없으면 소식 받기'],
+  },
+  detail: {
+    eyebrow: '선생님 소개',
+    title: '경력과 분야를<br><em>살펴보세요</em>',
+    lead: '면허·경력 확인 정보와 방문 가능한 지역·요일을 볼 수 있어요.',
+    points: ['공개 가격 그대로', '확인 전에는 예시 프로필', '합류하면 예약이 열려요'],
+  },
+  booking: {
+    eyebrow: '예약',
+    title: '예약 전에<br><em>내용</em>을 확인하세요',
+    lead: '일정·주소·이용권을 확인하고 요청하면 상담팀이 이어서 도와드려요.',
+    points: ['방문 24시간 전 100% 환불', '첫 방문 평가 무료', '결제 전에 최종 금액 확인'],
+  },
+  done: {
+    eyebrow: '예약 요청 완료',
+    title: '예약 요청을<br><em>남겼어요</em>',
+    lead: '상담팀이 확인한 뒤 남겨주신 번호로 연락드려요.',
+    points: ['확정 전까지 일정 변경 가능', '방문 24시간 전 100% 환불'],
+  },
+  records: {
+    eyebrow: '관리',
+    title: '방문 일정과<br><em>재활 기록</em>을 한곳에',
+    lead: '예약된 방문·지난 기록·자가 측정을 날짜별로 확인하세요.',
+    points: ['다음 방문과 일정 변경', '방문 기록·운동 일지', '가족과 기록 공유'],
+  },
+  consult: {
+    eyebrow: '채팅',
+    title: '궁금한 점은<br><em>채팅</em>으로 편하게',
+    lead: '똑똑쌤 상담팀과 AI 도우미가 비용·이용 방법을 안내해요.',
+    points: ['자주 묻는 질문 13개 검색', '예약·환불은 상담팀이 답해요', '긴급 상황은 119로 연락'],
+  },
+  chat: {
+    eyebrow: '채팅',
+    title: '담당 선생님과<br><em>대화</em>를 이어가세요',
+    lead: '예약이 확정되면 담당 선생님과 이 대화방에서 이야기할 수 있어요.',
+    points: ['방문 전 궁금한 점 질문', '일정 변경은 관리 탭에서'],
+  },
+  my: {
+    eyebrow: '마이',
+    title: '내 재활과<br><em>설정</em>을 관리해요',
+    lead: '예약·이용권·기록과 글자 크기 같은 설정을 여기에서 바꿀 수 있어요.',
+    points: ['내 정보·주소 관리', '글자 크기 설정', '공지·약관·사업자 정보'],
+  },
+};
+function syncStageCopy(name) {
+  const copy = STAGE_COPY_229[name] || STAGE_COPY_229.home;
+  const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  set('stageEyebrow', copy.eyebrow);
+  set('stageTitle', copy.title);
+  set('stageLead', copy.lead);
+  const ul = document.getElementById('stagePoints');
+  if (ul) ul.innerHTML = copy.points.map((p) => `<li>${p}</li>`).join('');
+}
 function syncTabbar(name) {
   const activeTab = TAB_OF[name];
   const ti = TABS.indexOf(activeTab);
@@ -490,6 +557,49 @@ function parseHash() {
   /* v214 — 맥락 없는 #/booking 딥링크는 '파트너 선생님 A' 기본값을 만들지 않고 선생님 목록으로 돌려보낸다 */
   if (name === 'booking' && !param) { name = 'find'; param = null; }
   return { name, param, sub: parts[2] ? decodeURIComponent(parts[2]) : null };
+}
+
+/* v229 — UX-10: 데스크톱 가로 스크롤(분야 탭·캐러셀·칩 줄) 휠→가로 스크롤 변환 + 넘침 힌트 상태 */
+const HSCROLL_SEL_229 = '.tabline225, .peek225-track, .chips, .fchips223, .hscroll, .chat-quick, .sl-dates';
+function scanHScroll229() {
+  try {
+    document.querySelectorAll(HSCROLL_SEL_229).forEach((el) => {
+      if (!el.dataset.hsBound229) {
+        el.dataset.hsBound229 = '1';
+        el.addEventListener('scroll', () => paintHScroll229(el), { passive: true });
+        if (typeof ResizeObserver !== 'undefined') { try { new ResizeObserver(() => paintHScroll229(el)).observe(el); } catch (_) {} }
+      }
+      paintHScroll229(el);
+    });
+  } catch (_) {}
+}
+function paintHScroll229(el) {
+  const max = el.scrollWidth - el.clientWidth;
+  const more = max > 2;
+  el.classList.toggle('hs-over229', more);
+  el.classList.toggle('hs-left229', more && el.scrollLeft > 2);
+  el.classList.toggle('hs-right229', more && el.scrollLeft < max - 2);
+}
+try { if (typeof window !== 'undefined') window.__ttScanHScroll229 = scanHScroll229; } catch (_) {}
+function bindWheel229() {
+  if (typeof document === 'undefined') return;
+  document.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return;
+    const el = e.target && e.target.closest ? e.target.closest(HSCROLL_SEL_229) : null;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 1) return;
+    /* 가로 휠은 브라우저 기본(가로 스크롤)에 맡기고, 세로 휠만 가로 스크롤로 바꾼다 */
+    if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? el.clientWidth : 1);
+    const dy = e.deltaY * unit;
+    if (!dy) return;
+    const next = Math.max(0, Math.min(max, el.scrollLeft + dy));
+    if (Math.abs(next - el.scrollLeft) < 0.5) return;
+    e.preventDefault();
+    el.scrollLeft = next;
+    paintHScroll229(el);
+  }, { passive: false });
 }
 
 function render() {
@@ -636,6 +746,7 @@ function render() {
   syncTabbar(name);
 
   syncStageSteps(name);
+  syncStageCopy(name);
 
   document.title = mod.title || '똑똑쌤';
 
@@ -670,6 +781,7 @@ function render() {
 
   currentRoute = param ? `${name}/${param}` : name;
   mod.mount?.(host, ctx, param);
+  requestAnimationFrame(scanHScroll229);
 
   if (pendingAnchor) {
     const anchor = pendingAnchor;
@@ -714,6 +826,11 @@ document.getElementById('stageSteps')?.addEventListener('click', (e) => {
   if (step === 'booking') ctx.bookOrConsult('eval');
   else if (['home', 'find', 'records', 'consult', 'my'].includes(step)) ctx.go(step);
 });
+
+/* v229 — UX-10: 가로 스크롤 영역 마우스 휠 지원 + 넘침 힌트 */
+bindWheel229();
+window.addEventListener('load', () => { setTimeout(scanHScroll229, 60); setTimeout(scanHScroll229, 700); });
+scanHScroll229();
 
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown', (e) => {
@@ -981,7 +1098,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v228',
+  version: 'v229',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

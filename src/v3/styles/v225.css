@@ -21,7 +21,7 @@
   --shadow-card225: 0 1px 2px rgba(20, 33, 61, .04), 0 10px 24px -18px rgba(20, 33, 61, .16);
   --shadow-raise225: 0 2px 4px rgba(20, 33, 61, .05), 0 18px 40px -24px rgba(20, 33, 61, .24);
   --shadow-sheet225: 0 -18px 48px -20px rgba(15, 31, 61, .32);
-  --fw-display225: 800;
+  --fw-display225: 700; /* v229 D-05 — 800 제거 · 700 별칭 */
   --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms;
   --ease-out225: cubic-bezier(.22, 1, .36, 1);
 }

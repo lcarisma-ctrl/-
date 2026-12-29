@@ -932,10 +932,10 @@ export const EXERCISE_CHECKS = ['앉은 자세에서 일어서기 10회 × 3세�
 // 보통 진료 과목·검색 추천어 (C2 · v191 젊은 정형외과 수요 단어 포함)
 export const SEARCH_SUGGEST = ['회전근개', '무릎수술', '허리디스크', '어깨', '무릎', '뇌졸중', '보행'];
 
-// 글자 크기 3단 (루트 폰트 스케일)
+// 글자 크기 3단 (루트 폰트 스케일) — v229: 기본을 md 로 올려 sm 은 '작게' 옵션, md 가 '기본'
 export const FONT_SCALES = [
-  { id: 'sm', label: '기본' },
-  { id: 'md', label: '크게' },
+  { id: 'sm', label: '작게' },
+  { id: 'md', label: '기본' },
   { id: 'lg', label: '아주 크게' },
 ];
 

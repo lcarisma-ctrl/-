@@ -13,6 +13,8 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
 function gateShowing(ctx) {
   try {
     if (document.documentElement.classList.contains('gate-open')) return true;
+    /* v229 — gate-skip(첫 페인트부터 게이트 숨김)이면 maybeShowGate 전 첫 렌더에서도 게이트가 없는 것으로 본다 */
+    if (document.documentElement.classList.contains('gate-skip')) return false;
     const g = document.getElementById('entryGate');
     if (g && !g.hidden) return true;
     if (ctx && ctx.user && ctx.user().loggedIn) return false;
@@ -100,7 +102,8 @@ export function html(ctx) {
 
   return `
   <div class="home-head">
-    <p class="logo">똑똑<i>쌤</i></p>
+    <!-- v229 — D-03: 로고 락업 1종 — 네이비 집 마크 + 똑똑쌤(끝글자 블루) 워드마크 (데스크톱 stage__brand·로그인 시트와 같은 조합) -->
+    <p class="logo brand-lockup229"><img class="bl-mark229" src="assets/logo-180.png" alt="" width="24" height="24" decoding="async"><span>똑똑<em>쌤</em></span></p>
     <div class="spacer"></div>
     <button class="loc-pill" id="locPill" type="button" data-act="region" aria-label="방문 지역 선택">
       ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}

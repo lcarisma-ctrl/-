@@ -27,6 +27,9 @@ function reduceMotion() {
 function isBot() { try { return !!navigator.webdriver; } catch (_) { return false; } }
 
 /* ---------- 1) 인트로 (v158 runIntro 이식) ---------- */
+/* v229 — head 인라인 스크립트가 첫 페인트 전에 인트로를 켜고(window.__ttIntroAt229) 게이트는 그 아래에 이미 그려 둔다.
+   여기서는 그 시각부터 남은 시간만 재고, 끝나면 페이드 뒤 onDone(게이트 상태 확정)을 부른다. */
+export const INTRO_MS = 2100;
 export function runIntro(onDone) {
   const el = document.getElementById('intro');
   if (!el) return false;
@@ -34,10 +37,16 @@ export function runIntro(onDone) {
   const off = qs('intro') === '0';
   let seen = false;
   try { seen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (_) {}
-  if (!force && (off || reduceMotion() || isBot() || seen)) return false;
-  if (reduceMotion()) return false;
-  try { el.hidden = false; el.classList.remove('is-done'); } catch (_) { return false; }
-  try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (_) {}
+  const preAt = Number(window.__ttIntroAt229 || 0);
+  if (preAt) {
+    if (!force && (off || reduceMotion() || isBot())) return false;
+  } else if (!force && (off || reduceMotion() || isBot() || seen)) return false;
+  if (!preAt) {
+    try { el.hidden = false; el.classList.remove('is-done'); } catch (_) { return false; }
+    try { document.documentElement.classList.add('intro-on'); } catch (_) {}
+    try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (_) {}
+    try { window.__ttIntroAt229 = Date.now(); } catch (_) {}
+  }
   let done = false;
   let timer = null;
   const finish = () => {
@@ -46,15 +55,20 @@ export function runIntro(onDone) {
     if (timer) { clearTimeout(timer); timer = null; }
     el.classList.add('is-done');
     /* v198 — 스플래시 페이드가 끝나고 완전히 사라진 뒤에 시작 게이트를 연다(스플래시·게이트 겹침 방지) */
-    setTimeout(() => { try { el.hidden = true; } catch (_) {} try { if (typeof onDone === 'function') onDone(); } catch (_) {} }, 340);
+    setTimeout(() => {
+      try { el.hidden = true; } catch (_) {}
+      try { document.documentElement.classList.remove('intro-on'); } catch (_) {}
+      try { if (typeof onDone === 'function') onDone(); } catch (_) {}
+    }, 340);
   };
-  timer = setTimeout(finish, 2100);
+  const at = Number(window.__ttIntroAt229) || Date.now();
+  timer = setTimeout(finish, Math.max(0, INTRO_MS - (Date.now() - at)));
   try {
     document.addEventListener('pointerdown', finish, { once: true, passive: true });
     document.addEventListener('keydown', finish, { once: true });
     document.addEventListener('wheel', finish, { once: true, passive: true });
   } catch (_) {}
-  try { window.__ttokttokIntro161 = { at: Date.now(), duration: 2100 }; } catch (_) {}
+  try { window.__ttokttokIntro161 = { at, duration: INTRO_MS }; } catch (_) {}
   return true;
 }
 
@@ -75,11 +89,8 @@ function setBgInert(on) {
 export function showGate() {
   const el = document.getElementById('entryGate');
   if (!el) return;
-  /* v226 — 게이트가 실제로 열릴 때만 gate-house.png 를 내려받는다(gate=0 이면 요청 0) */
-  try {
-    const gh = el.querySelector('.gate-house');
-    if (gh && gh.getAttribute('data-src')) { gh.setAttribute('src', gh.getAttribute('data-src')); gh.removeAttribute('data-src'); }
-  } catch (_) {}
+  /* v229 — head 가 첫 페인트 전에 gate-skip 을 걸었을 수 있으니 걷어낸다 */
+  try { document.documentElement.classList.remove('gate-skip'); } catch (_) {}
   el.hidden = false;
   document.documentElement.classList.add('gate-open');
   setBgInert(true);
@@ -95,13 +106,18 @@ export function hideGate(markSkipped) {
   const el = document.getElementById('entryGate');
   if (el) el.hidden = true;
   document.documentElement.classList.remove('gate-open');
+  try { document.documentElement.classList.add('gate-skip'); } catch (_) {}
   setBgInert(false);
   if (markSkipped) { try { sessionStorage.setItem(GATE_KEY, '1'); } catch (_) {} }
   try { window.__ttokttokGate161 = { open: false }; } catch (_) {}
 }
 export function maybeShowGate(ctx) {
-  if (ctx.user().loggedIn) return false;
-  if (gateSkipped()) return false;
+  if (ctx.user().loggedIn || gateSkipped()) {
+    const el = document.getElementById('entryGate');
+    if (el) el.hidden = true;
+    try { document.documentElement.classList.add('gate-skip'); } catch (_) {}
+    return false;
+  }
   showGate();
   return true;
 }

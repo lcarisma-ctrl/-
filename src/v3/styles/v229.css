@@ -1,0 +1,278 @@
+/* ==========================================================================
+   똑똑쌤 v229 — 2단계 P1 디자인·IA 통일
+   (진단 D-03·D-04·D-05 · UX-03·UX-05·UX-10 · ENG-16)
+   · D-05: 타이포 웨이트 400 복원
+       400 = 본문·설명·리스트 부제·안내·메타
+       500 = 칩·태그·소제목·탭(비활성)·보조 라벨
+       600 = 탭(활성)·소제목·보조 버튼·강조·배지
+       700 = 제목·주 CTA·핵심 금액 (800 제거)
+   · UX-05: 기본 글자 크기 md(17.6px 루트) · 12px 정보성 캡션 → 13px
+   · UX-03: 마이 FAQ 정본 통일(채팅 탭 13개) · 병원 비교만 유지
+   · D-03: 로고 락업 1종(.brand-lockup229)
+   · D-04/UX-10: 데스크톱 좌측 패널 화면별 안내 · 운영 콘솔 소형 보조 링크 · 가로 스크롤 힌트
+   · ENG-16: 첫 방문 게이트 첫 페인트 렌더(gate-skip / intro-on)
+   ========================================================================== */
+
+/* 0) ENG-16 — 게이트를 건너뛸 때는 첫 페인트 전에 숨긴다 · 인트로는 첫 페인트부터 오버레이 -------- */
+html.gate-skip #entryGate { display: none !important; }
+.intro { display: none; }
+html.intro-on .intro { display: grid; }
+
+/* 1) D-03 — 로고 락업 1종: 네이비 집 마크 + '똑똑쌤'(끝글자 블루) ------------------------- */
+.brand-lockup229 { display: inline-flex; align-items: center; gap: 8px; font-style: normal; }
+.brand-lockup229 .bl-mark229 { flex: none; border-radius: 7px; display: block; }
+.brand-lockup229 em { font-style: normal; color: var(--blue); }
+.home-head .logo.brand-lockup229 { gap: 7px; }
+.home-head .logo.brand-lockup229 .bl-mark229 { width: 24px; height: 24px; border-radius: 7px; }
+.home-head .logo.brand-lockup229 em { color: var(--blue); }
+.auth-word.brand-lockup229 { display: inline-flex; align-items: center; gap: 6px; }
+.auth-word.brand-lockup229 .bl-mark229 { width: 22px; height: 22px; border-radius: 6px; }
+.auth-word.brand-lockup229 em { font-style: normal; color: var(--blue); }
+@media (min-width: 960px) {
+  .stage__brand.brand-lockup229 { gap: 10px; }
+  .stage__brand.brand-lockup229 .bl-mark229 { width: 32px; height: 32px; border-radius: 9px; }
+  .stage__brand.brand-lockup229 em { color: var(--blue-d); }
+}
+
+/* 2) UX-03 — 마이 FAQ 정본 통일: 채팅 탭 FAQ 13개로 가는 행 1개 ------------------------------ */
+.my-faq-row229 {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  margin: 10px 0 0; padding: 11px 14px; min-height: 62px; text-align: left;
+  background: var(--gray-0); border: 1px solid var(--line2); border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+}
+.my-faq-row229 .mic {
+  width: 37px; height: 37px; border-radius: 12px; flex: none;
+  background: var(--blue-bg); color: var(--blue-d); display: grid; place-items: center;
+}
+.my-faq-row229 .mic svg { width: 19px; height: 19px; }
+.my-faq-row229 .mfr-t229 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.my-faq-row229 .mfr-t229 b { font-size: var(--fs-15); line-height: 1.35; font-weight: 600; color: var(--navy); word-break: keep-all; }
+.my-faq-row229 .mfr-t229 small { font-size: var(--fs-12); line-height: 1.4; font-weight: 400; color: var(--cap); word-break: keep-all; }
+.my-faq-row229 .chev { margin-left: auto; color: #b0b8c1; flex: none; display: grid; place-items: center; }
+.my-faq-row229 .chev svg { width: 18px; height: 18px; }
+.my-faq-row229:active { background: var(--gray-1); }
+.my-faq-row229:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+.my-more227 .faq-compare225 { border-radius: var(--r-md); }
+
+/* 3) UX-05 — 12px 정보성 캡션을 13px 로 (법적 고지 1줄만 12px 유지) --------------------------- */
+.home-price220 .price-prehint225 { font-size: var(--fs-13); }
+.home-price220 .price-row .r span { font-size: var(--fs-13); }
+.peek-badge225 { font-size: var(--fs-13); }
+.peek225-count { font-size: var(--fs-13); }
+.peek225-sr button { font-size: var(--fs-13); }
+
+/* 3-1) md 기본값에서도 320px·'아주 크게' 가격 행이 깨지지 않게 (좌 라벨이 글자 단위로 찢어지던 문제) */
+.price-row { gap: 10px; }
+.price-row .l { min-width: 0; flex: 1 1 auto; }
+.price-row .l b { word-break: keep-all; }
+.price-row .r { flex: 0 1 auto; max-width: 58%; }
+.price-row .r b { white-space: nowrap; }
+.price-row .r span { white-space: normal; word-break: keep-all; }
+
+/* 4) D-05 — 웨이트 위계 복원 (본문 400 · 강조 500~600 · 제목·CTA·금액 700) ------------------ */
+
+/* 4-1. 공통 버튼·탭·칩: 일반 버튼 600 · 주 CTA 700 · 탭 500/600 · 칩 500/600 */
+.btn { font-weight: 600; }
+.btn.sm { font-weight: 600; }
+.hello-cta .btn, .hello-cta .btn.hello-main209, .btn.cta-lg, .detail-cta .btn,
+.cta-bar .btn, .gate-cta .gate-btn, .fs225-foot .btn, .login-banner .btn.primary {
+  font-weight: 700;
+}
+.tab, .tabbar .tab { font-weight: 500; }
+.tabbar .tab.is-active, .tabbar .tab[aria-current="page"], .tab[aria-selected="true"] { font-weight: 600; }
+.chip { font-weight: 500; }
+.chip[aria-pressed="true"] { font-weight: 600; }
+.chip small { font-weight: 500; }
+
+/* 4-2. 홈 */
+.loc-pill { font-weight: 600; }
+.hello.hello225 p.coupon-chip224 { font-weight: 500; }
+.hello.hello225 .trust-count225 { font-weight: 600; }
+.s0-strip228 .s0-t228 b { font-weight: 600; }
+.s0-strip228 .s0-go228 { font-weight: 600; }
+.cat225-tile span { font-weight: 500; }
+.peek225-count { font-weight: 500; }
+.peek-badge225 { font-weight: 500; }
+.price-row .l b { font-weight: 600; }
+.price-row .r b { font-weight: 700; }
+.price-rule-more219 > summary span { font-weight: 500; }
+.price-rule198 p { font-weight: 400; }
+.price-rule198 b { font-weight: 600; }
+.login-strip-btn225 { font-weight: 600; }
+.quiet-links223 .qlink223 { font-weight: 500; }
+#homeLegal219 > summary { font-weight: 500; }
+.home-legal-note225 { font-weight: 400; }
+.trust-chip214 { font-weight: 500; }
+
+/* 4-3. 찾기 */
+.tabline225-btn { font-weight: 500; }
+.tabline225-btn[aria-current="true"], .tabline225-btn[aria-selected="true"] { font-weight: 600; }
+.find-count225 { font-weight: 400; }
+.find-count225 b { font-weight: 600; }
+.find-honest225 p { font-weight: 400; }
+.fcard225 .fname223 { font-weight: 600; }
+.fcard225 .mtxt223 { font-weight: 600; }
+.fcard225 .ffield225 { font-weight: 400; }
+.fcard225 .fbadge223 { font-weight: 500; }
+.fcard225 .ftag223 { font-weight: 500; }
+.fcard225 .fcoupon223 { font-weight: 400; }
+.fcard225 .fcoupon223 b { font-weight: 600; }
+.qlink225 { font-weight: 500; }
+#findRecruit225 { font-weight: 500; }
+.find-notice225 { font-weight: 400; }
+
+/* 4-4. 상세 */
+.detail-head225 .badge223 { font-weight: 500; }
+.avail-box214 b { font-weight: 600; }
+.avail-box214 span { font-weight: 400; }
+.stat-line214 span { font-weight: 400; }
+.stat-line214 b { font-weight: 700; }
+.detail-coupon222 b { font-weight: 600; }
+.rows .row .k { font-weight: 400; }
+.rows .row .v { font-weight: 400; }
+.screen[data-screen="detail"] .rows .row .v { font-weight: 400; }
+.rec-empty h3 { font-weight: 600; }
+#detailRecords226 > summary, .rec-guide-details > summary, .why-review summary { font-weight: 600; }
+.detail-consult222 { font-weight: 500; }
+
+/* 4-5. 마이 */
+.menu-head { font-weight: 500; }
+.menu button, .menu a { font-weight: 500; }
+.menu .val { font-weight: 400; }
+.menu .seg button { font-weight: 500; }
+.menu .seg button[aria-pressed="true"] { font-weight: 600; }
+.profile .wallet span { font-weight: 500; }
+.profile .wallet b small { font-weight: 400; }
+.contact { font-weight: 600; }
+.legal b { font-weight: 500; }
+.legal .tel-link, .tel-link { font-weight: 500; }
+.menu-more > summary { font-weight: 600; }
+.fs-reset { font-weight: 600; }
+.app-ver { font-weight: 400; }
+.home-more214 > summary b { font-weight: 600; }
+.home-more214 > summary small { font-weight: 400; }
+.home-more214 > summary em { font-weight: 500; }
+.hm220-h { font-weight: 600; }
+.hm220-p { font-weight: 400; }
+.step b { font-weight: 600; }
+.step .n { font-weight: 600; }
+.step p { font-weight: 400; }
+.review-empty b { font-weight: 600; }
+.cmp-row, .cmp-row span, .cmp-row span.us, .cmp-row.h span { font-weight: 500; }
+.cmp-row.h { font-weight: 600; }
+.cmp-row span:first-child { font-weight: 500; }
+.cmp-row.h span.us, .cmp-row span.us { font-weight: 600; }
+.tool b { font-weight: 600; }
+.tool span { font-weight: 400; }
+.tool .go { font-weight: 600; }
+
+/* 4-6. 채팅 탭 · AI 도우미 */
+.chat-status226 { font-weight: 500; }
+.chat-entry .nm, .chatrow226 .nm, .cr226-name, .chatrow226 b { font-weight: 600; }
+.chat-entry .when, .chatrow226 .when, .cr226-sub { font-weight: 400; }
+.cobadge226 { font-weight: 500; }
+.chatsec226 { font-weight: 500; }
+.chat-empty226 { font-weight: 400; }
+.faq-all214 > summary b { font-weight: 600; }
+.faq-all214 > summary small { font-weight: 400; }
+.faq-all214 > summary em { font-weight: 500; }
+.faq summary { font-weight: 500; }
+.faq details[open] summary { font-weight: 600; }
+.faq details p, .faq-a p { font-weight: 400; }
+.chat-quick button { font-weight: 500; }
+.chat-date span { font-weight: 500; }
+.ai-qchip227 { font-weight: 500; }
+.ai-badge227, .ai-119227 { font-weight: 600; }
+.ai-team227 .ai-toTeam227 { font-weight: 600; }
+
+/* 4-7. 관리(기록) — 로그인 상태 포함 */
+.rec-hero .eyebrow, .next-card .eyebrow { font-weight: 600; }
+.metric span { font-weight: 400; }
+.metric small { font-weight: 400; }
+.mcal-nav { font-weight: 600; }
+.mcal-title { font-weight: 600; }
+.mcal-todaybtn { font-weight: 600; }
+.mcal-week span { font-weight: 500; }
+.mcal-num { font-weight: 500; }
+.mcal-tag { font-weight: 500; }
+.mcal-legend { font-weight: 400; }
+.mcal-picked b { font-weight: 600; }
+.mseg button { font-weight: 500; }
+.mseg button[aria-selected="true"] { font-weight: 600; }
+.rec-empty h3 { font-weight: 600; }
+.sl-label, .sl-label b { font-weight: 600; }
+.sl-label small { font-weight: 400; }
+.sl-day b { font-weight: 600; }
+.sl-day span { font-weight: 400; }
+.tl-body .when { font-weight: 500; }
+.rec-guide-details > summary { font-weight: 600; }
+.share-pill { font-weight: 600; }
+.share-pill .sp-need203 { font-weight: 500; }
+.locked-card h4 { font-weight: 600; }
+.locked-card .btn { font-weight: 600; }
+
+/* 4-8. 예약 */
+.plan .name { font-weight: 600; }
+.date-pick span { font-weight: 400; }
+.date-pick .avail { font-weight: 500; }
+.date-pick[data-holiday] > span:first-child { font-weight: 600; }
+.time-pick { font-weight: 500; }
+.field label { font-weight: 500; }
+.field input, .field textarea, .field select { font-weight: 400; }
+.agree { font-weight: 400; }
+.agree small { font-weight: 400; }
+.sum-row.total { font-weight: 600; }
+.cta-sum { font-weight: 400; }
+.inq-context p { font-weight: 400; }
+.inq-opt-h { font-weight: 600; }
+.inq-opt-h small { font-weight: 400; }
+.inq-lead209 { font-weight: 400; }
+
+/* 4-9. 게이트 */
+.gate-oneline219 { font-weight: 500; }
+.gate-browse225 { font-weight: 600; }
+.gate-links button { font-weight: 500; }
+.gate-legal, .gate-legal button, .gate-legal a { font-weight: 500; }
+.gate-notmed button { font-weight: 500; }
+.gate-badge { font-weight: 600; }
+.auth-step { font-weight: 500; }
+.auth-consent-head { font-weight: 600; }
+
+/* 4-10. 시트(약관·환불·공지·사업자·계정) */
+.sheet-lead { font-weight: 400; }
+.sheet-body .card b, .sheet-body .card strong { font-weight: 600; }
+.sheet-body .rows .row .v { font-weight: 400; }
+.sheet-body .rows .row .k { font-weight: 400; }
+.notice-date212 { font-weight: 400; }
+.link-danger { font-weight: 600; }
+.sheet-body .btn.acct-btn { font-weight: 500; }
+.record .rec-item b, .terms b { font-weight: 600; }
+.notice b { font-weight: 400; }
+
+/* 5) D-04/UX-10 — 데스크톱 좌측 패널: 화면별 안내 + 운영 콘솔 절제 ---------------------------- */
+@media (min-width: 960px) {
+  .stage__copy { width: 420px; margin-right: 56px; }
+  .stage__copy .stage__brand.brand-lockup229 { font-size: var(--fs-20); font-weight: 700; }
+  .stage__copy .stage__eyebrow { margin-top: 38px; font-size: var(--fs-13); font-weight: 600; color: var(--blue-d); letter-spacing: .02em; }
+  .stage__copy .stage__title { margin-top: 10px; font-size: 2.4rem; line-height: 1.24; font-weight: 700; letter-spacing: -.04em; word-break: keep-all; color: var(--ink); }
+  .stage__copy .stage__title em { font-style: normal; color: var(--blue-d); }
+  .stage__copy .stage__lead { margin-top: 16px; font-size: var(--fs-16); line-height: 1.6; font-weight: 400; color: var(--sub); word-break: keep-all; }
+  .stage__copy .stage__points { margin-top: 24px; display: flex; flex-direction: column; gap: 11px; }
+  .stage__copy .stage__points li { display: flex; align-items: flex-start; gap: 11px; font-size: var(--fs-15); line-height: 1.5; font-weight: 500; color: var(--ink); word-break: keep-all; }
+  .stage__copy .stage__points li::before { content: ""; width: 18px; height: 18px; flex: none; margin-top: 2px; border-radius: 50%; background: var(--blue-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px 11px no-repeat; }
+  .stage__copy .stage__foot { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-12); line-height: 1.6; font-weight: 400; color: var(--sub); word-break: keep-all; }
+  .stage__copy .stage__foot-note { font-weight: 400; }
+  .stage__copy .stage__foot a.stage__ops { align-self: flex-start; font-size: .6875rem; font-weight: 400; color: var(--cap); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(91,107,128,.45); opacity: .9; }
+  .stage__copy .stage__foot a.stage__ops:hover { color: var(--sub); opacity: 1; }
+  .stage__copy .stage__foot a.stage__ops:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* 5-1) UX-10 — 가로 스크롤 넘침 힌트(오른쪽/왼쪽 페이드) + 데스크톱 휠(JS 변환) */
+.hs-over229.hs-right229 { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), rgba(0,0,0,.15) 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), rgba(0,0,0,.15) 100%); }
+.hs-over229.hs-left229.hs-right229 { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0, #000 22px, #000 calc(100% - 26px), rgba(0,0,0,.15) 100%); mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0, #000 22px, #000 calc(100% - 26px), rgba(0,0,0,.15) 100%); }
+.hs-over229.hs-left229:not(.hs-right229) { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0, #000 22px, #000 100%); mask-image: linear-gradient(90deg, rgba(0,0,0,.15) 0, #000 22px, #000 100%); }
+@media (hover: hover) and (pointer: fine) {
+  .hs-over229 { cursor: grab; }
+  .tabline225.hs-over229, .tabline225.hs-over229 button { cursor: pointer; }
+}

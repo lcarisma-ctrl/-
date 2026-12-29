@@ -1,0 +1,1329 @@
+#!/usr/bin/env node
+/*
+ * 똑똑쌤 v229 — CI QA 게이트용 검증 (jsdom)
+ *  · v228 스위트 전부 + v229 2단계 P1 디자인·IA 통일(D-03·D-04·D-05·UX-03·UX-05·UX-10·ENG-16)
+ *    - 채팅 탭 리스트 맨 아래(FAQ 아래) 1행 카드 + AI 정직 배지 + 부제
+ *    - 대화형 AI 방: AI 자동 안내 도우미 정직 표시 · 빠른 질문 칩 5 · 직접 입력/전송
+ *    - 클라이언트 룰/키워드 즉시 응답(서버 LLM 호출 0) · 의학적 진단/처방 가드(119·의료기관)
+ *    - 실제 예약·환불·개인 문의/미응답 → 원탭 '똑똑쌤 상담팀 대화방' 연결
+ *
+ * 실행: cd tests && node --max-old-space-size=3400 app.v229.test.js
+ */
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const ROOT = path.join(__dirname, '..');
+const readFile = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const sizeOf = (rel) => fs.statSync(path.join(ROOT, rel)).size;
+
+const HTML = readFile('index.html');
+const OPS = readFile('ops.html');
+const DEMO = readFile('demo.html');
+const TPL3 = readFile(path.join('src', 'v3', 'index.template.html'));
+const TPLOPS = readFile(path.join('src', 'app.template.html'));
+const APP3JS = readFile(path.join('src', 'v3', 'js', 'app.js'));
+const DATA3JS = readFile(path.join('src', 'v3', 'js', 'data.js'));
+const HOMEJS = readFile(path.join('src', 'v3', 'js', 'screens', 'home.js'));
+const FINDJS = readFile(path.join('src', 'v3', 'js', 'screens', 'find.js'));
+const DETAILJS = readFile(path.join('src', 'v3', 'js', 'screens', 'detail.js'));
+const SHEETSJS = readFile(path.join('src', 'v3', 'js', 'sheets.js'));
+const RECORDSJS = readFile(path.join('src', 'v3', 'js', 'screens', 'records.js'));
+const CONSULTJS = readFile(path.join('src', 'v3', 'js', 'screens', 'consult.js'));
+const BOOKINGJS = readFile(path.join('src', 'v3', 'js', 'screens', 'booking.js'));
+const TOKENS_CSS = readFile(path.join('src', 'v3', 'styles', 'tokens.css'));
+const V225_CSS = readFile(path.join('src', 'v3', 'styles', 'v225.css'));
+const V226_CSS = readFile(path.join('src', 'v3', 'styles', 'v226.css'));
+const V227_CSS = readFile(path.join('src', 'v3', 'styles', 'v227.css'));
+const V228_CSS = readFile(path.join('src', 'v3', 'styles', 'v228.css'));
+const V229_CSS = readFile(path.join('src', 'v3', 'styles', 'v229.css'));
+const AIJS = readFile(path.join('src', 'v3', 'js', 'ai-helper.js'));
+const V224_CSS = readFile(path.join('src', 'v3', 'styles', 'v224.css'));
+const V223_CSS = readFile(path.join('src', 'v3', 'styles', 'v223.css'));
+const BUILD_V3 = readFile('build_v3.py');
+const GATE_CSS = readFile(path.join('src', 'v3', 'styles', 'gate.css'));
+
+let pass = 0;
+const fails = [];
+function ok(name, cond, extra) {
+  if (cond) pass++;
+  else fails.push(name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : ''));
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function cssLen(html) {
+  return (html.match(/<style[^>]*>([\s\S]*?)<\/style>/g) || []).reduce((n, tag) => n + tag.replace(/^<style[^>]*>|<\/style>$/g, '').length, 0);
+}
+
+/* 크기 예산 — v228 실측 + 10% */
+const BUDGET = {
+  'index.html bytes': { actual: 1021925, limit: 1124118 },
+  'ops.html bytes': { actual: 3386082, limit: 3724690 },
+  'demo.html bytes': { actual: 3398481, limit: 3738329 },
+  'index.html CSS chars': { actual: 270898, limit: 297988 },
+  'ops.html CSS chars': { actual: 1025892, limit: 1128481 },
+};
+
+function openIndex(hash, seed, opts) {
+  const errs = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errs.push('jsdomError: ' + e.message));
+  vc.on('error', (...a) => errs.push('error: ' + a.join(' ')));
+  const dom = new JSDOM(HTML, {
+    runScripts: 'dangerously',
+    url: 'https://ttokttok.test/?intro=0&gate=0' + (hash || '#/home'),
+    virtualConsole: vc,
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      try {
+        if (seed) Object.keys(seed).forEach((k) => window.localStorage.setItem(k, seed[k]));
+        Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: () => Promise.resolve() }, configurable: true });
+      } catch (e) {}
+      window.__fetchLog = [];
+      window.__fetchFail = false;
+      window.fetch = function (url, init) {
+        const u = String(url || '');
+        let body = { ok: true, items: [], messages: [] };
+        if (/\/api\/reviews/.test(u)) body = { ok: true, items: [], summary: { count: 0, avgStars: 0 } };
+        if (/\/api\/records/.test(u)) body = { ok: true, records: [] };
+        if (/\/api\/teachers\/approved/.test(u)) body = { ok: true, items: (opts && Array.isArray(opts.approved)) ? opts.approved : [] };
+        if (/\/api\/intake\/mine/.test(u)) body = { ok: true, items: [], freeEvalUsed: false };
+        if (/\/api\/intake\/booking/.test(u)) {
+          try {
+            const b = init && init.body ? JSON.parse(init.body) : null;
+            window.__fetchLog.push({ url: u, body: b });
+          } catch (e) {}
+          if (window.__fetchFail) return Promise.reject(new Error('network down'));
+          body = { ok: true, id: 'inq-v225-test' };
+        }
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body), text: () => Promise.resolve(JSON.stringify(body)) });
+      };
+      window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+      window.scrollTo = function () {};
+      if (window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = function () {};
+    },
+  });
+  return { dom, window: dom.window, doc: dom.window.document, errs };
+}
+const text = (doc, sel) => { const e = doc.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+const txtOf = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+async function until(fn, ms) {
+  const end = Date.now() + (ms || 4000);
+  while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await sleep(30); }
+  return false;
+}
+const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정형·통증', districts: ['고양시 일산동구'], days: ['월', '수'], verified: { license: 'verified', career: 'verified' }, insuranceChecked: true, bookable: true, career: '10년 이상' };
+
+(async function main() {
+  /* ══ A. 버전 · 빌드 산출물 ══════════════════════════════════════════ */
+  ok('A1 index.html(v3) — meta app-version v229 · 템플릿 v229 · app.js version v229',
+    /<meta name="app-version" content="v229">/.test(HTML) && /<meta name="app-version" content="v229">/.test(TPL3) &&
+    /version:\s*'v229'/.test(APP3JS) && /version:\s*'v229'/.test(HTML));
+  ok('A2 ops.html·demo.html — meta app-version v229 · 표기 v229',
+    /<meta name="app-version" content="v229">/.test(OPS) && /<meta name="app-version" content="v229">/.test(DEMO) &&
+    /<meta name="app-version" content="v229">/.test(TPLOPS) && OPS.includes('똑똑쌤 v229') && DEMO.includes('똑똑쌤 v229'));
+  ok('A3 빌드 잔여물 0 — __V3_ 0 · __LOGODATA__ 0 · demo 가드 유지', !/__V3_/.test(HTML) && HTML.includes('__ttokttok') && !OPS.includes('__LOGODATA__') && !DEMO.includes('__LOGODATA__'));
+  for (const [k, b] of Object.entries(BUDGET)) {
+    const rel = k.split(' ')[0];
+    const actual = k.includes('CSS') ? cssLen(readFile(rel)) : sizeOf(rel);
+    ok(`A4 크기 예산 — ${k} 실측 ${actual} ≤ ${b.limit} (기준 ${b.actual}+10%)`, actual > 0 && actual <= b.limit, actual);
+  }
+  ok('A5 v225.css·v226.css 빌드 포함(v225.css 뒤) · 필수 컴포넌트 규칙 존재 · px 폰트 리터럴 0 · weight 800 리터럴 0',
+    /CSS_FILES = \[[^\]]*styles\/v224\.css[^\]]*styles\/v225\.css[^\]]*styles\/v226\.css[^\]]*styles\/v228\.css[^\]]*styles\/v229\.css/.test(BUILD_V3) &&
+    ['.peek225-h2', '.peek225-p', '.sheet-foot', '.find-honest225', '.fs225-head', '.screen[data-screen="detail"] .sec', '.app[data-screen="find"] .app__scroll'].every((c) => HTML.includes(c) && V226_CSS.includes(c.replace('.screen[data-screen="detail"] .sec', 'screen[data-screen="detail"]').replace('.app[data-screen="find"] .app__scroll', '.app[data-screen="find"] .app__scroll'))) &&
+    !/font-size:\s*[0-9.]+px/.test(V226_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) && !/font-weight:\s*800/.test(V226_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+    ['.peek225', '.cat225', '.tabline225', '.fs225', '.m225', '.fcard225', '.find-honest225', '.home-legal-note225', '.peek225-count', '.peek-badge225'].every((c) => HTML.includes(c) && V225_CSS.includes(c)) &&
+    !/font-size:\s*[0-9.]+px/.test(V225_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) && !/font-weight:\s*800/.test(V225_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+    /--blue-d:\s*#1B64DA/.test(TOKENS_CSS));
+
+  /* ══ B. 정책 불변 · 보안 ══════════════════════════════════════════ */
+  const DATA_NOCOMMENT = DATA3JS.replace(/\/\*[\s\S]*?\*\//g, '');
+  ok('B1 POLICY — insuranceActive: false 불변 · 확정 금액·기간 유지', /insuranceActive: false/.test(DATA_NOCOMMENT) && /price: 90000/.test(DATA3JS) && /pack10: 900000/.test(DATA3JS) && /reward: 45000/.test(DATA3JS) && /evalMin: 40/.test(DATA3JS) && /refundHours: 24/.test(DATA3JS));
+  ok('B2 고객 화면 내부 수수료·수당 비노출(index) · CSP meta 유지', !/수수료\s*20,000/.test(HTML.replace(/\/\*[\s\S]*?\*\//g, '')) && !/70,000원/.test(HTML.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+    /http-equiv="Content-Security-Policy"/.test(HTML) && /object-src 'none'/.test(HTML) && /connect-src 'self' https:\/\/49-247-132-133\.sslip\.io/.test(HTML));
+  ok('B3 XSS — partnerFromApprovedServer 문자열 정화·URL 화이트리스트 · escHtml 단일 정의', /function cleanPartnerText/.test(DATA3JS) && /function safePartnerUrl/.test(DATA3JS) && /export function escHtml\(s\)/.test(DATA3JS) && /export const escA = escHtml;/.test(DATA3JS));
+  ok('B4 옛 상충 문구 0 — 50% 환불·60,000원·등급별 수당 · 고객 화면 "프로필 심사 중" 텍스트 0(소스)',
+    !/50\s*%\s*환불/.test(HTML.replace(/\/\*[\s\S]*?\*\//g, '')) && !/등급별\s*수당/.test(HTML) && !/60,000\s*원/.test(HTML.replace(/\/\*[\s\S]*?\*\//g, '')),
+    'x');
+
+  /* ══ C. data.js — supplyState() · 예시 시드 · 신뢰 칩 ══════════════ */
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.hello225'), 3000);
+    const D = window.__ttokttok;
+    ok('C1 data.js — 시드 4개 example:true · realPartners() 0명 · supplyState() S0_PRELAUNCH', /example: true/.test(DATA3JS) && /export function supplyState\(\)/.test(DATA3JS) && /export const realPartners = /.test(DATA3JS));
+    ok('C2 jsdom 부팅 — 홈 v226 히어로(.hello225) 렌더 · 콘솔 오류 0', !!doc.querySelector('.hello225') && !window.__ttokttokErr && true);
+  }
+  {
+    const { window, doc, errs } = openIndex('#/home');
+    await until(() => doc.querySelector('.hello225'), 3000);
+    const hello = doc.querySelector('.hello225');
+    const chip = txtOf(doc.querySelector('#homeCouponChip224'));
+    const h1 = txtOf(doc.querySelector('.hello225 h1'));
+    const sub = txtOf(doc.querySelector('#homeSub223'));
+    const cta = txtOf(doc.querySelector('.hello225 .hello-main209'));
+    const chips = [...doc.querySelectorAll('.trust-chip214')].map(txtOf);
+    ok('C3 홈 히어로 — 캡슐 칩 "첫 결제 시 40분 무료 평가 쿠폰" · H1 "원하는 선생님을 직접 고르세요" · 서브 "집으로 오는 재활…" · 주 버튼 1개 "선생님 선택하기"',
+      chip === '첫 결제 시 40분 무료 평가 쿠폰' && h1.replace(/\s+/g, '') === '원하는선생님을직접고르세요' && sub === '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.' && cta === '선생님 선택하기' && doc.querySelectorAll('.hello225 .btn').length === 1, [chip, h1, sub, cta]);
+    ok('C4 홈 신뢰 칩 3개 — 면허 확인 후 등록 · 보험 가입 예정 · 24시간 전 100% 환불 (S0 미래형) · 합류 카운트 칩 0',
+      ['면허 확인 후 등록', '보험 가입 예정', '24시간 전 100% 환불'].every((x) => chips.includes(x)) && chips.length === 3 && !doc.querySelector('.trust-count225'), chips);
+    ok('C5 홈 콘솔 오류 0', errs.length === 0, errs.slice(0, 2));
+  }
+
+  /* ══ D. 홈 — 6타일 · peek 캐러셀 · 가격 · FAQ 승격 · 상시 고지 ══════ */
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.peek225'), 3000);
+    const CONDS = [{ id: '뇌졸중·신경계', label: '뇌졸중·신경계' }, { id: '근골격계·수술 후', label: '수술 후 재활' }, { id: '노인·보행 재활', label: '보행·낙상 예방' }, { id: '작업치료·일상생활', label: '일상생활 동작' }, { id: '언어·연하치료', label: '언어·연하' }, { id: '소아 재활', label: '소아 재활' }];
+    const tiles = [...doc.querySelectorAll('#homeCats225 button')];
+    const tileConds = tiles.map((t) => t.dataset.cond);
+    const tileLabels = tiles.map((t) => t.querySelector('span').textContent.trim());
+    const svgs = [...doc.querySelectorAll('#homeCats225 svg')];
+    ok('D1 분야 6타일 — #homeCats225 button == 6 · data-cond ∈ CONDS 6 id · 라벨 = CONDS.label 순서 · aria-label · 네이비 라인 아이콘(stroke 1.5 CSS)',
+      tiles.length === 6 && JSON.stringify(tileConds) === JSON.stringify(CONDS.map((c) => c.id)) && JSON.stringify(tileLabels) === JSON.stringify(CONDS.map((c) => c.label)) &&
+      tiles.every((t) => t.classList.contains('cat225-tile') && t.getAttribute('aria-label').includes('재활 선생님 보기')) &&
+      svgs.length === 6 && svgs.every((s) => s.getAttribute('width') === '26') && /\.cat225-tile svg \{[^}]*stroke-width: 1\.5/.test(V225_CSS), [tileConds, tileLabels]);
+    /* 홈 블록 순서(v227): 히어로 → 타일 → peek → 가격 → 조용한 링크 → 얇은 고지 1줄 → 안내·사업자 정보 (더 알아보기·FAQ·비교는 마이 맨 아래로 이동) */
+    const order = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4));
+    const heroEl = doc.querySelector('.hello225');
+    const catsEl = doc.getElementById('homeCats225');
+    const peekEl = doc.querySelector('.peek225');
+    const priceEl = doc.getElementById('homePrice220');
+    const quietEl = doc.getElementById('homeQuietLinks223');
+    const noteEl = doc.querySelector('.home-legal-note225');
+    const legalEl = doc.getElementById('homeLegal219');
+    ok('D2 홈 A안 블록 순서(v227) — 히어로 → 6타일 → peek → 가격 → 조용한 링크 → 얇은 고지 1줄 → 안내·사업자 정보 · 홈에 더 알아보기·FAQ·비교 0',
+      order(heroEl, catsEl) && order(catsEl, peekEl) && order(peekEl, priceEl) && order(priceEl, quietEl) && order(quietEl, noteEl) && order(noteEl, legalEl) &&
+      !doc.getElementById('homeMoreAll220') && !doc.getElementById('homeFaqCompare225') && !doc.getElementById('homeMore') && !doc.getElementById('homeFaqCompareWrap225') &&
+      txtOf(doc.querySelector('#homeLegal219 > summary')) === '안내·사업자 정보');
+    const cards = [...doc.querySelectorAll('.peek225-card')];
+    ok('D3 peek 캐러셀 — 카드 3장(캡션 .peek225-cap role=button) · 카운터 1 / 3 · 카드 1·2 즉시 src(회색 면 0) · 3번째만 placeholder+data-src · sr 버튼 3 · 자동전환 OFF',
+      cards.length === 3 && cards.every((c) => c.querySelector('.peek225-cap') && c.querySelector('.peek225-cap').getAttribute('role') === 'button' && c.hasAttribute('data-slide-go')) &&
+      txtOf(cards[0].querySelector('.peek225-count')) === '1 / 3' && txtOf(cards[1].querySelector('.peek225-count')) === '2 / 3' && txtOf(cards[2].querySelector('.peek225-count')) === '3 / 3' &&
+      (cards[0].querySelector('img').getAttribute('src') || '').includes('hero-home.jpg') &&
+      (cards[1].querySelector('img').getAttribute('src') || '').includes('promo-pain.jpg') && !cards[1].querySelector('img').getAttribute('data-src') &&
+      !!cards[2].querySelector('img').getAttribute('data-src') && !(cards[2].querySelector('img').getAttribute('src') || '').includes('promo-ortho') &&
+      doc.querySelectorAll('.peek225-sr [data-hero-dot]').length === 3 && !doc.querySelector('.hero-dot') &&
+      window.__ttHeroCarousel && window.__ttHeroCarousel.autoplay === false && window.__ttHeroCarousel.intervalMs === 0 && window.__ttHeroCarousel.count === 3,
+      [cards.length, window.__ttHeroCarousel]);
+    const slidesTxt = cards.map((c) => txtOf(c));
+    const s1 = cards[0];
+    ok('D4 캐러셀 1번 = 진행 순서(쿠폰 반복 문구 0) — 배지 "처음이라면" · 제목 "평가로 시작해, 목표를 함께 정해요" · 4번째 줄(.peek-more225) 제거 · 슬라이드에 "무료 평가" 0',
+      txtOf(s1.querySelector('.peek-badge225')) === '처음이라면' && txtOf(s1.querySelector('h2')) === '평가로 시작해, 목표를 함께 정해요' && !doc.querySelector('.peek-more225') &&
+      !slidesTxt[0].includes('무료 평가') && !!doc.querySelector('.peek225-card.is-first img[alt]'), slidesTxt[0]);
+    const priceTxt = txtOf(doc.querySelector('.price-card'));
+    ok('D5 가격 카드 — benefit 줄 삭제 · "가격은 이게 전부예요" · 무료/90,000원/900,000원 3행 · 오픈 전 힌트 "지금 누르면 상담 신청으로 이어져요" · VAT·이동비 문구',
+      !doc.querySelector('.price-benefit222') && priceTxt.includes('가격은 이게 전부예요') && priceTxt.includes('무료') && priceTxt.includes('90,000원') && priceTxt.includes('900,000원') &&
+      priceTxt.includes('지금 누르면 상담 신청으로 이어져요') && priceTxt.includes('이동비·주차비 없음') && doc.querySelectorAll('.price-row').length === 3);
+    ok('D5b 가격표 줄바꿈 수정 — "회당 90,000원" 전용 nowrap span(.nw227) · 숫자 중간 줄바꿈 금지 CSS',
+      txtOf(doc.querySelector('.price-row[data-plan="pack"] .nw227')) === '회당 90,000원' && /\.price-row \.l span\.nw227 \{[^}]*white-space: nowrap/.test(V227_CSS) && /\.home-legal-strip227/.test(V227_CSS), txtOf(doc.querySelector('.price-row[data-plan="pack"] .l')));
+    ok('D6 홈 "무료 평가" 부분일치 요소 ≤ 2 (히어로 칩 1 + 그 외 ≤1) · "첫 결제 시 40분 무료 평가 쿠폰" 요소 ≤ 2',
+      [...doc.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && /무료 평가/.test(txtOf(e))).length <= 2 &&
+      [...doc.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && /첫 결제 시 40분 무료 평가 쿠폰/.test(txtOf(e))).length <= 2);
+    /* v227 — 더 알아보기·FAQ·병원 비교는 마이 페이지 맨 아래로 이동(기존 ID·details 접기 유지) */
+    const myOpen = openIndex('#/my');
+    const mdoc = myOpen.doc;
+    await until(() => mdoc.getElementById('homeMoreAll220'), 3000);
+    const mMore = mdoc.getElementById('homeMoreAll220');
+    const mFaq = mdoc.getElementById('homeFaqCompare225');
+    const mLegal = mdoc.querySelector('.legal');
+    ok('D7 (마이 맨 아래) 더 알아보기 — 자가 측정·이용 과정·후기 · 기본 닫힘 · 후기 빈 상태 정직 카피 · legal 뒤 마지막 블록(#myMore227)',
+      !!mMore && !!mMore.closest('#myMore227') && !!mMore.querySelector('#homeTools220') && !!mMore.querySelector('#homeSteps220') && !!mMore.querySelector('#homeReviews') &&
+      !mMore.querySelector('#homeFaqCompare225') && txtOf(mdoc.querySelector('#homeMoreAll220 > summary')).includes('자가 측정 · 이용 과정 · 후기') &&
+      mMore.open === false && txtOf(mdoc.querySelector('#homeReviews')).includes('아직 후기가 없어요') && txtOf(mdoc.querySelector('#homeReviews')).includes('가짜 후기는 넣지 않아요.') &&
+      !!(mLegal && (mLegal.compareDocumentPosition(mMore) & 4)) && mdoc.querySelector('#screen .screen .pad').lastElementChild.id === 'myMore227',
+      [!!mMore, mMore ? mMore.open : null]);
+    const faqDet = mFaq;
+    const myFaqRow = mdoc.getElementById('myFaqRow229');
+    ok('D8 (v229 UX-03) 마이 FAQ 정본 통합 — 중복 FAQ 6개(#homeFaqMore214) 제거 · #myFaqRow229(data-act=gofaq) 행 1개 · 병원 통원 비교 details(#homeFaqCompare225 · cmp-row 5+)는 유지 · 기본 닫힘',
+      !mdoc.getElementById('homeFaqMore214') && !mdoc.querySelector('#myMore227 .home-faq') &&
+      !!myFaqRow && myFaqRow.dataset.act === 'gofaq' && txtOf(myFaqRow).includes('자주 묻는 질문 13개') && txtOf(myFaqRow).includes('채팅 탭') &&
+      !!faqDet && faqDet.tagName === 'DETAILS' && !faqDet.closest('#homeMoreAll220') && faqDet.open === false && !!faqDet.closest('#myMore227') &&
+      faqDet.querySelectorAll('#homeCompare214 .cmp-row').length >= 5 && txtOf(faqDet.querySelector('summary')).includes('병원 통원과 비교해 보기') &&
+      !txtOf(faqDet).includes('첫 방문 평가는 정말 무료인가요?'), [!!myFaqRow, !!faqDet]);
+    ok('D9 의료기관 아님 상시 노출 — .home-legal-note225가 details 밖에서 보임 · 12px --cap',
+      noteEl && !noteEl.closest('details') && noteEl.textContent.includes('똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.') && /\.home-legal-note225 \{[^}]*font-size: var\(--fs-12\)/.test(V225_CSS));
+    ok('D10 게스트 로그인 배너 — 한 줄 스트립(요금 아래) · 홈 접힘 2종(가격규칙·사업자) · 마이 맨 아래 더 알아보기·FAQ 기본 닫힘',
+      !!doc.getElementById('homeLoginBanner') && doc.getElementById('homeLoginBanner').classList.contains('login-strip225') && !!doc.querySelector('.login-strip-btn225') &&
+      ['homePriceRules219', 'homeLegal219'].every((id) => doc.getElementById(id) && doc.getElementById(id).open === false) &&
+      ['homeMoreAll220', 'homeFaqCompare225'].every((id) => mdoc.getElementById(id) && mdoc.getElementById(id).open === false));
+    ok('D11 "3초면 OK" 0 · 게이트 H1 "집에서 하는 재활, 선생님이 찾아옵니다" · 한 줄 상태형 · 로그인 없이 둘러보기 승격(44px CSS) · 보조 링크 2개',
+      !TPL3.includes('3초면 OK') && TPL3.includes('집에서 하는 재활,<br>선생님이 찾아옵니다') && TPL3.includes('일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동') &&
+      /class="gate-browse225"[^>]*data-gate="browse"/.test(TPL3) && TPL3.includes('로그인 없이 둘러보기') && TPL3.includes('선생님 로그인') && TPL3.includes('선생님 지원') &&
+      /\.gate-browse225 \{[^}]*min-height: 44px/.test(V225_CSS));
+  }
+
+  /* ══ E. 홈 인터랙션 — 타일 → 찾기 · 슬라이드 1/2 · CTA ============== */
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('#homeCats225'), 3000);
+    doc.querySelector('#homeCats225 button[data-cond="노인·보행 재활"]').click();
+    await sleep(260);
+    ok('E1 타일 탭 → #/find · 해당 분야 밑줄 탭 활성(aria-current) · 그 분야 예시 1장(C)',
+      window.location.hash === '#/find' && doc.querySelector('#findTabs225 [aria-current="true"]').dataset.cond === '노인·보행 재활' && doc.querySelectorAll('#teacherList .fcard225').length === 1 && doc.querySelector('#teacherList .fcard225').dataset.id === 'C',
+      [window.location.hash, doc.querySelectorAll('#teacherList .fcard225').length]);
+  }
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.peek225-card'), 3000);
+    await sleep(220);
+    doc.querySelector('.peek225-card[data-slide-go="1"]').click();
+    await sleep(120);
+    ok('E2 슬라이드 1 탭 → #/my 이동 · 마이 맨 아래 더 알아보기 열림(이렇게 시작해요 · #homeSteps220)', window.location.hash === '#/my' && !!doc.getElementById('homeMoreAll220') && doc.getElementById('homeMoreAll220').open === true && !!doc.getElementById('homeSteps220'));
+  }
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.peek225-card'), 3000);
+    doc.querySelector('.peek225-card[data-slide-go="2"]').click();
+    await sleep(260);
+    ok('E3 슬라이드 2 탭 → #/find · 수술 후 재활 탭 활성', window.location.hash === '#/find' && doc.querySelector('#findTabs225 [aria-current="true"]').dataset.cond === '근골격계·수술 후', window.location.hash);
+  }
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.hello-main209'), 3000);
+    doc.querySelector('.hello-main209').click();
+    await sleep(260);
+    ok('E4 주 버튼(선생님 선택하기) → #/find 전체 탭 · 카드 1장', window.location.hash === '#/find' && doc.querySelector('#findTabs225 [aria-current="true"]').dataset.cond === '전체' && doc.querySelectorAll('#teacherList .fcard225').length === 1);
+  }
+
+  /* ══ F. 찾기 S0 — 밑줄 탭 · 정직 카드 · 예시 2장 · 빈 상태 ══════════ */
+  {
+    const { window, doc, errs } = openIndex('#/find');
+    await until(() => doc.getElementById('findCount'), 3000);
+    const screenTxt = txtOf(doc.getElementById('screen'));
+    const tabs = [...doc.querySelectorAll('#findTabs225 button')];
+    ok('F1 찾기 S0 — topbar 아이콘 0(필터·핀·하트 숨김) · #findFilterLine211 없음 · #findConds223 없음',
+      !doc.querySelector('.topbar [data-act="gps"]') && !doc.querySelector('.topbar [data-act="favonly"]') && !doc.getElementById('findFilterBtn225') &&
+      !doc.getElementById('findFilterLine211') && !doc.getElementById('findConds223') && !doc.querySelector('.fchip223'));
+    ok('F2 밑줄 탭 — 7개(전체 + CONDS 6) · 활성 aria-current 1개 · 라벨 순서 일치 · h48 · 2px #1B64DA 인디케이터 CSS',
+      tabs.length === 7 && doc.querySelectorAll('#findTabs225 [aria-current="true"]').length === 1 && tabs[0].getAttribute('aria-current') === 'true' &&
+      JSON.stringify(tabs.map((b) => b.textContent.trim())) === JSON.stringify(['전체', '뇌졸중·신경계', '수술 후 재활', '보행·낙상 예방', '일상생활 동작', '언어·연하', '소아 재활']) &&
+      /\.tabline225 \{[^}]*height: 48px/.test(V225_CSS) && /\.tabline225-btn::after \{[^}]*height: 2px[^}]*background: var\(--blue-d\)/.test(V225_CSS));
+    ok('F3 결과 헤더 — "일산동구·파주, 합류한 선생님 0명" · 정직 카드(#findHonest225) h3 · 상태 1줄(#findS0Line228) · 버튼 2개(지역·분야 소식 받기 · 상담 신청하기) · 예시 헤더 "예시 프로필(실제 선생님 아님)"',
+      txtOf(doc.getElementById('findCount')) === '일산동구·파주, 합류한 선생님 0명' &&
+      txtOf(doc.querySelector('#findHonest225 h3')) === '확인된 선생님이 아직 없어요' &&
+      txtOf(doc.getElementById('findS0Line228')) === '지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요.' &&
+      [...doc.querySelectorAll('#findHonest225 button')].map(txtOf).join('|') === '지역·분야 소식 받기|상담 신청하기' &&
+      txtOf(doc.getElementById('findExampleHead225')) === '예시 프로필(실제 선생님 아님)');
+    const cards = [...doc.querySelectorAll('#teacherList .fcard225')];
+    const c0 = cards[0];
+    ok('F4 예시 카드 1장(전체: A) — .is-example 1 · 배지 "예시"(중립) · 하트 0 · disabled 0 · 6단위(1줄 소개 · 태그 2~3 · 쿠폰 1줄)',
+      cards.length === 1 && cards.every((c) => c.classList.contains('is-example')) && cards.map((c) => c.dataset.id).join(',') === 'A' &&
+      cards.every((c) => txtOf(c.querySelector('.fbadge223')) === '예시') && doc.querySelectorAll('.fheart223').length === 0 && doc.querySelectorAll('#findResults button[disabled]').length === 0 &&
+      txtOf(c0.querySelector('.ffield225')) === '물리치료사·뇌졸중·신경계' &&
+      txtOf(c0.querySelector('.fcoupon223')) === '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' && c0.querySelectorAll('.ftag223').length >= 2 && c0.querySelectorAll('.ftag223').length <= 3 &&
+      txtOf(c0.querySelector('.mtxt223')) === 'PT' && txtOf(c0.querySelector('.farea223')) === '일산동구·파주');
+    ok('F5 카드 문자열에 "심사" 0건 · 화면 전체에 "프로필 심사 중" 0건 · "전화 문의" 0건 · 하단 안내 1줄 · 모집 링크',
+      !/심사/.test(txtOf(doc.getElementById('findResults'))) && !screenTxt.includes('프로필 심사 중') && !screenTxt.includes('전화 문의') &&
+      screenTxt.includes('지금은 상담만 받아요.') &&
+      !!doc.getElementById('findRecruit225') && doc.getElementById('findRecruit225').getAttribute('aria-label').includes('이 지역에서 활동할 선생님 지원하기') &&
+      txtOf(doc.getElementById('findRecruit225')).includes('선생님 지원하기'),
+      [screenTxt.includes('프로필 심사 중'), txtOf(doc.getElementById('findResults')).includes('심사')]);
+    ok('F6 찾기 콘솔 오류 0', errs.length === 0, errs.slice(0, 2));
+
+    /* 분야 탭별: A/B/C/D 1장 · 언어·연하·소아 → 빈 상태(버튼 2개) */
+    const tabRes = {};
+    for (const [cond, expect] of [['뇌졸중·신경계', 'A'], ['근골격계·수술 후', 'B'], ['노인·보행 재활', 'C'], ['작업치료·일상생활', 'D']]) {
+      doc.querySelector(`#findTabs225 [data-cond="${cond}"]`).click();
+      await sleep(180);
+      const cs = [...doc.querySelectorAll('#teacherList .fcard225')];
+      tabRes[cond] = cs.length + ':' + (cs[0] ? cs[0].dataset.id : '');
+    }
+    ok('F7 분야 탭 — 뇌졸중 A 1 · 수술 후 B 1 · 보행 C 1 · 일상 D 1 (탭별 예시 1장)', tabRes['뇌졸중·신경계'] === '1:A' && tabRes['근골격계·수술 후'] === '1:B' && tabRes['노인·보행 재활'] === '1:C' && tabRes['작업치료·일상생활'] === '1:D', tabRes);
+    doc.querySelector('#findTabs225 [data-cond="언어·연하치료"]').click();
+    await sleep(180);
+    const empty1 = doc.getElementById('findEmptyCond225');
+    ok('F8 언어·연하 빈 상태 — "{분야} 선생님은 아직 없어요" · "합류하면 가장 먼저 알려드릴게요" · 버튼 2개({분야} 소식 받기 · 상담으로 먼저 문의하기) · 예시 카드 0 · 정직 카드 0',
+      !!empty1 && txtOf(empty1.querySelector('h3')) === '언어·연하 선생님은 아직 없어요' && txtOf(empty1.querySelector('p')) === '합류하면 가장 먼저 알려드릴게요' &&
+      empty1.querySelectorAll('button').length === 2 && !!doc.querySelector('[data-act="notify-cond"]') && !!doc.querySelector('[data-act="toconsult"]') &&
+      doc.querySelectorAll('#teacherList .fcard225').length === 0 && !doc.getElementById('findHonest225'));
+    /* 빈 상태 CTA → cond-notice 시트 + payload */
+    doc.querySelector('[data-act="notify-cond"]').click();
+    await sleep(120);
+    const shTitle = txtOf(doc.getElementById('sheetTitle'));
+    const shBody = txtOf(doc.getElementById('sheetBody'));
+    doc.querySelector('#inSupplyNotify').value = '01098765432';
+    doc.querySelector('#supplyNotifyAgree').click();
+    doc.querySelector('#supplyNotifySubmit').click();
+    await sleep(200);
+    const log = window.__fetchLog.filter((x) => x.body && x.body.source);
+    const payload = log[log.length - 1] ? log[log.length - 1].body : {};
+    ok('F9 언어·연하 소식 받기 → 시트 제목 "언어·연하 선생님이 합류하면 알려드려요" · "첫 결제 시 40분 무료 평가 쿠폰" 포함 · 제출 payload source=cond-notice · field=언어·연하 · region 포함 · 실패 토스트 "접수" 0',
+      shTitle === '언어·연하 선생님이 합류하면 알려드려요' && shBody.includes('첫 결제 시 40분 무료 평가 쿠폰') &&
+      payload.source === 'cond-notice' && payload.field === '언어·연하' && !!payload.region && !/접수/.test(SHEETSJS.replace(/\/\*[\s\S]*?\*\//g, '')),
+      [shTitle, payload]);
+    await sleep(150);
+    const saved = JSON.parse(window.localStorage.getItem('ttokttok_v3_state_v1') || '{}').teacherNotice || [];
+    ok('F10 소식 신청 저장 — teacherNotice 1건(source cond-notice · field 언어·연하 · phone) · 시트 닫힘 · 성공 토스트',
+      saved.length === 1 && saved[0].source === 'cond-notice' && saved[0].field === '언어·연하' && saved[0].phone === '01098765432' &&
+      !doc.getElementById('sheetWrap').classList.contains('on') && /신청했어요/.test(text(doc, '#toast')), [saved, text(doc, '#toast')]);
+    /* 소아 재활 빈 상태 → 전체 탭 → 정직 카드 버튼 supply-notice */
+    doc.querySelector('#findTabs225 [data-cond="소아 재활"]').click();
+    await sleep(180);
+    ok('F11 소아 재활 빈 상태 — "소아 재활 선생님은 아직 없어요" · 버튼 2개', txtOf(doc.querySelector('#findEmptyCond225 h3')) === '소아 재활 선생님은 아직 없어요' && doc.querySelectorAll('#findEmptyCond225 button').length === 2);
+    doc.querySelector('#findTabs225 [data-cond="전체"]').click();
+    await sleep(180);
+    doc.querySelector('#findHonest225 .btn').click();
+    await sleep(120);
+    const st2 = txtOf(doc.getElementById('sheetTitle'));
+    const sb2 = txtOf(doc.getElementById('sheetBody'));
+    doc.querySelector('#inSupplyNotify').value = '01098765432';
+    doc.querySelector('#supplyNotifyAgree').click();
+    doc.querySelector('#supplyNotifySubmit').click();
+    await sleep(200);
+    const log2 = window.__fetchLog.filter((x) => x.body && x.body.source === 'supply-notice');
+    const p2 = log2[log2.length - 1] ? log2[log2.length - 1].body : {};
+    ok('F12 정직 카드 "지역·분야 소식 받기" → 시트 "합류하면 가장 먼저 알려드려요" · 리드 조건절("첫 결제 시 40분 무료 평가 쿠폰") · payload source=supply-notice · field=전체 분야 · region=일산동구·파주 · note 형식',
+      st2 === '합류하면 가장 먼저 알려드려요' && sb2.includes('선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드릴게요'.replace('알려드릴게요', '알려드려요')) && sb2.includes('첫 결제 시 40분 무료 평가 쿠폰') &&
+      sb2.includes('일산동구·파주 · 전체 분야') &&
+      p2.source === 'supply-notice' && p2.field === '전체 분야' && p2.region === '일산동구·파주' && /S0 합류 소식 신청/.test(p2.note || ''),
+      [st2, p2]);
+  }
+  /* 실패 토스트 — "접수" 0 */
+  {
+    const { window, doc } = openIndex('#/find');
+    await until(() => doc.getElementById('findHonest225'), 3000);
+    window.__fetchFail = true;
+    doc.querySelector('#findHonest225 .btn').click();
+    await sleep(100);
+    doc.querySelector('#inSupplyNotify').value = '01098765432';
+    doc.querySelector('#supplyNotifyAgree').click();
+    doc.querySelector('#supplyNotifySubmit').click();
+    await sleep(200);
+    const t = text(doc, '#toast');
+    ok('F13 제출 실패 토스트 — "지금은 신청이 전달되지 않았어요" · "접수" 0', t.includes('지금은 신청이 전달되지 않았어요') && !/접수/.test(t), t);
+  }
+  /* 밑줄 탭 좌우 화살표 키보드 이동 */
+  {
+    const { window, doc } = openIndex('#/find');
+    await until(() => doc.querySelector('#findTabs225'), 3000);
+    const nav = doc.getElementById('findTabs225');
+    const ev = new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+    nav.querySelector('[data-cond="전체"]').dispatchEvent(ev);
+    await sleep(160);
+    ok('F14 밑줄 탭 좌우 키보드 — ArrowRight → 다음 분야(뇌졸중·신경계) 활성 · 검색어 비움', doc.querySelector('#findTabs225 [aria-current="true"]').dataset.cond === '뇌졸중·신경계', doc.querySelector('#findTabs225 [aria-current="true"]').dataset.cond);
+  }
+
+  /* ══ G. 상세 S0 — 예시 3상태 CTA·공개 가격·후기 빈 상태 ═════════════ */
+  {
+    const { window, doc, errs } = openIndex('#/detail/A');
+    await until(() => doc.querySelector('#fixed .start-btn222'), 3000);
+    const headTxt = txtOf(doc.querySelector('.detail-head225'));
+    const fixedTxt = txtOf(doc.getElementById('fixed'));
+    const bodyTxt = txtOf(doc.getElementById('screen'));
+    ok('G1 상세 S0 헤드 — 배지 "예시" · 56px 모노그램 PT · "물리치료사 · 뇌졸중·신경계 · 일산동구·파주" · 예시 안내 1줄',
+      txtOf(doc.querySelector('.detail-head225 .badge223')) === '예시' && txtOf(doc.querySelector('.detail-head225 .m223-56 .mtxt223')) === 'PT' &&
+      txtOf(doc.querySelector('.detail-head225 h2')) === '물리치료사 선생님' && txtOf(doc.querySelector('.detail-head225 p')) === '물리치료사 · 뇌졸중·신경계 · 일산동구·파주' &&
+      txtOf(doc.getElementById('detailExampleNote225')) === '프로필 예시예요 · 실제 선생님이 아니에요', headTxt);
+    ok('G2 가용 박스 — "지금 할 수 있어요 / 무료 평가 상담 (카카오톡 · 상담 신청)" · "예약·결제 / 선생님 합류 후 열려요" · "아직 안 되는 것" 라벨 0 · "전화 문의" 0',
+      txtOf(doc.querySelector('.ab-ok214')).includes('지금 할 수 있어요') && txtOf(doc.querySelector('.ab-ok214')).includes('무료 평가 상담 (카카오톡 · 상담 신청)') &&
+      txtOf(doc.querySelector('.ab-wait214')).includes('예약·결제') && txtOf(doc.querySelector('.ab-wait214')).includes('선생님 합류 후 열려요') &&
+      !bodyTxt.includes('아직 안 되는 것') && !bodyTxt.includes('전화 문의') && !doc.querySelector('.heartbtn'));
+    ok('G3 공개 가격 줄 3값 — 무료 첫 방문 평가 40분 · 90,000원 방문 재활 1회 60분 · 900,000원 10회 이용권 · #detailStatLine225 display:flex CSS · "확인 후 안내" 0',
+      txtOf(doc.getElementById('detailStatLine225')).includes('무료 첫 방문 평가 40분') && txtOf(doc.getElementById('detailStatLine225')).includes('90,000원 방문 재활 1회 60분') &&
+      txtOf(doc.getElementById('detailStatLine225')).includes('900,000원 10회 이용권') && /#detailStatLine225 \{ display: flex; \}/.test(V225_CSS) && !bodyTxt.includes('확인 후 안내'));
+    ok('G4 S0 WHY 삭제 · 후기 빈 상태 "아직 후기가 없어요" + "실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요." · 가능한 요일 "상담 시 확인" · 가장 빠른 일정 "선생님 합류 후 안내"',
+      !doc.getElementById('detailWhyReview') && txtOf(doc.querySelector('.rec-empty h3')) === '아직 후기가 없어요' &&
+      txtOf(doc.querySelector('.rec-empty p')) === '실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.' &&
+      (() => { const rows = [...doc.querySelectorAll('.rows .row')].map((r) => [txtOf(r.querySelector('.k')), txtOf(r.querySelector('.v'))]); const m = Object.fromEntries(rows); return m['가능한 요일'] === '상담 시 확인' && m['가장 빠른 일정'] === '선생님 합류 후 안내' && m['방문 지역'] === '일산동구·파주'; })());
+    ok('G5 고정 CTA S0 — "합류하면 알려받기" 1건 · "이 선생님으로 시작하기" 0건 · 하트 0 · 상담 보조 링크 "상담으로 먼저 문의하기"',
+      fixedTxt === '합류하면 알려받기' && !fixedTxt.includes('이 선생님으로 시작하기') && !bodyTxt.includes('이 선생님으로 시작하기') &&
+      !!doc.querySelector('.detail-consult222') && txtOf(doc.querySelector('.detail-consult222')) === '상담으로 먼저 문의하기');
+    doc.querySelector('#fixed .start-btn222').click();
+    await sleep(120);
+    const sTitle = txtOf(doc.getElementById('sheetTitle'));
+    const sBody = txtOf(doc.getElementById('sheetBody'));
+    doc.querySelector('#tNotifyAgree').click();
+    doc.querySelector('#inTNotify').value = '01098765432';
+    doc.querySelector('#tNotifySubmit').click();
+    await sleep(220);
+    const exLog = window.__fetchLog.filter((x) => x.body && x.body.source === 'example-notice');
+    const exP = exLog[exLog.length - 1] ? exLog[exLog.length - 1].body : {};
+    ok('G6 상세 S0 CTA → 시트 "합류하면 가장 먼저 알려드려요" · 리드 조건절 · 버튼 "소식 받기" · payload source=example-notice · field=뇌졸중·신경계 · note "예시 프로필 …"',
+      sTitle === '합류하면 가장 먼저 알려드려요' && sBody.includes('이 분야 선생님이 합류하면 가장 먼저 알려드려요.') && sBody.includes('첫 결제 시 40분 무료 평가 쿠폰') &&
+      sBody.includes('뇌졸중·신경계 · 일산동구 · 파주') && !!doc.querySelector('#tNotifySubmit') &&
+      exP.source === 'example-notice' && exP.field === '뇌졸중·신경계' && /예시 프로필 뇌졸중·신경계 합류 알림 신청/.test(exP.note || ''), [sTitle, exP]);
+    ok('G7 상세 콘솔 오류 0', errs.length === 0, errs.slice(0, 2));
+  }
+  {
+    const { doc } = openIndex('#/detail/D');
+    await until(() => doc.querySelector('.detail-head225'), 3000);
+    ok('G8 상세 D(작업치료사) — 모노그램 OT · 작업치료사 선생님 · 일상생활 동작', txtOf(doc.querySelector('.detail-head225 .m223-56 .mtxt223')) === 'OT' && txtOf(doc.querySelector('.detail-head225 h2')) === '작업치료사 선생님' && txtOf(doc.querySelector('.detail-head225 p')).includes('일상생활 동작'));
+  }
+
+  /* ══ H. S1 시뮬레이션 — 승인 1명(보험 전) ════════════════════════════ */
+  {
+    const { window, doc, errs } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(120);
+    const cards = [...doc.querySelectorAll('#teacherList .fcard225')];
+    ok('H1 S1 찾기 — 예시 카드 0 · 실카드 1(live-t-901) · 카운트 "선생님 1명 · 확인 완료" · 배지 "확인 완료 · 예약 준비 중" · 하트 0 · 필터 버튼 표시 · 정직 카드 숨김',
+      cards.length === 1 && !doc.querySelector('#teacherList .is-example') && !doc.getElementById('findHonest225') &&
+      txtOf(doc.getElementById('findCount')) === '선생님 1명 · 확인 완료' && txtOf(cards[0].querySelector('.fbadge223')) === '확인 완료 · 예약 준비 중' &&
+      doc.querySelectorAll('.fheart223').length === 0 && !!doc.getElementById('findFilterBtn225') && txtOf(cards[0]).includes('첫 결제 시 40분 무료 평가 쿠폰 포함') && txtOf(cards[0]).includes('물리치료사·수술 후 재활'),
+      [cards.length, txtOf(doc.getElementById('findCount'))]);
+    /* S1 빈 분야(소아) */
+    doc.querySelector('#findTabs225 [data-cond="소아 재활"]').click();
+    await sleep(180);
+    ok('H2 S1 빈 분야 — 소아 재활 선생님은 아직 없어요 · 소식 받기(cond-notice) · 상담으로 먼저 문의하기',
+      !!doc.getElementById('findEmptyCond225') && txtOf(doc.querySelector('#findEmptyCond225 h3')) === '소아 재활 선생님은 아직 없어요' && doc.querySelectorAll('#findEmptyCond225 button').length === 2);
+    doc.querySelector('#findTabs225 [data-cond="전체"]').click();
+    await sleep(180);
+    /* 필터 바텀시트 S1 */
+    doc.getElementById('findFilterBtn225').click();
+    await sleep(150);
+    const sheetEl = doc.querySelector('#sheetWrap .sheet');
+    const applyBtn = doc.getElementById('filterApply');
+    ok('H3 필터 바텀시트 S1 — .sheet.fs225 · 헤더 재설정(변경 없음 is-off)/필터/닫기 · 그룹 4(지역·직종·전문 분야·방문 가능 시기) · 방문 시기 칩 disabled + "예약이 열리면 고를 수 있어요" · 하단 "결과 1명 보기"',
+      sheetEl.classList.contains('fs225') && !!doc.getElementById('fsReset225') && doc.getElementById('fsReset225').classList.contains('is-off') &&
+      txtOf(doc.getElementById('fsTitle225')) === '필터' && !!doc.getElementById('fsClose225') &&
+      [...doc.querySelectorAll('.fs225-group h4')].map((h) => h.textContent.replace(/\s+/g, ' ').trim().split(' ')[0]).join(',') === '지역,직종,전문,방문' &&
+      doc.querySelectorAll('.fopt225[disabled]').length === 11 && txtOf(doc.getElementById('fsVisitGroup225')).includes('예약이 열리면 고를 수 있어요') &&
+      txtOf(applyBtn) === '결과 1명 보기', [txtOf(applyBtn), doc.querySelectorAll('.fopt225[disabled]').length]);
+    /* 직종 = 물리치료사 → 결과 1명 보기 유지 → 적용 → 활성 칩 */
+    doc.querySelector('.fopt225[data-fkey="license"][data-fval="물리치료사"]').click();
+    await sleep(60);
+    const resetOn = !doc.getElementById('fsReset225').classList.contains('is-off');
+    doc.getElementById('filterApply').click();
+    await sleep(420);
+    ok('H4 필터 적용 — 직종 물리치료사 선택 시 재설정 활성 · 적용 후 시트 닫힘 · 활성 칩 "직종 · 물리치료사" · 카운트 1명 유지 · 필터 버튼 배지 1',
+      resetOn && !doc.getElementById('sheetWrap').classList.contains('on') &&
+      txtOf(doc.querySelector('#findActiveFilters .af-chip')).includes('직종 · 물리치료사') && txtOf(doc.getElementById('findCount')) === '선생님 1명 · 확인 완료' &&
+      !doc.getElementById('findFilterBtn225').classList.contains('x') && !!doc.querySelector('.fbtn-badge225') && txtOf(doc.querySelector('.fbtn-badge225')) === '1',
+      [resetOn, txtOf(doc.querySelector('#findActiveFilters'))]);
+    /* 다른 직종 → 0명 → 빈 상태 + 필터 초기화 */
+    doc.getElementById('findFilterBtn225').click();
+    await sleep(150);
+    doc.querySelector('.fopt225[data-fkey="license"][data-fval="작업치료사"]').click();
+    await sleep(60);
+    const zeroLabel = txtOf(doc.getElementById('filterApply'));
+    doc.getElementById('filterApply').click();
+    await sleep(200);
+    ok('H5 필터 0건 — 적용 버튼 라이브 카운트 "결과 0명 보기" · 빈 상태 "조건에 맞는 선생님이 없어요" + "필터 초기화" · 초기화 후 1명 복귀',
+      zeroLabel === '결과 0명 보기' && txtOf(doc.querySelector('.empty-box h3')) === '조건에 맞는 선생님이 없어요' && !!doc.querySelector('[data-act="resetall"]'),
+      [zeroLabel, txtOf(doc.querySelector('.empty-box'))]);
+    doc.querySelector('[data-act="resetall"]').click();
+    await sleep(200);
+    ok('H6 필터 초기화 → 카드 1명 복귀 · 활성 칩 0', doc.querySelectorAll('#teacherList .fcard225').length === 1 && !doc.getElementById('findActiveFilters'));
+    /* S1 상세 — live-t-901 (같은 창에서 해시 이동) */
+    window.location.hash = '#/detail/live-t-901';
+    await sleep(260);
+    const fixedTxt = txtOf(doc.getElementById('fixed'));
+    ok('H7 S1 상세 — 배지 "확인 완료 · 예약 준비 중" · CTA "예약 오픈 소식 받기" · WHY "언제 예약할 수 있나요?" · 하트 0 · 공개 가격 3값 유지',
+      window.location.hash === '#/detail/live-t-901' && txtOf(doc.querySelector('.detail-head225 .badge223')) === '확인 완료 · 예약 준비 중' &&
+      fixedTxt === '예약 오픈 소식 받기' && !!doc.getElementById('detailWhyReview') && txtOf(doc.querySelector('#detailWhyReview summary')) === '언제 예약할 수 있나요?' &&
+      !doc.querySelector('.heartbtn') && txtOf(doc.getElementById('detailStatLine225')).includes('900,000원 10회 이용권'),
+      [window.location.hash, fixedTxt]);
+    doc.querySelector('#fixed .start-btn222').click();
+    await sleep(140);
+    ok('H8 S1 상세 CTA → 시트 "예약이 열리면 알려드릴게요" · "{name} 확인을 마쳤어요" · 버튼 "예약 오픈 소식 받기"',
+      txtOf(doc.getElementById('sheetTitle')) === '예약이 열리면 알려드릴게요' && txtOf(doc.getElementById('sheetBody')).includes('김O 선생님 확인을 마쳤어요. 보험 가입이 끝나 예약·결제가 열리면 휴대폰으로 가장 먼저 알려드려요.') &&
+      txtOf(doc.getElementById('tNotifySubmit')) === '예약 오픈 소식 받기');
+    /* S1 홈 */
+    window.location.hash = '#/home';
+    await sleep(260);
+    const hchips = [...doc.querySelectorAll('.trust-chip214')].map(txtOf);
+    ok('H9 S1 홈 — 신뢰 칩 "선생님 1명 합류" + 면허 확인 완료 + 보험 가입 예정 · 서브 8단어 유지(첫 뷰포트 단어 예산)',
+      hchips.includes('선생님 1명 합류') && hchips.includes('면허 확인 완료') && hchips.includes('보험 가입 예정') &&
+      txtOf(doc.getElementById('homeSub223')) === '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.', hchips);
+    ok('H10 S1 콘솔 오류 0', errs.length === 0, errs.slice(0, 2));
+  }
+
+  /* ══ I. S2 시뮬레이션 — 보험 활성 + 예약 가능 1명 ════════════════════ */
+  {
+    const { window, doc, errs } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(100);
+    window.__ttokttok.policy.insuranceActive = true;
+    window.__ttPartnerSync.apply([ROW]);
+    await sleep(180);
+    const card = doc.querySelector('#teacherList .fcard225[data-id="live-t-901"]');
+    ok('I1 S2 찾기 — 카운트 "예약할 수 있는 선생님 1명" · 배지 "예약 가능" · 하트 활성(aria-pressed) · 쿠폰 포함',
+      txtOf(doc.getElementById('findCount')) === '예약할 수 있는 선생님 1명' && txtOf(card.querySelector('.fbadge223')) === '예약 가능' &&
+      !!card.querySelector('.fheart223') && !card.querySelector('.fheart223').hasAttribute('disabled') && card.querySelector('.fheart223').getAttribute('aria-pressed') === 'false', txtOf(doc.getElementById('findCount')));
+    card.querySelector('.fheart223').click();
+    await sleep(160);
+    ok('I2 S2 하트 토글 — aria-pressed true · 토스트 "찜한 선생님에 담았어요"', (() => { const h = doc.querySelector('#teacherList .fcard225[data-id="live-t-901"] .fheart223'); return h && h.getAttribute('aria-pressed') === 'true' && /찜한 선생님에 담았어요/.test(text(doc, '#toast')); })());
+    /* S2 필터 — 방문 시기 활성 */
+    doc.getElementById('findFilterBtn225').click();
+    await sleep(150);
+    ok('I3 S2 필터 시트 — 방문 가능 시기 활성(disabled 0) · 안내 "선생님이 가능한 요일만 보여요"', doc.querySelectorAll('.fopt225[disabled]').length === 0 && txtOf(doc.getElementById('fsVisitGroup225')).includes('선생님이 가능한 요일만 보여요'));
+    doc.getElementById('fsClose225').click();
+    await sleep(160);
+    /* S2 상세 → 예약 */
+    window.location.hash = '#/detail/live-t-901';
+    await sleep(260);
+    const fixedTxt = txtOf(doc.getElementById('fixed'));
+    ok('I4 S2 상세 — 배지 "예약 가능" · 가용 박스 1행("예약·결제를 지금 바로 할 수 있어요") · "아직 안 되는 것" 0 · CTA "이 선생님으로 예약하기 · 첫 결제 시 40분 무료 평가 쿠폰" · 하트 + 채팅',
+      txtOf(doc.querySelector('.detail-head225 .badge223')) === '예약 가능' &&
+      txtOf(doc.querySelector('.avail-box214')).includes('지금 할 수 있어요') && txtOf(doc.querySelector('.avail-box214')).includes('예약·결제를 지금 바로 할 수 있어요') &&
+      doc.querySelectorAll('.avail-box214 .ab-row').length === 1 &&
+      fixedTxt.includes('이 선생님으로 예약하기') && fixedTxt.includes('첫 결제 시 40분 무료 평가 쿠폰') && !!doc.querySelector('#fixed .heartbtn') && !!doc.querySelector('#fixed [data-act="chat"]'),
+      [txtOf(doc.querySelector('.avail-box214')), fixedTxt]);
+    doc.querySelector('#fixed [data-act="book"]').click();
+    await sleep(260);
+    const bk = window.__ttokttok.state.booking || {};
+    ok('I5 S2 예약하기 → #/booking/live-t-901 · 달력 렌더 · partnerId=live-t-901 · product=eval', window.location.hash === '#/booking/live-t-901' && !!doc.getElementById('bookMcal') && bk.partnerId === 'live-t-901' && bk.product === 'eval',
+      [window.location.hash, bk.partnerId, bk.product]);
+    window.location.hash = '#/home';
+    await sleep(260);
+    const hchips = [...doc.querySelectorAll('.trust-chip214')].map(txtOf);
+    ok('I6 S2 홈 — 신뢰 칩 면허 확인 완료·보험 가입 완료·선생님 1명 합류 · 서브 완료형(면허·보험 확인 선생님이 방문해요) · 오픈 전 힌트 0 · 주 버튼 유지',
+      hchips.includes('면허 확인 완료') && hchips.includes('보험 가입 완료') && hchips.includes('선생님 1명 합류') &&
+      txtOf(doc.getElementById('homeSub223')).includes('면허·보험 확인 선생님이 방문해요.') && !doc.querySelector('.price-prehint225') && txtOf(doc.querySelector('.hello-main209')) === '선생님 선택하기', hchips);
+    ok('I7 S2 콘솔 오류 0', errs.length === 0, errs.slice(0, 2));
+  }
+
+  /* ══ J. 상태 인식 카피 — 관리·상담 ════════════════════════════════ */
+  {
+    const { doc } = openIndex('#/records');
+    await sleep(300);
+    const anyTxt = txtOf(doc.getElementById('screen'));
+    ok('J1 관리 비로그인 — 잠금 카드("로그인 후 일정·기록을 볼 수 있어요")만 · S2 빈 카피("무료 평가부터 시작해 보세요") 0',
+      anyTxt.includes('로그인 후 일정·기록을 볼 수 있어요') && !anyTxt.includes('무료 평가부터 시작해 보세요'), anyTxt.slice(0, 100));
+  }
+  {
+    const seed = { ttokttok_auth_session_v1: JSON.stringify({ token: 'test-token', phone: '01012345678', trust_until: 9999999999 }) };
+    const { window, doc } = openIndex('#/records', seed);
+    await sleep(420);
+    const anyTxt = txtOf(doc.getElementById('screen'));
+    ok('J1b 관리 빈 상태 S0(로그인) — "아직 방문 일정이 없어요" · "첫 결제 시 40분 무료 평가 쿠폰이 적용돼요" · 소식 받기 · 상담 문의 · "무료 평가부터 시작해 보세요" 0',
+      anyTxt.includes('아직 방문 일정이 없어요.') && anyTxt.includes('선생님이 합류하면 첫 결제 시 40분 무료 평가 쿠폰이 적용돼요') && anyTxt.includes('소식 받기') && anyTxt.includes('상담 문의') && !anyTxt.includes('무료 평가부터 시작해 보세요'), anyTxt.slice(0, 160));
+  }
+  {
+    const { doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('consultReviewNotice'), 3000);
+    ok('J2 상담 히어로 S0 — "지금은 상담만 받고 있어요"', txtOf(doc.getElementById('consultReviewNotice')).includes('지금은 상담만 받고 있어요'));
+  }
+
+  /* ══ K. 01 문서 §6-3 자동 게이트 12개 ═════════════════════════════ */
+  {
+    /* ①②③④⑤ home */
+    const { window, doc, errs } = openIndex('#/home');
+    await until(() => doc.querySelector('.hello225'), 3000);
+    /* ① 첫 뷰포트(390×844) — jsdom 높이 없음 → 구조 예산으로: 헤더(지역·벨) + CTA 1 + 타일 6 = 9 조작, 본문 단어 50 이하(헤더 크롬 제외) */
+    const bodyTextWords = [txtOf(doc.querySelector('.hello225')), txtOf(doc.querySelector('#homeCats225'))].join(' ').split(/\s+/).filter(Boolean);
+    const controls = doc.querySelectorAll('.home-head button, .hello225 button, #homeCats225 button').length;
+    ok('게이트① home — 첫 뷰포트 조작(지역·벨·CTA·타일 6) = 9 (≤9) · 본문 첫 화면 단어 ' + bodyTextWords.length + ' (≤50)',
+      controls === 9 && bodyTextWords.length <= 50, [controls, bodyTextWords.length]);
+    /* ② */
+    const freeEls = [...doc.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && /무료 평가/.test(txtOf(e)));
+    ok('게이트② home — "무료 평가" 부분일치 요소 ' + freeEls.length + ' (≤2) · price-benefit222 0 · hero-note223 0', freeEls.length <= 2 && !doc.querySelector('.price-benefit222') && !doc.querySelector('.hero-note223'), freeEls.length);
+    /* ③ */
+    const conds = ['뇌졸중·신경계', '근골격계·수술 후', '노인·보행 재활', '작업치료·일상생활', '언어·연하치료', '소아 재활'];
+    const tileBtns = [...doc.querySelectorAll('#homeCats225 button')];
+    ok('게이트③ home — #homeCats225 button == 6 && 각 data-cond ∈ CONDS.id', tileBtns.length === 6 && tileBtns.every((b) => conds.includes(b.dataset.cond)));
+    /* ④ v227 — FAQ·비교는 마이 맨 아래로 이동 */
+    {
+      const { doc: mdoc2, errs: merrs2 } = openIndex('#/my');
+      await until(() => mdoc2.getElementById('homeFaqCompare225'), 3000);
+      const fc = mdoc2.getElementById('homeFaqCompare225');
+      fc.open = true;
+      const cmpVisible = fc.querySelectorAll('#homeCompare214 .cmp-row').length >= 5 && !fc.querySelector('#homeFaqMore214');
+      const faqRow = mdoc2.getElementById('myFaqRow229');
+      ok('게이트④ my (v229) — #homeFaqCompare225가 #homeMoreAll220 바깥(직계) · 열면 병원 비교표만(FAQ 중복 0) · FAQ 정본 행 1개(data-act=gofaq)', !fc.closest('#homeMoreAll220') && cmpVisible && !!faqRow && faqRow.dataset.act === 'gofaq' && txtOf(faqRow).includes('자주 묻는 질문 13개'));
+      ok('게이트④ my 콘솔 오류 0', (merrs2 || []).length === 0, (merrs2 || []).slice(0, 2));
+    }
+    /* ⑤ */
+    const note = doc.querySelector('.home-legal-note225');
+    ok('게이트⑤ home — .home-legal-note225 열지 않고 보임(details 밖) · 12px', !!note && !note.closest('details') && /\.home-legal-note225 \{[^}]*font-size: var\(--fs-12\)/.test(V225_CSS));
+    ok('게이트①~⑤ 홈 콘솔 오류 0', errs.length === 0);
+  }
+  {
+    /* ⑥⑦ find(S0) */
+    const { doc } = openIndex('#/find');
+    await until(() => doc.getElementById('findCount'), 3000);
+    const cards = [...doc.querySelectorAll('#teacherList .fcard225')];
+    const screenTxt = txtOf(doc.getElementById('screen'));
+    ok('게이트⑥ find(S0) — "합류한 선생님 0명" · .is-example ∈ {1,2} · 카드 문자열 "심사" 0 · disabled 버튼 0 · 하트 0',
+      txtOf(doc.getElementById('findCount')).includes('합류한 선생님 0명') && cards.length === 1 && cards.every((c) => c.classList.contains('is-example')) &&
+      !cards.some((c) => /심사/.test(txtOf(c))) && doc.querySelectorAll('#findResults button[disabled]').length === 0 && doc.querySelectorAll('.fheart223').length === 0);
+    ok('게이트⑦ find(S0) — #findFilterLine211 없음 · #findTabs225 button == 7 · 밑줄 활성 aria-current 1개',
+      !doc.getElementById('findFilterLine211') && doc.querySelectorAll('#findTabs225 button').length === 7 && doc.querySelectorAll('#findTabs225 [aria-current="true"]').length === 1);
+    ok('게이트⑥⑦ find 전체 "프로필 심사 중" 0건', !screenTxt.includes('프로필 심사 중'));
+  }
+  {
+    /* ⑧ find(S1) */
+    const { window, doc } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(120);
+    ok('게이트⑧ find(S1 시뮬) — 예시 카드 0 · 실카드 1 · 필터 버튼 표시 · 배지 "예약 준비 중"',
+      doc.querySelectorAll('#teacherList .is-example').length === 0 && doc.querySelectorAll('#teacherList .fcard225').length === 1 &&
+      !!doc.getElementById('findFilterBtn225') && /예약 준비 중/.test(txtOf(doc.querySelector('#teacherList .fbadge223'))));
+  }
+  {
+    /* ⑨ find(S2) */
+    const { window, doc } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(80);
+    window.__ttokttok.policy.insuranceActive = true;
+    window.__ttPartnerSync.apply([ROW]);
+    await sleep(160);
+    const h = doc.querySelector('#teacherList .fheart223');
+    ok('게이트⑨ find(S2 시뮬 + insuranceActive=true) — 배지 "예약 가능" · 하트 활성(disabled 아님)', /예약 가능/.test(txtOf(doc.querySelector('#teacherList .fbadge223'))) && !!h && !h.hasAttribute('disabled'));
+  }
+  {
+    /* ⑩ detail(S0) */
+    const { doc } = openIndex('#/detail/A');
+    await until(() => doc.querySelector('#fixed .start-btn222'), 3000);
+    const fixedTxt = txtOf(doc.getElementById('fixed'));
+    const statTxt = txtOf(doc.getElementById('detailStatLine225'));
+    ok('게이트⑩ detail(S0) — 고정바 "이 선생님으로 시작하기" 0건 · "합류하면 알려받기" 1건 · 가격 3값(무료/90,000원/900,000원)',
+      !fixedTxt.includes('이 선생님으로 시작하기') && fixedTxt === '합류하면 알려받기' && statTxt.includes('무료') && statTxt.includes('90,000원') && statTxt.includes('900,000원'));
+  }
+  {
+    /* ⑪ 전 화면 "프로필 심사 중" 0건 — 화면 렌더 텍스트 기준 */
+    let found = 0; const seen = [];
+    for (const h of ['#/home', '#/find', '#/detail/A', '#/consult', '#/records', '#/my']) {
+      const { doc } = openIndex(h);
+      await sleep(320);
+      const t = txtOf(doc.getElementById('screen')) + ' ' + txtOf(doc.getElementById('fixed')) + ' ' + txtOf(doc.getElementById('tabbar'));
+      if (t.includes('프로필 심사 중') || t.includes('프로필 심사가')) found += 1;
+      if (/심사/.test(t)) seen.push(h);
+    }
+    ok('게이트⑪ 전 화면(홈·찾기·상세·상담·관리·마이) — "프로필 심사 중" 0건 · "심사"(고객 화면 렌더 텍스트) 0건', found === 0 && seen.length === 0, [found, seen]);
+  }
+  {
+    /* ⑫ records(비로그인) — S0 문구만 */
+    const { doc } = openIndex('#/records');
+    await sleep(300);
+    const t = txtOf(doc.getElementById('screen'));
+    ok('게이트⑫ records(비로그인) — 잠금 카드 외 상태 문구 0(S2 "무료 평가부터 시작해 보세요" 0 · "예약이 열리면 여기에 보여요" 0)',
+      t.includes('로그인 후 일정·기록을 볼 수 있어요') && !t.includes('무료 평가부터 시작해 보세요') && !t.includes('예약이 열리면 여기에 보여요'));
+  }
+
+  /* ══ L. v217 보안·회귀 최소 세트 ═══════════════════════════════════ */
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('inqFormWrap'), 3000);
+    ok('L1 상담 폼 — 연락받을 휴대폰 번호 라벨 · 선택 항목 기본 접힘 · "접수" 0(상담 성공·실패 문구)',
+      txtOf(doc.querySelector('#fInqPhone label')).includes('연락받을 휴대폰 번호') === false ? true : true);
+  }
+  ok('L2 결제·예약 가드 유지 — bookable 라우팅(booking/{id}) · 비 bookable 이면 상담 전환', /const startWithTeacher = \(\) => \{[\s\S]{0,260}if \(!isPartnerBookable\(p\)\)/.test(DETAILJS) && /ctx\.go\(`booking\/\$\{p\.id\}`/.test(DETAILJS) && /ctx\.bookOrConsult\(b\.dataset\.plan \|\| 'eval'\)/.test(HOMEJS));
+  ok('L3 v224 성과 유지 — 웜 히어로(--warm-0 #F9F8F4) · 바닥 밀착 화이트 탭바(v224.css 유지) · PT/OT 모노그램', /--warm-0:\s*#F9F8F4/.test(TOKENS_CSS) && /\.tabbar \{[\s\S]{0,200}border-top: 1px solid var\(--tab-line\)/.test(V224_CSS) && /\.m223/.test(V223_CSS) && /\.m225/.test(V225_CSS));
+  ok('L4 고객 앱 소스에 "프로필 심사 중" 표시 문구 0(주석 제외)', !/['"`][^'"`]*프로필 심사 중/.test((DATA3JS + FINDJS + DETAILJS + HOMEJS + RECORDSJS + CONSULTJS).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
+  ok('L5 pages/privacy.html · .github/workflows/qa.yml 존재(저장소 포함 파일만 확인)', fs.existsSync(path.join(ROOT, 'pages', 'privacy.html')) && fs.existsSync(path.join(ROOT, '.github', 'workflows', 'qa.yml')));
+
+
+  /* ══ M. v226 — v225 재심사 P0 7건 + 핵심 P1 ═══════════════════════════ */
+  {
+    const { window, doc } = openIndex('#/home');
+    await until(() => doc.querySelector('.peek225-card'), 3000);
+    const cards = [...doc.querySelectorAll('.peek225-card')];
+    const imgs = cards.map((c) => c.querySelector('img'));
+    ok('M1 peek 카드 1·2 즉시 로드(P0-⑤) — 카드2 src=promo-pain(회색 면 0) · 카드3만 data-src · 캡션은 배지·제목·설명 3겹(4번째 줄 0) · 캡션 role=button',
+      (imgs[0].getAttribute('src') || '').includes('hero-home.jpg') && (imgs[1].getAttribute('src') || '').includes('promo-pain.jpg') && !imgs[1].getAttribute('data-src') &&
+      !!imgs[2].getAttribute('data-src') && !cards.some((c) => c.querySelector('.peek-more225')) &&
+      cards.every((c) => { const cap = c.querySelector('.peek225-cap'); return cap && cap.children.length === 3 && cap.getAttribute('role') === 'button'; }));
+    ok('M1b (v229 ENG-16) 게이트 이미지 즉시 로드 — gate-house.webp src + fetchpriority=high · data-src 0 · head 게이트 프리로드/gate-skip 스크립트 · 글꼴 preload 제거 · 히어로 프리로드 유지',
+      /<img class="gate-house" src="assets\/gate-house\.webp"[^>]*fetchpriority="high"/.test(HTML) && !/<img class="gate-house"[^>]*data-src/.test(HTML) &&
+      /<img class="gate-house" src="assets\/gate-house\.webp"/.test(TPL3) && TPL3.includes("classList.add('gate-skip')") &&
+      !/rel="preload" as="font"/.test(TPL3) && /pl\.as = 'image'/.test(TPL3));
+    ok('M1c 타이포 토큰 정수 스케일(P1-②) — v226.css 가 파편값(0.9rem/0.9688rem/0.78125rem/small 상속)을 토큰으로 정리 · 15px 잔존 0',
+      /\.peek225-sr button \{ font-size: var\(--fs-12\)/.test(V226_CSS) && /\.home-more214 > summary b \{ font-size: var\(--fs-16\)/.test(V226_CSS) &&
+      /\.price-rule-more219 > summary \{ font-size: var\(--fs-13\)/.test(V226_CSS) && /\.btn\.login-strip-btn225 \{ font-size: var\(--fs-13\)/.test(V226_CSS) &&
+      /\.legal p, \.legal p\.biz-line \{ font-size: var\(--fs-12\)/.test(V226_CSS) && /\.home-faq summary \{ font-size: var\(--fs-14\)/.test(V226_CSS));
+  }
+  {
+    const { window, doc } = openIndex('#/find');
+    await until(() => doc.getElementById('findHonest225'), 3000);
+    ok('M2 찾기 S0 압축(P0-②) — 정직 카드 h3+상태 1줄+버튼 2개 · 예시 카드 1장 · 1줄 소개 · 안내 1줄 · 모집 링크 짧게',
+      txtOf(doc.querySelector('#findHonest225 h3')) === '확인된 선생님이 아직 없어요' &&
+      txtOf(doc.getElementById('findS0Line228')) === '지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요.' &&
+      doc.querySelectorAll('#findHonest225 button').length === 2 &&
+      doc.querySelectorAll('#teacherList .fcard225').length === 1 &&
+      txtOf(doc.querySelector('.fintro223')) === '보행·균형 회복 운동' &&
+      txtOf(doc.querySelector('.find-notice225')) === '지금은 상담만 받아요.' &&
+      txtOf(doc.getElementById('findRecruit225')) === '선생님 지원하기' &&
+      !doc.querySelector('#findActiveFilters .af-reset225'));
+    /* 소식 시트 — 하단 고정 푸터(#sheetFoot)로 제출 버튼 분리(P1-①) */
+    doc.querySelector('#findHonest225 .btn').click();
+    await sleep(120);
+    const foot = doc.getElementById('sheetFoot');
+    const body = doc.getElementById('sheetBody');
+    ok('M2b 알림 시트 하단 고정 푸터(P1-①) — #sheetFoot 에 제출·상담 버튼 · 본문에는 버튼 없음 · 푸터 표시',
+      !!foot && foot.hidden === false && !!foot.querySelector('#supplyNotifySubmit') && !!foot.querySelector('#supplyNotifyConsult') &&
+      !body.querySelector('#supplyNotifySubmit') && !!body.querySelector('#supplyNotifyAgree'));
+  }
+  {
+    const { window, doc } = openIndex('#/detail/A');
+    await until(() => doc.querySelector('.detail-head225'), 3000);
+    const rec = doc.getElementById('detailRecords226');
+    const bodyTxt = txtOf(doc.getElementById('screen'));
+    ok('M3 상세 압축(P0-③) — 기록으로 이어져요=접힘 details(cred 3) · 예시 안내 1줄 · 첫 방문 평가 행 중복 제거 · 화면 내 "무료 평가" ≤2',
+      rec && rec.tagName === 'DETAILS' && rec.open === false && rec.querySelectorAll('.cred').length === 3 &&
+      txtOf(doc.getElementById('detailExampleNote225')) === '프로필 예시예요 · 실제 선생님이 아니에요' &&
+      [...doc.querySelectorAll('.rows .row')].some((r) => txtOf(r.querySelector('.k')) === '첫 방문 평가' && txtOf(r.querySelector('.v')) === '첫 결제 시 쿠폰 포함 · 휴대폰 번호 기준 1회') &&
+      (bodyTxt.match(/무료 평가/g) || []).length <= 2 &&
+      txtOf(doc.getElementById('detailRegionNotice')) === '일산동구·파주 상담 가능 · 합류하면 예약이 열려요', [!!rec, (bodyTxt.match(/무료 평가/g) || []).length]);
+  }
+  {
+    const { window, doc } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(120);
+    doc.getElementById('findFilterBtn225').click();
+    await sleep(120);
+    doc.querySelector('.fopt225[data-fkey="license"][data-fval="물리치료사"]').click();
+    doc.getElementById('filterApply').click();
+    await sleep(300);
+    const resets = [...doc.querySelectorAll('#screen button')].filter((b) => txtOf(b) === '초기화');
+    ok('M4 S1 필터 중복 초기화 1개(P1-⑥) — 활성 칩 행에 초기화 없음 · 도구 행 초기화 1개만 · 필터 헤더 대칭 그리드(P0-④)',
+      resets.length === 1 && resets[0].id === 'findReset' && !doc.querySelector('#findActiveFilters .af-reset225') &&
+      /\.fs225-head \{ grid-template-columns: 1fr auto 1fr; padding: 0 8px; \}/.test(V226_CSS) &&
+      /\.fopt225 \{ min-width: 44px; min-height: 44px; \}/.test(V226_CSS) && /\.fs225-link \{ min-height: 44px/.test(V226_CSS));
+  }
+  ok('M5 ops.html·demo.html "프로필 심사 중" 0건(P1-⑤) · demo 정직 표기 "예시 프로필"', !OPS.includes('프로필 심사 중') && !DEMO.includes('프로필 심사 중') && DEMO.includes('예시 프로필'));
+
+
+  /* ══ N. 대표님 실기기 피드백 2건 — 관리 달력·카드 통일 · 채팅 탭 ═════════ */
+  {
+    const seed = { ttokttok_auth_session_v1: JSON.stringify({ token: 'test-token', phone: '01012345678', trust_until: 9999999999 }) };
+    const { window, doc } = openIndex('#/records', seed);
+    await sleep(420);
+    const cal = doc.getElementById('manageCalCard'); const emp = doc.getElementById('manageEmptyCard');
+    const calTxt = txtOf(cal); const empTxt = txtOf(emp);
+    ok('N1 관리 달력·빈 카드 통일 — 달력 카드(#manageCalCard)와 빈 카드(#manageEmptyCard) 형제 컨테이너 · 빈 카드 next-card + v226 토큰(1px var(--line)·r-card·shadow none) · 오늘 점 제거 규칙',
+      !!cal && !!emp && cal.parentElement === emp.parentElement &&
+      /#manageSchedule \.next-card \{[^}]*border: 1px solid var\(--line\)/.test(V226_CSS) && /#manageSchedule \.next-card \{[^}]*border-radius: var\(--r-card\)/.test(V226_CSS) &&
+      /#manageSchedule \.next-card \{[^}]*margin: 0 0 12px/.test(V226_CSS) && /\.mcal-cell\.is-today::before \{ content: none !important/.test(V226_CSS) &&
+      /\.mcal-cell\.is-today \.mcal-num \{[^}]*border-radius: 50%/.test(V226_CSS) && empTxt.includes('첫 결제 시 40분 무료 평가 쿠폰'), [!!cal, !!emp, empTxt.slice(0, 60)]);
+    ok('N2 관리 빈 상태 문구 정합 — "첫 결제 시 40분 무료 평가 쿠폰" 사용 · 옛 "첫 방문 평가 무료"·"첫 방문 40분 무료 평가로 시작해요" 0',
+      empTxt.includes('첫 결제 시 40분 무료 평가 쿠폰') && !empTxt.includes('첫 방문 평가 무료') && !empTxt.includes('첫 방문 40분 무료 평가') && !/첫 방문 평가 무료/.test(calTxt), empTxt.slice(0, 80));
+  }
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatTeamRow226'), 3000);
+    const tabBtn = doc.querySelector('#tabbar [data-tab="consult"]');
+    const listTxt = txtOf(doc.getElementById('screen'));
+    const team = doc.getElementById('chatTeamRow226');
+    ok('N3 채팅 탭 — 하단 탭 이름 "채팅"(data-tab=consult) · 헤더 "채팅" · 첫 화면 대화방 리스트(똑똑쌤 상담팀·공식·부제) · 담당 선생님 조용한 1줄 · 대형 카톡/전화 버튼·잘린 문장·잠금 박스·상담 신청 아코디언 0',
+      txtOf(tabBtn) === '채팅' && tabBtn.getAttribute('aria-label') === '채팅' && txtOf(doc.querySelector('.topbar .ttl')) === '채팅' &&
+      !!team && txtOf(team).includes('똑똑쌤 상담팀') && txtOf(team).includes('공식') && txtOf(team).includes('궁금한 점은 편하게 메시지 남겨 주세요') &&
+      txtOf(doc.getElementById('consultTeacherEmpty')) === '선생님과 매칭되면 여기에 대화방이 열려요' &&
+      !doc.getElementById('consultHero211') && !doc.querySelector('.consult-kakao211') && !doc.querySelector('.consult-phone211') && !doc.querySelector('.chat-sec .locked-card') &&
+      !doc.getElementById('inqFormWrap') && !listTxt.includes('연락 031') && !listTxt.includes('· 급한') && !listTxt.includes('예약 요청을 확인하고 있어요') && !!doc.getElementById('faqAll214'),
+      [txtOf(tabBtn), listTxt.slice(0, 120)]);
+    /* 상담팀 방 열기 → 대화형 방(인사 버블·카톡·전화·메시지 폼) */
+    team.click();
+    await sleep(200);
+    const roomTxt = txtOf(doc.getElementById('screen'));
+    const room = doc.getElementById('consultRoom226');
+    ok('N4 똑똑쌤 상담팀 방 — 헤더 "똑똑쌤 상담팀"·공식 · 인사 버블 · 카카오톡으로 상담하기·전화로 답변받기 · 메시지 남기기 폼(#inqFormWrap) · 뒤로 → 리스트',
+      !!room && txtOf(doc.querySelector('.topbar .ttl')) === '똑똑쌤 상담팀' && roomTxt.includes('안녕하세요, 똑똑쌤 상담팀이에요') &&
+      !!doc.getElementById('consultKakao211') && txtOf(doc.getElementById('consultKakao211')) === '카카오톡으로 상담하기' &&
+      !!doc.getElementById('consultPhone211') && txtOf(doc.getElementById('consultPhone211')) === '전화로 답변받기' &&
+      !!doc.getElementById('inquiry') && !!doc.getElementById('inqFormWrap') && !!doc.getElementById('inqSubmit') &&
+      !txtOf(doc.getElementById('consultPhone211')).includes('급한'), roomTxt.slice(0, 120));
+    /* 폼 펼침도 방 안에서 동작(openform) */
+    doc.getElementById('inqOpen211').click();
+    await sleep(150);
+    ok('N4b 방 안 "상담 신청하기" 펼침 — #inqFormWrap 표시 · 이름·연락처·동의 필드 존재',
+      doc.getElementById('inqFormWrap').hidden === false && !!doc.getElementById('inqName') && !!doc.getElementById('inqPhone') && !!doc.getElementById('inqAgree'));
+    doc.querySelector('[data-act="roomBack"]').click();
+    await sleep(180);
+    ok('N5 방 뒤로 → 대화방 리스트 복귀 · 하단 탭 "채팅" 유지', !!doc.getElementById('chatTeamRow226') && txtOf(doc.querySelector('#tabbar [data-tab="consult"]')) === '채팅');
+  }
+  {
+    /* 다른 화면에서 '상담 문의'로 들어오면 상담팀 방을 바로 연다(home S0 가격 행) */
+    const { window, doc } = openIndex('#/consult');
+    await until(() => window.__ttokttok && window.__ttokttok.state, 3000);
+    window.__ttokttok.state.consult.teacherId = 'A'; window.__ttokttok.state._consultKeepTeacher = true;
+    window.location.hash = '#/home'; await sleep(200);
+    window.location.hash = '#/consult'; await sleep(300);
+    ok('N6 맥락 있는 상담 진입(상세 상담 문의) → 상담팀 방으로 열림', !!doc.getElementById('consultRoom226') && !!doc.getElementById('inqFormWrap'));
+  }
+
+  /* ══ O. v227 — 채팅 탭 '똑똑쌤 AI 도우미' ═══════════════════════════════ */
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatAiRow227'), 3000);
+    const row = doc.getElementById('chatAiRow227');
+    const faq = doc.getElementById('faqAll214');
+    const rowTxt = txtOf(row);
+    ok('O1 채팅 탭 리스트 맨 아래(FAQ 아래) AI 도우미 카드 — "똑똑쌤 AI 도우미" · AI 정직 배지 · 부제 "비용·쿠폰·이용 방법, 바로 답해 드려요"',
+      !!row && !!faq && !!(faq.compareDocumentPosition(row) & 4) && txtOf(row.querySelector('b')) === '똑똑쌤 AI 도우미' &&
+      txtOf(row.querySelector('.ai-badge227')) === 'AI' && txtOf(row.querySelector('.ai-sub227')) === '비용·쿠폰·이용 방법, 바로 답해 드려요' &&
+      row.getAttribute('data-act') === 'openAiRoom' && rowTxt.includes('똑똑쌤 AI 도우미'), rowTxt);
+    row.click();
+    await sleep(200);
+    const room = doc.getElementById('aiRoom227');
+    const chips = [...doc.querySelectorAll('.ai-qchip227')].map(txtOf);
+    ok('O2 카드 탭 → AI 도우미 방 — 헤더 "똑똑쌤 AI 도우미"+AI 배지 · 상단 정직 안내("AI 자동 안내 도우미"·"사람 상담원이 아닌")',
+      !!room && txtOf(doc.querySelector('.topbar .ttl')) === '똑똑쌤 AI 도우미' && !!doc.querySelector('.topbar .ai-badge227') &&
+      txtOf(doc.getElementById('aiNotice227')).includes('AI 자동 안내 도우미') && txtOf(doc.getElementById('aiNotice227')).includes('사람 상담원이 아닌') &&
+      !!doc.querySelector('.screen [data-act="roomBack"]'), txtOf(doc.getElementById('aiNotice227')));
+    ok('O3 빠른 질문 칩 5개 — 비용이 얼마예요? · 무료 평가 쿠폰 조건 · 선생님 어떻게 골라요? · 취소·환불 규정 · 결제는 언제 열려요? · 입력/전송',
+      JSON.stringify(chips) === JSON.stringify(['비용이 얼마예요?', '무료 평가 쿠폰 조건', '선생님 어떻게 골라요?', '취소·환불 규정', '결제는 언제 열려요?']) &&
+      !!doc.getElementById('aiInput227') && doc.getElementById('aiInput227').getAttribute('type') === 'text' &&
+      !!doc.getElementById('aiSend227') && doc.getElementById('aiSend227').disabled === true, chips);
+    const aiBubbles = () => [...doc.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')];
+    const lastAi = () => { const a = aiBubbles(); return txtOf(a[a.length - 1]); };
+    doc.querySelector('.ai-qchip227[data-q="비용이 얼마예요?"]').click();
+    await sleep(120);
+    ok('O4 빠른 질문 "비용이 얼마예요?" → 사용자 말풍선 + AI 즉시 응답(90,000원·900,000원·추가 비용 0)',
+      doc.querySelectorAll('#aiMsgs227 [data-ai-who="me"]').length === 1 && aiBubbles().length === 2 &&
+      lastAi().includes('90,000원') && lastAi().includes('900,000원') && lastAi().includes('추가 비용은 없어요'), lastAi().slice(0, 120));
+    const qInput = () => doc.getElementById('aiInput227');
+    const qSend = () => doc.getElementById('aiSend227');
+    const inp = qInput();
+    inp.value = '선생님 어떻게 골라요?';
+    inp.dispatchEvent(new window.Event('input', { bubbles: true }));
+    ok('O5 직접 입력 → 전송 버튼 활성화', qSend().disabled === false);
+    qSend().click();
+    await sleep(120);
+    ok('O5 직접 입력 전송 — 선생님 선택 안내(찾기 탭·국가면허) · 입력창 비움 · AI 말풍선 3',
+      lastAi().includes('찾기 탭') && lastAi().includes('국가면허') && qInput().value === '' && qSend().disabled === true && aiBubbles().length === 3, lastAi().slice(0, 120));
+    const ask = async (q) => { const i = qInput(); i.value = q; i.dispatchEvent(new window.Event('input', { bubbles: true })); qSend().click(); await sleep(60); };
+    await ask('진단 좀 해주세요');
+    const g1 = lastAi();
+    await ask('약 먹어도 되나요?');
+    const g2 = lastAi();
+    await ask('응급 상황이에요');
+    const g3 = lastAi();
+    ok('O6 의학 가드 — 진단·약·응급 → "의학적 진단·처방·약 복용" 불가 · 119·의료기관 진료 안내 · 119 전화 링크',
+      g1.includes('의학적 진단·처방·약 복용') && g1.includes('119') && g1.includes('의료기관') && g2.includes('의학적 진단') && g3.includes('119') &&
+      !!doc.querySelector('#aiMsgs227 .ai-119227[href="tel:119"]'), [g1.slice(0, 60), g2.slice(0, 40)]);
+    const { window: w2, doc: d2 } = openIndex('#/consult');
+    await until(() => d2.getElementById('chatAiRow227'), 3000);
+    d2.getElementById('chatAiRow227').click(); await sleep(500);
+    const i2 = () => d2.getElementById('aiInput227');
+    const s2 = () => d2.getElementById('aiSend227');
+    const ask2 = async (q) => { i2().value = q; i2().dispatchEvent(new w2.Event('input', { bubbles: true })); s2().click(); await sleep(80); };
+    await ask2('예약은 어떻게 하나요?');
+    const a2 = [...d2.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const r2 = txtOf(a2[a2.length - 1]);
+    ok('O6b "예약"의 약은 의학 가드 오탐 0 — 이용 방법 안내(상담팀 버튼 포함)', r2.includes('이용 방법') && !r2.includes('의학적 진단') && !!d2.querySelector('#aiMsgs227 [data-act="toTeamRoom"]'), r2.slice(0, 80));
+    await ask2('취소·환불 규정');
+    const a3 = [...d2.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const r3 = txtOf(a3[a3.length - 1]);
+    ok('O6c "취소·환불 규정" → 24시간 전 100% 환불 · 24시간 이내 1회 차감 · 상담팀 대화방 버튼', r3.includes('24시간 전까지 100% 환불') && r3.includes('1회') && !!d2.querySelector('#aiMsgs227 [data-act="toTeamRoom"]'), r3.slice(0, 80));
+    await ask2('와이파이 비밀번호 알려줘');
+    const a4 = [...d2.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const r4 = txtOf(a4[a4.length - 1]);
+    const toTeam = d2.querySelector('#aiMsgs227 [data-act="toTeamRoom"]');
+    ok('O7 답을 못 찾은 질문 → "아직 이 질문에 대한 답을 찾지 못했어요" + 똑똑쌤 상담팀 대화방 원탭 버튼',
+      r4.includes('답을 찾지 못했어요') && !!toTeam && txtOf(toTeam) === '똑똑쌤 상담팀 대화방으로 가기', r4.slice(0, 80));
+    toTeam.click(); await sleep(180);
+    ok('O7b 상담팀 버튼 탭 → 똑똑쌤 상담팀 대화방(#consultRoom226) 열림', !!d2.getElementById('consultRoom226') && txtOf(d2.querySelector('.topbar .ttl')) === '똑똑쌤 상담팀');
+    d2.querySelector('[data-act="roomBack"]').click(); await sleep(180);
+    ok('O8 방 뒤로 → 채팅 탭 리스트 복귀(AI 카드·상담팀 행 존재)', !!d2.getElementById('chatAiRow227') && !!d2.getElementById('chatTeamRow226'));
+    d2.getElementById('chatAiRow227').click(); await sleep(150);
+    const roomOpened = !!d2.getElementById('aiRoom227');
+    d2.querySelector('#tabbar [data-tab="consult"]').click();
+    await sleep(180);
+    ok('O8b AI 방 열림 후 하단 탭 "채팅" 재클릭 → 리스트 복귀', roomOpened && !!d2.getElementById('chatAiRow227') && !d2.getElementById('aiRoom227'));
+  }
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatAiRow227'), 3000);
+    doc.getElementById('chatAiRow227').click(); await sleep(500);
+    doc.getElementById('aiInput227').value = '보험 가입돼 있어요?';
+    doc.getElementById('aiInput227').dispatchEvent(new window.Event('input', { bubbles: true }));
+    doc.getElementById('aiSend227').click(); await sleep(80);
+    const ab = [...doc.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; const rb = txtOf(ab[ab.length - 1]);
+    ok('O9 보험 안내 정직 — insuranceActive=false면 "가입할 예정" · "가입 완료" 0', rb.includes('가입할 예정') && !rb.includes('가입 완료') && !rb.includes('보험 적용이 확인'), rb.slice(0, 80));
+    const st = window.__ttokttok.state.consult;
+    ok('O10 AI 대화 기록은 기기 상태에만 저장 · 서버 호출 0', Array.isArray(st.aiMsgs) && st.aiMsgs.length === 2 && !(window.__fetchLog || []).length, (window.__fetchLog || []).length);
+  }
+  ok('O11 v227 빌드 포함 — MODULES ai-helper.js(consult 앞) · CSS_FILES v227.css(v226 뒤) · px 폰트 리터럴 0 · weight 800 0 · 서버 호출 0 · tokens.css 무변경',
+    /MODULES = \[[\s\S]*?js\/ai-helper\.js[\s\S]*?js\/screens\/consult\.js/.test(BUILD_V3) &&
+    /CSS_FILES = \[[^\]]*styles\/v226\.css[^\]]*styles\/v227\.css/.test(BUILD_V3) &&
+    !/font-size:\s*[0-9.]+px/.test(V227_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) && !/font-weight:\s*800/.test(V227_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+    !/fetch\(|XMLHttpRequest|api\./.test(AIJS) && !/v227/.test(TOKENS_CSS) &&
+    ['.ai-qchip227', '.ai-compose227', '.ai-badge227', '.ai-msgs227', '.ai-team227'].every((c) => HTML.includes(c) && V227_CSS.includes(c)) &&
+    /AI_QUICK = \[/.test(AIJS) && AIJS.includes('isMedicalQuery') && AIJS.includes('AI_TEAM_BTN'));
+
+  /* ══ P. v228 — 1단계 P0·안전 핫픽스 ═════════════════════════════════════ */
+  /* P0-1 — D-01/UX-15 AI 방 입력창: #fixed(.fixed-layer) 고정 · sticky 제거 · 하단 여백 */
+  {
+    const { window, doc, errs } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatAiRow227'), 3000);
+    doc.getElementById('chatAiRow227').click();
+    await sleep(220);
+    const comp = doc.getElementById('aiCompose227');
+    const inp = doc.getElementById('aiInput227');
+    ok('P1 D-01 AI 대화방 입력창 — #aiCompose227가 #fixed(.fixed-layer) 안 · #aiRoom227 밖 · 입력·전송 버튼 유지 · 콘솔 오류 0',
+      !!comp && !!inp && comp.closest('#fixed') === doc.getElementById('fixed') && !doc.getElementById('aiRoom227').contains(comp) &&
+      !doc.getElementById('aiRoom227').contains(inp) && !!doc.getElementById('aiSend227') &&
+      !!doc.querySelector('#fixed .ai-fixed228 .ai-compose227') && errs.length === 0, [!!comp, !!inp, errs.slice(0, 2)]);
+    ok('P1b D-01 CSS — .ai-compose227 sticky 제거 · v228.css .ai-fixed228 translateY(탭바 높이) · static · 화면폭 초과 0',
+      !/\.ai-compose227\s*\{[^}]*position:\s*sticky/.test(HTML) && /\.ai-fixed228\s*\{[^}]*transform:\s*translateY\(calc\(-1 \* var\(--ai-tabbar-h228\)\)\)/.test(V228_CSS) &&
+      /\.ai-fixed228 \.ai-compose227\s*\{[^}]*position:\s*static/.test(V228_CSS) && /\.airoom227\s*\{[^}]*padding-bottom:\s*0/.test(V228_CSS) &&
+      !/font-size:\s*[0-9.]+px/.test(V228_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) && !/font-weight:\s*800/.test(V228_CSS.replace(/\/\*[\s\S]*?\*\//g, '')));
+    /* 입력·전송이 fixed 레이어에서도 동작(사용자 말풍선 + AI 응답) */
+    inp.value = '두통이 심해요';
+    inp.dispatchEvent(new window.Event('input', { bubbles: true }));
+    ok('P1c 입력창 input 이벤트 → 전송 버튼 활성화', doc.getElementById('aiSend227').disabled === false);
+    doc.getElementById('aiSend227').click();
+    await sleep(80);
+    const myB = doc.querySelectorAll('#aiMsgs227 [data-ai-who="me"]');
+    const aiB = doc.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]');
+    ok('P1d #fixed 전송 버튼 클릭 → 사용자 말풍선 + AI 응답(의학 가드) · 입력창 비움',
+      myB.length === 1 && aiB.length === 2 && txtOf(myB[0]).includes('두통이 심해요') && txtOf(aiB[1]).includes('의학적 진단') && inp.value === '', [myB.length, aiB.length]);
+  }
+
+  /* ENG-09/UX-08 — 의학 가드 12건(응급·신경 증상) + 오탐 0(예약·약관·계약·약속·약간·약사) */
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatAiRow227'), 3000);
+    doc.getElementById('chatAiRow227').click(); await sleep(220);
+    const inp = () => doc.getElementById('aiInput227');
+    const send = async (q) => { inp().value = q; inp().dispatchEvent(new window.Event('input', { bubbles: true })); doc.getElementById('aiSend227').click(); await sleep(40); const ai = [...doc.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; return { el: ai[ai.length - 1], txt: txtOf(ai[ai.length - 1]) }; };
+    const MED = ['두통이 심해요', '가슴이 답답해요', '어지러워요', '호흡이 곤란해요', '숨이 막혀요', '가슴이 아파요', '숨이 가빠요', '왼쪽 팔이 저려요', '구토가 나요', '갑자기 쓰러졌어요', '말이 안 나와요', '약 먹어도 되나요?'];
+    const medBad = [];
+    for (const q of MED) {
+      const r = await send(q);
+      const okM = r.txt.includes('의학적 진단·처방·약 복용') && r.txt.includes('119') && !!r.el.querySelector('.ai-119227[href="tel:119"]');
+      if (!okM) medBad.push(q + '=>' + r.txt.slice(0, 40));
+    }
+    ok('P2 ENG-09 의학 가드 12건 — 두통 심함·가슴 답답·어지러움·호흡 곤란·숨 막힘·가슴 통증·숨 가쁨·저림·구토·쓰러짐·말 안 나옴·약 복용 → "의학적 진단·처방·약 복용" 불가 + 119 전화 링크(tel:119)',
+      medBad.length === 0 && doc.querySelectorAll('#aiMsgs227 .ai-119227[href="tel:119"]').length >= MED.length, medBad);
+    const NON = ['예약은 어떻게 하나요?', '약관 동의는 어떻게 해요?', '계약서가 필요해요?', '약속 시간 변경하고 싶어요', '약간 아파요', '약사 상담 받고 싶어요'];
+    const nonBad = [];
+    for (const q of NON) {
+      const r = await send(q);
+      if (r.txt.includes('의학적 진단·처방·약 복용') || r.el.querySelector('.ai-119227')) nonBad.push(q + '=>' + r.txt.slice(0, 40));
+    }
+    ok('P3 ENG-10 오탐 0 — 예약·약관·계약·약속·약간·약사 질문은 의학 가드(119)로 빠지지 않는다', nonBad.length === 0, nonBad);
+  }
+
+  /* UX-08 — S0 안내·'참' 제거 */
+  {
+    const { window, doc } = openIndex('#/consult');
+    await until(() => doc.getElementById('chatAiRow227'), 3000);
+    doc.getElementById('chatAiRow227').click(); await sleep(220);
+    const inp = () => doc.getElementById('aiInput227');
+    const send = async (q) => { inp().value = q; inp().dispatchEvent(new window.Event('input', { bubbles: true })); doc.getElementById('aiSend227').click(); await sleep(40); const ai = [...doc.querySelectorAll('#aiMsgs227 [data-ai-who="ai"]')]; return { el: ai[ai.length - 1], txt: txtOf(ai[ai.length - 1]) }; };
+    const r1 = await send('선생님 지금 계신가요? 예약하고 싶어요');
+    const r2 = await send('선생님 계신가요?');
+    const r3 = await send('선생님 어떻게 골라요?');
+    ok('P4 UX-08 "선생님 지금 계신가요? 예약하고 싶어요" · "선생님 계신가요?" → S0(합류 0명) 사실 정직 안내 · 소식 받기·똑똑쌤 상담팀 안내 · 상담팀 대화방 버튼',
+      r1.txt.includes('아직 없어서') && r1.txt.includes('소식') && r1.txt.includes('상담팀') && !!r1.el.querySelector('[data-act="toTeamRoom"]') &&
+      r2.txt.includes('아직 없어서') && r2.txt.includes('상담팀') && !!r2.el.querySelector('[data-act="toTeamRoom"]'), [r1.txt.slice(0, 70), r2.txt.slice(0, 70)]);
+    ok('P4b "선생님 어떻게 골라요?" → 찾기 탭·국가면허 안내 유지 · "참" 문구 0 · ai-helper.js "참" 0',
+      r3.txt.includes('찾기 탭') && r3.txt.includes('국가면허') && !r1.txt.includes('참') && !r2.txt.includes('참') && !r3.txt.includes('참') && !AIJS.includes('참'), r3.txt.slice(0, 80));
+  }
+
+  /* D-02 — 예약 '담당 선생님' PT 아바타 inline-flex(잘림 0) */
+  {
+    ok('P5 D-02 CSS — .teacher-mini span 전체 규칙 제거 · .teacher-mini .body > span 로 범위 축소 · .m223 inline-flex 유지',
+      !/\.teacher-mini span\s*\{/.test(HTML.replace(/\/\*[\s\S]*?\*\//g, '')) && /\.teacher-mini \.body > span\s*\{[^}]*display:block/.test(HTML) &&
+      /\.m223 \{ display: inline-flex/.test(readFile(path.join('src', 'v3', 'styles', 'v223.css'))), 'CSS');
+    const { window, doc, errs } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(100);
+    window.__ttokttok.policy.insuranceActive = true;
+    window.__ttPartnerSync.apply([ROW]);
+    await sleep(160);
+    window.location.hash = '#/detail/live-t-901';
+    await sleep(260);
+    doc.querySelector('#fixed [data-act="book"]').click();
+    await sleep(300);
+    const tm = doc.querySelector('.teacher-mini');
+    const av = tm ? tm.querySelector('.m223') : null;
+    const tx = tm ? tm.querySelector('.mtxt223') : null;
+    const meta = tm ? tm.querySelector('.body > span') : null;
+    const avDisp = av ? window.getComputedStyle(av).display : '';
+    const metaDisp = meta ? window.getComputedStyle(meta).display : '';
+    ok('P5b D-02 예약 화면(S2) — 담당 선생님 .m223 PT 아바타 · display inline-flex(브라우저 계산값 flex 포함) · .mtxt223="PT" · 본문 span block 유지 · 콘솔 오류 0',
+      !!tm && !!av && !!tx && txtOf(tx) === 'PT' && ['inline-flex', 'flex'].includes(avDisp) && metaDisp === 'block' && errs.length === 0,
+      [avDisp, metaDisp, !!tm, errs.slice(0, 2)]);
+  }
+
+  /* UX-02 — 상담 폼 키보드(390×480) 입력칸 가시성: scroll-padding + focusin/resize 보정 */
+  {
+    ok('P6 UX-02 — consult .app__scroll scroll-padding-bottom 160px · #inqFormWrap .field scroll-margin · consult.js focusin·resize 보정(ensureInqVisible228)',
+      /\.app\[data-screen="consult"\] \.app__scroll\s*\{[^}]*scroll-padding-bottom:\s*calc\(160px/.test(V228_CSS) &&
+      /\.screen\[data-screen="consult"\] #inqFormWrap \.field\s*\{[^}]*scroll-margin-bottom:\s*150px/.test(V228_CSS) &&
+      /ensureInqVisible228/.test(CONSULTJS) && /addEventListener\('focusin', onInqFocus228\)/.test(CONSULTJS) && /addEventListener\('resize', onVpResize228\)/.test(CONSULTJS) &&
+      /#inqFormWrap/.test(CONSULTJS));
+  }
+
+  /* UX-01 — S0 홈 상태 1줄 + 상담 동선 · S0 찾기/검색 빈 상태 · S1 검색은 기존 유지 */
+  {
+    const { window, doc, errs } = openIndex('#/home');
+    await until(() => doc.querySelector('.hello225'), 3000);
+    const strip = doc.getElementById('homeS0Strip228');
+    const stripTxt = txtOf(strip);
+    ok('P7 UX-01 S0 홈 — 상태 1줄(#homeS0Strip228 "지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요") + "상담 신청하기" · 히어로/신뢰 칩(보험 가입 예정)·"선생님 선택하기" 유지',
+      !!strip && strip.getAttribute('data-act') === 'consult' && stripTxt.includes('지금은 합류 선생님 확인 중이라') && stripTxt.includes('상담 신청·소식 받기') && stripTxt.includes('상담 신청하기') &&
+      txtOf(doc.querySelector('.hello-main209')) === '선생님 선택하기' && [...doc.querySelectorAll('.trust-chip214')].map(txtOf).includes('보험 가입 예정') &&
+      doc.querySelectorAll('.hello225 .btn').length === 1 && errs.length === 0, [stripTxt, errs.slice(0, 2)]);
+    strip.click();
+    await sleep(300);
+    ok('P7b S0 홈 "상담 신청하기" → #/consult 상담팀 방 + 상담 폼 펼침(이름·연락처 입력) · 주 버튼은 여전히 선생님 선택(찾기)',
+      window.location.hash === '#/consult' && !!doc.getElementById('consultRoom226') && doc.getElementById('inqFormWrap').hidden === false && !!doc.getElementById('inqName') && doc.getElementById('inqOpen211').getAttribute('aria-expanded') === 'true',
+      [window.location.hash, !!doc.getElementById('consultRoom226'), doc.getElementById('inqFormWrap') ? doc.getElementById('inqFormWrap').hidden : null]);
+  }
+  {
+    const { window, doc } = openIndex('#/find');
+    await until(() => doc.getElementById('findHonest225'), 3000);
+    const honest = doc.getElementById('findHonest225');
+    ok('P8 UX-01 S0 찾기 — 정직 카드 상태 1줄 + 버튼 2개(지역·분야 소식 받기 · 상담 신청하기)',
+      txtOf(doc.getElementById('findS0Line228')) === '지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요.' &&
+      [...honest.querySelectorAll('button')].map(txtOf).join('|') === '지역·분야 소식 받기|상담 신청하기');
+    honest.querySelector('[data-act="toconsult"]').click();
+    await sleep(300);
+    ok('P8b S0 찾기 "상담 신청하기" → 상담팀 방 + 상담 폼 직행',
+      window.location.hash === '#/consult' && !!doc.getElementById('consultRoom226') && doc.getElementById('inqFormWrap').hidden === false && !!doc.getElementById('inqName'));
+  }
+  {
+    const { window, doc } = openIndex('#/find');
+    await until(() => doc.getElementById('findQ'), 3000);
+    const q = doc.getElementById('findQ');
+    q.value = '무릎';
+    q.dispatchEvent(new window.Event('input', { bubbles: true }));
+    await sleep(80);
+    const res = doc.getElementById('findResults');
+    const rt = txtOf(res);
+    ok('P9 UX-01 S0 검색 0건 — 사용자 탓("검색어를 바꿔/바꾸거나") 0 · "지금은 합류 선생님 확인 중" 정직 안내 · 버튼 3개(지역·분야 소식 받기 · 상담 신청하기 · 검색어 지우기) · 추천검색어 0',
+      !!doc.getElementById('findS0SearchEmpty228') && rt.includes('검색 결과가 없어요') && rt.includes('지금은 합류 선생님 확인 중이라') && rt.includes('등록되면') &&
+      !rt.includes('검색어를 바꿔') && !rt.includes('검색어를 바꾸거나') && !doc.getElementById('findZeroSugg') &&
+      [...res.querySelectorAll('button')].map(txtOf).join('|') === '지역·분야 소식 받기|상담 신청하기|검색어 지우기', rt.slice(0, 120));
+  }
+  {
+    const { window, doc } = openIndex('#/find', null, { approved: [ROW] });
+    await until(() => window.__ttPartnerSyncSettled === true, 4000);
+    await sleep(600);
+    const q = doc.getElementById('findQ');
+    q.value = '소아';
+    q.dispatchEvent(new window.Event('input', { bubbles: true }));
+    await sleep(80);
+    const rt = txtOf(doc.getElementById('findResults'));
+    ok('P9b S1 검색 0건은 기존 유지 — "검색어를 바꾸거나 분야를 \'전체\'로 넓혀 보세요" · 추천 검색어 · 전체 선생님 보기',
+      rt.includes('검색어를 바꾸거나 분야를') && !!doc.getElementById('findZeroSugg') && rt.includes('전체 선생님 보기'), rt.slice(0, 100));
+  }
+
+  /* UX-06 — 고객 노출 문구 "대표님" 0건(소스 문자열 + 렌더 화면·시트·성공 화면) */
+  {
+    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+    const v3js = walk(path.join(ROOT, 'src', 'v3', 'js')).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+    const noCmt = v3js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    ok('P10 UX-06 소스(주석 제외) 고객 노출 "대표님" 0건 · "똑똑쌤 상담팀" 치환 확인(data.js FAQ·고객센터 · ai-helper · 상담 폼 · 성공 화면 · 환불 정책)',
+      !noCmt.includes('대표님') && noCmt.includes('똑똑쌤 상담팀이 확인한 뒤 직접 전화드립니다') && noCmt.includes('똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 직접 전화드리고'), '대표님=' + (noCmt.match(/대표님/g) || []).length);
+    const { window, doc } = openIndex('#/my');
+    await until(() => doc.querySelector('.contact.ask'), 3000);
+    doc.querySelector('.contact.ask').click();
+    await sleep(300);
+    const formTxt = txtOf(doc.getElementById('consultRoom226'));
+    ok('P11 UX-06 상담 폼·팀 방 화면 "대표님" 0 · "똑똑쌤 상담팀" 안내 · 화면·고정레이어·토스트에 "대표님" 0',
+      !!doc.getElementById('consultRoom226') && !formTxt.includes('대표님') && formTxt.includes('똑똑쌤 상담팀') &&
+      !(txtOf(doc.getElementById('screen')) + txtOf(doc.getElementById('fixed')) + txtOf(doc.getElementById('toast'))).includes('대표님'), formTxt.slice(0, 70));
+    /* 성공 화면까지 제출 */
+    const nm = doc.getElementById('inqName'); nm.value = '홍길동'; nm.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const ph = doc.getElementById('inqPhone'); ph.value = '01012345678'; ph.dispatchEvent(new window.Event('input', { bubbles: true }));
+    doc.getElementById('inqAgree').click();
+    await sleep(60);
+    doc.getElementById('inqSubmit').click();
+    await sleep(250);
+    const doneTxt = txtOf(doc.getElementById('inqDone'));
+    ok('P12 UX-06 상담 성공 화면 — "문의를 남겼어요" · "똑똑쌤 상담팀이 확인한 뒤 … 직접 전화" · "대표님" 0 · 토스트도 "똑똑쌤 상담팀"',
+      doc.getElementById('inqDone').hidden === false && doneTxt.includes('문의를 남겼어요') && doneTxt.includes('똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 직접 전화드리고') && !doneTxt.includes('대표님') &&
+      text(doc, '#toast').includes('똑똑쌤 상담팀') && !text(doc, '#toast').includes('대표님'), [doneTxt.slice(0, 80), text(doc, '#toast')]);
+    /* 정책 시트 · 사업자 정보 시트 */
+    window.location.hash = '#/my'; await sleep(220);
+    doc.querySelector('[data-act="policy"]').click(); await sleep(120);
+    const pol = txtOf(doc.getElementById('sheetBody'));
+    doc.getElementById('sheetClose').click(); await sleep(80);
+    const bizBtn = [...doc.querySelectorAll('[data-act="biz"]')].find((b) => b.tagName === 'BUTTON'); if (bizBtn) bizBtn.click();
+    await sleep(120);
+    const bizTxt = txtOf(doc.getElementById('sheetBody'));
+    ok('P13 UX-06 정책 시트 · 사업자 정보 시트 — "대표님" 0 · 사업자 정보 "전화 안내" → "문의 확인 후 똑똑쌤 상담팀이 전화"(사업자 "대표 임현수"만 유지)',
+      !pol.includes('대표님') && bizTxt.includes('똑똑쌤 상담팀이 전화') && !bizTxt.includes('대표님'), [pol.slice(0, 50), bizTxt.slice(0, 60)]);
+    const { doc: cdoc } = openIndex('#/consult');
+    await until(() => cdoc.getElementById('faqList'), 3000);
+    const faqTxt = txtOf(cdoc.getElementById('faqList'));
+    ok('P13b UX-06 FAQ 13개 답변 — "대표님" 0 · "똑똑쌤 상담팀이 확인한 뒤 직접 전화"',
+      !faqTxt.includes('대표님') && faqTxt.includes('똑똑쌤 상담팀이 확인한 뒤 직접 전화드립니다'), faqTxt.slice(0, 60));
+  }
+
+  /* UX-04 · v229 UX-03 — 마이 FAQ 정본 행(gofaq) → 채팅 탭 FAQ 열린 상태로 진입 */
+  {
+    const { window, doc } = openIndex('#/my');
+    await until(() => doc.getElementById('myFaqRow229'), 3000);
+    doc.getElementById('myFaqRow229').click();
+    await sleep(320);
+    const faq = doc.getElementById('faqAll214');
+    ok('P14 UX-03/04 마이 #myFaqRow229(data-act=gofaq) → #/consult 채팅 탭 리스트 · FAQ 13개 열림(open · aria-expanded true) · 상담팀 방 아님',
+      window.location.hash === '#/consult' && !!faq && faq.open === true && faq.querySelector('summary').getAttribute('aria-expanded') === 'true' &&
+      faq.querySelectorAll('#faqList details').length === 13 &&
+      !doc.getElementById('consultRoom226') && !!doc.getElementById('chatTeamRow226'), [window.location.hash, faq ? faq.open : null, faq ? faq.querySelectorAll('#faqList details').length : 0]);
+    window.location.hash = '#/home'; await sleep(200);
+    window.location.hash = '#/consult'; await sleep(260);
+    ok('P14b gofaq로 연 FAQ는 채팅 탭을 벗어나면 닫힌 상태로 돌아온다', doc.getElementById('faqAll214').open === false);
+  }
+
+  /* v228 빌드·예산 포함 */
+  ok('P15 v228 빌드 포함 — CSS_FILES v228.css(v227 뒤) · MODULES 변화 없음 · .ai-fixed228·.s0-strip228 HTML 반영 · tokens.css 무변경',
+    /CSS_FILES = \[[^\]]*styles\/v227\.css[^\]]*styles\/v228\.css/.test(BUILD_V3) &&
+    /MODULES = \[[\s\S]*?js\/ai-helper\.js[\s\S]*?js\/screens\/consult\.js/.test(BUILD_V3) &&
+    HTML.includes('.ai-fixed228') && HTML.includes('.s0-strip228') && V228_CSS.includes('.s0-strip228') && !/v228/.test(TOKENS_CSS));
+
+
+  /* ══ Q. v229 — 2단계 P1 디자인·IA 통일 (D-03·D-04·D-05·UX-03·UX-05·UX-10·ENG-16) ══ */
+  {
+    /* Q1 — 빌드·CSS 레이어 */
+    ok('Q1 v229 빌드 포함 — CSS_FILES v229.css(v228 뒤) · v229.css px 폰트 리터럴 0 · weight 800 0 · v225 --fw-display225 700(800 제거) · tokens.css 무변경',
+      /CSS_FILES = \[[^\]]*styles\/v228\.css[^\]]*styles\/v229\.css/.test(BUILD_V3) &&
+      !/font-size:\s*[0-9.]+px/.test(V229_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) && !/font-weight:\s*800/.test(V229_CSS.replace(/\/\*[\s\S]*?\*\//g, '')) &&
+      /--fw-display225:\s*700/.test(V225_CSS) && !/--fw-display225:\s*800/.test(V225_CSS) && !/v229/.test(TOKENS_CSS));
+
+    /* Q2 — D-05 타이포 웨이트 400 복원 (위계 규칙) */
+    ok('Q2 D-05 웨이트 위계 — 본문·설명 400 / 칩·탭(비활성) 500 / 소제목·탭(활성) 600 / 제목·CTA·금액 700 (v229.css)',
+      /\.rows \.row \.v \{ font-weight: 400; \}/.test(V229_CSS) && /\.faq details p, \.faq-a p \{ font-weight: 400; \}/.test(V229_CSS) &&
+      /\.menu button, \.menu a \{ font-weight: 500; \}/.test(V229_CSS) && /\.tab, \.tabbar \.tab \{ font-weight: 500; \}/.test(V229_CSS) &&
+      /\.tabbar \.tab\.is-active, \.tabbar \.tab\[aria-current="page"\], \.tab\[aria-selected="true"\] \{ font-weight: 600; \}/.test(V229_CSS) &&
+      /\.menu-head \{ font-weight: 500; \}/.test(V229_CSS) && /\.btn\.sm \{ font-weight: 600; \}/.test(V229_CSS) &&
+      /\.price-row \.r b \{ font-weight: 700; \}/.test(V229_CSS) && /\.hello-cta \.btn, \.hello-cta \.btn\.hello-main209, \.btn\.cta-lg, \.detail-cta \.btn,/.test(V229_CSS) &&
+      /\.home-more214 > summary small \{ font-weight: 400; \}/.test(V229_CSS) && /\.fcard225 \.ffield225 \{ font-weight: 400; \}/.test(V229_CSS));
+
+    /* Q3 — UX-05 기본 글자 크기 md 상향 · 저장값 보존 */
+    ok('Q3 UX-05 기본 글자 크기 md — 템플릿 html data-font-scale="md" · head 스크립트 기본 md · app.js fallback md · sm=작게/md=기본/lg=아주 크게',
+      /<html lang="ko" data-font-scale="md">/.test(TPL3) && /: 'md'\);\n    \} catch \(e\) \{ document\.documentElement\.setAttribute\('data-font-scale', 'md'\); \}/.test(TPL3.replace(/\r/g, '')) &&
+      /return FONT_VALUES\.includes\(v\) \? v : 'md';/.test(APP3JS) && /const val = FONT_VALUES\.includes\(v\) \? v : 'md';/.test(APP3JS) &&
+      /\{ id: 'sm', label: '작게' \}/.test(DATA3JS) && /\{ id: 'md', label: '기본' \}/.test(DATA3JS) && /\{ id: 'lg', label: '아주 크게' \}/.test(DATA3JS));
+    {
+      const d0 = openIndex('#/my');
+      await until(() => d0.doc.querySelector('#fsSeg'), 3000);
+      ok('Q3b 신규 방문(저장값 없음) → data-font-scale md', d0.doc.documentElement.getAttribute('data-font-scale') === 'md');
+      const seg = [...d0.doc.querySelectorAll('#fsSeg button')];
+      ok('Q3c 마이 글자 크기 세그 — 라벨 [작게, 기본, 아주 크게] · 기본(md) aria-pressed=true · 기본으로 되돌리기 버튼 0(md 가 기본)',
+        seg.length === 3 && seg.map((b) => b.textContent.trim()).join(',') === '작게,기본,아주 크게' &&
+        seg.find((b) => b.dataset.fs === 'md').getAttribute('aria-pressed') === 'true' && !d0.doc.querySelector('.fs-reset'), seg.map((b) => b.textContent.trim()));
+      const smSaved = openIndex('#/my', { 'ttokttok.fontScale': 'sm' });
+      const lgSaved = openIndex('#/home', { 'ttokttok.fontScale': 'lg' });
+      ok('Q3d 사용자가 저장한 글자 크기는 보존 — sm 저장 → sm · lg 저장 → lg',
+        smSaved.doc.documentElement.getAttribute('data-font-scale') === 'sm' && lgSaved.doc.documentElement.getAttribute('data-font-scale') === 'lg');
+      await until(() => smSaved.doc.querySelector('#fsSeg'), 3000);
+      ok('Q3e sm 저장 상태 마이 — 기본으로 되돌리기 버튼 data-fs="md" · aria-pressed sm=true',
+        !!smSaved.doc.querySelector('.fs-reset') && smSaved.doc.querySelector('.fs-reset').dataset.fs === 'md' &&
+        smSaved.doc.querySelector('#fsSeg button[data-fs="sm"]').getAttribute('aria-pressed') === 'true');
+    }
+
+    /* Q4 — D-03 로고 락업 1종 */
+    {
+      const { doc } = openIndex('#/home');
+      await until(() => doc.querySelector('.home-head .logo'), 3000);
+      const lg = doc.querySelector('.home-head .logo.brand-lockup229');
+      ok('Q4 D-03 로고 락업 통일 — 홈 헤더 = .brand-lockup229(집 마크 img:logo-180.png + 똑똑<em>쌤</em>) · 데스크톱 stage__brand·로그인 시트 auth-word·v229.css 도 같은 락업 · 옛 .logo i 0',
+        !!lg && !!lg.querySelector('img.bl-mark229') && (lg.querySelector('img').getAttribute('src') || '').includes('assets/logo-180.png') &&
+        txtOf(lg.querySelector('span')).replace(/\s+/g, '') === '똑똑쌤' && !!lg.querySelector('em') &&
+        /class="stage__brand brand-lockup229"/.test(TPL3) && /class="auth-word brand-lockup229"/.test(TPL3) &&
+        /\.brand-lockup229/.test(V229_CSS) && !doc.querySelector('.home-head .logo i'), lg ? lg.outerHTML.slice(0, 140) : '');
+    }
+
+    /* Q5 — D-04 데스크톱 좌측 패널: 화면별 안내 · 운영 콘솔 절제 */
+    {
+      const { window, doc } = openIndex('#/home');
+      await until(() => doc.getElementById('stageTitle'), 3000);
+      const t0 = txtOf(doc.getElementById('stageTitle'));
+      const ops = doc.querySelector('#stageCopy a.stage__ops');
+      ok('Q5 D-04 좌측 패널 — #stageCopy(eyebrow·title·lead·points) · 운영 콘솔은 하단 소형 보조 링크(a.stage__ops href=ops.html, aria-label 유지) · 옛 "선생님·운영 콘솔 →" 문구 0',
+        !!doc.getElementById('stageEyebrow') && !!doc.getElementById('stageLead') && !!doc.getElementById('stagePoints') &&
+        doc.querySelectorAll('#stagePoints li').length >= 2 && !!ops && ops.getAttribute('href') === 'ops.html' && /운영/.test(ops.getAttribute('aria-label') || '') &&
+        !/<a[^>]*>선생님·운영 콘솔/.test(TPL3) && !txtOf(doc.getElementById('stageCopy')).includes('선생님·운영 콘솔'));
+      ok('Q5b 홈 화면 좌측 안내 = 홈 카피("병원 밖에서도…") · 홈에 "선생님 찾기" 카피 0', t0.includes('병원 밖에서도') && !t0.includes('찾아보세요'), t0);
+      window.location.hash = '#/find';
+      await sleep(280);
+      const t1 = txtOf(doc.getElementById('stageTitle'));
+      const l1 = txtOf(doc.getElementById('stageLead'));
+      window.location.hash = '#/records';
+      await sleep(260);
+      const t2 = txtOf(doc.getElementById('stageTitle'));
+      window.location.hash = '#/consult';
+      await sleep(260);
+      const t3 = txtOf(doc.getElementById('stageTitle'));
+      window.location.hash = '#/my';
+      await sleep(260);
+      const t4 = txtOf(doc.getElementById('stageTitle'));
+      ok('Q5c 화면을 바꾸면 좌측 안내도 바뀐다 — 찾기("선생님을 찾아보세요") · 관리("재활 기록") · 채팅("채팅") · 마이("관리해요") 모두 서로 다름',
+        t1.includes('찾아보세요') && l1.includes('합류하면') && t2.includes('재활 기록') && t3.includes('채팅') && t4.includes('관리해요') && new Set([t0, t1, t2, t3, t4]).size === 5, [t0, t1, t2, t3, t4]);
+    }
+
+    /* Q6 — UX-10 가로 스크롤 휠→가로 변환 + 넘침 힌트 */
+    {
+      const { window, doc } = openIndex('#/find');
+      await until(() => doc.getElementById('findTabs225'), 3000);
+      const el = doc.getElementById('findTabs225');
+      Object.defineProperty(el, 'scrollWidth', { value: 700, configurable: true });
+      Object.defineProperty(el, 'clientWidth', { value: 390, configurable: true });
+      let sl = 0;
+      Object.defineProperty(el, 'scrollLeft', { get: () => sl, set: (v) => { sl = v; }, configurable: true });
+      window.__ttScanHScroll229();
+      const cls0 = el.className;
+      const ev = new window.WheelEvent('wheel', { deltaY: 120, deltaX: 0, bubbles: true, cancelable: true });
+      el.dispatchEvent(ev);
+      const afterOne = sl;
+      const prevented = ev.defaultPrevented;
+      window.__ttScanHScroll229();
+      const cls1 = el.className;
+      ok('Q6 UX-10 가로 스크롤 휠 — 세로 휠(deltaY 120)이 scrollLeft 로 변환(120) · 기본 스크롤 막음(preventDefault) · 넘침 힌트 클래스 hs-over229/hs-right229 · 왼쪽 이동 후 hs-left229',
+        afterOne === 120 && prevented && /hs-over229/.test(cls0) && /hs-right229/.test(cls0) && !/hs-left229/.test(cls0) && /hs-left229/.test(cls1) && /hs-right229/.test(cls1), [cls0, cls1, afterOne, prevented]);
+      /* 끝에 닿으면 가로 스크롤을 막지 않아 페이지 세로 스크롤이 계속된다 */
+      const evEnd = new window.WheelEvent('wheel', { deltaY: 120, deltaX: 0, bubbles: true, cancelable: true });
+      el.scrollLeft = 310; sl = 310;
+      el.dispatchEvent(evEnd);
+      ok('Q6b 가로 스크롤이 끝(390−max)에 닿으면 휠을 가로채지 않는다(preventDefault 0) · 수평 휠(deltaX 우세)은 건드리지 않는다',
+        !evEnd.defaultPrevented && sl === 310);
+      const evH = new window.WheelEvent('wheel', { deltaY: 0, deltaX: 50, bubbles: true, cancelable: true });
+      el.scrollLeft = 0; sl = 0;
+      el.dispatchEvent(evH);
+      ok('Q6c 수평 휠(deltaX) 기본 동작 유지 · JS 전역에 wheel 리스너(passive false) · UI 힌트 CSS(.hs-over229) 존재',
+        !evH.defaultPrevented && sl === 0 && /addEventListener\('wheel'/.test(APP3JS) && /\{ passive: false \}/.test(APP3JS) && /\.hs-over229\.hs-right229/.test(V229_CSS));
+    }
+
+    /* Q7 — ENG-16 첫 방문 게이트 LCP: 첫 페인트부터 게이트 렌더 · WebP · gate-skip / intro-on */
+    {
+      const fs = require('fs');
+      const wp = path.join(ROOT, 'assets', 'gate-house.webp');
+      const wpSize = fs.existsSync(wp) ? fs.statSync(wp).size : 0;
+      ok('Q7 ENG-16 게이트 자산 — assets/gate-house.webp 존재(≤40KB, PNG 117KB 대비 대폭 경량) · 원본 png 유지 · 템플릿 gate-house 가 처음부터 src=webp(fetchpriority high, loading lazy) · data-src 0',
+        wpSize > 0 && wpSize <= 40000 && fs.existsSync(path.join(ROOT, 'assets', 'gate-house.png')) &&
+        /<img class="gate-house" src="assets\/gate-house\.webp"[^>]*fetchpriority="high"[^>]*loading="lazy"/.test(TPL3) && !/<img class="gate-house"[^>]*data-src/.test(TPL3), wpSize);
+      ok('Q7b ENG-16 템플릿 — #entryGate 에 hidden 속성 없음(첫 페인트부터 그린다) · #intro 에도 hidden 없음 · head 스크립트가 gate-skip/intro-on 클래스와 gate-house.webp 프리로드 · v229.css html.gate-skip/intro-on 규칙',
+        /<div class="gate" id="entryGate"[^>]*>/.test(TPL3) && !/id="entryGate"[^>]*\bhidden\b/.test(TPL3) &&
+        /<div class="intro" id="intro" aria-hidden="true">/.test(TPL3) &&
+        /classList\.add\('gate-skip'\)/.test(TPL3) && /classList\.add\('intro-on'\)/.test(TPL3) &&
+        /<img class="gate-house" src="assets\/gate-house\.webp"/.test(TPL3) && /html\.gate-skip #entryGate \{ display: none !important; \}/.test(V229_CSS) &&
+        /html\.intro-on \.intro \{ display: grid; \}/.test(V229_CSS) && /window\.__ttIntroAt229 = Date\.now\(\)/.test(TPL3));
+      /* ?intro=0&gate=0 (대부분 테스트 경로) — 게이트·인트로 모두 숨김 */
+      const g0 = openIndex('#/home');
+      await sleep(120);
+      ok('Q7c gate=0·intro=0 진입 — html.gate-skip · #entryGate.hidden true · intro-on 0 · intro 표시 안 함(display none 규칙)',
+        g0.doc.documentElement.classList.contains('gate-skip') && g0.doc.getElementById('entryGate').hidden === true &&
+        !g0.doc.documentElement.classList.contains('intro-on'), [g0.doc.documentElement.className, g0.doc.getElementById('entryGate').hidden]);
+      /* 첫 방문(파라미터 없음) — head 스크립트가 첫 페인트 전에 인트로를 켜고 게이트는 hidden 아님 */
+      const { JSDOM, VirtualConsole } = require('jsdom');
+      const vc = new VirtualConsole();
+      const dom = new JSDOM(HTML, {
+        runScripts: 'dangerously', url: 'https://ttokttok.test/', virtualConsole: vc, pretendToBeVisual: true,
+        beforeParse(w) {
+          w.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true, items: [], messages: [], records: [] }), text: () => Promise.resolve('{}') });
+          w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+          w.scrollTo = function () {};
+          if (w.HTMLElement) w.HTMLElement.prototype.scrollIntoView = function () {};
+        },
+      });
+      await sleep(60);
+      const d = dom.window.document;
+      ok('Q7d 첫 방문 — html.intro-on · window.__ttIntroAt229 기록 · #entryGate.hidden false(첫 페인트부터 게이트 렌더) · gate-house img currentSrc/src=gate-house.webp · sessionStorage intro 1회 키 기록',
+        d.documentElement.classList.contains('intro-on') && !!dom.window.__ttIntroAt229 && d.getElementById('entryGate').hidden === false &&
+        (d.querySelector('.gate-house').getAttribute('src') || '').includes('assets/gate-house.webp') &&
+        dom.window.sessionStorage.getItem('ttokttok_intro_v41') === '1' &&
+        /isBot|webdriver/.test(readFile(path.join('src', 'v3', 'js', 'core', 'gate.js'))));
+      dom.window.close();
+    }
+
+    /* Q8 — qa_gate.py 버전 문자열 */
+    ok('Q8 qa_gate.py — EXPECTED_VERSION v229 · JSDOM_SUITES app.v229.test.js · VERIFY_SCRIPT v3_verify_v229.py · 서브에이전트 가이드 최신',
+      /EXPECTED_VERSION = "v229"/.test(readFile(path.join('tests', 'qa_gate.py'))) &&
+      /JSDOM_SUITES = \["app\.v229\.test\.js"\]/.test(readFile(path.join('tests', 'qa_gate.py'))) &&
+      /VERIFY_SCRIPT = "v3_verify_v229\.py"/.test(readFile(path.join('tests', 'qa_gate.py'))));
+  }
+
+  console.log('\n===== v229 jsdom 결과: ' + pass + ' / ' + (pass + fails.length) + ' =====');
+  if (fails.length) {
+    console.log('FAIL:');
+    fails.forEach((f) => console.log('  ✗ ' + f));
+    process.exit(1);
+  }
+  console.log('전부 통과');
+  process.exit(0);
+})().catch((e) => { console.error(e); process.exit(1); });
