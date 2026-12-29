@@ -74,7 +74,7 @@ export function html(ctx) {
 
     <p style="margin:-14px 0 18px"><span class="status-pill status-pill--${st.id}" data-status-pill="${st.id}"><i></i>예약 상태 · ${st.label}</span>${confirmed ? '' : ' <span class="badge gray" id="doneNotConfirmed218">예약 확정 아님</span>'}</p>
 
-    <div class="card rows done-card">
+    <div class="card rows done-card receipt233-done">
       ${row('선생님', `${p.name} · ${p.license}`)}
       ${row('상품', plan.name)}
       ${row('일정', `${ctx.dateLabelIso(r.dateIso)} ${r.time}`)}
@@ -83,6 +83,7 @@ export function html(ctx) {
       ${paid ? row('결제', `토스페이먼츠${r.method ? ` · ${r.method}` : ''}`) : ''}
       ${r.id ? row('예약번호', r.id) : ''}
     </div>
+    <p class="done-secure233">${icon('shield', { size: 16 })}<span>토스페이먼츠 보안 결제 · 카드 정보는 저장되지 않아요<br>방문 24시간 전까지 100% 환불 · 이후 취소·노쇼는 이용권 1회 차감</span></p>
 
     <div class="done-tools" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
       <button class="btn soft sm" type="button" data-act="ics">${icon('calendar', { size: 17, stroke: 2 })}캘린더에 추가</button>

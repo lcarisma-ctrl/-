@@ -76,7 +76,7 @@ export function html(ctx, id) {
   const whyBlock = example
     ? ''
     : (preparing
-      ? `<div style="padding:0 20px"><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 지금은 무료 평가 상담과 오픈 소식을 받을 수 있어요.</p></details></div>`
+      ? `<div><details class="why-review" id="detailWhyReview"><summary>언제 예약할 수 있나요?</summary><p>${licenseOk ? '면허 확인은 마쳤어요.' : '면허 확인 후 프로필이 공개돼요.'} 회사 배상책임보험 가입(활동 시작 전 적용)이 확인되면 예약·결제가 열려요. 지금은 무료 평가 상담과 오픈 소식을 받을 수 있어요.</p></details></div>`
       : '');
 
   return `
@@ -87,7 +87,8 @@ export function html(ctx, id) {
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
 
-  <section class="detail-head214 detail-head223 detail-head225" aria-label="선생님 기본 정보">
+  <!-- v233 — Airbnb식 프로필 카드: 아바타·이름·배지 중앙 정렬 -->
+  <section class="detail-head214 detail-head223 detail-head225 detail-head233" aria-label="선생님 기본 정보">
     ${avatarHtml(p, { cls: `m223 m223-56 m225${monogramOf(p) === 'OT' ? ' m225--ot' : ''}` })}
     <div class="dh-body">
       <span class="badge223 ${badgeCls}">${esc(badge)}</span>
@@ -100,43 +101,46 @@ export function html(ctx, id) {
 
   ${availBox}
 
-  <!-- v225 — 첫 결제 시 40분 무료 평가 쿠폰 안내(결제 오픈 전에는 '열리면 적용'으로 정직하게) -->
-  <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>첫 결제 시 40분 무료 평가 쿠폰</b>${bookable ? ' 포함' : ' · 예약·결제가 열리면 적용돼요'}</span></p>
-
-  <!-- v225 — 공개 가격 줄: 홈과 같은 공개 상수(무료 40분 · 90,000원 · 900,000원). '확인 후 안내' 폐기 -->
-  <div class="stat-line214" id="detailStatLine225">
-    <span><b>무료</b> 첫 방문 평가 40분</span>
-    <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
-    <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
-  </div>
-
-  ${whyBlock}
-
   <div class="pad">
-    ${bookable ? '' : `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담으로 먼저 문의하기</button>`}
-    ${example ? '' : `<div class="sec" style="margin-top:22px">
-      <div class="sec-head"><h3>소개</h3></div>
-      <p class="detail-intro">${intro}</p>
-      <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
-    </div>`}
+    <!-- v233 — 혜택과 비용: 공개 가격 3값 + 첫 결제 쿠폰 + 상담 진입 (영수증형 목록) -->
+    <section class="sec detail-benefits233" id="detailBenefits233" aria-label="혜택과 비용">
+      <div class="sec-head"><h3>혜택과 비용</h3></div>
+      <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>첫 결제 시 40분 무료 평가 쿠폰</b>${bookable ? ' 포함' : ' · 예약·결제가 열리면 적용돼요'}</span></p>
+      <div class="stat-line214" id="detailStatLine225">
+        <span><b>0원</b> 첫 방문 무료 평가 40분</span>
+        <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
+        <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
+      </div>
+      ${whyBlock}
+      ${bookable ? '' : `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담 신청하기</button>`}
+    </section>
 
-    <!-- v231 — '이런 분께 맞아요' 체크리스트(검수 추천안 A · 방문 안내 표 위) -->
-    <div class="sec" id="detailFitSec231">
+    <!-- v231 · v233 — '이런 분께 맞아요' 체크리스트 -->
+    <section class="sec" id="detailFitSec231">
       <div class="sec-head"><h3>이런 분께 맞아요</h3></div>
       <ul class="fit-list231" id="detailFitList231">
         ${fitItems.map((t) => `<li><span class="fit-ic" aria-hidden="true">${icon('check', { size: 13, stroke: 3 })}</span><span>${esc(t)}</span></li>`).join('')}
       </ul>
-    </div>
+    </section>
 
-    ${example ? '' : `<div class="sec">
-      <div class="sec-head"><h3>자격과 검증</h3></div>
-      <div class="card">
+    <!-- v233 — 신뢰와 안전: 면허 확인 · 보험 예정 · 개인정보 보호 · 24시간 전 환불 -->
+    <section class="sec" id="detailTrust233" aria-label="신뢰와 안전">
+      <div class="sec-head"><h3>신뢰와 안전</h3></div>
+      <div class="card trust-card233">
         ${credRow('badge-check', `${p.license} 국가면허`, verifyLicense)}
-        ${credRow('shield', '신원 · 배상책임보험', verifyIns)}
-        ${credRow('users', '임상 경력', verifyCareer)}
-        ${credRow('file', '전문 교육 이수', verifyEdu)}
+        ${example ? '' : credRow('users', '임상 경력', verifyCareer)}
+        ${example ? '' : credRow('file', '전문 교육 이수', verifyEdu)}
+        ${credRow('shield', '배상책임보험', verifyIns)}
+        ${credRow('lock', '개인정보 · 건강정보 보호', '예약·방문 안내에 필요한 정보만 다뤄요')}
+        ${credRow('refund', '방문 24시간 전 100% 환불', '이후 취소·노쇼는 이용권 1회 차감')}
       </div>
+    </section>
+
+    ${example ? '' : `<div class="sec" id="detailIntroSec233">
+      <div class="sec-head"><h3>소개</h3></div>
+      <p class="detail-intro">${intro}</p>
+      <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>`}
 
     <div class="sec">
@@ -156,7 +160,7 @@ export function html(ctx, id) {
         ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
         ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
-        ${row('첫 방문 평가', '첫 결제 시 쿠폰 포함 · 휴대폰 번호 기준 1회')}
+        ${row('첫 방문 무료 평가', '첫 결제 시 쿠폰 포함 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}

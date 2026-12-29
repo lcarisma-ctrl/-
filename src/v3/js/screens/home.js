@@ -174,7 +174,7 @@ export function html(ctx) {
         ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
         <div class="price-rows">
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">
-            <span class="l"><b>첫 방문 평가</b><span>40분 · 움직임·근력·균형</span></span>
+            <span class="l"><b>첫 방문 무료 평가 40분</b><span>움직임·근력·균형 평가</span></span>
             <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
@@ -202,7 +202,7 @@ export function html(ctx) {
 
     <!-- v225 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
     <div class="quiet-links223" id="homeQuietLinks223">
-      <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담으로 먼저 문의하기</button>
+      <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 신청하기</button>
       <span class="qsep223" aria-hidden="true"></span>
       <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>

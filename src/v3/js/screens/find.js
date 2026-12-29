@@ -119,9 +119,9 @@ function card(p, ctx) {
         </span>
         <span class="ffield225">${esc(fieldLine)}</span>
         <span class="farea223">${icon('pin', { size: 13, stroke: 2 })}<span>${esc(areas)}</span></span>
+        ${planLine}
         <span class="fintro223">${esc(intro)}</span>
         ${tags.length ? `<span class="ftags223">${tags.map((t) => `<span class="ftag223">${esc(t)}</span>`).join('')}</span>` : ''}
-        ${planLine}
         <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt)}</span></span>
       </span>
     </button>
@@ -178,7 +178,7 @@ function resultParts(ctx) {
         /* 분야 빈 상태 — 예시도 없는 분야(언어·연하·소아 재활): 수요 포착(지역·분야 알림 신청) */
         listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
           + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">합류 소식 받기</button>`
-          + '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>'
+          + '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>'
           + '</div>';
       }
     } else {
@@ -206,13 +206,13 @@ function resultParts(ctx) {
       /* S1 (보험 전) — 아직 이 분야 선생님이 없을 때: 수요 포착 */
       listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
         + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">합류 소식 받기</button>`
-        + '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>'
+        + '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>'
         + '</div>';
     } else {
       const resetAll = { cond: '전체', region: 'all', q: '', license: '전체', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
       const afterReset = filtered(ctx, resetAll).list.length;
       listHTML = '<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>필터를 하나씩 풀어 보세요.</p>'
-        + (afterReset ? '<button class="btn" type="button" data-act="resetall">필터 초기화</button>' : '<button class="btn soft" type="button" data-act="toconsult">상담으로 먼저 문의하기</button>')
+        + (afterReset ? '<button class="btn" type="button" data-act="resetall">필터 초기화</button>' : '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>')
         + '</div>';
     }
   } else {
@@ -442,7 +442,7 @@ export function mount(el, ctx) {
         });
       } else if (a === 'teacherApply') ctx.sheets.openApply(ctx);
       else if (a === 'toconsult') {
-        /* v228 — UX-04: '상담으로 먼저 문의하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
+        /* v228 — UX-04: '상담 신청하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
         ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
         ctx.state._consultKeepForm = true;
         ctx.go('consult', { anchor: 'inquiry' });

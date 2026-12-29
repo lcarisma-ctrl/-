@@ -675,8 +675,9 @@ export const REGION_CENTER = {
 
 // 예약 2단계 — 상품 (금액·혜택은 확정값)
 export const PLANS = [
-  { id: 'eval', passId: 'eval', name: '첫 방문 평가', badge: '무료', badgeCls: 'coral', price: 0, free: true,
-    meta: '40분 · 예약 확정 후 30일 · 목표 상담', note: '휴대폰 번호 기준 1회' },
+  /* v233 — 무료 평가 상품명 정본: '첫 방문 무료 평가 40분' (짧은 문맥은 '무료 평가') */
+  { id: 'eval', passId: 'eval', name: '첫 방문 무료 평가 40분', badge: '', badgeCls: '', price: 0, free: true,
+    meta: '예약 확정 후 30일 · 움직임·근력·균형 평가 · 목표 상담', note: '휴대폰 번호 기준 1회' },
   { id: 'once', passId: 'p1', name: '방문 재활 1회', badge: '', badgeCls: '', price: POLICY.price, free: false,
     meta: `60분 · 맞춤 운동 1회 · 유효기간 ${POLICY.passDays}일`, note: '' },
   { id: 'pack', passId: 'p10', name: '10회 이용권', badge: `${POLICY.reward.toLocaleString('ko-KR')}P 적립`, badgeCls: '', price: POLICY.pack10, free: false,

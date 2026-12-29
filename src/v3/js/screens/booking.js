@@ -47,10 +47,13 @@ function slotTaken(partnerId, iso, time) {
   return seed === 0 || seed === 4;
 }
 
-function progressHTML(step) {
-  return step === 1
-    ? `<span class="pstep on"><i>1</i>선생님·날짜</span><span class="bar"></span><span class="pstep"><i>2</i>정보 확인</span>`
-    : `<span class="pstep done"><i>${icon('check', { size: 13, stroke: 2.6 })}</i>선생님·날짜</span><span class="bar"></span><span class="pstep on"><i>2</i>정보 확인</span>`;
+/* v233 — 3단계 진행 표시: 예약 정보 → 확인·동의 → 결제(무료 평가는 요청) */
+function progressHTML(step, paid) {
+  const third = paid ? '결제' : '요청';
+  if (step === 1) {
+    return `<span class="pstep on"><i>1</i>예약 정보</span><span class="bar"></span><span class="pstep"><i>2</i>확인·동의</span><span class="bar"></span><span class="pstep"><i>3</i>${third}</span>`;
+  }
+  return `<span class="pstep done"><i>${icon('check', { size: 13 })}</i>예약 정보</span><span class="bar is-done"></span><span class="pstep on"><i>2</i>확인·동의</span><span class="bar"></span><span class="pstep"><i>3</i>${third}</span>`;
 }
 
 /* v163 · 날짜 칩 상태 — 지난(past) · 휴무(closed) · 마감(full, 남은 시간 없음) · 예약 가능(open)
@@ -141,27 +144,32 @@ function couponOf(ctx, id) {
 }
 function sumRowsHTML(plan, coupon) {
   /* v176 — 상품(무료 평가·1회권·10회권)과 쿠폰이 바뀌면 할인액·카드 결제액·최종 부담·환불 안내를 한 번에 다시 계산한다.
-     쿠폰 할인액은 상품 금액을 넘지 않게 자르고(cap), 무료 평가처럼 0원 상품에는 쿠폰을 붙이지 않는다. */
+     쿠폰 할인액은 상품 금액을 넘지 않게 자르고(cap), 무료 평가처럼 0원 상품에는 쿠폰을 붙이지 않는다.
+     v233 — Linear식 영수증 레이아웃: 얇은 보더 · 좌측 라벨 / 우측 우측정렬 숫자(tabular-nums). */
   const cp = (plan.price > 0 && coupon) ? coupon : null;
   const cpAmt = cp ? Math.min(Number(cp.amount) || 0, plan.price) : 0;
   const payNow = plan.price;
   const finalPay = Math.max(0, payNow - cpAmt);
   const cpTitle = cp ? String(cp.title || '쿠폰').replace(/</g, '&lt;') : '';
-  /* v212 — 이용권 만료일(결제일+90일)과 포인트 만료(적립일+12개월)를 날짜로 분리 표기 */
   const vd212 = store.validityDates212();
-  return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
-    + (plan.id === 'pack' ? `<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+${won(BRAND.reward)}P</b></div>` : '')
-    + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
-    + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (똑똑쌤 상담팀 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
-    + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
-    + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
-    + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
+  return `<div class="receipt233-rows">
+    <div class="sum-row"><span class="rk">${plan.name}</span><b class="rv">${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>
+    ${plan.id === 'pack' ? `<div class="sum-row"><span class="rk">10회 완주 포인트 <small>결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b class="rv is-point">+${won(BRAND.reward)}P</b></div>` : ''}
+    ${plan.isPass ? '<div class="sum-row"><span class="rk">이용권 차감</span><b class="rv is-point">1회</b></div>' : ''}
+    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">첫 결제 쿠폰 <small>첫 방문 무료 평가 40분</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
+    ${cp ? `<div class="sum-row"><span class="rk">${cpTitle} 할인 <small>상담팀 확인 후 카드 취소·환불</small></span><b class="rv is-point">-${won(cpAmt)}원</b></div>` : ''}
+    <div class="sum-row total"><span class="rk">${plan.price === 0 ? '결제 금액' : '카드 결제 금액'}</span><b class="rv">${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>
+    ${cp ? `<div class="sum-row" data-final-pay><span class="rk">쿠폰 반영 최종 부담</span><b class="rv">${won(finalPay)}원</b></div>` : ''}
+  </div>`
     + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 똑똑쌤 상담팀 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
     + (plan.price > 0 ? `<div class="sum-valid212" id="sumValid212">`
-      + `<div class="sum-row"><span>이용권 만료일 <small>결제일 + 90일</small></span><b>${vd212.passLabel}</b></div>`
-      + (plan.id === 'pack' ? `<div class="sum-row"><span>포인트 만료 <small>적립일 + 12개월</small></span><b>${vd212.pointLabel}</b></div>` : '')
+      + `<div class="sum-row"><span class="rk">이용권 만료일 <small>결제일 + 90일</small></span><b class="rv">${vd212.passLabel}</b></div>`
+      + (plan.id === 'pack' ? `<div class="sum-row"><span class="rk">포인트 만료 <small>적립일 + 12개월</small></span><b class="rv">${vd212.pointLabel}</b></div>` : '')
       + '</div>' : '')
-    + `<p class="notice" style="margin-top:10px">방문 24시간 전까지 100% 환불 · ${plan.price === 0 ? '예약 확정 후 30일' : `이용권 만료일 ${vd212.passLabel}(결제일 + 90일)`}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`;
+    + `<div class="receipt-rule233">`
+    + `<div class="sum-row"><span class="rk">취소·환불 규정</span><b class="rv">방문 24시간 전 100% 환불</b></div>`
+    + `<p class="receipt-rule-p">이후 취소·노쇼는 이용권 1회 차감${plan.price === 0 ? ' · 무료 평가 예약 확정 후 30일' : ` · 이용권 만료일 ${vd212.passLabel}(결제일 + 90일)`}${cp ? ` · 쿠폰 할인 ${won(cpAmt)}원은 카드 취소(환불)로 함께 돌려드려요` : ''}</p>`
+    + `</div>`;
 }
 
 /* v176 — 쿠폰을 쓸 수 없는 상품(무료 평가·이용권 사용)에서는 쿠폰 칩을 비활성으로 보여 준다 */
@@ -230,11 +238,12 @@ function blockedHTML(p, ctx) {
   </div>
   <div class="pad" style="padding-top:8px">
     <section class="card consult-turn214" id="bookingBlocked" role="note">
+      <span class="consult-turn-ic214" aria-hidden="true">${icon('chat', { size: 24 })}</span>
       <span class="badge consult-turn-badge214">${escA(badge)}</span>
       <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
       <p>${body}</p>
       <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
-      <button class="btn line" type="button" data-act="consult">전화로 답변받기</button>
+      <button class="btn line" type="button" data-act="consult">상담 신청하기</button>
       <button class="btn line" type="button" data-act="find">선생님 찾기로 돌아가기</button>
       <p class="consult-sla214">영업일 1일 이내에 답변드려요</p>
     </section>
@@ -269,7 +278,7 @@ export function html(ctx) {
     </div>
     <div class="pad" style="padding-top:4px;padding-bottom:250px">
       ${payReturnHTML(ctx)}
-      <div class="psteps" aria-label="예약 단계 2 / 2">${progressHTML(2)}</div>
+      <div class="psteps" aria-label="예약 단계 2 / 3 · 확인·동의">${progressHTML(2, plan.price > 0)}</div>
       <div class="book-card">
         <h3>방문 정보</h3>
         <p class="hint">선생님이 찾아가실 주소와 연락처를 확인해 주세요.</p>
@@ -310,13 +319,17 @@ export function html(ctx) {
         </div>
         <p class="notice" style="margin-top:10px">${pay.TT_PAY_BANK_NOTICE}</p>
       </div>
-      <div class="book-card">
+      <div class="book-card receipt-card233" id="receiptCard233">
         <h3>결제 금액</h3>
-        <div style="margin-top:8px" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
-        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
-        <div class="chips inline" role="group" aria-label="쿠폰 선택">
-          ${couponChipsHTML(ctx, b, plan)}
+        <div class="receipt233" data-sum-host>${sumRowsHTML(plan, couponOf(ctx, b.couponId))}</div>
+        <div class="receipt-coupon233">
+          <p class="rc-label">쿠폰</p>
+          <div class="chips inline" role="group" aria-label="쿠폰 선택">
+            ${couponChipsHTML(ctx, b, plan)}
+          </div>
         </div>
+        <p class="book-rule198" id="bookRulePay198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
+        <div class="pay-secure233" id="paySecure233">${icon('shield', { size: 20 })}<div><b>토스페이먼츠 보안 결제</b><span>카드 정보는 똑똑쌤에 저장되지 않아요. 이름·휴대폰·주소는 예약 확인과 방문 안내에만 사용해요.</span></div></div>
       </div>
       <button class="agree" type="button" id="agreeBtn" aria-pressed="${b.agree}">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
@@ -332,7 +345,7 @@ export function html(ctx) {
   </div>
   <div class="pad" style="padding-top:4px;padding-bottom:180px">
     ${resumeBanner}
-    <div class="psteps" aria-label="예약 단계 1 / 2">${progressHTML(1)}</div>
+    <div class="psteps" aria-label="예약 단계 1 / 3 · 예약 정보">${progressHTML(1, planInfo(ctx, b.product).price > 0)}</div>
     <div class="book-card">
       <h3>담당 선생님</h3>
       <div class="teacher-mini">
@@ -346,7 +359,7 @@ export function html(ctx) {
     </div>
     <div class="book-card">
       <h3>무엇을 예약할까요?</h3>
-      <p class="hint">첫 방문 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
+      <p class="hint">무료 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
       <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>

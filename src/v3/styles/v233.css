@@ -1,0 +1,487 @@
+/* ==========================================================================
+   똑똑쌤 v233 — 3단계: 핵심 5화면 리디자인 (홈 → 선생님 찾기 → 선생님 상세 → 예약 → 결제)
+   + v232 에 남긴 P1/P2 마감 (버튼 높이 4단 · 프레스 2단계 · 탭 필 전환 · cmp-card 정렬 · 달력 범례 통일)
+   원칙: 기존 기능·정책·문구 계약 보존 · 토큰만 사용 · 강제(!important) 추가 금지
+   레퍼런스: Linear 식 얇은 보더(--line)·좌우 정렬선 / Airbnb 식 상세→하단 고정 CTA→예약·결제
+   ========================================================================== */
+
+/* 0) 토큰 — 버튼 높이 4단(44/48/52/56) · 프레스 2단계(.97/.985) ------------------ */
+:root {
+  --btn-h-sm: 44px;
+  --btn-h-md: 48px;
+  --btn-h-lg: 52px;
+  --btn-h-xl: 56px;
+  --m-press: .97;        /* 버튼·탭·아이콘 */
+  --m-press-card: .985;  /* 카드·행 */
+  --m-press-tab: .97;
+  --cal-key: 10px;
+}
+
+/* ==========================================================================
+   1) P1/P2 마감 — 전역
+   ========================================================================== */
+
+/* 1-1) 버튼 높이 6단 → 4단 (44 sm / 48 md / 52 lg / 56 xl) -------------------- */
+/*     한 줄 버튼은 패딩이 min-height 를 넘지 않게 위아래 패딩을 8px 로 고정한다 */
+.btn { min-height: var(--btn-h-lg); padding-top: 8px; padding-bottom: 8px; }
+.btn.sm { min-height: var(--btn-h-sm); padding-top: 8px; padding-bottom: 8px; }
+.btn.cta-lg, .hello-cta .btn, .gate-cta .gate-btn { min-height: var(--btn-h-xl); }
+.cta-bar .btn, .detail-cta .btn, .detail-cta .heartbtn { min-height: var(--btn-h-lg); }
+.cta-bar .detail-bar209 .detail-cta .btn { min-height: var(--btn-h-lg); }
+.detail-bar209 .detail-cta .btn, .detail-bar209 .detail-cta .heartbtn { min-height: var(--btn-h-lg); height: var(--btn-h-lg); }
+.detail-cta .start-btn222 { padding: 4px 12px; }
+.find-honest225 .btn, .find-honest225 .btn.soft { min-height: var(--btn-h-md); }
+.next-card .btn { min-height: var(--btn-h-md); padding: 8px 16px; }
+.empty-box .btn { min-height: var(--btn-h-md); }
+.consult-link222 { min-height: var(--btn-h-md); }
+.rec-empty .btn { min-height: var(--btn-h-md); padding-top: 8px; padding-bottom: 8px; }
+.sheet-body .btn, .locked-card .btn { min-height: var(--btn-h-md); }
+.sheet-body .btn.acct-btn { min-height: var(--btn-h-md); }
+.fs225-foot .btn { min-height: var(--btn-h-lg); }
+.consult-turn214 .btn { min-height: var(--btn-h-lg); }
+.s0pick230-btns .btn { min-height: var(--btn-h-md); }
+.topbar .iconbtn, .iconbtn { width: var(--btn-h-sm); height: var(--btn-h-sm); }
+
+/* 1-2) 프레스 스케일 9종 → 2단계 (.97 버튼·탭 / .985 카드·행) ------------------ */
+.btn:active { transform: scale(var(--m-press)); }
+.tab:active, .tabbar .tab:active { transform: scale(var(--m-press)); }
+.tabbar .tab.tab-plus:active .tab-plus-circle { transform: scale(var(--m-press)); }
+.iconbtn:active, .loc-pill:active, .share-pill:active, .fs-reset:active,
+.qlink223:active, .qlink225:active, .tap-btn:active, .hero-pause:active, .hero-dot:active { transform: scale(var(--m-press)); }
+.chip:active, .cond:active, .tool:active, .ccard:active, .tcard:active, .contact:active,
+.peek225-card:active, .cat225-tile:active, .hub-item:active, .fnotify231:active, .kakao-card:active,
+.plan:active, .agree:active, .time-pick:active, .mcal-cell:active, .date-pick:active, .pay:active,
+.menu button:active, .more:active, .fmain223:active, .my-faq-row229:active, .ai-qchip227:active { transform: scale(var(--m-press-card)); }
+
+/* 1-3) 탭 필·칩 전환 모션 — 180~240ms (220ms) 로 부드럽게 --------------------- */
+.tabbar .tab .tab-ic-wrap {
+  transition: background var(--m-2) var(--m-ease-inout), color var(--m-2) var(--m-ease-inout), transform var(--m-2) var(--m-spring-soft);
+}
+.tabbar .tab .tab-ic-wrap svg { transition: transform var(--m-2) var(--m-spring-soft); }
+.tabbar .tab.is-active .tab-ic-wrap svg,
+.tabbar .tab[aria-current="page"] .tab-ic-wrap svg { transform: scale(1); }
+.tabbar .tab:not(.is-active):not([aria-current="page"]) .tab-ic-wrap svg { transform: scale(.96); }
+.fopt225, .chip, .tabline225-btn, .mseg button {
+  transition: background var(--m-2) var(--m-ease-inout), border-color var(--m-2) var(--m-ease-inout),
+              color var(--m-2) var(--m-ease-inout), transform var(--m-2) var(--m-spring-soft);
+}
+.tabbar .tab { transition: color var(--m-2) var(--m-ease-inout), transform var(--m-0) var(--m-ease-out); }
+
+/* 1-4) .cmp-card 1px 인셋 정리 — 상세 본문 거터와 정렬 --------------------------- */
+.faq-compare-body225 { padding: 0 16px 16px; }
+.faq-compare-body225 .cmp-card { margin-top: 14px; border-radius: var(--r-md); box-shadow: none; }
+
+/* 1-5) 달력 범례·상태 점 — 예약/관리 공통 시각 규칙 -------------------------------
+   · 파랑 채움 = 선택(예약) / 예정·확정   · 초록 채움 = 예약 가능 / 완료
+   · 회색 링   = 휴무 / 취소·노쇼          · 앰버 채움 = 공휴일
+   모양은 모두 10px 원 하나로 한다(다이아몬드·사각형·링 혼용 폐지) */
+.mcal-key { width: var(--cal-key); height: var(--cal-key); border-radius: 50%; border: 0; flex: none; }
+.mcal-key.is-up, .mcal-key.is-sel { background: var(--blue-d); border-radius: 50%; }
+.mcal-key.is-open, .mcal-key.is-done { background: var(--green); border-radius: 50%; transform: none; }
+.mcal-key.is-off, .mcal-key.is-offbg { background: transparent; border: 1.5px solid var(--cap); border-radius: 50%; }
+.mcal-key.is-hol { background: #F59E0B; border-radius: 50%; }
+.mcal-dots i { width: 5px; height: 5px; border-radius: 50%; transform: none; }
+.mcal-dots i.is-up { background: var(--blue-d); border-radius: 50%; }
+.mcal-dots i.is-done { background: var(--green); border-radius: 50%; transform: none; }
+.mcal-dots i.is-open { background: var(--green); border: 0; border-radius: 50%; }
+.mcal-dots i.is-off { background: transparent; border: 1.5px solid var(--cap); border-radius: 50%; }
+.mcal-dots i.is-hol { background: #F59E0B; border-radius: 50%; }
+.mcal-legend { gap: 6px 14px; margin: 10px 0 0; font-size: var(--fs-13); font-weight: 400; color: var(--sub); }
+.mcal-legend span { gap: 5px; }
+.mcal-tag { color: var(--warn-ink); }
+.mcal-cell.is-sel .mcal-tag { color: var(--gray-0); }
+
+/* ==========================================================================
+   2) 홈 — 여백·행간·구분선·시각 리듬
+   ========================================================================== */
+.home-head { padding-bottom: 2px; }
+.hello.hello225 { padding: 20px 22px 18px; box-shadow: none; }
+.hello.hello225 h1 { line-height: 1.24; letter-spacing: -.035em; }
+.hello.hello225 .hello-sub224 { margin-top: 10px; line-height: 1.55; color: var(--sub); }
+.hello.hello225 .hello-cta { margin-top: 16px; }
+.hello.hello225 .hello-cta .btn.hello-main209 { letter-spacing: var(--tr-snug); box-shadow: var(--glow-brand); }
+.hello.hello225 .trust-line214.trust-line224 {
+  margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--warm-line);
+}
+.hello.hello225 .trust-line214.trust-line224 .trust-chip214 { color: var(--sub); }
+
+/* 분야 6타일 — 얇은 보더 · 그림자 제거(Linear) */
+.cat225 { margin-top: 22px; }
+.cat225-head h3 { font-size: var(--fs-18); letter-spacing: var(--tr-snug); }
+.cat225-grid { margin-top: 12px; gap: 8px; }
+.cat225-tile {
+  min-height: 96px; padding: 14px 6px 12px; gap: 6px;
+  border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none;
+  transition: background var(--m-2) var(--m-ease-inout), border-color var(--m-2) var(--m-ease-inout), transform var(--m-0) var(--m-ease-out);
+}
+.cat225-tile span { font-size: var(--fs-14); line-height: 1.3; }
+.cat225-tile .cat225-sub231 { margin-top: -2px; font-size: var(--fs-13); color: var(--cap); }
+@media (hover: hover) { .cat225-tile:hover { background: var(--gray-1); border-color: var(--line-strong); } }
+
+/* peek 스토리 카드 — 사진은 그대로, 캡션 여백·배지 정리 */
+.peek225 { margin-top: 18px; }
+.peek225-card { border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none; }
+.peek225-cap { padding: 11px 16px 11px; }
+.peek-badge225 { margin-bottom: 4px; background: var(--blue-bg); color: var(--blue-d); }
+.peek225-cap h2, .peek225-h2 { line-height: 1.32; }
+.peek225-cap p, .peek225-p { margin-top: 4px; line-height: 1.5; }
+
+/* 가격 카드 — 영수증처럼 얇은 헤어라인 행 · 우측 숫자 정렬 */
+.home-price220 { margin-top: 26px; }
+.home-price220 .price-card { padding: 24px 22px 20px; border-radius: var(--r-hero); box-shadow: none; }
+.home-price220 .price-card h3 { font-size: var(--fs-18); letter-spacing: var(--tr-snug); }
+.home-price220 .price-meta225 { margin-top: 8px; line-height: 1.5; }
+.home-price220 .price-policy { margin: 2px 0 4px; }
+.home-price220 .price-rows { gap: 0; }
+.home-price220 .price-row { padding: 12px 0; border-top: 1px solid var(--panel-line225); border-radius: 0; }
+.home-price220 .price-row:first-child { border-top: 0; padding-top: 8px; }
+.home-price220 .price-row .l b { font-size: var(--fs-16); font-weight: 600; letter-spacing: var(--tr-snug); }
+.home-price220 .price-row .l span { margin-top: 2px; font-size: var(--fs-13); line-height: 1.4; }
+.home-price220 .price-row .r b { font-size: var(--fs-18); font-weight: 700; letter-spacing: -.02em; }
+.home-price220 .price-row .r span { font-size: var(--fs-13); margin-top: 2px; }
+.home-price220 .price-rule-more219 { margin-top: 8px; }
+
+.quiet-links223 { margin-top: 16px; }
+.home-legal-strip227 { margin-top: 16px; }
+.home-legal-note225 { margin: 0; line-height: 1.5; }
+
+/* ==========================================================================
+   3) 선생님 찾기 — 검색·필터·탭 정렬, S0 예시 카드 위계, 빈 상태
+   ========================================================================== */
+.screen[data-screen="find"] .topbar { padding-bottom: 8px; }
+.screen[data-screen="find"] .pad.find-pad-search225 { padding-top: 2px; }
+.search.find-search {
+  min-height: var(--btn-h-md); padding: 0 14px; gap: 9px;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: none;
+  transition: border-color var(--m-2) var(--m-ease-inout), box-shadow var(--m-2) var(--m-ease-inout);
+}
+.search.find-search:focus-within { border-color: var(--blue-d); box-shadow: 0 0 0 3px var(--blue-bg); }
+.search.find-search svg { color: var(--cap); }
+.search.find-search input { min-height: var(--btn-h-sm); }
+
+.tabline225 { gap: 22px; height: 48px; padding: 0 var(--pad); }
+.tabline225-btn { height: 48px; padding: 0 0 1px; font-size: var(--fs-16); letter-spacing: var(--tr-snug); }
+.tabline225-btn[aria-current="true"], .tabline225-btn[aria-selected="true"] { color: var(--ink); }
+.tabline225-btn::after { height: 2px; }
+
+.find-tools225 { margin: 14px 0 10px; align-items: baseline; }
+.find-count225 { font-size: var(--fs-14); color: var(--sub); }
+.sort-btn { font-size: var(--fs-13); color: var(--blue-d); }
+.flist223 { gap: 12px; }
+
+/* S0 정직 카드 — 차분한 흰 카드 · 한 덩어리 위계 */
+.find-honest225 {
+  padding: 20px 18px 18px; margin: 4px 0 16px;
+  border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: none;
+}
+.find-honest225 h3 { font-size: var(--fs-18); line-height: 1.35; letter-spacing: var(--tr-snug); }
+.find-honest225 p { margin-top: 6px; font-size: var(--fs-14); line-height: 1.55; color: var(--sub); }
+.find-honest225 .btn { margin-top: 14px; }
+.find-honest225 .btn + .btn { margin-top: 8px; }
+.find-example-head225 { margin: 2px 2px 10px; font-size: var(--fs-13); color: var(--cap); }
+
+/* 예시·실선생님 카드 — 얇은 보더 · 그림자 제거 · 위계: 이름>분야/지역/요일>소개>태그>쿠폰 */
+.fcard223.fcard225 { border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none; }
+.fcard225 .fmain223 { padding: 18px 4px 14px 16px; gap: 12px; }
+.fcard225 .fbody223 { gap: 5px; }
+.fcard225 .frow1 { gap: 6px 8px; }
+.fcard225 .fname223 { font-size: var(--fs-16); line-height: 1.3; }
+.fcard225 .m223-48 { font-size: var(--fs-14); }
+.fcard225 .fbadge223 { min-height: 22px; padding: 0 8px; }
+.fcard225 .ffield225 { font-size: var(--fs-13); line-height: 1.45; font-weight: 600; color: var(--sub); }
+.fcard225 .farea223 { font-size: var(--fs-13); color: var(--cap); }
+.fcard225 .fplan231 { margin-top: 0; font-size: var(--fs-13); line-height: 1.45; }
+.fcard225 .fintro223 { margin-top: 2px; font-size: var(--fs-14); line-height: 1.55; color: var(--sub); }
+.fcard225 .ftags223 { margin-top: 4px; gap: 6px; }
+.fcard225 .ftag223 { min-height: 24px; padding: 0 9px; border-radius: var(--r-chip); background: var(--gray-1); border: 1px solid var(--line); color: var(--sub); }
+.fcard225 .fcoupon223 { margin-top: 2px; font-size: var(--fs-13); }
+.fcard225 .fheart223 { margin-top: 10px; }
+.fcard225 .fnotify231 {
+  width: calc(100% - 32px); margin: 0 16px 16px; min-height: var(--btn-h-md); padding: 8px 14px;
+  border: 1px solid var(--blue-d); border-radius: var(--r-sm); font-size: var(--fs-14);
+}
+@media (hover: hover) { .fcard225:hover { border-color: var(--line-strong); } }
+
+/* 빈 상태(검색 0건·분야 없음) — 차분하게 */
+.empty-box {
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 36px 22px 28px; box-shadow: none;
+}
+.empty-box h3 { font-size: var(--fs-18); line-height: 1.35; margin: 0 0 8px; }
+.empty-box p { margin: 0 0 20px; font-size: var(--fs-14); line-height: 1.6; color: var(--sub); }
+.empty-box .btn + .btn { margin-top: 8px; }
+.find-notice225 { margin-top: 14px; color: var(--cap); }
+#findRecruit225 { margin-top: 4px; }
+
+/* ==========================================================================
+   4) 선생님 상세 — Airbnb 식 구조
+      프로필(중앙) → 지금 할 수 있는 것 → 혜택·비용 → 이런 분께 맞아요 → 신뢰·안전 → …
+   ========================================================================== */
+.app[data-screen="detail"] .topbar h1.ttl { font-size: var(--fs-20); }
+.app[data-screen="detail"] .share-pill { justify-content: center; }
+
+/* 4-1) 프로필 카드 — 중앙 정렬 아바타·이름·배지 */
+.detail-head214.detail-head225.detail-head233 {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+  margin: 10px 20px 0; padding: 26px 20px 24px;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-hero); box-shadow: none;
+}
+.detail-head233 .m223-56 { width: 72px; height: 72px; font-size: var(--fs-24); }
+.detail-head233 .dh-body { align-items: center; gap: 4px; }
+.detail-head233 .dh-body h2 { margin: 4px 0 0; font-size: var(--fs-24); line-height: 1.25; letter-spacing: var(--tr-title); }
+.detail-head233 .dh-body p { font-size: var(--fs-14); line-height: 1.5; color: var(--sub); margin-top: 2px; }
+.detail-head233 .badge223 { min-height: 24px; padding: 0 10px; }
+.detail-example-note225 { margin: 10px 20px 0; text-align: center; font-size: var(--fs-13); color: var(--cap); }
+
+/* 4-2) 지금 할 수 있는 것 / 예약·결제 안내 — 라벨·내용 2열 헤어라인 행 */
+.avail-box214 {
+  margin: 10px 20px 0; padding: 2px 16px; border-radius: var(--r-md);
+  background: var(--gray-0); border: 1px solid var(--line); box-shadow: none;
+}
+.avail-box214 .ab-row { flex-direction: column; align-items: flex-start; padding: 13px 0; gap: 2px; }
+.avail-box214 .ab-row + .ab-row { border-top: 1px solid var(--line); }
+.avail-box214 b { flex: none; font-size: var(--fs-13); font-weight: 700; line-height: 1.5; }
+.avail-box214 span { display: block; font-size: var(--fs-14); line-height: 1.5; }
+
+/* 4-3) 혜택과 비용 — 쿠폰 + 영수증형 가격 3행 */
+.detail-benefits233 { margin-top: 28px; }
+.detail-benefits233 .sec-head { margin-bottom: 12px; }
+.detail-benefits233 .detail-coupon222 {
+  margin: 0 0 10px; padding: 11px 14px; border-radius: var(--r-sm);
+  background: var(--warm-chip225); border: 1px solid var(--warm-line); color: var(--ink);
+}
+.detail-benefits233 .stat-line214 {
+  display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+  margin: 0; padding: 2px 16px;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.detail-benefits233 .stat-line214 > span {
+  display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 12px;
+  min-height: 0; padding: 12px 0; border-radius: 0; background: none;
+  font-size: var(--fs-15); font-weight: 400; line-height: 1.4; color: var(--sub); text-align: right;
+}
+.detail-benefits233 .stat-line214 > span + span { border-top: 1px solid var(--line); }
+.detail-benefits233 .stat-line214 b { flex: none; font-size: var(--fs-16); font-weight: 700; color: var(--ink); letter-spacing: var(--tr-snug); }
+.detail-benefits233 .stat-line214 > span:first-child b { color: var(--blue-d); }
+.detail-benefits233 .why-review { margin-top: 10px; }
+.detail-benefits233 .detail-consult222 { margin-top: 12px; }
+
+/* 4-4) 이런 분께 맞아요 — 한 장의 카드 안 헤어라인 체크리스트 */
+.fit-list231 {
+  gap: 0; padding: 2px 16px; background: var(--gray-0);
+  border: 1px solid var(--line); border-radius: var(--r-md);
+}
+.fit-list231 li {
+  padding: 13px 0; border-radius: 0; background: none; border: 0;
+  gap: 10px; align-items: flex-start; font-size: var(--fs-15); line-height: 1.5;
+}
+.fit-list231 li + li { border-top: 1px solid var(--line); }
+.fit-list231 .fit-ic { width: 20px; height: 20px; margin-top: 1px; }
+.fit-list231 .fit-ic svg { width: 12px; height: 12px; }
+
+/* 4-5) 신뢰와 안전 — 면허 · 보험 예정 · 개인정보 · 24시간 전 환불 */
+.trust-card233 { padding: 2px 16px; border-radius: var(--r-md); box-shadow: none; }
+.trust-card233 .cred { padding: 13px 0; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--line); }
+.trust-card233 .cred:last-child { border-bottom: 0; }
+.trust-card233 .cred .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--blue-bg); color: var(--blue-d); }
+.trust-card233 .cred .ic svg { width: 18px; height: 18px; }
+.trust-card233 .cred b { font-size: var(--fs-15); font-weight: 600; margin-bottom: 2px; }
+.trust-card233 .cred div > span { font-size: var(--fs-13); line-height: 1.5; }
+
+/* 4-6) 소개·후기·방문 안내 — 섹션 리듬 */
+.screen[data-screen="detail"] .sec { margin-top: 30px; }
+.screen[data-screen="detail"] .sec-head { margin-bottom: 12px; }
+.detail-intro { font-size: var(--fs-15); line-height: 1.7; color: var(--sub); word-break: keep-all; }
+.screen[data-screen="detail"] .card { border: 1px solid var(--line); box-shadow: none; border-radius: var(--r-md); }
+.screen[data-screen="detail"] .rows .row { padding: 11px 0; }
+.screen[data-screen="detail"] .rows .row .k { width: 92px; }
+.screen[data-screen="detail"] .why-review { box-shadow: none; border: 1px solid var(--line); }
+
+/* 4-7) 하단 고정 액션바 — 하트·채팅·주 버튼 모두 52px 한 줄 */
+.detail-bar209 { min-height: 76px; height: auto; padding: 12px 20px calc(12px + max(env(safe-area-inset-bottom, 0px), 0px)); }
+.detail-cta { grid-template-columns: 52px 52px minmax(0, 1fr); gap: 8px; }
+.detail-cta:not(.is-two) { grid-template-columns: 52px 52px minmax(0, 1fr); }
+.detail-cta.is-two { grid-template-columns: 1fr; }
+.detail-cta .heartbtn { border: 1px solid var(--line-strong); border-radius: var(--r-btn); min-height: var(--btn-h-lg); height: var(--btn-h-lg); }
+.detail-cta .btn.line { padding: 0; }
+.detail-cta .btn.line svg { width: 20px; height: 20px; }
+.detail-cta .start-btn222 span { font-size: var(--fs-16); }
+.detail-cta .start-btn222 small { font-size: var(--fs-12); }
+
+/* ==========================================================================
+   5) 예약 — 달력 거터 20px · 슬롯 상태 · 3단계 진행
+   ========================================================================== */
+.app[data-screen="booking"] .pad { padding-top: 4px; }
+.psteps { margin: 8px 0 18px; gap: 8px; }
+.psteps .pstep { gap: 6px; font-size: var(--fs-13); font-weight: 600; color: var(--cap); }
+.psteps .pstep i { width: 24px; height: 24px; font-size: var(--fs-12); }
+.psteps .pstep.on { color: var(--blue-d); font-weight: 700; }
+.psteps .pstep.done { color: var(--sub); }
+.psteps .bar { height: 2px; background: var(--line); }
+.psteps .bar.is-done { background: var(--blue-d); }
+
+.book-card {
+  padding: 22px 20px; margin-bottom: 12px;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: none;
+}
+.book-card > h3 { font-size: var(--fs-18); letter-spacing: var(--tr-snug); margin-bottom: 6px; }
+.book-card > .hint { font-size: var(--fs-14); line-height: 1.55; margin-bottom: 14px; }
+.teacher-mini { gap: 12px; }
+.teacher-mini b { font-size: var(--fs-16); font-weight: 600; }
+.teacher-mini .body > span { font-size: var(--fs-13); line-height: 1.5; }
+.teacher-mini .chg { font-size: var(--fs-14); font-weight: 600; }
+
+/* 상품 선택 — 얇은 보더 · 선택 시 블루 틴트 */
+.plan {
+  gap: 12px; padding: 14px 14px; margin-bottom: 8px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--gray-0);
+  transition: background var(--m-2) var(--m-ease-inout), border-color var(--m-2) var(--m-ease-inout), transform var(--m-0) var(--m-ease-out);
+}
+.plan .check { width: 22px; height: 22px; border-color: var(--line-strong); }
+.plan .name { font-size: var(--fs-15); font-weight: 600; gap: 6px; margin-bottom: 2px; line-height: 1.35; }
+.plan .meta { font-size: var(--fs-13); line-height: 1.45; color: var(--sub); }
+.plan .amt b { font-size: var(--fs-16); font-weight: 700; letter-spacing: var(--tr-snug); }
+.plan .amt span { font-size: var(--fs-12); margin-top: 2px; color: var(--cap); }
+.plan .amt .free { color: var(--coral-ink); }
+.plan[aria-pressed="true"] { border-color: var(--blue-d); background: var(--blue-bg); box-shadow: inset 0 0 0 1px var(--blue-d); }
+
+/* 달력 카드 — 다른 카드와 같은 좌우 거터 20px (v232 8px → 20px) */
+.book-card.is-cal { margin-left: 0; margin-right: 0; padding: 22px 10px 16px; }
+.book-card.is-cal > h3, .book-card.is-cal > .hint { padding-left: 10px; padding-right: 10px; }
+.book-card.is-cal .mcal { margin: 0; }
+@media (max-width: 374px) {
+  .book-card.is-cal { padding-left: 6px; padding-right: 6px; }
+  .book-card.is-cal > h3, .book-card.is-cal > .hint { padding-left: 8px; padding-right: 8px; }
+}
+.mcal-head { margin-bottom: 4px; }
+.mcal-title { font-size: var(--fs-16); }
+.mcal-todaybtn { min-height: var(--btn-h-sm); min-width: var(--btn-h-sm); padding: 0 12px; font-size: var(--fs-13); font-weight: 600; border-color: var(--line-strong); }
+.mcal-nav { width: var(--btn-h-sm); height: var(--btn-h-sm); flex-basis: var(--btn-h-sm); border-radius: var(--r-sm); }
+.mcal-week span { padding: 4px 0; font-size: var(--fs-12); font-weight: 600; }
+.mcal-grid { row-gap: 3px; }
+.mcal-cell {
+  min-width: var(--btn-h-sm); min-height: 46px; padding: 6px 0 5px; gap: 2px;
+  border-radius: var(--r-sm); border: 1px solid transparent; color: var(--ink);
+  transition: background var(--m-1) var(--m-ease-inout), border-color var(--m-1) var(--m-ease-inout), color var(--m-1) var(--m-ease-inout);
+}
+.mcal-num { font-size: var(--fs-14); font-weight: 700; line-height: 1.2; }
+.mcal-cell.is-open { background: var(--gray-0); }
+.mcal-cell.is-off, .mcal-cell.is-disabled { background: var(--date-off-bg); border-color: transparent; color: var(--date-off-ink); }
+.mcal-cell.is-today { border-color: var(--blue-d); background: var(--gray-0); }
+.mcal-cell.is-today.is-disabled { background: var(--date-off-bg); border-color: var(--blue-d); }
+.mcal-cell.is-sel, .mcal-cell.is-sel.is-today { background: var(--blue-d); border-color: var(--blue-d); }
+.mcal-cell.is-sel .mcal-num { color: var(--gray-0); }
+.mcal-picked { margin: 6px 0 0; font-size: var(--fs-13); font-weight: 600; color: var(--sub); }
+.mcal-picked b { color: var(--blue-d); }
+.book-card.is-cal .mcal-legend { margin-top: 8px; }
+
+/* 시간 슬롯 — 가능·선택·마감 상태 대비와 터치 44px */
+.time-grid { gap: 8px; margin-top: 14px; }
+.time-pick {
+  min-height: var(--btn-h-sm); padding: 0 6px;
+  background: var(--gray-0); border: 1px solid var(--line); border-radius: var(--r-sm);
+  font-size: var(--fs-15); font-weight: 600; color: var(--ink); line-height: 1.25;
+  transition: background var(--m-2) var(--m-ease-inout), border-color var(--m-2) var(--m-ease-inout), color var(--m-2) var(--m-ease-inout), transform var(--m-0) var(--m-ease-out);
+}
+.time-pick[aria-pressed="true"] { background: var(--blue-d); border-color: var(--blue-d); color: var(--gray-0); font-weight: 700; }
+.time-pick:disabled { background: var(--gray-3); border-color: transparent; color: var(--date-off-ink); text-decoration: line-through; }
+
+/* 2단계 — 방문 정보·안심 옵션·동의 */
+.field label { font-size: var(--fs-14); font-weight: 600; margin-bottom: 6px; }
+.field input, .field textarea { border: 1px solid var(--line); background: var(--gray-1); border-radius: var(--r-sm); font-weight: 400; }
+.field input:focus, .field textarea:focus { border-color: var(--blue-d); background: var(--gray-0); }
+.agree { border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; font-size: var(--fs-14); font-weight: 600; }
+.agree small { font-size: var(--fs-13); font-weight: 400; color: var(--cap); }
+.agree.is-need { border-color: var(--blue-d); }
+
+/* 5-3) 결제 금액 — Linear 식 영수증 레이아웃 (얇은 보더 · 좌 라벨 / 우 우측정렬 숫자) */
+.receipt-card233 > h3 { margin-bottom: 2px; }
+.receipt233 { margin-top: 6px; border-top: 1px solid var(--line); }
+.receipt233-rows .sum-row, .receipt233 .sum-valid212 .sum-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
+  margin: 0; padding: 11px 0; border-top: 1px solid var(--line); font-size: var(--fs-14); color: var(--sub);
+}
+.receipt233-rows .sum-row:first-child { border-top: 0; }
+.receipt233 .sum-row .rk { flex: 1; min-width: 0; line-height: 1.45; word-break: keep-all; }
+.receipt233 .sum-row .rk small { display: block; margin-top: 2px; font-size: var(--fs-12); font-weight: 400; color: var(--cap); line-height: 1.4; }
+.receipt233 .sum-row .rv { flex: none; text-align: right; white-space: nowrap; font-size: var(--fs-15); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: var(--tr-body); }
+.receipt233 .sum-row .rv.is-point { color: var(--blue-d); }
+.receipt233-rows .sum-row.total { margin: 0; padding: 14px 0 12px; border-top: 1px solid var(--line-strong); color: var(--ink); }
+.receipt233-rows .sum-row.total .rk { font-size: var(--fs-15); font-weight: 600; color: var(--ink); }
+.receipt233-rows .sum-row.total .rv { font-size: var(--fs-20); font-weight: 700; color: var(--blue-d); letter-spacing: var(--tr-title); }
+.receipt233-rows .sum-row[data-final-pay] .rv { font-weight: 700; }
+.receipt233 .sum-valid212 {
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  border-top: 1px solid var(--line);
+}
+.receipt233 .sum-valid212 .sum-row { border-top: 0; padding: 9px 0; }
+.receipt233 .sum-valid212 .sum-row + .sum-row { border-top: 0; }
+.receipt233 .sum-valid212 small { font-weight: 400; color: var(--cap); }
+.receipt-rule233 { border-top: 1px solid var(--line); padding-top: 2px; }
+.receipt-rule233 .sum-row { border-top: 0; padding: 10px 0 4px; }
+.receipt-rule233 .sum-row .rv { font-weight: 600; }
+.receipt-rule-p { margin: 0 0 6px; font-size: var(--fs-13); line-height: 1.55; color: var(--cap); word-break: keep-all; }
+.receipt233 .mini-note { margin: 4px 0 6px; font-size: var(--fs-13); line-height: 1.55; color: var(--cap); }
+
+.receipt-coupon233 { padding: 12px 0 2px; border-top: 1px solid var(--line); }
+.receipt-coupon233 .rc-label { margin: 0 0 8px; font-size: var(--fs-13); font-weight: 600; color: var(--sub); }
+.receipt-coupon233 .chips.inline { gap: 8px; }
+.receipt-coupon233 .chip { min-height: var(--btn-h-sm); padding: 0 14px; font-size: var(--fs-13); }
+.receipt-card233 .book-rule198 { margin: 12px 0 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--gray-1); font-size: var(--fs-13); font-weight: 400; line-height: 1.55; color: var(--sub); }
+.receipt-card233 .book-rule198 b { color: var(--blue-d); font-weight: 600; }
+.pay-secure233 {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px 14px;
+  border-radius: var(--r-sm); background: var(--gray-1); color: var(--sub);
+}
+.pay-secure233 > svg { flex: none; color: var(--blue-d); margin-top: 1px; }
+.pay-secure233 b { display: block; font-size: var(--fs-14); font-weight: 600; color: var(--ink); line-height: 1.4; }
+.pay-secure233 span { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all; }
+
+/* 5-4) S0 가드(예약 차단) — 상담·알림으로 자연스럽게 이어지는 카드 */
+.consult-turn214 { gap: 10px; padding: 24px 20px 20px; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: none; }
+.consult-turn214 .consult-turn-ic214 {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue-bg); color: var(--blue-d); margin-bottom: 2px;
+}
+.consult-turn214 h3 { margin: 4px 0 0; font-size: var(--fs-20); line-height: 1.35; letter-spacing: var(--tr-title); }
+.consult-turn214 p { margin: 0 0 6px; font-size: var(--fs-14); line-height: 1.65; color: var(--sub); }
+.consult-turn214 .btn { width: 100%; }
+.consult-turn214 .consult-turn-kakao214 { background: var(--kakao); color: var(--kakao-ink); font-weight: 700; }
+
+/* ==========================================================================
+   6) 결제 및 예약 확인(done) — 영수증형 요약
+   ========================================================================== */
+.done-wrap { padding: 40px 20px 30px; }
+.done-mark { width: 72px; height: 72px; margin-bottom: 20px; background: var(--blue-bg); }
+.done-mark svg { width: 34px; height: 34px; }
+.done-wrap h2 { font-size: var(--fs-24); letter-spacing: var(--tr-title); }
+.done-card.receipt233-done {
+  padding: 4px 18px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none;
+}
+.receipt233-done .row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.receipt233-done .row:last-child { border-bottom: 0; }
+.receipt233-done .row .k { width: auto; flex: none; font-size: var(--fs-13); color: var(--cap); line-height: 1.5; }
+.receipt233-done .row .v { flex: 1; min-width: 0; text-align: right; font-size: var(--fs-15); font-weight: 600; color: var(--ink); line-height: 1.45; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.done-secure233 {
+  display: flex; align-items: flex-start; gap: 8px; width: 100%; max-width: 340px; margin: 0 0 16px;
+  text-align: left; font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all;
+}
+.done-secure233 svg { flex: none; color: var(--blue-d); margin-top: 2px; }
+.done-wrap .btn { max-width: 340px; }
+
+/* ==========================================================================
+   7) 좁은 화면(320) 방어
+   ========================================================================== */
+@media (max-width: 359px) {
+  .hello.hello225 { padding: 18px 18px 16px; }
+  .home-price220 .price-card { padding: 22px 18px 18px; }
+  .detail-head214.detail-head225.detail-head233 { padding: 22px 16px 20px; }
+  .book-card { padding: 20px 16px; }
+  .book-card.is-cal { padding-left: 4px; padding-right: 4px; }
+  .psteps .pstep { font-size: var(--fs-12); gap: 4px; }
+  .psteps .pstep i { width: 22px; height: 22px; }
+}
