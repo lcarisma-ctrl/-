@@ -17,6 +17,7 @@ const wrap = document.getElementById('sheetWrap');
 const dim = document.getElementById('sheetDim');
 const titleEl = document.getElementById('sheetTitle');
 const bodyEl = document.getElementById('sheetBody');
+const footEl = document.getElementById('sheetFoot');
 const closeBtn = document.getElementById('sheetClose');
 closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 
@@ -101,7 +102,7 @@ wrap.addEventListener('keydown', (e) => {
 });
 
 const SHEET_OUT = 240; /* motion.css --m-out 과 같은 값 */
-export function openSheet(title, html) {
+export function openSheet(title, html, footHtml) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
@@ -113,6 +114,11 @@ export function openSheet(title, html) {
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
   bodyEl.scrollTop = 0;
+  /* v226 — 시트 하단 고정 푸터(내부 스크롤 분리): 키보드가 올라와도 제출 버튼이 보인다 */
+  if (footEl) {
+    footEl.innerHTML = footHtml || '';
+    footEl.hidden = !footHtml;
+  }
   wrap.classList.add('on');
   wrap.setAttribute('aria-hidden', 'false');   /* 닫힘 완료 때까지 SR에 남긴다 */
   void wrap.offsetWidth;                        /* v218 — 2중 rAF 제거: 첫 프레임부터 이동 */
@@ -182,10 +188,10 @@ export function openNotify(ctx, regionName) {
     + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     /* v173 — 오픈 알림 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
-    + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="notifySubmit">알림 받기</button>');
+    + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    '<button class="btn" type="button" id="notifySubmit">알림 받기</button>');
   bodyEl.querySelector('#notifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#notifyAgree').setAttribute('aria-pressed', String(agreed)); });
-  bodyEl.querySelector('#notifySubmit').addEventListener('click', () => {
+  wrap.querySelector('#notifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fNotify');
     const v = bodyEl.querySelector('#inNotify').value.trim();
     const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
@@ -197,7 +203,7 @@ export function openNotify(ctx, regionName) {
     list.unshift({ region: regionName, phone, at: new Date().toISOString() });
     ctx.state.regionNotice = list.slice(0, 20);
     ctx.save();
-    const btn = bodyEl.querySelector('#notifySubmit');
+    const btn = wrap.querySelector('#notifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
       name: '오픈 알림 신청', phone, region: regionName, symptoms: `[오픈 알림] ${regionName} 예약 오픈 알림 신청`,
@@ -231,11 +237,11 @@ export function openSupplyNotify(ctx, opts) {
     + '<div class="field" id="fSupplyNotify"><label for="inSupplyNotify">휴대폰 번호</label>'
     + '<input id="inSupplyNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
-    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + '<button class="btn" type="button" id="supplyNotifySubmit">소식 받기</button>'
-    + '<button class="btn line" type="button" id="supplyNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
+    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    '<button class="btn" type="button" id="supplyNotifySubmit">소식 받기</button>'
+    + '<button class="btn line" type="button" id="supplyNotifyConsult">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#supplyNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#supplyNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
-  bodyEl.querySelector('#supplyNotifySubmit').addEventListener('click', () => {
+  wrap.querySelector('#supplyNotifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fSupplyNotify');
     const v = bodyEl.querySelector('#inSupplyNotify').value.trim();
     const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
@@ -247,7 +253,7 @@ export function openSupplyNotify(ctx, opts) {
     list.unshift({ teacherId: '', teacherName: field, phone, source, field, region, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
-    const btn = bodyEl.querySelector('#supplyNotifySubmit');
+    const btn = wrap.querySelector('#supplyNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
       name: '오픈 알림 신청', phone, region, symptoms: `[${source === 'cond-notice' ? field + ' 합류' : '합류 소식'}] ${field}`,
@@ -261,7 +267,7 @@ export function openSupplyNotify(ctx, opts) {
       ctx.rerender();
     });
   });
-  bodyEl.querySelector('#supplyNotifyConsult').addEventListener('click', () => {
+  wrap.querySelector('#supplyNotifyConsult').addEventListener('click', () => {
     closeSheet();
     ctx.go('consult', { push: true });
   });
@@ -290,11 +296,11 @@ export function openTeacherNotify(ctx, p) {
     + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
     + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
-    + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>'
-    + `<button class="btn" type="button" id="tNotifySubmit">${submitLabel}</button>`
-    + '<button class="btn line" type="button" id="tNotifyConsult" style="margin-top:8px">상담으로 먼저 문의하기</button>');
+    + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    `<button class="btn" type="button" id="tNotifySubmit">${submitLabel}</button>`
+    + '<button class="btn line" type="button" id="tNotifyConsult">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#tNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#tNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
-  bodyEl.querySelector('#tNotifySubmit').addEventListener('click', () => {
+  wrap.querySelector('#tNotifySubmit').addEventListener('click', () => {
     const wrapEl = bodyEl.querySelector('#fTNotify');
     const v = bodyEl.querySelector('#inTNotify').value.trim();
     const ok = /^01[0-9]-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g, ''));
@@ -306,7 +312,7 @@ export function openTeacherNotify(ctx, p) {
     list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, source, field: (p && p.fieldLabel) || '', recordType: source, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
-    const btn = bodyEl.querySelector('#tNotifySubmit');
+    const btn = wrap.querySelector('#tNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
       name: '오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[${example ? '합류 알림' : '예약 오픈 알림'}] ${nm}`,
@@ -320,7 +326,7 @@ export function openTeacherNotify(ctx, p) {
       ctx.rerender();
     });
   });
-  bodyEl.querySelector('#tNotifyConsult').addEventListener('click', () => {
+  wrap.querySelector('#tNotifyConsult').addEventListener('click', () => {
     closeSheet();
     ctx.state.consult.teacherId = (p && p.id) || null;
     ctx.state.consult.planId = '';

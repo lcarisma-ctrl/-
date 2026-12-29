@@ -34,10 +34,10 @@ export function matchesCond(p, cond) {
   return p.field === c || p.fieldLabel === c;
 }
 
-/* v225 — S0 예시 목록: 전체 탭 = A·B 2장, 분야 탭 = 그 분야 예시 1장(없으면 0장 → 빈 상태) */
+/* v226 — S0 예시 목록: 탭당 1장(전체=A). 첫 뷰포트 단어 ≤55·높이 ≤930 예산에 맞춘다 */
 function examplesForCond(cond) {
   const c = normalizeCond(cond);
-  if (c === '전체') return EXAMPLE_PARTNERS.filter((p) => p.id === 'A' || p.id === 'B');
+  if (c === '전체') return EXAMPLE_PARTNERS.filter((p) => p.id === 'A');
   return EXAMPLE_PARTNERS.filter((p) => matchesCond(p, c));
 }
 
@@ -97,10 +97,10 @@ function card(p, ctx) {
   const badge = partnerBadgeOf(p);
   const badgeCls = bookable ? 'is-ok' : (approved ? 'is-wait' : 'is-example');
   const fav = bookable && ctx.state.favs.has(p.id);
-  const areas = (p.areas || []).join(' · ');
+  const areas = (p.areas || []).join('·');
   const intro = partnerIntroLine223(p);
   const tags = (p.tags || []).slice(0, 3);
-  const fieldLine = `${p.license || ''} · ${condLabelOf(p.field) || p.fieldLabel || ''}`;
+  const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
   const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
   return `
@@ -181,11 +181,10 @@ function resultParts(ctx) {
     } else {
       /* S0 정직 카드 + 예시 헤더 + 예시 카드(전체 2장 / 분야 1장) — 하트 없음, '심사' 문구 0 */
       const honest = `<section class="find-honest225" id="findHonest225" aria-label="선생님 합류 안내">`
-        + '<h3>확인을 마친 선생님이 아직 없어요</h3>'
-        + '<p>면허·경력·배상책임보험(가입 예정)을 확인한 선생님만 보여드려요. 합류하면 가장 먼저 알려드릴게요.</p>'
+        + '<h3>확인된 선생님이 아직 없어요</h3>'
         + '<button class="btn" type="button" data-act="notify-supply">지역·분야 소식 받기</button>'
         + '</section>';
-      const exHead = '<p class="find-example-head225" id="findExampleHead225">선생님 프로필 예시 · 실제 선생님이 아니에요</p>';
+      const exHead = '<p class="find-example-head225" id="findExampleHead225">예시 프로필(실제 선생님 아님)</p>';
       listHTML = honest + exHead + `<div class="flist223" id="teacherList">${list.map((p) => card(p, ctx)).join('')}</div>`;
     }
   } else if (!list.length) {
@@ -226,7 +225,7 @@ function resultParts(ctx) {
   /* v225 — 결과 헤더(상태별): S0 합류한 선생님 0명 / S1 선생님 N명 · 확인 완료 / S2 예약할 수 있는 선생님 N명 */
   let countHTML;
   if (isS0) {
-    countHTML = '일산동구·파주 · 합류한 선생님 <b>0명</b>';
+    countHTML = '일산동구·파주, 합류한 선생님 <b>0명</b>';
   } else if (state === SUPPLY_STATE.S1) {
     countHTML = `선생님 <b>${list.length}명</b> · 확인 완료`;
   } else if (state === SUPPLY_STATE.S2) {
@@ -274,7 +273,7 @@ export function html(ctx) {
   const filterBtn = isS0 ? '' : `<button class="iconbtn filter-btn225" type="button" data-act="filter" id="findFilterBtn225" aria-haspopup="dialog" aria-label="필터${filterKeys.length ? `, ${filterKeys.length}개 적용 중` : ''}">${icon('sliders', { size: 22, stroke: 2 })}${filterKeys.length ? `<span class="fbtn-badge225" aria-hidden="true">${filterKeys.length}</span>` : ''}</button>`;
 
   const noticeTxt = isS0
-    ? '지금은 상담만 받아요. 확인이 끝나면 일산동구·파주에서 예약·방문이 열리고, 덕양구·일산서구는 열리면 알려드려요.'
+    ? '지금은 상담만 받아요.'
     : (R.state === SUPPLY_STATE.S1
       ? '확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.'
       : '예약할 수 있는 선생님이에요.');
@@ -287,7 +286,7 @@ export function html(ctx) {
     <div class="spacer"></div>
     ${filterBtn}
   </div>
-  <div class="pad find-pad-search225" style="padding-top:6px">
+  <div class="pad find-pad-search225" style="padding-top:4px">
     <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
       <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
       <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
@@ -296,14 +295,14 @@ export function html(ctx) {
   </div>
   <nav class="tabline225" id="findTabs225" role="group" aria-label="전문 분야 선택">${condTabs}</nav>
   <div class="pad find-pad-list225">
-    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}<button class="af-chip af-reset225" type="button" data-act="reset">초기화</button></div>` : ''}
+    ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools225">
       <p class="find-count225" id="findCount">${R.countHTML}</p>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
     </div>
     <div id="findResults">${listHTML}</div>
-    <p class="notice find-notice225" style="margin-top:18px">${noticeTxt}</p>
-    ${showRecruit ? `<button class="qlink225" type="button" data-act="teacherApply" id="findRecruit225">${icon('user-plus', { size: 15, stroke: 2 })}이 지역에서 활동할 선생님을 찾고 있어요 → 선생님 지원하기</button>` : ''}
+    <p class="notice find-notice225" style="margin-top:10px">${noticeTxt}</p>
+    ${showRecruit ? `<button class="qlink225" type="button" data-act="teacherApply" id="findRecruit225" aria-label="이 지역에서 활동할 선생님 지원하기">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>` : ''}
     <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
     <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
   </div>`;

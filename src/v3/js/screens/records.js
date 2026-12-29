@@ -365,12 +365,12 @@ function scheduleHtml(ctx) {
       <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
     </div>`;
   })() : '';
-  /* v225 — 관리 일정 빈 상태: 상태 3종(S0 합류 전 · S1 예약 준비 중 · S2 예약 가능) */
+  /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
-  const emptyCard = !next ? `<div class="next-card" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S0 ? '첫 방문 평가 무료' : (supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 평가 무료')}</p>
+  const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 결제 시 40분 무료 평가 쿠폰'}</p>
       ${supplySt === SUPPLY_STATE.S0
-    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 방문 40분 무료 평가로 시작해요</h3>
+    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 결제 시 40분 무료 평가 쿠폰이 적용돼요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
       <button class="btn" type="button" data-act="notify">소식 받기</button>
       <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`

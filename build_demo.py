@@ -162,11 +162,11 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
     return applyRole(roleFromHash());
   }
   var tries = 0;
-  /* v169 · 시연 앱 홈 문구를 본 앱(v3)과 맞춘다 — 프로필 심사 중 · 40분 무료 평가 · 비의료 고지 */
+  /* v169 · 시연 앱 홈 문구를 본 앱(v3)과 맞춘다 — 예시 프로필 · 40분 무료 평가 · 비의료 고지 */
   function patchCopy169() {
     try {
       var chip = document.querySelector('.d3-hero-chip');
-      if (chip && chip.getAttribute('data-demo169') !== '1') { chip.setAttribute('data-demo169', '1'); chip.innerHTML = '<i aria-hidden="true"></i>프로필 심사 중 · 상담 가능'; }
+      if (chip && chip.getAttribute('data-demo169') !== '1') { chip.setAttribute('data-demo169', '1'); chip.innerHTML = '<i aria-hidden="true"></i>예시 프로필 · 상담 가능'; }
       var micros = document.querySelectorAll('.d3-micro');
       for (var i = 0; i < micros.length; i++) {
         var m = micros[i];
@@ -183,7 +183,7 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
         }
       }
       var fine = document.querySelector('#screen-teachers .t94-fine');
-      if (fine && fine.getAttribute('data-demo169') !== '1') { fine.setAttribute('data-demo169', '1'); fine.textContent = '* 지금은 프로필 심사 중인 선생님만 있어요. 상담 신청을 남기면 심사가 끝난 뒤 예약을 안내해 드려요.'; }
+      if (fine && fine.getAttribute('data-demo169') !== '1') { fine.setAttribute('data-demo169', '1'); fine.textContent = '* 지금은 예시 프로필만 보여 드려요. 실제 선생님이 합류하면 예약을 안내해 드려요.'; }
       var inst = document.getElementById('teacherInstant94');
       if (inst && inst.getAttribute('data-demo169') !== '1') {
         inst.setAttribute('data-demo169', '1');

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v225 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v226 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
 v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물과 맞지 않으므로 CI 게이트에서 뺐다.
 (레거시 스크립트·스위트 파일은 기록용으로 저장소에 그대로 둔다.)
 
-v225 CI 게이트 단계:
+v226 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v224.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v223 회귀 + v224(웜 히어로 카드·캡슐 칩·네이비 덮개 제거·바닥 밀착 탭바·여백 리듬)
-  verify    v3_verify_v224.py — Playwright(Chromium): v224 홈 여백·레이어(웜 히어로 카드·캡슐 칩·2줄 설명·화이트 캡션 실사 카드·바닥 밀착 탭바·1.6~2.3화면) + 찾기 1열 리스트(여유 패딩·쿠폰 1줄·PT/OT 모노그램) + 상세(여유 카드·오픈 알림 시트) + bookable 라우팅 + 1280/320-lg 넘침 0 + AA 대비 ≥4.5 + 콘솔 오류 0
+  jsdom     app.v226.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v223 회귀 + v224(웜 히어로 카드·캡슐 칩·네이비 덮개 제거·바닥 밀착 탭바·여백 리듬)
+  verify    v3_verify_v226.py — Playwright(Chromium): v225 재심사 P0 7건+핵심 P1(홈 ≤1,899px·찾기 ≤930px/단어 ≤55·상세 1,300~1,400·필터 헤더 중앙·peek 2번째 즉시 로드·LCP·알림 시트 고정 푸터·타이포 ≤6종) + 대표님 실기기 피드백(관리 달력·카드 폭 통일, 상담→채팅 탭 대화방 리스트·상담팀 방) + AA ≥4.5 + 콘솔 오류 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v225"
-JSDOM_SUITES = ["app.v225.test.js"]
-VERIFY_SCRIPT = "v3_verify_v225.py"
+EXPECTED_VERSION = "v226"
+JSDOM_SUITES = ["app.v226.test.js"]
+VERIFY_SCRIPT = "v3_verify_v226.py"
 
 steps_order = ["build", "jsdom", "verify"]
 

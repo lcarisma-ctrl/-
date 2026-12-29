@@ -21,7 +21,7 @@ import * as Gate from './core/gate.js';
 
 const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
 const TABS = ['home', 'find', 'records', 'consult', 'my'];
-const TAB_LABEL = { home: '홈', find: '찾기', records: '관리', consult: '상담', my: '마이' };
+const TAB_LABEL = { home: '홈', find: '찾기', records: '관리', consult: '채팅', my: '마이' };
 const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', consult: 'chat', my: 'user' };
 const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', my: 'my', booking: null, done: null };
 const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
@@ -585,6 +585,9 @@ function render() {
      teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
+    /* v226 — 채팅 탭 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
+    const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ);
+    if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
     if (state._consultKeepTeacher) state._consultKeepTeacher = false;
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
@@ -690,6 +693,8 @@ tabbar.addEventListener('click', (e) => {
   if (!t) return;
   const tab = t.dataset.tab;
   if (TAB_OF[currentName] === tab && currentName !== 'detail') {
+    /* v226 — 채팅 탭을 다시 누르면 상담팀 방에서 대화방 리스트로 돌아온다 */
+    if (tab === 'consult' && state.consult && state.consult.room) { state.consult.room = ''; ctx.save(); ctx.rerender(); }
     scrollEl.scrollTo({ top: 0, behavior: REDUCE.matches ? 'auto' : 'smooth' });
     return;
   }
@@ -972,7 +977,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v225',
+  version: 'v226',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

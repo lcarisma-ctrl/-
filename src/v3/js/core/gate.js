@@ -75,6 +75,11 @@ function setBgInert(on) {
 export function showGate() {
   const el = document.getElementById('entryGate');
   if (!el) return;
+  /* v226 — 게이트가 실제로 열릴 때만 gate-house.png 를 내려받는다(gate=0 이면 요청 0) */
+  try {
+    const gh = el.querySelector('.gate-house');
+    if (gh && gh.getAttribute('data-src')) { gh.setAttribute('src', gh.getAttribute('data-src')); gh.removeAttribute('data-src'); }
+  } catch (_) {}
   el.hidden = false;
   document.documentElement.classList.add('gate-open');
   setBgInert(true);

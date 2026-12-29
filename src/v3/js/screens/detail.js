@@ -55,8 +55,8 @@ export function html(ctx, id) {
   const regionNote = bookable
     ? '일산동구·파주 바로 예약. 덕양구·일산서구는 오픈 알림을 받아 보세요.'
     : (preparing
-      ? '일산동구·파주에서 상담할 수 있어요. 보험 가입이 끝나면 예약이 열려요.'
-      : '일산동구·파주에서 상담할 수 있어요. 선생님이 합류하면 예약이 열려요. 덕양구·일산서구는 오픈 알림을 받아 보세요.');
+      ? '일산동구·파주 상담 가능 · 보험 가입 후 예약이 열려요'
+      : '일산동구·파주 상담 가능 · 합류하면 예약이 열려요');
 
   const whyBlock = example
     ? ''
@@ -81,7 +81,7 @@ export function html(ctx, id) {
     </div>
   </section>
 
-  ${example ? '<p class="detail-example-note225" id="detailExampleNote225">이 화면은 선생님 프로필이 어떻게 보여지는지 알려드리는 예시예요. 실제 선생님이 아니에요.</p>' : ''}
+  ${example ? '<p class="detail-example-note225" id="detailExampleNote225">프로필 예시예요 · 실제 선생님이 아니에요</p>' : ''}
 
   ${availBox}
 
@@ -133,7 +133,7 @@ export function html(ctx, id) {
         ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
         ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
-        ${row('첫 방문 평가', '첫 결제 시 40분 무료 평가 쿠폰 포함 · 휴대폰 번호 기준 1회')}
+        ${row('첫 방문 평가', '첫 결제 시 쿠폰 포함 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
@@ -154,13 +154,15 @@ export function html(ctx, id) {
       </details>`; })()}
     </div>
 
-    <div class="sec">
-      <div class="sec-head"><h3>기록으로 이어져요</h3></div>
-      <div class="card">
-        ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
-        ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
-        ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
-      </div>
+    <div class="sec" id="detailRecordsSec">
+      <details class="why-review detail-records226" id="detailRecords226">
+        <summary>기록으로 이어져요</summary>
+        <div class="card rec-card226">
+          ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
+          ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
+          ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
+        </div>
+      </details>
     </div>
 
     <p class="notice" style="margin-top:18px">${example

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v225">
+<meta name="app-version" content="v226">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -502,7 +502,7 @@ html[data-textsize="xl"] #teacherList.t88-list .teacher.t94c .t94-foot .t97-book
 </style>
 
 <style id="v202Style">
-/* v202 — 추천 선생님 레일: 프로필 심사 중(예시 자리) 선생님은 순위 대신 '프로필 심사 중' 배지와 안내로 분리 */
+/* v202 — 추천 선생님 레일: 예시 프로필(예시 자리) 선생님은 순위 대신 '예시 프로필' 배지와 안내로 분리 */
 #teacherPick88 .pick202-note{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);color:var(--ink-amber,#9A5B12);font-size:var(--fs-11);font-weight:700;line-height:1.45;word-break:keep-all}
 #teacherPick88 .pick88-name .pk202-lic{display:inline-flex;align-items:center;gap:2px;margin-left:4px;font-size:var(--fs-10h);font-weight:700;color:var(--ink-amber,#9A5B12);background:var(--tint-amber,#FFF6E8);border:1px solid var(--line-amber,#F3D5A7);border-radius:6px;padding:2px 5px;white-space:nowrap;vertical-align:middle}
 #teacherPick88 .pick88-name .pk202-lic .ic{width:11px;height:11px}
@@ -682,11 +682,11 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
     return applyRole(roleFromHash());
   }
   var tries = 0;
-  /* v169 · 시연 앱 홈 문구를 본 앱(v3)과 맞춘다 — 프로필 심사 중 · 40분 무료 평가 · 비의료 고지 */
+  /* v169 · 시연 앱 홈 문구를 본 앱(v3)과 맞춘다 — 예시 프로필 · 40분 무료 평가 · 비의료 고지 */
   function patchCopy169() {
     try {
       var chip = document.querySelector('.d3-hero-chip');
-      if (chip && chip.getAttribute('data-demo169') !== '1') { chip.setAttribute('data-demo169', '1'); chip.innerHTML = '<i aria-hidden="true"></i>프로필 심사 중 · 상담 가능'; }
+      if (chip && chip.getAttribute('data-demo169') !== '1') { chip.setAttribute('data-demo169', '1'); chip.innerHTML = '<i aria-hidden="true"></i>예시 프로필 · 상담 가능'; }
       var micros = document.querySelectorAll('.d3-micro');
       for (var i = 0; i < micros.length; i++) {
         var m = micros[i];
@@ -703,7 +703,7 @@ html{scroll-padding-top:calc(var(--dm156-h,54px) + var(--hdr206,56px) + 76px)!im
         }
       }
       var fine = document.querySelector('#screen-teachers .t94-fine');
-      if (fine && fine.getAttribute('data-demo169') !== '1') { fine.setAttribute('data-demo169', '1'); fine.textContent = '* 지금은 프로필 심사 중인 선생님만 있어요. 상담 신청을 남기면 심사가 끝난 뒤 예약을 안내해 드려요.'; }
+      if (fine && fine.getAttribute('data-demo169') !== '1') { fine.setAttribute('data-demo169', '1'); fine.textContent = '* 지금은 예시 프로필만 보여 드려요. 실제 선생님이 합류하면 예약을 안내해 드려요.'; }
       var inst = document.getElementById('teacherInstant94');
       if (inst && inst.getAttribute('data-demo169') !== '1') {
         inst.setAttribute('data-demo169', '1');
@@ -1069,7 +1069,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
             <h2 id="guestNearbyTitle">선생님 소개</h2>
             <button class="g68-more" type="button" data-go="teachers">전체 보기</button>
           </div>
-          <p class="g68-demo92">지금은 프로필 심사 중인 선생님이에요. 가입하고 지역을 고르면 상담을 도와드려요.</p>
+          <p class="g68-demo92">지금은 예시 프로필인 선생님이에요. 가입하고 지역을 고르면 상담을 도와드려요.</p>
           <div class="g68-rows" id="guestTeacherList"></div>
           <div class="g68-facts" id="guestFacts147" aria-label="방문 정보"></div>
         </section>
@@ -1123,7 +1123,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         <div class="d3-col-main">
         <section class="d3-hero" aria-label="방문 재활 안내">
           <img src="assets/hero-v103.jpg" alt="거실에서 함께 팔을 들어 올리는 고객과 재활 선생님" decoding="async" onerror="this.closest('.d3-hero').classList.add('is-noimg');this.style.visibility='hidden'">
-          <span class="d3-hero-chip"><i aria-hidden="true"></i>프로필 심사 중</span>
+          <span class="d3-hero-chip"><i aria-hidden="true"></i>예시 프로필</span>
           <p class="d3-hero-line">선생님이 집으로 옵니다</p>
         </section>
 
@@ -1425,7 +1425,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
         </div>
       </div>
       
-      <p class="g92-demo-note" id="teacherDemo92" hidden>지금은 프로필 심사 중인 예시 선생님이에요.</p>
+      <p class="g92-demo-note" id="teacherDemo92" hidden>지금은 예시 프로필인 예시 선생님이에요.</p>
       
       <div class="tt46-cols" id="teacherCols">
       <div class="tt46-col is-sticky" id="teacherSideCol">
@@ -1565,7 +1565,7 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
     <span class="gps-text"><b id="gpsTitle">가까운 선생님부터</b><span id="gpsSub">거리 계산에만 쓰고 저장하지 않아요.</span></span>
     <button class="btn btn-outline btn-sm" type="button" id="gpsRetry">위치 켜기</button>
   </div>
-      <p class="fine t94-fine">* 지금은 프로필 심사 중인 선생님만 보여 드려요.</p>
+      <p class="fine t94-fine">* 지금은 예시 프로필인 선생님만 보여 드려요.</p>
       </div>
       </div>
       
@@ -5612,7 +5612,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <div class="tpfaq158-item" id="tpFaq158Insure"><p class="tpfaq158-q">배상책임보험은 누가 가입하나요?</p><p class="tpfaq158-a">회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요. 초기는 연 단위 소규모 단체보험으로 운영해요.</p></div>
         <div class="tpfaq158-item"><p class="tpfaq158-q">수수료와 정산은 어떻게 계산되나요?</p><p class="tpfaq158-a">고객 결제 90,000원 = 선생님 지급 70,000원 + 수수료 15,000원 + 운영·결제 5,000원 (총 20,000원)입니다. 회차 완료 D+3 정산 확정 · 월 2회(15일·말일) 지급이에요.</p></div>
         <div class="tpfaq158-item"><p class="tpfaq158-q">면허·서류 심사는 어떻게 하나요?</p><p class="tpfaq158-a">면허증 사본·경력증명서·범죄경력조회 동의서·신분증 사본까지 제출 서류 4종을 확인하고, 배상책임보험은 회사(똑똑쌤) 일괄 가입 대상인지 확인해요. 면허 진위는 한국보건의료인국가시험원 조회와 보건복지부 면허 신고 기록으로 대조해요. 영업일 기준 2~3일 안에 결과를 안내해요.</p></div>
-        <div class="tpfaq158-item"><p class="tpfaq158-q">활동 지역은 어디까지 가능한가요?</p><p class="tpfaq158-a">지원은 고양시 전체·파주시로 받아요. 지금은 선생님 프로필 심사 중이라 고양시 일산동구·파주시 모두 상담만 가능해요.</p></div>
+        <div class="tpfaq158-item"><p class="tpfaq158-q">활동 지역은 어디까지 가능한가요?</p><p class="tpfaq158-a">지원은 고양시 전체·파주시로 받아요. 지금은 선생님 예시 프로필이라 고양시 일산동구·파주시 모두 상담만 가능해요.</p></div>
       </div>
     </div>
   </div>
@@ -5829,7 +5829,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v225 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v226 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -6090,7 +6090,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v225', updatedAt: '2026-12-28', visitMinutes: 60,
+      version: 'v226', updatedAt: '2026-12-28', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6177,7 +6177,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v225'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v226'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -14277,33 +14277,33 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   try { window.__syncAdminDemoNotice185 = syncAdminDemoNotice185; } catch (e) {}
   var DEMO_PARTNERS169 = [
     { id: 'demo-a', name: '파트너 선생님 A', license: '물리치료사', occupation: '물리치료사', years: 0,
-      meta: '뇌졸중·신경계 · 프로필 심사 중', tags: ['보행 훈련','균형','일상 동작'], cats: ['stroke','gait'],
+      meta: '뇌졸중·신경계 · 예시 프로필', tags: ['보행 훈련','균형','일상 동작'], cats: ['stroke','gait'],
       regions: '일산동구 · 파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '월·수·금 오전·오후', availableDays: ['월','수','금'], availableTimes: ['오전','오후'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '고양시 일산동구 · 파주시',
-      status: '프로필 심사 중', demoReviewing169: true },
+      status: '예시 프로필', demoReviewing169: true },
     { id: 'demo-b', name: '파트너 선생님 B', license: '물리치료사', occupation: '물리치료사', years: 0,
-      meta: '근골격계·수술 후 · 프로필 심사 중', tags: ['관절 가동','보행 보조','통증 관리'], cats: ['ortho','pain'],
+      meta: '근골격계·수술 후 · 예시 프로필', tags: ['관절 가동','보행 보조','통증 관리'], cats: ['ortho','pain'],
       regions: '일산동구', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '화·목·토 오후·저녁', availableDays: ['화','목','토'], availableTimes: ['오후','저녁'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '고양시 일산동구',
-      status: '프로필 심사 중', demoReviewing169: true },
+      status: '예시 프로필', demoReviewing169: true },
     { id: 'demo-c', name: '파트너 선생님 C', license: '물리치료사', occupation: '물리치료사', years: 0,
-      meta: '노인·보행 재활 · 프로필 심사 중', tags: ['낙상 예방','하지 근력','자세 교정'], cats: ['gait'],
+      meta: '노인·보행 재활 · 예시 프로필', tags: ['낙상 예방','하지 근력','자세 교정'], cats: ['gait'],
       regions: '파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '월·화·목 오전·오후', availableDays: ['월','화','목'], availableTimes: ['오전','오후'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '차량', regionDetail: '파주시',
-      status: '프로필 심사 중', demoReviewing169: true },
+      status: '예시 프로필', demoReviewing169: true },
     { id: 'demo-d', name: '파트너 선생님 D', license: '작업치료사', occupation: '작업치료사', years: 0,
-      meta: '작업치료·일상생활 · 프로필 심사 중', tags: ['일상 동작','상지 기능','인지 운동'], cats: ['stroke','nerve'],
+      meta: '작업치료·일상생활 · 예시 프로필', tags: ['일상 동작','상지 기능','인지 운동'], cats: ['stroke','nerve'],
       regions: '일산동구 · 파주', zone: '수도권', rating: 0, reviews: 0, quote: '', licenseNo: '', licenseYear: null,
       verification: { identity: 'pending', license: 'pending', career: 'pending' }, careerHighlights: [],
       availableSummary: '월·수·토 오후', availableDays: ['월','수','토'], availableTimes: ['오후'],
       firstAvailable: '', maxWeeklyVisits: 10, transport: '대중교통', regionDetail: '고양시 일산동구 · 파주시',
-      status: '프로필 심사 중', demoReviewing169: true }
+      status: '예시 프로필', demoReviewing169: true }
   ];
   function teacherAuthorized() {
     if (TEST_MODE || devTools()) return true;
@@ -14780,7 +14780,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   /* v123 · 시연 시드 스위치 — 개발 도구(__TT_DEVTOOLS__)가 켜진 화면에서만 시드·샘플·가짜 집계를 쓴다. */
   function devSeed123() { try { return window.__TT_DEVTOOLS__ === true; } catch (e) { return false; } }
   function rebuildProfiles116() {
-    /* v169 · 시연 앱은 본 앱(v3)과 같은 파트너 4명(모두 프로필 심사 중)만 보여 준다 */
+    /* v169 · 시연 앱은 본 앱(v3)과 같은 파트너 4명(모두 예시 프로필)만 보여 준다 */
     if (demo156()) {
       teachers.length = 0;
       DEMO_PARTNERS169.forEach(function (t) { teachers.push(t); });
@@ -14831,7 +14831,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   }
   function readyTeachers155() { return patientTeachers().filter(teacherReady155); }
   function bookGateOpen155() {
-    /* v169 · 시연 앱도 본 앱과 같이 '프로필 심사 중' 상태 — 예약·결제 대신 상담만 */
+    /* v169 · 시연 앱도 본 앱과 같이 '예시 프로필' 상태 — 예약·결제 대신 상담만 */
     if (demo156()) return false;
     if (devTools()) return true;
     return TT_INSURANCE_READY155 && readyTeachers155().length > 0;
@@ -14839,7 +14839,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   function bookGatePending155() { return patientTeachers().filter(function (t) { return !teacherReady155(t); }); }
   function bookGateReason155() {
     if (bookGateOpen155()) return '';
-    if (demo156()) return '지금 있는 선생님은 프로필 심사 중이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요.';
+    if (demo156()) return '지금 있는 선생님은 예시 프로필이라 예약·결제 전에 상담으로 먼저 문의해 주세요. 프로필 심사가 끝나면 예약이 열려요.';
     if (!TT_INSURANCE_READY155) return '선생님 면허 확인과 배상책임보험 준비가 끝나면 예약·결제를 열어요.';
     return '선생님 면허 심사가 끝나면 예약·결제를 열어요.';
   }
@@ -15073,7 +15073,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     setText(document.getElementById('sheetBook'), '상담 문의');
     var tfp214 = document.getElementById('teacherFootPrice213');
     if (tfp214) tfp214.innerHTML = closed ? '<b>첫 방문 평가 무료</b><span>이용 금액은 공개 후 안내</span>' : '<b>90,000원/회</b><span>VAT 포함</span>';
-    /* v172 — 프로필 심사 중(예약·결제 닫힘)에는 게이트 첫 화면 CTA도 '방문 재활 예약하기' 대신 상담으로 안내 */
+    /* v172 — 예시 프로필(예약·결제 닫힘)에는 게이트 첫 화면 CTA도 '방문 재활 예약하기' 대신 상담으로 안내 */
     setText(document.getElementById('gateCta'), '상담 신청 · 오픈 알림 받기');
     setText(document.getElementById('g94BookTitle'), '상담 신청 · 오픈 알림');
     setText(document.getElementById('gateGuestBook93'), '상담 신청 · 오픈 알림 받기');
@@ -15094,7 +15094,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       }
       if (tfs) {
         if (!tfs.hasAttribute('data-gate-open-text')) tfs.setAttribute('data-gate-open-text', tfs.textContent);
-        tfs.textContent = closed ? '지금은 프로필 심사 중이라 상담만 받아요' : tfs.getAttribute('data-gate-open-text');
+        tfs.textContent = closed ? '지금은 예시 프로필이라 상담만 받아요' : tfs.getAttribute('data-gate-open-text');
         if (!closed) tfs.removeAttribute('data-gate-open-text');
       }
       if (closed) { try { f94.instant = false; syncF94Chips(); } catch (eF94) {} }
@@ -15640,8 +15640,8 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   /* ================= 찜한 선생님 (하트) ================= */
   var FAV_KEY = 'ttokttok_favs_v1';
-  /* v201 — 프로필 심사 중(예시 자리) 선생님은 찜 대상이 아니다(라이브 index와 같은 원칙) */
-  function isReviewingTeacher(t) { return !!(t && (t.demoReviewing169 || t.status === '프로필 심사 중' || t.reviewing)); }
+  /* v201 — 예시 프로필(예시 자리) 선생님은 찜 대상이 아니다(라이브 index와 같은 원칙) */
+  function isReviewingTeacher(t) { return !!(t && (t.demoReviewing169 || t.status === '예시 프로필' || t.reviewing)); }
   var favs = (function () {
     try {
       var raw = SafeStorage.getItem(FAV_KEY);
@@ -15662,7 +15662,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     var t = teacherById(id);
     var rev = isReviewingTeacher(t);
     var on = !rev && isFav(id);
-    var label = rev ? '프로필 심사 중이라 찜은 심사 후에 할 수 있어요' : ((t ? t.name + ' 선생님 ' : '') + (on ? '찜 해제' : '찜하기'));
+    var label = rev ? '예시 프로필이라 찜은 심사 후에 할 수 있어요' : ((t ? t.name + ' 선생님 ' : '') + (on ? '찜 해제' : '찜하기'));
     /* v201 — 심사 중 선생님은 라이브 index처럼 비활성(aria-disabled·흐림)으로 그리고 클릭도 막는다 */
     return '<button class="t-fav' + (extraCls ? ' ' + extraCls : '') + (on ? ' is-on' : '') + '" type="button" data-fav="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (rev ? ' aria-disabled="true" style="opacity:.42"' : '') + ' aria-label="' + esc(label) + '">' + icon('heart') + '</button>';
   }
@@ -15676,7 +15676,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         b.classList.remove('is-on');
         b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-disabled', 'true');
-        b.setAttribute('aria-label', '프로필 심사 중이라 찜은 심사 후에 할 수 있어요');
+        b.setAttribute('aria-label', '예시 프로필이라 찜은 심사 후에 할 수 있어요');
         var cardR = b.closest('.teacher');
         if (cardR) cardR.classList.remove('is-fav');
         return;
@@ -15707,7 +15707,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   function toggleFav(id) {
     var t = teacherById(id);
     if (!t) return;
-    /* v201 — 프로필 심사 중 선생님은 찜할 수 없다(라이브와 동일) */
+    /* v201 — 예시 프로필 선생님은 찜할 수 없다(라이브와 동일) */
     if (isReviewingTeacher(t)) { toast('프로필 심사가 끝나면 실제 선생님을 찜할 수 있어요'); return; }
     var i = favs.indexOf(id);
     if (i === -1) favs.push(id); else favs.splice(i, 1);
@@ -16500,7 +16500,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
           '<div class="t-avatar t97-avwrap" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avatarHtml116(t) +
             '<span class="t97-lic">' + (t97LicenseCode(t)) + '</span></div>' +
           '<div class="t-head">' +
-            '<p class="t-name">' + esc(t.name) + (t.demoReviewing169 ? ' <span class="lic">프로필 심사 중</span>' : (teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + profileTagHtml116(t))) + '</p>' +
+            '<p class="t-name">' + esc(t.name) + (t.demoReviewing169 ? ' <span class="lic">예시 프로필</span>' : (teacherGradeBadgeHtml(t) + teacherBadgeHtml(t) + profileTagHtml116(t))) + '</p>' +
             '<p class="t-meta">' + metaLine + '</p>' +
             (t.demoReviewing169 ? '<p class="t-region t-verify169">' + icon('shield-check') + '<span>서류·경력 검증 중</span></p>' : '') +
             '<p class="t-region">' + icon('map-pin') + '<span>' + dotText(t.regions) + ' 방문</span>' +
@@ -16753,7 +16753,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     var btn = $('#teacherInstant94');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eTI) {} return; }
+      if (!bookGateOpen155()) { try { toast('지금은 예시 프로필이라 상담만 받아요.'); } catch (eTI) {} return; }
       teacherInstant94 = !teacherInstant94;
       syncInstant94();
       renderTeachers();
@@ -17080,7 +17080,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         syncF94Chips(); return;
       }
       if (t.closest('#tf94Instant')) {
-        if (!bookGateOpen155()) { try { toast('지금은 프로필 심사 중이라 상담만 받아요.'); } catch (eFI) {} return; }
+        if (!bookGateOpen155()) { try { toast('지금은 예시 프로필이라 상담만 받아요.'); } catch (eFI) {} return; }
         f94.instant = !f94.instant; syncF94Chips(); return;
       }
       if (t.closest('#tf94Reset')) { f94 = { years: 0, days: [], times: [], instant: false }; syncF94Chips(); return; }
@@ -17505,7 +17505,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }).join('');
     var days = (d.days || []).map(function (x) { return '<span class="day-chip">' + esc(x) + '</span>'; }).join('');
     var slots = (d.slots || []).map(function (x) { return '<span class="time-chip">' + esc(x) + '</span>'; }).join('');
-    /* v221 — 프로필 심사 중인 선생님은 가능 요일·시간·주간 한도를 미리 약속하지 않는다(상세·카드 잔재 정리) */
+    /* v221 — 예시 프로필인 선생님은 가능 요일·시간·주간 한도를 미리 약속하지 않는다(상세·카드 잔재 정리) */
     var reviewPending221 = !!(t.demoReviewing169 || String(t.status || '').indexOf('프로필 심사') === 0);
     var availExtra = [];
     if (!reviewPending221) {
@@ -34165,7 +34165,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     symptom: '말씀하신 증상이면 보행·관절 평가를 먼저 봐요. 첫 방문 평가는 무료이니 부담 없이 받아보세요.',
     thanks: '감사합니다. 방문 전날 다시 연락드릴게요.',
     /* v211 — 고객센터 빠른 문구 4종에 맞춘 행동형 답변 */
-    region: '지금은 선생님 프로필 심사 중이라 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.',
+    region: '지금은 선생님 예시 프로필이라 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.',
     eval: '첫 방문 평가는 40분 무료예요(휴대폰 번호당 1회 · 예약 확정 후 30일 이내). 움직임·근력·균형과 집 안 동선을 살펴보고 다음 계획을 함께 정해요.',
     prep: '첫 방문 준비물은 편한 옷, 2m 공간, 복용 중인 약 메모예요. 화장실 동선과 반려동물 여부도 알려 주시면 좋아요.',
     base: '확인했습니다. 궁금한 점 있으시면 언제든 보내주세요. 월~토 09~19시에 답장드려요.'
@@ -35162,13 +35162,13 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     if (r) r.textContent = total ? avg.toFixed(1) : '–';
     if (c) c.textContent = total.toLocaleString('ko-KR');
     if (tc) tc.textContent = String(pool.length);
-    /* v193 — 선생님 전원이 프로필 심사 중이면 '배정 가능' 대신 '상담 가능'으로 정합 표기 */
-    var reviewN193 = pool.filter(function (t) { return t && (t.demoReviewing169 || t.status === '프로필 심사 중' || t.reviewing); }).length;
+    /* v193 — 선생님 전원이 예시 프로필이면 '배정 가능' 대신 '상담 가능'으로 정합 표기 */
+    var reviewN193 = pool.filter(function (t) { return t && (t.demoReviewing169 || t.status === '예시 프로필' || t.reviewing); }).length;
     var allRev193 = pool.length > 0 && reviewN193 === pool.length;
     var tl193 = $('#trustTeachersLabel'), cell193 = $('#trustTeachersCell');
-    if (tl193) tl193.textContent = allRev193 ? '상담 가능 (프로필 심사 중)' : (bookGateOpen155() ? '배정 가능' : '상담 가능');
+    if (tl193) tl193.textContent = allRev193 ? '상담 가능 (예시 프로필)' : (bookGateOpen155() ? '배정 가능' : '상담 가능');
     if (cell193) {
-      var al193 = allRev193 ? ('상담 가능 ' + pool.length + '명 (프로필 심사 중)') : (bookGateOpen155() ? ('배정 가능 ' + pool.length + '명') : ('상담 가능 ' + pool.length + '명'));
+      var al193 = allRev193 ? ('상담 가능 ' + pool.length + '명 (예시 프로필)') : (bookGateOpen155() ? ('배정 가능 ' + pool.length + '명') : ('상담 가능 ' + pool.length + '명'));
       cell193.setAttribute('aria-label', al193);
       cell193.setAttribute('title', al193);
       cell193.setAttribute('data-reviewing', allRev193 ? '1' : '0');
@@ -35766,7 +35766,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     { pin: true, date: '2026.12.27', title: '결제 수단 안내 · 심사 완료 후 오픈 예정', body: '지금은 상담만 받고 있어요. 프로필 심사가 끝나고 결제가 열리면 토스페이먼츠로 안전하게 결제하실 수 있어요. 현대카드는 카드사 심사 중으로, 국민·하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)를 이용하실 수 있어요.' },
     { pin: false, date: '2026.12.27', title: '10회 이용권 유효기간 90일 · 완주 시 45,000P', body: '10회 이용권(900,000원)은 결제일로부터 90일 안에 10회를 모두 마치면 45,000P를 적립해 드려요. 적립은 10회 완주·결제 확정 후 7일 뒤에 되고, 회차권 결제에 결제액의 최대 30%까지 쓸 수 있으며, 적립일로부터 12개월 뒤 소멸해요. 1회 이용권도 결제일로부터 90일 안에 방문을 완료해 주세요.' },
     { pin: false, date: '2026.12.27', title: '배상책임보험 · 가입 예정', body: '회사(똑똑쌤)가 일괄 가입할 예정이며, 보험 가입 후 활동을 시작합니다. 선생님 개인 가입은 필요 없어요.' },
-    { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '지금은 선생님 프로필 심사 중이라 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' }
+    { pin: false, date: '2026.12.27', title: '덕양구·일산서구는 준비 중', body: '지금은 선생님 예시 프로필이라 상담만 먼저 받고 있어요. 프로필 심사가 끝나면 일산동구·파주에서 예약이 열려요. 덕양구·일산서구는 오픈 알림을 남겨 주시면 예약이 열리는 즉시 알려드려요.' }
   ];
   function openNoticeSheet213() {
     var host = $('#noticeList213');
@@ -42284,12 +42284,12 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       }).slice(0, 4);
     }
     function cardHtml(t, i, n) {
-      /* v202 — 프로필 심사 중(예시 자리) 선생님은 순위·등급·경력 대신 '프로필 심사 중' 배지로 표시한다(검증 완료 오인 방지) */
+      /* v202 — 예시 프로필(예시 자리) 선생님은 순위·등급·경력 대신 '예시 프로필' 배지로 표시한다(검증 완료 오인 방지) */
       var reviewing202 = isReviewingTeacher(t);
       var rank = (!reviewing202 && i != null && i < 3 && Number(n) >= 3)
         ? '<span class="pk97-rank' + (i === 0 ? ' is-1' : '') + '" aria-label="추천 ' + (i + 1) + '위">' + (i + 1) + '위</span>' : '';
       var nameBadge202 = reviewing202
-        ? '<span class="lic pk202-lic">' + icon('shield-check') + '프로필 심사 중</span>'
+        ? '<span class="lic pk202-lic">' + icon('shield-check') + '예시 프로필</span>'
         : (teacherGradeBadgeHtml(t) + profileTagHtml116(t));
       var metaHtml202 = reviewing202
         ? '서류·경력 검증 중 · 보험 가입 준비 중'
@@ -42300,7 +42300,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         : (hasReviews116(t)
           ? icon('star', 'ic-fill') + Number(t.rating || 0).toFixed(1) + ' · 후기 ' + Number(t.reviews || 0)
           : '리뷰 없음');
-      return '<article class="pick88-card' + (reviewing202 ? ' is-reviewing202' : '') + '" data-teacher="' + esc(t.id) + '"' + (reviewing202 ? ' data-reviewing202="1"' : '') + ' role="button" tabindex="-1" aria-label="' + esc(t.name) + (reviewing202 ? ' 예시 프로필 · 프로필 심사 중' : ' 선생님 상세 프로필 보기') + '">' +
+      return '<article class="pick88-card' + (reviewing202 ? ' is-reviewing202' : '') + '" data-teacher="' + esc(t.id) + '"' + (reviewing202 ? ' data-reviewing202="1"' : '') + ' role="button" tabindex="-1" aria-label="' + esc(t.name) + (reviewing202 ? ' 예시 프로필 · 예시 프로필' : ' 선생님 상세 프로필 보기') + '">' +
         rank +
         '<div class="pick88-top">' +
           '<span class="pick88-av" style="' + avaStyle(t.id) + '" aria-hidden="true">' + avaSvg(t.id) + '</span>' +
@@ -42324,14 +42324,14 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       var pure201 = true;
       try { pure201 = teacherListPure88(); } catch (ePure201) { pure201 = true; }
       host.hidden = !list.length || list.length <= 1 || !pure201;
-      /* v202 — 전원 프로필 심사 중이면 순위(1~3위) 대신 '예시 프로필 (심사 중)' 안내로 분리한다 */
+      /* v202 — 전원 예시 프로필이면 순위(1~3위) 대신 '예시 프로필 (심사 중)' 안내로 분리한다 */
       var allReview202 = list.length > 0 && list.every(function (t) { return isReviewingTeacher(t); });
       var sub202 = host.querySelector('.pick88-head span');
       if (sub202) sub202.textContent = allReview202 ? '예시 프로필 (심사 중)' : '등급·경력·후기 순';
       var note202 = $('#teacherPick88Note');
       if (note202) {
         note202.hidden = !allReview202;
-        note202.textContent = allReview202 ? '프로필 심사 중인 예시 프로필이에요. 검증 완료 선생님이 아니며, 심사가 끝나면 실제 프로필로 안내해요.' : '';
+        note202.textContent = allReview202 ? '예시 프로필인 예시 프로필이에요. 검증 완료 선생님이 아니며, 심사가 끝나면 실제 프로필로 안내해요.' : '';
       }
       host.classList.toggle('is-review-all202', allReview202);
       track.innerHTML = list.map(function (t, i) { return cardHtml(t, i, list.length); }).join('');
@@ -45624,7 +45624,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       var left = passLeft();
       return [
         demo156()
-          ? { ico: 'shield-check', cls: 'is-teal', k: '프로필 심사 중', t: '상담 문의 가능',
+          ? { ico: 'shield-check', cls: 'is-teal', k: '예시 프로필', t: '상담 문의 가능',
               d: '서류·경력 검증 중 · 보험 가입 준비 중', attr: 'data-go="teachers"', label: '선생님 보기' }
           : { ico: 'shield-check', cls: 'is-teal', k: '안심하고 받으세요', t: '면허·경력 공개 프로필',
               d: '자격과 경력을 프로필에서 확인해요', attr: 'data-go="teachers"', label: '선생님 보기' },

@@ -4,7 +4,7 @@ import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
 
-export const title = '상담 — 똑똑쌤';
+export const title = '채팅 — 똑똑쌤';
 const RM = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -223,44 +223,13 @@ export function html(ctx) {
       </div>
     </div>`;
 
-  /* v225 — 상담 첫머리 상태 안내: S0 지금은 상담만 / S1 예약 전 궁금한 점을 먼저 / S2 안내 없음 */
+  /* v226 — 상담 탭 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형) */
   const supplySt = supplyState();
-  const reviewNotice = supplySt === SUPPLY_STATE.S0
-    ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
-      + '<b>지금은 상담만 받고 있어요</b>'
-      + '<p>선생님이 합류하면 예약과 결제가 열려요. 궁금한 점을 먼저 물어보세요.</p></div>'
-    : (supplySt === SUPPLY_STATE.S1
-      ? `<div class="card consult-review-notice" id="consultReviewNotice" role="note">`
-        + '<b>예약 전 궁금한 점을 먼저 물어보세요</b>'
-        + '<p>확인을 마친 선생님은 예약 준비 중이에요. 보험 가입이 끝나면 예약·결제가 열려요.</p></div>'
-      : '');
+  const statusLine = supplySt === SUPPLY_STATE.S0 ? '지금은 상담만 받고 있어요'
+    : (supplySt === SUPPLY_STATE.S1 ? '예약 전 궁금한 점을 먼저 물어보세요' : '');
+  const inRoom = c.room === 'team';
 
-  return `
-  <div class="topbar">
-    <span class="ttl">상담</span>
-    <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
-  </div>
-
-  ${reviewNotice}
-  <!-- v211 — 상단 상담 CTA 위계: 주 CTA 1개(카카오톡으로 상담하기) + 보조 1개(전화 문의 남기기) -->
-  <section class="consult-hero211" id="consultHero211" aria-label="상담 방법">
-    <a class="btn consult-kakao211" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 20, stroke: 2 })}카카오톡으로 상담하기</a>
-    <button class="btn line consult-phone211" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화로 답변받기</button>
-    <p class="consult-hero-note211" id="consultSla214">가장 빨라요 · 공식 카카오톡 채널 · 보통 하루 안에 답변드려요<br>전화로 답변받으려면 번호만 남겨 주세요. 대표님이 직접 전화드려요. · 급한 연락 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
-  </section>
-
-  <div class="chat-sec">
-    <div class="sec-head"><div><h3>선생님 채팅</h3><p>예약이 확정되면 담당 선생님과 방문·운동을 직접 이야기해요</p></div></div>
-    ${chatBlock}
-  </div>
-
-  <div class="pad" style="padding-top:6px">
-    <div class="sec" id="inquiry">
-      <div class="sec-head"><div><h3>상담 신청</h3><p>대표님이 확인 후 전화드릴게요</p></div></div>
-      ${form}
-      ${done}
-    </div>
+  const faqBlock = `
     <div class="sec" id="faq">
       <details class="faq-all214" id="faqAll214">
         <summary><span><b>자주 묻는 질문</b><small>${FAQ.length}개 · 검색해서 찾아보세요</small></span><em>펼치기 +</em></summary>
@@ -277,7 +246,60 @@ export function html(ctx) {
           ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
         </div>
       </details>
+    </div>`;
+
+  if (inRoom) {
+    return `
+  <div class="topbar">
+    <button class="iconbtn" type="button" data-act="roomBack" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+    <span class="ttl">똑똑쌤 상담팀</span>
+    <span class="cobadge226">공식</span>
+    <div class="spacer"></div>
+    <a class="iconbtn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" aria-label="카카오톡 채널 열기">${icon('chat', { size: 22, stroke: 2 })}</a>
+  </div>
+  <div class="chatroom226" id="consultRoom226">
+    <p class="cr-day226">오늘</p>
+    <div class="cr-msg226">
+      <span class="cr226-av" aria-hidden="true">${icon('chat', { size: 18, stroke: 2 })}</span>
+      <div class="cr-bubble226">
+        <b>똑똑쌤 상담팀</b>
+        <p>안녕하세요, 똑똑쌤 상담팀이에요. 궁금한 점을 편하게 메시지로 남겨 주세요. 영업일 기준 하루 안에 답변드려요.</p>
+      </div>
     </div>
+    <div class="cr-quick226">
+      <a class="btn kk" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 19, stroke: 2 })}카카오톡으로 상담하기</a>
+      <button class="btn line" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화로 답변받기</button>
+    </div>
+    <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> 로 전화 주세요.</p>
+    <div class="sec" id="inquiry">
+      <div class="sec-head"><div><h3>메시지 남기기</h3><p>이름과 번호를 남기면 상담팀이 확인 후 답변드려요</p></div></div>
+      ${form}
+      ${done}
+    </div>
+  </div>`;
+  }
+
+  return `
+  <div class="topbar">
+    <span class="ttl">채팅</span>
+    <div class="spacer"></div>
+    <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
+  </div>
+  <div class="chat-tab226">
+    ${statusLine ? `<p class="chat-status226" id="consultReviewNotice" role="note">${statusLine}</p>` : ''}
+    <div class="chatlist226">
+      <button class="chatrow226" type="button" data-act="openTeamRoom" id="chatTeamRow226" aria-label="똑똑쌤 상담팀 대화방 열기">
+        <span class="cr226-av cr226-av--team" aria-hidden="true">${icon('chat', { size: 22, stroke: 2 })}</span>
+        <span class="cr226-body">
+          <span class="cr226-top"><b>똑똑쌤 상담팀</b><span class="cobadge226">공식</span></span>
+          <span class="cr226-sub">궁금한 점은 편하게 메시지 남겨 주세요</span>
+        </span>
+        <span class="cr226-chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
+      </button>
+    </div>
+    <p class="chatsec226">담당 선생님</p>
+    ${ctx.chatOpen() ? `<div class="chatlist226 chatlist226--teacher">${chatBlock}</div>` : '<p class="chat-empty226" id="consultTeacherEmpty">선생님과 매칭되면 여기에 대화방이 열려요</p>'}
+    ${faqBlock}
   </div>`;
 }
 
@@ -483,6 +505,8 @@ export function mount(el, ctx) {
       const a = b.dataset.act;
       if (a === 'noti') ctx.sheets.openNotifs(ctx);
       else if (a === 'openchat') ctx.go('chat', { push: true });
+      else if (a === 'openTeamRoom') { c.room = 'team'; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} }
+      else if (a === 'roomBack') { c.room = ''; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} }
       /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);

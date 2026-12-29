@@ -48,10 +48,10 @@ export function html(ctx) {
     : '';
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v225 — 히어로 서브(3초 정의: '집으로 오는 재활') — S2는 보험 완료형 */
+  /* v226 — 히어로 서브(첫 뷰포트 단어 예산 ≤50: S0·S1 8단어) — S2는 보험 완료형 */
   const helloSub223 = bookable
-    ? '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·보험을 확인한 선생님이 집으로 방문해요.'
-    : '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·경력을 확인한 선생님만 활동해요.';
+    ? '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·보험 확인 선생님이 방문해요.'
+    : '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.';
 
   /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
   const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
@@ -60,27 +60,31 @@ export function html(ctx) {
   /* v225 — peek 캐러셀 3장(진행 순서 · 통증 · 수술 후). 문토 f_01/f_02 감각의 85.5% 폭 + 다음 카드 peek, 4:3 사진, 1 / 3 배지, 자동 전환 OFF */
   const heroSlides = [
     {
-      img: 'assets/hero-home.jpg', w: 700, h: 712, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
-      badge: '처음이라면', title: '평가로 시작해,<br>목표를 함께 정해요',
-      desc: '움직임·근력·균형을 살펴본 뒤, 집에서 할 운동을 정해요.',
-      more: '이용 과정 보기 ›',
+      img: 'assets/hero-home.jpg', w: 664, h: 675, alt: '집에서 손목과 손을 살피며 이야기하는 선생님',
+      badge: '처음이라면', title: '평가로 시작해, 목표를 함께 정해요',
+      desc: '움직임·근력·균형을 보고 운동을 정해요.',
       label: '평가부터 운동까지 진행 순서. 탭하면 이용 과정을 봐요',
     },
     {
-      img: 'assets/promo-pain.jpg', w: 895, h: 1120, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
-      badge: '어깨·허리·무릎 통증', title: '오래 앉아 생긴 통증,<br>집에서 함께 풀어요',
-      desc: '퇴근 후나 주말, 집에서 1:1로 받는 운동 지도.',
-      more: '이 분야 선생님 보기 ›',
+      img: 'assets/promo-pain.jpg', w: 664, h: 831, alt: '거실에서 50대 남성 고객의 어깨를 살피는 선생님',
+      badge: '어깨·허리·무릎 통증', title: '오래 앉아 생긴 통증, 함께 풀어요',
+      desc: '퇴근 후나 주말, 집에서 1:1 운동 지도.',
       label: '어깨·허리 통증 재활. 탭하면 이 분야 선생님을 봐요',
     },
     {
-      img: 'assets/promo-ortho.jpg', w: 895, h: 1120, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
-      badge: '수술 후 재활', title: '수술하고 나서가<br>더 중요하니까요',
-      desc: '퇴원 후 집에서 이어지는 무릎·어깨 재활을 1:1로 지도해요.',
-      more: '이 분야 선생님 보기 ›',
+      img: 'assets/promo-ortho.jpg', w: 664, h: 831, alt: '거실에서 50대 여성 고객의 무릎 운동을 지도하는 선생님',
+      badge: '수술 후 재활', title: '수술하고 나서가 더 중요하니까요',
+      desc: '퇴원 후 집에서 이어지는 1:1 재활 지도.',
       label: '수술 후 재활. 탭하면 이 분야 선생님을 봐요',
     },
   ];
+  /* v226 — 첫 화면에서 바로 옆(다음) peek 카드까지 실제 src 로 즉시 로드해 #E9E5DD 빈 면 제거. 3번째는 data-src 지연 */
+  const peekImgTag = (s, i) => {
+    if (!gateShowing(ctx) && i <= 1) {
+      return `<img src="${s.img}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
+    }
+    return `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
+  };
 
   /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */
   const kg = u.kakaoGuest;
@@ -132,17 +136,16 @@ export function html(ctx) {
   <section class="peek225" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 안내 슬라이드">
     <div class="peek225-track" id="heroTrack" role="group" aria-label="안내 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
-      <div class="peek225-card${i === 0 ? ' is-first' : ''}" role="button" tabindex="${i === 0 ? '0' : '-1'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide="${i + 1}" data-slide-go="${i + 1}">
+      <div class="peek225-card${i === 0 ? ' is-first' : ''}" data-slide="${i + 1}" data-slide-go="${i + 1}">
         <span class="peek225-media">
-          <img ${(i === 0 && !gateShowing(ctx)) ? `src="${s.img}" fetchpriority="high"` : `src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}"`} onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}" width="${s.w}" height="${s.h}" alt="${s.alt}" decoding="async">
+          ${peekImgTag(s, i)}
           <span class="peek225-count" aria-hidden="true">${i + 1} / ${heroSlides.length}</span>
         </span>
-        <span class="peek225-cap">
+        <div class="peek225-cap" role="button" tabindex="${i === 0 ? '0' : '-1'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${heroSlides.length} 슬라이드 — ${esc(s.label)}" data-slide-go="${i + 1}">
           <span class="peek-badge225">${esc(s.badge)}</span>
-          <h2>${s.title}</h2>
-          <p>${s.desc}</p>
-          <span class="peek-more225">${s.more}</span>
-        </span>
+          <h2 class="peek225-h2">${esc(s.title)}</h2>
+          <p class="peek225-p">${esc(s.desc)}</p>
+        </div>
       </div>`).join('')}
     </div>
     <div class="peek225-sr" role="group" aria-label="안내 슬라이드 선택">
@@ -196,7 +199,7 @@ export function html(ctx) {
     <!-- v225 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
     <div class="quiet-links223" id="homeQuietLinks223">
       <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담으로 먼저 문의하기</button>
-      <span class="qsep223" aria-hidden="true">·</span>
+      <span class="qsep223" aria-hidden="true"></span>
       <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>
 
@@ -307,10 +310,14 @@ function setupHeroCarousel(el, ctx) {
   /* v218 — 게이트 첫 화면 뒤에선 홈 히어로 사진을 받지 않는다(첫 로드 절감). 게이트가 닫히면 활성 슬라이드만 로드 */
   let gateDeferTimer = 0;
   let heroGateBlock = gateShowing(ctx);
+  /* v226 — 활성 슬라이드와 다음 인접 슬라이드까지 로드해 peek 슬라이버 회색 면을 없앤다 */
   const loadSlideImg = (i) => {
     if (heroGateBlock) return;
-    const img = cards[i] && cards[i].querySelector('img[data-src]');
-    if (img) { img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+    [i, i + 1].forEach((k) => {
+      const j = ((k % n) + n) % n;
+      const img = cards[j] && cards[j].querySelector('img[data-src]');
+      if (img) { img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+    });
   };
   const stopGateDefer = () => { if (gateDeferTimer) { clearInterval(gateDeferTimer); gateDeferTimer = 0; } };
   if (heroGateBlock) {
@@ -331,7 +338,8 @@ function setupHeroCarousel(el, ctx) {
     });
     cards.forEach((c, k) => {
       const on = k === idx;
-      c.setAttribute('tabindex', on ? '0' : '-1');
+      const cap = c.querySelector('.peek225-cap');
+      if (cap) cap.setAttribute('tabindex', on ? '0' : '-1');
       if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
     });
     try { window.__ttHeroCarousel = { index: idx, count: n, autoplay: false, intervalMs: 0 }; } catch (_) {}

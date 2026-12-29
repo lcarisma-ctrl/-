@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v225">
+  <meta name="app-version" content="v226">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -15,8 +15,15 @@
   <title>똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요</title>
   <link rel="icon" type="image/png" href="assets/logo-180.png">
   <link rel="apple-touch-icon" href="assets/logo-180.png">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/PretendardVariable.ks.woff2" crossorigin>
+  <!-- v226 — 글꼴 preload 제거(서브셋 163KB + font-display:swap): Slow4G LCP 를 히어로 이미지가 맡도록 대역폭을 비운다 -->
   <!-- v218 — 게이트 첫 화면은 hero-home 을 쓰지 않는다: preload 제거(홈 진입 시 fetchpriority=high 로 로드) -->
+  <!-- v226 — 게이트를 건너뛰고 바로 홈을 그릴 때(?gate=0·세션 통과)만 히어로 이미지를 선로드해 LCP 를 앞당긴다 -->
+  <script>
+    try {
+      var gs = /[?&]gate=0(?:&|$)/.test(location.search) || sessionStorage.getItem('ttokttok_gate_v161') === '1';
+      if (gs) { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = 'assets/hero-home.jpg'; pl.setAttribute('fetchpriority', 'high'); document.head.appendChild(pl); }
+    } catch (e) {}
+  </script>
   <style>/*__V3_CSS__*/</style>
   <script>
     // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
@@ -64,7 +71,8 @@
   <div class="gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" tabindex="-1" hidden>
     <div class="gate-inner">
       <div class="gate-main">
-        <img class="gate-house" src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" fetchpriority="high" draggable="false">
+        <!-- v226 — 게이트가 실제로 열릴 때만 내려받는다(gate=0 이면 요청 0) -->
+        <img class="gate-house" data-src="assets/gate-house.png" alt="" width="520" height="520" decoding="async" draggable="false">
         <h1 class="gate-h1" id="gateTitle">집에서 하는 재활,<br>선생님이 찾아옵니다</h1>
         <!-- v219 — 게이트 A안 유지: 지역·서비스·상태를 한 줄로 알아보게(v225 — 면허 확인 후 활동) -->
         <p class="gate-oneline219">일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동</p>
@@ -123,12 +131,12 @@
     <!-- v219 — 데스크톱 좌측 소개 패널 축소: 핵심 헤드라인 + 2줄 요약 + 3칸 신뢰만 -->
     <aside class="stage__copy" aria-label="앱 소개">
       <div class="stage__brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>
-      <h1 class="stage__title">원하는 선생님을<br><em>직접</em> 고르세요</h1>
-      <p class="stage__lead">집으로 오는 재활, 원하는 선생님을 직접 고르세요.<br>예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.</p>
+      <h1 class="stage__title">병원 밖에서도,<br><em>재활은</em> 계속되니까요</h1>
+      <p class="stage__lead">집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.<br>예약이 열리면 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.</p>
       <ul class="stage__trust" aria-label="신뢰 기준">
-        <li><b>면허 확인 후</b><span>국가면허·경력 확인</span></li>
-        <li><b>보험 가입 후</b><span>활동 시작 전 적용</span></li>
-        <li><b>24시간 전 100% 환불</b><span>40분 무료 평가</span></li>
+        <li><b>면허 확인 후 등록</b><span>국가면허·경력 확인 후 공개</span></li>
+        <li><b>보험 가입 예정</b><span>활동 시작 전 회사 일괄 가입</span></li>
+        <li><b>24시간 전 100% 환불</b><span>방문 24시간 전까지 전액 환불</span></li>
       </ul>
       <p class="stage__foot">선생님 프로필은 확인이 끝나면 실제 정보로 표시돼요. <a href="ops.html">선생님·운영 콘솔 →</a></p>
     </aside>
@@ -150,6 +158,8 @@
               <button class="iconbtn" id="sheetClose" type="button" aria-label="닫기"></button>
             </div>
             <div class="sheet-body" id="sheetBody"></div>
+            <!-- v226 — 시트 하단 고정 푸터(알림 시트 제출 버튼이 키보드 위에 항상 보인다) -->
+            <div class="sheet-foot" id="sheetFoot" hidden></div>
           </div>
         </div>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
