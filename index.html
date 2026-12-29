@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v229">
+  <meta name="app-version" content="v230">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -3788,17 +3788,7 @@ html[data-font-scale="lg"] .airoom227 { padding-bottom: 0; }
 }
 .screen[data-screen="consult"] #inqFormWrap .field { scroll-margin-bottom: 150px; }
 
-/* 3) UX-01 — S0(승인 선생님 0명) 홈 상태 1줄 + 상담 신청 동선 ------------------------------ */
-.s0-strip228 {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  margin: 12px 0 0; padding: 10px 14px; text-align: left;
-  background: var(--blue-soft); border: 1px solid var(--brand-tint-2); border-radius: var(--r-md);
-}
-.s0-strip228 .s0-t228 { flex: 1; min-width: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--sub); word-break: keep-all; }
-.s0-strip228 .s0-t228 b { color: var(--ink); font-weight: var(--fw-sb); }
-.s0-strip228 .s0-go228 { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); white-space: nowrap; }
-.s0-strip228:active { background: var(--blue-bg); }
-.s0-strip228:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+/* 3) UX-01 — S0(승인 선생님 0명) 홈 상태 1줄 → v230 에서 제거(홈 배너 없음 · '선생님 선택하기' 탭 시 안내 시트 #s0Pick230) */
 
 /* ==========================================================================
    똑똑쌤 v229 — 2단계 P1 디자인·IA 통일
@@ -3891,8 +3881,6 @@ html.intro-on .intro { display: grid; }
 .loc-pill { font-weight: 600; }
 .hello.hello225 p.coupon-chip224 { font-weight: 500; }
 .hello.hello225 .trust-count225 { font-weight: 600; }
-.s0-strip228 .s0-t228 b { font-weight: 600; }
-.s0-strip228 .s0-go228 { font-weight: 600; }
 .cat225-tile span { font-weight: 500; }
 .peek225-count { font-weight: 500; }
 .peek-badge225 { font-weight: 500; }
@@ -4078,14 +4066,72 @@ html.intro-on .intro { display: grid; }
   .hs-over229 { cursor: grab; }
   .tabline225.hs-over229, .tabline225.hs-over229 button { cursor: pointer; }
 }
+
+/* ==========================================================================
+   똑똑쌤 v230 — 대표님 실기기 피드백(IMG_8754) 2건 + 추가 지시
+   · 홈 히어로 신뢰 칩 3개: 360~430px 한 줄 가운데 정렬
+       (면허 확인 · 보험 예정 · 24시간 전 환불 — 좁은 320px 에서는 가운데 정렬한 채
+        자연스럽게 다음 줄로 내려간다. 왼쪽 쏠림 없음)
+   · 홈 S0 상태 1줄(#homeS0Strip228) 제거 → S0(승인 선생님 0명)일 때만
+       '선생님 선택하기'를 탭하면 안내 시트(#s0Pick230)가 뜬다. S1+ 는 곧바로 찾기로 이동.
+   · 글자 크기 설정 메뉴 제거 — 마이는 항상 기본(md · 17.6px 루트) 고정
+   ========================================================================== */
+
+/* 1) 홈 히어로 신뢰 칩 — 한 줄 가운데 정렬 ---------------------------------- */
+.hello.hello225 .trust-line214.trust-line224 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 16px;
+}
+.hello.hello225 .trust-line214.trust-line224 .trust-chip214 {
+  flex: 0 0 auto;
+  justify-content: center;
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  gap: 4px;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--tr-body);
+  color: var(--sub);
+  white-space: nowrap;
+}
+.hello.hello225 .trust-line214.trust-line224 .trust-chip214 svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--blue-d);
+}
+/* S1+ — '선생님 N명 합류' 칩은 윗줄 전체(100%)를 써서 가운데, 나머지 3개는 그 아래 한 줄 가운데 */
+.hello.hello225 .trust-line214.trust-line224 .trust-count225 {
+  flex: 0 0 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* 2) S0 안내 시트(v230 · #s0Pick230) --------------------------------------- */
+.s0pick230-lead { margin-bottom: 16px; }
+.s0pick230-btns { display: flex; flex-direction: column; gap: 8px; }
+.s0pick230-btns .btn { min-height: 48px; }
+.s0pick230-note {
+  margin: 12px 0 0;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--sub);
+  text-align: center;
+  word-break: keep-all;
+}
 </style>
   <script>
-    // 글자 크기 설정을 첫 페인트 전에 적용 (깜빡임 방지)
-    // v229 — UX-05: 기본 글자 크기를 md(17.6px 루트)로 상향 · 사용자가 저장한 값은 그대로 보존
+    // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
     try {
-      var fs = localStorage.getItem('ttokttok.fontScale');
-      document.documentElement.setAttribute('data-font-scale', (fs === 'sm' || fs === 'md' || fs === 'lg') ? fs : 'md');
-    } catch (e) { document.documentElement.setAttribute('data-font-scale', 'md'); }
+      localStorage.removeItem('ttokttok.fontScale');
+    } catch (e) {}
+    document.documentElement.setAttribute('data-font-scale', 'md');
   </script>
 </head>
 <body>
@@ -4825,10 +4871,12 @@ const trustItems = () => {
   const real = realPartners();
   const licenseOk = real.some((p) => p.licenseVerified === true);
   const insuranceOk = POLICY.insuranceActive === true && real.some((p) => p.licenseVerified === true && p.insuranceCovered === true);
+  /* v230 — 홈 히어로 신뢰 칩 3개가 360~430px 한 줄에 들어가도록 칩 라벨만 짧게.
+     뜻은 title(툴팁)·aria-label·sub 에 그대로 남긴다(면허 확인 후 등록 / 보험 가입 예정 / 24시간 전 100% 환불). */
   return [
-    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
-    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
-    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '방문 24시간 전까지 전액 환불' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 완료' : '보험 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 환불', sub: '방문 24시간 전까지 전액 환불' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */
@@ -7329,6 +7377,9 @@ closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 
 let timer = null;
 let closeTimer = null;
+/* v230 — 닫기 시퀀스 번호: 닫히던 시트의 지연 마무리(transitionend·타이머)가 그사이 새로 연 시트를 닫지 않게 한다.
+   (예: 시트 닫기 + 라우트 이동 → closeSheet(true) → 다시 열기 하면 옛 transitionend 가 새 시트의 'on' 을 떼어 내던 문제) */
+let closeSeq = 0;
 let lastFocus = null;
 /* v207 — 바텀 시트도 뒤로가기 1회로 먼저 닫는다(모달 뒤로가기 = 이전 탭으로 이동 방지).
    열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), popstate 가 오면 그 항목을 닫는 데만 쓴다.
@@ -7410,6 +7461,7 @@ wrap.addEventListener('keydown', (e) => {
 const SHEET_OUT = 240; /* motion.css --m-out 과 같은 값 */
 function openSheet(title, html, footHtml) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  closeSeq++;                                   /* v230 — 이전에 닫던 시트의 마무리 콜백 무효화 */
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
@@ -7437,6 +7489,7 @@ function openSheet(title, html, footHtml) {
 function closeSheet(instant = false, fromBack = false) {
   if (timer) { clearInterval(timer); timer = null; }
   const sheetEl = wrap.querySelector('.sheet');
+  const seq = ++closeSeq;
   const refocus = () => {
     try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
     lastFocus = null;
@@ -7446,8 +7499,9 @@ function closeSheet(instant = false, fromBack = false) {
   const finish = () => {
     if (done) return;
     done = true;
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     try { sheetEl.removeEventListener('transitionend', onEnd); } catch (_) {}
+    if (seq !== closeSeq) return;                 /* v230 — 그사이 새 시트가 열렸으면 이전 닫기 마무리는 건너뛴다 */
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     wrap.classList.remove('on');
     wrap.setAttribute('aria-hidden', 'true');
     refocus();
@@ -7522,6 +7576,42 @@ function openNotify(ctx, regionName) {
       ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
+  });
+}
+
+/* ---------- v230 — S0(승인 선생님 0명) 홈 '선생님 선택하기' 안내 시트 ----------
+   v228 의 홈 상태 1줄(#homeS0Strip228)을 없애고, S0일 때만 주 버튼을 탭하면 이 시트를 띄운다.
+   승인 선생님이 1명 이상 생기면(S1+) 홈은 곧바로 찾기로 이동하므로 이 시트는 뜨지 않는다. */
+function openS0Pick230(ctx) {
+  openSheet('지금은 합류 선생님 확인 중이에요',
+    '<div id="s0Pick230">'
+    + '<p class="sheet-lead s0pick230-lead" id="s0PickLead230">지금은 확인을 마친 선생님이 아직 없어요. 상담 신청이나 소식 받기를 남기실 수 있어요.</p>'
+    + '<div class="s0pick230-btns">'
+    + `<button class="btn" type="button" id="s0PickNotify230">${icon('bell', { size: 18, stroke: 2 })}지역·분야 소식 받기</button>`
+    + `<button class="btn soft" type="button" id="s0PickConsult230">${icon('chat', { size: 18, stroke: 2 })}상담 신청하기</button>`
+    + `<button class="btn line" type="button" id="s0PickBrowse230">${icon('users', { size: 18, stroke: 2 })}둘러보기</button>`
+    + '</div>'
+    + '<p class="s0pick230-note">선생님이 합류하면 찾기 탭에 바로 보여 드려요.</p>'
+    + '</div>');
+  const notify = bodyEl.querySelector('#s0PickNotify230');
+  if (notify) notify.addEventListener('click', () => {
+    closeSheet();
+    openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() });
+  });
+  const consult = bodyEl.querySelector('#s0PickConsult230');
+  if (consult) consult.addEventListener('click', () => {
+    /* v218 — 상담 화면에서 이름·연락처 폼을 펼친 채 문의 앵커로 이동(home 의 consult 동선과 같다) */
+    ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: 'eval', type: '첫 방문 평가', _formOpen211: true });
+    ctx.state._consultKeepPlan = true;
+    ctx.state._consultKeepForm = true;
+    closeSheet();
+    ctx.go('consult', { anchor: 'inquiry' });
+  });
+  const browse = bodyEl.querySelector('#s0PickBrowse230');
+  if (browse) browse.addEventListener('click', () => {
+    /* 둘러보기 — 찾기 화면(예시 프로필·분야 안내)으로 */
+    closeSheet();
+    ctx.go('find');
   });
 }
 
@@ -9470,7 +9560,7 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNotify, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, handleSheetPopstate, openSheet, closeSheet, openRegion, openNotify, openS0Pick230, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('ai-helper', (function() {
@@ -9659,7 +9749,6 @@ function html(ctx) {
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
   const bookable = ctx.hasBookable();
-  const state = supplyState();
   const realCount = realPartners().length;
   /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
   const countChip = realCount >= 1
@@ -9740,13 +9829,7 @@ function html(ctx) {
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
 
-  <!-- v228 — UX-01: S0(승인 선생님 0명)일 때만 정직한 상태 1줄 + 상담 신청 동선(선생님 선택 중심·보험 가입 예정 표기는 유지) -->
-  ${state === SUPPLY_STATE.S0 ? `<div class="pad">
-    <button class="s0-strip228" id="homeS0Strip228" type="button" data-act="consult" data-plan="eval" aria-label="지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요 · 상담 신청하기">
-      <span class="s0-t228">지금은 합류 선생님 확인 중이라 <b>상담 신청·소식 받기</b>만 열려 있어요</span>
-      <span class="s0-go228">상담 신청하기 ${icon('chev-right', { size: 15, stroke: 2.2 })}</span>
-    </button>
-  </div>` : ''}
+  <!-- v230 — S0(승인 선생님 0명) 상태는 홈 화면에 배너로 두지 않는다: '선생님 선택하기'를 누를 때 시트로 안내한다(아래 pick 핸들러 · sheets.openS0Pick230) -->
 
   <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
   <div class="pad">
@@ -10001,8 +10084,9 @@ function mount(el, ctx) {
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
     else if (act === 'teacherApply') ctx.sheets.openApply(ctx);
     else if (act === 'pick') {
-      /* v223 — 홈의 유일한 주 버튼: 찾기 탭(선생님 고르는 곳)으로 이동 · 하단 탭 '찾기' 활성 */
-      ctx.go('find');
+      /* v230 — S0(승인 선생님 0명)일 때만 안내 시트를 띄우고, 승인 선생님이 1명 이상이면(S1+) 기존처럼 곧바로 찾기로 간다 */
+      if (supplyState() === SUPPLY_STATE.S0) ctx.sheets.openS0Pick230(ctx);
+      else ctx.go('find');
     } else if (act === 'cat') {
       /* v225 — 분야 타일 → 해당 분야 필터로 찾기 */
       ctx.state.find = { ...ctx.state.find, cond: b.dataset.cond || '전체', q: '', favOnly: false, showAll: false };
@@ -13503,7 +13587,7 @@ return { title, html, mount };
 
 __def('screens/my', (function() {
 const { icon } = __imp('icons');
-const { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } = __imp('data');
+const { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } = __imp('data');
 const { loadReviews } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 const store = __imp('core/store');
@@ -13521,7 +13605,6 @@ const appVersion = () => {
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 function html(ctx) {
-  const cur = ctx.fontScale();
   const u0 = ctx.user();
   const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
   const r = nv213 || ctx.state.reservation;
@@ -13635,14 +13718,6 @@ function html(ctx) {
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px;flex-wrap:wrap">
-        <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
-        <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
-        <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
-          ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
-        </span>
-        ${cur !== 'md' ? '<button class="fs-reset" type="button" data-fs="md" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
-      </div>
       <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
@@ -13753,17 +13828,6 @@ function html(ctx) {
 
 function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    const fsBtn = e.target.closest('[data-fs]');
-    if (fsBtn) {
-      const v = ctx.setFontScale(fsBtn.dataset.fs);
-      host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
-      const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[1]).label;
-      /* v206 — 토스트를 짧게: 아주 크게에서 로그인·상담 버튼을 가리지 않고 한 줄에 들어오게 */
-      const josa = (label.charCodeAt(label.length - 1) - 0xAC00) % 28 ? '으로' : '로';
-      ctx.toast(`글자 크기를 '${label}'${josa} 바꿨어요`);
-      ctx.rerender();
-      return;
-    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
@@ -14094,7 +14158,6 @@ const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
 
 const FONT_KEY = 'ttokttok.fontScale';
-const FONT_VALUES = ['sm', 'md', 'lg'];
 
 const app = document.getElementById('app');const scrollEl = document.getElementById('scroll');
 const screenEl = document.getElementById('screen');
@@ -14184,18 +14247,17 @@ function requestRender() {
 }
 
 /* ---------- 글자 크기 (루트 폰트 스케일) ---------- */
+/* v230 — 대표님 지시: 마이의 글자 크기 설정 메뉴 제거 · 항상 기본(md, 17.6px 루트)으로 고정.
+   예전에 기기에 sm/lg 가 저장돼 있어도 무시하고 md 로 그린다. */
 function currentFontScale() {
-  const v = document.documentElement.getAttribute('data-font-scale');
-  /* v229 — UX-05: 신규 방문 기본 글자 크기를 md 로 상향(저장된 값은 그대로 쓴다) */
-  return FONT_VALUES.includes(v) ? v : 'md';
+  return 'md';
 }
-function applyFontScale(v) {
-  const val = FONT_VALUES.includes(v) ? v : 'md';
-  document.documentElement.setAttribute('data-font-scale', val);
-  try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
-  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다 */
-  try { localStorage.setItem('ttokttok_textsize_v1', val === 'lg' ? 'xl' : (val === 'md' ? 'lg' : 'md')); } catch (_) {}
-  return val;
+function applyFontScale() {
+  document.documentElement.setAttribute('data-font-scale', 'md');
+  try { localStorage.removeItem(FONT_KEY); } catch (_) {}
+  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다(md ↔ ops lg) */
+  try { localStorage.setItem('ttokttok_textsize_v1', 'lg'); } catch (_) {}
+  return 'md';
 }
 
 /* ---------- 탭바 ---------- */
@@ -14511,7 +14573,7 @@ const ctx = {
     return p;
   },
   fontScale: currentFontScale,
-  setFontScale(v) { return applyFontScale(v); },
+  setFontScale() { return applyFontScale(); },
   onLeave(fn) { leaveHooks.push(fn); },
   /* v161 — 게이트·로그인 시트·서버 실데이터 도우미 */
   openAuth(opts) { return Gate.openAuth(ctx, opts); },
@@ -14588,8 +14650,8 @@ const STAGE_COPY_229 = {
   my: {
     eyebrow: '마이',
     title: '내 재활과<br><em>설정</em>을 관리해요',
-    lead: '예약·이용권·기록과 글자 크기 같은 설정을 여기에서 바꿀 수 있어요.',
-    points: ['내 정보·주소 관리', '글자 크기 설정', '공지·약관·사업자 정보'],
+    lead: '예약·이용권·기록과 알림 같은 설정을 여기에서 바꿀 수 있어요.',
+    points: ['내 정보·주소 관리', '알림·환불 정책 설정', '공지·약관·사업자 정보'],
   },
 };
 function syncStageCopy(name) {
@@ -15164,7 +15226,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v229',
+  version: 'v230',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
