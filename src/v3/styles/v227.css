@@ -68,3 +68,25 @@
 /* 6) 320 '아주 크게' 방어 ------------------------------------------------- */
 html[data-font-scale="lg"] .ai-msgs227 .cr-bubble226 p { font-size: var(--fs-14); }
 html[data-font-scale="lg"] .ai-qchip227 { font-size: var(--fs-12); }
+
+/* ==========================================================================
+   v227 추가 — 홈 하단 정리(대표님 실기기 지시)
+   · 더 알아보기 · FAQ·병원 비교 아코디언 2개 → 마이 맨 아래로 이동
+   · 홈 최하단은 얇은 고지 1줄 + 안내·사업자 정보 펼치기만
+   · 가격표 '회당 90,000원'이 쉼표 뒤에서 끊기지 않게 nowrap
+   ========================================================================== */
+
+/* 1) 홈 가격표 — '회당 90,000원' nowrap (숫자 중간 줄바꿈 0) */
+.price-row .l span.nw227 { display: inline; white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
+html[data-font-scale="lg"] .price-row .l span.nw227 { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
+
+/* 2) 홈 최하단 — 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' */
+.home-legal-strip227 { margin-top: 20px; }
+.home-legal-strip227 .home-legal-note225 { margin: 0; }
+.home-legal-strip227 #homeLegal219 { margin-top: 2px; border-top: 1px solid var(--line); }
+.home-legal-strip227 #homeLegal219 > summary { padding-top: 8px; padding-bottom: 8px; }
+
+/* 3) 마이 맨 아래로 이동한 '더 알아보기' · 'FAQ·병원 비교' */
+.my-more227 { margin: 26px 0 0; }
+.my-more227 #homeMore.sec, .my-more227 #homeFaqCompareWrap225.sec { margin-top: 10px; }
+.my-more227 .home-more214 { border-radius: var(--r-md); }

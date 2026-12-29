@@ -547,6 +547,8 @@ function render() {
     try { history.replaceState(null, '', location.pathname + location.search + '#/find'); } catch (_) {}
   }
   const { name, param, sub } = parseHash();
+  /* v227 — 마이 맨 아래 '더 알아보기' 열림 상태는 마이를 벗어나면 초기화한다 */
+  if (name !== 'my' && state._myMoreOpen227) state._myMoreOpen227 = '';
   const mod = SCREENS[name];
   currentName = name;
   /* v182 — 기록 딥링크: #/records/logs · #/records/schedule · #/records?tab=logs 로 들어오면 그 세그먼트를 연다 */

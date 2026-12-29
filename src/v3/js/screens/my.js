@@ -1,5 +1,7 @@
 import { icon } from '../icons.js';
-import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, isPartnerReviewing } from '../data.js';
+import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, FAQ, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
+import { loadReviews } from '../core/live.js';
+import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
 
 export const title = '마이 — 똑똑쌤';
@@ -44,6 +46,13 @@ export function html(ctx) {
   const toolsText = u.loggedIn
     ? [ctx.state.tools.fall ? `낙상 위험 ${ctx.state.tools.fall}` : '', ctx.state.tools.chair ? `의자 일어나기 ${ctx.state.tools.chair}` : ''].filter(Boolean).join(' · ')
     : lockWord;
+
+  /* v227 — 홈에서 이동해 온 '더 알아보기'(자가 측정·이용 과정·후기) + '자주 묻는 질문·병원 통원 비교' */
+  const moreOpen227 = ctx.state._myMoreOpen227 === 'more';
+  const bookable227 = ctx.hasBookable();
+  const reviews227 = ctx.serverReviews().slice(0, 3);
+  const homeFaqs227 = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
+    .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
 
   const nextCard = has
     ? `<div class="next-card">
@@ -171,6 +180,70 @@ export function html(ctx) {
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
+
+    <!-- v227 — 홈 하단에서 이동: 더 알아보기(자가 측정·이용 과정·후기) · 자주 묻는 질문 6개 · 병원 통원 비교 (기존 ID·details 접기 유지) -->
+    <div class="my-more227" id="myMore227">
+    <div class="sec" id="homeMore">
+      <details class="home-more214 home-more220" id="homeMoreAll220"${moreOpen227 ? ' open' : ''}>
+        <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기</small></span><em>펼치기 +</em></summary>
+        <div class="hm220-body">
+          <section class="hm220-sub" id="homeTools220" aria-label="1분 자가 측정">
+            <h4 class="hm220-h">1분 자가 측정</h4>
+            <p class="hm220-p">지금 상태를 숫자로 확인해 보세요</p>
+            <div class="tool-grid">
+              <button class="tool a" type="button" data-act="tool" data-kind="fall">
+                <span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span>
+                <b>낙상 위험<br>체크</b>
+                <span>5개 질문으로 위험도를 확인해요</span>
+                <span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
+              </button>
+              <button class="tool b" type="button" data-act="tool" data-kind="chair">
+                <span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span>
+                <b>30초 의자<br>일어나기</b>
+                <span>일어나는 횟수를 직접 세요</span>
+                <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
+              </button>
+            </div>
+            <p class="sl-safety" id="homeToolSafety">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
+          </section>
+
+          <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요" tabindex="-1">
+            <h4 class="hm220-h">이렇게 시작해요</h4>
+            <p class="hm220-p home-sub209">${bookable227 ? '면허를 확인한 선생님이 집으로 방문해요. 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.' : '면허를 확인한 선생님이 곧 활동을 시작해요. 지금은 상담과 오픈 알림을 받고 있어요.'}</p>
+            <div class="steps">
+              <div class="step"><span class="n">1</span><div><b>${bookable227 ? '선생님 고르고 무료 평가 요청' : '선생님 고르고 오픈 알림 받기'}</b><p>${bookable227 ? '원하는 선생님을 고르고 날짜를 정하면 돼요.' : '마음에 드는 선생님을 찾아 알림을 신청해 두세요.'}</p></div></div>
+              <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
+              <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
+            </div>
+          </section>
+
+          <section class="hm220-sub" id="homeReviews" aria-label="확인된 후기">
+            <h4 class="hm220-h">확인된 후기</h4>
+            <p class="hm220-p">실제 방문을 마친 분들이 남긴 후기만 보여드려요</p>
+            ${reviews227.length
+    ? `${reviews227.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
+    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.</p></div>'}
+          </section>
+        </div>
+      </details>
+    </div>
+
+    <div class="sec" id="homeFaqCompareWrap225">
+      <details class="home-more214 home-more220 faq-compare225" id="homeFaqCompare225">
+        <summary><span><b>자주 묻는 질문 6개 · 병원 통원 비교</b><small>가격·환불·이용 방법</small></span><em>펼치기 +</em></summary>
+        <div class="faq-compare-body225">
+          <div class="home-faq" id="homeFaqMore214">
+            ${homeFaqs227.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
+          </div>
+          <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
+          <div class="cmp-card" id="homeCompare214">
+            <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
+            ${COMPARE_ROWS.map((r2) => `<div class="cmp-row"><span>${r2[0]}</span><span>${r2[1]}</span><span class="us">${r2[2]}</span></div>`).join('')}
+          </div>
+        </div>
+      </details>
+    </div>
+    </div>
   </div>`;
 }
 
@@ -225,5 +298,28 @@ export function mount(host, ctx) {
     else if (a === 'apply') ctx.sheets.openApply(ctx);
     else if (a === 'ask') ctx.go('consult', { anchor: 'inquiry' });
     else if (a === 'manage') ctx.sheets.openManage(ctx);
+    else if (a === 'tool') { if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx); }
+    else if (a === 'gofaq') ctx.go('consult', { anchor: 'faq' });
   });
+
+  /* v227 — 마이 맨 아래로 이동한 '더 알아보기'·'FAQ·비교': 열림 상태 유지 · 후기는 열 때 불러온다 */
+  const moreD227 = host.querySelector('#homeMoreAll220');
+  if (moreD227) {
+    moreD227.addEventListener('toggle', () => {
+      ctx.state._myMoreOpen227 = moreD227.open ? 'more' : '';
+      if (moreD227.open) loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
+    });
+    if (moreD227.open) loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
+  }
+  /* 홈 캐러셀 1번 슬라이드에서 넘어온 경우: '이렇게 시작해요'로 스크롤·포커스 */
+  if (ctx.state._myMoreScroll227) {
+    ctx.state._myMoreScroll227 = '';
+    requestAnimationFrame(() => {
+      const t = document.getElementById('homeSteps220') || document.getElementById('homeMoreAll220');
+      if (t) {
+        try { t.scrollIntoView({ block: 'start' }); } catch (_) {}
+        try { t.focus({ preventScroll: true }); } catch (_) {}
+      }
+    });
+  }
 }

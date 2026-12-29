@@ -180,9 +180,11 @@ async def main():
                 priceH3: (q('.price-card h3') || {}).innerText || '',
                 priceTxt: q('.price-card').innerText.replace(/\\s+/g, ' '),
                 quiet: q('.quiet-links223') ? [...q('.quiet-links223').querySelectorAll('button')].map(b => b.innerText.trim()) : [],
-                moreSummary: (q('#homeMoreAll220 > summary') || {}).innerText.replace(/\\s+/g, ' ').trim(),
-                faqOutside: !!q('#homeFaqCompare225') && !q('#homeFaqCompare225').closest('#homeMoreAll220'),
-                faqOpen0: q('#homeFaqCompare225') ? q('#homeFaqCompare225').open : null,
+                homeMoreGone: !q('#homeMoreAll220') && !q('#homeFaqCompare225') && !q('#homeMore') && !q('#homeFaqCompareWrap225'),
+                legalSummary: (q('#homeLegal219 > summary') || {}).innerText.replace(/\\s+/g, ' ').trim(),
+                legalNoteTxt: (q('#homeLegalNote225') || {}).innerText.replace(/\\s+/g, ' ').trim(),
+                packMeta: (() => { const m = q('.price-row[data-plan="pack"] .nw227'); if (!m) return null; const r = m.getBoundingClientRect(); const card = q('.price-card').getBoundingClientRect(); return { rects: m.getClientRects().length, w: Math.round(r.width), h: Math.round(r.height), txt: m.innerText.trim(), inside: r.left >= card.left - 1 && r.right <= card.right + 1 }; })(),
+                packL: (() => { const l = q('.price-row[data-plan="pack"] .l'); if (!l) return null; const r = l.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), txt: l.innerText.replace(/\\s+/g, ' ').trim() }; })(),
                 legalVisible: !!q('.home-legal-note225') && vis(q('.home-legal-note225')) && q('.home-legal-note225').getBoundingClientRect().top > 0,
                 legalFont: q('.home-legal-note225') ? parseFloat(getComputedStyle(q('.home-legal-note225')).fontSize) : 0,
                 heroBg: getComputedStyle(hello).backgroundColor, heroRadius: getComputedStyle(hello).borderRadius,
@@ -217,23 +219,33 @@ async def main():
                 '무료' in h['priceTxt'] and '90,000원' in h['priceTxt'] and '900,000원' in h['priceTxt'] and '지금 누르면 상담 신청으로 이어져요' in h['priceTxt'], [h['priceBg'], h['priceH3'], h['priceTxt'][:120]])
             chk('2 홈 "무료 평가" 요소 ≤ 2 · "첫 결제 시 40분 무료 평가 쿠폰" 요소 ≤ 2 (히어로 칩 + 가격 1행)',
                 h['freeEls'] <= 2 and h['couponEls'] <= 2, [h['freeEls'], h['couponEls']])
-            chk('2 조용한 링크 2개(상담으로 먼저 문의하기·선생님 지원하기) · 더 알아보기=자가 측정·이용 과정·후기 · FAQ·비교 최상위(닫힘) · 상시 고지 12px',
-                h['quiet'] == ['상담으로 먼저 문의하기', '선생님 지원하기'] and '자가 측정 · 이용 과정 · 후기' in h['moreSummary'] and h['faqOutside'] and h['faqOpen0'] is False and h['legalVisible'] and h['legalFont'] == 12,
-                [h['quiet'], h['moreSummary'], h['faqOpen0'], h['legalFont']])
-            chk('2 홈 390(P0-①) — 가로 넘침 0 · 총 높이 ≤1,899px(≤2.25화면) · 콘솔 오류 0', h['heroOverflow'] == 0 and h['scroll'][0] == h['scroll'][1] == 390 and h['scroll'][2] <= 1899 and h['screens'] <= 2.25 and not errs, [h['heroOverflow'], h['scroll'], h['screens'], errs[:2]])
+            chk('2 조용한 링크 2개(상담으로 먼저 문의하기·선생님 지원하기) · 홈 하단 정리(v227) — 더 알아보기·FAQ·비교 0 · 얇은 고지 1줄 + "안내·사업자 정보" · 상시 고지 12px',
+                h['quiet'] == ['상담으로 먼저 문의하기', '선생님 지원하기'] and h['homeMoreGone'] and h['legalSummary'] == '안내·사업자 정보' and h['legalNoteTxt'] == '똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.' and h['legalVisible'] and h['legalFont'] == 12,
+                [h['quiet'], h['homeMoreGone'], h['legalSummary'], h['legalNoteTxt'], h['legalFont']])
+            chk('2 홈 가격표 줄바꿈 0(v227) — "회당 90,000원" 한 줄(rect 1) · 카드 안 · 텍스트 일치',
+                h['packMeta'] and h['packMeta']['rects'] == 1 and h['packMeta']['txt'] == '회당 90,000원' and h['packMeta']['inside'], [h['packMeta'], h['packL']])
+            chk('2 홈 390(P0-①) — 가로 넘침 0 · 총 높이 ≤1,899px(≤2.25화면) · v227 하단 정리 후 ≤1,800px · 콘솔 오류 0', h['heroOverflow'] == 0 and h['scroll'][0] == h['scroll'][1] == 390 and h['scroll'][2] <= 1899 and h['scroll'][2] <= 1800 and h['screens'] <= 2.25 and not errs, [h['heroOverflow'], h['scroll'], h['screens'], errs[:2]])
             await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
             await shot(pg, 'v227-home-390.png')
             # peek 슬리버(2번째 카드 28px) 크롭 — 회색 면 0 확인
             await pg.screenshot(path=os.path.join(SHOT_DIR, 'v227-03-home-peek-sliver.png'), clip={'x': 340, 'y': 620, 'width': 50, 'height': 224})
 
-            # FAQ·비교 1탭 → FAQ 6 + 비교표
-            faq = await pg.evaluate("""() => { const d = document.getElementById('homeFaqCompare225'); d.open = true; d.scrollIntoView(); const qs = d.querySelectorAll('#homeFaqMore214 details'); const q1 = qs[0]; q1.open = true;
-              const cmp = d.querySelector('#homeCompare214'); const rows = [...cmp.querySelectorAll('.cmp-row')];
-              return { n: qs.length, ans: (q1.querySelector('.faq-a') || {}).innerText || '', rows: rows.length, cmpVisible: !!cmp && cmp.getBoundingClientRect().height > 20, opt: rows.map(r => r.innerText.replace(/\\s+/g,' ').slice(0,20)) }; }""")
-            chk('2 FAQ·비교 1탭 — FAQ 질문 6개 · 질문 1개 클릭=답 · 비교표 행 5+ 보임', faq['n'] == 6 and len(faq['ans']) > 10 and faq['rows'] >= 5 and faq['cmpVisible'], faq)
+            # v227 — 홈 하단(가격표 줄바꿈 0 · 얇은 고지 1줄 · 안내·사업자 정보 펼치기)
+            await pg.evaluate("() => { document.querySelector('.price-card').scrollIntoView({ block: 'start' }); }")
+            await pg.wait_for_timeout(300)
+            await shot(pg, 'v227-home-price-390.png')
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = s.scrollHeight; }")
+            await pg.wait_for_timeout(300)
+            hb = await pg.evaluate("""() => { const s = document.getElementById('scroll'); const q = (x) => document.querySelector(x); const m = q('.price-row[data-plan="pack"] .nw227'); const legal = q('#homeLegal219');
+              return { atBottom: Math.round(s.scrollTop + s.clientHeight) >= s.scrollHeight - 2, legalSummary: (q('#homeLegal219 > summary')||{}).innerText.trim(), note: (q('#homeLegalNote225')||{}).innerText.trim(),
+                legalOpen: legal ? legal.open : null, packRects: m ? m.getClientRects().length : 0, packTxt: m ? m.innerText.trim() : '',
+                over: [...document.querySelectorAll('#screen .screen *')].filter(e => { if (e.closest('.peek225-track') || e.closest('.peek225-sr')) return false; const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length }; }""")
+            chk('2 홈 하단(v227) — 최하단까지 스크롤 · 얇은 고지 1줄 + "안내·사업자 정보" 펼치기(닫힘) · 가격표 "회당 90,000원" 한 줄 · 가로 넘침 0',
+                hb['atBottom'] and hb['note'] == '똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.' and hb['legalSummary'] == '안내·사업자 정보' and hb['legalOpen'] is False and hb['packRects'] == 1 and hb['packTxt'] == '회당 90,000원' and hb['over'] == 0, hb)
+            await shot(pg, 'v227-home-bottom-390.png')
 
             # ── 3. 홈 인터랙션 ────────────────────────────────────────────
-            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; document.getElementById('homeFaqCompare225').open = false; }")
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
             await pg.wait_for_timeout(150)
             await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 560; }")
             await pg.wait_for_timeout(300)
@@ -241,9 +253,11 @@ async def main():
             await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
             await pg.wait_for_timeout(150)
             await pg.click('.peek225-card[data-slide-go="1"]')
-            await pg.wait_for_timeout(450)
-            s1open = await pg.evaluate("""() => { const m = document.getElementById('homeMoreAll220'); const st = document.getElementById('homeSteps220'); const b = st ? st.getBoundingClientRect() : null; return { open: m.open, inVp: !!b && b.top < innerHeight && b.bottom > 0 }; }""")
-            chk('3 슬라이드 1 탭 → 더 알아보기 열림 + "이렇게 시작해요"로 이동', s1open['open'] and s1open['inVp'], s1open)
+            await pg.wait_for_timeout(650)
+            s1open = await pg.evaluate("""() => { const m = document.getElementById('homeMoreAll220'); const st = document.getElementById('homeSteps220'); const b = st ? st.getBoundingClientRect() : null; return { hash: location.hash, open: m ? m.open : null, inVp: !!b && b.top < innerHeight && b.bottom > 0 }; }""")
+            chk('3 슬라이드 1 탭 → #/my 이동 · 마이 맨 아래 더 알아보기 열림 + "이렇게 시작해요"로 이동', s1open['hash'] == '#/my' and s1open['open'] is True and s1open['inVp'], s1open)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/home', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
             await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = 0; }")
             await pg.wait_for_timeout(120)
             await pg.click('.peek225-card[data-slide-go="2"]')
@@ -533,7 +547,7 @@ async def main():
             ch = await contrast_many(pg, [('hero-chip', '#homeCouponChip224'), ('hero-h1', '.hello225 h1'), ('hero-sub', '#homeSub223'), ('hero-chip-trust', '.trust-chip214'), ('hero-cta', '.hello-main209'),
                                           ('cat-tile', '.cat225-tile span'), ('peek-badge', '.peek-badge225'), ('peek-h2', '.peek225-cap h2'), ('peek-p', '.peek225-p'), ('peek-count', '.peek225-count'),
                                           ('price-h3', '.price-card h3'), ('price-meta', '.price-meta225'), ('price-prehint', '.price-prehint225'), ('price-row-lbl', '.price-row .l b'), ('price-row-sub', '.price-row .l span'), ('price-row-r', '.price-row:nth-child(2) .r b'), ('price-row-free', '.price-row:nth-child(1) .r b'), ('price-row-note', '.price-row .r span'),
-                                          ('quiet-link', '.qlink223'), ('login-strip', '.login-strip225 span'), ('home-legal-note', '.home-legal-note225'), ('more-summary', '#homeMoreAll220 > summary')])
+                                          ('quiet-link', '.qlink223'), ('login-strip', '.login-strip225 span'), ('home-legal-note', '.home-legal-note225'), ('home-legal-summary', '#homeLegal219 > summary')])
             for label, ratio in ch:
                 chk(f'8 AA 대비 ≥ 4.5 — {label} ({ratio})', ratio is not None and ratio >= 4.5, ratio)
             # 터치 타깃
@@ -741,6 +755,46 @@ async def main():
             await pg.wait_for_timeout(400)
             chk('9c 상담팀 방 뒤로 → 채팅 탭 리스트(AI 카드 존재)', await pg.evaluate("() => !!document.getElementById('chatAiRow227')"))
             chk('9c AI 구간 콘솔 오류 0', not errs, errs[:2])
+            await ctx.close()
+
+            # ── 9d. v227 — 마이 맨 아래로 이동한 '더 알아보기' · 'FAQ·병원 비교' ──
+            ctx = await new_ctx(browser)
+            pg, errs = await new_page(ctx)
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/my', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(950)
+            mb = await pg.evaluate("""() => { const q = (x) => document.querySelector(x); const more = q('#homeMoreAll220'); const faq = q('#homeFaqCompare225');
+              const pad = q('#screen .screen .pad'); const legal = q('.legal');
+              const over = [...document.querySelectorAll('#screen .screen *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.right > innerWidth + 0.5 || b.left < -0.5); }).length;
+              return { more: !!more, faq: !!faq, moreOpen: more ? more.open : null, faqOpen: faq ? faq.open : null,
+                last: pad ? pad.lastElementChild.id : '', afterLegal: !!(legal && more && (legal.compareDocumentPosition(more) & 4)),
+                moreSummary: more ? more.querySelector('summary').innerText.replace(/\\s+/g, ' ').trim() : '',
+                faqSummary: faq ? faq.querySelector('summary').innerText.replace(/\\s+/g, ' ').trim() : '',
+                faqN: faq ? faq.querySelectorAll('#homeFaqMore214 details').length : 0, cmpRows: faq ? faq.querySelectorAll('#homeCompare214 .cmp-row').length : 0,
+                tools: !!q('#homeTools220'), steps: !!q('#homeSteps220'), reviews: ((q('#homeReviews') || {}).textContent || '').replace(/\\s+/g, ' ').trim(),
+                over, scroll: [document.getElementById('scroll').scrollWidth, document.getElementById('scroll').clientWidth] }; }""")
+            chk('9d 마이 맨 아래 — 더 알아보기(자가 측정·이용 과정·후기) · FAQ 6개·병원 비교(비교표 5+행) · 마지막 블록(#myMore227) · 기본 닫힘 · 넘침 0',
+                mb['more'] and mb['faq'] and mb['moreOpen'] is False and mb['faqOpen'] is False and mb['last'] == 'myMore227' and mb['afterLegal'] and
+                '자가 측정 · 이용 과정 · 후기' in mb['moreSummary'] and '자주 묻는 질문 6개 · 병원 통원 비교' in mb['faqSummary'] and mb['faqN'] == 6 and mb['cmpRows'] >= 5 and
+                mb['tools'] and mb['steps'] and '아직 후기가 없어요' in mb['reviews'] and '가짜 후기는 넣지 않아요.' in mb['reviews'] and mb['over'] == 0 and mb['scroll'][0] == mb['scroll'][1] == 390, mb)
+            cp5 = await contrast_many(pg, [['마이 더 알아보기 제목', '#homeMoreAll220 > summary b'], ['마이 더 알아보기 부제', '#homeMoreAll220 > summary small'], ['마이 더 알아보기 펼치기', '#homeMoreAll220 > summary em'], ['마이 FAQ 제목', '#homeFaqCompare225 > summary b']])
+            chk('9d 마이 이동 블록 AA 대비 ≥ 4.5:1', all(r is not None and r >= 4.5 for _, r in cp5), cp5)
+            await pg.evaluate("() => { const s = document.getElementById('scroll'); s.scrollTop = s.scrollHeight; }")
+            await pg.wait_for_timeout(300)
+            await shot(pg, 'v227-my-bottom-390.png')
+            await pg.click('#homeMoreAll220 > summary')
+            await pg.wait_for_timeout(600)
+            mo = await pg.evaluate("""() => { const m = document.getElementById('homeMoreAll220'); const st = document.getElementById('homeSteps220'); const b = st ? st.getBoundingClientRect() : null;
+              const tl = document.getElementById('homeTools220'); return { open: m ? m.open : null, stepsVisible: !!b && b.height > 0, tools: !!tl && tl.getBoundingClientRect().height > 0 }; }""")
+            chk('9d 더 알아보기 클릭 → 펼침(이렇게 시작해요·자가 측정 보임)', mo['open'] is True and mo['stepsVisible'] and mo['tools'], mo)
+            await pg.click('#homeFaqCompare225 > summary')
+            await pg.wait_for_timeout(600)
+            fq = await pg.evaluate("""() => { const f = document.getElementById('homeFaqCompare225'); const q1 = f.querySelector('#homeFaqMore214 details'); q1.open = true; const cmp = f.querySelector('#homeCompare214');
+              const rows = cmp ? cmp.querySelectorAll('.cmp-row').length : 0; return { open: f.open, n: f.querySelectorAll('#homeFaqMore214 details').length, ans: (q1.querySelector('.faq-a') || {}).innerText || '', cmpH: cmp ? cmp.getBoundingClientRect().height : 0, rows }; }""")
+            chk('9d FAQ·비교 클릭 → 펼침 — FAQ 질문 6개 · 질문 1개 클릭=답 · 비교표 행 5+ 보임', fq['open'] is True and fq['n'] == 6 and len(fq['ans']) > 10 and fq['rows'] >= 5 and fq['cmpH'] > 20, fq)
+            await pg.evaluate("() => { document.getElementById('homeFaqCompare225').scrollIntoView({ block: 'start' }); }")
+            await pg.wait_for_timeout(350)
+            await shot(pg, 'v227-my-opened-390.png')
+            chk('9d 마이 구간 콘솔 오류 0', not errs, errs[:2])
             await ctx.close()
 
             # ── 10. 다른 화면 · 링크드 화면 · ops/demo ───────────────────

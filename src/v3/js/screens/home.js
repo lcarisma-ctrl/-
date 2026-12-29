@@ -1,13 +1,13 @@
 import { icon } from '../icons.js';
-import { BRAND, trustItems, PARTNERS, PLANS, COMPARE_ROWS, won, GUEST_POLICY, FAQ, CONDS, supplyState, realPartners, SUPPLY_STATE } from '../data.js';
-import { live, loadReviews } from '../core/live.js';
+import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, realPartners } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
 /* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 딥네이비 가격 → 조용한 링크 2개
-   → 더 알아보기(자가 측정·이용 과정·후기) → 자주 묻는 질문·병원 비교(최상위 1탭) → 의료기관 아님(상시) → 안내·사업자 정보
+   → 의료기관 아님(얇은 1줄) → 안내·사업자 정보 펼치기
+   · v227 — '더 알아보기'(자가 측정·이용 과정·후기)와 '자주 묻는 질문·병원 통원 비교' 아코디언은 마이 페이지 맨 아래로 이동
    · '첫 결제 시 40분 무료 평가 쿠폰'은 홈 전체 2회(히어로 칩 + 가격 첫 행 무료)만
    · 캐러셀 1번 슬라이드는 '진행 순서' — 쿠폰 반복 문구·가격 benefit 줄 삭제 */
 function gateShowing(ctx) {
@@ -30,7 +30,6 @@ export function reviewCardHtml(r) {
 
 export function html(ctx) {
   const u = ctx.user();
-  const reviews = ctx.serverReviews().slice(0, 3);
   /* v213 — 다음 방문 단일 소스: 기록·마이·알림함과 같은 원장(store.nextVisit213)에서 파생 · 과거·경과 건 제외 */
   const nv213 = u.loggedIn ? store.nextVisit213(ctx.state) : null;
   const r = nv213 || ctx.state.reservation;
@@ -52,10 +51,6 @@ export function html(ctx) {
   const helloSub223 = bookable
     ? '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요. 면허·보험 확인 선생님이 방문해요.'
     : '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.';
-
-  /* v181 — 홈 자주 묻는 질문: 상담 탭의 FAQ 데이터에서 핵심 6개를 그대로 가져온다(가짜 항목 없음) */
-  const homeFaqs = ['첫 방문 평가는 정말 무료인가요?', '가격이 궁금해요', '포인트는 어떻게 적립되고 쓰나요?', '방문 재활 1회 금액에는 추가 비용이 있나요?', '환불·취소는 어떻게 되나요?', '우리 지역도 방문하나요?']
-    .map((q) => FAQ.find((f) => f.q === q)).filter(Boolean);
 
   /* v225 — peek 캐러셀 3장(진행 순서 · 통증 · 수술 후). 문토 f_01/f_02 감각의 85.5% 폭 + 다음 카드 peek, 4:3 사진, 1 / 3 배지, 자동 전환 OFF */
   const heroSlides = [
@@ -178,7 +173,7 @@ export function html(ctx) {
             <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
-            <span class="l"><b>10회 이용권</b><span>60분 × 10회 · 회당 ${won(BRAND.price)}원</span></span>
+            <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
           </button>
         </div>
@@ -203,88 +198,25 @@ export function html(ctx) {
       <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
     </div>
 
-    <!-- v225 · 더 알아보기: 자가 측정·이용 과정·후기만 감싼다(FAQ·병원 비교는 최상위 1탭으로 승격) -->
-    <div class="sec" id="homeMore">
-      <details class="home-more214 home-more220" id="homeMoreAll220">
-        <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기</small></span><em>펼치기 +</em></summary>
-        <div class="hm220-body">
-          <section class="hm220-sub" id="homeTools220" aria-label="1분 자가 측정">
-            <h4 class="hm220-h">1분 자가 측정</h4>
-            <p class="hm220-p">지금 상태를 숫자로 확인해 보세요</p>
-            <div class="tool-grid">
-              <button class="tool a" type="button" data-act="tool" data-kind="fall">
-                <span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span>
-                <b>낙상 위험<br>체크</b>
-                <span>5개 질문으로 위험도를 확인해요</span>
-                <span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
-              </button>
-              <button class="tool b" type="button" data-act="tool" data-kind="chair">
-                <span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span>
-                <b>30초 의자<br>일어나기</b>
-                <span>일어나는 횟수를 직접 세요</span>
-                <span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span>
-              </button>
-            </div>
-            <p class="sl-safety" id="homeToolSafety">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>
-          </section>
-
-          <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요" tabindex="-1">
-            <h4 class="hm220-h">이렇게 시작해요</h4>
-            <p class="hm220-p home-sub209">${bookable ? '면허를 확인한 선생님이 집으로 방문해요. 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.' : '면허를 확인한 선생님이 곧 활동을 시작해요. 지금은 상담과 오픈 알림을 받고 있어요.'}</p>
-            <div class="steps">
-              <div class="step"><span class="n">1</span><div><b>${bookable ? '선생님 고르고 무료 평가 요청' : '선생님 고르고 오픈 알림 받기'}</b><p>${bookable ? '원하는 선생님을 고르고 날짜를 정하면 돼요.' : '마음에 드는 선생님을 찾아 알림을 신청해 두세요.'}</p></div></div>
-              <div class="step"><span class="n">2</span><div><b>집에서 평가</b><p>움직임·근력·균형을 살펴보고 목표를 함께 정해요.</p></div></div>
-              <div class="step"><span class="n">3</span><div><b>맞춤 재활 시작</b><p>방문할 때마다 기록이 남고, 10회를 마치면 ${won(BRAND.reward)}P를 드려요.</p></div></div>
-            </div>
-          </section>
-
-          <section class="hm220-sub" id="homeReviews" aria-label="확인된 후기">
-            <h4 class="hm220-h">확인된 후기</h4>
-            <p class="hm220-p">실제 방문을 마친 분들이 남긴 후기만 보여드려요</p>
-            ${reviews.length
-    ? `${reviews.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
-    : '<div class="review-empty"><b>아직 후기가 없어요</b><p>실제 방문을 마친 분의 후기만 올려요. 가짜 후기는 넣지 않아요.</p></div>'}
-          </section>
-        </div>
-      </details>
-    </div>
-
-    <!-- v225 · 자주 묻는 질문 · 병원 비교 — 최상위 details 1개로 승격(1탭이면 질문 6개+비교표, 질문 1개 클릭=답) -->
-    <div class="sec" id="homeFaqCompareWrap225">
-      <details class="home-more214 home-more220 faq-compare225" id="homeFaqCompare225">
-        <summary><span><b>자주 묻는 질문 6개 · 병원 통원 비교</b><small>가격·환불·이용 방법</small></span><em>펼치기 +</em></summary>
-        <div class="faq-compare-body225">
-          <div class="home-faq" id="homeFaqMore214">
-            ${homeFaqs.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a">${f.a}</div></details>`).join('')}
-          </div>
-          <button class="more" type="button" data-act="gofaq" style="margin-top:10px">상담 탭 Q&amp;A 전체 보기 ${icon('chev-right', { size: 15, stroke: 2 })}</button>
-          <div class="cmp-card" id="homeCompare214">
-            <div class="cmp-row h"><span></span><span>병원 통원</span><span class="us">똑똑쌤</span></div>
-            ${COMPARE_ROWS.map((r2) => `<div class="cmp-row"><span>${r2[0]}</span><span>${r2[1]}</span><span class="us">${r2[2]}</span></div>`).join('')}
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <!-- v225 · 의료기관 아님 — 열지 않아도 항상 보인다(12px --cap) -->
-    <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
-
-    <!-- v220 · 블록 7 — 작은 고지·사업자 정보는 기본 접힘(details) -->
-    <details class="legal-more219" id="homeLegal219">
-      <summary>안내 · 사업자 정보 <small>의료기관 아님 · 문의처</small></summary>
-      <div class="legal">
+    <!-- v227 — 홈 최하단: 아주 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +'(전자상거래법·토스 심사 요건은 details 안에 유지) -->
+    <div class="home-legal-strip227" id="homeLegalStrip227">
+      <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
+      <details class="legal-more219 home-legal-more227" id="homeLegal219">
+        <summary>안내·사업자 정보</summary>
+        <div class="legal">
         <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담 탭에서 남겨 주세요.</p>
         <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
         <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
         <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
         <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-      </div>
-    </details>
+        </div>
+      </details>
+    </div>
   </div>`;
 }
 
 /* v225 — peek 캐러셀: 가로 스크롤 스냅(카드 85.5% 폭 · gap 10) · 자동 전환 OFF · 카드 전체 탭 · 스와이프 직후 클릭 무시
-   · 1번 슬라이드 → '더 알아보기'를 열고 '이렇게 시작해요'로 스크롤/포커스 · 2·3번 → 찾기(수술 후 재활 분야) */
+   · v227 — 1번 슬라이드 → 마이 맨 아래 '더 알아보기'를 열고 '이렇게 시작해요'로 스크롤/포커스 · 2·3번 → 찾기(수술 후 재활 분야) */
 let heroCleanup = null;
 function stopHeroCarousel() {
   if (heroCleanup) { try { heroCleanup(); } catch (_) {} heroCleanup = null; }
@@ -383,13 +315,10 @@ function setupHeroCarousel(el, ctx) {
     if (Date.now() < lockUntil || Date.now() - swipedAt < 350) return;
     const to = Number(c.dataset.slideGo);
     if (to === 1) {
-      const more = el.closest('#screen') ? el.closest('#screen').querySelector('#homeMoreAll220') : document.getElementById('homeMoreAll220');
-      if (more) more.open = true;
-      const steps = document.getElementById('homeSteps220');
-      if (steps) {
-        try { steps.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (_) {}
-        try { steps.focus({ preventScroll: true }); } catch (_) {}
-      }
+      /* v227 — '더 알아보기'는 마이 맨 아래로 이동: 마이에서 더 알아보기를 열고 '이렇게 시작해요'로 이동한다 */
+      ctx.state._myMoreOpen227 = 'more';
+      ctx.state._myMoreScroll227 = 1;
+      ctx.go('my', { anchor: 'homeSteps220' });
     } else {
       ctx.state.find = { ...ctx.state.find, cond: '근골격계·수술 후', q: '', favOnly: false, showAll: false };
       ctx.go('find');
@@ -432,7 +361,6 @@ function setupHeroCarousel(el, ctx) {
 export function mount(el, ctx) {
   stopHeroCarousel();
   setupHeroCarousel(el, ctx);
-  loadReviews(ctx, false).then((r) => { if (r && r.ok && !r.cached && !r.loading) ctx.rerenderSoon(); });
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;

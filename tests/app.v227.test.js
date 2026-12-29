@@ -181,19 +181,19 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
       tiles.length === 6 && JSON.stringify(tileConds) === JSON.stringify(CONDS.map((c) => c.id)) && JSON.stringify(tileLabels) === JSON.stringify(CONDS.map((c) => c.label)) &&
       tiles.every((t) => t.classList.contains('cat225-tile') && t.getAttribute('aria-label').includes('재활 선생님 보기')) &&
       svgs.length === 6 && svgs.every((s) => s.getAttribute('width') === '26') && /\.cat225-tile svg \{[^}]*stroke-width: 1\.5/.test(V225_CSS), [tileConds, tileLabels]);
-    /* 홈 블록 순서(A안): 히어로 → 타일 → peek → 가격 → 조용한 링크 → 더 알아보기 → FAQ·비교 → 의료기관 아님 → 안내 */
+    /* 홈 블록 순서(v227): 히어로 → 타일 → peek → 가격 → 조용한 링크 → 얇은 고지 1줄 → 안내·사업자 정보 (더 알아보기·FAQ·비교는 마이 맨 아래로 이동) */
     const order = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & 4));
     const heroEl = doc.querySelector('.hello225');
     const catsEl = doc.getElementById('homeCats225');
     const peekEl = doc.querySelector('.peek225');
     const priceEl = doc.getElementById('homePrice220');
     const quietEl = doc.getElementById('homeQuietLinks223');
-    const moreEl = doc.getElementById('homeMoreAll220');
-    const faqEl = doc.getElementById('homeFaqCompare225');
     const noteEl = doc.querySelector('.home-legal-note225');
     const legalEl = doc.getElementById('homeLegal219');
-    ok('D2 홈 A안 블록 순서 — 히어로 → 6타일 → peek → 가격 → 조용한 링크 → 더 알아보기 → FAQ·비교 → 의료기관 아님 → 사업자 정보',
-      order(heroEl, catsEl) && order(catsEl, peekEl) && order(peekEl, priceEl) && order(priceEl, quietEl) && order(quietEl, moreEl) && order(moreEl, faqEl) && order(faqEl, noteEl) && order(noteEl, legalEl));
+    ok('D2 홈 A안 블록 순서(v227) — 히어로 → 6타일 → peek → 가격 → 조용한 링크 → 얇은 고지 1줄 → 안내·사업자 정보 · 홈에 더 알아보기·FAQ·비교 0',
+      order(heroEl, catsEl) && order(catsEl, peekEl) && order(peekEl, priceEl) && order(priceEl, quietEl) && order(quietEl, noteEl) && order(noteEl, legalEl) &&
+      !doc.getElementById('homeMoreAll220') && !doc.getElementById('homeFaqCompare225') && !doc.getElementById('homeMore') && !doc.getElementById('homeFaqCompareWrap225') &&
+      txtOf(doc.querySelector('#homeLegal219 > summary')) === '안내·사업자 정보');
     const cards = [...doc.querySelectorAll('.peek225-card')];
     ok('D3 peek 캐러셀 — 카드 3장(캡션 .peek225-cap role=button) · 카운터 1 / 3 · 카드 1·2 즉시 src(회색 면 0) · 3번째만 placeholder+data-src · sr 버튼 3 · 자동전환 OFF',
       cards.length === 3 && cards.every((c) => c.querySelector('.peek225-cap') && c.querySelector('.peek225-cap').getAttribute('role') === 'button' && c.hasAttribute('data-slide-go')) &&
@@ -212,24 +212,36 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
     const priceTxt = txtOf(doc.querySelector('.price-card'));
     ok('D5 가격 카드 — benefit 줄 삭제 · "가격은 이게 전부예요" · 무료/90,000원/900,000원 3행 · 오픈 전 힌트 "지금 누르면 상담 신청으로 이어져요" · VAT·이동비 문구',
       !doc.querySelector('.price-benefit222') && priceTxt.includes('가격은 이게 전부예요') && priceTxt.includes('무료') && priceTxt.includes('90,000원') && priceTxt.includes('900,000원') &&
-      priceTxt.includes('지금 누르면 상담 신청으로 이어져요') && priceTxt.includes('이동비·주차비 없음') && doc.querySelectorAll('.price-row').length === 3, priceTxt.slice(0, 160));
+      priceTxt.includes('지금 누르면 상담 신청으로 이어져요') && priceTxt.includes('이동비·주차비 없음') && doc.querySelectorAll('.price-row').length === 3);
+    ok('D5b 가격표 줄바꿈 수정 — "회당 90,000원" 전용 nowrap span(.nw227) · 숫자 중간 줄바꿈 금지 CSS',
+      txtOf(doc.querySelector('.price-row[data-plan="pack"] .nw227')) === '회당 90,000원' && /\.price-row \.l span\.nw227 \{[^}]*white-space: nowrap/.test(V227_CSS) && /\.home-legal-strip227/.test(V227_CSS), txtOf(doc.querySelector('.price-row[data-plan="pack"] .l')));
     ok('D6 홈 "무료 평가" 부분일치 요소 ≤ 2 (히어로 칩 1 + 그 외 ≤1) · "첫 결제 시 40분 무료 평가 쿠폰" 요소 ≤ 2',
       [...doc.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && /무료 평가/.test(txtOf(e))).length <= 2 &&
       [...doc.querySelectorAll('#screen .screen *')].filter((e) => e.children.length === 0 && /첫 결제 시 40분 무료 평가 쿠폰/.test(txtOf(e))).length <= 2);
-    ok('D7 더 알아보기 — 자가 측정·이용 과정·후기만(부제 "자가 측정 · 이용 과정 · 후기") · FAQ·병원 비교는 최상위 details(더 알아보기 바깥) · 후기 빈 상태 정직 카피',
-      doc.getElementById('homeMoreAll220').querySelector('#homeTools220') && doc.getElementById('homeMoreAll220').querySelector('#homeSteps220') && doc.getElementById('homeMoreAll220').querySelector('#homeReviews') &&
-      !doc.getElementById('homeMoreAll220').querySelector('#homeFaqCompare225') && txtOf(doc.querySelector('#homeMoreAll220 > summary')).includes('자가 측정 · 이용 과정 · 후기') &&
-      txtOf(doc.querySelector('#homeReviews')).includes('아직 후기가 없어요') && txtOf(doc.querySelector('#homeReviews')).includes('가짜 후기는 넣지 않아요.'));
-    const faqDet = doc.getElementById('homeFaqCompare225');
-    ok('D8 FAQ·비교 최상위 — #homeFaqCompare225 밖 #homeMoreAll220 · summary 1탭으로 FAQ 질문 6개+비교표 보임 · 질문 1개 클릭=답',
-      faqDet && faqDet.tagName === 'DETAILS' && !faqDet.closest('#homeMoreAll220') && faqDet.open === false &&
+    /* v227 — 더 알아보기·FAQ·병원 비교는 마이 페이지 맨 아래로 이동(기존 ID·details 접기 유지) */
+    const myOpen = openIndex('#/my');
+    const mdoc = myOpen.doc;
+    await until(() => mdoc.getElementById('homeMoreAll220'), 3000);
+    const mMore = mdoc.getElementById('homeMoreAll220');
+    const mFaq = mdoc.getElementById('homeFaqCompare225');
+    const mLegal = mdoc.querySelector('.legal');
+    ok('D7 (마이 맨 아래) 더 알아보기 — 자가 측정·이용 과정·후기 · 기본 닫힘 · 후기 빈 상태 정직 카피 · legal 뒤 마지막 블록(#myMore227)',
+      !!mMore && !!mMore.closest('#myMore227') && !!mMore.querySelector('#homeTools220') && !!mMore.querySelector('#homeSteps220') && !!mMore.querySelector('#homeReviews') &&
+      !mMore.querySelector('#homeFaqCompare225') && txtOf(mdoc.querySelector('#homeMoreAll220 > summary')).includes('자가 측정 · 이용 과정 · 후기') &&
+      mMore.open === false && txtOf(mdoc.querySelector('#homeReviews')).includes('아직 후기가 없어요') && txtOf(mdoc.querySelector('#homeReviews')).includes('가짜 후기는 넣지 않아요.') &&
+      !!(mLegal && (mLegal.compareDocumentPosition(mMore) & 4)) && mdoc.querySelector('#screen .screen .pad').lastElementChild.id === 'myMore227',
+      [!!mMore, mMore ? mMore.open : null]);
+    const faqDet = mFaq;
+    ok('D8 (마이) FAQ·비교 최상위 — #homeFaqCompare225 밖 #homeMoreAll220 · summary 1탭으로 FAQ 질문 6개+비교표 보임 · 질문 1개 클릭=답',
+      !!faqDet && faqDet.tagName === 'DETAILS' && !faqDet.closest('#homeMoreAll220') && faqDet.open === false && !!faqDet.closest('#myMore227') &&
       faqDet.querySelectorAll('#homeFaqMore214 details').length === 6 && faqDet.querySelectorAll('#homeCompare214 .cmp-row').length >= 5 &&
       (() => { const q1 = faqDet.querySelector('#homeFaqMore214 details'); q1.open = true; return q1.querySelector('.faq-a') && q1.querySelector('.faq-a').textContent.length > 10; })());
     ok('D9 의료기관 아님 상시 노출 — .home-legal-note225가 details 밖에서 보임 · 12px --cap',
       noteEl && !noteEl.closest('details') && noteEl.textContent.includes('똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.') && /\.home-legal-note225 \{[^}]*font-size: var\(--fs-12\)/.test(V225_CSS));
-    ok('D10 게스트 로그인 배너 — 한 줄 스트립(요금 아래) · 더 알아보기 기본 닫힘 · 접힘 5종(더 알아보기·FAQ·가격규칙·사업자)',
+    ok('D10 게스트 로그인 배너 — 한 줄 스트립(요금 아래) · 홈 접힘 2종(가격규칙·사업자) · 마이 맨 아래 더 알아보기·FAQ 기본 닫힘',
       !!doc.getElementById('homeLoginBanner') && doc.getElementById('homeLoginBanner').classList.contains('login-strip225') && !!doc.querySelector('.login-strip-btn225') &&
-      ['homeMoreAll220', 'homeFaqCompare225', 'homePriceRules219', 'homeLegal219'].every((id) => doc.getElementById(id) && doc.getElementById(id).open === false));
+      ['homePriceRules219', 'homeLegal219'].every((id) => doc.getElementById(id) && doc.getElementById(id).open === false) &&
+      ['homeMoreAll220', 'homeFaqCompare225'].every((id) => mdoc.getElementById(id) && mdoc.getElementById(id).open === false));
     ok('D11 "3초면 OK" 0 · 게이트 H1 "집에서 하는 재활, 선생님이 찾아옵니다" · 한 줄 상태형 · 로그인 없이 둘러보기 승격(44px CSS) · 보조 링크 2개',
       !TPL3.includes('3초면 OK') && TPL3.includes('집에서 하는 재활,<br>선생님이 찾아옵니다') && TPL3.includes('일산동구·파주 · 집으로 오는 재활 · 면허 확인 후 활동') &&
       /class="gate-browse225"[^>]*data-gate="browse"/.test(TPL3) && TPL3.includes('로그인 없이 둘러보기') && TPL3.includes('선생님 로그인') && TPL3.includes('선생님 지원') &&
@@ -252,7 +264,7 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
     await sleep(220);
     doc.querySelector('.peek225-card[data-slide-go="1"]').click();
     await sleep(120);
-    ok('E2 슬라이드 1 탭 → 더 알아보기 열림 + "이렇게 시작해요"로 초점 이동', doc.getElementById('homeMoreAll220').open === true);
+    ok('E2 슬라이드 1 탭 → #/my 이동 · 마이 맨 아래 더 알아보기 열림(이렇게 시작해요 · #homeSteps220)', window.location.hash === '#/my' && !!doc.getElementById('homeMoreAll220') && doc.getElementById('homeMoreAll220').open === true && !!doc.getElementById('homeSteps220'));
   }
   {
     const { window, doc } = openIndex('#/home');
@@ -596,13 +608,18 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
     const conds = ['뇌졸중·신경계', '근골격계·수술 후', '노인·보행 재활', '작업치료·일상생활', '언어·연하치료', '소아 재활'];
     const tileBtns = [...doc.querySelectorAll('#homeCats225 button')];
     ok('게이트③ home — #homeCats225 button == 6 && 각 data-cond ∈ CONDS.id', tileBtns.length === 6 && tileBtns.every((b) => conds.includes(b.dataset.cond)));
-    /* ④ */
-    const fc = doc.getElementById('homeFaqCompare225');
-    fc.open = true;
-    const faqVisible = fc.querySelectorAll('#homeFaqMore214 details').length === 6 && fc.querySelectorAll('#homeCompare214 .cmp-row').length >= 5;
-    const qone = fc.querySelector('#homeFaqMore214 details');
-    qone.open = true;
-    ok('게이트④ home — #homeFaqCompare225가 #homeMoreAll220 바깥(직계) · 열면 FAQ 6개+비교표 · 질문 1개 클릭=답', !fc.closest('#homeMoreAll220') && faqVisible && !!qone.querySelector('.faq-a') && qone.querySelector('.faq-a').textContent.length > 10);
+    /* ④ v227 — FAQ·비교는 마이 맨 아래로 이동 */
+    {
+      const { doc: mdoc2, errs: merrs2 } = openIndex('#/my');
+      await until(() => mdoc2.getElementById('homeFaqCompare225'), 3000);
+      const fc = mdoc2.getElementById('homeFaqCompare225');
+      fc.open = true;
+      const faqVisible = fc.querySelectorAll('#homeFaqMore214 details').length === 6 && fc.querySelectorAll('#homeCompare214 .cmp-row').length >= 5;
+      const qone = fc.querySelector('#homeFaqMore214 details');
+      qone.open = true;
+      ok('게이트④ my — #homeFaqCompare225가 #homeMoreAll220 바깥(직계) · 열면 FAQ 6개+비교표 · 질문 1개 클릭=답', !fc.closest('#homeMoreAll220') && faqVisible && !!qone.querySelector('.faq-a') && qone.querySelector('.faq-a').textContent.length > 10);
+      ok('게이트④ my 콘솔 오류 0', (merrs2 || []).length === 0, (merrs2 || []).slice(0, 2));
+    }
     /* ⑤ */
     const note = doc.querySelector('.home-legal-note225');
     ok('게이트⑤ home — .home-legal-note225 열지 않고 보임(details 밖) · 12px', !!note && !note.closest('details') && /\.home-legal-note225 \{[^}]*font-size: var\(--fs-12\)/.test(V225_CSS));
