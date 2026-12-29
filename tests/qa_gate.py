@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v227 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v228 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
 v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물과 맞지 않으므로 CI 게이트에서 뺐다.
 (레거시 스크립트·스위트 파일은 기록용으로 저장소에 그대로 둔다.)
 
-v227 CI 게이트 단계:
+v228 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v227.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v226 회귀 + v227(채팅 탭 맨 아래 똑똑쌤 AI 도우미 카드·AI 배지·대화형 방·빠른 질문 칩 5·클라이언트 즉시 응답·의학 가드·상담팀 원탭 연결)
-  verify    v3_verify_v227.py — Playwright(Chromium): v226 회귀(홈·찾기·상세·관리 달력·채팅 탭·상담팀 방) + v227 AI 도우미(리스트 카드·AI 방·비용 응답·의학 가드 119·상담팀 연결) + AA ≥4.5 + 콘솔 오류 0
+  jsdom     app.v228.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v227 회귀 + v228(1단계 P0·안전 핫픽스: AI 입력창 fixed·의학 가드·S0 안내·PT 아바타·키보드 폼·대표님 0·상담 직행/gofaq)
+  verify    v3_verify_v228.py — Playwright(Chromium): v227 회귀(홈·찾기·상세·관리 달력·채팅 탭·상담팀 방·AI 도우미) + v228(1단계 P0·안전 핫픽스 실측: AI 입력창 fixed·PT 아바타·키보드 390×480 이름칸·S0 홈/찾기/검색·대표님 0·상담 직행/gofaq) + AA ≥4.5 + 콘솔 오류 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
   python3 tests/qa_gate.py --only build     # 빌드만
-  python3 tests/qa_gate.py --only jsdom     # jsdom(v225)만
+  python3 tests/qa_gate.py --only jsdom     # jsdom(v228)만
   python3 tests/qa_gate.py --only verify    # 브라우저 검증만
   python3 tests/qa_gate.py --list           # 단계 목록
 """
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v227"
-JSDOM_SUITES = ["app.v227.test.js"]
-VERIFY_SCRIPT = "v3_verify_v227.py"
+EXPECTED_VERSION = "v228"
+JSDOM_SUITES = ["app.v228.test.js"]
+VERIFY_SCRIPT = "v3_verify_v228.py"
 
 steps_order = ["build", "jsdom", "verify"]
 

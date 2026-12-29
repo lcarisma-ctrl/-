@@ -1,0 +1,46 @@
+/* ==========================================================================
+   똑똑쌤 v228 — 1단계 P0·안전 핫픽스
+   (진단 D-01·D-02 · UX-01·UX-02·UX-04·UX-06·UX-08·UX-15 · ENG-09·ENG-10)
+   · AI 도우미 대화방 입력창: sticky 제거 → .fixed-layer(탭바 위 고정) + 리스트 하단 여백
+   · 예약 '담당 선생님' 아바타 PT 잘림 수정(screens.css `.teacher-mini .body > span`와 세트)
+   · 상담 폼 키보드(뷰포트 축소) 시 입력칸 스크롤 여백
+   · S0(승인 선생님 0명) 정직한 상태 1줄 + 상담 전환 동선
+   ========================================================================== */
+
+/* 1) D-01 / UX-15 — AI 도우미 방 입력창: .fixed-layer 안에서 탭바 위 고정 ------------------ */
+.ai-fixed228 {
+  --ai-tabbar-h228: 67px;
+  /* 탭바 위로 띄운다 — 래퍼가 탭바(z-index 40)를 덮지 않게 전체를 탭바 높이만큼 위로 옮긴다 */
+  transform: translateY(calc(-1 * var(--ai-tabbar-h228)));
+  padding: 10px var(--pad) 10px;
+  background: linear-gradient(180deg, rgba(247, 248, 250, 0) 0%, var(--app-bg) 22%, var(--app-bg) 100%);
+}
+.ai-fixed228 .ai-compose227 {
+  position: static;
+  bottom: auto;
+  z-index: auto;
+  margin: 0;
+  background: var(--gray-0);
+}
+/* 하단 리스트 여백 — 마지막 메시지·빠른 질문·상담팀 CTA가 입력창에 가리지 않게
+   (채팅 탭 .screen padding-bottom 100 + .app__scroll padding-bottom 104 = 204px > 고정 입력창 145px) */
+.airoom227 { padding-bottom: 0; }
+html[data-font-scale="lg"] .airoom227 { padding-bottom: 0; }
+
+/* 2) UX-02 — 상담 폼 키보드 열림(390×480) 시 입력칸이 탭바에 가리지 않게 스크롤 여백 ------- */
+.app[data-screen="consult"] .app__scroll {
+  scroll-padding-bottom: calc(160px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+.screen[data-screen="consult"] #inqFormWrap .field { scroll-margin-bottom: 150px; }
+
+/* 3) UX-01 — S0(승인 선생님 0명) 홈 상태 1줄 + 상담 신청 동선 ------------------------------ */
+.s0-strip228 {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  margin: 12px 0 0; padding: 10px 14px; text-align: left;
+  background: var(--blue-soft); border: 1px solid var(--brand-tint-2); border-radius: var(--r-md);
+}
+.s0-strip228 .s0-t228 { flex: 1; min-width: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--sub); word-break: keep-all; }
+.s0-strip228 .s0-t228 b { color: var(--ink); font-weight: var(--fw-sb); }
+.s0-strip228 .s0-go228 { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); white-space: nowrap; }
+.s0-strip228:active { background: var(--blue-bg); }
+.s0-strip228:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }

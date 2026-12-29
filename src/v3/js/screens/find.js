@@ -158,18 +158,12 @@ function resultParts(ctx) {
 
   if (isS0) {
     if (!list.length) {
-      const zeroSugg = qTrim ? zeroSuggestions(qTrim) : [];
-      const zeroBlock = qTrim
-        ? `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어">`
-          + '<span class="zs-label">이렇게 검색해 보세요</span>'
-          + `<div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
-          + '</div>'
-        : '';
       if (qTrim) {
-        listHTML = `<div class="empty-box"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>검색어를 바꾸거나 분야를 '전체'로 넓혀 보세요.</p>`
-          + zeroBlock
-          + '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 지우기</button>'
-          + '<button class="btn soft" type="button" data-act="resetall">전체 선생님 보기</button>'
+        /* v228 — UX-01: S0 검색 0건은 사용자 탓("검색어를 바꿔 보세요") 대신 아직 합류 선생님이 없음을 정직하게 안내하고 상담·소식 받기로 연결 */
+        listHTML = `<div class="empty-box" id="findS0SearchEmpty228"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>지금은 합류 선생님 확인 중이라 검색 결과를 보여드릴 수 없어요. 선생님이 등록되면 찾기 탭에 바로 보여 드려요.</p>`
+          + '<button class="btn" type="button" data-act="notify-supply" style="margin-bottom:8px">지역·분야 소식 받기</button>'
+          + '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 신청하기</button>'
+          + '<button class="btn line" type="button" data-act="clearq">검색어 지우기</button>'
           + '</div>';
       } else {
         /* 분야 빈 상태 — 예시도 없는 분야(언어·연하·소아 재활): 수요 포착(지역·분야 알림 신청) */
@@ -179,10 +173,13 @@ function resultParts(ctx) {
           + '</div>';
       }
     } else {
-      /* S0 정직 카드 + 예시 헤더 + 예시 카드(전체 2장 / 분야 1장) — 하트 없음, '심사' 문구 0 */
+      /* S0 정직 카드 + 예시 헤더 + 예시 카드(전체 2장 / 분야 1장) — 하트 없음, '심사' 문구 0
+         v228 — 상태 1줄 + 상담 신청 동선 추가 */
       const honest = `<section class="find-honest225" id="findHonest225" aria-label="선생님 합류 안내">`
         + '<h3>확인된 선생님이 아직 없어요</h3>'
+        + '<p class="find-honest-s0-228" id="findS0Line228">지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요.</p>'
         + '<button class="btn" type="button" data-act="notify-supply">지역·분야 소식 받기</button>'
+        + '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>'
         + '</section>';
       const exHead = '<p class="find-example-head225" id="findExampleHead225">예시 프로필(실제 선생님 아님)</p>';
       listHTML = honest + exHead + `<div class="flist223" id="teacherList">${list.map((p) => card(p, ctx)).join('')}</div>`;
@@ -434,7 +431,12 @@ export function mount(el, ctx) {
           state: st,
         });
       } else if (a === 'teacherApply') ctx.sheets.openApply(ctx);
-      else if (a === 'toconsult') ctx.go('consult');
+      else if (a === 'toconsult') {
+        /* v228 — UX-04: '상담으로 먼저 문의하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
+        ctx.state._consultKeepForm = true;
+        ctx.go('consult', { anchor: 'inquiry' });
+      }
       else if (a === 'tconsult') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;

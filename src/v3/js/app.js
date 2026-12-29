@@ -549,6 +549,8 @@ function render() {
   const { name, param, sub } = parseHash();
   /* v227 — 마이 맨 아래 '더 알아보기' 열림 상태는 마이를 벗어나면 초기화한다 */
   if (name !== 'my' && state._myMoreOpen227) state._myMoreOpen227 = '';
+  /* v228 — gofaq로 연 채팅 탭 FAQ 열림 상태는 채팅 탭을 벗어나면 초기화한다 */
+  if (name !== 'consult' && state._consultFaqOpen228) state._consultFaqOpen228 = false;
   const mod = SCREENS[name];
   currentName = name;
   /* v182 — 기록 딥링크: #/records/logs · #/records/schedule · #/records?tab=logs 로 들어오면 그 세그먼트를 연다 */
@@ -979,7 +981,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v227',
+  version: 'v228',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

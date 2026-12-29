@@ -558,7 +558,7 @@ export function openBiz(ctx) {
     + `<div class="row"><span class="k">사업장 주소</span><span class="v">${b.addr}</span></div>`
     + `<div class="row"><span class="k">문의 방식</span><span class="v">카카오 채널 · 상담 신청</span></div>`
     + `<div class="row"><span class="k">고객센터</span><span class="v"><a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></span></div>`
-    + `<div class="row"><span class="k">전화 안내</span><span class="v">문의 확인 후 대표님이 전화</span></div>`
+    + `<div class="row"><span class="k">전화 안내</span><span class="v">문의 확인 후 똑똑쌤 상담팀이 전화</span></div>`
     + '</div>'
     + `<p class="sheet-lead" style="margin-top:16px">${BRAND.name}은 의료기관이 아니며, 진단·치료를 대신하지 않습니다. ${BRAND.disclaimer}</p>`);
 }
@@ -1619,10 +1619,10 @@ export function openReceipt(ctx, b) {
 export function openRefund(ctx, b) {
   const plan = ctx.plan(b.planId);
   const h = hoursUntil(b);
-  const policy = h === null ? '방문 일정이 확인되지 않아 대표님이 함께 확인해요.'
+  const policy = h === null ? '방문 일정이 확인되지 않아 똑똑쌤 상담팀이 함께 확인해요.'
     : h >= 24 ? '방문 24시간 전까지로 100% 환불 대상이에요.'
       : h > 0 ? '방문 24시간 이내 취소로 이용권 1회 차감 후 환불돼요.'
-        : '방문 이후에는 환불이 어려워요. 대표님이 함께 확인해요.';
+        : '방문 이후에는 환불이 어려워요. 똑똑쌤 상담팀이 함께 확인해요.';
   openSheet('환불 신청',
     `<div class="card rows" style="margin-bottom:12px"><div class="row"><span class="k">상품</span><span class="v">${plan.name}</span></div>`
     + `<div class="row"><span class="k">결제 금액</span><span class="v">${won(Number(b.amount) || 0)}원</span></div>`
@@ -1632,7 +1632,7 @@ export function openRefund(ctx, b) {
     /* v173 — 환불 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="rfAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>환불 처리·연락을 위한 개인정보 수집·이용에 동의해요<small>이름·휴대폰 번호를 환불 확인과 연락에만 사용해요</small></span></button>'
     + '<button class="btn" type="button" id="rfSubmit">환불 신청 보내기</button>'
-    + '<p class="notice" style="margin-top:12px">신청을 보내면 대표님이 확인한 뒤 남겨주신 번호로 연락드려요. 카드 환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>');
+    + '<p class="notice" style="margin-top:12px">신청을 보내면 똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 연락드려요. 카드 환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>');
   let rfAgreed = false;
   bodyEl.querySelector('#rfAgree').addEventListener('click', () => { rfAgreed = !rfAgreed; bodyEl.querySelector('#rfAgree').setAttribute('aria-pressed', String(rfAgreed)); });
   bodyEl.querySelector('#rfSubmit').addEventListener('click', () => {
@@ -1666,7 +1666,7 @@ export function openRefund(ctx, b) {
       openSheet('환불 신청 완료',
         `<div class="inq-done"><div class="mark">${icon('check-lg', { size: 30, stroke: 2.6 })}</div>`
         + '<h3>환불 신청을 보냈어요</h3>'
-        + `<p>${plan.name} · ${won(Number(b.amount) || 0)}원<br>대표님이 확인한 뒤 남겨주신 번호로 연락드려요.${b.refundId ? `<br>문의 번호 ${b.refundId}` : ''}</p>`
+        + `<p>${plan.name} · ${won(Number(b.amount) || 0)}원<br>똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 연락드려요.${b.refundId ? `<br>문의 번호 ${b.refundId}` : ''}</p>`
         + '<button class="btn soft" type="button" id="rfDone">확인</button></div>');
       bodyEl.querySelector('#rfDone').addEventListener('click', () => { closeSheet(); ctx.rerender(); });
     }).catch((err) => {
@@ -1940,7 +1940,7 @@ export function openCoupons(ctx) {
       + '<div class="field" id="fCoupon"><label for="couponCode">쿠폰 코드</label><input id="couponCode" type="text" maxlength="20" autocomplete="off" placeholder="쿠폰 코드 입력" value=""><p class="err">코드를 확인해 주세요</p></div>'
       + '<button class="btn" type="button" id="couponRegister">코드 등록하기</button>'
       + `<p class="menu-head" style="margin:18px 4px 8px">보유 쿠폰 ${list.filter((c) => !c.used).length}장</p>${cards}`
-      + '<p class="notice" style="margin-top:8px">쿠폰은 1회용이에요. 카드 결제는 정가로 결제되고, 쿠폰 할인은 대표님 확인 후 카드 취소(환불)로 적용해 드려요.</p>');
+      + '<p class="notice" style="margin-top:8px">쿠폰은 1회용이에요. 카드 결제는 정가로 결제되고, 쿠폰 할인은 똑똑쌤 상담팀 확인 후 카드 취소(환불)로 적용해 드려요.</p>');
     const rb = bodyEl.querySelector('#couponRegister');
     if (rb) rb.addEventListener('click', () => {
       const inp = bodyEl.querySelector('#couponCode'); const code = String((inp && inp.value) || '').trim().toUpperCase();
@@ -1993,7 +1993,7 @@ export function openNotifPreview(ctx) {
       + `<p style="margin:6px 0 0;font-size:.86rem;font-weight:700;color:var(--navy)">${escHtml(t.title)}</p>`
       + `<p style="margin:4px 0 0;font-size:.84rem;color:var(--sub);line-height:1.6">${escHtml(t.body)}</p>`
       + `<button class="btn soft sm" type="button" data-notif-copy="${t.id}" style="margin-top:9px">문구 복사</button></div>`).join('')
-    + '<p class="notice">예약·확정 안내 문자는 대표님이 발송 설정을 켜면 이 문구로 나가요.</p>');
+    + '<p class="notice">예약·확정 안내 문자는 똑똑쌤 상담팀이 발송 설정을 켜면 이 문구로 나가요.</p>');
   bodyEl.querySelectorAll('[data-notif-copy]').forEach((el) => el.addEventListener('click', () => {
     const t = T.find((x) => x.id === el.dataset.notifCopy); if (!t) return;
     const text = `${t.title}\n${t.body}`;
@@ -2008,7 +2008,7 @@ export function openCallback(ctx) {
   /* v180 — 게스트에게는 이전 계정의 전화 예약 요청 목록을 보여주지 않는다 */
   const list = u.loggedIn ? (ctx.state.callbacks || (ctx.state.callbacks = [])) : [];
   openSheet('전화로 답변받기',
-    '<p class="sheet-lead">전화 상담은 운영하지 않고, 통화가 필요하면 번호를 남겨 주세요. 대표님이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 대표님 문의함으로 전달돼요.</p>'
+    '<p class="sheet-lead">전화 상담은 운영하지 않고, 통화가 필요하면 번호를 남겨 주세요. 똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 직접 전화드려요. 남긴 내용은 똑똑쌤 상담팀 문의함으로 전달돼요.</p>'
     + `<div class="field"><label for="cbName">이름</label><input id="cbName" type="text" maxlength="20" value="${escHtml(u.name || '')}" placeholder="예) 홍길동"></div>`
     + `<div class="field"><label for="cbPhone">휴대폰 번호</label><input id="cbPhone" type="tel" inputmode="numeric" value="${u.loggedIn ? fmtPhone(u.phone) : ''}" placeholder="010-0000-0000"></div>`
     + `<div class="field"><label for="cbTime">통화 희망 시간</label><select id="cbTime">${INQ_TIMES.map((t) => `<option>${t}</option>`).join('')}</select></div>`

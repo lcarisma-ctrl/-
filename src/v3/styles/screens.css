@@ -242,7 +242,8 @@ html[data-font-scale="lg"] .hello h1{font-size:30px}
 .teacher-mini img{width:56px;height:68px;border-radius:14px;object-fit:cover;object-position:center 14%;flex:none}
 .teacher-mini .body{flex:1;min-width:0}
 .teacher-mini b{display:block;font-size:1.0312rem;color:var(--navy);margin-bottom:3px}
-.teacher-mini span{display:block;font-size:var(--fs-13);color:var(--sub);line-height:1.55;word-break:keep-all}
+/* v228 — D-02: 자식 span 전체 → .body 직계 span만(아바타 .m223 inline-flex 18px 보존) */
+.teacher-mini .body > span{display:block;font-size:var(--fs-13);color:var(--sub);line-height:1.55;word-break:keep-all}
 .teacher-mini .chg{flex:none;font-size:0.8438rem;font-weight:700;color:var(--blue-d);padding:10px 4px;min-height:44px}
 .plan{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:17px 16px;
   border:1.5px solid var(--line);border-radius:17px;margin-bottom:9px;background:var(--gray-0);transition:all .16s}

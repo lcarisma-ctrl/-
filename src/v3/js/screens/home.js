@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, realPartners } from '../data.js';
+import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, SUPPLY_STATE, realPartners } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
@@ -118,6 +118,14 @@ export function html(ctx) {
     </div>
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
+
+  <!-- v228 — UX-01: S0(승인 선생님 0명)일 때만 정직한 상태 1줄 + 상담 신청 동선(선생님 선택 중심·보험 가입 예정 표기는 유지) -->
+  ${state === SUPPLY_STATE.S0 ? `<div class="pad">
+    <button class="s0-strip228" id="homeS0Strip228" type="button" data-act="consult" data-plan="eval" aria-label="지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요 · 상담 신청하기">
+      <span class="s0-t228">지금은 합류 선생님 확인 중이라 <b>상담 신청·소식 받기</b>만 열려 있어요</span>
+      <span class="s0-go228">상담 신청하기 ${icon('chev-right', { size: 15, stroke: 2.2 })}</span>
+    </button>
+  </div>` : ''}
 
   <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
   <div class="pad">
@@ -380,7 +388,7 @@ export function mount(el, ctx) {
       ctx.save();
       ctx.go('find');
     }
-    else if (act === 'gofaq') ctx.go('consult', { anchor: 'faq' });
+    else if (act === 'gofaq') { ctx.state._consultFaqOpen228 = true; ctx.go('consult', { anchor: 'faq' }); }
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'tool') {

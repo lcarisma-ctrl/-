@@ -152,11 +152,11 @@ function sumRowsHTML(plan, coupon) {
   return `<div class="sum-row"><span>${plan.name}</span><b>${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>`
     + (plan.id === 'pack' ? `<div class="sum-row"><span>10회 완주 포인트 <small style="font-weight:600;color:var(--sub)">결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b style="color:var(--blue-d)">+${won(BRAND.reward)}P</b></div>` : '')
     + (plan.isPass ? '<div class="sum-row"><span>이용권 차감</span><b style="color:var(--blue-d)">1회</b></div>' : '')
-    + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (대표님 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
+    + (cp ? `<div class="sum-row"><span>${cpTitle} 할인 (똑똑쌤 상담팀 확인 후 카드 취소·환불)</span><b style="color:var(--blue-d)">-${won(cpAmt)}원</b></div>` : '')
     + (plan.price === 0 ? `<div class="sum-row"><span>${plan.isPass ? '결제 없음' : '첫 방문 평가 혜택'}</span><b style="color:var(--coral-ink)">무료</b></div>` : '')
     + `<div class="sum-row total"><span>카드 결제 금액</span><b>${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>`
     + (cp ? `<div class="sum-row" data-final-pay><span>쿠폰 반영 최종 부담</span><b>${won(finalPay)}원</b></div>` : '')
-    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 대표님 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
+    + (cp ? `<p class="mini-note">카드 결제는 정가 ${won(payNow)}원으로 이뤄지고, 쿠폰 할인 ${won(cpAmt)}원은 똑똑쌤 상담팀 확인 후 카드 취소(환불)로 적용돼요. 실제 부담은 ${won(finalPay)}원이에요.</p>` : '')
     + (plan.price > 0 ? `<div class="sum-valid212" id="sumValid212">`
       + `<div class="sum-row"><span>이용권 만료일 <small>결제일 + 90일</small></span><b>${vd212.passLabel}</b></div>`
       + (plan.id === 'pack' ? `<div class="sum-row"><span>포인트 만료 <small>적립일 + 12개월</small></span><b>${vd212.pointLabel}</b></div>` : '')

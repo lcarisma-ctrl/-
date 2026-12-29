@@ -30,6 +30,17 @@ function aiBubble227(m) {
     + '</div></div>';
 }
 
+/* v228 — D-01: AI 방 입력창은 ctx.setFixed 로 .fixed-layer(탭바 위)에 고정한다 */
+function aiCompose228Html() {
+  return `
+    <div class="ai-fixed228">
+      <div class="ai-compose227" id="aiCompose227">
+        <input id="aiInput227" type="text" placeholder="궁금한 점을 입력해 주세요" aria-label="질문 입력" autocomplete="off" maxlength="200">
+        <button class="send ai-send227" type="button" data-act="aiSend" id="aiSend227" aria-label="보내기" disabled>${icon('send', { size: 21, stroke: 2 })}</button>
+      </div>
+    </div>`;
+}
+
 const fmtPhone = (raw) => {
   const d = digits(raw).slice(0, 11);
   if (d.length > 7) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
@@ -179,7 +190,7 @@ export function html(ctx) {
     <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
-        <p>${ctxLine}${ctxTail} 답변은 카카오 또는 대표님 전화로 드립니다.</p>
+        <p>${ctxLine}${ctxTail} 답변은 카카오 또는 똑똑쌤 상담팀 전화로 드립니다.</p>
         <div class="inq-ctx-acts">
           ${ctxFillShown ? `<button type="button" id="inqCtxFill" data-act="ctx-fill">문구 넣기</button>` : ''}
           <button type="button" data-act="clear-teacher" aria-label="고른 상담 항목 빼기">선택 취소</button>
@@ -218,12 +229,12 @@ export function html(ctx) {
       <button class="agree" type="button" id="inqAgree" aria-pressed="${c.agree}" style="margin-bottom:14px">
         <span class="check">${icon('check', { size: 13, stroke: 3 })}</span>
         <span><span class="req" aria-hidden="true">*</span> 상담을 위한 개인정보 수집에 동의해요
-          <small>이름·휴대폰 번호는 문의 확인과 대표님 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
+          <small>이름·휴대폰 번호는 문의 확인과 똑똑쌤 상담팀 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
       <p class="inq-pre209" id="inqPre209">제출 전에는 전송되지 않아요</p>
       <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">상담 신청하기</button>
       <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 번호를 입력하면 신청할 수 있어요.</p>
-      <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 대표님이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
+      <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
 
   const done = `
@@ -231,7 +242,7 @@ export function html(ctx) {
       <div class="inq-done">
         <div class="mark">${icon('check-lg', { size: 30, stroke: 2.6 })}</div>
         <h3>문의를 남겼어요</h3>
-        <p>${escA(c.type)}${teacher ? ` · ${escA(teacher.name)} 관련` : ''} 문의예요.<br>대표님이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${escA(c.lastId)}` : ''}</p>
+        <p>${escA(c.type)}${teacher ? ` · ${escA(teacher.name)} 관련` : ''} 문의예요.<br>똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 직접 전화드리고, 간단한 내용은 카카오로 답해 드립니다.${c.lastId ? `<br>문의 번호 ${escA(c.lastId)}` : ''}</p>
         <a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19, stroke: 2 })}카카오로 바로 문의하기</a>
         <button class="btn line" type="button" data-act="inqAgain" style="margin-top:9px">문의 내용 수정하기</button>
       </div>
@@ -246,9 +257,11 @@ export function html(ctx) {
   const aiRoom = c.room === 'ai';
   const aiHistory = (Array.isArray(c.aiMsgs) ? c.aiMsgs : []).map(aiBubble227).join('');
 
+  /* v228 — UX-04: gofaq("상담 탭 Q&A 전체 보기")는 채팅 탭 FAQ가 열린 상태로 진입한다 */
+  const faqOpen228 = !!ctx.state._consultFaqOpen228;
   const faqBlock = `
     <div class="sec" id="faq">
-      <details class="faq-all214" id="faqAll214">
+      <details class="faq-all214" id="faqAll214"${faqOpen228 ? ' open' : ''}>
         <summary><span><b>자주 묻는 질문</b><small>${FAQ.length}개 · 검색해서 찾아보세요</small></span><em>펼치기 +</em></summary>
         <label class="search" style="margin-top:10px">${icon('search', { size: 20, stroke: 2 })}
           <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
@@ -289,10 +302,6 @@ export function html(ctx) {
       <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('chat', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
     </div>
     <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
-    <div class="ai-compose227" id="aiCompose227">
-      <input id="aiInput227" type="text" placeholder="궁금한 점을 입력해 주세요" aria-label="질문 입력" autocomplete="off" maxlength="200">
-      <button class="send ai-send227" type="button" data-act="aiSend" id="aiSend227" aria-label="보내기" disabled>${icon('send', { size: 21, stroke: 2 })}</button>
-    </div>
   </div>`;
   }
 
@@ -557,12 +566,58 @@ export function mount(el, ctx) {
     return ok;
   };
 
-  const setRoom227 = (room) => { c.room = room; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} };
+  const setRoom227 = (room) => { c.room = room; ctx.state._consultFaqOpen228 = false; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} };
   /* v227 — AI 도우미 방: 클라이언트 즉시 응답(서버 호출 없음) · 말풍선만 덧붙여 스크롤·입력 포커스 유지 */
   let aiSubmit227 = () => {};
+  /* v228 — D-01: AI 도우미 방 입력창을 선생님 대화방과 같은 setFixed(.fixed-layer) 패턴으로 탭바 위에 고정 */
   if (c.room === 'ai') {
-    const aiInput = el.querySelector('#aiInput227');
-    const aiSendBtn = el.querySelector('#aiSend227');
+    ctx.setFixed(aiCompose228Html());
+    const aiFixedEl = document.getElementById('fixed');
+    const aiWrap = aiFixedEl ? aiFixedEl.querySelector('.ai-fixed228') : null;
+    const tabEl228 = document.getElementById('tabbar');
+    const tabH228 = tabEl228 && tabEl228.getBoundingClientRect ? Math.round(tabEl228.getBoundingClientRect().height) : 0;
+    if (aiWrap && tabH228 > 0) aiWrap.style.setProperty('--ai-tabbar-h228', `${tabH228}px`);
+  }
+  /* v228 — UX-02: 상담 폼 입력칸 포커스·키보드(뷰포트 축소) 시 하단 탭바에 가리지 않게 스크롤 여백 보강 */
+  const ensureInqVisible228 = () => {
+    try {
+      const t = document.activeElement;
+      const sc = document.getElementById('scroll');
+      if (!t || !sc || !t.closest || !t.closest('#inqFormWrap')) return;
+      const fr = t.getBoundingClientRect();
+      const field = t.closest('.field') || t;
+      const r = field.getBoundingClientRect();
+      const b = sc.getBoundingClientRect();
+      const tab = document.getElementById('tabbar');
+      const tb = tab && !tab.hidden ? tab.getBoundingClientRect() : null;
+      const tabTop = (tb && tb.height > 0) ? tb.top : b.bottom;
+      const safeBottom = Math.min(b.bottom, tabTop) - 16;
+      const safeTop = b.top + 68;
+      if (fr.bottom > safeBottom) sc.scrollTop += fr.bottom - safeBottom;
+      else if (r.top < safeTop) sc.scrollTop -= safeTop - r.top;
+    } catch (_) {}
+  };
+  const onInqFocus228 = (e) => {
+    const t = e.target;
+    if (!t || !t.closest || !t.closest('#inqFormWrap')) return;
+    setTimeout(ensureInqVisible228, 60);
+    setTimeout(ensureInqVisible228, 260);
+  };
+  el.addEventListener('focusin', onInqFocus228);
+  const onVpResize228 = () => {
+    const a = document.activeElement;
+    if (a && a.closest && a.closest('#inqFormWrap')) { ensureInqVisible228(); setTimeout(ensureInqVisible228, 140); }
+  };
+  window.addEventListener('resize', onVpResize228);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onVpResize228);
+  ctx.onLeave(() => {
+    window.removeEventListener('resize', onVpResize228);
+    if (window.visualViewport) { try { window.visualViewport.removeEventListener('resize', onVpResize228); } catch (_) {} }
+  });
+  if (c.room === 'ai') {
+    const aiFixed228 = document.getElementById('fixed');
+    const aiInput = aiFixed228 ? aiFixed228.querySelector('#aiInput227') : null;
+    const aiSendBtn = aiFixed228 ? aiFixed228.querySelector('#aiSend227') : null;
     const aiMsgsEl = el.querySelector('#aiMsgs227');
     const syncAi227 = () => { if (aiSendBtn) aiSendBtn.disabled = !(aiInput && aiInput.value.trim()); };
     const scrollAi227 = () => { requestAnimationFrame(() => { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }); };
@@ -586,6 +641,12 @@ export function mount(el, ctx) {
         if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); aiSubmit227(aiInput.value); }
       });
     }
+    if (aiFixed228) {
+      aiFixed228.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-act]');
+        if (b && b.dataset.act === 'aiSend') aiSubmit227(aiInput ? aiInput.value : '');
+      });
+    }
     syncAi227();
   }
 
@@ -599,7 +660,7 @@ export function mount(el, ctx) {
       else if (a === 'openAiRoom') setRoom227('ai');
       else if (a === 'roomBack') setRoom227('');
       else if (a === 'aiAsk') aiSubmit227(b.dataset.q || '');
-      else if (a === 'aiSend') { const aiIn = el.querySelector('#aiInput227'); if (aiIn) aiSubmit227(aiIn.value); }
+      else if (a === 'aiSend') { const aiIn = document.getElementById('aiInput227'); if (aiIn) aiSubmit227(aiIn.value); }
       /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
@@ -792,7 +853,7 @@ export function mount(el, ctx) {
         ctx.state._inqBusy = false;
         c.done = true; c.lastId = (d && d.id) || '';
         ctx.save();
-        ctx.toast('문의를 남겼어요. 대표님이 확인 후 전화드려요');
+        ctx.toast('문의를 남겼어요. 똑똑쌤 상담팀이 확인 후 전화드려요');
         ctx.rerender();
         const t = document.getElementById('inquiry');
         if (t) t.scrollIntoView({ block: 'start' });

@@ -296,10 +296,19 @@ export function mount(host, ctx) {
     else if (a === 'guide') ctx.sheets.openGuide(ctx);
     else if (a === 'safety') ctx.sheets.openSafety(ctx);
     else if (a === 'apply') ctx.sheets.openApply(ctx);
-    else if (a === 'ask') ctx.go('consult', { anchor: 'inquiry' });
+    else if (a === 'ask') {
+      /* v228 — UX-04: 마이의 '상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
+      ctx.state._consultKeepForm = true;
+      ctx.go('consult', { anchor: 'inquiry' });
+    }
     else if (a === 'manage') ctx.sheets.openManage(ctx);
     else if (a === 'tool') { if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx); }
-    else if (a === 'gofaq') ctx.go('consult', { anchor: 'faq' });
+    else if (a === 'gofaq') {
+      /* v228 — UX-04: "상담 탭 Q&A 전체 보기"는 채팅 탭 FAQ가 열린 상태로 진입 */
+      ctx.state._consultFaqOpen228 = true;
+      ctx.go('consult', { anchor: 'faq' });
+    }
   });
 
   /* v227 — 마이 맨 아래로 이동한 '더 알아보기'·'FAQ·비교': 열림 상태 유지 · 후기는 열 때 불러온다 */

@@ -47,10 +47,8 @@
 .ai-team227 .ai-toTeam227 { margin-top: 10px; min-height: 44px; padding: 10px 14px; font-size: var(--fs-15); border-radius: var(--r-btn); }
 .airoom227 .cr-help226 { margin-top: 12px; }
 
-/* 5) 직접 입력 + 전송 (탭바 위 고정) -------------------------------------- */
+/* 5) 직접 입력 + 전송 (v228 — .fixed-layer 안에서 탭바 위 고정: v228.css) ------------------- */
 .ai-compose227 {
-  position: sticky; z-index: 5;
-  bottom: 0;
   display: flex; align-items: center; gap: 8px;
   margin: 14px var(--pad) 0; padding: 6px 6px 6px 16px;
   background: var(--gray-0); border: 1px solid var(--edge225); border-radius: 999px;
