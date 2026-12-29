@@ -39,7 +39,7 @@ MODULES = [
     "js/screens/chat.js",
     "js/app.js",
 ]
-CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css"]
+CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css"]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\s\S]*?)\s+from\s+['\"]([^'\"]+)['\"];?\s*$", re.M)
 EXPORT_DECL_RE = re.compile(r"^export\s+(async\s+function|function|const|let|var|class)\s+([A-Za-z0-9_$]+)", re.M)

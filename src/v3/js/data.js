@@ -82,12 +82,12 @@ export const SELF_MOTION_LABEL = { limited: '제한됨', normal: '보통', easy:
 
 // 분야(상태) 키 정규화 — 저장된 값이 화면 라벨('수술 후 재활')이어도 CONDS id('근골격계·수술 후')로 맞춘다
 export const CONDS = [
-  { id: '뇌졸중·신경계', label: '뇌졸중·신경계', icon: 'brain' },
-  { id: '근골격계·수술 후', label: '수술 후 재활', icon: 'bone' },
-  { id: '노인·보행 재활', label: '보행·낙상 예방', icon: 'walk' },
-  { id: '작업치료·일상생활', label: '일상생활 동작', icon: 'hand' },
-  { id: '언어·연하치료', label: '언어·연하', icon: 'speech' },
-  { id: '소아 재활', label: '소아 재활', icon: 'baby' },
+  { id: '뇌졸중·신경계', label: '뇌졸중·신경계', icon: 'brain', sub: '편측 회복' },
+  { id: '근골격계·수술 후', label: '수술 후 재활', icon: 'bone', sub: '무릎·어깨' },
+  { id: '노인·보행 재활', label: '보행·낙상 예방', icon: 'walk', sub: '걷기·균형' },
+  { id: '작업치료·일상생활', label: '일상생활 동작', icon: 'hand', sub: '손·팔 기능' },
+  { id: '언어·연하치료', label: '언어·연하', icon: 'speech', sub: '말·삼킴' },
+  { id: '소아 재활', label: '소아 재활', icon: 'baby', sub: '성장·발달' },
 ];
 /* v191 — 찾기 '근골격계·정형외과' 묶음 칩: 전문 분야 '근골격계·수술 후' 선생님을 1순위로 모은다 */
 export const ORTHO_COND = '근골격계·정형외과';
@@ -491,7 +491,8 @@ export function supplyState() {
 export const partnerBadgeOf = (p) => {
   if (isPartnerBookable(p)) return '예약 가능';
   if (isPartnerApproved(p)) return '확인 완료 · 예약 준비 중';
-  return '예시';
+  /* v231 — 앰버 '예시 · 합류 전' 배지(수석 디자이너 5인 검수 추천) */
+  return '예시 · 합류 전';
 };
 /* 선생님 카드·상세 공통 신뢰 표기 — v217: 완료형은 면허 확인·보험 가입이 실제로 확인됐을 때만 */
 export const partnerVerifyLabel = (p) => {

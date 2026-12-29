@@ -105,7 +105,7 @@ wrap.addEventListener('keydown', (e) => {
 });
 
 const SHEET_OUT = 240; /* motion.css --m-out 과 같은 값 */
-export function openSheet(title, html, footHtml) {
+export function openSheet(title, html, footHtml, opts) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
   closeSeq++;                                   /* v230 — 이전에 닫던 시트의 마무리 콜백 무효화 */
   if (timer) { clearInterval(timer); timer = null; }
@@ -113,8 +113,11 @@ export function openSheet(title, html, footHtml) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
     pushSheetHistory();
   }
-  /* v225 — 필터 시트 전용 변형(.fs225)은 이전 시트에서 남기지 않는다 */
-  try { wrap.classList.remove('fs225'); const se = wrap.querySelector('.sheet'); if (se) se.classList.remove('fs225'); } catch (_) {}
+  /* v231 — 허브 시트 등에서 닫힘 후 포커스 복귀 대상을 지정할 수 있다 */
+  if (opts && opts.returnFocus) lastFocus = opts.returnFocus;
+  /* v225 — 필터 시트 전용 변형(.fs225)은 이전 시트에서 남기지 않는다 · v231 허브 변형(.hub231)도 정리 */
+  try { wrap.classList.remove('fs225', 'hub231'); const se = wrap.querySelector('.sheet'); if (se) se.classList.remove('fs225'); } catch (_) {}
+  if (opts && opts.enterClass) { try { wrap.classList.add(opts.enterClass); } catch (_) {} }
   titleEl.textContent = title;
   bodyEl.innerHTML = html;
   bodyEl.scrollTop = 0;
@@ -148,8 +151,10 @@ export function closeSheet(instant = false, fromBack = false) {
     try { sheetEl.removeEventListener('transitionend', onEnd); } catch (_) {}
     if (seq !== closeSeq) return;                 /* v230 — 그사이 새 시트가 열렸으면 이전 닫기 마무리는 건너뛴다 */
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-    wrap.classList.remove('on');
+    wrap.classList.remove('on', 'hub231');
     wrap.setAttribute('aria-hidden', 'true');
+    /* v231 — '＋ 시작' 허브가 닫히면 탭 버튼 상태를 원래대로 되돌리고 포커스를 복귀한다 */
+    try { const ts = document.getElementById('tabStart'); if (ts) ts.setAttribute('aria-expanded', 'false'); } catch (_) {}
     refocus();
     releaseSheetHistory(fromBack);
   };
@@ -163,6 +168,55 @@ export function closeSheet(instant = false, fromBack = false) {
 
 dim.addEventListener('click', () => closeSheet());
 closeBtn.addEventListener('click', () => closeSheet());
+
+/* ---------- v231 — 중앙 '＋ 시작' 허브 시트 ----------
+   '무엇을 시작할까요?' + 4퀵액션(44px 원형 소프트블루 아이콘 타일).
+   ① 선생님 찾기 #/find ② 상담 신청하기 #/consult(상담 폼 펼침) ③ 오늘 기록하기 #/records(로그인 전 잠금 유지)
+   ④ 선생님으로 지원하기(지원 시트) + 채팅·상담 대화방 열기(리스트).
+   기존 .sheet-wrap 를 그대로 쓰고 .hub231 변형만 더한다(등장 32px→0 · .3s ease-out · 퇴장은 기존 240ms). */
+export function openStartHub231(ctx) {
+  const items = [
+    { k: 'find', ic: 'search', t: '선생님 찾기', s: '예시 프로필 확인하고 합류 소식 받기' },
+    { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '카카오톡 상담과 전화 상담 요청' },
+    { k: 'records', ic: 'records', t: '오늘 기록하기', s: '통증 점수와 운동, 낙상 자가 체크' },
+    { k: 'apply', ic: 'user-plus', t: '선생님으로 지원하기', s: '면허 확인 후 원하는 대로 활동' },
+  ];
+  openSheet('무엇을 시작할까요?',
+    '<div class="hub-list" id="startHubList">'
+    + items.map((it) => `<button class="hub-item" type="button" data-hub="${it.k}" id="hub-${it.k}">`
+      + `<span class="hub-ic" aria-hidden="true">${icon(it.ic, { size: 22, stroke: 2 })}</span>`
+      + `<span class="hub-tx"><span class="hub-t">${it.t}</span><span class="hub-s">${it.s}</span></span>`
+      + `<span class="hub-chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`).join('')
+    + '</div>'
+    + '<button class="hub231-chatlink" type="button" data-hub="chat" id="hub-chat">채팅·상담 대화방 열기</button>',
+    '', { enterClass: 'hub231', returnFocus: document.getElementById('tabStart') });
+  const tabStart = document.getElementById('tabStart');
+  if (tabStart) tabStart.setAttribute('aria-expanded', 'true');
+  const go = (k) => {
+    /* v231 — 먼저 화면을 바꾸고 즉시 닫는다. closeSheet(true) 뒤에 해시를 바꾸면
+       releaseSheetHistory 의 history.back() 이 뒤늦게 도착해 방금 바꾸는 해시를 되돌린다. */
+    if (k === 'find') { ctx.go('find'); closeSheet(true); }
+    else if (k === 'chat') { ctx.go('consult'); closeSheet(true); }
+    else if (k === 'consult') {
+      /* 기존 상담 딥링크와 같은 동선 — 상담팀 방 + 상담 폼 펼침 */
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
+      ctx.state._consultKeepForm = true;
+      ctx.go('consult', { anchor: 'inquiry' });
+      closeSheet(true);
+    } else if (k === 'records') { ctx.go('records'); closeSheet(true); }
+    else if (k === 'apply') { openApply(ctx); }  /* 시트 내용을 지원 시트로 바로 교체(허브 변형 해제) */
+  };
+  bodyEl.querySelectorAll('[data-hub]').forEach((b) => b.addEventListener('click', () => go(b.dataset.hub)));
+  /* 포커스는 시트 첫 항목으로 */
+  setTimeout(() => {
+    try {
+      if (isOpen() && wrap.classList.contains('hub231')) {
+        const first = bodyEl.querySelector('.hub-item');
+        if (first) first.focus({ preventScroll: true });
+      }
+    } catch (_) {}
+  }, 120);
+}
 
 /* ---------- 지역 선택 (홈) ---------- */
 export function openRegion(ctx) {

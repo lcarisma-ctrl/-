@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, EXAMPLE_PARTNERS, realPartners, supplyState, SUPPLY_STATE, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223, condLabelOf, partnerBadgeOf, monogramOf } from '../data.js';
+import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, DAY_KO, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, EXAMPLE_PARTNERS, realPartners, supplyState, SUPPLY_STATE, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223, condLabelOf, partnerBadgeOf, monogramOf } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
@@ -103,6 +103,11 @@ function card(p, ctx) {
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
   const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
+  /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행 + 개별 '합류하면 알려받기' 버튼(하트·없는 기능 금지) */
+  const planDays = (p.days || []).map((d) => DAY_KO[d]).filter(Boolean).join('·');
+  const planLine = example && planDays
+    ? `<span class="fplan231">${icon('calendar', { size: 14, stroke: 2 })}<span>합류 후 ${esc(planDays)}요일 방문 예정</span></span>`
+    : '';
   return `
   <div class="fcard223 fcard225${example ? ' is-example' : ''}${bookable ? ' is-bookable' : ''}" data-id="${esc(p.id)}" data-reviewing="${example}">
     <button class="fmain223" type="button" data-act="tcard" data-id="${esc(p.id)}" aria-label="${esc(p.name)} · ${esc(fieldLine)} · ${esc(areas)} · ${esc(badge)} · 상세로 이동">
@@ -116,11 +121,15 @@ function card(p, ctx) {
         <span class="farea223">${icon('pin', { size: 13, stroke: 2 })}<span>${esc(areas)}</span></span>
         <span class="fintro223">${esc(intro)}</span>
         ${tags.length ? `<span class="ftags223">${tags.map((t) => `<span class="ftag223">${esc(t)}</span>`).join('')}</span>` : ''}
+        ${planLine}
         <span class="fcoupon223">${icon('ticket', { size: 14, stroke: 2 })}<span>${esc(couponTxt)}</span></span>
       </span>
     </button>
     ${bookable
     ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`
+    : ''}
+    ${example
+    ? `<button class="fnotify231" type="button" data-act="tnotify" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 합류하면 알려받기">${icon('bell', { size: 17, stroke: 2 })}합류하면 알려받기</button>`
     : ''}
   </div>`;
 }
@@ -281,6 +290,7 @@ export function html(ctx) {
   <div class="topbar">
     <span class="ttl">선생님 찾기</span>
     <div class="spacer"></div>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${filterBtn}
   </div>
   <div class="pad find-pad-search225" style="padding-top:4px">
@@ -445,6 +455,11 @@ export function mount(el, ctx) {
         ctx.state._consultKeepTeacher = true;
         ctx.save();
         ctx.go('consult', { push: true });
+      } else if (a === 'tnotify') {
+        /* v231 — 예시 카드 개별 '합류하면 알려받기' → 기존 S0 사전 알림 시트(example-notice) */
+        const p = PARTNERS.find((x) => x.id === act.dataset.id);
+        if (!p) return;
+        if (ctx.sheets && typeof ctx.sheets.openTeacherNotify === 'function') ctx.sheets.openTeacherNotify(ctx, p);
       } else if (a === 'tbook') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;

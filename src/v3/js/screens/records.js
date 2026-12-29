@@ -629,6 +629,7 @@ export function html(ctx) {
   <div class="topbar">
     <span class="ttl">관리</span>
     <div class="spacer"></div>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${sharePill}
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">

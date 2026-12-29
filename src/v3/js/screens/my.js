@@ -102,6 +102,7 @@ export function html(ctx) {
   <div class="topbar">
     <span class="ttl">마이</span>
     <div class="spacer"></div>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="notifs" aria-label="알림함">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 

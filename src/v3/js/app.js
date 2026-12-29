@@ -20,10 +20,11 @@ import * as live from './core/live.js';
 import * as Gate from './core/gate.js';
 
 const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
-const TABS = ['home', 'find', 'records', 'consult', 'my'];
-const TAB_LABEL = { home: '홈', find: '찾기', records: '관리', consult: '채팅', my: '마이' };
-const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', consult: 'chat', my: 'user' };
-const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', my: 'my', booking: null, done: null };
+/* v231 — 추천안 A: 하단 5칸 [홈][찾기][＋시작][관리][마이] · 채팅(상담)은 상단 헤더 채팅 아이콘 + ＋ 시작 시트로 이동 */
+const TABS = ['home', 'find', 'start', 'records', 'my'];
+const TAB_LABEL = { home: '홈', find: '찾기', start: '시작', records: '관리', my: '마이' };
+const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', my: 'user' };
+const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', booking: null, done: null };
 const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
 
@@ -131,10 +132,15 @@ function applyFontScale() {
 }
 
 /* ---------- 탭바 ---------- */
-tabbar.innerHTML = TABS.map((id) => `
-  <button class="tab" type="button" data-tab="${id}" aria-label="${TAB_LABEL[id]}" aria-current="false">
-    ${icon(TAB_ICON[id], { size: 24, stroke: 2 })}<span>${TAB_LABEL[id]}</span>
-  </button>`).join('');
+/* v231 — 5번째 칸에 가운데 '＋ 시작' 허브(탭이 아니라 메뉴 버튼 · aria-current 없음) */
+tabbar.innerHTML = TABS.map((id) => (id === 'start'
+  ? `<button class="tab tab-plus" type="button" id="tabStart" data-tab="start" aria-label="시작하기 메뉴 열기" aria-haspopup="dialog" aria-expanded="false">
+      <span class="tab-plus-circle" aria-hidden="true">${icon('plus', { size: 24, stroke: 2 })}</span>
+      <span class="tab-plus-label">${TAB_LABEL.start}</span>
+    </button>`
+  : `<button class="tab" type="button" data-tab="${id}" aria-label="${TAB_LABEL[id]}" aria-current="false">
+    <span class="tab-ic-wrap">${icon(TAB_ICON[id], { size: 24, stroke: 2 })}</span><span>${TAB_LABEL[id]}</span>
+  </button>`)).join('');
 
 /* ---------- 날짜 ---------- */
 function dateAt(idx) {
@@ -538,7 +544,7 @@ function syncTabbar(name) {
   const ti = TABS.indexOf(activeTab);
   tabbar.style.setProperty('--tab-i', String(ti < 0 ? 0 : ti));
   tabbar.classList.toggle('has-pill', ti >= 0);
-  tabbar.querySelectorAll('.tab').forEach((t) => {
+  tabbar.querySelectorAll('.tab:not(.tab-plus)').forEach((t) => {
     const on = t.dataset.tab === activeTab;
     t.classList.toggle('is-active', on);
     t.setAttribute('aria-current', on ? 'page' : 'false');
@@ -803,17 +809,44 @@ function render() {
 
 /* ---------- 탭바 클릭 ---------- */
 tabbar.addEventListener('click', (e) => {
+  /* v231 — 중앙 '＋ 시작' 허브: 열려 있으면 닫기(토글), 아니면 시작 시트를 연다 */
+  const plus = e.target.closest('.tab-plus');
+  if (plus) {
+    const wrapEl = document.getElementById('sheetWrap');
+    if (sheets.isOpen() && wrapEl && wrapEl.classList.contains('hub231')) { sheets.closeSheet(); return; }
+    if (sheets.isOpen()) sheets.closeSheet(true);
+    if (typeof sheets.openStartHub231 === 'function') sheets.openStartHub231(ctx);
+    return;
+  }
   const t = e.target.closest('.tab');
   if (!t) return;
   const tab = t.dataset.tab;
   if (TAB_OF[currentName] === tab && currentName !== 'detail') {
-    /* v226 — 채팅 탭을 다시 누르면 상담팀 방에서 대화방 리스트로 돌아온다 */
-    if (tab === 'consult' && state.consult && state.consult.room) { state.consult.room = ''; ctx.save(); ctx.rerender(); }
     scrollEl.scrollTo({ top: 0, behavior: REDUCE.matches ? 'auto' : 'smooth' });
     return;
   }
   stack = [];
   ctx.go(tab);
+});
+
+/* v231 — 상단 헤더 채팅 아이콘(전 탭 화면): 채팅 탭을 대신하는 항상 보이는 입구.
+   상담 화면(리스트)에서 다시 누르면 대화방에서 리스트로 돌아온다. */
+function openChatTop() {
+  if (currentName === 'consult') {
+    if (state.consult && state.consult.room) { state.consult.room = ''; ctx.save(); ctx.rerender(); }
+    else scrollEl.scrollTo({ top: 0, behavior: REDUCE.matches ? 'auto' : 'smooth' });
+    return;
+  }
+  /* v231 — 상단 채팅 아이콘은 항상 대화방 리스트로 들어간다(지난 상담 폼·방 맥락 플래그 정리) */
+  state._consultKeepForm = false; state._consultKeepTeacher = false; state._consultKeepPlan = false; state._consultKeepQ = false;
+  if (state.consult) state.consult.room = '';
+  stack = [];
+  ctx.go('consult');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-act="chatTop"]') : null;
+  if (!b) return;
+  openChatTop();
 });
 
 /* v174 — 데스크톱 왼쪽 패널 단계 타일: 누르면 해당 화면으로 이동 */
@@ -1096,7 +1129,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v230',
+  version: 'v231',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

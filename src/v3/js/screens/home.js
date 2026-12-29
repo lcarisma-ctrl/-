@@ -42,6 +42,8 @@ export function html(ctx) {
 
   const bookable = ctx.hasBookable();
   const realCount = realPartners().length;
+  /* v231 — S0(승인 선생님 0명) 히어로 보조 CTA '합류 소식 받기' (홈 상태 배너 없이 CTA로만 안내) */
+  const isS0 = supplyState() === SUPPLY_STATE.S0;
   /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
   const countChip = realCount >= 1
     ? `<button class="trust-chip214 trust-count225" type="button" data-act="pick" role="listitem" aria-label="합류한 선생님 ${realCount}명 · 선생님 찾기로 이동">선생님 ${realCount}명 합류</button>`
@@ -97,7 +99,7 @@ export function html(ctx) {
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 재활 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span></button>`).join('');
+  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 재활 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span>${c.sub ? `<small class="cat225-sub231" aria-hidden="true">${esc(c.sub)}</small>` : ''}</button>`).join('');
 
   return `
   <div class="home-head">
@@ -107,6 +109,8 @@ export function html(ctx) {
     <button class="loc-pill" id="locPill" type="button" data-act="region" aria-label="방문 지역 선택">
       ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}
     </button>
+    <!-- v231 — 채팅 탭을 대신하는 상시 입구: 상단 헤더 채팅 아이콘(44×44) -->
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
@@ -115,8 +119,9 @@ export function html(ctx) {
     <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
-    <div class="hello-cta">
+    <div class="hello-cta hello-cta231">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
+      ${isS0 ? `<button class="btn hello-sub-btn231" type="button" data-act="supplyNotify" id="homeSupplyBtn231" aria-label="합류 소식 받기"><span class="hsb-long">합류 소식 받기</span><span class="hsb-short">소식 받기</span></button>` : ''}
     </div>
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
@@ -374,6 +379,7 @@ export function mount(el, ctx) {
     else if (act === 'kakaoLink') ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' });
     else if (act === 'noti') ctx.sheets.openNotifs(ctx);
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
+    else if (act === 'supplyNotify') ctx.sheets.openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() });
     else if (act === 'teacherApply') ctx.sheets.openApply(ctx);
     else if (act === 'pick') {
       /* v230 — S0(승인 선생님 0명)일 때만 안내 시트를 띄우고, 승인 선생님이 1명 이상이면(S1+) 기존처럼 곧바로 찾기로 간다 */

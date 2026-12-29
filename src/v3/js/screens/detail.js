@@ -11,6 +11,20 @@ const partnerOf = (id) => PARTNERS.find((p) => p.id === id) || PARTNERS[0];
 /* v225 — 상세 지역 표기: 고객에게 약속한 상담 가능 지역 한 가지로 쓴다 + 예약 가능일 때만 '바로 예약' */
 const DETAIL_REGION = '일산동구·파주';
 
+/* v231 — '이런 분께 맞아요' 체크리스트(분야별 2~3항목 · 진단·치료 표현 없이 일상 말로) */
+const FIT_BY_FIELD = {
+  '뇌졸중·신경계': ['뇌졸중·뇌손상 후 한쪽 마비가 있어요', '걷기·균형·낙상 예방 운동이 필요해요', '집에서 옷 입기·식사 같은 일상 동작을 다시 연습하고 싶어요'],
+  '근골격계·수술 후': ['무릎·어깨·허리 수술 뒤 집에서 재활을 이어가고 싶어요', '관절 움직임과 근력을 다시 올리고 싶어요', '통증 때문에 움직임이 줄어 걱정돼요'],
+  '노인·보행 재활': ['걸음이 느려지거나 휘청거려요', '낙상이 걱정돼 근력 운동이 필요해요', '혼자 집 안을 오가는 일이 불편해요'],
+  '작업치료·일상생활': ['옷 입기·식사·씻기 같은 일상 동작이 어려워요', '손·팔을 다시 유연하게 쓰고 싶어요', '기억·집중력 같은 인지 기능도 함께 운동하고 싶어요'],
+  '언어·연하치료': ['말하기·삼킴이 어려워졌어요', '의사소통과 식사 연습이 필요해요'],
+  '소아 재활': ['아이 발달에 맞는 운동이 필요해요', '집에서 놀이처럼 이어가는 재활을 원해요'],
+};
+function fitItemsOf(p) {
+  const f = p.field || p.fieldLabel || '';
+  return FIT_BY_FIELD[f] || FIT_BY_FIELD[p.fieldLabel] || ['집에서 1:1 재활 운동을 받고 싶어요', '병원·센터에서 배운 운동을 집에서 이어가고 싶어요'];
+}
+
 /* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`;
@@ -41,6 +55,7 @@ export function html(ctx, id) {
   const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
 
   const headMeta = `${p.license} · ${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
+  const fitItems = fitItemsOf(p);
 
   /* 가용 박스 — '지금 할 수 있어요' 양성 우선 · 아직 안 되는 것은 '예약·결제' 시점형으로만 */
   const availBox = bookable
@@ -105,6 +120,14 @@ export function html(ctx, id) {
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>`}
+
+    <!-- v231 — '이런 분께 맞아요' 체크리스트(검수 추천안 A · 방문 안내 표 위) -->
+    <div class="sec" id="detailFitSec231">
+      <div class="sec-head"><h3>이런 분께 맞아요</h3></div>
+      <ul class="fit-list231" id="detailFitList231">
+        ${fitItems.map((t) => `<li><span class="fit-ic" aria-hidden="true">${icon('check', { size: 13, stroke: 3 })}</span><span>${esc(t)}</span></li>`).join('')}
+      </ul>
+    </div>
 
     ${example ? '' : `<div class="sec">
       <div class="sec-head"><h3>자격과 검증</h3></div>

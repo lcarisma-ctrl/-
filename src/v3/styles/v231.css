@@ -1,0 +1,166 @@
+/* ==========================================================================
+   똑똑쌤 v231 — 하단 중앙 '+ 시작' 허브 · 활성 탭 아이콘 필 · 상단 채팅 아이콘
+                  · 예시 선생님 카드/상세 개선 (수석 디자이너 5인 검수 추천안 A)
+   · P0: 하단바 5칸 재배치 [홈][찾기][＋시작][관리][마이] · ＋ 바텀시트 허브(4퀵액션)
+         · 활성 탭 아이콘 소프트 필 56×32 · 스크림 blur(2px) · 전 탭 화면 상단 채팅 아이콘
+   · P1: 예시 카드 앰버 '예시 · 합류 전' 배지 · '합류 후 ○·○·○요일 방문 예정' 행
+         · '합류하면 알려받기' 개별 버튼 · 상세 '이런 분께 맞아요' 체크리스트·soft-blue tint
+         · 홈 히어로 보조 CTA '합류 소식 받기'(S0) · 분야 타일 짧은 서브 카피
+   · 유지: 400/600/700 웨이트(D-05) · --cap 대비 토큰 · 바닥 밀착 flat 바(v224) · md 고정
+           · 홈 신뢰 칩 1줄 가운데 정렬 · 홈 S0 배너 없음(팝업 시트) · 6탭 금지
+   ========================================================================== */
+
+:root {
+  --fab-shadow: 0 6px 18px rgba(27, 100, 218, .35), 0 1px 2px rgba(20, 33, 61, .08);
+  --tab-pill-w: 56px;
+  --tab-pill-h: 32px;
+}
+
+/* 1) 하단 탭바 — 활성 아이콘 소프트 필 (flat 바 유지) ----------------------- */
+.tabbar .tab .tab-ic-wrap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--tab-pill-w); height: var(--tab-pill-h); border-radius: 999px;
+  transition: background var(--dur-1) linear, color var(--dur-1) linear;
+}
+.tabbar .tab .tab-ic-wrap svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.tabbar .tab.is-active .tab-ic-wrap,
+.tabbar .tab[aria-current="page"] .tab-ic-wrap { background: var(--blue-bg); color: var(--blue-d); }
+
+/* 2) 중앙 '+ 시작' 슬롯 — 44px 발광 원형 · 라벨 '시작' 11px/600 (부유 FAB 금지) */
+.tabbar .tab.tab-plus {
+  gap: 2px; padding: 2px 0 3px; min-height: 60px; border-radius: 18px;
+  background: transparent !important; color: var(--cap);
+  transition: transform var(--m-2) var(--m-spring);
+}
+.tabbar .tab.tab-plus .tab-plus-circle {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue-d); color: #fff; box-shadow: var(--fab-shadow);
+  transition: transform var(--m-2) var(--m-spring), background var(--m-1) linear;
+}
+.tabbar .tab.tab-plus .tab-plus-circle svg { width: 24px; height: 24px; stroke-width: 2; }
+.tabbar .tab.tab-plus:active { transform: none; }
+.tabbar .tab.tab-plus:active .tab-plus-circle { transform: scale(var(--m-press-tab)); background: var(--blue-hover); }
+.tabbar .tab.tab-plus .tab-plus-label {
+  font-size: .625rem; line-height: 1.2; font-weight: 600;
+  letter-spacing: var(--tr-body); color: var(--sub);
+}
+/* 탭바 높이가 6px 늘어난 만큼 AI 도우미 입력창 고정 오프셋도 맞춘다(v228) */
+.ai-fixed228 { --ai-tabbar-h228: 77px; }
+
+/* 3) 바텀시트 스크림 블러 2px (뮤즈 변형 도입) ------------------------------- */
+.sheet-dim {
+  background: rgba(15, 31, 61, .44);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+
+/* 4) '+ 시작' 허브 시트 (.hub231) — 기존 .sheet-wrap 재사용 ------------------- */
+/*    등장: translateY(32px)→0 · .3s cubic-bezier(.22,1,.36,1) + opacity */
+.sheet-wrap.hub231 .sheet {
+  border-radius: 24px 24px 0 0;
+  transform: translate3d(0, 32px, 0); opacity: 0;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .3s cubic-bezier(.22, 1, .36, 1);
+}
+.sheet-wrap.hub231.show .sheet { transform: translate3d(0, 0, 0); opacity: 1; }
+.sheet-wrap.hub231 .sheet-head { position: relative; justify-content: center; padding: 4px 14px 2px; }
+.sheet-wrap.hub231 .sheet-head h3 {
+  flex: 1; padding: 0 44px; text-align: center;
+  font-size: var(--fs-18); font-weight: 700; letter-spacing: var(--tr-snug); color: var(--ink);
+}
+.sheet-wrap.hub231 .sheet-head .iconbtn { position: absolute; right: 8px; top: 0; }
+.sheet-wrap.hub231 .sheet-body { padding: 8px 20px 18px; }
+
+.hub-list { display: flex; flex-direction: column; gap: 10px; }
+.hub-item {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 76px;
+  padding: 14px 18px; border: 1px solid var(--edge225); border-radius: 18px;
+  background: var(--gray-0); text-align: left;
+  transition: background var(--dur-1) linear, transform 90ms var(--ease-out225);
+}
+.hub-item:active { transform: scale(.985); background: var(--gray-1); }
+.hub-item:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+.hub-item .hub-ic {
+  flex: none; width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue-bg); color: var(--blue-d);
+}
+.hub-item .hub-ic svg { width: 22px; height: 22px; }
+.hub-item .hub-tx { min-width: 0; display: block; flex: 1; }
+.hub-item .hub-t { display: block; font-size: var(--fs-16); line-height: 1.35; font-weight: 600; color: var(--ink); word-break: keep-all; }
+.hub-item .hub-s { display: block; margin-top: 2px; font-size: var(--fs-14); line-height: 1.45; font-weight: 400; color: var(--cap); word-break: keep-all; }
+.hub-item .hub-chev { margin-left: auto; flex: none; display: grid; place-items: center; color: #B0B8C1; }
+.hub-item .hub-chev svg { width: 18px; height: 18px; }
+.hub231-chatlink {
+  display: block; width: 100%; min-height: 48px; margin-top: 4px;
+  font-size: var(--fs-13); font-weight: 600; color: var(--blue-d);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* 5) 찾기 S0 예시 카드 — 앰버 배지 · 방문 예정 행 · '합류하면 알려받기' --------- */
+.fcard225 .fbadge223.is-example,
+.detail-head225 .badge223.is-example { background: var(--warn-bg); color: var(--warn-ink); }
+.fplan231 {
+  display: flex; align-items: center; gap: 5px; margin-top: 2px;
+  font-size: var(--fs-13); line-height: 1.45; font-weight: 500; color: var(--sub); word-break: keep-all;
+}
+.fplan231 svg { flex: none; color: var(--cap); }
+.fnotify231 {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: calc(100% - 28px); min-height: 48px; margin: 0 14px 12px; padding: 10px 14px;
+  border: 1.5px solid var(--blue-d); border-radius: 14px; background: var(--gray-0);
+  color: var(--blue-d); font-size: var(--fs-15); font-weight: 600; line-height: 1.35;
+  transition: background var(--dur-1) linear, transform 90ms var(--ease-out225);
+}
+.fnotify231 svg { flex: none; }
+.fnotify231:active { background: var(--blue-bg); transform: scale(.985); }
+
+/* 6) 상세 — 프로필 카드 soft-blue tint · '이런 분께 맞아요' 체크리스트 -------- */
+.detail-head214.detail-head225 { background: var(--blue-bg); border-color: #D3E4FA; box-shadow: none; }
+.detail-head214.detail-head225 h2 { color: var(--navy); }
+.fit-list231 { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fit-list231 li {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border-radius: var(--r-md); background: var(--gray-0); border: 1px solid var(--edge225);
+  font-size: var(--fs-14); line-height: 1.5; font-weight: 400; color: var(--ink); word-break: keep-all;
+}
+.fit-list231 .fit-ic {
+  flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px;
+  display: grid; place-items: center; background: var(--blue-bg); color: var(--blue-d);
+}
+.fit-list231 .fit-ic svg { width: 13px; height: 13px; }
+
+/* 7) 상단 헤더 채팅 아이콘(44×44) — 홈 320px 한 줄 대응 ---------------------- */
+.home-head .iconbtn.chat-hdr231 { color: var(--ink); }
+.topbar .iconbtn.chat-hdr231 { color: var(--ink); }
+@media (max-width: 359px) {
+  .home-head { gap: 4px; padding-left: 12px; padding-right: 12px; }
+  .home-head .loc-pill { padding: 0 9px; }
+  .home-head .logo.brand-lockup229 { gap: 6px; }
+}
+
+/* 8) 홈 — 히어로 보조 CTA(합류 소식 받기, S0) · 분야 타일 서브 카피 ------------- */
+.hello.hello225 .hello-cta.hello-cta231 { display: flex; align-items: stretch; gap: 8px; }
+.hello.hello225 .hello-cta231 .hello-main209 { flex: 1 1 auto; min-width: 0; }
+.hello.hello225 .hello-cta231 .hello-sub-btn231 {
+  flex: 0 0 auto; width: auto; min-height: var(--cta-h-lg); padding: 0 14px;
+  border-radius: var(--r-btn); border: 1.5px solid var(--line-strong);
+  background: var(--gray-0); color: var(--ink);
+  font-size: var(--fs-14); font-weight: 600; letter-spacing: var(--tr-body); white-space: nowrap;
+}
+.hello.hello225 .hello-cta231 .hello-sub-btn231:active { background: var(--blue-bg); }
+.hsb-short { display: none; }
+@media (max-width: 359px) {
+  .hello.hello225 .hello-cta231 .hello-sub-btn231 { padding: 0 10px; font-size: var(--fs-13); }
+  .hsb-long { display: none; }
+  .hsb-short { display: inline; }
+}
+.cat225-tile .cat225-sub231 {
+  display: block; margin-top: -4px;
+  font-size: var(--fs-13); line-height: 1.3; font-weight: 400;
+  letter-spacing: var(--tr-body); color: var(--cap); word-break: keep-all;
+}
+
+/* 9) prefers-reduced-motion — 모션 0 ------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .tabbar .tab, .tabbar .tab-plus-circle, .sheet, .sheet-dim, .hub-item, .fnotify231 { transition: none !important; animation: none !important; }
+}
