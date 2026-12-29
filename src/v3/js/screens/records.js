@@ -146,7 +146,7 @@ function chartHtml(assessments) {
   const list = assessments.slice(-6);
   if (!list.length) return '';
   const W = 320; const H = 150; const PL = 26; const PR = 10; const PT = 12; const PB = 22;
-  const colors = { pain: '#E8506F', motion: '#3182F6', balance: '#0D9488', adl: '#B45309' };
+  const colors = { pain: '#E8506F', motion: '#1B64DA', balance: '#0D9488', adl: '#B45309' };
   const n = list.length;
   const x = (i) => (n === 1 ? (PL + W - PR) / 2 : PL + (i * (W - PL - PR)) / (n - 1));
   const y = (v) => PT + (1 - Math.max(0, Math.min(10, v)) / 10) * (H - PT - PB);
@@ -200,7 +200,7 @@ function recordsSection(ctx) {
 
   if (!recs.length) {
     return `<div class="sec records-srv" id="recordsServer">${head}${note}`
-      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size:.86rem;line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 방문 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
+      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size: var(--fs-14);line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 방문 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
   }
 
   const items = [];
@@ -216,7 +216,7 @@ function recordsSection(ctx) {
     items.push(`<div class="rcard" data-record-kind="assessment"><div class="rh"><b>${r.phase === 'eval' ? '첫 컨디션 체크' : `컨디션 체크 ${r.round || ''}회`}</b><span>${esc(dLabel(r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
       + `<dl class="kv">${rows}</dl>`
       + (r.goals && r.goals.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">${r.goals.map((g) => `<span class="tag">${esc(g)}</span>`).join('')}</div>` : '')
-      + (r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub);line-height:1.6">${esc(r.memo)}</p>` : '')
+      + (r.memo ? `<p style="margin:8px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.6">${esc(r.memo)}</p>` : '')
       + '</div>');
   });
   // 방문 일지
@@ -226,16 +226,16 @@ function recordsSection(ctx) {
     if (pn != null) bits.push(`통증 NRS ${pn}/10`);
     if (r.condition != null) bits.push(`컨디션 ${r.condition}/5`);
     items.push(`<div class="rcard" data-record-kind="journal"><div class="rh"><b>방문 운동 일지</b><span>${esc(dLabel(r.visitDate || r.date || r.at))}${r.teacherName ? ` · ${esc(r.teacherName)}` : ''}</span></div>`
-      + (bits.length ? `<p style="margin:7px 0 0;font-size:.86rem;font-weight:700;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
+      + (bits.length ? `<p style="margin:7px 0 0;font-size: var(--fs-14);font-weight:700;color:var(--blue-d)">${bits.join(' · ')}</p>` : '')
       + (r.activities && r.activities.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${r.activities.map((a) => `<span class="tag">${esc(a)}</span>`).join('')}</div>` : '')
-      + (r.note ? `<p style="margin:8px 0 0;font-size:.86rem;color:var(--ink);line-height:1.65">${esc(r.note)}</p>` : '')
-      + (r.nextFocus ? `<p style="margin:6px 0 0;font-size:.78rem;color:var(--sub)">다음 목표 · ${esc(r.nextFocus)}</p>` : '')
+      + (r.note ? `<p style="margin:8px 0 0;font-size: var(--fs-14);color:var(--ink);line-height:1.65">${esc(r.note)}</p>` : '')
+      + (r.nextFocus ? `<p style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub)">다음 목표 · ${esc(r.nextFocus)}</p>` : '')
       + '</div>');
   });
   // 목표
   goals.forEach((r) => {
     const g = (r.goals || []).map((x) => `<span class="tag">${esc(x.title)}${x.score != null ? ` · ${x.score}/4` : ''}</span>`).join('');
-    items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size:.82rem;color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
+    items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size: var(--fs-13);color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
   });
 
   const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) · 통증은 0이 없음, 10이 매우 심함</p></div></div>${chartHtml(assessments)}</div>` : '';
@@ -372,12 +372,12 @@ function scheduleHtml(ctx) {
       ${supplySt === SUPPLY_STATE.S0
     ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 결제 시 40분 무료 평가 쿠폰이 적용돼요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
-      <button class="btn" type="button" data-act="notify">소식 받기</button>
+      <button class="btn" type="button" data-act="notify">합류 소식 받기</button>
       <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
     : (supplySt === SUPPLY_STATE.S1
       ? `<h3>예약이 열리면 여기에 보여요</h3>
       <p>확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.</p>
-      <button class="btn" type="button" data-act="notify">소식 받기</button>`
+      <button class="btn" type="button" data-act="notify">합류 소식 받기</button>`
       : `<h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
       <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
       <button class="btn" type="button" data-act="book">무료 평가 요청하기</button>
@@ -387,8 +387,8 @@ function scheduleHtml(ctx) {
     const bp = ctx.partner(b.partnerId);
     const bplan = ctx.plan(b.planId);
     return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
-      <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
+      <p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
       ${actions(b)}
     </div>`;
   }).join('');
@@ -427,7 +427,7 @@ function scheduleHtml(ctx) {
   const dayList = calSel ? (byDate[calSel] || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))) : [];
   const dayCard = selDate ? `<div class="card" id="manageDayCard" style="padding:16px;margin-bottom:10px" aria-live="polite">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <p class="eyebrow" style="margin:0;font-size:.78125rem;font-weight:700;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
+        <p class="eyebrow" style="margin:0;font-size: var(--fs-13);font-weight:700;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
         <button class="btn line sm" type="button" data-mcal-all style="width:auto;min-height:36px;padding:0 12px">전체 보기</button>
       </div>
       <p class="mini-note" style="margin:5px 0 0">${DAY_KO[selDate.getDay()]}요일${selHol ? ` · 공휴일 ${esc(selHol)} — 선생님이 가능하면 방문할 수 있어요` : ''}${dayList.length ? ` · ${dayList.length}건` : ''}</p>
@@ -435,8 +435,8 @@ function scheduleHtml(ctx) {
         const bp = ctx.partner(b.partnerId); const bplan = ctx.plan(b.planId);
         const act = b.status === 'requested' || b.status === 'confirmed';
         return `<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:13px 14px;margin-top:9px" data-manage-day-bk="${esc(b.id)}">
-          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${bplan.name}${b.time ? ` · ${esc(b.time)}` : ''}</b>${managePill(b)}</div>
-          <p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.6">${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${bplan.name}${b.time ? ` · ${esc(b.time)}` : ''}</b>${managePill(b)}</div>
+          <p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
           ${act ? actions(b) : ''}
         </div>`;
       }).join('') : '<p class="mini-note" style="margin:8px 0 0">이 날은 방문 일정이 없어요.</p>'}
@@ -456,10 +456,10 @@ function scheduleHtml(ctx) {
 function recordSampleHTML() {
   return `<div class="rec-sample" id="recSamplePreview" aria-label="기록 예시 미리보기">
     <span class="rs-tag">예시 미리보기 · 실제 기록 아님</span>
-    <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.84rem;color:var(--navy)">방문 운동 일지</b><span style="font-size:.76rem;color:var(--faint)">예) 12.20 · 선생님</span></div>
+    <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size: var(--fs-14);color: var(--ink)">방문 운동 일지</b><span style="font-size: var(--fs-13);color:var(--faint)">예) 12.20 · 선생님</span></div>
     <p>통증 NRS 3/10 <span class="rs-scale">(0 없음~10 매우 심함)</span> · 컨디션 4/5 <span class="rs-scale">(5점 기준)</span></p>
     <p>보행 훈련 20분 · 균형 운동 10분<br>다음 목표 · 계단 오르내리기</p>
-    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size:.84rem;color:var(--navy)">몸 상태 기록</b><span style="font-size:.76rem;color:var(--faint)">예) 오늘</span></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><b style="font-size: var(--fs-14);color: var(--ink)">몸 상태 기록</b><span style="font-size: var(--fs-13);color:var(--faint)">예) 오늘</span></div>
     <p>불편감 3/10 <span class="rs-scale">(0~10)</span> · 움직임 조금 제한</p>
   </div>`;
 }
@@ -621,13 +621,13 @@ export function html(ctx) {
   const guest = !ctx.user().loggedIn;
   /* v203 — 게스트에게는 '가족 공유'가 클릭 후에야 로그인 모달이 뜨는 혼동을 없애기 위해 처음부터 잠금 표기를 붙인다 */
   const sharePill = guest
-    ? `<button class="share-pill share-pill--text is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span><small class="sp-need203">로그인 필요</small></button>`
+    ? `<button class="share-pill share-pill--text is-locked" type="button" data-act="share" aria-label="가족 공유 · 로그인 후 이용" data-guest-lock203="1">${icon('lock', { size: 16, stroke: 2 })}<span>가족 공유</span></button>`
     : `<button class="share-pill share-pill--text" type="button" data-act="share" aria-label="가족과 기록 공유">${icon('share', { size: 18, stroke: 2 })}<span>가족 공유</span></button>`;
   const ctrlS = guest ? 'manageGuestPane' : 'manageSchedulePane';
   const ctrlL = guest ? 'manageGuestPane' : 'manageLogsPane';
   return `
   <div class="topbar">
-    <span class="ttl">관리</span>
+    <h1 class="ttl">관리</h1>
     <div class="spacer"></div>
     <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${sharePill}

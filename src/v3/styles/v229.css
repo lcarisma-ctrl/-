@@ -20,13 +20,13 @@ html.intro-on .intro { display: grid; }
 
 /* 1) D-03 — 로고 락업 1종: 네이비 집 마크 + '똑똑쌤'(끝글자 블루) ------------------------- */
 .brand-lockup229 { display: inline-flex; align-items: center; gap: 8px; font-style: normal; }
-.brand-lockup229 .bl-mark229 { flex: none; border-radius: 7px; display: block; }
+.brand-lockup229 .bl-mark229 { flex: none; border-radius: var(--r-xs); display: block; }
 .brand-lockup229 em { font-style: normal; color: var(--blue); }
 .home-head .logo.brand-lockup229 { gap: 7px; }
-.home-head .logo.brand-lockup229 .bl-mark229 { width: 24px; height: 24px; border-radius: 7px; }
+.home-head .logo.brand-lockup229 .bl-mark229 { width: 24px; height: 24px; border-radius: var(--r-xs); }
 .home-head .logo.brand-lockup229 em { color: var(--blue); }
 .auth-word.brand-lockup229 { display: inline-flex; align-items: center; gap: 6px; }
-.auth-word.brand-lockup229 .bl-mark229 { width: 22px; height: 22px; border-radius: 6px; }
+.auth-word.brand-lockup229 .bl-mark229 { width: 22px; height: 22px; border-radius: var(--r-xs); }
 .auth-word.brand-lockup229 em { font-style: normal; color: var(--blue); }
 @media (min-width: 960px) {
   .stage__brand.brand-lockup229 { gap: 10px; }
@@ -42,12 +42,12 @@ html.intro-on .intro { display: grid; }
   box-shadow: var(--shadow);
 }
 .my-faq-row229 .mic {
-  width: 37px; height: 37px; border-radius: 12px; flex: none;
+  width: 37px; height: 37px; border-radius: var(--r-sm); flex: none;
   background: var(--blue-bg); color: var(--blue-d); display: grid; place-items: center;
 }
 .my-faq-row229 .mic svg { width: 19px; height: 19px; }
 .my-faq-row229 .mfr-t229 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.my-faq-row229 .mfr-t229 b { font-size: var(--fs-15); line-height: 1.35; font-weight: 600; color: var(--navy); word-break: keep-all; }
+.my-faq-row229 .mfr-t229 b { font-size: var(--fs-15); line-height: 1.35; font-weight: 600; color: var(--ink); word-break: keep-all; }
 .my-faq-row229 .mfr-t229 small { font-size: var(--fs-12); line-height: 1.4; font-weight: 400; color: var(--cap); word-break: keep-all; }
 .my-faq-row229 .chev { margin-left: auto; color: #b0b8c1; flex: none; display: grid; place-items: center; }
 .my-faq-row229 .chev svg { width: 18px; height: 18px; }
@@ -79,32 +79,32 @@ html.intro-on .intro { display: grid; }
 .cta-bar .btn, .gate-cta .gate-btn, .fs225-foot .btn, .login-banner .btn.primary {
   font-weight: 700;
 }
-.tab, .tabbar .tab { font-weight: 500; }
+.tab, .tabbar .tab { font-weight: 600; }
 .tabbar .tab.is-active, .tabbar .tab[aria-current="page"], .tab[aria-selected="true"] { font-weight: 600; }
-.chip { font-weight: 500; }
+.chip { font-weight: 600; }
 .chip[aria-pressed="true"] { font-weight: 600; }
-.chip small { font-weight: 500; }
+.chip small { font-weight: 600; }
 
 /* 4-2. 홈 */
 .loc-pill { font-weight: 600; }
-.hello.hello225 p.coupon-chip224 { font-weight: 500; }
+.hello.hello225 p.coupon-chip224 { font-weight: 600; }
 .hello.hello225 .trust-count225 { font-weight: 600; }
-.cat225-tile span { font-weight: 500; }
-.peek225-count { font-weight: 500; }
-.peek-badge225 { font-weight: 500; }
+.cat225-tile span { font-weight: 600; }
+.peek225-count { font-weight: 600; }
+.peek-badge225 { font-weight: 600; }
 .price-row .l b { font-weight: 600; }
 .price-row .r b { font-weight: 700; }
-.price-rule-more219 > summary span { font-weight: 500; }
+.price-rule-more219 > summary span { font-weight: 600; }
 .price-rule198 p { font-weight: 400; }
 .price-rule198 b { font-weight: 600; }
 .login-strip-btn225 { font-weight: 600; }
-.quiet-links223 .qlink223 { font-weight: 500; }
-#homeLegal219 > summary { font-weight: 500; }
+.quiet-links223 .qlink223 { font-weight: 600; }
+#homeLegal219 > summary { font-weight: 600; }
 .home-legal-note225 { font-weight: 400; }
-.trust-chip214 { font-weight: 500; }
+.trust-chip214 { font-weight: 600; }
 
 /* 4-3. 찾기 */
-.tabline225-btn { font-weight: 500; }
+.tabline225-btn { font-weight: 600; }
 .tabline225-btn[aria-current="true"], .tabline225-btn[aria-selected="true"] { font-weight: 600; }
 .find-count225 { font-weight: 400; }
 .find-count225 b { font-weight: 600; }
@@ -112,16 +112,16 @@ html.intro-on .intro { display: grid; }
 .fcard225 .fname223 { font-weight: 600; }
 .fcard225 .mtxt223 { font-weight: 600; }
 .fcard225 .ffield225 { font-weight: 400; }
-.fcard225 .fbadge223 { font-weight: 500; }
-.fcard225 .ftag223 { font-weight: 500; }
+.fcard225 .fbadge223 { font-weight: 600; }
+.fcard225 .ftag223 { font-weight: 600; }
 .fcard225 .fcoupon223 { font-weight: 400; }
 .fcard225 .fcoupon223 b { font-weight: 600; }
-.qlink225 { font-weight: 500; }
-#findRecruit225 { font-weight: 500; }
+.qlink225 { font-weight: 600; }
+#findRecruit225 { font-weight: 600; }
 .find-notice225 { font-weight: 400; }
 
 /* 4-4. 상세 */
-.detail-head225 .badge223 { font-weight: 500; }
+.detail-head225 .badge223 { font-weight: 600; }
 .avail-box214 b { font-weight: 600; }
 .avail-box214 span { font-weight: 400; }
 .stat-line214 span { font-weight: 400; }
@@ -132,55 +132,55 @@ html.intro-on .intro { display: grid; }
 .screen[data-screen="detail"] .rows .row .v { font-weight: 400; }
 .rec-empty h3 { font-weight: 600; }
 #detailRecords226 > summary, .rec-guide-details > summary, .why-review summary { font-weight: 600; }
-.detail-consult222 { font-weight: 500; }
+.detail-consult222 { font-weight: 600; }
 
 /* 4-5. 마이 */
-.menu-head { font-weight: 500; }
-.menu button, .menu a { font-weight: 500; }
+.menu-head { font-weight: 600; }
+.menu button, .menu a { font-weight: 600; }
 .menu .val { font-weight: 400; }
-.menu .seg button { font-weight: 500; }
+.menu .seg button { font-weight: 600; }
 .menu .seg button[aria-pressed="true"] { font-weight: 600; }
-.profile .wallet span { font-weight: 500; }
+.profile .wallet span { font-weight: 600; }
 .profile .wallet b small { font-weight: 400; }
 .contact { font-weight: 600; }
-.legal b { font-weight: 500; }
-.legal .tel-link, .tel-link { font-weight: 500; }
+.legal b { font-weight: 600; }
+.legal .tel-link, .tel-link { font-weight: 600; }
 .menu-more > summary { font-weight: 600; }
 .fs-reset { font-weight: 600; }
 .app-ver { font-weight: 400; }
 .home-more214 > summary b { font-weight: 600; }
 .home-more214 > summary small { font-weight: 400; }
-.home-more214 > summary em { font-weight: 500; }
+.home-more214 > summary em { font-weight: 600; }
 .hm220-h { font-weight: 600; }
 .hm220-p { font-weight: 400; }
 .step b { font-weight: 600; }
 .step .n { font-weight: 600; }
 .step p { font-weight: 400; }
 .review-empty b { font-weight: 600; }
-.cmp-row, .cmp-row span, .cmp-row span.us, .cmp-row.h span { font-weight: 500; }
+.cmp-row, .cmp-row span, .cmp-row span.us, .cmp-row.h span { font-weight: 600; }
 .cmp-row.h { font-weight: 600; }
-.cmp-row span:first-child { font-weight: 500; }
+.cmp-row span:first-child { font-weight: 600; }
 .cmp-row.h span.us, .cmp-row span.us { font-weight: 600; }
 .tool b { font-weight: 600; }
 .tool span { font-weight: 400; }
 .tool .go { font-weight: 600; }
 
 /* 4-6. 채팅 탭 · AI 도우미 */
-.chat-status226 { font-weight: 500; }
+.chat-status226 { font-weight: 600; }
 .chat-entry .nm, .chatrow226 .nm, .cr226-name, .chatrow226 b { font-weight: 600; }
 .chat-entry .when, .chatrow226 .when, .cr226-sub { font-weight: 400; }
-.cobadge226 { font-weight: 500; }
-.chatsec226 { font-weight: 500; }
+.cobadge226 { font-weight: 600; }
+.chatsec226 { font-weight: 600; }
 .chat-empty226 { font-weight: 400; }
 .faq-all214 > summary b { font-weight: 600; }
 .faq-all214 > summary small { font-weight: 400; }
-.faq-all214 > summary em { font-weight: 500; }
-.faq summary { font-weight: 500; }
+.faq-all214 > summary em { font-weight: 600; }
+.faq summary { font-weight: 600; }
 .faq details[open] summary { font-weight: 600; }
 .faq details p, .faq-a p { font-weight: 400; }
-.chat-quick button { font-weight: 500; }
-.chat-date span { font-weight: 500; }
-.ai-qchip227 { font-weight: 500; }
+.chat-quick button { font-weight: 600; }
+.chat-date span { font-weight: 600; }
+.ai-qchip227 { font-weight: 600; }
 .ai-badge227, .ai-119227 { font-weight: 600; }
 .ai-team227 .ai-toTeam227 { font-weight: 600; }
 
@@ -191,32 +191,32 @@ html.intro-on .intro { display: grid; }
 .mcal-nav { font-weight: 600; }
 .mcal-title { font-weight: 600; }
 .mcal-todaybtn { font-weight: 600; }
-.mcal-week span { font-weight: 500; }
-.mcal-num { font-weight: 500; }
-.mcal-tag { font-weight: 500; }
+.mcal-week span { font-weight: 600; }
+.mcal-num { font-weight: 600; }
+.mcal-tag { font-weight: 600; }
 .mcal-legend { font-weight: 400; }
 .mcal-picked b { font-weight: 600; }
-.mseg button { font-weight: 500; }
+.mseg button { font-weight: 600; }
 .mseg button[aria-selected="true"] { font-weight: 600; }
 .rec-empty h3 { font-weight: 600; }
 .sl-label, .sl-label b { font-weight: 600; }
 .sl-label small { font-weight: 400; }
 .sl-day b { font-weight: 600; }
 .sl-day span { font-weight: 400; }
-.tl-body .when { font-weight: 500; }
+.tl-body .when { font-weight: 600; }
 .rec-guide-details > summary { font-weight: 600; }
 .share-pill { font-weight: 600; }
-.share-pill .sp-need203 { font-weight: 500; }
+.share-pill .sp-need203 { font-weight: 600; }
 .locked-card h4 { font-weight: 600; }
 .locked-card .btn { font-weight: 600; }
 
 /* 4-8. 예약 */
 .plan .name { font-weight: 600; }
 .date-pick span { font-weight: 400; }
-.date-pick .avail { font-weight: 500; }
+.date-pick .avail { font-weight: 600; }
 .date-pick[data-holiday] > span:first-child { font-weight: 600; }
-.time-pick { font-weight: 500; }
-.field label { font-weight: 500; }
+.time-pick { font-weight: 600; }
+.field label { font-weight: 600; }
 .field input, .field textarea, .field select { font-weight: 400; }
 .agree { font-weight: 400; }
 .agree small { font-weight: 400; }
@@ -228,13 +228,13 @@ html.intro-on .intro { display: grid; }
 .inq-lead209 { font-weight: 400; }
 
 /* 4-9. 게이트 */
-.gate-oneline219 { font-weight: 500; }
+.gate-oneline219 { font-weight: 600; }
 .gate-browse225 { font-weight: 600; }
-.gate-links button { font-weight: 500; }
-.gate-legal, .gate-legal button, .gate-legal a { font-weight: 500; }
-.gate-notmed button { font-weight: 500; }
+.gate-links button { font-weight: 600; }
+.gate-legal, .gate-legal button, .gate-legal a { font-weight: 600; }
+.gate-notmed button { font-weight: 600; }
 .gate-badge { font-weight: 600; }
-.auth-step { font-weight: 500; }
+.auth-step { font-weight: 600; }
 .auth-consent-head { font-weight: 600; }
 
 /* 4-10. 시트(약관·환불·공지·사업자·계정) */
@@ -244,7 +244,7 @@ html.intro-on .intro { display: grid; }
 .sheet-body .rows .row .k { font-weight: 400; }
 .notice-date212 { font-weight: 400; }
 .link-danger { font-weight: 600; }
-.sheet-body .btn.acct-btn { font-weight: 500; }
+.sheet-body .btn.acct-btn { font-weight: 600; }
 .record .rec-item b, .terms b { font-weight: 600; }
 .notice b { font-weight: 400; }
 
@@ -253,17 +253,17 @@ html.intro-on .intro { display: grid; }
   .stage__copy { width: 420px; margin-right: 56px; }
   .stage__copy .stage__brand.brand-lockup229 { font-size: var(--fs-20); font-weight: 700; }
   .stage__copy .stage__eyebrow { margin-top: 38px; font-size: var(--fs-13); font-weight: 600; color: var(--blue-d); letter-spacing: .02em; }
-  .stage__copy .stage__title { margin-top: 10px; font-size: 2.4rem; line-height: 1.24; font-weight: 700; letter-spacing: -.04em; word-break: keep-all; color: var(--ink); }
+  .stage__copy .stage__title { margin-top: 10px; font-size: var(--fs-34); line-height: 1.24; font-weight: 700; letter-spacing: -.04em; word-break: keep-all; color: var(--ink); }
   .stage__copy .stage__title em { font-style: normal; color: var(--blue-d); }
   .stage__copy .stage__lead { margin-top: 16px; font-size: var(--fs-16); line-height: 1.6; font-weight: 400; color: var(--sub); word-break: keep-all; }
   .stage__copy .stage__points { margin-top: 24px; display: flex; flex-direction: column; gap: 11px; }
-  .stage__copy .stage__points li { display: flex; align-items: flex-start; gap: 11px; font-size: var(--fs-15); line-height: 1.5; font-weight: 500; color: var(--ink); word-break: keep-all; }
+  .stage__copy .stage__points li { display: flex; align-items: flex-start; gap: 11px; font-size: var(--fs-15); line-height: 1.5; font-weight: 600; color: var(--ink); word-break: keep-all; }
   .stage__copy .stage__points li::before { content: ""; width: 18px; height: 18px; flex: none; margin-top: 2px; border-radius: 50%; background: var(--blue-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 11px 11px no-repeat; }
   .stage__copy .stage__foot { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-12); line-height: 1.6; font-weight: 400; color: var(--sub); word-break: keep-all; }
   .stage__copy .stage__foot-note { font-weight: 400; }
-  .stage__copy .stage__foot a.stage__ops { align-self: flex-start; font-size: .6875rem; font-weight: 400; color: var(--cap); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(91,107,128,.45); opacity: .9; }
+  .stage__copy .stage__foot a.stage__ops { align-self: flex-start; font-size: var(--fs-12); font-weight: 400; color: var(--cap); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(91,107,128,.45); opacity: .9; }
   .stage__copy .stage__foot a.stage__ops:hover { color: var(--sub); opacity: 1; }
-  .stage__copy .stage__foot a.stage__ops:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 3px; border-radius: 4px; }
+  .stage__copy .stage__foot a.stage__ops:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 3px; border-radius: var(--r-xs); }
 }
 
 /* 5-1) UX-10 — 가로 스크롤 넘침 힌트(오른쪽/왼쪽 페이드) + 데스크톱 휠(JS 변환) */

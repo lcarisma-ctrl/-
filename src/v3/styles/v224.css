@@ -42,7 +42,7 @@
   line-height: 1.26;
   font-weight: var(--fw-eb);
   letter-spacing: -.035em;
-  color: var(--navy);
+  color: var(--ink);
   word-break: keep-all;
 }
 .hello.hello224 .hello-sub224 {
@@ -57,7 +57,7 @@
 .hello.hello224 .hello-cta .btn.hello-main209 {
   min-height: var(--cta-h-lg);
   border-radius: var(--r-btn);
-  box-shadow: 0 12px 24px -16px rgba(27, 100, 218, .60);
+  box-shadow: var(--glow-brand);
 }
 .hello.hello224 .trust-line214.trust-line224 {
   flex-wrap: wrap;

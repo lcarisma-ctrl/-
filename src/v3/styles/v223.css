@@ -25,7 +25,7 @@
 
 /* 2) 홈 — 히어로(딥네이비 단정 타이포 + 1줄 요약 + 주 버튼 1개 + 안심 1줄) -------- */
 .hello223 { padding: var(--sp-3) var(--pad) 0; }
-.hello223 h1 { margin: 0; font-size: var(--fs-28); line-height: 1.28; font-weight: var(--fw-eb); letter-spacing: -.035em; color: var(--navy); word-break: keep-all; }
+.hello223 h1 { margin: 0; font-size: var(--fs-28); line-height: 1.28; font-weight: var(--fw-eb); letter-spacing: -.035em; color: var(--ink); word-break: keep-all; }
 .hello223 .hello-sub223 { margin: var(--sp-2) 0 0; font-size: var(--fs-15); line-height: 1.55; font-weight: var(--fw-r); color: var(--sub); word-break: keep-all; }
 .hello223 .hello-cta { margin-top: var(--sp-4); }
 .hello223 .trust-line214 { margin: var(--sp-3) 0 0; }

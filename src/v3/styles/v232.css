@@ -1,0 +1,60 @@
+/* ==========================================================================
+   똑똑쌤 v232 — 2단계 디자인 시스템 정교화 · P0 결함 6건 · 카피/채팅 내비 정리
+   (v231 6인 수석 감사 3편: A 시각톤·픽셀 / B UX·카피·모션 / C 프론트엔드·QA)
+   · 정본 토큰은 tokens.css(색·반경·타이포·그림자), 공통 컴포넌트는 components.css 에서 정리
+   · 이 파일은 레이어 간 충돌 뒤에 얹는 최소 보정만 둔다(!important 추가 금지)
+   ========================================================================== */
+
+/* 1) P0 — 상세 공유 아이콘 44px 원 중앙 정렬 (좌측 −12px 치우침 해소) ------------ */
+.app[data-screen="detail"] .share-pill { justify-content: center; }
+
+/* 2) P0 — OTP 시트 열림 중 토스트가 주 CTA('인증번호 받기')를 가리지 않게 상단 표시 -- */
+html.auth-open .toast {
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  bottom: auto;
+  transform: translate(-50%, -12px);
+}
+html.auth-open .toast.is-show,
+html.auth-open .toast.show { transform: translate(-50%, 0); }
+
+/* 3) P0 — 480 초과~960 미만(태블릿) 탭바를 본문 480 컬럼 폭에 맞춰 중앙 정렬 ------- */
+@media (min-width: 480.02px) and (max-width: 959.98px) {
+  .tabbar {
+    left: 50%; right: auto; width: 100%; max-width: var(--app-max, 480px);
+    transform: translateX(-50%);
+  }
+}
+
+/* 4) 헤더 문법 — 상단바 좌우 거터 20px(홈과 같은 기준선) · 타이틀 22px · 배지 간격 8 ----- */
+.topbar h1.ttl { margin: 0; line-height: 1.3; }
+
+/* 5) 시트 문법 — ＋ 시작 허브도 기본 시트와 같은 좌측 22px 타이틀 · 같은 스프링 모션 ----- */
+.sheet-wrap.hub231 .sheet {
+  opacity: 1;
+  transform: translate3d(0, var(--m-sheet-y), 0);
+  transition: transform var(--m-out) var(--m-ease-in);
+}
+.sheet-wrap.hub231.show .sheet {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--m-4) var(--m-spring-soft);
+}
+.sheet-wrap.hub231 .sheet-head {
+  position: static; justify-content: space-between; padding: 10px 22px 4px;
+}
+.sheet-wrap.hub231 .sheet-head h3 {
+  flex: 1; padding: 0; text-align: left;
+  font-size: var(--fs-20); letter-spacing: var(--tr-title); color: var(--ink);
+}
+.sheet-wrap.hub231 .sheet-head .iconbtn { position: static; }
+
+/* 6) 채팅 화면 — 리스트/방은 몰입 화면(탭바 숨김 · 상단 ← 로 나감) --------------- */
+.screen[data-screen="consult"] .chat-tab226 { padding-top: 2px; }
+
+/* 7) 달력 이동 화살표 — 글리프 ‹ › → chevron 아이콘 ----------------------------- */
+.mcal-nav svg { width: 22px; height: 22px; }
+
+/* 8) 320px 이하 미세 보정 — ＋ 시작 허브 3항목이 스크롤 없이 보이게 ------------------ */
+@media (max-width: 359px) {
+  .sheet-wrap.hub231 .sheet-body { padding: 8px 16px 14px; }
+  .hub-item { min-height: 68px; padding: 12px 14px; gap: 12px; }
+}

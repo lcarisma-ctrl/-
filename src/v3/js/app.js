@@ -25,7 +25,7 @@ const TABS = ['home', 'find', 'start', 'records', 'my'];
 const TAB_LABEL = { home: '홈', find: '찾기', start: '시작', records: '관리', my: '마이' };
 const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', my: 'user' };
 const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', booking: null, done: null };
-const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨김
+const STACK = new Set(['detail', 'booking', 'done', 'chat', 'consult']); // v232 — 채팅 리스트·방도 몰입 화면(탭바 숨김 · 상단 ← 로 나감)
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
 
 const FONT_KEY = 'ttokttok.fontScale';
@@ -649,7 +649,7 @@ function render() {
     app.classList.toggle('has-actbar', true);
     tabbar.classList.remove('on');
     fixedEl.innerHTML = '';
-    screenEl.innerHTML = '<div class="screen"><div class="topbar"><button class="iconbtn" type="button" data-act="back" aria-label="뒤로">' + icon('chev-left', { size: 23, stroke: 2 }) + '</button><span class="ttl">선생님 정보</span></div><div class="pad" style="padding-top:40px;text-align:center"><p class="notice" id="liveSyncWait217">선생님 정보를 불러오는 중이에요…</p></div></div>';
+    screenEl.innerHTML = '<div class="screen"><div class="topbar"><button class="iconbtn" type="button" data-act="back" aria-label="뒤로">' + icon('chev-left', { size: 23, stroke: 2 }) + '</button><h1 class="ttl">선생님 정보</h1></div><div class="pad" style="padding-top:40px;text-align:center"><p class="notice" id="liveSyncWait217">선생님 정보를 불러오는 중이에요…</p></div></div>';
     return;
   }
   if (badHash) {
@@ -663,7 +663,7 @@ function render() {
   const { name, param, sub } = parseHash();
   /* v227 — 마이 맨 아래 '더 알아보기' 열림 상태는 마이를 벗어나면 초기화한다 */
   if (name !== 'my' && state._myMoreOpen227) state._myMoreOpen227 = '';
-  /* v228 — gofaq로 연 채팅 탭 FAQ 열림 상태는 채팅 탭을 벗어나면 초기화한다 */
+  /* v228 — gofaq로 연 채팅 화면 FAQ 열림 상태는 채팅 화면을 벗어나면 초기화한다 */
   if (name !== 'consult' && state._consultFaqOpen228) state._consultFaqOpen228 = false;
   const mod = SCREENS[name];
   currentName = name;
@@ -700,17 +700,17 @@ function render() {
     if (rr176 && rr176.status === 'open') { state.homeRegion = state.find.region; ctx.save(); }
   }
   /* v176 — 상담 맥락 오염 방지: 선생님 상세·예약의 '상담 문의하기'로 들어온 경우(_consultKeepTeacher)만
-     teacherId 를 유지하고, 일반 상담 탭으로 들어오면 이전 선생님 맥락을 비운다
+     teacherId 를 유지하고, 일반 상담팀 대화방으로 들어오면 이전 선생님 맥락을 비운다
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
-    /* v226 — 채팅 탭 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
+    /* v226 — 채팅 화면 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
     const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ);
     if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
     if (state._consultKeepTeacher) state._consultKeepTeacher = false;
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
     else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
-    /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담 탭 진입은 접힌 상태) */
+    /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담팀 대화방 진입은 접힌 상태) */
     if (state._consultKeepForm) state._consultKeepForm = false;
     else if (state.consult && state.consult._formOpen211 != null) { state.consult._formOpen211 = null; ctx.save(); }
     /* v219 — '더 알려주실 내용(선택)'(#inqMore209)은 어떤 경로로 들어와도 기본 접힘(재진입·새로고침 포함) */
@@ -785,6 +785,7 @@ function render() {
 
   currentRoute = param ? `${name}/${param}` : name;
   mod.mount?.(host, ctx, param);
+  syncDetailsLabels232(host);
   requestAnimationFrame(scanHScroll229);
 
   if (pendingAnchor) {
@@ -829,7 +830,7 @@ tabbar.addEventListener('click', (e) => {
   ctx.go(tab);
 });
 
-/* v231 — 상단 헤더 채팅 아이콘(전 탭 화면): 채팅 탭을 대신하는 항상 보이는 입구.
+/* v231 — 상단 헤더 채팅 아이콘(전 탭 화면): 채팅 화면을 대신하는 항상 보이는 입구.
    상담 화면(리스트)에서 다시 누르면 대화방에서 리스트로 돌아온다. */
 function openChatTop() {
   if (currentName === 'consult') {
@@ -1129,7 +1130,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v231',
+  version: 'v232',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
@@ -1225,3 +1226,24 @@ document.addEventListener('touchstart', () => {}, { passive: true });
     }
   }, false);
 })();
+
+/* ==========================================================================
+   v232 — <details> 아코디언 상태 라벨: 열리면 '접기 −', 닫히면 '펼치기 +'
+   (기존에는 열어도 '펼치기 +' 그대로 — 감사 패널 B U-6)
+   ========================================================================== */
+function syncDetailsLabels232(root) {
+  try {
+    (root || document).querySelectorAll('details > summary > em').forEach((em) => {
+      const d = em.parentElement && em.parentElement.parentElement;
+      if (!d || d.tagName !== 'DETAILS') return;
+      const next = d.open ? '접기 −' : '펼치기 +';
+      if (em.textContent !== next) em.textContent = next;
+    });
+  } catch (_) {}
+}
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!d || d.tagName !== 'DETAILS') return;
+  const em = d.querySelector(':scope > summary > em');
+  if (em) em.textContent = d.open ? '접기 −' : '펼치기 +';
+}, true);

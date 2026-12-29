@@ -71,14 +71,14 @@ export function html(ctx) {
     return `
     <div class="topbar">
       <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-      <span class="ttl">선생님 채팅</span>
+      <h1 class="ttl">선생님 채팅</h1>
     </div>
     <div class="pad">
       <div class="locked-card" style="margin-top:24px">
         <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
         <h4>예약 확정 후 선생님 채팅이 열려요</h4>
         <p>예약이 확정되면 담당 선생님과 1:1 채팅을 시작할 수 있어요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.</p>
-        <div class="lk-btns"><button class="btn soft" type="button" data-act="toConsult">상담 탭으로 가기</button></div>
+        <div class="lk-btns"><button class="btn soft" type="button" data-act="toConsult">상담팀 대화방으로 가기</button></div>
       </div>
     </div>`;
   }

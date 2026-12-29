@@ -47,7 +47,7 @@ export function html(ctx) {
     : lockWord;
 
   /* v227 — 홈에서 이동해 온 '더 알아보기'(자가 측정·이용 과정·후기) + '병원 통원 비교'
-     v229 — UX-03: 마이의 중복 FAQ 6개는 제거하고 정본(채팅 탭 검색 가능 FAQ 13개)으로 가는 행 1개로 통합 */
+     v229 — UX-03: 마이의 중복 FAQ 6개는 제거하고 정본(채팅 화면 검색 가능 FAQ 13개)으로 가는 행 1개로 통합 */
   const moreOpen227 = ctx.state._myMoreOpen227 === 'more';
   const bookable227 = ctx.hasBookable();
   const reviews227 = ctx.serverReviews().slice(0, 3);
@@ -74,7 +74,7 @@ export function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${esc(u.name)}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
-          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">내 정보</button>
+          <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
@@ -86,21 +86,21 @@ export function html(ctx) {
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>${esc(kg.nickname || '카카오')}</h2><p>카카오 로그인됨 · 휴대폰 번호 미연결</p></div>
-          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">번호 연결</button>
+          <button class="btn line" type="button" data-act="kakaoLink" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">번호 연결</button>
         </div>
         <p class="notice" style="margin-top:12px">카카오 로그인됨 · 예약할 때 번호 인증 한 번만 하면 되고, 번호를 연결하면 이용권·포인트·기록을 볼 수 있어요</p>
       </div>` : `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
           <div><h2>로그인 전</h2><p>로그인하면 내 재활 메뉴가 열려요</p></div>
-          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size:.9375rem;font-weight:600;white-space:nowrap">로그인</button>
+          <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">로그인</button>
         </div>
         <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
       </div>`);
 
   return `
   <div class="topbar">
-    <span class="ttl">마이</span>
+    <h1 class="ttl">마이</h1>
     <div class="spacer"></div>
     <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="notifs" aria-label="알림함">${icon('bell', { size: 23, stroke: 2 })}</button>
@@ -166,7 +166,7 @@ export function html(ctx) {
     </div>
 
     <div class="legal">
-      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담 탭에서 남겨 주세요 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
+      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담팀 대화방에서 남겨 주세요 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
@@ -179,7 +179,7 @@ export function html(ctx) {
         <summary><span><b>더 알아보기</b><small>자가 측정 · 이용 과정 · 후기</small></span><em>펼치기 +</em></summary>
         <div class="hm220-body">
           <section class="hm220-sub" id="homeTools220" aria-label="1분 자가 측정">
-            <h4 class="hm220-h">1분 자가 측정</h4>
+            <h3 class="hm220-h">1분 자가 측정</h3>
             <p class="hm220-p">지금 상태를 숫자로 확인해 보세요</p>
             <div class="tool-grid">
               <button class="tool a" type="button" data-act="tool" data-kind="fall">
@@ -199,7 +199,7 @@ export function html(ctx) {
           </section>
 
           <section class="hm220-sub" id="homeSteps220" aria-label="이렇게 시작해요" tabindex="-1">
-            <h4 class="hm220-h">이렇게 시작해요</h4>
+            <h3 class="hm220-h">이렇게 시작해요</h3>
             <p class="hm220-p home-sub209">${bookable227 ? '면허를 확인한 선생님이 집으로 방문해요. 첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.' : '면허를 확인한 선생님이 곧 활동을 시작해요. 지금은 상담과 오픈 알림을 받고 있어요.'}</p>
             <div class="steps">
               <div class="step"><span class="n">1</span><div><b>${bookable227 ? '선생님 고르고 무료 평가 요청' : '선생님 고르고 오픈 알림 받기'}</b><p>${bookable227 ? '원하는 선생님을 고르고 날짜를 정하면 돼요.' : '마음에 드는 선생님을 찾아 알림을 신청해 두세요.'}</p></div></div>
@@ -209,7 +209,7 @@ export function html(ctx) {
           </section>
 
           <section class="hm220-sub" id="homeReviews" aria-label="확인된 후기">
-            <h4 class="hm220-h">확인된 후기</h4>
+            <h3 class="hm220-h">확인된 후기</h3>
             <p class="hm220-p">실제 방문을 마친 분들이 남긴 후기만 보여드려요</p>
             ${reviews227.length
     ? `${reviews227.map(reviewCardHtml).join('')}<p class="notice" style="margin-top:6px">운영 확인(승인)을 거친 후기에만 별점이 표시돼요. 가짜 후기·가짜 별점은 넣지 않아요.</p>`
@@ -221,9 +221,9 @@ export function html(ctx) {
 
     <div class="sec" id="homeFaqCompareWrap225">
       <!-- v229 — UX-03: FAQ 정본은 채팅 탭(검색 가능 13개) 하나. 마이에는 바로 가는 행 1개만 둔다 -->
-      <button class="my-faq-row229" id="myFaqRow229" type="button" data-act="gofaq" aria-label="자주 묻는 질문 13개 — 채팅 탭에서 검색해서 찾아보기">
+      <button class="my-faq-row229" id="myFaqRow229" type="button" data-act="gofaq" aria-label="자주 묻는 질문 13개 — 채팅 화면에서 검색해서 찾아보기">
         <span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>
-        <span class="mfr-t229"><b>자주 묻는 질문 13개</b><small>가격·환불·이용 방법 · 채팅 탭에서 검색해 보세요</small></span>
+        <span class="mfr-t229"><b>자주 묻는 질문 13개</b><small>가격·환불·이용 방법 · 채팅 화면에서 검색해 보세요</small></span>
         <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
       </button>
       <details class="home-more214 home-more220 faq-compare225" id="homeFaqCompare225">
@@ -287,7 +287,7 @@ export function mount(host, ctx) {
     else if (a === 'manage') ctx.sheets.openManage(ctx);
     else if (a === 'tool') { if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx); }
     else if (a === 'gofaq') {
-      /* v228 — UX-04: "상담 탭 Q&A 전체 보기"는 채팅 탭 FAQ가 열린 상태로 진입 */
+      /* v228 — UX-04: "상담팀 대화방 Q&A 전체 보기"는 채팅 화면 FAQ가 열린 상태로 진입 */
       ctx.state._consultFaqOpen228 = true;
       ctx.go('consult', { anchor: 'faq' });
     }

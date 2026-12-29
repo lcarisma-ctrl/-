@@ -82,7 +82,7 @@ export function html(ctx, id) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">선생님 소개</span>
+    <h1 class="ttl">선생님 소개</h1>
     <div class="spacer"></div>
     <button class="share-pill" type="button" data-act="share" aria-label="선생님 소개 공유">${icon('share', { size: 18, stroke: 2 })}<span>공유</span></button>
   </div>
@@ -142,7 +142,7 @@ export function html(ctx, id) {
     <div class="sec">
       <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
       ${revs.length
-    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size:1rem;color:var(--navy)">별점 ${rsum.avgStars} / 5</b><span style="font-size:.82rem;color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
+    ? `<div class="card" style="padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px"><b style="font-size: var(--fs-16);color: var(--ink)">별점 ${rsum.avgStars} / 5</b><span style="font-size: var(--fs-13);color:var(--sub);font-weight:700">후기 ${rsum.count}개 · 운영 확인 완료</span></div>`
       + revs.slice(0, 5).map(reviewCardHtml).join('')
     : `<div class="rec-empty">
         <h3>아직 후기가 없어요</h3>
@@ -214,7 +214,7 @@ export function mount(el, ctx, id) {
     <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>첫 결제 시 40분 무료 평가 쿠폰</small></button>
   </div></div>`;
   } else {
-    const label = example ? '합류하면 알려받기' : '예약 오픈 소식 받기';
+    const label = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta is-two">
     <button class="btn start-btn222" type="button" data-act="start"><span>${label}</span></button>
   </div></div>`;

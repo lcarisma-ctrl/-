@@ -109,7 +109,7 @@ export function html(ctx) {
     <button class="loc-pill" id="locPill" type="button" data-act="region" aria-label="방문 지역 선택">
       ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}
     </button>
-    <!-- v231 — 채팅 탭을 대신하는 상시 입구: 상단 헤더 채팅 아이콘(44×44) -->
+    <!-- v231 — 채팅 화면을 대신하는 상시 입구: 상단 헤더 채팅 아이콘(44×44) -->
     <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
@@ -213,7 +213,7 @@ export function html(ctx) {
       <details class="legal-more219 home-legal-more227" id="homeLegal219">
         <summary>안내·사업자 정보</summary>
         <div class="legal">
-        <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담 탭에서 남겨 주세요.</p>
+        <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담팀 대화방에서 남겨 주세요.</p>
         <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
         <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
         <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>

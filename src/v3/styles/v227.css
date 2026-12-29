@@ -7,7 +7,7 @@
 /* 1) 리스트 카드 ---------------------------------------------------------- */
 .chatlist226--ai227 { margin-top: 12px; }
 .chatrow226--ai227 .cr226-av--ai,
-.cr226-av--ai { background: linear-gradient(150deg, #2B6BE0 0%, #14213D 100%); }
+.cr226-av--ai { background: linear-gradient(150deg, #1B64DA 0%, #0F1F3D 100%); }
 .chatrow226--ai227 .ai-sub227 { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
 .ai-badge227 { background: var(--navy); color: var(--gray-0); }   /* honest AI badge — white on navy */
 
@@ -21,11 +21,11 @@
 .cr-msg226.me227 { justify-content: flex-end; }
 .cr-bubble226.me227 {
   background: var(--blue-d); border-color: var(--blue-d);
-  border-radius: 16px 4px 16px 16px; box-shadow: none;
+  border-radius: var(--r-md) var(--r-xs) var(--r-md) var(--r-md); box-shadow: none;
 }
 .cr-bubble226.me227 p { color: var(--gray-0); }
-.ai-119227 { width: auto; min-height: 44px; margin-top: 10px; padding: 8px 12px; font-size: var(--fs-13); border-radius: 12px; background: var(--danger-bg); color: var(--danger-ink); font-weight: var(--fw-eb); }
-.ai-tobubble227 { width: auto; min-height: 44px; margin-top: 10px; padding: 8px 12px; font-size: var(--fs-13); border-radius: 12px; }
+.ai-119227 { width: auto; min-height: 44px; margin-top: 10px; padding: 8px 12px; font-size: var(--fs-13); border-radius: var(--r-sm); background: var(--danger-bg); color: var(--danger-ink); font-weight: var(--fw-eb); }
+.ai-tobubble227 { width: auto; min-height: 44px; margin-top: 10px; padding: 8px 12px; font-size: var(--fs-13); border-radius: var(--r-sm); }
 
 /* 3) 빠른 질문 칩 5개 ---------------------------------------------------- */
 .ai-quick227 { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px var(--pad) 0; }

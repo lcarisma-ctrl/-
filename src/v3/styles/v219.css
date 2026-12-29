@@ -12,11 +12,11 @@
 /* 1) 상담 — '더 알려주실 내용(선택)' 은 어떤 경로로 들어와도 기본 접힘.
       닫힌 details 내용은 display:none 으로 DOM 높이 0 (open === false 와 함께 이중 고정) */
 .inq-more209:not([open]) > .inq-more-body209 { display: none; }
-.inq-more209 > summary:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; border-radius: 16px; }
+.inq-more209 > summary:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; border-radius: var(--r-md); }
 
 /* 2) 홈 첫 화면 3초 룰 — 핵심 1문장 + 짧은 보조(최대 2문장) + 주 CTA 1개 + 안심 1줄 */
 .hello { padding: var(--sp-3) var(--pad) 0; }
-.hello h1 { font-size: var(--fs-28); line-height: 1.28; letter-spacing: -.035em; color: var(--navy); }
+.hello h1 { font-size: var(--fs-28); line-height: 1.28; letter-spacing: -.035em; color: var(--ink); }
 .hello .hello-sub219 { margin: var(--sp-2) 0 0; font-size: var(--fs-15); line-height: 1.55; color: var(--sub); font-weight: var(--fw-r); word-break: keep-all; }
 .hello-cta { margin-top: var(--sp-4); }
 .hello-cta .btn.hello-main209 { min-height: var(--cta-h-lg); background: var(--blue-d); font-size: var(--fs-16); font-weight: var(--fw-eb); border-radius: var(--r-btn); }
@@ -39,8 +39,8 @@
 
 /* 4) 홈 섹션 정리 — FAQ·비교표 한 섹션 · 작은 고지/안내문 기본 접힘(details) */
 .sec > .home-more214 + .home-more214 { margin-top: var(--sp-2); }
-.price-rule-more219 { margin-top: var(--sp-3); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(0,0,0,.14); overflow: hidden; }   /* v221 — 어두운 틴트(대비 ≥5.8:1) */
-.price-rule-more219 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--tap); padding: 0 14px; font-size: var(--fs-15); font-weight: var(--fw-sb); color: #E6F0FF; }
+.price-rule-more219 { margin-top: var(--sp-3); border: 1px solid rgba(255,255,255,.22); border-radius: var(--r-sm); background: rgba(0,0,0,.14); overflow: hidden; }   /* v221 — 어두운 틴트(대비 ≥5.8:1) */
+.price-rule-more219 > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: var(--tap); padding: 0 14px; font-size: var(--fs-15); font-weight: var(--fw-sb); color: #DCE9FF; }
 .price-rule-more219 > summary::-webkit-details-marker { display: none; }
 .price-rule-more219 > summary span { font-size: var(--fs-15); font-weight: var(--fw-eb); color: #fff; }
 .price-rule-more219[open] > summary span { font-size: 0; }
@@ -60,7 +60,7 @@
 /* 5) 데스크톱 좌측 소개 패널 — 핵심 헤드라인 + 2줄 요약 + 3칸 신뢰만 */
 @media (min-width: 960px) {
   .stage__copy { width: 420px; margin-right: 56px; }
-  .stage__copy .stage__title { margin-top: 40px; font-size: 2.5rem; line-height: 1.24; }
+  .stage__copy .stage__title { margin-top: 40px; font-size: var(--fs-34); line-height: 1.24; }
   .stage__copy .stage__lead { margin-top: 16px; font-size: var(--fs-16); line-height: 1.55; }
   .stage__trust { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; }
   .stage__trust li { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3); border-radius: var(--r-md); background: rgba(255,255,255,.72); border: 1px solid var(--line); }

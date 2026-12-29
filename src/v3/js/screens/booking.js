@@ -179,13 +179,13 @@ function payReturnHTML(ctx) {
   if (!r) return '';
   if (r.type === 'confirming') {
     return '<div class="card" id="payReturnBox" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft)"><b style="color:var(--ink-title)">결제를 확인하고 있어요…</b>'
-      + '<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">카드를 닫지 마세요. 잠시만 기다려 주세요.</p></div>';
+      + '<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub)">카드를 닫지 마세요. 잠시만 기다려 주세요.</p></div>';
   }
   const title = r.type === 'timeout' ? '결제가 아직 확인되지 않았어요.' : (r.type === 'mismatch' ? '결제 금액을 확인하지 못해 확정하지 않았어요.' : '결제를 마치지 못했어요.');
   return `<div class="card" id="payReturnBox" role="alert" style="margin-bottom:12px;border:1px solid #F3C9C9;background:#FFF7F7">`
     + `<b style="color:#B42318">${title}</b>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub)">${escA(r.message || '')}${r.orderId ? `<br>주문번호 ${escA(r.orderId)}` : ''}</p>`
-    + '<p style="margin-top:6px;font-size:.82rem;color:var(--sub)">금액이 청구되지 않았거나 자동으로 취소돼요. 다시 시도하거나 고객센터로 문의해 주세요.</p></div>';
+    + `<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub)">${escA(r.message || '')}${r.orderId ? `<br>주문번호 ${escA(r.orderId)}` : ''}</p>`
+    + '<p style="margin-top:6px;font-size: var(--fs-13);color:var(--sub)">금액이 청구되지 않았거나 자동으로 취소돼요. 다시 시도하거나 고객센터로 문의해 주세요.</p></div>';
 }
 
 function ctaHTML(ctx) {
@@ -226,7 +226,7 @@ function blockedHTML(p, ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">무료 평가 상담</span>
+    <h1 class="ttl">무료 평가 상담</h1>
   </div>
   <div class="pad" style="padding-top:8px">
     <section class="card consult-turn214" id="bookingBlocked" role="note">
@@ -252,8 +252,8 @@ export function html(ctx) {
   const drPlan = dr ? planInfo(ctx, dr.product || 'eval') : null;
   const drHas = !!(dr && (dr.dateIso || dr.step === 2 || isPaidProduct(dr.product)));
   const resumeBanner = (b.step === 1 && dr && drHas && !b._fromDraft && !b.dateIso)
-    ? `<div class="card" id="draftBanner" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft);padding:14px 15px"><b style="display:block;font-size:.92rem;color:var(--navy)">작성 중인 예약이 있어요</b>`
-      + `<p style="margin:5px 0 10px;font-size:.82rem;color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${drPlan ? drPlan.name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
+    ? `<div class="card" id="draftBanner" style="margin-bottom:12px;border:1px solid var(--blue-ring);background:var(--blue-soft);padding:14px 15px"><b style="display:block;font-size: var(--fs-15);color: var(--ink)">작성 중인 예약이 있어요</b>`
+      + `<p style="margin:5px 0 10px;font-size: var(--fs-13);color:var(--sub)">${dr.partnerId ? (PARTNERS.find((x) => x.id === dr.partnerId) || PARTNERS[0]).name : ''} · ${drPlan ? drPlan.name : ''} · ${dr.dateIso ? ctx.dateLabelIso(dr.dateIso) : '날짜 미선택'} ${dr.time || ''}</p>`
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="btn sm" type="button" data-act="draftResume">이어서 하기</button><button class="btn line sm" type="button" data-act="draftDiscard">지우기</button></div></div>'
     : '';
   if (b.step === 2) {
@@ -265,7 +265,7 @@ export function html(ctx) {
     return `
     <div class="topbar">
       <button class="iconbtn" type="button" data-act="back" aria-label="이전 단계">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-      <span class="ttl">예약하기</span>
+      <h1 class="ttl">예약하기</h1>
     </div>
     <div class="pad" style="padding-top:4px;padding-bottom:250px">
       ${payReturnHTML(ctx)}
@@ -287,7 +287,7 @@ export function html(ctx) {
           <button class="btn soft sm" type="button" data-act="addrSearch">주소 검색</button>
           <button class="btn line sm" type="button" data-act="addrNow">현재 위치로 찾기</button>
         </div>
-        <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size:.82rem;font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
+        <div style="margin-bottom:12px"><p class="flabel" style="margin:0 0 6px;font-size: var(--fs-13);font-weight:700;color:var(--sub)">불편한 곳 (선택)</p>
           <div class="chips inline" role="group" aria-label="불편한 곳 선택">${SYMPTOMS.map((sy) => `<button class="chip" type="button" data-symp="${sy}" aria-pressed="${(b.symptoms || []).includes(sy)}">${sy}</button>`).join('')}</div></div>
         <div class="field" style="margin-bottom:0"><label for="inMemo">선생님께 전할 말 (선택)</label>
           <textarea id="inMemo" rows="3" placeholder="예) 뇌졸중 이후 왼쪽 다리가 약해요. 엘리베이터가 있습니다.">${escA(b.memo)}</textarea></div>
@@ -328,7 +328,7 @@ export function html(ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">예약하기</span>
+    <h1 class="ttl">예약하기</h1>
   </div>
   <div class="pad" style="padding-top:4px;padding-bottom:180px">
     ${resumeBanner}

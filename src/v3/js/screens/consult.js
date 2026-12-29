@@ -26,7 +26,7 @@ function aiBubble227(m) {
   return `<div class="cr-msg226 ai227" data-ai-who="ai"><span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 18, stroke: 2 })}</span>`
     + `<div class="cr-bubble226 ai227"><b>AI 자동 안내 도우미</b><p>${escA(m.text)}</p>`
     + (m.medical ? `<a class="btn ai-119227" href="tel:119">${icon('phone', { size: 16, stroke: 2 })}119에 전화하기</a>` : '')
-    + (m.toTeam ? `<button class="btn line ai-tobubble227" type="button" data-act="toTeamRoom">${icon('chat', { size: 16, stroke: 2 })}${escA(AI_TEAM_BTN)}</button>` : '')
+    + (m.toTeam ? `<button class="btn line ai-tobubble227" type="button" data-act="toTeamRoom">${icon('users', { size: 16, stroke: 2 })}${escA(AI_TEAM_BTN)}</button>` : '')
     + '</div></div>';
 }
 
@@ -159,7 +159,7 @@ export function html(ctx) {
             ${PROXY_RELATIONS.map((x) => `<option value="${x}"${c.relation === x ? ' selected' : ''}>${x}</option>`).join('')}
           </select>
           <p class="err" id="errInqRelation">보호자 관계를 선택해 주세요</p></div>
-        <p class="inq-proxy-h" style="margin-top:6px">방문 대상자(어르신) 정보 <small>방문 대상자 정보는 상담과 방문 일정 안내에만 사용해요</small></p>
+        <p class="inq-proxy-h" style="margin-top:6px">방문 대상자 정보 <small>상담과 방문 일정 안내에만 사용해요</small></p>
         <div class="field" id="fInqTargetName"><label for="inqTargetName">방문 대상자 성함 <span class="req" aria-hidden="true">*</span></label>
           <input id="inqTargetName" type="text" maxlength="20" placeholder="예) 김순자" autocomplete="off" aria-required="true" aria-invalid="false" aria-describedby="errInqTargetName" value="${escA(c.targetName || '')}">
           <p class="err" id="errInqTargetName">방문 대상자 성함을 입력해 주세요</p></div>
@@ -182,7 +182,7 @@ export function html(ctx) {
       </div>` : '';
 
   const formOpenBtn211 = `<button class="inq-open211" type="button" id="inqOpen211" data-act="openform" aria-expanded="${formOpen211 ? 'true' : 'false'}" aria-controls="inqFormWrap">
-      <span class="io-t"><b>상담 신청하기</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
+      <span class="io-t"><b>상담 신청</b><small>이름과 연락처만 남기면 돼요 · 1분이면 끝나요</small></span>
       <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
     </button>`;
   const form = `
@@ -197,7 +197,7 @@ export function html(ctx) {
         </div>
       </div>` : ''}
       <button class="inq-proxy-toggle" type="button" id="inqProxyToggle" role="switch" aria-checked="${proxyOn}" aria-label="가족이 대신 신청">
-        <span class="ipt-txt"><b>가족이 대신 신청</b><small>보호자·자녀가 어르신 대신 상담을 남길 수 있어요</small></span>
+        <span class="ipt-txt"><b>가족·보호자가 대신 신청</b><small>자녀·배우자 등 가족이 대신 상담을 남길 수 있어요</small></span>
         <span class="ipt-sw" aria-hidden="true"><i></i></span>
       </button>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
@@ -232,7 +232,7 @@ export function html(ctx) {
           <small>이름·휴대폰 번호는 문의 확인과 똑똑쌤 상담팀 전화와 문의 관련 문자·알림톡 발송에만 사용합니다</small></span>
       </button>
       <p class="inq-pre209" id="inqPre209">제출 전에는 전송되지 않아요</p>
-      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">상담 신청하기</button>
+      <button class="btn" type="button" id="inqSubmit"${baseOk207 ? '' : ' disabled'} aria-disabled="${baseOk207 ? 'false' : 'true'}">상담 신청 보내기</button>
       <p class="fine" id="inqSubmitHint" role="status" style="margin:8px 0 0;text-align:center"${baseOk207 ? ' hidden' : ''}>이름과 번호를 입력하면 신청할 수 있어요.</p>
       <p class="notice" style="margin-top:14px;text-align:center">남긴 문의는 똑똑쌤 상담팀이 확인한 뒤 남겨주신 번호로 전화드려요.<br>급하지 않은 문의는 카카오가 더 빨라요.<br>긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>
     </div>`;
@@ -248,8 +248,8 @@ export function html(ctx) {
       </div>
     </div>`;
 
-  /* v226 — 상담 탭 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형)
-     v227 — 채팅 탭 맨 아래 '똑똑쌤 AI 도우미' 카드 + 대화형 AI 방(클라이언트 자동 안내) */
+  /* v226 — 상담팀 대화방 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형)
+     v227 — 채팅 화면 맨 아래 '똑똑쌤 AI 도우미' 카드 + 대화형 AI 방(클라이언트 자동 안내) */
   const supplySt = supplyState();
   const statusLine = supplySt === SUPPLY_STATE.S0 ? '지금은 상담만 받고 있어요'
     : (supplySt === SUPPLY_STATE.S1 ? '예약 전 궁금한 점을 먼저 물어보세요' : '');
@@ -257,7 +257,7 @@ export function html(ctx) {
   const aiRoom = c.room === 'ai';
   const aiHistory = (Array.isArray(c.aiMsgs) ? c.aiMsgs : []).map(aiBubble227).join('');
 
-  /* v228 — UX-04: gofaq("상담 탭 Q&A 전체 보기")는 채팅 탭 FAQ가 열린 상태로 진입한다 */
+  /* v228 — UX-04: gofaq("상담팀 대화방 Q&A 전체 보기")는 채팅 화면 FAQ가 열린 상태로 진입한다 */
   const faqOpen228 = !!ctx.state._consultFaqOpen228;
   const faqBlock = `
     <div class="sec" id="faq">
@@ -282,10 +282,10 @@ export function html(ctx) {
     return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="roomBack" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">똑똑쌤 AI 도우미</span>
+    <h1 class="ttl">똑똑쌤 AI 도우미</h1>
     <span class="cobadge226 ai-badge227">AI</span>
     <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="toTeamRoom" aria-label="똑똑쌤 상담팀 대화방 열기">${icon('chat', { size: 22, stroke: 2 })}</button>
+    <button class="iconbtn" type="button" data-act="toTeamRoom" aria-label="똑똑쌤 상담팀 대화방 열기">${icon('users', { size: 22, stroke: 2 })}</button>
   </div>
   <div class="chatroom226 airoom227" id="aiRoom227">
     <div class="chat-notice" id="aiNotice227" role="note"><b>${AI_NOTICE_LEAD}</b> ${AI_NOTICE_BODY}</div>
@@ -299,7 +299,7 @@ export function html(ctx) {
     </div>
     <div class="ai-team227" id="aiTeam227">
       <p>실제 예약·환불·개인 문의는 똑똑쌤 상담팀이 도와드려요.</p>
-      <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('chat', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
+      <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('users', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
     </div>
     <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
   </div>`;
@@ -309,10 +309,10 @@ export function html(ctx) {
     return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="roomBack" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <span class="ttl">똑똑쌤 상담팀</span>
+    <h1 class="ttl">똑똑쌤 상담팀</h1>
     <span class="cobadge226">공식</span>
     <div class="spacer"></div>
-    <a class="iconbtn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" aria-label="카카오톡 채널 열기">${icon('chat', { size: 22, stroke: 2 })}</a>
+    <a class="iconbtn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" aria-label="카카오톡 채널 열기 (새 창)">${icon('kakao', { size: 22, stroke: 2 })}</a>
   </div>
   <div class="chatroom226" id="consultRoom226">
     <p class="cr-day226">오늘</p>
@@ -324,7 +324,7 @@ export function html(ctx) {
       </div>
     </div>
     <div class="cr-quick226">
-      <a class="btn kk" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('chat', { size: 19, stroke: 2 })}카카오톡으로 상담하기</a>
+      <a class="btn kk" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('kakao', { size: 19, stroke: 2 })}카카오톡으로 상담하기</a>
       <button class="btn line" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화로 답변받기</button>
     </div>
     <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> 로 전화 주세요.</p>
@@ -338,7 +338,8 @@ export function html(ctx) {
 
   return `
   <div class="topbar">
-    <span class="ttl">채팅</span>
+    <button class="iconbtn" type="button" data-act="chatExit" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
+    <h1 class="ttl">채팅</h1>
     <div class="spacer"></div>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
@@ -576,7 +577,7 @@ export function mount(el, ctx) {
     const aiWrap = aiFixedEl ? aiFixedEl.querySelector('.ai-fixed228') : null;
     const tabEl228 = document.getElementById('tabbar');
     const tabH228 = tabEl228 && tabEl228.getBoundingClientRect ? Math.round(tabEl228.getBoundingClientRect().height) : 0;
-    if (aiWrap && tabH228 > 0) aiWrap.style.setProperty('--ai-tabbar-h228', `${tabH228}px`);
+    if (aiWrap) aiWrap.style.setProperty('--ai-tabbar-h228', `${tabH228 > 0 ? tabH228 : 0}px`);
   }
   /* v228 — UX-02: 상담 폼 입력칸 포커스·키보드(뷰포트 축소) 시 하단 탭바에 가리지 않게 스크롤 여백 보강 */
   const ensureInqVisible228 = () => {
@@ -659,6 +660,7 @@ export function mount(el, ctx) {
       else if (a === 'openTeamRoom' || a === 'toTeamRoom') setRoom227('team');
       else if (a === 'openAiRoom') setRoom227('ai');
       else if (a === 'roomBack') setRoom227('');
+      else if (a === 'chatExit') ctx.back('home');
       else if (a === 'aiAsk') aiSubmit227(b.dataset.q || '');
       else if (a === 'aiSend') { const aiIn = document.getElementById('aiInput227'); if (aiIn) aiSubmit227(aiIn.value); }
       /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
@@ -684,10 +686,10 @@ export function mount(el, ctx) {
         if (cur === pre) { ctx.toast('이미 검색어 문구가 들어가 있어요'); return; }
         ctx.sheets.openSheet('문의 내용을 바꿀까요?',
           '<p class="sheet-lead">이미 적어 둔 문의 내용이 있어요. 지금 내용을 지우고 검색어 문구로 바꿀지 골라 주세요. 그대로 두면 기존 내용은 바뀌지 않아요.</p>'
-          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size:.8rem;color:var(--sub)">지금 적어 둔 내용</b>'
-          + `<p id="inqCtxOldBody" style="margin:6px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink);white-space:pre-wrap">${escA(c.body)}</p></div>`
-          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size:.8rem;color:var(--sub)">검색어 문구</b>'
-          + `<p id="inqCtxNewBody" style="margin:6px 0 0;font-size:.86rem;line-height:1.6;color:var(--ink)">${escA(pre)}</p></div>`
+          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size: var(--fs-13);color:var(--sub)">지금 적어 둔 내용</b>'
+          + `<p id="inqCtxOldBody" style="margin:6px 0 0;font-size: var(--fs-14);line-height:1.6;color:var(--ink);white-space:pre-wrap">${escA(c.body)}</p></div>`
+          + '<div class="card" style="padding:14px 16px"><b style="display:block;font-size: var(--fs-13);color:var(--sub)">검색어 문구</b>'
+          + `<p id="inqCtxNewBody" style="margin:6px 0 0;font-size: var(--fs-14);line-height:1.6;color:var(--ink)">${escA(pre)}</p></div>`
           + '<button class="btn" type="button" id="inqCtxReplace">문구로 바꾸기</button>'
           + '<button class="btn line" type="button" id="inqCtxKeep" style="margin-top:9px">기존 내용 그대로 두기</button>');
         const sb = document.getElementById('sheetBody');
@@ -859,7 +861,7 @@ export function mount(el, ctx) {
         if (t) t.scrollIntoView({ block: 'start' });
       }).catch((err) => {
         ctx.state._inqBusy = false;
-        if (btn) { btn.disabled = false; btn.textContent = '상담 신청하기'; }
+        if (btn) { btn.disabled = false; btn.textContent = '상담 신청 보내기'; }
         syncSubmitState207();
         const code = (err && err.code) || '';
         if (code === 'network' || code === 'timeout') ctx.toast('인터넷 연결을 확인해 주세요. 문의가 보내지지 않았어요');

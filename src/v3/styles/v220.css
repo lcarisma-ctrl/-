@@ -38,7 +38,7 @@
 .home-more220 > summary { min-height: var(--tap); }
 .hm220-body { display: grid; gap: var(--sp-5); padding: var(--sp-4); }
 .hm220-sub { display: grid; gap: var(--sp-2); min-width: 0; }
-.hm220-h { margin: 0; font-size: var(--fs-15); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--navy); }
+.hm220-h { margin: 0; font-size: var(--fs-15); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); }
 .hm220-p { margin: 0; font-size: var(--fs-15); line-height: 1.55; color: var(--sub); word-break: keep-all; }
 .hm220-sub .sl-safety { margin: 0; }
 .hm220-sub .tool-grid { margin-top: var(--sp-1); }

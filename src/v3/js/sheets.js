@@ -27,6 +27,10 @@ let closeTimer = null;
    (예: 시트 닫기 + 라우트 이동 → closeSheet(true) → 다시 열기 하면 옛 transitionend 가 새 시트의 'on' 을 떼어 내던 문제) */
 let closeSeq = 0;
 let lastFocus = null;
+/* v232 — 허브(＋ 시작)를 포인터로 열었는지 기억해, 닫을 때 #tabStart 에 파란 포커스 링이 남지 않게 한다 */
+let lastFocusPointer = false;
+let lastPointerAt = 0;
+try { document.addEventListener('pointerdown', () => { lastPointerAt = Date.now(); }, true); } catch (_) {}
 /* v207 — 바텀 시트도 뒤로가기 1회로 먼저 닫는다(모달 뒤로가기 = 이전 탭으로 이동 방지).
    열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), popstate 가 오면 그 항목을 닫는 데만 쓴다.
    닫기 버튼·배경 탭·Esc 로 닫으면 쌓아 둔 항목을 history.back() 으로 되돌려 히스토리를 깨끗이 유지한다. */
@@ -111,6 +115,7 @@ export function openSheet(title, html, footHtml, opts) {
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
+    lastFocusPointer = (Date.now() - lastPointerAt < 800);
     pushSheetHistory();
   }
   /* v231 — 허브 시트 등에서 닫힘 후 포커스 복귀 대상을 지정할 수 있다 */
@@ -140,7 +145,13 @@ export function closeSheet(instant = false, fromBack = false) {
   const sheetEl = wrap.querySelector('.sheet');
   const seq = ++closeSeq;
   const refocus = () => {
-    try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
+    try {
+      if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') {
+        /* v232 — 포인터로 연 ＋ 시작 허브를 닫을 때는 탭 버튼에 포커스 링을 남기지 않는다(키보드 열기는 링 유지) */
+        if (lastFocusPointer && lastFocus.id === 'tabStart') lastFocus.blur();
+        else lastFocus.focus({ preventScroll: true });
+      }
+    } catch (_) {}
     lastFocus = null;
   };
   let done = false;
@@ -170,16 +181,17 @@ dim.addEventListener('click', () => closeSheet());
 closeBtn.addEventListener('click', () => closeSheet());
 
 /* ---------- v231 — 중앙 '＋ 시작' 허브 시트 ----------
-   '무엇을 시작할까요?' + 4퀵액션(44px 원형 소프트블루 아이콘 타일).
-   ① 선생님 찾기 #/find ② 상담 신청하기 #/consult(상담 폼 펼침) ③ 오늘 기록하기 #/records(로그인 전 잠금 유지)
-   ④ 선생님으로 지원하기(지원 시트) + 채팅·상담 대화방 열기(리스트).
-   기존 .sheet-wrap 를 그대로 쓰고 .hub231 변형만 더한다(등장 32px→0 · .3s ease-out · 퇴장은 기존 240ms). */
+   v232 — 고객에게 실제로 유용한 3개 퀵액션으로 정리:
+     ① 상담 신청하기(상담팀 대화방 + 상담 폼) ② 오늘 기록하기(게스트는 로그인 안내) ③ 합류/예약 오픈 소식 받기
+   빼기: '선생님 찾기'(찾기 탭과 중복) · '채팅·상담 대화방 열기'(상담 신청과 중복) · '선생님으로 지원하기'(마이·홈에 이미 있음) */
 export function openStartHub231(ctx) {
+  const st = supplyState();
+  const notifyLabel = st === SUPPLY_STATE.S1 ? '예약 오픈 소식 받기' : '합류 소식 받기';
+  const loggedIn = ctx.user().loggedIn;
   const items = [
-    { k: 'find', ic: 'search', t: '선생님 찾기', s: '예시 프로필 확인하고 합류 소식 받기' },
-    { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '카카오톡 상담과 전화 상담 요청' },
-    { k: 'records', ic: 'records', t: '오늘 기록하기', s: '통증 점수와 운동, 낙상 자가 체크' },
-    { k: 'apply', ic: 'user-plus', t: '선생님으로 지원하기', s: '면허 확인 후 원하는 대로 활동' },
+    { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
+    { k: 'records', ic: 'records', t: loggedIn ? '오늘 기록하기' : '기록·일정 보기', s: loggedIn ? '통증 점수와 운동, 낙상 자가 체크' : '로그인 후 볼 수 있어요' },
+    { k: 'notify', ic: 'bell', t: notifyLabel, s: '선생님이 합류하면 가장 먼저 알려드려요' },
   ];
   openSheet('무엇을 시작할까요?',
     '<div class="hub-list" id="startHubList">'
@@ -187,24 +199,21 @@ export function openStartHub231(ctx) {
       + `<span class="hub-ic" aria-hidden="true">${icon(it.ic, { size: 22, stroke: 2 })}</span>`
       + `<span class="hub-tx"><span class="hub-t">${it.t}</span><span class="hub-s">${it.s}</span></span>`
       + `<span class="hub-chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`).join('')
-    + '</div>'
-    + '<button class="hub231-chatlink" type="button" data-hub="chat" id="hub-chat">채팅·상담 대화방 열기</button>',
+    + '</div>',
     '', { enterClass: 'hub231', returnFocus: document.getElementById('tabStart') });
   const tabStart = document.getElementById('tabStart');
   if (tabStart) tabStart.setAttribute('aria-expanded', 'true');
   const go = (k) => {
     /* v231 — 먼저 화면을 바꾸고 즉시 닫는다. closeSheet(true) 뒤에 해시를 바꾸면
        releaseSheetHistory 의 history.back() 이 뒤늦게 도착해 방금 바꾸는 해시를 되돌린다. */
-    if (k === 'find') { ctx.go('find'); closeSheet(true); }
-    else if (k === 'chat') { ctx.go('consult'); closeSheet(true); }
-    else if (k === 'consult') {
+    if (k === 'consult') {
       /* 기존 상담 딥링크와 같은 동선 — 상담팀 방 + 상담 폼 펼침 */
       ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
       ctx.state._consultKeepForm = true;
       ctx.go('consult', { anchor: 'inquiry' });
       closeSheet(true);
     } else if (k === 'records') { ctx.go('records'); closeSheet(true); }
-    else if (k === 'apply') { openApply(ctx); }  /* 시트 내용을 지원 시트로 바로 교체(허브 변형 해제) */
+    else if (k === 'notify') { openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() }); }
   };
   bodyEl.querySelectorAll('[data-hub]').forEach((b) => b.addEventListener('click', () => go(b.dataset.hub)));
   /* 포커스는 시트 첫 항목으로 */
@@ -287,7 +296,7 @@ export function openS0Pick230(ctx) {
     '<div id="s0Pick230">'
     + '<p class="sheet-lead s0pick230-lead" id="s0PickLead230">지금은 확인을 마친 선생님이 아직 없어요. 상담 신청이나 소식 받기를 남기실 수 있어요.</p>'
     + '<div class="s0pick230-btns">'
-    + `<button class="btn" type="button" id="s0PickNotify230">${icon('bell', { size: 18, stroke: 2 })}지역·분야 소식 받기</button>`
+    + `<button class="btn" type="button" id="s0PickNotify230">${icon('bell', { size: 18, stroke: 2 })}합류 소식 받기</button>`
     + `<button class="btn soft" type="button" id="s0PickConsult230">${icon('chat', { size: 18, stroke: 2 })}상담 신청하기</button>`
     + `<button class="btn line" type="button" id="s0PickBrowse230">${icon('users', { size: 18, stroke: 2 })}둘러보기</button>`
     + '</div>'
@@ -334,7 +343,7 @@ export function openSupplyNotify(ctx, opts) {
     + '<input id="inSupplyNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
     + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
-    '<button class="btn" type="button" id="supplyNotifySubmit">소식 받기</button>'
+    '<button class="btn" type="button" id="supplyNotifySubmit">합류 소식 받기</button>'
     + '<button class="btn line" type="button" id="supplyNotifyConsult">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#supplyNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#supplyNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
   wrap.querySelector('#supplyNotifySubmit').addEventListener('click', () => {
@@ -382,7 +391,7 @@ export function openTeacherNotify(ctx, p) {
   const ctxLine = example
     ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
     : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
-  const submitLabel = example ? '소식 받기' : '예약 오픈 소식 받기';
+  const submitLabel = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
   const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`;
   const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
@@ -457,8 +466,8 @@ export function openFilter(ctx) {
 
   openSheet('필터',
     '<div class="fs225-head">'
-    + `<button class="fs225-reset is-off" type="button" id="fsReset225">재설정</button>`
     + '<b class="fs225-title" id="fsTitle225" aria-hidden="true">필터</b>'
+    + `<button class="fs225-reset is-off" type="button" id="fsReset225">재설정</button>`
     + `<button class="fs225-close" type="button" id="fsClose225" aria-label="필터 닫기">${icon('close', { size: 22, stroke: 1.8 })}</button>`
     + '</div>'
     + '<div class="fs225-body" id="fsBody225">'
@@ -560,7 +569,7 @@ export function openPartnerPick(ctx, onPick) {
     (regLbl ? `<p class="sheet-lead">${regLbl} 방문이 가능한 선생님만 보여드려요.</p>` : '')
     + '<div class="card rows">'
     + list.map((p) => `<button class="row" type="button" data-bk-partner="${p.id}" style="width:100%;background:none;text-align:left;min-height:56px">`
-      + `<span class="k" style="flex:1">${escHtml(p.name)}<br><small style="color:var(--sub);font-weight:500">${escHtml(p.fieldLabel)} · ${escHtml(p.areas.join(' · '))}</small></span>`
+      + `<span class="k" style="flex:1">${escHtml(p.name)}<br><small style="color:var(--sub);font-weight: 600">${escHtml(p.fieldLabel)} · ${escHtml(p.areas.join(' · '))}</small></span>`
       + `<span class="v">${p.id === ctx.state.booking.partnerId ? '선택됨' : '선택'}</span></button>`).join('')
     + '</div>');
   bodyEl.querySelectorAll('[data-bk-partner]').forEach((b) => b.addEventListener('click', () => {
@@ -586,7 +595,7 @@ export function openChatInfo(ctx) {
     ['chat', '선생님과 직접 이야기해요', '예약이 확정된 뒤 방문 전후 궁금한 점, 운동 방법, 상태 변화를 담당 선생님과 나눠요.'],
     ['timer', '답변 시간', '방문 중에는 답변이 늦을 수 있어요. 보통 당일 안에 답해 드립니다.'],
     ['shield', '안전 기준', '통증이 심하거나 응급 상황이면 채팅보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저예요. 채팅은 진단·치료를 대신하지 않습니다.'],
-    ['users', '고객센터와 나눠요', '가격·결제·환불·일정 확정은 상담 탭의 카카오 문의나 전화로 답변받기로 처리해요. 개인 전화번호는 주고받지 않습니다.'],
+    ['users', '고객센터와 나눠요', '가격·결제·환불·일정 확정은 상담팀 대화방의 카카오 문의나 전화로 답변받기로 처리해요. 개인 전화번호는 주고받지 않습니다.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   openSheet('채팅 안내', `<div class="card">${rows}</div>`
     + '<button class="btn soft" type="button" id="chatToConsult" style="margin-top:16px">고객센터에 문의하기</button>');
@@ -618,9 +627,9 @@ export function openPolicy(ctx) {
 /* ---------- 공지사항 ---------- */
 export function openNotices(ctx) {
   const html = NOTICES.map((n) => `<div class="card" style="margin-bottom:10px">`
-    + `<b style="display:block;font-size:.95rem;color:var(--ink-title)">${n.pin ? '<span class="status-pill" style="margin-right:6px"><i></i>안내</span>' : ''}${n.title}</b>`
+    + `<b style="display:block;font-size: var(--fs-15);color:var(--ink-title)">${n.pin ? '<span class="status-pill" style="margin-right:6px"><i></i>안내</span>' : ''}${n.title}</b>`
     + (n.date ? `<span class="notice-date212">${n.date}</span>` : '')
-    + `<p style="margin-top:6px;font-size:.86rem;color:var(--sub);line-height:1.65">${n.body}</p></div>`).join('');
+    + `<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.65">${n.body}</p></div>`).join('');
   openSheet('공지사항', html);
 }
 
@@ -630,11 +639,11 @@ export function openTerms(ctx) {
   /* v176 — 개인정보 처리방침 등 안내 페이지는 같은 사이트의 pages/ 상대 경로로 통일 */
   const PAGES = 'pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
-    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 수집 항목</b>'
-    + '<p style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
+    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size: var(--fs-14);color: var(--ink)">개인정보 수집 항목</b>'
+    + '<p style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
     /* v197 — 개인정보 처리방침 v1.2(2026.12.26 시행): 민감정보 별도 선택 동의 · 가족 리포트 수신 동의·철회 */
-    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size:.86rem;color:var(--navy)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
-    + `<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size:.8rem;color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>`
+    + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size: var(--fs-14);color: var(--ink)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
+    + `<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>`
     + `<p class="sheet-lead" style="margin-top:14px">${BRAND.disclaimer}</p>`
     + `<div class="card rows" style="margin-top:6px">`
     + `<a class="row" href="${PAGES}privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="k">개인정보 처리방침 전문</span><span class="v" style="color:var(--blue-d)">v1.2 열기</span></a>`
@@ -699,10 +708,10 @@ function bookingCard(ctx, b, active) {
   if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-review="${b.id}">${b.reviewed ? '후기 등록됨' : '후기 작성'}</button>`);
   if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-visitdoc="${b.id}">방문 확인서</button>`);
   return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
-    + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b>`
+    + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size:.85rem;color:var(--sub);line-height:1.6">${escHtml(p.name)} · ${escHtml(when)}<br>${escHtml(b.addr || '')}</p>`
-    + `<p style="margin-top:6px;font-size:.78rem;color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
+    + `<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${escHtml(p.name)} · ${escHtml(when)}<br>${escHtml(b.addr || '')}</p>`
+    + `<p style="margin-top:6px;font-size: var(--fs-13);color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
     + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
     + '</div>';
 }
@@ -755,9 +764,9 @@ export function openPasses(ctx) {
     const used = Number(p.used) || 0;
     const usedIn = (ctx.state.bookings || []).filter((b) => b && b.passUseId === p.id).map((b) => `${ctx.dateLabelIso(b.dateIso)} ${b.time || ''}`.trim());
     return `<div class="card" style="margin-bottom:10px;padding:16px" data-pass-id="${p.id}">`
-      + `<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.95rem;color:var(--ink-title)">${p.name}</b><b style="color:var(--blue-d)">${p.remaining}/${p.total}회</b></div>`
-      + `<p style="margin-top:6px;font-size:.84rem;color:var(--sub)">결제일 ${p.purchased} · 유효기간 ${p.expire}까지 · ${won(Number(p.amount) || 0)}원 · ${st}</p>`
-      + `<p style="margin-top:4px;font-size:.79rem;color:var(--faint)">사용 ${used}회${usedIn.length ? ` · ${usedIn.slice(0, 2).join(', ')}${usedIn.length > 2 ? ' 외' : ''}` : ''}${p.passId === 'p10' ? ' · 10회 완주 시 45,000P 적립' : ''}</p>`
+      + `<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size: var(--fs-15);color:var(--ink-title)">${p.name}</b><b style="color:var(--blue-d)">${p.remaining}/${p.total}회</b></div>`
+      + `<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub)">결제일 ${p.purchased} · 유효기간 ${p.expire}까지 · ${won(Number(p.amount) || 0)}원 · ${st}</p>`
+      + `<p style="margin-top:4px;font-size: var(--fs-13);color:var(--faint)">사용 ${used}회${usedIn.length ? ` · ${usedIn.slice(0, 2).join(', ')}${usedIn.length > 2 ? ' 외' : ''}` : ''}${p.passId === 'p10' ? ' · 10회 완주 시 45,000P 적립' : ''}</p>`
       + '</div>';
   }).join('')
     : '<p class="sheet-lead">아직 보유한 이용권이 없어요. 첫 방문 평가는 무료이고, 방문 재활은 1회 90,000원부터 시작해요.</p>';
@@ -788,9 +797,9 @@ export function openPoints(ctx) {
     const amt = Number(r.amount) || 0;
     const when = String(r.at || '').slice(0, 10).replace(/-/g, '.');
     return `<div class="card" style="padding:13px 15px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">`
-      + `<b style="font-size:.9rem;color:var(--navy)">${r.reason === 'p10_complete' ? '10회 이용권 완주 적립' : (r.type === 'adjust' ? '관리자 조정' : '포인트 적립')}</b>`
+      + `<b style="font-size: var(--fs-14);color: var(--ink)">${r.reason === 'p10_complete' ? '10회 이용권 완주 적립' : (r.type === 'adjust' ? '관리자 조정' : '포인트 적립')}</b>`
       + `<b style="color:${amt >= 0 ? 'var(--blue-d)' : 'var(--red)'}">${amt >= 0 ? '+' : ''}${won(amt)}P</b></div>`
-      + `<p style="margin:5px 0 0;font-size:.76rem;color:var(--faint)">${escHtml(r.note || r.reason || '')}${when ? ` · ${when}` : ''}</p></div>`;
+      + `<p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--faint)">${escHtml(r.note || r.reason || '')}${when ? ` · ${when}` : ''}</p></div>`;
   }).join('');
   openSheet('포인트',
     `<div class="card rows"><div class="row"><span class="k">보유 포인트</span><span class="v">${won(pts)}P</span></div>`
@@ -938,10 +947,10 @@ export function openAddresses(ctx) {
   if (loginBlocked(ctx, '내 주소 관리')) return;
   const pf = ctx.state.profile || {};
   const list = ctx.state.addresses || (ctx.state.addresses = []);
-  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(pf.addr)}</p></div>` : '')
+  const cards = (pf.addr ? `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size: var(--fs-15);color:var(--ink-title)">기본 방문 주소</b><span class="badge">기본</span></div><p style="margin-top:5px;font-size: var(--fs-14);color:var(--sub);line-height:1.55">${escHtml(pf.addr)}</p></div>` : '')
     + list.map((a) => `<div class="card addr-card" style="padding:15px 16px;margin-bottom:10px" data-addr-id="${a.id}">`
-      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:.93rem;color:var(--ink-title)">${escHtml(a.label || '주소')}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
-      + `<p style="margin-top:5px;font-size:.86rem;color:var(--sub);line-height:1.55">${escHtml(a.addr)}</p>`
+      + `<div style="display:flex;align-items:center;gap:8px"><b style="font-size: var(--fs-15);color:var(--ink-title)">${escHtml(a.label || '주소')}</b>${pf.addr === a.addr ? '<span class="badge">기본</span>' : ''}</div>`
+      + `<p style="margin-top:5px;font-size: var(--fs-14);color:var(--sub);line-height:1.55">${escHtml(a.addr)}</p>`
       + `<div style="display:flex;gap:6px;margin-top:10px">${pf.addr === a.addr ? '' : `<button class="btn soft sm" type="button" data-addr-default="${a.id}">기본으로</button>`}<button class="btn line sm" type="button" data-addr-del="${a.id}">삭제</button></div></div>`).join('');
   openSheet('내 주소 관리',
     (cards || '<p class="sheet-lead">저장한 주소가 없어요. 자주 가는 방문 주소를 저장해 두면 예약할 때 바로 불러와요.</p>')
@@ -1033,10 +1042,10 @@ export function openNotifs(ctx) {
     ['badge-check', '첫 방문 평가 무료', '첫 1:1 방문 평가는 휴대폰 번호당 1회 무료예요. 예약 확정 후 30일 이내에 받을 수 있어요.'],
     ['info', '서비스 안내', '똑똑쌤은 진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
-  const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius:11px;background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size:.92rem;color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size:.8rem;color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
+  const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius: var(--r-sm);background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size: var(--fs-15);color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size: var(--fs-13);color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
   openSheet('알림함',
     (live ? `<p class="menu-head" style="margin:2px 4px 10px">내 소식</p>${live}` : '<p class="sheet-lead">아직 새 알림이 없어요. 예약 상태가 바뀌면 이곳에 알려드려요.</p>')
-    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드리는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size:.8rem">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
+    + `<p class="menu-head" style="margin:18px 4px 4px">항상 보여드리는 안내</p><p class="sheet-lead" style="margin:0 4px 10px;font-size: var(--fs-13)">알림이 아니라 늘 참고할 수 있는 규정·안내예요.</p><div class="card">${always}</div>`
     + '<button class="btn soft" type="button" id="notiSetBtn" style="margin-top:12px">알림 설정 바꾸기</button>');
   bodyEl.querySelectorAll('[data-noti-act]').forEach((b) => b.addEventListener('click', () => {
     const a = b.dataset.notiAct;
@@ -1202,7 +1211,7 @@ export function openReport(ctx) {
     const note = bodyEl.querySelector('#recTargetNote');
     if (note) note.textContent = `${t.label} · ${t.note}`;
     const prev = bodyEl.querySelector('#recReportPreview');
-    if (prev) prev.innerHTML = '<b style="display:block;font-size:.8rem;color:var(--sub);margin-bottom:6px">리포트 본문 미리보기</b>' + ls.map((ln) => `<p class="rp-line">${escHtml(ln)}</p>`).join('');
+    if (prev) prev.innerHTML = '<b style="display:block;font-size: var(--fs-13);color:var(--sub);margin-bottom:6px">리포트 본문 미리보기</b>' + ls.map((ln) => `<p class="rp-line">${escHtml(ln)}</p>`).join('');
     const guide = bodyEl.querySelector('#recShareGuide');
     if (guide) guide.textContent = `공유 대상은 ${t.label}이에요. 복사한 요약을 카카오톡·문자에 붙여넣어 보내 주세요. 원치 않으면 언제든 공유를 멈출 수 있고, 공유한 요약은 30일 뒤 만료돼요.`;
     const sb = bodyEl.querySelector('#recShareBtn');
@@ -1354,7 +1363,7 @@ export function openChairCheck(ctx) {
   const guest = !ctx.user().loggedIn;
   openSheet('30초 의자 일어나기',
     `<p class="sheet-lead" id="chairGuide">${CHAIR.guide}</p>`
-    + '<div class="counter-ring" id="chairTapArea" role="button" tabindex="0" aria-label="일어났다 앉을 때마다 눌러 횟수 세기"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#EEF2F8" stroke-width="9"/>'
+    + '<div class="counter-ring" id="chairTapArea" role="button" tabindex="0" aria-label="일어났다 앉을 때마다 눌러 횟수 세기"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#F2F4F7" stroke-width="9"/>'
     + '<circle id="chairRing" cx="60" cy="60" r="54" fill="none" stroke="#1B64DA" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>'
     + '<div class="num"><b id="chairCount">0</b><span id="chairTime">준비되면 시작을 누르세요</span></div></div>'
     /* v173 — 측정 시작 버튼 바로 위에 안전 안내 한 줄 */
@@ -1672,9 +1681,9 @@ export function openPayments(ctx) {
     const st = b.status === 'canceled' ? '취소됨' : (b.refundId ? '환불 확인 중' : '결제 완료');
     const active = b.status === 'requested' || b.status === 'confirmed';
     return `<div class="card" style="margin-bottom:10px;padding:16px" data-pay-id="${b.id}">`
-      + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--ink-title)">${plan.name}</b><b style="color:var(--ink-title)">${won(Number(b.amount) || 0)}원</b></div>`
-      + `<p style="margin-top:6px;font-size:.82rem;color:var(--sub);line-height:1.55">${when}${b.method ? ` · ${b.method}` : ''} · ${st}</p>`
-      + `<p style="margin-top:4px;font-size:.76rem;color:var(--faint)">주문번호 ${b.orderId || b.id}</p>`
+      + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${plan.name}</b><b style="color:var(--ink-title)">${won(Number(b.amount) || 0)}원</b></div>`
+      + `<p style="margin-top:6px;font-size: var(--fs-13);color:var(--sub);line-height:1.55">${when}${b.method ? ` · ${b.method}` : ''} · ${st}</p>`
+      + `<p style="margin-top:4px;font-size: var(--fs-13);color:var(--faint)">주문번호 ${b.orderId || b.id}</p>`
       + `<div style="display:flex;gap:6px;margin-top:10px"><button class="btn soft sm" type="button" data-pay-receipt="${b.id}">영수증 보기</button>${active && !b.refundId ? `<button class="btn line sm" type="button" data-pay-refund="${b.id}">환불 신청</button>` : ''}</div></div>`;
   }).join('');
   openSheet('결제 내역 · 영수증',
@@ -1784,11 +1793,11 @@ export function openLeave(ctx) {
     if (L.step === 1) {
       openSheet('회원 탈퇴',
         '<p class="sheet-lead">탈퇴하면 이 기기에 저장된 예약·이용권·포인트·자가 측정·상담 기록과 서버에 저장된 예약·문의·지원서 기록이 함께 삭제돼요. 결제·취소 기록은 전자상거래법에 따라 5년 보관해요(마스킹된 주문 기록). 삭제는 되돌릴 수 없어요.</p>'
-        + '<p class="notice" style="margin-bottom:14px">결제한 이용권의 남은 횟수와 환불은 카카오 채널이나 상담 탭의 환불 신청으로 문의해 주세요.</p>'
+        + '<p class="notice" style="margin-bottom:14px">결제한 이용권의 남은 횟수와 환불은 카카오 채널이나 상담팀 대화방의 환불 신청으로 문의해 주세요.</p>'
         + (u.loggedIn
           ? `<div class="card rows" style="margin-bottom:14px"><div class="row"><span class="k">탈퇴 번호</span><span class="v">${u.masked}</span></div></div>`
           : '<div class="field" id="fLvPhone"><label for="lvPhone">휴대폰 번호</label><input id="lvPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>')
-        + `<p class="err" id="lvErr" role="alert" style="min-height:18px;font-size:.82rem;color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
+        + `<p class="err" id="lvErr" role="alert" style="min-height:18px;font-size: var(--fs-13);color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
         /* v173 — 삭제는 되돌릴 수 없으므로 확인·동의 체크 없이는 진행하지 않는다 */
         + `<button class="agree" type="button" id="lvAgree" aria-pressed="${L.agree}" style="margin-bottom:12px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>삭제 내용을 확인했고, 되돌릴 수 없다는 데 동의해요<small>탈퇴하면 이 기기와 서버의 예약·문의·지원서 기록이 함께 삭제돼요</small></span></button>`
         + `<button class="btn" type="button" id="lvSend" style="background:var(--red)" ${L.busy ? 'disabled' : ''}>${L.busy ? '인증번호 보내는 중…' : '인증번호 받기'}</button>`
@@ -1815,7 +1824,7 @@ export function openLeave(ctx) {
     openSheet('회원 탈퇴 확인',
       `<p class="sheet-lead"><b>${maskPhone(L.phone)}</b>로 6자리 인증번호를 보냈어요. 인증번호를 넣으면 탈퇴가 진행되고, 이 동작은 되돌릴 수 없어요.</p>`
       + '<div class="field" id="fLvCode"><label for="lvCode">인증번호 6자리</label><input id="lvCode" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"><p class="err">6자리 인증번호를 입력해 주세요</p></div>'
-      + `<p class="err" id="lvErr" role="alert" style="min-height:18px;font-size:.82rem;color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
+      + `<p class="err" id="lvErr" role="alert" style="min-height:18px;font-size: var(--fs-13);color:var(--red);margin:2px 0 8px">${L.err || ''}</p>`
       + `<button class="btn" type="button" id="lvGo" style="background:var(--red)" ${L.busy ? 'disabled' : ''}>${L.busy ? '탈퇴 처리 중…' : '탈퇴하기'}</button>`
       + '<button class="btn line" type="button" id="lvBack" style="margin-top:9px">취소</button>');
     bodyEl.querySelector('#lvGo').addEventListener('click', () => {
@@ -2028,8 +2037,8 @@ export function openCoupons(ctx) {
   const list = ctx.state.coupons || (ctx.state.coupons = []);
   function draw() {
     const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-coupon-id="${c.id}">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:.95rem;color:var(--navy)">${escHtml(c.title)}</b><b style="color:var(--blue-d)">${won(c.amount)}원</b></div>
-        <p style="margin:5px 0 0;font-size:.82rem;color:var(--sub)">${escHtml(c.desc)} · ${c.used ? '사용됨' : '사용 가능'}</p></div>`).join('')
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color: var(--ink)">${escHtml(c.title)}</b><b style="color:var(--blue-d)">${won(c.amount)}원</b></div>
+        <p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--sub)">${escHtml(c.desc)} · ${c.used ? '사용됨' : '사용 가능'}</p></div>`).join('')
       : '<p class="sheet-lead">아직 받은 쿠폰이 없어요. 발급받은 쿠폰 코드를 등록해 보세요.</p>';
     openSheet('쿠폰함',
       '<p class="sheet-lead">발급받은 쿠폰 코드를 입력해 주세요. 코드를 등록하면 할인 쿠폰이 발급돼요.</p>'
@@ -2058,7 +2067,7 @@ export function openCoupons(ctx) {
 export function openCards(ctx) {
   if (loginBlocked(ctx, '내 카드 · 결제 수단')) return;
   const list = ctx.state.cards || (ctx.state.cards = []);
-  const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.95rem;color:var(--navy)">${escHtml(c.label || '내 카드')}</b><b>•••• ${escHtml(c.last4)}</b></div><p style="margin:5px 0 0;font-size:.78rem;color:var(--faint)">${escHtml(c.brand || '카드')} · ${escHtml(String(c.at || '').slice(0, 10))} 등록 · 이 기기에만 저장</p></div>`).join('')
+  const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size: var(--fs-15);color: var(--ink)">${escHtml(c.label || '내 카드')}</b><b>•••• ${escHtml(c.last4)}</b></div><p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--faint)">${escHtml(c.brand || '카드')} · ${escHtml(String(c.at || '').slice(0, 10))} 등록 · 이 기기에만 저장</p></div>`).join('')
     : '<p class="sheet-lead">등록된 카드가 없어요. 결제할 때 토스페이먼츠 결제창에서 카드를 골라요.</p>';
   openSheet('내 카드',
     '<p class="sheet-lead">카드 끝 4자리만 이 기기에 적어 두고 결제 수단을 기억해요. 카드 번호 전체는 저장하지 않아요.</p>'
@@ -2085,9 +2094,9 @@ export function openNotifPreview(ctx) {
   const T = NOTIF_TEMPLATES;
   openSheet('알림 문구 미리보기',
     '<p class="sheet-lead">문자·알림톡으로 나갈 문구를 발송 전에 확인하는 화면이에요. 지금은 문자·알림톡 발송이 연결되어 있지 않아 이 화면에서 외부로 발송되지 않아요.</p>'
-    + T.map((t) => `<div class="card" style="padding:14px 15px;margin-bottom:9px"><b style="font-size:.84rem;color:var(--blue-d)">${escHtml(t.label)}</b>`
-      + `<p style="margin:6px 0 0;font-size:.86rem;font-weight:700;color:var(--navy)">${escHtml(t.title)}</p>`
-      + `<p style="margin:4px 0 0;font-size:.84rem;color:var(--sub);line-height:1.6">${escHtml(t.body)}</p>`
+    + T.map((t) => `<div class="card" style="padding:14px 15px;margin-bottom:9px"><b style="font-size: var(--fs-14);color:var(--blue-d)">${escHtml(t.label)}</b>`
+      + `<p style="margin:6px 0 0;font-size: var(--fs-14);font-weight:700;color: var(--ink)">${escHtml(t.title)}</p>`
+      + `<p style="margin:4px 0 0;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${escHtml(t.body)}</p>`
       + `<button class="btn soft sm" type="button" data-notif-copy="${t.id}" style="margin-top:9px">문구 복사</button></div>`).join('')
     + '<p class="notice">예약·확정 안내 문자는 똑똑쌤 상담팀이 발송 설정을 켜면 이 문구로 나가요.</p>');
   bodyEl.querySelectorAll('[data-notif-copy]').forEach((el) => el.addEventListener('click', () => {
@@ -2111,7 +2120,7 @@ export function openCallback(ctx) {
     /* v173 — 전화 예약 요청에도 필수 개인정보 수집·이용 동의를 받는다 */
     + '<button class="agree" type="button" id="cbAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>전화 안내를 위한 개인정보(이름·번호) 수집·이용에 동의해요<small>통화 안내에만 사용해요</small></span></button>'
     + '<button class="btn" type="button" id="cbSubmit">전화로 답변받기</button>'
-    + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size:.82rem;color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
+    + (list.length ? `<p class="menu-head" style="margin:18px 4px 8px">최근 요청 ${list.length}건</p>` + list.slice(0, 3).map((c) => `<div class="card" style="padding:12px 14px"><p style="margin:0;font-size: var(--fs-13);color:var(--sub)">${escHtml(c.name)} · ${escHtml(c.time)} · ${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</p></div>`).join('') : ''));
   let cbAgreed = false;
   let cbBusy = false;
   bodyEl.querySelector('#cbAgree').addEventListener('click', () => { cbAgreed = !cbAgreed; bodyEl.querySelector('#cbAgree').setAttribute('aria-pressed', String(cbAgreed)); });
@@ -2161,13 +2170,13 @@ export function openConsentSheet(ctx) {
     const on = agreed[it.key] !== undefined ? !!agreed[it.key] : (it.required ? false : false);
     return `<label class="consent-row" style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line2)">`
       + `<input type="checkbox" data-consent-key="${it.key}" ${on ? 'checked' : ''} style="width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue-d)">`
-      + `<span><b style="display:block;font-size:.88rem;color:var(--navy)">${escHtml(it.title)} <em style="font-style:normal;font-size:.72rem;color:${it.required ? 'var(--blue-d)' : 'var(--faint)'}">${it.required ? '필수' : '선택'}</em></b>`
-      + `<span style="display:block;margin-top:3px;font-size:.78rem;color:var(--sub);line-height:1.6">${escHtml(it.body)}</span></span></label>`;
+      + `<span><b style="display:block;font-size: var(--fs-14);color: var(--ink)">${escHtml(it.title)} <em style="font-style:normal;font-size: var(--fs-13);color:${it.required ? 'var(--blue-d)' : 'var(--faint)'}">${it.required ? '필수' : '선택'}</em></b>`
+      + `<span style="display:block;margin-top:3px;font-size: var(--fs-13);color:var(--sub);line-height:1.6">${escHtml(it.body)}</span></span></label>`;
   }).join('');
   openSheet('방문 전 전자 동의서',
     '<p class="sheet-lead">방문 전에 한 번만 확인하면 돼요. 필수 3항목에 동의해야 예약을 요청할 수 있고, 나머지 2항목은 직접 고를 수 있어요. 동의는 언제든 이 화면에서 철회할 수 있어요.</p>'
     + `<div class="card" style="padding:6px 16px">`
-    + `<button class="agree consent-all" type="button" id="consentAll" aria-pressed="false" style="margin:6px 0 4px;width:100%"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span><b style="font-size:.92rem;color:var(--navy)" id="consentAllLabel">모두 동의</b><small>필수 3항목 · 선택 2항목을 한 번에 고르기</small></span></button>`
+    + `<button class="agree consent-all" type="button" id="consentAll" aria-pressed="false" style="margin:6px 0 4px;width:100%"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span><b style="font-size: var(--fs-15);color: var(--ink)" id="consentAllLabel">모두 동의</b><small>필수 3항목 · 선택 2항목을 한 번에 고르기</small></span></button>`
     + items + `</div>`
     + (cur.at ? `<p class="mini-note">최근 확인: ${escHtml(String(cur.at).slice(0, 16).replace('T', ' '))}</p>` : '')
     + `<button class="btn" type="button" id="consentSave" aria-disabled="${cur.at ? 'false' : 'true'}" style="margin-top:14px">${cur.at ? '변경한 동의 저장' : '동의하고 저장'}</button>`
@@ -2237,7 +2246,7 @@ export function openConsentHistory(ctx) {
     const detail = c.kind === 'signup'
       ? `이용약관·개인정보 필수 동의 · 광고성 정보 ${c.marketing ? '동의' : '거부'}${c.channel === 'kakao' ? ' · 카카오 로그인' : ''}`
       : (c.kind === 'visit_consent' ? Object.keys(c.agreed || {}).filter((k) => c.agreed[k]).length + '개 항목 동의' + (c.withdrawn ? ' · 일부 철회' : '') : '취소·환불 정책 확인');
-    return `<div class="card" style="padding:13px 15px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:.88rem;color:var(--navy)">${escHtml(kind)}</b><span style="font-size:.74rem;color:var(--faint)">${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</span></div><p style="margin:5px 0 0;font-size:.8rem;color:var(--sub)">${escHtml(detail)}</p></div>`;
+    return `<div class="card" style="padding:13px 15px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size: var(--fs-14);color: var(--ink)">${escHtml(kind)}</b><span style="font-size: var(--fs-13);color:var(--faint)">${escHtml(String(c.at || '').slice(0, 16).replace('T', ' '))}</span></div><p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--sub)">${escHtml(detail)}</p></div>`;
   }).join('') : '<p class="sheet-lead">아직 동의 기록이 없어요. 회원가입이나 방문 전 전자 동의서를 확인하면 여기에 남아요.</p>';
   openSheet('동의 이력',
     '<p class="sheet-lead">이 기기에 남은 동의 기록이에요. 이용약관·개인정보 수집·이용(필수)과 광고성 정보(선택)를 따로 남겨요.</p>'

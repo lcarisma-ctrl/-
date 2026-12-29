@@ -1,4 +1,4 @@
-// 똑똑쌤 리뉴얼 — 아이콘 세트 (인라인 SVG, 24px 그리드 / 1.8 stroke)
+// 똑똑쌤 리뉴얼 — 아이콘 세트 (인라인 SVG, 24px 그리드 / v232: 선 굵기 단일 1.8 · 호출별 stroke 옵션 폐기)
 const S = 'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 
 const PATHS = {
@@ -72,8 +72,8 @@ const PATHS = {
 };
 
 export function icon(name, opts = {}) {
-  const { size = 22, cls = '', stroke = 1.8, label = '' } = opts;
+  const { size = 22, cls = '', label = '' } = opts; /* v232 — stroke 옵션은 받지 않는다(전역 1.8 단일) */
   const body = PATHS[name] || '';
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-  return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" ${S} stroke-width="${stroke}" ${a11y} xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" ${S} ${a11y} xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 }

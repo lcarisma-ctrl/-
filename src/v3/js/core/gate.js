@@ -667,6 +667,8 @@ export function openAuth(ctx, opts) {
   if (o.kakao) A.kakao = o.kakao;
   const el = document.getElementById('authSheet');
   if (el) { el.hidden = false; requestAnimationFrame(() => el.classList.add('is-open')); }
+  /* v232 — OTP 시트 열림 중에는 토스트를 상단에 띄워 '인증번호 받기' CTA를 가리지 않는다 */
+  try { document.documentElement.classList.add('auth-open'); } catch (_) {}
   pushAuthHistoryEntry();
   renderAuth();
   setTimeout(() => {
@@ -688,6 +690,7 @@ export function closeAuth(fromBack) {
   A.open = false;
   const el = document.getElementById('authSheet');
   if (el) { el.classList.remove('is-open'); el.hidden = true; }
+  try { document.documentElement.classList.remove('auth-open'); } catch (_) {}
   try { if (authOpener && authOpener.isConnected && typeof authOpener.focus === 'function') authOpener.focus({ preventScroll: true }); } catch (_) {}
   authOpener = null;
   try { window.__ttokttokAuthSheet161 = { open: false }; } catch (_) {}

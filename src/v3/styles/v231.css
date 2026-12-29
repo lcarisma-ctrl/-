@@ -22,13 +22,13 @@
   width: var(--tab-pill-w); height: var(--tab-pill-h); border-radius: 999px;
   transition: background var(--dur-1) linear, color var(--dur-1) linear;
 }
-.tabbar .tab .tab-ic-wrap svg { width: 24px; height: 24px; stroke-width: 1.8; }
+.tabbar .tab .tab-ic-wrap svg { width: 24px; height: 24px; }
 .tabbar .tab.is-active .tab-ic-wrap,
 .tabbar .tab[aria-current="page"] .tab-ic-wrap { background: var(--blue-bg); color: var(--blue-d); }
 
 /* 2) 중앙 '+ 시작' 슬롯 — 44px 발광 원형 · 라벨 '시작' 11px/600 (부유 FAB 금지) */
 .tabbar .tab.tab-plus {
-  gap: 2px; padding: 2px 0 3px; min-height: 60px; border-radius: 18px;
+  gap: 2px; padding: 2px 0 3px; min-height: 60px; border-radius: var(--r-md);
   background: transparent !important; color: var(--cap);
   transition: transform var(--m-2) var(--m-spring);
 }
@@ -38,11 +38,11 @@
   background: var(--blue-d); color: #fff; box-shadow: var(--fab-shadow);
   transition: transform var(--m-2) var(--m-spring), background var(--m-1) linear;
 }
-.tabbar .tab.tab-plus .tab-plus-circle svg { width: 24px; height: 24px; stroke-width: 2; }
+.tabbar .tab.tab-plus .tab-plus-circle svg { width: 24px; height: 24px; }
 .tabbar .tab.tab-plus:active { transform: none; }
 .tabbar .tab.tab-plus:active .tab-plus-circle { transform: scale(var(--m-press-tab)); background: var(--blue-hover); }
 .tabbar .tab.tab-plus .tab-plus-label {
-  font-size: .625rem; line-height: 1.2; font-weight: 600;
+  font-size: var(--fs-12); line-height: 1.2; font-weight: 600;
   letter-spacing: var(--tr-body); color: var(--sub);
 }
 /* 탭바 높이가 6px 늘어난 만큼 AI 도우미 입력창 고정 오프셋도 맞춘다(v228) */
@@ -57,7 +57,7 @@
 /* 4) '+ 시작' 허브 시트 (.hub231) — 기존 .sheet-wrap 재사용 ------------------- */
 /*    등장: translateY(32px)→0 · .3s cubic-bezier(.22,1,.36,1) + opacity */
 .sheet-wrap.hub231 .sheet {
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
   transform: translate3d(0, 32px, 0); opacity: 0;
   transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .3s cubic-bezier(.22, 1, .36, 1);
 }
@@ -73,7 +73,7 @@
 .hub-list { display: flex; flex-direction: column; gap: 10px; }
 .hub-item {
   display: flex; align-items: center; gap: 16px; width: 100%; min-height: 76px;
-  padding: 14px 18px; border: 1px solid var(--edge225); border-radius: 18px;
+  padding: 14px 18px; border: 1px solid var(--edge225); border-radius: var(--r-md);
   background: var(--gray-0); text-align: left;
   transition: background var(--dur-1) linear, transform 90ms var(--ease-out225);
 }
@@ -101,13 +101,13 @@
 .detail-head225 .badge223.is-example { background: var(--warn-bg); color: var(--warn-ink); }
 .fplan231 {
   display: flex; align-items: center; gap: 5px; margin-top: 2px;
-  font-size: var(--fs-13); line-height: 1.45; font-weight: 500; color: var(--sub); word-break: keep-all;
+  font-size: var(--fs-13); line-height: 1.45; font-weight: 600; color: var(--sub); word-break: keep-all;
 }
 .fplan231 svg { flex: none; color: var(--cap); }
 .fnotify231 {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   width: calc(100% - 28px); min-height: 48px; margin: 0 14px 12px; padding: 10px 14px;
-  border: 1.5px solid var(--blue-d); border-radius: 14px; background: var(--gray-0);
+  border: 1.5px solid var(--blue-d); border-radius: var(--r-sm); background: var(--gray-0);
   color: var(--blue-d); font-size: var(--fs-15); font-weight: 600; line-height: 1.35;
   transition: background var(--dur-1) linear, transform 90ms var(--ease-out225);
 }
@@ -115,8 +115,8 @@
 .fnotify231:active { background: var(--blue-bg); transform: scale(.985); }
 
 /* 6) 상세 — 프로필 카드 soft-blue tint · '이런 분께 맞아요' 체크리스트 -------- */
-.detail-head214.detail-head225 { background: var(--blue-bg); border-color: #D3E4FA; box-shadow: none; }
-.detail-head214.detail-head225 h2 { color: var(--navy); }
+.detail-head214.detail-head225 { background: var(--blue-bg); border-color: #D6E8FF; box-shadow: none; }
+.detail-head214.detail-head225 h2 { color: var(--ink); }
 .fit-list231 { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .fit-list231 li {
   display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
