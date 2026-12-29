@@ -28,7 +28,6 @@ const STACK = new Set(['detail', 'booking', 'done', 'chat']); // 하단 5탭 숨
 const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
 
 const FONT_KEY = 'ttokttok.fontScale';
-const FONT_VALUES = ['sm', 'md', 'lg'];
 
 const app = document.getElementById('app');const scrollEl = document.getElementById('scroll');
 const screenEl = document.getElementById('screen');
@@ -118,18 +117,17 @@ function requestRender() {
 }
 
 /* ---------- 글자 크기 (루트 폰트 스케일) ---------- */
+/* v230 — 대표님 지시: 마이의 글자 크기 설정 메뉴 제거 · 항상 기본(md, 17.6px 루트)으로 고정.
+   예전에 기기에 sm/lg 가 저장돼 있어도 무시하고 md 로 그린다. */
 function currentFontScale() {
-  const v = document.documentElement.getAttribute('data-font-scale');
-  /* v229 — UX-05: 신규 방문 기본 글자 크기를 md 로 상향(저장된 값은 그대로 쓴다) */
-  return FONT_VALUES.includes(v) ? v : 'md';
+  return 'md';
 }
-function applyFontScale(v) {
-  const val = FONT_VALUES.includes(v) ? v : 'md';
-  document.documentElement.setAttribute('data-font-scale', val);
-  try { localStorage.setItem(FONT_KEY, val); } catch (_) {}
-  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다 */
-  try { localStorage.setItem('ttokttok_textsize_v1', val === 'lg' ? 'xl' : (val === 'md' ? 'lg' : 'md')); } catch (_) {}
-  return val;
+function applyFontScale() {
+  document.documentElement.setAttribute('data-font-scale', 'md');
+  try { localStorage.removeItem(FONT_KEY); } catch (_) {}
+  /* v182 — 선생님·운영 화면(ops)도 같은 글자 크기로 열리게 ops의 글자 크기 키에 함께 적어 둔다(md ↔ ops lg) */
+  try { localStorage.setItem('ttokttok_textsize_v1', 'lg'); } catch (_) {}
+  return 'md';
 }
 
 /* ---------- 탭바 ---------- */
@@ -445,7 +443,7 @@ const ctx = {
     return p;
   },
   fontScale: currentFontScale,
-  setFontScale(v) { return applyFontScale(v); },
+  setFontScale() { return applyFontScale(); },
   onLeave(fn) { leaveHooks.push(fn); },
   /* v161 — 게이트·로그인 시트·서버 실데이터 도우미 */
   openAuth(opts) { return Gate.openAuth(ctx, opts); },
@@ -522,8 +520,8 @@ const STAGE_COPY_229 = {
   my: {
     eyebrow: '마이',
     title: '내 재활과<br><em>설정</em>을 관리해요',
-    lead: '예약·이용권·기록과 글자 크기 같은 설정을 여기에서 바꿀 수 있어요.',
-    points: ['내 정보·주소 관리', '글자 크기 설정', '공지·약관·사업자 정보'],
+    lead: '예약·이용권·기록과 알림 같은 설정을 여기에서 바꿀 수 있어요.',
+    points: ['내 정보·주소 관리', '알림·환불 정책 설정', '공지·약관·사업자 정보'],
   },
 };
 function syncStageCopy(name) {
@@ -1098,7 +1096,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v229',
+  version: 'v230',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

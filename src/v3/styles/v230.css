@@ -1,0 +1,58 @@
+/* ==========================================================================
+   똑똑쌤 v230 — 대표님 실기기 피드백(IMG_8754) 2건 + 추가 지시
+   · 홈 히어로 신뢰 칩 3개: 360~430px 한 줄 가운데 정렬
+       (면허 확인 · 보험 예정 · 24시간 전 환불 — 좁은 320px 에서는 가운데 정렬한 채
+        자연스럽게 다음 줄로 내려간다. 왼쪽 쏠림 없음)
+   · 홈 S0 상태 1줄(#homeS0Strip228) 제거 → S0(승인 선생님 0명)일 때만
+       '선생님 선택하기'를 탭하면 안내 시트(#s0Pick230)가 뜬다. S1+ 는 곧바로 찾기로 이동.
+   · 글자 크기 설정 메뉴 제거 — 마이는 항상 기본(md · 17.6px 루트) 고정
+   ========================================================================== */
+
+/* 1) 홈 히어로 신뢰 칩 — 한 줄 가운데 정렬 ---------------------------------- */
+.hello.hello225 .trust-line214.trust-line224 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 16px;
+}
+.hello.hello225 .trust-line214.trust-line224 .trust-chip214 {
+  flex: 0 0 auto;
+  justify-content: center;
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  gap: 4px;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--tr-body);
+  color: var(--sub);
+  white-space: nowrap;
+}
+.hello.hello225 .trust-line214.trust-line224 .trust-chip214 svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--blue-d);
+}
+/* S1+ — '선생님 N명 합류' 칩은 윗줄 전체(100%)를 써서 가운데, 나머지 3개는 그 아래 한 줄 가운데 */
+.hello.hello225 .trust-line214.trust-line224 .trust-count225 {
+  flex: 0 0 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* 2) S0 안내 시트(v230 · #s0Pick230) --------------------------------------- */
+.s0pick230-lead { margin-bottom: 16px; }
+.s0pick230-btns { display: flex; flex-direction: column; gap: 8px; }
+.s0pick230-btns .btn { min-height: 48px; }
+.s0pick230-note {
+  margin: 12px 0 0;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--sub);
+  text-align: center;
+  word-break: keep-all;
+}

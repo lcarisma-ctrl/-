@@ -506,10 +506,12 @@ export const trustItems = () => {
   const real = realPartners();
   const licenseOk = real.some((p) => p.licenseVerified === true);
   const insuranceOk = POLICY.insuranceActive === true && real.some((p) => p.licenseVerified === true && p.insuranceCovered === true);
+  /* v230 — 홈 히어로 신뢰 칩 3개가 360~430px 한 줄에 들어가도록 칩 라벨만 짧게.
+     뜻은 title(툴팁)·aria-label·sub 에 그대로 남긴다(면허 확인 후 등록 / 보험 가입 예정 / 24시간 전 100% 환불). */
   return [
-    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
-    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
-    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 100% 환불', sub: '방문 24시간 전까지 전액 환불' },
+    { id: 'license', icon: 'badge-check', title: licenseOk ? '면허 확인 완료' : '면허 확인 후 등록', chip: licenseOk ? '면허 확인 완료' : '면허 확인', sub: licenseOk ? '국가면허·경력 확인 완료' : '국가면허·경력 확인 후 공개' },
+    { id: 'insurance', icon: 'shield', title: insuranceOk ? '보험 가입 완료' : '보험 가입 예정', chip: insuranceOk ? '보험 완료' : '보험 예정', sub: insuranceOk ? '회사 일괄 가입' : '활동 시작 전 회사 일괄 가입' },
+    { id: 'refund', icon: 'refund', title: '24시간 전 100% 환불', chip: '24시간 전 환불', sub: '방문 24시간 전까지 전액 환불' },
   ];
 };
 /* v209 — 이전 이름 호환이 필요하면 hasBookablePartner 정의 뒤에서 호출한다(초기화 순서 주의) */

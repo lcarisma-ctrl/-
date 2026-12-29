@@ -41,7 +41,6 @@ export function html(ctx) {
   const nextPlan = hasNext ? ((PLANS.find((x) => x.id === r.planId) || PLANS[0]).name) : '';
 
   const bookable = ctx.hasBookable();
-  const state = supplyState();
   const realCount = realPartners().length;
   /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
   const countChip = realCount >= 1
@@ -122,13 +121,7 @@ export function html(ctx) {
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
 
-  <!-- v228 — UX-01: S0(승인 선생님 0명)일 때만 정직한 상태 1줄 + 상담 신청 동선(선생님 선택 중심·보험 가입 예정 표기는 유지) -->
-  ${state === SUPPLY_STATE.S0 ? `<div class="pad">
-    <button class="s0-strip228" id="homeS0Strip228" type="button" data-act="consult" data-plan="eval" aria-label="지금은 합류 선생님 확인 중이라 상담 신청·소식 받기만 열려 있어요 · 상담 신청하기">
-      <span class="s0-t228">지금은 합류 선생님 확인 중이라 <b>상담 신청·소식 받기</b>만 열려 있어요</span>
-      <span class="s0-go228">상담 신청하기 ${icon('chev-right', { size: 15, stroke: 2.2 })}</span>
-    </button>
-  </div>` : ''}
+  <!-- v230 — S0(승인 선생님 0명) 상태는 홈 화면에 배너로 두지 않는다: '선생님 선택하기'를 누를 때 시트로 안내한다(아래 pick 핸들러 · sheets.openS0Pick230) -->
 
   <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
   <div class="pad">
@@ -383,8 +376,9 @@ export function mount(el, ctx) {
     else if (act === 'policy') ctx.sheets.openPolicy(ctx);
     else if (act === 'teacherApply') ctx.sheets.openApply(ctx);
     else if (act === 'pick') {
-      /* v223 — 홈의 유일한 주 버튼: 찾기 탭(선생님 고르는 곳)으로 이동 · 하단 탭 '찾기' 활성 */
-      ctx.go('find');
+      /* v230 — S0(승인 선생님 0명)일 때만 안내 시트를 띄우고, 승인 선생님이 1명 이상이면(S1+) 기존처럼 곧바로 찾기로 간다 */
+      if (supplyState() === SUPPLY_STATE.S0) ctx.sheets.openS0Pick230(ctx);
+      else ctx.go('find');
     } else if (act === 'cat') {
       /* v225 — 분야 타일 → 해당 분야 필터로 찾기 */
       ctx.state.find = { ...ctx.state.find, cond: b.dataset.cond || '전체', q: '', favOnly: false, showAll: false };

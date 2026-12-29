@@ -23,6 +23,9 @@ closeBtn.innerHTML = icon('x', { size: 22, stroke: 2 });
 
 let timer = null;
 let closeTimer = null;
+/* v230 — 닫기 시퀀스 번호: 닫히던 시트의 지연 마무리(transitionend·타이머)가 그사이 새로 연 시트를 닫지 않게 한다.
+   (예: 시트 닫기 + 라우트 이동 → closeSheet(true) → 다시 열기 하면 옛 transitionend 가 새 시트의 'on' 을 떼어 내던 문제) */
+let closeSeq = 0;
 let lastFocus = null;
 /* v207 — 바텀 시트도 뒤로가기 1회로 먼저 닫는다(모달 뒤로가기 = 이전 탭으로 이동 방지).
    열 때 같은 주소의 히스토리 항목을 하나 쌓아 두고(pushState), popstate 가 오면 그 항목을 닫는 데만 쓴다.
@@ -104,6 +107,7 @@ wrap.addEventListener('keydown', (e) => {
 const SHEET_OUT = 240; /* motion.css --m-out 과 같은 값 */
 export function openSheet(title, html, footHtml) {
   if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  closeSeq++;                                   /* v230 — 이전에 닫던 시트의 마무리 콜백 무효화 */
   if (timer) { clearInterval(timer); timer = null; }
   if (!wrap.classList.contains('on')) {
     try { lastFocus = document.activeElement; } catch (_) { lastFocus = null; }
@@ -131,6 +135,7 @@ export function openSheet(title, html, footHtml) {
 export function closeSheet(instant = false, fromBack = false) {
   if (timer) { clearInterval(timer); timer = null; }
   const sheetEl = wrap.querySelector('.sheet');
+  const seq = ++closeSeq;
   const refocus = () => {
     try { if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true }); } catch (_) {}
     lastFocus = null;
@@ -140,8 +145,9 @@ export function closeSheet(instant = false, fromBack = false) {
   const finish = () => {
     if (done) return;
     done = true;
-    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     try { sheetEl.removeEventListener('transitionend', onEnd); } catch (_) {}
+    if (seq !== closeSeq) return;                 /* v230 — 그사이 새 시트가 열렸으면 이전 닫기 마무리는 건너뛴다 */
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     wrap.classList.remove('on');
     wrap.setAttribute('aria-hidden', 'true');
     refocus();
@@ -216,6 +222,42 @@ export function openNotify(ctx, regionName) {
       ctx.toast('지금은 신청이 전달되지 않았어요. 잠시 뒤 다시 눌러 주세요');
       ctx.rerender();
     });
+  });
+}
+
+/* ---------- v230 — S0(승인 선생님 0명) 홈 '선생님 선택하기' 안내 시트 ----------
+   v228 의 홈 상태 1줄(#homeS0Strip228)을 없애고, S0일 때만 주 버튼을 탭하면 이 시트를 띄운다.
+   승인 선생님이 1명 이상 생기면(S1+) 홈은 곧바로 찾기로 이동하므로 이 시트는 뜨지 않는다. */
+export function openS0Pick230(ctx) {
+  openSheet('지금은 합류 선생님 확인 중이에요',
+    '<div id="s0Pick230">'
+    + '<p class="sheet-lead s0pick230-lead" id="s0PickLead230">지금은 확인을 마친 선생님이 아직 없어요. 상담 신청이나 소식 받기를 남기실 수 있어요.</p>'
+    + '<div class="s0pick230-btns">'
+    + `<button class="btn" type="button" id="s0PickNotify230">${icon('bell', { size: 18, stroke: 2 })}지역·분야 소식 받기</button>`
+    + `<button class="btn soft" type="button" id="s0PickConsult230">${icon('chat', { size: 18, stroke: 2 })}상담 신청하기</button>`
+    + `<button class="btn line" type="button" id="s0PickBrowse230">${icon('users', { size: 18, stroke: 2 })}둘러보기</button>`
+    + '</div>'
+    + '<p class="s0pick230-note">선생님이 합류하면 찾기 탭에 바로 보여 드려요.</p>'
+    + '</div>');
+  const notify = bodyEl.querySelector('#s0PickNotify230');
+  if (notify) notify.addEventListener('click', () => {
+    closeSheet();
+    openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() });
+  });
+  const consult = bodyEl.querySelector('#s0PickConsult230');
+  if (consult) consult.addEventListener('click', () => {
+    /* v218 — 상담 화면에서 이름·연락처 폼을 펼친 채 문의 앵커로 이동(home 의 consult 동선과 같다) */
+    ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: 'eval', type: '첫 방문 평가', _formOpen211: true });
+    ctx.state._consultKeepPlan = true;
+    ctx.state._consultKeepForm = true;
+    closeSheet();
+    ctx.go('consult', { anchor: 'inquiry' });
+  });
+  const browse = bodyEl.querySelector('#s0PickBrowse230');
+  if (browse) browse.addEventListener('click', () => {
+    /* 둘러보기 — 찾기 화면(예시 프로필·분야 안내)으로 */
+    closeSheet();
+    ctx.go('find');
   });
 }
 

@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, FONT_SCALES, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
+import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
 import { loadReviews } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
@@ -18,7 +18,6 @@ const appVersion = () => {
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
 
 export function html(ctx) {
-  const cur = ctx.fontScale();
   const u0 = ctx.user();
   const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
   const r = nv213 || ctx.state.reservation;
@@ -132,14 +131,6 @@ export function html(ctx) {
 
     <p class="menu-head">설정</p>
     <div class="menu-card menu">
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2);min-height:58px;flex-wrap:wrap">
-        <span class="mic">${icon('type', { size: 20, stroke: 2 })}</span>
-        <span style="font-size:0.9375rem;font-weight:600;color:var(--navy);letter-spacing:-.01em">글자 크기</span>
-        <span class="seg" id="fsSeg" role="group" aria-label="글자 크기">
-          ${FONT_SCALES.map((f) => `<button type="button" data-fs="${f.id}" aria-pressed="${cur === f.id}">${f.label}</button>`).join('')}
-        </span>
-        ${cur !== 'md' ? '<button class="fs-reset" type="button" data-fs="md" aria-label="글자 크기를 기본으로 되돌리기">기본으로</button>' : ''}
-      </div>
       <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
     </div>
@@ -250,17 +241,6 @@ export function html(ctx) {
 
 export function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    const fsBtn = e.target.closest('[data-fs]');
-    if (fsBtn) {
-      const v = ctx.setFontScale(fsBtn.dataset.fs);
-      host.querySelectorAll('#fsSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fs === v)));
-      const label = (FONT_SCALES.find((f) => f.id === v) || FONT_SCALES[1]).label;
-      /* v206 — 토스트를 짧게: 아주 크게에서 로그인·상담 버튼을 가리지 않고 한 줄에 들어오게 */
-      const josa = (label.charCodeAt(label.length - 1) - 0xAC00) % 28 ? '으로' : '로';
-      ctx.toast(`글자 크기를 '${label}'${josa} 바꿨어요`);
-      ctx.rerender();
-      return;
-    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v229 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v230 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
 v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물과 맞지 않으므로 CI 게이트에서 뺐다.
 (레거시 스크립트·스위트 파일은 기록용으로 저장소에 그대로 둔다.)
 
-v229 CI 게이트 단계:
+v230 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v229.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v228 회귀 + v229(2단계 P1 디자인·IA 통일: 웨이트 400 복원·기본 md·FAQ 정본 통합·로고 락업·데스크톱 화면별 패널·휠 가로스크롤·게이트 LCP)
-  verify    v3_verify_v229.py — Playwright(Chromium): v228 회귀(홈·찾기·상세·관리·채팅·AI 도우미·P0 핫픽스) + v229(2단계 P1 실측: Bold 비율·14px 미만 비율·320/390/lg 넘침 0·FAQ 정본 행·데스크톱 좌측 패널·휠 가로스크롤·Slow4G 게이트 LCP) + AA ≥4.5 + 콘솔 오류 0
+  jsdom     app.v230.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v229 회귀 + v230(홈 신뢰 칩 1줄 정렬·S0 배너 제거→안내 시트·글자 크기 md 고정·마이 설정 메뉴 제거)
+  verify    v3_verify_v230.py — Playwright(Chromium): v229 전체 회귀 + v230 실측(신뢰 칩 1줄 가운데 정렬 360~430 · S0 안내 시트 · 마이 글자 크기 메뉴 제거 · 저장 sm/lg 무시 md 고정) + AA ≥4.5 + 콘솔 오류 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
   python3 tests/qa_gate.py --only build     # 빌드만
-  python3 tests/qa_gate.py --only jsdom     # jsdom(v229)만
+  python3 tests/qa_gate.py --only jsdom     # jsdom(v230)만
   python3 tests/qa_gate.py --only verify    # 브라우저 검증만
   python3 tests/qa_gate.py --list           # 단계 목록
 """
@@ -29,9 +29,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v229"
-JSDOM_SUITES = ["app.v229.test.js"]
-VERIFY_SCRIPT = "v3_verify_v229.py"
+EXPECTED_VERSION = "v230"
+JSDOM_SUITES = ["app.v230.test.js"]
+VERIFY_SCRIPT = "v3_verify_v230.py"
 
 steps_order = ["build", "jsdom", "verify"]
 
@@ -125,7 +125,7 @@ STEPS = {"build": step_build, "jsdom": step_jsdom, "verify": step_verify}
 
 
 def main():
-    ap = argparse.ArgumentParser(description="똑똑쌤 배포 전 QA 게이트 (v229)")
+    ap = argparse.ArgumentParser(description="똑똑쌤 배포 전 QA 게이트 (v230)")
     ap.add_argument("--only", default="", help="이 단계만 (쉼표 구분): " + ",".join(steps_order))
     ap.add_argument("--skip", default="", help="이 단계는 건너뛴다: " + ",".join(steps_order))
     ap.add_argument("--list", action="store_true", help="단계 목록 출력")

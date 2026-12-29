@@ -33,14 +33,4 @@ html[data-font-scale="lg"] .airoom227 { padding-bottom: 0; }
 }
 .screen[data-screen="consult"] #inqFormWrap .field { scroll-margin-bottom: 150px; }
 
-/* 3) UX-01 — S0(승인 선생님 0명) 홈 상태 1줄 + 상담 신청 동선 ------------------------------ */
-.s0-strip228 {
-  display: flex; align-items: center; gap: 10px; width: 100%;
-  margin: 12px 0 0; padding: 10px 14px; text-align: left;
-  background: var(--blue-soft); border: 1px solid var(--brand-tint-2); border-radius: var(--r-md);
-}
-.s0-strip228 .s0-t228 { flex: 1; min-width: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--sub); word-break: keep-all; }
-.s0-strip228 .s0-t228 b { color: var(--ink); font-weight: var(--fw-sb); }
-.s0-strip228 .s0-go228 { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); white-space: nowrap; }
-.s0-strip228:active { background: var(--blue-bg); }
-.s0-strip228:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+/* 3) UX-01 — S0(승인 선생님 0명) 홈 상태 1줄 → v230 에서 제거(홈 배너 없음 · '선생님 선택하기' 탭 시 안내 시트 #s0Pick230) */
