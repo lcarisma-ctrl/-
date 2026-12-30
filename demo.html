@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v236">
+<meta name="app-version" content="v237">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -3115,6 +3115,27 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
                 <div class="admin-queue mt-10" id="adminSettleList"></div>
                 <p class="fine">* 고객 결제 90,000원 = 선생님 지급 70,000원 + 수수료 15,000원 + 운영·결제 5,000원 (총 20,000원) 기준 · 실제 송금은 하지 않아요.</p>
               </section>
+        <!-- v237 · 카드 결제 내역 (토스) — 운영 콘솔 정산 탭 · GET /api/pay/orders · POST /api/pay/cancel -->
+        <section class="sec mt-20 po237-sec" id="adminPayOrdersSec237" aria-label="카드 결제 내역 (토스)">
+          <div class="sec-head po237-head">
+            <div class="po237-head-t">
+              <h2 class="sec-title">카드 결제 내역 (토스)</h2>
+              <p class="sec-sub" id="po237Sub">토스 카드 결제 주문을 최신순으로 보여요. 결제완료 건만 전액 취소·환불할 수 있어요.</p>
+            </div>
+            <button class="btn btn-outline btn-sm po237-refresh" type="button" id="po237Refresh" aria-label="카드 결제 내역 새로고침">
+              <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>새로고침
+            </button>
+          </div>
+          <p class="po237-demo-badge" id="po237DemoBadge" hidden>시연용 예시 · 실제 취소 아님</p>
+          <div class="po237-filters" id="po237Filters" role="tablist" aria-label="결제 상태 필터">
+            <button class="chip is-on" type="button" role="tab" aria-selected="true" data-po237-filter="all">전체</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="done">결제완료</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="canceled">취소됨</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="pending">대기</button>
+          </div>
+          <div class="po237-list" id="po237List" role="status" aria-live="polite" aria-busy="false"></div>
+          <p class="fine po237-note" id="po237Note">* 취소는 주문번호 단위 전액 취소로 요청해요. 토스페이먼츠에서 실제 카드 환불이 처리되며 되돌릴 수 없어요.</p>
+        </section>
         <section class="sec mt-22" id="adminRecentSec">
                 <div class="sec-head mb-9">
                   <h2 class="sec-title">최근 처리</h2>
@@ -5829,7 +5850,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v236 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v237 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -6090,7 +6111,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v236', updatedAt: '2026-12-29', visitMinutes: 60,
+      version: 'v237', updatedAt: '2026-12-30', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6177,7 +6198,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v236'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v237'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -42461,7 +42482,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         
         today: ['#adminSchedSec', '#adminOpsSec', '#adminResvSec'],
         sched: ['#adminVerifySec', '#adminResvSec', '#adminCallbackSec', '#adminSchedSec'],
-        settle: ['#adminMetricsSec', '#adminSettleSec', '#adminAll80'],
+        settle: ['#adminMetricsSec', '#adminSettleSec', '#adminPayOrdersSec237', '#adminAll80'],
         cs: ['#adminCs87'],
         tools: ['#adminSms104', '#adminNoticeSec', '#adminReminderSec', '#adminRecentSec', '#adminSkelSec', '#adminHomeStageSec', '#adminBackupSec', '#adminRecords190']
       } }
@@ -43193,7 +43214,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     var RET_TAB = null; 
     
     var ALL = ['#adminCs87', '#adminMetricsSec', '#adminOpsSec', '#adminSchedSec', '#adminCallbackSec',
-      '#adminSettleSec', '#adminRecentSec', '#adminSkelSec', '#adminVerifySec', '#adminResvSec',
+      '#adminSettleSec', '#adminPayOrdersSec237', '#adminRecentSec', '#adminSkelSec', '#adminVerifySec', '#adminResvSec',
       '#adminNoticeSec', '#adminReminderSec', '#adminAll80', '#adminHomeStageSec', '#adminBackupSec', '#adminSms104', '#adminRecords190',
       /* v105 · 전체 현황 안쪽 구역 — 카드가 고른 블록만 남긴다 */
       '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80', '#adminOwner116'];
@@ -43292,6 +43313,9 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         { k: 'due', label: '지급 예정', n: d.due, unit: '건', money: d.dueSum, icon: 'check', warn: false,
           sub: d.due ? (d.duePeriod ? d.duePeriod + ' · ' : '') + TtModel.settlementRule.shortLabel + ' · ' + man(d.dueSum) + '만원' : '지급 예정 회차가 없어요',
           kind: '정산 · 지급', title: '지급 예정 · 정산 대장', sel: ['#adminSettleSec', '#adminAll80'], aseg: 'settle' },
+        { k: 'pay', label: '카드 결제 내역', n: null, unit: '', icon: 'card', warn: false,
+          sub: '토스페이먼츠 실결제 주문 · 영수증 · 전액 취소',
+          kind: '정산 · 카드 결제', title: '카드 결제 내역 (토스)', sel: ['#adminPayOrdersSec237'] },
         { k: 'metrics', label: '운영 지표', n: null, unit: '', icon: 'chart', warn: false,
           sub: '전환율·마진·지역 갭·매칭 대기',
           kind: '정산 · 지표', title: '운영 지표', sel: ['#adminMetricsSec'] }
@@ -49091,6 +49115,42 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   } catch (e) {}
 })();
 </script>
+<!-- v237 · 전액 취소·환불 2단계 확인 모달 -->
+<div class="po237-modal" id="po237Modal" role="dialog" aria-modal="true" aria-labelledby="po237ModalTitle" hidden>
+  <div class="po237-modal-bg" data-po237-modal-close></div>
+  <div class="po237-sheet" role="document">
+    <div class="po237-handle" aria-hidden="true"></div>
+    <div class="po237-sheet-head">
+      <h2 id="po237ModalTitle">전액 취소·환불 확인</h2>
+      <button class="po237-x" type="button" data-po237-modal-close aria-label="닫기">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <p class="po237-demo-badge" id="po237ModalDemoBadge" hidden>시연용 예시 · 실제 취소 아님</p>
+    <div class="po237-warn" id="po237ModalWarn">
+      <b id="po237ModalWarnT">실카드 환불 진행, 되돌릴 수 없음</b>
+      <span id="po237ModalWarnD">확인을 누르면 토스페이먼츠로 전액 취소를 요청해요. 카드사 사정에 따라 환불 반영까지 3~5영업일 걸릴 수 있어요.</span>
+    </div>
+    <dl class="po237-sum">
+      <div class="po237-row"><dt>주문번호</dt><dd id="po237ModalOid"></dd></div>
+      <div class="po237-row"><dt>결제 금액</dt><dd id="po237ModalAmt"></dd></div>
+      <div class="po237-row"><dt>이용권</dt><dd id="po237ModalPass"></dd></div>
+      <div class="po237-row"><dt>승인 시각</dt><dd id="po237ModalAt"></dd></div>
+    </dl>
+    <label class="po237-label" for="po237Reason">취소 사유 <span aria-hidden="true">*</span></label>
+    <input class="input po237-reason" id="po237Reason" type="text" maxlength="200" placeholder="예: 고객 환불 요청" autocomplete="off" enterkeyhint="done">
+    <div class="po237-quick" role="group" aria-label="자주 쓰는 취소 사유">
+      <button class="chip" type="button" data-po237-reason="고객 환불 요청">고객 환불 요청</button>
+      <button class="chip" type="button" data-po237-reason="일정 변경">일정 변경</button>
+      <button class="chip" type="button" data-po237-reason="중복 결제">중복 결제</button>
+    </div>
+    <p class="po237-err" id="po237ModalErr" role="alert" hidden></p>
+    <div class="po237-sheet-foot">
+      <button class="btn btn-outline" type="button" data-po237-modal-close>닫기</button>
+      <button class="btn po237-final" type="button" id="po237Confirm" disabled>전액 취소·환불 진행</button>
+    </div>
+  </div>
+</div>
 
 <style id="v234OpsCss">
 /* ==========================================================================
@@ -49710,6 +49770,721 @@ html.ops234 #screen-admin .a91-hero-tools .a91-tut { width: auto; flex: 0 0 auto
   try {
     W.__ttokttokOps234 = { showEntry: showEntry, hideEntry: hideEntry, tick: tick, refreshRails: refreshRails, refreshAdminKpi: refreshAdminKpi };
   } catch (e) {}
+})();
+
+</script>
+<style id="v237OpsCss">
+/* ==========================================================================
+   똑똑쌤 v237 — 운영 콘솔 정산 탭: 카드 결제 내역 (토스) + 전액 취소·환불 모달
+   토큰: #1B64DA · #EAF3FF · #0F1F3D · --line #E4E8EE · 반경 12/16/20 · 터치 ≥44px
+   스코프: html.ops234 (ops.html · demo.html 공통)
+   ========================================================================== */
+
+/* ---------- 섹션 헤더 ---------- */
+html.ops234 .po237-sec .po237-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+html.ops234 .po237-head-t { min-width: 0; flex: 1 1 180px; }
+html.ops234 .po237-refresh {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto !important; min-height: 44px; min-width: 44px; padding: 0 12px; white-space: nowrap;
+}
+html.ops234 .po237-refresh .ic { width: 16px; height: 16px; flex: 0 0 auto; }
+html.ops234 .po237-refresh.is-loading .ic { animation: po237spin .8s linear infinite; }
+@keyframes po237spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  html.ops234 .po237-refresh.is-loading .ic { animation: none; }
+}
+
+/* ---------- 시연 배지 ---------- */
+html.ops234 .po237-demo-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px;
+  padding: 6px 11px; border-radius: 999px; background: #FFF4D6; color: #7A4B00;
+  border: 1px solid #F2D89B; font-size: 12px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3;
+}
+html.ops234 .po237-demo-badge[hidden] { display: none !important; }
+
+/* ---------- 상태 필터 ---------- */
+html.ops234 .po237-filters {
+  display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  padding: 2px 0; margin: 0 0 10px; scrollbar-width: none; -ms-overflow-style: none;
+}
+html.ops234 .po237-filters::-webkit-scrollbar { display: none; }
+html.ops234 .po237-filters .chip { flex: 0 0 auto; min-height: 44px; padding: 0 14px; white-space: nowrap; background: #fff; color: #191F28; border: 1px solid #D6DCE5; }
+html.ops234 .po237-filters .chip.is-on,
+html.ops234 .po237-filters .chip[aria-selected="true"] {
+  background: #EAF3FF !important; color: #1B64DA !important; border-color: #D6E8FF !important; font-weight: 700;
+}
+
+/* ---------- 목록·상태 문구 ---------- */
+html.ops234 .po237-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html.ops234 .po237-state {
+  margin: 0; padding: 16px 14px; border: 1px solid var(--line); border-radius: 16px;
+  background: #fff; font-size: 14px; line-height: 1.55; color: #5B6B80; word-break: keep-all;
+}
+html.ops234 .po237-state b { display: block; color: #191F28; font-size: 15px; font-weight: 700; margin-bottom: 2px; letter-spacing: -.02em; }
+html.ops234 .po237-state.is-err { border-color: #F3C4BE; background: #FFF7F6; }
+html.ops234 .po237-state.is-err b { color: #B42318; }
+html.ops234 .po237-state .btn { margin-top: 10px; min-height: 44px; }
+
+/* ---------- 주문 카드 ---------- */
+html.ops234 .po237-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 14px 10px; min-width: 0;
+}
+html.ops234 .po237-card.is-canceled { background: #FAFBFC; }
+html.ops234 .po237-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+html.ops234 .po237-oid {
+  min-width: 0; font-size: 13px; font-weight: 700; color: #475569; letter-spacing: -.01em;
+  overflow-wrap: anywhere; font-variant-numeric: tabular-nums; line-height: 1.4;
+}
+html.ops234 .po237-badge {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; letter-spacing: -.01em;
+}
+html.ops234 .po237-badge.is-done { background: #E9FBF3; color: #047857; }
+html.ops234 .po237-badge.is-canceled { background: #FEF2F2; color: #B42318; }
+html.ops234 .po237-badge.is-partial { background: #FFF4D6; color: #7A4B00; }
+html.ops234 .po237-badge.is-pending { background: #F2F4F7; color: #475569; }
+
+html.ops234 .po237-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+html.ops234 .po237-amt {
+  font-size: 24px; font-weight: 700; letter-spacing: -.03em; color: #191F28;
+  font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+html.ops234 .po237-pass { font-size: 13px; font-weight: 600; color: #475569; }
+
+html.ops234 .po237-meta { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+html.ops234 .po237-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  font-size: 13px; line-height: 1.45; min-width: 0;
+}
+html.ops234 .po237-row dt { flex: 0 0 auto; color: #5B6B80; font-weight: 600; }
+html.ops234 .po237-row dd {
+  margin: 0; min-width: 0; color: #191F28; font-weight: 600; text-align: right;
+  overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}
+
+/* 취소 내역 */
+html.ops234 .po237-cancels {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #F7F8FA;
+  border: 1px solid var(--line); display: grid; gap: 4px;
+}
+html.ops234 .po237-cancels > b { font-size: 12px; font-weight: 700; color: #475569; letter-spacing: .01em; }
+
+/* 하단 동작 */
+html.ops234 .po237-acts {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid #F2F4F7;
+}
+html.ops234 .po237-receipt {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 4px;
+  color: #1B64DA; font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: -.01em;
+}
+html.ops234 .po237-receipt .ic { width: 16px; height: 16px; }
+html.ops234 .po237-receipt:hover, html.ops234 .po237-receipt:focus-visible { text-decoration: underline; }
+html.ops234 .po237-cancel {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #E7B8B3;
+  background: #fff; color: #B42318; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  cursor: pointer; transition: background-color var(--m-2), transform 120ms var(--ease);
+}
+html.ops234 .po237-cancel:active { transform: scale(var(--m-press)); background: #FEF2F2; }
+html.ops234 .po237-cancel:focus-visible,
+html.ops234 .po237-receipt:focus-visible,
+html.ops234 .po237-refresh:focus-visible,
+html.ops234 .po237-x:focus-visible,
+html.ops234 .po237-filters .chip:focus-visible,
+html.ops234 .po237-quick .chip:focus-visible { outline: 2px solid #1B64DA; outline-offset: 2px; }
+
+/* ---------- 2단계 확인 모달 ---------- */
+html.ops234 .po237-modal {
+  position: fixed; inset: 0; z-index: 10050; display: flex; align-items: flex-end; justify-content: center;
+}
+html.ops234 .po237-modal[hidden] { display: none !important; }
+html.ops234 .po237-modal-bg { position: absolute; inset: 0; background: rgba(15, 31, 61, .52); }
+html.ops234 .po237-sheet {
+  position: relative; width: 100%; max-width: 460px; max-height: calc(100dvh - 16px); overflow-y: auto;
+  background: #fff; border-radius: 24px 24px 0 0; padding: 10px 18px calc(16px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 40px -16px rgba(15, 31, 61, .35); animation: po237up .22s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes po237up { from { transform: translateY(18px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.ops234 .po237-sheet { animation: none; } }
+@media (min-width: 640px) {
+  html.ops234 .po237-modal { align-items: center; }
+  html.ops234 .po237-sheet { border-radius: 24px; max-height: min(86vh, 720px); }
+}
+html.ops234 .po237-handle { width: 36px; height: 4px; border-radius: 999px; background: #D6DCE5; margin: 0 auto 6px; }
+html.ops234 .po237-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html.ops234 .po237-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 700; color: #191F28; letter-spacing: -.03em; }
+html.ops234 .po237-x {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 999px;
+  background: transparent; color: #475569; cursor: pointer;
+}
+html.ops234 .po237-x .ic { width: 20px; height: 20px; }
+
+html.ops234 .po237-warn {
+  margin: 10px 0 12px; padding: 12px 14px; border-radius: 14px;
+  background: #FEF2F2; border: 1px solid #F3C4BE;
+}
+html.ops234 .po237-warn b { display: block; font-size: 14px; font-weight: 700; color: #B42318; line-height: 1.4; letter-spacing: -.01em; }
+html.ops234 .po237-warn span { display: block; margin-top: 4px; font-size: 13px; color: #475569; line-height: 1.5; word-break: keep-all; }
+html.ops234 .po237-warn.is-demo { background: #FFF4D6; border-color: #F2D89B; }
+html.ops234 .po237-warn.is-demo b { color: #7A4B00; }
+
+html.ops234 .po237-sum {
+  margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: #F7F8FA;
+  border: 1px solid var(--line); display: grid; gap: 5px;
+}
+html.ops234 .po237-label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #475569; }
+html.ops234 .po237-reason { width: 100%; box-sizing: border-box; min-height: 48px; }
+html.ops234 .po237-quick { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+html.ops234 .po237-quick .chip { min-height: 44px; padding: 0 12px; font-size: 13px; }
+html.ops234 .po237-err {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #FEF2F2;
+  border: 1px solid #F3C4BE; color: #B42318; font-size: 13px; font-weight: 600; line-height: 1.5;
+  word-break: keep-all;
+}
+html.ops234 .po237-err[hidden] { display: none !important; }
+html.ops234 .po237-sheet-foot { display: flex; gap: 8px; margin-top: 14px; }
+html.ops234 .po237-sheet-foot .btn { flex: 1 1 0; min-width: 0; }
+html.ops234 .po237-final { background: #B42318 !important; color: #fff !important; border: 0 !important; }
+html.ops234 .po237-final:active { transform: scale(var(--m-press)); }
+html.ops234 .po237-final:disabled { background: #E5C7C4 !important; color: #6B3B37 !important; cursor: not-allowed; transform: none; }
+html.ops234 .po237-sheet .btn:disabled { opacity: 1; }
+
+</style>
+<script id="v237OpsJs">
+/* 똑똑쌤 v237 — 운영 콘솔 정산 탭: 카드 결제 내역(토스) · 전액 취소·환불
+   · GET  /api/pay/orders?limit=100  (X-Admin-Token) → 최신순 주문 목록
+   · POST /api/pay/cancel            (X-Admin-Token) → {orderId, cancelReason} 전액 취소
+   · demo.html(__TT_DEMO156__) 에서는 /api/pay/* 를 한 번도 호출하지 않고 예시 2건(완료 1·취소 1)만 보여 준다.
+   · 실패하면 사유를 보여 주고 목록·주문 상태를 바꾸지 않는다. */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  var API = 'https://49-247-132-133.sslip.io';
+  var ADMIN_KEY = 'ttokttok_admin_session_v1';
+  var LIMIT = 100;
+
+  function $(id) { return D.getElementById(String(id).replace('#', '')); }
+  function isDemo() { return !!W.__TT_DEMO156__; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function won(n) {
+    var v = Math.round(Number(n) || 0);
+    try { return v.toLocaleString('ko-KR') + '원'; } catch (e) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  }
+  function fmtAt(iso) {
+    var s = String(iso || '').trim();
+    if (!s) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(s);
+    if (m) return m[1] + '.' + m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
+    return s.replace('T', ' ').slice(0, 16);
+  }
+  function safeUrl(u) {
+    var s = String(u || '').trim();
+    return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+  }
+  function adminToken() {
+    try {
+      if (W.__ttokttokAdmin80 && W.__ttokttokAdmin80.stored) {
+        var st = W.__ttokttokAdmin80.stored();
+        if (st && st.token) return String(st.token);
+      }
+    } catch (e0) {}
+    try {
+      var a = JSON.parse(W.localStorage.getItem(ADMIN_KEY) || 'null');
+      if (a && a.token && (!Number(a.trust_until || 0) || Number(a.trust_until) > Math.floor(Date.now() / 1000))) return String(a.token);
+    } catch (e1) {}
+    return '';
+  }
+  function toastMsg(msg) {
+    try { if (typeof W.__ttToast98 === 'function') { W.__ttToast98(msg); return; } } catch (e0) {}
+    try { if (typeof W.toast === 'function') { W.toast(msg); return; } } catch (e1) {}
+    try {
+      var el = $('toast');
+      if (el) {
+        el.textContent = String(msg);
+        el.classList.add('is-on');
+        clearTimeout(toastMsg._t);
+        toastMsg._t = setTimeout(function () { el.classList.remove('is-on'); }, 2600);
+      }
+    } catch (e2) {}
+  }
+
+  var ST_LABEL = { done: '결제완료', canceled: '취소됨', partial_canceled: '부분취소', pending: '대기', confirming: '확인 중' };
+  function statusLabel(st) { return ST_LABEL[String(st || '')] || (st ? String(st) : '대기'); }
+  function statusClass(st) {
+    st = String(st || '');
+    if (st === 'done') return 'is-done';
+    if (st === 'canceled') return 'is-canceled';
+    if (st === 'partial_canceled') return 'is-partial';
+    return 'is-pending';
+  }
+  function filterMatch(it, f) {
+    var st = String((it && it.status) || '');
+    if (!f || f === 'all') return true;
+    if (f === 'done') return st === 'done';
+    if (f === 'canceled') return st === 'canceled' || st === 'partial_canceled';
+    if (f === 'pending') return st === 'pending' || st === 'confirming';
+    return true;
+  }
+
+  function demoRows() {
+    return [
+      {
+        orderId: 'TT-261230-DEMO', status: 'done', tossStatus: 'DONE', passId: 'p1', passName: '1회권', kind: 'pass',
+        amount: 90000, balanceAmount: 90000, method: '카드', easyPay: '',
+        approvedAt: '2026-12-30T10:15:00+09:00', createdAt: '2026-12-30T10:14:40+09:00',
+        receiptUrl: 'https://example.com/toss-receipt-demo', customerName: '김○', phoneMasked: '010-****-1234',
+        bookingId: 'BK261230101500', cancels: [], lastError: ''
+      },
+      {
+        orderId: 'TT-261229-DEMO', status: 'canceled', tossStatus: 'CANCELED', passId: 'p10', passName: '10회권', kind: 'pass',
+        amount: 900000, balanceAmount: 0, method: '간편결제', easyPay: '토스페이',
+        approvedAt: '2026-12-29T16:40:00+09:00', createdAt: '2026-12-29T16:39:30+09:00',
+        receiptUrl: '', customerName: '박○', phoneMasked: '010-****-5678',
+        bookingId: '', lastError: '',
+        cancels: [{ cancelAmount: 900000, cancelReason: '고객 환불 요청', canceledAt: '2026-12-29T17:05:00+09:00', cancelStatus: 'DONE', by: 'admin' }]
+      }
+    ];
+  }
+
+  var state = {
+    source: 'live', items: [], total: null, loaded: false, loading: false,
+    filter: 'all', error: '', at: 0, busy: false, promise: null
+  };
+  var modal = { open: false, orderId: '', prevFocus: null };
+  var lastVisible = false;
+  var checkQueued = false;
+
+  /* ---------- 그리기 ---------- */
+  function cardHtml(it) {
+    var st = String(it.status || '');
+    var demo = state.source === 'demo';
+    var methodTxt = [it.method, it.easyPay].filter(function (x) { return !!x; }).join(' · ') || '—';
+    var whoTxt = [it.customerName, it.phoneMasked].filter(function (x) { return !!x; }).join(' · ') || '—';
+    var passTxt = [it.passName, it.passId ? '(' + it.passId + ')' : ''].filter(function (x) { return !!x; }).join(' ') || '—';
+    var atTxt = it.approvedAt ? fmtAt(it.approvedAt) : (st === 'pending' ? '미승인 · 결제 대기' : '—');
+    var rUrl = safeUrl(it.receiptUrl);
+    var cancels = Array.isArray(it.cancels) ? it.cancels : [];
+    var html = '<article class="po237-card' + (st === 'canceled' ? ' is-canceled' : '') + '" data-po237-order="' + esc(it.orderId) + '" data-po237-status="' + esc(st) + '" aria-label="주문 ' + esc(it.orderId) + ' ' + esc(statusLabel(st)) + ' ' + esc(won(it.amount)) + '">';
+    html += '<div class="po237-top"><b class="po237-oid">' + esc(it.orderId) + '</b><span class="po237-badge ' + statusClass(st) + '">' + esc(statusLabel(st)) + '</span></div>';
+    html += '<div class="po237-main"><b class="po237-amt">' + esc(won(it.amount)) + '</b><span class="po237-pass">' + esc(passTxt) + '</span></div>';
+    html += '<dl class="po237-meta">'
+      + '<div class="po237-row"><dt>결제수단</dt><dd>' + esc(methodTxt) + '</dd></div>'
+      + '<div class="po237-row"><dt>' + (st === 'pending' ? '승인' : '승인 시각') + '</dt><dd>' + esc(atTxt) + '</dd></div>'
+      + '<div class="po237-row"><dt>주문자</dt><dd>' + esc(whoTxt) + '</dd></div>'
+      + (it.bookingId ? '<div class="po237-row"><dt>예약번호</dt><dd>' + esc(it.bookingId) + '</dd></div>' : '')
+      + (it.createdAt ? '<div class="po237-row"><dt>주문 시각</dt><dd>' + esc(fmtAt(it.createdAt)) + '</dd></div>' : '')
+      + '</dl>';
+    if (cancels.length) {
+      html += '<div class="po237-cancels"><b>취소 내역</b>';
+      cancels.forEach(function (c) {
+        html += '<div class="po237-row"><dt>취소 시각</dt><dd>' + esc(fmtAt(c.canceledAt) || '—') + '</dd></div>'
+          + '<div class="po237-row"><dt>취소 금액</dt><dd>-' + esc(won(c.cancelAmount)) + '</dd></div>'
+          + '<div class="po237-row"><dt>사유</dt><dd>' + esc(c.cancelReason || '—') + '</dd></div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="po237-acts">';
+    if (rUrl) {
+      html += '<a class="po237-receipt" href="' + esc(rUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="주문 ' + esc(it.orderId) + ' 영수증 보기 (새 창)">'
+        + '<svg class="ic" aria-hidden="true"><use href="#i-receipt"></use></svg>영수증 보기</a>';
+    } else {
+      html += '<span class="po237-receipt" aria-hidden="true" style="color:#5B6B80;font-weight:600">영수증 없음</span>';
+    }
+    if (st === 'done') {
+      html += '<button class="po237-cancel" type="button" data-po237-cancel="' + esc(it.orderId) + '" aria-label="주문 ' + esc(it.orderId) + ' ' + esc(won(it.amount)) + ' 전액 취소·환불">전액 취소·환불</button>';
+    }
+    html += '</div></article>';
+    return html;
+  }
+
+  function errText(code, extra) {
+    switch (String(code || '')) {
+      case 'admin_required': return '관리자 인증이 필요해요(만료됐을 수 있어요). 다시 로그인한 뒤 시도해 주세요.';
+      case 'cancel_reason_required': return '취소 사유를 입력해 주세요.';
+      case 'invalid_cancel_reason': return '취소 사유가 너무 길어요. 200자 이하로 적어 주세요.';
+      case 'order_id_required': return '주문번호가 없어요. 목록을 새로고침해 주세요.';
+      case 'order_not_found': return '주문을 찾지 못했어요. 목록을 새로고침해 주세요.';
+      case 'already_canceled': return '이미 취소된 주문이에요.';
+      case 'not_cancelable': return '결제완료 상태의 주문만 취소할 수 있어요.';
+      case 'cancel_in_progress': return '이미 취소를 처리 중이에요. 잠시 뒤 새로고침해 주세요.';
+      case 'toss_timeout': return '토스 응답이 지연되고 있어요. 잠시 뒤 새로고침으로 결과를 확인해 주세요.';
+      case 'toss_invalid_response': return '토스 응답을 확인하지 못했어요. 잠시 뒤 새로고침으로 결과를 확인해 주세요.';
+      case 'ip_rate_limited': return '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.';
+      case 'pay_not_configured': return '결제 서버 설정이 되어 있지 않아요.';
+      case 'pay_disabled': return '결제 기능이 꺼져 있어요.';
+      case 'toss_error':
+        return '토스페이먼츠 오류' + (extra && extra.code ? ' (' + extra.code + ')' : '') + (extra && extra.message ? ' · ' + extra.message : '') + '. 상태를 확인한 뒤 다시 시도해 주세요.';
+      case 'network': return '서버에 닿지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.';
+      default: {
+        var c = String(code || '');
+        if (/^http_\d+$/.test(c)) c = '';
+        return '처리하지 못했어요' + (c ? ' (' + c + ')' : '') + '. 잠시 뒤 다시 시도해 주세요.';
+      }
+    }
+  }
+
+  function render() {
+    var list = $('po237List'); if (!list) return;
+    var demo = state.source === 'demo';
+    var badge = $('po237DemoBadge'); if (badge) badge.hidden = !demo;
+    var btn = $('po237Refresh');
+    if (btn) { btn.classList.toggle('is-loading', !!state.loading); btn.setAttribute('aria-busy', state.loading ? 'true' : 'false'); btn.disabled = false; }
+    list.setAttribute('aria-busy', state.loading ? 'true' : 'false');
+    /* 필터 칩 상태 */
+    var chips = D.querySelectorAll('#po237Filters [data-po237-filter]');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-po237-filter') === state.filter;
+      chips[i].classList.toggle('is-on', on);
+      chips[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var items = (state.items || []).filter(function (it) { return filterMatch(it, state.filter); });
+    var html = '';
+    /* 새로고침 실패(기존 목록 유지) 안내 */
+    if (state.error && (state.items || []).length) {
+      html += '<p class="po237-err" role="alert">새로고침하지 못했어요. ' + esc(errText(state.error)) + '</p>';
+    }
+    if (state.loading && !(state.items || []).length) {
+      html += '<p class="po237-state" role="status"><b>카드 결제 내역을 불러오는 중이에요</b>토스페이먼츠 결제 주문을 잠시만 기다려 주세요.</p>';
+    } else if (state.error && !(state.items || []).length) {
+      html += '<p class="po237-state is-err" role="alert"><b>카드 결제 내역을 불러오지 못했어요</b>' + esc(errText(state.error)) + '</p>';
+    } else if (!state.loaded && !(state.items || []).length) {
+      html += '<p class="po237-state"><b>카드 결제 내역을 불러올 준비가 됐어요</b>' + (demo ? '시연용 예시 2건을 보여 드려요.' : '새로고침을 누르면 토스 결제 주문을 불러와요.') + '</p>';
+    } else if (!items.length) {
+      html += '<p class="po237-state"><b>조건에 맞는 결제 내역이 없어요</b>' + (state.filter === 'all' ? '아직 토스 카드 결제 주문이 없어요. 고객이 결제하면 여기에 표시돼요.' : '다른 상태 필터를 눌러 보세요.') + '</p>';
+    } else {
+      html += items.map(cardHtml).join('');
+    }
+    list.innerHTML = html;
+    if (state.loading && (state.items || []).length) list.setAttribute('aria-busy', 'true');
+  }
+
+  function findItem(orderId) {
+    var out = null;
+    (state.items || []).forEach(function (it) { if (it && it.orderId === orderId) out = it; });
+    return out;
+  }
+
+  /* ---------- 목록 불러오기 ---------- */
+  function load() {
+    if (isDemo()) {
+      state.source = 'demo'; state.items = demoRows(); state.loaded = true; state.loading = false; state.error = '';
+      render();
+      return Promise.resolve({ ok: true, demo: true, items: state.items });
+    }
+    if (state.loading && state.promise) return state.promise;
+    var tok = adminToken();
+    if (!tok) {
+      state.loaded = true; state.loading = false; state.error = 'admin_required';
+      render();
+      return Promise.resolve({ ok: false, error: 'admin_required', status: 401 });
+    }
+    state.loading = true; state.error = '';
+    render();
+    var url = API + '/api/pay/orders?limit=' + LIMIT;
+    var p;
+    try {
+      p = W.fetch(url, { method: 'GET', headers: { 'X-Admin-Token': tok }, cache: 'no-store', credentials: 'omit' });
+    } catch (e0) {
+      p = Promise.reject(e0);
+    }
+    state.promise = p
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {}
+          return { status: r.status, body: d || {} };
+        });
+      })
+      .then(function (x) {
+        state.loading = false; state.promise = null;
+        if (x.status === 401 || (x.body && x.body.error === 'admin_required')) {
+          state.error = 'admin_required'; render();
+          return { ok: false, status: 401, error: 'admin_required' };
+        }
+        if (x.status !== 200 || !x.body || x.body.ok !== true) {
+          state.error = (x.body && x.body.error) || ('http_' + x.status); render();
+          return { ok: false, status: x.status, error: state.error };
+        }
+        state.items = Array.isArray(x.body.items) ? x.body.items : [];
+        try { state.total = Number(x.body.total != null ? x.body.total : state.items.length); } catch (e2) { state.total = state.items.length; }
+        state.loaded = true; state.error = ''; state.at = Date.now();
+        render();
+        return { ok: true, items: state.items, total: state.total };
+      })
+      .catch(function () {
+        state.loading = false; state.promise = null; state.error = 'network';
+        render();
+        return { ok: false, error: 'network' };
+      });
+    render();
+    return state.promise;
+  }
+
+  /* ---------- 2단계 확인 모달 ---------- */
+  function setFilter(f) {
+    if (['all', 'done', 'canceled', 'pending'].indexOf(f) === -1) return;
+    state.filter = f;
+    render();
+  }
+
+  function openModal(orderId) {
+    var it = findItem(orderId);
+    if (!it) return false;
+    if (String(it.status) !== 'done') { toastMsg('결제완료 상태의 주문만 취소할 수 있어요.'); return false; }
+    var demo = state.source === 'demo';
+    modal.open = true; modal.orderId = orderId; modal.prevFocus = D.activeElement || null;
+    var m = $('po237Modal'); if (!m) return false;
+    var txt = function (id, v) { var el = $(id); if (el) el.textContent = String(v == null ? '' : v); };
+    txt('po237ModalOid', it.orderId);
+    txt('po237ModalAmt', won(it.amount));
+    txt('po237ModalPass', [it.passName, it.passId ? '(' + it.passId + ')' : ''].filter(Boolean).join(' ') || '—');
+    txt('po237ModalAt', it.approvedAt ? fmtAt(it.approvedAt) : (it.createdAt ? fmtAt(it.createdAt) : '—'));
+    var warn = $('po237ModalWarn'), wT = $('po237ModalWarnT'), wD = $('po237ModalWarnD');
+    if (warn) warn.classList.toggle('is-demo', demo);
+    if (demo) {
+      if (wT) wT.textContent = '시연용 예시 · 실제 카드 환불은 진행되지 않음';
+      if (wD) wD.textContent = '시연 화면이에요. 확인을 눌러도 토스페이먼츠 취소 요청은 보내지 않고 목록도 바뀌지 않아요.';
+    } else {
+      if (wT) wT.textContent = '실카드 환불 진행, 되돌릴 수 없음';
+      if (wD) wD.textContent = '확인을 누르면 토스페이먼츠로 전액 취소를 요청해요. 카드사 사정에 따라 환불 반영까지 3~5영업일 걸릴 수 있어요.';
+    }
+    var db = $('po237ModalDemoBadge'); if (db) db.hidden = !demo;
+    var err = $('po237ModalErr'); if (err) { err.hidden = true; err.textContent = ''; }
+    var inp = $('po237Reason'); if (inp) inp.value = '';
+    var fin = $('po237Confirm');
+    if (fin) { fin.disabled = true; fin.textContent = demo ? '시연 확인 (실제 취소 없음)' : '전액 취소·환불 진행'; fin.setAttribute('aria-busy', 'false'); }
+    m.hidden = false;
+    try { D.documentElement.classList.add('po237-lock'); } catch (eL) {}
+    try { if (inp) inp.focus(); } catch (eF) {}
+    return true;
+  }
+
+  function closeModal() {
+    var m = $('po237Modal'); if (m) m.hidden = true;
+    modal.open = false; modal.orderId = '';
+    try { D.documentElement.classList.remove('po237-lock'); } catch (eL) {}
+    var prev = modal.prevFocus; modal.prevFocus = null;
+    try { if (prev && prev.focus && D.contains(prev)) prev.focus(); } catch (eF) {}
+  }
+
+  function showModalErr(msg) {
+    var err = $('po237ModalErr');
+    if (err) { err.textContent = String(msg || ''); err.hidden = false; }
+  }
+  function clearModalErr() {
+    var err = $('po237ModalErr');
+    if (err) { err.hidden = true; err.textContent = ''; }
+  }
+  function syncConfirmBtn() {
+    var inp = $('po237Reason'), fin = $('po237Confirm');
+    if (!fin) return;
+    var ok = !!(inp && String(inp.value || '').trim());
+    fin.disabled = state.busy ? true : !ok;
+  }
+  function setBusy(b) {
+    state.busy = !!b;
+    var fin = $('po237Confirm');
+    if (fin) {
+      fin.textContent = b ? '처리 중…' : (state.source === 'demo' ? '시연 확인 (실제 취소 없음)' : '전액 취소·환불 진행');
+      fin.disabled = b ? true : !(($('po237Reason') || {}).value || '').trim();
+      fin.setAttribute('aria-busy', b ? 'true' : 'false');
+    }
+    var closes = D.querySelectorAll('#po237Modal [data-po237-modal-close]');
+    for (var i = 0; i < closes.length; i++) { if (closes[i].tagName === 'BUTTON') closes[i].disabled = !!b; }
+    var inp = $('po237Reason'); if (inp) inp.disabled = !!b;
+    var qs = D.querySelectorAll('#po237Modal [data-po237-reason]');
+    for (var j = 0; j < qs.length; j++) qs[j].disabled = !!b;
+  }
+
+  function applyCancelResult(orderId, res, reason) {
+    var next = [];
+    (state.items || []).forEach(function (it) {
+      if (!it || it.orderId !== orderId) { next.push(it); return; }
+      var n = {};
+      for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k)) n[k] = it[k];
+      var cancels = Array.isArray(it.cancels) ? it.cancels.slice() : [];
+      cancels.push({
+        cancelAmount: Number(res.canceledAmount != null ? res.canceledAmount : it.amount) || 0,
+        cancelReason: String(reason || ''),
+        canceledAt: String(res.canceledAt || ''),
+        cancelStatus: 'DONE', by: 'admin'
+      });
+      n.cancels = cancels;
+      n.status = String(res.status || '') === 'PARTIAL_CANCELED' ? 'partial_canceled' : 'canceled';
+      n.tossStatus = String(res.status || n.tossStatus || '');
+      n.balanceAmount = Number(res.balanceAmount != null ? res.balanceAmount : 0) || 0;
+      next.push(n);
+    });
+    state.items = next;
+  }
+
+  function confirmCancel() {
+    if (state.busy || !modal.open) return;
+    var orderId = modal.orderId;
+    var it = findItem(orderId);
+    if (!it) { showModalErr(errText('order_not_found')); return; }
+    var reasonEl = $('po237Reason');
+    var reason = String((reasonEl && reasonEl.value) || '').trim();
+    if (!reason) { showModalErr(errText('cancel_reason_required')); try { if (reasonEl) reasonEl.focus(); } catch (e) {} return; }
+    if (isDemo() || state.source === 'demo') {
+      /* 시연 모드 — 실제 /api/pay/cancel 호출 없음 · 목록 변화 없음 */
+      closeModal();
+      toastMsg('시연 모드예요. 실제 카드 취소·환불은 진행되지 않아요.');
+      return;
+    }
+    var tok = adminToken();
+    if (!tok) { showModalErr(errText('admin_required')); return; }
+    clearModalErr();
+    var amt = Number(it.amount) || 0;
+    setBusy(true);
+    var p;
+    try {
+      p = W.fetch(API + '/api/pay/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Token': tok },
+        body: JSON.stringify({ orderId: orderId, cancelReason: reason }),
+        cache: 'no-store', credentials: 'omit'
+      });
+    } catch (e0) { p = Promise.reject(e0); }
+    p.then(function (r) {
+      return r.text().then(function (t) { var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) {} return { status: r.status, body: d || {} }; });
+    }).then(function (x) {
+      setBusy(false);
+      if (x.status === 200 && x.body && x.body.ok === true) {
+        applyCancelResult(orderId, x.body, reason);
+        closeModal();
+        toastMsg('전액 취소·환불 완료 · ' + orderId + ' · ' + won(amt));
+        render();
+        try { load(); } catch (eR) {}
+        return;
+      }
+      var code = (x.body && x.body.error) || ('http_' + x.status);
+      showModalErr(errText(code, x.body));
+    }).catch(function () {
+      setBusy(false);
+      showModalErr(errText('network'));
+    });
+  }
+
+  /* ---------- 보일 때 자동 불러오기 (실서버 ops.html) ---------- */
+  function visibleNow() {
+    if (isDemo()) return true;
+    var sec = $('adminPayOrdersSec237'); if (!sec) return false;
+    if (sec.hasAttribute('hidden')) return false;
+    if (sec.classList.contains('a104-hide') || sec.classList.contains('s88-off')) return false;
+    var scr = $('screen-admin');
+    if (!scr || !scr.classList.contains('is-active')) return false;
+    if (!scr.classList.contains('adm104-open')) return false;
+    var host = $('adminSeg88');
+    var tab = host && host.getAttribute('data-s88-tab');
+    if (tab && tab !== 'settle') return false;
+    return true;
+  }
+  function maybeAutoLoad() {
+    try {
+      if (isDemo()) return;
+      var v = visibleNow();
+      if (v && !lastVisible) { lastVisible = true; load(); }
+      else if (!v) { lastVisible = false; }
+    } catch (eMA) {}
+  }
+  function scheduleCheck() {
+    if (checkQueued) return;
+    checkQueued = true;
+    setTimeout(function () { checkQueued = false; try { maybeAutoLoad(); } catch (e) {} }, 40);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function onDocClick(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var fb = t.closest('[data-po237-filter]');
+    if (fb) { e.preventDefault(); setFilter(fb.getAttribute('data-po237-filter')); return; }
+    var cf = t.closest('[data-po237-cancel]');
+    if (cf) { e.preventDefault(); openModal(cf.getAttribute('data-po237-cancel')); return; }
+    var qr = t.closest('#po237Modal [data-po237-reason]');
+    if (qr) {
+      e.preventDefault();
+      var inp = $('po237Reason'); if (inp) { inp.value = qr.getAttribute('data-po237-reason') || ''; try { inp.focus(); } catch (x) {} }
+      clearModalErr(); syncConfirmBtn(); return;
+    }
+    if (t.closest('#po237Confirm')) { e.preventDefault(); confirmCancel(); return; }
+    if (t.closest('#po237Refresh')) {
+      e.preventDefault();
+      if (state.loading) return;
+      if (isDemo()) { load(); toastMsg('시연 예시를 다시 불러왔어요. 실제 결제 내역은 조회하지 않아요.'); return; }
+      load();
+      return;
+    }
+    if (t.closest('#po237Modal [data-po237-modal-close]')) {
+      if (state.busy) return;
+      e.preventDefault(); closeModal(); return;
+    }
+    if (t.closest('#adminSeg88 [data-s88="admin:settle"]') || t.closest('[data-a104-open="pay"]')) setTimeout(maybeAutoLoad, 80);
+  }
+  function onDocInput(e) {
+    if (e.target && e.target.id === 'po237Reason') { clearModalErr(); syncConfirmBtn(); }
+  }
+  function onKeyDown(e) {
+    if (!modal.open) return;
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      if (state.busy) return;
+      e.preventDefault(); closeModal(); return;
+    }
+    if (e.key === 'Tab') {
+      var m = $('po237Modal'); if (!m) return;
+      var f = m.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && D.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && D.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  function init() {
+    if (!$('adminPayOrdersSec237')) return;
+    D.addEventListener('click', onDocClick, true);
+    D.addEventListener('input', onDocInput, true);
+    D.addEventListener('keydown', onKeyDown, true);
+    if (isDemo()) {
+      state.source = 'demo'; state.items = demoRows(); state.loaded = true;
+      var note = $('po237Note');
+      if (note) note.textContent = '* 시연용 예시예요. 실제 토스 결제 조회·취소 요청을 보내지 않아요.';
+      render();
+      return;
+    }
+    render();
+    try {
+      if (W.MutationObserver) {
+        var mo = new W.MutationObserver(scheduleCheck);
+        var a = $('adminSeg88'); if (a) mo.observe(a, { attributes: true, attributeFilter: ['data-s88-tab', 'class'] });
+        var s = $('adminPayOrdersSec237'); if (s) mo.observe(s, { attributes: true, attributeFilter: ['class', 'hidden'] });
+        var sc = $('screen-admin'); if (sc) mo.observe(sc, { attributes: true, attributeFilter: ['class', 'data-s88-tab'] });
+      }
+    } catch (eM) {}
+    setTimeout(maybeAutoLoad, 400); setTimeout(maybeAutoLoad, 1200); setTimeout(maybeAutoLoad, 2200);
+    try { W.addEventListener('load', scheduleCheck); } catch (eL) {}
+  }
+
+  try {
+    W.__ttokttokPay237 = {
+      version: 'v237',
+      state: function () { return { source: state.source, items: state.items.slice(), total: state.total, loaded: state.loaded, loading: state.loading, filter: state.filter, error: state.error, busy: state.busy, modalOpen: modal.open, modalOrderId: modal.orderId, at: state.at }; },
+      load: load, render: render, setFilter: setFilter, filterMatch: filterMatch, statusLabel: statusLabel,
+      openModal: openModal, closeModal: closeModal, confirmCancel: confirmCancel, errText: errText,
+      visibleNow: visibleNow, maybeAutoLoad: maybeAutoLoad, demoRows: demoRows, won: won, fmtAt: fmtAt, adminToken: adminToken
+    };
+  } catch (eX) {}
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 
 </script>
