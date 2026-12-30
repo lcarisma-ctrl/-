@@ -12,6 +12,7 @@ import * as Consult from './screens/consult.js';
 import * as Records from './screens/records.js';
 import * as My from './screens/my.js';
 import * as Chat from './screens/chat.js';
+import * as Settings from './screens/settings.js';
 import { api } from './core/api.js';
 import * as auth from './core/auth.js';
 import * as store from './core/store.js';
@@ -19,14 +20,14 @@ import * as pay from './core/pay.js';
 import * as live from './core/live.js';
 import * as Gate from './core/gate.js';
 
-const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat };
+const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat, settings: Settings };
 /* v231 — 추천안 A: 하단 5칸 [홈][찾기][＋시작][관리][마이] · 채팅(상담)은 상단 헤더 채팅 아이콘 + ＋ 시작 시트로 이동 */
 const TABS = ['home', 'find', 'start', 'records', 'my'];
 const TAB_LABEL = { home: '홈', find: '찾기', start: '시작', records: '관리', my: '마이' };
 const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', my: 'user' };
-const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', booking: null, done: null };
-const STACK = new Set(['detail', 'booking', 'done', 'chat', 'consult']); // v232 — 채팅 리스트·방도 몰입 화면(탭바 숨김 · 상단 ← 로 나감)
-const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my' };
+const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', settings: 'my', booking: null, done: null };
+const STACK = new Set(['detail', 'booking', 'done', 'chat', 'consult', 'settings']); // v232 — 채팅 리스트·방도 몰입 화면(탭바 숨김 · 상단 ← 로 나감) · v238 설정 전용 화면
+const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my', settings: 'my' };
 
 const FONT_KEY = 'ttokttok.fontScale';
 
@@ -81,6 +82,9 @@ const state = {
   recDate: '',
   /* v175 — 관리 탭 상단 세그먼트(일정 | 기록) */
   manageTab: 'schedule',
+  /* v238 — 관리 탭 상태 필터 칩(일정: all/upcoming/done/canceled · 기록: all/journal/assessment/goal) */
+  manageBkFilter: 'all',
+  manageLogFilter: 'all',
   consentSheet: null,
   bookmark: null,
   callbacks: [],
@@ -529,6 +533,12 @@ const STAGE_COPY_229 = {
     lead: '예약·이용권·기록과 알림 같은 설정을 여기에서 바꿀 수 있어요.',
     points: ['내 정보·주소 관리', '알림·환불 정책 설정', '공지·약관·사업자 정보'],
   },
+  settings: {
+    eyebrow: '설정',
+    title: '계정과<br><em>앱 정보</em>를 한곳에',
+    lead: '계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보를 설정 화면에서 바꿀 수 있어요.',
+    points: ['계정·보안', '알림·연락', '약관·앱 정보'],
+  },
 };
 function syncStageCopy(name) {
   const copy = STAGE_COPY_229[name] || STAGE_COPY_229.home;
@@ -682,6 +692,9 @@ function render() {
   const prevName176 = prevScreenFor174;
   if (name === 'records' && prevName176 !== 'records' && prevName176 !== '') {
     state.recDate = store.isoToday();
+    /* v238 — 관리 탭 재진입 시 상태 필터 칩은 기본(전체)으로 */
+    state.manageBkFilter = 'all';
+    state.manageLogFilter = 'all';
     /* v175 — 관리 탭 진입 기본 세그먼트는 '일정'. 다른 화면에서 지정한 세그먼트(_manageSegKeep)는 한 번만 유지한다 */
     if (state._manageSegKeep) state._manageSegKeep = false;
     else if (state.manageTab !== 'schedule') state.manageTab = 'schedule';
@@ -1142,7 +1155,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v237',
+  version: 'v238',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

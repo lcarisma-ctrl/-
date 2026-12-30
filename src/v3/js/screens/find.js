@@ -1,6 +1,7 @@
 import { icon } from '../icons.js';
 import { BRAND, PARTNERS, REGIONS, CONDS, FILTERS, SORTS, SEARCH_SUGGEST, REGION_CENTER, ORTHO_COND, DAY_KO, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, EXAMPLE_PARTNERS, realPartners, supplyState, SUPPLY_STATE, normalizeCond, matchPartner, normalizeSearch, isOrthoPartner, isOrthoQuery, zeroSuggestions, avatarHtml, partnerIntroLine223, condLabelOf, partnerBadgeOf, monogramOf } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
+import { emptyState } from '../core/ui238.js';
 
 export const title = '선생님 찾기 — 똑똑쌤';
 
@@ -169,17 +170,23 @@ function resultParts(ctx) {
     if (!list.length) {
       if (qTrim) {
         /* v228 — UX-01: S0 검색 0건은 사용자 탓("검색어를 바꿔 보세요") 대신 아직 합류 선생님이 없음을 정직하게 안내하고 상담·소식 받기로 연결 */
-        listHTML = `<div class="empty-box" id="findS0SearchEmpty228"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>지금은 합류 선생님 확인 중이라 검색 결과를 보여드릴 수 없어요. 선생님이 등록되면 찾기 탭에 바로 보여 드려요.</p>`
-          + '<button class="btn" type="button" data-act="notify-supply" style="margin-bottom:8px">합류 소식 받기</button>'
-          + '<button class="btn soft" type="button" data-act="toconsult" style="margin-bottom:8px">상담 신청하기</button>'
-          + '<button class="btn line" type="button" data-act="clearq">검색어 지우기</button>'
-          + '</div>';
+        /* v238 — .empty-state 규격: 44pt 아이콘 → 제목 → 안내 → 단일 CTA + 보조 텍스트 링크 */
+        listHTML = emptyState({
+          id: 'findS0SearchEmpty228', cls: 'empty-box', icon: icon('search', { size: 22, stroke: 2 }),
+          title: `'${qTrim}' 검색 결과가 없어요`,
+          desc: '지금은 합류 선생님 확인 중이라 검색 결과를 보여드릴 수 없어요. 선생님이 등록되면 찾기 탭에 바로 보여 드려요.',
+          cta: { act: 'notify-supply', label: '합류 소식 받기' },
+          links: [{ act: 'toconsult', label: '상담 신청하기' }, { act: 'clearq', label: '검색어 지우기' }],
+        });
       } else {
         /* 분야 빈 상태 — 예시도 없는 분야(언어·연하·소아 재활): 수요 포착(지역·분야 알림 신청) */
-        listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
-          + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">합류 소식 받기</button>`
-          + '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>'
-          + '</div>';
+        listHTML = emptyState({
+          id: 'findEmptyCond225', cls: 'empty-box', icon: icon('pin', { size: 22, stroke: 2 }),
+          title: `${condLabel} 선생님은 아직 없어요`,
+          desc: '합류하면 가장 먼저 알려드릴게요',
+          cta: { act: 'notify-cond', label: '합류 소식 받기' },
+          links: [{ act: 'toconsult', label: '상담 신청하기' }],
+        });
       }
     } else {
       /* S0 정직 카드 + 예시 헤더 + 예시 카드(전체 2장 / 분야 1장) — 하트 없음, '심사' 문구 0
@@ -197,23 +204,33 @@ function resultParts(ctx) {
     /* S1+ 빈 상태 */
     if (qTrim) {
       const zeroSugg = zeroSuggestions(qTrim);
-      listHTML = `<div class="empty-box"><h3>'${esc(qTrim)}' 검색 결과가 없어요</h3><p>검색어를 바꾸거나 분야를 '전체'로 넓혀 보세요.</p>`
-        + `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어"><span class="zs-label">이렇게 검색해 보세요</span><div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`
-        + '<button class="btn" type="button" data-act="clearq" style="margin-bottom:8px">검색어 지우기</button>'
-        + '<button class="btn soft" type="button" data-act="resetall">전체 선생님 보기</button>'
-        + '</div>';
+      const suggHtml = `<div class="zero-sugg" id="findZeroSugg" aria-label="추천 검색어"><span class="zs-label">이렇게 검색해 보세요</span><div class="zs-chips">${zeroSugg.map((s) => `<button class="sugg-chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+      listHTML = emptyState({
+        cls: 'empty-box', icon: icon('search', { size: 22, stroke: 2 }),
+        title: `'${qTrim}' 검색 결과가 없어요`,
+        desc: "검색어를 바꾸거나 분야를 '전체'로 넓혀 보세요.",
+        extra: suggHtml,
+        cta: { act: 'clearq', label: '검색어 지우기' },
+        links: [{ act: 'resetall', label: '전체 선생님 보기' }],
+      });
     } else if (condId !== '전체' && bookableCount === 0) {
       /* S1 (보험 전) — 아직 이 분야 선생님이 없을 때: 수요 포착 */
-      listHTML = `<div class="empty-box" id="findEmptyCond225"><h3>${esc(condLabel)} 선생님은 아직 없어요</h3><p>합류하면 가장 먼저 알려드릴게요</p>`
-        + `<button class="btn" type="button" data-act="notify-cond" style="margin-bottom:8px">합류 소식 받기</button>`
-        + '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>'
-        + '</div>';
+      listHTML = emptyState({
+        id: 'findEmptyCond225', cls: 'empty-box', icon: icon('pin', { size: 22, stroke: 2 }),
+        title: `${condLabel} 선생님은 아직 없어요`,
+        desc: '합류하면 가장 먼저 알려드릴게요',
+        cta: { act: 'notify-cond', label: '합류 소식 받기' },
+        links: [{ act: 'toconsult', label: '상담 신청하기' }],
+      });
     } else {
       const resetAll = { cond: '전체', region: 'all', q: '', license: '전체', favOnly: false, gender: '전체', career: '전체', day: '전체', time: '전체' };
       const afterReset = filtered(ctx, resetAll).list.length;
-      listHTML = '<div class="empty-box"><h3>조건에 맞는 선생님이 없어요</h3><p>필터를 하나씩 풀어 보세요.</p>'
-        + (afterReset ? '<button class="btn" type="button" data-act="resetall">필터 초기화</button>' : '<button class="btn soft" type="button" data-act="toconsult">상담 신청하기</button>')
-        + '</div>';
+      listHTML = emptyState({
+        cls: 'empty-box', icon: icon('sliders', { size: 22, stroke: 2 }),
+        title: '조건에 맞는 선생님이 없어요',
+        desc: '필터를 하나씩 풀어 보세요.',
+        cta: afterReset ? { act: 'resetall', label: '필터 초기화' } : { act: 'toconsult', label: '상담 신청하기' },
+      });
     }
   } else {
     const shown = f.showAll ? primary : primary.slice(0, 5);

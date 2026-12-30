@@ -201,6 +201,9 @@ export function saveV3State(state) {
       visitTrack: state.visitTrack || [],
       /* v175 — 관리 탭 세그먼트(일정 | 기록) */
       manageTab: state.manageTab === 'logs' ? 'logs' : 'schedule',
+      /* v238 — 상태 필터 칩(일정 · 기록) */
+      manageBkFilter: ['all', 'upcoming', 'done', 'canceled'].includes(state.manageBkFilter) ? state.manageBkFilter : 'all',
+      manageLogFilter: ['all', 'journal', 'assessment', 'goal'].includes(state.manageLogFilter) ? state.manageLogFilter : 'all',
       /* v177 — 관리 > 일정 월간 달력에서 보던 달·고른 날짜 */
       manageCal: state.manageCal || '',
       manageCalDate: state.manageCalDate || '',

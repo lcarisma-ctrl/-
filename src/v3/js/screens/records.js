@@ -3,6 +3,7 @@ import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
+import { statusChips } from '../core/ui238.js';
 
 export const title = '관리 — 똑똑쌤';
 
@@ -200,12 +201,21 @@ function recordsSection(ctx) {
 
   if (!recs.length) {
     return `<div class="sec records-srv" id="recordsServer">${head}${note}`
-      + '<div class="card" style="padding:18px 16px"><p style="margin:0;font-size: var(--fs-14);line-height:1.65;color:var(--sub)">선생님이 남긴 기록이 아직 없어요. 방문이 끝나고 선생님이 방문 운동 일지를 남기면 이곳에 표시돼요.</p></div></div>';
+      + `<div class="empty-state" id="recordsEmpty238"><span class="es-ic" aria-hidden="true">${icon('doc', { size: 22, stroke: 2 })}</span><h3>선생님이 남긴 기록이 아직 없어요</h3><p>방문이 끝나고 선생님이 방문 운동 일지를 남기면 이곳에 표시돼요.</p><button class="btn es-cta" type="button" data-act="recrefresh">새로고침</button></div></div>`;
   }
+
+  /* v238 — 기록 종류 상태 필터 칩 + 개수 (다크 필 = 선택) */
+  const rFilter = ['all', 'journal', 'assessment', 'goal'].includes(ctx.state.manageLogFilter) ? ctx.state.manageLogFilter : 'all';
+  const logChips = statusChips([
+    { key: 'all', label: '전체', count: recs.length, active: rFilter === 'all' },
+    { key: 'journal', label: '방문 일지', count: journals.length, active: rFilter === 'journal' },
+    { key: 'assessment', label: '컨디션 체크', count: assessments.length, active: rFilter === 'assessment' },
+    { key: 'goal', label: '운동 목표', count: goals.length, active: rFilter === 'goal' },
+  ], { id: 'manageLogChips238', label: '기록 종류 필터', attr: 'logchip' });
 
   const items = [];
   // 컨디션 체크 카드 (직전 체크와 점수 비교)
-  assessments.forEach((r, i) => {
+  if (rFilter === 'all' || rFilter === 'assessment') assessments.forEach((r, i) => {
     const prev = i > 0 ? assessments[i - 1] : null;
     const sc = r.scores || {};
     const rows = Object.keys(SCORE_LABEL).map((k) => {
@@ -220,7 +230,7 @@ function recordsSection(ctx) {
       + '</div>');
   });
   // 방문 일지
-  journals.forEach((r) => {
+  if (rFilter === 'all' || rFilter === 'journal') journals.forEach((r) => {
     const bits = [];
     const pn = painNrsOf(r);
     if (pn != null) bits.push(`통증 NRS ${pn}/10`);
@@ -233,15 +243,15 @@ function recordsSection(ctx) {
       + '</div>');
   });
   // 목표
-  goals.forEach((r) => {
+  if (rFilter === 'all' || rFilter === 'goal') goals.forEach((r) => {
     const g = (r.goals || []).map((x) => `<span class="tag">${esc(x.title)}${x.score != null ? ` · ${x.score}/4` : ''}</span>`).join('');
     items.push(`<div class="rcard" data-record-kind="goal"><div class="rh"><b>운동 목표</b><span>${esc(dLabel(r.date || r.at))}</span></div><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">${g}</div>${r.memo ? `<p style="margin:8px 0 0;font-size: var(--fs-13);color:var(--sub)">${esc(r.memo)}</p>` : ''}</div>`);
   });
 
-  const chart = assessments.length ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) · 통증은 0이 없음, 10이 매우 심함</p></div></div>${chartHtml(assessments)}</div>` : '';
+  const chart = assessments.length && (rFilter === 'all' || rFilter === 'assessment') ? `<div class="sec" style="margin-top:18px"><div class="sec-head"><div><h3>회차별 컨디션 변화</h3><p>컨디션 점수(0~10) · 통증은 0이 없음, 10이 매우 심함</p></div></div>${chartHtml(assessments)}</div>` : '';
 
   const latestGoals = assessments.length && assessments[assessments.length - 1].goals ? assessments[assessments.length - 1].goals : [];
-  const goalBox = latestGoals.length
+  const goalBox = (rFilter === 'all' && latestGoals.length)
     ? `<div class="card" style="margin-top:12px;padding:15px 16px"><p class="menu-head" style="margin:0 0 8px">운동 목표</p><div style="display:flex;flex-wrap:wrap;gap:6px">${latestGoals.map((g) => `<span class="goal-chip" aria-pressed="true">${esc(g)}</span>`).join('')}</div>`
       + (assessments.length ? `<p class="mini-note">최근 컨디션 점수로 변화를 확인해요 — 통증 ${assessments[assessments.length - 1].scores.pain ?? '-'} → 목표 달성 여부는 선생님과 함께 확인해요.</p>` : '') + '</div>'
     : '';
@@ -253,7 +263,7 @@ function recordsSection(ctx) {
   const a28 = assessments.filter((r) => in28(r.at));
   const painVals = j28.map(painNrsOf).filter((v) => v != null);
   const week = j28.length;
-  const monthly = `<div class="card" style="margin-top:12px;padding:16px">
+  const monthly = (rFilter === 'all' ? `<div class="card" style="margin-top:12px;padding:16px">
     <p class="menu-head" style="margin:0 0 8px">최근 4주 리포트</p>
     <div class="card rows" style="box-shadow:none;border:0;padding:0">
       <div class="row"><span class="k">방문 운동 일지</span><span class="v">${j28.length}회</span></div>
@@ -261,15 +271,21 @@ function recordsSection(ctx) {
       <div class="row"><span class="k">평균 통증 (NRS 0~10)</span><span class="v">${painVals.length ? (painVals.reduce((a, b) => a + b, 0) / painVals.length).toFixed(1) + '/10' : '기록 없음'}</span></div>
     </div>
     <p class="mini-note">${week ? '최근 4주 동안 선생님이 남긴 실제 기록만 요약했어요.' : '최근 4주 동안 남겨진 방문 운동 일지가 아직 없어요.'} 통증은 NRS(0 없음~10 매우 심함) 기준이에요.</p>
-  </div>`;
+  </div>` : '');
+
+  const filterEmpty = !items.length
+    ? `<div class="empty-state" id="recordsFilterEmpty238"><span class="es-ic" aria-hidden="true">${icon('doc', { size: 22, stroke: 2 })}</span><h3>이 종류의 기록이 없어요</h3><p>다른 기록 종류를 눌러 보거나 전체 기록을 확인해 보세요.</p><button class="es-link" type="button" data-logchip="all">전체 기록 보기</button></div>`
+    : '';
 
   return `<div class="sec records-srv" id="recordsServer">${head}${note}
+    ${logChips}
     <div style="display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap">
       <button class="btn soft sm" type="button" data-act="report" style="width:auto">보호자 리포트</button>
       <button class="btn line sm" type="button" data-act="today" style="width:auto">오늘의 집 운동·컨디션</button>
       <button class="btn line sm" type="button" data-act="checkin" style="width:auto">도착 체크인</button>
     </div>
-    ${items.join('')}
+    ${filterEmpty}
+    ${items.length ? `<div class="ff-list" id="recordsList238">${items.join('')}</div>` : ''}
     ${chart}
     ${goalBox}
     ${monthly}
@@ -383,20 +399,38 @@ function scheduleHtml(ctx) {
       <button class="btn" type="button" data-act="book">무료 평가 요청하기</button>
       <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>`)}
     </div>` : '';
-  const upRows = up.map((b) => {
+  /* v238 — 상태 필터 칩 + 개수 (다크 필 = 선택) · 풀프레임 헤어라인 행 */
+  const bkFilter = ['all', 'upcoming', 'done', 'canceled'].includes(ctx.state.manageBkFilter) ? ctx.state.manageBkFilter : 'all';
+  const cntUp = list.filter(isUp).length;
+  const cntDone = list.filter((b) => b.status === 'completed').length;
+  const cntCancel = list.filter((b) => b.status === 'canceled' || b.status === 'noshow').length;
+  const chipRow = list.length ? `<div class="ff-pad">${statusChips([
+    { key: 'all', label: '전체', count: list.length, active: bkFilter === 'all' },
+    { key: 'upcoming', label: '예정', count: cntUp, active: bkFilter === 'upcoming' },
+    { key: 'done', label: '완료', count: cntDone, active: bkFilter === 'done' },
+    { key: 'canceled', label: '취소·노쇼', count: cntCancel, active: bkFilter === 'canceled' },
+  ], { id: 'manageBkChips238', label: '방문 상태 필터', attr: 'bkchip' })}</div>` : '';
+  const bkRow = (b) => {
     const bp = ctx.partner(b.partnerId);
     const bplan = ctx.plan(b.planId);
-    return `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-manage-bk="${esc(b.id)}">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${bplan.name}</b>${managePill(b)}</div>
-      <p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
-      ${actions(b)}
+    const isOpen = b.status === 'requested' || b.status === 'confirmed';
+    return `<div class="ff-row" data-manage-bk="${esc(b.id)}">
+      <div class="ff-top"><b class="ff-title">${bplan.name}</b>${managePill(b)}</div>
+      <p class="ff-meta">${whenOf(b)}<br>${ctx.teacherLabel(bp)}${b.addr ? ` · ${esc(b.addr)}` : ''}</p>
+      ${isOpen ? actions(b) : ''}
     </div>`;
-  }).join('');
-  const pastRows = past.map((b) => {
-    const bp = ctx.partner(b.partnerId);
-    const bplan = ctx.plan(b.planId);
-    return `<div class="row" data-manage-past="${esc(b.id)}"><span class="k"><b>${bplan.name}</b><br>${whenOf(b)} · ${ctx.teacherLabel(bp)}</span><span class="v">${STATUS_KO[b.status] || b.status}</span></div>`;
-  }).join('');
+  };
+  const fMeta = { upcoming: ['예정된 방문', '예약 요청·확정된 방문을 날짜순으로 보여드려요'], done: ['완료된 방문', '방문을 마친 예약이에요'], canceled: ['취소·노쇼', '취소·노쇼로 기록된 예약이에요'] }[bkFilter];
+  let fRows = [];
+  if (bkFilter === 'upcoming') fRows = list.filter(isUp).slice().sort((a, b) => `${a.dateIso || ''} ${a.time || ''}`.localeCompare(`${b.dateIso || ''} ${b.time || ''}`));
+  else if (bkFilter === 'done') fRows = list.filter((b) => b.status === 'completed').slice().sort((a, b) => String(b.dateIso || b.updatedAt || '').localeCompare(String(a.dateIso || a.updatedAt || '')));
+  else if (bkFilter === 'canceled') fRows = list.filter((b) => b.status === 'canceled' || b.status === 'noshow').slice().sort((a, b) => String(b.dateIso || b.updatedAt || '').localeCompare(String(a.dateIso || a.updatedAt || '')));
+  const filteredView = bkFilter === 'all' ? '' : `<div class="ff-pad"><div class="sec-head" style="margin-top:14px"><div><h3>${fMeta[0]}</h3><p>${fMeta[1]}</p></div></div></div>`
+    + (fRows.length
+      ? `<div class="ff-list" id="manageBkList238">${fRows.map(bkRow).join('')}</div>`
+      : `<div class="empty-state" id="manageBkFilterEmpty238"><span class="es-ic" aria-hidden="true">${icon('calendar', { size: 22, stroke: 2 })}</span><h3>${fMeta[0]} 내역이 없어요</h3><p>다른 상태를 눌러 보거나 전체 내역을 확인해 보세요.</p><button class="es-link" type="button" data-bkchip="all">전체 내역 보기</button></div>`);
+  const upRows = up.map(bkRow).join('');
+  const pastRows = past.map(bkRow).join('');
   /* v177 — 상단 월간 달력: 방문 있는 날 상태 점 · 공휴일 라벨(차단하지 않음) · 날짜 클릭 시 그날 일정 필터 카드 */
   const todayIso = store.isoToday();
   const todayYm = todayIso.slice(0, 7);
@@ -425,7 +459,7 @@ function scheduleHtml(ctx) {
   const selDate = calSel ? store.dateFromIso(calSel) : null;
   const selHol = calSel ? holidayNameOf(calSel) : '';
   const dayList = calSel ? (byDate[calSel] || []).slice().sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''))) : [];
-  const dayCard = selDate ? `<div class="card" id="manageDayCard" style="padding:16px;margin-bottom:10px" aria-live="polite">
+  const dayCard = selDate ? `<div class="day-band" id="manageDayCard" aria-live="polite">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
         <p class="eyebrow" style="margin:0;font-size: var(--fs-13);font-weight:700;letter-spacing:.06em;color:var(--blue-d)">${selDate.getMonth() + 1}월 ${selDate.getDate()}일 방문 일정</p>
         <button class="btn line sm" type="button" data-mcal-all style="width:auto;min-height:36px;padding:0 12px">전체 보기</button>
@@ -442,13 +476,12 @@ function scheduleHtml(ctx) {
       }).join('') : '<p class="mini-note" style="margin:8px 0 0">이 날은 방문 일정이 없어요.</p>'}
     </div>` : '';
   return `<div class="sec" id="manageSchedule">
-    ${calCard}
+    ${chipRow}
+    ${bkFilter !== 'all' ? filteredView : `${calCard}
     ${calSel ? dayCard : `${nextCard}${emptyCard}
-    ${up.length ? `<div class="sec-head" style="margin-top:18px"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div>${upRows}` : ''}
-    ${past.length ? `<div class="sec" id="managePast" style="margin-top:18px">
-      <div class="sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div>
-      <div class="card rows" style="padding:6px 16px">${pastRows}</div>
-    </div>` : ''}`}
+    ${up.length ? `<div class="sec-head ff-sec-head"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div><div class="ff-list" id="manageUpList238">${upRows}</div>` : ''}
+    ${past.length ? `<div class="sec" id="managePast"><div class="sec-head ff-sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div><div class="ff-list" id="managePastList238">${pastRows}</div>
+    </div>` : ''}`}`}
   </div>`;
 }
 
@@ -541,11 +574,11 @@ function logsHtml(ctx) {
       + `<button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>`
       + '<button class="btn line" type="button" data-act="report">리포트 미리보기</button></div>';
   } else {
-    body = `<div class="rec-empty"><h3>아직 기록이 없어요</h3>`
+    body = `<div class="rec-empty empty-state" id="recEmpty238"><span class="es-ic" aria-hidden="true">${icon('activity', { size: 22, stroke: 2 })}</span><h3>아직 기록이 없어요</h3>`
       + '<p>무료 평가부터 시작하면 운동 가이드, 방문 운동 일지, 컨디션 체크가 이 순서대로 쌓입니다.</p>'
-      + `<button class="btn" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>`
-      + '<button class="btn line" type="button" data-act="find" style="margin-top:9px">선생님 먼저 보기</button></div>'
-      + '<div class="sec"><div class="sec-head"><h3>기록은 이렇게 쌓여요</h3></div>'
+      + `<button class="btn es-cta" type="button" data-act="book">${ctx.hasBookable() ? '무료 평가 요청하기' : '상담 신청하기'}</button>`
+      + '<button class="es-link" type="button" data-act="find">선생님 먼저 보기</button></div>'
+      + '<div class="sec"><div class="sec-head" style="padding:0 20px"><div><h3>기록은 이렇게 쌓여요</h3><p>무료 평가부터 방문·리포트까지 이 순서로 남아요</p></div></div>'
       + '<div class="card" style="padding:22px 20px 6px"><div class="timeline">'
       + tl('now', 'badge-check', '1. 운동 가이드', '움직임·근력·균형 상태와 목표를 함께 정해 운동 가이드를 만들어요.', '무료 평가에서 시작')
       + tl('', 'activity', '2. 방문 운동 일지', '방문마다 한 운동, 반응, 다음 목표를 선생님이 남겨요.', '')
@@ -671,6 +704,29 @@ export function mount(el, ctx) {
     try { if (/^#\/records(\/|\?)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/records'); } catch (_) {}
   };
   const segEl = el.querySelector('#manageSeg');
+  /* v238 — 상태 필터 칩 좌우 키보드 이동 */
+  el.querySelectorAll('.status-chips').forEach((box) => {
+    box.addEventListener('keydown', (e) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const btns = Array.from(box.querySelectorAll('[role="tab"]'));
+      if (!btns.length) return;
+      const curI = btns.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+      let nextI = curI < 0 ? 0 : curI;
+      if (e.key === 'ArrowLeft') nextI = (curI - 1 + btns.length) % btns.length;
+      else if (e.key === 'ArrowRight') nextI = (curI + 1) % btns.length;
+      else if (e.key === 'Home') nextI = 0;
+      else if (e.key === 'End') nextI = btns.length - 1;
+      e.preventDefault();
+      const b = btns[nextI];
+      if (b) b.click();
+      setTimeout(() => {
+        const id = box.id;
+        const again = document.querySelector(`#${id} [role="tab"][aria-selected="true"]`);
+        if (again) { try { again.focus({ preventScroll: true }); } catch (_) {} }
+      }, 30);
+    });
+  });
   if (segEl) {
     segEl.addEventListener('keydown', (e) => {
       const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -713,6 +769,28 @@ export function mount(el, ctx) {
     }
   });
   el.addEventListener('click', (e) => {
+    /* v238 — 상태 필터 칩(일정 · 기록) — 선택 시 다크 필 + 목록 필터 */
+    const bkchip = e.target.closest('[data-bkchip]');
+    if (bkchip) {
+      const k = bkchip.dataset.bkchip;
+      if (['all', 'upcoming', 'done', 'canceled'].includes(k)) {
+        ctx.state.manageBkFilter = k;
+        ctx.state.manageCalDate = '';
+        ctx.save();
+        rerenderKeep();
+      }
+      return;
+    }
+    const logchip = e.target.closest('[data-logchip]');
+    if (logchip) {
+      const k = logchip.dataset.logchip;
+      if (['all', 'journal', 'assessment', 'goal'].includes(k)) {
+        ctx.state.manageLogFilter = k;
+        ctx.save();
+        rerenderKeep();
+      }
+      return;
+    }
     /* v175 — 관리 상단 세그먼트(일정 | 기록) · 일정 카드의 일정 변경/예약 취소 */
     const segBtn = e.target.closest('[data-mseg]');
     if (segBtn) {

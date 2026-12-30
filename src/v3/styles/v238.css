@@ -1,0 +1,213 @@
+/* ==========================================================================
+   똑똑쌤 v238 — 문토(Munto) 5인 수석 벤치마크 P0 5건 + 풀프레임(edge-to-edge) 리스트
+   · P0-1 상태 필터 칩 + 개수 (선택 = 다크 필 #191F28 + 흰 글자, 44px 터치, tabular-nums)
+   · P0-2 섹션 헤더 3단 규격 (.sec-head: 18 Bold + 13 --cap + 우측 더보기 .sec-more)
+   · P0-3 빈 상태 .empty-state (44pt tint 원형 아이콘 → 제목 17 Bold → 안내 14 --cap → 단일 CTA 48px)
+   · P0-4 설정 전용 화면 #/settings (4그룹 풀프레임 리스트 · 현재 버전 v238)
+   · P0-5 선택 상태 2문법 분리 + 중립 캔버스(--bg #F2F2F2 · --chip-dark · --line-soft)
+          · 리스트 상태 필터 = 다크 필 / 검색 필터·옵션 선택 = 블루 tint 유지
+          · 풀프레임: 흰 밴드(radius 0 · margin 0) + 1px --line-soft 헤어라인 · 카드 안 카드 지양
+   ========================================================================== */
+
+/* ---------- 0) 중립 캔버스 위 카드 경계 — 그림자 대신 1px --line-soft ---------- */
+.card, .menu-card { border-color: var(--line-soft); box-shadow: none; }
+.next-card { border-color: var(--line-soft); box-shadow: none; }
+.locked-card { box-shadow: none; }
+html.ops234 .app { background: #F2F2F2; }
+
+/* ---------- 1) 섹션 헤더 3단 규격 (P0-2) ---------- */
+.sec-head { align-items: center; gap: 10px; margin-bottom: 12px; }
+.sec-head > div { min-width: 0; }
+.sec-head h3 { font-size: var(--fs-18); font-weight: var(--fw-eb); letter-spacing: var(--tr-title); line-height: 1.34; }
+.sec-head p { margin-top: 4px; font-size: var(--fs-13); line-height: 1.5; font-weight: var(--fw-r); color: var(--cap); }
+.sec-head .sec-more {
+  flex: none; display: inline-flex; align-items: center; gap: 1px; min-height: 44px;
+  padding: 0 0 0 12px; font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--brand-ink);
+  white-space: nowrap; letter-spacing: var(--tr-body);
+}
+.sec-head .sec-more svg { width: 14px; height: 14px; }
+.sec-head .sec-more:active { opacity: .72; }
+.sec-head .sec-more:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; border-radius: 8px; }
+.cat225 .sec-head { margin-bottom: 12px; }
+#findSecondary .sec-head { margin-top: 28px; margin-bottom: 12px; }
+
+/* ---------- 2) 풀프레임 밴드·행 (헤어라인 구분 리스트) ---------- */
+.ff-pad { padding-left: 20px; padding-right: 20px; }
+.ff-list {
+  margin: 0 -20px; background: var(--gray-0);
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+.ff-row {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 20px 14px; background: var(--gray-0);
+  border-bottom: 1px solid var(--line-soft); min-width: 0;
+}
+.ff-row:last-child { border-bottom: 0; }
+.ff-row .ff-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ff-row .ff-title { font-size: var(--fs-15); font-weight: var(--fw-eb); color: var(--ink); letter-spacing: var(--tr-snug); line-height: 1.4; }
+.ff-row .ff-meta { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.ff-row .ff-sub { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--cap); }
+.ff-row .bk-acts { margin-top: 4px; }
+
+/* ---------- 3) 상태 필터 칩 + 개수 (P0-1 · 선택 = 다크 필) ---------- */
+.status-chips {
+  display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;
+  overflow-x: auto; padding: 2px 0 4px; margin: 0 0 10px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.status-chips::-webkit-scrollbar { display: none; }
+.status-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px; border-radius: var(--r-pill);
+  background: var(--gray-0); border: 1px solid var(--line); color: var(--ink);
+  font-size: var(--fs-14); font-weight: var(--fw-sb); letter-spacing: var(--tr-body);
+  white-space: nowrap; line-height: 1;
+  transition: background-color .18s var(--ease-out), color .18s var(--ease-out), border-color .18s var(--ease-out);
+}
+.status-chip .status-chip-n {
+  font-size: var(--fs-12); font-weight: var(--fw-eb); font-variant-numeric: tabular-nums;
+  color: var(--cap); letter-spacing: 0;
+}
+.status-chip.is-on, .status-chip[aria-selected="true"] {
+  background: var(--chip-dark); border-color: var(--chip-dark); color: var(--chip-dark-fg); font-weight: var(--fw-eb);
+}
+.status-chip.is-on .status-chip-n, .status-chip[aria-selected="true"] .status-chip-n { color: rgba(255, 255, 255, .84); }
+.status-chip:active { transform: scale(var(--m-press, .97)); }
+.status-chip:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+
+/* ---------- 4) 빈 상태 .empty-state (P0-3) ---------- */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  margin: 0 -20px; padding: 28px 20px 20px; background: var(--gray-0);
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  border-radius: 0; box-shadow: none;
+}
+.empty-state .es-ic {
+  width: 44px; height: 44px; border-radius: 50%; margin: 0 0 12px;
+  background: var(--blue-bg); color: var(--blue-d); display: grid; place-items: center;
+}
+.empty-state .es-ic svg { width: 22px; height: 22px; }
+.empty-state h3 {
+  margin: 0 0 8px; font-size: 17px; line-height: 1.35; font-weight: var(--fw-eb);
+  letter-spacing: var(--tr-title); color: var(--ink); word-break: keep-all;
+}
+.empty-state p {
+  margin: 0 0 16px; font-size: var(--fs-14); line-height: 1.6; font-weight: var(--fw-r);
+  color: var(--cap); word-break: keep-all;
+}
+.empty-state .es-cta { width: 100%; max-width: 360px; min-height: 48px; margin: 0; }
+.empty-state .es-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; margin-top: 2px; padding: 0 10px;
+  font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--brand-ink); background: none;
+}
+.empty-state .es-link:active { text-decoration: underline; }
+.empty-state .es-link:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; border-radius: 8px; }
+.empty-state .zero-sugg { margin: 0 0 14px; }
+.empty-state.is-inset { margin: 0; border: 1px solid var(--line-soft); border-radius: var(--r-card); }
+
+/* 시트 안 빈 상태 — 시트 표면과 이어지는 카드 없는 안내 */
+.sheet-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 22px 8px 10px;
+}
+.sheet-empty .es-ic {
+  width: 44px; height: 44px; border-radius: 50%; margin: 0 0 12px;
+  background: var(--blue-bg); color: var(--blue-d); display: grid; place-items: center;
+}
+.sheet-empty .es-ic svg { width: 22px; height: 22px; }
+.sheet-empty h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; font-weight: var(--fw-eb); color: var(--ink); }
+.sheet-empty p { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--cap); }
+.sheet-empty .es-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--brand-ink); background: none; }
+.sheet-body > .status-chips { margin: 0 0 8px; }
+.ff-list.ff-list--sheet { border-top: 0; }
+
+/* ---------- 5) 관리 > 일정 / 기록 — 풀프레임 밴드 ---------- */
+#manageSchedulePane { padding-left: 0; padding-right: 0; }
+#manageSchedule { margin-top: 0; }
+#manageSchedule .ff-list { margin-left: 0; margin-right: 0; }
+#manageSchedule .empty-state { margin-left: 0; margin-right: 0; }
+#manageSchedule .mcal-card {
+  width: 100%; margin: 0 0 8px; padding: 10px 10px 9px;
+  background: var(--gray-0); border: 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  border-radius: 0; box-shadow: none;
+}
+#manageSchedule .next-card, #manageSchedule .empty-card226 {
+  width: 100%; margin: 0 0 8px; padding: 18px 20px;
+  background: var(--gray-0); border: 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  border-radius: 0; box-shadow: none;
+}
+#manageSchedule .ff-sec-head { padding: 0 20px; margin-top: 20px; }
+#manageSchedule .day-band {
+  width: 100%; margin: 0 0 8px; padding: 16px 20px;
+  background: var(--gray-0); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+#manageSchedule .day-band .card { margin: 0; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; padding: 13px 0 !important; box-shadow: none; }
+#manageSchedule .day-band .card:last-child { padding-bottom: 0 !important; }
+
+/* 기록 탭 — 기록 카드도 풀프레임 헤어라인 리스트로 */
+.records-srv .ff-list { margin-top: 0; }
+.records-srv .ff-list .rcard {
+  margin: 0; padding: 15px 20px; background: transparent;
+  border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; box-shadow: none;
+}
+.records-srv .ff-list .rcard:last-child { border-bottom: 0; }
+.screen[data-screen="records"] .rec-empty.empty-state { margin-top: 0; }
+
+/* ---------- 6) 설정 전용 화면 #/settings (P0-4) — 풀프레임 4그룹 ---------- */
+.set-screen { padding-bottom: 24px; }
+.set-group { margin-top: 22px; }
+.set-group:first-of-type { margin-top: 8px; }
+.set-group .set-head { padding: 0 20px; margin-bottom: 10px; }
+.set-band {
+  background: var(--gray-0);
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+.set-row {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 52px; padding: 13px 20px; text-align: left;
+  font-size: var(--fs-15); font-weight: var(--fw-sb); color: var(--ink); letter-spacing: var(--tr-body);
+  background: none; border-bottom: 1px solid var(--line-soft); text-decoration: none;
+}
+.set-row:last-child { border-bottom: 0; }
+.set-row .set-label { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+.set-row .set-val { flex: none; margin-left: auto; font-size: var(--fs-13); font-weight: var(--fw-r); color: var(--cap); white-space: nowrap; }
+.set-row .chev { flex: none; color: #9AA4B2; display: grid; place-items: center; }
+.set-row .chev svg { width: 18px; height: 18px; }
+.set-row:active { background: var(--gray-1); }
+.set-row:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; }
+.set-row.is-static { cursor: default; }
+.set-row.is-static:active { background: none; }
+details.set-details { display: block; }
+details.set-details > summary {
+  list-style: none; cursor: pointer;
+}
+details.set-details > summary::-webkit-details-marker { display: none; }
+details.set-details > summary .chev { transition: transform .18s var(--ease-out); }
+details.set-details[open] > summary .chev { transform: rotate(90deg); }
+.set-details-body { padding: 2px 20px 16px; font-size: var(--fs-13); line-height: 1.65; color: var(--sub); word-break: keep-all; }
+.set-details-body p { margin: 0 0 6px; }
+.set-note { padding: 18px 20px 0; font-size: var(--fs-13); line-height: 1.65; color: var(--cap); word-break: keep-all; }
+.set-footer-legal { padding: 22px 20px 0; font-size: var(--fs-12); line-height: 1.65; color: var(--cap); word-break: keep-all; }
+.set-footer-legal p { margin: 0 0 4px; }
+
+/* ---------- 7) 마이 상단 설정 진입 (톱니) · 예약 내역 시트 풀프레임 ---------- */
+#mySettingsBtn238 { color: var(--ink); }
+.ff-list.ff-list--sheet { margin: 0 -22px; }
+.ff-list.ff-list--sheet .bk-card, .ff-list.ff-list--sheet .ff-row {
+  margin: 0; padding: 14px 22px; background: transparent;
+  border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; box-shadow: none;
+}
+.ff-list.ff-list--sheet .ff-row:last-child { border-bottom: 0; }
+.ff-list.ff-list--sheet .ff-title { font-size: var(--fs-15); font-weight: var(--fw-eb); }
+
+/* ---------- 8) 찾기 빈 상태 — .empty-state 안에서 .empty-box 버튼 간격 정리 ---------- */
+.empty-box.empty-state .btn { min-height: 48px; }
+.empty-box.empty-state .zero-sugg { width: 100%; }
+
+/* ---------- 9) 320px 좁은 화면 방어 ---------- */
+@media (max-width: 359px) {
+  .status-chip { padding: 0 12px; }
+  .set-row { padding-left: 16px; padding-right: 16px; }
+  .ff-row { padding-left: 16px; padding-right: 16px; }
+}

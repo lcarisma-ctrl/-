@@ -131,7 +131,7 @@ export function html(ctx) {
   <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
   <div class="pad">
     <section class="cat225" id="homeCats225" role="group" aria-label="재활 분야 선택">
-      <div class="cat225-head"><h3>어떤 재활이 필요하세요?</h3></div>
+      <div class="sec-head cat225-head"><div><h3>어떤 재활이 필요하세요?</h3><p>6가지 분야로 선생님을 찾아보세요</p></div><button class="sec-more" type="button" data-act="morecats">더보기${icon('chev-right', { size: 14, stroke: 2 })}</button></div>
       <div class="cat225-grid">${catTiles}</div>
     </section>
   </div>
@@ -388,6 +388,12 @@ export function mount(el, ctx) {
     } else if (act === 'cat') {
       /* v225 — 분야 타일 → 해당 분야 필터로 찾기 */
       ctx.state.find = { ...ctx.state.find, cond: b.dataset.cond || '전체', q: '', favOnly: false, showAll: false };
+      ctx.save();
+      ctx.go('find');
+    }
+    else if (act === 'morecats') {
+      /* v238 — 분야 섹션 헤더 '더보기' → 전체 분야 찾기 */
+      ctx.state.find = { ...ctx.state.find, cond: '전체', q: '', favOnly: false, showAll: false };
       ctx.save();
       ctx.go('find');
     }

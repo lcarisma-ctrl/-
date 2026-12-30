@@ -104,6 +104,7 @@ export function html(ctx) {
     <div class="spacer"></div>
     <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="notifs" aria-label="알림함">${icon('bell', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn" type="button" data-act="settings" id="mySettingsBtn238" aria-label="설정">${icon('settings', { size: 23, stroke: 2 })}</button>
   </div>
 
   ${profile}
@@ -245,7 +246,8 @@ export function mount(host, ctx) {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
-    if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
+    if (a === 'settings') ctx.go('settings', { push: true });
+    else if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
     else if (a === 'notices') ctx.sheets.openNotices(ctx);
     else if (a === 'book') {
       ctx.bookOrConsult('eval');

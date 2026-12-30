@@ -69,6 +69,11 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --gray-4: #D6DCE5;   /* 강한 구분선 */
   --line: #E4E8EE;     /* 기본 구분선 (구 #E6ECF5) */
   --line-strong: #D6DCE5;
+  /* v238 — 문토 벤치마크 P0: 중립 캔버스 · 다크 상태 필터 칩 · 소프트 경계 */
+  --line-soft: #EEF0F3;    /* 카드·리스트 1px 경계 (그림자 대신) */
+  --chip-dark: #191F28;    /* 리스트 상태 필터 선택 필 (흰 글자 16.6:1) */
+  --chip-dark-fg: #FFFFFF;
+  --chip-dark-soft: #2B2D31;
   --warm-0: #F9F8F4;   /* v224 — 홈 히어로 웜 오프화이트 (누렇지 않은 은은한 웜톤) */
   --warm-line: #EBE5D8;/* v224 — 웜 카드 테두리 */
   --tab-line: #E4E8EE; /* v224 — 바닥 밀착 탭바 상단 구분선 */
@@ -177,8 +182,8 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --ease: cubic-bezier(.32, .72, .24, 1);
 
   /* ---------- 11. 레거시 별칭 (기존 CSS·JS 문자열 호환용 — 삭제 금지) ---------- */
-  --bg: #FFFFFF;
-  --app-bg: var(--gray-1);
+  --bg: #F2F2F2;        /* v238 — 중립 캔버스(문토 실측 #F2F2F2) */
+  --app-bg: var(--bg);
   --surface: var(--gray-0);
   --surface-2: var(--gray-2);
   --m-bg: var(--gray-1);

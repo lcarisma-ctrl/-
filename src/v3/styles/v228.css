@@ -13,7 +13,7 @@
   /* 탭바 위로 띄운다 — 래퍼가 탭바(z-index 40)를 덮지 않게 전체를 탭바 높이만큼 위로 옮긴다 */
   transform: translateY(calc(-1 * var(--ai-tabbar-h228)));
   padding: 10px var(--pad) 10px;
-  background: linear-gradient(180deg, rgba(247, 248, 250, 0) 0%, var(--app-bg) 22%, var(--app-bg) 100%);
+  background: linear-gradient(180deg, rgba(242, 242, 242, 0) 0%, var(--app-bg) 22%, var(--app-bg) 100%);
 }
 .ai-fixed228 .ai-compose227 {
   position: static;

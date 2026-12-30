@@ -12,6 +12,7 @@ import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, di
 import { api } from './core/api.js';
 import * as store from './core/store.js';
 import { live, loadReviews, loadPoints, submitReview } from './core/live.js';
+import { statusChips } from './core/ui238.js';
 
 const wrap = document.getElementById('sheetWrap');
 const dim = document.getElementById('sheetDim');
@@ -713,24 +714,41 @@ function bookingCard(ctx, b, active) {
   if (b.status === 'canceled' || b.status === 'completed' || b.status === 'noshow') actions.push(`<button class="btn soft sm" type="button" data-bk-again="${b.id}">다시 예약</button>`);
   if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-review="${b.id}">${b.reviewed ? '후기 등록됨' : '후기 작성'}</button>`);
   if (b.status === 'completed') actions.push(`<button class="btn line sm" type="button" data-bk-visitdoc="${b.id}">방문 확인서</button>`);
-  return `<div class="card bk-card" style="margin-bottom:10px;padding:16px 16px 14px" data-booking-id="${b.id}">`
-    + `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color:var(--ink-title)">${plan.name}</b>`
+  return `<div class="ff-row bk-card" data-booking-id="${b.id}">`
+    + `<div class="ff-top"><b class="ff-title">${plan.name}</b>`
     + `<span class="status-pill status-pill--${STATUS_CLS[b.status] || 'requested'}" data-status-pill><i></i>${st}</span></div>`
-    + `<p style="margin-top:6px;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${escHtml(p.name)} · ${escHtml(when)}<br>${escHtml(b.addr || '')}</p>`
-    + `<p style="margin-top:6px;font-size: var(--fs-13);color:var(--faint)">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
-    + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:11px">${actions.join('')}</div>` : '')
+    + `<p class="ff-meta">${escHtml(p.name)} · ${escHtml(when)}${b.addr ? `<br>${escHtml(b.addr)}` : ''}</p>`
+    + `<p class="ff-sub">${b.id ? `예약번호 ${b.id}` : ''}${b.refundId ? ` · 환불 확인 중 (${b.refundId})` : ''} · ${payLine}</p>`
+    + (actions.length ? `<div class="bk-acts" style="display:grid;grid-template-columns:repeat(${Math.min(actions.length, 3)},1fr);gap:6px;margin-top:8px">${actions.join('')}</div>` : '')
     + '</div>';
 }
 
-export function openBookings(ctx) {
+export function openBookings(ctx, filter) {
   /* v173 — 예약 내역에는 방문 주소·결제 정보가 들어가므로 비로그인(게스트·번호 미연결 카카오)에는 열지 않는다 */
   if (loginBlocked(ctx, '예약 내역')) return;
   const list = (ctx.state.bookings || []);
   if (!list.length) { ctx.toast('아직 예약 내역이 없어요'); return; }
-  const rows = list.map((b) => bookingCard(ctx, b, b.id === ctx.state.reservation.id)).join('');
-  openSheet('예약 내역', rows
-    + '<p class="sheet-lead" style="margin-top:6px">예약 상태는 선생님 확인 후 확정으로 바뀌어요. 로그인 상태면 <b>예약 상태 새로고침</b>으로 최신 상태를 확인할 수 있어요.</p>'
+  /* v238 — 문토 P0-1 상태 필터 칩 + 개수 (다크 필 = 선택) · 풀프레임 헤어라인 행 */
+  const f = ['all', 'upcoming', 'done', 'canceled'].includes(filter) ? filter : 'all';
+  const isOpen = (b) => b.status === 'requested' || b.status === 'confirmed';
+  const isDone = (b) => b.status === 'completed';
+  const isCancel = (b) => b.status === 'canceled' || b.status === 'noshow';
+  const chips = statusChips([
+    { key: 'all', label: '전체', count: list.length, active: f === 'all' },
+    { key: 'upcoming', label: '예정', count: list.filter(isOpen).length, active: f === 'upcoming' },
+    { key: 'done', label: '완료', count: list.filter(isDone).length, active: f === 'done' },
+    { key: 'canceled', label: '취소·노쇼', count: list.filter(isCancel).length, active: f === 'canceled' },
+  ], { id: 'bookingsChips238', label: '예약 상태 필터', attr: 'bkfilter' });
+  const shown = f === 'all' ? list : list.filter((b) => (f === 'upcoming' ? isOpen(b) : f === 'done' ? isDone(b) : isCancel(b)));
+  const rows = shown.length
+    ? `<div class="ff-list ff-list--sheet" id="bookingsList238">${shown.map((b) => bookingCard(ctx, b, b.id === ctx.state.reservation.id)).join('')}</div>`
+    : `<div class="sheet-empty" id="bookingsEmpty238"><span class="es-ic" aria-hidden="true">${icon('calendar', { size: 22, stroke: 2 })}</span><h3>이 상태의 예약이 없어요</h3><p>다른 상태를 눌러 보거나 전체 예약을 확인해 보세요.</p><button class="es-link" type="button" data-bkfilter="all">전체 예약 보기</button></div>`;
+  openSheet('예약 내역', chips + rows
+    + '<p class="sheet-lead" style="margin-top:14px">예약 상태는 선생님 확인 후 확정으로 바뀌어요. 로그인 상태면 <b>예약 상태 새로고침</b>으로 최신 상태를 확인할 수 있어요.</p>'
     + '<button class="btn soft" type="button" id="bookingsSync" style="margin-top:12px">예약 상태 새로고침</button>');
+  bodyEl.querySelectorAll('[data-bkfilter]').forEach((el) => el.addEventListener('click', () => {
+    openBookings(ctx, el.dataset.bkfilter);
+  }));
   const findBk = (id) => (ctx.state.bookings || []).find((x) => x && x.id === id);
   bodyEl.querySelectorAll('[data-bk-receipt]').forEach((el) => el.addEventListener('click', () => {
     const b = findBk(el.dataset.bkReceipt); if (b) openReceipt(ctx, b);

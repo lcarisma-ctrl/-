@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v237">
+<meta name="app-version" content="v238">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -2898,23 +2898,24 @@ try{var _ts=localStorage.getItem('ttokttok_textsize_v1');if(_ts!=='lg'&&_ts!=='x
                 <div class="admin-queue mt-10" id="adminSettleList"></div>
                 <p class="fine">* 고객 결제 90,000원 = 선생님 지급 70,000원 + 수수료 15,000원 + 운영·결제 5,000원 (총 20,000원) 기준 · 실제 송금은 하지 않아요.</p>
               </section>
-        <!-- v237 · 카드 결제 내역 (토스) — 운영 콘솔 정산 탭 · GET /api/pay/orders · POST /api/pay/cancel -->
+        <!-- v238 · 카드 결제 내역 (토스) — 운영 콘솔 정산 탭 · GET /api/pay/orders · POST /api/pay/cancel · 풀프레임 리스트 -->
         <section class="sec mt-20 po237-sec" id="adminPayOrdersSec237" aria-label="카드 결제 내역 (토스)">
           <div class="sec-head po237-head">
             <div class="po237-head-t">
               <h2 class="sec-title">카드 결제 내역 (토스)</h2>
-              <p class="sec-sub" id="po237Sub">토스 카드 결제 주문을 최신순으로 보여요. 결제완료 건만 전액 취소·환불할 수 있어요.</p>
+              <p class="sec-sub" id="po237Sub">토스 카드 결제 주문 · 결제완료 건만 취소·환불</p>
             </div>
             <button class="btn btn-outline btn-sm po237-refresh" type="button" id="po237Refresh" aria-label="카드 결제 내역 새로고침">
-              <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>새로고침
+              <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg><span>새로고침</span>
             </button>
           </div>
           <p class="po237-demo-badge" id="po237DemoBadge" hidden>시연용 예시 · 실제 취소 아님</p>
+          <div class="po237-kpi" id="po237Kpi" role="status" aria-live="polite"></div>
           <div class="po237-filters" id="po237Filters" role="tablist" aria-label="결제 상태 필터">
-            <button class="chip is-on" type="button" role="tab" aria-selected="true" data-po237-filter="all">전체</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="done">결제완료</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="canceled">취소됨</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="pending">대기</button>
+            <button class="chip is-on" type="button" role="tab" aria-selected="true" data-po237-filter="all" data-po237-label="전체">전체 <span class="po237-cn" data-po237-count="all">0</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="done" data-po237-label="결제완료">결제완료 <span class="po237-cn" data-po237-count="done">0</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="canceled" data-po237-label="취소됨">취소됨 <span class="po237-cn" data-po237-count="canceled">0</span></button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-po237-filter="pending" data-po237-label="대기">대기 <span class="po237-cn" data-po237-count="pending">0</span></button>
           </div>
           <div class="po237-list" id="po237List" role="status" aria-live="polite" aria-busy="false"></div>
           <p class="fine po237-note" id="po237Note">* 취소는 주문번호 단위 전액 취소로 요청해요. 토스페이먼츠에서 실제 카드 환불이 처리되며 되돌릴 수 없어요.</p>
@@ -5633,7 +5634,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v237 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v238 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5894,7 +5895,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v237', updatedAt: '2026-12-30', visitMinutes: 60,
+      version: 'v238', updatedAt: '2026-12-30', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5981,7 +5982,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v237'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v238'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -42436,7 +42437,10 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       var el = document.querySelector('[data-badge="admin:' + tab + '"]');
       if (!el) return;
       var n = adminBadgeCount89(tab);
-      el.textContent = adminBadgeText210(tab, n);
+      var bt210 = adminBadgeText210(tab, n);
+      /* v238 — 모바일(<1024)은 숫자만(bd-mini) · PC(>=1024)는 '처리 N' 인라인(bd-full) */
+      if (tab === 'today') el.innerHTML = '<span class="bd-full">' + bt210 + '</span><span class="bd-mini">' + (Number(n) || 0) + '</span>';
+      else el.textContent = bt210;
       el.hidden = n <= 0;
       var btn = el.closest ? el.closest('button') : null;
       if (btn) {
@@ -48898,7 +48902,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   } catch (e) {}
 })();
 </script>
-<!-- v237 · 전액 취소·환불 2단계 확인 모달 -->
+<!-- v238 · 전액 취소·환불 2단계 확인 모달 -->
 <div class="po237-modal" id="po237Modal" role="dialog" aria-modal="true" aria-labelledby="po237ModalTitle" hidden>
   <div class="po237-modal-bg" data-po237-modal-close></div>
   <div class="po237-sheet" role="document">
