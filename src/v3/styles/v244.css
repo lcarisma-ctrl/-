@@ -1,0 +1,357 @@
+/* ==========================================================================
+   똑똑쌤 v244 — 홈 A안 (풀블리드 사진 히어로 · 에어비앤비 감성)
+   대표님 선택: 3개 시안 중 "A안 · 풀블리드 사진 히어로"
+   · 상단: 사진이 화면 맨 위 가장자리까지 꽉 차는 풀블리드 히어로(화면 높이 약 54%)
+     - 투명 헤더: 흰 로고 락업(좌) + 반투명 글래스 지역 필 '일산동구 ▾' + 조용한 상담·알림 아이콘(우)
+     - 상단 미세 스크림 + 하단 다크 그라데이션 스크림
+     - 스크림 위 2줄 헤드라인 "우리 집으로 오는 / 1:1 재활" + 글래스 필 "처음 결제할 때 무료 평가 쿠폰"
+   · 하단: 흰 둥근 오버랩 시트(margin-top -24px · 위 모서리 라운드 26px)
+     - "어떤 재활이 필요하신가요?" · "내 상태에 맞는 전문 선생님을 만나보세요"
+     - 가로 스크롤 분야 칩 6개(부드러운 틴트) · Toss 블루 메인 버튼 1개(54px · radius 16px) "선생님 선택하기 →"
+     - 정직한 상태 카드 1줄(S0 모집 중 / S1+ 실제 인원) · 신뢰 칩 3개 조용한 한 줄
+   · v243 미니멀 원칙 유지 — 딥네이비 요금 블록·법적 고지/사업자 푸터 없음
+   · 시안의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다
+   ========================================================================== */
+
+:root {
+  --hero244-radius: 26px;
+  --hero244-glass: rgba(255, 255, 255, .18);
+  --hero244-glass-line: rgba(255, 255, 255, .30);
+  --hero244-tint: #F1F4F9;
+  --hero244-tint-line: #E6ECF5;
+  --hero244-card: #F7F8FA;
+  --hero244-ink: #0B1220;
+}
+
+/* ---------- 1) 풀블리드 사진 히어로 ---------------------------------------- */
+.screen[data-screen="home"] .hero244 {
+  position: relative;
+  width: 100%;
+  height: 54dvh;
+  min-height: 380px;
+  max-height: 480px;
+  overflow: hidden;
+  background: #182234;
+  isolation: isolate;
+}
+.screen[data-screen="home"] .hero244-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+  display: block;
+  z-index: 0;
+}
+/* 스크림 — 상단 미세(흰 로고·글래스 필 가독) + 하단 다크(헤드라인 가독) */
+.screen[data-screen="home"] .hero244-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(8, 14, 26, .52) 0%, rgba(8, 14, 26, .30) 56px, rgba(8, 14, 26, 0) 128px),
+    linear-gradient(to top, rgba(8, 14, 26, .88) 0%, rgba(8, 14, 26, .66) 15%, rgba(8, 14, 26, .28) 38%, rgba(8, 14, 26, 0) 62%);
+}
+
+/* 투명 헤더 — v240 의 흰 배경·여백 규칙을 덮는다 */
+.screen[data-screen="home"] .hero244 .home-head.hero244-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 8px 10px 20px;
+  background: transparent;
+  border: 0;
+}
+.screen[data-screen="home"] .hero244 .logo.brand-lockup229 {
+  gap: 8px;
+  font-size: var(--fs-20);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 10px rgba(8, 14, 26, .38);
+}
+.screen[data-screen="home"] .hero244 .logo.brand-lockup229 .bl-mark229 {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(8, 14, 26, .28), 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.screen[data-screen="home"] .hero244 .logo.brand-lockup229 em { color: #FFFFFF; }
+
+.screen[data-screen="home"] .hero244 .loc-pill.hero244-loc {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  gap: 4px;
+  margin-right: 2px;
+  border-radius: var(--r-pill);
+  background: var(--hero244-glass);
+  border: 1px solid var(--hero244-glass-line);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  color: #FFFFFF;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(8, 14, 26, .30);
+}
+.screen[data-screen="home"] .hero244 .loc-pill.hero244-loc svg { color: #FFFFFF; width: 14px; height: 14px; }
+.screen[data-screen="home"] .hero244 .loc-pill.hero244-loc:active { background: rgba(255, 255, 255, .28); }
+
+.screen[data-screen="home"] .hero244 .iconbtn.hero244-ic,
+.screen[data-screen="home"] .hero244 .iconbtn.chat-hdr231 {
+  width: 44px;
+  height: 44px;
+  color: #FFFFFF;
+  filter: drop-shadow(0 1px 4px rgba(8, 14, 26, .35));
+}
+.screen[data-screen="home"] .hero244 .iconbtn.hero244-ic:active { background: rgba(255, 255, 255, .16); }
+.screen[data-screen="home"] .hero244 .iconbtn svg { width: 22px; height: 22px; }
+
+/* 헤드라인 + 무료 평가 쿠폰 글래스 필 */
+.screen[data-screen="home"] .hero244-copy {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 42px;
+  z-index: 2;
+  color: #FFFFFF;
+}
+.screen[data-screen="home"] .hero244-h1 {
+  margin: 0;
+  font-size: 2.125rem;
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: #FFFFFF;
+  word-break: keep-all;
+  text-shadow: 0 2px 16px rgba(8, 14, 26, .40);
+}
+.screen[data-screen="home"] .hero244-h1 span {
+  display: inline-block;
+  font-size: 1.12em;
+  letter-spacing: -.05em;
+  margin-top: 2px;
+}
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  min-height: 34px;
+  margin: 14px 0 0;
+  padding: 0 13px 0 11px;
+  border-radius: var(--r-pill);
+  background: var(--hero244-glass);
+  border: 1px solid var(--hero244-glass-line);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  color: #FFFFFF;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  letter-spacing: var(--tr-body);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(8, 14, 26, .30);
+}
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon svg { flex: none; color: #FFFFFF; width: 15px; height: 15px; }
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon span { min-width: 0; }
+
+/* ---------- 2) 하얀 둥근 오버랩 시트 -------------------------------------- */
+.screen[data-screen="home"] .sheet244 {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  margin: -24px 0 0;
+  padding: 22px 20px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-radius: var(--hero244-radius) var(--hero244-radius) 0 0;
+  box-shadow: 0 -14px 34px -22px rgba(8, 14, 26, .45);
+}
+.screen[data-screen="home"] .sheet244-head h2 {
+  margin: 0;
+  font-size: var(--fs-20);
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.screen[data-screen="home"] .sheet244-head p {
+  margin: 5px 0 0;
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+/* 분야 칩 가로 스크롤 — 시트 좌우 끝까지 흘러나가는 풀블리드 트랙 */
+.screen[data-screen="home"] .chips244 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -20px 0;
+  padding: 2px 20px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.screen[data-screen="home"] .chips244::-webkit-scrollbar { display: none; }
+.screen[data-screen="home"] .cond-chip244 {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--hero244-tint);
+  border: 1px solid var(--hero244-tint-line);
+  color: var(--ink);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  letter-spacing: var(--tr-body);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background .12s linear, border-color .12s linear;
+}
+.screen[data-screen="home"] .cond-chip244 svg { flex: none; width: 16px; height: 16px; color: var(--blue-d); }
+.screen[data-screen="home"] .cond-chip244:active { background: var(--blue-bg); border-color: var(--blue-line); }
+
+/* 단 하나의 크고 선명한 메인 버튼 — Toss 블루 #1B64DA · 54px · radius 16px */
+.screen[data-screen="home"] .btn.hero244-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  margin: 14px 0 0;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--blue-d);
+  color: #FFFFFF;
+  /* v239 전역 .btn(14.5px/600 !important)보다 이 버튼 하나만 크고 선명하게 */
+  font-size: var(--fs-16) !important;
+  font-weight: 700 !important;
+  letter-spacing: var(--tr-snug) !important;
+  line-height: 1;
+  box-shadow: 0 10px 22px -12px rgba(27, 100, 218, .65);
+}
+.screen[data-screen="home"] .btn.hero244-main svg { flex: none; width: 19px; height: 19px; }
+.screen[data-screen="home"] .btn.hero244-main:active { background: var(--blue-hover); }
+
+/* 정직한 상태 카드 1줄 */
+.screen[data-screen="home"] .status244 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 56px;
+  margin: 12px 0 0;
+  padding: 10px 12px 10px 14px;
+  border-radius: 16px;
+  background: var(--hero244-card);
+  border: 1px solid var(--line-soft);
+  text-align: left;
+  color: var(--ink);
+}
+.screen[data-screen="home"] .status244-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-d);
+}
+.screen[data-screen="home"] .status244.is-s0 .status244-dot { background: #D99A00; }
+.screen[data-screen="home"] .status244-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-14);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: var(--tr-body);
+  color: var(--ink);
+  word-break: keep-all;
+}
+.screen[data-screen="home"] .status244.is-s0 .status244-txt { font-weight: 700; }
+.screen[data-screen="home"] .status244.is-link svg { flex: none; color: var(--cap); width: 18px; height: 18px; }
+.screen[data-screen="home"] .status244.is-link:active { background: var(--gray-2); }
+.screen[data-screen="home"] .status244-act {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  border: 1px solid var(--blue-line);
+  color: var(--blue-d);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  letter-spacing: var(--tr-body);
+  white-space: nowrap;
+}
+.screen[data-screen="home"] .status244-act:active { background: var(--blue-bg); }
+
+/* 신뢰 칩 3개 — 시트 아래 조용한 한 줄 가운데 정렬 */
+.screen[data-screen="home"] .trust-line214.trust-line244 {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+}
+.screen[data-screen="home"] .trust-line214.trust-line244 .trust-chip214 {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  min-height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cap);
+  white-space: nowrap;
+}
+.screen[data-screen="home"] .trust-line214.trust-line244 .trust-chip214 svg { width: 13px; height: 13px; flex: none; color: var(--blue-d); }
+
+/* 시트 아래 밴드(다음 방문·로그인 스트립·조용한 링크) — 시트와 8px 디바이더로 이어진다 */
+.screen[data-screen="home"] .sheet244 + .next-card.ff240-next,
+.screen[data-screen="home"] .sheet244 ~ .pad .login-strip225.ff240-strip { margin-top: 8px; }
+
+/* ---------- 3) 좁은 화면 · 짧은 화면 -------------------------------------- */
+@media (max-width: 359px) {
+  .screen[data-screen="home"] .hero244 { height: 52dvh; min-height: 320px; }
+  .screen[data-screen="home"] .hero244 .home-head.hero244-head { padding-left: 16px; padding-right: 4px; }
+  .screen[data-screen="home"] .hero244 .logo.brand-lockup229 { font-size: var(--fs-18); }
+  .screen[data-screen="home"] .hero244 .iconbtn.hero244-ic,
+  .screen[data-screen="home"] .hero244 .iconbtn.chat-hdr231 { width: 40px; height: 40px; }
+  .screen[data-screen="home"] .hero244-copy { left: 16px; right: 16px; }
+  .screen[data-screen="home"] .hero244-h1 { font-size: 1.875rem; }
+  .screen[data-screen="home"] .sheet244 { padding-left: 16px; padding-right: 16px; }
+  .screen[data-screen="home"] .chips244 { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .screen[data-screen="home"] .trust-line214.trust-line244 { flex-wrap: wrap; gap: 4px 10px; }
+  .screen[data-screen="home"] .status244 { padding-left: 12px; padding-right: 10px; gap: 8px; }
+}
+@media (max-height: 640px) {
+  .screen[data-screen="home"] .hero244 { height: 52dvh; min-height: 300px; max-height: 400px; }
+  .screen[data-screen="home"] .hero244-copy { bottom: 38px; }
+}

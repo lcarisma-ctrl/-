@@ -583,7 +583,7 @@ function parseHash() {
 }
 
 /* v229 — UX-10: 데스크톱 가로 스크롤(분야 탭·캐러셀·칩 줄) 휠→가로 스크롤 변환 + 넘침 힌트 상태 */
-const HSCROLL_SEL_229 = '.tabline225, .peek225-track, .chips, .fchips223, .hscroll, .chat-quick, .sl-dates';
+const HSCROLL_SEL_229 = '.tabline225, .chips244, .chips, .fchips223, .hscroll, .chat-quick, .sl-dates';
 function scanHScroll229() {
   try {
     document.querySelectorAll(HSCROLL_SEL_229).forEach((el) => {
@@ -1165,7 +1165,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v243',
+  version: 'v244',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
