@@ -104,7 +104,8 @@ function card(p, ctx) {
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
   const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
-  /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행 + 개별 '합류하면 알려받기' 버튼(하트·없는 기능 금지) */
+  /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행(하트·없는 기능 금지)
+     v239 — 카드 안 반복 '합류 소식 받기' 버튼 제거: 소식 받기는 찾기 상단 안내 카드의 대표 버튼 1곳으로 단일화(카드는 상세 보기만) */
   const planDays = (p.days || []).map((d) => DAY_KO[d]).filter(Boolean).join('·');
   const planLine = example && planDays
     ? `<span class="fplan231">${icon('calendar', { size: 14, stroke: 2 })}<span>합류 후 ${esc(planDays)}요일 방문 예정</span></span>`
@@ -128,9 +129,6 @@ function card(p, ctx) {
     </button>
     ${bookable
     ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`
-    : ''}
-    ${example
-    ? `<button class="fnotify231" type="button" data-act="tnotify" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 합류 소식 받기">${icon('bell', { size: 17, stroke: 2 })}합류 소식 받기</button>`
     : ''}
   </div>`;
 }

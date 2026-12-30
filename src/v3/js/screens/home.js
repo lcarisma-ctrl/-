@@ -42,7 +42,7 @@ export function html(ctx) {
 
   const bookable = ctx.hasBookable();
   const realCount = realPartners().length;
-  /* v231 — S0(승인 선생님 0명) 히어로 보조 CTA '합류 소식 받기' (홈 상태 배너 없이 CTA로만 안내) */
+  /* v231 — S0(승인 선생님 0명) 히어로 보조 CTA는 v239에서 '상담 신청하기'로 통일(합류 소식 받기는 찾기 탭 대표 버튼 1곳으로) */
   const isS0 = supplyState() === SUPPLY_STATE.S0;
   /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
   const countChip = realCount >= 1
@@ -122,7 +122,7 @@ export function html(ctx) {
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta hello-cta231">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
-      ${isS0 ? `<button class="btn hello-sub-btn231" type="button" data-act="supplyNotify" id="homeSupplyBtn231" aria-label="합류 소식 받기"><span class="hsb-long">합류 소식 받기</span><span class="hsb-short">소식 받기</span></button>` : ''}
+      <button class="btn hello-sub-btn231" type="button" data-act="consult" data-plan="eval" id="homeConsultBtn239" aria-label="상담 신청하기"><span class="hsb-long">상담 신청하기</span><span class="hsb-short">상담</span></button>
     </div>
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>

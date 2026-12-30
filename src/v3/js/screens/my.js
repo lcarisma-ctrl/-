@@ -3,6 +3,7 @@ import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerRevie
 import { loadReviews } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
+import * as auth from '../core/auth.js';
 
 export const title = '마이 — 똑똑쌤';
 
@@ -16,6 +17,20 @@ const appVersion = () => {
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
+
+/* v239 — 서버가 발급한 관리자 토큰(OTP·카카오 로그인 응답의 admin_token)이 있고,
+   지금 로그인한 번호와 같은 번호일 때만 '모드 전환' 밴드를 노출한다(일반 고객·게스트 비노출). */
+export function serverAdmin239() {
+  try {
+    const s = auth.currentSession();
+    if (!s || s.admin !== true) return false;
+    const a = auth.adminSession();
+    if (!a || !a.token) return false;
+    const p = auth.normPhone(s.phone || '');
+    const ap = auth.normPhone(a.phone || '');
+    return !!p && ap === p;
+  } catch (_) { return false; }
+}
 
 export function html(ctx) {
   const u0 = ctx.user();
@@ -69,6 +84,18 @@ export function html(ctx) {
     : '';
 
   const kg = u.kakaoGuest;
+  const adminMode239 = u.loggedIn && serverAdmin239();
+  const roleBand239 = adminMode239 ? `<section class="my-role239" id="myRoleSwitch239" aria-label="모드 전환">
+    <div class="my-role239-top">
+      <p class="my-role239-ttl">모드 전환</p>
+      <p class="my-role239-sub">관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p>
+    </div>
+    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
+      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+    </div>
+  </section>` : '';
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -108,6 +135,7 @@ export function html(ctx) {
   </div>
 
   ${profile}
+  ${roleBand239}
   ${nextCard}
 
   <div class="pad" style="padding-top:2px">
@@ -243,6 +271,15 @@ export function html(ctx) {
 
 export function mount(host, ctx) {
   host.addEventListener('click', (e) => {
+    /* v239 — 모드 전환 밴드: 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
+    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
+    if (rs) {
+      if (rs.dataset.role239 === 'patient') {
+        e.preventDefault();
+        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
+      }
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;

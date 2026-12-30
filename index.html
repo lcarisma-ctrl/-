@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v238">
+  <meta name="app-version" content="v239">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -79,7 +79,7 @@
 /* ---------- 1. 글자 크기 3단 — 루트 스케일 (기존 값 유지) ---------- */
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 html[data-font-scale="sm"] { font-size: 16px; }
-html[data-font-scale="md"] { font-size: 17.6px; }
+html[data-font-scale="md"] { font-size: 16px; } /* v239 — 문토급 슬림 스케일: 기본 루트 17.6 → 16px (1rem=16px) */
 html[data-font-scale="lg"] { font-size: 19.2px; }
 
 :root {
@@ -122,7 +122,7 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --line: #E4E8EE;     /* 기본 구분선 (구 #E6ECF5) */
   --line-strong: #D6DCE5;
   /* v238 — 문토 벤치마크 P0: 중립 캔버스 · 다크 상태 필터 칩 · 소프트 경계 */
-  --line-soft: #EEF0F3;    /* 카드·리스트 1px 경계 (그림자 대신) */
+  --line-soft: #ECEEF1;    /* v239 — 문토급 선명한 1px 헤어라인 (구 #EEF0F3) */
   --chip-dark: #191F28;    /* 리스트 상태 필터 선택 필 (흰 글자 16.6:1) */
   --chip-dark-fg: #FFFFFF;
   --chip-dark-soft: #2B2D31;
@@ -5126,6 +5126,230 @@ details.set-details[open] > summary .chev { transform: rotate(90deg); }
 .peek225-media { background: #F2F4F6; }
 .peek225-media img { background: #F2F4F6; filter: none; }
 .peek225-card.is-noimg .peek225-media { min-height: 200px; background: #F2F4F6; }
+
+/* ==========================================================================
+   똑똑쌤 v239 — 문토급 슬림·선명 타이포 & 프레임 선명도 + 대표님 역할 전환 + 합류 소식 단일화
+   대표 피드백: "전체적인 글꼴이나 글자 크기가 문토랑은 다른 느낌이 들지 않아.
+                 너무 크고 세련되지가 않아. 문토 사이즈의 글자 크기랑 프레임 선명도도 비슷하게 해 줘."
+   · 루트 md 17.6 → 16px (tokens.css) + 아래 미세 조정으로 1~2단 슬림화
+   · 메인 잉크 #191F28 단일 · 1px 선명 헤어라인 #ECEEF1 · 번진 그림자 0
+   · 홈 히어로 22~24 / 페이지 타이틀 18~19 / 섹션 16.5 / 행·카드 제목 14.5~15(600)
+     / 본문 13.5~14 (#4E5968, 1.48) / 부제·캡션 12~12.5 (#5B6B80, AA ≥4.5) / 버튼·칩 13.5~14.5(600)
+   · 터치 타깃은 44px 이상 그대로 유지
+   ========================================================================== */
+
+/* ---------- 0) 렌더링 · 잉크 · 헤어라인 ---------- */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+:root {
+  --ink: #191F28;
+  --ink-2: #191F28;
+  --sub: #4E5968;           /* 본문·설명 (흰 7.0 · 앱bg 6.6) */
+  --cap: #5B6B80;           /* 캡션 최저선 (흰 5.44 · 앱bg 5.12) */
+  --line: #E5E8EB;
+  --line-2: #F0F2F4;
+  --line-soft: #ECEEF1;     /* 선명한 1px 헤어라인 */
+  --warm-line: #ECEEF1;
+  --warm-line225: #ECEEF1;
+  --edge225: #ECEEF1;
+  --tab-line: #E5E8EB;
+}
+body { letter-spacing: -0.02em; }
+.card, .menu-card, .fcard225, .next-card, .cat225-tile, .hello.hello225, .price-card,
+.set-band, .ff-list, .day-band, .mcal-card, .locked-card {
+  box-shadow: none !important;
+}
+.menu-card, .fcard225, .cat225-tile, .next-card, .card { border-color: #ECEEF1; }
+.next-card { border-color: #ECEEF1; }
+
+/* ---------- 1) 홈 히어로 — 22~24px · 700 · lh 1.3 · ls -0.03em ---------- */
+.hello.hello225, .hello.hello224, .hello.hello223 {
+  padding: 18px 18px 16px !important;
+}
+.hello.hello225 h1, .hello.hello224 h1, .hello.hello223 h1, .hello h1 {
+  font-size: clamp(22px, 6.1vw, 24px) !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  color: #191F28;
+}
+.hello.hello225 p.coupon-chip224 {
+  margin-bottom: 10px !important;
+  padding: 6px 11px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #1B64DA;
+}
+.hello.hello225 .hello-sub224, .hello.hello224 .hello-sub224, .hello.hello223 .hello-sub223 {
+  margin-top: 8px !important;
+  font-size: 13.5px !important;
+  line-height: 1.48 !important;
+  font-weight: 400 !important;
+  color: #4E5968 !important;
+}
+.hello.hello225 .hello-cta { margin-top: 14px !important; }
+.hello.hello225 .trust-line214.trust-line224 { margin-top: 10px !important; gap: 2px 12px !important; }
+.trust-chip214 { font-size: 12.5px !important; font-weight: 600 !important; }
+.hello.hello225 .trust-count225 { font-size: 13px !important; font-weight: 600 !important; }
+
+/* ---------- 2) 페이지 타이틀(h1) 18~19px ---------- */
+.topbar { min-height: 52px !important; padding: 8px 20px 4px !important; }
+.topbar .ttl, .topbar h1.ttl {
+  font-size: 18.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.3 !important;
+}
+.app[data-screen="detail"] .topbar h1.ttl { font-size: 17px !important; }
+.topbar .iconbtn { width: 44px; height: 44px; }
+
+/* ---------- 3) 섹션 헤더 16~17px · 부제 12.5 ---------- */
+.sec-head { margin-bottom: 10px !important; }
+.sec-head h3, .cat225-head h3, .sec-head .sec-title {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.35 !important;
+  color: #191F28;
+}
+.sec-head p { margin-top: 3px !important; font-size: 12.5px !important; line-height: 1.48 !important; color: #5B6B80 !important; }
+.sec-head .sec-more { font-size: 13px !important; font-weight: 600 !important; }
+
+/* ---------- 4) 홈 분야 타일 · peek 캐러셀 · 가격 카드 ---------- */
+.cat225 { margin-top: 26px !important; }
+.cat225-grid { gap: 7px !important; margin-top: 10px !important; grid-auto-rows: 1fr; }
+.cat225-grid .cat225-tile { height: 100%; }
+.cat225-tile { min-height: 86px !important; padding: 10px 5px 9px !important; gap: 5px !important; border-radius: 14px !important; }
+.cat225-tile svg { width: 24px !important; height: 24px !important; }
+.cat225-tile span { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; line-height: 1.3 !important; }
+.cat225-tile .cat225-sub231 { font-size: 12px !important; font-weight: 400 !important; color: #5B6B80 !important; }
+
+.peek225 { margin-top: 10px !important; }
+.peek225-cap { padding: 11px 14px 12px !important; }
+.peek225-cap h2, .peek225-h2 { font-size: 16.5px !important; font-weight: 700 !important; letter-spacing: -0.025em !important; line-height: 1.35 !important; }
+.peek225-cap p, .peek225-p { margin-top: 3px !important; font-size: 13px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+.peek-badge225 { font-size: 11.5px !important; }
+
+.price-card { padding: 20px 18px !important; }
+.price-card h3 { font-size: 17px !important; letter-spacing: -0.025em !important; }
+.price-meta225 { font-size: 12px !important; line-height: 1.5 !important; }
+.price-row { padding-top: 12px !important; padding-bottom: 12px !important; }
+.price-row .l b { font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.price-row .l span { font-size: 12px !important; }
+.price-row .r b { font-size: 16.5px !important; font-weight: 700 !important; letter-spacing: -0.025em !important; }
+.price-row .r span { font-size: 11.5px !important; }
+.qlink223, .qlink225 { font-size: 13.5px !important; font-weight: 600 !important; }
+
+/* ---------- 5) 버튼 · 칩 — 13.5~14.5 · 600 (터치 44px+) ---------- */
+.btn { font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.hello-cta .btn.hello-main209, .hello.hello225 .hello-cta231 .hello-main209 {
+  min-height: 52px !important; font-size: 15px !important; font-weight: 600 !important;
+}
+.hello-cta .btn.hello-sub-btn231, .hello.hello225 .hello-cta231 .hello-sub-btn231 {
+  min-height: 52px !important; padding: 0 12px !important; font-size: 14px !important; font-weight: 600 !important;
+  border: 1px solid #E5E8EB !important; color: #191F28 !important;
+}
+.btn.cta-lg, .detail-cta .btn, .gate-cta .gate-btn { font-size: 15px !important; font-weight: 600 !important; }
+.chip, .mseg button, .tabline225-btn { font-size: 13.5px !important; font-weight: 600 !important; }
+.status-chip { font-size: 13px !important; font-weight: 600 !important; padding: 0 13px !important; }
+.status-chip .status-chip-n { font-size: 11.5px !important; }
+.status-chip.is-on, .status-chip[aria-selected="true"] { font-weight: 700 !important; }
+.tabline225 { height: 44px !important; gap: 20px !important; }
+.tabline225-btn { height: 44px !important; font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.search-field input, .search.find-search input, #findQ { font-size: 15px !important; font-weight: 500 !important; }
+
+/* ---------- 6) 찾기 — 정직 카드 · 예시 카드 · 목록 ---------- */
+.find-count225 { font-size: 13px !important; color: #5B6B80 !important; }
+.find-example-head225 { font-size: 12.5px !important; color: #5B6B80 !important; }
+.find-honest225 { padding: 16px 16px 14px !important; }
+.find-honest225 h3 { font-size: 17px !important; font-weight: 700 !important; letter-spacing: -0.025em !important; line-height: 1.35 !important; }
+.find-honest225 p, .find-honest-s0-228 { margin-top: 4px !important; font-size: 13.5px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+.find-honest225 .btn { min-height: 48px !important; font-size: 14.5px !important; font-weight: 600 !important; }
+.find-honest225 .btn.soft { font-size: 14px !important; }
+.fcard223, .fcard225 { border-radius: 14px !important; }
+.fmain223 { padding: 13px 0 13px 14px !important; gap: 11px !important; }
+.fcard225 .fmain223 { padding-right: 14px !important; }
+.fname223 { font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; line-height: 1.35 !important; }
+.fbadge223 { font-size: 11.5px !important; font-weight: 600 !important; }
+.ffield225 { font-size: 13px !important; font-weight: 600 !important; }
+.farea223, .fplan231 { font-size: 12.5px !important; }
+.fintro223, .fintro225 { font-size: 13.5px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+.ftag223 { font-size: 12px !important; font-weight: 600 !important; }
+.fcoupon223 { font-size: 12.5px !important; }
+.find-notice225 { font-size: 12.5px !important; }
+
+/* ---------- 7) 마이 — 프로필 · 메뉴 · 모드 전환 밴드 ---------- */
+.profile { margin: 6px 20px 0 !important; padding: 18px 18px !important; border-radius: 20px !important; box-shadow: none !important; }
+.profile .avatar { width: 52px !important; height: 52px !important; }
+.profile h2 { font-size: 18px !important; letter-spacing: -0.02em !important; margin-bottom: 2px !important; }
+.profile p { font-size: 12.5px !important; line-height: 1.45 !important; }
+.profile .wallet { margin-top: 12px !important; gap: 6px !important; }
+.profile .wallet > div, .profile .wallet > button { padding: 10px 10px !important; border-radius: 12px !important; }
+.profile .wallet span { font-size: 11.5px !important; font-weight: 600 !important; margin-bottom: 2px !important; }
+.profile .wallet b { font-size: 17px !important; font-weight: 700 !important; }
+.menu-head { margin: 22px 4px 8px !important; font-size: 12.5px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #5B6B80 !important; }
+.menu-card { padding: 2px 16px !important; border-radius: 16px !important; }
+.menu button, .menu a, .menu-card.menu button, .menu-card.menu a {
+  min-height: 52px !important; padding: 10px 0 !important; gap: 10px !important;
+  font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.02em !important;
+}
+.menu .val { font-size: 12.5px !important; font-weight: 600 !important; color: #5B6B80 !important; }
+.menu .mic { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+.menu .mic svg { width: 18px !important; height: 18px !important; }
+.screen[data-screen="my"] .next-card { margin: 12px 20px 0 !important; padding: 16px !important; border-radius: 16px !important; }
+.screen[data-screen="my"] .next-card h3 { font-size: 17px !important; line-height: 1.4 !important; letter-spacing: -0.025em !important; }
+.screen[data-screen="my"] .next-card p { font-size: 13px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+
+/* v239 — 관리자(서버 인증) 전용 '모드 전환' 밴드: 프로필 바로 아래 풀프레임 */
+.my-role239 {
+  margin: 12px 0 0; padding: 13px 20px 14px;
+  background: #FFFFFF; border-top: 1px solid #ECEEF1; border-bottom: 1px solid #ECEEF1;
+}
+.my-role239-top { display: block; margin-bottom: 10px; }
+.my-role239-ttl { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: #191F28; line-height: 1.3; }
+.my-role239-sub { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; font-weight: 400; color: #5B6B80; word-break: keep-all; overflow-wrap: anywhere; }
+.my-role239-seg {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  padding: 4px; border-radius: 14px; background: #F2F4F7;
+}
+.my-role239-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; padding: 0 6px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: #4E5968; text-decoration: none;
+  font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+  transition: background-color .16s var(--ease-out), color .16s var(--ease-out);
+}
+.my-role239-btn svg { flex: none; width: 16px; height: 16px; }
+.my-role239-btn:active { transform: scale(var(--m-press-card)); }
+.my-role239-btn.is-on, .my-role239-btn[aria-selected="true"] {
+  background: #191F28; border-color: #191F28; color: #FFFFFF; font-weight: 700;
+}
+.my-role239-btn:focus-visible { outline: 2px solid #1B64DA; outline-offset: 2px; }
+
+/* ---------- 8) 설정 #/settings — 그룹 헤더 16.5 · 행 15/600 ---------- */
+.set-group { margin-top: 18px !important; }
+.set-group .set-head { margin-bottom: 8px !important; }
+.set-row { min-height: 50px !important; padding: 11px 20px !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.set-row .set-val { font-size: 13px !important; font-weight: 400 !important; }
+.set-details-body, .set-note, .set-footer-legal { font-size: 12.5px !important; line-height: 1.55 !important; }
+
+/* ---------- 9) 관리(일정/기록) · 빈 상태 · 리스트 ---------- */
+.ff-row { padding: 12px 20px !important; gap: 4px !important; }
+.ff-row .ff-title { font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.ff-row .ff-meta { font-size: 12.5px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+.ff-row .ff-sub { font-size: 12px !important; line-height: 1.48 !important; color: #5B6B80 !important; }
+.empty-state h3, .sheet-empty h3 { font-size: 16px !important; font-weight: 700 !important; letter-spacing: -0.025em !important; }
+.empty-state p, .sheet-empty p { font-size: 13.5px !important; line-height: 1.48 !important; color: #4E5968 !important; }
+.empty-state .es-cta { font-size: 14.5px !important; font-weight: 600 !important; }
+.empty-state .es-link, .sheet-empty .es-link { font-size: 13px !important; font-weight: 600 !important; }
+.records-srv .ff-list .rcard { padding: 13px 20px !important; }
+
+/* ---------- 10) 320px 좁은 화면 방어 ---------- */
+@media (max-width: 359px) {
+  .hello.hello225, .hello.hello224, .hello.hello223 { padding: 16px 16px 14px !important; }
+  .my-role239-btn { font-size: 13px; }
+  .set-row { padding-left: 16px !important; padding-right: 16px !important; }
+  .ff-row { padding-left: 16px !important; padding-right: 16px !important; }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -10933,7 +11157,7 @@ function html(ctx) {
 
   const bookable = ctx.hasBookable();
   const realCount = realPartners().length;
-  /* v231 — S0(승인 선생님 0명) 히어로 보조 CTA '합류 소식 받기' (홈 상태 배너 없이 CTA로만 안내) */
+  /* v231 — S0(승인 선생님 0명) 히어로 보조 CTA는 v239에서 '상담 신청하기'로 통일(합류 소식 받기는 찾기 탭 대표 버튼 1곳으로) */
   const isS0 = supplyState() === SUPPLY_STATE.S0;
   /* v225 — S1+: 신뢰 칩 앞 '선생님 N명 합류'(텍스트, 탭→찾기) 1개 */
   const countChip = realCount >= 1
@@ -11013,7 +11237,7 @@ function html(ctx) {
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta hello-cta231">
       <button class="btn hello-main209 pick223" type="button" data-act="pick">선생님 선택하기</button>
-      ${isS0 ? `<button class="btn hello-sub-btn231" type="button" data-act="supplyNotify" id="homeSupplyBtn231" aria-label="합류 소식 받기"><span class="hsb-long">합류 소식 받기</span><span class="hsb-short">소식 받기</span></button>` : ''}
+      <button class="btn hello-sub-btn231" type="button" data-act="consult" data-plan="eval" id="homeConsultBtn239" aria-label="상담 신청하기"><span class="hsb-long">상담 신청하기</span><span class="hsb-short">상담</span></button>
     </div>
     <div class="trust-line214 trust-line224" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${countChip}${trust}</div>
   </section>
@@ -11429,7 +11653,8 @@ function card(p, ctx) {
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
   const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
-  /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행 + 개별 '합류하면 알려받기' 버튼(하트·없는 기능 금지) */
+  /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행(하트·없는 기능 금지)
+     v239 — 카드 안 반복 '합류 소식 받기' 버튼 제거: 소식 받기는 찾기 상단 안내 카드의 대표 버튼 1곳으로 단일화(카드는 상세 보기만) */
   const planDays = (p.days || []).map((d) => DAY_KO[d]).filter(Boolean).join('·');
   const planLine = example && planDays
     ? `<span class="fplan231">${icon('calendar', { size: 14, stroke: 2 })}<span>합류 후 ${esc(planDays)}요일 방문 예정</span></span>`
@@ -11453,9 +11678,6 @@ function card(p, ctx) {
     </button>
     ${bookable
     ? `<button class="fheart223" type="button" data-fav="${esc(p.id)}" aria-pressed="${!!fav}" aria-label="${esc(p.name)} ${fav ? '찜 해제' : '찜하기'}">${icon(fav ? 'heart-fill' : 'heart', { size: 22, stroke: 2 })}</button>`
-    : ''}
-    ${example
-    ? `<button class="fnotify231" type="button" data-act="tnotify" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 합류 소식 받기">${icon('bell', { size: 17, stroke: 2 })}합류 소식 받기</button>`
     : ''}
   </div>`;
 }
@@ -14968,6 +15190,7 @@ const { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReview
 const { loadReviews } = __imp('core/live');
 const { reviewCardHtml } = __imp('screens/home');
 const store = __imp('core/store');
+const auth = __imp('core/auth');
 const title = '마이 — 똑똑쌤';
 
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14980,6 +15203,20 @@ const appVersion = () => {
 };
 
 const STATUS_KO = { requested: '예약 요청 · 선생님 확인 대기', confirmed: '예약 확정', canceled: '취소됨', completed: '방문 완료', noshow: '노쇼' };
+
+/* v239 — 서버가 발급한 관리자 토큰(OTP·카카오 로그인 응답의 admin_token)이 있고,
+   지금 로그인한 번호와 같은 번호일 때만 '모드 전환' 밴드를 노출한다(일반 고객·게스트 비노출). */
+function serverAdmin239() {
+  try {
+    const s = auth.currentSession();
+    if (!s || s.admin !== true) return false;
+    const a = auth.adminSession();
+    if (!a || !a.token) return false;
+    const p = auth.normPhone(s.phone || '');
+    const ap = auth.normPhone(a.phone || '');
+    return !!p && ap === p;
+  } catch (_) { return false; }
+}
 
 function html(ctx) {
   const u0 = ctx.user();
@@ -15033,6 +15270,18 @@ function html(ctx) {
     : '';
 
   const kg = u.kakaoGuest;
+  const adminMode239 = u.loggedIn && serverAdmin239();
+  const roleBand239 = adminMode239 ? `<section class="my-role239" id="myRoleSwitch239" aria-label="모드 전환">
+    <div class="my-role239-top">
+      <p class="my-role239-ttl">모드 전환</p>
+      <p class="my-role239-sub">관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p>
+    </div>
+    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
+      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+    </div>
+  </section>` : '';
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -15072,6 +15321,7 @@ function html(ctx) {
   </div>
 
   ${profile}
+  ${roleBand239}
   ${nextCard}
 
   <div class="pad" style="padding-top:2px">
@@ -15207,6 +15457,15 @@ function html(ctx) {
 
 function mount(host, ctx) {
   host.addEventListener('click', (e) => {
+    /* v239 — 모드 전환 밴드: 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
+    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
+    if (rs) {
+      if (rs.dataset.role239 === 'patient') {
+        e.preventDefault();
+        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
+      }
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
@@ -15281,11 +15540,11 @@ function mount(host, ctx) {
   }
 }
 
-return { title, html, mount };
+return { title, serverAdmin239, html, mount };
 })());
 
 __def('screens/settings', (function() {
-// 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4
+// 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4 (v239 타이포 슬림)
 // 4그룹 풀프레임 리스트: 계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보(현재 버전 v238)
 // 기존 마이의 도움 2버튼·법정 고지·FAQ·탈퇴 경로는 그대로 마이에 남는다(유실 금지).
 const { icon } = __imp('icons');
@@ -15296,8 +15555,8 @@ const title = '설정 — 똑똑쌤';
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v238';
-  } catch (_) { return 'v238'; }
+    return (m && m.getAttribute('content')) || 'v239';
+  } catch (_) { return 'v239'; }
 };
 
 const CHEV = `<span class="chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span>`;
@@ -16808,7 +17067,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v238',
+  version: 'v239',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

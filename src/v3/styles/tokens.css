@@ -27,7 +27,7 @@
 /* ---------- 1. 글자 크기 3단 — 루트 스케일 (기존 값 유지) ---------- */
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 html[data-font-scale="sm"] { font-size: 16px; }
-html[data-font-scale="md"] { font-size: 17.6px; }
+html[data-font-scale="md"] { font-size: 16px; } /* v239 — 문토급 슬림 스케일: 기본 루트 17.6 → 16px (1rem=16px) */
 html[data-font-scale="lg"] { font-size: 19.2px; }
 
 :root {
@@ -70,7 +70,7 @@ html[data-font-scale="lg"] { font-size: 19.2px; }
   --line: #E4E8EE;     /* 기본 구분선 (구 #E6ECF5) */
   --line-strong: #D6DCE5;
   /* v238 — 문토 벤치마크 P0: 중립 캔버스 · 다크 상태 필터 칩 · 소프트 경계 */
-  --line-soft: #EEF0F3;    /* 카드·리스트 1px 경계 (그림자 대신) */
+  --line-soft: #ECEEF1;    /* v239 — 문토급 선명한 1px 헤어라인 (구 #EEF0F3) */
   --chip-dark: #191F28;    /* 리스트 상태 필터 선택 필 (흰 글자 16.6:1) */
   --chip-dark-fg: #FFFFFF;
   --chip-dark-soft: #2B2D31;

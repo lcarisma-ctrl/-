@@ -1,4 +1,4 @@
-// 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4
+// 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4 (v239 타이포 슬림)
 // 4그룹 풀프레임 리스트: 계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보(현재 버전 v238)
 // 기존 마이의 도움 2버튼·법정 고지·FAQ·탈퇴 경로는 그대로 마이에 남는다(유실 금지).
 import { icon } from '../icons.js';
@@ -10,8 +10,8 @@ export const title = '설정 — 똑똑쌤';
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v238';
-  } catch (_) { return 'v238'; }
+    return (m && m.getAttribute('content')) || 'v239';
+  } catch (_) { return 'v239'; }
 };
 
 const CHEV = `<span class="chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span>`;

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v238">
+<meta name="app-version" content="v239">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -3505,6 +3505,22 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
             <p class="fine of-note116">소개에 없는 경력·자격은 넣지 않아요. 사진을 넣기 전에는 기본 일러스트 아바타가 나옵니다.</p>
           </div>
         </section>
+        <!-- v239 · 관리자 스태프(공동 관리자) 관리 — 오너가 추가·해제 · GET/POST/DELETE /api/admin/staff -->
+        <section class="sec mt-20 staff239-sec" id="adminStaffSec239" aria-label="관리자 스태프 관리">
+          <div class="sec-head staff239-head">
+            <div>
+              <h2 class="sec-title">관리자 스태프 관리</h2>
+              <p class="sec-sub">대표(오너)가 공동 관리자를 추가하면 그 번호로 로그인할 때 관리자 화면이 열려요. 스태프 추가·해제는 대표만 할 수 있어요.</p>
+            </div>
+          </div>
+          <p class="staff239-demo-badge" id="staff239DemoBadge" hidden>시연용 예시 · 실제 권한 변경 아님</p>
+          <div class="staff239-summary" id="staff239Summary" role="status" aria-live="polite"></div>
+          <div class="staff239-addrow">
+            <button class="btn staff239-add" type="button" id="staff239AddBtn" aria-label="스태프 추가">+ 스태프 추가</button>
+          </div>
+          <div class="staff239-list" id="staff239List" role="list" aria-busy="false"></div>
+          <p class="fine staff239-note" id="staff239Note">* 스태프 번호는 마스킹해서 보여 주고, 추가·해제 이력은 서버에 남아요.</p>
+        </section>
       <p class="fine mb-6" id="adminFine88">* 실제 면허 진위 조회·범죄경력조회·송금은 하지 않아요. 이 기기의 데이터로만 계산해요.</p>
       </div>
       </div>
@@ -5634,7 +5650,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v238 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v239 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5895,7 +5911,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v238', updatedAt: '2026-12-30', visitMinutes: 60,
+      version: 'v239', updatedAt: '2026-12-30', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5982,7 +5998,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v238'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v239'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -14112,6 +14128,12 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   ];
   function teacherAuthorized() {
     if (TEST_MODE || devTools()) return true;
+    /* v239 — 서버가 발급한 관리자 토큰(대표·관리자 스태프)이 있으면 모드 전환으로 선생님 화면도 열 수 있다 */
+    try { if (typeof adminAuthorized === 'function' && adminAuthorized()) return true; } catch (eAdm239) {}
+    try {
+      var as239t = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null');
+      if (as239t && as239t.token && (!Number(as239t.trust_until || 0) || Number(as239t.trust_until) > Math.floor(Date.now() / 1000))) return true;
+    } catch (eAdm239b) {}
     /* 선생님 계정으로 가입·로그인한 경우(지원서 작성 전 포함) 또는 승인된 선생님 계정 */
     try {
       var sg = (typeof readSignup === 'function') ? readSignup() : null;
@@ -38794,6 +38816,16 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       try { as160h = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null'); } catch (e160h) {}
       if (as160h && as160h.token) return true; /* autoAdmin160 이 TT_ADMIN 정의 직후 setRole('admin','admin') 로 연다 */
     }
+    /* v239 — 서버가 발급한 관리자 세션(대표·관리자 스태프)이 있으면 #screen=tp-(선생님 화면)도 바로 연다(모드 전환) */
+    if (/^tp-/.test(h)) {
+      var as239h = null;
+      try { as239h = JSON.parse(localStorage.getItem('ttokttok_admin_session_v1') || 'null'); } catch (e239h) {}
+      if (as239h && as239h.token && (!Number(as239h.trust_until || 0) || Number(as239h.trust_until) > Math.floor(Date.now() / 1000))) {
+        try { closeGate(); } catch (eG239) {}
+        setRole('therapist', h);
+        return true;
+      }
+    }
     if (!guardScreen(h)) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       return false;
@@ -43004,7 +43036,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       '#adminSettleSec', '#adminPayOrdersSec237', '#adminRecentSec', '#adminSkelSec', '#adminVerifySec', '#adminResvSec',
       '#adminNoticeSec', '#adminReminderSec', '#adminAll80', '#adminHomeStageSec', '#adminBackupSec', '#adminSms104', '#adminRecords190',
       /* v105 · 전체 현황 안쪽 구역 — 카드가 고른 블록만 남긴다 */
-      '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80', '#adminOwner116'];
+      '#admAllHead80', '#adminSeg82', '#admAllStats80', '#admAllRegion80', '#admAllIntake80', '#admFeeForm80', '#admFeeGrade80', '#adminOwner116', '#adminStaffSec239'];
     
     function unlock(c) {
       (c.sel || []).forEach(function (sel) {
@@ -43145,7 +43177,9 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         ['all', 'chart', '전체 현황 · 접수'],
         ['owner', 'user-check', '대표 프로필'],
         /* v208 — 더보기(관리자) 메뉴에 심사·서류 바로가기 */
-        ['verify', 'shield-check', '선생님 심사·서류']
+        ['verify', 'shield-check', '선생님 심사·서류'],
+        /* v239 — 관리자 스태프(공동 관리자) 관리 */
+        ['staff239', 'user-check', '관리자 스태프 관리']
       ];
       return '<ul class="a104-menu" aria-label="전체 현황 구역">' + MENU.map(function (m) {
         return '<li><button type="button" data-a104-open="' + m[0] + '">' + icon(m[1]) + m[2] + ' <small>보기</small></button></li>';
@@ -43216,7 +43250,8 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         contract: { tab: 'tools', kind: '더보기 · 계약', title: '전자 위탁계약', sel: ['#adminAll80'], aseg: 'contract' },
         all: { tab: 'tools', kind: '더보기 · 전체', title: '전체 현황 · 접수', sel: ['#adminAll80', '#admAllStats80', '#admAllIntake80'], aseg: 'overview' },
         owner: { tab: 'tools', kind: '더보기 · 대표', title: '대표 프로필', sel: ['#adminOwner116'] },
-        records: { tab: 'tools', kind: '더보기 · 기록', title: '환자 기록·리포트', sel: ['#adminRecords190'] }
+        records: { tab: 'tools', kind: '더보기 · 기록', title: '환자 기록·리포트', sel: ['#adminRecords190'] },
+        staff239: { tab: 'tools', kind: '더보기 · 운영진', title: '관리자 스태프 관리', sel: ['#adminStaffSec239'] }
       };
       
       MENU.ledger = MENU.point;
@@ -48935,6 +48970,58 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     <div class="po237-sheet-foot">
       <button class="btn btn-outline" type="button" data-po237-modal-close>닫기</button>
       <button class="btn po237-final" type="button" id="po237Confirm" disabled>전액 취소·환불 진행</button>
+    </div>
+  </div>
+</div>
+<!-- v239 · 관리자 스태프 추가 모달 -->
+<div class="staff239-modal" id="staff239Modal" role="dialog" aria-modal="true" aria-labelledby="staff239ModalTitle" hidden>
+  <div class="staff239-modal-bg" data-staff239-close></div>
+  <div class="staff239-sheet" role="document">
+    <div class="staff239-sheet-head">
+      <h2 id="staff239ModalTitle">스태프 추가</h2>
+      <button class="staff239-x" type="button" data-staff239-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="staff239-demo-badge" id="staff239ModalDemoBadge" hidden>시연용 예시 · 실제 권한 변경 아님</p>
+    <label class="staff239-label" for="staff239Name">이름</label>
+    <input class="input" id="staff239Name" type="text" maxlength="20" placeholder="예: 김하늘" autocomplete="off">
+    <label class="staff239-label" for="staff239Phone">휴대폰 번호</label>
+    <input class="input" id="staff239Phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="off">
+    <p class="staff239-label" id="staff239RoleLabel">역할</p>
+    <div class="staff239-roles" id="staff239Roles" role="radiogroup" aria-labelledby="staff239RoleLabel">
+      <button class="chip is-on" type="button" role="radio" aria-checked="true" data-staff239-role="운영 스태프">운영 스태프</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-staff239-role="CS·배정">CS·배정</button>
+      <button class="chip" type="button" role="radio" aria-checked="false" data-staff239-role="정산">정산</button>
+    </div>
+    <div id="staff239QuickWrap" hidden>
+      <p class="staff239-label" id="staff239QuickLabel">등록된 멤버에서 빠른 선택</p>
+      <div class="staff239-quick" id="staff239Quick" role="group" aria-labelledby="staff239QuickLabel"></div>
+    </div>
+    <p class="staff239-err" id="staff239ModalErr" role="alert" hidden></p>
+    <div class="staff239-sheet-foot">
+      <button class="btn btn-outline" type="button" data-staff239-close>닫기</button>
+      <button class="btn staff239-submit" type="button" id="staff239Submit" disabled>스태프 추가</button>
+    </div>
+  </div>
+</div>
+<!-- v239 · 스태프 권한 해제 확인 모달 -->
+<div class="staff239-modal" id="staff239RemoveModal" role="dialog" aria-modal="true" aria-labelledby="staff239RemoveTitle" hidden>
+  <div class="staff239-modal-bg" data-staff239-rm-close></div>
+  <div class="staff239-sheet" role="document">
+    <div class="staff239-sheet-head">
+      <h2 id="staff239RemoveTitle">스태프 권한 해제</h2>
+      <button class="staff239-x" type="button" data-staff239-rm-close aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="staff239-demo-badge" id="staff239RemoveDemoBadge" hidden>시연용 예시 · 실제 권한 변경 아님</p>
+    <dl class="staff239-sum">
+      <div class="staff239-row"><dt>이름</dt><dd id="staff239RmName"></dd></div>
+      <div class="staff239-row"><dt>휴대폰</dt><dd id="staff239RmPhone"></dd></div>
+      <div class="staff239-row"><dt>역할</dt><dd id="staff239RmRole"></dd></div>
+    </dl>
+    <p class="staff239-warn" id="staff239RmWarn">해제하면 이 번호로 로그인해도 관리자 화면이 열리지 않아요. 서버 관리자 토큰도 바로 무효가 돼요.</p>
+    <p class="staff239-err" id="staff239RmErr" role="alert" hidden></p>
+    <div class="staff239-sheet-foot">
+      <button class="btn btn-outline" type="button" data-staff239-rm-close>취소</button>
+      <button class="btn staff239-danger" type="button" id="staff239RmConfirm">권한 해제</button>
     </div>
   </div>
 </div>
