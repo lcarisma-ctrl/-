@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v235">
+  <meta name="app-version" content="v236">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -7005,13 +7005,14 @@ return { V3_STATE_KEY, PENDING_PAY_KEY, CHAT_KEY, pad2, isoToday, dateFromIso, i
 
 __def('core/pay', (function() {
 // 똑똑쌤 v3 — 토스페이먼츠 실결제 연동 (v158 실결제 설정 그대로)
-//   · mode 'live' · 클라이언트 키 live_gck_… (공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
+//   · mode 'live' · 클라이언트 키 live_ck_… (API 개별 연동 키 · 공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
 //   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 이용권은 서버 가격표에 없다.
 const { API_BASE, apiPost } = __imp('core/api');
 const TT_PAY_CONFIG = {
   mode: 'live',
   apiBase: API_BASE,
-  liveClientKey: 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG',
+  /* v236 — 토스 v2 payment().requestPayment() 는 API 개별 연동 키(live_ck_)만 받는다. 결제위젯 키(gck_)는 NOT_SUPPORTED_WIDGET_KEY 로 거부된다 */
+  liveClientKey: 'live_ck_c19DqNcagO9aVe118PBMmin7USo4ISFbqa',
   testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm',
   allowedPasses: ['p1', 'p10'],
   cardReviewNotice: true,
@@ -7068,8 +7069,9 @@ function tossPayErr(code) {
 function tossKey() {
   let k = '';
   try { k = new URLSearchParams(location.search).get('tosskey') || ''; } catch (_) {}
-  if (payIsLive()) return /^test_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k) ? k : TT_PAY_CONFIG.liveClientKey;
-  if (!/^(test|live)_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TT_PAY_CONFIG.testClientKey;
+  /* v236 — API 개별 연동 키만 허용(test_ck_ / live_ck_). 결제위젯 키(_gck_)는 걸러 낸다 */
+  if (payIsLive()) return /^test_ck_[A-Za-z0-9_=.\-]{6,120}$/.test(k) ? k : TT_PAY_CONFIG.liveClientKey;
+  if (!/^(test|live)_ck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TT_PAY_CONFIG.testClientKey;
   return k;
 }
 
@@ -7128,9 +7130,12 @@ const PAY = {
 
 /* 결제창 열기 — 성공/실패 모두 현재 앱(app root)으로 ?payment=success|fail 로 돌아온다 */
 function requestTossPayment(req) {
+  /* v236 — requestPayment() 는 method 가 필수다. 빠지면 INVALID_PARAMETERS 로 결제창이 열리지 않으므로 CARD 를 기본값으로 넣는다 */
+  const safe = Object.assign({}, req || {});
+  if (!safe.method) safe.method = 'CARD';
   return tossLoad().then((TP) => {
     const payment = TP(tossKey()).payment({ customerKey: TP.ANONYMOUS });
-    return payment.requestPayment(req);
+    return payment.requestPayment(safe);
   });
 }
 
@@ -12271,6 +12276,8 @@ function submitPay(ctx, b) {
     const cur = store.loadPendingPay();
     if (cur) { cur.orderId = oid; store.savePendingPay(cur); }
     const req = {
+      /* v236 — 토스 v2 requestPayment() 필수값: 결제 수단(CARD). 없으면 INVALID_PARAMETERS 로 결제창이 열리지 않는다 */
+      method: 'CARD',
       orderId: oid, orderName,
       successUrl: `${pay.payBaseUrl()}?payment=success`,
       failUrl: `${pay.payBaseUrl()}?payment=fail`,
@@ -16217,7 +16224,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v235',
+  version: 'v236',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
