@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v233">
+  <meta name="app-version" content="v234">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -4844,6 +4844,60 @@ html.auth-open .toast.show { transform: translate(-50%, 0); }
   .psteps .pstep { font-size: var(--fs-12); gap: 4px; }
   .psteps .pstep i { width: 22px; height: 22px; }
 }
+
+/* v234 — 4단계: 사용자별 화면 분리 마감
+   · 데스크톱 스테이지 '운영 콘솔' 링크 44px 터치 타깃 · 13px
+   · 예약 2단계 전자 동의서 버튼 1줄 정리
+   · 상담 폼 '누가 신청하나요' 본인 / 가족·보호자 세그먼트 분기 */
+
+/* 1) 데스크톱 스테이지 — 운영 콘솔 링크 44px 터치·클릭 영역, 읽기 크기 13px */
+@media (min-width: 960px) {
+  .stage__copy .stage__foot a.stage__ops {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 44px; padding: 0 12px; margin-left: -12px;
+    font-size: var(--fs-12); font-weight: 600; color: var(--sub);
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(71, 85, 105, .42);
+    border-radius: 10px; opacity: 1;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .stage__copy .stage__foot a.stage__ops:hover { color: var(--ink); background: var(--gray-2); }
+  .stage__copy .stage__foot a.stage__ops:active { transform: scale(var(--m-press, .97)); }
+}
+
+/* 2) 예약 2단계 — 전자 동의서 버튼 1줄(줄바꿈 없음), 배지는 오른쪽 고정 */
+.book-card .consent-row { align-items: center; gap: 8px; }
+.book-card .consent-row .btn.sm {
+  flex: 1 1 auto; min-width: 0; width: auto;
+  white-space: nowrap; gap: 6px;
+  padding-left: 12px; padding-right: 12px;
+  min-height: 48px; font-size: var(--fs-14); font-weight: 700;
+}
+.book-card .consent-row .btn.sm svg { flex: none; width: 16px; height: 16px; }
+.book-card .consent-row .badge { flex: none; white-space: nowrap; }
+
+/* 3) 상담 폼 — 누가 신청하나요: 본인 / 가족·보호자가 대신 신청 */
+.who234 { margin: 0 0 14px; }
+.who234-q { margin: 0 0 8px; font-size: var(--fs-14); font-weight: 700; color: var(--ink); letter-spacing: var(--tr-snug); }
+.who234-seg {
+  display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 4px;
+  padding: 4px; background: var(--gray-2); border-radius: 14px;
+}
+.who234-opt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 8px; border-radius: 10px;
+  font-size: var(--fs-14); font-weight: 600; color: var(--cap);
+  white-space: nowrap; letter-spacing: var(--tr-body);
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.who234-opt:active { transform: scale(var(--m-press, .97)); }
+.who234-opt[aria-checked="true"] {
+  background: var(--gray-0); color: var(--blue-d); font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, .10);
+}
+.who234-hint { margin: 8px 2px 0; font-size: var(--fs-13); line-height: 1.5; font-weight: 400; color: var(--cap); word-break: keep-all; }
+
+/* 4) 예약 2단계 — 보호자 대리 예약 안내 1줄 */
+.who-hint234 { margin: -4px 0 14px; font-size: var(--fs-13); line-height: 1.5; font-weight: 400; color: var(--cap); word-break: keep-all; }
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -5907,7 +5961,7 @@ const FAQ = [
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
   /* v192 — 보호자·동석·신원·리포트 FAQ 4종 (검색어 보호자·동석·신원·리포트가 0건이 되지 않게) */
   { cat: '이용방법', q: '가족·보호자가 어르신을 대신해 신청할 수 있나요?', a: '네. 자녀·배우자 등 가족·보호자가 어르신 대신 상담과 방문 신청을 남길 수 있어요. 상담팀 대화방의 상담 신청에서 ‘가족이 대신 신청’을 켜면 보호자 정보와 방문 대상자 정보를 나눠 적고, 방문 대상자 본인의 동의를 받았거나 의사표시가 어려운 경우 법정대리인·보호자로서 신청함을 확인해 주세요. 대리 신청도 진단·처방을 대신하지 않는 방문 운동·회복 관리 상담이에요.' },
-  { cat: '이용방법', q: '방문 운동 때 가족·보호자가 함께 있어도 되나요?', a: '네. 방문 운동 때 가족·보호자 동석이 가능해요. 함께 계실 때는 운동 공간 2m를 비워 두고, 어르신 상태를 함께 알려 주시면 도움이 돼요. 동석을 원하시면 문의 내용에 미리 적어 주시면 선생님이 방문 전에 확인해요.' },
+  { cat: '이용방법', q: '방문 운동 때 가족·보호자가 함께 있어도 되나요?', a: '네. 방문 운동 때 가족·보호자 동석이 가능해요. 함께 계실 때는 운동 공간 2m를 비워 두고, 대상자 상태를 함께 알려 주시면 도움이 돼요. 동석을 원하시면 문의 내용에 미리 적어 주시면 선생님이 방문 전에 확인해요.' },
   { cat: '이용방법', q: '방문 당일 선생님 신원은 어떻게 확인하나요?', a: '방문하는 선생님은 앱의 선생님 소개 화면에서 프로필 사진·실명·국가면허(물리치료사·작업치료사) 배지와 경력 검증 표시를 확인할 수 있어요. 확인을 마친 선생님만 방문해요. 앱에 표시된 신원과 다른 사람이면 문을 열지 말고 카카오 채널이나 상담팀 대화방으로 알려 주세요.' },
   { cat: '이용방법', q: '가족 리포트는 어떻게 받고 철회하나요?', a: '방문 후 선생님이 남긴 방문 운동 일지와 자가 측정 기록을 보호자 리포트로 정리해 가족에게 공유할 수 있어요. 마이 탭의 ‘가족과 기록 공유’에서 공유 대상(본인·보호자·본인·보호자 함께)을 골라 요약을 복사해 보내면 되고, 보내지 않거나 공유를 그만두면 언제든 철회돼요. 공유한 요약은 30일 뒤 만료돼요.' },
 ];
@@ -12023,6 +12077,7 @@ function html(ctx) {
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
           <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${escA(b.phone)}">
           <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+        <p class="who-hint234">가족·보호자가 대신 예약하시나요? 이름과 연락처는 신청하시는 분(보호자) 기준으로 적어 주세요.</p>
         <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
           <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${escA(b.addr)}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
@@ -12041,7 +12096,7 @@ function html(ctx) {
         <p class="hint">나중에 바꿀 수 있어요.</p>
         ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
         <div class="consent-row">
-          <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
+          <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '전자 동의서 동의 완료' : '전자 동의서 확인 · 필수 3항목'}</button>
           <span class="badge ${consentOk ? 'green' : 'coral'}" id="consentBadge">${consentOk ? '동의 완료 ✓' : '미동의 · 필수'}</span>
         </div>
       </div>
@@ -12890,10 +12945,14 @@ function html(ctx) {
           <button type="button" data-act="clear-teacher" aria-label="고른 상담 항목 빼기">선택 취소</button>
         </div>
       </div>` : ''}
-      <button class="inq-proxy-toggle" type="button" id="inqProxyToggle" role="switch" aria-checked="${proxyOn}" aria-label="가족이 대신 신청">
-        <span class="ipt-txt"><b>가족·보호자가 대신 신청</b><small>자녀·배우자 등 가족이 대신 상담을 남길 수 있어요</small></span>
-        <span class="ipt-sw" aria-hidden="true"><i></i></span>
-      </button>
+      <div class="who234" id="inqWho234">
+        <p class="who234-q" id="inqWhoQ234">누가 상담을 신청하나요?</p>
+        <div class="who234-seg" role="radiogroup" aria-labelledby="inqWhoQ234">
+          <button class="who234-opt" type="button" role="radio" aria-checked="${!proxyOn}" data-inq-who="self" tabindex="${proxyOn ? '-1' : '0'}">본인</button>
+          <button class="who234-opt" type="button" role="radio" aria-checked="${proxyOn}" data-inq-who="proxy" tabindex="${proxyOn ? '0' : '-1'}">가족·보호자가 대신 신청</button>
+        </div>
+        <p class="who234-hint" id="inqWhoHint234">${proxyOn ? '자녀·배우자 등 가족이 대신 상담을 남길 수 있어요. 아래에는 신청자(보호자) 정보를 적어 주세요.' : '본인 이름과 연락처만 남기면 돼요. 가족이 대신 신청할 때는 오른쪽을 골라 주세요.'}</p>
+      </div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${escA(c.name)}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
@@ -13458,6 +13517,18 @@ function mount(el, ctx) {
       if (!c.proxy) c.proxyConsent = false;
       ctx.save();
       ctx.rerender();
+      return;
+    }
+    /* v234 — 누가 신청하나요: 본인 / 가족·보호자가 대신 신청 분기 세그먼트 */
+    const whoOpt = e.target.closest('[data-inq-who]');
+    if (whoOpt) {
+      const want = whoOpt.getAttribute('data-inq-who') === 'proxy';
+      if (want !== !!c.proxy) {
+        c.proxy = want;
+        if (!c.proxy) c.proxyConsent = false;
+        ctx.save();
+        ctx.rerender();
+      }
       return;
     }
     const proxyConsent = e.target.closest('#inqProxyConsent');
@@ -16113,7 +16184,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v233',
+  version: 'v234',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

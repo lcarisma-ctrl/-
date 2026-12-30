@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="ops234">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v233">
+<meta name="app-version" content="v234">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -5612,7 +5612,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v233 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v234 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -5873,7 +5873,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v233', updatedAt: '2026-12-29', visitMinutes: 60,
+      version: 'v234', updatedAt: '2026-12-29', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -5960,7 +5960,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v233'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v234'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -48867,6 +48867,609 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     try { new MutationObserver(syncHdr206).observe(document.documentElement, { attributes: true, attributeFilter: ['data-textsize', 'class'] }); } catch (e2) {}
   } catch (e) {}
 })();
+</script>
+
+<style id="v234OpsCss">
+/* ==========================================================================
+   똑똑쌤 v234 — 4단계: ops.html(선생님·운영 콘솔) · demo.html 단일 브랜드 디자인 시스템
+   · v232~v233 토큰을 ops/demo 에도 그대로 적용: #1B64DA · #EAF3FF · #0F1F3D · --line · 8/12/16/20/24 반경
+     · 타이포 9단 · 버튼 4단(44/48/52/56) · 아이콘 stroke 1.8 · 모션 220ms
+   · 스코프: html.ops234 (build_ops 가 <html class="ops234"> 로 표시)
+   ========================================================================== */
+
+/* ---------- 1. 토큰 통일 (레거시 변수 → v3 값) ---------- */
+html.ops234 {
+  --v3-blue: #1B64DA;
+  --v3-blue-tint: #EAF3FF;
+  --v3-navy: #0F1F3D;
+  --v3-line: #E4E8EE;
+
+  /* 캔버스·표면 */
+  --bg: #F7F8FA; --v7-bg: #F7F8FA; --canvas: #F7F8FA; --bg-2: #F2F4F7; --v7-bg-2: #F2F4F7;
+  --surface: #FFFFFF; --v7x-card: #FFFFFF; --surface-2: #F7F8FA; --v7x-card-2: #F7F8FA;
+  --surface-3: #F2F4F7; --v7x-card-3: #F2F4F7; --surface-4: #E9ECF0; --surface-5: #FAFBFC;
+
+  /* 선 */
+  --line: #E4E8EE; --v7x-line: #E4E8EE; --line-card: #E4E8EE; --divider: #E4E8EE;
+  --line-2: #F2F4F7; --v7x-line-2: #F2F4F7; --line-3: #F7F8FA;
+  --line-ctl: #D6DCE5; --line-strong: #D6DCE5; --line-strong-2: #C9D1DC; --v7x-line-3: #D6DCE5;
+  --line-tint: #F2F4F7;
+
+  /* 잉크 3단 (대비 ≥4.5 보장) */
+  --ink: #191F28; --v7x-ink: #191F28; --ink-0: #191F28; --ink-title: #191F28;
+  --ink-2: #475569; --v7x-ink-2: #475569; --ink-2-strong: #475569;
+  --ink-3: #5B6B80; --v7x-ink-3: #5B6B80; --ink-muted: #5B6B80; --ink-caption: #5B6B80;
+  --ink-caption-2: #5B6B80; --ink-faint: #5B6B80; --v7x-ink-4: #5B6B80;
+  --text-muted: #5B6B80; --text-caption: #5B6B80;
+  --v7-ink-tab: #5B6B80; --v7-ink-small: #5B6B80; --v7-ink-legal: #5B6B80; --v7-ink-off: #5B6B80;
+
+  /* 브랜드 */
+  --blue-ink: #1B64DA; --blue-d: #1B64DA; --cta: #1B64DA; --blue: #3182F6;
+  --blue-50: #EAF3FF; --tint-blue: #EAF3FF; --blue-ring: #D6E8FF; --v7-acc-bg: #EAF3FF;
+  --v7-acc-line: #D6E8FF; --brand-weak: #EAF3FF; --brand-line: #D6E8FF;
+  --navy-800: #0F1F3D; --navy-900: #0B1830; --navy: #0F1F3D;
+
+  /* 반경 5단 */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 24px; --r-card: 20px;
+  --d3-card: 20px; --v7-r-lg: 20px;
+
+  /* 그림자 2단 */
+  --sh-card: 0 1px 2px rgba(20, 33, 61, .04), 0 6px 16px -10px rgba(20, 33, 61, .10);
+  --v7-sh1: var(--sh-card); --shadow-card: var(--sh-card); --d3-shadow: none;
+  --v7-sh2: 0 14px 36px -18px rgba(20, 33, 61, .20);
+  --v83-shadow: none;
+
+  /* 모션 */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --m-2: 220ms cubic-bezier(.22, 1, .36, 1);
+  --m-press: .97; --m-press-card: .985;
+}
+
+/* ---------- 2. 베이스·크롬 ---------- */
+html.ops234 body {
+  background: #F7F8FA; color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  letter-spacing: -.01em;
+}
+html.ops234 .app {
+  background: #F7F8FA;
+  background-image: none;
+}
+html.ops234 .app-header {
+  background: rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  min-height: 56px;
+}
+html.ops234 .brand-name { color: var(--ink); font-weight: 700; letter-spacing: -.03em; }
+html.ops234 .brand-sub { color: var(--cap, #5B6B80); }
+html.ops234 .header-pill {
+  background: #fff; border: 1px solid var(--line-strong); color: var(--ink);
+  min-height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  padding: 0 12px; gap: 6px;
+}
+html.ops234 .header-pill:active { transform: scale(var(--m-press)); }
+html.ops234 .header-pill .ic, html.ops234 .brand-mark-svg { color: var(--blue-d); }
+html.ops234 .ic, html.ops234 svg.ic, html.ops234 .tab-ico svg, html.ops234 .btn svg, html.ops234 .chip svg,
+html.ops234 .a91-hero svg, html.ops234 .a104-card svg, html.ops234 .sum95-c svg { stroke-width: 1.8; }
+
+/* 탭바 — v3 바닥 밀착 화이트 바 · 활성 소프트 필 */
+html.ops234 .tabbar, html.ops234 .tabbar94, html.ops234 .a104-nav {
+  background: rgba(255, 255, 255, .98);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -1px 0 rgba(20, 33, 61, .02);
+  border-radius: 0;
+}
+html.ops234 .tabbtn {
+  color: #5B6B80; font-size: 12px; font-weight: 600; letter-spacing: -.02em;
+  transition: color var(--m-2), transform 120ms var(--ease);
+}
+html.ops234 .tabbtn .tab-ico { width: 28px; height: 26px; border-radius: 999px; transition: background-color var(--m-2); }
+html.ops234 .tabbtn.is-active { color: var(--blue-d); font-weight: 700; }
+html.ops234 .tabbtn.is-active .tab-ico { background: #EAF3FF; }
+html.ops234 .tabbtn:active { transform: scale(var(--m-press)); }
+html.ops234 .s88-badge { background: var(--blue-d); color: #fff; font-weight: 700; }
+
+/* 토스트·시트 */
+html.ops234 .toast { background: #0F1F3D; color: #fff; border-radius: 12px; font-size: 14px; font-weight: 600; }
+html.ops234 .sheet, html.ops234 .sheet.gate-sheet { border-radius: 24px 24px 0 0; }
+html.ops234 .sheet-handle { background: #D6DCE5; }
+
+/* ---------- 3. 타이포·카드·컨트롤 ---------- */
+html.ops234 .page-head { padding: 20px 2px 0; }
+html.ops234 .page-head h1 {
+  font-size: 24px; line-height: 1.28; font-weight: 700; letter-spacing: -.03em; color: var(--ink);
+}
+html.ops234 .page-head p { font-size: 14px; line-height: 1.5; color: #5B6B80; font-weight: 400; letter-spacing: -.01em; }
+html.ops234 .sec-title, html.ops234 .card-head h2, html.ops234 .a91-hero h1 {
+  letter-spacing: -.03em; color: var(--ink); font-weight: 700;
+}
+html.ops234 .sec-title { font-size: 18px; }
+html.ops234 .card-head h2 { font-size: 16px; }
+
+html.ops234 .card, html.ops234 .admin-card, html.ops234 .settle, html.ops234 .tp-rs-card210,
+html.ops234 .tp-mini91, html.ops234 .cal93, html.ops234 .a91-hero, html.ops234 .a104-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, .04);
+}
+html.ops234 .a104-card { box-shadow: none; }
+html.ops234 .a104-card:active, html.ops234 .sum95-c:active { transform: scale(var(--m-press-card)); }
+
+html.ops234 .btn {
+  min-height: 52px; border-radius: 16px; font-size: 16px; font-weight: 700;
+  letter-spacing: -.02em; padding-top: 0; padding-bottom: 0;
+  transition: transform 120ms var(--ease), background-color var(--m-2), filter 160ms;
+}
+html.ops234 .btn:active { transform: scale(var(--m-press)); }
+html.ops234 .btn.btn-primary, html.ops234 .btn:not(.btn-outline):not(.btn-ghost):not(.btn-navy):not(.btn-soft) {
+  background: var(--blue-d); color: #fff;
+}
+html.ops234 .btn.btn-outline, html.ops234 .btn.btn-ghost {
+  background: #fff; border: 1px solid var(--line-strong); color: var(--ink);
+  min-height: 48px; border-radius: 12px; font-size: 15px; font-weight: 600;
+}
+html.ops234 .btn.btn-sm, html.ops234 .btn-sm { min-height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+html.ops234 .btn.btn-navy { background: #0F1F3D; color: #fff; }
+
+/* 세그먼트 — 균등 3분할 · 활성 소프트 화이트/블루 */
+html.ops234 .segmented.seg88 {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  background: #F2F4F7; border-radius: 14px; padding: 4px; margin: 14px 0 2px;
+  overflow: visible;
+}
+html.ops234 .segmented.seg88 > button {
+  width: 100%; min-height: 44px; border-radius: 10px; padding: 0 6px;
+  font-size: 14px; font-weight: 600; color: #5B6B80; background: transparent; box-shadow: none;
+  transition: background-color var(--m-2), color var(--m-2), box-shadow var(--m-2);
+}
+html.ops234 .segmented.seg88 > button.is-on, html.ops234 .segmented.seg88 > button[aria-selected="true"] {
+  background: #fff; color: var(--blue-d); font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, .10);
+}
+html.ops234 .segmented .seg88-thumb, html.ops234 .segmented.seg88.has-thumb .seg88-thumb { display: none; }
+
+/* 칩·필터 */
+html.ops234 .chip {
+  min-height: 44px; border-radius: 999px; padding: 0 14px;
+  background: #fff; border: 1px solid var(--line-strong); color: var(--ink);
+  font-size: 14px; font-weight: 600;
+  transition: background-color var(--m-2), color var(--m-2), border-color var(--m-2);
+}
+html.ops234 .chip.is-on, html.ops234 .chip[aria-pressed="true"] {
+  background: #EAF3FF; border-color: #D6E8FF; color: var(--blue-d); font-weight: 700;
+}
+html.ops234 .chip:active { transform: scale(var(--m-press)); }
+
+/* 상태 배지 */
+html.ops234 .status-badge { background: #EAF3FF; color: var(--blue-d); border-radius: 999px; font-size: 12px; font-weight: 700; }
+html.ops234 .status-badge.is-on { background: #E9FBF3; color: #047857; }
+html.ops234 .badge { border-radius: 999px; font-size: 12px; font-weight: 700; }
+html.ops234 .fine { font-size: 13px; line-height: 1.5; color: #5B6B80; font-weight: 400; }
+
+/* 입력 */
+html.ops234 .input, html.ops234 select.input, html.ops234 .field input, html.ops234 .field select, html.ops234 .field textarea {
+  min-height: 48px; border-radius: 12px; border: 1px solid var(--line-strong); background: #fff;
+  font-size: 16px; color: var(--ink);
+}
+html.ops234 .field label { font-size: 13px; font-weight: 600; color: #5B6B80; }
+
+/* ---------- 4. 선생님(치료사) 화면 ---------- */
+/* 오늘 요약 — 얕은 2×2 카드 */
+html.ops234 #tpMini91.tp-mini91 { padding: 0; background: transparent; border: 0; box-shadow: none; margin: 10px 0 0; }
+html.ops234 #tpMini91 .sum95 {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  background: transparent; border: 0;
+}
+html.ops234 .sum95-c {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 14px; min-height: 84px; box-shadow: none; text-align: left;
+  transition: transform 120ms var(--ease), border-color var(--m-2);
+}
+html.ops234 .sum95-c span { font-size: 13px; font-weight: 600; color: #5B6B80; }
+html.ops234 .sum95-c b { font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; }
+html.ops234 .sum95-c b small { font-size: 13px; font-weight: 600; color: #5B6B80; margin-left: 2px; }
+html.ops234 .sum95-c em { font-size: 13px; font-style: normal; font-weight: 400; color: #5B6B80; }
+html.ops234 .sum95-c.is-warn { background: #EAF3FF; border-color: #D6E8FF; }
+
+html.ops234 .settle { padding: 18px; border-radius: 20px; }
+html.ops234 .settle-amt { font-size: 34px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+html.ops234 .settle-grid { gap: 8px; }
+html.ops234 .settle-cell { background: #F7F8FA; border-radius: 12px; }
+
+/* 환자·요청·일정 카드 행 */
+html.ops234 .tp-sched, html.ops234 .tp-rs-row, html.ops234 .list-item { border-radius: 16px; }
+html.ops234 .tp-rs-row { min-height: 56px; }
+html.ops234 .visit-past-banner213 { border-radius: 12px; }
+
+/* 가로 스크롤 점 인디케이터 (JS 생성) */
+html.ops234 .rail234-dots {
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 8px;
+}
+html.ops234 .rail234-dots i {
+  width: 6px; height: 6px; border-radius: 999px; background: #D6DCE5;
+  transition: width var(--m-2), background-color var(--m-2);
+}
+html.ops234 .rail234-dots i.is-on { width: 18px; background: var(--blue-d); }
+
+/* 일정 — 달력 */
+html.ops234 .cal93 { padding: 14px 12px 12px; }
+html.ops234 .cal93-day, html.ops234 .cal93-cell { border-radius: 12px; }
+html.ops234 .cal93-day.is-on, html.ops234 .cal93-day.is-today, html.ops234 .cal93-day.is-sel { background: var(--blue-d); color: #fff; font-weight: 700; }
+html.ops234 .cal93-day.is-today:not(.is-on):not(.is-sel) { background: #EAF3FF; color: var(--blue-d); }
+
+/* 정산 상세 대비 (fee-detail212 4.46:1 → 5.44:1) */
+html.ops234 .fee-detail212 { background: #F7F8FA; border: 1px solid var(--line); border-radius: 12px; }
+html.ops234 .fee-detail212 summary { color: #475569; font-weight: 700; font-size: 13px; }
+html.ops234 .fee-detail212 p { color: #5B6B80; font-weight: 600; font-size: 13px; }
+
+/* 내 정보 — 세그먼트·카드 */
+html.ops234 #tpMypageSeg88 { grid-auto-columns: 1fr; }
+html.ops234 .tp-hero { border-radius: 20px; background: #0F1F3D; box-shadow: none; }
+
+/* ---------- 5. 운영 콘솔 ---------- */
+html.ops234 .admin-hero.a91-hero {
+  background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: none; padding: 16px 16px 14px;
+}
+html.ops234 .admin-hero h1 { font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; }
+html.ops234 .a91-eyebrow { font-size: 12px; font-weight: 700; color: var(--blue-d); letter-spacing: .01em; }
+html.ops234 .a91-hero-tools .back-link, html.ops234 .a91-tut {
+  min-height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+  font-size: 13px; font-weight: 600; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px;
+}
+html.ops234 .head-gear98 { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; }
+html.ops234 .a91-note { color: #5B6B80; font-size: 13px; }
+
+/* 상단 1줄 KPI — 한 줄 가로 스크롤 */
+html.ops234 .a91-kpi {
+  display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin-top: 12px; padding-bottom: 2px;
+}
+html.ops234 .a91-kpi::-webkit-scrollbar { display: none; }
+html.ops234 .a91-k {
+  flex: 0 0 auto; min-height: 36px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: #F7F8FA; color: var(--ink);
+  font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+html.ops234 .a91-k b { color: var(--blue-d); font-weight: 700; }
+html.ops234 .a91-k.is-warn { background: #EAF3FF; border-color: #D6E8FF; }
+
+/* 오늘 탭 카드 — 얕은 카드 */
+html.ops234 .a104-first { padding: 4px 0 6px; }
+html.ops234 .a104-cards { gap: 10px; }
+html.ops234 .a104-card { min-height: 80px; padding: 14px 16px; gap: 12px; border: 1px solid var(--line); border-radius: 20px; }
+html.ops234 .a104-card-ico { width: 40px; height: 40px; border-radius: 12px; background: #EAF3FF; color: var(--blue-d); }
+html.ops234 .a104-card-t b { font-size: 16px; font-weight: 700; color: var(--ink); }
+html.ops234 .a104-card-t small { font-size: 13px; color: #5B6B80; font-weight: 400; }
+html.ops234 .a104-card-n b { font-size: 20px; font-weight: 700; color: var(--ink); }
+
+/* 1280 PC — 운영 콘솔 2열 그리드 */
+@media (min-width: 1100px) {
+  html.ops234 #screen-admin.is-active {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px; row-gap: 16px; align-items: start;
+  }
+  html.ops234 #screen-admin.is-active > .admin-hero,
+  html.ops234 #screen-admin.is-active > .a104-first,
+  html.ops234 #screen-admin.is-active > .a104-detail,
+  html.ops234 #screen-admin.is-active > #adminMetricsSec,
+  html.ops234 #screen-admin.is-active > #adminOpsSec,
+  html.ops234 #screen-admin.is-active > #adminSettleSec,
+  html.ops234 #screen-admin.is-active > #adminRecentSec,
+  html.ops234 #screen-admin.is-active > #adminSkelSec,
+  html.ops234 #screen-admin.is-active > #adminAll80,
+  html.ops234 #screen-admin.is-active > #adminBackupSec,
+  html.ops234 #screen-admin.is-active > #adminOwner116 { grid-column: 1 / -1; }
+  html.ops234 #screen-admin.is-active > .sec { margin-top: 0; }
+  html.ops234 #screen-admin.is-active > .sec[hidden], html.ops234 #screen-admin.is-active > .a104-hide { display: none; }
+}
+
+/* ---------- 6. 시연 바 (demo.html) ---------- */
+html.ops234 #demo156Bar {
+  background: #0F1F3D; color: #fff; font-family: inherit; font-size: 12px; font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+html.ops234 #demo156Bar button {
+  min-height: 36px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .08); color: #fff; font-size: 12px; font-weight: 600; padding: 0 10px;
+}
+html.ops234 #demo156Bar button.is-on { background: #1B64DA; border-color: #1B64DA; font-weight: 700; }
+
+/* ---------- 7. ops 진입 화면 (운영·선생님 전용) ---------- */
+html.ops234 #ops234Entry {
+  position: fixed; inset: 0; z-index: 9500;
+  display: none; flex-direction: column;
+  background: #F7F8FA;
+  overflow-y: auto; padding: max(20px, env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+}
+html.ops234 #ops234Entry.is-open { display: flex; }
+html.ops234.ops234-locked body { overflow: hidden; }
+html.ops234.ops234-locked #entryGate { display: none !important; }
+html.ops234.ops234-locked .app { visibility: hidden; }
+html.ops234 #ops234Entry .oe-wrap { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+html.ops234 #ops234Entry .oe-brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
+html.ops234 #ops234Entry .oe-brand img { width: 32px; height: 32px; border-radius: 9px; }
+html.ops234 #ops234Entry .oe-brand em { font-style: normal; color: var(--blue-d); }
+html.ops234 #ops234Entry .oe-eyebrow { margin-top: 28px; font-size: 13px; font-weight: 700; color: var(--blue-d); letter-spacing: .01em; }
+html.ops234 #ops234Entry h1 { margin-top: 8px; font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: -.04em; color: var(--ink); word-break: keep-all; }
+html.ops234 #ops234Entry .oe-lead { margin-top: 10px; font-size: 15px; line-height: 1.55; color: #475569; font-weight: 400; word-break: keep-all; }
+html.ops234 #ops234Entry .oe-roles { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+html.ops234 #ops234Entry .oe-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  padding: 16px; min-height: 76px; box-shadow: 0 1px 2px rgba(20, 33, 61, .04);
+  transition: transform 120ms var(--ease), border-color var(--m-2);
+}
+html.ops234 #ops234Entry .oe-card:active { transform: scale(var(--m-press-card)); border-color: var(--blue-d); }
+html.ops234 #ops234Entry .oe-ico {
+  width: 44px; height: 44px; flex: none; border-radius: 14px; background: #EAF3FF; color: var(--blue-d);
+  display: flex; align-items: center; justify-content: center;
+}
+html.ops234 #ops234Entry .oe-body { flex: 1; min-width: 0; }
+html.ops234 #ops234Entry .oe-body b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+html.ops234 #ops234Entry .oe-body small { display: block; margin-top: 2px; font-size: 13px; color: #5B6B80; font-weight: 400; }
+html.ops234 #ops234Entry .oe-chev { color: #5B6B80; flex: none; }
+html.ops234 #ops234Entry .oe-note { margin-top: 14px; font-size: 13px; line-height: 1.55; color: #5B6B80; font-weight: 400; word-break: keep-all; }
+html.ops234 #ops234Entry .oe-patient {
+  margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-strong); background: #fff;
+  color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+html.ops234 #ops234Entry .oe-foot { margin-top: auto; padding-top: 28px; font-size: 13px; line-height: 1.6; color: #5B6B80; }
+html.ops234 #ops234Entry .oe-foot b { color: var(--ink); font-weight: 700; }
+
+/* ---------- 8. v234 보정: 레거시 !important/특정도 덮어쓰기 ---------- */
+html.ops234 .tp-hero .tp-name { color: #FFFFFF; }
+html.ops234 .tp-hero .tp-meta { color: #DCE9FF; }
+html.ops234 .tp-hero .tp-avatar { background: #FFFFFF; color: var(--blue-d); }
+html.ops234 .tp-hero .tp-status.is-on { background: #E9FBF3; color: #047857; }
+html.ops234 .tp-hero .tp-status.is-wait, html.ops234 .tp-hero .tp-status.is-warn { background: #FFF4E0; color: #8A5A00; }
+html.ops234 .tp-hero .tp-local span { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); color: #FFFFFF; }
+html.ops234 .tp-calbtn187 { min-height: 44px !important; padding: 0 12px !important; font-size: 13px !important; }
+html.ops234 .tp-calbtn187[href^="tel:"]::before { content: none; }
+
+/* 운영 콘솔 헤더 — 도구 버튼 줄바꿈으로 좁은 화면에서 잘림 0 */
+html.ops234 #screen-admin .a91-hero-row { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+html.ops234 #screen-admin .a91-hero-tools { flex-wrap: wrap; gap: 6px; max-width: 100%; }
+html.ops234 #screen-admin .a91-hero-tools .back-link,
+html.ops234 #screen-admin .a91-hero-tools .a91-tut { padding: 0 10px; font-size: 12px; white-space: nowrap; }
+html.ops234 #screen-admin .a91-hero-tools .head-gear98 { width: 44px; height: 44px; min-width: 44px; }
+html.ops234 #screen-admin .a91-kpi { flex-wrap: nowrap; overflow-x: auto; }
+html.ops234 #screen-admin .a91-kpi .a91-k { border: 1px solid var(--line); background: #F7F8FA; color: var(--ink); }
+
+/* 운영 콘솔 1줄 KPI (JS 생성) */
+html.ops234 .admin-kpi234 {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;
+  margin: 0 0 10px; padding: 0 2px; scrollbar-width: none;
+}
+html.ops234 .admin-kpi234::-webkit-scrollbar { display: none; }
+html.ops234 .admin-kpi234 span.k234 {
+  flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap;
+  padding: 6px 10px; border-radius: 999px; background: #F7F8FA; border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: #5B6B80;
+}
+html.ops234 .admin-kpi234 span.k234 b { font-size: 15px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+html.ops234 .admin-kpi234 span.k234.is-warn { background: #EAF3FF; border-color: #D6E8FF; color: var(--blue-d); }
+html.ops234 .admin-kpi234 span.k234.is-warn b { color: var(--blue-d); }
+
+/* 카드 테두리 보정 */
+html.ops234 #screen-tp-home .card, html.ops234 #screen-tp-schedule .card, html.ops234 #screen-tp-journal .card,
+html.ops234 #screen-tp-settle .card, html.ops234 #screen-tp-mypage .card { border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20, 33, 61, .04); }
+html.ops234 #screen-admin .a91-hero-tools .back-link { width: auto; flex: 0 0 auto; overflow: visible; padding: 0 12px; }
+html.ops234 #screen-admin .a91-hero-tools .a91-tut { width: auto; flex: 0 0 auto; }
+
+</style>
+<script id="v234OpsJs">
+/* 똑똑쌤 v234 — ops.html(선생님·운영 콘솔) · demo.html 공통 런타임 레이어
+   1) ops.html 전용 진입 화면: 환자용 게이트/홈 대신 '선생님·운영 콘솔' 전용 진입(역할 전환 안내 포함)
+   2) 가로 스크롤 레일(.rail88) 점 인디케이터
+   3) 역할(선생님/운영) 전환 시 진입 화면 자동 정리 */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  var root = D.documentElement;
+  try { root.classList.add('ops234'); } catch (e) {}
+
+  function isDemo() { return !!W.__TT_DEMO156__; }
+  function isOps() { return !isDemo(); }
+  function roleNow() {
+    try { return (W.__ttokttokRole && W.__ttokttokRole.role) || ''; } catch (e) { return ''; }
+  }
+  function authorized() {
+    var r = roleNow();
+    if (r === 'therapist' || r === 'admin') return true;
+    var b = D.body ? D.body.classList : null;
+    if (b && (b.contains('mode-therapist') || b.contains('mode-admin'))) return true;
+    return false;
+  }
+
+  /* ---------- 1) ops 전용 진입 화면 ---------- */
+  function buildEntry() {
+    if (D.getElementById('ops234Entry')) return D.getElementById('ops234Entry');
+    var el = D.createElement('section');
+    el.id = 'ops234Entry';
+    el.setAttribute('aria-label', '똑똑쌤 선생님·운영 콘솔 진입');
+    el.innerHTML = ''
+      + '<div class="oe-wrap">'
+      + '  <div class="oe-brand"><img src="assets/logo-180.png" alt="" width="32" height="32"><span>똑똑<em>쌤</em></span></div>'
+      + '  <p class="oe-eyebrow">선생님 · 운영 콘솔</p>'
+      + '  <h1>선생님과 운영팀을 위한 화면이에요</h1>'
+      + '  <p class="oe-lead">환자·보호자는 똑똑쌤 앱을 이용해요. 선생님은 일정·환자·정산을, 운영팀은 배정·상담·정산을 여기서 처리해요.</p>'
+      + '  <div class="oe-roles">'
+      + '    <button class="oe-card" type="button" id="ops234Teacher" data-ops234-role="therapist">'
+      + '      <span class="oe-ico" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5h15a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5V12a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2.5"/></svg></span>'
+      + '      <span class="oe-body"><b>선생님 로그인</b><small>오늘 방문 · 일정 · 환자 · 2분 일지 · 정산</small></span>'
+      + '      <svg class="ic oe-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg>'
+      + '    </button>'
+      + '    <button class="oe-card" type="button" id="ops234Admin" data-ops234-role="admin">'
+      + '      <span class="oe-ico" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.4c0 4.3 3 7.6 7 9.4 4-1.8 7-5.1 7-9.4V6z"/><path d="m9 12 2.2 2.2 3.9-4.2"/></svg></span>'
+      + '      <span class="oe-body"><b>운영자 콘솔</b><small>오늘 · 배정 · 상담 · 정산 · 더보기</small></span>'
+      + '      <svg class="ic oe-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg>'
+      + '    </button>'
+      + '  </div>'
+      + '  <p class="oe-note">로그인하면 상단의 <b>모드 전환</b> 버튼으로 선생님 화면과 운영 화면을 오갈 수 있어요. 환자 화면으로 가려면 아래 버튼을 눌러 주세요.</p>'
+      + '  <a class="oe-patient" href="index.html">환자·보호자 앱(똑똑쌤) 열기</a>'
+      + '  <p class="oe-foot"><b>똑똑쌤은 의료기관이 아니에요.</b> 선생님은 면허·경력 확인과 배상책임보험 가입(활동 시작 전 적용) 후 활동해요.</p>'
+      + '</div>';
+    D.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-ops234-role]') : null;
+      if (!b) return;
+      var r = b.getAttribute('data-ops234-role');
+      el.classList.remove('is-open');
+      try {
+        var legacy = D.getElementById(r === 'therapist' ? 'gateTeacherLogin144' : 'gateAdminLogin184');
+        if (legacy) legacy.click();
+      } catch (err) {}
+    });
+    return el;
+  }
+
+  function showEntry() {
+    if (!isOps() || authorized()) return;
+    var el = buildEntry();
+    root.classList.add('ops234-locked');
+    el.classList.add('is-open');
+    try { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); } catch (e) {}
+  }
+  function hideEntry() {
+    var el = D.getElementById('ops234Entry');
+    if (el) el.classList.remove('is-open');
+    root.classList.remove('ops234-locked');
+  }
+
+  function tick() {
+    if (!isOps()) return;
+    if (authorized()) {
+      hideEntry();
+      return;
+    }
+    var gate = D.getElementById('entryGate');
+    var gateOpen = !!(gate && gate.classList.contains('is-open'));
+    var sheet = D.getElementById('gateSheet');
+    var sheetOpen = !!(sheet && sheet.classList.contains('is-open'));
+    var el = D.getElementById('ops234Entry');
+    if (el && el.classList.contains('is-open') && el.hasAttribute('inert')) { try { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); } catch (e3) {} }
+    if (gateOpen && !sheetOpen) {
+      if (!el || !el.classList.contains('is-open')) showEntry();
+      else { try { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); } catch (e2) {} }
+    } else if (sheetOpen) {
+      if (el) el.classList.remove('is-open');
+    }
+  }
+
+  /* 시트를 닫고 돌아오면 진입 화면을 다시 보여 준다 */
+  D.addEventListener('click', function (e) {
+    if (!isOps()) return;
+    if (e.target && e.target.closest && (e.target.closest('[data-gate-close]') || e.target.id === 'gateSheet')) {
+      setTimeout(tick, 60);
+    }
+  }, true);
+
+  /* ---------- 2) 가로 스크롤 레일 점 인디케이터 ---------- */
+  function refreshRails() {
+    try {
+      var rails = D.querySelectorAll('.rail88');
+      for (var i = 0; i < rails.length; i++) {
+        var r = rails[i];
+        var vis = r.offsetParent !== null && r.getBoundingClientRect().width > 0;
+        var old = r.nextElementSibling;
+        if (old && old.classList && old.classList.contains('rail234-dots')) {
+          if (!vis || r.scrollWidth <= r.clientWidth + 4) { old.remove(); continue; }
+        }
+        if (!vis || r.scrollWidth <= r.clientWidth + 4) continue;
+        var pages = Math.max(2, Math.round(r.scrollWidth / r.clientWidth));
+        var dots = old && old.classList && old.classList.contains('rail234-dots') ? old : null;
+        if (!dots) {
+          dots = D.createElement('div');
+          dots.className = 'rail234-dots';
+          dots.setAttribute('aria-hidden', 'true');
+          r.parentNode.insertBefore(dots, r.nextSibling);
+        }
+        while (dots.children.length < pages) dots.appendChild(D.createElement('i'));
+        while (dots.children.length > pages) dots.removeChild(dots.lastChild);
+        var idx = Math.min(pages - 1, Math.round(r.scrollLeft / r.clientWidth));
+        for (var k = 0; k < pages; k++) dots.children[k].classList.toggle('is-on', k === idx);
+      }
+    } catch (e) {}
+  }
+  D.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('rail88')) refreshRails();
+  }, true);
+  D.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.tabbtn')) setTimeout(refreshRails, 380);
+  }, true);
+
+  /* ---------- 2b) 운영 콘솔 상단 1줄 KPI ---------- */
+  function refreshAdminKpi() {
+    try {
+      var host = D.getElementById('a104First');
+      if (!host) return;
+      var cards = host.querySelectorAll('.a104-card');
+      if (!cards.length) return;
+      var line = D.getElementById('adminKpiLine234');
+      if (!line) {
+        line = D.createElement('div');
+        line.id = 'adminKpiLine234';
+        line.className = 'admin-kpi234';
+        line.setAttribute('aria-label', '운영 요약');
+        host.insertBefore(line, host.firstChild);
+      }
+      var sig = '';
+      var items = [];
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        var tEl = c.querySelector('.a104-card-t b');
+        var nEl = c.querySelector('.a104-card-n b');
+        if (!tEl || !nEl) continue;
+        var title = (tEl.textContent || '').replace(/\s+/g, ' ').trim();
+        var num = (nEl.textContent || '').replace(/\s+/g, ' ').trim();
+        items.push({ title: title, num: num, warn: c.classList.contains('is-warn') });
+        sig += title + '|' + num + '|' + (c.classList.contains('is-warn') ? '1' : '0') + ';';
+      }
+      if (!items.length || line.getAttribute('data-sig234') === sig) return;
+      line.setAttribute('data-sig234', sig);
+      var html = '';
+      for (var k = 0; k < items.length; k++) {
+        html += '<span class="k234' + (items[k].warn ? ' is-warn' : '') + '">' + items[k].title + ' <b>' + items[k].num + '</b></span>';
+      }
+      line.innerHTML = html;
+    } catch (e) {}
+  }
+
+  /* ---------- 3) 부팅 ---------- */
+  function boot() {
+    try {
+      if (isOps()) tick();
+      refreshRails();
+      refreshAdminKpi();
+      try {
+        if (!W.__ops234KpiObs) {
+          var hostK = D.getElementById('a104First');
+          if (hostK && W.MutationObserver) {
+            W.__ops234KpiObs = new MutationObserver(function () { setTimeout(refreshAdminKpi, 30); });
+            W.__ops234KpiObs.observe(hostK, { childList: true, subtree: true });
+          }
+        }
+      } catch (eK) {}
+      setTimeout(refreshRails, 500);
+      setTimeout(function () { if (isOps()) tick(); }, 900);
+      setTimeout(function () { if (isOps()) tick(); }, 1800);
+    } catch (e) {}
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  W.addEventListener('load', function () { setTimeout(boot, 200); });
+  try {
+    W.__ttokttokOps234 = { showEntry: showEntry, hideEntry: hideEntry, tick: tick, refreshRails: refreshRails, refreshAdminKpi: refreshAdminKpi };
+  } catch (e) {}
+})();
+
 </script>
 </body>
 </html>
