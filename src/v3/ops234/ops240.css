@@ -1,0 +1,15 @@
+/* ==========================================================================
+   똑똑쌤 v240 — ops.html · demo.html 풀프레임 미세 정렬
+   · 캔버스(=섹션 디바이더) #F2F4F6 · 1px 헤어라인 #ECEEF1 · 섹션 간격 8px
+   · relay v2.12 서버 코드와 토스 결제 설정은 건드리지 않는다(스타일 전용)
+   스코프: html.ops234 (ops.html · demo.html 공통)
+   ========================================================================== */
+html.ops234 {
+  --bg: #F2F4F6;
+  --v7-bg: #F2F4F6;
+  --canvas: #F2F4F6;
+  --line-soft: #ECEEF1;
+}
+html.ops234 body, html.ops234 .app { background: #F2F4F6; }
+html.ops234 #screen-admin .po237-sec,
+html.ops234 #screen-admin .staff239-sec { margin-top: 8px; }

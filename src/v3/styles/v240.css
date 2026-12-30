@@ -1,0 +1,374 @@
+/* ==========================================================================
+   똑똑쌤 v240 — 전 화면 풀프레임(edge-to-edge) 통일
+   대표님 결정("추천대로 하자."): 홈 · 찾기 · 마이 · 관리 · 설정 · 예약 내역 · ops 를
+   하나의 레이아웃 문법으로 통일한다.
+
+   · 공통 문법
+     - 섹션 = 좌우 풀폭 흰 밴드 (margin 0 · border-radius 0 · 좌우 border 없음 · box-shadow 없음)
+     - 섹션 사이 = 8px 연회색 띠 (#F2F4F6 = 캔버스 --bg)
+     - 섹션 내부 항목 구분 = 1px #ECEEF1 헤어라인, 좌우 20px 인셋
+     - 섹션 헤더는 흰 밴드 안쪽 맨 위(20px 인셋) — 문토 설정 화면 문법
+   · 포인트 예외 2곳만 유지
+     1) 홈 6분야 타일 버튼 (.cat225-tile · 1px #ECEEF1 · 반경 14 · 무그림자)
+     2) 마이 맨 위 다크 회원 카드 (.profile · #0F1F3D · 반경 20)
+   · 타이포/색 스케일은 v239 (문토급 슬림 스케일) 100% 유지
+   · 마이 하단: v227 에서 옮겨 온 중복 블록(#myMore227) · 도움이 필요하세요? 큰 버튼 2개 제거
+   ========================================================================== */
+
+/* ---------- 0) 캔버스 = 섹션 디바이더 색 (#F2F4F6) ---------- */
+:root {
+  --bg: #F2F4F6;
+  --app-bg: var(--bg);
+  --ff-gap240: 8px;
+  --ff-line240: #ECEEF1;
+}
+
+/* 상단바·홈 헤더 — 흰색(첫 밴드와 이어짐) */
+.topbar { background: #FFFFFF; }
+.home-head { background: #FFFFFF; }
+
+/* ---------- 1) 공통 풀프레임 밴드 ---------- */
+.ff240-band {
+  width: 100%;
+  margin: var(--ff-gap240) 0 0;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   2) 홈 (#/)
+   ========================================================================== */
+.screen[data-screen="home"] .home-head { padding: 8px 20px 8px; }
+
+/* 히어로 — 둥근 웜 카드 → 풀폭 흰 밴드 (padding 20px 20px 22px · 하단 8px 디바이더) */
+.screen[data-screen="home"] .hello.hello225.ff240-hero {
+  margin: 0 !important;
+  padding: 20px 20px 22px !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="home"] .hello.hello225 .coupon-chip224 {
+  background: var(--blue-bg);
+  border-color: var(--blue-line);
+}
+
+/* 분야 6타일 — 흰 밴드 · 타일만 포인트 예외(1px #ECEEF1 · 반경 14 · 무그림자) */
+.screen[data-screen="home"] .cat225.ff240-cats {
+  margin-top: var(--ff-gap240) !important;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="home"] .cat225.ff240-cats .sec-head { margin: 0 0 12px !important; }
+.screen[data-screen="home"] .cat225-grid { margin-top: 0 !important; gap: 8px !important; }
+.screen[data-screen="home"] .cat225-tile {
+  border: 1px solid var(--ff-line240) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+/* 사진 슬라이드(peek) — 풀폭 흰 밴드 (트랙은 20px 인셋 시작 · 우측 peek) */
+.screen[data-screen="home"] .peek225.ff240-peek {
+  margin-top: var(--ff-gap240) !important;
+  padding: 20px 0 22px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="home"] .peek225-card { border-color: var(--ff-line240); }
+
+/* 다음 방문(next-card) — 풀폭 흰 밴드 */
+.screen[data-screen="home"] .next-card.ff240-next {
+  display: block;
+  width: 100%;
+  margin: var(--ff-gap240) 0 0;
+  padding: 18px 20px;
+  text-align: left;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 가격 — 딥네이비(#0F1F3D) 풀폭 밴드 (반경 0 · 좌우 여백 0) */
+.screen[data-screen="home"] .home-price220.ff240-price {
+  margin-top: var(--ff-gap240) !important;
+  padding: 0;
+  background: #0F1F3D;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="home"] .home-price220.ff240-price .price-card {
+  margin: 0 !important;
+  padding: 22px 20px 22px !important;
+  background: #0F1F3D !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 게스트 로그인 스트립 — 풀폭 흰 밴드 한 줄 */
+.screen[data-screen="home"] .login-strip225.ff240-strip {
+  margin: var(--ff-gap240) 0 0;
+  padding: 6px 12px 6px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  min-height: 56px;
+}
+
+/* 하단 — 조용한 링크 + 고지 + 안내·사업자 정보 (풀폭 흰 밴드) */
+.screen[data-screen="home"] .ff240-foot { padding: 16px 20px 22px; border-bottom: 0; }
+.screen[data-screen="home"] .ff240-foot .quiet-links223 { margin-top: 0 !important; }
+.screen[data-screen="home"] .ff240-foot .home-legal-strip227 { margin-top: 14px !important; }
+.screen[data-screen="home"] .ff240-foot .legal { margin-top: 10px; padding-top: 10px; }
+.screen[data-screen="home"] .ff240-foot #homeLegal219 { border-top-color: var(--ff-line240) !important; }
+
+/* ==========================================================================
+   3) 찾기 (#/find)
+   ========================================================================== */
+.screen[data-screen="find"] .ff240-head { background: #FFFFFF; }
+.screen[data-screen="find"] .ff240-head .find-pad-search225 { padding: 6px 20px 4px; }
+.screen[data-screen="find"] .ff240-head .tabline225 { padding: 0 20px; border-bottom: 1px solid var(--ff-line240); }
+
+.screen[data-screen="find"] .ff240-findlist {
+  margin-top: var(--ff-gap240);
+  padding: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="find"] .ff240-findlist .af-row { margin: 14px 0 0; padding: 0 20px; }
+.screen[data-screen="find"] .ff240-findlist .find-tools225 { margin: 0; padding: 14px 20px 10px; }
+
+/* S0 정직 안내 — 밴드 안 블록(둥근 외곽 박스·좌우 여백 제거 · 내부 여백 20px 유지) */
+.screen[data-screen="find"] .find-honest225 {
+  margin: 0 !important;
+  padding: 4px 20px 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="find"] .find-example-head225 {
+  margin: 0 !important;
+  padding: 14px 20px 10px;
+  font-size: 12.5px !important;
+  color: var(--cap);
+}
+.screen[data-screen="find"] .ff240-findlist .flist223 { display: block; margin: 0; gap: 0; }
+.screen[data-screen="find"] .ff240-findlist .fcard223,
+.screen[data-screen="find"] .ff240-findlist .fcard225 {
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="find"] .ff240-findlist .fcard225 .fmain223 {
+  padding: 16px 4px 16px 20px !important;
+  gap: 12px !important;
+}
+.screen[data-screen="find"] .ff240-findlist .fcard225:not(.is-bookable) .fmain223 { padding: 16px 20px !important; }
+.screen[data-screen="find"] .ff240-findlist .fcard225 .fheart223 { margin-top: 10px !important; }
+.screen[data-screen="find"] .ff240-findlist .btn.line[data-act="more"] {
+  display: flex;
+  width: calc(100% - 40px);
+  margin: 12px 20px 16px;
+}
+.screen[data-screen="find"] .ff240-findlist #findSecondary .sec-head {
+  margin: 8px 0 0 !important;
+  padding: 20px 20px 0;
+  border-top: 1px solid var(--ff-line240);
+}
+.screen[data-screen="find"] .ff240-findlist #findSecondary .sec-head h3 { font-size: 16.5px !important; }
+.screen[data-screen="find"] .ff240-findlist .empty-state { margin: 0 !important; }
+
+.screen[data-screen="find"] .ff240-findfoot { padding: 14px 20px 16px; }
+.screen[data-screen="find"] .ff240-findfoot .find-notice225 { margin: 0 !important; color: var(--cap); }
+.screen[data-screen="find"] .ff240-findfoot .qlink225 { margin-top: 2px; }
+.screen[data-screen="find"] #findFootSpace216 { height: 12px; }
+
+/* ==========================================================================
+   4) 마이 (#/my)
+   ========================================================================== */
+/* 포인트 예외 — 맨 위 다크 회원 카드만 둥근 카드로 유지 */
+.screen[data-screen="my"] .profile {
+  margin: 12px 20px 0 !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="my"] .my-role239 { border-radius: 0; }
+
+/* 다음 방문 — 풀폭 흰 밴드 */
+.screen[data-screen="my"] .next-card.ff240-next {
+  margin: var(--ff-gap240) 0 0 !important;
+  padding: 18px 20px !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240) !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 그룹 밴드 (내 재활 · 설정 · 공지사항·약관·사업자 정보 · 도움말 · 선생님이신가요?) */
+.screen[data-screen="my"] .my-groups { margin-top: 12px; }
+.screen[data-screen="my"] .my-role239 + .my-groups,
+.screen[data-screen="my"] .ff240-next + .my-groups { margin-top: var(--ff-gap240); }
+.screen[data-screen="my"] .my-group.ff240-band {
+  margin: var(--ff-gap240) 0 0;
+  padding: 0 0 2px;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="my"] .my-groups > .my-group:first-child { margin-top: 0; }
+.screen[data-screen="my"] .my-group .menu-head.my-gh240 {
+  margin: 0 !important;
+  padding: 16px 20px 8px;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.35 !important;
+  color: #191F28 !important;
+}
+.screen[data-screen="my"] .my-group .menu-card {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="my"] .my-group .menu button,
+.screen[data-screen="my"] .my-group .menu a {
+  min-height: 52px !important;
+  padding: 10px 20px !important;
+  gap: 10px !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+.screen[data-screen="my"] .my-group .menu button:last-child,
+.screen[data-screen="my"] .my-group .menu a:last-child { border-bottom: 0 !important; }
+.screen[data-screen="my"] .my-group .menu button:active,
+.screen[data-screen="my"] .my-group .menu a:active { background: var(--gray-1); }
+
+/* 공지사항 · 약관 · 사업자 정보 — 접이식 그룹 밴드 */
+.screen[data-screen="my"] .my-group.my-group-more240 { padding: 0; }
+.screen[data-screen="my"] .my-more240 {
+  margin: 0 !important;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+.screen[data-screen="my"] .my-more240 > summary {
+  min-height: 58px;
+  margin: 0;
+  padding: 16px 20px !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.35 !important;
+  color: #191F28 !important;
+}
+.screen[data-screen="my"] .my-more240 > summary::after {
+  content: '펼치기 +';
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cap);
+}
+.screen[data-screen="my"] .my-more240[open] > summary::after { content: '접기'; }
+.screen[data-screen="my"] .my-more240[open] > summary { border-bottom: 1px solid var(--ff-line240); }
+.screen[data-screen="my"] .my-more240 .menu { margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
+.screen[data-screen="my"] .my-more240 .menu button { padding-left: 20px !important; padding-right: 20px !important; }
+
+/* 법정 고지 + 버전 — 마이는 여기서 깔끔하게 끝난다 */
+.screen[data-screen="my"] .my-legal240 { margin: 0; padding: 20px 20px 26px; }
+.screen[data-screen="my"] .my-legal240 .legal {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+}
+.screen[data-screen="my"] .my-legal240 .legal p {
+  margin: 0 0 5px;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  color: var(--cap) !important;
+}
+.screen[data-screen="my"] .my-ver240 {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--cap);
+}
+
+/* ==========================================================================
+   5) 설정 (#/settings) — 그룹 헤더를 흰 밴드 안쪽으로 (문토 설정 문법) + 8px 디바이더
+   ========================================================================== */
+.set-screen .set-group {
+  margin-top: var(--ff-gap240) !important;
+  padding: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 0;
+}
+.set-screen .set-group:first-of-type { margin-top: var(--ff-gap240) !important; }
+.set-screen .set-group .set-head {
+  margin: 0 !important;
+  padding: 16px 20px 10px !important;
+}
+.set-screen .set-band { border-top: 1px solid var(--ff-line240); border-bottom: 1px solid var(--ff-line240); }
+.set-screen .set-footer-legal { padding-top: 18px; }
+
+/* ==========================================================================
+   6) 관리 (#/records) — 이미 풀프레임, 간격만 8px 로 정렬
+   ========================================================================== */
+.screen[data-screen="records"] .topbar { background: #FFFFFF; }
+.screen[data-screen="records"] #manageSchedule .mcal-card,
+.screen[data-screen="records"] #manageSchedule .next-card,
+.screen[data-screen="records"] #manageSchedule .empty-card226,
+.screen[data-screen="records"] #manageSchedule .day-band { margin-bottom: 8px; }
+
+/* ==========================================================================
+   7) 320px 좁은 화면 방어
+   ========================================================================== */
+@media (max-width: 359px) {
+  .screen[data-screen="home"] .hello.hello225.ff240-hero { padding: 16px 16px 18px !important; }
+  .screen[data-screen="home"] .cat225.ff240-cats,
+  .ff240-band { padding-left: 16px; padding-right: 16px; }
+  .screen[data-screen="find"] .ff240-findlist .fcard225 .fmain223 { padding-left: 16px !important; }
+  .screen[data-screen="my"] .my-group .menu-head.my-gh240 { padding-left: 16px; padding-right: 16px; }
+  .screen[data-screen="my"] .my-group .menu button,
+  .screen[data-screen="my"] .my-group .menu a { padding-left: 16px !important; padding-right: 16px !important; }
+  .screen[data-screen="my"] .my-more240 > summary { padding-left: 16px !important; padding-right: 16px !important; }
+}

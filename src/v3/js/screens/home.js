@@ -88,11 +88,11 @@ export function html(ctx) {
   /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
-  <div class="login-strip225" id="homeKakaoBanner">
+  <div class="login-strip225 ff240-band ff240-strip" id="homeKakaoBanner">
     <span>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨 · 번호를 연결하면 예약 기록이 이어져요</span>
     <button class="btn line sm login-strip-btn225" type="button" data-act="kakaoLink">번호 연결하기</button>
   </div>` : `
-  <div class="login-strip225" id="homeLoginBanner">
+  <div class="login-strip225 ff240-band ff240-strip" id="homeLoginBanner">
     <span>상담·예약 기록을 남기려면 로그인이 필요해요</span>
     <button class="btn line sm login-strip-btn225" type="button" data-act="loginKakao">로그인</button>
   </div>`) : '';
@@ -115,8 +115,8 @@ export function html(ctx) {
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
-  <!-- v225 · 히어로 — 웜 오프화이트 라운드 카드(캡슐 칩 → 굵은 제목 → 2줄 설명 → 주 버튼 1개 → 신뢰 칩 2열 그리드) -->
-  <section class="hello hello223 hello224 hello225" aria-label="똑똑쌤 소개">
+  <!-- v225 · 히어로 — v240: 둥근 외곽 박스 제거 → 좌우 풀폭 흰 밴드(padding 20/20/22) · 하단 8px #F2F4F6 디바이더 -->
+  <section class="hello hello223 hello224 hello225 ff240-band ff240-hero" aria-label="똑똑쌤 소개">
     <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
@@ -129,16 +129,14 @@ export function html(ctx) {
 
   <!-- v230 — S0(승인 선생님 0명) 상태는 홈 화면에 배너로 두지 않는다: '선생님 선택하기'를 누를 때 시트로 안내한다(아래 pick 핸들러 · sheets.openS0Pick230) -->
 
-  <!-- v225 · 분야 6타일 — CONDS 6개(새 분류 창조 금지), 3×2 네이비 라인 아이콘 -->
-  <div class="pad">
-    <section class="cat225" id="homeCats225" role="group" aria-label="재활 분야 선택">
-      <div class="sec-head cat225-head"><div><h3>어떤 재활이 필요하세요?</h3><p>6가지 분야로 선생님을 찾아보세요</p></div><button class="sec-more" type="button" data-act="morecats">더보기${icon('chev-right', { size: 14, stroke: 2 })}</button></div>
-      <div class="cat225-grid">${catTiles}</div>
-    </section>
-  </div>
+  <!-- v225 · 분야 6타일 — v240: 풀폭 흰 밴드(헤더 20px 인셋) · 6개 타일 버튼만 포인트 예외(1px #ECEEF1 · 반경 14 · 무그림자) -->
+  <section class="cat225 ff240-band ff240-cats" id="homeCats225" role="group" aria-label="재활 분야 선택">
+    <div class="sec-head cat225-head"><div><h3>어떤 재활이 필요하세요?</h3><p>6가지 분야로 선생님을 찾아보세요</p></div><button class="sec-more" type="button" data-act="morecats">더보기${icon('chev-right', { size: 14, stroke: 2 })}</button></div>
+    <div class="cat225-grid">${catTiles}</div>
+  </section>
 
-  <!-- v225 · peek 캐러셀 — 카드 85.5% 폭 + 다음 카드 peek · 4:3 사진 · 우하단 1 / 3 배지 · 자동 전환 OFF -->
-  <section class="peek225" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 안내 슬라이드">
+  <!-- v225 · peek 캐러셀 — v240: 풀폭 흰 밴드 · 카드 85.5% 폭 + 다음 카드 peek · 4:3 사진 · 우하단 1 / 3 배지 · 자동 전환 OFF -->
+  <section class="peek225 ff240-band ff240-peek" id="heroCarousel" aria-roledescription="carousel" aria-label="똑똑쌤 안내 슬라이드">
     <div class="peek225-track" id="heroTrack" role="group" aria-label="안내 슬라이드 전체 보기">
       ${heroSlides.map((s, i) => `
       <div class="peek225-card${i === 0 ? ' is-first' : ''}" data-slide="${i + 1}" data-slide-go="${i + 1}">
@@ -158,16 +156,16 @@ export function html(ctx) {
     </div>
   </section>
 
-  ${hasNext ? `<button class="next-card" type="button" data-act="manage" style="display:block;width:calc(100% - 40px);text-align:left;margin:16px 20px 0">
+  ${hasNext ? `<button class="next-card ff240-band ff240-next" type="button" data-act="manage">
     <p class="eyebrow">다음 방문</p>
     <h3>${esc(ctx.dateLabelIso(r.dateIso))} ${esc(r.time)}<br>${esc(ctx.teacherSubject(nextP))} 방문해요</h3>
     <p style="margin-bottom:6px">${esc(nextPlan)} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 
-  <div class="pad">
-    <!-- v225 · 가격 — 딥네이비 카드(#0F1F3D) · 헤어라인 행 · benefit 줄 삭제(홈에서 '무료 평가'는 히어로 칩 + 이 첫 행 2회만) -->
-    <div class="sec home-price220" id="homePrice220">
+  <div class="pad" style="padding:0">
+    <!-- v225 · 가격 — v240: 딥네이비(#0F1F3D) 풀폭 밴드(반경 0 · 좌우 여백 0) · 헤어라인 행 -->
+    <section class="sec home-price220 ff240-band ff240-price" id="homePrice220">
       <div class="price-card">
         <h3>가격은 이게 전부예요</h3>
         <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
@@ -197,31 +195,33 @@ export function html(ctx) {
           </div>
         </details>
       </div>
-    </div>
+    </section>
 
     ${loginBanner}
 
-    <!-- v225 · 조용한 텍스트 링크 2개 — 상담으로 먼저 문의하기(#/consult) · 선생님 지원하기(지원 시트) -->
-    <div class="quiet-links223" id="homeQuietLinks223">
-      <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 신청하기</button>
-      <span class="qsep223" aria-hidden="true"></span>
-      <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
-    </div>
+    <!-- v240 · 하단 풀폭 흰 밴드 — 조용한 텍스트 링크 2개 + 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' -->
+    <section class="ff240-band ff240-foot" id="homeFoot240">
+      <div class="quiet-links223" id="homeQuietLinks223">
+        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 신청하기</button>
+        <span class="qsep223" aria-hidden="true"></span>
+        <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
+      </div>
 
-    <!-- v227 — 홈 최하단: 아주 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +'(전자상거래법·토스 심사 요건은 details 안에 유지) -->
-    <div class="home-legal-strip227" id="homeLegalStrip227">
-      <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
-      <details class="legal-more219 home-legal-more227" id="homeLegal219">
-        <summary>안내·사업자 정보</summary>
-        <div class="legal">
-        <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담팀 대화방에서 남겨 주세요.</p>
-        <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
-        <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-        <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
-        <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-        </div>
-      </details>
-    </div>
+      <!-- v227 — 홈 최하단: 아주 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +'(전자상거래법·토스 심사 요건은 details 안에 유지) -->
+      <div class="home-legal-strip227" id="homeLegalStrip227">
+        <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
+        <details class="legal-more219 home-legal-more227" id="homeLegal219">
+          <summary>안내·사업자 정보</summary>
+          <div class="legal">
+          <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담팀 대화방에서 남겨 주세요.</p>
+          <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
+          <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
+          <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
+          <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
+          </div>
+        </details>
+      </div>
+    </section>
   </div>`;
 }
 
@@ -325,10 +325,8 @@ function setupHeroCarousel(el, ctx) {
     if (Date.now() < lockUntil || Date.now() - swipedAt < 350) return;
     const to = Number(c.dataset.slideGo);
     if (to === 1) {
-      /* v227 — '더 알아보기'는 마이 맨 아래로 이동: 마이에서 더 알아보기를 열고 '이렇게 시작해요'로 이동한다 */
-      ctx.state._myMoreOpen227 = 'more';
-      ctx.state._myMoreScroll227 = 1;
-      ctx.go('my', { anchor: 'homeSteps220' });
+      /* v240 — 마이 하단 '더 알아보기' 제거에 따라 1번 슬라이드(진행 순서)는 '이용 안내' 시트로 연결 */
+      if (ctx.sheets && typeof ctx.sheets.openGuide === 'function') ctx.sheets.openGuide(ctx);
     } else {
       ctx.state.find = { ...ctx.state.find, cond: '근골격계·수술 후', q: '', favOnly: false, showAll: false };
       ctx.go('find');

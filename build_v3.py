@@ -41,7 +41,7 @@ MODULES = [
     "js/screens/chat.js",
     "js/app.js",
 ]
-CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css", "styles/v234.css", "styles/v238.css", "styles/v239.css"]
+CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css", "styles/v234.css", "styles/v238.css", "styles/v239.css", "styles/v240.css"]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\s\S]*?)\s+from\s+['\"]([^'\"]+)['\"];?\s*$", re.M)
 EXPORT_DECL_RE = re.compile(r"^export\s+(async\s+function|function|const|let|var|class)\s+([A-Za-z0-9_$]+)", re.M)
@@ -166,13 +166,15 @@ def build_ops() -> str:
     js237 = (OPS234 / "ops237.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     css239 = (OPS234 / "ops239.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
     js239 = (OPS234 / "ops239.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    css240 = (OPS234 / "ops240.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
     nl = chr(10)
     inject = (nl + '<style id="v234OpsCss">' + nl + css234 + nl + '</style>' + nl
               + '<script id="v234OpsJs">' + nl + js234 + nl + '</script>' + nl
               + '<style id="v238OpsCss">' + nl + css237 + nl + '</style>' + nl
               + '<script id="v238OpsJs">' + nl + js237 + nl + '</script>' + nl
               + '<style id="v239OpsCss">' + nl + css239 + nl + '</style>' + nl
-              + '<script id="v239OpsJs">' + nl + js239 + nl + '</script>' + nl)
+              + '<script id="v239OpsJs">' + nl + js239 + nl + '</script>' + nl
+              + '<style id="v240OpsCss">' + nl + css240 + nl + '</style>' + nl)
     tail = out.rfind("</body>")
     if tail == -1:
         raise SystemExit("[build_v3] ops 템플릿에 </body> 가 없습니다.")

@@ -10,8 +10,8 @@ export const title = '설정 — 똑똑쌤';
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v239';
-  } catch (_) { return 'v239'; }
+    return (m && m.getAttribute('content')) || 'v240';
+  } catch (_) { return 'v240'; }
 };
 
 const CHEV = `<span class="chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span>`;

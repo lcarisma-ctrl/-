@@ -308,26 +308,31 @@ export function html(ctx) {
     <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${filterBtn}
   </div>
-  <div class="pad find-pad-search225" style="padding-top:4px">
-    <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
-      <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
-      <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
-    </label>
-    ${suggestHtml}
+  <div class="ff240-head" id="findHead240">
+    <div class="pad find-pad-search225" style="padding-top:4px">
+      <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
+        <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
+        <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
+      </label>
+      ${suggestHtml}
+    </div>
+    <nav class="tabline225" id="findTabs225" role="group" aria-label="전문 분야 선택">${condTabs}</nav>
   </div>
-  <nav class="tabline225" id="findTabs225" role="group" aria-label="전문 분야 선택">${condTabs}</nav>
-  <div class="pad find-pad-list225">
+  <!-- v240 풀프레임 — 목록 전체가 한 장의 풀폭 흰 밴드(반경 0 · 8px #F2F4F6 디바이더 · 안쪽 1px #ECEEF1 헤어라인) -->
+  <div class="ff240-band ff240-findlist" id="findListBand240">
     ${activeFilterChips ? `<div class="af-row" id="findActiveFilters" aria-label="적용된 필터">${activeFilterChips}</div>` : ''}
     <div class="find-tools225">
       <p class="find-count225" id="findCount">${R.countHTML}</p>
       <button class="sort-btn" type="button" data-act="reset" id="findReset"${R.showReset ? '' : ' hidden'}>초기화</button>
     </div>
     <div id="findResults">${listHTML}</div>
-    <p class="notice find-notice225" style="margin-top:10px">${noticeTxt}</p>
+  </div>
+  <div class="ff240-band ff240-findfoot" id="findFootBand240">
+    <p class="notice find-notice225">${noticeTxt}</p>
     ${showRecruit ? `<button class="qlink225" type="button" data-act="teacherApply" id="findRecruit225" aria-label="이 지역에서 활동할 선생님 지원하기">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>` : ''}
-    <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
-    <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>
-  </div>`;
+  </div>
+  <!-- v216 — 하단 안내문이 탭바에 잘리지 않게 마지막 여백을 더 둔다 -->
+  <div class="find-foot-space216" id="findFootSpace216" aria-hidden="true"></div>`;
 }
 
 /* v207 — 최근 검색어 정제: 태그 기호·제어문자 제거, 공백 정리, 길이 24자 제한 */

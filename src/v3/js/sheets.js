@@ -681,12 +681,20 @@ export function openTools(ctx) {
   const t = ctx.state.tools;
   const recent = [t.fall ? `낙상 위험 ${t.fall}` : '', t.chair ? `의자 일어나기 ${t.chair}` : ''].filter(Boolean).join(' · ');
   const hist = (t.history || []).slice(0, 8).map((h) => `<div class="row"><span class="k">${h.label}</span><span class="v">${h.value}</span></div>`).join('');
+  /* v240 — 마이 하단 '더 알아보기'(#myMore227)가 걷어내지면서 1분 자가 측정 두 가지 진입을 이 시트로 옮겼다 */
   openSheet('자가 측정 기록',
     (recent ? `<div class="card rows"><div class="row"><span class="k">최근 측정</span><span class="v">${recent}</span></div></div>`
-      : '<p class="sheet-lead">아직 측정 기록이 없어요. 홈에서 1분 자가 측정을 해보세요.</p>')
+      : '<p class="sheet-lead">아직 측정 기록이 없어요. 1분 자가 측정으로 지금 상태를 숫자로 확인해 보세요.</p>')
     + (hist ? `<p class="menu-head" style="margin:18px 4px 10px">측정 기록</p><div class="card rows">${hist}</div>` : '')
-    + '<button class="btn soft" type="button" id="goTools">홈에서 측정하기</button>');
-  bodyEl.querySelector('#goTools').addEventListener('click', () => { closeSheet(); ctx.go('home'); });
+    + '<p class="menu-head" id="toolsSelfHead240" style="margin:18px 4px 10px">1분 자가 측정</p>'
+    + '<div class="tool-grid" id="toolsSelfGrid240">'
+    + `<button class="tool a" type="button" data-tool240="fall" id="toolFall240"><span class="ic">${icon('activity', { size: 22, stroke: 2 })}</span><b>낙상 위험<br>체크</b><span>5개 질문으로 위험도를 확인해요</span><span class="go">시작하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span></button>`
+    + `<button class="tool b" type="button" data-tool240="chair" id="toolChair240"><span class="ic">${icon('timer', { size: 22, stroke: 2 })}</span><b>30초 의자<br>일어나기</b><span>일어나는 횟수를 직접 세요</span><span class="go">측정하기 ${icon('chev-right', { size: 14, stroke: 2.2 })}</span></button>`
+    + '</div>'
+    + '<p class="sl-safety" id="toolsSafety240" style="margin-top:10px">통증·<wbr>어지러움·<wbr>호흡곤란이 있으면 바로 멈추고, 응급 시 <a class="tel-link" href="tel:119">119</a>에 연락하세요.</p>');
+  bodyEl.querySelectorAll('[data-tool240]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.tool240 === 'fall') openFallCheck(ctx); else openChairCheck(ctx);
+  }));
 }
 
 /* ---------- 예약 내역 (실제 저장된 예약 + 영수증·환불·일정 변경·다시 예약) ---------- */
