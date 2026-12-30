@@ -246,6 +246,9 @@ export function mount(el, ctx, id) {
     ctx.state.consult.teacherId = p.id;
     ctx.state.consult.planId = '';
     ctx.state._consultKeepTeacher = true;
+    /* v241 — 홈 CTA 와 동일하게 상담 폼을 펼친 채 연다(접힌 채 열리던 불일치 해소) */
+    ctx.state.consult._formOpen211 = true;
+    ctx.state._consultKeepForm = true;
     ctx.go('consult', { push: true });
   };
   const startWithTeacher = () => {

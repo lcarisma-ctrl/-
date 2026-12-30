@@ -384,10 +384,10 @@ function scheduleHtml(ctx) {
   /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 결제 시 40분 무료 평가 쿠폰'}</p>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 무료 평가'}</p>
       ${supplySt === SUPPLY_STATE.S0
-    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 결제 시 40분 무료 평가 쿠폰이 적용돼요</h3>
-      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+    ? `<h3>아직 방문 일정이 없어요</h3>
+      <p>선생님이 합류하면 첫 방문 평가 40분이 무료예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
       <button class="btn" type="button" data-act="notify">합류 소식 받기</button>
       <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
     : (supplySt === SUPPLY_STATE.S1
@@ -429,7 +429,9 @@ function scheduleHtml(ctx) {
     + (fRows.length
       ? `<div class="ff-list" id="manageBkList238">${fRows.map(bkRow).join('')}</div>`
       : `<div class="empty-state" id="manageBkFilterEmpty238"><span class="es-ic" aria-hidden="true">${icon('calendar', { size: 22, stroke: 2 })}</span><h3>${fMeta[0]} 내역이 없어요</h3><p>다른 상태를 눌러 보거나 전체 내역을 확인해 보세요.</p><button class="es-link" type="button" data-bkchip="all">전체 내역 보기</button></div>`);
-  const upRows = up.map(bkRow).join('');
+  /* v241 — '다음 방문' 카드와 같은 방문이 '다가오는 방문' 목록에 또 나오지 않게 next 를 제외한다 */
+  const upRest = up.filter((b) => !next || b.id !== next.id);
+  const upRows = upRest.map(bkRow).join('');
   const pastRows = past.map(bkRow).join('');
   /* v177 — 상단 월간 달력: 방문 있는 날 상태 점 · 공휴일 라벨(차단하지 않음) · 날짜 클릭 시 그날 일정 필터 카드 */
   const todayIso = store.isoToday();
@@ -479,7 +481,7 @@ function scheduleHtml(ctx) {
     ${chipRow}
     ${bkFilter !== 'all' ? filteredView : `${calCard}
     ${calSel ? dayCard : `${nextCard}${emptyCard}
-    ${up.length ? `<div class="sec-head ff-sec-head"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div><div class="ff-list" id="manageUpList238">${upRows}</div>` : ''}
+    ${upRest.length ? `<div class="sec-head ff-sec-head"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div><div class="ff-list" id="manageUpList238">${upRows}</div>` : ''}
     ${past.length ? `<div class="sec" id="managePast"><div class="sec-head ff-sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div><div class="ff-list" id="managePastList238">${pastRows}</div>
     </div>` : ''}`}`}
   </div>`;

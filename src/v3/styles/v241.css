@@ -1,0 +1,326 @@
+/* ==========================================================================
+   똑똑쌤 v241 — v240 풀프레임 문법을 하위 화면까지 확장 + 수석 5인 감사 17건 마감
+   · 대상: 상세(detail) · 상담/채팅(consult) · 예약(booking) · 완료(done) · 관리>기록(records logs)
+   · 공통 문법(v240 과 동일): 좌우 풀폭 흰 밴드(반경 0 · 그림자 0) · 밴드 사이 8px #F2F4F6 디바이더
+     · 밴드 안쪽 좌우 20px · 항목 구분 1px #ECEEF1 헤어라인
+   · P1-1: .rows .row 좌우 패딩 0 → 카드(.card.rows) 좌우 19px 인셋 복원
+   ========================================================================== */
+
+/* ---------- 0) 공통 토큰(이미 v240.css 에서 정의) ---------- */
+:root {
+  --ff-gap240: 8px;
+  --ff-line240: #ECEEF1;
+}
+
+/* ---------- 1) P1-1 · .rows .row 좌우 패딩 0 복원 ----------
+   v218.css 가 .rows .row { padding: var(--sp-3) 0 } 로 좌우 패딩을 0으로 만든 뒤
+   .card 에 패딩이 없어 글자가 카드 테두리에 붙었다(정책·약관·사업자·이용안내·긴급안내·
+   자가측정·보호자리포트 시트, 상세 '방문 안내', 완료 요약). 카드에 좌우 19px 인셋을 준다.
+   (인라인 padding 을 가진 records 내부 카드는 인라인 우선이라 영향 없음) */
+.card.rows { padding-left: 19px; padding-right: 19px; }
+.sheet-body .card.rows { padding-left: 19px; padding-right: 19px; }
+.sheet-body .rows .row .k { width: 84px; }
+.sheet-body .rows .row { padding: 12px 0; }
+
+/* ---------- 2) 상세 (detail) 풀프레임 ---------- */
+.screen[data-screen="detail"] .topbar { background: #FFFFFF; }
+.screen[data-screen="detail"] .detail-head214.detail-head225.detail-head233 {
+  margin: 0 !important;
+  padding: 24px 20px 22px;
+  background: #FFFFFF;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] .detail-example-note225 {
+  margin: 8px 0 0 !important;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--cap);
+}
+.screen[data-screen="detail"] .avail-box214 {
+  margin: 8px 0 0 !important;
+  padding: 4px 20px;
+  background: #FFFFFF;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] .avail-box214 .ab-row + .ab-row { border-top-color: var(--ff-line240); }
+
+.screen[data-screen="detail"] .pad { padding: 0; }
+.screen[data-screen="detail"] .sec {
+  margin: 8px 0 0 !important;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="detail"] .sec-head { margin: 0 0 12px !important; }
+
+/* 상세 내부 카드류 → 밴드 안 평면 헤어라인 목록 */
+.screen[data-screen="detail"] .card,
+.screen[data-screen="detail"] .trust-card233,
+.screen[data-screen="detail"] .fit-list231,
+.screen[data-screen="detail"] .stat-line214,
+.screen[data-screen="detail"] .why-review,
+.screen[data-screen="detail"] .rec-card226 {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] #detailCoupon222 {
+  margin: 0 0 2px !important;
+  padding: 11px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+}
+.screen[data-screen="detail"] .detail-benefits233 .stat-line214 > span + span,
+.screen[data-screen="detail"] .fit-list231 li + li,
+.screen[data-screen="detail"] .trust-card233 .cred { border-color: var(--ff-line240) !important; }
+.screen[data-screen="detail"] .trust-card233 .cred:last-child { border-bottom: 0; }
+.screen[data-screen="detail"] .detail-records226 .card { padding: 0; }
+
+/* 접이식 안내(회복 가이드·기록으로 이어져요·언제 예약할 수 있나요) — 헤어라인 행 */
+.screen[data-screen="detail"] .why-review { border-top: 1px solid var(--ff-line240) !important; border-bottom: 1px solid var(--ff-line240) !important; }
+.screen[data-screen="detail"] .why-review summary { min-height: 52px; }
+.screen[data-screen="detail"] .detail-benefits233 .why-review { margin-top: 2px !important; }
+.screen[data-screen="detail"] .detail-consult222 { margin-top: 14px; }
+.screen[data-screen="detail"] .pad > p.notice { margin: 0 !important; padding: 16px 20px 26px; }
+
+/* ---------- 3) 상담·채팅 (consult) 풀프레임 ---------- */
+.screen[data-screen="consult"] .topbar { background: #FFFFFF; }
+.screen[data-screen="consult"] .chat-tab226 { padding: 0; }
+.screen[data-screen="consult"] .chat-status226 {
+  margin: 0;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.screen[data-screen="consult"] .chat-tab226 .chatlist226 {
+  margin: 8px 0 0;
+  gap: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="consult"] .chatrow226,
+.screen[data-screen="consult"] .chatlist226--teacher .chat-open-card {
+  margin: 0;
+  width: 100%;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+.screen[data-screen="consult"] .chatlist226 > :last-child { border-bottom: 0; }
+.screen[data-screen="consult"] .chatsec226 {
+  margin: 8px 0 0;
+  padding: 14px 20px 6px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+}
+.screen[data-screen="consult"] .chat-empty226 {
+  margin: 0;
+  padding: 2px 20px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  color: var(--cap);
+  font-size: 13.5px;
+}
+.screen[data-screen="consult"] .chatsec226 + .chatlist226--teacher {
+  margin-top: 0;
+  border-top: 0;
+}
+.screen[data-screen="consult"] .chat-tab226 #faq { margin: 8px 0 0 !important; padding: 0; }
+.screen[data-screen="consult"] .faq-all214 {
+  margin: 0;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .faq-all214 > summary { padding: 16px 20px; }
+.screen[data-screen="consult"] .faq-all214 > *:not(summary) { margin-left: 20px; margin-right: 20px; }
+.screen[data-screen="consult"] .chatlist226--ai227 { margin-top: 8px !important; }
+
+/* 상담팀·AI 대화방 */
+.screen[data-screen="consult"] .chatroom226 { padding-bottom: 8px; }
+.screen[data-screen="consult"] .cr-bubble226 { box-shadow: none; border-color: var(--ff-line240); }
+.screen[data-screen="consult"] .chatroom226 #inquiry {
+  margin: 8px 0 0;
+  padding: 20px 20px 24px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="consult"] .inq-open211 {
+  margin: 0 0 12px;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .inq-done {
+  padding: 22px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .airoom227 .chat-notice {
+  margin: 0;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="consult"] .ai-team227 {
+  margin: 14px 20px 0;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+
+/* ---------- 4) 예약 (booking) 풀프레임 ---------- */
+.screen[data-screen="booking"] .topbar { background: #FFFFFF; }
+.screen[data-screen="booking"] .pad { padding: 0 0 180px; }
+.screen[data-screen="booking"] .psteps {
+  margin: 0;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="booking"] .book-card,
+.screen[data-screen="booking"] .consult-turn214 {
+  margin: 8px 0 0 !important;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="booking"] .book-card.is-cal { padding: 20px 10px 16px; }
+.screen[data-screen="booking"] .book-card.is-cal > h3,
+.screen[data-screen="booking"] .book-card.is-cal > .hint { padding-left: 10px; padding-right: 10px; }
+.screen[data-screen="booking"] .receipt-card233 .card.rows { padding-left: 0; padding-right: 0; border: 0; }
+.screen[data-screen="booking"] .receipt233-done { padding: 0; }
+
+/* ---------- 5) 완료 (done) 풀프레임 ---------- */
+.screen[data-screen="done"] .done-wrap {
+  padding: 28px 20px 30px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="done"] .done-card.receipt233-done {
+  margin: 0 0 14px;
+  padding: 0 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+.screen[data-screen="done"] .done-card .row + .row { border-top: 0; }
+
+/* ---------- 6) 관리 > 기록 탭 (records logs) 풀프레임 ---------- */
+.screen[data-screen="records"] #manageLogsPane { background: transparent; }
+.screen[data-screen="records"] #manageLogsPane .rec-hero {
+  margin: 8px 0 0 !important;
+  padding: 24px 20px 26px;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="records"] #manageLogsPane .pad { padding: 0 !important; }
+.screen[data-screen="records"] #manageLogsPane .sec { margin: 0 !important; padding: 0; }
+.screen[data-screen="records"] #manageLogsPane .sec-head {
+  margin: 8px 0 0 !important;
+  padding: 18px 20px 8px !important;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .card,
+.screen[data-screen="records"] #manageLogsPane .empty-state,
+.screen[data-screen="records"] #manageLogsPane .rec-empty,
+.screen[data-screen="records"] #manageLogsPane .rec-guide-details {
+  margin: 8px 0 0 !important;
+  width: auto;
+  max-width: none;
+  padding: 18px 20px !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240) !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="records"] #manageLogsPane .card.rows { padding-left: 20px !important; padding-right: 20px !important; }
+.screen[data-screen="records"] #manageLogsPane #recBody > div:not(.card):not(.empty-state):not(.sec) {
+  margin: 8px 0 0 !important;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .safety-note {
+  margin: 8px 0 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+.screen[data-screen="records"] #manageLogsPane .metric-row {
+  gap: 0;
+  margin: 8px 0 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .metric {
+  padding: 16px 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="records"] #manageLogsPane .metric + .metric { border-left: 1px solid var(--ff-line240); }
+.screen[data-screen="records"] #manageLogsPane .sec > .sl-safety,
+.screen[data-screen="records"] #manageLogsPane .sec > .notice { margin: 12px 0 0; padding: 0 20px; }
+.screen[data-screen="records"] #manageLogsPane .rec-sample { border-radius: 0; }
+/* v241 — 로그 페인의 .pad 좌우 패딩을 0으로 걷어냈으므로 v238 .ff-list 의 -20px 확장 여백을 0으로 되돌린다(390 넘침 0) */
+.screen[data-screen="records"] #manageLogsPane .ff-list { margin-left: 0 !important; margin-right: 0 !important; }

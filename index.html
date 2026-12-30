@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v240">
+  <meta name="app-version" content="v241">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -1657,7 +1657,7 @@ html[data-font-scale="lg"] .consult-hero211 .btn{min-height:56px}
 /* v211 — 상담 문의 폼으로 이동할 때 고정 상단바(60px) 아래에 오도록 */
 .screen[data-screen="consult"] #inqFormWrap,
 .screen[data-screen="consult"] #inquiry,
-.screen[data-screen="consult"] #faq{scroll-margin-top:70px}
+.screen[data-screen="consult"] #faq{scroll-margin-top:86px}
 
 /* v212 — 찾기 이름 기본(md·sm)에서도 2줄 허용(잘림 방지) · 분야(meta)는 기본 1줄 유지·lg만 2줄 · 마이 하단 탭바 가림 해소 · 유효기간 날짜 분리 */
 .tcard209 .tname209{white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -5725,6 +5725,333 @@ body { letter-spacing: -0.02em; }
   .screen[data-screen="my"] .my-group .menu a { padding-left: 16px !important; padding-right: 16px !important; }
   .screen[data-screen="my"] .my-more240 > summary { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* ==========================================================================
+   똑똑쌤 v241 — v240 풀프레임 문법을 하위 화면까지 확장 + 수석 5인 감사 17건 마감
+   · 대상: 상세(detail) · 상담/채팅(consult) · 예약(booking) · 완료(done) · 관리>기록(records logs)
+   · 공통 문법(v240 과 동일): 좌우 풀폭 흰 밴드(반경 0 · 그림자 0) · 밴드 사이 8px #F2F4F6 디바이더
+     · 밴드 안쪽 좌우 20px · 항목 구분 1px #ECEEF1 헤어라인
+   · P1-1: .rows .row 좌우 패딩 0 → 카드(.card.rows) 좌우 19px 인셋 복원
+   ========================================================================== */
+
+/* ---------- 0) 공통 토큰(이미 v240.css 에서 정의) ---------- */
+:root {
+  --ff-gap240: 8px;
+  --ff-line240: #ECEEF1;
+}
+
+/* ---------- 1) P1-1 · .rows .row 좌우 패딩 0 복원 ----------
+   v218.css 가 .rows .row { padding: var(--sp-3) 0 } 로 좌우 패딩을 0으로 만든 뒤
+   .card 에 패딩이 없어 글자가 카드 테두리에 붙었다(정책·약관·사업자·이용안내·긴급안내·
+   자가측정·보호자리포트 시트, 상세 '방문 안내', 완료 요약). 카드에 좌우 19px 인셋을 준다.
+   (인라인 padding 을 가진 records 내부 카드는 인라인 우선이라 영향 없음) */
+.card.rows { padding-left: 19px; padding-right: 19px; }
+.sheet-body .card.rows { padding-left: 19px; padding-right: 19px; }
+.sheet-body .rows .row .k { width: 84px; }
+.sheet-body .rows .row { padding: 12px 0; }
+
+/* ---------- 2) 상세 (detail) 풀프레임 ---------- */
+.screen[data-screen="detail"] .topbar { background: #FFFFFF; }
+.screen[data-screen="detail"] .detail-head214.detail-head225.detail-head233 {
+  margin: 0 !important;
+  padding: 24px 20px 22px;
+  background: #FFFFFF;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] .detail-example-note225 {
+  margin: 8px 0 0 !important;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--cap);
+}
+.screen[data-screen="detail"] .avail-box214 {
+  margin: 8px 0 0 !important;
+  padding: 4px 20px;
+  background: #FFFFFF;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] .avail-box214 .ab-row + .ab-row { border-top-color: var(--ff-line240); }
+
+.screen[data-screen="detail"] .pad { padding: 0; }
+.screen[data-screen="detail"] .sec {
+  margin: 8px 0 0 !important;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="detail"] .sec-head { margin: 0 0 12px !important; }
+
+/* 상세 내부 카드류 → 밴드 안 평면 헤어라인 목록 */
+.screen[data-screen="detail"] .card,
+.screen[data-screen="detail"] .trust-card233,
+.screen[data-screen="detail"] .fit-list231,
+.screen[data-screen="detail"] .stat-line214,
+.screen[data-screen="detail"] .why-review,
+.screen[data-screen="detail"] .rec-card226 {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="detail"] #detailCoupon222 {
+  margin: 0 0 2px !important;
+  padding: 11px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+}
+.screen[data-screen="detail"] .detail-benefits233 .stat-line214 > span + span,
+.screen[data-screen="detail"] .fit-list231 li + li,
+.screen[data-screen="detail"] .trust-card233 .cred { border-color: var(--ff-line240) !important; }
+.screen[data-screen="detail"] .trust-card233 .cred:last-child { border-bottom: 0; }
+.screen[data-screen="detail"] .detail-records226 .card { padding: 0; }
+
+/* 접이식 안내(회복 가이드·기록으로 이어져요·언제 예약할 수 있나요) — 헤어라인 행 */
+.screen[data-screen="detail"] .why-review { border-top: 1px solid var(--ff-line240) !important; border-bottom: 1px solid var(--ff-line240) !important; }
+.screen[data-screen="detail"] .why-review summary { min-height: 52px; }
+.screen[data-screen="detail"] .detail-benefits233 .why-review { margin-top: 2px !important; }
+.screen[data-screen="detail"] .detail-consult222 { margin-top: 14px; }
+.screen[data-screen="detail"] .pad > p.notice { margin: 0 !important; padding: 16px 20px 26px; }
+
+/* ---------- 3) 상담·채팅 (consult) 풀프레임 ---------- */
+.screen[data-screen="consult"] .topbar { background: #FFFFFF; }
+.screen[data-screen="consult"] .chat-tab226 { padding: 0; }
+.screen[data-screen="consult"] .chat-status226 {
+  margin: 0;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.screen[data-screen="consult"] .chat-tab226 .chatlist226 {
+  margin: 8px 0 0;
+  gap: 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="consult"] .chatrow226,
+.screen[data-screen="consult"] .chatlist226--teacher .chat-open-card {
+  margin: 0;
+  width: 100%;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+.screen[data-screen="consult"] .chatlist226 > :last-child { border-bottom: 0; }
+.screen[data-screen="consult"] .chatsec226 {
+  margin: 8px 0 0;
+  padding: 14px 20px 6px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+}
+.screen[data-screen="consult"] .chat-empty226 {
+  margin: 0;
+  padding: 2px 20px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  color: var(--cap);
+  font-size: 13.5px;
+}
+.screen[data-screen="consult"] .chatsec226 + .chatlist226--teacher {
+  margin-top: 0;
+  border-top: 0;
+}
+.screen[data-screen="consult"] .chat-tab226 #faq { margin: 8px 0 0 !important; padding: 0; }
+.screen[data-screen="consult"] .faq-all214 {
+  margin: 0;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .faq-all214 > summary { padding: 16px 20px; }
+.screen[data-screen="consult"] .faq-all214 > *:not(summary) { margin-left: 20px; margin-right: 20px; }
+.screen[data-screen="consult"] .chatlist226--ai227 { margin-top: 8px !important; }
+
+/* 상담팀·AI 대화방 */
+.screen[data-screen="consult"] .chatroom226 { padding-bottom: 8px; }
+.screen[data-screen="consult"] .cr-bubble226 { box-shadow: none; border-color: var(--ff-line240); }
+.screen[data-screen="consult"] .chatroom226 #inquiry {
+  margin: 8px 0 0;
+  padding: 20px 20px 24px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="consult"] .inq-open211 {
+  margin: 0 0 12px;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .inq-done {
+  padding: 22px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .airoom227 .chat-notice {
+  margin: 0;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+.screen[data-screen="consult"] .ai-team227 {
+  margin: 14px 20px 0;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0;
+}
+
+/* ---------- 4) 예약 (booking) 풀프레임 ---------- */
+.screen[data-screen="booking"] .topbar { background: #FFFFFF; }
+.screen[data-screen="booking"] .pad { padding: 0 0 180px; }
+.screen[data-screen="booking"] .psteps {
+  margin: 0;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="booking"] .book-card,
+.screen[data-screen="booking"] .consult-turn214 {
+  margin: 8px 0 0 !important;
+  padding: 20px 20px 22px;
+  background: #FFFFFF;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="booking"] .book-card.is-cal { padding: 20px 10px 16px; }
+.screen[data-screen="booking"] .book-card.is-cal > h3,
+.screen[data-screen="booking"] .book-card.is-cal > .hint { padding-left: 10px; padding-right: 10px; }
+.screen[data-screen="booking"] .receipt-card233 .card.rows { padding-left: 0; padding-right: 0; border: 0; }
+.screen[data-screen="booking"] .receipt233-done { padding: 0; }
+
+/* ---------- 5) 완료 (done) 풀프레임 ---------- */
+.screen[data-screen="done"] .done-wrap {
+  padding: 28px 20px 30px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="done"] .done-card.receipt233-done {
+  margin: 0 0 14px;
+  padding: 0 !important;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+.screen[data-screen="done"] .done-card .row + .row { border-top: 0; }
+
+/* ---------- 6) 관리 > 기록 탭 (records logs) 풀프레임 ---------- */
+.screen[data-screen="records"] #manageLogsPane { background: transparent; }
+.screen[data-screen="records"] #manageLogsPane .rec-hero {
+  margin: 8px 0 0 !important;
+  padding: 24px 20px 26px;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="records"] #manageLogsPane .pad { padding: 0 !important; }
+.screen[data-screen="records"] #manageLogsPane .sec { margin: 0 !important; padding: 0; }
+.screen[data-screen="records"] #manageLogsPane .sec-head {
+  margin: 8px 0 0 !important;
+  padding: 18px 20px 8px !important;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .card,
+.screen[data-screen="records"] #manageLogsPane .empty-state,
+.screen[data-screen="records"] #manageLogsPane .rec-empty,
+.screen[data-screen="records"] #manageLogsPane .rec-guide-details {
+  margin: 8px 0 0 !important;
+  width: auto;
+  max-width: none;
+  padding: 18px 20px !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ff-line240) !important;
+  border-bottom: 1px solid var(--ff-line240) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.screen[data-screen="records"] #manageLogsPane .card.rows { padding-left: 20px !important; padding-right: 20px !important; }
+.screen[data-screen="records"] #manageLogsPane #recBody > div:not(.card):not(.empty-state):not(.sec) {
+  margin: 8px 0 0 !important;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .safety-note {
+  margin: 8px 0 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+.screen[data-screen="records"] #manageLogsPane .metric-row {
+  gap: 0;
+  margin: 8px 0 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240);
+  border-bottom: 1px solid var(--ff-line240);
+}
+.screen[data-screen="records"] #manageLogsPane .metric {
+  padding: 16px 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.screen[data-screen="records"] #manageLogsPane .metric + .metric { border-left: 1px solid var(--ff-line240); }
+.screen[data-screen="records"] #manageLogsPane .sec > .sl-safety,
+.screen[data-screen="records"] #manageLogsPane .sec > .notice { margin: 12px 0 0; padding: 0 20px; }
+.screen[data-screen="records"] #manageLogsPane .rec-sample { border-radius: 0; }
+/* v241 — 로그 페인의 .pad 좌우 패딩을 0으로 걷어냈으므로 v238 .ff-list 의 -20px 확장 여백을 0으로 되돌린다(390 넘침 0) */
+.screen[data-screen="records"] #manageLogsPane .ff-list { margin-left: 0 !important; margin-right: 0 !important; }
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -11598,7 +11925,7 @@ function html(ctx) {
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 재활 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span>${c.sub ? `<small class="cat225-sub231" aria-hidden="true">${esc(c.sub)}</small>` : ''}</button>`).join('');
+  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 분야 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span>${c.sub ? `<small class="cat225-sub231" aria-hidden="true">${esc(c.sub)}</small>` : ''}</button>`).join('');
 
   return `
   <div class="home-head">
@@ -11700,7 +12027,7 @@ function html(ctx) {
     <!-- v240 · 하단 풀폭 흰 밴드 — 조용한 텍스트 링크 2개 + 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' -->
     <section class="ff240-band ff240-foot" id="homeFoot240">
       <div class="quiet-links223" id="homeQuietLinks223">
-        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 신청하기</button>
+        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 문의</button>
         <span class="qsep223" aria-hidden="true"></span>
         <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
       </div>
@@ -12069,8 +12396,10 @@ function activeFilterKeys(ctx) {
   const state = supplyState();
   const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
   const isS3 = state === SUPPLY_STATE.S3;
+  const isS0 = state === SUPPLY_STATE.S0;
   const keys = [];
-  if (f.region !== 'all') keys.push('region');
+  /* v241 — S0 예시 목록은 지역 필터를 쓰지 않으므로(예시 프로필 A=일산동구·파주) 지역 칩을 띄우지 않는다 */
+  if (!isS0 && f.region !== 'all') keys.push('region');
   if (f.license && f.license !== '전체') keys.push('license');
   if (isS2plus && f.day !== '전체') keys.push('day');
   if (isS2plus && f.time !== '전체') keys.push('time');
@@ -12187,7 +12516,8 @@ function resultParts(ctx) {
       : `선생님 <b>${list.length}명</b>`;
   }
   const showReset = activeFilterKeys(ctx).length > 0 || condId !== '전체' || !!qTrim || (!!f.favOnly && (state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3));
-  return { list, primary, secondary, qTrim, isS0, state, condId, condLabel, listHTML, countHTML, showReset };
+  /* v241 — qEmpty 누락으로 추천·최근 검색어 칩(qEmpty && …)이 절대 뜨지 않던 dead code 복구 */
+  return { list, primary, secondary, qTrim, qEmpty: !qTrim, isS0, state, condId, condLabel, listHTML, countHTML, showReset };
 }
 
 function resetFindState(ctx) {
@@ -12215,10 +12545,14 @@ function html(ctx) {
   const condTabs = condTabList.map((c) => `<button class="tabline225-btn" type="button" data-cond="${esc(c.id)}" aria-current="${f.cond === c.id ? 'true' : 'false'}">${esc(c.label)}</button>`).join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
-  const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
+  /* v241 — S0(예시 프로필 A=뇌졸중·신경계)에서는 실제로 결과가 나오는 검색어만 제안한다 */
+  const SUGGEST_S0 = ['뇌졸중', '보행', '균형', '낙상'];
+  const suggestPool = isS0 ? SUGGEST_S0 : SEARCH_SUGGEST;
+  const qPlaceholder = isS0 ? '예) 뇌졸중, 보행, 균형' : '회전근개, 무릎수술, 허리디스크 등';
+  const suggestHtml = qEmpty && (recent.length || suggestPool.length)
     ? `<div class="recent-chips" id="findSuggBox" hidden aria-label="추천·최근 검색어">`
       + recent.slice(0, 4).map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">최근 · ${esc(q)}</button>`).join('')
-      + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
+      + suggestPool.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
 
   const filterBtn = isS0 ? '' : `<button class="iconbtn filter-btn225" type="button" data-act="filter" id="findFilterBtn225" aria-haspopup="dialog" aria-label="필터${filterKeys.length ? `, ${filterKeys.length}개 적용 중` : ''}">${icon('sliders', { size: 22, stroke: 2 })}${filterKeys.length ? `<span class="fbtn-badge225" aria-hidden="true">${filterKeys.length}</span>` : ''}</button>`;
@@ -12241,8 +12575,7 @@ function html(ctx) {
   <div class="ff240-head" id="findHead240">
     <div class="pad find-pad-search225" style="padding-top:4px">
       <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
-        <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
-        <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
+        <input id="findQ" type="search" enterkeyhint="search" placeholder="${qPlaceholder}" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}">
       </label>
       ${suggestHtml}
     </div>
@@ -12295,7 +12628,7 @@ function applyQueryNow(host, ctx) {
   const rst = host.querySelector('#findReset');
   if (rst) rst.hidden = !R.showReset;
   const sb = host.querySelector('#findSuggBox');
-  if (sb && R.qTrim) sb.hidden = true;
+  if (sb) sb.hidden = !!R.qTrim;
   return R;
 }
 
@@ -12712,6 +13045,9 @@ function mount(el, ctx, id) {
     ctx.state.consult.teacherId = p.id;
     ctx.state.consult.planId = '';
     ctx.state._consultKeepTeacher = true;
+    /* v241 — 홈 CTA 와 동일하게 상담 폼을 펼친 채 연다(접힌 채 열리던 불일치 해소) */
+    ctx.state.consult._formOpen211 = true;
+    ctx.state._consultKeepForm = true;
     ctx.go('consult', { push: true });
   };
   const startWithTeacher = () => {
@@ -13687,7 +14023,7 @@ function html(ctx) {
     ${u.loggedIn
     ? '<button class="btn line" type="button" data-act="sync" style="max-width:340px;margin-top:9px">예약 상태 새로고침</button>'
     : `<button class="btn line" type="button" data-act="login" style="max-width:340px;margin-top:9px">${u.kakaoGuest ? '번호 연결하고 예약 상태 받기' : '로그인하고 예약 상태 받기'}</button>`}
-    <p class="notice" style="margin-top:16px">예약 상태는 <b>requested</b>(선생님 확인 대기) → <b>confirmed</b>(예약 확정)로 바뀌어요.<br>확정되면 선생님 채팅이 열립니다.</p>
+    <p class="notice" id="doneStateNote241" style="margin-top:16px">예약 상태는 <b>선생님 확인 대기</b>에서 <b>예약 확정</b>으로 바뀌어요.<br>확정되면 선생님 채팅이 열립니다.</p>
   </div>`;
 }
 
@@ -13918,7 +14254,7 @@ function html(ctx) {
       <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
     </button>`;
   const form = `
-    ${formOpenBtn211}
+    ${c.done ? '' : formOpenBtn211}
     <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">
@@ -15012,10 +15348,10 @@ function scheduleHtml(ctx) {
   /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 결제 시 40분 무료 평가 쿠폰'}</p>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 무료 평가'}</p>
       ${supplySt === SUPPLY_STATE.S0
-    ? `<h3>아직 방문 일정이 없어요.<br>선생님이 합류하면 첫 결제 시 40분 무료 평가 쿠폰이 적용돼요</h3>
-      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+    ? `<h3>아직 방문 일정이 없어요</h3>
+      <p>선생님이 합류하면 첫 방문 평가 40분이 무료예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
       <button class="btn" type="button" data-act="notify">합류 소식 받기</button>
       <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
     : (supplySt === SUPPLY_STATE.S1
@@ -15057,7 +15393,9 @@ function scheduleHtml(ctx) {
     + (fRows.length
       ? `<div class="ff-list" id="manageBkList238">${fRows.map(bkRow).join('')}</div>`
       : `<div class="empty-state" id="manageBkFilterEmpty238"><span class="es-ic" aria-hidden="true">${icon('calendar', { size: 22, stroke: 2 })}</span><h3>${fMeta[0]} 내역이 없어요</h3><p>다른 상태를 눌러 보거나 전체 내역을 확인해 보세요.</p><button class="es-link" type="button" data-bkchip="all">전체 내역 보기</button></div>`);
-  const upRows = up.map(bkRow).join('');
+  /* v241 — '다음 방문' 카드와 같은 방문이 '다가오는 방문' 목록에 또 나오지 않게 next 를 제외한다 */
+  const upRest = up.filter((b) => !next || b.id !== next.id);
+  const upRows = upRest.map(bkRow).join('');
   const pastRows = past.map(bkRow).join('');
   /* v177 — 상단 월간 달력: 방문 있는 날 상태 점 · 공휴일 라벨(차단하지 않음) · 날짜 클릭 시 그날 일정 필터 카드 */
   const todayIso = store.isoToday();
@@ -15107,7 +15445,7 @@ function scheduleHtml(ctx) {
     ${chipRow}
     ${bkFilter !== 'all' ? filteredView : `${calCard}
     ${calSel ? dayCard : `${nextCard}${emptyCard}
-    ${up.length ? `<div class="sec-head ff-sec-head"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div><div class="ff-list" id="manageUpList238">${upRows}</div>` : ''}
+    ${upRest.length ? `<div class="sec-head ff-sec-head"><div><h3>다가오는 방문</h3><p>예정된 방문을 한눈에 볼 수 있어요</p></div></div><div class="ff-list" id="manageUpList238">${upRows}</div>` : ''}
     ${past.length ? `<div class="sec" id="managePast"><div class="sec-head ff-sec-head"><div><h3>지난 방문</h3><p>완료·취소·노쇼 내역까지 모두 보여드려요</p></div></div><div class="ff-list" id="managePastList238">${pastRows}</div>
     </div>` : ''}`}`}
   </div>`;
@@ -15671,7 +16009,7 @@ function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${esc(u.name)}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
+          <div><h2>${esc(u.name)}</h2><p>${u.masked}${u.admin ? ' · 관리자' : (u.teacher ? ' · 선생님' : ` · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}`)}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">
@@ -15865,8 +16203,8 @@ const title = '설정 — 똑똑쌤';
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v240';
-  } catch (_) { return 'v240'; }
+    return (m && m.getAttribute('content')) || 'v241';
+  } catch (_) { return 'v241'; }
 };
 
 const CHEV = `<span class="chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span>`;
@@ -17051,8 +17389,7 @@ tabbar.addEventListener('click', (e) => {
   /* v231 — 중앙 '＋ 시작' 허브: 열려 있으면 닫기(토글), 아니면 시작 시트를 연다 */
   const plus = e.target.closest('.tab-plus');
   if (plus) {
-    const wrapEl = document.getElementById('sheetWrap');
-    if (sheets.isOpen() && wrapEl && wrapEl.classList.contains('hub231')) { sheets.closeSheet(); return; }
+    /* v241 — 시트 딤이 탭바를 덮어 열린 허브에서 #tabStart 재탭은 도달 불가였다. 허브는 딤·X·Esc 로만 닫는다 */
     if (sheets.isOpen()) sheets.closeSheet(true);
     if (typeof sheets.openStartHub231 === 'function') sheets.openStartHub231(ctx);
     return;
@@ -17377,7 +17714,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v240',
+  version: 'v241',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

@@ -188,7 +188,7 @@ export function html(ctx) {
       <span class="io-c">${formOpen211 ? '접기 −' : '펼치기 +'}</span>
     </button>`;
   const form = `
-    ${formOpenBtn211}
+    ${c.done ? '' : formOpenBtn211}
     <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
       ${ctxLine ? `<div class="inq-context" id="inqContext">

@@ -829,8 +829,7 @@ tabbar.addEventListener('click', (e) => {
   /* v231 — 중앙 '＋ 시작' 허브: 열려 있으면 닫기(토글), 아니면 시작 시트를 연다 */
   const plus = e.target.closest('.tab-plus');
   if (plus) {
-    const wrapEl = document.getElementById('sheetWrap');
-    if (sheets.isOpen() && wrapEl && wrapEl.classList.contains('hub231')) { sheets.closeSheet(); return; }
+    /* v241 — 시트 딤이 탭바를 덮어 열린 허브에서 #tabStart 재탭은 도달 불가였다. 허브는 딤·X·Esc 로만 닫는다 */
     if (sheets.isOpen()) sheets.closeSheet(true);
     if (typeof sheets.openStartHub231 === 'function') sheets.openStartHub231(ctx);
     return;
@@ -1155,7 +1154,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v240',
+  version: 'v241',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

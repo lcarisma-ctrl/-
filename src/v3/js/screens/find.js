@@ -139,8 +139,10 @@ function activeFilterKeys(ctx) {
   const state = supplyState();
   const isS2plus = state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3;
   const isS3 = state === SUPPLY_STATE.S3;
+  const isS0 = state === SUPPLY_STATE.S0;
   const keys = [];
-  if (f.region !== 'all') keys.push('region');
+  /* v241 — S0 예시 목록은 지역 필터를 쓰지 않으므로(예시 프로필 A=일산동구·파주) 지역 칩을 띄우지 않는다 */
+  if (!isS0 && f.region !== 'all') keys.push('region');
   if (f.license && f.license !== '전체') keys.push('license');
   if (isS2plus && f.day !== '전체') keys.push('day');
   if (isS2plus && f.time !== '전체') keys.push('time');
@@ -257,7 +259,8 @@ function resultParts(ctx) {
       : `선생님 <b>${list.length}명</b>`;
   }
   const showReset = activeFilterKeys(ctx).length > 0 || condId !== '전체' || !!qTrim || (!!f.favOnly && (state === SUPPLY_STATE.S2 || state === SUPPLY_STATE.S3));
-  return { list, primary, secondary, qTrim, isS0, state, condId, condLabel, listHTML, countHTML, showReset };
+  /* v241 — qEmpty 누락으로 추천·최근 검색어 칩(qEmpty && …)이 절대 뜨지 않던 dead code 복구 */
+  return { list, primary, secondary, qTrim, qEmpty: !qTrim, isS0, state, condId, condLabel, listHTML, countHTML, showReset };
 }
 
 function resetFindState(ctx) {
@@ -285,10 +288,14 @@ export function html(ctx) {
   const condTabs = condTabList.map((c) => `<button class="tabline225-btn" type="button" data-cond="${esc(c.id)}" aria-current="${f.cond === c.id ? 'true' : 'false'}">${esc(c.label)}</button>`).join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
-  const suggestHtml = qEmpty && (recent.length || SEARCH_SUGGEST.length)
+  /* v241 — S0(예시 프로필 A=뇌졸중·신경계)에서는 실제로 결과가 나오는 검색어만 제안한다 */
+  const SUGGEST_S0 = ['뇌졸중', '보행', '균형', '낙상'];
+  const suggestPool = isS0 ? SUGGEST_S0 : SEARCH_SUGGEST;
+  const qPlaceholder = isS0 ? '예) 뇌졸중, 보행, 균형' : '회전근개, 무릎수술, 허리디스크 등';
+  const suggestHtml = qEmpty && (recent.length || suggestPool.length)
     ? `<div class="recent-chips" id="findSuggBox" hidden aria-label="추천·최근 검색어">`
       + recent.slice(0, 4).map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">최근 · ${esc(q)}</button>`).join('')
-      + SEARCH_SUGGEST.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
+      + suggestPool.map((q) => `<button class="sugg-chip" type="button" data-sugg="${esc(q)}">${esc(q)}</button>`).join('')
       + '</div>' : '';
 
   const filterBtn = isS0 ? '' : `<button class="iconbtn filter-btn225" type="button" data-act="filter" id="findFilterBtn225" aria-haspopup="dialog" aria-label="필터${filterKeys.length ? `, ${filterKeys.length}개 적용 중` : ''}">${icon('sliders', { size: 22, stroke: 2 })}${filterKeys.length ? `<span class="fbtn-badge225" aria-hidden="true">${filterKeys.length}</span>` : ''}</button>`;
@@ -311,8 +318,7 @@ export function html(ctx) {
   <div class="ff240-head" id="findHead240">
     <div class="pad find-pad-search225" style="padding-top:4px">
       <label class="search find-search">${icon('search', { size: 20, stroke: 2 })}
-        <input id="findQ" type="search" enterkeyhint="search" placeholder="회전근개, 무릎수술, 허리디스크 등" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}" list="findSugg161">
-        <datalist id="findSugg161">${SEARCH_SUGGEST.map((q) => `<option value="${esc(q)}"></option>`).join('')}</datalist>
+        <input id="findQ" type="search" enterkeyhint="search" placeholder="${qPlaceholder}" aria-label="선생님 검색 — 불편한 곳이나 분야로 찾기" value="${(f.q || '').replace(/"/g, '&quot;')}">
       </label>
       ${suggestHtml}
     </div>
@@ -365,7 +371,7 @@ function applyQueryNow(host, ctx) {
   const rst = host.querySelector('#findReset');
   if (rst) rst.hidden = !R.showReset;
   const sb = host.querySelector('#findSuggBox');
-  if (sb && R.qTrim) sb.hidden = true;
+  if (sb) sb.hidden = !!R.qTrim;
   return R;
 }
 

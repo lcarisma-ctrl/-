@@ -153,6 +153,7 @@
         line.className = 'admin-kpi234';
         line.setAttribute('aria-label', '운영 요약');
         host.insertBefore(line, host.firstChild);
+        host.classList.add('has-kpi234');
       }
       var sig = '';
       var items = [];

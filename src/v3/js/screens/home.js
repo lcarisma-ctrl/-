@@ -100,7 +100,7 @@ export function html(ctx) {
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
 
-  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 재활 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span>${c.sub ? `<small class="cat225-sub231" aria-hidden="true">${esc(c.sub)}</small>` : ''}</button>`).join('');
+  const catTiles = CONDS.map((c) => `<button class="cat225-tile" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 분야 선생님 보기">${icon(c.icon, { size: 26, stroke: 1.5 })}<span>${esc(c.label)}</span>${c.sub ? `<small class="cat225-sub231" aria-hidden="true">${esc(c.sub)}</small>` : ''}</button>`).join('');
 
   return `
   <div class="home-head">
@@ -202,7 +202,7 @@ export function html(ctx) {
     <!-- v240 · 하단 풀폭 흰 밴드 — 조용한 텍스트 링크 2개 + 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' -->
     <section class="ff240-band ff240-foot" id="homeFoot240">
       <div class="quiet-links223" id="homeQuietLinks223">
-        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 신청하기</button>
+        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 문의</button>
         <span class="qsep223" aria-hidden="true"></span>
         <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
       </div>

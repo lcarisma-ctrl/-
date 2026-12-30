@@ -99,7 +99,7 @@ export function html(ctx) {
     ? `<div class="profile">
         <div class="row1">
           <span class="avatar">${icon('user', { size: 28, stroke: 2 })}</span>
-          <div><h2>${esc(u.name)}</h2><p>${u.masked} · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}${u.admin ? ' · 관리자' : ''}${u.teacher ? ' · 선생님' : ''}</p></div>
+          <div><h2>${esc(u.name)}</h2><p>${u.masked}${u.admin ? ' · 관리자' : (u.teacher ? ' · 선생님' : ` · ${u.kakao ? '카카오 로그인됨' : '로그인됨'}`)}</p></div>
           <button class="btn line" type="button" data-act="account" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">내 정보</button>
         </div>
         <div class="wallet">

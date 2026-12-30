@@ -372,8 +372,10 @@ html.ops234 #screen-admin .a91-kpi .a91-k { border: 1px solid var(--line); backg
 /* 운영 콘솔 1줄 KPI (JS 생성) */
 html.ops234 .admin-kpi234 {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;
-  margin: 0 0 10px; padding: 0 2px; scrollbar-width: none;
+  margin: 4px 0 10px; padding: 0 16px; scrollbar-width: none;
 }
+/* v241 — 칩 레일과 같은 수치를 두 번 보여 주던 구형 KPI 줄은 숨긴다(지표 단일화) */
+html.ops234 .a104-first.has-kpi234 .a104-kpi { display: none; }
 html.ops234 .admin-kpi234::-webkit-scrollbar { display: none; }
 html.ops234 .admin-kpi234 span.k234 {
   flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap;

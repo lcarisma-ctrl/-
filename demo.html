@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v240">
+<meta name="app-version" content="v241">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -5867,7 +5867,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v240 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v241 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -6128,7 +6128,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v240', updatedAt: '2026-12-30', visitMinutes: 60,
+      version: 'v241', updatedAt: '2026-12-30', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6215,7 +6215,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v240'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v241'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -22905,6 +22905,8 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
   try { window.__maskPatientText199 = maskPatientText199; } catch (eMPT199) {}
   /* v196 — TtModel 등 바깥 스코프(주간 리포트 텍스트)에서도 같은 마스킹을 쓰도록 창구 노출 */
   try { window.__maskPatient195 = maskPatient195; } catch (eM196x) {}
+  /* v241 — 최상위 IIFE(renderIntake80)에서 접수 이름 마스킹을 쓸 수 있게 maskName195 를 창구로 노출 */
+  try { window.__maskName195 = maskName195; } catch (eMN241x) {}
   /* v195 — 감사 로그·확인 시각 표시용 짧은 날짜(로컬 기준 M.DD HH:MM) */
   function fmtAuditAt195(iso) {
     if (!iso) return '';
@@ -46915,6 +46917,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       if (!items.length) { box.innerHTML = '<div class="intake-row"><div class="intake-meta">아직 서버로 들어온 접수가 없어요.</div></div>'; return; }
       box.innerHTML = items.map(function (it) {
         var isT = it.kind === 'teacher', label = isT ? '선생님 지원' : '예약';
+        var nmShown241 = (typeof window.__maskName195 === 'function') ? window.__maskName195(it.name || '') : String(it.name || '').replace(/\s*님$/, '');
         var when = String(it.receivedAt || '').replace('T', ' ').slice(0, 16), bits = [];
         if (it.region) bits.push(it.region);
         if (it.symptoms) bits.push(it.symptoms);
@@ -46932,7 +46935,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         }).join('');
         if (!isT && (it.status === 'confirmed' || it.status === 'completed')) acts += '<button class="chip is-on" type="button" data-chat161="' + esc(it.id) + '" data-chat161-name="' + esc(it.name || '') + '">1:1 채팅</button>';
         return '<div class="intake-row" data-intake-item="' + esc(it.id) + '">' +
-          '<div class="intake-top"><b>' + esc(label) + ' · ' + esc(maskName195(it.name || '')) + '</b><span>' + esc(when) + '</span></div>' +
+          '<div class="intake-top"><b>' + esc(label) + ' · ' + esc(nmShown241) + '</b><span>' + esc(when) + '</span></div>' +
           '<div class="intake-meta">' + esc(String(it.phone || '').replace(/^(\d{3})-?(\d{3,4})-?(\d{4})$/, '$1-****-$3')) + ' · ' + esc(it.id) + ' · ' + esc(INTAKE_STATUS_LABEL80[it.status] || it.status) + '</div>' +
           (bits.length ? '<div class="intake-meta intake-meta-full217">' + esc(bits.join(' · ')) + '</div>' : '') +
           '<div class="intake-acts">' + acts + '</div></div>';
@@ -49618,8 +49621,10 @@ html.ops234 #screen-admin .a91-kpi .a91-k { border: 1px solid var(--line); backg
 /* 운영 콘솔 1줄 KPI (JS 생성) */
 html.ops234 .admin-kpi234 {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto;
-  margin: 0 0 10px; padding: 0 2px; scrollbar-width: none;
+  margin: 4px 0 10px; padding: 0 16px; scrollbar-width: none;
 }
+/* v241 — 칩 레일과 같은 수치를 두 번 보여 주던 구형 KPI 줄은 숨긴다(지표 단일화) */
+html.ops234 .a104-first.has-kpi234 .a104-kpi { display: none; }
 html.ops234 .admin-kpi234::-webkit-scrollbar { display: none; }
 html.ops234 .admin-kpi234 span.k234 {
   flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap;
@@ -49812,6 +49817,7 @@ html.ops234 #screen-admin .a91-hero-tools .a91-tut { width: auto; flex: 0 0 auto
         line.className = 'admin-kpi234';
         line.setAttribute('aria-label', '운영 요약');
         host.insertBefore(line, host.firstChild);
+        host.classList.add('has-kpi234');
       }
       var sig = '';
       var items = [];
