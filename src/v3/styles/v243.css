@@ -1,0 +1,44 @@
+/* ==========================================================================
+   똑똑쌤 v243 — 홈 미니멀화 · 요금표를 ＋ 시작 시트 '이용 요금 보기'로 이동
+   · 홈에서 걷어낸 딥네이비 요금 블록(.home-price220)을 요금표 시트(#pricingSheet243) 안에서
+     같은 모습으로 보여 준다. 시트 안에서는 홈 스코프(.screen[data-screen="home"]) 규칙이
+     닿지 않는 두 곳(무료 평가 한 문장 · 여백)만 여기서 보정한다.
+   · ＋ 시작 허브 3행(선생님 고르고 시작하기 · 상담 신청하기 · 이용 요금 보기)이
+     390·320 화면에서 스크롤 없이 들어오도록 행 간격을 살짝 조인다.
+   ========================================================================== */
+
+/* 1) 요금표 시트 — 시트 본문 안 딥네이비 카드 --------------------------------- */
+#sheetBody .pricing243 { margin-top: 0; }
+#sheetBody .pricing243 .price-card { background: #0F1F3D; color: #fff; box-shadow: none; }
+#sheetBody .pricing243 .price-card h3 { color: #fff; }
+#sheetBody .pricing243 .price-meta225 { color: var(--panel-sub225); }
+#sheetBody .pricing243 .price-policy { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-prehint225 { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-row {
+  background: none; border: 0; border-top: 1px solid var(--panel-line225); border-radius: 0;
+}
+#sheetBody .pricing243 .price-row:first-child { border-top: 0; }
+#sheetBody .pricing243 .price-row:active { background: rgba(255, 255, 255, .06); border-radius: var(--r-sm); }
+#sheetBody .pricing243 .price-row .l b { color: #fff; }
+#sheetBody .pricing243 .price-row .l span { color: var(--panel-sub225); }
+#sheetBody .pricing243 .price-row .r span { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-rule-more219 { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-rule-more219 .price-rule198 p { color: var(--panel-sub225); }
+
+/* 무료 평가 정의 한 문장(v242 P0-1) — 홈 스코프 밖(시트)에서도 같은 모양 */
+#sheetBody .pricing243 .price-coupon-note242 {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin: 12px 0 0; padding: 10px 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .12);
+  font-size: var(--fs-13); line-height: 1.5; font-weight: 600; color: #FFFFFF; word-break: keep-all;
+}
+#sheetBody .pricing243 .price-coupon-note242 svg { flex: none; margin-top: 2px; color: #9ED0FF; }
+
+/* 2) ＋ 시작 허브 3행 — 390·320 모두 화면 안(스크롤 0) ------------------------
+   행 높이는 기존 터치 타깃(390 ≥76 · 320 ≥68)을 그대로 두고, 행 사이 간격만 10→8px 로 조여
+   3행이 320×568 에서도 시트 안에 여유 있게 들어온다. */
+.sheet-wrap.hub231 .hub-list { gap: 8px; }
+@media (max-width: 359px) {
+  .sheet-wrap.hub231 .hub-list { gap: 6px; }
+  .sheet-wrap.hub231 .hub-item { min-height: 68px; }
+}

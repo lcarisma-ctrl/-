@@ -7,7 +7,7 @@ import {
   REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing,
   REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA,
   CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable,
-  FREE_EVAL_SENTENCE, condLabelOf,
+  FREE_EVAL_SENTENCE, condLabelOf, consultTypeForPlan,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -185,11 +185,14 @@ closeBtn.addEventListener('click', () => closeSheet());
 /* ---------- v231 — 중앙 '＋ 시작' 허브 시트 ----------
    v242 — 뮤즈 20시 지시 P0-3: 다른 탭과 중복되는 3항목(상담·기록·소식)을 걷어내고
      핵심 행동 2개만 남긴다: ① 선생님 고르고 시작하기(찾기) ② 상담 신청하기(상담팀 대화방 + 상담 폼).
-   시트 높이는 콘텐츠에 맞춰 자동(2항목) — 390px에서 마지막 항목이 잘리지 않는다. */
+   v243 — 홈에 있던 무거운 딥네이비 요금 블록을 홈에서 걷어내고, ＋ 시트의 3번째 행
+     '이용 요금 보기'로 옮긴다(탭 → openPricing243 요금표 시트). 3개 행이 390·320 화면 안에
+     스크롤 없이 들어오도록 간격·패딩을 컴팩트하게 유지한다. */
 export function openStartHub231(ctx) {
   const items = [
     { k: 'find', ic: 'users', t: '선생님 고르고 시작하기', s: '분야와 지역을 보고 내 선생님 먼저 고르기' },
     { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
+    { k: 'pricing', ic: 'ticket', t: '이용 요금 보기', s: '무료 평가 · 1회 9만 · 10회 90만' },
   ];
   openSheet('무엇을 시작할까요?',
     '<div class="hub-list" id="startHubList">'
@@ -214,6 +217,9 @@ export function openStartHub231(ctx) {
       ctx.state._consultKeepForm = true;
       ctx.go('consult', { anchor: 'inquiry' });
       closeSheet(true);
+    } else if (k === 'pricing') {
+      /* v243 — 허브 시트를 요금표 시트로 교체(같은 시트 프레임 · 히스토리 항목 유지) */
+      openPricing243(ctx);
     }
   };
   bodyEl.querySelectorAll('[data-hub]').forEach((b) => b.addEventListener('click', () => go(b.dataset.hub)));
@@ -226,6 +232,64 @@ export function openStartHub231(ctx) {
       }
     } catch (_) {}
   }, 120);
+}
+
+/* ---------- v243 — 이용 요금 시트 (홈에서 옮긴 요금표) ----------
+   홈 화면을 미니멀하게 정리하기 위해 홈의 딥네이비 요금 블록(3행·무료 평가 정의 문장·포인트/유효기간·환불 정책)을
+   이 시트로 그대로 옮겼다. ＋ 시트의 '이용 요금 보기' 행에서 열린다.
+   · 요금 행 탭 → 홈에서 누르던 것과 같은 동선: 예약 가능한 선생님이 있으면 bookOrConsult(plan)
+     (10회권 pack 은 _pendingBookPlan 으로 찾기 → 상세 → 예약까지 product:'pack' 유지),
+     아직 없으면 상담 폼을 펼친 상담 화면으로 보낸다.
+   · '환불 정책 · 문의 보기' → openPolicy 시트. */
+export function openPricing243(ctx) {
+  const bookable = ctx.hasBookable();
+  const row = (plan, id, l, lsub, r, rsub) => `<button class="price-row" type="button" data-pricing-plan="${plan}" id="${id}">`
+    + `<span class="l"><b>${l}</b><span>${lsub}</span></span>`
+    + `<span class="r"><b>${r}</b><span>${rsub}</span></span></button>`;
+  openSheet('이용 요금',
+    `<section class="sec home-price220 pricing243" id="pricingSheet243" aria-label="이용 요금">
+      <div class="price-card" id="pricingCard243">
+        <h3>가격은 이게 전부예요</h3>
+        <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
+        <button class="price-policy" type="button" id="pricingPolicy243">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
+        ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
+        <div class="price-rows">
+          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '무료 쿠폰', '휴대폰 번호 기준 1회')}
+          ${row('once', 'pricingPlanOnce243', '방문 재활 1회', '60분 · 맞춤 운동 1회', `${won(BRAND.price)}원`, '회당 결제')}
+          <button class="price-row" type="button" data-pricing-plan="pack" id="pricingPlanPack243">
+            <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
+          </button>
+        </div>
+        <p class="price-coupon-note242" id="pricingEvalNote243">${icon('ticket', { size: 14, stroke: 2 })}<span>${FREE_EVAL_SENTENCE}</span></p>
+        <details class="price-rule-more219" id="pricingRules243">
+          <summary>포인트 · 유효기간 안내 <span aria-hidden="true">+</span></summary>
+          <div class="price-rule198" id="pricingRulesBody243">
+            <p id="pricingPointRule243"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
+            <p id="pricingValidDates243"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
+          </div>
+        </details>
+      </div>
+    </section>`);
+  /* 허브(.hub231)에서 교체되어 열리면 탭 버튼의 펼침 상태를 내린다 */
+  try { const ts = document.getElementById('tabStart'); if (ts) ts.setAttribute('aria-expanded', 'false'); } catch (_) {}
+  setTimeout(() => { try { if (isOpen()) closeBtn.focus({ preventScroll: true }); } catch (_) {} }, 90);
+  const policy = bodyEl.querySelector('#pricingPolicy243');
+  if (policy) policy.addEventListener('click', () => openPolicy(ctx));
+  bodyEl.querySelectorAll('[data-pricing-plan]').forEach((b) => b.addEventListener('click', () => {
+    const planId = ['eval', 'once', 'pack', 'pass'].includes(b.dataset.pricingPlan) ? b.dataset.pricingPlan : 'eval';
+    if (!ctx.hasBookable()) {
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId, type: consultTypeForPlan(planId), _formOpen211: true });
+      ctx.state._consultKeepPlan = true;
+      ctx.state._consultKeepForm = true;
+      ctx.go('consult', { anchor: 'inquiry' });
+      closeSheet(true);
+      return;
+    }
+    /* 예약 가능한 선생님이 1명이면 그 선생님 예약으로, 여럿이면 찾기로(선택 상품 _pendingBookPlan 유지) */
+    ctx.bookOrConsult(planId);
+    closeSheet(true);
+  }));
 }
 
 /* ---------- 지역 선택 (홈) ---------- */

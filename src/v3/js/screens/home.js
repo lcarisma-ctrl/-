@@ -1,14 +1,15 @@
 import { icon } from '../icons.js';
-import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, SUPPLY_STATE, realPartners, FREE_EVAL_SENTENCE, consultTypeForPlan } from '../data.js';
+import { trustItems, PARTNERS, PLANS, CONDS, supplyState, SUPPLY_STATE, realPartners, consultTypeForPlan } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
 export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
-/* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 딥네이비 가격 → 조용한 링크 2개
-   → 의료기관 아님(얇은 1줄) → 안내·사업자 정보 펼치기
+/* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 조용한 링크 2개 (v243 미니멀 홈)
    · v227 — '더 알아보기'(자가 측정·이용 과정·후기)와 '자주 묻는 질문·병원 통원 비교' 아코디언은 마이 페이지 맨 아래로 이동
-   · 무료 평가 쿠폰은 홈에서 히어로 칩 + 가격 첫 행(무료 쿠폰) + 한 문장 안내(#homeEvalNote242)로만
+   · v243 — 딥네이비 요금 블록과 하단 법적 고지·'안내·사업자 정보' 푸터를 홈에서 걷어냈다.
+     요금표는 ＋ 시작 시트 → '이용 요금 보기'(openPricing243 시트)로, 법적 고지는 마이 하단으로 옮겼다.
+     홈에 남는 '무료 평가' 표현은 히어로 칩 한 곳뿐이다.
    · 캐러셀 1번 슬라이드는 '진행 순서' — 쿠폰 반복 문구·가격 benefit 줄 삭제 */
 function gateShowing(ctx) {
   try {
@@ -85,7 +86,7 @@ export function html(ctx) {
     return `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}" ${i === 0 ? 'loading="eager" decoding="sync" fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
   };
 
-  /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */
+  /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(peek 캐러셀 아래 · v243: 요금 블록이 빠진 자리) */
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
   <div class="login-strip225 ff240-band ff240-strip" id="homeKakaoBanner">
@@ -164,64 +165,15 @@ export function html(ctx) {
   </button>` : ''}
 
   <div class="pad" style="padding:0">
-    <!-- v225 · 가격 — v240: 딥네이비(#0F1F3D) 풀폭 밴드(반경 0 · 좌우 여백 0) · 헤어라인 행 -->
-    <section class="sec home-price220 ff240-band ff240-price" id="homePrice220">
-      <div class="price-card">
-        <h3>가격은 이게 전부예요</h3>
-        <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
-        <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
-        ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
-        <div class="price-rows">
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" id="homePriceEval">
-            <span class="l"><b>첫 방문 무료 평가 40분</b><span>움직임·근력·균형 평가</span></span>
-            <span class="r"><b>무료 쿠폰</b><span>휴대폰 번호 기준 1회</span></span>
-          </button>
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
-            <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b><span>회당 결제</span></span>
-          </button>
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
-            <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
-          </button>
-        </div>
-        <!-- v242 — 무료 평가 정의 단일 문장(뮤즈 P0-1): 쿠폰·0원 상품·상담 신청으로 갈라지지 않게 홈 가격 카드에 한 줄로 못박는다 -->
-        <p class="price-coupon-note242" id="homeEvalNote242">${icon('ticket', { size: 14, stroke: 2 })}<span>${FREE_EVAL_SENTENCE}</span></p>
-        <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
-        <!-- v219 — 작은 안내문은 기본 접힘(details) -->
-        <details class="price-rule-more219" id="homePriceRules219">
-          <summary>포인트 · 유효기간 안내 <span aria-hidden="true">+</span></summary>
-          <div class="price-rule198" id="homeRules198">
-            <p id="homePointRule198"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
-            <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
     ${loginBanner}
 
-    <!-- v240 · 하단 풀폭 흰 밴드 — 조용한 텍스트 링크 2개 + 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' -->
+    <!-- v243 미니멀 홈 — 하단 풀폭 흰 밴드: 조용한 텍스트 링크 2개만 남긴다.
+         (요금표 → ＋ 시작 시트 '이용 요금 보기' / 의료기관 아님 고지·사업자 정보 → 마이 하단) -->
     <section class="ff240-band ff240-foot" id="homeFoot240">
       <div class="quiet-links223" id="homeQuietLinks223">
         <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 문의</button>
         <span class="qsep223" aria-hidden="true"></span>
         <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
-      </div>
-
-      <!-- v227 — 홈 최하단: 아주 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +'(전자상거래법·토스 심사 요건은 details 안에 유지) -->
-      <div class="home-legal-strip227" id="homeLegalStrip227">
-        <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
-        <details class="legal-more219 home-legal-more227" id="homeLegal219">
-          <summary>안내·사업자 정보</summary>
-          <div class="legal">
-          <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담팀 대화방에서 남겨 주세요.</p>
-          <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
-          <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-          <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
-          <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-          </div>
-        </details>
       </div>
     </section>
   </div>`;
