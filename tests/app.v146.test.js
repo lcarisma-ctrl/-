@@ -92,7 +92,7 @@ function helpers(w, doc) {
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
-    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A7 v146 규칙 주석 + v145·v144 규칙 유지',
     /\/\* v146 · 날짜 칩/.test(STYLE) && /\/\* v146 · 첫 화면 조용한 링크/.test(STYLE) && /\/\* v146 · 예약 3단계/.test(STYLE) &&
     /\/\* v145 · P1-1 주소 요약/.test(STYLE) && /\/\* v144 · P0-2 결제 버튼 단일화/.test(STYLE));

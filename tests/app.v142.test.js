@@ -23,7 +23,7 @@ const STYLE = (HTML.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1];
 const QAGATE = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
 
 const NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
-const LIVE_KEY = 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG';
+const LIVE_KEY = 'live_ck_c19DqNcagO9aVe118PBMmin7USo4ISFbqa';
 const TEST_KEY = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
 
 let pass = 0;

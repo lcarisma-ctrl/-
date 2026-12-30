@@ -25,7 +25,7 @@ const QAGATE = fs.readFileSync(path.join(__dirname, 'qa_gate.py'), 'utf8');
 const DESIGN = fs.readFileSync(path.join(ROOT, 'DESIGN-v141.md'), 'utf8');
 
 const NOTICE = '국민·현대카드는 카드사 심사 중으로, 현재 하나·BC·신한·삼성·롯데·농협·우리카드, 계좌이체, 간편결제(카카오·토스·네이버페이)로 결제하실 수 있어요.';
-const LIVE_KEY = 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG';
+const LIVE_KEY = 'live_ck_c19DqNcagO9aVe118PBMmin7USo4ISFbqa';
 const TEST_KEY = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
 
 let pass = 0;
@@ -278,12 +278,12 @@ function payCalls(st, kind) {
     ok('D16 confirm 중복 호출 가드 — fetch 1회 · 같은 결과 재사용 · confirmBlocked 2',
       payCalls(st, 'confirm').length === before + 1 && rr[0] === rr[1] && p3 === rr[0] && w.__ttokttokPay141.pay.state().confirmBlocked >= 2, [payCalls(st, 'confirm').length - before, w.__ttokttokPay141.pay.state()]);
     /* live 키 덮어쓰기 규칙 */
-    w.history.replaceState({}, '', '/?tosskey=live_gck_otherkey123456');
+    w.history.replaceState({}, '', '/?tosskey=live_ck_otherkey123456');
     const k1 = w.__ttokttokPay141.key();
-    w.history.replaceState({}, '', '/?tosskey=test_gck_abcd1234');
+    w.history.replaceState({}, '', '/?tosskey=test_ck_abcd1234');
     const k2 = w.__ttokttokPay141.key();
     ok('D17 live 키 — 기본 라이브 키 · 다른 live_gck 덮어쓰기 무시 · test_gck 만 허용',
-      k1 === LIVE_KEY && k2 === 'test_gck_abcd1234', [k1, k2]);
+      k1 === LIVE_KEY && k2 === 'test_ck_abcd1234', [k1, k2]);
     L1.dom.window.close();
   }
 

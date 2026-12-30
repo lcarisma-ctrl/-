@@ -104,7 +104,7 @@ const CUSTOMER_SEED = {
     (HTML.match(/작업치료사/g) || []).length >= 26 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL) &&
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/111동|4603/.test(HTML) && !/t1\.daumcdn\.net/.test(HTML) &&
-    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A5 JS/HTML 주석 마커 747개(≤750) · CSS 주석 99 · https:// 34곳 · 인라인 style 229(증가 0)',
     (HTML.match(/\/\*/g) || []).length === 747 && (STYLE.match(/\/\*/g) || []).length === 99 &&
     (HTML.match(/https:\/\//g) || []).length >= 30 && (HTML.match(/\sstyle="/g) || []).length === 229);

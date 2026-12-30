@@ -121,7 +121,7 @@ function helpers(w, doc) {
   ok('A6 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
-    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A7 본문 15px 상향 미적용 · 글자 수 선언 1,549 그대로', (STYLE.match(/font-size:/g) || []).length === 1549 && /--fs-13:calc\(13px \* var\(--fs-scale\)\)/.test(STYLE));
   ok('A8 CSS 추가는 전부 v144 주석으로 표시 · 여백 토큰 강제 0', /\/\* v144 · P0-1 예약 시트 레이어/.test(STYLE) && /\/\* v144 · P0-2 결제 버튼 단일화/.test(STYLE));
 

@@ -92,7 +92,7 @@ function helpers(w, doc) {
   ok('A5 index.html 2,782,658 bytes — 2,760KiB(2,826,240) 이하 · 여유 43,582(≥30,000)', bytes === 2782658 && bytes <= 2760 * 1024 && 2760 * 1024 - bytes === 43582 && 2760 * 1024 - bytes >= 30000, bytes);
   ok('A6 호칭 — 작업치료사 유지 · 재활치료사 0건', (HTML.match(/작업치료사/g) || []).length >= 26 && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
   ok('A7 전화번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳', (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
-    HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 && !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A8 결제 모듈 — TT_PAY_CONFIG.mode live 코드 유지 · allowedPasses 유지', /mode: 'live'/.test(HTML) && /allowedPasses/.test(HTML));
   ok('A9 qa_gate JSDOM_SUITES 에 app.v156.test.js 등록', /"app\.v156\.test\.js"/.test(QAGATE));
   ok('A10 DESIGN-v156.md — 시연·단골·지역 기준(고객 매칭 일산동구·파주시 / 선생님 모집 고양 전체 / 덕양구·일산서구 모집 중) 기록',

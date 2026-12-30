@@ -1,12 +1,13 @@
 // 똑똑쌤 v3 — 토스페이먼츠 실결제 연동 (v158 실결제 설정 그대로)
-//   · mode 'live' · 클라이언트 키 live_gck_… (공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
+//   · mode 'live' · 클라이언트 키 live_ck_… (API 개별 연동 키 · 공개 키만) · 서버(relay v2.6) /api/pay/order → /api/pay/confirm
 //   · 허용 상품: p1(1회권 90,000원) · p10(10회권 900,000원) — 다른 이용권은 서버 가격표에 없다.
 import { API_BASE, apiPost } from './api.js';
 
 export const TT_PAY_CONFIG = {
   mode: 'live',
   apiBase: API_BASE,
-  liveClientKey: 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG',
+  /* v236 — 토스 v2 payment().requestPayment() 는 API 개별 연동 키(live_ck_)만 받는다. 결제위젯 키(gck_)는 NOT_SUPPORTED_WIDGET_KEY 로 거부된다 */
+  liveClientKey: 'live_ck_c19DqNcagO9aVe118PBMmin7USo4ISFbqa',
   testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm',
   allowedPasses: ['p1', 'p10'],
   cardReviewNotice: true,
@@ -63,8 +64,9 @@ export function tossPayErr(code) {
 export function tossKey() {
   let k = '';
   try { k = new URLSearchParams(location.search).get('tosskey') || ''; } catch (_) {}
-  if (payIsLive()) return /^test_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k) ? k : TT_PAY_CONFIG.liveClientKey;
-  if (!/^(test|live)_gck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TT_PAY_CONFIG.testClientKey;
+  /* v236 — API 개별 연동 키만 허용(test_ck_ / live_ck_). 결제위젯 키(_gck_)는 걸러 낸다 */
+  if (payIsLive()) return /^test_ck_[A-Za-z0-9_=.\-]{6,120}$/.test(k) ? k : TT_PAY_CONFIG.liveClientKey;
+  if (!/^(test|live)_ck_[A-Za-z0-9_=.\-]{6,120}$/.test(k)) k = TT_PAY_CONFIG.testClientKey;
   return k;
 }
 
@@ -123,9 +125,12 @@ export const PAY = {
 
 /* 결제창 열기 — 성공/실패 모두 현재 앱(app root)으로 ?payment=success|fail 로 돌아온다 */
 export function requestTossPayment(req) {
+  /* v236 — requestPayment() 는 method 가 필수다. 빠지면 INVALID_PARAMETERS 로 결제창이 열리지 않으므로 CARD 를 기본값으로 넣는다 */
+  const safe = Object.assign({}, req || {});
+  if (!safe.method) safe.method = 'CARD';
   return tossLoad().then((TP) => {
     const payment = TP(tossKey()).payment({ customerKey: TP.ANONYMOUS });
-    return payment.requestPayment(req);
+    return payment.requestPayment(safe);
   });
 }
 

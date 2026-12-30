@@ -90,7 +90,7 @@ function helpers(w, doc) {
   ok('A7 고객센터 번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
-    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A8 호칭 — 똑똑쌤 앱 작업치료사 유지 · 재활치료사 0건', /작업치료사/.test(HTML) && /물리치료사/.test(HTML) && !/재활치료사/.test(HTML) && !/재활치료사/.test(TPL));
   ok('A9 v151 규칙 주석 + v150·v149·v148·v147 유지(CSS 주석 보존)',
     /\/\* v151 · /.test(STYLE) && /\/\* v150 · /.test(STYLE) && /\/\* v149 · 대표님 팔레트/.test(STYLE) &&

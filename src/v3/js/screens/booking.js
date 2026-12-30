@@ -464,6 +464,8 @@ function submitPay(ctx, b) {
     const cur = store.loadPendingPay();
     if (cur) { cur.orderId = oid; store.savePendingPay(cur); }
     const req = {
+      /* v236 — 토스 v2 requestPayment() 필수값: 결제 수단(CARD). 없으면 INVALID_PARAMETERS 로 결제창이 열리지 않는다 */
+      method: 'CARD',
       orderId: oid, orderName,
       successUrl: `${pay.payBaseUrl()}?payment=success`,
       failUrl: `${pay.payBaseUrl()}?payment=fail`,

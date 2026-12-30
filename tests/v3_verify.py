@@ -93,7 +93,7 @@ def static_checks():
     chk('시안 흔적 제거(스테이지 문구)', '다시 짰어요' not in s and '화면으로<br>' not in s and '병원 밖에서도,<br><em>재활은 계속</em>' in s and '다시 짰어요' not in s)
     need160 = ['결제 내역 · 영수증', '일정 변경하기', '환불 신청 보내기', '회원 탈퇴', '이용권 1회 사용하고 예약 요청하기', '알림 설정', '내 주소 관리', '내 정보 수정', '알림함', '캘린더에 추가']
     chk('v160 신규 기능 문구 포함', all(k in s for k in need160), [k for k in need160 if k not in s])
-    chk('실결제 설정 유지: mode live · live_gck_ 공개키 · p1/p10만', "mode: 'live'" in s and 'live_gck_c19DpEKLutW8F0TKYwCOGUp7wcx3LJc8eG' in s and "allowedPasses: ['p1', 'p10']" in s and "apiBase: API_BASE" in s)
+    chk('실결제 설정 유지: mode live · live_ck_ 공개키 · p1/p10만', "mode: 'live'" in s and 'live_ck_c19DqNcagO9aVe118PBMmin7USo4ISFbqa' in s and "allowedPasses: ['p1', 'p10']" in s and "apiBase: API_BASE" in s)
     chk('비밀 키 없음 (live_sk_/live_gsk_ 0)', 'live_sk_' not in s and 'live_gsk_' not in s)
     chk('AI/서버 주소 = relay v2.6 도메인', 'https://49-247-132-133.sslip.io' in s)
     bad = []
@@ -346,7 +346,7 @@ async def main():
             chk('/api/pay/order 호출(p1·90000·booking)', len(oc) == 1 and oc[0][1].get('passId') == 'p1' and oc[0][1].get('amount') == 90000 and oc[0][1].get('kind') == 'booking', oc[0][1] if oc else None)
             treq = await page.evaluate("window.__tossReq && window.__tossReq[0] || null")
             chk('TossPayments.requestPayment 호출(라이브 공개키·successUrl·금액)',
-                bool(treq) and treq['key'].startswith('live_gck_') and '?payment=success' in treq['req']['successUrl'] and treq['req']['amount']['value'] == 90000 and '?payment=fail' in treq['req']['failUrl'],
+                bool(treq) and treq['key'].startswith('live_ck_') and '?payment=success' in treq['req']['successUrl'] and treq['req']['amount']['value'] == 90000 and '?payment=fail' in treq['req']['failUrl'],
                 treq['req'] if treq else None)
             oid = treq['req']['orderId']
             # 토스 결제창 성공 복귀 시뮬레이션

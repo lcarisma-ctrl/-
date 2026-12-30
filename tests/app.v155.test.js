@@ -90,7 +90,7 @@ function helpers(w, doc) {
   ok('A7 전화번호 그대로(010 2회 / 031 27회·26줄) · 시크릿 키 0건 · live_gck 1곳',
     (HTML.match(/010-9218-8577/g) || []).length === 2 && (HTML.match(/031-919-8577/g) || []).length === 27 &&
     HTML.split('\n').filter((l) => l.includes('031-919-8577')).length === 26 &&
-    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_gck_/g) || []).length === 1);
+    !/live_sk_|live_gsk_|service_role|sb_secret_|SOLAPI/.test(HTML) && (HTML.match(/live_ck_/g) || []).length === 1);
   ok('A8 결제 모듈 — TT_PAY_CONFIG.mode live 코드 유지 · allowedPasses 유지', /mode: 'live'/.test(HTML) && /allowedPasses/.test(HTML));
   ok('A9 qa_gate JSDOM_SUITES 에 app.v155.test.js 등록', /"app\.v155\.test\.js"/.test(QAGATE));
   ok('A10 DESIGN-v155.md · v156 후보 기록', !!DESIGN && /v156 후보/.test(DESIGN) && /선생님 지원 폼/.test(DESIGN));
