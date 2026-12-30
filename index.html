@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v242">
+  <meta name="app-version" content="v243">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -6142,6 +6142,51 @@ body { letter-spacing: -0.02em; }
 .apply-done .btn { width: 100%; }
 .apply-bar242 .apply-hint242 { margin: 0 0 8px; text-align: center; font-size: var(--fs-13); font-weight: 600; color: var(--sub); }
 .apply-bar242 .btn { width: 100%; }
+
+/* ==========================================================================
+   똑똑쌤 v243 — 홈 미니멀화 · 요금표를 ＋ 시작 시트 '이용 요금 보기'로 이동
+   · 홈에서 걷어낸 딥네이비 요금 블록(.home-price220)을 요금표 시트(#pricingSheet243) 안에서
+     같은 모습으로 보여 준다. 시트 안에서는 홈 스코프(.screen[data-screen="home"]) 규칙이
+     닿지 않는 두 곳(무료 평가 한 문장 · 여백)만 여기서 보정한다.
+   · ＋ 시작 허브 3행(선생님 고르고 시작하기 · 상담 신청하기 · 이용 요금 보기)이
+     390·320 화면에서 스크롤 없이 들어오도록 행 간격을 살짝 조인다.
+   ========================================================================== */
+
+/* 1) 요금표 시트 — 시트 본문 안 딥네이비 카드 --------------------------------- */
+#sheetBody .pricing243 { margin-top: 0; }
+#sheetBody .pricing243 .price-card { background: #0F1F3D; color: #fff; box-shadow: none; }
+#sheetBody .pricing243 .price-card h3 { color: #fff; }
+#sheetBody .pricing243 .price-meta225 { color: var(--panel-sub225); }
+#sheetBody .pricing243 .price-policy { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-prehint225 { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-row {
+  background: none; border: 0; border-top: 1px solid var(--panel-line225); border-radius: 0;
+}
+#sheetBody .pricing243 .price-row:first-child { border-top: 0; }
+#sheetBody .pricing243 .price-row:active { background: rgba(255, 255, 255, .06); border-radius: var(--r-sm); }
+#sheetBody .pricing243 .price-row .l b { color: #fff; }
+#sheetBody .pricing243 .price-row .l span { color: var(--panel-sub225); }
+#sheetBody .pricing243 .price-row .r span { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-rule-more219 { color: var(--panel-cap225); }
+#sheetBody .pricing243 .price-rule-more219 .price-rule198 p { color: var(--panel-sub225); }
+
+/* 무료 평가 정의 한 문장(v242 P0-1) — 홈 스코프 밖(시트)에서도 같은 모양 */
+#sheetBody .pricing243 .price-coupon-note242 {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin: 12px 0 0; padding: 10px 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .12);
+  font-size: var(--fs-13); line-height: 1.5; font-weight: 600; color: #FFFFFF; word-break: keep-all;
+}
+#sheetBody .pricing243 .price-coupon-note242 svg { flex: none; margin-top: 2px; color: #9ED0FF; }
+
+/* 2) ＋ 시작 허브 3행 — 390·320 모두 화면 안(스크롤 0) ------------------------
+   행 높이는 기존 터치 타깃(390 ≥76 · 320 ≥68)을 그대로 두고, 행 사이 간격만 10→8px 로 조여
+   3행이 320×568 에서도 시트 안에 여유 있게 들어온다. */
+.sheet-wrap.hub231 .hub-list { gap: 8px; }
+@media (max-width: 359px) {
+  .sheet-wrap.hub231 .hub-list { gap: 6px; }
+  .sheet-wrap.hub231 .hub-item { min-height: 68px; }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -9483,7 +9528,7 @@ return { statusChips, emptyState, bindChipKeys };
 __def('sheets', (function() {
 // 똑똑쌤 v3 — 바텀 시트 (지역·필터·정렬·알림·첨부·채팅 안내·정책·약관·공지·사업자·자가 측정·예약 내역·이용권·로그인·리포트·지원·자가 측정 퀴즈)
 const { icon } = __imp('icons');
-const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA, CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable, FREE_EVAL_SENTENCE, condLabelOf } = __imp('data');
+const { BRAND, REGIONS, PARTNERS, PLANS, TIMES, DAY_KO, FILTERS, SORTS, FAQ, FALL_Q, FALL_LEVELS, CHAIR, REPORT_ITEMS, NOTICES, TERMS, INQ_TYPES, INQ_TIMES, NOTIF_PREFS, GUIDE_STEPS, GUIDE_PREP, SAFETY_ITEMS, daysLabel, won, couponDefOf, CONSENT_ITEMS, NOTIF_TEMPLATES, REVIEW_TAGS, holidayNameOf, SELF_MOTION_LABEL, REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing, REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA, CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable, FREE_EVAL_SENTENCE, condLabelOf, consultTypeForPlan } = __imp('data');
 const { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } = __imp('core/auth');
 const { api } = __imp('core/api');
 const store = __imp('core/store');
@@ -9659,11 +9704,14 @@ closeBtn.addEventListener('click', () => closeSheet());
 /* ---------- v231 — 중앙 '＋ 시작' 허브 시트 ----------
    v242 — 뮤즈 20시 지시 P0-3: 다른 탭과 중복되는 3항목(상담·기록·소식)을 걷어내고
      핵심 행동 2개만 남긴다: ① 선생님 고르고 시작하기(찾기) ② 상담 신청하기(상담팀 대화방 + 상담 폼).
-   시트 높이는 콘텐츠에 맞춰 자동(2항목) — 390px에서 마지막 항목이 잘리지 않는다. */
+   v243 — 홈에 있던 무거운 딥네이비 요금 블록을 홈에서 걷어내고, ＋ 시트의 3번째 행
+     '이용 요금 보기'로 옮긴다(탭 → openPricing243 요금표 시트). 3개 행이 390·320 화면 안에
+     스크롤 없이 들어오도록 간격·패딩을 컴팩트하게 유지한다. */
 function openStartHub231(ctx) {
   const items = [
     { k: 'find', ic: 'users', t: '선생님 고르고 시작하기', s: '분야와 지역을 보고 내 선생님 먼저 고르기' },
     { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
+    { k: 'pricing', ic: 'ticket', t: '이용 요금 보기', s: '무료 평가 · 1회 9만 · 10회 90만' },
   ];
   openSheet('무엇을 시작할까요?',
     '<div class="hub-list" id="startHubList">'
@@ -9688,6 +9736,9 @@ function openStartHub231(ctx) {
       ctx.state._consultKeepForm = true;
       ctx.go('consult', { anchor: 'inquiry' });
       closeSheet(true);
+    } else if (k === 'pricing') {
+      /* v243 — 허브 시트를 요금표 시트로 교체(같은 시트 프레임 · 히스토리 항목 유지) */
+      openPricing243(ctx);
     }
   };
   bodyEl.querySelectorAll('[data-hub]').forEach((b) => b.addEventListener('click', () => go(b.dataset.hub)));
@@ -9700,6 +9751,64 @@ function openStartHub231(ctx) {
       }
     } catch (_) {}
   }, 120);
+}
+
+/* ---------- v243 — 이용 요금 시트 (홈에서 옮긴 요금표) ----------
+   홈 화면을 미니멀하게 정리하기 위해 홈의 딥네이비 요금 블록(3행·무료 평가 정의 문장·포인트/유효기간·환불 정책)을
+   이 시트로 그대로 옮겼다. ＋ 시트의 '이용 요금 보기' 행에서 열린다.
+   · 요금 행 탭 → 홈에서 누르던 것과 같은 동선: 예약 가능한 선생님이 있으면 bookOrConsult(plan)
+     (10회권 pack 은 _pendingBookPlan 으로 찾기 → 상세 → 예약까지 product:'pack' 유지),
+     아직 없으면 상담 폼을 펼친 상담 화면으로 보낸다.
+   · '환불 정책 · 문의 보기' → openPolicy 시트. */
+function openPricing243(ctx) {
+  const bookable = ctx.hasBookable();
+  const row = (plan, id, l, lsub, r, rsub) => `<button class="price-row" type="button" data-pricing-plan="${plan}" id="${id}">`
+    + `<span class="l"><b>${l}</b><span>${lsub}</span></span>`
+    + `<span class="r"><b>${r}</b><span>${rsub}</span></span></button>`;
+  openSheet('이용 요금',
+    `<section class="sec home-price220 pricing243" id="pricingSheet243" aria-label="이용 요금">
+      <div class="price-card" id="pricingCard243">
+        <h3>가격은 이게 전부예요</h3>
+        <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
+        <button class="price-policy" type="button" id="pricingPolicy243">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
+        ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
+        <div class="price-rows">
+          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '무료 쿠폰', '휴대폰 번호 기준 1회')}
+          ${row('once', 'pricingPlanOnce243', '방문 재활 1회', '60분 · 맞춤 운동 1회', `${won(BRAND.price)}원`, '회당 결제')}
+          <button class="price-row" type="button" data-pricing-plan="pack" id="pricingPlanPack243">
+            <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
+          </button>
+        </div>
+        <p class="price-coupon-note242" id="pricingEvalNote243">${icon('ticket', { size: 14, stroke: 2 })}<span>${FREE_EVAL_SENTENCE}</span></p>
+        <details class="price-rule-more219" id="pricingRules243">
+          <summary>포인트 · 유효기간 안내 <span aria-hidden="true">+</span></summary>
+          <div class="price-rule198" id="pricingRulesBody243">
+            <p id="pricingPointRule243"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
+            <p id="pricingValidDates243"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
+          </div>
+        </details>
+      </div>
+    </section>`);
+  /* 허브(.hub231)에서 교체되어 열리면 탭 버튼의 펼침 상태를 내린다 */
+  try { const ts = document.getElementById('tabStart'); if (ts) ts.setAttribute('aria-expanded', 'false'); } catch (_) {}
+  setTimeout(() => { try { if (isOpen()) closeBtn.focus({ preventScroll: true }); } catch (_) {} }, 90);
+  const policy = bodyEl.querySelector('#pricingPolicy243');
+  if (policy) policy.addEventListener('click', () => openPolicy(ctx));
+  bodyEl.querySelectorAll('[data-pricing-plan]').forEach((b) => b.addEventListener('click', () => {
+    const planId = ['eval', 'once', 'pack', 'pass'].includes(b.dataset.pricingPlan) ? b.dataset.pricingPlan : 'eval';
+    if (!ctx.hasBookable()) {
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId, type: consultTypeForPlan(planId), _formOpen211: true });
+      ctx.state._consultKeepPlan = true;
+      ctx.state._consultKeepForm = true;
+      ctx.go('consult', { anchor: 'inquiry' });
+      closeSheet(true);
+      return;
+    }
+    /* 예약 가능한 선생님이 1명이면 그 선생님 예약으로, 여럿이면 찾기로(선택 상품 _pendingBookPlan 유지) */
+    ctx.bookOrConsult(planId);
+    closeSheet(true);
+  }));
 }
 
 /* ---------- 지역 선택 (홈) ---------- */
@@ -11796,7 +11905,7 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, handleSheetPopstate, openSheet, closeSheet, openStartHub231, openRegion, openNotify, openS0Pick230, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, handleSheetPopstate, openSheet, closeSheet, openStartHub231, openPricing243, openRegion, openNotify, openS0Pick230, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('ai-helper', (function() {
@@ -11944,15 +12053,16 @@ return { AI_QUICK, AI_GREETING, AI_NOTICE_LEAD, AI_NOTICE_BODY, AI_TEAM_LEAD, AI
 
 __def('screens/home', (function() {
 const { icon } = __imp('icons');
-const { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, SUPPLY_STATE, realPartners, FREE_EVAL_SENTENCE, consultTypeForPlan } = __imp('data');
+const { trustItems, PARTNERS, PLANS, CONDS, supplyState, SUPPLY_STATE, realPartners, consultTypeForPlan } = __imp('data');
 const store = __imp('core/store');
 const { gateSkipped } = __imp('core/gate');
 const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하니까요';
 
-/* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 딥네이비 가격 → 조용한 링크 2개
-   → 의료기관 아님(얇은 1줄) → 안내·사업자 정보 펼치기
+/* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 조용한 링크 2개 (v243 미니멀 홈)
    · v227 — '더 알아보기'(자가 측정·이용 과정·후기)와 '자주 묻는 질문·병원 통원 비교' 아코디언은 마이 페이지 맨 아래로 이동
-   · 무료 평가 쿠폰은 홈에서 히어로 칩 + 가격 첫 행(무료 쿠폰) + 한 문장 안내(#homeEvalNote242)로만
+   · v243 — 딥네이비 요금 블록과 하단 법적 고지·'안내·사업자 정보' 푸터를 홈에서 걷어냈다.
+     요금표는 ＋ 시작 시트 → '이용 요금 보기'(openPricing243 시트)로, 법적 고지는 마이 하단으로 옮겼다.
+     홈에 남는 '무료 평가' 표현은 히어로 칩 한 곳뿐이다.
    · 캐러셀 1번 슬라이드는 '진행 순서' — 쿠폰 반복 문구·가격 benefit 줄 삭제 */
 function gateShowing(ctx) {
   try {
@@ -12029,7 +12139,7 @@ function html(ctx) {
     return `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}" ${i === 0 ? 'loading="eager" decoding="sync" fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
   };
 
-  /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */
+  /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(peek 캐러셀 아래 · v243: 요금 블록이 빠진 자리) */
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
   <div class="login-strip225 ff240-band ff240-strip" id="homeKakaoBanner">
@@ -12108,64 +12218,15 @@ function html(ctx) {
   </button>` : ''}
 
   <div class="pad" style="padding:0">
-    <!-- v225 · 가격 — v240: 딥네이비(#0F1F3D) 풀폭 밴드(반경 0 · 좌우 여백 0) · 헤어라인 행 -->
-    <section class="sec home-price220 ff240-band ff240-price" id="homePrice220">
-      <div class="price-card">
-        <h3>가격은 이게 전부예요</h3>
-        <p class="price-meta225">VAT 포함 · 이동비·주차비 없음 · 결제일부터 90일 · 방문 24시간 전 100% 환불</p>
-        <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
-        ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
-        <div class="price-rows">
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" id="homePriceEval">
-            <span class="l"><b>첫 방문 무료 평가 40분</b><span>움직임·근력·균형 평가</span></span>
-            <span class="r"><b>무료 쿠폰</b><span>휴대폰 번호 기준 1회</span></span>
-          </button>
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
-            <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b><span>회당 결제</span></span>
-          </button>
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
-            <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
-          </button>
-        </div>
-        <!-- v242 — 무료 평가 정의 단일 문장(뮤즈 P0-1): 쿠폰·0원 상품·상담 신청으로 갈라지지 않게 홈 가격 카드에 한 줄로 못박는다 -->
-        <p class="price-coupon-note242" id="homeEvalNote242">${icon('ticket', { size: 14, stroke: 2 })}<span>${FREE_EVAL_SENTENCE}</span></p>
-        <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
-        <!-- v219 — 작은 안내문은 기본 접힘(details) -->
-        <details class="price-rule-more219" id="homePriceRules219">
-          <summary>포인트 · 유효기간 안내 <span aria-hidden="true">+</span></summary>
-          <div class="price-rule198" id="homeRules198">
-            <p id="homePointRule198"><b>포인트</b> 10회를 마치고 결제가 확정되면 7일 뒤 ${won(BRAND.reward)}P · 결제 금액의 30%까지 사용 · 12개월 유효</p>
-            <p id="homeValidDates214"><b>이용권 유효기간</b> 구매 후 90일 · <b>포인트 유효기간</b> 적립 후 12개월</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
     ${loginBanner}
 
-    <!-- v240 · 하단 풀폭 흰 밴드 — 조용한 텍스트 링크 2개 + 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +' -->
+    <!-- v243 미니멀 홈 — 하단 풀폭 흰 밴드: 조용한 텍스트 링크 2개만 남긴다.
+         (요금표 → ＋ 시작 시트 '이용 요금 보기' / 의료기관 아님 고지·사업자 정보 → 마이 하단) -->
     <section class="ff240-band ff240-foot" id="homeFoot240">
       <div class="quiet-links223" id="homeQuietLinks223">
         <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 문의</button>
         <span class="qsep223" aria-hidden="true"></span>
         <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
-      </div>
-
-      <!-- v227 — 홈 최하단: 아주 얇은 고지 1줄 + '안내·사업자 정보 펼치기 +'(전자상거래법·토스 심사 요건은 details 안에 유지) -->
-      <div class="home-legal-strip227" id="homeLegalStrip227">
-        <p class="home-legal-note225" id="homeLegalNote225">똑똑쌤은 의료기관이 아니에요. 진단·치료를 대신하지 않아요.</p>
-        <details class="legal-more219 home-legal-more227" id="homeLegal219">
-          <summary>안내·사업자 정보</summary>
-          <div class="legal">
-          <p>문의는 <a href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="color:var(--blue-d);font-weight:700">카카오 채널</a>이나 상담팀 대화방에서 남겨 주세요.</p>
-          <p>똑똑쌤은 의료기관이 아니에요. 진단이나 치료를 대신하지 않아요. 재활 운동은 담당 의료진과 상의한 뒤 진행해 주세요.</p>
-          <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-          <p>선생님 정보는 확인이 끝나면 실제 정보로 보여드려요.</p>
-          <p class="biz-line">특허 제10-2490501호 보유 · 지식경제부(현 산업통상자원부) 국가 R&D 사업 연구원 출신이 직접 개발</p>
-          </div>
-        </details>
       </div>
     </section>
   </div>`;
@@ -18169,7 +18230,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v242',
+  version: 'v243',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
