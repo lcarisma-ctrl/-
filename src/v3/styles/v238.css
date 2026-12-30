@@ -211,3 +211,12 @@ details.set-details[open] > summary .chev { transform: rotate(90deg); }
   .set-row { padding-left: 16px; padding-right: 16px; }
   .ff-row { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ---------- 10) v238 픽스(뮤즈 실화면 신고) — 찾기 칩 행 검은 띠(mask) 제거 · 홈 슬라이드 로딩 배경 밝게 ---------- */
+/* v198과 같은 원인: mask-image 페이드가 일부 기기·캡처에서 칩 행을 검은 띠로 덮어 글자·선택 상태가 안 보임 → 마스크 해제 */
+.hs-over229.hs-right229, .hs-over229.hs-left229.hs-right229, .hs-over229.hs-left229:not(.hs-right229),
+.find-filterline211 .chips.region-chips { -webkit-mask-image: none !important; mask-image: none !important; }
+/* 홈 안내 슬라이드(peek) — 첫 프레임부터 밝은 중립 배경 · 이미지 filter 제거(디코딩 중 검은 상자 방지) */
+.peek225-media { background: #F2F4F6; }
+.peek225-media img { background: #F2F4F6; filter: none; }
+.peek225-card.is-noimg .peek225-media { min-height: 200px; background: #F2F4F6; }

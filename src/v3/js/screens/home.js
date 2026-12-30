@@ -79,9 +79,10 @@ export function html(ctx) {
   /* v226 — 첫 화면에서 바로 옆(다음) peek 카드까지 실제 src 로 즉시 로드해 #E9E5DD 빈 면 제거. 3번째는 data-src 지연 */
   const peekImgTag = (s, i) => {
     if (!gateShowing(ctx) && i <= 1) {
-      return `<img src="${s.img}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
+      /* v238 — 1번 슬라이드는 eager + sync 디코딩(첫 프레임부터 바로 그림) */
+      return `<img src="${s.img}" ${i === 0 ? 'loading="eager" decoding="sync" fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
     }
-    return `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
+    return `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="${s.img}" ${i === 0 ? 'loading="eager" decoding="sync" fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="${s.w}" height="${s.h}" alt="${s.alt}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://lcarisma-ctrl.github.io/-/assets/${s.img.split('/').pop()}';}else{this.closest('.peek225-card').classList.add('is-noimg');this.style.visibility='hidden';}">`;
   };
 
   /* v225 — 게스트 로그인 배너: 큰 카드 → 한 줄 스트립(요금 블록 아래) */

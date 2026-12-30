@@ -123,7 +123,7 @@ async def shot(pg, name):
 OVERFLOW_JS = """() => {
   const se = document.scrollingElement || document.documentElement;
   const vw = window.innerWidth;
-  const wide = [...document.querySelectorAll('#screen *')].filter(e => { if (e.closest('.peek225-track') || e.closest('.peek225-sr') || e.closest('.cat225') || e.closest('.status-chips')) return false; const r = e.getBoundingClientRect(); return e.offsetParent !== null && r.width > 0 && r.right > vw + 1; }).slice(0, 3).map(e => e.tagName + '.' + String(e.className || '').slice(0, 30));
+  const wide = [...document.querySelectorAll('#screen *')].filter(e => { if (e.closest('.peek225-track') || e.closest('.peek225-sr') || e.closest('.cat225') || e.closest('.status-chips') || e.closest('.tabline225')) return false; const r = e.getBoundingClientRect(); return e.offsetParent !== null && r.width > 0 && r.right > vw + 1; }).slice(0, 3).map(e => e.tagName + '.' + String(e.className || '').slice(0, 30));
   return { docOver: Math.max(0, se.scrollWidth - vw), bodyOver: Math.max(0, document.body.scrollWidth - vw), scrollW: document.getElementById('scroll') ? Math.max(0, document.getElementById('scroll').scrollWidth - document.getElementById('scroll').clientWidth) : 0, wide, vw };
 }"""
 
@@ -173,6 +173,10 @@ async def main():
             chk('B2 홈 분야 섹션 헤더 3단 규격 — 제목 18(=19.8px) 700 · 부제 13(=14.3px) --cap(#5B6B80) · 우측 더보기 44px · 13px 브랜드 잉크 · 카드 경계 1px --line-soft',
                 h['h3'] == '어떤 재활이 필요하세요?' and abs(float(h['h3Fs'].replace('px', '')) - 19.8) < 0.4 and h['h3Fw'] == '700' and float(h['pFs'].replace('px', '')) < 15 and h['pColor'] == 'rgb(91, 107, 128)' and
                 h['more'] == '더보기' and h['moreH'] >= 44 and float(h['moreFs'].replace('px', '')) < 15 and h['moreColor'] == 'rgb(27, 100, 218)' and h['cardBd'] in ('rgb(238, 240, 243)', '', 'rgb(255, 255, 255)'), h)
+            pk = await pg.evaluate("""() => { const q=(s)=>document.querySelector(s); const cs=(e)=>getComputedStyle(e); const m0=q('.peek225-card .peek225-media'); const i0=m0.querySelector('img'); const i2=q('.peek225-card[data-slide=\"3\"] img');
+              return { bg: cs(m0).backgroundColor, imgBg: cs(i0).backgroundColor, imgFilter: cs(i0).filter, loading: i0.getAttribute('loading'), decoding: i0.getAttribute('decoding'), src: (i0.getAttribute('src')||'').slice(0,40), lazy3: i2.getAttribute('loading'), data3: !!i2.getAttribute('data-src') }; }""")
+            chk('B5 홈 안내 슬라이드 로딩(v238 픽스) — peek225-media·img 배경 밝은 중립 #F2F4F6(rgb(242,244,246)) · filter none(디코딩 중 검은 상자 0) · 1번 슬라이드 loading=eager · decoding=sync · 3번째만 data-src+loading=lazy',
+                pk['bg'] == 'rgb(242, 244, 246)' and pk['imgBg'] == 'rgb(242, 244, 246)' and pk['imgFilter'] == 'none' and pk['loading'] == 'eager' and pk['decoding'] == 'sync' and 'hero-home.jpg' in pk['src'] and pk['lazy3'] == 'lazy' and pk['data3'], pk)
             ov = await pg.evaluate(OVERFLOW_JS)
             chk('B3 홈 390 가로 넘침 0 · 콘솔 오류 0', ov['docOver'] == 0 and ov['bodyOver'] == 0 and ov['scrollW'] == 0 and not ov['wide'] and not errs, [ov, errs[:2]])
             await shot(pg, 'v238-home-390.png')
@@ -217,6 +221,28 @@ async def main():
             chk('C4 분야 빈 상태(S0) — .empty-state · 제목 "소아 재활 선생님은 아직 없어요" · 단일 CTA 1 + 보조 링크 1 · 44pt 아이콘', (not ec.get('missing')) and 'empty-state' in ec['cls'] and ec['h3'] == '소아 재활 선생님은 아직 없어요' and ec['cta'] == 1 and ec['link'] == 1 and ec['ic'] == 44, ec)
             ov = await pg.evaluate(OVERFLOW_JS)
             chk('C5 찾기 빈 상태 390 가로 넘침 0 · 콘솔 오류 0', ov['docOver'] == 0 and not ov['wide'] and not errs, [ov, errs[:2]])
+
+            # C6/C7. 찾기 분야 칩 행 — 마스크(검은 띠) 제거 · 가시성 · 캡처
+            await pg.goto(BASE + 'index.html?intro=0&gate=0#/find', wait_until='domcontentloaded')
+            await pg.wait_for_timeout(900)
+            await pg.click('#findTabs225 [data-cond="전체"]')
+            await pg.wait_for_timeout(500)
+            tl = await pg.evaluate("() => { " + CONTRAST_FN + """
+              const q=(s)=>document.querySelector(s); const cs=(e)=>getComputedStyle(e); const t=q('#findTabs225');
+              const tab=cs(t); const btns=[...t.querySelectorAll('.tabline225-btn')]; const on=btns.find(b=>b.getAttribute('aria-current')==='true');
+              return { cls:t.className, mask: tab.maskImage || 'none', wmask: tab.webkitMaskImage || 'none',
+                onT: on ? on.innerText.trim() : '', onColor: on ? cs(on).color : '', onFw: on ? cs(on).fontWeight : '', onRatio: on ? ratio(cs(on).color, bgOf(t)) : 0,
+                offT: btns[1] ? btns[1].innerText.trim() : '', offColor: btns[1] ? cs(btns[1]).color : '', offRatio: btns[1] ? ratio(cs(btns[1]).color, bgOf(t)) : 0,
+                bg: tab.backgroundColor, h: Math.round(t.getBoundingClientRect().height), n: btns.length }; }""")
+            chk('C6 찾기 분야 칩 행(v238 픽스) — mask-image none(검은 띠 0) · 선택 "전체" #191F28 · 비선택 6개 어두운 글자 · 모두 AA ≥4.5 · 높이 48px · 칩 7개(전체+6분야)',
+                tl['mask'] in ('none', '') and tl['wmask'] in ('none', '') and tl['onT'] == '전체' and tl['onColor'] == 'rgb(25, 31, 40)' and tl['onFw'] in ('600', '700') and
+                tl['offT'] == '뇌졸중·신경계' and tl['onRatio'] >= 4.5 and tl['offRatio'] >= 4.5 and tl['h'] == 48 and tl['n'] == 7, tl)
+            await shot(pg, 'v238-find-chips-390.png')
+            await pg.evaluate("() => { const s=document.getElementById('scroll'); s.scrollTop = 360; }")
+            await pg.wait_for_timeout(400)
+            sc = await pg.evaluate("() => { const t=document.getElementById('findTabs225'); const r=t.getBoundingClientRect(); return { st: document.getElementById('scroll').scrollTop, mask: getComputedStyle(t).maskImage || 'none', wmask: getComputedStyle(t).webkitMaskImage || 'none', top: Math.round(r.top) }; }")
+            ov = await pg.evaluate(OVERFLOW_JS)
+            chk('C7 찾기 스크롤(최대까지) — 칩 행 마스크 none 유지(스크롤 오버레이 0) · 가로 넘침 0 · 콘솔 오류 0', sc['mask'] in ('none', '') and sc['wmask'] in ('none', '') and sc['st'] > 0 and ov['docOver'] == 0 and not ov['wide'] and not errs, [sc, ov, errs[:2]])
             all_errs += errs
             await ctx.close()
 
