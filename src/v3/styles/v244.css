@@ -333,9 +333,14 @@
 }
 .screen[data-screen="home"] .trust-line214.trust-line244 .trust-chip214 svg { width: 13px; height: 13px; flex: none; color: var(--blue-d); }
 
-/* 시트 아래 밴드(다음 방문·로그인 스트립·조용한 링크) — 시트와 8px 디바이더로 이어진다 */
+/* 시트 아래 밴드(다음 방문·로그인 스트립) — 시트와 8px 디바이더로 이어진다
+   v245 — 최하단 '상담 문의 · 선생님 지원하기' 푸터(#homeFoot240) 제거 · .pad 래퍼 제거에 따라 로그인 스트립은 시트 바로 뒤 형제 */
 .screen[data-screen="home"] .sheet244 + .next-card.ff240-next,
-.screen[data-screen="home"] .sheet244 ~ .pad .login-strip225.ff240-strip { margin-top: 8px; }
+.screen[data-screen="home"] .sheet244 ~ .login-strip225.ff240-strip { margin-top: 8px; }
+/* v245 — 홈 마지막 밴드 뒤 빈 흰 띠 0: 로그인 스트립이 마지막이면 아래 여백은 캔버스(#F2F4F6)이고,
+   로그인 상태(스트립 없음)면 시트(신뢰 칩)가 그대로 홈의 끝이다 */
+.screen[data-screen="home"] .login-strip225.ff240-strip:last-child { margin-bottom: 0; }
+.screen[data-screen="home"] #homeFoot240 { display: none !important; }
 
 /* ---------- 3) 좁은 화면 · 짧은 화면 -------------------------------------- */
 @media (max-width: 359px) {

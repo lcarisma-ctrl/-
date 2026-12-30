@@ -29,11 +29,11 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v244"
-JSDOM_SUITES = ["app.v244.test.js"]
-VERIFY_SCRIPT = "v3_verify_v244.py"
-FLOW_VERIFY_SCRIPT = "v3_verify_v244_flows.py"
-EXTRA_VERIFY_SCRIPTS = ["v3_verify_v244_pay.py", "v3_verify_v244_p0.py", "v3_verify_v244_new.py", "v3_verify_v244_audit17.py", "v3_verify_v244_p0five.py"]
+EXPECTED_VERSION = "v245"
+JSDOM_SUITES = ["app.v245.test.js"]
+VERIFY_SCRIPT = "v3_verify_v245.py"
+FLOW_VERIFY_SCRIPT = "v3_verify_v245_flows.py"
+EXTRA_VERIFY_SCRIPTS = ["v3_verify_v245_pay.py", "v3_verify_v245_p0.py", "v3_verify_v245_new.py", "v3_verify_v245_audit17.py", "v3_verify_v245_p0five.py"]
 
 steps_order = ["build", "jsdom", "verify"]
 

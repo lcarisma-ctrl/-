@@ -11,6 +11,8 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
    · 하단: 흰 둥근 오버랩 시트(margin-top -24 · 위 모서리 라운드) — "어떤 재활이 필요하신가요?" · 분야 칩 가로 스크롤 6
      → 단 하나의 Toss 블루 메인 버튼 "선생님 선택하기 →"(#/find) → 정직한 상태 카드 1줄(S0 모집 중 / S1+ 실제 인원)
    · v243 미니멀 원칙 유지: 딥네이비 요금 블록·법적 고지/사업자 푸터 없음(요금표 → ＋ 시트 '이용 요금 보기' · 사업자 정보 → 마이)
+   · v245 — 최하단 상담·지원 링크 줄 제거: 상담은 상단 헤더 상담 아이콘·＋ 시트·마이,
+     선생님 지원은 찾기 모집 링크·마이에 이미 있다. 홈은 시트(신뢰 칩) → (비로그인) 로그인 스트립에서 깔끔하게 끝난다
    · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생 */
 function gateShowing(ctx) {
   try {
@@ -134,19 +136,7 @@ export function html(ctx) {
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
   </button>` : ''}
 
-  <div class="pad" style="padding:0">
-    ${loginBanner}
-
-    <!-- v243 미니멀 홈 — 하단 풀폭 흰 밴드: 조용한 텍스트 링크 2개만 남긴다.
-         (요금표 → ＋ 시작 시트 '이용 요금 보기' / 의료기관 아님 고지·사업자 정보 → 마이 하단) -->
-    <section class="ff240-band ff240-foot" id="homeFoot240">
-      <div class="quiet-links223" id="homeQuietLinks223">
-        <button class="qlink223" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 15, stroke: 2 })}상담 문의</button>
-        <span class="qsep223" aria-hidden="true"></span>
-        <button class="qlink223" type="button" data-act="teacherApply">${icon('user-plus', { size: 15, stroke: 2 })}선생님 지원하기</button>
-      </div>
-    </section>
-  </div>`;
+  ${loginBanner}`;
 }
 
 export function mount(el, ctx) {
