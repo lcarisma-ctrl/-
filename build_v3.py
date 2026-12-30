@@ -160,9 +160,13 @@ def build_ops() -> str:
     out = out.replace("__LOGODATA__", "data:image/png;base64," + logo)
     css234 = (OPS234 / "ops234.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
     js234 = (OPS234 / "ops234.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    css237 = (OPS234 / "ops237.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
+    js237 = (OPS234 / "ops237.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     nl = chr(10)
     inject = (nl + '<style id="v234OpsCss">' + nl + css234 + nl + '</style>' + nl
-              + '<script id="v234OpsJs">' + nl + js234 + nl + '</script>' + nl)
+              + '<script id="v234OpsJs">' + nl + js234 + nl + '</script>' + nl
+              + '<style id="v237OpsCss">' + nl + css237 + nl + '</style>' + nl
+              + '<script id="v237OpsJs">' + nl + js237 + nl + '</script>' + nl)
     tail = out.rfind("</body>")
     if tail == -1:
         raise SystemExit("[build_v3] ops 템플릿에 </body> 가 없습니다.")
