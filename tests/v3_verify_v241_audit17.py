@@ -127,7 +127,14 @@ async def main():
             i0 = await pg.evaluate("""() => ({ txt: (document.getElementById('adminIntake80') || {}).innerText.replace(/\\s+/g, ' ').slice(0, 400), sub: (document.getElementById('adminIntakeSub80') || {}).innerText || '' })""")
             chk('P0-1a ops 관리자 접수 목록 — maskName195 ReferenceError 0 · "서버에서 접수 목록을 불러오는 중…" 0 · 홍**·김** 마스킹 렌더 · 접수 2건',
                 not [e for e in errs if 'maskName195' in e] and not errs and '불러오는 중' not in i0['txt'] and '홍**' in i0['txt'] and '김**' in i0['txt'] and '2건' in i0['sub'] and '홍길동' not in i0['txt'], [i0, errs[:3]])
-            await shot(pg, 'v241-ops-admin-intake-390.png', '#adminIntake80')
+            # 운영 콘솔 '더보기' → '전체 현황 · 접수 보기' 에서 실제 표시 상태 확인 · 캡처
+            await pg.evaluate("() => { const b = [...document.querySelectorAll('[data-s88]')].find(x => x.dataset.s88 === 'admin:tools'); if (b) b.click(); }"); await pg.wait_for_timeout(700)
+            await pg.evaluate("() => { const b = document.querySelector('[data-a104-open=all]'); if (b) b.click(); }"); await pg.wait_for_timeout(800)
+            i0b = await pg.evaluate("""() => { const el = document.getElementById('adminIntake80'); const r = el.getBoundingClientRect(); return { h: Math.round(r.height), disp: getComputedStyle(el).display, rows: el.querySelectorAll('.intake-row').length, txt: el.innerText.replace(/\\s+/g, ' ').slice(0, 200) }; }""")
+            chk('P0-1c ops 접수 목록 화면 표시 — 더보기 > 전체 현황·접수 보기에서 #adminIntake80 높이 > 100 · 접수 행 2개 렌더(오류 문구 0) · 홍**·김** 표시',
+                i0b['h'] > 100 and i0b['disp'] != 'none' and i0b['rows'] == 2 and '홍**' in i0b['txt'] and '김**' in i0b['txt'] and '불러오는 중' not in i0b['txt'], i0b)
+            await pg.evaluate("() => document.getElementById('adminIntake80').scrollIntoView({ block: 'center' })"); await pg.wait_for_timeout(400)
+            await shot(pg, 'v241-ops-admin-intake-390.png')
             await ctx.close()
 
             ctx, pg, errs, mock = await new_page(br, init="localStorage.setItem('ttokttok_admin_session_v1', JSON.stringify({token:'admin-tok-123', phone:'01012345678', saved_at:'2026-12-30T01:00:00Z', trust_until:4102444800}));")
