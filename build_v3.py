@@ -39,7 +39,7 @@ MODULES = [
     "js/screens/chat.js",
     "js/app.js",
 ]
-CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css"]
+CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css", "styles/v234.css"]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\s\S]*?)\s+from\s+['\"]([^'\"]+)['\"];?\s*$", re.M)
 EXPORT_DECL_RE = re.compile(r"^export\s+(async\s+function|function|const|let|var|class)\s+([A-Za-z0-9_$]+)", re.M)
@@ -148,14 +148,29 @@ def build_index() -> str:
     return out
 
 
+OPS234 = ROOT / "src" / "v3" / "ops234"
+
+
 def build_ops() -> str:
-    """v158 선생님·관리자 앱 — src/app.template.html 그대로 빌드(기존 v158 로직 무수정)."""
+    """v158 선생님·관리자 앱 — src/app.template.html 그대로 빌드(기존 v158 로직 무수정).
+    v234 — 말미에 ops234 레이어(단일 브랜드 토큰·ops 전용 진입·레일 점)를 주입한다."""
     tpl = (ROOT / "src" / "app.template.html").read_text(encoding="utf-8")
     logo = base64.b64encode((ROOT / "assets" / "logo-180.png").read_bytes()).decode("ascii")
     out = tpl.replace("__LOGODATA_SMALL__", "data:image/png;base64," + logo)
     out = out.replace("__LOGODATA__", "data:image/png;base64," + logo)
+    css234 = (OPS234 / "ops234.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
+    js234 = (OPS234 / "ops234.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    nl = chr(10)
+    inject = (nl + '<style id="v234OpsCss">' + nl + css234 + nl + '</style>' + nl
+              + '<script id="v234OpsJs">' + nl + js234 + nl + '</script>' + nl)
+    tail = out.rfind("</body>")
+    if tail == -1:
+        raise SystemExit("[build_v3] ops 템플릿에 </body> 가 없습니다.")
+    out = out[:tail] + inject + out[tail:]
+    if '<html lang="ko">' in out:
+        out = out.replace('<html lang="ko">', '<html lang="ko" class="ops234">', 1)
     (ROOT / "ops.html").write_text(out, encoding="utf-8")
-    print("built ops.html (v158 선생님·관리자 앱):", len(out), "chars")
+    print("built ops.html (v158 선생님·관리자 앱 + v234 ops 레이어):", len(out), "chars")
     return out
 
 

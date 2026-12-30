@@ -196,10 +196,14 @@ export function html(ctx) {
           <button type="button" data-act="clear-teacher" aria-label="고른 상담 항목 빼기">선택 취소</button>
         </div>
       </div>` : ''}
-      <button class="inq-proxy-toggle" type="button" id="inqProxyToggle" role="switch" aria-checked="${proxyOn}" aria-label="가족이 대신 신청">
-        <span class="ipt-txt"><b>가족·보호자가 대신 신청</b><small>자녀·배우자 등 가족이 대신 상담을 남길 수 있어요</small></span>
-        <span class="ipt-sw" aria-hidden="true"><i></i></span>
-      </button>
+      <div class="who234" id="inqWho234">
+        <p class="who234-q" id="inqWhoQ234">누가 상담을 신청하나요?</p>
+        <div class="who234-seg" role="radiogroup" aria-labelledby="inqWhoQ234">
+          <button class="who234-opt" type="button" role="radio" aria-checked="${!proxyOn}" data-inq-who="self" tabindex="${proxyOn ? '-1' : '0'}">본인</button>
+          <button class="who234-opt" type="button" role="radio" aria-checked="${proxyOn}" data-inq-who="proxy" tabindex="${proxyOn ? '0' : '-1'}">가족·보호자가 대신 신청</button>
+        </div>
+        <p class="who234-hint" id="inqWhoHint234">${proxyOn ? '자녀·배우자 등 가족이 대신 상담을 남길 수 있어요. 아래에는 신청자(보호자) 정보를 적어 주세요.' : '본인 이름과 연락처만 남기면 돼요. 가족이 대신 신청할 때는 오른쪽을 골라 주세요.'}</p>
+      </div>
       <div class="field" id="fInqName"><label for="inqName">${proxyOn ? '신청자(보호자) 성함' : '이름'} <span class="req" aria-hidden="true">*</span></label>
         <input id="inqName" type="text" placeholder="${proxyOn ? '예) 김지연' : '예) 홍길동'}" autocomplete="name" aria-required="true" aria-invalid="false" aria-describedby="errInqName" value="${escA(c.name)}">
         <p class="err" id="errInqName">${proxyOn ? '신청자(보호자) 성함을 입력해 주세요' : '이름을 입력해 주세요'}</p></div>
@@ -764,6 +768,18 @@ export function mount(el, ctx) {
       if (!c.proxy) c.proxyConsent = false;
       ctx.save();
       ctx.rerender();
+      return;
+    }
+    /* v234 — 누가 신청하나요: 본인 / 가족·보호자가 대신 신청 분기 세그먼트 */
+    const whoOpt = e.target.closest('[data-inq-who]');
+    if (whoOpt) {
+      const want = whoOpt.getAttribute('data-inq-who') === 'proxy';
+      if (want !== !!c.proxy) {
+        c.proxy = want;
+        if (!c.proxy) c.proxyConsent = false;
+        ctx.save();
+        ctx.rerender();
+      }
       return;
     }
     const proxyConsent = e.target.closest('#inqProxyConsent');

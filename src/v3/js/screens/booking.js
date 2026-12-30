@@ -288,6 +288,7 @@ export function html(ctx) {
         <div class="field" id="fPhone"><label for="inPhone">휴대폰 번호</label>
           <input id="inPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" value="${escA(b.phone)}">
           <p class="err">휴대폰 번호를 정확히 입력해 주세요</p></div>
+        <p class="who-hint234">가족·보호자가 대신 예약하시나요? 이름과 연락처는 신청하시는 분(보호자) 기준으로 적어 주세요.</p>
         <div class="field" id="fAddr"><label for="inAddr">방문 주소</label>
           <input id="inAddr" type="text" placeholder="예) 고양시 일산동구 중앙로 1080" autocomplete="street-address" value="${escA(b.addr)}">
           <p class="err">방문 주소를 입력해 주세요</p></div>
@@ -306,7 +307,7 @@ export function html(ctx) {
         <p class="hint">나중에 바꿀 수 있어요.</p>
         ${SAFE_OPTIONS.map((o) => `<button class="agree" type="button" data-safe="${o.key}" aria-pressed="${!!(b.safe && b.safe[o.key])}" style="margin-top:8px"><span class="check">${icon('check', { size: 13, stroke: 3 })}</span><span>${o.title} <span class="badge gray">${o.badge}</span><small>${o.desc}</small></span></button>`).join('')}
         <div class="consent-row">
-          <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '방문 전 전자 동의서 동의 완료' : '방문 전 전자 동의서 5항목 확인 · 필수 3항목'}</button>
+          <button class="btn ${consentOk ? 'soft' : 'line'} sm" type="button" id="consentBtn" data-act="consent" aria-pressed="${consentOk}">${icon(consentOk ? 'check' : 'doc', { size: 16, stroke: 2 })}${consentOk ? '전자 동의서 동의 완료' : '전자 동의서 확인 · 필수 3항목'}</button>
           <span class="badge ${consentOk ? 'green' : 'coral'}" id="consentBadge">${consentOk ? '동의 완료 ✓' : '미동의 · 필수'}</span>
         </div>
       </div>

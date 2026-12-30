@@ -1,0 +1,53 @@
+/* v234 — 4단계: 사용자별 화면 분리 마감
+   · 데스크톱 스테이지 '운영 콘솔' 링크 44px 터치 타깃 · 13px
+   · 예약 2단계 전자 동의서 버튼 1줄 정리
+   · 상담 폼 '누가 신청하나요' 본인 / 가족·보호자 세그먼트 분기 */
+
+/* 1) 데스크톱 스테이지 — 운영 콘솔 링크 44px 터치·클릭 영역, 읽기 크기 13px */
+@media (min-width: 960px) {
+  .stage__copy .stage__foot a.stage__ops {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 44px; padding: 0 12px; margin-left: -12px;
+    font-size: var(--fs-12); font-weight: 600; color: var(--sub);
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(71, 85, 105, .42);
+    border-radius: 10px; opacity: 1;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+  .stage__copy .stage__foot a.stage__ops:hover { color: var(--ink); background: var(--gray-2); }
+  .stage__copy .stage__foot a.stage__ops:active { transform: scale(var(--m-press, .97)); }
+}
+
+/* 2) 예약 2단계 — 전자 동의서 버튼 1줄(줄바꿈 없음), 배지는 오른쪽 고정 */
+.book-card .consent-row { align-items: center; gap: 8px; }
+.book-card .consent-row .btn.sm {
+  flex: 1 1 auto; min-width: 0; width: auto;
+  white-space: nowrap; gap: 6px;
+  padding-left: 12px; padding-right: 12px;
+  min-height: 48px; font-size: var(--fs-14); font-weight: 700;
+}
+.book-card .consent-row .btn.sm svg { flex: none; width: 16px; height: 16px; }
+.book-card .consent-row .badge { flex: none; white-space: nowrap; }
+
+/* 3) 상담 폼 — 누가 신청하나요: 본인 / 가족·보호자가 대신 신청 */
+.who234 { margin: 0 0 14px; }
+.who234-q { margin: 0 0 8px; font-size: var(--fs-14); font-weight: 700; color: var(--ink); letter-spacing: var(--tr-snug); }
+.who234-seg {
+  display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 4px;
+  padding: 4px; background: var(--gray-2); border-radius: 14px;
+}
+.who234-opt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 8px; border-radius: 10px;
+  font-size: var(--fs-14); font-weight: 600; color: var(--cap);
+  white-space: nowrap; letter-spacing: var(--tr-body);
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+.who234-opt:active { transform: scale(var(--m-press, .97)); }
+.who234-opt[aria-checked="true"] {
+  background: var(--gray-0); color: var(--blue-d); font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, .10);
+}
+.who234-hint { margin: 8px 2px 0; font-size: var(--fs-13); line-height: 1.5; font-weight: 400; color: var(--cap); word-break: keep-all; }
+
+/* 4) 예약 2단계 — 보호자 대리 예약 안내 1줄 */
+.who-hint234 { margin: -4px 0 14px; font-size: var(--fs-13); line-height: 1.5; font-weight: 400; color: var(--cap); word-break: keep-all; }
