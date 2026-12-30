@@ -269,6 +269,8 @@ export function openNotify(ctx, regionName) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.regionNotice || (ctx.state.regionNotice = []);
+    /* v235 — 같은 번호·같은 지역의 알림 신청은 한 번만 보낸다(중복 신청 방지) */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.region === regionName)) { ctx.toast('이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ region: regionName, phone, at: new Date().toISOString() });
     ctx.state.regionNotice = list.slice(0, 20);
     ctx.save();
@@ -355,6 +357,8 @@ export function openSupplyNotify(ctx, opts) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    /* v235 — 같은 번호로 같은 분야·지역 소식을 이미 신청했으면 다시 보내지 않는다 */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.source === source && x.field === field)) { ctx.toast('이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ teacherId: '', teacherName: field, phone, source, field, region, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
@@ -414,6 +418,8 @@ export function openTeacherNotify(ctx, p) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    /* v235 — 같은 번호로 같은 선생님·분야 소식을 이미 신청했으면 다시 보내지 않는다 */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.source === source && x.teacherId === ((p && p.id) || '') && x.field === ((p && p.fieldLabel) || ''))) { ctx.toast(example ? '이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요' : '이미 신청했어요. 예약이 열리면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, source, field: (p && p.fieldLabel) || '', recordType: source, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
@@ -1288,13 +1294,20 @@ export function openApply(ctx) {
 }
 
 /* ---------- 잠긴 선생님 채팅 안내 ---------- */
-export function openLockedChat(ctx) {
+export function openLockedChat(ctx, p) {
   openSheet('선생님 채팅은 예약 확정 후 열려요',
     '<p class="sheet-lead">무료 평가 신청 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.</p>'
     + `<a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19 })}카카오톡 채널 상담</a>`
     + '<button class="btn soft" type="button" id="lkToConsult" style="margin-top:9px">전화로 답변받기</button>');
   bodyEl.querySelector('#lkToConsult').addEventListener('click', () => {
     closeSheet();
+    /* v235 — 상세에서 상담으로 넘어갈 때 선택 선생님 맥락을 그대로 승계한다 */
+    if (p && p.id) {
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { teacherId: p.id, planId: '', _formOpen211: true });
+      ctx.state._consultKeepTeacher = true;
+      ctx.state._consultKeepForm = true;
+      ctx.save();
+    }
     ctx.go('consult', { anchor: 'inquiry' });
   });
 }

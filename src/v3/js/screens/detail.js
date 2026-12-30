@@ -280,7 +280,7 @@ export function mount(el, ctx, id) {
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
-      else ctx.sheets.openLockedChat(ctx);
+      else ctx.sheets.openLockedChat(ctx, p);
     }
   });
 

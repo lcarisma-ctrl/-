@@ -57,6 +57,8 @@ export function html(ctx) {
   /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
   const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
   const contextQ = String(c.contextQ || '').trim();
+  /* v235 — 찾기 분야(조건)에서 상담으로 넘어온 맥락 */
+  const fieldCtx = String(c.fieldCtx || '').trim();
   /* v192 — 기존 문의 본문 보호: 검색어 프리필과 다른 본문이 이미 있으면 덮어쓰지 않고 맥락 칩·‘문구 넣기’로만 반영 */
   const prefillQ = contextQ ? consultPrefillFor(contextQ) : '';
   const bodyNow = String(c.body || '');
@@ -64,7 +66,7 @@ export function html(ctx) {
   /* v203 — 검색 맥락으로 자동 사전입력된 본문이면 '검색에서 자동으로 채워진 문구예요' 라벨 + 1탭 '비우기'를 보여 준다.
      직접 수정하거나 비우면 라벨이 사라지고, 다시 같아지면 다시 보인다 */
   const autoPrefill203 = !!contextQ && !!prefillQ && bodyNow.trim() === prefillQ;
-  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
+  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : '', fieldCtx ? `${escA(fieldCtx)} 분야 문의` : ''].filter(Boolean);
   if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
@@ -77,7 +79,7 @@ export function html(ctx) {
   /* v214 — '추가 정보 입력(선택)' 은 어떤 경로(홈 CTA·맥락·검색어)로 들어와도 기본 접힘. 사용자가 펼친 경우에만 연다 */
   const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : false;
   /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
-  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
+  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ || !!fieldCtx);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -722,7 +724,7 @@ export function mount(el, ctx) {
           if (String(c.body || '').trim() === pre) c.body = '';
           c.contextQ = '';
         }
-        c.teacherId = null; c.planId = '';
+        c.teacherId = null; c.planId = ''; c.fieldCtx = '';
         /* v181 — 상품(가격 카드) 맥락으로 바뀜 유형은 맥락을 해제할 때 기본 유형으로 되돌린다 */
         if (c.type === '가격·이용권') c.type = '첫 방문 평가';
         ctx.toast('문의 맥락을 해제했어요'); ctx.rerender();
@@ -840,6 +842,7 @@ export function mount(el, ctx) {
       }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
+      const fieldCtx = String(c.fieldCtx || '').trim();
       /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
       const opts = [];
       if (c.part) opts.push(`관심 부위 ${c.part}`);
@@ -857,7 +860,7 @@ export function mount(el, ctx) {
         : '';
       /* v192 — 본문을 덮어쓰지 않은 경우에도 검색어 맥락은 전송 내용에 함께 남긴다 */
       const ctxTag = (c.contextQ && !String(c.body || '').includes(`[${c.contextQ}]`)) ? `[검색어 맥락: ${c.contextQ}] ` : '';
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${fieldCtx ? `[분야 문의: ${clean197(fieldCtx, 30)}] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 1000), wishTime: `${c.type} · ${c.time}`.slice(0, 80),

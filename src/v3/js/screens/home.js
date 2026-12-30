@@ -179,11 +179,11 @@ export function html(ctx) {
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
+            <span class="r"><b>${won(BRAND.price)}원</b><span>회당 결제</span></span>
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
             <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
           </button>
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->

@@ -389,3 +389,22 @@ html.ops234 #screen-tp-home .card, html.ops234 #screen-tp-schedule .card, html.o
 html.ops234 #screen-tp-settle .card, html.ops234 #screen-tp-mypage .card { border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20, 33, 61, .04); }
 html.ops234 #screen-admin .a91-hero-tools .back-link { width: auto; flex: 0 0 auto; overflow: visible; padding: 0 12px; }
 html.ops234 #screen-admin .a91-hero-tools .a91-tut { width: auto; flex: 0 0 auto; }
+
+/* ---------- 9. v235 보정: 1024+ 한 줄 내비 상단 탭 배지 겹침 해소 ----------
+   PC(≥1024)에서는 탭이 [아이콘+글자] 가로형 44px 필이다. 배지가 탭 위로 떠오르면(오늘 '처리 N' top:-11,
+   숫자 배지 top:2 right:calc(50% - 30px)) 필·글자를 덮어 겹쳐 보였다. 한 줄 내비에서는 라벨 옆 인라인 칩으로 둔다. */
+@media (min-width: 1024px) {
+  html.ops234 .a104-nav .tabbtn { padding-top: 0 !important; }
+  html.ops234 .a104-nav .tabbtn .s88-badge,
+  html.ops234 .a104-nav .tabbtn .s88-badge[data-badge="admin:today"],
+  html.ops234 .a104-nav .tabbtn .s88-badge:not([data-badge="admin:today"]) {
+    position: static !important; top: auto !important; left: auto !important; right: auto !important;
+    transform: none !important; margin: 0 0 0 2px !important;
+    width: auto !important; min-width: 20px !important; max-width: none !important;
+    height: 20px !important; min-height: 20px !important; padding: 0 6px !important;
+    font-size: 11px !important; line-height: 1 !important; letter-spacing: -.01em !important;
+    white-space: nowrap !important; box-shadow: none !important; z-index: auto !important;
+  }
+  html.ops234 .a104-nav .tabbtn[aria-selected="true"] .s88-badge,
+  html.ops234 .a104-nav .tabbtn.is-active .s88-badge { background: #fff !important; color: var(--blue-d) !important; }
+}

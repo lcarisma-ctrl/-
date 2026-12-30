@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v234">
+  <meta name="app-version" content="v235">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -8401,6 +8401,8 @@ function openNotify(ctx, regionName) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.regionNotice || (ctx.state.regionNotice = []);
+    /* v235 — 같은 번호·같은 지역의 알림 신청은 한 번만 보낸다(중복 신청 방지) */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.region === regionName)) { ctx.toast('이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ region: regionName, phone, at: new Date().toISOString() });
     ctx.state.regionNotice = list.slice(0, 20);
     ctx.save();
@@ -8487,6 +8489,8 @@ function openSupplyNotify(ctx, opts) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    /* v235 — 같은 번호로 같은 분야·지역 소식을 이미 신청했으면 다시 보내지 않는다 */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.source === source && x.field === field)) { ctx.toast('이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ teacherId: '', teacherName: field, phone, source, field, region, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
@@ -8546,6 +8550,8 @@ function openTeacherNotify(ctx, p) {
     if (!agreed) { ctx.toast('개인정보 수집·이용 동의가 필요해요'); return; }
     const phone = normPhone(v);
     const list = ctx.state.teacherNotice || (ctx.state.teacherNotice = []);
+    /* v235 — 같은 번호로 같은 선생님·분야 소식을 이미 신청했으면 다시 보내지 않는다 */
+    if (list.some((x) => x && normPhone(x.phone) === phone && x.source === source && x.teacherId === ((p && p.id) || '') && x.field === ((p && p.fieldLabel) || ''))) { ctx.toast(example ? '이미 신청했어요. 소식이 생기면 가장 먼저 알려드릴게요' : '이미 신청했어요. 예약이 열리면 가장 먼저 알려드릴게요'); return; }
     list.unshift({ teacherId: (p && p.id) || '', teacherName: nm, phone, source, field: (p && p.fieldLabel) || '', recordType: source, at: new Date().toISOString() });
     ctx.state.teacherNotice = list.slice(0, 20);
     ctx.save();
@@ -9420,13 +9426,20 @@ function openApply(ctx) {
 }
 
 /* ---------- 잠긴 선생님 채팅 안내 ---------- */
-function openLockedChat(ctx) {
+function openLockedChat(ctx, p) {
   openSheet('선생님 채팅은 예약 확정 후 열려요',
     '<p class="sheet-lead">무료 평가 신청 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.</p>'
     + `<a class="btn" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">${icon('chat', { size: 19 })}카카오톡 채널 상담</a>`
     + '<button class="btn soft" type="button" id="lkToConsult" style="margin-top:9px">전화로 답변받기</button>');
   bodyEl.querySelector('#lkToConsult').addEventListener('click', () => {
     closeSheet();
+    /* v235 — 상세에서 상담으로 넘어갈 때 선택 선생님 맥락을 그대로 승계한다 */
+    if (p && p.id) {
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { teacherId: p.id, planId: '', _formOpen211: true });
+      ctx.state._consultKeepTeacher = true;
+      ctx.state._consultKeepForm = true;
+      ctx.save();
+    }
     ctx.go('consult', { anchor: 'inquiry' });
   });
 }
@@ -10728,11 +10741,11 @@ function html(ctx) {
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
-            <span class="r"><b>${won(BRAND.price)}원</b><span>VAT 포함</span></span>
+            <span class="r"><b>${won(BRAND.price)}원</b><span>회당 결제</span></span>
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="pack">
             <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
-            <span class="r"><b>${won(BRAND.pack10)}원</b><span>VAT 포함 · 완주 시 ${won(BRAND.reward)}P 적립</span></span>
+            <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
           </button>
         </div>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
@@ -11418,9 +11431,14 @@ function mount(el, ctx) {
         });
       } else if (a === 'teacherApply') ctx.sheets.openApply(ctx);
       else if (a === 'toconsult') {
-        /* v228 — UX-04: '상담 신청하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
-        ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
+        /* v228 — UX-04: '상담 신청하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행
+           v235 — 보고 있던 분야(조건) 맥락을 상담으로 승계한다(전체면 비움) */
+        const cdCtx = normalizeCond((ctx.state.find || {}).cond);
+        const flCtx = cdCtx === '전체' ? '' : (condLabelOf(cdCtx) || '');
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true, fieldCtx: flCtx });
         ctx.state._consultKeepForm = true;
+        ctx.state._consultKeepField = true;
+        ctx.save();
         ctx.go('consult', { anchor: 'inquiry' });
       }
       else if (a === 'tconsult') {
@@ -11767,7 +11785,7 @@ function mount(el, ctx, id) {
     } else if (act === 'chat') {
       if (ctx.chatOpen() && ctx.state.reservation.partnerId === p.id) ctx.go('chat', { push: true });
       else if (ctx.chatOpen()) ctx.go('chat', { push: true });
-      else ctx.sheets.openLockedChat(ctx);
+      else ctx.sheets.openLockedChat(ctx, p);
     }
   });
 
@@ -12004,7 +12022,7 @@ function ctaHTML(ctx) {
   const keep = busy ? 'disabled' : '';
   const hintKind = !consentOk ? 'consent' : (!b.agree ? 'agree' : '');
   const hintText = hintKind === 'consent'
-    ? (b.agree ? '전자 동의서 필수 3항목 동의 필요 · 눌러서 동의하기' : '전자 동의서 필수 3항목 동의 필요 · 개인정보 동의 필요 · 눌러서 동의하기')
+    ? (b.agree ? '전자 동의서 필수 3항목 동의 필요 · 눌러서 동의하기' : '전자 동의서 3항목·개인정보 동의 · 눌러서 동의하기')
     : (hintKind === 'agree' ? '개인정보 수집·이용·환불 정책 동의 필요 · 눌러서 동의하기' : '');
   return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
     + (hintKind ? `<button class="cta-hint-btn" type="button" id="ctaConsentHint" data-hint="${hintKind}">${hintText}</button>` : '')
@@ -12806,6 +12824,8 @@ function html(ctx) {
   /* v180 — 가격 버튼에서 넘어온 상품·금액 맥락(예: 10회 이용권 900,000원)을 상담 폼에 그대로 보여 준다 */
   const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
   const contextQ = String(c.contextQ || '').trim();
+  /* v235 — 찾기 분야(조건)에서 상담으로 넘어온 맥락 */
+  const fieldCtx = String(c.fieldCtx || '').trim();
   /* v192 — 기존 문의 본문 보호: 검색어 프리필과 다른 본문이 이미 있으면 덮어쓰지 않고 맥락 칩·‘문구 넣기’로만 반영 */
   const prefillQ = contextQ ? consultPrefillFor(contextQ) : '';
   const bodyNow = String(c.body || '');
@@ -12813,7 +12833,7 @@ function html(ctx) {
   /* v203 — 검색 맥락으로 자동 사전입력된 본문이면 '검색에서 자동으로 채워진 문구예요' 라벨 + 1탭 '비우기'를 보여 준다.
      직접 수정하거나 비우면 라벨이 사라지고, 다시 같아지면 다시 보인다 */
   const autoPrefill203 = !!contextQ && !!prefillQ && bodyNow.trim() === prefillQ;
-  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : ''].filter(Boolean);
+  const ctxBits = [teacher ? `${teacher.name} 관련 문의` : '', planLabel ? `${planLabel} 관련 문의` : '', fieldCtx ? `${escA(fieldCtx)} 분야 문의` : ''].filter(Boolean);
   if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
@@ -12826,7 +12846,7 @@ function html(ctx) {
   /* v214 — '추가 정보 입력(선택)' 은 어떤 경로(홈 CTA·맥락·검색어)로 들어와도 기본 접힘. 사용자가 펼친 경우에만 연다 */
   const moreOpen209 = c._moreOpen209 != null ? !!c._moreOpen209 : false;
   /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
-  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ);
+  const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ || !!fieldCtx);
 
   const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
   const fcat = ctx.state.faqCat || '전체';
@@ -13471,7 +13491,7 @@ function mount(el, ctx) {
           if (String(c.body || '').trim() === pre) c.body = '';
           c.contextQ = '';
         }
-        c.teacherId = null; c.planId = '';
+        c.teacherId = null; c.planId = ''; c.fieldCtx = '';
         /* v181 — 상품(가격 카드) 맥락으로 바뀜 유형은 맥락을 해제할 때 기본 유형으로 되돌린다 */
         if (c.type === '가격·이용권') c.type = '첫 방문 평가';
         ctx.toast('문의 맥락을 해제했어요'); ctx.rerender();
@@ -13589,6 +13609,7 @@ function mount(el, ctx) {
       }
       const teacher = c.teacherId ? PARTNERS.find((x) => x.id === c.teacherId) : null;
       const planLabel = c.planId ? CONSULT_PLAN_LABEL(c.planId) : '';
+      const fieldCtx = String(c.fieldCtx || '').trim();
       /* v191 — 선택 항목은 고른 것만 참고로 덧붙인다(고르지 않아도 문의는 그대로 전송) */
       const opts = [];
       if (c.part) opts.push(`관심 부위 ${c.part}`);
@@ -13606,7 +13627,7 @@ function mount(el, ctx) {
         : '';
       /* v192 — 본문을 덮어쓰지 않은 경우에도 검색어 맥락은 전송 내용에 함께 남긴다 */
       const ctxTag = (c.contextQ && !String(c.body || '').includes(`[${c.contextQ}]`)) ? `[검색어 맥락: ${c.contextQ}] ` : '';
-      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
+      const bodyText = `${teacher ? `[${teacher.name} 관련] ` : ''}${planLabel ? `[${planLabel} 관련] ` : ''}${fieldCtx ? `[분야 문의: ${clean197(fieldCtx, 30)}] ` : ''}${proxyTag}${ctxTag}${c.body.trim()}${optText}`;
       const payload = {
         name: c.name.trim().slice(0, 40), phone: digits(c.phone),
         region: '', symptoms: `[전화 문의] ${bodyText}`.slice(0, 1000), wishTime: `${c.type} · ${c.time}`.slice(0, 80),
@@ -15758,12 +15779,15 @@ function render() {
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
     /* v226 — 채팅 화면 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
-    const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ);
+    const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ || state._consultKeepField);
     if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
     if (state._consultKeepTeacher) state._consultKeepTeacher = false;
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
     else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
+    /* v235 — 찾기에서 고른 분야 맥락도 같은 기준으로 유지·비움 */
+    if (state._consultKeepField) state._consultKeepField = false;
+    else if (state.consult && state.consult.fieldCtx) { state.consult.fieldCtx = ''; ctx.save(); }
     /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담팀 대화방 진입은 접힌 상태) */
     if (state._consultKeepForm) state._consultKeepForm = false;
     else if (state.consult && state.consult._formOpen211 != null) { state.consult._formOpen211 = null; ctx.save(); }
@@ -15893,7 +15917,7 @@ function openChatTop() {
     return;
   }
   /* v231 — 상단 채팅 아이콘은 항상 대화방 리스트로 들어간다(지난 상담 폼·방 맥락 플래그 정리) */
-  state._consultKeepForm = false; state._consultKeepTeacher = false; state._consultKeepPlan = false; state._consultKeepQ = false;
+  state._consultKeepForm = false; state._consultKeepTeacher = false; state._consultKeepPlan = false; state._consultKeepQ = false; state._consultKeepField = false;
   if (state.consult) state.consult.room = '';
   stack = [];
   ctx.go('consult');
@@ -16016,10 +16040,18 @@ function restoreBookingFromPending(p) {
     couponId: p.couponId || '', symptoms: Array.isArray(p.symptoms) ? p.symptoms.slice() : [], safe: Object.assign({}, p.safe || {}),
     pay: '토스페이먼츠', agree: false,
   };
+  /* v235 — 비동기 승인 실패(confirm) 뒤에도 라우터가 1단계로 되돌리지 않게 복원 표시 */
+  state._bookingRestored = true;
 }
 
 /* v173 — 토스 결제창에서 결제하지 않고 뒤로가기·앱 복귀로 돌아온 경우(유효 30분 안의 pending 주문):
    결제를 취소한 것으로 보고 동의 false · 쿠폰/상품 복원 · 중복 결제 방지를 위해 pending 주문을 비운다. */
+/* v235 — 결제 실패·취소·뒤로가기 복귀는 맥락 없는 '#/booking'(v214 에서 #/find 로 우회)이 아니라
+   복원한 예약의 선생님 id 가 붙은 '#/booking/{partnerId}' 로 보내야 예약 2단계와 안내가 그대로 보인다. */
+function bookingHashOf(p) {
+  const pid = String((p && p.partnerId) || (state.booking && state.booking.partnerId) || '');
+  return pid ? `#/booking/${encodeURIComponent(pid)}` : '#/booking';
+}
 function handlePayBack() {
   if (new URLSearchParams(location.search).get('payment')) return false;
   const pending = store.loadPendingPay();
@@ -16035,8 +16067,9 @@ function handlePayBack() {
     state.payReturn = { type: 'fail', code: '', message: '결제를 취소했어요. 다시 시도할 수 있어요.' };
   }
   ctx.save();
-  if (location.hash === '#/booking') render();
-  else location.hash = '#/booking';
+  const backHash = bookingHashOf(pending);
+  if (location.hash === backHash) render();
+  else location.hash = backHash;
   setTimeout(() => ctx.toast((state.payReturn && state.payReturn.message) || '결제를 취소했어요. 다시 시도할 수 있어요'), 60);
   return true;
 }
@@ -16062,7 +16095,7 @@ function handlePayReturn() {
     store.clearPendingPay();
     restoreBookingFromPending(pending);
     state.payReturn = { type: 'fail', code, message: code ? `${message || '결제가 취소되었거나 실패했어요.'} (${code})` : (message || '결제가 취소되었거나 실패했어요.') };
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     setTimeout(() => ctx.toast('결제가 취소되었어요. 다시 시도할 수 있어요.'), 60);
     return true;
   }
@@ -16070,7 +16103,7 @@ function handlePayReturn() {
     store.clearPendingPay();
     restoreBookingFromPending(pending);
     state.payReturn = { type: 'mismatch', code: 'amount_mismatch', message: `결제 요청 금액과 돌아온 금액이 달라 확정하지 않았어요. (요청 ${Number(pending.amount || 0).toLocaleString('ko-KR')}원 · 돌아온 금액 ${amount.toLocaleString('ko-KR')}원)` };
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     return true;
   }
 
@@ -16115,7 +16148,7 @@ function handlePayReturn() {
     const msg = (c === 'toss_error' && tossCode) ? pay.tossPayErr(tossCode) : pay.payErrorText(e);
     state.payReturn = { type: c === 'amount_mismatch' ? 'mismatch' : (c === 'toss_timeout' || c === 'timeout' || c === 'confirm_timeout' || c === 'network' ? 'timeout' : 'confirm_failed'), code: c, message: msg, orderId };
     app.dataset.payPhase = 'confirm_failed';
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     ctx.save();
     setTimeout(() => ctx.toast(state.payReturn.message), 80);
   });
@@ -16184,7 +16217,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v234',
+  version: 'v235',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

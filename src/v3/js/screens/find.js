@@ -442,9 +442,14 @@ export function mount(el, ctx) {
         });
       } else if (a === 'teacherApply') ctx.sheets.openApply(ctx);
       else if (a === 'toconsult') {
-        /* v228 — UX-04: '상담 신청하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행 */
-        ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
+        /* v228 — UX-04: '상담 신청하기'·'상담 신청하기'는 상담팀 방 + 상담 폼으로 직행
+           v235 — 보고 있던 분야(조건) 맥락을 상담으로 승계한다(전체면 비움) */
+        const cdCtx = normalizeCond((ctx.state.find || {}).cond);
+        const flCtx = cdCtx === '전체' ? '' : (condLabelOf(cdCtx) || '');
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true, fieldCtx: flCtx });
         ctx.state._consultKeepForm = true;
+        ctx.state._consultKeepField = true;
+        ctx.save();
         ctx.go('consult', { anchor: 'inquiry' });
       }
       else if (a === 'tconsult') {

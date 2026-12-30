@@ -29,9 +29,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v234"
-JSDOM_SUITES = ["app.v234.test.js"]
-VERIFY_SCRIPT = "v3_verify_v234.py"
+EXPECTED_VERSION = "v235"
+JSDOM_SUITES = ["app.v235.test.js"]
+VERIFY_SCRIPT = "v3_verify_v235.py"
+FLOW_VERIFY_SCRIPT = "v3_verify_v235_flows.py"
 
 steps_order = ["build", "jsdom", "verify"]
 
@@ -117,8 +118,12 @@ def step_jsdom():
 
 
 def step_verify():
-    """브라우저 검증 — v3_verify_v225.py (Playwright Chromium, 로컬 HTTP 서버·API 응답은 mock)."""
-    return run([sys.executable, VERIFY_SCRIPT], cwd=HERE, label=VERIFY_SCRIPT)
+    """브라우저 검증 — v3_verify_v235.py(v234 회귀) + v3_verify_v235_flows.py(5단계 전수 기능 테스트). Playwright Chromium, 로컬 HTTP 서버·API 응답은 mock."""
+    bad = 0
+    for vs in (VERIFY_SCRIPT, FLOW_VERIFY_SCRIPT):
+        if run([sys.executable, vs], cwd=HERE, label=vs):
+            bad |= 1
+    return 1 if bad else 0
 
 
 STEPS = {"build": step_build, "jsdom": step_jsdom, "verify": step_verify}

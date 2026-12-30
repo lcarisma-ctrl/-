@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F8FA">
 <meta name="description" content="똑똑쌤 — 똑똑쌤이 직접 제공하는 1:1 방문 운동 60분 프로그램(90,000원 VAT 포함). 면허·경력 확인 후 활동하는 작업치료사가 경기 일산동구·파주로 집으로 방문하고, 첫 방문 평가는 무료입니다.">
 <title>똑똑쌤 · 재활 선생님이 집으로</title>
-<meta name="app-version" content="v234">
+<meta name="app-version" content="v235">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
 <style id="v198Style">
 /* v198 — 데모 고객 첫 화면 포인트 규칙·수수료 20,000원 단일 표기(결제 전 바로 노출) */
@@ -5829,7 +5829,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
         <summary>사업자 정보</summary>
         <p class="h93-biz" id="homeBiz93">상호 똑똑쌤 · 대표 임현수 · 사업자등록번호 <span class="nb">225-05-54959</span> · 통신판매업 신고 제 2026-경기파주-4962 호<br>사업장 경기도 파주시 와석순환로515번길 10 · 문의 <span class="nb">031-919-8577</span> · lcarisma@naver.com</p>
       </details>
-      <p class="fine" id="setVer98">똑똑쌤 v234 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
+      <p class="fine" id="setVer98">똑똑쌤 v235 · 화면 표시와 알림 설정은 이 기기에 저장돼요.</p>
     </div>
   </div>
 </div>
@@ -6090,7 +6090,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
 
   var TT_FEES = (function () {
     var DEFAULTS = {
-      version: 'v234', updatedAt: '2026-12-29', visitMinutes: 60,
+      version: 'v235', updatedAt: '2026-12-29', visitMinutes: 60,
       basePayout: 70000, platformFee: 15000, operatingCost: 5000, consumerUnit: 90000,
       payoutMin: 70000, payoutMax: 70000, premiumPayout: 70000,
       payoutChangePerMonth: 1, newTeacherMaxSessions: 8, newTeacherMaxPayout: 70000,
@@ -6177,7 +6177,7 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
     }
     function update(patch, meta) {
       var before = clone(config()), next = merge(before, sanitizePatch(before, patch));
-      next.version = 'v234'; next.updatedAt = todayLabel(); cache = next;
+      next.version = 'v235'; next.updatedAt = todayLabel(); cache = next;
       try { SafeStorage.setItem(ttDataKey(KEY), JSON.stringify(next)); } catch (e) {}
       var row = { id: 'fee_' + Date.now(), at: new Date().toISOString(), by: (meta && meta.actor) || 'admin',
         reason: (meta && meta.reason) || '요금 설정 변경', startDate: (meta && meta.startDate) || '', before: before, after: clone(next) };
@@ -23486,7 +23486,13 @@ html[data-textsize="xl"] .demo-ex220{font-size:15.5px}
       var stt = String(s.status || 'confirmed');
       if (stt === 'canceled' || stt === 'no_show') return false;
       var iso = ''; try { iso = schedIso187(s) || ''; } catch (e1) { iso = ''; }
-      return iso === today;
+      if (iso === today) return true;
+      /* v235 — 예정일이 지난 경과 방문(늦게 출발 → 도착 → 방문 시작 → 방문 종료)을 오늘 끝냈으면 오늘 일지를 쓸 수 있어야 한다 */
+      if (visitStatusOf(s) === 'done' && s.visitEndedAt) {
+        var ed235 = new Date(s.visitEndedAt);
+        if (!isNaN(ed235.getTime()) && (ed235.getFullYear() + '-' + pad2(ed235.getMonth() + 1) + '-' + pad2(ed235.getDate())) === today) return true;
+      }
+      return false;
     });
     if (!list.length) {
       var past = (partner && partner.schedule || []).filter(function (s) {
@@ -49478,6 +49484,25 @@ html.ops234 #screen-tp-home .card, html.ops234 #screen-tp-schedule .card, html.o
 html.ops234 #screen-tp-settle .card, html.ops234 #screen-tp-mypage .card { border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20, 33, 61, .04); }
 html.ops234 #screen-admin .a91-hero-tools .back-link { width: auto; flex: 0 0 auto; overflow: visible; padding: 0 12px; }
 html.ops234 #screen-admin .a91-hero-tools .a91-tut { width: auto; flex: 0 0 auto; }
+
+/* ---------- 9. v235 보정: 1024+ 한 줄 내비 상단 탭 배지 겹침 해소 ----------
+   PC(≥1024)에서는 탭이 [아이콘+글자] 가로형 44px 필이다. 배지가 탭 위로 떠오르면(오늘 '처리 N' top:-11,
+   숫자 배지 top:2 right:calc(50% - 30px)) 필·글자를 덮어 겹쳐 보였다. 한 줄 내비에서는 라벨 옆 인라인 칩으로 둔다. */
+@media (min-width: 1024px) {
+  html.ops234 .a104-nav .tabbtn { padding-top: 0 !important; }
+  html.ops234 .a104-nav .tabbtn .s88-badge,
+  html.ops234 .a104-nav .tabbtn .s88-badge[data-badge="admin:today"],
+  html.ops234 .a104-nav .tabbtn .s88-badge:not([data-badge="admin:today"]) {
+    position: static !important; top: auto !important; left: auto !important; right: auto !important;
+    transform: none !important; margin: 0 0 0 2px !important;
+    width: auto !important; min-width: 20px !important; max-width: none !important;
+    height: 20px !important; min-height: 20px !important; padding: 0 6px !important;
+    font-size: 11px !important; line-height: 1 !important; letter-spacing: -.01em !important;
+    white-space: nowrap !important; box-shadow: none !important; z-index: auto !important;
+  }
+  html.ops234 .a104-nav .tabbtn[aria-selected="true"] .s88-badge,
+  html.ops234 .a104-nav .tabbtn.is-active .s88-badge { background: #fff !important; color: var(--blue-d) !important; }
+}
 
 </style>
 <script id="v234OpsJs">

@@ -215,7 +215,7 @@ function ctaHTML(ctx) {
   const keep = busy ? 'disabled' : '';
   const hintKind = !consentOk ? 'consent' : (!b.agree ? 'agree' : '');
   const hintText = hintKind === 'consent'
-    ? (b.agree ? '전자 동의서 필수 3항목 동의 필요 · 눌러서 동의하기' : '전자 동의서 필수 3항목 동의 필요 · 개인정보 동의 필요 · 눌러서 동의하기')
+    ? (b.agree ? '전자 동의서 필수 3항목 동의 필요 · 눌러서 동의하기' : '전자 동의서 3항목·개인정보 동의 · 눌러서 동의하기')
     : (hintKind === 'agree' ? '개인정보 수집·이용·환불 정책 동의 필요 · 눌러서 동의하기' : '');
   return `<p class="cta-sum">${p.name} · ${ctx.dateLabelIso(b.dateIso)} ${b.time}</p>`
     + (hintKind ? `<button class="cta-hint-btn" type="button" id="ctaConsentHint" data-hint="${hintKind}">${hintText}</button>` : '')

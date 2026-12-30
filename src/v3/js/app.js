@@ -704,12 +704,15 @@ function render() {
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
     /* v226 — 채팅 화면 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
-    const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ);
+    const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ || state._consultKeepField);
     if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
     if (state._consultKeepTeacher) state._consultKeepTeacher = false;
     else if (state.consult && state.consult.teacherId) { state.consult.teacherId = null; ctx.save(); }
     if (state._consultKeepPlan) state._consultKeepPlan = false;
     else if (state.consult && state.consult.planId) { state.consult.planId = ''; ctx.save(); }
+    /* v235 — 찾기에서 고른 분야 맥락도 같은 기준으로 유지·비움 */
+    if (state._consultKeepField) state._consultKeepField = false;
+    else if (state.consult && state.consult.fieldCtx) { state.consult.fieldCtx = ''; ctx.save(); }
     /* v218 — 홈 CTA로 들어온 1회만 문의 폼을 펼친다(일반 상담팀 대화방 진입은 접힌 상태) */
     if (state._consultKeepForm) state._consultKeepForm = false;
     else if (state.consult && state.consult._formOpen211 != null) { state.consult._formOpen211 = null; ctx.save(); }
@@ -839,7 +842,7 @@ function openChatTop() {
     return;
   }
   /* v231 — 상단 채팅 아이콘은 항상 대화방 리스트로 들어간다(지난 상담 폼·방 맥락 플래그 정리) */
-  state._consultKeepForm = false; state._consultKeepTeacher = false; state._consultKeepPlan = false; state._consultKeepQ = false;
+  state._consultKeepForm = false; state._consultKeepTeacher = false; state._consultKeepPlan = false; state._consultKeepQ = false; state._consultKeepField = false;
   if (state.consult) state.consult.room = '';
   stack = [];
   ctx.go('consult');
@@ -962,10 +965,18 @@ function restoreBookingFromPending(p) {
     couponId: p.couponId || '', symptoms: Array.isArray(p.symptoms) ? p.symptoms.slice() : [], safe: Object.assign({}, p.safe || {}),
     pay: '토스페이먼츠', agree: false,
   };
+  /* v235 — 비동기 승인 실패(confirm) 뒤에도 라우터가 1단계로 되돌리지 않게 복원 표시 */
+  state._bookingRestored = true;
 }
 
 /* v173 — 토스 결제창에서 결제하지 않고 뒤로가기·앱 복귀로 돌아온 경우(유효 30분 안의 pending 주문):
    결제를 취소한 것으로 보고 동의 false · 쿠폰/상품 복원 · 중복 결제 방지를 위해 pending 주문을 비운다. */
+/* v235 — 결제 실패·취소·뒤로가기 복귀는 맥락 없는 '#/booking'(v214 에서 #/find 로 우회)이 아니라
+   복원한 예약의 선생님 id 가 붙은 '#/booking/{partnerId}' 로 보내야 예약 2단계와 안내가 그대로 보인다. */
+function bookingHashOf(p) {
+  const pid = String((p && p.partnerId) || (state.booking && state.booking.partnerId) || '');
+  return pid ? `#/booking/${encodeURIComponent(pid)}` : '#/booking';
+}
 function handlePayBack() {
   if (new URLSearchParams(location.search).get('payment')) return false;
   const pending = store.loadPendingPay();
@@ -981,8 +992,9 @@ function handlePayBack() {
     state.payReturn = { type: 'fail', code: '', message: '결제를 취소했어요. 다시 시도할 수 있어요.' };
   }
   ctx.save();
-  if (location.hash === '#/booking') render();
-  else location.hash = '#/booking';
+  const backHash = bookingHashOf(pending);
+  if (location.hash === backHash) render();
+  else location.hash = backHash;
   setTimeout(() => ctx.toast((state.payReturn && state.payReturn.message) || '결제를 취소했어요. 다시 시도할 수 있어요'), 60);
   return true;
 }
@@ -1008,7 +1020,7 @@ function handlePayReturn() {
     store.clearPendingPay();
     restoreBookingFromPending(pending);
     state.payReturn = { type: 'fail', code, message: code ? `${message || '결제가 취소되었거나 실패했어요.'} (${code})` : (message || '결제가 취소되었거나 실패했어요.') };
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     setTimeout(() => ctx.toast('결제가 취소되었어요. 다시 시도할 수 있어요.'), 60);
     return true;
   }
@@ -1016,7 +1028,7 @@ function handlePayReturn() {
     store.clearPendingPay();
     restoreBookingFromPending(pending);
     state.payReturn = { type: 'mismatch', code: 'amount_mismatch', message: `결제 요청 금액과 돌아온 금액이 달라 확정하지 않았어요. (요청 ${Number(pending.amount || 0).toLocaleString('ko-KR')}원 · 돌아온 금액 ${amount.toLocaleString('ko-KR')}원)` };
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     return true;
   }
 
@@ -1061,7 +1073,7 @@ function handlePayReturn() {
     const msg = (c === 'toss_error' && tossCode) ? pay.tossPayErr(tossCode) : pay.payErrorText(e);
     state.payReturn = { type: c === 'amount_mismatch' ? 'mismatch' : (c === 'toss_timeout' || c === 'timeout' || c === 'confirm_timeout' || c === 'network' ? 'timeout' : 'confirm_failed'), code: c, message: msg, orderId };
     app.dataset.payPhase = 'confirm_failed';
-    location.hash = '#/booking';
+    location.hash = bookingHashOf(pending);
     ctx.save();
     setTimeout(() => ctx.toast(state.payReturn.message), 80);
   });
@@ -1130,7 +1142,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v234',
+  version: 'v235',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
