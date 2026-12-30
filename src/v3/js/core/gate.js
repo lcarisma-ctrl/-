@@ -783,7 +783,8 @@ export function initGate(ctx) {
       if (a === 'phone') { openAuth(ctxRef, { intent: 'login', mode: 'phone' }); return; }
       if (a === 'kakao') { openAuth(ctxRef, { intent: 'login' }); setTimeout(() => { const k = document.getElementById('authKakao'); if (k) k.click(); }, 30); return; }
       if (a === 'teacherLogin') { openAuth(ctxRef, { intent: 'teacher' }); return; }
-      if (a === 'teacherApply') { try { location.href = 'ops.html#screen=partner'; } catch (_) {} return; }
+      /* v242 — 선생님 지원도 본 앱(390px) 안으로: ops.html 대신 #/apply 화면 */
+      if (a === 'teacherApply') { hideGate(true); if (ctxRef) ctxRef.go('apply'); return; }
       if (a === 'terms') { hideGate(true); if (ctxRef) { setTimeout(() => { try { ctxRef.sheets.openTerms(ctxRef); } catch (_) {} }, 60); } return; }
       if (a === 'biz') { hideGate(true); if (ctxRef) { setTimeout(() => { try { ctxRef.sheets.openBiz(ctxRef); } catch (_) {} }, 60); } return; }
     });

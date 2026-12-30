@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing } from '../data.js';
+import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing, FREE_EVAL_SENTENCE } from '../data.js';
 import { loadReviews } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
@@ -73,7 +73,7 @@ export function html(ctx) {
         <p>${plan.name} · ${esc(r.addr)}</p>
         <p style="margin-top:-6px"><span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}" data-status-pill="${r.status}"><i></i>${STATUS_KO[r.status] || st.label}</span></p>
         <div class="btns">
-          <button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 17, stroke: 2 })}선생님 채팅</button>
+          <button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 17, stroke: 2 })}선생님 상담</button>
           <button class="btn line" type="button" data-act="manage">일정 변경·취소</button>
         </div>
         ${u.loggedIn
@@ -105,7 +105,7 @@ export function html(ctx) {
         <div class="wallet">
           <button type="button" data-act="passes" style="background:none;text-align:left"><span>남은 이용권</span><b>${wPass}</b></button>
           <button type="button" data-act="points" style="background:none;text-align:left"><span>포인트</span><b>${wPoints}</b></button>
-          <div><span>무료 평가</span><b>${wEval}</b></div>
+          <div><span>무료 평가 쿠폰</span><b>${wEval}</b></div>
         </div>
       </div>`
     : (kg ? `<div class="profile" id="myKakaoPending">
@@ -121,19 +121,29 @@ export function html(ctx) {
           <div><h2>로그인 전</h2><p>로그인하면 내 재활 메뉴가 열려요</p></div>
           <button class="btn line" type="button" data-act="login" style="margin-left:auto;width:auto;padding:0 14px;min-height:48px;font-size: var(--fs-15);font-weight:600;white-space:nowrap">로그인</button>
         </div>
-        <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
+        <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 쿠폰 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
       </div>`);
+
+  /* v242 — 뮤즈 P0-5: 마이 게스트/빈 상태에도 무료 평가 쿠폰 안내 + 다음 행동 1개를 둔다(화면 절반이 비어 보이지 않게) */
+  const guestEvalCard = !u.loggedIn ? `
+  <section class="my-eval242 ff240-band" id="myEvalCoupon242" aria-label="무료 평가 쿠폰 안내">
+    <p class="eyebrow">무료 평가 쿠폰</p>
+    <h3>무료로 첫 평가부터 시작해 보세요</h3>
+    <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
+    <button class="btn soft" type="button" data-act="findStart242" id="myEvalFind242">선생님 고르고 시작하기</button>
+  </section>` : '';
 
   return `
   <div class="topbar">
     <h1 class="ttl">마이</h1>
     <div class="spacer"></div>
-    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="notifs" aria-label="알림함">${icon('bell', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="settings" id="mySettingsBtn238" aria-label="설정">${icon('settings', { size: 23, stroke: 2 })}</button>
   </div>
 
   ${profile}
+  ${guestEvalCard}
   ${roleBand239}
   ${nextCard}
 
@@ -147,7 +157,7 @@ export function html(ctx) {
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>이용권 · 포인트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>기록 · 보호자 리포트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>` : `<div class="menu-card menu my-rows240">
-        <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 채팅<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 상담<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
@@ -205,7 +215,7 @@ export function html(ctx) {
   <!-- v240 — 마이는 법정 고지 + 버전에서 깔끔하게 끝난다(중복 더 알아보기·FAQ·병원 비교·상담 버튼 0) -->
   <div class="my-legal240" id="myLegal240">
     <div class="legal">
-      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담팀 대화방에서 남겨 주세요 · 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
+      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담팀 대화방에서 남겨 주세요 · 긴급·안전 문의 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
       <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
       <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
@@ -229,6 +239,7 @@ export function mount(host, ctx) {
     if (!b) return;
     const a = b.dataset.act;
     if (a === 'settings') ctx.go('settings', { push: true });
+    else if (a === 'findStart242') ctx.go('find');
     else if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
     else if (a === 'notices') ctx.sheets.openNotices(ctx);
     else if (a === 'book') {

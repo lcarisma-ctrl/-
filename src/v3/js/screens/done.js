@@ -63,7 +63,7 @@ export function html(ctx) {
 
   const heading = plan.price === 0 ? '무료 평가 요청을 보냈어요' : (paid ? '결제가 완료되고 예약 요청을 보냈어요' : '예약 요청을 보냈어요');
   const sub = confirmed
-    ? '예약이 확정됐어요. 이제 선생님 채팅이 열려요.<br>방문 전 궁금한 점을 남겨 보세요.'
+    ? '예약이 확정됐어요. 이제 선생님 상담이 열려요.<br>방문 전 궁금한 점을 남겨 보세요.'
     : '<b>아직 예약 확정이 아니에요.</b> 선생님이 일정을 확인하면 예약이 확정돼요.<br>확정되면 앱에서 상태가 바뀌어요.';
 
   return `
@@ -92,13 +92,13 @@ export function html(ctx) {
 
     <p class="notice" style="margin-bottom:18px">방문 전 준비물은 없어요. 편한 옷차림으로 기다려 주세요.<br>일정 변경·취소는 마이에서 할 수 있어요.</p>
 
-    <button class="btn" type="button" data-act="chat" style="max-width:340px">${icon(confirmed ? 'chat' : 'lock', { size: 19, stroke: 2 })}${confirmed ? '선생님과 채팅하기' : '선생님 채팅 (예약 확정 후 열려요)'}</button>
+    <button class="btn" type="button" data-act="chat" style="max-width:340px">${icon(confirmed ? 'chat' : 'lock', { size: 19, stroke: 2 })}${confirmed ? '선생님과 상담하기' : '선생님 상담 (예약 확정 후 열려요)'}</button>
     <button class="btn soft" type="button" data-act="records" style="max-width:340px;margin-top:9px">기록에서 확인하기</button>
     <button class="btn line" type="button" data-act="home" style="max-width:340px;margin-top:9px">홈으로 가기</button>
     ${u.loggedIn
     ? '<button class="btn line" type="button" data-act="sync" style="max-width:340px;margin-top:9px">예약 상태 새로고침</button>'
     : `<button class="btn line" type="button" data-act="login" style="max-width:340px;margin-top:9px">${u.kakaoGuest ? '번호 연결하고 예약 상태 받기' : '로그인하고 예약 상태 받기'}</button>`}
-    <p class="notice" id="doneStateNote241" style="margin-top:16px">예약 상태는 <b>선생님 확인 대기</b>에서 <b>예약 확정</b>으로 바뀌어요.<br>확정되면 선생님 채팅이 열립니다.</p>
+    <p class="notice" id="doneStateNote241" style="margin-top:16px">예약 상태는 <b>선생님 확인 대기</b>에서 <b>예약 확정</b>으로 바뀌어요.<br>확정되면 선생님 상담이 열립니다.</p>
   </div>`;
 }
 

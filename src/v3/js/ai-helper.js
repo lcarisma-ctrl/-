@@ -11,8 +11,8 @@ export const AI_QUICK = [
   '결제는 언제 열려요?',
 ];
 
-export const AI_GREETING = '안녕하세요, 똑똑쌤 AI 자동 안내 도우미예요. 비용·쿠폰·이용 방법은 여기서 바로 답해 드려요. 아래 빠른 질문을 누르거나 궁금한 점을 직접 입력해 주세요.';
-export const AI_NOTICE_LEAD = 'AI 자동 안내 도우미';
+export const AI_GREETING = '안녕하세요, 똑똑쌤 AI 도우미예요. 비용·쿠폰·이용 방법은 여기서 바로 답해 드려요. 아래 빠른 질문을 누르거나 궁금한 점을 직접 입력해 주세요.';
+export const AI_NOTICE_LEAD = '똑똑쌤 AI 도우미';
 export const AI_NOTICE_BODY = '사람 상담원이 아닌 자동 응답이에요. 확정된 요금·쿠폰·이용 방법만 자동으로 안내하고, 의학적 진단·처방은 할 수 없어요. 입력한 질문은 서버로 보내지 않고 이 기기에서만 처리돼요.';
 export const AI_TEAM_LEAD = '실제 예약·환불·개인 문의는 똑똑쌤 상담팀이 직접 도와드려요.';
 export const AI_TEAM_BTN = '똑똑쌤 상담팀 대화방으로 가기';
@@ -41,7 +41,7 @@ function costReply() {
 }
 
 function couponReply() {
-  return `첫 결제 시 40분 무료 평가 쿠폰이 함께 적용돼요.\n· 대상: 휴대폰 번호당 1회\n· 기간: 예약 확정 후 ${POLICY.evalValidDays}일 안\n· 내용: ${POLICY.evalMin}분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표 상담\n이미 평가를 받으셨다면 방문 재활 1회(${won(POLICY.price)}원)부터 시작해요.`;
+  return `원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요.\n· 대상: 휴대폰 번호당 1회\n· 기간: 예약 확정 후 ${POLICY.evalValidDays}일 안\n· 내용: ${POLICY.evalMin}분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표 상담\n이미 평가를 받으셨다면 방문 재활 1회(${won(POLICY.price)}원)부터 시작해요.`;
 }
 
 function refundReply() {
@@ -84,7 +84,7 @@ function insuranceReply() {
 }
 
 const RULES = [
-  { re: /^(안녕|하이|반가|hello|hi\b)/, reply: '안녕하세요, 똑똑쌤 AI 자동 안내 도우미예요. 비용·쿠폰·이용 방법이 궁금하면 아래 빠른 질문을 누르거나 직접 입력해 주세요.' },
+  { re: /^(안녕|하이|반가|hello|hi\b)/, reply: '안녕하세요, 똑똑쌤 AI 도우미예요. 비용·쿠폰·이용 방법이 궁금하면 아래 빠른 질문을 누르거나 직접 입력해 주세요.' },
   { re: /(고마|감사|땡큐|thanks)/, reply: '도움이 됐다니 다행이에요. 더 궁금한 점이 있으면 이어서 물어보세요.' },
   { re: /(쿠폰|무료\s*평가|평가\s*(는|가)?\s*무료|무료로|공짜|무료인)/, reply: couponReply },
   { re: /(몇\s*분|시간|소요|걸려|오래\s*걸|방문\s*시간|진행\s*시간)/, reply: `방문 재활은 1회 60분, 첫 방문 평가는 ${POLICY.evalMin}분이에요. 첫 방문 평가는 예약 확정 후 ${POLICY.evalValidDays}일 안에 받을 수 있어요.` },

@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML, supplyState, SUPPLY_STATE } from '../data.js';
+import { BRAND, PARTNERS, PLANS, EXERCISE_CHECKS, GOAL_PRESETS, SELF_MOTION, DAY_KO, holidayNameOf, holidayShortOf, monthCalendarHTML, supplyState, SUPPLY_STATE, FREE_EVAL_SENTENCE } from '../data.js';
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadRecords } from '../core/live.js';
 import * as store from '../core/store.js';
@@ -384,20 +384,20 @@ function scheduleHtml(ctx) {
   /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '첫 방문 무료 평가'}</p>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '무료 평가 쿠폰'}</p>
       ${supplySt === SUPPLY_STATE.S0
     ? `<h3>아직 방문 일정이 없어요</h3>
-      <p>선생님이 합류하면 첫 방문 평가 40분이 무료예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
+      <p>${FREE_EVAL_SENTENCE} 선생님이 합류하면 첫 방문 평가 40분으로 진행돼요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
       <button class="btn" type="button" data-act="notify">합류 소식 받기</button>
-      <button class="btn line" type="button" data-act="consult" style="margin-top:8px">상담 문의</button>`
+      <button class="es-link" type="button" data-act="consult" style="margin-top:10px">상담 문의</button>`
     : (supplySt === SUPPLY_STATE.S1
       ? `<h3>예약이 열리면 여기에 보여요</h3>
-      <p>확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요.</p>
+      <p>확인을 마친 선생님이 있어요. 보험 가입이 끝나면 예약·결제가 열려요. ${FREE_EVAL_SENTENCE}</p>
       <button class="btn" type="button" data-act="notify">합류 소식 받기</button>`
-      : `<h3>아직 예약이 없어요.<br>무료 평가부터 시작해 보세요</h3>
-      <p>평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
+      : `<h3>아직 예약이 없어요</h3>
+      <p>${FREE_EVAL_SENTENCE} 평가 결과를 보고 계속할지 결정하시면 돼요. 강요하지 않습니다.</p>
       <button class="btn" type="button" data-act="book">무료 평가 요청하기</button>
-      <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 찾기</button>`)}
+      <button class="es-link" type="button" data-act="find" style="margin-top:10px">선생님 찾기</button>`)}
     </div>` : '';
   /* v238 — 상태 필터 칩 + 개수 (다크 필 = 선택) · 풀프레임 헤어라인 행 */
   const bkFilter = ['all', 'upcoming', 'done', 'canceled'].includes(ctx.state.manageBkFilter) ? ctx.state.manageBkFilter : 'all';
@@ -557,8 +557,8 @@ function logsHtml(ctx) {
     const items = [];
     if (active) {
       items.push(tl('done', 'check', '예약 요청 완료', whenOf(ctx, active), active.status === 'confirmed' ? '예약 확정' : '선생님 확인 대기'));
-      if (active.status === 'confirmed') items.push(tl('now', 'badge-check', '예약 확정', `${ctx.teacherSubject(ctx.partner(active.partnerId))} 방문을 준비하고 있어요. 선생님 채팅이 열려 있어요.`, ctx.dateLabelIso(active.dateIso)));
-      else items.push(tl('now', 'timer', '선생님 확인 대기', '일정이 확정되면 상태가 바뀌고 선생님 채팅이 열려요.', ''));
+      if (active.status === 'confirmed') items.push(tl('now', 'badge-check', '예약 확정', `${ctx.teacherSubject(ctx.partner(active.partnerId))} 방문을 준비하고 있어요. 선생님 상담이 열려 있어요.`, ctx.dateLabelIso(active.dateIso)));
+      else items.push(tl('now', 'timer', '선생님 확인 대기', '일정이 확정되면 상태가 바뀌고 선생님 상담이 열려요.', ''));
     }
     const doneShown = completed.slice(0, 5);
     doneShown.forEach((b) => items.push(tl('done', 'activity', '방문 완료', whenOf(ctx, b), ctx.dateLabelIso(b.dateIso))));
@@ -573,7 +573,7 @@ function logsHtml(ctx) {
 
     body = `<div class="card" style="padding:22px 20px 6px"><div class="timeline">${items.join('')}</div></div>`
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">'
-      + `<button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 채팅</button>`
+      + `<button class="btn soft" type="button" data-act="chat">${icon(ctx.chatOpen() ? 'chat' : 'lock', { size: 18, stroke: 2 })}선생님 상담</button>`
       + '<button class="btn line" type="button" data-act="report">리포트 미리보기</button></div>';
   } else {
     body = `<div class="rec-empty empty-state" id="recEmpty238"><span class="es-ic" aria-hidden="true">${icon('activity', { size: 22, stroke: 2 })}</span><h3>아직 기록이 없어요</h3>`
@@ -635,6 +635,7 @@ function guestManagePane203(ctx, seg) {
           </div>
           ${recordSampleHTML()}
         </details>` : '';
+  /* v242 — 뮤즈 P0-5: 비로그인/0건 상태를 상태 설명 + 다음 행동 1개 + 무료 평가 쿠폰 안내로 정돈 */
   return `<div class="pad" id="manageGuestPane" role="tabpanel" aria-labelledby="${seg === 'schedule' ? 'msegSchedule' : 'msegLogs'}" tabindex="0" style="padding-top:16px">
         <div class="locked-card" id="manageGuestLock">
           <span class="lock-ic">${icon('lock', { size: 24, stroke: 2 })}</span>
@@ -642,9 +643,13 @@ function guestManagePane203(ctx, seg) {
           <p>${kk ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 방문 일정과 선생님 기록을 이어서 볼 수 있어요.' : '방문 일정·선생님 기록·보호자 리포트는 로그인한 계정에만 보여드려요. 예시나 가짜 기록은 실제 기록처럼 보여드리지 않아요.'}</p>
           <div class="lk-btns">
             <button class="btn soft" type="button" data-act="${kk ? 'kakaolink' : 'login'}">${kk ? '번호 연결하기' : '로그인하기'}</button>
-            <button class="btn line" type="button" data-act="find" style="margin-top:8px">선생님 먼저 보기</button>
           </div>
-        </div>${guide}
+        </div>
+        <section class="manage-eval242" id="manageEvalCard242" aria-label="무료 평가 쿠폰 안내">
+          <p class="eyebrow">무료 평가 쿠폰</p>
+          <h3>처음이라면 무료 평가부터 시작해요</h3>
+          <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
+        </section>${guide}
       </div>`;
 }
 
@@ -664,7 +669,7 @@ export function html(ctx) {
   <div class="topbar">
     <h1 class="ttl">관리</h1>
     <div class="spacer"></div>
-    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${sharePill}
   </div>
   <div class="mseg" id="manageSeg" role="tablist" aria-label="관리 보기">

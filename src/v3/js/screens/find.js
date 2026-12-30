@@ -102,7 +102,7 @@ function card(p, ctx) {
   const intro = partnerIntroLine223(p);
   const tags = (p.tags || []).slice(0, 3);
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
-  const couponTxt = example ? '첫 결제 시 40분 무료 평가 쿠폰 적용 예정' : '첫 결제 시 40분 무료 평가 쿠폰 포함';
+  const couponTxt = example ? '처음 결제할 때 무료 평가 쿠폰 적용 예정' : '처음 결제할 때 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
   /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행(하트·없는 기능 금지)
      v239 — 카드 안 반복 '합류 소식 받기' 버튼 제거: 소식 받기는 찾기 상단 안내 카드의 대표 버튼 1곳으로 단일화(카드는 상세 보기만) */
@@ -312,7 +312,7 @@ export function html(ctx) {
   <div class="topbar">
     <h1 class="ttl">선생님 찾기</h1>
     <div class="spacer"></div>
-    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     ${filterBtn}
   </div>
   <div class="ff240-head" id="findHead240">
@@ -481,8 +481,11 @@ export function mount(el, ctx) {
       else if (a === 'tconsult') {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;
+        const pfC = condLabelOf(p.field) || p.fieldLabel || '';
         ctx.state.consult.teacherId = p.id;
         ctx.state.consult.planId = '';
+        ctx.state.consult.fieldCtx = pfC;
+        ctx.state._consultKeepField = !!pfC;
         ctx.state._consultKeepTeacher = true;
         ctx.save();
         ctx.go('consult', { push: true });
@@ -495,7 +498,13 @@ export function mount(el, ctx) {
         const p = PARTNERS.find((x) => x.id === act.dataset.id);
         if (!p) return;
         if (!isPartnerBookable(p)) {
+          const pfB = condLabelOf(p.field) || p.fieldLabel || '';
+          const pend = ['eval', 'once', 'pack', 'pass'].includes(String(ctx.state._pendingBookPlan || '')) ? ctx.state._pendingBookPlan : '';
           ctx.state.consult.teacherId = p.id;
+          ctx.state.consult.fieldCtx = pfB;
+          ctx.state._consultKeepField = !!pfB;
+          ctx.state.consult.planId = pend;
+          ctx.state._consultKeepPlan = !!pend;
           ctx.state._consultKeepTeacher = true;
           ctx.save();
           ctx.go('consult', { push: true });

@@ -1,11 +1,11 @@
 import { icon } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE } from '../data.js';
+import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PROGRAM, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE, condLabelOf, FREE_EVAL_SENTENCE } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 import { live } from '../core/live.js';
 import { AI_QUICK, AI_GREETING, AI_NOTICE_LEAD, AI_NOTICE_BODY, AI_TEAM_BTN, aiReply } from '../ai-helper.js';
 
-export const title = '채팅 — 똑똑쌤';
+export const title = '상담 — 똑똑쌤';
 const RM = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,7 +24,7 @@ function aiBubble227(m) {
     return `<div class="cr-msg226 me227" data-ai-who="me"><div class="cr-bubble226 me227"><p>${escA(m.text)}</p></div></div>`;
   }
   return `<div class="cr-msg226 ai227" data-ai-who="ai"><span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 18, stroke: 2 })}</span>`
-    + `<div class="cr-bubble226 ai227"><b>AI 자동 안내 도우미</b><p>${escA(m.text)}</p>`
+    + `<div class="cr-bubble226 ai227"><b>똑똑쌤 AI 도우미</b><p>${escA(m.text)}</p>`
     + (m.medical ? `<a class="btn ai-119227" href="tel:119">${icon('phone', { size: 16, stroke: 2 })}119에 전화하기</a>` : '')
     + (m.toTeam ? `<button class="btn line ai-tobubble227" type="button" data-act="toTeamRoom">${icon('users', { size: 16, stroke: 2 })}${escA(AI_TEAM_BTN)}</button>` : '')
     + '</div></div>';
@@ -70,6 +70,17 @@ export function html(ctx) {
   if (contextQ) ctxBits.push(`검색어: ${escA(contextQ)}`);
   const ctxLine = ctxBits.join(' · ');
   const ctxTail = contextQ ? ' 맥락과 함께 전달돼요.' : '로 전달돼요.';
+  /* v242 — 뮤즈 P0-4: 상세·가격·홈·찾기 어디로 들어와도 같은 요약 칩(분야·프로그램·가격)이 보인다.
+     값이 없는 진입(예: 상담팀 대화방 기본)은 기본값(전체 · 첫 방문 무료 평가 40분 · 무료 쿠폰)으로 같은 칩을 보여 준다. */
+  const teacherField = teacher ? (condLabelOf(teacher.field) || teacher.fieldLabel || '') : '';
+  const fieldChip = fieldCtx || teacherField || '전체';
+  const progChip = CONSULT_PROGRAM(c.planId);
+  const ctxChipsHtml = `<div class="inq-ctx-chips" id="inqCtxChips242" role="list" aria-label="상담 맥락 요약">`
+    + `<span class="inq-ctx-chip" role="listitem" data-ctx="field"><i>분야</i>${escA(fieldChip)}</span>`
+    + `<span class="inq-ctx-chip" role="listitem" data-ctx="program"><i>프로그램</i>${escA(progChip.name)}</span>`
+    + `<span class="inq-ctx-chip" role="listitem" data-ctx="price"><i>가격</i>${escA(progChip.price)}</span>`
+    + (teacher ? `<span class="inq-ctx-chip" role="listitem" data-ctx="teacher"><i>선생님</i>${escA(teacher.name)}</span>` : '')
+    + '</div>';
   const proxyOn = !!c.proxy;
   /* v209 — 상담 폼 대폭 간소화: 이름·전화번호만 필수, 문의 내용·수술·진단 3칸은 기본 접힌 '추가 정보 입력(선택)' 아코디언으로 정리 */
   const baseOk207 = String(c.name || '').trim().length >= 2 &&
@@ -93,7 +104,7 @@ export function html(ctx) {
   if (ctx.chatOpen()) {
     const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
     const lastText = srvMsgs.length ? srvMsgs[srvMsgs.length - 1].text : (ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.');
-    chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 채팅하기">
+    chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 상담하기">
       ${avatarHtml(p, { cls: 'm223 m223-54' })}
       <span class="body">
         <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
@@ -106,12 +117,12 @@ export function html(ctx) {
     const kg = ctx.user().kakaoGuest;
     chatBlock = `<div class="locked-card">
       <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
-      <h4>${kg ? '휴대폰 번호를 연결하면 선생님 채팅이 열려요' : (requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 채팅이 열려요')}</h4>
+      <h4>${kg ? '휴대폰 번호를 연결하면 선생님 상담이 열려요' : (requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 상담이 열려요')}</h4>
       <p>${kg
-    ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.'
+    ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 상담이 열려요. 그 전에는 카카오 채널이나 상담 신청으로 먼저 물어보세요.'
     : (requested
-      ? `${p.name}의 일정이 확정되면 이곳에서 1:1 채팅이 열려요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.`
-      : '무료 평가 신청 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 채팅이 열립니다.')}</p>
+      ? `${p.name}의 일정이 확정되면 이곳에서 1:1 상담이 열려요. 그 전에는 카카오 채널이나 상담 신청으로 먼저 물어보세요.`
+      : '예약 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 상담이 열립니다.')}</p>
     </div>`;
   }
 
@@ -191,13 +202,14 @@ export function html(ctx) {
     ${c.done ? '' : formOpenBtn211}
     <div id="inqFormWrap" ${(c.done || !formOpen211) ? 'hidden' : ''}>
       <p class="inq-lead209" id="inqLead209">1분이면 돼요 · 이름과 연락처만 필수예요</p>
-      ${ctxLine ? `<div class="inq-context" id="inqContext">
-        <p>${ctxLine}${ctxTail} 답변은 카카오 또는 똑똑쌤 상담팀 전화로 드립니다.</p>
+      <div class="inq-context" id="inqContext">
+        ${ctxChipsHtml}
+        ${ctxLine ? `<p class="inq-ctx-line">${ctxLine}${ctxTail} 답변은 카카오 또는 똑똑쌤 상담팀 전화로 드립니다.</p>
         <div class="inq-ctx-acts">
           ${ctxFillShown ? `<button type="button" id="inqCtxFill" data-act="ctx-fill">문구 넣기</button>` : ''}
           <button type="button" data-act="clear-teacher" aria-label="고른 상담 항목 빼기">선택 취소</button>
-        </div>
-      </div>` : ''}
+        </div>` : ''}
+      </div>
       <div class="who234" id="inqWho234">
         <p class="who234-q" id="inqWhoQ234">누가 상담을 신청하나요?</p>
         <div class="who234-seg" role="radiogroup" aria-labelledby="inqWhoQ234">
@@ -307,7 +319,7 @@ export function html(ctx) {
       <p>실제 예약·환불·개인 문의는 똑똑쌤 상담팀이 도와드려요.</p>
       <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('users', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
     </div>
-    <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
+    <p class="cr-help226">통화가 필요하면 상담팀 대화방에서 ‘전화로 답변받기’로 번호를 남겨 주세요 · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
   </div>`;
   }
 
@@ -333,7 +345,7 @@ export function html(ctx) {
       <a class="btn kk" id="consultKakao211" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">${icon('kakao', { size: 19, stroke: 2 })}카카오톡으로 상담하기</a>
       <button class="btn line" id="consultPhone211" type="button" data-act="toInquiry">${icon('phone', { size: 18, stroke: 2 })}전화로 답변받기</button>
     </div>
-    <p class="cr-help226">급한 연락은 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a> 로 전화 주세요.</p>
+    <p class="cr-help226">통화가 필요하면 ‘전화로 답변받기’에 번호를 남겨 주세요. 확인한 뒤 남겨주신 번호로 전화드려요 · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
     <div class="sec" id="inquiry">
       <div class="sec-head"><div><h3>메시지 남기기</h3><p>이름과 번호를 남기면 상담팀이 확인 후 답변드려요</p></div></div>
       ${form}
@@ -345,7 +357,7 @@ export function html(ctx) {
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="chatExit" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <h1 class="ttl">채팅</h1>
+    <h1 class="ttl">상담</h1>
     <div class="spacer"></div>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
@@ -374,6 +386,12 @@ export function html(ctx) {
         <span class="cr226-chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
       </button>
     </div>
+    ${!ctx.chatOpen() ? `<section class="consult-eval242" id="consultEvalCard242" aria-label="무료 평가 쿠폰 안내">
+      <p class="eyebrow">무료 평가 쿠폰</p>
+      <b class="ce-t242">무료로 첫 평가부터 시작해 보세요</b>
+      <p class="ce-p242">${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
+      <button class="btn soft" type="button" data-act="goFind242" id="consultGoFind242">선생님 고르고 시작하기</button>
+    </section>` : ''}
   </div>`;
 }
 
@@ -662,6 +680,7 @@ export function mount(el, ctx) {
     if (b) {
       const a = b.dataset.act;
       if (a === 'noti') ctx.sheets.openNotifs(ctx);
+      else if (a === 'goFind242') ctx.go('find');
       else if (a === 'openchat') ctx.go('chat', { push: true });
       else if (a === 'openTeamRoom' || a === 'toTeamRoom') setRoom227('team');
       else if (a === 'openAiRoom') setRoom227('ai');

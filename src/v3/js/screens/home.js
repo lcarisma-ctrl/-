@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, SUPPLY_STATE, realPartners } from '../data.js';
+import { BRAND, trustItems, PARTNERS, PLANS, won, CONDS, supplyState, SUPPLY_STATE, realPartners, FREE_EVAL_SENTENCE, consultTypeForPlan } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
@@ -8,7 +8,7 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
 /* v225 — 홈 A안: 웜 히어로 → 분야 6타일 → peek 캐러셀 → 딥네이비 가격 → 조용한 링크 2개
    → 의료기관 아님(얇은 1줄) → 안내·사업자 정보 펼치기
    · v227 — '더 알아보기'(자가 측정·이용 과정·후기)와 '자주 묻는 질문·병원 통원 비교' 아코디언은 마이 페이지 맨 아래로 이동
-   · '첫 결제 시 40분 무료 평가 쿠폰'은 홈 전체 2회(히어로 칩 + 가격 첫 행 무료)만
+   · 무료 평가 쿠폰은 홈에서 히어로 칩 + 가격 첫 행(무료 쿠폰) + 한 문장 안내(#homeEvalNote242)로만
    · 캐러셀 1번 슬라이드는 '진행 순서' — 쿠폰 반복 문구·가격 benefit 줄 삭제 */
 function gateShowing(ctx) {
   try {
@@ -111,13 +111,13 @@ export function html(ctx) {
       ${icon('pin', { size: 14, stroke: 2 })}<span data-home-region>${pillLabel}</span>${icon('chev-down', { size: 14, stroke: 2 })}
     </button>
     <!-- v231 — 채팅 화면을 대신하는 상시 입구: 상단 헤더 채팅 아이콘(44×44) -->
-    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="채팅·상담">${icon('chat', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn chat-hdr231" type="button" data-act="chatTop" aria-label="상담">${icon('chat', { size: 23, stroke: 2 })}</button>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
 
   <!-- v225 · 히어로 — v240: 둥근 외곽 박스 제거 → 좌우 풀폭 흰 밴드(padding 20/20/22) · 하단 8px #F2F4F6 디바이더 -->
   <section class="hello hello223 hello224 hello225 ff240-band ff240-hero" aria-label="똑똑쌤 소개">
-    <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 40분 무료 평가 쿠폰</span></p>
+    <p class="coupon-chip224" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>처음 결제할 때 무료 평가 쿠폰</span></p>
     <h1>원하는 선생님을<br>직접 고르세요</h1>
     <p class="hello-sub223 hello-sub224" id="homeSub223">${esc(helloSub223)}</p>
     <div class="hello-cta hello-cta231">
@@ -172,9 +172,9 @@ export function html(ctx) {
         <button class="price-policy" type="button" data-act="policy">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
         <div class="price-rows">
-          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval">
+          <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="eval" id="homePriceEval">
             <span class="l"><b>첫 방문 무료 평가 40분</b><span>움직임·근력·균형 평가</span></span>
-            <span class="r"><b>무료</b><span>휴대폰 번호 기준 1회</span></span>
+            <span class="r"><b>무료 쿠폰</b><span>휴대폰 번호 기준 1회</span></span>
           </button>
           <button class="price-row" type="button" data-act="${bookable ? 'book' : 'consult'}" data-plan="once">
             <span class="l"><b>방문 재활 1회</b><span>60분 · 맞춤 운동 1회</span></span>
@@ -185,6 +185,8 @@ export function html(ctx) {
             <span class="r"><b>${won(BRAND.pack10)}원</b><span>완주 시 ${won(BRAND.reward)}P</span></span>
           </button>
         </div>
+        <!-- v242 — 무료 평가 정의 단일 문장(뮤즈 P0-1): 쿠폰·0원 상품·상담 신청으로 갈라지지 않게 홈 가격 카드에 한 줄로 못박는다 -->
+        <p class="price-coupon-note242" id="homeEvalNote242">${icon('ticket', { size: 14, stroke: 2 })}<span>${FREE_EVAL_SENTENCE}</span></p>
         <!-- v214 — 고객 화면에는 내부 수수료를 두지 않고, 구매 전 게스트에게는 확정 날짜 대신 조건형 유효기간만 보여 준다 -->
         <!-- v219 — 작은 안내문은 기본 접힘(details) -->
         <details class="price-rule-more219" id="homePriceRules219">
@@ -408,7 +410,7 @@ export function mount(el, ctx) {
       /* v214 — 심사 중(bookable=false)에는 예약 화면 대신 무료 평가 상담으로 보낸다 */
       if (!ctx.hasBookable()) {
         const pid0 = b.dataset.plan || 'eval';
-        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: pid0 === 'eval' ? '첫 방문 평가' : '가격·이용권', _formOpen211: true });
+        ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid0, type: consultTypeForPlan(pid0), _formOpen211: true });
         ctx.state._consultKeepPlan = true;
         ctx.state._consultKeepForm = true;
         ctx.go('consult', { anchor: 'inquiry' });
@@ -419,7 +421,7 @@ export function mount(el, ctx) {
       /* v180 — 히어로의 가격/평가 버튼에서 상담으로 이어질 때도 상품 맥락을 유지한다
          v218 — 40~60대 1탭 단축: 상담 화면에서 이름·연락처 폼을 바로 펼친 채로 문의 앵커로 이동 */
       const pid = b.dataset.plan || 'eval';
-      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: '첫 방문 평가', _formOpen211: true });
+      ctx.state.consult = Object.assign({}, ctx.state.consult, { planId: pid, type: consultTypeForPlan(pid), _formOpen211: true });
       ctx.state._consultKeepPlan = true;
       ctx.state._consultKeepForm = true;
       ctx.go('consult', { anchor: 'inquiry' });

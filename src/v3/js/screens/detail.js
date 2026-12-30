@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml, partnerBadgeOf, monogramOf } from '../data.js';
+import { BRAND, POLICY, PARTNERS, daysLabel, won, isPartnerBookable, isPartnerApproved, isExamplePartner, REFUND_FULL, normalizeCond, partnerMatchBasis, condLabelOf, RECOVERY_GUIDE, detailGuideFor, consultPrefillFor, avatarHtml, partnerBadgeOf, monogramOf, FREE_EVAL_SENTENCE } from '../data.js';
 import { live, loadReviews, reviewsForTeacher, reviewSummaryOf } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 
@@ -63,7 +63,7 @@ export function html(ctx, id) {
     <div class="ab-row ab-ok214"><b>지금 할 수 있어요</b><span>예약·결제를 지금 바로 할 수 있어요</span></div>
   </section>`
     : `<section class="avail-box214" id="detailAvailBox214" aria-label="지금 할 수 있는 것">
-    <div class="ab-row ab-ok214"><b>지금 할 수 있어요</b><span>무료 평가 상담 (카카오톡 · 상담 신청)</span></div>
+    <div class="ab-row ab-ok214"><b>지금 할 수 있어요</b><span>상담 신청 (카카오톡 · 상담팀 대화방)</span></div>
     <div class="ab-row ab-wait214"><b>예약·결제</b><span>${example ? '선생님 합류 후 열려요' : '보험 가입 후 열려요'}</span></div>
   </section>`;
 
@@ -105,9 +105,9 @@ export function html(ctx, id) {
     <!-- v233 — 혜택과 비용: 공개 가격 3값 + 첫 결제 쿠폰 + 상담 진입 (영수증형 목록) -->
     <section class="sec detail-benefits233" id="detailBenefits233" aria-label="혜택과 비용">
       <div class="sec-head"><h3>혜택과 비용</h3></div>
-      <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>첫 결제 시 40분 무료 평가 쿠폰</b>${bookable ? ' 포함' : ' · 예약·결제가 열리면 적용돼요'}</span></p>
+      <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>${FREE_EVAL_SENTENCE}</b>${bookable ? '' : ' 예약·결제가 열리면 적용돼요.'}</span></p>
       <div class="stat-line214" id="detailStatLine225">
-        <span><b>0원</b> 첫 방문 무료 평가 40분</span>
+        <span><b>쿠폰</b> 첫 방문 무료 평가 40분</span>
         <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
         <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
       </div>
@@ -160,7 +160,7 @@ export function html(ctx, id) {
         ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
         ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
-        ${row('첫 방문 무료 평가', '첫 결제 시 쿠폰 포함 · 휴대폰 번호 기준 1회')}
+        ${row('무료 평가 쿠폰', '처음 결제할 때 적용 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
@@ -186,7 +186,7 @@ export function html(ctx, id) {
         <summary>기록으로 이어져요</summary>
         <div class="card rec-card226">
           ${credRow('activity', '평가 → 방문 운동 일지', '첫 평가 결과와 회차별 운동·반응이 관리 탭 기록에 방문 운동 일지로 쌓여요')}
-          ${credRow('chat', '선생님 채팅', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
+          ${credRow('chat', '선생님 상담', '예약이 확정되면 방문 전 궁금한 점부터 방문 후 운동 질문까지 선생님과 앱에서 직접 이야기해요')}
           ${credRow('users', '보호자 리포트', '재평가 때 변화를 정리해 가족과 공유할 수 있어요')}
         </div>
       </details>
@@ -214,8 +214,8 @@ export function mount(el, ctx, id) {
   if (bookable) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
-    <button class="btn line" type="button" data-act="chat" aria-label="선생님 채팅">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>첫 결제 시 40분 무료 평가 쿠폰</small></button>
+    <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰</small></button>
   </div></div>`;
   } else {
     const label = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
@@ -225,26 +225,28 @@ export function mount(el, ctx, id) {
   }
   ctx.setFixed(fixedHtml);
 
-  /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 문의 문구에 자동 프리필한다
-     v192 — 기존 문의 본문이 이미 있으면 절대 덮어쓰지 않는다(데이터 유실 방지) */
+  /* v191 — 검색 → 상세 → 상담 맥락 유지: 찾기 검색어를 상담 맥락(칩)으로 넘긴다.
+     v242 — 뮤즈 P0-4: 상담 폼에 예시/샘플값을 미리 채우지 않는다(placeholder만 유지). 검색어는 맥락 칩·‘문구 넣기’로만 쓴다. */
   const goConsult = () => {
     const qctx = String((ctx.state.find && ctx.state.find.q) || '').trim();
     const c0 = ctx.state.consult;
     const prevQ = String(c0.contextQ || '');
     const prevPrefill = prevQ ? consultPrefillFor(prevQ) : '';
-    const curBody = String(c0.body || '');
-    if (qctx) {
-      if (!curBody.trim()) { c0.body = consultPrefillFor(qctx); c0._bodyPrefill = true; }
-      else if (curBody.trim() === consultPrefillFor(qctx)) { c0._bodyPrefill = true; }
-      else { c0._bodyPrefill = false; }
-    } else if (prevQ && curBody.trim() === prevPrefill) {
+    if (prevQ && String(c0.body || '').trim() === prevPrefill) {
       c0.body = '';
       c0._bodyPrefill = false;
     }
     c0.contextQ = qctx;
     ctx.state._consultKeepQ = !!qctx;
     ctx.state.consult.teacherId = p.id;
-    ctx.state.consult.planId = '';
+    /* v242 — 상담 맥락 요약 칩(분야·프로그램·가격)을 모든 진입점에서 유지한다.
+       상세에서 오면 선생님의 분야를, 가격표에서 상품을 고른 뒤라면 그 상품(_pendingBookPlan)을 맥락으로 승계한다. */
+    const pf = condLabelOf(p.field) || p.fieldLabel || '';
+    ctx.state.consult.fieldCtx = pf;
+    ctx.state._consultKeepField = !!pf;
+    const pendPlan = ctx.state._pendingBookPlan || '';
+    ctx.state.consult.planId = pendPlan;
+    ctx.state._consultKeepPlan = !!pendPlan;
     ctx.state._consultKeepTeacher = true;
     /* v241 — 홈 CTA 와 동일하게 상담 폼을 펼친 채 연다(접힌 채 열리던 불일치 해소) */
     ctx.state.consult._formOpen211 = true;
@@ -257,7 +259,13 @@ export function mount(el, ctx, id) {
       else ctx.toast('예약이 열리면 가장 먼저 알려드릴게요');
       return;
     }
-    ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: 'eval', dateIso: '', time: null, agree: false };
+    /* v242 — 뮤즈 P0-1: 홈 가격표에서 10회권 등 상품을 고른 뒤(_pendingBookPlan) 상세로 오면
+       '이 선생님으로 예약하기'가 무료 평가(eval)로 초기화되던 버그를 막는다. 선택 상품을 그대로 유지한다. */
+    const pendPlan = ['eval', 'once', 'pack', 'pass'].includes(String(ctx.state._pendingBookPlan || ''))
+      ? ctx.state._pendingBookPlan
+      : (['eval', 'once', 'pack', 'pass'].includes(String(ctx.state.booking && ctx.state.booking.product)) ? ctx.state.booking.product : 'eval');
+    ctx.state._pendingBookPlan = '';
+    ctx.state.booking = { ...ctx.state.booking, partnerId: p.id, step: 1, product: pendPlan, dateIso: '', time: null, agree: false };
     ctx.go(`booking/${p.id}`, { push: true });
   };
 

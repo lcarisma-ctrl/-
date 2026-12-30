@@ -13,6 +13,7 @@ import * as Records from './screens/records.js';
 import * as My from './screens/my.js';
 import * as Chat from './screens/chat.js';
 import * as Settings from './screens/settings.js';
+import * as Apply from './screens/apply.js';
 import { api } from './core/api.js';
 import * as auth from './core/auth.js';
 import * as store from './core/store.js';
@@ -20,14 +21,14 @@ import * as pay from './core/pay.js';
 import * as live from './core/live.js';
 import * as Gate from './core/gate.js';
 
-const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat, settings: Settings };
+const SCREENS = { home: Home, find: Find, detail: Detail, booking: Booking, done: Done, consult: Consult, records: Records, my: My, chat: Chat, settings: Settings, apply: Apply };
 /* v231 — 추천안 A: 하단 5칸 [홈][찾기][＋시작][관리][마이] · 채팅(상담)은 상단 헤더 채팅 아이콘 + ＋ 시작 시트로 이동 */
 const TABS = ['home', 'find', 'start', 'records', 'my'];
 const TAB_LABEL = { home: '홈', find: '찾기', start: '시작', records: '관리', my: '마이' };
 const TAB_ICON = { home: 'home', find: 'users', records: 'cal-check', my: 'user' };
-const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', settings: 'my', booking: null, done: null };
-const STACK = new Set(['detail', 'booking', 'done', 'chat', 'consult', 'settings']); // v232 — 채팅 리스트·방도 몰입 화면(탭바 숨김 · 상단 ← 로 나감) · v238 설정 전용 화면
-const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my', settings: 'my' };
+const TAB_OF = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: null, chat: null, my: 'my', settings: 'my', booking: null, done: null, apply: null };
+const STACK = new Set(['detail', 'booking', 'done', 'chat', 'consult', 'settings', 'apply']); // v232 — 채팅 리스트·방도 몰입 화면(탭바 숨김 · 상단 ← 로 나감) · v238 설정 전용 화면
+const STAGE_STEP = { home: 'home', find: 'find', detail: 'find', records: 'records', consult: 'consult', chat: 'consult', booking: 'booking', done: 'booking', my: 'my', settings: 'my', apply: 'home' };
 
 const FONT_KEY = 'ttokttok.fontScale';
 
@@ -89,6 +90,8 @@ const state = {
   bookmark: null,
   callbacks: [],
   chatServer: { bookingId: '', messages: [] },
+  /* v242 — 선생님 지원서(본 앱 안 2단계) */
+  apply: null,
 };
 
 let stack = [];
@@ -516,14 +519,14 @@ const STAGE_COPY_229 = {
     points: ['다음 방문과 일정 변경', '방문 기록·운동 일지', '가족과 기록 공유'],
   },
   consult: {
-    eyebrow: '채팅',
-    title: '궁금한 점은<br><em>채팅</em>으로 편하게',
+    eyebrow: '상담',
+    title: '궁금한 점은<br><em>상담</em>으로 편하게',
     lead: '똑똑쌤 상담팀과 AI 도우미가 비용·이용 방법을 안내해요.',
     points: ['자주 묻는 질문 13개 검색', '예약·환불은 상담팀이 답해요', '긴급 상황은 119로 연락'],
   },
   chat: {
-    eyebrow: '채팅',
-    title: '담당 선생님과<br><em>대화</em>를 이어가세요',
+    eyebrow: '상담',
+    title: '담당 선생님과<br><em>상담</em>을 이어가세요',
     lead: '예약이 확정되면 담당 선생님과 이 대화방에서 이야기할 수 있어요.',
     points: ['방문 전 궁금한 점 질문', '일정 변경은 관리 탭에서'],
   },
@@ -538,6 +541,12 @@ const STAGE_COPY_229 = {
     title: '계정과<br><em>앱 정보</em>를 한곳에',
     lead: '계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보를 설정 화면에서 바꿀 수 있어요.',
     points: ['계정·보안', '알림·연락', '약관·앱 정보'],
+  },
+  apply: {
+    eyebrow: '선생님 지원',
+    title: '함께할<br><em>선생님</em>을 찾아요',
+    lead: '회당 70,000원 고정 · 가능한 요일·시간·지역은 본인 선택 · 고양 전체 모집',
+    points: ['회당 70,000원 고정', '보험은 활동 시작 전 회사 일괄 가입 예정', '고양 전체 모집'],
   },
 };
 function syncStageCopy(name) {
@@ -946,6 +955,8 @@ function loadSaved() {
       state.callbacks = [];
       state.recentSearch = [];
     }
+    /* v242 — 선생님 지원서 초안 복원 */
+    if (s.apply && typeof s.apply === 'object') state.apply = Object.assign({ step: 'intro', busy: false, error: '', appId: '' }, s.apply, { busy: false });
     /* v165 — 작성 중이던 예약(상품·단계·날짜·시간) 복원 */
     if (s.booking && typeof s.booking === 'object') {
       const bk = Object.assign(freshBooking(), s.booking);
@@ -1154,7 +1165,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v241',
+  version: 'v242',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

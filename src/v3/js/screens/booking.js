@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML, avatarHtml } from '../data.js';
+import { BRAND, PARTNERS, PLANS, TIMES, DAY_KO, won, daysLabel, SYMPTOMS, SAFE_OPTIONS, CONSENT_ITEMS, isPartnerReviewing, isPartnerBookable, isPartnerApproved, POLICY, holidayNameOf, monthCalendarHTML, avatarHtml, FREE_EVAL_SENTENCE, condLabelOf, consultTypeForPlan } from '../data.js';
 import { api } from '../core/api.js';
 import * as store from '../core/store.js';
 import * as pay from '../core/pay.js';
@@ -156,7 +156,7 @@ function sumRowsHTML(plan, coupon) {
     <div class="sum-row"><span class="rk">${plan.name}</span><b class="rv">${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>
     ${plan.id === 'pack' ? `<div class="sum-row"><span class="rk">10회 완주 포인트 <small>결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b class="rv is-point">+${won(BRAND.reward)}P</b></div>` : ''}
     ${plan.isPass ? '<div class="sum-row"><span class="rk">이용권 차감</span><b class="rv is-point">1회</b></div>' : ''}
-    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">첫 결제 쿠폰 <small>첫 방문 무료 평가 40분</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
+    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">무료 평가 쿠폰 <small>첫 방문 무료 평가 40분 · 휴대폰 번호 기준 1회</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
     ${cp ? `<div class="sum-row"><span class="rk">${cpTitle} 할인 <small>상담팀 확인 후 카드 취소·환불</small></span><b class="rv is-point">-${won(cpAmt)}원</b></div>` : ''}
     <div class="sum-row total"><span class="rk">${plan.price === 0 ? '결제 금액' : '카드 결제 금액'}</span><b class="rv">${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>
     ${cp ? `<div class="sum-row" data-final-pay><span class="rk">쿠폰 반영 최종 부담</span><b class="rv">${won(finalPay)}원</b></div>` : ''}
@@ -178,7 +178,7 @@ function couponChipsHTML(ctx, b, plan) {
   const list = (ctx.state.coupons || []).filter((c) => c && !c.used);
   if (!list.length) return '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
   return list.map((c) => `<button class="chip" type="button" data-coupon-pick="${c.id}" aria-pressed="${usable && b.couponId === c.id}" ${usable ? '' : 'disabled aria-disabled="true"'}>${String(c.title || '쿠폰').replace(/</g, '&lt;')} -${won(Math.min(Number(c.amount) || 0, Math.max(0, plan.price)))}원</button>`).join('')
-    + (usable ? '' : '<span class="mini-note" style="flex-basis:100%">무료 평가·이용권 사용에는 쿠폰이 적용되지 않아요</span>')
+    + (usable ? '' : '<span class="mini-note" style="flex-basis:100%">할인 쿠폰은 무료 평가·이용권 사용에는 적용되지 않아요</span>')
     + '<button class="chip" type="button" data-act="coupons">쿠폰 등록 · 쿠폰함</button>';
 }
 
@@ -229,18 +229,18 @@ function blockedHTML(p, ctx) {
   const approvedPending = isPartnerApproved(p);
   const badge = approvedPending ? '예약 준비 중' : '예시';
   const body = approvedPending
-    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 무료 평가 상담을 먼저 받아 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
-    : '선생님이 합류하면 예약·결제가 열려요. 지금은 카카오톡 채널이나 전화로 먼저 상담해 주세요. 상담을 남겨 주시면 합류 소식을 우선 안내해 드려요.';
+    ? '배상책임보험 가입(활동 시작 전 적용)과 활동 시작이 확인되면 예약·결제가 열려요. 지금은 카카오톡 채널이나 상담 신청으로 먼저 물어봐 주세요. 상담을 남겨 주시면 예약이 열릴 때 우선 안내해 드려요.'
+    : '선생님이 합류하면 예약·결제가 열려요. 지금은 카카오톡 채널이나 상담 신청으로 먼저 물어봐 주세요. 상담을 남겨 주시면 합류 소식을 우선 안내해 드려요.';
   return `
   <div class="topbar">
     <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <h1 class="ttl">무료 평가 상담</h1>
+    <h1 class="ttl">상담 신청</h1>
   </div>
   <div class="pad" style="padding-top:8px">
     <section class="card consult-turn214" id="bookingBlocked" role="note">
       <span class="consult-turn-ic214" aria-hidden="true">${icon('chat', { size: 24 })}</span>
       <span class="badge consult-turn-badge214">${escA(badge)}</span>
-      <h3>지금은 무료 평가 상담만 먼저 받아요</h3>
+      <h3>지금은 상담만 먼저 받아요</h3>
       <p>${body}</p>
       <a class="btn consult-turn-kakao214" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
       <button class="btn line" type="button" data-act="consult">상담 신청하기</button>
@@ -360,7 +360,7 @@ export function html(ctx) {
     </div>
     <div class="book-card">
       <h3>무엇을 예약할까요?</h3>
-      <p class="hint">무료 평가는 휴대폰 번호 기준 1회 무료예요. 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
+      <p class="hint" id="bookEvalHint242">${FREE_EVAL_SENTENCE} 무료 평가는 휴대폰 번호 기준 1회 · 이미 사용하셨다면 1회권 ${won(BRAND.price)}원으로 자동 전환됩니다.</p>
       <div id="planList">${planListHTML(b, ctx)}</div>
       <p class="book-rule198" id="bookRule198"><b>포인트</b> 10회 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립 · 이용권 결제 최대 30% 사용 · 적립 후 12개월 유효</p>
     </div>
@@ -548,7 +548,13 @@ export function mount(el, ctx) {
       const act = e.target.closest('[data-act]');
       if (!act) return;
       const a = act.dataset.act;
-      if (a === 'consult') { ctx.state.consult.teacherId = p0.id; ctx.state.consult.planId = (b && b.product) || 'eval'; ctx.state.consult.type = (b && b.product && b.product !== 'eval') ? '가격·이용권' : '첫 방문 평가'; ctx.state._consultKeepTeacher = true; ctx.state._consultKeepPlan = true; ctx.go('consult', { push: true, anchor: 'inquiry' }); }
+      if (a === 'consult') {
+        const pf0 = condLabelOf(p0.field) || p0.fieldLabel || '';
+        ctx.state.consult.teacherId = p0.id; ctx.state.consult.planId = (b && b.product) || 'eval'; ctx.state.consult.type = consultTypeForPlan(ctx.state.consult.planId);
+        ctx.state.consult.fieldCtx = pf0; ctx.state._consultKeepField = !!pf0;
+        ctx.state._consultKeepTeacher = true; ctx.state._consultKeepPlan = true; ctx.state._consultKeepForm = true; ctx.state.consult._formOpen211 = true;
+        ctx.go('consult', { push: true, anchor: 'inquiry' });
+      }
       else if (a === 'back') ctx.back('home');
       else if (a === 'find') ctx.go('find');
     });

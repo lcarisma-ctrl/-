@@ -215,6 +215,8 @@ export function saveV3State(state) {
       callbacks: state.callbacks || [],
       /* v165 — 작성 중인 예약(상품·날짜·단계)을 새로고침·로그인 복귀 뒤에도 잃지 않게 저장 */
       booking: state.booking ? (() => { const b = JSON.parse(JSON.stringify(state.booking || {})); delete b._fromDraft; delete b._payBusy; return b; })() : null,
+      /* v242 — 선생님 지원서 초안(본 앱 안 지원 화면) */
+      apply: state.apply ? (() => { const a = JSON.parse(JSON.stringify(state.apply || {})); delete a.busy; return a; })() : null,
     };
     localStorage.setItem(V3_STATE_KEY, JSON.stringify(out));
     return true;

@@ -92,6 +92,8 @@ export const api = {
   otpSend(phone) { return apiPost('/api/otp/send', { phone }); },
   otpVerify(phone, code) { return apiPost('/api/otp/verify', { phone, code: String(code == null ? '' : code) }); },
   intakeBooking(payload) { return apiPost('/api/intake/booking', payload); },
+  /* v242 — 선생님 지원서를 본 앱(390px) 안에서 접수한다(ops.html 로 넘어가지 않는다) */
+  intakeTeacher(payload) { return apiPost('/api/intake/teacher', payload); },
   intakeMine(token, phone) { return apiPost('/api/intake/mine', { phone, token }); },
   intakeChange(token, phone, id, action, opts) {
     return apiPost('/api/intake/change', Object.assign({ phone, token, id, action }, opts || {}));

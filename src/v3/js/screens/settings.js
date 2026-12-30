@@ -10,8 +10,8 @@ export const title = '설정 — 똑똑쌤';
 const appVersion = () => {
   try {
     const m = typeof document !== 'undefined' && document.querySelector('meta[name="app-version"]');
-    return (m && m.getAttribute('content')) || 'v241';
-  } catch (_) { return 'v241'; }
+    return (m && m.getAttribute('content')) || 'v242';
+  } catch (_) { return 'v242'; }
 };
 
 const CHEV = `<span class="chev" aria-hidden="true">${icon('chev-right', { size: 18, stroke: 2 })}</span>`;
@@ -60,7 +60,8 @@ export function html(ctx) {
     row('공지사항', 'notices', ''),
     row('자주 묻는 질문 13개', 'gofaq', '검색'),
     linkRow('카카오 채널 문의', BRAND.kakaoUrl, '카카오톡', ' target="_blank" rel="noopener"'),
-    linkRow('전화 상담', 'tel:031-919-8577', '031-919-8577'),
+    /* v242 — FAQ("전화 상담은 운영하지 않아요")와 충돌하던 직행 전화 행을 '전화로 답변받기'(번호 남기면 상담팀이 전화)로 통일 */
+    row('전화로 답변받기', 'callback', '번호 남기면 전화드려요'),
   ].join('');
 
   const legalsRows = [
@@ -132,6 +133,7 @@ export function mount(el, ctx) {
     if (a === 'notiset') { ctx.sheets.openNotiSet(ctx); return; }
     if (a === 'notices') { ctx.sheets.openNotices(ctx); return; }
     if (a === 'gofaq') { ctx.state._consultFaqOpen228 = true; ctx.go('consult', { anchor: 'faq' }); return; }
+    if (a === 'callback') { ctx.sheets.openCallback(ctx); return; }
     if (a === 'policy') { ctx.sheets.openPolicy(ctx); return; }
     if (a === 'terms') { ctx.sheets.openTerms(ctx); return; }
     if (a === 'biz') { ctx.sheets.openBiz(ctx); return; }

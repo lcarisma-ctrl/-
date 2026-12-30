@@ -3,7 +3,7 @@ import { PARTNERS, CHAT_QUICK, avatarHtml } from '../data.js';
 import { sessionToken, sessionPhone } from '../core/auth.js';
 import { live, loadChat, sendChat } from '../core/live.js';
 
-export const title = '선생님 채팅 — 똑똑쌤';
+export const title = '선생님 상담 — 똑똑쌤';
 
 function nowTime() {
   const d = new Date();
@@ -53,13 +53,13 @@ function bubblesHtml(ctx, serverMode) {
         : '<div class="msg-sys"><span>서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</span></div>')
       : '';
     const emptyNote = (!msgs.length && !live.chat.error)
-      ? `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
+      ? `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 상담이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>`
       : '';
     return `${errNote}${emptyNote}${out}`;
   }
   const msgs = ctx.state.chat.messages || [];
   const local = msgs.map((m) => `<div class="msg me"><div class="bubble">${esc(m.text)}</div><span class="stamp">${esc(m.time || '')}</span></div>`).join('');
-  return `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 채팅이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
+  return `<div class="msg-sys"><span>${esc(ctx.teacherAnd(p))}의 상담이 열렸어요. 방문 전 궁금한 점을 편하게 남겨 주세요.</span></div>${local}`
     + (msgs.length ? '<div class="msg-sys"><span>지금 보내는 메시지는 이 기기에만 저장돼요.</span></div>' : '');
 }
 
@@ -71,13 +71,13 @@ export function html(ctx) {
     return `
     <div class="topbar">
       <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-      <h1 class="ttl">선생님 채팅</h1>
+      <h1 class="ttl">선생님 상담</h1>
     </div>
     <div class="pad">
       <div class="locked-card" style="margin-top:24px">
         <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
-        <h4>예약 확정 후 선생님 채팅이 열려요</h4>
-        <p>예약이 확정되면 담당 선생님과 1:1 채팅을 시작할 수 있어요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.</p>
+        <h4>예약 확정 후 선생님 상담이 열려요</h4>
+        <p>예약이 확정되면 담당 선생님과 1:1 상담을 시작할 수 있어요. 그 전에는 카카오 채널이나 전화 문의로 먼저 물어보세요.</p>
         <div class="lk-btns"><button class="btn soft" type="button" data-act="toConsult">상담팀 대화방으로 가기</button></div>
       </div>
     </div>`;
@@ -105,9 +105,9 @@ export function html(ctx) {
       <b>${esc(p.name)}<span class="badge">담당 선생님</span></b>
       <span><i></i>${esc(p.fieldLabel)} · 보통 당일 답변해요</span>
     </div>
-    <button class="iconbtn" type="button" data-act="info" aria-label="채팅 안내">${icon('info', { size: 23, stroke: 2 })}</button>
+    <button class="iconbtn" type="button" data-act="info" aria-label="상담 안내">${icon('info', { size: 23, stroke: 2 })}</button>
   </div>
-  <div class="chat-notice"><b>채팅 안내</b> 예약이 확정된 방문의 담당 선생님·운영팀과 1:1로 대화해요. 메시지는 서버에 저장되어 앱을 다시 열어도 이어져요. 방문 중에는 답변이 늦을 수 있고, 통증이 심하거나 응급 상황이면 채팅보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저입니다.</div>
+  <div class="chat-notice"><b>상담 안내</b> 예약이 확정된 방문의 담당 선생님·운영팀과 1:1로 대화해요. 메시지는 서버에 저장되어 앱을 다시 열어도 이어져요. 방문 중에는 답변이 늦을 수 있고, 통증이 심하거나 응급 상황이면 상담보다 의료기관·<a class="tel-link" href="tel:119">119</a>가 먼저입니다.</div>
   <div class="chat-room" aria-live="polite">
     <div class="chat-date"><span>오늘</span></div>
     ${modeNote}
@@ -161,7 +161,7 @@ export function mount(host, ctx) {
       }).then(() => { paint(); scrollBottom(); }).catch((err) => {
         ctx.state._chatBusy = false;
         const c = (err && err.code) || '';
-        if (c === 'chat_locked') ctx.toast('예약이 확정된 뒤 선생님 채팅이 열려요');
+        if (c === 'chat_locked') ctx.toast('예약이 확정된 뒤 선생님 상담이 열려요');
         else if (c === 'auth_required' || c === 'auth_failed') {
           /* v172 — 서버 토큰(30분) 만료: 재인증 후 같은 메시지를 이어서 보낸다 */
           ctx.openAuth({ intent: 'login', mode: 'phone', phone: sessionPhone(), purpose: 'reauth', onVerified: () => { try { send(text); } catch (_) {} } });
