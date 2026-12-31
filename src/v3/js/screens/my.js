@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing, FREE_EVAL_SENTENCE } from '../data.js';
+import { BRAND, PARTNERS, PLANS, won, GUEST_POLICY, COMPARE_ROWS, isPartnerReviewing, FREE_EVAL_SENTENCE, supplyState, SUPPLY_STATE } from '../data.js';
 import { loadReviews } from '../core/live.js';
 import { reviewCardHtml } from './home.js';
 import * as store from '../core/store.js';
@@ -124,13 +124,15 @@ export function html(ctx) {
         <p class="notice" style="margin-top:12px">로그인하면 남은 이용권·포인트·무료 평가 쿠폰 상태와 예약·기록을 이어서 볼 수 있어요. 예약은 마지막 단계에서 본인확인(1회) 후 요청돼요.</p>
       </div>`);
 
-  /* v242 — 뮤즈 P0-5: 마이 게스트/빈 상태에도 무료 평가 쿠폰 안내 + 다음 행동 1개를 둔다(화면 절반이 비어 보이지 않게) */
+  /* v242 — 뮤즈 P0-5: 마이 게스트/빈 상태에도 무료 평가 쿠폰 안내 + 다음 행동 1개를 둔다(화면 절반이 비어 보이지 않게)
+     v246 — S0(승인 선생님 0명)에서는 지금 할 수 없는 '선생님 고르기' 대신 '선생님 목록 보기'로 문구를 맞춘다 */
+  const myIsS0 = supplyState() === SUPPLY_STATE.S0;
   const guestEvalCard = !u.loggedIn ? `
   <section class="my-eval242 ff240-band" id="myEvalCoupon242" aria-label="무료 평가 쿠폰 안내">
     <p class="eyebrow">무료 평가 쿠폰</p>
-    <h3>무료로 첫 평가부터 시작해 보세요</h3>
+    <h3>${myIsS0 ? '선생님이 합류하면 무료 평가로 시작해요' : '무료로 첫 평가부터 시작해 보세요'}</h3>
     <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
-    <button class="btn soft" type="button" data-act="findStart242" id="myEvalFind242">선생님 고르고 시작하기</button>
+    <button class="btn soft" type="button" data-act="findStart242" id="myEvalFind242">${myIsS0 ? '선생님 목록 보기' : '선생님 고르고 시작하기'}</button>
   </section>` : '';
 
   return `

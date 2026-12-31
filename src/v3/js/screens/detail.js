@@ -112,7 +112,7 @@ export function html(ctx, id) {
         <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
       </div>
       ${whyBlock}
-      ${bookable ? '' : `<button class="consult-link222 detail-consult222" type="button" data-act="consult">${icon('chat', { size: 16, stroke: 2 })}상담 신청하기</button>`}
+      <!-- v246 — 뮤즈 id 911: 가격 카드 안 '상담 신청하기' 제거(하단 고정 CTA 하나로 통일 — S0 '합류 소식 받기') -->
     </section>
 
     <!-- v231 · v233 — '이런 분께 맞아요' 체크리스트 -->
@@ -215,7 +215,7 @@ export function mount(el, ctx, id) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰</small></button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 시작하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
     const label = example ? '합류 소식 받기' : '예약 오픈 소식 받기';

@@ -91,6 +91,9 @@ export const CONDS = [
 ];
 /* v191 — 찾기 '근골격계·정형외과' 묶음 칩: 전문 분야 '근골격계·수술 후' 선생님을 1순위로 모은다 */
 export const ORTHO_COND = '근골격계·정형외과';
+/* v246 — 선생님 지원 폼의 '주요 분야' 선택지 = 찾기 화면의 분야 탭(CONDS)과 같은 단일 소스.
+   value 는 CONDS.id(저장·매칭 기준값), label 은 찾기 탭에 보이는 라벨 그대로다. */
+export const FIELD_OPTIONS = CONDS.map((c) => ({ id: c.id, label: c.label }));
 export const isOrthoPartner = (p) => !!p && (p.field === '근골격계·수술 후' || p.fieldLabel === '근골격계·수술 후');
 export const normalizeCond = (v) => {
   const s = String(v == null ? '' : v).trim();

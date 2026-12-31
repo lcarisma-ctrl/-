@@ -3,8 +3,12 @@
 //   · 지금: 같은 앱 프레임 안에서 [확정 조건 → 지원서 폼 → 제출] 2단계. 프레임·헤더·색은 본 앱과 동일.
 //     지원 첫 화면에 확정 조건 먼저: 회당 70,000원 고정 · 가능한 요일·시간·지역 본인 선택 · 고양 전체 모집
 //     보험 안내("활동 시작 전 회사 일괄 가입 예정")는 첫 화면에 딱 1회만.
+// v246 — 뮤즈 v245 실검증 반영:
+//   · 가능 요일 월~일 7일(일요일 추가)
+//   · 주요 분야 선택지 = 찾기 화면 분야 탭과 같은 단일 소스(FIELD_OPTIONS ← CONDS)
+//   · 390px 모바일용 소개 블록(함께하면 좋은 점 · 진행 절차) 추가 — 확정 조건·보험 안내는 그대로
 import { icon } from '../icons.js';
-import { POLICY, won, escHtml, FREE_EVAL_SENTENCE } from '../data.js';
+import { POLICY, won, escHtml, FREE_EVAL_SENTENCE, FIELD_OPTIONS } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
 
@@ -12,9 +16,11 @@ export const title = '선생님 지원 — 똑똑쌤';
 
 const LICENSE_OPTS = ['물리치료사', '작업치료사'];
 const YEAR_OPTS = ['1년 미만', '1~3년', '4~6년', '7~10년', '11~15년', '16~20년', '20년 이상'];
-const FIELD_OPTS = ['정형·통증', '허리·디스크', '어깨·목', '무릎·관절', '스포츠 재활', '뇌졸중·신경계'];
+/* v246 — 찾기 화면의 분야 탭(CONDS)과 같은 단일 소스. value=CONDS.id · 표시=찾기와 같은 라벨 */
+const FIELD_OPTS = FIELD_OPTIONS;
 const AREA_OPTS = ['고양 덕양구', '고양 일산동구', '고양 일산서구', '파주'];
-const DAY_OPTS = ['월', '화', '수', '목', '금', '토'];
+/* v246 — 일요일 추가(월~일 7일 전부 선택 가능) */
+const DAY_OPTS = ['월', '화', '수', '목', '금', '토', '일'];
 const TIME_OPTS = ['오전', '오후', '저녁'];
 
 const freshApply = () => ({
@@ -41,7 +47,12 @@ const formOk = (a) => String(a.name || '').trim().length >= 2 && phoneOk(a.phone
 function chipGroup(kind, opts, selected, optsArg) {
   const sel = selected || [];
   return `<div class="chips apply-chips" role="group" ${optsArg && optsArg.aria ? `aria-label="${escHtml(optsArg.aria)}"` : ''} data-apply-group="${kind}">`
-    + opts.map((o) => `<button class="chip" type="button" data-ap-chip="${kind}" data-ap-val="${escHtml(o)}" aria-pressed="${sel.includes(o)}">${escHtml(o)}</button>`).join('')
+    + opts.map((o) => {
+      /* v246 — 선택지가 문자열이거나 {id,label}(분야 = 찾기와 같은 단일 소스) 둘 다 받는다 */
+      const val = (o && typeof o === 'object') ? o.id : o;
+      const label = (o && typeof o === 'object') ? o.label : o;
+      return `<button class="chip" type="button" data-ap-chip="${kind}" data-ap-val="${escHtml(val)}" aria-pressed="${sel.includes(val)}">${escHtml(label)}</button>`;
+    }).join('')
     + '</div>';
 }
 
@@ -66,7 +77,26 @@ function introHtml(ctx) {
     </section>
 
     <p class="apply-insure" id="applyInsure242">${icon('shield', { size: 17, stroke: 2 })}<span>배상책임보험은 활동 시작 전 회사 일괄 가입 예정이에요. 선생님 개인 가입은 필요 없어요.</span></p>
-    <p class="notice apply-note242">접수 후 영업일 기준 2~3일 안에 결과를 알려드려요.</p>
+
+    <!-- v246 — 모바일 소개 블록 ① 함께하면 좋은 점(확정 사실만) -->
+    <section class="sec" aria-label="함께하면 좋은 점">
+      <div class="sec-head"><h3>함께하면 좋은 점</h3></div>
+      <div class="card apply-ben246" id="applyBenefit246">
+        <div class="ab-row246"><span class="ic" aria-hidden="true">${icon('cal-check', { size: 18, stroke: 2 })}</span><span class="tx"><b>정산은 회차 완료 D+3 확정 · 월 2회 지급</b><small>매월 15일·말일에 지급돼요</small></span></div>
+        <div class="ab-row246"><span class="ic" aria-hidden="true">${icon('users', { size: 18, stroke: 2 })}</span><span class="tx"><b>고객 매칭·예약·결제는 똑똑쌤이 맡아요</b><small>선생님은 방문 운동에 집중하면 돼요</small></span></div>
+        <div class="ab-row246"><span class="ic" aria-hidden="true">${icon('ticket', { size: 18, stroke: 2 })}</span><span class="tx"><b>수수료는 회당 20,000원, 그 외 비용 없어요</b><small>고객 결제 90,000원 중 70,000원을 지급해요</small></span></div>
+      </div>
+    </section>
+
+    <!-- v246 — 모바일 소개 블록 ② 진행 절차 3단계 -->
+    <section class="sec" aria-label="진행 절차">
+      <div class="sec-head"><h3>진행 절차</h3></div>
+      <ol class="apply-steps246" id="applySteps246">
+        <li><span class="n" aria-hidden="true">1</span><span class="tx"><b>지원서 작성</b><small>이름·면허·가능한 요일과 지역을 남겨요</small></span></li>
+        <li><span class="n" aria-hidden="true">2</span><span class="tx"><b>면허·경력 확인</b><small>영업일 기준 2~3일 안에 결과를 알려드려요</small></span></li>
+        <li><span class="n" aria-hidden="true">3</span><span class="tx"><b>합류</b><small>확인되면 찾기 화면에 프로필이 공개돼요</small></span></li>
+      </ol>
+    </section>
   </div>`;
 }
 

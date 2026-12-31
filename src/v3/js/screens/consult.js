@@ -388,9 +388,9 @@ export function html(ctx) {
     </div>
     ${!ctx.chatOpen() ? `<section class="consult-eval242" id="consultEvalCard242" aria-label="무료 평가 쿠폰 안내">
       <p class="eyebrow">무료 평가 쿠폰</p>
-      <b class="ce-t242">무료로 첫 평가부터 시작해 보세요</b>
+      <b class="ce-t242">${supplySt === SUPPLY_STATE.S0 ? '선생님이 합류하면 무료 평가로 시작해요' : '무료로 첫 평가부터 시작해 보세요'}</b>
       <p class="ce-p242">${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
-      <button class="btn soft" type="button" data-act="goFind242" id="consultGoFind242">선생님 고르고 시작하기</button>
+      <button class="btn soft" type="button" data-act="goFind242" id="consultGoFind242">${supplySt === SUPPLY_STATE.S0 ? '선생님 목록 보기' : '선생님 고르고 시작하기'}</button>
     </section>` : ''}
   </div>`;
 }

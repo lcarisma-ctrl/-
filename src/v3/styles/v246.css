@@ -1,0 +1,119 @@
+/* ==========================================================================
+   똑똑쌤 v246 — 뮤즈 v245 실검증 6건 반영 (390px 모바일 전용 · 풀프레임 유지)
+   1) ＋ 시작 시트 · 로그인 시트 하단 잘림 0 — 하단 여백을
+      max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) 로 통일하고
+      홈 인디케이터(iPhone 34px)가 있어도 없어도(안드로이드·인앱 브라우저) 마지막 항목·CTA 가
+      화면 끝에 걸리지 않게 최소 여백을 더한다.
+   2) 선생님 지원(#/apply) 모바일 소개 블록 — '함께하면 좋은 점' · '진행 절차'.
+   ========================================================================== */
+
+/* ---------- 1-1) ＋ 시작 시트: 안전영역 패딩을 시트 → 스크롤 본문으로 옮긴다 ---------- */
+.sheet-wrap.hub231 .sheet { padding-bottom: 0; }
+.sheet-wrap.hub231 .sheet-body {
+  padding: 8px 20px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  scroll-padding-bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  overscroll-behavior: contain;
+}
+/* 짧은 화면(390×667 이하)에서도 3행이 스크롤 없이 들어오도록 행 간격만 유지, 하단 여백은 그대로 */
+@media (max-height: 700px) {
+  .sheet-wrap.hub231 .sheet-body {
+    padding-top: 6px;
+    padding-bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+}
+@media (max-width: 359px) {
+  .sheet-wrap.hub231 .sheet-body {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    scroll-padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+}
+
+/* ---------- 1-2) 로그인(인증) 시트: 하단 안전영역을 패널·스크롤 본문 모두에서 보장 -------- */
+.auth-panel { padding-bottom: 0; }
+.auth-body {
+  padding: 12px 22px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  scroll-padding-bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  overscroll-behavior: contain;
+}
+/* 인증 본문이 길어 scroll 이 필요한 화면(약관 펼침·짧은 화면)에서 마지막 CTA 까지 끝까지 닿게 */
+.auth-body { -webkit-overflow-scrolling: touch; }
+@media (max-height: 700px) {
+  .auth-body { padding-bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+}
+
+/* ---------- 2) 선생님 지원(#/apply) 소개 블록 ---------------------------------------- */
+.apply-ben246 { border: 1px solid #ECEEF1; border-radius: 16px; padding: 6px 18px; box-shadow: none; }
+.apply-ben246 .ab-row246 {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid #ECEEF1;
+}
+.apply-ben246 .ab-row246:last-child { border-bottom: 0; }
+.apply-ben246 .ab-row246 .ic {
+  flex: none; width: 36px; height: 36px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--blue-bg, #EAF3FF); color: var(--blue-d);
+}
+.apply-ben246 .ab-row246 .ic svg { width: 18px; height: 18px; }
+.apply-ben246 .ab-row246 .tx { min-width: 0; display: block; }
+.apply-ben246 .ab-row246 .tx b { display: block; font-size: var(--fs-15); line-height: 1.4; font-weight: 700; color: var(--ink); letter-spacing: -.01em; word-break: keep-all; }
+.apply-ben246 .ab-row246 .tx small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all; }
+
+.apply-steps246 {
+  list-style: none; margin: 0; padding: 6px 18px;
+  border: 1px solid #ECEEF1; border-radius: 16px; background: var(--gray-0);
+  display: flex; flex-direction: column; gap: 0;
+}
+.apply-steps246 li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; position: relative; }
+.apply-steps246 li + li { border-top: 1px solid #ECEEF1; }
+.apply-steps246 li .n {
+  flex: none; width: 26px; height: 26px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: #FFFFFF;
+  font-size: var(--fs-13); font-weight: 700; line-height: 1;
+}
+.apply-steps246 li .tx { min-width: 0; display: block; padding-top: 1px; }
+.apply-steps246 li .tx b { display: block; font-size: var(--fs-15); line-height: 1.4; font-weight: 700; color: var(--ink); letter-spacing: -.01em; word-break: keep-all; }
+.apply-steps246 li .tx small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 1.5; color: var(--sub); word-break: keep-all; }
+
+/* 지원 첫 화면의 마지막 블록 아래는 고정 CTA 바 여백(.apply-pad 132px)이 이미 받쳐 준다 */
+.screen[data-screen="apply"] .apply-ben246,
+.screen[data-screen="apply"] .apply-steps246 { box-shadow: none; }
+
+/* ---------- 3) 홈 CTA 상태별 규칙 (뮤즈 id 911) ----------------------------------------
+   · S0(모집 중): 주 버튼 '오픈 알림 받기' 54px Toss 블루 + 보조 버튼 '먼저 상담하기'(소프트 블루)
+     · 배지(히어로 글래스 필): '선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요' — 두 줄 허용
+   · 예약이 열리면(S1+): 주 버튼 '선생님 고르고 시작하기' · 배지 '처음 결제할 때 무료 평가 쿠폰이 적용돼요' */
+.screen[data-screen="home"] .btn.hero244-sub246 {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; height: 50px; min-height: 50px; margin: 10px 0 0; padding: 0 16px;
+  border-radius: 16px;
+  background: var(--blue-bg); color: var(--blue-d);
+  font-size: var(--fs-15) !important; font-weight: 700 !important; letter-spacing: var(--tr-snug) !important; line-height: 1;
+}
+.screen[data-screen="home"] .btn.hero244-sub246 svg { flex: none; width: 18px; height: 18px; }
+.screen[data-screen="home"] .btn.hero244-sub246:active { background: var(--blue-line); }
+
+/* S0 배지 — 긴 문장은 두 줄 허용(칩 높이 자동 · 좌측 정렬) */
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon.is-long246 {
+  height: auto; min-height: 34px; max-width: 100%;
+  padding: 8px 14px 8px 12px;
+  align-items: flex-start;
+  white-space: normal; line-height: 1.4; text-align: left;
+  word-break: keep-all;
+  border-radius: 17px;
+}
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon.is-long246 svg { margin-top: 2px; }
+@media (max-width: 359px) {
+  .screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon.is-long246 { font-size: var(--fs-12); }
+}
+
+/* S0 홈 상태 캡션 1줄 (구 56px 상태 카드는 S0 에서 버튼이 빠지며 캡션으로 압축) */
+.screen[data-screen="home"] .home-status246 {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin: 12px 0 0; padding: 0; min-height: 20px;
+  font-size: var(--fs-13); font-weight: 600; line-height: 1.3; letter-spacing: var(--tr-body);
+  color: var(--cap); word-break: keep-all; text-align: center;
+}
+.screen[data-screen="home"] .home-status246 .status246-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #D99A00; }

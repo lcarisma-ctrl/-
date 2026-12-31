@@ -13,6 +13,9 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
    · v243 미니멀 원칙 유지: 딥네이비 요금 블록·법적 고지/사업자 푸터 없음(요금표 → ＋ 시트 '이용 요금 보기' · 사업자 정보 → 마이)
    · v245 — 최하단 상담·지원 링크 줄 제거: 상담은 상단 헤더 상담 아이콘·＋ 시트·마이,
      선생님 지원은 찾기 모집 링크·마이에 이미 있다. 홈은 시트(신뢰 칩) → (비로그인) 로그인 스트립에서 깔끔하게 끝난다
+   · v246 — CTA 상태별 규칙(뮤즈 id 911) 반영:
+     · S0(모집 중): 주 버튼 "오픈 알림 받기"(합류 소식 시트) · 보조 버튼 "먼저 상담하기"(상담팀 방+폼) · 배지 "선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요"
+     · 예약이 열리면(S1+): 주 버튼 "선생님 고르고 시작하기"(찾기) · 배지 "처음 결제할 때 무료 평가 쿠폰이 적용돼요"
    · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생 */
 function gateShowing(ctx) {
   try {
@@ -53,11 +56,9 @@ export function html(ctx) {
   /* v244 — 정직한 상태 카드 1줄: 시안의 가짜 숫자 대신 실제 승인 선생님에서만 파생 */
   let statusCard;
   if (isS0) {
-    statusCard = `<div class="status244 is-s0" id="homeStatus244" role="group" aria-label="선생님 합류 현황">
-      <span class="status244-dot" aria-hidden="true"></span>
-      <span class="status244-txt" id="homeStatusTxt244">면허·경력 확인 중인 선생님 모집 중</span>
-      <button class="status244-act" type="button" id="homeStatusAct244" data-act="supplyNotify">합류 소식 받기</button>
-    </div>`;
+    /* v246 — CTA 상태별 규칙(뮤즈 id 911): S0 홈은 주 버튼 '오픈 알림 받기' + 보조 버튼 '먼저 상담하기' 두 개.
+       상태 카드는 버튼을 걷어내고 한 줄 캡션(호박 점 + 현황)으로 줄여 홈이 한 화면에 그대로 들어오게 한다 */
+    statusCard = `<p class="home-status246" id="homeStatus244" role="note" aria-label="선생님 합류 현황"><span class="status246-dot" aria-hidden="true"></span><span id="homeStatusTxt244">면허·경력 확인 중인 선생님 모집 중</span></p>`;
   } else {
     const sTxt = bookableCount >= 1
       ? `지금 예약할 수 있는 선생님 ${bookableCount}명`
@@ -113,7 +114,7 @@ export function html(ctx) {
     </div>
     <div class="hero244-copy">
       <h1 class="hero244-h1">우리 집으로 오는<br><span>1:1 재활</span></h1>
-      <p class="coupon-chip224 hero244-coupon" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>처음 결제할 때 무료 평가 쿠폰</span></p>
+      <p class="coupon-chip224 hero244-coupon${isS0 ? ' is-long246' : ''}" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>${isS0 ? '선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요' : '처음 결제할 때 무료 평가 쿠폰이 적용돼요'}</span></p>
     </div>
   </section>
 
@@ -121,10 +122,13 @@ export function html(ctx) {
   <section class="sheet244" id="homeSheet244" aria-label="재활 분야 선택">
     <div class="sheet244-head">
       <h2>어떤 재활이 필요하신가요?</h2>
-      <p>내 상태에 맞는 전문 선생님을 만나보세요</p>
+      <p>${isS0 ? '분야별 예시 프로필과 합류 현황을 볼 수 있어요' : '내 상태에 맞는 전문 선생님을 만나보세요'}</p>
     </div>
     <div class="chips244" id="homeConds244" role="group" aria-label="재활 분야">${condChips}</div>
-    <button class="btn hero244-main" id="homePick244" type="button" data-act="pick">선생님 선택하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
+    ${isS0
+    ? `<button class="btn hero244-main" id="homePick244" type="button" data-act="supplyNotify">오픈 알림 받기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
+    <button class="btn soft hero244-sub246" id="homeConsult246" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 18, stroke: 2 })}먼저 상담하기</button>`
+    : `<button class="btn hero244-main" id="homePick244" type="button" data-act="pick">선생님 고르고 시작하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>`}
     ${statusCard}
     <div class="trust-line214 trust-line244" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>

@@ -104,6 +104,8 @@ let pendingAnchor = null;
 let anchorHold = null;
 let leaveHooks = [];
 let prevScreenFor174 = '';
+/* v246 — 상담 화면을 어디서 들어왔는지(홈·찾기·관리·마이·상세·예약…) 기억해 뒤로가기에서 그 화면으로 돌려보낸다 */
+let consultOrigin246 = 'home';
 let toastTimer = null;
 let toastHash = null; // v167 — 토스트가 떠 있던 화면. 화면이 바뀌면 이전 토스트를 즉시 지운다
 /* v218 — 모션: 감속 설정 · 이전 화면 이름(화면 전환 방향 판단) */
@@ -236,7 +238,9 @@ const ctx = {
     else location.hash = target;
   },
   back(fallback = 'home') {
-    const prev = stack.pop();
+    /* v246 — 상담 화면은 들어온 화면으로 정확히 복귀(스택이 비어 있을 때) · 다른 화면은 기존 fallback 유지 */
+    const consultBack246 = currentName === 'consult' ? consultOrigin246 : '';
+    const prev = stack.pop() || consultBack246 || fallback;
     const rname = String(prev || fallback).split('/')[0];
     if (SCREENS[rname]) { syncStageSteps(rname); syncTabbar(rname); }
     location.hash = `#/${prev || fallback}`;
@@ -725,6 +729,8 @@ function render() {
      teacherId 를 유지하고, 일반 상담팀 대화방으로 들어오면 이전 선생님 맥락을 비운다
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
+    /* v246 — 상담 화면 뒤로가기 목적지: 바로 전 화면(경로 포함)을 기억한다(첫 진입·모르는 화면이면 홈) */
+    consultOrigin246 = (prevName176 && prevName176 !== 'consult' && SCREENS[prevName176] && currentRoute) ? currentRoute : 'home';
     /* v226 — 채팅 화면 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
     const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ || state._consultKeepField);
     if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
@@ -1165,7 +1171,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v245',
+  version: 'v246',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

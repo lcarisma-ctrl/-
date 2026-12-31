@@ -189,11 +189,21 @@ closeBtn.addEventListener('click', () => closeSheet());
      '이용 요금 보기'로 옮긴다(탭 → openPricing243 요금표 시트). 3개 행이 390·320 화면 안에
      스크롤 없이 들어오도록 간격·패딩을 컴팩트하게 유지한다. */
 export function openStartHub231(ctx) {
-  const items = [
-    { k: 'find', ic: 'users', t: '선생님 고르고 시작하기', s: '분야와 지역을 보고 내 선생님 먼저 고르기' },
-    { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
-    { k: 'pricing', ic: 'ticket', t: '이용 요금 보기', s: '무료 평가 · 1회 9만 · 10회 90만' },
-  ];
+  /* v246 — CTA 상태별 규칙(뮤즈 id 911):
+     · S0(모집 중): '오픈 알림 받기' / '먼저 상담하기' / '이용 요금 보기'
+     · 예약이 열리면(S1+): '선생님 고르고 시작하기' / '상담 신청하기' / '이용 요금 보기' */
+  const isS0 = supplyState() === SUPPLY_STATE.S0;
+  const items = isS0
+    ? [
+      { k: 'notify', ic: 'bell', t: '오픈 알림 받기', s: '선생님이 합류하면 가장 먼저 알려드려요' },
+      { k: 'consult', ic: 'consult', t: '먼저 상담하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
+      { k: 'pricing', ic: 'ticket', t: '이용 요금 보기', s: '무료 평가 · 1회 9만 · 10회 90만' },
+    ]
+    : [
+      { k: 'find', ic: 'users', t: '선생님 고르고 시작하기', s: '분야와 지역을 보고 내 선생님 먼저 고르기' },
+      { k: 'consult', ic: 'consult', t: '상담 신청하기', s: '상담팀 대화방에서 메시지 남기고 답변받기' },
+      { k: 'pricing', ic: 'ticket', t: '이용 요금 보기', s: '무료 평가 · 1회 9만 · 10회 90만' },
+    ];
   openSheet('무엇을 시작할까요?',
     '<div class="hub-list" id="startHubList">'
     + items.map((it) => `<button class="hub-item" type="button" data-hub="${it.k}" id="hub-${it.k}">`
@@ -211,6 +221,11 @@ export function openStartHub231(ctx) {
       /* v231 주석: 화면을 먼저 바꾸고 즉시 닫는다 */
       ctx.go('find');
       closeSheet(true);
+    } else if (k === 'notify') {
+      /* v246 — S0 '오픈 알림 받기' → 합류 소식 알림 시트(같은 시트 프레임에서 내용 교체 · 히스토리 항목 유지) */
+      openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() });
+      try { const ts = document.getElementById('tabStart'); if (ts) ts.setAttribute('aria-expanded', 'false'); } catch (_) {}
+      return;
     } else if (k === 'consult') {
       /* 기존 상담 딥링크와 같은 동선 — 상담팀 방 + 상담 폼 펼침 */
       ctx.state.consult = Object.assign({}, ctx.state.consult, { _formOpen211: true });
