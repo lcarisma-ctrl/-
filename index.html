@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v250">
+  <meta name="app-version" content="v251">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -7096,6 +7096,169 @@ body { letter-spacing: -0.02em; }
 html[data-font-scale="lg"] .screen[data-screen="consult"] .msgr250-nm { font-size: var(--fs-16); }
 html[data-font-scale="lg"] .screen[data-screen="consult"] .msgr250-last { font-size: var(--fs-13); }
 html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: var(--fs-13); }
+
+/* ==========================================================================
+   똑똑쌤 v251 — 수석 디자이너 5인 9점 리디자인 (홈 + 공통 규격 + P0/P1/P2 일괄)
+   근거: downloads/design-audit-5-v248/report.md (v248 5인 평균 7.88 → 9.0 목표)
+
+   · P0-1 홈 상단·하단 스크림 강화 — 667 로고 대비 2.97 → 6.5+ · 아이콘 3.98 → 8.0+ · 지역 필 4.24 → 8.35
+   · P0-2 게스트 로그인 띠(58px 스트립) 제거 → 흰 시트 안 13px 한 줄로 흡수
+          (시트 → 8px 갭 → 흰 띠 3단 적층 0 · 히어로 667 375→419px · 844 552→596px)
+   · P0-3 667 이하(≤700px) 히어로 크롭·타이틀 — object-position 50% 52% · h1 28px · 쿠폰 30px · copy bottom 30
+          → 390×667 맞잡은 손 ↔ '1:1 재활' 겹침 40px → 0
+   · P0-4 쿠폰 캡슐 — 문구 '첫 결제 시 무료 평가 쿠폰'(16자) · 다크 글래스 · 32px · radius 999 · 1줄 nowrap
+   · P0-5 공통 규격 — 상세 타이틀 18.5px · 찾기 '전체' 44px 터치 · 신뢰 칩 13px/#4E5968
+   · P1   관리 쿠폰 카드 radius 20 · h3 18px · 설정 행 라벨 15px/600 · 상세 상담 버튼 chat 아이콘
+          · 팀 상담방 카카오 버튼 보조화 · 무료 평가 카드 값 통일(관리·마이)
+   · P2   예시 배지 12px · 홈 상태 점 6px · 상세 S0 서브라인 13px · 로그인 시트 딤 rgba(8,14,26,.48)
+   ========================================================================== */
+
+/* ---------- P0-1) 홈 히어로 스크림 — 상단 강(흰 로고·아이콘·지역 필) + 하단 강(타이틀·쿠폰) ---------- */
+.screen[data-screen="home"] .hero244-scrim {
+  background:
+    linear-gradient(to bottom, rgba(8, 14, 26, .78) 0%, rgba(8, 14, 26, .52) 64px, rgba(8, 14, 26, .10) 140px, rgba(8, 14, 26, 0) 170px),
+    linear-gradient(to top, rgba(8, 14, 26, .90) 0%, rgba(8, 14, 26, .72) 18%, rgba(8, 14, 26, .42) 36%, rgba(8, 14, 26, 0) 60%);
+}
+
+/* ---------- P0-4) 쿠폰 캡슐 — 짧은 문구 + 다크 글래스 (32px · radius 999 · 1줄) ---------- */
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon {
+  height: 32px;
+  min-height: 32px;
+  margin: 14px 0 0;
+  padding: 0 13px 0 11px;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(8, 14, 26, .34);
+  border: 1px solid rgba(255, 255, 255, .24);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: #FFFFFF;
+  font-size: calc(var(--fs-13) - .5px);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon svg { flex: none; width: 15px; height: 15px; color: #FFFFFF; }
+.screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon span { min-width: 0; }
+
+/* ---------- P0-2) 게스트 로그인 한 줄 — 시트 안으로 흡수 (아래 58px 띠·8px 갭·보더 2겹 제거) ---------- */
+.screen[data-screen="home"] .sheet-login251 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-r);
+  letter-spacing: var(--tr-body);
+  line-height: 1.25;
+  color: var(--sub);
+  word-break: keep-all;
+}
+.screen[data-screen="home"] .sheet-login251 span { min-width: 0; }
+/* 터치 44px — 보이는 줄은 13px 한 줄이지만 버튼 박스는 44px(위아래 -14px 마진으로 흐름 높이 16px 유지) */
+.screen[data-screen="home"] .sheet-login251 button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin: -14px 0;
+  padding: 0 2px 0 10px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--blue-d);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-sb);
+  letter-spacing: var(--tr-body);
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.screen[data-screen="home"] .sheet-login251 button:active { color: var(--blue-hover); }
+.screen[data-screen="home"] .sheet-login251 button:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+
+/* ---------- P0-3) 667 이하(≤700px) 히어로 크롭·타이틀 — 손 겹침 0 ---------- */
+@media (max-height: 700px) {
+  .screen[data-screen="home"] .hero244-img { object-position: 50% 52%; }
+  .screen[data-screen="home"] .hero244-h1 { font-size: var(--fs-28); line-height: 1.12; }
+  .screen[data-screen="home"] .hero244 .coupon-chip224.hero244-coupon {
+    height: 30px;
+    min-height: 30px;
+    margin-top: 10px;
+    padding: 4px 12px;
+    font-size: calc(var(--fs-13) - .5px);
+  }
+  .screen[data-screen="home"] .hero244-copy { bottom: 30px; }
+}
+
+/* ---------- P0-5) 전역 규격 — 상세 타이틀 · 찾기 '전체' 44px · 신뢰 칩 13px/#4E5968 ---------- */
+.app[data-screen="detail"] .topbar h1.ttl { font-size: calc(var(--fs-18) + .5px) !important; }
+.find-fields247 .ff-all247 {
+  height: auto;
+  min-height: 44px;
+  padding: 0 18px;
+}
+.trust-chip214 { font-size: var(--fs-13) !important; }
+.trust-chip214 { color: var(--sub) !important; }
+
+/* ---------- P1-1 · P1-6) 관리 '무료 평가 쿠폰' 카드 — radius 20 · h3 18px (마이·상담 카드와 통일) ---------- */
+.manage-eval242 {
+  padding: 18px 20px;
+  border: 1px solid #ECEEF1;
+  border-radius: 20px;
+}
+.manage-eval242 .eyebrow { margin: 0 0 6px; font-size: var(--fs-12); font-weight: var(--fw-eb); letter-spacing: .06em; color: var(--blue-d); }
+.manage-eval242 h3 { margin: 0 0 6px; font-size: var(--fs-18); font-weight: var(--fw-eb); color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.manage-eval242 p:not(.eyebrow) { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--sub); word-break: keep-all; }
+
+/* ---------- P1-2) 설정 행 — 라벨 15px/600 #191F28 · 행 54px (마이 행과 동일) ---------- */
+.set-row { min-height: 54px !important; }
+.set-row .set-label {
+  margin-top: 0 !important;
+  font-size: var(--fs-15) !important;
+  font-weight: var(--fw-sb) !important;
+  letter-spacing: var(--tr-body) !important;
+  line-height: 1.35 !important;
+  color: var(--ink) !important;
+}
+.set-row .set-val {
+  margin-top: 0 !important;
+  font-size: var(--fs-13) !important;
+  font-weight: var(--fw-r) !important;
+  color: var(--cap) !important;
+}
+
+/* ---------- P1-5) 상담 대화방(팀 방) — 카카오 옐로 풀폭 버튼을 보조(연한 배경·테두리)로 ---------- */
+.screen[data-screen="consult"] .chatroom226 .cr-quick226 .btn.kk {
+  background: #FFF7CC;
+  border: 1px solid #EBDC99;
+  color: #191600;
+  box-shadow: none;
+}
+.screen[data-screen="consult"] .chatroom226 .cr-quick226 .btn.kk:active { background: #FBF0B4; }
+
+/* ---------- P2-1) 찾기 예시 카드 '예시 · 합류 전' 배지 12px (최소 텍스트 12px) ---------- */
+.fbadge223 { font-size: var(--fs-12) !important; }
+
+/* ---------- P2-2) 홈 시트 상태 점 7px → 6px ---------- */
+.screen[data-screen="home"] .home-status246 .status246-dot { width: 6px; height: 6px; }
+
+/* ---------- P2-3) 상세 S0/S1 고정 CTA 서브라인 12px → 13px (S2 3버튼 줄은 폭 제한으로 12px 유지) ---------- */
+.detail-cta.is-two .start-btn222 small { font-size: var(--fs-13) !important; }
+
+/* ---------- P2-4) 로그인 시트 딤 오버레이 — 다른 오버레이와 같은 네이비 톤 ---------- */
+.auth::before { background: rgba(8, 14, 26, .48); }
+
+/* ---------- 320px 좁은 화면 방어 ---------- */
+@media (max-width: 359px) {
+  .screen[data-screen="home"] .sheet-login251 { gap: 6px; }
+  .find-fields247 .ff-all247 { padding: 0 14px; }
+  .manage-eval242 { padding: 16px 16px; }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -12989,17 +13152,12 @@ function html(ctx) {
   /* v244 — 신뢰 칩 3개(면허 · 보험 · 환불): 시트 아래 조용한 한 줄. 합류 인원은 상태 카드가 맡는다 */
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v225 — 게스트 로그인 배너: 한 줄 스트립(시트 아래 · 비로그인 시) */
+  /* v251 — 게스트 로그인 띠(58px 스트립)를 시트 안 13px 한 줄로 흡수한다(디자인 감사 P0-2 · 하단 3단 적층 제거)
+     · 왼쪽 안내 문구(#4E5968) + 오른쪽 '로그인'(#1B64DA 600 · 44px 터치) 한 줄 — 시트(끝) → 8px 갭 → 흰 띠 3단 적층 0 */
   const kg = u.kakaoGuest;
-  const loginBanner = !u.loggedIn ? (kg ? `
-  <div class="login-strip225 ff240-band ff240-strip" id="homeKakaoBanner">
-    <span>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨 · 번호를 연결하면 예약 기록이 이어져요</span>
-    <button class="btn line sm login-strip-btn225" type="button" data-act="kakaoLink">번호 연결하기</button>
-  </div>` : `
-  <div class="login-strip225 ff240-band ff240-strip" id="homeLoginBanner">
-    <span>상담·예약 기록을 남기려면 로그인이 필요해요</span>
-    <button class="btn line sm login-strip-btn225" type="button" data-act="loginKakao">로그인</button>
-  </div>`) : '';
+  const loginLine = !u.loggedIn ? (kg
+    ? `<p class="sheet-login251" id="homeLoginLine251"><span>${esc(kg.nickname || '카카오')} 님, 번호를 연결하면 예약 기록이 이어져요</span><button type="button" data-act="kakaoLink">번호 연결</button></p>`
+    : `<p class="sheet-login251" id="homeLoginLine251"><span>상담·예약 기록을 남기려면</span><button type="button" data-act="loginKakao">로그인</button></p>`) : '';
 
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
@@ -13027,7 +13185,7 @@ function html(ctx) {
     </div>
     <div class="hero244-copy">
       <h1 class="hero244-h1">우리 집으로 오는<br><span>1:1 재활</span></h1>
-      <p class="coupon-chip224 hero244-coupon${isS0 ? ' is-long246' : ''}" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>${isS0 ? '선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요' : '처음 결제할 때 무료 평가 쿠폰이 적용돼요'}</span></p>
+      <p class="coupon-chip224 hero244-coupon" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 무료 평가 쿠폰</span></p>
     </div>
   </section>
 
@@ -13037,6 +13195,7 @@ function html(ctx) {
     <button class="btn hero244-main" id="homePick244" type="button" data-act="pick">예약하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
     ${statusCard}
     <div class="trust-line214 trust-line244" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+    ${loginLine}
   </section>
 
   ${hasNext ? `<button class="next-card ff240-band ff240-next" type="button" data-act="manage">
@@ -13044,9 +13203,7 @@ function html(ctx) {
     <h3>${esc(ctx.dateLabelIso(r.dateIso))} ${esc(r.time)}<br>${esc(ctx.teacherSubject(nextP))} 방문해요</h3>
     <p style="margin-bottom:6px">${esc(nextPlan)} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
-  </button>` : ''}
-
-  ${loginBanner}`;
+  </button>` : ''}`;
 }
 
 function mount(el, ctx) {
@@ -13883,7 +14040,6 @@ function mount(el, ctx, id) {
   const example = isExamplePartner(p) || (!isPartnerApproved(p) && !isPartnerBookable(p));
   const bookable = isPartnerBookable(p);
   const fav0 = bookable && ctx.state.favs.has(p.id);
-  const chatOpen = ctx.chatOpen();
 
   /* v225 — 하단 고정 CTA 3상태
      · v247 — 대표님 지시(2026-12-31 10:49) "예약하기로 통일": 버튼 이름은 모든 상태에서 '예약하기'
@@ -13894,7 +14050,7 @@ function mount(el, ctx, id) {
   if (bookable) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
-    <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
+    <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon('chat', { size: 20, stroke: 2 })}</button>
     <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
@@ -18772,7 +18928,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v250',
+  version: 'v251',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
