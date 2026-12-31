@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v248">
+  <meta name="app-version" content="v249">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -6883,6 +6883,69 @@ body { letter-spacing: -0.02em; }
 @media (max-width: 359px) and (max-height: 640px) {
   .screen[data-screen="home"] .hero244 { min-height: 260px; }
 }
+
+/* ==========================================================================
+   v249 — 마이페이지 정보 구조 정리(중복 제거 · 하단 링크)
+   · 마이 본문: 내 재활 · 고객센터 · 역할별(선생님이신가요?/선생님 업무/운영) 3밴드
+   · 설정(톱니) 화면: 역할 전환(관리자) · 계정/보안 · 알림 · 앱 정보
+   · 최하단: 작은 글씨 한 줄 링크(공지사항 | 약관·환불 | 사업자 정보) + 법정 고지 + 버전
+   ========================================================================== */
+
+/* ---------- 1) 마이 최하단 한 줄 텍스트 링크 ---------- */
+.screen[data-screen="my"] .my-legal240 { padding-top: 16px; }
+.screen[data-screen="my"] .my-footlinks249 {
+  display: flex; align-items: center; flex-wrap: nowrap;
+  margin: 0 0 14px; padding: 0;
+  white-space: nowrap;
+}
+.screen[data-screen="my"] .my-footlinks249 button {
+  display: inline-flex; align-items: center;
+  min-height: 44px;
+  margin: 0; padding: 0 10px;
+  background: none; border: 0;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+  color: var(--cap);
+  text-decoration: underline; text-decoration-color: #C5CCD6; text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.screen[data-screen="my"] .my-footlinks249 button:first-child { padding-left: 0; }
+.screen[data-screen="my"] .my-footlinks249 button:last-child { padding-right: 0; }
+.screen[data-screen="my"] .my-footlinks249 button:active { color: var(--ink); }
+.screen[data-screen="my"] .my-footlinks249 button:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; border-radius: 6px; }
+.screen[data-screen="my"] .my-footlinks249 .footsep249 {
+  flex: none; padding: 0 1px;
+  font-size: 11px; line-height: 1; color: #C5CDD8;
+}
+
+/* ---------- 2) 설정(톱니) — 역할 전환 밴드(관리자) ---------- */
+.set-screen .my-role239--set {
+  margin: 0 !important;
+  padding: 10px 20px 14px !important;
+  background: transparent !important;
+  border-top: 0 !important; border-bottom: 0 !important;
+}
+.set-screen .set-band-role249 { border-top: 0; }
+
+/* ---------- 3) 시트 — 약관·환불 허브 (openTermsRefund249) ---------- */
+.sheet-body .tr249 {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 50px; margin: 0; padding: 12px 0;
+  background: none; border: 0; border-bottom: 1px solid var(--line-soft, #ECEEF1);
+  text-align: left; text-decoration: none;
+  font-size: var(--fs-15); font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sheet-body .tr249:last-child { border-bottom: 0; }
+.sheet-body .tr249 .k { flex: 1 1 auto; min-width: 0; color: var(--ink); }
+.sheet-body .tr249 .v { flex: none; margin-left: auto; font-size: var(--fs-13); font-weight: 600; color: var(--blue-d); white-space: nowrap; }
+.sheet-body .tr249:active { background: var(--gray-1, #F2F4F6); }
+
+/* ---------- 4) 320px 좁은 화면 방어 ---------- */
+@media (max-width: 359px) {
+  .screen[data-screen="my"] .my-footlinks249 button { padding: 0 7px; font-size: 12px; }
+  .screen[data-screen="my"] .my-footlinks249 .footsep249 { padding: 0; }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -10955,6 +11018,21 @@ function openTerms(ctx) {
     + '</div>');
 }
 
+/* ---------- v249 — 약관 · 환불 (마이 최하단 한 줄 링크 '약관·환불'을 누르면 열리는 시트) ---------- */
+function openTermsRefund249(ctx) {
+  openSheet('약관 · 환불',
+    '<div class="card rows">'
+    + '<button class="tr249" type="button" data-tr249="policy"><span class="k">취소·환불 정책</span><span class="v">보기</span></button>'
+    + '<button class="tr249" type="button" data-tr249="terms"><span class="k">이용약관 · 정책</span><span class="v">보기</span></button>'
+    + '<a class="tr249" href="pages/privacy.html" target="_blank" rel="noopener noreferrer"><span class="k">개인정보 처리방침</span><span class="v">v1.2 열기</span></a>'
+    + '</div>'
+    + '<p class="sheet-lead" style="margin-top:14px">방문 24시간 전까지 취소하면 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 자세한 기준은 취소·환불 정책에서 확인해 주세요.</p>');
+  bodyEl.querySelectorAll('[data-tr249]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.tr249 === 'policy') openPolicy(ctx);
+    else openTerms(ctx);
+  }));
+}
+
 /* ---------- 사업자 정보 ---------- */
 function openBiz(ctx) {
   const b = BRAND.biz;
@@ -12611,7 +12689,7 @@ function openWipe(ctx) {
   });
 }
 
-return { isOpen, handleSheetPopstate, openSheet, closeSheet, openStartHub231, openPricing243, openRegion, openNotify, openS0Pick230, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
+return { isOpen, handleSheetPopstate, openSheet, closeSheet, openStartHub231, openPricing243, openRegion, openNotify, openS0Pick230, openSupplyNotify, openTeacherNotify, openFilter, openSort, openPartnerPick, openAttach, openChatInfo, openPolicy, openNotices, openTerms, openTermsRefund249, openBiz, openTools, openBookings, openPasses, openPoints, openLogin, openAccount, openProfileEdit, openLoginRequired, openAddresses, openNotiSet, openNotifs, openGuide, openSafety, copyText, openReport, printDoc, printVisitDoc, openApply, openLockedChat, openFallCheck, openChairCheck, openManage, openReschedule, openPayments, openReceipt, openRefund, openLeave, openReview, openPostcode, openCurrentLocation, openCoupons, openCards, openNotifPreview, openCallback, openConsentSheet, openConsentHistory, openWipe };
 })());
 
 __def('ai-helper', (function() {
@@ -16712,6 +16790,18 @@ function serverAdmin239() {
   } catch (_) { return false; }
 }
 
+/* v249 — 관리자 모드 전환(환자·선생님·관리자). v239에는 마이 맨 위 밴드였는데
+   v249에서 설정(톱니) 화면의 '역할 전환' 그룹으로 옮겼다(마이 본문 중복 0). */
+function roleSwitch239Html() {
+  return `<section class="my-role239 my-role239--set" id="myRoleSwitch239" aria-label="모드 전환">
+    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
+      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+    </div>
+  </section>`;
+}
+
 function html(ctx) {
   const u0 = ctx.user();
   const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
@@ -16763,18 +16853,16 @@ function html(ctx) {
     : '';
 
   const kg = u.kakaoGuest;
-  const adminMode239 = u.loggedIn && serverAdmin239();
-  const roleBand239 = adminMode239 ? `<section class="my-role239" id="myRoleSwitch239" aria-label="모드 전환">
-    <div class="my-role239-top">
-      <p class="my-role239-ttl">모드 전환</p>
-      <p class="my-role239-sub">관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p>
-    </div>
-    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
-      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
-    </div>
-  </section>` : '';
+  /* v249 — 마지막 밴드는 역할별로 다르다: 보호자·게스트 '선생님이신가요?'(지원·선생님 로그인) /
+     선생님 '선생님 업무'(선생님 홈으로) / 관리자 '운영'(운영 콘솔로). 관리자 모드 전환은 설정(톱니) 화면으로 옮겼다. */
+  const mentorTitle = u.admin ? '운영' : (u.teacher ? '선생님 업무' : '선생님이신가요?');
+  const mentorRows = [];
+  if (u.admin) mentorRows.push(`<a href="ops.html#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.teacher) mentorRows.push(`<a href="ops.html#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (!u.admin && !u.teacher) {
+    mentorRows.push(`<button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`);
+    mentorRows.push(`<a href="ops.html" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  }
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -16826,10 +16914,11 @@ function html(ctx) {
 
   ${profile}
   ${guestEvalCard}
-  ${roleBand239}
   ${nextCard}
 
-  <!-- v240 풀프레임 — 그룹 둥근 박스를 걷어내고 전부 풀폭 흰 밴드 + 1px #ECEEF1 헤어라인 + 8px #F2F4F6 섹션 디바이더 -->
+  <!-- v249 — 마이 본문은 '내 재활 · 고객센터 · 역할별' 3밴드만.
+       v240의 '설정' 밴드(알림 설정·취소·환불 정책)는 톱니(설정) 화면으로,
+       '공지사항·약관·사업자 정보' 밴드는 페이지 최하단 한 줄 링크로 옮겼다(중복 0). -->
   <div class="my-groups" id="myGroups240">
 
     <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240rehab">
@@ -16839,7 +16928,6 @@ function html(ctx) {
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>이용권 · 포인트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>기록 · 보호자 리포트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>` : `<div class="menu-card menu my-rows240">
-        <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 상담<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
@@ -16850,57 +16938,41 @@ function html(ctx) {
         <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화로 답변받기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>`}
     </section>
 
-    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240set">
-      <h3 class="menu-head my-gh240" id="myGH240set">설정</h3>
+    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH249help">
+      <h3 class="menu-head my-gh240" id="myGH249help">고객센터</h3>
       <div class="menu-card menu my-rows240">
-        <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      </div>
-    </section>
-
-    <section class="my-group ff240-band ff240-mygroup my-group-more240" aria-labelledby="myGH240more">
-      <details class="menu-more my-more240" id="myMoreMenu">
-        <summary id="myGH240more">공지사항 · 약관 · 사업자 정보</summary>
-        <div class="menu-card menu my-rows240">
-          <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-          <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-          <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        </div>
-      </details>
-    </section>
-
-    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240help">
-      <h3 class="menu-head my-gh240" id="myGH240help">도움말</h3>
-      <div class="menu-card menu my-rows240">
+        <button type="button" data-act="gofaq"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>자주 묻는 질문 13개<span class="val">검색</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <a href="${BRAND.kakaoUrl}" class="ops-link" target="_blank" rel="noopener"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>카카오 채널 문의<span class="val">카카오톡</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>
+        <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화로 답변받기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="guide"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>이용 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="safety"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>긴급 연락 · 안전 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>
     </section>
 
     <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240teacher">
-      <h3 class="menu-head my-gh240" id="myGH240teacher">선생님이신가요?</h3>
+      <h3 class="menu-head my-gh240" id="myGH240teacher">${mentorTitle}</h3>
       <div class="menu-card menu my-rows240">
-        <button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        ${!adminMode239 && u.admin ? `<a href="ops.html#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
-        ${!adminMode239 && u.teacher ? `<a href="ops.html#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
-        ${!adminMode239 && !u.admin && !u.teacher ? `<a href="ops.html" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
+        ${mentorRows.join('')}
       </div>
     </section>
 
   </div>
 
-  <!-- v240 — 마이는 법정 고지 + 버전에서 깔끔하게 끝난다(중복 더 알아보기·FAQ·병원 비교·상담 버튼 0) -->
+  <!-- v249 — 최하단: 작은 글씨 한 줄 링크(공지사항 | 약관·환불 | 사업자 정보) + 법정 고지 + 버전 -->
   <div class="my-legal240" id="myLegal240">
+    <nav class="my-footlinks249" id="myFootLinks249" aria-label="약관 및 안내">
+      <button type="button" data-act="notices">공지사항</button>
+      <span class="footsep249" aria-hidden="true">|</span>
+      <button type="button" data-act="legal249">약관·환불</button>
+      <span class="footsep249" aria-hidden="true">|</span>
+      <button type="button" data-act="biz">사업자 정보</button>
+    </nav>
     <div class="legal">
-      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담팀 대화방에서 남겨 주세요 · 긴급·안전 문의 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
-      <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
     <p class="my-ver240" id="myVer240">똑똑쌤 ${esc(appVersion())}</p>
   </div>`;
@@ -16908,19 +16980,11 @@ function html(ctx) {
 
 function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    /* v239 — 모드 전환 밴드: 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
-    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
-    if (rs) {
-      if (rs.dataset.role239 === 'patient') {
-        e.preventDefault();
-        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
-      }
-      return;
-    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
     if (a === 'settings') ctx.go('settings', { push: true });
+    else if (a === 'legal249') ctx.sheets.openTermsRefund249(ctx);
     else if (a === 'findStart242') ctx.go('find');
     else if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
     else if (a === 'notices') ctx.sheets.openNotices(ctx);
@@ -16971,15 +17035,17 @@ function mount(host, ctx) {
   });
 }
 
-return { title, serverAdmin239, html, mount };
+return { title, serverAdmin239, roleSwitch239Html, html, mount };
 })());
 
 __def('screens/settings', (function() {
 // 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4 (v239 타이포 슬림)
-// 4그룹 풀프레임 리스트: 계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보(현재 버전 v238)
-// 기존 마이의 도움 2버튼·법정 고지·FAQ·탈퇴 경로는 그대로 마이에 남는다(유실 금지).
+// v249 — 설정(톱니)에는 앱·계정 설정만 모은다: 역할 전환(관리자) · 계정/보안 · 알림 · 앱 정보.
+//        고객센터(FAQ·카카오 채널·전화로 답변받기·이용/안전 안내)는 마이 본문으로,
+//        공지사항·약관·환불·사업자 정보는 마이 최하단 한 줄 링크로 옮겼다(마이 ↔ 설정 중복 0).
 const { icon } = __imp('icons');
 const { BRAND, escHtml } = __imp('data');
+const { serverAdmin239, roleSwitch239Html } = __imp('screens/my');
 const title = '설정 — 똑똑쌤';
 
 /* 빌드마다 자동 갱신되는 meta app-version 을 그대로 읽는다 */
@@ -17009,43 +17075,29 @@ function html(ctx) {
   const u = ctx.user();
   const logged = u.loggedIn;
   const kg = u.kakaoGuest;
-  const bookings = (ctx.state.bookings || []).filter((b) => b && b.id);
-  const bkCount = bookings.filter((b) => b.status !== 'canceled' && b.status !== 'noshow').length;
-  const payCount = bookings.filter((b) => b.paymentStatus === 'paid' || Number(b.amount) > 0).length;
   const ver = appVersion();
+  const adminMode239 = logged && serverAdmin239();
+
+  /* v249 — 관리자(대표)만: 환자·선생님·관리자 화면 전환 (v239 마이 밴드에서 옮김) */
+  const roleGroup = adminMode239 ? `
+    <section class="set-group set-group-role249" aria-labelledby="setGH249role">
+      <div class="sec-head set-head" id="setGH249role"><div><h3>역할 전환</h3><p>관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p></div></div>
+      <div class="set-band set-band-role249">${roleSwitch239Html()}</div>
+    </section>` : '';
 
   const accountRows = [];
   if (logged) {
     accountRows.push(row('내 정보 수정', 'account', u.masked));
-    accountRows.push(row('예약 내역', 'bookings', bkCount ? `${bkCount}건` : ''));
-    accountRows.push(row('결제 내역 · 영수증', 'payments', payCount ? `${payCount}건` : ''));
     accountRows.push(row('동의 이력 · 전자 동의서', 'consent', ''));
     accountRows.push(row('로그아웃', 'logout', ''));
     accountRows.push(row('회원 탈퇴 · 계정 삭제', 'leave', ''));
     accountRows.push(linkRow('계정 삭제 안내 페이지', 'pages/account-deletion.html', '열기', ' target="_blank" rel="noopener noreferrer"'));
   } else {
     accountRows.push(row(kg ? '카카오 번호 연결' : '로그인', kg ? 'kakaolink' : 'login', '로그인 전'));
-    accountRows.push(row('예약 내역', logged ? 'bookings' : (kg ? 'kakaolink' : 'login'), '로그인 후'));
-    accountRows.push(row('결제 내역 · 영수증', kg ? 'kakaolink' : 'login', '로그인 후'));
-    accountRows.push(row('동의 이력 · 전자 동의서', logged ? 'consent' : (kg ? 'kakaolink' : 'login'), '로그인 후'));
     accountRows.push(linkRow('계정 삭제 안내 페이지', 'pages/account-deletion.html', '열기', ' target="_blank" rel="noopener noreferrer"'));
   }
 
-  const noticeRows = [
-    row('알림 설정', 'notiset', ''),
-    row('공지사항', 'notices', ''),
-    row('자주 묻는 질문 13개', 'gofaq', '검색'),
-    linkRow('카카오 채널 문의', BRAND.kakaoUrl, '카카오톡', ' target="_blank" rel="noopener"'),
-    /* v242 — FAQ("전화 상담은 운영하지 않아요")와 충돌하던 직행 전화 행을 '전화로 답변받기'(번호 남기면 상담팀이 전화)로 통일 */
-    row('전화로 답변받기', 'callback', '번호 남기면 전화드려요'),
-  ].join('');
-
-  const legalsRows = [
-    row('취소·환불 정책', 'policy', ''),
-    row('이용약관', 'terms', ''),
-    linkRow('개인정보 처리방침', 'pages/privacy.html', 'v1.2', ' target="_blank" rel="noopener noreferrer"'),
-    row('사업자 정보', 'biz', ''),
-  ].join('');
+  const noticeRows = row('알림 설정', 'notiset', '');
 
   const appRows = [
     `<div class="set-row is-static" id="setVerRow238"><span class="set-label">현재 버전</span><span class="set-val" id="setVerVal238">${escHtml(ver)}</span></div>`,
@@ -17060,20 +17112,16 @@ function html(ctx) {
       <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
       <h1 class="ttl">설정</h1>
     </div>
+    ${roleGroup}
 
     <section class="set-group" aria-labelledby="setGH238a">
-      <div class="sec-head set-head" id="setGH238a"><div><h3>계정/보안</h3><p>내 정보 · 예약 · 결제 · 로그인</p></div></div>
+      <div class="sec-head set-head" id="setGH238a"><div><h3>계정/보안</h3><p>내 정보 · 동의 이력 · 로그인/로그아웃</p></div></div>
       <div class="set-band">${accountRows.join('')}</div>
     </section>
 
     <section class="set-group" aria-labelledby="setGH238b">
-      <div class="sec-head set-head" id="setGH238b"><div><h3>알림/연락</h3><p>알림 설정 · 공지 · 문의</p></div></div>
+      <div class="sec-head set-head" id="setGH238b"><div><h3>알림</h3><p>알림 설정</p></div></div>
       <div class="set-band">${noticeRows}</div>
-    </section>
-
-    <section class="set-group" aria-labelledby="setGH238c">
-      <div class="sec-head set-head" id="setGH238c"><div><h3>약관/개인정보</h3><p>환불 정책 · 약관 · 개인정보 · 사업자 정보</p></div></div>
-      <div class="set-band">${legalsRows}</div>
     </section>
 
     <section class="set-group" aria-labelledby="setGH238d">
@@ -17087,13 +17135,20 @@ function html(ctx) {
 
 function mount(el, ctx) {
   el.addEventListener('click', (e) => {
+    /* v249 — 역할 전환 밴드(설정): 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
+    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
+    if (rs) {
+      if (rs.dataset.role239 === 'patient') {
+        e.preventDefault();
+        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
+      }
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
     if (a === 'back') { ctx.back('my'); return; }
     if (a === 'account') { if (ctx.user().loggedIn) ctx.sheets.openAccount(ctx); else ctx.openAuth({ intent: 'login' }); return; }
-    if (a === 'bookings') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); return; }
-    if (a === 'payments') { ctx.sheets.openPayments(ctx); return; }
     if (a === 'consent') { ctx.sheets.openConsentHistory(ctx); return; }
     if (a === 'logout') {
       ctx.logout();
@@ -17107,12 +17162,6 @@ function mount(el, ctx) {
     if (a === 'kakaolink') { ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' }); return; }
     if (a === 'login') { ctx.openAuth({ intent: 'login' }); return; }
     if (a === 'notiset') { ctx.sheets.openNotiSet(ctx); return; }
-    if (a === 'notices') { ctx.sheets.openNotices(ctx); return; }
-    if (a === 'gofaq') { ctx.state._consultFaqOpen228 = true; ctx.go('consult', { anchor: 'faq' }); return; }
-    if (a === 'callback') { ctx.sheets.openCallback(ctx); return; }
-    if (a === 'policy') { ctx.sheets.openPolicy(ctx); return; }
-    if (a === 'terms') { ctx.sheets.openTerms(ctx); return; }
-    if (a === 'biz') { ctx.sheets.openBiz(ctx); return; }
   });
 }
 
@@ -18809,7 +18858,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v248',
+  version: 'v249',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
