@@ -737,6 +737,21 @@ export function openTerms(ctx) {
     + '</div>');
 }
 
+/* ---------- v249 — 약관 · 환불 (마이 최하단 한 줄 링크 '약관·환불'을 누르면 열리는 시트) ---------- */
+export function openTermsRefund249(ctx) {
+  openSheet('약관 · 환불',
+    '<div class="card rows">'
+    + '<button class="tr249" type="button" data-tr249="policy"><span class="k">취소·환불 정책</span><span class="v">보기</span></button>'
+    + '<button class="tr249" type="button" data-tr249="terms"><span class="k">이용약관 · 정책</span><span class="v">보기</span></button>'
+    + '<a class="tr249" href="pages/privacy.html" target="_blank" rel="noopener noreferrer"><span class="k">개인정보 처리방침</span><span class="v">v1.2 열기</span></a>'
+    + '</div>'
+    + '<p class="sheet-lead" style="margin-top:14px">방문 24시간 전까지 취소하면 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 자세한 기준은 취소·환불 정책에서 확인해 주세요.</p>');
+  bodyEl.querySelectorAll('[data-tr249]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.tr249 === 'policy') openPolicy(ctx);
+    else openTerms(ctx);
+  }));
+}
+
 /* ---------- 사업자 정보 ---------- */
 export function openBiz(ctx) {
   const b = BRAND.biz;

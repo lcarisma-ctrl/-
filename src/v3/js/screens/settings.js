@@ -1,8 +1,10 @@
 // 똑똑쌤 v238 — 설정 전용 화면 (#/settings) · 문토 벤치마크 P0-4 (v239 타이포 슬림)
-// 4그룹 풀프레임 리스트: 계정/보안 · 알림/연락 · 약관/개인정보 · 앱 정보(현재 버전 v238)
-// 기존 마이의 도움 2버튼·법정 고지·FAQ·탈퇴 경로는 그대로 마이에 남는다(유실 금지).
+// v249 — 설정(톱니)에는 앱·계정 설정만 모은다: 역할 전환(관리자) · 계정/보안 · 알림 · 앱 정보.
+//        고객센터(FAQ·카카오 채널·전화로 답변받기·이용/안전 안내)는 마이 본문으로,
+//        공지사항·약관·환불·사업자 정보는 마이 최하단 한 줄 링크로 옮겼다(마이 ↔ 설정 중복 0).
 import { icon } from '../icons.js';
 import { BRAND, escHtml } from '../data.js';
+import { serverAdmin239, roleSwitch239Html } from './my.js';
 
 export const title = '설정 — 똑똑쌤';
 
@@ -33,43 +35,29 @@ export function html(ctx) {
   const u = ctx.user();
   const logged = u.loggedIn;
   const kg = u.kakaoGuest;
-  const bookings = (ctx.state.bookings || []).filter((b) => b && b.id);
-  const bkCount = bookings.filter((b) => b.status !== 'canceled' && b.status !== 'noshow').length;
-  const payCount = bookings.filter((b) => b.paymentStatus === 'paid' || Number(b.amount) > 0).length;
   const ver = appVersion();
+  const adminMode239 = logged && serverAdmin239();
+
+  /* v249 — 관리자(대표)만: 환자·선생님·관리자 화면 전환 (v239 마이 밴드에서 옮김) */
+  const roleGroup = adminMode239 ? `
+    <section class="set-group set-group-role249" aria-labelledby="setGH249role">
+      <div class="sec-head set-head" id="setGH249role"><div><h3>역할 전환</h3><p>관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p></div></div>
+      <div class="set-band set-band-role249">${roleSwitch239Html()}</div>
+    </section>` : '';
 
   const accountRows = [];
   if (logged) {
     accountRows.push(row('내 정보 수정', 'account', u.masked));
-    accountRows.push(row('예약 내역', 'bookings', bkCount ? `${bkCount}건` : ''));
-    accountRows.push(row('결제 내역 · 영수증', 'payments', payCount ? `${payCount}건` : ''));
     accountRows.push(row('동의 이력 · 전자 동의서', 'consent', ''));
     accountRows.push(row('로그아웃', 'logout', ''));
     accountRows.push(row('회원 탈퇴 · 계정 삭제', 'leave', ''));
     accountRows.push(linkRow('계정 삭제 안내 페이지', 'pages/account-deletion.html', '열기', ' target="_blank" rel="noopener noreferrer"'));
   } else {
     accountRows.push(row(kg ? '카카오 번호 연결' : '로그인', kg ? 'kakaolink' : 'login', '로그인 전'));
-    accountRows.push(row('예약 내역', logged ? 'bookings' : (kg ? 'kakaolink' : 'login'), '로그인 후'));
-    accountRows.push(row('결제 내역 · 영수증', kg ? 'kakaolink' : 'login', '로그인 후'));
-    accountRows.push(row('동의 이력 · 전자 동의서', logged ? 'consent' : (kg ? 'kakaolink' : 'login'), '로그인 후'));
     accountRows.push(linkRow('계정 삭제 안내 페이지', 'pages/account-deletion.html', '열기', ' target="_blank" rel="noopener noreferrer"'));
   }
 
-  const noticeRows = [
-    row('알림 설정', 'notiset', ''),
-    row('공지사항', 'notices', ''),
-    row('자주 묻는 질문 13개', 'gofaq', '검색'),
-    linkRow('카카오 채널 문의', BRAND.kakaoUrl, '카카오톡', ' target="_blank" rel="noopener"'),
-    /* v242 — FAQ("전화 상담은 운영하지 않아요")와 충돌하던 직행 전화 행을 '전화로 답변받기'(번호 남기면 상담팀이 전화)로 통일 */
-    row('전화로 답변받기', 'callback', '번호 남기면 전화드려요'),
-  ].join('');
-
-  const legalsRows = [
-    row('취소·환불 정책', 'policy', ''),
-    row('이용약관', 'terms', ''),
-    linkRow('개인정보 처리방침', 'pages/privacy.html', 'v1.2', ' target="_blank" rel="noopener noreferrer"'),
-    row('사업자 정보', 'biz', ''),
-  ].join('');
+  const noticeRows = row('알림 설정', 'notiset', '');
 
   const appRows = [
     `<div class="set-row is-static" id="setVerRow238"><span class="set-label">현재 버전</span><span class="set-val" id="setVerVal238">${escHtml(ver)}</span></div>`,
@@ -84,20 +72,16 @@ export function html(ctx) {
       <button class="iconbtn" type="button" data-act="back" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
       <h1 class="ttl">설정</h1>
     </div>
+    ${roleGroup}
 
     <section class="set-group" aria-labelledby="setGH238a">
-      <div class="sec-head set-head" id="setGH238a"><div><h3>계정/보안</h3><p>내 정보 · 예약 · 결제 · 로그인</p></div></div>
+      <div class="sec-head set-head" id="setGH238a"><div><h3>계정/보안</h3><p>내 정보 · 동의 이력 · 로그인/로그아웃</p></div></div>
       <div class="set-band">${accountRows.join('')}</div>
     </section>
 
     <section class="set-group" aria-labelledby="setGH238b">
-      <div class="sec-head set-head" id="setGH238b"><div><h3>알림/연락</h3><p>알림 설정 · 공지 · 문의</p></div></div>
+      <div class="sec-head set-head" id="setGH238b"><div><h3>알림</h3><p>알림 설정</p></div></div>
       <div class="set-band">${noticeRows}</div>
-    </section>
-
-    <section class="set-group" aria-labelledby="setGH238c">
-      <div class="sec-head set-head" id="setGH238c"><div><h3>약관/개인정보</h3><p>환불 정책 · 약관 · 개인정보 · 사업자 정보</p></div></div>
-      <div class="set-band">${legalsRows}</div>
     </section>
 
     <section class="set-group" aria-labelledby="setGH238d">
@@ -111,13 +95,20 @@ export function html(ctx) {
 
 export function mount(el, ctx) {
   el.addEventListener('click', (e) => {
+    /* v249 — 역할 전환 밴드(설정): 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
+    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
+    if (rs) {
+      if (rs.dataset.role239 === 'patient') {
+        e.preventDefault();
+        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
+      }
+      return;
+    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
     if (a === 'back') { ctx.back('my'); return; }
     if (a === 'account') { if (ctx.user().loggedIn) ctx.sheets.openAccount(ctx); else ctx.openAuth({ intent: 'login' }); return; }
-    if (a === 'bookings') { ctx.state.manageTab = 'schedule'; ctx.state._manageSegKeep = true; ctx.save(); ctx.go('records'); return; }
-    if (a === 'payments') { ctx.sheets.openPayments(ctx); return; }
     if (a === 'consent') { ctx.sheets.openConsentHistory(ctx); return; }
     if (a === 'logout') {
       ctx.logout();
@@ -131,11 +122,5 @@ export function mount(el, ctx) {
     if (a === 'kakaolink') { ctx.openAuth({ intent: 'login', mode: 'phone', purpose: 'link' }); return; }
     if (a === 'login') { ctx.openAuth({ intent: 'login' }); return; }
     if (a === 'notiset') { ctx.sheets.openNotiSet(ctx); return; }
-    if (a === 'notices') { ctx.sheets.openNotices(ctx); return; }
-    if (a === 'gofaq') { ctx.state._consultFaqOpen228 = true; ctx.go('consult', { anchor: 'faq' }); return; }
-    if (a === 'callback') { ctx.sheets.openCallback(ctx); return; }
-    if (a === 'policy') { ctx.sheets.openPolicy(ctx); return; }
-    if (a === 'terms') { ctx.sheets.openTerms(ctx); return; }
-    if (a === 'biz') { ctx.sheets.openBiz(ctx); return; }
   });
 }

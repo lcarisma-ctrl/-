@@ -32,6 +32,18 @@ export function serverAdmin239() {
   } catch (_) { return false; }
 }
 
+/* v249 — 관리자 모드 전환(환자·선생님·관리자). v239에는 마이 맨 위 밴드였는데
+   v249에서 설정(톱니) 화면의 '역할 전환' 그룹으로 옮겼다(마이 본문 중복 0). */
+export function roleSwitch239Html() {
+  return `<section class="my-role239 my-role239--set" id="myRoleSwitch239" aria-label="모드 전환">
+    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
+      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+    </div>
+  </section>`;
+}
+
 export function html(ctx) {
   const u0 = ctx.user();
   const nv213 = u0.loggedIn ? store.nextVisit213(ctx.state) : null;
@@ -83,18 +95,16 @@ export function html(ctx) {
     : '';
 
   const kg = u.kakaoGuest;
-  const adminMode239 = u.loggedIn && serverAdmin239();
-  const roleBand239 = adminMode239 ? `<section class="my-role239" id="myRoleSwitch239" aria-label="모드 전환">
-    <div class="my-role239-top">
-      <p class="my-role239-ttl">모드 전환</p>
-      <p class="my-role239-sub">관리자 권한으로 로그인됐어요 · 세 화면을 오갈 수 있어요</p>
-    </div>
-    <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
-      <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
-    </div>
-  </section>` : '';
+  /* v249 — 마지막 밴드는 역할별로 다르다: 보호자·게스트 '선생님이신가요?'(지원·선생님 로그인) /
+     선생님 '선생님 업무'(선생님 홈으로) / 관리자 '운영'(운영 콘솔로). 관리자 모드 전환은 설정(톱니) 화면으로 옮겼다. */
+  const mentorTitle = u.admin ? '운영' : (u.teacher ? '선생님 업무' : '선생님이신가요?');
+  const mentorRows = [];
+  if (u.admin) mentorRows.push(`<a href="ops.html#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.teacher) mentorRows.push(`<a href="ops.html#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (!u.admin && !u.teacher) {
+    mentorRows.push(`<button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`);
+    mentorRows.push(`<a href="ops.html" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  }
   const profile = u.loggedIn
     ? `<div class="profile">
         <div class="row1">
@@ -146,10 +156,11 @@ export function html(ctx) {
 
   ${profile}
   ${guestEvalCard}
-  ${roleBand239}
   ${nextCard}
 
-  <!-- v240 풀프레임 — 그룹 둥근 박스를 걷어내고 전부 풀폭 흰 밴드 + 1px #ECEEF1 헤어라인 + 8px #F2F4F6 섹션 디바이더 -->
+  <!-- v249 — 마이 본문은 '내 재활 · 고객센터 · 역할별' 3밴드만.
+       v240의 '설정' 밴드(알림 설정·취소·환불 정책)는 톱니(설정) 화면으로,
+       '공지사항·약관·사업자 정보' 밴드는 페이지 최하단 한 줄 링크로 옮겼다(중복 0). -->
   <div class="my-groups" id="myGroups240">
 
     <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240rehab">
@@ -159,7 +170,6 @@ export function html(ctx) {
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>이용권 · 포인트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="${kg ? 'kakaoLink' : 'login'}"><span class="mic">${icon('lock', { size: 20, stroke: 2 })}</span>기록 · 보호자 리포트<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>` : `<div class="menu-card menu my-rows240">
-        <button type="button" data-act="chat"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>선생님 상담<span class="val">${ctx.chatOpen() ? '열림' : '예약 확정 후 열림'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="bookings"><span class="mic">${icon('calendar', { size: 20, stroke: 2 })}</span>예약 내역<span class="val">${bkCount ? `${bkCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="payments"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>결제 내역 · 영수증<span class="val">${payCount ? `${payCount}건` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="favs"><span class="mic">${icon('heart', { size: 20, stroke: 2 })}</span>찜한 선생님<span class="val">${favCount ? `${favCount}명` : ''}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
@@ -170,57 +180,41 @@ export function html(ctx) {
         <button type="button" data-act="coupons"><span class="mic">${icon('ticket', { size: 20, stroke: 2 })}</span>쿠폰함<span class="val">${((ctx.state.coupons || []).filter((c) => c && !c.used).length ? `${(ctx.state.coupons || []).filter((c) => c && !c.used).length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="cards"><span class="mic">${icon('card', { size: 20, stroke: 2 })}</span>내 카드 (끝 4자리)<span class="val">${((ctx.state.cards || []).length ? `${ctx.state.cards.length}장` : '')}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="consent"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>방문 전 전자 동의서<span class="val">${ctx.state.consentSheet && ctx.state.consentSheet.at ? '확인 완료' : '확인 전'}</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화로 답변받기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>`}
     </section>
 
-    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240set">
-      <h3 class="menu-head my-gh240" id="myGH240set">설정</h3>
+    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH249help">
+      <h3 class="menu-head my-gh240" id="myGH249help">고객센터</h3>
       <div class="menu-card menu my-rows240">
-        <button type="button" data-act="notiset"><span class="mic">${icon('bell', { size: 20, stroke: 2 })}</span>알림 설정<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="policy"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>취소·환불 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-      </div>
-    </section>
-
-    <section class="my-group ff240-band ff240-mygroup my-group-more240" aria-labelledby="myGH240more">
-      <details class="menu-more my-more240" id="myMoreMenu">
-        <summary id="myGH240more">공지사항 · 약관 · 사업자 정보</summary>
-        <div class="menu-card menu my-rows240">
-          <button type="button" data-act="notices"><span class="mic">${icon('megaphone', { size: 20, stroke: 2 })}</span>공지사항<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-          <button type="button" data-act="terms"><span class="mic">${icon('doc', { size: 20, stroke: 2 })}</span>이용약관 · 정책<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-          <button type="button" data-act="biz"><span class="mic">${icon('info', { size: 20, stroke: 2 })}</span>사업자 정보<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        </div>
-      </details>
-    </section>
-
-    <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240help">
-      <h3 class="menu-head my-gh240" id="myGH240help">도움말</h3>
-      <div class="menu-card menu my-rows240">
+        <button type="button" data-act="gofaq"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>자주 묻는 질문 13개<span class="val">검색</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <a href="${BRAND.kakaoUrl}" class="ops-link" target="_blank" rel="noopener"><span class="mic">${icon('chat', { size: 20, stroke: 2 })}</span>카카오 채널 문의<span class="val">카카오톡</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>
+        <button type="button" data-act="callbacks"><span class="mic">${icon('phone', { size: 20, stroke: 2 })}</span>전화로 답변받기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="guide"><span class="mic">${icon('file', { size: 20, stroke: 2 })}</span>이용 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
         <button type="button" data-act="safety"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>긴급 연락 · 안전 안내<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
+        <button type="button" data-act="tutorial"><span class="mic">${icon('help', { size: 20, stroke: 2 })}</span>처음 안내 다시 보기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
       </div>
     </section>
 
     <section class="my-group ff240-band ff240-mygroup" aria-labelledby="myGH240teacher">
-      <h3 class="menu-head my-gh240" id="myGH240teacher">선생님이신가요?</h3>
+      <h3 class="menu-head my-gh240" id="myGH240teacher">${mentorTitle}</h3>
       <div class="menu-card menu my-rows240">
-        <button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>
-        ${!adminMode239 && u.admin ? `<a href="ops.html#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
-        ${!adminMode239 && u.teacher ? `<a href="ops.html#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
-        ${!adminMode239 && !u.admin && !u.teacher ? `<a href="ops.html" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>` : ''}
+        ${mentorRows.join('')}
       </div>
     </section>
 
   </div>
 
-  <!-- v240 — 마이는 법정 고지 + 버전에서 깔끔하게 끝난다(중복 더 알아보기·FAQ·병원 비교·상담 버튼 0) -->
+  <!-- v249 — 최하단: 작은 글씨 한 줄 링크(공지사항 | 약관·환불 | 사업자 정보) + 법정 고지 + 버전 -->
   <div class="my-legal240" id="myLegal240">
+    <nav class="my-footlinks249" id="myFootLinks249" aria-label="약관 및 안내">
+      <button type="button" data-act="notices">공지사항</button>
+      <span class="footsep249" aria-hidden="true">|</span>
+      <button type="button" data-act="legal249">약관·환불</button>
+      <span class="footsep249" aria-hidden="true">|</span>
+      <button type="button" data-act="biz">사업자 정보</button>
+    </nav>
     <div class="legal">
-      <p><b>똑똑쌤</b> 문의는 카카오 채널이나 상담팀 대화방에서 남겨 주세요 · 긴급·안전 문의 고객센터 <a class="tel-link" href="tel:031-919-8577">031-919-8577</a></p>
       <p>똑똑쌤은 의료기관이 아니며, 진단·치료를 대신하지 않습니다.</p>
-      <p class="biz-line">똑똑쌤 · 대표 ${BRAND.biz.ceo} · 사업자등록번호 ${BRAND.biz.regNo} · 통신판매업 신고 ${BRAND.biz.mailOrder} · ${BRAND.biz.addr}</p>
-      <p>선생님 프로필은 면허·경력 검증이 끝나면 실제 정보로 표시돼요.</p>
     </div>
     <p class="my-ver240" id="myVer240">똑똑쌤 ${esc(appVersion())}</p>
   </div>`;
@@ -228,19 +222,11 @@ export function html(ctx) {
 
 export function mount(host, ctx) {
   host.addEventListener('click', (e) => {
-    /* v239 — 모드 전환 밴드: 환자는 현재 화면 안내, 선생님·관리자는 ops.html 해시 링크로 이동 */
-    const rs = e.target.closest ? e.target.closest('[data-role239]') : null;
-    if (rs) {
-      if (rs.dataset.role239 === 'patient') {
-        e.preventDefault();
-        try { if (ctx.toast) ctx.toast('지금 환자 화면이에요'); } catch (_) {}
-      }
-      return;
-    }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const a = b.dataset.act;
     if (a === 'settings') ctx.go('settings', { push: true });
+    else if (a === 'legal249') ctx.sheets.openTermsRefund249(ctx);
     else if (a === 'findStart242') ctx.go('find');
     else if (a === 'notifs' || a === 'noti') ctx.sheets.openNotifs(ctx);
     else if (a === 'notices') ctx.sheets.openNotices(ctx);
