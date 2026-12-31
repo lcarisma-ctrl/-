@@ -1974,16 +1974,16 @@ const ROW = { id: 't-901', name: '김O', license: '물리치료사', field: '정
     const ADMIN_SEED = { ttokttok_admin_session_v1: JSON.stringify({ token: 'atok', phone: '01012348577', trust_until: 9999999999 }) };
     const DAY = (() => { const d = new Date(); const p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
     const INTAKE = { ok: true, items: [
-      { id: 'BK1', kind: 'booking', status: 'received', receivedAt: DAY + 'T09:12:00+09:00', name: '김민은', phone: '01011112222', phoneMasked: '010-****-2222', region: '경기 고양시 일산동구', symptoms: '무릎 수술 후 보행 불편', wishTime: '평일 오전', passName: '첫 방문 평가', passId: 'eval', note: '수술 6주 차' },
-      { id: 'BK2', kind: 'booking', status: 'confirmed', receivedAt: DAY + 'T08:40:00+09:00', name: '박지호', phone: '01033334444', phoneMasked: '010-****-4444', region: '파주시 야당동', symptoms: '허리 통증', wishTime: '오후', passName: '4회권', passId: 'p4', dateIso: DAY, time: '14:00', teacher: '김하늘' },
-      { id: 'BK3', kind: 'booking', status: 'received', receivedAt: DAY + 'T07:10:00+09:00', name: '최영희', phone: '01077778888', phoneMasked: '010-****-8888', region: '일산동구 백석동', symptoms: '[환불 신청] 남은 회차 환불 문의', wishTime: '환불', passName: '환불 신청', passId: 'consult', note: '환불 문의' },
-      { id: 'TC1', kind: 'teacher', status: 'received', receivedAt: DAY + 'T10:05:00+09:00', name: '최우진', phone: '01022223333', phoneMasked: '010-****-3333', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서'], districts: ['고양시 일산동구'], days: ['월', '수'] }
+      { id: 'BK1', kind: 'booking', status: 'received', receivedAt: DAY + 'T09:12:00', name: '김민은', phone: '01011112222', phoneMasked: '010-****-2222', region: '경기 고양시 일산동구', symptoms: '무릎 수술 후 보행 불편', wishTime: '평일 오전', passName: '첫 방문 평가', passId: 'eval', note: '수술 6주 차' },
+      { id: 'BK2', kind: 'booking', status: 'confirmed', receivedAt: DAY + 'T08:40:00', name: '박지호', phone: '01033334444', phoneMasked: '010-****-4444', region: '파주시 야당동', symptoms: '허리 통증', wishTime: '오후', passName: '4회권', passId: 'p4', dateIso: DAY, time: '14:00', teacher: '김하늘' },
+      { id: 'BK3', kind: 'booking', status: 'received', receivedAt: DAY + 'T07:10:00', name: '최영희', phone: '01077778888', phoneMasked: '010-****-8888', region: '일산동구 백석동', symptoms: '[환불 신청] 남은 회차 환불 문의', wishTime: '환불', passName: '환불 신청', passId: 'consult', note: '환불 문의' },
+      { id: 'TC1', kind: 'teacher', status: 'received', receivedAt: DAY + 'T10:05:00', name: '최우진', phone: '01022223333', phoneMasked: '010-****-3333', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서'], districts: ['고양시 일산동구'], days: ['월', '수'] }
     ] };
     const ORDERS = { ok: true, total: 2, items: [
-      { orderId: 'TT1', status: 'done', tossStatus: 'DONE', passId: 'p4', passName: '4회권', kind: 'pass', amount: 360000, balanceAmount: 360000, method: '카드', approvedAt: DAY + 'T10:15:00+09:00', createdAt: DAY + 'T10:14:00+09:00', receiptUrl: 'https://example.com/r/TT1', customerName: '박○', phoneMasked: '010-****-4444', bookingId: 'BK2', cancels: [] },
-      { orderId: 'TT2', status: 'canceled', tossStatus: 'CANCELED', passId: 'p1', passName: '1회권', kind: 'pass', amount: 90000, balanceAmount: 0, method: '카드', approvedAt: DAY + 'T09:00:00+09:00', createdAt: DAY + 'T08:59:00+09:00', receiptUrl: '', customerName: '이○', phoneMasked: '010-****-6666', bookingId: '', cancels: [{ cancelAmount: 90000, cancelReason: '고객 환불 요청', canceledAt: DAY + 'T09:30:00+09:00', cancelStatus: 'DONE', by: 'admin' }] }
+      { orderId: 'TT1', status: 'done', tossStatus: 'DONE', passId: 'p4', passName: '4회권', kind: 'pass', amount: 360000, balanceAmount: 360000, method: '카드', approvedAt: DAY + 'T10:15:00', createdAt: DAY + 'T10:14:00', receiptUrl: 'https://example.com/r/TT1', customerName: '박○', phoneMasked: '010-****-4444', bookingId: 'BK2', cancels: [] },
+      { orderId: 'TT2', status: 'canceled', tossStatus: 'CANCELED', passId: 'p1', passName: '1회권', kind: 'pass', amount: 90000, balanceAmount: 0, method: '카드', approvedAt: DAY + 'T09:00:00', createdAt: DAY + 'T08:59:00', receiptUrl: '', customerName: '이○', phoneMasked: '010-****-6666', bookingId: '', cancels: [{ cancelAmount: 90000, cancelReason: '고객 환불 요청', canceledAt: DAY + 'T09:30:00', cancelStatus: 'DONE', by: 'admin' }] }
     ] };
-    const CHAT = { ok: true, messages: [{ id: 'CM1', from: 'patient', text: '내일 방문 시간에 운동복을 준비하면 될까요?', at: DAY + 'T10:55:00+09:00' }] };
+    const CHAT = { ok: true, messages: [{ id: 'CM1', from: 'patient', text: '내일 방문 시간에 운동복을 준비하면 될까요?', at: DAY + 'T10:55:00' }] };
 
     /* 1) 비로그인 → 게이트 → OTP → 관리자 통과 */
     {
