@@ -1,0 +1,148 @@
+/* ==========================================================================
+   똑똑쌤 v247 — 홈 초미니멀(분야 칩 제거 · '예약하기 →' 단일 버튼) + 찾기 분야 카드 그리드
+   대표님 확정(2026-12-31 10:48 · 10:49):
+     ① 홈 — 가로 분야 칩 줄을 없애고 분야 탐색은 찾기(#/find)로 승격.
+        질문 문구·보조 버튼('오픈 알림 받기'·'먼저 상담하기')도 걷어내고
+        흰 오버랩 시트는 [예약하기 →] + 정직한 1줄 상태 캡션 + 트러스트 칩 3개만 남긴다.
+        시트는 화면 아래 끝까지 흰색으로 이어져(빈 회색 띠 0) 390×667 에서도 한 화면에 들어온다.
+     ② 찾기 — 밑줄 탭 1줄을 아이콘+이름 3×2 카드 그리드(CONDS 6분야) + '전체' 토글로 정돈.
+        현재 분야는 블루 틴트·블루 보더로 하이라이트(aria-current=true).
+   ========================================================================== */
+
+/* ---------- 1) 홈 — 시트 정리·화면 채움 ------------------------------------ */
+.screen[data-screen="home"] .hero244 {
+  height: clamp(320px, 54dvh, 480px);
+  min-height: 0;
+  max-height: none;
+}
+.screen[data-screen="home"] .sheet244.sheet247 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: calc(100dvh - clamp(320px, 54dvh, 480px) + 24px);
+  padding: 26px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.screen[data-screen="home"] .sheet247 .btn.hero244-main { margin-top: 0; }
+.screen[data-screen="home"] .sheet247 .home-status246 { margin-top: 16px; }
+.screen[data-screen="home"] .sheet247 .status244 { margin-top: 16px; }
+.screen[data-screen="home"] .sheet247 .trust-line214.trust-line244 { margin-top: 16px; }
+
+/* 좁은 화면(320~359) — 시트 좌우 여백은 v244(@media) 그대로, 버튼·여백만 살짝 조인다 */
+@media (max-width: 359px) {
+  .screen[data-screen="home"] .sheet244.sheet247 { padding-left: 16px; padding-right: 16px; }
+}
+
+/* ---------- 2) 찾기 — 분야 카드 그리드 (v247) ------------------------------- */
+.screen[data-screen="find"] .ff240-head .find-fields247 {
+  padding: 2px 20px 14px;
+  border-bottom: 1px solid var(--ff-line240);
+}
+.find-fields247 .ff-head247 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0 9px;
+}
+.find-fields247 .ff-label247 {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  letter-spacing: var(--tr-body);
+  color: var(--sub);
+}
+.find-fields247 .ff-all247 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-soft, #ECEEF1);
+  background: #F7F8FA;
+  color: var(--sub);
+  font-size: var(--fs-13) !important;
+  font-weight: 700 !important;
+  letter-spacing: var(--tr-body);
+  line-height: 1;
+}
+.find-fields247 .ff-all247:active { background: var(--blue-bg); }
+.find-fields247 .ff-all247[aria-current="true"] {
+  background: var(--blue-d);
+  border-color: var(--blue-d);
+  color: #FFFFFF;
+}
+.find-fields247 .ff-grid247 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.find-fields247 .ffield247 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  min-height: 70px;
+  height: auto;
+  padding: 10px 8px 9px;
+  border-radius: 14px;
+  border: 1px solid var(--hero244-tint-line, #E6ECF5);
+  background: #F7F8FA;
+  color: var(--ink);
+  text-align: left;
+  transition: background .12s linear, border-color .12s linear;
+}
+.find-fields247 .ffield247:active { background: var(--blue-bg); }
+.find-fields247 .ffield247 .ff-ic247 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--hero244-tint-line, #E6ECF5);
+  color: var(--blue-d);
+}
+.find-fields247 .ffield247 .ff-ic247 svg { width: 18px; height: 18px; }
+.find-fields247 .ffield247 .ff-tx247 { display: block; min-width: 0; width: 100%; }
+.find-fields247 .ffield247 .ff-tx247 b {
+  display: block;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.find-fields247 .ffield247 .ff-tx247 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.find-fields247 .ffield247[aria-current="true"] {
+  background: var(--blue-bg);
+  border-color: var(--blue-d);
+  box-shadow: inset 0 0 0 1px var(--blue-d);
+}
+.find-fields247 .ffield247[aria-current="true"] .ff-ic247 {
+  background: #FFFFFF;
+  border-color: var(--blue-line);
+  color: var(--blue-d);
+}
+.find-fields247 .ffield247[aria-current="true"] .ff-tx247 b { color: var(--blue-d); }
+.find-fields247 .ffield247:focus-visible,
+.find-fields247 .ff-all247:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 2px; }
+
+@media (max-width: 359px) {
+  .screen[data-screen="find"] .ff240-head .find-fields247 { padding-left: 16px; padding-right: 16px; }
+  .find-fields247 .ffield247 { min-height: 66px; padding-left: 6px; padding-right: 6px; }
+  .find-fields247 .ffield247 .ff-tx247 b { font-size: 12.5px; }
+}

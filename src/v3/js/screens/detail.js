@@ -207,20 +207,21 @@ export function mount(el, ctx, id) {
   const chatOpen = ctx.chatOpen();
 
   /* v225 — 하단 고정 CTA 3상태
-     · 예시(S0): 하트 없음 · '합류하면 알려받기'(알림 시트 example-notice)
-     · 확인 완료·예약 준비 중(S1): 하트 없음 · '예약 오픈 소식 받기'(teacher-notice)
-     · 예약 가능(S2): 하트 + 채팅 + '이 선생님으로 예약하기'(booking/{id}) + 쿠폰 서브라인 */
+     · v247 — 대표님 지시(2026-12-31 10:49) "예약하기로 통일": 버튼 이름은 모든 상태에서 '예약하기'
+     · 예약 가능(S2): 하트 + 채팅 + '이 선생님으로 예약하기'(booking/{id}) + 쿠폰 서브라인
+     · 예시(S0)·준비 중(S1): 하트 없음 · '예약하기' — 탭하면 정직하게 합류 전/예약 오픈 안내 시트(가짜 예약·가짜 선생님 0).
+       서브라인으로 '합류 후/보험 가입 후 예약할 수 있어요'를 분명히 적고, 본문 가용 박스에도 같은 안내를 유지한다. */
   let fixedHtml;
   if (bookable) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 시작하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
-    const label = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
+    const sub = example ? '선생님 합류 후 예약할 수 있어요' : '보험 가입 후 예약할 수 있어요';
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta is-two">
-    <button class="btn start-btn222" type="button" data-act="start"><span>${label}</span></button>
+    <button class="btn start-btn222" type="button" data-act="start"><span>예약하기</span><small>${sub}</small></button>
   </div></div>`;
   }
   ctx.setFixed(fixedHtml);

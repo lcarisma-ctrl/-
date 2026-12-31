@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { trustItems, PARTNERS, PLANS, CONDS, supplyState, SUPPLY_STATE, realPartners, isPartnerBookable, consultTypeForPlan } from '../data.js';
+import { trustItems, PARTNERS, PLANS, supplyState, SUPPLY_STATE, realPartners, isPartnerBookable, consultTypeForPlan } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
@@ -16,6 +16,10 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
    · v246 — CTA 상태별 규칙(뮤즈 id 911) 반영:
      · S0(모집 중): 주 버튼 "오픈 알림 받기"(합류 소식 시트) · 보조 버튼 "먼저 상담하기"(상담팀 방+폼) · 배지 "선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요"
      · 예약이 열리면(S1+): 주 버튼 "선생님 고르고 시작하기"(찾기) · 배지 "처음 결제할 때 무료 평가 쿠폰이 적용돼요"
+   · v247 — 대표님 직접 확정(2026-12-31 10:49): 홈 분야 칩 줄 제거 + 버튼 단순화
+     · 분야 선택 경험은 찾기('#/find')로 승격 — 홈 시트의 질문 문구·분야 칩 줄은 걷어내고 군더더기 0
+     · 주 파란 버튼 하나만 "예약하기 →"(S0·S1·S2 공통 → #/find) · '오픈 알림 받기'·'먼저 상담하기' 보조 버튼 제거
+     · 흰 시트 = [예약하기 →] + 정직한 1줄 상태 캡션 + 트러스트 칩 3개뿐
    · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생 */
 function gateShowing(ctx) {
   try {
@@ -73,9 +77,6 @@ export function html(ctx) {
   /* v244 — 신뢰 칩 3개(면허 · 보험 · 환불): 시트 아래 조용한 한 줄. 합류 인원은 상태 카드가 맡는다 */
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v244 — 분야 칩 6개(가로 스크롤 · CONDS 순서). 탭 → 해당 분야 필터로 #/find */
-  const condChips = CONDS.map((c) => `<button class="cond-chip244" type="button" data-act="cat" data-cond="${esc(c.id)}" aria-label="${esc(c.label)} 분야 선생님 보기">${icon(c.icon, { size: 16, stroke: 2 })}<span>${esc(c.label)}</span></button>`).join('');
-
   /* v225 — 게스트 로그인 배너: 한 줄 스트립(시트 아래 · 비로그인 시) */
   const kg = u.kakaoGuest;
   const loginBanner = !u.loggedIn ? (kg ? `
@@ -118,17 +119,10 @@ export function html(ctx) {
     </div>
   </section>
 
-  <!-- v244 · 하얀 둥근 오버랩 시트 — 사진 하단 위로 -24px 겹쳐 올라온다 -->
-  <section class="sheet244" id="homeSheet244" aria-label="재활 분야 선택">
-    <div class="sheet244-head">
-      <h2>어떤 재활이 필요하신가요?</h2>
-      <p>${isS0 ? '분야별 예시 프로필과 합류 현황을 볼 수 있어요' : '내 상태에 맞는 전문 선생님을 만나보세요'}</p>
-    </div>
-    <div class="chips244" id="homeConds244" role="group" aria-label="재활 분야">${condChips}</div>
-    ${isS0
-    ? `<button class="btn hero244-main" id="homePick244" type="button" data-act="supplyNotify">오픈 알림 받기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
-    <button class="btn soft hero244-sub246" id="homeConsult246" type="button" data-act="consult" data-plan="eval">${icon('chat', { size: 18, stroke: 2 })}먼저 상담하기</button>`
-    : `<button class="btn hero244-main" id="homePick244" type="button" data-act="pick">선생님 고르고 시작하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>`}
+  <!-- v244 · 하얀 둥근 오버랩 시트 — 사진 하단 위로 -24px 겹쳐 올라온다
+       v247 — 분야 칩 줄·질문 문구 제거(분야 탐색은 찾기로 승격) · 버튼은 '예약하기 →' 하나만(S0·S1·S2 공통) -->
+  <section class="sheet244 sheet247" id="homeSheet244" aria-label="예약 시작">
+    <button class="btn hero244-main" id="homePick244" type="button" data-act="pick">예약하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
     ${statusCard}
     <div class="trust-line214 trust-line244" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
   </section>

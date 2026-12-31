@@ -283,9 +283,15 @@ export function html(ctx) {
   const AF_VAL = (k) => (k === 'region' ? ctx.region(f.region).label : f[k]);
   const activeFilterChips = filterKeys.map((k) => `<button class="af-chip" type="button" data-fclear="${k}" aria-label="${AF_LABEL[k]} 필터 해제(${esc(AF_VAL(k))})">${AF_LABEL[k]} · ${esc(AF_VAL(k))} ${icon('x', { size: 12, stroke: 2.4 })}</button>`).join('');
 
-  /* v225 — 밑줄 탭 1줄: 전체 + CONDS 6 (라벨은 CONDS.label 그대로 · 활성 aria-current=true + 2px 블루 인디케이터) */
-  const condTabList = [{ id: '전체', label: '전체' }, ...CONDS.map((c) => ({ id: c.id, label: c.label }))];
-  const condTabs = condTabList.map((c) => `<button class="tabline225-btn" type="button" data-cond="${esc(c.id)}" aria-current="${f.cond === c.id ? 'true' : 'false'}">${esc(c.label)}</button>`).join('');
+  /* v247 — 분야 탐색을 찾기의 핵심으로 승격: 홈에서 빠진 분야 선택을 아이콘+이름 3×2 카드 그리드로 정돈
+     · CONDS(= FIELD_OPTIONS) 6개 분야 그대로 · 현재 분야 하이라이트(aria-current=true)
+     · 상단 '전체' 토글(초기 활성) · 키보드 좌우/상하 이동 유지 */
+  const allOn = f.cond === '전체';
+  const allBtn = `<button class="ff-all247${allOn ? ' is-on' : ''}" type="button" data-cond="전체" aria-current="${allOn ? 'true' : 'false'}" aria-label="전체 분야 보기">전체</button>`;
+  const condCards = CONDS.map((c) => `<button class="ffield247" type="button" data-cond="${esc(c.id)}" aria-current="${f.cond === c.id ? 'true' : 'false'}" aria-label="${esc(c.label)} · ${esc(c.sub || '')} 분야 보기">`
+    + `<span class="ff-ic247" aria-hidden="true">${icon(c.icon, { size: 20, stroke: 2 })}</span>`
+    + `<span class="ff-tx247"><b>${esc(c.label)}</b><small>${esc(c.sub || '')}</small></span>`
+    + '</button>').join('');
 
   /* v181 — 추천·최근 검색어는 검색창을 눌렀을 때만 펼쳐 첫 화면 위쪽이 길어지지 않게 한다 */
   /* v241 — S0(예시 프로필 A=뇌졸중·신경계)에서는 실제로 결과가 나오는 검색어만 제안한다 */
@@ -322,7 +328,10 @@ export function html(ctx) {
       </label>
       ${suggestHtml}
     </div>
-    <nav class="tabline225" id="findTabs225" role="group" aria-label="전문 분야 선택">${condTabs}</nav>
+    <nav class="find-fields247" id="findTabs225" role="group" aria-label="전문 분야 선택">
+      <div class="ff-head247"><span class="ff-label247">분야로 찾기</span>${allBtn}</div>
+      <div class="ff-grid247" id="findFieldGrid247">${condCards}</div>
+    </nav>
   </div>
   <!-- v240 풀프레임 — 목록 전체가 한 장의 풀폭 흰 밴드(반경 0 · 8px #F2F4F6 디바이더 · 안쪽 1px #ECEEF1 헤어라인) -->
   <div class="ff240-band ff240-findlist" id="findListBand240">
@@ -400,17 +409,19 @@ export function mount(el, ctx) {
     }
   }
 
-  /* v225 — 밑줄 탭 좌우 키보드 이동(선택 즉시 이동 + 새 활성 탭으로 포커스) */
+  /* v247 — 분야 카드 그리드 키보드 이동(좌우/상하 · 선택 즉시 이동 + 새 활성 카드로 포커스) */
   const tabsNav = el.querySelector('#findTabs225');
   if (tabsNav) {
     tabsNav.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
       const btns = Array.from(tabsNav.querySelectorAll('[data-cond]'));
       const cur = btns.findIndex((b) => b.getAttribute('aria-current') === 'true');
       if (cur < 0) return;
       e.preventDefault();
-      const dir = e.key === 'ArrowRight' ? 1 : -1;
-      const next = btns[(cur + dir + btns.length) % btns.length];
+      /* DOM 순서: [전체, 6분야 카드 6개] — 좌우 ±1 · 상하 ±3 (전체 칸은 1칸으로 취급) */
+      let dir = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : (e.key === 'ArrowDown' ? 3 : -3));
+      let idx = ((cur + dir) % btns.length + btns.length) % btns.length;
+      const next = btns[idx];
       ctx.state.find.cond = normalizeCond(next.dataset.cond);
       ctx.state.find.q = '';
       ctx.state.find.showAll = false;
@@ -418,7 +429,7 @@ export function mount(el, ctx) {
       ctx.rerender();
       setTimeout(() => {
         const again = document.querySelector(`#findTabs225 [data-cond="${ctx.state.find.cond}"]`);
-        if (again) { try { again.focus({ preventScroll: true }); again.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+        if (again) { try { again.focus({ preventScroll: true }); again.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {} }
       }, 30);
     });
   }
@@ -540,7 +551,7 @@ export function mount(el, ctx) {
       ctx.rerender();
       setTimeout(() => {
         const on = document.querySelector('#findTabs225 [aria-current="true"]');
-        if (on) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }
+        if (on) { try { on.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {} }
       }, 30);
     }
   });
