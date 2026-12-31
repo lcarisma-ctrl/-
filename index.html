@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v247">
+  <meta name="app-version" content="v248">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -6819,6 +6819,70 @@ body { letter-spacing: -0.02em; }
   .find-fields247 .ffield247 { min-height: 66px; padding-left: 6px; padding-right: 6px; }
   .find-fields247 .ffield247 .ff-tx247 b { font-size: 12.5px; }
 }
+
+/* ==========================================================================
+   똑똑쌤 v248 — 홈 세로 구도 재정리(아래 빈 흰 공간 0 · 히어로가 화면을 채우고 흰 시트가 탭바 위에 도킹)
+   대표님 통화(2026-12-31 14:24): "홈 화면이 아래가 없으니까 … 지금 아래가 비어 있잖아."
+   · v247 은 히어로 54dvh + 시트가 화면 끝까지 늘어나, 트러스트 칩 아래 ~ 탭바 위가
+     빈 흰 공간(390×844 약 182px · 390×667 약 101px)으로 남았다.
+   · v248 — 요소 추가 0 · 문구·버튼·칩 그대로. 배치·비율만 바꾼다.
+     ① 홈 화면(.screen)을 세로 flex 컬럼으로 두고 최소 높이를 "화면 높이 − 탭바 높이"로 잡는다.
+        (탭바 = 6 + 65 + 6 + 1 = 78px + max(safe-area-inset-bottom, --bottom-padding))
+     ② 히어로(.hero244)는 남는 세로 공간을 모두 채운다(height:auto · flex:1 1 auto · min-height 320px).
+        → 사진이 흰 시트 바로 위까지 내려오고, 시트·로그인 스트립(또는 다음 방문 카드)·탭바가
+          화면 아래 끝에 빈틈없이 나란히 안착한다.
+     ③ 흰 시트(.sheet247)는 내용 높이만큼만(예약하기 54 + 상태 캡션/상태 카드 + 신뢰 칩 3개) 두고,
+        아래 밴드(로그인 스트립 · 다음 방문 카드)는 기존 8px 디바이더 그대로 뒤에 잇는다.
+     ④ 홈 스크롤 여백은 탭바 높이만큼 — 화면이 정확히 탭바 위에서 끝나 헛스크롤이 생기지 않고,
+        짧은 화면(320×568)에서 아래 밴드가 넘칠 때만 탭바 위로 스크롤된다.
+   · 상태(S0·S1·S2)·문구·단일 CTA "예약하기 →"·신뢰 칩 3개는 v247 그대로.
+   ========================================================================== */
+
+:root {
+  --home-tabbar248: calc(78px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+
+/* ---------- 1) 홈 화면 — 세로 flex 컬럼, 화면 높이 − 탭바 높이를 최소 높이로 ---------- */
+.screen[data-screen="home"] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: calc(100dvh - var(--home-tabbar248));
+}
+
+/* ---------- 2) 히어로 — 남는 세로 공간을 모두 채운다(사진이 시트 바로 위까지) ---------- */
+.screen[data-screen="home"] .hero244 {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 320px;
+  max-height: none;
+}
+
+/* ---------- 3) 흰 시트 — 내용 높이만큼만, 아래 밴드와 8px 디바이더로 이어진다 ---------- */
+.screen[data-screen="home"] .sheet244.sheet247 {
+  flex: none;
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+/* 다음 방문 카드 · 로그인 스트립은 flex 아이템으로 폭을 꽉 채운다 */
+.screen[data-screen="home"] .next-card.ff240-next,
+.screen[data-screen="home"] .login-strip225.ff240-strip {
+  flex: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- 4) 홈 스크롤 여백 = 탭바 높이(헛스크롤 0 · 짧은 화면에서만 아래 밴드 스크롤) ---------- */
+.app[data-screen="home"] .app__scroll {
+  padding-bottom: var(--home-tabbar248);
+  scroll-padding-bottom: var(--home-tabbar248);
+}
+
+/* ---------- 5) 좁은·짧은 화면(320×568) — 시트·로그인 스트립까지 한 화면에 들어오도록 히어로 바닥만 낮춘다 ---------- */
+@media (max-width: 359px) and (max-height: 640px) {
+  .screen[data-screen="home"] .hero244 { min-height: 260px; }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -12715,6 +12779,10 @@ const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하�
      · 분야 선택 경험은 찾기('#/find')로 승격 — 홈 시트의 질문 문구·분야 칩 줄은 걷어내고 군더더기 0
      · 주 파란 버튼 하나만 "예약하기 →"(S0·S1·S2 공통 → #/find) · '오픈 알림 받기'·'먼저 상담하기' 보조 버튼 제거
      · 흰 시트 = [예약하기 →] + 정직한 1줄 상태 캡션 + 트러스트 칩 3개뿐
+   · v248 — 세로 구도 재정리(대표님 14:24 "아래가 비어 있잖아"): 마크업·문구 변화 0. v248.css 가
+     홈 화면을 세로 flex 컬럼으로 두고 히어로가 남는 세로 공간을 모두 채워 사진이 시트 바로 위까지 내려오고,
+     흰 시트(예약하기 + 상태 1줄 + 신뢰 칩 3개)는 내용 높이만큼 탭바 바로 위에 도킹한다
+     (그 아래 로그인 스트립·다음 방문 카드는 기존 8px 디바이더 밴드 그대로).
    · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생 */
 function gateShowing(ctx) {
   try {
@@ -18741,7 +18809,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v247',
+  version: 'v248',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
