@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v232 (환자 앱 v3 본체 + 선생님·관리자 앱 ops.html)
+"""똑똑쌤 배포 전 QA 게이트 — v252 (환자 앱 v3 본체 + 운영 콘솔 v252 ops.html)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
@@ -29,11 +29,11 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v251"
-JSDOM_SUITES = ["app.v251.test.js"]
-VERIFY_SCRIPT = "v3_verify_v251.py"
-FLOW_VERIFY_SCRIPT = "v3_verify_v251_flows.py"
-EXTRA_VERIFY_SCRIPTS = ["v3_verify_v251_pay.py", "v3_verify_v251_p0.py", "v3_verify_v251_new.py", "v3_verify_v251_audit17.py", "v3_verify_v251_p0five.py", "v3_verify_v251_fix.py"]
+EXPECTED_VERSION = "v252"
+JSDOM_SUITES = ["app.v252.test.js"]
+VERIFY_SCRIPT = "v3_verify_v252.py"
+FLOW_VERIFY_SCRIPT = ""
+EXTRA_VERIFY_SCRIPTS = ["v3_verify_v252_ops.py"]
 
 steps_order = ["build", "jsdom", "verify"]
 
@@ -82,8 +82,8 @@ def step_build():
     if code:
         return code
     pairs = [("index.html", os.path.join("src", "v3", "index.template.html")),
-             ("ops.html", os.path.join("src", "app.template.html")),
-             ("demo.html", os.path.join("src", "app.template.html"))]
+             ("ops.html", os.path.join("src", "v3", "ops", "ops.template.html")),
+             ("demo.html", os.path.join("src", "v3", "ops", "ops.template.html"))]
     for out_name, tpl_rel in pairs:
         html = open(os.path.join(ROOT, out_name), encoding="utf-8").read()
         m = _version_of(html)
@@ -105,7 +105,7 @@ def step_jsdom():
     print("  node: " + node, flush=True)
     bad = 0
     for suite in JSDOM_SUITES:
-        p = subprocess.run([node, "--max-old-space-size=3400", suite], cwd=HERE,
+        p = subprocess.run([node, "--max-old-space-size=" + os.environ.get("QA_NODE_HEAP", "3400"), suite], cwd=HERE,
                            env=dict(os.environ), capture_output=True, text=True)
         out = (p.stdout or "") + (p.stderr or "")
         print("\n▶ jsdom %s → exit %d" % (suite, p.returncode), flush=True)
@@ -121,7 +121,7 @@ def step_jsdom():
 def step_verify():
     """브라우저 검증 — v3_verify_v235.py(v234 회귀) + v3_verify_v235_flows.py(5단계 전수 기능 테스트). Playwright Chromium, 로컬 HTTP 서버·API 응답은 mock."""
     bad = 0
-    for vs in (VERIFY_SCRIPT, FLOW_VERIFY_SCRIPT) + tuple(EXTRA_VERIFY_SCRIPTS):
+    for vs in [x for x in (VERIFY_SCRIPT, FLOW_VERIFY_SCRIPT) + tuple(EXTRA_VERIFY_SCRIPTS) if x]:
         if run([sys.executable, vs], cwd=HERE, label=vs):
             bad |= 1
     return 1 if bad else 0

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""똑똑쌤 빌드 스크립트 (v159 · v3 틀 본체 + v158 선생님·관리자 앱).
+"""똑똑쌤 빌드 스크립트 (v252 · v3 틀 본체 + v3 운영 콘솔).
 
 산출물:
   · index.html  — 환자 앱 (뮤즈 v3 틀: src/v3/ 의 CSS·JS 모듈을 단일 파일로 번들, GitHub Pages 호환)
-  · ops.html    — 선생님·관리자 앱 (v158 원본 src/app.template.html 그대로 빌드 → 기존 기능·검증 유지)
-  · demo.html   — build_demo.py 가 ops.html 에서 만든다 (별도 파일)
+  · ops.html    — 운영 콘솔 v252 (v3 디자인 시스템 · src/v3/ops/ · 390px 모바일 전용 5탭 + 관리자 OTP 게이트)
+                  구 v158 src/app.template.html (3.5MB) 의존은 제거 — legacy/ops-v158.template.html 에 보존
+  · demo.html   — build_demo.py 가 ops.html 에 시연 가드(외부 전송 차단 · 예시 데이터)를 주입해 만든다
 
 외부 CDN·번들러 없음. 글꼴·이미지는 assets/ 정적 파일로 참조한다.
 """
@@ -150,39 +151,49 @@ def build_index() -> str:
     return out
 
 
-OPS234 = ROOT / "src" / "v3" / "ops234"
+OPS_DIR = V3 / "ops"
+# v252 — 운영 콘솔 v3 모듈 (플레인 스크립트 · window.OPS 네임스페이스 · 순서 중요)
+OPS_JS_FILES = [
+    "js/ops-core.js",
+    "js/ops-gate.js",
+    "js/ops-today.js",
+    "js/ops-assign.js",
+    "js/ops-consult.js",
+    "js/ops-pay.js",
+    "js/ops-more.js",
+    "js/ops-teacher.js",
+    "js/ops-app.js",
+]
+# v252 — v3 토큰·공통 컴포넌트 재사용 + 운영 전용 ops.css
+OPS_CSS_FILES = ["styles/tokens.css", "styles/components.css", "ops/ops.css"]
+
+
+def bundle_ops_css() -> str:
+    chunks = []
+    for rel in OPS_CSS_FILES:
+        css = (V3 / rel).read_text(encoding="utf-8")
+        css = css.replace("../assets/", "assets/")
+        chunks.append(css)
+    return "\n".join(chunks).replace("</style", "<\\/style")
+
+
+def bundle_ops_js() -> str:
+    parts = []
+    for rel in OPS_JS_FILES:
+        js = (OPS_DIR / rel).read_text(encoding="utf-8")
+        parts.append(js)
+    js = "\n;\n".join(parts)
+    return js.replace("</script", "<\\/script")
 
 
 def build_ops() -> str:
-    """v158 선생님·관리자 앱 — src/app.template.html 그대로 빌드(기존 v158 로직 무수정).
-    v234 — 말미에 ops234 레이어(단일 브랜드 토큰·ops 전용 진입·레일 점)를 주입한다."""
-    tpl = (ROOT / "src" / "app.template.html").read_text(encoding="utf-8")
-    logo = base64.b64encode((ROOT / "assets" / "logo-180.png").read_bytes()).decode("ascii")
-    out = tpl.replace("__LOGODATA_SMALL__", "data:image/png;base64," + logo)
-    out = out.replace("__LOGODATA__", "data:image/png;base64," + logo)
-    css234 = (OPS234 / "ops234.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
-    js234 = (OPS234 / "ops234.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
-    css237 = (OPS234 / "ops237.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
-    js237 = (OPS234 / "ops237.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
-    css239 = (OPS234 / "ops239.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
-    js239 = (OPS234 / "ops239.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
-    css240 = (OPS234 / "ops240.css").read_text(encoding="utf-8").replace("</style", "<\\/style")
-    nl = chr(10)
-    inject = (nl + '<style id="v234OpsCss">' + nl + css234 + nl + '</style>' + nl
-              + '<script id="v234OpsJs">' + nl + js234 + nl + '</script>' + nl
-              + '<style id="v238OpsCss">' + nl + css237 + nl + '</style>' + nl
-              + '<script id="v238OpsJs">' + nl + js237 + nl + '</script>' + nl
-              + '<style id="v239OpsCss">' + nl + css239 + nl + '</style>' + nl
-              + '<script id="v239OpsJs">' + nl + js239 + nl + '</script>' + nl
-              + '<style id="v240OpsCss">' + nl + css240 + nl + '</style>' + nl)
-    tail = out.rfind("</body>")
-    if tail == -1:
-        raise SystemExit("[build_v3] ops 템플릿에 </body> 가 없습니다.")
-    out = out[:tail] + inject + out[tail:]
-    if '<html lang="ko">' in out:
-        out = out.replace('<html lang="ko">', '<html lang="ko" class="ops234">', 1)
+    """v252 — 운영 콘솔(ops.html) v3 전면 재구축. 구 v158 템플릿·구 v234 레이어 주입 없음."""
+    tpl = (OPS_DIR / "ops.template.html").read_text(encoding="utf-8")
+    out = tpl.replace("/*__V3_CSS__*/", bundle_ops_css()).replace("/*__OPS_JS__*/", bundle_ops_js())
+    if "__V3_CSS__" in out or "__OPS_JS__" in out:
+        raise SystemExit("[build_v3] ops 템플릿 자리표시자가 남았습니다.")
     (ROOT / "ops.html").write_text(out, encoding="utf-8")
-    print("built ops.html (v158 선생님·관리자 앱 + v234 ops 레이어):", len(out), "chars")
+    print("built ops.html (v252 v3 운영 콘솔 · 5탭 + OTP 게이트):", len(out), "chars")
     return out
 
 
