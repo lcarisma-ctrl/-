@@ -1,9 +1,8 @@
 import { icon } from '../icons.js';
-import { BRAND, FAQ, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PROGRAM, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE, condLabelOf, FREE_EVAL_SENTENCE } from '../data.js';
+import { BRAND, INQ_TYPES, INQ_TIMES, PARTNERS, CONSULT_PLAN_LABEL, CONSULT_PROGRAM, CONSULT_PARTS, CONSULT_GOALS, PROXY_RELATIONS, PROXY_AGE_BANDS, PROXY_TARGET_REGIONS, PROXY_CONSENT_TEXT, SUPPORT_TEL, consultPrefillFor, avatarHtml, supplyState, SUPPLY_STATE, condLabelOf } from '../data.js';
 import { api } from '../core/api.js';
 import { digits } from '../core/auth.js';
-import { live } from '../core/live.js';
-import { AI_QUICK, AI_GREETING, AI_NOTICE_LEAD, AI_NOTICE_BODY, AI_TEAM_BTN, aiReply } from '../ai-helper.js';
+import { live, loadChat } from '../core/live.js';
 
 export const title = '상담 — 똑똑쌤';
 const RM = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -12,34 +11,30 @@ const escA = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/<
 /* v197 — 선택 입력(민감정보 포함) 안전 처리: 태그 문자 제거·공백 정리·길이 제한 후에만 저장·전송한다 */
 const clean197 = (v, n) => String(v == null ? '' : v).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 40);
 
-/* v176 — FAQ 검색 정규화: 소문자·공백 무시, 여러 낱말은 모두 포함(질문·답변 모두 대상) */
-const normFaq = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
-const faqTokens = (q) => String(q == null ? '' : q).trim().split(/\s+/).map(normFaq).filter(Boolean);
-const faqMatches = (f, tokens) => { const hay = normFaq(`${f.q} ${f.a}`); return tokens.every((t) => hay.includes(t)); };
-
-/* v227 — 똑똑쌤 AI 도우미 방: 말풍선 1개(사용자=오른쪽 파란 버블, AI=왼쪽 스파크 아바타) */
-function aiBubble227(m) {
-  if (!m) return '';
-  if (m.who === 'me') {
-    return `<div class="cr-msg226 me227" data-ai-who="me"><div class="cr-bubble226 me227"><p>${escA(m.text)}</p></div></div>`;
+/* v250 — 메신저형 채팅 탭: 마지막 메시지 시각(오늘 오전/오후 h:mm · 어제 · M.D) */
+const timeLabel250 = (v) => {
+  if (!v) return '';
+  const d = new Date(v);
+  if (isNaN(d.getTime())) return '';
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    const h = d.getHours(); const m = d.getMinutes();
+    const ap = h < 12 ? '오전' : '오후'; let hh = h % 12; if (hh === 0) hh = 12;
+    return `${ap} ${hh}:${m < 10 ? '0' : ''}${m}`;
   }
-  return `<div class="cr-msg226 ai227" data-ai-who="ai"><span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 18, stroke: 2 })}</span>`
-    + `<div class="cr-bubble226 ai227"><b>똑똑쌤 AI 도우미</b><p>${escA(m.text)}</p>`
-    + (m.medical ? `<a class="btn ai-119227" href="tel:119">${icon('phone', { size: 16, stroke: 2 })}119에 전화하기</a>` : '')
-    + (m.toTeam ? `<button class="btn line ai-tobubble227" type="button" data-act="toTeamRoom">${icon('users', { size: 16, stroke: 2 })}${escA(AI_TEAM_BTN)}</button>` : '')
-    + '</div></div>';
-}
-
-/* v228 — D-01: AI 방 입력창은 ctx.setFixed 로 .fixed-layer(탭바 위)에 고정한다 */
-function aiCompose228Html() {
-  return `
-    <div class="ai-fixed228">
-      <div class="ai-compose227" id="aiCompose227">
-        <input id="aiInput227" type="text" placeholder="궁금한 점을 입력해 주세요" aria-label="질문 입력" autocomplete="off" maxlength="200">
-        <button class="send ai-send227" type="button" data-act="aiSend" id="aiSend227" aria-label="보내기" disabled>${icon('send', { size: 21, stroke: 2 })}</button>
-      </div>
-    </div>`;
-}
+  const y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return '어제';
+  return `${d.getMonth() + 1}.${d.getDate()}`;
+};
+/* v250 — 안 읽은 수: 내가 마지막으로 말한 뒤 상대(선생님·운영팀)가 보낸 메시지 수 (v102 규칙) */
+const unread250 = (msgs, mineFrom) => {
+  let n = 0;
+  for (let i = msgs.length - 1; i >= 0; i -= 1) {
+    if (String((msgs[i] && msgs[i].from) || '') === mineFrom) break;
+    n += 1;
+  }
+  return n;
+};
 
 const fmtPhone = (raw) => {
   const d = digits(raw).slice(0, 11);
@@ -92,39 +87,54 @@ export function html(ctx) {
   /* v211 — 문의 폼 접힘: 기본은 접힌 1줄 버튼, '전화 문의 남기기'·맥락(검색어·상세 상담)·입력값이 있으면 펼친다 */
   const formOpen211 = c._formOpen211 != null ? !!c._formOpen211 : (optFilled209 || !!c.contextQ || !!fieldCtx);
 
-  const fq = (ctx.state.find && ctx.state.find.faqQ) || '';
-  const fcat = ctx.state.faqCat || '전체';
-  const faqCats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
-  const fTokens = faqTokens(fq);
-  /* v182 — FAQ는 항상 전체를 그려 두고(조건에 맞지 않는 것만 hidden) 검색어를 지웠을 때 사라졌던 질문이 돌아오게 한다 */
-  const faqVisible = (f) => (fcat === '전체' || f.cat === fcat) && (!fTokens.length || faqMatches(f, fTokens));
-  const faqList = FAQ.slice();
-  const faqShownCount = faqList.filter(faqVisible).length;
-  let chatBlock = '';
-  if (ctx.chatOpen()) {
-    const srvMsgs = (live.chat.bookingId && live.chat.msgs) ? live.chat.msgs : [];
-    const lastText = srvMsgs.length ? srvMsgs[srvMsgs.length - 1].text : (ctx.state.chat.messages.length ? ctx.state.chat.messages[ctx.state.chat.messages.length - 1].text : '대화를 시작해 보세요. 방문 전 궁금한 점을 남겨 주세요.');
-    chatBlock = `<button class="chat-open-card" type="button" data-act="openchat" aria-label="${ctx.teacherAnd(p)} 상담하기">
-      ${avatarHtml(p, { cls: 'm223 m223-54' })}
-      <span class="body">
-        <span class="nm">${p.name}<span class="badge">담당 선생님</span></span>
-        <span class="last">${String(lastText).replace(/</g, '&lt;')}</span>
-      </span>
-      <span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
-    </button>`;
-  } else {
-    const requested = loggedInUser && r.status === 'requested';
-    const kg = ctx.user().kakaoGuest;
-    chatBlock = `<div class="locked-card">
-      <div class="lock-ic">${icon('lock', { size: 26, stroke: 2 })}</div>
-      <h4>${kg ? '휴대폰 번호를 연결하면 선생님 상담이 열려요' : (requested ? '예약 요청을 확인하고 있어요' : '예약 확정 후 선생님 상담이 열려요')}</h4>
-      <p>${kg
-    ? '카카오 로그인됨 · 휴대폰 번호를 연결하면 예약 상태 확인과 선생님 상담이 열려요. 그 전에는 카카오 채널이나 상담 신청으로 먼저 물어보세요.'
-    : (requested
-      ? `${p.name}의 일정이 확정되면 이곳에서 1:1 상담이 열려요. 그 전에는 카카오 채널이나 상담 신청으로 먼저 물어보세요.`
-      : '예약 전에는 카카오톡 채널이나 상담 신청으로 먼저 물어보세요. 예약이 확정되면 담당 선생님과의 1:1 상담이 열립니다.')}</p>
-    </div>`;
+  /* v250 — 메신저형 채팅 탭: 담당 선생님 1:1 대화방만 (v102 원칙 · 고객센터·FAQ·운영 문의 진입 없음) */
+  const supplySt = supplyState();
+  const me = ctx.user();
+  const chatReady = ctx.chatOpen();
+  let rowLast = '';
+  let rowTime = '';
+  let rowUnread = 0;
+  if (chatReady) {
+    const bk = (ctx.state.bookings || []).find((b) => b && b.id === r.id) || null;
+    const bookingId = bk && bk.serverId;
+    const serverMode = !!(bookingId && me.loggedIn);
+    const srvMsgs = (serverMode && live.chat.bookingId === bookingId && live.chat.loaded) ? (live.chat.msgs || []) : [];
+    const localMsgs = (!serverMode && ctx.state.chat && Array.isArray(ctx.state.chat.messages)) ? ctx.state.chat.messages : [];
+    if (serverMode) {
+      if (srvMsgs.length) {
+        const last = srvMsgs[srvMsgs.length - 1];
+        const mine = last.from === 'patient';
+        rowLast = (mine ? '나: ' : '') + String(last.text || '');
+        rowTime = timeLabel250(last.at);
+        rowUnread = unread250(srvMsgs, 'patient');
+      }
+    } else if (localMsgs.length) {
+      const last = localMsgs[localMsgs.length - 1];
+      rowLast = '나: ' + String(last.text || '');
+      rowTime = String(last.time || '');
+    }
   }
+  const teacherRow = chatReady ? `<button class="msgr250-row" type="button" data-act="openchat" id="consultTeacherRow250" role="listitem" aria-label="${escA(p.name)} 선생님 대화방 열기${rowUnread ? ` · 안 읽은 메시지 ${rowUnread}개` : ''}">
+      ${avatarHtml(p, { cls: 'm223 m223-48' })}
+      <span class="msgr250-body">
+        <span class="msgr250-top"><b class="msgr250-nm">${escA(p.name)}</b><span class="msgr250-tag">담당 선생님</span></span>
+        <span class="msgr250-last" id="consultRowLast250">${escA(rowLast || '아직 메시지가 없어요')}</span>
+      </span>
+      <span class="msgr250-meta">
+        <span class="msgr250-time" id="consultRowTime250">${escA(rowTime)}</span>
+        ${rowUnread > 0 ? `<span class="msgr250-badge" id="consultRowBadge250" aria-hidden="true">${rowUnread > 99 ? '99+' : rowUnread}</span>` : ''}
+      </span>
+    </button>` : '';
+  const empty250 = !chatReady ? `<div class="msgr250-empty" id="consultEmpty250" role="status">
+      <span class="msgr250-empty-ic" aria-hidden="true">${icon('chat', { size: 30, stroke: 1.8 })}</span>
+      <b class="msgr250-empty-t">아직 시작한 대화가 없어요</b>
+      <p class="msgr250-empty-p">${me.loggedIn
+    ? (supplySt === SUPPLY_STATE.S0 ? '선생님이 합류하면 담당 선생님과의 1:1 대화방이 여기에 열려요.' : '예약이 확정되면 담당 선생님과의 1:1 대화방이 여기에 열려요.')
+    : '로그인하면 담당 선생님과의 1:1 대화가 여기에 모여요.'}</p>
+      ${me.loggedIn
+    ? `<button class="btn soft msgr250-empty-btn" type="button" data-act="find250" id="consultEmptyFind250">선생님 찾기</button>`
+    : `<button class="btn soft msgr250-empty-btn" type="button" data-act="login250" id="consultEmptyLogin250">로그인</button>`}
+    </div>` : '';
 
   const typeChips = INQ_TYPES.map((t) => `<button class="chip" type="button" data-inq-type="${t}" aria-pressed="${c.type === t}">${t}</button>`).join('');
   const timeOpts = INQ_TIMES.map((t) => `<option ${c.time === t ? 'selected' : ''}>${t}</option>`).join('');
@@ -266,62 +276,9 @@ export function html(ctx) {
       </div>
     </div>`;
 
-  /* v226 — 상담팀 대화방 → 채팅 탭(대화방 리스트 중심) · 똑똑쌤 상담팀 방(대화형)
-     v227 — 채팅 화면 맨 아래 '똑똑쌤 AI 도우미' 카드 + 대화형 AI 방(클라이언트 자동 안내) */
-  const supplySt = supplyState();
-  const statusLine = supplySt === SUPPLY_STATE.S0 ? '지금은 상담만 받고 있어요'
-    : (supplySt === SUPPLY_STATE.S1 ? '예약 전 궁금한 점을 먼저 물어보세요' : '');
+  /* v250 — 상담 신청(팀 방)은 다른 화면의 '상담 신청·상담 문의' CTA로 들어올 때만 연다(채팅 탭 목록에서는 진입 0).
+     채팅 탭(room 없음)은 담당 선생님 1:1 대화방 목록 또는 빈 상태 하나만 보여 준다. */
   const inRoom = c.room === 'team';
-  const aiRoom = c.room === 'ai';
-  const aiHistory = (Array.isArray(c.aiMsgs) ? c.aiMsgs : []).map(aiBubble227).join('');
-
-  /* v228 — UX-04: gofaq("상담팀 대화방 Q&A 전체 보기")는 채팅 화면 FAQ가 열린 상태로 진입한다 */
-  const faqOpen228 = !!ctx.state._consultFaqOpen228;
-  const faqBlock = `
-    <div class="sec" id="faq">
-      <details class="faq-all214" id="faqAll214"${faqOpen228 ? ' open' : ''}>
-        <summary><span><b>자주 묻는 질문</b><small>${FAQ.length}개 · 검색해서 찾아보세요</small></span><em>펼치기 +</em></summary>
-        <label class="search" style="margin-top:10px">${icon('search', { size: 20, stroke: 2 })}
-          <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" value="${fq.replace(/"/g, '&quot;')}">
-        </label>
-        <div class="chips" role="group" aria-label="질문 분류" style="margin-top:6px">${faqCats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${fcat === c}">${c}</button>`).join('')}</div>
-        <div id="faqResetRow198" style="display:flex;justify-content:flex-end;margin-top:6px"${(fq || fcat !== '전체') ? '' : ' hidden'}><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1">검색어·분류 초기화</button></div>
-        <div class="faq" id="faqList">
-          ${faqList.map((f) => `<details data-faq-i="${FAQ.indexOf(f)}"${faqVisible(f) ? '' : ' hidden'}><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
-          <p class="notice" id="faqEmpty" style="padding:12px 4px"${faqShownCount ? ' hidden' : ''}>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
-        </div>
-        <div style="display:grid;gap:8px;margin-top:14px">
-          ${ctx.user().loggedIn ? `<button class="btn line" type="button" data-act="notifpreview">${icon('bell', { size: 18, stroke: 2 })}알림 문구 미리보기</button>` : ''}
-        </div>
-      </details>
-    </div>`;
-
-  if (aiRoom) {
-    return `
-  <div class="topbar">
-    <button class="iconbtn" type="button" data-act="roomBack" aria-label="뒤로">${icon('chev-left', { size: 23, stroke: 2 })}</button>
-    <h1 class="ttl">똑똑쌤 AI 도우미</h1>
-    <span class="cobadge226 ai-badge227">AI</span>
-    <div class="spacer"></div>
-    <button class="iconbtn" type="button" data-act="toTeamRoom" aria-label="똑똑쌤 상담팀 대화방 열기">${icon('users', { size: 22, stroke: 2 })}</button>
-  </div>
-  <div class="chatroom226 airoom227" id="aiRoom227">
-    <div class="chat-notice" id="aiNotice227" role="note"><b>${AI_NOTICE_LEAD}</b> ${AI_NOTICE_BODY}</div>
-    <p class="cr-day226">오늘</p>
-    <div class="ai-msgs227" id="aiMsgs227" aria-live="polite">
-      ${aiBubble227({ who: 'ai', text: AI_GREETING })}
-      ${aiHistory}
-    </div>
-    <div class="ai-quick227" id="aiQuick227" role="group" aria-label="빠른 질문">
-      ${AI_QUICK.map((q) => `<button class="ai-qchip227" type="button" data-act="aiAsk" data-q="${escA(q)}">${escA(q)}</button>`).join('')}
-    </div>
-    <div class="ai-team227" id="aiTeam227">
-      <p>실제 예약·환불·개인 문의는 똑똑쌤 상담팀이 도와드려요.</p>
-      <button class="btn line ai-toTeam227" type="button" data-act="toTeamRoom" id="aiToTeam227">${icon('users', { size: 16, stroke: 2 })}${AI_TEAM_BTN}</button>
-    </div>
-    <p class="cr-help226">통화가 필요하면 상담팀 대화방에서 ‘전화로 답변받기’로 번호를 남겨 주세요 · 응급 상황은 <a class="tel-link" href="tel:119">119</a></p>
-  </div>`;
-  }
 
   if (inRoom) {
     return `
@@ -361,50 +318,25 @@ export function html(ctx) {
     <div class="spacer"></div>
     <button class="iconbtn" type="button" data-act="noti" aria-label="알림">${icon('bell', { size: 23, stroke: 2 })}</button>
   </div>
-  <div class="chat-tab226">
-    ${statusLine ? `<p class="chat-status226" id="consultReviewNotice" role="note">${statusLine}</p>` : ''}
-    <div class="chatlist226">
-      <button class="chatrow226" type="button" data-act="openTeamRoom" id="chatTeamRow226" aria-label="똑똑쌤 상담팀 대화방 열기">
-        <span class="cr226-av cr226-av--team" aria-hidden="true">${icon('chat', { size: 22, stroke: 2 })}</span>
-        <span class="cr226-body">
-          <span class="cr226-top"><b>똑똑쌤 상담팀</b><span class="cobadge226">공식</span></span>
-          <span class="cr226-sub">궁금한 점은 편하게 메시지 남겨 주세요</span>
-        </span>
-        <span class="cr226-chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
-      </button>
-    </div>
-    <p class="chatsec226">담당 선생님</p>
-    ${ctx.chatOpen() ? `<div class="chatlist226 chatlist226--teacher">${chatBlock}</div>` : '<p class="chat-empty226" id="consultTeacherEmpty">선생님과 매칭되면 여기에 대화방이 열려요</p>'}
-    ${faqBlock}
-    <div class="chatlist226 chatlist226--ai227" id="chatAiWrap227">
-      <button class="chatrow226 chatrow226--ai227" type="button" data-act="openAiRoom" id="chatAiRow227" aria-label="똑똑쌤 AI 도우미 대화방 열기">
-        <span class="cr226-av cr226-av--ai" aria-hidden="true">${icon('spark', { size: 22, stroke: 2 })}</span>
-        <span class="cr226-body">
-          <span class="cr226-top"><b>똑똑쌤 AI 도우미</b><span class="cobadge226 ai-badge227">AI</span></span>
-          <span class="cr226-sub ai-sub227">비용·쿠폰·이용 방법, 바로 답해 드려요</span>
-        </span>
-        <span class="cr226-chev">${icon('chev-right', { size: 18, stroke: 2 })}</span>
-      </button>
-    </div>
-    ${!ctx.chatOpen() ? `<section class="consult-eval242" id="consultEvalCard242" aria-label="무료 평가 쿠폰 안내">
-      <p class="eyebrow">무료 평가 쿠폰</p>
-      <b class="ce-t242">${supplySt === SUPPLY_STATE.S0 ? '선생님이 합류하면 무료 평가로 시작해요' : '무료로 첫 평가부터 시작해 보세요'}</b>
-      <p class="ce-p242">${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
-      <button class="btn soft" type="button" data-act="goFind242" id="consultGoFind242">${supplySt === SUPPLY_STATE.S0 ? '선생님 목록 보기' : '선생님 고르고 시작하기'}</button>
-    </section>` : ''}
+  <div class="msgr250" id="consultTab250">
+    ${chatReady
+    ? `<div class="msgr250-list" id="consultConvList250" role="list" aria-label="나와 담당 선생님의 대화">${teacherRow}</div>`
+    : empty250}
   </div>`;
 }
 
 export function mount(el, ctx) {
   const c = ctx.state.consult;
-  /* v173 — FAQ 접이식 토글: aria-expanded 를 실제 열림 상태와 맞춘다(키보드·스크린리더 포함) */
-  el.querySelectorAll('#faq details').forEach((d) => {
-    const s = d.querySelector('summary');
-    if (!s) return;
-    const sync = () => s.setAttribute('aria-expanded', d.open ? 'true' : 'false');
-    sync();
-    d.addEventListener('toggle', sync);
-  });
+  /* v250 — 채팅 탭(목록)에서 예약 확정 대화의 서버 메시지를 불러와 마지막 메시지·시각·안 읽은 수를 채운다 */
+  if (c.room !== 'team' && ctx.chatOpen()) {
+    const bk = (ctx.state.bookings || []).find((b) => b && b.id === ctx.state.reservation.id) || null;
+    const bookingId = bk && bk.serverId;
+    if (bookingId) {
+      loadChat(bookingId, false).then((res) => {
+        if (res && res.ok && res.fresh && c.room !== 'team' && el.querySelector('#consultTeacherRow250')) ctx.rerender();
+      }).catch(() => {});
+    }
+  }
 
   /* v209 — 추가 정보(선택) 아코디언: 사용자가 펼침/접힘을 바꾸면 이 화면 안에서는 유지한다.
      v219 — 저장(localStorage)에는 남기지 않고 화면에 들어올 때마다 닫힌 상태로 시작한다(새로고침·재진입에도 기본 접힘) */
@@ -487,38 +419,6 @@ export function mount(el, ctx) {
     c._draftSavedAt = Date.now();
     ctx.save();
   });
-  /* v176 — FAQ 검색은 화면을 통째로 다시 그리지 않고 목록만 바로 걸러낸다(한글 입력 중 조합·커서·스크롤 유지)
-     질문·본문 모두 검색, 공백 무시, 여러 낱말 모두 포함, 결과 0건 안내·지우기까지 즉시 반영 */
-  const applyFaqFilter = () => {
-    const q = (ctx.state.find && ctx.state.find.faqQ) || '';
-    const tokens = faqTokens(q);
-    const cat = ctx.state.faqCat || '전체';
-    const wrapEl = el.querySelector('#faqList');
-    if (!wrapEl) return;
-    let shown = 0;
-    wrapEl.querySelectorAll('details').forEach((d) => {
-      const idx = Number(d.dataset.faqI);
-      const f = FAQ[idx];
-      const ok = !!f && (cat === '전체' || f.cat === cat) && (!tokens.length || faqMatches(f, tokens));
-      d.hidden = !ok;
-      if (ok) shown += 1;
-    });
-    const empty = el.querySelector('#faqEmpty');
-    if (empty) empty.hidden = shown > 0;
-    const rst = el.querySelector('#faqResetRow198');
-    if (rst) rst.hidden = !(tokens.length || cat !== '전체');
-  };
-  applyFaqFilter();
-  el.addEventListener('input', (e) => {
-    if (e.target.id === 'faqQ') {
-      ctx.state.find.faqQ = e.target.value;
-      applyFaqFilter();
-    }
-  });
-  el.addEventListener('search', (e) => {
-    if (e.target && e.target.id === 'faqQ') { ctx.state.find.faqQ = e.target.value; applyFaqFilter(); }
-  });
-
   /* v207 — 필수 필드 검증 단일 기준: blur·입력 변경·제출 모두 같은 규칙을 쓴다.
      v209 — 이름·전화번호만 필수(문의 내용은 선택으로 완화) */
   const nameOk207 = (v) => String(v == null ? '' : v).trim().length >= 2;
@@ -591,18 +491,7 @@ export function mount(el, ctx) {
     return ok;
   };
 
-  const setRoom227 = (room) => { c.room = room; ctx.state._consultFaqOpen228 = false; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} };
-  /* v227 — AI 도우미 방: 클라이언트 즉시 응답(서버 호출 없음) · 말풍선만 덧붙여 스크롤·입력 포커스 유지 */
-  let aiSubmit227 = () => {};
-  /* v228 — D-01: AI 도우미 방 입력창을 선생님 대화방과 같은 setFixed(.fixed-layer) 패턴으로 탭바 위에 고정 */
-  if (c.room === 'ai') {
-    ctx.setFixed(aiCompose228Html());
-    const aiFixedEl = document.getElementById('fixed');
-    const aiWrap = aiFixedEl ? aiFixedEl.querySelector('.ai-fixed228') : null;
-    const tabEl228 = document.getElementById('tabbar');
-    const tabH228 = tabEl228 && tabEl228.getBoundingClientRect ? Math.round(tabEl228.getBoundingClientRect().height) : 0;
-    if (aiWrap) aiWrap.style.setProperty('--ai-tabbar-h228', `${tabH228 > 0 ? tabH228 : 0}px`);
-  }
+  const setRoom227 = (room) => { c.room = room; ctx.save(); ctx.rerender(); try { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = 0; } catch (_) {} };
   /* v228 — UX-02: 상담 폼 입력칸 포커스·키보드(뷰포트 축소) 시 하단 탭바에 가리지 않게 스크롤 여백 보강 */
   const ensureInqVisible228 = () => {
     try {
@@ -639,55 +528,16 @@ export function mount(el, ctx) {
     window.removeEventListener('resize', onVpResize228);
     if (window.visualViewport) { try { window.visualViewport.removeEventListener('resize', onVpResize228); } catch (_) {} }
   });
-  if (c.room === 'ai') {
-    const aiFixed228 = document.getElementById('fixed');
-    const aiInput = aiFixed228 ? aiFixed228.querySelector('#aiInput227') : null;
-    const aiSendBtn = aiFixed228 ? aiFixed228.querySelector('#aiSend227') : null;
-    const aiMsgsEl = el.querySelector('#aiMsgs227');
-    const syncAi227 = () => { if (aiSendBtn) aiSendBtn.disabled = !(aiInput && aiInput.value.trim()); };
-    const scrollAi227 = () => { requestAnimationFrame(() => { const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = sc.scrollHeight; }); };
-    aiSubmit227 = (raw) => {
-      const q = String(raw == null ? '' : raw).trim().slice(0, 200);
-      if (!q || !aiMsgsEl) return;
-      const reply = aiReply(q);
-      const items = [{ who: 'me', text: q }, { who: 'ai', text: reply.text, medical: !!reply.medical, toTeam: !!reply.toTeam }];
-      if (!Array.isArray(c.aiMsgs)) c.aiMsgs = [];
-      items.forEach((m) => c.aiMsgs.push(m));
-      if (c.aiMsgs.length > 30) c.aiMsgs = c.aiMsgs.slice(c.aiMsgs.length - 30);
-      ctx.save();
-      aiMsgsEl.insertAdjacentHTML('beforeend', items.map(aiBubble227).join(''));
-      if (aiInput) aiInput.value = '';
-      syncAi227();
-      scrollAi227();
-    };
-    if (aiInput) {
-      aiInput.addEventListener('input', syncAi227);
-      aiInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); aiSubmit227(aiInput.value); }
-      });
-    }
-    if (aiFixed228) {
-      aiFixed228.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-act]');
-        if (b && b.dataset.act === 'aiSend') aiSubmit227(aiInput ? aiInput.value : '');
-      });
-    }
-    syncAi227();
-  }
-
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (b) {
       const a = b.dataset.act;
       if (a === 'noti') ctx.sheets.openNotifs(ctx);
-      else if (a === 'goFind242') ctx.go('find');
+      else if (a === 'find250') ctx.go('find');
+      else if (a === 'login250') ctx.openAuth(ctx.user().kakaoGuest ? { intent: 'login', mode: 'phone', purpose: 'link' } : { intent: 'login' });
       else if (a === 'openchat') ctx.go('chat', { push: true });
-      else if (a === 'openTeamRoom' || a === 'toTeamRoom') setRoom227('team');
-      else if (a === 'openAiRoom') setRoom227('ai');
       else if (a === 'roomBack') setRoom227('');
       else if (a === 'chatExit') ctx.back('home');
-      else if (a === 'aiAsk') aiSubmit227(b.dataset.q || '');
-      else if (a === 'aiSend') { const aiIn = document.getElementById('aiInput227'); if (aiIn) aiSubmit227(aiIn.value); }
       /* v173 — data-act 버튼은 여기서 모두 처리된다: callback·notifpreview 분기가 아래에 있어 닿지 못하던 문제 수정 */
       else if (a === 'callback') ctx.sheets.openCallback(ctx);
       else if (a === 'notifpreview') ctx.sheets.openNotifPreview(ctx);
@@ -752,15 +602,6 @@ export function mount(el, ctx) {
       }
       return;
     }
-    const faqResetB = e.target.closest('[data-faq-reset198]');
-    if (faqResetB) {
-      /* v198 — FAQ 검색어·분류 초기화 버튼: 입력창·목록·분류 칩을 한 번에 되돌린다 */
-      if (ctx.state.find) ctx.state.find.faqQ = '';
-      ctx.state.faqCat = '전체';
-      ctx.save(); ctx.rerender(); return;
-    }
-    const fcatB = e.target.closest('[data-faq-cat]');
-    if (fcatB) { ctx.state.faqCat = fcatB.dataset.faqCat; ctx.rerender(); return; }
     const type = e.target.closest('[data-inq-type]');
     if (type) { c.type = type.dataset.inqType; ctx.rerender(); return; }
     /* v191 — 선택(Optional) 참고 칩: 화면을 다시 그리지 않고 선택 상태만 바꿔 스크롤을 유지한다 */

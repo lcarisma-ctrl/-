@@ -1,0 +1,149 @@
+/* ==========================================================================
+   똑똑쌤 v250 — 채팅(상담) 탭 메신저형 개편
+   대표님 2026-12-31 14:30 지시: "담당 선생님과의 채팅방은 깔끔하게 위로 올라와야 하고,
+   '지금은 상담만 받고 있어요'는 필요 없다. 채팅창이 채팅창이라는 느낌이 확실히 들어야 한다."
+
+   · 채팅 탭(#/consult) — 담당 선생님 1:1 대화방만 (v102 원칙 · 고객센터·FAQ·운영 문의 진입 0)
+     상태 밴드·상담팀 행·FAQ·AI 도우미·무료 평가 카드 제거
+     풀폭 흰 밴드 + 1px 헤어라인 행: 48px 원형 아바타 · 이름 · 마지막 메시지 1줄 · 우측 시간 · 안 읽은 배지
+     빈 상태: 말풍선 아이콘 + 1~2줄 안내 + 액션(로그인 / 선생님 찾기)
+   · 담당 선생님 대화방(#/chat) — 헤더 흰 면·헤어라인, 흰색 들어오는 말풍선·파란 내 말풍선,
+     모서리 비대칭(18/18/18/6 · 18/18/6/18), 하단 입력 safe-area-inset-bottom 유지
+   · 자주 묻는 질문 시트(.faq250) — 내 정보 > 고객센터에서 연다
+   ========================================================================== */
+
+/* ---------- 1) 채팅 탭 — 대화방 목록(풀폭 헤어라인 행) ---------- */
+/* 채팅 탭 목록은 화면 끝까지 흰 면 — 화면 아래 회색 띠가 남지 않게 (상담 신청 폼 화면은 v228 스크롤 여백 유지) */
+.app[data-screen="consult"]:has(.msgr250) .app__scroll { padding-bottom: 0; scroll-padding-bottom: 0; }
+.screen[data-screen="consult"]:has(.msgr250) {
+  display: flex; flex-direction: column; box-sizing: border-box;
+  min-height: 100vh; min-height: 100dvh; background: #FFFFFF;
+}
+.screen[data-screen="consult"] .msgr250 {
+  flex: 1 1 auto; display: flex; flex-direction: column;
+  padding: 0; background: #FFFFFF;
+}
+.screen[data-screen="consult"] .msgr250-list {
+  margin: 0; padding: 0; background: #FFFFFF;
+  border-top: 1px solid var(--ff-line240, #ECEEF1);
+  border-bottom: 1px solid var(--ff-line240, #ECEEF1);
+}
+.screen[data-screen="consult"] .msgr250-row {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 76px; margin: 0; padding: 14px 20px;
+  background: #FFFFFF; border: 0; border-bottom: 1px solid var(--ff-line240, #ECEEF1);
+  border-radius: 0; box-shadow: none; text-align: left; color: var(--ink); cursor: pointer;
+}
+.screen[data-screen="consult"] .msgr250-row:last-child { border-bottom: 0; }
+.screen[data-screen="consult"] .msgr250-row:active { background: var(--gray-2, #F2F4F7); }
+.screen[data-screen="consult"] .msgr250-row:focus-visible { outline: 2px solid var(--blue-d); outline-offset: -2px; }
+.screen[data-screen="consult"] .msgr250-row .m223 { flex: none; }
+.screen[data-screen="consult"] .msgr250-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.screen[data-screen="consult"] .msgr250-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.screen[data-screen="consult"] .msgr250-nm {
+  min-width: 0; font-size: var(--fs-16); font-weight: var(--fw-eb); color: var(--ink);
+  letter-spacing: var(--tr-snug); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.screen[data-screen="consult"] .msgr250-tag {
+  flex: none; display: inline-flex; align-items: center; height: 20px; padding: 0 7px;
+  border-radius: 999px; background: var(--blue-bg); color: var(--blue-d);
+  font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1;
+}
+.screen[data-screen="consult"] .msgr250-last {
+  display: block; font-size: var(--fs-14); line-height: 1.4; color: var(--sub);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.screen[data-screen="consult"] .msgr250-meta {
+  flex: none; align-self: center; display: flex; flex-direction: column; align-items: flex-end;
+  gap: 6px; min-width: 0;
+}
+.screen[data-screen="consult"] .msgr250-time {
+  font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); line-height: 1.2; white-space: nowrap;
+}
+.screen[data-screen="consult"] .msgr250-time:empty { display: none; }
+.screen[data-screen="consult"] .msgr250-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: var(--blue-d); color: #FFFFFF;
+  font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 1;
+}
+
+/* ---------- 2) 채팅 탭 — 빈 상태(메신저 빈 화면) ---------- */
+.screen[data-screen="consult"] .msgr250-empty {
+  flex: 1 1 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 32px 120px; text-align: center; background: transparent;
+}
+.screen[data-screen="consult"] .msgr250-empty-ic {
+  display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 16px;
+  border-radius: 50%; background: var(--blue-bg); color: var(--blue-d);
+}
+.screen[data-screen="consult"] .msgr250-empty-t {
+  font-size: var(--fs-18); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); word-break: keep-all;
+}
+.screen[data-screen="consult"] .msgr250-empty-p {
+  max-width: 272px; margin: 8px 0 0; font-size: var(--fs-14); line-height: 1.55; color: var(--sub); word-break: keep-all;
+}
+.screen[data-screen="consult"] .msgr250-empty-btn {
+  width: auto; min-width: 148px; min-height: 48px; margin-top: 20px; padding: 0 22px;
+  font-size: var(--fs-15); font-weight: var(--fw-sb);
+}
+
+/* ---------- 3) 담당 선생님 대화방(#/chat) — 메신저 완성도 ---------- */
+.screen[data-screen="chat"] .chat-head {
+  min-height: 64px; padding: 10px 8px 10px 4px; gap: 10px;
+  background: #FFFFFF; border-bottom: 1px solid var(--ff-line240, #ECEEF1);
+}
+.screen[data-screen="chat"] .chat-head .who b { font-size: var(--fs-16); font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); }
+.screen[data-screen="chat"] .chat-head .who span { margin-top: 3px; font-size: var(--fs-13); color: var(--sub); }
+.screen[data-screen="chat"] .chat-notice {
+  margin: 12px 20px 0; border-color: transparent; border-radius: var(--r-sm);
+  background: var(--blue-bg); color: var(--sub);
+}
+.screen[data-screen="chat"] .chat-room { padding: 6px 20px 24px; }
+.screen[data-screen="chat"] .chat-date { margin: 14px 0 2px; }
+.screen[data-screen="chat"] .chat-date span { background: #E5E8EB; color: var(--sub); }
+.screen[data-screen="chat"] .bubble {
+  max-width: 76%; padding: 12px 15px;
+  background: #FFFFFF; border: 1px solid #E5E8EB; color: var(--ink);
+  border-radius: 18px 18px 18px 6px;
+  font-size: var(--fs-15); line-height: 1.58; word-break: keep-all;
+  box-shadow: 0 1px 2px rgba(15, 31, 61, .05);
+}
+.screen[data-screen="chat"] .msg.me .bubble {
+  background: var(--blue-d); border-color: var(--blue-d); color: #FFFFFF;
+  border-radius: 18px 18px 6px 18px; box-shadow: none;
+}
+.screen[data-screen="chat"] .msg .stamp { color: var(--cap); padding-bottom: 2px; }
+.screen[data-screen="chat"] .msg-sys span { background: #FFFFFF; border-color: var(--ff-line240, #ECEEF1); }
+.screen[data-screen="chat"] .chat-cta {
+  padding: 8px 14px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  background: #FFFFFF; border-top: 1px solid var(--ff-line240, #ECEEF1);
+  backdrop-filter: none;
+}
+.screen[data-screen="chat"] .chat-quick { padding: 2px 2px 8px; }
+.screen[data-screen="chat"] .chat-quick button { min-height: 44px; }
+.screen[data-screen="chat"] .chat-compose input { min-height: 48px; }
+.screen[data-screen="chat"] .chat-compose .send { width: 48px; height: 48px; }
+.screen[data-screen="chat"] .attach-btn { width: 48px; height: 48px; }
+
+/* ---------- 4) 자주 묻는 질문 시트 (내 정보 > 고객센터) ---------- */
+.sheet-body .faq250 { padding-bottom: 4px; }
+.sheet-body .faq250 .sheet-lead { margin: 0 0 10px; }
+.sheet-body .faq250 .search { margin: 0; }
+.sheet-body .faq250 .faq250-chips { margin: 10px 0 0; padding: 2px 0 6px; flex-wrap: wrap; overflow: visible; }
+.sheet-body .faq250 .faq250-chips .chip { min-height: 44px; }
+.sheet-body .faq250 .faq250-resetrow { display: flex; justify-content: flex-end; min-height: 0; }
+.sheet-body .faq250 .faq250-resetrow .sec-link { min-height: 44px; padding: 0 2px; font-size: var(--fs-13); font-weight: var(--fw-sb); color: var(--blue-d); }
+.sheet-body .faq250 .faq { margin-top: 6px; border-color: var(--ff-line240, #ECEEF1); box-shadow: none; }
+.sheet-body .faq250 .faq details p { font-size: var(--fs-15); }
+.sheet-body .faq250 .faq250-foot { margin: 14px 0 0; font-size: var(--fs-13); line-height: 1.55; }
+
+/* ---------- 5) 320px · 아주 크게 방어 ---------- */
+@media (max-width: 359px) {
+  .screen[data-screen="consult"] .msgr250-row { padding: 12px 16px; gap: 10px; }
+  .screen[data-screen="consult"] .msgr250-empty { padding: 24px 24px 100px; }
+}
+html[data-font-scale="lg"] .screen[data-screen="consult"] .msgr250-nm { font-size: var(--fs-16); }
+html[data-font-scale="lg"] .screen[data-screen="consult"] .msgr250-last { font-size: var(--fs-13); }
+html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: var(--fs-13); }

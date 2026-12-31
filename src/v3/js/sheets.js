@@ -1202,6 +1202,70 @@ export function openSafety(ctx) {
     + `<p class="sheet-lead" id="safetySupport" style="margin-top:10px">긴급 연락·고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a></p>`);
 }
 
+/* ---------- v250 — 자주 묻는 질문 (채팅 탭에서 내 정보 > 고객센터 시트로 이동) ---------- */
+const normFaq250 = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, '');
+const faqTokens250 = (q) => String(q == null ? '' : q).trim().split(/\s+/).map(normFaq250).filter(Boolean);
+const faqMatches250 = (f, tokens) => { const hay = normFaq250(`${f.q} ${f.a}`); return tokens.every((t) => hay.includes(t)); };
+export function openFaq(ctx) {
+  const cats = ['전체', '이용방법', '가격·이용권', '취소·환불', '지역'];
+  openSheet('자주 묻는 질문',
+    `<div class="faq250" id="faqSheet250">
+      <p class="sheet-lead" id="faqLead250">${FAQ.length}개 · 검색해서 찾아보세요</p>
+      <label class="search">${icon('search', { size: 20, stroke: 2 })}
+        <input id="faqQ" type="search" placeholder="예) 환불, 가격, 지역" aria-label="자주 묻는 질문 검색" autocomplete="off">
+      </label>
+      <div class="chips inline faq250-chips" role="group" aria-label="질문 분류">${cats.map((c) => `<button class="chip" type="button" data-faq-cat="${c}" aria-pressed="${c === '전체'}">${c}</button>`).join('')}</div>
+      <div class="faq250-resetrow"><button class="sec-link" type="button" id="faqReset198" data-faq-reset198="1" hidden>검색어·분류 초기화</button></div>
+      <div class="faq" id="faqList">
+        ${FAQ.map((f, i) => `<details data-faq-i="${i}"><summary aria-expanded="false">${f.q}<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></summary><div class="faq-a"><p>${f.a}</p></div></details>`).join('')}
+        <p class="notice" id="faqEmpty" style="padding:12px 4px" hidden>검색 결과가 없어요. 카카오톡 채널로 직접 물어보세요.</p>
+      </div>
+      <p class="notice faq250-foot">답을 찾지 못했어요? <a class="tel-link" href="${BRAND.kakaoUrl}" target="_blank" rel="noopener">카카오톡 채널</a>로 물어보시거나, 내 정보 · 고객센터의 ‘전화로 답변받기’를 이용해 주세요.</p>
+    </div>`);
+  let cat = '전체';
+  let q = '';
+  const apply = () => {
+    const wrapEl = bodyEl.querySelector('#faqList');
+    if (!wrapEl) return;
+    const tokens = faqTokens250(q);
+    let shown = 0;
+    wrapEl.querySelectorAll('details').forEach((d) => {
+      const f = FAQ[Number(d.dataset.faqI)];
+      const ok = !!f && (cat === '전체' || f.cat === cat) && (!tokens.length || faqMatches250(f, tokens));
+      d.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    const empty = bodyEl.querySelector('#faqEmpty');
+    if (empty) empty.hidden = shown > 0;
+    const rst = bodyEl.querySelector('#faqReset198');
+    if (rst) rst.hidden = !(tokens.length || cat !== '전체');
+  };
+  bodyEl.querySelectorAll('#faqList details').forEach((d) => {
+    const sm = d.querySelector('summary');
+    if (!sm) return;
+    const sync = () => sm.setAttribute('aria-expanded', d.open ? 'true' : 'false');
+    d.addEventListener('toggle', sync);
+  });
+  const qi = bodyEl.querySelector('#faqQ');
+  if (qi) {
+    qi.addEventListener('input', () => { q = qi.value; apply(); });
+    qi.addEventListener('search', () => { q = qi.value; apply(); });
+  }
+  bodyEl.querySelectorAll('[data-faq-cat]').forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.faqCat || '전체';
+    bodyEl.querySelectorAll('[data-faq-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.faqCat === cat)));
+    apply();
+  }));
+  const rstb = bodyEl.querySelector('#faqReset198');
+  if (rstb) rstb.addEventListener('click', () => {
+    cat = '전체'; q = '';
+    if (qi) qi.value = '';
+    bodyEl.querySelectorAll('[data-faq-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.faqCat === '전체')));
+    apply();
+  });
+  apply();
+}
+
 /* ---------- 보호자 리포트 (실제 기록만) · 인쇄(L5) ---------- */
 function reportData(ctx) {
   const t = ctx.state.tools;

@@ -525,8 +525,8 @@ const STAGE_COPY_229 = {
   consult: {
     eyebrow: '상담',
     title: '궁금한 점은<br><em>상담</em>으로 편하게',
-    lead: '똑똑쌤 상담팀과 AI 도우미가 비용·이용 방법을 안내해요.',
-    points: ['자주 묻는 질문 13개 검색', '예약·환불은 상담팀이 답해요', '긴급 상황은 119로 연락'],
+    lead: '예약이 확정되면 담당 선생님과의 1:1 대화가 여기에 모여요.',
+    points: ['담당 선생님 1:1 대화', '상담 신청·안내는 내 정보 고객센터', '긴급 상황은 119로 연락'],
   },
   chat: {
     eyebrow: '상담',
@@ -686,8 +686,6 @@ function render() {
   const { name, param, sub } = parseHash();
   /* v227 — 마이 맨 아래 '더 알아보기' 열림 상태는 마이를 벗어나면 초기화한다 */
   if (name !== 'my' && state._myMoreOpen227) state._myMoreOpen227 = '';
-  /* v228 — gofaq로 연 채팅 화면 FAQ 열림 상태는 채팅 화면을 벗어나면 초기화한다 */
-  if (name !== 'consult' && state._consultFaqOpen228) state._consultFaqOpen228 = false;
   const mod = SCREENS[name];
   currentName = name;
   /* v182 — 기록 딥링크: #/records/logs · #/records/schedule · #/records?tab=logs 로 들어오면 그 세그먼트를 연다 */
@@ -729,8 +727,13 @@ function render() {
      teacherId 를 유지하고, 일반 상담팀 대화방으로 들어오면 이전 선생님 맥락을 비운다
      v180 — 가격 버튼에서 넘어온 상품 맥락(_consultKeepPlan)도 같은 기준으로 유지·비움 */
   if (name === 'consult' && prevName176 !== 'consult') {
-    /* v246 — 상담 화면 뒤로가기 목적지: 바로 전 화면(경로 포함)을 기억한다(첫 진입·모르는 화면이면 홈) */
-    consultOrigin246 = (prevName176 && prevName176 !== 'consult' && SCREENS[prevName176] && currentRoute) ? currentRoute : 'home';
+    /* v246 — 상담 화면 뒤로가기 목적지: 바로 전 화면(경로 포함)을 기억한다(첫 진입·모르는 화면이면 홈)
+       v250 — 담당 선생님 대화방(#/chat)에서 돌아온 경우에는 처음 상담 화면에 들어온 화면을 그대로 유지한다 */
+    if (prevName176 !== 'chat') {
+      consultOrigin246 = (prevName176 && SCREENS[prevName176] && currentRoute) ? currentRoute : 'home';
+    } else if (!consultOrigin246) {
+      consultOrigin246 = 'home';
+    }
     /* v226 — 채팅 화면 첫 화면은 대화방 리스트 · 다른 화면의 '상담 문의'로 들어온 1회만 상담팀 방으로 연다 */
     const wantRoom226 = !!(state._consultKeepForm || state._consultKeepTeacher || state._consultKeepPlan || state._consultKeepQ || state._consultKeepField);
     if (state.consult) state.consult.room = wantRoom226 ? 'team' : '';
@@ -1171,7 +1174,7 @@ window.__ttokttok = {
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
   opsUrl: 'ops.html',
-  version: 'v249',
+  version: 'v250',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

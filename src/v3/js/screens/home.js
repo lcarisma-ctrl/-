@@ -173,7 +173,7 @@ export function mount(el, ctx) {
       ctx.save();
       ctx.go('find');
     }
-    else if (act === 'gofaq') { ctx.state._consultFaqOpen228 = true; ctx.go('consult', { anchor: 'faq' }); }
+    else if (act === 'gofaq') { ctx.sheets.openFaq(ctx); }
     else if (act === 'my') ctx.go('my');
     else if (act === 'region') ctx.sheets.openRegion(ctx);
     else if (act === 'tool') {

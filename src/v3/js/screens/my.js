@@ -270,9 +270,8 @@ export function mount(host, ctx) {
     else if (a === 'manage') ctx.sheets.openManage(ctx);
     else if (a === 'tool') { if (b.dataset.kind === 'fall') ctx.sheets.openFallCheck(ctx); else ctx.sheets.openChairCheck(ctx); }
     else if (a === 'gofaq') {
-      /* v228 — UX-04: "상담팀 대화방 Q&A 전체 보기"는 채팅 화면 FAQ가 열린 상태로 진입 */
-      ctx.state._consultFaqOpen228 = true;
-      ctx.go('consult', { anchor: 'faq' });
+      /* v250 — 채팅 탭은 담당 선생님 1:1 대화만. 자주 묻는 질문은 고객센터 시트로 연다 */
+      ctx.sheets.openFaq(ctx);
     }
   });
 }
