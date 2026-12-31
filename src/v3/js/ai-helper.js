@@ -5,7 +5,7 @@ import { POLICY, FAQ, BRAND, REFUND_FULL, won, supplyState, SUPPLY_STATE } from 
 
 export const AI_QUICK = [
   '비용이 얼마예요?',
-  '무료 평가 쿠폰 조건',
+  '신규 가입 무료 평가 쿠폰 조건',
   '선생님 어떻게 골라요?',
   '취소·환불 규정',
   '결제는 언제 열려요?',
@@ -41,7 +41,7 @@ function costReply() {
 }
 
 function couponReply() {
-  return `원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요.\n· 대상: 휴대폰 번호당 1회\n· 기간: 예약 확정 후 ${POLICY.evalValidDays}일 안\n· 내용: ${POLICY.evalMin}분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표 상담\n이미 평가를 받으셨다면 방문 재활 1회(${won(POLICY.price)}원)부터 시작해요.`;
+  return `신규 가입 시 무료 평가 쿠폰이 적용돼요.\n· 대상: 휴대폰 번호당 1회\n· 기간: 예약 확정 후 ${POLICY.evalValidDays}일 안\n· 내용: ${POLICY.evalMin}분 동안 움직임·근력·균형과 집 안 동선을 살펴보고 목표 상담\n이미 평가를 받으셨다면 방문 재활 1회(${won(POLICY.price)}원)부터 시작해요.`;
 }
 
 function refundReply() {

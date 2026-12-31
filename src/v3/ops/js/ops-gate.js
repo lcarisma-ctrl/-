@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v252 — 운영 콘솔 관리자 게이트(휴대폰 OTP)
+   똑똑쌤 v253 — 운영 콘솔 관리자 게이트(휴대폰 OTP)
    · POST /api/otp/send {phone} · POST /api/otp/verify {phone, code}
    · 응답이 admin:true + admin_token 일 때만 통과 → ttokttok_admin_session_v1 · ttokttok_auth_session_v1 저장
    · 비관리자 번호는 통과하지 않고 안내만 한다(세션 저장 0).
@@ -76,7 +76,7 @@
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="opsGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=252">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=253">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
 
     return '<section class="op-gate" aria-labelledby="opsGateTitle">'
       + brand + head + note + err + body + links

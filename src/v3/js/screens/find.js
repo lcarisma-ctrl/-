@@ -102,7 +102,7 @@ function card(p, ctx) {
   const intro = partnerIntroLine223(p);
   const tags = (p.tags || []).slice(0, 3);
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
-  const couponTxt = example ? '처음 결제할 때 무료 평가 쿠폰 적용 예정' : '처음 결제할 때 무료 평가 쿠폰 포함';
+  const couponTxt = example ? '신규 가입 시 무료 평가 쿠폰 적용 예정' : '신규 가입 시 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
   /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행(하트·없는 기능 금지)
      v239 — 카드 안 반복 '합류 소식 받기' 버튼 제거: 소식 받기는 찾기 상단 안내 카드의 대표 버튼 1곳으로 단일화(카드는 상세 보기만) */

@@ -261,7 +261,7 @@ export function openPricing243(ctx) {
         <button class="price-policy" type="button" id="pricingPolicy243">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
         <div class="price-rows">
-          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '무료 쿠폰', '휴대폰 번호 기준 1회')}
+          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '신규 가입 쿠폰', '휴대폰 번호 기준 1회')}
           ${row('once', 'pricingPlanOnce243', '방문 재활 1회', '60분 · 맞춤 운동 1회', `${won(BRAND.price)}원`, '회당 결제')}
           <button class="price-row" type="button" data-pricing-plan="pack" id="pricingPlanPack243">
             <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
@@ -406,8 +406,8 @@ export function openSupplyNotify(ctx, opts) {
   const region = String(o.region || '일산동구·파주');
   const title = source === 'cond-notice' ? `${field} 선생님이 합류하면 알려드려요` : '합류하면 가장 먼저 알려드려요';
   const lead = source === 'cond-notice'
-    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.`
-    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.';
+    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.`
+    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.';
   const note = source === 'cond-notice' ? `${field} 선생님 합류 알림 신청` : `S0 합류 소식 신청 · ${field} · ${region}`;
   let agreed = false;
   openSheet(title,
@@ -467,13 +467,13 @@ export function openTeacherNotify(ctx, p) {
   const source = example ? 'example-notice' : 'teacher-notice';
   const title = example ? '합류하면 가장 먼저 알려드려요' : '예약이 열리면 알려드릴게요';
   const lead = example
-    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.'
+    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.'
     : `${escHtml(nm)} 확인을 마쳤어요. 보험 가입이 끝나 예약·결제가 열리면 휴대폰으로 가장 먼저 알려드려요.`;
   const ctxLine = example
     ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
     : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
   const submitLabel = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
-  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`;
+  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (신규 가입 시 무료 평가 쿠폰 안내)`;
   const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
   openSheet(title,
@@ -697,7 +697,7 @@ export function openPolicy(ctx) {
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 만료일', `결제일 + 90일 (오늘 결제 시 ${vd212.passLabel}까지)`],
     ['포인트 만료', `적립일 + 12개월 (오늘 적립 시 ${vd212.pointLabel}까지) · 10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용`],
-    ['무료 평가 쿠폰', '원하는 선생님을 골라 처음 결제할 때 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
+    ['신규 가입 쿠폰', '무료 평가 40분 · 신규 가입 시 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
     + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 고객이 따로 더 내는 비용은 없어요. 이용권 유효기간은 구매 후 90일, 무료 평가 쿠폰은 예약 확정 후 30일 이내에 사용해요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
@@ -1165,7 +1165,7 @@ export function openNotifs(ctx) {
   }
   const always = [
     ['refund', '취소·환불 규정', '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회 차감'],
-    ['badge-check', '무료 평가 쿠폰', '원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요. 휴대폰 번호당 1회 · 예약 확정 후 30일 이내예요.'],
+    ['badge-check', '신규 가입 무료 평가 쿠폰', '신규 가입 시 무료 평가 쿠폰이 적용돼요. 휴대폰 번호당 1회 · 예약 확정 후 30일 이내예요.'],
     ['info', '서비스 안내', '똑똑쌤은 진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius: var(--r-sm);background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size: var(--fs-15);color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size: var(--fs-13);color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
@@ -2231,10 +2231,10 @@ export function openCoupons(ctx) {
   /* v180 — 쿠폰은 계정에 귀속되는 혜택이라 게스트에게는 이전 계정 쿠폰을 보여주지 않는다 */
   if (loginBlocked(ctx, '쿠폰함')) return;
   const list = ctx.state.coupons || (ctx.state.coupons = []);
-  /* v242 — 무료 평가는 별도 상품이 아니라 처음 결제할 때 자동 적용되는 쿠폰이다(뮤즈 P0-1 단일 문장) */
+  /* v242 — 무료 평가는 별도 상품이 아니라 신규 가입 시 자동 적용되는 쿠폰이다(뮤즈 P0-1 단일 문장) */
   const evalUsed = !!ctx.state.evalUsed;
   const evalCard = `<div class="card coupon-eval242" id="couponEval242" style="padding:15px 16px;margin-bottom:9px">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color: var(--ink)">첫 방문 무료 평가 40분 쿠폰</b><b style="color:${evalUsed ? 'var(--cap)' : 'var(--blue-d)'}">${evalUsed ? '사용 완료' : '자동 적용'}</b></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color: var(--ink)">신규 가입 무료 평가 40분 쿠폰</b><b style="color:${evalUsed ? 'var(--cap)' : 'var(--blue-d)'}">${evalUsed ? '사용 완료' : '자동 적용'}</b></div>
       <p style="margin:5px 0 0;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p></div>`;
   function draw() {
     const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-coupon-id="${c.id}">
@@ -2242,8 +2242,8 @@ export function openCoupons(ctx) {
         <p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--sub)">${escHtml(c.desc)} · ${c.used ? '사용됨' : '사용 가능'}</p></div>`).join('')
       : '<p class="sheet-lead">아직 등록한 할인 쿠폰이 없어요. 발급받은 쿠폰 코드가 있으면 아래에서 등록해 보세요.</p>';
     openSheet('쿠폰함',
-      '<p class="sheet-lead">원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요. 무료 평가는 휴대폰 번호 기준 1회예요.</p>'
-      + `<p class="menu-head" style="margin:0 4px 8px">무료 평가 쿠폰</p>${evalCard}`
+      '<p class="sheet-lead">신규 가입 시 무료 평가 쿠폰이 적용돼요. 무료 평가는 휴대폰 번호 기준 1회예요.</p>'
+      + `<p class="menu-head" style="margin:0 4px 8px">신규 가입 무료 평가 쿠폰</p>${evalCard}`
       + `<p class="menu-head" style="margin:18px 4px 8px">보유 쿠폰 ${list.filter((c) => !c.used).length}장</p>${cards}`
       + '<p class="menu-head" style="margin:18px 4px 8px">할인 쿠폰 코드 등록</p>'
       + '<div class="field" id="fCoupon"><label for="couponCode">쿠폰 코드</label><input id="couponCode" type="text" maxlength="20" autocomplete="off" placeholder="쿠폰 코드 입력" value=""><p class="err">코드를 확인해 주세요</p></div>'

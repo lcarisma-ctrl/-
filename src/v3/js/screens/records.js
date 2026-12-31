@@ -381,10 +381,10 @@ function scheduleHtml(ctx) {
       <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
     </div>`;
   })() : '';
-  /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
+  /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '신규 가입 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '무료 평가 쿠폰'}</p>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '신규 가입 무료 평가 쿠폰'}</p>
       ${supplySt === SUPPLY_STATE.S0
     ? `<h3>아직 방문 일정이 없어요</h3>
       <p>${FREE_EVAL_SENTENCE} 선생님이 합류하면 첫 방문 평가 40분으로 진행돼요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
@@ -646,7 +646,7 @@ function guestManagePane203(ctx, seg) {
           </div>
         </div>
         <section class="manage-eval242" id="manageEvalCard242" aria-label="무료 평가 쿠폰 안내">
-          <p class="eyebrow">무료 평가 쿠폰</p>
+          <p class="eyebrow">신규 가입 무료 평가 쿠폰</p>
           <h3>처음이라면 무료 평가부터 시작해요</h3>
           <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
         </section>${guide}

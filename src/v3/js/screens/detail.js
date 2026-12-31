@@ -102,12 +102,12 @@ export function html(ctx, id) {
   ${availBox}
 
   <div class="pad">
-    <!-- v233 — 혜택과 비용: 공개 가격 3값 + 첫 결제 쿠폰 + 상담 진입 (영수증형 목록) -->
+    <!-- v233 — 혜택과 비용: 공개 가격 3값 + 신규 가입 쿠폰 + 상담 진입 (영수증형 목록) -->
     <section class="sec detail-benefits233" id="detailBenefits233" aria-label="혜택과 비용">
       <div class="sec-head"><h3>혜택과 비용</h3></div>
       <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>${FREE_EVAL_SENTENCE}</b>${bookable ? '' : ' 예약·결제가 열리면 적용돼요.'}</span></p>
       <div class="stat-line214" id="detailStatLine225">
-        <span><b>쿠폰</b> 첫 방문 무료 평가 40분</span>
+        <span><b>쿠폰</b> 신규 가입 무료 평가 40분</span>
         <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
         <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
       </div>
@@ -160,7 +160,7 @@ export function html(ctx, id) {
         ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
         ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
-        ${row('무료 평가 쿠폰', '처음 결제할 때 적용 · 휴대폰 번호 기준 1회')}
+        ${row('신규 가입 쿠폰', '무료 평가 40분 · 신규 가입 시 적용 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
@@ -215,7 +215,7 @@ export function mount(el, ctx, id) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon('chat', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>신규 가입 시 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
     const sub = example ? '선생님 합류 후 예약할 수 있어요' : '보험 가입 후 예약할 수 있어요';

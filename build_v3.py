@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""똑똑쌤 빌드 스크립트 (v252 · v3 틀 본체 + v3 운영 콘솔).
+"""똑똑쌤 빌드 스크립트 (v253 · v3 틀 본체 + v3 운영 콘솔).
 
 산출물:
   · index.html  — 환자 앱 (뮤즈 v3 틀: src/v3/ 의 CSS·JS 모듈을 단일 파일로 번들, GitHub Pages 호환)
-  · ops.html    — 운영 콘솔 v252 (v3 디자인 시스템 · src/v3/ops/ · 390px 모바일 전용 5탭 + 관리자 OTP 게이트)
+  · ops.html    — 운영 콘솔 v253 (v3 디자인 시스템 · src/v3/ops/ · 390px 모바일 전용 5탭 + 관리자 OTP 게이트)
                   구 v158 src/app.template.html (3.5MB) 의존은 제거 — legacy/ops-v158.template.html 에 보존
   · demo.html   — build_demo.py 가 ops.html 에 시연 가드(외부 전송 차단 · 예시 데이터)를 주입해 만든다
 
@@ -152,7 +152,7 @@ def build_index() -> str:
 
 
 OPS_DIR = V3 / "ops"
-# v252 — 운영 콘솔 v3 모듈 (플레인 스크립트 · window.OPS 네임스페이스 · 순서 중요)
+# v253 — 운영 콘솔 v3 모듈 (플레인 스크립트 · window.OPS 네임스페이스 · 순서 중요)
 OPS_JS_FILES = [
     "js/ops-core.js",
     "js/ops-gate.js",
@@ -162,9 +162,10 @@ OPS_JS_FILES = [
     "js/ops-pay.js",
     "js/ops-more.js",
     "js/ops-teacher.js",
+    "js/ops-teacher-sheets.js",
     "js/ops-app.js",
 ]
-# v252 — v3 토큰·공통 컴포넌트 재사용 + 운영 전용 ops.css
+# v253 — v3 토큰·공통 컴포넌트 재사용 + 운영 전용 ops.css
 OPS_CSS_FILES = ["styles/tokens.css", "styles/components.css", "ops/ops.css"]
 
 
@@ -187,13 +188,13 @@ def bundle_ops_js() -> str:
 
 
 def build_ops() -> str:
-    """v252 — 운영 콘솔(ops.html) v3 전면 재구축. 구 v158 템플릿·구 v234 레이어 주입 없음."""
+    """v253 — 운영 콘솔(ops.html) v3 전면 재구축. 구 v158 템플릿·구 v234 레이어 주입 없음."""
     tpl = (OPS_DIR / "ops.template.html").read_text(encoding="utf-8")
     out = tpl.replace("/*__V3_CSS__*/", bundle_ops_css()).replace("/*__OPS_JS__*/", bundle_ops_js())
     if "__V3_CSS__" in out or "__OPS_JS__" in out:
         raise SystemExit("[build_v3] ops 템플릿 자리표시자가 남았습니다.")
     (ROOT / "ops.html").write_text(out, encoding="utf-8")
-    print("built ops.html (v252 v3 운영 콘솔 · 5탭 + OTP 게이트):", len(out), "chars")
+    print("built ops.html (v253 v3 운영 콘솔 + 선생님 페이지 · 5탭 + OTP 게이트):", len(out), "chars")
     return out
 
 

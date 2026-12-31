@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v252">
+  <meta name="app-version" content="v253">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -6194,7 +6194,7 @@ body { letter-spacing: -0.02em; }
    · 상단: 사진이 화면 맨 위 가장자리까지 꽉 차는 풀블리드 히어로(화면 높이 약 54%)
      - 투명 헤더: 흰 로고 락업(좌) + 반투명 글래스 지역 필 '일산동구 ▾' + 조용한 상담·알림 아이콘(우)
      - 상단 미세 스크림 + 하단 다크 그라데이션 스크림
-     - 스크림 위 2줄 헤드라인 "우리 집으로 오는 / 1:1 재활" + 글래스 필 "처음 결제할 때 무료 평가 쿠폰"
+     - 스크림 위 2줄 헤드라인 "우리 집으로 오는 / 1:1 재활" + 글래스 필 "신규 가입 시 무료 평가 쿠폰"
    · 하단: 흰 둥근 오버랩 시트(margin-top -24px · 위 모서리 라운드 26px)
      - "어떤 재활이 필요하신가요?" · "내 상태에 맞는 전문 선생님을 만나보세요"
      - 가로 스크롤 분야 칩 6개(부드러운 틴트) · Toss 블루 메인 버튼 1개(54px · radius 16px) "선생님 선택하기 →"
@@ -6636,8 +6636,8 @@ body { letter-spacing: -0.02em; }
 
 /* ---------- 3) 홈 CTA 상태별 규칙 (뮤즈 id 911) ----------------------------------------
    · S0(모집 중): 주 버튼 '오픈 알림 받기' 54px Toss 블루 + 보조 버튼 '먼저 상담하기'(소프트 블루)
-     · 배지(히어로 글래스 필): '선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요' — 두 줄 허용
-   · 예약이 열리면(S1+): 주 버튼 '선생님 고르고 시작하기' · 배지 '처음 결제할 때 무료 평가 쿠폰이 적용돼요' */
+     · 배지(히어로 글래스 필): '선생님이 합류하면 신규 가입 시 무료 평가 쿠폰이 적용돼요' — 두 줄 허용
+   · 예약이 열리면(S1+): 주 버튼 '선생님 고르고 시작하기' · 배지 '신규 가입 시 무료 평가 쿠폰이 적용돼요' */
 .screen[data-screen="home"] .btn.hero244-sub246 {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   width: 100%; height: 50px; min-height: 50px; margin: 10px 0 0; padding: 0 16px;
@@ -7106,7 +7106,7 @@ html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: 
           (시트 → 8px 갭 → 흰 띠 3단 적층 0 · 히어로 667 375→419px · 844 552→596px)
    · P0-3 667 이하(≤700px) 히어로 크롭·타이틀 — object-position 50% 52% · h1 28px · 쿠폰 30px · copy bottom 30
           → 390×667 맞잡은 손 ↔ '1:1 재활' 겹침 40px → 0
-   · P0-4 쿠폰 캡슐 — 문구 '첫 결제 시 무료 평가 쿠폰'(16자) · 다크 글래스 · 32px · radius 999 · 1줄 nowrap
+   · P0-4 쿠폰 캡슐 — 문구 '신규 가입 무료 평가 쿠폰'(14자) · 다크 글래스 · 32px · radius 999 · 1줄 nowrap
    · P0-5 공통 규격 — 상세 타이틀 18.5px · 찾기 '전체' 44px 터치 · 신뢰 칩 13px/#4E5968
    · P1   관리 쿠폰 카드 radius 20 · h3 18px · 설정 행 라벨 15px/600 · 상세 상담 버튼 chat 아이콘
           · 팀 상담방 카카오 버튼 보조화 · 무료 평가 카드 값 통일(관리·마이)
@@ -7378,7 +7378,7 @@ html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: 
       </ul>
       <nav class="stage__foot" aria-label="운영자 바로가기">
         <span class="stage__foot-note">선생님 프로필은 확인이 끝나면 실제 정보로 표시돼요.</span>
-        <a class="stage__ops" href="ops.html?v=252" aria-label="선생님·운영 콘솔 (운영자용)">운영 콘솔</a>
+        <a class="stage__ops" href="ops.html?v=253" aria-label="선생님·운영 콘솔 (운영자용)">운영 콘솔</a>
       </nav>
     </aside>
 
@@ -8210,7 +8210,7 @@ const CONSULT_PLAN_LABEL = (id) => {
 const consultTypeForPlan = (id) => (id === 'eval' || !id ? '첫 방문 평가' : '가격·이용권');
 
 /* v242 — 무료 평가 정의 단일 문장(뮤즈 20시 지시 P0-1): 쿠폰·0원 상품·상담 신청으로 갈라져 있던 문구를 이 한 문장으로 통일한다. */
-const FREE_EVAL_SENTENCE = '원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요.';
+const FREE_EVAL_SENTENCE = '신규 가입 시 무료 평가 쿠폰이 적용돼요.';
 /* v242 — 상담 맥락 요약 칩(분야·프로그램·가격)의 단일 기준값. 모든 상담 진입점이 같은 칩을 보여 준다. */
 const CONSULT_PROGRAM = (id) => {
   const pid = ['eval', 'once', 'pack', 'pass'].includes(String(id || '')) ? String(id) : 'eval';
@@ -8329,10 +8329,10 @@ const SAFETY_ITEMS = [
 const FAQ = [
   { cat: '이용방법', q: '전화 상담은 안 되나요?', a: '전화 상담은 운영하지 않아요. 대부분의 문의는 카카오 채널로 가장 빠르게 답해 드리고, 통화가 필요한 내용은 상담팀 대화방에서 ‘전화로 답변받기’로 번호를 남겨 주시면 똑똑쌤 상담팀이 확인한 뒤 직접 전화드립니다. 방문 변경·사고 접수 같은 안전 관련 연락만 고객센터 031-919-8577로 받아요.' },
   { cat: '이용방법', q: '선생님과 직접 이야기할 수 있나요?', a: '네. 예약이 확정되면 앱 안 선생님 상담으로 담당 선생님과 직접 이야기해요. 예약 확정 전에는 카카오 채널이나 상담팀 대화방의 상담 신청으로 먼저 물어보세요. 개인 전화번호는 주고받지 않습니다.' },
-  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네. 원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요(휴대폰 번호 기준 1회). 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
+  { cat: '가격·이용권', q: '첫 방문 평가는 정말 무료인가요?', a: '네. 신규 가입 시 무료 평가 쿠폰이 적용돼요(휴대폰 번호 기준 1회). 예약 확정 후 30일 이내에 40분 동안 움직임·근력·균형을 평가하고 목표를 상담합니다. 평가 후 계속할지는 본인이나 가족이 결정하시면 돼요.' },
   { cat: '이용방법', q: '어떤 준비물이 필요한가요?', a: '따로 준비하실 건 없어요. 편한 옷차림이면 충분하고, 운동 도구는 선생님이 가져갑니다. 의자 하나와 누울 공간만 있으면 돼요.' },
   { cat: '지역', q: '우리 지역도 방문하나요?', a: '고양시 일산동구·파주시를 서비스 지역으로 준비하고 있어요. 선생님 프로필 심사가 끝나면 예약·방문이 열려요. 덕양구·일산서구는 오픈 알림을 신청하시면 열리는 즉시 알려드립니다.' },
-  { cat: '가격·이용권', q: '가격이 궁금해요', a: '원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰(첫 방문 40분, 예약 확정 후 30일 이내)이 적용돼요. 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(이용권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
+  { cat: '가격·이용권', q: '가격이 궁금해요', a: '신규 가입 시 무료 평가 쿠폰(첫 방문 40분, 예약 확정 후 30일 이내)이 적용돼요. 방문 재활은 60분 90,000원이에요. 10회 이용권은 900,000원이고 10회를 모두 완주해 결제가 확정된 뒤 7일 뒤에 45,000P가 적립돼요(이용권 결제에 최대 30% 사용, 적립일로부터 12개월 유효). 방문 24시간 전까지 100% 환불돼요.' },
   { cat: '가격·이용권', q: '방문 재활 1회 금액에는 추가 비용이 있나요?', a: '회당 90,000원(VAT 포함) 외에 고객이 따로 내는 비용은 없어요. 이동비·주차비도 0원이고, 10회 이용권도 회당 90,000원으로 같아요.' },
   { cat: '가격·이용권', q: '포인트는 어떻게 적립되고 쓰나요?', a: '10회 이용권(900,000원)으로 10회 방문을 모두 완주하면 결제가 확정된 날로부터 7일 뒤에 45,000P(결제액의 5%)가 적립돼요. 1P=1원으로 이용권 결제에 결제액의 최대 30%까지 쓸 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금으로 환급되지는 않아요.' },
   { cat: '취소·환불', q: '환불·취소는 어떻게 되나요?', a: '방문 24시간 전까지는 100% 환불돼요. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경을 선택하실 수 있어요.' },
@@ -8381,7 +8381,7 @@ const CHAT_QUICK = ['방문 시간 변경이 가능할까요?', '준비물이 �
 const TUTORIAL_STEPS = [
   { tab: '홈', icon: 'home', title: '홈에서 시작해요', body: '어떤 재활이 필요한지 고르면 맞는 선생님을 보여드리고, 1분 자가 측정으로 지금 상태를 숫자로 확인할 수 있어요.' },
   { tab: '찾기', icon: 'users', title: '선생님을 비교해요', body: '면허·경력 검증이 끝난 물리치료사·작업치료사만 활동해요. 이름·분야 검색과 지역·분야 필터로 찾고, 찜해 둘 수 있어요.' },
-  { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요. 1회 90,000원 · 10회 이용권 900,000원(완주 시 45,000P)이며, 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요.' },
+  { tab: '예약', icon: 'calendar', title: '날짜만 고르면 예약 요청', body: '신규 가입 시 무료 평가 쿠폰이 적용돼요. 1회 90,000원 · 10회 이용권 900,000원(완주 시 45,000P)이며, 예약·결제는 선생님 공개 후 열립니다. 지금은 상담만 받아요.' },
   { tab: '관리', icon: 'cal-check', title: '관리에서 일정과 기록을 한눈에', body: '관리 탭 위쪽에서 일정 | 기록을 오가요. 다음 방문 일정 변경·취소와 방문 운동 일지·평가·목표·자가 측정 기록을 보고, 보호자 리포트로 가족과 공유해요.' },
   { tab: '상담', icon: 'chat', title: '예약 확정 후 1:1 채팅', body: '예약이 확정되면 담당 선생님과 앱에서 직접 이야기해요. 확정 전에는 카카오 채널이나 상담 신청을 이용해 주세요.' },
 ];
@@ -8485,8 +8485,8 @@ const NOTICES = [
 // 약관 요약 (이용약관 · 개인정보 처리방침 · 결제·환불)
 const TERMS = [
   { k: '서비스', v: '똑똑쌤은 물리치료사·작업치료사 국가면허와 경력을 확인하는 절차를 거친 선생님이 가정으로 방문해 1:1 재활 운동을 돕는 서비스예요. 의료기관이 아니며 진단·치료를 대신하지 않아요.' },
-  { k: '이용 금액', v: '무료 평가 쿠폰(원하는 선생님을 골라 처음 결제할 때 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 고객이 따로 더 내는 비용은 없어요.' },
-  { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 무료 평가 쿠폰은 예약 확정 후 30일 이내에 사용할 수 있어요.' },
+  { k: '이용 금액', v: '신규 가입 무료 평가 쿠폰(첫 방문 40분 · 신규 가입 시 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일 이내) · 방문 재활 1회 60분 90,000원(VAT 포함) · 10회 이용권 900,000원(VAT 포함, 완주 시 45,000P). 고객이 따로 더 내는 비용은 없어요.' },
+  { k: '유효기간', v: '1회 이용권·10회 이용권은 결제일로부터 90일 이내에 사용해요. 신규 가입 무료 평가 쿠폰은 예약 확정 후 30일 이내에 사용할 수 있어요.' },
   { k: '포인트', v: '10회 이용권을 모두 완주해 결제가 확정된 날로부터 7일 뒤 결제액의 5%(45,000P)를 1P=1원으로 적립해요. 포인트는 이용권 결제에 결제액의 최대 30%까지 사용할 수 있고, 적립일로부터 12개월 뒤 소멸돼요(소멸 30일 전 안내). 현금 환급은 되지 않아요.' },
   { k: '취소·환불', v: '방문 24시간 전까지 100% 환불. 24시간 이내 취소·노쇼는 이용권 1회가 차감돼요. 선생님 사정으로 취소되면 전액 환불 또는 일정 변경.' },
   { k: '개인정보', v: '이름·휴대폰 번호·방문 주소·예약·상담 내역과 자가 측정·몸 상태 기록(불편감·움직임 범위·컨디션·낙상 위험·30초 의자 일어나기)은 예약 확인·방문 안내·운동 기록에만 사용해요. 수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요 — 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정 또는 고객센터 031-919-8577로 언제든 철회할 수 있어요. 개인정보 처리방침 v1.2(2026.12.26 시행)에서 전문을 확인할 수 있어요.' },
@@ -10169,12 +10169,12 @@ function finishAuth(role, sess, opts) {
   }
   if (role === 'admin') {
     if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=252#screen=admin'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=253#screen=admin'; } catch (_) {} }, 500);
     return;
   }
   if (role === 'teacher') {
     if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=252#screen=tp-home'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=253#screen=tp-home'; } catch (_) {} }, 500);
     return;
   }
   if (ctxRef) ctxRef.toast(o.signup ? `${A.name} 님, 가입을 마쳤어요` : '로그인됐어요');
@@ -10280,12 +10280,12 @@ function handleKakaoRedirect(ctx) {
     }
     if (role === 'admin') {
       if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=252#screen=admin'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=253#screen=admin'; } catch (_) {} }, 500);
       return;
     }
     if (role === 'teacher') {
       if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=252#screen=tp-home'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=253#screen=tp-home'; } catch (_) {} }, 500);
       return;
     }
     if (ctxRef) {
@@ -10855,7 +10855,7 @@ function openPricing243(ctx) {
         <button class="price-policy" type="button" id="pricingPolicy243">환불 정책 · 문의 보기 ${icon('chev-right', { size: 13, stroke: 2 })}</button>
         ${bookable ? '' : '<p class="price-prehint225">지금 누르면 상담 신청으로 이어져요</p>'}
         <div class="price-rows">
-          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '무료 쿠폰', '휴대폰 번호 기준 1회')}
+          ${row('eval', 'pricingPlanEval243', '첫 방문 무료 평가 40분', '움직임·근력·균형 평가', '신규 가입 쿠폰', '휴대폰 번호 기준 1회')}
           ${row('once', 'pricingPlanOnce243', '방문 재활 1회', '60분 · 맞춤 운동 1회', `${won(BRAND.price)}원`, '회당 결제')}
           <button class="price-row" type="button" data-pricing-plan="pack" id="pricingPlanPack243">
             <span class="l"><b>10회 이용권</b><span class="price-pack-meta227">60분 × 10회 · <span class="nw227">회당 ${won(BRAND.price)}원</span></span></span>
@@ -11000,8 +11000,8 @@ function openSupplyNotify(ctx, opts) {
   const region = String(o.region || '일산동구·파주');
   const title = source === 'cond-notice' ? `${field} 선생님이 합류하면 알려드려요` : '합류하면 가장 먼저 알려드려요';
   const lead = source === 'cond-notice'
-    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.`
-    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.';
+    ? `아직 확인을 마친 ${field} 선생님이 없어요. 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.`
+    : '선택한 지역·분야에 맞는 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.';
   const note = source === 'cond-notice' ? `${field} 선생님 합류 알림 신청` : `S0 합류 소식 신청 · ${field} · ${region}`;
   let agreed = false;
   openSheet(title,
@@ -11061,13 +11061,13 @@ function openTeacherNotify(ctx, p) {
   const source = example ? 'example-notice' : 'teacher-notice';
   const title = example ? '합류하면 가장 먼저 알려드려요' : '예약이 열리면 알려드릴게요';
   const lead = example
-    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 처음 결제할 때 무료 평가 쿠폰이 적용돼요.'
+    ? '이 분야 선생님이 합류하면 가장 먼저 알려드려요. 예약이 열리면 신규 가입 시 무료 평가 쿠폰이 적용돼요.'
     : `${escHtml(nm)} 확인을 마쳤어요. 보험 가입이 끝나 예약·결제가 열리면 휴대폰으로 가장 먼저 알려드려요.`;
   const ctxLine = example
     ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
     : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
   const submitLabel = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
-  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (첫 결제 무료 평가 쿠폰 안내)`;
+  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (신규 가입 시 무료 평가 쿠폰 안내)`;
   const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
   openSheet(title,
@@ -11291,7 +11291,7 @@ function openPolicy(ctx) {
     ['노쇼 (연락 없는 부재)', '이용권 1회 차감'],
     ['이용권 만료일', `결제일 + 90일 (오늘 결제 시 ${vd212.passLabel}까지)`],
     ['포인트 만료', `적립일 + 12개월 (오늘 적립 시 ${vd212.pointLabel}까지) · 10회 완주·결제 확정 7일 뒤 적립 · 결제액 최대 30% 사용`],
-    ['무료 평가 쿠폰', '원하는 선생님을 골라 처음 결제할 때 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
+    ['신규 가입 쿠폰', '무료 평가 40분 · 신규 가입 시 적용 · 휴대폰 번호 기준 1회 · 예약 확정 후 30일'],
   ].map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
   openSheet('취소·환불 정책', `<div class="card rows">${rows}</div>`
     + '<p class="sheet-lead" style="margin-top:16px">선생님 사정으로 취소되는 경우 전액 환불 또는 일정 변경 중 선택하실 수 있어요. 결제는 1회 90,000원, 10회 이용권 900,000원(완주 시 45,000P 적립)이며 고객이 따로 더 내는 비용은 없어요. 이용권 유효기간은 구매 후 90일, 무료 평가 쿠폰은 예약 확정 후 30일 이내에 사용해요. 카드 결제 취소·환불은 카드사 영업일 기준 3~5일이 걸릴 수 있어요.</p>'
@@ -11759,7 +11759,7 @@ function openNotifs(ctx) {
   }
   const always = [
     ['refund', '취소·환불 규정', '방문 24시간 전까지 100% 환불 · 24시간 이내 취소·노쇼는 이용권 1회 차감'],
-    ['badge-check', '무료 평가 쿠폰', '원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요. 휴대폰 번호당 1회 · 예약 확정 후 30일 이내예요.'],
+    ['badge-check', '신규 가입 무료 평가 쿠폰', '신규 가입 시 무료 평가 쿠폰이 적용돼요. 휴대폰 번호당 1회 · 예약 확정 후 30일 이내예요.'],
     ['info', '서비스 안내', '똑똑쌤은 진단·처방·치료를 하지 않는 비의료 방문 운동 서비스예요.'],
   ].map(([ic, b, s]) => `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${b}</b><span>${s}</span></div></div>`).join('');
   const live = items.map((it) => `<button class="list-row card" type="button" data-noti-act="${it.act}" style="width:100%;text-align:left;padding:14px 16px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start"><span class="ic" style="flex:none;width:34px;height:34px;border-radius: var(--r-sm);background:var(--blue-bg);color:var(--blue-d);display:grid;place-items:center">${icon(it.ic, { size: 18, stroke: 2 })}</span><span><b style="display:block;font-size: var(--fs-15);color:var(--ink-title)">${it.b}</b><span style="display:block;margin-top:3px;font-size: var(--fs-13);color:var(--sub);line-height:1.5">${it.s}</span></span></button>`).join('');
@@ -12825,10 +12825,10 @@ function openCoupons(ctx) {
   /* v180 — 쿠폰은 계정에 귀속되는 혜택이라 게스트에게는 이전 계정 쿠폰을 보여주지 않는다 */
   if (loginBlocked(ctx, '쿠폰함')) return;
   const list = ctx.state.coupons || (ctx.state.coupons = []);
-  /* v242 — 무료 평가는 별도 상품이 아니라 처음 결제할 때 자동 적용되는 쿠폰이다(뮤즈 P0-1 단일 문장) */
+  /* v242 — 무료 평가는 별도 상품이 아니라 신규 가입 시 자동 적용되는 쿠폰이다(뮤즈 P0-1 단일 문장) */
   const evalUsed = !!ctx.state.evalUsed;
   const evalCard = `<div class="card coupon-eval242" id="couponEval242" style="padding:15px 16px;margin-bottom:9px">
-      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color: var(--ink)">첫 방문 무료 평가 40분 쿠폰</b><b style="color:${evalUsed ? 'var(--cap)' : 'var(--blue-d)'}">${evalUsed ? '사용 완료' : '자동 적용'}</b></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size: var(--fs-15);color: var(--ink)">신규 가입 무료 평가 40분 쿠폰</b><b style="color:${evalUsed ? 'var(--cap)' : 'var(--blue-d)'}">${evalUsed ? '사용 완료' : '자동 적용'}</b></div>
       <p style="margin:5px 0 0;font-size: var(--fs-14);color:var(--sub);line-height:1.6">${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p></div>`;
   function draw() {
     const cards = list.length ? list.map((c) => `<div class="card" style="padding:15px 16px;margin-bottom:9px" data-coupon-id="${c.id}">
@@ -12836,8 +12836,8 @@ function openCoupons(ctx) {
         <p style="margin:5px 0 0;font-size: var(--fs-13);color:var(--sub)">${escHtml(c.desc)} · ${c.used ? '사용됨' : '사용 가능'}</p></div>`).join('')
       : '<p class="sheet-lead">아직 등록한 할인 쿠폰이 없어요. 발급받은 쿠폰 코드가 있으면 아래에서 등록해 보세요.</p>';
     openSheet('쿠폰함',
-      '<p class="sheet-lead">원하는 선생님을 골라 처음 결제할 때 무료 평가 쿠폰이 적용돼요. 무료 평가는 휴대폰 번호 기준 1회예요.</p>'
-      + `<p class="menu-head" style="margin:0 4px 8px">무료 평가 쿠폰</p>${evalCard}`
+      '<p class="sheet-lead">신규 가입 시 무료 평가 쿠폰이 적용돼요. 무료 평가는 휴대폰 번호 기준 1회예요.</p>'
+      + `<p class="menu-head" style="margin:0 4px 8px">신규 가입 무료 평가 쿠폰</p>${evalCard}`
       + `<p class="menu-head" style="margin:18px 4px 8px">보유 쿠폰 ${list.filter((c) => !c.used).length}장</p>${cards}`
       + '<p class="menu-head" style="margin:18px 4px 8px">할인 쿠폰 코드 등록</p>'
       + '<div class="field" id="fCoupon"><label for="couponCode">쿠폰 코드</label><input id="couponCode" type="text" maxlength="20" autocomplete="off" placeholder="쿠폰 코드 입력" value=""><p class="err">코드를 확인해 주세요</p></div>'
@@ -13085,8 +13085,8 @@ const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어야 하�
    · v245 — 최하단 상담·지원 링크 줄 제거: 상담은 상단 헤더 상담 아이콘·＋ 시트·마이,
      선생님 지원은 찾기 모집 링크·마이에 이미 있다. 홈은 시트(신뢰 칩) → (비로그인) 로그인 스트립에서 깔끔하게 끝난다
    · v246 — CTA 상태별 규칙(뮤즈 id 911) 반영:
-     · S0(모집 중): 주 버튼 "오픈 알림 받기"(합류 소식 시트) · 보조 버튼 "먼저 상담하기"(상담팀 방+폼) · 배지 "선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요"
-     · 예약이 열리면(S1+): 주 버튼 "선생님 고르고 시작하기"(찾기) · 배지 "처음 결제할 때 무료 평가 쿠폰이 적용돼요"
+     · S0(모집 중): 주 버튼 "오픈 알림 받기"(합류 소식 시트) · 보조 버튼 "먼저 상담하기"(상담팀 방+폼) · 배지 "선생님이 합류하면 신규 가입 시 무료 평가 쿠폰이 적용돼요"
+     · 예약이 열리면(S1+): 주 버튼 "선생님 고르고 시작하기"(찾기) · 배지 "신규 가입 시 무료 평가 쿠폰이 적용돼요"
    · v247 — 대표님 직접 확정(2026-12-31 10:49): 홈 분야 칩 줄 제거 + 버튼 단순화
      · 분야 선택 경험은 찾기('#/find')로 승격 — 홈 시트의 질문 문구·분야 칩 줄은 걷어내고 군더더기 0
      · 주 파란 버튼 하나만 "예약하기 →"(S0·S1·S2 공통 → #/find) · '오픈 알림 받기'·'먼저 상담하기' 보조 버튼 제거
@@ -13185,7 +13185,7 @@ function html(ctx) {
     </div>
     <div class="hero244-copy">
       <h1 class="hero244-h1">우리 집으로 오는<br><span>1:1 재활</span></h1>
-      <p class="coupon-chip224 hero244-coupon" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 무료 평가 쿠폰</span></p>
+      <p class="coupon-chip224 hero244-coupon" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>신규 가입 무료 평가 쿠폰</span></p>
     </div>
   </section>
 
@@ -13376,7 +13376,7 @@ function card(p, ctx) {
   const intro = partnerIntroLine223(p);
   const tags = (p.tags || []).slice(0, 3);
   const fieldLine = `${p.license || ''}·${condLabelOf(p.field) || p.fieldLabel || ''}`;
-  const couponTxt = example ? '처음 결제할 때 무료 평가 쿠폰 적용 예정' : '처음 결제할 때 무료 평가 쿠폰 포함';
+  const couponTxt = example ? '신규 가입 시 무료 평가 쿠폰 적용 예정' : '신규 가입 시 무료 평가 쿠폰 포함';
   const mono = monogramOf(p) === 'OT' ? ' m225--ot' : '';
   /* v231 — 예시 카드: '합류 후 ○·○·○요일 방문 예정' 행(하트·없는 기능 금지)
      v239 — 카드 안 반복 '합류 소식 받기' 버튼 제거: 소식 받기는 찾기 상단 안내 카드의 대표 버튼 1곳으로 단일화(카드는 상세 보기만) */
@@ -13938,12 +13938,12 @@ function html(ctx, id) {
   ${availBox}
 
   <div class="pad">
-    <!-- v233 — 혜택과 비용: 공개 가격 3값 + 첫 결제 쿠폰 + 상담 진입 (영수증형 목록) -->
+    <!-- v233 — 혜택과 비용: 공개 가격 3값 + 신규 가입 쿠폰 + 상담 진입 (영수증형 목록) -->
     <section class="sec detail-benefits233" id="detailBenefits233" aria-label="혜택과 비용">
       <div class="sec-head"><h3>혜택과 비용</h3></div>
       <p class="detail-coupon222" id="detailCoupon222">${icon('ticket', { size: 16, stroke: 2 })}<span><b>${FREE_EVAL_SENTENCE}</b>${bookable ? '' : ' 예약·결제가 열리면 적용돼요.'}</span></p>
       <div class="stat-line214" id="detailStatLine225">
-        <span><b>쿠폰</b> 첫 방문 무료 평가 40분</span>
+        <span><b>쿠폰</b> 신규 가입 무료 평가 40분</span>
         <span><b>${won(BRAND.price)}원</b> 방문 재활 1회 60분</span>
         <span><b>${won(BRAND.pack10)}원</b> 10회 이용권</span>
       </div>
@@ -13996,7 +13996,7 @@ function html(ctx, id) {
         ${row('방문 지역', bookable ? `${DETAIL_REGION} 바로 예약` : DETAIL_REGION)}
         ${row('가능한 요일', example ? '상담 시 확인' : `${daysLabel(p.days)}요일`)}
         ${row('가장 빠른 일정', bookable ? '예약 화면에서 날짜 선택' : (example ? '선생님 합류 후 안내' : '예약 오픈 후 안내'))}
-        ${row('무료 평가 쿠폰', '처음 결제할 때 적용 · 휴대폰 번호 기준 1회')}
+        ${row('신규 가입 쿠폰', '무료 평가 40분 · 신규 가입 시 적용 · 휴대폰 번호 기준 1회')}
         ${bookable ? `${row('방문 재활', `60분 · ${won(BRAND.price)}원`)}
         ${row('10회 이용권', `${won(BRAND.pack10)}원 · 완주·결제 확정 7일 뒤 ${won(BRAND.reward)}P 적립`)}
         ${row('포인트', '이용권 결제에 최대 30% 사용 · 적립 후 12개월 유효')}` : ''}
@@ -14051,7 +14051,7 @@ function mount(el, ctx, id) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
     <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon('chat', { size: 20, stroke: 2 })}</button>
-    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
+    <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>신규 가입 시 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
     const sub = example ? '선생님 합류 후 예약할 수 있어요' : '보험 가입 후 예약할 수 있어요';
@@ -14305,7 +14305,7 @@ function sumRowsHTML(plan, coupon) {
     <div class="sum-row"><span class="rk">${plan.name}</span><b class="rv">${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>
     ${plan.id === 'pack' ? `<div class="sum-row"><span class="rk">10회 완주 포인트 <small>결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b class="rv is-point">+${won(BRAND.reward)}P</b></div>` : ''}
     ${plan.isPass ? '<div class="sum-row"><span class="rk">이용권 차감</span><b class="rv is-point">1회</b></div>' : ''}
-    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">무료 평가 쿠폰 <small>첫 방문 무료 평가 40분 · 휴대폰 번호 기준 1회</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
+    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">신규 가입 무료 평가 쿠폰 <small>첫 방문 무료 평가 40분 · 휴대폰 번호 기준 1회</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
     ${cp ? `<div class="sum-row"><span class="rk">${cpTitle} 할인 <small>상담팀 확인 후 카드 취소·환불</small></span><b class="rv is-point">-${won(cpAmt)}원</b></div>` : ''}
     <div class="sum-row total"><span class="rk">${plan.price === 0 ? '결제 금액' : '카드 결제 금액'}</span><b class="rv">${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>
     ${cp ? `<div class="sum-row" data-final-pay><span class="rk">쿠폰 반영 최종 부담</span><b class="rv">${won(finalPay)}원</b></div>` : ''}
@@ -16256,10 +16256,10 @@ function scheduleHtml(ctx) {
       <button class="btn line" type="button" data-act="msync" style="margin-top:8px;width:100%">예약 상태 새로고침</button>
     </div>`;
   })() : '';
-  /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '첫 결제 시 40분 무료 평가 쿠폰' 정합 */
+  /* v226 — 관리 일정 빈 상태: 달력 카드와 폭·토큰 동일(.card) · '신규 가입 시 40분 무료 평가 쿠폰' 정합 */
   const supplySt = supplyState();
   const emptyCard = !next ? `<div class="next-card empty-card226" id="manageEmptyCard">
-      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '무료 평가 쿠폰'}</p>
+      <p class="eyebrow">${supplySt === SUPPLY_STATE.S1 ? '예약 준비 중' : '신규 가입 무료 평가 쿠폰'}</p>
       ${supplySt === SUPPLY_STATE.S0
     ? `<h3>아직 방문 일정이 없어요</h3>
       <p>${FREE_EVAL_SENTENCE} 선생님이 합류하면 첫 방문 평가 40분으로 진행돼요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
@@ -16521,7 +16521,7 @@ function guestManagePane203(ctx, seg) {
           </div>
         </div>
         <section class="manage-eval242" id="manageEvalCard242" aria-label="무료 평가 쿠폰 안내">
-          <p class="eyebrow">무료 평가 쿠폰</p>
+          <p class="eyebrow">신규 가입 무료 평가 쿠폰</p>
           <h3>처음이라면 무료 평가부터 시작해요</h3>
           <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요. 평가 결과를 보고 계속할지 결정하시면 돼요.</p>
         </section>${guide}
@@ -16864,8 +16864,8 @@ function roleSwitch239Html() {
   return `<section class="my-role239 my-role239--set" id="myRoleSwitch239" aria-label="모드 전환">
     <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
       <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=252#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=252#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=253#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=253#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
     </div>
   </section>`;
 }
@@ -16925,11 +16925,11 @@ function html(ctx) {
      선생님 '선생님 업무'(선생님 홈으로) / 관리자 '운영'(운영 콘솔로). 관리자 모드 전환은 설정(톱니) 화면으로 옮겼다. */
   const mentorTitle = u.admin ? '운영' : (u.teacher ? '선생님 업무' : '선생님이신가요?');
   const mentorRows = [];
-  if (u.admin) mentorRows.push(`<a href="ops.html?v=252#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
-  if (u.teacher) mentorRows.push(`<a href="ops.html?v=252#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.admin) mentorRows.push(`<a href="ops.html?v=253#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.teacher) mentorRows.push(`<a href="ops.html?v=253#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   if (!u.admin && !u.teacher) {
     mentorRows.push(`<button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`);
-    mentorRows.push(`<a href="ops.html?v=252" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+    mentorRows.push(`<a href="ops.html?v=253" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   }
   const profile = u.loggedIn
     ? `<div class="profile">
@@ -16965,7 +16965,7 @@ function html(ctx) {
   const myIsS0 = supplyState() === SUPPLY_STATE.S0;
   const guestEvalCard = !u.loggedIn ? `
   <section class="my-eval242 ff240-band" id="myEvalCoupon242" aria-label="무료 평가 쿠폰 안내">
-    <p class="eyebrow">무료 평가 쿠폰</p>
+    <p class="eyebrow">신규 가입 무료 평가 쿠폰</p>
     <h3>${myIsS0 ? '선생님이 합류하면 무료 평가로 시작해요' : '무료로 첫 평가부터 시작해 보세요'}</h3>
     <p>${FREE_EVAL_SENTENCE} 휴대폰 번호 기준 1회예요.</p>
     <button class="btn soft" type="button" data-act="findStart242" id="myEvalFind242">${myIsS0 ? '선생님 목록 보기' : '선생님 고르고 시작하기'}</button>
@@ -18927,8 +18927,8 @@ window.__ttokttok = {
   payIsLive: pay.payIsLive,
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
-  opsUrl: 'ops.html?v=252',
-  version: 'v252',
+  opsUrl: 'ops.html?v=253',
+  version: 'v253',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

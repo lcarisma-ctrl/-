@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v252 — 운영 콘솔 앱 셸: 탭바 · 해시 라우팅 · 시트 · 이벤트 · 부팅
+   똑똑쌤 v253 — 운영 콘솔 앱 셸: 탭바 · 해시 라우팅 · 시트 · 이벤트 · 부팅
    · 5탭 캡슐 바: 오늘 · 배정 · 상담 · 정산 · 더보기
    · 해시: #screen=admin[&tab=pay][&sub=ledger] · #screen=tp-home
    ========================================================================== */
@@ -44,6 +44,8 @@
     if (!app || !screen || !tabbar) return;
 
     if (st.route === 'tp-home') {
+      /* v253 — 선생님 페이지 5탭(오늘·일정·환자·정산·내 정보) · 미인증이면 선생님 OTP 게이트 */
+      if (OPS.tpRender) { OPS.tpRender(); return; }
       app.setAttribute('data-screen', 'teacher');
       app.classList.add('no-tabbar');
       tabbar.classList.remove('on'); tabbar.innerHTML = '';
@@ -91,7 +93,7 @@
   }
   OPS.syncFromHash = function () {
     var q = parseHash(), st = OPS.state;
-    if (q.screen === 'tp-home') { st.route = 'tp-home'; return; }
+    if (q.screen === 'tp-home') { st.route = 'tp-home'; if (OPS.tp && q.tab && OPS.TP_TABS && OPS.TP_TABS.indexOf(q.tab) >= 0) OPS.tp.tab = q.tab; return; }
     st.route = 'admin';
     if (q.tab && TABS.indexOf(q.tab) >= 0) st.tab = q.tab;
     if (q.sub && OPS.SUBS.indexOf(q.sub) >= 0) {
@@ -102,7 +104,7 @@
   function writeHash() {
     var st = OPS.state;
     var h;
-    if (st.route === 'tp-home') h = '#screen=tp-home';
+    if (st.route === 'tp-home') h = '#screen=tp-home' + (OPS.tp && OPS.tp.tab && OPS.tp.tab !== 'today' ? '&tab=' + OPS.tp.tab : '');
     else {
       h = '#screen=admin';
       if (st.tab !== 'today' || st.sub) h += '&tab=' + st.tab;
@@ -114,9 +116,11 @@
     }
   }
 
+  OPS.writeHashFor = function () { writeHash(); };
   OPS.loadForView = function () {
     var st = OPS.state;
-    if (!OPS.isAdmin() || st.route === 'tp-home') return;
+    if (st.route === 'tp-home') { if (OPS.tpEnter) OPS.tpEnter(); return; }
+    if (!OPS.isAdmin()) return;
     OPS.loadIntake(false);
     OPS.loadOrders(false);
     if (st.tab === 'more' || st.sub) { OPS.loadReviews(false); OPS.loadTeachers(false); OPS.loadStaff(false); }
@@ -167,6 +171,7 @@
     };
   }
   function modelFor(type, id) {
+    if (type && type.indexOf('tp-') === 0 && OPS.tpSheetModel) return OPS.tpSheetModel(type, id);
     if (type === 'intake') return OPS.intakeSheetModel(id);
     if (type === 'order') return OPS.orderSheetModel(id);
     if (type === 'cancel') return OPS.cancelSheetModel(id);
@@ -196,6 +201,7 @@
   }
   function bindSheetInputs() {
     var type = OPS.state.sheet.type;
+    if (type && type.indexOf('tp-') === 0 && OPS.tpBindSheet) { OPS.tpBindSheet(type); return; }
     if (type === 'cancel') {
       var ta = D.getElementById('opsCancelReason');
       if (ta) {
@@ -290,6 +296,9 @@
     /* 시트 닫기 */
     if (t.closest('#opsSheetClose') || (t.id === 'opsSheetDim')) { e.preventDefault(); OPS.closeSheet(); return; }
     if (t.closest('#opsSheet') && t.classList && t.classList.contains('sheet-dim')) { e.preventDefault(); OPS.closeSheet(); return; }
+
+    /* v253 — 선생님 페이지 클릭 위임(탭·달력·시트·동작) */
+    if (OPS.tpClick && OPS.tpClick(e, t)) return;
 
     var tabEl = t.closest('[data-tab]');
     if (tabEl && tabEl.classList.contains('tab')) { e.preventDefault(); OPS.setTab(tabEl.getAttribute('data-tab')); return; }
@@ -392,7 +401,7 @@
     if (act === 'teacher-back') {
       e.preventDefault();
       if (OPS.isAdmin()) { W.location.hash = '#screen=admin&tab=more'; }
-      else W.location.href = 'index.html?v=252';
+      else W.location.href = 'index.html?v=253';
       return;
     }
   }
@@ -401,7 +410,7 @@
   OPS.boot = function () {
     OPS.syncFromHash();
     var st = OPS.state;
-    if (st.route === 'tp-home') { OPS.render(); return; }
+    if (st.route === 'tp-home') { OPS.render(); if (OPS.tpEnter) OPS.tpEnter(); return; }
     if (!OPS.isAdmin()) { OPS.render(); return; }
     OPS.render();
     OPS.loadIntake(false);
@@ -426,6 +435,8 @@
       if (OPS.state.route === 'admin' && OPS.isAdmin()) {
         OPS.loadForView();
         if (OPS.state.sub) OPS.loadForSub(OPS.state.sub);
+      } else if (OPS.state.route === 'tp-home' && OPS.tpEnter) {
+        OPS.tpEnter();
       }
     }
   });

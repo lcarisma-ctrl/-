@@ -156,7 +156,7 @@ function sumRowsHTML(plan, coupon) {
     <div class="sum-row"><span class="rk">${plan.name}</span><b class="rv">${plan.price === 0 ? '무료' : `${won(plan.price)}원`}</b></div>
     ${plan.id === 'pack' ? `<div class="sum-row"><span class="rk">10회 완주 포인트 <small>결제 확정 7일 뒤 · 최대 30% 사용 · 12개월 유효</small></span><b class="rv is-point">+${won(BRAND.reward)}P</b></div>` : ''}
     ${plan.isPass ? '<div class="sum-row"><span class="rk">이용권 차감</span><b class="rv is-point">1회</b></div>' : ''}
-    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">무료 평가 쿠폰 <small>첫 방문 무료 평가 40분 · 휴대폰 번호 기준 1회</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
+    ${plan.price > 0 && !plan.isPass ? '<div class="sum-row"><span class="rk">신규 가입 무료 평가 쿠폰 <small>첫 방문 무료 평가 40분 · 휴대폰 번호 기준 1회</small></span><b class="rv is-point">무료 제공</b></div>' : ''}
     ${cp ? `<div class="sum-row"><span class="rk">${cpTitle} 할인 <small>상담팀 확인 후 카드 취소·환불</small></span><b class="rv is-point">-${won(cpAmt)}원</b></div>` : ''}
     <div class="sum-row total"><span class="rk">${plan.price === 0 ? '결제 금액' : '카드 결제 금액'}</span><b class="rv">${plan.price === 0 ? '0원' : `${won(payNow)}원`}</b></div>
     ${cp ? `<div class="sum-row" data-final-pay><span class="rk">쿠폰 반영 최종 부담</span><b class="rv">${won(finalPay)}원</b></div>` : ''}
