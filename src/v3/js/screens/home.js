@@ -81,17 +81,12 @@ export function html(ctx) {
   /* v244 — 신뢰 칩 3개(면허 · 보험 · 환불): 시트 아래 조용한 한 줄. 합류 인원은 상태 카드가 맡는다 */
   const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
 
-  /* v225 — 게스트 로그인 배너: 한 줄 스트립(시트 아래 · 비로그인 시) */
+  /* v251 — 게스트 로그인 띠(58px 스트립)를 시트 안 13px 한 줄로 흡수한다(디자인 감사 P0-2 · 하단 3단 적층 제거)
+     · 왼쪽 안내 문구(#4E5968) + 오른쪽 '로그인'(#1B64DA 600 · 44px 터치) 한 줄 — 시트(끝) → 8px 갭 → 흰 띠 3단 적층 0 */
   const kg = u.kakaoGuest;
-  const loginBanner = !u.loggedIn ? (kg ? `
-  <div class="login-strip225 ff240-band ff240-strip" id="homeKakaoBanner">
-    <span>${esc(kg.nickname || '카카오')} 님, 카카오 로그인됨 · 번호를 연결하면 예약 기록이 이어져요</span>
-    <button class="btn line sm login-strip-btn225" type="button" data-act="kakaoLink">번호 연결하기</button>
-  </div>` : `
-  <div class="login-strip225 ff240-band ff240-strip" id="homeLoginBanner">
-    <span>상담·예약 기록을 남기려면 로그인이 필요해요</span>
-    <button class="btn line sm login-strip-btn225" type="button" data-act="loginKakao">로그인</button>
-  </div>`) : '';
+  const loginLine = !u.loggedIn ? (kg
+    ? `<p class="sheet-login251" id="homeLoginLine251"><span>${esc(kg.nickname || '카카오')} 님, 번호를 연결하면 예약 기록이 이어져요</span><button type="button" data-act="kakaoLink">번호 연결</button></p>`
+    : `<p class="sheet-login251" id="homeLoginLine251"><span>상담·예약 기록을 남기려면</span><button type="button" data-act="loginKakao">로그인</button></p>`) : '';
 
   /* v189 — 지역 칩: '전체' 대신 고객이 실제로 예약·상담하는 두 지역을 그대로 적는다 */
   const pillLabel = ctx.region(ctx.state.homeRegion).id === 'all' ? '일산동구·파주' : ctx.region(ctx.state.homeRegion).short;
@@ -119,7 +114,7 @@ export function html(ctx) {
     </div>
     <div class="hero244-copy">
       <h1 class="hero244-h1">우리 집으로 오는<br><span>1:1 재활</span></h1>
-      <p class="coupon-chip224 hero244-coupon${isS0 ? ' is-long246' : ''}" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>${isS0 ? '선생님이 합류하면 처음 결제할 때 무료 평가 쿠폰이 적용돼요' : '처음 결제할 때 무료 평가 쿠폰이 적용돼요'}</span></p>
+      <p class="coupon-chip224 hero244-coupon" id="homeCouponChip224">${icon('ticket', { size: 15, stroke: 2 })}<span>첫 결제 시 무료 평가 쿠폰</span></p>
     </div>
   </section>
 
@@ -129,6 +124,7 @@ export function html(ctx) {
     <button class="btn hero244-main" id="homePick244" type="button" data-act="pick">예약하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
     ${statusCard}
     <div class="trust-line214 trust-line244" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
+    ${loginLine}
   </section>
 
   ${hasNext ? `<button class="next-card ff240-band ff240-next" type="button" data-act="manage">
@@ -136,9 +132,7 @@ export function html(ctx) {
     <h3>${esc(ctx.dateLabelIso(r.dateIso))} ${esc(r.time)}<br>${esc(ctx.teacherSubject(nextP))} 방문해요</h3>
     <p style="margin-bottom:6px">${esc(nextPlan)} · ${esc(r.addr || '')}</p>
     <span class="status-pill status-pill--${r.status === 'confirmed' ? 'confirmed' : 'requested'}"><i></i>${r.status === 'confirmed' ? '예약 확정' : '예약 요청 · 선생님 확인 대기'}</span>
-  </button>` : ''}
-
-  ${loginBanner}`;
+  </button>` : ''}`;
 }
 
 export function mount(el, ctx) {

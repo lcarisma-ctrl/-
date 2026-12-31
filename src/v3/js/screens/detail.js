@@ -204,7 +204,6 @@ export function mount(el, ctx, id) {
   const example = isExamplePartner(p) || (!isPartnerApproved(p) && !isPartnerBookable(p));
   const bookable = isPartnerBookable(p);
   const fav0 = bookable && ctx.state.favs.has(p.id);
-  const chatOpen = ctx.chatOpen();
 
   /* v225 — 하단 고정 CTA 3상태
      · v247 — 대표님 지시(2026-12-31 10:49) "예약하기로 통일": 버튼 이름은 모든 상태에서 '예약하기'
@@ -215,7 +214,7 @@ export function mount(el, ctx, id) {
   if (bookable) {
     fixedHtml = `<div class="cta-bar detail-bar209"><div class="detail-cta">
     <button class="heartbtn" type="button" data-act="fav" aria-pressed="${fav0}" aria-label="${fav0 ? '찜 해제' : '찜하기'}">${icon(fav0 ? 'heart-fill' : 'heart', { size: 23, stroke: 2 })}</button>
-    <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon(chatOpen ? 'chat' : 'lock', { size: 20, stroke: 2 })}</button>
+    <button class="btn line" type="button" data-act="chat" aria-label="선생님 상담">${icon('chat', { size: 20, stroke: 2 })}</button>
     <button class="btn start-btn222" type="button" data-act="book"><span>이 선생님으로 예약하기</span><small>처음 결제할 때 무료 평가 쿠폰이 적용돼요</small></button>
   </div></div>`;
   } else {
