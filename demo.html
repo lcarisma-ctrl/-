@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F2F4F6">
-  <!-- v255 — CSP 베이스라인: 인라인 스크립트·스타일, 국내 중계 서버(49-247-132-133.sslip.io)만 허용 -->
+  <!-- v256 — CSP 베이스라인: 인라인 스크립트·스타일, 국내 중계 서버(49-247-132-133.sslip.io)만 허용 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="똑똑쌤 운영 콘솔 · 선생님 v255 — 오늘 · 배정 · 상담 · 정산 · 더보기 · 선생님 오늘·일정·환자·정산·내 정보">
-  <meta name="app-version" content="v255">
+  <meta name="description" content="똑똑쌤 운영 콘솔 · 선생님 v256 — 오늘 · 배정 · 상담 · 정산 · 더보기 · 선생님 오늘·일정·환자·정산·내 정보">
+  <meta name="app-version" content="v256">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤 운영">
@@ -1317,7 +1317,7 @@ body { color: var(--ink); }
   </div>
 
   <script>/* ==========================================================================
-   똑똑쌤 v255 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
+   똑똑쌤 v256 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
    · 세션 키(환자 앱과 같은 출처에서 공유): ttokttok_auth_session_v1 · ttokttok_signup_v1 · ttokttok_admin_session_v1
    · 중계 서버(relay v2.12): https://49-247-132-133.sslip.io
    · 관리자 인증: X-Admin-Token (OTP 응답의 admin_token · /api/otp/send · /api/otp/verify)
@@ -1336,7 +1336,7 @@ body { color: var(--ink); }
     audit: 'ttokttok_ops_audit_v253'
   };
   var TRUST_SEC = 30 * 24 * 3600;
-  var VERSION = 'v255';
+  var VERSION = 'v256';
 
   var OPS = W.OPS = {
     version: VERSION,
@@ -2136,7 +2136,7 @@ body { color: var(--ink); }
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="opsGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=255">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=256">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
 
     return '<section class="op-gate" aria-labelledby="opsGateTitle">'
       + brand + head + note + err + body + links
@@ -3264,7 +3264,7 @@ body { color: var(--ink); }
     html += '<section class="op-sec" aria-label="바로 가기">'
       + secLabel('바로 가기')
       + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=255"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=256"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<a class="op-menu-row" href="#screen=tp-home"><span class="mic is-green" aria-hidden="true">' + icon('user', { size: 19 }) + '</span><span class="m-txt"><b>선생님 화면 보기</b><span>선생님 페이지 · 오늘·일정·환자·정산</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row is-danger" type="button" data-act="logout"><span class="mic is-gray" aria-hidden="true">' + icon('logout', { size: 19 }) + '</span><span class="m-txt"><b>로그아웃</b><span>환자 앱과 같은 로그인 세션을 함께 지워요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -3752,7 +3752,7 @@ body { color: var(--ink); }
     if (logs.length) html += '<div class="op-pad" style="margin-top:10px"><button class="btn line" type="button" data-act="audit-clear" style="min-height:46px;border-radius:14px;font-weight:700">이 기기의 감사 로그 비우기</button></div>';
     html += '</section>';
     html += '<section class="op-sec">' + secLabel('환자 앱 점검') + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=255"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=256"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '</div></section>';
     return html;
   }
@@ -3764,7 +3764,7 @@ body { color: var(--ink); }
     var html = subBar('설정 · 역할 전환', '환자 앱과 같은 로그인 세션을 써요(ttokttok_auth_session_v1 · ttokttok_admin_session_v1)');
     html += '<section class="op-sec">' + secLabel('역할 전환')
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=255">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=256">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<a role="tab" aria-selected="false" href="#screen=tp-home">' + icon('file-check', { size: 18 }) + '<span>선생님</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('shield', { size: 18 }) + '<span>운영</span></button>'
       + '</div>'
@@ -3827,7 +3827,7 @@ body { color: var(--ink); }
 
 ;
 /* ==========================================================================
-   똑똑쌤 v253→v255 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
+   똑똑쌤 v253→v256 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
    · 390px 모바일 전용 풀프레임 · 운영 콘솔과 같은 v3 토큰·컴포넌트 재사용
    · 하단 캡슐 5탭: 오늘 · 일정 · 환자 · 정산 · 내 정보
    · 인증: 환자 앱과 같은 세션(ttokttok_auth_session_v1 · ttokttok_signup_v1) —
@@ -4477,12 +4477,12 @@ body { color: var(--ink); }
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="tpGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=255">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=256">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
     return '<section class="op-gate tp-gate" aria-labelledby="tpGateTitle">'
       + brand + head + note + err + body + links
       + '<div class="op-gate-foot">'
       + (demo ? '<p><b>시연용 미리보기</b> · 실제 문자 인증과 서버 전송을 하지 않아요.</p>'
-        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=255#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
+        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=256#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
       + '</div></section>';
   }
   OPS.tpGateHtml = tpGateHtml;
@@ -4761,7 +4761,7 @@ body { color: var(--ink); }
 
     /* 바로 가기 */
     html += '<section class="op-sec" aria-label="바로 가기"><div class="tp-links">'
-      + '<a class="tp-link" href="index.html?v=255">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
+      + '<a class="tp-link" href="index.html?v=256">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
       + '<a class="tp-link" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영 콘솔</span></a>'
       + '</div></section>';
     return html;
@@ -5038,7 +5038,7 @@ body { color: var(--ink); }
       + '</div></section>';
 
     html += '<section class="op-sec" aria-label="선생님 메뉴"><div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=255#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=256#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row" type="button" data-tp-open="guide"><span class="mic" aria-hidden="true">' + icon('info', { size: 19 }) + '</span><span class="m-txt"><b>공지 · 이용안내</b><span>방문 · 정산 · 보험 · 심사 안내</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '<button class="op-menu-row" type="button" data-tp-open="settings"><span class="mic is-gray" aria-hidden="true">' + icon('gear', { size: 19 }) + '</span><span class="m-txt"><b>설정</b><span>기기 저장 초기화 · 앱 정보</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -5046,7 +5046,7 @@ body { color: var(--ink); }
     html += '<section class="op-sec" aria-label="역할 전환">'
       + '<div class="op-sec-label"><span>역할 전환</span></div>'
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=255">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=256">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('file-check', { size: 18 }) + '<span>선생님</span></button>'
       + '<a role="tab" aria-selected="false" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영</span></a>'
       + '</div></section>';
@@ -5065,8 +5065,8 @@ body { color: var(--ink); }
       + '<div class="e-ic">' + icon('user', { size: 24 }) + '</div>'
       + '<b>이 번호는 선생님으로 등록되어 있지 않아요</b>'
       + '<p>선생님 지원서를 먼저 접수하면 운영팀이 면허·경력을 심사한 뒤 승인해 드려요.</p>'
-      + '<a class="btn" href="index.html?v=255#/apply">선생님 지원서 쓰기</a>'
-      + '<a class="btn line" href="index.html?v=255">환자 앱으로 가기</a>'
+      + '<a class="btn" href="index.html?v=256#/apply">선생님 지원서 쓰기</a>'
+      + '<a class="btn line" href="index.html?v=256">환자 앱으로 가기</a>'
       + '<button class="btn soft" type="button" data-tp-act="logout">다른 번호로 로그인</button>'
       + '</div></section>';
   }
@@ -5269,7 +5269,7 @@ body { color: var(--ink); }
 
 ;
 /* ==========================================================================
-   똑똑쌤 v255 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
+   똑똑쌤 v256 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
    · 환자 상세 시트: 환자 정보 · 방문 일지 보기/2분 일지 작성 · 평가 눈금 슬라이더 · 고정 스케줄 · 1:1 메시지
    · 저장은 실제 relay API(POST /api/records · POST /api/chat/messages)로만 한다 — 성공 응답을 받았을 때만 반영
    · 고정/정기 스케줄은 서버 API가 없어 이 기기에만 저장한다(정직 안내)
@@ -6447,7 +6447,7 @@ body { color: var(--ink); }
     if (act === 'teacher-back') {
       e.preventDefault();
       if (OPS.isAdmin()) { W.location.hash = '#screen=admin&tab=more'; }
-      else W.location.href = 'index.html?v=255';
+      else W.location.href = 'index.html?v=256';
       return;
     }
   }
