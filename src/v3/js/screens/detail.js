@@ -25,6 +25,69 @@ function fitItemsOf(p) {
   return FIT_BY_FIELD[f] || FIT_BY_FIELD[p.fieldLabel] || ['집에서 1:1 재활 운동을 받고 싶어요', '병원·센터에서 배운 운동을 집에서 이어가고 싶어요'];
 }
 
+/* v254 — 승인 선생님 확장 프로필(relay v2.14 /api/teachers/approved):
+   핵심 경력 · 주요 교육/이수 · 보유 특허. 값이 비면 섹션 자체를 그리지 않는다(빈 상자·가짜 채움 0).
+   · 특허명은 등록번호로 확인된 정확한 명칭만 붙인다 — 모르는 번호는 서버 문구(등록특허 제…호)만 그대로 보여준다.
+   · 이름은 서버가 publicNameConsent 를 반영해 내려준 값(name)을 그대로 쓴다. */
+const PATENT_TITLE_BY_NO = {
+  '10-2490501': '장애인 재활 지원 시스템 및 그 운용 방법',
+};
+function patentOf(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  let title = '';
+  Object.keys(PATENT_TITLE_BY_NO).forEach((no) => { if (!title && s.indexOf(no) >= 0) title = PATENT_TITLE_BY_NO[no]; });
+  return { raw: s, title };
+}
+/* v254 — 경력 표기: careerYears(숫자) 우선, 없으면 서버 경력 문구('20년' 등)를 '경력 20년'으로 맞춘다. */
+function careerLabelOf(p) {
+  if (!p) return '';
+  const n = Number(p.careerYears);
+  if (Number.isFinite(n) && n > 0) return `경력 ${Math.round(n)}년`;
+  const c = String(p.career || '').trim();
+  if (!c) return '';
+  return `경력 ${/^\d+$/.test(c) ? `${c}년` : c}`;
+}
+function extendedProfileHtml(p, show) {
+  if (!show || !p) return '';
+  const highlights = Array.isArray(p.careerHighlights) ? p.careerHighlights : [];
+  const education = Array.isArray(p.education) ? p.education : [];
+  const pat = patentOf(p.patent);
+  let out = '';
+  if (highlights.length) {
+    out += `
+    <!-- v254 — 핵심 경력(승인 선생님 확장 프로필 · 빈 값이면 섹션 숨김) -->
+    <section class="sec v254-sec" id="detailCareerSec254" aria-labelledby="detailCareerH254">
+      <div class="sec-head"><h3 id="detailCareerH254">핵심 경력</h3><span class="v254-count">${highlights.length}개</span></div>
+      <ul class="v254-list" id="detailCareerList254">
+        ${highlights.map((t) => `<li class="v254-row"><span class="v254-ic" aria-hidden="true">${icon('badge-check', { size: 15 })}</span><span class="v254-t">${esc(t)}</span></li>`).join('')}
+      </ul>
+    </section>`;
+  }
+  if (education.length) {
+    out += `
+    <!-- v254 — 주요 교육/이수 -->
+    <section class="sec v254-sec" id="detailEduSec254" aria-labelledby="detailEduH254">
+      <div class="sec-head"><h3 id="detailEduH254">주요 교육 · 이수</h3><span class="v254-count">${education.length}개</span></div>
+      <ul class="v254-list" id="detailEduList254">
+        ${education.map((t) => `<li class="v254-row"><span class="v254-ic is-edu" aria-hidden="true">${icon('check', { size: 14 })}</span><span class="v254-t">${esc(t)}</span></li>`).join('')}
+      </ul>
+    </section>`;
+  }
+  if (pat) {
+    out += `
+    <!-- v254 — 보유 특허 -->
+    <section class="sec v254-sec" id="detailPatentSec254" aria-labelledby="detailPatentH254">
+      <div class="sec-head"><h3 id="detailPatentH254">보유 특허</h3></div>
+      <div class="v254-patent" id="detailPatentCard254">
+        <span class="v254-patent-ic" aria-hidden="true">${icon('verified', { size: 22 })}</span>
+        <div class="v254-patent-txt">${pat.title ? `<b class="v254-patent-name">「${esc(pat.title)}」</b>` : ''}<span class="v254-patent-no">${esc(pat.raw)}</span></div>
+      </div>
+    </section>`;
+  }
+  return out;
+}
+
 /* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`;
@@ -54,7 +117,7 @@ export function html(ctx, id) {
   const verifyCareer = careerOk ? '경력 확인 완료' : '경력 확인 후 공개';
   const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
 
-  const headMeta = `${p.license} · ${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
+  const headMeta = `${p.license} · ${(example ? '' : (careerLabelOf(p) ? careerLabelOf(p) + ' · ' : ''))}${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
   const fitItems = fitItemsOf(p);
 
   /* 가용 박스 — '지금 할 수 있어요' 양성 우선 · 아직 안 되는 것은 '예약·결제' 시점형으로만 */
@@ -142,6 +205,8 @@ export function html(ctx, id) {
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>`}
+
+    ${extendedProfileHtml(p, !example)}
 
     <div class="sec">
       <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>

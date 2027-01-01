@@ -98,7 +98,7 @@
     html += '<section class="op-sec" aria-label="바로 가기">'
       + secLabel('바로 가기')
       + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=253"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=254"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<a class="op-menu-row" href="#screen=tp-home"><span class="mic is-green" aria-hidden="true">' + icon('user', { size: 19 }) + '</span><span class="m-txt"><b>선생님 화면 보기</b><span>선생님 페이지 · 오늘·일정·환자·정산</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row is-danger" type="button" data-act="logout"><span class="mic is-gray" aria-hidden="true">' + icon('logout', { size: 19 }) + '</span><span class="m-txt"><b>로그아웃</b><span>환자 앱과 같은 로그인 세션을 함께 지워요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -586,7 +586,7 @@
     if (logs.length) html += '<div class="op-pad" style="margin-top:10px"><button class="btn line" type="button" data-act="audit-clear" style="min-height:46px;border-radius:14px;font-weight:700">이 기기의 감사 로그 비우기</button></div>';
     html += '</section>';
     html += '<section class="op-sec">' + secLabel('환자 앱 점검') + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=253"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=254"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '</div></section>';
     return html;
   }
@@ -598,7 +598,7 @@
     var html = subBar('설정 · 역할 전환', '환자 앱과 같은 로그인 세션을 써요(ttokttok_auth_session_v1 · ttokttok_admin_session_v1)');
     html += '<section class="op-sec">' + secLabel('역할 전환')
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=253">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=254">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<a role="tab" aria-selected="false" href="#screen=tp-home">' + icon('file-check', { size: 18 }) + '<span>선생님</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('shield', { size: 18 }) + '<span>운영</span></button>'
       + '</div>'

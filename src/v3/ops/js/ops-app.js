@@ -249,6 +249,8 @@
     if (!els.wrap) return;
     els.wrap.setAttribute('aria-hidden', 'false');
     OPS.renderSheet();
+    /* v254 — 새 시트를 열면 본문 스크롤을 맨 위로(이전 시트에서 내려온 위치가 남아 윗부분이 잘리지 않게) */
+    try { var sb0 = D.getElementById('opsSheetBody'); if (sb0) sb0.scrollTop = 0; } catch (e0) {}
     els.wrap.classList.add('on');
     try { requestAnimationFrame(function () { els.wrap.classList.add('show'); }); } catch (e) { els.wrap.classList.add('show'); }
     try {
@@ -401,7 +403,7 @@
     if (act === 'teacher-back') {
       e.preventDefault();
       if (OPS.isAdmin()) { W.location.hash = '#screen=admin&tab=more'; }
-      else W.location.href = 'index.html?v=253';
+      else W.location.href = 'index.html?v=254';
       return;
     }
   }

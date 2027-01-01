@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v253 — 선생님 페이지 v3 전면 재구축 (#screen=tp-home)
+   똑똑쌤 v253→v254 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
    · 390px 모바일 전용 풀프레임 · 운영 콘솔과 같은 v3 토큰·컴포넌트 재사용
    · 하단 캡슐 5탭: 오늘 · 일정 · 환자 · 정산 · 내 정보
    · 인증: 환자 앱과 같은 세션(ttokttok_auth_session_v1 · ttokttok_signup_v1) —
@@ -89,7 +89,7 @@
   }
 
   /* ---------- 기기 저장(일정 결정 · 마감 · 정기 스케줄) ---------- */
-  function defaultLocal() { return { regular: null, decisions: {}, dayStatus: {}, visits: {}, fixed: {}, }; }
+  function defaultLocal() { return { regular: null, decisions: {}, dayStatus: {}, visits: {}, fixed: {}, notifSeen: {} }; }
   OPS.tpLocal = function () {
     var t = OPS.tp;
     if (t.local) return t.local;
@@ -101,6 +101,7 @@
     if (!v.dayStatus || typeof v.dayStatus !== 'object') v.dayStatus = {};
     if (!v.visits || typeof v.visits !== 'object') v.visits = {};
     if (!v.fixed || typeof v.fixed !== 'object') v.fixed = {};
+    if (!v.notifSeen || typeof v.notifSeen !== 'object') v.notifSeen = {};
     t.local = v;
     return v;
   };
@@ -206,6 +207,111 @@
     var items = OPS.tp.bookings.items || [];
     for (var i = 0; i < items.length; i += 1) if (items[i] && items[i].id === id) return items[i];
     return null;
+  };
+
+  /* ---------- v254 · 알림함(실데이터 파생 알림만) ----------
+     서버 푸시·문자·카카오 발송은 아직 연동 전이라, 앱이 실제로 읽은 예약·기록에서 생긴 알림만 모아 보여준다.
+     · 새 방문 요청(아직 수락·거절 전) · 오늘 방문(일지 작성 여부) · 최근 방문 완료(지난 14일) · 저장된 평가 기록
+     · 가짜 알림 0 — 예약·기록 배열이 비면 알림도 0이다(빈 상태 안내).
+     · 읽음 표시(notifSeen)는 이 기기에만 저장한다. */
+  OPS.tpNotifications = function () {
+    var t = OPS.tp;
+    if (!t.bookings.loaded) return [];
+    var items = t.bookings.items || [];
+    var today = OPS.todayKey();
+    var fromDay = addDays(today, -14);
+    var out = [];
+    function atOf(bk) {
+      var d = String(bk.dateIso || '');
+      var tm = String(bk.time || '').slice(0, 5);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return String(bk.receivedAt || '');
+      return d + 'T' + (/^\d{2}:\d{2}$/.test(tm) ? tm : '00:00') + ':00';
+    }
+    function subOf(bk) { return [bk.passName, bk.region].filter(Boolean).join(' · '); }
+    items.forEach(function (bk) {
+      if (!bk || !bk.id) return;
+      var k = OPS.tpStatusKey(bk);
+      var nm = bk.name || '이름 없음';
+      var pkey = OPS.tpPatientKey(bk);
+      var date = String(bk.dateIso || '');
+      var whenTxt = date ? (shortDay(date) + ' ' + (bk.time || '')).trim() : (bk.wishTime || '일정 미정');
+      if (isPendingKey(k)) {
+        out.push({ id: 'req:' + bk.id, kind: 'request', ic: 'mail', tone: 'warn',
+          title: '새 방문 요청 · ' + nm + ' 님',
+          body: [whenTxt, subOf(bk)].filter(Boolean).join(' · '),
+          when: bk.receivedAt ? ('요청 접수 ' + OPS.fmtAtShort(bk.receivedAt)) : whenTxt,
+          at: String(bk.receivedAt || atOf(bk)), date: date, openType: 'patient', openId: pkey });
+        return;
+      }
+      if ((k === 'confirmed' || k === 'assigned') && date === today) {
+        var rec = t.records[bk.id];
+        var hasJournal = !!(rec && rec.loaded && (rec.items || []).some(function (r) { return r && r.kind === 'journal'; }));
+        out.push({ id: 'today:' + bk.id, kind: 'today', ic: 'calendar', tone: 'blue',
+          title: '오늘 방문 · ' + nm + ' 님',
+          body: [subOf(bk), hasJournal ? '일지 작성 완료' : '일지 아직 안 씀'].filter(Boolean).join(' · '),
+          when: ('오늘 ' + String(bk.time || '').trim()).trim(),
+          at: atOf(bk), date: date, openType: hasJournal ? 'journal-view' : 'patient', openId: hasJournal ? bk.id : pkey });
+      }
+      if (k === 'completed' || k === 'done') {
+        var rec2 = t.records[bk.id];
+        var js = (rec2 && rec2.loaded) ? (rec2.items || []).filter(function (r) { return r && r.kind === 'journal'; }) : [];
+        if (date && date >= fromDay) {
+          out.push({ id: 'done:' + bk.id, kind: 'done', ic: 'check-circle', tone: 'green',
+            title: '방문 완료 · ' + nm + ' 님',
+            body: [js.length ? '일지 저장됨' : '일지 없음', subOf(bk)].filter(Boolean).join(' · '),
+            when: whenTxt,
+            at: (js.length && js[js.length - 1].at) ? String(js[js.length - 1].at) : atOf(bk), date: date,
+            openType: js.length ? 'journal-view' : 'patient', openId: js.length ? bk.id : pkey });
+        }
+        if (rec2 && rec2.loaded) {
+          (rec2.items || []).forEach(function (r) {
+            if (!r || r.kind !== 'assessment') return;
+            var sc = r.scores || {};
+            var bits = [['pain', '통증'], ['motion', '움직임'], ['balance', '균형'], ['adl', '일상동작']]
+              .filter(function (s) { return sc[s[0]] != null; })
+              .map(function (s) { return s[1] + ' ' + sc[s[0]] + '/10'; });
+            out.push({ id: 'eval:' + (r.id || (bk.id + ':' + (r.at || ''))), kind: 'eval', ic: 'chart', tone: 'blue',
+              title: '평가 기록 저장 · ' + nm + ' 님', body: bits.join(' · ') || '평가 눈금이 저장됐어요',
+              when: OPS.fmtAtShort(r.at || '') || shortDay(r.date || r.visitDate || date),
+              at: String(r.at || atOf(bk)), date: String(r.date || r.visitDate || date),
+              openType: 'journal-view', openId: bk.id });
+          });
+        }
+      }
+    });
+    out.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')) || String(a.id).localeCompare(String(b.id)); });
+    return out.slice(0, 30);
+  };
+  OPS.tpUnreadCount = function () {
+    var loc = OPS.tpLocal();
+    var seen = loc.notifSeen || {};
+    var n = 0;
+    OPS.tpNotifications().forEach(function (x) { if (!seen[x.id]) n += 1; });
+    return n;
+  };
+  OPS.tpMarkNotify = function (id) {
+    if (!id) return;
+    var loc = OPS.tpLocal();
+    if (!loc.notifSeen || typeof loc.notifSeen !== 'object') loc.notifSeen = {};
+    if (loc.notifSeen[id]) return;
+    loc.notifSeen[id] = true;
+    saveLocal();
+  };
+  OPS.tpReadAllNotify = function () {
+    var loc = OPS.tpLocal();
+    if (!loc.notifSeen || typeof loc.notifSeen !== 'object') loc.notifSeen = {};
+    OPS.tpNotifications().forEach(function (x) { loc.notifSeen[x.id] = true; });
+    saveLocal();
+    OPS.toast('알림을 모두 읽음으로 표시했어요 · 이 기기에 저장');
+    OPS.tpRender();
+    if (OPS.state.sheet.open) { try { OPS.renderSheet(); } catch (e) {} }
+  };
+  OPS.tpLoadPatientRecords = function (patientKey, force) {
+    var p = OPS.tpPatientByKey(patientKey);
+    if (!p) return Promise.resolve([]);
+    var ids = [];
+    (p.bookings || []).forEach(function (bk) { if (bk && bk.id && ids.indexOf(bk.id) < 0) ids.push(bk.id); });
+    return Promise.all(ids.map(function (id) { return OPS.tpLoadRecords(id, !!force); })).then(function () { return ids; });
   };
 
   /* ---------- 세션 · 요청 ---------- */
@@ -537,12 +643,12 @@
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="tpGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=253">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=254">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
     return '<section class="op-gate tp-gate" aria-labelledby="tpGateTitle">'
       + brand + head + note + err + body + links
       + '<div class="op-gate-foot">'
       + (demo ? '<p><b>시연용 미리보기</b> · 실제 문자 인증과 서버 전송을 하지 않아요.</p>'
-        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=253#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
+        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=254#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
       + '</div></section>';
   }
   OPS.tpGateHtml = tpGateHtml;
@@ -679,6 +785,12 @@
   };
 
   /* ---------- 공통 조각 ---------- */
+  function tpBellHtml() {
+    if (!OPS.tp.roleOk) return '';
+    var n = OPS.tpUnreadCount ? OPS.tpUnreadCount() : 0;
+    return '<button class="iconbtn tp-bell" type="button" data-tp-open="notify" aria-label="알림함' + (n ? ' · 새 알림 ' + n + '개' : '') + '">'
+      + icon('bell', { size: 22 }) + (n ? '<span class="tp-bell-dot" aria-hidden="true">' + (n > 9 ? '9+' : n) + '</span>' : '') + '</button>';
+  }
   function tpHead(title, sub, opts) {
     opts = opts || {};
     var refresh = opts.refresh ? '<button class="iconbtn" type="button" data-tp-act="refresh" aria-label="새로고침"' + (opts.loading ? ' aria-busy="true"' : '') + '>' + icon('refresh', { size: 22 }) + '</button>' : '';
@@ -686,7 +798,7 @@
       + '<p class="op-eyebrow">똑똑쌤 선생님</p>'
       + '<h1>' + esc(title) + '</h1>'
       + (sub ? '<p class="op-sub">' + esc(sub) + '</p>' : '')
-      + '</div><div class="op-head-actions">' + refresh + '</div></header>';
+      + '</div><div class="op-head-actions">' + tpBellHtml() + refresh + '</div></header>';
   }
   function tpInitial(name) { var s = String(name || '').replace(/\s+/g, ''); return s ? s.charAt(0) : '선'; }
   function snippet(s, max) {
@@ -815,7 +927,7 @@
 
     /* 바로 가기 */
     html += '<section class="op-sec" aria-label="바로 가기"><div class="tp-links">'
-      + '<a class="tp-link" href="index.html?v=253">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
+      + '<a class="tp-link" href="index.html?v=254">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
       + '<a class="tp-link" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영 콘솔</span></a>'
       + '</div></section>';
     return html;
@@ -1092,7 +1204,7 @@
       + '</div></section>';
 
     html += '<section class="op-sec" aria-label="선생님 메뉴"><div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=253#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=254#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row" type="button" data-tp-open="guide"><span class="mic" aria-hidden="true">' + icon('info', { size: 19 }) + '</span><span class="m-txt"><b>공지 · 이용안내</b><span>방문 · 정산 · 보험 · 심사 안내</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '<button class="op-menu-row" type="button" data-tp-open="settings"><span class="mic is-gray" aria-hidden="true">' + icon('gear', { size: 19 }) + '</span><span class="m-txt"><b>설정</b><span>기기 저장 초기화 · 앱 정보</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -1100,7 +1212,7 @@
     html += '<section class="op-sec" aria-label="역할 전환">'
       + '<div class="op-sec-label"><span>역할 전환</span></div>'
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=253">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=254">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('file-check', { size: 18 }) + '<span>선생님</span></button>'
       + '<a role="tab" aria-selected="false" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영</span></a>'
       + '</div></section>';
@@ -1119,8 +1231,8 @@
       + '<div class="e-ic">' + icon('user', { size: 24 }) + '</div>'
       + '<b>이 번호는 선생님으로 등록되어 있지 않아요</b>'
       + '<p>선생님 지원서를 먼저 접수하면 운영팀이 면허·경력을 심사한 뒤 승인해 드려요.</p>'
-      + '<a class="btn" href="index.html?v=253#/apply">선생님 지원서 쓰기</a>'
-      + '<a class="btn line" href="index.html?v=253">환자 앱으로 가기</a>'
+      + '<a class="btn" href="index.html?v=254#/apply">선생님 지원서 쓰기</a>'
+      + '<a class="btn line" href="index.html?v=254">환자 앱으로 가기</a>'
       + '<button class="btn soft" type="button" data-tp-act="logout">다른 번호로 로그인</button>'
       + '</div></section>';
   }
@@ -1252,6 +1364,15 @@
   /* 시트 열기 — 타입별 선행 불러오기 */
   OPS.tpOpen = function (type, id) {
     var sheetType = 'tp-' + type;
+    if (type === 'notify') {
+      OPS.openSheet('tp-notify', '');
+      return;
+    }
+    if (type === 'report') {
+      OPS.openSheet('tp-report', id || '');
+      if (id) OPS.tpLoadPatientRecords(id, false).then(function () { if (OPS.state.sheet.open && OPS.state.sheet.type === 'tp-report') OPS.renderSheet(); });
+      return;
+    }
     if (type === 'patient') {
       OPS.openSheet(sheetType, id || '');
       return;
@@ -1292,6 +1413,17 @@
       if (act === 'day-closed') { e.preventDefault(); OPS.tpToggleDay(ta.getAttribute('data-date'), 'closed'); return true; }
       if (act === 'day-exception') { e.preventDefault(); OPS.tpToggleDay(ta.getAttribute('data-date'), 'exception'); return true; }
       if (act === 'regular-open') { e.preventDefault(); OPS.tpOpen('regular', ''); return true; }
+      if (act === 'notify-open') {
+        e.preventDefault();
+        var nid = ta.getAttribute('data-nid') || '';
+        var ntype = ta.getAttribute('data-ntype') || 'patient';
+        var noid = ta.getAttribute('data-noid') || '';
+        if (nid) OPS.tpMarkNotify(nid);
+        OPS.tpRender();
+        OPS.tpOpen(ntype === 'journal-view' ? 'journal-view' : 'patient', noid);
+        return true;
+      }
+      if (act === 'notify-read-all') { e.preventDefault(); OPS.tpReadAllNotify(); return true; }
       if (act === 'logout') { e.preventDefault(); OPS.tpLogout(); return true; }
       if (OPS.tpSheetAct && OPS.tpSheetAct(e, ta, act) === true) return true;
     }

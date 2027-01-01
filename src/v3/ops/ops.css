@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v253 — 운영 콘솔(ops.html) v3 전면 재구축
+   똑똑쌤 v253→v254 — 운영 콘솔(ops.html) v3 전면 재구축
    · 390px 모바일 전용 풀프레임 · #F2F4F6 캔버스 · #FFFFFF radius 20 카드 · 간격 12 · 라이트 단일
    · v3 토큰(tokens.css)·공통 컴포넌트(components.css) 재사용 + 운영 전용 규격(op-*)
    · 화면: 관리자 게이트(OTP) → 5탭(오늘·배정·상담·정산·더보기) + 하위 화면 · 선생님 스텁(#screen=tp-home)
@@ -647,3 +647,40 @@ body { color: var(--ink); }
   .tp-btn { font-size: var(--fs-13); padding: 0 8px; }
   .tp-hubbtn { padding: 10px; min-height: 80px; }
 }
+
+/* ==========================================================================
+   v254 — 선생님 페이지 보강: 알림함(벨·배지·알림 목록) · 방문 리포트(보호자 공유) 미리보기
+   · v253 tp-* 규격 유지(흰 카드 20px · #F2F4F6 캔버스 · #ECEEF1 헤어라인 · 라이트 단일)
+   · 알림함은 실데이터 파생 알림만(가짜 알림 0) · 읽음 배지는 이 기기에만 저장
+   ========================================================================== */
+.tp-bell { position: relative; }
+.tp-bell-dot {
+  position: absolute; top: 3px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--danger-ink); color: #FFFFFF; border: 2px solid var(--op-bg);
+  font-size: var(--fs-12); font-weight: var(--fw-eb); line-height: 14px; text-align: center; font-variant-numeric: tabular-nums;
+}
+.tp-notif-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.tp-notif-new { font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--blue-d); }
+.tp-notif-total { font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); }
+.tp-nlist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-nrow { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 12px; border-radius: 16px; background: var(--op-line-2); }
+.tp-nrow.is-new { background: var(--blue-bg); }
+.tp-nic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--op-card); color: var(--blue-d); }
+.tp-nic.is-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.tp-nic.is-green { background: var(--positive-bg); color: var(--positive-ink); }
+.tp-nbody { flex: 1; min-width: 0; display: block; }
+.tp-ntop { display: flex; align-items: center; gap: 5px; }
+.tp-ntitle { flex: 1; min-width: 0; font-size: var(--fs-14); font-weight: var(--fw-eb); color: var(--ink); line-height: 1.4; letter-spacing: var(--tr-snug); word-break: keep-all; overflow-wrap: anywhere; }
+.tp-ndot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-d); }
+.tp-nsub { display: block; margin-top: 3px; font-size: var(--fs-13); line-height: 1.45; color: var(--sub); word-break: keep-all; overflow-wrap: anywhere; }
+.tp-nwhen { display: block; margin-top: 4px; font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); font-variant-numeric: tabular-nums; }
+.tp-nrow .chev { flex: none; align-self: center; display: grid; place-items: center; color: var(--op-chev); }
+
+.tp-report-sec { margin-top: 16px; }
+.tp-report-sec h4 { margin: 0 0 6px; font-size: var(--fs-13); font-weight: var(--fw-eb); color: var(--sub); }
+.tp-report-sec .tp-reclist { margin-top: 0; }
+.tp-report-sec .tp-scoregrid .sc { background: var(--op-line-2); }
+.tp-rdelta { margin-top: 2px; font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); white-space: nowrap; }
+.tp-report-preview { background: var(--op-line-2); border-radius: 14px; padding: 12px 14px; }
+.tp-report-preview .rp-line { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tp-report-preview .rp-line + .rp-line { margin-top: 3px; }

@@ -76,7 +76,7 @@
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="opsGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=253">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=254">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
 
     return '<section class="op-gate" aria-labelledby="opsGateTitle">'
       + brand + head + note + err + body + links

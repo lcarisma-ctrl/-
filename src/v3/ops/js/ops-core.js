@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v253 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
+   똑똑쌤 v254 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
    · 세션 키(환자 앱과 같은 출처에서 공유): ttokttok_auth_session_v1 · ttokttok_signup_v1 · ttokttok_admin_session_v1
    · 중계 서버(relay v2.12): https://49-247-132-133.sslip.io
    · 관리자 인증: X-Admin-Token (OTP 응답의 admin_token · /api/otp/send · /api/otp/verify)
@@ -18,7 +18,7 @@
     audit: 'ttokttok_ops_audit_v253'
   };
   var TRUST_SEC = 30 * 24 * 3600;
-  var VERSION = 'v253';
+  var VERSION = 'v254';
 
   var OPS = W.OPS = {
     version: VERSION,

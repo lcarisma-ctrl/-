@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""v253 · 시연용 미리보기(demo.html) 생성기.
+"""v254 · 시연용 미리보기(demo.html) 생성기.
 
-공개 운영 콘솔(ops.html · v253 v3 운영 콘솔)을 복사해, 맨 앞에 시연 가드
+공개 운영 콘솔(ops.html · v254 v3 운영 콘솔)을 복사해, 맨 앞에 시연 가드
 (window.__TT_DEMO156__ = true · 외부 서버 전송과 GET 이외 요청을 모두 차단)를 끼워 넣는다.
 
   · demo 모드에서 운영 콘솔은 관리자 OTP 게이트 없이 열리고, 예시 데이터(접수·결제·선생님·후기·포인트)만
@@ -78,4 +78,4 @@ out = src[:i + len(anchor)] + "\n" + GUARD + src[i + len(anchor):]
 if "__TT_DEMO156__" not in out:
     raise SystemExit("[build_demo] 시연 가드가 주입되지 않았습니다.")
 (ROOT / "demo.html").write_text(out, encoding="utf-8")
-print("built demo.html (v253 시연용 · ops.html + 시연 가드):", len(out), "chars")
+print("built demo.html (v254 시연용 · ops.html + 시연 가드):", len(out), "chars")

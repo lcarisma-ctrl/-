@@ -295,6 +295,19 @@ export function partnerFromApprovedServer(r) {
   const insuranceCovered = r.insuranceCovered === true || r.insuranceChecked === true;
   const bookableFlag = r.bookable === true;
   const bookable = bookableFlag && POLICY.insuranceActive === true && licenseVerified === true && insuranceCovered === true;
+  /* v254 — 승인 선생님 확장 프로필(relay v2.14): 핵심 경력 · 교육 이수 · 보유 특허 · 실명 공개 동의
+     · 배열/문자열 모두 cleanPartnerText 로 정화하고 상한(경력 8 · 교육 30 · 특허 80자)을 서버와 같게 둔다.
+     · publicNameConsent 는 서버가 공개 이름(name)에 이미 반영한다(동의한 행만 실명, 아니면 마스킹).
+       응답에 플래그가 있으면 그대로 보관해 두고 화면은 서버가 내려준 name 만 쓴다. */
+  const listOfApproved = (v, maxItems, maxLen) => (Array.isArray(v) ? v : [])
+    .map((x) => cleanPartnerText(x, maxLen)).filter(Boolean).slice(0, maxItems);
+  const careerHighlights = listOfApproved(r.careerHighlights, 8, 80);
+  const education = listOfApproved(r.education, 30, 120);
+  const patent = cleanPartnerText(r.patent, 80);
+  const publicNameConsent = r.publicNameConsent === true || String(r.publicNameConsent == null ? '' : r.publicNameConsent).trim().toLowerCase() === 'true';
+  /* v254 — 경력 연수(careerYears)가 숫자로 있으면 그것을 쓰고, 없으면 서버가 내려준 경력 문구(career, 예: '20년')를 쓴다. */
+  const careerYearsN = Number(r.careerYears);
+  const careerYears = (Number.isFinite(careerYearsN) && careerYearsN > 0 && careerYearsN <= 70) ? Math.round(careerYearsN) : null;
   const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
   const kw = [];
   const addKw = (s) => { const t = cleanPartnerText(s, 30); if (t && kw.length < 40 && !kw.includes(t)) kw.push(t); };
@@ -322,6 +335,7 @@ export function partnerFromApprovedServer(r) {
     tone: ['blue', 'cream', 'mint'][String(r.id).length % 3],
     gender: '',
     career: cleanPartnerText(r.career, 30),
+    careerYears,
     times: Array.isArray(r.times) ? r.times.map((t) => cleanPartnerText(t, 12)).filter(Boolean).slice(0, 5) : ['오전', '오후'],
     intro: cleanPartnerText(r.intro, 160),
     photo: safePartnerUrl(r.photo, 300),
@@ -330,6 +344,10 @@ export function partnerFromApprovedServer(r) {
     insuranceChecked: insuranceCovered,
     licenseYear: (Number.isFinite(Number(r.licenseYear)) && Number(r.licenseYear) > 1900) ? Number(r.licenseYear) : null,
     licenseMasked: cleanPartnerText(r.licenseMasked, 20),
+    careerHighlights,
+    education,
+    patent,
+    publicNameConsent,
   };
 }
 /* 승인 목록을 PARTNERS 앞에 반영(기존 live 항목은 교체). 추가된 수를 돌려준다. */

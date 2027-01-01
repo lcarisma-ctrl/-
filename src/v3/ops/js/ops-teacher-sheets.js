@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v253 — 선생님 페이지 시트(2단계 허브): 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
+   똑똑쌤 v254 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
    · 환자 상세 시트: 환자 정보 · 방문 일지 보기/2분 일지 작성 · 평가 눈금 슬라이더 · 고정 스케줄 · 1:1 메시지
    · 저장은 실제 relay API(POST /api/records · POST /api/chat/messages)로만 한다 — 성공 응답을 받았을 때만 반영
    · 고정/정기 스케줄은 서버 API가 없어 이 기기에만 저장한다(정직 안내)
@@ -110,8 +110,9 @@
       + '<button class="tp-hubbtn" type="button" data-tp-open="eval" data-tp-id="' + esc(tid) + '"' + (tid ? '' : ' disabled') + '><span class="hic">' + icon('chart', { size: 20 }) + '</span><b>평가 눈금</b><small>0~10 슬라이더 · 4개 항목</small></button>'
       + '<button class="tp-hubbtn" type="button" data-tp-open="fixed" data-tp-id="' + esc(patientKey) + '"><span class="hic">' + icon('refresh', { size: 20 }) + '</span><b>고정 스케줄</b><small>매주 같은 요일 · 시간대</small></button>'
       + '<button class="tp-hubbtn" type="button" data-tp-open="chat" data-tp-id="' + esc(tid) + '"' + (tid ? '' : ' disabled') + '><span class="hic">' + icon('chat', { size: 20 }) + '</span><b>1:1 메시지</b><small>확정 예약 대화방</small></button>'
+      + '<button class="tp-hubbtn" type="button" data-tp-open="report" data-tp-id="' + esc(patientKey) + '"><span class="hic">' + icon('doc', { size: 20 }) + '</span><b>보호자 리포트</b><small>방문 기록 요약 미리보기</small></button>'
       + '</div>';
-    html += '<p class="tp-hint">일지·평가·메시지는 실제 서버에 저장돼요. 고정 스케줄은 서버 연동 준비 중이라 이 기기에만 저장돼요.</p>';
+    html += '<p class="tp-hint">일지·평가·메시지는 실제 서버에 저장돼요. 고정 스케줄은 서버 연동 준비 중이라 이 기기에만 저장돼요. 보호자 리포트는 실제 기록만 정리한 미리보기예요.</p>';
     html += errBox('');
     html += '</div>';
     return { title: p.name + ' 님', html: html, foot: '' };
@@ -408,6 +409,206 @@
     return { title: '정기 스케줄 편집', html: html, foot: foot };
   }
 
+  /* ============================ 7-b) v254 · 알림함 ============================
+     실데이터 파생 알림만 보여준다 — 새 방문 요청 · 오늘 방문 · 최근 방문 완료 · 저장된 평가 기록.
+     서버 푸시·문자·카카오 발송은 연동 전(정직 안내) · 읽음 표시는 이 기기에 저장(ttokttok_tp_local_v253.notifSeen). */
+  function notifySheet() {
+    var list = OPS.tpNotifications();
+    var loc = OPS.tpLocal();
+    var seen = loc.notifSeen || {};
+    var unread = 0;
+    list.forEach(function (x) { if (!seen[x.id]) unread += 1; });
+    var html = '<div class="op-detail tp-notify">';
+    html += '<p class="d-sub">일정·요청·기록에서 생긴 알림만 모았어요. 문자·카카오 발송은 서버 연동 준비 중이라 이 앱 안에서만 보여요.</p>';
+    if (!list.length) {
+      html += '<div class="op-empty" style="margin:8px 0 0;padding:22px 12px"><div class="e-ic">' + icon('bell', { size: 22 }) + '</div>'
+        + '<b>아직 알림이 없어요</b><p>새 방문 요청·오늘 방문·방문 완료·평가 기록이 생기면 여기에 모아 보여드려요.</p></div>';
+    } else {
+      html += '<div class="tp-notif-head"><span class="tp-notif-new">' + (unread ? '새 알림 ' + unread + '개' : '모두 확인했어요') + '</span>'
+        + '<span class="tp-notif-total">전체 ' + list.length + '건</span></div>';
+      html += '<ul class="tp-nlist">' + list.map(function (x) {
+        var isNew = !seen[x.id];
+        return '<li><button class="tp-nrow' + (isNew ? ' is-new' : '') + '" type="button" data-tp-act="notify-open" data-nid="' + esc(x.id) + '" data-ntype="' + esc(x.openType) + '" data-noid="' + esc(x.openId) + '"'
+          + ' aria-label="' + esc((isNew ? '새 알림 · ' : '') + x.title + (x.body ? ' · ' + x.body : '')) + '">'
+          + '<span class="tp-nic is-' + esc(x.tone || 'blue') + '" aria-hidden="true">' + icon(x.ic || 'bell', { size: 18 }) + '</span>'
+          + '<span class="tp-nbody"><span class="tp-ntop"><b class="tp-ntitle">' + esc(x.title) + '</b>' + (isNew ? '<i class="tp-ndot" aria-hidden="true"></i>' : '') + '</span>'
+          + (x.body ? '<span class="tp-nsub">' + esc(x.body) + '</span>' : '')
+          + (x.when ? '<span class="tp-nwhen">' + esc(x.when) + '</span>' : '')
+          + '</span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button></li>';
+      }).join('') + '</ul>';
+      html += '<p class="tp-hint">문자·카카오·푸시 알림 발송은 아직 연동 전이에요. 읽음 표시는 이 기기에 저장돼요.</p>';
+    }
+    html += errBox('');
+    html += '</div>';
+    var foot = unread ? '<button class="btn soft" type="button" data-tp-act="notify-read-all">모두 읽음으로 표시</button>' : '';
+    return { title: '알림함', html: html, foot: foot };
+  }
+
+  /* ============================ 7-c) v254 · 방문 리포트(보호자 공유) 미리보기 ============================
+     환자의 실제 방문 일지·평가 기록만 정리한다(가짜 기록 0). 복사한 요약을 선생님이 직접 보호자에게 전해요.
+     앱이 보호자에게 직접 발송하지는 않는다 — 복사·안내까지만. */
+  function ymdDot(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
+  }
+  function reportDataOf(patientKey) {
+    var p = OPS.tpPatientByKey(patientKey);
+    if (!p) return null;
+    var bookings = p.bookings || [];
+    var loading = 0, loaded = 0, errN = 0, doneCount = 0;
+    var journals = [], assessments = [];
+    bookings.forEach(function (bk) {
+      if (!bk || !bk.id) return;
+      var k = OPS.tpStatusKey(bk);
+      if (k === 'completed' || k === 'done') doneCount += 1;
+      var rec = OPS.tp.records[bk.id];
+      if (!rec) { loading += 1; return; }
+      if (rec.loading && !rec.loaded) { loading += 1; return; }
+      if (rec.error && !rec.loaded) { errN += 1; return; }
+      if (!rec.loaded) { loading += 1; return; }
+      loaded += 1;
+      (rec.items || []).forEach(function (r) {
+        if (!r || typeof r !== 'object') return;
+        if (r.kind === 'journal') journals.push({ r: r, bk: bk });
+        else if (r.kind === 'assessment') assessments.push({ r: r, bk: bk });
+      });
+    });
+    var dkey = function (x) { return String(x.r.visitDate || x.r.date || x.r.at || ''); };
+    journals.sort(function (a, b) { return dkey(b).localeCompare(dkey(a)); });
+    assessments.sort(function (a, b) { return String(a.r.date || a.r.at || '').localeCompare(String(b.r.date || b.r.at || '')); });
+    var dates = journals.map(dkey).concat(assessments.map(function (x) { return String(x.r.date || x.r.at || ''); })).filter(Boolean).sort();
+    return { p: p, bookings: bookings, loading: loading, loaded: loaded, errN: errN, doneCount: doneCount, journals: journals, assessments: assessments, first: dates[0] || '', last: dates[dates.length - 1] || '' };
+  }
+  function reportTextOf(patientKey) {
+    var d = reportDataOf(patientKey);
+    if (!d || (!d.journals.length && !d.assessments.length)) return '';
+    var lines = [];
+    lines.push('[똑똑쌤 방문 리포트 · ' + d.p.name + ' 님]');
+    if (d.first || d.last) lines.push('· 기간: ' + ymdDot(d.first) + ' ~ ' + ymdDot(d.last));
+    lines.push('· 방문 완료 ' + d.doneCount + '회 · 방문 일지 ' + d.journals.length + '건 · 평가 ' + d.assessments.length + '건');
+    if (d.journals.length) {
+      lines.push('· 방문 일지');
+      d.journals.slice(0, 5).forEach(function (x) {
+        var r = x.r;
+        var bits = [ymdDot(r.visitDate || r.date || r.at || '') || '방문'];
+        if (r.pain != null) bits.push('통증 ' + r.pain + '/5');
+        if (r.condition != null) bits.push('컨디션 ' + r.condition + '/5');
+        if (Array.isArray(r.activities) && r.activities.length) bits.push(r.activities.join(', '));
+        if (r.note) bits.push(String(r.note));
+        if (r.nextFocus) bits.push('다음 포커스 ' + r.nextFocus);
+        lines.push('  - ' + bits.join(' · '));
+      });
+      if (d.journals.length > 5) lines.push('  - 외 ' + (d.journals.length - 5) + '건');
+    }
+    if (d.assessments.length) {
+      d.assessments.slice(-3).forEach(function (x) {
+        var r = x.r; var sc = r.scores || {};
+        var bits = [];
+        SCORES.forEach(function (s) { if (sc[s[0]] != null) bits.push(s[1] + ' ' + sc[s[0]] + '/10'); });
+        var label = (r.phase === 'reeval' || r.phase === 'follow') ? '추후 평가' : '초기 평가';
+        lines.push('· 평가(' + label + ') ' + (ymdDot(r.date || r.at || '') || '') + ' · ' + (bits.join(' · ') || '점수 없음'));
+      });
+    }
+    lines.push('* 실제 방문 기록만 정리했어요. 의료기관의 진단서·처방전이 아니에요.');
+    return lines.join('\n');
+  }
+  OPS.tpReportText = reportTextOf;
+
+  function reportSheet(patientKey) {
+    var d = reportDataOf(patientKey);
+    if (!d) {
+      return { title: '보호자 리포트', html: '<div class="op-empty" style="margin:0"><b>환자 정보를 찾지 못했어요</b><p>목록을 새로고침해 주세요.</p></div>', foot: '' };
+    }
+    var p = d.p;
+    var html = '<div class="op-detail tp-report">' + backToPatient(patientKey, p.name);
+    html += '<div class="d-chips"><span class="op-chip is-consult">보호자 공유용 미리보기</span>'
+      + (p.passName ? '<span class="op-chip is-gray">' + esc(p.passName) + '</span>' : '') + '</div>';
+    html += '<p class="d-sub">' + esc(p.name) + ' 님 · 방문 완료 ' + d.doneCount + '회 · 방문 일지 ' + d.journals.length + '건 · 평가 ' + d.assessments.length + '건</p>';
+
+    if (d.loading > 0) {
+      html += '<div class="op-loading" style="margin:8px 0 0"><i></i><i></i><i></i><p>방문 기록을 불러오는 중이에요</p></div>';
+      html += errBox('');
+      html += '</div>';
+      return { title: '보호자 리포트', html: html, foot: '' };
+    }
+
+    if (!d.journals.length && !d.assessments.length) {
+      if (d.errN) html += '<p class="op-st-err" role="alert">' + esc('일부 방문 기록을 불러오지 못했어요(' + d.errN + '건). 잠시 뒤 다시 시도해 주세요.') + '</p>';
+      html += '<div class="op-empty" style="margin:8px 0 0;padding:22px 12px"><div class="e-ic">' + icon('doc', { size: 22 }) + '</div>'
+        + '<b>아직 보호자에게 공유할 방문 기록이 없어요</b><p>2분 일지나 평가 눈금을 저장하면 실제 기록만 정리해 보호자 공유용 리포트를 미리 볼 수 있어요.</p></div>';
+      html += errBox('');
+      html += '</div>';
+      return { title: '보호자 리포트', html: html, foot: '' };
+    }
+
+    html += '<div class="op-info">';
+    html += irow('기간', esc((ymdDot(d.first) || '—') + ' ~ ' + (ymdDot(d.last) || '—')));
+    html += irow('방문 완료', esc(d.doneCount + '회'));
+    html += irow('방문 일지', esc(d.journals.length + '건'));
+    html += irow('평가 기록', esc(d.assessments.length + '건'));
+    html += '</div>';
+
+    if (d.assessments.length) {
+      var firstA = d.assessments[0].r, lastA = d.assessments[d.assessments.length - 1].r;
+      html += '<div class="tp-report-sec"><h4>평가 눈금 (0~10)</h4>';
+      html += '<div class="tp-scoregrid">' + SCORES.map(function (s) {
+        var fv = firstA.scores ? firstA.scores[s[0]] : null;
+        var lv = lastA.scores ? lastA.scores[s[0]] : null;
+        var val = lv == null ? '—' : String(lv);
+        var delta = (d.assessments.length > 1 && fv != null && lv != null) ? ('<i class="tp-rdelta">첫 ' + esc(String(fv)) + ' → ' + esc(String(lv)) + '</i>') : '';
+        return '<div class="sc"><span>' + esc(s[1]) + '</span><b>' + esc(val) + '</b><i>/10</i>' + delta + '</div>';
+      }).join('') + '</div>';
+      html += '<p class="tp-recsub">' + (lastA.phase === 'reeval' || lastA.phase === 'follow' ? '최근 추후 평가' : '최근 평가') + ' ' + esc(ymdDot(lastA.date || lastA.at || '') || '') + ' 기준' + (d.assessments.length > 1 ? ' · 첫 평가 ' + esc(ymdDot(firstA.date || firstA.at || '') || '') + ' 대비' : '') + '</p>';
+      html += '</div>';
+    }
+
+    if (d.journals.length) {
+      html += '<div class="tp-report-sec"><h4>최근 방문 일지</h4>';
+      html += '<div class="tp-reclist">' + d.journals.slice(0, 3).map(function (x) {
+        var r = x.r; var acts = Array.isArray(r.activities) ? r.activities : [];
+        return '<div class="tp-reccard"><div class="tp-rectop"><b>' + esc(ymdDot(r.visitDate || r.date || r.at || '') || '방문') + ' 일지</b>'
+          + '<span class="tp-recmeta">' + (r.pain != null ? '통증 ' + esc(String(r.pain)) + '/5' : '') + (r.condition != null ? (r.pain != null ? ' · ' : '') + '컨디션 ' + esc(String(r.condition)) + '/5' : '') + '</span></div>'
+          + (acts.length ? '<div class="tp-rectags">' + acts.map(function (a) { return '<span class="tp-chipbtn is-on" aria-hidden="true">' + esc(a) + '</span>'; }).join('') + '</div>' : '')
+          + (r.note ? '<p class="tp-recnote">' + esc(r.note) + '</p>' : '')
+          + (r.nextFocus ? '<p class="tp-recsub">다음 포커스 · ' + esc(r.nextFocus) + '</p>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (d.journals.length > 3) html += '<p class="tp-hint">최근 3건만 표시 · 전체 ' + d.journals.length + '건</p>';
+      html += '</div>';
+    }
+
+    var lines = reportTextOf(patientKey).split('\n');
+    html += '<div class="tp-report-sec"><h4>보호자 공유용 요약 미리보기</h4>'
+      + '<div class="tp-report-preview" id="tpReportPreview254">' + lines.map(function (ln) { return '<p class="rp-line">' + esc(ln) + '</p>'; }).join('') + '</div></div>';
+    html += '<p class="tp-hint">복사한 요약을 카카오톡·문자에 붙여넣어 보호자에게 보내 주세요. 앱에서 자동으로 보내지 않아요.</p>';
+    if (d.errN) html += '<p class="op-st-err" role="alert">' + esc('일부 방문 기록을 불러오지 못했어요(' + d.errN + '건).') + '</p>';
+    html += errBox('');
+    html += '</div>';
+    var foot = '<button class="btn" type="button" data-tp-act="copy-report" data-id="' + esc(patientKey) + '">' + icon('doc', { size: 18 }) + '보호자 공유용 요약 복사</button>';
+    return { title: '보호자 리포트', html: html, foot: foot };
+  }
+
+  function copyText254(text, okMsg) {
+    if (!text) return;
+    var done = function (ok) { OPS.toast(ok ? okMsg : '복사하지 못했어요. 길게 눌러 직접 복사해 주세요'); };
+    var legacy = function () {
+      try {
+        var ta = D.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        D.body.appendChild(ta); ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        var ok = typeof D.execCommand === 'function' ? D.execCommand('copy') : false;
+        D.body.removeChild(ta); return !!ok;
+      } catch (e) { return false; }
+    };
+    try {
+      if (W.navigator && W.navigator.clipboard && W.navigator.clipboard.writeText) {
+        W.navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(legacy()); });
+        return;
+      }
+    } catch (e) {}
+    done(legacy());
+  }
+
   /* ============================ 7) 안내 · 설정 ============================ */
   function guideSheet() {
     var html = '<div class="op-detail">'
@@ -445,6 +646,8 @@
     if (type === 'tp-chat') return chatSheet(id);
     if (type === 'tp-fixed') return fixedSheet(id);
     if (type === 'tp-regular') return regularSheet();
+    if (type === 'tp-notify') return notifySheet();
+    if (type === 'tp-report') return reportSheet(id);
     if (type === 'tp-guide') return guideSheet();
     if (type === 'tp-settings') return settingsSheet();
     return { title: '', html: '', foot: '' };
@@ -514,6 +717,14 @@
 
   /* ============================ 시트 동작 ============================ */
   OPS.tpSheetAct = function (e, ta, act) {
+    if (act === 'copy-report') {
+      e.preventDefault();
+      var pkey = ta.getAttribute('data-id') || '';
+      var txt = reportTextOf(pkey);
+      if (!txt) { OPS.toast('복사할 기록이 없어요'); return true; }
+      copyText254(txt, '보호자 공유용 요약을 복사했어요. 카카오톡·문자에 붙여넣어 보내 주세요');
+      return true;
+    }
     if (act === 'reload-records') { e.preventDefault(); OPS.tpLoadRecords(ta.getAttribute('data-id'), true); return true; }
     if (act === 'reload-chat') { e.preventDefault(); OPS.tpLoadChat(ta.getAttribute('data-id'), true).then(function () { OPS.renderSheet(); }); return true; }
     if (act === 'save-journal') { e.preventDefault(); OPS.tpSaveJournal(ta.getAttribute('data-id')); return true; }

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   똑똑쌤 v254 — 선생님 상세 확장 프로필(핵심 경력 · 주요 교육/이수 · 보유 특허)
+   · v241 상세 풀프레임 밴드(.sec) 안의 1px 헤어라인 목록 — 흰 밴드 · 라이트 단일
+   · 값이 비어 있으면 detail.js 가 섹션 자체를 그리지 않는다(빈 상자 0 · 가짜 채움 0)
+   · 글꼴 크기는 토큰(--fs-*)만 사용 · 새 색은 토큰(ink·sub·cap·blue-d·blue-bg·line2·ff-line240)만
+   ========================================================================== */
+.screen[data-screen="detail"] .v254-sec .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.v254-count { flex: none; font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); font-variant-numeric: tabular-nums; }
+
+.v254-list { list-style: none; margin: 0; padding: 0; }
+.screen[data-screen="detail"] .v254-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--ff-line240); }
+.screen[data-screen="detail"] .v254-row:first-child { border-top: 0; padding-top: 1px; }
+.screen[data-screen="detail"] .v254-row:last-child { padding-bottom: 1px; }
+.v254-ic { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-bg); color: var(--blue-d); }
+.v254-ic .ic { display: block; width: 15px; height: 15px; }
+.v254-ic.is-edu { background: var(--line2); color: var(--sub); }
+.v254-t { flex: 1; min-width: 0; font-size: var(--fs-15); line-height: 1.5; font-weight: var(--fw-sb); letter-spacing: var(--tr-body); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 보유 특허 — 등록번호로 확인된 정확한 특허명 + 서버가 내려준 등록 문구 */
+.v254-patent { display: flex; align-items: flex-start; gap: 12px; padding: 1px 0; }
+.v254-patent-ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--blue-bg); color: var(--blue-d); }
+.v254-patent-txt { flex: 1; min-width: 0; padding-top: 1px; }
+.v254-patent-name { display: block; font-size: var(--fs-16); line-height: 1.45; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.v254-patent-no { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 1.45; font-weight: var(--fw-sb); color: var(--sub); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 359px) {
+  .v254-t { font-size: var(--fs-14); }
+}
