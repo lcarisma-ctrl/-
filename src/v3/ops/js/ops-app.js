@@ -403,7 +403,7 @@
     if (act === 'teacher-back') {
       e.preventDefault();
       if (OPS.isAdmin()) { W.location.hash = '#screen=admin&tab=more'; }
-      else W.location.href = 'index.html?v=254';
+      else W.location.href = 'index.html?v=255';
       return;
     }
   }

@@ -190,7 +190,7 @@ closeBtn.addEventListener('click', () => closeSheet());
    v247 — 대표님 확정: 2행(예약하기 · 이용 요금 보기)뿐 · 390·320 화면 안에 스크롤 없이 들어온다. */
 export function openStartHub231(ctx) {
   /* v247 — 대표님 확정(2026-12-31 10:49): 홈과 같은 동선으로 통일
-     · '오픈 알림 받기'·'먼저 상담하기'를 빼고 '예약하기'(→ #/find) + '이용 요금 보기' 2행만(S0·S1+ 동일)
+     · '예약 오픈 안내 받기'·'먼저 상담하기'를 빼고 '예약하기'(→ #/find) + '이용 요금 보기' 2행만(S0·S1+ 동일)
      · 상담 문의는 상단 말풍선 아이콘·마이 등 보조 경로로 남긴다 */
   const items = [
     { k: 'find', ic: 'calendar', t: '예약하기', s: '분야와 지역을 보고 선생님 찾아보기' },
@@ -214,7 +214,7 @@ export function openStartHub231(ctx) {
       ctx.go('find');
       closeSheet(true);
     } else if (k === 'notify') {
-      /* v246 — S0 '오픈 알림 받기' → 합류 소식 알림 시트(같은 시트 프레임에서 내용 교체 · 히스토리 항목 유지) */
+      /* v246 — S0 '예약 오픈 안내 받기' → 합류 소식 알림 시트(같은 시트 프레임에서 내용 교체 · 히스토리 항목 유지) */
       openSupplyNotify(ctx, { source: 'supply-notice', field: '전체 분야', region: '일산동구·파주', state: supplyState() });
       try { const ts = document.getElementById('tabStart'); if (ts) ts.setAttribute('aria-expanded', 'false'); } catch (_) {}
       return;
@@ -320,7 +320,7 @@ export function openRegion(ctx) {
   }));
 }
 
-/* ---------- 오픈 알림 신청 (지역 오픈 전 · source region-notice) ---------- */
+/* ---------- 예약 오픈 안내 신청 (지역 오픈 전 · source region-notice) ---------- */
 export function openNotify(ctx, regionName) {
   let agreed = false;
   openSheet(`${regionName} 소식이 생기면 알려드릴게요`,
@@ -328,8 +328,8 @@ export function openNotify(ctx, regionName) {
     + '<div class="field" id="fNotify"><label for="inNotify">휴대폰 번호</label>'
     + '<input id="inNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
-    /* v173 — 오픈 알림 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
-    + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    /* v173 — 예약 오픈 안내 신청에도 필수 개인정보 수집·이용 동의를 받는다 */
+    + '<button class="agree" type="button" id="notifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>예약 오픈 안내·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
     '<button class="btn" type="button" id="notifySubmit">알림 받기</button>');
   bodyEl.querySelector('#notifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#notifyAgree').setAttribute('aria-pressed', String(agreed)); });
   wrap.querySelector('#notifySubmit').addEventListener('click', () => {
@@ -349,8 +349,8 @@ export function openNotify(ctx, regionName) {
     const btn = wrap.querySelector('#notifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
-      name: '오픈 알림 신청', phone, region: regionName, symptoms: `[오픈 알림] ${regionName} 예약 오픈 알림 신청`,
-      wishTime: regionName, passId: 'consult', passName: '오픈 알림', field: '오픈 알림 신청', note: `${regionName} 오픈 알림 신청`, source: 'region-notice',
+      name: '예약 오픈 안내 신청', phone, region: regionName, symptoms: `[예약 오픈 안내] ${regionName} 예약 오픈 안내 신청`,
+      wishTime: regionName, passId: 'consult', passName: '예약 오픈 안내', field: '예약 오픈 안내 신청', note: `${regionName} 예약 오픈 안내 신청`, source: 'region-notice',
     }).then(() => {
       closeSheet();
       ctx.toast(`${regionName} 소식이 생기면 가장 먼저 알려드릴게요`);
@@ -416,7 +416,7 @@ export function openSupplyNotify(ctx, opts) {
     + '<div class="field" id="fSupplyNotify"><label for="inSupplyNotify">휴대폰 번호</label>'
     + '<input id="inSupplyNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
-    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    + '<button class="agree" type="button" id="supplyNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>예약 오픈 안내·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
     '<button class="btn" type="button" id="supplyNotifySubmit">합류 소식 받기</button>'
     + '<button class="btn line" type="button" id="supplyNotifyConsult">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#supplyNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#supplyNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
@@ -437,7 +437,7 @@ export function openSupplyNotify(ctx, opts) {
     const btn = wrap.querySelector('#supplyNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
-      name: '오픈 알림 신청', phone, region, symptoms: `[${source === 'cond-notice' ? field + ' 합류' : '합류 소식'}] ${field}`,
+      name: '예약 오픈 안내 신청', phone, region, symptoms: `[${source === 'cond-notice' ? field + ' 합류' : '합류 소식'}] ${field}`,
       wishTime: field, passId: 'consult', passName: '합류 알림', field, note, source,
     }).then(() => {
       closeSheet();
@@ -473,7 +473,7 @@ export function openTeacherNotify(ctx, p) {
     ? `${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`
     : `${escHtml(nm)} · ${escHtml((p && p.fieldLabel) || '')} · ${escHtml(((p && p.areas) || []).join(' · '))}`;
   const submitLabel = example ? '합류 소식 받기' : '예약 오픈 소식 받기';
-  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 알림 신청 (신규 가입 시 무료 평가 쿠폰 안내)`;
+  const note = example ? `예시 프로필 ${(p && p.fieldLabel) || ''} 합류 알림 신청` : `${nm} 예약 오픈 안내 신청 (신규 가입 시 무료 평가 쿠폰 안내)`;
   const okToast = example ? '신청했어요. 합류 소식이 생기면 가장 먼저 알려드릴게요' : '신청했어요. 예약이 열리면 가장 먼저 알려드릴게요';
   let agreed = false;
   openSheet(title,
@@ -482,7 +482,7 @@ export function openTeacherNotify(ctx, p) {
     + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
     + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'
-    + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>오픈 알림·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
+    + '<button class="agree" type="button" id="tNotifyAgree" aria-pressed="false" style="margin-bottom:12px"><span class="check">' + icon('check', { size: 13, stroke: 3 }) + '</span><span>예약 오픈 안내·연락을 위한 개인정보(휴대폰 번호) 수집·이용에 동의해요<small>예약이 열릴 때 알림·안내에만 사용해요</small></span></button>',
     `<button class="btn" type="button" id="tNotifySubmit">${submitLabel}</button>`
     + '<button class="btn line" type="button" id="tNotifyConsult">상담으로 먼저 문의하기</button>');
   bodyEl.querySelector('#tNotifyAgree').addEventListener('click', () => { agreed = !agreed; bodyEl.querySelector('#tNotifyAgree').setAttribute('aria-pressed', String(agreed)); });
@@ -503,8 +503,8 @@ export function openTeacherNotify(ctx, p) {
     const btn = wrap.querySelector('#tNotifySubmit');
     if (btn) { btn.disabled = true; btn.textContent = '전달 중…'; }
     api.intakeBooking({
-      name: '오픈 알림 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[${example ? '합류 알림' : '예약 오픈 알림'}] ${nm}`,
-      wishTime: nm, passId: 'consult', passName: example ? '합류 알림' : '예약 오픈 알림', field: (p && p.fieldLabel) || '오픈 알림 신청', note, source,
+      name: '예약 오픈 안내 신청', phone, region: ((p && (p.areas || [])[0]) || '일산동구'), symptoms: `[${example ? '합류 알림' : '예약 오픈 안내'}] ${nm}`,
+      wishTime: nm, passId: 'consult', passName: example ? '합류 알림' : '예약 오픈 안내', field: (p && p.fieldLabel) || '예약 오픈 안내 신청', note, source,
     }).then(() => {
       closeSheet();
       ctx.toast(okToast);
@@ -559,7 +559,7 @@ export function openFilter(ctx) {
     + '<div class="fs225-body" id="fsBody225">'
     + '<div class="fs225-group"><h4>지역</h4><div class="fs225-opts" role="group" aria-label="지역 선택">'
     + opt('region', 'all', '전체', '') + opt('region', 'ilsandong', '일산동구', '') + opt('region', 'paju', '파주', '')
-    + '</div><p class="fs225-cap">덕양구·일산서구는 준비 중이에요. <button class="fs225-link" type="button" id="fsRegionMore">오픈 알림 받기 ›</button></p></div>'
+    + '</div><p class="fs225-cap">덕양구·일산서구는 준비 중이에요. <button class="fs225-link" type="button" id="fsRegionMore">예약 오픈 안내 받기 ›</button></p></div>'
     + '<div class="fs225-group"><h4>직종</h4><div class="fs225-opts" role="group" aria-label="직종 선택">'
     + opt('license', '전체', '전체', '') + opt('license', '물리치료사', '물리치료사', '') + opt('license', '작업치료사', '작업치료사', '')
     + '</div><p class="fs225-cap">둘 다 국가면허를 가진 선생님이에요</p></div>'
@@ -726,7 +726,7 @@ export function openTerms(ctx) {
   const PAGES = 'pages/';
   openSheet('이용약관 · 정책', `<div class="card rows">${rows}</div>`
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size: var(--fs-14);color: var(--ink)">개인정보 수집 항목</b>'
-    + '<p style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 오픈 알림 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
+    + '<p style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.65">회원·본인확인: 이름, 휴대폰 번호 · 로그인: 카카오 닉네임·카카오 회원번호(연결 시) · 예약: 방문 주소, 희망 일시, 증상·안심 옵션 · 상담·문의: 연락처, 문의 내용, 통화 희망 시간, 예약 오픈 안내 신청 · 자가 측정·몸 상태 기록: 불편감(0~10), 움직임 범위, 오늘의 통증(1~5), 오늘의 운동 체크, 낙상 위험 점수, 30초 의자 일어나기 횟수 · 방문 기록·리포트 · 결제·이용권·포인트 내역. 위치는 「현재 위치로 주소 채우기」를 선택할 때만 주소 입력 용도로 쓰고 저장하지 않아요.</p></div>'
     /* v197 — 개인정보 처리방침 v1.2(2026.12.26 시행): 민감정보 별도 선택 동의 · 가족 리포트 수신 동의·철회 */
     + '<div class="card" style="margin-top:10px;padding:14px 16px"><b style="display:block;font-size: var(--fs-14);color: var(--ink)">개인정보 처리방침 v1.2 <small style="font-weight:600;color:var(--sub)">· 2026.12.26 시행</small></b>'
     + `<p id="termsPrivacyVersion197" style="margin:6px 0 0;font-size: var(--fs-13);color:var(--sub);line-height:1.65">수술·진단 종류, 시기, 의사 주의사항 같은 건강 정보(민감정보)는 선택 입력이며 별도 선택 동의를 한 경우에만 받아요. 동의하지 않아도 상담·예약을 이용할 수 있어요. 가족 리포트 수신·공유 동의는 앱 내 설정에서 철회하거나 고객센터 <a class="tel-link" href="tel:${SUPPORT_TEL}">${SUPPORT_TEL}</a>로 요청할 수 있어요.</p></div>`

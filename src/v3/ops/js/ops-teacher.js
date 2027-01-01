@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v253→v254 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
+   똑똑쌤 v253→v255 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
    · 390px 모바일 전용 풀프레임 · 운영 콘솔과 같은 v3 토큰·컴포넌트 재사용
    · 하단 캡슐 5탭: 오늘 · 일정 · 환자 · 정산 · 내 정보
    · 인증: 환자 앱과 같은 세션(ttokttok_auth_session_v1 · ttokttok_signup_v1) —
@@ -28,6 +28,8 @@
     contacted: { label: '연락 완료', cls: 'is-wait' },
     assigned: { label: '배정', cls: 'is-blue' },
     confirmed: { label: '확정', cls: 'is-blue' },
+    /* v255 — 환자 앱 상태기계(v160)의 'requested'(일정 변경 요청) 도 대기로 본다 — 벨 배지·대기 요청에서 누락 0 */
+    requested: { label: '일정 변경 요청', cls: 'is-wait' },
     rescheduled: { label: '일정 변경', cls: 'is-wait' },
     completed: { label: '방문 완료', cls: 'is-done' },
     done: { label: '완료', cls: 'is-done' },
@@ -115,12 +117,12 @@
     var loc = OPS.tpLocal();
     var dec = loc.decisions[bk.id];
     var st = String(bk.status || '');
-    if (dec === 'accepted' && (st === 'received' || st === 'contacted' || st === 'rescheduled')) return 'confirmed';
-    if (dec === 'rejected' && (st === 'received' || st === 'contacted' || st === 'rescheduled')) return 'declined';
+    if (dec === 'accepted' && (st === 'received' || st === 'contacted' || st === 'rescheduled' || st === 'requested')) return 'confirmed';
+    if (dec === 'rejected' && (st === 'received' || st === 'contacted' || st === 'rescheduled' || st === 'requested')) return 'declined';
     return st;
   };
   OPS.tpStatusMeta = function (k) { return TP_STATUS[String(k || '')] || { label: String(k || '대기'), cls: '' }; };
-  function isPendingKey(k) { return k === 'received' || k === 'contacted' || k === 'rescheduled'; }
+  function isPendingKey(k) { return k === 'received' || k === 'contacted' || k === 'rescheduled' || k === 'requested'; }
   function isVisitKey(k) { return k === 'assigned' || k === 'confirmed' || k === 'completed' || k === 'done'; }
 
   OPS.tpDerived = function () {
@@ -236,11 +238,15 @@
       var date = String(bk.dateIso || '');
       var whenTxt = date ? (shortDay(date) + ' ' + (bk.time || '')).trim() : (bk.wishTime || '일정 미정');
       if (isPendingKey(k)) {
-        out.push({ id: 'req:' + bk.id, kind: 'request', ic: 'mail', tone: 'warn',
-          title: '새 방문 요청 · ' + nm + ' 님',
+        /* v255 — 일정 변경 요청(rescheduled·requested)은 '일정 변경 요청' 알림으로 구분해 누락 없이 배지에 넣는다 */
+        var isChange = (k === 'rescheduled' || k === 'requested');
+        var stamp = isChange ? String(bk.updatedAt || bk.receivedAt || '') : String(bk.receivedAt || '');
+        var stampTxt = OPS.fmtAtShort(stamp);
+        out.push({ id: (isChange ? 'chg:' : 'req:') + bk.id, kind: isChange ? 'change' : 'request', ic: 'mail', tone: 'warn',
+          title: (isChange ? '일정 변경 요청 · ' : '새 방문 요청 · ') + nm + ' 님',
           body: [whenTxt, subOf(bk)].filter(Boolean).join(' · '),
-          when: bk.receivedAt ? ('요청 접수 ' + OPS.fmtAtShort(bk.receivedAt)) : whenTxt,
-          at: String(bk.receivedAt || atOf(bk)), date: date, openType: 'patient', openId: pkey });
+          when: stampTxt ? ((isChange ? '변경 요청 ' : '요청 접수 ') + stampTxt) : whenTxt,
+          at: String(stamp || atOf(bk)), date: date, openType: 'patient', openId: pkey });
         return;
       }
       if ((k === 'confirmed' || k === 'assigned') && date === today) {
@@ -643,12 +649,12 @@
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="tpGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=254">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=255">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
     return '<section class="op-gate tp-gate" aria-labelledby="tpGateTitle">'
       + brand + head + note + err + body + links
       + '<div class="op-gate-foot">'
       + (demo ? '<p><b>시연용 미리보기</b> · 실제 문자 인증과 서버 전송을 하지 않아요.</p>'
-        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=254#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
+        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=255#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
       + '</div></section>';
   }
   OPS.tpGateHtml = tpGateHtml;
@@ -927,7 +933,7 @@
 
     /* 바로 가기 */
     html += '<section class="op-sec" aria-label="바로 가기"><div class="tp-links">'
-      + '<a class="tp-link" href="index.html?v=254">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
+      + '<a class="tp-link" href="index.html?v=255">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
       + '<a class="tp-link" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영 콘솔</span></a>'
       + '</div></section>';
     return html;
@@ -1204,7 +1210,7 @@
       + '</div></section>';
 
     html += '<section class="op-sec" aria-label="선생님 메뉴"><div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=254#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=255#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row" type="button" data-tp-open="guide"><span class="mic" aria-hidden="true">' + icon('info', { size: 19 }) + '</span><span class="m-txt"><b>공지 · 이용안내</b><span>방문 · 정산 · 보험 · 심사 안내</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '<button class="op-menu-row" type="button" data-tp-open="settings"><span class="mic is-gray" aria-hidden="true">' + icon('gear', { size: 19 }) + '</span><span class="m-txt"><b>설정</b><span>기기 저장 초기화 · 앱 정보</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -1212,7 +1218,7 @@
     html += '<section class="op-sec" aria-label="역할 전환">'
       + '<div class="op-sec-label"><span>역할 전환</span></div>'
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=254">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=255">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('file-check', { size: 18 }) + '<span>선생님</span></button>'
       + '<a role="tab" aria-selected="false" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영</span></a>'
       + '</div></section>';
@@ -1231,8 +1237,8 @@
       + '<div class="e-ic">' + icon('user', { size: 24 }) + '</div>'
       + '<b>이 번호는 선생님으로 등록되어 있지 않아요</b>'
       + '<p>선생님 지원서를 먼저 접수하면 운영팀이 면허·경력을 심사한 뒤 승인해 드려요.</p>'
-      + '<a class="btn" href="index.html?v=254#/apply">선생님 지원서 쓰기</a>'
-      + '<a class="btn line" href="index.html?v=254">환자 앱으로 가기</a>'
+      + '<a class="btn" href="index.html?v=255#/apply">선생님 지원서 쓰기</a>'
+      + '<a class="btn line" href="index.html?v=255">환자 앱으로 가기</a>'
       + '<button class="btn soft" type="button" data-tp-act="logout">다른 번호로 로그인</button>'
       + '</div></section>';
   }

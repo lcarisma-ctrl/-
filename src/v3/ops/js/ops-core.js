@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v254 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
+   똑똑쌤 v255 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
    · 세션 키(환자 앱과 같은 출처에서 공유): ttokttok_auth_session_v1 · ttokttok_signup_v1 · ttokttok_admin_session_v1
    · 중계 서버(relay v2.12): https://49-247-132-133.sslip.io
    · 관리자 인증: X-Admin-Token (OTP 응답의 admin_token · /api/otp/send · /api/otp/verify)
@@ -18,7 +18,7 @@
     audit: 'ttokttok_ops_audit_v253'
   };
   var TRUST_SEC = 30 * 24 * 3600;
-  var VERSION = 'v254';
+  var VERSION = 'v255';
 
   var OPS = W.OPS = {
     version: VERSION,
@@ -593,6 +593,7 @@
     assigned: { label: '배정 완료', cls: 'is-blue' },
     confirmed: { label: '확정', cls: 'is-blue' },
     rescheduled: { label: '일정 변경', cls: 'is-wait' },
+    requested: { label: '일정 변경 요청', cls: 'is-wait' },
     completed: { label: '방문 완료', cls: 'is-done' },
     done: { label: '처리 완료', cls: 'is-done' },
     canceled: { label: '취소', cls: 'is-off' },
@@ -609,7 +610,7 @@
     var pid = String(it.passId || '').toLowerCase();
     if (pid === 'consult') return true;
     var pn = String(it.passName || '');
-    return /전화\s*문의|오픈\s*알림|합류\s*알림|예약\s*오픈\s*알림|환불|문의/.test(pn) && !/권|평가/.test(pn);
+    return /전화\s*문의|오픈\s*알림|합류\s*알림|예약\s*오픈\s*(?:알림|안내)|환불|문의/.test(pn) && !/권|평가/.test(pn);
   };
   OPS.isRefund = function (it) {
     if (!it) return false;
@@ -626,12 +627,12 @@
   OPS.consultTag = function (it) {
     if (OPS.isRefund(it)) return '환불';
     var pn = String(it.passName || '');
-    if (/오픈\s*알림|합류\s*알림/.test(pn)) return '알림 신청';
+    if (/오픈\s*알림|예약\s*오픈\s*안내|합류\s*알림/.test(pn)) return '알림 신청';
     if (/전화\s*문의/.test(pn)) return '전화 문의';
     return '상담 문의';
   };
   OPS.isWaitStatus = function (st) {
-    return st === 'received' || st === 'contacted' || st === 'rescheduled';
+    return st === 'received' || st === 'contacted' || st === 'rescheduled' || st === 'requested';
   };
   OPS.isDoneStatus = function (st) {
     return st === 'assigned' || st === 'confirmed' || st === 'completed' || st === 'approved';

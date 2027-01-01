@@ -490,7 +490,7 @@ const STAGE_COPY_229 = {
     eyebrow: '집으로 오는 재활',
     title: '병원 밖에서도,<br><em>재활은</em> 계속되니까요',
     lead: '집으로 오는 재활, 경력과 분야를 보고 선생님을 고르세요.',
-    points: ['면허·경력 확인 후 공개', '지금은 상담과 오픈 알림만 받아요', '방문 24시간 전 100% 환불'],
+    points: ['면허·경력 확인 후 공개', '지금은 상담과 예약 오픈 안내만 받아요', '방문 24시간 전 100% 환불'],
   },
   find: {
     eyebrow: '선생님 찾기',
@@ -718,7 +718,7 @@ function render() {
     state._findCondKeep = false;
   }
   /* 찾기 → 홈: 찾기에서 고른 '열린' 지역(전체 지역 포함)만 홈 지역 칩에 반영한다.
-     오픈 전 지역은 오픈 알림 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
+     오픈 전 지역은 예약 오픈 안내 신청 대상일 뿐 활성 지역(homeRegion)을 덮어쓰지 않는다(v176). */
   if (name === 'home' && prevName176 === 'find' && state.find && state.find.region && state.homeRegion !== state.find.region) {
     const rr176 = ctx.region(state.find.region);
     if (rr176 && rr176.status === 'open') { state.homeRegion = state.find.region; ctx.save(); }
@@ -1173,8 +1173,8 @@ window.__ttokttok = {
   payIsLive: pay.payIsLive,
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
-  opsUrl: 'ops.html?v=254',
-  version: 'v254',
+  opsUrl: 'ops.html?v=255',
+  version: 'v255',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

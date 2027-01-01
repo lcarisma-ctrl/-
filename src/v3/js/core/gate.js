@@ -475,12 +475,12 @@ function finishAuth(role, sess, opts) {
   }
   if (role === 'admin') {
     if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=254#screen=admin'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=255#screen=admin'; } catch (_) {} }, 500);
     return;
   }
   if (role === 'teacher') {
     if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=254#screen=tp-home'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=255#screen=tp-home'; } catch (_) {} }, 500);
     return;
   }
   if (ctxRef) ctxRef.toast(o.signup ? `${A.name} 님, 가입을 마쳤어요` : '로그인됐어요');
@@ -586,12 +586,12 @@ export function handleKakaoRedirect(ctx) {
     }
     if (role === 'admin') {
       if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=254#screen=admin'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=255#screen=admin'; } catch (_) {} }, 500);
       return;
     }
     if (role === 'teacher') {
       if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=254#screen=tp-home'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=255#screen=tp-home'; } catch (_) {} }, 500);
       return;
     }
     if (ctxRef) {

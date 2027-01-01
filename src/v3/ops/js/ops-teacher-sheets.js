@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v254 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
+   똑똑쌤 v255 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
    · 환자 상세 시트: 환자 정보 · 방문 일지 보기/2분 일지 작성 · 평가 눈금 슬라이더 · 고정 스케줄 · 1:1 메시지
    · 저장은 실제 relay API(POST /api/records · POST /api/chat/messages)로만 한다 — 성공 응답을 받았을 때만 반영
    · 고정/정기 스케줄은 서버 API가 없어 이 기기에만 저장한다(정직 안내)
@@ -68,7 +68,7 @@
     var tid = target ? target.id : '';
     var latest = visits[0] || {};
     var pendingBk = null;
-    for (var m = 0; m < visits.length; m += 1) { var k3 = OPS.tpStatusKey(visits[m]); if (k3 === 'received' || k3 === 'contacted' || k3 === 'rescheduled') { pendingBk = visits[m]; break; } }
+    for (var m = 0; m < visits.length; m += 1) { var k3 = OPS.tpStatusKey(visits[m]); if (k3 === 'received' || k3 === 'contacted' || k3 === 'rescheduled' || k3 === 'requested') { pendingBk = visits[m]; break; } }
     var tKey = OPS.tpStatusKey(target);
 
     var html = '<div class="op-detail tp-patient">';
@@ -482,33 +482,41 @@
   function reportTextOf(patientKey) {
     var d = reportDataOf(patientKey);
     if (!d || (!d.journals.length && !d.assessments.length)) return '';
+    /* v255 — 카카오톡·문자에 붙여넣었을 때 줄바꿈이 그대로 유지되고 읽기 쉽도록
+       짧은 줄 + 빈 줄로 구역을 나눈다(긴 한 줄 나열 0). */
     var lines = [];
     lines.push('[똑똑쌤 방문 리포트 · ' + d.p.name + ' 님]');
-    if (d.first || d.last) lines.push('· 기간: ' + ymdDot(d.first) + ' ~ ' + ymdDot(d.last));
+    if (d.first || d.last) lines.push('기간 ' + (ymdDot(d.first) || '—') + ' ~ ' + (ymdDot(d.last) || '—'));
+    lines.push('');
     lines.push('· 방문 완료 ' + d.doneCount + '회 · 방문 일지 ' + d.journals.length + '건 · 평가 ' + d.assessments.length + '건');
     if (d.journals.length) {
-      lines.push('· 방문 일지');
+      lines.push('');
+      lines.push('[최근 방문 일지]');
       d.journals.slice(0, 5).forEach(function (x) {
         var r = x.r;
-        var bits = [ymdDot(r.visitDate || r.date || r.at || '') || '방문'];
-        if (r.pain != null) bits.push('통증 ' + r.pain + '/5');
-        if (r.condition != null) bits.push('컨디션 ' + r.condition + '/5');
-        if (Array.isArray(r.activities) && r.activities.length) bits.push(r.activities.join(', '));
-        if (r.note) bits.push(String(r.note));
-        if (r.nextFocus) bits.push('다음 포커스 ' + r.nextFocus);
-        lines.push('  - ' + bits.join(' · '));
+        var head = (ymdDot(r.visitDate || r.date || r.at || '') || '방문');
+        if (r.pain != null) head += ' · 통증 ' + r.pain + '/5';
+        if (r.condition != null) head += ' · 컨디션 ' + r.condition + '/5';
+        lines.push('· ' + head);
+        if (Array.isArray(r.activities) && r.activities.length) lines.push('  운동 ' + r.activities.join(', '));
+        if (r.note) lines.push('  ' + String(r.note).replace(/\s+/g, ' ').trim());
+        if (r.nextFocus) lines.push('  다음 포커스 ' + r.nextFocus);
       });
-      if (d.journals.length > 5) lines.push('  - 외 ' + (d.journals.length - 5) + '건');
+      if (d.journals.length > 5) lines.push('  외 ' + (d.journals.length - 5) + '건');
     }
     if (d.assessments.length) {
+      lines.push('');
+      lines.push('[평가 눈금 · 10점 만점]');
       d.assessments.slice(-3).forEach(function (x) {
         var r = x.r; var sc = r.scores || {};
         var bits = [];
-        SCORES.forEach(function (s) { if (sc[s[0]] != null) bits.push(s[1] + ' ' + sc[s[0]] + '/10'); });
+        SCORES.forEach(function (s) { if (sc[s[0]] != null) bits.push(s[1] + ' ' + sc[s[0]]); });
         var label = (r.phase === 'reeval' || r.phase === 'follow') ? '추후 평가' : '초기 평가';
-        lines.push('· 평가(' + label + ') ' + (ymdDot(r.date || r.at || '') || '') + ' · ' + (bits.join(' · ') || '점수 없음'));
+        lines.push('· ' + label + ' ' + (ymdDot(r.date || r.at || '') || ''));
+        if (bits.length) lines.push('  ' + bits.join(' · '));
       });
     }
+    lines.push('');
     lines.push('* 실제 방문 기록만 정리했어요. 의료기관의 진단서·처방전이 아니에요.');
     return lines.join('\n');
   }
@@ -578,7 +586,10 @@
 
     var lines = reportTextOf(patientKey).split('\n');
     html += '<div class="tp-report-sec"><h4>보호자 공유용 요약 미리보기</h4>'
-      + '<div class="tp-report-preview" id="tpReportPreview254">' + lines.map(function (ln) { return '<p class="rp-line">' + esc(ln) + '</p>'; }).join('') + '</div></div>';
+      + '<div class="tp-report-preview" id="tpReportPreview254">' + lines.map(function (ln) {
+        /* v255 — 빈 줄은 카카오톡에 그대로 붙여넣어도 구역이 나뉘도록 간격 줄로 그린다 */
+        return ln ? '<p class="rp-line">' + esc(ln) + '</p>' : '<p class="rp-line rp-gap" aria-hidden="true"></p>';
+      }).join('') + '</div></div>';
     html += '<p class="tp-hint">복사한 요약을 카카오톡·문자에 붙여넣어 보호자에게 보내 주세요. 앱에서 자동으로 보내지 않아요.</p>';
     if (d.errN) html += '<p class="op-st-err" role="alert">' + esc('일부 방문 기록을 불러오지 못했어요(' + d.errN + '건).') + '</p>';
     html += errBox('');

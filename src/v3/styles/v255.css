@@ -1,0 +1,7 @@
+/* ==========================================================================
+   똑똑쌤 v255 — 알림 신청 시트 도우미 문구 간격(전 화면 시연에서 발견한 맞붙음 수정)
+   · .sheet-help225 는 마크업에만 있고 규칙이 없어 입력창 테두리와 글자가 맞붙던 것
+   · 글꼴 크기는 토큰(--fs-*)만 사용 · 색은 토큰(sub)만
+   ========================================================================== */
+.sheet-help225 { margin: 6px 0 0; font-size: var(--fs-13); font-weight: var(--fw-sb); line-height: 1.45; letter-spacing: var(--tr-body); color: var(--sub); word-break: keep-all; }
+.field.invalid .sheet-help225 { display: none; }
