@@ -7,7 +7,7 @@
   <!-- v214 — CSP 베이스라인: 인라인 스크립트·스타일(기존 구조), 토스 결제 SDK, 카카오 지도·우편번호 스크립트만 허용. 외부 스크립트 주입·임의 도메인 전송을 막는다 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://t1.kakaocdn.net https://dapi.kakao.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io https://*.tosspayments.com https://dapi.kakao.com https://t1.kakaocdn.net; frame-src https://*.tosspayments.com https://*.kakao.com https://*.daum.net; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tosspayments.com">
   <meta name="description" content="병원 밖에서도, 재활은 계속되어야 하니까요 — 똑똑쌤 환자 앱">
-  <meta name="app-version" content="v253">
+  <meta name="app-version" content="v254">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤">
@@ -7259,6 +7259,35 @@ html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: 
   .find-fields247 .ff-all247 { padding: 0 14px; }
   .manage-eval242 { padding: 16px 16px; }
 }
+
+/* ==========================================================================
+   똑똑쌤 v254 — 선생님 상세 확장 프로필(핵심 경력 · 주요 교육/이수 · 보유 특허)
+   · v241 상세 풀프레임 밴드(.sec) 안의 1px 헤어라인 목록 — 흰 밴드 · 라이트 단일
+   · 값이 비어 있으면 detail.js 가 섹션 자체를 그리지 않는다(빈 상자 0 · 가짜 채움 0)
+   · 글꼴 크기는 토큰(--fs-*)만 사용 · 새 색은 토큰(ink·sub·cap·blue-d·blue-bg·line2·ff-line240)만
+   ========================================================================== */
+.screen[data-screen="detail"] .v254-sec .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.v254-count { flex: none; font-size: var(--fs-12); font-weight: var(--fw-sb); color: var(--cap); font-variant-numeric: tabular-nums; }
+
+.v254-list { list-style: none; margin: 0; padding: 0; }
+.screen[data-screen="detail"] .v254-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--ff-line240); }
+.screen[data-screen="detail"] .v254-row:first-child { border-top: 0; padding-top: 1px; }
+.screen[data-screen="detail"] .v254-row:last-child { padding-bottom: 1px; }
+.v254-ic { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-bg); color: var(--blue-d); }
+.v254-ic .ic { display: block; width: 15px; height: 15px; }
+.v254-ic.is-edu { background: var(--line2); color: var(--sub); }
+.v254-t { flex: 1; min-width: 0; font-size: var(--fs-15); line-height: 1.5; font-weight: var(--fw-sb); letter-spacing: var(--tr-body); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 보유 특허 — 등록번호로 확인된 정확한 특허명 + 서버가 내려준 등록 문구 */
+.v254-patent { display: flex; align-items: flex-start; gap: 12px; padding: 1px 0; }
+.v254-patent-ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--blue-bg); color: var(--blue-d); }
+.v254-patent-txt { flex: 1; min-width: 0; padding-top: 1px; }
+.v254-patent-name { display: block; font-size: var(--fs-16); line-height: 1.45; font-weight: var(--fw-eb); letter-spacing: var(--tr-snug); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.v254-patent-no { display: block; margin-top: 4px; font-size: var(--fs-13); line-height: 1.45; font-weight: var(--fw-sb); color: var(--sub); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 359px) {
+  .v254-t { font-size: var(--fs-14); }
+}
 </style>
   <script>
     // 글자 크기 — v230: 설정 메뉴 제거, 항상 기본(md · 17.6px 루트)으로 고정(예전에 저장된 sm/lg 는 무시하고 지운다)
@@ -7378,7 +7407,7 @@ html[data-font-scale="lg"] .sheet-body .faq250 .faq250-chips .chip { font-size: 
       </ul>
       <nav class="stage__foot" aria-label="운영자 바로가기">
         <span class="stage__foot-note">선생님 프로필은 확인이 끝나면 실제 정보로 표시돼요.</span>
-        <a class="stage__ops" href="ops.html?v=253" aria-label="선생님·운영 콘솔 (운영자용)">운영 콘솔</a>
+        <a class="stage__ops" href="ops.html?v=254" aria-label="선생님·운영 콘솔 (운영자용)">운영 콘솔</a>
       </nav>
     </aside>
 
@@ -7796,6 +7825,19 @@ function partnerFromApprovedServer(r) {
   const insuranceCovered = r.insuranceCovered === true || r.insuranceChecked === true;
   const bookableFlag = r.bookable === true;
   const bookable = bookableFlag && POLICY.insuranceActive === true && licenseVerified === true && insuranceCovered === true;
+  /* v254 — 승인 선생님 확장 프로필(relay v2.14): 핵심 경력 · 교육 이수 · 보유 특허 · 실명 공개 동의
+     · 배열/문자열 모두 cleanPartnerText 로 정화하고 상한(경력 8 · 교육 30 · 특허 80자)을 서버와 같게 둔다.
+     · publicNameConsent 는 서버가 공개 이름(name)에 이미 반영한다(동의한 행만 실명, 아니면 마스킹).
+       응답에 플래그가 있으면 그대로 보관해 두고 화면은 서버가 내려준 name 만 쓴다. */
+  const listOfApproved = (v, maxItems, maxLen) => (Array.isArray(v) ? v : [])
+    .map((x) => cleanPartnerText(x, maxLen)).filter(Boolean).slice(0, maxItems);
+  const careerHighlights = listOfApproved(r.careerHighlights, 8, 80);
+  const education = listOfApproved(r.education, 30, 120);
+  const patent = cleanPartnerText(r.patent, 80);
+  const publicNameConsent = r.publicNameConsent === true || String(r.publicNameConsent == null ? '' : r.publicNameConsent).trim().toLowerCase() === 'true';
+  /* v254 — 경력 연수(careerYears)가 숫자로 있으면 그것을 쓰고, 없으면 서버가 내려준 경력 문구(career, 예: '20년')를 쓴다. */
+  const careerYearsN = Number(r.careerYears);
+  const careerYears = (Number.isFinite(careerYearsN) && careerYearsN > 0 && careerYearsN <= 70) ? Math.round(careerYearsN) : null;
   const tags = [license, fieldLabel].filter(Boolean).slice(0, 3);
   const kw = [];
   const addKw = (s) => { const t = cleanPartnerText(s, 30); if (t && kw.length < 40 && !kw.includes(t)) kw.push(t); };
@@ -7823,6 +7865,7 @@ function partnerFromApprovedServer(r) {
     tone: ['blue', 'cream', 'mint'][String(r.id).length % 3],
     gender: '',
     career: cleanPartnerText(r.career, 30),
+    careerYears,
     times: Array.isArray(r.times) ? r.times.map((t) => cleanPartnerText(t, 12)).filter(Boolean).slice(0, 5) : ['오전', '오후'],
     intro: cleanPartnerText(r.intro, 160),
     photo: safePartnerUrl(r.photo, 300),
@@ -7831,6 +7874,10 @@ function partnerFromApprovedServer(r) {
     insuranceChecked: insuranceCovered,
     licenseYear: (Number.isFinite(Number(r.licenseYear)) && Number(r.licenseYear) > 1900) ? Number(r.licenseYear) : null,
     licenseMasked: cleanPartnerText(r.licenseMasked, 20),
+    careerHighlights,
+    education,
+    patent,
+    publicNameConsent,
   };
 }
 /* 승인 목록을 PARTNERS 앞에 반영(기존 live 항목은 교체). 추가된 수를 돌려준다. */
@@ -10169,12 +10216,12 @@ function finishAuth(role, sess, opts) {
   }
   if (role === 'admin') {
     if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=253#screen=admin'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=254#screen=admin'; } catch (_) {} }, 500);
     return;
   }
   if (role === 'teacher') {
     if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-    setTimeout(() => { try { location.href = 'ops.html?v=253#screen=tp-home'; } catch (_) {} }, 500);
+    setTimeout(() => { try { location.href = 'ops.html?v=254#screen=tp-home'; } catch (_) {} }, 500);
     return;
   }
   if (ctxRef) ctxRef.toast(o.signup ? `${A.name} 님, 가입을 마쳤어요` : '로그인됐어요');
@@ -10280,12 +10327,12 @@ function handleKakaoRedirect(ctx) {
     }
     if (role === 'admin') {
       if (ctxRef) ctxRef.toast('관리자 계정으로 로그인했어요. 운영 콘솔로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=253#screen=admin'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=254#screen=admin'; } catch (_) {} }, 500);
       return;
     }
     if (role === 'teacher') {
       if (ctxRef) ctxRef.toast('선생님 계정으로 로그인했어요. 선생님 화면으로 이동합니다');
-      setTimeout(() => { try { location.href = 'ops.html?v=253#screen=tp-home'; } catch (_) {} }, 500);
+      setTimeout(() => { try { location.href = 'ops.html?v=254#screen=tp-home'; } catch (_) {} }, 500);
       return;
     }
     if (ctxRef) {
@@ -13861,6 +13908,69 @@ function fitItemsOf(p) {
   return FIT_BY_FIELD[f] || FIT_BY_FIELD[p.fieldLabel] || ['집에서 1:1 재활 운동을 받고 싶어요', '병원·센터에서 배운 운동을 집에서 이어가고 싶어요'];
 }
 
+/* v254 — 승인 선생님 확장 프로필(relay v2.14 /api/teachers/approved):
+   핵심 경력 · 주요 교육/이수 · 보유 특허. 값이 비면 섹션 자체를 그리지 않는다(빈 상자·가짜 채움 0).
+   · 특허명은 등록번호로 확인된 정확한 명칭만 붙인다 — 모르는 번호는 서버 문구(등록특허 제…호)만 그대로 보여준다.
+   · 이름은 서버가 publicNameConsent 를 반영해 내려준 값(name)을 그대로 쓴다. */
+const PATENT_TITLE_BY_NO = {
+  '10-2490501': '장애인 재활 지원 시스템 및 그 운용 방법',
+};
+function patentOf(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  let title = '';
+  Object.keys(PATENT_TITLE_BY_NO).forEach((no) => { if (!title && s.indexOf(no) >= 0) title = PATENT_TITLE_BY_NO[no]; });
+  return { raw: s, title };
+}
+/* v254 — 경력 표기: careerYears(숫자) 우선, 없으면 서버 경력 문구('20년' 등)를 '경력 20년'으로 맞춘다. */
+function careerLabelOf(p) {
+  if (!p) return '';
+  const n = Number(p.careerYears);
+  if (Number.isFinite(n) && n > 0) return `경력 ${Math.round(n)}년`;
+  const c = String(p.career || '').trim();
+  if (!c) return '';
+  return `경력 ${/^\d+$/.test(c) ? `${c}년` : c}`;
+}
+function extendedProfileHtml(p, show) {
+  if (!show || !p) return '';
+  const highlights = Array.isArray(p.careerHighlights) ? p.careerHighlights : [];
+  const education = Array.isArray(p.education) ? p.education : [];
+  const pat = patentOf(p.patent);
+  let out = '';
+  if (highlights.length) {
+    out += `
+    <!-- v254 — 핵심 경력(승인 선생님 확장 프로필 · 빈 값이면 섹션 숨김) -->
+    <section class="sec v254-sec" id="detailCareerSec254" aria-labelledby="detailCareerH254">
+      <div class="sec-head"><h3 id="detailCareerH254">핵심 경력</h3><span class="v254-count">${highlights.length}개</span></div>
+      <ul class="v254-list" id="detailCareerList254">
+        ${highlights.map((t) => `<li class="v254-row"><span class="v254-ic" aria-hidden="true">${icon('badge-check', { size: 15 })}</span><span class="v254-t">${esc(t)}</span></li>`).join('')}
+      </ul>
+    </section>`;
+  }
+  if (education.length) {
+    out += `
+    <!-- v254 — 주요 교육/이수 -->
+    <section class="sec v254-sec" id="detailEduSec254" aria-labelledby="detailEduH254">
+      <div class="sec-head"><h3 id="detailEduH254">주요 교육 · 이수</h3><span class="v254-count">${education.length}개</span></div>
+      <ul class="v254-list" id="detailEduList254">
+        ${education.map((t) => `<li class="v254-row"><span class="v254-ic is-edu" aria-hidden="true">${icon('check', { size: 14 })}</span><span class="v254-t">${esc(t)}</span></li>`).join('')}
+      </ul>
+    </section>`;
+  }
+  if (pat) {
+    out += `
+    <!-- v254 — 보유 특허 -->
+    <section class="sec v254-sec" id="detailPatentSec254" aria-labelledby="detailPatentH254">
+      <div class="sec-head"><h3 id="detailPatentH254">보유 특허</h3></div>
+      <div class="v254-patent" id="detailPatentCard254">
+        <span class="v254-patent-ic" aria-hidden="true">${icon('verified', { size: 22 })}</span>
+        <div class="v254-patent-txt">${pat.title ? `<b class="v254-patent-name">「${esc(pat.title)}」</b>` : ''}<span class="v254-patent-no">${esc(pat.raw)}</span></div>
+      </div>
+    </section>`;
+  }
+  return out;
+}
+
 /* v217 — credRow·row 도 값(b·s·v)을 항상 이스케이프한다(승인 선생님 면허 등 외부 문자열이 innerHTML로 샜던 지점) */
 function credRow(ic, b, s) {
   return `<div class="cred"><span class="ic">${icon(ic, { size: 20, stroke: 2 })}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`;
@@ -13890,7 +14000,7 @@ function html(ctx, id) {
   const verifyCareer = careerOk ? '경력 확인 완료' : '경력 확인 후 공개';
   const verifyEdu = (p.verified && p.verified.education === 'verified') ? '교육 이수 확인 완료' : '교육 이수 내역은 확인 후 공개';
 
-  const headMeta = `${p.license} · ${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
+  const headMeta = `${p.license} · ${(example ? '' : (careerLabelOf(p) ? careerLabelOf(p) + ' · ' : ''))}${fieldDisp} · ${DETAIL_REGION}${bookable ? ' 바로 예약' : ''}`;
   const fitItems = fitItemsOf(p);
 
   /* 가용 박스 — '지금 할 수 있어요' 양성 우선 · 아직 안 되는 것은 '예약·결제' 시점형으로만 */
@@ -13978,6 +14088,8 @@ function html(ctx, id) {
       <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:17px">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="notice" style="margin-top:14px">* ${esc(BRAND.disclaimer)}</p>
     </div>`}
+
+    ${extendedProfileHtml(p, !example)}
 
     <div class="sec">
       <div class="sec-head"><div><h3>방문 후기</h3><p>실제 방문 후기에만 남겨요</p></div></div>
@@ -16864,8 +16976,8 @@ function roleSwitch239Html() {
   return `<section class="my-role239 my-role239--set" id="myRoleSwitch239" aria-label="모드 전환">
     <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
       <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=253#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=253#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=254#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=254#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
     </div>
   </section>`;
 }
@@ -16925,11 +17037,11 @@ function html(ctx) {
      선생님 '선생님 업무'(선생님 홈으로) / 관리자 '운영'(운영 콘솔로). 관리자 모드 전환은 설정(톱니) 화면으로 옮겼다. */
   const mentorTitle = u.admin ? '운영' : (u.teacher ? '선생님 업무' : '선생님이신가요?');
   const mentorRows = [];
-  if (u.admin) mentorRows.push(`<a href="ops.html?v=253#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
-  if (u.teacher) mentorRows.push(`<a href="ops.html?v=253#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.admin) mentorRows.push(`<a href="ops.html?v=254#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.teacher) mentorRows.push(`<a href="ops.html?v=254#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   if (!u.admin && !u.teacher) {
     mentorRows.push(`<button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`);
-    mentorRows.push(`<a href="ops.html?v=253" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+    mentorRows.push(`<a href="ops.html?v=254" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   }
   const profile = u.loggedIn
     ? `<div class="profile">
@@ -18927,8 +19039,8 @@ window.__ttokttok = {
   payIsLive: pay.payIsLive,
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
-  opsUrl: 'ops.html?v=253',
-  version: 'v253',
+  opsUrl: 'ops.html?v=254',
+  version: 'v254',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,
