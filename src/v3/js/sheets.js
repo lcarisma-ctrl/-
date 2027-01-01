@@ -7,7 +7,7 @@ import {
   REGION_SHEET_LEAD, regionSubOf, monthCalendarHTML, isPartnerReviewing,
   REPORT_TARGETS, reportTargetOf, SUPPORT_TEL, escHtml, escA,
   CONDS, normalizeCond, ORTHO_COND, isOrthoPartner, realPartners, supplyState, SUPPLY_STATE, isExamplePartner, isPartnerApproved, isPartnerBookable,
-  FREE_EVAL_SENTENCE, condLabelOf, consultTypeForPlan,
+  FREE_EVAL_SENTENCE, condLabelOf, consultTypeForPlan, trustItems,
 } from './data.js';
 import { requestOtp, verifyOtp, otpErrorText, normPhone, fmtPhone, maskPhone, digits, sessionPhone, sessionToken, accountRole, appendConsent, wipeDeviceStorage } from './core/auth.js';
 import { api } from './core/api.js';
@@ -459,6 +459,18 @@ export function openSupplyNotify(ctx, opts) {
   });
 }
 
+/* ---------- v256 — 예약하기 시트 안 신뢰 3항목(홈 하단에서 옮김) ----------
+   홈 하단 시트에 있던 '면허 확인 · 보험 예정 · 24시간 전 환불' 한 줄을 예약 시트 안으로 옮겼다(대표님 선택 A안).
+   문구는 trustItems() 단일 소스(보험 미가입 insuranceActive:false 이면 '보험 예정', 면허 확인 전에는 '면허 확인' — 가입·확인으로 오인되는 문구 0).
+   같은 내용은 이 카드 한 곳에서만 1회 보여 준다. */
+function trustCard256() {
+  return '<div class="trust-card256" id="tNotifyTrust256" role="list" aria-label="똑똑쌤 신뢰 기준">'
+    + trustItems().map((t) => `<div class="trust-row256" role="listitem" data-trust="${escHtml(t.id)}">`
+      + `<span class="trust-ic256" aria-hidden="true">${icon(t.icon, { size: 16, stroke: 2 })}</span>`
+      + `<span class="trust-tx256"><b>${escHtml(t.chip || t.title)}</b><small>${escHtml(t.sub)}</small></span></div>`).join('')
+    + '</div>';
+}
+
 /* ---------- v225 — 상세 알림 시트: 예시(S0 example-notice) · 확인 완료·예약 준비 중(S1 teacher-notice) ---------- */
 export function openTeacherNotify(ctx, p) {
   const nm = (p && (p.shortName || p.name)) || '선생님';
@@ -479,6 +491,7 @@ export function openTeacherNotify(ctx, p) {
   openSheet(title,
     `<p class="sheet-lead">${lead}</p>`
     + `<p class="sheet-lead sheet-ctx225"><b>${ctxLine}</b></p>`
+    + trustCard256()
     + '<div class="field" id="fTNotify"><label for="inTNotify">휴대폰 번호</label>'
     + '<input id="inTNotify" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel"><p class="err">휴대폰 번호를 정확히 입력해 주세요</p>'
     + '<p class="sheet-help225">알림을 받을 번호예요</p></div>'

@@ -1,5 +1,5 @@
 import { icon } from '../icons.js';
-import { trustItems, PARTNERS, PLANS, supplyState, SUPPLY_STATE, realPartners, isPartnerBookable, consultTypeForPlan } from '../data.js';
+import { PARTNERS, PLANS, supplyState, SUPPLY_STATE, realPartners, isPartnerBookable, consultTypeForPlan } from '../data.js';
 import * as store from '../core/store.js';
 import { gateSkipped } from '../core/gate.js';
 
@@ -24,7 +24,10 @@ export const title = '똑똑쌤 — 병원 밖에서도, 재활은 계속되어�
      홈 화면을 세로 flex 컬럼으로 두고 히어로가 남는 세로 공간을 모두 채워 사진이 시트 바로 위까지 내려오고,
      흰 시트(예약하기 + 상태 1줄 + 신뢰 칩 3개)는 내용 높이만큼 탭바 바로 위에 도킹한다
      (그 아래 로그인 스트립·다음 방문 카드는 기존 8px 디바이더 밴드 그대로).
-   · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생 */
+   · 시안(concept-a)의 가짜 숫자(예약 가능 42명 · 리뷰 2,410개)는 넣지 않는다 — 모든 숫자는 실제 승인 선생님에서만 파생
+   · v256 — 대표님 선택 A안(2027-01-02 07:52): 하단 흰 시트에서 신뢰 3줄(면허 확인 · 보험 예정 · 24시간 전 환불)을 걷어내
+     예약하기 시트(상세 CTA → openTeacherNotify) 안으로 옮긴다. 홈 하단은 [예약하기 →] + 1줄 요약 배너만 남기고
+     요약 문구도 짧게 정돈한다(확인을 마친 선생님 1명 · 예약 준비 중 → 선생님 1명 · 예약 준비 중). */
 function gateShowing(ctx) {
   try {
     if (document.documentElement.classList.contains('gate-open')) return true;
@@ -68,9 +71,10 @@ export function html(ctx) {
        상태 카드는 버튼을 걷어내고 한 줄 캡션(호박 점 + 현황)으로 줄여 홈이 한 화면에 그대로 들어오게 한다 */
     statusCard = `<p class="home-status246" id="homeStatus244" role="note" aria-label="선생님 합류 현황"><span class="status246-dot" aria-hidden="true"></span><span id="homeStatusTxt244">면허·경력 확인 중인 선생님 모집 중</span></p>`;
   } else {
+    /* v256 — 1줄 요약 배너 문구를 짧게(실제 승인 선생님 수에서만 파생 · 보험 전에는 '예약 준비 중' 정직 표기 유지) */
     const sTxt = bookableCount >= 1
-      ? `지금 예약할 수 있는 선생님 ${bookableCount}명`
-      : `확인을 마친 선생님 ${realCount}명 · 예약 준비 중`;
+      ? `예약 가능한 선생님 ${bookableCount}명`
+      : `선생님 ${realCount}명 · 예약 준비 중`;
     statusCard = `<button class="status244 is-link" id="homeStatus244" type="button" data-act="pick" aria-label="${esc(sTxt)} · 선생님 찾기로 이동">
       <span class="status244-dot" aria-hidden="true"></span>
       <span class="status244-txt" id="homeStatusTxt244">${esc(sTxt)}</span>
@@ -78,8 +82,7 @@ export function html(ctx) {
     </button>`;
   }
 
-  /* v244 — 신뢰 칩 3개(면허 · 보험 · 환불): 시트 아래 조용한 한 줄. 합류 인원은 상태 카드가 맡는다 */
-  const trust = trustItems().map((t) => `<span class="trust-chip214" role="listitem" title="${esc(t.title)} — ${esc(t.sub)}" aria-label="${esc(t.title)} — ${esc(t.sub)}">${icon(t.icon, { size: 13, stroke: 2 })}${esc(t.chip || t.title)}</span>`).join('');
+  /* v256 — 홈 하단 신뢰 3줄(면허 확인 · 보험 예정 · 24시간 전 환불) 제거: 예약하기 시트(#tNotifyTrust256) 안에서 1회만 보여 준다 */
 
   /* v251 — 게스트 로그인 띠(58px 스트립)를 시트 안 13px 한 줄로 흡수한다(디자인 감사 P0-2 · 하단 3단 적층 제거)
      · 왼쪽 안내 문구(#4E5968) + 오른쪽 '로그인'(#1B64DA 600 · 44px 터치) 한 줄 — 시트(끝) → 8px 갭 → 흰 띠 3단 적층 0 */
@@ -123,7 +126,6 @@ export function html(ctx) {
   <section class="sheet244 sheet247" id="homeSheet244" aria-label="예약 시작">
     <button class="btn hero244-main" id="homePick244" type="button" data-act="pick">예약하기 ${icon('arrow-right', { size: 19, stroke: 2 })}</button>
     ${statusCard}
-    <div class="trust-line214 trust-line244" id="homeTrust209" role="list" aria-label="똑똑쌤 신뢰 기준">${trust}</div>
     ${loginLine}
   </section>
 

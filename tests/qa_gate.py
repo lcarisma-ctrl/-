@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""똑똑쌤 배포 전 QA 게이트 — v255 (환자 앱 v3 본체 + 운영 콘솔 v254 ops.html + 선생님 페이지 5탭 · 선생님 확장 프로필 · 알림함 · 보호자 리포트)
+"""똑똑쌤 배포 전 QA 게이트 — v256 (환자 앱 v3 본체 + 운영 콘솔 v3 ops.html + 선생님 페이지 5탭 · 홈 하단 정리 · 예약 시트 신뢰 3항목)
 
 v159에서 환자 앱이 v3 틀(src/v3 → index.html)로 바뀌었다. v158까지의 레거시 스위트
 (app.v32~v158.test.js · e2e_chromium.py · qa_v24.py · contrast_v45.py · print_*)는
@@ -8,8 +8,8 @@ v158 앱의 문구·마커·크기 예산을 기준으로 쓰여 v186 산출물�
 
 v230 CI 게이트 단계:
   build     build.py(index.html·ops.html) + build_demo.py(demo.html) → 산출물·템플릿 버전 표기 일치
-  jsdom     app.v230.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v229 회귀 + v230(홈 신뢰 칩 1줄 정렬·S0 배너 제거→안내 시트·글자 크기 md 고정·마이 설정 메뉴 제거)
-  verify    v3_verify_v253.py — Playwright(Chromium): v229 전체 회귀 + v230 실측(신뢰 칩 1줄 가운데 정렬 360~430 · S0 안내 시트 · 마이 글자 크기 메뉴 제거 · 저장 sm/lg 무시 md 고정) + AA ≥4.5 + 콘솔 오류 0
+  jsdom     app.v256.test.js — 버전 마커 · 크기 예산(실측+10%) · 정책 문자열 · 옛 문구 회귀 0 · v3 jsdom 부팅/정책 시트/FAQ + v194~v255 회귀 + v256(홈 하단 신뢰 3줄 제거·1줄 요약 배너·예약 시트 신뢰 3항목)
+  verify    v3_verify_v256.py — Playwright(Chromium): v229~v255 전체 회귀 + v256 실측(홈 하단 신뢰 3줄 제거 · 1줄 요약 배너 · 여백 실측 · 예약 시트 신뢰 3항목 · 390×844/390×667) + AA ≥4.5 + 콘솔 오류 0
 
 실행:
   python3 tests/qa_gate.py                  # build → jsdom → verify 전부
@@ -29,11 +29,11 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_VERSION = "v255"
-JSDOM_SUITES = ["app.v255.test.js"]
-VERIFY_SCRIPT = "v3_verify_v255.py"
+EXPECTED_VERSION = "v256"
+JSDOM_SUITES = ["app.v256.test.js"]
+VERIFY_SCRIPT = "v3_verify_v256.py"
 FLOW_VERIFY_SCRIPT = ""
-EXTRA_VERIFY_SCRIPTS = ["v3_verify_v255_ops.py", "v3_verify_v255_teacher.py"]
+EXTRA_VERIFY_SCRIPTS = ["v3_verify_v256_ops.py", "v3_verify_v256_teacher.py"]
 
 steps_order = ["build", "jsdom", "verify"]
 
