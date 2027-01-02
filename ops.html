@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#F2F4F6">
-  <!-- v256 — CSP 베이스라인: 인라인 스크립트·스타일, 국내 중계 서버(49-247-132-133.sslip.io)만 허용 -->
+  <!-- v257 — CSP 베이스라인: 인라인 스크립트·스타일, 국내 중계 서버(49-247-132-133.sslip.io)만 허용 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://49-247-132-133.sslip.io; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="똑똑쌤 운영 콘솔 · 선생님 v256 — 오늘 · 배정 · 상담 · 정산 · 더보기 · 선생님 오늘·일정·환자·정산·내 정보">
-  <meta name="app-version" content="v256">
+  <meta name="description" content="똑똑쌤 운영 콘솔 · 선생님 v257 — 오늘 · 배정 · 상담 · 정산 · 더보기 · 선생님 오늘·일정·환자·정산·내 정보">
+  <meta name="app-version" content="v257">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="똑똑쌤 운영">
@@ -1185,6 +1185,16 @@ body { color: var(--ink); }
 .tp-report-preview .rp-line + .rp-line { margin-top: 3px; }
 /* v255 — 복사한 요약의 빈 줄(구역 구분)을 미리보기에서도 그대로 보여 준다 */
 .tp-report-preview .rp-line.rp-gap { height: 5px; }
+/* ==========================================================================
+   똑똑쌤 v257 — 선생님 페이지 터치 영역 보강 (390px 실측 감사 · 시각 크기는 그대로)
+   · button.tp-vname(환자 이름 버튼 · 오늘/일정) 높이 24px → 위아래 10px 패딩 + 같은 음수 마진으로 44px 히트 영역
+     (overflow:hidden 이라 ::after 확장은 잘리므로 패딩·음수 마진을 쓴다 · 카드 높이 변화 0)
+   · .tp-cal-today(달력 "오늘") 42×36 → 최소 44×44
+   · .tp-linkbtn("편집") 34×32 → 최소 44×44
+   ========================================================================== */
+button.tp-vname { padding: 10px 0; margin: -10px 0; }
+.tp-cal-today { min-height: 44px; min-width: 44px; }
+.tp-linkbtn { min-height: 44px; min-width: 44px; }
 </style>
   <script>
     // 글자 크기 — 환자 앱과 같은 기준(항상 기본 md)
@@ -1261,7 +1271,7 @@ body { color: var(--ink); }
   </div>
 
   <script>/* ==========================================================================
-   똑똑쌤 v256 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
+   똑똑쌤 v257 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
    · 세션 키(환자 앱과 같은 출처에서 공유): ttokttok_auth_session_v1 · ttokttok_signup_v1 · ttokttok_admin_session_v1
    · 중계 서버(relay v2.12): https://49-247-132-133.sslip.io
    · 관리자 인증: X-Admin-Token (OTP 응답의 admin_token · /api/otp/send · /api/otp/verify)
@@ -1280,7 +1290,7 @@ body { color: var(--ink); }
     audit: 'ttokttok_ops_audit_v253'
   };
   var TRUST_SEC = 30 * 24 * 3600;
-  var VERSION = 'v256';
+  var VERSION = 'v257';
 
   var OPS = W.OPS = {
     version: VERSION,
@@ -1336,6 +1346,12 @@ body { color: var(--ink); }
     if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
     if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
     return d || '';
+  };
+  /* v257 — 경력 표기 단일 소스: 지원서·승인 행의 careerYears(1~70 숫자)를 먼저 쓰고, 없으면 career 문구를 그대로 쓴다. */
+  OPS.careerTxt = function (row) {
+    var n = Number(row && row.careerYears);
+    if (isFinite(n) && n > 0 && n <= 70) return Math.round(n) + '년';
+    return String((row && row.career) || '').trim();
   };
   OPS.won = function (n) {
     var v = Math.round(Number(n) || 0);
@@ -1571,8 +1587,8 @@ body { color: var(--ink); }
       { id: 'BK261231-DEMO1', kind: 'booking', status: 'received', receivedAt: t + 'T09:12:00+09:00', name: '김○은', phone: '01000001234', phoneMasked: '010-****-1234', region: '경기 고양시 일산동구', symptoms: '무릎 수술 후 보행·계단 불편', wishTime: '평일 오전', passName: '첫 방문 평가', passId: 'eval', note: '무릎 전방십자인대 수술 6주 차예요.', field: '', source: 'app' },
       { id: 'BK261231-DEMO2', kind: 'booking', status: 'confirmed', receivedAt: t + 'T08:40:00+09:00', name: '박○호', phone: '01000005678', phoneMasked: '010-****-5678', region: '파주시 야당동', symptoms: '허리 디스크 · 오래 앉으면 통증', wishTime: '오늘 오후', passName: '4회권', passId: 'p4', note: '', field: '', source: 'app', dateIso: t, time: '14:00', teacher: '김하늘', memo: '' },
       { id: 'BK261230-DEMO3', kind: 'booking', status: 'contacted', receivedAt: '2026-12-30T17:22:00+09:00', name: '이○숙', phone: '01000009999', phoneMasked: '010-****-9999', region: '일산동구 백석동', symptoms: '[전화 문의] 8회권 결제 전에 선생님 경력을 알고 싶어요', wishTime: '전화 문의 · 오전', passName: '전화 문의', passId: 'consult', note: '8회권 결제 전에 선생님 경력을 알고 싶어요', field: '전화 문의', source: 'consult' },
-      { id: 'TC261231-DEMO4', kind: 'teacher', status: 'received', receivedAt: t + 'T10:05:00+09:00', name: '최○우', phone: '01000002222', phoneMasked: '010-****-2222', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서', '보험증권'], days: ['월', '수', '금'], times: ['오전', '오후'], districts: ['고양시 일산동구', '파주시'], intro: '정형 수술 후 보행 재활을 주로 합니다.' },
-      { id: 'TC261230-DEMO5', kind: 'teacher', status: 'approved', receivedAt: '2026-12-30T11:30:00+09:00', name: '김○늘', phone: '01000002041', phoneMasked: '010-****-2041', region: '파주시 운정동', field: '뇌졸중·신경계', career: '10년', license: '작업치료사', licenseYear: 2014, docs: ['면허증', '경력증명서', '보험증권'], days: ['화', '목'], times: ['오전'], districts: ['파주시'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.' }
+      { id: 'TC261231-DEMO4', kind: 'teacher', status: 'received', receivedAt: t + 'T10:05:00+09:00', name: '최○우', phone: '01000002222', phoneMasked: '010-****-2222', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', careerYears: 7, license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서', '보험증권'], days: ['월', '수', '금'], times: ['오전', '오후'], districts: ['고양시 일산동구', '파주시'], intro: '정형 수술 후 보행 재활을 주로 합니다.' },
+      { id: 'TC261230-DEMO5', kind: 'teacher', status: 'approved', receivedAt: '2026-12-30T11:30:00+09:00', name: '김○늘', phone: '01000002041', phoneMasked: '010-****-2041', region: '파주시 운정동', field: '뇌졸중·신경계', career: '10년', careerYears: 10, license: '작업치료사', licenseYear: 2014, docs: ['면허증', '경력증명서', '보험증권'], days: ['화', '목'], times: ['오전'], districts: ['파주시'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.' }
     ];
   }
   function demoOrders() {
@@ -1593,7 +1609,7 @@ body { color: var(--ink); }
   }
   function demoTeachers() {
     return [
-      { id: 'TC261230-DEMO5', name: '김○늘', license: '작업치료사', field: '뇌졸중·신경계', career: '10년', districts: ['파주시'], days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', licenseVerified: true, careerVerified: true, insuranceChecked: true, bookable: false }
+      { id: 'TC261230-DEMO5', name: '김○늘', license: '작업치료사', field: '뇌졸중·신경계', career: '10년', careerYears: 10, districts: ['파주시'], days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', licenseVerified: true, careerVerified: true, insuranceChecked: true, bookable: false }
     ];
   }
   function demoReviews() {
@@ -2080,7 +2096,7 @@ body { color: var(--ink); }
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="opsGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=256">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=257">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=tp-home">선생님 화면 보기</a></div>';
 
     return '<section class="op-gate" aria-labelledby="opsGateTitle">'
       + brand + head + note + err + body + links
@@ -2498,7 +2514,9 @@ body { color: var(--ink); }
     var bits = [];
     if (it.kind === 'teacher') {
       if (it.field) bits.push(it.field);
-      if (it.career) bits.push('경력 ' + it.career);
+      /* v257 — careerYears(1~70 숫자) 우선, 없으면 career 문구 */
+      var ct = OPS.careerTxt(it);
+      if (ct) bits.push('경력 ' + ct);
       if (it.license) bits.push(String(it.license) + (it.licenseYear ? ' ' + it.licenseYear + '년' : ''));
       var ds = Array.isArray(it.districts) && it.districts.length ? it.districts : (it.region ? [it.region] : []);
       if (ds.length) bits.push(ds.slice(0, 2).join('·'));
@@ -2615,7 +2633,9 @@ body { color: var(--ink); }
     html += irow('연락처', esc(phoneTxt) + (it.phoneMasked && digits ? '<span class="sub">' + esc(it.phoneMasked) + '</span>' : ''));
     if (isT) {
       if (it.field) html += irow('분야', esc(it.field));
-      if (it.career) html += irow('경력', esc(it.career));
+      /* v257 — 경력은 careerYears(숫자) 우선 표시 */
+      var ct = OPS.careerTxt(it);
+      if (ct) html += irow('경력', esc(ct));
       if (it.license) html += irow('면허', esc(String(it.license) + (it.licenseYear ? ' · ' + it.licenseYear + '년 취득' : '')) + (it.licenseNo ? '<span class="sub">면허번호 ' + esc(it.licenseNo) + '</span>' : ''));
       var ds = Array.isArray(it.districts) && it.districts.length ? it.districts.join(', ') : (it.region || '');
       if (ds) html += irow('활동 지역', esc(ds));
@@ -3208,7 +3228,7 @@ body { color: var(--ink); }
     html += '<section class="op-sec" aria-label="바로 가기">'
       + secLabel('바로 가기')
       + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=256"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=257"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱으로 돌아가기</b><span>똑똑쌤 환자·보호자 앱</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<a class="op-menu-row" href="#screen=tp-home"><span class="mic is-green" aria-hidden="true">' + icon('user', { size: 19 }) + '</span><span class="m-txt"><b>선생님 화면 보기</b><span>선생님 페이지 · 오늘·일정·환자·정산</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row is-danger" type="button" data-act="logout"><span class="mic is-gray" aria-hidden="true">' + icon('logout', { size: 19 }) + '</span><span class="m-txt"><b>로그아웃</b><span>환자 앱과 같은 로그인 세션을 함께 지워요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -3266,7 +3286,8 @@ body { color: var(--ink); }
         if (t.insuranceChecked === true || t.insuranceCovered === true) badges.push('보험 확인');
         if (t.grade && ({ standard: '일반 등급', verified: '인증 등급', master: '마스터 등급' })[String(t.grade)]) badges.push(({ standard: '일반 등급', verified: '인증 등급', master: '마스터 등급' })[String(t.grade)]);
         var ds = Array.isArray(t.districts) && t.districts.length ? t.districts.join('·') : (t.region || '');
-        var line1 = [t.field, t.career ? '경력 ' + t.career : '', t.license].filter(Boolean).join(' · ');
+        var ct = OPS.careerTxt(t);
+        var line1 = [t.field, ct ? '경력 ' + ct : '', t.license].filter(Boolean).join(' · ');
         var line2 = [ds, Array.isArray(t.days) && t.days.length ? t.days.join('·') + '요일' : ''].filter(Boolean).join(' · ');
         return '<button class="op-row" type="button" data-open-teacher="' + esc(t.id || '') + '">'
           + '<span class="r-top"><span class="op-chip is-teacher">승인</span><span class="r-name">' + esc(t.name || '승인 선생님') + '</span>'
@@ -3696,7 +3717,7 @@ body { color: var(--ink); }
     if (logs.length) html += '<div class="op-pad" style="margin-top:10px"><button class="btn line" type="button" data-act="audit-clear" style="min-height:46px;border-radius:14px;font-weight:700">이 기기의 감사 로그 비우기</button></div>';
     html += '</section>';
     html += '<section class="op-sec">' + secLabel('환자 앱 점검') + '<div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=256"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=257"><span class="mic is-gray" aria-hidden="true">' + icon('home', { size: 19 }) + '</span><span class="m-txt"><b>환자 앱 홈 미리보기</b><span>홈 상태 카드 · 로딩 표시는 환자 앱에서 확인해요</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '</div></section>';
     return html;
   }
@@ -3708,7 +3729,7 @@ body { color: var(--ink); }
     var html = subBar('설정 · 역할 전환', '환자 앱과 같은 로그인 세션을 써요(ttokttok_auth_session_v1 · ttokttok_admin_session_v1)');
     html += '<section class="op-sec">' + secLabel('역할 전환')
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=256">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=257">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<a role="tab" aria-selected="false" href="#screen=tp-home">' + icon('file-check', { size: 18 }) + '<span>선생님</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('shield', { size: 18 }) + '<span>운영</span></button>'
       + '</div>'
@@ -3737,7 +3758,7 @@ body { color: var(--ink); }
       + r('이름', esc(t.name || '승인 선생님'))
       + r('면허', esc(t.license || '—'))
       + r('분야', esc(t.field || '—'))
-      + r('경력', esc(t.career || '—'))
+      + r('경력', esc(OPS.careerTxt(t) || '—'))
       + r('활동 지역', esc(ds))
       + r('가능 요일', esc(Array.isArray(t.days) && t.days.length ? t.days.join(' · ') : '—'))
       + r('소개', esc(t.intro || '—'))
@@ -3771,7 +3792,7 @@ body { color: var(--ink); }
 
 ;
 /* ==========================================================================
-   똑똑쌤 v253→v256 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
+   똑똑쌤 v253→v257 — 선생님 페이지 v3 (#screen=tp-home) + 알림함 · 보호자 리포트 미리보기
    · 390px 모바일 전용 풀프레임 · 운영 콘솔과 같은 v3 토큰·컴포넌트 재사용
    · 하단 캡슐 5탭: 오늘 · 일정 · 환자 · 정산 · 내 정보
    · 인증: 환자 앱과 같은 세션(ttokttok_auth_session_v1 · ttokttok_signup_v1) —
@@ -4104,7 +4125,7 @@ body { color: var(--ink); }
         { id: 'BK-DEMO-T3', kind: 'booking', status: 'completed', name: '이○숙', phoneMasked: '010-****-9999', region: '일산동구 백석동', symptoms: '뇌졸중 후 보행 재활', wishTime: '오전', passName: '10회권', passId: 'p10', dateIso: d3, time: '11:00', teacher: '김하늘', receivedAt: d3 + 'T08:00:00+09:00' },
         { id: 'BK-DEMO-T4', kind: 'booking', status: 'completed', name: '박○호', phoneMasked: '010-****-5678', region: '파주시 야당동', symptoms: '허리 디스크 · 오래 앉으면 통증', wishTime: '오후', passName: '4회권', passId: 'p4', dateIso: d10, time: '14:00', teacher: '김하늘', receivedAt: d10 + 'T08:00:00+09:00' }
       ],
-      profile: { name: '김하늘', license: '작업치료사', career: '10년', field: '뇌졸중·신경계', districts: ['파주시'], region: '파주시', days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', status: 'approved' },
+      profile: { name: '김하늘', license: '작업치료사', career: '10년', careerYears: 10, field: '뇌졸중·신경계', districts: ['파주시'], region: '파주시', days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', status: 'approved' },
       approved: { verified: { identity: true, license: true, career: true }, insuranceChecked: false, approvedAt: today + 'T09:00:00+09:00' },
       records: {
         'BK-DEMO-T3': [{ id: 'RC-DEMO-1', bookingId: 'BK-DEMO-T3', kind: 'journal', at: d3 + 'T12:10:00+09:00', date: d3, visitDate: d3, pain: 2, condition: 4, activities: ['걷기', '계단'], note: '계단 오를 때 무릎 흔들림이 줄었어요.', nextFocus: '균형' }],
@@ -4421,12 +4442,12 @@ body { color: var(--ink); }
     var note = notice ? '<p class="gate-ok" role="status">' + esc(notice) + '</p>' : '';
     var links = g.step === 'otp'
       ? '<div class="gate-links"><button type="button" id="tpGateBack">번호 다시 입력</button></div>'
-      : '<div class="gate-links"><a href="index.html?v=256">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
+      : '<div class="gate-links"><a href="index.html?v=257">환자 앱으로 가기</a><span aria-hidden="true">·</span><a href="#screen=admin">운영 콘솔</a></div>';
     return '<section class="op-gate tp-gate" aria-labelledby="tpGateTitle">'
       + brand + head + note + err + body + links
       + '<div class="op-gate-foot">'
       + (demo ? '<p><b>시연용 미리보기</b> · 실제 문자 인증과 서버 전송을 하지 않아요.</p>'
-        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=256#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
+        : '<p>선생님 지원서에 등록한 번호로만 열려요. 지원 전이면 <a href="index.html?v=257#/apply">선생님 지원서</a>를 먼저 접수해 주세요.</p>')
       + '</div></section>';
   }
   OPS.tpGateHtml = tpGateHtml;
@@ -4705,7 +4726,7 @@ body { color: var(--ink); }
 
     /* 바로 가기 */
     html += '<section class="op-sec" aria-label="바로 가기"><div class="tp-links">'
-      + '<a class="tp-link" href="index.html?v=256">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
+      + '<a class="tp-link" href="index.html?v=257">' + icon('home', { size: 18 }) + '<span>환자 앱</span></a>'
       + '<a class="tp-link" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영 콘솔</span></a>'
       + '</div></section>';
     return html;
@@ -4959,7 +4980,8 @@ body { color: var(--ink); }
     var name = (app && app.name) || (apr && apr.name) || '선생님';
     var metaBits = [];
     if (app && app.license) metaBits.push(app.license);
-    if (app && app.career) metaBits.push('경력 ' + app.career);
+    var ct = OPS.careerTxt(app);
+    if (ct) metaBits.push('경력 ' + ct);
     if (app && app.field) metaBits.push(app.field);
     var area = app && Array.isArray(app.districts) && app.districts.length ? app.districts.join(' · ') : ((app && app.region) || '');
     var badges = '';
@@ -4982,7 +5004,7 @@ body { color: var(--ink); }
       + '</div></section>';
 
     html += '<section class="op-sec" aria-label="선생님 메뉴"><div class="op-menu-card">'
-      + '<a class="op-menu-row" href="index.html?v=256#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
+      + '<a class="op-menu-row" href="index.html?v=257#/apply"><span class="mic" aria-hidden="true">' + icon('file-check', { size: 19 }) + '</span><span class="m-txt"><b>선생님 지원서</b><span>지원서 내용 보기 · 수정</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></a>'
       + '<button class="op-menu-row" type="button" data-tp-open="guide"><span class="mic" aria-hidden="true">' + icon('info', { size: 19 }) + '</span><span class="m-txt"><b>공지 · 이용안내</b><span>방문 · 정산 · 보험 · 심사 안내</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '<button class="op-menu-row" type="button" data-tp-open="settings"><span class="mic is-gray" aria-hidden="true">' + icon('gear', { size: 19 }) + '</span><span class="m-txt"><b>설정</b><span>기기 저장 초기화 · 앱 정보</span></span><span class="chev" aria-hidden="true">' + icon('chev-right', { size: 18 }) + '</span></button>'
       + '</div></section>';
@@ -4990,7 +5012,7 @@ body { color: var(--ink); }
     html += '<section class="op-sec" aria-label="역할 전환">'
       + '<div class="op-sec-label"><span>역할 전환</span></div>'
       + '<div class="op-roleswitch" role="tablist" aria-label="역할 전환">'
-      + '<a role="tab" aria-selected="false" href="index.html?v=256">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
+      + '<a role="tab" aria-selected="false" href="index.html?v=257">' + icon('user', { size: 18 }) + '<span>환자</span></a>'
       + '<button role="tab" aria-selected="true" type="button" disabled>' + icon('file-check', { size: 18 }) + '<span>선생님</span></button>'
       + '<a role="tab" aria-selected="false" href="#screen=admin">' + icon('shield', { size: 18 }) + '<span>운영</span></a>'
       + '</div></section>';
@@ -5009,8 +5031,8 @@ body { color: var(--ink); }
       + '<div class="e-ic">' + icon('user', { size: 24 }) + '</div>'
       + '<b>이 번호는 선생님으로 등록되어 있지 않아요</b>'
       + '<p>선생님 지원서를 먼저 접수하면 운영팀이 면허·경력을 심사한 뒤 승인해 드려요.</p>'
-      + '<a class="btn" href="index.html?v=256#/apply">선생님 지원서 쓰기</a>'
-      + '<a class="btn line" href="index.html?v=256">환자 앱으로 가기</a>'
+      + '<a class="btn" href="index.html?v=257#/apply">선생님 지원서 쓰기</a>'
+      + '<a class="btn line" href="index.html?v=257">환자 앱으로 가기</a>'
       + '<button class="btn soft" type="button" data-tp-act="logout">다른 번호로 로그인</button>'
       + '</div></section>';
   }
@@ -5213,7 +5235,7 @@ body { color: var(--ink); }
 
 ;
 /* ==========================================================================
-   똑똑쌤 v256 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
+   똑똑쌤 v257 — 선생님 페이지 시트(2단계 허브) + 알림함 · 보호자 리포트: 환자 상세 · 일지 · 평가 · 1:1 메시지 · 고정/정기 스케줄 · 안내
    · 환자 상세 시트: 환자 정보 · 방문 일지 보기/2분 일지 작성 · 평가 눈금 슬라이더 · 고정 스케줄 · 1:1 메시지
    · 저장은 실제 relay API(POST /api/records · POST /api/chat/messages)로만 한다 — 성공 응답을 받았을 때만 반영
    · 고정/정기 스케줄은 서버 API가 없어 이 기기에만 저장한다(정직 안내)
@@ -6391,7 +6413,7 @@ body { color: var(--ink); }
     if (act === 'teacher-back') {
       e.preventDefault();
       if (OPS.isAdmin()) { W.location.hash = '#screen=admin&tab=more'; }
-      else W.location.href = 'index.html?v=256';
+      else W.location.href = 'index.html?v=257';
       return;
     }
   }
