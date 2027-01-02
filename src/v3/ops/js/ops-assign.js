@@ -22,7 +22,9 @@
     var bits = [];
     if (it.kind === 'teacher') {
       if (it.field) bits.push(it.field);
-      if (it.career) bits.push('경력 ' + it.career);
+      /* v257 — careerYears(1~70 숫자) 우선, 없으면 career 문구 */
+      var ct = OPS.careerTxt(it);
+      if (ct) bits.push('경력 ' + ct);
       if (it.license) bits.push(String(it.license) + (it.licenseYear ? ' ' + it.licenseYear + '년' : ''));
       var ds = Array.isArray(it.districts) && it.districts.length ? it.districts : (it.region ? [it.region] : []);
       if (ds.length) bits.push(ds.slice(0, 2).join('·'));
@@ -139,7 +141,9 @@
     html += irow('연락처', esc(phoneTxt) + (it.phoneMasked && digits ? '<span class="sub">' + esc(it.phoneMasked) + '</span>' : ''));
     if (isT) {
       if (it.field) html += irow('분야', esc(it.field));
-      if (it.career) html += irow('경력', esc(it.career));
+      /* v257 — 경력은 careerYears(숫자) 우선 표시 */
+      var ct = OPS.careerTxt(it);
+      if (ct) html += irow('경력', esc(ct));
       if (it.license) html += irow('면허', esc(String(it.license) + (it.licenseYear ? ' · ' + it.licenseYear + '년 취득' : '')) + (it.licenseNo ? '<span class="sub">면허번호 ' + esc(it.licenseNo) + '</span>' : ''));
       var ds = Array.isArray(it.districts) && it.districts.length ? it.districts.join(', ') : (it.region || '');
       if (ds) html += irow('활동 지역', esc(ds));

@@ -1,0 +1,29 @@
+/* ==========================================================================
+   똑똑쌤 v257 — 선생님 지원서 '경력 연수' 숫자 입력 (careerYears 1~70)
+   · v242~v256 의 임상 경력 구간 칩(1년 미만 ~ 20년 이상)을 숫자 입력(#apCareerYears)으로 교체.
+     서버 relay v2.17 이 1~70 정수만 저장·공개하고, 승인 선생님 상세는 careerYears 를 우선 표기한다.
+   · 기존 .field input 규격(56px · 1.5px 선 · 16px 이상)을 그대로 상속하고 단위 "년"만 덧붙인다.
+   · 글꼴 크기는 토큰(--fs-*)만 · 색은 토큰(ink·sub)만 사용한다.
+   ========================================================================== */
+.ap-years257 { position: relative; }
+.ap-years257 input { padding-right: 48px; }
+.ap-years-unit257 {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--fs-16);
+  font-weight: 700;
+  color: var(--sub);
+  pointer-events: none;
+}
+.ap-years-hint257 {
+  margin: 7px 0 0;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--sub);
+  word-break: keep-all;
+}
+/* 범위 밖 숫자(0 · 71~99)를 넣으면 안내 문구 대신 오류 문구만 보여 준다(.field.invalid .err 는 screens.css) */
+.field.invalid .ap-years-hint257 { display: none; }

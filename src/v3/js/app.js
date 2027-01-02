@@ -1173,8 +1173,8 @@ window.__ttokttok = {
   payIsLive: pay.payIsLive,
   allowedPass: pay.payAllowedPass,
   apiBase: 'https://49-247-132-133.sslip.io',
-  opsUrl: 'ops.html?v=256',
-  version: 'v256',
+  opsUrl: 'ops.html?v=257',
+  version: 'v257',
   brand: BRAND,
   /* v222 QA — 예약 개방(bookable) 라우팅 메모리 검증용 정책 참조(기본 insuranceActive=false 고정) */
   policy: POLICY,

@@ -7,6 +7,9 @@
 //   · 가능 요일 월~일 7일(일요일 추가)
 //   · 주요 분야 선택지 = 찾기 화면 분야 탭과 같은 단일 소스(FIELD_OPTIONS ← CONDS)
 //   · 390px 모바일용 소개 블록(함께하면 좋은 점 · 진행 절차) 추가 — 확정 조건·보험 안내는 그대로
+// v257 — 임상 경력 구간 칩 → 경력 연수 숫자 입력(careerYears 1~70)으로 교체.
+//   · 서버 relay v2.17 이 careerYears(1~70 정수)만 저장·공개하고, 승인 선생님 상세는 careerYears 를 우선 표기한다.
+//   · payload 에 careerYears(숫자) 와 career('7년' 문구)를 함께 보낸다(구버전 표시 호환).
 import { icon } from '../icons.js';
 import { POLICY, won, escHtml, FREE_EVAL_SENTENCE, FIELD_OPTIONS } from '../data.js';
 import { api } from '../core/api.js';
@@ -15,7 +18,15 @@ import { digits } from '../core/auth.js';
 export const title = '선생님 지원 — 똑똑쌤';
 
 const LICENSE_OPTS = ['물리치료사', '작업치료사'];
-const YEAR_OPTS = ['1년 미만', '1~3년', '4~6년', '7~10년', '11~15년', '16~20년', '20년 이상'];
+/* v257 — 경력 연수(숫자 1~70). 서버 relay v2.17 검증 범위와 같은 값. */
+const CAREER_MIN = 1;
+const CAREER_MAX = 70;
+const careerYearsNum = (v) => {
+  const t = String(v == null ? '' : v).trim();
+  if (!/^\d{1,2}$/.test(t)) return null;
+  const n = Number(t);
+  return (n >= CAREER_MIN && n <= CAREER_MAX) ? n : null;
+};
 /* v246 — 찾기 화면의 분야 탭(CONDS)과 같은 단일 소스. value=CONDS.id · 표시=찾기와 같은 라벨 */
 const FIELD_OPTS = FIELD_OPTIONS;
 const AREA_OPTS = ['고양 덕양구', '고양 일산동구', '고양 일산서구', '파주'];
@@ -25,7 +36,7 @@ const TIME_OPTS = ['오전', '오후', '저녁'];
 
 const freshApply = () => ({
   step: 'intro',
-  name: '', phone: '', license: '', licenseNo: '', years: '',
+  name: '', phone: '', license: '', licenseNo: '', careerYears: '',
   fields: [], districts: [], days: [], times: [],
   intro: '', agree: false,
   busy: false, error: '', appId: '',
@@ -36,12 +47,14 @@ export function ensureApply(ctx) {
   if (!s.apply || typeof s.apply !== 'object') s.apply = freshApply();
   const a = s.apply;
   ['fields', 'districts', 'days', 'times'].forEach((k) => { if (!Array.isArray(a[k])) a[k] = []; });
+  /* v257 — 예전 저장값(구간 칩 years)은 쓰지 않는다. careerYears 문자열만 유지. */
+  if (typeof a.careerYears !== 'string') a.careerYears = '';
   return a;
 }
 
 const phoneOk = (v) => /^01[0-9]\d{8,9}$/.test(digits(v));
 const formOk = (a) => String(a.name || '').trim().length >= 2 && phoneOk(a.phone) && !!a.license &&
-  String(a.licenseNo || '').trim().length >= 4 && !!a.years && a.fields.length > 0 && a.districts.length > 0 &&
+  String(a.licenseNo || '').trim().length >= 4 && careerYearsNum(a.careerYears) !== null && a.fields.length > 0 && a.districts.length > 0 &&
   a.days.length > 0 && a.agree === true;
 
 function chipGroup(kind, opts, selected, optsArg) {
@@ -123,8 +136,10 @@ function formHtml(ctx) {
         ${chipGroup('license', LICENSE_OPTS, a.license ? [a.license] : [])}</div>
       <div class="field" id="fApLicenseNo"><label for="apLicenseNo">면허번호 <span class="req" aria-hidden="true">*</span></label>
         <input id="apLicenseNo" type="text" maxlength="20" autocomplete="off" placeholder="예) 11-2019-004821" value="${escHtml(a.licenseNo)}"></div>
-      <div class="field"><label>임상 경력 <span class="req" aria-hidden="true">*</span></label>
-        ${chipGroup('years', YEAR_OPTS, a.years ? [a.years] : [])}</div>
+      <div class="field${(String(a.careerYears || '').length > 0 && careerYearsNum(a.careerYears) === null) ? ' invalid' : ''}" id="fApCareerYears"><label for="apCareerYears">경력 연수 <span class="req" aria-hidden="true">*</span> <small>숫자 · 1~70</small></label>
+        <div class="ap-years257"><input id="apCareerYears" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="예) 7" value="${escHtml(a.careerYears)}" aria-describedby="apCareerHint257"><span class="ap-years-unit257" aria-hidden="true">년</span></div>
+        <p class="ap-years-hint257" id="apCareerHint257">선생님 임상 경력 연수를 숫자로 입력해 주세요.</p>
+        <p class="err" id="apCareerErr257">1~70 사이 숫자로 입력해 주세요</p></div>
       <div class="field"><label>주요 분야 <span class="req" aria-hidden="true">*</span> <small>복수 선택</small></label>
         ${chipGroup('fields', FIELD_OPTS, a.fields)}</div>
     </section>
@@ -211,9 +226,11 @@ export function mount(el, ctx) {
     }
     a.busy = true; a.error = '';
     ctx.rerender();
+    const cy = careerYearsNum(a.careerYears);
     const payload = {
       name: a.name.trim().slice(0, 20), phone: digits(a.phone),
-      region: a.districts.join('·'), field: a.fields.join(', '), fields: a.fields.slice(), career: a.years,
+      region: a.districts.join('·'), field: a.fields.join(', '), fields: a.fields.slice(),
+      career: cy === null ? '' : `${cy}년`, careerYears: cy,
       wishTime: a.days.join('·'), license: a.license, licenseNo: a.licenseNo.trim().slice(0, 20),
       licenseYear: '', docs: [], districts: a.districts.slice(), days: a.days.slice(), times: a.times.slice(),
       intro: a.intro.trim().slice(0, 40), transport: '',
@@ -252,7 +269,7 @@ export function mount(el, ctx) {
     const chip = e.target.closest('[data-ap-chip]');
     if (chip) {
       const kind = chip.dataset.apChip; const val = chip.dataset.apVal;
-      if (kind === 'license' || kind === 'years') {
+      if (kind === 'license') {
         if (a[kind] === val) a[kind] = ''; else a[kind] = val;
       } else {
         const arr = Array.isArray(a[kind]) ? a[kind] : (a[kind] = []);
@@ -273,7 +290,16 @@ export function mount(el, ctx) {
       a.phone = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : (d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d);
       t.value = a.phone;
     } else if (t.id === 'apLicenseNo') a.licenseNo = t.value;
-    else if (t.id === 'apIntro') a.intro = t.value;
+    else if (t.id === 'apCareerYears') {
+      const d = digits(t.value).slice(0, 2);
+      a.careerYears = d;
+      if (t.value !== d) t.value = d;
+      /* v257 — 1~70 밖 숫자(0, 71~99)는 입력 중에 바로 표시한다 */
+      const fld = document.getElementById('fApCareerYears');
+      const bad = d.length > 0 && careerYearsNum(d) === null;
+      if (fld) fld.classList.toggle('invalid', bad);
+      if (bad) a.error = '';
+    } else if (t.id === 'apIntro') a.intro = t.value;
     ctx.save();
     syncSubmit();
   });

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""똑똑쌤 빌드 스크립트 (v256 · v3 틀 본체 + v3 운영 콘솔).
+"""똑똑쌤 빌드 스크립트 (v257 · v3 틀 본체 + v3 운영 콘솔).
 
 산출물:
   · index.html  — 환자 앱 (뮤즈 v3 틀: src/v3/ 의 CSS·JS 모듈을 단일 파일로 번들, GitHub Pages 호환)
-  · ops.html    — 운영 콘솔 v256 (v3 디자인 시스템 · src/v3/ops/ · 390px 모바일 전용 5탭 + 관리자 OTP 게이트)
+  · ops.html    — 운영 콘솔 v257 (v3 디자인 시스템 · src/v3/ops/ · 390px 모바일 전용 5탭 + 관리자 OTP 게이트)
                   구 v158 src/app.template.html (3.5MB) 의존은 제거 — legacy/ops-v158.template.html 에 보존
   · demo.html   — build_demo.py 가 ops.html 에 시연 가드(외부 전송 차단 · 예시 데이터)를 주입해 만든다
 
@@ -42,7 +42,7 @@ MODULES = [
     "js/screens/apply.js",
     "js/app.js",
 ]
-CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css", "styles/v234.css", "styles/v238.css", "styles/v239.css", "styles/v240.css", "styles/v241.css", "styles/v243.css", "styles/v244.css", "styles/v246.css", "styles/v247.css", "styles/v248.css", "styles/v249.css", "styles/v250.css", "styles/v251.css", "styles/v254.css", "styles/v255.css", "styles/v256.css"]
+CSS_FILES = ["styles/tokens.css", "styles/components.css", "styles/screens.css", "styles/gate.css", "styles/motion.css", "styles/v218.css", "styles/v219.css", "styles/v220.css", "styles/v221.css", "styles/v223.css", "styles/v224.css", "styles/v225.css", "styles/v226.css", "styles/v227.css", "styles/v228.css", "styles/v229.css", "styles/v230.css", "styles/v231.css", "styles/v232.css", "styles/v233.css", "styles/v234.css", "styles/v238.css", "styles/v239.css", "styles/v240.css", "styles/v241.css", "styles/v243.css", "styles/v244.css", "styles/v246.css", "styles/v247.css", "styles/v248.css", "styles/v249.css", "styles/v250.css", "styles/v251.css", "styles/v254.css", "styles/v255.css", "styles/v256.css", "styles/v257.css"]
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\s\S]*?)\s+from\s+['\"]([^'\"]+)['\"];?\s*$", re.M)
 EXPORT_DECL_RE = re.compile(r"^export\s+(async\s+function|function|const|let|var|class)\s+([A-Za-z0-9_$]+)", re.M)
@@ -194,7 +194,7 @@ def build_ops() -> str:
     if "__V3_CSS__" in out or "__OPS_JS__" in out:
         raise SystemExit("[build_v3] ops 템플릿 자리표시자가 남았습니다.")
     (ROOT / "ops.html").write_text(out, encoding="utf-8")
-    print("built ops.html (v256 v3 운영 콘솔 + 선생님 페이지 · 5탭 + OTP 게이트):", len(out), "chars")
+    print("built ops.html (v257 v3 운영 콘솔 + 선생님 페이지 · 5탭 + OTP 게이트):", len(out), "chars")
     return out
 
 

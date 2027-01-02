@@ -38,8 +38,8 @@ export function roleSwitch239Html() {
   return `<section class="my-role239 my-role239--set" id="myRoleSwitch239" aria-label="모드 전환">
     <div class="my-role239-seg" role="tablist" aria-label="환자·선생님·관리자 모드 전환">
       <button class="my-role239-btn is-on" type="button" role="tab" aria-selected="true" data-role239="patient" id="role239Patient" aria-label="환자 모드(현재)">${icon('user', { size: 17, stroke: 2 })}<span>환자</span></button>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=256#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
-      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=256#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="teacher" id="role239Teacher" href="ops.html?v=257#screen=tp-home" aria-label="선생님 모드로 이동">${icon('verified', { size: 17, stroke: 2 })}<span>선생님</span></a>
+      <a class="my-role239-btn" role="tab" aria-selected="false" data-role239="admin" id="role239Admin" href="ops.html?v=257#screen=admin" aria-label="관리자 모드로 이동">${icon('shield', { size: 17, stroke: 2 })}<span>관리자</span></a>
     </div>
   </section>`;
 }
@@ -99,11 +99,11 @@ export function html(ctx) {
      선생님 '선생님 업무'(선생님 홈으로) / 관리자 '운영'(운영 콘솔로). 관리자 모드 전환은 설정(톱니) 화면으로 옮겼다. */
   const mentorTitle = u.admin ? '운영' : (u.teacher ? '선생님 업무' : '선생님이신가요?');
   const mentorRows = [];
-  if (u.admin) mentorRows.push(`<a href="ops.html?v=256#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
-  if (u.teacher) mentorRows.push(`<a href="ops.html?v=256#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.admin) mentorRows.push(`<a href="ops.html?v=257#screen=admin" class="ops-link" data-ops="admin"><span class="mic">${icon('shield', { size: 20, stroke: 2 })}</span>운영 콘솔로 가기<span class="val">관리자</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+  if (u.teacher) mentorRows.push(`<a href="ops.html?v=257#screen=tp-home" class="ops-link" data-ops="teacher-home"><span class="mic">${icon('verified', { size: 20, stroke: 2 })}</span>선생님 홈으로 가기<span class="val">선생님</span><span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   if (!u.admin && !u.teacher) {
     mentorRows.push(`<button type="button" data-act="apply"><span class="mic">${icon('user-plus', { size: 20, stroke: 2 })}</span>똑똑쌤 선생님 지원하기<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></button>`);
-    mentorRows.push(`<a href="ops.html?v=256" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
+    mentorRows.push(`<a href="ops.html?v=257" class="ops-link" data-ops="teacher"><span class="mic">${icon('badge-check', { size: 20, stroke: 2 })}</span>선생님 로그인 · 업무 화면<span class="chev">${icon('chev-right', { size: 18, stroke: 2 })}</span></a>`);
   }
   const profile = u.loggedIn
     ? `<div class="profile">

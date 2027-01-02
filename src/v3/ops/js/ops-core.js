@@ -1,5 +1,5 @@
 /* ==========================================================================
-   똑똑쌤 v256 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
+   똑똑쌤 v257 — 운영 콘솔(ops.html) 코어: 상태 · 저장소 · 중계 서버 연동 · 공통 UI
    · 세션 키(환자 앱과 같은 출처에서 공유): ttokttok_auth_session_v1 · ttokttok_signup_v1 · ttokttok_admin_session_v1
    · 중계 서버(relay v2.12): https://49-247-132-133.sslip.io
    · 관리자 인증: X-Admin-Token (OTP 응답의 admin_token · /api/otp/send · /api/otp/verify)
@@ -18,7 +18,7 @@
     audit: 'ttokttok_ops_audit_v253'
   };
   var TRUST_SEC = 30 * 24 * 3600;
-  var VERSION = 'v256';
+  var VERSION = 'v257';
 
   var OPS = W.OPS = {
     version: VERSION,
@@ -74,6 +74,12 @@
     if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
     if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
     return d || '';
+  };
+  /* v257 — 경력 표기 단일 소스: 지원서·승인 행의 careerYears(1~70 숫자)를 먼저 쓰고, 없으면 career 문구를 그대로 쓴다. */
+  OPS.careerTxt = function (row) {
+    var n = Number(row && row.careerYears);
+    if (isFinite(n) && n > 0 && n <= 70) return Math.round(n) + '년';
+    return String((row && row.career) || '').trim();
   };
   OPS.won = function (n) {
     var v = Math.round(Number(n) || 0);
@@ -309,8 +315,8 @@
       { id: 'BK261231-DEMO1', kind: 'booking', status: 'received', receivedAt: t + 'T09:12:00+09:00', name: '김○은', phone: '01000001234', phoneMasked: '010-****-1234', region: '경기 고양시 일산동구', symptoms: '무릎 수술 후 보행·계단 불편', wishTime: '평일 오전', passName: '첫 방문 평가', passId: 'eval', note: '무릎 전방십자인대 수술 6주 차예요.', field: '', source: 'app' },
       { id: 'BK261231-DEMO2', kind: 'booking', status: 'confirmed', receivedAt: t + 'T08:40:00+09:00', name: '박○호', phone: '01000005678', phoneMasked: '010-****-5678', region: '파주시 야당동', symptoms: '허리 디스크 · 오래 앉으면 통증', wishTime: '오늘 오후', passName: '4회권', passId: 'p4', note: '', field: '', source: 'app', dateIso: t, time: '14:00', teacher: '김하늘', memo: '' },
       { id: 'BK261230-DEMO3', kind: 'booking', status: 'contacted', receivedAt: '2026-12-30T17:22:00+09:00', name: '이○숙', phone: '01000009999', phoneMasked: '010-****-9999', region: '일산동구 백석동', symptoms: '[전화 문의] 8회권 결제 전에 선생님 경력을 알고 싶어요', wishTime: '전화 문의 · 오전', passName: '전화 문의', passId: 'consult', note: '8회권 결제 전에 선생님 경력을 알고 싶어요', field: '전화 문의', source: 'consult' },
-      { id: 'TC261231-DEMO4', kind: 'teacher', status: 'received', receivedAt: t + 'T10:05:00+09:00', name: '최○우', phone: '01000002222', phoneMasked: '010-****-2222', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서', '보험증권'], days: ['월', '수', '금'], times: ['오전', '오후'], districts: ['고양시 일산동구', '파주시'], intro: '정형 수술 후 보행 재활을 주로 합니다.' },
-      { id: 'TC261230-DEMO5', kind: 'teacher', status: 'approved', receivedAt: '2026-12-30T11:30:00+09:00', name: '김○늘', phone: '01000002041', phoneMasked: '010-****-2041', region: '파주시 운정동', field: '뇌졸중·신경계', career: '10년', license: '작업치료사', licenseYear: 2014, docs: ['면허증', '경력증명서', '보험증권'], days: ['화', '목'], times: ['오전'], districts: ['파주시'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.' }
+      { id: 'TC261231-DEMO4', kind: 'teacher', status: 'received', receivedAt: t + 'T10:05:00+09:00', name: '최○우', phone: '01000002222', phoneMasked: '010-****-2222', region: '고양시 일산동구', field: '근골격계·수술 후', career: '7년', careerYears: 7, license: '물리치료사', licenseYear: 2019, docs: ['면허증', '경력증명서', '보험증권'], days: ['월', '수', '금'], times: ['오전', '오후'], districts: ['고양시 일산동구', '파주시'], intro: '정형 수술 후 보행 재활을 주로 합니다.' },
+      { id: 'TC261230-DEMO5', kind: 'teacher', status: 'approved', receivedAt: '2026-12-30T11:30:00+09:00', name: '김○늘', phone: '01000002041', phoneMasked: '010-****-2041', region: '파주시 운정동', field: '뇌졸중·신경계', career: '10년', careerYears: 10, license: '작업치료사', licenseYear: 2014, docs: ['면허증', '경력증명서', '보험증권'], days: ['화', '목'], times: ['오전'], districts: ['파주시'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.' }
     ];
   }
   function demoOrders() {
@@ -331,7 +337,7 @@
   }
   function demoTeachers() {
     return [
-      { id: 'TC261230-DEMO5', name: '김○늘', license: '작업치료사', field: '뇌졸중·신경계', career: '10년', districts: ['파주시'], days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', licenseVerified: true, careerVerified: true, insuranceChecked: true, bookable: false }
+      { id: 'TC261230-DEMO5', name: '김○늘', license: '작업치료사', field: '뇌졸중·신경계', career: '10년', careerYears: 10, districts: ['파주시'], days: ['화', '목'], times: ['오전'], intro: '뇌졸중 후 일상동작 회복을 돕습니다.', licenseVerified: true, careerVerified: true, insuranceChecked: true, bookable: false }
     ];
   }
   function demoReviews() {
